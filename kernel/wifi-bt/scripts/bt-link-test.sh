@@ -4,10 +4,10 @@
 # 目的：在不改内核、不刷机的前提下，把「l2ping 高延迟 + 突发掉包」拆成可对比的数字。
 #
 # 用法（设备上以 root 运行，或经 SSH）：
-#   ssh root@192.168.7.1 'sh -s' < scripts/bt-link-test.sh
-#   PEER=AA:BB:CC:DD:EE:FF COUNT=30 scripts/bt-link-test.sh
-#   PEER=... RUN_BTMON=0 scripts/bt-link-test.sh          # 跳过 btmon 采集
-#   PEER=... IBS_TX_IDLE=600000 scripts/bt-link-test.sh  # 临时试「主机不睡」(仅本次运行，退出恢复)
+#   ssh root@192.168.7.1 'sh -s' < kernel/wifi-bt/scripts/bt-link-test.sh
+#   PEER=AA:BB:CC:DD:EE:FF COUNT=30 kernel/wifi-bt/scripts/bt-link-test.sh
+#   PEER=... RUN_BTMON=0 kernel/wifi-bt/scripts/bt-link-test.sh          # 跳过 btmon 采集
+#   PEER=... IBS_TX_IDLE=600000 kernel/wifi-bt/scripts/bt-link-test.sh  # 临时试「主机不睡」(仅本次运行，退出恢复)
 #
 # 设计约束：
 #   * 只读为主：默认不写任何内核参数；唯一的写是可选 IBS_TX_IDLE（退出时恢复原值）。

@@ -2,22 +2,22 @@
 # ux-probe-timer.sh — 真机 UX 抽检的定时器装卸（常驻 lane 的「定期」那一半）
 #
 # 背景：`TASKS/UX-FIELD.md` 第 2 节。用户 2026-12-10 交办「把真机测试设为常驻，定期抽检交互体验」。
-# 机检脚本 = `scripts/ux-probe.sh`（只读），这里只负责让它每 6 h 自动跑一次 `--tick`，
-# 留档到 `logs/ux-ticks/<UTC>.txt`（脚本内自带 30 天清理）。
+# 机检脚本 = `phosh/scripts/ux-probe.sh`（只读），这里只负责让它每 6 h 自动跑一次 `--tick`，
+# 留档到 `device/logs/ux-ticks/<UTC>.txt`（脚本内自带 30 天清理）。
 #
 # 用法：
-#   scripts/ux-probe-timer.sh install [--system]   # 默认装 user 级（不需要 root）；--system 装系统级（需 root）
-#   scripts/ux-probe-timer.sh remove  [--system]
-#   scripts/ux-probe-timer.sh status
-#   scripts/ux-probe-timer.sh run-now              # 立即跑一次 --tick（验证整链）
+#   phosh/scripts/ux-probe-timer.sh install [--system]   # 默认装 user 级（不需要 root）；--system 装系统级（需 root）
+#   phosh/scripts/ux-probe-timer.sh remove  [--system]
+#   phosh/scripts/ux-probe-timer.sh status
+#   phosh/scripts/ux-probe-timer.sh run-now              # 立即跑一次 --tick（验证整链）
 #
 # 为什么默认 user 级：本仓会话以 uid 1000 跑、`systemctl --user` 可用而 sudo 在非交互会话里不可用；
 # 探针只需要 ssh 到设备（uid 1000 已有 key），不需要 root 权限。
 #
 # 判据（install 后 `status` 必须同时满足）：① `ActiveState=active`
-#   ② `NextElapseUSecRealtime` 非空 ③ `logs/ux-ticks/` 出现新文件（install 自带 run-now）。
+#   ② `NextElapseUSecRealtime` 非空 ③ `device/logs/ux-ticks/` 出现新文件（install 自带 run-now）。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 UNIT=elden-ux-probe
 MODE_ARG=${2:-}
 
@@ -44,14 +44,14 @@ write_units() {
 	mkdir -p "$UNITDIR"
 	cat > "$SVC" <<EOF
 [Unit]
-Description=elden 真机 UX 抽检（scripts/ux-probe.sh --tick）
+Description=elden 真机 UX 抽检（phosh/scripts/ux-probe.sh --tick）
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
 WorkingDirectory=$ROOT
-ExecStart=/usr/bin/env bash $ROOT/scripts/ux-probe.sh --tick
+ExecStart=/usr/bin/env bash $ROOT/phosh/scripts/ux-probe.sh --tick
 TimeoutStartSec=300
 EOF
 	cat > "$TMR" <<EOF
@@ -81,7 +81,7 @@ remove)
 	need_root
 	SC disable --now "$UNIT.timer" 2>/dev/null
 	rm -f "$SVC" "$TMR" && SC daemon-reload
-	echo "removed（$SCOPE）：$SVC / $TMR（logs/ux-ticks/ 保留）"
+	echo "removed（$SCOPE）：$SVC / $TMR（device/logs/ux-ticks/ 保留）"
 	;;
 run-now)
 	SC start "$UNIT.service"; rc=$?

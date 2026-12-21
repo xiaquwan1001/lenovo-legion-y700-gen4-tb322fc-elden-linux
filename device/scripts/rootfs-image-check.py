@@ -2,7 +2,7 @@
 """rootfs-image-check.py — 磁盘根 ext4 镜像「能不能起 / 能不能登入」的写前门（主机侧，只读）
 
 为什么有这支（2026-11-19，PITFALLS #680）：
-  2026-11-18 的 minbase 镜像（`out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`）
+  2026-11-18 的 minbase 镜像（`device/out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`）
   **没有 `/init`**、`/usr/local/sbin` 空。它照样能过 build-rootfs.sh 的 GATE_MIN（那里只查
   `/sbin/init`），因为在设备上 systemd 会从 `/sbin/init` 起来 —— 症状于是变成「只有背光、
   USB 完全不枚举」，和「内核坏了」无法区分（`build-rootfs.sh` 里的 `rsync stage/ → ROOTDIR`
@@ -10,16 +10,16 @@
   ⇒ 判据必须在**镜像**上核，而不是在 stage 目录上核。
 
 做法：只用 `debugfs -R` 读（**不 loop mount、不 sudo、不需要 root**），逐个断言必需件的
-存在性 / 类型 / 可执行位，再可选地核对 `/init` 是否仍与真源 `initramfs/init` 同字节
+存在性 / 类型 / 可执行位，再可选地核对 `/init` 是否仍与真源 `device/initramfs/init` 同字节
 （防止磁盘 /init 分叉成第二份 init）。
 
 用法：
-  scripts/rootfs-image-check.py <img>                       # 默认档 minbase（起得来）
-  scripts/rootfs-image-check.py <img> --profile net         # + 网络登入件（usb-gadget/udhcpd.conf）
-  scripts/rootfs-image-check.py <img> --require /opt/x:exec  # 追加断言（path[:exec|:dir|:any]）
-  scripts/rootfs-image-check.py <img> --expect-init initramfs/init --strict-init
-  scripts/rootfs-image-check.py --selftest                  # 内置好/坏两个合成镜像自检
-  scripts/rootfs-image-check.py <img> --json                # 机器可读
+  device/scripts/rootfs-image-check.py <img>                       # 默认档 minbase（起得来）
+  device/scripts/rootfs-image-check.py <img> --profile net         # + 网络登入件（usb-gadget/udhcpd.conf）
+  device/scripts/rootfs-image-check.py <img> --require /opt/x:exec  # 追加断言（path[:exec|:dir|:any]）
+  device/scripts/rootfs-image-check.py <img> --expect-init device/initramfs/init --strict-init
+  device/scripts/rootfs-image-check.py --selftest                  # 内置好/坏两个合成镜像自检
+  device/scripts/rootfs-image-check.py <img> --json                # 机器可读
 
 退出码：0 = 全 PASS（WARN 不阻塞）；1 = 有 FAIL；2 = 用法/环境错误。
 """
@@ -153,7 +153,7 @@ def check(img, requires, expect_init=None, strict_init=False, res=None):
                             res.fail("/init != %s（%d B vs %d B）⇒ 磁盘 /init 已分叉"
                                      % (expect_init, len(a), len(b)))
                         else:
-                            res.warn("/init != %s（%d B vs %d B）—— 若是有意改的，把 initramfs/init 也更新"
+                            res.warn("/init != %s（%d B vs %d B）—— 若是有意改的，把 device/initramfs/init 也更新"
                                      % (expect_init, len(a), len(b)))
     return res
 

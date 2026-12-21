@@ -8,25 +8,25 @@
 #   toolchain 自带的 rust-lld；用 GNU ld（bfd）链出来就是 7674b461。换成 rust-lld 后逐字节相同。
 #
 # 复现配方（四个变量，缺一不可）：
-#   1. 源码树 = `build/droidloom-54-src` → 真实路径 `/home/xuqianhui/elden-cache/build/droidloom-54-src`
+#   1. 源码树 = `kernel/cache/build/droidloom-54-src` → 真实路径 `/home/xuqianhui/y700-elden/kernel/cache/build/droidloom-54-src`
 #      （`build` 是符号链接；绝对路径进入 cargo `-C metadata`，换路径只改 `.llvm.<hash>` 符号后缀）；
-#   2. 源码状态 = HEAD `bb527c6` + 7 个既有本地补丁（含 `patches/local/droidloom-r1-mounts-20261130/`，
+#   2. 源码状态 = HEAD `bb527c6` + 7 个既有本地补丁（含 `droidloom/patches/local/droidloom-r1-mounts-20261130/`，
 #      在役件已含 R1）；`development.rs` sha256 = 536c1287…；
 #   3. 工具链 = `rust-toolchain.toml` 钉的 1.93.0（rustup 自动选择），target = aarch64-unknown-linux-gnu；
 #   4. 链接器 = 该 toolchain 的 rust-lld（gcc 驱动 + `-B<dir with ld.lld symlink> -fuse-ld=lld`），
 #      交叉 glibc 用宿主 `aarch64-linux-gnu-gcc`（GLIBC 上限 2.39），**不带** trixie sysroot、**不 strip**。
 #
 # 用法：
-#   bash scripts/droidloom-supervisor-repro.sh --self-test   # 离线前置校验（不编译），rc=0 = 前置齐
-#   bash scripts/droidloom-supervisor-repro.sh --build       # 构建并落 out/droidloom-supervisor-repro/build/
-#   bash scripts/droidloom-supervisor-repro.sh --check       # 比对产物与期望 sha，写 diff.tsv
+#   bash droidloom/scripts/droidloom-supervisor-repro.sh --self-test   # 离线前置校验（不编译），rc=0 = 前置齐
+#   bash droidloom/scripts/droidloom-supervisor-repro.sh --build       # 构建并落 device/out/droidloom-supervisor-repro/build/
+#   bash droidloom/scripts/droidloom-supervisor-repro.sh --check       # 比对产物与期望 sha，写 diff.tsv
 # 退出码：0 = 通过；1 = 失败/不符；2 = 用法错。
 set -uo pipefail
 
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-OUT=${OUT:-$REPO/out/droidloom-supervisor-repro}
-SRC=$REPO/build/droidloom-54-src
-SRC_CANON_EXPECTED=/home/xuqianhui/elden-cache/build/droidloom-54-src
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+OUT=${OUT:-$REPO/device/out/droidloom-supervisor-repro}
+SRC=$REPO/kernel/cache/build/droidloom-54-src
+SRC_CANON_EXPECTED=/home/xuqianhui/y700-elden/kernel/cache/build/droidloom-54-src
 EXPECTED_SHA=0f175d5c15cdaa06cc3798eac432ee5758e9946244c2dceda38cf5381bd3ff76
 EXPECTED_SIZE=3164608
 EXPECTED_DEV_RS=536c128710ca0c0d131604592794fe2cbbe16ed455ccac46cc05f32656554827
@@ -128,16 +128,16 @@ self_test() {
 		bad "缺 runtime/droidloom-supervisor/src/development.rs"
 	fi
 
-	local r1_patch=$REPO/patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch
+	local r1_patch=$REPO/droidloom/patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch
 	if [ ! -f "$r1_patch" ]; then
 		skip "r1-mounts retired (T110 #17)"
 	elif git -C "$SRC" apply --check -R "$r1_patch" 2>/dev/null; then
 		ok "R1 mounts 补丁已在树里（reverse-check 通过）"
 	elif [ -d "$SRC/.git" ]; then
-		warn "R1 mounts 补丁不在树里：先 git apply patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch"
+		warn "R1 mounts 补丁不在树里：先 git apply droidloom/patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch"
 	fi
 
-	local base=$REPO/out/limbus-howto-20261205/droidloom-supervisor-baseline
+	local base=$REPO/device/out/limbus-howto-20261205/droidloom-supervisor-baseline
 	if [ -f "$base" ]; then
 		local bs; bs=$(sha256sum "$base" | awk '{print $1}')
 		[ "$bs" = "$EXPECTED_SHA" ] && ok "在役件本地副本 = 0f175d5c…（$base）" || warn "本地副本 sha=$bs ≠ 期望"
@@ -218,7 +218,7 @@ check() {
 	fi
 	[ "$size" = "$EXPECTED_SIZE" ] && ok "size = $EXPECTED_SIZE" || bad "size=$size ≠ $EXPECTED_SIZE"
 
-	local ref=$REPO/out/limbus-howto-20261205/droidloom-supervisor-baseline
+	local ref=$REPO/device/out/limbus-howto-20261205/droidloom-supervisor-baseline
 	[ -f "$ref" ] || ref=$BIN   # 没有参照件时只输出自身读数
 	local gnu=$OUT/target-gnuld/aarch64-unknown-linux-gnu/release/droidloom-supervisor
 

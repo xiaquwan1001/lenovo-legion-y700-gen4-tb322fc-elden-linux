@@ -13,18 +13,18 @@
     `target0:0:<lun>` 反查真实设备节点，**两边一致才允许写**；同名/未知一律拒绝（rc≠0）。
 
 静态表来源（**证据**，不是记忆）：
-  `backup/HA2EXB0E-16+512/edl-20261118/gpt{0..5}-primary.bin`（2026-11-17 EDL 只读 dump，
+  `device/backup/HA2EXB0E-16+512/edl-20261118/gpt{0..5}-primary.bin`（2026-11-17 EDL 只读 dump，
   每 LUN 主表；条目名 UTF-16LE @offset 56，128 B 条目）。表的生成方式：
-      python3 scripts/partlun.py --scan backup/HA2EXB0E-16+512/edl-20261118
+      python3 device/scripts/partlun.py --scan device/backup/HA2EXB0E-16+512/edl-20261118
   另有本机长期存在但**不在原厂 dump 里**的两项（本仓手术表加的）：`linux17` / `eldenesp` ⇒ 归 LUN0。
 
 用法（主机或设备上都能跑，纯 Python 3，无依赖）：
-    python3 scripts/partlun.py resolve boot_b            # -> 4
-    python3 scripts/partlun.py resolve boot_a dtbo_a     # 多个一起查
-    python3 scripts/partlun.py verify-dev /dev/sde --expect-lun 4
-    python3 scripts/partlun.py check-label boot_b --dev /dev/sde     # 标签+LUN+设备三者一致才算过
-    python3 scripts/partlun.py --scan <dir>              # 从 gptN-primary.bin 现扫一张表（诊断用）
-    python3 scripts/partlun.py --selftest                # 反作弊自证（4 类负例必拒）
+    python3 device/scripts/partlun.py resolve boot_b            # -> 4
+    python3 device/scripts/partlun.py resolve boot_a dtbo_a     # 多个一起查
+    python3 device/scripts/partlun.py verify-dev /dev/sde --expect-lun 4
+    python3 device/scripts/partlun.py check-label boot_b --dev /dev/sde     # 标签+LUN+设备三者一致才算过
+    python3 device/scripts/partlun.py --scan <dir>              # 从 gptN-primary.bin 现扫一张表（诊断用）
+    python3 device/scripts/partlun.py --selftest                # 反作弊自证（4 类负例必拒）
 
 退出码：0 = 唯一确定且一致；2 = 同名歧义；3 = 未知标签；4 = 设备与预期 LUN 不符 / 无法判定；
         5 = 输入非法。

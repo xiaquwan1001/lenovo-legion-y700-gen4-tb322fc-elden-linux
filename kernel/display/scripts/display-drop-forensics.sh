@@ -6,7 +6,7 @@
 #   容器 SurfaceControl 报 `DEAD_OBJECT`；**没有 dmesg 复位签名、发生在空闲期**（与 Q28 不同触发）。
 #   当时只有零散手查，事后再看已丢现场 ⇒ 本脚本把「掉线瞬间要的东西」一次抓完。
 #
-# 用法（在设备上跑，或主机 `ssh root@192.168.7.1 'sh -s' < scripts/display-drop-forensics.sh`）：
+# 用法（在设备上跑，或主机 `ssh root@192.168.7.1 'sh -s' < kernel/display/scripts/display-drop-forensics.sh`）：
 #   sh display-drop-forensics.sh            # 抓一包，打印路径
 #   sh display-drop-forensics.sh --tar      # 额外打成 /var/tmp/<同名>.tar.gz 便于拉回
 # 只读：不写 sysfs、不重启、不动分区。

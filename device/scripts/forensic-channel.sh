@@ -13,34 +13,34 @@
 #   --selftest         离线自证（不碰设备）：pstore 判据夹具矩阵——好样本/回绕/journal 不可读/真缺失/空夹具
 #   --arm <label>      起窗口（**做风险操作前**必跑）：经 device-lock 往设备 /dev/kmsg 写一行标记，
 #                      等它出现在宿主串口日志里（端到端实证），把「日志 offset + 时刻」记到
-#                      out/forensics/<label>.arm
+#                      device/out/forensics/<label>.arm
 #   --collect <label>  切窗口（事后）：按 arm 的 offset 切出串口切片 + 拉设备侧
 #                      pstore 归档清单 / 最新一份 console 归档 / /var/crash（kdump）清单，
-#                      全部落到 out/forensics/<label>/
+#                      全部落到 device/out/forensics/<label>/
 #
 # 纪律：
 #   * **绝不开 /dev/ttyACM0 端口** —— 常驻 fanout 独占持有它；本脚本只读它写的普通日志文件
-#     （分食同一端口会让日志出现空洞，见 scripts/serial-probe.sh / lib-serial-source.sh 头注）。
-#   * 设备侧任何访问都经 scripts/device-lock.sh（全局单资源）；本脚本不发 reboot/flash/EDL。
+#     （分食同一端口会让日志出现空洞，见 device/scripts/serial-probe.sh / lib-serial-source.sh 头注）。
+#   * 设备侧任何访问都经 device/scripts/device-lock.sh（全局单资源）；本脚本不发 reboot/flash/EDL。
 #   * 只读或「写一行 /dev/kmsg」；不改分区、不改服务状态（不会 enable/start hexagonrpcd* / elden-sensorspd）。
 #
 # 环境变量：TAB(root@192.168.7.1) SERIAL_LOG(/var/log/elden-serial/ttyACM0.log)
-#           FRESH_S(600) OUT_ROOT(out/forensics) LOCK_WAIT(300) SSH_TO(60)
+#           FRESH_S(600) OUT_ROOT(device/out/forensics) LOCK_WAIT(300) SSH_TO(60)
 #           FORENSIC_DEV_STATE_FILE（仅主机夹具：设备侧 kv 状态从该文件读，不走 ssh）
 #
 # pstore 判据口径（2026-12-20 修）：attach 证据取两个面——dmesg 环与 `journalctl -k -b`（本 boot 完整）；
 #   dmesg 环回绕导致 attached=0 时，journal 命中即判绿（带「环已回绕」注记）；两面皆 0 且 journal 可读 ⇒
 #   真未 attach 判红；journal 不可读且 dmesg 无命中 ⇒ 诚实 SKIP（rc=3，未判绿）。证据面全空同样 SKIP。
-#   见 reports/forensic-channel-pstore-fix-20261220.md。
+#   见 device/reports/forensic-channel-pstore-fix-20261220.md。
 #
-# 判据（怎么算「通道已通」）= reports/forensic-channel-serial-ramoops-20261219.md §3。
+# 判据（怎么算「通道已通」）= device/reports/forensic-channel-serial-ramoops-20261219.md §3。
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
 SERIAL_LOG=${SERIAL_LOG:-/var/log/elden-serial/ttyACM0.log}
 FRESH_S=${FRESH_S:-600}
-OUT_ROOT=${OUT_ROOT:-$ROOT/out/forensics}
+OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/forensics}
 LOCK_WAIT=${LOCK_WAIT:-300}
 SSH_TO=${SSH_TO:-60}
 SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -o LogLevel=ERROR"
@@ -48,7 +48,7 @@ SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/de
 # 经 device-lock 的 ssh（stdout 透传）
 rssh() { # 锁横幅 stdout 去掉（device-lock.sh 会打 `[lock] acquired (...)`），rc 仍透传
 	local rc
-	"$ROOT/scripts/device-lock.sh" -w "$LOCK_WAIT" \
+	"$ROOT/device/scripts/device-lock.sh" -w "$LOCK_WAIT" \
 		timeout -k 5 "$SSH_TO" ssh $SSH_OPTS "$TAB" "$@" 2>&1 \
 		| sed '/^\[lock\] acquired/d'
 	rc=${PIPESTATUS[0]}
@@ -63,7 +63,7 @@ check_serial() {
 	if systemctl is-active --quiet elden-serial-logger.service 2>/dev/null; then
 		echo "  [ok]   serial: elden-serial-logger.service active"
 	else
-		echo "  [FAIL] serial: elden-serial-logger.service 未 active（sudo bash scripts/install-serial-logger.sh）"; rc=1
+		echo "  [FAIL] serial: elden-serial-logger.service 未 active（sudo bash device/scripts/install-serial-logger.sh）"; rc=1
 	fi
 	if [ -r "$SERIAL_LOG" ]; then
 		now=$(date +%s); mt=$(stat -c %Y "$SERIAL_LOG" 2>/dev/null || echo 0); age=$((now - mt))
@@ -189,7 +189,7 @@ check_device() {
 		echo "  [FAIL] kdump: kexec_crash_loaded=${kexec_loaded:-?} crash_size=${crash_size:-?}（unit kdump-load / boot.img crashkernel=）"; rc=1
 	fi
 	case "${ramoops_status:-}" in
-		disabled) echo "  [ok]   ramoops: DT status=disabled（按设计禁用；物理区跨复位 34% 字节被改坏，见 reports/ramoops-panic-20261214.md）" ;;
+		disabled) echo "  [ok]   ramoops: DT status=disabled（按设计禁用；物理区跨复位 34% 字节被改坏，见 device/reports/ramoops-panic-20261214.md）" ;;
 		"")       echo "  [info] ramoops: 找不到 reserved-memory/*ramoops* 节点" ;;
 		ok)       echo "  [warn] ramoops: DT status=ok —— 与设计不符（ramoops 已退出，pstore/blk 接替）" ;;
 		*)        echo "  [info] ramoops: status=${ramoops_status}" ;;
@@ -307,7 +307,7 @@ cmd_arm() {
 	local label=${1:-} f token off i hit
 	[ -n "$label" ] || die "--arm 需要 label（例：--arm sensorspd-r1）"
 	systemctl is-active --quiet elden-serial-logger.service 2>/dev/null \
-		|| die "串口常驻 logger 未 active —— 先 sudo bash scripts/install-serial-logger.sh"
+		|| die "串口常驻 logger 未 active —— 先 sudo bash device/scripts/install-serial-logger.sh"
 	mkdir -p "$OUT_ROOT"
 	f="$OUT_ROOT/$label.arm"
 	token="elden-forensic-arm-${label}-$(date +%s)"
@@ -329,7 +329,7 @@ cmd_arm() {
 	} > "$f"
 	echo "[arm] label=$label token=$token"
 	echo "[arm] serial offset=$off → $f"
-	echo "[arm] 现在去做那件风险操作；事后跑： scripts/forensic-channel.sh --collect $label"
+	echo "[arm] 现在去做那件风险操作；事后跑： device/scripts/forensic-channel.sh --collect $label"
 }
 
 # ---------------------------------------------------------------- --collect

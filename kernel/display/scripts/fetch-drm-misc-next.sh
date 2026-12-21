@@ -2,7 +2,7 @@
 # fetch-drm-misc-next.sh — 取一棵可复现的 drm-misc-next 树，供 send-preflight.sh 的 G1 用正确基线判。
 #
 # 为什么存在（2026-12-04）：
-#   DRM 系列（如 patches/upstream/drm-panel-failed-state-v5-20261204）合并进的是 drm-misc-next，
+#   DRM 系列（如 kernel/display/drafts/drm-panel-failed-state-v5-20261204）合并进的是 drm-misc-next，
 #   其 BASELINE.tsv 的 tree_ref = drm-misc@drm-misc-next。send-preflight.sh 的默认 BASE_TAGS 恒
 #   mainline（v7.3.6-base/v7.3.6），两树 drm_panel.c 已分叉 ⇒ DRM 系系列结构性假红（G1）。
 #   本脚本只负责「按需取树 + 对账 blob」，不改 preflight 本体、不改补丁。
@@ -17,20 +17,20 @@
 #   rc: 0 = 全部一致；1 = 有不一致（或树缺失/sha 取不到）；2 = 用法/环境错误。
 #
 # 用法:
-#   scripts/fetch-drm-misc-next.sh [--dest <dir>] [--branch <name>] [--baseline <tsv>]
+#   kernel/display/scripts/fetch-drm-misc-next.sh [--dest <dir>] [--branch <name>] [--baseline <tsv>]
 #                                  [--check] [--no-sparse] [--timeout <sec>]
 # 默认:
-#   dest = ~/elden-cache/src/drm-misc-next（不入仓）
+#   dest = ~/y700-elden/kernel/cache/src/drm-misc-next（不入仓）
 #   branch = drm-misc-next
-#   baseline = patches/upstream/drm-panel-failed-state-v5-20261204/BASELINE.tsv
+#   baseline = kernel/display/drafts/drm-panel-failed-state-v5-20261204/BASELINE.tsv
 # 网络走默认代理 env（http_proxy 等）；每条网络命令都套 timeout -k。
 set -uo pipefail
 
 REPO=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "not in repo" >&2; exit 2; }
 REMOTE_URL=${DRM_MISC_URL:-https://gitlab.freedesktop.org/drm/misc/kernel.git}
-DEST=${HOME}/elden-cache/src/drm-misc-next
+DEST=${HOME}/y700-elden/kernel/cache/src/drm-misc-next
 BRANCH=drm-misc-next
-BASELINE="$REPO/patches/upstream/drm-panel-failed-state-v5-20261204/BASELINE.tsv"
+BASELINE="$REPO/kernel/display/drafts/drm-panel-failed-state-v5-20261204/BASELINE.tsv"
 CHECK_ONLY=0
 SPARSE=1
 NET_TIMEOUT=900

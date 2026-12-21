@@ -9,21 +9,21 @@
 # 默认 `--arm auto` 交设备侧 `elden-to-bootloader --auto`（#712 后恒走 psci 臂 = `reboot bootloader`）。
 #
 # 用法：
-#   scripts/to-bootloader.sh                 # 自动选臂（设备侧能力自检决定 psci/bcb）
-#   scripts/to-bootloader.sh --arm bcb       # 强制 BCB（misc command=bootonce-bootloader）
-#   scripts/to-bootloader.sh --arm psci      # 强制 PSCI（`systemctl reboot bootloader`）
-#   scripts/to-bootloader.sh --dry-run       # 只打印将发生什么
-#   scripts/to-bootloader.sh --clear-bcb     # 只清 misc 头 4 KiB（不重启）
-#   SER=HA2EXB0E TAB=root@192.168.7.1 WAIT=150 scripts/to-bootloader.sh
+#   device/scripts/to-bootloader.sh                 # 自动选臂（设备侧能力自检决定 psci/bcb）
+#   device/scripts/to-bootloader.sh --arm bcb       # 强制 BCB（misc command=bootonce-bootloader）
+#   device/scripts/to-bootloader.sh --arm psci      # 强制 PSCI（`systemctl reboot bootloader`）
+#   device/scripts/to-bootloader.sh --dry-run       # 只打印将发生什么
+#   device/scripts/to-bootloader.sh --clear-bcb     # 只清 misc 头 4 KiB（不重启）
+#   SER=HA2EXB0E TAB=root@192.168.7.1 WAIT=150 device/scripts/to-bootloader.sh
 #
 # 判据三态：
 #   fastboot（目标 SN 出现）        ⇒ rc=0，打印下一步（并提示 `fastboot reboot-bootloader` 前先核通道独占）
 #   Linux 回来（SSH 可登且 uptime 变小/BCB 已被消费）⇒ rc=10（= 该臂对本核无效，写回结论）
 #   both 都没有（超时）            ⇒ rc=11（先查线/供电，别猜内核）
 #
-# 纪律：设备写入走 scripts/device-lock.sh 串行；fastboot 一律显式 -s $SER（PITFALLS #371）。
+# 纪律：设备写入走 device/scripts/device-lock.sh 串行；fastboot 一律显式 -s $SER（PITFALLS #371）。
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 SER=${SER:-HA2EXB0E}
 TAB=${TAB:-root@192.168.7.1}
 WAIT=${WAIT:-150}
@@ -43,10 +43,10 @@ while [ $# -gt 0 ]; do
 done
 case "$ARM" in auto|psci|bcb) ;; *) echo "--arm 只能是 auto|psci|bcb" >&2; exit 2 ;; esac
 
-. "$ROOT/scripts/lib-hosttools.sh"
+. "$ROOT/device/scripts/lib-hosttools.sh"
 ensure_hosttools --quiet
-[ -n "${FB_BIN:-}" ] || { echo "[to-bl] 找不到 fastboot（见 scripts/lib-hosttools.sh）" >&2; exit 2; }
-. "$ROOT/scripts/lib-device-lock.sh"
+[ -n "${FB_BIN:-}" ] || { echo "[to-bl] 找不到 fastboot（见 device/scripts/lib-hosttools.sh）" >&2; exit 2; }
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 fb_devices_sn() { # 目标 SN 在不在 fastboot 列表里（不进管道，PITFALLS #584）
@@ -61,17 +61,17 @@ linux_up() { timeout -k 2 6 "${SSH_BASE[@]}" 'cut -d. -f1 /proc/uptime' 2>/dev/n
 UP0=$(linux_up)
 if [ -z "$UP0" ]; then
 	if fb_devices_sn; then echo "[to-bl] 设备已在 fastboot（$SER）⇒ 无需重启"; exit 0; fi
-	echo "[to-bl] ❌ 既不在 Linux（ssh 不通）也不在 fastboot ⇒ 先插线/上电（DEVICE/README.md §1.6）" >&2
+	echo "[to-bl] ❌ 既不在 Linux（ssh 不通）也不在 fastboot ⇒ 先插线/上电（device/docs/DEVICE/README.md §1.6）" >&2
 	exit 11
 fi
 echo "[to-bl] 设备在 Linux：uptime=${UP0}s、UTS=$(timeout -k 2 6 "${SSH_BASE[@]}" 'uname -r')"
 
 # ---- 1) 设备侧工具在不在（缺则先部署，幂等）----
 if ! timeout -k 2 6 "${SSH_BASE[@]}" "test -x $DEV_TOOL" 2>/dev/null; then
-	if [ "$DRY" = 1 ]; then echo "[dry] 需先部署设备侧工具：scp scripts/elden-to-bootloader.sh $TAB:$DEV_TOOL"; exit 0; fi
+	if [ "$DRY" = 1 ]; then echo "[dry] 需先部署设备侧工具：scp device/scripts/elden-to-bootloader.sh $TAB:$DEV_TOOL"; exit 0; fi
 	echo "[to-bl] 设备侧工具缺失 ⇒ 部署"
 	timeout -k 3 60 scp -o BatchMode=yes -o ConnectTimeout=8 \
-		"$ROOT/scripts/elden-to-bootloader.sh" "$TAB:$DEV_TOOL" >/dev/null 2>&1 || { echo "[to-bl] 部署失败" >&2; exit 2; }
+		"$ROOT/device/scripts/elden-to-bootloader.sh" "$TAB:$DEV_TOOL" >/dev/null 2>&1 || { echo "[to-bl] 部署失败" >&2; exit 2; }
 	timeout -k 2 10 "${SSH_BASE[@]}" "chmod 755 $DEV_TOOL" || { echo "[to-bl] chmod 失败" >&2; exit 2; }
 fi
 
@@ -112,7 +112,7 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
 	if fb_devices_sn; then
 		echo "[to-bl] ✅ fastboot 上线（$SER，arm=$ARM，用时 $(( WAIT - (deadline - $(date +%s)) ))s）"
 		echo "[to-bl] 下一步：进 fastboot 后先 \`$FB_BIN -s $SER reboot-bootloader\` 让 ABL 重新初始化再灌件（PITFALLS #650）"
-		echo "[to-bl] 收尾提醒：拿到 shell 后立刻 scripts/slot-switch.sh status（槽属性留档，防 retry 抽干 #672）"
+		echo "[to-bl] 收尾提醒：拿到 shell 后立刻 device/scripts/slot-switch.sh status（槽属性留档，防 retry 抽干 #672）"
 		exit 0
 	fi
 	now_up=$(linux_up)

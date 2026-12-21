@@ -1,6 +1,6 @@
 /* cursor-capture.c — screenshot that *includes the cursor* (T127 G4-a, replaces grim).
  *
- * Why this exists (T127 §3.3 / reports/input-sim-feasibility-r77-20261211.md):
+ * Why this exists (T127 §3.3 / device/reports/input-sim-feasibility-r77-20261211.md):
  * `grim` uses wlr-screencopy, whose frames never contain the mouse pointer, so every
  * "光标没画在落点上 / hover 没生效 / 拖拽中状态" verdict came back ambiguous. The
  * upstream answer is ext-image-copy-capture: create_session() with the paint_cursors
@@ -24,7 +24,7 @@
  * refused; 6 unusable buffer constraints (no shm format / zero size); 7 capture
  * failed; 8 write failed.
  *
- * build: scripts/build-cursor-capture.sh [--cross]   (outputs tools/cursor-capture)
+ * build: device/scripts/build-cursor-capture.sh [--cross]   (outputs device/scripts/tools/cursor-capture)
  */
 #define _GNU_SOURCE
 #include <wayland-client.h>
@@ -165,7 +165,7 @@ static int evaluate_constraints(const struct cap *c, uint32_t *w, uint32_t *h,
  * spelling; --selftest checks the group property (every transform has an inverse
  * among the eight) rather than restating a hand-copied table.
  * The semantic match against phoc's DSI output (Transform 270) is NOT verified
- * yet ⇒ 未上机 (see reports/cursor-capture-g4a-20261212.md). */
+ * yet ⇒ 未上机 (see device/reports/cursor-capture-g4a-20261212.md). */
 struct tf_params { int transpose, flip_x, flip_y; };
 
 static struct tf_params tf_params_of(uint32_t tf)

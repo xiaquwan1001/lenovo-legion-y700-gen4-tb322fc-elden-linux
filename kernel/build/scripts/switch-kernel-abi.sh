@@ -14,10 +14,10 @@
 #      并且切换后**验证**（跑模块加载探针），失败自动回滚。
 #
 # 用法：
-#   scripts/switch-kernel-abi.sh --list                     # 看设备上现有哪些 ABI 变体
-#   scripts/switch-kernel-abi.sh --to suspend               # 切到含 suspend 的（vk129）
-#   scripts/switch-kernel-abi.sh --to nosuspend             # 切回不带 suspend 的（vk127）
-#   scripts/switch-kernel-abi.sh --to suspend --check       # 只预检，不动设备
+#   kernel/build/scripts/switch-kernel-abi.sh --list                     # 看设备上现有哪些 ABI 变体
+#   kernel/build/scripts/switch-kernel-abi.sh --to suspend               # 切到含 suspend 的（vk129）
+#   kernel/build/scripts/switch-kernel-abi.sh --to nosuspend             # 切回不带 suspend 的（vk127）
+#   kernel/build/scripts/switch-kernel-abi.sh --to suspend --check       # 只预检，不动设备
 #
 # 变体命名与设备上的资产（2026-10-20 建立）：
 #   suspend    = boot_b-vk129.img + /lib/modules/<UTS>-abi-suspend
@@ -28,7 +28,7 @@
 #   · 两半必须同进同退；任何一步失败都恢复原状。
 #   · 切换后跑探针：modprobe coresight（vk129 下这是原崩溃点，能过=A BI 匹配）。
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 DEV=${DEV:-root@192.168.7.1}
 UTS_FALLBACK=7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty
 TARGET=
@@ -51,8 +51,8 @@ FB_PRESENT() { local d; d=$(timeout 15 fastboot devices 2>&1); [ "${d#*$FB_SERIA
 
 img_for() {
 	case "$1" in
-		suspend)   echo "$ROOT/bootslot-b/boot_b-vk129.img";;
-		nosuspend) echo "$ROOT/bootslot-b/boot_b-vk127.img";;
+		suspend)   echo "$ROOT/device/bootslot-b/boot_b-vk129.img";;
+		nosuspend) echo "$ROOT/device/bootslot-b/boot_b-vk127.img";;
 		*) return 1;;
 	esac
 }
@@ -116,7 +116,7 @@ KO=$(SSH "find $MDIR -name '*.ko' 2>/dev/null | wc -l" | tr -d '\r')
 echo "-- 目标模块树现有 .ko = ${KO:-0}"
 if [ "${KO:-0}" -lt 1000 ]; then
 	echo "❌ 目标模块树不完整（期望 ~1497）⇒ 拒绝切换。"
-	echo "   先把对应模块树部署到 $MDIR（见 archive/20261219-reports-old/vk129-abi-fix-verified-20261020.md §4.3 的四条部署纪律）"
+	echo "   先把对应模块树部署到 $MDIR（见 kernel/build/archive/20261219-reports-old/vk129-abi-fix-verified-20261020.md §4.3 的四条部署纪律）"
 	exit 1
 fi
 

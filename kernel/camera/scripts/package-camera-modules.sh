@@ -1,5 +1,5 @@
 #!/bin/bash
-# package-camera-modules.sh — build out/camera-modules-<KV>.tar.gz from a
+# package-camera-modules.sh — build device/out/camera-modules-<KV>.tar.gz from a
 # `make modules_install` staging dir, including the full dependency closure.
 #
 # Prereq (host):
@@ -11,12 +11,12 @@
 # build (identical vermagic), otherwise insmod/modprobe fails.
 #
 # usage:
-#   STAGE=/tmp/camera-modstage bash scripts/package-camera-modules.sh
+#   STAGE=/tmp/camera-modstage bash kernel/camera/scripts/package-camera-modules.sh
 set -euo pipefail
 export PATH="$HOME/bin:$PATH"
 ROOT=${ROOT:-$HOME/y700-elden}
 STAGE=${STAGE:-/tmp/camera-modstage}
-KV=${KV:-$(cd "$ROOT/linux" && make -s ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- kernelrelease)}
+KV=${KV:-$(cd "$ROOT/kernel/linux" && make -s ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- kernelrelease)}
 MODDIR=$STAGE/lib/modules/$KV
 [ -d "$MODDIR" ] || { echo "no staged modules at $MODDIR"; exit 1; }
 
@@ -33,7 +33,7 @@ done
 sort -u "$list" -o "$list"
 [ -s "$list" ] || { echo "closure empty (modprobe failed?)"; exit 1; }
 
-OUT=$ROOT/out/camera-modules-$KV.tar.gz
+OUT=$ROOT/device/out/camera-modules-$KV.tar.gz
 tmpd=$(mktemp -d); trap 'rm -f "$list"; rm -rf "$tmpd"' EXIT
 n=0
 while read -r ko; do

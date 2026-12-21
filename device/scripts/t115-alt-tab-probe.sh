@@ -3,7 +3,7 @@
 #
 # 为什么有它：设备没有外接键盘（T115 一阶的 H34 人肉验收一直卡在这），但会话里有
 # `wtype`（zwp_virtual_keyboard），它发的键走的是 phoc 的「外接键盘」通路 ⇒ 可以用来
-# 验 phosh 的全局 accelerator。本脚本把整条链固定下来，读数全部落 out/<dir>/。
+# 验 phosh 的全局 accelerator。本脚本把整条链固定下来，读数全部落 device/out/<dir>/。
 #
 # 判据（任一不满足即 rc=1）：
 #   1. 解锁成功（截图平均亮度 > 0.40；锁屏是纯黑时钟页 ≈0.25）
@@ -12,14 +12,14 @@
 #   4. Alt+Tab #2 的截图与 #1 不同（在窗口间步进）——这是 T115 二阶要证的那一面
 #   5. Shift+Alt+Tab 的第 3 张与 #2 不同（反向可用）
 #
-# 用法：scripts/t115-alt-tab-probe.sh [输出子目录名]
+# 用法：device/scripts/t115-alt-tab-probe.sh [输出子目录名]
 # 依赖设备侧：wtype / foot / ImageMagick identify / org.gnome.Shell.Screenshot
 # 注意：会在真机上起两个 foot 窗并在结束时关掉；不改任何包与 dconf。
 set -uo pipefail
-ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-. "$ROOT/scripts/lib-ssh.sh" 2>/dev/null || { echo "缺 scripts/lib-ssh.sh" >&2; exit 2; }
+ROOT=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$ROOT/device/scripts/lib-ssh.sh" 2>/dev/null || { echo "缺 device/scripts/lib-ssh.sh" >&2; exit 2; }
 OUT=${1:-t115-alt-tab-$(date +%Y%m%d-%H%M%S)}
-DIR=$ROOT/out/$OUT
+DIR=$ROOT/device/out/$OUT
 mkdir -p "$DIR"
 UID_=${DEV_UID:-1001}
 UNAME_=${DEV_USER:-xuqianhui1001}

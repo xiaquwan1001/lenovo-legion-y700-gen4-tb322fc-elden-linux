@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""lane-scope-check.py — lane 写者边界的唯一判据（真值表 = versions/lane-scope.tsv）。
+"""lane-scope-check.py — lane 写者边界的唯一判据（真值表 = device/versions/lane-scope.tsv）。
 
-立此件的由来（2026-12-08 仓库重整，reports/reorg-gates-20261208.md §1.2 ⑨）：
+立此件的由来（2026-12-08 仓库重整，device/reports/reorg-gates-20261208.md §1.2 ⑨）：
   「lane 只能写自己白名单内的文件」这条纪律（`.pi/CONCURRENCY.md` §1）此前被 10+ 个派发轮
   各写一份手写正则守着（`grep -rl 'status --porcelain' .pi/plans/*/gate.sh` = 6 个文件，
   `gates/*.sh` 另有副本），互相不一致、每份都随轮次归档而消失；`scripts/lane.sh` 至今 0 处越界检查。
-  本件把判据实现一次，归属/禁区本身落 `versions/lane-scope.tsv`（改判据 = 改表，不改代码）。
+  本件把判据实现一次，归属/禁区本身落 `device/versions/lane-scope.tsv`（改判据 = 改表，不改代码）。
 
 判据（机械，无启发式）：
   1. 改动集合 = `git diff --name-only <base>` ∪ `git status --porcelain -uall` 的路径（重命名按
      「删旧 + 加新」两条算：两个路径都要有授权，故 diff/status 都带 `--no-renames`）。
-  2. 逐条路径按表序取**第一条**命中的 `versions/lane-scope.tsv` 行：
+  2. 逐条路径按表序取**第一条**命中的 `device/versions/lane-scope.tsv` 行：
        `--lane parent`   ⇒ 任意登记行都合法（总管是 main 的唯一写者）；
        `--lane <角色>`   ⇒ 本角色行，或（`--allow` 的派单 glob ∩ 非 ssot 行）合法；
        `ssot` 行 = 硬禁区：`--allow` 开不了，只有 `--lane parent` 能写。
@@ -19,10 +19,10 @@
      用法/环境错（无 git、base 不存在、表不可读）⇒ rc=2。
 
 用法：
-  scripts/lane-scope-check.py                                  # 当前 lane 无授权：任何改动都判红（自查用）
-  scripts/lane-scope-check.py --lane impl-worker --allow 'reports/**,scripts/**'
-  scripts/lane-scope-check.py --lane parent --base origin/main --json
-  scripts/lane-scope-check.py --selftest                       # 3 正 2 负（含「白名单外文件」必红）
+  device/scripts/lane-scope-check.py                                  # 当前 lane 无授权：任何改动都判红（自查用）
+  device/scripts/lane-scope-check.py --lane impl-worker --allow 'reports/**,scripts/**'
+  device/scripts/lane-scope-check.py --lane parent --base origin/main --json
+  device/scripts/lane-scope-check.py --selftest                       # 3 正 2 负（含「白名单外文件」必红）
 退出码：0 = 无越界；1 = 有越界；2 = 判据未核（不是绿）。
 """
 import json
@@ -144,7 +144,7 @@ def judge(path, rows, lane, allow):
             break
     if lane == 'parent':
         if hit is None:
-            return 'unregistered', None, '父会话也在表外：把该路径登记进 versions/lane-scope.tsv 再写'
+            return 'unregistered', None, '父会话也在表外：把该路径登记进 device/versions/lane-scope.tsv 再写'
         return hit.lane, hit, None
     if hit is not None and hit.lane == lane:
         return hit.lane, hit, None
@@ -159,7 +159,7 @@ def judge(path, rows, lane, allow):
                                '（跨路径需求回父会话协调，不得私自扩权）' % owner)
     if any(a.match(path) for a in allow):
         return 'unregistered', None, ('该路径未在归属表登记（--allow 只作旁证，不构成归属）：'
-                                     '父会话先在 versions/lane-scope.tsv 登记 lane 与 glob')
+                                     '父会话先在 device/versions/lane-scope.tsv 登记 lane 与 glob')
     return 'unregistered', None, ('该路径不在本 lane 白名单、也不在任何登记区：'
                                  '若是产物请写本 lane 的登记区；否则交给父会话')
 
@@ -272,8 +272,8 @@ def selftest():
         git(repo, 'checkout', '--', 'reports/r.md')
 
         # --- 负样本 ①：白名单外文件（新增、表里没有）⇒ 必红
-        write('dl-cam/dump.bin', 'blob\n')
-        case('N1 白名单外文件（dl-cam/dump.bin）', 'HEAD', 'impl-worker', ['dl-cam/**'], 1, 'unregistered')
+        write('kernel/camera/dl-cam/dump.bin', 'blob\n')
+        case('N1 白名单外文件（kernel/camera/dl-cam/dump.bin）', 'HEAD', 'impl-worker', ['kernel/camera/dl-cam/**'], 1, 'unregistered')
         os.remove(os.path.join(repo, 'dl-cam', 'dump.bin'))
         # --- 负样本 ②：ssot 硬禁区，即使 --allow 显式列出也必红
         write('TASKS/README.md', 'ssot\nlane 偷改\n')

@@ -8,25 +8,25 @@
 # 同时跑一条**阴性对照**（同一 initrd、去掉 crashkernel=）：kexec_crash_size 必须为 0
 # 且没有 iomem 行 —— 否则判据没有判别力（恒绿），正例读数再多也不能用。
 #
-# 用法：bash scripts/qemu-kdump-crashkernel.sh
-#   IMAGE       默认 out/kernel-r99/obj/arch/arm64/boot/Image（现役/待发 vk189 核）
-#   SRC_INITRD  默认 out/initramfs-slim.cpio.gz（解包后只换 /init，用自带静态 busybox）
-#   OUT         默认 out/kdump-20261214/qemu（串口日志 + REPORT.md 落点）
+# 用法：bash device/scripts/qemu-kdump-crashkernel.sh
+#   IMAGE       默认 device/out/kernel-r99/obj/arch/arm64/boot/Image（现役/待发 vk189 核）
+#   SRC_INITRD  默认 device/out/initramfs-slim.cpio.gz（解包后只换 /init，用自带静态 busybox）
+#   OUT         默认 device/out/kdump-20261214/qemu（串口日志 + REPORT.md 落点）
 #   W           默认 /tmp/kdumpq（临时工作区）
 #   MEM_MB / TIMEOUT / QEMU 可覆盖（默认 4096 / 300 / qemu-system-aarch64）
 #
 # 退出码：0 = 两组判据全绿；1 = 判据不符（含负例不符 / 正例不符）；2 = 缺前置。
 #
-# 实测要点（来自 scripts/qemu-full-chain-smoke.sh 与 archive/20261219-reports-old/qemu-usage-survey-20261112.md）：
+# 实测要点（来自 device/scripts/qemu-full-chain-smoke.sh 与 device/archive/20261219-reports-old/qemu-usage-survey-20261112.md）：
 #   - `-M virt` 必须 cmdline 带 `acpi=off`（本内核无 CONFIG_ACPI ⇒ build_all_zonelists 空指针 panic）。
 #   - 串口判据只能走 `console=ttyAMA0,115200 earlycon=pl011,0x09000000`（设备的 ttyGS0/efifb 在 virt 上不存在）。
 #   - TCG 无 KVM，单轮 ≈ 35 s；`panic=-1` 让 panic 不自动重启，日志留在原地。
 set -euo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-IMAGE=${IMAGE:-$ROOT/out/kernel-r99/obj/arch/arm64/boot/Image}
-SRC_INITRD=${SRC_INITRD:-$ROOT/out/initramfs-slim.cpio.gz}
-OUT=${OUT:-$ROOT/out/kdump-20261214/qemu}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+IMAGE=${IMAGE:-$ROOT/device/out/kernel-r99/obj/arch/arm64/boot/Image}
+SRC_INITRD=${SRC_INITRD:-$ROOT/device/out/initramfs-slim.cpio.gz}
+OUT=${OUT:-$ROOT/device/out/kdump-20261214/qemu}
 W=${W:-/tmp/kdumpq}
 QEMU=${QEMU:-qemu-system-aarch64}
 MEM_MB=${MEM_MB:-4096}

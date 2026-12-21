@@ -1,7 +1,7 @@
 #!/bin/sh
 # openrc-enable.sh — switch the TB322FC (elden) persistent root from the ad-hoc
 # ⛔ RETIRED 2026-11-29（lane C 审计）：Alpine/OpenRC 专用（本脚本目的就是启用 OpenRC）；
-#   现役 Debian 13 trixie 根 = systemd PID1，勿跑。历史沿革见 archive/20261219-reports-old/script-cleanup-audit-20261112.md P2。
+#   现役 Debian 13 trixie 根 = systemd PID1，勿跑。历史沿革见 device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P2。
 # "/init starts every service by hand" model to native Alpine OpenRC.
 #
 # WHY: /init (PID1, a shell) + /usr/local/sbin/start-desktop.sh hand-start
@@ -91,7 +91,7 @@ enable() {
 
 # G1-22/Q24 forensics: a shutdown-runlevel marker so a *clean userland* poweroff
 # can be told apart from a *hard reset* (USB VBUS auto-powers-on, so "it came
-# back" proves nothing).  Canonical source: scripts/elden-powerlog.initd,
+# back" proves nothing).  Canonical source: kernel/power/scripts/elden-powerlog.initd,
 # deployed to /usr/local/sbin/elden-powerlog.initd.
 install_forensics() {
 	if [ -f /usr/local/sbin/elden-powerlog.initd ]; then

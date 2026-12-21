@@ -23,9 +23,9 @@
  *
  * 真值来源（设计，ANDROID-COMPAT.md §2①）：
  *   首选同型号另一单元的 a 槽 Android（Termux:API 转发，见
- *   env-pass/scripts/sensor-send-termux.sh），备选其他安卓设备，兜底 --fake。
+ *   device/env-pass/scripts/sensor-send-termux.sh），备选其他安卓设备，兜底 --fake。
  *
- * 编译：scripts/build-sensord.sh（native + aarch64 static）
+ * 编译：kernel/sensors/scripts/build-sensord.sh（native + aarch64 static）
  */
 #define _POSIX_C_SOURCE 200809L
 #define _DEFAULT_SOURCE

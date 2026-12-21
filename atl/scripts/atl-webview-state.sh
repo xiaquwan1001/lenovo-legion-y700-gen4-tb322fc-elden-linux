@@ -9,14 +9,14 @@
 #   api-impl.jar 一个文件」的单变量 A/B + 阴性对照机判。
 #
 # 用法：
-#   scripts/atl-webview-state.sh --build-prefix  # 从基线树 + 补丁重编（只装 api-impl.jar 一个产物）
-#   scripts/atl-webview-state.sh --build         # 编两枚探针 APK（probe / blank）
-#   scripts/atl-webview-state.sh --run           # 跑三臂（state-baseline / state-fixed / state-blank）
-#   scripts/atl-webview-state.sh --all           # build-prefix + build + run
-#   scripts/atl-webview-state.sh --self-test     # 全离线自检（判据正/负对照 + 坏值必红 + 臂契约 + 单变量）
-#   选项：-o/--out <目录>（默认 out/atl-webview-state-r127-20261217）
-#         --base-prefix <未修前缀>（默认 out/atl-webchrome-client-r121-20261217/prefix，只读）
-#         --base-tree <基线 ATL 源树>（默认 out/atl-webchrome-client-r121-20261217/src/android_translation_layer）
+#   atl/scripts/atl-webview-state.sh --build-prefix  # 从基线树 + 补丁重编（只装 api-impl.jar 一个产物）
+#   atl/scripts/atl-webview-state.sh --build         # 编两枚探针 APK（probe / blank）
+#   atl/scripts/atl-webview-state.sh --run           # 跑三臂（state-baseline / state-fixed / state-blank）
+#   atl/scripts/atl-webview-state.sh --all           # build-prefix + build + run
+#   atl/scripts/atl-webview-state.sh --self-test     # 全离线自检（判据正/负对照 + 坏值必红 + 臂契约 + 单变量）
+#   选项：-o/--out <目录>（默认 device/out/atl-webview-state-r127-20261217）
+#         --base-prefix <未修前缀>（默认 device/out/atl-webchrome-client-r121-20261217/prefix，只读）
+#         --base-tree <基线 ATL 源树>（默认 device/out/atl-webchrome-client-r121-20261217/src/android_translation_layer）
 #         --atl-prefix <已修前缀>（默认 <out>/prefix）
 #         -p/--profile <profile>（默认 lob-remake）
 #         -t/--timeout <秒>（默认 40）
@@ -25,15 +25,15 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
-PATCH_DIR="$REPO_ROOT/patches-userland/atl-webview-state-r127-20261217"
+PATCH_DIR="$REPO_ROOT/atl/patches/atl-webview-state-r127-20261217"
 PATCH="$PATCH_DIR/0001-webview-state-getters.patch"
 PROBE_DIR="$PATCH_DIR/probe"
-ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
-OUT="${ATL_STATE_OUT:-$REPO_ROOT/out/atl-webview-state-r127-20261217}"
-BASE_PREFIX="${ATL_STATE_BASE_PREFIX:-$REPO_ROOT/out/atl-webchrome-client-r121-20261217/prefix}"
-BASE_TREE="${ATL_STATE_BASE_TREE:-$REPO_ROOT/out/atl-webchrome-client-r121-20261217/src/android_translation_layer}"
+ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
+OUT="${ATL_STATE_OUT:-$REPO_ROOT/device/out/atl-webview-state-r127-20261217}"
+BASE_PREFIX="${ATL_STATE_BASE_PREFIX:-$REPO_ROOT/device/out/atl-webchrome-client-r121-20261217/prefix}"
+BASE_TREE="${ATL_STATE_BASE_TREE:-$REPO_ROOT/device/out/atl-webchrome-client-r121-20261217/src/android_translation_layer}"
 SDK="${ATL_PROBE_SDK:-$HOME/android-dev/sdk}"
 pick_build_tools() {
   local d best=""
@@ -307,7 +307,7 @@ do_build_prefix() {
   [ -x "$ART_OUT/bin/dx" ] || die_env "缺 art 的 dx: $ART_OUT/bin/dx"
   mkdir -p "$OUT" || die_env "建不了 $OUT"
 
-  # 1) 源树：从基线树复制一份（基线只读），去掉照抄过来的 build/（里面记着旧绝对路径）
+  # 1) 源树：从基线树复制一份（基线只读），去掉照抄过来的 kernel/cache/build/（里面记着旧绝对路径）
   if [ ! -d "$TREE/src/api-impl" ]; then
     log "复制基线源树 → $TREE"
     mkdir -p "$(dirname "$TREE")" || die_env "建不了 $(dirname "$TREE")"
@@ -346,7 +346,7 @@ do_build_prefix() {
     export PATH="$jvm/bin:$ART_OUT/bin:$PREFIX/bin:$PREFIX/pkgroot/usr/bin:$PATH"
     export PKG_CONFIG_PATH="$PC_DIR:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig"
     export LDFLAGS="-L$PREFIX/lib/x86_64-linux-gnu -L$PREFIX/pkgroot/usr/lib/x86_64-linux-gnu"
-    if [ ! -f build/build.ninja ]; then
+    if [ ! -f kernel/cache/build/build.ninja ]; then
       [ -d build ] && rm -rf build
       meson setup build --prefix="$PREFIX" \
         -Dc_args="-I$PREFIX/pkgroot/usr/include" \
@@ -504,7 +504,7 @@ run_one() { # $1=arm
   # shellcheck disable=SC2086
   env $envspec ATL_PREFIX="$prefix" ATL_P2_OUT="$rundir" \
       timeout -k 10 $((TIMEOUT + 45)) \
-      bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run -t "$TIMEOUT" -p "$PROFILE" "$apk" \
+      bash "$REPO_ROOT/atl/scripts/atl-sandbox.sh" --run -t "$TIMEOUT" -p "$PROFILE" "$apk" \
       > "$rundir/sandbox.out" 2>&1 || run_rc=$?
 
   local logf; logf="$(find "$rundir" -name atl.log -path '*/raw/*' 2>/dev/null | head -1)"

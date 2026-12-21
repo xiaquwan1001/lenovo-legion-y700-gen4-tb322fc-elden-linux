@@ -2,12 +2,12 @@
 # q28-clkdiag.sh — 设备侧**只读**取证：一次冷起后立刻跑，用来区分
 # 「peer(第二路) pclk/INTF 没起来」与「DSI 侧问题」（Q28 下一个单变量）。
 #
-# 判据（见 archive/20261219-reports-old/q28-dpu-intf-next-20261023.md）：
+# 判据（见 kernel/display/archive/20261219-reports-old/q28-dpu-intf-next-20261023.md）：
 #   · disp_cc_mdss_pclk1_clk_src 的 parent/rate 是否与 pclk0 一致
 #   · dsi1(ae96000.dsi) 的 byte_src / pixel_src parent 是否指向自己的 PLL
 #   · 坏发的特征：`ctl 1 reset failure: -22` + `peer command DMA timeout` + DSI 中断 0
 #
-# 用法：ssh root@192.168.7.1 'bash -s' < scripts/q28-clkdiag.sh   （或拷到设备上跑）
+# 用法：ssh root@192.168.7.1 'bash -s' < kernel/display/scripts/q28-clkdiag.sh   （或拷到设备上跑）
 # 输出：/var/tmp/q28-clkdiag-<bootid前8>.txt（好/坏各收一份做对照）
 set -uo pipefail
 BID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null | cut -c1-8)
@@ -37,7 +37,7 @@ done
 dmesg 2>/dev/null | grep -E "command DMA timeout|peer command DMA timeout|reset failure|DSI_PLL_lockfail" | tail -8 >> "$OUT"
 
 sec q32-reset-and-handoff
-# Q32 三判据（archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md §2/§3）：
+# Q32 三判据（device/archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md §2/§3）：
 # ① 本次复位深度：vendor reset 打印是否出现（架构 SYSTEM_RESET 与 POR 内核侧不可区分）
 printf 'vendor_reset_print=%s\n' "$(dmesg 2>/dev/null | grep -c 'SYSTEM_RESET2 vendor reset_type')" >> "$OUT"
 dmesg 2>/dev/null | grep -E 'SYSTEM_RESET2|reset reason|reboot: ' | tail -4 >> "$OUT"

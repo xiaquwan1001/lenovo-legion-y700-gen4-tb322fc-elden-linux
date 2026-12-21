@@ -1,10 +1,10 @@
 #!/bin/bash
 # denial-droidloom-stage.sh — 宿主侧驱动：把 droidloom 67 物料下发到 Denial 根并（可选）跑安装
 # 用法（整笔建议在 device-lock 内）：
-#   scripts/device-lock.sh -w 900 bash scripts/denial-droidloom-stage.sh stage     # 只下发 + 核 sha + dry-run
-#   scripts/device-lock.sh -w 1800 bash scripts/denial-droidloom-stage.sh apply    # stage + apply
-#   scripts/device-lock.sh -w 600 bash scripts/denial-droidloom-stage.sh check     # 只读判据
-#   scripts/device-lock.sh -w 600 bash scripts/denial-droidloom-stage.sh rollback  # 回退
+#   device/scripts/device-lock.sh -w 900 bash droidloom/scripts/denial-droidloom-stage.sh stage     # 只下发 + 核 sha + dry-run
+#   device/scripts/device-lock.sh -w 1800 bash droidloom/scripts/denial-droidloom-stage.sh apply    # stage + apply
+#   device/scripts/device-lock.sh -w 600 bash droidloom/scripts/denial-droidloom-stage.sh check     # 只读判据
+#   device/scripts/device-lock.sh -w 600 bash droidloom/scripts/denial-droidloom-stage.sh rollback  # 回退
 # env：TAB 目标；PKG 设备侧物料目录（默认 /root/droidloom-d67，非 /tmp：本机 /tmp 是 6.9G tmpfs）
 set -u
 TAB=${TAB:-root@192.168.7.1}
@@ -51,9 +51,9 @@ else
   for f in droidloomd droidloom-wayland droidloom-supervisor SHA256SUMS; do
     scp -q "$BINS/$f" "$TAB:$PKG/host-bins/$f" && echo "scp OK host-bins/$f" | tee -a "$R/03-stage.txt"
   done
-  scp -q out/droidloom-67/cell-spec-arm64.json "$TAB:$PKG/cell-spec-arm64.json"
-  scp -q scripts/droidloom-cell-override.sh "$TAB:$PKG/droidloom-cell-override.sh"
-  scp -q scripts/denial-droidloom-install.sh "$TAB:$PKG/denial-droidloom-install.sh"
+  scp -q device/out/droidloom-67/cell-spec-arm64.json "$TAB:$PKG/cell-spec-arm64.json"
+  scp -q droidloom/scripts/droidloom-cell-override.sh "$TAB:$PKG/droidloom-cell-override.sh"
+  scp -q droidloom/scripts/denial-droidloom-install.sh "$TAB:$PKG/denial-droidloom-install.sh"
   echo "scp OK cell-spec-arm64.json / droidloom-cell-override.sh / denial-droidloom-install.sh" | tee -a "$R/03-stage.txt"
 fi
 

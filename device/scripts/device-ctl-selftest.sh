@@ -1,7 +1,7 @@
 #!/bin/bash
 # device-ctl-selftest.sh — device-ctl 的离线自检入口（不碰设备；check-doctor / 提交前跑）
 #
-# 内容 = scripts/device-ctl --selftest（单实现，本文件只做入口与退出码转述）：
+# 内容 = device/scripts/device-ctl --selftest（单实现，本文件只做入口与退出码转述）：
 #   * help / 无参数 / 未知子命令 的 rc 与 usage
 #   * --dry-run 对 tap / grab / boot-bootloader / windows / assert-window / unlock / assert-color 各打印命令
 #   * boot-bootloader 无 --yes ⇒ rc=3
@@ -13,9 +13,9 @@
 #     happy path 的命令序列 scp→sha→mv→sha、--mode/--owner 非法值 rc=2、get 自动建父目录
 #     （离线：scp/ssh 换成 $tmproot/bin 的桩，桩把调用序列记进同一份日志）
 #
-# 用法：bash scripts/device-ctl-selftest.sh [-v]
+# 用法：bash device/scripts/device-ctl-selftest.sh [-v]
 set -u
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 VERBOSE=0
 case "${1:-}" in
 '') : ;;
@@ -25,10 +25,10 @@ case "${1:-}" in
 esac
 
 if [ "$VERBOSE" = 1 ]; then
-	bash "$ROOT/scripts/device-ctl" --selftest
+	bash "$ROOT/device/scripts/device-ctl" --selftest
 	exit $?
 fi
-out=$(bash "$ROOT/scripts/device-ctl" --selftest 2>&1)
+out=$(bash "$ROOT/device/scripts/device-ctl" --selftest 2>&1)
 rc=$?
 if [ "$rc" = 0 ]; then
 	printf '%s\n' "$out" | tail -1

@@ -14,10 +14,10 @@ DPU 主控 `master has incomplete components` ⇒ 整机没有 `card0`。花了�
 
 ## 用法
 
-    scripts/payload-kconfig-coverage.py --check build/replay-20261129/pristine-7.2.15
-    scripts/payload-kconfig-coverage.py --check <tree> --only drivers/gpu/drm   # 只查子树
-    scripts/payload-kconfig-coverage.py --check <tree> --baseline <file>        # ratchet：已知豁免
-    scripts/payload-kconfig-coverage.py --selftest                             # 反作弊（零写盘）
+    kernel/build/scripts/payload-kconfig-coverage.py --check kernel/cache/build/replay-20261129/pristine-7.2.15
+    kernel/build/scripts/payload-kconfig-coverage.py --check <tree> --only drivers/gpu/drm   # 只查子树
+    kernel/build/scripts/payload-kconfig-coverage.py --check <tree> --baseline <file>        # ratchet：已知豁免
+    kernel/build/scripts/payload-kconfig-coverage.py --selftest                             # 反作弊（零写盘）
 
 退出码：0 = 无未编译 .c；1 = 有（逐条列）；2 = 用法/树不存在。
 

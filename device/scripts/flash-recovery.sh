@@ -1,16 +1,16 @@
 #!/bin/bash
 # flash-recovery.sh — 从 Linux 里把镜像写进 recovery 分区（默认 recovery_b），无需 fastboot。
 #
-# 背景（archive/topics/FLASHCTL-2026-10-03.md）：
+# 背景（device/archive/topics/FLASHCTL-2026-10-03.md）：
 #   * 设备 current-slot=b（GPT attribute 实测），recovery 目标 = recovery_b。
 #   * vbmeta_b 已被我们的 avb.key 重签且 Flags=3（verification+hashtree 全关），
 #     且其描述符只覆盖 boot/dtbo，**不含 recovery** → 写 recovery_b 无需再签名。
 #   * 实测两 recovery 分区当前都是原厂（~16 MB ramdisk），TWRP 尚**未**安装。
 #
-# usage: TABLET=root@192.168.7.1 scripts/flash-recovery.sh [img] [--reboot]
+# usage: TABLET=root@192.168.7.1 device/scripts/flash-recovery.sh [img] [--reboot]
 #        img 必填（旧默认 twrp/twrp.img 已删除）
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 TAB=${TABLET:-root@192.168.7.1}
 PART=${RECOVERY_PART:-recovery_b}
 IN=${1:?usage: $0 <recovery.img>}

@@ -10,19 +10,19 @@
 # 极性坑：org.gnome.ScreenSaver **SetActive(true)=熄屏**，SetActive(false)=唤屏（写反会让 App
 # 在熄屏态跑，phosh 不合成 ⇒ 零 GPU 负载，白测）。
 #
-# usage: scripts/gui-stress.sh [seconds]     默认 600；主机侧请再套一层 timeout
+# usage: device/scripts/gui-stress.sh [seconds]     默认 600；主机侧请再套一层 timeout
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 SECS=${1:-600}
 TAB=${TAB:-root@192.168.7.1}
-OUT=logs/gui-stress-$(date +%Y%m%d-%H%M%S); mkdir -p "$OUT"
-S() { timeout "${2:-60}" scripts/device-lock.sh ssh -o StrictHostKeyChecking=no "$TAB" "$1"; }
+OUT=device/logs/gui-stress-$(date +%Y%m%d-%H%M%S); mkdir -p "$OUT"
+S() { timeout "${2:-60}" device/scripts/device-lock.sh ssh -o StrictHostKeyChecking=no "$TAB" "$1"; }
 
 # 本脚本会**占用平板屏幕**（反复点亮/熄灭 + 在桌面起窗口）。主机侧被 timeout/Ctrl-C 杀掉时，
 # 设备侧那个循环不会自己死 —— 2026-10-09 就是这样把用户的平板留在「反复亮暗 + foot 刷 tick」
 # 的状态被人当场抓住（PITFALLS #149）。所以：① 开跑前预告（可 Ctrl-C）；② trap 兜底清设备侧。
 cleanup() {
-	timeout 25 scripts/device-lock.sh ssh -o StrictHostKeyChecking=no "$TAB" \
+	timeout 25 device/scripts/device-lock.sh ssh -o StrictHostKeyChecking=no "$TAB" \
 		'pkill -9 -f "dev[-]stress"; for c in foot footclient btop chromium; do pkill -9 -x $c; done' \
 		>/dev/null 2>&1 || true
 	echo "[stress] 设备侧已清理（屏幕/窗口归还用户）"
@@ -68,9 +68,9 @@ echo "DONE rounds=$i"
 EOS
 
 S "mkdir -p /root/gui-stress" || exit 1
-timeout 60 scripts/device-lock.sh scp -q -o StrictHostKeyChecking=no "$OUT/dev-stress.sh" "$TAB:/root/gui-stress/dev-stress.sh" || exit 1
+timeout 60 device/scripts/device-lock.sh scp -q -o StrictHostKeyChecking=no "$OUT/dev-stress.sh" "$TAB:/root/gui-stress/dev-stress.sh" || exit 1
 echo "[stress] 设备侧前台跑（PATHCHECK 先行），输出 -> $OUT/stress.log"
-timeout -k 15 $((SECS + 180)) scripts/device-lock.sh ssh -o StrictHostKeyChecking=no "$TAB" \
+timeout -k 15 $((SECS + 180)) device/scripts/device-lock.sh ssh -o StrictHostKeyChecking=no "$TAB" \
 	"SECS=$SECS timeout -k 15 $((SECS + 150)) sh /root/gui-stress/dev-stress.sh" 2>&1 | tee "$OUT/stress.log"
 rc=${PIPESTATUS[0]}
 echo "[stress] rc=$rc（2=PATHCHECK 没过，不产出『没复现』结论）"

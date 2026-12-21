@@ -1,24 +1,24 @@
 #!/bin/bash
 # osk-flows.sh — 把 phosh/Stevia 侧四件「真人手指」验收改成**机器判据**（T55 / T49 / T58 / T28）
-# 自检：scripts/osk-flows-selftest.sh（`--selftest` 会 exec 到它）；判据细节：archive/20261219-reports-old/osk-flows-20261201.md
+# 自检：phosh/scripts/osk-flows-selftest.sh（`--selftest` 会 exec 到它）；判据细节：phosh/archive/20261219-reports-old/osk-flows-20261201.md
 #
 # 为什么要这个脚本：`TASKS/NEXT.md` 里 T55/T49/T58/T28 的余项都写着「需真手指 / 需人」。
 # 但 `reports/` 里已经有两条实测改变了这件事：
-#   ① 注入触摸**点不动宿主 OSK（layer-shell）上的键**（#755 / archive/20261219-reports-old/device-automation-inventory-20261130.md §G3），
+#   ① 注入触摸**点不动宿主 OSK（layer-shell）上的键**（#755 / device/archive/20261219-reports-old/device-automation-inventory-20261130.md §G3），
 #      所以「拿坐标盲点 OSK 键」永远只能靠人；
-#   ② 但 **AT-SPI 的 DoAction 能按名字点 Stevia 的键**（archive/20261219-reports-old/atspi-probe-20261130.md §4：
+#   ② 但 **AT-SPI 的 DoAction 能按名字点 Stevia 的键**（phosh/archive/20261219-reports-old/atspi-probe-20261130.md §4：
 #      锁屏数字键 = `button|点击`，就是这么点的；DoAction 实测返回 true）。
 # ⇒ 语义动作（AT-SPI）+ 控件文本读数（靶子件 `--dump`）能把这四件改成可判红的 check。
-# 本脚本因此**不**用坐标盲点当判据（AGENT-OPS §3），一切设备访问经 scripts/device-ctl。
+# 本脚本因此**不**用坐标盲点当判据（AGENT-OPS §3），一切设备访问经 device/scripts/device-ctl。
 #
 # 用法（宿主侧运行）：
-#   scripts/osk-flows.sh --help                        # 完整说明
-#   scripts/osk-flows.sh all                           # 默认 = --dry-run：只打印将执行的 device-ctl 调用
-#   scripts/osk-flows.sh --go backspace                # 真跑 T55（会起一个自己的临时输入框，跑完关掉）
-#   scripts/osk-flows.sh --go all --json
-#   scripts/osk-flows.sh --selftest                    # 纯离线自检（device-ctl / a11y 全换桩，绝不连设备）
+#   phosh/scripts/osk-flows.sh --help                        # 完整说明
+#   phosh/scripts/osk-flows.sh all                           # 默认 = --dry-run：只打印将执行的 device-ctl 调用
+#   phosh/scripts/osk-flows.sh --go backspace                # 真跑 T55（会起一个自己的临时输入框，跑完关掉）
+#   phosh/scripts/osk-flows.sh --go all --json
+#   phosh/scripts/osk-flows.sh --selftest                    # 纯离线自检（device-ctl / a11y 全换桩，绝不连设备）
 #
-# 四项判据（逐项细节、判红理由、假绿风险、需人清单 = archive/20261219-reports-old/osk-flows-20261201.md）：
+# 四项判据（逐项细节、判红理由、假绿风险、需人清单 = phosh/archive/20261219-reports-old/osk-flows-20261201.md）：
 #   backspace T55   一次「删除动作」恰好删 1 个字符：靶子里 'abcde' → 'abcd'，第二次删除再 −1，
 #                   且正文里不得出现字面 'KEY_BACKSPACE'（stevia#127 那一面）。
 #                   ⚠ 判的是**删除语义**（OSK ⌫ 经 layout/0006 走的就是同一条 delete_surrounding_text）；
@@ -31,11 +31,11 @@
 #                   ⚠ **不含真人口述**：那一段仍需人（或 --use-bridge 灌 fixture wav）。
 #   popup     T28   本机**判不了** ⇒ 固定 SKIP 并点名仍需人：可视层要在真会话里独占 IM 座位，
 #                   而 phoc 恒把 IM 中继给 Stevia，停 OSK 会让 gnome-session 判必需组件失败
-#                   （archive/20261219-reports-old/phoc-ime-popup-visible-20261129.md §2.3）。
+#                   （ime/archive/20261219-reports-old/phoc-ime-popup-visible-20261129.md §2.3）。
 #
 # 退出码：0 = 跑完且无 FAIL（允许 SKIP）；1 = 任一 FAIL；2 = 用法错；
 #         3 = 前置缺失（device-ctl / AT-SPI 实现件不在位，或 --go 后设备不可达）。
-# 日志：out/osk-flows/<ts>/{main.log,<flow>.log,plan.txt,uiclick.c,keypad-{pre,menu,post}.json}
+# 日志：device/out/osk-flows/<ts>/{main.log,<flow>.log,plan.txt,uiclick.c,keypad-{pre,menu,post}.json}
 #
 # 纪律：
 #   * 一切设备访问经 $DEVICE_CTL 的**现成**子命令：wait-ssh / ssh / grab / windows / assert-window /
@@ -46,15 +46,15 @@
 #     —— 用户那扇 mpv 窗不归本脚本管（app-id 白名单式匹配，见 kill_target）。
 #
 # 环境覆盖（验收用的接缝；正常跑不需要设）：
-#   DEVICE_CTL=<path>             被调用的 device-ctl（默认 scripts/device-ctl；自检时指桩）
-#   ATSPI_PROBE=<path>            语义点选实现（默认 scripts/atspi-probe.sh；--apply 才真发 DoAction）
+#   DEVICE_CTL=<path>             被调用的 device-ctl（默认 device/scripts/device-ctl；自检时指桩）
+#   ATSPI_PROBE=<path>            语义点选实现（默认 phosh/scripts/atspi-probe.sh；--apply 才真发 DoAction）
 #   STEVIA_A11Y=auto|enabled      设备上 phosh-osk-stevia 是否注册了 AT-SPI（现值需现读，见报告 §2）；
 #                                 非 enabled ⇒ keypad 判不了 ⇒ SKIP
 #   OSK_FLOWS_TARGET=<设备路径>    靶子件在设备上的路径（默认 /usr/local/bin/elden-osk-flow-target）
-#   OSK_FLOWS_TARGET_SRC=<本地路径> 靶子源件（默认 packaging/elden-userland/files/usr/local/bin/…）
+#   OSK_FLOWS_TARGET_SRC=<本地路径> 靶子源件（默认 device/packaging/elden-userland/files/usr/local/bin/…）
 #   OSK_FLOWS_AUTO_INSTALL=1      靶子缺失时用 device-ctl put 自动装（默认 0 ⇒ SKIP 并打印装它的命令）
-#   OSK_FLOWS_OUT=<dir>           日志根（默认 out/osk-flows）
-#   OSK_FLOWS_SELFTEST=<path>     自检脚本（默认 scripts/osk-flows-selftest.sh）
+#   OSK_FLOWS_OUT=<dir>           日志根（默认 device/out/osk-flows）
+#   OSK_FLOWS_SELFTEST=<path>     自检脚本（默认 phosh/scripts/osk-flows-selftest.sh）
 #   POPUP_PROBE=<path>            T28 探针件（只用于 --print-popup-plan 打印人工命令）
 #   OSK_FLOWS_CLICK_ABS_X/Y       真指针点击的标定值（先跑 --print-click-calib；未设 ⇒ completion SKIP）
 #   OSK_FLOWS_CLICK_HOLD_MS / OSK_FLOWS_CLICK_PRE_CMD   点击节奏 / 点击前的一条设备命令（保屏不 dim 等）
@@ -67,15 +67,15 @@
 set -uo pipefail
 
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 
-DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
-PROBE=${ATSPI_PROBE:-$ROOT/scripts/atspi-probe.sh}
-POPUP_PROBE=${POPUP_PROBE:-$ROOT/patches-userland/phoc-ime-popup-20261129/probe/popup-probe}
+DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
+PROBE=${ATSPI_PROBE:-$ROOT/phosh/scripts/atspi-probe.sh}
+POPUP_PROBE=${POPUP_PROBE:-$ROOT/ime/patches/phoc-ime-popup-20261129/probe/popup-probe}
 TARGET_DEV=${OSK_FLOWS_TARGET:-/usr/local/bin/elden-osk-flow-target}
-TARGET_SRC=${OSK_FLOWS_TARGET_SRC:-$ROOT/packaging/elden-userland/files/usr/local/bin/elden-osk-flow-target}
+TARGET_SRC=${OSK_FLOWS_TARGET_SRC:-$ROOT/device/packaging/elden-userland/files/usr/local/bin/elden-osk-flow-target}
 STEVIA_A11Y=${STEVIA_A11Y:-auto}
-RUNROOT=${OSK_FLOWS_OUT:-$ROOT/out/osk-flows}
+RUNROOT=${OSK_FLOWS_OUT:-$ROOT/device/out/osk-flows}
 TARGET_MIN_BYTES=${OSK_FLOWS_TARGET_MIN_BYTES:-2000}
 
 # 节奏（设备侧注入设备每次 UI_DEV_CREATE/DESTROY 有 400 ms 建立 + 120 ms 收尾；连拍别小于 1 s）
@@ -85,12 +85,12 @@ SETTLE_ACTION=${SETTLE_ACTION:-1.5}
 SETTLE_POLL_STEP=${SETTLE_POLL_STEP:-1}
 SETTLE_ACTION_MAX=${SETTLE_ACTION_MAX:-6}
 
-# T55 判据常数（「为什么不会恒 PASS」= archive/20261219-reports-old/osk-flows-20261201.md §T55）
+# T55 判据常数（「为什么不会恒 PASS」= phosh/archive/20261219-reports-old/osk-flows-20261201.md §T55）
 BACKSPACE_INITIAL=${BACKSPACE_INITIAL:-abcde}
 BACKSPACE_EXPECTED_AFTER=${BACKSPACE_EXPECTED_AFTER:-abcd}
 BACKSPACE_LITERAL=${BACKSPACE_LITERAL:-KEY_BACKSPACE}
 
-# T49 判据常数（2026-12-01 上机重定口径，见 archive/20261219-reports-old/osk-t49-keypad-roundtrip-20261201.md）：
+# T49 判据常数（2026-12-01 上机重定口径，见 phosh/archive/20261219-reports-old/osk-t49-keypad-roundtrip-20261201.md）：
 #   * **起点就是数字面板**（靶子 purpose=digits ⇒ OSK 直接出 PosKeypad）：pre 断言 = 可见数字键 ≥ KEYPAD_PRE_MIN。
 #     旧口径「进入前数字键应 0 个」实测永不成立（pre 恒 10）⇒ 换成下面这条真回程。
 #   * **回程要有「真的离开过」的证据**：先点 ABC（切字母 deck），字母 deck 上可见数字键必须 = 0，
@@ -105,7 +105,7 @@ KEYPAD_PRE_MIN=${KEYPAD_PRE_MIN:-10}
 KEYPAD_DIGIT_MIN=${KEYPAD_DIGIT_MIN:-1}
 
 # 真指针点击标定值（grim 帧 3040x1902 = 物理像素；换算 px=3·Y_logical、py=3·(1013−X_logical)，
-# 实测自 archive/20261219-reports-old/stevia-127-trace-20261201.md §3.1）。不做静态坐标表（#769）。
+# 实测自 phosh/archive/20261219-reports-old/stevia-127-trace-20261201.md §3.1）。不做静态坐标表（#769）。
 CLICK_ABS_X=${OSK_FLOWS_CLICK_ABS_X:-}
 CLICK_ABS_Y=${OSK_FLOWS_CLICK_ABS_Y:-}
 CLICK_HOLD_MS=${OSK_FLOWS_CLICK_HOLD_MS:-80}
@@ -128,7 +128,7 @@ usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\
 
 die_usage() {
 	echo "osk-flows: $*" >&2
-	echo "用法：scripts/osk-flows.sh [--dry-run|--go] [--json] [--list] <backspace|keypad|completion|popup|all>" >&2
+	echo "用法：phosh/scripts/osk-flows.sh [--dry-run|--go] [--json] [--list] <backspace|keypad|completion|popup|all>" >&2
 	exit 2
 }
 
@@ -160,7 +160,7 @@ for a in "$@"; do
 done
 
 if [ "$SELFTEST_MODE" = 1 ]; then
-	exec bash "${OSK_FLOWS_SELFTEST:-$ROOT/scripts/osk-flows-selftest.sh}"
+	exec bash "${OSK_FLOWS_SELFTEST:-$ROOT/phosh/scripts/osk-flows-selftest.sh}"
 fi
 
 if [ "$LIST_ONLY" = 1 ]; then
@@ -326,7 +326,7 @@ target_committed() { # target_committed <dump输出> -> 最近一次提交上屏
 # 断言只用「恰好 −1 字节」与「变长了」两种单调量，单位在结论里逐字写明。
 byte_len() { printf '%s' "$1" | wc -c | tr -dc '0-9'; }
 
-# 语义动作：AT-SPI DoAction(0)（--apply 真发）。安全闸在 scripts/atspi-probe.py：
+# 语义动作：AT-SPI DoAction(0)（--apply 真发）。安全闸在 phosh/scripts/atspi-probe.py：
 # app 不在白名单 ⇒ rc=3；无匹配 ⇒ 4；bus 不通 ⇒ 5；节点无动作 ⇒ 6（全部原样透传）。
 action_fire() { # action_fire <名字> [app]
 	local name=$1 app=${2:-phosh-osk-stevia} out rc=0
@@ -426,7 +426,7 @@ PYKEYPAD
 }
 
 # 真指针点击的源件（内嵌）：本机 `ydotool click` 是**静默空操作**（rc=0 但不发 POINTER_BUTTON，
-# archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §3.2），所以自建 uinput 指针。
+# device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §3.2），所以自建 uinput 指针。
 # ★2026-12-01 实测更正：**绝对指针（EV_ABS）在这台机器上落点不可控** —— libinput 实测
 # `ABS 506/1013` 被映射成 49.9 mm（x 量程实际约 10240、y 约 4032，与 absinfo 无关），
 # 四个候选组合全部点不到靶子。改用 `gtk4-row-probe.sh` 已验证 5/5 的**相对指针（EV_REL）**：
@@ -435,10 +435,10 @@ write_uiclick_c() {
 	cat >"$1" <<'CEOF'
 /* uiclick — one relative-pointer BTN_LEFT press/release through /dev/uinput.
  * Why not ydotool click: on this tablet it returns 0 while emitting no POINTER_BUTTON
- * event at all (archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §3.2).
+ * event at all (device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §3.2).
  * Why REL and not ABS: measured 2026-12-01 — ABS values are rescaled by the stack
  * (506/1013 landed at 49.9 mm), so absolute landing spots are not reproducible.
- * Rel shape mirrors scripts/gtk4-row-probe.sh (proven 5/5 on this device).
+ * Rel shape mirrors device/scripts/gtk4-row-probe.sh (proven 5/5 on this device).
  * usage: uiclick LOGICAL_X LOGICAL_Y [hold_ms]   (logical = grim px / scale)
  */
 #include <fcntl.h>
@@ -589,7 +589,7 @@ calib_entry_center() { # 起靶子 → 截图 → 找洋红包围盒 → 打印 
 	# 顺序很重要：**先截再关**（靶子关了洋红就没了）
 	rm -f "$png"
 	dctl grab "$png" >/dev/null 2>&1 || {
-		echo "（没拿到 ENTRY_CENTER：grim 取帧失败；屏可能熄了，先 scripts/wake-screen.sh）"
+		echo "（没拿到 ENTRY_CENTER：grim 取帧失败；屏可能熄了，先 kernel/power/scripts/wake-screen.sh）"
 		kill_target "$app" >/dev/null 2>&1 || true
 		return 1
 	}
@@ -1009,13 +1009,13 @@ T28 的「可视层（屏上真的出现 popup）」与 T3「text_input_rectangl
   1) IM 座位同一时刻只允许一个 input_method，phoc 恒把它中继给 phosh-osk-stevia；
      跑 popup 探针要让探针独占座位，而停 OSK 会让 gnome-session 判必需组件失败
      （sm.puri.OSK0.desktop respawning too quickly → Unrecoverable failure in required component）
-     = archive/20261219-reports-old/phoc-ime-popup-visible-20261129.md §2.3 + 其 crash-journal.log；
+     = ime/archive/20261219-reports-old/phoc-ime-popup-visible-20261129.md §2.3 + 其 crash-journal.log；
   2) 可视层的像素阳性对照目前只有**嵌套 phoc 会话**有（n-popup3.png 洋红 58816 px vs n-popup3 之前 0 px）；
      真桌面会话两次 grim md5 相同 = 屏上无 popup —— 那正是 T28 未闭合的那一半，不能反过来当 PASS 判据；
   3) T3 的 text_input_rectangle 与 popup 的 x/y 同源（focused surface 是 layer-shell ⇒ update_position 早退，
-     archive/20261219-reports-old/phoc-ime-popup-visible-20261129.md §1.3），同样要「探针独占座位」才观测得到。
+     ime/archive/20261219-reports-old/phoc-ime-popup-visible-20261129.md §1.3），同样要「探针独占座位」才观测得到。
 ⇒ 仍需人 / 需一次可重启的设备窗：停 Stevia 让探针独占 IM 座位（或按该报告 §4 给 phoc 加「不向 OSK 发 im.activate」的调试开关），
-   判据 = 探针日志 T2-EVIDENCE / T3-EVIDENCE + 全帧洋红像素计数 > 0（确切命令：bash scripts/osk-flows.sh --go popup 后看 plan-popup.txt）。
+   判据 = 探针日志 T2-EVIDENCE / T3-EVIDENCE + 全帧洋红像素计数 > 0（确切命令：bash phosh/scripts/osk-flows.sh --go popup 后看 plan-popup.txt）。
 EOF
 }
 
@@ -1039,7 +1039,7 @@ flow_popup() {
 print_click_calib() {
 	cat <<EOF
 # 真指针点击标定（completion 项用；口径 = grim 落盘 PNG 的物理像素，grim 帧 3040x1902）
-# 换算（实测自 archive/20261219-reports-old/stevia-127-trace-20261201.md §3.1；Transform 90 / Scale 3）：
+# 换算（实测自 phosh/archive/20261219-reports-old/stevia-127-trace-20261201.md §3.1；Transform 90 / Scale 3）：
 #     ABS_X = X_logical = 1013 - (grim_py / 3)
 #     ABS_Y = Y_logical = grim_px  / 3
 # 步骤：
@@ -1050,7 +1050,7 @@ bash $SELF --go completion --print-click-calib
 #   3) 带标定值真跑：
 OSK_FLOWS_CLICK_ABS_X=<X> OSK_FLOWS_CLICK_ABS_Y=<Y> bash $SELF --go completion
 # 为什么不做静态坐标表：#769 —— Scale 3.0 + Transform 90 下小目标必错，且注入设备每次重建的
-# calibration 未定因 ⇒ 落点只能现标定（与 scripts/gtk4-row-probe.sh「行中心不做静态表」同源）。
+# calibration 未定因 ⇒ 落点只能现标定（与 device/scripts/gtk4-row-probe.sh「行中心不做静态表」同源）。
 EOF
 }
 
@@ -1165,10 +1165,10 @@ printf '%s\n' "$out" >>"$LOG"
 # 锁屏时它仍报 "already unlocked"，于是 `wtype`/`ydotool` 的注入全落到锁屏上，T55 判成「删了 0 字节」）。
 # 判据不看 LockedHint，看**有没有 toplevel**：锁屏/空闲态下 `wlrctl toplevel list` 为空。
 # 先叫醒（熄屏时 phoc 不出帧、也没有键盘焦点；`dctl unlock` 靠 LockedHint，熄屏态它恒报 already unlocked）
-# ⚠ `scripts/wake-screen.sh` 是**设备侧**脚本（读 /sys/class/drm + 用设备上的 ydotool）：在宿主机直接 `bash`
+# ⚠ `kernel/power/scripts/wake-screen.sh` 是**设备侧**脚本（读 /sys/class/drm + 用设备上的 ydotool）：在宿主机直接 `bash`
 #   它只会静默失败（2026-12-01 实测 rc=3、但设备屏幕亮着）⇒ 必须远程跑部署件 `/usr/local/bin/elden-wake`，
 #   并显式给 XDG_RUNTIME_DIR（ssh 继承的是 /run/user/0，会让 grim 找不到合成器）。
-if [ -x "$ROOT/scripts/wake-screen.sh" ]; then
+if [ -x "$ROOT/kernel/power/scripts/wake-screen.sh" ]; then
 	dsh "XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=${WAYLAND_DISP:-wayland-0} sh /usr/local/bin/elden-wake --quiet" >>"$LOG" 2>&1 ||
 		printf '%s\n' '警告：设备侧 elden-wake 缺失/失败（继续）' >>"$LOG"
 fi

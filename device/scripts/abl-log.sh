@@ -7,12 +7,12 @@
 # → `Start EBS` 交棒。**无持久化**：每次新启动重写，掉电/复位后即丢。
 #
 # 用法：
-#   scripts/abl-log.sh                 # 输出最近一次启动的 ABL 日志（默认 stdout）
-#   scripts/abl-log.sh -o /tmp/abl.txt # 落盘
-#   scripts/abl-log.sh -g FF300000     # 只看匹配行（grep -a）
-#   scripts/abl-log.sh -i /var/log/elden-abl/1797180333-0ce0f586.img   # 解析**已落盘的本地镜像**
+#   device/scripts/abl-log.sh                 # 输出最近一次启动的 ABL 日志（默认 stdout）
+#   device/scripts/abl-log.sh -o /tmp/abl.txt # 落盘
+#   device/scripts/abl-log.sh -g FF300000     # 只看匹配行（grep -a）
+#   device/scripts/abl-log.sh -i /var/log/elden-abl/1797180333-0ce0f586.img   # 解析**已落盘的本地镜像**
 #                                      # （设备侧 abl-dump 每次启动自己 dump；见 T134/PITFALLS #926）
-#   RDEV=root@192.168.7.1 scripts/abl-log.sh
+#   RDEV=root@192.168.7.1 device/scripts/abl-log.sh
 #
 # 判据类用法（UEFI 线）：`fastboot boot` 交棒失败后**设备会回落 stock Android**，
 # 那次回落就是一次新启动 ⇒ **失败那次的 ABL 日志被覆盖，抓不到**。

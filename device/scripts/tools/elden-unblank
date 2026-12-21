@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """elden-unblank — 用户活动时唤醒输出（phosh 没有 shell 侧 unblank 路径的补偿件）。
 
-背景（取证见 `archive/20261219-reports-old/power-key-wake-triage-20261202.md`）：
+背景（取证见 `kernel/power/archive/20261219-reports-old/power-key-wake-triage-20261202.md`）：
   phosh 0.59 `src/screen-saver-manager.c` 的 `on_power_button_pressed()` 在**按下**分支什么都不做
   （注释："Press already unblanks since presence status changes due to key press"），而 phosh 里
   没有任何消费者在 presence 变化时调 `SetActive(false)` —— 那份代码在 GNOME Shell 的 `screenShield.js`，

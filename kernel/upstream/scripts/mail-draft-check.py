@@ -8,7 +8,7 @@
      Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 
 时，续行上的收件人**会被静默丢掉**（dry-run 只报「收件人合计: 4 个」而不报错）。
-`archive/20261219-reports-old/upstream-status-20261113.md` 里「dry-run 已过」只核了行数与 ASCII，没核收件人集合。
+`device/archive/20261219-reports-old/upstream-status-20261113.md` 里「dry-run 已过」只核了行数与 ASCII，没核收件人集合。
 
 本工具不做发送，只比对三种视角：
   A. RFC 合规解析（`email.message_from_bytes`，认折行）——「本该发给谁」；
@@ -18,7 +18,7 @@
 A ≠ B ⇒ **FAIL**（会被静默漏发）。
 
 ★ 2026-12-06（第二十九轮 lane a）修掉「空绿」：
-  本仓 `out/mail-*/ping-*.txt` 这类草稿把 `STATUS:`/`系列 =`/链接放在最前面，真首部夹在两条
+  本仓 `device/out/mail-*/ping-*.txt` 这类草稿把 `STATUS:`/`系列 =`/链接放在最前面，真首部夹在两条
   `======` 分隔线之间。旧的 check() 在这种件上 RFC 解析得到 0 收件人 ⇒ 走「缺 To:」分支打 SKIP，
   退出码 0 —— 4 封 ping 草稿的绿是**空绿**。现在：RFC 解析拿不到 To/Cc 时退「首部块扫描」
   （`header_block()`），并且**缺 To 的草稿一律 FAIL 而不是 SKIP**；只有「首部块里连 To/Cc/
@@ -27,9 +27,9 @@ A ≠ B ⇒ **FAIL**（会被静默漏发）。
   `§FACTS`/`§GATES` 中文注记不会被当成正文非 ASCII 误红。
 
 用法：
-    scripts/mail-draft-check.py <draft.txt> [...]      # 退出码 0 = 全绿；1 = 有 FAIL
-    scripts/mail-draft-check.py --quiet ...            # 只打 FAIL/WARN 行
-    scripts/mail-draft-check.py --self-test            # 自检（含「缺 To 必红」「折行 Cc 必被看见」NEG）
+    kernel/upstream/scripts/mail-draft-check.py <draft.txt> [...]      # 退出码 0 = 全绿；1 = 有 FAIL
+    kernel/upstream/scripts/mail-draft-check.py --quiet ...            # 只打 FAIL/WARN 行
+    kernel/upstream/scripts/mail-draft-check.py --self-test            # 自检（含「缺 To 必红」「折行 Cc 必被看见」NEG）
 """
 import argparse
 import email

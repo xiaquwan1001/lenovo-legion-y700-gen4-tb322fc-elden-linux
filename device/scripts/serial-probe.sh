@@ -6,8 +6,8 @@
 # 本脚本：先杀掉所有 ttyACM 读者 → 独占打开 → 发一个换行 → 抓 N 秒原始输出。
 #
 # 用法（需要 root 或 dialout 组）：
-#   sudo bash scripts/serial-probe.sh [秒数]        # 默认 6 s
-#   sudo bash scripts/serial-probe.sh 15 /dev/ttyACM0
+#   sudo bash device/scripts/serial-probe.sh [秒数]        # 默认 6 s
+#   sudo bash device/scripts/serial-probe.sh 15 /dev/ttyACM0
 set -uo pipefail
 SECS=${1:-6}
 PORT=${2:-/dev/ttyACM0}

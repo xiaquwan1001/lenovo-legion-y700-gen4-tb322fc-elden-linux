@@ -2,7 +2,7 @@
 # ⛔ RETIRED 2026-11-29（lane C 审计）：本脚本为 Alpine/OpenRC 根专用（/etc/init.d/qbootctl +
 #   rc-update/rc-service）。现役 Debian 13 trixie 根（systemd PID1）无 apk/OpenRC，`[ -e /etc/init.d/qbootctl ]`
 #   第一步即 exit 1；槽标记由 distro 的 qbootctl.service 负责（`qbootctl -m b`，见 PITFALLS #126 与
-#   archive/20261219-reports-old/script-cleanup-audit-20261112.md P1）。Debian 根新建后勿再跑本脚本。
+#   device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P1）。Debian 根新建后勿再跑本脚本。
 # fix-ab-mark-successful.sh — 让设备每次启动都把自己所在的 A/B 槽标记为「启动成功」。
 #
 # 为什么（2026-10-11 实测，PITFALLS #181）：
@@ -17,14 +17,14 @@
 #
 # 2026-11-22 重写（现役根是 Debian/systemd，不是 Alpine/OpenRC）：
 #   · 运行期逻辑收进本脚本的 `--mark-once`（被 systemd 单元
-#     rootfs/debian/units-extra/ab-mark-successful.service 调用），单元本身不再内联
+#     device/rootfs/debian/units-extra/ab-mark-successful.service 调用），单元本身不再内联
 #     `/bin/sh -c '…'`（旧版把 sed 正则 + python3 调用塞进 ExecStart 的引号层里，
 #     既无法 `systemd-analyze verify` 细看，也把错误全吞在 `|| true` 后面）。
 #   · 槽位判据改为 **`qbootctl -a` 的 active 槽**。旧版读 /proc/cmdline 的
 #     `androidboot.slot_suffix`：那个值烤死在 boot.img 头里（PITFALLS #601），
 #     从 boot_a 起来也照样显示 `_b` ⇒ 会给错的槽置成功、真槽继续扣 retry。
 #   · 不再写 LUN4 的 GPT 属性（旧版 `slot-attr.py --device /dev/sde --allow-wrong-lun`）：
-#     `--allow-wrong-lun` 恰好**关掉**了「LUN 不对就拒写」的自检（scripts/slot-attr.py
+#     `--allow-wrong-lun` 恰好**关掉**了「LUN 不对就拒写」的自检（device/scripts/slot-attr.py
 #     :403/:431），而现役 Debian 根**没有 python3**（PITFALLS #525/#400 同族；#690 是 psci 钩子，别再引）⇒ 那一段在本机
 #     从来是静默 no-op。retry 补写降级为显式 `--retry-topup`（见下）。
 #   · 失败可见：`--mark-once` 写后**读回校验**，不调用 `|| true`；失败 rc≠0 ⇒
@@ -44,7 +44,7 @@
 #     ab-mark-successful --uninstall        # 回退：停用并删单元（不碰 distro qbootctl.service）
 #     ab-mark-successful --alpine-install   # 历史路径（Alpine/OpenRC 根）
 #   主机侧（从仓库跑）：
-#     sh scripts/fix-ab-mark-successful.sh --install
+#     sh device/scripts/fix-ab-mark-successful.sh --install
 #
 # 回退：`--uninstall`（单元与软链删除；distro `qbootctl.service` 仍在 ⇒ 语义不丢）。
 #       再往上一级回退 = 该根重建（本单元不写 GPT、不写 misc，破坏面为零）。
@@ -205,7 +205,7 @@ do_install() {
 	command -v systemctl >/dev/null 2>&1 || die "不是 systemd 根（用 --alpine-install）" 3
 	command -v "$QBOOTCTL" >/dev/null 2>&1 || die "找不到 $QBOOTCTL（apt install qbootctl）" 4
 	SRC=$(find_unit_src) || die "找不到单元源 $UNIT_NAME；从仓库跑本脚本，或用 hosts 侧
-       scripts/deploy-desktop-shell.sh（§13 会把单元与脚本一起推上去）" 3
+       device/scripts/deploy-desktop-shell.sh（§13 会把单元与脚本一起推上去）" 3
 
 	mkdir -p "$UNIT_DIR" "$SBIN_DIR" || die "建目录失败" 3
 	# 1) 自身装成运行期入口
@@ -251,7 +251,7 @@ do_alpine_install() {
 	cat > "$INIT" <<'EOF'
 #!/sbin/openrc-run
 # Mark the current A/B slot successful on every boot.
-# 2026-11-22 fix (see scripts/fix-ab-mark-successful.sh): this service existed but was
+# 2026-11-22 fix (see device/scripts/fix-ab-mark-successful.sh): this service existed but was
 # NOT in any runlevel -> BOOT_SUCCESSFUL never set -> ABL decremented tries_remaining
 # once per boot -> after 7 reboots the device stopped at fastboot.  Enabled in runlevel
 # `default`; explicit start() so OpenRC status reports `started`.

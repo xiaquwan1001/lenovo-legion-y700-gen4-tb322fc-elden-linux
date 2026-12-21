@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
-"""★ STALE 复判（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
+"""★ STALE 复判（2026-11-23，D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
   审计 TSV 判为「文件名带日期的一次性产物 → 归档」，本轮**否掉**该判定，凭据两条：
-    ① 它是 `assets/android-20261119/`（319 MB，已 gitignore，**不进版本控制**）的**唯一重建路径**——
-       `scripts/asset-install-linux.sh:108` 的报错文案直接要求先跑本件；
+    ① 它是 `device/assets/android-20261119/`（319 MB，已 gitignore，**不进版本控制**）的**唯一重建路径**——
+       `device/scripts/asset-install-linux.sh:108` 的报错文案直接要求先跑本件；
     ② assets 树一旦丢（磁盘/位翻转/换机）就没有第二份，归档后再想重建要重写一遍提取器。
-  使用口径：按「一次性”用——只在需要重建/新增资产时跑，不进日常流程；产物账目 = archive/20261219-reports-old/android-assets-20261119.md。
-  依赖提醒：主源 `out/android-min-20261118/new/system_a.img` 属 `out/`（不入库，得从 backup/ 重造）⇒ 本件不是自包含的。
+  使用口径：按「一次性”用——只在需要重建/新增资产时跑，不进日常流程；产物账目 = device/archive/20261219-reports-old/android-assets-20261119.md。
+  依赖提醒：主源 `device/out/android-min-20261118/new/system_a.img` 属 `device/out/`（不入库，得从 device/backup/ 重造）⇒ 本件不是自包含的。
 
-从已上机的精简 system_a.img 提取安卓原厂资产 → assets/android-20261119/ + MANIFEST.tsv
+从已上机的精简 system_a.img 提取安卓原厂资产 → device/assets/android-20261119/ + MANIFEST.tsv
 
 纯主机侧、无 root：只用 debugfs 读 ext4 镜像（不 loop mount），zipfile 读 apk。
-主源  = out/android-min-20261118/new/system_a.img（5.0 GiB ext4，已上机件）
+主源  = device/out/android-min-20261118/new/system_a.img（5.0 GiB ext4，已上机件）
 次源  = 同一镜像里的 apk（ZuiWallpaperSetting / ZuiStandbyMode / framework-res）
 
 用法:
-  python3 scripts/android-assets-extract-20261119.py            # 重建 assets 树（复用 staging）
-  python3 scripts/android-assets-extract-20261119.py --clean    # 先删 staging/assets 再重建
+  python3 device/scripts/android-assets-extract-20261119.py            # 重建 assets 树（复用 staging）
+  python3 device/scripts/android-assets-extract-20261119.py --clean    # 先删 staging/assets 再重建
 
 产物:
-  assets/android-20261119/{wallpapers,lockscreen,sounds,bootanimation,fonts,meta}/
-  assets/android-20261119/meta/MANIFEST.tsv
-  assets/android-20261119/meta/{fonts-inventory.tsv,apk-inventory.tsv,extract.log}
+  device/assets/android-20261119/{wallpapers,lockscreen,sounds,bootanimation,fonts,meta}/
+  device/assets/android-20261119/meta/MANIFEST.tsv
+  device/assets/android-20261119/meta/{fonts-inventory.tsv,apk-inventory.tsv,extract.log}
 
 判据: 每行 sha256 实测；图片分辨率用 Pillow 读；音频时长用 ffprobe；mime 用 `file --mime-type`。
 """
@@ -33,12 +33,12 @@ import subprocess
 import sys
 import zipfile
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG = os.path.join(ROOT, "out/android-min-20261118/new/system_a.img")
-OUT = os.path.join(ROOT, "assets/android-20261119")
-STG = os.path.join(ROOT, "out/android-assets-20261119/staging")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+IMG = os.path.join(ROOT, "device/out/android-min-20261118/new/system_a.img")
+OUT = os.path.join(ROOT, "device/assets/android-20261119")
+STG = os.path.join(ROOT, "device/out/android-assets-20261119/staging")
 DEBUGFS = "/usr/sbin/debugfs"
-SRC_IMG = "out/android-min-20261118/new/system_a.img"
+SRC_IMG = "device/out/android-min-20261118/new/system_a.img"
 
 log_lines = []
 
@@ -217,7 +217,7 @@ def main():
         "res/drawable-nodpi-v4/default_wallpaper.png": "default_wallpaper_phone.png",
         "res/drawable-sw600dp-nodpi-v13/default_wallpaper.png": "default_wallpaper_sw600dp.png",
         "res/drawable-sw720dp-nodpi-v13/default_wallpaper.png": "default_wallpaper_sw720dp.png",
-        "assets/images/clock_font.png": "framework_clock_font.png",
+        "device/assets/images/clock_font.png": "framework_clock_font.png",
     }
     for src, dstname in fw_map.items():
         with fw.open(src) as f, open(os.path.join(lock, dstname), "wb") as o:

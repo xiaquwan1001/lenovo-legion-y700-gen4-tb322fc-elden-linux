@@ -3,19 +3,19 @@
 # （libssc2 + libssc-bin + iio-sensor-proxy 3.9 ssc 版 + 81-libssc-elden.rules），让
 # net.hadess.SensorProxy HasAccelerometer=true。
 #
-# 背景：archive/20261219-reports-old/sensor-claim-verify-20261126.md（缺口全在用户态）+
-#       archive/20261219-reports-old/sensor-libssc-prep-20261126.md（路线 A = Debian testing/unstable 官方包直装）。
+# 背景：kernel/sensors/archive/20261219-reports-old/sensor-claim-verify-20261126.md（缺口全在用户态）+
+#       kernel/sensors/archive/20261219-reports-old/sensor-libssc-prep-20261126.md（路线 A = Debian testing/unstable 官方包直装）。
 # 关键坑：iio-sensor-proxy 3.9 官方 udev 规则仍只打 ssc-light/ssc-compass，
 #         没有 ssc-accel ⇒ 必须补仓内 81-libssc-elden.rules（PITFALLS #451）。
 #
 # 用法：
-#   TARGET=root@192.168.7.1 bash scripts/deploy-ssc-sensors.sh --check
-#   TARGET=root@192.168.7.1 bash scripts/deploy-ssc-sensors.sh --from-debian        # Debian pool 官方包
-#   TARGET=root@192.168.7.1 PKG_DIR=/tmp/ssc-prep/out bash scripts/deploy-ssc-sensors.sh --pkg-dir "$PKG_DIR"
+#   TARGET=root@192.168.7.1 bash kernel/sensors/scripts/deploy-ssc-sensors.sh --check
+#   TARGET=root@192.168.7.1 bash kernel/sensors/scripts/deploy-ssc-sensors.sh --from-debian        # Debian pool 官方包
+#   TARGET=root@192.168.7.1 PKG_DIR=/tmp/ssc-prep/out bash kernel/sensors/scripts/deploy-ssc-sensors.sh --pkg-dir "$PKG_DIR"
 #   ... --dry-run        # 只打印将执行的命令
 #   ... --rollback [--orig-pkg-dir DIR]   # 回滚：unhold + 删 pin + 装回原包
 #
-# ⛔ 硬禁令（#692 硬崩风险，PITFALLS/README.md #325）：
+# ⛔ 硬禁令（#692 硬崩风险，device/pitfalls/PITFALLS-INDEX.md #325）：
 #    本脚本绝不 enable/start/mask/unmask 任何 hexagonrpcd* unit，不动内核/DTB/模块。
 #    libssc 走 AF_QIPCRTR socket，不需要 hexagonrpcd。执行前只对 hexagonrpcd 的
 #    enabled 状态做只读 warn，不擅自修改。
@@ -24,23 +24,23 @@
 #   1) rm /etc/udev/rules.d/81-libssc-elden.rules
 #      udevadm control --reload-rules && udevadm trigger --subsystem-match=misc
 #      systemctl restart iio-sensor-proxy      ⇒ 立即回到无 accel 状态
-#   2) 或整包回滚：bash scripts/deploy-ssc-sensors.sh --rollback [--orig-pkg-dir DIR]
+#   2) 或整包回滚：bash kernel/sensors/scripts/deploy-ssc-sensors.sh --rollback [--orig-pkg-dir DIR]
 #      （等价于：apt-mark unhold iio-sensor-proxy libssc2 libssc-bin;
 #        rm /etc/apt/preferences.d/elden-iio-sensor-proxy.pref;
 #        dpkg -i <原 iio-sensor-proxy 3.7-3 包>；libssc2/libssc-bin 可 dpkg -r 留给用户决定）
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 TARGET=${TARGET:-root@192.168.7.1}
 SSH_OPTS=${SSH_OPTS:--o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR}
-RULE_SRC=$ROOT/packaging/elden-userland/files/etc/udev/rules.d/81-libssc-elden.rules
+RULE_SRC=$ROOT/device/packaging/elden-userland/files/etc/udev/rules.d/81-libssc-elden.rules
 PIN_FILE=/etc/apt/preferences.d/elden-iio-sensor-proxy.pref
 MODE="exec"
 FROM_DEBIAN=0
 PKG_DIR=${PKG_DIR:-}
 ORIG_PKG_DIR=${ORIG_PKG_DIR:-}
 
-# Debian pool 官方包（testing/forky；sha256 见 archive/20261219-reports-old/sensor-libssc-prep-20261126.md §3.4）
+# Debian pool 官方包（testing/forky；sha256 见 kernel/sensors/archive/20261219-reports-old/sensor-libssc-prep-20261126.md §3.4）
 DEBIAN_POOL=http://deb.debian.org/debian/pool/main
 DEB_IIO=iio-sensor-proxy_3.9-1_arm64.deb
 DEB_LIBSSC2=libssc2_0.4.4-2.1_arm64.deb
@@ -252,7 +252,7 @@ printf '%s  %s\\n' $SHA_IIO $DEB_IIO $SHA_LIBSSC2 $DEB_LIBSSC2 $SHA_LIBSSCBIN $D
 			case $out in *true*) OK=1; break ;; esac
 		done
 		if [ -n "$OK" ]; then say "PASS: HasAccelerometer=true"; else
-			die "10 s 内 HasAccelerometer 未变 true —— 跑 bash $0 --check 看矩阵分诊（大概率 udev 属性或 SSC QMI 面问题，见 archive/20261219-reports-old/sensor-libssc-prep-20261126.md §4.4）"
+			die "10 s 内 HasAccelerometer 未变 true —— 跑 bash $0 --check 看矩阵分诊（大概率 udev 属性或 SSC QMI 面问题，见 kernel/sensors/archive/20261219-reports-old/sensor-libssc-prep-20261126.md §4.4）"
 		fi
 	fi
 

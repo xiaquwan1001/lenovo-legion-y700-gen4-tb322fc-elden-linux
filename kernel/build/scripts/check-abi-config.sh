@@ -1,5 +1,5 @@
 #!/bin/bash
-# check-abi-config.sh — 内核 .config 的 ABI 敏感项门禁（build/pack-time gate）。
+# check-abi-config.sh — 内核 .config 的 ABI 敏感项门禁（kernel/cache/build/pack-time gate）。
 #
 # 为什么（2026-10-23 实受）：`CONFIG_SUSPEND` 差异会让 `struct dev_pm_info` 变大，
 # 从而把 `struct device.of_node` 从偏移 624 推到 680（+56 B）。但 **vermagic 只比
@@ -15,14 +15,14 @@
 # 只有完全没有 config-daily-* 时才退回历史件 patches/config-vk127-working-*。
 #
 # 用法：
-#   scripts/check-abi-config.sh                      # 比 patches/current-tree 指向的现役树 .config
-#   scripts/check-abi-config.sh path/to/.config
-#   scripts/check-abi-config.sh --ref patches/config-daily-c1 build/daily/.config
+#   kernel/build/scripts/check-abi-config.sh                      # 比 kernel/general/patches/current-tree 指向的现役树 .config
+#   kernel/build/scripts/check-abi-config.sh path/to/.config
+#   kernel/build/scripts/check-abi-config.sh --ref kernel/build/patches/config-daily-c1 kernel/cache/build/daily/.config
 #   SKIP_ABI_ASSERT=1 ...                            # 显式绕过（必须写明理由）
 #
 # 退出：0=一致；1=有差异（打印具体项）。
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 
 # 会改变内核内 ABI / struct 布局的项。加新项时请附「改变了什么布局」。
 ABI_KEYS=(
@@ -59,12 +59,12 @@ REF=""
 if [ "${1:-}" = "--ref" ]; then REF=${2:-}; shift 2; fi
 CONF=${1:-}
 
-# 默认目标 = `patches/current-tree` 指向的**现役日常线树**（不再写死已退役的旧树名：
+# 默认目标 = `kernel/general/patches/current-tree` 指向的**现役日常线树**（不再写死已退役的旧树名：
 # 2026-10-30 实测裸跑恒绿，检的是 7.2 血统旧树，门禁形同虚设）。
 if [ -z "$CONF" ]; then
-	CUR_TREE=$(sed -n 's/^\(build\/[^ #]*\).*/\1/p' "$ROOT/patches/current-tree" 2>/dev/null | head -1)
+	CUR_TREE=$(grep -vE '^[[:space:]]*(#|$)' "$ROOT/kernel/general/patches/current-tree" 2>/dev/null | head -1 | tr -d '[:space:]')
 	if [ -z "$CUR_TREE" ]; then
-		echo "[abi] ❌ 无法从 patches/current-tree 解析现役树；请显式给 .config 路径或 KDIR=" >&2
+		echo "[abi] ❌ 无法从 kernel/general/patches/current-tree 解析现役树；请显式给 .config 路径或 KDIR=" >&2
 		exit 1
 	fi
 	CONF="$ROOT/$CUR_TREE/.config"
@@ -79,8 +79,8 @@ if [ -z "$REF" ]; then
 	# 默认参考：现役日常线 SSOT config（取最新一份）。
 	# 2026-11-13 口径反转：config-daily-* 才是现役线（c2 起带 CONFIG_SUSPEND=y）；
 	# config-vk127-working-* 是 2026-10-18 的历史快照，只在没有 daily 件时兜底。
-	REF=$(ls -1t "$ROOT"/patches/config-daily-* 2>/dev/null | head -1)
-	[ -n "$REF" ] || REF=$(ls -1t "$ROOT"/patches/config-vk127-working-* 2>/dev/null | head -1)
+	REF=$(ls -1t "$ROOT"/kernel/build/patches/config-daily-* 2>/dev/null | head -1)
+	[ -n "$REF" ] || REF=$(ls -1t "$ROOT"/kernel/build/patches/config-vk127-working-* 2>/dev/null | head -1)
 fi
 
 [ -f "$CONF" ] || { echo "[abi] ❌ 目标 config 不存在：$CONF" >&2; exit 1; }
@@ -125,7 +125,7 @@ cat >&2 <<'MSG'
         · fastrpc: `of_node` 读成 NULL → rpmsg add/remove 死循环 → dmesg 刷屏、
           `/dev/fastrpc-*` 全缺、SSC 传感器全废
         · 用 SUSPEND=y 编出的内核上机「背光亮一下即掉电」（vk128/vk129 形态）
-      治法：把 .config 换回 SSOT（现役 patches/config-daily-*，或 --ref 指定参考），或同步重编整套模块树。
+      治法：把 .config 换回 SSOT（现役 kernel/build/patches/config-daily-*，或 --ref 指定参考），或同步重编整套模块树。
       确要绕过：SKIP_ABI_ASSERT=1
 MSG
 exit 1

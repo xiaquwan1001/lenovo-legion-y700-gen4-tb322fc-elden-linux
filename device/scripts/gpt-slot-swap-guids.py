@@ -16,12 +16,12 @@ b 侧「未开通」的 GPT 里两者都是通用占位 `77036CD4-03D5-42BB-8ED1
 
 ## 用法
 
-  scripts/gpt-slot-swap-guids.py --main in/gpt4-primary.bin --backup in/gpt4-backup.bin \
-      --out-prefix out/x/lun4 --to b [--no-attr] [--dry-run]
+  device/scripts/gpt-slot-swap-guids.py --main in/gpt4-primary.bin --backup in/gpt4-backup.bin \
+      --out-prefix device/out/x/lun4 --to b [--no-attr] [--dry-run]
 
   · 默认会先打印「当前判定」：`boot_<slot>` vs `abl_<slot>` 的 type GUID 是否相同（= ABL 会拒的形态）。
   · `--no-attr` 只搬 GUID、不动属性位（用于纯对照实验）。
-  · 产物 = `<prefix>_main.bin` / `<prefix>_backup.bin`；写盘走 `scripts/linux-gpt-apply.sh`（写前 dump + 写后读回）。
+  · 产物 = `<prefix>_main.bin` / `<prefix>_backup.bin`；写盘走 `device/scripts/linux-gpt-apply.sh`（写前 dump + 写后读回）。
 
 ## 安全边界
 

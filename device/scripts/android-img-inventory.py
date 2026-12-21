@@ -5,8 +5,8 @@
 debugfs 纯读、不需要 loop 设备，也不会碰 source 包。
 
 用法：
-  scripts/android-img-inventory.py --img out/android-min-avb-20261118/parts/system_a.img \
-      --out out/android-min-avb-20261118/inv-system.tsv [--max-depth 6] [--jobs 4]
+  device/scripts/android-img-inventory.py --img device/out/android-min-avb-20261118/parts/system_a.img \
+      --out device/out/android-min-avb-20261118/inv-system.tsv [--max-depth 6] [--jobs 4]
 
 输出列：type(F=file,D=dir,L=symlink)  mode  uid  gid  size  path
 附带的 --summary 会在 stderr 打印：按目录聚合的体积 Top、按类型统计、最大文件 Top。

@@ -11,9 +11,9 @@
 #              ref_b = 再点 B（指针停在 B，B 选中+hover）；ref_w = 预热行 W 的页（判每次试验的起始状态）。
 #
 # 用法
-#   scripts/gtk4-row-tap-interval.sh --row-a 显示器 --row-b 声音 --interval-ms 100 --repeat 5
+#   device/scripts/gtk4-row-tap-interval.sh --row-a 显示器 --row-b 声音 --interval-ms 100 --repeat 5
 #   （A/B 必须是当前侧栏**可见**的行；不在可见范围 ⇒ rc=3，不盲点）
-#   scripts/gtk4-row-tap-interval.sh … --control-drag   # 阳性对照：第二下改成"按下→移动 >8 px→抬起"
+#   device/scripts/gtk4-row-tap-interval.sh … --control-drag   # 阳性对照：第二下改成"按下→移动 >8 px→抬起"
 #                                                       # （按 GTK 拖动阈值应被丢弃）；多打一行 control_page=
 #
 # 输出（stdout = KEY=VALUE）
@@ -31,7 +31,7 @@
 #   连点时序（设备侧 C）：移 A → 按下/抬起 A → **先抬起再移动** → 移 B → 等到 interval → 按下/抬起 B。
 #   先抬后移是关键：若抬起时指针已经移走，GTK 看到的是"拖动"（>8 px）而不是点击。
 #   证据与机制（press 只记 active_row、release 才 select+activate、8 px 拖动阈值）见
-#   archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md 与 archive/20261219-reports-old/gtk4-row-tap-interval-20261130.md。
+#   device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md 与 device/archive/20261219-reports-old/gtk4-row-tap-interval-20261130.md。
 #
 # 前置（脚本自检，不满足即 rc=3）：设备解锁、cc（gnome-control-center）有 toplevel、屏幕未 dim。
 #   若 cc 不在，脚本按报告 §2.2 配方自己起一个，并在**收尾只杀自己起的那个**。
@@ -39,15 +39,15 @@
 # 安全：只点 cc 侧栏行（固定 x = 侧栏列），不碰开关/按钮/下拉；不改 gsettings / 服务 / 包；
 #   收尾清掉设备 /tmp 里本脚本的文件与它起的 cc。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT" || exit 2
 # shellcheck source=/dev/null
-. "$ROOT/scripts/lib-ssh.sh"
+. "$ROOT/device/scripts/lib-ssh.sh"
 
 TAB=${TAB:-root@192.168.7.1}
 DEV_TIMEOUT=${DEV_TIMEOUT:-900}
 LOCK_WAIT=${LOCK_WAIT:-1800}
-OUT_ROOT=${OUT_ROOT:-$ROOT/out/gtk4-row-tap-interval}
+OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/gtk4-row-tap-interval}
 DEV_UID=${DEV_UID:-1001}
 MAE_THRESHOLD=${MAE_THRESHOLD:-0.003}
 CROP=${CROP:-1550,120,3000,1850}
@@ -396,7 +396,7 @@ set -u
 {
 	printf 'row_a=%s idx_a=%s row_b=%s idx_b=%s interval_ms=%s repeat=%s\n' "$ROW_A" "$idxa" "$ROW_B" "$idxb" "$INTERVAL_MS" "$REPEAT"
 	# 解锁：本机按报告 §2.1 口径（device-ctl unlock 在 greeter 时会误报）；解锁后仍以"能出 cc 帧"为准
-	sh scripts/device-ctl unlock >/dev/null 2>&1 || true
+	sh device/scripts/device-ctl unlock >/dev/null 2>&1 || true
 	printf 'cc_before=%s\n' "${CC_BEFORE:-0}"
 	# cc 不在就按报告 §2.2 配方自己起一个（带 XDG_CURRENT_DESKTOP + DBUS_SESSION_BUS_ADDRESS）
 	if [ "$(timeout 30 ssh $SSH_OPTS -n "$TAB" 'ps -eo comm | grep -cx gnome-control-c' 2>/dev/null)" = 0 ]; then
@@ -429,7 +429,7 @@ EI
 )
 INNER=${INNER//@UID@/$DEV_UID}
 
-CC_BEFORE=$cc_before timeout -k 5 "$LOCK_WAIT" bash scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
+CC_BEFORE=$cc_before timeout -k 5 "$LOCK_WAIT" bash device/scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
 lock_rc=$?
 dev_rc=$(grep -o 'dev_rc=[0-9]*' "$OUTDIR/device.log" 2>/dev/null | tail -1 | cut -d= -f2)
 dev_rc=${dev_rc:-$lock_rc}

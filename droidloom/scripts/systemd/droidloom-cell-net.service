@@ -1,6 +1,6 @@
 # droidloom-cell-net.service — cell「出网」保持件跨重启落地（宿主侧 system unit，root）
 #
-# 干什么：开机时跑一次 `scripts/droidloom-cell-net.sh apply` ——
+# 干什么：开机时跑一次 `droidloom/scripts/droidloom-cell-net.sh apply` ——
 #   ① **有界等** cell adb 端点就绪 + **裸 IP** 探针 2/2 绿（ICMP + TCP/53 → 202.38.64.18，都不依赖 DNS；
 #      DL_WAIT_EGRESS，默认 300s，每 5s 重探）；
 #   ② cell 内 `cmd wifi connect-network Droidloom open`（重新启用已存在网络，取得默认路由）；
@@ -30,11 +30,11 @@
 # 为什么用 iifname 而不是 iif：`iifname` 是字符串匹配，接口不存在也能加载（实测 `nft -c`：
 #   `iifname "nosuchif0"` rc=0，`iif "nosuchif0"` rc=1 "Interface does not exist"）。
 #
-# 取证：archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md
+# 取证：droidloom/archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md
 #
 # 安装（父代理设备窗，root）：
-#   scripts/device-ctl put scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
-#   scripts/device-ctl put scripts/systemd/droidloom-cell-net.service \
+#   device/scripts/device-ctl put droidloom/scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
+#   device/scripts/device-ctl put droidloom/scripts/systemd/droidloom-cell-net.service \
 #       /etc/systemd/system/droidloom-cell-net.service --mode 644 --owner root:root
 #   ssh root@192.168.7.1 'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service'
 #

@@ -1,9 +1,9 @@
 #!/bin/bash
 # build-sanity.sh — 构建前后 mandatory 健康门（内核/任意 git 树）。
 #
-# 收编自 ~/y700-elden/scripts/kbuild-sanity.sh（2026-11-16，作者=y700 项目 agent）；
+# 收编自 ~/y700-elden/kernel/build/scripts/kbuild-sanity.sh（2026-11-16，作者=y700 项目 agent）；
 # **2026-12-12 回归本项目（hw-stability 仓当日退役）**：本文件现在是 y700 侧的实件，
-# `scripts/kbuild-sanity.sh` 是指向它的相对软链。改动请改本文件。
+# `kernel/build/scripts/kbuild-sanity.sh` 是指向它的相对软链。改动请改本文件。
 #
 # ★ 为什么需要（2026-10-20 定性）：
 #   本机（PRIME Z790-P D4 / i7-14700KF / **无 ECC**）存在**内存侧位翻转**：
@@ -28,7 +28,7 @@
 #   任一轮报 MEMORY 即判失败并打印命中文件。
 set -uo pipefail
 D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)   # 软链进项目时也解析回本仓
-ROOT=$(cd "$D/../.." && pwd)
+ROOT=$(cd "$D/../../.." && pwd)
 KDIR=
 PHASE=check
 ROUNDS=2
@@ -47,7 +47,7 @@ done
 
 if [ -z "$KDIR" ]; then
 	echo "用法: build-sanity.sh <git 树|内核树> [--before|--after] [--rounds N] [--allow-dirty]" >&2
-	echo "  例: build-sanity.sh ~/y700-elden/build/daily --before --rounds 2 --allow-dirty" >&2
+	echo "  例: build-sanity.sh ~/y700-elden/kernel/cache/build/daily --before --rounds 2 --allow-dirty" >&2
 	exit 64
 fi
 
@@ -61,7 +61,7 @@ echo "== kbuild-sanity ($PHASE) tree=$KDIR rounds=$ROUNDS $(date -Is) =="
 
 # ---- 1. 树完整性（磁盘真值）----
 if [ -d "$KDIR/.git" ] || [ -f "$KDIR/.git" ]; then
-	if out=$(python3 "$ROOT/scripts/forensics/verify-tree-integrity.py" "$KDIR" "${EXTRA[@]}" -q 2>&1); then
+	if out=$(python3 "$ROOT/device/scripts/forensics/verify-tree-integrity.py" "$KDIR" "${EXTRA[@]}" -q 2>&1); then
 		ok "树完整性（磁盘真值）: ${out##*: }"
 	else
 		bad "树完整性（磁盘真值）有真损坏: ${out}"
@@ -75,7 +75,7 @@ fi
 # ---- 2. 页缓存污染率（多轮，任一轮命中即失败）----
 hit_total=0
 for i in $(seq 1 "$ROUNDS"); do
-	line=$(python3 "$ROOT/scripts/forensics/detect-memory-corruption.py" --tree "$KDIR" --quiet "${EXTRA[@]}" 2>&1 | head -1)
+	line=$(python3 "$ROOT/device/scripts/forensics/detect-memory-corruption.py" --tree "$KDIR" --quiet "${EXTRA[@]}" 2>&1 | head -1)
 	n=$(echo "$line" | sed 's/.*page_cache_corrupt=\([0-9]*\).*/\1/')
 	d=$(echo "$line" | sed 's/.*disk_suspect=\([0-9]*\).*/\1/')
 	hit_total=$((hit_total + n))

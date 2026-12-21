@@ -6,10 +6,10 @@
 # 但宿主默认 `ip_forward=0` 且无 MASQUERADE ⇒ 设备 curl 得 000（WiFi 连上时 metric 600 优先无影响）。
 #
 # 用法：
-#   sudo scripts/host-nat-up.sh            # 开 ip_forward + NAT（MASQUERADE + FORWARD）
-#   sudo scripts/host-nat-up.sh --check    # 只读检查（缺项 rc=1）
-#   sudo scripts/host-nat-up.sh --down     # 撤规则并关 ip_forward
-#   UPLINK=eno1 sudo scripts/host-nat-up.sh   # 指定出口网卡（默认取默认路由网卡，排除 USB）
+#   sudo device/scripts/host-nat-up.sh            # 开 ip_forward + NAT（MASQUERADE + FORWARD）
+#   sudo device/scripts/host-nat-up.sh --check    # 只读检查（缺项 rc=1）
+#   sudo device/scripts/host-nat-up.sh --down     # 撤规则并关 ip_forward
+#   UPLINK=eno1 sudo device/scripts/host-nat-up.sh   # 指定出口网卡（默认取默认路由网卡，排除 USB）
 set -euo pipefail
 
 USB_MAC=${USB_MAC:-02:1e:5e:ed:e1:02}

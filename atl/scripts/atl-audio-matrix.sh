@@ -2,38 +2,38 @@
 # atl-audio-matrix.sh — 把「音频到底出声没」变成矩阵的常驻一列（2026-12-05，第二十六轮 lane c）
 #
 # 编排（本脚本只做编排与折列，判据全部沿用既有件，阈值/采集口径不许放宽）：
-#   · 沙箱行 = 复用 scripts/atl-sandbox-matrix.sh（同样本集、同前缀口径、同折行规则）；
+#   · 沙箱行 = 复用 atl/scripts/atl-sandbox-matrix.sh（同样本集、同前缀口径、同折行规则）；
 #   · audio 列 = 对带音频的样本（默认 ndk_sample_endless_tunnel）另跑
-#     scripts/atl-audio-probe.sh --tap（专用 null-sink monitor + parec 优先，PITFALLS #841/#842），
+#     atl/scripts/atl-audio-probe.sh --tap（专用 null-sink monitor + parec 优先，PITFALLS #841/#842），
 #     解析它的 verdict.tsv 折成 audible|silent|invalid；其余样本记 n/a —— **该样本无音频输出，不作为未测**。
 #   · 为什么对 tunnel 用 --tap：该 App 只在 PlayTone() 时 Enqueue，进 PlayScene 需要一次「tap to start」
-#     真实点击（reports/atl-input-r25-20261205.md；xdotool/XTEST，PITFALLS #846）；不带 --tap 的
+#     真实点击（atl/reports/atl-input-r25-20261205.md；xdotool/XTEST，PITFALLS #846）；不带 --tap 的
 #     silent 读数是「没人点」，不是「没声音」，r25 已实证。--tap 只对这一枚（需要点击的）样本开。
 #
-# 输出（默认 out/atl-r26-20261205/）：
+# 输出（默认 device/out/atl-r26-20261205/）：
 #   matrix-<UTC>.tsv  列：apk stage attribution window_hit sandbox opensles audio audio_note
 #   sandbox-matrix-<UTC>.tsv（沙箱行原件）、audio-<stem>/（probe 原件：capture.wav/verdict.tsv/rms.tsv）
 #
 # 用法：
-#   scripts/atl-audio-matrix.sh --help
-#   scripts/atl-audio-matrix.sh --run [-t 秒] [--apks "a b c"] [--audio-apks "x"] [--opensles|--no-opensles]
-#   scripts/atl-audio-matrix.sh --self-test     离线自检（不启 vscreen、不跑 APK、不碰音频设备）
+#   atl/scripts/atl-audio-matrix.sh --help
+#   atl/scripts/atl-audio-matrix.sh --run [-t 秒] [--apks "a b c"] [--audio-apks "x"] [--opensles|--no-opensles]
+#   atl/scripts/atl-audio-matrix.sh --self-test     离线自检（不启 vscreen、不跑 APK、不碰音频设备）
 #
-#   scripts/atl-audio-matrix.sh --remerge <sandbox-matrix.tsv>
+#   atl/scripts/atl-audio-matrix.sh --remerge <sandbox-matrix.tsv>
 #											不重跑：用已有 probe 产物重折 audio 列（中断/路径修正后重算用）
 #
 # 退出码：0 = 所有行都有读数且 audio 列可折；1 = 有行缺读数/audio 判定无效（看 TSV）；2 = 用法/环境错
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
 UTC_STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 
-SANDBOX_MATRIX="$REPO_ROOT/scripts/atl-sandbox-matrix.sh"
-AUDIO_PROBE="$REPO_ROOT/scripts/atl-audio-probe.sh"
-APKS_DIR="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"
-OUT_ROOT="${ATL_MATRIX_OUT:-$REPO_ROOT/out/atl-r26-$UTC_DATE}"
+SANDBOX_MATRIX="$REPO_ROOT/atl/scripts/atl-sandbox-matrix.sh"
+AUDIO_PROBE="$REPO_ROOT/atl/scripts/atl-audio-probe.sh"
+APKS_DIR="${ATL_TEST_APKS:-$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks}"
+OUT_ROOT="${ATL_MATRIX_OUT:-$REPO_ROOT/device/out/atl-r26-$UTC_DATE}"
 # 前缀口径与 atl-sandbox-matrix.sh 一致（wrap 前缀优先；实际探测在 atl-sandbox.sh 内做）
 ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-wrap-20261205}"; export ATL_PREFIX
 MATRIX_TSV="$OUT_ROOT/matrix-$UTC_STAMP.tsv"

@@ -7,17 +7,17 @@
 # 本脚本把「死内核」和「陈旧内核」在**打包前**挡下，而不是等上机。
 #
 # 用法：
-#   scripts/assert-kernel-sane.sh [kernel-image]      # 默认 $KDIR/arch/arm64/boot/Image.gz
-#   KDIR=build/daily scripts/assert-kernel-sane.sh     # 对重放/非默认树做闸门
+#   device/scripts/assert-kernel-sane.sh [kernel-image]      # 默认 $KDIR/arch/arm64/boot/Image.gz
+#   KDIR=kernel/cache/build/daily device/scripts/assert-kernel-sane.sh     # 对重放/非默认树做闸门
 #   SKIP_KERNEL_ASSERT=1 ...                          # 显式绕过（请写明理由）
 #
 # 退出：0=通过；1=不通过（已打印具体原因）。
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
-. "$ROOT/scripts/env-build.sh"
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+. "$ROOT/device/scripts/env-build.sh"
 
-# 树已由 env-build.sh 解析（默认 = patches/current-tree 指向的日常线树）；
-# KDIR= 可指向重放/实验树（如 build/daily、build/replay-20261129/pristine-7.3.6）。
+# 树已由 env-build.sh 解析（默认 = kernel/general/patches/current-tree 指向的日常线树）；
+# KDIR= 可指向重放/实验树（如 kernel/cache/build/daily、kernel/cache/build/replay-20261129/pristine-7.3.6）。
 KIMG=${1:-$KDIR/arch/arm64/boot/Image.gz}
 CONF=$KDIR/.config
 SMAP=$KDIR/System.map
@@ -33,15 +33,15 @@ die() { echo "[assert] ❌ $*" >&2; fail=1; }
 # --- 1. .config 平台锚点（死内核判据）------------------------------------
 [ -f "$CONF" ] || die ".config 不存在（$CONF）"
 for c in CONFIG_ARCH_QCOM CONFIG_DRM_MSM CONFIG_DRM_MSM_DSI; do
-	grep -qE "^$c=y" "$CONF" || die "$CONF 缺 $c=y → olddefconfig 腐化？从 patches/config-before-fragment-*.bak 恢复后重编"
+	grep -qE "^$c=y" "$CONF" || die "$CONF 缺 $c=y → olddefconfig 腐化？从 kernel/build/patches/config-before-fragment-*.bak 恢复后重编"
 done
 
 # --- 1b. ABI 敏感项：编出来的内核必须和机内模块树兼容 ----------------------
 # CONFIG_SUSPEND 之类的差异会把 struct device.of_node 从 624 推到 680，
 # 而 vermagic 只比 UTS 字符串拦不住 ⇒ 模块静默用错偏移（fastrpc 刷屏/传感器全废、
-# 或上机「背光亮一下即掉电」）。详见 scripts/check-abi-config.sh 头注释。
+# 或上机「背光亮一下即掉电」）。详见 kernel/build/scripts/check-abi-config.sh 头注释。
 if [ -f "$CONF" ]; then
-	if ! bash "$ROOT/scripts/check-abi-config.sh" "$CONF" >/tmp/abi-gate.$$ 2>&1; then
+	if ! bash "$ROOT/kernel/build/scripts/check-abi-config.sh" "$CONF" >/tmp/abi-gate.$$ 2>&1; then
 		sed -n '1,200p' /tmp/abi-gate.$$ >&2
 		rm -f /tmp/abi-gate.$$
 		die "ABI 敏感项与参考 config 不一致（见上）→ 模块树会静默失效"
@@ -64,12 +64,12 @@ if [ -f "$SMAP" ]; then
 			|| die "System.map 缺符号 '$s' → 无 QCOM 驱动的死内核（#162）"
 	done
 else
-	die "System.map 不存在 → 先跑 scripts/build-kernel.sh"
+	die "System.map 不存在 → 先跑 kernel/build/scripts/build-kernel.sh"
 fi
 
 # --- 3. 内核镜像存在 + UTS 与树自称一致 -----------------------------------
 if [ ! -f "$KIMG" ]; then
-	die "缺内核镜像 $KIMG → 先跑 scripts/build-kernel.sh Image.gz"
+	die "缺内核镜像 $KIMG → 先跑 kernel/build/scripts/build-kernel.sh Image.gz"
 else
 	KV=$(kbuild -s kernelrelease 2>/dev/null | tr -d '\r' || echo "")
 	UTS=$(python3 - "$KIMG" <<'PY' 2>/dev/null || true
@@ -99,7 +99,7 @@ fi
 # 该判据是假阳性 —— 此时的正确闸门是上面的 UTS 对齐 + config 锚点 + System.map 符号。
 KIMG_DEFAULT="$KDIR/arch/arm64/boot/Image.gz"
 if [ "$KIMG" = "$KIMG_DEFAULT" ] && [ -f "$KIMG" ] && [ -f "$SMAP" ] && [ "$KIMG" -ot "$SMAP" ]; then
-	die "$KIMG 比 System.map 旧 → 正在打包上一次构建的内核；重跑 scripts/build-kernel.sh Image.gz"
+	die "$KIMG 比 System.map 旧 → 正在打包上一次构建的内核；重跑 kernel/build/scripts/build-kernel.sh Image.gz"
 elif [ "$KIMG" != "$KIMG_DEFAULT" ]; then
 	echo "[assert] ℹ️ KIMG=$KIMG 非本树默认产物 → 跳过 mtime 陈旧检测（依赖 UTS 对齐保证身份）"
 fi

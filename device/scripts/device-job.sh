@@ -7,13 +7,13 @@
 #   **job spec（声明式）→ 单 runner 全程持锁 → 逐步落 journal → 断了可 --resume 续跑**。
 #
 # 用法：
-#   scripts/device-job.sh new <id> [--title T] [--needs-device]     生成 spec 骨架到 .pi/device-jobs/<id>.json
-#   scripts/device-job.sh run <id> [--resume] [--dry-run] [--json]  跑一笔事务（默认从上次中断处续跑）
-#   scripts/device-job.sh run  <spec-path>                          （也可直接给路径）
-#   scripts/device-job.sh list                                      列出队列与各自状态
-#   scripts/device-job.sh status <id>                               看该 job 的 journal 摘要
-#   scripts/device-job.sh validate <spec>                           只做 schema 校验
-#   scripts/device-job.sh --selftest                                离线自检（桩替掉全部 argv，绝不碰设备）
+#   device/scripts/device-job.sh new <id> [--title T] [--needs-device]     生成 spec 骨架到 .pi/device-jobs/<id>.json
+#   device/scripts/device-job.sh run <id> [--resume] [--dry-run] [--json]  跑一笔事务（默认从上次中断处续跑）
+#   device/scripts/device-job.sh run  <spec-path>                          （也可直接给路径）
+#   device/scripts/device-job.sh list                                      列出队列与各自状态
+#   device/scripts/device-job.sh status <id>                               看该 job 的 journal 摘要
+#   device/scripts/device-job.sh validate <spec>                           只做 schema 校验
+#   device/scripts/device-job.sh --selftest                                离线自检（桩替掉全部 argv，绝不碰设备）
 #
 # spec（JSON，一行也行、多行也行；**argv 数组**，不拼字符串，免引号地狱）：
 #   {
@@ -21,10 +21,10 @@
 #     "title": "重启并验收音频自愈",
 #     "needs_device": true,
 #     "box_total": 1800,
-#     "pre":    [ {"name":"who",  "argv":["scripts/device-ctl","who"]} ],
-#     "steps":  [ {"name":"reboot","argv":["scripts/device-ctl","--yes","boot-bootloader"],"box":120},
-#                 {"name":"wait",  "argv":["scripts/device-ctl","wait-ssh","90"],"box":150} ],
-#     "judge":  [ {"name":"quick","argv":["scripts/device-regression.sh","--quick","--json"],"expect_rc":0} ],
+#     "pre":    [ {"name":"who",  "argv":["device/scripts/device-ctl","who"]} ],
+#     "steps":  [ {"name":"reboot","argv":["device/scripts/device-ctl","--yes","boot-bootloader"],"box":120},
+#                 {"name":"wait",  "argv":["device/scripts/device-ctl","wait-ssh","90"],"box":150} ],
+#     "judge":  [ {"name":"quick","argv":["device/scripts/device-regression.sh","--quick","--json"],"expect_rc":0} ],
 #     "note":   "为什么这么排、回退是什么"
 #   }
 #
@@ -40,17 +40,17 @@
 #         以及**另一个 agent 持设备锁等满 LOCK_WAIT**——此时 stderr 有 `[lock] device busy`）；
 #         2 = 用法/spec 错
 #
-# 产物：out/device-jobs/<id>/<run-ts>/{journal.jsonl,summary.json,steps/<name>.log}
+# 产物：device/out/device-jobs/<id>/<run-ts>/{journal.jsonl,summary.json,steps/<name>.log}
 set -uo pipefail
 SELF=$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT" || { echo "device-job: 进不了仓库根 $ROOT" >&2; exit 2; }
 
 JOBS_DIR=${DEVICE_JOBS_DIR:-$ROOT/.pi/device-jobs}
-OUT_DIR=${DEVICE_JOBS_OUT:-$ROOT/out/device-jobs}
+OUT_DIR=${DEVICE_JOBS_OUT:-$ROOT/device/out/device-jobs}
 LOCK_WAIT=${LOCK_WAIT:-300}
 BOX_TOTAL=${DEVICE_JOBS_BOX_TOTAL:-3600}
-LOCK_LIB=${DEVICE_LOCK_LIB:-$ROOT/scripts/lib-device-lock.sh}
+LOCK_LIB=${DEVICE_LOCK_LIB:-$ROOT/device/scripts/lib-device-lock.sh}
 
 JSON=0
 DRY=0
@@ -61,7 +61,7 @@ SELFTEST_ENV=${DEVICE_JOB_SELFTEST:-}
 usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\}//'; }
 die_usage() {
 	echo "device-job: $*" >&2
-	echo "用法：scripts/device-job.sh {new|run|list|status|validate} <id|spec> [--dry-run] [--json] [--resume|--from-scratch]" >&2
+	echo "用法：device/scripts/device-job.sh {new|run|list|status|validate} <id|spec> [--dry-run] [--json] [--resume|--from-scratch]" >&2
 	exit 2
 }
 
@@ -137,19 +137,19 @@ cmd_new() {
   "needs_device": $([ "$needs" = 1 ] && echo true || echo false),
   "box_total": 1800,
   "pre": [
-    {"name": "who", "argv": ["scripts/device-ctl", "who"]}
+    {"name": "who", "argv": ["device/scripts/device-ctl", "who"]}
   ],
   "steps": [
-    {"name": "todo-step", "argv": ["scripts/device-ctl", "ssh", "uname -r"], "box": 60}
+    {"name": "todo-step", "argv": ["device/scripts/device-ctl", "ssh", "uname -r"], "box": 60}
   ],
   "judge": [
-    {"name": "quick", "argv": ["scripts/device-regression.sh", "--quick", "--json"], "expect_rc": 0}
+    {"name": "quick", "argv": ["device/scripts/device-regression.sh", "--quick", "--json"], "expect_rc": 0}
   ],
   "note": "把上面的占位步骤换成真实动作；需要按键/插拔的步骤不要写进来（那是用户的操作）"
 }
 EOF
 	echo "[device-job] 生成 spec：$p"
-	echo "  下一步：编辑 spec（argv 数组）→ scripts/device-job.sh validate $id → scripts/device-job.sh run $id --dry-run"
+	echo "  下一步：编辑 spec（argv 数组）→ device/scripts/device-job.sh validate $id → device/scripts/device-job.sh run $id --dry-run"
 }
 
 # ---------------- 运行 ----------------
@@ -401,11 +401,11 @@ EOF
 	mk "$S" good 0
 	export DEVICE_JOBS_DIR=$tmp/jobs DEVICE_JOBS_OUT=$tmp/out
 	local rc=0
-	bash "$ROOT/scripts/device-job.sh" validate "$S" >/dev/null 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" validate "$S" >/dev/null 2>&1 || rc=$?
 	chk "validate 合法 spec ⇒ rc=0" '[ "$rc" = 0 ]'
 
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" run "$S" >"$tmp/o1" 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" run "$S" >"$tmp/o1" 2>&1 || rc=$?
 	chk "全绿 ⇒ rc=0" '[ "$rc" = 0 ]'
 	chk "journal 记 pre+2 步+judge" '[ "$(cat "$tmp"/out/good/*/journal.jsonl | grep -c "\"stage\"")" -ge 4 ]'
 	chk "state 记了 done 两步" '[ "$(jq -r ".done|length" "$tmp/out/good/state.json")" = 2 ]'
@@ -413,11 +413,11 @@ EOF
 
 	# resume：done 的两步必须跳过
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" run "$S" >"$tmp/o2" 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" run "$S" >"$tmp/o2" 2>&1 || rc=$?
 	chk "resume 跳过已完成步骤" 'grep -q "\[skip done\] s1" "$tmp/o2"'
 	# --from-scratch：必须重跑
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" run "$S" --from-scratch >"$tmp/o3" 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" run "$S" --from-scratch >"$tmp/o3" 2>&1 || rc=$?
 	chk "--from-scratch 重跑 s1" 'grep -q "\[ok\] s1" "$tmp/o3"'
 
 	# pre 失败 ⇒ 整笔不执行
@@ -427,7 +427,7 @@ EOF
  "steps":[{"name":"s1","argv":["$tmp/bin/stub","one"],"box":10}]}
 EOF
 	rc=0
-	STUB_RC=1 bash "$ROOT/scripts/device-job.sh" run "$S" >"$tmp/o4" 2>&1 || rc=$?
+	STUB_RC=1 bash "$ROOT/device/scripts/device-job.sh" run "$S" >"$tmp/o4" 2>&1 || rc=$?
 	chk "pre 失败 ⇒ rc=1" '[ "$rc" = 1 ]'
 	chk "pre 失败不跑 steps" '! grep -q "\[ok\] s1" "$tmp/o4"'
 	chk "pre 失败文案" 'grep -q "未动设备" "$tmp/o4"'
@@ -435,18 +435,18 @@ EOF
 	# 步骤失败 ⇒ 停，且 state 只记成功的前序
 	mk "$S" stepbad 0
 	rc=0
-	STUB_FAIL_ON=two bash "$ROOT/scripts/device-job.sh" run "$S" >"$tmp/o5" 2>&1 || rc=$?
+	STUB_FAIL_ON=two bash "$ROOT/device/scripts/device-job.sh" run "$S" >"$tmp/o5" 2>&1 || rc=$?
 	chk "步骤失败 ⇒ rc=1" '[ "$rc" = 1 ]'
 	chk "步骤失败文案" 'grep -q "步骤失败" "$tmp/o5"'
 
 	# judge 不符 ⇒ rc=1（判据不缓存）
 	mk "$S" judgebad 7
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" run "$S" >"$tmp/o6" 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" run "$S" >"$tmp/o6" 2>&1 || rc=$?
 	chk "judge 不符 ⇒ rc=1" '[ "$rc" = 1 ]'
 	chk "judge 文案含 want" 'grep -q "want rc=7" "$tmp/o6"'
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" run "$S" --from-scratch >"$tmp/o7" 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" run "$S" --from-scratch >"$tmp/o7" 2>&1 || rc=$?
 	chk "judge 每轮都重跑（不缓存）" 'grep -q "\[judge ok\]\|判据不符" "$tmp/o7"'
 
 	# schema 负向
@@ -455,7 +455,7 @@ EOF
 		'{"id":"x","steps":[{"name":"a","argv":["x"],"box":0}]}' 'not json'; do
 		printf '%s' "$bad" >"$tmp/bad.json"
 		rc=0
-		bash "$ROOT/scripts/device-job.sh" validate "$tmp/bad.json" >/dev/null 2>&1 || rc=$?
+		bash "$ROOT/device/scripts/device-job.sh" validate "$tmp/bad.json" >/dev/null 2>&1 || rc=$?
 		chk "坏 spec 判红：$(printf '%s' "$bad" | cut -c1-28)" '[ "$rc" = 2 ]'
 	done
 
@@ -466,25 +466,25 @@ EOF
  "steps":[{"name":"s1","argv":["sh","-c","touch $tmp/stubcalled"],"box":10}]}
 EOF
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" run "$S" --dry-run >"$tmp/o8" 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" run "$S" --dry-run >"$tmp/o8" 2>&1 || rc=$?
 	chk "dry-run rc=0" '[ "$rc" = 0 ]'
 	chk "dry-run 不执行 argv" '[ ! -e "$tmp/stubcalled" ]'
 	chk "dry-run 不取设备锁" 'grep -q "dry-run" "$tmp/o8" && ! grep -q "acquired" "$tmp/o8"'
 
 	# new 子命令不覆盖
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" new t1 --title "自检" >/dev/null 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" new t1 --title "自检" >/dev/null 2>&1 || rc=$?
 	chk "new 生成骨架" '[ "$rc" = 0 ] && [ -f "$tmp/jobs/t1.json" ]'
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" new t1 >/dev/null 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" new t1 >/dev/null 2>&1 || rc=$?
 	chk "new 不覆盖" '[ "$rc" = 1 ]'
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" validate t1 >/dev/null 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" validate t1 >/dev/null 2>&1 || rc=$?
 	chk "骨架可通过 validate" '[ "$rc" = 0 ]'
 
 	# list
 	rc=0
-	bash "$ROOT/scripts/device-job.sh" list >"$tmp/o9" 2>&1 || rc=$?
+	bash "$ROOT/device/scripts/device-job.sh" list >"$tmp/o9" 2>&1 || rc=$?
 	chk "list rc=0 且含 t1" '[ "$rc" = 0 ] && grep -q t1 "$tmp/o9"'
 
 	echo "== device-job selftest $pass/$total PASS =="

@@ -4,13 +4,13 @@
 典型用途：`metadata`（/metadata，f2fs）在 rawprogram_save_persist_unsparse0.xml 里被拆成
 metadata_1..8.img 写在递增 LBA 上；拼回来才能 dump.f2fs 看里面有没有未完成的更新/快照状态。
 
-只读 XML 与包内 img；只写 --out 指定的一个文件（默认 out/android-min-avb-20261118/）。
+只读 XML 与包内 img；只写 --out 指定的一个文件（默认 device/out/android-min-avb-20261118/）。
 空洞（段与段之间的 LBA 间隔）按 0 填充（用 truncate 保持稀疏）。
 
 用法：
-  scripts/android-rom-segassemble.py --xml backup/official-rom-15.10.259/rawprogram_save_persist_unsparse0.xml \
-      --label metadata --out out/android-min-avb-20261118/metadata.img
-  scripts/android-rom-segassemble.py --xml ...xml --list          # 列出该 XML 里所有 label 及其段
+  device/scripts/android-rom-segassemble.py --xml device/backup/official-rom-15.10.259/rawprogram_save_persist_unsparse0.xml \
+      --label metadata --out device/out/android-min-avb-20261118/metadata.img
+  device/scripts/android-rom-segassemble.py --xml ...xml --list          # 列出该 XML 里所有 label 及其段
 """
 import argparse
 import os
@@ -18,7 +18,7 @@ import re
 import subprocess
 import sys
 
-ROM = "/home/xuqianhui/y700-elden/backup/official-rom-15.10.259"
+ROM = "/home/xuqianhui/y700-elden/device/backup/official-rom-15.10.259"
 
 
 def parse(xml_path, label=None):

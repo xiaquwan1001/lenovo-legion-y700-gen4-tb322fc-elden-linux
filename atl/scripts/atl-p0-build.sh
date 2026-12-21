@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # T105 ATL P0 自编链（2026-12-04，lane D）
 # 用法: atl-p0-build.sh [--step 1..4|5]   （无 --step = 全跑 1→5）
-# 每步日志: out/atl-20261204/logs/step<N>-*.log
+# 每步日志: device/out/atl-20261204/logs/step<N>-*.log
 # 产物前缀: ~/.local/atl-20261204 （不入系统路径）
 # ATL_P0_DRYRUN=1 = 离线接缝：每步只打印将执行的命令（[dry-run] 前缀）就成功返回，
 #                   不克隆/不编译/不安装/不写前缀（判据同样跳过）。
@@ -9,7 +9,7 @@ set -euo pipefail
 
 DATE=20261204
 PREFIX="$HOME/.local/atl-$DATE"
-OUT="out/atl-$DATE"
+OUT="device/out/atl-$DATE"
 LOGS="$OUT/logs"
 SLOT=y700-elden:T105-p0
 WORK="$OUT/src"
@@ -18,7 +18,7 @@ JOBS=8
 export WORK PREFIX JOBS ATL_PKGROOT ATL_PKGROOT_INC OUT
 DRYRUN="${ATL_P0_DRYRUN:-0}"
 [ "$DRYRUN" = 1 ] || mkdir -p "$LOGS" "$WORK"
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 log() { echo "[$(date -Is)] $*"; }
 
@@ -143,13 +143,13 @@ step3_art() {
   log "step3 判据 dalvikvm64 --help 前几行:"
   log "$crit"
 }
-# 本仓自己的 ATL 源码补丁（patches-userland/atl-*）：P0 链必须带上，否则前缀里的 libandroid 少了
+# 本仓自己的 ATL 源码补丁（atl/patches/atl-*）：P0 链必须带上，否则前缀里的 libandroid 少了
 # `AKeyEvent_getAction` / `AInputEvent_getDeviceId` 两枚导出 ⇒ `ndk_sample_endless_tunnel` 回到
 # `3-native/native_symbol`（2026-12-07 第四十七轮实测：源树打过补丁但没重编，`--help` 判据抓不到）。
 # 幂等：`git apply --check` 过了才打；打不上就跳过（已被判据 `atl-wrap-repro --check` 兜住）。
 apply_local_atl_patches() {
   local T="$1" p f first
-  for p in "$PWD"/patches-userland/atl-*/*.patch; do
+  for p in "$PWD"/atl/patches/atl-*/*.patch; do
     [ -f "$p" ] || continue
     # 幂等判据必须是「内容已在」而不是「补丁还能 apply」：实测对一个已打过的树 `git apply --check`
     # 仍会成功（上下文照旧匹配）⇒ 二次打补丁会在同一文件里**重复定义函数**（2026-12-07 真踩，构建报
@@ -175,7 +175,7 @@ step4_atl() {
       git clone --depth 1 \
       https://gitlab.com/android_translation_layer/android_translation_layer.git "$T" || return $?
   fi
-  if [ "$DRYRUN" = 1 ]; then echo '[dry-run] step 4 (atl-patches): git apply patches-userland/atl-*/*.patch'; else apply_local_atl_patches "$T"; fi
+  if [ "$DRYRUN" = 1 ]; then echo '[dry-run] step 4 (atl-patches): git apply atl/patches/atl-*/*.patch'; else apply_local_atl_patches "$T"; fi
   # 补件: 缺的 -dev 包(libportal/libsecret/libspeechd/libopenxr/libgcrypt/libgpg-error)
   # + jni_upcall_gen 的三个 jar(asm/asm-tree/java-getopt) + jni.pc(指 pkgroot 内 JVM)
   if [ ! -f "$ATL_PKGROOT/libportal.so" ] || [ ! -f "$PREFIX/share/atl-java-tools/asm-9.8.jar" ] || [ ! -f "$PREFIX/lib/pkgconfig/jni.pc" ]; then
@@ -245,23 +245,23 @@ EOF
   # 第二条判据（2026-12-07 加）：前缀里的 libandroid 要真导出那两枚访问器 —— `--help` 抓不到这个，
   # 而它决定 OpenSLES 那枚 NativeActivity 能不能起来。
   local miss
-  miss=$(bash scripts/atl-wrap-repro.sh --check -p "$PREFIX" 2>&1 | sed -n 's/^== 缺项 = \([0-9][0-9]*\).*/\1/p' | head -1)
+  miss=$(bash atl/scripts/atl-wrap-repro.sh --check -p "$PREFIX" 2>&1 | sed -n 's/^== 缺项 = \([0-9][0-9]*\).*/\1/p' | head -1)
   if [ "${miss:-}" = 0 ]; then
     log "step4 判据 libandroid 面: 缺项 = 0"
   else
-    log "step4 判据失败: 前缀缺项 = ${miss:-?}（`scripts/atl-wrap-repro.sh --check -p $PREFIX` 现查）"
-    bash scripts/atl-wrap-repro.sh --check -p "$PREFIX" 2>&1 | sed -n '2,6p' | sed 's/^/       /'
+    log "step4 判据失败: 前缀缺项 = ${miss:-?}（`atl/scripts/atl-wrap-repro.sh --check -p $PREFIX` 现查）"
+    bash atl/scripts/atl-wrap-repro.sh --check -p "$PREFIX" 2>&1 | sed -n '2,6p' | sed 's/^/       /'
     return 1
   fi
 }
 
 # step 5（2026-12-07，第四十五轮 lane b）：上游 libopensles-standalone → P0 前缀的一等件。
-# 定因见 reports/atl-opensles-r36-20261206.md：缺的是整块 libOpenSLES.so.1，上游子项目就是它。
-# 只编+装，判据复用 scripts/atl-opensles-install.sh（装/判在该脚本，不在这里重写）。
+# 定因见 atl/reports/atl-opensles-r36-20261206.md：缺的是整块 libOpenSLES.so.1，上游子项目就是它。
+# 只编+装，判据复用 atl/scripts/atl-opensles-install.sh（装/判在该脚本，不在这里重写）。
 step5_opensles() {
   local S="$WORK/libopensles-standalone"
   local STAGE_ABS="$PWD/$OUT/opensles-stage"
-  # 源树 = ATL 树内子项目；本轮已克隆（out/atl-20261204/src/...）就直接复用，不在才克隆
+  # 源树 = ATL 树内子项目；本轮已克隆（device/out/atl-20261204/src/...）就直接复用，不在才克隆
   if [ ! -d "$S/.git" ]; then
     run_step 5 opensles-clone timeout -k 60 1800 \
       git clone --depth 1 \
@@ -284,10 +284,10 @@ step5_opensles() {
   if [ ! -f "$so" ] && [ "$DRYRUN" != 1 ]; then
     log "step5 判据失败: staging 里没有 libOpenSLES.so.1.0.1（见 $STAGE_ABS）"; return 1
   fi
-  run_step 5 opensles-install bash scripts/atl-opensles-install.sh \
+  run_step 5 opensles-install bash atl/scripts/atl-opensles-install.sh \
     --prefix "$PREFIX" --lib "$so" || return $?
   # 判据：--check rc=0 才算过（文件 + SONAME + 7/7 符号 + cfg.d 映射），不许「编过就算过」
-  run_step 5 opensles-check bash scripts/atl-opensles-install.sh \
+  run_step 5 opensles-check bash atl/scripts/atl-opensles-install.sh \
     --prefix "$PREFIX" --check || {
     log "step5 判据失败: atl-opensles-install.sh --check rc≠0（缺库/SONAME/符号/cfg.d 映射，见 $LOGS/step5-opensles-check.log）"
     return 1; }

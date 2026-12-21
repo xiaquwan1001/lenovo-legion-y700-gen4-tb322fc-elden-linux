@@ -5,7 +5,7 @@
   12-18 事故 = 原厂全量线刷 `rawprogram_save_persist_unsparse0.xml` + `patch0.xml` 把
   LUN0 GPT 换回原厂 16 项（`gpt_main0.bin`/`gpt_backup0.bin` + `patch0` 把第 15 项
   userdata 的 last_lba 改成 `NUM_DISK_SECTORS-6`），吞掉当时 `linux17`。
-  现布局（DEVICE/gpt-denial-limbus64/）在 LUN0 保留最小安卓集 + `denial`(386.11 GiB)
+  现布局（device/docs/DEVICE/gpt-denial-limbus64/）在 LUN0 保留最小安卓集 + `denial`(386.11 GiB)
   + 尾部 `pstoreblk`；原厂 rawprogram 的数据写入点（super/vbmeta_system/metadata/userdata）
   全在保留区内，**不碰 denial/pstoreblk**。所以：
     * 去掉 `gpt_main0.bin`/`gpt_backup0.bin`（label PrimaryGPT/BackupGPT）两条 program；
@@ -14,7 +14,7 @@
   ⇒ 原厂数据照刷、GPT 不动、denial 区间永不触碰。
 
 用法：
-  scripts/make-stock-guarded-xml.py --stock-xml <rawprogram0.xml> --patch-xml <patch0.xml> \
+  device/scripts/make-stock-guarded-xml.py --stock-xml <rawprogram0.xml> --patch-xml <patch0.xml> \
       --out-dir DIR [--canonical DIR]
   产出：DIR/rawprogram0.guarded.xml、DIR/patch0.guarded.xml
   --self-test：内置正/负夹具（好样本必过；越界 program 必拒；非 GPT patch 必拒）
@@ -27,8 +27,8 @@ import sys
 import importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-CANON_DIR = os.path.join(ROOT, "DEVICE", "gpt-denial-limbus64")
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+CANON_DIR = os.path.join(ROOT, "device", "docs", "DEVICE", "gpt-denial-limbus64")
 SECTOR = 4096
 
 PROG_RE = re.compile(r"<program\b([^>]*)/?>")
@@ -154,7 +154,7 @@ def generate(stock_xml, patch_xml, out_dir, cdir=CANON_DIR):
     print(f"OK：生成 {pp}（丢弃 GPT/DISK patch {dropped} 条，输出空 <patches>）")
     print(f"护栏允许的数据区（canonical 非受保护分区）：{', '.join(allowed_names)}")
     print("受保护区（永不允许原厂 XML 触碰）：", ", ".join(sorted(protected)))
-    print("注意：使用本 XML 时不要再传原厂 patch0.xml；写后跑 scripts/elden-gpt-guard.py check --edl 验证表未变。")
+    print("注意：使用本 XML 时不要再传原厂 patch0.xml；写后跑 device/scripts/elden-gpt-guard.py check --edl 验证表未变。")
     return 0, (rp, pp)
 
 

@@ -8,7 +8,7 @@
 #   Q24/硬复位时 pstore 常为空（#197），串口是唯一证据源 ⇒ 这种假阴性会毁掉整轮结论。
 #
 # 两级来源：
-#   ① relay：读常驻服务写的普通文件（scripts/install-serial-logger.sh，root 持端口，
+#   ① relay：读常驻服务写的普通文件（device/scripts/install-serial-logger.sh，root 持端口，
 #      重启后 gadget 重建节点也不丢；推荐，无需加组/重登）。
 #   ② direct：自己开端口（需要 dialout 组或用 sudo 跑）。
 # 两种都要过「有数据流过」的探针才算就绪 —— 端口存在 ≠ 采集在工作。
@@ -63,7 +63,7 @@ serial_start() {
 	fi
 
 	echo "  serial: 无可用来源。装常驻日志服务（推荐，一次性）："
-	echo "     sudo bash scripts/install-serial-logger.sh"
+	echo "     sudo bash device/scripts/install-serial-logger.sh"
 	echo "  或临时授权： sudo setfacl -m u:$(id -un):rw $SERIAL_PORT"
 	echo "  或加组（需重登）： sudo usermod -aG dialout $(id -un)"
 	return 3

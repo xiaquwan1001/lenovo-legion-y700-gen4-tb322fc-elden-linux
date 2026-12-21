@@ -17,11 +17,11 @@ stable 修复）。两者都不报冲突，编译也照过 —— 唯一后果�
   --our-head   我方序列**尚未叠新基点**时的末端（例 b479fc447；不是合并后的 HEAD！）
   --new-base   新 stable 基点（例 v7.3.8-base）
   --merged     **合并结果**（缺省 HEAD）—— 被判「行是否还在」的那棵树
-  scripts/replay-stable-merge-gate.py --tree <git树> [--our-base R] [--our-head R]
+  kernel/build/scripts/replay-stable-merge-gate.py --tree <git树> [--our-base R] [--our-head R]
       [--new-base R] [--merged R] [路径…]
   不给路径 ⇒ 自动取「两侧都改过」的交叉集。
 
-  scripts/replay-stable-merge-gate.py --selftest    # 合成仓库四例：干净/丢上游/丢我方/双侧都丢
+  kernel/build/scripts/replay-stable-merge-gate.py --selftest    # 合成仓库四例：干净/丢上游/丢我方/双侧都丢
 
 退出码：0 = 全保留；1 = 有缺行；2 = 用法错。
 """

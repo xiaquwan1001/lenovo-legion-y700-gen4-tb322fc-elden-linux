@@ -6,25 +6,25 @@
 # and the kernel config are already in place; this script just wires them up.
 #
 # usage:
-#   scripts/kexec-boot.sh --load-only        # verify it LOADS (safe: does not switch)
-#   scripts/kexec-boot.sh                    # load + execute (switch kernel now)
-#   scripts/kexec-boot.sh --ram              # RAM-only (drop root=? args)
-#   scripts/kexec-boot.sh --command-line "..."   # override cmdline
-#   scripts/kexec-boot.sh --image path --dtb path
+#   device/scripts/kexec-boot.sh --load-only        # verify it LOADS (safe: does not switch)
+#   device/scripts/kexec-boot.sh                    # load + execute (switch kernel now)
+#   device/scripts/kexec-boot.sh --ram              # RAM-only (drop root=? args)
+#   device/scripts/kexec-boot.sh --command-line "..."   # override cmdline
+#   device/scripts/kexec-boot.sh --image path --dtb path
 #
 # Safety: if the new kernel panics, the SoC watchdog/slot returns control; a
 # failed `kexec -l` leaves the current kernel running.  First test `--load-only`.
 set -euo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
-. "$ROOT/scripts/env-build.sh"   # 树默认取 patches/current-tree（日常线），KDIR= 可覆盖
-KDIR=${KDIR:-$ROOT/linux}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+. "$ROOT/device/scripts/env-build.sh"   # 树默认取 kernel/general/patches/current-tree（日常线），KDIR= 可覆盖
+KDIR=${KDIR:-$ROOT/kernel/linux}
 TAB=${TAB:-root@192.168.7.1}
 # PITFALLS #584/#628：kexec -e 之后旧 TCP 连接半开，缺 ServerAlive* 会挂到
 # tcp_retries2（~15 min），期间脚本看起来「没动」。下面每条调用再各自套 timeout。
 SSH="timeout -k 2 120 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=8 \
 -o ServerAliveInterval=5 -o ServerAliveCountMax=2 -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $TAB"
 
-# --- device lock (serialize across concurrent agents; see scripts/device-lock.sh) ---
+# --- device lock (serialize across concurrent agents; see device/scripts/device-lock.sh) ---
 . "$(dirname "$0")/lib-device-lock.sh"
 device_lock_acquire
 
@@ -108,5 +108,5 @@ if wait_reboot wa_ssh_alive 180; then
 	timeout 8 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=5 "$TAB" 'uname -r' 2>/dev/null || true
 	exit 0
 fi
-echo "[kexec] device did not return; fall back to scripts/to-fastboot.sh + fastboot boot" >&2
+echo "[kexec] device did not return; fall back to device/scripts/to-fastboot.sh + fastboot boot" >&2
 exit 1

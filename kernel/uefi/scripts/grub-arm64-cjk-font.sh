@@ -7,22 +7,22 @@
 #   GRUB 菜单项**不折行**，所以中文标题还必须短；字体则可以直接换。
 #
 # 做法：从系统 CJK TTF 里**只抽菜单用到的字符**（pyftsubset，几十 KB），再用 grub-mkfont 造 pf2，
-#   然后 `scripts/grub-arm64-arming-build.sh --cfg … --bigfont <pf2> --out …` 重打 EFI。
+#   然后 `kernel/uefi/scripts/grub-arm64-arming-build.sh --cfg … --bigfont <pf2> --out …` 重打 EFI。
 #   抽子集而不是整份 Noto CJK：整份 96 px 会到十几 MB，ESP 只有 ~64 MB 余量（PITFALLS #664）。
 #
 # 用法：
-#   scripts/grub-arm64-cjk-font.sh --size 72 \
-#       --titles out/grub-arm64-arming-20261116/arming-daily-v10-cjk.cfg \
-#       --out build/grub-arm64/fonts/big-cjk72.pf2
+#   kernel/uefi/scripts/grub-arm64-cjk-font.sh --size 72 \
+#       --titles device/out/grub-arm64-arming-20261116/arming-daily-v10-cjk.cfg \
+#       --out kernel/cache/build/grub-arm64/fonts/big-cjk72.pf2
 #   # 不给 --titles 时，自动从 cfg 里的 menuentry 行取字符
 # 依赖：pyftsubset（fonttools）、grub-mkfont（grub-common）、一份 CJK TTF/OTF/TTC
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 SIZE=72
 FONT="/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 FONTNUM=0
 TITLES=
-OUT=$ROOT/build/grub-arm64/fonts/big-cjk.pf2
+OUT=$ROOT/kernel/cache/build/grub-arm64/fonts/big-cjk.pf2
 TMP=$(mktemp -d)
 
 die() { echo "[cjk-font] ERROR: $*" >&2; exit 1; }
@@ -91,5 +91,5 @@ sys.exit(1 if missing else 0)
 PY
 
 say "完成：$OUT（$(stat -c%s "$OUT") B，$SIZE px）。重打 EFI："
-say "  scripts/grub-arm64-arming-build.sh --cfg $TITLES --bigfont $OUT --out <EFI>"
+say "  kernel/uefi/scripts/grub-arm64-arming-build.sh --cfg $TITLES --bigfont $OUT --out <EFI>"
 rm -rf "$TMP"

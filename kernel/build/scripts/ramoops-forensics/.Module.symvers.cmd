@@ -1,1 +1,1 @@
-savedcmd_Module.symvers :=  /home/xuqianhui/y700-elden/out/kernel-r99/obj/scripts/mod/modpost -M          -o Module.symvers -n -T modules.order -i /home/xuqianhui/y700-elden/out/kernel-r99/obj/Module.symvers -e 
+savedcmd_Module.symvers :=  /home/xuqianhui/y700-elden/device/out/kernel-r99/obj/scripts/mod/modpost -M          -o Module.symvers -n -T modules.order -i /home/xuqianhui/y700-elden/device/out/kernel-r99/obj/Module.symvers -e 

@@ -430,7 +430,7 @@ def main():
     # LUN 归属闸（2026-11-19，脚本审查 P1-3）：A/B 槽属性只存在于 **LUN4**。
     # 历史坑 = 默认 `/dev/sde` 不校验、或调用方把 LUN0 的 /dev/sda 传进来 ⇒ `find()` 找不到条目
     # 却打印 "written + CRCs fixed"、rc=0（报告 P0-4 的第二个洞）。现在：设备模式下先用
-    # `scripts/partlun.py` 的 sysfs 解析核对 LUN，不一致直接拒（--allow-wrong-lun 可强制）。
+    # `device/scripts/partlun.py` 的 sysfs 解析核对 LUN，不一致直接拒（--allow-wrong-lun 可强制）。
     if not a.image and not a.allow_wrong_lun:
         import importlib.util as _ilu
         _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "partlun.py")

@@ -1,7 +1,7 @@
 #!/bin/sh
 # phoc-059-rebase-install.sh — phoc 0.59.0-rebase 件安装/回滚（T92 上机，2026-12-03）
 #
-# 与 out/phoc-059-rebase-20261202/phoc-059-rebase-install-draft.sh 的差别（只有一处，必须保留）：
+# 与 device/out/phoc-059-rebase-20261202/phoc-059-rebase-install-draft.sh 的差别（只有一处，必须保留）：
 #   私有 libwlroots-0.20.so 落 /opt/elden-phoc-059（**不是** /usr/local/lib）——原因二条：
 #   ① /usr/local/lib 在设备 /etc/ld.so.conf.d/*.conf 里 ⇒ `ldconfig` 会把同名 SONAME 全局顶掉 Debian 件；
 #   ② §43 门 B7 把 /usr/local 下含 phoc/phosh 的路径一律判 FAIL（登记白名单只对历史遗留件开口）。

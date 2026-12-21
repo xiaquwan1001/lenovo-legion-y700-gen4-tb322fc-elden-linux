@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # as-client-deploy.sh — 把 Audio Share 的 Linux 客户端（deb 包：as-client + GUI + 图标 + user unit）装到平板
 #
-# 现状（2026-12-19）：**建件真源已收进仓内** `rootfs/debian/audio-share/`（= 上游 fork
+# 现状（2026-12-19）：**建件真源已收进仓内** `device/rootfs/debian/audio-share/`（= 上游 fork
 # `xiaquwan1001/audio-share` 的 `linux-client/`，取件提交 99d206e0；12-18/19 重建根后
 # `~/forks/audio-share` 已不存在）。本脚本 = 主机交叉编 deb → 推到平板 → `dpkg -i` → 写配置 → 起 user unit。
-# 建件真源解析顺序：`$FORK_DIR/linux-client`（若在）→ 仓内 `rootfs/debian/audio-share/`；
+# 建件真源解析顺序：`$FORK_DIR/linux-client`（若在）→ 仓内 `device/rootfs/debian/audio-share/`；
 # 产物 deb 落 `$AS_DIST_DIR`（默认 `<repo>/out/audio-share-dist`，已 gitignore）。
 # 也可 `AS_DEB=<现成 deb>` 直接装（不建件）。
 #
@@ -35,13 +35,13 @@
 #
 # 用法：
 # 用法（2026-12-19 修订：设备写走 device-ctl put / 持 device-lock；AS_DEB 可直接装）：
-#   scripts/as-client-deploy.sh --check        # 只读体检（包/入口/GUI/单元/运行值/端到端）
-#   scripts/as-client-deploy.sh               # 真装（建 deb → scp → dpkg -i → 配置 → 起服务）
-#   AS_HOST=192.168.7.9 AS_PORT=65530 TAB=root@192.168.7.1 scripts/as-client-deploy.sh
-#   FORK_DIR=~/forks/audio-share SKIP_BUILD=1 scripts/as-client-deploy.sh   # 复用现成 deb
-#   AS_DEB=out/audio-share-dist/audio-share-client_0.3.44_arm64.deb SKIP_BUILD=1 scripts/as-client-deploy.sh
+#   device/scripts/as-client-deploy.sh --check        # 只读体检（包/入口/GUI/单元/运行值/端到端）
+#   device/scripts/as-client-deploy.sh               # 真装（建 deb → scp → dpkg -i → 配置 → 起服务）
+#   AS_HOST=192.168.7.9 AS_PORT=65530 TAB=root@192.168.7.1 device/scripts/as-client-deploy.sh
+#   FORK_DIR=~/forks/audio-share SKIP_BUILD=1 device/scripts/as-client-deploy.sh   # 复用现成 deb
+#   AS_DEB=device/out/audio-share-dist/audio-share-client_0.3.44_arm64.deb SKIP_BUILD=1 device/scripts/as-client-deploy.sh
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
 AS_HOST=${AS_HOST:-192.168.7.9}    # 主机 USB-NCM 侧地址（NM 连接 elden-usb-gadget）
 AS_PORT=${AS_PORT:-65530}
@@ -50,17 +50,17 @@ DEV_UID=${DEV_UID:-1001}
 FORK_DIR=${FORK_DIR:-$HOME/forks/audio-share}
 PKG=audio-share-client
 MODE=apply
-# 建件真源（2026-12-19）：上游 fork 优先，不在则用仓内 `rootfs/debian/audio-share/`（现役真源）。
+# 建件真源（2026-12-19）：上游 fork 优先，不在则用仓内 `device/rootfs/debian/audio-share/`（现役真源）。
 SRC_DIR=""
 if [ -d "$FORK_DIR/linux-client" ]; then
 	SRC_DIR=$FORK_DIR/linux-client
-elif [ -f "$ROOT/rootfs/debian/audio-share/deb/build-deb.sh" ]; then
-	SRC_DIR=$ROOT/rootfs/debian/audio-share
+elif [ -f "$ROOT/device/rootfs/debian/audio-share/deb/build-deb.sh" ]; then
+	SRC_DIR=$ROOT/device/rootfs/debian/audio-share
 fi
-AS_DIST_DIR=${AS_DIST_DIR:-$ROOT/out/audio-share-dist}
+AS_DIST_DIR=${AS_DIST_DIR:-$ROOT/device/out/audio-share-dist}
 
 # 设备是单一串行资源（lib-device-lock）：已持锁的调用方（deploy-desktop-shell.sh）自动跳过。
-. "$ROOT/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 
@@ -108,7 +108,7 @@ if [ "$MODE" = check ]; then
 fi
 
 if [ "${SKIP_BUILD:-0}" != 1 ]; then
-	[ -n "$SRC_DIR" ] || { echo "缺建件真源：$FORK_DIR/linux-client 不在，仓内 rootfs/debian/audio-share/ 也没有（设 FORK_DIR=…）" >&2; exit 1; }
+	[ -n "$SRC_DIR" ] || { echo "缺建件真源：$FORK_DIR/linux-client 不在，仓内 device/rootfs/debian/audio-share/ 也没有（设 FORK_DIR=…）" >&2; exit 1; }
 	echo "== 1) 建 deb（arm64，musl 静态 as-client + GTK GUI）from $SRC_DIR"
 	(cd "$SRC_DIR" && OUT="$AS_DIST_DIR" ./deb/build-deb.sh) | tail -3
 fi
@@ -137,7 +137,7 @@ fi
 install -d -o $DEV_USER -g $DEV_USER /home/$DEV_USER/.config/audio-share-client"
 CFG_TMP=$(mktemp "${TMPDIR:-/tmp}/as-cfg.XXXXXX")
 printf '{\n  "host": "%s",\n  "port": %s,\n  "target": "",\n  "latency": "",\n  "autostart": true\n}\n' "$AS_HOST" "$AS_PORT" > "$CFG_TMP"
-bash "$ROOT/scripts/device-ctl" put "$CFG_TMP" "/home/$DEV_USER/.config/audio-share-client/config.json" --mode 644 --owner $DEV_USER:$DEV_USER || { rm -f "$CFG_TMP"; echo "写 config.json 失败（device-ctl put）" >&2; exit 1; }
+bash "$ROOT/device/scripts/device-ctl" put "$CFG_TMP" "/home/$DEV_USER/.config/audio-share-client/config.json" --mode 644 --owner $DEV_USER:$DEV_USER || { rm -f "$CFG_TMP"; echo "写 config.json 失败（device-ctl put）" >&2; exit 1; }
 rm -f "$CFG_TMP"
 
 

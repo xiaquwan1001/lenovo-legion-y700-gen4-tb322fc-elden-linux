@@ -1,7 +1,7 @@
 #!/bin/bash
 # qemu-full-chain-smoke.sh — QEMU 复刻「AAVMF → GRUB → EFI-stub → vk188 内核 → 串口 dmesg」全链
-# （B16，2026-11-13；替掉 UEFI 线拍屏取证。配方依据 archive/20261219-reports-old/qemu-usage-survey-20261112.md §3
-#   + 本轮实测修正，见 archive/20261219-reports-old/qemu-full-chain-20261113.md）
+# （B16，2026-11-13；替掉 UEFI 线拍屏取证。配方依据 device/archive/20261219-reports-old/qemu-usage-survey-20261112.md §3
+#   + 本轮实测修正，见 device/archive/20261219-reports-old/qemu-full-chain-20261113.md）
 #
 # 判据（四条全绿 = PASS）：
 #   1) 串口有 `Linux version`（vk188 UTS）
@@ -9,9 +9,9 @@
 #   3) 串口有 `Run /init as init process`
 #   4) 串口有 `Console: switching to colour frame buffer device`（-device ramfb 下 fbcon 有后端）
 #
-# 用法：bash scripts/qemu-full-chain-smoke.sh [--keep] [IMAGE] [INITRD]   （BOOT_WAIT=150 秒上限）
-#   IMAGE   默认 out/vk188-bootfiles/Image（vk188 sysfbfb）
-#   INITRD  默认 out/initramfs-slim.cpio.gz（thin initrd，QEMU 无 UDC/无 linux17，够判据）
+# 用法：bash device/scripts/qemu-full-chain-smoke.sh [--keep] [IMAGE] [INITRD]   （BOOT_WAIT=150 秒上限）
+#   IMAGE   默认 device/out/vk188-bootfiles/Image（vk188 sysfbfb）
+#   INITRD  默认 device/out/initramfs-slim.cpio.gz（thin initrd，QEMU 无 UDC/无 linux17，够判据）
 #   --keep  保留 /tmp/qfc 工作区与 qemu 进程（调试用）
 #
 # 实测关键点（都是本轮踩过的）：
@@ -23,11 +23,11 @@
 #   - GRUB cfg 必须显式 `search --no-floppy --file --set=root /boot/Image`（standalone 件不猜 root）。
 #   - 单轮 ≈ 30–40 s（TCG，无 KVM）。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 W=/tmp/qfc
 KEEP=0; [ "${1:-}" = "--keep" ] && { KEEP=1; shift; }
-IMAGE=${1:-$ROOT/out/vk188-bootfiles/Image}
-INITRD=${2:-$ROOT/out/initramfs-slim.cpio.gz}
+IMAGE=${1:-$ROOT/device/out/vk188-bootfiles/Image}
+INITRD=${2:-$ROOT/device/out/initramfs-slim.cpio.gz}
 [ -f "$IMAGE" ] || { echo "缺 $IMAGE" >&2; exit 2; }
 [ -f "$INITRD" ] || { echo "缺 $INITRD" >&2; exit 2; }
 QEMU=${QEMU:-qemu-system-aarch64}
@@ -47,7 +47,7 @@ menuentry "qemu-smoke" {
 }
 EOF
 WORK=$W/grub-build MODULES="normal linux fdt ext2 fat disk part_gpt part_msdos search search_label search_fs_file echo test sleep reboot halt minicmd cat ls configfile font gfxterm all_video efi_gop" \
-  CFG=$W/menu.cfg GRUB_FONT_SIZE=40 bash "$ROOT/scripts/grub-arm64-standalone.sh" >&2 || exit 3
+  CFG=$W/menu.cfg GRUB_FONT_SIZE=40 bash "$ROOT/kernel/uefi/scripts/grub-arm64-standalone.sh" >&2 || exit 3
 
 # 2) 真 FAT32 ESP（≈100 MB 够 64 MiB Image + initrd；不使用 vvfat，见头注）
 dd if=/dev/zero of=$W/esp.img bs=1M count=320 2>/dev/null

@@ -2,8 +2,8 @@
 # f2fs-migrate.sh — 路线 A：**缩小 linux17(ext4) + 尾部新建 linux18(f2fs) + 本地复制**（零大文件传输）
 #
 # ⛔ 历史路线（2026-10-25 的「f2fs 并存」手术）：linux18 已于 2026-10-31 删除并入 linux17
-#   （DEVICE/README.md §3.3）。**勿再据此迁移**；本文件只作手术配方存档。
-#   2026-12-15 r104：`bootimg` 的 `build/vk151` 默认改为必须显式 KDIR=（旧树已归档）。
+#   （device/docs/DEVICE/README.md §3.3）。**勿再据此迁移**；本文件只作手术配方存档。
+#   2026-12-15 r104：`bootimg` 的 `kernel/cache/build/vk151` 默认改为必须显式 KDIR=（旧树已归档）。
 #
 # 为什么是 A 而不是 B（2026-10-25 实测改写）：
 #   主机 ←→ 设备的 USB NCM 链路只有 **14.3 MB/s**（300 MB / 21.0 s，原始字节）。
@@ -20,14 +20,14 @@
 #   verify      上机判据表（只读）
 #
 # 用法：
-#   bash scripts/f2fs-migrate.sh                 # = preflight
-#   bash scripts/f2fs-migrate.sh archive
-#   bash scripts/f2fs-migrate.sh shrink --yes    # 在设备的 RAM root 里跑
+#   bash kernel/storage/scripts/f2fs-migrate.sh                 # = preflight
+#   bash kernel/storage/scripts/f2fs-migrate.sh archive
+#   bash kernel/storage/scripts/f2fs-migrate.sh shrink --yes    # 在设备的 RAM root 里跑
 #
 # 设计约束：所有写盘动作都必须显式 --yes；每条 dd 之后读回比对；GPT 双表同时更新。
 set -uo pipefail
 
-ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+ROOT=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=8 $TAB"
 DEV=${DEV:-/dev/sda}
@@ -38,7 +38,7 @@ NEW_GIB=${NEW_GIB:-96}
 LABEL_OLD=${LABEL_OLD:-linux17}
 LABEL_NEW=${LABEL_NEW:-linux18}
 STAMP=$(date +%Y%m%d-%H%M%S)
-WORK=${WORK:-$ROOT/backup/f2fs-migrate-$STAMP}
+WORK=${WORK:-$ROOT/device/backup/f2fs-migrate-$STAMP}
 YES=0
 for a in "$@"; do [ "$a" = "--yes" ] && YES=1; done
 STAGE=${1:-preflight}
@@ -49,8 +49,8 @@ die()  { printf 'FATAL: %s\n' "$*" >&2; exit 1; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -109,14 +109,14 @@ PY
 	say "5. 计划（按顺序）"
 	cat <<EOF
   ① bash $0 archive                 # （可选）主机拉根归档，14 MB/s ⇒ 30 GB ≈ 36 min
-  ② fastboot boot out/boot-elden-vk162-rescue.img     # 进 RAM root（零写盘）
+  ② fastboot boot device/out/boot-elden-vk162-rescue.img     # 进 RAM root（零写盘）
   ③ bash $0 shrink --yes            # 在 RAM root 里：e2fsck → resize2fs → 写 GPT（双表+读回校验）
                                     #   → partprobe → mkfs.f2fs -l $LABEL_NEW $PART_NEW
                                     #   → 本地 tar 复制（--xattrs --acls）→ fsck.f2fs
   ④ bash $0 bootimg                 # 主机：构建 elden_root=LABEL=$LABEL_NEW 的镜像（不写槽）
   ⑤ bash $0 writeslot --yes         # 写 boot_b（签名 + 读回校验）；失败恢复 fastboot set_active b
   ⑥ 重启 → bash $0 verify           # 判据表
-  回退：① 不写槽时：fastboot boot out/boot-elden-vk152.img（ext4 仍完整）
+  回退：① 不写槽时：fastboot boot device/out/boot-elden-vk152.img（ext4 仍完整）
         ② 写了槽：重写 vk152 或 fastboot boot 它
 EOF
 }
@@ -140,7 +140,7 @@ shrink() {
 	need_yes "shrink"
 	# 必须在 RAM root：ext4 要卸载才能缩
 	$SSH 'findmnt -no SOURCE / | grep -q "/dev/sda" && echo ON_DISK_ROOT || echo RAM_ROOT' | grep -q RAM_ROOT \
-		|| die "当前不是 RAM root（先 fastboot boot out/boot-elden-vk162-rescue.img）"
+		|| die "当前不是 RAM root（先 fastboot boot device/out/boot-elden-vk162-rescue.img）"
 
 	say "0. 抓当前 GPT 双表（写前最后一份）"
 	mkdir -p "$WORK"
@@ -161,10 +161,10 @@ import sys
 b=open(sys.argv[1],"rb").read()
 assert b[4*4096:4*4096+8]==b"EFI PART", "备份表 dump 里第 5 个扇区不是 GPT 头"
 assert any(b[0:4096]), "备份表 entries 扇区全 0"' "$WORK/gpt_before_backup0.bin" || die "备份表 dump 内容不对"
-	python3 "$ROOT/scripts/gpt-surgery-tb322fc.py" list --main "$WORK/gpt_before_main0.bin" | head -3
+	python3 "$ROOT/device/scripts/gpt-surgery-tb322fc.py" list --main "$WORK/gpt_before_main0.bin" | head -3
 
 	say "1. 生成新 GPT（先只生成，不写）"
-	python3 "$ROOT/scripts/gpt-surgery-tb322fc.py" shrink-append \
+	python3 "$ROOT/device/scripts/gpt-surgery-tb322fc.py" shrink-append \
 		--main "$WORK/gpt_before_main0.bin" --backup "$WORK/gpt_before_backup0.bin" \
 		--out-prefix "$WORK/gpt_after" \
 		--shrink-name "$LABEL_OLD" --new-name "$LABEL_NEW" \
@@ -315,34 +315,34 @@ assert any(b[0:4096]), "备份表 entries 扇区全 0"' "$WORK/gpt_before_backup
 # ------------------------------------------------------------------ bootimg
 bootimg() {
 	say "构建 elden_root=LABEL=$LABEL_NEW 的镜像（内核/DTB 逐字取自 vk152，ramdisk 用仓库 /init）"
-	[ -e "$ROOT/out/initramfs-full-elden.cpio.gz" ] || \
-		bash "$ROOT/scripts/build-initramfs.sh" full "$ROOT/out/rootfs-vk127.cpio.gz"
-	local kd=${KDIR:?需显式给内核树（旧内部默认树已归档；例：KDIR=build/daily）}
-	local kimg=$ROOT/out/.migrate-kernel.img
-	[ -e "$kimg" ] || python3 "$ROOT/scripts/mkbootimg.py" --unpack "$ROOT/out/boot-elden-vk152.img" \
-		--unpack-dir "$ROOT/out/.migrate-vk152" >/dev/null 2>&1
-	kimg=$ROOT/out/.migrate-vk152/kernel
-	VERSION=f2fs-root KDIR=$kd KERNEL_IMG=$kimg DTB_FILE=$ROOT/out/.migrate-vk152/dtb \
-		RAMDISK=$ROOT/out/initramfs-full-elden.cpio.gz ROOTARGS="elden_root=LABEL=$LABEL_NEW" \
-		bash "$ROOT/scripts/build-boot.sh" | tail -6
+	[ -e "$ROOT/device/out/initramfs-full-elden.cpio.gz" ] || \
+		bash "$ROOT/device/scripts/build-initramfs.sh" full "$ROOT/device/out/rootfs-vk127.cpio.gz"
+	local kd=${KDIR:?需显式给内核树（旧内部默认树已归档；例：KDIR=kernel/cache/build/daily）}
+	local kimg=$ROOT/device/out/.migrate-kernel.img
+	[ -e "$kimg" ] || python3 "$ROOT/device/scripts/mkbootimg.py" --unpack "$ROOT/device/out/boot-elden-vk152.img" \
+		--unpack-dir "$ROOT/device/out/.migrate-vk152" >/dev/null 2>&1
+	kimg=$ROOT/device/out/.migrate-vk152/kernel
+	VERSION=f2fs-root KDIR=$kd KERNEL_IMG=$kimg DTB_FILE=$ROOT/device/out/.migrate-vk152/dtb \
+		RAMDISK=$ROOT/device/out/initramfs-full-elden.cpio.gz ROOTARGS="elden_root=LABEL=$LABEL_NEW" \
+		bash "$ROOT/device/scripts/build-boot.sh" | tail -6
 	echo "判据：manifest 的 cmdline 必须含 elden_root=LABEL=$LABEL_NEW，kernel_sha256 = b6a074ff…"
-	grep -E "^cmdline=|^kernel_sha256=|^kernel_identity_source=" "$ROOT/out/boot-elden-f2fs-root.manifest"
+	grep -E "^cmdline=|^kernel_sha256=|^kernel_identity_source=" "$ROOT/device/out/boot-elden-f2fs-root.manifest"
 }
 
 # ---------------------------------------------------------------- writeslot
 writeslot() {
 	need_yes "writeslot"
-	local img=$ROOT/out/boot-elden-f2fs-root.img
-	local signed=$ROOT/bootslot-b/boot_b-f2fs-root.img
+	local img=$ROOT/device/out/boot-elden-f2fs-root.img
+	local signed=$ROOT/device/bootslot-b/boot_b-f2fs-root.img
 	[ -e "$img" ] || die "缺 $img（先跑 bootimg）"
 	say "1. 签名（add_hash_footer，partition_size 96 MiB）"
-	bash "$ROOT/scripts/sign-boot-b.sh" "$img" "$signed" || die "签名失败"
+	bash "$ROOT/device/scripts/sign-boot-b.sh" "$img" "$signed" || die "签名失败"
 	echo "$(sha_direct "$signed")  $signed"
 
 	say "2. 前置：设备必须已在 fastboot；记录槽基线"
 	# 2026-11-09 PITFALLS #584：先落变量再判断（SIGPIPE 会打断 fastboot 通道）
 	_fbd=$(timeout 30 fastboot devices 2>/dev/null)
-	[ -n "$_fbd" ] || die "fastboot 里看不到设备（软路径 = scripts/lib-soft-bootloader.sh / to-fastboot.sh，PITFALLS #712；真失败才需人工物理键）"
+	[ -n "$_fbd" ] || die "fastboot 里看不到设备（软路径 = device/scripts/lib-soft-bootloader.sh / to-fastboot.sh，PITFALLS #712；真失败才需人工物理键）"
 	# ★ 审计批 1（2026-11-22）：写槽前先把现 boot_b dump 下来（写前基线，回退用它）
 	mkdir -p "$WORK"
 	if timeout 120 fastboot fetch boot_b "$WORK/boot_b_before.bin" >/dev/null 2>&1; then
@@ -362,7 +362,7 @@ writeslot() {
 # ------------------------------------------------------------------ readback
 readback() {
 	say "写后读回：设备 boot_b 前 96 MiB 的 sha256 vs 本地签名件"
-	local signed=$ROOT/bootslot-b/boot_b-f2fs-root.img
+	local signed=$ROOT/device/bootslot-b/boot_b-f2fs-root.img
 	[ -e "$signed" ] || die "缺 $signed"
 	local local_sha dev_sha
 	local_sha=$(sha_direct "$signed")
@@ -386,7 +386,7 @@ verify() {
 	echo "slot:"; slot-attr.py show 2>/dev/null | grep "boot_b " | head -1
 	'
 	echo
-	echo "回退：fastboot set_active b（若槽属性异常）/ fastboot boot out/boot-elden-vk152.img（ext4 仍完整）"
+	echo "回退：fastboot set_active b（若槽属性异常）/ fastboot boot device/out/boot-elden-vk152.img（ext4 仍完整）"
 }
 
 case "$STAGE" in

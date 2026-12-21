@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # atl-pthread-probe.sh — ATL 残留 `fault addr 0xd8` 的复现夹具（2026-12-05，第二十一轮 lane b）
 #
-# 现场（out/atl-t110-20261205/final2/sample_unity_app/raw/atl.log）：
+# 现场（device/out/atl-t110-20261205/final2/sample_unity_app/raw/atl.log）：
 #   signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xd8
 #   #00 pc 0x3d71  ~/.local/atl-20261205-patched/lib/x86_64-linux-gnu/libpthread_bio.so.0
 #                  (bionic_pthread_mutex_lock+64)
@@ -19,18 +19,18 @@
 #   valid  init/trylock/unlock/lock/unlock → 期待全 0（正常路径不受影响）
 #
 # 用法：
-#   scripts/atl-pthread-probe.sh --help
-#   scripts/atl-pthread-probe.sh --probe [d8|null|uninit|valid|all]
-#   scripts/atl-pthread-probe.sh --self-test      离线自检（不 dlopen、不启 vscreen；含 NEG）
+#   atl/scripts/atl-pthread-probe.sh --help
+#   atl/scripts/atl-pthread-probe.sh --probe [d8|null|uninit|valid|all]
+#   atl/scripts/atl-pthread-probe.sh --self-test      离线自检（不 dlopen、不启 vscreen；含 NEG）
 #
-# 环境：ATL_PREFIX（默认 ~/.local/atl-20261205-patched，**只读**）/ ATL_PTHREAD_OUT（默认 out/atl-t111-20261205）
+# 环境：ATL_PREFIX（默认 ~/.local/atl-20261205-patched，**只读**）/ ATL_PTHREAD_OUT（默认 device/out/atl-t111-20261205）
 # 产物：<out>/src/pthread_0xd8_probe.c、<out>/bin/pthread_0xd8_probe、<out>/evidence/<mode>.txt
 # 退出码：0 = 判据成立；1 = 判据不成立；2 = 用法/环境错（缺 gcc、dlopen 失败、前缀不在）。
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${ATL_PTHREAD_OUT:-$REPO_ROOT/out/atl-t111-20261205}"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+OUT="${ATL_PTHREAD_OUT:-$REPO_ROOT/device/out/atl-t111-20261205}"
 SRC="$OUT/src/pthread_0xd8_probe.c"
 BIN="$OUT/bin"
 PROBE="$BIN/pthread_0xd8_probe"

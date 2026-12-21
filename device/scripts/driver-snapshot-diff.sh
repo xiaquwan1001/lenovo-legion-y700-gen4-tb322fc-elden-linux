@@ -1,7 +1,7 @@
 #!/bin/bash
 # driver-snapshot-diff.sh — 比对两次 driver-snapshot.sh 的输出，按「变了什么」排序输出。
 #
-# 用法：scripts/driver-snapshot-diff.sh <snapA> <snapB> [--full]
+# 用法：device/scripts/driver-snapshot-diff.sh <snapA> <snapB> [--full]
 #   默认只打印 summary.tsv 的差异 + 各分节里有差异的行（截断到 200 行/节）
 #   --full 打印完整 diff
 #

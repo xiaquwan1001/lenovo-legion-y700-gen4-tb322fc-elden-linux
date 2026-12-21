@@ -6,8 +6,8 @@
 （AXML）根元素 <manifest package="...">，只用标准库。
 
 用法：
-  scripts/android-apk-pkgname.py <a.apk> [b.apk ...]     # 每行: <pkg>\t<path>
-  scripts/android-apk-pkgname.py --dir <目录>...          # 递归找 *.apk
+  device/scripts/android-apk-pkgname.py <a.apk> [b.apk ...]     # 每行: <pkg>\t<path>
+  device/scripts/android-apk-pkgname.py --dir <目录>...          # 递归找 *.apk
 退出码 0 = 全部解析成功；1 = 有失败（失败行打印到 stderr，仍输出已成功的）。
 """
 import os

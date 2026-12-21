@@ -6,10 +6,10 @@ EB 之后面板还会被驱动退出流程熄掉。所以固件把控制台环�
 并用 `oem sbread:<off>:<len>` 把该窗口读回宿主。本脚本就是这条通道的宿主侧读端。
 
 用法：
-  scripts/uefi-logfs-read.py                 # 读第一条记录（默认 4 KiB，自动在 SBLOG 边界截断）
-  scripts/uefi-logfs-read.py --len 8192      # 读更多
-  scripts/uefi-logfs-read.py --raw out.bin   # 落原始字节
-  scripts/uefi-logfs-read.py --serial 51318dc0
+  kernel/uefi/scripts/uefi-logfs-read.py                 # 读第一条记录（默认 4 KiB，自动在 SBLOG 边界截断）
+  kernel/uefi/scripts/uefi-logfs-read.py --len 8192      # 读更多
+  kernel/uefi/scripts/uefi-logfs-read.py --raw out.bin   # 落原始字节
+  kernel/uefi/scripts/uefi-logfs-read.py --serial 51318dc0
 
 判据：输出里应出现 `SBLOG01 tag=<entry|preeb|posteb>`，其后是完整启动日志。
 """

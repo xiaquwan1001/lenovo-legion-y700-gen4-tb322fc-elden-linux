@@ -2,14 +2,14 @@
 # mobian-daily-baseline.sh — 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动）
 #
 # 三件套（别混）：
-#   rootfs/debian/daily-baseline.tsv   包清单（P0/P1 装，P2 只登记）
-#   rootfs/debian/daily-baseline.sh    **配置**逻辑（sudo 组/NOPASSWD、locale、IM 自启、zram 门）——构建 chroot 与设备共用同一份
+#   device/rootfs/debian/daily-baseline.tsv   包清单（P0/P1 装，P2 只登记）
+#   device/rootfs/debian/daily-baseline.sh    **配置**逻辑（sudo 组/NOPASSWD、locale、IM 自启、zram 门）——构建 chroot 与设备共用同一份
 #   本脚本                              设备侧驱动：解析 tsv → apt-get → 推配置脚本并执行 → 复查
 #
 # 用法：
-#   scripts/mobian-daily-baseline.sh              # 真跑（装 P0+P1 并配置）
-#   scripts/mobian-daily-baseline.sh --check      # 只报告：缺哪些包 / 哪些配置项 MISS（不改设备）
-#   scripts/mobian-daily-baseline.sh --list       # 只打印将被安装的包
+#   device/scripts/mobian-daily-baseline.sh              # 真跑（装 P0+P1 并配置）
+#   device/scripts/mobian-daily-baseline.sh --check      # 只报告：缺哪些包 / 哪些配置项 MISS（不改设备）
+#   device/scripts/mobian-daily-baseline.sh --list       # 只打印将被安装的包
 #
 # Env：TAB（缺省 root@192.168.7.1）、T（ssh 超时，缺省 8）
 #
@@ -17,13 +17,13 @@
 #   1) daily-baseline.tsv 的每个 P0/P1 包 dpkg 状态 = install ok installed
 #   2) `daily-baseline.sh --check` 输出 MISS=0
 #
-# 纪律（.pi/AGENT-OPS.md）：设备写入走 scripts/device-lock.sh 串行；apt 只装不升级
+# 纪律（.pi/AGENT-OPS.md）：设备写入走 device/scripts/device-lock.sh 串行；apt 只装不升级
 # （`--no-install-*` 保持默认 recommends，但**不加** upgrade/dist-upgrade）；不动机器人内核/引导。
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/.." && pwd)
-TSV=$ROOT/rootfs/debian/daily-baseline.tsv
-CFG=$ROOT/rootfs/debian/daily-baseline.sh
+ROOT=$(cd "$HERE/../.." && pwd)
+TSV=$ROOT/device/rootfs/debian/daily-baseline.tsv
+CFG=$ROOT/device/rootfs/debian/daily-baseline.sh
 TAB=${TAB:-root@192.168.7.1}
 T=${T:-8}
 SSH=(ssh -o StrictHostKeyChecking=no -o ConnectTimeout="$T" -o ConnectionAttempts=1 -o BatchMode=yes -b 0 "$TAB")

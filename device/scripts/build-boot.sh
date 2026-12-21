@@ -2,28 +2,28 @@
 # build-boot.sh — 打包 fastboot 可启动 boot.img（kernel + Alpine rootfs ramdisk + DTB）
 #
 # 用法：
-#   VERSION=vk28 bash build-boot.sh          # 生成 out/boot-elden-vk28.img（并覆盖 boot-elden.img）
+#   VERSION=vk28 bash build-boot.sh          # 生成 device/out/boot-elden-vk28.img（并覆盖 boot-elden.img）
 #   RAMDISK_KIND=busybox bash build-boot.sh  # 只打最小 busybox initramfs（调试用）
 #
 # 说明：设备实际启动用的是 **Alpine rootfs 当 initramfs**（与 vk27 一致：
-#       ramdisk = out/rootfs-vk11.cpio.gz，cmdline 以 elden_root=LABEL=linux17 结尾）。
-#       已用 vk27 原内核 + 原 ramdisk 复现验证：输出与 out/boot-elden-vk27.img **逐字节相同**。
+#       ramdisk = device/out/rootfs-vk11.cpio.gz，cmdline 以 elden_root=LABEL=linux17 结尾）。
+#       已用 vk27 原内核 + 原 ramdisk 复现验证：输出与 device/out/boot-elden-vk27.img **逐字节相同**。
 set -e
 ROOT=${ROOT:-$HOME/y700-elden}
-. "$ROOT/scripts/env-build.sh"   # 树默认取 patches/current-tree（日常线），KDIR= 可覆盖
-KDIR=${KDIR:-$ROOT/linux}
-OUT=$ROOT/out
-IRAM=$ROOT/initramfs
-MKBOOTIMG=${MKBOOTIMG:-$ROOT/scripts/mkbootimg.py}   # 2026-10-17 重写并从 tools/（gitignore）迁入 scripts/
+. "$ROOT/device/scripts/env-build.sh"   # 树默认取 kernel/general/patches/current-tree（日常线），KDIR= 可覆盖
+KDIR=${KDIR:-$ROOT/kernel/linux}
+OUT=$ROOT/device/out
+IRAM=$ROOT/device/initramfs
+MKBOOTIMG=${MKBOOTIMG:-$ROOT/device/scripts/mkbootimg.py}   # 2026-10-17 重写并从 tools/（gitignore）迁入 scripts/
 ROOTFS=$OUT/initramfs-root
 VERSION=${VERSION:-vk28}
 mkdir -p "$OUT"
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 本件打印的 sha256 是**产物身份**（下一步就被 fastboot/kexec 刷/热重启的那一个图）⇒
 # buffered 读可能给「稳定但错」的页缓存副本 ⇒ 默认拒绝（rc=90），显式
 # ODIRECT_SHA_ALLOW_BUFFERED=1 才降级为告警（值只能当线索）。
-ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/scripts/odirect-sha.py}
+ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/device/scripts/odirect-sha.py}
 sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → 空；拿不到真值 → rc=90
 	local f=$1 v
 	[ -n "$f" ] && [ -e "$f" ] || return 0
@@ -50,20 +50,20 @@ for f in "$KERNEL" "$DTB" "$IRAM/busybox" "$IRAM/init" "$IRAM/usb-gadget"; do
 	[ -e "$f" ] || { echo "missing: $f"; exit 1; }
 done
 
-# 打包前硬门：拒绝死内核 / 陈旧内核 / 异树内核（PITFALLS #162；见 scripts/assert-kernel-sane.sh）。
+# 打包前硬门：拒绝死内核 / 陈旧内核 / 异树内核（PITFALLS #162；见 device/scripts/assert-kernel-sane.sh）。
 # 绕过：SKIP_KERNEL_ASSERT=1 bash build-boot.sh ...
-bash "$ROOT/scripts/assert-kernel-sane.sh" "$KERNEL" || { echo "== 打包中止：内核未通过身份闸门 =="; exit 1; }
+bash "$ROOT/device/scripts/assert-kernel-sane.sh" "$KERNEL" || { echo "== 打包中止：内核未通过身份闸门 =="; exit 1; }
 
 # --- 最小 initramfs（fallback）-----------------------------------------
-# 唯一实现见 scripts/build-initramfs.sh（可复现 + 内嵌 /init 校验 + applet 合法性）。
+# 唯一实现见 device/scripts/build-initramfs.sh（可复现 + 内嵌 /init 校验 + applet 合法性）。
 # 这里不再重复逻辑，避免两份实现漂移（PITFALLS #109 同类教训）。
-bash "$ROOT/scripts/build-initramfs.sh" slim
+bash "$ROOT/device/scripts/build-initramfs.sh" slim
 
 # --- 选择 ramdisk -------------------------------------------------------
 # 显式优先：RAMDISK=/path/to.cpio.gz 覆盖一切（可复现构建要求记录到 manifest）。
 # 默认候选把 **camera 覆盖层放在首位**，否则默认构建会漏掉相机模块（vk49 的教训）。
-#   RAMDISK_KIND=busybox   只打最小 busybox initramfs（out/initramfs-slim.cpio.gz）
-#   RAMDISK_KIND=full      用完整 test 载具（out/initramfs-full-elden.cpio.gz，含固件）
+#   RAMDISK_KIND=busybox   只打最小 busybox initramfs（device/out/initramfs-slim.cpio.gz）
+#   RAMDISK_KIND=full      用完整 test 载具（device/out/initramfs-full-elden.cpio.gz，含固件）
 #   RAMDISK_KIND=rootfs    用磁盘根 rootfs（默认）
 if [ -n "${RAMDISK:-}" ]; then
 	:   # 显式指定
@@ -71,7 +71,7 @@ elif [ "${RAMDISK_KIND:-rootfs}" = busybox ]; then
 	RAMDISK="$OUT/initramfs-slim.cpio.gz"
 elif [ "${RAMDISK_KIND:-rootfs}" = full ]; then
 	RAMDISK="$OUT/initramfs-full-elden.cpio.gz"
-	[ -e "$RAMDISK" ] || { echo "缺 $RAMDISK，先跑 scripts/build-initramfs.sh full" >&2; exit 1; }
+	[ -e "$RAMDISK" ] || { echo "缺 $RAMDISK，先跑 device/scripts/build-initramfs.sh full" >&2; exit 1; }
 else
 	RAMDISK=""
 	for c in "$OUT/rootfs-overlaid-camera.cpio.gz" "$OUT/rootfs-overlaid.cpio.gz" "$OUT/rootfs.cpio.gz" "$OUT/rootfs-vk11.cpio.gz"; do
@@ -129,8 +129,8 @@ echo "sha256: $BSHA（O_DIRECT 直读）"
 
 # --- 记录 manifest（可复现/审计，提交进 git）--------------------------
 RAMDISK_FILE=$RAMDISK MKBOOTIMG_ARGS="${MKBOOTIMG_ARGS[*]}" CMDLINE="$CMDLINE" KDIR="$KDIR" \
-	bash "$ROOT/scripts/build-manifest.sh" "$VERSION" "$OUT/boot-elden-$VERSION.img" || \
+	bash "$ROOT/kernel/build/scripts/build-manifest.sh" "$VERSION" "$OUT/boot-elden-$VERSION.img" || \
 	echo "⚠️ manifest 生成失败"
 
 echo
-echo "Next: fastboot boot $OUT/boot-elden-$VERSION.img   （或 scripts/kexec-boot.sh 热重载）"
+echo "Next: fastboot boot $OUT/boot-elden-$VERSION.img   （或 device/scripts/kexec-boot.sh 热重载）"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """android-lpdump.py — 只读解析 Qualcomm 线刷包里的「分段 super」（LP metadata + extents）。
 
-背景：backup/official-rom-15.10.259/ 的 super 被拆成 super_1..8.img，每段由
+背景：device/backup/official-rom-15.10.259/ 的 super 被拆成 super_1..8.img，每段由
 rawprogram_save_persist_unsparse0.xml 给出 (start_sector, num_partition_sectors,
 SECTOR_SIZE_IN_BYTES=4096)，写到 physical_partition_number=0、label="super" 的**绝对 LBA**。
 段与段之间**不相邻**（有空洞），所以不能 `cat` 拼接，必须按绝对 LBA 映射。
@@ -10,10 +10,10 @@ SECTOR_SIZE_IN_BYTES=4096)，写到 physical_partition_number=0、label="super" 
 打印分区表 / 组 / block device / extents，并可选 --extract 指定分区还原成独立镜像。
 
 用法：
-  scripts/android-lpdump.py                                  # 打印表
-  scripts/android-lpdump.py --verify                         # 顺带核对 geom/metadata checksum
-  scripts/android-lpdump.py --extract system product odm ... --outdir out/android-super-20261118/parts
-  scripts/android-lpdump.py --probe                          # 每个分区首扇区判文件系统
+  device/scripts/android-lpdump.py                                  # 打印表
+  device/scripts/android-lpdump.py --verify                         # 顺带核对 geom/metadata checksum
+  device/scripts/android-lpdump.py --extract system product odm ... --outdir device/out/android-super-20261118/parts
+  device/scripts/android-lpdump.py --probe                          # 每个分区首扇区判文件系统
 
 只读源包；除 --extract 的目标外不写任何东西。
 """
@@ -23,7 +23,7 @@ import os
 import struct
 import sys
 
-ROM = "/home/xuqianhui/y700-elden/backup/official-rom-15.10.259"
+ROM = "/home/xuqianhui/y700-elden/device/backup/official-rom-15.10.259"
 SECTOR = 4096          # super 分区 / geometry 的 logical_block_size
 EXTSEC = 512           # ★ LP extent 的 num_sectors / target_data 单位 = 底层块设备 512B sector
                        #   交叉验证：product_a 首个 extent target_data=6144 ⇒ byte 3 145 728
@@ -220,7 +220,7 @@ def main():
     ap.add_argument("--backup-slot", action="store_true", help="用 backup metadata region（208896+）")
     ap.add_argument("--slot", type=int, default=0, help="metadata slot 号（0..N-1）")
     ap.add_argument("--extract", nargs="*", default=None)
-    ap.add_argument("--outdir", default="/home/xuqianhui/y700-elden/out/android-min-avb-20261118/parts")
+    ap.add_argument("--outdir", default="/home/xuqianhui/y700-elden/device/out/android-min-avb-20261118/parts")
     a = ap.parse_args()
 
     segs = load_segments_from_xml(a.from_xml) if os.path.exists(a.from_xml) else SEGMENTS
@@ -285,7 +285,7 @@ def main():
     if a.extract:
         if r.holes:
             sys.exit("refuse --extract: %d 次读取跨越段间空洞（最近 off=%d n=%d 中 %d B 无数据）"
-                     "——先跑 scripts/android-super-scan.py 看缺口，别产出掺零镜像"
+                     "——先跑 device/scripts/android-super-scan.py 看缺口，别产出掺零镜像"
                      % (len(r.holes), r.holes[-1][0], r.holes[-1][1], r.holes[-1][2]))
         os.makedirs(a.outdir, exist_ok=True)
         want = set(a.extract) if a.extract else {p["name"] for p in md["partitions"]}

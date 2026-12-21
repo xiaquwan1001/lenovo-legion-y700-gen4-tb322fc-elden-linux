@@ -6,7 +6,7 @@
   * 若载荷被执行并自旋 ⇒ 只有看门狗能打断它（数个 tick），间隙 = 看门狗超时 + XBL/ABL 初始化；
   * 若载荷未被执行、ABL 直接去启动槽位 ⇒ 间隙 ≈ XBL/ABL 初始化（明显更短）。
 用法：脚本自己执行 `fastboot boot <img>`，只做观测，不写盘。
-    scripts/uefi-usb-gap.py --image X.img --label ctrl --timeout 90
+    kernel/uefi/scripts/uefi-usb-gap.py --image X.img --label ctrl --timeout 90
 """
 import argparse, glob, os, subprocess, time
 

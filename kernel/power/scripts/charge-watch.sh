@@ -4,7 +4,7 @@
 # Three things must be (re)applied at runtime on mainline:
 #   1. input_current_limit: the ADSP defaults it to 100 mA, which makes the
 #      tablet net-discharge even while plugged in.  Set it to current_max.
-#      ★2026-11-26 实测（archive/20261219-reports-old/usb-charging-dualport-20261126.md、PITFALLS #734）：
+#      ★2026-11-26 实测（kernel/usb/archive/20261219-reports-old/usb-charging-dualport-20261126.md、PITFALLS #734）：
 #      系统负载 ≈0.8 A ⇒ **500 mA 档仍净放电**（-270 mA），只有顶到 900 mA 才 +130 mA。
 #      但 900 mA 是**超 SDP 规范取电**，v_bus 会洼到 4.52 V（< 4.75 V 下限、PC 端口超载）
 #      ⇒ 2. 洼地保护。
@@ -15,7 +15,7 @@
 #
 # The charger is re-detected on every (re)plug and the limit resets, so poll and
 # re-apply.  Started by systemd `charge-watch.service`（sources
-# packaging/elden-userland/services.tsv；deploy gate = deploy-desktop-shell.sh §17）.
+# device/packaging/elden-userland/services.tsv；deploy gate = deploy-desktop-shell.sh §17）.
 #
 # 用法：charge-watch.sh            # 常驻（unit 用）
 #       charge-watch.sh --check    # 一次性报告；online 但 ICL<500 mA ⇒ rc=1
@@ -27,7 +27,7 @@ LOG=${LOG:-/run/charge-watch.log}
 CCTL=/usr/local/sbin/charge-ctl.sh
 
 # 可从 /etc/conf.d/charge-watch 覆盖（systemd EnvironmentFile；见 services.tsv）
-# 阈值口径（2026-11-26 上机定，archive/20261219-reports-old/usb-charging-dualport-20261126.md §2/§5）：
+# 阈值口径（2026-11-26 上机定，kernel/usb/archive/20261219-reports-old/usb-charging-dualport-20261126.md §2/§5）：
 #   本机实测「900 mA 稳定取电」时 v_bus 就停在 4.47–4.52 V（PC 端口自身 droop，持续 3 min 未被 OCP 掐断）
 #   ⇒ 4.60 V 阈值会把正常充电判成超载、降到 500–700 mA 后反而**净放电**（实测 -284 mA）。
 #   因此阈值取「真正的塌陷」= < 4.40 V，且降档目标取 USB 规范 SDP 上限 500 mA（保住端口优先）。
@@ -52,7 +52,7 @@ V_VALID_MIN=${V_VALID_MIN:-3000000}	# 低于它 = 无效样本（瞬态/重谈�
 log() { echo "$(date '+%H:%M:%S') $*" >>"$LOG"; }
 rd() { cat "$1" 2>/dev/null; }
 
-# ---- 启动顺序竞态（2026-11-11 实测，archive/20261219-reports-old/t18-charging-timing-20261111.md）----
+# ---- 启动顺序竞态（2026-11-11 实测，device/archive/20261219-reports-old/t18-charging-timing-20261111.md）----
 # /init 在 boot 后 9.0 s 就拉起本脚本，而 `qcom-battmgr-usb` 的 power_supply 节点
 # 要 12.84 s 才被 healthd 发现 ⇒ 首轮空转。插电后这段时间里 ADSP 默认给 100 mA，
 # 没有人顶回 ⇒ 净放电。所以：先阻塞等节点出现，再进主循环。

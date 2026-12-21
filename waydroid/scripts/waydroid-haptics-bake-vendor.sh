@@ -13,11 +13,11 @@
 #   ③ 产品配置里删掉镜像原 HIDL vibrator HAL（device.mk + manifest.xml，PITFALLS #246）
 #
 # 用法（主机）：
-#   bash scripts/waydroid-haptics-bake-vendor.sh            # 打配置补丁(幂等) + 建镜像 + 推设备 + 验证
-#   bash scripts/waydroid-haptics-bake-vendor.sh --build-only
-#   bash scripts/waydroid-haptics-bake-vendor.sh --verify
+#   bash waydroid/scripts/waydroid-haptics-bake-vendor.sh            # 打配置补丁(幂等) + 建镜像 + 推设备 + 验证
+#   bash waydroid/scripts/waydroid-haptics-bake-vendor.sh --build-only
+#   bash waydroid/scripts/waydroid-haptics-bake-vendor.sh --verify
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null $TAB"
@@ -36,12 +36,12 @@ done
 
 if [ "$VERIFY_ONLY" = 0 ]; then
   echo "[bake] 1/4 同步源码 + 打产品配置补丁（幂等）"
-  python3 "$OLDPWD/scripts/waydroid-haptics-bake-patch.py" 2>/dev/null || python3 scripts/waydroid-haptics-bake-patch.py
+  python3 "$OLDPWD/scripts/waydroid-haptics-bake-patch.py" 2>/dev/null || python3 waydroid/scripts/waydroid-haptics-bake-patch.py
 
   echo "[bake] 2/4 m vendorimage"
   ( cd "$WB"
     export CCACHE_DIR=/mnt/Samsung/ccache USE_CCACHE=1
-    source build/envsetup.sh >/dev/null 2>&1
+    source kernel/cache/build/envsetup.sh >/dev/null 2>&1
     lunch lineage_waydroid_arm64_only-userdebug >/dev/null 2>&1
     m vendorimage 2>&1 | tail -5 )
   ls -l --time-style=+%H:%M "$IMG"

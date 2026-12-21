@@ -6,8 +6,8 @@
 intent 组分若命中待删包清单 ⇒ 打 `VIOLATION`，退出码 1。
 
 用法：
-  scripts/android-launcher-db-check.py --db launcher.db [--db ...] --drop drop-pkgs.txt
-  scripts/android-launcher-db-check.py --db launcher.db --drop -      # 清单从 stdin 读
+  device/scripts/android-launcher-db-check.py --db launcher.db [--db ...] --drop drop-pkgs.txt
+  device/scripts/android-launcher-db-check.py --db launcher.db --drop -      # 清单从 stdin 读
 退出码：0 = 无违规；1 = 有 VIOLATION（逐条打印 title/pkg）；2 = 参数/读库失败。
 """
 import argparse

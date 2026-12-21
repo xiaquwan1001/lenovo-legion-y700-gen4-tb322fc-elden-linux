@@ -1,13 +1,13 @@
 #!/bin/bash
 # host-mem-build-stress.sh — 用真实构建压测宿主内存（无 ECC 机器专用）
 #
-# 收编自 ~/y700-elden/scripts/host-mem-build-stress.sh（2026-11-16，作者=y700 项目 agent）；
+# 收编自 ~/y700-elden/device/scripts/host-mem-build-stress.sh（2026-11-16，作者=y700 项目 agent）；
 # **2026-12-12 回归本项目（hw-stability 仓当日退役）**：本文件现在是 y700 侧的实件，
-# `scripts/host-mem-build-stress.sh` 是指向它的相对软链。改动请改本文件。
+# `device/scripts/host-mem-build-stress.sh` 是指向它的相对软链。改动请改本文件。
 #
 # 背景：本机（PRIME Z790-P D4 / i7-14700KF / 61 GiB DDR4 无 ECC）2026-10-20 定性为
 #   **内存侧位翻转**（页缓存副本被改写，磁盘真值正确）。判据与工具见
-#   `archive/20261219-reports-old/host-memory-bitflip-rootcause-20261020.md`、`scripts/kbuild-sanity.sh`。
+#   `device/archive/20261219-reports-old/host-memory-bitflip-rootcause-20261020.md`、`kernel/build/scripts/kbuild-sanity.sh`。
 #
 # 本脚本 = 把「待测且未编译的树」变成内存测试负载：
 #   ① 前置体检门（kbuild-sanity.sh --before）
@@ -18,8 +18,8 @@
 #   ⑥ 后置体检门（kbuild-sanity.sh --after）
 #
 # 用法：
-#   scripts/host-mem-build-stress.sh [选项]
-#     --tree DIR        内核树（默认 build/m3v2-7.3rc7）
+#   device/scripts/host-mem-build-stress.sh [选项]
+#     --tree DIR        内核树（默认 kernel/cache/build/m3v2-7.3rc7）
 #     --target "... "   make 目标（默认 "Image dtbs"）
 #     --jobs N          make -j（默认 nproc）
 #     --stress-mb N     stressapptest 占用 MB（默认 20000；0=不跑）
@@ -36,8 +36,8 @@
 #         2 = 构建成功但检出 ICE/段错误等内存嫌疑；3 = 超时。
 set -uo pipefail
 D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)   # 软链进项目时也解析回本仓
-ROOT=$(cd "$D/../.." && pwd)
-TREE=${ROOT}/build/m3v2-7.3rc7
+ROOT=$(cd "$D/../../.." && pwd)
+TREE=${ROOT}/kernel/cache/build/m3v2-7.3rc7
 TARGET="Image dtbs"
 JOBS=$(nproc)
 STRESS_MB=20000
@@ -74,7 +74,7 @@ done
 
 TREE=$(cd "$TREE" && pwd) || { echo "树不存在: $TREE" >&2; exit 64; }
 TS=$(date +%Y%m%d-%H%M%S)
-LOG=${ROOT}/logs/memstress-${TS}${LABEL:+-$LABEL}
+LOG=${ROOT}/device/logs/memstress-${TS}${LABEL:+-$LABEL}
 mkdir -p "$LOG"
 RED=$'\e[31m'; GRN=$'\e[32m'; YEL=$'\e[33m'; RST=$'\e[0m'
 say() { printf '%s [%s] %s\n' "$(date +%H:%M:%S)" "$1" "$2" | tee -a "$LOG/run.log"; }
@@ -85,7 +85,7 @@ say info "uname=$(uname -r) uptime=$(uptime -p) mem=$(LC_ALL=C free -m | awk '/^
 # ---- ① 前置门 ----
 if [ "$GATE" = 1 ]; then
 	say gate "before"
-	"$ROOT/scripts/guard/build-sanity.sh" "$TREE" --before --rounds "$ROUNDS" --allow-dirty 2>&1 | tee "$LOG/gate-before.log"
+	"$ROOT/device/scripts/guard/build-sanity.sh" "$TREE" --before --rounds "$ROUNDS" --allow-dirty 2>&1 | tee "$LOG/gate-before.log"
 	if [ "${PIPESTATUS[0]}" -ne 0 ]; then
 		say FAIL "前置体检门未通过 ⇒ 环境不可信，未开始构建（详见 $LOG/gate-before.log）"
 		exit 1
@@ -109,7 +109,7 @@ fi
 	while :; do
 		sleep "$PROBE_EVERY"
 		round=$((round + 1))
-		line=$(python3 "$ROOT/scripts/forensics/detect-memory-corruption.py" --tree "$TREE" --quiet --allow-dirty 2>&1 | head -1)
+		line=$(python3 "$ROOT/device/scripts/forensics/detect-memory-corruption.py" --tree "$TREE" --quiet --allow-dirty 2>&1 | head -1)
 		echo "$(date +%H:%M:%S) round=$round $line" >>"$LOG/cache-probe.log"
 	done
 ) &
@@ -207,7 +207,7 @@ journalctl -k --since "-$((dur + 300))s" --no-pager 2>/dev/null \
 gate_rc=0
 if [ "$GATE" = 1 ]; then
 	say gate "after"
-	"$ROOT/scripts/guard/build-sanity.sh" "$TREE" --after --rounds "$ROUNDS" --allow-dirty 2>&1 | tee "$LOG/gate-after.log"
+	"$ROOT/device/scripts/guard/build-sanity.sh" "$TREE" --after --rounds "$ROUNDS" --allow-dirty 2>&1 | tee "$LOG/gate-after.log"
 	gate_rc=${PIPESTATUS[0]}
 fi
 

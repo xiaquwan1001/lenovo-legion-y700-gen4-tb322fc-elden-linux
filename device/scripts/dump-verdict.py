@@ -21,15 +21,15 @@
 
 用法：
   qdl -R -s ufs $LOADER read 4/boot_b /tmp/b.bin >/tmp/read.log 2>&1; rc=$?
-  scripts/dump-verdict.py --part boot_b --rc "$rc" --log /tmp/read.log \\
+  device/scripts/dump-verdict.py --part boot_b --rc "$rc" --log /tmp/read.log \\
       --file /tmp/b.bin --expect-sectors 2048 [--json]
 
   # 长度单位不确定时（qdl 自探 512/4096）：
-  scripts/dump-verdict.py --part gpt0 --rc "$rc" --log /tmp/read.log \\
+  device/scripts/dump-verdict.py --part gpt0 --rc "$rc" --log /tmp/read.log \\
       --file /tmp/gpt0.bin --expect-bytes-oneof 17408,139264
 
 自检（合成日志/文件，好件必过、每类坏件必被抓）：
-  scripts/dump-verdict.py --selftest
+  device/scripts/dump-verdict.py --selftest
 """
 import argparse
 import json

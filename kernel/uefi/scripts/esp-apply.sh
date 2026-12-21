@@ -1,15 +1,15 @@
 #!/bin/bash
 # esp-apply.sh — 把主机侧目录树「一条命令」组装成 FAT32 镜像并写进 eldenesp 分区（S5 自动化）。
 #
-# 为什么需要它（RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §8 第 2 条）：
+# 为什么需要它（device/docs/RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §8 第 2 条）：
 #   过去 S5 是「手搓 FAT32 + mcopy 逐个文件 + 手工算分区 LBA」三步，设备回线时最容易漏件。
 #   本脚本把「查表拿 LBA 区间 → 组装 → 逐文件 sha 自查 → 写盘 → 读回对账」收成一条命令，
 #   默认 dry-run（只打印计划，不写盘、不碰设备）。
 #
 # 用法：
-#   scripts/esp-apply.sh --esp-dir out/esp-20261116 --gpt reports/artifacts/bl-stuck-20261118/edl-read/gpt0-primary.bin
+#   kernel/uefi/scripts/esp-apply.sh --esp-dir device/out/esp-20261116 --gpt reports/artifacts/bl-stuck-20261118/edl-read/gpt0-primary.bin
 #        ↑ dry-run：校验必需件、算镜像尺寸与目标 LBA 区间、打印清单
-#   scripts/esp-apply.sh --esp-dir out/esp-20261116 --gpt <dump> --apply [--enter-edl]
+#   kernel/uefi/scripts/esp-apply.sh --esp-dir device/out/esp-20261116 --gpt <dump> --apply [--enter-edl]
 #        ↑ 真正写：组装 → mtype 逐文件 sha 自查 → qdl 写 → 读回 sha256 比对
 #
 # 选项：
@@ -17,7 +17,7 @@
 #   --gpt FILE|DIR    LUN0 主表 dump：文件=24576 B 主表；目录=取 <目录>/gpt<LUN>-primary.bin
 #   --part NAME       目标分区名（默认 eldenesp）
 #   --lun N           LUN（默认 0）
-#   --img FILE        镜像落盘路径（默认 out/esp-apply-<时间戳>/eldenesp.img）
+#   --img FILE        镜像落盘路径（默认 device/out/esp-apply-<时间戳>/eldenesp.img）
 #   --min-mib N       镜像下限 MiB（默认 64；内容更大时按内容 ×1.3 向上取整）
 #   --apply           真正写盘（默认 dry-run）
 #   --build-only      只组装镜像 + 自查，不写盘（离线自测用）
@@ -35,12 +35,12 @@
 #     缺件 dry-run 就失败。grubenv / *.pf2 为可选，缺了打 WARN。
 #   * 镜像里会多写一个 /esp-manifest.txt（逐文件 sha256 + 尺寸），便于设备侧或读回件对账。
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -59,11 +59,11 @@ SN=${SN:-HA2EXB0E}
 # 主机工具落点 + 在线判据统一（PITFALLS #584 禁 `fastboot devices | grep -q`；#699 fastboot 不在 PATH）
 . "$(dirname "$0")/lib-hosttools.sh"
 ensure_hosttools --quiet
-LOADER=${LOADER:-$HOME/下载/tb322fc/xbl_s_devprg_ns.melf}
+LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
 QDL=${QDL:-$HOME/edl/qdl/build/qdl}
 MTOOLS_DIR=${MTOOLS_DIR:-}
 STAMP=$(date +%Y%m%d-%H%M%S)
-READDIR=${READDIR:-$ROOT/backup/$SN-16+512/esp-apply-readback-$STAMP}
+READDIR=${READDIR:-$ROOT/device/backup/$SN-16+512/esp-apply-readback-$STAMP}
 REQUIRED=(EFI/BOOT/BOOTAA64.EFI EFI/elden/Loader.efi boot/boot.img menu.cfg)
 OPTIONAL=(grubenv)
 
@@ -147,7 +147,7 @@ WANT_MIB=$(( (BYTES * 13 / 10 + 1048575) / 1048576 ))
 [ "$WANT_MIB" -lt "$MIN_MIB" ] && WANT_MIB=$MIN_MIB
 IMGSZ=$((WANT_MIB * 1048576))
 NSECT=$((IMGSZ / 4096))
-[ -n "$IMG" ] || { mkdir -p "$ROOT/out/esp-apply-$STAMP"; IMG=$ROOT/out/esp-apply-$STAMP/eldenesp.img; }
+[ -n "$IMG" ] || { mkdir -p "$ROOT/device/out/esp-apply-$STAMP"; IMG=$ROOT/device/out/esp-apply-$STAMP/eldenesp.img; }
 
 echo "== 计划（LUN${LUN} 分区 ${PART}）=="
 echo "  分区区间   LBA ${P_START}..$((P_START + P_SECT - 1))  （${P_SECT} 扇区 = $((P_SECT * 4096 / 1048576)) MiB）"
@@ -164,8 +164,8 @@ fi
 
 for f in "$LOADER" "$QDL"; do [ -e "$f" ] || { echo "缺文件: $f" >&2; exit 2; }; done
 
-# 串行化：写盘期间不允许别的 agent 碰设备（scripts/lib-device-lock.sh 单一真源）
-. "$ROOT/scripts/lib-device-lock.sh"
+# 串行化：写盘期间不允许别的 agent 碰设备（device/scripts/lib-device-lock.sh 单一真源）
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 # 组装 FAT32（-i 固定卷 ID，便于重复组装出同一镜像）

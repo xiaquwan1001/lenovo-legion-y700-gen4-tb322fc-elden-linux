@@ -7,9 +7,9 @@
 # （诚实 SKIP：不许静默略过一门）。
 #
 # 用法:
-#   scripts/gate-upstream-dtbs.sh <patches/upstream/系列目录> [--base <commit>]
+#   kernel/upstream/scripts/gate-upstream-dtbs.sh <patches/upstream/系列目录> [--base <commit>]
 #                                 [--jobs N] [--extra-binding <yaml>] [--keep]
-#   scripts/gate-upstream-dtbs.sh --self-test
+#   kernel/upstream/scripts/gate-upstream-dtbs.sh --self-test
 #
 # 门（按序，每门前置依赖未过则后续门 SKIP 并写明原因）:
 #   G1 逐枚 `git apply --check` + 成套 apply（N/N 计数）
@@ -23,7 +23,7 @@
 #   1 = 有门红
 #   2 = 输入/环境不满足（系列目录/补丁/基线/工具缺失等，一门都没跑成）
 #
-# 判绿口径（与 archive/20261219-reports-old/upstream-readiness-audit-20261201.md §2 一致）:
+# 判绿口径（与 device/archive/20261219-reports-old/upstream-readiness-audit-20261201.md §2 一致）:
 #   - checkpatch 只看 ERROR：`added, moved or deleted file(s), does MAINTAINERS
 #     need updating?` 这类 W 是 v7–v10 同款提示，不修也不判红（计数照打）。
 #   - dtbs_check 不看 rc：`scripts/Makefile.dtbs:cmd_dtb_check` 末尾 `|| true`（PITFALLS #696），
@@ -33,7 +33,7 @@
 #     `,<DT_SCHEMA_FILES>` 当**一个** `grep -F` 固定串，实测命中 0 个文件
 #     ⇒ 限定的只是「例子 dtb 全不编」，等于假绿。所以这里永远跑全量。
 #
-# 约束: 不联网；只读系列目录；写盘限于 ~/elden-cache/trees/{active（worktree）,gate-dtbs（obj/日志）}
+# 约束: 不联网；只读系列目录；写盘限于 ~/y700-elden/kernel/cache/trees/{active（worktree）,gate-dtbs（obj/日志）}
 #       （GATE_DTBS_WT_ROOT / GATE_DTBS_WORK_ROOT 可覆盖）；不改仓库任何既有文件；不外发、不 commit。
 
 set -eu
@@ -44,21 +44,21 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
 SELF="$(readlink -f "$0")"
-ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+ROOT="$(cd "$(dirname "$SELF")/../../.." && pwd)"
 
-# git common dir：本机内核源码真源（不是 build/* 里的一次性 worktree）。
-KREPO="${GATE_DTBS_REPO:-/home/xuqianhui/elden-cache/src/geekidos-linux}"
+# git common dir：本机内核源码真源（不是 kernel/cache/build/* 里的一次性 worktree）。
+KREPO="${GATE_DTBS_REPO:-/home/xuqianhui/y700-elden/kernel/cache/src/geekidos-linux}"
 BASE_DEFAULT=fe6ff8d5d675c	# 7.4-rc5（上游发包默认基线，见 TASKS/README.md §7）
 # 本仓唯一机型（AGENTS.md：「机型唯一」）⇒ 诊断/md5 只看这一枚 dtb。
 BOARD_DTB=qcom/sm8750-lenovo-elden.dtb
 DTSTREE_ARM64=arch/arm64/boot/dts
-WT_ROOT=${GATE_DTBS_WT_ROOT:-${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}/active}   # 树根（默认 active/，接 tree-lease）
-WORK_ROOT=${GATE_DTBS_WORK_ROOT:-${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}/gate-dtbs}  # obj/日志（不是 worktree，不占 active/）
+WT_ROOT=${GATE_DTBS_WT_ROOT:-${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}/active}   # 树根（默认 active/，接 tree-lease）
+WORK_ROOT=${GATE_DTBS_WORK_ROOT:-${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}/gate-dtbs}  # obj/日志（不是 worktree，不占 active/）
 SELFTEST_OUT=/tmp/gate-dtbs-selftest
 # tree-lease：树根 = active/ 时建树/收尾都走租约（owner=y700-elden:gate-upstream-dtbs）。
 # TTL 0 = 不自动回收：本门的树本来就是 --keep 跨轮复用的缓存；不 keep 时 cleanup 会 release。
 TREE_LEASE=${GATE_DTBS_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}
-TREES_ROOT=${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}
+TREES_ROOT=${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}
 ACTIVE_DIR=$TREES_ROOT/active
 LEASE_TTL=${GATE_DTBS_LEASE_TTL:-0}
 
@@ -456,7 +456,7 @@ gate_dtb_md5() {
 	local pairs=() line val path needle bad=0 compared=0
 	needle="$(basename "$BOARD_DTB")"
 	# 全量记录形如：`50f7cede1d01a45f9c1eb647b4577cc4  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb`
-	# 同一记录会在 GATES.md 与 logs/ 里重复出现 ⇒ 去重后才计数，免得「6 条一致」看着像六份独立证据。
+	# 同一记录会在 GATES.md 与 device/logs/ 里重复出现 ⇒ 去重后才计数，免得「6 条一致」看着像六份独立证据。
 	while IFS= read -r line; do
 		[ -n "$line" ] && pairs+=("$line")
 	done < <(grep -ohE '[0-9a-f]{32}[[:space:]]+[^[:space:]]*\.dtb' "${files[@]}" 2>/dev/null | sort -u || true)
@@ -586,12 +586,12 @@ run_gate() {
 # 两面都真跑并落日志 —— 「门会红」这件事只有真红过一次才算验过。
 #
 # 正样本夹具（2026-12-06 修）：v10 系列投出后 patch 件按 2026-12-02 的仓库整理
-# 移进 `archive/topics/patches-upstream/`，`patches/upstream/elden-dts-v10-20261126/`
+# 移进 `archive/topics/patches-upstream/`，`kernel/dts/drafts/elden-dts-v10-20261126/`
 # 只剩 README/GATES 空壳 ⇒ 旧写法恒 rc=2（「只有 cover」）。现在按候选列表取第一个
 # 真带 *.patch 的目录，并把缺夹具报成一句可读的 ENV-FAIL。
 SELFTEST_FIXTURE_CANDIDATES=(
-	"$ROOT/patches/upstream/elden-dts-v10-20261126"
-	"$ROOT/archive/topics/patches-upstream/elden-dts-v10-20261126"
+	"$ROOT/kernel/dts/drafts/elden-dts-v10-20261126"
+	"$ROOT/kernel/dts/archive/topics/patches-upstream/elden-dts-v10-20261126"
 )
 self_test() {
 	local pos="" cand

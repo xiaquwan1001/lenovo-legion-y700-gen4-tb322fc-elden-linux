@@ -5,14 +5,14 @@
 # "Write to device failed", run `fastboot reboot bootloader` first, wait, retry.
 set -u
 cd "$(dirname "$0")" || exit 1
-DUMMY=out/dtbo-dummy.img
+DUMMY=device/out/dtbo-dummy.img
 
-# --- device lock (serialize across concurrent agents; see scripts/device-lock.sh) ---
+# --- device lock (serialize across concurrent agents; see device/scripts/device-lock.sh) ---
 TAB=${TABLET:-root@192.168.7.1}
 . "$(dirname "$0")/scripts/lib-device-lock.sh"
 device_lock_acquire
 
-# 等待统一走 scripts/lib-wait.sh（2026-11-05 脚本审计）：先判后睡 + 退避，
+# 等待统一走 device/scripts/lib-wait.sh（2026-11-05 脚本审计）：先判后睡 + 退避，
 # 并且 wait_linux 用「boot_id 变了」判「新内核已经在跑」，不再把「重启前的旧系统还在答」
 # 当成成功（旧实现的假成功形态）。
 . "$(dirname "$0")/scripts/lib-wait.sh"
@@ -23,7 +23,7 @@ case "${1:-}" in
   --soft)  echo "[cycle] soft reboot -> fastboot"; ssh -o StrictHostKeyChecking=no -o ConnectTimeout=8 root@192.168.7.1 'sync; echo b > /proc/sysrq-trigger' || true; wait_fastboot ;;
   # NOTE 2026-09-29: after the b-slot bring-up (HANDOFF §24) the tablet boots Linux
   # on its own, so reboot -f returns to LINUX, not fastboot. Use `--fastboot` (BCB)
-  # or the physical keys to reach fastboot; use scripts/flash-b.sh to update the
+  # or the physical keys to reach fastboot; use device/scripts/flash-b.sh to update the
   # kernel without fastboot at all.
   # ★ 2026-10-15 修（PITFALLS #288）：原实现用 `(sleep 1; reboot -f) &`，实测该路径
   #   在本机当前状态下【会挂起、根本不重启】（`/sbin/reboot` 是 elden-powerwrap，

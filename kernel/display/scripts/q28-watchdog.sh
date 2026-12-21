@@ -1,16 +1,16 @@
 #!/bin/sh
 # q28-watchdog.sh — 主机侧管理：把 Q28 运营兜底看门狗装到设备/开关/查状态。
 #
-# 设备侧实现 = rootfs/persistent-overlay/q28-boot-watchdog.sh（本仓库为唯一源）。
+# 设备侧实现 = device/rootfs/persistent-overlay/q28-boot-watchdog.sh（本仓库为唯一源）。
 #
 # 用法：
-#   scripts/q28-watchdog.sh install     # 推设备脚本 + 挂到 /etc/local.d 的启动钩子 + 建 off/on 包装
-#   scripts/q28-watchdog.sh on|off      # 启用 / 停用（设备侧 marker /etc/q28-watchdog.disable）
-#   scripts/q28-watchdog.sh status      # 设备侧现状（开关/计数/最近日志/会话）
-#   scripts/q28-watchdog.sh judge [秒]  # 设备侧立刻按判据跑一遍（会真的重启，若判为坏发；默认等待 3 s）
+#   kernel/display/scripts/q28-watchdog.sh install     # 推设备脚本 + 挂到 /etc/local.d 的启动钩子 + 建 off/on 包装
+#   kernel/display/scripts/q28-watchdog.sh on|off      # 启用 / 停用（设备侧 marker /etc/q28-watchdog.disable）
+#   kernel/display/scripts/q28-watchdog.sh status      # 设备侧现状（开关/计数/最近日志/会话）
+#   kernel/display/scripts/q28-watchdog.sh judge [秒]  # 设备侧立刻按判据跑一遍（会真的重启，若判为坏发；默认等待 3 s）
 set -eu
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-PAY="$ROOT/rootfs/persistent-overlay/q28-boot-watchdog.sh"
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+PAY="$ROOT/device/rootfs/persistent-overlay/q28-boot-watchdog.sh"
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o StrictHostKeyChecking=no -o ConnectTimeout=8 -b 0"
 S() { timeout "${S_TMO:-40}" $SSH "$TAB" "$@"; }

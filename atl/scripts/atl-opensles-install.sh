@@ -6,19 +6,19 @@
 # `share/bionic_translation/cfg.d/bionic_translation.cfg:8` 只做名字映射（`libOpenSLES.so → libOpenSLES.so.1`），
 # 没人把被映射的那个文件装进去（linker/linker.c:1541-1547 换完名字就交给宿主 loader，找不到就 `cannot locate symbol`）。
 # 上游本来就有实现 = ATL 树里 `src/libopensles-standalone` 子项目（ATL `doc/Build.md:84` 的可选依赖），
-# 已单独自编在 `~/.local/atl-opensles-20261205`（见 reports/atl-opensles-standalone-20261205.md）。
+# 已单独自编在 `~/.local/atl-opensles-20261205`（见 atl/reports/atl-opensles-standalone-20261205.md）。
 #
 # 本脚本只做「装 + 判」，不编、不碰设备、不碰 :0：
 #   · 校验源 `.so` 的 SONAME 与 7 枚符号**齐了才装**（缺符号就拒，不装半个库）；
 #   · 按 ELF 惯例落 `libOpenSLES.so.1.0.1` + 两条软链（`.so.1` = 宿主 loader 要的名字，`.so` = 链接期名字）；
 #   · `--check` 判据 = 文件在 + SONAME 对 + 7 枚符号在 + cfg.d 映射行在（rc 0/1/2）。
 #   · 装好后**不需要 LD_PRELOAD、不需要沙箱特例**：前缀 libdir 已在 ATL 的 LD_LIBRARY_PATH 里
-#     （scripts/atl-run.sh:97-98），linker 换完名字宿主 loader 就能找到。
+#     （atl/scripts/atl-run.sh:97-98），linker 换完名字宿主 loader 就能找到。
 #
 # 用法：
-#   scripts/atl-opensles-install.sh --prefix DIR [--lib SO] [--clone-from BASE] [--dry-run]
-#   scripts/atl-opensles-install.sh --prefix DIR --check
-#   scripts/atl-opensles-install.sh --self-test
+#   atl/scripts/atl-opensles-install.sh --prefix DIR [--lib SO] [--clone-from BASE] [--dry-run]
+#   atl/scripts/atl-opensles-install.sh --prefix DIR --check
+#   atl/scripts/atl-opensles-install.sh --self-test
 # 选项：
 #   -p, --prefix DIR     目标 ATL 前缀（含 bin/android-translation-layer 的那一层）
 #   -l, --lib SO         源库（默认 $HOME/.local/atl-opensles-20261205/lib/x86_64-linux-gnu/libOpenSLES.so.1.0.1）
@@ -30,14 +30,14 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PREFIX=""
 SRC_LIB="${ATL_OPENSLES_LIB:-$HOME/.local/atl-opensles-20261205/lib/x86_64-linux-gnu/libOpenSLES.so.1.0.1}"
 CLONE_FROM=""
 MODE=install
 DRY_RUN=0
 
-# 这 7 枚 = `libgame.so` 的静态差集全集（判据命令：scripts/atl-wrap-repro.sh --check）。
+# 这 7 枚 = `libgame.so` 的静态差集全集（判据命令：atl/scripts/atl-wrap-repro.sh --check）。
 # 少一枚库就装不进去，多一枚不算错（上游导出 50 枚 SL 面符号）。
 REQUIRED=(slCreateEngine SL_IID_BUFFERQUEUE SL_IID_EFFECTSEND SL_IID_ENGINE
           SL_IID_ENVIRONMENTALREVERB SL_IID_PLAY SL_IID_VOLUME)
@@ -88,7 +88,7 @@ check_prefix() {
 
 do_install() {
 	local p="$1" d; d="$(libdir_of "$p")"
-	[ -f "$SRC_LIB" ] || die_env "源库不存在: $SRC_LIB（先编 ATL 的 libopensles-standalone，见 reports/atl-opensles-standalone-20261205.md）"
+	[ -f "$SRC_LIB" ] || die_env "源库不存在: $SRC_LIB（先编 ATL 的 libopensles-standalone，见 atl/reports/atl-opensles-standalone-20261205.md）"
 	# 纯路径存在性检查，不启动任何程序 ⇒ 不是建窗命令
 	[ -f "$p/bin/android-translation-layer" ] || log "警告: $p 里没有 bin/android-translation-layer（不像 ATL 前缀，继续）"  # display-leak-ok: 仅 `-f` 路径判断，不 exec 任何 GUI
 	# 源库不合格就不装半个库：先按前缀判据里同样的三项查一遍源

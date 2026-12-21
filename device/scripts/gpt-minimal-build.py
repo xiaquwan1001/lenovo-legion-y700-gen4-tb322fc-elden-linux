@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gpt-minimal-build.py — 生成「最小可控」GPT（LUN0 减分区 + 单 Linux 大分区；LUN4 只删 Android GKI）。
 
-设计口径（详见 RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md）：
+设计口径（详见 device/docs/RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md）：
   · **不移动任何保留分区**（absolute LBA 不变 ⇒ 零数据搬迁、零风险）；
   · 只做两件事：把要删的条目**清零**、（仅 LUN0）在尾部空闲区新建一个 `linux` 分区；
   · 保留分区**一个都不重新排序**（GPT 条目顺序无语义，重排只会增加风险）；
@@ -9,22 +9,22 @@
 
 用法：
   # 只看计划（不写文件）——LUN0
-  python3 scripts/gpt-minimal-build.py --main D/gpt_main0.bin --backup D/gpt_backup0.bin --dry-run
+  python3 device/scripts/gpt-minimal-build.py --main D/gpt_main0.bin --backup D/gpt_backup0.bin --dry-run
   # 产出 LUN0 新表
-  python3 scripts/gpt-minimal-build.py --main D/gpt_main0.bin --backup D/gpt_backup0.bin \
+  python3 device/scripts/gpt-minimal-build.py --main D/gpt_main0.bin --backup D/gpt_backup0.bin \
         --out-prefix /tmp/gpt-min --linux-name linux          # 默认吃满 last_usable
   # LUN4（只删 vendor_boot_*/init_boot_*）
-  python3 scripts/gpt-minimal-build.py --lun 4 --main D/gpt_main4.bin --backup D/gpt_backup4.bin \
+  python3 device/scripts/gpt-minimal-build.py --lun 4 --main D/gpt_main4.bin --backup D/gpt_backup4.bin \
         --out-prefix /tmp/gpt4-min
   # 激进档（LUN4 再删 modem/qmcs/spunvm/...）：显式 --drop-extra，默认一个都不删
-  python3 scripts/gpt-minimal-build.py --lun 4 --main ... --backup ... \
+  python3 device/scripts/gpt-minimal-build.py --lun 4 --main ... --backup ... \
         --drop-extra modem_a,modem_b,qmcs,spunvm,mdcompress --dry-run
   # 没有备表 dump 时由主表合成（写后**必须**与设备实际备表读回逐字节比对）
-  python3 scripts/gpt-minimal-build.py --main D/gpt0-primary.bin --synth-backup --dry-run
+  python3 device/scripts/gpt-minimal-build.py --main D/gpt0-primary.bin --synth-backup --dry-run
 
 产出：<prefix>_main<lun>.bin（24576 B = LBA0..5）、<prefix>_backup<lun>.bin（20480 B = 备条目+备头）。
 写入：主表 seek=0（6 扇区）；备表 seek=<backup_lba-4>（5 扇区）。
-之后必须读回对账：scripts/gpt-audit-tb322fc.py --dev <新dump> --stock <官方包>
+之后必须读回对账：device/scripts/gpt-audit-tb322fc.py --dev <新dump> --stock <官方包>
 
 退出码：0 成功；2 参数/校验失败（保留项缺失、区间重叠、CRC 不符等）。
 """
@@ -38,7 +38,7 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 SECTOR = 4096
 
-# ---- 分类表（真源；RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md §2 与之逐条对应）----
+# ---- 分类表（真源；device/docs/RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md §2 与之逐条对应）----
 # LUN0 必留：固件/引导链/TEE/设备身份/Lenovo 元数据（逐条理由见文档 §2.2）
 LUN0_KEEP_CRITICAL = ["proinfo", "lenovolock", "lenovocust", "lenovoraw", "ssd",
                       "persist", "misc", "keystore", "frp"]

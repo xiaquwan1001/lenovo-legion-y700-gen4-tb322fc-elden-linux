@@ -1,5 +1,5 @@
 #!/bin/sh
-# probes/kbuild-dtbinst-race/repro.sh
+# kernel/dts/scripts/probes/kbuild-dtbinst-race/repro.sh
 #
 # Reproducer for scripts/Makefile.dtbinst parallel mkdir race:
 # `make dtbs_install -jN` installs many dtbs whose recipes are
@@ -8,7 +8,7 @@
 # With make -jN, two recipes can race on the same missing directory and
 # `install -D` fails with `cannot create directory ...: File exists`
 # (observed with uutils coreutils 0.10.0 install; GNU install is
-# believed tolerant, see archive/20261219-reports-old/kbuild-dtbinst-race-20261129.md).
+# believed tolerant, see kernel/dts/archive/20261219-reports-old/kbuild-dtbinst-race-20261129.md).
 #
 # Modes:
 #   ./repro.sh [-j N] [-r ROUNDS] [--kernel-tree DIR]

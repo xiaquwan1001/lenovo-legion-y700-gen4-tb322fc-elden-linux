@@ -4,7 +4,7 @@
 # 它做三件事：
 #   1) 环境自检（ATL 前缀 / art 产物 / vscreen profile / unzip），不可用 ⇒ 退出码 2
 #   2) 在 **headless 合成器**（vscreen profile，默认 lob-remake）里跑一枚 APK，
-#      原始输出全部落 out/atl-p1-<date>/<apk>/，同时抓 sway 窗口树（出窗判据）
+#      原始输出全部落 device/out/atl-p1-<date>/<apk>/，同时抓 sway 窗口树（出窗判据）
 #   3) 按六类归因给出「到哪一阶段」的结构化判据（stages.tsv + verdict.txt + first-errors.txt）
 #
 # 退出码三态：
@@ -12,7 +12,7 @@
 #   1 = 归因到某个失败阶段（六类之一，见下面归因表）
 #   2 = 环境不可用（缺二进制 / vscreen 起不来 / 显示隔离断言失败 / APK 不存在）—— 不产出归因结论
 #
-# ★ 显示隔离（2026-12-04 事故后写死；背景见 archive/20261219-reports-old/t105-atl-p1-20261204.md「隔离事故与纠正」）：
+# ★ 显示隔离（2026-12-04 事故后写死；背景见 atl/archive/20261219-reports-old/t105-atl-p1-20261204.md「隔离事故与纠正」）：
 #   ATL 是 GTK4 程序，只要环境里留着 WAYLAND_DISPLAY（或指向 :0 的 DISPLAY），
 #   它就把窗口弹到**用户真实桌面**并抢焦点。所以：
 #     · 运行一律走 `vscreen exec <profile> -- env -u WAYLAND_DISPLAY -u DISPLAY <本脚本> --__inner …`
@@ -23,13 +23,13 @@
 #       断言不过 ⇒ 打 REFUSE 并 exit 2，一个窗口都不会建。
 #
 # 用法：
-#   scripts/atl-run.sh [选项] <apk 路径>
+#   atl/scripts/atl-run.sh [选项] <apk 路径>
 # 选项：
 #   -h, --help                本帮助
 #   -a, --activity <类名>      传给 ATL 的 -l（形如 com/foo/BarActivity；不给就用 APK 自带 main activity）
 #   -W, --no-window            不出窗档：断言「不得有任何可见窗」（ATL_DISABLE_WINDOW_DECORATIONS=0 无关，
 #                              这里靠不启合成器 + 断言 sway 树无窗来判），用于纯启动阶段取证
-#   -o, --out <目录>           输出根目录（默认 out/atl-p1-<UTC 日期>）
+#   -o, --out <目录>           输出根目录（默认 device/out/atl-p1-<UTC 日期>）
 #   -p, --profile <profile>    vscreen profile（默认 lob-remake = headless sway）
 #   -t, --timeout <秒>         单次 ATL 运行上限（默认 60）
 #       --list                 列出 APK 物料与 ABI/原生库档位（不跑任何 APK）
@@ -61,15 +61,15 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
 
 ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-20261204}"
-ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
+ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
 ATL_BIN="$ATL_PREFIX/bin/android-translation-layer"
 
 PROFILE=lob-remake
-OUT_ROOT="$REPO_ROOT/out/atl-p1-$UTC_DATE"
+OUT_ROOT="$REPO_ROOT/device/out/atl-p1-$UTC_DATE"
 ACTIVITY=""
 NO_WINDOW=0
 TIMEOUT=60
@@ -99,7 +99,7 @@ vs_display() {
 usage() { awk 'NR>1 { if (/^#/) { sub(/^# ?/, ""); print; next } exit }' "$0"; }
 
 # ATL 的库路径（三段缺一不可：art 自己的 lib64 缺 ⇒ libnativehelper.so 找不到，
-# 见 archive/20261219-reports-old/t105-atl-p0-20261204.md §6.1）；dex2oat 必须在 PATH，否则 ATL 只 WARN 后退回解释器。
+# 见 atl/archive/20261219-reports-old/t105-atl-p0-20261204.md §6.1）；dex2oat 必须在 PATH，否则 ATL 只 WARN 后退回解释器。
 ATL_LIBDIR="$ATL_PREFIX/lib/x86_64-linux-gnu"
 ATL_LD="$ATL_LIBDIR/art:$ATL_LIBDIR:$ATL_ART_OUT/lib64:$ATL_ART_OUT/lib:$ATL_PREFIX/lib"
 
@@ -130,7 +130,7 @@ attribute() {
   # 会让「已经出图」的 APK 永远停在 3-native/gl（与 2026-12-05 修掉的 GSK `VK_SUBOPTIMAL_KHR` 误判同类）。
   # 真失败信号：EGL_BAD_* / eglCreate* failed / eglMakeCurrent failed / eglSwapBuffers failed（GLSurfaceView
   # 在 createSurface 或 swap 失败时打的那两条）/ mSurfaceIsBad: true（surface 被标坏）/ gdk_gl_context_make_current() failed。
-  # 2026-12-08 第五十轮口径修（两条噪声，前后证据 = out/atl-gl-noise-r50-20261208/）：
+  # 2026-12-08 第五十轮口径修（两条噪声，前后证据 = device/out/atl-gl-noise-r50-20261208/）：
   # ① `glGetError` 用 `(^|[^A-Za-z_])` 词边界而非 `\b`：`\b` 仍会命中 `eglGetError: 12288`（= EGL_SUCCESS，
   #    Moonlight 实测被误归 gl）；`e` 是词字符，\b 在 eglGetError 的 g 前不成立，但前缀子串匹配照样中，
   #    故必须用「前一字符非字母/下划线/行首」的显式边界。
@@ -199,7 +199,7 @@ print(json.dumps({"win": win}, ensure_ascii=False))
 }
 
 # ---------- --self-test：脚本自身行为契约的对照（r96，2026-12-13）----------
-# 立此原因：收工门有一条腿 = `bash scripts/atl-run.sh --self-test`，而脚本原先没有这个选项
+# 立此原因：收工门有一条腿 = `bash atl/scripts/atl-run.sh --self-test`，而脚本原先没有这个选项
 # （`[usage] 未知选项` ⇒ rc=2 ⇒ 门永远红）。这里把四条行为契约 + 一条「好参数能过」钉成对照：
 #   ① APK 不存在 ⇒ rc=2（环境不可用，不得产出归因结论）
 #   ② 内层继承 WAYLAND_DISPLAY ⇒ REFUSE rc=2（不碰用户真实 wayland 会话）
@@ -355,7 +355,7 @@ fi
 
 # ---------- 物料清单 ----------
 if [ "$DO_LIST" = 1 ]; then
-  apks_dir="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"
+  apks_dir="${ATL_TEST_APKS:-$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks}"
   [ -d "$apks_dir" ] || die_env "找不到测试 APK 目录: $apks_dir"
   command -v unzip >/dev/null || die_env "缺 unzip"
   printf '%-46s %10s %5s  %s\n' APK BYTES N_SO ABIS
@@ -374,7 +374,7 @@ case "$APK" in /*) ;; *) APK="$PWD/$APK" ;; esac
 command -v vscreen >/dev/null || die_env "找不到 vscreen（headless 显示入口）；没有它就无法在不碰 :0 的前提下判出窗"
 command -v timeout >/dev/null || die_env "缺 timeout"
 command -v unzip >/dev/null || die_env "缺 unzip（APK 静态档位判定要用）"
-[ -x "$ATL_BIN" ] || die_env "ATL 二进制不可执行: $ATL_BIN（先 scripts/atl-p0-build.sh --step 4）"
+[ -x "$ATL_BIN" ] || die_env "ATL 二进制不可执行: $ATL_BIN（先 atl/scripts/atl-p0-build.sh --step 4）"
 [ -d "$ATL_ART_OUT/lib64" ] || die_env "art 产物目录不存在: $ATL_ART_OUT"
 [ -x "$ATL_ART_OUT/bin/dex2oat" ] || log "WARN: $ATL_ART_OUT/bin/dex2oat 不在 ⇒ ATL 会退回解释器（P0 报告 §7 已知非阻塞项①）"
 

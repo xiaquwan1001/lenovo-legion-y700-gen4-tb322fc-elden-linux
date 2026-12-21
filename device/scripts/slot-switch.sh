@@ -6,22 +6,22 @@
 # 「多数情况只切槽就够」——不需要刷 dtbo（2026-10-11 再次成立）。
 #
 # 用法：
-#   scripts/slot-switch.sh status            # 看当前在哪（fastboot/adb/ssh）+ 槽属性
-#   scripts/slot-switch.sh a                 # 切 active=a（不重启）
-#   scripts/slot-switch.sh b                 # 切 active=b（不重启）
-#   scripts/slot-switch.sh a --reboot        # 切 a 并重启，等到 Android adb 上线
-#   scripts/slot-switch.sh b --reboot        # 切 b 并重启，等到 Linux ssh 上线 + 置 boot_b succ
+#   device/scripts/slot-switch.sh status            # 看当前在哪（fastboot/adb/ssh）+ 槽属性
+#   device/scripts/slot-switch.sh a                 # 切 active=a（不重启）
+#   device/scripts/slot-switch.sh b                 # 切 active=b（不重启）
+#   device/scripts/slot-switch.sh a --reboot        # 切 a 并重启，等到 Android adb 上线
+#   device/scripts/slot-switch.sh b --reboot        # 切 b 并重启，等到 Linux ssh 上线 + 置 boot_b succ
 #
 # 纪律：
 #   · fastboot 命令一律单条（PITFALLS #3）；本脚本已拆单条。
-#   · b 槽回 Linux 后自动跑 scripts/fix-ab-mark-successful.sh（PITFALLS #181：
+#   · b 槽回 Linux 后自动跑 device/scripts/fix-ab-mark-successful.sh（PITFALLS #181：
 #     不置 BOOT_SUCCESSFUL ⇒ 每次启动扣 retry，~7 次卡 fastboot）。
-#   · Linux → fastboot 软路径 = scripts/lib-soft-bootloader.sh（`sync; systemctl reboot bootloader`，
+#   · Linux → fastboot 软路径 = device/scripts/lib-soft-bootloader.sh（`sync; systemctl reboot bootloader`，
 #     PITFALLS #712；不需要 vendor-reset 钩子）。旧 eldroid-bootctl 路径已废（python3 件、现役根无 python3；
 #     PITFALLS #150–#152 的 halt+VBUS 是 OpenRC 时代 `reboot` 无参的坑，与带 reason 的 reboot 无关）。
 #   · 切槽会写 GPT：脚本每次写前把 fastboot 侧当前槽读回并打印；回退 = 再切回。
 set -uo pipefail
-cd "$(dirname "$0")/.." || exit 1
+cd "$(dirname "$0")/../.." || exit 1
 ROOT=$PWD
 TAB=${TAB:-root@192.168.7.1}
 . "$(dirname "$0")/lib-device-lock.sh"
@@ -68,7 +68,7 @@ have_fastboot() { resolve_target >/dev/null 2>&1 || return 1; [ "$(fb getvar cur
 have_adb()      { [ -n "$SER" ] && [ "$(adbx -s "$SER" get-state | tr -d '\r')" = device ]; }
 have_linux()    { timeout 8 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=5 "$TAB" true 2>/dev/null; }
 
-# 等待一律走 scripts/lib-wait.sh（2026-11-05 脚本审计）：先判后睡 + 退避 + 换代判据。
+# 等待一律走 device/scripts/lib-wait.sh（2026-11-05 脚本审计）：先判后睡 + 退避 + 换代判据。
 #   · 旧 wait_adb **必睡 5 s 才看一眼**（300 s 预算里最差的一档），且用裸 `adb get-state`
 #     ——与同文件 have_adb（只认 -s，PITFALLS #371）自相矛盾，总线上有第二台手机就误判。
 #   · 旧 wait_linux 只测 ssh 可达 ⇒ 切槽重启命令刚发出时旧系统仍在答 ⇒ 假成功。
@@ -96,7 +96,7 @@ ensure_fastboot() {
 	elif have_linux; then
 		# ★ 2026-11-24（PITFALLS #712）：`sync; systemctl reboot bootloader` 在无 vendor reset 钩子的
 		# 现役 vk192 上也进 fastboot（同启动内对照实测）⇒ #690/#701 的「不能从 Linux 进制」作废。
-		# 唯一实现 = scripts/lib-soft-bootloader.sh。
+		# 唯一实现 = device/scripts/lib-soft-bootloader.sh。
 		echo "[slot] 在 Linux(ssh) → 软路径进 bootloader（#712）"
 		. "$(dirname "$0")/lib-soft-bootloader.sh"
 		if ! soft_to_bootloader; then bl_phys_hint; return 1; fi
@@ -109,7 +109,7 @@ ensure_fastboot() {
 }
 
 # --- 目标槽体检（A 项：忘记清理失败标志 = 下一次实验注定失败）-------------
-# ABL 的权威状态在 GPT 的 boot_* 条目 byte6（见 scripts/slot-attr.py 头注释）；
+# ABL 的权威状态在 GPT 的 boot_* 条目 byte6（见 device/scripts/slot-attr.py 头注释）；
 # fastboot getvar slot-* 是 ABL 的内存视图，用作「切之前」的快速判据。
 slot_attr_get() { fb getvar "$2:$1" 2>&1 | awk -F': ' -v k="$2" '$1==k{print $2}'; }
 preflight_slot() {

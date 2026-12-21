@@ -7,10 +7,10 @@
 # 「同步 + 只读校验 + fsck」固定进脚本。
 #
 # 用法：
-#   scripts/esp-put-loader.sh --loader out/espboot-20261108/Loader-r56.efi
-#   scripts/esp-put-loader.sh --loader <efi> --boot-img out/espboot-20261108/boot-elden-vk184-espb.img
-#   scripts/esp-put-loader.sh --verify                 # 只读：列 ESP 内容 + sha
-#   scripts/esp-put-loader.sh --loader <efi> --dry-run
+#   kernel/uefi/scripts/esp-put-loader.sh --loader device/out/espboot-20261108/Loader-r56.efi
+#   kernel/uefi/scripts/esp-put-loader.sh --loader <efi> --boot-img device/out/espboot-20261108/boot-elden-vk184-espb.img
+#   kernel/uefi/scripts/esp-put-loader.sh --verify                 # 只读：列 ESP 内容 + sha
+#   kernel/uefi/scripts/esp-put-loader.sh --loader <efi> --dry-run
 #
 # 判据（脚本自己核）：
 #   1) 写后读回 sha 与主机件逐字节一致；
@@ -34,8 +34,8 @@ die() { echo "[esp-put] ERROR: $*" >&2; exit 1; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -144,4 +144,4 @@ case "$FSCK" in
 esac
 
 say "完成。下一步（需用户批准上机）：fastboot boot <p59 镜像>，GRUB 单条目会自动 chainload 它"
-say "  回退：scripts/esp-put-loader.sh --loader out/espboot-20261108/Loader.efi   # 旧件"
+say "  回退：kernel/uefi/scripts/esp-put-loader.sh --loader device/out/espboot-20261108/Loader.efi   # 旧件"

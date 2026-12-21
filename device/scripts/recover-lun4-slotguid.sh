@@ -5,13 +5,13 @@
 # 连续/重复调用会留下「GUID 侧 ≠ ACTIVE 位」的半完成态；ABL 在 FindBootableSlot() 里判 GUID 非法，
 # 直接 LoadImageAndAuth → Device Error → Launching fastboot（内核根本没跑）。
 # 取证口径：EDL 读 LUN4 主/备表 + `logfs` 里 FAT12 卷内的 `UEFILOG1.TXT`（`mdir -i logfs.bin ::/`）。
-# 全账：archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md
+# 全账：device/archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md
 #
 # 用法：
-#   scripts/recover-lun4-slotguid.sh                       # 默认 dry-run：只读设备现表 + 打印判定
-#   scripts/recover-lun4-slotguid.sh --apply               # 真正写回（走 linux-gpt-apply.sh，带读回校验）
-#   scripts/recover-lun4-slotguid.sh --from-dir DIR --dry-run   # 离线：用 DIR 里现成的表干跑判定
-#   scripts/recover-lun4-slotguid.sh --baseline DIR        # 指定「已知好」的基线表目录（默认见下）
+#   device/scripts/recover-lun4-slotguid.sh                       # 默认 dry-run：只读设备现表 + 打印判定
+#   device/scripts/recover-lun4-slotguid.sh --apply               # 真正写回（走 linux-gpt-apply.sh，带读回校验）
+#   device/scripts/recover-lun4-slotguid.sh --from-dir DIR --dry-run   # 离线：用 DIR 里现成的表干跑判定
+#   device/scripts/recover-lun4-slotguid.sh --baseline DIR        # 指定「已知好」的基线表目录（默认见下）
 #
 # 判定优先级：
 #   1) 现表 type GUID 与基线不同（GUID 侧被搬过）⇒ **写回基线那对表**（几何必须逐分区一致，否则拒绝）；
@@ -20,17 +20,17 @@
 #
 # 纪律：一条命令只碰一个通道；fastboot 一律显式 -s；外命令全 timeout -k；写盘只经 linux-gpt-apply.sh。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SN=${SN:-HA2EXB0E}
 LUN=${LUN:-4}
 SLOT=${SLOT:-b}
-BASE=${BASE:-$ROOT/backup/$SN-16+512/edl-20261120-2208}
+BASE=${BASE:-$ROOT/device/backup/$SN-16+512/edl-20261120-2208}
 QDL=${QDL:-$HOME/edl/qdl/build/qdl}
-LOADER=${LOADER:-$HOME/下载/tb322fc/xbl_s_devprg_ns.melf}
+LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
 FB=${FB:-fastboot}
 APPLY=0
 FROM_DIR=""
-OUT=${OUT:-$ROOT/logs/recover-slotguid-$(date +%Y%m%d-%H%M%S)}
+OUT=${OUT:-$ROOT/device/logs/recover-slotguid-$(date +%Y%m%d-%H%M%S)}
 
 while [ $# -gt 0 ]; do
 	case "$1" in
@@ -116,7 +116,7 @@ geo_diff=[n for n in b if n in c and (c[n]['first'],c[n]['last'])!=(b[n]['first'
 extra=[n for n in c if n not in b]
 def active_side(recs):
     # 属性字段低 8 字节里的 byte6：bit2 = ACTIVE（AOSP/Qualcomm AB_FLAG_OFFSET；
-    # 与 scripts/gpt-slot-flip-active.py 的 ABYTE_ENTRY_OFF = 48+6 同源）
+    # 与 device/scripts/gpt-slot-flip-active.py 的 ABYTE_ENTRY_OFF = 48+6 同源）
     return [n[-1] for n in ('boot_a','boot_b') if n in recs and (((recs[n]['attr'] >> 48) & 0xff) & 0x04)]
 cur_act=active_side(c)
 print("GUID_DIFF", len(guid_diff), ",".join(guid_diff[:8]))
@@ -124,7 +124,7 @@ print("GEO_DIFF", len(geo_diff), ",".join(geo_diff[:8]))
 print("EXTRA", len(extra), ",".join(extra[:5]))
 print("CUR_ACTIVE", ",".join(cur_act) or "-")
 print("SLOT", slot)
-# ABL 的判据原文（build/uefi-woa-prep/.../PartitionTableUpdate.c:1568-1579）：
+# ABL 的判据原文（kernel/cache/build/uefi-woa-prep/.../PartitionTableUpdate.c:1568-1579）：
 #   if (boot_<slot>.PartitionTypeGUID == abl_<slot>.PartitionTypeGUID) return EFI_DEVICE_ERROR;
 beq = (c.get('boot_'+slot, {}).get('guid') is not None
        and c.get('boot_'+slot, {}).get('guid') == c.get('abl_'+slot, {}).get('guid'))
@@ -161,7 +161,7 @@ fi
 
 SRC_M=$BASE_M; SRC_B=$BASE_B
 if [ "$action" = flip-attr ]; then
-	python3 "$ROOT/scripts/gpt-slot-flip-active.py" --main "$CUR_M" --backup "$CUR_B" \
+	python3 "$ROOT/device/scripts/gpt-slot-flip-active.py" --main "$CUR_M" --backup "$CUR_B" \
 		--out-prefix "$OUT/lun$LUN-flip" --activate "$SLOT" || die "flip 失败"
 	SRC_M=$OUT/lun$LUN-flip_main.bin; SRC_B=$OUT/lun$LUN-flip_backup.bin
 fi
@@ -173,6 +173,6 @@ if [ "$APPLY" != 1 ]; then
 	exit 0
 fi
 [ -z "$FROM_DIR" ] || die "--from-dir 只用于干跑，不能 --apply（没有设备通道）"
-bash "$ROOT/scripts/linux-gpt-apply.sh" --lun "$LUN" --gpt "$SRC_M" --backup "$SRC_B" --apply --reset || die "写盘失败（看 $OUT）"
+bash "$ROOT/device/scripts/linux-gpt-apply.sh" --lun "$LUN" --gpt "$SRC_M" --backup "$SRC_B" --apply --reset || die "写盘失败（看 $OUT）"
 say "写入完成。等设备回 BL/fastboot 后再普通重启：fastboot -s $SN reboot"
 say "判据：ssh 回 uname -r = vk192；qbootctl -a 的 _$SLOT = Active/Successful/Bootable 全 1"

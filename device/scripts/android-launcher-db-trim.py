@@ -7,7 +7,7 @@
 本脚本按「要删的包清单」删 favorites 行，并清理因此变空的文件夹行，最后打印剩余布局供目视核对。
 
 用法：
-  scripts/android-launcher-db-trim.py --db <launcher.db> --drop-pkgs <pkgfile> [--out <new.db>] [--dry-run]
+  device/scripts/android-launcher-db-trim.py --db <launcher.db> --drop-pkgs <pkgfile> [--out <new.db>] [--dry-run]
 
   --drop-pkgs 文件每行一个包名（# 开头为注释）；- 表示从 stdin 读
   --out 缺省时写 <db>.trimmed

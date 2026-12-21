@@ -13,9 +13,9 @@
 #   拖动抽屉收起 overview。
 set -u
 
-PHOSH_SRC=${PHOSH_SRC:-$HOME/y700-elden/out/phosh-t120-r73/src}
-PATCH_DIR="$HOME/y700-elden/patches-userland/phosh-T120-drag-r73"
-BUILD_LOG=${BUILD_LOG:-$HOME/y700-elden/out/phosh-t120-r73-build.log}
+PHOSH_SRC=${PHOSH_SRC:-$HOME/y700-elden/device/out/phosh-t120-r73/src}
+PATCH_DIR="$HOME/y700-elden/phosh/patches/phosh-T120-drag-r73"
+BUILD_LOG=${BUILD_LOG:-$HOME/y700-elden/device/out/phosh-t120-r73-build.log}
 PASS=0; FAIL=0
 
 ok()   { printf 'PASS  %s\n' "$*"; PASS=$((PASS+1)); }

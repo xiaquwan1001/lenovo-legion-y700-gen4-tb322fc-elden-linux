@@ -3,22 +3,22 @@
 #
 # 为什么需要（两个目的，同一份成本）：
 #   1. `waydroid-sensord(-udp)` 是**动态 musl** 二进制，换 glibc 发行版必须重编，
-#      而仓库里只有设备侧 `make`（`patches-userland/waydroid-sensord-udp/Makefile`），
+#      而仓库里只有设备侧 `make`（`waydroid/patches/waydroid-sensord-udp/Makefile`），
 #      没有「不依赖设备」的构建路径 ⇒ 本脚本给出这条路径。
 #   2. 这个 chroot 就是 Mobian 迁移的 **S1（arm64 rootfs 构建）** 同一件东西，
 #      `debootstrap` 起来之后 S2–S5 都能在里面离线做。
 #
 # 前置：需要 root（本机 AppArmor 限制非特权 userns：`kernel.apparmor_restrict_unprivileged_userns=1`
 #       ⇒ `unshare -r chroot` 不可用，`mmdebstrap --mode=unshare` 也不行）。
-#       用法：`sudo bash scripts/host-arm64-chroot.sh [--build-sensord]`
+#       用法：`sudo bash device/scripts/host-arm64-chroot.sh [--build-sensord]`
 #
-# 产物：$CHROOT_DIR（默认 /opt/elden/arm64-sid）、out/sensord-host/（--build-sensord 时）
+# 产物：$CHROOT_DIR（默认 /opt/elden/arm64-sid）、device/out/sensord-host/（--build-sensord 时）
 set -euo pipefail
 
 CHROOT_DIR=${CHROOT_DIR:-/opt/elden/arm64-sid}
 SUITE=${SUITE:-sid}
 MIRROR=${MIRROR:-https://mirrors.ustc.edu.cn/debian}
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 DO_SENSORD=0
 for a in "$@"; do [ "$a" = "--build-sensord" ] && DO_SENSORD=1; done
 
@@ -63,12 +63,12 @@ if [ "$DO_SENSORD" = 1 ]; then
 	say "4/5 构建 waydroid-sensord-udp（仓库源 → chroot 内 make）"
 	rm -rf "$CHROOT_DIR/root/sensord-build"
 	mkdir -p "$CHROOT_DIR/root/sensord-build"
-	cp -a "$REPO/patches-userland/waydroid-sensord-udp/." "$CHROOT_DIR/root/sensord-build/"
+	cp -a "$REPO/waydroid/patches/waydroid-sensord-udp/." "$CHROOT_DIR/root/sensord-build/"
 	chroot "$CHROOT_DIR" /bin/sh -c 'cd /root/sensord-build && make clean >/dev/null 2>&1; make 2>&1 | tail -8; ls -l waydroid-sensord-udp; file waydroid-sensord-udp; sha256sum waydroid-sensord-udp'
-	mkdir -p "$REPO/out/sensord-host"
-	cp "$CHROOT_DIR/root/sensord-build/waydroid-sensord-udp" "$REPO/out/sensord-host/waydroid-sensord-udp"
-	cp "$CHROOT_DIR/root/sensord-build/waydroid-sensord-udp" "$REPO/out/sensord-host/waydroid-sensord"
-	( cd "$REPO/out/sensord-host" && sha256sum waydroid-sensord* > SHA256SUMS && cat SHA256SUMS )
+	mkdir -p "$REPO/device/out/sensord-host"
+	cp "$CHROOT_DIR/root/sensord-build/waydroid-sensord-udp" "$REPO/device/out/sensord-host/waydroid-sensord-udp"
+	cp "$CHROOT_DIR/root/sensord-build/waydroid-sensord-udp" "$REPO/device/out/sensord-host/waydroid-sensord"
+	( cd "$REPO/device/out/sensord-host" && sha256sum waydroid-sensord* > SHA256SUMS && cat SHA256SUMS )
 else
 	say "4/5 跳过 sensord 构建（加 --build-sensord）"
 fi
@@ -78,5 +78,5 @@ cat <<EOF
 chroot : $CHROOT_DIR   (suite=$SUITE, arch=arm64, mirror=$MIRROR)
 用法   : sudo chroot $CHROOT_DIR /bin/bash
 注意   : 换 glibc 后 **动态 musl** 的 elden-ime-focusd 也要在这里重编：
-         cp -a patches-userland/zh-ime $CHROOT_DIR/root/ && chroot ... sh -c 'cd /root/zh-ime && sh build-elden-ime.sh'
+         cp -a ime/patches/zh-ime $CHROOT_DIR/root/ && chroot ... sh -c 'cd /root/zh-ime && sh build-elden-ime.sh'
 EOF

@@ -7,15 +7,15 @@
 #   * userspace: /run/{phosh,elogind,seatd,dbus,sshd}.log, /var/log/kmsg-*.log
 #
 # Usage (run on the host):
-#   scripts/devlogs.sh pull [tag]     collect a device snapshot -> logs/devlogs-<tag>-<ts>/
-#   scripts/devlogs.sh pstore         show ramoops/pstore records (post-reset crash log)
-#   scripts/devlogs.sh tail           live-follow device dmesg
-#   scripts/devlogs.sh serial [secs]  capture host serial console (ttyACM0); 0 = until killed
-#   scripts/devlogs.sh watch [secs] [interval]  repeatedly `pull` to catch a transient event
+#   device/scripts/devlogs.sh pull [tag]     collect a device snapshot -> device/logs/devlogs-<tag>-<ts>/
+#   device/scripts/devlogs.sh pstore         show ramoops/pstore records (post-reset crash log)
+#   device/scripts/devlogs.sh tail           live-follow device dmesg
+#   device/scripts/devlogs.sh serial [secs]  capture host serial console (ttyACM0); 0 = until killed
+#   device/scripts/devlogs.sh watch [secs] [interval]  repeatedly `pull` to catch a transient event
 #
 # Env: TAB=root@192.168.7.1
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 TAB="${TAB:-root@192.168.7.1}"
 # 2026-11-18 审计 R4 P1-12：无 BatchMode（首次连接会等密码提示 ⇒ 挂死）；`pull` 把
 # dmesg + /var/log/*.log **全量**拉回来且无超时 ⇒ 弱链路/大日志时能挂十几分钟。
@@ -47,20 +47,20 @@ EOS
 cmd_pull() {
 	local tag="${1:-manual}" ts out
 	ts="$(date +%Y%m%d-%H%M%S)"
-	out="logs/devlogs-${tag}-${ts}"
+	out="device/logs/devlogs-${tag}-${ts}"
 	mkdir -p "$out"
 	echo "[devlogs] -> $out"
-	if ! _remote_snapshot >"$out/device-snapshot.txt" 2>"$out/ssh.err"; then
-		echo "[devlogs] SSH snapshot failed:"; cat "$out/ssh.err" >&2; return 1
+	if ! _remote_snapshot >"$device/out/device-snapshot.txt" 2>"$device/out/ssh.err"; then
+		echo "[devlogs] SSH snapshot failed:"; cat "$device/out/ssh.err" >&2; return 1
 	fi
 	# Split out the big ones for convenience.
-	awk '/^### dmesg$/{f=1;next} /^### /{f=0} f' "$out/device-snapshot.txt" >"$out/dmesg.txt"
-	grep -E '^### (uname|uptime|boot_id|power/state|power/mem_sleep)$' -A1 "$out/device-snapshot.txt" >"$out/summary.txt"
+	awk '/^### dmesg$/{f=1;next} /^### /{f=0} f' "$device/out/device-snapshot.txt" >"$device/out/dmesg.txt"
+	grep -E '^### (uname|uptime|boot_id|power/state|power/mem_sleep)$' -A1 "$device/out/device-snapshot.txt" >"$device/out/summary.txt"
 	# Raw phosh/elogind, extracted from the snapshot.
-	sed -n '/^### \/run\/phosh\.log$/,/^### \/run\//p' "$out/device-snapshot.txt" | sed '$d' >"$out/phosh.log"
-	sed -n '/^### \/run\/elogind\.log$/,/^### \/run\//p' "$out/device-snapshot.txt" | sed '$d' >"$out/elogind.log"
-	printf 'boot_id:  '; sed -n '/^### boot_id$/{n;p}' "$out/summary.txt"
-	printf 'dmesg:    '; wc -l <"$out/dmesg.txt"; printf 'phosh:    '; wc -l <"$out/phosh.log"
+	sed -n '/^### \/run\/phosh\.log$/,/^### \/run\//p' "$device/out/device-snapshot.txt" | sed '$d' >"$device/out/phosh.log"
+	sed -n '/^### \/run\/elogind\.log$/,/^### \/run\//p' "$device/out/device-snapshot.txt" | sed '$d' >"$device/out/elogind.log"
+	printf 'boot_id:  '; sed -n '/^### boot_id$/{n;p}' "$device/out/summary.txt"
+	printf 'dmesg:    '; wc -l <"$device/out/dmesg.txt"; printf 'phosh:    '; wc -l <"$device/out/phosh.log"
 }
 
 cmd_pstore() {
@@ -74,7 +74,7 @@ cmd_tail() {
 
 cmd_serial() {
 	local secs="${1:-0}"
-	exec scripts/serial-log.sh "$secs"
+	exec device/scripts/serial-log.sh "$secs"
 }
 
 cmd_watch() {

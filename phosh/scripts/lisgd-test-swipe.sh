@@ -2,18 +2,18 @@
 # lisgd-test-swipe.sh — **设备侧**：起一只「测试用 lisgd」绑在本次注入建出来的 evdev 节点上，
 # 投一次「视觉左缘向内滑」，回调用**部署中同一份** ELDEN_BACK_CMD_L/R（真的发 KEY_BACK）。
 #
-# 为什么需要它（route ①，archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2）：
+# 为什么需要它（route ①，phosh/archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2）：
 # 部署中的 lisgd-edge-swipe 按**名字**绑物理触摸屏节点（启动时解析一次），而 uinput-touch
 # 每次新建一个 evdev 节点 ⇒ 注入到不了它（2026-12-01/12-02 两次实测：靶子窗口在、手势 rc=0、
 # lisgd 日志零触发）。所以另起一只 lisgd，用 ELDEN_TOUCH_NODE 绑到本次注入建立的虚拟节点上；
 # 它用的仍是部署中那份 lisgd-edge-swipe（同一张方向/边表），回调仍是部署中那份
 # `elden-swipe-back-left/right`（= 触觉 + KEY_BACK）⇒ 断言「窗口真的被手势关掉」这一层。
 #
-# 与 scripts/lisgd-swipe-config-probe.sh 的分工（别混）：
+# 与 phosh/scripts/lisgd-swipe-config-probe.sh 的分工（别混）：
 #   probe   = **配置/映射层**：回调换成计数探针，按变换矩阵断言「哪条边/方向该触发哪侧」，可熄屏跑；
 #   本脚本  = **端到端层**：回调用真实返回链，判据（窗口在不在）在宿主机侧。
 #
-# 用法（由 scripts/gesture-apk-flows.sh 用 device-ctl put 上机后调用）：
+# 用法（由 phosh/scripts/gesture-apk-flows.sh 用 device-ctl put 上机后调用）：
 #   sh lisgd-test-swipe.sh <transform 0|90|180|270> <WxH> <attach_ms> <steps> <x1>:<y1>:<x2>:<y2>
 #   transform  透传给 lisgd-edge-swipe 的 ELDEN_TRANSFORM（必须 = 设备当前 transform）
 #   几何        起手点/落点，面板 native 坐标（宿主按 transform 算好，见 edge_geom）

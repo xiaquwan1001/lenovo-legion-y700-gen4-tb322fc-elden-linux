@@ -1,7 +1,7 @@
 #!/bin/sh
 # denial-droidloom-install.sh — 把 droidloom 67 首次装进 Denial Mobile（Debian trixie aarch64）根
 #
-# 背景：Denial 根重建后 /usr/lib/droidloom 等全部不在；本脚本按上游 docs/INSTALL.md §2-3
+# 背景：Denial 根重建后 /usr/lib/droidloom 等全部不在；本脚本按上游 kernel/INSTALL.md §2-3
 # 的「aarch64 Arch 包解到 Debian root」口径首次安装：
 #   base-49（system/product/system_ext.img）+ image-67（runtime 树 + vendor.raw.img）
 #   + runtime-67（9 个 /usr/bin 件、helper、systemd 单元、udev/polkit/desktop）

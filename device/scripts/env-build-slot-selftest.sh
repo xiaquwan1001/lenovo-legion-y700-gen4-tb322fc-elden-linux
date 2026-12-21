@@ -1,5 +1,5 @@
 #!/bin/bash
-# env-build-slot-selftest.sh — scripts/env-build.sh 的 kbuild() 资源槽集成自检（不真编译）
+# env-build-slot-selftest.sh — device/scripts/env-build.sh 的 kbuild() 资源槽集成自检（不真编译）
 #
 # 方法：桩替 `build-slot`，用**临时迷你 Makefile**（只 echo MAKEFLAGS）跑真 `kbuild()`。
 # 断言（阴性对照齐全，门必须会红）：
@@ -11,11 +11,11 @@
 #   ⑥ make 失败时仍然 drop（槽位不泄漏）
 #   ⑦ 源码不含裸 `-j$(nproc)`：kbuild 内必须用授予值
 #
-# 用法：bash scripts/env-build-slot-selftest.sh    退出码 0 = 全过 / 1 = 有 FAIL
-# 接缝：ENV_BUILD=<path>（默认 scripts/env-build.sh）—— gate 的反作弊用它换成「删掉槽逻辑」的副本
+# 用法：bash device/scripts/env-build-slot-selftest.sh    退出码 0 = 全过 / 1 = 有 FAIL
+# 接缝：ENV_BUILD=<path>（默认 device/scripts/env-build.sh）—— gate 的反作弊用它换成「删掉槽逻辑」的副本
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$HERE/.." && pwd)
+REPO=$(cd "$HERE/../.." && pwd)
 ENV_BUILD=${ENV_BUILD:-$HERE/env-build.sh}
 [ -f "$ENV_BUILD" ] || { echo "env-build-slot-selftest: 缺 $ENV_BUILD" >&2; exit 2; }
 

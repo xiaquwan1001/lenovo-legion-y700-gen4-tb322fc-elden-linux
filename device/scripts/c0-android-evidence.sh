@@ -6,15 +6,15 @@
 # 这些数据一旦 a 槽被覆盖即不可复得（GAPS Q5）。
 #
 # 依赖：adb（设备已连接并授权）。root 操作用设备侧 KSU（`su -c`，只发单条简单命令）。
-# 输出：backup/<SN>-<容量档>/c0-baseline/（设备专属，git 不纳管）
+# 输出：device/backup/<SN>-<容量档>/c0-baseline/（设备专属，git 不纳管）
 #
 # 用法:
-#   scripts/c0-android-evidence.sh              # 自动探测设备
-#   scripts/c0-android-evidence.sh HA2ABH62     # 指定 serial
+#   device/scripts/c0-android-evidence.sh              # 自动探测设备
+#   device/scripts/c0-android-evidence.sh HA2ABH62     # 指定 serial
 #
 # 不自动化的部分（需人工，见脚本末尾提示）：目标 App 关键流程录屏、传感器 30 s CSV。
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 ROOT=$PWD
 
 SER=${1:-}
@@ -32,11 +32,11 @@ ADB="timeout ${ADBTO:-30} adb -s $SER"
 HB=$($ADB shell -n getprop ro.boot.hwboardid </dev/null 2>/dev/null | tr -d '\r')
 echo "设备 serial=$SER  hwboardid=${HB:-未知}"
 
-# 容量档 → 目录名（与 backup/<SN>-<容量档> 规范一致）
+# 容量档 → 目录名（与 device/backup/<SN>-<容量档> 规范一致）
 # hwboardid 形如 SM8750P_16+512_13 / TB322FC_SM8750P_12+256，容量档 = 其中的 NNN+NNN 字段。
 CAP=$(printf '%s' "$HB" | grep -oE '[0-9]+\+[0-9]+' | head -1)
 [ -n "$CAP" ] || CAP=unknown
-OUT="$ROOT/backup/${SER}-${CAP}/c0-baseline"
+OUT="$ROOT/device/backup/${SER}-${CAP}/c0-baseline"
 mkdir -p "$OUT"
 echo "输出 → $OUT"
 

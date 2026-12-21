@@ -6,9 +6,9 @@
 # 本脚本轮询等节点，出现后再 cat 到带时间戳的文件，并同时打印。
 #
 # 用法：
-#   scripts/serial-capture.sh                  # 等最多 180 s，写到 /tmp/serial-HHMMSS.log
-#   RECV_TIMEOUT=600 scripts/serial-capture.sh # 抓 10 分钟
-#   SERIAL_PORT=/dev/ttyACM1 scripts/serial-capture.sh
+#   device/scripts/serial-capture.sh                  # 等最多 180 s，写到 /tmp/serial-HHMMSS.log
+#   RECV_TIMEOUT=600 device/scripts/serial-capture.sh # 抓 10 分钟
+#   SERIAL_PORT=/dev/ttyACM1 device/scripts/serial-capture.sh
 # 停止：kill "$(cat /tmp/serial-capture.pid)"（pid 文件由脚本写）；
 #       不要用 pkill -f serial-capture.sh —— 经 ssh/bash -c 下发时会匹配到自己所在的 shell 并自杀
 #       （见技能 pkill-self-match / 2026-11-12 审计）。

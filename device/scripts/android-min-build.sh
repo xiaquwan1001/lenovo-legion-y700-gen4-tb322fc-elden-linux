@@ -4,31 +4,31 @@
 # 为什么需要这个：现行 16 G 转包 259 包里的 super 只带非零 4 KiB 块（14.53 GiB），
 # 分区已裁到极限（全部 ext4 空闲只有 44 MiB）、b 槽与 a 槽共享 extent（去 b 槽省 0 字节）
 # ⇒ 唯一能让"待刷文件"真变小的是：删预装内容 + 重建分区 + lpmake 重打。
-# 依据：archive/20261219-reports-old/android-super-format-20261118.md（S1，格式与额度）、
-#       archive/20261219-reports-old/android-min-avb-facts-20261118.md（S2，AVB/虚拟 A/B/去预装边界）
+# 依据：device/archive/20261219-reports-old/android-super-format-20261118.md（S1，格式与额度）、
+#       device/archive/20261219-reports-old/android-min-avb-facts-20261118.md（S2，AVB/虚拟 A/B/去预装边界）
 #
 # 需 root 的只有 mount/loop 与 mke2fs 的属主保真（原始件属主是 root:root，含 security.selinux 与文件 caps）。
 #
 # 用法（一般用 sudo bash 跑；stage 可重入，已完成的会跳过）：
-#   sudo bash scripts/android-min-build.sh extract system_a
-#   sudo bash scripts/android-min-build.sh debloat
-#   sudo bash scripts/android-min-build.sh mkfs system_a --size-mib 5200
-#   sudo bash scripts/android-min-build.sh report
-#   sudo bash scripts/android-min-build.sh all          # extract+debloat+mkfs 全部（默认只 system_a）
+#   sudo bash device/scripts/android-min-build.sh extract system_a
+#   sudo bash device/scripts/android-min-build.sh debloat
+#   sudo bash device/scripts/android-min-build.sh mkfs system_a --size-mib 5200
+#   sudo bash device/scripts/android-min-build.sh report
+#   sudo bash device/scripts/android-min-build.sh all          # extract+debloat+mkfs 全部（默认只 system_a）
 #
 # 环境变量：
-#   SRC=out/android-super-20261118/extract/lpunpack-slot0   （S1 的解包目录）
-#   WORK=out/android-min-20261118/work                      （暂存树，需 ~15 GiB）
-#   NEW=out/android-min-20261118/new                        （重建后的分区镜像）
+#   SRC=device/out/android-super-20261118/extract/lpunpack-slot0   （S1 的解包目录）
+#   WORK=device/out/android-min-20261118/work                      （暂存树，需 ~15 GiB）
+#   NEW=device/out/android-min-20261118/new                        （重建后的分区镜像）
 #   DEBLOAT="system/preinstall system/etc/AI system/etc/bgmusic"
 #   MKFS_FEATURES="-O ^has_journal,^resize_inode,extent,ext_attr,dir_index,filetype,sparse_super,large_file,huge_file,uninit_bg,dir_nlink,extra_isize -I 256 -m 0"
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SRC=${SRC:-$ROOT/out/android-super-20261118/extract/lpunpack-slot0}
-WORK=${WORK:-$ROOT/out/android-min-20261118/work}
-NEW=${NEW:-$ROOT/out/android-min-20261118/new}
-LOG=${LOG:-$ROOT/out/android-min-20261118/build.log}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+SRC=${SRC:-$ROOT/device/out/android-super-20261118/extract/lpunpack-slot0}
+WORK=${WORK:-$ROOT/device/out/android-min-20261118/work}
+NEW=${NEW:-$ROOT/device/out/android-min-20261118/new}
+LOG=${LOG:-$ROOT/device/out/android-min-20261118/build.log}
 DEBLOAT=${DEBLOAT:-"system/preinstall system/etc/AI system/etc/bgmusic"}
 MKFS_FEATURES=${MKFS_FEATURES:-"-O ^has_journal,^resize_inode,extent,ext_attr,dir_index,filetype,sparse_super,large_file,huge_file,uninit_bg,dir_nlink,extra_isize -I 256 -m 0"}
 

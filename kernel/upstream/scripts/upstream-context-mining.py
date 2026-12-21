@@ -6,11 +6,11 @@
 而不是靠记忆或单条原话。只读（GET）；不写上游。
 
 用法：
-  scripts/upstream-context-mining.py --project World/Phosh/phosh --n 20
-  scripts/upstream-context-mining.py --project World/Phosh/phoc --n 20 --state closed
-  scripts/upstream-context-mining.py --project World/Phosh/phosh --issues --n 30
-  scripts/upstream-context-mining.py --self-notes phoc-820      # 单 MR 的维护者 note 全文
-  scripts/upstream-context-mining.py --selftest                 # 离线自检（无网络）
+  kernel/upstream/scripts/upstream-context-mining.py --project World/Phosh/phosh --n 20
+  kernel/upstream/scripts/upstream-context-mining.py --project World/Phosh/phoc --n 20 --state closed
+  kernel/upstream/scripts/upstream-context-mining.py --project World/Phosh/phosh --issues --n 30
+  kernel/upstream/scripts/upstream-context-mining.py --self-notes phoc-820      # 单 MR 的维护者 note 全文
+  kernel/upstream/scripts/upstream-context-mining.py --selftest                 # 离线自检（无网络）
 
 凭据：TOKEN=$(secret-tool lookup host gitlab.gnome.org) 或 $GITLAB_TOKEN。
 必须走代理（本机 http(s)_proxy）；`--noproxy '*'` 会得到空响应。

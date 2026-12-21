@@ -5,7 +5,7 @@
 # 超阈值时告警，可选自动写 scaling_max_freq 兜底（AUTO_FALLBACK=1）。
 #
 # 用法：
-#   scripts/thermal-watch.sh                     # 前台运行，默认 5s 采样
+#   kernel/thermal/scripts/thermal-watch.sh                     # 前台运行，默认 5s 采样
 #   INTERVAL=2 WARN=78 ALERT=90 thermal-watch.sh # 调阈值/周期
 #   thermal-watch.sh --duration 600              # 跑 600s 后自动退出（配合压测）
 #   nohup thermal-watch.sh >/dev/null 2>&1 &     # 后台

@@ -1,15 +1,15 @@
 #!/bin/bash
-# atspi-probe.sh — host-side wrapper for scripts/atspi-probe.py (AT-SPI tree on the tablet).
+# atspi-probe.sh — host-side wrapper for phosh/scripts/atspi-probe.py (AT-SPI tree on the tablet).
 #
 # The python part runs ON the device (python3 + Gio live there); this wrapper scp's it to
 # /tmp, runs it under the device lock and a `timeout -k`, and drops every run into
-# out/atspi-probe/<ts>/ (result.txt / stderr.txt / lock.log / meta.txt).
+# device/out/atspi-probe/<ts>/ (result.txt / stderr.txt / lock.log / meta.txt).
 #
 # usage:
-#   scripts/atspi-probe.sh [--list] [--grep NAME] [--actions-only] [--app APP]
+#   phosh/scripts/atspi-probe.sh [--list] [--grep NAME] [--actions-only] [--app APP]
 #                          [--max-depth N] [--json]
-#   scripts/atspi-probe.sh --grep NAME --apply [--app APP]   # real DoAction 0 (whitelisted)
-#   scripts/atspi-probe.sh --path /org/a11y/atspi/accessible/N --apply [--app APP]
+#   phosh/scripts/atspi-probe.sh --grep NAME --apply [--app APP]   # real DoAction 0 (whitelisted)
+#   phosh/scripts/atspi-probe.sh --path /org/a11y/atspi/accessible/N --apply [--app APP]
 #                           # 按**精确 AT-SPI path** 点（无名图标按钮唯一可行的定位方式）
 #
 # Modes:
@@ -25,15 +25,15 @@
 #
 # 设备侧只写 /tmp/atspi-probe.py；任何 --apply 都受 .py 内白名单约束。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT" || exit 2
 # shellcheck source=/dev/null
-. "$ROOT/scripts/lib-ssh.sh"
+. "$ROOT/device/scripts/lib-ssh.sh"
 
 TAB=${TAB:-root@192.168.7.1}
 REMOTE_PY=/tmp/atspi-probe.py
-PY_SRC=$ROOT/scripts/atspi-probe.py
-OUT_ROOT=${OUT_ROOT:-$ROOT/out/atspi-probe}
+PY_SRC=$ROOT/phosh/scripts/atspi-probe.py
+OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/atspi-probe}
 DEV_TIMEOUT=${DEV_TIMEOUT:-60}
 LOCAL_TIMEOUT=${LOCAL_TIMEOUT:-120}
 LOCK_WAIT=${LOCK_WAIT:-120}
@@ -110,7 +110,7 @@ echo $? > "$OUTDIR/rc"
 EOS
 )
 
-timeout -k 5 "$LOCAL_TIMEOUT" bash scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
+timeout -k 5 "$LOCAL_TIMEOUT" bash device/scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
 lock_rc=$?
 rc=$(cat "$OUTDIR/rc" 2>/dev/null || echo 124)
 printf 'lock_rc=%s rc=%s\n' "$lock_rc" "$rc" >> "$OUTDIR/meta.txt"

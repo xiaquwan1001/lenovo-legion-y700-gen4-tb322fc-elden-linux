@@ -6,14 +6,14 @@
 # two kernels loading).  Everything that touches the device must hold this lock.
 #
 # usage:
-#   scripts/device-lock.sh <command...>          # run under the lock
-#   scripts/device-lock.sh -w 900 <command...>   # wait up to 900s
-#   scripts/device-lock.sh --status              # who holds it / is it free
+#   device/scripts/device-lock.sh <command...>          # run under the lock
+#   device/scripts/device-lock.sh -w 900 <command...>   # wait up to 900s
+#   device/scripts/device-lock.sh --status              # who holds it / is it free
 #
 # Env: TAB (default root@192.168.7.1), LOCK_WAIT (default 300s).
 #
 # To hold the lock for a whole agent turn, prefix the command:
-#   scripts/device-lock.sh bash -c 'modprobe x; dmesg > /tmp/e'
+#   device/scripts/device-lock.sh bash -c 'modprobe x; dmesg > /tmp/e'
 # Scripts mod-loop.sh / kexec-boot.sh / to-fastboot.sh already self-lock, so
 # they compose safely without an outer wrapper.
 set -euo pipefail

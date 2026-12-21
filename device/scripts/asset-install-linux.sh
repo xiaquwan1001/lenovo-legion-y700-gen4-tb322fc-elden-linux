@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# asset-install-linux.sh — 把 assets/android-20261119/ 里的原厂安卓资产装到 Linux 桌面
+# asset-install-linux.sh — 把 device/assets/android-20261119/ 里的原厂安卓资产装到 Linux 桌面
 #
 # 用法:
-#   scripts/asset-install-linux.sh --check           只读：校验 sha256 + 打印安装计划（无需 root）
-#   scripts/asset-install-linux.sh --apply           安装精选壁纸 + 全部音效（需 root）
-#   scripts/asset-install-linux.sh --apply --all     额外装 ZUI 壁纸商店大图 + AOD 背景（+201 MB）
-#   scripts/asset-install-linux.sh --apply --fonts   额外装 ZUI 字体到 /usr/local/share/fonts/elden
-#   scripts/asset-install-linux.sh --revert          按状态表精确卸载（需 root）
+#   device/scripts/asset-install-linux.sh --check           只读：校验 sha256 + 打印安装计划（无需 root）
+#   device/scripts/asset-install-linux.sh --apply           安装精选壁纸 + 全部音效（需 root）
+#   device/scripts/asset-install-linux.sh --apply --all     额外装 ZUI 壁纸商店大图 + AOD 背景（+201 MB）
+#   device/scripts/asset-install-linux.sh --apply --fonts   额外装 ZUI 字体到 /usr/local/share/fonts/elden
+#   device/scripts/asset-install-linux.sh --revert          按状态表精确卸载（需 root）
 #
 # 环境变量（测试/自定义落点；不设则 /usr/share）:
 #   ELDEN_PREFIX=/tmp/x   ELDEN_ASSETS_ROOT=<assets 树>
@@ -20,8 +20,8 @@
 #   · 状态表 <prefix>/lib/elden-assets/installed.tsv 记录每个落地项 ⇒ --revert 可精确回滚。
 set -euo pipefail
 
-SELF_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-ASSETS=${ELDEN_ASSETS_ROOT:-$SELF_DIR/assets/android-20261119}
+SELF_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+ASSETS=${ELDEN_ASSETS_ROOT:-$SELF_DIR/device/assets/android-20261119}
 PREFIX=${ELDEN_PREFIX:-/usr/share}
 MANIFEST=$ASSETS/meta/MANIFEST.tsv
 STATE_DIR=$PREFIX/lib/elden-assets
@@ -105,7 +105,7 @@ EOF
 }
 
 verify_manifest() {
-  [ -f "$MANIFEST" ] || die "缺 $MANIFEST（先跑 scripts/android-assets-extract-20261119.py）"
+  [ -f "$MANIFEST" ] || die "缺 $MANIFEST（先跑 device/scripts/android-assets-extract-20261119.py）"
   local n=0 bad=0 f s h
   while IFS=$'\t' read -r f s h rest; do
     [ "$f" = file ] && continue
@@ -223,7 +223,7 @@ do_apply() {
   fi
   say ""
   say "APPLIED: 复制 $nf 文件, $nl symlink; 状态表 $STATE"
-  say "未安装: bootanimation/*.zip（Plymouth 参考，见 archive/20261219-reports-old/android-assets-20261119.md）"
+  say "未安装: bootanimation/*.zip（Plymouth 参考，见 device/archive/20261219-reports-old/android-assets-20261119.md）"
   show_gsettings
 }
 

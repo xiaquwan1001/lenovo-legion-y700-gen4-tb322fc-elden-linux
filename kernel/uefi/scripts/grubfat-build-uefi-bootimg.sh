@@ -3,17 +3,17 @@
 #
 # 目标: 产出一个 boot.img，其"内核段" = arm64 Image 头(壳) + 内嵌 UEFI 固件卷，
 #       使 ABL 以"长得像 Linux 内核"的方式加载并跳入该 UEFI（其 BDS 再扫 FAT 起 GRUB）。
-#       与三代 GUF296 boot.img 同构（见 archive/topics/BOOTCHAIN-2026-10-05.md §2.1/§4 路线 A）。
+#       与三代 GUF296 boot.img 同构（见 device/archive/topics/BOOTCHAIN-2026-10-05.md §2.1/§4 路线 A）。
 #
 # 用法:
-#   scripts/grubfat-build-uefi-bootimg.sh <uefi_payload> <out.img> [--code0 HEX]
+#   kernel/uefi/scripts/grubfat-build-uefi-bootimg.sh <uefi_payload> <out.img> [--code0 HEX]
 #
 #    <uefi_payload> : 可自举 UEFI 卷/镜像。若给的是 ELF 且含 '_FVH'，取其中的 FV；
 #                     否则整文件当作载荷（例如 Mu-Silicium/U-Boot 的 UEFI 卷）。
 #    --code0 HEX    : 覆盖 arm64 壳 code0（默认 0x10000381，与三代一致）。
 #
 # 输出: <out.img> —— Android boot header v3，kernel=gzip(arm64壳+FV)，无 ramdisk。
-#       烧写: fastboot flash boot_b <out.img>   (回退: 刷回 out/boot_b-vk49.img)
+#       烧写: fastboot flash boot_b <out.img>   (回退: 刷回 device/out/boot_b-vk49.img)
 #
 # 纯主机侧；仅 python3 stdlib。**不写设备。**
 set -euo pipefail
@@ -99,5 +99,5 @@ with open(out_path,'wb') as f:
 print(f"[ok] payload={payload_path} ({len(fv)} B) code0=0x{code0:x}")
 print(f"[ok] kernel_section(gz)={len(kgz)} B  boot.img={len(img)} B -> {out_path}")
 print(f"[ok] sha256={hashlib.sha256(img).hexdigest()}")
-print("[next] fastboot flash boot_b %s   (rollback: out/boot_b-vk49.img)" % out_path)
+print("[next] fastboot flash boot_b %s   (rollback: device/out/boot_b-vk49.img)" % out_path)
 PYEOF

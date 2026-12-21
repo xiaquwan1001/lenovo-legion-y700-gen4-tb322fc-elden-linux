@@ -3,7 +3,7 @@
 
 来源：2026-11-18 LTBox 评估 §1 **P0-5**（`edl.rs:1023 validate_partition_snapshot()`）：
 写之前**重读** GPT，逐条比对 start / span / size，不一致即「scan the device again」；
-并且拒绝重复选择。我们原来的等价物是 `scripts/linux-gpt-apply.sh` 里那段内联 python
+并且拒绝重复选择。我们原来的等价物是 `device/scripts/linux-gpt-apply.sh` 里那段内联 python
 （只比「分区在不在 / 起点动没动」），既没有 CRC/主备一致性，也没有 span/size 与重名判定，
 而且不可离线自检 —— 这里把它抽成工具，语义只扩不缩。
 
@@ -28,14 +28,14 @@
 退出码：0 全过 / 1 有 FAIL / 2 用法或解析错误（读不出的表件绝不当作「空表」）。
 
 用法举例：
-  scripts/gpt-preflight.py check --main backup/official-rom-15.10.259/gpt_main0.bin \\
-                                 --backup backup/official-rom-15.10.259/gpt_backup0.bin
-  scripts/gpt-preflight.py snapshot --main $RD/pre-write-primary.bin -o $RD/pre.json
-  scripts/gpt-preflight.py verify --expect $RD/pre.json --main gpt_main0.bin
-  scripts/gpt-preflight.py compare --base-main $RD/pre-write-primary.bin --main gpt_main0.bin
+  device/scripts/gpt-preflight.py check --main device/backup/official-rom-15.10.259/gpt_main0.bin \\
+                                 --backup device/backup/official-rom-15.10.259/gpt_backup0.bin
+  device/scripts/gpt-preflight.py snapshot --main $RD/pre-write-primary.bin -o $RD/pre.json
+  device/scripts/gpt-preflight.py verify --expect $RD/pre.json --main gpt_main0.bin
+  device/scripts/gpt-preflight.py compare --base-main $RD/pre-write-primary.bin --main gpt_main0.bin
 
 自检（合成 GPT 对，好件必过 / 每类坏件必被抓，防检查器空转）：
-  scripts/gpt-preflight.py --selftest
+  device/scripts/gpt-preflight.py --selftest
 """
 import argparse
 import json

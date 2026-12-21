@@ -2,10 +2,10 @@
 # linux-gpt-dump.sh — EDL 只读 dump 六 LUN 的 GPT 主表 + 备表（零写盘），并更新 SHA256SUMS。
 #
 # 用法：
-#   scripts/linux-gpt-dump.sh                 # 输出到 backup/<SN>-16+512/edl-<ts>/
-#   scripts/linux-gpt-dump.sh --enter-edl     # 设备在 Android/fastboot 时先自动切 9008
-#   scripts/linux-gpt-dump.sh --out DIR       # 指定输出目录
-#   scripts/linux-gpt-dump.sh --reset-after   # 收尾显式 `qdl reset` 把设备踢出 9008（默认留 EDL）
+#   device/scripts/linux-gpt-dump.sh                 # 输出到 device/backup/<SN>-16+512/edl-<ts>/
+#   device/scripts/linux-gpt-dump.sh --enter-edl     # 设备在 Android/fastboot 时先自动切 9008
+#   device/scripts/linux-gpt-dump.sh --out DIR       # 指定输出目录
+#   device/scripts/linux-gpt-dump.sh --reset-after   # 收尾显式 `qdl reset` 把设备踢出 9008（默认留 EDL）
 #
 # qdl 语义（PITFALLS #674/#675）：`-R` = `--skip-reset`（**跳过**会话末尾的 reset），
 # 不是「执行 reset」；本脚本每一条 qdl 都带 -R ⇒ 设备在两条命令之间留在 9008，
@@ -15,12 +15,12 @@
 #   主表 = LUN LBA0..5（24576 B）；备表 = LBA (alt_lba-4)..alt_lba（20480 B，末扇区是备份头）。
 #   备表 LBA 从主表头 alt_lba 现算，不写死（不同 LUN 的 alt_lba 分别是 123871231/5119/5119/8191/1048575/8191）。
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SN=${SN:-HA2EXB0E}
 # 主机工具落点 + 在线判据统一（PITFALLS #584 禁 `fastboot devices | grep -q`；#699 fastboot 不在 PATH）
 . "$(dirname "$0")/lib-hosttools.sh"
 ensure_hosttools --quiet
-LOADER=${LOADER:-$HOME/下载/tb322fc/xbl_s_devprg_ns.melf}
+LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
 QDL=${QDL:-$HOME/edl/qdl/build/qdl}
 OUT=""; ENTER_EDL=0; RESET_AFTER=0
 while [ $# -gt 0 ]; do
@@ -32,11 +32,11 @@ while [ $# -gt 0 ]; do
 		*) echo "未知参数 $1" >&2; exit 2 ;;
 	esac
 done
-OUT=${OUT:-$ROOT/backup/$SN-16+512/edl-$(date +%Y%m%d-%H%M)}
+OUT=${OUT:-$ROOT/device/backup/$SN-16+512/edl-$(date +%Y%m%d-%H%M)}
 mkdir -p "$OUT"
 
-# 串行化：dump 与别的 agent 的写盘动作不能交错（scripts/lib-device-lock.sh 单一真源）
-. "$ROOT/scripts/lib-device-lock.sh"
+# 串行化：dump 与别的 agent 的写盘动作不能交错（device/scripts/lib-device-lock.sh 单一真源）
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 if [ "$ENTER_EDL" -eq 1 ]; then
@@ -101,4 +101,4 @@ if [ "$RESET_AFTER" -eq 1 ]; then
 else
 	echo "设备仍在 EDL(9008)（每条 qdl 都带 -R）。要回正常启动加 --reset-after 或手工 qdl reset"
 fi
-echo "下一步：python3 scripts/gpt-audit-tb322fc.py --dev $OUT --stock ~/文档/TB322FC_15.10.259"
+echo "下一步：python3 device/scripts/gpt-audit-tb322fc.py --dev $OUT --stock ~/y700-elden/device/backup/official-rom-15.10.259"

@@ -4,16 +4,16 @@
 # 为什么（2026-11-25，用户出门前要求）：设备实验原先每轮都要人肉在 BL 交设备，
 #   而两条腿其实都已成熟：
 #     · Linux → BL：`systemctl reboot --reboot-argument=bootloader`（PITFALLS #722；实测 ~19 s）
-#       封装 = 设备侧 `elden-to-bootloader` + 主机侧 `scripts/to-bootloader.sh`
+#       封装 = 设备侧 `elden-to-bootloader` + 主机侧 `device/scripts/to-bootloader.sh`
 #     · BL → Linux：`fastboot boot <img>`（零写盘，不碰任何槽；实测 ~21 s 到 SSH）
 #   ⇒ 本脚本把它们串成一个可连跑的闭环，测试件只用 `fastboot boot` 投放，
 #   **任何失败都不会污染 boot_b**：RAM 核 panic（cmdline 有 panic=15）会复位回 boot_b。
 #
 # 用法：
-#   scripts/autotest-cycle.sh --image out/xxx.img [--test FILE] [--rounds N]
-#   scripts/autotest-cycle.sh --image IMG --test probes/x.sh --rounds 3 --label m12-ab
-#   scripts/autotest-cycle.sh --state          # 只报设备现在在哪（fastboot/linux/无）
-#   scripts/autotest-cycle.sh --image IMG --stay-linux   # 跑完留在 Linux（便于人工接手）
+#   device/scripts/autotest-cycle.sh --image device/out/xxx.img [--test FILE] [--rounds N]
+#   device/scripts/autotest-cycle.sh --image IMG --test probes/x.sh --rounds 3 --label m12-ab
+#   device/scripts/autotest-cycle.sh --state          # 只报设备现在在哪（fastboot/linux/无）
+#   device/scripts/autotest-cycle.sh --image IMG --stay-linux   # 跑完留在 Linux（便于人工接手）
 #
 # 参数：
 #   --image IMG        必填。测试件（boot.img）；cmdline 必须 `elden_root=LABEL=<现盘标签>`
@@ -33,7 +33,7 @@
 # 纪律（全局规则 3/14/17）：所有外部命令套 timeout -k；设备写动作走 device-lock 串行；
 #   fastboot 一律显式 -s $SER（PITFALLS #371：裸命令会把别的手机当本机）。
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../.." && pwd)}
 SER=${SER:-HA2EXB0E}
 TAB=${TAB:-root@192.168.7.1}
 FB=${FB:-$(command -v fastboot || echo "$HOME/.local/opt/platform-tools/fastboot")}
@@ -65,10 +65,10 @@ dev_run() { timeout -k 5 "${2:-60}" "${SSH_OPTS[@]}" "$1"; }
 # ---- 状态判定（先判后动，不猜）----
 fb_sn() { local d; d=$(timeout -k 2 8 "$FB" devices 2>/dev/null) || true; case "$d" in *"$SER"*) return 0 ;; *) return 1 ;; esac; }
 # 判据 = ssh 能 echo up；单次探针预算 12 s 原样。改走 device-ctl wait-ssh：统一设备锁 + timeout -k +
-# out/device-ctl/<ts>/cmd.log（archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #10）。
+# device/out/device-ctl/<ts>/cmd.log（device/archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #10）。
 # 外层轮询 / BOOT_TMO / probe 逻辑一字未改；本进程 :101 已持锁（lib 导出持锁标记），子进程不自锁
 # ⇒ device-ctl 继承后不自锁（--state 早于取锁时由 device-ctl 自己取）。
-linux_up() { timeout -k 5 90 "$ROOT/scripts/device-ctl" wait-ssh 12 >/dev/null 2>&1; }
+linux_up() { timeout -k 5 90 "$ROOT/device/scripts/device-ctl" wait-ssh 12 >/dev/null 2>&1; }
 
 state() {
 	if fb_sn; then echo fastboot; elif linux_up; then echo linux; else echo none; fi
@@ -84,7 +84,7 @@ fi
 [ -f "$IMAGE" ] || { echo "找不到镜像 $IMAGE" >&2; exit 2; }
 
 # ---- 镜像预检：根标签必须与现盘一致（不然上机必然挂不住根，浪费一轮）----
-CMDLINE=$(timeout -k 5 90 python3 "$ROOT/scripts/boot-img-cmdline.py" "$IMAGE" 2>/dev/null \
+CMDLINE=$(timeout -k 5 90 python3 "$ROOT/device/scripts/boot-img-cmdline.py" "$IMAGE" 2>/dev/null \
 	| awk -F': ' '/^cmdline/{print $2}')
 case "$CMDLINE" in
 	*elden_root=*) : ;;
@@ -98,10 +98,10 @@ fi
 
 IMG_SHA=$(timeout -k 5 120 sha256sum "$IMAGE" | cut -d' ' -f1)
 TS=$(date -u +%Y%m%dT%H%M%SZ)
-LOGD=${LOGD:-$ROOT/runs/autotest-$TS-${LABEL:-$(basename "$IMAGE" .img)}}
+LOGD=${LOGD:-$ROOT/device/runs/autotest-$TS-${LABEL:-$(basename "$IMAGE" .img)}}
 mkdir -p "$LOGD"
 
-. "$ROOT/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 echo "== autotest @ $TS ==" > "$LOGD/index.txt"
@@ -142,7 +142,7 @@ for r in $(seq 1 "$ROUNDS"); do
 	say "—— 第 $r/$ROUNDS 轮 ——"
 	# 1) 若在 Linux 先回 BL（每轮都从 BL 起，保证同一投放路径）
 	if [ "$(state)" = linux ]; then
-		to_bl=$(timeout -k 5 $((BOOT_TMO + 60)) "$ROOT/scripts/to-bootloader.sh" 2>&1)
+		to_bl=$(timeout -k 5 $((BOOT_TMO + 60)) "$ROOT/device/scripts/to-bootloader.sh" 2>&1)
 		if ! printf '%s' "$to_bl" | grep -q 'fastboot 上线'; then
 			printf '%s\n' "$to_bl" | tee -a "$LOGD/index.txt"
 			say "❌ Linux → BL 失败 ⇒ 收工（需人工）"; FAIL=11; break
@@ -206,7 +206,7 @@ for r in $(seq 1 "$ROUNDS"); do
 	if [ "$STAY" = 1 ] && [ "$r" = "$ROUNDS" ]; then
 		say "按 --stay-linux 留在 Linux（UTS=$(dev_run 'uname -r' 15)）"
 	else
-		to_bl=$(timeout -k 5 $((BOOT_TMO + 60)) "$ROOT/scripts/to-bootloader.sh" 2>&1)
+		to_bl=$(timeout -k 5 $((BOOT_TMO + 60)) "$ROOT/device/scripts/to-bootloader.sh" 2>&1)
 		if printf '%s' "$to_bl" | grep -q 'fastboot 上线'; then
 			say "第 $r 轮已回 BL"
 		else

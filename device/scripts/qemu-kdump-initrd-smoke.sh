@@ -7,19 +7,19 @@
 #     ② **自己重启**（`KDUMP-CAPTURE: rebooting` + `reboot: Restarting system`）——
 #        停在这里就是真机上的死锁（崩溃内核里没有 ssh，只能用户长按）；
 #     ③ 全轮不长于 TIMEOUT（不许卡在等根设备上）。
-#   阴性对照 = vk209 那次真机 panic 的读数（`reports/pstore-blk-partition-20261214.md` §S6：
+#   阴性对照 = vk209 那次真机 panic 的读数（`device/reports/pstore-blk-partition-20261214.md` §S6：
 #     无任何 dump 件）—— 本 initrd 在「无 vmcore」时**不落任何件**，与该读数同向。
 #
-# 用法：bash scripts/qemu-kdump-initrd-smoke.sh
-#   IMAGE   默认 out/kernel-r99/obj/arch/arm64/boot/Image
-#   INITRD  默认 out/kdump-20261214/initrd-kdump.cpio.gz（scripts/make-kdump-initrd.sh 产物）
-#   OUT     默认 out/kdump-20261214/qemu
+# 用法：bash device/scripts/qemu-kdump-initrd-smoke.sh
+#   IMAGE   默认 device/out/kernel-r99/obj/arch/arm64/boot/Image
+#   INITRD  默认 device/out/kdump-20261214/initrd-kdump.cpio.gz（device/scripts/make-kdump-initrd.sh 产物）
+#   OUT     默认 device/out/kdump-20261214/qemu
 # 退出码：0 = PASS；1 = 判据不符；2 = 缺前置。
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-IMAGE=${IMAGE:-$ROOT/out/kernel-r99/obj/arch/arm64/boot/Image}
-INITRD=${INITRD:-$ROOT/out/kdump-20261214/initrd-kdump.cpio.gz}
-OUT=${OUT:-$ROOT/out/kdump-20261214/qemu}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+IMAGE=${IMAGE:-$ROOT/device/out/kernel-r99/obj/arch/arm64/boot/Image}
+INITRD=${INITRD:-$ROOT/device/out/kdump-20261214/initrd-kdump.cpio.gz}
+OUT=${OUT:-$ROOT/device/out/kdump-20261214/qemu}
 QEMU=${QEMU:-qemu-system-aarch64}
 MEM_MB=${MEM_MB:-2048}
 TIMEOUT=${TIMEOUT:-180}

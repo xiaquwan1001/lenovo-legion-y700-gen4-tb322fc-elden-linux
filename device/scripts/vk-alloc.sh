@@ -5,12 +5,12 @@
 #   旧的 `scripts/lane.sh` 同时管「worktree+分支的创建/收尾/合并」与「vk 号分配」。
 #   前者已被 pi-subagents 原生覆盖（`subagent({worktree:true})`、`lane.status`、
 #   `lane.recordMerge`、`worktree.cleanup`，见 `~/.pi/agent/npm/node_modules/pi-subagents/docs/configuration.md`），
-#   继续自建只会两套口径；后者（对 `versions/vk-registry.tsv` 的 flock 单调分配 + trailer 校验配套）
+#   继续自建只会两套口径；后者（对 `kernel/build/versions/vk-registry.tsv` 的 flock 单调分配 + trailer 校验配套）
 #   是项目特产，原生没有 ⇒ 只把这半留成独立入口。
 #
 # usage:
-#   scripts/vk-alloc.sh install              # 指向本仓 .githooks（幂等）+ 内核树同样装 commit-msg
-#   scripts/vk-alloc.sh alloc [lane] [note]  # 原子保留下一个 vkN（flock），打印 `vk<N>`
+#   device/scripts/vk-alloc.sh install              # 指向本仓 .githooks（幂等）+ 内核树同样装 commit-msg
+#   device/scripts/vk-alloc.sh alloc [lane] [note]  # 原子保留下一个 vkN（flock），打印 `vk<N>`
 #
 # Env: KERNEL_REPO（默认 <main>/geekidos-linux）
 # 兼容：`scripts/lane.sh alloc` / `scripts/lane.sh install` 会转发到这里（旧脚本与文档引用不必改）。
@@ -19,14 +19,14 @@ set -euo pipefail
 repo_root() { git worktree list --porcelain | sed -n 's/^worktree //p' | head -1; }
 ROOT=$(repo_root)
 [ -n "$ROOT" ] || { echo "vk-alloc.sh: not in a git repo" >&2; exit 1; }
-KERNEL_REPO=${KERNEL_REPO:-$ROOT/geekidos-linux}
-REGISTRY=$ROOT/versions/vk-registry.tsv
+KERNEL_REPO=${KERNEL_REPO:-$ROOT/kernel/geekidos-linux}
+REGISTRY=$ROOT/kernel/build/versions/vk-registry.tsv
 LANES=$ROOT/.pi/lanes
 
 die() { echo "vk-alloc.sh: $*" >&2; exit 1; }
 
 cmd_install() {
-	mkdir -p "$ROOT/versions" "$LANES"
+	mkdir -p "$ROOT/kernel/build/versions" "$LANES"
 	[ -f "$REGISTRY" ] || printf '# vk-registry.tsv — global monotonic version ledger (SSOT for vkN)\n# vk\tlane\tdate\tnote\n' > "$REGISTRY"
 	# absolute path: relative hooksPath breaks inside linked worktrees (resolves to worktree root)
 	git -C "$ROOT" config core.hooksPath "$ROOT/.githooks"

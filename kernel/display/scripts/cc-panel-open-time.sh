@@ -1,7 +1,7 @@
 #!/bin/bash
 # cc-panel-open-time.sh — 机器判据：gnome-control-center 每次切面板的**重建耗时**（T76②）
 #
-# 背景（T76，`archive/20261219-reports-old/cc-interaction-deep-20261130.md`）：用户报「点条目切页有明显延迟」。
+# 背景（T76，`device/archive/20261219-reports-old/cc-interaction-deep-20261130.md`）：用户报「点条目切页有明显延迟」。
 # 源码直证 = cc 每次激活面板都 `g_type_ensure` + `g_object_new`（`shell/cc-panel-loader.c:213→225`，
 # **零实例缓存**），代价每次付一遍；cc 自己在 `shell/cc-window.c:153` 留了 profile 点：
 #   g_debug ("Time to open panel '%s': %lfs", name, elapsed_time);
@@ -16,10 +16,10 @@
 #   ③ 收尾：只杀**本脚本起的** cc（pid 由本脚本记）；`gnome-control-center` 进程数必须回到起跑值。
 #
 # 用法
-#   scripts/cc-panel-open-time.sh                # 默认 --dry-run：只打印将执行的调用
-#   scripts/cc-panel-open-time.sh --go           # 真跑（起/关一个 cc 窗口，**不改任何设置值**）
-#   scripts/cc-panel-open-time.sh --go --panels "sound power wifi display"
-#   scripts/cc-panel-open-time.sh --selftest     # 纯离线（解析/判定 + 变异测试，不连设备）
+#   kernel/display/scripts/cc-panel-open-time.sh                # 默认 --dry-run：只打印将执行的调用
+#   kernel/display/scripts/cc-panel-open-time.sh --go           # 真跑（起/关一个 cc 窗口，**不改任何设置值**）
+#   kernel/display/scripts/cc-panel-open-time.sh --go --panels "sound power wifi display"
+#   kernel/display/scripts/cc-panel-open-time.sh --selftest     # 纯离线（解析/判定 + 变异测试，不连设备）
 #
 # 输出：stdout = `KEY=VALUE` 行（`panel_times=` / `items=` / `min_ms=` / `median_ms=` / `max_ms=` /
 #       `negative_lines=` / `cleanup=`）；退出码 0 = PASS，1 = FAIL，2 = 用法错，
@@ -29,17 +29,17 @@
 #   （有 ⇒ 可能用户正在用，本脚本不抢窗口）；`/usr/bin/gnome-control-center` 里真有该埋点字符串。
 #
 # 副作用：起一个 cc 窗口 + 切 N 次面板（只读：不点开关、不改 gsettings）；收尾按 pid 杀自己起的实例；
-#   日志落 `out/cc-panel-open-time/<ts>/`。cc 48.4 在非 GNOME/Unity 会话直接退出（实测原话
+#   日志落 `device/out/cc-panel-open-time/<ts>/`。cc 48.4 在非 GNOME/Unity 会话直接退出（实测原话
 #   `Running gnome-control-center is only supported under GNOME and Unity, exiting`）⇒ 必须给
 #   `XDG_CURRENT_DESKTOP=GNOME`。
 #
-# 设备访问：一律 `scripts/device-ctl ssh`（唯一入口、带设备锁与超时；本脚本无裸 ssh）。
+# 设备访问：一律 `device/scripts/device-ctl ssh`（唯一入口、带设备锁与超时；本脚本无裸 ssh）。
 set -uo pipefail
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 cd "$ROOT" || exit 2
 
-DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
+DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
 DEV_UID=${DEV_UID:-1001}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
 WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
@@ -49,7 +49,7 @@ PANELS=${CC_PANELS:-sound power wifi display}
 BOUND_MS=${CC_BOUND_MS:-1000}
 SETTLE=${CC_SETTLE:-1}
 WAIT_WINDOW=${CC_WAIT_WINDOW:-15}
-OUT_ROOT=${OUT_ROOT:-$ROOT/out/cc-panel-open-time}
+OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/cc-panel-open-time}
 WINDOW_PAT=${CC_WINDOW_PAT:-'gnome-control-center\|org\.gnome\.\(Settings\|ControlCenter\)'}
 S_TIMEOUT=${S_TIMEOUT:-40}
 export S_TIMEOUT
@@ -270,13 +270,13 @@ wait_window() {
 # --------------------------------------------------------------------------- dry-run
 if [ "$DRY" = 1 ]; then
 	echo "# cc-panel-open-time --dry-run（默认）：只打印将执行的调用，不连设备、不建日志目录"
-	printf '[dry-run] preflight: %s wait-ssh → scripts/wake-screen.sh → %s unlock → ps 数 %s（非 0 ⇒ rc=3 SKIP）\n' "$DC" "$DC" "$BIN"
+	printf '[dry-run] preflight: %s wait-ssh → kernel/power/scripts/wake-screen.sh → %s unlock → ps 数 %s（非 0 ⇒ rc=3 SKIP）\n' "$DC" "$DC" "$BIN"
 	printf '[dry-run] gate: strings /usr/bin/%s | grep -c "Time to open panel" ≥ 1（二进制里真有这个埋点）\n' "$BIN"
 	printf '[dry-run] 正控: %s %ssetsid %s >/tmp/elden-cct-pos.log 2>&1 & → 等窗口 → 逐面板 `%s <id>`\n' "$AS_USER" "G_MESSAGES_DEBUG=all " "$BIN" "$BIN"
 	printf '[dry-run]        面板 = %s（%s 个）；每步间隔 %ss；判据 = 打出 %s 条且每条 ≤ %sms\n' "$PANELS" "$(printf '%s\n' $PANELS | wc -l)" "$SETTLE" "$(printf '%s\n' $PANELS | wc -l)" "$BOUND_MS"
 	printf '[dry-run] 阴性对照: 同样起一个 cc 但**不带** G_MESSAGES_DEBUG，切同样面板 ⇒ 必须 0 条\n'
 	printf '[dry-run] 收尾: 只 kill 本脚本记的 pid；进程数回到起跑值（cc_cleanup_verdict）\n'
-	printf '[dry-run] 输出: panel_times/items/min_ms/median_ms/max_ms/negative_lines/cleanup；日志 out/cc-panel-open-time/<ts>/\n'
+	printf '[dry-run] 输出: panel_times/items/min_ms/median_ms/max_ms/negative_lines/cleanup；日志 device/out/cc-panel-open-time/<ts>/\n'
 	exit 0
 fi
 
@@ -313,7 +313,7 @@ if [ "$(dsh "strings /usr/bin/$BIN | grep -c 'Time to open panel'" | tr -dc '0-9
 	echo "SKIP：/usr/bin/$BIN 里没有 'Time to open panel' 埋点 ⇒ 判据不成立" >&2
 	exit 3
 fi
-# 叫醒屏：`scripts/wake-screen.sh` 是**设备侧**脚本，宿主机直接 `bash` 它只会静默失败（2026-12-01 实测）
+# 叫醒屏：`kernel/power/scripts/wake-screen.sh` 是**设备侧**脚本，宿主机直接 `bash` 它只会静默失败（2026-12-01 实测）
 # ⇒ 远程跑设备上的 `/usr/local/bin/elden-wake`，并显式给 XDG_RUNTIME_DIR（ssh 继承 /run/user/0 会找不到合成器）。
 dsh "XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=$WAYLAND_DISP sh /usr/local/bin/elden-wake --quiet" >>"$LOG" 2>&1 ||
 	diag "警告：设备侧 elden-wake 缺失/失败（继续）"

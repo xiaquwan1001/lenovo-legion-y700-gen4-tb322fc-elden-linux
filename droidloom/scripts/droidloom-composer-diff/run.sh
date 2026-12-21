@@ -1,7 +1,7 @@
 #!/bin/bash
 # 一键复跑第三十一轮 lane A（纯主机离线，<60 s）
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 ./fdiff/surface.sh > fdiff/surface.txt
 ./fdiff/calls.sh   > fdiff/calls-diff.txt
 P=_RNvMs1_Cs53BvO5gIhaC_18droidloom_composerNtB5_8Composer15present_display

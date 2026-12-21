@@ -3,16 +3,16 @@
 #
 # 用法：
 #   FRAG=patches/<fragment>.config bash apply-kernel-fragment.sh
-#   FRAG="patches/fragment-modular.config patches/fragment-modular-v2.config" \
+#   FRAG="kernel/build/patches/fragment-modular.config kernel/build/patches/fragment-modular-v2.config" \
 #     SNAP=patches/config-<snap> bash apply-kernel-fragment.sh
 #   （未指定 FRAG 会列出可选项并退出；不再有隐式默认片段/SNAP）
 #
 #   模块化是**两层**：v1 = 载荷驱动（音频/ath12k/触屏/触觉/背光），
 #   v2 = 基础设施外设（MMC/TF 整链、QRTR/rpmsg、USB/typec、传感器 I2C 等）。
 #   只应用 v1 得到的是「半模块化」，TF/MMC 等仍是 =y（旧配方就是这么写的）。
-#   日常线完整状态 = 两层都应用，快照 patches/config-vk163-modular-v2-20261026。
+#   日常线完整状态 = 两层都应用，快照 kernel/build/patches/config-vk163-modular-v2-20261026。
 #
-#   内核树默认 = patches/current-tree（日常线，经 env-build.sh）；K= 或 KDIR= 覆盖。
+#   内核树默认 = kernel/general/patches/current-tree（日常线，经 env-build.sh）；K= 或 KDIR= 覆盖。
 #
 # 行为：
 #   1. 备份当前 .config 到 patches/config-before-fragment-<时间>.bak
@@ -23,23 +23,23 @@
 set -euo pipefail
 
 . "$(dirname "$0")/env-build.sh"
-K="${K:-${KDIR:-$HOME/y700-elden/linux}}"
+K="${K:-${KDIR:-$HOME/y700-elden/kernel/linux}}"
 CROSS="${CROSS:-aarch64-linux-gnu-}"
 log_tree() { echo "[kconf] 内核树: $K"; }
 if [ -z "${FRAG:-}" ]; then
 	cat >&2 <<'EOF'
 usage: FRAG=patches/<fragment>.config [SNAP=patches/<snapshot>] bash apply-kernel-fragment.sh
-       FRAG="patches/fragment-modular.config patches/fragment-modular-v2.config" \
+       FRAG="kernel/build/patches/fragment-modular.config kernel/build/patches/fragment-modular-v2.config" \
          SNAP=patches/<snapshot> bash apply-kernel-fragment.sh   # 模块化完整状态（两层）
 
 未指定 FRAG（要合并的配置片段）。可用片段：
 EOF
-	ls -1 "${PATCHES:-$HOME/y700-elden/patches}"/fragment-*.config 2>/dev/null | sed 's/^/  /' >&2 || true
+	ls -1 "${PATCHES:-$HOME/y700-elden/kernel/build/patches}"/fragment-*.config 2>/dev/null | sed 's/^/  /' >&2 || true
 	echo "（旧默认指向 vk28 netd 片段，已移除——裸跑会静默覆盖旧快照，见 PITFALLS #162 同类教训）" >&2
 	exit 2
 fi
 FRAG="$FRAG"
-PATCHES="${PATCHES:-$HOME/y700-elden/patches}"
+PATCHES="${PATCHES:-$HOME/y700-elden/kernel/build/patches}"
 # SNAP 默认改为时间戳路径，避免无声覆盖历史快照（旧默认硬编码 config-vk28-netd-ipv6-xfrm）。
 SNAP="${SNAP:-$PATCHES/config-$(date +%Y%m%d-%H%M%S)}"
 CROSS="${CROSS:-aarch64-linux-gnu-}"
@@ -82,7 +82,7 @@ else
   warn "然后： cd $K && make ARCH=arm64 CROSS_COMPILE=$CROSS olddefconfig"
 fi
 
-# PITFALLS/FAILURE 2026-10-10: `make olddefconfig` silently DROPS CONFIG_ARCH_QCOM
+# kernel/decisions/pitfalls/FAILURE 2026-10-10: `make olddefconfig` silently DROPS CONFIG_ARCH_QCOM
 # (which cascades away the whole MSM / DRM_MSM / dispcc / gcc_sm8750 stack),
 # producing a kernel that builds fine but has ZERO qcom symbols on-device ->
 # a dead image (vk81/vk82/vk83 were bricked this way). Re-pin the platform

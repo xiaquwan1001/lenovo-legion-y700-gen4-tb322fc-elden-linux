@@ -1,42 +1,42 @@
 #!/bin/bash
-# ★ SUPERSEDED-BY（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
+# ★ SUPERSEDED-BY（2026-11-23，D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
 #   后继实现 = `scripts/android-slim-v3-build.sh`（v3 = v2-B 删全集 + 空目录占位 + 布局裁剪 + 重建 ext4 后 e2fsck/round-trip），
 #   它才是真正出件的构建器；本件是 **v2 的「只打印不落盘」计划器**，作为 v2 口径的记录与体积活码器仍可只读重跑。
-#   为何不删：`DEVICE/README.md:288` 与 `TASKS/sessions/*` 仍把它当作「需用户确认的 apply 类清单」范例引用
+#   为何不删：`device/docs/DEVICE/README.md:288` 与 `TASKS/sessions/*` 仍把它当作「需用户确认的 apply 类清单」范例引用
 #   （devices 默认 dry-run 口径的标杆），归档会让那些指针变悬挂。新工作请直接用 v3。
 #
 # android-slim-v2-plan.sh — 「安卓干净瘦身 v2」计划器（主机侧；默认只打印，不写任何东西）
 #
-# 背景：v1（out/android-min-20261118/new/system_a.img，5.0 GiB，已上机两发 boot_completed=1）
+# 背景：v1（device/out/android-min-20261118/new/system_a.img，5.0 GiB，已上机两发 boot_completed=1）
 #       只删了 3 棵子树（/system/preinstall、/system/etc/AI、/system/etc/bgmusic），
 #       但 /system/etc/launcher.db 里 47 条默认布局仍指向池里的包 ⇒ 恢复出厂后桌面全是占位图标。
 #       v2 = 删的内容更明确 + 把「占位来源」一起处理（布局裁剪 + 空目录占位）。
-# 依据：archive/20261219-reports-old/android-slim-v2-20261119.md（本轮）；archive/20261219-reports-old/android-min-avb-facts-20261118.md（AVB 边界）
+# 依据：device/archive/20261219-reports-old/android-slim-v2-20261119.md（本轮）；device/archive/20261219-reports-old/android-min-avb-facts-20261118.md（AVB 边界）
 #
 # 用法：
-#   scripts/android-slim-v2-plan.sh --variant A          # 默认 dry-run：打印清单/体积/命令
-#   scripts/android-slim-v2-plan.sh --variant B --apply  # 只打印「需 root / 需设备」的命令，不执行
+#   device/scripts/android-slim-v2-plan.sh --variant A          # 默认 dry-run：打印清单/体积/命令
+#   device/scripts/android-slim-v2-plan.sh --variant B --apply  # 只打印「需 root / 需设备」的命令，不执行
 #
 # 变体：
 #   A = 保 ZUI 自有池应用（图库/便签/天气/闹钟/日历/录音机/换机/计算器），删第三方池
 #   B = 池全删（体积最小）
 #
 # 只读输入（脚本绝不修改）：
-#   SRC_SYSTEM=out/android-min-avb-20261118/parts/system_a.img     原厂 system_a（11.43 GiB）
-#   V1_SYSTEM =out/android-min-20261118/new/system_a.img           v1 已上机件（5.0 GiB）
-#   SUPER_V1  =out/android-min-20261118/pkg/super_min.img          v1 super（8481.5 MiB）
+#   SRC_SYSTEM=device/out/android-min-avb-20261118/parts/system_a.img     原厂 system_a（11.43 GiB）
+#   V1_SYSTEM =device/out/android-min-20261118/new/system_a.img           v1 已上机件（5.0 GiB）
+#   SUPER_V1  =device/out/android-min-20261118/pkg/super_min.img          v1 super（8481.5 MiB）
 # 产物（--apply 只打印命令，由主代理执行）：
-#   WORK=out/android-slim-v2-20261119/work   NEW=out/android-slim-v2-20261119/new
+#   WORK=device/out/android-slim-v2-20261119/work   NEW=device/out/android-slim-v2-20261119/new
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SRC_SYSTEM=${SRC_SYSTEM:-$ROOT/out/android-min-avb-20261118/parts/system_a.img}
-V1_SYSTEM=${V1_SYSTEM:-$ROOT/out/android-min-20261118/new/system_a.img}
-SUPER_V1=${SUPER_V1:-$ROOT/out/android-min-20261118/pkg/super_min.img}
-WORK=${WORK:-$ROOT/out/android-slim-v2-20261119/work}
-NEW=${NEW:-$ROOT/out/android-slim-v2-20261119/new}
-PARTS=${PARTS:-$ROOT/out/android-min-avb-20261118/parts}
-LANE=$ROOT/out/android-slim-v2-20261119
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+SRC_SYSTEM=${SRC_SYSTEM:-$ROOT/device/out/android-min-avb-20261118/parts/system_a.img}
+V1_SYSTEM=${V1_SYSTEM:-$ROOT/device/out/android-min-20261118/new/system_a.img}
+SUPER_V1=${SUPER_V1:-$ROOT/device/out/android-min-20261118/pkg/super_min.img}
+WORK=${WORK:-$ROOT/device/out/android-slim-v2-20261119/work}
+NEW=${NEW:-$ROOT/device/out/android-slim-v2-20261119/new}
+PARTS=${PARTS:-$ROOT/device/out/android-min-avb-20261118/parts}
+LANE=$ROOT/device/out/android-slim-v2-20261119
 MKFS_FEATURES="-O ^has_journal,^resize_inode,extent,ext_attr,dir_index,filetype,sparse_super,large_file,huge_file,uninit_bg,dir_nlink,extra_isize -I 256 -m 0"
 VARIANT=A
 APPLY=0
@@ -62,8 +62,8 @@ hr; say "1. 体积核算（判据：debugfs 清点，非估算）"
 SIZING=$(python3 - "$SRC_SYSTEM" "$V1_SYSTEM" "$VARIANT" "$ROOT" <<'PY'
 import os, re, subprocess, sys, math
 src, v1, variant, root = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-tmp = os.path.join(root, "out/android-slim-v2-20261119/.sizing.tsv")
-subprocess.run([sys.executable, os.path.join(root, "scripts/android-img-lswalk.py"),
+tmp = os.path.join(root, "device/out/android-slim-v2-20261119/.sizing.tsv")
+subprocess.run([sys.executable, os.path.join(root, "device/scripts/android-img-lswalk.py"),
                 "--img", src, "--root", "/system", "--out", tmp, "--jobs", "16",
                 "--max-depth", "10"], check=True, capture_output=True)
 
@@ -118,7 +118,7 @@ mkfs_mib = r16((keep * 1.064) / MiB) if keep else 0
 others = {"vendor_a": 1466, "product_a": 993, "system_ext_a": 571,
           "vendor_dlkm_a": 141, "system_dlkm_a": 12, "odm_a": 2}
 super_mib = r16(sum(others.values()) + mkfs_mib + 1)  # +1 MiB 元数据
-v1_files = sum(1 for _ in open(os.path.join(root, "out/android-slim-v2-20261119/ls-system-v1.tsv")))
+v1_files = sum(1 for _ in open(os.path.join(root, "device/out/android-slim-v2-20261119/ls-system-v1.tsv")))
 print("文件条目        %d" % len(files))
 print("DROP 逻辑字节   %.2f MiB" % (drop / MiB))
 print("KEEP 逻辑字节   %.2f MiB" % (keep / MiB))
@@ -212,9 +212,9 @@ sudo chmod 755 $WORK/system_v2/preinstall $WORK/system_v2/etc/AI
 sudo setfattr -n security.selinux -v u:object_r:system_file:s0 $WORK/system_v2/preinstall 2>/dev/null || true
 
 # 3.4 桌面布局裁剪（同一份清单；现成件见 $LANE/launcher.db.v2$VARIANT）
-python3 $ROOT/scripts/android-launcher-db-trim.py --db $WORK/system_v2/etc/launcher.db \\
+python3 $ROOT/device/scripts/android-launcher-db-trim.py --db $WORK/system_v2/etc/launcher.db \\
         --drop-pkgs $DROP_PKGS --out $WORK/system_v2/etc/launcher.db.new
-python3 $ROOT/scripts/android-launcher-db-trim.py --db $WORK/system_v2/etc/launcher_2layer.db \\
+python3 $ROOT/device/scripts/android-launcher-db-trim.py --db $WORK/system_v2/etc/launcher_2layer.db \\
         --drop-pkgs $DROP_PKGS --out $WORK/system_v2/etc/launcher_2layer.db.new
 sudo mv $WORK/system_v2/etc/launcher.db.new        $WORK/system_v2/etc/launcher.db
 sudo mv $WORK/system_v2/etc/launcher_2layer.db.new $WORK/system_v2/etc/launcher_2layer.db
@@ -247,9 +247,9 @@ sudo e2fsck -fn $NEW/system_a.img && echo "e2fsck clean"
     --image=odm_a=$PARTS/odm_a.img \\
     -o $NEW/super_min_v2.img
 # 自检（三份 metadata 必须都能读、分区表与上一步一致）
-for slot in 0 1 2; do python3 $ROOT/scripts/android-super.py list $NEW/super_min_v2.img --slot \$slot | head -20; done
-cmp <(python3 $ROOT/scripts/android-super.py list $NEW/super_min_v2.img --slot 0 | grep -E '^(system|vendor|product|system_ext|odm)') \\
-    <(python3 $ROOT/scripts/android-super.py list $NEW/super_min_v2.img --slot 1 | grep -E '^(system|vendor|product|system_ext|odm)') \\
+for slot in 0 1 2; do python3 $ROOT/device/scripts/android-super.py list $NEW/super_min_v2.img --slot \$slot | head -20; done
+cmp <(python3 $ROOT/device/scripts/android-super.py list $NEW/super_min_v2.img --slot 0 | grep -E '^(system|vendor|product|system_ext|odm)') \\
+    <(python3 $ROOT/device/scripts/android-super.py list $NEW/super_min_v2.img --slot 1 | grep -E '^(system|vendor|product|system_ext|odm)') \\
     && echo "slot0 == slot1 分区表一致"
 sha256sum $NEW/super_min_v2.img $NEW/system_a.img
 
@@ -267,7 +267,7 @@ say "现役 vbmeta_a 是自签 Flags=1（HASHTREE_DISABLED）+ 设备 veritymode
 say "换 system 尺寸不需要重签；反过来，若将来要回绿灯，必须 avbtool add_hashtree_footer 按新尺寸重算 vbmeta_system_a。"
 hr; say "5. 回退"
 say "v1 件：$SUPER_V1（sha256 e3d0d26f…，已上机两次 boot_completed=1）→ EDL 写回 90504 即回 v1"
-say "原厂件：backup/official-rom-15.10.259/super_*.img（15.6 GB，重刷 ~20 min，11-17 已走通）"
-say "GPT 双表：backup/HA2EXB0E-16+512/edl-20261118/gpt{0,4}-{primary,backup}.bin"
-say "boot/vbmeta_a 原件：out/android-min-20261118/pkg/vbmeta_a.img（原厂 Flags=0）"
+say "原厂件：device/backup/official-rom-15.10.259/super_*.img（15.6 GB，重刷 ~20 min，11-17 已走通）"
+say "GPT 双表：device/backup/HA2EXB0E-16+512/edl-20261118/gpt{0,4}-{primary,backup}.bin"
+say "boot/vbmeta_a 原件：device/out/android-min-20261118/pkg/vbmeta_a.img（原厂 Flags=0）"
 exit 0

@@ -3,12 +3,12 @@
 # 用途：Waydroid 容器全局代理写死 192.168.7.9:7897（USB-NCM 侧宿主 IP），
 #       而 Bettbox 只监听 127.0.0.1:7890 且 allow-lan: false，
 #       故必须由宿主侧做端口中继（systemd-socket-activate + systemd-socket-proxyd）。
-#       本 unit 取代手工 scripts/host-net-proxy.sh，登录即可用、Bettbox 后起能自愈。
-# 取证：archive/20261219-reports-old/waydroid-proxy-systemd-20261030.md
+#       本 unit 取代手工 device/scripts/host-net-proxy.sh，登录即可用、Bettbox 后起能自愈。
+# 取证：waydroid/archive/20261219-reports-old/waydroid-proxy-systemd-20261030.md
 #
 # 安装（用户级，无需 root）：
 #   mkdir -p ~/.config/systemd/user
-#   cp scripts/systemd/host-net-proxy.service ~/.config/systemd/user/
+#   cp device/scripts/systemd/host-net-proxy.service ~/.config/systemd/user/
 #   systemctl --user daemon-reload
 #   systemctl --user enable --now host-net-proxy.service
 #   systemctl --user status host-net-proxy.service

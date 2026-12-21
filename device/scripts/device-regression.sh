@@ -1,15 +1,15 @@
 #!/bin/bash
 # device-regression.sh — 把已落地的机器判据接成**一条命令**的设备回归入口
 #
-# 目的：日常设备验证不再逐条手敲。每项判据都走 scripts/device-ctl（统一设备锁 + timeout -k + cmd.log），
+# 目的：日常设备验证不再逐条手敲。每项判据都走 device/scripts/device-ctl（统一设备锁 + timeout -k + cmd.log），
 #       本脚本**不裸 ssh**、不改设备状态（只读 + 截图 + grab 内建的唤醒鼠标移动）。
 #
 # 用法：
-#   scripts/device-regression.sh                 # --quick（第 1–9 项），默认
-#   scripts/device-regression.sh --ui            # 加第 10 项（gtk4 行激活探针；会开 cc、约 1–2 分钟）
-#   scripts/device-regression.sh --json          # 机器可读（stdout 只有 JSON）
-#   scripts/device-regression.sh --dry-run       # 只打印将执行的命令，不连设备、不建日志目录
-#   scripts/device-regression.sh --selftest      # 离线自检（桩替掉 device-ctl 与行探针）
+#   device/scripts/device-regression.sh                 # --quick（第 1–9 项），默认
+#   device/scripts/device-regression.sh --ui            # 加第 10 项（gtk4 行激活探针；会开 cc、约 1–2 分钟）
+#   device/scripts/device-regression.sh --json          # 机器可读（stdout 只有 JSON）
+#   device/scripts/device-regression.sh --dry-run       # 只打印将执行的命令，不连设备、不建日志目录
+#   device/scripts/device-regression.sh --selftest      # 离线自检（桩替掉 device-ctl 与行探针）
 #
 # 退出码：0 = 全 PASS（允许 SKIP）；1 = 任一 FAIL；2 = 用法错；3 = 设备不可达（第 1 项 FAIL ⇒ 直接停）
 #
@@ -37,26 +37,26 @@
 #                  SKIP（音频不在本脚本职责，缺 Speaker 不等于设备坏）
 #   9  lock-state   `device-ctl lock-state` 的 state=                             yes/no = PASS；
 #                  unknown = SKIP（本机 greeter 态 LockedHint 不可信，
-#                  见 archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §2.1.1）
-#  10  ui-row       `scripts/gtk4-row-probe.sh --row 蓝牙`（仅 --ui）              rc=0；不跑时 SKIP
+#                  见 device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §2.1.1）
+#  10  ui-row       `device/scripts/gtk4-row-probe.sh --row 蓝牙`（仅 --ui）              rc=0；不跑时 SKIP
 #
 # 输出：每项一行 `[PASS]/[FAIL]/[SKIP] name  detail`，末尾 `== N PASS / M FAIL / K SKIP ==`；
-#       每项原始输出落 out/device-regression/<ts>/<name>.log，截图落同目录 grab.png。
+#       每项原始输出落 device/out/device-regression/<ts>/<name>.log，截图落同目录 grab.png。
 #
 # 环境覆盖（验收用接缝，正常使用无需设）：
 #   DEVICE_CTL=<path>           被调用的 device-ctl（自检桩用）
 #   GTK4_ROW_PROBE=<path>       第 10 项的行探针（自检桩用）
-#   DEVICE_REGRESSION_OUT=<dir> 日志根（默认 out/device-regression）
+#   DEVICE_REGRESSION_OUT=<dir> 日志根（默认 device/out/device-regression）
 #   TOPBAR_PIXEL / TOPBAR_PIXEL_ALT="X Y R G B" / TOPBAR_TOL=<n>   第 6 项两个标定态与容差（阴性对照用）
 #   UI_ROW=<行名> / SSH_WAIT=<s> / SHOT_MIN_BYTES=<n> / A11Y_MIN_ACTIONS=<n>
 set -uo pipefail
 
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
-ROW_PROBE=${GTK4_ROW_PROBE:-$ROOT/scripts/gtk4-row-probe.sh}
-SELFTEST=${DEVICE_REGRESSION_SELFTEST:-$ROOT/scripts/device-regression-selftest.sh}
-RUNROOT=${DEVICE_REGRESSION_OUT:-$ROOT/out/device-regression}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
+ROW_PROBE=${GTK4_ROW_PROBE:-$ROOT/device/scripts/gtk4-row-probe.sh}
+SELFTEST=${DEVICE_REGRESSION_SELFTEST:-$ROOT/device/scripts/device-regression-selftest.sh}
+RUNROOT=${DEVICE_REGRESSION_OUT:-$ROOT/device/out/device-regression}
 
 DEV_UID=${DEV_UID:-1001}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
@@ -91,7 +91,7 @@ usage() {
 
 die_usage() {
 	echo "device-regression: $*" >&2
-	echo "用法：scripts/device-regression.sh [--quick] [--ui] [--json] [--dry-run] [--selftest]" >&2
+	echo "用法：device/scripts/device-regression.sh [--quick] [--ui] [--json] [--dry-run] [--selftest]" >&2
 	exit 2
 }
 
@@ -363,7 +363,7 @@ c_lock_state() {
 		;;
 	unknown)
 		CURST=SKIP
-		CURDET="state=unknown（本机 greeter 态 LockedHint 不可信，见 archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §2.1.1 ⇒ SKIP）"
+		CURDET="state=unknown（本机 greeter 态 LockedHint 不可信，见 device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §2.1.1 ⇒ SKIP）"
 		;;
 	*)
 		CURST=FAIL
@@ -494,7 +494,7 @@ run_all "${SEL[@]}" || rc=$?
 if [ "$WITH_UI" = 0 ] && [ "$rc" != 3 ]; then
 	CUR=ui-row
 	LOG=$LOGDIR/ui-row.log
-	printf '%s\n' '未跑：--ui 才跑（会开 cc、约 1–2 分钟；判据 = scripts/gtk4-row-probe.sh --row 蓝牙 的 rc）' >"$LOG"
+	printf '%s\n' '未跑：--ui 才跑（会开 cc、约 1–2 分钟；判据 = device/scripts/gtk4-row-probe.sh --row 蓝牙 的 rc）' >"$LOG"
 	record ui-row SKIP "未跑（--ui 才跑；会开 cc、约 1–2 分钟）"
 fi
 

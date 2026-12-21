@@ -4,8 +4,8 @@
 # + 0003 median/EMA smoothing).
 #
 # Runs ON THE DEVICE (elden, Debian trixie arm64). Copy it and the .deb over first:
-#   scp patches-userland/iio-sensor-proxy-20261128/artifacts/iio-sensor-proxy_3.9-3elden_arm64.deb \
-#       scripts/deploy-iio-sensor-proxy-patches.sh root@elden:/root/
+#   scp kernel/sensors/patches/iio-sensor-proxy-20261128/artifacts/iio-sensor-proxy_3.9-3elden_arm64.deb \
+#       kernel/sensors/scripts/deploy-iio-sensor-proxy-patches.sh root@elden:/root/
 # then, on the device:
 #   sh /root/deploy-iio-sensor-proxy-patches.sh --check            # read-only, no root needed
 #   sh /root/deploy-iio-sensor-proxy-patches.sh --apply             # needs root + CONFIRM=yes
@@ -21,10 +21,10 @@
 # Modes
 #   --check     read-only self-test: architecture, package state, running binary,
 #               backend bits, and the "before" criteria from
-#               archive/20261219-reports-old/sensors-orientation-als-20261128.md §3.3. Writes nothing.
+#               kernel/sensors/archive/20261219-reports-old/sensors-orientation-als-20261128.md §3.3. Writes nothing.
 #   --apply     dpkg -i the patched deb, then restart the proxy (the restart is what
 #               re-runs discovery; patch 0001 makes the client claim that races with it
-#               stick). Takes the device lock if scripts/device-lock.sh is present.
+#               stick). Takes the device lock if device/scripts/device-lock.sh is present.
 #   --rollback  apt-get install --reinstall iio-sensor-proxy=3.9-1 + restart.
 #
 # Safety: aborts unless /etc/debian_version or dpkg says trixie-ish, aborts on non-aarch64,
@@ -93,7 +93,7 @@ show_state () {
 }
 
 show_criteria () {
-	hdr "criteria from archive/20261219-reports-old/sensors-orientation-als-20261128.md §3.3 (read-only)"
+	hdr "criteria from kernel/sensors/archive/20261219-reports-old/sensors-orientation-als-20261128.md §3.3 (read-only)"
 	if have journalctl; then
 		say "ClaimLight/ClaimAccelerometer since boot : $(journalctl -u iio-sensor-proxy -b --no-pager 2>/dev/null | grep -cE 'ClaimLight|ClaimAccelerometer' || true)"
 		say "'already claimed ... no-op' since boot    : $(journalctl -u iio-sensor-proxy -b --no-pager 2>/dev/null | grep -c 'already claimed device, no-op' || true)"
@@ -152,7 +152,7 @@ guard_arch () {
 	arch=$(uname -m)
 	if [ "$arch" != "aarch64" ] && [ "$arch" != "arm64" ]; then
 		say "!! this script must run on the device (aarch64); this host is $arch" >&2
-		say "   the host-side, read-only variant is: bash patches-userland/iio-sensor-proxy-20261128/build-arm64-deb.sh" >&2
+		say "   the host-side, read-only variant is: bash kernel/sensors/patches/iio-sensor-proxy-20261128/build-arm64-deb.sh" >&2
 		exit 3
 	fi
 	if ! have dpkg-query; then

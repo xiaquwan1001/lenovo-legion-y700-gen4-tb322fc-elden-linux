@@ -3,7 +3,7 @@
 #
 # ✅ 2026-12-15 r104（lane D 落实 lane C 2026-11-29 审计）：`:46` 的 `rc-update show/add` 与
 #   `/etc/init.d/elden-hapticd start`（Alpine/OpenRC 语法，Debian trixie 根恒失败）已改为
-#   `systemctl enable --now elden-hapticd`（现役 unit 见 rootfs/debian/stage.sh:412）。
+#   `systemctl enable --now elden-hapticd`（现役 unit 见 device/rootfs/debian/stage.sh:412）。
 #
 # 原理
 #   容器里的 waydroid vibrator HAL（android.hardware.vibrator@1.0-service.waydroid）
@@ -14,11 +14,11 @@
 #   宿主 daemon elden-hapticd 轮询文件，把请求转成 aw86927 的 input FF_RUMBLE。
 #
 # 用法（主机）：
-#   bash scripts/waydroid-haptics-setup.sh                # 部署 + 启动（不重启容器）
-#   bash scripts/waydroid-haptics-setup.sh --restart      # 部署后重启 waydroid 容器
-#   bash scripts/waydroid-haptics-setup.sh --verify       # 只做端到端验证
+#   bash waydroid/scripts/waydroid-haptics-setup.sh                # 部署 + 启动（不重启容器）
+#   bash waydroid/scripts/waydroid-haptics-setup.sh --restart      # 部署后重启 waydroid 容器
+#   bash waydroid/scripts/waydroid-haptics-setup.sh --verify       # 只做端到端验证
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null $TAB"
@@ -34,8 +34,8 @@ done
 
 if [ "$VERIFY_ONLY" = 0 ]; then
   echo "[haptics] 1/4 编译并上传 daemon"
-  bash scripts/build-hapticd.sh
-  scp -q out/hapticd/elden-hapticd "$TAB:/usr/local/bin/elden-hapticd"
+  bash kernel/haptics/scripts/build-hapticd.sh
+  scp -q device/out/hapticd/elden-hapticd "$TAB:/usr/local/bin/elden-hapticd"
 
   echo "[haptics] 2/4 设备侧启用 systemd unit + lxc 挂载项（幂等）"
   $SSH 'sh -s' <<'EOS'

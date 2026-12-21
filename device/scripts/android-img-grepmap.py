@@ -5,8 +5,8 @@
 `debugfs ncheck` 得路径。命中落在目录块/元数据里的会标成 <dir> 或 ?，不影响判读。
 
 用法:
-  scripts/android-img-grepmap.py --img out/.../system_a.img --pattern-file /tmp/pat.txt \
-      [--out out/<lane>/grepmap.tsv] [--max-hits 4000]
+  device/scripts/android-img-grepmap.py --img device/out/.../system_a.img --pattern-file /tmp/pat.txt \
+      [--out device/out/<lane>/grepmap.tsv] [--max-hits 4000]
 
 --pattern-file 每行一个固定串（会被 re.escape 后合成一个 alternation 正则，单遍扫描）。
 输出列：pattern <TAB> byte_offset <TAB> path

@@ -2,16 +2,16 @@
 # build-phoc-mr-arm64.sh — 在 Debian sid arm64 chroot 里编译 phoc MR 分支（边缘返回手势）
 #
 # 用途：给上游 MR 提供 arm64（目标架构）编译证据 —— x86_64 宿主已编过一次，这只是补架构维度。
-# 用法（需 root）：sudo bash scripts/build-phoc-mr-arm64.sh
-# 产物：out/phoc-edge-swipe-arm64-<日期>/{phoc-edge-swipe, build.log, meta.txt}
+# 用法（需 root）：sudo bash phosh/scripts/build-phoc-mr-arm64.sh
+# 产物：device/out/phoc-edge-swipe-arm64-<日期>/{phoc-edge-swipe, build.log, meta.txt}
 set -euo pipefail
 
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-SRC=${SRC:-$REPO/build/phoc-mr-20261128}
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+SRC=${SRC:-$REPO/kernel/cache/build/phoc-mr-20261128}
 CH=${CH:-/opt/elden/arm64-sid}
 DEST=$CH/build-phoc-mr-20261128
 STAMP=$(date +%Y%m%d)
-OUT=${OUT:-$REPO/out/phoc-edge-swipe-arm64-$STAMP}
+OUT=${OUT:-$REPO/device/out/phoc-edge-swipe-arm64-$STAMP}
 
 [ "$(id -u)" = 0 ] || { echo "需要 root（chroot 构建）：sudo bash $0" >&2; exit 1; }
 [ -d "$SRC" ] || { echo "缺源码树：$SRC" >&2; exit 1; }

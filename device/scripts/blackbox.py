@@ -3,7 +3,7 @@
 
 ## 为什么不是「写结构体 + 读回来」
 
-2026-11-01 实测（本机两次对照，见 archive/20261219-reports-old/uefi-ddr-blackbox-20261101.md）：**本机 DDR 内容
+2026-11-01 实测（本机两次对照，见 kernel/uefi/archive/20261219-reports-old/uefi-ddr-blackbox-20261101.md）：**本机 DDR 内容
 在热复位后不保真** —— 1 MiB 窗口写满 0xA5，复位后约 26%–32% 的字节出现 1–3 个比特翻转，
 且翻转方向几乎全部是 **1→0**（0xA5 的四个 1 位 0x01/0x04/0x20/0x80 占绝对多数），
 每次复位坏点集合都不同（越晚读越多）。同一事实的旁证：`/sys/fs/pstore` 在多次复位后始终为空
@@ -26,13 +26,13 @@
 
 ## 用法
 
-    scripts/blackbox.py prep          # 清零整窗（触发载荷前跑；0x00 是稳定态）
-    scripts/blackbox.py read          # 读回并解码（stage + 位平面数值）
-    scripts/blackbox.py raw FILE      # 整窗落盘
-    scripts/blackbox.py selftest      # 解码器自测（不碰设备）
+    device/scripts/blackbox.py prep          # 清零整窗（触发载荷前跑；0x00 是稳定态）
+    device/scripts/blackbox.py read          # 读回并解码（stage + 位平面数值）
+    device/scripts/blackbox.py raw FILE      # 整窗落盘
+    device/scripts/blackbox.py selftest      # 解码器自测（不碰设备）
 
 设备侧前提：`blackbox.ko` 已 insmod（arm64 上 /dev/mem 对 System RAM 一律 EPERM，
-见 probes/blackbox/blackbox.c 头注释），且窗口所在的 1 MiB 已在 cmdline 里
+见 device/scripts/probes/blackbox/blackbox.c 头注释），且窗口所在的 1 MiB 已在 cmdline 里
 `memmap=1M$<PA>` 保留（防止内核分配/写回干扰）。
 """
 import argparse

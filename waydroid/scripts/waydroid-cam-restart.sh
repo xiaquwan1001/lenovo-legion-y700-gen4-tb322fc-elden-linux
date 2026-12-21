@@ -7,8 +7,8 @@
 #   只有 Q28 坏发（没有 phoc/面板）时才该退回 headless，用 MODE=headless 显式指定。
 #
 # 用法：
-#   scripts/waydroid-cam-restart.sh              # 真实桌面（默认，推荐）
-#   MODE=headless scripts/waydroid-cam-restart.sh # 无桌面时（Q28 坏发）的应急路径
+#   waydroid/scripts/waydroid-cam-restart.sh              # 真实桌面（默认，推荐）
+#   MODE=headless waydroid/scripts/waydroid-cam-restart.sh # 无桌面时（Q28 坏发）的应急路径
 #
 # 注意（踩过的坑）：
 #   - `waydroid container start` **不会**启 lxc，它只是 DBus 常驻服务；容器由 `waydroid session start`

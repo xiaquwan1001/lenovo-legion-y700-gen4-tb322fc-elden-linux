@@ -2,8 +2,8 @@
 # lib-dump-verdict.sh — EDL/`dd` dump 的**三值判定**（present / absent / error）单一真源。
 #
 # 来源：2026-11-18 LTBox 评估 §1 P0-6（`dump_presence()` 只把 `PartitionNotFound` 当
-# 「分区不存在」，其它一切 = 错误）。本文件只是 `scripts/dump-verdict.py` 的 POSIX sh 包装，
-# 判据与自检全在 python 侧（`python3 scripts/dump-verdict.py --selftest`）。
+# 「分区不存在」，其它一切 = 错误）。本文件只是 `device/scripts/dump-verdict.py` 的 POSIX sh 包装，
+# 判据与自检全在 python 侧（`python3 device/scripts/dump-verdict.py --selftest`）。
 #
 # 用法（source 之后）：
 #   . "$(dirname "$0")/lib-dump-verdict.sh"

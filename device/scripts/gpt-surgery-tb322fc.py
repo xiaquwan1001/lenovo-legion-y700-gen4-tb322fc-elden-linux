@@ -344,7 +344,7 @@ def cmd_append_free(a):
 
     场景：linux17.last < last_usable（本机 2026-11-08 实测尾余 262144 扇区 = 1024 MiB）
     ⇒ 可纯追加 512 MiB 的 ESP，**不动 userdata/linux17**，回退 = 删该分区。
-    与 build/shrink-append 的区别：本模式**不改任何 existing entry 的边界**，
+    与 kernel/cache/build/shrink-append 的区别：本模式**不改任何 existing entry 的边界**，
     也不改 first_usable/last_usable，因此备份表位置不变，只重写条目区 + 两份头 CRC。
     """
     main = bytearray(open(a.main, "rb").read())

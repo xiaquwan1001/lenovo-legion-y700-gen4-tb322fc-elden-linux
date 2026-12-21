@@ -34,10 +34,10 @@
 #               它测的是 ATL 忽略 (offset,size) 那条上游 bug，不改变 decode/no-decode 两臂的判据。
 #
 # 用法：
-#   scripts/atl-func-mediacodec.sh --build                 # 编两枚探针 APK（decode / no-decode）到 out/
-#   scripts/atl-func-mediacodec.sh --run                   # 跑判据（先 --build 过；产物落 out/atl-func-<date>/）
-#   scripts/atl-func-mediacodec.sh --all                   # build + run
-#   scripts/atl-func-mediacodec.sh --self-test             # 判据自检（全离线：合成日志进 verdict_of，含阴性控制）
+#   atl/scripts/atl-func-mediacodec.sh --build                 # 编两枚探针 APK（decode / no-decode）到 device/out/
+#   atl/scripts/atl-func-mediacodec.sh --run                   # 跑判据（先 --build 过；产物落 device/out/atl-func-<date>/）
+#   atl/scripts/atl-func-mediacodec.sh --all                   # build + run
+#   atl/scripts/atl-func-mediacodec.sh --self-test             # 判据自检（全离线：合成日志进 verdict_of，含阴性控制）
 #   选项：-o/--out <目录>  --profile <vscreen profile>  -t/--timeout <秒>  --arms "<臂列表>"
 #         --first-frame-max-ms <N>  --min-colors <N>  --atl-prefix <前缀>  --keep
 #   退出码：0 = 判据 PASS / 1 = 判据 FAIL（读数照落盘）/ 2 = 环境不可用（缺件，或 APK 与
@@ -48,11 +48,11 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
-PROBE_DIR="$REPO_ROOT/probes/atl-mediacodec"
-OUT="${ATL_FUNC_OUT:-$REPO_ROOT/out/atl-func-$UTC_DATE}"
-ATL_PREFIX="${ATL_PREFIX:-$REPO_ROOT/out/atl-r96/prefix}"
+PROBE_DIR="$REPO_ROOT/atl/scripts/probes/atl-mediacodec"
+OUT="${ATL_FUNC_OUT:-$REPO_ROOT/device/out/atl-func-$UTC_DATE}"
+ATL_PREFIX="${ATL_PREFIX:-$REPO_ROOT/device/out/atl-r96/prefix}"
 SDK="${ATL_PROBE_SDK:-$HOME/android-dev/sdk}"
 # build-tools 取**最高版本**：34.0.0 的 R8 8.2 在本机 JDK 25 上 `d8` 直接 NPE
 # （实测 2026-12-14：`Cannot invoke "String.length()" because "<parameter1>" is null`），
@@ -365,7 +365,7 @@ run_one() { # $1 = arm 标签（decode|no-decode|aosp）
   rm -rf "$rundir"; mkdir -p "$rundir" || die_env "建不了 $rundir"
   log "跑 $arm（profile=$PROFILE, timeout=${TIMEOUT}s）→ $rundir"
   ( ATL_PREFIX="$ATL_PREFIX" timeout -k 10 $((TIMEOUT + 60)) \
-      bash "$REPO_ROOT/scripts/atl-run.sh" -t "$TIMEOUT" -o "$rundir" "$apk" \
+      bash "$REPO_ROOT/atl/scripts/atl-run.sh" -t "$TIMEOUT" -o "$rundir" "$apk" \
       > "$rundir/atl-run.out" 2>&1 ) &
   local run_pid=$!
   local colors

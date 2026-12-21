@@ -3,16 +3,16 @@
 
 ## 为什么需要它
 
-历史脚本 `scripts/abl-log.sh` 只读**第 1 段**，等于只保留最近一次启动；实测（2026-11-01，
-`archive/20261219-reports-old/uefi-observability-pivot-20261101.md` §1.1）该分区是 **10 段 64 KiB 环形**，
+历史脚本 `device/scripts/abl-log.sh` 只读**第 1 段**，等于只保留最近一次启动；实测（2026-11-01，
+`kernel/uefi/archive/20261219-reports-old/uefi-observability-pivot-20261101.md` §1.1）该分区是 **10 段 64 KiB 环形**，
 每次启动写一段，第 11 次启动才覆盖最早那段 ⇒ 「上一发载荷死在哪」的 ABL 记录其实还在盘上。
 
 ## 用法
 
-    scripts/logfs-decode.py FILE                 # 每段一行摘要（推荐）
-    scripts/logfs-decode.py FILE --segment 3     # 打印第 3 段的完整可读文本
-    scripts/logfs-decode.py FILE --tsv           # 机器可读（一启动一行）
-    scripts/logfs-decode.py /dev/stdin < FILE    # 配合 ssh dd 管道
+    kernel/uefi/scripts/logfs-decode.py FILE                 # 每段一行摘要（推荐）
+    kernel/uefi/scripts/logfs-decode.py FILE --segment 3     # 打印第 3 段的完整可读文本
+    kernel/uefi/scripts/logfs-decode.py FILE --tsv           # 机器可读（一启动一行）
+    kernel/uefi/scripts/logfs-decode.py /dev/stdin < FILE    # 配合 ssh dd 管道
 
 关键字段（Qualcomm ABL / XBL 日志格式）：
 

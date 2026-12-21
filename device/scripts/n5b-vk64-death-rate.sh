@@ -6,8 +6,8 @@
 #   TASKS §5 Q24 / G1-22），本脚本不再作为取样入口。只留作历史配方与 #288/#363 判据的原文出处；
 #   真要复活必须先读 PITFALLS #712（软路径 = `sync; systemctl reboot bootloader`，不再需要物理键）。
 #
-# 背景：archive/20261219-reports-old/q24-n5-vk64-death-reproduced-20261015.md（第 2 发致死，n=2）
-#   对照：archive/20261219-reports-old/q24-n2prime-both-arms-survive-20261015.md（M1-7.3 上 12 发全存活）
+# 背景：device/archive/20261219-reports-old/q24-n5-vk64-death-reproduced-20261015.md（第 2 发致死，n=2）
+#   对照：ime/archive/20261219-reports-old/q24-n2prime-both-arms-survive-20261015.md（M1-7.3 上 12 发全存活）
 #
 # ★ 判据纪律（PITFALLS #288）：
 #   - 死活唯一可信判据 = /proc/sys/kernel/random/boot_id 是否变化
@@ -16,7 +16,7 @@
 #
 # 每次死亡的恢复：RAM 内核死 -> 系统回落 boot_b（M1）-> 需重新 `fastboot boot` vk64。
 #
-# 用法：bash scripts/n5b-vk64-death-rate.sh [轮数] [图像]
+# 用法：bash device/scripts/n5b-vk64-death-rate.sh [轮数] [图像]
 #
 # ★★ 安全纪律（PITFALLS #363，2026-10-20 实受）★★
 #   本脚本会重启设备进 fastboot / fastboot boot，**直接折腾设备**。
@@ -25,14 +25,14 @@
 #   正确用法：前台跑，或 `timeout -k 10 <总秒数> bash $0 <轮数>`。
 #   本轮另加：单轮 boot 前检查设备真实状态；连续 SETUP-FAIL 达上限即退出（不盲目重试）。
 set -u
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 N=${1:-5}
 IMG=${2:-${IMG:-}}
 # --check：零副作用预检（不 boot/不刷），放在参数位置解释，避免被当成轮数
 if [ "$N" = "--check" ]; then CHECK_ONLY=1; N=0; IMG=${2:-${IMG:-}}; fi
-[ -n "$IMG" ] || { echo "❌ 需显式给镜像路径（out/boot-elden-vk64.img 已归档；重建见 scripts/rebuild-vk64-image.sh）：bash $0 <轮数|--check> <image>" >&2; exit 2; }
+[ -n "$IMG" ] || { echo "❌ 需显式给镜像路径（device/out/boot-elden-vk64.img 已归档；重建见 device/scripts/rebuild-vk64-image.sh）：bash $0 <轮数|--check> <image>" >&2; exit 2; }
 DEV=${DEV:-${TAB:-root@192.168.7.1}}
-LOG=${LOG:-$ROOT/logs/n5b-vk64-$(date +%Y%m%d-%H%M%S).log}
+LOG=${LOG:-$ROOT/device/logs/n5b-vk64-$(date +%Y%m%d-%H%M%S).log}
 SLOG=$LOG.serial
 mkdir -p "$(dirname "$LOG")"
 exec > >(tee -a "$LOG") 2>&1
@@ -40,10 +40,10 @@ exec > >(tee -a "$LOG") 2>&1
 # 串口采集统一走 lib（relay 常驻日志 优先；#359）。死亡瞬间 dmesg 是 T5 唯一的完整记录。
 . "$(dirname "$0")/lib-serial-source.sh"
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 镜像 sha（--check 打印 + 认件）是**上机身份**⇒ buffered 读可能给「稳定但错」的页缓存副本
 # ⇒ 拿不到 O_DIRECT 就拒绝（rc=90）；降级取证：ODIRECT_SHA_ALLOW_BUFFERED=1（告警）。
-ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/scripts/odirect-sha.py}
+ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/device/scripts/odirect-sha.py}
 sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → 空；拿不到真值 → rc=90
 	local f=$1 v
 	[ -n "$f" ] && [ -e "$f" ] || return 0
@@ -86,10 +86,10 @@ trap stop_serial EXIT
 SSH() { timeout 25 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=8 -o BatchMode=yes "$DEV" "$@" 2>/dev/null; }
 FB()  { timeout 20 fastboot devices > /tmp/n5b-fbdev.txt 2>/dev/null; grep -q "${SER:-HA2EXB0E}" /tmp/n5b-fbdev.txt; }
 
-# ★ 审计批 1（2026-11-22，archive/20261219-reports-old/scripts-audit-20261122.md §3）：`reboot2 bootloader` 已停用，
-#   软路径统一口径 = scripts/lib-soft-bootloader.sh（`sync; systemctl reboot bootloader`）。
+# ★ 审计批 1（2026-11-22，device/archive/20261219-reports-old/scripts-audit-20261122.md §3）：`reboot2 bootloader` 已停用，
+#   软路径统一口径 = device/scripts/lib-soft-bootloader.sh（`sync; systemctl reboot bootloader`）。
 REBOOT_FB() { . "$(dirname "$0")/lib-soft-bootloader.sh"; TAB=$DEV SER=${SER:-HA2EXB0E} soft_to_bootloader "${1:-90}"; }
-# ★ 2026-11-24 更正（PITFALLS #712 + archive/20261219-reports-old/linux-to-bl-vendor-reset-20261123.md §0）：
+# ★ 2026-11-24 更正（PITFALLS #712 + device/archive/20261219-reports-old/linux-to-bl-vendor-reset-20261123.md §0）：
 #   2026-11-21 的「#701：Linux→BL 三条软路径全灭」实测已作废（`reboot bootloader` 一直可用；
 #   旧错因 = 静态判据 + fail-closed 从未真发命令）。现在**先真发一次软路径**，真失败才停手要物理键。
 BL_NEED_PHYS='软路径本次未进 fastboot，需物理键（PITFALLS #712 仍是首选路径）'
@@ -101,9 +101,9 @@ bl_gate() { # $1 = 场景描述（调用点已在之前真发过 REBOOT_FB，此
 echo "### N5b start $(date '+%F %T')  rounds=$N  img=$IMG"
 [ -f "$IMG" ] || {
 	echo "missing image: $IMG"
-	echo "  换机后 out/*.img 未随迁；先重建："
-	echo "    scripts/rebuild-vk64-image.sh --check-only   # 前置检查（零编译）"
-	echo "    scripts/rebuild-vk64-image.sh                # 编内核+打包+manifest"
+	echo "  换机后 device/out/*.img 未随迁；先重建："
+	echo "    device/scripts/rebuild-vk64-image.sh --check-only   # 前置检查（零编译）"
+	echo "    device/scripts/rebuild-vk64-image.sh                # 编内核+打包+manifest"
 	exit 1
 }
 

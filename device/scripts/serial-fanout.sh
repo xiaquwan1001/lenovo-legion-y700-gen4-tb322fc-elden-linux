@@ -1,7 +1,7 @@
 #!/bin/bash
 # serial-fanout.sh — 读一个 tty 并把内容追加到文件（供 systemd 常驻运行）。
 #
-# 与 scripts/serial-logger.sh 的区别：这是**面向 systemd 的前台进程**，由本脚本
+# 与 device/scripts/serial-logger.sh 的区别：这是**面向 systemd 的前台进程**，由本脚本
 # **自己**负责重连（systemd 只保证进程活着），日志落 0644 普通文件，
 # 让非 dialout 组的用户也能读（PITFALLS #359）。
 #

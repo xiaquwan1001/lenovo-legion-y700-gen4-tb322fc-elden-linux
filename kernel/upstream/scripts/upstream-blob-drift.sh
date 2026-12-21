@@ -2,7 +2,7 @@
 # upstream-blob-drift.sh — 「上游件基线漂移 ⇒ 强制 rebase」机械门（缺口 = 12-03 报告 §3 #10 / §5）
 #
 # 为什么存在：
-#   12-03 报告（archive/20261219-reports-old/upstream-ready-check-20261203.md §R0/§R1/§R15）的 blob 比对是
+#   12-03 报告（device/archive/20261219-reports-old/upstream-ready-check-20261203.md §R0/§R1/§R15）的 blob 比对是
 #   人肉跑的：逐枚 `sed -n 's/^index \([0-9a-f]*\)\.\..*/\1/p'` 取记录值，再逐个
 #   `curl cgit plain/<path>` + `git hash-object` 取现值，肉眼对 sha。每次投递前重跑一遍
 #   （12-08/12-09 定稿前必须再跑），漏一枚就可能在漂掉的基线上原样重投。
@@ -23,10 +23,10 @@
 #     否掉本门只说明 rebase 的必要性，说明不了可发性。
 #
 # 用法:
-#   scripts/upstream-blob-drift.sh --check [--series <dir>]... [--tree <tree_ref>]
+#   kernel/upstream/scripts/upstream-blob-drift.sh --check [--series <dir>]... [--tree <tree_ref>]
 #                                   [--max-seconds N] [--quiet]
-#   scripts/upstream-blob-drift.sh --write-baseline <series> [--tree <tree_ref>]
-#   scripts/upstream-blob-drift.sh --self-test
+#   kernel/upstream/scripts/upstream-blob-drift.sh --write-baseline <series> [--tree <tree_ref>]
+#   kernel/upstream/scripts/upstream-blob-drift.sh --self-test
 #
 #   --check
 #     默认扫 patches/upstream/ 下所有含 index 记录的系列目录；`--series` 可多次给，
@@ -60,7 +60,7 @@
 set -uo pipefail
 
 SELF="$(readlink -f "$0")"
-ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+ROOT="$(cd "$(dirname "$SELF")/../../.." && pwd)"
 SERIES_ROOT="$ROOT/patches/upstream"
 
 # cgit 树表：tree 名 -> 仓库 URL。只收本项目实际用到的树（12-03 报告 §R0–R12 出现过的那几棵）。
@@ -542,7 +542,7 @@ write_baseline() {
 	{
 		printf '# %s 基线记录（%s 生成）\n' "$name" "$(date -u +%Y-%m-%dT%H:%MZ)"
 		printf '# 格式: file<TAB>tree_ref<TAB>blob_id（blob_id = 生成时刻目标树里的 blob）\n'
-		printf '# 由 scripts/upstream-blob-drift.sh --write-baseline 写；手工改前先跑 --check 对照\n'
+		printf '# 由 kernel/upstream/scripts/upstream-blob-drift.sh --write-baseline 写；手工改前先跑 --check 对照\n'
 		printf '%s\n' "${lines[@]}" | sort
 	} > "$out" || die_env "写 $out 失败"
 	say "WROTE $out（${#lines[@]} 行，$(sha256sum "$out" | cut -d' ' -f1)）"

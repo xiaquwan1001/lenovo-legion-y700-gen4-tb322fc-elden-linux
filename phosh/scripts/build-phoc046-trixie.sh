@@ -2,16 +2,16 @@
 # build-phoc046-trixie.sh — 在 Debian trixie arm64 chroot 里编「设备在版 phoc 0.46 + edge-swipe 补丁」
 #
 # 目标：产一个与设备 ABI 一致的 arm64 件（动态链接系统 libwlroots-0.18.so、glibc 2.41）。
-# 用法（需 root）：sudo bash scripts/build-phoc046-trixie.sh
-# 产物：out/phoc-046-edge-swipe-arm64-<日期>/{phoc, build.log, meta.txt}
+# 用法（需 root）：sudo bash phosh/scripts/build-phoc046-trixie.sh
+# 产物：device/out/phoc-046-edge-swipe-arm64-<日期>/{phoc, build.log, meta.txt}
 set -euo pipefail
 
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-SRC=${SRC:-$REPO/build/phoc046-edge-swipe}
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+SRC=${SRC:-$REPO/kernel/cache/build/phoc046-edge-swipe}
 CH=${CH:-/opt/elden/arm64-trixie}
 DEST=$CH/build-phoc046-edge-swipe
 STAMP=$(date +%Y%m%d)
-OUT=${OUT:-$REPO/out/phoc-046-edge-swipe-arm64-$STAMP}
+OUT=${OUT:-$REPO/device/out/phoc-046-edge-swipe-arm64-$STAMP}
 
 [ "$(id -u)" = 0 ] || { echo "需要 root：sudo bash $0" >&2; exit 1; }
 [ -d "$SRC" ] || { echo "缺源码树：$SRC" >&2; exit 1; }
@@ -52,7 +52,7 @@ echo "=== 5/5 取产物 + 兼容性判据"
 cp "$DEST/build/src/phoc" "$OUT/phoc"
 {
   echo "src=$SRC"; echo "chroot=$CH"; echo "built_at=$(date -Is)"
-  echo "patch=$(sha256sum "$REPO/patches/phoc-046-edge-swipe-20261128/0001-cursor-Add-an-edge-swipe-back-gesture.patch" | awk '{print $1}')"
+  echo "patch=$(sha256sum "$REPO/phosh/patches/phoc-046-edge-swipe-20261128/0001-cursor-Add-an-edge-swipe-back-gesture.patch" | awk '{print $1}')"
   echo "sha256=$(sha256sum "$OUT/phoc" | awk '{print $1}')"
   file "$OUT/phoc"
   echo "--- NEEDED:"; objdump -p "$OUT/phoc" | awk '/NEEDED/{print $2}' | sort | tr '\n' ' '; echo

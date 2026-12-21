@@ -1,5 +1,5 @@
 #!/bin/bash
-# gesture-apk-flows-selftest.sh — scripts/gesture-apk-flows.sh 的离线自检（绝不连设备）
+# gesture-apk-flows-selftest.sh — phosh/scripts/gesture-apk-flows.sh 的离线自检（绝不连设备）
 #
 # 三层（全部离线：device-ctl 与 apk_install.py 都换成桩，桩把 argv 落盘）：
 #   A) 判据层：把生产脚本里的**判据函数**抽出来 source，直接喂夹具
@@ -11,7 +11,7 @@
 #   C) 变异测试 G-MUT（6 条）：把生产脚本里的判据逐条改坏（只改临时副本），
 #      同一份夹具必须变红；改坏仍判绿 ⇒ 该用例 FAIL = 那条判据是摆设。
 #
-# 用法：bash scripts/gesture-apk-flows-selftest.sh [-v]     退出码 0 = 全过 / 1 = 有 FAIL
+# 用法：bash phosh/scripts/gesture-apk-flows-selftest.sh [-v]     退出码 0 = 全过 / 1 = 有 FAIL
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 MAIN=${GESTURE_APK_FLOWS_MAIN:-$HERE/gesture-apk-flows.sh}
@@ -143,7 +143,7 @@ check A5d 1 "$?" '/data/data 仍有 ⇒ 残留'
 residue_ok '' "$P2" 'system' 138 138
 check A5e 1 "$?" '空包名不接受'
 
-# A2z：整套 fullscreen_state 真值表（38 条，独立文件 scripts/gesture-apk-flows-fs-cases.sh）
+# A2z：整套 fullscreen_state 真值表（38 条，独立文件 phosh/scripts/gesture-apk-flows-fs-cases.sh）
 # 单独成文件的原因：真值表只有一份，评审时可以直接喂别的实现比对判定差异。
 FS_CASES=$HERE/gesture-apk-flows-fs-cases.sh
 if [ -f "$FS_CASES" ]; then
@@ -357,7 +357,7 @@ ssh)
 	*"ps -eo comm"*) printf 'phoc\nphosh\nphosh-osk-stevi\n'; exit 0 ;;
 	*wlr-randr*) printf 'transform=%s scale=3.000000 enabled=yes\n' "${STUB_TRANSFORM:-90}"; exit 0 ;;
 	*"test -x "*) echo "${STUB_MPV_PRESENT:-yes}"; exit 0 ;;
-	# T36b 的全屏事实通道：设备侧 IPC 客户端（scripts/gesture-apk-flows-fs-ipc.py）。
+	# T36b 的全屏事实通道：设备侧 IPC 客户端（phosh/scripts/gesture-apk-flows-fs-ipc.py）。
 	# 相位与 windows 共用 WIN_SEEN（n<=2 = 注射前 / n>=3 = 注射后），这样 pre/post 可以给不同应答。
 	*fs-ipc.py*)
 		case "${STUB_FS_IPC:-auto}" in
@@ -379,7 +379,7 @@ ssh)
 	*"grep -a -m1"*)
 		printf '%s\n' "${STUB_DEPLOYED_NODE:-}"
 		exit 0 ;;
-	# route ① 的设备侧 helper（scripts/lisgd-test-swipe.sh）：按 STUB_TLISGD_MODE 回一行回执
+	# route ① 的设备侧 helper（phosh/scripts/lisgd-test-swipe.sh）：按 STUB_TLISGD_MODE 回一行回执
 	# 形状与真机一致（TEST-LISGD tr=… node=… lisgd=… cleanup=… bak=… geom=…），让宿主侧解析/判定
 	# 走同一条路径（桩不许绕开被测代码）。
 	*elden-gaf-test-lisgd.sh*)
@@ -804,7 +804,7 @@ test_lisgd_verdict "TEST-LISGD tr=90 node=/dev/input/event9 lisgd=ok cleanup=fai
 test_lisgd_verdict "TEST-LISGD tr=90 node=/dev/input/event9 lisgd=fail cleanup=ok geom=1,2,3,4" && exit 1
 test_lisgd_verdict "" && exit 1'
 
-# 变异表在 scripts/gesture-apk-flows-mutants.json（id / why / from / to / probe）。
+# 变异表在 phosh/scripts/gesture-apk-flows-mutants.json（id / why / from / to / probe）。
 # 表放 JSON、驱动逻辑放外部小文件，两个理由：
 #   ① 锚点里的引号在 shell 参数中要再套一层，凑出连续引号会把后续整段吞进引号
 #      （本文件踩过，症状 = 文件末尾报「寻找匹配的引号」）；

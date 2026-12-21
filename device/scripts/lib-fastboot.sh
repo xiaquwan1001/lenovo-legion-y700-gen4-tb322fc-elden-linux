@@ -1,7 +1,7 @@
 #!/bin/bash
 # lib-fastboot.sh — fastboot / ssh 设备调用的安全封装（2026-11-09 工具挂死调查产物）
 #
-# 报告：archive/20261219-reports-old/tooling-hang-investigation-20261109.md
+# 报告：device/archive/20261219-reports-old/tooling-hang-investigation-20261109.md
 # 三个根因，对应三条纪律：
 #   ① 一条 shell 命令里**不同时**出现 ssh 与 fastboot —— 两次挂死实例的挂点都是
 #      命令链开头的裸 ssh（板子 reboot 进 bootloader 后网络消失，已建立的 TCP
@@ -88,7 +88,7 @@ sshc() {
 #   同一条 USB 调试通道，表现为我们的命令发出后设备黑屏崩溃）。
 #   模式写字符组 [f]astboot，避免 pgrep 匹配到自己所在的 shell（技能 pkill-self-match）。
 #   ★2026-12-06（第三十六轮，PITFALLS #862）：字符组只挡得住 pgrep 自身；**调用链里的脚本名/命令行**
-#   含 fastboot（`scripts/to-fastboot.sh --boot`、`d23-kdump-run.sh`、`trial.sh` 都会）就会被自匹配，
+#   含 fastboot（`device/scripts/to-fastboot.sh --boot`、`d23-kdump-run.sh`、`trial.sh` 都会）就会被自匹配，
 #   表现为「本机有 4 个 fastboot 进程」把合法的上机窗口挡掉。修法两步：
 #     ① 模式收敛成「路径末段就是 fastboot 且后面跟空白/行尾」⇒ `to-fastboot.sh` 不再命中；
 #     ② 再把**自己的祖先进程链**整条排除（拿 /proc/<pid>/stat 的 ppid 往上走）。

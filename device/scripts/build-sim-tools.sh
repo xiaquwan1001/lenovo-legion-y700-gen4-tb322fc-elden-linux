@@ -3,13 +3,13 @@
 #   ds-probe  : zphoc_device_state_v1 capabilities one-shot reader
 #               (needs glibc sysroot + libwayland-client → aarch64-linux-gnu-gcc)
 #   uhid-kbd  : /dev/uhid fake physical keyboard (no deps → musl static preferred)
-# Outputs: out/tools-r78/{ds-probe,uhid-kbd}. Idempotent: regenerates every run.
+# Outputs: device/out/tools-r78/{ds-probe,uhid-kbd}. Idempotent: regenerates every run.
 set -euo pipefail
-REPO=$(cd "$(dirname "$0")/.." && pwd)
-OUT="$REPO/out/tools-r78"
+REPO=$(cd "$(dirname "$0")/../.." && pwd)
+OUT="$REPO/device/out/tools-r78"
 GEN="$OUT/gen"
-XML="$HOME/elden-cache/wt/phoc-pointer-drag-r77/protocols/phoc-device-state-unstable-v1.xml"
-SYSROOT="$REPO/out/sysroot-sid-arm64"
+XML="$HOME/y700-elden/kernel/cache/wt/phoc-pointer-drag-r77/protocols/phoc-device-state-unstable-v1.xml"
+SYSROOT="$REPO/device/out/sysroot-sid-arm64"
 mkdir -p "$OUT" "$GEN"
 
 CC=""
@@ -30,20 +30,20 @@ echo "== $SCANNER private-code $XML -> $GEN/phoc-device-state-unstable-v1-client
 "$SCANNER" private-code "$XML" "$GEN/phoc-device-state-unstable-v1-client-protocol.c"
 
 # 2) ds-probe — dynamic, linked against the on-device libwayland via the sid sysroot
-echo "== $CC --sysroot=$SYSROOT -I$GEN -o $OUT/ds-probe $REPO/tools/ds-probe.c -lwayland-client"
+echo "== $CC --sysroot=$SYSROOT -I$GEN -o $OUT/ds-probe $REPO/device/scripts/tools/ds-probe.c -lwayland-client"
 "$CC" -Wall -O2 --sysroot="$SYSROOT" -I"$GEN" \
-	-o "$OUT/ds-probe" "$REPO/tools/ds-probe.c" \
+	-o "$OUT/ds-probe" "$REPO/device/scripts/tools/ds-probe.c" \
 	"$GEN/phoc-device-state-unstable-v1-client-protocol.c" -lwayland-client
 file -b "$OUT/ds-probe"
 
 # 3) uhid-kbd — prefer musl static (no runtime deps on device)
 MUSL="$HOME/toolchains/aarch64-linux-musl-cross/bin/aarch64-linux-musl-gcc"
 if [ -x "$MUSL" ]; then
-	echo "== $MUSL -static -o $OUT/uhid-kbd $REPO/tools/uhid-kbd.c"
-	"$MUSL" -Wall -O2 -static -o "$OUT/uhid-kbd" "$REPO/tools/uhid-kbd.c"
+	echo "== $MUSL -static -o $OUT/uhid-kbd $REPO/device/scripts/tools/uhid-kbd.c"
+	"$MUSL" -Wall -O2 -static -o "$OUT/uhid-kbd" "$REPO/device/scripts/tools/uhid-kbd.c"
 else
-	echo "== $CC -O2 -o $OUT/uhid-kbd $REPO/tools/uhid-kbd.c (musl missing, dynamic)"
-	"$CC" -Wall -O2 -o "$OUT/uhid-kbd" "$REPO/tools/uhid-kbd.c"
+	echo "== $CC -O2 -o $OUT/uhid-kbd $REPO/device/scripts/tools/uhid-kbd.c (musl missing, dynamic)"
+	"$CC" -Wall -O2 -o "$OUT/uhid-kbd" "$REPO/device/scripts/tools/uhid-kbd.c"
 fi
 file -b "$OUT/uhid-kbd"
 

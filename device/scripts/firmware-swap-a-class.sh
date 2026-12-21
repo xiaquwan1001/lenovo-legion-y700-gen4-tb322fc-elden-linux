@@ -1,23 +1,23 @@
 #!/bin/sh
 # firmware-swap-a-class.sh — T83「A 类零成本减负」三件的可回滚换装脚本（2026-12-01）。
 #
-# 范围（件表 = 上游判据见 archive/20261219-reports-old/firmware-blob-reimplementation-feasibility-20261201.md §0/§1；
-#       本轮落地与实测证据见 archive/20261219-reports-old/t83-a-class-firmware-swap-20261201.md）：
+# 范围（件表 = 上游判据见 device/archive/20261219-reports-old/firmware-blob-reimplementation-feasibility-20261201.md §0/§1；
+#       本轮落地与实测证据见 device/archive/20261219-reports-old/t83-a-class-firmware-swap-20261201.md）：
 #   ① qcom/vpu/vpu35_p4.mbn        ← 上游 qcom/vpu/vpu35_p4_s7.mbn（WHENCE: Link vpu35_p4.mbn -> vpu35_p4_s7.mbn）
 #   ② qcom/sm8750/gen80000_zap.mbn ← 上游同名同路径件（同尺寸 12088、不同 build）
 #   ③ skl_hda_dsp_generic-tplg.bin ← 上游无此路径；Debian alsa-topology-conf 1.2.5.1-3 包文件，本机内核零请求 ⇒ 可移除
 #
 # 用法：
-#   scripts/firmware-swap-a-class.sh --check              # 默认。只读设备 sha/size，逐件给 verdict，不写任何东西
-#   scripts/firmware-swap-a-class.sh --apply              # 计划（dry-run）：列出备份/替换/移除动作，不动设备
-#   scripts/firmware-swap-a-class.sh --apply --yes        # 真执行（设备窗）：备份 + 两侧 sha 复核 + 失败原子回滚
-#   scripts/firmware-swap-a-class.sh --rollback           # 列 ledger 全量（dry-run；--yes 必须带选择器）
-#   scripts/firmware-swap-a-class.sh --rollback --last                # dry-run：只列最后一次 apply 的 batch
-#   scripts/firmware-swap-a-class.sh --rollback --since 2026-12-08    # dry-run：只列该 UTC 日/时刻起的行
-#   scripts/firmware-swap-a-class.sh --rollback --only qcom/vpu/x.mbn  # dry-run：只列指定件
-#   scripts/firmware-swap-a-class.sh --rollback --last --yes          # 真回滚选中行：逐件复原并复核 sha
+#   device/scripts/firmware-swap-a-class.sh --check              # 默认。只读设备 sha/size，逐件给 verdict，不写任何东西
+#   device/scripts/firmware-swap-a-class.sh --apply              # 计划（dry-run）：列出备份/替换/移除动作，不动设备
+#   device/scripts/firmware-swap-a-class.sh --apply --yes        # 真执行（设备窗）：备份 + 两侧 sha 复核 + 失败原子回滚
+#   device/scripts/firmware-swap-a-class.sh --rollback           # 列 ledger 全量（dry-run；--yes 必须带选择器）
+#   device/scripts/firmware-swap-a-class.sh --rollback --last                # dry-run：只列最后一次 apply 的 batch
+#   device/scripts/firmware-swap-a-class.sh --rollback --since 2026-12-08    # dry-run：只列该 UTC 日/时刻起的行
+#   device/scripts/firmware-swap-a-class.sh --rollback --only qcom/vpu/x.mbn  # dry-run：只列指定件
+#   device/scripts/firmware-swap-a-class.sh --rollback --last --yes          # 真回滚选中行：逐件复原并复核 sha
 #   （--all 显式表示"整份历史"，PITFALLS #869：不带选择器时 --yes 直接拒跑）
-#   scripts/firmware-swap-a-class.sh --selftest           # mktemp 夹具自检（不联网不碰设备）
+#   device/scripts/firmware-swap-a-class.sh --selftest           # mktemp 夹具自检（不联网不碰设备）
 #
 # verdict：
 #   same              设备件 sha == 候选件 sha（或 remove 件已不在）⇒ 无需动作
@@ -32,7 +32,7 @@
 #   · 备份目录固定 $FW_BACKUP_DIR（默认 /root/fw-backup-20261201/），cp -a 保留权限/mtime，并写 ledger.tsv（rel·before·after·UTC·action）。
 #   · 替换 = 同目录写入 .new 再 mv（同一文件系统内原子改名）；任一步失败先原子回滚本件，再回滚本轮已改的件。
 #   · 删除类不 unlink：把原件搬进备份目录（quarantine），回滚 = 搬回。
-#   · 不改 versions/firmware-manifest.tsv（台账建议 diff 见报告 §5）。
+#   · 不改 device/versions/firmware-manifest.tsv（台账建议 diff 见报告 §5）。
 # 环境变量：FW_SSH（默认 elden-root）、FW_DEV_ROOT（默认 /lib/firmware）、
 #           FW_ARTIFACT_DIR（默认 <仓根>/reports/artifacts/t83）、FW_BACKUP_DIR（默认 /root/fw-backup-20261201）、
 #           FW_TABLE_FILE（覆盖内置件表，仅 selftest 用）、FW_DEV_STUB=1（设备侧命令改本机执行，仅 selftest 用）、
@@ -42,10 +42,10 @@
 set -u
 
 SELFDIR=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$SELFDIR/.." && pwd)
+REPO=$(cd "$SELFDIR/../.." && pwd)
 FW_SSH="${FW_SSH:-elden-root}"
 FW_DEV_ROOT="${FW_DEV_ROOT:-/lib/firmware}"
-FW_ARTIFACT_DIR="${FW_ARTIFACT_DIR:-$REPO/reports/artifacts/t83}"
+FW_ARTIFACT_DIR="${FW_ARTIFACT_DIR:-$REPO/device/reports/artifacts/t83}"
 FW_BACKUP_DIR="${FW_BACKUP_DIR:-/root/fw-backup-20261201}"
 SSH_OPTS="-o BatchMode=yes -o ConnectTimeout=10"
 TMPD=""

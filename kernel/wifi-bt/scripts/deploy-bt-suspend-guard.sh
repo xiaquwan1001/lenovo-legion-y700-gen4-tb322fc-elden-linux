@@ -3,12 +3,12 @@
 #
 # 背景（2026-10-21，T9 实测）：WCN7850 固件下载 ~23 s >> hci_qca 的
 # FW_DOWNLOAD_TIMEOUT 3 s ⇒ 命中下载窗口的 suspend 会在 3.5 s 被 -110 弹出。
-# 钩子 = elogind system-sleep pre/post（源 rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard）。
+# 钩子 = elogind system-sleep pre/post（源 device/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard）。
 #
 # 用法：
-#   scripts/deploy-bt-suspend-guard.sh            # 部署 + 自检
-#   scripts/deploy-bt-suspend-guard.sh --check    # 只自检（不写入）
-#   scripts/deploy-bt-suspend-guard.sh --remove   # 卸载
+#   kernel/wifi-bt/scripts/deploy-bt-suspend-guard.sh            # 部署 + 自检
+#   kernel/wifi-bt/scripts/deploy-bt-suspend-guard.sh --check    # 只自检（不写入）
+#   kernel/wifi-bt/scripts/deploy-bt-suspend-guard.sh --remove   # 卸载
 #
 # 自检项：
 #   1. 文件存在且可执行
@@ -16,9 +16,9 @@
 #   3. pre 分支在 BT 已就绪时应立即退出 0（实测耗时 < 2 s）
 #   4. post 分支在无状态文件时退出 0
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 DEV=${DEV:-root@192.168.7.1}
-SRC=$ROOT/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard
+SRC=$ROOT/device/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard
 DST=/usr/libexec/elogind/system-sleep/50-elden-bt-guard
 MODE=deploy
 for a in "$@"; do

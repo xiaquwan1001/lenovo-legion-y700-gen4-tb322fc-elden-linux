@@ -2,7 +2,7 @@
 # q32-boot-evidence.sh — Q32（暖起 vs 冷起）**只读取证**：把「本次启动的复位深度」与
 # 「本次启动固件有没有留活显示」两个自变量固定成可复核的字符串。
 #
-# 设计依据：archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md §2/§3
+# 设计依据：device/archive/20261219-reports-old/q32-warm-vs-cold-preresearch-20261023.md §2/§3
 #   · 复位深度：`psci: SYSTEM_RESET2 vendor reset_type=…` 是**上一个**内核在复位前打的，
 #     所以证据渠道是 **pstore/ramoops（上一个启动的 console 尾部）**，不是本次 dmesg。
 #     架构 `SYSTEM_RESET` 与物理 POR 在内核侧不可区分 ⇒ 由调用方声明（RESET_DECLARED=por|cold|warm）。
@@ -10,7 +10,7 @@
 #     / `reserved boot framebuffer IOVA` + cmdline `silent_boot.mode`（nonsilent ⇒ ABL 点了屏）。
 #   · simpledrm/efifb 是否参与：7.3 树无 `chosen/framebuffer` ⇒ 期望 0；非 0 说明交接路径变了。
 #
-# 用法：ssh root@192.168.7.1 'RESET_DECLARED=por sh -s' < scripts/q32-boot-evidence.sh
+# 用法：ssh root@192.168.7.1 'RESET_DECLARED=por sh -s' < device/scripts/q32-boot-evidence.sh
 # 输出：/var/tmp/q32-boot-<bootid8>.txt（`===== summary` 机器可读，且回显 stdout）
 #       /var/tmp/q32-pstore-<bootid8>.log（上一个启动的 console 尾部，**读完即删，必须在此归档**）
 # 纪律：只读（唯一副作用 = 读取 pstore 条目，pstore 语义即「读后删除」，故先落 /var/tmp）。

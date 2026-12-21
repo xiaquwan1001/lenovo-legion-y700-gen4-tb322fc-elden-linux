@@ -3,22 +3,22 @@
 #
 # 为什么有这个脚本（2026-12-01，用户裁决「现在就测，测不到就不要了」）：
 #   D23 的 A 案（kdump/crashkernel）此前只有口径、没有可执行件。ramoops/pstore 路线已证否
-#   （`archive/20261219-reports-old/evidence-channel-20261126.md`：本机 DDR 内容不跨复位存活，ECC 780/780 不可恢复），
-#   kexec 跳转链本身在 2026-10-24 已证能到用户态（`archive/20261219-reports-old/kexec-target-boots-20261024.md`）。
+#   （`device/archive/20261219-reports-old/evidence-channel-20261126.md`：本机 DDR 内容不跨复位存活，ECC 780/780 不可恢复），
+#   kexec 跳转链本身在 2026-10-24 已证能到用户态（`device/archive/20261219-reports-old/kexec-target-boots-20261024.md`）。
 #   剩下的只是「把 crashkernel= 预留 + kdump-tools 装载 + 触发 panic + 回读 vmcore」串成一条链，
 #   并且**每一步都能先离线看到命令序列**（--dry-run），避免到设备窗口才发现少一步。
 #
 # 用法：
-#   scripts/d23-kdump-run.sh                      # = --dry-run（默认，只打印，绝不碰设备）
-#   scripts/d23-kdump-run.sh --dry-run            # 同上；退出码 = 0 表示命令序列完整可跑
-#   scripts/d23-kdump-run.sh --preflight          # 只跑主机侧预检（镜像 sha/cmdline + 工具路径），不碰设备
-#   scripts/d23-kdump-run.sh                      # = --dry-run --phase all：一次打印全部 ①–⑥ 的命令序列
-#   scripts/d23-kdump-run.sh --go --phase deploy  # ①②③④⑤：投放 + 装包 + 写配置 + kdump-config load
-#   scripts/d23-kdump-run.sh --go --phase trigger # ⑥：kexec_crash_loaded 复核 → 触发 panic → 等回来 → 回读 vmcore
-#   scripts/d23-kdump-run.sh --go                 # deploy + trigger（一次跑完整链；触发前不再问）
-#   scripts/d23-kdump-run.sh --no-bl              # 跳过「Linux → bootloader」那一步（人已经把设备交在 BL）
-#   scripts/d23-kdump-run.sh --skip-install       # 设备上 kdump-tools 已装好（④⑤ 照跑）
-#   SER=HA2EXB0E TAB=root@192.168.7.1 IMAGE=... BOOT_WAIT=240 ... scripts/d23-kdump-run.sh --go
+#   device/scripts/d23-kdump-run.sh                      # = --dry-run（默认，只打印，绝不碰设备）
+#   device/scripts/d23-kdump-run.sh --dry-run            # 同上；退出码 = 0 表示命令序列完整可跑
+#   device/scripts/d23-kdump-run.sh --preflight          # 只跑主机侧预检（镜像 sha/cmdline + 工具路径），不碰设备
+#   device/scripts/d23-kdump-run.sh                      # = --dry-run --phase all：一次打印全部 ①–⑥ 的命令序列
+#   device/scripts/d23-kdump-run.sh --go --phase deploy  # ①②③④⑤：投放 + 装包 + 写配置 + kdump-config load
+#   device/scripts/d23-kdump-run.sh --go --phase trigger # ⑥：kexec_crash_loaded 复核 → 触发 panic → 等回来 → 回读 vmcore
+#   device/scripts/d23-kdump-run.sh --go                 # deploy + trigger（一次跑完整链；触发前不再问）
+#   device/scripts/d23-kdump-run.sh --no-bl              # 跳过「Linux → bootloader」那一步（人已经把设备交在 BL）
+#   device/scripts/d23-kdump-run.sh --skip-install       # 设备上 kdump-tools 已装好（④⑤ 照跑）
+#   SER=HA2EXB0E TAB=root@192.168.7.1 IMAGE=... BOOT_WAIT=240 ... device/scripts/d23-kdump-run.sh --go
 #
 # 六个阶段（与任务书的 ①–⑥ 一一对应）：
 #   ① deploy.boot    主机 `fastboot boot` 那个只加 crashkernel=512M 的零写盘件（不刷任何槽）
@@ -41,11 +41,11 @@
 #
 # 纪律（全局规则 3/14 + PITFALLS #371/#584/#650/#658/#800）：
 #   * 默认 --dry-run；碰设备必须显式 --go。--go 前置：SER 非空、设备锁可获取。
-#   * 设备访问全程持 scripts/lib-device-lock.sh 的锁（fd 9）；fastboot 一律经 lib-fastboot.sh 的
+#   * 设备访问全程持 device/scripts/lib-device-lock.sh 的锁（fd 9）；fastboot 一律经 lib-fastboot.sh 的
 #     fbx（= `timeout -k 2 $FBTO fastboot -s $SER`，输出先落文件再读、绝不进管道）；
 #     ssh 一律经 lib-fastboot.sh 的 sshc（BatchMode + ConnectTimeout + ServerAlive*）。
 #   * 上机前先过 fborphans + fbprobe（#658 通道独占）；走软路径进 BL 后先 reboot-bootloader 再 boot（#650）。
-#   * 写设备文件只走 scripts/device-ctl put（scp + 两侧 sha256 + 原子 mv，#800），不用 `ssh 'cat > f'`。
+#   * 写设备文件只走 device/scripts/device-ctl put（scp + 两侧 sha256 + 原子 mv，#800），不用 `ssh 'cat > f'`。
 #   * 一条 shell 里不同时出现 ssh 与 fastboot（#585/#584：板子进 BL 后已建立的 TCP 会重传 ~15 min）。
 #
 # 退出码：0 通过；2 用法错误；3 --go 缺前置（SER/镜像/工具）；4 预检失败（镜像 sha/cmdline 不对）；
@@ -54,23 +54,23 @@
 #   9 ⑥ 触发后证据不回（**否证条件 3/4** 的候选，判读见报告）。
 set -uo pipefail
 
-ROOT=${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../.." && pwd)}
 SER=${SER:-HA2EXB0E}
 TAB=${TAB:-root@192.168.7.1}
 export SER TAB
-# 默认镜像 = 任务书命名件（out/ 一级）。★ 上机窗口若要跑**全量** check-doctor，先按报告 §6 把它临时移出 out/ 一级
-# 或用本变量指到目录侧副本：§5d 只扫 out/ 一级的 boot-elden-vk*.img，会把这个「非新构建」的派生件当新构建判红。
-IMAGE=${IMAGE:-$ROOT/out/d23-kdump-20261201/boot-elden-vk199-crashkernel.img}
+# 默认镜像 = 任务书命名件（device/out/ 一级）。★ 上机窗口若要跑**全量** check-doctor，先按报告 §6 把它临时移出 device/out/ 一级
+# 或用本变量指到目录侧副本：§5d 只扫 device/out/ 一级的 boot-elden-vk*.img，会把这个「非新构建」的派生件当新构建判红。
+IMAGE=${IMAGE:-$ROOT/device/out/d23-kdump-20261201/boot-elden-vk199-crashkernel.img}
 IMAGE_SHA=${IMAGE_SHA:-e326fd0b6aa14d1ab9e0ee541f0f982a1fe00a3fb0c097f3e8150183ea7c86ce}
 BASE_SHA=${BASE_SHA:-90bbd750f771d70e02a1659a1eb6618e67644665f17a6c1dd5bc3ea3bc99f97f}
-BASE_IMAGE=${BASE_IMAGE:-$ROOT/out/boot-elden-vk199.img}   # 原件（sha 必须不变；本任务只读它）
+BASE_IMAGE=${BASE_IMAGE:-$ROOT/device/out/boot-elden-vk199.img}   # 原件（sha 必须不变；本任务只读它）
 CRASHK_BYTES=${CRASHK_BYTES:-536870912}          # 512 MiB（cmdline 写的是 crashkernel=512M）
 BL_WAIT=${BL_WAIT:-150}       # Linux → fastboot 预算（PITFALLS #712 实测 ~21 s）
 BOOT_WAIT=${BOOT_WAIT:-300}   # fastboot boot → SSH 回来预算（autotest 实测 ~21 s，留足 initramfs 余量）
 APTS_WAIT=${APTS_WAIT:-100}   # ssh 存活但 apt 未就绪的额外等待预算
 DUMP_WAIT=${DUMP_WAIT:-900}   # panic → 转储 → 复位回来预算（14 GiB RAM 走慢盘转储可能要几分钟）
 PKG=${PKG:-"kexec-tools kdump-tools makedumpfile"}
-DEVC="$ROOT/scripts/device-ctl"
+DEVC="$ROOT/device/scripts/device-ctl"
 DEVKDEF=/etc/default/kdump-tools
 LOCAL_KDEF=""
 LOGD=${LOGD:-}
@@ -101,9 +101,9 @@ case "$PHASE" in deploy|trigger|all) : ;; *) die "--phase 只接受 deploy|trigg
 [ $GO -eq 1 ] && DRY=0
 
 # ---------------------------------------------------------------- 输出落点
-# dry-run 不落盘（可反复跑、可接 doctor 子门）；--go 时每条命令与回显都进 out/d23-kdump/<ts>/（事后判读用）。
+# dry-run 不落盘（可反复跑、可接 doctor 子门）；--go 时每条命令与回显都进 device/out/d23-kdump/<ts>/（事后判读用）。
 if [ $DRY -eq 0 ] && [ -z "$LOGD" ]; then
-	LOGD=$ROOT/out/d23-kdump/$(ts)
+	LOGD=$ROOT/device/out/d23-kdump/$(ts)
 	mkdir -p "$LOGD" || die "建不了日志目录 $LOGD" 3
 fi
 CMDLOG=${LOGD:+$LOGD/cmd.log}
@@ -139,7 +139,7 @@ journalctl -b -1 -u kdump-tools -u kdump-tools-dump --no-pager 2>&1 | tail -30 |
 '
 
 # ---------------------------------------------------------------- 库（timeout/锁/BatchMode 全部复用）
-. "$ROOT/scripts/lib-fastboot.sh"   # 内部先 source lib-hosttools.sh：FB_BIN 解析 + fbx/sshc/fbdevices/fbprobe/wait_ssh_up
+. "$ROOT/device/scripts/lib-fastboot.sh"   # 内部先 source lib-hosttools.sh：FB_BIN 解析 + fbx/sshc/fbdevices/fbprobe/wait_ssh_up
 [ -n "${FB_BIN:-}" ] || say "⚠ 主机没解析到 fastboot（PATH 与 ~/.local/opt/platform-tools 都没有）；--dry-run 不阻塞，--go 会拦"
 
 # ---------------------------------------------------------------- 三个执行原语
@@ -201,7 +201,7 @@ put() {
 # ---------------------------------------------------------------- ④ 配置文件（真源 = 本函数，唯一一处）
 gen_kdump_defaults() {
 	cat <<'KEOF'
-# /etc/default/kdump-tools — D23 kdump 可行性实测（scripts/d23-kdump-run.sh 生成，2026-12-01）
+# /etc/default/kdump-tools — D23 kdump 可行性实测（device/scripts/d23-kdump-run.sh 生成，2026-12-01）
 # 字段名以本版本 kdump-config（Debian/Ubuntu kdump-tools 1.10.7 系列）为准：
 #   KDUMP_SAVEDIR / KDUMP_KERNELVER / KDUMP_IMMEDIATE_REBOOT 在本版本**不存在**，
 #   等价物 = KDUMP_COREDIR / KDUMP_KERNEL|KDUMP_INITRD 直指 $(uname -r) 的 /boot 件 / KDUMP_FAIL_CMD。
@@ -218,7 +218,7 @@ KDUMP_COREDIR=/var/crash
 KDUMP_FAIL_CMD="reboot -f"
 
 # 转储本身失败/成功之后由 kdump-tools-dump.service 走正常关机→复位；
-# 主机侧的复位判据见 scripts/d23-kdump-run.sh 头注（15 s 内复位且 /var/crash 空 = 否证条件 3）
+# 主机侧的复位判据见 device/scripts/d23-kdump-run.sh 头注（15 s 内复位且 /var/crash 空 = 否证条件 3）
 KDUMP_DUMP_DMESG=1
 MAKEDUMP_ARGS="-c -d 31"
 KEOF
@@ -242,13 +242,13 @@ preflight() {
 	fi
 	# cmdline 回读：必须含 crashkernel=512M，且不含任何 kdump-config 会带给 crash 内核的坏 token
 	local cmdl
-	cmdl=$(timeout -k 5 90 python3 "$ROOT/scripts/boot-img-cmdline.py" "$IMAGE" 2>/dev/null \
+	cmdl=$(timeout -k 5 90 python3 "$ROOT/device/scripts/boot-img-cmdline.py" "$IMAGE" 2>/dev/null \
 		| awk -F': ' '/^cmdline/{print $2}')
 	say "cmdline    : $cmdl"
 	case " $cmdl " in *" crashkernel=512M "*) : ;; *) say "❌ cmdline 里没有 crashkernel=512M"; rc=4 ;; esac
 	case " $cmdl " in *" elden_root=LABEL=linux "*) : ;; *) say "⚠ cmdline 无 elden_root=LABEL=linux ⇒ 可能挂不上现盘根（autotest 同判据）";; esac
 	[ $rc -eq 0 ] || return $rc
-	say "工具：device-ctl=$([ -x "$DEVC" ] && echo ok || echo MISSING)  fastboot=${FB_BIN:-MISSING}  lock=$($ROOT/scripts/device-lock.sh --status 2>&1)"
+	say "工具：device-ctl=$([ -x "$DEVC" ] && echo ok || echo MISSING)  fastboot=${FB_BIN:-MISSING}  lock=$($ROOT/device/scripts/device-lock.sh --status 2>&1)"
 	return 0
 }
 
@@ -265,7 +265,7 @@ if [ $DRY -eq 0 ]; then
 	[ -n "$SER" ] || die "--go 需要 SER=<SN>（#371：禁止裸 fastboot）" 3
 	[ -n "${FB_BIN:-}" ] || die "--go 需要主机 fastboot（lib-hosttools.sh 没解析到）" 3
 	# 设备锁：--go 全程持有（fd 9，子进程继承）。dry-run 不自锁，避免 doctor/CI 被拖住。
-	. "$ROOT/scripts/lib-device-lock.sh"
+	. "$ROOT/device/scripts/lib-device-lock.sh"
 	device_lock_acquire || die "设备锁未获取（另一 agent 持有？）" 3
 	printf 'holder pid=%s cmd=d23-kdump-run phase=%s\n' "$$" "$PHASE" > "${DEVICE_LOCK:-/tmp/elden-device-root_192_168_7_1.lock}" 2>/dev/null || true
 	say "设备锁已持有（$DEVICE_LOCK）"
@@ -282,7 +282,7 @@ phase_deploy_boot() {
 	fi
 	if [ $NOBL -eq 0 ]; then
 		host "Linux → bootloader（PITFALLS #712：reboot bootloader 软路径，实测 ~21 s）" \
-			timeout -k 10 $((BL_WAIT + 90)) "$ROOT/scripts/to-bootloader.sh"
+			timeout -k 10 $((BL_WAIT + 90)) "$ROOT/device/scripts/to-bootloader.sh"
 		if [ $DRY -eq 0 ]; then
 			wait_fastboot "$BL_WAIT" "$SER" || die "$BL_WAIT s 内没等到 fastboot($SER) ⇒ 查线/供电，或改用 --no-bl（人已交在 BL）" 5
 			host "ABL 重初始化（#650：软复位后直接 boot 出过黑屏+崩坏）" true
@@ -445,7 +445,7 @@ echo c > /proc/sysrq-trigger' || say "⑥ 触发命令的 ssh 被切断（预期
 	{ [ -n "$bid2" ] && [ "$bid" != "$bid2" ] && [ "${up1:-999999}" -lt "${up0:-0}" ]; } \
 		|| die "⑥ 换代判据不成立（boot_id 变=$([ "$bid" != "$bid2" ] && echo yes || echo no)，uptime ${up0}s→${up1}s）⇒ 设备根本没重启/没换内核，panic 没生效" 9
 	dev 180 "$READBACK_CMD" || die "⑥ 回读失败（设备回来了但取不到证据）" 9
-	say "⑥ 回读完成。判读见 archive/20261219-reports-old/d23-kdump-prep-20261201.md §1 判据表"
+	say "⑥ 回读完成。判读见 device/archive/20261219-reports-old/d23-kdump-prep-20261201.md §1 判据表"
 }
 
 case "$PHASE" in

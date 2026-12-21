@@ -111,7 +111,7 @@ def cmd_reboot(args) -> int:
     # 2026-10-20 之前 DT 缺 `qcom,dload-mode`（tcsr 块未描述）⇒ dload_mode_addr=0
     # 且 SCM 无 SET_DLOAD_MODE 调用 ⇒ 写参数只会报
     # "No available mechanism for setting download mode"，EDL 一直不可用。
-    # 修复见 patches/edl-dload-20261020/。
+    # 修复见 kernel/dts/patches/edl-dload-20261020/。
     if target == "edl":
         dload = "/sys/module/qcom_scm/parameters/download_mode"
         if not os.path.exists(dload):

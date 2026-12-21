@@ -2,23 +2,23 @@
 """check-device-deployed.py — 「设备部署 = 进度最新且功能最全」自动检测门（纯主机侧 + 一次只读 ssh）。
 
 立此门的原因（2026-12-04 用户明确要求：设备上跑的必须是**进度最新且功能最全**的那一版）：
-  vk 账本（`versions/vk-registry.tsv`）记录的是「造了什么」，不等于「设备上跑了什么」；
+  vk 账本（`kernel/build/versions/vk-registry.tsv`）记录的是「造了什么」，不等于「设备上跑了什么」；
   同一台机器上既有过「内核 UTS 是新的、模块树没部署」的假绿，也有过「内核新了但功能件没上」
   （例：T82 的 SMR mask 越界 22 行，件上机后才是 0）。这层判断此前只靠人肉读
   `device-regression.sh` 与 `reports/*-device-*.md`，没有任何一条机器判据。
   本探针把「在机内核 ↔ vk 账本」与「功能矩阵」钉成一次 ssh 取全的 JSON 读数。
 
-判据（每条 ↔ 探针段 ↔ 阈值；真机读数见 archive/20261219-reports-old/device-deployed-gate-20261204.md）：
+判据（每条 ↔ 探针段 ↔ 阈值；真机读数见 device/archive/20261219-reports-old/device-deployed-gate-20261204.md）：
   内核面
     uts              `uname -r` 非空
     modules-dir      `/lib/modules/$(uname -r)` 存在且 `.ko*` 数 > 0（UTS ↔ 模块树同名 = 零部署的前提）
     vermagic         采样一个模块的 `modinfo -F vermagic` 首词 == `uname -r`（模块树与内核同代）
     vk-current       在机 UTS 反查到 registry 的 vk 号 ≥ 期望 vk（缺省 = registry 最后一行；`--expect-vk` 覆盖）
-  功能面（报告 archive/20261219-reports-old/t82-preserve-mask-device-20261204.md 与 vk197/vk199 行的判据）
+  功能面（报告 device/archive/20261219-reports-old/t82-preserve-mask-device-20261204.md 与 vk197/vk199 行的判据）
     audio-speaker    `wpctl status` 的 Sinks 段有名字含 Speaker 的硬件 PCM
     audio-mic        `wpctl status` 的 Sources 段有名字含 Microphone 的硬件 PCM
     fastrpc-adsp     `/dev/fastrpc-adsp` 存在
-    qrtr-svc-400     `qrtr-lookup | grep -cE '^ *400 '` ≥ 1（口径同 scripts/deploy-ssc-sensors.sh）
+    qrtr-svc-400     `qrtr-lookup | grep -cE '^ *400 '` ≥ 1（口径同 kernel/sensors/scripts/deploy-ssc-sensors.sh）
     video-nodes      `/dev/video*` 计数 == `/sys/class/video4linux/` 里 `video[0-9]+` 的计数（且 > 0）
                      ★不能直接数目录：class 里还挂着 32 个 `v4l-subdev*`（本来就没有 /dev 节点，
                      访问走 media controller）⇒ 数目录会恒判 19 vs 51 假红（2026-12-04 实测）
@@ -35,14 +35,14 @@
 
 输出：
   人读 = `== … ==` + `  [ok]/[FAIL]/[warn]` 行（doctor 同款）；`--json` = 机器可读结果。
-  落盘 = `out/device-deployed/<UTC>.json` + `latest.json`（仅真实默认目标时写；负例/自测目标不写，
+  落盘 = `device/out/device-deployed/<UTC>.json` + `latest.json`（仅真实默认目标时写；负例/自测目标不写，
   免得 `--host 127.0.0.1` 的离线自检把 latest.json 刷成 SKIP）。
 
 用法：
-  scripts/check-device-deployed.py                       # 一次 ssh，人读
-  scripts/check-device-deployed.py --json                # 机器可读
-  scripts/check-device-deployed.py --expect-vk vk200     # 显式指定期望 vk（缺省 = registry 最后一行）
-  scripts/check-device-deployed.py --input FIXTURE.json --json   # 离线复算（桩数据，零设备）
+  device/scripts/check-device-deployed.py                       # 一次 ssh，人读
+  device/scripts/check-device-deployed.py --json                # 机器可读
+  device/scripts/check-device-deployed.py --expect-vk vk200     # 显式指定期望 vk（缺省 = registry 最后一行）
+  device/scripts/check-device-deployed.py --input FIXTURE.json --json   # 离线复算（桩数据，零设备）
 环境变量：DEVICE_DEPLOYED_HOST / DEVICE_DEPLOYED_PORT 覆盖目标（缺省 root@192.168.7.1:22）。
 """
 import argparse
@@ -54,9 +54,9 @@ import subprocess
 import sys
 
 SELFDIR = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.environ.get('DEVICE_DEPLOYED_ROOT') or os.path.dirname(SELFDIR)
-REGISTRY = os.path.join(ROOT, 'versions', 'vk-registry.tsv')
-OUT_DIR = os.path.join(ROOT, 'out', 'device-deployed')
+ROOT = os.environ.get('DEVICE_DEPLOYED_ROOT') or os.path.abspath(os.path.join(SELFDIR, '..', '..'))
+REGISTRY = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-registry.tsv')
+OUT_DIR = os.path.join(ROOT, 'device', 'out', 'device-deployed')
 DEFAULT_HOST = '192.168.7.1'
 DEFAULT_USER = 'root'
 DEFAULT_PORT = 22
@@ -118,7 +118,7 @@ def run_ssh(host, port, user):
 
 # ---------------------------------------------------------------- vk 账本
 def load_registry(path):
-    """versions/vk-registry.tsv → [(vk, notes)]（跳过注释/空行；notes = 第 4 列起）。"""
+    """kernel/build/versions/vk-registry.tsv → [(vk, notes)]（跳过注释/空行；notes = 第 4 列起）。"""
     rows = []
     try:
         with open(path, 'r', encoding='utf-8', errors='replace') as f:
@@ -195,7 +195,7 @@ def evaluate(sections, rows, expect_vk):
     got_num = vk_num(deployed_vk)
     if deployed_vk is None:
         add('vk-current', False,
-            '在机 UTS %r 在 versions/vk-registry.tsv 里反查不到 vk 行（期望 %s）' % (uts, expect_vk))
+            '在机 UTS %r 在 kernel/build/versions/vk-registry.tsv 里反查不到 vk 行（期望 %s）' % (uts, expect_vk))
     elif want_num is not None and got_num is not None and got_num < want_num:
         add('vk-current', False,
             '落后 %d 个 vk：在机 %s < 期望 %s（UTS %s）' % (want_num - got_num, deployed_vk, expect_vk, uts))
@@ -233,7 +233,7 @@ def evaluate(sections, rows, expect_vk):
         '/dev/video* = %s vs /sys/class/video4linux/video[0-9]* = %s' % (vdev, vsys))
     smr = as_int('SMR')
     add('smr-out-of-range', smr == 0,
-        'dmesg "SMR mask .* out of range" 计数 = %s（应 0；见 archive/20261219-reports-old/t82-preserve-mask-device-20261204.md）'
+        'dmesg "SMR mask .* out of range" 计数 = %s（应 0；见 device/archive/20261219-reports-old/t82-preserve-mask-device-20261204.md）'
         % (smr if smr is not None else '?'))
     drm = {}
     for ln in lines_of('DRM'):
@@ -318,7 +318,7 @@ def skip_message(why):
 
 
 def write_report(result):
-    """out/device-deployed/<UTC>.json + latest.json（原子替换）。"""
+    """device/out/device-deployed/<UTC>.json + latest.json（原子替换）。"""
     try:
         os.makedirs(OUT_DIR, exist_ok=True)
         stamp = result['ts_utc'].replace('-', '').replace(':', '')
@@ -360,7 +360,7 @@ def main(argv):
     else:
         rows = load_registry(REGISTRY)
         if not rows:
-            print('[FAIL] 读不到 versions/vk-registry.tsv（缺 {REGISTRY}）'.format(REGISTRY=REGISTRY), file=sys.stderr)
+            print('[FAIL] 读不到 kernel/build/versions/vk-registry.tsv（缺 {REGISTRY}）'.format(REGISTRY=REGISTRY), file=sys.stderr)
             return 1
         expect = a.expect_vk or rows[-1][0]
         if not re.match(r'^vk\d+', expect):

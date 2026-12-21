@@ -1,11 +1,11 @@
 #!/bin/sh
 # run-selftests.sh — run every limbus-rootcap script's --self-test, capture raw logs + summary.
-# Usage: scripts/limbus-rootcap/run-selftests.sh [LOGDIR]
+# Usage: gaming/scripts/limbus-rootcap/run-selftests.sh [LOGDIR]
 set -u
 
 SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-ROOT=$(CDPATH= cd -- "$SELF_DIR/../.." && pwd)
-LOGDIR=${1:-$ROOT/out/limbus-rootcap-r109-20261215/logs}
+ROOT=$(cd "$SELF_DIR/../../.." && pwd)
+LOGDIR=${1:-$ROOT/device/out/limbus-rootcap-r109-20261215/logs}
 mkdir -p "$LOGDIR"
 
 SUMMARY="$LOGDIR/selftest-summary.tsv"

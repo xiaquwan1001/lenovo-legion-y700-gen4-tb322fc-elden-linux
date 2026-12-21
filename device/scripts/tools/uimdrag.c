@@ -1,6 +1,6 @@
 /* uimdrag: 带 ABS_X/ABS_Y 的 uinput 指针，做一次真拖拽（press → 插值 move → release）。
  * 交叉编：~/toolchains/aarch64-linux-musl-cross/bin/aarch64-linux-musl-gcc \
- *            -O2 -static -o uimdrag tools/uimdrag.c     （设备装 /usr/local/bin/uimdrag）
+ *            -O2 -static -o uimdrag device/scripts/tools/uimdrag.c     （设备装 /usr/local/bin/uimdrag）
  * 起由：wlrctl 的 pointer 只有 click(按下+抬起一体) 与相对 move ⇒ 无法驱动 slurp 选框；
  * ydotoold 设备无 EV_ABS ⇒ 绝对定位退化。坐标 0..65535 映射到整个输出。 */
 #include <linux/uinput.h>

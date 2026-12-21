@@ -1,14 +1,14 @@
 #!/bin/sh
-# ★★★ RETIRED（2026-11-22 脚本审计批 1，archive/20261219-reports-old/scripts-audit-20261122.md §3）★★★
+# ★★★ RETIRED（2026-11-22 脚本审计批 1，device/archive/20261219-reports-old/scripts-audit-20261122.md §3）★★★
 # 此脚本已退役，勿再装机/调用。理由：
 #   1. 【2026-11-23 批 3 已就地修掉】原把**设备路径**写进 driver/bind，而 sysfs bind 只吃
 #      设备名（ath12k-retry.sh:50-51 NOTE 明写）⇒ 被调用必静默失效。现改为写设备名 +
 #      去掉 `2>/dev/null` 吞错 + 写失败即带判据退出（退役决定不变）；
-#   2. 全仓零调用点；真源 = scripts/ath12k-retry.sh。
-# 已同步移出 packaging/elden-userland/MANIFEST.tsv 与 rootfs/build-rootfs.sh 拷贝名单。
+#   2. 全仓零调用点；真源 = kernel/wifi-bt/scripts/ath12k-retry.sh。
+# 已同步移出 device/packaging/elden-userland/MANIFEST.tsv 与 device/rootfs/build-rootfs.sh 拷贝名单。
 # 确要强行运行（只读调试）：ATH12K_LOAD_ALLOW=1 sh $0
 if [ "${ATH12K_LOAD_ALLOW:-0}" != 1 ]; then
-	echo "ath12k-load: RETIRED —— 已由 scripts/ath12k-retry.sh 取代（bind 写设备名的修法见下方正文）" >&2
+	echo "ath12k-load: RETIRED —— 已由 kernel/wifi-bt/scripts/ath12k-retry.sh 取代（bind 写设备名的修法见下方正文）" >&2
 	echo "  强行运行：ATH12K_LOAD_ALLOW=1 sh $0" >&2
 	exit 2
 fi

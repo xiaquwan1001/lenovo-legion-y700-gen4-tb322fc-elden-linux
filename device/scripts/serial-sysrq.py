@@ -7,10 +7,10 @@ CDC-ACM 控制台（/dev/ttyACM0）。本机内核 `CONFIG_MAGIC_SYSRQ=y`（默�
 `echo <c> > /proc/sysrq-trigger`。
 
 用法（需要 root 或在 dialout 组；当前用户不在 dialout，故用 sudo）：
-    python3 scripts/serial-sysrq.py b            # 立即重启（回 boot_b）
-    python3 scripts/serial-sysrq.py s            # 同步
-    python3 scripts/serial-sysrq.py w            # 列出 D 状态任务
-    python3 scripts/serial-sysrq.py b /dev/ttyACM0
+    python3 device/scripts/serial-sysrq.py b            # 立即重启（回 boot_b）
+    python3 device/scripts/serial-sysrq.py s            # 同步
+    python3 device/scripts/serial-sysrq.py w            # 列出 D 状态任务
+    python3 device/scripts/serial-sysrq.py b /dev/ttyACM0
 """
 import os
 import sys

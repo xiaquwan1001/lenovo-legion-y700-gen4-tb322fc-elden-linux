@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""mail-ledger-check.py — 通信台账阈值表的唯一判据（真值表 = versions/mail-ledger-thresholds.tsv）。
+"""mail-ledger-check.py — 通信台账阈值表的唯一判据（真值表 = kernel/upstream/versions/mail-ledger-thresholds.tsv）。
 
-立此件的由来（2026-12-08 仓库重整，reports/reorg-gates-20261208.md §1.2 ⑧）：
+立此件的由来（2026-12-08 仓库重整，device/reports/reorg-gates-20261208.md §1.2 ⑧）：
   「bot-review 未核 N / 未投递 M 读数必须达到某轮阈值」这条判据，此前被第三十七 / 第三十九 /
   第二十九轮三份 gate 各硬编码一遍（未核 ≤13 / 未投递 ≥17、未核 0 / 未投递 24、已修系列 ≥3）。
   轮次一归档，阈值就随计划进 archive ⇒ 口径散落、无人能一条命令复核。本件让代码只做
@@ -13,16 +13,16 @@
     列顺序不可机械判定，硬认会把「改前基线」当成本轮读数）。
   * 同一指标抽到多个读数时**全部**参与比对，任一违约即红（fail-closed：报告同时引用基线与改后
     读数时宁可误红，不许挑对自己有利的那个凑绿）。
-  * `系列 N` 另认 send-targets 汇总的「N Y」写法（第二十九轮的原读数 = `out/send-targets.tsv` 的
+  * `系列 N` 另认 send-targets 汇总的「N Y」写法（第二十九轮的原读数 = `device/out/send-targets.tsv` 的
     `Y` 行数，报告正文汇总为「13 行：9 Y + 4 复核无改动的 N」）。
   * `rc=N` 取报告里**最后一处**（当前读数在结论段，前文的 rc 多为历史对照/探针）；因此表里
     rc 行只允许 `eq`。
   * 某 scope 一行读数都抽不到 ⇒ 「缺读数」判红（缺读数 ≠ 达标）。
 
 用法：
-  scripts/mail-ledger-check.py --report reports/t111-close-r39-20261207.md --scope r39
-  scripts/mail-ledger-check.py --report <报告>                  # 表里所有 scope 都核
-  scripts/mail-ledger-check.py --selftest                       # 7 正 8 负（含「缺读数必红」）
+  kernel/upstream/scripts/mail-ledger-check.py --report device/reports/t111-close-r39-20261207.md --scope r39
+  kernel/upstream/scripts/mail-ledger-check.py --report <报告>                  # 表里所有 scope 都核
+  kernel/upstream/scripts/mail-ledger-check.py --selftest                       # 7 正 8 负（含「缺读数必红」）
 退出码：0 = 全部达标；1 = 违约或缺读数；2 = 用法/表/报告不可读（判据未核，不是绿）。
 """
 import argparse
@@ -32,8 +32,8 @@ import re
 import sys
 import tempfile
 
-SCRIPT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-DEFAULT_TSV = os.path.join(SCRIPT_ROOT, 'versions', 'mail-ledger-thresholds.tsv')
+SCRIPT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+DEFAULT_TSV = os.path.join(SCRIPT_ROOT, 'kernel', 'upstream', 'versions', 'mail-ledger-thresholds.tsv')
 
 HEADER = ['scope', 'metric', 'op', 'limit', 'evidence']
 METRICS = ('未核', '未投递', '系列', 'rc')
@@ -280,12 +280,12 @@ def _fatal(report_path, table, scopes):
 def main(argv):
     ap = argparse.ArgumentParser(
         prog='mail-ledger-check.py',
-        description='按 versions/mail-ledger-thresholds.tsv 核报告里的 未核/未投递/系列/rc 读数。')
+        description='按 kernel/upstream/versions/mail-ledger-thresholds.tsv 核报告里的 未核/未投递/系列/rc 读数。')
     ap.add_argument('--report', metavar='FILE', help='被核的报告')
     ap.add_argument('--scope', action='append', default=[], metavar='S',
                     help='只核这些 scope（可重复）')
     ap.add_argument('--tsv', default=DEFAULT_TSV, metavar='FILE',
-                    help='阈值表（默认 versions/mail-ledger-thresholds.tsv）')
+                    help='阈值表（默认 kernel/upstream/versions/mail-ledger-thresholds.tsv）')
     ap.add_argument('--json', action='store_true', help='机器可读输出')
     ap.add_argument('--selftest', action='store_true', help='夹具自测（不读仓库里的表与报告）')
     args = ap.parse_args(argv)

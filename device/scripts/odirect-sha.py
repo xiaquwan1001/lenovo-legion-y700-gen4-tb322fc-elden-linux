@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """odirect-sha.py — 绕过页缓存（O_DIRECT）算 sha256 的硬门工具。
 
-背景（archive/20261219-reports-old/android-v3-bringup-packet-20261120.md §0.9 / AGENTS 硬规则 12）：
+背景（device/archive/20261219-reports-old/android-v3-bringup-packet-20261120.md §0.9 / AGENTS 硬规则 12）：
   本机页缓存污染曾使同一文件 buffered 连读 5 次「稳定但错」（v1 件读成 637a9965…，
   O_DIRECT = e3d0d26f… 才对）⇒ 旧「双 sha256 硬门」抓不到，必须 O_DIRECT 直读。
 
@@ -11,7 +11,7 @@
   odirect-sha.py --require-odirect <file> [...]  # 硬门：任一文件回退 buffered ⇒ 不出该行且 rc=90
   odirect-sha.py --selftest             # 自建 ≥4 MiB 临时文件断言两口径一致
 O_DIRECT 不可用（如某些 tmpfs）时：退回 buffered 并在 stderr 打 WARN。
-★ 2026-11-23（D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）：调用方是「拿 sha 当
+★ 2026-11-23（D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）：调用方是「拿 sha 当
   身份/判据」的脚本时一律加 --require-odirect —— 默认的 WARN+回退会把「稳定但错」的页缓存
   值静默送进判据（PITFALLS #513）；硬门把「读不到真值」变成显式失败（rc=90）。
 """

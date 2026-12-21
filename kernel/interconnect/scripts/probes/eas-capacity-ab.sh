@@ -3,13 +3,13 @@
 #
 # 采：sched_energy_aware 字节数 / 八核 cpu_capacity / 3×60 s current_now（均值+标准差+符号）/
 #     time_in_state 60 s 差分（policy0、policy6）/ cpuss-0-0 温度 / 背光前后值 / uname -r。
-# 判据出处：archive/20261219-reports-old/sm8750-eas-capacity-prep-20261202.md §1.2-1.3
+# 判据出处：kernel/interconnect/archive/20261219-reports-old/sm8750-eas-capacity-prep-20261202.md §1.2-1.3
 #   基线（无属性）: EA 字节数 0、八核 1024、dmesg 有 "fallback to 1024"
 #   期望（有属性）: EA 字节数 2（"1\n"）、cpu0-5 884、cpu6-7 1024、无 fallback 行
 # 只读：不写任何 sysfs 节点，不改 governor，不加载/卸载模块，不主动加负载。
 # 时长：等 battmgr 节点（≤180 s）+ 等电流可读（≤300 s）+ 3×60 s + 60 s（time_in_state）
 #   ⇒ 调用方 --test-timeout ≥ 780，且 settle 要给足（systemd 起来后模块栈才补齐）。
-#   等 battmgr 的原因：一轮实测（runs/autotest-20261202T035759Z-easab-ctl）在 systemd 仍 starting 时
+#   等 battmgr 的原因：一轮实测（device/runs/autotest-20261202T035759Z-easab-ctl）在 systemd 仍 starting 时
 #   /sys/class/power_supply/qcom-battmgr-* 还没出现，电流全 NA；这里轮询到就绪再采，别丢判据。
 
 set -u

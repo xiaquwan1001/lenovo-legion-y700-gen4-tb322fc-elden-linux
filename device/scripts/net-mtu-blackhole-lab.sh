@@ -17,20 +17,20 @@
 #   C  probing=1 + 默认曲线                        期望 ok  ⇒ 根治面成立
 #
 # 用法（宿主侧运行）：
-#   scripts/net-mtu-blackhole-lab.sh --self-test   # 纯离线（分类器/解析器/臂表，绝不连设备）
-#   scripts/net-mtu-blackhole-lab.sh [--run]       # 真跑（约 40 s，会建/删设备上的 mtulab-* netns）
-#   scripts/net-mtu-blackhole-lab.sh --keep        # 跑完保留 netns（排障用；默认 teardown）
+#   device/scripts/net-mtu-blackhole-lab.sh --self-test   # 纯离线（分类器/解析器/臂表，绝不连设备）
+#   device/scripts/net-mtu-blackhole-lab.sh [--run]       # 真跑（约 40 s，会建/删设备上的 mtulab-* netns）
+#   device/scripts/net-mtu-blackhole-lab.sh --keep        # 跑完保留 netns（排障用；默认 teardown）
 #
-# 产物：out/net-mtu-lab-<ts>/{setup.txt,arm-A.log,arm-B.log,arm-C.log,arms.tsv,lab.log}
+# 产物：device/out/net-mtu-lab-<ts>/{setup.txt,arm-A.log,arm-B.log,arm-C.log,arms.tsv,lab.log}
 # 退出码：0 = 三臂读数与预期一致；1 = 读数不符/实验失败；2 = 用法错；3 = 前置缺失（设备不可达等）
 #
-# 纪律：设备访问只经 scripts/device-ctl（持锁 + timeout -k）；设备脚本 POSIX sh 整文件 put 到 /tmp 再跑；
+# 纪律：设备访问只经 device/scripts/device-ctl（持锁 + timeout -k）；设备脚本 POSIX sh 整文件 put 到 /tmp 再跑；
 #       只建/删 `mtulab-*` 命名空间；不改真实网卡、不改 sysctl 全局项、不重启。
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/.." && pwd)
-DEVICE_CTL=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
-OUTROOT=${OUTROOT:-$ROOT/out}
+ROOT=$(cd "$HERE/../.." && pwd)
+DEVICE_CTL=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
+OUTROOT=${OUTROOT:-$ROOT/device/out}
 TS=$(date +%Y%m%d-%H%M%S)
 OUT=${OUT:-$OUTROOT/net-mtu-lab-$TS}
 KEEP=0

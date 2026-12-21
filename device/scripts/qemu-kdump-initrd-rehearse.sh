@@ -11,14 +11,14 @@
 #   阴性：同一 initrd、不带该 flag ⇒ 盘里**没有** marker（默认路径不落任何件 = 与 vk209
 #         真机 panic 时的读数同向：没有 vmcore 就不产出垃圾件）。
 #
-# 用法：bash scripts/qemu-kdump-initrd-rehearse.sh
+# 用法：bash device/scripts/qemu-kdump-initrd-rehearse.sh
 #   IMAGE / INITRD / OUT / QEMU / MEM_MB / TIMEOUT 可覆盖
 # 退出码：0 = PASS；1 = 判据不符；2 = 缺前置。
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-IMAGE=${IMAGE:-$ROOT/out/kernel-r99/obj/arch/arm64/boot/Image}
-INITRD=${INITRD:-$ROOT/out/kdump-20261214/initrd-kdump.cpio.gz}
-OUT=${OUT:-$ROOT/out/kdump-20261214/qemu}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+IMAGE=${IMAGE:-$ROOT/device/out/kernel-r99/obj/arch/arm64/boot/Image}
+INITRD=${INITRD:-$ROOT/device/out/kdump-20261214/initrd-kdump.cpio.gz}
+OUT=${OUT:-$ROOT/device/out/kdump-20261214/qemu}
 QEMU=${QEMU:-qemu-system-aarch64}
 MEM_MB=${MEM_MB:-2048}
 TIMEOUT=${TIMEOUT:-180}

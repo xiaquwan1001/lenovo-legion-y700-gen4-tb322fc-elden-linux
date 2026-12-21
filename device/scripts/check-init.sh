@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # check-init.sh — init 单一真源 / 可运行性自检（主机侧，只读）
 #
-# 用法:  scripts/check-init.sh        （退出码 0=全绿，1=有 FAIL）
+# 用法:  device/scripts/check-init.sh        （退出码 0=全绿，1=有 FAIL）
 #
 # 背景（2026-10-06 init 固化）：
-#   * 旧状态：initramfs/init（boot 镜像）与 rootfs/init（磁盘根）= 设备 /init
+#   * 旧状态：device/initramfs/init（boot 镜像）与 device/rootfs/init（磁盘根）= 设备 /init
 #     三者分叉；磁盘 /init 还是 scripts/patch-init-*.sh 用 awk 原地拼出来的。
-#   * 新状态：initramfs/init 为唯一真源，build-rootfs.sh / build-boot.sh 都从
+#   * 新状态：device/initramfs/init 为唯一真源，build-rootfs.sh / build-boot.sh 都从
 #     它生成；patch-init-*.sh 已退休。本脚本防止再次分叉。
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 ROOT=$PWD
-INIT=initramfs/init
-APPLETS=initramfs/busybox-applets.txt
+INIT=device/initramfs/init
+APPLETS=device/initramfs/busybox-applets.txt
 
 fail=0
 ok()   { printf '  [ok]   %s\n' "$1"; }
@@ -25,17 +25,17 @@ echo "== check-init — $ROOT =="
 echo
 echo "== 1. 单一真源 =="
 [ -f "$INIT" ] && ok "$INIT 存在" || bad "$INIT 缺失"
-if [ -e rootfs/init ]; then
-	bad "rootfs/init 仍存在（第二份 init）；它应由 build-rootfs.sh 从 $INIT 生成"
+if [ -e device/rootfs/init ]; then
+	bad "device/rootfs/init 仍存在（第二份 init）；它应由 build-rootfs.sh 从 $INIT 生成"
 else
-	ok "rootfs/init 已退休（无第二份）"
+	ok "device/rootfs/init 已退休（无第二份）"
 fi
-if compgen -G 'scripts/patch-init-*.sh' >/dev/null; then
-	bad "scripts/patch-init-*.sh 仍存在（awk 打补丁时代残留）"
+if compgen -G 'device/scripts/patch-init-*.sh' >/dev/null; then
+	bad "device/scripts/patch-init-*.sh 仍存在（awk 打补丁时代残留）"
 else
 	ok "patch-init-*.sh 已全部退休"
 fi
-if grep -q 'initramfs/init' rootfs/build-rootfs.sh; then
+if grep -q 'device/initramfs/init' device/rootfs/build-rootfs.sh; then
 	ok "build-rootfs.sh 从 $INIT 安装 /init"
 else
 	bad "build-rootfs.sh 未指向 $INIT"
@@ -49,14 +49,14 @@ if command -v dash >/dev/null 2>&1; then
 else
 	warnf "无 dash，跳过 POSIX 语法检查"
 fi
-if [ -x "$ROOT/initramfs/busybox" ]; then
-	if "$ROOT/initramfs/busybox" sh -n "$INIT" 2>/dev/null; then
+if [ -x "$ROOT/device/initramfs/busybox" ]; then
+	if "$ROOT/device/initramfs/busybox" sh -n "$INIT" 2>/dev/null; then
 		ok "busybox ash -n 通过"
 	else
 		bad "busybox ash -n 失败"
 	fi
 else
-	warnf "无 initramfs/busybox，跳过 ash 语法检查"
+	warnf "无 device/initramfs/busybox，跳过 ash 语法检查"
 fi
 
 # ---------------------------------------------------------- 3. applet 覆盖
@@ -81,12 +81,12 @@ if [ -f "$APPLETS" ]; then
 		bad "无 findfs 也无 blkid：LABEL/UUID 根解析会失败"
 	fi
 	# 名单必须与真实 busybox 一致（2026-10-06 发现旧名单含假的 blkid/mountpoint）
-	if command -v qemu-aarch64 >/dev/null 2>&1 && [ -x "$ROOT/initramfs/busybox" ]; then
-		qemu-aarch64 "$ROOT/initramfs/busybox" --list 2>/dev/null | LC_ALL=C sort -u > /tmp/ck-init-applets.$$
+	if command -v qemu-aarch64 >/dev/null 2>&1 && [ -x "$ROOT/device/initramfs/busybox" ]; then
+		qemu-aarch64 "$ROOT/device/initramfs/busybox" --list 2>/dev/null | LC_ALL=C sort -u > /tmp/ck-init-applets.$$
 		if diff -q /tmp/ck-init-applets.$$ "$APPLETS" >/dev/null 2>&1; then
 			ok "busybox-applets.txt 与实际二进制 --list 一致（$(wc -l < "$APPLETS") 项）"
 		else
-			bad "busybox-applets.txt 与二进制 --list 不一致（跑 qemu-aarch64 initramfs/busybox --list | sort -u 重建）"
+			bad "busybox-applets.txt 与二进制 --list 不一致（跑 qemu-aarch64 device/initramfs/busybox --list | sort -u 重建）"
 		fi
 		rm -f /tmp/ck-init-applets.$$
 	else
@@ -102,11 +102,12 @@ echo "== 4. init 引用的 /usr/local/sbin 挂钩 =="
 missing_hook=0
 for h in $(grep -oE '/usr/local/sbin/[A-Za-z0-9._-]+\.sh' "$INIT" | sort -u); do
 	base=$(basename "$h")
-	# camera-modules-load.sh 由 build-camera-overlay.sh 安装（不在 scripts/ 的 rootfs 名单里）
-	if [ -f "scripts/$base" ]; then
-		ok "$h  <- scripts/$base"
+	# camera-modules-load.sh 由 build-camera-overlay.sh 安装（不在 device/scripts 的 rootfs 名单里）
+	hit=$(compgen -G "device/scripts/$base" || compgen -G "kernel/*/scripts/$base" || true)
+	if [ -n "$hit" ]; then
+		ok "$h  <- $hit"
 	else
-		warnf "$h 无对应 scripts/$base（须由 overlay 或设备侧提供）"
+		warnf "$h 无对应 scripts 实现件（须由 overlay 或设备侧提供）"
 		missing_hook=$((missing_hook+1))
 	fi
 done
@@ -117,7 +118,7 @@ echo
 echo "== 5. initramfs 资产（内嵌 /init == 真源）=="
 _asset_check() {
 	_a=$ROOT/$1
-	[ -f "$_a" ] || { warnf "$(basename "$1") 不存在（先跑 scripts/build-initramfs.sh slim|full）"; return; }
+	[ -f "$_a" ] || { warnf "$(basename "$1") 不存在（先跑 device/scripts/build-initramfs.sh slim|full）"; return; }
 	_t=/tmp/ck-init-asset.$$
 	rm -rf "$_t"; mkdir -p "$_t"
 	( cd "$_t" && gzip -dc "$_a" | cpio -idm --quiet 2>/dev/null )
@@ -128,10 +129,10 @@ _asset_check() {
 	fi
 	rm -rf "$_t"
 }
-_asset_check out/initramfs-slim.cpio.gz
-_asset_check out/initramfs-full-elden.cpio.gz
+_asset_check device/out/initramfs-slim.cpio.gz
+_asset_check device/out/initramfs-full-elden.cpio.gz
 if [ "${CHECK_INIT_DEEP:-0}" = 1 ]; then
-	if bash scripts/build-initramfs.sh verify >/tmp/ck-init-repro.$$ 2>&1; then
+	if bash device/scripts/build-initramfs.sh verify >/tmp/ck-init-repro.$$ 2>&1; then
 		ok "资产可复现（deep）：$(grep -c '可复现 OK' /tmp/ck-init-repro.$$) 项"
 	else
 		bad "资产不可复现（deep）：$(tail -1 /tmp/ck-init-repro.$$)"

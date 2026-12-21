@@ -1,15 +1,15 @@
 #!/bin/bash
-# test-lib-wait.sh — scripts/lib-wait.sh + lib-ssh.sh 的自检（不需要设备）
+# test-lib-wait.sh — device/scripts/lib-wait.sh + lib-ssh.sh 的自检（不需要设备）
 #
 # 做法：在 $PATH 前面放一个**假的 ssh/fastboot/adb**（stub），由环境变量控制它们的回答；
 # 这样就能在没有板子的情况下验证「等待语义」，尤其是最难用真机复现的两条：
 #   ① 先判后睡：设备立刻可用时不应付出首拍延迟；
 #   ② 换代判据：重启命令刚发出去、旧系统还在答 ssh 时，**不得**判定为「已起来」。
 #
-# 用法： scripts/test-lib-wait.sh        # 退出码 0 = 全绿
+# 用法： device/scripts/test-lib-wait.sh        # 退出码 0 = 全绿
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 STUB=$(mktemp -d)
 TAB_CTL=$(mktemp -d)
 trap 'rm -rf "$STUB" "$TAB_CTL"' EXIT
@@ -53,8 +53,8 @@ echo "A" > "$TAB_CTL/boot_id"
 echo "500" > "$TAB_CTL/uptime"
 
 # shellcheck disable=SC1091
-. "$ROOT/scripts/lib-wait.sh"
-. "$ROOT/scripts/lib-ssh.sh"
+. "$ROOT/device/scripts/lib-wait.sh"
+. "$ROOT/device/scripts/lib-ssh.sh"
 
 now() { date +%s%N; }
 ms() { awk -v a="$1" -v b="$2" 'BEGIN{printf "%d", (b-a)/1000000}'; }
@@ -107,7 +107,7 @@ WAIT_QUIET=1 wait_adb "wrong-serial" 1 && bad "wait_adb 不该认可错误序列
 
 echo "== lib-boot-ready：一次往返 + 各判据 =="
 # shellcheck disable=SC1091
-. "$ROOT/scripts/lib-boot-ready.sh"
+. "$ROOT/device/scripts/lib-boot-ready.sh"
 echo "20" > "$TAB_CTL/uptime"; rm -f "$TAB_CTL/ssh_calls"
 ( BOOT_READY_ALLOW_NODESKTOP=1 BOOT_READY_MIN_UPTIME=10 boot_ready_or_die ) >/dev/null 2>&1
 rc=$?

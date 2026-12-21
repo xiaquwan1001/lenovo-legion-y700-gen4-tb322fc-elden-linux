@@ -23,14 +23,14 @@
 #
 # 为什么是「保持」而不是「修复」：cell 出网本身已通（2026-12-03 实测裸 IP ICMP / TCP/53 /
 #   captive 端点 TCP/80 探针 3/3）——未知的是它能否跨重启/跨 wlan0 重连保持。本件就是那条
-#   保持链。判据纠错与实测输出见 archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md。
+#   保持链。判据纠错与实测输出见 droidloom/archive/20261219-reports-old/droidloom-cell-net-persist-20261203.md。
 #
 # 用法（宿主 = 平板 eleden，root）：
-#   scripts/droidloom-cell-net.sh            # 默认 = check（三连判据，只读）
-#   scripts/droidloom-cell-net.sh apply      # 幂等：有界等 cell adb + **裸 IP** 探针 → 建表/复位 → 收尾 check
-#   scripts/droidloom-cell-net.sh check      # ① 默认路由（main + table wlan0）② 出网探针 ③ adb device
-#   scripts/droidloom-cell-net.sh revert     # 删独立 nft 表（没建也幂等）；cell 侧无写入
-#   scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft/探测夹具，不碰设备；自带 hermetic 隔离，不吃 DL_* 环境）
+#   droidloom/scripts/droidloom-cell-net.sh            # 默认 = check（三连判据，只读）
+#   droidloom/scripts/droidloom-cell-net.sh apply      # 幂等：有界等 cell adb + **裸 IP** 探针 → 建表/复位 → 收尾 check
+#   droidloom/scripts/droidloom-cell-net.sh check      # ① 默认路由（main + table wlan0）② 出网探针 ③ adb device
+#   droidloom/scripts/droidloom-cell-net.sh revert     # 删独立 nft 表（没建也幂等）；cell 侧无写入
+#   droidloom/scripts/droidloom-cell-net.sh --selftest # 离线自检（假 adb/nft/探测夹具，不碰设备；自带 hermetic 隔离，不吃 DL_* 环境）
 #   DL_SELFTEST_FULL=1 …--selftest           # 额外跑「adb = sleep 200 + 预算 300s」的保真尺度负例（~5 min）
 #
 # check 的两个正确用法（cell 的 10.177.0.2:5555 只在平板自己的网络里可达）：
@@ -41,10 +41,10 @@
 # 输出约定（2026-12-03 重 boot FAIL 的根因）：**诊断一律 stderr，只有最终取值走 stdout**。
 #   取值函数（detect_resolver）的 stdout 只允许一个 IPv4；`$()` 抓取值时因此不会被 `[warn] …` 污染。
 #
-# 安装（父代理设备窗；设备上没有仓库检出，脚本落 /usr/local/sbin —— 与 rootfs/elden-adsp.service
+# 安装（父代理设备窗；设备上没有仓库检出，脚本落 /usr/local/sbin —— 与 device/rootfs/elden-adsp.service
 #   的 /usr/local/sbin/elden-start-adsp 同口径）：
-#   scripts/device-ctl put scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
-#   scripts/device-ctl put scripts/systemd/droidloom-cell-net.service \
+#   device/scripts/device-ctl put droidloom/scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
+#   device/scripts/device-ctl put droidloom/scripts/systemd/droidloom-cell-net.service \
 #       /etc/systemd/system/droidloom-cell-net.service --mode 644 --owner root:root
 #   ssh root@192.168.7.1 'systemctl daemon-reload && systemctl enable --now droidloom-cell-net.service'
 #
@@ -102,7 +102,7 @@ STATE_FILE=${DL_STATE_FILE:-/run/droidloom-cell-net.state}
 HOST_UPLINK=${DL_HOST_UPLINK:-wlan0}
 IP_SHOW=${DL_IP_SHOW:-ip}
 # 每个外部调用都套 `timeout -k 2 <N>`（2026-12-12 r87）：cell 不在时 `runuser -u … -- adb …` 会阻塞
-# 133 s ~ 32 min（reports/droidloom-cellnet-r86-20261212.md §0②），把名义「5 s 预算」放大 26.8×，
+# 133 s ~ 32 min（droidloom/reports/droidloom-cellnet-r86-20261212.md §0②），把名义「5 s 预算」放大 26.8×，
 # 脚本因此永远到不了自己的 EGRESS_WAIT 边界（systemd 480 s 强杀 ⇒ 恒 Result=timeout）。
 # 单次上限默认 15 s（adb，含 `cmd wifi connect-network`）/ 10 s（nft，带 `-k 2` 兜底）/ 5 s（只读探查）。
 ADB_TIMEOUT=${DL_ADB_TIMEOUT:-15}

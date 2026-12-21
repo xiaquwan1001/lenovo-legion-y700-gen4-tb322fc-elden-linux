@@ -25,12 +25,12 @@
 #   .meta/镜像路径、以及 elden-probe 心跳最后一行（10 s 一行 ⇒ 可把「死前最后一刻」定位到 10 s）。
 #
 # 用法（宿主）：
-#   scripts/t134-reset-repro.sh cell  --cycles 10 --outdir out/t134-reset-repro-20261214
-#   scripts/t134-reset-repro.sh touch --cycles 10 --outdir out/t134-reset-repro-20261214-touch
-#   scripts/t134-reset-repro.sh fstrim --cycles 10 --outdir out/t134-reset-repro-20261216-fstrim
-#   scripts/t134-reset-repro.sh idle  --hours 2   --outdir out/t134-reset-repro-20261214
-#   scripts/t134-reset-repro.sh report            --outdir out/t134-reset-repro-20261214
-#   scripts/t134-reset-repro.sh --selftest        # 离线自检（假 ssh 夹具，三情形 + 判据正反例）
+#   device/scripts/t134-reset-repro.sh cell  --cycles 10 --outdir device/out/t134-reset-repro-20261214
+#   device/scripts/t134-reset-repro.sh touch --cycles 10 --outdir device/out/t134-reset-repro-20261214-touch
+#   device/scripts/t134-reset-repro.sh fstrim --cycles 10 --outdir device/out/t134-reset-repro-20261216-fstrim
+#   device/scripts/t134-reset-repro.sh idle  --hours 2   --outdir device/out/t134-reset-repro-20261214
+#   device/scripts/t134-reset-repro.sh report            --outdir device/out/t134-reset-repro-20261214
+#   device/scripts/t134-reset-repro.sh --selftest        # 离线自检（假 ssh 夹具，三情形 + 判据正反例）
 #
 # 环境覆盖（也用于 --selftest 与故障注入）：
 #   TAB            ssh 目标（默认 root@192.168.7.1）
@@ -41,7 +41,7 @@
 # 退出码：0 = 通过/无复位；1 = 检测到复位 或 判据红；2 = 用法错 或 环境不可用。
 set -uo pipefail
 
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
 SSH_OPTS=${SSH_OPTS:--o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -o LogLevel=ERROR}
 if [ -n "${T134_SSH:-}" ]; then read -r -a SSH_CMD <<<"$T134_SSH"; else read -r -a SSH_CMD <<<"ssh $SSH_OPTS $TAB"; fi
@@ -201,7 +201,7 @@ run_cell() {
 	local tsv=$OUTDIR/cycles.tsv
 	[ -f "$tsv" ] || printf 'cycle\tstart\tend\tdur_s\tboot_pre\tboot_post\tstop_rc\tstart_rc\tready\tverdict\tpid_pre\tpid_post\tsv_pre\tsv_post\tready_s\tss_pre\tss_post\n' > "$tsv"
 	local i verdict boot_pre boot_post pipo=0 svpo=0 ss_pre=0 ss_post=0 st_rc stt_rc ready t0 t1 dur
-	if ! probe; then die "设备不可达（先 sudo scripts/ncm-host-up.sh / 看 scripts/device-ctl who）"; fi
+	if ! probe; then die "设备不可达（先 sudo kernel/usb/scripts/ncm-host-up.sh / 看 device/scripts/device-ctl who）"; fi
 	log "基线：boot_id=$P_BOOT uptime=${P_UP}s kernel=$P_KERN cell_pid=$P_PID sv=$P_SV system_server_etimes=$P_SS"
 	for i in $(seq 1 "$CYCLES"); do
 		t0=$(date +%s)
@@ -272,7 +272,7 @@ run_touch() {
 	local tsv=$OUTDIR/touch.tsv
 	[ -f "$tsv" ] || printf 'cycle\tstart\tend\tdur_s\tboot_pre\tboot_post\tfocus_main\tfocus_after_tap\ttap_ok\tverdict\n' > "$tsv"
 	local i verdict boot_pre boot_post f0 f1 tap_ok t0 t1 dur
-	probe || die "设备不可达（先 sudo scripts/ncm-host-up.sh / 看 scripts/device-ctl who）"
+	probe || die "设备不可达（先 sudo kernel/usb/scripts/ncm-host-up.sh / 看 device/scripts/device-ctl who）"
 	local k0=$P_KERN
 	log "基线：boot_id=$P_BOOT uptime=${P_UP}s kernel=$k0 cell_focus=$(cell_focus)"
 	case "$(cell_focus)" in
@@ -325,7 +325,7 @@ run_touch() {
 }
 
 # ── fstrim 模式 ──────────────────────────────────────────────────────────────────
-# 变量 = 「fstrim/discard 流量」这一路块层动作。来源 = reports/reboot-r108-correlation-20261215.md §H10/
+# 变量 = 「fstrim/discard 流量」这一路块层动作。来源 = device/reports/reboot-r108-correlation-20261215.md §H10/
 # §4：E3 前 22 s 唯一的定时任务 = fstrim.timer（weekly；fs = /dev/sda17 ext4 rw,noatime，无 discard）。
 # 回归臂每轮 = timeout 300 fstrim -v /（模拟 systemd 这次触发；默认 --cycles 10、轮间 T134_SETTLE=30 s）；
 # 非空性 = fstrim rc=0 且输出含 "bytes trimmed"（不支持 discard 的 fs 会 rc=32 ⇒ 记 VACUOUS、不进分母）；
@@ -337,7 +337,7 @@ run_fstrim() {
 	local tsv=$OUTDIR/fstrim.tsv
 	[ -f "$tsv" ] || printf 'cycle\tstart\tend\tdur_s\tboot_pre\tboot_post\tfstrim_rc\tfstrim_ms\ttrimmed_s\tverdict\n' > "$tsv"
 	local i verdict boot_pre boot_post rc out t0 t1 dur t0ms t1ms ms trimmed
-	probe || die "设备不可达（先 sudo scripts/ncm-host-up.sh / 看 scripts/device-ctl who）"
+	probe || die "设备不可达（先 sudo kernel/usb/scripts/ncm-host-up.sh / 看 device/scripts/device-ctl who）"
 	log "基线：boot_id=$P_BOOT uptime=${P_UP}s kernel=$P_KERN（fstrim ×$CYCLES，观察窗 ${FSTRIM_WINDOW}s，轮间 ${SETTLE}s）"
 	for i in $(seq 1 "$CYCLES"); do
 		t0=$(date +%s); t0ms=$(date +%s%3N)
@@ -472,7 +472,7 @@ report_one() { # report_one <outdir> [cell|idle]
 if [ "$MODE" = cell ] || [ "$MODE" = touch ] || [ "$MODE" = fstrim ] || [ "$MODE" = idle ]; then
 	if [ "${T134_NOLOCK:-0}" != 1 ] && [ "${T134_LOCK_HELD:-0}" != 1 ]; then
 		export T134_LOCK_HELD=1
-		exec "$REPO/scripts/device-lock.sh" -w "${LOCK_WAIT:-120}" "$0" "$MODE" --cycles "$CYCLES" --hours "$HOURS" --outdir "$OUTDIR" --poll "$POLL"
+		exec "$REPO/device/scripts/device-lock.sh" -w "${LOCK_WAIT:-120}" "$0" "$MODE" --cycles "$CYCLES" --hours "$HOURS" --outdir "$OUTDIR" --poll "$POLL"
 	fi
 fi
 
@@ -542,7 +542,7 @@ EOS
 		local tag=$1 m=$2 at=$3 want=$4 word=$5 d="$T/out/$1"
 		reset_state; echo "$m" > "$T/mode"; printf '%s\n' $at > "$T/at"; mkdir -p "$d"
 		T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 \
-			timeout -k 5 180 "$REPO/scripts/t134-reset-repro.sh" cell --cycles 10 --outdir "$d" \
+			timeout -k 5 180 "$REPO/device/scripts/t134-reset-repro.sh" cell --cycles 10 --outdir "$d" \
 			>"$d/stdout.txt" 2>"$d/stderr.txt"
 		expect "cell/$tag 复位计数" "$(awk -F'\t' 'NR>1 && $10 ~ /^RESET/{n++} END{print n+0}' "$d/cycles.tsv")" "$want"
 		if grep -q "$word" "$d/stdout.txt" 2>/dev/null; then echo "  ok:   cell/$tag 判据「$word」"; else echo "  FAIL: cell/$tag 判据「$word」未出现"; RC=1; fi
@@ -558,7 +558,7 @@ EOS
 	local dv="$T/out/vacuous"; mkdir -p "$dv"
 	reset_state; echo none > "$T/mode"; echo 0 > "$T/at"
 	T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 T134_CELL_STOP_CMD=noop-stop T134_CELL_START_CMD=noop-start \
-		timeout -k 5 180 "$REPO/scripts/t134-reset-repro.sh" cell --cycles 2 --outdir "$dv" \
+		timeout -k 5 180 "$REPO/device/scripts/t134-reset-repro.sh" cell --cycles 2 --outdir "$dv" \
 		>"$dv/stdout.txt" 2>"$dv/stderr.txt"
 	expect "cell/空转判 VACUOUS" "$(awk -F'\t' 'NR>1 && $10=="VACUOUS"{n++} END{print n+0}' "$dv/cycles.tsv")" 2
 
@@ -567,12 +567,12 @@ EOS
 	mkdir -p "$di" "$dj"
 	reset_state; echo none > "$T/mode"
 	T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 \
-		timeout -k 5 120 "$REPO/scripts/t134-reset-repro.sh" idle --hours 0.002 --poll 1 --outdir "$di" \
+		timeout -k 5 120 "$REPO/device/scripts/t134-reset-repro.sh" idle --hours 0.002 --poll 1 --outdir "$di" \
 		>"$di/stdout.txt" 2>"$di/stderr.txt"
 	expect "idle/无复位" "$(awk -F'\t' 'NR>1 && $4 ~ /RESET/{n++} END{print n+0}' "$di/idle.tsv")" 0
 	reset_state
 	T134_SSH=$T/fakessh-flap T134_NOLOCK=1 T134_FAST=1 \
-		timeout -k 5 120 "$REPO/scripts/t134-reset-repro.sh" idle --hours 0.0035 --poll 1 --outdir "$dj" \
+		timeout -k 5 120 "$REPO/device/scripts/t134-reset-repro.sh" idle --hours 0.0035 --poll 1 --outdir "$dj" \
 		>"$dj/stdout.txt" 2>"$dj/stderr.txt"
 	expect "idle/中途复位检出次数" "$(awk -F'\t' 'NR>1 && $4 ~ /RESET/{n++} END{print n+0}' "$dj/idle.tsv")" 1
 
@@ -580,7 +580,7 @@ EOS
 	local dneg="$T/out/negnum"; mkdir -p "$dneg"
 	reset_state; echo reset_at_stop > "$T/mode"; echo 999 > "$T/at"
 	T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 \
-		timeout -k 5 180 "$REPO/scripts/t134-reset-repro.sh" cell --cycles 2 --outdir "$dneg" \
+		timeout -k 5 180 "$REPO/device/scripts/t134-reset-repro.sh" cell --cycles 2 --outdir "$dneg" \
 		>"$dneg/stdout.txt" 2>"$dneg/stderr.txt"
 	expect "cell/无注入负例" "$(awk -F'\t' 'NR>1 && $10 ~ /^RESET/{n++} END{print n+0}' "$dneg/cycles.tsv")" 0
 
@@ -589,7 +589,7 @@ EOS
 		local tag=$1 m=$2 at=$3 nm=$4 wres=$5 wne=$6 word=$7 d="$T/out/$1"
 		reset_state; echo "$m" > "$T/mode"; printf '%s\n' $at > "$T/at"; [ -n "$nm" ] && echo "$nm" > "$T/nmode"; mkdir -p "$d"
 		T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 T134_SETTLE=0 \
-			timeout -k 5 240 "$REPO/scripts/t134-reset-repro.sh" touch --cycles 10 --outdir "$d" \
+			timeout -k 5 240 "$REPO/device/scripts/t134-reset-repro.sh" touch --cycles 10 --outdir "$d" \
 			>"$d/stdout.txt" 2>"$d/stderr.txt"
 		expect "touch/$tag 复位计数" "$(awk -F'\t' 'NR>1 && $10 ~ /^RESET/{n++} END{print n+0}' "$d/touch.tsv")" "$wres"
 		expect "touch/$tag NOEFFECT 计数" "$(awk -F'\t' 'NR>1 && $10=="NOEFFECT"{n++} END{print n+0}' "$d/touch.tsv")" "$wne"
@@ -604,7 +604,7 @@ EOS
 		local tag=$1 m=$2 at=$3 vac=$4 wres=$5 wvac=$6 word=$7 d="$T/out/$1"
 		reset_state; echo "$m" > "$T/mode"; printf '%s\n' $at > "$T/at"; [ -n "$vac" ] && : > "$T/vacuous"; mkdir -p "$d"
 		T134_SSH=$T/fakessh T134_NOLOCK=1 T134_FAST=1 T134_SETTLE=0 T134_FSTRIM_WINDOW=1 \
-			timeout -k 5 240 "$REPO/scripts/t134-reset-repro.sh" fstrim --cycles 10 --outdir "$d" \
+			timeout -k 5 240 "$REPO/device/scripts/t134-reset-repro.sh" fstrim --cycles 10 --outdir "$d" \
 			>"$d/stdout.txt" 2>"$d/stderr.txt"
 		expect "fstrim/$tag 复位计数" "$(awk -F'\t' 'NR>1 && $10 ~ /^RESET/{n++} END{print n+0}' "$d/fstrim.tsv")" "$wres"
 		expect "fstrim/$tag VACUOUS 计数" "$(awk -F'\t' 'NR>1 && $10=="VACUOUS"{n++} END{print n+0}' "$d/fstrim.tsv")" "$wvac"

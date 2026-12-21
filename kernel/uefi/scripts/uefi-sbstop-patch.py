@@ -13,8 +13,8 @@ r"""uefi-sbstop-patch.py — 把 boot.img v2 头里的 cmdline 换成 `sbstop=N`
 因此本工具只用于停机点阶梯，不得拿来造正常启动件。
 
 用法：
-  scripts/uefi-sbstop-patch.py <src.img> <stage> <dst.img> [--probe N]
-  scripts/uefi-sbstop-patch.py --check <img>          # 只做头校验，打印头字段与 cmdline
+  kernel/uefi/scripts/uefi-sbstop-patch.py <src.img> <stage> <dst.img> [--probe N]
+  kernel/uefi/scripts/uefi-sbstop-patch.py --check <img>          # 只做头校验，打印头字段与 cmdline
 
 自校验（三件，任一失败即非零退出）：
   1. magic = `ANDROID!`、`header_version == 2`、`page_size == 4096`；
@@ -90,7 +90,7 @@ def do_patch(src, stage, dst, probe=None):
         fail("page_size=%d != 4096" % h["page_size"])
 
     # 2026-11-06：第二个令牌 `sbprobe=N`（utexi R7 probe-mode）。
-    # 历史上是手敲 cmdline 前级得到 `p7-s26-pb3.img`，无脚本产出 ⇒ 本轮补齐（见 scripts/uefi-r21-p7-ladder.sh）。
+    # 历史上是手敲 cmdline 前级得到 `p7-s26-pb3.img`，无脚本产出 ⇒ 本轮补齐（见 kernel/uefi/scripts/uefi-r21-p7-ladder.sh）。
     token = ("sbstop=%d " % stage).encode()
     if probe is not None:
         token += ("sbprobe=%d " % probe).encode()

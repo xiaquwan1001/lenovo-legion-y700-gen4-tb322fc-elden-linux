@@ -4,10 +4,10 @@
 # 为什么必须一档一会话：82 MB 真件连打第二发必退化 `diag st=Load Error last=[[K] ldt=Load Error]`
 # （LoadImage 在第二次失败，与 PITFALLS #523 的"一会话一发"同族，但阈值更低：真件 1 发/会话）。
 #
-# 用法： scripts/uefi-oneshot.sh <stage> [preamble]
-#        stage 见 out/real-ladder/real-vs<N>.img（None 也行=打真件原样，判 ret-after-lia 等）
+# 用法： kernel/uefi/scripts/uefi-oneshot.sh <stage> [preamble]
+#        stage 见 device/out/real-ladder/real-vs<N>.img（None 也行=打真件原样，判 ret-after-lia 等）
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 S=${FASTBOOT:-fastboot}
 # 序列号不写死（PITFALLS #549 / script-redundancy-audit S7）：必填。
 ABL=${ABL_SERIAL:?需 ABL_SERIAL=<fastboot serialno>} 
@@ -15,8 +15,8 @@ UEFI=${UEFI_SERIAL:?需 UEFI_SERIAL=<UEFI fastboot serial>}
 ST=${1:?usage: $0 <stage> [preamble]}
 PRE=${2:-${PREAMBLE:?需第二参数 <preamble.img> 或设 PREAMBLE=none}}
 [ "$PRE" = none ] || [ -f "$PRE" ] || { echo "缺 $PRE" >&2; exit 1; }
-IMG=$ROOT/out/real-ladder/real-vs$ST.img
-[ -f "$IMG" ] || { echo "缺 $IMG（out/real-ladder 已随 out 清理删除，改用 -f/现役件）" >&2; exit 1; }
+IMG=$ROOT/device/out/real-ladder/real-vs$ST.img
+[ -f "$IMG" ] || { echo "缺 $IMG（device/out/real-ladder 已随 out 清理删除，改用 -f/现役件）" >&2; exit 1; }
 
 wait_serial() { # $1=serial  $2=超时秒
 	local i

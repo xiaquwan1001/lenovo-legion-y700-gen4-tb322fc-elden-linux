@@ -18,7 +18,7 @@
 # The lock is held for the life of the calling shell (fd 9), so every child
 # (ssh/fastboot/…) inherits it.
 # device_lock_path — 锁文件路径的**唯一**计算口径。
-# 存在的理由（PITFALLS #834，2026-12-04 实测）：`scripts/device-lock.sh` 旧实现用
+# 存在的理由（PITFALLS #834，2026-12-04 实测）：`device/scripts/device-lock.sh` 旧实现用
 #   `$(echo "$TAB" | tr -c 'A-Za-z0-9' '_')`，`echo` 的尾换行也被替换成下划线 ⇒ 得到
 #   `/tmp/elden-device-root_192_168_7_1_.lock`，而本库用 `printf '%s'` 得到 `…_1.lock`。
 #   两条路径 = 两把锁 ⇒ device-lock.sh 的持有者与 device-ctl/device-regression 完全**不互斥**

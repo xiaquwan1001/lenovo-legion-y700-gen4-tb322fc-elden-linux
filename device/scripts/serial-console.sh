@@ -2,7 +2,7 @@
 # serial-console.sh — 设备串口控制台（/dev/ttyACM0）的**唯一仲裁入口**
 #
 # 背景（2026-11-27 实测踩到）：
-#   `scripts/serial-fanout.sh` 由 systemd 常驻、**独占**打开 /dev/ttyACM0（写日志到
+#   `device/scripts/serial-fanout.sh` 由 systemd 常驻、**独占**打开 /dev/ttyACM0（写日志到
 #   /var/log/elden-serial/ttyACM0.log）。于是任何 `cat /dev/ttyACM0` 都报
 #   `Device or resource busy`，人想往串口敲一条命令（例如 initramfs shell 里跑 e2fsck）
 #   完全做不到；同时 ModemManager 也会去嗅这个 CDC-ACM 并往里灌 `AT`（日志里成片
@@ -17,10 +17,10 @@
 #   0 = 成功；2 = 端口不存在/未连接；3 = logger 停不下来（拒绝抢占）；4 = 用错
 #
 # 用法：
-#   scripts/serial-console.sh tail -n 80
-#   scripts/serial-console.sh send 'e2fsck -y /dev/sda17'
-#   SERIAL_READ_SEC=30 scripts/serial-console.sh send 'reboot -f'
-#   scripts/serial-console.sh attach
+#   device/scripts/serial-console.sh tail -n 80
+#   device/scripts/serial-console.sh send 'e2fsck -y /dev/sda17'
+#   SERIAL_READ_SEC=30 device/scripts/serial-console.sh send 'reboot -f'
+#   device/scripts/serial-console.sh attach
 #
 # 环境变量：PORT（默认 /dev/ttyACM0）、LOG（默认 /var/log/elden-serial/<port>.log）、
 #           SERVICE（默认 elden-serial-logger.service）、BAUD（默认 115200）、

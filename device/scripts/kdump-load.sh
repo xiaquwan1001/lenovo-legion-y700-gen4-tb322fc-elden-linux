@@ -4,33 +4,33 @@
 # 为什么不用系统自带的 kdump-tools：本机只需要两件事（装载 + 落盘），而 kdump-tools 会
 #   ① 用自己的 initrd（要 mkinitramfs、认 systemd unit），② 在 dump 环境里跑 systemd
 #   —— 一旦 dump 环境起不来就停在「没有 ssh 的机器」上，只能用户长按电源键。
-# 我们用 scripts/make-kdump-initrd.sh 生成的独立 initrd：**无论成败都自己重启**。
+# 我们用 device/scripts/make-kdump-initrd.sh 生成的独立 initrd：**无论成败都自己重启**。
 #
 # 关键实测点：
 #   * 本内核只有 CONFIG_KEXEC_FILE=y（无老 kexec_load）⇒ 必须 `--kexec-file-syscall`，
-#     且只吃**未压缩 Image**（kexec 不接受 Image.gz，见 scripts/kexec-boot.sh 头注）。
+#     且只吃**未压缩 Image**（kexec 不接受 Image.gz，见 device/scripts/kexec-boot.sh 头注）。
 #   * 崩溃内核的 cmdline 由 `--command-line` **整体替换**（不继承 /proc/cmdline）⇒ 要带齐
 #     console / nr_cpus=1 / irqpoll / reset_devices / panic=5；不需要 root=（initrd 自己找根）。
 #   * crashkernel 预留来自 boot.img 的 cmdline（vk210 起 `crashkernel=1024M`）⇒ 预留为 0 时
 #     这里必须显式报错，不要「load 成功但其实没预留」糊过去。
 #
 # usage:
-#   scripts/kdump-load.sh --deploy     # 把 Image + initrd 拷到设备 /var/lib/kdump/（按 sha 判重）
-#   scripts/kdump-load.sh --load       # 装载崩溃内核（kexec -p）并校验 kexec_crash_loaded=1
-#   scripts/kdump-load.sh --status     # 只读：预留/装载/件/落盘目录
-#   scripts/kdump-load.sh --rehearse   # 空跑：普通 kexec 跳进同一 initrd，验「它自己重启回来」
+#   device/scripts/kdump-load.sh --deploy     # 把 Image + initrd 拷到设备 /var/lib/kdump/（按 sha 判重）
+#   device/scripts/kdump-load.sh --load       # 装载崩溃内核（kexec -p）并校验 kexec_crash_loaded=1
+#   device/scripts/kdump-load.sh --status     # 只读：预留/装载/件/落盘目录
+#   device/scripts/kdump-load.sh --rehearse   # 空跑：普通 kexec 跳进同一 initrd，验「它自己重启回来」
 #                                      #   （不注入 panic；对照 = 本次不产出任何 dump 件）
-#   scripts/kdump-load.sh              # = --status
+#   device/scripts/kdump-load.sh              # = --status
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
-IMAGE=${IMAGE:-$ROOT/out/kernel-r99/obj/arch/arm64/boot/Image}
-INITRD=${INITRD:-$ROOT/out/kdump-20261214/initrd-kdump.cpio.gz}
+IMAGE=${IMAGE:-$ROOT/device/out/kernel-r99/obj/arch/arm64/boot/Image}
+INITRD=${INITRD:-$ROOT/device/out/kdump-20261214/initrd-kdump.cpio.gz}
 KDUMP_CMDLINE=${KDUMP_CMDLINE:-console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel nr_cpus=1 irqpoll reset_devices panic=5}
 SSH="timeout -k 2 120 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=8 \
 -o ServerAliveInterval=5 -o ServerAliveCountMax=2 -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $TAB"
 
-. "$ROOT/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 
 deploy() {
 	for f in "$IMAGE" "$INITRD"; do [ -f "$f" ] || { echo "缺 $f" >&2; exit 2; }; done
@@ -99,7 +99,7 @@ do_load() {
 
 rehearse() {
 	echo "[kdump] 空跑：普通 kexec 跳进同一个 initrd（不注入 panic；它会自己重启回正常启动）"
-	KDUMP_CMDLINE="$KDUMP_CMDLINE" bash "$ROOT/scripts/kexec-boot.sh" --image "$IMAGE" --initrd "$INITRD" \
+	KDUMP_CMDLINE="$KDUMP_CMDLINE" bash "$ROOT/device/scripts/kexec-boot.sh" --image "$IMAGE" --initrd "$INITRD" \
 		--command-line "$KDUMP_CMDLINE"
 }
 

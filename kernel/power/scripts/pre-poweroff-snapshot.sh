@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 断电前中间产物落盘（幂等，可反复跑；也在明天继续用）
-# 用法：bash scripts/pre-poweroff-snapshot.sh [--loop HH:MM] [--interval 120]
+# 用法：bash kernel/power/scripts/pre-poweroff-snapshot.sh [--loop HH:MM] [--interval 120]
 #   --loop 23:29   循环到该本地时刻，每 interval 秒快照一次
-# 产物：git 快照提交 + `.pi/handoff/POWEROFF-<YYYYmmdd>-<HHMM>.md` + logs/poweroff-snapshot.log
+# 产物：git 快照提交 + `.pi/handoff/POWEROFF-<YYYYmmdd>-<HHMM>.md` + device/logs/poweroff-snapshot.log
 set -uo pipefail
-cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" || exit 1
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)" || exit 1
 LOOP_AT=""; INTERVAL=120
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -14,7 +14,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown arg: $1"; exit 1 ;;
   esac
 done
-LOG=logs/poweroff-snapshot.log
+LOG=device/logs/poweroff-snapshot.log
 mkdir -p logs .pi/handoff
 snap() {
   local ts head now f
@@ -23,14 +23,14 @@ snap() {
   {
     echo "# 断电快照 $(date '+%F %T %Z')  （deadline 23:30 CST）"
     echo
-    echo "> 自动生成：\`scripts/pre-poweroff-snapshot.sh\`。断电后新会话从本文件续接。"
+    echo "> 自动生成：\`kernel/power/scripts/pre-poweroff-snapshot.sh\`。断电后新会话从本文件续接。"
     echo
     echo "## 0. 下一步（按顺序）"
     echo
     echo '1. `cd ~/y700-elden && git log --oneline -8` 看最近快照提交（消息前缀 `wip(snapshot)`）。'
     echo '2. `bash .pi/plans/2026-12-08-第六十五轮-待办整理派发/gate.sh --lane all` —— 每条 lane 的机器判据（0 PASS / 1 FAIL / 2 SKIP）。'
     echo '3. 逐 lane 读 `reports/*-r65-*.md` 的 §0 一行结论；缺的 lane 按 PLAN.md §2 任务书重派。'
-    echo '4. 按 lane 分提交（`docs/feat/fix(chore): ...`），跑 `bash scripts/check-doctor.sh` 收尾。'
+    echo '4. 按 lane 分提交（`kernel/feat/fix(chore): ...`），跑 `bash scripts/check-doctor.sh` 收尾。'
     echo
     echo "## 1. 状态"
     echo
@@ -47,14 +47,14 @@ snap() {
                reports/ath12k-vht-only-r65-*.md; do
       for p in $pat; do [ -e "$p" ] && echo "- \`$p\` ($(wc -c <"$p") B)"; done
     done
-    for d in patches/local/binding-r65-20261208 patches/local/ath12k-vht-only-20261208 \
-             patches/upstream/linux-firmware-sm8750-tplg-20261208 out/phoc-stack-r65 out/t82-r65; do
+    for d in kernel/dts/patches/local/binding-r65-20261208 kernel/wifi-bt/patches/local/ath12k-vht-only-20261208 \
+             kernel/audio/drafts/linux-firmware-sm8750-tplg-20261208 device/out/phoc-stack-r65 device/out/t82-r65; do
       [ -d "$d" ] && echo "- 目录 \`$d\`（$(find "$d" -type f | wc -l) 文件）"
     done
     echo
     echo "## 3. 已确认结论（人工摘录，断电前最后一次更新）"
     echo
-    echo "- **lane c 完成**：stevia #57 = 评论稿 \`patches-userland/stevia-059-20261129/r65-issue57-comment.md\`（1185 字符/20 行，查重 13 URL，无重复劳动）；layout/0006 **不投**（#127 已被我方关闭、第 2 段在 main 上 apply 失败；0007 保持本机）。"
+    echo "- **lane c 完成**：stevia #57 = 评论稿 \`phosh/patches/stevia-059-20261129/r65-issue57-comment.md\`（1185 字符/20 行，查重 13 URL，无重复劳动）；layout/0006 **不投**（#127 已被我方关闭、第 2 段在 main 上 apply 失败；0007 保持本机）。"
     echo "- **lane f 代码取证（已完成，补丁未出）**：树 /tmp/up-pristine-736（7.3.6 41f5cbb1b）。mac.c:197 phymodes 表；mac.c:11242 ath12k_mac_check_down_grade_phy_mode()；mac.c:11254 if (mode < MODE_11BE_EHT20) return mode；mac.c:11256-11265 唯一判据是本机 eht_cap->has_eht；mac.c:11269+ 降级只到 HE（无 VHT 分支）；mac.c:11400 arg.mode = ath12k_phymodes[band][width]；mac.c:11401 唯一改写点。=> STA 侧起点恒 EHT、与 BSS 能力无关（与 15.3 固件 mode 0x1a/0x19/0x18 对上）。未做：时序结论、上游是否已修、补丁、编译、上机判据。"
     echo "- **lane f 待办**：① 查 ath12k_mac_vdev_start / assign_vif_chanctx 的 bss_conf 时序；② lore/上游 grep 是否已修；③ 补丁草案 + 单对象编译；④ A/B 上机判据；⑤ 用户侧旁路验证（另一客户端连同一 P40 5G）。"
     echo "- **WiFi 5 GHz**：判客户端固件/驱动侧；首要嫌疑 = ath12k phymode 只做 EHT→HE、不按 BSS 降到 VHT；lane f 正在取证 + 出补丁草案。"

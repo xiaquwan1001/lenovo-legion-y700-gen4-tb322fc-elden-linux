@@ -1,7 +1,7 @@
 #!/bin/sh
-# probes/ab-slot-mark.sh — A/B 槽「启动成功」记账的真机体检（设备侧 POSIX sh）
+# device/scripts/probes/ab-slot-mark.sh — A/B 槽「启动成功」记账的真机体检（设备侧 POSIX sh）
 #
-# 用法（主机侧）：scripts/autotest-cycle.sh --image bootslot-b/boot_b.img --test probes/ab-slot-mark.sh
+# 用法（主机侧）：device/scripts/autotest-cycle.sh --image device/bootslot-b/boot_b.img --test device/scripts/probes/ab-slot-mark.sh
 # 判据（PITFALLS #181/#697、TASKS D17）：
 #   · 两个守护单元都 active/finished（不允许 failed）
 #   · active 槽 = _b 且 is marked successful；bootable=1

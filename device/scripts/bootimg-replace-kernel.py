@@ -5,8 +5,8 @@
 boot_b 原件**，得到「除内核段外与在机件逐字节相同」的实验件 —— 单变量、可回退。
 
 用法：
-    scripts/bootimg-replace-kernel.py <src.img> <new-Image.gz> -o <out.img>
-    scripts/bootimg-replace-kernel.py --verify <out.img> <src.img>   # 结构对账
+    device/scripts/bootimg-replace-kernel.py <src.img> <new-Image.gz> -o <out.img>
+    device/scripts/bootimg-replace-kernel.py --verify <out.img> <src.img>   # 结构对账
 
 判据：`--verify` 必须报 `only-kernel-differs`（除 header 的 kernel_size/id 与内核段外全同）。
 """

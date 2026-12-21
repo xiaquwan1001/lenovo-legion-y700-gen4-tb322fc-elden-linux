@@ -5,12 +5,12 @@
 #   `NEEDED` 要 libgnome-desktop-3.so.20，而设备 forky 只有 .so.21 ⇒ 装了桌面+OSK 一起起不来。
 #
 # 用法：
-#   scripts/preinstall-soname-check.sh <件> [<件> …]                 # 逐件判，rc=1 表示有缺件
-#   scripts/preinstall-soname-check.sh --list                        # 只打印设备侧库名（缓存在 /tmp）
-#   scripts/preinstall-soname-check.sh --selftest                    # 负例：故意造一个不存在的依赖
+#   device/scripts/preinstall-soname-check.sh <件> [<件> …]                 # 逐件判，rc=1 表示有缺件
+#   device/scripts/preinstall-soname-check.sh --list                        # 只打印设备侧库名（缓存在 /tmp）
+#   device/scripts/preinstall-soname-check.sh --selftest                    # 负例：故意造一个不存在的依赖
 #
 # 判定：件侧 `readelf -d` 的 NEEDED 集合 − 设备侧 `ldconfig -p` 名字集合 = 非空 ⇒ FAIL。
-#   设备侧走 `scripts/device-ctl ssh '…'`（自带锁）；失败则 rc=2（诚实，不猜）。
+#   设备侧走 `device/scripts/device-ctl ssh '…'`（自带锁）；失败则 rc=2（诚实，不猜）。
 # 边界：只比 soname 是否**存在**，不比版本/符号（那要上机）；`linux-vdso`/`ld-linux` 这类由内核/静态路径提供的会被自动排除。
 set -eu
 SELF_DIR=$(cd "$(dirname "$0")" && pwd)

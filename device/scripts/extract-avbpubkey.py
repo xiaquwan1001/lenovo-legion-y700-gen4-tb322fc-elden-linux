@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """从带 AVB vbmeta header 的镜像提取 public key blob（.avbpubkey）。
 
-用途：`scripts/build-locked-chain.sh` 的 recovery chain 提取（原脚本曾丢失，2026-10-04 重建）。
+用途：`device/scripts/build-locked-chain.sh` 的 recovery chain 提取（原脚本曾丢失，2026-10-04 重建）。
 用法：extract-avbpubkey.py <vbmeta-or-signed-image> <output.avbpubkey>
 原理：AVB0 header 256 B；public_key_offset 相对 auxiliary block 开头，
       blob 绝对位置 = 256 + authentication_data_block_size + public_key_offset，长 public_key_size。
-自测：对自签 vbmeta_b_flags0.img 提取应与 `bootslot-b/avb.avbpubkey` 逐字节一致。
+自测：对自签 vbmeta_b_flags0.img 提取应与 `device/bootslot-b/avb.avbpubkey` 逐字节一致。
 """
 import struct
 import sys

@@ -17,12 +17,12 @@
 #     ★ 2026-12-05 落定（第十七轮 lane a）：就保持这个方向 —— 默认档 = 沿用宿主网络，`--net` 才断网。
 #     理由一句话：本面研究的变量是 APK 的 ATL 能力，不是网络策略，默认档必须与 P1/P2 历史读数同构，
 #     否则每换一次默认值，stages.tsv 就少一个可比基线。
-#   · OpenSLES shim（第十七轮 lane a）：本脚本按需把 `out/atl-t107-20261205/lib/libopensles_shim.so`
+#   · OpenSLES shim（第十七轮 lane a）：本脚本按需把 `device/out/atl-t107-20261205/lib/libopensles_shim.so`
 #     `--ro-bind` 进沙箱并 `--setenv LD_PRELOAD`（默认自动探测：**前缀已装真库 `libOpenSLES.so.1` 就不挂**，
-#     没装才退回 shim —— 否则 shim 会盖住真库，见 scripts/atl-opensles-install.sh），不 install、不写前缀。
+#     没装才退回 shim —— 否则 shim 会盖住真库，见 atl/scripts/atl-opensles-install.sh），不 install、不写前缀。
 #     `--opensles` 强制挂（产物缺 ⇒ 退出码 2），`--no-opensles` 关掉（对照跑）。
 #
-# ★ 显示隔离（照 scripts/atl-run.sh 的既有硬约束，2026-12-04 事故后写死）：
+# ★ 显示隔离（照 atl/scripts/atl-run.sh 的既有硬约束，2026-12-04 事故后写死）：
 #   外层自己 `env -u WAYLAND_DISPLAY -u DISPLAY` 剥掉宿主桌面变量，只认 vscreen profile（默认 lob-remake），
 #   内层再断言一次：`WAYLAND_DISPLAY` 必须为空、`DISPLAY` 不得等于宿主桌面（默认 :0）。
 #   断言不过 ⇒ 打 `REFUSE` 并 exit 2，一个窗口都不会建。
@@ -31,12 +31,12 @@
 #          （缺 bwrap/vscreen/ATL/art、APK 不存在、显示隔离断言失败）。
 #
 # 用法：
-#   scripts/atl-sandbox.sh --help
-#   scripts/atl-sandbox.sh --list                       列出 APK 物料（原生库数/ABI）
-#   scripts/atl-sandbox.sh --dry-run <apk> [--net]      只自检 + 打印将执行的 argv（不启 vscreen、不跑 APK）
-#   scripts/atl-sandbox.sh --run <apk> [--net] [-t 秒] [--opensles|--no-opensles] [--atl-arg ARG]…
+#   atl/scripts/atl-sandbox.sh --help
+#   atl/scripts/atl-sandbox.sh --list                       列出 APK 物料（原生库数/ABI）
+#   atl/scripts/atl-sandbox.sh --dry-run <apk> [--net]      只自检 + 打印将执行的 argv（不启 vscreen、不跑 APK）
+#   atl/scripts/atl-sandbox.sh --run <apk> [--net] [-t 秒] [--opensles|--no-opensles] [--atl-arg ARG]…
 #                                                       真跑：vscreen exec <profile> 里 bwrap 跑 ATL + 出窗采样
-#   scripts/atl-sandbox.sh --self-test                  离线自检（不建 GUI 窗、不起 vscreen）
+#   atl/scripts/atl-sandbox.sh --self-test                  离线自检（不建 GUI 窗、不起 vscreen）
 #   选项：-t/--timeout <秒> 单次上限（默认 60）；--net = --unshare-net；-p/--profile（默认 lob-remake）；
 #         --opensles / --no-opensles = 挂/不挂 OpenSLES shim（默认自动探测产物是否存在）；
 #         --atl-arg ARG = 原样透传给 ATL 二进制的一个参数（可重复，按给出顺序，排在 APK 之前），
@@ -44,13 +44,13 @@
 #                         dry-run 的 bwrap argv 会把它打出来；verdict.txt 记一行 atl_args=… 留痕
 #         --__inner <apk>（内部用）vscreen exec 里重新进入本脚本、真正 bwrap 的那一层
 #
-# 产物：out/atl-p2-20261205/<apk>/ 下 stages.tsv / verdict.txt / bwrap-argv.txt /
+# 产物：device/out/atl-p2-20261205/<apk>/ 下 stages.tsv / verdict.txt / bwrap-argv.txt /
 #       raw/{atl.log,inner.log,sway-watch.jsonl} + appdata/ art-cache/ home/ tmp/（可写区，删即净）。
-#       （第十七轮 lane a 的产物根用 ATL_P2_OUT=out/atl-t107-20261205 覆盖；矩阵 = scripts/atl-sandbox-matrix.sh）
+#       （第十七轮 lane a 的产物根用 ATL_P2_OUT=device/out/atl-t107-20261205 覆盖；矩阵 = atl/scripts/atl-sandbox-matrix.sh）
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 # 前缀探测（2026-12-05 r25）：未显式设 ATL_PREFIX 时，优先用带 libandroid 补丁的 wrap 前缀；
 # 否则会跑旧机器翻译层、得到 native_symbol 一类假阴性（见 PITFALLS #841 的上游坑）。
@@ -60,24 +60,24 @@ if [ -z "${ATL_PREFIX:-}" ]; then
 	done
 	ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-20261204}"
 fi
-ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
+ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
 ATL_BIN="$ATL_PREFIX/bin/android-translation-layer"
-ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"
-RUNNER="$REPO_ROOT/scripts/atl-run.sh"   # 只读复用它的窗口采样器（--__swaywatch），不改它
+ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks}"
+RUNNER="$REPO_ROOT/atl/scripts/atl-run.sh"   # 只读复用它的窗口采样器（--__swaywatch），不改它
 
 PROFILE=lob-remake
-OUT_ROOT="${ATL_P2_OUT:-$REPO_ROOT/out/atl-p2-20261205}"
+OUT_ROOT="${ATL_P2_OUT:-$REPO_ROOT/device/out/atl-p2-20261205}"
 TIMEOUT=60
 NET_ISOLATE=0
 # OpenSLES shim：auto = 前缀里已装真库就用真库、否则产物在就挂 shim；on = 强制挂（缺则退出码 2）；off = 不挂
 # ★ 2026-12-06（第三十六轮 lane ATL）：auto 档不再无脑 preload —— `LD_PRELOAD` 会盖住前缀里的真库。
-#   `scripts/atl-opensles-install.sh` 把上游 `libopensles-standalone` 装成前缀一等件后，正确做法就是让它走
+#   `atl/scripts/atl-opensles-install.sh` 把上游 `libopensles-standalone` 装成前缀一等件后，正确做法就是让它走
 #   bionic_translation 的 cfg.d 映射；只有在真库缺席时才退回 shim。
 OPENSLES_REAL_LIB="${ATL_OPENSLES_REAL_LIB:-$ATL_PREFIX/lib/x86_64-linux-gnu/libOpenSLES.so.1}"
 # ★ 必须能从环境继承：--__inner 那层是重新进入本脚本、不带外层的开关，全靠这个变量传下去
 #   （否则外层 --no-opensles 跑出的是「挂了 shim」的结果，bwrap-argv.txt 也就成了假账）。
 OPENSLES_MODE="${OPENSLES_MODE:-auto}"
-OPENSLES_SHIM="${ATL_OPENSLES_SHIM:-$REPO_ROOT/out/atl-t107-20261205/lib/libopensles_shim.so}"
+OPENSLES_SHIM="${ATL_OPENSLES_SHIM:-$REPO_ROOT/device/out/atl-t107-20261205/lib/libopensles_shim.so}"
 MODE=""
 APK=""
 # 原样透传给 ATL 的额外参数（r74）：--__inner 那层要重新解析，靠同一串参数再传一遍（见 do_run 的内层调用）
@@ -92,7 +92,7 @@ usage() { sed -n '2,/^set -uo pipefail$/p' "$0" | sed '$d' | sed 's/^# \{0,1\}//
 opensles_resolve() {
   case "$OPENSLES_MODE" in
     off) echo 0; return 0 ;;
-    on)  [ -f "$OPENSLES_SHIM" ] || die_env "--opensles 但 shim 产物不存在：$OPENSLES_SHIM（先 scripts/atl-opensles-shim.sh --build）"
+    on)  [ -f "$OPENSLES_SHIM" ] || die_env "--opensles 但 shim 产物不存在：$OPENSLES_SHIM（先 atl/scripts/atl-opensles-shim.sh --build）"
          echo "1 $OPENSLES_SHIM"; return 0 ;;
     *)   # auto：前缀装了真库 ⇒ 不 preload（否则 shim 会盖住真库）；没装 ⇒ 有 shim 就挂
          [ -f "$OPENSLES_REAL_LIB" ] && { echo 0; return 0; }
@@ -147,7 +147,7 @@ bwrap_run_argv() {
 
 print_argv() { printf '  bwrap'; while IFS= read -r a; do printf ' %q' "$a"; done; printf '\n'; }
 
-# ---- 归因：与 scripts/atl-run.sh 的 cnt()/attribute() 逐字一致（抄写，不改原脚本） ----
+# ---- 归因：与 atl/scripts/atl-run.sh 的 cnt()/attribute() 逐字一致（抄写，不改原脚本） ----
 # 抄写而不是抽函数的好处 = 沙箱档与 P1 的 stages.tsv 读数可直接对表；两处若分叉，以 atl-run.sh 为准。
 cnt() { local n; n="$(LC_ALL=C grep -aciE "$1" "$2" 2>/dev/null)"; echo "$((n + 0))"; }
 
@@ -169,7 +169,7 @@ attribute() {
   # mWaitingForSurface: true` 是 surface 到手之前的**正常等待态**，不是 GL 失败（gles3jni 随后就
   # egl createSurface → onSurfaceCreated → onSurfaceChanged(960,493) 并真渲染，窗口像素抓取为证）。
   # 真失败信号换成：EGL_BAD_*/eglCreate* failed/eglMakeCurrent failed/eglSwapBuffers failed/mSurfaceIsBad: true。
-  # 2026-12-08 第五十轮口径修（与 atl-run.sh 同步，证据 = out/atl-gl-noise-r50-20261208/）：
+  # 2026-12-08 第五十轮口径修（与 atl-run.sh 同步，证据 = device/out/atl-gl-noise-r50-20261208/）：
   # ① `glGetError` 改 `(^|[^A-Za-z_])` 显式边界：`eglGetError: 12288`（= EGL_SUCCESS）是 `glGetError` 的
   #    前缀超串，宽正则会把 Moonlight 的成功读回误归 gl（\b 也不行，e 是词字符）。
   # ② GSK 自打的 `gdk_gl_context_make_current() failed`（带 `(android-translation-layer:N): Gdk-WARNING`
@@ -272,7 +272,7 @@ check_env() {
   command -v bwrap >/dev/null   || die_env "缺 bwrap（决策⑦ 的沙箱层）"
   command -v timeout >/dev/null || die_env "缺 timeout"
   command -v unzip >/dev/null   || die_env "缺 unzip"
-  [ -x "$ATL_BIN" ] || die_env "ATL 二进制不可执行: $ATL_BIN（先 scripts/atl-p0-build.sh --step 4）"
+  [ -x "$ATL_BIN" ] || die_env "ATL 二进制不可执行: $ATL_BIN（先 atl/scripts/atl-p0-build.sh --step 4）"
   [ -d "$ATL_ART_OUT/lib64" ] || die_env "art 产物目录不存在: $ATL_ART_OUT"
 }
 
@@ -596,7 +596,7 @@ do_self_test() {
 
   # S16/S17（2026-12-15 第 104 轮）：沙箱内 TMPDIR 必须固定到 /tmp（= SB_TMP），不得继承宿主
   # TMPDIR（宿主 TMPDIR 可能指向未 bound 的目录 ⇒ GdkPixbuf 解码失败 ⇒ multitouch 掉到
-  # 4-framework/system_service；A/B 见 reports/atl-func-r104-20261215.md）。
+  # 4-framework/system_service；A/B 见 atl/reports/atl-func-r104-20261215.md）。
   local a16="$tmp/argv-tmpdir.txt" a17="$tmp/argv-tmpdir-host.txt"
   if [ -f "$demo" ] && bash "$0" --dry-run "$demo" > "$a16" 2>&1 \
      && grep -qF -- "--setenv TMPDIR /tmp" "$a16" \
@@ -645,9 +645,9 @@ if [ -n "${APK:-}" ]; then
 	case "$APK" in /*) ;; *) APK="$PWD/$APK" ;; esac
 fi
 
-# 内层需要的库路径（见 archive/20261219-reports-old/t105-atl-p0-20261204.md §6.1）。
+# 内层需要的库路径（见 atl/archive/20261219-reports-old/t105-atl-p0-20261204.md §6.1）。
 # 第四段 java/dex/…/natives 是必需的：ATL 二进制的 RUNPATH 硬编码了构建时的前缀
-# （reports/atl-native-wrap-20261205.md §6），换前缀（如 atl-wrap-20261205）时 RUNPATH 指向不存在的路径，
+# （atl/reports/atl-native-wrap-20261205.md §6），换前缀（如 atl-wrap-20261205）时 RUNPATH 指向不存在的路径，
 # 只能靠 LD_LIBRARY_PATH 把 libtranslation_layer_main.so 找回来。
 ATL_LIBDIR="$ATL_PREFIX/lib/x86_64-linux-gnu"
 ATL_LD="$ATL_LIBDIR/art:$ATL_LIBDIR:$ATL_LIBDIR/java/dex/android_translation_layer/natives:$ATL_ART_OUT/lib64:$ATL_ART_OUT/lib:$ATL_PREFIX/lib"

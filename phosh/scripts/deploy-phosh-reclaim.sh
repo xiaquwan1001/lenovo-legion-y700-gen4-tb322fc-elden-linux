@@ -2,7 +2,7 @@
 # deploy-phosh-reclaim.sh — 把带「SensorProxy 重启后重新 claim 加速度计」补丁的 phosh
 # 装到设备并钉住（防 apt 覆盖），可回滚到 Debian 原包。
 #
-# 背景（archive/20261219-reports-old/sensors-t52-deploy-20261128.md §6.1 / archive/20261219-reports-old/phosh-reclaim-patch-20261128.md）：
+# 背景（kernel/sensors/archive/20261219-reports-old/sensors-t52-deploy-20261128.md §6.1 / phosh/archive/20261219-reports-old/phosh-reclaim-patch-20261128.md）：
 #   phosh 0.46 只监听 net.hadess.SensorProxy 的 notify::has-accelerometer 与
 #   notify::accelerometer-orientation；iio-sensor-proxy 重启后 name owner 变了而这两个
 #   属性值不变 ⇒ 不重新 ClaimAccelerometer ⇒ 会话内自动旋转永久消失（只能重启 greetd）。
@@ -13,7 +13,7 @@
 # 形态：/usr/libexec/phosh 单文件替换（Debian phosh 包只装 libexec 二进制 + 插件 +
 #   session 数据，libphosh 静态链进 phosh，故只换这一个文件即可；插件仍用 Debian 件）。
 #
-# 两层钉住（与 scripts/phoc-install.sh 同一口径，缺一不可）：
+# 两层钉住（与 phosh/scripts/phoc-install.sh 同一口径，缺一不可）：
 #   1. dpkg-divert --divert /usr/libexec/phosh.dpkg-dist：apt 重装/升级把发行版件落到
 #      .dpkg-dist，/usr/libexec/phosh 永远留给我们的件。
 #   2. apt-mark hold phosh：连版本升级都不做，保证 .dpkg-dist 始终是原始 Debian 件。

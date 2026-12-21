@@ -3,7 +3,7 @@ r"""uefi-repack-v2aligned.py — 把 UEFI payload（BootShim + FD）打成一个
 
 ## 为什么需要这个脚本（2026-11-03/04 定论）
 
-ABL 对 `fastboot boot` 的镜像有两条完全不同的结局（`archive/20261219-reports-old/uefi-posctrl-20261103-summary.md` §2）：
+ABL 对 `fastboot boot` 的镜像有两条完全不同的结局（`kernel/uefi/archive/20261219-reports-old/uefi-posctrl-20261103-summary.md` §2）：
 
   * **0.056 s + `usb_read failed`**  = 头校验阶段就被否掉，载荷从未执行（我们 11-01 起那批 v0 件）；
   * **Sending 1.4–1.9 s + `Booting OKAY ~10.1 s` + DRAM 被改写** = ABL 真的跳进去了。
@@ -19,9 +19,9 @@ ABL 对 `fastboot boot` 的镜像有两条完全不同的结局（`archive/20261
 
 ## 用法
 
-    scripts/uefi-repack-v2aligned.py --build-dir <变体目录> [--base <在机 boot_b 原件>] -o out/xxx.img
+    kernel/uefi/scripts/uefi-repack-v2aligned.py --build-dir <变体目录> [--base <在机 boot_b 原件>] -o device/out/xxx.img
 
-`--build-dir` 是 `scripts/uefi-build-variant.sh` 的产物目录（需含 `BootShim.bin` + `SM8750_EFI.fd`）。
+`--build-dir` 是 `kernel/uefi/scripts/uefi-build-variant.sh` 的产物目录（需含 `BootShim.bin` + `SM8750_EFI.fd`）。
 默认 `--base` 用 `reports/artifacts/uefi-posctrl-20261103/boot_b-live.img`（在机 `boot_b` 原件，
 sha256 `fb55997c…c35169`）：**只换内核段**，ramdisk/dtb/cmdline 逐字节保留，并用
 `bootimg-replace-kernel.py --verify` 断言 `only-kernel-differs`。
@@ -35,8 +35,8 @@ import subprocess
 import sys
 import zlib
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_BASE = os.path.join(ROOT, "reports/artifacts/uefi-posctrl-20261103/boot_b-live.img")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+DEFAULT_BASE = os.path.join(ROOT, "kernel/uefi/reports/artifacts/uefi-posctrl-20261103/boot_b-live.img")
 
 
 def align_payload(shim: bytes, fd: bytes) -> bytes:
@@ -65,7 +65,7 @@ def verify_built_image(path, shim_lit=0x400000):
 
     背景：2026-11-04 的 nocivac/prog/dxe* 等变体都是旧 shim（拷贝长度读被 repack 改写的
     Image 头 offset16），仍只会拷 1 MiB；拿它们上机得到的结论全是伪的（PITFALLS #497）。
-    断言点（shim 内字面量池，见 patches/uefi/20261104-fixcopylen/0001）：
+    断言点（shim 内字面量池，见 kernel/uefi/patches/uefi/20261104-fixcopylen/0001）：
       +0xa8 base=0xff300000  +0xb0 size=0x00400000  +0xb8 end=0xff700000
     """
     d = open(path, "rb").read()
@@ -109,9 +109,9 @@ def main():
     print("shim %d + fd %d = payload %d ; gz %d sha256 %s"
           % (len(shim), len(fd), len(payload), len(gz), hashlib.sha256(gz).hexdigest()[:16]))
 
-    subprocess.run([sys.executable, os.path.join(ROOT, "scripts/bootimg-replace-kernel.py"),
+    subprocess.run([sys.executable, os.path.join(ROOT, "device/scripts/bootimg-replace-kernel.py"),
                     a.base, gzpath, "-o", a.out], check=True)
-    subprocess.run([sys.executable, os.path.join(ROOT, "scripts/bootimg-replace-kernel.py"),
+    subprocess.run([sys.executable, os.path.join(ROOT, "device/scripts/bootimg-replace-kernel.py"),
                     "--verify", a.out, a.base], check=True)
     print("image %s %d B sha256 %s"
           % (a.out, os.path.getsize(a.out), hashlib.sha256(open(a.out, "rb").read()).hexdigest()))

@@ -13,10 +13,10 @@
 #     suspend   恢复 gsd-power 默认（空闲 900 s → s2idle）⇒ 省电，但待机时**不可 SSH**。
 #
 # 用法（主机侧，设备已在 USB-NCM 上可达）：
-#   scripts/sleep-policy.sh --check            # 只报告（不改设备），退出码 0 = 已达标
-#   scripts/sleep-policy.sh --apply network    # 关自动 suspend（等价旧版默认，--apply 默认就这个）
-#   scripts/sleep-policy.sh --apply suspend    # 恢复自动 suspend（空闲 900 s）
-#   TAB=root@192.168.7.1 scripts/sleep-policy.sh --check
+#   kernel/power/scripts/sleep-policy.sh --check            # 只报告（不改设备），退出码 0 = 已达标
+#   kernel/power/scripts/sleep-policy.sh --apply network    # 关自动 suspend（等价旧版默认，--apply 默认就这个）
+#   kernel/power/scripts/sleep-policy.sh --apply suspend    # 恢复自动 suspend（空闲 900 s）
+#   TAB=root@192.168.7.1 kernel/power/scripts/sleep-policy.sh --check
 #
 # 判据（--check 之下 `network` 档）：
 #   a) `sleep-inactive-ac-type` 与 `-battery-type` 都是 `nothing`
@@ -115,7 +115,7 @@ apply)
 		"$(gs get org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout)" \
 		"$(gs get org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type)" \
 		"$(gs get org.gnome.settings-daemon.plugins.power sleep-inactive-battery-timeout)"
-	echo "  （判据复跑：scripts/sleep-policy.sh --check）"
+	echo "  （判据复跑：kernel/power/scripts/sleep-policy.sh --check）"
 	;;
 esac
 

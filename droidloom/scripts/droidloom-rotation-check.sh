@@ -3,19 +3,19 @@
 #   （T73 判据脚本化，第六十九轮 lane c；供 lane e 与下一轮直接复跑）
 #
 # 判据口径全部抄自两份报告，不新造语义：
-#   archive/20261219-reports-old/droidloom-rotation-20261130.md  §1.1（extent 偏小 ⇒ 放大并裁切；宽高比不同 ⇒ 拉伸）、
+#   droidloom/archive/20261219-reports-old/droidloom-rotation-20261130.md  §1.1（extent 偏小 ⇒ 放大并裁切；宽高比不同 ⇒ 拉伸）、
 #                                           §1.3（合成空间被首个 configure 钉死 vs SF 跟最新 configure）、
 #                                           §4.1 J1/J2/J3/J4 四条数值判据
-#   archive/20261219-reports-old/droidloom-7479-device-20261204.md §3（旋转后 xdg_toplevel.configure 计数 = 0 ⇒ 窗口留在旧 bounds）、
+#   droidloom/archive/20261219-reports-old/droidloom-7479-device-20261204.md §3（旋转后 xdg_toplevel.configure 计数 = 0 ⇒ 窗口留在旧 bounds）、
 #                                           §2（window-policy 必须是 fit_output，否则 R3 把现象掩盖成方块）
 #
 # 一句话：脚本只读一段「读数目录」，判 5 件事（C1..C5）。它自己不上机、不 ssh、不写设备。
 #
 # 用法：
-#   scripts/droidloom-rotation-check.sh --check <读数目录>   判 <目录>/expr.env（键见 --template）
-#   scripts/droidloom-rotation-check.sh --selftest           合成样本自测：造绿 + 逐条造红 + 数据不足 SKIP
-#   scripts/droidloom-rotation-check.sh --template <目录>     生成 expr.env 骨架（含取值来源注释）
-#   scripts/droidloom-rotation-check.sh --help
+#   droidloom/scripts/droidloom-rotation-check.sh --check <读数目录>   判 <目录>/expr.env（键见 --template）
+#   droidloom/scripts/droidloom-rotation-check.sh --selftest           合成样本自测：造绿 + 逐条造红 + 数据不足 SKIP
+#   droidloom/scripts/droidloom-rotation-check.sh --template <目录>     生成 expr.env 骨架（含取值来源注释）
+#   droidloom/scripts/droidloom-rotation-check.sh --help
 #
 # 退出码（三态）：
 #   0 = 绿（无 RED；允许出现「N/A」项）
@@ -41,7 +41,7 @@ droidloom-rotation-check.sh — droidloom 旋转判据（T73 脚本化）
   --template <目录>      生成 <目录>/expr.env 骨架
   --help                本页
 
-判据（逐条见 reports/droidloom-rotation-criteria-r69-20261209.md）：
+判据（逐条见 droidloom/reports/droidloom-rotation-criteria-r69-20261209.md）：
   C1 显示区跟随旋转      oriented(MODE, TRANSFORM_AFTER) 必须逐像素等于 ANDROID_DISPLAY_AFTER   [J1]
   C2 已开窗口被重配      CONFIGURE_COUNT_AFTER > CONFIGURE_COUNT_BEFORE                       [J3]
   C3 窗口↔画布比例一致   |aspect(WINDOW_BOUNDS_AFTER)/aspect(canvas_after) - 1| <= TOL        [J4]
@@ -317,7 +317,7 @@ write_template() { # $1 = 目录
 		echo "已存在 $f（要覆盖加 --force）" >&2; exit 2
 	fi
 	cat > "$f" <<'EOF'
-# droidloom 旋转读数骨架（scripts/droidloom-rotation-check.sh --check <本目录>）
+# droidloom 旋转读数骨架（droidloom/scripts/droidloom-rotation-check.sh --check <本目录>）
 # 每项都写「取值命令」；拿不到就留空 —— 留空 = SKIP，不是 PASS。
 RELEASE=                          # grep -o '"release": [0-9]*' /usr/share/droidloom/package.json
 MODE_W=                           # wlr-randr --json  → 输出 mode 的 width（未旋转的物理宽）
@@ -388,7 +388,7 @@ selftest() {
 		&& printf '%s' "$out" | grep -q 'RED   C3' \
 		&& printf '%s' "$out" | grep -q 'RED   C4' \
 		&& printf '%s' "$out" | grep -q 'RESULT: RED'; then
-		st_ok "样本 red-stale-window（用 archive/20261219-reports-old/droidloom-7479-device-20261204.md §3 真读数造坏 = 阴性控制）rc=1 期望 1；命中 C2/C3/C4"
+		st_ok "样本 red-stale-window（用 droidloom/archive/20261219-reports-old/droidloom-7479-device-20261204.md §3 真读数造坏 = 阴性控制）rc=1 期望 1；命中 C2/C3/C4"
 	else
 		st_bad "样本 red-stale-window rc=$rc 期望 1 且命中 C2/C3/C4：$(printf '%s' "$out" | tail -4 | tr '\n' ' ')"
 	fi

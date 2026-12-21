@@ -2,10 +2,10 @@
 # check-series-selfcontained.sh — 补丁系列自足性门禁（派工单 M3-v5 2026-10-31）
 #
 # 用法:
-#   scripts/check-series-selfcontained.sh <patch-dir> [<base-ref>] [--repo <kernel-repo>]
-#   scripts/check-series-selfcontained.sh --self-test
+#   kernel/upstream/scripts/check-series-selfcontained.sh <patch-dir> [<base-ref>] [--repo <kernel-repo>]
+#   kernel/upstream/scripts/check-series-selfcontained.sh --self-test
 #
-# 作用: 在干净临时 worktree（`tree-lease take` 建到 ~/elden-cache/trees/active/cssc-<pid>-<n>，
+# 作用: 在干净临时 worktree（`tree-lease take` 建到 ~/y700-elden/kernel/cache/trees/active/cssc-<pid>-<n>，
 #   租约 owner=y700-elden:cssc、TTL 1800 s）里，
 #   对 <patch-dir> 内每个 *.patch 按文件名序依次 git apply --check / git am --3way，
 #   检查: ① 系列自足性（任一枚 apply/am 失败即 FAIL）② 顺序依赖可整串重放
@@ -54,7 +54,7 @@ cssc_lease() { # 租约根只在 --self-test 里被指到夹具目录（$LEASE_R
 # lease 还没写出来（`worktree add` 中途被打断）时租约不存在，但半成品树已在盘上 ⇒ 补一手 remove。
 release_lease() {
 	[ -n "${LEASE_ID:-}" ] || return 0
-	local tag="$LEASE_ID" root="${LEASE_ROOT:-$HOME/elden-cache/trees}"
+	local tag="$LEASE_ID" root="${LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}"
 	LEASE_ID=""
 	if [ -e "$root/.leases/$tag.lease" ]; then
 		cssc_lease release "$tag" >/dev/null 2>&1 \
@@ -160,7 +160,7 @@ resolve_repo() {
 		echo "$top"; return 0
 	fi
 	local d
-	for d in build/*/; do
+	for d in kernel/cache/build/*/; do
 		git -C "$d" rev-parse --git-dir >/dev/null 2>&1 || continue
 		[ -z "$base" ] || git -C "$d" rev-parse --verify --quiet "${base}^{commit}" >/dev/null || continue
 		echo "${d%/}"; return 0
@@ -172,7 +172,7 @@ self_test() {
 	local t; t=$(mktemp -d /tmp/cssc-selftest-XXXXXX)
 	local repo="$t/repo" dir="$t/patches"
 	local rc=0
-	# 自检不碰真登记簿（~/elden-cache/trees）：租约根与树都放到自检目录里
+	# 自检不碰真登记簿（~/y700-elden/kernel/cache/trees）：租约根与树都放到自检目录里
 	SELFTEST_TMP="$t"
 	LEASE_ROOT="$t/trees"
 	git init -q "$repo"

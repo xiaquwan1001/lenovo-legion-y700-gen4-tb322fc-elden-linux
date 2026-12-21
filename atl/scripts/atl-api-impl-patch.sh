@@ -2,7 +2,7 @@
 # atl-api-impl-patch.sh — 把 api-impl 的 Java 补丁重编进 ATL 前缀的 api-impl.jar（第七十四轮立）
 #
 # 为什么要有这个脚本：r69（ViewGroup.setTransitionGroup）与 r71（fragment 生命周期派发）两次都是
-# **手工**跑 javac → jar uf → dx（留痕在 out/atl-*/patch-work/，没人能一条命令重放）。本脚本把
+# **手工**跑 javac → jar uf → dx（留痕在 device/out/atl-*/patch-work/，没人能一条命令重放）。本脚本把
 # 那条链固化下来，输入只有「补丁文件 + 源树 + 上游 hax.jar + 基线前缀」，输出一个新前缀。
 #
 # 它做什么：
@@ -14,16 +14,16 @@
 #   5) `cp -a` 基线前缀到输出前缀（已存在则只换 jar），装 jar，打印 sha256。
 #
 # 用法：
-#   scripts/atl-api-impl-patch.sh --out-prefix ~/.local/atl-r74 \
-#     --patch patches-userland/atl-gap-r69-20261209/0001-ViewGroup-setTransitionGroup-stub.patch \
-#     --patch patches-userland/atl-r71-20261209/0001-fragment-lifecycle-dispatch-defer.patch \
-#     --patch patches-userland/atl-r74-20261210/0001-windowinsets-inset-stub.patch \
-#     --patch patches-userland/atl-r74-20261210/0002-resources-sdk-from-targetSdk.patch
+#   atl/scripts/atl-api-impl-patch.sh --out-prefix ~/.local/atl-r74 \
+#     --patch atl/patches/atl-gap-r69-20261209/0001-ViewGroup-setTransitionGroup-stub.patch \
+#     --patch atl/patches/atl-r71-20261209/0001-fragment-lifecycle-dispatch-defer.patch \
+#     --patch atl/patches/atl-r74-20261210/0001-windowinsets-inset-stub.patch \
+#     --patch atl/patches/atl-r74-20261210/0002-resources-sdk-from-targetSdk.patch
 #   选项：
 #     --base-prefix <前缀>   cp -a 的基线（默认 $HOME/.local/atl-20261204）
 #     --hax <jar>            上游 api-impl 类 jar（默认为构建树里的
-#                            out/atl-20261204/src/android_translation_layer/build/src/api-impl/hax.jar）
-#     --work <目录>          javac/jar/dx 中间件目录（默认 out/atl-api-impl-patch-<UTC日期>）
+#                            device/out/atl-20261204/src/android_translation_layer/build/src/api-impl/hax.jar）
+#     --work <目录>          javac/jar/dx 中间件目录（默认 device/out/atl-api-impl-patch-<UTC日期>）
 #     --dry-run              只打印计划（哪些文件会重编、javac/dx 命令），不编译、不写前缀
 #
 # 退出码：0 = 成功；2 = 环境/参数不可用；1 = 打补丁/编译/打包失败
@@ -32,14 +32,14 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
 
-ATL_TREE="${ATL_TREE:-$REPO_ROOT/out/atl-20261204/src/android_translation_layer}"
-ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
+ATL_TREE="${ATL_TREE:-$REPO_ROOT/device/out/atl-20261204/src/android_translation_layer}"
+ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
 BASE_PREFIX="${ATL_PATCH_BASE_PREFIX:-$HOME/.local/atl-20261204}"
 HAX_JAR="$ATL_TREE/build/src/api-impl/hax.jar"
-WORK="$REPO_ROOT/out/atl-api-impl-patch-$UTC_DATE"
+WORK="$REPO_ROOT/device/out/atl-api-impl-patch-$UTC_DATE"
 OUT_PREFIX=""
 DRY_RUN=0
 PATCHES=()
@@ -95,7 +95,7 @@ rm -rf "${STAGE:?}/api-impl"
 cp -a "$ATL_TREE/src/api-impl" "$STAGE/api-impl" || die "复制源树失败"
 CHANGED=()
 for p in "${PATCHES[@]}"; do
-  # -p 级别不写死：r69 的补丁头是 `out/atl-20261204/src/…/src/api-impl/…`（要 -p5），
+  # -p 级别不写死：r69 的补丁头是 `device/out/atl-20261204/src/…/src/api-impl/…`（要 -p5），
   # r71/r74 的是 `a/src/api-impl/…`（-p1）。逐个试，第一个能 --dry-run 通过的就用它。
   strip=""
   for s in 1 2 3 4 5 6 0; do
@@ -165,5 +165,5 @@ dex_symbols="$(unzip -p "$DEST" classes.dex | strings | sort -u)"
 printf '%s\n' "$dex_symbols" > "$WORK/dex-symbols.txt"
 log "class 数=$n_cls  dex 符号表=$(wc -l < "$WORK/dex-symbols.txt") 行"
 log "api-impl.jar sha256 = $(sha256sum "$DEST" | cut -d' ' -f1)"
-log "中间件：$WORK（src-tree/ out/ hax.jar api-impl.jar dex-symbols.txt）"
+log "中间件：$WORK（src-tree/ device/out/ hax.jar api-impl.jar dex-symbols.txt）"
 log "回退：rm -rf $OUT_PREFIX（基线 $BASE_PREFIX 只读未动）"

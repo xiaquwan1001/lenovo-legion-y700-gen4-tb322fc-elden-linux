@@ -31,10 +31,10 @@
 #   供扣减；**扣减后的数只作参考，判据一律用未扣减的 first_ms/settle_ms**。
 #
 # 用法
-#   scripts/cc-page-switch-visual.sh                 # 默认 --dry-run：只打印将执行的调用
-#   scripts/cc-page-switch-visual.sh --go            # 真跑（起/关一个 cc 窗口，不改任何设置值）
-#   scripts/cc-page-switch-visual.sh --go --p1 display --p2 region --n 8 --bound 800
-#   scripts/cc-page-switch-visual.sh --selftest      # 纯离线（解析/判定 + 变异测试）
+#   device/scripts/cc-page-switch-visual.sh                 # 默认 --dry-run：只打印将执行的调用
+#   device/scripts/cc-page-switch-visual.sh --go            # 真跑（起/关一个 cc 窗口，不改任何设置值）
+#   device/scripts/cc-page-switch-visual.sh --go --p1 display --p2 region --n 8 --bound 800
+#   device/scripts/cc-page-switch-visual.sh --selftest      # 纯离线（解析/判定 + 变异测试）
 #
 # 输出：stdout = `KEY=VALUE`（trials / first_ms_median / first_lo_ms_median / settle_ms_median /
 #       settle_ms_max / sample_ms_median / channel_ms / neg_changes / cleanup / region）；
@@ -43,15 +43,15 @@
 # 前置（不满足一律 rc=3，不盲跑）：设备可达；**没有 `gnome-control-center` 进程**（有 ⇒ 可能用户正在用）；
 #   屏幕已唤醒 + 已解锁（锁屏态下 cc 窗口在锁屏背面：首轮实测两帧逐字节相同，会静默量出「0 变化」）。
 #
-# 设备访问：一律 `scripts/device-ctl`（唯一入口、带设备锁与超时）。设备侧脚本只写 POSIX sh、`put` 到 /tmp。
+# 设备访问：一律 `device/scripts/device-ctl`（唯一入口、带设备锁与超时）。设备侧脚本只写 POSIX sh、`put` 到 /tmp。
 # 已知边界：`grim` 抓帧有固定开销（本机 ~40 ms 起，区域内像素 ~0.2 µs/px），所以分辨率下限 ~40 ms；
 #   要更细得上 wf-recorder/kmsgrab（本机 wf-recorder 未装、kmsgrab 在该 GPU 上取不到帧，2026-12-01 实测）。
 set -uo pipefail
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT" || exit 2
 
-DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
+DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
 DEV_UID=${DEV_UID:-1001}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
 WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
@@ -66,7 +66,7 @@ FRAMES=${VIS_FRAMES:-16}
 WAIT_WINDOW=${CC_WAIT_WINDOW:-15}
 REG_CAP_W=${VIS_REG_W:-320}
 REG_CAP_H=${VIS_REG_H:-260}
-OUT_ROOT=${OUT_ROOT:-$ROOT/out/cc-page-switch-visual}
+OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/cc-page-switch-visual}
 WINDOW_PAT=${CC_WINDOW_PAT:-'org\.gnome\.\(Settings\|ControlCenter\)'}
 S_TIMEOUT=${S_TIMEOUT:-60}
 export S_TIMEOUT
@@ -377,7 +377,7 @@ if [ "$PRE_CC" != 0 ]; then
 	echo "SKIP：设备上已有 $PRE_CC 个 $BIN 进程（pid=$(cc_pids)）（可能用户正在用）⇒ 本脚本不抢它的窗口。" >&2
 	exit 3
 fi
-# 叫醒屏：`scripts/wake-screen.sh` 是**设备侧**脚本（读 /sys/class/drm、用设备上的 ydotool），
+# 叫醒屏：`kernel/power/scripts/wake-screen.sh` 是**设备侧**脚本（读 /sys/class/drm、用设备上的 ydotool），
 # 宿主机直接 `bash` 它只会静默失败（2026-12-01 实测：rc=3 且「出帧=否」，而设备明明亮着）⇒ 一律远程跑
 # 设备上的部署件 `/usr/local/bin/elden-wake`，且必须显式给 XDG_RUNTIME_DIR（ssh 继承的是 /run/user/0，
 # 会让 grim 找不到合成器）。

@@ -2,11 +2,11 @@
 # wd.sh — 主机侧 Waydroid 快捷控制（**每次 <15s 返回，绝不长等待**）
 #
 # 用法：
-#   scripts/wd.sh state            # 设备/容器/网络 全景快照
-#   scripts/wd.sh start            # 后台起容器（立即返回）
-#   scripts/wd.sh stop|session|net|log [n]|elapsed
-#   scripts/wd.sh raw '<cmd>'      # 在设备上执行任意命令
-#   scripts/wd.sh sync             # 同时打印主机侧 repo sync 状态
+#   waydroid/scripts/wd.sh state            # 设备/容器/网络 全景快照
+#   waydroid/scripts/wd.sh start            # 后台起容器（立即返回）
+#   waydroid/scripts/wd.sh stop|session|net|log [n]|elapsed
+#   waydroid/scripts/wd.sh raw '<cmd>'      # 在设备上执行任意命令
+#   waydroid/scripts/wd.sh sync             # 同时打印主机侧 repo sync 状态
 set -u
 TAB=${TABLET:-root@192.168.7.1}
 HERE="$(cd "$(dirname "$0")" && pwd)"

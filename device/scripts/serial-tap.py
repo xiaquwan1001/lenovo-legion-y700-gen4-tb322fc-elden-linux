@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """serial-tap.py — 稳定的设备串口落盘（替代 serial-logger.sh 的 cat 循环）
 
-为什么不用 scripts/serial-logger.sh：那个脚本用 `cat $PORT &` + wait，
+为什么不用 device/scripts/serial-logger.sh：那个脚本用 `cat $PORT &` + wait，
 本机实测在 ttyACM 存在但这端没有数据时会 **open/close 狂抖**（1 秒几十次，
 日志里全是 `===== serial opened/closed =====`，真数据一行没留）。
 原因 = cat 拿到 EOF/HUP 立即退出，循环再用 `sleep 0.3` 重开。
@@ -14,9 +14,9 @@
   * `--quiet-window` 内没数据不打印任何东西（stdout 只报一次状态）。
 
 用法：
-  scripts/serial-tap.py --port /dev/ttyACM0 --out logs/serial-<ts>.log [--baud 115200]
+  device/scripts/serial-tap.py --port /dev/ttyACM0 --out device/logs/serial-<ts>.log [--baud 115200]
   # 后台常驻：
-  nohup python3 scripts/serial-tap.py --out logs/serial-x.log >/tmp/serial-tap.out 2>&1 &
+  nohup python3 device/scripts/serial-tap.py --out device/logs/serial-x.log >/tmp/serial-tap.out 2>&1 &
 停止：kill "$(cat /tmp/serial-tap.pid)"
 """
 import argparse
@@ -50,7 +50,7 @@ def open_raw(port, baud):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", default=os.environ.get("SERIAL_PORT", "/dev/ttyACM0"))
-    ap.add_argument("--out", default="logs/serial-%s.log" % time.strftime("%Y%m%d-%H%M%S"))
+    ap.add_argument("--out", default="device/logs/serial-%s.log" % time.strftime("%Y%m%d-%H%M%S"))
     ap.add_argument("--baud", type=int, default=115200)
     a = ap.parse_args()
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # deploy-sensord-routec-debian.sh — 在 **Debian/glibc 根**上安装路线 C 的 Waydroid sensor HAL
-# （`patches-userland/waydroid-sensord-udp/`），并补齐数据源（ssccli）。
+# （`waydroid/patches/waydroid-sensord-udp/`），并补齐数据源（ssccli）。
 #
 # 为什么需要这个脚本（2026-10-27 实测，PITFALLS #431）：
 #   Alpine 根上的 `/usr/local/bin/waydroid-sensord` 是 **musl 动态**件
@@ -11,27 +11,27 @@
 #   每秒重试 ⇒ Android 永远停在 bootanimation。修法 = 用 glibc 重编同一份源码。
 #
 # 产物来源（优先顺序）：
-#   1. `out/sensord-host/waydroid-sensord-udp` —— 主机 arm64 chroot 产物
-#      （`sudo bash scripts/host-arm64-chroot.sh --build-sensord`；**可重现，目标根不留 dev 包**）
+#   1. `device/out/sensord-host/waydroid-sensord-udp` —— 主机 arm64 chroot 产物
+#      （`sudo bash device/scripts/host-arm64-chroot.sh --build-sensord`；**可重现，目标根不留 dev 包**）
 #   2. 目标根就地 `make`（需要 libgbinder-dev/libglibutil-dev/libglib2.0-dev/g++/make/pkg-config）
 #
 # 数据源：`ssccli` 在 Debian 的 **libssc-bin** 包里（`libssc2` 只有库，没有 CLI）⇒
 #   少了它 `ssc-udp-relay` 会 `FATAL: ssccli not found` 每 5 s 退一次。
 #
 # 用法：
-#   bash scripts/deploy-sensord-routec-debian.sh                  # 默认 TARGET=root@192.168.7.1
-#   SKIP_BUILD=1 bash scripts/deploy-sensord-routec-debian.sh     # 只用设备上已有的 /root/sensord-routeC 产物
-#   HOST_ART=/path/to/binary bash scripts/deploy-sensord-routec-debian.sh
+#   bash kernel/sensors/scripts/deploy-sensord-routec-debian.sh                  # 默认 TARGET=root@192.168.7.1
+#   SKIP_BUILD=1 bash kernel/sensors/scripts/deploy-sensord-routec-debian.sh     # 只用设备上已有的 /root/sensord-routeC 产物
+#   HOST_ART=/path/to/binary bash kernel/sensors/scripts/deploy-sensord-routec-debian.sh
 #
 # 回退：设备上 `mv /usr/local/bin/waydroid-sensord{.musl.bak,}` 或删掉该文件 ——
 #       Waydroid 下次起容器会回退到 stub HAL（无传感器，但能开机）。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 TARGET=${TARGET:-root@192.168.7.1}
 SSH_OPTS=${SSH_OPTS:--o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null}
-SRC=$ROOT/patches-userland/waydroid-sensord-udp
+SRC=$ROOT/waydroid/patches/waydroid-sensord-udp
 SKIP_BUILD=${SKIP_BUILD:-0}
-HOST_ART=${HOST_ART:-$ROOT/out/sensord-host/waydroid-sensord-udp}
+HOST_ART=${HOST_ART:-$ROOT/device/out/sensord-host/waydroid-sensord-udp}
 
 say() { printf '[sensord-debian] %s\n' "$*"; }
 # shellcheck disable=SC2086

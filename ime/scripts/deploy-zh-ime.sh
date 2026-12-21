@@ -15,7 +15,7 @@
 #   2) sm.puri.OSK0 有 owner，Visible 可读，SetVisible(false/true) 能来回切
 #   3) 注入 "nihao" → 候选出现 → 注入 "1" → 上屏「你好」（GTK 测试窗）
 #
-# 用法：bash scripts/deploy-zh-ime.sh [--no-verify]
+# 用法：bash ime/scripts/deploy-zh-ime.sh [--no-verify]
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 SRC=${SRC:-$HERE/../patches-userland/zh-ime}

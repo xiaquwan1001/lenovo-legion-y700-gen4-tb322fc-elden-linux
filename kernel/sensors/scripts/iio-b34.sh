@@ -2,13 +2,13 @@
 # iio-b34.sh — B34（iio-sensor-proxy 疑似忙等 + SEGV）一手取证宿主入口：check / arm / status / capture / collect / disarm
 #
 # 用法：
-#   scripts/iio-b34.sh check           只读体检（设备态/工具/空间/coredump/既有日志线索）→ out/iio-b34/check-<ts>.log
+#   scripts/iio-b34.sh check           只读体检（设备态/工具/空间/coredump/既有日志线索）→ device/out/iio-b34/check-<ts>.log
 #   scripts/iio-b34.sh arm --yes       上机布设（systemd-coredump+gdb+strace、采样 timer、正/负对照、受控重启代理）
 #     --dry-run                        只打印将做的动作，不写设备
 #     --pkg-dir <dir>                  设备离线时用本地预下载的 arm64 .deb 目录（dpkg -i）
 #   scripts/iio-b34.sh status          只读看当前 proxy CPU、采样 timer、事件与 coredump
 #   scripts/iio-b34.sh capture         手工触发一次现场快照（设备侧 /usr/local/sbin/iio-b34-snapshot manual）
-#   scripts/iio-b34.sh collect         拉回 /var/lib/iio-b34 + 二进制/库 + iio coredump 到 out/iio-b34/collect-<ts>/
+#   scripts/iio-b34.sh collect         拉回 /var/lib/iio-b34 + 二进制/库 + iio coredump 到 device/out/iio-b34/collect-<ts>/
 #   scripts/iio-b34.sh disarm [--yes]  停用采样 timer（保留 /var/lib/iio-b34 证据；不改 core_pattern）
 #   scripts/iio-b34.sh --selftest      离线自检（fixture 假 /proc + 桩，绝不碰设备）
 #

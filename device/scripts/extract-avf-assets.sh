@@ -9,14 +9,14 @@
 # 依赖：debugfs（e2fsprogs）、unzip。全程只读源镜像，不写 /mnt。
 #
 # 用法:
-#   scripts/extract-avf-assets.sh                  # 默认源镜像 + 默认输出 backup/avf
-#   IMG=/path/system.img OUT=/path/avf scripts/extract-avf-assets.sh
+#   device/scripts/extract-avf-assets.sh                  # 默认源镜像 + 默认输出 device/backup/avf
+#   IMG=/path/system.img OUT=/path/avf device/scripts/extract-avf-assets.sh
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 ROOT=$PWD
 
 IMG=${IMG:-/mnt/Samsung/l2/system_a.pristine.img}
-OUT=${OUT:-$ROOT/backup/avf}
+OUT=${OUT:-$ROOT/device/backup/avf}
 APEX_SRC=/system/apex/com.android.virt.apex
 
 [ -r "$IMG" ] || { echo "!! 源镜像不可读: $IMG" >&2; exit 1; }

@@ -3,18 +3,18 @@
 #
 # 背景：Q24 一直只说「掉电/不断电」，从没有过**可比较的速率**。
 #   Q24（DPMS 熄屏）与本实验（整机 suspend）是两个子系统，不得互相顶替
-#   （`archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md` §1.3）。
+#   （`kernel/power/archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md` §1.3）。
 #   本脚本给 suspend 分支一个硬指标：%SOC 变化 / 小时 + boot_id 是否变 + 唤醒后栈是否还在。
 #
 # 前置：
 #   · 内核必须支持 suspend（/sys/power/state 含 mem）。在机 vk127 是 `CONFIG_SUSPEND=n`，
-#     先解决 vk128/vk129 启动即死（scripts/suspend-boot-panic-capture.sh）。
+#     先解决 vk128/vk129 启动即死（kernel/power/scripts/suspend-boot-panic-capture.sh）。
 #   · 电池须**不在充电**（否则是充电曲线不是放电率）。脚本会先检查并拒绝跑。
 #
 # 用法：
-#   scripts/suspend-drain-rate.sh                 # 默认 30 分钟窗口
-#   scripts/suspend-drain-rate.sh 60              # 60 分钟
-#   scripts/suspend-drain-rate.sh 30 --no-camera  # 对照：不加载相机栈
+#   kernel/power/scripts/suspend-drain-rate.sh                 # 默认 30 分钟窗口
+#   kernel/power/scripts/suspend-drain-rate.sh 60              # 60 分钟
+#   kernel/power/scripts/suspend-drain-rate.sh 30 --no-camera  # 对照：不加载相机栈
 #
 # 判据：
 #   · boot_id 全程不变 = 没复位（Q24 签名不成立）
@@ -23,15 +23,15 @@
 #
 # 纪律：idle-delay 置 0 以免会话层抢先熄屏干扰；窗口内不跑任何重编译（#302 过热）。
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 MIN=${1:-30}
 shift || true
 CAM=1
 for a in "$@"; do case "$a" in --no-camera) CAM=0;; esac; done
 DEV=${DEV:-root@192.168.7.1}
 TS=$(date +%Y%m%d-%H%M%S)
-LOG=$ROOT/logs/suspend-drain-$TS.log
-mkdir -p "$ROOT/logs"
+LOG=$ROOT/device/logs/suspend-drain-$TS.log
+mkdir -p "$ROOT/device/logs"
 exec > >(tee -a "$LOG") 2>&1
 
 SSH() { timeout 25 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=8 -o BatchMode=yes "$DEV" "$@" 2>/dev/null; }
@@ -49,7 +49,7 @@ echo "-- /sys/power/state = '${STATE:-<空>}'"
 case "$STATE" in
 	*mem*) : ;;
 	*) echo "❌ 内核不支持 suspend（state 为空）。先解决 vk128/vk129 启动即死："
-	   echo "   scripts/suspend-boot-panic-capture.sh --arm vk129"
+	   echo "   kernel/power/scripts/suspend-boot-panic-capture.sh --arm vk129"
 	   exit 2;;
 esac
 
@@ -99,7 +99,7 @@ echo "-- 等待 ${MIN} 分钟（$(date '+%H:%M:%S') → $(date -d "+${MIN} min" 
 sleep $((MIN * 60))
 
 # --- 4. 唤醒 ---
-# ★ 2026-10-20 实测（archive/20261219-reports-old/t9-rtc-wake-limit-20261020.md）：
+# ★ 2026-10-20 实测（kernel/power/archive/20261219-reports-old/t9-rtc-wake-limit-20261020.md）：
 #   RTC wakealarm / rtcwake **唤不醒 s2idle**（挂了 6+ 分钟没醒）。
 #   ⇒ 唤醒只能人工按电源键。脚本在这里明确等待并提示，不做静默超时。
 echo

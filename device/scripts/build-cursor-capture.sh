@@ -1,21 +1,21 @@
 #!/bin/bash
-# build-cursor-capture.sh — build tools/cursor-capture (T127 G4-a).
+# build-cursor-capture.sh — build device/scripts/tools/cursor-capture (T127 G4-a).
 #
-#   scripts/build-cursor-capture.sh          # host build → tools/cursor-capture
-#   scripts/build-cursor-capture.sh --cross  # aarch64 → out/tools-r79/cursor-capture
+#   device/scripts/build-cursor-capture.sh          # host build → device/scripts/tools/cursor-capture
+#   device/scripts/build-cursor-capture.sh --cross  # aarch64 → device/out/tools-r79/cursor-capture
 #
-# Sources: tools/cursor-capture.c + wayland-scanner codegen from the *installed*
+# Sources: device/scripts/tools/cursor-capture.c + wayland-scanner codegen from the *installed*
 # wayland-protocols (staging/ext-image-capture-source-v1.xml,
 # staging/ext-image-copy-capture-v1.xml, staging/ext-foreign-toplevel-list-v1.xml
 # — the last one only because ext-image-capture-source references
 # ext_foreign_toplevel_handle_v1_interface; dropping it is an unresolved symbol).
-# Generated code lands in out/gen/cursor-capture/ (regenerated every run).
+# Generated code lands in device/out/gen/cursor-capture/ (regenerated every run).
 set -euo pipefail
-REPO=$(cd "$(dirname "$0")/.." && pwd)
-OUT_HOST="$REPO/tools/cursor-capture"
-OUT_CROSS="$REPO/out/tools-r79/cursor-capture"
-GEN="$REPO/out/gen/cursor-capture"
-SRC="$REPO/tools/cursor-capture.c"
+REPO=$(cd "$(dirname "$0")/../.." && pwd)
+OUT_HOST="$REPO/device/scripts/tools/cursor-capture"
+OUT_CROSS="$REPO/device/out/tools-r79/cursor-capture"
+GEN="$REPO/device/out/gen/cursor-capture"
+SRC="$REPO/device/scripts/tools/cursor-capture.c"
 
 WP_DATADIR=${WP_DATADIR:-$(pkg-config --variable=pkgdatadir wayland-protocols 2>/dev/null || echo /usr/share/wayland-protocols)}
 STAGING="$WP_DATADIR/staging"
@@ -44,7 +44,7 @@ done
 echo "== generated ${#GEN_SRCS[@]} protocol sources in $GEN"
 
 if [ "$CROSS" = 1 ]; then
-	SYSROOT="$REPO/out/sysroot-sid-arm64"
+	SYSROOT="$REPO/device/out/sysroot-sid-arm64"
 	CC=${CC:-aarch64-linux-gnu-gcc}
 	[ -d "$SYSROOT" ] || { echo "FATAL: no sysroot $SYSROOT" >&2; exit 1; }
 	mkdir -p "$(dirname "$OUT_CROSS")"

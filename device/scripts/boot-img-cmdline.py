@@ -10,19 +10,19 @@
 
 用法：
     # 只打印（不改任何文件）
-    python3 scripts/boot-img-cmdline.py out/boot-elden-vk187b.img --show
+    python3 device/scripts/boot-img-cmdline.py device/out/boot-elden-vk187b.img --show
 
     # 生成新镜像（cmdline 在原基础上追加 token）
-    python3 scripts/boot-img-cmdline.py out/boot-elden-vk187b.img \
-        --append "efi=noruntime" -o out/boot-elden-vk187b-noruntime.img
+    python3 device/scripts/boot-img-cmdline.py device/out/boot-elden-vk187b.img \
+        --append "efi=noruntime" -o device/out/boot-elden-vk187b-noruntime.img
 
     # 自检（结构能往返）
-    python3 scripts/boot-img-cmdline.py <img> --verify
+    python3 device/scripts/boot-img-cmdline.py <img> --verify
 
     # 打完整 header/段表（用于前后对照；v2 与 v3/v4 都是同一套输出格式）
-    python3 scripts/boot-img-cmdline.py <img> --dump
+    python3 device/scripts/boot-img-cmdline.py <img> --dump
 
-支持 header v0/v1/v2（走 scripts/mkbootimg.py 重打包）、header v3/v4
+支持 header v0/v1/v2（走 device/scripts/mkbootimg.py 重打包）、header v3/v4
 （AOSP `boot_img_hdr_v3/v4`：无 kernel_addr/ramdisk_addr/second/dtb 字段，
 page 固定 4096，cmdline 在偏移 44、长 1536；v4 另加 signature_size @1580），
 以及 **vendor_boot v3/v4**（`VNDRBOOT`：cmdline 在偏移 28、长 2048，
@@ -38,9 +38,9 @@ v3/v4 与 vendor_boot 的重打包都走「整文件拷贝 + 只改 cmdline 窗�
 
 用法：
     # vendor_boot 同理（magic 自动识别，不需要额外参数）
-    python3 scripts/boot-img-cmdline.py vendor_boot.img --show
-    python3 scripts/boot-img-cmdline.py vendor_boot.img --append "console=ttyGS0" -o out/vendor_boot-ttygs0.img
-    python3 scripts/boot-img-cmdline.py --selftest     # 合成镜像自检（不读任何外部件）
+    python3 device/scripts/boot-img-cmdline.py vendor_boot.img --show
+    python3 device/scripts/boot-img-cmdline.py vendor_boot.img --append "console=ttyGS0" -o device/out/vendor_boot-ttygs0.img
+    python3 device/scripts/boot-img-cmdline.py --selftest     # 合成镜像自检（不读任何外部件）
 
 已知边界：
   * v3/v4 与 vendor_boot 的 cmdline 改动会让原厂 AVB hash descriptor 失配（vbmeta 用 OEM 私钥签名，
@@ -319,7 +319,7 @@ def repack_inplace(p, cmdline, out):
 
 
 def repack(p, cmdline, out):
-    """v3/v4 boot 与 vendor_boot 走等长原地写；v0/v1/v2 调 scripts/mkbootimg.py（不自己实现 v2 header，避免两套代码漂移）。"""
+    """v3/v4 boot 与 vendor_boot 走等长原地写；v0/v1/v2 调 device/scripts/mkbootimg.py（不自己实现 v2 header，避免两套代码漂移）。"""
     if p.get("inplace"):
         repack_inplace(p, cmdline, out)
         return

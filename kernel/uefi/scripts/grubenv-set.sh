@@ -6,9 +6,9 @@
 # grubenv 格式：若干 `key=value\n`，其余用 '#' 填满到 1024 B（GRUB 自己的 save_env 也这么写）。
 #
 # 用法（主机侧）：
-#   scripts/grubenv-set.sh elden_arm=1
-#   scripts/grubenv-set.sh elden_arm=0 elden_grub_log=reset
-#   scripts/grubenv-set.sh --show
+#   kernel/uefi/scripts/grubenv-set.sh elden_arm=1
+#   kernel/uefi/scripts/grubenv-set.sh elden_arm=0 elden_grub_log=reset
+#   kernel/uefi/scripts/grubenv-set.sh --show
 # 可选：DEV=root@192.168.7.1  GRUBENV=/boot/grub/grubenv
 set -uo pipefail
 DEV=${DEV:-root@192.168.7.1}

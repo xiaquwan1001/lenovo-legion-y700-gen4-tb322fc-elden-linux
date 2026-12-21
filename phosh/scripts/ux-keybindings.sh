@@ -11,9 +11,9 @@
 #      **再按**在 MRU 顺序里步进到下一个窗口，`<Shift><Alt>Tab` 反向。
 #
 # 用法：
-#   scripts/ux-keybindings.sh check   # 只读：打印五处现值 + 判定（默认）
-#   scripts/ux-keybindings.sh apply   # 幂等写入设备用户 dconf（经 ssh 以 xuqianhui1001 身份）
-#   scripts/ux-keybindings.sh revert  # 回到发行版默认
+#   phosh/scripts/ux-keybindings.sh check   # 只读：打印五处现值 + 判定（默认）
+#   phosh/scripts/ux-keybindings.sh apply   # 幂等写入设备用户 dconf（经 ssh 以 xuqianhui1001 身份）
+#   phosh/scripts/ux-keybindings.sh revert  # 回到发行版默认
 #
 # 判据（apply 后 check 必须全绿）：
 #   switch-applications          == ['<Super>Tab']                     （不含 <Alt>Tab ⇒ phoc 不抢）
@@ -25,8 +25,8 @@
 #   check 会先看 `/usr/libexec/phosh` 里有没有 `shift-overview-up` 字符串来判这一面。
 # 说明：用户 dconf 优先于任何 gschema override ⇒ 持久化靠本脚本，而不是打包件（重装/重置 dconf 后重跑 apply）。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-. "$ROOT/scripts/lib-ssh.sh" 2>/dev/null || { echo "ux-keybindings: 缺少 scripts/lib-ssh.sh" >&2; exit 2; }
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+. "$ROOT/device/scripts/lib-ssh.sh" 2>/dev/null || { echo "ux-keybindings: 缺少 device/scripts/lib-ssh.sh" >&2; exit 2; }
 DEV_USER=${DEV_USER:-xuqianhui1001}
 DEV_UID=${DEV_UID:-1001}
 

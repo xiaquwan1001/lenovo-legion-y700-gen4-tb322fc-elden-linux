@@ -2,18 +2,18 @@
 # build-vbmeta-b.sh — 重签 b 槽自签 AVB vbmeta（自签链，把 chain `boot` 指向**现役** avb.key）
 #
 # 立此脚本的原因（2026-11-21）：
-#   b 槽 Linux 用「自签 AVB」：`boot_b` 带 hash footer（签 `bootslot-b/avb.key`），
+#   b 槽 Linux 用「自签 AVB」：`boot_b` 带 hash footer（签 `device/bootslot-b/avb.key`），
 #   `vbmeta_b` 带 chain 描述符 `boot` 指向**同一把** key。2026-10-18 换过 key
 #   （旧 `fc1e3b33…` → 现役 `1e54e86e…`），但 `vbmeta_b` 没跟着重签 ⇒ 设备上出现
 #   「顶层 vbmeta 与 boot 的签名 key 都不是我们这把」的不一致（`fastboot boot` 必拒、
 #   槽位启动只能靠 Flags=3 关校验绕过）。本脚本把这条链做成**一个命令可复现**。
 #
 # 用法：
-#   scripts/build-vbmeta-b.sh [--out-dir DIR] [--flags N] [--key KEY] [--boot IMG]
-#   scripts/build-vbmeta-b.sh --check [--out-dir DIR]     # 只验已造件（doctor §26 委托此模式）
+#   device/scripts/build-vbmeta-b.sh [--out-dir DIR] [--flags N] [--key KEY] [--boot IMG]
+#   device/scripts/build-vbmeta-b.sh --check [--out-dir DIR]     # 只验已造件（doctor §26 委托此模式）
 #
-# 默认：out/vbmeta-b/，flags=3（= 现役形态：hashtree + verification 全关），
-#       key=bootslot-b/avb.key，链上件=bootslot-b/boot_b.img。
+# 默认：device/out/vbmeta-b/，flags=3（= 现役形态：hashtree + verification 全关），
+#       key=device/bootslot-b/avb.key，链上件=device/bootslot-b/boot_b.img。
 #
 # 判据（build 与 check 同一套，任一不过即 rc≠0）：
 #   ① 件大小 = 65536（vbmeta_b 分区 64 KiB）；
@@ -26,13 +26,13 @@
 #
 # 安全：本脚本**只造件**，不碰设备。上机刷写/回退命令写在产物 MANIFEST.md 里，由人/编排决定。
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 
-OUTDIR=out/vbmeta-b
+OUTDIR=device/out/vbmeta-b
 FLAGS=3
-KEY=bootslot-b/avb.key
-BOOT=bootslot-b/boot_b.img
+KEY=device/bootslot-b/avb.key
+BOOT=device/bootslot-b/boot_b.img
 MODE=build
 
 die() { echo "[vbmeta-b] $*" >&2; exit 1; }
@@ -50,13 +50,13 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-AVB="python3 $ROOT/tools/avbtool.py"
+AVB="python3 $ROOT/device/scripts/tools/avbtool.py"
 PART_SIZE=65536
 # chain 里 boot 的 rollback slot 沿用原厂 vbmeta_b 的形状（3），不是 0。
 CHAIN_SLOT=3
 
 [ -f "$KEY" ] || die "找不到 key：$KEY"
-[ -f "$ROOT/tools/avbtool.py" ] || die "找不到 tools/avbtool.py"
+[ -f "$ROOT/device/scripts/tools/avbtool.py" ] || die "找不到 device/scripts/tools/avbtool.py"
 
 key_sha1() {
   _tmp=$(mktemp "${TMPDIR:-/tmp}/avbpub.XXXXXX")
@@ -167,7 +167,7 @@ if [ "$MODE" = check ]; then
     check_artifact "$img" || rc=1
   done
   if [ "$found" = 0 ]; then
-    echo "  [warn] $OUTDIR 下没有 vbmeta_b-flags*.img —— 跑 scripts/build-vbmeta-b.sh 造件" >&2
+    echo "  [warn] $OUTDIR 下没有 vbmeta_b-flags*.img —— 跑 device/scripts/build-vbmeta-b.sh 造件" >&2
     exit 2
   fi
   [ "$rc" = 0 ] && echo "[vbmeta-b] --check 全绿" || echo "[vbmeta-b] --check 有 FAIL" >&2
@@ -196,23 +196,23 @@ echo "[vbmeta-b] 造件完成：$OUT"
 check_artifact "$OUT" || die "自检失败（见上）"
 
 # O_DIRECT 硬门（AGENTS 硬规则 12 / A1：本机页缓存污染会让 buffered sha「稳定但错」）
-if [ -f scripts/odirect-sha.py ]; then
-  python3 scripts/odirect-sha.py "$OUT" "$PUBKEY" > "$OUTDIR/SHA256SUMS.tsv"
+if [ -f device/scripts/odirect-sha.py ]; then
+  python3 device/scripts/odirect-sha.py "$OUT" "$PUBKEY" > "$OUTDIR/SHA256SUMS.tsv"
   awk -F'\t' '{print $3"  "$1}' "$OUTDIR/SHA256SUMS.tsv" > "$OUTDIR/SHA256SUMS"
 else
   ( cd "$OUTDIR" && sha256sum "$(basename "$OUT")" "avb.avbpubkey" > SHA256SUMS )
 fi
 
-_revert=backup/vbmeta_b-20261110.img
-if [ -f logs/forensics-20261120-2210/vbmeta_b.img ]; then
-  _inplace='logs/forensics-20261120-2210/vbmeta_b.img'
+_revert=device/backup/vbmeta_b-20261110.img
+if [ -f device/logs/forensics-20261120-2210/vbmeta_b.img ]; then
+  _inplace='device/logs/forensics-20261120-2210/vbmeta_b.img'
 else
-  _inplace='（设备侧 dump，见 logs/forensics-*/vbmeta_b.img）'
+  _inplace='（设备侧 dump，见 device/logs/forensics-*/vbmeta_b.img）'
 fi
 cat > "$OUTDIR/MANIFEST.md" <<EOF
 # b 槽自签 vbmeta（flags=$FLAGS）— 造件账
 
-- 生成器：\`scripts/build-vbmeta-b.sh\`（\`--check\` 可离线复核；doctor §26 委托该模式）
+- 生成器：\`device/scripts/build-vbmeta-b.sh\`（\`--check\` 可离线复核；doctor §26 委托该模式）
 - key：\`$KEY\`（顶层 + chain \`boot:$CHAIN_SLOT\` 共用）公钥 sha1 = \`$KEY_SHA1\`
 - 件：\`$(basename "$OUT")\`，$(stat -c %s "$OUT") B，flags=$FLAGS、rollback 0/0
 - 链上件：\`$BOOT\`（footer key 同为 \`$KEY_SHA1\`）
@@ -227,8 +227,8 @@ cat > "$OUTDIR/MANIFEST.md" <<EOF
 ## 上机（需设备窗口；本脚本不执行）
 
 \`\`\`bash
-# 0) 留现场：设备侧 vbmeta_b 原件（已有一份 logs/forensics-20261120-2210/vbmeta_b.img）
-#    在线判据见 DEVICE/README.md §1.6（EDL 读 / fastboot / ssh 任一中就算在线）
+# 0) 留现场：设备侧 vbmeta_b 原件（已有一份 device/logs/forensics-20261120-2210/vbmeta_b.img）
+#    在线判据见 device/docs/DEVICE/README.md §1.6（EDL 读 / fastboot / ssh 任一中就算在线）
 # 1) 刷前基线
 timeout 15 fastboot getvar current-slot
 # 2) 刷件

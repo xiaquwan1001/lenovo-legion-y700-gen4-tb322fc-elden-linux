@@ -3,12 +3,12 @@
 #                     的**唯一统一实现**（script-redundancy-audit S15 收口，2026-11-13）。
 #
 # 背景：同一动作（把 .ko 弄到设备 /lib/modules/<UTS>）曾有三种互不兼容的实现：
-#   - scripts/mod-loop.sh:73            tar 管道（无备份、无读回）
+#   - device/scripts/mod-loop.sh:73            tar 管道（无备份、无读回）
 #   - scripts/m1-73-modules-overlay.sh  只拷 2 个 .ko 进 cpio overlay（不同产物形态）
-#       ★ 2026-11-23（D5 批 4，archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**已归档** →
-#         archive/scripts-stale-20261123/m1-73-modules-overlay.sh（目标树 build/m1-upstream/clean-tree-73
+#       ★ 2026-11-23（D5 批 4，device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**已归档** →
+#         archive/scripts-stale-20261123/m1-73-modules-overlay.sh（目标树 kernel/cache/build/m1-upstream/clean-tree-73
 #         已不存在 ⇒ 不可执行；真源 = 本脚本）。此处只留历史指针，勿再当活入口。
-#   - scripts/deploy-camera-modules.sh  相机 tar（自备传输/无备份）
+#   - kernel/camera/scripts/deploy-camera-modules.sh  相机 tar（自备传输/无备份）
 # 硬约束（AGENTS.md 项目记忆）：RAM 起新核前必须先部署整套 /lib/modules/<UTS>，否则所有 =m 驱动 defer。
 #
 # 统一口径（本脚本）：
@@ -19,9 +19,9 @@
 #   4) 失败即报非零退码，不回滚（备份留在 /var/tmp 供人工回滚，避免脚本里再写一次设备）。
 #
 # 用法：
-#   scripts/deploy-modules.sh --from <kernel树> [--uts <UTS>] [--modules <mod1,mod2>]
+#   kernel/build/scripts/deploy-modules.sh --from <kernel树> [--uts <UTS>] [--modules <mod1,mod2>]
 #                             [--target root@192.168.7.1] [--no-verify]
-#   KDIR=build/daily scripts/deploy-modules.sh        # 等价 --from $KDIR
+#   KDIR=kernel/cache/build/daily kernel/build/scripts/deploy-modules.sh        # 等价 --from $KDIR
 #
 # 两种「不直连设备」的形态（B13 §2，2026-11-17：把 4 处重复的传输实现收进这里）：
 #   --stage <dir>     只在本地做 staging：`make modules_install` 到 <dir> 并打 tar，**不碰设备**；
@@ -29,9 +29,9 @@
 #   --bundle <tar>    部署**已打好的** tar.gz（不做本地构建；需 --uts）；
 #                     deploy-camera-modules.sh / mod-loop.sh 都单向调用它 ⇒ 传输/备份/读回只有一份实现
 #
-# 纪律：写设备侧；先 scripts/device-lock.sh 串行（调用方负责，或加 --lock 让本脚本自取）。
+# 纪律：写设备侧；先 device/scripts/device-lock.sh 串行（调用方负责，或加 --lock 让本脚本自取）。
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 FROM=""; UTS=""; MODULES=""; TARGET=${TAB:-root@192.168.7.1}; VERIFY=1; LOCK=0
 STAGE_DIR=""; BUNDLE=""
 while [ $# -gt 0 ]; do
@@ -55,7 +55,7 @@ else
 	[ -n "$FROM" ] || FROM=${KDIR:-}
 	[ -n "$FROM" ] || { echo "usage: $0 --from <kernel树> [--uts <UTS>] [--target user@host] | --stage <dir> | --bundle <tar> --uts <UTS>" >&2; exit 2; }
 	FROM=$(cd "$FROM" && pwd)
-	. "$ROOT/scripts/env-build.sh"
+	. "$ROOT/device/scripts/env-build.sh"
 	KDIR="$FROM"
 	# UTS：显式 > --from 树推导（与 mod-loop.sh 同法）
 	[ -n "$UTS" ] || UTS=$(make -s -C "$KDIR" ARCH=arm64 kernelrelease)

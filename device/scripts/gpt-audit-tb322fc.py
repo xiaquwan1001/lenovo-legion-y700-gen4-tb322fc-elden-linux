@@ -6,9 +6,9 @@
 （`super`/`userdata` 被改名、多出 `linux17`/`eldenesp`）、LUN4 有 22 个分区属性字节非 stock。
 
 用法：
-  python3 scripts/gpt-audit-tb322fc.py \
+  python3 device/scripts/gpt-audit-tb322fc.py \
       --dev reports/artifacts/bl-stuck-20261118/edl-read \
-      --stock ~/文档/TB322FC_15.10.259
+      --stock ~/y700-elden/device/backup/official-rom-15.10.259
 
 输入：`--dev` 目录下 `gpt<N>-primary.bin`（每份 24576 B = LUN 的 LBA0..5，4096 B 扇区）；
      `--stock` 目录下 `gpt_main<N>.bin`（官方包原样）。

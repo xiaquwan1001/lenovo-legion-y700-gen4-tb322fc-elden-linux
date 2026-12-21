@@ -16,9 +16,9 @@
 #   （`phosh-osk-stub.c:221-238`）⇒ 收到 activate 也不弹。重建根后该项是默认 false。
 #
 # 用法：
-#   scripts/ime-single-stack.sh            # = --check（只读）
-#   scripts/ime-single-stack.sh --apply    # 收敛成单栈（幂等；可 --rollback）
-#   scripts/ime-single-stack.sh --rollback # 回到老路（fcitx5 自启 + focusd + 图钉/指示器）
+#   ime/scripts/ime-single-stack.sh            # = --check（只读）
+#   ime/scripts/ime-single-stack.sh --apply    # 收敛成单栈（幂等；可 --rollback）
+#   ime/scripts/ime-single-stack.sh --rollback # 回到老路（fcitx5 自启 + focusd + 图钉/指示器）
 #
 # 判据（--check 全绿 = 单栈成立）：
 #   C1 `screen-keyboard-enabled` = true            （OSK 能弹的硬前提）
@@ -296,9 +296,9 @@ fi
 echo
 if [ "$fail" -eq 0 ]; then
 	echo "结果: 单栈成立（FAIL=0 SKIP=$skipn；SKIP = 本机 schema 没有该键的 N/A 判据）"
-	# archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #12：判据强度不变（仍靠人看），只把文字拆成
+	# device/archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #12：判据强度不变（仍靠人看），只把文字拆成
 	# 「机器旁证 + 人看判据」两行。机器那一条只能证 wlrctl 里存在 toplevel，**不等于**按键链通。
-	echo "机器部分（旁证，非判据升级）：scripts/device-ctl unlock && scripts/device-ctl assert-window 'osk|OSK'"
+	echo "机器部分（旁证，非判据升级）：device/scripts/device-ctl unlock && device/scripts/device-ctl assert-window 'osk|OSK'"
 	echo "  ★这只证 osk toplevel 在（wlrctl list 命中），不证键盘真弹出、也不证按键进入应用 —— 输入框不收键 / 候选窗不出，它照样 PASS"
 	echo "人看部分（判据本体）：点任意输入框（Firefox 地址栏最省事）→ 键盘应弹出；打 nihao 应出候选。"
 	exit 0

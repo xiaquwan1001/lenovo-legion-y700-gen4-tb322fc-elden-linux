@@ -5,9 +5,9 @@
 落进仓库便于复跑。token 与账号状态都由应用自己持有，本脚本只读 token 文件、不打印内容。
 
 用法：
-  scripts/coolapk-publish.py health
-  scripts/coolapk-publish.py publish <message-file> [--image PATH]... [--request-id ID]
-  scripts/coolapk-publish.py detail <feedId>
+  device/scripts/coolapk-publish.py health
+  device/scripts/coolapk-publish.py publish <message-file> [--image PATH]... [--request-id ID]
+  device/scripts/coolapk-publish.py detail <feedId>
 
 纪律（沿用 2026-11-23）：每篇间隔 >60 s；正文里每个数字必须能指回仓库里的报告。
 应用未运行时会连接失败 —— 请先在虚拟显示器上启动（见规则 16）：Xvfb :99 & DISPLAY=:99 coolapk_desktop

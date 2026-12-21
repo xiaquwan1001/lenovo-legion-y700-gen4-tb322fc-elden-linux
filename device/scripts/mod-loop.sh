@@ -1,5 +1,5 @@
 #!/bin/bash
-# 收口指针（script-redundancy-audit S15，2026-11-13）：设备侧整目录部署的统一实现 = scripts/deploy-modules.sh
+# 收口指针（script-redundancy-audit S15，2026-11-13）：设备侧整目录部署的统一实现 = kernel/build/scripts/deploy-modules.sh
 #       （带备份 + 读回校验）；本脚本是历史/专用形态（模块热载循环），新代码勿复制其传输逻辑。
 
 # mod-loop.sh — the fast iteration ring: rebuild ONE module dir, push it, reload
@@ -7,25 +7,25 @@
 #
 # Requires the target driver to be built as a module (=m).  If it is =y, this
 # script refuses and tells you to flip the tristate (see patches/fragment-modular*.config;
-# 日常线已应用 v1+v2 两层，快照 patches/config-vk163-modular-v2-20261026).
+# 日常线已应用 v1+v2 两层，快照 kernel/build/patches/config-vk163-modular-v2-20261026).
 #
 # usage:
-#   scripts/mod-loop.sh sound/soc/qcom            # build dir, push, reload all its .ko
-#   scripts/mod-loop.sh drivers/bluetooth --no-reload
-#   scripts/mod-loop.sh sound/soc/codecs --reload snd-soc-wcd939x
-#   scripts/mod-loop.sh drivers/foo --bootstrap    # 设备 KV != 树 KV 时：编内核+全模块、零写盘
+#   device/scripts/mod-loop.sh sound/soc/qcom            # build dir, push, reload all its .ko
+#   device/scripts/mod-loop.sh drivers/bluetooth --no-reload
+#   device/scripts/mod-loop.sh sound/soc/codecs --reload snd-soc-wcd939x
+#   device/scripts/mod-loop.sh drivers/foo --bootstrap    # 设备 KV != 树 KV 时：编内核+全模块、零写盘
 #                                                  # fastboot boot 匹配内核、推全模块，再热载
-#   scripts/mod-loop.sh drivers/foo --allow-mismatch  # 不匹配也强上（vermagic 不符则 modprobe 必败）
+#   device/scripts/mod-loop.sh drivers/foo --allow-mismatch  # 不匹配也强上（vermagic 不符则 modprobe 必败）
 #
 # Env: TAB=root@192.168.7.1, ROOT=<repo>, RAMDISK_KIND=<full|rootfs>（--bootstrap 用）
 set -euo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
-OUT=${OUT:-$ROOT/out}
-. "$ROOT/scripts/env-build.sh"
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+OUT=${OUT:-$ROOT/device/out}
+. "$ROOT/device/scripts/env-build.sh"
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o StrictHostKeyChecking=no -o ConnectTimeout=8 $TAB"
 
-# --- device lock (serialize across concurrent agents; see scripts/device-lock.sh) ---
+# --- device lock (serialize across concurrent agents; see device/scripts/device-lock.sh) ---
 . "$(dirname "$0")/lib-device-lock.sh"
 device_lock_acquire
 
@@ -43,7 +43,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$DIR" ] || { echo "usage: mod-loop.sh <module-dir-relative-to-kernel-root> [--bootstrap|--allow-mismatch]" >&2; exit 2; }
 DIR=${DIR#"$KDIR/"}
-DIR=${DIR#"$ROOT/linux/"}
+DIR=${DIR#"$ROOT/kernel/linux/"}
 
 # --bootstrap：设备未跑本树内核时，构建内核+全模块 → 零写盘 fastboot boot → 推全模块。
 # 使“一个驱动改一次 = 30 s 热载”真正对日常可用（否则每次都得先手动编内核+重启）。
@@ -54,14 +54,14 @@ bootstrap_kernel() {
 	echo "[mod] --bootstrap：构建树内核（KV=$KV）+ 全模块"
 	kbuild Image.gz dtbs
 	kbuild modules
-	VERSION=modloop-dev RAMDISK_KIND="$rk" bash "$ROOT/scripts/build-boot.sh" || {
-		echo "[mod] build-boot.sh 失败（内核闸门？见 scripts/assert-kernel-sane.sh）" >&2; exit 1; }
+	VERSION=modloop-dev RAMDISK_KIND="$rk" bash "$ROOT/device/scripts/build-boot.sh" || {
+		echo "[mod] build-boot.sh 失败（内核闸门？见 device/scripts/assert-kernel-sane.sh）" >&2; exit 1; }
 	# 2026-11-09 PITFALLS #584：先落变量再判断（`| grep -q` 的 SIGPIPE 会打断 fastboot 通道）
 	_fbd=$(timeout 8 fastboot devices 2>/dev/null)
 	if [ -z "$_fbd" ]; then
 		echo "[mod] --bootstrap 需要设备在 fastboot（fastboot boot 零写盘）。" >&2
 		echo "      镜像已就绪：$img" >&2
-		echo "      手动：fastboot boot $img   或   scripts/to-fastboot.sh --boot $img" >&2
+		echo "      手动：fastboot boot $img   或   device/scripts/to-fastboot.sh --boot $img" >&2
 		exit 1
 	fi
 	echo "[mod] fastboot boot $img"
@@ -72,7 +72,7 @@ bootstrap_kernel() {
 	# B13 §2（2026-11-17）：整套模块的传输不再自带一份实现 —— 交给 deploy-modules.sh
 	# （--from 模式 = modules_install + 备份 + 解包 + depmod + 读回校验）。
 	# 不传 --lock：本脚本已持 device_lock，再取会自锁死。
-	bash "$ROOT/scripts/deploy-modules.sh" --from "$KDIR" --uts "$KV" --target "$TAB"
+	bash "$ROOT/kernel/build/scripts/deploy-modules.sh" --from "$KDIR" --uts "$KV" --target "$TAB"
 	RUNKV=$($SSH 'uname -r' 2>/dev/null || true)
 	echo "[mod] bootstrap 完成，device KV=${RUNKV:-?}"
 }
@@ -89,9 +89,9 @@ if [ -n "$RUNKV" ] && [ "$RUNKV" != "$KV" ]; then
 		else
 			echo "[mod] REFUSING: device runs $RUNKV but tree builds $KV (vermagic mismatch)." >&2
 			echo "      热载要求设备跑本棵树的树内内核。任选：" >&2
-			echo "        scripts/mod-loop.sh $DIR --bootstrap        # 自动编内核+全模块，fastboot 零写盘引导后热载" >&2
-			echo "        scripts/iterate.sh kernel --boot            # 手动全量内核→引导" >&2
-			echo "        scripts/mod-loop.sh $DIR --allow-mismatch   # 明知 vermagic 不符也强上（仅诊断）" >&2
+			echo "        device/scripts/mod-loop.sh $DIR --bootstrap        # 自动编内核+全模块，fastboot 零写盘引导后热载" >&2
+			echo "        device/scripts/iterate.sh kernel --boot            # 手动全量内核→引导" >&2
+			echo "        device/scripts/mod-loop.sh $DIR --allow-mismatch   # 明知 vermagic 不符也强上（仅诊断）" >&2
 			exit 1
 		fi
 	fi
@@ -118,7 +118,7 @@ fi
 if [ -z "$KO_LIST" ]; then
 	echo "[mod] ❌ no .ko for $DIR under $KDIR/$DIR" >&2
 	echo "      若本应= y 到内核里（非模块），就没东西可热载：把 tristate 翻成 =m：" >&2
-	echo "        FRAG=\"patches/fragment-modular.config patches/fragment-modular-v2.config\" SNAP=patches/config-<snap> scripts/apply-kernel-fragment.sh" >&2
+	echo "        FRAG=\"kernel/build/patches/fragment-modular.config kernel/build/patches/fragment-modular-v2.config\" SNAP=kernel/build/patches/config-<snap> device/scripts/apply-kernel-fragment.sh" >&2
 	echo "      若是刚改完 .config 导致 modules.order 丢失：先跑一遍全量 'make modules'。" >&2
 	exit 1
 fi
@@ -140,7 +140,7 @@ TAR=$(mktemp --suffix=.tar.gz); trap 'rm -rf "$STAGE" "$TAR"' EXIT
 
 echo "[mod] uploading to /lib/modules/$KV (via deploy-modules.sh --bundle) ..."
 # B13 §2：传输/备份/depmod/读回只存在于 deploy-modules.sh 一份（本脚本只管 staging 形态 = updates/）
-bash "$ROOT/scripts/deploy-modules.sh" --bundle "$TAR" --uts "$KV" --target "$TAB"
+bash "$ROOT/kernel/build/scripts/deploy-modules.sh" --bundle "$TAR" --uts "$KV" --target "$TAB"
 
 [ "$DO_RELOAD" = 1 ] || { echo "[mod] --no-reload → staged only"; exit 0; }
 

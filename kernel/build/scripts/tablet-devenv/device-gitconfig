@@ -1,6 +1,6 @@
 # ~/.gitconfig（设备侧，两账户各一份）
-# 真源：scripts/tablet-devenv/device-gitconfig（2026-12-19 入仓；部署入口 scripts/deploy-tablet-devenv.sh）
-# 出处：DEVICE/dev-terminal.md §2b / §5（「拷主机 .gitconfig 会带进主机专属 credential helper
+# 真源：kernel/build/scripts/tablet-devenv/device-gitconfig（2026-12-19 入仓；部署入口 device/scripts/deploy-tablet-devenv.sh）
+# 出处：device/docs/DEVICE/dev-terminal.md §2b / §5（「拷主机 .gitconfig 会带进主机专属 credential helper
 #       `-pifile`/`-keyring`/`-oauth-refresh`/`-glab`，路径在平板上不存在 ⇒ 必须删掉，
 #       只留 `!/usr/bin/gh auth git-credential` + 平板版 git-credential-glab」）。
 # 与主机 .gitconfig 的差量（只留平板真有的件）：

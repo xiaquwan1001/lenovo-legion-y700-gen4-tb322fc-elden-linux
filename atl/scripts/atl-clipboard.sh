@@ -9,14 +9,14 @@
 # 用「同 APK、同 profile、只差 ATL 前缀」的单变量 A/B + 阴性对照机判。
 #
 # 用法：
-#   scripts/atl-clipboard.sh --build-prefix  # 从基线树 + 补丁重编 api-impl.jar / libtranslation_layer_main.so 成新前缀
-#   scripts/atl-clipboard.sh --build         # 编两枚探针 APK（probe / blank）
-#   scripts/atl-clipboard.sh --run           # 跑三臂（clip-baseline / clip-fixed / clip-blank）
-#   scripts/atl-clipboard.sh --all           # build-prefix + build + run
-#   scripts/atl-clipboard.sh --self-test     # 全离线自检（判据正/负对照 + 坏值必红 + 臂契约 + 单变量）
-#   选项：-o/--out <目录>（默认 out/atl-clipboard-<UTC日期>）
-#         --base-prefix <未修前缀>（默认 out/atl-offset-size-20261214/prefix）
-#         --base-tree <基线 ATL 源树>（默认 out/atl-r96/src/android_translation_layer）
+#   atl/scripts/atl-clipboard.sh --build-prefix  # 从基线树 + 补丁重编 api-impl.jar / libtranslation_layer_main.so 成新前缀
+#   atl/scripts/atl-clipboard.sh --build         # 编两枚探针 APK（probe / blank）
+#   atl/scripts/atl-clipboard.sh --run           # 跑三臂（clip-baseline / clip-fixed / clip-blank）
+#   atl/scripts/atl-clipboard.sh --all           # build-prefix + build + run
+#   atl/scripts/atl-clipboard.sh --self-test     # 全离线自检（判据正/负对照 + 坏值必红 + 臂契约 + 单变量）
+#   选项：-o/--out <目录>（默认 device/out/atl-clipboard-<UTC日期>）
+#         --base-prefix <未修前缀>（默认 device/out/atl-offset-size-20261214/prefix）
+#         --base-tree <基线 ATL 源树>（默认 device/out/atl-r96/src/android_translation_layer）
 #         --prefix <已修前缀>（默认 <out>/prefix）
 #         -p/--profile <profile>（默认 lob-remake）
 #         -t/--timeout <秒>（默认 40）
@@ -25,15 +25,15 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
-PATCH_DIR="$REPO_ROOT/patches-userland/atl-clipboard-20261215"
+PATCH_DIR="$REPO_ROOT/atl/patches/atl-clipboard-20261215"
 PATCH="$PATCH_DIR/0001-clipboard-read-path.patch"
 PROBE_DIR="$PATCH_DIR/probe"
-ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
-OUT="${ATL_CLIP_OUT:-$REPO_ROOT/out/atl-clipboard-$UTC_DATE}"
-BASE_PREFIX="${ATL_CLIP_BASE_PREFIX:-$REPO_ROOT/out/atl-offset-size-20261214/prefix}"
-BASE_TREE="${ATL_CLIP_BASE_TREE:-$REPO_ROOT/out/atl-r96/src/android_translation_layer}"
+ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
+OUT="${ATL_CLIP_OUT:-$REPO_ROOT/device/out/atl-clipboard-$UTC_DATE}"
+BASE_PREFIX="${ATL_CLIP_BASE_PREFIX:-$REPO_ROOT/device/out/atl-offset-size-20261214/prefix}"
+BASE_TREE="${ATL_CLIP_BASE_TREE:-$REPO_ROOT/device/out/atl-r96/src/android_translation_layer}"
 SDK="${ATL_PROBE_SDK:-$HOME/android-dev/sdk}"
 pick_build_tools() {
   local d best=""
@@ -229,7 +229,7 @@ do_build_prefix() {
   [ -x "$ART_OUT/bin/dx" ] || die_env "缺 art 的 dx: $ART_OUT/bin/dx"
   mkdir -p "$OUT" || die_env "建不了 $OUT"
 
-  # 1) 源树：从基线树复制一份（基线只读），去掉照抄过来的 build/（里面记着旧绝对路径）
+  # 1) 源树：从基线树复制一份（基线只读），去掉照抄过来的 kernel/cache/build/（里面记着旧绝对路径）
   if [ ! -d "$TREE/src/api-impl" ]; then
     log "复制基线源树 → $TREE"
     mkdir -p "$(dirname "$TREE")" || die_env "建不了 $(dirname "$TREE")"
@@ -264,8 +264,8 @@ do_build_prefix() {
     export PATH="$jvm/bin:$ART_OUT/bin:$PREFIX/bin:$PREFIX/pkgroot/usr/bin:$PATH"
     export PKG_CONFIG_PATH="$PC_DIR:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig"
     export LDFLAGS="-L$PREFIX/lib/x86_64-linux-gnu -L$PREFIX/pkgroot/usr/lib/x86_64-linux-gnu"
-    if [ ! -f build/build.ninja ]; then
-      # 没配完的 build/（例如先前的 meson setup 中途失败）直接清掉重配
+    if [ ! -f kernel/cache/build/build.ninja ]; then
+      # 没配完的 kernel/cache/build/（例如先前的 meson setup 中途失败）直接清掉重配
       [ -d build ] && rm -rf build
       meson setup build --prefix="$PREFIX" \
         -Dc_args="-I$PREFIX/pkgroot/usr/include" \
@@ -441,7 +441,7 @@ run_one() { # $1=arm
   log "跑 $arm（apk=$(basename "$apk") prefix=$prefix profile=$PROFILE timeout=${TIMEOUT}s）→ $rundir"
   ( ATL_PREFIX="$prefix" ATL_P2_OUT="$rundir" \
       timeout -k 10 $((TIMEOUT + 45)) \
-      bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run -t "$TIMEOUT" -p "$PROFILE" "$apk" \
+      bash "$REPO_ROOT/atl/scripts/atl-sandbox.sh" --run -t "$TIMEOUT" -p "$PROFILE" "$apk" \
       > "$rundir/sandbox.out" 2>&1 ) &
   local run_pid=$!
   host_clip_poll "$rundir/host-clipboard.tsv" "14 20 26 32" &

@@ -14,9 +14,9 @@ grow `userdata` back to `last_usable` and delete the `linux*` partition.
   两道门都过后 build 会打印 §device 段（含写前读回门 + 写后读回校验），照那段执行。
 
 Usage:
-  M=env-pass/gpt-20261002/gpt_primary.bin; B=env-pass/gpt-20261002/gpt_backup.bin
+  M=device/env-pass/gpt-20261002/gpt_primary.bin; B=device/env-pass/gpt-20261002/gpt_backup.bin
   python3 gpt-restore-tb322fc.py build --main "$M" --backup "$B" \
-      --out-prefix env-pass/gpt-20261002/restore \
+      --out-prefix device/env-pass/gpt-20261002/restore \
       --expect-fingerprint "$(sha256sum "$M" | cut -d' ' -f1),$(sha256sum "$B" | cut -d' ' -f1)"
   python3 gpt-restore-tb322fc.py list --main "$M"      # 只读列出分区
 """
@@ -26,7 +26,7 @@ SECTOR = 4096
 
 # ---- TB322FC LUN0 期望表指纹（fail-closed 门，审计批 3）-------------------------------
 # 实测来源：2026-11-20 EDL 只读 dump
-#   backup/HA2EXB0E-16+512/edl-20261120-2235/gpt0-{primary,backup}.bin
+#   device/backup/HA2EXB0E-16+512/edl-20261120-2235/gpt0-{primary,backup}.bin
 # 与另外 5 份 LUN0 dump（uefi-edl-read-20261101 / edl-20261120-2208 / android-slim-v3-20261119 /
 # live-gpt0-20261120 / lun0-20261121）的**核心 15 条几何逐条一致**（core_fp 同为 4d00c64e…）。
 # 指纹只锁「分区名 / 起始与结束 LBA（=大小）/ 条目数 / 条目区几何」，**不含 A/B 属性字节**

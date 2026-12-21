@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen-pinyin-aux.py — 给 elden-pinyin-completer 生成「音节切分 + 词频」辅助索引（aux）。
 
-为什么需要（2026-12-02，`archive/20261219-reports-old/ime-candidates-sjd-20261202.md`）：
+为什么需要（2026-12-02，`ime/archive/20261219-reports-old/ime-candidates-sjd-20261202.md`）：
 `shards/<首字母>.json` 只有「整串全拼 → 词」和**同一 key 内**的词频序，缺两样东西：
   · **音节边界**：`shouji` 要切成 `shou ji` 才能做简拼（`sj` ↔ 收集/涉及/数据），
     CC-CEDICT 生成器里本来有边界但没落盘；
@@ -13,7 +13,7 @@
 
 **词频**却不能用 rime 的那两份：实测 rime 预设词表缺现代常用词（`数据`/`手机`/`时间`/`实际`/`世纪`
 全是 0，`世界` 却有 84532）⇒ 带 `--freq` 时以现代词频表为准（jieba `dict.txt` 形状 `词 频次 词性`，
-与 `scripts/gen-pinyin-lexicon.py --freq` 同一份数据），没给才退回 rime 权重。
+与 `ime/scripts/gen-pinyin-lexicon.py --freq` 同一份数据），没给才退回 rime 权重。
 
 产出：`<out>/aux/<首字母>.json`：
   {"syl": {"shouji": "shou ji", ...}, "w": {"收集": 13379, ...}}

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # atl-sandbox-tmpdir.sh — ATL 功能面判据：沙箱必须固定 TMPDIR=/tmp（宿主 TMPDIR 不得泄漏进 bwrap）
 #
-# 背景（2026-12-15 第 104 轮 lane A，reports/atl-func-r104-20261215.md）：
-#   `scripts/atl-sandbox.sh` 把 per-apk 可写区 `SB_TMP` bind 到沙箱 `/tmp`，但没设置 TMPDIR；
+# 背景（2026-12-15 第 104 轮 lane A，atl/reports/atl-func-r104-20261215.md）：
+#   `atl/scripts/atl-sandbox.sh` 把 per-apk 可写区 `SB_TMP` bind 到沙箱 `/tmp`，但没设置 TMPDIR；
 #   宿主 TMPDIR 若指向一个未 bind 的目录（本机 agent shell 实测 = `~/.cache/pi-tmp`），
 #   继承进沙箱后 GdkPixbuf 解码图片失败 ⇒ `gdk_texture_new_for_pixbuf(NULL)` ⇒
 #   `BitmapDrawable.inflate` 抛 `<bitmap> needs a valid 'src' attribute` ⇒
@@ -15,21 +15,21 @@
 #   两条缺一即 FAIL，并给出 reason（`no-tmpdir-pin` / `not-ran-ok`）。
 #
 # 用法：
-#   scripts/atl-sandbox-tmpdir.sh --self-test            # 全离线：判据正/负对照 + argv 契约（零窗口）
-#   scripts/atl-sandbox-tmpdir.sh --run -o <outdir> [--apk <apk>] [--atl-prefix <prefix>] [-t 秒]
+#   atl/scripts/atl-sandbox-tmpdir.sh --self-test            # 全离线：判据正/负对照 + argv 契约（零窗口）
+#   atl/scripts/atl-sandbox-tmpdir.sh --run -o <outdir> [--apk <apk>] [--atl-prefix <prefix>] [-t 秒]
 #                                                        # 真跑 A/B（基线脚本 vs 当前脚本，同一 APK）
-#   选项：--baseline-script <path>（默认 out/atl-func-r104-20261215/baseline/scripts/atl-sandbox-prefix-fix.sh，
-#         即 104 轮修前的 `git show HEAD:scripts/atl-sandbox.sh` 副本）、--profile（默认 lob-remake）
+#   选项：--baseline-script <path>（默认 device/out/atl-func-r104-20261215/baseline/scripts/atl-sandbox-prefix-fix.sh，
+#         即 104 轮修前的 `git show HEAD:atl/scripts/atl-sandbox.sh` 副本）、--profile（默认 lob-remake）
 #   退出码：0 = 判据 PASS（--run 时 = 阴性对照红 + 修复档绿）/ 1 = FAIL / 2 = 环境不可用
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-FIXED_SCRIPT="$REPO_ROOT/scripts/atl-sandbox.sh"
-BASELINE_SCRIPT="$REPO_ROOT/out/atl-func-r104-20261215/baseline/scripts/atl-sandbox-prefix-fix.sh"
-APK="${ATL_TMPDIR_APK:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks/com.leocardz.multitouch.test_19.apk}"
-ATL_PREFIX="${ATL_PREFIX:-$REPO_ROOT/out/atl-offset-size-20261214/prefix}"
-OUT="${ATL_FUNC_OUT:-$REPO_ROOT/out/atl-func-r104-20261215/tmpdir-check}"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+FIXED_SCRIPT="$REPO_ROOT/atl/scripts/atl-sandbox.sh"
+BASELINE_SCRIPT="$REPO_ROOT/device/out/atl-func-r104-20261215/baseline/scripts/atl-sandbox-prefix-fix.sh"
+APK="${ATL_TMPDIR_APK:-$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks/com.leocardz.multitouch.test_19.apk}"
+ATL_PREFIX="${ATL_PREFIX:-$REPO_ROOT/device/out/atl-offset-size-20261214/prefix}"
+OUT="${ATL_FUNC_OUT:-$REPO_ROOT/device/out/atl-func-r104-20261215/tmpdir-check}"
 PROFILE=lob-remake
 TIMEOUT=50
 DO_RUN=0
@@ -90,10 +90,10 @@ self_test() {
 
   # C5 阴性对照（离线）：修前脚本副本 --dry-run 的 argv 必须缺 pin（否则 A/B 基线不成立）
   if [ -f "$BASELINE_SCRIPT" ]; then
-    # 基线副本放在 out/ 下，其 REPO_ROOT 推导与 scripts/ 不同 ⇒ 显式给两份物料根（dry-run 只需它们存在）
+    # 基线副本放在 device/out/ 下，其 REPO_ROOT 推导与 scripts/ 不同 ⇒ 显式给两份物料根（dry-run 只需它们存在）
     if ATL_PREFIX="$ATL_PREFIX" \
-       ATL_ART_OUT="$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86" \
-       ATL_TEST_APKS="$REPO_ROOT/out/atl-20261204/src/atl_test_apks" \
+       ATL_ART_OUT="$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86" \
+       ATL_TEST_APKS="$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks" \
        bash "$BASELINE_SCRIPT" --dry-run "$APK" > "$tmp/argv-base.txt" 2>&1 \
        && ! grep -qF -- '--setenv TMPDIR /tmp' "$tmp/argv-base.txt"; then
       st ok "C5 NEG: 基线脚本 argv 不含 TMPDIR pin（A/B 的单变量成立）"
@@ -121,8 +121,8 @@ run_ab() {
     if [ "$arm" = baseline ]; then script="$BASELINE_SCRIPT"; else script="$FIXED_SCRIPT"; fi
     log "run $arm：$(basename "$script")（APK=$(basename "$APK") profile=$PROFILE t=${TIMEOUT}s）"
     ATL_PREFIX="$ATL_PREFIX" ATL_P2_OUT="$OUT/$arm" \
-      ATL_ART_OUT="$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86" \
-      ATL_TEST_APKS="$REPO_ROOT/out/atl-20261204/src/atl_test_apks" \
+      ATL_ART_OUT="$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86" \
+      ATL_TEST_APKS="$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks" \
       timeout -k 10 $((TIMEOUT + 120)) bash "$script" --run "$APK" -p "$PROFILE" -t "$TIMEOUT" \
       > "$OUT/$arm.log" 2>&1
     rc=$?

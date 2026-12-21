@@ -4,20 +4,20 @@
 # 只允许「已经在文档里写明是历史/丢失/不在仓库」的条目；新增条目必须在理由里写清出处。
 #
 # 2026-10-27 建表时的 7 条全部来自 2026-10-17 换机与 out/ 不入库这两件事，
-# 与 archive/20261219-reports-old/migration-rebuild-audit-20261017.md 的 MIGRATION-LOST 口径一致。
+# 与 device/archive/20261219-reports-old/migration-rebuild-audit-20261017.md 的 MIGRATION-LOST 口径一致。
 
-bootslot-b/boot_b_vk40.img	G1-1 历史回退件，2026-10-17 换机未随迁（out/ 与旧 bootslot 资产已丢）
-bootslot-b/boot_b-clean.img	同上（Q28 时期的 clean 基线件）
-bootslot-b/boot_b_vk40-ram.img	同上（纯 RAM 变体）
+device/bootslot-b/boot_b_vk40.img	G1-1 历史回退件，2026-10-17 换机未随迁（out/ 与旧 bootslot 资产已丢）
+device/bootslot-b/boot_b-clean.img	同上（Q28 时期的 clean 基线件）
+device/bootslot-b/boot_b_vk40-ram.img	同上（纯 RAM 变体）
 bootslot-b-u2/	2026-10-06 前的「两轨分机」目录命名，已随设备等价原则作废
 patches/config-before-fragment-20261009-210432.bak	Q28 恢复好档快照，换机后未随迁（现存最早为 20261001 系列）
 patches/kernel-history/elden_vk53-hw/0019+0020	vk53 硬件化历史基线，换机未随迁
 reports/vk152	文档原文写作 `reports/vk152`/`q28-v2`（两段拼接），非单一路径
 scripts/q24-rebuild-arms.sh	换机丢失，TASKS §0 已注明「按 §5 Q24 配方重放」
 scripts/module.lds	实指内核树内 arch/arm64/kernel/module.lds，非本仓库脚本
-rootfs-vk127.cpio.gz	PITFALLS 里指 out/rootfs-vk127.cpio.gz（out/ 不入库，实际件在 out/ 下）
+rootfs-vk127.cpio.gz	PITFALLS 里指 device/out/rootfs-vk127.cpio.gz（out/ 不入库，实际件在 out/ 下）
 reports/artifacts/uefi-20261107R39R40-p45/	2026-11-09 清理轮删除（判死世代，p45 结论已入 TASKS §5；重建需按 p45-recipe.txt），见 reports/asset-cleanup-20261109.md
-reports/artifacts/uefi-20261104R21-hostdiag/	2026-11-10 清理轮删除（R21 世代判死；结论在 archive/20261219-reports-old/uefi-noavb-dtbo-bootchain-20261104R.md，重建按 25 条补丁序列）见 reports/asset-cleanup-20261110.md
+reports/artifacts/uefi-20261104R21-hostdiag/	2026-11-10 清理轮删除（R21 世代判死；结论在 kernel/uefi/archive/20261219-reports-old/uefi-noavb-dtbo-bootchain-20261104R.md，重建按 25 条补丁序列）见 reports/asset-cleanup-20261110.md
 scripts/check-userland-mirror.sh	TASKS/NEXT.md §4.0a T9 的**待建**门（用户态镜像一致性，2026-11-26 架构审计 A9/A10），未落地前引用属计划件
 reports/artifacts/bl-stuck-20261117/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
 reports/artifacts/uefi-edl-read-20261101/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
@@ -29,68 +29,68 @@ reports/artifacts/uefi-20261107R42-p47/	2026-11-26 整理轮 B4 已 tar.zst 归�
 reports/artifacts/uefi-20261107R41-p46/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
 reports/artifacts/uefi-20261107R43-p48/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
 reports/artifacts/uefi-20261107R44-p50/	2026-11-26 整理轮 B4 已 tar.zst 归档到 archive/artifacts/（清单 archive/artifacts/MANIFEST.tsv，zstd -t + 逐文件 sha 核过）
-bootslot-b/boot_b-vk185.img	2026-11-29 仓库减重（用户授权「按时间顺序保留最近几版，其余删除」）：原件 zstd -19 归档 backup/bootslot-b-archive-20261129-zst/boot_b-vk185.img.zst 后删（见该目录 MANIFEST.tsv/ROLLBACK.sh 与 archive/20261219-reports-old/repo-slim-exec-20261129.md）；TASKS/sessions/2026-11-07-7.3.1重基与UEFI-p37.md、TASKS/sessions/2026-11-14-TASKS-4-沿革下沉.md、DEVICE/sessions/2026-11-19-§1.1历史快照三轮下沉.md 为历史原文，回退活路径已改写 DEVICE/README.md §1.1
-reports/bot-review-sweep-20261203-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261203-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261203-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261203.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204-g.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204-h.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261204.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261205-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/bot-review-sweep-20261205-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comms-track-20261127-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comms-track-20261128-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comms-track-20261128-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comms-track-20261128.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comms-track-20261129-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comms-track-20261129-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comms-track-20261129-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-g.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-h.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-i.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-j.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-n.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-o.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-p.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-track-20261130-q.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-triage-20261124-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-triage-20261125.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-triage-20261126-d10.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/comm-triage-20261127-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261201-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261201.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261202-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261202-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261202-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261202.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261203-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261203-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261203-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261203-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261203-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-a.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-g.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261204-h.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261205-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/d10-monitor-20261205-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/disk-cleanup-20261116.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/disk-cleanup-20261119-validation-impact.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
-reports/mail-triage-20261121-night.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/elden-cache/trim2/20261205/reports/（台账 versions/trim2-20261205.tsv，回滚 scripts/trim2-20261205-rollback.sh）
+device/bootslot-b/boot_b-vk185.img	2026-11-29 仓库减重（用户授权「按时间顺序保留最近几版，其余删除」）：原件 zstd -19 归档 device/backup/bootslot-b-archive-20261129-zst/boot_b-vk185.img.zst 后删（见该目录 MANIFEST.tsv/ROLLBACK.sh 与 device/archive/20261219-reports-old/repo-slim-exec-20261129.md）；TASKS/sessions/2026-11-07-7.3.1重基与UEFI-p37.md、TASKS/sessions/2026-11-14-TASKS-4-沿革下沉.md、device/docs/DEVICE/sessions/2026-11-19-§1.1历史快照三轮下沉.md 为历史原文，回退活路径已改写 device/docs/DEVICE/README.md §1.1
+reports/bot-review-sweep-20261203-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261203-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261203-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261203.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204-g.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204-h.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261204.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261205-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/bot-review-sweep-20261205-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comms-track-20261127-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comms-track-20261128-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comms-track-20261128-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comms-track-20261128.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comms-track-20261129-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comms-track-20261129-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comms-track-20261129-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-g.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-h.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-i.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-j.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-n.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-o.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-p.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-track-20261130-q.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-triage-20261124-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-triage-20261125.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-triage-20261126-d10.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/comm-triage-20261127-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261201-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261201.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261202-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261202-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261202-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261202.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261203-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261203-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261203-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261203-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261203-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-a.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-d.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-e.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-f.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-g.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261204-h.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261205-b.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/d10-monitor-20261205-c.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/disk-cleanup-20261116.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/disk-cleanup-20261119-validation-impact.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
+reports/mail-triage-20261121-night.md	2026-12-05 精简第二轮：日更序列旧篇出仓 → ~/y700-elden/kernel/cache/trim2/20261205/reports/（台账 device/versions/trim2-20261205.tsv，回滚 device/scripts/trim2-20261205-rollback.sh）
 reports/comm-triage-20261123.md	历史轮次报告（墓碑 README 原文引用；该件当年未入库，2026-12-08 仓库重整 lane C B0 现查全仓 0 命中）
 reports/mail-triage-20261105.md	历史轮次报告（墓碑 README 原文引用；当年未入库，2026-12-08 现查全仓 0 命中）
 reports/mail-triage-20261030.md	历史轮次报告（墓碑 README 原文引用；当年未入库，2026-12-08 现查全仓 0 命中）

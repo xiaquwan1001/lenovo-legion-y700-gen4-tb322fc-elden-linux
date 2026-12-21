@@ -5,13 +5,13 @@
 # 布局（4096 B 扇区，同型号通用；234 GiB 档首次实测）：LBA0 MBR / LBA1 主头 / LBA2 主条目(32×128B)=1 扇区；
 #   主表取 LBA0..5（6 扇区，LBA3..5 落在 first_usable 前，安全）；
 #   备表 = [backup_lba-4 .. backup_lba]（5 扇区：条目区 4 + 头 1）——与
-#   scripts/gpt-surgery-tb322fc.py 的 --backup 期望完全一致。
+#   device/scripts/gpt-surgery-tb322fc.py 的 --backup 期望完全一致。
 #
 # 用法（设备上 root）：
 #   DEV=/dev/sda PREFIX=/tmp/gpt-new sh gpt-dump.sh
 # 产出：$PREFIX-primary.bin（24576 B）、$PREFIX-backup.bin（20480 B）
 # 主机侧取回：
-#   BAK=backup/<SN>-<容量档>   (例 backup/HA2ABH62-12+256  —— 按 ../DEVICE/README.md §2.2 命名，勿用 new-tablet)
+#   BAK=device/backup/<SN>-<容量档>   (例 device/backup/HA2ABH62-12+256  —— 按 ../DEVICE/README.md §2.2 命名，勿用 new-tablet)
 #   scp root@192.168.7.1:/tmp/gpt-new-primary.bin "$BAK"/gpt_main0.bin
 #   scp root@192.168.7.1:/tmp/gpt-new-backup.bin  "$BAK"/gpt_backup0.bin
 set -eu

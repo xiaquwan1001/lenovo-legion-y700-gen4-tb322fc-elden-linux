@@ -1,35 +1,35 @@
 #!/bin/sh
-# ★ STALE 头注（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
+# ★ STALE 头注（2026-11-23，D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
 #   不归档的理由：它是「Linux 进度被改后怎么查」的**活入口**，INDEX.md（§1 使命/§3 去哪读）与
-#   RUNBOOK-BRINGUP/{LINUX-STATE-REPRO,ZERO-TO-DESKTOP,GPT-MINIMAL-DESIGN}.md 都直接指它（归档会成批悬挂）。
+#   device/docs/RUNBOOK-BRINGUP/{LINUX-STATE-REPRO,ZERO-TO-DESKTOP,GPT-MINIMAL-DESIGN}.md 都直接指它（归档会成批悬挂）。
 #   ✅ 设备等价（2026-11-24 修，原审计 §5 批 2 第 9 条）：A/H 段的 GPT 基线/独有分区 dump 改为
-#     **运行时发现**所有 `backup/<SN>-<容量档>/` 目录（形状必须含 '+'）并逐单元检查 ⇒ 换单元/U2 布局
+#     **运行时发现**所有 `device/backup/<SN>-<容量档>/` 目录（形状必须含 '+'）并逐单元检查 ⇒ 换单元/U2 布局
 #     不再整段假 MISSING；新增单元只需把件放进去，无需改脚本。
 #
 # linux-state-audit.sh — 「Linux 进度」8 项状态的只读体检（主机侧 + 设备侧），永不做写操作。
 #
-# 配套文档：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md（§2 = 8 项清单，§3 = 复现步骤）
+# 配套文档：device/docs/RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md（§2 = 8 项清单，§3 = 复现步骤）
 # 判据纪律：本脚本只回答「有哪些、缺哪些、哪些和台账不一致」，不下任何故障结论；
 #          硬件结论需要文档 §1.2 的四道门，脚本不参与。
 #
 # 用法：
-#   bash scripts/linux-state-audit.sh --host                 # 只查主机资产（无需设备）
-#   bash scripts/linux-state-audit.sh --device               # 加查设备现态（adb/fastboot，自动选）
-#   bash scripts/linux-state-audit.sh --snapshot F.tsv       # 写成 TSV（--device 的超集）
-#   SN=HA2EXB0E bash scripts/linux-state-audit.sh --device   # 多机同总线时必须给 SN
-#   bash scripts/linux-state-audit.sh --edl                  # 额外做 EDL 只读（会切 9008，需人确认）
+#   bash device/scripts/linux-state-audit.sh --host                 # 只查主机资产（无需设备）
+#   bash device/scripts/linux-state-audit.sh --device               # 加查设备现态（adb/fastboot，自动选）
+#   bash device/scripts/linux-state-audit.sh --snapshot F.tsv       # 写成 TSV（--device 的超集）
+#   SN=HA2EXB0E bash device/scripts/linux-state-audit.sh --device   # 多机同总线时必须给 SN
+#   bash device/scripts/linux-state-audit.sh --edl                  # 额外做 EDL 只读（会切 9008，需人确认）
 #
 # 退出码：0 = 关键资产齐、无 DRIFT；1 = 有缺失/漂移/不可判（细节见输出，不阻塞继续实验）
 set -u
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT" || exit 2
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 本件的 sha 是**台账漂移判据**（与 INDEX/基线登记值比对）⇒ buffered 读可能给「稳定但错」的
 # 页缓存副本，把好件报成 DRIFT（或反之）⇒ 拿不到 O_DIRECT 就不下结论：一律报 NO-ODIRECT。
 # 纯 POSIX sh（/bin/sh=dash，不用 local）；降级取证：ODIRECT_SHA_ALLOW_BUFFERED=1（告警）。
-ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/scripts/odirect-sha.py}
+ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/device/scripts/odirect-sha.py}
 sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → 空；拿不到真值 → rc=90
   _sf=$1
   [ -n "$_sf" ] && [ -e "$_sf" ] || return 0
@@ -49,11 +49,11 @@ sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → �
 # 测试接缝：ODIRECT_SHA_LIB_ONLY=1 ⇒ 只定义函数、不进主流程（反例用例不碰设备）
 [ "${ODIRECT_SHA_LIB_ONLY:-0}" = 1 ] && { return 0 2>/dev/null || exit 0; }
 SN=${SN:-HA2EXB0E}
-# 设备等价：备份目录名 = backup/<SN>-<容量档>/（含 '+'），逐单元发现而不是写死单机
+# 设备等价：备份目录名 = device/backup/<SN>-<容量档>/（含 '+'），逐单元发现而不是写死单机
 UNITS=""
-for _d in backup/*+*/; do [ -d "$_d" ] && UNITS="$UNITS ${_d%/}"; done
-PKG=${PKG:-$HOME/文档/TB322FC_15.10.259}
-LOADER=${LOADER:-$HOME/下载/tb322fc/xbl_s_devprg_ns.melf}
+for _d in device/backup/*+*/; do [ -d "$_d" ] && UNITS="$UNITS ${_d%/}"; done
+PKG=${PKG:-$HOME/y700-elden/device/backup/official-rom-15.10.259}
+LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
 QDL=${QDL:-$HOME/edl/qdl/build/qdl}
 MODE=host; SNAP=""; DO_EDL=0
 for a in "$@"; do
@@ -103,7 +103,7 @@ size_h() { du -sh "$1" 2>/dev/null | awk '{print $1}'; }
 
 sec "A. 主机资产：刷机通路（EDL）"
 check_file loader "$LOADER"
-if [ -f "$LOADER" ]; then emit "loader-alt" OK "backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf sha=$(sha8 backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf)"; fi
+if [ -f "$LOADER" ]; then emit "loader-alt" OK "device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf sha=$(sha8 device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf)"; fi
 if [ -x "$QDL" ]; then emit qdl OK "$QDL"; else emit qdl MISSING "$QDL（~/edl/qdl 未构建）"; cnt MISSING; fi
 for f in rawprogram1.xml rawprogram2.xml rawprogram3.xml rawprogram4.xml rawprogram5.xml \
          rawprogram_save_persist_unsparse0.xml patch0.xml patch1.xml patch2.xml patch3.xml patch4.xml patch5.xml \
@@ -119,38 +119,38 @@ else
 fi
 
 sec "B/C/D. 槽镜像与 AVB 件（台账 2026-11-17）"
-check_file boot_b bootslot-b/boot_b.img 06c081ca
-check_file boot-elden-vk192 out/boot-elden-vk192.img bdf47f5f
-check_file vbmeta_b backup/vbmeta_b-20261110.img e974ebab
-check_file dtbo-dummy out/dtbo-dummy.img ad7facb2
+check_file boot_b device/bootslot-b/boot_b.img 06c081ca
+check_file boot-elden-vk192 device/out/boot-elden-vk192.img bdf47f5f
+check_file vbmeta_b device/backup/vbmeta_b-20261110.img e974ebab
+check_file dtbo-dummy device/out/dtbo-dummy.img ad7facb2
 
-sec "A/H. GPT 基线与回退件（逐单元：backup/<SN>-<容量档>/）"
-[ -n "$UNITS" ] || { emit "单元备份目录" WARN "backup/*+*/ 一个都没有（换单元？先 ls backup/）"; cnt WARN; }
+sec "A/H. GPT 基线与回退件（逐单元：device/backup/<SN>-<容量档>/）"
+[ -n "$UNITS" ] || { emit "单元备份目录" WARN "device/backup/*+*/ 一个都没有（换单元？先 ls device/backup/）"; cnt WARN; }
 for _u in $UNITS; do
   _ub=$(basename "$_u")
   check_file "gpt_main0基线[$_ub]" "$_u/gpt_main0.bin"
   check_file "gpt_backup0基线[$_ub]" "$_u/gpt_backup0.bin"
   check_file "gpt_new_main0[$_ub]" "$_u/gpt_new_main0.bin"
 done
-if [ -d backup/stock-259 ]; then emit stock-259 OK "$(ls backup/stock-259 | wc -l) 件 / $(size_h backup/stock-259)"; else emit stock-259 MISSING backup/stock-259; cnt MISSING; fi
-if [ -d backup/official-rom-15.10.259 ]; then emit "官方全量包" OK "backup/official-rom-15.10.259 ($(size_h backup/official-rom-15.10.259))"; else emit "官方全量包" WARN "未见 backup/official-rom-15.10.259（软链？）"; cnt WARN; fi
+if [ -d device/backup/stock-259 ]; then emit stock-259 OK "$(ls device/backup/stock-259 | wc -l) 件 / $(size_h device/backup/stock-259)"; else emit stock-259 MISSING device/backup/stock-259; cnt MISSING; fi
+if [ -d device/backup/official-rom-15.10.259 ]; then emit "官方全量包" OK "device/backup/official-rom-15.10.259 ($(size_h device/backup/official-rom-15.10.259))"; else emit "官方全量包" WARN "未见 device/backup/official-rom-15.10.259（软链？）"; cnt WARN; fi
 for _u in $UNITS; do
   _ub=$(basename "$_u")
   if [ -d "$_u/unique" ]; then emit "独有分区 dump[$_ub]" OK "unique/ $(size_h "$_u/unique")"; else emit "独有分区 dump[$_ub]" WARN "无 unique/"; cnt WARN; fi
 done
 
 sec "E. ESP 源件（GRUB/Loader/boot.img）"
-ls out/grub-arm64-*/ out/grub-*/ 2>/dev/null | head -0
-GN=$(ls -t out/grub-arm64-*/grubaa64*.efi out/grub-*/grubaa64*.efi 2>/dev/null | head -1)
-[ -n "$GN" ] && emit grub-efi OK "$GN sha=$(sha8 "$GN")" || { emit grub-efi WARN "out/ 下未找到 grubaa64*.efi（现役件只在 ESP 上？按台账重建）"; cnt WARN; }
-[ -f bootslot-b/README.md ] && emit "ESP 件台账" OK "bootslot-b/README.md + DEVICE/README.md §1.1"
+ls device/out/grub-arm64-*/ device/out/grub-*/ 2>/dev/null | head -0
+GN=$(ls -t device/out/grub-arm64-*/grubaa64*.efi device/out/grub-*/grubaa64*.efi 2>/dev/null | head -1)
+[ -n "$GN" ] && emit grub-efi OK "$GN sha=$(sha8 "$GN")" || { emit grub-efi WARN "device/out/ 下未找到 grubaa64*.efi（现役件只在 ESP 上？按台账重建）"; cnt WARN; }
+[ -f device/bootslot-b/README.md ] && emit "ESP 件台账" OK "device/bootslot-b/README.md + device/docs/DEVICE/README.md §1.1"
 
 sec "F. rootfs 源件"
 # 库里没有全量 rootfs 归档 ⇒ F 项的备份实质 = 设备 linux17 分区本体（见文档 §2 F 行 / §3 S3 路径 a）
-if [ -d rootfs ]; then emit rootfs-overlay OK "rootfs/（$(size_h rootfs)，仅 overlay 骨架，≠ 全量 rootfs）"; else emit rootfs-overlay WARN "无 rootfs/"; cnt WARN; fi
+if [ -d rootfs ]; then emit rootfs-overlay OK "device/rootfs/（$(size_h rootfs)，仅 overlay 骨架，≠ 全量 rootfs）"; else emit rootfs-overlay WARN "无 device/rootfs/"; cnt WARN; fi
 emit rootfs-全量 WARN "库里无全量 rootfs 归档 ⇒ 依赖设备 linux17 本体 + LBA 台账（§3 S3a）"; cnt WARN
-MT=$(ls -t out/modules-*.tar.gz 2>/dev/null | head -1)
-[ -n "$MT" ] && emit modules OK "$MT ($(size_h "$MT"))" || { emit modules WARN "无 out/modules-*.tar.gz"; cnt WARN; }
+MT=$(ls -t device/out/modules-*.tar.gz 2>/dev/null | head -1)
+[ -n "$MT" ] && emit modules OK "$MT ($(size_h "$MT"))" || { emit modules WARN "无 device/out/modules-*.tar.gz"; cnt WARN; }
 
 # ---------------- 设备侧 ----------------
 if [ "$MODE" = device ]; then
@@ -220,8 +220,8 @@ if [ "$MODE" = device ]; then
       for i in 1 2 3 4 5 6 7 8 9 10; do lsusb -d 05c6:9008 >/dev/null 2>&1 || { out_edl=yes; break; }; sleep 3; done
       [ "$out_edl" = yes ] || { emit "EDL出" DRIFT "reset 后 60 s 仍在 9008（设备停在 EDL）"; cnt DRIFT; }
       if [ "$rc" = 0 ] && [ -f "$D/gpt0-lba0-33.bin" ]; then
-        echo "  （EDL GPT 已取到 $D；运行：python3 scripts/gpt-audit-tb322fc.py --dev $D --stock $PKG）"
-        python3 scripts/gpt-audit-tb322fc.py --dev "$D" --stock "$PKG" --luns 0,4 2>&1 | sed -n '1,12p'
+        echo "  （EDL GPT 已取到 $D；运行：python3 device/scripts/gpt-audit-tb322fc.py --dev $D --stock $PKG）"
+        python3 device/scripts/gpt-audit-tb322fc.py --dev "$D" --stock "$PKG" --luns 0,4 2>&1 | sed -n '1,12p'
       else
         emit "EDL读" UNKNOWN "读 GPT 失败/不完整（loader/通道/单位）⇒ 不得据此判『GPT 无漂移』"; cnt UNKNOWN
       fi
@@ -234,5 +234,5 @@ fi
 sec "汇总"
 printf '  缺失/漂移=%d  警告/不可判=%d\n' "$miss" "$warn"
 [ -n "$SNAP" ] && echo "  快照已写：$SNAP"
-echo "  下一步：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §3（S1 只读对账 → S2 基线 → S3…）"
+echo "  下一步：device/docs/RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §3（S1 只读对账 → S2 基线 → S3…）"
 [ "$miss" -eq 0 ]

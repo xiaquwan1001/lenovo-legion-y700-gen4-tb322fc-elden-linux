@@ -31,9 +31,9 @@
 #   * 默认 sink/source 必须存在；sink 音量/静音状态**先存后复原**（`trap` 里做，并复核）。
 #
 # 用法
-#   scripts/audio-path-verdict.sh              # --dry-run：只打印将执行的调用
-#   scripts/audio-path-verdict.sh --go         # 真跑（约 15 s，会短暂放一段 0.5 s…2 s 的 1 kHz 纯音）
-#   scripts/audio-path-verdict.sh --selftest   # 纯离线（判据 + 变异；不连设备）
+#   kernel/audio/scripts/audio-path-verdict.sh              # --dry-run：只打印将执行的调用
+#   kernel/audio/scripts/audio-path-verdict.sh --go         # 真跑（约 15 s，会短暂放一段 0.5 s…2 s 的 1 kHz 纯音）
+#   kernel/audio/scripts/audio-path-verdict.sh --selftest   # 纯离线（判据 + 变异；不连设备）
 #
 # 输出（stdout = KEY=VALUE）：floor/tone/muted 的 mic、mon 六组读数 + 三个差值 + 结论位；
 #   退出码 0 = PASS / 1 = FAIL / 2 = 用法错 / 3 = 前置不满足（不可达 / 有人在用音频 / 缺件）。
@@ -43,15 +43,15 @@
 #   但那会动用户的音量设置 ⇒ 本脚本不擅自改音量，只改静音位并复原。
 set -uo pipefail
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 cd "$ROOT" || exit 2
 
-DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
+DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
 DEV_UID=${DEV_UID:-1001}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
 WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
 AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=unix:path=$RUN_DIR/bus WAYLAND_DISPLAY=$WAYLAND_DISP"
-METRICS=${METRICS:-$ROOT/scripts/audio-metrics.py}
+METRICS=${METRICS:-$ROOT/kernel/audio/scripts/audio-metrics.py}
 RATE=${APV_RATE:-48000}
 TONE_MS=${APV_TONE_MS:-2000}
 REC_MS=${APV_REC_MS:-2000}
@@ -61,7 +61,7 @@ MUT_DB=${APV_MUT_DB:-2}
 BAND_MIN=${APV_BAND_MIN:-0.5}
 BAND_DELTA=${APV_BAND_DELTA:-0.4}
 GUARD_DBFS=${APV_GUARD_DBFS:--55}
-OUT_ROOT=${OUT_ROOT:-$ROOT/out/audio-path-verdict}
+OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/audio-path-verdict}
 S_TIMEOUT=${S_TIMEOUT:-45}
 export S_TIMEOUT
 

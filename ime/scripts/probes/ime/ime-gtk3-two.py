@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """双窗口 GTK3 探针：窗口 A 有 Entry（要打字），窗口 B 只有 Button（无输入控件）。
 
-用途（G1-38 边角判据，见 archive/20261219-reports-old/ime-osk-lifecycle-20261112.md §5 T-H1/T-H3）：
+用途（G1-38 边角判据，见 ime/archive/20261219-reports-old/ime-osk-lifecycle-20261112.md §5 T-H1/T-H3）：
   * T-H1 Alt+Tab：A 的 Entry 获焦（OSK 弹）→ Alt+Tab 切到 B（无输入控件）⇒ 期望 OSK 收起；
         现栈（只认 Controller1.State==0）预期漏收 ⇒ Visible 仍 true。
   * T-H3 同窗换焦点：A 内 Tab 到 Button ⇒ 期望 ≤ idle 超时内收起。

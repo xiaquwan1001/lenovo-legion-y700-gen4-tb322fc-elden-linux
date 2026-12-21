@@ -1,7 +1,7 @@
 #!/bin/bash
 # suspend-boot-panic-capture.sh — 把「CONFIG_SUSPEND=y 后启动即死」(vk128/vk129) 变成可判定的 panic 栈
 #
-# 背景（archive/20261219-reports-old/suspend-enable-vk128-vk129-fail-20261018.md）：
+# 背景（kernel/power/archive/20261219-reports-old/suspend-enable-vk128-vk129-fail-20261018.md）：
 #   vk128/vk129 = 在机 vk127 config + 只加 suspend 组（15 项 diff），两次上机都是
 #   「fastboot 交接后只亮背光、SSH 不通、约十几秒后关机」。已排除的替代解释：
 #     · 模块树失配 —— 已从镜像内读出 UTS = 7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty，
@@ -16,26 +16,26 @@
 #        —— 这条与串口无关，panic 一定能留住（除非不是 panic 而是纯挂死）
 #
 # 用法：
-#   scripts/suspend-boot-panic-capture.sh                  # 默认 --arm vk129
-#   scripts/suspend-boot-panic-capture.sh --arm vk128
-#   scripts/suspend-boot-panic-capture.sh --wait 300       # 等设备回来的上限（秒）
-#   scripts/suspend-boot-panic-capture.sh --no-rollback    # 调试用：失败后不自动回滚（危险）
+#   kernel/power/scripts/suspend-boot-panic-capture.sh                  # 默认 --arm vk129
+#   kernel/power/scripts/suspend-boot-panic-capture.sh --arm vk128
+#   kernel/power/scripts/suspend-boot-panic-capture.sh --wait 300       # 等设备回来的上限（秒）
+#   kernel/power/scripts/suspend-boot-panic-capture.sh --no-rollback    # 调试用：失败后不自动回滚（危险）
 #
 # 纪律（PITFALLS）：
 #   · fastboot 客户端不接 head/grep -q（SIGPIPE 会卡 gadget，#199）→ 一律先落文件再判
 #   · 判活只认 SSH + uname；`fastboot boot` 在本机不可靠（RAM 内核不生效）⇒ 必须 flash
-#   · 刷完必须能回滚：rollback 镜像 bootslot-b/boot_b-vk127.img 缺失时直接拒绝执行
+#   · 刷完必须能回滚：rollback 镜像 device/bootslot-b/boot_b-vk127.img 缺失时直接拒绝执行
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 ARM=vk129
 WAIT=${WAIT:-240}
 ROLLBACK=1
 DEV=${DEV:-${TAB:-root@192.168.7.1}}
 TS=$(date +%Y%m%d-%H%M%S)
-LOG=$ROOT/logs/suspend-capture-$TS.log
-SLOG=$ROOT/logs/suspend-capture-$TS.serial.log
-RUNDIR=$ROOT/logs/suspend-capture-$TS.pstore
-mkdir -p "$ROOT/logs" "$RUNDIR"
+LOG=$ROOT/device/logs/suspend-capture-$TS.log
+SLOG=$ROOT/device/logs/suspend-capture-$TS.serial.log
+RUNDIR=$ROOT/device/logs/suspend-capture-$TS.pstore
+mkdir -p "$ROOT/device/logs" "$RUNDIR"
 exec > >(tee -a "$LOG") 2>&1
 
 # 串口采集统一走 lib（relay 常驻日志 优先，直连端口其次；#359）
@@ -51,8 +51,8 @@ while [ $# -gt 0 ]; do
 	esac
 done
 
-IMG=$ROOT/bootslot-b/boot_b-$ARM.img
-RB=$ROOT/bootslot-b/boot_b-vk127.img
+IMG=$ROOT/device/bootslot-b/boot_b-$ARM.img
+RB=$ROOT/device/bootslot-b/boot_b-vk127.img
 echo "### suspend boot panic capture $(date '+%F %T')  arm=$ARM  log=$LOG"
 
 [ -f "$IMG" ] || { echo "❌ 缺 armed 镜像 $IMG"; exit 1; }
@@ -119,7 +119,7 @@ if [ "${CHECK_ONLY:-0}" = 1 ]; then
 	echo "== 预检（不写盘、不碰设备状态）=="
 	printf '  armed 镜像  : '; if [ -f "$IMG" ]; then echo "$IMG ($(stat -c %s "$IMG") B, sha256 $(sha256sum "$IMG" | cut -c1-16)…)"; else echo "❌ 缺 $IMG"; fi
 	printf '  回滚镜像    : '; if [ -f "$RB" ]; then echo "$RB ($(stat -c %s "$RB") B, sha256 $(sha256sum "$RB" | cut -c1-16)…)"; else echo "❌ 缺 $RB"; fi
-	printf '  armed 签名  : '; python3 "$ROOT/tools/avbtool.py" info_image --image "$IMG" 2>/dev/null | awk -F': *' '/Public key/{k=$2} /Algorithm/{a=$2} END{print (k?"AVB ok key="k" "a:"❌ 未签名（刷进去会被 AVB 拦）")}'
+	printf '  armed 签名  : '; python3 "$ROOT/device/scripts/tools/avbtool.py" info_image --image "$IMG" 2>/dev/null | awk -F': *' '/Public key/{k=$2} /Algorithm/{a=$2} END{print (k?"AVB ok key="k" "a:"❌ 未签名（刷进去会被 AVB 拦）")}'
 	printf '  串口采集    : '; if serial_source_probe; then :; else echo "❌ 不可用（刷了也拿不到 panic 栈）"; fi
 	printf '  设备可达    : '; if ssh_alive; then echo "SSH ok ($(SSH 'uname -r' | tr -d '\r'))"; else echo "SSH 不可达（需先进 fastboot 才刷）"; fi
 	printf '  fastboot    : '; if fb_present; then echo "ok"; else echo "不在 fastboot（需用户按音量- + 电源）"; fi

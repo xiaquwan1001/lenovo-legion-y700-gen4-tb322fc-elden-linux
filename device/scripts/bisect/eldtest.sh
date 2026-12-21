@@ -9,11 +9,11 @@
 #   4. 版本归属靠 per-uname 校验（boot 后先 `uname -r`），不靠文件名。
 #
 # 用法：
-#   scripts/bisect/eldtest.sh matrix                     # 打印版本表 + sha256（不碰设备）
-#   scripts/bisect/eldtest.sh baseline                   # 打印/执行 b 槽基线（vk34recon）烧写步骤
-#   scripts/bisect/eldtest.sh one <label>                # 设备已在 fastboot：fastboot boot + 观测
-#   scripts/bisect/eldtest.sh flash <label>              # 从 Linux：flash-b 写 b 槽 + 重启 + 观测（不需要 fastboot）
-#   scripts/bisect/eldtest.sh observe <label>            # 只观测（设备已由你手动 boot 好）
+#   device/scripts/bisect/eldtest.sh matrix                     # 打印版本表 + sha256（不碰设备）
+#   device/scripts/bisect/eldtest.sh baseline                   # 打印/执行 b 槽基线（vk34recon）烧写步骤
+#   device/scripts/bisect/eldtest.sh one <label>                # 设备已在 fastboot：fastboot boot + 观测
+#   device/scripts/bisect/eldtest.sh flash <label>              # 从 Linux：flash-b 写 b 槽 + 重启 + 观测（不需要 fastboot）
+#   device/scripts/bisect/eldtest.sh observe <label>            # 只观测（设备已由你手动 boot 好）
 #
 # 环境：设备 USB NCM 已在 host 起 192.168.7.2/24（enx…），SSH root@192.168.7.1；
 #       kernel console = /dev/ttyACM0（可选，缺省也能跑，只是少一路证据）。
@@ -23,13 +23,13 @@ cd "$ROOT" || exit 1
 SSH="ssh -o StrictHostKeyChecking=no -o ConnectTimeout=6 -o BatchMode=yes ${TAB:-root@192.168.7.1}"
 SER=${SER:-/dev/ttyACM0}
 RUN=$(date +%Y%m%d-%H%M%S)
-OUTDIR=${OUTDIR:-$ROOT/logs/bisect/$RUN}
+OUTDIR=${OUTDIR:-$ROOT/device/logs/bisect/$RUN}
 
 declare -A IMG UNAME
-IMG[vk34recon]=out/boot-elden-vk34recon.img;  UNAME[vk34recon]=ge72a036ed4be
-IMG[v1-thermal]=out/boot-elden-v1-thermal.img; UNAME[v1-thermal]=gf681b616a3af
-IMG[v2-audio]=out/boot-elden-v2-audio.img;     UNAME[v2-audio]=g951c5f1c2ca5
-IMG[vk40re]=out/boot-elden-vk40re.img;         UNAME[vk40re]=g6ef87e6a8868
+IMG[vk34recon]=device/out/boot-elden-vk34recon.img;  UNAME[vk34recon]=ge72a036ed4be
+IMG[v1-thermal]=device/out/boot-elden-v1-thermal.img; UNAME[v1-thermal]=gf681b616a3af
+IMG[v2-audio]=device/out/boot-elden-v2-audio.img;     UNAME[v2-audio]=g951c5f1c2ca5
+IMG[vk40re]=device/out/boot-elden-vk40re.img;         UNAME[vk40re]=g6ef87e6a8868
 ORDER=(vk34recon vk40re v1-thermal v2-audio)
 
 log()  { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$OUTDIR/journal.log" >&2; }
@@ -43,8 +43,8 @@ cmd_matrix() {
       "$(sha256sum "${IMG[$l]}" 2>/dev/null | cut -c1-16)"
   done
   echo
-  echo "b 槽基线镜像: bootslot-b/boot_b-vk34recon.img  (kernel=vk34recon)  sha256_16=$(sha256sum bootslot-b/boot_b-vk34recon.img 2>/dev/null | cut -c1-16)"
-  echo "当前 b 槽母本: bootslot-b/boot_b.img            (kernel=vk40 dirty d16ab35ce4a57afa)"
+  echo "b 槽基线镜像: device/bootslot-b/boot_b-vk34recon.img  (kernel=vk34recon)  sha256_16=$(sha256sum device/bootslot-b/boot_b-vk34recon.img 2>/dev/null | cut -c1-16)"
+  echo "当前 b 槽母本: device/bootslot-b/boot_b.img            (kernel=vk40 dirty d16ab35ce4a57afa)"
 }
 
 # ---------- b 槽基线 ----------
@@ -52,21 +52,21 @@ cmd_baseline() {
   cat <<'TXT'
 == 把持久 boot_b 换成已知基线（vk34recon）==
 前提：设备在 fastboot；vbmeta_b_flags3 已含本机 AVB key。
-备份：现 boot_b 的内容已存为 bootslot-b/boot_b.img（内核=vk40 dirty，payload d16ab35ce4a57afa），
+备份：现 boot_b 的内容已存为 device/bootslot-b/boot_b.img（内核=vk40 dirty，payload d16ab35ce4a57afa），
       无需再 fetch（本机 fastboot 不支持 fetch）。
 
 步骤（你亲自执行；逐条、勿合并）：
 
   # 1) 烧基线
-  fastboot flash boot_b bootslot-b/boot_b-vk34recon.img
+  fastboot flash boot_b device/bootslot-b/boot_b-vk34recon.img
 
   # 2) 读回校验：临时 RAM 引导基线内核，再从设备里 dd 出 boot_b 比对
-  fastboot boot out/boot-elden-vk34recon.img
+  fastboot boot device/out/boot-elden-vk34recon.img
   #   等 SSH 起来（约 25–60 s），然后：
   ssh root@192.168.7.1 'dd if=/dev/disk/by-partlabel/boot_b bs=1M count=96 2>/dev/null | sha256sum'
 
   # 3) 与 host 侧比对（两个 sha 必须相同）：
-  sha256sum bootslot-b/boot_b-vk34recon.img
+  sha256sum device/bootslot-b/boot_b-vk34recon.img
 
 完成后任何「复位/回退」都落在 vk34recon 基线，而不再落在被测的 vk40 上。
 TXT
@@ -200,14 +200,14 @@ cmd_one() {
 }
 
 # flash = 用 flash-b.sh 把测试内核写进 b 槽并重启（不需要 fastboot；AUDIT3/PITFALLS#88）
-# 注意：flash-b.sh 会把签名后的镜像写到 bootslot-b/boot_b.img（覆盖），并带 sha256 回读校验。
+# 注意：flash-b.sh 会把签名后的镜像写到 device/bootslot-b/boot_b.img（覆盖），并带 sha256 回读校验。
 cmd_flash() {
   local label=$1
   [ -n "${IMG[$label]:-}" ] || { echo "unknown label: $label"; exit 1; }
   mkdir -p "$OUTDIR"
   start_cap
   log "== flash-b $label -> boot_b + reboot =="
-  if ! scripts/flash-b.sh "${IMG[$label]}" --reboot 2>&1 | tee -a "$OUTDIR/journal.log" | tail -6; then
+  if ! device/scripts/flash-b.sh "${IMG[$label]}" --reboot 2>&1 | tee -a "$OUTDIR/journal.log" | tail -6; then
     log "flash-b 失败"; stop_cap; return 1
   fi
   wait_banner "${UNAME[$label]}" 200
@@ -217,8 +217,8 @@ cmd_flash() {
 
 # ---------- prepare：只读地准备/核验测试版本 ----------
 cmd_prepare() {
-  mkdir -p "$ROOT/logs/bisect"
-  local man="$ROOT/logs/bisect/manifest-$(date +%Y%m%d-%H%M%S).txt"
+  mkdir -p "$ROOT/device/logs/bisect"
+  local man="$ROOT/device/logs/bisect/manifest-$(date +%Y%m%d-%H%M%S).txt"
   {
     echo "# 测试版本清单  $(date)"
     echo "# host git: $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null)"
@@ -233,13 +233,13 @@ cmd_prepare() {
     done
     echo
     echo "# b 槽基线（已签名，待你烧写）:"
-    ls -l bootslot-b/boot_b-vk34recon.img
+    ls -l device/bootslot-b/boot_b-vk34recon.img
     echo "# 当前 b 槽母本（=vk40 dirty，切勿当基线）:"
-    ls -l bootslot-b/boot_b.img
+    ls -l device/bootslot-b/boot_b.img
     echo
     echo "# kernel payload 指纹对照（audit3）:"
-    echo "#   bootslot-b/boot_b.img        -> d16ab35ce4a57afa (vk40 现场)"
-    echo "#   bootslot-b/boot_b_vk34recon  -> ecfa53db763c57fe (vk34recon)"
+    echo "#   device/bootslot-b/boot_b.img        -> d16ab35ce4a57afa (vk40 现场)"
+    echo "#   device/bootslot-b/boot_b_vk34recon  -> ecfa53db763c57fe (vk34recon)"
   } | tee "$man"
   echo; echo "manifest -> $man"
 }

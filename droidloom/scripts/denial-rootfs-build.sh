@@ -7,7 +7,7 @@ set -uo pipefail
 ROOT=/home/xuqianhui/y700-elden
 MODE=${1:-all}
 if [ "${2:-}" = "--background" ]; then
-	LOG_DIR=$ROOT/out/denial-rootfs
+	LOG_DIR=$ROOT/device/out/denial-rootfs
 	mkdir -p "$LOG_DIR"
 	LOG=$LOG_DIR/build.log
 	echo "=== started $(date -Is) mode=$MODE ===" > "$LOG"
@@ -16,16 +16,16 @@ if [ "${2:-}" = "--background" ]; then
 	exit 0
 fi
 [ "$(id -u)" = 0 ] || { echo "need root" >&2; exit 2; }
-LOG_DIR=$ROOT/out/denial-rootfs
+LOG_DIR=$ROOT/device/out/denial-rootfs
 R=/opt/elden/denial-rootfs
-STAGE=$ROOT/out/stage-debian
+STAGE=$ROOT/device/out/stage-debian
 APTLIST=$LOG_DIR/apt-list-denial.txt
 REPO=$ROOT
 say() { printf '[denial-rootfs %s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 die() { printf '[denial-rootfs] FATAL %s\n' "$*" >&2; exit 1; }
 
 # chown(2) 会清掉非目录文件的 SUID/SGID 位与 security.capability（即使是 root 对同主同组 chown，
-# 2026-12-19 在设备上实测：`chown root:root` 后 4755 → 0755）。对已有 rootfs/overlay 做 chown 时，
+# 2026-12-19 在设备上实测：`chown root:root` 后 4755 → 0755）。对已有 device/rootfs/overlay 做 chown 时，
 # 先快照 s 位模式与 file caps，chown 后再原样恢复。
 chown_keep_bits() {
 	local owner=$1 dir=$2 snap capsnap mode p caps line
@@ -59,15 +59,15 @@ do_build() {
 		rm -rf "$SM/lib"
 	fi
 	chown_keep_bits root:root "$SM" || die "chown stage failed"
-	# /init truth = initramfs/init (MANIFEST files/init is stale)
-	cp -a "$ROOT/initramfs/init" "$SM/init" || die "copy init failed"
+	# /init truth = device/initramfs/init (MANIFEST files/init is stale)
+	cp -a "$ROOT/device/initramfs/init" "$SM/init" || die "copy init failed"
 	# drop build symlink pointing at host kernel tree (fails build gate)
 	find "$SM/usr/lib/modules" -maxdepth 2 -name build -type l -delete 2>/dev/null || true
 	export SUITE=trixie MIRROR=https://mirrors.ustc.edu.cn/debian ROOTDIR=$R STAGE=$SM \
 	       APTLIST=$APTLIST ROOTSPEC=LABEL=linux SKIP_DESKTOP=0 GATE_MIN=1 OUT=$LOG_DIR \
 	       SSH_PUB=/home/xuqianhui/.ssh/id_rsa.pub
 	unset IMG_MIB
-	bash "$ROOT/rootfs/debian/build-rootfs.sh" --from="$from" || die "build-rootfs failed"
+	bash "$ROOT/device/rootfs/debian/build-rootfs.sh" --from="$from" || die "build-rootfs failed"
 }
 
 do_postinstall() {
@@ -121,14 +121,14 @@ EOF
 
 	# overlay extras not copied by stage.sh
 	say "extra userland scripts/units"
-	[ -d "$REPO/packaging/elden-userland/extra/usr" ] && cp -a "$REPO/packaging/elden-userland/extra/usr/." "$R/usr/"
-	[ -d "$REPO/packaging/elden-userland/extra/etc" ] && cp -a "$REPO/packaging/elden-userland/extra/etc/." "$R/etc/"
-	install -m 755 "$REPO/scripts/fix-ab-mark-successful.sh" "$R/usr/local/sbin/ab-mark-successful"
-	install -m 755 "$REPO/scripts/elden-time-baseline.sh" "$R/usr/local/sbin/elden-time-baseline.sh"
-	install -m 755 "$REPO/scripts/suspend-resource-sample.sh" "$R/usr/local/sbin/suspend-resource-sample.sh"
+	[ -d "$REPO/device/packaging/elden-userland/extra/usr" ] && cp -a "$REPO/device/packaging/elden-userland/extra/usr/." "$R/usr/"
+	[ -d "$REPO/device/packaging/elden-userland/extra/etc" ] && cp -a "$REPO/device/packaging/elden-userland/extra/etc/." "$R/etc/"
+	install -m 755 "$REPO/device/scripts/fix-ab-mark-successful.sh" "$R/usr/local/sbin/ab-mark-successful"
+	install -m 755 "$REPO/device/scripts/elden-time-baseline.sh" "$R/usr/local/sbin/elden-time-baseline.sh"
+	install -m 755 "$REPO/kernel/power/scripts/suspend-resource-sample.sh" "$R/usr/local/sbin/suspend-resource-sample.sh"
 	# greetd stop hook (stage.sh only installs hooks/*.pre; missing .stop logs 203/EXEC)
-	if [ -f "$REPO/packaging/elden-userland/out/units/hooks/greetd.stop" ]; then
-		install -m 755 "$REPO/packaging/elden-userland/out/units/hooks/greetd.stop" "$R/usr/local/libexec/elden/greetd.stop"
+	if [ -f "$REPO/device/packaging/elden-userland/out/units/hooks/greetd.stop" ]; then
+		install -m 755 "$REPO/device/packaging/elden-userland/out/units/hooks/greetd.stop" "$R/usr/local/libexec/elden/greetd.stop"
 	fi
 	# audio UCM + WirePlumber wait/selfheal + haptics (2026-12-18：重建根实测这些 overlay 之外件会丢)
 	mkdir -p "$R/usr/share/alsa/ucm2/Qualcomm/sm8750/Lenovo-Y700-Gen4" \
@@ -136,16 +136,16 @@ EOF
 		"$R/etc/systemd/user/wireplumber.service.d" \
 		"$R/usr/local/bin" \
 		"$R/home/xuqianhui1001/.config/systemd/user/default.target.wants"
-	install -m 644 "$REPO/scripts/audio-ucm/HiFi.conf" "$R/usr/share/alsa/ucm2/Qualcomm/sm8750/Lenovo-Y700-Gen4/HiFi.conf"
-	install -m 644 "$REPO/scripts/audio-ucm/Lenovo-Y700-Gen4.conf" "$R/usr/share/alsa/ucm2/conf.d/sm8750/Lenovo-Y700-Gen4.conf"
-	install -m 755 "$REPO/scripts/wait-alsa-card-ready.sh" "$R/usr/local/sbin/wait-alsa-card-ready.sh"
-	install -m 644 "$REPO/scripts/systemd/wireplumber-alsa-wait.conf" "$R/etc/systemd/user/wireplumber.service.d/50-wait-alsa.conf"
-	install -m 755 "$REPO/scripts/wireplumber-alsa-selfheal.sh" "$R/usr/local/sbin/wireplumber-alsa-selfheal.sh"
-	install -m 644 "$REPO/scripts/systemd/wireplumber-alsa-selfheal.service" "$R/etc/systemd/user/wireplumber-alsa-selfheal.service"
+	install -m 644 "$REPO/kernel/audio/scripts/audio-ucm/HiFi.conf" "$R/usr/share/alsa/ucm2/Qualcomm/sm8750/Lenovo-Y700-Gen4/HiFi.conf"
+	install -m 644 "$REPO/kernel/audio/scripts/audio-ucm/Lenovo-Y700-Gen4.conf" "$R/usr/share/alsa/ucm2/conf.d/sm8750/Lenovo-Y700-Gen4.conf"
+	install -m 755 "$REPO/kernel/audio/scripts/wait-alsa-card-ready.sh" "$R/usr/local/sbin/wait-alsa-card-ready.sh"
+	install -m 644 "$REPO/kernel/audio/scripts/systemd/wireplumber-alsa-wait.conf" "$R/etc/systemd/user/wireplumber.service.d/50-wait-alsa.conf"
+	install -m 755 "$REPO/kernel/audio/scripts/wireplumber-alsa-selfheal.sh" "$R/usr/local/sbin/wireplumber-alsa-selfheal.sh"
+	install -m 644 "$REPO/kernel/audio/scripts/systemd/wireplumber-alsa-selfheal.service" "$R/etc/systemd/user/wireplumber-alsa-selfheal.service"
 	ln -sfn /etc/systemd/user/wireplumber-alsa-selfheal.service \
 		"$R/home/xuqianhui1001/.config/systemd/user/default.target.wants/wireplumber-alsa-selfheal.service"
-	[ -x "$REPO/out/hapticd/elden-hapticd" ] && install -m 755 "$REPO/out/hapticd/elden-hapticd" "$R/usr/local/bin/elden-hapticd"
-	[ -x "$REPO/out/ffrumble/ffrumble" ] && install -m 755 "$REPO/out/ffrumble/ffrumble" "$R/usr/local/bin/ffrumble"
+	[ -x "$REPO/device/out/hapticd/elden-hapticd" ] && install -m 755 "$REPO/device/out/hapticd/elden-hapticd" "$R/usr/local/bin/elden-hapticd"
+	[ -x "$REPO/device/out/ffrumble/ffrumble" ] && install -m 755 "$REPO/device/out/ffrumble/ffrumble" "$R/usr/local/bin/ffrumble"
 	rm -f "$R/etc/systemd/system/elden-hapticd.service"
 
 	# Denial session wrapper + greetd config

@@ -3,7 +3,7 @@
 #
 # ✅ 2026-12-15 r104（lane D 落实 lane C 2026-11-29 审计）：`:77` 兕底 `apk add --no-cache android-tools`
 #   改为 `apt-get install -y android-tools`（现役 Debian trixie 根；Apache-2.0 同族历史见
-#   archive/20261219-reports-old/stale-alpine-audit-scripts-20261119.md）。
+#   device/archive/20261219-reports-old/stale-alpine-audit-scripts-20261119.md）。
 #
 # 背景：设备内核缺 CONFIG_IP_ADVANCED_ROUTER（连带 CONFIG_IP_MULTIPLE_TABLES 关），
 #       Android netd 的 ip rule / 多路由表下发失败 → 容器只有 192.168.240.0/24 链路路由，
@@ -14,7 +14,7 @@
 #
 # 用法：
 #   DEVICE=192.168.7.1 PROXY_HOST=192.168.43.197 PROXY_PORT=7897 \
-#     bash scripts/waydroid-proxy-setup.sh
+#     bash waydroid/scripts/waydroid-proxy-setup.sh
 #
 # 前提：主机 Clash allow-lan:true 且监听 *:PORT；设备能路由到 PROXY_HOST:PORT。
 set -euo pipefail
@@ -41,7 +41,7 @@ except Exception as e:
 EOF"
 
 say "2. 注入默认路由 init.rc（bind-mount 覆盖 blank_screen.rc）"
-timeout -k 5 120 scp $SSH_OPTS net/waydroid-proxy/blank_screen.rc "root@$DEVICE:/root/wd/blank_screen.rc"
+timeout -k 5 120 scp $SSH_OPTS waydroid/net/waydroid-proxy/blank_screen.rc "root@$DEVICE:/root/wd/blank_screen.rc"
 rsh "cd /var/lib/waydroid/lxc/waydroid && \
   cp -a config_nodes config_nodes.bak-\$(date +%s) && \
   (grep -q 'blank_screen.rc' config_nodes || \

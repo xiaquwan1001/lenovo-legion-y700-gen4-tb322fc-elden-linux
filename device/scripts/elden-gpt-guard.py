@@ -3,9 +3,9 @@
 
 为什么存在（2026-12-18）：
   * 12-18 安卓恢复会话全量线刷把 LUN0 GPT 换回原厂 16 项（userdata 扩到盘尾）并覆盖
-    了当时的 linux17 根（reports/android-linux-destroyed-20261218.md）。
-  * 现布局（archive/20261219-denial-line/denial-layout-20261218.md）在 LUN0 保留最小安卓集 + `denial`(386.11 GiB)
-    + 尾部 `pstoreblk`，共 16 项；canonical 表在 DEVICE/gpt-denial-limbus64/（SHA256SUMS 固定）。
+    了当时的 linux17 根（device/reports/android-linux-destroyed-20261218.md）。
+  * 现布局（droidloom/archive/20261219-denial-line/denial-layout-20261218.md）在 LUN0 保留最小安卓集 + `denial`(386.11 GiB)
+    + 尾部 `pstoreblk`，共 16 项；canonical 表在 device/docs/DEVICE/gpt-denial-limbus64/（SHA256SUMS 固定）。
   * 本脚本 = 机检护栏：把设备读回的 LUN0 主/备表与 canonical 逐字节比对；不一致就非零退出，
     并列出「缺了谁/多了谁/几何变了」；`--restore` 用 linux-gpt-apply.sh 写回 canonical。
 
@@ -15,11 +15,11 @@
   2 = ERROR     读不到/长度不对/CRC 坏/参数错（不当作 PASS）
 
 用法：
-  scripts/elden-gpt-guard.py --self-test
-  scripts/elden-gpt-guard.py check --main F --backup F
-  scripts/elden-gpt-guard.py check --edl [--enter-edl] [--serial SN]
-  scripts/elden-gpt-guard.py list --main F
-  scripts/elden-gpt-guard.py restore --enter-edl --apply
+  device/scripts/elden-gpt-guard.py --self-test
+  device/scripts/elden-gpt-guard.py check --main F --backup F
+  device/scripts/elden-gpt-guard.py check --edl [--enter-edl] [--serial SN]
+  device/scripts/elden-gpt-guard.py list --main F
+  device/scripts/elden-gpt-guard.py restore --enter-edl --apply
 """
 import argparse
 import hashlib
@@ -31,10 +31,10 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-CANON_DIR = os.path.join(ROOT, "DEVICE", "gpt-denial-limbus64")
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+CANON_DIR = os.path.join(ROOT, "device", "docs", "DEVICE", "gpt-denial-limbus64")
 SECTOR = 4096
-LOADER_DEFAULT = os.path.expanduser("~/下载/tb322fc/xbl_s_devprg_ns.melf")
+LOADER_DEFAULT = os.path.expanduser("~/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf")
 QDL_DEFAULT = os.path.expanduser("~/edl/qdl/build/qdl")
 
 
@@ -155,7 +155,7 @@ def check_bytes(main, back, cdir=CANON_DIR):
 def find_loader():
     if os.path.isfile(LOADER_DEFAULT):
         return LOADER_DEFAULT
-    alt = os.path.join(ROOT, "backup", "official-rom-15.10.259", "xbl_s_devprg_ns.melf")
+    alt = os.path.join(ROOT, "device", "backup", "official-rom-15.10.259", "xbl_s_devprg_ns.melf")
     return alt
 
 

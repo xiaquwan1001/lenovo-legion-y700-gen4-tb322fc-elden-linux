@@ -5,11 +5,11 @@
 # 本脚本把所有能低成本读到的驱动/子系统状态压成一份可比对的快照，一次启动 = 一次全量取证。
 #
 # 用法（在设备上跑）：
-#   scripts/driver-snapshot.sh [输出目录]        # 默认 /root/snap-<uname>-<时间>
+#   device/scripts/driver-snapshot.sh [输出目录]        # 默认 /root/snap-<uname>-<时间>
 # 主机侧走 ssh：
-#   ssh root@192.168.7.1 'bash -s' < scripts/driver-snapshot.sh
+#   ssh root@192.168.7.1 'bash -s' < device/scripts/driver-snapshot.sh
 # 对比两次快照：
-#   scripts/driver-snapshot-diff.sh <snapA> <snapB>
+#   device/scripts/driver-snapshot-diff.sh <snapA> <snapB>
 #
 # 原则：**只读、绝不改设备状态**；单条探测 timeout 保护；任何失败都记 `-` 而不是让脚本退出。
 set -uo pipefail

@@ -1,7 +1,7 @@
 #!/bin/bash
 # osk-face-run.sh — phoc issue #436 的 A/B/C 三面实测驱动（r73 接管版，2026-12-10）
 #
-# 为什么另起一个（不复用 scripts/osk-retrigger-probe.sh）：
+# 为什么另起一个（不复用 phosh/scripts/osk-retrigger-probe.sh）：
 #   * probe 的「收起 OSK」用 `wtype -k Escape`，本机实测**不成立**（phoc:src/keyboard.c:191 的 Escape
 #     只 end_grab 不隐藏 OSK；实测 Visible 仍 true）⇒ 换成「Super 进 overview（OSK 随焦点离开而隐藏）
 #     → Escape 回应用（焦点回编辑器、OSK 保持隐藏）」这条**实测可用**的收起路径。
@@ -16,16 +16,16 @@
 #     —— 这正是 T98/T114 与上游的差异点，滚动与否不影响该路径是否被触发。
 #
 # 用法：
-#   scripts/osk-face-run.sh --face A|B|C [--scenario s1|s1b|both] [--dry]
-#   scripts/osk-face-run.sh --check <readings.tsv>
-# 产物：out/osk-r73-manual/<face>/readings.tsv + shots/ + env.txt
+#   phosh/scripts/osk-face-run.sh --face A|B|C [--scenario s1|s1b|both] [--dry]
+#   phosh/scripts/osk-face-run.sh --check <readings.tsv>
+# 产物：device/out/osk-r73-manual/<face>/readings.tsv + shots/ + env.txt
 # 退出码：0 = 三态判定完成（含 SKIP）；1 = 判红线或正向对照失败；2 = 环境错
 set -u
-ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-. "$ROOT/scripts/lib-ssh.sh" 2>/dev/null || { echo "缺 scripts/lib-ssh.sh" >&2; exit 2; }
+ROOT=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$ROOT/device/scripts/lib-ssh.sh" 2>/dev/null || { echo "缺 device/scripts/lib-ssh.sh" >&2; exit 2; }
 UID_=1001; UNAME_=xuqianhui1001
 DRVDST=/tmp/oskr73-drv.sh
-OUTROOT=$ROOT/out/osk-r73-manual
+OUTROOT=$ROOT/device/out/osk-r73-manual
 FACE=""; SCEN=both; DRY=0; CHECK=""
 PASS=0; FAIL=0; SKIP=0
 ok()   { echo "  PASS  $*"; PASS=$((PASS+1)); }
@@ -165,14 +165,14 @@ CHECK_FILE() {
 
 face_setup() {
   local src
-  mkdir -p "$ROOT/out/phoc-distro-059"
+  mkdir -p "$ROOT/device/out/phoc-distro-059"
   case "$FACE" in
-    A) src=$ROOT/out/phoc-distro-059/phoc
+    A) src=$ROOT/device/out/phoc-distro-059/phoc
        [ -f "$src" ] || timeout 60 scp -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
          "$TAB:/usr/bin/phoc.dpkg-dist" "$src" || { echo "取不到发行版件 /usr/bin/phoc.dpkg-dist" >&2; return 2; }
        ;;
-    B) src=$ROOT/out/phoc-t98-20261203/phoc ;;
-    C) src=$ROOT/out/phoc-t114-tap-r72/phoc ;;
+    B) src=$ROOT/device/out/phoc-t98-20261203/phoc ;;
+    C) src=$ROOT/device/out/phoc-t114-tap-r72/phoc ;;
     *) echo "未知 face: $FACE" >&2; return 2 ;;
   esac
   [ -f "$src" ] || { echo "缺 phoc 件: $src" >&2; return 2; }
@@ -221,15 +221,15 @@ pgrep -x oskr73-virt >/dev/null && echo HELPER=KEEP || echo HELPER=MISSING
 EOS
 )
   echo "  $hlp"
-  echo "$hlp" | grep -q KEEP || { echo "helper 不在（先跑 scripts/osk-retrigger-probe.sh 的 deploy/start 或手工起）" >&2; return 2; }
+  echo "$hlp" | grep -q KEEP || { echo "helper 不在（先跑 phosh/scripts/osk-retrigger-probe.sh 的 deploy/start 或手工起）" >&2; return 2; }
   local curn phocfd
   curn=$(S "grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null | sed 's|.*/\(input[0-9]*\)/name|\1|'")
   phocfd=$(S "for fd in /proc/\$(pgrep -x phoc)/fd/*; do readlink \$fd; done 2>/dev/null | grep -c 'event9'")
   echo "  当前 uinput 设备=$curn，phoc 打开的 event9 fd 数=$phocfd"
   OSKDEV=$(S "s=\$(sed -n 's|^OSK_STAMP=||p' /tmp/oskr73-drv.sh); echo /tmp/oskr73-\$s")
   if [ -z "$OSKDEV" ] || ! S "test -f /tmp/oskr73-drv.sh && pgrep -x oskr73-virt >/dev/null && echo ok" | grep -q ok; then
-    echo "  注入器不在（驱动/helper 缺）⇒ 先跑 scripts/osk-retrigger-probe.sh --prepare"
-    ( cd "$ROOT" && bash "$ROOT/scripts/osk-retrigger-probe.sh" --prepare ) || { echo "prepare 失败" >&2; return 2; }
+    echo "  注入器不在（驱动/helper 缺）⇒ 先跑 phosh/scripts/osk-retrigger-probe.sh --prepare"
+    ( cd "$ROOT" && bash "$ROOT/phosh/scripts/osk-retrigger-probe.sh" --prepare ) || { echo "prepare 失败" >&2; return 2; }
     OSKDEV=$(S "s=\$(sed -n 's|^OSK_STAMP=||p' /tmp/oskr73-drv.sh); echo /tmp/oskr73-\$s")
   fi
   [ -n "$OSKDEV" ] || { echo "缺 /tmp/oskr73-drv.sh（先跑 probe 部署一次）" >&2; return 2; }

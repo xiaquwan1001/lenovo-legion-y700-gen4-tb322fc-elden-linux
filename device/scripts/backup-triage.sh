@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# backup-triage.sh — backup/ 去重与分级处置（默认 dry-run）
-# 依据: archive/20261219-reports-old/backup-triage-20261118.md + versions/backup-manifest.tsv
+# backup-triage.sh — device/backup/ 去重与分级处置（默认 dry-run）
+# 依据: device/archive/20261219-reports-old/backup-triage-20261118.md + device/versions/backup-manifest.tsv
 # 动作:
 #   dedup-hardlink  fw/tb322fc-edl 与 official-rom-15.10.259 逐字节相同文件 → 同 inode (ln, 同盘)
 #   delete-dup      boot_a-pre-uefi-20261108.img (== stock-259/boot_a.img, sha 相同)
@@ -10,8 +10,8 @@
 # 安全: DELETE 前先写 journal + 校验 sha；journal 逐行记录 mv 目标 (回收站式回滚)。
 # 用法: backup-triage.sh [--apply] [--only <action>]
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BK="$ROOT/backup"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+BK="$ROOT/device/backup"
 APPLY=0; ONLY=all
 [ "${1:-}" = "--apply" ] && APPLY=1
 [ "${1:-}" = "--only" ] && ONLY="${2:?}" && [ "${3:-}" = "--apply" ] && APPLY=1
@@ -56,7 +56,7 @@ act delete-dup bash -c '
     a=$(sha256sum "$f"|awk "{print \$1}"); b=$(sha256sum "$ref"|awk "{print \$1}")
     if [ "$a" = "$b" ]; then
       if [ "${APPLY:-0}" = 1 ]; then
-        printf "DELETE\t%s\t%s\t%s\t%s\n" "${f#"$1"/}" "$(stat -c%s "$f")" "$a" "dup-of:backup/stock-259/boot_a.img" >> "$JOURNAL"
+        printf "DELETE\t%s\t%s\t%s\t%s\n" "${f#"$1"/}" "$(stat -c%s "$f")" "$a" "dup-of:device/backup/stock-259/boot_a.img" >> "$JOURNAL"
         mkdir -p "$TRASH"; mv "$f" "$TRASH/boot_a-pre-uefi-20261108.img"
         echo "  [trash] boot_a-pre-uefi-20261108.img (100 MiB, sha=$a)"
       else echo "DRY: delete $f (100 MiB, == stock-259/boot_a.img sha=$a)"; fi

@@ -14,9 +14,9 @@
 #   2. `apt-mark hold phoc`：连版本升级都不做，防止 .dpkg-dist 被换掉后无从回退。
 #
 # 用法：
-#   sh scripts/phoc-install.sh --check                     # 只体检现状
-#   sh scripts/phoc-install.sh --install <本地phoc文件>     # 装 + 钉住（幂等）
-#   sh scripts/phoc-install.sh --uninstall                 # 撤掉钉住、恢复发行版件
+#   sh phosh/scripts/phoc-install.sh --check                     # 只体检现状
+#   sh phosh/scripts/phoc-install.sh --install <本地phoc文件>     # 装 + 钉住（幂等）
+#   sh phosh/scripts/phoc-install.sh --uninstall                 # 撤掉钉住、恢复发行版件
 #
 # 只在设备上跑（需要 root）。主机侧 rsync/scp 你自己来。
 set -eu

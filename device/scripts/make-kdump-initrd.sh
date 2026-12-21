@@ -10,13 +10,13 @@
 #   * QEMU 里以「无 vmcore」路径启动时必须打印 `KDUMP-CAPTURE: NO-VMCORE` 并自己重启
 #     （= 阴性对照：没有 vmcore 时不产出任何落盘件）
 #
-# 用法：bash scripts/make-kdump-initrd.sh [--out DIR]
+# 用法：bash device/scripts/make-kdump-initrd.sh [--out DIR]
 #   产物：<out>/initrd-kdump.cpio.gz + .manifest（sha256/大小/来源）
-#   env：BBSRC = 取静态 busybox 的来源 cpio.gz（默认 out/initramfs-slim.cpio.gz）
+#   env：BBSRC = 取静态 busybox 的来源 cpio.gz（默认 device/out/initramfs-slim.cpio.gz）
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-OUT=${OUT:-$ROOT/out/kdump-20261214}
-BBSRC=${BBSRC:-$ROOT/out/initramfs-slim.cpio.gz}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+OUT=${OUT:-$ROOT/device/out/kdump-20261214}
+BBSRC=${BBSRC:-$ROOT/device/out/initramfs-slim.cpio.gz}
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--out) OUT=$2; shift 2 ;;
@@ -44,7 +44,7 @@ install -m 0755 "$BB" "$R/bin/busybox"
 
 cat > "$R/init" <<'INIT'
 #!/bin/busybox sh
-# elden kdump capture init（由 scripts/make-kdump-initrd.sh 生成；真源就是那个脚本）
+# elden kdump capture init（由 device/scripts/make-kdump-initrd.sh 生成；真源就是那个脚本）
 #
 # 这个 init 只在**崩溃内核**里跑：目标是把 /proc/vmcore 里的 panic 现场落到 UFS，然后**无条件重启**。
 # 四条纪律：
@@ -175,7 +175,7 @@ IMG="$OUT/initrd-kdump.cpio.gz"
 SHA=$(sha256sum "$IMG" | cut -d' ' -f1)
 SIZE=$(stat -c %s "$IMG")
 {
-	echo "# kdump capture initrd（脚本真源 scripts/make-kdump-initrd.sh，勿手改产物）"
+	echo "# kdump capture initrd（脚本真源 device/scripts/make-kdump-initrd.sh，勿手改产物）"
 	echo "generated=$(date -u +%FT%TZ)"
 	echo "initrd=$IMG"
 	echo "initrd_size=$SIZE"

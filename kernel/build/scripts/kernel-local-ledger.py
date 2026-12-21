@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kernel-local-ledger.py — `versions/kernel-local-ledger.tsv` 的机检。
+"""kernel-local-ledger.py — `kernel/build/versions/kernel-local-ledger.tsv` 的机检。
 
 判据（只做能机检的部分，不装作能判语义）：
   C1 表中 §1 的每个 path 在给定树里**存在**（否则台账过期/打字错）；
@@ -10,8 +10,8 @@
   C4 `--check` 只读；`--write` 不做（台账是手写唯一真源，不生成）。
 
 用法：
-  scripts/kernel-local-ledger.py --check [--tree DIR] [--base REV] [--head REV] [--tsv FILE]
-  scripts/kernel-local-ledger.py --selftest        # 三例：覆盖缺件必红 / 打字错必红 / 全绿
+  kernel/build/scripts/kernel-local-ledger.py --check [--tree DIR] [--base REV] [--head REV] [--tsv FILE]
+  kernel/build/scripts/kernel-local-ledger.py --selftest        # 三例：覆盖缺件必红 / 打字错必红 / 全绿
 退出码：0 = 过；1 = 有 FAIL；2 = 用法错。
 """
 import argparse
@@ -21,7 +21,7 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 CLASSES = {"永久本地", "在飞", "等抬基线"}
 
 
@@ -168,10 +168,10 @@ def selftest():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tree", default=os.path.join(ROOT, "build/replay-20261129/pristine-7.3.6"))
+    ap.add_argument("--tree", default=os.path.join(ROOT, "kernel/cache/build/replay-20261129/pristine-7.3.6"))
     ap.add_argument("--base", default="v7.3.6-base")
     ap.add_argument("--head", default="HEAD")
-    ap.add_argument("--tsv", default=os.path.join(ROOT, "versions/kernel-local-ledger.tsv"))
+    ap.add_argument("--tsv", default=os.path.join(ROOT, "kernel/build/versions/kernel-local-ledger.tsv"))
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()

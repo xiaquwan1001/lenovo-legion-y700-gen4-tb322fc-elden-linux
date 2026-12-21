@@ -6,8 +6,8 @@
 # ⇒ 之前 add 的地址随之消失（2026-11-19 实测两次踩到，表现为「ping 不通、以为系统没起来」）。
 #
 # 用法：
-#   sudo scripts/ncm-host-up.sh            # 配地址 + 打印 ssh 提示
-#   sudo scripts/ncm-host-up.sh --check    # 只报告（有地址则 rc=0）
+#   sudo kernel/usb/scripts/ncm-host-up.sh            # 配地址 + 打印 ssh 提示
+#   sudo kernel/usb/scripts/ncm-host-up.sh --check    # 只报告（有地址则 rc=0）
 #
 # 说明：地址用 .3 而不是 .2 —— 设备侧 udhcpd 的池是 192.168.7.2–20，静态 .2 可能和租约撞。
 set -u

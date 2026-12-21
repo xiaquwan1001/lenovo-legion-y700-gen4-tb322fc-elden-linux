@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# ★ STALE 头注（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
-#   不归档的理由：RESOURCES/README.md:259 把它当作「不可重下大二进制 → 云盘」的**唯一打包器**指针（§3 git 边界口径）。
-#   ✅ 设备等价（2026-11-24 修，原审计 §5 批 2 第 9 条）：T1 的单元件不再写死 `backup/HA2EXB0E-16+512/`，
-#     改为**运行时发现**所有 `backup/<SN>-<容量档>/` 目录并逐单元展开（含缺失项照样列出，(缺失) 可见）；
+# ★ STALE 头注（2026-11-23，D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留 + 本头注，不归档**。
+#   不归档的理由：device/docs/RESOURCES/README.md:259 把它当作「不可重下大二进制 → 云盘」的**唯一打包器**指针（§3 git 边界口径）。
+#   ✅ 设备等价（2026-11-24 修，原审计 §5 批 2 第 9 条）：T1 的单元件不再写死 `device/backup/HA2EXB0E-16+512/`，
+#     改为**运行时发现**所有 `device/backup/<SN>-<容量档>/` 目录并逐单元展开（含缺失项照样列出，(缺失) 可见）；
 #     新增单元只需把件放进去，无需改脚本。
 #
 # pack-cloud-backup.sh — 把「本机独有、不可重下」的二进制整理成一个可直接上传云盘的目录
@@ -16,31 +16,31 @@
 #   明确可重下者（上游 clone / 云包已覆盖的整机镜像 / 可重建产物）不入包，见包内 README。
 #
 # 用法：
-#   scripts/pack-cloud-backup.sh [DEST]         # 默认 ~/cloud-backup-y700-elden-<YYYYMMDD>
-#   scripts/pack-cloud-backup.sh --list [DEST]  # 只列清单，不建目录
+#   device/scripts/pack-cloud-backup.sh [DEST]         # 默认 ~/cloud-backup-y700-elden-<YYYYMMDD>
+#   device/scripts/pack-cloud-backup.sh --list [DEST]  # 只列清单，不建目录
 set -euo pipefail
 
 ROOT=$(git rev-parse --show-toplevel)
 LIST_ONLY=0
 if [ "${1:-}" = "--list" ]; then LIST_ONLY=1; shift; fi
 DEST=${1:-"$HOME/cloud-backup-y700-elden-$(date +%Y%m%d)"}
-DL=${EDL_PACKAGE_DIR:-"$HOME/下载/tb322fc"}
+DL=${EDL_PACKAGE_DIR:-"$HOME/y700-elden/device/backup/fw/tb322fc-edl"}
 L2=${L2_DIR:-"/mnt/Samsung/l2"}
 MESA_DEFAULT="/mnt/Samsung/mesa-out"
-[ -d "$MESA_DEFAULT" ] || MESA_DEFAULT="$ROOT/external/mesa-out"   # 2026-11-02 起归项目内
+[ -d "$MESA_DEFAULT" ] || MESA_DEFAULT="$ROOT/device/external/mesa-out"   # 2026-11-02 起归项目内
 MESA=${MESA_OUT_DIR:-"$MESA_DEFAULT"}
 WBD=${WAYDROID_BUILD_DIR:-"/mnt/Samsung/waydroid-build"}
 
 # ---- T1：不可再生 ----
 # 每行 = 相对 $ROOT 的路径，或以 / 开头的绝对路径
-# ---- 单元目录发现（设备等价：身份 = (SN, hwboardid, 容量)，目录名 = backup/<SN>-<容量档>/）----
-# 只认「<SN>-<容量档>」形状（必须含 '+'，如 HA2EXB0E-16+512）；其余 backup/ 子目录不是单元
+# ---- 单元目录发现（设备等价：身份 = (SN, hwboardid, 容量)，目录名 = device/backup/<SN>-<容量档>/）----
+# 只认「<SN>-<容量档>」形状（必须含 '+'，如 HA2EXB0E-16+512）；其余 device/backup/ 子目录不是单元
 UNIT_DIRS=()
 for d in "$ROOT"/backup/*+*/; do
 	[ -d "$d" ] || continue
 	_u=${d#"$ROOT"/}; UNIT_DIRS+=("${_u%/}")
 done
-[ "${#UNIT_DIRS[@]}" -gt 0 ] || echo "[pack] ⚠ 没找到任何 backup/<SN>-<容量档>/ 目录 ⇒ 单元独有件不会进清单（换单元？先 ls backup/）" >&2
+[ "${#UNIT_DIRS[@]}" -gt 0 ] || echo "[pack] ⚠ 没找到任何 device/backup/<SN>-<容量档>/ 目录 ⇒ 单元独有件不会进清单（换单元？先 ls device/backup/）" >&2
 T1_UNIT_FILES=(
 	unique        # 设备独有分区（EDL 包不含 ⇒ 刷机不恢复）
 	pre-unlock    # 解锁前基线取证（Widevine L1 / by-name / getprop）
@@ -58,27 +58,27 @@ for _u in "${UNIT_DIRS[@]}"; do
 	for _f in "${T1_UNIT_FILES[@]}"; do T1+=("$_u/$_f"); done
 done
 T1+=(
-	"backup/gpt"                           # 234 GiB 档 GPT 快照（禁跨容量档复用）
-	"backup/misc"                          # misc / devinfo / uefivarstore
-	"backup/sde-gpt-head.bin"
-	"backup/sde-gpt-tail.bin"
-	"backup/avf"                           # 从 U1 原厂镜像离线提取（U1 已非 stock ⇒ 删 l2 后不可再取）
-	"backup/rawdump.img"                   # sda14 日志型 dump
-	"backup/slot-probe"
-	"backup/doctor-scripts-wt-20261015"
-	"backup/kernel-git-repair-2026-10-08/elden-all-refs-1820.bundle"   # 内核现役线唯一备份
-	"backup/kernel-git-repair-2026-10-10/elden-all-refs-pre-boundary.bundle"
-	"env-pass/backup-20261002/linux17-rootfs-20261002.tar.gz"          # 过环境栈里程碑 rootfs 归档
+	"device/backup/gpt"                           # 234 GiB 档 GPT 快照（禁跨容量档复用）
+	"device/backup/misc"                          # misc / devinfo / uefivarstore
+	"device/backup/sde-gpt-head.bin"
+	"device/backup/sde-gpt-tail.bin"
+	"device/backup/avf"                           # 从 U1 原厂镜像离线提取（U1 已非 stock ⇒ 删 l2 后不可再取）
+	"device/backup/rawdump.img"                   # sda14 日志型 dump
+	"device/backup/slot-probe"
+	"device/backup/doctor-scripts-wt-20261015"
+	"device/backup/kernel-git-repair-2026-10-08/elden-all-refs-1820.bundle"   # 内核现役线唯一备份
+	"device/backup/kernel-git-repair-2026-10-10/elden-all-refs-pre-boundary.bundle"
+	"device/env-pass/backup-20261002/linux17-rootfs-20261002.tar.gz"          # 过环境栈里程碑 rootfs 归档
 	"$L2/lp_tool.py"                       # LP v1.2 dump/extract/splice —— 全项目唯一副本
 	"$L2/dump-super.sh"
 )
 
 # ---- T2：可重下但代价高 / 源可能失效 ----
 T2=(
-	"backup/stock-elden"                   # 原厂 kernel/dtbo/vendor_dlkm/DT/dts（从原厂镜像解出）
-	"backup/stock-259"                     # 原厂 13 分区备份（云全量包已覆盖，但重取繁琐）
-	"backup/fw"                            # 固件子集（EDL 包抽取）
-	"backup/dtbo_a.img"
+	"device/backup/stock-elden"                   # 原厂 kernel/dtbo/vendor_dlkm/DT/dts（从原厂镜像解出）
+	"device/backup/stock-259"                     # 原厂 13 分区备份（云全量包已覆盖，但重取繁琐）
+	"device/backup/fw"                            # 固件子集（EDL 包抽取）
+	"device/backup/dtbo_a.img"
 	"y700四代工具"                          # 厂商工具 + 解锁工具箱（第三方源可能失效；含 sn 模板 ⇒ 敏感）
 	"$DL"                                  # EDL 全量包（救砖 programmer/loader，版本敏感）
 	"$MESA"                                # Waydroid bionic Mesa 交付包（7 M tar.gz + lib64；/mnt/Samsung 将清空）
@@ -160,13 +160,13 @@ cat > "$DEST/README.md" <<'README_EOF'
 ## 不在包内（明确可重下 / 已另有副本）
 
 - `geekidos-linux/` `stock-src/` `Y700-elden-linux/` `edk2-*` `mu_wide_platforms/` `uefi-firmware-backup/`
-  —— 上游/自有 fork，可重下（见 `RESOURCES/README.md` §1）。
+  —— 上游/自有 fork，可重下（见 `device/docs/RESOURCES/README.md` §1）。
 - `/mnt/Samsung/l2/{super,system_a,system_a.pristine}.img`（47 G）
   —— 云盘**全量线刷包**已覆盖；真要删前另议。
 - `/mnt/Samsung/waydroid-build/`（530 G AOSP 树）—— 可 `repo init+sync` 重下；
-  其**本地提交**已在两个 USTC 仓（见 RESOURCES §3），**树外本地件**在 `reference/waydroid-buildtree/`（已入库）。
+  其**本地提交**已在两个 USTC 仓（见 RESOURCES §3），**树外本地件**在 `waydroid/reference/waydroid-buildtree/`（已入库）。
 - `/mnt/Samsung/ccache`（166 M）、`fiotest`（4.1 G）—— 缓存/临时文件，可重建可删。
-- `out/` `build/` `bootslot-b*/` `logs/` `pkgs*/`
+- `device/out/` `kernel/cache/build/` `bootslot-b*/` `device/logs/` `pkgs*/`
   —— 可由 `patches/` + `scripts/` 重建。
 
 ## ⚠ 敏感

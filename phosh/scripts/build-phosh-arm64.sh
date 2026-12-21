@@ -11,8 +11,8 @@
 #   详见 patches-userland/upstream/0001-monitor-keep-power-save-state-consistent.patch
 #   与 TASKS/sessions/2026-11-14-T20-电源键不熄屏.md
 #
-# 用法：sudo bash scripts/build-phosh-arm64.sh
-# 产物：out/phosh-arm64-<日期>/phosh-<ver>-powermode（替换设备 /usr/libexec/phosh）
+# 用法：sudo bash phosh/scripts/build-phosh-arm64.sh
+# 产物：device/out/phosh-arm64-<日期>/phosh-<ver>-powermode（替换设备 /usr/libexec/phosh）
 set -euo pipefail
 
 CHROOT_DIR=${CHROOT_DIR:-/opt/elden/arm64-sid}
@@ -21,11 +21,11 @@ POOL=$MIRROR/pool/main/p/phosh
 VER=${VER:-0.58.0}
 DEBVER=${DEBVER:-0.58.0-1}
 SUITE=${SUITE:-sid}
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 PATCH=$REPO/patches-userland/upstream/0001-monitor-keep-power-save-state-consistent.patch
 STAMP=$(date +%Y%m%d)
-OUT=$REPO/out/phosh-arm64-$STAMP
-WORK=$REPO/build/phosh-src-$VER
+OUT=$REPO/device/out/phosh-arm64-$STAMP
+WORK=$REPO/kernel/cache/build/phosh-src-$VER
 SRCDIR=${SRCDIR:-build-phosh-src$(printf '%s' "$VER" | tr -cd '0-9')}
 SRC_CACHE=${SRC_CACHE:-/opt/elden/arm64-sid/build-phosh}
 
@@ -113,4 +113,4 @@ file "$BIN" | grep -q 'ARM aarch64' || { echo "!! 不是 aarch64" >&2; exit 1; }
 echo "sha256 = $H  size=$(stat -c%s "$BIN")"
 echo "$H  phosh-${VER}-powermode" >> "$OUT/SHA256SUM"
 echo "DONE → $BIN"
-echo "上机：sh scripts/phosh-install.sh --install $BIN   （divert + hold，见 PITFALLS #654 同款做法）"
+echo "上机：sh phosh/scripts/phosh-install.sh --install $BIN   （divert + hold，见 PITFALLS #654 同款做法）"

@@ -1,11 +1,11 @@
 #!/bin/bash
 # arm-console-run.sh — 零写盘启动一个显示臂，用串口内核控制台取证（不依赖 SSH）。
-# usage: scripts/arm-console-run.sh <boot.img> <label> [wait_s]
-# 设备必须已在 fastboot。输出 logs/arm-<label>-<ts>/{console.log,verdict.txt,...}
+# usage: device/scripts/arm-console-run.sh <boot.img> <label> [wait_s]
+# 设备必须已在 fastboot。输出 device/logs/arm-<label>-<ts>/{console.log,verdict.txt,...}
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT"
+ROOT=$(cd "$(dirname "$0")/../.." && pwd); cd "$ROOT"
 # ★ 2026-11-24（审计 §3 未做项 #1/#2 收口）：主机 fastboot 不在 PATH（#699）⇒ 统一走 lib-hosttools
-. "$ROOT/scripts/lib-hosttools.sh"
+. "$ROOT/device/scripts/lib-hosttools.sh"
 ensure_hosttools --quiet
 [ -n "${FB_BIN:-}" ] || { echo "[arm] ❌ 宿主机找不到 fastboot（lib-hosttools 已查 PATH 与 ~/.local/opt/platform-tools）" >&2; exit 2; }
 
@@ -13,7 +13,7 @@ IMG=${1:?usage: arm-console-run.sh <boot.img> <label> [wait_s]}
 LABEL=${2:?}
 WAIT=${3:-200}
 TTY=${TTY:-/dev/ttyACM0}
-OUT=logs/arm-$LABEL-$(date +%Y%m%d-%H%M%S); mkdir -p "$OUT"
+OUT=device/logs/arm-$LABEL-$(date +%Y%m%d-%H%M%S); mkdir -p "$OUT"
 LOG=$OUT/console.log; : > "$LOG"
 
 # ★ #584（PITFALLS #584）：此处原为「fastboot devices 取不到全量就交给 grep -q 判空」的管道写法
@@ -43,7 +43,7 @@ sleep 1
 # open/close 狂抖、真数据 0 行 ⇒ 用它会得到假阴性判定）。serial-tap = 一次 open 长期持有 + select，
 # 设备侧 gadget 重建时只重开一次。只读，不写入设备。
 (
-	exec python3 "$ROOT/scripts/serial-tap.py" --port "$TTY" --out "$LOG"
+	exec python3 "$ROOT/device/scripts/serial-tap.py" --port "$TTY" --out "$LOG"
 ) >"$OUT/serial-tap.out" 2>&1 &
 RD=$!
 echo "$RD" > "$OUT/reader.pid"

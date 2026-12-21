@@ -14,9 +14,9 @@
  *   insmod gunyah_identify.ko      # 结果进 dmesg；模块自报一次后即卸载可
  *   rmmod gunyah_identify
  *
- * 参考：reference/gunyah-android15-6.6/arch/arm64/gunyah/gunyah_hypercall.c
- *       reference/gunyah-android15-6.6/include/linux/gunyah.h（api_info/flags 位定义）
- *       厂商模块 backup/stock-elden/vendor_ramdisk/gh_ctrl.ko（`hvc #0x6000` 实测在机固件用这种形式）
+ * 参考：kernel/virtualization/reference/gunyah-android15-6.6/arch/arm64/gunyah/gunyah_hypercall.c
+ *       kernel/virtualization/reference/gunyah-android15-6.6/include/linux/gunyah.h（api_info/flags 位定义）
+ *       厂商模块 device/backup/stock-elden/vendor_ramdisk/gh_ctrl.ko（`hvc #0x6000` 实测在机固件用这种形式）
  */
 #include <linux/arm-smccc.h>
 #include <linux/kernel.h>

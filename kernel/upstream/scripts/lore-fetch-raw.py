@@ -6,12 +6,12 @@
 只把结果换成 raw 原文，便于**逐字节**复核投递。
 
 用法：
-    scripts/lore-fetch-raw.py <list|all> <message-id> [<message-id> ...] [-o DIR]
+    kernel/upstream/scripts/lore-fetch-raw.py <list|all> <message-id> [<message-id> ...] [-o DIR]
 例：
     # 单封
-    scripts/lore-fetch-raw.py all 20261028034105.326535-6-xiaqinghuan@mail.ustc.edu.cn
+    kernel/upstream/scripts/lore-fetch-raw.py all 20261028034105.326535-6-xiaqinghuan@mail.ustc.edu.cn
     # 整串（自动把每封写进 DIR/<序号>.raw，并打印 Subject）
-    scripts/lore-fetch-raw.py all $(for i in $(seq 1 10); do \
+    kernel/upstream/scripts/lore-fetch-raw.py all $(for i in $(seq 1 10); do \
         echo 20261028034105.326535-$i-xiaqinghuan@mail.ustc.edu.cn; done) -o /tmp/lore-m4
 
 坑（都踩过）：

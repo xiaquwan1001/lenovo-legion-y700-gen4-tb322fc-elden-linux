@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # gate-board-dts-pure-upstream.sh — 纯上游 schema 下的板级 DTS 诊断数门（T82 第一件，2026-12-01）
 #
-# 为什么有这个：archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md §2 证明日常线的
+# 为什么有这个：kernel/dts/archive/20261219-reports-old/driver-dt-upstream-conformance-20261201.md §2 证明日常线的
 # 「dtbs_check 绿」是**自证**的 —— 树里自带的 6 个新 binding + 改过的 binding 把 44 条本该
 # 出现的 schema 诊断兜住了。把 schema 换回上游原样后，真实差集是另一组数字（run C）。
 # 那组数字当时是手敲三条脚本（/tmp/dtcon/run{,B,C}.sh）跑出来的，没有门：本地 binding 再
-# 放宽一条、或多带一个私有 binding，现有门（scripts/gate-upstream-dtbs.sh G4）都不会响。
+# 放宽一条、或多带一个私有 binding，现有门（kernel/upstream/scripts/gate-upstream-dtbs.sh G4）都不会响。
 # 本脚本把那个三态跑法固化成一条命令，并把 run A / run C 两个数字写进
-# versions/dt-pure-upstream-baseline.tsv，供「递减」用（数字只许往下走）。
+# kernel/dts/versions/dt-pure-upstream-baseline.tsv，供「递减」用（数字只许往下走）。
 #
 # 用法:
-#   scripts/gate-board-dts-pure-upstream.sh [--tree <内核树>] [--jobs N] [--keep]
+#   kernel/upstream/scripts/gate-board-dts-pure-upstream.sh [--tree <内核树>] [--jobs N] [--keep]
 #                                           [--expect N] [--whitelist] [--self-test]
-#   --tree <dir>   被检内核树（默认 build/replay-20261129/pristine-7.3.6），取其 HEAD 建 worktree
+#   --tree <dir>   被检内核树（默认 kernel/cache/build/replay-20261129/pristine-7.3.6），取其 HEAD 建 worktree
 #   --jobs N       make -j（默认 4：门禁是后台活，预算见 build-slot）
 #   --keep         worktree + obj 都留着（复跑省一次全量 schema 生成）
 #   --expect N     run C 诊断数必须等于 N，否则 rc=1（显式接受/钉住一个新基线时用）；
@@ -23,13 +23,13 @@
 #
 # 白名单（T82 第二件，2026-12-01）:
 #   哪些本地 binding 是**明知没有上游出口、故意留着**的，记在
-#   versions/dt-local-binding-whitelist.tsv（path/kind/reason/reopen_when/owner_report 五列，
-#   逐条带可判的重开条件；来源 = archive/20261219-reports-old/local-binding-audit-20261201.md 的 8 个 keep-local）。
+#   kernel/dts/versions/dt-local-binding-whitelist.tsv（path/kind/reason/reopen_when/owner_report 五列，
+#   逐条带可判的重开条件；来源 = kernel/dts/archive/20261219-reports-old/local-binding-audit-20261201.md 的 8 个 keep-local）。
 #   --whitelist 在 run C（纯上游 schema）之上把这 8 个 binding 回填，再跑一轮 run W：
 #     白名单外诊断 = run W 数（这些才是该继续往上游化/修 DT 的真差集，未来 ratchet 的对象）
 #     白名单内诊断 = run C 数 − run W 数（白名单件兜住的诊断，恒可核对相加 = 全量）
 #   不带 --whitelist ⇒ 与本选项加入前逐字一致：只跑 run A/run C，只报全量数，
-#   versions/dt-pure-upstream-baseline.tsv 的旧基线（45 = 全量口径）照旧生效。
+#   kernel/dts/versions/dt-pure-upstream-baseline.tsv 的旧基线（45 = 全量口径）照旧生效。
 #   白名单模式的判据：给 --expect 判白名单外；不给 --expect 只报数不判、且不写账本
 #   （账本的 run_c_diag 是全量口径，混写会让旧基线失去意义；白名单稳定后另行立基线）。
 #
@@ -63,13 +63,13 @@
 #
 # 环境变量（自检/调用方用，正常使用不需设）:
 #   GATE_PURE_TAG=<tag>           基线 tag，默认 v7.3.6-base（本树里 pristine linux-7.3.6 的标记名）
-#   GATE_PURE_WT_ROOT=<dir>       worktree 根，默认 ~/elden-cache/trees/active（= active/ 时接 tree-lease 登记）
-#   GATE_PURE_WORK_ROOT=<dir>     obj/日志根，默认 ~/elden-cache/trees/gate-pure（日志目录恒留）
+#   GATE_PURE_WT_ROOT=<dir>       worktree 根，默认 ~/y700-elden/kernel/cache/trees/active（= active/ 时接 tree-lease 登记）
+#   GATE_PURE_WORK_ROOT=<dir>     obj/日志根，默认 ~/y700-elden/kernel/cache/trees/gate-pure（日志目录恒留）
 #   GATE_PURE_TSV=<file>          基线账本路径，默认 <repo>/versions/dt-pure-upstream-baseline.tsv
 #   GATE_PURE_WHITELIST=<file>    白名单路径，默认 <repo>/versions/dt-local-binding-whitelist.tsv
 #   GATE_PURE_INJECT_BROKEN_DTS=1 只给 --self-test 用：往板 DTS 的 gpio-keys 节点插一个未声明属性
 #
-# 约束: 不联网；不改被检树（只在 ~/elden-cache/trees 下建 worktree）；不 commit；写盘 = 上述目录 + TSV。
+# 约束: 不联网；不改被检树（只在 ~/y700-elden/kernel/cache/trees 下建 worktree）；不 commit；写盘 = 上述目录 + TSV。
 
 set -eu
 
@@ -79,13 +79,13 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
 SELF="$(readlink -f "$0")"
-ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+ROOT="$(cd "$(dirname "$SELF")/../../.." && pwd)"
 
-TREE_DEFAULT="$ROOT/build/replay-20261129/pristine-7.3.6"
+TREE_DEFAULT="$ROOT/kernel/cache/build/replay-20261129/pristine-7.3.6"
 KERNEL_BASE_TAG="${GATE_PURE_TAG:-v7.3.6-base}"
 BOARD_DTB=qcom/sm8750-lenovo-elden.dtb
 CROSS=aarch64-linux-gnu-
-TREES_ROOT="${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}"
+TREES_ROOT="${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}"
 ACTIVE_DIR="$TREES_ROOT/active"
 WT_ROOT="${GATE_PURE_WT_ROOT:-$ACTIVE_DIR}"              # 树根（默认 active/，接 tree-lease）
 WORK_ROOT="${GATE_PURE_WORK_ROOT:-$TREES_ROOT/gate-pure}" # obj/日志（不是 worktree，不占 active/）
@@ -94,8 +94,8 @@ WORK_ROOT="${GATE_PURE_WORK_ROOT:-$TREES_ROOT/gate-pure}" # obj/日志（不是 
 TREE_LEASE="${GATE_PURE_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}"
 LEASE_TTL="${GATE_PURE_LEASE_TTL:-0}"
 LEASE_ID=""
-TSV="${GATE_PURE_TSV:-$ROOT/versions/dt-pure-upstream-baseline.tsv}"
-WL_FILE="${GATE_PURE_WHITELIST:-$ROOT/versions/dt-local-binding-whitelist.tsv}"
+TSV="${GATE_PURE_TSV:-$ROOT/kernel/dts/versions/dt-pure-upstream-baseline.tsv}"
+WL_FILE="${GATE_PURE_WHITELIST:-$ROOT/kernel/dts/versions/dt-local-binding-whitelist.tsv}"
 
 JOBS=4	# 只是向 build-slot 申请的并行度：实得值可能更小（kmake 用授予值编）
 KEEP=0
@@ -109,7 +109,7 @@ INJECT="${GATE_PURE_INJECT_BROKEN_DTS:-0}"
 # 来源 = `git -C <tree> diff --name-status v7.3.6-base HEAD -- Documentation/devicetree/bindings`
 # （报告 §6 C6 只逐条列了 6 个新增文件，对被改文件写的是「M 23 个」；本树实测是 **18 个 M**
 #  —— 18 + 6 = 24 个 —— 报告里那个 23 与实测不符，以这里逐条的 18 个为准，见
-#  archive/20261219-reports-old/t82-pure-upstream-gate-20261201.md）。改 binding 后请同步这个数组。
+#  device/archive/20261219-reports-old/t82-pure-upstream-gate-20261201.md）。改 binding 后请同步这个数组。
 LOCAL_MODIFIED_BINDINGS=(
 	Documentation/devicetree/bindings/arm/qcom.yaml
 	Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml

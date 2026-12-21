@@ -1,14 +1,14 @@
 #!/bin/bash
 # denial-ime-harden.sh — Denial Mobile (fcitx5 + Rime) 输入法加固 host 侧入口。
-# Usage: bash scripts/denial-ime-harden.sh [apply|check] [TARGET]
+# Usage: bash droidloom/scripts/denial-ime-harden.sh [apply|check] [TARGET]
 #   TARGET default root@192.168.7.1. Default action = check（只读验收）。
 #   apply = scp 设备侧脚本到 /tmp 并以 root 执行（幂等）。
 # 判据（check）：fcitx5 active 且 1 实例；fcitx5-remote -n = rime；profile DefaultIM=rime 且 Items/0=rime；
-#   default.custom.yaml 首方案 luna_pinyin_simp；build/default.yaml 首方案 luna_pinyin_simp；
+#   default.custom.yaml 首方案 luna_pinyin_simp；kernel/cache/build/default.yaml 首方案 luna_pinyin_simp；
 #   journal 里最后一次 fcitx5 启动以来无 "missing input schema"；unit 的 ExecStartPre 守门在位。
 # Exit: 0 all pass; 1 any fail.
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 ACTION=${1:-check}
 TARGET=${2:-${TARGET:-root@192.168.7.1}}
 SSH_OPTS=${SSH_OPTS:--o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR}
@@ -19,7 +19,7 @@ row() { printf '%-5s %-34s %s\n' "$1" "$2" "$3"; [ "$1" = FAIL ] && FAIL=1; retu
 
 if [ "$ACTION" = apply ]; then
 	echo "== scp device payload =="
-	scp $SSH_OPTS "${ROOT}/scripts/denial-ime-harden-device.sh" "$TARGET:/tmp/denial-ime-harden-device.sh" || exit 1
+	scp $SSH_OPTS "${ROOT}/droidloom/scripts/denial-ime-harden-device.sh" "$TARGET:/tmp/denial-ime-harden-device.sh" || exit 1
 	rsh 'sh /tmp/denial-ime-harden-device.sh' || exit 1
 fi
 

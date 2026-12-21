@@ -1,6 +1,6 @@
 # 用户会话内的音频自愈（2026-12-04 事故防复发）——起完 pipewire 再检查一次，
 # 若只有「虚拟输出」就重启 wireplumber（最多 3 次）。判据与理由见
-# scripts/wireplumber-alsa-selfheal.sh 头注。
+# kernel/audio/scripts/wireplumber-alsa-selfheal.sh 头注。
 [Unit]
 Description=Restart WirePlumber if the ALSA card got no usable sink/source
 # ★不要写 After=wireplumber.service 或 PartOf=wireplumber.service：本 unit 的动作就是重启

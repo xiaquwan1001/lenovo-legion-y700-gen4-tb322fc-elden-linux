@@ -7,7 +7,7 @@
 #      gbm           EGL_PLATFORM_GBM_KHR + gbm_surface（sway headless 下绕开 X11 的替代路径）
 #      atl-indirect  复刻 ATL 的 fake-surface 呈现链：ctx A 画进 FBO/纹理 → eglCreateImage(EGL_GL_TEXTURE_2D)
 #                    → **另一个** GL context（GTK 的 GdkGLContext 那一步）用 glEGLImageTargetTexture2DOES 导入 → 读回
-#    桩源码 = out/atl-t108-20261205/src/egl_probe.c（只依赖 gcc + libEGL/GLESv2/gbm/X11 头，不装包）。
+#    桩源码 = device/out/atl-t108-20261205/src/egl_probe.c（只依赖 gcc + libEGL/GLESv2/gbm/X11 头，不装包）。
 #
 # 2) --run / --matrix：跑 APK（默认走 bwrap 沙箱，口径同第十七轮矩阵），**同时**从 X11 侧抓窗口像素，
 #    判「窗口里有真内容」而不只是「窗口树里有个 con」。
@@ -15,18 +15,18 @@
 #    必须走 Composite 的窗口 pixmap（src/xwin_capture.c）。demo_app 的 444 色文字与 gles3jni 的
 #    99320 色四边形网格就是靠这个读数分出来的。
 #
-# ★ 显示隔离（不得削弱 scripts/atl-run.sh 的既有硬线）：
+# ★ 显示隔离（不得削弱 atl/scripts/atl-run.sh 的既有硬线）：
 #   本脚本自己不碰显示变量，一律 `vscreen exec <profile> -- <cmd>`；不 `:0`、不起 Xvfb。
-#   真正跑 ATL 的那一层仍由 scripts/atl-run.sh / scripts/atl-sandbox.sh 自己剥 WAYLAND_DISPLAY 并断言。
+#   真正跑 ATL 的那一层仍由 atl/scripts/atl-run.sh / atl/scripts/atl-sandbox.sh 自己剥 WAYLAND_DISPLAY 并断言。
 #
 # 用法：
-#   scripts/atl-gles-surface.sh --help
-#   scripts/atl-gles-surface.sh --probe [surfaceless|x11|gbm|atl-indirect|all]
-#   scripts/atl-gles-surface.sh --run <apk> [-t 秒] [--no-capture] [--direct] [--opensles-real]
-#   scripts/atl-gles-surface.sh --matrix [-t 秒] [--no-capture]
-#   scripts/atl-gles-surface.sh --self-test          离线自检（不建窗、不起 vscreen）
+#   atl/scripts/atl-gles-surface.sh --help
+#   atl/scripts/atl-gles-surface.sh --probe [surfaceless|x11|gbm|atl-indirect|all]
+#   atl/scripts/atl-gles-surface.sh --run <apk> [-t 秒] [--no-capture] [--direct] [--opensles-real]
+#   atl/scripts/atl-gles-surface.sh --matrix [-t 秒] [--no-capture]
+#   atl/scripts/atl-gles-surface.sh --self-test          离线自检（不建窗、不起 vscreen）
 #
-# 产物根 = out/atl-t108-20261205/（ATL_GLES_OUT 可覆盖）：
+# 产物根 = device/out/atl-t108-20261205/（ATL_GLES_OUT 可覆盖）：
 #   matrix-20261205.tsv          4 枚 APK 的读数（产物树里**唯一**的 .tsv，见文件尾注释）
 #   <apk>/{stages.txt,verdict.txt,window.ppm,window.png,...}   逐枚原始件（atl-run/sandbox 的输出，stages.tsv→stages.txt）
 #   egl-probe/{surfaceless,x11,gbm,atl-indirect}.txt + probe-summary.txt
@@ -37,8 +37,8 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${ATL_GLES_OUT:-$REPO_ROOT/out/atl-t108-20261205}"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+OUT="${ATL_GLES_OUT:-$REPO_ROOT/device/out/atl-t108-20261205}"
 SRC="$OUT/src"
 BIN="$OUT/bin"
 PROBE="$BIN/egl_probe"
@@ -46,7 +46,7 @@ CAPTURE="$BIN/xwin_capture"
 PROFILE="${ATL_GLES_PROFILE:-lob-remake}"
 TIMEOUT=45
 ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-wrap-20261205}"
-ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"
+ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks}"
 REAL_OPENSLES="${ATL_REAL_OPENSLES:-$HOME/.local/atl-opensles-20261205/lib/x86_64-linux-gnu/libOpenSLES.so.1}"
 MATRIX_APKS="${ATL_MATRIX_APKS:-demo_app gles3jni sample_sdl2_app ndk_sample_endless_tunnel}"
 SANDBOX=1
@@ -83,7 +83,7 @@ vs_display() { cat "/tmp/vscreen/$PROFILE/display" 2>/dev/null; }
 require_apk_tools() {
   command -v unzip >/dev/null || die_env "缺 unzip（APK 静态档位判定要用）"
   [ -x "$ATL_PREFIX/bin/android-translation-layer" ] || die_env "ATL 二进制不可执行: $ATL_PREFIX/bin/android-translation-layer"
-  [ -d "$REPO_ROOT/out/atl-20261204/src/art_standalone/out/host/linux-x86/lib64" ] || die_env "缺 art 产物（先 scripts/atl-p0-build.sh --step 3）"
+  [ -d "$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86/lib64" ] || die_env "缺 art 产物（先 atl/scripts/atl-p0-build.sh --step 3）"
   [ -d "$ATL_TEST_APKS" ] || die_env "找不到测试 APK 目录: $ATL_TEST_APKS"
 }
 
@@ -207,10 +207,10 @@ run_one() { # $1 = apk 路径
   [ "$REAL_SL" = 1 ] && envs+=(ATL_OPENSLES_SHIM="$REAL_OPENSLES")
   if [ "$SANDBOX" = 1 ]; then
     env "${envs[@]}" ATL_P2_OUT="$OUT" timeout -k 20 $((TIMEOUT + 60)) \
-      bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" -p "$PROFILE" >"$run_dir/matrix-run.log" 2>&1 &
+      bash "$REPO_ROOT/atl/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" -p "$PROFILE" >"$run_dir/matrix-run.log" 2>&1 &
   else
     env "${envs[@]}" timeout -k 20 $((TIMEOUT + 60)) \
-      bash "$REPO_ROOT/scripts/atl-run.sh" -o "$OUT" -t "$TIMEOUT" "$apk" >"$run_dir/matrix-run.log" 2>&1 &
+      bash "$REPO_ROOT/atl/scripts/atl-run.sh" -o "$OUT" -t "$TIMEOUT" "$apk" >"$run_dir/matrix-run.log" 2>&1 &
   fi
   local runner_pid=$!
   # 出窗判据的「内容」面：抓像素与跑 APK 并行（都在同一个 vscreen profile 里，互不干扰）
@@ -223,7 +223,7 @@ run_one() { # $1 = apk 路径
   [ -f "$run_dir/stages.tsv" ] && mv -f "$run_dir/stages.tsv" "$run_dir/stages.txt"
   local stage attrib wh counters
   if [ -f "$run_dir/stages.txt" ]; then
-    # 列序 = apk stage attribution counters atl_rc inner_rc window_hit（见 scripts/atl-run.sh 落盘处）；
+    # 列序 = apk stage attribution counters atl_rc inner_rc window_hit（见 atl/scripts/atl-run.sh 落盘处）；
     # counters 这一列里带空格（java=0 native=0 …），所以逐列取，不能 `read` 整行。
     stage="$(awk -F'\t' 'NR==2{print $2}' "$run_dir/stages.txt")"
     attrib="$(awk -F'\t' 'NR==2{print $3}' "$run_dir/stages.txt")"
@@ -258,7 +258,7 @@ st_fail() { ST_FAIL=$((ST_FAIL+1)); echo "  FAIL: $*"; }
 
 # 从 atl-run.sh 里把 cnt()/attribute() 原函数抠出来 source（P1 复核用过同一手法，避免「自检只对我写的那份有效」）
 load_attribute() {
-  local src="$REPO_ROOT/scripts/atl-run.sh" f
+  local src="$REPO_ROOT/atl/scripts/atl-run.sh" f
   f="$(mktemp)"
   # cnt() 是单行函数（用 grep 取那一行）；attribute() 用区间，区间在函数末尾的 `^}` 收住
   { grep -m1 '^cnt() {' "$src"; sed -n '/^attribute() {/,/^}/p' "$src"; } > "$f"
@@ -326,13 +326,13 @@ EOF
 
   # S9 两份 attribute() 的 gl 计数行必须一字不差（两处是抄写关系，分叉就是假账）
   local g1 g2
-  g1="$(grep -o "ng=\"\$(cnt '[^']*'" "$REPO_ROOT/scripts/atl-run.sh" | head -1)"
-  g2="$(grep -o "ng=\"\$(cnt '[^']*'" "$REPO_ROOT/scripts/atl-sandbox.sh" | head -1)"
+  g1="$(grep -o "ng=\"\$(cnt '[^']*'" "$REPO_ROOT/atl/scripts/atl-run.sh" | head -1)"
+  g2="$(grep -o "ng=\"\$(cnt '[^']*'" "$REPO_ROOT/atl/scripts/atl-sandbox.sh" | head -1)"
   [ -n "$g1" ] && [ "$g1" = "$g2" ] && st_ok "S9 atl-run.sh 与 atl-sandbox.sh 的 gl 判据同步" \
     || st_fail "S9 两处 gl 判据分叉"
 
   # S10 显示隔离硬线不得被本脚本碰：atl-run.sh 的断言仍在
-  grep -q 'env -u WAYLAND_DISPLAY' "$REPO_ROOT/scripts/atl-run.sh" \
+  grep -q 'env -u WAYLAND_DISPLAY' "$REPO_ROOT/atl/scripts/atl-run.sh" \
     && st_ok "S10 atl-run.sh 的 :0 隔离断言仍在" || st_fail "S10 隔离断言消失"
 
   # S11 像素统计：全黑窗必须 1 色（否则「有内容」这条判据自身失效）

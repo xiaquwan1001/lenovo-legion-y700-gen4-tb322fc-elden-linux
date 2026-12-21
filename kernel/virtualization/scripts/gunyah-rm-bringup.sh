@@ -2,21 +2,21 @@
 # gunyah-rm-bringup.sh — 在机内核上把 Gunyah RM 栈拉起来并验证一次真实 RM RPC。
 #
 # 前置（都是本机的既有事实/产物）：
-#   * 内核必须带 CONFIG_OF_OVERLAY + 板 DTB 带 __symbols__（patches/gunyah/0001-*.patch，
+#   * 内核必须带 CONFIG_OF_OVERLAY + 板 DTB 带 __symbols__（kernel/virtualization/patches/gunyah/0001-*.patch，
 #     `DTC_FLAGS_sm8750-lenovo-elden.dtb := -@`），否则 overlay 解析 fixups 返回 -EINVAL；
 #   * gunyah 模块树已装在 /lib/modules/$(uname -r)/kernel/drivers/virt/gunyah/（vmk vk127 起）；
 #   * 不在 Android/slot a 上跑，必须是我们的 mainline。
 #
 # 用法：
-#   scripts/gunyah-rm-bringup.sh              # 构建+安装 dtbo.ko、拉起栈、跑 RM RPC 验证
-#   scripts/gunyah-rm-bringup.sh --no-build   # 只拉起/验证（dtbo.ko 已在模块树）
-#   HOOK=1 scripts/gunyah-rm-bringup.sh       # 额外在设备装开机自启钩子 /etc/local.d/50-gunyah.start
+#   kernel/virtualization/scripts/gunyah-rm-bringup.sh              # 构建+安装 dtbo.ko、拉起栈、跑 RM RPC 验证
+#   kernel/virtualization/scripts/gunyah-rm-bringup.sh --no-build   # 只拉起/验证（dtbo.ko 已在模块树）
+#   HOOK=1 kernel/virtualization/scripts/gunyah-rm-bringup.sh       # 额外在设备装开机自启钩子 /etc/local.d/50-gunyah.start
 # 判据：/dev/gunyah 出现 + GUNYAH_CREATE_VM 返回 fd（RM RPC 往返成功）。
 set -euo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=8 $TAB"
-KSRC=${KSRC:-$ROOT/build/gunyah-port}
+KSRC=${KSRC:-$ROOT/kernel/cache/build/gunyah-port}
 BUILD=${BUILD:-1}
 [ "${1:-}" = "--no-build" ] && BUILD=0
 
@@ -27,7 +27,7 @@ if [ "$BUILD" = 1 ]; then
 	KDIR=$KSRC
 	export KDIR
 	# shellcheck disable=SC1091
-	. "$ROOT/scripts/env-build.sh"
+	. "$ROOT/device/scripts/env-build.sh"
 	kbuild -s LOCALVERSION= M=elden-gunyah-dtbo modules >/dev/null
 	KREL=$($SSH 'uname -r')
 	aarch64-linux-gnu-gcc -static -O2 -o "$KSRC/elden-rmtest/rmtest" "$KSRC/elden-rmtest/rmtest.c"

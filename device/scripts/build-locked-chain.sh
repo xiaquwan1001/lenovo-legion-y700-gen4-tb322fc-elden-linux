@@ -2,12 +2,12 @@
 # build-locked-chain.sh — 为 **BL locked** 单元生成 b 槽 mainline 自洽链（AOSP testkey）
 #
 # 原理（2026-10-03 确认）：
-#   联想原厂信任 AOSP 公开 testkey：env-pass/keys/testkey_rsa4096.pem 的公钥 sha1 =
+#   联想原厂信任 AOSP 公开 testkey：device/env-pass/keys/testkey_rsa4096.pem 的公钥 sha1 =
 #   2597c218aae470a130f61162feaae70afd97f011 = U1 stock vbmeta_a 的顶层公钥。
 #   私钥公开（AOSP external/avb/test/data/testkey_rsa4096.pem），我们有 →
 #   可以签出 locked green 态能通过验证的完整链。
 #
-#   现有 bootslot-b/ 的自造密钥链（fc1e3b33 + flags3）只适用 unlocked（orange 宽容）；
+#   现有 device/bootslot-b/ 的自造密钥链（fc1e3b33 + flags3）只适用 unlocked（orange 宽容）；
 #   locked/green 需要本脚本生成的「原厂结构复刻链」。
 #
 # 原厂结构（从 U1 stock dump 读出，U2 需用本单元 dump 复核）：
@@ -18,18 +18,18 @@
 #   dtbo:   无 descriptor（ABL 只拿它当 overlay，magic mismatch 跳过 → fake 4KB 全零可用）
 #
 # 用法：
-#   scripts/build-locked-chain.sh <kernel.img> <stock_boot_dump> <stock_vbmeta_dump> \
+#   device/scripts/build-locked-chain.sh <kernel.img> <stock_boot_dump> <stock_vbmeta_dump> \
 #       [stock_vbmeta_system_dump] [stock_recovery_dump] [--out DIR] [--partition-size BYTES]
 #
 # 参数个数不定时请用位置占位（缺的可写 ""）：
-#   scripts/build-locked-chain.sh k.img boot.bin vbmeta.bin "" "" --out bootslot-b-locked
-#   kernel.img      = 未签名的 mainline boot 镜像（out/boot-elden-vk40.img，无 AVB footer）
+#   device/scripts/build-locked-chain.sh k.img boot.bin vbmeta.bin "" "" --out bootslot-b-locked
+#   kernel.img      = 未签名的 mainline boot 镜像（device/out/boot-elden-vk40.img，无 AVB footer）
 #   stock_*_dump    = 本单元的原厂 dump（EDL read 或官方线刷包解出；本 ABL 无 fastboot fetch），参数自动读出
 #
 # 输出（默认 bootslot-b-locked/）：
 #   boot_b.img / vbmeta_b.img / dtbo_b.img   ← EDL/fastboot 写入 b 槽三件套
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 # 注意：旧代码用 `[ "$6" = "--out" ]` 判断，参数不足 6 个时 set -u 会直接
 # 「$6: 未绑定的变量」退出（文档只要求 3 个必填）⇒ 一律用 ${n:-} 形式取值。
 
@@ -52,8 +52,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-KEY=env-pass/keys/testkey_rsa4096.pem
-AVB=tools/avbtool.py
+KEY=device/env-pass/keys/testkey_rsa4096.pem
+AVB=device/scripts/tools/avbtool.py
 [ -f "$KEY" ] || { echo "缺 testkey: $KEY"; exit 1; }
 [ -f "$STOCK_BOOT" ] || { echo "缺 stock boot dump: $STOCK_BOOT"; exit 1; }
 [ -f "$STOCK_VBMETA" ] || { echo "缺 stock vbmeta dump: $STOCK_VBMETA"; exit 1; }
@@ -101,7 +101,7 @@ VBMETA_ARGS=(--algorithm SHA256_RSA4096 --key "$KEY"
   --chain_partition boot:3:"$OUT/testkey.avbpubkey")
 # recovery / vbmeta_system 的 chain：原样保留（从 stock 镜像 AVB footer 提公钥 blob）
 if [ -n "$STOCK_RECOVERY" ] && [ -f "$STOCK_RECOVERY" ]; then
-  if python3 scripts/extract-avbpubkey.py "$STOCK_RECOVERY" "$OUT/recovery_pub.avbpubkey" 2>/dev/null; then
+  if python3 device/scripts/extract-avbpubkey.py "$STOCK_RECOVERY" "$OUT/recovery_pub.avbpubkey" 2>/dev/null; then
     VBMETA_ARGS+=(--chain_partition recovery:1:"$OUT/recovery_pub.avbpubkey")
     echo "   chain recovery:1 ← $STOCK_RECOVERY"
   else
@@ -109,7 +109,7 @@ if [ -n "$STOCK_RECOVERY" ] && [ -f "$STOCK_RECOVERY" ]; then
   fi
 fi
 if [ -n "$STOCK_VBMETA_SYSTEM" ] && [ -f "$STOCK_VBMETA_SYSTEM" ]; then
-  if python3 scripts/extract-avbpubkey.py "$STOCK_VBMETA_SYSTEM" "$OUT/vbmeta_system_pub.avbpubkey" 2>/dev/null; then
+  if python3 device/scripts/extract-avbpubkey.py "$STOCK_VBMETA_SYSTEM" "$OUT/vbmeta_system_pub.avbpubkey" 2>/dev/null; then
     VBMETA_ARGS+=(--chain_partition vbmeta_system:2:"$OUT/vbmeta_system_pub.avbpubkey")
     echo "   chain vbmeta_system:2 ← $STOCK_VBMETA_SYSTEM"
   else
@@ -136,15 +136,15 @@ python3 $AVB info_image --image "$OUT/vbmeta_b.img" | grep -E 'Public key|Rollba
 python3 $AVB info_image --image "$OUT/boot_b.img" | grep -E 'Public key|Rollback Index' | head -3
 echo ""
 echo "ready: EDL 写入 b 槽三件套 →"
-echo "  qdl/build/qdl -R -s ufs ~/下载/tb322fc/xbl_s_devprg_ns.melf \\"
+echo "  qdl/build/qdl -R -s ufs ~/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf \\"
 echo "    write 4/<boot_b 起始 LBA> $OUT/boot_b.img write 4/<dtbo_b LBA> $OUT/dtbo_b.img \\"
 echo "    write 4/<vbmeta_b LBA> $OUT/vbmeta_b.img sha256 4/<boot_b LBA>+<n>"
 echo "  （-R = --skip-reset；三件必须写在**同一条** qdl 命令里，PITFALLS #674；"
-echo "    LBA 从 scripts/gpt-audit-tb322fc.py 的 LUN4 输出里取，不要手抄）"
+echo "    LBA 从 device/scripts/gpt-audit-tb322fc.py 的 LUN4 输出里取，不要手抄）"
 echo ""
 echo "!! 写盘前后各一次槽属性取证（PITFALLS #672/#308：boot_b 条目 byte6 的 bit7=UNBOOTABLE 会让"
 echo "   ABL 直接回 fastboot，镜像根本没被执行 —— 这一步漏了，本轮实验注定无效）："
-echo "   写前: python3 scripts/slot-attr.py --device /dev/sde show"
-echo "   写后: python3 scripts/slot-attr.py --device /dev/sde set b --no-unbootable --retry 7 --successful"
-echo "   复核: python3 scripts/slot-attr.py --device /dev/sde show   # boot_b byte6 期望 0x4f 一类（succ=1,unbootable=0）"
+echo "   写前: python3 device/scripts/slot-attr.py --device /dev/sde show"
+echo "   写后: python3 device/scripts/slot-attr.py --device /dev/sde set b --no-unbootable --retry 7 --successful"
+echo "   复核: python3 device/scripts/slot-attr.py --device /dev/sde show   # boot_b byte6 期望 0x4f 一类（succ=1,unbootable=0）"
 echo "   TODO(自动)：本脚本只有主机侧产物，无法在设备不在线时完成上面两步；接线位置 = flash-b.sh。"

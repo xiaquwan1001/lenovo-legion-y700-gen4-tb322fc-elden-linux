@@ -15,17 +15,17 @@
 #      OUTPUT nat（dnat to 127.0.0.1，经 lo 回 INPUT，绕开 dlh1001 drop；netns 随
 #      cell stop 自动消失 = 天然回滚）。内核无 nft_redir ⇒ 这里也用 dnat 形态。
 #
-# 前置件（不在本脚本职责内，落盘于 out/t113-r70/）：
+# 前置件（不在本脚本职责内，落盘于 device/out/t113-r70/）：
 #   - mihomo arm64（v1.19.34, sha256 022da41e…29441）→ 推到 /data/local/tmp/mihomo-t113/mihomo
 #   - cell-mihomo-config.yaml（redir-port 7893 + dns 127.0.0.1:7874 fake-ip 28.0.0.1/8 +
 #     单上游 {type:http, server:<WS_HOST>, port:<WS_PORT>} + MATCH,ws）
 #   - 工作站侧 mihomo 实例（mixed 17890，上游真实可用）——由实验者自管，非本脚本范围
 #
 # 用法（工作站运行）：
-#   scripts/cell-egress-proxy.sh apply     # 推送 + 启动 cell 内 mihomo + 建 cell netns nft 表
-#   scripts/cell-egress-proxy.sh revert    # 删 nft 表 + 杀 cell 内 mihomo + 删 /data/local/tmp 件
-#   scripts/cell-egress-proxy.sh check     # 只读：nft 表在 + mihomo 活着（rc=0 全绿）
-#   scripts/cell-egress-proxy.sh --selftest  # 离线自检（假 ssh 夹具；含一条人造红）
+#   device/scripts/cell-egress-proxy.sh apply     # 推送 + 启动 cell 内 mihomo + 建 cell netns nft 表
+#   device/scripts/cell-egress-proxy.sh revert    # 删 nft 表 + 杀 cell 内 mihomo + 删 /data/local/tmp 件
+#   device/scripts/cell-egress-proxy.sh check     # 只读：nft 表在 + mihomo 活着（rc=0 全绿）
+#   device/scripts/cell-egress-proxy.sh --selftest  # 离线自检（假 ssh 夹具；含一条人造红）
 #
 # 环境覆盖（也用于 --selftest 夹具）：
 #   TAB DL_SSH DL_ADB_SHELL DL_CELL_EGRESS_DIR DL_WS_HOST DL_WS_PORT
@@ -45,8 +45,8 @@ WS_HOST=${DL_WS_HOST:-192.168.7.9}
 WS_PORT=${DL_WS_PORT:-17890}
 CELL_DIR=${DL_CELL_DIR:-/data/local/tmp/mihomo-t113}
 CELL_TABLE=${DL_CELL_TABLE:-cell_out_egress}
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-EGRESS_DIR=${DL_CELL_EGRESS_DIR:-$ROOT/out/t113-r70}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+EGRESS_DIR=${DL_CELL_EGRESS_DIR:-$ROOT/device/out/t113-r70}
 CELL_ZYGOTE=${DL_CELL_ZYGOTE:-zygote64}
 FAILURES=0
 

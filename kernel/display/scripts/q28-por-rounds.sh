@@ -4,10 +4,10 @@
 # 与 q28-coldboot-collect.sh 的区别：
 #   · 连续取 N 轮（默认 2），每轮之间**等用户下一次断电**，不用手工重跑；
 #   · 每轮同时落三样东西：clkdiag 全量、devprobe v2 判定（L1/L2 分开）、`reports/trials/*.json` 记录；
-#   · 判据口径固定在 `archive/20261219-reports-old/q28-dpu-intf-next-20261023.md` §2（4 个数）。
+#   · 判据口径固定在 `kernel/display/archive/20261219-reports-old/q28-dpu-intf-next-20261023.md` §2（4 个数）。
 #
 # 用法：
-#   scripts/q28-por-rounds.sh [N=2] [每轮等机秒数=900] [起始轮号=1]
+#   kernel/display/scripts/q28-por-rounds.sh [N=2] [每轮等机秒数=900] [起始轮号=1]
 #
 # 前提：
 #   · `boot_b` 已是待测内核（当前 vk152）——本脚本**不刷机**，只做断电开机 + 取证；
@@ -19,7 +19,7 @@
 #   reports/trials/<UTC>-q28por-r<N>/（probe.txt / dmesg.txt / env.txt）
 #   reports/trials/<UTC>-q28por-r<N>.json（trial 记录，verdict 来自 devprobe）
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 N=${1:-2}
 WAIT=${2:-900}
 R0=${3:-1}
@@ -80,13 +80,13 @@ for k in $(seq 0 $((N - 1))); do
 
 	# ---- 1) clkdiag 全量（只读）----
 	OUT_REL="reports/artifacts/q28-clkdiag-r$R-$B8.txt"
-	$SSH "$T" 'bash -s' < "$ROOT/scripts/q28-clkdiag.sh" >/dev/null 2>&1
+	$SSH "$T" 'bash -s' < "$ROOT/kernel/display/scripts/q28-clkdiag.sh" >/dev/null 2>&1
 	$SSH "$T" "cat /var/tmp/q28-clkdiag-$B8.txt" > "$ROOT/$OUT_REL" 2>/dev/null
 	[ -s "$ROOT/$OUT_REL" ] || echo "  ⚠ clkdiag 产物为空：$OUT_REL" >&2
 
 	# ---- 1b) Q32 证据（复位深度 + 固件活显示），与同一发样本绑定 ----
 	Q32_REL="reports/artifacts/q32-boot-$B8.txt"
-	$SSH "$T" 'RESET_DECLARED=por sh -s' < "$ROOT/scripts/q32-boot-evidence.sh" >/dev/null 2>&1
+	$SSH "$T" 'RESET_DECLARED=por sh -s' < "$ROOT/device/scripts/q32-boot-evidence.sh" >/dev/null 2>&1
 	$SSH "$T" "cat /var/tmp/q32-boot-$B8.txt" > "$ROOT/$Q32_REL" 2>/dev/null
 	[ -s "$ROOT/$Q32_REL" ] || echo "  ⚠ q32 证据为空：$Q32_REL" >&2
 
@@ -100,7 +100,7 @@ for k in $(seq 0 $((N - 1))); do
 	#   v1 把所有 DPU/DSI 报错并成一个 storm_sig ⇒ L1（面板/DSI 真失败，本平台唯一真 Q28 坏起）
 	#   与 L2（下游 DPU 瞬时噪声）混计，POR 轮次判据失真。v2 分 L1/L2 并带 session 字段。
 	#   字段名核对：输出必须含 l1= 与 l2=（缺 ⇒ 取样器没跑起来，本发判 INVALID-PROBE 且不入 trial 表）。
-	$SSH "$T" 'sh -s' < "$ROOT/scripts/q28-devprobe2.sh" > "$LOGDIR/probe.txt" 2>&1
+	$SSH "$T" 'sh -s' < "$ROOT/kernel/display/scripts/q28-devprobe2.sh" > "$LOGDIR/probe.txt" 2>&1
 	if ! grep -qE 'l1=[0-9]+' "$LOGDIR/probe.txt" 2>/dev/null || ! grep -qE 'l2=[0-9]+' "$LOGDIR/probe.txt" 2>/dev/null; then
 		VERDICT=INVALID-PROBE
 		echo "  ⚠ 取样器输出缺 l1=/l2= 字段（v2 q28-devprobe2.sh 没跑起来？）⇒ 本发判 INVALID-PROBE，不写 trial 表" >&2
@@ -124,7 +124,7 @@ for k in $(seq 0 $((N - 1))); do
 		echo "  ⚠ trial 记录失败（继续）" >&2
 	fi
 
-	# ---- 4) 打印判据四数（archive/20261219-reports-old/q28-dpu-intf-next-20261023.md §2）----
+	# ---- 4) 打印判据四数（kernel/display/archive/20261219-reports-old/q28-dpu-intf-next-20261023.md §2）----
 	echo "[POR] VERDICT=$VERDICT  L1=${L1:-?} L2=${L2:-?}  产物: $OUT_REL"
 	grep -E '^(command DMA timeout|peer command DMA timeout|DSI_PLL_lockfail|reset failure|STORM|recovery is not complete|failed to acquire mdss resets)' \
 		"$ROOT/$OUT_REL" | sed 's/^/    /'

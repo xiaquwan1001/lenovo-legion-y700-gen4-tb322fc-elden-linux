@@ -15,7 +15,7 @@ set -uo pipefail
 TREE="${TREE:-${AOSP_TREE:-/mnt/Samsung/waydroid-build}}"   # 2026-10-02 迁到 1T Samsung 盘
 PRODUCT="${PRODUCT:-waydroid_arm64_only}"
 JOBS="${JOBS:-16}"
-OUTDIR="${OUTDIR:-$(cd "$(dirname "$0")/.." && pwd)/external/mesa-out}"   # 2026-11-02 起产出归项目 external/mesa-out（~ /mesa-out 是软链）
+OUTDIR="${OUTDIR:-$(cd "$(dirname "$0")/../.." && pwd)/external/mesa-out}"   # 2026-11-02 起产出归项目 external/mesa-out（~ /mesa-out 是软链）
 OUT="$TREE/out/target/product/$PRODUCT"
 VENDOR_LIB="$OUT/vendor/lib64"
 

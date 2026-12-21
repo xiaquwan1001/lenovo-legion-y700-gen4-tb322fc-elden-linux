@@ -3,7 +3,7 @@
 # 三态退出码 0=PASS / 1=FAIL / 2=SKIP（--selftest / --checklist）
 """gate-upstream-series.py — 主线 Linux 内核上游化验收门禁（L/G 机械可检项，2026-12-19）。
 
-为什么有这个：`archive/20261219-denial-line/denial-mainline-lessons-20261219.md` §2（L1–L10）+ §2.1（G1–G16）
+为什么有这个：`droidloom/archive/20261219-denial-line/denial-mainline-lessons-20261219.md` §2（L1–L10）+ §2.1（G1–G16）
 把主线 `Documentation/` 的成文规则逐条核验完了，但其中**可机械检查**的条目当时只写在
 报告里、没有可复跑的门：换个人、换一轮就靠手抄，漏检（例如 25 枚 series 一次投、
 新 binding 缺双许可、binding 与 driver 混提）不会有任何东西响。本脚本把这些项固化成
@@ -41,13 +41,13 @@
 strict 面、L2 的 WARNING「逐条 justification」、G13 的菜单/default 规则也未机检。
 
 用法:
-  scripts/gate-upstream-series.py <系列目录|*.patch...> [--tree <主线树>]
-  scripts/gate-upstream-series.py --range <rev-range> --tree <git 树>
+  kernel/upstream/scripts/gate-upstream-series.py <系列目录|*.patch...> [--tree <主线树>]
+  kernel/upstream/scripts/gate-upstream-series.py --range <rev-range> --tree <git 树>
       [--checkpatch <checkpatch.pl>] [--no-maintainer] [--dt-checks]
       [--dtc <dtc>] [--dt-obj <dir>] [--arch arm64] [--cross-compile <prefix>]
       [--dt-w1] [--dt-baseline N] [--dt-timeout S] [--jobs N]
-  scripts/gate-upstream-series.py --checklist
-  scripts/gate-upstream-series.py --selftest
+  kernel/upstream/scripts/gate-upstream-series.py --checklist
+  kernel/upstream/scripts/gate-upstream-series.py --selftest
 
 退出码（三态，按本仓 gate 约定；SKIP 不是 PASS）:
   0 = PASS：没有 FAIL；标 `[SKIP]` 的项**未核**（原因逐条打印，不计 PASS）
@@ -105,7 +105,7 @@ AI_DISCLOSURE_RE = re.compile(
 DUAL_LICENSE_RE = re.compile(
     r"(?i)^\(?(?:GPL-2\.0-only\s+OR\s+BSD-2-Clause|BSD-2-Clause\s+OR\s+GPL-2\.0-only)\)?$")
 
-# 改 .dtsi 时实际受影响的板级 dtb（与 scripts/gate-upstream-dtbs.sh:53 同口径）。
+# 改 .dtsi 时实际受影响的板级 dtb（与 kernel/upstream/scripts/gate-upstream-dtbs.sh:53 同口径）。
 BOARD_DTBS = {"arm64": ("qcom/sm8750-lenovo-elden.dtb",)}
 
 TRAILER_KEYS = (
@@ -1006,7 +1006,7 @@ def check_dt(tree, effectives, out, opts):
 
 CHECKLIST = """\
 主线 Linux 上游化 — 人工核对清单（本脚本不可机检的项；逐条对应
-archive/20261219-denial-line/denial-mainline-lessons-20261219.md §2/§2.1 的依据）
+droidloom/archive/20261219-denial-line/denial-mainline-lessons-20261219.md §2/§2.1 的依据）
 
 1. L5 最小可启动级递增、一逻辑一 patch 可独立审阅/回退
    依据：submitting-patches.rst:168-196（bisect/可独立审阅）；bindings/submitting-patches.rst:57-73

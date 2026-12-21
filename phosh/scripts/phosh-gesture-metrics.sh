@@ -2,12 +2,12 @@
 # phosh-gesture-metrics.sh — phosh/phoc 手势量化「实测侧」只读采集（设备侧执行）
 #
 # 用途：为 U3/U4/U6a 一次设备窗采集手势/动画/缩放相关「实测值」，与
-#   archive/20261219-reports-old/phosh-gesture-visual-hostprep-20261129.md §2 的「源码常量 → 预期值」表逐条对照。
+#   phosh/archive/20261219-reports-old/phosh-gesture-visual-hostprep-20261129.md §2 的「源码常量 → 预期值」表逐条对照。
 # 纪律：只读。不 gsettings set、不写文件（除 stdout）、不注入输入、不动服务。
 #   所有命令都是读：dpkg -l / gsettings get / cat /sys / ps / systemctl is-active / wlr-randr(可选)。
 #
 # 用法（设备侧，项目规则：整文件 scp 到 /tmp 再 sh）：
-#   scp scripts/phosh-gesture-metrics.sh elden:/tmp/ && ssh elden 'sh /tmp/phosh-gesture-metrics.sh'
+#   scp phosh/scripts/phosh-gesture-metrics.sh elden:/tmp/ && ssh elden 'sh /tmp/phosh-gesture-metrics.sh'
 # 可选：--json   末尾追加一行机器可读 JSON（便于脚本化 diff 预期/实测）
 #
 # 输出：`KEY=VALUE # EXPECTED: ...` 行（EXPECTED = 源码常量/设备取证预期，见报告 §2）。

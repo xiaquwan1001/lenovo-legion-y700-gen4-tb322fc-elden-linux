@@ -1,7 +1,7 @@
 #!/bin/sh
 # 构建 TB322FC 的 AudioReach topology (Lenovo-Y700-Gen4-tplg.bin)
 # 依赖：m4, alsatplg（主机与设备 rootfs 均有）
-# 用法：scripts/audio-tplg/build.sh
+# 用法：kernel/audio/scripts/audio-tplg/build.sh
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO="$HERE/../../stock-src/audioreach-topology"

@@ -2,9 +2,9 @@
 # check-modular-config.sh — 模块化 config 门禁（第二层，2026-10-26）
 #
 # 用法：
-#   scripts/check-modular-config.sh                # 检查 KDIR(默认 = patches/current-tree 指向的树) 当前 .config
-#   KDIR=… CONFIG=<path> scripts/check-modular-config.sh
-#   scripts/check-modular-config.sh --self-test    # 正/负向自检（负向必须 FAIL）
+#   kernel/build/scripts/check-modular-config.sh                # 检查 KDIR(默认 = kernel/general/patches/current-tree 指向的树) 当前 .config
+#   KDIR=… CONFIG=<path> kernel/build/scripts/check-modular-config.sh
+#   kernel/build/scripts/check-modular-config.sh --self-test    # 正/负向自检（负向必须 FAIL）
 #   MODDIR=<path> …                                # 额外校验模块树 modules.dep + vermagic
 #
 # 校验项：
@@ -22,12 +22,12 @@ set -euo pipefail
 
 ROOT="${ROOT:-/home/xuqianhui/y700-elden}"
 if [ -z "${KDIR:-}" ]; then
-	_t=$(sed -e 's/#.*//' -e 's/[[:space:]]*$//' "$ROOT/patches/current-tree" 2>/dev/null | grep -v '^$' | head -1)
+	_t=$(grep -vE '^[[:space:]]*(#|$)' "$ROOT/kernel/general/patches/current-tree" 2>/dev/null | head -1 | tr -d '[:space:]')
 	KDIR="${_t:+$ROOT/$_t}"
 fi
-# 兜底（2026-11-05）：current-tree 指向的树可能已被归档 ⇒ 退到任意现有 build/*/.config
-for _c in "$ROOT"/build/*/.config; do [ -f "$_c" ] && { KDIR="${_c%/.config}"; break; }; done
-KDIR="${KDIR:-$ROOT/build/daily}"
+# 兜底（2026-11-05）：current-tree 指向的树可能已被归档 ⇒ 退到任意现有 kernel/cache/build/*/.config
+for _c in "$ROOT"/kernel/cache/build/*/.config; do [ -f "$_c" ] && { KDIR="${_c%/.config}"; break; }; done
+KDIR="${KDIR:-$ROOT/kernel/cache/build/daily}"
 CFG="${CONFIG:-$KDIR/.config}"
 CROSS="${CROSS:-aarch64-linux-gnu-}"
 DEFAULT_ANCHORS="ARCH_QCOM DRM_MSM DRM_MSM_DSI DRM_PANEL_NOVATEK_NT36536 CLK_GLYMUR_GCC QCOM_CLK_RPMH QCOM_RPMH QCOM_RPMHPD QCOM_COMMAND_DB PINCTRL_SM8750 PINCTRL_GLYMUR INTERCONNECT_QCOM_SM8750 SPMI_MSM_PMIC_ARB MFD_SPMI_PMIC REGULATOR_QCOM_SPMI REGULATOR_QCOM_RPMH SERIAL_QCOM_GENI SERIAL_QCOM_GENI_CONSOLE QCOM_GENI_SE BLK_DEV_SD SCSI_UFS_QCOM SCSI_UFSHCD_PLATFORM PHY_QCOM_QMP_UFS QCOM_TSENS NVMEM_QCOM_QFPROM I2C_QCOM_GENI SPI_QCOM_GENI"
@@ -190,7 +190,7 @@ self_test() {
 	echo "== self-test: 正向（基线 + fragment-modular-v2）=="
 	local pos="$tmp/pos.cfg"
 	{ grep -vE '^CONFIG_(MMC|QRTR|RPMSG|QCOM_APR|QCOM_PDR|QCOM_QMI|QCOM_Q6V5|QCOM_PIL|USB_DWC3|PHY_QCOM_QMP_USB|PHY_QCOM_QMP_COMBO|PHY_QCOM_EUSB2|PHY_QCOM_M31|TYPEC_UCSI|TYPEC_DP_ALTMODE|QCOM_PMIC_GLINK|BATTERY_QCOM_BATTMGR|QCOM_VADC|QCOM_SPMI_ADC5|QCOM_SPMI_ADC_TM5|QCOM_SPMI_TEMP|RTC_DRV_PM8XXX|PINCTRL_LPASS_LPI|PINCTRL_SM8650_LPASS|UCSI_PMIC_GLINK|QCOM_SMD_RPM|QCOM_CLK_SMD_RPM|REGULATOR_QCOM_SMD_RPM|INTERCONNECT_QCOM_SMD_RPM|QCOM_RPMPD|QCOM_PD_MAPPER|QCOM_RPROC_COMMON|QCOM_SYSMON|PWRSEQ_EMMC|PWRSEQ_SIMPLE|CRC7)=' "$KDIR/.config";
-	  grep '^CONFIG' "$ROOT/patches/fragment-modular-v2.config"; } > "$pos"
+	  grep '^CONFIG' "$ROOT/kernel/build/patches/fragment-modular-v2.config"; } > "$pos"
 	if CONFIG="$pos" bash "$0" >/dev/null 2>&1; then echo "self-test 正向 PASS ✓"; else echo "self-test 正向应 PASS 却 FAIL ✗"; CONFIG="$pos" bash "$0"; exit 1; fi
 
 	echo "== self-test: 负向1（DRM_MSM=y→m，锚点必须拦下）=="

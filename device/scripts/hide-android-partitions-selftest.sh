@@ -4,10 +4,10 @@
 # 覆盖：dry-run 输出 / apply 写入 / 幂等 / --check rc / --revert 逐字节还原 / --keep 追加白名单 /
 #      sh -n / udevadm verify 规则语法
 #
-# 用法：sh scripts/hide-android-partitions-selftest.sh    # rc=0 = 全绿
+# 用法：sh device/scripts/hide-android-partitions-selftest.sh    # rc=0 = 全绿
 set -u
-cd "$(dirname "$0")/.." || exit 1
-S=scripts/hide-android-partitions.sh
+cd "$(dirname "$0")/../.." || exit 1
+S=device/scripts/hide-android-partitions.sh
 SB="${TMPDIR:-/tmp}/hideandroid-selftest.$$"
 FAIL=0
 ok() { printf 'PASS  %s\n' "$*"; }

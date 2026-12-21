@@ -5,9 +5,9 @@
 / 全零 / 削顶），而 shell 里塞 numpy 只会把它变成不可测。
 
 用法
-  scripts/audio-metrics.py <file.raw> [--rate 48000] [--channels 1] [--sample s16|f32]
+  kernel/audio/scripts/audio-metrics.py <file.raw> [--rate 48000] [--channels 1] [--sample s16|f32]
                                    [--freq 1000] [--band 50] [--tail-ms 0]
-  scripts/audio-metrics.py --selftest          # 纯离线：合成夹具 + 变异（不碰设备、不读仓外文件）
+  kernel/audio/scripts/audio-metrics.py --selftest          # 纯离线：合成夹具 + 变异（不碰设备、不读仓外文件）
 
 输出（stdout = KEY=VALUE，一行一个）
   samples=<帧数>          dur_ms=<时长>

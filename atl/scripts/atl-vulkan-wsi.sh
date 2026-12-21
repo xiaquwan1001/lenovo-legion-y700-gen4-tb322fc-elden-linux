@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # atl-vulkan-wsi.sh — 真墙③「Vulkan WSI」的复现夹具 + 5 枚矩阵（2026-12-05 第十九轮 lane b）
 #
-# 墙的原文（T105 第六枚 APK，`out/atl-p1-20261204/sample_unity_app/raw/atl.log`）：
+# 墙的原文（T105 第六枚 APK，`device/out/atl-p1-20261204/sample_unity_app/raw/atl.log`）：
 #   E/CRASH: signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x968   (rdi=0 rsi=0)
 #   E/CRASH: #00 /usr/lib/x86_64-linux-gnu/libX11.so.6.4.0 (XGetWindowAttributes+21)
 #   E/CRASH:     at libandroid.bionic_vkGetPhysicalDeviceSurfaceCapabilitiesKHR(...:46)
 #              ← libnvidia-glcore ← libGLX_nvidia ← libX11
 #
-# 定因（ATL 源码 `out/atl-20261204/src/android_translation_layer`，只读引用）：
+# 定因（ATL 源码 `device/out/atl-20261204/src/android_translation_layer`，只读引用）：
 #   src/libandroid/native_window.c:299 `if (!getenv("ATL_DIRECT_EGL")) { // nothing to do }`
 #     ⇒ 默认档 native_window 的 x11_display/egl_window（Wayland 档是 wayland_display/wayland_surface）全是 0
 #   src/libandroid/native_window.c:417-423 `bionic_vkCreateAndroidSurfaceKHR` 把这两个 0 **无条件**填进
@@ -29,20 +29,20 @@
 #   3) --neg：`ndk_sample_endless_tunnel` 去掉 OpenSLES shim 的阴性对照（仍须 3-native/native_symbol）。
 #
 # ★ 显示隔离：本脚本不碰显示变量，一切 GUI 走 `vscreen exec <profile> -- <cmd>`；禁 `:0`、不起常驻 Xvfb。
-#   真正跑 ATL 的那层由 scripts/atl-sandbox.sh / atl-run.sh 自己剥 WAYLAND_DISPLAY 并断言。
+#   真正跑 ATL 的那层由 atl/scripts/atl-sandbox.sh / atl-run.sh 自己剥 WAYLAND_DISPLAY 并断言。
 #
 # 用法：
-#   scripts/atl-vulkan-wsi.sh --help
-#   scripts/atl-vulkan-wsi.sh --probe [null|valid|xattr-null|all]
-#   scripts/atl-vulkan-wsi.sh --run <stem|APK 路径> [--no-direct-egl] [-t 秒]
-#   scripts/atl-vulkan-wsi.sh --matrix [-t 秒]
-#   scripts/atl-vulkan-wsi.sh --neg [-t 秒]
-#   scripts/atl-vulkan-wsi.sh --self-test          离线自检（不建窗、不起 vscreen；含 NEG）
+#   atl/scripts/atl-vulkan-wsi.sh --help
+#   atl/scripts/atl-vulkan-wsi.sh --probe [null|valid|xattr-null|all]
+#   atl/scripts/atl-vulkan-wsi.sh --run <stem|APK 路径> [--no-direct-egl] [-t 秒]
+#   atl/scripts/atl-vulkan-wsi.sh --matrix [-t 秒]
+#   atl/scripts/atl-vulkan-wsi.sh --neg [-t 秒]
+#   atl/scripts/atl-vulkan-wsi.sh --self-test          离线自检（不建窗、不起 vscreen；含 NEG）
 #
-# 产物根 = out/atl-t109-20261205/（ATL_VKW_OUT 可覆盖）：
+# 产物根 = device/out/atl-t109-20261205/（ATL_VKW_OUT 可覆盖）：
 #   matrix-20261205.tsv            5 枚读数（产物树里**唯一**的 .tsv；各枚 stages.tsv 跑完即改名 stages.txt）
 #   evidence/{null,valid,xattr-null}.txt    桩的原始输出（崩的那几行在落盘里）
-#   runs/<stem>.log                沙箱那一层的完整输出
+#   device/runs/<stem>.log                沙箱那一层的完整输出
 #   <stem>/{stages.txt,verdict.txt,raw/atl.log,...}   逐枚原始件（atl-sandbox.sh 落的）
 #   src/vk_wsi_probe.c  bin/vk_wsi_probe              桩源码与二进制（删目录即净）
 #
@@ -50,8 +50,8 @@
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${ATL_VKW_OUT:-$REPO_ROOT/out/atl-t109-20261205}"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+OUT="${ATL_VKW_OUT:-$REPO_ROOT/device/out/atl-t109-20261205}"
 SRC="$OUT/src"
 BIN="$OUT/bin"
 EVID="$OUT/evidence"
@@ -59,9 +59,9 @@ PROBE="$BIN/vk_wsi_probe"
 MATRIX_TSV="$OUT/matrix-20261205.tsv"
 PROFILE="${ATL_VKW_PROFILE:-lob-remake}"
 TIMEOUT=60
-ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"
+ATL_TEST_APKS="${ATL_TEST_APKS:-$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks}"
 ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-wrap-20261205}"
-ATL_SRC="${ATL_SRC:-$REPO_ROOT/out/atl-20261204/src/android_translation_layer}"
+ATL_SRC="${ATL_SRC:-$REPO_ROOT/device/out/atl-20261204/src/android_translation_layer}"
 # 5 枚：4 枚第十八轮基线（不设 ATL_DIRECT_EGL）+ sample_unity（设 ATL_DIRECT_EGL=1 才越过 WSI 墙）
 MATRIX_APKS="${ATL_VKW_APKS:-demo_app gles3jni sample_sdl2_app ndk_sample_endless_tunnel sample_unity_app}"
 DIRECT_EGL_APKS="${ATL_VKW_DIRECT_APKS:-sample_unity_app}"
@@ -161,7 +161,7 @@ run_apk() { # $1 = stem 或 apk 路径 $2 = direct_egl(0/1)；成功时往 MATRI
 	local -a envs=(ATL_P2_OUT="$OUT" ATL_PREFIX="$ATL_PREFIX")
 	[ "$direct" = 1 ] && envs+=(ATL_DIRECT_EGL=1)
 	env "${envs[@]}" timeout -k 20 $((TIMEOUT + 60)) \
-		bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" >"$run_log" 2>&1 || rc=$?
+		bash "$REPO_ROOT/atl/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" >"$run_log" 2>&1 || rc=$?
 	# 产物树只留一个 .tsv（矩阵表）：各枚的 stages.tsv 改名 stages.txt（与 atl-gles-surface.sh 同形）
 	[ -f "$OUT/$stem/stages.tsv" ] && mv -f "$OUT/$stem/stages.tsv" "$OUT/$stem/stages.txt"
 	local st="$OUT/$stem/stages.txt" stage attrib wh counters atl_rc
@@ -199,7 +199,7 @@ do_neg() {
 	local apk="$ATL_TEST_APKS/ndk_sample_endless_tunnel.apk" rc=0
 	[ -f "$apk" ] || die_env "APK 不存在: $apk"
 	ATL_P2_OUT="$OUT/neg-noshim" ATL_PREFIX="$ATL_PREFIX" timeout -k 20 $((TIMEOUT + 60)) \
-		bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" --no-opensles \
+		bash "$REPO_ROOT/atl/scripts/atl-sandbox.sh" --run "$apk" -t "$TIMEOUT" --no-opensles \
 		>"$OUT/neg-noshim/runs/ndk_sample_endless_tunnel.log" 2>&1 || rc=$?
 	local st="$OUT/neg-noshim/ndk_sample_endless_tunnel/stages.tsv"
 	local stage attrib
@@ -303,9 +303,9 @@ do_self_test() {
 	fi
 
 	# S8 显示隔离硬线不得被本脚本碰
-	grep -q 'env -u WAYLAND_DISPLAY' "$REPO_ROOT/scripts/atl-run.sh" \
+	grep -q 'env -u WAYLAND_DISPLAY' "$REPO_ROOT/atl/scripts/atl-run.sh" \
 		&& st_ok "S8 atl-run.sh 的 :0 隔离断言仍在" || st_fail "S8 atl-run.sh 隔离断言消失"
-	[ "$(grep -cE 'Xvfb :[0-9]|DISPLAY=:[0-9]' "$REPO_ROOT/scripts/atl-vulkan-wsi.sh")" = 0 ] \
+	[ "$(grep -cE 'Xvfb :[0-9]|DISPLAY=:[0-9]' "$REPO_ROOT/atl/scripts/atl-vulkan-wsi.sh")" = 0 ] \
 		&& st_ok "S8 本脚本不写死 :N / 不起 Xvfb" || st_fail "S8 本脚本出现写死显示号"
 
 	rm -rf "$tmp"

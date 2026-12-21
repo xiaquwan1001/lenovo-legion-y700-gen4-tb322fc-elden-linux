@@ -1,22 +1,22 @@
 #!/bin/bash
 # sysroot-add-droidloom-deps.sh — 给 trixie arm64 sysroot 补 droidloom 4 个 C 依赖件的 -dev 包
 #
-# 背景：T44 评估（archive/20261219-reports-old/t44-ubuntu-build-scoping-20261128.md）实证 = 真 C 依赖只有
+# 背景：T44 评估（device/archive/20261219-reports-old/t44-ubuntu-build-scoping-20261128.md）实证 = 真 C 依赖只有
 #   wayland-client / gbm / libpipewire-0.3（+ 构建期 glslangValidator，宿主已有 16.2.0）。
 #   本脚本从 trixie chroot 里 apt-get download 对应 arm64 -dev 包，dpkg -x 进 sysroot，
 #   让主机交叉编 `droidloom-{wayland,audio,devices,gpu-server}` 成为可能（不走 Arch）。
 #
-# 用法（需 root）：sudo bash scripts/sysroot-add-droidloom-deps.sh
-# 幂等：已存在的 .pc/.so 会跳过；只往 out/sysroot-trixie-arm64/ 里加文件。
+# 用法（需 root）：sudo bash droidloom/scripts/sysroot-add-droidloom-deps.sh
+# 幂等：已存在的 .pc/.so 会跳过；只往 device/out/sysroot-trixie-arm64/ 里加文件。
 #
-# ⚠️ 2026-11-28（T47 第 2 步）起**首选** `scripts/sysroot-add.sh`：零 root、闭包自动解析、写 lock。
+# ⚠️ 2026-11-28（T47 第 2 步）起**首选** `device/scripts/sysroot-add.sh`：零 root、闭包自动解析、写 lock。
 #    本脚本保留是因为它走 chroot 的 apt，**能看到 arm64 发行版的包状态**（少数排查场景有用）；
-#    日常加依赖不要再用它（要 root ⇒ 子代理 lane 被堵），见 archive/20261219-reports-old/sysroot-t47-zeroroot-20261128.md。
+#    日常加依赖不要再用它（要 root ⇒ 子代理 lane 被堵），见 device/archive/20261219-reports-old/sysroot-t47-zeroroot-20261128.md。
 set -euo pipefail
 
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 CH=${CH:-/opt/elden/arm64-trixie}
-SYSROOT=${SYSROOT:-$REPO/out/sysroot-trixie-arm64}
+SYSROOT=${SYSROOT:-$REPO/device/out/sysroot-trixie-arm64}
 WORK=/var/tmp/droidloom-dev-debs
 PKGS="libwayland-dev libgbm-dev libpipewire-0.3-dev libspa-0.2-dev libdrm-dev libxkbcommon-dev libwayland-client0 libwayland-server0 libgbm1 libpipewire-0.3-0t64 libdrm2 libxkbcommon0"
 

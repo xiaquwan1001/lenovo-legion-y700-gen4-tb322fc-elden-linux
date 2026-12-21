@@ -5,15 +5,15 @@
 #       （git diff + 未跟踪文件 + .config + HEAD）。产物不进快照。
 #
 # 用法：
-#   scripts/rambuild.sh status
-#   scripts/rambuild.sh guard <need-GiB>            # 空间/内存守卫（不足 exit 3）
-#   scripts/rambuild.sh ensure                      # 幂等：建目录 + 按清单重建缺失树 + prune 悬空条目
-#   scripts/rambuild.sh new <name> <base-ref> [--kernel|--bare]
-#   scripts/rambuild.sh mirror <existing-tree> <name>   # 内存盘独立登记 worktree + 逐字节镜像
-#   scripts/rambuild.sh list
-#   scripts/rambuild.sh snapshot <name>
-#   scripts/rambuild.sh evict <name>                # 先 snapshot 再删树（/bin/rm -rf）
-#   scripts/rambuild.sh measure <tree> <label> <targets...>
+#   device/scripts/rambuild.sh status
+#   device/scripts/rambuild.sh guard <need-GiB>            # 空间/内存守卫（不足 exit 3）
+#   device/scripts/rambuild.sh ensure                      # 幂等：建目录 + 按清单重建缺失树 + prune 悬空条目
+#   device/scripts/rambuild.sh new <name> <base-ref> [--kernel|--bare]
+#   device/scripts/rambuild.sh mirror <existing-tree> <name>   # 内存盘独立登记 worktree + 逐字节镜像
+#   device/scripts/rambuild.sh list
+#   device/scripts/rambuild.sh snapshot <name>
+#   device/scripts/rambuild.sh evict <name>                # 先 snapshot 再删树（/bin/rm -rf）
+#   device/scripts/rambuild.sh measure <tree> <label> <targets...>
 #
 # 注意（2026-10-15 实测）：pi.bash 里的 `rm -rf` 会被换成“移入 ~/.pi/trash”，对 tmpfs 报
 #   EXDEV 且删不掉 ⇒ 本脚本一律用 /bin/rm -rf。
@@ -22,7 +22,7 @@
 #
 # 树一律经 scripts/tree-lease.sh 登记（owner=elden:rambuild，收尾见 lease_free），不再裸
 # `git worktree add`。树根**留在 RAM_ROOT**（本脚本要的就是 tmpfs 树，不搬去
-# ~/elden-cache/trees/active/），租约根随树根 ⇒ 树与租约同生灭；换根 = RAMBUILD_LEASE_ROOT。
+# ~/y700-elden/kernel/cache/trees/active/），租约根随树根 ⇒ 树与租约同生灭；换根 = RAMBUILD_LEASE_ROOT。
 set -euo pipefail
 
 # pre-commit hook 会导出 GIT_DIR/GIT_INDEX_FILE 等（PITFALLS #874）：本脚本只在显式 -C <repo> 上工作，
@@ -31,16 +31,16 @@ set -euo pipefail
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 RAM_ROOT=${RAM_ROOT:-/dev/shm/elden}
-KREPO=${KREPO:-$ROOT/geekidos-linux}
+KREPO=${KREPO:-$ROOT/kernel/geekidos-linux}
 TREE_LEASE=${RAMBUILD_TREE_LEASE:-$ROOT/scripts/tree-lease.sh}
 LEASE_ROOT=${RAMBUILD_LEASE_ROOT:-$RAM_ROOT}
 LEASE_TTL=${RAMBUILD_LEASE_TTL:-7200}   # 同 CPU 槽位量级：RAM 树跨轮用几小时，不是 7 天
 SNAP_ROOT=${SNAP_ROOT:-$ROOT/.pi/rambuild}
 MANIFEST=$SNAP_ROOT/manifest.tsv
-RESULTS=${RESULTS:-$ROOT/reports/rambuild-measure.tsv}
-LOGDIR=${LOGDIR:-$ROOT/logs}
+RESULTS=${RESULTS:-$ROOT/device/reports/rambuild-measure.tsv}
+LOGDIR=${LOGDIR:-$ROOT/device/logs}
 MIN_AVAIL_GIB=${MIN_AVAIL_GIB:-12}
 
 usage() { sed -n '2,33p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-1}"; }
@@ -231,7 +231,7 @@ cmd_measure() { # <tree> <label> <make targets...>
   local tree=${1:?usage: rambuild.sh measure <tree> <label> <targets...>} label=${2:?缺 label}; shift 2
   [ -d "$tree" ] || die "无此树：$tree"
   # shellcheck disable=SC1091
-  . "$ROOT/scripts/env-build.sh"
+  . "$ROOT/device/scripts/env-build.sh"
   # A/B 可比性：按 commit 固定构建身份（仅本函数内，不改 env-build.sh 默认语义；见规划 §0-8）
   export KBUILD_BUILD_TIMESTAMP="$(git -C "$tree" log -1 --format=%cd --date=format:'%Y-%m-%d %T %Z' 2>/dev/null || date '+%Y-%m-%d %T %Z')"
   local fs; fs=$(fs_of "$tree")

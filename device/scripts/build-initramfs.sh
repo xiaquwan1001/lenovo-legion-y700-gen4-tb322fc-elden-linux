@@ -1,21 +1,21 @@
 #!/bin/bash
-# build-initramfs.sh — 可复现地构建 initramfs 资产（唯一真源 = initramfs/init）
+# build-initramfs.sh — 可复现地构建 initramfs 资产（唯一真源 = device/initramfs/init）
 #
 # 用法：
-#   scripts/build-initramfs.sh slim
-#       → out/initramfs-slim.cpio.gz
+#   device/scripts/build-initramfs.sh slim
+#       → device/out/initramfs-slim.cpio.gz
 #         最小 busybox root，只够 switch_root；**无 /lib/firmware**，
 #         仅用于纯 RAM 研究。切勿用它做驱动/DTS 验证（vk60 的教训：内置探针
 #         在 RAM 阶段 -ENOENT 且不重试 ⇒ 外设全废，属 C 层干扰）。
 #
-#   scripts/build-initramfs.sh full [BASE]
-#       → out/initramfs-full-elden.cpio.gz
+#   device/scripts/build-initramfs.sh full [BASE]
+#       → device/out/initramfs-full-elden.cpio.gz
 #         含 /lib/firmware 的完整 ramdisk，**只把 /init 换成唯一真源**。
 #         这是驱动/DTS 版本验证的标准载具：内核与 DTB 之外无 C 层变量。
 #         BASE 可为 boot.img（自动解包取 ramdisk）或 .cpio.gz；缺省
-#         out/boot-elden-vk61.img（已验证可启动）。
+#         device/out/boot-elden-vk61.img（已验证可启动）。
 #
-#   scripts/build-initramfs.sh verify
+#   device/scripts/build-initramfs.sh verify
 #       重建并与现有资产比 sha（可复现性门），并校验内嵌 /init == 真源。
 #
 # 可复现三要素（缺一不可，2026-10-06 实测）：mtime 钉到 SOURCE_DATE_EPOCH +
@@ -23,19 +23,19 @@
 set -eu
 
 ROOT=${ROOT:-$HOME/y700-elden}
-OUT=$ROOT/out
-INIT=$ROOT/initramfs/init
-BB=$ROOT/initramfs/busybox
-APPLETS=$ROOT/initramfs/busybox-applets.txt
-UNPACK=${UNPACK:-$ROOT/scripts/mkbootimg.py}   # 2026-10-17: 由重写的 mkbootimg --unpack 取代丢失的 tools/mkbootimg/unpack_bootimg.py
+OUT=$ROOT/device/out
+INIT=$ROOT/device/initramfs/init
+BB=$ROOT/device/initramfs/busybox
+APPLETS=$ROOT/device/initramfs/busybox-applets.txt
+UNPACK=${UNPACK:-$ROOT/device/scripts/mkbootimg.py}   # 2026-10-17: 由重写的 mkbootimg --unpack 取代丢失的 tools/mkbootimg/unpack_bootimg.py
 mkdir -p "$OUT"
 
 die() { echo "[initramfs] FATAL: $*" >&2; exit 1; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -86,8 +86,8 @@ build_slim() {
 	done < "$APPLETS"
 	[ -f "$R/bin/busybox" ] && [ ! -L "$R/bin/busybox" ] || die "applet 链接近乎替换了真二进制"
 	sed 's/\r$//' "$INIT" > "$R/init"; chmod 755 "$R/init"
-	[ -f "$ROOT/initramfs/usb-gadget" ] && { sed 's/\r$//' "$ROOT/initramfs/usb-gadget" > "$R/bin/usb-gadget"; chmod 755 "$R/bin/usb-gadget"; }
-	# MARKER=1 bakes the kexec-marker sentinel (see initramfs/init); used by the
+	[ -f "$ROOT/device/initramfs/usb-gadget" ] && { sed 's/\r$//' "$ROOT/device/initramfs/usb-gadget" > "$R/bin/usb-gadget"; chmod 755 "$R/bin/usb-gadget"; }
+	# MARKER=1 bakes the kexec-marker sentinel (see device/initramfs/init); used by the
 	# kexec survival test so the run does not rely on a custom cmdline.
 	[ "${MARKER:-0}" = 1 ] && : > "$R/etc/kexec-marker-on"
 	mknod -m 600 "$R/dev/console" c 5 1 2>/dev/null || true
@@ -98,14 +98,14 @@ build_slim() {
 }
 
 build_full() {
-	# BASE 缺省：vk61 早已归档 ⇒ 取 out/ 里最新的 vk*.img；可用 BASE_FULL= 显式固定
+	# BASE 缺省：vk61 早已归档 ⇒ 取 device/out/ 里最新的 vk*.img；可用 BASE_FULL= 显式固定
 	# （verify 的可复现性只对「同一个 BASE」成立，换 BASE 必然换 sha）。
 	if [ -n "${1:-}" ]; then base=$1
 	elif [ -n "${BASE_FULL:-}" ]; then base=$BASE_FULL
 	else base=$(ls -1t "$OUT"/boot-elden-vk*.img 2>/dev/null | head -1); base=${base:-$OUT/boot-elden-vk61.img}; fi
 	[ -f "$base" ] || die "BASE 不存在: $base"
 	# 2026-11-13 修：BASE 若是相对路径，下面的 `cd "$R/root"` 之后会解析失败（实测报
-	# `gzip: out/xxx.cpio.gz: No such file or directory` ⇒ "解开 ramdisk 失败"）。
+	# `gzip: device/out/xxx.cpio.gz: No such file or directory` ⇒ "解开 ramdisk 失败"）。
 	base=$(realpath "$base")
 	R=/tmp/bi-full.$$; mkdir -p "$R"
 	case "$base" in
@@ -122,9 +122,9 @@ build_full() {
 	# --- 同步 ramdisk 内的 usb-gadget（2026-11-13 修 B12③）------------------------
 	# 基底 ramdisk 里的 usr/local/sbin/usb-gadget 是 2026-10-26 的旧件（写死 `HA2CB1KY`），
 	# 而 init 在 switch_root 前调的就是它 ⇒ 只换 /init 不会让 SN 锚定生效。
-	# 真源 = initramfs/usb-gadget（运行时取 DT → cmdline androidboot.serialno → /etc/elden-serial）。
+	# 真源 = device/initramfs/usb-gadget（运行时取 DT → cmdline androidboot.serialno → /etc/elden-serial）。
 	# 装到基底里**已存在**的那个路径（历史件在 usr/local/sbin/，新版 slim 在 bin/）。
-	GD="$ROOT/initramfs/usb-gadget"
+	GD="$ROOT/device/initramfs/usb-gadget"
 	if [ -f "$GD" ]; then
 		for gp in usr/local/sbin/usb-gadget bin/usb-gadget; do
 			if [ -f "$R/root/$gp" ]; then
@@ -137,9 +137,9 @@ build_full() {
 	# mainline q6v5_pas 在 switch_root 之前从 initramfs 加载固件；磁盘 rootfs 副本
 	# 不生效。CDSP 必须用 stock split 镜像（cdsp.mdt + cdsp.bNN + cdsp_dtb.mdt +
 	# cdsp_dtb.bNN）；单文件 cdsp_dtb.mbn 被 TZ PAS init 拒（-22）。见
-	# archive/topics/CDSP-FIX-2026-10-07.md、PITFALLS #127。
+	# device/archive/topics/CDSP-FIX-2026-10-07.md、PITFALLS #127。
 	FWDIR="$R/root/lib/firmware/qcom/sm8750"
-	FWBAK="$ROOT/backup/fw/modem/image"
+	FWBAK="$ROOT/device/backup/fw/modem/image"
 	if [ -d "$FWDIR" ] && [ -f "$FWBAK/cdsp.mdt" ]; then
 		cp -f "$FWBAK/cdsp.mdt" "$FWDIR"/
 		cp -f "$FWBAK"/cdsp.b[0-9][0-9] "$FWDIR"/ 2>/dev/null || true

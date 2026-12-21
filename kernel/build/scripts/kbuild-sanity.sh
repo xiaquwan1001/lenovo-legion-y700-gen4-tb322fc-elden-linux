@@ -1,1 +1,1 @@
-guard/build-sanity.sh
+../../../device/scripts/guard/build-sanity.sh

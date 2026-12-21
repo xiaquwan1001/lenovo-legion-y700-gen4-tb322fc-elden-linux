@@ -1,8 +1,8 @@
 #!/bin/sh
-# ★ STALE 头注（2026-11-23，D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留为取证指针，不归档**。
-#   不归档的理由：RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md:146 + TASKS/README.md 把本件当「卡 BL 后一条命令恢复」的
+# ★ STALE 头注（2026-11-23，D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §2）：**保留为取证指针，不归档**。
+#   不归档的理由：device/docs/RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md:146 + TASKS/README.md 把本件当「卡 BL 后一条命令恢复」的
 #   入口；它是 2026-11-17/18 那次**真恢复成功**的现场驱动程序（不可重建的一次性经验）。
-#   ❗ 再启用硬约束（qdl 全 LUN 覆写是全仓最高危动作之一）：必须先过 `scripts/rawprogram-preflight.py`
+#   ❗ 再启用硬约束（qdl 全 LUN 覆写是全仓最高危动作之一）：必须先过 `device/scripts/rawprogram-preflight.py`
 #   + 写前六 LUN GPT dump（本件的 `-R`/rc 判据只解决会话生命周期，**不**解决「拿错包/拿错单元」）。
 #     旧日志 = reports/artifacts/bl-stuck-20261118/flash/T2.log；坑见 PITFALLS #674/#675。
 #
@@ -18,8 +18,8 @@
 set -u
 # 目标设备：不再写死序列号（U1/U2 任一台都能跑）；adb/fastboot 侧永不猜设备（PITFALLS #371）
 SER=${SER:-HA2EXB0E}
-PKG=$HOME/文档/TB322FC_15.10.259
-L=$HOME/下载/tb322fc/xbl_s_devprg_ns.melf
+PKG=$HOME/y700-elden/device/backup/official-rom-15.10.259
+L=$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf
 Q=$HOME/edl/qdl/build/qdl
 O=/home/xuqianhui/y700-elden/reports/artifacts/bl-stuck-20261118/flash
 LOG=$O/T2.log
@@ -30,8 +30,8 @@ cd "$PKG" || exit 1
 
 # 写前取证：槽属性一次（失败路径也留日志；判据见 PITFALLS #672/#308）
 say "--- pre: A/B 槽属性（LUN4 boot_a/boot_b byte6）"
-if command -v python3 >/dev/null 2>&1 && [ -f "$HOME/y700-elden/scripts/slot-attr.py" ]; then
-  timeout -k 5 20 python3 "$HOME/y700-elden/scripts/slot-attr.py" --device /dev/sde show 2>&1 | tee -a "$LOG" \
+if command -v python3 >/dev/null 2>&1 && [ -f "$HOME/y700-elden/device/scripts/slot-attr.py" ]; then
+  timeout -k 5 20 python3 "$HOME/y700-elden/device/scripts/slot-attr.py" --device /dev/sde show 2>&1 | tee -a "$LOG" \
     || say "（设备不在 Linux，拿不到槽属性；本次按 EDL 直刷，刷完要复核）"
 else
   say "（主机侧无法读槽属性；刷完必须复核）"
@@ -61,9 +61,9 @@ fi
 #      qdl 自动探测 512/4096 扇区，读回长度据此判定单位（34*512=17408 / 34*4096=139264）。
 TS=$(date +%Y%m%d-%H%M%S); SNAP=$O/pre-gpt-$TS; mkdir -p "$SNAP"
 # P0-6（2026-11-19，LTBox 判据）：基线 dump 不允许 `|| true` 吞掉失败。三值判定
-# present/absent/error 见 scripts/dump-verdict.py；只有 present 才能往下写盘 ——
+# present/absent/error 见 device/scripts/dump-verdict.py；只有 present 才能往下写盘 ——
 # 没有回退基线就开刷，等于把「刷坏了没法回滚」当成默认。
-DV=$HOME/y700-elden/scripts/dump-verdict.py
+DV=$HOME/y700-elden/device/scripts/dump-verdict.py
 for spec in 0:gpt0 4:gpt4; do
   lun=${spec%%:*}; tag=${spec##*:}
   rlog=$SNAP/$tag-read.log
@@ -89,7 +89,7 @@ done
 #     缺字段/区间重叠/越界/镜像大于分区跨度/缺件 → 一律拒绝。`-f`(--allow-missing) 只在
 #     显式 ALLOW_MISSING=1 时才加，否则它会把你「少带了 11 个 userdata_*.img」变成静默跳过。
 say "--- pre: rawprogram 几何预检"
-PRE=scripts/rawprogram-preflight.py
+PRE=device/scripts/rawprogram-preflight.py
 [ -f "$HOME/y700-elden/$PRE" ] && PRE=$HOME/y700-elden/$PRE
 PF_EXTRA=""; [ "${ALLOW_MISSING:-0}" = 1 ] && PF_EXTRA="--allow-missing"
 timeout -k 5 300 python3 "$PRE" rawprogram4.xml rawprogram_save_persist_unsparse0.xml \
@@ -112,12 +112,12 @@ say "step1 rc=$rc1"
 # 2) LUN0（super/userdata/metadata/lenovoraw/lenovocust）——★护栏版 XML（2026-12-18）：
 #    原厂 rawprogram_save_persist_unsparse0.xml + patch0.xml 会写 gpt_main0/gpt_backup0 并把
 #    userdata last_lba 改成盘尾（12-18 事故吞并 linux17 的根因）。现在 LUN0 canonical 表是
-#    DEVICE/gpt-denial-limbus64/（最小安卓集 + denial 386.11 GiB + pstoreblk）；
+#    device/docs/DEVICE/gpt-denial-limbus64/（最小安卓集 + denial 386.11 GiB + pstoreblk）；
 #    make-stock-guarded-xml.py 剥掉 GPT program 与全部 patch0，并保证剩余每条数据写入都只落在
 #    非受保护区（绝不碰 denial/pstoreblk）⇒ 原厂数据照刷、GPT 不动。
 say "--- step2: guarded rawprogram0 (no GPT write, no patch0) + userdata writes"
 GUARD_DIR=$O/guarded-$TS
-GUARD_PY=$HOME/y700-elden/scripts/make-stock-guarded-xml.py
+GUARD_PY=$HOME/y700-elden/device/scripts/make-stock-guarded-xml.py
 mkdir -p "$GUARD_DIR"
 timeout -k 5 60 python3 "$GUARD_PY" --stock-xml rawprogram_save_persist_unsparse0.xml \
   --patch-xml patch0.xml --out-dir "$GUARD_DIR" 2>&1 | tee -a "$LOG"
@@ -148,12 +148,12 @@ for lun in 0 4; do
   [ "$vrc" -eq 0 ] || { say "!! 写后读回不可信（verdict rc=$vrc）⇒ 本次刷写结果未知，不要发 reset、不要改槽属性"; exit 7; }
 done
 # 护栏判据（LUN0）：读回必须与 canonical 逐字节一致；不一致 = 停，不要 reset/不要起机
-GUARD=$HOME/y700-elden/scripts/elden-gpt-guard.py
+GUARD=$HOME/y700-elden/device/scripts/elden-gpt-guard.py
 timeout -k 5 60 python3 "$GUARD" check --main "$O/rb-gpt0.bin" --backup "$O/rb-gpt0-backup.bin" 2>&1 | tee -a "$LOG"
 grc=$?
 say "LUN0 GPT guard rc=$grc（0=PASS 1=DRIFT 2=ERROR）"
 if [ "$grc" -ne 0 ]; then
-  say "!! LUN0 GPT 护栏报警：恢复表 = scripts/elden-gpt-guard.py restore --apply（设备已在 9008，勿加 --enter-edl）"
+  say "!! LUN0 GPT 护栏报警：恢复表 = device/scripts/elden-gpt-guard.py restore --apply（设备已在 9008，勿加 --enter-edl）"
   exit 8
 fi
 if cmp -s "$O/rb-gpt4.bin" "$PKG/gpt_main4.bin"; then say "GPT LUN4 读回 = 原厂件 OK"

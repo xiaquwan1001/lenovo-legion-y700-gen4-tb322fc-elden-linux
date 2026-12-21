@@ -2,7 +2,7 @@
 """mkbootimg.py — minimal AOSP boot image v2 builder (elden project vendored copy).
 
 Why: the original vendored copy was lost in the 2026-10-17 machine migration
-(`RESOURCES/README.md` §3.5). Only the v2 header is needed here.
+(`device/docs/RESOURCES/README.md` §3.5). Only the v2 header is needed here.
 
 Byte layout (v2), everything page aligned:
     header page | kernel | ramdisk | second | recovery_dtbo | dtb
@@ -24,7 +24,7 @@ Header v2 field offsets (AOSP `boot_img_hdr_v2`):
 Self-check against a known-good image (structure must round-trip byte for byte,
 except the informational sha1 id field):
 
-    scripts/mkbootimg.py --selftest <image>
+    device/scripts/mkbootimg.py --selftest <image>
 """
 import argparse
 import hashlib

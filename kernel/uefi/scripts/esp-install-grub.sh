@@ -5,14 +5,14 @@
 #   所以默认只 stage（放到 \EFI\grub\ 下不改 BOOTAA64.EFI），要显式 --activate 才切换。
 #
 # 用法（主机侧）：
-#   scripts/esp-install-grub.sh                       # stage：scp 到 \EFI\grub\grub-<tag>.efi，只读其它
-#   scripts/esp-install-grub.sh --activate            # 切成 BOOTAA64.EFI（先备份为 BOOTAA64.EFI.<tag>.bak）
-#   scripts/esp-install-grub.sh --rollback            # 用最近一次备份回滚 BOOTAA64.EFI
-# 选项：--efi FILE（默认 build/grub-arm64/grubaa64.efi）、--tag NAME（默认取自 efi 的 sha 前 8 位）、
+#   kernel/uefi/scripts/esp-install-grub.sh                       # stage：scp 到 \EFI\grub\grub-<tag>.efi，只读其它
+#   kernel/uefi/scripts/esp-install-grub.sh --activate            # 切成 BOOTAA64.EFI（先备份为 BOOTAA64.EFI.<tag>.bak）
+#   kernel/uefi/scripts/esp-install-grub.sh --rollback            # 用最近一次备份回滚 BOOTAA64.EFI
+# 选项：--efi FILE（默认 kernel/cache/build/grub-arm64/grubaa64.efi）、--tag NAME（默认取自 efi 的 sha 前 8 位）、
 #       --device root@IP（默认 root@192.168.7.1）、--esp-part /dev/sda18
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-EFI=$ROOT/build/grub-arm64/grubaa64.efi
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+EFI=$ROOT/kernel/cache/build/grub-arm64/grubaa64.efi
 TAG=
 DEVICE=${DEVICE:-${TAB:-root@192.168.7.1}}
 ESP=/dev/sda18
@@ -24,8 +24,8 @@ STMO=${STMO:-180}
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -109,6 +109,6 @@ if [ "$ACT" = activate ]; then
 	  sha256sum /mnt/esp/EFI/BOOT/BOOTAA64.EFI | awk '{print \$1}'
 	  sync; umount /mnt/esp" 2>/dev/null | tr -d '\r')
 	[ "$got" = "$sha" ] || { echo "[esp] FAIL: BOOTAA64.EFI 读回 sha=$got ≠ 主机 $sha" >&2
-		echo "      回退：scripts/esp-install-grub.sh --rollback" >&2; exit 1; }
+		echo "      回退：kernel/uefi/scripts/esp-install-grub.sh --rollback" >&2; exit 1; }
 	echo "[esp] 读回 sha 一致（$got）"
 fi

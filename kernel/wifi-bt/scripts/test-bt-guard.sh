@@ -5,10 +5,10 @@
 # 而且失败表现为「系统没睡」，很容易被误读成「钩子没生效」。所以把判据函数的行为
 # 用伪造的 `dmesg` / `rfkill` 固定下来（PITFALLS #364 教训：门必须做负向验证）。
 #
-# 用法：scripts/test-bt-guard.sh
+# 用法：kernel/wifi-bt/scripts/test-bt-guard.sh
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-HOOK=$ROOT/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+HOOK=$ROOT/device/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard
 [ -f "$HOOK" ] || { echo "缺 $HOOK" >&2; exit 1; }
 
 TMP=$(mktemp -d)

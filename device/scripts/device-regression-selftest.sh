@@ -1,7 +1,7 @@
 #!/bin/bash
-# device-regression-selftest.sh — scripts/device-regression.sh 的离线自检（绝不连设备）
+# device-regression-selftest.sh — device/scripts/device-regression.sh 的离线自检（绝不连设备）
 #
-# 方法（同 scripts/device-ctl --selftest 的打桩法）：在 $TMPROOT/bin 里造两个桩
+# 方法（同 device/scripts/device-ctl --selftest 的打桩法）：在 $TMPROOT/bin 里造两个桩
 #   device-ctl        —— 按 STUB_* 环境变量作答，把收到的 argv 记到 $STUB_LOG
 #   gtk4-row-probe.sh —— 第 10 项的行探针桩（记 --row 到 $STUB_ROW_LOG）
 # 然后用 DEVICE_CTL/GTK4_ROW_PROBE/DEVICE_REGRESSION_OUT 指向临时目录跑真脚本本体，断言：
@@ -9,7 +9,7 @@
 #   ④ 一项 FAIL ⇒ rc=1 且**其余项仍跑**；⑤ 设备不可达 ⇒ rc=3 且不跑后续；
 #   ⑥ 用法错 rc=2；⑦ --json 结构；⑧ --ui 加第 10 项；⑨ --dry-run 不连设备、不建日志目录。
 #
-# 用法：bash scripts/device-regression-selftest.sh   退出码 0 = 自检全过 / 1 = 有 FAIL
+# 用法：bash device/scripts/device-regression-selftest.sh   退出码 0 = 自检全过 / 1 = 有 FAIL
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)

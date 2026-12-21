@@ -34,10 +34,10 @@ fi
 
 cd "$TREE"
 
-# build/envsetup.sh is not `set -u` safe (references TOP / ZSH_VERSION unbound).
+# kernel/cache/build/envsetup.sh is not `set -u` safe (references TOP / ZSH_VERSION unbound).
 set +u
 # shellcheck disable=SC1091
-. build/envsetup.sh
+. kernel/cache/build/envsetup.sh
 
 # Waydroid 的补丁钩子（存在才调用）
 if command -v apply-waydroid-patches >/dev/null 2>&1; then

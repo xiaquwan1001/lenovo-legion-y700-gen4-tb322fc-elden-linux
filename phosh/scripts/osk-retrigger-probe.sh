@@ -12,7 +12,7 @@
 #   ABS_MT_TRACKING_ID + BTN_TOUCH），无任何真实外设参与。键盘动作（收起 OSK 的 Escape、
 #   防锁屏保活 Shift_L）用 wtype（zwp_virtual_keyboard，T115 起在役）。禁真外设成立：设备无外接键鼠。
 # 会话策略（总管 2026-12-10 批）：每换一面（A/B/C）`systemctl restart greetd` 重拉会话一次，
-#   重启前/后各有一道闸（见 reports/osk-repro-stock-r73-20261210.md §1 与 session-restarts.log）。
+#   重启前/后各有一道闸（见 phosh/reports/osk-repro-stock-r73-20261210.md §1 与 session-restarts.log）。
 #
 # 判据：OSK 状态唯一真值 = `busctl --user get-property sm.puri.OSK0 /sm/puri/OSK0
 #   sm.puri.OSK0 Visible`；拖拽期间由设备侧 poller 以 ~0.15 s 间隔稠密采样，任何人眼/截图只作旁证。
@@ -20,21 +20,21 @@
 #   但保留 rm 以防 fallback 到 D-Bus）。
 #
 # 用法:
-#   scripts/osk-retrigger-probe.sh --face A|B|C            # 跑全部场景（须在 device-lock 内）
-#   scripts/osk-retrigger-probe.sh --face A --scenario s1  # 只跑一个场景
-#   scripts/osk-retrigger-probe.sh --check <readings.log>  # 对读数判「拖拽期间 OSK 是否弹起」
-#   scripts/osk-retrigger-probe.sh --selftest              # 离线自证：造红 + 造绿（不动设备）
-#   scripts/osk-retrigger-probe.sh --help
+#   phosh/scripts/osk-retrigger-probe.sh --face A|B|C            # 跑全部场景（须在 device-lock 内）
+#   phosh/scripts/osk-retrigger-probe.sh --face A --scenario s1  # 只跑一个场景
+#   phosh/scripts/osk-retrigger-probe.sh --check <readings.log>  # 对读数判「拖拽期间 OSK 是否弹起」
+#   phosh/scripts/osk-retrigger-probe.sh --selftest              # 离线自证：造红 + 造绿（不动设备）
+#   phosh/scripts/osk-retrigger-probe.sh --help
 # 退出码: 0 = 通过/判定完成; 1 = 有 FAIL 或判「复现（红）」; 2 = 用法/环境错
-# 依赖: scripts/lib-ssh.sh；设备侧 cc / grim(或 gdbus+ImageMagick) / wtype / busctl / wlr-randr
-# 产物: out/osk-repro-r73/<run>/  （readings.log、vis-*.log、截图、journal 片段、env 读数）
+# 依赖: device/scripts/lib-ssh.sh；设备侧 cc / grim(或 gdbus+ImageMagick) / wtype / busctl / wlr-randr
+# 产物: device/out/osk-repro-r73/<run>/  （readings.log、vis-*.log、截图、journal 片段、env 读数）
 set -u
-ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-. "$ROOT/scripts/lib-ssh.sh" 2>/dev/null || { echo "缺 scripts/lib-ssh.sh" >&2; exit 2; }
+ROOT=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$ROOT/device/scripts/lib-ssh.sh" 2>/dev/null || { echo "缺 device/scripts/lib-ssh.sh" >&2; exit 2; }
 UID_=${DEV_UID:-1001}
 UNAME_=${DEV_USER:-xuqianhui1001}
 STAMP=$(date +%Y%m%d-%H%M%S)
-OUT=$ROOT/out/osk-repro-r73/${OSK_RUN:-run-$STAMP}
+OUT=$ROOT/device/out/osk-repro-r73/${OSK_RUN:-run-$STAMP}
 FACE="?"
 SCENARIO="all"
 PASS=0; FAIL=0; SKIP=0
@@ -331,7 +331,7 @@ probe_geometry() {
 }
 # 触摸坐标映射（2026-12-10 第七十四轮标定，PITFALLS #895）：**Transform 270 下 x 轴带镜像**，
 # nat_x = NAT_W - ly·scale（不是 ly·scale）。旧写法漏了这个镜像 ⇒ 点屏幕顶部实际落到接近底部
-# ⇒ 「Firefox 不响应触摸」是本脚本的假象（报告 reports/firefox-touch-injection-r74-20261210.md）。
+# ⇒ 「Firefox 不响应触摸」是本脚本的假象（报告 device/reports/firefox-touch-injection-r74-20261210.md）。
 # 标定数据（页内 client 坐标 + WAYLAND_DEBUG 的 wl_touch 坐标，见报告 §2）：
 #   注入 nat(960,1500)  ⇒ 屏幕逻辑 (500,315)
 #   注入 nat(1544,2400) ⇒ 屏幕逻辑 (800,120)
@@ -574,7 +574,7 @@ run_matrix() {
 }
 
 prepare_only() { # 只部署/校验注入器（helper + 设备侧驱动），不跑任何场景 —— 给 osk-face-run.sh 一类外部驱动复用
-	OUT=$ROOT/out/osk-repro-r73/prepare; mkdir -p "$OUT"
+	OUT=$ROOT/device/out/osk-repro-r73/prepare; mkdir -p "$OUT"
 	deploy_helper || { echo "驱动脚本部署/编译失败" >&2; return 2; }
 	probe_geometry "$OUT/env-randr.txt" 2>/dev/null || true
 	U "wlr-randr" > "$OUT/env-randr.txt" 2>/dev/null

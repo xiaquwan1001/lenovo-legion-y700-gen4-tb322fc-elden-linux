@@ -10,12 +10,12 @@
 # 另外顺手把 pstore 挂上并报告有没有 ramoops 后端：下次若能走 magic SysRq 复位（而不是断电），
 # ramoops 能把最后一次 printk 留下；没有后端就得给 DT 加 reserved-memory（下一版）。
 #
-# usage: scripts/gui-freeze-watch.sh [watch_seconds]     # 默认 600
+# usage: device/scripts/gui-freeze-watch.sh [watch_seconds]     # 默认 600
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 SECS=${1:-600}
 TAB=${TAB:-root@192.168.7.1}
-OUT=logs/gui-freeze-$(date +%Y%m%d-%H%M%S); mkdir -p "$OUT"
+OUT=device/logs/gui-freeze-$(date +%Y%m%d-%H%M%S); mkdir -p "$OUT"
 SLOG=$OUT/serial.log; HB=$OUT/heartbeat.log
 
 # ① 串口：设备等 USB 重枚举出 ACM 节点后再开（fastboot 态没有该节点）

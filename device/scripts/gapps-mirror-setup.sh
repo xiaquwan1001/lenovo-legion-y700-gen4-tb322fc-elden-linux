@@ -1,11 +1,11 @@
 #!/bin/bash
 # gapps-mirror-setup.sh — 把 GAPPS system 镜像接入本地 OTA 源（生成 GAPPS.json + 软链）
-# 用法（主机执行）：scripts/gapps-mirror-setup.sh [PORT]
+# 用法（主机执行）：device/scripts/gapps-mirror-setup.sh [PORT]
 #   下载好的 zip 默认在 ~/下载/lineage-20.0-20260927-GAPPS-waydroid_arm64_only-system.zip
 set -eu
 PORT=${1:-8800}
 HOST_IP=${HOST_IP:-192.168.7.2}
-ROOT="$(cd "$(dirname "$0")/.." && pwd)/waydroid-ota"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)/waydroid/ota"
 DL="$HOME/下载"
 
 GAPPS_ZIP="$DL/lineage-20.0-20260927-GAPPS-waydroid_arm64_only-system.zip"

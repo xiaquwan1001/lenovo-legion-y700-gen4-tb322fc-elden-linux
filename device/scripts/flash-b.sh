@@ -4,21 +4,21 @@
 # Why: after the b-slot bring-up (HANDOFF §24) the tablet boots Linux on its own,
 # and `reboot -f` returns to Linux, so the old soft-reset loop (`cycle.sh --soft`, 已删除)
 # no longer exists. boot_b is a plain block device we own: sign the image with
-# our AVB key (scripts/sign-boot-b.sh) and dd it.
+# our AVB key (device/scripts/sign-boot-b.sh) and dd it.
 #
-# usage: scripts/flash-b.sh [in.img] [--reboot]
+# usage: device/scripts/flash-b.sh [in.img] [--reboot]
 #        in.img 必填（旧默认 vk40 已随 out 清理删除）
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 TAB=${TABLET:-root@192.168.7.1}
 
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # 本机页缓存会给「稳定但错」的副本（buffered 连读多次一致 ≠ O_DIRECT 真值）⇒ 本件的 image
 # sha 是**写盘门判据**（与设备读回比对，不一致就 abort）⇒ 必须 O_DIRECT 直读。
 # 非 O_DIRECT 读（工具/文件系统拿不到真值）= 判据不可信 ⇒ 默认**拒绝**（rc=90）；显式
 # ODIRECT_SHA_ALLOW_BUFFERED=1 才降级为「告警 + buffered 值」（值只能当线索，不能当门）。
-# 工具：scripts/odirect-sha.py --require-odirect；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py --require-odirect；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → 空；拿不到真值 → rc=90
 	local f=$1 v
 	[ -n "$f" ] && [ -e "$f" ] || return 0
@@ -39,7 +39,7 @@ sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → �
 # 测试接缝：ODIRECT_SHA_LIB_ONLY=1 ⇒ 只定义函数、不进主流程（反例用例不碰设备）
 [ "${ODIRECT_SHA_LIB_ONLY:-0}" = 1 ] && { return 0 2>/dev/null || exit 0; }
 
-# --- device lock (serialize across concurrent agents; see scripts/device-lock.sh) ---
+# --- device lock (serialize across concurrent agents; see device/scripts/device-lock.sh) ---
 . "$(dirname "$0")/lib-device-lock.sh"
 device_lock_acquire
 REBOOT=0
@@ -54,9 +54,9 @@ done
 echo "[flash-b] signing $IN"
 ./scripts/sign-boot-b.sh "$IN" >/dev/null
 # #513 硬门：本地件身份不吃 buffered 读（拿不到 O_DIRECT 直接 rc=90，不冒险刷）
-SHA=$(sha_direct bootslot-b/boot_b.img) || exit 90
-[ -n "$SHA" ] || { echo "[flash-b] 读不到 bootslot-b/boot_b.img 的 sha（O_DIRECT 硬门）" >&2; exit 1; }
-echo "[flash-b] image sha256=$SHA  (O_DIRECT 直读；96 MiB, signed with bootslot-b/avb.key)"
+SHA=$(sha_direct device/bootslot-b/boot_b.img) || exit 90
+[ -n "$SHA" ] || { echo "[flash-b] 读不到 device/bootslot-b/boot_b.img 的 sha（O_DIRECT 硬门）" >&2; exit 1; }
+echo "[flash-b] image sha256=$SHA  (O_DIRECT 直读；96 MiB, signed with device/bootslot-b/avb.key)"
 
 # Why stream over ssh instead of scp/rsync:
 #   * device sshd has no sftp-server subsystem (scp defaults to SFTP since OpenSSH 9);
@@ -70,7 +70,7 @@ SSH_OPTS="-o StrictHostKeyChecking=no -o ConnectTimeout=8 -o ServerAliveInterval
 
 # P0（B 类）：写之前核对分区存在 + 装得下（dd 不检查，短写照样 rc=0）。
 PSZ=$(timeout 20 ssh $SSH_OPTS "$TAB" "blockdev --getsize64 /dev/disk/by-partlabel/boot_b" 2>/dev/null | tr -dc '0-9')
-ISZ=$(stat -c%s bootslot-b/boot_b.img)
+ISZ=$(stat -c%s device/bootslot-b/boot_b.img)
 echo "[flash-b] partition boot_b=${PSZ:-读不到} B ; 镜像 $ISZ B"
 [ -n "${PSZ:-}" ] || { echo "[flash-b] 读不到 /dev/disk/by-partlabel/boot_b（分区名/设备不对）" >&2; exit 1; }
 [ "$ISZ" -le "$PSZ" ] || { echo "[flash-b] 镜像 $ISZ B > 分区 $PSZ B，拒绝写" >&2; exit 1; }
@@ -81,7 +81,7 @@ timeout 20 ssh $SSH_OPTS "$TAB" 'python3 /usr/local/sbin/slot-attr.py show 2>/de
 	echo "[flash-b] （读不到 slot-attr.py，槽属性未留档）"
 
 echo "[flash-b] writing boot_b (streamed over ssh)..."
-cat bootslot-b/boot_b.img | timeout 900 ssh $SSH_OPTS "$TAB" '
+cat device/bootslot-b/boot_b.img | timeout 900 ssh $SSH_OPTS "$TAB" '
 set -e
 D=/dev/disk/by-partlabel/boot_b
 dd of=$D bs=1M conv=fsync 2>/dev/null

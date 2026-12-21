@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # T83-A #16: awinic/y700-gen4-speakers.bin (AW88461 speaker ACF, 1792 B) parser + REG-only re-serializer.
 #
-# Container format (per build/replay-20261129/pristine-7.3.6/sound/soc/codecs/aw88395/
+# Container format (per kernel/cache/build/replay-20261129/pristine-7.3.6/sound/soc/codecs/aw88395/
 # aw88395_data_type.h + aw88395_lib.c, verified against the vendor file):
 #   struct aw_cfg_hdr (76 B, hdr_offset=0x50): id=0x0a15f908 (ACF_FILE_ID), project[24],
 #     custom[16], version[4], author_id, ddt_size, ddt_num, hdr_offset, hdr_version=1

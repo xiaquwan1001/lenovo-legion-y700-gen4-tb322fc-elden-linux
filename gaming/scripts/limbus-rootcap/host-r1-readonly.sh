@@ -10,8 +10,8 @@
 #   - 只读命令：getprop / uname / su -c id / 只读 ls+cat / pm list / pm path / getenforce。
 #     不 install、不 launch、不清数据、不写设备、不重启、不 fastboot、不 qdl。
 #   - 本机不在 adb 列表 => BLOCKED 退出 3；在列表但未授权/离线 => 退出 4；均不执行任何设备命令。
-#   - 运行前如需上机，按项目规则先 `scripts/device-lock.sh -w 600`；
-#     `scripts/device-ctl who` 是「设备在 Linux 还是 Android」的现态口径，可先看它。
+#   - 运行前如需上机，按项目规则先 `device/scripts/device-lock.sh -w 600`；
+#     `device/scripts/device-ctl who` 是「设备在 Linux 还是 Android」的现态口径，可先看它。
 #
 # 用法：
 #   host-r1-readonly.sh --self-test
@@ -285,7 +285,7 @@ usage() {
 
 MODE=live
 DRY=0
-LOG="out/limbus-rootcap-r109-20261215/logs/r1-readonly.log"
+LOG="device/out/limbus-rootcap-r109-20261215/logs/r1-readonly.log"
 SERIAL_OPT=""
 while [ $# -gt 0 ]; do
   case "$1" in

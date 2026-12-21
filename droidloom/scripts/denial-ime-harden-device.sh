@@ -1,7 +1,7 @@
 #!/bin/sh
 # denial-ime-harden-device.sh — Denial Mobile (fcitx5 + Rime) 输入法加固，设备侧 root 跑。
 #
-# 由 scripts/denial-ime-harden.sh scp 到设备 /tmp 再执行；幂等（可反复跑）。
+# 由 droidloom/scripts/denial-ime-harden.sh scp 到设备 /tmp 再执行；幂等（可反复跑）。
 # 做三件事：
 #   1) Rime 切简体优先（default.custom.yaml：luna_pinyin_simp 置顶）并只列实际存在的方案，
 #      消除 luna-pinyin 默认 schema_list 里 bopomofo/cangjie5/terra_pinyin 的 missing input schema 告警；

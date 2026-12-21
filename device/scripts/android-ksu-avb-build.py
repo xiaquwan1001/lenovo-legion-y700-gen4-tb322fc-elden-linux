@@ -13,8 +13,8 @@
   5. 自检                    : avbtool verify_image(init_boot) + 独立重算 sha256(salt||img) + 描述符逐条比对
 
 用法:
-  scripts/android-ksu-avb-build.py --out out/android-root-20261119
-  scripts/android-ksu-avb-build.py --flags 0 --out /tmp/ksu-flags0   # 需 stock super 才安全
+  device/scripts/android-ksu-avb-build.py --out device/out/android-root-20261119
+  device/scripts/android-ksu-avb-build.py --flags 0 --out /tmp/ksu-flags0   # 需 stock super 才安全
 """
 import argparse
 import hashlib
@@ -25,11 +25,11 @@ import struct
 import subprocess
 import sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AVBTOOL = os.path.join(REPO, 'tools', 'avbtool.py')
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+AVBTOOL = os.path.join(REPO, 'device', 'scripts', 'tools', 'avbtool.py')
 def odirect_sha(path):
-    """**O_DIRECT 直读** sha256（绕过页缓存）——见 scripts/odirect-sha.py 与
-    archive/20261219-reports-old/odirect-sha-gate-20261120.md。页缓存污染时 buffered 连读多次会「稳定但错」，
+    """**O_DIRECT 直读** sha256（绕过页缓存）——见 device/scripts/odirect-sha.py 与
+    device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。页缓存污染时 buffered 连读多次会「稳定但错」，
     所以主机侧文件身份一律走它。工具 O_DIRECT 不可用（tmpfs 等）时自己退回 buffered 并打
     WARN；这里再留一层纯 python buffered 兜底。"""
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'odirect-sha.py')
@@ -105,11 +105,11 @@ def bootimg_ramdisk_size(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', default=os.path.join(REPO, 'out', 'android-root-20261119'))
+    ap.add_argument('--out', default=os.path.join(REPO, 'device', 'out', 'android-root-20261119'))
     ap.add_argument('--stock-init-boot',
-                    default=os.path.join(REPO, 'backup/official-rom-15.10.259/init_boot.img'))
+                    default=os.path.join(REPO, 'device/backup/official-rom-15.10.259/init_boot.img'))
     ap.add_argument('--base-vbmeta',
-                    default=os.path.join(REPO, 'backup/official-rom-15.10.259/vbmeta.img'))
+                    default=os.path.join(REPO, 'device/backup/official-rom-15.10.259/vbmeta.img'))
     ap.add_argument('--ksud', default=None, help='default: <out>/tools/ksud-x86_64-unknown-linux-musl')
     ap.add_argument('--ko', default=None, help='default: <out>/tools/aarch64_android15-6.6_kernelsu.ko')
     ap.add_argument('--kmi', default='android15-6.6')
@@ -228,8 +228,8 @@ def main():
     # 6) 全链核对目录（软链；avbtool verify_image --follow_chain_partitions 用）
     ver = os.path.join(out, 'verify')
     os.makedirs(ver, exist_ok=True)
-    rom = os.path.join(REPO, 'backup', 'official-rom-15.10.259')
-    parts = os.path.join(REPO, 'out', 'android-min-avb-20261118', 'parts')
+    rom = os.path.join(REPO, 'device', 'backup', 'official-rom-15.10.259')
+    parts = os.path.join(REPO, 'device', 'out', 'android-min-avb-20261118', 'parts')
     links = {
         'init_boot.img': final_init_boot,
         'vbmeta.img': final_vbmeta,

@@ -5,7 +5,7 @@
 #       并保证「改了什么」写进 manifest；结束时把树还原（只还原本脚本动过的文件）。
 #
 # 用法：
-#   scripts/uefi-build-variant.sh <outdir> [--ufsdxe mu|vendor] [--rmvmdxe mu|vendor]
+#   kernel/uefi/scripts/uefi-build-variant.sh <outdir> [--ufsdxe mu|vendor] [--rmvmdxe mu|vendor]
 #                                 [--shim stock|cachefix|markers|ddrmarks|ddrmarksclean|ddrmarkssys|custom:<file>]
 #                                 [--patch <patchfile>]... [--clean] [--no-restore]
 #
@@ -17,8 +17,8 @@
 #  - 构建可复现性：同源两次构建 FD 应逐字节相同（2026-10-24 已验证 C 变体两次同 sha）。
 set -euo pipefail
 
-REPO=${REPO:-$HOME/y700-elden/build/uefi-woa-prep/repos/7-mu-lenovo}
-ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+REPO=${REPO:-$HOME/y700-elden/kernel/cache/build/uefi-woa-prep/repos/7-mu-lenovo}
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 ART=$ROOT/reports/artifacts
 UEFI_BASE=${UEFI_BASE:-0xff300000}
 UEFI_SIZE=${UEFI_SIZE:-0x400000}
@@ -149,12 +149,12 @@ done
 
 case "$SHIM" in
 	stock) ;;
-	cachefix) git apply "$ROOT/patches/uefi/0001-bootshim-add-dc-civac-ic-iallu-before-entry.patch" 2>>"$OUT/build.log";;
-	markers) git apply "$ROOT/patches/uefi/0001-bootshim-add-dc-civac-ic-iallu-before-entry.patch" \
-	                "$ROOT/patches/uefi/20261031-vis/0002-bootshim-framebuffer-milestone-markers.patch" 2>>"$OUT/build.log";;
-	ddrmarks) git apply "$ROOT/patches/uefi/20261101-ddr/0001-bootshim-ddr-stage-markers.patch" 2>>"$OUT/build.log";;
-	ddrmarksclean) git apply "$ROOT/patches/uefi/20261102-ddr-clean/0001-bootshim-ddr-stage-markers-clean.patch" 2>>"$OUT/build.log";;
-	ddrmarkssys) git apply "$ROOT/patches/uefi/20261102-ddr-clean/0002-bootshim-ddr-markers-sysram.patch" 2>>"$OUT/build.log";;
+	cachefix) git apply "$ROOT/kernel/uefi/patches/uefi/0001-bootshim-add-dc-civac-ic-iallu-before-entry.patch" 2>>"$OUT/build.log";;
+	markers) git apply "$ROOT/kernel/uefi/patches/uefi/0001-bootshim-add-dc-civac-ic-iallu-before-entry.patch" \
+	                "$ROOT/kernel/uefi/patches/uefi/20261031-vis/0002-bootshim-framebuffer-milestone-markers.patch" 2>>"$OUT/build.log";;
+	ddrmarks) git apply "$ROOT/kernel/uefi/patches/uefi/20261101-ddr/0001-bootshim-ddr-stage-markers.patch" 2>>"$OUT/build.log";;
+	ddrmarksclean) git apply "$ROOT/kernel/uefi/patches/uefi/20261102-ddr-clean/0001-bootshim-ddr-stage-markers-clean.patch" 2>>"$OUT/build.log";;
+	ddrmarkssys) git apply "$ROOT/kernel/uefi/patches/uefi/20261102-ddr-clean/0002-bootshim-ddr-markers-sysram.patch" 2>>"$OUT/build.log";;
 	custom:*) cp "${SHIM#custom:}" "$SHIM_BIN";;
 	*) echo "bad --shim $SHIM" >&2; exit 2;;
 esac

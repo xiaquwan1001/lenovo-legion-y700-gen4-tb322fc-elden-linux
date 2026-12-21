@@ -6,11 +6,11 @@
 # 这里把**能用一条命令判**的那部分固化成 N 条判据，每轮或定时跑一次，历史留档。
 #
 # 用法：
-#   scripts/ux-probe.sh            # 跑全部判据，人读输出（三态：PASS / FAIL / SKIP）
-#   scripts/ux-probe.sh --check    # 仅退出码：0=全 PASS（SKIP 不算红）；1=有 FAIL；2=设备不可达
-#   scripts/ux-probe.sh --tick     # 追加一条留档到 logs/ux-ticks/<UTC>.txt（并清 30 天前的）
-#   scripts/ux-probe.sh --json     # 机读
-#   scripts/ux-probe.sh --selftest # 判据自证：故意坏值必须红、空输入必须 SKIP（不碰设备）
+#   phosh/scripts/ux-probe.sh            # 跑全部判据，人读输出（三态：PASS / FAIL / SKIP）
+#   phosh/scripts/ux-probe.sh --check    # 仅退出码：0=全 PASS（SKIP 不算红）；1=有 FAIL；2=设备不可达
+#   phosh/scripts/ux-probe.sh --tick     # 追加一条留档到 device/logs/ux-ticks/<UTC>.txt（并清 30 天前的）
+#   phosh/scripts/ux-probe.sh --json     # 机读
+#   phosh/scripts/ux-probe.sh --selftest # 判据自证：故意坏值必须红、空输入必须 SKIP（不碰设备）
 #
 # 判据分层（每条的「真机最小判据」同步写在 TASKS/UX-FIELD.md）：
 #   S=传感器面  I=输入法面  P=壳层/桌面面  H=硬件/电源面  A=应用面
@@ -19,8 +19,8 @@
 #       判据里不写「大概/应该」，拿不到就是 SKIP 并写明原因（诚实 SKIP，不许当 PASS）。
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-. "$ROOT/scripts/lib-ssh.sh" 2>/dev/null || { echo "ux-probe: 缺少 scripts/lib-ssh.sh" >&2; exit 2; }
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+. "$ROOT/device/scripts/lib-ssh.sh" 2>/dev/null || { echo "ux-probe: 缺少 device/scripts/lib-ssh.sh" >&2; exit 2; }
 
 MODE=${1:-}
 FAILS=0; SKIPS=0; PASSES=0
@@ -98,7 +98,7 @@ run_checks() {
 	[ "$(kv isensor)" = "active" ] && ok "S2 iio-sensor-proxy = active" || skip "S2 iio-sensor-proxy = $(kv isensor)（inactive/failed ⇒ 自动旋转与亮度自适应断链）"
 	[ -n "$(kv fastrpc)" ] && ok "S3 fastrpc 节点在：$(kv fastrpc)" || skip "S3 /dev/fastrpc-* 缺失（ADSP/SSC 未起）"
 	# S4 口径（2026-12-10 修正，第二次）：`undefined` **不是故障** —— r71 已定因并实测
-	# （reports/sensor-orientation-undefined-r71-20261209.md：平放/未倾斜 35° 时 `orientation_calc()` 返回 prev，
+	# （kernel/sensors/reports/sensor-orientation-undefined-r71-20261209.md：平放/未倾斜 35° 时 `orientation_calc()` 返回 prev，
 	#  初值即 undefined；phosh 在 undefined 时保持当前 transform，用户实测旋转正常）⇒ 只能当信息行，不许判红。
 	local ori; ori=$(kv orientation); local ev; ev=$(kv orient_events)
 	if [ -z "$ori" ]; then
@@ -217,14 +217,14 @@ if [ "$MODE" = "--json" ]; then
 fi
 
 if [ "$MODE" = "--tick" ]; then
-	mkdir -p "$ROOT/logs/ux-ticks"
+	mkdir -p "$ROOT/device/logs/ux-ticks"
 	ts=$(date -u +%Y%m%dT%H%M%SZ)
 	{
 		echo "# UX tick $ts（uname=$(kv uname) uptime=$(kv uptime)s）"
 		printf '%s\n' "${LINES[@]}"
-	} > "$ROOT/logs/ux-ticks/$ts.txt"
-	find "$ROOT/logs/ux-ticks" -name '*.txt' -mtime +30 -delete 2>/dev/null
-	echo "tick: logs/ux-ticks/$ts.txt"
+	} > "$ROOT/device/logs/ux-ticks/$ts.txt"
+	find "$ROOT/device/logs/ux-ticks" -name '*.txt' -mtime +30 -delete 2>/dev/null
+	echo "tick: device/logs/ux-ticks/$ts.txt"
 fi
 
 echo "== 汇总：PASS=$PASSES FAIL=$FAILS SKIP=$SKIPS =="

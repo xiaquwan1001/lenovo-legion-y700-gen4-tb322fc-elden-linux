@@ -6,7 +6,7 @@
 预编译成「音节串 → 前 N 个词」的分片 JSON，单键只需读 ~200–600 KB 的一个分片（~5–10 ms）。
 
 用法：
-  python3 scripts/gen-pinyin-lexicon.py --cedict /tmp/cedict.txt --out <dir> [--per-key 12] [--min-len 1]
+  python3 ime/scripts/gen-pinyin-lexicon.py --cedict /tmp/cedict.txt --out <dir> [--per-key 12] [--min-len 1]
 
 产出：<dir>/shards/<首音节>.json（内容 = {"nihao": ["你好", ...], ...}）+ <dir>/META.json
   · 只保留简体、`GB2312` 可编码的字（与 helper 的单字过滤同口径，避免扩展区怪字）
@@ -14,7 +14,7 @@
 
 富化模式（T99，2026-12-03）：CC-CEDICT 只收 `坎坷`，不收 `坎坎坷坷` 这类成语/固定短语，
 所以 `kkkk` 在 completer 里永远是空候选。富化 = 在**既有分片**上加一层 jieba 里的成语句：
-  python3 scripts/gen-pinyin-lexicon.py --from-jieba ~/elden-cache/jieba_dict-*.txt \
+  python3 ime/scripts/gen-pinyin-lexicon.py --from-jieba ~/y700-elden/kernel/cache/jieba_dict-*.txt \
       --base <现装 shards> --base-aux <现装 aux> --out <dir>
   · 只收 jieba 词性属于「成语 i / 习用语 l / 状态词 z / 拟声词 o」、频次 ≥ --extra-min-freq、
     **四字格**（长成语 5–6 字限高频，拟声词 3–4 字）、全为 GB2312 一级字、且不带口语尾

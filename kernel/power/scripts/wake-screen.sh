@@ -8,7 +8,7 @@
 # 唤醒只需给 phoc 一个真实输入事件；本机 `ydotoold` 常驻，`ydotool` 注入指针即可。
 #
 # ★2026-12-04 实测补的三条（D5 台账「wake-screen.sh 已试无效」的真因）：
-#   ① 本脚本是**设备侧**脚本。在宿主机 `bash scripts/wake-screen.sh` 只会读宿主 /sys（全是 `?`）
+#   ① 本脚本是**设备侧**脚本。在宿主机 `bash kernel/power/scripts/wake-screen.sh` 只会读宿主 /sys（全是 `?`）
 #      并静默返回，看起来「没用」——设备上要跑部署件 `/usr/local/bin/elden-wake`（源 = 本文件）。
 #   ② `XDG_RUNTIME_DIR` 不能无条件继承：root 的 SSH 会话里它是 `/run/user/0`，旧写法会把它当成
 #      目标目录 ⇒ ydotool socket 不存在（注入静默失败）+ grim 连不到 `wayland-0` ⇒ **恒报 rc=3 假阴性**。

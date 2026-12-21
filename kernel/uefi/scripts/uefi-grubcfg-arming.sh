@@ -4,10 +4,10 @@
 # ⚠ 2026-11-14 定案：**当前 ESP 上的 GRUB 是「嵌入菜单」件，不读这个文件**（见下）。
 #   本脚本只对「ESP 里放的是 stub 版 GRUB」那种布置有效（stub 会 `configfile …/boot/grub/grub.cfg`）。
 #   现役布置（`\EFI\BOOT\BOOTAA64.EFI` = v3b-bigfont `244c5f65…`，二进制里含 6 个 menuentry、
-#   不含 configfile 桩）**改菜单必须重打 EFI** ⇒ 用 `scripts/grub-arm64-arming-build.sh`
-#   + `scripts/esp-install-grub.sh --activate`。
+#   不含 configfile 桩）**改菜单必须重打 EFI** ⇒ 用 `kernel/uefi/scripts/grub-arm64-arming-build.sh`
+#   + `kernel/uefi/scripts/esp-install-grub.sh --activate`。
 #
-# 仍然有用：如果哪天把 ESP 换成 stub 版（`scripts/grub-arm64-standalone.sh` 默认产物），
+# 仍然有用：如果哪天把 ESP 换成 stub 版（`kernel/uefi/scripts/grub-arm64-standalone.sh` 默认产物），
 #   本脚本的 --check/--stage/--apply/--rollback 就是那个布置下的菜单切换工具。
 #
 # 背景（2026-11-14 现查）：linux17 上的 `/boot/grub/grub.cfg` 当前是 **2026-11-11 的 A/B/C 实验菜单**：
@@ -27,11 +27,11 @@
 #   · 保留 `panic=15` 基线臂与 `Loader.efi` 链式臂做对照，保留 `reboot`/`poweroff`；
 #   · 只动 linux17 的 `/boot/grub/grub.cfg`，**不动 ESP 上的任何文件**（BOOTAA64.EFI 身份不变）。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 DEVICE=${DEVICE:-root@192.168.7.1}
 MODE=check
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=${OUT:-$ROOT/out/grubcfg-arming-$TS}
+OUT=${OUT:-$ROOT/device/out/grubcfg-arming-$TS}
 
 say() { echo "[arming] $*" >&2; }
 die() { echo "[arming] ERROR: $*" >&2; exit 1; }
@@ -75,7 +75,7 @@ do_check() {
 gen_cfg() {
 	mkdir -p "$OUT"
 	cat > "$OUT/grub.cfg" <<'EOF'
-# /boot/grub/grub.cfg —— 2026-11-14 由 scripts/uefi-grubcfg-arming.sh 生成
+# /boot/grub/grub.cfg —— 2026-11-14 由 kernel/uefi/scripts/uefi-grubcfg-arming.sh 生成
 #   ESP 的 GRUB（\EFI\BOOT\BOOTAA64.EFI = v3b-bigfont）会 configfile 到本文件；
 #   default=0 已指向带 `earlycon=efifb keep_bootcon` 的 A2' 臂 —— 否则 a 槽起来必然黑屏（PITFALLS #622）。
 #   每步写 /boot/grub/grubenv 的 elden_grub_log ⇒ 不拍屏也能判「GRUB 走到哪」（PITFALLS #277）。

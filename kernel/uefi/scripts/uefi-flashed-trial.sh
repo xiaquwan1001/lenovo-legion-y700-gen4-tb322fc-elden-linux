@@ -12,11 +12,11 @@
 #   → 后置态 + logfs 快照 + 槽位属性 → 落 trial record（含 T_total 与各判据）
 #
 # 用法：
-#   scripts/uefi-flashed-trial.sh --image out/r21-sbstop-p69/uefi-preamble69-r1.img --label p69-r70-timing
-#   scripts/uefi-flashed-trial.sh --image ... --label ... --expect-kernel 'vk184-0000'   # 落地内核断言（可选）
-#   scripts/uefi-flashed-trial.sh --image ... --label ... --no-reboot   # 只刷不重启（备料核对用）
-#   scripts/uefi-flashed-trial.sh --image ... --label ... --skip-a-slot-prep  # 跳过 a 槽 dtbo 前置（默认自动做，幂等）
-#   scripts/uefi-flashed-trial.sh --part vbmeta_a --image out/vbmeta-a-flags3/….img --label vbmeta-a-flags3
+#   kernel/uefi/scripts/uefi-flashed-trial.sh --image device/out/r21-sbstop-p69/uefi-preamble69-r1.img --label p69-r70-timing
+#   kernel/uefi/scripts/uefi-flashed-trial.sh --image ... --label ... --expect-kernel 'vk184-0000'   # 落地内核断言（可选）
+#   kernel/uefi/scripts/uefi-flashed-trial.sh --image ... --label ... --no-reboot   # 只刷不重启（备料核对用）
+#   kernel/uefi/scripts/uefi-flashed-trial.sh --image ... --label ... --skip-a-slot-prep  # 跳过 a 槽 dtbo 前置（默认自动做，幂等）
+#   kernel/uefi/scripts/uefi-flashed-trial.sh --part vbmeta_a --image device/out/vbmeta-a-flags3/….img --label vbmeta-a-flags3
 #                                                            # 2026-11-10 新增：不只 boot_a，任意 a 槽分区（默认 boot_a）
 #
 # 铁律（PITFALLS #371/#584/#585/#590）：
@@ -25,11 +25,11 @@
 #   · 一条 shell 命令里不同时出现 ssh 与 fastboot（先 ssh 取结果，再单发 fastboot）；
 #   · 总时限由 `--max-wait`（默认 300 s）兜住，超时即判 indeterminate 并落现场。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+# ★ O_DIRECT 硬门（PITFALLS #513；2026-11-23 D5 批 4 / device/archive/20261219-reports-old/scripts-hardening-4-20261123.md §3）
 # IMGSHA 是本发的**刷写身份**（写进 timing.txt / 后续报告靠它认件）⇒ 拿不到 O_DIRECT
 # 就**不刷**（rc=90）；降级取证：ODIRECT_SHA_ALLOW_BUFFERED=1（告警 + buffered 值）。
-ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/scripts/odirect-sha.py}
+ODIRECT_SHA=${ODIRECT_SHA:-$ROOT/device/scripts/odirect-sha.py}
 sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → 空；拿不到真值 → rc=90
 	local f=$1 v
 	[ -n "$f" ] && [ -e "$f" ] || return 0
@@ -80,9 +80,9 @@ mkdir -p "$OUTDIR"
 LOG=$OUTDIR/run.log
 exec > >( exec 9>&-; tee -a "$LOG" ) 2>&1
 
-. "$ROOT/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
-. "$ROOT/scripts/lib-fastboot.sh"
+. "$ROOT/device/scripts/lib-fastboot.sh"
 
 say() { echo "[$(date +%H:%M:%S)] $*"; }
 T0_ABS=""
@@ -90,7 +90,7 @@ T0_ABS=""
 # 槽位属性读数靠 device 侧 slot-attr.py（GPT 属性字节，不是分区内容）；不在就先送过去
 ensure_slot_attr() {
 	sshc 'test -f /tmp/slot-attr.py' 10 && return 0
-	cat "$ROOT/scripts/slot-attr.py" | timeout -k 3 60 ssh -o BatchMode=yes -o ConnectTimeout=8 \
+	cat "$ROOT/device/scripts/slot-attr.py" | timeout -k 3 60 ssh -o BatchMode=yes -o ConnectTimeout=8 \
 		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "$TAB" \
 		'cat > /tmp/slot-attr.py && chmod +x /tmp/slot-attr.py' 2>/dev/null
 }
@@ -170,7 +170,7 @@ logfs_snap() { # logfs_snap <tag>
 	done
 	if [ "$n" = "8388608" ]; then say "logfs 快照 $tag = $n B ✔"; else say "⚠ logfs 快照 $tag = $n B（期望 8388608，已重试 3 次）"; fi
 	# 2026-11-18 审计 R2 P2-4：光有「8 MiB」只证明读全了，**不证明是本发的记录**。
-	# logfs 会逐字节不变（sha 相同）而设备照样失败（archive/20261219-reports-old/bl-stuck-20261118-forensics.md §2.3）
+	# logfs 会逐字节不变（sha 相同）而设备照样失败（device/archive/20261219-reports-old/bl-stuck-20261118-forensics.md §2.3）
 	# ⇒ 必须记 sha，并在 post 时与 pre 比对；相同就标 no-new-record，禁止拿它当本发判据。
 	sha256sum "$OUTDIR/logfs-$tag.bin" 2>/dev/null | awk '{print $1}' > "$OUTDIR/logfs-$tag.sha"
 	say "   logfs $tag sha=$(cat "$OUTDIR/logfs-$tag.sha" 2>/dev/null | cut -c1-16)"
@@ -194,19 +194,19 @@ say "   取证目录 $OUTDIR"
 # ---- B13 §3（2026-11-17）：a 槽目标的 dtbo 前置 ----
 # 原厂 dtbo_a 是合法 Android DTBO（23.3 MB）；ABL 在 BootLinux 后会把它合进我们的 DTB ⇒ 卡联想 logo。
 # 所以凡写 `*_a` 的分派入口必须先保证 dtbo_a = 32 MiB 全 0；脚本自带**备份 + 写后读回**，且幂等。
-# 判据来源：archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md、PITFALLS sessions/01-02。
+# 判据来源：kernel/uefi/archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md、PITFALLS sessions/01-02。
 a_slot_prep() {
 	local st
-	st=$(bash "$ROOT/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
+	st=$(bash "$ROOT/kernel/uefi/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
 	say "   a 槽 dtbo 前置检查：${st:-读不到状态（设备不在 Linux？）}"
 	if [ "$st" = "STATUS=READY" ]; then say "   dtbo_a 已是假 dtbo ⇒ 幂等跳过"; return 0; fi
 	[ -n "$SER" ] || {
-		say "FATAL: dtbo_a 需要清零（否则卡 logo），但目标未锁定。先跑 SER=<SN> scripts/uefi-a-slot-prepare.sh，"
+		say "FATAL: dtbo_a 需要清零（否则卡 logo），但目标未锁定。先跑 SER=<SN> kernel/uefi/scripts/uefi-a-slot-prepare.sh，"
 		say "       或显式 --skip-a-slot-prep 自行承担风险。"
 		return 1; }
-	say "   调 scripts/uefi-a-slot-prepare.sh（备份 → 写 32 MiB 全 0 → 读回校验）"
-	SER="$SER" bash "$ROOT/scripts/uefi-a-slot-prepare.sh" || { say "FATAL: a 槽 dtbo 前置失败"; return 1; }
-	st=$(bash "$ROOT/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
+	say "   调 kernel/uefi/scripts/uefi-a-slot-prepare.sh（备份 → 写 32 MiB 全 0 → 读回校验）"
+	SER="$SER" bash "$ROOT/kernel/uefi/scripts/uefi-a-slot-prepare.sh" || { say "FATAL: a 槽 dtbo 前置失败"; return 1; }
+	st=$(bash "$ROOT/kernel/uefi/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
 	[ "$st" = "STATUS=READY" ] || { say "FATAL: 写后复检仍非 READY（${st:-?}）"; return 1; }
 	say "   a 槽 dtbo 前置 OK（读回 = 全 0）"
 }
@@ -350,9 +350,9 @@ else
 	{ echo "T_total_s=>=$MAXWAIT"; echo "image=$IMG sha256=$IMGSHA"; } > "$OUTDIR/timing.txt"
 	echo "VERDICT=NO_RECOVERY" > "$OUTDIR/verdict.txt"
 fi
-say "== 结束。判读表见 patches/uefi/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部"
+say "== 结束。判读表见 kernel/uefi/patches/uefi/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部"
 case "$PART" in
-	boot_a)   say "   回滚：fastboot flash boot_a backup/boot_a-pre-uefi-20261108.img && fastboot set_active b";;
-	vbmeta_a) say "   回滚：fastboot flash vbmeta_a backup/vbmeta_a-orig-20261110.img（原厂 Flags=0）";;
+	boot_a)   say "   回滚：fastboot flash boot_a device/backup/boot_a-pre-uefi-20261108.img && fastboot set_active b";;
+	vbmeta_a) say "   回滚：fastboot flash vbmeta_a device/backup/vbmeta_a-orig-20261110.img（原厂 Flags=0）";;
 	*)        say "   回滚：按 $PART 自行备份件";;
 esac

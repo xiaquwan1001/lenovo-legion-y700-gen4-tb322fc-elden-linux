@@ -4,16 +4,16 @@
 # 背景（2026-12-04）：开机后 PipeWire 只剩「虚拟输出」、麦克风不见；真因 = ADSP 音频图
 # 比声卡注册晚就绪，WirePlumber 的 ACP 探采集 PCM 失败 ⇒ 整卡无 profile。重启 wireplumber 即恢复。
 # 装的四件（真源都在仓内）：
-#   1) /usr/local/sbin/wait-alsa-card-ready.sh        ← scripts/wait-alsa-card-ready.sh（只等，不开 PCM）
-#   2) /etc/systemd/user/wireplumber.service.d/50-wait-alsa.conf ← scripts/systemd/wireplumber-alsa-wait.conf
-#   3) /usr/local/sbin/wireplumber-alsa-selfheal.sh   ← scripts/wireplumber-alsa-selfheal.sh
-#   4) /etc/systemd/user/wireplumber-alsa-selfheal.service ← scripts/systemd/wireplumber-alsa-selfheal.service
+#   1) /usr/local/sbin/wait-alsa-card-ready.sh        ← kernel/audio/scripts/wait-alsa-card-ready.sh（只等，不开 PCM）
+#   2) /etc/systemd/user/wireplumber.service.d/50-wait-alsa.conf ← kernel/audio/scripts/systemd/wireplumber-alsa-wait.conf
+#   3) /usr/local/sbin/wireplumber-alsa-selfheal.sh   ← kernel/audio/scripts/wireplumber-alsa-selfheal.sh
+#   4) /etc/systemd/user/wireplumber-alsa-selfheal.service ← kernel/audio/scripts/systemd/wireplumber-alsa-selfheal.service
 #
-# 用法：bash scripts/deploy-wireplumber-alsa-wait.sh [--verify-only]
+# 用法：bash kernel/audio/scripts/deploy-wireplumber-alsa-wait.sh [--verify-only]
 # 判据（部署后）：① drop-in 生效（DropInPaths）+ ② 自愈 unit `is-enabled`=enabled、
 #   `is-active` 不 failed；③ 重启后无人工干预即出现 Speaker playback sink 与 Internal analog microphone source。
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 TAB=${TABLET:-root@192.168.7.1}
 BIN_DST=/usr/local/sbin/wait-alsa-card-ready.sh
 HEAL_DST=/usr/local/sbin/wireplumber-alsa-selfheal.sh
@@ -39,17 +39,17 @@ if [ "${1:-}" = "--verify-only" ]; then
 fi
 
 echo "[1/5] 装等待脚本 -> $BIN_DST"
-bash scripts/device-ctl put scripts/wait-alsa-card-ready.sh "$BIN_DST" --mode 755 --owner root:root
+bash device/scripts/device-ctl put kernel/audio/scripts/wait-alsa-card-ready.sh "$BIN_DST" --mode 755 --owner root:root
 
 echo "[2/5] 装用户 unit drop-in -> $DROPIN"
 ssh_d "mkdir -p $DROPIN_DIR"
-bash scripts/device-ctl put scripts/systemd/wireplumber-alsa-wait.conf "$DROPIN" --mode 644 --owner root:root
+bash device/scripts/device-ctl put kernel/audio/scripts/systemd/wireplumber-alsa-wait.conf "$DROPIN" --mode 644 --owner root:root
 
 echo "[3/5] 装自愈脚本 -> $HEAL_DST"
-bash scripts/device-ctl put scripts/wireplumber-alsa-selfheal.sh "$HEAL_DST" --mode 755 --owner root:root
+bash device/scripts/device-ctl put kernel/audio/scripts/wireplumber-alsa-selfheal.sh "$HEAL_DST" --mode 755 --owner root:root
 
 echo "[4/5] 装自愈 unit -> $HEAL_UNIT（并 enable）"
-bash scripts/device-ctl put scripts/systemd/wireplumber-alsa-selfheal.service "$HEAL_UNIT" --mode 644 --owner root:root
+bash device/scripts/device-ctl put kernel/audio/scripts/systemd/wireplumber-alsa-selfheal.service "$HEAL_UNIT" --mode 644 --owner root:root
 as_user "systemctl --user daemon-reload; systemctl --user enable wireplumber-alsa-selfheal.service; systemctl --user reset-failed wireplumber-alsa-selfheal.service || true"
 
 echo "[5/5] 重启 wireplumber（当前会话立即生效）"

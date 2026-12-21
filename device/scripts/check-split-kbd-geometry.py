@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """横屏分栏软键盘的静态几何门（A1–A6，判据表 = .pi/plans/2026-12-13-横屏分栏键盘草案.md §8）。
 
-用法：python3 scripts/check-split-kbd-geometry.py             # 默认档 A（W=1013），全绿 rc=0
-      python3 scripts/check-split-kbd-geometry.py --width 1014   # 按合成器实测出帧宽重代
-      python3 scripts/check-split-kbd-geometry.py --layout <us-split.json> [--src <pos-osk-widget.c>]
-      python3 scripts/check-split-kbd-geometry.py --selftest     # 负控制：改坏参数必须变红
+用法：python3 device/scripts/check-split-kbd-geometry.py             # 默认档 A（W=1013），全绿 rc=0
+      python3 device/scripts/check-split-kbd-geometry.py --width 1014   # 按合成器实测出帧宽重代
+      python3 device/scripts/check-split-kbd-geometry.py --layout <us-split.json> [--src <pos-osk-widget.c>]
+      python3 device/scripts/check-split-kbd-geometry.py --selftest     # 负控制：改坏参数必须变红
 只做算术 + 读本地文件（零网络零设备 <0.2 s）。判据：
   A1 纵向对账 == 现役横屏 OSK 高、A2 横向三块加和 == 屏宽、A3 触控下限 u>=48/g>=4 且中央留白 >=25% 屏宽；
   A5 布局 JSON：split 标记 + 每层 4 层 + 每行 10 键（5+5）、每键 1 单位；

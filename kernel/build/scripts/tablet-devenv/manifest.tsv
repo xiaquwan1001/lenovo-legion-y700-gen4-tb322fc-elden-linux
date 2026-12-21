@@ -1,6 +1,6 @@
-# scripts/tablet-devenv/manifest.tsv — 平板开发环境（12-08/12-11 那一套）判据清单
+# kernel/build/scripts/tablet-devenv/manifest.tsv — 平板开发环境（12-08/12-11 那一套）判据清单
 #
-# 消费者：scripts/deploy-tablet-devenv.sh --check / 落位（唯一入口）。
+# 消费者：device/scripts/deploy-tablet-devenv.sh --check / 落位（唯一入口）。
 # 列（TAB 分隔）：id  tier  kind  spec  desc
 #   tier : A = D3 最小档（读码/改文/提 PR/传文件 + 出站身份 + 代理判据）；
 #          cred = 凭据面（**只有 --apply-creds 才动**；判据照常计入 MISS）；
@@ -9,7 +9,7 @@
 #          tool  → spec = 逗号分隔命令名（全部要在）
 #          unit  → spec = 内建判据名（实现在 deploy-tablet-devenv.sh 的 case 里）
 #          note  → 仅登记（不判、不计 MISS）
-# 出处：reports/audio-share-and-sync-prep-20261219.md §3 B1–B6 + DEVICE/dev-terminal.md §1/§2/§2b/§4。
+# 出处：kernel/audio/reports/audio-share-and-sync-prep-20261219.md §3 B1–B6 + device/docs/DEVICE/dev-terminal.md §1/§2/§2b/§4。
 # 纪律：本清单与真源文件都不含任何 token/私钥/口令（全局规则 2/27）。
 
 # --- B1 SSH 出站身份（两账户各一套；私钥来自宿主 ~/.ssh/id_rsa，同一把） ---
@@ -24,7 +24,7 @@ ssh-known-user	A	file	/home/xuqianhui1001/.ssh/known_hosts:600	1001 known_hosts�
 ssh-authkeys-root	A	unit	authkeys_root	/root/.ssh/authorized_keys 未被动过（入站授权）
 ssh-authkeys-user	A	unit	authkeys_user	1001 authorized_keys 未被动过（入站授权）
 
-# --- B6 统一 env（POSIX sh；真源在 packaging/elden-userland/extra/etc/profile.d/） ---
+# --- B6 统一 env（POSIX sh；真源在 device/packaging/elden-userland/extra/etc/profile.d/） ---
 profile-elden-dev	A	unit	profile_elden_dev	/etc/profile.d/elden-dev.sh 在 + sh -n rc=0 + source 后 PATH 含 $HOME/.local/bin
 profile-zz-proxy	A	unit	profile_zz_proxy	/etc/profile.d/zz-proxy.sh 在 + sh -n rc=0（7890 不通时不 export）
 profile-zz-fnm	A	unit	profile_zz_fnm	/etc/profile.d/zz-fnm.sh 在 + sh -n rc=0（fnm 未装时 no-op）

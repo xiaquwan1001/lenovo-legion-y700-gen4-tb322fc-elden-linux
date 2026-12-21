@@ -5,27 +5,27 @@
 #   ABL 在 `BootLinux` 之后会 `Apply Overlay`，把 **`dtbo_<slot>`** 的 overlay 合进**我们自己的** DTB。
 #   原厂 `dtbo_a` 是合法 Android DTBO（magic D7B7AB1E / 23.3 MB）⇒ 合进我们的 Linux DTB ⇒ **卡联想 logo**、
 #   USB 不枚举、~10 s 后 ABL 放弃回落。`dtbo_b` 早在 2026-10-03 就写成全 0（「假 dtbo」）⇒「`_b` 一直好、`_a` 一直坏」。
-#   这是项目第一天的坑（PITFALLS/sessions/01「假 dtbo 必须两个槽都写」、sessions/02 第 10 条），
-#   2026-11-09/10 的 p60–p69 全部打在 `_a` 上故每发注定卡 logo。正文 archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md。
+#   这是项目第一天的坑（kernel/decisions/pitfalls/sessions/01「假 dtbo 必须两个槽都写」、sessions/02 第 10 条），
+#   2026-11-09/10 的 p60–p69 全部打在 `_a` 上故每发注定卡 logo。正文 kernel/uefi/archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md。
 #
 # 做什么：
-#   1) 首次运行把 `dtbo_a` 原厂件备份到 `backup/dtbo_a-pre-uefi-<日期>.img`（存在且 sha 一致则跳过）；
+#   1) 首次运行把 `dtbo_a` 原厂件备份到 `device/backup/dtbo_a-pre-uefi-<日期>.img`（存在且 sha 一致则跳过）；
 #   2) `dtbo_a` 写成 32 MiB 全 0（= 与 `dtbo_b` 同款「假 dtbo」）；
 #   3) 写后**读回校验**（sha 必须等于全 0 文件的 sha）；
 #   4) 打印回滚命令（恢复原厂 dtbo_a + 回 `_b` 日常）。
 #   ⚠ 副作用：**Android 不再能从 a 槽启动**（Android 需要真 dtbo）。要回 Android 就先跑本脚本打印的回滚。
 #
 # 用法：
-#   scripts/uefi-a-slot-prepare.sh --check     # 只报告状态（不写盘）
-#   scripts/uefi-a-slot-prepare.sh             # 真做（备份 + 写 dtbo_a + 读回校验）
-#   SER=HA2EXB0E scripts/uefi-a-slot-prepare.sh   # 目标已锁定（推荐）
+#   kernel/uefi/scripts/uefi-a-slot-prepare.sh --check     # 只报告状态（不写盘）
+#   kernel/uefi/scripts/uefi-a-slot-prepare.sh             # 真做（备份 + 写 dtbo_a + 读回校验）
+#   SER=HA2EXB0E kernel/uefi/scripts/uefi-a-slot-prepare.sh   # 目标已锁定（推荐）
 #
 # 之后刷件仍按单条 fastboot 命令（**不要**用脚本代跑一次刷多件）：
-#   fastboot -s <SER> flash boot_a out/r21-sbstop-p69/uefi-preamble69-r1.img
+#   fastboot -s <SER> flash boot_a device/out/r21-sbstop-p69/uefi-preamble69-r1.img
 #   fastboot -s <SER> set_active a
-# 或直接：SER=<SER> scripts/uefi-flashed-trial.sh --part boot_a --image <件> --label <标签>
+# 或直接：SER=<SER> kernel/uefi/scripts/uefi-flashed-trial.sh --part boot_a --image <件> --label <标签>
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 DTBO_SIZE=33554432      # 32 MiB（= a/b 两槽 dtbo 分区大小）
 BLANK_SHA=83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302   # 全 0 32 MiB
 SER=${SER:-}; MODE=do
@@ -35,15 +35,15 @@ case "${1:-}" in
 	'') ;;
 	*) echo "unknown arg: $1" >&2; exit 2;;
 esac
-. "$ROOT/scripts/lib-device-lock.sh"
-. "$ROOT/scripts/lib-fastboot.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-fastboot.sh"
 device_lock_acquire
 say() { echo "[$(date +%H:%M:%S)] $*"; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -76,7 +76,7 @@ else
 	[ "$MODE" = check ] && { echo "STATUS=NEEDS_PREP（a 槽会被 Android DTBO overlay 卡 logo）"; exit 1; }
 	# 2026-11-18 审计 R2 P1-11：回滚提示原来用通配 `dtbo_a-pre-uefi-*.img`，多份备份时会选错件。
 	# 现在把**确切**路径写进 ROLLBACK.txt（含 sha），回滚只认它。
-	BK="$ROOT/backup/dtbo_a-pre-uefi-$(date +%Y%m%d).img"
+	BK="$ROOT/device/backup/dtbo_a-pre-uefi-$(date +%Y%m%d).img"
 	if [ -f "$BK" ] && [ "$(sha_direct "$BK")" = "$CUR" ]; then
 		say "备份已在：$BK（sha 一致，跳过备份）"
 	else
@@ -127,23 +127,23 @@ say "dtbo_a 读回 = $NEW"
 if [ "$NEW" = "$BLANK_SHA" ]; then say "✅ a 槽已就绪（假 dtbo 在机）"; echo "STATUS=READY"; else
 	say "✗ 读回不一致（期望 $BLANK_SHA）"; echo "STATUS=VERIFY_FAIL"; exit 9; fi
 
-RB="$ROOT/backup/uefi-a-slot-ROLLBACK-$SER.txt"
+RB="$ROOT/device/backup/uefi-a-slot-ROLLBACK-$SER.txt"
 {
-  echo "# $SER 的 a 槽回滚配方（由 scripts/uefi-a-slot-prepare.sh 于 $(date -Is) 生成）"
+  echo "# $SER 的 a 槽回滚配方（由 kernel/uefi/scripts/uefi-a-slot-prepare.sh 于 $(date -Is) 生成）"
   echo "# 回滚只认下面这些**确切**路径；不要用通配符（多份备份会选错件）"
   echo "DTBO_A_BACKUP=$BK"
   echo "DTBO_A_BACKUP_SHA=$(sha_direct "$BK")"
-  echo "BOOT_A_BACKUP=$ROOT/backup/boot_a-pre-uefi-20261108.img"
-  echo "BOOT_A_BACKUP_SHA=$(sha_direct "$ROOT/backup/boot_a-pre-uefi-20261108.img")"
+  echo "BOOT_A_BACKUP=$ROOT/device/backup/boot_a-pre-uefi-20261108.img"
+  echo "BOOT_A_BACKUP_SHA=$(sha_direct "$ROOT/device/backup/boot_a-pre-uefi-20261108.img")"
   echo "# 执行："
   echo "fastboot -s $SER flash dtbo_a ${BK:-<本次未改 dtbo_a，无需回滚>}"
-  echo "fastboot -s $SER flash boot_a $ROOT/backup/boot_a-pre-uefi-20261108.img"
+  echo "fastboot -s $SER flash boot_a $ROOT/device/backup/boot_a-pre-uefi-20261108.img"
   echo "fastboot -s $SER set_active b"
 } > "$RB"
 cat <<EOF
 
 回滚（恢复 a 槽 Android / b 槽日常）；配方已写 $RB：
   fastboot -s $SER flash dtbo_a ${BK:-<本次未改 dtbo_a，无需回滚>}
-  fastboot -s $SER flash boot_a $ROOT/backup/boot_a-pre-uefi-20261108.img
+  fastboot -s $SER flash boot_a $ROOT/device/backup/boot_a-pre-uefi-20261108.img
   fastboot -s $SER set_active b
 EOF

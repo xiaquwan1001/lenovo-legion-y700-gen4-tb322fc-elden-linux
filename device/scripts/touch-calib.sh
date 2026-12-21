@@ -2,22 +2,22 @@
 # touch-calib.sh — 触摸落点三点标定（T127 D2 / E5，r78）
 #
 # 用法：
-#   scripts/touch-calib.sh --run          # 上机实测：TouchPoints 开 + uinput-touch 长按 + grim 取色块 bbox
-#   scripts/touch-calib.sh --selftest     # 纯离线自检：内嵌实测读数，阳性公式残差 < 阈值、阴性镜像 > 阈值
+#   device/scripts/touch-calib.sh --run          # 上机实测：TouchPoints 开 + uinput-touch 长按 + grim 取色块 bbox
+#   device/scripts/touch-calib.sh --selftest     # 纯离线自检：内嵌实测读数，阳性公式残差 < 阈值、阴性镜像 > 阈值
 #
-# 原理（reports/input-sim-feasibility-r77-20261211.md §5 E5）：
+# 原理（device/reports/input-sim-feasibility-r77-20261211.md §5 E5）：
 #   1) busctl 开 phoc DebugControl TouchPoints ⇒ 屏上把每个触点画成 60×60 彩色圆块；
 #   2) uinput-touch long-press X Y 4000（X,Y = 注入面板坐标）保持按下，期间 grim 连拍；
 #   3) 与基线帧差分取最大 60×60 连通色块 = 触点物理 bbox，中心 = 实际物理落点；
 #   4) ≥3 个不共线逻辑点 ⇒ 拟合 / 验证仿射，并做阴性对照（镜像符号写反残差必须显著更大）。
 #
-# r78 实测结论（2026-12-11，详 reports/t127-e5-calibration-r78-20261211.md）：
+# r78 实测结论（2026-12-11，详 device/reports/t127-e5-calibration-r78-20261211.md）：
 #   标定式 inject_x = mode_w − ly·s，inject_y = lx·s（= PITFALLS #895 公式，旧 t==90 支）；
 #   阴性对照（旧 t==270 支 = 镜像符号写反）残差 ≥ 3721 px，判别比 > 600×。
 #   ⚠ uinput-touch 默认 VS_W=1904 VS_H=3042（≠ 实际 3040，差 2px，在残差内，见报告）。
 #
-# 纪律：--run 全部命令过 scripts/device-lock.sh -w 900；只读 + 运行时 D-Bus 开关 + 输入注入；
-#       不装包、不改件、不重启服务；产物只落 /tmp 与 out/touch-calib/。
+# 纪律：--run 全部命令过 device/scripts/device-lock.sh -w 900；只读 + 运行时 D-Bus 开关 + 输入注入；
+#       不装包、不改件、不重启服务；产物只落 /tmp 与 device/out/touch-calib/。
 set -uo pipefail
 SELF=$(readlink -f "$0")
 TAB=${TAB:-root@192.168.7.1}

@@ -9,19 +9,19 @@
 #   ⇒ 用 systemd 服务持有端口（重连自动重开），日志落成 0644 普通文件，
 #     agent 只读文件，不碰 tty 权限。
 #
-# 用法： sudo bash scripts/install-serial-logger.sh [PORT] [LOGDIR]
+# 用法： sudo bash device/scripts/install-serial-logger.sh [PORT] [LOGDIR]
 #   默认 PORT=/dev/ttyACM0（gadget if02，console=ttyGS0 的输出口）
 # 验收： systemctl status elden-serial-logger; tail -n 20 /var/log/elden-serial/ttyACM0.log
 # 卸载： sudo systemctl disable --now elden-serial-logger && sudo rm /etc/systemd/system/elden-serial-logger.service
 set -euo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "需要 root：sudo bash $0 $*" >&2; exit 1; }
 
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 PORT=${1:-/dev/ttyACM0}
 LOGDIR=${2:-/var/log/elden-serial}
 UNIT=/etc/systemd/system/elden-serial-logger.service
 LOG="$LOGDIR/$(basename "$PORT").log"
-READER="$ROOT/scripts/serial-fanout.sh"
+READER="$ROOT/device/scripts/serial-fanout.sh"
 # systemd 设备单元名：/dev/ttyACM0 -> dev-ttyACM0.device（--suffix=device 已含前缀，别再拼 dev-）
 UNIT_DEV="$(systemd-escape --path "$PORT" --suffix=device)"
 

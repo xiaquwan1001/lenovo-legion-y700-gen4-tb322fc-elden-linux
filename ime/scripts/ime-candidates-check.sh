@@ -12,21 +12,21 @@
 #         而 .service 里 Exec 没带 --disable waylandim → 拉起第二个实例（2026-11-15 实测发生）。
 #         查 owner 一律用 `busctl --user list`（走 ListNames，不激活）。）
 #
-# 用法：scripts/ime-candidates-check.sh [-H ssh目标] [-q]
+# 用法：ime/scripts/ime-candidates-check.sh [-H ssh目标] [-q]
 #   默认 HOST=elden-root；-q 只打汇总行。exit 0 = 全部 PASS，1 = 有 FAIL。
-#   （默认目标经 scripts/device-ctl ssh；判据与阈值未改，只换通道 + 加设备锁）
+#   （默认目标经 device/scripts/device-ctl ssh；判据与阈值未改，只换通道 + 加设备锁）
 set -u
 HOST_SET=${HOST:+1}          # 只有显式 env HOST / -H 才算覆盖；未覆盖时走 device-ctl（只认 TAB）
 HOST="${HOST:-elden-root}"
 TAB=${TAB:-root@192.168.7.1}
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 QUIET=0
 while [ $# -gt 0 ]; do
   case "$1" in
     -H) HOST="$2"; shift 2 ;;
     -q) QUIET=1; shift ;;
     -h|--help) sed -n '2,16p' "$0"
-               echo "#   取远端体检输出默认走 scripts/device-ctl ssh（设备锁 + timeout -k + out/device-ctl/<ts>/cmd.log）；"
+               echo "#   取远端体检输出默认走 device/scripts/device-ctl ssh（设备锁 + timeout -k + device/out/device-ctl/<ts>/cmd.log）；"
                echo "#   -H 或 env HOST 覆盖成其它目标（≠ TAB）时走原裸 ssh。"
                exit 0 ;;
     *) echo "unknown arg: $1" >&2; exit 2 ;;
@@ -87,19 +87,19 @@ ls /usr/lib/*/gtk-3.0/*/immodules/im-fcitx5.so /usr/lib/*/gtk-4.0/*/immodules/li
 EOF
 )
 
-# 取远端体检输出（单次往返，只读）。默认走 scripts/device-ctl ssh：获设备锁 + `timeout -k` + 留证
-# out/device-ctl/<ts>/cmd.log（archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #9）。S_TIMEOUT=60 保持
+# 取远端体检输出（单次往返，只读）。默认走 device/scripts/device-ctl ssh：获设备锁 + `timeout -k` + 留证
+# device/out/device-ctl/<ts>/cmd.log（device/archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #9）。S_TIMEOUT=60 保持
 # 原来的 60 s 单次预算（device-ctl 的默认是 10 s，直接换会把体检判成超时）。
 # HOST 被显式覆盖（env HOST / -H）且 ≠ TAB 时保留原裸 ssh：device-ctl 只认 TAB，换过去会静默查错目标。
 fetch_remote() {
   if [ -z "$HOST_SET" ] || [ "$HOST" = "$TAB" ]; then
-    S_TIMEOUT=60 "$ROOT/scripts/device-ctl" ssh "$remote" 2>&1
+    S_TIMEOUT=60 "$ROOT/device/scripts/device-ctl" ssh "$remote" 2>&1
   else
     timeout 60 ssh -o BatchMode=yes -o ConnectTimeout=8 "$HOST" "$remote" 2>&1
   fi
 }
 out=$(fetch_remote) || {
-  echo "FAIL  取远端体检输出失败（$HOST 不可达 / 设备锁等待超时；device-ctl 日志见 out/device-ctl/<ts>/cmd.log）"; exit 1; }
+  echo "FAIL  取远端体检输出失败（$HOST 不可达 / 设备锁等待超时；device-ctl 日志见 device/out/device-ctl/<ts>/cmd.log）"; exit 1; }
 
 # 取一个 section 的正文。注意：不能用 `sed -n '/^### $1$/,/^### /p' | sed '1d;$d'`——
 # 当 section 是远程输出的最后一段时，范围延伸到 EOF，末尾的 `$d` 会把它的**最后一行**删掉
@@ -109,7 +109,7 @@ sec() { printf '%s\n' "$out" | awk -v s="### $1" '$0==s{f=1;next} /^### /{f=0} f
 fails=0; passes=0; defers=0
 # 策略（2026-11-21 用户裁决）：`OSK_FIRST=1`（默认）= 优先「虚拟键盘自动弹」，
 # 把「候选窗/kimpanel/waylandim/focusd」这一路需要的项记为 DEFER（延后项），不再计 FAIL。
-# 想按旧口径（候选窗也要求）判就 `OSK_FIRST=0 scripts/ime-candidates-check.sh`。
+# 想按旧口径（候选窗也要求）判就 `OSK_FIRST=0 ime/scripts/ime-candidates-check.sh`。
 OSK_FIRST=${OSK_FIRST:-1}
 chk_defer() { # 在 osk-first 策略下不判 FAIL 的项
   local name="$1" want="$2" got="$3"

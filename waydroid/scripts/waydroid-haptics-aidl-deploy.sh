@@ -11,12 +11,12 @@
 #（scp 报 `dest open ...: Failure`）。
 #
 # 用法（主机）：
-#   bash scripts/waydroid-haptics-aidl-deploy.sh             # 停容器→上传→起容器→验证
-#   bash scripts/waydroid-haptics-aidl-deploy.sh --no-restart  # 只上传/改配置（容器本来就没在跑时用）
-#   bash scripts/waydroid-haptics-aidl-deploy.sh --verify      # 只验证
+#   bash waydroid/scripts/waydroid-haptics-aidl-deploy.sh             # 停容器→上传→起容器→验证
+#   bash waydroid/scripts/waydroid-haptics-aidl-deploy.sh --no-restart  # 只上传/改配置（容器本来就没在跑时用）
+#   bash waydroid/scripts/waydroid-haptics-aidl-deploy.sh --verify      # 只验证
 # 回退：删掉 config 里 '# >>> elden-haptics aidl' 段的两条 mount.entry，再全量重启容器。
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null $TAB"
@@ -35,7 +35,7 @@ for a in "$@"; do
 done
 
 if [ "$VERIFY_ONLY" = 0 ]; then
-  [ -f "$BIN" ] || { echo "缺少 HAL 二进制：$BIN（先按 patches-userland/waydroid-haptics-aidl/README.md 编译）" >&2; exit 1; }
+  [ -f "$BIN" ] || { echo "缺少 HAL 二进制：$BIN（先按 waydroid/patches/waydroid-haptics-aidl/README.md 编译）" >&2; exit 1; }
   [ -f "$XML" ] || { echo "缺少 vintf fragment：$XML" >&2; exit 1; }
 
   if [ "$RESTART" = 1 ]; then

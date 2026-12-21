@@ -13,12 +13,12 @@
 #
 # The image is 100% full upstream (PITFALLS #244) ⇒ grow it to 128 MiB first.
 #
-# usage: scripts/waydroid-camera-bake.sh [--no-push] [--legacy]
+# usage: waydroid/scripts/waydroid-camera-bake.sh [--no-push] [--legacy]
 #   --legacy : ALSO install donor's AOSP-built 64-bit provider@2.5-service_64 (registers legacy/0)
 #              + its -legacy.so / camera.device@*.0-impl.so deps + VINTF legacy/0 entry.
 #              Used for the C5 A/B (platform-built provider = control arm).
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 W=dl-cam
 TAB=${TAB:-root@192.168.7.1}
 SSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=5 $TAB"

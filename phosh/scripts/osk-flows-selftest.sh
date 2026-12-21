@@ -1,7 +1,7 @@
 #!/bin/bash
-# osk-flows-selftest.sh — scripts/osk-flows.sh 的离线自检（**绝不连设备**）
+# osk-flows-selftest.sh — phosh/scripts/osk-flows.sh 的离线自检（**绝不连设备**）
 #
-# 打桩法同 scripts/device-ctl --selftest / scripts/device-regression-selftest.sh：
+# 打桩法同 device/scripts/device-ctl --selftest / device/scripts/device-regression-selftest.sh：
 #   $BIN/device-ctl       按 $STUB 里的「剧本」作答（剧本 = 假设备的状态机），并把收到的 argv
 #                         记进 $STUB/cmd.log ⇒ 可断言「没裸 ssh、写设备只用 put」
 #   $BIN/atspi-probe.sh   AT-SPI 读树 / DoAction 的桩（剧本 = JSON 序列 + rc 序列）
@@ -22,7 +22,7 @@
 #      「一整行空格分隔」会让所有断言必然判不中 ⇒ 测的是剧本、不是判据。
 #   2) SETTLE_* 要给**非空**的极小值：主脚本读法是 ${SETTLE_TAP:-1.2}，空串不回落到默认值。
 #
-# 用法：bash scripts/osk-flows-selftest.sh     退码 0 = 自检全过 / 1 = 有 FAIL / 2 = 缺主脚本
+# 用法：bash phosh/scripts/osk-flows-selftest.sh     退码 0 = 自检全过 / 1 = 有 FAIL / 2 = 缺主脚本
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)

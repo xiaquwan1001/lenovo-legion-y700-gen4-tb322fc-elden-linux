@@ -1,7 +1,7 @@
 #!/bin/bash
 # gesture-apk-flows-fs-cases.sh — fullscreen_state 的判定夹具（唯一一份真值表）
-# 用法：bash scripts/gesture-apk-flows-fs-cases.sh [被测函数文件]
-#   不带参数 = 从 scripts/gesture-apk-flows.sh 里抽 fullscreen_state；
+# 用法：bash phosh/scripts/gesture-apk-flows-fs-cases.sh [被测函数文件]
+#   不带参数 = 从 phosh/scripts/gesture-apk-flows.sh 里抽 fullscreen_state；
 #   带参数 = source 那个文件（自检/评审时可直接喂别的实现）。
 # 退出码 0 = 全部符合；1 = 有 MISMATCH。
 set -uo pipefail

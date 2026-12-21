@@ -25,21 +25,21 @@
 # 前两条之外的都落在第 3 条上；所以「ATL 进程里能 dlsym 到」= 有人导出（ATL 库或宿主库）。
 # gl*/egl* 这类扩展符号本脚本不判缺（它们由 eglGetProcAddress 兜底），只在输出里注明。
 #
-# 运行期交叉核对（真跑 APK，需要 vscreen profile，见 scripts/atl-run.sh）：
+# 运行期交叉核对（真跑 APK，需要 vscreen profile，见 atl/scripts/atl-run.sh）：
 #   ANDROID_LOG_TAGS='*:v' LINKER_PRINT_MISSING_SYMBOLS_AND_DIE=1 \
-#     scripts/atl-run.sh -p lob-render <apk>
+#     atl/scripts/atl-run.sh -p lob-render <apk>
 #   然后 grep 'cannot locate symbol' <out>/<apk>/raw/atl.log
 #   —— 注意 linker 的 PRINT_MISSING 模式每个重定位阶段只报第一枚（apkenv_reloc_library 里
 #   `return 0`），所以运行期看到的是「第一枚」，静态差集才是全集。
 #
 # 用法：
-#   scripts/atl-wrap-repro.sh [选项]
+#   atl/scripts/atl-wrap-repro.sh [选项]
 #     -h, --help                本帮助（rc=0）
-#     -a, --apk <apk>           APK 路径（默认 out/atl-20261204/src/atl_test_apks/ndk_sample_endless_tunnel.apk）
+#     -a, --apk <apk>           APK 路径（默认 device/out/atl-20261204/src/atl_test_apks/ndk_sample_endless_tunnel.apk）
 #         --abi <abi>           APK 内的 ABI 目录（默认 x86_64，与宿主同架构才可能被装载）
 #     -l, --lib <名字>          库名（默认 libgame.so）
 #     -p, --prefix <前缀>       ATL 前缀（默认 $HOME/.local/atl-wrap-20261205；缺省时退回 $HOME/.local/atl-20261204）
-#     -o, --out <目录>          证据落盘目录（默认 out/atl-wrap-20261205/repro）
+#     -o, --out <目录>          证据落盘目录（默认 device/out/atl-wrap-20261205/repro）
 #     -x, --extra-provider <so> 额外算「提供方」的 .so（可重复；例：实验用的 libOpenSLES 桩）
 #         --check               只判缺项：0 = 不缺；1 = 有缺项；2 = 环境不可用
 #         --quiet               只打缺项，不打中间表
@@ -48,12 +48,12 @@
 set -uo pipefail
 
 SELF=$(basename "$0")
-REPO=$(cd "$(dirname "$0")/.." && pwd)
-APK="$REPO/out/atl-20261204/src/atl_test_apks/ndk_sample_endless_tunnel.apk"
+REPO=$(cd "$(dirname "$0")/../.." && pwd)
+APK="$REPO/device/out/atl-20261204/src/atl_test_apks/ndk_sample_endless_tunnel.apk"
 ABI=x86_64
 LIBNAME=libgame.so
 PREFIX=""
-OUT="$REPO/out/atl-wrap-20261205/repro"
+OUT="$REPO/device/out/atl-wrap-20261205/repro"
 CHECK=0
 QUIET=0
 EXTRA=()
@@ -166,7 +166,7 @@ if [ -s "$OUT/missing.txt" ]; then
 	echo "== 缺项 = $(wc -l <"$OUT/missing.txt") 枚（前缀 $PREFIX）=="
 	while read -r s; do
 		case "$s" in
-			SL_*|sl[A-Z]*) echo "  $s	# OpenSLES 面：cfg.d 把 libOpenSLES.so 映射到 libOpenSLES.so.1，但前缀里没有这个文件（scripts/atl-opensles-install.sh 装它）" ;;
+			SL_*|sl[A-Z]*) echo "  $s	# OpenSLES 面：cfg.d 把 libOpenSLES.so 映射到 libOpenSLES.so.1，但前缀里没有这个文件（atl/scripts/atl-opensles-install.sh 装它）" ;;
 			A*)            echo "  $s	# libandroid 面：看 $LIBDIR/libandroid.so.0 有没有导出（nm -D --defined-only）" ;;
 			*)             echo "  $s" ;;
 		esac
@@ -184,7 +184,7 @@ fi
 	echo "comm -23 /tmp/undef.txt $OUT/provided.txt | comm -23 - $OUT/provided_bionic.txt"
 	echo "# 运行期交叉核对（每阶段只报第一枚）："
 	echo "ANDROID_LOG_TAGS='*:v' LINKER_PRINT_MISSING_SYMBOLS_AND_DIE=1 ATL_PREFIX='$PREFIX' \\"
-	echo "  $REPO/scripts/atl-run.sh -p lob-render '$APK' && grep 'cannot locate symbol' <out>/<apk>/raw/atl.log"
+	echo "  $REPO/atl/scripts/atl-run.sh -p lob-render '$APK' && grep 'cannot locate symbol' <out>/<apk>/raw/atl.log"
 } > "$OUT/repro-commands.sh"
 log "证据目录 = $OUT（undefined.txt / provided*.txt / missing.txt / repro-commands.sh）"
 

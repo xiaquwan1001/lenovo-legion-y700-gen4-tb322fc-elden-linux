@@ -1,8 +1,8 @@
 #!/bin/sh
-# probes/m12-icl-upstream.sh — 用**上游已合入实现**（be5e7367bceb）测 USB 输入限流是否真能写
+# device/scripts/probes/m12-icl-upstream.sh — 用**上游已合入实现**（be5e7367bceb）测 USB 输入限流是否真能写
 #
-# 用法：scripts/autotest-cycle.sh --image out/m12-upstream-20261125/boot-m12-upstream.img \
-#            --test probes/m12-icl-upstream.sh
+# 用法：device/scripts/autotest-cycle.sh --image device/out/m12-upstream-20261125/boot-m12-upstream.img \
+#            --test device/scripts/probes/m12-icl-upstream.sh
 # 判据（对映 commit be5e7367bceb 的声明；本机 = SM8750 / Lenovo Legion Y700 Gen4）：
 #   · 该 psy 的 input_current_limit 是 writeable
 #   · 写 900000 后读回 = 写值（firmware 接受，且不再出现 "unknown message"）

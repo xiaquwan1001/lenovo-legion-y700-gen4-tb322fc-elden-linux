@@ -11,21 +11,21 @@
 # T36c 的定位（别搞混）：它证的是**配置层**（scripts 与 lisgd-edge-swipe 的手势表/方向映射/回调），
 # 不证「phoc 把触摸投给谁、窗口真的关不关」——后两者在**部署实例**层不可注入验证
 # （deployed lisgd 按名字绑物理触摸屏）⇒ 仍归人工。口径出处
-# archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2 路线 B。
-# 详表 / 判别力 / 假绿风险 = archive/20261219-reports-old/gesture-apk-flows-20261201.md
+# phosh/archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2 路线 B。
+# 详表 / 判别力 / 假绿风险 = phosh/archive/20261219-reports-old/gesture-apk-flows-20261201.md
 #
 # 用法（宿主侧运行）：
-#   scripts/gesture-apk-flows.sh --help
-#   scripts/gesture-apk-flows.sh --list
-#   scripts/gesture-apk-flows.sh --selftest              # 纯离线（桩 + 夹具，绝不连设备）
-#   scripts/gesture-apk-flows.sh --dry-run all           # 默认：只打印将执行的调用（不连设备/不建日志/不取锁）
-#   scripts/gesture-apk-flows.sh --go back-swipe-osk
-#   scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
-#   GESTURE_APK_FLOWS_TEST_LISGD=1 scripts/gesture-apk-flows.sh --go back-swipe-osk        # route ①
-#   GESTURE_APK_FLOWS_TEST_LISGD=1 scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
-#   GESTURE_APK_FLOWS_TEST_LISGD=1 scripts/gesture-apk-flows.sh --go back-swipe-config
-#   scripts/gesture-apk-flows.sh --go apk-roundtrip [--apk PATH] [--make-apk] [--keep-apk] [--force]
-#   scripts/gesture-apk-flows.sh --make-apk [PATH]       # 造一个最小可装 apk（默认 $DEFAULT_APK）
+#   phosh/scripts/gesture-apk-flows.sh --help
+#   phosh/scripts/gesture-apk-flows.sh --list
+#   phosh/scripts/gesture-apk-flows.sh --selftest              # 纯离线（桩 + 夹具，绝不连设备）
+#   phosh/scripts/gesture-apk-flows.sh --dry-run all           # 默认：只打印将执行的调用（不连设备/不建日志/不取锁）
+#   phosh/scripts/gesture-apk-flows.sh --go back-swipe-osk
+#   phosh/scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
+#   GESTURE_APK_FLOWS_TEST_LISGD=1 phosh/scripts/gesture-apk-flows.sh --go back-swipe-osk        # route ①
+#   GESTURE_APK_FLOWS_TEST_LISGD=1 phosh/scripts/gesture-apk-flows.sh --go back-swipe-fullscreen [--restore]
+#   GESTURE_APK_FLOWS_TEST_LISGD=1 phosh/scripts/gesture-apk-flows.sh --go back-swipe-config
+#   phosh/scripts/gesture-apk-flows.sh --go apk-roundtrip [--apk PATH] [--make-apk] [--keep-apk] [--force]
+#   phosh/scripts/gesture-apk-flows.sh --make-apk [PATH]       # 造一个最小可装 apk（默认 $DEFAULT_APK）
 #
 # 三项判据（一句话版）
 #   back-swipe-osk        pre = 窗口列表里有「本脚本此刻起的」靶子（标题含 gaf-<ts>-<pid>）；
@@ -61,7 +61,7 @@
 #
 # 退出码：0 = 无 FAIL（允许 SKIP）；1 = 任一 FAIL；2 = 用法错；
 #         3 = 前置不满足 / 设备不可达 / apk 装上了却卸不掉（BLOCKED，需人工）。
-# 日志：out/gesture-apk-flows/<ts>/（每项一个 <flow>.log + windows-{pre,post}.txt +
+# 日志：device/out/gesture-apk-flows/<ts>/（每项一个 <flow>.log + windows-{pre,post}.txt +
 #       fullscreen-{pre,post}.txt + pm-*.txt + install.json/uninstall.json + frames/*.png）
 #
 # 副作用（完整清单 = 报告 §副作用）
@@ -80,16 +80,16 @@
 #     收尾无条件（正常路径 kill+复核，异常路径 trap，再兜一层 timeout 硬 TTL）；部署实例不动。
 #
 # 纪律：
-#   * 一切设备访问经 $DEVICE_CTL（scripts/device-ctl）：wait-ssh / ssh / windows / grab / unlock /
+#   * 一切设备访问经 $DEVICE_CTL（device/scripts/device-ctl）：wait-ssh / ssh / windows / grab / unlock /
 #     lock-state。**本脚本无一处裸 ssh**，也不改 device-ctl。
 #   * 设备写文件只用 `device-ctl put`（#800：`ssh 'cat > f'` 会静默写 0 字节）。
 #   * 收尾只清**自己起的东西**（按设备 /tmp/elden-gaf-<id>/pid 记的 pid），绝不 pkill -f 模式串。
 #   * 判据是**效果**（窗口没了 / 全屏掉了 / 包真没了），不是「事件发出去了」（AGENT-OPS §3）。
 #
 # 环境覆盖（验收用的接缝；正常跑不需要设）：
-#   DEVICE_CTL=<path>            被调的 device-ctl（默认 scripts/device-ctl；自检时指桩）
-#   APK_INSTALL_TOOL=<path>      apk 工具（默认 tools/apk-install/apk_install.py）
-#   GESTURE_APK_FLOWS_OUT=<dir>  日志根（默认 out/gesture-apk-flows）
+#   DEVICE_CTL=<path>            被调的 device-ctl（默认 device/scripts/device-ctl；自检时指桩）
+#   APK_INSTALL_TOOL=<path>      apk 工具（默认 device/scripts/tools/apk-install/apk_install.py）
+#   GESTURE_APK_FLOWS_OUT=<dir>  日志根（默认 device/out/gesture-apk-flows）
 #   GESTURE_APK_FLOWS_APK=<path> apk 项要装的小包（= --apk）
 #   GESTURE_APK_FLOWS_DEFAULT_APK / _FALLBACK_APK   默认小包的两个落点
 #   GESTURE_APK_FLOWS_TARGET=foot|mpv               手势项的靶子类型
@@ -99,9 +99,9 @@
 #   GESTURE_APK_FLOWS_FRAME_MIN_BYTES=20000         「合成器出帧」字节门（同 device-regression 第 5 项）
 #   GESTURE_APK_FLOWS_TEST_LISGD=1                  route ① 开关：两条手势项起测试用 lisgd（默认 0 ⇒ SKIP）、
 #                                                   back-swipe-config 真跑（默认 0 ⇒ SKIP）
-#   GESTURE_APK_FLOWS_LISGD_TEST_SRC / _DEV         route ① 的设备侧 helper（本仓 scripts/lisgd-test-swipe.sh）
+#   GESTURE_APK_FLOWS_LISGD_TEST_SRC / _DEV         route ① 的设备侧 helper（本仓 phosh/scripts/lisgd-test-swipe.sh）
 #   GESTURE_APK_FLOWS_LISGD_TEST_STEPS=20 _LISGD_TEST_TIMEOUT=120
-#   GESTURE_APK_FLOWS_LISGD_PROBE_SRC / _LISGD_PROBE_DEV   设备侧探针脚本（本仓 scripts/lisgd-swipe-config-probe.sh）
+#   GESTURE_APK_FLOWS_LISGD_PROBE_SRC / _LISGD_PROBE_DEV   设备侧探针脚本（本仓 phosh/scripts/lisgd-swipe-config-probe.sh）
 #   GESTURE_APK_FLOWS_LISGD_ATTACH_MS=5000 _LISGD_STEPS=20 _LISGD_TIMEOUT=180 _LISGD_EDGE_BIN
 #   GESTURE_APK_FLOWS_MPV_BIN / _MPV_ARGS / _MPV_WAIT_WINDOWS / _MPV_MEDIA
 #   GESTURE_APK_FLOWS_FS_IPC_SRC / _FS_IPC_DEV / _FS_IPC_TIMEOUT
@@ -110,10 +110,10 @@
 #   SSH_TARGET=root@192.168.7.1                     apk 工具的 --ssh 目标
 set -uo pipefail
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-DC=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
-APK_TOOL=${APK_INSTALL_TOOL:-$ROOT/tools/apk-install/apk_install.py}
-RUNROOT=${GESTURE_APK_FLOWS_OUT:-$ROOT/out/gesture-apk-flows}
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
+APK_TOOL=${APK_INSTALL_TOOL:-$ROOT/device/scripts/tools/apk-install/apk_install.py}
+RUNROOT=${GESTURE_APK_FLOWS_OUT:-$ROOT/device/out/gesture-apk-flows}
 FLOWS="back-swipe-osk back-swipe-fullscreen back-swipe-config apk-roundtrip"
 
 # --- 判据常数（含义见报告 §判据）---
@@ -132,7 +132,7 @@ MPV_BIN=${GESTURE_APK_FLOWS_MPV_BIN:-/usr/local/bin/uinput-mpv}
 MPV_ARGS=${GESTURE_APK_FLOWS_MPV_ARGS:-}
 MPV_WAIT_WINDOWS=${GESTURE_APK_FLOWS_MPV_WAIT_WINDOWS:-10}
 # --- T36b 的全屏事实通道（靶子自己的 mpv JSON IPC）---
-FS_IPC_SRC=${GESTURE_APK_FLOWS_FS_IPC_SRC:-$ROOT/scripts/gesture-apk-flows-fs-ipc.py}
+FS_IPC_SRC=${GESTURE_APK_FLOWS_FS_IPC_SRC:-$ROOT/phosh/scripts/gesture-apk-flows-fs-ipc.py}
 FS_IPC_DEV=${GESTURE_APK_FLOWS_FS_IPC_DEV:-/tmp/elden-gaf-fs-ipc.py}
 FS_IPC_TIMEOUT=${GESTURE_APK_FLOWS_FS_IPC_TIMEOUT:-8}
 FS_IPC_DEPLOYED=0
@@ -142,14 +142,14 @@ FS_QUERY_NOTE=""
 # --- back-swipe-config（配置/映射层；默认不动，显式开才跑）---
 # TEST_LISGD 同时是两条手势项的 route ① 开关（同一语义：允许另起一只**测试用** lisgd）
 TEST_LISGD=${GESTURE_APK_FLOWS_TEST_LISGD:-0}
-LISGD_PROBE_SRC=${GESTURE_APK_FLOWS_LISGD_PROBE_SRC:-$ROOT/scripts/lisgd-swipe-config-probe.sh}
+LISGD_PROBE_SRC=${GESTURE_APK_FLOWS_LISGD_PROBE_SRC:-$ROOT/phosh/scripts/lisgd-swipe-config-probe.sh}
 LISGD_PROBE_DEV=${GESTURE_APK_FLOWS_LISGD_PROBE_DEV:-/tmp/elden-gaf-probe.sh}
 LISGD_ATTACH_MS=${GESTURE_APK_FLOWS_LISGD_ATTACH_MS:-5000}
 LISGD_STEPS=${GESTURE_APK_FLOWS_LISGD_STEPS:-20}
 LISGD_TIMEOUT=${GESTURE_APK_FLOWS_LISGD_TIMEOUT:-180}
 LISGD_EDGE_BIN=${GESTURE_APK_FLOWS_LISGD_EDGE_BIN:-/usr/local/bin/lisgd-edge-swipe}
 # --- route ①（两条手势项的「另起一只测试 lisgd」）---
-LISGD_TEST_SRC=${GESTURE_APK_FLOWS_LISGD_TEST_SRC:-$ROOT/scripts/lisgd-test-swipe.sh}
+LISGD_TEST_SRC=${GESTURE_APK_FLOWS_LISGD_TEST_SRC:-$ROOT/phosh/scripts/lisgd-test-swipe.sh}
 LISGD_TEST_DEV=${GESTURE_APK_FLOWS_LISGD_TEST_DEV:-/tmp/elden-gaf-test-lisgd.sh}
 LISGD_TEST_STEPS=${GESTURE_APK_FLOWS_LISGD_TEST_STEPS:-20}
 LISGD_TEST_TIMEOUT=${GESTURE_APK_FLOWS_LISGD_TEST_TIMEOUT:-120}
@@ -168,9 +168,9 @@ RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
 AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=${WAYLAND_DISP:-wayland-0}"
 # 自建临时目录前缀 = 「自己东西」的归属标记；收尾只按它清
 GAF_TAG=elden-gaf
-# 默认小包的两个落点：/tmp 下的是「随手造的小包」，out/apk 下的是仓内产物目录
+# 默认小包的两个落点：/tmp 下的是「随手造的小包」，device/out/apk 下的是仓内产物目录
 DEFAULT_APK=${GESTURE_APK_FLOWS_DEFAULT_APK:-/tmp/apk-roundtrip/tiny.apk}
-FALLBACK_APK=${GESTURE_APK_FLOWS_FALLBACK_APK:-$ROOT/out/apk/roundtrip-tiny.apk}
+FALLBACK_APK=${GESTURE_APK_FLOWS_FALLBACK_APK:-$ROOT/device/out/apk/roundtrip-tiny.apk}
 # 尺寸上限 8 MiB：工单明确「不要用 1.34 GB 那个」；超上限 ⇒ FAIL（真要装得显式 --force）
 APK_MAX_BYTES=${GESTURE_APK_FLOWS_APK_MAX_BYTES:-8388608}
 # apk 工具的 --ssh 目标：cell 的 adb 与 droidloomctl 只在平板本机可达 ⇒ 必须经 ssh
@@ -233,7 +233,7 @@ usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\
 flow_fn() { printf 'cmd_%s' "${1//-/_}"; }
 die_usage() {
 	echo "gesture-apk-flows: $*" >&2
-	echo "用法：scripts/gesture-apk-flows.sh [--dry-run|--go] <back-swipe-osk|back-swipe-fullscreen|back-swipe-config|apk-roundtrip|all> [--apk PATH] [--make-apk] [--keep-apk] [--force] [--restore] [--selftest|--dry-run|--list|--json]" >&2
+	echo "用法：phosh/scripts/gesture-apk-flows.sh [--dry-run|--go] <back-swipe-osk|back-swipe-fullscreen|back-swipe-config|apk-roundtrip|all> [--apk PATH] [--make-apk] [--keep-apk] [--force] [--restore] [--selftest|--dry-run|--list|--json]" >&2
 	exit 2
 }
 
@@ -277,7 +277,7 @@ while [ "$#" -gt 0 ]; do
 done
 
 if [ "$SELFTEST_MODE" = 1 ]; then
-	exec bash "${GESTURE_APK_FLOWS_SELFTEST:-$ROOT/scripts/gesture-apk-flows-selftest.sh}"
+	exec bash "${GESTURE_APK_FLOWS_SELFTEST:-$ROOT/phosh/scripts/gesture-apk-flows-selftest.sh}"
 fi
 if [ "$LIST_ONLY" = 1 ]; then
 	printf '%s\n' $FLOWS
@@ -371,7 +371,7 @@ windows_has() {
 #        {"data":false,"error":"success"} ⇒ no
 #      error≠success / data 非布尔 / 没 data / 不是 JSON ⇒ absent（判据失效，绝不猜）。
 #   ① `(states…)` 行 = `wlrctl toplevel list` 的 `app_id: 标题 (states…)`（本机 wlrctl v0.2.2
-#      **唯一可用**的全屏面，见 archive/20261219-reports-old/gesture-apk-flows-wlrctl-probe-20261201.md §2）：
+#      **唯一可用**的全屏面，见 phosh/archive/20261219-reports-old/gesture-apk-flows-wlrctl-probe-20261201.md §2）：
 #      只认**自己 id 那一行**的最后一对括号 ⇒ 别的窗口的 `(fullscreen)`、
 #      标题/文件名里的 `fullscreen`（`mpv: fullscreen-test.mp4 (activated)`）都不算。
 #   ② 裸状态行 = `wlrctl toplevel app_id <id> fullscreen` 的答案（上游 v0.3 才有该选择器；
@@ -452,7 +452,7 @@ fs_ipc_absent_reason() {
 # target_ipc_sock <id> —— 靶子的 mpv JSON IPC socket（设备侧，与 target_dir 同一个归属约定）
 target_ipc_sock() { printf '%s/ipc.sock' "$(target_dir "$1")"; }
 
-# fs_ipc_deploy —— 把设备侧 IPC 客户端（scripts/gesture-apk-flows-fs-ipc.py）上机（每次跑一次）
+# fs_ipc_deploy —— 把设备侧 IPC 客户端（phosh/scripts/gesture-apk-flows-fs-ipc.py）上机（每次跑一次）
 # 为什么客户端要跑在设备上：socket 在平板上（/tmp/elden-gaf-<id>/ipc.sock），宿主只能经
 # device-ctl ssh 过去执行；平板上没有 socat/nc（2026-12-03 实测），但有 python3。
 # 宿主侧只解析它原样回的那一行 JSON（见 fullscreen_state 形状 ⓪）。
@@ -555,7 +555,7 @@ residue_ok() {
 
 # --------------------------------------------------------------------------- 手势几何（离线可判）
 # uinput-touch 的坐标 = **面板 native**（1904x3040，恒竖）：它把 0..65535 线性映射到 VS_W×VS_H，
-# 而 lisgd 读 evdev 原始值用的也是面板 native（archive/20261219-reports-old/edge-swipe-orientation-20261130.md §2）
+# 而 lisgd 读 evdev 原始值用的也是面板 native（kernel/sensors/archive/20261219-reports-old/edge-swipe-orientation-20261130.md §2）
 # ⇒ 物理左缘恒为 x≈0，与 phoc 的 transform 无关；「视觉左缘」在哪由 transform 决定（下表）。
 # edge_geom <transform 0|90|180|270> → "x1 y1 x2 y2"（物理左缘向内滑 = x 增大方向）
 # 2026-12-01 修正：旧版恒发「物理左缘」的滑动手势，与本机 transform=90 不匹配（实测靶子窗口不关）。
@@ -583,7 +583,7 @@ edge_geom() {
 	esac
 }
 # visual_left_edge <transform> → 视觉左缘对应的**物理边**（L/T/R/B）
-# 与 packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe 的 rot_k()/dir_edge() 同一张表：
+# 与 device/packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe 的 rot_k()/dir_edge() 同一张表：
 # k = normal 0 / 90→270 / 180→180 / 270→90；视觉左边方位角 270 ⇒ 物理边 = dir_edge((270+k)%360)。
 # transform=90（本机横屏实测值）⇒ 物理 B，与工单里「transform=90 下视觉左缘内滑 ⇒ 物理 B+DU」一致。
 visual_left_edge() {
@@ -667,7 +667,7 @@ test_lisgd_verdict() {
 #   ② 阴性对照（仅当 test≠device 时的**同一条物理边**）：设备真机上那条边在这个 transform 下
 #      必须不再触发 L。它是右缘时（270）反向回调必须触发 ⇒ wantR=1，判别力更强。
 # 注：wantR=1 只由「边表」推出方向也一致，步长为「沿该边的向内法向」（edge_geom 就是这条）；
-#     2026-12-01 上机实测 tr=270 正是 L=0/R=1（见 archive/20261219-reports-old/gesture-apk-flows-20261201.md §12）。
+#     2026-12-01 上机实测 tr=270 正是 L=0/R=1（见 phosh/archive/20261219-reports-old/gesture-apk-flows-20261201.md §12）。
 swipe_config_plan() {
 	local dev_tr=$1 tst_tr=$2 base_edge tst_edge g wl wr
 	base_edge=$(visual_left_edge "$dev_tr") || return 1
@@ -1026,7 +1026,7 @@ cmd_back_swipe_fullscreen() {
 }
 
 # --------------------------------------------------------------------------- 流程：T36c back-swipe-config
-# 配置/映射层（archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2 路线 B）。
+# 配置/映射层（phosh/archive/20261219-reports-old/t36-lisgd-automation-eval-20261201.md §2 路线 B）。
 #
 # 为什么只能这样测：部署中的 lisgd-edge-swipe 按**名字**绑物理触摸屏节点（启动时解析一次），
 # 而 uinput-touch 每次都新建一个 evdev 节点 ⇒ 注入到不了它（2026-12-01 上机实测）。

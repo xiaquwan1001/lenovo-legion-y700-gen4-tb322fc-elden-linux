@@ -5,7 +5,7 @@
   `aw88461` v1/v2/v3 共 **9 封**投到 `alsa-devel@alsa-project.org` 全被 Mailman 3 以
   `The message is being held because: The sender is in the nonmember hold list` 静默扣审 ——
   SMTP 照样回 250、patchwork 也没有、只有自己邮箱里的 hold 通知。根因不是「订阅没生效」，
-  而是**订阅请求从未发出**（`archive/20261219-reports-old/mail-channel-hardening-20261201.md` §1）⇒ 补办后
+  而是**订阅请求从未发出**（`device/archive/20261219-reports-old/mail-channel-hardening-20261201.md` §1）⇒ 补办后
   `13:42:47Z` 收到 Welcome 才成立。本脚本把「这个列表到底订上没有」变成可机器判的一件事。
 
 判据口径（硬线，别放宽）：
@@ -13,15 +13,15 @@
     （箱/UID/时间可复现）；② 投递后**本人**在归档里命中（lore 本人地址 / HyperKitty 本人署名）。
     `Confirmation email sent` / `Confirmed` 只证明命令被处理，**不算**（#815 判据②）。
   * 网络不可达 ⇒ **unknown**，`--verify` 回 rc=5；绝不在探测失败时写 confirmed。
-  * 黑名单（`versions/mail-rcpt-blacklist.tsv`）命中 ⇒ 该地址无论表里写什么状态都按 REJECTED。
+  * 黑名单（`kernel/upstream/versions/mail-rcpt-blacklist.tsv`）命中 ⇒ 该地址无论表里写什么状态都按 REJECTED。
   * 表里 `confirmed` 行必须带可复现证据串，缺证据 = 表本身非法（rc=2），不静默降级。
 
 用法：
-  scripts/mail-sub-check.py --list <addr>            # 该列表的类别、状态、证据、确认路径与动作
-  scripts/mail-sub-check.py --all                    # 全表 + 每个非 confirmed 行的下一步
-  scripts/mail-sub-check.py --verify <addr>          # 只读探测（lore 检索本人 / HyperKitty 只读搜索）
-  scripts/mail-sub-check.py --preflight <系列目录>    # 读该目录 SEND.sh 收件人，列表订阅未确认 ⇒ rc=1
-  scripts/mail-sub-check.py --selftest               # 离线：stub 注入 + 阴性对照
+  kernel/upstream/scripts/mail-sub-check.py --list <addr>            # 该列表的类别、状态、证据、确认路径与动作
+  kernel/upstream/scripts/mail-sub-check.py --all                    # 全表 + 每个非 confirmed 行的下一步
+  kernel/upstream/scripts/mail-sub-check.py --verify <addr>          # 只读探测（lore 检索本人 / HyperKitty 只读搜索）
+  kernel/upstream/scripts/mail-sub-check.py --preflight <系列目录>    # 读该目录 SEND.sh 收件人，列表订阅未确认 ⇒ rc=1
+  kernel/upstream/scripts/mail-sub-check.py --selftest               # 离线：stub 注入 + 阴性对照
 
 退出码：
   0 = 全绿（--all/--list：该范围内全部 confirmed|not-needed；--verify：拿到正面证据）
@@ -213,7 +213,7 @@ def verify(addr, rows, fetch=None, timeout=20.0):
     """只读探测一个列表：返回 {kind, status, code, url, detail}。
 
     code: 0 = 拿到正面证据（本人归档命中）；1 = 探测完成但无正面证据；5 = 网络不可达。
-    **不写表**——证据串由人复制进 versions/mail-subscriptions.tsv。
+    **不写表**——证据串由人复制进 kernel/upstream/versions/mail-subscriptions.tsv。
     """
     addr = addr.lower()
     fetch = fetch or (lambda url: http_get(url, timeout))
@@ -294,7 +294,7 @@ def confirm_actions(addr, kind):
     if kind == "other":
         return ["非列表通道（MR/GitHub 评论），无订阅动作。"]
     common = ["拿到 `Welcome to the \"<list>\" mailing list` 后，把箱/UID/时间写进 "
-              "versions/mail-subscriptions.tsv 的 evidence 列（status=confirmed）。"]
+              "kernel/upstream/versions/mail-subscriptions.tsv 的 evidence 列（status=confirmed）。"]
     if kind == "lore":
         dom = a.rsplit("@", 1)[1]
         local = a.split("@", 1)[0]
@@ -317,7 +317,7 @@ def confirm_actions(addr, kind):
         "Mailman3 命令入口 = %s-request@%s 正文 `join`。" % (base or "HyperKitty", a.split("@")[0],
                                                           a.rsplit("@", 1)[1], a.split("@")[0],
                                                           a.rsplit("@", 1)[1]),
-        "Mailman 坑（archive/20261219-reports-old/coresight-list-subscribe-20261127.md §0）：回 confirm 可能被当成**站点注册** "
+        "Mailman 坑（kernel/interconnect/archive/20261219-reports-old/coresight-list-subscribe-20261127.md §0）：回 confirm 可能被当成**站点注册** "
         "token ⇒ 报 `No confirmation token found` 时不要连发，直接走网页登录态。",
         "只读复核：`--verify %s`（匿名搜 HyperKitty，不登录不发信）。" % a,
     ] + common
@@ -350,7 +350,7 @@ def preflight(series, rows, blacklist):
             continue
         row = row_by_addr(rows, a)
         if row is None:
-            lines.append("[FAIL] %-42s 未登记在 versions/mail-subscriptions.tsv（先订阅 + 拿 Welcome 回执）" % a)
+            lines.append("[FAIL] %-42s 未登记在 kernel/upstream/versions/mail-subscriptions.tsv（先订阅 + 拿 Welcome 回执）" % a)
             bad.append(a)
             continue
         if row["status"] in OK_STATUSES:
@@ -498,7 +498,7 @@ def selftest():
     # ---- 真实表自检：必须能解析（列数/枚举/证据线）----
     try:
         real = parse_subs(read_text(SUBS_PATH))
-        want(len(real) > 0, "真实表 versions/mail-subscriptions.tsv 可解析（%d 行）" % len(real))
+        want(len(real) > 0, "真实表 kernel/upstream/versions/mail-subscriptions.tsv 可解析（%d 行）" % len(real))
     except (TableError, OSError) as e:
         want(False, "真实表解析失败: %s" % e)
 
@@ -560,7 +560,7 @@ def main():
         print("VERDICT: %s (rc=%d) | %s" % (r["status"].upper(), r["code"], r["detail"]))
         row = row_by_addr(rows, addr)
         print("table:  %s" % (("%s since %s" % (row["status"], row["since"])) if row
-                              else "未登记在 versions/mail-subscriptions.tsv"))
+                              else "未登记在 kernel/upstream/versions/mail-subscriptions.tsv"))
         if r["code"] == 0:
             print("证据串（可粘进表里）：%s HTTP 200（%s 命中本人）"
                   % (r["url"], r["kind"]))
@@ -584,7 +584,7 @@ def main():
         print("evidence: %s" % (row["evidence"] or "-"))
         print("note:     %s" % (row["note"] or "-"))
         if addr in blacklist:
-            print("verdict:  REJECTED（该地址在 versions/mail-rcpt-blacklist.tsv：%s）" % blacklist[addr])
+            print("verdict:  REJECTED（该地址在 kernel/upstream/versions/mail-rcpt-blacklist.tsv：%s）" % blacklist[addr])
             return 1
         print("verdict:  %s" % ("OK" if row["status"] in OK_STATUSES else "BLOCKED（投递前必须确认）"))
         print("确认路径 / 动作：")
@@ -613,7 +613,7 @@ def main():
         for addr in bad:
             row = row_by_addr(rows, addr)
             print("  * %s [%s/%s] %s" % (addr, row["kind"], row["status"], row["note"][:90]))
-            print("      动作：python3 scripts/mail-sub-check.py --list %s" % addr)
+            print("      动作：python3 kernel/upstream/scripts/mail-sub-check.py --list %s" % addr)
         return 1
     return 0
 

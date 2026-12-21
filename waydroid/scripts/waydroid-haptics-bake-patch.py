@@ -2,8 +2,8 @@
 """waydroid-haptics-bake-patch.py — 幂等打「马达透传固化」的产品配置补丁（TASKS C10 三期）
 
 把 patches-userland/ 的源码同步进 waydroid-build 树，并改产品配置：
-  1) hardware/waydroid/vibrator-aidl      <- patches-userland/waydroid-haptics-aidl
-  2) hardware/waydroid/vibration-overlay  <- patches-userland/elden-vibration-overlay
+  1) hardware/waydroid/vibrator-aidl      <- waydroid/patches/waydroid-haptics-aidl
+  2) hardware/waydroid/vibration-overlay  <- kernel/dts/patches/elden-vibration-overlay
   3) device.mk：HIDL vibrator 包 -> android.hardware.vibrator-service.elden + EldenVibrationOverlay
   4) manifest.xml：删掉 HIDL vibrator 的 <hal> 块（否则「声明了但没人提供」）
 每次改动前写 .bak-elden-haptics（已存在则不覆盖）。可反复执行。
@@ -12,7 +12,7 @@ import os
 import shutil
 
 WB = os.environ.get('WB', '/mnt/Samsung/waydroid-build')
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 
 def sync(src, dst):
@@ -62,9 +62,9 @@ def patch_manifest(path):
 
 def main():
     os.makedirs(os.path.join(WB, 'hardware/waydroid'), exist_ok=True)
-    sync(os.path.join(REPO, 'patches-userland/waydroid-haptics-aidl'),
+    sync(os.path.join(REPO, 'waydroid/patches/waydroid-haptics-aidl'),
          os.path.join(WB, 'hardware/waydroid/vibrator-aidl'))
-    sync(os.path.join(REPO, 'patches-userland/elden-vibration-overlay'),
+    sync(os.path.join(REPO, 'kernel/dts/patches/elden-vibration-overlay'),
          os.path.join(WB, 'hardware/waydroid/vibration-overlay'))
     patch_device_mk(os.path.join(WB, 'device/waydroid/waydroid/device.mk'))
     patch_manifest(os.path.join(WB, 'device/waydroid/waydroid/manifest.xml'))

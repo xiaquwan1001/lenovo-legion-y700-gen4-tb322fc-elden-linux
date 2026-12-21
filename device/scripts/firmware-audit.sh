@@ -1,11 +1,11 @@
 #!/bin/sh
 # firmware-audit.sh — 设备 /lib/firmware 手工注入件台账双向闸（P3 固件清单化 lane，2026-11-29）。
 #
-# 真源：versions/firmware-manifest.tsv（列 = path/sha256/size/source/added_date/replaceability/note）；
-# 基准与判定来源 = archive/20261219-reports-old/align-firmware-inventory-20261129.md（dpkg -S 全未命中 ⇒ 100% 手工/vendor 注入）。
+# 真源：device/versions/firmware-manifest.tsv（列 = path/sha256/size/source/added_date/replaceability/note）；
+# 基准与判定来源 = device/archive/20261219-reports-old/align-firmware-inventory-20261129.md（dpkg -S 全未命中 ⇒ 100% 手工/vendor 注入）。
 # 用法：
-#   scripts/firmware-audit.sh --check    # 真闸：ssh 只读取设备 sha，双向对账（默认模式同 --check）
-#   scripts/firmware-audit.sh --selftest # 只跑 mktemp 夹具自检，不联网不碰设备
+#   device/scripts/firmware-audit.sh --check    # 真闸：ssh 只读取设备 sha，双向对账（默认模式同 --check）
+#   device/scripts/firmware-audit.sh --selftest # 只跑 mktemp 夹具自检，不联网不碰设备
 # 退出码：0 = 双向一致；1 = 漂移（有 FAIL 行）；2 = 环境错（台账缺/坏）；77 = 设备不可达（诚实 SKIP，不当 PASS）。
 # 判定：
 #   ① 盘 → 表：设备 /lib/firmware 每个文件必须在台账且 sha256 一致（盘上多出的 = FAIL）；

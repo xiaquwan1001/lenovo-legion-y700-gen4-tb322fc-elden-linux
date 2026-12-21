@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # atl-sandbox-matrix.sh — T107 沙箱档矩阵：同一批 APK 在 bwrap 沙箱里的「到哪一阶段」对照表（2026-12-05，第十七轮 lane a）
 #
-# 它只做编排：逐枚调 `scripts/atl-sandbox.sh --run`（GUI 只走 vscreen profile，默认 lob-remake），
+# 它只做编排：逐枚调 `atl/scripts/atl-sandbox.sh --run`（GUI 只走 vscreen profile，默认 lob-remake），
 # 再把每次的 stages.tsv / verdict.txt 折成一行 TSV。判据与归因全部由沙箱脚本给出，本脚本不重算。
 #
 # 前缀：默认 ATL_PREFIX=$HOME/.local/atl-wrap-20261205（带 libandroid 两枚补丁的副本；可用环境变量覆盖）。
 #
-# 输出（默认 out/atl-t107-20261205/sandbox-matrix-20261205.tsv），列：
+# 输出（默认 device/out/atl-t107-20261205/sandbox-matrix-20261205.tsv），列：
 #   apk  stage  attribution  window_hit  sandbox  opensles
 #   · stage/attribution/window_hit 照抄 "<out>/<apk>/stages.tsv"；
 #   · sandbox = 那次的沙箱形状（bwrap / bwrap+net-unshare / 空 = 没跑成）；
@@ -14,18 +14,18 @@
 #   每次都先写进 .tmp 再 rename ⇒ 中途被打断也不会留下半张表。
 #
 # 用法：
-#   scripts/atl-sandbox-matrix.sh --help
-#   scripts/atl-sandbox-matrix.sh --run [-t 秒] [--apks "demo_app gles3jni …"] [--net] [--opensles|--no-opensles]
-#   scripts/atl-sandbox-matrix.sh --self-test     离线自检（不启 vscreen、不跑 APK）
+#   atl/scripts/atl-sandbox-matrix.sh --help
+#   atl/scripts/atl-sandbox-matrix.sh --run [-t 秒] [--apks "demo_app gles3jni …"] [--net] [--opensles|--no-opensles]
+#   atl/scripts/atl-sandbox-matrix.sh --self-test     离线自检（不启 vscreen、不跑 APK）
 #
 # 退出码：0 = 所有 APK 都产出了读数（**不代表都 ran_ok**，跑成没跑成看 TSV）；1 = 至少一枚没产出读数；2 = 用法/环境错
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SANDBOX="$REPO_ROOT/scripts/atl-sandbox.sh"
-APKS_DIR="${ATL_TEST_APKS:-$REPO_ROOT/out/atl-20261204/src/atl_test_apks}"
-OUT_ROOT="${ATL_P2_OUT:-$REPO_ROOT/out/atl-t107-20261205}"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+SANDBOX="$REPO_ROOT/atl/scripts/atl-sandbox.sh"
+APKS_DIR="${ATL_TEST_APKS:-$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks}"
+OUT_ROOT="${ATL_P2_OUT:-$REPO_ROOT/device/out/atl-t107-20261205}"
 # 前缀默认取带 libandroid 两枚补丁的那份（atl-native-wrap-20261205.md §4）；它同时是「真墙①」的当前基线。
 # 与 P2 基线（~/.local/atl-20261204）的差别只在 libandroid 的两个访问器，换前缀时会在日志里打出来。
 ATL_PREFIX="${ATL_PREFIX:-$HOME/.local/atl-wrap-20261205}"; export ATL_PREFIX

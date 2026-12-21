@@ -10,14 +10,14 @@
 # bundle already in the base ramdisk has an older vermagic — with a new
 # kernel it must be rebuilt from the SAME build (identical vermagic).
 #
-# Inputs : out/rootfs-overlaid-camera.cpio.gz      (current known-good ramdisk)
-#          out/modstage-modular/lib/modules/<KV>/  (make modules_install staging)
-# Outputs: out/payload-modules-<KV>.tar.gz
-#          out/rootfs-overlaid-modular.cpio.gz     (= base + payload layer)
+# Inputs : device/out/rootfs-overlaid-camera.cpio.gz      (current known-good ramdisk)
+#          device/out/modstage-modular/lib/modules/<KV>/  (make modules_install staging)
+# Outputs: device/out/payload-modules-<KV>.tar.gz
+#          device/out/rootfs-overlaid-modular.cpio.gz     (= base + payload layer)
 #
 # <KV> must equal the kernel built into the boot image (uname -r on device).
 set -euo pipefail
-R=$(cd "$(dirname "$0")/.." && pwd)
+R=$(cd "$(dirname "$0")/../../.." && pwd)
 OUT=$R/out
 export PATH="$HOME/bin:$PATH"
 KV=${KV:-$(cd "$R/linux" && make -s ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- kernelrelease)}

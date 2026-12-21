@@ -10,7 +10,7 @@
 # alongside PipeWire/ UCM (which re-apply the same values per device).  It is
 # idempotent and quiet.
 #
-# Audio topology (see archive/topics/AUDIO-SDLINE-2026-10-04.md):
+# Audio topology (see kernel/audio/archive/topics/AUDIO-SDLINE-2026-10-04.md):
 #   playback: MultiMedia1 -> SECONDARY_MI2S_RX -> 2x Awinic AW88461 speakers
 #   capture : WCD939x analog mic AMIC1 -> ADC2 -> DEC0 -> SWR mic -> TX3
 #

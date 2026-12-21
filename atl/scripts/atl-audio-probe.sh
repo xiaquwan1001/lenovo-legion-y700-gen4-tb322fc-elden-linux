@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # atl-audio-probe.sh — T105 能力面 #5：把 ATL「音频出声」变成机判（2026-12-05，第二十三轮 lane c）
 #
-# 背景：OpenSLES thin shim（out/atl-t107-20261205/lib/libopensles_shim.so）让
+# 背景：OpenSLES thin shim（device/out/atl-t107-20261205/lib/libopensles_shim.so）让
 # ndk_sample_endless_tunnel 的链接通过并 ran_ok，但「无声也 ran_ok」不可区分
-# （reports/atl-capability-r22-20261205.md §1 行 5）。本脚本在
-# `vscreen exec lob-remake`（经 scripts/atl-sandbox.sh，GUI 硬线）里跑带音频的基准 APK，
+# （atl/reports/atl-capability-r22-20261205.md §1 行 5）。本脚本在
+# `vscreen exec lob-remake`（经 atl/scripts/atl-sandbox.sh，GUI 硬线）里跑带音频的基准 APK，
 # 同时在宿主侧采集一条**专用 null-sink 的 monitor**——不录默认 sink、不录用户桌面的声音。
 #
 # 采集面（隔离硬线）：
@@ -18,34 +18,34 @@
 #   1 = silent    窗口出了但采集到的是静音（含「无声也 ran_ok」这一态）
 #   2 = no-audio-graph  环境问题：宿主无 PulseAudio/PipeWire、采集器缺失、vscreen/沙箱起不来
 #
-# 阈值标定（见 reports/atl-audio-r23-20261205.md §2）：
+# 阈值标定（见 atl/reports/atl-audio-r23-20261205.md §2）：
 #   · 静音底噪实测：null-sink monitor 空转 10 s RMS ≈ 0（自检夹具同源，eps=32/32768 ≈ -60 dBFS 以下）
 #   · AUDIBLE_RMS=200（约 -44 dBFS）= 底噪 + 远超 10 dB 余量；NONSILENT_RATIO=0.02（2% 帧过门限）
 #
 # 用法：
-#   scripts/atl-audio-probe.sh --help
-#   scripts/atl-audio-probe.sh --self-test          离线自检（不起 vscreen、不建 GUI）：
+#   atl/scripts/atl-audio-probe.sh --help
+#   atl/scripts/atl-audio-probe.sh --self-test          离线自检（不起 vscreen、不建 GUI）：
 #                                                   ① 全 0 静音夹具 ⇒ 必须判 silent（rc=1）
 #                                                   ② 440 Hz 正弦夹具 ⇒ 必须判 audible（rc=0）
-#   scripts/atl-audio-probe.sh --run <apk> [--out DIR] [-t 秒] [--tap]
+#   atl/scripts/atl-audio-probe.sh --run <apk> [--out DIR] [-t 秒] [--tap]
 #                                                   真跑：专用 null-sink + vscreen lob-remake + 沙箱；
 #                                                   --tap = 用 xdotool/XTEST 在应用窗口 3x3 网格真实点击
 #                                                   （需要点击才能出声的样本必须带）
-#   选项：-o/--out <目录>（默认 out/atl-audio-r23-20261205）；-t/--timeout <秒>（ATL 运行上限，默认 10）；
+#   选项：-o/--out <目录>（默认 device/out/atl-audio-r23-20261205）；-t/--timeout <秒>（ATL 运行上限，默认 10）；
 #         --profile <vscreen profile>（默认 lob-remake）
 # 产物：<out>/selftest/{silent,sine}.wav + <out>/selftest/rms.tsv；真跑 <out>/<apk-stem>/{capture.wav,rms.tsv,run.log}
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
 
 SINK_NAME="atl-audio-probe-r23"
-OUT_ROOT="$REPO_ROOT/out/atl-audio-r23-$UTC_DATE"
+OUT_ROOT="$REPO_ROOT/device/out/atl-audio-r23-$UTC_DATE"
 PROFILE=lob-remake
 TIMEOUT=10
 CAPTURE_SECONDS=14
-SANDBOX="$REPO_ROOT/scripts/atl-sandbox.sh"
+SANDBOX="$REPO_ROOT/atl/scripts/atl-sandbox.sh"
 MODE=""
 APK=""
 TAP=0

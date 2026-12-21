@@ -1,16 +1,16 @@
 #!/bin/bash
 # linux-gpt-apply.sh — 把一对 GPT 表（主表 6 扇区 + 备表 5 扇区）写进指定 LUN，**写后读回对账**。
 #
-# 为什么需要它（RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md §7 待补 1；LINUX-STATE-REPRO.md §8）：
+# 为什么需要它（device/docs/RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md §7 待补 1；LINUX-STATE-REPRO.md §8）：
 #   过去「写表」是两步手工（Linux 内 dd / 主机 qdl），且没有强制的读回校验；
 #   2026-11-17 的教训是「printgpt 能解析 ≠ 逐字节对」。
 #
 # 用法：
-#   scripts/linux-gpt-apply.sh --lun 0 --gpt out/gpt-minimal-20261118/lun0_main0.bin \
-#                                      --backup out/gpt-minimal-20261118/lun0_backup0.bin
+#   device/scripts/linux-gpt-apply.sh --lun 0 --gpt device/out/gpt-minimal-20261118/lun0_main0.bin \
+#                                      --backup device/out/gpt-minimal-20261118/lun0_backup0.bin
 #        ↑ `--gpt` = `--main`（2026-11-18 按 A5 口径加别名）；默认只打印计划（dry-run）
-#   scripts/linux-gpt-apply.sh ... --dry-run  # 显式 dry-run（与默认行为相同，便于脚本统一）
-#   scripts/linux-gpt-apply.sh ... --apply     # 真正写（需设备已在 EDL 9008 或本脚本 --enter-edl）
+#   device/scripts/linux-gpt-apply.sh ... --dry-run  # 显式 dry-run（与默认行为相同，便于脚本统一）
+#   device/scripts/linux-gpt-apply.sh ... --apply     # 真正写（需设备已在 EDL 9008 或本脚本 --enter-edl）
 #
 #   --enter-edl   先 `adb reboot edl`（设备在 Android 时）或 `fastboot oem edl`（fastboot 时）再写
 #   --restore DIR 用 DIR 里的 gpt<LUN>-primary.bin / gpt<LUN>-backup.bin 回滚（等价于换一对输入）
@@ -30,12 +30,12 @@
 #   * 写后读回逐字节比对 sha256，加 `qdl sha256` 设备端摘要当第二把尺子（#669），不一致 ⇒ rc=1。
 #   * 写顺序 = **先备表后主表**：中途掉电只会留下「新备表 + 旧主表」，主表仍自洽可比。
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -53,9 +53,9 @@ SN=${SN:-HA2EXB0E}
 # 主机工具落点 + 在线判据统一（PITFALLS #584 禁 `fastboot devices | grep -q`；#699 fastboot 不在 PATH）
 . "$(dirname "$0")/lib-hosttools.sh"
 ensure_hosttools --quiet
-LOADER=${LOADER:-$HOME/下载/tb322fc/xbl_s_devprg_ns.melf}
+LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
 QDL=${QDL:-$HOME/edl/qdl/build/qdl}
-READDIR=${READDIR:-$ROOT/backup/$SN-16+512/edl-apply-readback-$(date +%Y%m%d-%H%M%S)}
+READDIR=${READDIR:-$ROOT/device/backup/$SN-16+512/edl-apply-readback-$(date +%Y%m%d-%H%M%S)}
 
 while [ $# -gt 0 ]; do
 	case "$1" in
@@ -133,8 +133,8 @@ if [ "$APPLY" -eq 0 ]; then
 	exit 0
 fi
 
-# 串行化：写 GPT 期间不允许别的 agent 碰设备（PITFALLS 与 scripts/lib-device-lock.sh）
-. "$ROOT/scripts/lib-device-lock.sh"
+# 串行化：写 GPT 期间不允许别的 agent 碰设备（PITFALLS 与 device/scripts/lib-device-lock.sh）
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 if [ "$ENTER_EDL" -eq 1 ]; then
@@ -160,12 +160,12 @@ echo "[write] 主备双表（单次 qdl 会话：读旧表留回退 → 写备�
 timeout -k 10 120 "$QDL" -s ufs -R "$LOADER" \
 	read "$LUN/0+6" "$READDIR/pre-write-primary.bin" \
 	2>&1 | tee "$READDIR/qdl-pre.log" | tail -3
-# ── live-GPT 交叉核对（2026-11-18 审计 R1 P0-③；2026-11-19 抽成 scripts/gpt-preflight.py = LTBox P0-5）
+# ── live-GPT 交叉核对（2026-11-18 审计 R1 P0-③；2026-11-19 抽成 device/scripts/gpt-preflight.py = LTBox P0-5）
 #    写目标 LBA 只来自主机件时，dump 一过期就会把新数据写进「在用分区的中段」，而脚本仍会打印读回一致。
 #    判据（工具侧，`compare` 子命令）：新表**少掉**一个现表还存在的分区 ⇒ 默认拒绝（ALLOW_DROP=1 放过）；
 #    同时报「起点/跨度变化」与重名分区（按 label 定位的歧义源），并在读表时就校验头/条目 CRC。
-#    工具的离线自检：`python3 scripts/gpt-preflight.py --selftest`（doctor §21 每轮跑）。
-GPTPRE=$ROOT/scripts/gpt-preflight.py
+#    工具的离线自检：`python3 device/scripts/gpt-preflight.py --selftest`（doctor §21 每轮跑）。
+GPTPRE=$ROOT/device/scripts/gpt-preflight.py
 [ -f "$GPTPRE" ] || GPTPRE=$(dirname "$0")/gpt-preflight.py
 DROP_FLAG=""; [ -n "${ALLOW_DROP:-}" ] && DROP_FLAG="--allow-drop"
 if ! python3 "$GPTPRE" compare --base-main "$READDIR/pre-write-primary.bin" \
@@ -194,7 +194,7 @@ if [ -n "$OLD_ALT" ] && [ "$OLD_ALT" -gt 5 ]; then
 		read "$LUN/$OLD_BKP+5" "$READDIR/pre-write-backup.bin" \
 		2>&1 | tee -a "$READDIR/qdl-pre.log" | tail -2
 else
-	echo "!! 拿不到写前主表（回退基线缺失）⇒ 即使写成功也 rc=1；先跑 scripts/linux-gpt-dump.sh" >&2
+	echo "!! 拿不到写前主表（回退基线缺失）⇒ 即使写成功也 rc=1；先跑 device/scripts/linux-gpt-dump.sh" >&2
 	OLD_BKP=""
 fi
 
@@ -241,7 +241,7 @@ if [ -s "$READDIR/pre-write-primary.bin" ] && [ -s "$READDIR/pre-write-backup.bi
 	echo "  $0 --lun $LUN --restore $READDIR/rollback --apply --reset"
 	echo "  ↑ #675 口径：新表若改动了在用分区的 LBA 区间，回滚表只让 GPT 回到旧样子，被覆盖的数据回不来"
 else
-	echo "!! 回退基线不齐（写前主/备表没取全）⇒ rc=1；以后先跑 scripts/linux-gpt-dump.sh" >&2
+	echo "!! 回退基线不齐（写前主/备表没取全）⇒ rc=1；以后先跑 device/scripts/linux-gpt-dump.sh" >&2
 	ok=0
 fi
 
@@ -253,4 +253,4 @@ else
 	echo "设备仍在 EDL(9008)（-R 跳过 reset）。要回正常启动：scripts/… 或 \"$QDL -s ufs $LOADER reset\""
 fi
 [ "$ok" -eq 1 ] || exit 1
-echo "下一步（P1 判据）：读回目录跑 python3 scripts/gpt-audit-tb322fc.py --dev <dir> --stock ~/文档/TB322FC_15.10.259"
+echo "下一步（P1 判据）：读回目录跑 python3 device/scripts/gpt-audit-tb322fc.py --dev <dir> --stock ~/y700-elden/device/backup/official-rom-15.10.259"

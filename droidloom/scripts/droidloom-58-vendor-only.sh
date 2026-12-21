@@ -33,7 +33,7 @@
 # 仅 selftest 用的 env：DROIDLOOMCTL_BIN / SELFTEST_NO_RUNUSER=1 / USERENV / SHOWTOPO_CMD /
 #   DROIDLOOM_WAYLAND_INFO（语义与 droidloom-58-upgrade.sh 相同）。
 #
-# 2026-12-04 建（自 droidloom-58-upgrade.sh 派生；archive/20261219-reports-old/droidloom-58-prep-20261204.md lane C / C2）：
+# 2026-12-04 建（自 droidloom-58-upgrade.sh 派生；droidloom/archive/20261219-reports-old/droidloom-58-prep-20261204.md lane C / C2）：
 #   与整包脚本的差别 = ① image 只取 vendor.raw.img，system/product/system_ext 保留 base-49；
 #   ② 备份前缀 droidloom-vendor-only-backup-58-*；③ 新增判据 9（三基镜像 sha256 与备份一致）；
 #   ④ TAKE_VENDOR=keep 档不装 vendor。

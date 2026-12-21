@@ -2,12 +2,12 @@
 # grubfat-inspect.sh — 引导链取证（四代 TB322FC / 三代 TB321FU 通用，可参考 BOOTCHAIN-2026-10-05）
 #
 # 用法:
-#   scripts/grubfat-inspect.sh <boot.img>            # 解析 Android boot 头 + UEFI 载荷
-#   scripts/grubfat-inspect.sh <abl.elf|uefi.elf|...># 解 FV / LZMA 段并 grep 引导关键字
-#   scripts/grubfat-inspect.sh <firmware-dir>        # 遍历目录里的 abl*/uefi*/imagefv*/boot.img
+#   kernel/uefi/scripts/grubfat-inspect.sh <boot.img>            # 解析 Android boot 头 + UEFI 载荷
+#   kernel/uefi/scripts/grubfat-inspect.sh <abl.elf|uefi.elf|...># 解 FV / LZMA 段并 grep 引导关键字
+#   kernel/uefi/scripts/grubfat-inspect.sh <firmware-dir>        # 遍历目录里的 abl*/uefi*/imagefv*/boot.img
 #
 # 纯主机侧、只读。依赖: python3（stdlib: struct/lzma）+ strings。
-# 结论口径见 archive/topics/BOOTCHAIN-2026-10-05.md（只增不改）。
+# 结论口径见 device/archive/topics/BOOTCHAIN-2026-10-05.md（只增不改）。
 set -euo pipefail
 
 usage() { sed -n '2,12p' "$0"; exit 1; }

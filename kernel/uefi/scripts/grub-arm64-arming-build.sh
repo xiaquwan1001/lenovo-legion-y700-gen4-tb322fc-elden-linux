@@ -7,17 +7,17 @@
 #   ⇒ 改 linux17 的 `/boot/grub/grub.cfg` 对 a 槽启动**完全无效**，必须重打 EFI 再 `--activate`。
 #
 # 用法：
-#   scripts/grub-arm64-arming-build.sh                 # 用 out/grub-20261114/arming-menu.cfg
-#   scripts/grub-arm64-arming-build.sh --cfg FILE --out FILE
-#   scripts/grub-arm64-arming-build.sh --cfg FILE --bigfont build/grub-arm64/fonts/big-cjk72.pf2 --out FILE
-#       ↑ 主字体换成含中文字形的 pf2（造字脚本 scripts/grub-arm64-cjk-font.sh；默认仍是 big.pf2）
+#   kernel/uefi/scripts/grub-arm64-arming-build.sh                 # 用 device/out/grub-20261114/arming-menu.cfg
+#   kernel/uefi/scripts/grub-arm64-arming-build.sh --cfg FILE --out FILE
+#   kernel/uefi/scripts/grub-arm64-arming-build.sh --cfg FILE --bigfont kernel/cache/build/grub-arm64/fonts/big-cjk72.pf2 --out FILE
+#       ↑ 主字体换成含中文字形的 pf2（造字脚本 kernel/uefi/scripts/grub-arm64-cjk-font.sh；默认仍是 big.pf2）
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-WORK=$ROOT/build/grub-arm64
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+WORK=$ROOT/kernel/cache/build/grub-arm64
 MODDIR=$WORK/usr/lib/grub/arm64-efi
 FONTDIR=$WORK/fonts
-CFG=$ROOT/out/grub-20261114/arming-menu.cfg
-OUT=$ROOT/out/grub-20261114/grubaa64-arming-v6.efi
+CFG=$ROOT/device/out/grub-20261114/arming-menu.cfg
+OUT=$ROOT/device/out/grub-20261114/grubaa64-arming-v6.efi
 BIGFONT=$WORK/fonts/big.pf2
 MODULES="normal linux fdt ext2 fat disk part_gpt part_msdos search search_label search_fs_uuid echo test sleep reboot halt minicmd cat ls configfile loadenv font gfxterm gfxmenu all_video video"
 
@@ -34,7 +34,7 @@ while [ $# -gt 0 ]; do
 	esac
 done
 
-[ -d "$MODDIR" ] || die "缺 arm64 模块目录 $MODDIR（先跑 scripts/grub-arm64-standalone.sh 取 deb）"
+[ -d "$MODDIR" ] || die "缺 arm64 模块目录 $MODDIR（先跑 kernel/uefi/scripts/grub-arm64-standalone.sh 取 deb）"
 for f in big med small; do [ -f "$FONTDIR/$f.pf2" ] || die "缺字体 $FONTDIR/$f.pf2"; done
 [ -f "$CFG" ] || die "缺菜单 $CFG"
 [ -f "$BIGFONT" ] || die "缺主字体 $BIGFONT"

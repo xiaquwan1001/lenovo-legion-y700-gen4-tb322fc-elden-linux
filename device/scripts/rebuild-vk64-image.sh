@@ -1,8 +1,8 @@
 #!/bin/bash
-# rebuild-vk64-image.sh — 重建 Q24/N5b 台架镜像 out/boot-elden-vk64.img
+# rebuild-vk64-image.sh — 重建 Q24/N5b 台架镜像 device/out/boot-elden-vk64.img
 #
-# 为什么需要它：换机后 out/*.img 未随迁（archive/20261219-reports-old/migration-rebuild-audit-20261017.md），
-#   而 scripts/n5b-vk64-death-rate.sh 依赖该镜像；旧脚本 scripts/q24-rebuild-arms.sh 已丢失。
+# 为什么需要它：换机后 device/out/*.img 未随迁（device/archive/20261219-reports-old/migration-rebuild-audit-20261017.md），
+#   而 device/scripts/n5b-vk64-death-rate.sh 依赖该镜像；旧脚本 scripts/q24-rebuild-arms.sh 已丢失。
 #   本脚本把 vk64 的重放配方固化，避免配方再次随机器消失。
 #
 # ★ 身份必须逐字命中（否则设备上 /lib/modules/7.2.0-debug-vk64-gd02658e63cf6 里
@@ -11,30 +11,30 @@
 #   达成方式 = vk64 树（tag vk64 = d02658e63，干净工作树）+ LOCALVERSION=-vk64
 #              + CONFIG_LOCALVERSION="-debug" + LOCALVERSION_AUTO=y。
 #
-# 单变量纪律（与 archive/20261219-reports-old/q24-n5-vk64-death-reproduced-20261015.md 对齐）：
-#   内核 = vk64 树（tag vk64 @ d02658e63；旧 build/vk83-tree 已归档，用 KDIR= 显式指）
-#   config = patches/config-vk40-bringup（sha256 a383cdb9…，与 vk64 manifest 一致）
+# 单变量纪律（与 device/archive/20261219-reports-old/q24-n5-vk64-death-reproduced-20261015.md 对齐）：
+#   内核 = vk64 树（tag vk64 @ d02658e63；旧 kernel/cache/build/vk83-tree 已归档，用 KDIR= 显式指）
+#   config = kernel/build/patches/config-vk40-bringup（sha256 a383cdb9…，与 vk64 manifest 一致）
 #   DTB = 该树自己的（含 H2 cambist→MX 绑定，与历史致死镜像逐字同源）
-#   ramdisk = 显式指定（默认 out/rootfs-vk127.cpio.gz；历史那份 initramfs-full-elden 已丢）
+#   ramdisk = 显式指定（默认 device/out/rootfs-vk127.cpio.gz；历史那份 initramfs-full-elden 已丢）
 #
 # 用法：
-#   scripts/rebuild-vk64-image.sh              # 全量：编内核 + 打包 + manifest
-#   scripts/rebuild-vk64-image.sh --check-only # 只做前置检查与身份推演（零编译）
-#   JOBS=28 scripts/rebuild-vk64-image.sh
+#   device/scripts/rebuild-vk64-image.sh              # 全量：编内核 + 打包 + manifest
+#   device/scripts/rebuild-vk64-image.sh --check-only # 只做前置检查与身份推演（零编译）
+#   JOBS=28 device/scripts/rebuild-vk64-image.sh
 #
 # 退出码：0=成功；1=前置检查失败；2=构建失败；3=身份不匹配（产物已生成但不应用）
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
-KDIR=${KDIR:?需显式给 vk64 树（旧 build/vk83-tree 已归档；重建示例：git worktree add build/vk64-tree vk64）}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+KDIR=${KDIR:?需显式给 vk64 树（旧 kernel/cache/build/vk83-tree 已归档；重建示例：git worktree add kernel/cache/build/vk64-tree vk64）}
 VERSION=${VERSION:-vk64}
-IMG=$ROOT/out/boot-elden-$VERSION.img
-CONFIG=$ROOT/patches/config-vk40-bringup
+IMG=$ROOT/device/out/boot-elden-$VERSION.img
+CONFIG=$ROOT/kernel/build/patches/config-vk40-bringup
 EXPECT_UTS=7.2.0-debug-vk64-gd02658e63cf6
 EXPECT_CONFIG_SHA=a383cdb99dfee7a9f7a21c915541af05edf6efa3d2bb7cda552b270a263cbf4d
 EXPECT_KERNEL_COMMIT=d02658e63cf607e71231b077ddd73f42408463c0
-RAMDISK=${RAMDISK:-$ROOT/out/rootfs-vk127.cpio.gz}
-LOG=$ROOT/logs/rebuild-vk64-$(date +%Y%m%d-%H%M%S).log
-mkdir -p "$ROOT/logs"
+RAMDISK=${RAMDISK:-$ROOT/device/out/rootfs-vk127.cpio.gz}
+LOG=$ROOT/device/logs/rebuild-vk64-$(date +%Y%m%d-%H%M%S).log
+mkdir -p "$ROOT/device/logs"
 exec > >(tee -a "$LOG") 2>&1
 
 echo "### rebuild-vk64 $(date '+%F %T')  log=$LOG"
@@ -42,8 +42,8 @@ fail() { echo "❌ $*" >&2; exit 1; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -109,10 +109,10 @@ echo "-- 编译 Image.gz + dtbs（LOCALVERSION=-vk64）"
 # 磁盘字节正确，但页缓存副本被翻转；症状 = 随机 ICE / 段错误 / ld 报 `bad reloc symbol index`。
 # verify-tree-integrity.py 已能区分 CACHE（页缓存，不算失败）与 CORRUPT（磁盘真坏）。
 # 更强的门 = kbuild-sanity.sh（树完整性 + 多轮页缓存污染率 + 工具链探针）。
-if ! python3 "$ROOT/scripts/verify-tree-integrity.py" "$KDIR" --allow-dirty -q; then
+if ! python3 "$ROOT/device/scripts/verify-tree-integrity.py" "$KDIR" --allow-dirty -q; then
 	fail "工作树有**磁盘真损坏**文件（上面已列出）⇒ 先 'git -C $KDIR checkout -- <文件>' 修复再编。\n   注意：若报的是 CACHE 而非 CORRUPT，那是页缓存翻位，本项不判失败。"
 fi
-if ! bash "$ROOT/scripts/kbuild-sanity.sh" "$KDIR" --before --rounds "${SANITY_ROUNDS:-2}" --allow-dirty; then
+if ! bash "$ROOT/kernel/build/scripts/kbuild-sanity.sh" "$KDIR" --before --rounds "${SANITY_ROUNDS:-2}" --allow-dirty; then
 	fail "构建前体检未过（内存位翻转 / 工具链异常）⇒ 本次构建不可信，先修环境"
 fi
 
@@ -153,10 +153,10 @@ done
 echo "✅ 符号守卫通过"
 
 # 构建后再验一次（本机存在内存位翻转，编译期间也可能发生）
-if ! python3 "$ROOT/scripts/verify-tree-integrity.py" "$KDIR" --allow-dirty -q; then
+if ! python3 "$ROOT/device/scripts/verify-tree-integrity.py" "$KDIR" --allow-dirty -q; then
 	fail "构建期间工作树出现**磁盘真损坏** ⇒ 本镜像不可信，丢弃并重跑"
 fi
-if ! bash "$ROOT/scripts/kbuild-sanity.sh" "$KDIR" --after --rounds "${SANITY_ROUNDS:-2}" --allow-dirty; then
+if ! bash "$ROOT/kernel/build/scripts/kbuild-sanity.sh" "$KDIR" --after --rounds "${SANITY_ROUNDS:-2}" --allow-dirty; then
 	fail "构建后体检未过（页缓存翻位 / 工具链）⇒ 本镜像不可信，丢弃并重跑"
 fi
 
@@ -179,7 +179,7 @@ echo "-- 打包（build-boot.sh，ramdisk=$RAMDISK）"
 # 否则 manifest 会把 UTS 记成不带 -vk64 的样子（与镜像不符，事后无从对账）。
 KDIR="$KDIR" VERSION="$VERSION" RAMDISK="$RAMDISK" LOCALVERSION="-vk64" \
 	CMDLINE_EXTRA="${CMDLINE_EXTRA-elden_nocamera=1}" \
-	bash "$ROOT/scripts/build-boot.sh" || fail "打包失败"
+	bash "$ROOT/device/scripts/build-boot.sh" || fail "打包失败"
 [ -f "$IMG" ] || fail "打包后缺 $IMG"
 
 
@@ -192,5 +192,5 @@ echo "  dtb_sha256     = $(sha_direct "$DTB")    （历史 vk64 = 386cc9bd5d2434
 if [ "$KSTATE" -ne 0 ]; then
 	echo "❌ 身份不匹配 ⇒ 不要用于 N5b（模块会全部失配）"; exit 3
 fi
-echo "✅ 就绪：可跑 scripts/n5b-vk64-death-rate.sh 5"
+echo "✅ 就绪：可跑 device/scripts/n5b-vk64-death-rate.sh 5"
 exit 0

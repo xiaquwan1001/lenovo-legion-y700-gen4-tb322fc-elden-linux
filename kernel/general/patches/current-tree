@@ -1,5 +1,5 @@
 # 日常线内核树指针（唯一一行有效内容，相对仓库根）。
-# 读取方：scripts/env-build.sh 的 KDIR 默认值（iterate/mod-loop/build-kernel/
+# 读取方：device/scripts/env-build.sh 的 KDIR 默认值（iterate/mod-loop/build-kernel/
 #          apply-kernel-fragment 全部经它取树）。
 # 历史：`linux` 符号链接 = GEEKiDoS v7.2-elden 血统（@ba28ec16f0），自 2026-10-27
 #       起不再是默认——日常线载荷是 7.3-rc7，裸跑脚本曾静默编错树。
@@ -15,4 +15,4 @@
 #   `build/replay-20261129/pristine-7.3.6`（分支 `baseline-736` = 563bea0f7，chip id 0x44050000，
 #   因 Mesa 26.1.6 不认 a830 的 0xffff44050001；见 archive/20261219-reports-old/vk198-736-persist-20261129.md）。
 #   `build/daily`（7.3.1 + payload v2）保留为历史树，不再是在机内核来源。
-build/replay-20261129/pristine-7.3.6
+kernel/cache/build/replay-20261129/pristine-7.3.6

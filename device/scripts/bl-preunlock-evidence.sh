@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 解锁前（locked 状态）零风险取证 + 解锁申请表所需参数打印。
 # 设备无关：SN/容量/路径全部运行时读实际设备。用法：
-#   scripts/bl-preunlock-evidence.sh            # 自动选唯一 adb 设备
-#   scripts/bl-preunlock-evidence.sh <SERIAL>   # 指定设备
+#   device/scripts/bl-preunlock-evidence.sh            # 自动选唯一 adb 设备
+#   device/scripts/bl-preunlock-evidence.sh <SERIAL>   # 指定设备
 set -uo pipefail
 
 # 永不猜设备（PITFALLS #371）：显式 SN，或总线上恰好一台。
@@ -24,7 +24,7 @@ LOCKED="$(adb_s getprop ro.boot.flash.locked | tr -d '\r')"
 DISP="$(adb_s getprop ro.build.display.id | tr -d '\r')"
 WV="$(adb_s getprop sys.lenovo.widevine_security_level | tr -d '\r')"
 
-DIR="backup/${SER}-${CAP}/pre-unlock"; mkdir -p "$DIR"
+DIR="device/backup/${SER}-${CAP}/pre-unlock"; mkdir -p "$DIR"
 
 # --- 纯读采集（不写设备一个字）---
 adb_s getprop                                   > "$DIR/getprop-locked.txt"

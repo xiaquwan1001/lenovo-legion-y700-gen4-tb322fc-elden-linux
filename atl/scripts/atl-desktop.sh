@@ -13,19 +13,19 @@
 #   判为残留的四类：`*.desktop`、`bin/atl-*`、`data/|appdata/|art-cache/` 下的任何东西（含伪造残留）。
 #
 # 用法：
-#   scripts/atl-desktop.sh --help
-#   scripts/atl-desktop.sh --emit <apk> --out <dir>           只生成 .desktop 文件（不装）
-#   scripts/atl-desktop.sh --install <apk> --prefix <dir>     生成 + 装到 <prefix>（幂等，覆盖旧件）
-#   scripts/atl-desktop.sh --uninstall <apk> --prefix <dir>   删掉该 apk 的 .desktop 与 bin 入口
-#   scripts/atl-desktop.sh --residue <prefix>                 残留判据（rc0 干净 / rc1 有残留并列出）
-#   scripts/atl-desktop.sh --self-test                        离线自检（不建 GUI 窗、不跑 APK）
+#   atl/scripts/atl-desktop.sh --help
+#   atl/scripts/atl-desktop.sh --emit <apk> --out <dir>           只生成 .desktop 文件（不装）
+#   atl/scripts/atl-desktop.sh --install <apk> --prefix <dir>     生成 + 装到 <prefix>（幂等，覆盖旧件）
+#   atl/scripts/atl-desktop.sh --uninstall <apk> --prefix <dir>   删掉该 apk 的 .desktop 与 bin 入口
+#   atl/scripts/atl-desktop.sh --residue <prefix>                 残留判据（rc0 干净 / rc1 有残留并列出）
+#   atl/scripts/atl-desktop.sh --self-test                        离线自检（不建 GUI 窗、不跑 APK）
 #
 # 退出码：0 = 成功 / 干净；1 = 有残留（仅 --residue）；2 = 环境不可用或用法错。
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SANDBOX="$REPO_ROOT/scripts/atl-sandbox.sh"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+SANDBOX="$REPO_ROOT/atl/scripts/atl-sandbox.sh"
 
 MODE=""
 APK=""
@@ -80,7 +80,7 @@ do_install() {
   local bf="$PREFIX/bin/atl-$stem"
   cat > "$bf" <<EOF || die_env "写不了 $bf"
 #!/bin/sh
-# 由 scripts/atl-desktop.sh --install 生成（apk=$apk）；删掉它 = 本入口卸载
+# 由 atl/scripts/atl-desktop.sh --install 生成（apk=$apk）；删掉它 = 本入口卸载
 exec "$SANDBOX" --run "$apk" "\$@"
 EOF
   chmod 0755 "$bf" || die_env "chmod 失败: $bf"
@@ -134,7 +134,7 @@ do_self_test() {
   local tmp; tmp="$(mktemp -d)"
   # shellcheck disable=SC2064
   trap "rm -rf '$tmp'" EXIT
-  local demo="$REPO_ROOT/out/atl-20261204/src/atl_test_apks/demo_app.apk"
+  local demo="$REPO_ROOT/device/out/atl-20261204/src/atl_test_apks/demo_app.apk"
   local pre="$tmp/prefix"
 
   # D1 接口自证

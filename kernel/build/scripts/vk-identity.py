@@ -9,15 +9,15 @@
 唯一可靠的「内核身份」= 镜像内核载荷解压后的 sha256。本脚本把它算出来并和
 registry 号、manifest 记录、内核仓 ref 状态四列对齐，输出 TSV。
 
-用法：  scripts/vk-identity.py > versions/vk-kernel-identity.tsv
-        scripts/vk-identity.py --check    # 与已提交 TSV 比对（行集合，顺序无关），不一致退出 1
-        scripts/vk-identity.py --update   # **推荐的更新入口**：增量合并进身份表，绝不删行
+用法：  kernel/build/scripts/vk-identity.py > kernel/build/versions/vk-kernel-identity.tsv
+        kernel/build/scripts/vk-identity.py --check    # 与已提交 TSV 比对（行集合，顺序无关），不一致退出 1
+        kernel/build/scripts/vk-identity.py --update   # **推荐的更新入口**：增量合并进身份表，绝不删行
                                           #（`> 身份表` 整表重写会丢掉云盘归档/退役件的行）
-        scripts/vk-identity.py --gate     # check-doctor §5d 用：输出 OK/WARN/FAIL<TAB>消息
-        scripts/vk-identity.py --all      # check-doctor 用：单次全量扫描同时产出
+        kernel/build/scripts/vk-identity.py --gate     # check-doctor §5d 用：输出 OK/WARN/FAIL<TAB>消息
+        kernel/build/scripts/vk-identity.py --all      # check-doctor 用：单次全量扫描同时产出
                                           # §5 版本账(L\t…)、§5d 门禁(G\t…)、新鲜度(C\t0|1|2)
-        scripts/vk-identity.py --selftest # 退役门自测（临时沙箱树，不碰真实 out/ 与身份表）
-        scripts/vk-identity.py --src-archive-write   # 源树不在盘时重生成「已档」登记表
+        kernel/build/scripts/vk-identity.py --selftest # 退役门自测（临时沙箱树，不碰真实 device/out/ 与身份表）
+        kernel/build/scripts/vk-identity.py --src-archive-write   # 源树不在盘时重生成「已档」登记表
 
 命名/溯源规则（2026-10-08 生效，只约束生效时刻之后新打的镜像）：
   硬错（FAIL，除非登记不可）：tree_drift dirty_drift src_missing src_unreachable
@@ -27,12 +27,12 @@ registry 号、manifest 记录、内核仓 ref 状态四列对齐，输出 TSV�
   软问题（WARN）：no_manifest tree_head_missing tree_head_diff src_no-sha kbin_shared unversioned
                                   slot_dump（A/B 槽转储，见下）
   生效时刻之前的存量一律汇总为 WARN（欠账清单就在表里，逐镜像登记在
-  versions/vk-ledger-known-issues.tsv）。可用 VK_RULE_EPOCH 覆盖生效时刻。
+  kernel/build/versions/vk-ledger-known-issues.tsv）。可用 VK_RULE_EPOCH 覆盖生效时刻。
 
 源树不在盘（2026-11-19 起，见下）时的第三种状态 —— **暂不可核 ≠ 核过没问题**：
   `src_*` 类硬错的判定前提是「本机有源树 geekidos-linux/」。树被删/归档后，每一行都会
   变成 src_missing —— 但那是**不可核**，不是**核对失败**。直接白名单跳过等于把
-  「读不出」当成「没问题」。故：只有 `versions/kernel-src-archive.tsv` 里**逐行登记、
+  「读不出」当成「没问题」。故：只有 `kernel/build/versions/kernel-src-archive.tsv` 里**逐行登记、
   且 build / image / src_sha 三列与现扫描逐字一致**的行才降级为 WARN；表外的新行、
   或 sha 对不上的行一律仍按 src_missing 判 FAIL（防静默白名单）。新鲜度门同步降级：
   只比对**不依赖源树的列**（C=2），src_ref/src_tag/号标签这类树派生列不参与比对。
@@ -43,7 +43,7 @@ registry 号、manifest 记录、内核仓 ref 状态四列对齐，输出 TSV�
     「设备侧读到假号」。历史 14 个镜像（vk50 / vk54 系列 / vk56-57-slim / vk58* / vk59*）
     全在生效时刻之前 → 计为存量欠账；此后新构建踩到即 FAIL。
     源提交尚无 vk tag 时不判（无从判），所以在途未收口的号不受影响。
-  * **槽位转储**：`out/` 里非 `boot-elden*` 的镜像此前被整类跳过，理由是「boot_b-*/dtbo-dummy
+  * **槽位转储**：`device/out/` 里非 `boot-elden*` 的镜像此前被整类跳过，理由是「boot_b-*/dtbo-dummy
     无内核载荷」——实测**只有 dtbo-dummy 真无载荷**，`boot_b-live` / `boot_b-before-cdsp-*` /
     `boot_b-vk49` 里都压着内核，属于账外资产。现以 `(slot-dump)` 行入账：只登记事实
     （UTS / kbin / 源 tag），不参与构建号规则（永不 FAIL），因为命名规则约束的是构建载具。
@@ -57,32 +57,32 @@ import subprocess
 import sys
 
 # VK_ROOT：仓库根覆盖（默认 = 本文件上级目录）。用于在 lane/worktree 里跑**已安装的脚本**
-# 去对账**主仓或另一份树**的镜像（验收 A/B、缓存重建、CI 式对账），而无需复制 4 G 的 out/。
-ROOT = os.environ.get('VK_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'out')
-# 归档目录（scripts/out-archive.py 把 out/ 里的历史镜像 mv 到这里）。
+# 去对账**主仓或另一份树**的镜像（验收 A/B、缓存重建、CI 式对账），而无需复制 4 G 的 device/out/。
+ROOT = os.environ.get('VK_ROOT') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+OUT = os.path.join(ROOT, 'device', 'out')
+# 归档目录（scripts/out-archive.py 把 device/out/ 里的历史镜像 mv 到这里）。
 # 归档件**仍参与身份扫描**：文件内容不变、只换路径；账表 image 列是 basename，
 # 因此按 basename 排序后扫出来的行与归档前逐行一致 ⇒ §5d 新鲜度门（--check）保持 0，
-# 而 `.manifest` 一律留在 out/（入库、是身份账），故 manifest 查找要回退到 out/。
-ARCHIVE_GLOB = os.path.join(ROOT, 'backup', 'out-history-*')
-REG = os.path.join(ROOT, 'versions', 'vk-registry.tsv')
-KERNEL = os.path.join(ROOT, 'geekidos-linux')
-TSV = os.path.join(ROOT, 'versions', 'vk-kernel-identity.tsv')
+# 而 `.manifest` 一律留在 device/out/（入库、是身份账），故 manifest 查找要回退到 device/out/。
+ARCHIVE_GLOB = os.path.join(ROOT, 'device', 'backup', 'out-history-*')
+REG = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-registry.tsv')
+KERNEL = os.path.join(ROOT, 'kernel', 'geekidos-linux')
+TSV = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-kernel-identity.tsv')
 # 源树「已档/已删」登记表（companion of TSV）：见 src_archive() 与文件头注释。
-SRC_ARCHIVE = os.path.join(ROOT, 'versions', 'kernel-src-archive.tsv')
-INFLIGHT = os.path.join(ROOT, 'versions', 'vk-identity-inflight.txt')
-# 退役登记表（2026-11-29 lane H）：out/ 里**真删**的镜像逐件登记（image/date/reason/sha256/
-# deleted_by）。与 out-archive.py 的「mv 归档」不同，退役件**不在任何扫描目录里**（不在 out/、
-# 也不在 backup/out-history-*），所以 out_images() 扫不到 ⇒ 身份表里它的行会「悬空」。
+SRC_ARCHIVE = os.path.join(ROOT, 'kernel', 'build', 'versions', 'kernel-src-archive.tsv')
+INFLIGHT = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-identity-inflight.txt')
+# 退役登记表（2026-11-29 lane H）：device/out/ 里**真删**的镜像逐件登记（image/date/reason/sha256/
+# deleted_by）。与 out-archive.py 的「mv 归档」不同，退役件**不在任何扫描目录里**（不在 device/out/、
+# 也不在 device/backup/out-history-*），所以 out_images() 扫不到 ⇒ 身份表里它的行会「悬空」。
 # 门对悬空行的口径：在 retired 表里 = 已知退役（不 FAIL，§5d 报退役清单）；不在 = 真丢件
 # （FAIL，判别力保留）。新鲜度比对同步退役感知：双侧剔除退役行 + 剥掉跨件耦合的聚合 flag
 # （kbin_sharedN/uts_dupN 是按「当时全部在场镜像」算的，退役后剩余行的计数值必然变——
 # 剥的是**可从全场重算的派生聚合**，kbin_sha/src_sha/UTS 等逐件事实列仍逐字节比对，
 # 篡改任一件 sha 依旧判红）。**身份表本身永不重生成**（禁令见 MEMORY.md 2026-10-17/11-05）。
-RETIRED = os.path.join(ROOT, 'versions', 'vk-kernel-identity-retired.tsv')
+RETIRED = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-kernel-identity-retired.tsv')
 # 云盘归档台账（2026-12-04 lane G）：`remote` 列的唯一真源，供退役对账的 WARN 文案指路。
 # 读不到 / 缺列 ⇒ 文案退回「台账未登记」（诚实降级，不编造恢复位置）。
-OFFSITE = os.path.join(ROOT, 'versions', 'offsite-archives.tsv')
+OFFSITE = os.path.join(ROOT, 'device', 'versions', 'offsite-archives.tsv')
 # 退役件 reason 列的前缀：`offsite:<云端归档键>` = 「本地已删、实物在云盘」，与「真删且无副本」
 # 分开报（前者 WARN、后者 OK），两者都**不**算真丢件。
 OFFSITE_PREFIX = 'offsite:'
@@ -92,7 +92,7 @@ COLS = ['build', 'image', 'reg', 'img_uts', 'kbin_sha', 'src_sha', 'src_ref',
 
 
 def out_images():
-    """out/ + 归档目录里全部 *.img，按 basename 排序（= 归档之前的顺序）。"""
+    """device/out/ + 归档目录里全部 *.img，按 basename 排序（= 归档之前的顺序）。"""
     ps = []
     for d in [OUT] + sorted(glob.glob(ARCHIVE_GLOB)):
         ps += glob.glob(os.path.join(d, '*.img'))
@@ -100,7 +100,7 @@ def out_images():
 
 
 def manifest_for(img):
-    """镜像对应的 .manifest 路径：同目录优先，其次 out/（归档件的账留在 out/ 入库）。"""
+    """镜像对应的 .manifest 路径：同目录优先，其次 device/out/（归档件的账留在 device/out/ 入库）。"""
     base = os.path.basename(img)[:-len('.img')] + '.manifest'
     for p in (img[:-len('.img')] + '.manifest', os.path.join(OUT, base)):
         if os.path.exists(p):
@@ -126,7 +126,7 @@ def load_registry():
 
 
 def _retired_rows():
-    """versions/vk-kernel-identity-retired.tsv → [(image, reason), …]（保住列序，供分组用）。
+    """kernel/build/versions/vk-kernel-identity-retired.tsv → [(image, reason), …]（保住列序，供分组用）。
 
     表头注释行（#）与表头行（image\t…）跳过；文件不存在 = 没有退役件（旧行为不变）。
     """
@@ -151,7 +151,7 @@ def retired_images():
 
 
 def offsite_remotes():
-    """versions/offsite-archives.tsv → {归档键: 恢复位置}（第 1 列 = 键，第 2 列 = 恢复位置）。
+    """device/versions/offsite-archives.tsv → {归档键: 恢复位置}（第 1 列 = 键，第 2 列 = 恢复位置）。
 
     表里没有的键 ⇒ 调用方文案写「台账未登记」，不猜一个路径出来。
     """
@@ -193,7 +193,7 @@ def inflight_images():
 
 
 def known_issues():
-    """versions/vk-ledger-known-issues.tsv → {build: {kind, ...}}。
+    """kernel/build/versions/vk-ledger-known-issues.tsv → {build: {kind, ...}}。
 
     check-doctor §5c 早先就用这张表把已审在案的 tree_drift/dirty_drift/no_manifest 降为 WARN；
     §5d 的硬错门过去只认「在途豁免」（vk-identity-inflight.txt，语义=还没收口的在途构建），
@@ -202,7 +202,7 @@ def known_issues():
     现让两个门共用同一张表：在版本账本里显式登记 kind（前缀匹配 flag）才降级，
     没登记一律 FAIL。豁免面从「临时在途」扩到「经审计的例外」，仍需人往受控文件里写一行。
     """
-    p = os.path.join(ROOT, 'versions', 'vk-ledger-known-issues.tsv')
+    p = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-ledger-known-issues.tsv')
     out = collections.defaultdict(set)
     try:
         with open(p, errors='replace') as fh:
@@ -261,7 +261,7 @@ def points_at_map():
 _PAYLOAD_CACHE = {}
 
 # ---- 跨调用载荷缓存（2026-11-05 脚本审计）----
-# check-doctor 每轮都跑 `vk-identity.py --all`，而 out/*.img 绝大多数是**已归档、不再变动**
+# check-doctor 每轮都跑 `vk-identity.py --all`，而 device/out/*.img 绝大多数是**已归档、不再变动**
 # 的历史镜像；旧版每轮重新 gzip 解压全部 129 个镜像（即使 8 进程并行仍 ~3.3 s，串行时代
 # 曾 ~110 s）。解压结果只依赖文件内容 ⇒ 用 (path, size, mtime_ns) 做键持久化到磁盘缓存，
 # 稳态下零解压（实测 3.3 s → 0.2 s）。
@@ -279,7 +279,7 @@ def _cache_path():
     """缓存默认落在**仓库外**（$XDG_CACHE_HOME/elden-doctor/<root 哈希>/）。
 
     为什么不放仓库里 `$ROOT/.cache/`：`scripts/check-layout.sh`（§14）要求根目录每个条目
-    都在 versions/layout.tsv 登记 ⇒ 一个工具随手建的 `.cache/` 会把门禁弄成 FAIL。
+    都在 device/versions/layout.tsv 登记 ⇒ 一个工具随手建的 `.cache/` 会把门禁弄成 FAIL。
     缓存是可再生产物，本来就该跟着机器走，而不是跟着 git 走。
     """
     if _CACHE_PATH:
@@ -366,7 +366,7 @@ def _payload_raw(path):
       corrupt = **是 Android boot 镜像、按头里的 kernel_size 切出内核段，但解不出来**
                 （CRC 坏 / 段截断 / 结构错）。2026-10-15 增：此前这类会被静默归入
                 absent ⇒ 「(无内核载荷)」+ `skip`，**免于身份核对**，把「读不出」伪装成
-                「没有」。实测 out/boot-elden-e3-dailycfg.img：头合法（ANDROID!,
+                「没有」。实测 device/out/boot-elden-e3-dailycfg.img：头合法（ANDROID!,
                 kernel_size=20800279），首段 gzip magic 在 4096，但解压 CRC 失败、
                 0 字节可恢复 —— 这是「坏镜像」，不是「无内核」。
     """
@@ -468,7 +468,7 @@ def manifest(path):
 
 HARD = ('tree_drift', 'dirty_drift', 'payload_mismatch', 'src_missing', 'src_unreachable',
         'uts_dup', 'num_ne_tag', 'uts_lvs')
-# unversioned = out/boot-elden.img 这类**无版本号当前拷贝**。它是 scripts/build-boot.sh 的
+# unversioned = device/out/boot-elden.img 这类**无版本号当前拷贝**。它是 device/scripts/build-boot.sh 的
 # 默认输出名（-o $OUT/boot-elden.img），每次构建都会重生，不是人忘改名 —— 所以**不拦构建**，
 # 只汇成一条 WARN 提请收口（改名/删除）。“号必须入名”靠命名规则约束，不靠罚这个兵物。
 NOTE = ('unversioned',)
@@ -485,7 +485,7 @@ def src_tree_present():
     只看「目录在不在 + 是不是个 git 仓」，不看 refs：树在但 refs 坏了是另一类错
     （src_unreachable，仍然该 FAIL），与「树被删」不能混。
     """
-    for p in (KERNEL, os.path.join(ROOT, 'linux')):
+    for p in (KERNEL, os.path.join(ROOT, 'kernel', 'linux')):
         if not os.path.isdir(p):
             continue
         r = subprocess.run(('git', '-C', p, 'rev-parse', '--git-dir'),
@@ -498,7 +498,7 @@ def src_tree_present():
 def src_tree_partial():
     """本机源树在，但历史不全（slim bundle 归档，2026-11-21 实测 18 条祖先断链）。
 
-    为什么需要这个第四态：`backup/git-slim-20261113/*.bundle` 是 `--filter=blob:none` 的瘦包，
+    为什么需要这个第四态：`device/backup/git-slim-20261113/*.bundle` 是 `--filter=blob:none` 的瘦包，
     `git bundle unbundle` 能落全部 refs 与 tip 的树/blob，但 `rev-list --all` 会在断链处 abort
     ⇒ 每一行都变成 src_unreachable。这与「树被删」同属**不可核**；上面说的「树在但 refs 坏了
     仍然该 FAIL」指的是**本地 refs 矛盾**，不是**归档本身残缺** —— 后者不因多看几眼而变好，需网络补洞。
@@ -507,7 +507,7 @@ def src_tree_partial():
     判据（两条都走命令，不看记忆）：`git rev-list --all --count` rc≠0，或
     `git fsck --connectivity-only` 报 broken link。
     """
-    p = KERNEL if os.path.isdir(KERNEL) else os.path.join(ROOT, 'linux')
+    p = KERNEL if os.path.isdir(KERNEL) else os.path.join(ROOT, 'kernel', 'linux')
     if not os.path.isdir(p):
         return False
     r = subprocess.run(('git', '-C', p, 'rev-list', '--all', '--count'),
@@ -520,7 +520,7 @@ def src_tree_partial():
 
 
 def src_archive():
-    """versions/kernel-src-archive.tsv → {build: {'image':…, 'src_sha':…}}。
+    """kernel/build/versions/kernel-src-archive.tsv → {build: {'image':…, 'src_sha':…}}。
 
     这张表回答的问题是「这些行的源提交**当下不可核**」而不是「核过没问题」：
     每行都是镜像内 UTS 自带的事实（build / image / src_sha 均可离线从镜像重算），
@@ -588,7 +588,7 @@ def gate_lines(rows, skip_names):
     # 只有逐行登记且三列逐字一致的行降级；表外新行仍 FAIL。
     arch = {} if (src_tree_present() and not src_tree_partial()) else src_archive()
     archived, unregistered = [], []
-    # 归档件不在 out/：按 basename 建立“账表 image 列 → 实际路径”的索引，
+    # 归档件不在 device/out/：按 basename 建立“账表 image 列 → 实际路径”的索引，
     # 否则 §5d 的“新构建 vs 存量欠账”归类会把归档件误当存量而放宽。
     img_index = {os.path.basename(p): p for p in out_images()}
     for r in rows:
@@ -605,7 +605,7 @@ def gate_lines(rows, skip_names):
             # 拦它等于拦构建本身（同一构建的带号镜像已被校）。“号必须入名”靠命名规则约束人。
             continue
         hard = [f for f in flags if is_hard(f)]
-        # 源树已档/已删（2026-11-19，见 versions/kernel-src-archive.tsv）：
+        # 源树已档/已删（2026-11-19，见 kernel/build/versions/kernel-src-archive.tsv）：
         # 只把 src_* 这一项从硬错里摘出来，**其它硬错（如 payload_mismatch）照旧 FAIL**；
         # 表外的新行 / sha 对不上的行不降级（强约束：登记表是第一手证据，不是通配符）。
         if arch and any(f.startswith('src_') for f in hard):
@@ -640,11 +640,11 @@ def gate_lines(rows, skip_names):
     if archived:
         out.append(('WARN', '源树不可核（geekidos-linux/ 不在盘，或 2026-11-21 恢复的 slim bundle '
                             '历史残缺）：%d 行身份**暂不可核**、'
-                            '不是核过没问题 —— 逐行登记见 versions/kernel-src-archive.tsv'
-                            '（build/image/src_sha 三列与现扫描逐字一致才降级；恢复/补齐命令见该文件头）：%s'
+                            '不是核过没问题 —— 逐行登记见 kernel/build/versions/kernel-src-archive.tsv'
+                            '（kernel/cache/build/image/src_sha 三列与现扫描逐字一致才降级；恢复/补齐命令见该文件头）：%s'
                     % (len(archived), ' '.join(archived))))
     if unregistered:
-        out.append(('FAIL', '源树缺失且未在 versions/kernel-src-archive.tsv 逐行登记'
+        out.append(('FAIL', '源树缺失且未在 kernel/build/versions/kernel-src-archive.tsv 逐行登记'
                             '（无法证明是「暂不可核」）→ %s' % ' '.join(unregistered)))
     if held:
         out.append(('WARN', '在途豁免（收口后从 vk-identity-inflight.txt 删掉）：%s' % ' '.join(held)))
@@ -652,7 +652,7 @@ def gate_lines(rows, skip_names):
         out.append(('WARN', '账本已登记的例外（理由见 vk-ledger-known-issues.tsv）：%s' % ' '.join(exempt)))
     if unreadable:
         out.append(('WARN', '内核段不可读（boot 镜像但载荷解不出 ⇒ 该镜像免于身份核对，'
-                            '勿再据其做构建身份判断；重出该镜像或从 out/ 移除）：%s'
+                            '勿再据其做构建身份判断；重出该镜像或从 device/out/ 移除）：%s'
                     % ' '.join(unreadable)))
     if legacy:
         out.append(('WARN', '存量欠账 %d 个镜像有硬错（逐镜像见 vk-kernel-identity.tsv / '
@@ -678,7 +678,7 @@ def gate_lines(rows, skip_names):
                     % ' '.join(sorted(set(unreg)))))
     else:
         out.append(('OK', 'registry 覆盖所有 ≥vk51 的现存构建号'))
-    # 退役对账（2026-11-29 lane H）：身份表有行、扫描（out/ + backup/out-history-*）里无文件的
+    # 退役对账（2026-11-29 lane H）：身份表有行、扫描（device/out/ + device/backup/out-history-*）里无文件的
     # 悬空行分两路——在 retired 登记表里 = 已知退役（OK，报逐件 basename 供审账，不 FAIL）；
     # 不在 = 真丢件（FAIL：表↔盘失去对账，换机/误删必须显式报红，不得静默）。
     retired = retired_images()
@@ -699,7 +699,7 @@ def gate_lines(rows, skip_names):
     gone_bad = sorted(missing - retired)
     if gone_bad:
         out.append(('FAIL', '身份表有行但镜像文件缺失且未登记退役'
-                            '（真丢件；若是按计划删除，先补 versions/vk-kernel-identity-retired.tsv）→ %s'
+                            '（真丢件；若是按计划删除，先补 kernel/build/versions/vk-kernel-identity-retired.tsv）→ %s'
                     % ' '.join(gone_bad)))
     # 退役两路分开报（2026-12-04 lane G）：reason 以 `offsite:` 开头 = 实物在云盘归档（本地已删、
     # 可恢复）⇒ WARN，不得混进「已退役（真删、无副本）」的 OK 文案里说成同一回事；其余退役行
@@ -711,15 +711,15 @@ def gate_lines(rows, skip_names):
         rem = offsite_remotes()
         # reason = `offsite:<本表第 1 列归档键>` + 可选括注（如 ' (file.tar.zst)'）⇒ 键取到空格前。
         keys = sorted({reasons[n][len(OFFSITE_PREFIX):].split()[0] for n in off})
-        where = '；'.join('%s ⇒ %s' % (k, rem.get(k) or '台账 versions/offsite-archives.tsv 未登记该键')
+        where = '；'.join('%s ⇒ %s' % (k, rem.get(k) or '台账 device/versions/offsite-archives.tsv 未登记该键')
                         for k in keys)
         out.append(('WARN', '云盘归档 %d 件（本地已删，可在 %s 恢复；台账 '
-                            'versions/offsite-archives.tsv，逐件 sha 账见 versions/vk-kernel-identity-retired.tsv 的'
+                            'device/versions/offsite-archives.tsv，逐件 sha 账见 kernel/build/versions/vk-kernel-identity-retired.tsv 的'
                             ' offsite 行）：%s'
                     % (len(off), where, ' '.join(off))))
     if gone_ok:
-        out.append(('OK', '已退役镜像 %d 件（out/ 无文件，逐件登记见 '
-                          'versions/vk-kernel-identity-retired.tsv；身份表行保持原状不抽走）：%s'
+        out.append(('OK', '已退役镜像 %d 件（device/out/ 无文件，逐件登记见 '
+                          'kernel/build/versions/vk-kernel-identity-retired.tsv；身份表行保持原状不抽走）：%s'
                     % (len(gone_ok), ' '.join(gone_ok))))
     return out
 
@@ -769,7 +769,7 @@ def _fresh_pair(text, skip_names, tsv=TSV, degraded=False):
         p = line.split('\t')
         if len(p) < 2:
             return True
-        # (unversioned) = out/boot-elden.img，build-boot.sh 的默认输出名，**每次构建都重生**，
+        # (unversioned) = device/out/boot-elden.img，build-boot.sh 的默认输出名，**每次构建都重生**，
         # 内容跟着最新一次构建漂。拿它比新鲜度等于「谁最后构建谁让表过期」，是打错对象
         # （行照生成、§5d 仍以 unversioned WARN 提请收口），故排除在比对之外。
         return p[1] not in skip_names and p[0] != '(unversioned)'
@@ -803,7 +803,7 @@ def ledger_lines():
     与 §5d 共用 _PAYLOAD_CACHE，不再对同一批镜像二次 gzip 解压。
     """
     out = []
-    reg = os.path.join(ROOT, 'versions', 'vk-registry.tsv')
+    reg = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-registry.tsv')
     nums = []
     if os.path.exists(reg):
         for line in open(reg, errors='replace'):
@@ -825,7 +825,7 @@ def ledger_lines():
 
     # 已知问题白名单：已审查在案的历史项降 WARN，未登记同类问题仍 FAIL
     known = {}
-    kf = os.path.join(ROOT, 'versions', 'vk-ledger-known-issues.tsv')
+    kf = os.path.join(ROOT, 'kernel', 'build', 'versions', 'vk-ledger-known-issues.tsv')
     if os.path.exists(kf):
         for line in open(kf, errors='replace'):
             if line.startswith('#') or '\t' not in line:
@@ -900,8 +900,8 @@ def ledger_lines():
 def _selftest():
     """退役/云盘对账门自测（沙箱树；2026-11-29 lane H 三断言 + 2026-12-04 lane G 三态断言）。
 
-    沙箱 = VK_ROOT 指向的临时目录（out/ + versions/），用子进程跑本脚本的 --all，
-    不触碰真实 out/ 与真实身份表。三断言：
+    沙箱 = VK_ROOT 指向的临时目录（device/out/ + versions/），用子进程跑本脚本的 --all，
+    不触碰真实 device/out/ 与真实身份表。三断言：
       (a) 删一件且登记 retired ⇒ C=0、§5d 无 FAIL、报退役清单（绿）；
       (b) 删一件不登记 ⇒ C=1 且 §5d FAIL 点名缺失件（红，阴性对照，判别力还在）；
       (c) 改某件内核一字节（kbin_sha 变）⇒ C=1（红：篡改仍抓到）。
@@ -915,13 +915,14 @@ def _selftest():
     import tempfile
 
     root = tempfile.mkdtemp(prefix='vkid-selftest-')
-    os.makedirs(os.path.join(root, 'out'))
-    os.makedirs(os.path.join(root, 'versions'))
+    os.makedirs(os.path.join(root, 'device', 'out'))
+    os.makedirs(os.path.join(root, 'kernel', 'build', 'versions'))
+    os.makedirs(os.path.join(root, 'device', 'versions'))
     # 沙箱自带 registry：「registry 无任何 vk 行」是 §5(L) 的判据，与 §5d 无关。不给 registry
     # 沙箱就恒 rc=1，且 §5d 的「有镜像但 registry 无号」会把每个带号镜像判成硬错（真树里那 18 条
     # 新构建 FAIL 就是这么来的），(d) 的「普通退役⇒OK」三态断言便永远立不起来。
     # 沙箱镜像因此必须真带号（boot-elden-vk900*，与上面 registry 的 vk900 对上；号 ≤50 才不回溯）。
-    open(os.path.join(root, 'versions', 'vk-registry.tsv'), 'w').write(
+    open(os.path.join(root, 'kernel', 'build', 'versions', 'vk-registry.tsv'), 'w').write(
             'vk900\tselftest\t-\t退役/云盘对账自测用（沙箱，不入库）\n')
     # 镜像名必须真带号：registry 号若无镜像行，§5d 的「有镜像但 registry 无号」反向判据
     # 与 (d) 的三态断言会互相干扰（构造上就要红），所以沙箱用 boot-elden-vk900* 四个名字。
@@ -933,7 +934,7 @@ def _selftest():
         blob = b'Linux version 9.9.9-selftest-dummy SMP\n'
         gz = gzip.compress(blob)
         img = b'ANDROID!' + struct.pack('<I', len(gz)) + b'\0' * (4096 - 12) + gz
-        p = os.path.join(root, 'out', name)
+        p = os.path.join(root, 'device', 'out', name)
         open(p, 'wb').write(img)
         files[name] = img
 
@@ -952,16 +953,16 @@ def _selftest():
     # 基线：三件齐全，先在本沙箱生成身份表（沙箱表，非真实表）。
     rc, tbl, _ = run()
     assert rc == 0, tbl
-    open(os.path.join(root, 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
+    open(os.path.join(root, 'kernel', 'build', 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
     rc, allout, _ = run('--all')
     check('baseline: C=0 且 §5d 无 FAIL',
           '\nC\t0\n' in '\n' + allout and '\nG\tFAIL' not in '\n' + allout)
 
-    retired = os.path.join(root, 'versions', 'vk-kernel-identity-retired.tsv')
+    retired = os.path.join(root, 'kernel', 'build', 'versions', 'vk-kernel-identity-retired.tsv')
     open(retired, 'w').write('image\tdate\treason\tsha256\tdeleted_by\n')
 
     # (a) 删 a 且登记 retired ⇒ 绿；聚合计数 3→2 必须被剥离，否则这里就红。
-    os.remove(os.path.join(root, 'out', 'boot-elden-vk900a.img'))
+    os.remove(os.path.join(root, 'device', 'out', 'boot-elden-vk900a.img'))
     open(retired, 'a').write('boot-elden-vk900a.img\t2026-11-29\tselftest\tdeadbeef\tlane H\n')
     rc, allout, _ = run('--all')
     check('(a) 删件+登记 retired ⇒ C=0 无 FAIL',
@@ -969,16 +970,16 @@ def _selftest():
     check('(a) §5d 报退役清单含 basename', 'boot-elden-vk900a.img' in allout and '\nG\tOK' in '\n' + allout)
 
     # (b) 删 b 不登记 ⇒ 红（真丢件）。
-    os.remove(os.path.join(root, 'out', 'boot-elden-vk900b.img'))
+    os.remove(os.path.join(root, 'device', 'out', 'boot-elden-vk900b.img'))
     rc, allout, _ = run('--all')
     check('(b) 删件不登记 ⇒ C=1', '\nC\t1\n' in '\n' + allout)
     check('(b) §5d FAIL 点名缺失件', '\nG\tFAIL' in '\n' + allout and 'boot-elden-vk900b.img' in allout)
 
     # (c) 复原 b（排除 (b) 的因），改 c 的内核一字节 ⇒ 仍红（篡改抓到）。
-    open(os.path.join(root, 'out', 'boot-elden-vk900b.img'), 'wb').write(files['boot-elden-vk900b.img'])
+    open(os.path.join(root, 'device', 'out', 'boot-elden-vk900b.img'), 'wb').write(files['boot-elden-vk900b.img'])
     blob2 = b'Linux version 9.9.9-selftest-dummX SMP\n'          # 一字节改动
     gz2 = gzip.compress(blob2)
-    open(os.path.join(root, 'out', 'boot-elden-vk900c.img'), 'wb').write(
+    open(os.path.join(root, 'device', 'out', 'boot-elden-vk900c.img'), 'wb').write(
         b'ANDROID!' + struct.pack('<I', len(gz2)) + b'\0' * (4096 - 12) + gz2)
     rc, allout, _ = run('--all')
     check('(c) 篡改内核一字节 ⇒ C=1（身份表未重生成）', '\nC\t1\n' in '\n' + allout)
@@ -986,20 +987,20 @@ def _selftest():
     # (d) 退役对账三态（2026-12-04 lane G）：普通退役⇒OK、`offsite:` 登记⇒WARN、未登记⇒FAIL。
     # 沙箱重建：复原 c（排除 (c) 的因）+ 新造 d（与 c 同内核，只为多一个身份表行），
     # 然后 b/c 从盘上消失并各自登记（b 普通退役、c 云盘归档），d 从盘上消失但**故意不登记**。
-    open(os.path.join(root, 'out', 'boot-elden-vk900c.img'), 'wb').write(files['boot-elden-vk900c.img'])
-    open(os.path.join(root, 'out', 'boot-elden-vk900d.img'), 'wb').write(files['boot-elden-vk900c.img'])
+    open(os.path.join(root, 'device', 'out', 'boot-elden-vk900c.img'), 'wb').write(files['boot-elden-vk900c.img'])
+    open(os.path.join(root, 'device', 'out', 'boot-elden-vk900d.img'), 'wb').write(files['boot-elden-vk900c.img'])
     rc, tbl, _ = run()                          # 四件齐全的新表（a/b/c/d 都有行；沙箱表）
-    open(os.path.join(root, 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
-    open(os.path.join(root, 'versions', 'offsite-archives.tsv'), 'w').write(
+    open(os.path.join(root, 'kernel', 'build', 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
+    open(os.path.join(root, 'device', 'versions', 'offsite-archives.tsv'), 'w').write(
             'archive_path_local\tremote\n'
-            'backup/selftest-archive\tpan:backup/selftest/archive.tar.zst\n')
+            'device/backup/selftest-archive\tpan:device/backup/selftest/archive.tar.zst\n')
     open(retired, 'w').write('image\tdate\treason\tsha256\tdeleted_by\tbytes\tuts\tkbin_sha\n')
     for name, why in (('boot-elden-vk900b.img', 'superseded-selftest'),
-                      ('boot-elden-vk900c.img', 'offsite:backup/selftest-archive')):
-        os.remove(os.path.join(root, 'out', name))
+                      ('boot-elden-vk900c.img', 'offsite:device/backup/selftest-archive')):
+        os.remove(os.path.join(root, 'device', 'out', name))
         open(retired, 'a').write('%s\t2026-12-04\t%s\tdeadbeef\tselftest\t1\t-\t-\n'
                                  % (name, why))
-    os.remove(os.path.join(root, 'out', 'boot-elden-vk900d.img'))    # d 故意不登记 = 真丢件对照
+    os.remove(os.path.join(root, 'device', 'out', 'boot-elden-vk900d.img'))    # d 故意不登记 = 真丢件对照
     rc, allout, _ = run('--all')
     gate = [l.split('\t')[1:] for l in allout.splitlines() if l.startswith('G\t')]
 
@@ -1011,8 +1012,8 @@ def _selftest():
           st_of('已退役镜像') == {'OK'} and 'boot-elden-vk900b.img' in allout)
     check('(d) offsite 登记行 ⇒ WARN 且给出云端恢复位置与台账',
           st_of('云盘归档') == {'WARN'}
-          and 'pan:backup/selftest/archive.tar.zst' in allout
-          and 'versions/offsite-archives.tsv' in allout)
+          and 'pan:device/backup/selftest/archive.tar.zst' in allout
+          and 'device/versions/offsite-archives.tsv' in allout)
     check('(d) offsite 件未被混进「已退役（真删）」的 OK 文案',
           all('boot-elden-vk900c.img' not in m for s, m in gate if s == 'OK'))
     check('(d) 未登记件仍 FAIL 并点名（判别力保留）',
@@ -1020,27 +1021,27 @@ def _selftest():
     check('(d) 三态同时成立（OK/WARN/FAIL 各至少一条）',
           {s for s, _ in gate} >= {'OK', 'WARN', 'FAIL'})
     # 阴性对照：台账里没有该归档键 ⇒ 文案必须写「未登记」，不许编一个恢复位置出来。
-    open(os.path.join(root, 'versions', 'offsite-archives.tsv'), 'w').write(
+    open(os.path.join(root, 'device', 'versions', 'offsite-archives.tsv'), 'w').write(
             'archive_path_local\tremote\n'
-            'backup/other-archive\tpan:backup/other/archive.tar.zst\n')
+            'device/backup/other-archive\tpan:device/backup/other/archive.tar.zst\n')
     rc, allout, _ = run('--all')
     check('(d) 台账查不到该键 ⇒ 写「未登记」而非编造恢复位置',
-          '未登记该键' in allout and 'pan:backup/other' not in allout)
+          '未登记该键' in allout and 'pan:device/backup/other' not in allout)
 
     # (e)(f) 2026-12-10 修的两处「逼人整表重写」：
     #   原 `fresh()` 按**行序**比对 ⇒ 追加一行就报过期；而唯一的更新入口是 `> 身份表`
     #   整表重写 ⇒ 扫描面外的行（云盘归档/退役）被静默抹掉。
     for name in ('boot-elden-vk900a.img', 'boot-elden-vk900b.img', 'boot-elden-vk900c.img'):
-        open(os.path.join(root, 'out', name), 'wb').write(files[name])
-    open(os.path.join(root, 'out', 'boot-elden-vk900d.img'), 'wb').write(files['boot-elden-vk900c.img'])
+        open(os.path.join(root, 'device', 'out', name), 'wb').write(files[name])
+    open(os.path.join(root, 'device', 'out', 'boot-elden-vk900d.img'), 'wb').write(files['boot-elden-vk900c.img'])
     open(retired, 'w').write('image\tdate\treason\tsha256\tdeleted_by\n')
     rc, tbl, _ = run()
-    open(os.path.join(root, 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
+    open(os.path.join(root, 'kernel', 'build', 'versions', 'vk-kernel-identity.tsv'), 'w').write(tbl)
     rc, _, err = run('--check')
     check('(e) 基线：四件齐全 ⇒ --check rc=0', rc == 0)
 
     # (e) 只调行序（把最后一行的位置换到最前）⇒ 仍必须 rc=0（原实现按行序比 ⇒ 必红）
-    tsv_sb = os.path.join(root, 'versions', 'vk-kernel-identity.tsv')
+    tsv_sb = os.path.join(root, 'kernel', 'build', 'versions', 'vk-kernel-identity.tsv')
     lines = open(tsv_sb).read().splitlines()
     reordered = [lines[0]] + [lines[-1]] + lines[1:-1]
     open(tsv_sb, 'w').write('\n'.join(reordered) + '\n')
@@ -1048,7 +1049,7 @@ def _selftest():
     check('(e) 只改行序 ⇒ --check 仍 rc=0（判定与行序无关）', rc == 0)
 
     # (f) 镜像从盘上消失但**不登记** ⇒ --update 必须保留它的行（不许静默删）
-    os.remove(os.path.join(root, 'out', 'boot-elden-vk900b.img'))
+    os.remove(os.path.join(root, 'device', 'out', 'boot-elden-vk900b.img'))
     rc, out, err = run('--update')
     kept_b = any(l.split('\t')[1] == 'boot-elden-vk900b.img'
                  for l in open(tsv_sb).read().splitlines()[1:] if '\t' in l)
@@ -1059,7 +1060,7 @@ def _selftest():
           rc == 1 and 'boot-elden-vk900b.img' in err)
 
     # (f2) 复原 + --update ⇒ 回到一致（证明 --update 是可日常用的更新入口）
-    open(os.path.join(root, 'out', 'boot-elden-vk900b.img'), 'wb').write(files['boot-elden-vk900b.img'])
+    open(os.path.join(root, 'device', 'out', 'boot-elden-vk900b.img'), 'wb').write(files['boot-elden-vk900b.img'])
     rc, out, err = run('--update')
     rc2, _, _ = run('--check')
     check('(f2) 复原后 --update ⇒ --check rc=0', rc == 0 and rc2 == 0)
@@ -1074,8 +1075,8 @@ def _selftest():
 def update_table(text, tsv=TSV):
     """把本次扫描结果**增量合并**进身份表：同名镜像换新行，表里其它行原样保留（绝不删行）。
 
-    为什么需要（2026-12-10）：文档一直在教 `scripts/vk-identity.py > versions/vk-kernel-identity.tsv`，
-    而扫描面只覆盖 out/ + 本地归档目录。云盘归档（109 件）与已退役（11 件）的镜像**不在扫描面**，
+    为什么需要（2026-12-10）：文档一直在教 `kernel/build/scripts/vk-identity.py > kernel/build/versions/vk-kernel-identity.tsv`，
+    而扫描面只覆盖 device/out/ + 本地归档目录。云盘归档（109 件）与已退役（11 件）的镜像**不在扫描面**，
     整表重生成等于把它们从账上抹掉 —— 这正是「禁重跑 vk-identity.py」那条记忆事故的机制。
     本模式把更新变成「合并」：删行在结构上不可能（下面还有一道断言兜底）。
     返回 (新增, 更新, 保留) 计数。
@@ -1162,7 +1163,7 @@ def main():
                                 capture_output=True).returncode == 0
         return ('unreachable', src) if exists else ('missing', '')
 
-    # 一次并行抽取全部 out/*.img 的内核载荷：§5 版本账与 §5d 身份表共用同一缓存，
+    # 一次并行抽取全部 device/out/*.img 的内核载荷：§5 版本账与 §5d 身份表共用同一缓存，
     # 不再对同一批镜像各解压一遍（旧版三处扫描 = check-doctor 墙钟 ~110s 的主因）。
     prefill_payloads(out_images())
 
@@ -1322,7 +1323,7 @@ def main():
                 and fresh(text, skip_names, degraded=True):
             print('vk-kernel-identity.tsv 降级一致：只在离线列上比过（源树在盘但历史不全 ⇒ '
                   'src_ref/src_tag 等树派生列不可核；补洞需网络）——恢复/补齐命令见 '
-                  'versions/kernel-src-archive.tsv',
+                  'kernel/build/versions/kernel-src-archive.tsv',
                   file=sys.stderr)
             return 0
         print('vk-kernel-identity.tsv 过期（行集合不一致）：表独有 %d 行 / 扫描独有 %d 行'
@@ -1331,8 +1332,8 @@ def main():
             print('  扫描有、表里没有: ' + l.split('\t')[0] + '\t' + l.split('\t')[1], file=sys.stderr)
         for l in only_tsv[:3]:
             print('  表里有、扫描面没有: ' + l.split('\t')[0] + '\t' + l.split('\t')[1], file=sys.stderr)
-        print('  处置：scripts/vk-identity.py --update（增量合并，保留扫描面外的行）；'
-              '**不要**用 `> versions/vk-kernel-identity.tsv` 整表重写 —— 那会丢掉云盘归档/退役件',
+        print('  处置：kernel/build/scripts/vk-identity.py --update（增量合并，保留扫描面外的行）；'
+              '**不要**用 `> kernel/build/versions/vk-kernel-identity.tsv` 整表重写 —— 那会丢掉云盘归档/退役件',
               file=sys.stderr)
         return 1
     sys.stdout.write(text)

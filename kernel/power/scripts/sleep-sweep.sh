@@ -1,7 +1,7 @@
 #!/bin/bash
 # sleep-sweep.sh — 主机侧自动扫掠：设 camera.conf → 反复重启 → 每次真实熄屏 → 记 存活/掉电。
 # 依赖：boot_b = 可启动的 camdp-nocam；掉电后落在 fastboot 时用 `fastboot reboot` 兜底。
-# 用法：bash scripts/sleep-sweep.sh "<模块名，空格分隔>" [轮数]
+# 用法：bash kernel/power/scripts/sleep-sweep.sh "<模块名，空格分隔>" [轮数]
 set -u
 DEV=${DEV:-${TAB:-root@192.168.7.1}}
 S() { timeout 20 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=6 -o BatchMode=yes "$DEV" "$@" 2>/dev/null; }

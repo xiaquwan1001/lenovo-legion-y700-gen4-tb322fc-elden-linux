@@ -1,7 +1,7 @@
 #!/bin/sh
-# probes/m12-icl-ab.sh — ICL 档位 → 充电电流的交替 A/B（设备侧，只读+写 ICL 一个属性）
+# device/scripts/probes/m12-icl-ab.sh — ICL 档位 → 充电电流的交替 A/B（设备侧，只读+写 ICL 一个属性）
 #
-# 用法：scripts/autotest-cycle.sh --image <件>.img --test probes/m12-icl-ab.sh
+# 用法：device/scripts/autotest-cycle.sh --image <件>.img --test device/scripts/probes/m12-icl-ab.sh
 # 判据：交替 500000 / 900000 各两轮，每轮 40 s 采 `qcom-battmgr-bat/current_now` 均值；
 #       900 mA 档的 |电流| 应稳定大于 500 mA 档（同一 USB 主机端口、同一次启动内对照）。
 set -u

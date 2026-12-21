@@ -18,7 +18,7 @@
   --account outlook      = himalaya 包装（复用 read-mail-outlook.sh 的 Sent alias 修正 + timeout）
 
 lore 降级链（每级失败才降下一级，不重试）
-  1. lore raw       scripts/lore-fetch-raw.py（Anubis PoW, cookie 缓存 /tmp/lore-cookies.txt）
+  1. lore raw       kernel/upstream/scripts/lore-fetch-raw.py（Anubis PoW, cookie 缓存 /tmp/lore-cookies.txt）
   2. lore 页面      ~/.local/bin/lore-query.py fetch（同 PoW 逻辑）
   3. patchwork API  https://patchwork.kernel.org/api/1.2/patches/?q=<msgid 或 query>
   4. HyperKitty     https://mailman.alsa-project.org/hyperkitty / https://lists.linaro.org/hyperkitty
@@ -45,10 +45,10 @@ import subprocess
 import sys
 import datetime
 
-REPO = pathlib.Path(__file__).resolve().parent.parent
-LORE_FETCH_RAW = REPO / "scripts" / "lore-fetch-raw.py"
+REPO = pathlib.Path(__file__).resolve().parents[2]
+LORE_FETCH_RAW = REPO / "kernel" / "upstream" / "scripts" / "lore-fetch-raw.py"
 LORE_QUERY = pathlib.Path.home() / ".local" / "bin" / "lore-query.py"
-OUTLOOK_SH = REPO / "scripts" / "read-mail-outlook.sh"
+OUTLOOK_SH = REPO / "device" / "scripts" / "read-mail-outlook.sh"
 HIM_CONFIG = pathlib.Path.home() / ".config" / "himalaya" / "config.toml"
 
 USTC_HOST, USTC_PORT = "mail.ustc.edu.cn", 993
@@ -155,7 +155,7 @@ def get_pw_ustc():
     except Exception:
         pass
     fail("凭据不可用（exit 4）：无 MAILPW / git-credential / 可解锁的 keyring。\n"
-         "下一步：(a) 在图形会话里解锁 keyring 后重跑；或 (b) MAILPW=<密码> python3 scripts/mailctl.py …",
+         "下一步：(a) 在图形会话里解锁 keyring 后重跑；或 (b) MAILPW=<密码> python3 kernel/upstream/scripts/mailctl.py …",
          EXIT_CRED)
 
 

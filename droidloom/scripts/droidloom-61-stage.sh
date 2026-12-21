@@ -2,35 +2,35 @@
 # droidloom-61-stage.sh — 61 档升级「物料清单」的唯一入口：校验 → 生成清单 → （可选）下发设备。
 #
 # 为什么要有这个脚本（2026-12-06 第三十四轮，承接 #852 / 第三十三轮报告 §5.1）：
-#   61 的发布包 recipe（`packaging/cell-spec-arm64.json`，53 条 `android_file_overrides`）
+#   61 的发布包 recipe（`device/packaging/cell-spec-arm64.json`，53 条 `android_file_overrides`）
 #   **不在** image 包里 —— 它只存在于源码树。升级脚本 `droidloom-61-upgrade.sh --apply`
 #   要靠它合并 `cell.json` 的覆盖项（`merge_cell_overrides()`）；缺件只 WARN，
 #   而缺的覆盖项正是 b2a（`bin/installd`、`lib64/libgui.so`）。所以 recipe 与合并工具
 #   必须和 runtime/image/host-bins 同等对待、一起进物料，不能靠人记得手拷。
 #
 # 用法（宿主侧）：
-#   scripts/droidloom-61-stage.sh --check     # 默认：只读校验本机物料源 + 打印清单（零设备）
-#   scripts/droidloom-61-stage.sh --mirror    # 在 out/droidloom-61/stage/ 落一份清单（含 recipe/工具副本）
-#   scripts/droidloom-61-stage.sh --push      # 下发到设备 /tmp/droidloom-61（经 device-ctl put，逐件 sha）
-#   scripts/droidloom-61-stage.sh --selftest  # 纯夹具自测（零设备/零网络，~1 s）
+#   droidloom/scripts/droidloom-61-stage.sh --check     # 默认：只读校验本机物料源 + 打印清单（零设备）
+#   droidloom/scripts/droidloom-61-stage.sh --mirror    # 在 device/out/droidloom-61/stage/ 落一份清单（含 recipe/工具副本）
+#   droidloom/scripts/droidloom-61-stage.sh --push      # 下发到设备 /tmp/droidloom-61（经 device-ctl put，逐件 sha）
+#   droidloom/scripts/droidloom-61-stage.sh --selftest  # 纯夹具自测（零设备/零网络，~1 s）
 #
 # 退出码：0 = 物料齐全（--push 时含设备侧对齐）；1 = 缺件/不符；2 = 用法错误。
 # 环境可覆写（仅自测/换源用）：DL RECIPE BINS UP TOOL STAGE
 set -u
-ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+ROOT=$(cd "$(dirname -- "$0")/../.." && pwd)
 
 DL=${DL:-$HOME/.cache/pi-tmp/dl61}
-RECIPE=${RECIPE:-$ROOT/build/droidloom-61-src/packaging/cell-spec-arm64.json}
-BINS=${BINS:-$ROOT/out/droidloom-61/runtime-bins}
-UP=${UP:-$ROOT/scripts/droidloom-61-upgrade.sh}
-TOOL=${TOOL:-$ROOT/scripts/droidloom-cell-override.sh}
-STAGE=${STAGE:-$ROOT/out/droidloom-61/stage}
-DEVICE=${DEVICE:-$ROOT/scripts/device-ctl}
+RECIPE=${RECIPE:-$ROOT/kernel/cache/build/droidloom-61-src/packaging/cell-spec-arm64.json}
+BINS=${BINS:-$ROOT/device/out/droidloom-61/runtime-bins}
+UP=${UP:-$ROOT/droidloom/scripts/droidloom-61-upgrade.sh}
+TOOL=${TOOL:-$ROOT/droidloom/scripts/droidloom-cell-override.sh}
+STAGE=${STAGE:-$ROOT/device/out/droidloom-61/stage}
+DEVICE=${DEVICE:-$ROOT/device/scripts/device-ctl}
 DEV_PKG=${DEV_PKG:-/tmp/droidloom-61}
 DEV_SCRIPT_DIR=${DEV_SCRIPT_DIR:-/tmp}
 PERSIST_DIR=${PERSIST_DIR:-/root/droidloom-61-material}   # /tmp 是 tmpfs：复位后回滚还需要脚本/recipe
 
-# 61 发布包的 GitHub release digest（reports/droidloom-61-device-20261205.md §2 逐字）
+# 61 发布包的 GitHub release digest（droidloom/reports/droidloom-61-device-20261205.md §2 逐字）
 EXPECT_RUNTIME=${EXPECT_RUNTIME:-2fbfebcf4783e83b72bdb2812f4bcb43f68884201d57d7233f05056b91856a4f}
 EXPECT_IMAGE=${EXPECT_IMAGE:-02938bf84ea5b4e24dbc84ed5dfeb77c5d192362525657dbd6cec7f3866dc41d}
 RUNTIME_ZST=${RUNTIME_ZST:-droidloom-runtime-0.1.0-61-aarch64.pkg.tar.zst}

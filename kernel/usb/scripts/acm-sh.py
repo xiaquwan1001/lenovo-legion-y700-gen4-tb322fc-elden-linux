@@ -5,10 +5,10 @@
 不用 sudo（设备节点是 0666）、不依赖网络。
 
 用法：
-  scripts/acm-sh.py 'uname -r'                  # 单条，打印输出
-  scripts/acm-sh.py -t 20 'systemctl --failed'  # 自定义超时
-  printf 'cmd1\ncmd2\n' | scripts/acm-sh.py -     # 从 stdin 读多条（逐条发，一次性收集）
-  scripts/acm-sh.py --check                     # 只探活
+  kernel/usb/scripts/acm-sh.py 'uname -r'                  # 单条，打印输出
+  kernel/usb/scripts/acm-sh.py -t 20 'systemctl --failed'  # 自定义超时
+  printf 'cmd1\ncmd2\n' | kernel/usb/scripts/acm-sh.py -     # 从 stdin 读多条（逐条发，一次性收集）
+  kernel/usb/scripts/acm-sh.py --check                     # 只探活
 """
 import os
 import select

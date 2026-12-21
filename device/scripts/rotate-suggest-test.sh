@@ -1,7 +1,7 @@
 #!/bin/sh
 # T84 MVP machine-check for the phosh rotation-suggest state machine.
 #
-# - compiles the pure state machine (wt/t84-rotation-suggest/phosh-0.58.0/
+# - compiles the pure state machine (device/wt/t84-rotation-suggest/phosh-0.58.0/
 #   src/rotation-suggest.c) plus the standalone selftest binary
 # - runs the 6 baseline cases
 # - with --selftest, additionally injects broken configs (tilt threshold
@@ -14,9 +14,9 @@
 
 set -e
 
-REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SRC_DIR="$REPO_ROOT/wt/t84-rotation-suggest/phosh-0.58.0/src"
-TEST_SRC="$REPO_ROOT/wt/t84-rotation-suggest/tests/rotation-suggest-selftest.c"
+REPO_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+SRC_DIR="$REPO_ROOT/device/wt/t84-rotation-suggest/phosh-0.58.0/src"
+TEST_SRC="$REPO_ROOT/device/wt/t84-rotation-suggest/tests/rotation-suggest-selftest.c"
 WORKDIR=$(mktemp -d)
 trap 'rm -rf "$WORKDIR"' EXIT
 
@@ -31,7 +31,7 @@ gcc -Wall -Wextra -Werror -O2 \
     $(pkg-config --libs glib-2.0) -lm
 
 echo "== compile: rotate-button geometry (clean + 2 mutations) =="
-GEOM_TEST="$REPO_ROOT/wt/t84-rotation-suggest/tests/rotate-button-geometry-selftest.c"
+GEOM_TEST="$REPO_ROOT/device/wt/t84-rotation-suggest/tests/rotate-button-geometry-selftest.c"
 gcc -Wall -Wextra -Werror -O2 $(pkg-config --cflags glib-2.0) -I"$SRC_DIR" \
     "$SRC_DIR/rotate-button-geometry.c" "$GEOM_TEST" \
     -o "$WORKDIR/geom-clean" $(pkg-config --libs glib-2.0)

@@ -1,24 +1,24 @@
 #!/bin/bash
 # 收口指针（script-redundancy-audit S15 + B13 §2，2026-11-17）：设备侧模块 tar 的**传输/备份/解包/depmod/读回校验**
-#       = scripts/deploy-modules.sh --bundle（唯一实现）；本脚本只剩「ABI 门 + loader 安装 + 依赖序加载 + 取证」。
+#       = kernel/build/scripts/deploy-modules.sh --bundle（唯一实现）；本脚本只剩「ABI 门 + loader 安装 + 依赖序加载 + 取证」。
 
 # deploy-camera-modules.sh — deploy the mainline camera stack to a RUNNING
 # device WITHOUT flashing boot and WITHOUT rebooting (fallback path).
 #
 # Preferred path is the zero-write boot image (camera modules baked into the
 # ramdisk, auto-loaded by /init at cold boot):
-#     fastboot boot out/boot-elden-vk49.img        # persistent root + camera
-#     fastboot boot out/boot-elden-vk49-ram.img    # pure RAM + camera
+#     fastboot boot device/out/boot-elden-vk49.img        # persistent root + camera
+#     fastboot boot device/out/boot-elden-vk49-ram.img    # pure RAM + camera
 # Use this script when the device is already running an older boot image and
 # you want the camera stack without re-booting it.
 #
-# It installs out/camera-modules-<KV>.tar.gz (same build as the running kernel)
-# into /lib/modules/<KV>/ and calls scripts/camera-modules-load.sh, which runs
+# It installs device/out/camera-modules-<KV>.tar.gz (same build as the running kernel)
+# into /lib/modules/<KV>/ and calls kernel/camera/scripts/camera-modules-load.sh, which runs
 # depmod and modprobes the stack in dependency order.
 #
 # usage:
-#   bash scripts/deploy-camera-modules.sh              # copy + depmod + load + evidence
-#   ONLY_COPY=1 bash scripts/deploy-camera-modules.sh  # copy/unpack only
+#   bash kernel/camera/scripts/deploy-camera-modules.sh              # copy + depmod + load + evidence
+#   ONLY_COPY=1 bash kernel/camera/scripts/deploy-camera-modules.sh  # copy/unpack only
 #
 # Device discipline: this writes to the rootfs; coordinate before running.
 set -euo pipefail
@@ -34,10 +34,10 @@ SSH="timeout -k 5 $STMO ssh"
 SCP="timeout -k 5 $STMO scp"
 
 # KV: prefer the on-disk marker, else ask the tree.  Must equal `uname -r`.
-KV=$(grep -m1 '' "$ROOT/patches/camera-kver" 2>/dev/null || true)
-[ -n "$KV" ] || KV=$(cd "$ROOT/linux" && make -s ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- kernelrelease 2>/dev/null)
-BUNDLE="$ROOT/out/camera-modules-$KV.tar.gz"
-[ -f "$BUNDLE" ] || { echo "missing bundle: $BUNDLE (run scripts/package-camera-modules.sh)"; exit 1; }
+KV=$(grep -m1 '' "$ROOT/kernel/camera/patches/camera-kver" 2>/dev/null || true)
+[ -n "$KV" ] || KV=$(cd "$ROOT/kernel/linux" && make -s ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- kernelrelease 2>/dev/null)
+BUNDLE="$ROOT/device/out/camera-modules-$KV.tar.gz"
+[ -f "$BUNDLE" ] || { echo "missing bundle: $BUNDLE (run kernel/camera/scripts/package-camera-modules.sh)"; exit 1; }
 
 echo "KV=$KV"
 echo "bundle=$BUNDLE ($(du -h "$BUNDLE" | cut -f1))"
@@ -53,7 +53,7 @@ fi
 # CONFIG_SUSPEND 差异 → struct device.of_node 偏移 624 vs 680 → fastrpc 读成 NULL →
 # rpmsg 死循环 + `/dev/fastrpc-*` 全缺 + SSC 传感器全废）。这里比对模块构建树的
 # .config 与现役 SSOT 参考 config 的 27 项 ABI 敏感项，不一致就拒绝部署。
-CAMD_TREE=${CAMD_TREE:-$ROOT/$(sed -n 's/^\(build\/[^ #]*\).*/\1/p' "$ROOT/patches/current-tree" 2>/dev/null | head -1)}
+CAMD_TREE=${CAMD_TREE:-$ROOT/$(sed -n 's/^\(build\/[^ #]*\).*/\1/p' "$ROOT/kernel/general/patches/current-tree" 2>/dev/null | head -1)}
 # fail-closed：找不到构建树的 .config 时**不能**静默跳过 ABI 门（PITFALLS #367 就是这么漏的）
 if [ ! -f "$CAMD_TREE/.config" ]; then
 	if [ "${SKIP_ABI_ASSERT:-0}" = 1 ]; then
@@ -66,7 +66,7 @@ if [ ! -f "$CAMD_TREE/.config" ]; then
 fi
 if [ -f "$CAMD_TREE/.config" ]; then
 	echo "== 0) ABI gate (tree=$CAMD_TREE) =="
-	bash "$ROOT/scripts/check-abi-config.sh" "$CAMD_TREE/.config" || {
+	bash "$ROOT/kernel/build/scripts/check-abi-config.sh" "$CAMD_TREE/.config" || {
 		echo "REFUSING: 模块构建树与 SSOT 参考 config 的 ABI 敏感项不一致（见上）；修好或显式 SKIP_ABI_ASSERT=1 绕过" >&2
 		exit 1
 	}
@@ -74,11 +74,11 @@ else
 	echo "WARN: 找不到 $CAMD_TREE/.config，跳过 ABI 门禁（用 CAMD_TREE=<树目录> 指定）" >&2
 fi
 
-echo "== 1) transfer（thin wrapper：实现全在 scripts/deploy-modules.sh --bundle）=="
-bash "$ROOT/scripts/deploy-modules.sh" --bundle "$BUNDLE" --uts "$KV" --target "$DEV"
+echo "== 1) transfer（thin wrapper：实现全在 kernel/build/scripts/deploy-modules.sh --bundle）=="
+bash "$ROOT/kernel/build/scripts/deploy-modules.sh" --bundle "$BUNDLE" --uts "$KV" --target "$DEV"
 
 echo "== 2) install loader =="
-$SCP "${SSHOPTS[@]}" "$ROOT/scripts/camera-modules-load.sh" "$DEV:/usr/local/sbin/camera-modules-load.sh"
+$SCP "${SSHOPTS[@]}" "$ROOT/kernel/camera/scripts/camera-modules-load.sh" "$DEV:/usr/local/sbin/camera-modules-load.sh"
 $SSH "${SSHOPTS[@]}" "$DEV" "chmod 755 /usr/local/sbin/camera-modules-load.sh"
 
 [ "${ONLY_COPY:-0}" = "1" ] && { echo "ONLY_COPY=1 → not loading"; exit 0; }

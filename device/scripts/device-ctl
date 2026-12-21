@@ -5,35 +5,35 @@
 #       收敛成一条命令，全部经 device-lock 串行化，全部有 dry-run 与离线自检。
 #
 # 用法（宿主侧运行）：
-#   scripts/device-ctl --help
-#   scripts/device-ctl --selftest                 # 离线自检（不碰设备）
-#   scripts/device-ctl --dry-run tap 950 2200     # 只打印将执行的远端命令
+#   device/scripts/device-ctl --help
+#   device/scripts/device-ctl --selftest                 # 离线自检（不碰设备）
+#   device/scripts/device-ctl --dry-run tap 950 2200     # 只打印将执行的远端命令
 #
-#   scripts/device-ctl ssh '<任意远端命令...>'     # 逃生口（经 device-lock）
-#   scripts/device-ctl ps phosh                    # ps -eo comm 精确匹配（grep -x 语义）
-#   scripts/device-ctl kill-by-name <COMM> [--yes] # 按 comm 精确名杀（替代 pkill -x / pkill -f；#821）
-#   scripts/device-ctl grab [out.png]              # 远端 grim → scp 回（默认 out/device-ctl/<ts>/grab.png）
-#   scripts/device-ctl tap X Y                     # uinput-touch tap
-#   scripts/device-ctl swipe X1 Y1 X2 Y2 [ms]      # uinput-touch swipe（ms→steps，每步 20 ms）
-#   scripts/device-ctl arc   X1 Y1 X2 Y2 [ms]      # uinput-touch hold-arc（ms→steps）
-#   scripts/device-ctl key <space|back|enter|esc|tab|KEYCODE>
-#   scripts/device-ctl type <text>                 # ydotool type
-#   scripts/device-ctl windows                     # wlrctl toplevel list（原样输出）
-#   scripts/device-ctl assert-window <ERE>         # 断言某个 toplevel 在（grep -E 命中 rc=0）
-#   scripts/device-ctl unlock                      # 锁屏则注入 Space 并轮询 ≤15 s；未锁屏 rc=0
-#   scripts/device-ctl assert-color X Y R G B [tol]# 像素颜色断言（坐标 = grab 那张 PNG 的像素）
-#   scripts/device-ctl put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]   # 写设备文件（#800 防呆）
-#   scripts/device-ctl get <设备绝对路径> <本地路径>    # 读设备文件（两侧 sha256 校验）
-#   scripts/device-ctl wait-ssh [secs]
-#   scripts/device-ctl wait-fastboot [secs]
-#   scripts/device-ctl boot-bootloader [--yes]     # 软路径进 bootloader（会重启；无 --yes → rc=3）
-#   scripts/device-ctl --install-uinput            # 把 out/tools/uinput-touch 部署到设备（不自动构建）
+#   device/scripts/device-ctl ssh '<任意远端命令...>'     # 逃生口（经 device-lock）
+#   device/scripts/device-ctl ps phosh                    # ps -eo comm 精确匹配（grep -x 语义）
+#   device/scripts/device-ctl kill-by-name <COMM> [--yes] # 按 comm 精确名杀（替代 pkill -x / pkill -f；#821）
+#   device/scripts/device-ctl grab [out.png]              # 远端 grim → scp 回（默认 device/out/device-ctl/<ts>/grab.png）
+#   device/scripts/device-ctl tap X Y                     # uinput-touch tap
+#   device/scripts/device-ctl swipe X1 Y1 X2 Y2 [ms]      # uinput-touch swipe（ms→steps，每步 20 ms）
+#   device/scripts/device-ctl arc   X1 Y1 X2 Y2 [ms]      # uinput-touch hold-arc（ms→steps）
+#   device/scripts/device-ctl key <space|back|enter|esc|tab|KEYCODE>
+#   device/scripts/device-ctl type <text>                 # ydotool type
+#   device/scripts/device-ctl windows                     # wlrctl toplevel list（原样输出）
+#   device/scripts/device-ctl assert-window <ERE>         # 断言某个 toplevel 在（grep -E 命中 rc=0）
+#   device/scripts/device-ctl unlock                      # 锁屏则注入 Space 并轮询 ≤15 s；未锁屏 rc=0
+#   device/scripts/device-ctl assert-color X Y R G B [tol]# 像素颜色断言（坐标 = grab 那张 PNG 的像素）
+#   device/scripts/device-ctl put <本地文件> <设备绝对路径> [--mode 755] [--owner root:root]   # 写设备文件（#800 防呆）
+#   device/scripts/device-ctl get <设备绝对路径> <本地路径>    # 读设备文件（两侧 sha256 校验）
+#   device/scripts/device-ctl wait-ssh [secs]
+#   device/scripts/device-ctl wait-fastboot [secs]
+#   device/scripts/device-ctl boot-bootloader [--yes]     # 软路径进 bootloader（会重启；无 --yes → rc=3）
+#   device/scripts/device-ctl --install-uinput            # 把 device/out/tools/uinput-touch 部署到设备（不自动构建）
 #
-# a11y（AT-SPI；实现 = scripts/atspi-probe.sh，默认 dry-run）：
-#   scripts/device-ctl a11y-dump [--grep NAME] [--actions-only] [--app APP]   # 读树，输出/rc 透传
-#   scripts/device-ctl a11y-act NAME [--app APP] [--yes]   # 按名字点；无 --yes ⇒ rc=3
-#   scripts/device-ctl a11y-click NAME --origin DX,DY [--app APP] [--role ROLE] [--yes]   # extents→tap（中转 scripts/a11y-click.py）
-#   scripts/device-ctl assert-a11y NAME [--app APP]        # 存在性断言（命中 0 / 未命中 1）
+# a11y（AT-SPI；实现 = phosh/scripts/atspi-probe.sh，默认 dry-run）：
+#   device/scripts/device-ctl a11y-dump [--grep NAME] [--actions-only] [--app APP]   # 读树，输出/rc 透传
+#   device/scripts/device-ctl a11y-act NAME [--app APP] [--yes]   # 按名字点；无 --yes ⇒ rc=3
+#   device/scripts/device-ctl a11y-click NAME --origin DX,DY [--app APP] [--role ROLE] [--yes]   # extents→tap（中转 phosh/scripts/a11y-click.py）
+#   device/scripts/device-ctl assert-a11y NAME [--app APP]        # 存在性断言（命中 0 / 未命中 1）
 #
 # 退出码：0 成功；1 执行失败/设备不可达/sha256 校验不通过；2 用法错误/未知子命令/非法参数（含 put 的 0 字节源文件）；
 #         3 需要确认（未给 --yes）。
@@ -41,8 +41,8 @@
 # 设备写文件一律走 `put`（scp + 两侧 sha256 + 原子 mv），**不要**用 `ssh 'cat > f'`（PITFALLS #800）。
 #
 # 纪律：
-#   * 所有设备访问经 scripts/lib-device-lock.sh（fd 9 持锁到进程退出）。
-#   * 所有远端调用用 `timeout -k` 包住；每条执行的命令落 out/device-ctl/<ts>/cmd.log。
+#   * 所有设备访问经 device/scripts/lib-device-lock.sh（fd 9 持锁到进程退出）。
+#   * 所有远端调用用 `timeout -k` 包住；每条执行的命令落 device/out/device-ctl/<ts>/cmd.log。
 #   * 进程匹配用 `ps -eo comm | grep -x`（不用 -f，避免命令行自匹配；PITFALLS 设备侧写法同源）。
 #   * tap/swipe/arc 依赖设备端 /usr/local/bin/uinput-touch，缺失时报错并提示 --install-uinput（不自动装）。
 #   * 断言类（windows/assert-window/unlock/assert-color）只判「可观察事实」，不承诺窗口内容正确；
@@ -52,17 +52,17 @@
 set -u
 
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 
 # 单一实现来源：SSH 选项/TAB 默认、软路径重启、设备锁全部复用现有库
-. "$ROOT/scripts/lib-ssh.sh"
-. "$ROOT/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-ssh.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 
 # lib-soft-bootloader.sh 在**加载时**会用自己的 $1 判 --selftest（并 exit），
 # 因此只能在函数里加载（函数内 $1 为空），不能顶层 source。
 load_soft_bl() {
 	[ "${SOFT_BL_LOADED:-0}" = 1 ] && return 0
-	. "$ROOT/scripts/lib-soft-bootloader.sh"
+	. "$ROOT/device/scripts/lib-soft-bootloader.sh"
 	SOFT_BL_LOADED=1
 }
 
@@ -71,13 +71,13 @@ UNLOCK_WAIT=${UNLOCK_WAIT:-15}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
 WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
 TS=$(date +%Y%m%d-%H%M%S)
-OUTROOT=${DEVICE_CTL_OUT:-$ROOT/out/device-ctl}
+OUTROOT=${DEVICE_CTL_OUT:-$ROOT/device/out/device-ctl}
 LOGDIR=$OUTROOT/$TS
-# a11y 子命令的唯一实现 = scripts/atspi-probe.sh（宿主侧包装：scp .py + 设备锁 + timeout；
+# a11y 子命令的唯一实现 = phosh/scripts/atspi-probe.sh（宿主侧包装：scp .py + 设备锁 + timeout；
 # 退出码 0 ok / 2 用法 / 3 白名单拒绝 / 4 无匹配 / 5 a11y bus 不通 / 6 节点无动作=GTK4 行）。
 # 它自己取设备锁，因此 a11y 子命令外层**不**再取锁（同 flock 由子进程等则会自锁 LOCK_WAIT）。
-ATSPI_PROBE=${ATSPI_PROBE:-$ROOT/scripts/atspi-probe.sh}
-A11Y_CLICK=${A11Y_CLICK:-$ROOT/scripts/a11y-click.py}
+ATSPI_PROBE=${ATSPI_PROBE:-$ROOT/phosh/scripts/atspi-probe.sh}
+A11Y_CLICK=${A11Y_CLICK:-$ROOT/phosh/scripts/a11y-click.py}
 ATSPI_TIMEOUT=${ATSPI_TIMEOUT:-300}
 
 # 以桌面用户身份跑远端命令的前缀（grim/ydotool 都需要合成器会话环境）
@@ -90,7 +90,7 @@ usage() {
 	cat <<'EOF'
 device-ctl — 平板（TB322FC/elden）统一控制 CLI（宿主侧运行）
 
-usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
+usage: device/scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
 
 子命令：
   help | --help            本帮助
@@ -102,7 +102,7 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   kill-by-name <COMM>     按 comm 精确名杀进程（TERM）；先取一次 `ps -eo pid=,comm=,args=` 快照，
                            打印命中 pid + 命令行，kill 后再取一次复查；无 --yes 只列举并 rc=3，无匹配 rc=1。
                            匹配键 = COMM 前 15 字符（内核 comm 截断，#821），超长时打印说明
-  grab [out.png]           远端 grim 截图并 scp 回来（默认 out/device-ctl/<ts>/grab.png）
+  grab [out.png]           远端 grim 截图并 scp 回来（默认 device/out/device-ctl/<ts>/grab.png）
   windows                  列 toplevel（wlrctl toplevel list；每行原样输出）
   assert-window <ERE>      断言某 toplevel 存在（对 windows 输出 grep -E；命中打印命中行 rc=0；
                            0 个 toplevel 一律 rc=1——空输出不能证明「窗口在」）
@@ -114,9 +114,9 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
                            断言 (X,Y) 像素 ≈ RGB（每通道容差 tol，默认 16）；失败打印实际值。
                            坐标空间 = grab 落盘 PNG 的像素（本机 3040x1902），不是 logical 坐标
   a11y-dump [--grep NAME] [--actions-only] [--app APP]
-                           读设备 AT-SPI 树（scripts/atspi-probe.sh）；输出与退出码原样透传
+                           读设备 AT-SPI 树（phosh/scripts/atspi-probe.sh）；输出与退出码原样透传
   a11y-click <NAME> --origin DX,DY [--app APP] [--role ROLE] [--yes]
-                           按名字取 AT-SPI extents 中心再注入点按（= 中转 scripts/a11y-click.py；
+                           按名字取 AT-SPI extents 中心再注入点按（= 中转 phosh/scripts/a11y-click.py；
                            本体实现与坐标系闸都在那里，本入口只加 --yes 确认闸与日志）。
                            **--origin 必需**：AT-SPI extents 是 surface 相对坐标（PITFALLS #861），
                            满屏/最大化 surface 才是 0,0。无 --yes 时只打印 tap 行并 rc=3。
@@ -143,7 +143,7 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   wait-ssh [secs]          轮询直到 SSH 通（默认 30 s）
   wait-fastboot [secs]     轮询直到 fastboot 上线（默认 90 s）
   boot-bootloader          Linux → bootloader（会重启；无 --yes 时只打印并 rc=3）
-  --install-uinput         把 out/tools/uinput-touch 部署到设备 /usr/local/bin（不自动构建）
+  --install-uinput         把 device/out/tools/uinput-touch 部署到设备 /usr/local/bin（不自动构建）
 
 全局选项：
   --dry-run                只打印将执行的远端命令，不连设备、不写日志
@@ -152,13 +152,13 @@ usage: scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
 设备写文件不要用 `ssh 'cat > 文件'`：`ssh -n` 不转发 stdin ⇒ 静默写 0 字节且全 rc=0（PITFALLS #800）。
 用 `put`/`get`：判据是字节数 + sha256 两侧对齐，不是「命令没报错」。
 
-环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 out/device-ctl）、
+环境：TAB（默认 root@192.168.7.1）、DEV_UID（默认 1001）、LOCK_WAIT、S_TIMEOUT、DEVICE_CTL_OUT（日志根，默认 device/out/device-ctl）、
       UNLOCK_WAIT（unlock 复查上限，默认 15 s）、DEVICE_CTL_PX_PNG（assert-color 离线接缝：跳过取像素、直接读该 PNG；仅自检用）、
       DEVICE_CTL_GEOM（tap/swipe/arc 的显示几何离线接缝："mode_w mode_h transform scale"；免 ssh 查 wlr-randr，仅自检用）、
-      ATSPI_PROBE（a11y 子命令的实现路径，默认 scripts/atspi-probe.sh；自检用桩）、ATSPI_TIMEOUT（外层上限，默认 300 s）
-日志：out/device-ctl/<ts>/cmd.log；a11y 子命令另落 out/atspi-probe/<ts>/（probe 自己的产物）
+      ATSPI_PROBE（a11y 子命令的实现路径，默认 phosh/scripts/atspi-probe.sh；自检用桩）、ATSPI_TIMEOUT（外层上限，默认 300 s）
+日志：device/out/device-ctl/<ts>/cmd.log；a11y 子命令另落 device/out/atspi-probe/<ts>/（probe 自己的产物）
 
-a11y 子命令的设备锁由 scripts/atspi-probe.sh 内部获取（外层不重复持锁，否则自锁等满 LOCK_WAIT）。
+a11y 子命令的设备锁由 phosh/scripts/atspi-probe.sh 内部获取（外层不重复持锁，否则自锁等满 LOCK_WAIT）。
 
 退出码：0 成功；1 执行失败（含 put/get 的 sha256 校验不通过）；
         2 用法错误/未知子命令/非法参数（--mode 非八进制、非绝对路径、put 的源文件 0 字节或不存在）；
@@ -239,7 +239,7 @@ cmd_ps() {
 
 # kill-by-name <COMM> — 按 comm 精确名杀进程（替代 `pkill -x <名字>` / `pkill -f` 两条错路）
 #
-# 为什么要有它（T80 实测，archive/20261219-reports-old/t80-atspi-pilot-20261203.md §3 缺陷②）：
+# 为什么要有它（T80 实测，phosh/archive/20261219-reports-old/t80-atspi-pilot-20261203.md §3 缺陷②）：
 #   * `pkill -f <模式>` 会自匹配调用它的那条 shell（命令行里就含该模式，技能 `pkill-self-match`）；
 #   * `pkill -x <名字>` 在名字 >15 字符时**永远杀不到** —— 内核 comm 截断到 15 字符（PITFALLS #821）。
 # 判据口径：设备侧一次 `ps -eo pid=,comm=,args=` 快照 → 宿主侧按 comm 精确比较（键 = 名字前 15 字符）
@@ -328,11 +328,11 @@ cmd_grab() {
 	local out=${1:-$LOGDIR/grab.png}
 	local rtmp="/tmp/device-ctl-grab-$$.png"
 	# 熄屏叫醒的常量（grim 失败 ⇒ 注入两次真实指针移动 ⇒ 重抓一次）。
-	# 设备侧同一套动作的另一份实现在 scripts/wake-screen.sh 的 do_wake（那份是 /usr/local/bin/elden-wake
+	# 设备侧同一套动作的另一份实现在 kernel/power/scripts/wake-screen.sh 的 do_wake（那份是 /usr/local/bin/elden-wake
 	# 的源件，deploy-desktop-shell.sh §18 ④ 按 sha 逐字节比对，改动要连带重跑 deploy）——坐标同源
 	# （520,520 / 480,480），但稳定/重试策略**不同**：本处两次移动之间不等待、移动后 sleep 1 重抓一次；
 	# wake-screen.sh 间插 sleep 0.3 并最多 10 次 ×0.5 s 探测 + 60 KB 字节门。
-	# 去重方案（未实施，见 archive/20261219-reports-old/device-ctl-integration-20261130.md 尾节）：让 wake-screen.sh 长出一个
+	# 去重方案（未实施，见 device/archive/20261219-reports-old/device-ctl-integration-20261130.md 尾节）：让 wake-screen.sh 长出一个
 	# 「只扫一次」的原子口径，本处改为远端调用它，常量只留在 wake-screen.sh。
 	local wake_x1=520 wake_y1=520 wake_x2=480 wake_y2=480 wake_settle=1
 	local body
@@ -386,7 +386,7 @@ display_geom() {
 
 # touch_native <逻辑X> <逻辑Y> → "面板X 面板Y mode_w mode_h"（0）/ 1=取不到几何或不支持 / 2=坐标越界
 # 换算依据 = wlroots apply_output_transform（wlroots-0.20.x/types/wlr_cursor.c）+ r78 E5 三点实测
-# （reports/t127-e5-calibration-r78-20261211.md，PITFALLS #895 收口）：
+# （device/reports/t127-e5-calibration-r78-20261211.md，PITFALLS #895 收口）：
 #   libinput 把 DIRECT 触摸归一化到 [0,1]，wlroots 先按 output transform 旋转/镜像，再映射到逻辑布局盒；
 #   逻辑盒尺寸 = wlr_output_effective_resolution（90/270 交换宽高）：
 #     t=0   : px = lx·s,    py = ly·s
@@ -481,7 +481,7 @@ cmd_touch() {
 	rrun "$guarded" 30
 	rc=$?
 	if [ "$rc" = 127 ]; then
-		echo "device-ctl: 装它：先 tools/uinput-touch-build.sh 交叉编译，再 $SELF --install-uinput" >&2
+		echo "device-ctl: 装它：先 device/scripts/tools/uinput-touch-build.sh 交叉编译，再 $SELF --install-uinput" >&2
 		return 1
 	fi
 	return $rc
@@ -693,7 +693,7 @@ cmd_assert_color() {
 		# 不像 grab 那样注入 mousemove 唤醒：挪指针会改 hover 像素，污染被断言的画面
 		if ! rrun "$cmd" 30 >"$png"; then
 			rm -f "$png"
-			echo "device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 scripts/wake-screen.sh 或 device-ctl grab 唤醒）" >&2
+			echo "device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 kernel/power/scripts/wake-screen.sh 或 device-ctl grab 唤醒）" >&2
 			return 1
 		fi
 	fi
@@ -723,7 +723,7 @@ cmd_assert_color() {
 # --------------------------------------------------------------------------- a11y 子命令（AT-SPI）
 #
 # 用途：注入触摸点不动 GTK4 列表行（PITFALLS #799），但 a11y 树里每个控件都有名字，phosh 的
-# GTK3/St 按钮还带「点击」动作。这三个子命令把 scripts/atspi-probe.sh 接进统一入口：
+# GTK3/St 按钮还带「点击」动作。这三个子命令把 phosh/scripts/atspi-probe.sh 接进统一入口：
 #   a11y-dump   读树（只读）；a11y-act 按名字点一个动作（--yes 才真点）；assert-a11y 存在性断言。
 # 安全闸三道：① 外层无 --yes ⇒ 只跑 probe 的 dry-run 且 rc=3；② probe 内白名单（只 app=phosh 的
 # 点击类动作、名字/动作含 关闭/close/退出/quit 一律拒）⇒ rc=3 原样透传；③ 节点无动作（GTK4 行）⇒ rc=6。
@@ -820,7 +820,7 @@ EOF
 }
 
 # cmd_a11y_click <NAME> --origin DX,DY [--app APP] [--role ROLE] [--yes]
-# 单一实现 = scripts/a11y-click.py（extents 是 surface 相对坐标，PITFALLS #861）：本函数只负责
+# 单一实现 = phosh/scripts/a11y-click.py（extents 是 surface 相对坐标，PITFALLS #861）：本函数只负责
 # ① device-ctl 的 --yes 确认闸（无 --yes ⇒ 不传 --apply 且 rc=3）② 日志 ③ 退码原样透传。
 cmd_a11y_click() {
 	local name="" origin="" app="" role=""
@@ -915,7 +915,7 @@ cmd_ssh() {
 # `uname -r` 有值）。两类设备共用一套 adb/主机，不区分就会误判。
 cmd_who() {
 	printf '本机平板（TB322FC/elden）\n'
-	printf '  ssh 目标 : %s（USB-NCM；不通先 sudo scripts/ncm-host-up.sh）\n' "$TAB"
+	printf '  ssh 目标 : %s（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）\n' "$TAB"
 	local rc=0 up kver host
 	up=$(rrun 'echo up' 8 2>/dev/null) || true
 	if [ "$up" = up ]; then
@@ -941,10 +941,10 @@ cmd_who() {
 	while IFS="$(printf '\t')" read -r serial state; do
 		[ -n "$serial" ] || continue
 		case "$serial" in
-			MDX5T20730009849) note='P40pro（他人机；DEVICE/README §1.1 已登记）' ;;
+			MDX5T20730009849) note='P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）' ;;
 			emulator-*)       note='模拟器' ;;
 			HA2EXB0E|51318dc0) note='本机平板的 fastboot/adb 串号（只在 Android/BL 时出现）' ;;
-			*)                note='未知串号（先查 DEVICE/README §1.1 再动）' ;;
+			*)                note='未知串号（先查 device/docs/DEVICE/README §1.1 再动）' ;;
 		esac
 		printf '  %s  %s  = %s\n' "$serial" "$state" "$note"
 	done <<EOF
@@ -1001,7 +1001,7 @@ cmd_boot_bootloader() {
 		cat >&2 <<EOF
 device-ctl: boot-bootloader 会让设备重启离开 Linux（破坏性=否，但会中断当前工作）。
   将执行：ssh $TAB 'sync; systemctl reboot [--reboot-argument=bootloader]'
-  判据：PITFALLS #712（软路径）；失败文案见 scripts/lib-soft-bootloader.sh
+  判据：PITFALLS #712（软路径）；失败文案见 device/scripts/lib-soft-bootloader.sh
   确认后重跑：$SELF --yes boot-bootloader
 EOF
 		return 3
@@ -1016,10 +1016,10 @@ EOF
 }
 
 cmd_install_uinput() {
-	local bin=$ROOT/out/tools/uinput-touch
+	local bin=$ROOT/device/out/tools/uinput-touch
 	local dst=/usr/local/bin/uinput-touch
 	if [ ! -x "$bin" ]; then
-		echo "device-ctl: 本地缺 $bin（先跑 tools/uinput-touch-build.sh 交叉编译；本命令不自动构建）" >&2
+		echo "device-ctl: 本地缺 $bin（先跑 device/scripts/tools/uinput-touch-build.sh 交叉编译；本命令不自动构建）" >&2
 		return 1
 	fi
 	# T81：「最小权限 + 防呆」——不再 scp 到 /tmp 再 install，而是直接走 put（两侧 sha256 + 原子 mv），
@@ -1408,7 +1408,7 @@ EOS
 	# ⑦ --app 同时作用于 dump/act
 	check "a11y-act-app" 0 'chosen: 点击' --yes a11y-act 设置 --app phosh
 	argv_is "a11y-act-app-passed" '--name 设置 --app phosh --apply'
-	# ⑨ a11y-click：中转 scripts/a11y-click.py，不自己算坐标（extents 是 surface 相对，#861）
+	# ⑨ a11y-click：中转 phosh/scripts/a11y-click.py，不自己算坐标（extents 是 surface 相对，#861）
 	STUB_PROBE_OUT='3|phosh|push button|设置|点击|10,20,30,40' STUB_PROBE_RC=0
 	STUB_CLICK_OUT='tap 506 317' STUB_CLICK_RC=0
 	click_argv_is() { # click_argv_is <名字> <want 全串> [forbid 子串]

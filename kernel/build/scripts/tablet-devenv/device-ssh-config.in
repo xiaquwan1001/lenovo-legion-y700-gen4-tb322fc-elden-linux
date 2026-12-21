@@ -1,6 +1,6 @@
 # ~/.ssh/config（设备侧，两账户各一份）
-# 真源：scripts/tablet-devenv/device-ssh-config.in（2026-12-19 入仓；部署入口 scripts/deploy-tablet-devenv.sh）
-# 出处：DEVICE/dev-terminal.md §2b（12-08 从主机整体同步）+ reports/tablet-agent-parity-20261211.md §7（反向别名 pc/pc-campus）
+# 真源：kernel/build/scripts/tablet-devenv/device-ssh-config.in（2026-12-19 入仓；部署入口 device/scripts/deploy-tablet-devenv.sh）
+# 出处：device/docs/DEVICE/dev-terminal.md §2b（12-08 从主机整体同步）+ device/reports/tablet-agent-parity-20261211.md §7（反向别名 pc/pc-campus）
 #
 # 单一密钥策略（照抄主机）：全站只用 ~/.ssh/id_rsa（RSA4096，与主机同一把，已登记 5 站）。
 # 出网口径 D4=A：设备 WiFi 是 captive portal，**直连外网 TCP 不通**（2026-12-19 实测

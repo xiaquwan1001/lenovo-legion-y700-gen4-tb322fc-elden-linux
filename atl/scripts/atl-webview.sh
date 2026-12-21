@@ -19,31 +19,31 @@
 #   任一条不符 ⇒ 该臂 rc=1、整轮 rc=1。
 #
 # 单变量：`webview-on` 与 `webview-off` 跑**同一枚 APK**（`atl-webview-probe-page.apk`）、同一前缀、
-#   同一 profile、同一超时、同一夹具（`scripts/atl-sandbox.sh --run`），唯一差别 = 进程环境里
+#   同一 profile、同一超时、同一夹具（`atl/scripts/atl-sandbox.sh --run`），唯一差别 = 进程环境里
 #   `ATL_UGLY_ENABLE_WEBVIEW` 有/无（off 臂显式 `env -u`，防宿主泄漏）。
 # 阴性对照：`webview-blank` 用同一份源码编的 `LOAD_PAGE=false` 变体（不调用 load*）——
 #   即使 env=1 也必须「无 page_finished + 无红像素」；它若渲染出红页，说明判据没有牙。
 #
 # 配套：`--run` 不重建 APK ⇒ 比对 `$OUT/probe-apks.sha256`（`--build` 产出），不符/缺失 ⇒ rc=2。
-# 抓屏：只读复用 `probes/atl-mediacodec/src/xwin_capture.c`（Composite 窗口 pixmap）编进 `$OUT/bin`。
+# 抓屏：只读复用 `atl/scripts/probes/atl-mediacodec/src/xwin_capture.c`（Composite 窗口 pixmap）编进 `$OUT/bin`。
 #
 # 用法：
-#   scripts/atl-webview.sh --build       # 编两枚探针 APK 到 out/
-#   scripts/atl-webview.sh --run         # 跑三臂（on/off/blank）+ 抓屏判据
-#   scripts/atl-webview.sh --all         # build + run
-#   scripts/atl-webview.sh --self-test   # 全离线自检（判据正/负对照 + 臂契约 + 红色解析 + APK 配套）
+#   atl/scripts/atl-webview.sh --build       # 编两枚探针 APK 到 device/out/
+#   atl/scripts/atl-webview.sh --run         # 跑三臂（on/off/blank）+ 抓屏判据
+#   atl/scripts/atl-webview.sh --all         # build + run
+#   atl/scripts/atl-webview.sh --self-test   # 全离线自检（判据正/负对照 + 臂契约 + 红色解析 + APK 配套）
 #   选项：-o/--out <目录>  -p/--profile <profile>  -t/--timeout <秒>  --arms "<臂列表>"
 #         --red-min <0..1>  --atl-prefix <前缀>
 #   退出码：0 = 三臂契约全符合 / 1 = 任一臂契约不符（读数照落盘）/ 2 = 环境不可用
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
-PROBE_DIR="$REPO_ROOT/patches-userland/atl-webview-20261215/probe"
-CAPTURE_SRC="$REPO_ROOT/probes/atl-mediacodec/src/xwin_capture.c"
-OUT="${ATL_WEBVIEW_OUT:-$REPO_ROOT/out/atl-webview-$UTC_DATE}"
-ATL_PREFIX="${ATL_PREFIX:-$REPO_ROOT/out/atl-offset-size-20261214/prefix}"
+PROBE_DIR="$REPO_ROOT/atl/patches/atl-webview-20261215/probe"
+CAPTURE_SRC="$REPO_ROOT/atl/scripts/probes/atl-mediacodec/src/xwin_capture.c"
+OUT="${ATL_WEBVIEW_OUT:-$REPO_ROOT/device/out/atl-webview-$UTC_DATE}"
+ATL_PREFIX="${ATL_PREFIX:-$REPO_ROOT/device/out/atl-offset-size-20261214/prefix}"
 SDK="${ATL_PROBE_SDK:-$HOME/android-dev/sdk}"
 pick_build_tools() {
   local d best=""
@@ -334,7 +334,7 @@ run_one() { # $1=arm
   # shellcheck disable=SC2086
   ( env $envspec ATL_PREFIX="$ATL_PREFIX" ATL_P2_OUT="$rundir" \
       timeout -k 10 $((TIMEOUT + 45)) \
-      bash "$REPO_ROOT/scripts/atl-sandbox.sh" --run -t "$TIMEOUT" -p "$PROFILE" "$apk" \
+      bash "$REPO_ROOT/atl/scripts/atl-sandbox.sh" --run -t "$TIMEOUT" -p "$PROFILE" "$apk" \
       > "$rundir/sandbox.out" 2>&1 ) &
   local run_pid=$!
   local red

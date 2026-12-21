@@ -12,29 +12,29 @@
 #   OTHER_STAGE   收到 `stop=M` 且 M≠N              ⇒ 镜像/cmdline 串了，作废这一发
 #   INCONC        其他（无输出但设备活着等）        ⇒ 重跑
 #
-# 阶段语义（patches/uefi/20261104R20-stage-bisect）：
+# 阶段语义（kernel/uefi/patches/uefi/20261104R20-stage-bisect）：
 #   1,2 分区表/BaseMem   3 参数装填完(GZip 前)   4 DTBImgCheckAndAppendDT 后
 #   5 LoadAddrAndDTUpdate 后   6 FreeVerifiedBootResource 后   7 跳内核前
 #
 # 纪律：**零写盘** —— 全程只用 `fastboot boot`（ABL 侧载 UEFI + UEFI 侧载内存镜像），
-#       不 flash、不 set_active、不碰 boot_b/GPT/槽位。设备锁见 scripts/lib-device-lock.sh。
+#       不 flash、不 set_active、不碰 boot_b/GPT/槽位。设备锁见 device/scripts/lib-device-lock.sh。
 #       每条 fastboot 都套 `timeout -k`（全局规则 3：长跑必须自截止）。
 #
 # 用法：
-#   scripts/uefi-r21-sbstop-ladder.sh --mkimg-only                 # 只造 4 个 sbstop 件（主机侧）
-#   scripts/uefi-r21-sbstop-ladder.sh --dry-run                    # 造件 + 打印排产，不碰设备
-#   scripts/uefi-r21-sbstop-ladder.sh                              # 默认：5,3,4,2 × 3 次
-#   scripts/uefi-r21-sbstop-ladder.sh --stages 5,3,6,4,2 --repeats 2
-#   scripts/uefi-r21-sbstop-ladder.sh --control                    # 先跑基线（未改动的 R21 件）再跑阶梯
-#   scripts/uefi-r21-sbstop-ladder.sh --no-setup                   # UEFI 侧 fastboot 已在，跳过 ABL 载入
-#   scripts/uefi-r21-sbstop-ladder.sh --keep-going                 # 卡死也继续（默认遇 NO_SERVICE/HUNG 即停，等物理断电）
+#   kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh --mkimg-only                 # 只造 4 个 sbstop 件（主机侧）
+#   kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh --dry-run                    # 造件 + 打印排产，不碰设备
+#   kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh                              # 默认：5,3,4,2 × 3 次
+#   kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh --stages 5,3,6,4,2 --repeats 2
+#   kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh --control                    # 先跑基线（未改动的 R21 件）再跑阶梯
+#   kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh --no-setup                   # UEFI 侧 fastboot 已在，跳过 ABL 载入
+#   kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh --keep-going                 # 卡死也继续（默认遇 NO_SERVICE/HUNG 即停，等物理断电）
 #
 # 环境变量：UEFI_SER（默认 51318dc0 = UEFI 侧 fastboot 序列号）、ABL_SER、TAB（SSH 目标）、
 #           UEFI_SIZE/… 与本脚本无关；R21_IMG 可覆盖源镜像路径。
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SRC=${R21_IMG:-$ROOT/out/uefi-20261104R21-hostdiag-r1.img}
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+SRC=${R21_IMG:-$ROOT/device/out/uefi-20261104R21-hostdiag-r1.img}
 STAGES=${STAGES:-5,3,4,2}
 REPEATS=${REPEATS:-3}
 UEFI_SER=${UEFI_SER:-51318dc0}
@@ -72,18 +72,18 @@ say()  { echo "[$(date +%H:%M:%S)] $*"; }
 warn() { echo "[$(date +%H:%M:%S)] WARN: $*" >&2; }
 die()  { echo "[$(date +%H:%M:%S)] FATAL: $*" >&2; exit 1; }
 
-[ -f "$SRC" ] || die "源镜像不存在: $SRC（应为 out/uefi-20261104R21-hostdiag-r1.img）"
+[ -f "$SRC" ] || die "源镜像不存在: $SRC（应为 device/out/uefi-20261104R21-hostdiag-r1.img）"
 SRC=$(cd "$(dirname "$SRC")" && pwd)/$(basename "$SRC")
 SRC_SHA=$(sha256sum "$SRC" | awk '{print $1}')
 
 OUTDIR=${OUTDIR:-$ROOT/reports/artifacts/uefi-r21-sbstop-$(date +%Y%m%dT%H%M%SZ)}
-# 镜像（67 MB/件）落 out/（.gitignore，按 out 归档策略管理）；记录/判据落 reports/artifacts（入库）
-# 变体镜像放 out/ 的**子目录**：`vk-identity.py` 扫的是 `out/*.img`，顶层放 UEFI 实验件会把
-# versions/vk-kernel-identity.tsv 判成过期（check-doctor §5d FAIL）。子目录不进该 glob。
-IMGDIR=${IMGDIR:-$ROOT/out/r21-sbstop}
+# 镜像（67 MB/件）落 device/out/（.gitignore，按 out 归档策略管理）；记录/判据落 reports/artifacts（入库）
+# 变体镜像放 device/out/ 的**子目录**：`vk-identity.py` 扫的是 `device/out/*.img`，顶层放 UEFI 实验件会把
+# kernel/build/versions/vk-kernel-identity.tsv 判成过期（check-doctor §5d FAIL）。子目录不进该 glob。
+IMGDIR=${IMGDIR:-$ROOT/device/out/r21-sbstop}
 mkdir -p "$OUTDIR" "$IMGDIR"
 MANIFEST=$OUTDIR/manifest.tsv
-# 注：**不要**往 out/ 写 *.manifest —— check-doctor §5e 要求 config_sha256（build-manifest.sh 格式），
+# 注：**不要**往 device/out/ 写 *.manifest —— check-doctor §5e 要求 config_sha256（build-manifest.sh 格式），
 # 手写 manifest 会被判 FAIL。指纹随 records 目录（reports/artifacts，入库）一起提交即可。
 LOG=$OUTDIR/run.log
 # 把全程 tee 到 run.log；子 shell 里关掉锁 fd（fd 9），否则 tee 会一直持有设备锁
@@ -167,7 +167,7 @@ say "records $OUTDIR"
 say "images  $IMGDIR"
 
 # ---------- 1) 头校验（源） ----------
-python3 "$ROOT/scripts/uefi-sbstop-patch.py" --check "$SRC" > "$OUTDIR/header-src.txt" 2>&1 \
+python3 "$ROOT/kernel/uefi/scripts/uefi-sbstop-patch.py" --check "$SRC" > "$OUTDIR/header-src.txt" 2>&1 \
 	|| { cat "$OUTDIR/header-src.txt"; die "源镜像头校验失败"; }
 sed -n '1,8p' "$OUTDIR/header-src.txt"
 
@@ -177,7 +177,7 @@ printf 'stage\ttoken\tfile\tsha256\tsize\tdiff_bytes\n' > "$MANIFEST"
 declare -A IMGOF
 for n in "${STAGE_LIST[@]}"; do
 	dst="$IMGDIR/r21-stop$n.img"
-	out=$(python3 "$ROOT/scripts/uefi-sbstop-patch.py" "$SRC" "$n" "$dst" 2>&1)
+	out=$(python3 "$ROOT/kernel/uefi/scripts/uefi-sbstop-patch.py" "$SRC" "$n" "$dst" 2>&1)
 	rc=$?
 	echo "$out" > "$OUTDIR/patch-stage$n.txt"
 	if [ $rc -ne 0 ]; then cat "$OUTDIR/patch-stage$n.txt"; die "stage $n 打补丁失败"; fi
@@ -209,7 +209,7 @@ fi
 # ---------- 3) 设备侧：锁 + fastboot 原语 ----------
 [ "$(date +%s)" ] >/dev/null
 command -v fastboot >/dev/null || die "fastboot 不在 PATH"
-. "$ROOT/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 fb() { timeout -k 5 "$CMD_TIMEOUT" fastboot ${ABL_SER:+-s "$ABL_SER"} "$@" 2>&1; }

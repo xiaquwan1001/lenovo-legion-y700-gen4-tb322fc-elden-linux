@@ -17,9 +17,9 @@
 #   `waydroid-cam-restart.sh`（已接线）或开机流程。
 #
 # 用法：
-#   bash scripts/waydroid-cmdline-fix.sh            # 需要时才改（幂等）
-#   FORCE=1 bash scripts/waydroid-cmdline-fix.sh    # 无论当前 cmdline 是否含 charger 都装
-#   bash scripts/waydroid-cmdline-fix.sh --status   # 只看状态，不改
+#   bash waydroid/scripts/waydroid-cmdline-fix.sh            # 需要时才改（幂等）
+#   FORCE=1 bash waydroid/scripts/waydroid-cmdline-fix.sh    # 无论当前 cmdline 是否含 charger 都装
+#   bash waydroid/scripts/waydroid-cmdline-fix.sh --status   # 只看状态，不改
 # 回退：删掉 /var/lib/waydroid/lxc/waydroid/config 里 `elden-l1d` 段（脚本会打印行号）+ 重启容器。
 set -u
 TAB=${TAB:-root@192.168.7.1}
@@ -73,7 +73,7 @@ else
 # >>> elden-l1d (PITFALLS #465): 宿主以 USB 供电启动时 cmdline 带 androidboot.mode=charger，
 # 容器 init 继承 ro.bootmode=charger ⇒ 只跑 on charger、不跑 late-init（无 vold/zygote，卡在 15 进程）。
 # 用 bind 覆盖容器内 /proc/cmdline 抹掉该参数（其余参数逐字保留）。/run 是 tmpfs，重启后由
-# scripts/waydroid-cmdline-fix.sh 重建。
+# waydroid/scripts/waydroid-cmdline-fix.sh 重建。
 lxc.mount.entry = $FAKE proc/cmdline none bind,create=file,optional 0 0
 # <<< elden-l1d
 EOF

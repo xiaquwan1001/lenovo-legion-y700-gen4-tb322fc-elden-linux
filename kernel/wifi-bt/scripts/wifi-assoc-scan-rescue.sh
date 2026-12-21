@@ -2,7 +2,7 @@
 # wifi-assoc-scan-rescue.sh — 草案（未上机定稿）：关联后做一次短离频（或全频段 scan trigger），
 # 绕开 WCN7850 固件对部分 5 GHz 热点「关联后不上送 beacon / 报 bmiss」的状态（见报告 §6–§10）
 #
-# 背景（reports/ath12k-vht-p40-20261216.md）：
+# 背景（kernel/wifi-bt/reports/ath12k-vht-p40-20261216.md）：
 #   平板（WCN7850/ath12k）关联 P40 Pro 5 GHz 热点（5745/ch149/VHT80，无 HE）后
 #   `beacon rx` 恒 1、~6.4 s 后固件 `wmi roam event reason 2`（BEACON_MISS）拆链、无 DHCP。
 #   **关联后做一次全频段 `iw dev wlan0 scan`（~14 s）即稳定**：`beacon rx` 10/s、

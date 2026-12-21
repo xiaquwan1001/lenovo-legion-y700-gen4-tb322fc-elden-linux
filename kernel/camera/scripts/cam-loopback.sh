@@ -30,10 +30,10 @@
 #   `start` 现在会先检测是否已有相机客户端在用，有则拒绝启动（FORCE=1 可强制）。
 #
 # 用法：
-#   scripts/cam-loopback.sh start [front|rear] [WxH] [fps]   # 默认 front 1280x720 30
-#   scripts/cam-loopback.sh stop
-#   scripts/cam-loopback.sh status
-#   scripts/cam-loopback.sh test [N]      # 从 /dev/video100 读 N 帧并报 Y 统计
+#   kernel/camera/scripts/cam-loopback.sh start [front|rear] [WxH] [fps]   # 默认 front 1280x720 30
+#   kernel/camera/scripts/cam-loopback.sh stop
+#   kernel/camera/scripts/cam-loopback.sh status
+#   kernel/camera/scripts/cam-loopback.sh test [N]      # 从 /dev/video100 读 N 帧并报 Y 统计
 set -u
 DEV=${DEV:-root@192.168.7.1}
 LOOP=/dev/video100

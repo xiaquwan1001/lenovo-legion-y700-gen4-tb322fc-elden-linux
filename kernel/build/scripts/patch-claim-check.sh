@@ -4,12 +4,12 @@
 # 为什么存在（2026-12-01）：
 #   0002 被 Luca Weiss 拒："all three claims are completely bogus … you run this on a
 #   completely different source tree"；0001 被 Konrad Dybcio 拒："this is slop"。
-#   根因：claim 是对着本地 payload 树（build/daily，含 replay 补丁）写的，
+#   根因：claim 是对着本地 payload 树（kernel/cache/build/daily，含 replay 补丁）写的，
 #   而 pristine v7.3.6 的 leds-qcom-flash.c 对 power-supplies|battery-* 零命中。
 #
 # 判据口径：
 #   pristine = geekidos-linux 仓库的 v7.3.6-base tag（无该 tag 时回退 v7.3.6）。
-#   本地 payload 树（build/daily 等）**不算**证据，--local-tree 只用来诊断
+#   本地 payload 树（kernel/cache/build/daily 等）**不算**证据，--local-tree 只用来诊断
 #   "为什么写补丁的人以为它存在"（= 循环自证）。
 #
 # 能力边界：本脚本判不了语义（行号对不对得上论断、属性该不该声明），
@@ -51,11 +51,11 @@ unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
       GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX GIT_QUARANTINE_PATH
 
 SELF="$(readlink -f "$0")"
-PRISTINE_SRC=/home/xuqianhui/elden-cache/src/geekidos-linux
+PRISTINE_SRC=/home/xuqianhui/y700-elden/kernel/cache/src/geekidos-linux
 # 长期单例（tree-lease `--ttl 0`）：pristine 树按 tag 跨轮复用、不参与自动回收。
 # 旧路径 /tmp/patch-claim-check-pristine 仍然可用（PATCH_CLAIM_TREE 覆盖）。
 TREE_LEASE="${PATCH_CLAIM_LEASE:-$(dirname "$SELF")/tree-lease.sh}"
-TREES_ROOT="${PATCH_CLAIM_TREES_ROOT:-${TREE_LEASE_ROOT:-$HOME/elden-cache/trees}}"
+TREES_ROOT="${PATCH_CLAIM_TREES_ROOT:-${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}}"
 ACTIVE_DIR="$TREES_ROOT/active"
 DEFAULT_TREE="${PATCH_CLAIM_TREE:-$ACTIVE_DIR/patch-claim-pristine}"
 LEASE_TTL="${PATCH_CLAIM_TREE_TTL:-0}"
@@ -190,7 +190,7 @@ check_ref() { # $1=tree $2=local-tree $3=path:line[-end]
   fi
 }
 
-DTS_SUBDIRS="${DTS_SUBDIRS:-arch/arm64/boot/dts/qcom}"   # 默认只扫 qcom 板级 DT（全树扫描 = 2000+ 文件 × awk，实测 >300 s，见 archive/20261219-reports-old/patch-claim-consumers-20261201.md）
+DTS_SUBDIRS="${DTS_SUBDIRS:-arch/arm64/boot/dts/qcom}"   # 默认只扫 qcom 板级 DT（全树扫描 = 2000+ 文件 × awk，实测 >300 s，见 kernel/build/archive/20261219-reports-old/patch-claim-consumers-20261201.md）
 dts_dirs() { # $1=tree → 空格分隔的待扫目录
   local d out=""
   for d in $DTS_SUBDIRS; do [ -d "$1/$d" ] && out="$out $1/$d"; done

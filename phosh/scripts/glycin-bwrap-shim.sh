@@ -11,7 +11,7 @@
 #
 # This script installs a tiny shim in front of bwrap so that detection succeeds.
 # The real bubblewrap binary (if any) is preserved as bwrap.real. The same logic is
-# applied automatically by the initramfs /init (see rootfs/alpine/init) before
+# applied automatically by the initramfs /init (see device/rootfs/alpine/init) before
 # switch_root, so running this by hand is only needed for images without that init.
 #
 # usage: glycin-bwrap-shim.sh [apply|revert|status]

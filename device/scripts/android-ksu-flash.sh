@@ -7,24 +7,24 @@
 #   绝不触碰：abl / boot / recovery / dtbo / vbmeta_system / super / GPT
 #
 # 用法：
-#   scripts/android-ksu-flash.sh                     # dry-run，看会做什么
-#   scripts/android-ksu-flash.sh --apply             # 真刷（需设备在 fastboot、current-slot=a）
-#   scripts/android-ksu-flash.sh --revert            # 回退到 259 原厂 init_boot+vbmeta（Flags=0，verity 开）
-#   scripts/android-ksu-flash.sh --revert-preksu     # 回退到 2026-11-18 在机状态（自签 Flags=1，testkey 不是我方）
-#   scripts/android-ksu-flash.sh --backup-only       # 只做 EDL 只读备份（写前必做）
+#   device/scripts/android-ksu-flash.sh                     # dry-run，看会做什么
+#   device/scripts/android-ksu-flash.sh --apply             # 真刷（需设备在 fastboot、current-slot=a）
+#   device/scripts/android-ksu-flash.sh --revert            # 回退到 259 原厂 init_boot+vbmeta（Flags=0，verity 开）
+#   device/scripts/android-ksu-flash.sh --revert-preksu     # 回退到 2026-11-18 在机状态（自签 Flags=1，testkey 不是我方）
+#   device/scripts/android-ksu-flash.sh --backup-only       # 只做 EDL 只读备份（写前必做）
 #
 # 判据（写完怎么算成功，见报告 §6）：刷完 `ro.boot.veritymode=disabled` 且 KernelSU Manager 显示「工作中」。
 set -u
 
-REPO=$(cd "$(dirname "$0")/.." && pwd)
-PKG=${KSU_PKG:-$REPO/out/android-root-20261119}
+REPO=$(cd "$(dirname "$0")/../.." && pwd)
+PKG=${KSU_PKG:-$REPO/device/out/android-root-20261119}
 QDL=${QDL:-$HOME/edl/qdl/build/qdl}
-LOADER=${LOADER:-$REPO/backup/official-rom-15.10.259/xbl_s_devprg_ns.melf}
+LOADER=${LOADER:-$REPO/device/backup/official-rom-15.10.259/xbl_s_devprg_ns.melf}
 SERIAL=${SERIAL:-}
 APPLY=0
 MODE=flash
 
-# GPT 里的固定地址（来源 backup/official-rom-15.10.259/rawprogram4.xml，4096B 扇区）
+# GPT 里的固定地址（来源 device/backup/official-rom-15.10.259/rawprogram4.xml，4096B 扇区）
 LBA_VBMETA_A=4/137946+16        # 65536 B
 LBA_INIT_BOOT_A=4/205962+2048   # 8388608 B
 
@@ -46,8 +46,8 @@ say() { printf '\n\033[1m%s\033[0m\n' "$*"; }
 # sha_direct <文件>：**O_DIRECT 直读**算 sha256（绕过页缓存），工具回退 buffered 时 shell 侧
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
-# 工具：scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/.." && pwd)/scripts/odirect-sha.py}
+# 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }
@@ -117,13 +117,13 @@ cat <<EOF
    $FB getvar unlocked                  # 期望 yes（若 no，说明 BL 被锁回去，自签件必被拒）
    $FB getvar product                   # 期望 TB322FC
    # 槽属性（防 UNBOOTABLE 白忙一场；#672 的坑）：
-   python3 $REPO/scripts/slot-attr.py show | grep -E 'boot_a|boot_b'
+   python3 $REPO/device/scripts/slot-attr.py show | grep -E 'boot_a|boot_b'
    #   boot_a 的 byte6 若含 0x80（UNBOOTABLE），先清标志再刷，否则 ABL 直接拒绝尝试
 EOF
 
 say "2b) GPT 护栏（Denial + Limbus 最小安卓布局；表被换回原厂 = 拒刷）"
 # 2026-12-18 事故 = 原厂全量线刷换回 LUN0 GPT、吞并 Linux 根。现 canonical 表在
-# DEVICE/gpt-denial-limbus64/（16 项）；fastboot 可零写直查分区大小，先当护栏/提醒。
+# device/docs/DEVICE/gpt-denial-limbus64/（16 项）；fastboot 可零写直查分区大小，先当护栏/提醒。
 # 期望值（4096B 扇区）：denial=101217275 扇区=0x60873FB000；userdata=64 GiB=0x1000000000；pstoreblk=8 MiB=0x800000
 GPT_GUARD_OK=1
 for _spec in "denial:0x60873FB000" "userdata:0x1000000000" "pstoreblk:0x800000"; do
@@ -138,7 +138,7 @@ for _spec in "denial:0x60873FB000" "userdata:0x1000000000" "pstoreblk:0x800000";
 done
 if [ "$GPT_GUARD_OK" != 1 ]; then
   echo "   !! LUN0 GPT 不是 Denial 布局（很可能被原厂/恢复线刷换回）：" >&2
-  echo "      先跑 scripts/elden-gpt-guard.py restore --enter-edl --apply 写回 canonical（先备份现表）；" >&2
+  echo "      先跑 device/scripts/elden-gpt-guard.py restore --enter-edl --apply 写回 canonical（先备份现表）；" >&2
   echo "      写回前不要刷任何分区，更不要 fastboot -w。" >&2
   [ "$APPLY" = 1 ] && { echo "!! APPLY=1 且 GPT 护栏失败 ⇒ 停" >&2; exit 3; }
 fi
@@ -151,8 +151,8 @@ cat <<EOF
    ( cd $PKG && sha256sum -c SHA256SUMS )
    # 还有一条硬校验：init_boot_ksu.img 自带 footer 的 hash 必须过（avbtool 按 <partition_name>.img 找文件，故先建软链）
    T=\$(mktemp -d) && ln -s $PKG/init_boot_ksu.img \$T/init_boot.img
-   python3 $REPO/tools/avbtool.py verify_image --image \$T/init_boot.img   # 期望 2 行 Successfully verified
-   python3 $REPO/tools/avbtool.py info_image --image $PKG/vbmeta_a_root.img | sed -n '1,10p'
+   python3 $REPO/device/scripts/tools/avbtool.py verify_image --image \$T/init_boot.img   # 期望 2 行 Successfully verified
+   python3 $REPO/device/scripts/tools/avbtool.py info_image --image $PKG/vbmeta_a_root.img | sed -n '1,10p'
    #   期望第 5/7 行：Public key (sha1): 2597c218aae470a130f61162feaae70afd97f011 / Flags: 1
 EOF
 
@@ -209,7 +209,7 @@ cat <<'EOF'
    4) init_boot 刷完但 KernelSU Manager 显示「未安装」：说明 ramdisk 没被内核采用
       （常见于 init_boot 刷到 b 槽 / 或 super 的 boot 走了别的 ramdisk），核对 `ro.boot.slot_suffix`。
    5) 设备彻底不进 fastboot/系统：`fastboot oem edl` 进不去就按电源 10 s 后重试；
-      仍不行走 EDL 兜底（`backup/official-rom-15.10.259/xbl_s_devprg_ns.melf` + 同目录 rawprogram4.xml 重刷 a 槽）。
+      仍不行走 EDL 兜底（`device/backup/official-rom-15.10.259/xbl_s_devprg_ns.melf` + 同目录 rawprogram4.xml 重刷 a 槽）。
    6) b 槽保护：本脚本的每条 flash 都带 `_a` 后缀；**不要**把命令改成不带后缀的 `fastboot flash vbmeta`
       （那样会按当前槽写，可能写到 b 槽，而 b 槽是另一把密钥链）。
 EOF

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """a11y-click.py — AT-SPI node extents → `device-ctl tap` coordinates (host side, no device needed to self-test).
 
-Why (T80, archive/20261219-reports-old/t80-atspi-pilot-20261203.md §2/§3): `a11y-act` fires AT-SPI actions, but GTK4 list
+Why (T80, phosh/archive/20261219-reports-old/t80-atspi-pilot-20261203.md §2/§3): `a11y-act` fires AT-SPI actions, but GTK4 list
 rows expose none (PITFALLS #799) and non-phosh windows are refused by its whitelist. Those nodes still
 report `Component.GetExtents` rectangles, so the fallback for "activate the row named X" is:
 name → extents → centre → `device-ctl tap X Y` (one pointer event, in the device-lock discipline).
@@ -12,20 +12,20 @@ extents 是**窗口/表面相对**的，不是屏幕坐标：`phosh-mobile-setti
 真实中心 = 逻辑 (506,316)）。因此**必须**用 `--origin DX,DY` 声明目标窗口左上角的逻辑屏幕坐标；
 缺它就 rc=7 拒绝，绝不按「extents 就是屏幕坐标」盲点。
 
-Input = the node list printed by `scripts/atspi-probe.sh --list --json` (the single AT-SPI
+Input = the node list printed by `phosh/scripts/atspi-probe.sh --list --json` (the single AT-SPI
 implementation; `device-ctl a11y-dump` wraps the same script). `--nodes-json FILE|-` takes a saved
 dump and `--selftest` uses synthetic samples, so both work with no device at all.
 
 usage:
-  scripts/a11y-click.py NAME --origin DX,DY [--app APP] [--role ROLE] [--apply]
-  scripts/a11y-click.py NAME --origin DX,DY --dry-run     # print the commands, touch nothing
-  scripts/a11y-click.py NAME --origin 0,0 --nodes-json dump.json   # offline: rank a saved dump
-  scripts/a11y-click.py --selftest                        # synthetic samples, no device
+  phosh/scripts/a11y-click.py NAME --origin DX,DY [--app APP] [--role ROLE] [--apply]
+  phosh/scripts/a11y-click.py NAME --origin DX,DY --dry-run     # print the commands, touch nothing
+  phosh/scripts/a11y-click.py NAME --origin 0,0 --nodes-json dump.json   # offline: rank a saved dump
+  phosh/scripts/a11y-click.py --selftest                        # synthetic samples, no device
 
 `--origin DX,DY` = 目标 surface 左上角的逻辑屏幕坐标（满屏/最大化的 surface 就是 `0,0`）。
 
 Output: one `node:` line per name match, `SKIP:` (with a reason) for matches that cannot be tapped,
-then `tap X Y` (= origin + extents 中心). `--apply` additionally runs `<scripts/device-ctl> tap X Y`.
+then `tap X Y` (= origin + extents 中心). `--apply` additionally runs `<device/scripts/device-ctl> tap X Y`.
 
 Exit codes:
   0  extents available 且已声明 origin（tap 行打印；真发只有 --apply）

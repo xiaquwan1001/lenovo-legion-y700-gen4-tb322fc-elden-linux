@@ -2,16 +2,16 @@
 # build-kernel.sh — rebuild kernel/DTB for TB322FC (elden), with ccache.
 #
 # usage:
-#   scripts/build-kernel.sh                 # Image.gz + dtbs  (default)
-#   scripts/build-kernel.sh Image.gz        # kernel only (skip DT)
-#   scripts/build-kernel.sh dtbs            # DTB only (seconds)
-#   scripts/build-kernel.sh modules         # build all =m modules
-#   TARGETS="Image.gz dtbs" scripts/build-kernel.sh
-#   scripts/build-kernel.sh --selftest      # 只跑符号守卫自测（合成 System.map，不编译）
+#   kernel/build/scripts/build-kernel.sh                 # Image.gz + dtbs  (default)
+#   kernel/build/scripts/build-kernel.sh Image.gz        # kernel only (skip DT)
+#   kernel/build/scripts/build-kernel.sh dtbs            # DTB only (seconds)
+#   kernel/build/scripts/build-kernel.sh modules         # build all =m modules
+#   TARGETS="Image.gz dtbs" kernel/build/scripts/build-kernel.sh
+#   kernel/build/scripts/build-kernel.sh --selftest      # 只跑符号守卫自测（合成 System.map，不编译）
 #
 # Env: JOBS=<n> (default nproc), CCACHE_DIR, CCACHE_MAXSIZE, SMP=<System.map 路径>.
 set -euo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 
 # ---------------------------------------------------------------------------
 # 打包后符号守卫（FAILURE 2026-10-10；两类假判都受过：死内核放过 / 上游好件判死）
@@ -25,7 +25,7 @@ ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 #   2) 上游等价：pristine 上游树（如 7.4-rc3，未叠 patches/local/b5-resoc-20261027）
 #      没有 bonded 名，但有上游 DSI 锚点（msm_dsi_host_init / msm_dsi_modeset_init /
 #      msm_dsi_host_cmd_xfer_commit / dsi_dev_probe —— 2026-11-24 树内核实于
-#      build/elden-tree(7.4-rc3) 与 build/g7b-vk185(7.3+B5)）⇒ 视为通过。
+#      kernel/cache/build/elden-tree(7.4-rc3) 与 kernel/cache/build/g7b-vk185(7.3+B5)）⇒ 视为通过。
 #   3) 都没有 ⇒ DEAD（DRM_MSM 没进）。
 # 语义：qcom 平台两项仍是**子串**匹配（gcc_sm8750 实际符号是 gcc_sm8750_probe）；
 # DSI 项一律 ERE 且锁到「空白 + 行尾」，避免误命中更长的名字。
@@ -40,7 +40,7 @@ sym_hit() { grep -qE "[[:space:]]($2)\$" "$1"; }
 guard_symbols() {
   local smp=$1 s first=""
   if ! grep -qF 'gcc_sm8750' "$smp" || ! grep -qF 'rpmh' "$smp"; then
-    echo "ERROR: qcom platform symbols (gcc_sm8750 / rpmh) MISSING in $smp -> .config lost ARCH_QCOM/DRM_MSM (olddefconfig?). This Image is DEAD (no QCOM drivers). Restore .config from $ROOT/patches/config-before-fragment-*.bak and rebuild." >&2
+    echo "ERROR: qcom platform symbols (gcc_sm8750 / rpmh) MISSING in $smp -> .config lost ARCH_QCOM/DRM_MSM (olddefconfig?). This Image is DEAD (no QCOM drivers). Restore .config from $ROOT/kernel/build/patches/config-before-fragment-*.bak and rebuild." >&2
     return 1
   fi
   if sym_hit "$smp" "$SYM_DSI_B5"; then
@@ -54,11 +54,11 @@ guard_symbols() {
     echo "[build] symbol guard OK: 上游等价 DSI 锚点（$first）+ gcc_sm8750 / rpmh present in $smp（pristine 上游树，无 B5 重构）"
     return 0
   fi
-  echo "ERROR: DSI anchor MISSING in $smp —— 既无 B5 名（$SYM_DSI_B5）也无上游锚点（$SYM_DSI_UP）⇒ DRM_MSM 没编进去，This Image is DEAD。查 .config 的 CONFIG_DRM_MSM 并 restore 自 $ROOT/patches/config-before-fragment-*.bak。" >&2
+  echo "ERROR: DSI anchor MISSING in $smp —— 既无 B5 名（$SYM_DSI_B5）也无上游锚点（$SYM_DSI_UP）⇒ DRM_MSM 没编进去，This Image is DEAD。查 .config 的 CONFIG_DRM_MSM 并 restore 自 $ROOT/kernel/build/patches/config-before-fragment-*.bak。" >&2
   return 1
 }
 
-# 合成 System.map 三（+1 附加）场景自测；一键：bash scripts/build-kernel.sh --selftest
+# 合成 System.map 三（+1 附加）场景自测；一键：bash kernel/build/scripts/build-kernel.sh --selftest
 selftest() {
   local tmp rc pass=0 total=0 verdict
   tmp=$(mktemp -d /tmp/build-kernel-selftest.XXXXXX)
@@ -118,7 +118,7 @@ if [ "${1:-}" = "--selftest" ]; then
   exit $?
 fi
 
-. "$ROOT/scripts/env-build.sh"
+. "$ROOT/device/scripts/env-build.sh"
 
 # Guard: olddefconfig can silently drop CONFIG_ARCH_QCOM and brick the image.
 grep -q '^CONFIG_ARCH_QCOM=y' "$KDIR/.config" || {

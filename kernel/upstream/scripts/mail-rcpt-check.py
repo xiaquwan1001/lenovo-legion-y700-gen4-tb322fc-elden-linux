@@ -20,10 +20,10 @@
   ⇒ 也就是说：OK 才有正面证据，UNKNOWN 不能当「地址活着」用（技能 `upstream-mail-ustc` 同口径）。
 
 用法：
-  scripts/mail-rcpt-check.py someone@example.com [more...]
-  scripts/mail-rcpt-check.py --from-send-sh patches/upstream/<系列>/SEND.sh
-  scripts/mail-rcpt-check.py --from-send-sh <path> --json      # 机读
-  scripts/mail-rcpt-check.py --selftest                        # 离线：只验解析与分类逻辑
+  kernel/upstream/scripts/mail-rcpt-check.py someone@example.com [more...]
+  kernel/upstream/scripts/mail-rcpt-check.py --from-send-sh patches/upstream/<系列>/SEND.sh
+  kernel/upstream/scripts/mail-rcpt-check.py --from-send-sh <path> --json      # 机读
+  kernel/upstream/scripts/mail-rcpt-check.py --selftest                        # 离线：只验解析与分类逻辑
 
 注意：
   * 探针只做 `EHLO` / `MAIL FROM:<我方地址>` / `RCPT TO:` / `QUIT`，**不发正文**。
@@ -33,7 +33,7 @@
     探针失败就记 UNKNOWN，不要据此判定地址死活（与 PITFALLS「代理结论先实证」同一条纪律）。
   * 单地址超时默认 12 s；`--timeout N` 可调。
 
-持久黑名单（`versions/mail-rcpt-blacklist.tsv`，`#808` 教训的机制化）：
+持久黑名单（`kernel/upstream/versions/mail-rcpt-blacklist.tsv`，`#808` 教训的机制化）：
   已知死地址写进表里，**命中即 REJECTED，且不再探测**（省掉噪声与出口声誉损耗）。
   命中判定在 `classify_rcpt()` 里**先于**任何回执分类 ⇒ 即使 SMTP 某天回 250，
   或 5xx 判定口径再改（点名/源被封的措辞变体），黑名单也不会漏。
@@ -236,7 +236,7 @@ def main():
                     help="探针的 MAIL FROM（必须是非空真地址，空发件人是 bounce 语义会被列表拒）")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--blacklist", metavar="PATH", default=BLACKLIST_PATH,
-                    help="死地址黑名单 TSV（默认 versions/mail-rcpt-blacklist.tsv）")
+                    help="死地址黑名单 TSV（默认 kernel/upstream/versions/mail-rcpt-blacklist.tsv）")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
 

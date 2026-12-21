@@ -6,13 +6,13 @@
 #   * `ydotool click 0x00` **不发任何按键事件**（libinput debug-events 无 POINTER_BUTTON，rc 仍 0）；
 #   * `ydotool mousemove --absolute -x/-y` 等价于**相对移动**（虚拟 uinput 设备 EV=7，无 EV_ABS）。
 # ⇒ 只有 ①自建 uinput 指针的 BTN_LEFT 点击、②`wtype` 键盘 + Enter 两条路能真正激活行
-# （各 5/5 实测）。证据与命令见 archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md。
+# （各 5/5 实测）。证据与命令见 device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md。
 #
 # 用法
-#   scripts/gtk4-row-probe.sh --row 声音                   # 指针路线（默认）
-#   scripts/gtk4-row-probe.sh --row 声音 --route keyboard   # 键盘路线：↓ 到该行 + Enter
-#   scripts/gtk4-row-probe.sh --row-y 771                   # 直接给 grim 像素行（指针路线兜底）
-#   scripts/gtk4-row-probe.sh --list-rows                   # 只打印行名顺序（离线，不连设备）
+#   device/scripts/gtk4-row-probe.sh --row 声音                   # 指针路线（默认）
+#   device/scripts/gtk4-row-probe.sh --row 声音 --route keyboard   # 键盘路线：↓ 到该行 + Enter
+#   device/scripts/gtk4-row-probe.sh --row-y 771                   # 直接给 grim 像素行（指针路线兜底）
+#   device/scripts/gtk4-row-probe.sh --list-rows                   # 只打印行名顺序（离线，不连设备）
 #
 # 输出：stdout = `KEY=VALUE` 行（page_switch=ok|fail / page_mae=… / bands=… / shots=…）；
 #       退出码 0 = 切页成功，1 = 失败，2 = 用法错，3 = 前置条件不满足或无法判定。
@@ -29,15 +29,15 @@
 # 脚本先点一行拿到列表键盘焦点、用 Up×30 把侧栏滚到顶，再把指针 20 px 一档扫过侧栏，
 # 按 hover 带切出「第 i 行」的真实 y；侧栏增删行（实测曾多出 Wi-Fi 行）因此不会打偏。
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT" || exit 2
 # shellcheck source=/dev/null
-. "$ROOT/scripts/lib-ssh.sh"
+. "$ROOT/device/scripts/lib-ssh.sh"
 
 TAB=${TAB:-root@192.168.7.1}
 DEV_TIMEOUT=${DEV_TIMEOUT:-400}
 LOCK_WAIT=${LOCK_WAIT:-900}
-OUT_ROOT=${OUT_ROOT:-$ROOT/out/gtk4-row-probe}
+OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/gtk4-row-probe}
 DEV_UID=${DEV_UID:-1001}
 MAE_THRESHOLD=${MAE_THRESHOLD:-0.003}
 
@@ -370,7 +370,7 @@ set -u
 EI
 )
 
-timeout -k 5 "$LOCK_WAIT" bash scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
+timeout -k 5 "$LOCK_WAIT" bash device/scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
 lock_rc=$?
 dev_rc=$(grep -o 'dev_rc=[0-9]*' "$OUTDIR/device.log" 2>/dev/null | tail -1 | cut -d= -f2)
 dev_rc=${dev_rc:-$lock_rc}

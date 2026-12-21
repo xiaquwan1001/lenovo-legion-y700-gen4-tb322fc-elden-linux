@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """rawprogram-preflight.py — 线刷包 rawprogram XML 的**写前**几何预检（纯主机、无 USB）。
 
-来源：2026-11-18 LTBox 评估（`archive/20261219-reports-old/ltbox-evaluation-20261118.md` §1 P0-1..4）。它比我们的
+来源：2026-11-18 LTBox 评估（`device/archive/20261219-reports-old/ltbox-evaluation-20261118.md` §1 P0-1..4）。它比我们的
 bash 刷机路径多做的四件事，这里用 python 独立实现，不引入 GPL 代码：
 
   R1 每个 `<program>` 节点必须自带 `filename|label` 与 `physical_partition_number`、`start_sector`；
@@ -30,10 +30,10 @@ bash 刷机路径多做的四件事，这里用 python 独立实现，不引入 
      必须落在镜像件内，否则判「seek 到错误区域/短读」。`--lenient-attrs` 可关掉 R7 的严格档。
 
 用法：
-  scripts/rawprogram-preflight.py backup/official-rom-15.10.259/rawprogram*.xml
-  scripts/rawprogram-preflight.py --gpt backup/official-rom-15.10.259/gpt_main4.bin rawprogram4.xml
-  scripts/rawprogram-preflight.py --strict …          # 有任何 FAIL 即 rc=1（默认行为）
-  scripts/rawprogram-preflight.py --json …            # 机器可读
+  device/scripts/rawprogram-preflight.py device/backup/official-rom-15.10.259/rawprogram*.xml
+  device/scripts/rawprogram-preflight.py --gpt device/backup/official-rom-15.10.259/gpt_main4.bin rawprogram4.xml
+  device/scripts/rawprogram-preflight.py --strict …          # 有任何 FAIL 即 rc=1（默认行为）
+  device/scripts/rawprogram-preflight.py --json …            # 机器可读
 
 退出码：0 全过 / 1 有 FAIL / 2 用法错。
 """

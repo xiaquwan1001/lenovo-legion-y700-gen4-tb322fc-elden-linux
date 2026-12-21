@@ -1,7 +1,7 @@
 #!/bin/bash
 # g7-mux-probe.sh — 读「USB HS 数据 mux 的选择线（TLMM GPIO29）」，给 G7 的「换口 → mux 切换」判据用
 #
-# 为什么有这个脚本（2026-11-24 实机结论，见 archive/20261219-reports-old/g7-routeA-dtfix-20261123.md §7）：
+# 为什么有这个脚本（2026-11-24 实机结论，见 device/archive/20261219-reports-old/g7-routeA-dtfix-20261123.md §7）：
 #   `/sys/class/mux/muxchip0` 在 7.4-rc3 上**没有** `mux_state`，`/sys/kernel/debug/mux/` 也是空的
 #   ⇒ 判据 3 看似"没有观测面"。但选择线本身可读：`/sys/kernel/debug/gpio` 里 TLMM 的
 #   `gpio29 : out low|out high` 就是 mux state 的物理代理：
@@ -9,9 +9,9 @@
 #   判法 = **插拔前/后各读一次**，电平翻转即"换口 → mux 切换"成立。
 #
 # 用法：
-#   scripts/g7-mux-probe.sh                # 读一次（打印一行 TSV）
-#   scripts/g7-mux-probe.sh --watch 60     # 采样 60 s，电平/角色变化才打印（插拔时用这个）
-#   scripts/g7-mux-probe.sh --log f.tsv    # 追加到文件（默认只打 stdout）
+#   kernel/usb/scripts/g7-mux-probe.sh                # 读一次（打印一行 TSV）
+#   kernel/usb/scripts/g7-mux-probe.sh --watch 60     # 采样 60 s，电平/角色变化才打印（插拔时用这个）
+#   kernel/usb/scripts/g7-mux-probe.sh --log f.tsv    # 追加到文件（默认只打 stdout）
 #
 # 环境：TAB=<ssh 目标>（默认 root@192.168.7.1）、INTERVAL=<采样间隔秒，默认 1>
 #

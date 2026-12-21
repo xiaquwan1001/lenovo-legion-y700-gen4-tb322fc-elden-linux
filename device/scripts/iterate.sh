@@ -4,34 +4,34 @@
 # 四档速度，从快到慢：
 #   mod <dir>   模块快环：编该目录模块 → 推设备 → rmmod/modprobe。**不重启**（~30s）
 #               前提：目标驱动是 =m。一次性配好 = 两层片段都应用
-#               （FRAG="patches/fragment-modular.config patches/fragment-modular-v2.config"，
-#               见 scripts/apply-kernel-fragment.sh 与 RUNBOOK-BRINGUP §8）。
-#               内核树默认取 patches/current-tree（日常线），可用 KDIR= 覆盖。
+#               （FRAG="kernel/build/patches/fragment-modular.config kernel/build/patches/fragment-modular-v2.config"，
+#               见 device/scripts/apply-kernel-fragment.sh 与 RUNBOOK-BRINGUP §8）。
+#               内核树默认取 kernel/general/patches/current-tree（日常线），可用 KDIR= 覆盖。
 #   dtb         只重编 DTB → 用 kexec 热加载（无 fastboot、无 ABL、无重启按钮）
 #   kernel      重编 Image+DTB → 用 kexec 热加载
 #   ram         重编并用 fastboot boot 起一个纯 RAM 变体（零写盘，兜底/取证用）
 #
 # 启动方式（kernel/dtb 用）：
-#   --kexec   热重载（默认；无 fastboot）         → scripts/kexec-boot.sh
-#   --boot    fastboot 零写盘启动                 → scripts/to-fastboot.sh --boot
-#   --flash   在 Linux 内 dd 进 boot_b 再重启     → scripts/to-fastboot.sh --flash
+#   --kexec   热重载（默认；无 fastboot）         → device/scripts/kexec-boot.sh
+#   --boot    fastboot 零写盘启动                 → device/scripts/to-fastboot.sh --boot
+#   --flash   在 Linux 内 dd 进 boot_b 再重启     → device/scripts/to-fastboot.sh --flash
 #
 # 用法：
-#   scripts/iterate.sh mod sound/soc/codecs
-#   scripts/iterate.sh dtb                        # 改 DTS 后的最快路径
-#   scripts/iterate.sh kernel --boot VERSION=vk50 # 完整镜像，fastboot 零写盘验证
-#   scripts/iterate.sh ram  VERSION=vk50-ram
+#   device/scripts/iterate.sh mod sound/soc/codecs
+#   device/scripts/iterate.sh dtb                        # 改 DTS 后的最快路径
+#   device/scripts/iterate.sh kernel --boot VERSION=vk50 # 完整镜像，fastboot 零写盘验证
+#   device/scripts/iterate.sh ram  VERSION=vk50-ram
 set -euo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
-. "$ROOT/scripts/env-build.sh"
-OUT=$ROOT/out
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+. "$ROOT/device/scripts/env-build.sh"
+OUT=$ROOT/device/out
 
-# 自动版本号：SSOT = versions/vk-registry.tsv（lane.sh alloc 原子分配，flock）。
-# 绝不扫 out/ 猜号——并发两个构建必扫出同一个数（旧 bug）。
+# 自动版本号：SSOT = kernel/build/versions/vk-registry.tsv（vk-alloc.sh alloc 原子分配，flock）。
+# 绝不扫 device/out/ 猜号——并发两个构建必扫出同一个数（旧 bug）。
 next_vk() {
-	if [ -x "$ROOT/scripts/lane.sh" ]; then
+	if [ -x "$ROOT/device/scripts/vk-alloc.sh" ]; then
 		local v
-		if v=$(bash "$ROOT/scripts/lane.sh" alloc "${VK_LANE:-adhoc}" "iterate.sh" 2>/dev/null); then
+		if v=$(bash "$ROOT/device/scripts/vk-alloc.sh" alloc "${VK_LANE:-adhoc}" "iterate.sh" 2>/dev/null); then
 			echo "$v"; return
 		fi
 	fi
@@ -68,20 +68,20 @@ boot_it() {
 		kexec)
 			echo "[iterate] kexec hot-reload (no fastboot)"
 			[ -n "$rd" ] || { echo "no rootfs cpio for --initrd" >&2; exit 1; }
-			bash "$ROOT/scripts/kexec-boot.sh" --initrd "$rd" ;;
+			bash "$ROOT/device/scripts/kexec-boot.sh" --initrd "$rd" ;;
 		boot)
 			echo "[iterate] fastboot zero-write boot"
-			bash "$ROOT/scripts/to-fastboot.sh" --boot "$img" ;;
+			bash "$ROOT/device/scripts/to-fastboot.sh" --boot "$img" ;;
 		flash)
 			echo "[iterate] dd into boot_b then fastboot"
-			bash "$ROOT/scripts/to-fastboot.sh" --flash "$img" ;;
+			bash "$ROOT/device/scripts/to-fastboot.sh" --flash "$img" ;;
 	esac
 }
 
 case "$CMD" in
 	mod)
 		[ ${#ARGS[@]} -ge 1 ] || { echo "usage: iterate.sh mod <driver-dir>" >&2; exit 2; }
-		exec bash "$ROOT/scripts/mod-loop.sh" "${ARGS[@]}" ;;
+		exec bash "$ROOT/device/scripts/mod-loop.sh" "${ARGS[@]}" ;;
 
 	dtb)
 		echo "[iterate] dtb-only"
@@ -97,8 +97,8 @@ case "$CMD" in
 		VERSION=${VERSION:-$(next_vk)-ram}
 		echo "[iterate] RAM-only variant"
 		kbuild Image.gz dtbs
-		ROOTARGS= VERSION="$VERSION" bash "$ROOT/scripts/build-boot.sh"
-		bash "$ROOT/scripts/to-fastboot.sh" --boot "$OUT/boot-elden-$VERSION.img"
+		ROOTARGS= VERSION="$VERSION" bash "$ROOT/device/scripts/build-boot.sh"
+		bash "$ROOT/device/scripts/to-fastboot.sh" --boot "$OUT/boot-elden-$VERSION.img"
 		exit 0 ;;
 
 	*)
@@ -109,5 +109,5 @@ esac
 VERSION=${VERSION:-$(next_vk)}
 RAMDISK=$(pick_ramdisk)
 [ -n "$RAMDISK" ] || { echo "找不到 rootfs cpio（kexec 需要 --initrd）" >&2; exit 1; }
-VERSION="$VERSION" RAMDISK="$RAMDISK" bash "$ROOT/scripts/build-boot.sh"
+VERSION="$VERSION" RAMDISK="$RAMDISK" bash "$ROOT/device/scripts/build-boot.sh"
 boot_it "$VERSION" "$OUT/boot-elden-$VERSION.img" "$RAMDISK"

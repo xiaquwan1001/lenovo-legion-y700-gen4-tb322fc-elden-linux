@@ -11,9 +11,9 @@
 
 用法：
   gpt-slot-flip-active.py --main gpt4-primary.bin --backup gpt4-backup.bin \
-                 --out-prefix out/x/lun4 --activate b
+                 --out-prefix device/out/x/lun4 --activate b
 产出 <prefix>_main.bin / <prefix>_backup.bin，并逐字段打印改动；写盘走
-scripts/linux-gpt-apply.sh（它做写前对账 + 写后逐字节读回）。
+device/scripts/linux-gpt-apply.sh（它做写前对账 + 写后逐字节读回）。
 """
 import argparse
 import binascii
@@ -60,7 +60,7 @@ def validate_slot_guids(block, base, activate):
         print(
             f"拒绝：boot_{activate} 与 abl_{activate} 的 type GUID 相同（{g[nb][:13]}…），"
             f"= ABL ValidateSlotGuids 必拒的形态；补 ACTIVE 位救不回来（flip 不动 GUID）。\n"
-            f"  正确工具：scripts/gpt-slot-swap-guids.py --main <main> --backup <backup> "
+            f"  正确工具：device/scripts/gpt-slot-swap-guids.py --main <main> --backup <backup> "
             f"--out-prefix <prefix> --to {activate}\n"
             f"  （它按 SwapPtnGuid 语义把 GUID 侧搬到目标槽；写盘仍走 linux-gpt-apply.sh）",
             file=sys.stderr)
@@ -155,7 +155,7 @@ def main():
     om, ob = args.out_prefix + "_main.bin", args.out_prefix + "_backup.bin"
     if not args.apply:
         print(f"[flip] dry-run：不落盘。确认无误后重跑并加 --apply 写出 {om} / {ob}；"
-              f"写盘走 scripts/linux-gpt-apply.sh（写前对账 + 写后读回）")
+              f"写盘走 device/scripts/linux-gpt-apply.sh（写前对账 + 写后读回）")
         return
     open(om, "wb").write(m)
     open(ob, "wb").write(b)

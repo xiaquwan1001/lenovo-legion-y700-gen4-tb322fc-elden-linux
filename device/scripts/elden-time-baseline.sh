@@ -17,11 +17,11 @@
 #   → 与 time-sync.sh 共用 /run/time-sync.lock：拿不到锁立即让位（flock -n，不排队干等）。
 #
 # 用法：
-#   elden-time-baseline.sh                          # 运行（rootfs/debian/units-extra/elden-time-baseline.service 调用）
+#   elden-time-baseline.sh                          # 运行（device/rootfs/debian/units-extra/elden-time-baseline.service 调用）
 #   elden-time-baseline.sh --check [--root DIR]     # 只读巡检（设备本地 / 构建 chroot）
 #   elden-time-baseline.sh --help
 #
-# 判据事实（2026-11-23 静态取证，见 archive/20261219-reports-old/d1-host-side-20261123.md）：
+# 判据事实（2026-11-23 静态取证，见 device/archive/20261219-reports-old/d1-host-side-20261123.md）：
 #   * Debian chrony 4.9-2 提供 /usr/lib/systemd/ntp-units.d/50-chrony.list（内容 = chrony.service）
 #     —— /opt/elden/mobian-rootfs（systemd 262.1-1 同版）实读；
 #   * systemd-timedated 262 的 NTP 发现走 ntp-units.d（strings systemd-timedated 实读：
@@ -94,7 +94,7 @@ if [ "$MODE" = check ]; then
 		[ -f "$(P "$u")" ] && { UB=$u; break; }
 	done
 	if [ -z "$UB" ]; then
-		warnf "elden-time-baseline.service 未部署（配方：scp rootfs/debian/units-extra/elden-time-baseline.service → /etc/systemd/system/；scp scripts/elden-time-baseline.sh → /usr/local/sbin/ 并 chmod 755；ln -sfn ../elden-time-baseline.service /etc/systemd/system/multi-user.target.wants/）"
+		warnf "elden-time-baseline.service 未部署（配方：scp device/rootfs/debian/units-extra/elden-time-baseline.service → /etc/systemd/system/；scp device/scripts/elden-time-baseline.sh → /usr/local/sbin/ 并 chmod 755；ln -sfn ../elden-time-baseline.service /etc/systemd/system/multi-user.target.wants/）"
 	else
 		ok "elden-time-baseline.service 在位（$UB）"
 		if [ -e "$(P /etc/systemd/system/multi-user.target.wants/elden-time-baseline.service)" ]; then

@@ -2,7 +2,7 @@
 """ffs-extract.py — 解厂商 UEFI 固件（FV/FFS/section 递归 + LZMA/GUID 段）
 
 用法:
-  scripts/ffs-extract.py <file> [--out DIR] [--grep STR] [--list]
+  device/scripts/ffs-extract.py <file> [--out DIR] [--grep STR] [--list]
 
 做三件事（纯只读，纯 stdlib）:
   1. 找 FV（`_FVH` 签名 → base = sig-0x28），按 HeaderLength/ExtHeader 跳过头部，线性遍历 FFS。
@@ -10,7 +10,7 @@
      Tiano（`D42AE6BD…`）无解压器 ⇒ 如实报 unsupported。
   3. 解出的 PE32 落盘并可按字符串过滤（如 UFS.c / ufs_error_log），用于定位厂商 DXE 模块。
 
-背景: `archive/20261219-reports-old/uefi-gunyah-reassess-20261024.md` §1.3 —— 厂商 blob 里 UFS.c 0 命中，因为模块压缩存放。
+背景: `kernel/virtualization/archive/20261219-reports-old/uefi-gunyah-reassess-20261024.md` §1.3 —— 厂商 blob 里 UFS.c 0 命中，因为模块压缩存放。
 """
 import os, struct, uuid, lzma, argparse
 

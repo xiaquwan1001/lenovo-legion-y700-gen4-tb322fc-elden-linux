@@ -8,12 +8,12 @@
 #   每帧一个 PNG + 一行 MANIFEST，帧间关系由 PIXEL DIFF 给出。
 #
 # 用法：
-#   scripts/ux-capture.sh run <scene> [--tag N] [--allow-input] [--dry-run]
-#   scripts/ux-capture.sh list                    # 列 out/ux-capture-* 各次采样概览
-#   scripts/ux-capture.sh list <dir>              # 列某次采样的帧表（读 MANIFEST.tsv）
-#   scripts/ux-capture.sh diff A.png B.png  [--threshold R] [--tol N]   # 两帧
-#   scripts/ux-capture.sh diff DIR1 DIR2    [--threshold R] [--tol N]   # 两集（按帧序配对）
-#   scripts/ux-capture.sh --selftest              # 纯本地夹具自证（坏输入必红；不碰设备）
+#   phosh/scripts/ux-capture.sh run <scene> [--tag N] [--allow-input] [--dry-run]
+#   phosh/scripts/ux-capture.sh list                    # 列 device/out/ux-capture-* 各次采样概览
+#   phosh/scripts/ux-capture.sh list <dir>              # 列某次采样的帧表（读 MANIFEST.tsv）
+#   phosh/scripts/ux-capture.sh diff A.png B.png  [--threshold R] [--tol N]   # 两帧
+#   phosh/scripts/ux-capture.sh diff DIR1 DIR2    [--threshold R] [--tol N]   # 两集（按帧序配对）
+#   phosh/scripts/ux-capture.sh --selftest              # 纯本地夹具自证（坏输入必红；不碰设备）
 #
 # 场景 DSL（文件或 `-` 读 stdin；`#` 注释、空行忽略）：
 #   sleep SECS                      秒（可小数）
@@ -26,7 +26,7 @@
 #
 # 三个坐标口径（**别混用**）：
 #   逻辑坐标  = `touch` 动词用，本机 Transform 270 / Scale 3 ⇒ 1013×635；换算唯一实现 =
-#               scripts/device-ctl 的 touch_native()（PITFALLS #849），本脚本**不重复实现**，
+#               device/scripts/device-ctl 的 touch_native()（PITFALLS #849），本脚本**不重复实现**，
 #               直接调 `device-ctl tap|swipe`，将来口径修好这里自然跟着好。
 #   逻辑坐标（同 touch 口径）= `mouse abs` 也用（r78 起 wlrctl pointer 取代 ydotool：
 #               T127 D4；报告 input-sim-feasibility-r77 §2.2/§3.2）。
@@ -35,14 +35,14 @@
 #               （同坐标 move 不 click ⇒ ratio≈0）。目前机上 wlrctl 已装、协议 v2 在。
 #   帧 PNG 像素 = grim 取回的图（本机 3040×1902，RGBA）；`diff` 的 bbox 就是这个空间。
 #
-# 产物（每次 run 一个目录）：out/ux-capture-<tag>-<ts>/
+# 产物（每次 run 一个目录）：device/out/ux-capture-<tag>-<ts>/
 #   0001-<name>.png …        帧（序号 + 动作名）
 #   MANIFEST.tsv             帧号/名称/阶段/动作/时间/耗时/sha256/字节/宽/高/文件
 #   SUMMARY.md               人读（含逐帧 vs 前一帧的像素差）
 #   scene.txt                本次跑的场景原文（sha256 记在 SUMMARY；重跑用）
 #   cmd.log                  实际下发的每条 ssh/grim/ydotool 命令
 #
-# 判据（三档，越靠前越稳，沿用 archive/20261219-reports-old/device-automation-inventory-20261130.md §3.2）：
+# 判据（三档，越靠前越稳，沿用 device/archive/20261219-reports-old/device-automation-inventory-20261130.md §3.2）：
 #   1) 语义：wlrctl toplevel list / AT-SPI（本工具不做，用 device-ctl windows、a11y-dump）
 #   2) 区域像素：diff 的 bbox + ratio（本工具给的就是这一档）
 #   3) 整屏差：ratio 阈值（--threshold；过阈 rc=5）
@@ -51,9 +51,9 @@
 #
 # 纪律：
 #   * 注入默认**不跑**，必须 `--allow-input`（否则 rc=3，且在任何设备访问之前就拒）。
-#   * 设备访问一律经 scripts/lib-device-lock.sh（fd 9 持锁到进程退出）+ `timeout -k` 包住 ssh。
+#   * 设备访问一律经 device/scripts/lib-device-lock.sh（fd 9 持锁到进程退出）+ `timeout -k` 包住 ssh。
 #   * 帧间等待遵守 uinput 约束：uinput-touch 每次 UI_DEV_CREATE 后等 400 ms、DESTROY 前 120 ms
-#     （tools/uinput-touch.c:66,148-149）⇒ 两次注入动作之间至少 --min-gap（默认 1.0 s）；
+#     （device/scripts/tools/uinput-touch.c:66,148-149）⇒ 两次注入动作之间至少 --min-gap（默认 1.0 s）；
 #     inventory §3.2 的结论也是「连拍间隔别小于 1 s」。截帧不受此限（grim 不动输入设备）。
 #   * 全程静止（所有帧 sha 相同）会打一条响亮的告警：那可能是注入空转（PITFALLS #893），
 #     不许当成「产品没复现」的结论。
@@ -68,17 +68,17 @@
 set -u
 
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 
-. "$ROOT/scripts/lib-ssh.sh"
-. "$ROOT/scripts/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-ssh.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 
 DEV_UID=${DEV_UID:-1001}
 RUN_DIR=${RUN_DIR:-/run/user/$DEV_UID}
 WAYLAND_DISP=${WAYLAND_DISP:-wayland-0}
-DEVICE_CTL=${DEVICE_CTL:-$ROOT/scripts/device-ctl}
+DEVICE_CTL=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
 AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$RUN_DIR XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=$WAYLAND_DISP YDOTOOL_SOCKET=$RUN_DIR/.ydotool_socket"
-OUTROOT=${UXCAP_OUTROOT:-$ROOT/out}
+OUTROOT=${UXCAP_OUTROOT:-$ROOT/device/out}
 GRAB_STUB=${UXCAP_GRAB_STUB:-}
 DEVICE_STUB=${UXCAP_DEVICE_STUB:-0}
 
@@ -161,7 +161,7 @@ grab_frame() {
 		return 0
 	fi
 	if ! rrun "$AS_USER grim $rtmp" 30; then
-		echo "ux-capture: 远端 grim 失败（屏已熄/合成器不出帧：#464；先 scripts/wake-screen.sh）" >&2
+		echo "ux-capture: 远端 grim 失败（屏已熄/合成器不出帧：#464；先 kernel/power/scripts/wake-screen.sh）" >&2
 		rrun "rm -f $rtmp" 10 >/dev/null 2>&1 || true
 		return 1
 	fi
@@ -391,7 +391,7 @@ gap_wait() {
 	[ "$wait" = "0" ] || sleep "$wait"
 }
 
-# lrun —— 本地执行（touch 走 scripts/device-ctl，它自己 ssh 到设备；不能塞进 rrun 的 ssh 里）
+# lrun —— 本地执行（touch 走 device/scripts/device-ctl，它自己 ssh 到设备；不能塞进 rrun 的 ssh 里）
 lrun() { # lrun <命令> [超时]
 	local cmd=$1 tmo=${2:-60}
 	if [ "$DRY" = 1 ]; then
@@ -765,7 +765,7 @@ EOS
 		"$SELF" run "$ST/s-full.txt" --tag st 2>&1); rc=$?
 	chk "全链路 run（取帧桩）" 0 "$rc"
 	d=$(ls -d "$ST"/out/ux-capture-st-* 2>/dev/null | head -1)
-	[ -n "$d" ] && echo "PASS  产物目录命名 out/ux-capture-<tag>-<ts>/" || { echo "FAIL  产物目录缺失"; fails=$((fails + 1)); }
+	[ -n "$d" ] && echo "PASS  产物目录命名 device/out/ux-capture-<tag>-<ts>/" || { echo "FAIL  产物目录缺失"; fails=$((fails + 1)); }
 	rows=$(grep -c -v '^#' "$d/MANIFEST.tsv" 2>/dev/null)
 	chk_eq() { if [ "$2" = "$3" ]; then printf 'PASS  %-34s %s\n' "$1" "$3"; else printf 'FAIL  %-34s 期望 %s 实际 %s\n' "$1" "$2" "$3"; fails=$((fails + 1)); fi; }
 	chk_eq "MANIFEST 3 行" 3 "$rows"

@@ -5,9 +5,9 @@
 #   取证/复盘：archive/topics/复盘-2026-10-03-BL解锁.md・PITFALLS #82–#87。
 # 联想（ZUX OS / ZUI）平板官方解锁 BL —— U2/任一单元通用。
 # 只做「已在 fastboot 模式 + 已拿到 sn.img」之后的两条命令，其余交给用户按键。
-# 用法: SN_EXPECT=HA2EXB01 scripts/bl-unlock.sh /path/to/sn.img
+# 用法: SN_EXPECT=HA2EXB01 device/scripts/bl-unlock.sh /path/to/sn.img
 set -uo pipefail
-IMG="${1:?用法: scripts/bl-unlock.sh /path/to/sn.img}"
+IMG="${1:?用法: device/scripts/bl-unlock.sh /path/to/sn.img}"
 [ -f "$IMG" ] || { echo "sn.img 不存在: $IMG"; exit 1; }
 
 echo "== 1/4 fastboot 设备 =="
@@ -22,7 +22,7 @@ echo "   序列号 = $fb"
 fbx() { timeout "${FBTO:-30}" fastboot -s "$fb" "$@"; }
 
 echo "== 2/4 解锁前 getvar（存档）=="
-timeout -k 2 20 fastboot -s "$fb" getvar all 2>&1 | tee "backup/${fb}-preunlock-getvar.txt" | grep -iE "unlocked|secure|product|variant|slot" 
+timeout -k 2 20 fastboot -s "$fb" getvar all 2>&1 | tee "device/backup/${fb}-preunlock-getvar.txt" | grep -iE "unlocked|secure|product|variant|slot" 
 
 read -rp "== 3/4 确认解锁？将永久失去保修/FOTA/Widevine L1 并擦除全部用户数据 [y/N] " ans
 [ "${ans:-n}" = y ] || { echo "已取消"; exit 1; }

@@ -2,22 +2,22 @@
 # build-phoc-cross.sh — 交叉编 phoc（0.46 设备版或上游 main）到 Debian-13 arm64，**不需要 root/chroot**
 #
 # 前置（一次性，需 root）：
-#   sudo bash scripts/sysroot-add-debs.sh <phoc 依赖包...>   # 或直接复用已有 out/sysroot-trixie-arm64
-#   sudo rsync -a /opt/elden/arm64-trixie/usr/{bin,lib/aarch64-linux-gnu,include,share} out/sysroot-trixie-arm64/usr/
+#   sudo bash device/scripts/sysroot-add-debs.sh <phoc 依赖包...>   # 或直接复用已有 device/out/sysroot-trixie-arm64
+#   sudo rsync -a /opt/elden/arm64-trixie/usr/{bin,lib/aarch64-linux-gnu,include,share} device/out/sysroot-trixie-arm64/usr/
 #
 # 用法：
-#   bash scripts/build-phoc-cross.sh [源码树] [构建目录名]
-#     默认源码树 = build/phoc046-edge-swipe（设备在版 0.46 + edge-swipe 补丁）
-#     产物 → out/phoc-cross-<date>/{phoc,meta.txt}
+#   bash phosh/scripts/build-phoc-cross.sh [源码树] [构建目录名]
+#     默认源码树 = kernel/cache/build/phoc046-edge-swipe（设备在版 0.46 + edge-swipe 补丁）
+#     产物 → device/out/phoc-cross-<date>/{phoc,meta.txt}
 # 判据：NEEDED 必须含 libwlroots-0.18.so；max GLIBC ≤ 2.41；与 chroot 版对照 NEEDED 一致。
 set -euo pipefail
 
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-SYSROOT=${SYSROOT:-$REPO/out/sysroot-trixie-arm64}
-SRC=${1:-$REPO/build/phoc046-edge-swipe}
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
+SYSROOT=${SYSROOT:-$REPO/device/out/sysroot-trixie-arm64}
+SRC=${1:-$REPO/kernel/cache/build/phoc046-edge-swipe}
 BUILDDIR=${2:-build-cross}
-OUT=${OUT:-$REPO/out/phoc-cross-$(date +%Y%m%d)}
-REF=${REF:-$REPO/out/phoc-046-edge-swipe-arm64-20261128/phoc}
+OUT=${OUT:-$REPO/device/out/phoc-cross-$(date +%Y%m%d)}
+REF=${REF:-$REPO/device/out/phoc-046-edge-swipe-arm64-20261128/phoc}
 
 [ -d "$SYSROOT/usr/lib/aarch64-linux-gnu" ] || { echo "缺 sysroot：$SYSROOT" >&2; exit 1; }
 [ -d "$SRC" ] || { echo "缺源码树：$SRC" >&2; exit 1; }
@@ -31,10 +31,10 @@ export PKG_CONFIG_SYSROOT_DIR="$SYSROOT"   # 让 .pc 里的 /usr 前缀落进 sy
 cd "$SRC"
 # cross 文件里的 sys_root 必须与实际 SYSROOT 一致：meson 会给 pkg-config 变量再前缀一次 sys_root，
 # 不一致时 `wayland-protocols.pc` 的 pkgdatadir 会变成 <SYSROOT>/<sys_root>/usr/share/...（双重前缀，2026-11-28 实测）。
-CROSS=${CROSS:-$REPO/rootfs/cross-aarch64-phoc.ini}
+CROSS=${CROSS:-$REPO/device/rootfs/cross-aarch64-phoc.ini}
 if ! grep -q "sys_root = '$SYSROOT'" "$CROSS" 2>/dev/null; then
   CROSS=$(mktemp /tmp/cross-phoc-XXXX.ini)
-  sed "s|^sys_root = .*|sys_root = '$SYSROOT'|" "$REPO/rootfs/cross-aarch64-phoc.ini" > "$CROSS"
+  sed "s|^sys_root = .*|sys_root = '$SYSROOT'|" "$REPO/device/rootfs/cross-aarch64-phoc.ini" > "$CROSS"
   sed -i "s|^pkg_config_libdir = .*|pkg_config_libdir = '$SYSROOT/usr/lib/aarch64-linux-gnu/pkgconfig:$SYSROOT/usr/share/pkgconfig'|" "$CROSS"
   echo "=== 生成匹配的 cross 文件：$CROSS（sys_root=$SYSROOT）"
 fi

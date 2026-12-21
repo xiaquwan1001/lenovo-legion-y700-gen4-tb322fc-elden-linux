@@ -6,10 +6,10 @@ GUIDed section 里（`grep -a`/`strings` 直接搜 FD 必然 0 命中 —— 202
 判据「补丁是否进了被执行的那份二进制」必须先解压再搜。
 
 用法：
-  scripts/uefi-fv-strings.py <fd> <pattern> [pattern ...]      # 逐条打印命中数（0/1），有命中则退出码 0
-  scripts/uefi-fv-strings.py <fd> --dump <out.bin>             # 只写出解压后的内层 FV
+  kernel/uefi/scripts/uefi-fv-strings.py <fd> <pattern> [pattern ...]      # 逐条打印命中数（0/1），有命中则退出码 0
+  kernel/uefi/scripts/uefi-fv-strings.py <fd> --dump <out.bin>             # 只写出解压后的内层 FV
 
-复算口径见 archive/20261219-reports-old/uefi-espboot-recursive-dump-rootcause-20261108.md §3。
+复算口径见 kernel/uefi/archive/20261219-reports-old/uefi-espboot-recursive-dump-rootcause-20261108.md §3。
 """
 import lzma
 import sys

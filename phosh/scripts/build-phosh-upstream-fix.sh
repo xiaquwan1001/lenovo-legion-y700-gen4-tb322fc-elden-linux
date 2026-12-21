@@ -4,19 +4,19 @@
 # 与 build-phosh-arm64.sh 的区别：不下载 Debian 源包、不套 Debian quilt（上游树自带 subprojects），
 # 直接把 $SRC 目录 rsync 进 chroot 编译。用于把 patches-userland/upstream/*.patch 做成可上机验证的件。
 #
-# 用法：sudo bash scripts/build-phosh-upstream-fix.sh [源树目录]
+# 用法：sudo bash phosh/scripts/build-phosh-upstream-fix.sh [源树目录]
 #   默认源树 = /tmp/phosh-up（`git clone https://gitlab.gnome.org/World/Phosh/phosh.git`）
-# 产物：out/phosh-upstream-<日期>/phosh-<version>-<tag>
+# 产物：device/out/phosh-upstream-<日期>/phosh-<version>-<tag>
 set -euo pipefail
 
 CHROOT_DIR=${CHROOT_DIR:-/opt/elden/arm64-sid}
 SRC=${1:-/tmp/phosh-up}
-REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 STAMP=$(date +%Y%m%d)
 TAG=${TAG:-outputpower}
 VER=$(sed -n "s/^  version: '\(.*\)',/\1/p" "$SRC/meson.build" | head -1)
 [ -n "$VER" ] || { echo "读不到 $SRC/meson.build 的 version" >&2; exit 1; }
-OUT=$REPO/out/phosh-upstream-$STAMP
+OUT=$REPO/device/out/phosh-upstream-$STAMP
 D=$CHROOT_DIR/build-phosh-upstream
 say() { printf '\n=== %s\n' "$*"; }
 [ "$(id -u)" = 0 ] || { echo "需要 root（chroot 构建）" >&2; exit 1; }
@@ -36,7 +36,7 @@ fi
 
 say "2/4 chroot 依赖（与 build-phosh-arm64.sh 同一组）"
 if [ ! -x "$CHROOT_DIR/bin/sh" ]; then
-  echo "缺 chroot：先跑 scripts/build-phosh-arm64.sh 一次" >&2; exit 1
+  echo "缺 chroot：先跑 phosh/scripts/build-phosh-arm64.sh 一次" >&2; exit 1
 fi
 chroot "$CHROOT_DIR" /bin/sh -c "
   export DEBIAN_FRONTEND=noninteractive
@@ -76,4 +76,4 @@ H=$(sha256sum "$BIN" | cut -d' ' -f1)
 echo "sha256 = $H  size=$(stat -c%s "$BIN")  version=$VER"
 echo "$H  $(basename "$BIN")" >> "$OUT/SHA256SUM"
 echo "DONE → $BIN"
-echo "上机：sh scripts/phosh-install.sh --install $BIN"
+echo "上机：sh phosh/scripts/phosh-install.sh --install $BIN"

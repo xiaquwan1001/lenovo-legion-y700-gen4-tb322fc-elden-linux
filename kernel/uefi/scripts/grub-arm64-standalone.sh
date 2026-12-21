@@ -3,25 +3,25 @@
 #
 # 用途：给 UEFI（Mu/p58 世代）一个可用 bootloader —— BDS 扫到 ESP 上的
 #       \EFI\BOOT\BOOTAA64.EFI 后由它读 ext4(linux17) 的 kernel/initrd 起内核。
-#       本脚本**纯主机侧**：只写 build/grub-arm64/，不碰设备、不 flash。
+#       本脚本**纯主机侧**：只写 kernel/cache/build/grub-arm64/，不碰设备、不 flash。
 #
 # 为什么需要它：Ubuntu(x86) 不提供 `grub-efi-arm64-bin`（只有 amd64/ia32 模块），
 #   所以 arm64 模块得从 ubuntu-ports 的 arm64 deb 里取（解包即可用，不需要 arm64 主机）。
 #
 # 用法：
-#   scripts/grub-arm64-standalone.sh                 # 造「前缀桩」件：只做 search+configfile，菜单留在设备 /boot/grub/grub.cfg
-#   scripts/grub-arm64-standalone.sh --cfg FILE      # 把 FILE 整段嵌进去（离线菜单，设备上不可改）
-#   scripts/grub-arm64-standalone.sh --modules "a b" # 覆盖模块集
-#   scripts/grub-arm64-standalone.sh --clean         # 清缓存重建
+#   kernel/uefi/scripts/grub-arm64-standalone.sh                 # 造「前缀桩」件：只做 search+configfile，菜单留在设备 /boot/grub/grub.cfg
+#   kernel/uefi/scripts/grub-arm64-standalone.sh --cfg FILE      # 把 FILE 整段嵌进去（离线菜单，设备上不可改）
+#   kernel/uefi/scripts/grub-arm64-standalone.sh --modules "a b" # 覆盖模块集
+#   kernel/uefi/scripts/grub-arm64-standalone.sh --clean         # 清缓存重建
 #
-# 产物：build/grub-arm64/grubaa64.efi（自校验：PE machine=0xAA64 + 嵌入的 cfg 能在字符串里找到）
+# 产物：kernel/cache/build/grub-arm64/grubaa64.efi（自校验：PE machine=0xAA64 + 嵌入的 cfg 能在字符串里找到）
 #
 # 设计取舍（2026-11-08）：默认做**前缀桩**而不是硬编码菜单——菜单随内核一起演进，
 #   每次都重新打包 EFI 不现实；桩件在 ESP 上永不改，改菜单 = 改 linux17 上的一个文本文件。
 set -uo pipefail
 
-ROOT=$(cd "$(dirname "$0")/.." && pwd)
-WORK=${WORK:-$ROOT/build/grub-arm64}
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
+WORK=${WORK:-$ROOT/kernel/cache/build/grub-arm64}
 DEB=grub-efi-arm64-bin_2.14-2ubuntu1_arm64.deb
 DEB_SHA=532decc2dfd16f475cb5fbef0435c1c446cad822f519dcbc9f36b80f785e410d
 URL=${URL:-https://mirrors.ustc.edu.cn/ubuntu-ports/pool/main/g/grub2-unsigned/$DEB}

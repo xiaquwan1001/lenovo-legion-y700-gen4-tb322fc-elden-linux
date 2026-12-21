@@ -4,7 +4,7 @@
 #   super 的原类型码见下方 BEFORE 输出，恢复时用 ORIG_TYPE）。
 # 用法（主机）：scp 到设备 /tmp 后 `sh /tmp/dev-super-relabel.sh [--apply]`；默认 dry-run。
 set -e
-# ★ 审计批 1 fail-closed 门（archive/20261219-reports-old/scripts-audit-20261122.md §3，2026-11-22）：
+# ★ 审计批 1 fail-closed 门（device/archive/20261219-reports-old/scripts-audit-20261122.md §3，2026-11-22）：
 #   旧版硬编码 PART=/dev/sda10（sda 编号随启动盘序不稳，违反设备等价原则）。
 #   现改：按 PARTLABEL=super 运行时解析目标盘/分区号；--apply 必须显式 SN=<序列号>。
 SN=${SN:-}
@@ -32,7 +32,7 @@ PNUM=${PART##*[!0-9]}
 SSZ=$(blockdev --getss "$DISK")
 [ "$SSZ" = 4096 ] || { echo "FAIL: $DISK 逻辑扇区=$SSZ ≠ 4096（本机 4096；按 512 假设改表会整表错位）" >&2; exit 1; }
 sgdisk -p "$DISK" | grep -q 'Sector size (logical): 4096' || {
-	echo "FAIL: sgdisk 报的不是 4096 逻辑扇区 ⇒ 它此刻按 512 读表，禁止 --typecode/--change-name（见 scripts/slot-attr.py 头注释）" >&2; exit 1; }
+	echo "FAIL: sgdisk 报的不是 4096 逻辑扇区 ⇒ 它此刻按 512 读表，禁止 --typecode/--change-name（见 device/scripts/slot-attr.py 头注释）" >&2; exit 1; }
 PNAME=$(sgdisk -i "$PNUM" "$DISK" | sed -n 's/^Partition name: .\(.*\).$/\1/p')
 [ "$PNAME" = "super" ] || { echo "FAIL: $DISK 分区 $PNUM name='$PNAME' ≠ 'super'（分区号已变？按 GPT 名定位，别盲改号）" >&2; exit 1; }
 

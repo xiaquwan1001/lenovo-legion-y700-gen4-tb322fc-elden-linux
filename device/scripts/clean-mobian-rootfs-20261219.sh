@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 清理 2026-12-19 r140 事故遗留的主机半成品根（需 root）。
 #
-# 用法：sudo bash scripts/clean-mobian-rootfs-20261219.sh [--dry-run]
+# 用法：sudo bash device/scripts/clean-mobian-rootfs-20261219.sh [--dry-run]
 # 判据：目标不存在 ⇒ 无事可做（幂等，rc=0）；存在 ⇒ 只删这一个精确路径。
-# 背景：reports/incident-20261219-mobian-rootfs-mistake.md（#950）。
-# 2026-12-20 复核：该目录已不存在（`reports/mobian-phosh-rebuild-r140-20261219.md` §3 起跑前亦已确认）；
+# 背景：device/reports/incident-20261219-mobian-rootfs-mistake.md（#950）。
+# 2026-12-20 复核：该目录已不存在（`phosh/reports/mobian-phosh-rebuild-r140-20261219.md` §3 起跑前亦已确认）；
 # 本脚本保留为幂等兜底，防止半成品再次出现时无入口。
 set -euo pipefail
 

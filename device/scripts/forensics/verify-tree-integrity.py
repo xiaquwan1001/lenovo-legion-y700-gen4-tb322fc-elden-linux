@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # [canonical] 2026-11-16 收编进 hw-stability，**2026-12-12 该仓退役后回归本项目**：本文件是实件，
-# `scripts/verify-tree-integrity.py` 是指向它的相对软链。
+# `device/scripts/verify-tree-integrity.py` 是指向它的相对软链。
 #             改动请改本文件，不要改项目侧（那里已经没有独立副本）。
 """verify-tree-integrity.py — 校验某个 git 工作树/仓库里所有 tracked 文件的内容完整性。
 
@@ -22,7 +22,7 @@
       - 重读仍错   ⇒ 再用 O_DIRECT 绕过页缓存复核：正确 ⇒ CACHE；仍错 ⇒ CORRUPT（磁盘真坏）
 
 用法：
-  scripts/verify-tree-integrity.py <tree> [--allow-dirty] [--quiet] [--no-cache-retry]
+  device/scripts/verify-tree-integrity.py <tree> [--allow-dirty] [--quiet] [--no-cache-retry]
 退出码：0=磁盘真值全部正确（CACHE 不算失败）；1=有真损坏/缺失。
 """
 import subprocess, hashlib, os, sys, concurrent.futures

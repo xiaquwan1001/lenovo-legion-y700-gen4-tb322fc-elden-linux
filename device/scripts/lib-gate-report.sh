@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # 报告契约（跨轮共用）：字节下限 + N 组必备 pattern（grep -E，可用 | 交替）。
-# 用法：source scripts/lib-gate-report.sh
+# 用法：source device/scripts/lib-gate-report.sh
 #   a_check_report <report> <min_bytes> <regex>...            # 显式口径
 #   GATE_REPORT_MIN=<n>; GATE_REPORT_NEED=(<regex>...)       # 调用方口径（单参调用时生效）
 #   a_check_report <report>
 # rc：0 = 全部满足；1 = 空/过小/缺项（逐条打印原因）；2 = 未给口径或用法错
-# bash scripts/lib-gate-report.sh --selftest：临时目录造 1 正 + 每条 pattern 各 1 负 + 1 个字节负样本，
+# bash device/scripts/lib-gate-report.sh --selftest：临时目录造 1 正 + 每条 pattern 各 1 负 + 1 个字节负样本，
 #   打印 PASS/FAIL 计数，全过才 rc=0。
 a_check_report() {
 	[ $# -ge 1 ] || { echo "usage: a_check_report <report> [<min_bytes> <regex>...]"; return 2; }

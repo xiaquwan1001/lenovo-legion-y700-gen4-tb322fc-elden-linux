@@ -3,11 +3,11 @@
 # Fixes: sourceforge is unreachable/403 for some clients; host has a proxy,
 # Motrix/aria2 does not. We download on the host (via proxy) and serve locally.
 #
-# usage: scripts/waydroid-ota-serve.sh [PORT]   (default 8800)
+# usage: waydroid/scripts/waydroid-ota-serve.sh [PORT]   (default 8800)
 set -eu
 PORT=${1:-8800}
 HOST_IP=${HOST_IP:-192.168.7.2}
-ROOT="$(cd "$(dirname "$0")/.." && pwd)/waydroid-ota"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)/waydroid/ota"
 DL="$HOME/下载"
 
 SYS_ZIP="$DL/lineage-20.0-20260927-VANILLA-waydroid_arm64_only-system.zip"

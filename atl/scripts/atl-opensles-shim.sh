@@ -6,7 +6,7 @@
 # 宿主也没有真实现（`ldconfig -p | grep -i opensles` 空；NDK sysroot 里的只有 bionic ABI 的 stub）。
 #
 # ★ r23 版只导出符号、`slCreateEngine()` 恒返回 `SL_RESULT_FEATURE_UNSUPPORTED`(12) ⇒
-#   `scripts/atl-audio-probe.sh` 机判 silent（RMS=0，reports/atl-audio-r23-20261205.md）。
+#   `atl/scripts/atl-audio-probe.sh` 机判 silent（RMS=0，atl/reports/atl-audio-r23-20261205.md）。
 # ★ r24 版（本版）补最小真实现：engine/outputmix/audioplayer 对象图 + BufferQueue + Play，
 #   `Enqueue`/`Play` 把 PCM 经 **libpulse-simple（本机 = pipewire-pulse）** 真写到宿主输出。
 #   后端二选一的依据：probe 的隔离面靠 `PULSE_SINK=<专用 null-sink>`（bwrap 共享
@@ -16,28 +16,28 @@
 #   SL_RESULT_RESOURCE_ERROR(4)（不假成功，self-test 有 NEG）。
 #
 # UUID 取值不是自创：逐条抄 AOSP `frameworks/wilhelm/src/OpenSLES_IID.cpp` 的表项
-# （commit 5674f27e4c8333495518d07a676d0664d92fd74d，抓取痕迹见 out/atl-t107-20261205/provenance/）。
+# （commit 5674f27e4c8333495518d07a676d0664d92fd74d，抓取痕迹见 device/out/atl-t107-20261205/provenance/）。
 # vtable 形状逐位抄 NDK sysroot `SLES/OpenSLES.h`（sdk/ndk/28.2.13676358）的
 # SLObjectItf_/SLEngineItf_/SLPlayItf_/SLBufferQueueItf_/SLVolumeItf_（成员次序不能变，
-# App 是按固定偏移调 vtable 的）；r23 版原源码留档 = out/atl-t107-20261205/src/*.r23-silent。
+# App 是按固定偏移调 vtable 的）；r23 版原源码留档 = device/out/atl-t107-20261205/src/*.r23-silent。
 #
-# ✱ 它只在**沙箱内**生效：`scripts/atl-sandbox.sh --opensles`（默认自动探测本脚本产物）把 .so 以
+# ✱ 它只在**沙箱内**生效：`atl/scripts/atl-sandbox.sh --opensles`（默认自动探测本脚本产物）把 .so 以
 #   `--ro-bind` 挂进 bwrap 并设 `LD_PRELOAD`；不 install 到系统路径、不写 ATL 前缀、不动 ~/.local/atl-20261204。
-#   撤销挂载 = 跑 `scripts/atl-sandbox.sh --no-opensles`；彻底清除 = `rm -rf out/atl-t107-20261205/lib`。
+#   撤销挂载 = 跑 `atl/scripts/atl-sandbox.sh --no-opensles`；彻底清除 = `rm -rf device/out/atl-t107-20261205/lib`。
 #
 # 用法：
-#   scripts/atl-opensles-shim.sh --help
-#   scripts/atl-opensles-shim.sh --build        重生成 C 源并编译 shim（幂等；产物 lib/libopensles_shim.so）
-#   scripts/atl-opensles-shim.sh --check        打印 nm -D 读数并核 7 枚符号齐不齐
-#   scripts/atl-opensles-shim.sh --path         打印 shim 绝对路径（给沙箱脚本用）
-#   scripts/atl-opensles-shim.sh --self-test    自检（不起 vscreen；含对象图 + 真连 PULSE_SINK + 阴性对照）
+#   atl/scripts/atl-opensles-shim.sh --help
+#   atl/scripts/atl-opensles-shim.sh --build        重生成 C 源并编译 shim（幂等；产物 lib/libopensles_shim.so）
+#   atl/scripts/atl-opensles-shim.sh --check        打印 nm -D 读数并核 7 枚符号齐不齐
+#   atl/scripts/atl-opensles-shim.sh --path         打印 shim 绝对路径（给沙箱脚本用）
+#   atl/scripts/atl-opensles-shim.sh --self-test    自检（不起 vscreen；含对象图 + 真连 PULSE_SINK + 阴性对照）
 #
 # 退出码：0 = 成功；1 = 自检或符号核对失败；2 = 用法/环境错（缺 gcc、产物不存在）
 set -uo pipefail
 
 SELF="$(basename "$0")"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT_DIR="${ATL_OPENSLES_OUT:-$REPO_ROOT/out/atl-t107-20261205}"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+OUT_DIR="${ATL_OPENSLES_OUT:-$REPO_ROOT/device/out/atl-t107-20261205}"
 SRC="$OUT_DIR/src/sl_opensles_shim.c"
 LIBDIR="$OUT_DIR/lib"
 SO="$LIBDIR/libopensles_shim.so"
@@ -69,7 +69,7 @@ emit_src() {
  *   SLObjectItf_ 10 成员 / SLEngineItf_ 15 / SLPlayItf_ 12 / SLBufferQueueItf_ 4 / SLVolumeItf_ 9，
  *   成员次序不可变（App 按固定偏移调 vtable）。
  * ★ UUID 来源：AOSP frameworks/wilhelm @ 5674f27e4c8333495518d07a676d0664d92fd74d 的
- *   src/OpenSLES_IID.cpp 表项逐条抄录（痕迹见 out/atl-t107-20261205/provenance/）。
+ *   src/OpenSLES_IID.cpp 表项逐条抄录（痕迹见 device/out/atl-t107-20261205/provenance/）。
  */
 #define _GNU_SOURCE
 #include <stdint.h>

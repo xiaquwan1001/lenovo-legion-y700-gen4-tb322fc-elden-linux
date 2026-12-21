@@ -1,15 +1,15 @@
 #!/bin/bash
 # denial-x86-steam.sh — 在 Denial Mobile（Wayland + 自带 rootless Xwayland :0）上启原生 ARM64 Steam
-# （G3-A），采样进程/窗口/登录日志并截图。主机侧执行；设备动作须由 scripts/device-lock.sh 包住。
+# （G3-A），采样进程/窗口/登录日志并截图。主机侧执行；设备动作须由 device/scripts/device-lock.sh 包住。
 #
-#   scripts/device-lock.sh -w 600 bash scripts/denial-x86-steam.sh [选项]
+#   device/scripts/device-lock.sh -w 600 bash gaming/scripts/denial-x86-steam.sh [选项]
 #
 # 选项：
 #   --secs N      Steam 运行秒数（timeout -k 10，默认 240）
 #   --user NAME   设备桌面用户（默认 xuqianhui1001）
 #   --display :N  X display（默认 :0 = Denial 自带 Xwayland）
 #   --dry-run     只打印远程脚本与命令
-#   --out DIR     主机侧证据目录（默认 out/denial-x86-20261218/steam）
+#   --out DIR     主机侧证据目录（默认 device/out/denial-x86-20261218/steam）
 #
 # 设备侧落点：/home/<user>/g3-steam/logs/{launch-steam.sh,steam.stdout,steam.stderr,steam-shot.png,...}
 set -u
@@ -17,7 +17,7 @@ TAB=${TAB:-root@192.168.7.1}
 USR=xuqianhui1001
 SECS=240
 DISPN=:0
-OUT=out/denial-x86-20261218/steam
+OUT=device/out/denial-x86-20261218/steam
 DRY=0
 while [ $# -gt 0 ]; do
 	case "$1" in

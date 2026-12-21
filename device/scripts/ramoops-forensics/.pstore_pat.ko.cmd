@@ -1,1 +1,1 @@
-savedcmd_pstore_pat.ko := ccache aarch64-linux-gnu-ld -r -EL  -maarch64elf -z noexecstack --no-warn-rwx-segments --build-id=sha1 --force-group-allocation  -T /home/xuqianhui/y700-elden/out/kernel-r99/obj/scripts/module.lds -o pstore_pat.ko pstore_pat.o pstore_pat.mod.o .module-common.o
+savedcmd_pstore_pat.ko := ccache aarch64-linux-gnu-ld -r -EL  -maarch64elf -z noexecstack --no-warn-rwx-segments --build-id=sha1 --force-group-allocation  -T /home/xuqianhui/y700-elden/device/out/kernel-r99/obj/scripts/module.lds -o pstore_pat.ko pstore_pat.o pstore_pat.mod.o .module-common.o

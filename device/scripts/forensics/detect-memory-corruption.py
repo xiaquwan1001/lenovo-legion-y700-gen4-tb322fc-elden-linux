@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # [canonical] 2026-11-16 收编进 hw-stability，**2026-12-12 该仓退役后回归本项目**：本文件是实件，
-# `scripts/detect-memory-corruption.py` 是指向它的相对软链。
+# `device/scripts/detect-memory-corruption.py` 是指向它的相对软链。
 #             改动请改本文件，不要改项目侧（那里已经没有独立副本）。
 """detect-memory-corruption.py — 找出「页缓存里的内容 ≠ 磁盘上的内容」的文件。
 
@@ -24,13 +24,13 @@
   · 与 --expect（dpkg/git 记录的哈希）比对可定位到底哪一层错
 
 用法：
-  scripts/detect-memory-corruption.py <路径…> [--min-size 256K] [--limit N] [--quiet]
-  scripts/detect-memory-corruption.py --tree <git树> [--allow-dirty]
-  scripts/detect-memory-corruption.py <文件> --expect <sha256|md5>:<值> …
+  device/scripts/detect-memory-corruption.py <路径…> [--min-size 256K] [--limit N] [--quiet]
+  device/scripts/detect-memory-corruption.py --tree <git树> [--allow-dirty]
+  device/scripts/detect-memory-corruption.py <文件> --expect <sha256|md5>:<值> …
 
 退出码：0=全部一致；1=发现 MEMORY；2=发现 DISK（疑似磁盘真坏）；64=用法错误。
 
-★ 用途：构建前后 mandatory 健康检查（见 scripts/kbuild-sanity.sh）。发现 MEMORY
+★ 用途：构建前后 mandatory 健康检查（见 kernel/build/scripts/kbuild-sanity.sh）。发现 MEMORY
   时不要「重写文件当修复」——重写同样经过内存，且可能覆盖掉本来正确的磁盘副本；
   正确动作 = 丢弃页缓存（本工具已做）或换机器/修硬件。
 """

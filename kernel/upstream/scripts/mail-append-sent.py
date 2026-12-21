@@ -3,14 +3,14 @@
 
 为什么需要：`~/.local/bin/send-mail-ustc.py` 走 `smtplib`，发送成功后**不做 IMAP `APPEND`**
 （Coremail 不会自动把 Bcc/自发件放进 Sent Items 时尤其明显）⇒ `mdss v5` 那批四封在 Sent Items
-里查不到，邮件账与 lore 归档对不上（`archive/20261219-reports-old/q28-dossier-B-mail-external.md` §⑤-3、`PITFALLS #…`）。
+里查不到，邮件账与 lore 归档对不上（`kernel/display/archive/20261219-reports-old/q28-dossier-B-mail-external.md` §⑤-3、`PITFALLS #…`）。
 本工具只写**自己的** Sent Items，不改变已发出的任何邮件，零外部副作用。
 
 用法（默认 dry-run，不联网、不登录）：
-    scripts/mail-append-sent.py <file> [...]            # 打印计划：每个文件的 Subject / Message-ID / 动作
-    scripts/mail-append-sent.py --check <file> [...]    # 联网只读：Sent Items 里按 Subject 查，列出缺哪些
-    scripts/mail-append-sent.py --apply <file> [...]    # 联网只写：APPEND 缺的那些（已有的自动跳过）
-    scripts/mail-append-sent.py --self-test             # 离线自测（stub IMAP，验证解析/去重/跳过逻辑）
+    kernel/upstream/scripts/mail-append-sent.py <file> [...]            # 打印计划：每个文件的 Subject / Message-ID / 动作
+    kernel/upstream/scripts/mail-append-sent.py --check <file> [...]    # 联网只读：Sent Items 里按 Subject 查，列出缺哪些
+    kernel/upstream/scripts/mail-append-sent.py --apply <file> [...]    # 联网只写：APPEND 缺的那些（已有的自动跳过）
+    kernel/upstream/scripts/mail-append-sent.py --self-test             # 离线自测（stub IMAP，验证解析/去重/跳过逻辑）
 
 输入可以是：
   * `.mbox`（多封，`From ` 分隔）/ 单封 `.eml`；
@@ -87,7 +87,7 @@ def get_pw(arg_stdin=False):
         d = dict(l.split("=", 1) for l in c.stdout.strip().splitlines() if "=" in l)
         if "password" in d:
             return d["password"]
-    sys.exit("取不到凭据：无桌面 keyring 时请 `MAILPW=... scripts/mail-append-sent.py --check …`")
+    sys.exit("取不到凭据：无桌面 keyring 时请 `MAILPW=... kernel/upstream/scripts/mail-append-sent.py --check …`")
 
 
 # ---------------------------------------------------------------- 解析

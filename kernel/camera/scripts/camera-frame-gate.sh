@@ -11,18 +11,18 @@
 # 退出码（三态）：0 = PASS；1 = FAIL（取不到帧或帧判据不过）；2 = 用法/环境错。
 #
 # 用法：
-#   scripts/camera-frame-gate.sh --check [--sensor s5kjns|gc08a8] [--host root@192.168.7.1]
+#   kernel/camera/scripts/camera-frame-gate.sh --check [--sensor s5kjns|gc08a8] [--host root@192.168.7.1]
 #                        [--video /dev/video0] [--width 4080 --height 3072 --fourcc pgAA]
 #                        [--out /tmp] [--count 1]
-#   scripts/camera-frame-gate.sh --judge /tmp/frame.raw
-#   scripts/camera-frame-gate.sh --selftest
+#   kernel/camera/scripts/camera-frame-gate.sh --judge /tmp/frame.raw
+#   kernel/camera/scripts/camera-frame-gate.sh --selftest
 #
 # 设备要求：root@<host> 可达，有 media-ctl/v4l2-ctl/python3；设备侧只写 /tmp。
-# 设备访问一律经 scripts/device-lock.sh 串行（.pi/CONCURRENCY.md §1.3）。
+# 设备访问一律经 device/scripts/device-lock.sh 串行（.pi/CONCURRENCY.md §1.3）。
 # 链路依据：/tmp/media0-topology.txt（r76 实测，qcom-camss 7.4.0，/dev/media0 49 entity）。
 set -uo pipefail
 
-REPO=$(cd "$(dirname "$0")/.." && pwd)
+REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
 OUT=${OUT:-/tmp}
 PASS=0; FAIL=0
@@ -42,7 +42,7 @@ sensor_profile() {
 	esac
 }
 
-dev() { "$REPO/scripts/device-lock.sh" -w 120 ssh "$TAB" "$@"; }
+dev() { "$REPO/device/scripts/device-lock.sh" -w 120 ssh "$TAB" "$@"; }
 
 # ---- 判帧：exit 0=好帧 1=坏帧/取不到；输出原始读数
 # 判据：字节数 > MIN_BYTES；非零字节占比 > MIN_NONZERO_RATIO；stddev > MIN_STDDEV（防恒值帧）。

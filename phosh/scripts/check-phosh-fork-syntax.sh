@@ -7,7 +7,7 @@
 # 局限：生成头（phosh-enums.h / dbus / wl proto）来自 chroot 那次构建的版本，不是 fork 现生成；
 #       本检查只证明「语法/类型可用」，不代替 chroot 里的 meson/ninja 真构建。
 #
-# 用法：scripts/check-phosh-fork-syntax.sh <phosh 源树> [源文件相对路径...]
+# 用法：phosh/scripts/check-phosh-fork-syntax.sh <phosh 源树> [源文件相对路径...]
 #   默认源文件 = src/rotation-manager.c
 # 退出码：0 = 全部通过；1 = 编译失败；2 = 环境缺失（诚实 SKIP）
 set -euo pipefail
