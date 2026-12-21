@@ -63,7 +63,7 @@ $ python3 scripts/upstream-dup-check.py --name elden-dts-v13-20261209 --patch /h
        WARN: no maintainer-tree mapping for touched paths (device/versions/dup-check-trees.tsv)
 
 ===== G10 cross-project-gate（跨项目通用门禁）=====
-$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/elden-dts-v13-20261209-crossgate-20261221T081321Z.json --series /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v13-20261209
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/latest.json --series /home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v13-20261209
        {
         "schema": "upstream-gate/receipt/1",
         "schema_rev": 2,
@@ -77,7 +77,7 @@ $ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --chann
         "series_sha256": "061865e463ac42512d4677d3e0fe64da0761d80d0f26d729738b551b031bc692",
         "inputs_sha256": "061865e463ac42512d4677d3e0fe64da0761d80d0f26d729738b551b031bc692",
 [ok]   G10 cross-project-gate 绿
-cross_gate: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/elden-dts-v13-20261209-crossgate-20261221T081321Z.json e522a33dbf6ebc4c093c15eac0355a0f6002c7285bae4e2e64a3e0b073788c76
+cross_gate: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/latest.json e522a33dbf6ebc4c093c15eac0355a0f6002c7285bae4e2e64a3e0b073788c76
 
 ===== verdict =====
 VERDICT: OK（全部门绿，可进入 SEND 流程）

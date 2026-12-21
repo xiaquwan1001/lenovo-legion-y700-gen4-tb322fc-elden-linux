@@ -1,1 +1,0 @@
-org.fossify.keyboard/.services.SimpleKeyboardIME

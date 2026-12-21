@@ -171,7 +171,7 @@ rc=0（SKIP 下）：config 锚点 ok / System.map ok / UTS 对齐 ok（需 `LOC
 ## §5 编排记录
 
 - 2 个 L2 同步派发（`Promise.allSettled`，无 background）：L2-A=`impl-worker`（A1 构建+vermagic），L2-B=`verify-worker`（A0 只读预检），`custom.ustc-pool/ustc-worker`，23:06 双双返回。
-- ⚠️ 两个 L2 的 `agents.run` 返回 `status=completed` 但 result 文本为**空**（重演 ORCHESTRATION §7「自报不可信」；本轮产物经 ls/read 验证为真实存在，但回执通道不传文本）⇒ L1 按 `ls`/`read` + 独立重跑关键门验收：产物 sha ×7、vermagic ×4、banner、manifest、设备 boot_b/dwc3 双侧 sha、slot、boot_id 全部亲自重跑吻合（`lead-verify-sha.log` / `lead-verify-device.log`）。
+- ⚠️ 两个 L2 的 `agents.run` 返回 `status=completed` 但 result 文本为**空**（重演 ORCHESTRATION §7「自报不可信」；本轮产物经 ls/read 验证为真实存在，但回执通道不传文本）⇒ L1 按 `ls`/`read` + 独立重跑关键门验收：产物 sha ×7、vermagic ×4、banner、manifest、设备 boot_b/dwc3 双侧 sha、slot、boot_id 全部亲自重跑吻合（`g11-sha.txt` / `lead-verify-device.log`）。
 - 本轮硬边界遵守：设备侧仅只读命令（uname/dd|sha256sum/sha256sum/lsmod/dmesg/cat/qbootctl 读/sgdisk -p），零 reboot/flash/写设备文件；boot_b/槽位/GPT 未改。
 
 ---

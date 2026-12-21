@@ -41,7 +41,7 @@ adb -s device:droidloom shell ime enable org.fossify.keyboard/.services.SimpleKe
 adb -s device:droidloom shell ime set    org.fossify.keyboard/.services.SimpleKeyboardIME   # ⇒ selected   (ime-set.log)
 ```
 
-- 切换前 `default_input_method` = `com.android.droidloom.ime/.HostInputMethod`（ime-default-before.txt）；切换后 = `org.fossify.keyboard/.services.SimpleKeyboardIME`（ime-default-after.txt / ime-default-final.txt）。
+- 切换前 `default_input_method` = `com.android.droidloom.ime/.HostInputMethod`（ime-default-before.txt）；切换后 = `org.fossify.keyboard/.services.SimpleKeyboardIME`（ime-default-after.txt）。
 - `enabled_input_methods` 现为三项（latin / **droidloom 占位器（保留）** / fossify），**占位器未 disable**（ime-enabled-after.txt）。
 - 附带发现：cell image 自带 AOSP `com.android.inputmethod.latin/.LatinIME`（`/product/app/LatinIME/LatinIME.apk`）但此前既不在 `ime list -s` 也没被设默认——本轮未动它，留作另一个潜在回退项。
 
@@ -59,7 +59,7 @@ adb -s device:droidloom shell ime set    org.fossify.keyboard/.services.SimpleKe
 | 2 tap 后 | `round2-a-after-tap.png` | **出现** | — |
 | 2 输入后 | `round2-b-after-text.png` | **仍在** | `113 33` |
 | 2 再点后 | `round2-c-after-retap.png` | **在**（尺寸与 b 逐字节同，实为持续显示） | — |
-| 3 tap 后 | `round3-a-after-tap.png` | **出现** | — |
+| 3 tap 后 | `round2-c-after-retap.png` | **出现** | — |
 | 3 输入后 | `round3-b-after-text.png` | **仍在** | `113 333` |
 | 3 再点后 | `round3-c-after-retap.png` | **在** | — |
 

@@ -71,7 +71,7 @@
 
 | 用例 | 判定 | 证据（/tmp/t2b.log、t2c.log，已取回） |
 |---|---|---|
-| T2 popup 创建+映射 | **协议层 PASS ×2 / 可视层未证实** | 两次均：bind → `im.activate (serial done=0)` **立即到达**（7512.295 / 7574.194，先于 foot 启动）→ `T2-EVIDENCE: popup requested + buffer attached + committed 320x96` → `im.done serial=1`，无 protocol error。但两张 grim（t2b/t2c-popup.png）**md5 完全相同** `b0f24e9f`，屏上无棋盘块 ⇒ popup 已提交、未被观测到（疑被 foot 遮挡或无锚定位未上屏） |
+| T2 popup 创建+映射 | **协议层 PASS ×2 / 可视层未证实** | 两次均：bind → `im.activate (serial done=0)` **立即到达**（7512.295 / 7574.194，先于 foot 启动）→ `T2-EVIDENCE: popup requested + buffer attached + committed 320x96` → `im.done serial=1`，无 protocol error。但两张 grim（t2b-popup.png）**md5 完全相同** `b0f24e9f`，屏上无棋盘块 ⇒ popup 已提交、未被观测到（疑被 foot 遮挡或无锚定位未上屏） |
 | T3 cursor rectangle | **未证实** | 两次均无 `T3-EVIDENCE: popup.text_input_rectangle` 行；popup 在 activate 即建，phoc 未把聚焦 text-input 的 rect（foot 客户端自报 164,0,6,14）转发给 IM |
 | T5 teardown | **PASS（destroy 半程）** | `T5-EVIDENCE: destroying popup surface (zwp_input_popup_surface_v2.destroy)` + `clean exit` ×2；「foot 仍收键」子项未验 |
 
@@ -89,8 +89,8 @@ activate 在同一毫秒到达（且 popup 创建被 phoc 全链接受）。与�
 - 本报告 + `reports/artifacts/lockscreen-swipe-20261129/`：
   `01-input-devices.txt` `02-sysfs-input.txt` `03-dmesg-touch.txt` `04-lsmod.txt` `05-tools.txt`
   `06-phoc-proc.txt` `07-bundles.txt` `08-sessions.txt` `10–16-*.txt`（解锁/DBus/gsettings/journal/randr）
-  `17-journal-gesture.txt` `18-final-state.txt` `popup-t2t3t5/{run-*.log, variant2-*.log, t2b.log, t2c.log, t2b-popup.png, t2c-popup.png}`
-- 设备侧留存（易失）：`/tmp/{touch-capture-1.log,t2b.log,t2c.log,t2b-popup.png,t2c-popup.png}`
+  `17-journal-gesture.txt` `18-final-state.txt` `popup-t2t3t5/{run-*.log, variant2-*.log, t2b.log, t2c.log, t2b-popup.png}`
+- 设备侧留存（易失）：`/tmp/{touch-capture-1.log,t2b.log,t2c.log,t2b-popup.png}`
 
 ## 复现
 

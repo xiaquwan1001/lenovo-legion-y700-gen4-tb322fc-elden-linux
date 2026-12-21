@@ -39,7 +39,7 @@
 | 构建/投放件 | `out/ath12k-assoc-retune-20261217/{build.sh,make-boot-img.sh,boot-elden-vk212-ath12k-retune.img,*.manifest,wt/,rollback/boot_b-vk212-orig.img}` |
 | 测试脚本 | `out/ath12k-assoc-retune-20261217/{run-ab.sh,p40-hotspot.sh,p40-ui.py,probe-stock.sh}` |
 | 分析/门/构建读数 | `reports/artifacts/r126/ATH12K-DRV-RETUNE/{00-analysis.md,01-checkpatch.log,02-build-run.log,02-olddefconfig.log,03-manifest.txt,04-build.log}` |
-| A/B 原始读数 | `.../{ab-tablet.log,ab-tablet-run1.log,ab-tablet-run2.log,05-neg-samples.log,06-pos-long-window.log,06b-pos-long-window-run3.log,07-pos1-nmcli-up.txt,07b-pos1-nmcli-up-run3.txt,08-neg-nmcli-up.txt,probe-stock.log,10-dmesg-retune-trace.log,09-post-state.log}` |
+| A/B 原始读数 | `.../{ab-tablet.log,ab-tablet-run1.log,ab-tablet-run2.log,05-neg-samples.log,06-pos-long-window.log,06b-pos-long-window-run3.log,07-pos1-nmcli-up.txt,08-neg-nmcli-up.txt,probe-stock.log,10-dmesg-retune-trace.log,09-post-state.log}` |
 | 本回执 | `reports/artifacts/r126/ATH12K-DRV-RETUNE/receipt.md` |
 
 ## 3. 关键数字
