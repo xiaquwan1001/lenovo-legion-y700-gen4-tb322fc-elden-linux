@@ -53,7 +53,7 @@
 
 - **aw88461 sashiko 整改**：`kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md` + `kernel/audio/drafts/aw88461-v3-20261221/`（cover+11 共 12 件）：3 封邮件 4 条 finding **4/4 成立**（Medium 的软复位清 SYSST 硬件机制断言仍标未证实）；v3 本地门 `git am` 11/11、checkpatch 12/12 0E/0W/0C、W=1 编译 rc=0、msg-style 12/12 GREEN；最早可发 2026-12-22T03:05:39Z 之后；未外发。
 - **B34 分析与补丁**：`kernel/sensors/reports/iio-b34-fix-analysis-20261221.md` + `kernel/sensors/patches/iio-sensor-proxy-20261128-v2/`（2 枚，重建 `iio-sensor-proxy_3.9-4elden_arm64.deb` 47,472 B / sha256 `8e2017…`）+ `kernel/sensors/patches/libssc-20261221/`（3 枚：UAF/丢 GError/自旋 may_block=TRUE；交叉编+ASAN 复现；未产 deb）。结论：12-20 自然 SEGV 无 core **无法唯一归因**；已修可证的 L-1/L-2/L-3/I-1/I-2；未上机部署。
-- **P2 维护压力下一轮**：子代理在独立 worktree（run `8caa4ad2`）执行，结果待合并进 main（报告路径 `device/reports/maintenance-pressure-next-20261221.md`）。
+- **P2 维护压力下一轮**：已由子代理在独立 worktree 完成并 cherry-pick 入 main（`a2cbaf2b3e`）；报告 = `device/reports/maintenance-pressure-next-20261221.md`。归档 22 件 226,664 B（`device/archive/2026-12-21-maintenance-next/`，逐件 sha256 MANIFEST）＋ 6 件 kbuild 副产删除（806 B）＋ 20 个 archive 加 `.ignore`（默认检索可见 1,622→91）；在役 `.sh/.py` 入口 483→481（LIVE 406 / HIST 72 / ZERO 3）；`bash -n` 656 个全过；`cache-audit --check` PASS。
 
 ## 8. 仍待人工/后续
 
