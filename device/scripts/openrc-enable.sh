@@ -1,8 +1,13 @@
 #!/bin/sh
 # openrc-enable.sh — switch the TB322FC (elden) persistent root from the ad-hoc
-# ⛔ RETIRED 2026-11-29（lane C 审计）：Alpine/OpenRC 专用（本脚本目的就是启用 OpenRC）；
-#   现役 Debian 13 trixie 根 = systemd PID1，勿跑。历史沿革见 device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P2。
 # "/init starts every service by hand" model to native Alpine OpenRC.
+#
+# 适用范围（2026-12-21 头注勘误；活引用：device/packaging/elden-userland/MANIFEST.tsv:86 装
+#   /usr/local/sbin/openrc-enable.sh、device/rootfs/build-rootfs.sh:76 从 device/scripts 拷入根、
+#   device/rootfs/persistent-overlay/restore.sh:123 调 `enable`，device/initramfs/init 与 persistent-overlay
+#   的 init/README 注释引用）：Alpine/OpenRC 专用开关。
+#   现役 Debian 13 trixie 根 = systemd PID1，勿在 Debian 根运行（已列 device/rootfs/debian/debian-exclude.tsv:24
+#   排除；历史沿革见 device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P2）。
 #
 # WHY: /init (PID1, a shell) + /usr/local/sbin/start-desktop.sh hand-start
 # dbus/udevd/seatd/elogind/greetd with pgrep guards and accumulated patch-init-*
@@ -14,7 +19,7 @@
 # then, when /etc/elden-init-mode == openrc, `exec /sbin/init` -> /etc/inittab
 # -> `openrc sysinit/boot/default`.  PID1 becomes busybox init, so the poweroff
 # signal path + `::shutdown:/sbin/openrc shutdown` work (G1-25 root fix; the
-# /sbin/{poweroff,reboot,halt} `-f` wrappers can then be retired).
+# /sbin/{poweroff,reboot,halt} `-f` wrappers can then be dropped).
 #
 # SAFETY: usb0 + sshd are up before the handoff, so a bad OpenRC boot is still
 # reachable over SSH -> `openrc-enable.sh revert; reboot`.  Legacy mode is the

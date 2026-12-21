@@ -1,8 +1,11 @@
 #!/bin/sh
-# ⛔ RETIRED 2026-11-29（lane C 审计）：本脚本为 Alpine/OpenRC 根专用（/etc/init.d/qbootctl +
-#   rc-update/rc-service）。现役 Debian 13 trixie 根（systemd PID1）无 apk/OpenRC，`[ -e /etc/init.d/qbootctl ]`
-#   第一步即 exit 1；槽标记由 distro 的 qbootctl.service 负责（`qbootctl -m b`，见 PITFALLS #126 与
-#   device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P1）。Debian 根新建后勿再跑本脚本。
+# 在役说明（2026-12-21 头注勘误；活引用：device/scripts/deploy-desktop-shell.sh:504,521 装机并校验 sha、
+#   device/scripts/slot-switch.sh:17 回 b 槽后调用、droidloom/scripts/denial-rootfs-build.sh:126 装机）：
+#   本脚本现役。Debian 13 trixie（systemd PID1）根走 `--install` + `--mark-once`，由
+#   device/rootfs/debian/units-extra/ab-mark-successful.service 调用（见下方 2026-11-22 重写段）。
+#   `--alpine-install` 分支是 Alpine/OpenRC 历史路径（/etc/init.d/qbootctl + rc-update/rc-service）；
+#   现役 Debian 根无 apk/OpenRC，勿在 Debian 根跑该分支（槽标记由上述 systemd 单元或 distro
+#   qbootctl.service 负责；见 PITFALLS #126 与 device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P1）。
 # fix-ab-mark-successful.sh — 让设备每次启动都把自己所在的 A/B 槽标记为「启动成功」。
 #
 # 为什么（2026-10-11 实测，PITFALLS #181）：
