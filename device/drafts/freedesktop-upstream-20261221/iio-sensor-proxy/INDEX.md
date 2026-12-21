@@ -18,10 +18,10 @@
 | `20261128/0001-claim-race-defer-Claim-until-discovery-finished.patch` | 发现前 Claim 挂 pending，发现后转真 claim，真不存在回 `NOT_SUPPORTED` | **重复/同题竞争** | 否 | 与 #441（启动期 claim 重入）、MR `!415`（boot race）、#437 同题；前轮裁定不投 |
 | `20261128/0002-light-deadband-rate-limit-light-level-reports.patch` | ALS deadband `max(20 lux, 5%)` + 限流 | **产品/设备策略特例** | 否 | 阈值/节流策略来自本机光感行为，非通用缺陷；上游不会以设备经验值接收 |
 | `20261128/0003-light-smoothing-median-ema.patch` | median(5)+EMA(0.2)+hysteresis | **产品/设备策略特例** | 否 | 同上（且叠在 0002 上） |
-| `20261128-v2/0001-ssc-guard-null-error-message.patch` | 4 个 `drv-ssc-*.c` 共 11 处 `error ? error->message : "UNKNOWN"` | **通用独立候补（defensive fix）** | **候选（但按前轮裁定未投，需用户重新放行）** | 上游 `master` 代码仍无空判（本轮现查 `drv-ssc-light.c` L71/95/105）；非 #441/!415 同题（issue 搜索无重复，`GError` 0 条）；本轮实测在 `3.9` tag 与 `master` 原始 4 文件树上 `git apply --check` 均 **OK**；前轮「夹带其他主题」指当时与 claim/ALS 同批投，**裁定本身（不投）未变**，若要投仍需用户重新放行、且独立开 issue/MR |
+| `20261128-v2/0001-ssc-guard-null-error-message.patch` | 4 个 `drv-ssc-*.c` 共 11 处 `error ? error->message : "UNKNOWN"` | **defensive fix（本地留档）** | **否（用户 2026-12-21 裁定：#441 已判重复，不发）** | 上游 `master` 代码仍无空判（本轮现查 `drv-ssc-light.c` L71/95/105）；非 #441/!415 同题（issue 搜索无重复，`GError` 0 条）；本轮实测在 `3.9` tag 与 `master` 原始 4 文件树上 `git apply --check` 均 **OK**；但前轮已判整包不投，用户 12-21 最终裁定「#441 已判重复，不发」⇒ 不投、不开 MR |
 | `20261128-v2/0002-main-claim-during-driver-open.patch` | `driver_set_polling` 判空 + open 后启轮询 | **重复（#441 已含）** | 否 | 与 #441 提案的 hunk 等价/互补；裁定不投（且叠在历史 0001 上） |
 
-- 本目录**未放补丁文件**：按 `SENT-441.md` 的前轮裁定，iio 整包不外发；若用户决定单独复活 `v2/0001`，原补丁已是 `git format-patch` 风格（`From/Date/Subject` + `Signed-off-by` + `Assisted-by`，Subject 前缀 `ssc:` 与上游 `a9d7ff14 ssc: ...` 一致），可直接从原路径取用，无需伪造测试读数。
+- 本目录**未放补丁文件**：`#441` 已判重复、**不投/不发/不开 MR**（用户 2026-12-21 确认）；本地补丁留在原目录作部署/留档件。
 - 配套 `libssc-20261221/` 3 枚补丁**不属 fd.o**：libssc 上游已迁 Codeberg（fd.o `mobile-linux/libssc` 为 404，见 `archive/20261219-reports-old/sensor-libssc-prep-20261126.md`），不在本包范围。
 
 ## 投递前置
