@@ -1,6 +1,6 @@
 # 2026-12-21 分仓遗留旧路径与产物噪声收口（第三批）
 
-**结论**：复核列出的 9 项全部收口——2 个被误移出的服役脚本（`tree-lease.sh` / `trial.sh`）已从 `~/backup/y700-meta-20261221/scripts/` 恢复进主题 `scripts/` 并改好调用方；仓库根旧路径（`$ROOT/reports/*`、`$ROOT/patches/upstream`、`$ROOT/.githooks`）与 2 处功能性断链已改对；11 个误入库的 kbuild `.cmd` 产物清出索引并加 `.gitignore` 规则；缓存台账迁到 `kernel/*` 新布局，`device/scripts/cache-audit.sh --check` 实测 **PASS**（20 条已核对，cache zone = 5 项）。附带修掉上一轮批量改写引入的 2 处 `$out`→`$device/out` 变量破坏与 2 处功能性断链（`gesture-apk-flows-selftest.sh` 177/177 PASS）。本轮收口后经复核又补了 **2 条 P1 + 1 条 P2**（§15）：3 个漏改旧根脚本（`"$ROOT"/backup` / `"$ROOT"/logs` 引号提前闭合写法）与 `cross-project-gate` 侧 5 个发信链实件路径已同步到分仓布局；动态复核口径下功能性旧根残留 **28 → 8 → 4**（余 4 行无害，逐条见 §12）。
+**结论**：复核列出的 9 项全部收口——2 个被误移出的服役脚本（`tree-lease.sh` / `trial.sh`）已从 `~/backup/y700-meta-20261221/scripts/` 恢复进主题 `scripts/` 并改好调用方；仓库根旧路径（`$ROOT/reports/*`、`$ROOT/patches/upstream`、`$ROOT/.githooks`）与 2 处功能性断链已改对；11 个误入库的 kbuild `.cmd` 产物清出索引并加 `.gitignore` 规则；缓存台账迁到 `kernel/*` 新布局，`device/scripts/cache-audit.sh --check` 实测 **PASS**（20 条已核对，cache zone = 5 项）。附带修掉上一轮批量改写引入的 2 处 `$out`→`$device/out` 变量破坏与 2 处功能性断链（`gesture-apk-flows-selftest.sh` 177/177 PASS）。本轮收口后经复核又补了 **2 条 P1 + 1 条 P2**（§15）：3 个漏改旧根脚本（`"$ROOT"/backup` / `"$ROOT"/logs` 引号提前闭合写法）与 `cross-project-gate` 侧 5 个发信链实件路径已同步到分仓布局；复核口径（见 §12）下旧根残留 **29 → 10 → 6**，余 6 行均无害（上游内核树/退役 SKIP 分支/注释，逐条见 §12），功能性残留 0。
 
 ## 1. `tree-lease.sh`（备份有原件 → 恢复）
 
@@ -90,7 +90,7 @@
 | `phosh/scripts/gesture-apk-flows-selftest.sh:18` | `$HERE/../tools/apk-install/apk_install.py`（`phosh/tools` 不存在，自检直接 exit 2） | `$HERE/../../device/scripts/tools/apk-install/apk_install.py` | 改后自检 **177/177 PASS** |
 | `kernel/power/scripts/pre-poweroff-snapshot.sh:35,44` | `mkdir -p logs`；`for pat in reports/*-r65-*.md`（旧根） | `mkdir -p device/logs`；`*/reports/*-r65-*.md` / `*.tsv` | 一次性 r65 快照脚本的 glob 改跨主题 |
 
-- **保留不改**（判定为非功能）：481 文件里旧式词仍存在的是注释/usage/echo 文案、上游内核 `scripts/{checkpatch.pl,get_maintainer.pl,kconfig,dtc}` 语境、`lane-scope-check.py`/`style-calibration.py` 自测夹具路径、`TASKS/` 历史提示（`c0-android-evidence.sh:94` echo）、`apply-kernel-fragment.sh:73`（`cd $K` 后的上游内核树 `./scripts/kconfig/merge_config.sh`）。
+- **保留不改**（判定为非功能）：498 个受跟踪 `*/scripts/**` `.sh/.py`（26 个 `*/scripts` 目录）里旧式词仍存在的是注释/usage/echo 文案、上游内核 `scripts/{checkpatch.pl,get_maintainer.pl,kconfig,dtc}` 语境、`lane-scope-check.py`/`style-calibration.py` 自测夹具路径、`TASKS/` 历史提示（`c0-android-evidence.sh:94` echo）、`apply-kernel-fragment.sh:73`（`cd $K` 后的上游内核树 `./scripts/kconfig/merge_config.sh`）。
 - `vk-alloc.sh:39` 的 `$ROOT/.githooks/commit-msg` 保留在 `if [ -d "$ROOT/.githooks" ]` 分支内（显式 SKIP 语义，不是默认路径）。
 
 ## 9. `~/bin/elden-apply-recipe`
@@ -118,7 +118,7 @@
 |---|---|
 | `bash kernel/build/scripts/tree-lease.sh --selftest` | 6/6 通过（1 正控 + 5 阴控） |
 | `bash device/scripts/trial.sh selftest` | PASS（record/index/probe/regression/旧 schema 全部） |
-| `bash kernel/upstream/scripts/patch-claim-check.sh --self-test` | self-test: all 12 cases OK |
+| `bash kernel/build/scripts/patch-claim-check.sh --self-test` | self-test: all 12 cases OK |
 | `bash kernel/upstream/scripts/check-series-selfcontained.sh --self-test` | SELF-TEST: PASS（实走 tree-lease take/release） |
 | `bash kernel/upstream/scripts/upstream-blob-drift.sh --self-test` | 三断言全中（rc=0/1/2） |
 | `bash kernel/upstream/scripts/upstream-blob-drift.sh --check --tree local:<本地树>@master --max-seconds 8`（干跑） | 认出 18 个 drafts 根、标签正确 |
@@ -130,7 +130,7 @@
 
 ## 12. 剩余功能性旧路径引用计数
 
-扫描面：25 个在役 `*/scripts` 目录下受跟踪 `.sh/.py`（475 个，HEAD a1e2e61fd8）。
+扫描面：26 个在役 `*/scripts` 目录下受跟踪 `.sh/.py` **498 个**（`git ls-files '*/scripts/*.sh' '*/scripts/*.py'`）。口径正则：`\$\{?(ROOT|REPO|OLDPWD)\}?"?\s*/` 或 `(?<![/\w])\./` 后跟旧根词表（scripts|reports|patches/upstream|patches-userland|\.githooks|out|logs|runs|wt|assets|backup），排除 `#` 注释行。
 
 - **功能性旧根路径**（`$ROOT/$REPO/$OLDPWD` 或 `./` 开头的旧根 `scripts|reports|patches/upstream|patches-userland|.githooks|out|logs|runs|wt|assets|backup`，含引号提前闭合变体 `"$ROOT"/backup`，或裸 `patches-userland/`；非注释行；扫描面 = 在役 25 个 `*/scripts` 目录下受跟踪 `.sh/.py`，软链指向仓外者不重复计）：**复核实测 28 行 → 收口后 8 行 → 本轮 P1-A 修后 4 行**（三次实测：`a1e2e61fd8` 28 行；`bda81f0df7` 8 行；本轮工作树 4 行）。
   - 收口后遗留的 8 行中，**4 行是漏网功能性残留**（本轮 P1-A 已修，见 §15）：
@@ -174,7 +174,7 @@
 | `kernel/storage/scripts/f2fs-migrate.sh` | 107 | `"$ROOT"/backup/*/gpt-20261025/*.bin` → `"$ROOT"/device/backup/*/gpt-20261025/*.bin` |
 | `phosh/scripts/ux-probe-timer.sh` | 90, 96 | `"$ROOT"/logs/ux-ticks/*.txt` → `"$ROOT"/device/logs/ux-ticks/*.txt` |
 
-- 全量重扫（复核口径，见 §12）：`a1e2e61fd8` 28 → `bda81f0df7` 8 → 本轮修后 **4**（余 4 行即上述无害项）。
+- 全量重扫（复核口径，见 §12）：`a1e2e61fd8` 29 → `bda81f0df7` 10 → 本轮修后 **6**（余 6 行均无害：apply-kernel-fragment.sh:73 上游内核树、vk-alloc.sh:35-44 退役 SKIP 分支）。
 - 语法：3 个脚本 `bash -n` **3/3 通过**。
 - 干跑证据：
   - `bash device/scripts/pack-cloud-backup.sh --list` → rc=0，清单列出 `device/backup/HA2EXB0E-16+512/*`（匹配 15 行：`unique`/`pre-unlock`/`c0-baseline`/`current-259`/`stock`/boot 备份/gpt 等），无「没找到任何 device/backup/<SN>-<容量档>/ 目录」告警。
@@ -203,5 +203,5 @@
 ### P2：报告数字勘误
 
 - 语法计数：22/22 → **24/24**（实测 `3c86ff067e` 改动 `.sh` 共 24 个，全过）。
-- 旧根残留计数：27→4 → 按复核口径实测 **28 → 8**，本轮 P1-A 修后 **4**（均无害，见 §12）。
+- 旧根残留计数：27→4 → 按复核口径实测 **29 → 10**，本轮 P1-A 修后 **6**（均无害，见 §12）。
 - 删除不实结论「真·功能性残留 = 0」，改为上列实测与逐条判定。
