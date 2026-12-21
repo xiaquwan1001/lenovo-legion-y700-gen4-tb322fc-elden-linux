@@ -5,7 +5,7 @@
 
 ## §0 一句话结论
 
-**归档 22 个文件（226,664 B，`device/archive/2026-12-21-maintenance-next/`，逐件 sha256 见同目录 `MANIFEST.tsv`）＋ 删除 6 个 kbuild 生成副产（806 B）＋ 给 20 个 `*/archive/` 目录加 `.ignore`（默认检索可见 archive 文件 1,622→91，少 1,531 个）；重算新布局脚本入口 481 个 `.sh/.py`：LIVE 406 / HIST-ONLY 72 / ZERO 3（归档前 HIST-ONLY 74）。**
+**归档 22 个文件（226,664 B，`device/archive/2026-12-21-maintenance-next/`，逐件 sha256 见同目录 `MANIFEST.tsv`）＋ 删除 6 个 kbuild 生成副产（806 B）＋ 给 20 个 `*/archive/` 目录加 `.ignore`（默认检索可见 archive 文件 1,622→91，少 1,531 个）；重算新布局脚本入口 481 个 `.sh/.py`：LIVE 406 / HIST-ONLY 73 / ZERO 2（归档前 HIST-ONLY 74；见 §1.2 自引用注）。**
 `bash -n` 656 个在役 `.sh` 全过；MANIFEST 22 条 sha 复核 0 错；`device/scripts/cache-audit.sh --check` 主仓 PASS（worktree 因 git-ignored 大件未随检，见 §4 说明）；`reports-orphan-check.py` 与 `static-scan.py` 已随元数据/分仓出仓，本轮用等价零引用扫描替代（§4）。
 
 ## §1 新布局重算（改动前→后）
@@ -22,14 +22,16 @@
 |---|---:|---:|
 | `*/scripts/**` `.sh/.py` 入口 | 483 | 481 |
 | ├ LIVE | 406 | 406 |
-| ├ HIST-ONLY | 74 | 72 |
-| └ ZERO | 3 | 3 |
+| ├ HIST-ONLY | 74 | 73 |
+| └ ZERO | 3 | 2 |
 | `device/scripts` 顶层文件 / 全树受跟踪 | 190 / 230 | 188 / 224 |
 | `device/reports` 受跟踪文件 / 字节 | 1,626 / 50,332,816 | 1,610 / 50,123,297 |
 | `device/pitfalls` 文件 / 字节 | 300 / 1,205,192 | 300 / 1,205,398 |
 | `*/archive/**` 受跟踪文件 | 2,177 | 2,221 |
 | 默认 `rg` 可检的 archive 文件 | 1,622 | **91**（仅 `kernel/audio/archive` 61 + `kernel/sensors/archive` 30，本轮边界不动） |
-| 全仓受跟踪文件 / 字节 | 11,654 / 272,422,015 | 11,671 / 272,448,355（本报告 15,903 B 计入后） |
+| 全仓受跟踪文件 / 字节 | 11,654 / 272,422,015 | 11,671 / 272,448,626（本报告 16,174 B 计入后） |
+
+> 注：上表「后」列含本报告自身在 `reports/` 的引用——`device/scripts/probes/ab-slot-mark.sh` 由 ZERO 归 HIST-ONLY；报告落盘前实测为 LIVE 406 / HIST-ONLY 72 / ZERO 3。
 
 复算命令（改动前/后各跑一次；实跑脚本见 §7 附录）：
 
@@ -54,7 +56,7 @@ python3 /tmp/scan_scripts.py
 
 - `device/scripts/trim2-20261205-rollback.sh`：仍是 12-05 精简的回滚凭证（`device/versions/trim2-20261205.tsv` + `kernel/cache/trim2` 出仓件仍在），移动会破坏其 `REPO=$(dirname "$0"/../..)` 解析与 61 行 `doc-assets-allowlist.txt` 文案；**保留原位**，audit 也允许「保留作回滚凭证」。
 - `droidloom/scripts/droidloom-{54,55,57}-upgrade.sh`、`droidloom-58-vendor-only.sh`、`droidloom-67-upgrade.sh`：HIST-ONLY，属 52→67 升级链组（9 版）；`58/59` 已带 `ELDEN_ALLOW_RETIRED` 守卫，整链裁撤需 owner 裁定（旧 audit B 类）。
-- 探针/Denial/构建器类：`ime/scripts/probes/ime/*`、`kernel/*/scripts/probes/*`、`device/scripts/probes/*`、`phosh/scripts/ux-*.sh`、`kernel/upstream/scripts/upstream-*.py` 等——被 reports/pitfalls 当手工工具或可复现配方引用，未删；3 个 ZERO（`device/env-pass/scripts/{backup-linux,gaming-mode}.sh`、`device/scripts/probes/ab-slot-mark.sh`）是设备侧手工入口（由 autotest/人工传参，非静态引用），保留。
+- 探针/Denial/构建器类：`ime/scripts/probes/ime/*`、`kernel/*/scripts/probes/*`、`device/scripts/probes/*`、`phosh/scripts/ux-*.sh`、`kernel/upstream/scripts/upstream-*.py` 等——被 reports/pitfalls 当手工工具或可复现配方引用，未删；3 个零引用（`device/env-pass/scripts/{backup-linux,gaming-mode}.sh`、`device/scripts/probes/ab-slot-mark.sh`；后者因本报告引用计入 HIST-ONLY）是设备侧手工入口（由 autotest/人工传参，非静态引用），保留。
 - 退役头与活引用冲突 4 例：`device/scripts/eldroid-bootctl`（packaging 镜像+docs）、`device/scripts/fix-ab-mark-successful.sh`（`deploy-desktop-shell.sh:504,521`、`slot-switch.sh` 在用）、`device/scripts/openrc-enable.sh`（packaging/MANIFEST+initramfs）、`kernel/wifi-bt/scripts/ath12k-load.sh`（MANIFEST/CAPABILITIES）；**不得按头注归档**，留待下一轮改头注/口径。
 - 旧 `device/versions/scripts-inventory.tsv`（692 行，全旧根 `scripts/` 路径；生成器 `static-scan.py` 已删）与 `device/reports/README.md`（写 628 篇，现 364 篇；生成器 `reports-index.py` 已删）：**过时生成物**，列下一轮重生成或归档候选，本轮未手改。
 
@@ -104,7 +106,7 @@ python3 /tmp/scan_scripts.py
 | 同上（worktree） | rc=1：9 条 `台账登记但磁盘不存在`（`kernel/cache/*`、`device/out/*`、`.pi/sessions`、`device/logs|runs|wt`）——**worktree 未物化 git-ignored 大件**，非本轮引入；改动前后同态 |
 | `rg -l dwc3 kernel/usb/archive` vs `--no-ignore` | 0 vs 112（`.ignore` 生效） |
 | 旧路径残留扫描（移动 5 脚本 basename，排除 `archive/`、`reports/` 历史行） | 0（`device/versions/scripts-inventory.tsv` 与历史报告行除外，已标过时） |
-| 脚本重算（`/tmp/scan_scripts.py`，附录 §7） | 481 `.sh/.py`：LIVE 406 / HIST-ONLY 72 / ZERO 3（归档前 74） |
+| 脚本重算（附录 §7 实跑） | 481 `.sh/.py`：LIVE 406 / HIST-ONLY 73 / ZERO 2（归档前 74；见 §1.2 注） |
 | `git status --porcelain` | 工作区无未跟踪大件；改动仅本轮项（含本报告） |
 
 > `reports-orphan-check.py --check`、`static-scan.py --inventory` **已不在仓**（随 `scripts/` 元数据移出到 `~/backup/y700-meta-20261221`，见 `2026-12-21-compat-links-and-script-paths.md` §4），本轮不伪造其输出。
