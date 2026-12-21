@@ -1,7 +1,7 @@
 From c922801f1b8a3857ac894120fde95679436b4e10 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
-Subject: [PATCH 6/7] tests: cover the writable overlay and registry mappings
+Subject: [PATCH 6/8] tests: cover the writable overlay and registry mappings
 
 Add a test that exercises the path the sensors PD takes: open a file for
 writing (copy-up from the read-only tree), write, fsync, read it back and

@@ -2,8 +2,8 @@
 
 - 上游仓：`linux-msm/hexagonrpc`，PR **#31**（open）
 - PR URL：https://github.com/linux-msm/hexagonrpc/pull/31
-- fork 分支：`xiaquwan1001/hexagonrpc:writable-overlay`（HEAD `096dcab32c5b2b4a6602e34eccdd008063b5d270`，7 提交，基于 upstream main `3702396`）
-- 推送：`git push origin pr-polish:writable-overlay --force-with-lease=writable-overlay:a23886a...` → `+ a23886a...096dcab (forced update)`
+- fork 分支：`xiaquwan1001/hexagonrpc:writable-overlay`（2026-12-20 时 HEAD `096dcab32c5b2b4a6602e34eccdd008063b5d270`，7 提交，基于 upstream main `3702396`；2026-12-21 最新 HEAD `7eeb885ebd5c30413efa5a6d9d158eb420e1df41`，8 提交，见文末）
+- 推送（2026-12-20）：`git push` → `+ a23886a...096dcab (forced update)`；12-21 快进见文末
 
 ## 本次动作与回读
 
@@ -39,3 +39,15 @@
 - **PR 描述已再编辑**（`gh pr edit 31 --body-file pr-body.md`）：1188 字符 / 8 行；替换 `unit-tested only` 句為 2026-12-20 上机验证；sha256 `70bf419fd560f2e359df42846aef2ea3a2938aa5789ae413f774607d8cff91fa`；gate rc=0（PASS=18 WARN=3 FAIL=0）。
 - **回帖已编辑**（`gh api --method PATCH .../issues/comments/7879353442 -F body=@reply-beebono-20261220.md`，同一 URL）：836 字符 / 8 行；sha256 `afd4bd0dc4d4b01554004372ba2717da39b0f9f822ba92600049d2df2321587d`；gate rc=0（PASS=19 WARN=3 FAIL=0）。
 - 两条均回读逐字节一致；新 receipts 存本目录 `receipts/20261220T031252Z-github-{pr,reply}.json`。
+
+
+## 2026-12-21 gabin8 overlay `..` 逃逸修复
+
+- 上游评论：https://github.com/linux-msm/hexagonrpc/pull/31#issuecomment-7896593575（gabin8，2026-12-20T23:21:07Z）
+- 本地修复提交：`7eeb885ebd5c30413efa5a6d9d158eb420e1df41`（`pr-polish` 顶；补丁 `0008-hexagonrpcd-reject-.-in-overlay-paths.patch`）
+- 推送：`git push git@github.com:xiaquwan1001/hexagonrpc.git pr-polish:writable-overlay` → `096dcab..7eeb885`（快进，无 force）；回读 PR head=`7eeb885ebd5c30413efa5a6d9d158eb420e1df41`
+- 回帖：https://github.com/linux-msm/hexagonrpc/pull/31#issuecomment-7899769005（2026-12-21T02:37:37Z）
+  - 草稿 `reply-gabin8-20261221.md`（419 B，sha256 `be30d189036f15b1d47255d566101b2704fa7faa7c8e1d03ba7286528c0bc027`）；`gh api` 回读正文一致（仅 `--jq` 多一换行）
+  - `upstream-gate check --kind reply --issue 31`：**rc=0 / FAIL=0 WARN=5**；receipt `receipts/20261221T0237Z-github-reply.json`
+- 投前证据：`receipts/dedup-linux-msm-hexagonrpc-20261221.json`（10 命中，attach:#31）、`receipts/flood-linux-msm-hexagonrpc-20261221.json`（prs_24h=0 comments_24h=1）
+- 本地验证：阴性对照修前 `write with '..' was not rejected: fd=1`；修后 `meson test` 5/5、aarch64 交叉 46 目标 rc=0（改动文件 0 warning）；未上机、未动设备。

@@ -4,7 +4,7 @@
 > 要改分类/标题请改报告文件自己的首个 `# ` 标题。
 > 入口关系：`INDEX.md` 是唯一入口；本文件只做 `reports/` 内部的**查全**用索引，不承载状态结论。
 
-- 报告总数：625
+- 报告总数：627
 - 命名约定：`<主题>-<YYYYMMDD>.md`（无日期的少数为早期件）
 - 分组依据：文件名去掉日期后按 `-` 取首段；同组按日期倒序
 
@@ -48,6 +48,7 @@
 | `konrad` | 4 | `konrad-lkml-style-r61-20261208.md` |
 | `mobian` | 4 | `mobian-phosh-rebuild-r140-20261219.md` |
 | `pms` | 4 | `pms-26-mr-20261220.md` |
+| `tablet` | 4 | `tablet-mobian-phosh-ime-20261221.md` |
 | `tmp` | 4 | `tmp-cleanup-l-20261209.md` |
 | `tree` | 4 | `tree-lease-migration-20261209.md` |
 | `warn` | 4 | `warn-cleanup-and-index-slim-20261212.md` |
@@ -59,7 +60,6 @@
 | `osk` | 3 | `osk-code-logic-r73-20261210.md` |
 | `r35` | 3 | `r35-reset-audit-laneA-timeline-20261206.md` |
 | `t127` | 3 | `t127-e3-r93-20261213.md` |
-| `tablet` | 3 | `tablet-devenv-restore-20261219.md` |
 | `abrupt` | 2 | `abrupt-reset-adsp-remote-heap-thp-20261216.md` |
 | `audio` | 2 | `audio-share-and-sync-prep-20261219.md` |
 | `backlog` | 2 | `backlog-consistency-r65-20261208.md` |
@@ -70,6 +70,7 @@
 | `g2` | 2 | `g2-func-r87-20261212.md` |
 | `gate` | 2 | `gate-d3-sent-leg-r84-20261212.md` |
 | `h20` | 2 | `h20-phosh-1165-draft-r52-20261208.md` |
+| `hexagonrpc` | 2 | `hexagonrpc-pr31-dotdot-fix-20261221.md` |
 | `hygiene` | 2 | `hygiene-r67-20261209.md` |
 | `incident` | 2 | `incident-20261219-mobian-rootfs-mistake.md` |
 | `iris` | 2 | `iris-framemd5-s274-20261211.md` |
@@ -116,7 +117,6 @@
 | `h49` | 1 | `h49-h50-land-r88-20261212.md` |
 | `h53` | 1 | `h53-t132-swipe-diagnosis-20261215.md` |
 | `h9` | 1 | `h9-qcom-61-freshness-r54-20261208.md` |
-| `hexagonrpc` | 1 | `hexagonrpc-pr31-hardware-verify-20261220.md` |
 | `hexagonrpcd` | 1 | `hexagonrpcd-692-investigation-20261219.md` |
 | `hw` | 1 | `hw-route3-exec-20261220.md` |
 | `iio` | 1 | `iio-rate-and-phoc-inputbloat-20261212.md` |
@@ -736,6 +736,13 @@
 - `pms-26-row-comment-20261218.md` — pms #26 — guido 2026-12-17T16:47Z 细节回复处置（2026-12-18）
 - `pms-26-review-r96-20261213.md` — pms #26 — guido 四条评审改实现（r96，2026-12-13）
 
+## `tablet`（4）
+
+- `tablet-mobian-phosh-ime-20261221.md` — 平板完整 Mobian + Phosh 软件包与 fcitx5/虚拟键盘落地（2026-12-21）
+- `tablet-devenv-restore-20261219.md` — 平板开发环境（12-08/12-11 那一套）重建 —— B 块落地报告（2026-12-19）
+- `tablet-dev-workstation-20261212.md` — 平板当 dev 工作站：部署读数（2026-12-12 00:0x CST）
+- `tablet-agent-parity-20261211.md` — 平板成为第二台 agent 机（与 PC 对等）— 2026-12-11
+
 ## `tmp`（4）
 
 - `tmp-cleanup-l-20261209.md` — /tmp 第三轮回收（lane d，2026-12-09 10:3x–10:4x CST，r67）
@@ -805,12 +812,6 @@
 - `t127-d1-tools-r78-20261211.md` — T127 D1 出件：`ds-probe` + `uhid-kbd`（r78 lane A，L0 复核后补写）
 - `t127-e5-calibration-r78-20261211.md` — T127 D2 E5 触摸落点三点标定 + D4 指针源（r78 lane B，2026-12-11）
 
-## `tablet`（3）
-
-- `tablet-devenv-restore-20261219.md` — 平板开发环境（12-08/12-11 那一套）重建 —— B 块落地报告（2026-12-19）
-- `tablet-dev-workstation-20261212.md` — 平板当 dev 工作站：部署读数（2026-12-12 00:0x CST）
-- `tablet-agent-parity-20261211.md` — 平板成为第二台 agent 机（与 PC 对等）— 2026-12-11
-
 ## `abrupt`（2）
 
 - `abrupt-reset-adsp-remote-heap-thp-20261216.md` — 平板夜间硬复位根因：ADSP remote heap 标 reusable 被 THP 清零触碰 → synchronous external abort（2026-12-16）
@@ -860,6 +861,11 @@
 
 - `h20-phosh-1165-draft-r52-20261208.md` — H20 — phosh#1165 回帖稿（r52 lane A，2026-12-08）
 - `h20-phosh-1165-draft-r54-20261208.md` — H20（phosh#1165）回帖稿 v2 —— 加 AOSP「旋转建议」平台先例（第五十四轮 lane A）
+
+## `hexagonrpc`（2）
+
+- `hexagonrpc-pr31-dotdot-fix-20261221.md` — hexagonrpc PR #31：overlay `..` 路径逃逸修复（2026-12-21）
+- `hexagonrpc-pr31-hardware-verify-20261220.md` — hexagonrpc PR #31 复核两修上机验证（TB322FC，2026-12-20 11:07 CST）
 
 ## `hygiene`（2）
 
@@ -1059,10 +1065,6 @@
 ## `h9`（1）
 
 - `h9-qcom-61-freshness-r54-20261208.md` — H9（`qcom-linux#61` 催问稿）新鲜度复核 + 一页决策单 — 2026-12-08（第五十四轮 lane B）
-
-## `hexagonrpc`（1）
-
-- `hexagonrpc-pr31-hardware-verify-20261220.md` — hexagonrpc PR #31 复核两修上机验证（TB322FC，2026-12-20 11:07 CST）
 
 ## `hexagonrpcd`（1）
 

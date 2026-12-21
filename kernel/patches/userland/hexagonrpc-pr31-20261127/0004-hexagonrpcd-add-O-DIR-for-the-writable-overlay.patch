@@ -1,7 +1,7 @@
 From 4e435de6a63690668f4a7dbbdf021261e40810b5 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
-Subject: [PATCH 4/7] hexagonrpcd: add -O DIR for the writable overlay
+Subject: [PATCH 4/8] hexagonrpcd: add -O DIR for the writable overlay
 
 Document it in the man page together with the copy-up rules: the -R tree is
 never modified, files written by the DSP are read back from the overlay, and

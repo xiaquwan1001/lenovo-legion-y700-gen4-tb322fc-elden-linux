@@ -1,0 +1,131 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-21T02:36:48Z",
+ "forge": "github",
+ "backend": "gh api search/issues (state=all, issues+pulls)",
+ "repo": "linux-msm/hexagonrpc",
+ "keywords": [
+  "overlay",
+  "writable overlay",
+  "hexagonfs",
+  "apps_std_fwrite"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 31,
+   "title": "hexagonrpcd: serve the write side of the file service from a copy-up overlay",
+   "state": "open",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-20T23:21:07Z",
+   "_kw": [
+    "overlay",
+    "writable overlay",
+    "hexagonfs"
+   ]
+  },
+  {
+   "number": 29,
+   "title": "hexagonrpcd: read-only registry makes the sensors PD abort and crashes the whole ADSP on X1P42100",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-11-27T01:18:43Z",
+   "_kw": [
+    "overlay",
+    "writable overlay",
+    "hexagonfs"
+   ]
+  },
+  {
+   "number": 21,
+   "title": "Stub support for fwrite, fremove, fclose_fd, fopen_with_env_fd",
+   "state": "open",
+   "isPullRequest": true,
+   "updatedAt": "2026-11-27T02:28:33Z",
+   "_kw": [
+    "overlay"
+   ]
+  },
+  {
+   "number": 19,
+   "title": "Support opening files for writing",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-11-06T22:17:31Z",
+   "_kw": [
+    "overlay",
+    "writable overlay",
+    "hexagonfs",
+    "apps_std_fwrite"
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Compilation warnings with signed and unsigned integers",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2024-10-15T16:11:52Z",
+   "_kw": [
+    "hexagonfs"
+   ]
+  },
+  {
+   "number": 15,
+   "title": "Changing firmware directory",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-04-21T15:13:07Z",
+   "_kw": [
+    "hexagonfs"
+   ]
+  },
+  {
+   "number": 30,
+   "title": "Add paths to rpcd_builder for sdm845-lg-judyln",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-04T22:00:14Z",
+   "_kw": [
+    "hexagonfs"
+   ]
+  },
+  {
+   "number": 27,
+   "title": "Support for writing files",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-09-21T10:34:48Z",
+   "_kw": [
+    "hexagonfs"
+   ]
+  },
+  {
+   "number": 26,
+   "title": "Support for writing files",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-09-21T09:09:52Z",
+   "_kw": [
+    "hexagonfs"
+   ]
+  },
+  {
+   "number": 14,
+   "title": "hexagonrpcd: Guess directory for hexagonfs from compatible",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2025-08-19T02:50:42Z",
+   "_kw": [
+    "hexagonfs"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": []
+}

@@ -2,10 +2,22 @@
 
 - 上游 PR：**https://github.com/linux-msm/hexagonrpc/pull/31**
 - 分支：`xiaquwan1001/hexagonrpc:writable-overlay`，基线 `linux-msm/hexagonrpc` **`3702396`**（rebase 后）
-- HEAD：**`096dcab32c5b2b4a6602e34eccdd008063b5d270`**（7 个提交）
-- 本目录 = `git format-patch 3702396..096dcab` 原文（可直接 `git am`），与 PR 逐字一致
+- HEAD：**`7eeb885ebd5c30413efa5a6d9d158eb420e1df41`**（8 个提交；2026-12-21 加 `..` 逃逸修复）
+- 本目录 = `git format-patch 3702396..7eeb885` 原文（8 枚，可直接 `git am`），与 PR 逐字一致
 - 工作区：`~/src/hexagonrpc-pr`（本机）；旧草稿 `../hexagonrpc-write-20261127/` 已被本目录取代（保留作证据）
 - 投递/回读记录：`SENT.md`、`pr-body.md`、`reply-beebono-20261220.md`、`receipts/`
+
+
+## 2026-12-21 修复 gabin8 报的 overlay `..` 路径逃逸（PR #31 review）
+
+- 问题：https://github.com/linux-msm/hexagonrpc/pull/31#issuecomment-7896593575 —— `overlay_phys_path()` 把 DSP 路径按文本拼到 `-O` 下再由内核解析，带 `..` 的 open-for-write / remove / rename 会逃出 `-O`；只读侧 `walk_openat()` 已把 `..` 夹在根内。
+- 修法：`hexagonrpcd/hexagonfs.c:169` 新增 `has_dotdot_segment()`，在 `overlay_phys_path()`（`:194`）统一拒绝任何 `..` 段并返回 `-EINVAL`，覆盖 `overlay_open*`/`stat`/`exists`/`mkdir_parents`/`remove`/`rename` 全部入口。
+- 测试：`tests/test_overlay.c:test_dotdot_rejected` 覆盖写打开/remove/rename 三条；**阴性对照**：修前 `096dcab` 报 `write with '..' was not rejected: fd=1` 且创建 `-O` 旁文件，修后 `fd=-EINVAL`、哨兵文件未被删/移，`meson test` 5/5（x86_64）。
+- 交叉编译：aarch64 46 目标 rc=0，改动文件 0 warning（其余 14 条为目标树既有 warning）。
+- 外发：fork 分支 `writable-overlay` 推至 `7eeb885`（快进），回帖 https://github.com/linux-msm/hexagonrpc/pull/31#issuecomment-7899769005（419 B 回读一致）；`upstream-gate check --kind reply` **rc=0 / FAIL=0 WARN=5**（receipt `receipts/20261221T0237Z-github-reply.json`）。
+- 边界：**本轮未上机**（只改拒绝 `..` 的负路径，不改正常路径行为）；未改 PR 描述，未动设备。
+
+---
 
 ## 2026-12-20 复核修订（beebono 两条 bug + 自查 polish）
 

@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-21T02:37:10Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "reply",
+ "repo": "linux-msm/hexagonrpc",
+ "draft": "/tmp/reply-gabin8-20261221.md",
+ "draft_sha256": "be30d189036f15b1d47255d566101b2704fa7faa7c8e1d03ba7286528c0bc027",
+ "inputs_sha256": "be30d189036f15b1d47255d566101b2704fa7faa7c8e1d03ba7286528c0bc027",
+ "ttl_until": "2026-12-21T06:37:10Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 16,
+  "warn": 5,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "linux-msm/hexagonrpc 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：hexagonrpcd/hexagonfs: 在 overlay 路径解析入口拒绝逃逸，修 PR #31 新引入的写侧缺陷"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：防止 DSP 路径用 .. 在 -O 目录外创建/删除/改名文件"
+  },
+  {
+   "id": "U3",
+   "level": "WARN",
+   "msg": "未给 --reuse（bugfix 可接受；若能指出复用点更好）"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 10 条，选择贴入已有线：attach:#31"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "WARN",
+   "msg": "缺 --channel-evidence（issue 通道未核）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（3 行 / 419 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "给了 --issue 31 但正文没有 Fixes/Closes/#31"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=1 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "WARN",
+   "msg": "mail-style-audit.py WARN/SKIP：== /home/xuqianhui/.cache/pi-tmp/upstream-gate-qaxp1ph6/reply.txt 自有正文 1 行 / 锚点 强0 弱0 / 附和辞 0 / 感谢 0 / 过程表态 0 WARN M6: reviewer 有 48 条待答项（48 条列表 + 0 个问句），回信 0 条编号、0 行引用 ⇒ 无逐条对应 VERDICT: WARN (M6)"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：Qianhui Xu"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  }
+ ]
+}

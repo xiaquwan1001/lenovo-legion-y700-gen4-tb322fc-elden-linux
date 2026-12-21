@@ -1,7 +1,7 @@
 From 70010ccc9d96095c3f47039f9be95316ed895b92 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Fri, 27 Nov 2026 11:00:50 +0800
-Subject: [PATCH 1/7] interface/apps_std: declare the file methods the sensors
+Subject: [PATCH 1/8] interface/apps_std: declare the file methods the sensors
  PD uses
 
 The Sensor Core firmware needs more of the apps_std file service than we
