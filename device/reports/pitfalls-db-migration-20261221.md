@@ -60,3 +60,16 @@ grep -rhoE "#[0-9]{3}" device/pitfalls/PITFALLS-INDEX.md | sort -u | wc -l
 - 本轮未动任何现有 pitfall 正文/索引格式（只在 `#951` 追加一行索引，按现有约定）。
 - 未创建 DB、未写迁移脚本；taskboard 已登记任务（见下）。
 - 相关：#951 已按现有 md 模式落盘（`kernel/dts/pitfalls/sessions/951-板级使能必须写板级firmware-name-共享rootfs.md`）。
+
+## 6. 实现落盘（2026-12-21，第二轮）
+
+| 项 | 落点/读数 | 命令 |
+|---|---|---|
+| CLI | `device/scripts/pitfall`（`migrate`/`query`/`check`），`~/.local/bin/pitfall` 软链 | `pitfall --help` |
+| DB | `device/pitfalls/pitfalls.db`：`files` 486 条 pitfall 正文 + 9 条报告链接目标；`pitfalls` 667 条编号；FTS5 | `pitfall migrate --force` |
+| 验收① | `pitfall query 710` → 1 hit，0.2 ms 内部 / 0.02–0.03 s 含启动 | `pitfall query 710` |
+| 验收② | `pitfall check` → `errors=0 pitfall_files=486 seqs=667 index_rows=667`（0.36 s） | `pitfall check` |
+| 验收③ | 注入重复 `#951` → rc=1（重复正文编号+DB 缺文件）；注入断链 → rc=1（索引断链） | 临时注入后恢复再 `check` |
+| 验收④ | 迁移前后 486 份 pitfall md 全量 sha256 对账；DB `files(kind='pitfall')=486` | `pitfall migrate/check` 输出 |
+| 验收⑤ | `strace -e openat,newfstatat pitfall query 710` 中 `device/out`/`kernel/cache` 命中 0；只读 `pitfalls.db` | `grep -cE 'device/out/kernel/cache' /tmp/pitfall-query.strace` |
+| 遗留 | 索引 667 条里有 27 条链接指向已按主题归档的报告（basename 解析到 `kernel/*/archive/`），未改 md 链接；`pitfall check` 按 basename 解析兼容 | `pitfall check` |

@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""pitfall — pitfall 结构化索引入口（SQLite + FTS5）。
+
+存储：device/pitfalls/pitfalls.db（只存索引与正文副本，md 原文仍是真源）。
+子命令：
+  migrate [--force]        扫 pitfalls/sessions/*.md + PITFALLS-INDEX.md 重建 DB
+  query <kw> [--limit N]   纯查 DB（不扫盘）：纯数字 = 精确 #NNN；其它 = 标题/正文检索
+  check                    机器校验：文件对账/编号唯一/索引链接可解析；0=绿 1=红
+
+排除目录：.git / out / cache（即 device/out、kernel/cache 不参与遍历）。
+"""
+import argparse
+import hashlib
+import os
+import re
+import sqlite3
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DB = ROOT / "device/pitfalls/pitfalls.db"
+INDEX = ROOT / "device/pitfalls/PITFALLS-INDEX.md"
+PRUNE = {".git", "out", "cache", "node_modules"}
+HEAD_RE = re.compile(r"(?m)^#{1,6}\s*(?:PITFALLS\s*)?#(\d+)\b[ \t]*(.*)$")
+DATE_RE = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
+
+
+def rel(p: Path) -> str:
+    return str(p.relative_to(ROOT))
+
+
+def corpus_files():
+    """只走 <topic>/pitfalls/sessions/*.md（排除 README.md）。"""
+    out = []
+    for root, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in PRUNE]
+        r = root.replace(os.sep, "/")
+        if "/pitfalls/sessions" not in r:
+            continue
+        for name in files:
+            if name.endswith(".md") and name != "README.md":
+                out.append(Path(root) / name)
+    return sorted(out)
+
+
+def all_md_basenames():
+    """链接解析用：仓内所有 md 的 basename -> [相对路径]（同样排除 out/cache/.git）。"""
+    m = {}
+    for root, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in PRUNE]
+        for name in files:
+            if name.endswith(".md"):
+                p = Path(root) / name
+                m.setdefault(name, []).append(rel(p))
+    return m
+
+
+def heading_defs(text):
+    return {m.group(1): (m.group(2) or "").strip() for m in HEAD_RE.finditer(text)}
+
+
+def read_text(p: Path) -> str:
+    return p.read_text(encoding="utf-8", errors="replace")
+
+
+def parse_index():
+    """返回 index 条目行：dict(line,row,seq,title,link,raw)。只认第二列以 **#NNN** 开头的行。"""
+    rows = []
+    for i, line in enumerate(INDEX.read_text(encoding="utf-8").splitlines(), 1):
+        cells = line.split("|")
+        if len(cells) < 4 or not re.fullmatch(r"\d+", cells[1].strip()):
+            continue
+        m = re.match(r"\s*\*\*#(\d+)\*\*(.*)$", cells[2])
+        if not m:
+            continue
+        seq = m.group(1)
+        title = m.group(2).strip()
+        links = re.findall(r"\]\(([^)]+)\)", line)
+        link = links[0].split("#")[0] if links else None
+        if not link:
+            bm = re.search(r"`(\.\./archive/[^`]+\.md)`", line)
+            if bm:
+                link = bm.group(1)
+        rows.append(dict(line=i, row=int(cells[1].strip()), seq=seq,
+                         title=title, link=link, raw=line))
+    return rows
+
+
+def resolve_link(link, bnmap):
+    """先按 device/pitfalls 相对路径，再按全仓 basename 解析；返回相对仓根路径或 None。"""
+    if not link:
+        return None
+    p = (ROOT / "device/pitfalls" / link).resolve()
+    try:
+        p.relative_to(ROOT)
+        if p.is_file():
+            return rel(p)
+    except ValueError:
+        pass
+    base = os.path.basename(link)
+    cands = bnmap.get(base, [])
+    if not cands:
+        return None
+    # 多候选：优先 pitfalls/sessions 下的正文，其次按路径排序取第一
+    pref = [c for c in cands if "/pitfalls/sessions/" in c]
+    return sorted(pref or cands)[0]
+
+
+def sqlite_connect(path):
+    con = sqlite3.connect(str(path))
+    con.execute("PRAGMA journal_mode=OFF")
+    con.execute("PRAGMA synchronous=OFF")
+    return con
+
+
+def create_schema(con):
+    con.executescript("""
+    CREATE TABLE files(
+      path TEXT PRIMARY KEY,
+      topic TEXT NOT NULL,
+      kind TEXT NOT NULL DEFAULT 'pitfall',
+      sha256 TEXT NOT NULL,
+      size INTEGER NOT NULL,
+      title TEXT,
+      date TEXT,
+      body TEXT NOT NULL
+    );
+    CREATE TABLE pitfalls(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      seq TEXT NOT NULL UNIQUE,
+      title TEXT NOT NULL,
+      date TEXT,
+      topic TEXT,
+      body_path TEXT NOT NULL REFERENCES files(path),
+      body TEXT NOT NULL,
+      tags TEXT DEFAULT '',
+      status TEXT DEFAULT 'active',
+      supersedes TEXT,
+      source TEXT NOT NULL,
+      source_commit TEXT
+    );
+    CREATE VIRTUAL TABLE pitfalls_fts USING fts5(
+      seq, title, body, content='pitfalls', content_rowid='id'
+    );
+    """)
+
+
+def first_date(text):
+    m = DATE_RE.search(text)
+    return m.group(1) if m else None
+
+
+def topic_of(path):
+    parts = path.split("/")
+    return parts[0] if len(parts) > 1 else ""
+
+
+def cmd_migrate(args):
+    if not INDEX.is_file():
+        print("FAIL 缺少索引 %s" % rel(INDEX), file=sys.stderr)
+        return 1
+    if DB.exists() and not args.force:
+        print("FAIL DB 已存在（%s）；要重建请加 --force" % rel(DB), file=sys.stderr)
+        return 1
+    files = corpus_files()
+    bnmap = all_md_basenames()
+    idx_rows = parse_index()
+
+    # 盘上 heading 定义
+    file_meta = {}
+    heading_by_seq = {}
+    for p in files:
+        text = read_text(p)
+        rp = rel(p)
+        file_meta[rp] = dict(
+            path=rp,
+            topic=topic_of(rp),
+            kind="pitfall",
+            sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            size=len(text.encode("utf-8")),
+            title=(text.splitlines()[0].strip() if text.splitlines() else rp),
+            date=first_date(text),
+            body=text,
+        )
+        for seq, title in heading_defs(text).items():
+            if seq in heading_by_seq and heading_by_seq[seq][0] != rp:
+                print("FAIL 正文编号冲突 #%s: %s vs %s" %
+                      (seq, heading_by_seq[seq][0], rp), file=sys.stderr)
+                return 1
+            heading_by_seq[seq] = (rp, title)
+
+    # 解析索引条目
+    entries = {}
+    errors = []
+    for r in idx_rows:
+        seq = r["seq"]
+        if seq in entries:
+            errors.append("索引重复编号 #%s（行 %d 与 %d）" %
+                          (seq, entries[seq]["line"], r["line"]))
+            continue
+        target = resolve_link(r["link"], bnmap)
+        if not target:
+            errors.append("索引断链 #%s 行 %d: %r" % (seq, r["line"], r["link"]))
+            continue
+        if seq in heading_by_seq:
+            hp, htitle = heading_by_seq[seq]
+            if hp != target:
+                errors.append("索引/正文编号指向不一致 #%s: 正文 %s vs 索引 %s" %
+                              (seq, hp, target))
+                continue
+        entries[seq] = dict(seq=seq, row=r, body_path=target,
+                            title=(heading_by_seq.get(seq, (None, ""))[1] or r["title"] or seq),
+                            source=("heading" if seq in heading_by_seq else "index"))
+    # heading 里存在但索引没有的编号也入库（当前为 0；将来新增正文后 migrate 可发现）
+    for seq, (hp, htitle) in heading_by_seq.items():
+        if seq not in entries:
+            entries[seq] = dict(seq=seq, row=None, body_path=hp,
+                                title=htitle or seq, source="heading")
+
+    if errors:
+        for e in errors[:50]:
+            print("FAIL " + e, file=sys.stderr)
+        print("FAIL 迁移中止：%d 项错误，DB 未写入" % len(errors), file=sys.stderr)
+        return 1
+
+    # 链接指向仓内其它报告（如 archive 复盘报告）时也收进 files，kind='report'
+    for e in entries.values():
+        rp = e["body_path"]
+        if rp not in file_meta:
+            p = ROOT / rp
+            if not p.is_file():
+                print("FAIL 正文目标不存在: %s" % rp, file=sys.stderr)
+                return 1
+            text = read_text(p)
+            file_meta[rp] = dict(
+                path=rp, topic=topic_of(rp), kind="report",
+                sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+                size=len(text.encode("utf-8")),
+                title=(text.splitlines()[0].strip() if text.splitlines() else rp),
+                date=first_date(text), body=text)
+
+    tmp = DB.with_suffix(".db.tmp")
+    if tmp.exists():
+        tmp.unlink()
+    con = sqlite_connect(tmp)
+    create_schema(con)
+    for meta in file_meta.values():
+        con.execute(
+            "INSERT INTO files(path,topic,kind,sha256,size,title,date,body) VALUES(?,?,?,?,?,?,?,?)",
+            (meta["path"], meta["topic"], meta["kind"], meta["sha256"], meta["size"],
+             meta["title"], meta["date"], meta["body"]))
+    for seq in sorted(entries, key=int):
+        e = entries[seq]
+        meta = file_meta[e["body_path"]]
+        con.execute(
+            "INSERT INTO pitfalls(seq,title,date,topic,body_path,body,source) VALUES(?,?,?,?,?,?,?)",
+            (seq, e["title"], meta["date"], meta["topic"], e["body_path"],
+             meta["body"], e["source"]))
+    con.execute("INSERT INTO pitfalls_fts(seq,title,body) SELECT seq,title,body FROM pitfalls")
+    con.commit()
+    nf = con.execute("SELECT count(*) FROM files WHERE kind='pitfall'").fetchone()[0]
+    nr = con.execute("SELECT count(*) FROM files WHERE kind='report'").fetchone()[0]
+    np = con.execute("SELECT count(*) FROM pitfalls").fetchone()[0]
+    con.close()
+    os.replace(tmp, DB)
+    print("OK migrate pitfall_files=%d report_files=%d seqs=%d index_rows=%d index_distinct=%d errors=0 db=%s" %
+          (nf, nr, np, len(idx_rows), len({r["seq"] for r in idx_rows}), rel(DB)))
+    return 0
+
+
+def cmd_query(args):
+    kw = args.kw
+    t0 = time.perf_counter()
+    if not DB.is_file():
+        print("FAIL 缺 DB（先跑 pitfall migrate）: %s" % rel(DB), file=sys.stderr)
+        return 2
+    con = sqlite3.connect(str(DB))
+    rows = []
+    if re.fullmatch(r"\d+", kw):
+        rows = con.execute(
+            "SELECT seq,title,body_path FROM pitfalls WHERE seq=? LIMIT ?",
+            (kw, args.limit)).fetchall()
+    if not rows:
+        # FTS5 关键词检索（失败则退回 LIKE）
+        try:
+            q = '"' + kw.replace('"', '""') + '"'
+            rows = con.execute(
+                "SELECT p.seq,p.title,p.body_path FROM pitfalls_fts f JOIN pitfalls p ON p.id=f.rowid "
+                "WHERE pitfalls_fts MATCH ? ORDER BY bm25(pitfalls_fts) LIMIT ?",
+                (q, args.limit)).fetchall()
+        except sqlite3.OperationalError:
+            rows = []
+        if not rows:
+            like = "%" + kw + "%"
+            rows = con.execute(
+                "SELECT seq,title,body_path FROM pitfalls "
+                "WHERE title LIKE ? OR body LIKE ? ORDER BY CAST(seq AS INTEGER) LIMIT ?",
+                (like, like, args.limit)).fetchall()
+    con.close()
+    for seq, title, path in rows:
+        print("#%s\t%s\t%s" % (seq, path, title.replace("\n", " ")[:120]))
+    dt_ms = (time.perf_counter() - t0) * 1000
+    print("(%d hit, %.1f ms, db-only)" % (len(rows), dt_ms), file=sys.stderr)
+    return 0 if rows else 1
+
+
+def cmd_check(args):
+    errors = []
+    if not DB.is_file():
+        print("FAIL 缺 DB: %s" % rel(DB))
+        return 1
+    con = sqlite3.connect(str(DB))
+    db_files = dict(con.execute("SELECT path,sha256 FROM files WHERE kind='pitfall'").fetchall())
+    db_reports = dict(con.execute("SELECT path,sha256 FROM files WHERE kind='report'").fetchall())
+    db_pit = dict(con.execute("SELECT seq,body_path FROM pitfalls").fetchall())
+    db_src = dict(con.execute("SELECT seq,source FROM pitfalls").fetchall())
+    con.close()
+
+    # 1) 文件全量对账（sha256）
+    disk_files = {}
+    heading_by_seq = {}
+    for p in corpus_files():
+        text = read_text(p)
+        rp = rel(p)
+        disk_files[rp] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        for seq in heading_defs(text):
+            if seq in heading_by_seq and heading_by_seq[seq] != rp:
+                errors.append("重复正文编号 #%s: %s vs %s" % (seq, heading_by_seq[seq], rp))
+            heading_by_seq[seq] = rp
+    missing_db = sorted(set(disk_files) - set(db_files))
+    extra_db = sorted(set(db_files) - set(disk_files))
+    if missing_db:
+        errors.append("DB 缺文件 %d 条（例 %s）" % (len(missing_db), missing_db[:3]))
+    if extra_db:
+        errors.append("DB 多文件 %d 条（例 %s）" % (len(extra_db), extra_db[:3]))
+    changed = [p for p in disk_files if p in db_files and disk_files[p] != db_files[p]]
+    if changed:
+        errors.append("正文已变但未 migrate %d 条（例 %s）" % (len(changed), changed[:3]))
+
+    # 2) 正文 heading 编号 vs DB（注入重复/新编号必红）
+    for rp, sha in db_reports.items():
+        p = ROOT / rp
+        if not p.is_file():
+            errors.append("报告文件缺失: %s" % rp)
+        elif hashlib.sha256(read_text(p).encode("utf-8")).hexdigest() != sha:
+            errors.append("报告文件已变但未 migrate: %s" % rp)
+
+    for seq, path in heading_by_seq.items():
+        if seq not in db_pit:
+            errors.append("正文新编号未入库/未建索引 #%s (%s)" % (seq, path))
+    for seq, src in db_src.items():
+        if src == "heading" and seq not in heading_by_seq:
+            errors.append("DB 编号在正文中消失 #%s" % seq)
+
+    # 3) 索引解析 + 重复/断链
+    bnmap = all_md_basenames()
+    idx_rows = parse_index()
+    seen = {}
+    for r in idx_rows:
+        seq = r["seq"]
+        if seq in seen:
+            errors.append("索引重复编号 #%s（行 %d 与 %d）" % (seq, seen[seq], r["line"]))
+            continue
+        seen[seq] = r["line"]
+        target = resolve_link(r["link"], bnmap)
+        if not target:
+            errors.append("索引断链 #%s 行 %d: %r" % (seq, r["line"], r["link"]))
+            continue
+        if seq not in db_pit:
+            errors.append("索引编号不在 DB: #%s" % seq)
+        elif db_pit[seq] != target:
+            errors.append("索引与 DB 目标不一致 #%s: DB %s vs 索引 %s" %
+                          (seq, db_pit[seq], target))
+    for seq in db_pit:
+        if seq not in seen:
+            errors.append("DB 编号不在索引: #%s" % seq)
+
+    for e in errors:
+        print("FAIL " + e)
+    if errors:
+        print("FAIL check errors=%d files=%d reports=%d seqs=%d index_rows=%d" %
+              (len(errors), len(disk_files), len(db_reports), len(db_pit), len(idx_rows)))
+        return 1
+    print("OK check errors=0 pitfall_files=%d report_files=%d seqs=%d index_rows=%d index_distinct=%d" %
+          (len(disk_files), len(db_reports), len(db_pit), len(idx_rows), len(seen)))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="pitfall", description="pitfall 结构化索引（SQLite/FTS5）")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    m = sub.add_parser("migrate")
+    m.add_argument("--force", action="store_true")
+    m.set_defaults(func=cmd_migrate)
+    q = sub.add_parser("query")
+    q.add_argument("kw")
+    q.add_argument("--limit", type=int, default=20)
+    q.set_defaults(func=cmd_query)
+    c = sub.add_parser("check")
+    c.set_defaults(func=cmd_check)
+    a = ap.parse_args()
+    return a.func(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
