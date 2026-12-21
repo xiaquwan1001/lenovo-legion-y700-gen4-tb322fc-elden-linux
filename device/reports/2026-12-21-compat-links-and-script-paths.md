@@ -36,7 +36,7 @@
 
 - 范围：八个主题目录下 `*/scripts/**` 的在役脚本/库（含 `device/scripts`、`kernel/build/scripts`、`phosh/scripts`、`atl/scripts`、各 `kernel/<子系统>/scripts`、`droidloom|gaming|ime|waydroid/scripts`）；排除 `reports/archive/reference/out/cache/patches/versions` 内产物。
 - 方法：用分仓映射（`git rename` 11628 条）生成旧→新路径字典批量替换；`ROOT/REPO/REPO_ROOT` 的 `dirname/..` 表达式按文件所在深度统一改为指向仓库根（或 `cd` 同步改）；`env-build.sh` 独立计算仓库根、`current-tree` 指向 `kernel/cache/build/replay-20261129/pristine-7.3.6`，`check-abi-config.sh`/`check-modular-config.sh` 的 current-tree 解析改为 `grep -vE '^[[:space:]]*(#|$)'`（原 sed 在 UTF-8 文本上恒空）。
-- 统计：**411 个已跟踪文件被改写**（其中 `.sh/.py` 385 个；其余为 extensionless 脚本、`.c/.service/.conf/.tsv/.txt` 等 26 个），另删除 2 个；改动含 `~/elden-cache`→`kernel/cache`、`~/下载/tb322fc`/`~/文档/TB322FC_15.10.259`→`device/backup/...` 的引用改写。
+- 统计：**411 个已跟踪文件被改写**（其中 `.sh/.py` 383 个：307 sh + 76 py；其余为 extensionless 脚本、`.c/.service/.conf/.tsv/.txt` 等 28 个；复核实测 411 M + 2 D = 413），另删除 2 个；改动含 `~/elden-cache`→`kernel/cache`、`~/下载/tb322fc`/`~/文档/TB322FC_15.10.259`→`device/backup/...` 的引用改写。
 - 关键入口修复抽查：
   - `device/scripts/env-build.sh`：`ROOT` 默认=仓库根、`KDIR` 默认=`current-tree`→`kernel/cache/build/replay-20261129/pristine-7.3.6`；`env-build-slot-selftest.sh` 16/16 PASS。
   - `kernel/build/scripts/build-kernel.sh`：`ROOT` 仓库根、source `device/scripts/env-build.sh`；`--selftest` 4/4 PASS。
@@ -51,7 +51,7 @@
 
 ### 3.1 语法检查
 
-- 384 个改动脚本文件 `bash -n`（shell）/`python3 -m py_compile`（python）**全部 0 错**。
+- 383 个改动脚本文件（307 `.sh` `bash -n` + 76 `.py` 内存 `compile()`）**全部 0 错**（复核实测；2 个已删文件跳过）。
 
 ## 4. 已淘汰脚本清理
 
@@ -62,16 +62,17 @@
 
 ## 5. 剩余未改旧路径引用（明账）
 
-在役脚本目录（`*/scripts/**` 的 `.sh/.py`，排除产物/归档）静态扫描当前剩余旧式相对路径词 **104 处**：
+在役脚本目录（受跟踪 `*/scripts/**` 的 481 个 `.sh/.py`，排除 archive/backup/out/reference/cache/patches/versions/reports/drafts）静态扫描当前剩余旧式相对路径词：**非注释 139 行 / 全部 247 行**（出现次数 161/72/22/7，统计口径见下；复核独立重跑，原记录 104 处不可复现、已作废）：
 
 | 词 | 处数 | 性质 |
 |---|---:|---|
-| 裸 `scripts/` | 60 | 多为注释/usage 文案、上游内核 `scripts/checkpatch.pl`/`get_maintainer.pl`/`scripts/kconfig` 语境；其中功能性待决：`tree-lease.sh`（5，已随分仓移出到备份）、`trial.sh`（3，已移出）；其余为 check-doctor 等提示文案与上游内核 `scripts/` |
-| 裸 `patches/` | 22 | usage/文档字符串/白名单说明，及 `upstream-blob-drift.sh` 的 `$ROOT/patches/upstream`（旧根 patches 已分散到各主题 `drafts/`） |
-| `TASKS/` | 16 | 任务板已移出仓库（`~/backup/y700-meta-20261221/TASKS`），仅历史注释/提示引用 |
-| `patches-userland/` | 6 | 少数注释/文档字符串（如 `osk-retrigger-probe.sh` 注释、`style-calibration.py` 说明） |
+| 裸 `scripts/` | 147 行（非注释 75） | 多为注释/usage 文案、上游内核 `scripts/checkpatch.pl`/`get_maintainer.pl`/`scripts/kconfig` 语境；其中功能性待决：`tree-lease.sh`（5，已随分仓移出到备份）、`trial.sh`（3，已移出）；其余为 check-doctor 等提示文案与上游内核 `scripts/` |
+| 裸 `patches/` | 71 行（非注释 52） | usage/文档字符串/白名单说明，及 `upstream-blob-drift.sh` 的 `$ROOT/patches/upstream`（旧根 patches 已分散到各主题 `drafts/`） |
+| `TASKS/` | 22 行（非注释 9） | 任务板已移出仓库（`~/backup/y700-meta-20261221/TASKS`），仅历史注释/提示引用 |
+| `patches-userland/` | 7 行（非注释 3） | 少数注释/文档字符串（如 `osk-retrigger-probe.sh` 注释、`style-calibration.py` 说明） |
 
 - `~/elden-cache` 在脚本目录内已清零（均改 `~/y700-elden/kernel/cache`）；仓库外兼容软链 `~/elden-cache` 保留并指向 `kernel/cache`。
+- 复核补充的既有残留（分仓 `995ed7f3e8` 后即失效、本提交未引入）：`$ROOT/reports/*` 4 处（`kernel/display/scripts/q28-por-rounds.sh:28,143`、`kernel/uefi/scripts/uefi-build-variant.sh:22`、`kernel/uefi/scripts/uefi-flashed-trial.sh:78`）、`$ROOT/.githooks` 3 处（`device/scripts/vk-alloc.sh:32-35`），以及 9 个被跟踪 kbuild `.cmd` 产物被误做 `out/→device/out/` 字符串改写（噪声，建议清理归档）。另复核后已停掉卡在 `secret-tool` 的旧 `elden-mailbox-cleanup.service` 并 `systemctl --user reset-failed` 三个残留 failed 单元，两个 timer 仍 active。
 - 待决策：`tree-lease.sh` 被上轮分仓按 meta 移出仓库，但 `device/scripts/rambuild.sh`、`kernel/build/scripts/patch-claim-check.sh`、`kernel/upstream/scripts/check-series-selfcontained.sh`、`gate-board-dts-pure-upstream.sh`、`gate-upstream-dtbs.sh` 仍引用它；本轮不改其语义（未恢复/未删功能），建议下一轮决定「恢复进 `kernel/build/scripts/` 并改指」或「改接 host-budget/dev-lease」。
 - 其他：`device/scripts/cache-audit.sh` 与 `kernel/build/versions/cache-ledger.tsv` 仍按旧根软链名（`build/`、`geekidos-linux/` 等）建账，删除根 `build` 软链后需下一轮把台账行迁到 `kernel/*` 新布局；`~/bin/elden-apply-recipe` 指旧 `build/uefi-woa-prep`（目标本已不存在）。
 
