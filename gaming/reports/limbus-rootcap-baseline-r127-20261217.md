@@ -1,7 +1,7 @@
 # LIMBUS-ROOTCAP 主机侧基线/预备（r127 lane E，2026-12-17）
 
 > 性质：**纯主机侧基线复核 + 备料**（零设备动作：未 ssh / adb / fastboot / qdl / device-lock / launch / 重启；外部命令套 `timeout -k 5`）。
-> 上位：`TASKS/next/T57.md`（r108–r121 段 / U1–U6 / 推翻条件）、`reports/limbus-rootcap-plan-20261215.md`、`reports/limbus-rootcap-kit-20261215.md`、`reports/limbus-rootcap-host-r121-20261217.md`、`reports/limbus-appsealing-static-r49-20261208.md`、`reports/limbus-verdict-r69-20261209.md`、`reports/limbus-intel-r96-20261213.md`。
+> 上位：`TASKS/next/T57.md`（r108–r121 段 / U1–U6 / 推翻条件）、`reports/limbus-rootcap-plan-20261215.md`、`reports/limbus-rootcap-kit-20261215.md`、`reports/limbus-rootcap-host-r121-20261217.md`、`reports/limbus-appsealing-static-r49-20261208.md`、`gaming/archive/2026-12-21-decisions/limbus-verdict-r69-20261209.md`、`reports/limbus-intel-r96-20261213.md`。
 > 写面（白名单）：`out/limbus-rootcap-r127-20261217/**`、`patches-userland/limbus-rootcap-r127-20261217/**`（新）、本报告、`reports/artifacts/r127/LIMBUS-ROOTCAP-BASELINE/**`。
 > **未写** `scripts/limbus-rootcap/**`、`TASKS/**`、`INDEX.md`、`PITFALLS/**`、`versions/**`、`AGENTS.md`；未 git commit/push。
 > 证据分级：**[实测-本轮]**（本轮主机命令/解包/自测，原始日志 `out/limbus-rootcap-r127-20261217/logs/`）/ **[既有实证]**（本仓已判词）/ **[需上机]**（待 root 目标上线后采）。

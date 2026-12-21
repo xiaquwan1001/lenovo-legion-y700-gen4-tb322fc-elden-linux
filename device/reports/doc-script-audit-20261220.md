@@ -45,7 +45,7 @@ python3 scripts/doc-sink-verify.py --baseline-rev HEAD:INDEX.md \
 | 2 | `INDEX.md:14`、`DEVICE/README.md:46`、`TASKS/HUMAN.md:6` | `reports/progress-consolidated-20261220.md` 不存在；`check-doc-assets.sh` FAIL=2 | 补写该报告（或把指针改到现存报告）后重跑 `check-doc-assets.sh` | 高（直接） |
 | 3 | `INDEX.md:21` | `reports/maintainer-mail-kernel-20261220.md` 在 12:39 不存在、12:42 已出现（peer 在飞） | 核对文件已落盘并 tracked/可被 check-doc-assets 解析 | 中（时序） |
 | 4 | `TASKS/UPSTREAM.md:7` | 列口径把「静默天数」钉死在「→ 2026-12-08」，已过 12 天 | 改为「现查/由 `reports/upstream-status-*` 生成」或刷新基准日 | 高 |
-| 5 | `TASKS/UPSTREAM.md:27` | 「当前一页 = archive/2026-12-21-old-reports/upstream-status-20261205.md」并写「patches 135 目录 198 枚」；12:41 实测 `ls -d patches/upstream/*/ \| wc -l` = **162** | 刷新快照或改指最新报告；旧页降为沿革 | 高（计数直接） |
+| 5 | `TASKS/UPSTREAM.md:27` | 「当前一页 = `upstream-status-20261205.md`（旧报告已删除，见 git 历史）」并写「patches 135 目录 198 枚」；12:41 实测 `ls -d patches/upstream/*/ \| wc -l` = **162** | 刷新快照或改指最新报告；旧页降为沿革 | 高（计数直接） |
 | 6 | `TASKS/UPSTREAM.md:79` | M11 下一动作写「12-17 按 CALENDAR 发 ping……到期 2026-12-17」；`TASKS/HUMAN.md:93`（现「已完成」）与 H13 原文写 M11 末封 ping 排 **2026-12-23 UTC**（r112 顺延） | 按 H13/CALENDAR 改 12-23；静默天数刷新 | 高 |
 | 7 | `TASKS/HUMAN.md:6` 等 | 12:18 快照时「最后核对 2026-12-15 08:5x」且 §A/§B/§C 尚有已完成行 H19/H58/H44/H23/H55/H57/H13/H54；**12:39 已由 peer 归档到「已完成」87–94 行并刷新 12-20 12:3x** | 已修；收尾只需复核新行与 check-doc-assets | 高（已核现值） |
 | 8 | `TASKS/G1.md:34`、`DEVICE/README.md:52–59,108,119,143,196,322,367`、`RESOURCES/README.md:155–159,168,280–281,301–306,333–334,368–370,376,384`、`PITFALLS/README.md:533` | 反引号路径在盘上不存在（如 `build/vk151`、`out/boot-elden-vk19x.img`、`scripts/send-mail-ustc.py`、`build/m3v2-7.3rc7`、`backup/out-history-20261105`）。多为已清理的 `out/`/`backup/` 历史造件或已退役脚本 | 按「历史指针」统一标注「已清理/见 archive」或改指 archive 路径；不要为了过门而只加 allowlist | 中（路径检查直接；语义为解释） |

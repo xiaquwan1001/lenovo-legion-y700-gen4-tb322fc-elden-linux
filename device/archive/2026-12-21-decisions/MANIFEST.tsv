@@ -1,0 +1,10 @@
+action	orig_path	archive_path	bytes	sha256	reason
+archive	device/reports/m8-v8-decision-r92-20261213.md	device/archive/2026-12-21-decisions/m8-v8-decision-r92-20261213.md	6073	5e3d2961472ac87d2084c8c09a160c86aac121fedfd5ea07b58b9bb67f5bede0	M8 mdss v8 方案与 sashiko 判读：上游件代次/路线决策，后续轮次沿用
+archive	device/reports/plans-flatten-decoupling-20261212.md	device/archive/2026-12-21-decisions/plans-flatten-decoupling-20261212.md	5412	3ef910b64fcde0c41b074818d9e16b228a1913ac264289d1f56ca33cb78f405c	拆门禁耦合（二）：.pi/plans 扁平化 + §56 解耦架构调整
+archive	device/reports/warn-register-decoupling-20261212.md	device/archive/2026-12-21-decisions/warn-register-decoupling-20261212.md	6839	7eecf8efaf58280b0193c14c3621f7e1dcb5166e43602ea9a86581ab907a654e	拆门禁耦合（一）：WARN 登记台账架构调整
+archive	device/reports/upstream-divergence-plan-20261210.md	device/archive/2026-12-21-decisions/upstream-divergence-plan-20261210.md	18310	e9ff17bdcf8380db763d199cf4c5e5ccecb4ffe304b2f9fc70725504b7eb2e01	分叉度量与基线对齐方案（内核 7.3.6 → 上游）规划
+archive	device/reports/tmp-tree-policy-20261208.md	device/archive/2026-12-21-decisions/tmp-tree-policy-20261208.md	25303	fadda5bb877ad15064417fbc06378e6b50c272165cf35c726a9d14864694616d	/tmp 内核树生命周期策略（tree-lease 判据来源）
+archive	device/reports/h9-qcom-61-freshness-r54-20261208.md	device/archive/2026-12-21-decisions/h9-qcom-61-freshness-r54-20261208.md	9315	681c78386969aabae1a31d531669ec7ac1c8fb6c94d923a541658fc3f7b34746	qcom-linux#61 催问稿新鲜度复核 + 一页决策单
+archive	device/reports/t74-xdg-nav-rfc-final-20261208.md	device/archive/2026-12-21-decisions/t74-xdg-nav-rfc-final-20261208.md	14718	3f87b2c89eda2c5fd3e7e2abae6129a6366714fdb36e03de820057fd65808084	wp_navigation_intent_v1 interface XML RFC 定稿（协议方向设计）
+archive	device/reports/touch-feature-proposal-r91-20261213.md	device/archive/2026-12-21-decisions/touch-feature-proposal-r91-20261213.md	25828	af5643d3cdeefe798d9e331392fabdd62d110d0246f7dca77d5e0e052a1c2b64	触屏友好功能建议草案（三指下滑截图等入口的切入点与形态选择）
+archive	device/reports/input-sim-feasibility-r77-20261211.md	device/archive/2026-12-21-decisions/input-sim-feasibility-r77-20261211.md	26165	e1fd4e9cb2679b46bae072a37c9461575cc1b65bd512941b1bfee7551c2d50f8	机械可判验收方向可行性判词（输入源自造 + 取证面）

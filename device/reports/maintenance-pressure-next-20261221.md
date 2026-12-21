@@ -121,7 +121,7 @@ python3 /tmp/scan_scripts.py
   3. **重复证据去重**（151 组 / 4.89MB，§3）与 `device/reports/artifacts`/`trials` 加 `.ignore`（先裁再减检索面）。
   4. `droidloom` 升级链 9 脚本整组裁撤；`trim2-20261205-rollback.sh` 去留（需 owner 拍板是否仍保回滚）；4 例「RETIRED 头注 vs 活引用」改口径。
   5. `device/versions/scripts-inventory.tsv`、`device/reports/README.md` 过时生成物重生/归档；`kernel/audio/archive`、`kernel/sensors/archive` 补 `.ignore`（待该两目录 worker 放开）。
-  6. `device/versions/retired-scripts.tsv` 47 条 `archived_to` 指 `archive/2026-12-21-retired-scripts/`（该目录已随分仓迁 `~/backup/y700-meta-20261221/archive/`，仓内不存在）——只做台账/指针勘误，不恢复大档案。
+  6. `device/versions/retired-scripts.tsv` 47 条 `archived_to` 指退役归档目录（该目录已随分仓迁 `~/backup/y700-meta-20261221/archive/`，仓内不存在；见 git 历史）——只做台账/指针勘误，不恢复大档案。
 
 ## §6 回滚与边界
 

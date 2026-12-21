@@ -5,7 +5,7 @@
 
 ## §0 一句话结论
 
-**本轮删除 47 个退役脚本（原始 260,373 B / 4,860 行，git mv 到 `archive/2026-12-21-retired-scripts/`，归档目录 274,245 B）＋ 51 处 PITFALLS 重复「索引回填」正文（sessions 1,746,386→1,733,501 B，−12,885 B），scripts 顶层常规文件 517→470、全树 765→718、入口索引 631→584，PITFALLS sessions 仍 486 文件；doctor §4/§24/§8 与 `check-doc-assets` 全绿。**
+**本轮删除 47 个退役脚本（原始 260,373 B / 4,860 行，git mv 到退役归档目录（已迁出仓外、仓内不存在，见 git 历史），归档目录 274,245 B）＋ 51 处 PITFALLS 重复「索引回填」正文（sessions 1,746,386→1,733,501 B，−12,885 B），scripts 顶层常规文件 517→470、全树 765→718、入口索引 631→584，PITFALLS sessions 仍 486 文件；doctor §4/§24/§8 与 `check-doc-assets` 全绿。**
 其余压力最大的是 `reports/`（7,280 文件 / 1.30 GB）、`.pi/sessions/`（1,701 文件 / 707 MB）、`SESSIONS/`（416 文件 / 132.6 MB）、`out/`（68 GB）与 48 个 HIST-ONLY 脚本——它们是下一批候选，本轮未动。
 
 ## §1 维护压力统计（现查命令附后）
@@ -34,12 +34,12 @@ du -sb reports SESSIONS .pi/plans .pi/memory .pi/sessions out backup wt
 
 ## §2 已执行删除 / 归档
 
-### 2.1 47 个退役脚本 → `archive/2026-12-21-retired-scripts/`
+### 2.1 47 个退役脚本 → 退役归档目录（已迁出仓外，见 git 历史）
 - 来源：`versions/retired-scripts.tsv` 47 条台账行（均带 `# RETIRED` 头；12-19 已归档 15 件之外的全部剩余退役件）。
 - 判据：本轮复核除生成物 `scripts/README.md` 外零活引用；doctor §4 R1/R2 绿、§24 绿。
-- 证据：`archive/2026-12-21-retired-scripts/MANIFEST.tsv`（逐件 sha256/字节/行数/原路径/退役日/取代者/evidence）与 `README.md`；台账新增第 5 列 `archived_to`。
+- 证据：归档目录内 `MANIFEST.tsv`（逐件 sha256/字节/行数/原路径/退役日/取代者/evidence）与 `README.md`（该目录已迁出仓外，见 git 历史）；台账新增第 5 列 `archived_to`。
 - 规模：47 件原始 260,373 B / 4,860 行（MANIFEST 合计）；归档目录 274,245 B；scripts 顶层常规文件 517→470。
-- 回滚：`git mv archive/2026-12-21-retired-scripts/<名> <orig_path>` + 重跑生成器（指令在归档 README）。
+- 回滚：`git mv <退役归档目录>/<名> <orig_path>` + 重跑生成器（归档目录已迁出仓外，指令在原归档 README；见 git 历史）。
 - 同步：`scripts/doctor/04-retired.sh` 口径注释更新；`PITFALLS/sessions/15-过时废弃功能缺陷登记.md` §15.1 新增归档行；3 处活面路径指针改指 archive（`kernel/patches/upstream/pstore-ram-initrd-overlap-20261116/README.md`、`.pi/plans/progress-trim-mail-20261220/expected-paths.txt`、`TASKS/sessions/2026-12-08-已封账T-D文下沉.md`），`check-doc-assets` PASS。
 
 ### 2.2 PITFALLS 重复「索引回填」压成指针（51 处）

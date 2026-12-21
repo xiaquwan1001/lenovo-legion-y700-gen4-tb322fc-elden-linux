@@ -133,12 +133,12 @@ prune --major 2027.01: 候选 19 行（active 且 major < 2027.01）
 | `droidloom-67` | droidloom 容器 v67 | `scripts/droidloom-67-upgrade.sh;packaging/debian` | `3668b37527` | `reports/droidloom-67-land-r128-20261217.md` |
 | `limbus-rootcap` | Limbus rootcap/appsealing 工具 | `patches-userland/limbus-rootcap-r127-20261217` | `eadce2989e` | `reports/limbus-rootcap-baseline-r127-20261217.md` |
 | `atl-webview-bridge` | ATL WebView JS 桥 | `patches-userland/atl-webview-bridge-r116-20261216;scripts/atl-webview-bridge.sh` | `e2f02e1140` | `reports/atl-func-r116-20261216.md` |
-| `atl-opensles-audio` | ATL OpenSLES 音频 shim | `patches-userland/atl-opensles-audio-20261205;scripts/atl-opensles-shim.sh` | `1fa7b0a66c` | `archive/2026-12-21-old-reports/atl-audio-r24-20261205.md` |
+| `atl-opensles-audio` | ATL OpenSLES 音频 shim | `patches-userland/atl-opensles-audio-20261205;scripts/atl-opensles-shim.sh` | `1fa7b0a66c` | `atl-audio-r24-20261205.md`（旧报告已删除，见 git 历史） |
 | `uefi-indirect-boot` | UEFI 间接引导补丁集 | `patches/uefi;scripts/uefi-build-variant.sh` | `927b01d16f` | `reports/trials/20261108T150553Z-uefi-p60-r63-both-fixed.json` |
 | `kernel-vk212-adsp-nomap` | 内核 vk212 ADSP no-map | `patches/local/adsp-heap-nomap-20261216;versions/vk-registry.tsv` | `d9aab412ec` | `reports/abrupt-reset-adsp-remote-heap-thp-20261216.md` |
 | `turnip-vulkan-a830` | Turnip/Mesa 830 chip-id | `patches-userland/mesa-a830-20261203;patches-userland/gpu-rc4-20261203` | `f47f569e50` | `reports/turnip-upstream-r71-20261209.md` |
 | `phosh-reclaim-rotation` | phosh 旋转状态回收 | `patches-userland/phosh-reclaim-20261128` | `62f83745ce` | `reports/phosh-reclaim-reinstall-r71-20261209.md` |
-| `droidloom-sensors-hal` | droidloom 传感器 HAL | `patches-userland/droidloom-sensors-hal-20261213` | `2d4917658c` | `reports/droidloom-sensors-project-r89-20261212.md` |
+| `droidloom-sensors-hal` | droidloom 传感器 HAL | `patches-userland/droidloom-sensors-hal-20261213` | `2d4917658c` | `droidloom/archive/2026-12-21-decisions/droidloom-sensors-project-r89-20261212.md` |
 | `audio-tplg` | AudioReach TPLG/UCM | `scripts/audio-tplg;scripts/audio-ucm` | `1f02feea7e` | `reports/audioreach-tplg-pr99-20261211.md` |
 | `phosh-docked-osk` | phosh docked 保留屏幕键盘 | `patches-userland/phosh-osk-swipe-r77-20261211` | `b3da55bf78` | `reports/phosh-elden8-r77-20261211.md` |
 

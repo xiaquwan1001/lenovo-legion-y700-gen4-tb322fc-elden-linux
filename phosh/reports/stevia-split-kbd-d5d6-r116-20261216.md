@@ -1,6 +1,6 @@
 # 分栏键盘 D5/D6（r116 lane C，2026-12-16）
 
-> 输入：`reports/stevia-split-kbd-decisions-r96-20261213.md`（D5/D6 行）、`reports/stevia-split-kbd-20261213.md`、
+> 输入：`phosh/archive/2026-12-21-decisions/stevia-split-kbd-decisions-r96-20261213.md`（D5/D6 行）、`reports/stevia-split-kbd-20261213.md`、
 > `reports/stevia-split-kbd-v3-20261213.md`、`patches-userland/stevia-split-kbd-{20261213,r111-20261215,upstream-20261215}/`。
 > 写面：只落 `patches-userland/stevia-split-kbd-r116-20261216/`、`out/stevia-d5d6-r116-20261216/`、
 > `reports/stevia-split-kbd-d5d6-r116-20261216.md`、`reports/artifacts/stevia-r116-20261216/`、

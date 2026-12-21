@@ -148,7 +148,7 @@
 
 **本仓设计约束**
 - D13：本地过渡 = `lisgd-edge-swipe`（在役）；协议层结论前不投消费者；用户 11-28 裁决：封装进合成器、允许开写 MR、目标含「应用返回→应用栈→shell 关闭」逐级意图（但该意图依赖 #343）。
-- 手势「几何/阈值」已有真机取证（`reports/phoc-touch-swipe-20261213.md`、`touch-feature-proposal-r91-20261213.md` §3：`PhocGestureSwipe` 只吃 touchpad，触摸类只有我们的 `PhocGestureEdgeSwipe`；该报告同时指出「三指下滑」会是同型新类）⇒ 这个类会被复用，**通用性（2966914）不是可选项**。
+- 手势「几何/阈值」已有真机取证（`reports/phoc-touch-swipe-20261213.md`、`device/archive/2026-12-21-decisions/touch-feature-proposal-r91-20261213.md` §3：`PhocGestureSwipe` 只吃 touchpad，触摸类只有我们的 `PhocGestureEdgeSwipe`；该报告同时指出「三指下滑」会是同型新类）⇒ 这个类会被复用，**通用性（2966914）不是可选项**。
 - `reports/gtk-nav-hook-surface-20261219.md`：GTK 侧挂点选型 B（`GdkSurface` 信号 + `set_navigation_availability`）与 per-surface 规范稿一致 ⇒ 手势 signal 只带 `edge`（不含 back 语义）与协议方向一致。
 
 **guidog 活跃投入带来的约束/机会**
@@ -217,7 +217,7 @@
 | 先 pin down full design 再写代码 | 2967240 | 待答 2968109 |
 
 **本仓设计约束（重要冲突）**
-- `reports/stevia-split-kbd-decisions-r96-20261213.md`：**D1 = 横屏不自动切**（用户 12-13 裁决；开关 = 布局菜单两项 `English (US)` / `English (US) (Split)`；代价分析：自动切会让「手选满宽」在横屏不可达、需 override；新增 gschema key 还需 phosh 设置入口）；**D2 = 两枚 2u 空格贴两簇内缘**；**D4 = 保留 stagger**；**D3 = 不做键位可编辑（用户否决）**；**D5 = q 行 hint 兼长按（真机 PASS）**。
+- `phosh/archive/2026-12-21-decisions/stevia-split-kbd-decisions-r96-20261213.md`：**D1 = 横屏不自动切**（用户 12-13 裁决；开关 = 布局菜单两项 `English (US)` / `English (US) (Split)`；代价分析：自动切会让「手选满宽」在横屏不可达、需 override；新增 gschema key 还需 phosh 设置入口）；**D2 = 两枚 2u 空格贴两簇内缘**；**D4 = 保留 stagger**；**D3 = 不做键位可编辑（用户否决）**；**D5 = q 行 hint 兼长按（真机 PASS）**。
 - `reports/ux-ime-line-r72-20261210.md`（D3 的「点才是意图」事实）：按键与手势要区分 tap/拖拽；OSK 的「隐藏但要候选栏」等需求说明 **stevia 表面高度/避让由 `exclusive-zone` 跟 configured-height**（分栏布局的中间留白/肩部不会改变避让逻辑，但 mode 变化会）。
 - **⇒ 真正要用户/维护者裁的冲突**：guidog 的「横屏自动用 wide + split 作选项」（2968109）与用户 D1「不自动切」（12-13）相反。本仓已有书面代价分析（D1 行）；不能默默按 guido 意思改（会违反用户裁决），也不能不回（会卡住设计）。
 
@@ -326,12 +326,12 @@
 ### 4.1 采用的「本仓设计」文档（回答「我们的 ide 设计」）
 - 检索结果：仓内**没有**字面名为「IDE 设计」的文档（`grep -ril 'ide 设计\|IDE 设计\|我们的 ide\|ide design' reports/*.md TASKS/dim/*.md TASKS/*.md DEVICE/*.md` 0 命中）。**如实记录**。
 - 实际采用的设计/约束文档（按对象）：
-  - 通用/交互：`TASKS/dim/D3.md`（输入法/桌面体验；「点击=意图」；单栈 osk）、`reports/ux-ime-line-r72-20261210.md`（stevia/phoc/phosh 行号级交互事实：收起路径、候选栏、外接键盘）、`reports/touch-feature-proposal-r91-20261213.md`（phoc 手势框架现状，PhocGestureSwipe 只吃 touchpad）、`DEVICE/dev-terminal.md`（平板使用边界）。
-  - !350：`reports/stevia-split-kbd-decisions-r96-20261213.md`（用户裁决 D1–D6）、`reports/stevia-mr350-guido-timeline-20261216.md` §3、`reports/stevia-upstream-prep-20261215.md`。
+  - 通用/交互：`TASKS/dim/D3.md`（输入法/桌面体验；「点击=意图」；单栈 osk）、`reports/ux-ime-line-r72-20261210.md`（stevia/phoc/phosh 行号级交互事实：收起路径、候选栏、外接键盘）、`device/archive/2026-12-21-decisions/touch-feature-proposal-r91-20261213.md`（phoc 手势框架现状，PhocGestureSwipe 只吃 touchpad）、`DEVICE/dev-terminal.md`（平板使用边界）。
+  - !350：`phosh/archive/2026-12-21-decisions/stevia-split-kbd-decisions-r96-20261213.md`（用户裁决 D1–D6）、`reports/stevia-mr350-guido-timeline-20261216.md` §3、`reports/stevia-upstream-prep-20261215.md`。
   - !829：`TASKS/dim/D13.md`、`TASKS/next/T35.md`、`reports/gtk-nav-hook-surface-20261219.md`（GTK 挂点选型 B）、`reports/wayland-343-reconcile-toolkit-plan-20261219.md`。
   - !838：`TASKS/next/T136.md`、`reports/t136-mr838-ci-fix-r124-20261217.md`、`reports/t136-issue438-guidog-reply-20261217.md`、`reports/t136-latency-ab-r122-20261217.md`。
   - !2005：`TASKS/next/T79.md`（措辞/长度硬线、AI 披露政策）、`patches-userland/upstream/polish-pack-20261130/`。
-  - !2018：`TASKS/next/T84.md`、`reports/t84-phosh-mr-2018-20261207.md`、`reports/h15-phosh-rotation-mr-scope-20261207.md`。
+  - !2018：`TASKS/next/T84.md`、`reports/t84-phosh-mr-2018-20261207.md`、`phosh/archive/2026-12-21-decisions/h15-phosh-rotation-mr-scope-20261207.md`。
   - #26：`TASKS/next/T133.md`、`reports/pms-26-row-comment-20261218.md`、`TASKS/dim/D25.md`。
   - 背景：`reports/phosh-1563-guidog-audit-20261218.md`、`reports/phosh-gtk4-route-map-20261218.md`、`reports/round-134-summary-20261219.md`、`reports/phosh-mobian-return-prep-20261219.md` §1.1/§1.2、`TASKS/UPSTREAM.md` §7 各行。
 

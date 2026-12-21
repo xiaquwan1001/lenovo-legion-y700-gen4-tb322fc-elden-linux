@@ -5,7 +5,7 @@
   `/notes` 返回 21 条含 1 条 system note；末条 = Quackdoc `2026-12-18T21:00:47Z`，`updated_at` 同刻，state=opened）；
   本地草案与报告（见各条指针）；本机 GTK 树 `~/src/gtk10010/gtk`。
 - 前置件：`archive/20261219-reports-old/wayland-nav-protocol-draft-20261203.md`、`archive/20261219-reports-old/wayland-343-redescription-20261203.md`、
-  `reports/t74-xdg-nav-rfc-final-20261208.md`、`archive/20261219-reports-old/wayland-public-discussion-plan-20261203.md`。
+  `device/archive/2026-12-21-decisions/t74-xdg-nav-rfc-final-20261208.md`、`archive/20261219-reports-old/wayland-public-discussion-plan-20261203.md`。
 
 ---
 

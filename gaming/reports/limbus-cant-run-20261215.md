@@ -47,13 +47,13 @@
 
 判定体在加密载荷里，而**能读到的检测面已逐条阴性或不可达**：
 
-- **属性面**：`ro.product.name`、`ro.build.fingerprint` 前两段、`ro.build.flavor`、`ro.product.device`、`ro.build.version.incremental`、`ro.bootimage.build.fingerprint` **逐键单变量全阴性**；uprobe 7 入口 93 279 事件证 `foreach=0` ⇒「全表枚举找可疑属性」在 API 层否证 [既有实证：`TASKS/next/T57.md` r19/r20/r22/r28/r30 段、`archive/2026-12-21-old-reports/limbus-singlekey-bootimage-r30-20261206.md`]。
-- **内核串面**：`CONFIG_LOCALVERSION` A/B 两臂都 kill（`KERNEL_VER` 后缀段非判据）[既有实证：`archive/2026-12-21-old-reports/limbus-r36-localversion-ab-20261206.md`]。
+- **属性面**：`ro.product.name`、`ro.build.fingerprint` 前两段、`ro.build.flavor`、`ro.product.device`、`ro.build.version.incremental`、`ro.bootimage.build.fingerprint` **逐键单变量全阴性**；uprobe 7 入口 93 279 事件证 `foreach=0` ⇒「全表枚举找可疑属性」在 API 层否证 [既有实证：`TASKS/next/T57.md` r19/r20/r22/r28/r30 段、`limbus-singlekey-bootimage-r30-20261206.md`（旧报告已删除，见 git 历史）]。
+- **内核串面**：`CONFIG_LOCALVERSION` A/B 两臂都 kill（`KERNEL_VER` 后缀段非判据）[既有实证：`limbus-r36-localversion-ab-20261206.md`（旧报告已删除，见 git 历史）]。
 - **mounts 文本面**：切片把 `grep -c droidloom /proc/self/mounts` 92→31、总行 327→316，仍在 +87 ms 被杀 [既有实证：`archive/20261219-reports-old/t57-r1-mounts-20261130.md`]。
 - **SELinux**：宿主内核没编 `CONFIG_SECURITY_SELINUX`、`selinux_compat.c` 的 `getenforce` 恒 0；R0 kprobe 两轮 SELinux 面 **0 命中** ⇒ 结构不可达，外观版 SELinux 无收益 [既有实证：`TASKS/next/T57.md`、`archive/20261219-reports-old/t57-r0-selinux-refuted-20261130.md`]。
 - **maps / hosts / 其他**：静态确认 `/proc/self/maps` 只按库名找基址、不读内容不哈希；`/system/etc/hosts` 与 AOSP 原版逐字节相同；`/data/adb` 单变量与 USB 调试已证伪；`libbinder` 等长中性化会让 cell 起不来 [既有实证：`reports/limbus-appsealing-static-r49-20261208.md`、`reports/limbus-hosts-r50-20261208.md`、`TASKS/next/T57.md`]。
 - **免重编路 = 0**：r49 对 `libcovault-appsec.so`（1 774 064 B）24 行四分类 = 已阴性 10 / 免重编可改 1（且只是判定之后的报告/文案/退出）/ 须重建 image 2 / 架构性不可达 10；判定体在加密 `assets/AppSealing/*`（21 件，熵 ≈7.9–8.0）[既有实证：`reports/limbus-appsealing-static-r49-20261208.md` §②]。
-- **路线裁决**：r69 压成 4 条路线并**推荐 R-d 放弃**（R-a 重建 image 身份面 = 不做；R-b cell mount 残 31 条 = 不做；R-c 完整性/GMS = 不做且不是 limbus 判定面）；APK 内的 Play Integrity 调用点属 Firebase Auth 自带依赖，且本形态 PI 三档结构性不满足（过了 AppSealing 还有第二道门）[既有实证：`reports/limbus-verdict-r69-20261209.md` §0/§2/§3、`reports/limbus-g2-integrity-r69-20261209.md`]。
+- **路线裁决**：r69 压成 4 条路线并**推荐 R-d 放弃**（R-a 重建 image 身份面 = 不做；R-b cell mount 残 31 条 = 不做；R-c 完整性/GMS = 不做且不是 limbus 判定面）；APK 内的 Play Integrity 调用点属 Firebase Auth 自带依赖，且本形态 PI 三档结构性不满足（过了 AppSealing 还有第二道门）[既有实证：`gaming/archive/2026-12-21-decisions/limbus-verdict-r69-20261209.md` §0/§2/§3、`reports/limbus-g2-integrity-r69-20261209.md`]。
 - **T57 状态**：**🟢 收口（取证完成、无可行过法）**，不是「没查」 [既有实证：`TASKS/next/T57.md` 第四十轮段]。
 
 ### 2.3 未取证（不要当结论）
@@ -96,6 +96,6 @@ tail -5 ~/.pi/wechat/gateway.log; ls -la ~/.pi/wechat/failed/ | tail -3
 # 既有判词指针（不重跑）
 #   T57 收口      : TASKS/next/T57.md（第四十轮 / r49 / r69 段）
 #   静态四分类    : reports/limbus-appsealing-static-r49-20261208.md
-#   路线裁决 R-d  : reports/limbus-verdict-r69-20261209.md
+#   路线裁决 R-d  : gaming/archive/2026-12-21-decisions/limbus-verdict-r69-20261209.md
 #   社区情报 23 行: reports/limbus-intel-r96-20261213.md
 ```

@@ -1,0 +1,3 @@
+action	orig_path	archive_path	bytes	sha256	reason
+archive	droidloom/reports/droidloom-sensors-project-r89-20261212.md	droidloom/archive/2026-12-21-decisions/droidloom-sensors-project-r89-20261212.md	21256	2e697b423766e56e9d8c68005b32c62480788a76352e4ff3e8e8e8ff395df71b	droidloom 传感器面立项件（范围 + 前置决策点）
+archive	droidloom/reports/droidloom-cam-sensor-feasibility-r87-20261212.md	droidloom/archive/2026-12-21-decisions/droidloom-cam-sensor-feasibility-r87-20261212.md	31747	c3b09d2b8cbf650649ceea44ccfb1e0d880f15f216224af61ddf35ffd0fd5ea5	droidloom 相机/传感器可行性判词（立项判决底座）

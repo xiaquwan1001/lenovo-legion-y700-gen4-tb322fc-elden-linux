@@ -3,7 +3,7 @@
 > 性质：**主机侧只读研究 + 方案设计**（本 lane **零设备动作**：未 ssh / 未 adb / 未 fastboot / 未 qdl / 未 launch / 未重启 / 未改任何镜像或设备文件）。
 > 写面 = 本报告 + `out/limbus-rootcap/**` + `reports/artifacts/limbus-rootcap/**` + `reports/artifacts/r108/LIMBUS-ROOTCAP/receipt.md`；**不写** `TASKS/**`、`versions/**`、`patches/**`，不 git commit。
 > 证据分级：**[实测-本轮]**（主机侧本轮命令输出，见 `reports/artifacts/limbus-rootcap/host-checks.log`、`out/limbus-rootcap/**`）/ **[既有实证]**（复用本仓已判词，不重推）/ **[源码]**（本仓或上游代码）/ **[外证-一手]**（本轮抓取的第三方公开原文）/ **[外证-二手]**（转引）/ **[推断]**（外推，未取证）。
-> 上位边界：`.pi/plans/2026-12-15-r108.md` lane C 行；已有结论不重推：`TASKS/next/T57.md`、`reports/limbus-cant-run-20261215.md`、`reports/limbus-intel-r96-20261213.md`、`reports/limbus-appsealing-static-r49-20261208.md`、`reports/limbus-verdict-r69-20261209.md`。
+> 上位边界：`.pi/plans/2026-12-15-r108.md` lane C 行；已有结论不重推：`TASKS/next/T57.md`、`reports/limbus-cant-run-20261215.md`、`reports/limbus-intel-r96-20261213.md`、`reports/limbus-appsealing-static-r49-20261208.md`、`gaming/archive/2026-12-21-decisions/limbus-verdict-r69-20261209.md`。
 > **2026-12-15 用户裁定（H56 根除，已改）**：原文按 SN/物理机区分 U1/U2 与把 U1 物理接线当人项的口径作废并已根除——设备等价，不按 SN/物理区分；不存在单独的 U1 物理机可接；当前在役本机 = `HA2EXB0E`（Linux b 槽、a 槽 stock 259 未 root）；带 root 安卓环境只能来自本机 a 槽 + `out/android-root-20261119` KSU 套件（从未上机，改槽/刷写需 device-lock 与回滚）。
 
 ---

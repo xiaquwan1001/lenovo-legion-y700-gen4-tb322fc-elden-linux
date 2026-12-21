@@ -1,0 +1,4 @@
+action	orig_path	archive_path	bytes	sha256	reason
+archive	phosh/reports/stevia-split-kbd-decisions-r96-20261213.md	phosh/archive/2026-12-21-decisions/stevia-split-kbd-decisions-r96-20261213.md	4951	7ff8df0bd9bf5bdc20df50c08da34dd8cb46d727a1af9fe2d9c5bfa7cb6e0dbf	分栏键盘三条裁决对照表（D5/D6 判据来源）
+archive	phosh/reports/phosh-extkbd-semantics-r80-20261211.md	phosh/archive/2026-12-21-decisions/phosh-extkbd-semantics-r80-20261211.md	18871	b247347f650554eaffcddb2415a182d825a7992eeee6dfefb0c8cc4f8de960dd	外接键盘⇒输入法语义层事实 + 三条设计
+archive	phosh/reports/h15-phosh-rotation-mr-scope-20261207.md	phosh/archive/2026-12-21-decisions/h15-phosh-rotation-mr-scope-20261207.md	8589	22d374ad9685d55202017002871e4ce1857cd702036085ec4643c783bf8a9363	phosh#1165 旋转建议 MR 实现范围与判据（上游口径设计）

@@ -80,7 +80,7 @@
 - 子报告：`reports/maintainer-mail-kernel-20261220.md`、`reports/maintainer-mail-userland-20261220.md`、`reports/doc-script-audit-20261220.md`。
 - 新落盘/修正：`TASKS/sessions/2026-12-20-INDEX-s0历史下沉.md`、`TASKS/sessions/2026-12-20-路线进度整理与精简.md`、`INDEX.md`、`DEVICE/README.md`、`TASKS/HUMAN.md`、`TASKS/UPSTREAM.md`、`scripts/check-doc-assets.sh`、`versions/retired-scripts.tsv`、6 个退役脚本。
 - 证据目录：`out/maintainer-mail-20261220/kernel/`、`out/maintainer-mail-20261220/userland/`、`out/doc-script-audit-20261220/`。
-- 被引用的前序报告（本轮归拢指针，避免孤儿）：`reports/dwc3-v18-host-role-ready-20261220.md`、`reports/review-m8v9-20261220.md`、`reports/review-t140-20261220.md`、`reports/pending-upstream-mail-20261220.md`、`reports/hexagonrpc-pr31-hardware-verify-20261220.md`、`reports/pms-26-mr-20261220.md`、`reports/ath12k-vht-p40-20261216.md`、`reports/m8-krzysztof-r114-20261216.md`、`reports/m8-v8-decision-r92-20261213.md`、`reports/promise-checkpoint-20261216.md`。
+- 被引用的前序报告（本轮归拢指针，避免孤儿）：`reports/dwc3-v18-host-role-ready-20261220.md`、`reports/review-m8v9-20261220.md`、`reports/review-t140-20261220.md`、`reports/pending-upstream-mail-20261220.md`、`reports/hexagonrpc-pr31-hardware-verify-20261220.md`、`reports/pms-26-mr-20261220.md`、`reports/ath12k-vht-p40-20261216.md`、`reports/m8-krzysztof-r114-20261216.md`、`device/archive/2026-12-21-decisions/m8-v8-decision-r92-20261213.md`、`reports/promise-checkpoint-20261216.md`。
 - 说明：peer 未提交文件保持原样（见文首）；本轮提交只含本报告列出的自有文件。
 
 ## §6 本轮收尾读数（2026-12-20 13:0x CST）

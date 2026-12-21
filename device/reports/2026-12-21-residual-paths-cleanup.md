@@ -6,7 +6,7 @@
 
 - 原件：`~/backup/y700-meta-20261221/scripts/tree-lease.sh`（511 行，自带 `--selftest` 1 正控 + 5 阴控）。
 - 语义复核：一次性内核/worktree 的「地契」登记簿（take/renew/release/list/gc，状态根 `~/y700-elden/kernel/cache/trees`）。仍被 5 处构建/上游门当租约与回收用，**未退役**。
-- 处理：**恢复进 `kernel/build/scripts/tree-lease.sh`**（可执行位保留；默认 `TREES_ROOT` 改为 `$HOME/y700-elden/kernel/cache/trees`，头注 `~/elden-cache`→`kernel/cache`、报告路径改 `device/reports/tmp-tree-policy-20261208.md`）。
+- 处理：**恢复进 `kernel/build/scripts/tree-lease.sh`**（可执行位保留；默认 `TREES_ROOT` 改为 `$HOME/y700-elden/kernel/cache/trees`，头注 `~/elden-cache`→`kernel/cache`、报告路径改 `device/archive/2026-12-21-decisions/tmp-tree-policy-20261208.md`）。
 - 5 处调用方：
 
 | 调用方 | 前 | 后 |
