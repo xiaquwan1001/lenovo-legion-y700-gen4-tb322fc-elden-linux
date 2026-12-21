@@ -49,7 +49,13 @@
 - 仓库治理移除件（12-21 分仓时移至 `~/backup/y700-meta-20261221` 的 TASKS/SESSIONS/HISTORY/scripts-doctor/.pi 等 1.2G；以及 `~/backup/y700-elden-pre-reorg-20261221.bundle` 981M）按用户「都可以删除」执行删除；同步删除 `.pi/sessions` 软链；`kernel/build/versions/cache-ledger.tsv` 的 `.pi/sessions/` 行标 `0（已删）`；`device/scripts/cache-audit.sh --check` = **PASS（20 条）**。
 - 保留未动：`~/backup/y700-elden-pre-split-20261218.bundle`（571M，12-18 另一份快照）、`~/backup/sessions-20261211`、`~/backup/y700-armlinux-6-tablet-20261218.tgz`。
 
-## 7. 未在父会话执行/后续
+## 7. 子代理交付（已完成两项）
 
-- 子代理交付：`kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md` + `kernel/audio/drafts/aw88461-v3-20261221/`（如产出）；`kernel/sensors/reports/iio-b34-fix-analysis-20261221.md` + `kernel/sensors/patches/iio-sensor-proxy-20261128-v2/`；`device/reports/maintenance-pressure-next-20261221.md`（待子代理完成合并）。
-- 仍待人工：iio #441 回帖需要 gitlab.freedesktop.org 写权限（401）；外发新补丁前仍需 send-gate 三闸。
+- **aw88461 sashiko 整改**：`kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md` + `kernel/audio/drafts/aw88461-v3-20261221/`（cover+11 共 12 件）：3 封邮件 4 条 finding **4/4 成立**（Medium 的软复位清 SYSST 硬件机制断言仍标未证实）；v3 本地门 `git am` 11/11、checkpatch 12/12 0E/0W/0C、W=1 编译 rc=0、msg-style 12/12 GREEN；最早可发 2026-12-22T03:05:39Z 之后；未外发。
+- **B34 分析与补丁**：`kernel/sensors/reports/iio-b34-fix-analysis-20261221.md` + `kernel/sensors/patches/iio-sensor-proxy-20261128-v2/`（2 枚，重建 `iio-sensor-proxy_3.9-4elden_arm64.deb` 47,472 B / sha256 `8e2017…`）+ `kernel/sensors/patches/libssc-20261221/`（3 枚：UAF/丢 GError/自旋 may_block=TRUE；交叉编+ASAN 复现；未产 deb）。结论：12-20 自然 SEGV 无 core **无法唯一归因**；已修可证的 L-1/L-2/L-3/I-1/I-2；未上机部署。
+- **P2 维护压力下一轮**：子代理在独立 worktree（run `8caa4ad2`）执行，结果待合并进 main（报告路径 `device/reports/maintenance-pressure-next-20261221.md`）。
+
+## 8. 仍待人工/后续
+
+- iio #441 回帖需要 gitlab.freedesktop.org 写权限（401；Sicelo 提示可加 SSH key 解除 MR Limit）；外发新补丁（aw88461 v3 / iio v2 / libssc）前仍需 send-gate 三闸。
+- B34 补丁上机部署（iio deb + 重打 libssc deb）未做，需设备窗/放行。
