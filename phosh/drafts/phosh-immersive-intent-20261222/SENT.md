@@ -6,4 +6,6 @@
 - 评论 note id：**`2973966`**，created `2026-12-22T09:54:28.593Z`，author `xuqianhui1001`
 - 回读：正文 862 字符，与 `comment-draft.md` 正文 strip 相等。
 - 门禁：`upstream-gate check`（gitlab/reply）rc=0 FAIL=0 WARN=2（U1 正文只写 `phosh/phoc` 未写全仓路径；U10 评论未加 Signed-off-by），SKIP=1（U13 缺 `scripts/mail-style-audit.py` 后端）；receipt `receipt-phosh-966-comment.json`（TTL 2026-12-22T13:53:52Z）。
-- 现态：等维护者回应落点/状态模型（fullscreen vs 单独 hide-bars、跨启动 per-app 记忆、单边隐藏/inset 是否需协议）。
+- 维护者回复：note **`2973971`**（created `2026-12-22T10:03:10.799Z`，author `guidog`）：
+  > This can all be done via `.set_fullscreen()`. It's an app thing, not a shell / compositor thing.
+- 现态：**已收口**——按维护者回复，沉浸/隐藏栏落点 = 应用层 `xdg_toplevel.set_fullscreen`；phosh/phoc 不改代码、不新立协议、不再追加评论或 MR；应用侧映射（droidloom `hide(systemBars)` → `SetFullscreen` → `set_fullscreen`）已具备。

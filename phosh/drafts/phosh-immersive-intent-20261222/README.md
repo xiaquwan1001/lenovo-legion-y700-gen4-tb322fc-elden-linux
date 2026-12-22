@@ -1,6 +1,6 @@
 # phosh 沉浸模式（应用请求隐藏顶/底栏）上游化草案（2026-12-22）
 
-> 性质：**只读调研 + 本地备料**；2026-12-22 已按用户放行在 `phosh#966` 追加 1 条评论（note `2973966`，见 `SENT.md`）；**未发 MR 草案、未开新 issue、未碰设备**。
+> 性质：**只读调研 + 本地备料**；2026-12-22 已按用户放行在 `phosh#966` 追加 1 条评论（note `2973966`，见 `SENT.md`）；随后维护者 guidog 回复 note `2973971` 明确落在应用层 `.set_fullscreen()`，**本件已收口（phosh/phoc 无代码改动、未发 MR、未开新 issue、未碰设备）**。
 > 主落点：**World/Phosh/phosh#966**（已开同题 issue，我们 2026-12-02 已在该件留言；本草案是在该件下的增量评论，不新开 issue）。
 > 外发前仍需：独立复核 + 用户批准 + `upstream-gate check` receipt。
 
@@ -14,6 +14,7 @@
    - **部分隐藏**（只收顶栏或只收底栏、或保持窗口态只隐藏栏）与 **transient reveal 时的 client-visible inset**——`xdg-shell` 当前答不了；上游已有 `xx-cutouts-v1`（experimental）与 `wp#313/#315` 的 `content_focus`/`content_under_shell` 讨论，但未收敛；
    - **OSK**：全屏下已有 reveal shell/OSK 的条件（`output.c:2365-2404`，`phoc!404`），但全屏 view 是否随 OSK 缩是 `phoc#321` 讨论的独立问题，不阻塞“隐藏栏”。
 4. **推荐上游化路线**：先复用 `xdg_toplevel.set_fullscreen` 作为显式“沉浸/占满”意图，**不在 phosh 层私有新造协议**；「自动收起」= app 自己在内容页触发，shell 不根据媒体播放/滚动猜。若要 per-app 记忆，用 phosh/pms 现有设置通道（待维护者确认）；若下一步要部分隐藏/insets，先到 wayland-protocols 对齐 `xx-cutouts` / `wp#313` 概念。**本轮只发一条 ≤12 行评论把 3 个决定问清**（`comment-draft.md`）。
+5. **维护者裁定（2026-12-22）**：guidog note `2973971` 原话「This can all be done via `.set_fullscreen()`. It's an app thing, not a shell / compositor thing.」⇒ 本件按应用层 `set_fullscreen` 收口；phosh/phoc 与 freedesktop/GTK 依赖线均不因此新增仓库或代码（栏下延伸/insets 仍按既有上游 `GTK!10314` / `wlroots!5347` / `phoc!788` 跟踪）。
 
 ## 1. 查重：上游已有 issue/MR
 
@@ -94,7 +95,7 @@
 3. **维护者答“需要单独 hide-bars/单边隐藏”**：先在 `wayland-protocols` 开/并入既有讨论（对齐 `#313`/`#315`、`#340` 与 insets 工作），再动 phoc/phosh；不在 phosh 仓造私有协议。
 4. **维护者答“要做栏下延伸/inset”**：跟随上游 insets（`GTK!10314`、`xx-cutouts` extension）+ `phoc!788`/`wlroots!5347` blur；`#966` 里已有这条线，不重复开题。
 
-## 5. 未决问题（需维护者/上游答，草案不替他们定）
+## 5. 未决问题（维护者 2026-12-22 已答第 1–2 题：均为应用层 set_fullscreen；其余仍按各自上游线跟踪）
 
 1. **状态归属**：用现有 `xdg_toplevel.fullscreen` 还是另立 per-toplevel hide-bars 状态？是否允许只隐藏单边？
 2. **持久化**：`remember app fullscreen state` 是跨启动 per-app 偏好（phosh/pms 设置），还是仅运行期窗口状态（`phoc!752` 已解决）？

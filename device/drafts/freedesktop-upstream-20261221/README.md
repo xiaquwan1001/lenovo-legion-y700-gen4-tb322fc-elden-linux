@@ -1,6 +1,7 @@
-# freedesktop 上游化整理包（2026-12-21）
+# 桌面上游化整理包（freedesktop + GTK，2026-12-21 起；2026-12-22 并入 GTK 索引）
 
-**范围**：把散落在 `y700-elden`、`~/projects/armlinux-*`、`~/src` 里「指向 `gitlab.freedesktop.org` 项目」的本地改动，按内容分类整理成可投递格式。
+**范围**：把散落在 `y700-elden`、`~/projects/armlinux-*`、`~/src` 里「指向 `gitlab.freedesktop.org` / GNOME GTK 上游项目」的本地改动，按内容分类整理成可投递格式。
+**组织裁定（2026-12-22）**：不新建 `armlinux-wlroots` / `armlinux-gtk` 子仓；本目录作为跨项目统一上游跟踪面（每上游项目一个 `INDEX.md`）。如将来确需公开独立仓，最多建一个聚合仓 `armlinux-desktop-upstream`。
 **本轮红线（已遵守）**：只读核查（`GET`）+ 本地新增文件；**未** `git commit`、**未** fork/push、**未** 开/改 MR、**未** 评论、**未** 发信、**未** 碰设备；原有补丁、历史报告全部未改。任何 token/凭据未打印、未落盘。
 
 ## 总表（2026-12-21 只读现查）
@@ -13,10 +14,11 @@
 | `pipewire/pipewire` | 无代码补丁；SBC channel-mode 是 issue 提案（推荐暴露 `bluez5.a2dp.sbc.channel-mode`） | **issue #5659 已开**（作者 `xuqianhui`，created 2026-12-15，updated 2026-12-21T03:11:42Z，`notes=0`），正文与本地 draft 一致（仅排版/AI 披露格式微差） | **否（仅 issue，无 patch 可投）** | 理由 = 目前只有需求/提案（SBC channel-mode 选择），尚无上游确认的 API/实现方案，也没有可复现的代码补丁与测试读数（不伪造补丁）；按 issue #5659 等维护者回应后再决定是否出代码补丁 |
 | `mesa/mesa` | 两处 26.1.6 本地回移：a830 chip-id、turnip lazy-memory 空指针 | **已上游化**：`2061a5ee`（a830 chip-id，26.3 起）与 `78f9b71d` / MR `!42828`（merged 2026-10-02） | **否（无需投）** | 仅剩可选动作：提名 `2061a5ee` backport 到 `26.2`（`kernel/general/drafts/mesa-turnip-830-44050001-20261208/README.md` §3，需用户批准，未做） |
 | `wayland/wayland` | **无本地改动**（`~/src/wayland-1.26.0` 干净，tag `1.26.0` = `87cc8a8`，只用于构建 `wayland-scanner 1.26.0`） | — | **否** | 无 |
+| `GNOME/gtk`（桌面工具箱，非 fd.o） | GDK 导航意图补丁 `phosh/patches/wayland-nav-gdk-20261219/0001-…patch`（10 文件 +347，基于干净 `origin/main`）；本地 fork `~/src/gtk10010`（9 文件 +161）；另 `gtk4-layer-shell` 本地改动（4 文件 +12/−4） | 未投；`gtk4-layer-shell#134` open 0 comments；`GTK!10314`/`!10010` 为上游自身 Draft（只跟踪） | **否（暂不投）** | 等 `wayland-protocols #343` 收口 + GTK 公开 API 形状/披露口径 + 用户放行；详见 `gtk/INDEX.md` |
 | 其他 fd.o 项目（`feedbackd` / `libinput` / `libdrm` / `weston` / `xdg-desktop-portal` 等） | **无上游投递向本地补丁**（扫描 `*.patch` + 报告，无对应改动）。注 1：`libssc` 上游已迁 Codeberg（fd.o `mobile-linux/libssc` 404），不属本清单。注 2：`~/y700-elden/droidloom/external/src/droidloom/android/aosp-patches/` 有 37 枚 Android AOSP 补丁，其中若干 `*-mesa-*` / `libdrm-*` 属 droidloom/Android 专属构建改动，非 freedesktop 上游可投格式，未纳入。 | — | **否** | 无 |
 
 > 「可投」= 已有干净 base 的 `git format-patch` 补丁、无同题重复、无产品特例，且本轮外发批准未被裁决为「不投」。
-> 各项目的完整判据/证据指针/待办见子目录 `INDEX.md`；只读接口读数摘录见 `EVIDENCE/readonly-checks-20261221.md`。
+> 各项目的完整判据/证据指针/待办见子目录 `INDEX.md`（GTK 见 `gtk/INDEX.md`）；只读接口读数摘录见 `EVIDENCE/readonly-checks-20261221.md`。
 
 > 注：note id `3869271`/`3870789` 与 upload id `d3daba53…` 为上轮带凭据只读记录；本轮无凭据 `GET …/notes` 返回 401，只能复核 `updated_at`/`user_notes_count` 秒级吻合。
 
@@ -32,5 +34,5 @@
 
 ## 自检（红线）
 
-- 新增面仅 `device/drafts/freedesktop-upstream-20261221/**`（本目录）。
+- 归档面 = 本目录；2026-12-22 只增 `gtk/INDEX.md` 与 README 表/组织裁定，未改上游面文件、未外发。
 - 未改 `kernel/sensors/patches/**`、`phosh/**`、`projects/armlinux-*/**` 与任何历史报告；未 `git commit`；未产生 staged 文件。

@@ -19,6 +19,7 @@
 
 ## 上游
 `gitlab.gnome.org/World/Phosh/{phoc,phosh,stevia,gmobile}`、`guidog/phosh-mobile-settings`、`wayland-protocols`。
+跨 freedesktop / GTK 上游跟踪索引：`device/drafts/freedesktop-upstream-20261221/`（不另拆 wlroots/gtk 子仓；GTK 备料见该目录 `gtk/INDEX.md`）。
 
 ## 迁移来源
 见 `MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
