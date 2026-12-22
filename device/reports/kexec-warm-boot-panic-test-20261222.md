@@ -46,12 +46,36 @@
 
 ## 4. 未证实 / 下一步
 
-- **未证实**：udev coldplug 里具体是哪个设备/uevent/驱动 probe 触发 panic；panic 栈仍缺（pstore_blk 无 dedicated panic_write，串口在暖启新核期不可用）。
-- 建议最小下一步：在 patched 内核 + mask udev-trigger 的可存活基线（≥130 s）上，恢复 `udevadm trigger` 但按 subsystem/设备分批或开 `udevadm trigger --verbose` 落逐行日志 + 逐批二分，定位到具体设备/子系统后再看是否需要 kexec 退出侧 quiesce（dwc3/USB/PCI 等）。
+- **已定位（见 §6）**：udev coldplug 中触发 panic 的 uevent 已二分到 `/sys/devices/platform/soc@0/aa00000.video-codec`（modalias `of:Nvideo-codecT(null)Cqcom,sm8750-iris`，对应模块 `qcom_iris`）。
+- **仍未证实**：panic 栈（pstore_blk 无 dedicated panic_write，暖启新核串口不可用）与 `qcom_iris` 加载/probe 触发 panic 的具体内核路径；下一步验证 udev `kmod load`/`modprobe qcom_iris` 是否单因、以及 kexec 退出侧 quiesce 或 iris 状态复位方案。
 - `kexec-boot.sh` 自身假绿判据（先拍 boot_id + 校验目标 UTS + 300 s）尚未改，建议与上述根因分开修；本次未改脚本，只做测试判定。
 
 ## 5. 收尾状态
 
-- 设备：旧核 `g0c176e8fd5eb` 在线；`pstore-catch.service`/`ath12k-retry.service` enabled；`systemd-udev-trigger.service` 已 unmask；临时 `kexec-survive`/`kexec-probe` 文件已删；`/lib/modules/…g688cf9119907`（测试模块）与 `…g3ea99c8493cb` 留在设备供复用。
+- 设备：旧核 `g0c176e8fd5eb` 在线；`pstore-catch.service`/`ath12k-retry.service` enabled；`systemd-udev-trigger.service` 已 unmask；临时 `kexec-survive`/`kexec-probe` 及 §6 的 `kexec-udevprobe`/`kexec-udev-focus`/`kexec-uevent-*` 文件已清理；`/lib/modules/…g688cf9119907`（测试模块）与 `…g3ea99c8493cb` 留在设备供复用。
 - lts-74：HEAD 回到 `3ea99c849`（基线 Image 已重建，UTS `…g3ea99c8493cb`）；测试提交保存在分支 `test/its-claim-20261222`（`688cf9119`）。
 - 主机临时证据：`/tmp/kexec-test-current/`。
+
+## 6. uevent 二分定位（2026-12-22 晚）
+
+### 方法踩坑（后续复用）
+
+- **根文件系统只读**：`Before=sysinit.target` 的自定义服务跑在 `systemd-remount-fs.service` 之前，直接写 `/var/tmp` 会失败且无日志 ⇒ service 必须 `After=systemd-remount-fs.service`，脚本再等 `/var/tmp` 可写（`rw_wait`）。
+- **mask udev-trigger 的副作用**：`dev-zram0.device` 等不到 coldplug，`sysinit.target` 会等 90 s 超时（E11 detector 之所以 uptime≈100 s 才启动）；不代表内核慢。
+- **kexec 退出侧不能在有活跃 GUI/容器时做**：旧核进入桌面/有活跃 phoc/waydroid/蓝牙/wpa 时 kexec 会卡死（无新 boot、无 USB-NCM）；实测先 `systemctl stop greetd droidloomd waydroid-container waydroid-ipv6 droidloom-braun-camera-stub bluetooth wpa_supplicant`（确认 `phoc` 进程=0）再 kexec，随后 patched 核可稳定启动到 probe。
+- **`udevadm trigger --verbose` 接管道会假定位**：stdout 4 KB 块缓冲 + pipe 64 KB 可让触发进度领先日志上至 ~1900 条（run4 日志末行 `bcm2835-dma` 实为滞后）；改为自写 Python 逐条 `open(uevent,'w')` + 每条 `fsync` 日志，且每 10 条 `udevadm settle`。
+
+### 二分读数
+
+- **run7（全量逐条 + batch=10 settle，patched `g688cf9119`，uptime=9.61 s）**：`udevadm trigger --dry-run --verbose --type=all --action=add --prioritized-subsystem=module,block,tpmrm,net,tty,input` 得 4604 条；已触发到索引 3539，`SETTLED` 到 3520/3530；日志停在 `SETTLE 3540`（无 `SETTLED 3540`），随后 panic=15 复位回旧核。⇒ 触发点在批次 **[3530,3540)**：`a00000.dma-controller/dma/dma1chan3..7`、`a600000.usb`、`aa00000.video-codec`、`aaf0000.clock-controller`、`ac0000.geniqup/a94000.i2c`、`.../i2c-6/i2c-dev/i2c-6`。
+- **run8（聚焦 10 条，batch=1 逐条 settle，patched `g688cf9119`，uptime=9.94 s）**：
+  - `FSETTLED 0..4`：dma1chan3..7 全部通过；
+  - `FTRIG 5 a600000.usb` → `FSETTLED 5` 通过；
+  - `FTRIG 6 /sys/devices/platform/soc@0/aa00000.video-codec` → `FSETTLE 6` 后**无** `FSETTLED 6`，随后 panic=15 复位回旧核。
+  - ⇒ **单一触发 uevent = `aa00000.video-codec` 的 `add` 事件**（写 uevent 本身返回；panic 发生在 `udevadm settle` 等 udevd 处理该事件期间）。
+
+### 关联面与假设（待验证）
+
+- `aa00000.video-codec`：modalias `of:Nvideo-codecT(null)Cqcom,sm8750-iris`；`/lib/modules/…/modules.alias` 匹配 `qcom_iris`；udev 规则 `/usr/lib/udev/rules.d/80-drivers.rules:5` `ENV{MODALIAS}=="?*", RUN{builtin}+="kmod load"`。旧核当前该设备无 driver 绑定、`lsmod | grep iris` 未加载。
+- 假设（未证实）：patched 暖启核上该 uevent 驱动 udev `kmod load`/`qcom_iris` probe（继承旧核 venus/iris、IOMMU、clock/power 状态）触发 panic；下一步先验证 `modprobe qcom_iris` 是否单独复现，再评估 kexec 退出侧复位或 iris quarantine/preload 方案。
+- 证据：`device/reports/artifacts/kexec-warm-test-20261222/run7-probe.log`、`run7-trigger.log`、`run8-probe.log`、`run8-trigger.log`。

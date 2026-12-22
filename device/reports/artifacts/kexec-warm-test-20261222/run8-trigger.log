@@ -1,0 +1,21 @@
+10.011 focus_start count=10
+10.011 FTRIG 0 /sys/devices/platform/soc@0/a00000.dma-controller/dma/dma1chan3
+10.012 FSETTLE 0
+10.046 FSETTLED 0
+10.047 FTRIG 1 /sys/devices/platform/soc@0/a00000.dma-controller/dma/dma1chan4
+10.047 FSETTLE 1
+10.068 FSETTLED 1
+10.069 FTRIG 2 /sys/devices/platform/soc@0/a00000.dma-controller/dma/dma1chan5
+10.069 FSETTLE 2
+10.071 FSETTLED 2
+10.072 FTRIG 3 /sys/devices/platform/soc@0/a00000.dma-controller/dma/dma1chan6
+10.072 FSETTLE 3
+10.074 FSETTLED 3
+10.074 FTRIG 4 /sys/devices/platform/soc@0/a00000.dma-controller/dma/dma1chan7
+10.074 FSETTLE 4
+10.100 FSETTLED 4
+10.101 FTRIG 5 /sys/devices/platform/soc@0/a600000.usb
+10.101 FSETTLE 5
+10.124 FSETTLED 5
+10.125 FTRIG 6 /sys/devices/platform/soc@0/aa00000.video-codec
+10.125 FSETTLE 6
