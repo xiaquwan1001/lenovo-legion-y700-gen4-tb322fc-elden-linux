@@ -2,15 +2,16 @@
 
 > 补丁对象：r127 树快照（pin `b87f0455fda749b8138eba52dee45e0105861656` + r110 + r116 + r121 + r127；
 > 历史证据根下 `device/out/atl-webview-state-r127-20261217/src/android_translation_layer`，只读）。
-> **未外发**：未 push、未建 MR/issue、未评论、未发信；未改上游、未改其他仓。上游化草案见 `upstream/`。
+> **已投 MR `!379`**（2026-12-22，见 `upstream/SENT.md`；上游化草案与投递记录在 `upstream/`）。
+> 投递时按 CI 同版 clang-format 修正 C 补丁 3 行格式（本地 r127 补丁 +119→+120，上游补丁 +123→+124）。
 
 ## 内容
 
 | 文件 | 内容 |
 |---|---|
-| `0001-webchrome-js-dialogs.patch` | 主补丁：6 文件 +119/−0（r127 基线）。`git apply --check` rc=0 |
+| `0001-webchrome-js-dialogs.patch` | 主补丁：6 文件 +120/−0（r127 基线；含投递时 clang-format 修正）。`git apply --check` rc=0 |
 | `probe/AndroidManifest.xml`、`probe/java/com/example/atldialogprobe/DialogProbeActivity.java` | 判据探针（`ProbeData.DO_DIALOG` 两个变体：probe / blank） |
-| `upstream/` | 面对上游 master `2db81583` 的干净补丁 + commit message + MR 描述草案 + 查重/现查记录 |
+| `upstream/` | 面对上游 master `2db81583` 的干净补丁 + commit message + 已投 MR 描述 + 查重/现查记录 + `SENT.md`（MR `!379`） |
 
 ## 补了什么（矩阵行 9 WebView 余项：r121 §6.1 / r127 §6 列出的 `onJsAlert/onJsConfirm/onJsPrompt`）
 
@@ -79,7 +80,7 @@ document.location = 'atlprobe://dialog?yes=..&no=..&prompt=..';
   判据脚本 `atl/scripts/atl-webview-dialogs-real-apk.sh`（`--self-test` 32/32），详报
   `atl/reports/atl-webview-dialogs-real-apk-20261222.md`；上游草案**仍未外发**（外发门未过），见 `upstream/README.md`。
   真实 App 上另发现独立 ATL 缺口：回调后 `AlertDialog.Builder.setOnDismissListener` 缺方法 ⇒ `NoSuchMethodError`
-  （不在本 MR 面，已如实记在 MR 描述与报告）。
+  （不在本 MR 面，已如实记在 MR 描述与报告）。**已于 2026-12-22 投递 MR `!379`**（`upstream/SENT.md`）。
 - 与在飞第三方 **`!359`**（WebView JS 接口 / `evaluateJavascript` / console）**功能面不重叠**，但同改
   `WebChromeClient.java` / `WebView.java` ⇒ 合并后需 rebase（详见 `upstream/README.md`）。
 

@@ -2,7 +2,7 @@ diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jn
 index fda7dfe0..64893adf 100644
 --- a/src/api-impl-jni/widgets/android_webkit_WebView.c
 +++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
-@@ -111,6 +111,39 @@ static void web_view_progress_changed(GObject *object, GParamSpec *pspec, gpoint
+@@ -111,6 +111,40 @@ static void web_view_progress_changed(GObject *object, GParamSpec *pspec, gpoint
  	J__WebView__internalProgressChanged(env, wrapper->jobj, percent);
  }
  
@@ -17,12 +17,13 @@ index fda7dfe0..64893adf 100644
 +
 +	const gchar *message = webkit_script_dialog_get_message(dialog);
 +	const gchar *default_text = type == WEBKIT_SCRIPT_DIALOG_PROMPT
-+		? webkit_script_dialog_prompt_get_default_text(dialog) : NULL;
++	                              ? webkit_script_dialog_prompt_get_default_text(dialog)
++	                              : NULL;
 +
 +	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(web_view)));
 +	JNIEnv *env = get_jni_env();
 +	jstring result = J__WebView__internalScriptDialog(env, wrapper->jobj, (jint)type,
-+		_JSTRING(message ? message : ""), _JSTRING(default_text ? default_text : ""));
++	                                                  _JSTRING(message ? message : ""), _JSTRING(default_text ? default_text : ""));
 +	const gchar *result_str = result ? (*env)->GetStringUTFChars(env, result, NULL) : NULL;
 +	gboolean confirmed = result_str != NULL && result_str[0] == '1';
 +

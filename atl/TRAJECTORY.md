@@ -32,7 +32,7 @@ source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
 
 ## 4. 未决与后续
 
-- **下一个待办**：WebView JS 对话框（`onJsAlert/onJsConfirm/onJsPrompt`）上游 MR — 补丁/描述已就绪（`patches-userland/atl-webview-dialogs-20261221/upstream/`），**等真实第三方 APK 卡点**（未修/已修前后判据）后按外发门投递；此前只留草案、不发。
+- **WebView JS 对话框 MR**：已投 **`!379`**（2026-12-22；`atl/patches/atl-webview-dialogs-20261221/upstream/SENT.md`），基于真实 APK 卡点（Accelerrace，宿主 vscreen、未上机）；等维护者评审，`!359` 合并后需 rebase。附带缺口 `AlertDialog.Builder.setOnDismissListener` 缺方法另立项。
 - **OpenXR**：墙在“没有真 OpenXR runtime”而非 ATL 桩本身；`!375`（fail-fast）与 `#129` 等维护者响应；“伪造返回值”不可取。
 - **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（`reports/atl-feature-upstream-r127-20261217.md`）。
 - **能力矩阵余项**：MediaCodec 完整面、多进程、32 位等未覆盖行；WebView 仍有 `§6.1` 余项待逐轮清理。

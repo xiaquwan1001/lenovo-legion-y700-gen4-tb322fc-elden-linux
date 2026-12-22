@@ -1,28 +1,27 @@
-# upstream/ — 面对上游 master 的草案（未外发）
+# upstream/ — 面对上游 master 的 MR 备料与投递记录
 
-> 状态：**仅备料**。未 push、未建 MR/issue、未评论、未发信；本轮零外发。
-> **未发原因（除本轮纪律外）**：r133 §5 新规 = 不再以「填能力矩阵」为由提 MR，候选须有**真实 APK 卡点 + 前后判据**。
-> 2026-12-22 已补**真实第三方 APK 卡点**（Accelerrace，见下「真实第三方 APK 卡点」与 `MR-DESCRIPTION.md`）；
-> 证据是 **宿主 vscreen（未上机）**——平板现查无 ATL 运行时且前缀仅 x86-64（平板 aarch64），详见
-> `atl/reports/atl-webview-dialogs-real-apk-20261222.md` §4。**外发门仍未过 ⇒ 本件仍不发**，是否够发由父会话/用户裁定。
+> 状态：**已投 MR `!379`**（2026-12-22T02:41:37Z，opened / mergeable / CI lint success；见 `SENT.md`）。
+> 投递门：真实第三方 APK 卡点（Accelerrace，宿主 vscreen，**未上机**）+ 前后判据 + `upstream-gate check` rc=0（FAIL=0 WARN=1 SKIP=0）。
+> 证据是 **宿主 vscreen**——平板现查无 ATL 运行时且前缀仅 x86-64（平板 aarch64），详见
+> `atl/reports/atl-webview-dialogs-real-apk-20261222.md` §4；**未上机**边界仍保留。
+> 投递时补了 clang-format 门：原补丁有 3 行未格式化（CI 会红），`clang-format -i` 后 amend 为 `07439a33`，补丁统计 +123/−1 → **+124/−1**。
 >
-> **上一待办（用户 2026-12-21 确认，2026-12-22 部分完成）**：找真实第三方 APK 在 ATL 下因
-> `onJsAlert/onJsConfirm/onJsPrompt` 缺失而卡住的现场，录「未修/已修」前后判据。**已找到并录好（宿主 vscreen）**；
-> 剩余：**上机**（需 aarch64 ATL 前缀 + art_standalone，本轮无产物）与**外发门**。
+> **下一步**：等维护者评审；若第三方 `!359` 合并，本分支需 rebase（同改 `WebChromeClient.java`/`WebView.java`）。
 
 ## 文件
 
 | 文件 | 内容 |
 |---|---|
-| `0001-api-impl-webchrome-js-dialogs-on-master-2db81583.patch` | `git format-patch` 单提交（6 文件 +123/−1），对上游 master `2db81583` `git apply --check` rc=0 |
+| `0001-api-impl-webchrome-js-dialogs-on-master-2db81583.patch` | `git format-patch` 单提交（6 文件 +124/−1，clang-format 修正后），对上游 master `2db81583` `git apply --check` rc=0 |
 | `COMMIT-MESSAGE.txt` | commit message 正文（12 行，≤75 列；不含 AI trailer —— r133 §5 口径，披露写在 MR 描述） |
-| `MR-DESCRIPTION.md` | MR 描述草案（含 `Assisted-by: pi coding agent (LLM)` 披露行 + 前后探针读数） |
+| `MR-DESCRIPTION.md` | 已投 MR 描述正文（1200 字符 / 14 行；含 `Assisted-by:` / `Signed-off-by:` 与前后读数；远端回读一致） |
+| `SENT.md` | 投递记录（MR !379、sha、CI、门禁、查重回读） |
 
 ## 现查基线（只读 API，2026-12-21T12:32:44Z）
 
 - 上游 `master` 头 = `2db81583224fa23503ef38ada9dcc25340a5652a`（`committed_date` 2026-12-12T14:56:45Z，未漂移）。
 - 上游快照（本机只读副本）= 历史证据根 `device/out/atl-r96/upstream-src/android_translation_layer`（`git rev-parse HEAD` 逐字 = 上值）。
-- 本草案补丁对 **pristine 2db81583**：`git apply --check` rc=0；`git apply --stat` 6 文件 +123/−1；
+- 本补丁对 **pristine 2db81583**：`git apply --check` rc=0；`git apply --stat` 6 文件 +124/−1；
   并且在 `/tmp` 副本上跑通完整 `meson setup` + `ninja -C build`（144/144 步，产出 `api-impl.jar`、`libtranslation_layer_main.so`、
   `android-translation-layer`）。**未修改**上游快照/历史证据仓。
 
@@ -72,10 +71,9 @@
   证据 = `device/out/atl-webview-dialogs-real-apk-20261222/{summary.tsv,run-real-{baseline,fixed}/,evidence/}`；
   详报 `atl/reports/atl-webview-dialogs-real-apk-20261222.md`。**未上机**（平板无 ATL 运行时 + 前缀 x86-64 vs 平板 aarch64）。
 
-## 投递前剩余步骤（若父会话批准外发）
+## 投递记录与后续
 
-1. 在 `2db81583` 干净树 `git am` 本目录 `.patch`；核对 `clang-format` 门（本件改 C 文件 `android_webkit_WebView.c`，需 CI 同版本
-   `clang-format -Werror --dry-run` 对改后 C 文件 rc=0；`.java` 不在 CI 检查面）。
-2. 按 T109 三件前提再查一次 `state=all` 查重（`!359` 是否已合并 ⇒ 合并后先 rebase）。
-3. 外发门（用户批准 + 每仓每轮 ≤1 条）→ push fork 分支 → 建 MR（描述粘贴 `MR-DESCRIPTION.md` 正文，含披露行）→ 记录 `SENT.md`。
-4. 若后续真实 APK 卡点出现，把真实 App 前后读数替换/补充进 MR 描述（满足 r133 §5）。
+1. 2026-12-22 已按上列步骤投递：`2db81583` 干净树 `git am` → clang-format 22.1.0-rc3 `-Werror --dry-run` 全 `src/` rc=0 → 查重与频率现查 →
+   `upstream-gate check` rc=0（receipt 绑定草稿 sha）→ push fork `feat/webview-js-dialogs` → MR `!379` → 回读（description 逐字节一致、
+   `changes_count=6`、`mergeable`、CI `lint` success）→ `SENT.md`。
+2. 等待维护者评审；`!359` 若合并需 rebase（同改 `WebChromeClient.java`/`WebView.java`，文本冲突非语义冲突）。

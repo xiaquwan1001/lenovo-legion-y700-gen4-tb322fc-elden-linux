@@ -1,4 +1,4 @@
-From 608181583d224fe0266a86f7b2e4cc86f8f5adac Mon Sep 17 00:00:00 2001
+From 07439a33aa700779f83f958cf4e6b92d128f303c Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Mon, 21 Dec 2026 20:40:00 +0800
 Subject: [PATCH] api-impl: implement WebChromeClient JavaScript dialog
@@ -15,21 +15,21 @@ setWebChromeClient(), and handle the script-dialog signal through a WebView
 upcall. Confirm and prompt values are passed back to JavaScript; dialogs
 the client returns false for are dismissed as cancelled.
 ---
- .../widgets/android_webkit_WebView.c          | 34 ++++++++++++++++++
+ .../widgets/android_webkit_WebView.c          | 35 +++++++++++++++++++
  .../android/webkit/JsPromptResult.java        | 15 ++++++++
  src/api-impl/android/webkit/JsResult.java     | 27 ++++++++++++++
  .../android/webkit/WebChromeClient.java       | 11 ++++++
  src/api-impl/android/webkit/WebView.java      | 35 ++++++++++++++++++-
  src/api-impl/meson.build                      |  2 ++
- 6 files changed, 123 insertions(+), 1 deletion(-)
+ 6 files changed, 124 insertions(+), 1 deletion(-)
  create mode 100644 src/api-impl/android/webkit/JsPromptResult.java
  create mode 100644 src/api-impl/android/webkit/JsResult.java
 
 diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jni/widgets/android_webkit_WebView.c
-index ef0513d..cc1eb81 100644
+index ef0513d..28933e9 100644
 --- a/src/api-impl-jni/widgets/android_webkit_WebView.c
 +++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
-@@ -29,6 +29,39 @@ static void asset_uri_scheme_request_cb(WebKitURISchemeRequest *request, gpointe
+@@ -29,6 +29,40 @@ static void asset_uri_scheme_request_cb(WebKitURISchemeRequest *request, gpointe
  	g_object_unref(stream);
  }
  
@@ -44,12 +44,13 @@ index ef0513d..cc1eb81 100644
 +
 +	const gchar *message = webkit_script_dialog_get_message(dialog);
 +	const gchar *default_text = type == WEBKIT_SCRIPT_DIALOG_PROMPT
-+		? webkit_script_dialog_prompt_get_default_text(dialog) : NULL;
++	                              ? webkit_script_dialog_prompt_get_default_text(dialog)
++	                              : NULL;
 +
 +	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(web_view)));
 +	JNIEnv *env = get_jni_env();
 +	jstring result = J__WebView__internalScriptDialog(env, wrapper->jobj, (jint)type,
-+		_JSTRING(message ? message : ""), _JSTRING(default_text ? default_text : ""));
++	                                                  _JSTRING(message ? message : ""), _JSTRING(default_text ? default_text : ""));
 +	const gchar *result_str = result ? (*env)->GetStringUTFChars(env, result, NULL) : NULL;
 +	gboolean confirmed = result_str != NULL && result_str[0] == '1';
 +
@@ -69,7 +70,7 @@ index ef0513d..cc1eb81 100644
  static void web_view_load_changed(WebKitWebView *web_view, WebKitLoadEvent load_event, gpointer user_data)
  {
  	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(web_view)));
-@@ -73,6 +106,7 @@ JNIEXPORT jlong JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *
+@@ -73,6 +107,7 @@ JNIEXPORT jlong JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *
  	webkit_web_context_register_uri_scheme(webkit_web_view_get_context(WEBKIT_WEB_VIEW(webview)), "android-asset", asset_uri_scheme_request_cb, NULL, NULL);
  	g_signal_connect(G_OBJECT(webview), "load-changed", G_CALLBACK(web_view_load_changed), NULL);
  	g_signal_connect(webview, "decide-policy", G_CALLBACK(decide_policy), wrapper);
