@@ -16,6 +16,7 @@
 - `scripts/atl-*`：功能探针/复现/构建脚本；`scripts/tools/`：仓内检查工具（红线 / 轨迹时效）
 - `reports/atl-*`：相关历史报告（由 y700-elden 按路径前缀迁移；历史证据全量仍在 y700）；`archive/`：归档
 - 不收：droidloom/Waydroid 运行时、设备镜像、含 `elden` 名的设备 profile（留 y700）
+- `external/`（gitignore，仅本地）：ATL 大件工作区收归——`atl-arm64/`（arm64 交叉 rootfs/工具链，7.2G）、`atl-review-dialogs-20261221/`（对话框复核前缀/探针/证据，1.8G）、`projects/armlinux-atl/`（外部 clone + `out` 软链）；`~/atl-arm64`、`~/atl-review-dialogs-20261221`、`~/projects` 留同名软链指向此处（文档内绝对路径继续可用，2026-12-22 迁入）
 
 ## 上游
 Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*`）。
