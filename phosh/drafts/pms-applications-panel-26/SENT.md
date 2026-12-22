@@ -51,3 +51,13 @@
   `~/.pi/agent/state/upstream-gate/receipts/latest.json`；探针/查重/频率证据 `/tmp/pms26-{probe,dedup,flood}.json`（临时件）。
 - 构建/单测：`elden-chroot-build --name pms-133 --test force-adaptive --test application-sections` ⇒ 384/384 ninja，
   `2/2 meson test OK`（13 条）；CI pipeline `1168934`（fork 项目）跑中，`sanity` 已 PASS。
+
+## MR !418 更新推送与 a11y 回帖（2026-12-22）
+
+- 本地 `pms-26-mr` 单提交 amend：`a5d2545` → `5915b10`（含 guido 8 条 inline 重构：dialog→隐藏复用 `AdwViewStackPage`、`AdwSwitchRow`、`MsApplicationSettingsSection` 构造器表、util 改名/文档/测试；以及 tyrylu a11y：`MsApplicationRow` role=button、Reset 行 `AdwButtonRow`；back 的 Gtk-CRITICAL 与 CJK 顶栏裁切修复）。
+- 设备上机 v2（HEAD `5915b10`，二进制 sha256 `2c4258ff…`）判据 ②④⑤⑥⑦⑧ 全 PASS，设备已恢复原件；读数 `device/out/pms-26/mr418-v2/READINGS.md`。
+- Reviewer 独立复核：代码无阻断；`git diff --check`/`g-style.py` rc=0，单测 12 条（4+8）OK。
+- 远端已推 fork `xuqianhui1001/phosh-mobile-settings:applications-panel-26`（`--force-with-lease`，`67b43419` → `5915b10`，保持 Draft）；新 pipeline `1170296` running。
+- MR !418 描述已按新代码更新（page / builder table / `ms_force_adaptive_update` / 12 tests），API 回读与草稿 `strip()` 相等（1223 字符）。
+- a11y thread `1f0a390e…` 已回帖 note `2973784`（逐条对应 tyrylu note `2973148` + guidog `2973247`，含设备证据与 AI 披露）；发前 `upstream-gate check` rc=0（FAIL=0 WARN=3 SKIP=1），receipt `/tmp/pms418-reply-receipt.json`；API 回读正文与草稿一致。
+- 未新增 issue；未 resolve 远端旧讨论（留待维护者复核）。
