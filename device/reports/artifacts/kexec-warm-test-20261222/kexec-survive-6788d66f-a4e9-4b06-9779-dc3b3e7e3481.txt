@@ -1,0 +1,2 @@
+start uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 uptime=99.85 791.14 bid=6788d66f-a4e9-4b06-9779-dc3b3e7e3481
+survived-30s uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 uptime=130.01 1014.03 its_timeout=0
