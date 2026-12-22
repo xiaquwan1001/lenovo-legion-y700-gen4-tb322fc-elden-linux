@@ -41,13 +41,13 @@
 
 ## 2. 本轮修复（`lts-74` 提交 `0d6c406e1` = `elden 0019`）
 
-补丁入库：`kernel/dts/patches/local/dts-audit-20261222/0001-elden-0019-dts-bindings-close-hardware-DT-gaps-and-a.patch`
+补丁入库：`kernel/dts/patches/local/dts-audit-20261222/0001-elden-0019-dts-bindings-close-hardware-DT-gaps-and-a.patch`、`0002-elden-0019.1-dts-bindings-restore-AW88461-sync-flag.patch`
 
 1. **iris**：`&iris` 增 `firmware-name = "qcom/sm8750/LENOVO/elden/vpu35_4v.mbn";`，删「不需要 firmware-name」过时注释；对应上游 v14/#951（共享 rootfs 必须板级路径；设备固件新路径已在位）。
 2. **WL2868C**：根节点补 `wl2868c_vsys` 固定 regulator 占位；`pmic@2f` 补 `vin12/vin34/vin5/vin7-supply` 与 `vsys-supply`；binding 升到上游 v12 已接受形态（含 `anyOf` vin7/vsys、准确 maintainer/描述/example）。
 3. **蓝牙**：`bluetooth` compatible 改 fallback 对 `"qcom,wcn7861-bt", "qcom,wcn7850-bt"`；`qcom,wcn7850-bt.yaml` 升到 v6 fallback `oneOf` + `firmware-name minItems:2`。
 4. **触觉**：两个 `haptic-controller` compatible 改 fallback 对 `"awinic,aw86937", "awinic,aw86927"`；`awinic,aw86927.yaml` 改回上游 v5 的 `oneOf` 形状并保留本地 `firmware-name`/`awinic,ram-waveform-index` 声明。
-5. **AW88461 binding**：`awinic,aw88395.yaml` 对齐上游 v3（删硬性 reset/firmware 约束与 `sync-flag:false`，DVDD 允许 aw88261/aw88461）。
+5. **AW88461 binding**：`awinic,aw88395.yaml` 对齐上游 v3（删硬性 reset/firmware 约束，**保留** `awinic,sync-flag: false`，DVDD 允许 aw88261/aw88461）。注：`0d6c406e1` 当时误删 `sync-flag:false`，已由后续本地 commit `573185765`（elden 0019.1）恢复；该 commit 只改 binding（本机 DTS 无 sync-flag），`dt_binding_check` rc=0、`dt-validate` 阴性/阳性对照通过。
 6. **Coresight TNOC**：`qcom,coresight-tnoc.yaml` 增 `primecell` `$ref` + `unevaluatedProperties:false`，接受 DTS 已有 `arm,primecell-periphid`；本地 `dtbs_check` 由 1 条诊断归零。
 
 ## 3. 门禁与回滚
@@ -56,12 +56,12 @@
   - `make ... CHECK_DTBS=1 W=1 qcom/sm8750-lenovo-elden.dtb` → **0 schema 诊断**；`fdtget` 读回 iris `firmware-name` 正确。
   - 5 个改动 binding 定向 `dt_binding_check DT_SCHEMA_FILES=<file>` → **5/5 rc=0**。
 - 未做：**未重建内核镜像、未刷设备**。设备仍需按常规 build/deploy 流程重建（DT 改动不影响当前运行内核），上机判据 = `firmware-name` 下 iris probe、WL2868C supplies 绑定、BT/触觉仍绑定。
-- 回滚：`git -C kernel/cache/wt/lts-74 revert 0d6c406e1`（或 `git apply -R` 上述补丁）；无设备写面。
+- 回滚：`git -C kernel/cache/wt/lts-74 revert 573185765 0d6c406e1`（或 `git apply -R` 上述补丁）；无设备写面。
 - 留账（未动）：台账 D03（gcc CX+MX，需 0001-only 冷起复验）、D15/D16（q6apm iommus，上机实测 4 条必需）、D28/D29（mdss iommus，改回上游形状实测 fault）、D37/D41（本地驱动语义，需驱动+binding 论证）。
 
 ## 4. 上机复验（2026-12-22，零写盘）
 
-- **树状态**：`lts-74` 先合并 T134/r102 遗留链（`0c176e8fd`：PON 复位原因、pstore/blk、ADSP remote heap `no-map`）成 `3ea99c849`，再与 `elden 0019` 叠加；`.config` = `config-pstore-blk-20261214`（与 vk212 同源，delta 0）。
+- **树状态**：`lts-74` 先合并 T134/r102 遗留链（`0c176e8fd`：PON 复位原因、pstore/blk、ADSP remote heap `no-map`）成 `3ea99c849`，再与 `elden 0019` 叠加；现 HEAD = `573185765`（elden 0019.1，仅恢复 AW88461 `sync-flag:false` binding 约束，不改 DTS）；上机复验内核对应 `3ea99c849`。`.config` = `config-pstore-blk-20261214`（与 vk212 同源，delta 0）。
 - **构建**：`build-kernel.sh Image.gz dtbs modules` rc=0、errors=0、warnings=0；符号守卫 OK；UTS = `7.4.0-rc6-debug-vk189-suspend-rustbinder-g3ea99c8493cb`；`Image.gz` sha `9f348665…`、dtb sha `7f4b6555…`。
 - **投放**：`device/out/kernel-0019/boot-elden-0019.img`（sha `d03768d3…`，86253568 B）+ `fastboot -s HA2EXB0E boot`（**零写盘**，未改任何分区）；前置 `device/scripts/qemu-full-chain-smoke.sh` 4/4 PASS。
 - **读数**（原始输出 = `kernel/dts/reports/artifacts/dts-audit-20261222/device-verify-20261222.txt`）：

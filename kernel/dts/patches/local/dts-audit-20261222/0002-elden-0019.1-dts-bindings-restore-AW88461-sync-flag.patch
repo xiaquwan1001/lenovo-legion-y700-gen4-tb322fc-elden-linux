@@ -1,0 +1,38 @@
+From 57318576564dc91cc93a87f5872bd29080d9cecb Mon Sep 17 00:00:00 2001
+From: elden <elden@local>
+Date: Tue, 22 Dec 2026 21:12:16 +0800
+Subject: [PATCH] elden 0019.1: dts/bindings: restore AW88461 sync-flag
+ rejection
+
+Follow the upstream v3 binding sent 2026-12-22: reset-gpios and firmware-name
+stay optional for the AW88461, but the part has no phase-sync input, so
+keep rejecting awinic,sync-flag for it.
+
+Verified: dt_binding_check on awinic,aw88395.yaml rc=0; dt-validate
+rejects an aw88461 node with awinic,sync-flag and accepts one without.
+Local board DTS has no sync-flag, so no DTS change.
+---
+ .../devicetree/bindings/sound/awinic,aw88395.yaml          | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+index 944a65eae..9c5869b94 100644
+--- a/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
++++ b/Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
+@@ -61,6 +61,13 @@ required:
+ 
+ allOf:
+   - $ref: dai-common.yaml#
++  - if:
++      properties:
++        compatible:
++          const: awinic,aw88461
++    then:
++      properties:
++        awinic,sync-flag: false
+   - if:
+       properties:
+         compatible:
+-- 
+2.53.0
+

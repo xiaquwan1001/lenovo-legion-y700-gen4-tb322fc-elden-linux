@@ -29,5 +29,5 @@
 
 ## 后续/未做
 
-- 本地 `lts-74` 的 `0d6c406e1`（elden 0019）仍按旧 v3 删了 `awinic,sync-flag: false`，与已发 v3 差此一条，需另补本地小 commit（不影响本机 DTS：本机无 sync-flag）。
+- [x] 本地 `lts-74` 已补 `573185765`（elden 0019.1）：在 `awinic,aw88395.yaml` 恢复 `awinic,sync-flag: false` 约束，与已发 v3 0001 对齐（只改 binding；本机 DTS 无 sync-flag，DTS 不变）；补丁 `kernel/dts/patches/local/dts-audit-20261222/0002-elden-0019.1-dts-bindings-restore-AW88461-sync-flag.patch`；门：`dt_binding_check` rc=0，`dt-validate` 对带 `awinic,sync-flag` 的 aw88461 节点报 `False schema does not allow True`、不带则通过。
 - 无 RSTN 板上软复位能否清 SYSST 粘滞位仍**未证实**（需上机/手册）。

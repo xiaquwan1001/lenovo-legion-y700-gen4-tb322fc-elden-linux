@@ -48,7 +48,7 @@
 - **无 RSTN 的板本机没有** ⇒「软复位（`ID=0x55aa`）是否真能清掉 SYSST 粘滞故障位」仍是**未证实**；
   Medium 修复只是不再跳过唯一的复位路径（保守、有 reset 的板行为不变），不等于已在硬件上验证无 RSTN 故障恢复。
 - 未跑上机播放回归（本机板有 RSTN；v3 对有 RSTN 路径只改调用形式，延时数值不变）。
-- `send-gate.sh check` / `--request` / `approve` / `send` / `--yes` 均**未跑**；无 receipt、无批准、未记录频率台账。
+- 已发（2026-12-22）：`send-gate` check/request/approve/send、频率台账、lore 回读与回信记录均见 `SENT.md`。
 
 ## 3. 频率/日期准备（真源 `kernel/upstream/versions/send-log.tsv`）
 
@@ -62,7 +62,7 @@
 - 收件面与 v2 相同（To `broonie@kernel.org` + Cc 10 个地址含 Marco Giunta；`SEND.conf` 已写
   `SERIES_NAME=aw88461-followup-v3-20261221`，剥完同族 `family:aw88461-followup`；
   `PATCH_VERSION=3` 供门校验 `[PATCH v3`）。
-- 发当日仍须现跑：`kernel/upstream/scripts/send-gate.sh check --series kernel/audio/drafts/aw88461-v3-20261221
+- 发当日实跑（已完成，读数见 `SENT.md`）：`kernel/upstream/scripts/send-gate.sh check --series kernel/audio/drafts/aw88461-v3-20261221
   --base f8943fa8851c --tree <干净 worktree>` → `request` → 用户 `approve` → `status` → `send`（`--yes` 才真发）。
   用户 2026-12-22 已口头授权「修改以后可以发送。今日可发」，仍须按流程写 receipt/approval 台账。
   回信草稿 = `reply-krzk-20261222.txt`；发前过 `upstream-gate` / `msg-style-check --reply` / `mail-style-audit`。
