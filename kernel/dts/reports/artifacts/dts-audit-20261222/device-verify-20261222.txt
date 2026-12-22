@@ -1,0 +1,67 @@
+# 0019 DT 上机复验原始读数（2026-12-22，fastboot boot 零写盘）
+# 主机：device-ctl put /tmp/elden-0019-verify.sh -> ssh 'sh /tmp/elden-0019-verify.sh'
+# 目标内核 UTS：7.4.0-rc6-debug-vk189-suspend-rustbinder-g3ea99c8493cb
+# （lts-74 合并提交 3ea99c849 = 0019 + T134/r102 遗留修复；Image.gz sha256 9f348665...，
+#   dtb sha256 7f4b6555...，boot img sha256 d03768d3... / 86253568 B）
+=== identity ===
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g3ea99c8493cb
+boot_id=1e4afa31-1e46-499e-8e9d-22e9a0a36a11
+uptime_s=379
+=== DT iris ===
+firmware-name=qcom/sm8750/LENOVO/elden/vpu35_4v.mbn
+status=okay
+=== DT adsp heap props ===
+alignment alloc-ranges compatible name no-map phandle size
+=== DT wl2868c supplies ===
+node=/sys/firmware/devicetree/base/soc@0/geniqup@8c0000/i2c@888000/pmic@2f
+vsys-supply=present
+vin12-supply=present
+vin34-supply=present
+vin5-supply=present
+vin7-supply=present
+=== DT bluetooth / haptic compatible（devicetree base grep）===
+/sys/firmware/devicetree/base/soc@0/geniqup@8c0000/serial@898000/bluetooth/compatible -> qcom,wcn7861-bt qcom,wcn7850-bt
+/sys/firmware/devicetree/base/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5a/compatible -> awinic,aw86937 awinic,aw86927
+/sys/firmware/devicetree/base/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5b/compatible -> awinic,aw86937 awinic,aw86927
+=== dmesg selected ===
+[    0.312543] platform aa00000.video-codec: Adding to iommu group 9
+[    2.256582] input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005a/input/input2
+[    3.859628] input: aw86927-haptics as /devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005b/input/input3
+[    3.917385] Bluetooth: hci0: setting up wcn7850
+[    8.530795] [camera] loaded wl2868c-regulator
+[    8.665591] [camera] done: 1 media, 17 video nodes
+[   29.490108] Bluetooth: hci0: QCA FW build version: BTFW.BRAHMA.2.0.0-00306-PATCHZ-1_DEF NVM_LABEL:BTFW.BRAHMA.2.0.0-00262-PATCHZ-1_DEF
+[   29.490590] Bluetooth: hci0: QCA setup on UART is completed
+=== regulator summary (wl2868c/camera) ===
+ wl2868c_vsys                     3    6      0 unknown     0mV     0mA     0mV     0mV
+    camera_ldo1                   0    1      0 unknown  1128mV     0mA  1128mV  1128mV
+    camera_ldo2                   0    1      0 unknown  1288mV     0mA  1288mV  1288mV
+    camera_ldo3                   0    1      0 unknown  2816mV     0mA  2816mV  2816mV
+    camera_ldo4                   0    1      0 unknown  2824mV     0mA  2824mV  2824mV
+    camera_ldo5                   1    1      0 unknown  2808mV     0mA  2808mV  2808mV
+    camera_ldo7                   1    3      0 unknown  1800mV     0mA  1800mV  1800mV
+=== modules ==
+qcom_iris             180224  0
+wl2868c_regulator      12288  8
+=== ff rumble ===
+ioctl EVIOCSFF rc=0 errno=0 id=0 size=48
+played FF_RUMBLE on /dev/input/event2 id=0
+ioctl EVIOCSFF rc=0 errno=0 id=0 size=48
+played FF_RUMBLE on /dev/input/event3 id=0
+=== iris decode framemd5 ===
+# 样本：host ffmpeg testsrc2 320x240@24 1s（t264.mp4 37341 B / thevc.mp4 27842 B）
+# 默认固件路径 /lib/firmware/qcom/sm8750/vpu35_4v.mbn 不存在；仅板级路径 LENOVO/elden/vpu35_4v.mbn 在位
+h264 frames=24 MATCH    # h264_v4l2m2m vs 软解 framemd5 逐帧一致（mismatch=0）
+hevc frames=24 MATCH    # hevc_v4l2m2m vs 软解 framemd5 逐帧一致（mismatch=0）
+=== failed units ===
+failed_count=0
+=== hci0（独立一次读数）===
+hci0: Type: Primary Bus: UART
+	BD Address: 22:22:62:9C:97:58  ACL MTU: 1024:8  SCO MTU: 240:4
+	UP RUNNING
+=== 复验后设备状态 ===
+# 正常 reboot 回盘上 boot_b 旧核（零写盘投放不持久）
+uname -r = 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+/proc/device-tree/soc@0/video-codec@aa00000/firmware-name = 不存在（基线确认）
+systemctl --failed = 0
+/lib/modules 保留两套：g0c176e8fd5eb（盘上旧核）、g3ea99c8493cb（本轮预部署 1520 .ko + 元数据）
