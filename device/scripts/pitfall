@@ -1,29 +1,46 @@
 #!/usr/bin/env python3
-"""pitfall — pitfall 结构化索引入口（SQLite + FTS5）。
+"""pitfall — pitfall 结构化索引入口（SQLite + FTS5 + 时效字段）。
 
-存储：device/pitfalls/pitfalls.db（只存索引与正文副本，md 原文仍是真源）。
+存储：device/pitfalls/pitfalls.db（索引与正文副本，md 原文仍是真源）。
 子命令：
   migrate [--force]        扫 pitfalls/sessions/*.md + PITFALLS-INDEX.md 重建 DB
-  query <kw> [--limit N]   纯查 DB（不扫盘）：纯数字 = 精确 #NNN；其它 = 标题/正文检索
-  check                    机器校验：文件对账/编号唯一/索引链接可解析；0=绿 1=红
+                           （自动回填 kind/tags/status/source_commit/verified_at/review_after/evidence）
+  query <kw> [--limit N] [--all] [--stale]
+                           纯查 DB（不扫盘）：纯数字 = 精确 #NNN；其它 = 标题/正文检索
+                           默认只返回 status=active 且未过 review_after 的条目；--all/--stale 看全部
+  add --title T --topic TOPIC --body-file F
+      [--seq N] [--tags a,b] [--evidence E] [--source-commit SHA]
+      [--verified-at YYYY-MM-DD] [--review-after YYYY-MM-DD]
+      新增一枚 pitfall：写 md（device/pitfalls/sessions/<seq>-<slug>.md）+ 索引行 + DB 行；
+      若 ~/.pi/agent/bin/kb 存在则同时委托 `kb add` 写入统一库（--no-kb 可关）
+  export-kb [--out FILE]   导出统一 kb schema 的 entries JSONL（repo=y700-elden）
+  check                    机器校验：文件/索引对账 + 编号唯一 + 断链 + 时效字段完整；0=绿 1=红
 
 排除目录：.git / out / cache（即 device/out、kernel/cache 不参与遍历）。
 """
 import argparse
+import datetime as _dt
 import hashlib
+import json
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "device/pitfalls/pitfalls.db"
 INDEX = ROOT / "device/pitfalls/PITFALLS-INDEX.md"
+SESSIONS_DIR = ROOT / "device/pitfalls/sessions"
+KBBIN = Path.home() / ".pi/agent/bin/kb"
 PRUNE = {".git", "out", "cache", "node_modules"}
 HEAD_RE = re.compile(r"(?m)^#{1,6}\s*(?:PITFALLS\s*)?#(\d+)\b[ \t]*(.*)$")
 DATE_RE = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+REVIEW_DAYS = 90
 
 
 def rel(p: Path) -> str:
@@ -102,7 +119,6 @@ def resolve_link(link, bnmap):
     cands = bnmap.get(base, [])
     if not cands:
         return None
-    # 多候选：优先 pitfalls/sessions 下的正文，其次按路径排序取第一
     pref = [c for c in cands if "/pitfalls/sessions/" in c]
     return sorted(pref or cands)[0]
 
@@ -138,12 +154,30 @@ def create_schema(con):
       status TEXT DEFAULT 'active',
       supersedes TEXT,
       source TEXT NOT NULL,
-      source_commit TEXT
+      source_commit TEXT,
+      kind TEXT NOT NULL DEFAULT 'pitfall',
+      verified_at TEXT,
+      review_after TEXT,
+      evidence TEXT
     );
     CREATE VIRTUAL TABLE pitfalls_fts USING fts5(
       seq, title, body, content='pitfalls', content_rowid='id'
     );
     """)
+
+
+def ensure_schema(con):
+    """给旧 DB 补列（幂等），不动已有数据。"""
+    cols = {r[1] for r in con.execute("PRAGMA table_info(pitfalls)")}
+    for name, decl in (
+        ("kind", "TEXT NOT NULL DEFAULT 'pitfall'"),
+        ("verified_at", "TEXT"),
+        ("review_after", "TEXT"),
+        ("evidence", "TEXT"),
+    ):
+        if name not in cols:
+            con.execute("ALTER TABLE pitfalls ADD COLUMN %s %s" % (name, decl))
+    con.commit()
 
 
 def first_date(text):
@@ -154,6 +188,75 @@ def first_date(text):
 def topic_of(path):
     parts = path.split("/")
     return parts[0] if len(parts) > 1 else ""
+
+
+def tags_of(path, topic):
+    """按路径前缀/topic 推导 tags：取 pitfalls 之前的路径段，去重后逗号连接。"""
+    parts = [p for p in path.split("/") if p]
+    prefix = []
+    for p in parts:
+        if p == "pitfalls":
+            break
+        prefix.append(p)
+    if topic and topic not in prefix:
+        prefix.insert(0, topic)
+    out = []
+    for p in prefix:
+        p = p.strip()
+        if p and p not in out:
+            out.append(p)
+    return ",".join(out)
+
+
+def add_days(date_s, days):
+    try:
+        d = _dt.date.fromisoformat(date_s)
+    except (TypeError, ValueError):
+        return None
+    return (d + _dt.timedelta(days=days)).isoformat()
+
+
+def git_source_commit_and_date(path):
+    """返回 (first_add_commit, commit_date)。--follow 兼顾历史迁移/改名。"""
+    try:
+        r = subprocess.run(
+            ["git", "log", "--follow", "--diff-filter=A", "--format=%H %cs", "--", path],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return None, None
+    lines = [ln.strip() for ln in r.stdout.splitlines() if ln.strip()]
+    if not lines:
+        return None, None
+    parts = lines[-1].split()
+    sha = parts[0] if parts else None
+    cdate = parts[1] if len(parts) > 1 else None
+    return sha, cdate
+
+
+def compute_source_commits(paths):
+    """并行算每个 path 的首个提交与提交日，避免 457×git 串行太慢。"""
+    res = {}
+    uniq = sorted(set(paths))
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for p, val in zip(uniq, ex.map(git_source_commit_and_date, uniq)):
+            res[p] = val
+    return res
+
+
+def derive_fields(meta, src_commit, src_date):
+    """回填规则（可推导；不可推导保持 NULL 并在 migrate 汇报）。"""
+    verified_at = meta.get("date") or src_date
+    review_after = add_days(verified_at, REVIEW_DAYS) if verified_at else None
+    return dict(
+        date=meta.get("date") or src_date,
+        tags=tags_of(meta["path"], meta["topic"]),
+        status="active",
+        source_commit=src_commit,
+        kind="pitfall",
+        verified_at=verified_at,
+        review_after=review_after,
+        evidence=meta["path"],
+    )
 
 
 def cmd_migrate(args):
@@ -167,7 +270,6 @@ def cmd_migrate(args):
     bnmap = all_md_basenames()
     idx_rows = parse_index()
 
-    # 盘上 heading 定义
     file_meta = {}
     heading_by_seq = {}
     for p in files:
@@ -190,7 +292,6 @@ def cmd_migrate(args):
                 return 1
             heading_by_seq[seq] = (rp, title)
 
-    # 解析索引条目
     entries = {}
     errors = []
     for r in idx_rows:
@@ -212,7 +313,6 @@ def cmd_migrate(args):
         entries[seq] = dict(seq=seq, row=r, body_path=target,
                             title=(heading_by_seq.get(seq, (None, ""))[1] or r["title"] or seq),
                             source=("heading" if seq in heading_by_seq else "index"))
-    # heading 里存在但索引没有的编号也入库（当前为 0；将来新增正文后 migrate 可发现）
     for seq, (hp, htitle) in heading_by_seq.items():
         if seq not in entries:
             entries[seq] = dict(seq=seq, row=None, body_path=hp,
@@ -224,7 +324,6 @@ def cmd_migrate(args):
         print("FAIL 迁移中止：%d 项错误，DB 未写入" % len(errors), file=sys.stderr)
         return 1
 
-    # 链接指向仓内其它报告（如 archive 复盘报告）时也收进 files，kind='report'
     for e in entries.values():
         rp = e["body_path"]
         if rp not in file_meta:
@@ -240,6 +339,8 @@ def cmd_migrate(args):
                 title=(text.splitlines()[0].strip() if text.splitlines() else rp),
                 date=first_date(text), body=text)
 
+    src = compute_source_commits([e["body_path"] for e in entries.values()])
+
     tmp = DB.with_suffix(".db.tmp")
     if tmp.exists():
         tmp.unlink()
@@ -250,13 +351,23 @@ def cmd_migrate(args):
             "INSERT INTO files(path,topic,kind,sha256,size,title,date,body) VALUES(?,?,?,?,?,?,?,?)",
             (meta["path"], meta["topic"], meta["kind"], meta["sha256"], meta["size"],
              meta["title"], meta["date"], meta["body"]))
+    underivable = dict(source_commit=0, verified_at=0, review_after=0)
     for seq in sorted(entries, key=int):
         e = entries[seq]
         meta = file_meta[e["body_path"]]
+        sha, cdate = src.get(e["body_path"], (None, None))
+        fields = derive_fields(meta, sha, cdate)
+        for k in underivable:
+            if not fields[k]:
+                underivable[k] += 1
         con.execute(
-            "INSERT INTO pitfalls(seq,title,date,topic,body_path,body,source) VALUES(?,?,?,?,?,?,?)",
-            (seq, e["title"], meta["date"], meta["topic"], e["body_path"],
-             meta["body"], e["source"]))
+            "INSERT INTO pitfalls(seq,title,date,topic,body_path,body,tags,status,source,"
+            "source_commit,kind,verified_at,review_after,evidence) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (seq, e["title"], fields["date"], meta["topic"], e["body_path"],
+             meta["body"], fields["tags"], fields["status"], e["source"],
+             fields["source_commit"], fields["kind"], fields["verified_at"],
+             fields["review_after"], fields["evidence"]))
     con.execute("INSERT INTO pitfalls_fts(seq,title,body) SELECT seq,title,body FROM pitfalls")
     con.commit()
     nf = con.execute("SELECT count(*) FROM files WHERE kind='pitfall'").fetchone()[0]
@@ -264,8 +375,12 @@ def cmd_migrate(args):
     np = con.execute("SELECT count(*) FROM pitfalls").fetchone()[0]
     con.close()
     os.replace(tmp, DB)
-    print("OK migrate pitfall_files=%d report_files=%d seqs=%d index_rows=%d index_distinct=%d errors=0 db=%s" %
-          (nf, nr, np, len(idx_rows), len({r["seq"] for r in idx_rows}), rel(DB)))
+    print("OK migrate pitfall_files=%d report_files=%d seqs=%d index_rows=%d "
+          "index_distinct=%d underivable=source_commit:%d,verified_at:%d,review_after:%d "
+          "errors=0 db=%s" %
+          (nf, nr, np, len(idx_rows), len({r["seq"] for r in idx_rows}),
+           underivable["source_commit"], underivable["verified_at"],
+           underivable["review_after"], rel(DB)))
     return 0
 
 
@@ -276,27 +391,40 @@ def cmd_query(args):
         print("FAIL 缺 DB（先跑 pitfall migrate）: %s" % rel(DB), file=sys.stderr)
         return 2
     con = sqlite3.connect(str(DB))
+    ensure_schema(con)
+    today = _dt.date.today().isoformat()
+    where = []
+    params = []
+    if not args.all and not args.stale:
+        where.append("status='active' AND (review_after IS NULL OR review_after >= ?)")
+        params.append(today)
+    elif args.stale:
+        where.append("(status!='active' OR (review_after IS NOT NULL AND review_after < ?))")
+        params.append(today)
+    extra = (" AND " + " AND ".join(where)) if where else ""
     rows = []
     if re.fullmatch(r"\d+", kw):
         rows = con.execute(
-            "SELECT seq,title,body_path FROM pitfalls WHERE seq=? LIMIT ?",
-            (kw, args.limit)).fetchall()
+            "SELECT seq,title,body_path FROM pitfalls WHERE seq=?" + extra + " LIMIT ?",
+            (kw, *params, args.limit)).fetchall()
     if not rows:
-        # FTS5 关键词检索（失败则退回 LIKE）
         try:
             q = '"' + kw.replace('"', '""') + '"'
             rows = con.execute(
                 "SELECT p.seq,p.title,p.body_path FROM pitfalls_fts f JOIN pitfalls p ON p.id=f.rowid "
-                "WHERE pitfalls_fts MATCH ? ORDER BY bm25(pitfalls_fts) LIMIT ?",
-                (q, args.limit)).fetchall()
+                "WHERE pitfalls_fts MATCH ?" + extra.replace("status", "p.status")
+                .replace("review_after", "p.review_after") +
+                " ORDER BY bm25(pitfalls_fts) LIMIT ?",
+                (q, *params, args.limit)).fetchall()
         except sqlite3.OperationalError:
             rows = []
         if not rows:
             like = "%" + kw + "%"
+            w = "WHERE (title LIKE ? OR body LIKE ?)" + extra
             rows = con.execute(
-                "SELECT seq,title,body_path FROM pitfalls "
-                "WHERE title LIKE ? OR body LIKE ? ORDER BY CAST(seq AS INTEGER) LIMIT ?",
-                (like, like, args.limit)).fetchall()
+                "SELECT seq,title,body_path FROM pitfalls " + w +
+                " ORDER BY CAST(seq AS INTEGER) LIMIT ?",
+                (like, like, *params, args.limit)).fetchall()
     con.close()
     for seq, title, path in rows:
         print("#%s\t%s\t%s" % (seq, path, title.replace("\n", " ")[:120]))
@@ -305,19 +433,186 @@ def cmd_query(args):
     return 0 if rows else 1
 
 
+def slugify(s):
+    s = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff._-]+", "-", s.strip())
+    return s.strip("-")[:80] or "pitfall"
+
+
+def git_head():
+    try:
+        r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                           capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() if r.returncode == 0 else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def cmd_add(args):
+    if not DB.is_file():
+        print("FAIL 缺 DB（先跑 pitfall migrate）: %s" % rel(DB), file=sys.stderr)
+        return 2
+    con = sqlite3.connect(str(DB))
+    ensure_schema(con)
+    if not args.title.strip():
+        print("FAIL --title 不能为空", file=sys.stderr)
+        return 2
+    if args.seq is not None:
+        seq = str(args.seq)
+        if con.execute("SELECT 1 FROM pitfalls WHERE seq=?", (seq,)).fetchone():
+            print("FAIL 编号已存在 #%s" % seq, file=sys.stderr)
+            return 1
+    else:
+        maxseq = con.execute("SELECT MAX(CAST(seq AS INTEGER)) FROM pitfalls").fetchone()[0] or 0
+        seq = str(int(maxseq) + 1)
+    body = ""
+    if args.body_file:
+        p = Path(args.body_file)
+        if not p.is_file():
+            print("FAIL body-file 不存在: %s" % args.body_file, file=sys.stderr)
+            return 2
+        body = read_text(p)
+    elif args.body:
+        body = args.body
+    else:
+        print("FAIL 需要 --body 或 --body-file", file=sys.stderr)
+        return 2
+    today = _dt.date.today().isoformat()
+    verified_at = args.verified_at or today
+    review_after = args.review_after or add_days(verified_at, REVIEW_DAYS)
+    source_commit = args.source_commit or git_head()
+    evidence = args.evidence or ""
+    topic = args.topic or "device"
+    tags = args.tags or tags_of("device/pitfalls/sessions/x.md", topic)
+    status = args.status or "active"
+    if not source_commit or not HEX40_RE.match(source_commit):
+        print("FAIL --source-commit 必填且为 40 位 git sha（当前 %r）" % source_commit, file=sys.stderr)
+        return 2
+    if not evidence:
+        print("FAIL --evidence 必填（可复现证据/文件指针）", file=sys.stderr)
+        return 2
+    if not verified_at or not review_after:
+        print("FAIL --verified-at/--review-after 必填", file=sys.stderr)
+        return 2
+
+    fname = "%s-%s.md" % (seq, slugify(args.title))
+    fpath = SESSIONS_DIR / fname
+    fpath.parent.mkdir(parents=True, exist_ok=True)
+    if fpath.exists():
+        print("FAIL 目标 md 已存在: %s" % rel(fpath), file=sys.stderr)
+        return 1
+    heading = "# #%s %s\n\n" % (seq, args.title.strip())
+    if not body.lstrip().startswith("#"):
+        body = heading + body
+    elif not heading_defs(body).get(seq):
+        body = heading + body
+    if evidence and "证据" not in body:
+        body = body.rstrip() + "\n\n- 证据：%s\n" % evidence
+    fpath.write_text(body, encoding="utf-8")
+    rp = rel(fpath)
+
+    # 追加索引行（保持现有 `| row | **#seq** title | [file](sessions/...) |` 格式）
+    index_text = INDEX.read_text(encoding="utf-8")
+    rows = parse_index()
+    maxrow = max((r["row"] for r in rows), default=0)
+    title_cell = args.title.strip().replace("|", "\\|")
+    newline = "| %d | **#%s** %s | [%s](sessions/%s) |" % (
+        maxrow + 1, seq, title_cell, fname, fname)
+    if index_text and not index_text.endswith("\n"):
+        index_text += "\n"
+    INDEX.write_text(index_text + newline + "\n", encoding="utf-8")
+
+    sha = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    con.execute(
+        "INSERT OR REPLACE INTO files(path,topic,kind,sha256,size,title,date,body) "
+        "VALUES(?,?,?,?,?,?,?,?)",
+        (rp, topic, "pitfall", sha, len(body.encode("utf-8")),
+         body.splitlines()[0].strip() if body.splitlines() else rp, verified_at, body))
+    con.execute(
+        "INSERT INTO pitfalls(seq,title,date,topic,body_path,body,tags,status,source,"
+        "source_commit,kind,verified_at,review_after,evidence) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (seq, args.title.strip(), verified_at, topic, rp, body, tags, status, "added",
+         source_commit, "pitfall", verified_at, review_after, evidence))
+    con.execute("INSERT INTO pitfalls_fts(seq,title,body) VALUES(?,?,?)",
+                (seq, args.title.strip(), body))
+    con.commit()
+    con.close()
+    print("OK add seq=%s path=%s sha256=%s" % (seq, rp, sha[:12]))
+
+    if KBBIN.is_file() and not args.no_kb:
+        cmd = [str(KBBIN), "add", "--repo", "y700-elden", "--kind", "pitfall",
+               "--claim", args.title.strip()[:140], "--rationale",
+               "pitfall #%s (%s)" % (seq, topic), "--evidence", evidence,
+               "--verified-at", verified_at, "--review-after", review_after,
+               "--source-commit", source_commit, "--tags", tags]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            if r.returncode == 0:
+                print("OK kb add delegated")
+            elif "重复" in (r.stderr or r.stdout) or "dup" in (r.stderr or r.stdout).lower():
+                print("OK kb add already present")
+            else:
+                print("WARN kb add rc=%d: %s" % (r.returncode,
+                      (r.stderr or r.stdout).strip()[:200]), file=sys.stderr)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            print("WARN kb add failed: %s" % exc, file=sys.stderr)
+    return 0
+
+
+def cmd_export_kb(args):
+    if not DB.is_file():
+        print("FAIL 缺 DB: %s" % rel(DB), file=sys.stderr)
+        return 2
+    con = sqlite3.connect(str(DB))
+    ensure_schema(con)
+    cols = ["seq", "title", "date", "topic", "tags", "status", "supersedes",
+            "source_commit", "kind", "verified_at", "review_after", "evidence", "body_path"]
+    out = []
+    for row in con.execute("SELECT %s FROM pitfalls ORDER BY CAST(seq AS INTEGER)" % ",".join(cols)):
+        d = dict(zip(cols, row))
+        out.append(dict(
+            repo="y700-elden",
+            kind="pitfall",
+            claim=(d["title"] or "")[:140],
+            rationale="pitfall #%s topic=%s path=%s" % (
+                d["seq"], d["topic"], d["body_path"]),
+            evidence=d["evidence"] or d["body_path"],
+            status=d["status"] or "active",
+            created_at=d["date"],
+            verified_at=d["verified_at"],
+            review_after=d["review_after"],
+            expires_at=None,
+            supersedes=d["supersedes"],
+            tags=d["tags"] or "",
+            source_commit=d["source_commit"],
+            seq=d["seq"],
+        ))
+    con.close()
+    text = "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in out)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print("OK export-kb count=%d out=%s" % (len(out), args.out))
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def cmd_check(args):
     errors = []
     if not DB.is_file():
         print("FAIL 缺 DB: %s" % rel(DB))
         return 1
     con = sqlite3.connect(str(DB))
+    ensure_schema(con)
     db_files = dict(con.execute("SELECT path,sha256 FROM files WHERE kind='pitfall'").fetchall())
     db_reports = dict(con.execute("SELECT path,sha256 FROM files WHERE kind='report'").fetchall())
     db_pit = dict(con.execute("SELECT seq,body_path FROM pitfalls").fetchall())
     db_src = dict(con.execute("SELECT seq,source FROM pitfalls").fetchall())
+    db_meta = {r[0]: r[1:] for r in con.execute(
+        "SELECT seq,tags,status,source_commit,kind,verified_at,review_after,evidence "
+        "FROM pitfalls").fetchall()}
     con.close()
 
-    # 1) 文件全量对账（sha256）
     disk_files = {}
     heading_by_seq = {}
     for p in corpus_files():
@@ -338,7 +633,6 @@ def cmd_check(args):
     if changed:
         errors.append("正文已变但未 migrate %d 条（例 %s）" % (len(changed), changed[:3]))
 
-    # 2) 正文 heading 编号 vs DB（注入重复/新编号必红）
     for rp, sha in db_reports.items():
         p = ROOT / rp
         if not p.is_file():
@@ -350,10 +644,28 @@ def cmd_check(args):
         if seq not in db_pit:
             errors.append("正文新编号未入库/未建索引 #%s (%s)" % (seq, path))
     for seq, src in db_src.items():
-        if src == "heading" and seq not in heading_by_seq:
+        if src in ("heading", "added") and seq not in heading_by_seq:
             errors.append("DB 编号在正文中消失 #%s" % seq)
 
-    # 3) 索引解析 + 重复/断链
+    # 时效/统一 schema 字段完整性与可推导规则
+    for seq, (tags, status, sc, kind, va, ra, ev) in db_meta.items():
+        if not tags:
+            errors.append("缺失 tags #%s" % seq)
+        if status not in ("active", "superseded", "expired", "unverified"):
+            errors.append("status 非法 #%s: %r" % (seq, status))
+        if not sc or not HEX40_RE.match(sc):
+            errors.append("缺失/非法 source_commit #%s: %r" % (seq, sc))
+        if kind != "pitfall":
+            errors.append("kind 非 pitfall #%s: %r" % (seq, kind))
+        if not va or not re.fullmatch(r"20\d\d-\d\d-\d\d", va):
+            errors.append("缺失/非法 verified_at #%s: %r" % (seq, va))
+        if not ra or not re.fullmatch(r"20\d\d-\d\d-\d\d", ra):
+            errors.append("缺失/非法 review_after #%s: %r" % (seq, ra))
+        elif va and ra < va:
+            errors.append("review_after 早于 verified_at #%s: %s < %s" % (seq, ra, va))
+        if not ev:
+            errors.append("缺失 evidence #%s" % seq)
+
     bnmap = all_md_basenames()
     idx_rows = parse_index()
     seen = {}
@@ -382,7 +694,8 @@ def cmd_check(args):
         print("FAIL check errors=%d files=%d reports=%d seqs=%d index_rows=%d" %
               (len(errors), len(disk_files), len(db_reports), len(db_pit), len(idx_rows)))
         return 1
-    print("OK check errors=0 pitfall_files=%d report_files=%d seqs=%d index_rows=%d index_distinct=%d" %
+    print("OK check errors=0 pitfall_files=%d report_files=%d seqs=%d index_rows=%d "
+          "index_distinct=%d schema=pitfall+verified_at+review_after" %
           (len(disk_files), len(db_reports), len(db_pit), len(idx_rows), len(seen)))
     return 0
 
@@ -396,11 +709,30 @@ def main():
     q = sub.add_parser("query")
     q.add_argument("kw")
     q.add_argument("--limit", type=int, default=20)
+    q.add_argument("--all", action="store_true", help="含过期/非 active")
+    q.add_argument("--stale", action="store_true", help="只看过期/非 active")
     q.set_defaults(func=cmd_query)
+    a = sub.add_parser("add")
+    a.add_argument("--title", required=True)
+    a.add_argument("--topic", default="device")
+    a.add_argument("--body")
+    a.add_argument("--body-file")
+    a.add_argument("--seq", type=int)
+    a.add_argument("--tags", default="")
+    a.add_argument("--evidence", default="")
+    a.add_argument("--source-commit", default="")
+    a.add_argument("--verified-at", default="")
+    a.add_argument("--review-after", default="")
+    a.add_argument("--status", default="active")
+    a.add_argument("--no-kb", action="store_true")
+    a.set_defaults(func=cmd_add)
+    xk = sub.add_parser("export-kb")
+    xk.add_argument("--out")
+    xk.set_defaults(func=cmd_export_kb)
     c = sub.add_parser("check")
     c.set_defaults(func=cmd_check)
-    a = ap.parse_args()
-    return a.func(a)
+    args = ap.parse_args()
+    return args.func(args)
 
 
 if __name__ == "__main__":
