@@ -1,0 +1,26 @@
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+fa1985b4-4836-40c1-82ae-caceb67722ec
+-rw-r--r-- 1 root root 682 12月22日 22:00 /var/tmp/kexec-irisprobe-8e64a555-fe14-42b4-a3fc-35e65a436c4c.log
+-rw-r--r-- 1 root root 549 12月22日 22:00 /var/tmp/kexec-irisprobe-1bc94445-cff1-4c73-a239-b6dc2e6a7a1f.log
+-rw-r--r-- 1 root root   0 12月22日 22:00 /var/tmp/kexec-irisprobe-8e64a555-fe14-42b4-a3fc-35e65a436c4c.modprobe.log
+====
+-- /var/tmp/kexec-irisprobe-8e64a555-fe14-42b4-a3fc-35e65a436c4c.log
+start uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 uptime=9.96 bid=8e64a555-fe14-42b4-a3fc-35e65a436c4c rw_wait=0
+kdump_load_rc=0 out=[elden-kdump-load] loaded: Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 + initrd-kdump.cpio.gz（预留 805306368 B）
+kdump_loaded=1 crash_size=805306368
+before iris_loaded=0 driver=none
+modprobe_start uptime=10.42
+modprobe_rc=0 out= uptime=10.42
+iris_video_node=/dev/video17
+open_start uptime=10.43 dev=/dev/video17
+open_rc=0 dev=/dev/video17 uptime=10.48
+open_done uptime=10.48
+survived_5s uptime=15.49 iris_loaded=1 driver=../../../../bus/platform/drivers/qcom-iris
+survived_5s_logged -> reboot -f to old kernel
+====
+总计 109968
+-rw-r--r-- 1 root root       277 1970年 1月 7日 kdump-19700107T064049Z.meta
+-rw------- 1 root root 112517108 1970年 1月 7日 vmcore-kdump-19700107T064049Z
+-rw------- 1 root root     84163 1970年 1月 7日 dmesg-kdump-19700107T064049Z.txt
+====
+NO_IRIS_MODULE

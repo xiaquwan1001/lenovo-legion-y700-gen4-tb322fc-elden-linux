@@ -1,0 +1,21 @@
+uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=7f9b42f6-50af-4f68-beef-2db95421f4c8
+ 22:02:23 up 0 min,  2 users,  load average: 4.89, 1.21, 0.40
+failed=[● elden-sensorspd.service loaded failed failed hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors;]
+phoc=1 greetd=active
+iris_mod=[qcom_iris 180224 0 - Live 0xffffc6a96069d000]
+iris_driver=../../../../bus/platform/drivers/qcom-iris
+crash_loaded=1 crash_size=805306368
+kdump_ptr=/var/lib/kdump/Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+kdump_ls=[elden-kdump.cmdline
+elden-kdump.initrd
+elden-kdump.kernel
+Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+initrd-kdump.cpio.gz]
+temp_units=[] scripts=[]
+modprobe_d=[pstore_blk.conf,]
+v4lnodes=19
+crash_ls=[dmesg-kdump-19700107T064049Z.txt
+kdump-19700107T064049Z.meta
+vmcore-kdump-19700107T064049Z]
+vtmp_kexec=[]

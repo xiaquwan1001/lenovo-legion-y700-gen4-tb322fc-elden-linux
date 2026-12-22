@@ -1,0 +1,30 @@
+40:[    0.000000] [      T0] OF: reserved mem: 0x000000009c300000..0x000000009cafffff (8192 KiB) nomap non-reusable video@9c300000
+563:[    0.296947] [    T102] platform aa00000.video-codec: Adding to iommu group 9
+882:[    9.697245] [    T520] irisprobe: start uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 uptime=9.69 bid=1bc94445-cff1-4c73-a239-b6dc2e6a7a1f rw_wait=0
+883:[   10.106282] [    T520] irisprobe: kdump_load_rc=0 out=[elden-kdump-load] loaded: Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 + initrd-kdump.cpio.gz（预留 805306368 B）
+884:[   10.108169] [    T520] irisprobe: kdump_loaded=1 crash_size=805306368
+885:[   10.120439] [    T520] irisprobe: before iris_loaded=0 driver=none
+886:[   10.122564] [    T520] irisprobe: modprobe_start uptime=10.11
+887:[   10.128522] [    T520] irisprobe: modprobe_rc=0 out= uptime=10.12
+888:[   15.139750] [    T520] irisprobe: survived_5s uptime=15.13 iris_loaded=1 driver=../../../../bus/platform/drivers/qcom-iris
+====
+[    9.648254] [      T1] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[    9.648359] [      T1] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[    9.648407] [      T1] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[    9.648654] [      T1] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    9.648940] [      T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    9.650067] [      T1] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    9.650237] [    T473] systemd-journald[473]: Collecting audit messages is disabled.
+[    9.654723] [      T1] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    9.661260] [      T1] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    9.668345] [      T1] systemd[1]: Started systemd-journald.service - Journal Service.
+[    9.685847] [    T501] EXT4-fs (sda17): re-mounted f00ac2ea-259b-4021-9c22-973fd1f9de4b.
+[    9.693107] [    T473] systemd-journald[473]: Received client request to flush runtime journal.
+[    9.693633] [    T473] systemd-journald[473]: File /var/log/journal/13733ab7d2534b818964b6fe383eb11c/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+[    9.697245] [    T520] irisprobe: start uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 uptime=9.69 bid=1bc94445-cff1-4c73-a239-b6dc2e6a7a1f rw_wait=0
+[   10.106282] [    T520] irisprobe: kdump_load_rc=0 out=[elden-kdump-load] loaded: Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 + initrd-kdump.cpio.gz（预留 805306368 B）
+[   10.108169] [    T520] irisprobe: kdump_loaded=1 crash_size=805306368
+[   10.120439] [    T520] irisprobe: before iris_loaded=0 driver=none
+[   10.122564] [    T520] irisprobe: modprobe_start uptime=10.11
+[   10.128522] [    T520] irisprobe: modprobe_rc=0 out= uptime=10.12
+[   15.139750] [    T520] irisprobe: survived_5s uptime=15.13 iris_loaded=1 driver=../../../../bus/platform/drivers/qcom-iris
