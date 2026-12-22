@@ -1,6 +1,6 @@
 # stevia 本地补丁：下滑收起键盘不再限制 touch（T125，2026-12-11）
 
-> 基线 = `~/elden-cache/wt/stevia-rebase-20261202`（`v0.59.0` + 10 枚 rebase 补丁 + T116/T117 未提交改动；
+> 基线 = `<build-cache>/wt/stevia-rebase-20261202`（`v0.59.0` + 10 枚 rebase 补丁 + T116/T117 未提交改动；
 > 设备在役件 `phosh-osk-stevia` = 该树 12-10 09:31 编出的 `733828df…`）。
 > 本补丁是**叠在 r72 状态之上**的单 hunk（行号按该状态，`src/pos-input-surface.c:2622`）。
 

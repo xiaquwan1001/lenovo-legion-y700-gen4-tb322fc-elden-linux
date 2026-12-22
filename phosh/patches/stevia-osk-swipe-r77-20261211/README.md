@@ -1,6 +1,6 @@
 # stevia 本地补丁：下滑收起键盘不再只看速度（T125/r78，2026-12-11）
 
-> 基线 = `~/elden-cache/wt/stevia-rebase-20261202`（`v0.59.0` + rebase 补丁 + T116/T117；
+> 基线 = `<build-cache>/wt/stevia-rebase-20261202`（`v0.59.0` + rebase 补丁 + T116/T117；
 > 设备在役件 `phosh-osk-stevia` = 该树 12-11 13:5x 编出的 `dd0e9ac3…`，2 278 216 B）。
 > 定因与读数 = `reports/ux-osk-swipe-r77-20261211.md`。
 
@@ -38,7 +38,7 @@ OSK 上的竖直拖拽没有别的语义（deck/keypad 都不竖直滚动），�
 
 | 门 | 命令 | 读数 |
 |---|---|---|
-| G1 可打 | `git -C ~/elden-cache/wt/stevia-rebase-20261202 apply --check -v <本补丁>` | rc=0（`正在检查补丁 src/pos-input-surface.c...`） |
+| G1 可打 | `git -C <build-cache>/wt/stevia-rebase-20261202 apply --check -v <本补丁>` | rc=0（`正在检查补丁 src/pos-input-surface.c...`） |
 | G2 编译 | `out/osk-swipe-r77/syntax-check.sh <build> pos-input-surface.c <改后源码>`（取该树 `compile_commands.json` 的同一套旗标做 `-fsyntax-only`，不落盘） | rc=0，0 warning；同法对**改前**源码 rc=0/0 warning，对**故意注入语法错**的拷贝 rc=1（阴性对照有效） |
 | G3 未上机 | — | 本轮**未编、未部署**（写权只到 `patches-userland/`、`reports/`、`out/`） |
 

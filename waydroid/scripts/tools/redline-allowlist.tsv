@@ -1,0 +1,39 @@
+# Redline ratchet allowlist (path<TAB>max line hits).
+# Baseline: y700-elden@05b1452 migration, 2026-12-18.
+# Regenerate with: python3 tools/redline-check.py --update
+LICENSE	1
+MIGRATION.md	2
+README.md	3
+TRAJECTORY.md	2
+patches-userland/waydroid-haptics-aidl/Android.bp	4
+patches-userland/waydroid-haptics-aidl/README.md	4
+patches-userland/waydroid-haptics-aidl/Vibrator.cpp	5
+patches-userland/waydroid-haptics-aidl/Vibrator.h	5
+patches-userland/waydroid-haptics-aidl/VibratorManager.cpp	2
+patches-userland/waydroid-haptics-aidl/VibratorManager.h	1
+patches-userland/waydroid-haptics-aidl/main.cpp	2
+patches-userland/waydroid-haptics-aidl/vibrator-elden.rc	1
+patches/waydroid-camera-64bit-20261019/build-cam-provider.sh	2
+reference/waydroid-buildtree/INDEX.md	7
+reference/waydroid-buildtree/PROGRESS.md	6
+reference/waydroid-buildtree/local_manifests/01-removes.xml	1
+reports/c1-iprule-vk95-20261011.md	1
+reports/c1-noworkaround-20261013.md	3
+reports/c3-identity-drm-20261013.md	2
+reports/c3-spic-verdict-20261115.md	2
+reports/c5-u7-gralloc-device-20261028.md	1
+reports/c5-u7-sf-skimage-20261029.md	4
+reports/waydroid-camera-provider-rootcause-20261019.md	3
+reports/waydroid-droidloom-userland-interface-20261026.md	15
+reports/waydroid-haptics-20261013.md	23
+reports/waydroid-proxy-err-20261030.md	3
+reports/waydroid-proxy-systemd-20261030.md	21
+reports/waydroid-sensors-next-20261011.md	3
+reports/wd-net-baseline-20261011.md	2
+reports/wd-netd-route-20261011.md	1
+rootfs/debian/import-waydroid.sh	3
+scripts/waydroid-cmdline-fix.sh	4
+scripts/waydroid-haptics-aidl-deploy.sh	11
+scripts/waydroid-haptics-bake-patch.py	7
+scripts/waydroid-haptics-bake-vendor.sh	11
+scripts/waydroid-haptics-setup.sh	17

@@ -1,7 +1,7 @@
 # phoc：uinput 注入设备不算「物理键盘」（第七十七轮伴生补丁，2026-12-11）
 
 > 补丁：`01-0001-input-device-ignore-uinput-keyboards.patch`
-> 源树：`/home/xuqianhui/elden-cache/wt/phoc-pointer-drag-r77`（HEAD `28370f6`，仅 `src/cursor.c` 有 t125 的改动；
+> 源树：`<build-cache>/wt/phoc-pointer-drag-r77`（HEAD `28370f6`，仅 `src/cursor.c` 有 t125 的改动；
 > 在役件 `out/phoc-pointer-drag-r77/phoc` = `acfd3d9e75d4f5b0…` 839 656 B 由同树较早状态产出）。
 > 立项理由：`reports/ux-extkbd-candidate-bar-r77-20261211.md` §3。
 
@@ -44,7 +44,7 @@
 ## 验证状态（本轮）
 
 ```console
-$ cd ~/elden-cache/wt/phoc-pointer-drag-r77   # 工作树 = t125 状态
+$ cd <build-cache>/wt/phoc-pointer-drag-r77   # 工作树 = t125 状态
 $ git apply --check <本目录>/01-…             CHECK OK
 $ git apply <本目录>/01-… && ninja -C /tmp/phoc059-r77-build src/phoc
 [1/4] Compiling C object src/libphoc.so.p/input-device.c.o     ← 无新增告警（只有 sysroot 头文件的既有 -Wredundant-decls）

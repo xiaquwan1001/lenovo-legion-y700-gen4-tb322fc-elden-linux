@@ -1,0 +1,12 @@
+api-impl: implement WebChromeClient JavaScript dialog callbacks
+
+WebChromeClient declares onJsAlert(), onJsConfirm() and onJsPrompt(), but
+they are inherited no-ops and nothing drives them: JsResult and
+JsPromptResult do not exist, and the WebKit view's script-dialog signal is
+never connected, so JavaScript alert()/confirm()/prompt() calls cannot
+reach the application.
+
+Add the result types, keep the WebChromeClient passed to
+setWebChromeClient(), and handle the script-dialog signal through a WebView
+upcall. Confirm and prompt values are passed back to JavaScript; dialogs
+the client returns false for are dismissed as cancelled.

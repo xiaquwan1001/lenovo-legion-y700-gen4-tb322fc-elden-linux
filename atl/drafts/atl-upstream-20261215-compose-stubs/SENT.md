@@ -30,3 +30,8 @@
 - 不发邮件（ATL 走 GitLab MR）。
 - 不改 `patches-userland/atl-*` 之外的文件；`out/atl-upstream-r104-20261215/work` 是独立 clone（不在本仓 git 内）。
 - `TASKS/next/T109.md` 台账归父会话写（lane 写面禁止 `TASKS/**`）。
+
+## 2026-12-19 r133 维护者评审处理
+
+- Mis012：「overly verbose commit message just for adding two stubs」。已重写 message（只留问题/修法两段 + `Closes #130.`），tree 0 行差异；`a8d32560` → `df703178`；pipeline `3221265018` success。
+- 回帖 note `4526598856`；报告 `reports/atl-maintainer-reply-r133-20261219.md`。

@@ -1,0 +1,373 @@
+
+
+[2026-12-17 23:52:55] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-17 23:52:55] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-overridepackageurl' 'http://127.0.0.1:8080' '-noreactlog' '-console'
+[2026-12-17 23:52:55] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-17 23:52:55] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-17 23:52:55] Using the following download hosts for Public, Realm steamglobal
+[2026-12-17 23:52:55] 1. http://127.0.0.1:8080, /, Realm 'steamglobal', weight was 999, source = '-overridepackageurl'
+[2026-12-17 23:52:55] 2. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-17 23:52:55] Verifying installation...
+[2026-12-17 23:52:55] Verifying file sizes only
+[2026-12-17 23:52:55] Unable to read and verify install manifest /home/xuqianhui1001/.local/share/Steam/package/steam_client_steamdeck_stable_linuxarm64.installed
+[2026-12-17 23:52:55] Verification complete
+[2026-12-17 23:52:55] Downloading Update...
+[2026-12-17 23:52:55] Checking for available update...
+[2026-12-17 23:52:55] Downloading manifest: http://127.0.0.1:8080/steam_client_steamdeck_stable_linuxarm64
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:55] Manifest download: waiting for download to finish
+[2026-12-17 23:52:55] Manifest download: finished
+[2026-12-17 23:52:55] Downloaded new manifest: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-17 23:52:55] Package file tenfoot_images_all.zip.vz.193cb8c4eb4446698ea2c0a9e8c4e6b6a623dac7_5572671 missing or incorrect size
+[2026-12-17 23:52:55] Package file steamui_websrc_all.zip.vz.3dcd2f1c6a5e8a1f3bd080203b3c0fd48c324a25_28679233 missing or incorrect size
+[2026-12-17 23:52:55] Package file resources_misc_all.zip.vz.e86a975545f3ab21a77373870cb311ef93934b8c_2224876 missing or incorrect size
+[2026-12-17 23:52:55] Package file resources_hidpi_all.zip.vz.3de815c3117712cb9eeb7ea4c8b275faf481dcfd_56342 missing or incorrect size
+[2026-12-17 23:52:55] Package file resources_all.zip.vz.ef4c575e0ebeda2c391b9e56182d51ce688f222e_3488108 missing or incorrect size
+[2026-12-17 23:52:55] Package file strings_en_all.zip.e716a67d7fa91ba70490a6417e25d45c5435e393 missing or incorrect size
+[2026-12-17 23:52:55] Package file strings_all.zip.vz.1518f222a37456b048acfb3d6c3d97865a612666_2079871 missing or incorrect size
+[2026-12-17 23:52:55] Package file public_all.zip.vz.54c72b908da906e7af3bee17206b30830d6f627a_25274088 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_hardware_all.zip.vz.b7bacd960fd19cefde78219c11c7774a8ee00d4c_298751 missing or incorrect size
+[2026-12-17 23:52:55] Package file steamui_websrc_sounds_all.zip.vz.5ba6acd8f4dfe4b93437895b20344fab5bb3ff96_3714779 missing or incorrect size
+[2026-12-17 23:52:55] Package file steamui_websrc_movies_all.zip.40e78cdda48e9a8a74baf614e0cdc7a6b96d26d1 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_linuxarm64.zip.vz.e06c518d148b245b6d442113caf221c2e0a9d2b4_43958791 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_sdk_linuxarm64.zip.vz.e9ae6bc8e0116bd6d8ec14af21362f9f7399ea5c_24063512 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_codecs_linuxarm64.zip.vz.0ceb4808651cbce441edfa95ae49474c40a6ed01_12851097 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_misc_linuxarm64.zip.vz.c1fe69f2ddbbfd3d89ae14f20185fcf878df5cc8_19812282 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_hardware_linuxarm64.zip.da8814f3cc3788fd3789ce233dd86f107b2b244a missing or incorrect size
+[2026-12-17 23:52:55] Package file webkit_linuxarm64.zip.vz.e6bb389fd95887de9b773dd003cd5c8b0520f5e7_89726452 missing or incorrect size
+[2026-12-17 23:52:55] Package file miles_linuxarm64.zip.vz.5093ef941e6e5195a60ab3259077694dec994016_295496 missing or incorrect size
+[2026-12-17 23:52:55] Package file sdl3_linuxarm64.zip.vz.5a1c0cb021a8bd6e4b9299c82d0135a6fcbf462e_11298450 missing or incorrect size
+[2026-12-17 23:52:55] Package file steam_linuxarm64.zip.vz.976d738e00f35c43c1a6c52cb3c1b82a6c5cb594_3526368 missing or incorrect size
+[2026-12-17 23:52:55] Package file runtime_scout_linuxarm64.zip.a37e255026a39b3b80a15ac7e6a811344b961f71 missing or incorrect size
+[2026-12-17 23:52:55] Package file runtime_steamrt_linuxarm64.zip.vz.dfd243123399054275e5f81d698c080c972de140_79627716 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_steamrt_linuxarm64.zip.vz.2a2120358122e62dec62d5f8492c8dba4fe3f002_61644426 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_codecs_steamrt_linuxarm64.zip.vz.75a161f8bb69602716a638c4e75baedb7ccd4f34_9644164 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_misc_steamrt_linuxarm64.zip.vz.0ae48da2d448342e71c8ed1eae81b07cb30a0b28_788129 missing or incorrect size
+[2026-12-17 23:52:55] Package file webkit_steamrt_linuxarm64.zip.c6b5282a313a4ba1558fb9c53c905d283645b590 missing or incorrect size
+[2026-12-17 23:52:55] Package file sdl3_steamrt_linuxarm64.zip.f674af401dd2ff2eb5f22763ea0753308509c482 missing or incorrect size
+[2026-12-17 23:52:55] Package file steam_steamrt_linuxarm64.zip.vz.2e9a94245d4f4416a9312ae1a836b86b5fdd0e27_3630705 missing or incorrect size
+[2026-12-17 23:52:55] Package file webkit_linuxarm64_linuxarm64.zip.vz.d3aee15478f583089bf4c35c58ca2c01153607fa_73817231 missing or incorrect size
+[2026-12-17 23:52:55] Package file sdl3_linuxarm64_linuxarm64.zip.vz.4a864aa13482528b81a647c4e05962db3cd2d237_6631874 missing or incorrect size
+[2026-12-17 23:52:55] Package file codecs_linuxarm64_linuxarm64.zip.vz.702a1be406799dc755b2f392f32fb146b77e3417_6098353 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_linuxarm64_linuxarm64.zip.vz.58c5cb12cb236d192c285c8935557fa1bdea1c02_61432555 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_sdk_linuxarm64_linuxarm64.zip.vz.1424aaa33c34c7aa1b6f356fcda3678c210a62d6_10044409 missing or incorrect size
+[2026-12-17 23:52:55] Package file bins_androidarm64_linuxarm64.zip.vz.e786cdc70b2fd11da99d8d58e534d5929d6e7400_8934352 missing or incorrect size
+[2026-12-17 23:52:55] Package file resource_linuxarm64_linuxarm64.zip.6e5691ac5a1a55a554250468a98c3f8e454fea4a missing or incorrect size
+[2026-12-17 23:52:55] Add pending download: http://127.0.0.1:8080/tenfoot_images_all.zip.vz.193cb8c4eb4446698ea2c0a9e8c4e6b6a623dac7_5572671
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:55] Add pending download: http://127.0.0.1:8080/steamui_websrc_all.zip.vz.3dcd2f1c6a5e8a1f3bd080203b3c0fd48c324a25_28679233
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:55] Add pending download: http://127.0.0.1:8080/resources_misc_all.zip.vz.e86a975545f3ab21a77373870cb311ef93934b8c_2224876
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:55] Add pending download: http://127.0.0.1:8080/resources_hidpi_all.zip.vz.3de815c3117712cb9eeb7ea4c8b275faf481dcfd_56342
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:55] Add pending download: http://127.0.0.1:8080/resources_all.zip.vz.ef4c575e0ebeda2c391b9e56182d51ce688f222e_3488108
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:55] Add pending download: http://127.0.0.1:8080/strings_en_all.zip.e716a67d7fa91ba70490a6417e25d45c5435e393
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:55] Add pending download: http://127.0.0.1:8080/strings_all.zip.vz.1518f222a37456b048acfb3d6c3d97865a612666_2079871
+[2026-12-17 23:52:55] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/public_all.zip.vz.54c72b908da906e7af3bee17206b30830d6f627a_25274088
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_hardware_all.zip.vz.b7bacd960fd19cefde78219c11c7774a8ee00d4c_298751
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/steamui_websrc_sounds_all.zip.vz.5ba6acd8f4dfe4b93437895b20344fab5bb3ff96_3714779
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/steamui_websrc_movies_all.zip.40e78cdda48e9a8a74baf614e0cdc7a6b96d26d1
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_linuxarm64.zip.vz.e06c518d148b245b6d442113caf221c2e0a9d2b4_43958791
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_sdk_linuxarm64.zip.vz.e9ae6bc8e0116bd6d8ec14af21362f9f7399ea5c_24063512
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_codecs_linuxarm64.zip.vz.0ceb4808651cbce441edfa95ae49474c40a6ed01_12851097
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_misc_linuxarm64.zip.vz.c1fe69f2ddbbfd3d89ae14f20185fcf878df5cc8_19812282
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_hardware_linuxarm64.zip.da8814f3cc3788fd3789ce233dd86f107b2b244a
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/webkit_linuxarm64.zip.vz.e6bb389fd95887de9b773dd003cd5c8b0520f5e7_89726452
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/miles_linuxarm64.zip.vz.5093ef941e6e5195a60ab3259077694dec994016_295496
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/sdl3_linuxarm64.zip.vz.5a1c0cb021a8bd6e4b9299c82d0135a6fcbf462e_11298450
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/steam_linuxarm64.zip.vz.976d738e00f35c43c1a6c52cb3c1b82a6c5cb594_3526368
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/runtime_scout_linuxarm64.zip.a37e255026a39b3b80a15ac7e6a811344b961f71
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/runtime_steamrt_linuxarm64.zip.vz.dfd243123399054275e5f81d698c080c972de140_79627716
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_steamrt_linuxarm64.zip.vz.2a2120358122e62dec62d5f8492c8dba4fe3f002_61644426
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_codecs_steamrt_linuxarm64.zip.vz.75a161f8bb69602716a638c4e75baedb7ccd4f34_9644164
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_misc_steamrt_linuxarm64.zip.vz.0ae48da2d448342e71c8ed1eae81b07cb30a0b28_788129
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/webkit_steamrt_linuxarm64.zip.c6b5282a313a4ba1558fb9c53c905d283645b590
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/sdl3_steamrt_linuxarm64.zip.f674af401dd2ff2eb5f22763ea0753308509c482
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/steam_steamrt_linuxarm64.zip.vz.2e9a94245d4f4416a9312ae1a836b86b5fdd0e27_3630705
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/webkit_linuxarm64_linuxarm64.zip.vz.d3aee15478f583089bf4c35c58ca2c01153607fa_73817231
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/sdl3_linuxarm64_linuxarm64.zip.vz.4a864aa13482528b81a647c4e05962db3cd2d237_6631874
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/codecs_linuxarm64_linuxarm64.zip.vz.702a1be406799dc755b2f392f32fb146b77e3417_6098353
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_linuxarm64_linuxarm64.zip.vz.58c5cb12cb236d192c285c8935557fa1bdea1c02_61432555
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_sdk_linuxarm64_linuxarm64.zip.vz.1424aaa33c34c7aa1b6f356fcda3678c210a62d6_10044409
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/bins_androidarm64_linuxarm64.zip.vz.e786cdc70b2fd11da99d8d58e534d5929d6e7400_8934352
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:56] Add pending download: http://127.0.0.1:8080/resource_linuxarm64_linuxarm64.zip.6e5691ac5a1a55a554250468a98c3f8e454fea4a
+[2026-12-17 23:52:56] Manifest download: send request
+[2026-12-17 23:52:57] Downloading update (651832 of 667975 KB)...
+[2026-12-17 23:52:58] Downloading update (667975 of 667975 KB)...
+[2026-12-17 23:52:58] Download Complete.
+[2026-12-17 23:52:58] Saving metrics to disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-17 23:52:58] uninstalled manifest found in /home/xuqianhui1001/.local/share/Steam/package/steam_client_steamdeck_stable_linuxarm64 (1).
+[2026-12-17 23:52:58] Extracting package...
+[2026-12-17 23:53:14] Installing update...
+[2026-12-17 23:53:19] Cleaning up...
+[2026-12-17 23:53:19] Update complete, launching...
+[2026-12-17 23:53:19] Shutdown
+
+
+[2026-12-17 23:54:48] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-17 23:54:48] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-overridepackageurl' 'http://127.0.0.1:8080' '-noreactlog' '-console'
+[2026-12-17 23:54:48] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-17 23:54:48] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-17 23:54:48] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-17 23:54:48] Using the following download hosts for Public, Realm steamglobal
+[2026-12-17 23:54:48] 1. http://127.0.0.1:8080, /, Realm 'steamglobal', weight was 999, source = '-overridepackageurl'
+[2026-12-17 23:54:48] 2. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-17 23:54:48] Verifying installation...
+[2026-12-17 23:54:48] Verifying file sizes only
+[2026-12-17 23:54:48] Verification complete
+[2026-12-17 23:54:48] Shutdown
+
+
+[2026-12-17 23:56:48] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-17 23:56:48] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-overridepackageurl' 'http://127.0.0.1:8080' '-noreactlog' '-console'
+[2026-12-17 23:56:48] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-17 23:56:48] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-17 23:56:48] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-17 23:56:48] Using the following download hosts for Public, Realm steamglobal
+[2026-12-17 23:56:48] 1. http://127.0.0.1:8080, /, Realm 'steamglobal', weight was 999, source = '-overridepackageurl'
+[2026-12-17 23:56:48] 2. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-17 23:56:48] Checking for update on startup
+[2026-12-17 23:56:48] Checking for available updates...
+[2026-12-17 23:56:48] Downloading manifest: http://127.0.0.1:8080/steam_client_steamdeck_stable_linuxarm64
+[2026-12-17 23:56:48] Manifest download: send request
+[2026-12-17 23:56:48] Manifest download: waiting for download to finish
+[2026-12-17 23:56:48] Manifest download: finished
+[2026-12-17 23:56:48] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-17 23:56:48] Nothing to do
+[2026-12-17 23:56:48] Verifying installation...
+[2026-12-17 23:56:48] Verifying all executable checksums
+[2026-12-17 23:56:50] Verification complete
+[2026-12-17 23:58:52] Background update loop checking for update. . .
+[2026-12-17 23:58:52] Checking for available updates...
+[2026-12-17 23:58:52] Downloading manifest: http://127.0.0.1:8080/steam_client_steamdeck_stable_linuxarm64
+[2026-12-17 23:58:52] Manifest download: send request
+[2026-12-17 23:58:52] Manifest download: waiting for download to finish
+[2026-12-17 23:58:52] Manifest download: finished
+[2026-12-17 23:58:52] Download skipped by HTTP 304 Not Modified
+[2026-12-17 23:58:52] Nothing to do
+[2026-12-17 23:59:00] Shutdown
+
+
+[2026-12-18 00:03:53] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:03:53] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:03:53] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:03:53] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:03:53] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:03:53] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:03:53] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:03:53] Verifying installation...
+[2026-12-18 00:03:53] Verifying file sizes only
+[2026-12-18 00:03:53] Verification complete
+[2026-12-18 00:05:55] Background update loop checking for update. . .
+[2026-12-18 00:05:55] Checking for available updates...
+[2026-12-18 00:05:55] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:05:55] Manifest download: send request
+[2026-12-18 00:05:55] Manifest download: waiting for download to finish
+[2026-12-18 00:06:03] Manifest download: finished
+[2026-12-18 00:06:03] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:06:03] Nothing to do
+
+
+[2026-12-18 00:07:58] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:07:58] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:07:58] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:07:58] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:07:58] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:07:58] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:07:58] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:07:58] Checking for update on startup
+[2026-12-18 00:07:58] Checking for available updates...
+[2026-12-18 00:07:58] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:07:58] Manifest download: send request
+[2026-12-18 00:07:58] Manifest download: waiting for download to finish
+[2026-12-18 00:07:59] Manifest download: finished
+[2026-12-18 00:07:59] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:07:59] Nothing to do
+[2026-12-18 00:07:59] Verifying installation...
+[2026-12-18 00:07:59] Verifying all executable checksums
+[2026-12-18 00:08:01] Verification complete
+
+
+[2026-12-18 00:10:39] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:10:39] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:10:39] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:10:39] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:10:39] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:10:39] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:10:39] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:10:39] Checking for update on startup
+[2026-12-18 00:10:39] Checking for available updates...
+[2026-12-18 00:10:39] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:10:39] Manifest download: send request
+[2026-12-18 00:10:39] Manifest download: waiting for download to finish
+[2026-12-18 00:10:39] Manifest download: finished
+[2026-12-18 00:10:39] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:10:39] Nothing to do
+[2026-12-18 00:10:39] Verifying installation...
+[2026-12-18 00:10:39] Verifying all executable checksums
+[2026-12-18 00:10:41] Verification complete
+
+
+[2026-12-18 00:14:59] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:14:59] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:14:59] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:14:59] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:14:59] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:14:59] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:14:59] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:14:59] Checking for update on startup
+[2026-12-18 00:14:59] Checking for available updates...
+[2026-12-18 00:14:59] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:14:59] Manifest download: send request
+[2026-12-18 00:14:59] Manifest download: waiting for download to finish
+[2026-12-18 00:15:00] Manifest download: finished
+[2026-12-18 00:15:00] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:00] Nothing to do
+[2026-12-18 00:15:00] Verifying installation...
+[2026-12-18 00:15:00] Verifying all executable checksums
+[2026-12-18 00:15:01] Verification complete
+
+
+[2026-12-18 00:15:19] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:19] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:19] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:15:19] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:19] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:19] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:19] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:19] Checking for update on startup
+[2026-12-18 00:15:19] Checking for available updates...
+[2026-12-18 00:15:19] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:19] Manifest download: send request
+[2026-12-18 00:15:19] Manifest download: waiting for download to finish
+[2026-12-18 00:15:20] Manifest download: finished
+[2026-12-18 00:15:20] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:20] Nothing to do
+[2026-12-18 00:15:20] Verifying installation...
+[2026-12-18 00:15:20] Verifying all executable checksums
+[2026-12-18 00:15:21] Verification complete
+
+
+[2026-12-18 00:15:22] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:22] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:22] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:15:22] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:22] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:22] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:22] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:22] Checking for update on startup
+[2026-12-18 00:15:22] Checking for available updates...
+[2026-12-18 00:15:22] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:22] Manifest download: send request
+[2026-12-18 00:15:22] Manifest download: waiting for download to finish
+[2026-12-18 00:15:23] Manifest download: finished
+[2026-12-18 00:15:23] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:23] Nothing to do
+[2026-12-18 00:15:23] Verifying installation...
+[2026-12-18 00:15:23] Verifying all executable checksums
+[2026-12-18 00:15:24] Verification complete
+
+
+[2026-12-18 00:15:29] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:29] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:29] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:15:29] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:29] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:29] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:29] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:29] Checking for update on startup
+[2026-12-18 00:15:29] Checking for available updates...
+[2026-12-18 00:15:29] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:29] Manifest download: send request
+[2026-12-18 00:15:30] Manifest download: waiting for download to finish
+[2026-12-18 00:15:30] Manifest download: finished
+[2026-12-18 00:15:30] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:30] Nothing to do
+[2026-12-18 00:15:30] Verifying installation...
+[2026-12-18 00:15:30] Verifying all executable checksums
+[2026-12-18 00:15:32] Verification complete
+
+
+[2026-12-18 00:15:40] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:40] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:40] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:15:40] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:40] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:40] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:40] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:40] Checking for update on startup
+[2026-12-18 00:15:40] Checking for available updates...
+[2026-12-18 00:15:40] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:40] Manifest download: send request
+[2026-12-18 00:15:41] Manifest download: waiting for download to finish
+[2026-12-18 00:15:41] Manifest download: finished
+[2026-12-18 00:15:41] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:41] Nothing to do
+[2026-12-18 00:15:41] Verifying installation...
+[2026-12-18 00:15:41] Verifying all executable checksums
+[2026-12-18 00:15:43] Verification complete
+
+
+[2026-12-18 00:35:50] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:35:50] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:35:50] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:35:50] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:35:50] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:35:50] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:35:50] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:35:50] Checking for update on startup
+[2026-12-18 00:35:50] Checking for available updates...
+[2026-12-18 00:35:50] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:35:50] Manifest download: send request
+[2026-12-18 00:35:51] Manifest download: waiting for download to finish
+[2026-12-18 00:35:53] Manifest download: finished
+[2026-12-18 00:35:53] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:35:53] Nothing to do
+[2026-12-18 00:35:53] Verifying installation...
+[2026-12-18 00:35:53] Verifying all executable checksums
+[2026-12-18 00:35:56] Verification complete
+[2026-12-18 00:36:38] Shutdown
+
+
+[2026-12-18 00:38:43] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:38:43] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:38:43] Opted in to client beta 'steamdeck_stable' via beta file
+[2026-12-18 00:38:43] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:38:43] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:38:43] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:38:43] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:38:43] Verifying installation...
+[2026-12-18 00:38:43] Verifying file sizes only
+[2026-12-18 00:38:43] Verification complete
+[2026-12-18 00:39:40] Shutdown

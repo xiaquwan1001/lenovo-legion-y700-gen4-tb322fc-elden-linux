@@ -3,3 +3,30 @@
 - `patches/` `drafts/`：ATL / bionic / art 相关补丁与上游草稿。
 - `scripts/`：ATL 构建、沙箱与探针脚本。
 - `reports/`：ATL 能力面与实测报告；`archive/`：归档。
+
+---
+
+## 边界 / 上游 / 溯源（吸收自 armlinux-atl，2026-12-22）
+
+通用 ARM Linux 上游跟进仓：**ATL（Android Translation Layer）**。
+测试机可能是 Lenovo Y700（elden/TB322FC），但本仓代码/补丁**不带产品/机型特例**；设备 profile 与硬件证据留在 `xqh/y700-elden`。
+
+## 边界
+- `patches-userland/atl-*`：ATL 上游补丁系列（WebView / Clipboard / OpenXR / OpenSLES / Compose stubs 等）
+- `scripts/atl-*`：功能探针/复现/构建脚本
+- `reports/atl-*`：相关历史报告（由 y700-elden 按路径前缀迁移；历史证据全量仍在 y700）
+- 不收：droidloom/Waydroid 运行时、设备镜像、含 `elden` 名的设备 profile（留 y700）
+
+## 上游
+Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*`）。
+
+## 迁移来源
+见 `MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
+**289 文件 / 47 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-atl（public，main 已首推）；发展轨迹概况见 `TRAJECTORY.md`。
+
+## 红线
+- 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
+- 投递上游前按 y700 仓技能 `upstream-pr-etiquette` 自查；每条论断附可复现证据。
+
+## 文档时效
+- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` front-matter 必填字段与 active 过期；`--selftest` 用坏样本阴性自测（必红）。

@@ -35,6 +35,11 @@
 /device/external
 # droidloom 外部资产收束（2026-12-21：下载包/上游源码/armlinux-droidloom 独立仓；仅本地，不入库）
 /droidloom/external/
+/atl/external/
+/gaming/external/
+/ime/external/
+/phosh/external/
+/waydroid/external/
 # /out 用 /* 而非整目录忽略：否则 `!` 无法复活子文件（git 规则）；manifest 是可复现指纹，要入库
 /device/out/*
 !/device/out/*.manifest

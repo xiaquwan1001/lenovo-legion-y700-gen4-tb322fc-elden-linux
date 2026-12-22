@@ -24,5 +24,5 @@
 验证：
 
 - 在干净 main `51808950fc` 上按序 `git apply --check` + `git apply` 4/4 通过（本地 worktree 实测）；合计 `6 files changed, 407 insertions(+), 17 deletions(-)`。
-- aarch64 chroot 构建（`elden-chroot-build`，`--name t136-upstream-draft-20261216`，`-Dembed-wlroots=enabled -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled`）：**RESULT: PASS**，712 targets，无新告警（仅既有 gvdb `-fanalyzer` 输出）。
+- aarch64 chroot 构建（`<chroot-build-wrapper>`，`--name t136-upstream-draft-20261216`，`-Dembed-wlroots=enabled -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled`）：**RESULT: PASS**，712 targets，无新告警（仅既有 gvdb `-fanalyzer` 输出）。
 - 本序列**尚未开 MR**（等 #438 维护者回帖确认落点/形态后再推 fork）。

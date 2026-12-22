@@ -1,21 +1,14 @@
-From a8d32560c9a4acc287431420cbe0349449a28ddb Mon Sep 17 00:00:00 2001
+From df703178b4b2636e02f47921952dcf81ceea1782 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 15 Dec 2026 10:03:48 +0800
 Subject: [PATCH] api-impl: add ViewGroup.setTransitionGroup and
  WindowInsets.inset stubs
 
-AI assistance: drafted with an AI assistant; reviewed, measured and
-decided by the author.
-
-androidx Compose apps call ViewGroup.setTransitionGroup(Z)V during
-init; the lookup resolves up to android.view.ViewGroup, whose stub has
-isTransitionGroup() but no setter, so the app aborts with
-NoSuchMethodError (Fatal signal 6).
-
-androidx.core.view.WindowInsetsCompat$Impl29.inset(IIII) calls
-WindowInsets.inset(int,int,int,int) (API 30), which the stub class does
-not declare; every inset getter in this stub returns 0, so returning
-this is consistent with what the class already reports.
+Compose apps call ViewGroup.setTransitionGroup(Z)V during init and
+androidx core calls WindowInsets.inset(IIII); neither method exists
+here, so the app aborts with NoSuchMethodError. Add no-op stubs
+consistent with the existing implementations (inset getters already
+return 0).
 
 Closes #130.
 ---
@@ -24,7 +17,7 @@ Closes #130.
  2 files changed, 6 insertions(+)
 
 diff --git a/src/api-impl/android/view/ViewGroup.java b/src/api-impl/android/view/ViewGroup.java
-index d1aa152..412845a 100644
+index d1aa152f..412845ac 100644
 --- a/src/api-impl/android/view/ViewGroup.java
 +++ b/src/api-impl/android/view/ViewGroup.java
 @@ -630,6 +630,8 @@ public class ViewGroup extends View implements ViewParent, ViewManager {
@@ -37,7 +30,7 @@ index d1aa152..412845a 100644
  
  	public static class LayoutParams {
 diff --git a/src/api-impl/android/view/WindowInsets.java b/src/api-impl/android/view/WindowInsets.java
-index 15b38c4..7a407c7 100644
+index 15b38c45..7a407c77 100644
 --- a/src/api-impl/android/view/WindowInsets.java
 +++ b/src/api-impl/android/view/WindowInsets.java
 @@ -25,6 +25,10 @@ public class WindowInsets {

@@ -1,11 +1,11 @@
 #!/bin/sh
-# ime/scripts/tools/ime-text-input-capture.sh — IME 链路运行时取证件（客户端发出的 zwp_text_input_v3 请求 vs OSK 收到的
+# tools/ime-text-input-capture.sh — IME 链路运行时取证件（客户端发出的 zwp_text_input_v3 请求 vs OSK 收到的
 # zwp_input_method_v2 事件），供「foot 发了 enable/set_cursor_rectangle/disable，键盘侧到底收到什么」这类判定用。
 #
 # 为什么必须在**设备真会话**里跑（而不是本机 vscreen）：
 #   IME 链路 = phoc 0.46.0-1（自编，wlr_text_input_v3 + wlr_input_method_v2 中继）+ phosh + phosh-osk-stevia。
 #   headless sway（vscreen）只能证明「客户端真的发、本脚本的正则真打得到行」，证明不了 phoc 有没有中继给键盘。
-#   vscreen 那一段的做法与原始输出见 ime/archive/20261219-reports-old/ime-text-input-capture-20261202.md §②。
+#   vscreen 那一段的做法与原始输出见 reports/ime-text-input-capture-20261202.md §②。
 #
 # 纪律（硬约束，脚本按此写死）：
 #   · **不重启 phoc / phosh / 会话 / 设备**；phoc 侧只读 journal，不注入环境变量（重启才能注入 ⇒ 不做）。
@@ -17,7 +17,7 @@
 #     + 环境检查，不改变任何会话状态。
 #
 # 用法（设备上，root；脚本只写 POSIX sh，整文件 scp 到 /tmp 再跑）：
-#   scp ime/scripts/tools/ime-text-input-capture.sh root@192.168.7.1:/tmp/
+#   scp tools/ime-text-input-capture.sh root@192.168.7.1:/tmp/
 #   ssh root@192.168.7.1 'sh /tmp/ime-text-input-capture.sh --dry-run'          # 只检查，不动状态
 #   ssh -t root@192.168.7.1 'sh /tmp/ime-text-input-capture.sh --run'           # 会开窗，按提示打字/切走
 #   ssh -t root@192.168.7.1 'sh /tmp/ime-text-input-capture.sh --run --no-gtk4' # 只跑 foot（跳过 GTK4 对照）

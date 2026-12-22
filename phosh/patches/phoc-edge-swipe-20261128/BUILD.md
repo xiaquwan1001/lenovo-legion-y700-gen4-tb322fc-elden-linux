@@ -49,7 +49,7 @@ PKG_CONFIG_PATH=/tmp/wp-install/share/pkgconfig ninja -C build-host src/phoc
 ## 未做
 
 - 未跑 aarch64/chroot 交叉验证（无 root）；x86_64 内嵌 wlroots 全量链接通过已覆盖语法/链接层风险。
-- 未动 `/opt/elden` 任何目录；`build-slot take y700-elden:phoc-mr` 已 take/drop（本轮实际未占用 CPU 构建）。
+- 未动 `/opt/elden` 任何目录；`build-slot take armlinux-phosh:phoc-mr` 已 take/drop（本轮实际未占用 CPU 构建）。
 
 ## 追加：aarch64（目标架构）真编 —— 2026-11-28 父代理
 

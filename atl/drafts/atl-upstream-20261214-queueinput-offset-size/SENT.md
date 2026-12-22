@@ -22,3 +22,10 @@
 
 - 不发邮件（上游 ATL 没有邮件列表流程，走 GitLab MR）。
 - 不改 `patches-userland/atl-*` 之外的上游树；`out/atl-r96` 的构建树里 MediaCodec.java 仍是 worker 的未提交改动（不影响仓库）。
+
+## 2026-12-19 r133 维护者评审处理
+
+- julianwi 建议简化：`buffer.limit(offset + size); buffer.position(offset);`（2 行，去掉先 `limit(capacity)`）；Mis012「Looks technically correct」。
+- 已采纳并 force-push：`53bfa02c` → `c123b762`；commit message 同批按 Linux 上游标准重写；pipeline `3221264655` success。
+- 重测：`atl-func-mediacodec.sh --run --arms aosp` → PASS/decode-ok（`first_frame_ms=7`、`colors=3030`）；证据 `out/atl-reply-20261218/mediacodec/run-aosp/verdict.txt`。
+- 回帖 note `4526598676`；报告 `reports/atl-maintainer-reply-r133-20261219.md`。

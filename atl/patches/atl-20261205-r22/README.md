@@ -33,7 +33,7 @@
 ```sh
 # 应用（在新前缀源码树里）
 cd ~/.local/atl-20261205-r22/work/bionic_translation
-patch -p1 < /home/xuqianhui/y700-elden/patches-userland/atl-20261205-r22/0001-pthread-wrapper-screen-invalid-mutex-pointers.patch
+patch -p1 < "$ATL_REPO/patches-userland/atl-20261205-r22/0001-pthread-wrapper-screen-invalid-mutex-pointers.patch"   # ATL_REPO=<armlinux-atl 仓根>
 # 构建安装
 cd ~/.local/atl-20261205-r22/work/build && ninja && ninja install     # 或按 atl-p0-build.sh 的步骤 2
 # 回滚：整株丢弃新前缀，回到基线前缀

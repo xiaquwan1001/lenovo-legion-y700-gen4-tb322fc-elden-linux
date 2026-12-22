@@ -1,0 +1,18 @@
+{
+ "schema": "upstream-gate/flood/1",
+ "generated_at": "2026-12-22T01:13:30Z",
+ "forge": "gitlab",
+ "repo": "World/Phosh/stevia",
+ "login": "xuqianhui1001",
+ "my_merged_total": 1,
+ "prs_24h": 0,
+ "prs_7d": 1,
+ "comments_24h": 0,
+ "comments_7d": 10,
+ "method": "manual GitLab API: /projects/19269/merge_requests?author_username + /projects/19269/events?after=2026-12-10&per_page=100 (no pagination truncation: 1 page); comments = events action_name contains comment; merged_total = MRs state=merged (!348). upstream-gate flood gitlab path not wired (returns 2).",
+ "source_artifacts": [
+  "/projects/19269/events?after=2026-12-10",
+  "/projects/19269/merge_requests?author_username=xuqianhui1001"
+ ],
+ "note": "7d comment events: 2026-12-20 x2 (#131 publish + accept reply), 2026-12-16 x2, 2026-12-15 x6 (MR !350 review thread); 24h zero; 7d opened MR: !350 (2026-12-15)."
+}

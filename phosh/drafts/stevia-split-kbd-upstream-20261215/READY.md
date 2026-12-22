@@ -28,7 +28,7 @@ API 读不到的部分（CI、描述文字回读）怎么补。实发记录见�
 | # | 动作 | 证据 |
 |---|---|---|
 | 1 | 上游 `main` 现取（SSH `git fetch`）→ `8815209ccd967c4ea34f406e2fd44621f318b724` | `reports/artifacts/stevia-upstream-20261215/git-ls-remote.log` |
-| 2 | `tree-lease take … stevia-upstream-20261215 --sha 8815209`（独立树，未碰原工作树未提交改动） | `~/elden-cache/trees/.leases/stevia-upstream-20261215.lease` |
+| 2 | `tree-lease take … stevia-upstream-20261215 --sha 8815209`（独立树，未碰原工作树未提交改动） | `<build-cache>/trees/.leases/stevia-upstream-20261215.lease` |
 | 3 | 从 13 枚本地补丁里剥离**只含 split** 的改动（见报告 §4：去掉 zh_CN.po 翻译、去掉本机草案路径注释、补 `po/POTFILES.in`、改 `tests/test-load-layouts.c` 认 `-split` 后缀） | `0001-osk-widget-Add-split-two-thumb-layouts.patch` |
 | 4 | 单 commit `3a2176c`（`Closes: …/issues/72` + `Signed-off-by` + `Assisted-by`） | `artifacts/commit.log` |
 | 5 | aarch64 交叉构建 `meson setup` + `ninja` rc=0 / 0 warning；`meson test` 11/11 rc=0 | `artifacts/{meson-setup,ninja-build,meson-test,build-summary}.log` |
@@ -48,7 +48,7 @@ glab mr view 350 --output json | python3 -c 'import json,sys; d=json.load(sys.st
 glab ci status --branch osk-split-layouts
 
 # C) 若维护者要求改标题/正文（改 commit 时同时改描述；不要新开 MR）
-cd ~/elden-cache/trees/active/stevia-upstream-20261215
+cd <build-cache>/trees/active/stevia-upstream-20261215
 git commit --amend -F -   # 改完
 git push --force-with-lease git@gitlab.gnome.org:xuqianhui1001/stevia.git HEAD:refs/heads/osk-split-layouts
 ```

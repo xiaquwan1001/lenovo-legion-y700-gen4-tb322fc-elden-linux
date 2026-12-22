@@ -1,0 +1,38 @@
+{
+ "checked_at": "2026-12-22T01:18:37Z",
+ "issue_57": {
+  "iid": 57,
+  "title": "Add a \"DBus\" completer",
+  "state": "opened",
+  "labels": [
+   "helpwanted"
+  ],
+  "created_at": "2025-05-02T19:50:05.029Z",
+  "updated_at": "2026-12-22T01:18:37.438Z",
+  "user_notes_count": 1,
+  "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/work_items/57"
+ },
+ "notes": [
+  {
+   "id": 2544509,
+   "author": "guidog",
+   "created_at": "2025-09-09T13:43:06.671Z",
+   "system": true,
+   "body": "mentioned in issue #74"
+  },
+  {
+   "id": 2972010,
+   "author": "guidog",
+   "created_at": "2026-12-20T11:40:03.256Z",
+   "system": true,
+   "body": "mentioned in issue #131"
+  },
+  {
+   "id": 2973691,
+   "author": "xuqianhui1001",
+   "created_at": "2026-12-22T01:18:37.415Z",
+   "system": false,
+   "body": "Following the pointer from #131, a design sketch for a stevia D-Bus completer\nbackend: one service behind the existing PosCompleter vtable\n(src/pos-completer.h:42), with GetCapabilities, SetContext,\nSetSurroundingText, Process, Select and Reset. Process is request/reply\n(serial, symbol, preedit -> handled, a{sv} result) and reuses the\ninput-method-v2 surrounding text/context fields\n(protocol/input-method-unstable-v2.xml:111) and its 4000-byte limits. No new\nWayland protocol; pipe and uim stay untouched.\n\nBefore any code: is #57 the right place for this, and is that request/reply\nshape what you would accept? I can post the draft XML and DESIGN here if useful.\nAssisted-by: pi coding agent (LLM); reviewed and edited by the author."
+  }
+ ]
+}

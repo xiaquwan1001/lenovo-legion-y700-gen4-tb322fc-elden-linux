@@ -83,7 +83,7 @@ $ grep -rn "force-adaptive" /tmp/phosh-mobile-settings
 
 ## 3. phosh 侧现状：「Mark/Unmark as Mobile Friendly」到底写什么、谁消费
 
-本机源树 `/home/xuqianhui/y700-elden/build/sync-phosh-20261129`（`git log -1` = `d587ead`，
+本机源树 `<repo>/build/sync-phosh-20261129`（`git log -1` = `d587ead`，
 `Merge branch 'rel-0.59.0' into 'main'`，与 p-m-s 0.59 同代）：
 
 - **状态存哪**：`data/mobi.phosh.shell.gschema.xml:29`
@@ -227,7 +227,7 @@ web_fetch(browser, headed) …/merge_requests/2013                    → "Clien
 ## 9. 下一步（值得做的）
 
 1. 人工过一遍 §6 草稿（T79 ③ 强制），确认两个问题就是我们要问的；投递后把 URL/时间写回 `TASKS/next/T79.md` 与 `TASKS/dim/D25.md`。
-2. 若维护者选「新面板」→ 按 §5 方案 A 出 MR（届时 p-m-s 侧补丁**不含** elden 私货，可直接上游）；
+2. 若维护者选「新面板」→ 按 §5 方案 A 出 MR（届时 p-m-s 侧补丁**不含**本机私货，可直接上游）；
    若选「组里加一行」→ 方案 B，改动更小；两案后端函数相同，可先在本机实现后端再包 UI。
 3. 复验 guidog 原话：换一台能过 CAPTCHA 的环境（或 `glab` 带 token 走 api）取 `!2013` notes 原文，
    替换 §8 里"单源二手"这一行；在拿到原文前，issue 正文只说「was closed with the suggestion…」，不逐字引。

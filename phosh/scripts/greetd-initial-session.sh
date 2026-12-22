@@ -1,5 +1,5 @@
 #!/bin/sh
-# greetd-initial-session.sh — TB322FC session "path A": greetd [initial_session]
+# greetd-initial-session.sh — target device session "path A": greetd [initial_session]
 # auto-logins root and runs phosh-session directly (no phrog greeter, no PIN).
 #
 # Why: gives a REAL elogind/logind session through PAM (pam_elogind), which the
@@ -45,7 +45,7 @@ WRAPPER
 	chmod 755 "$WRAP"
 
 	cat > "$CONF" <<'CONF'
-# /etc/greetd/config.toml — TB322FC path A: auto-login root, no greeter.
+# /etc/greetd/config.toml — target device path A: auto-login root, no greeter.
 # Start: /usr/sbin/greetd -c /etc/greetd/config.toml  (LIBSEAT_BACKEND=seatd)
 # NOTE: greetd requires a [default_session]; we set it to the same session so
 # that after phosh exits the session is simply restarted (appliance-like),

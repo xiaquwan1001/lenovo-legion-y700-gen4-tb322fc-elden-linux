@@ -6,11 +6,11 @@
 在协议层**绑了几版**——phoc 的 `handle_text_input_enable()` 有「客户端版本 ≥ 2 ⇒ 直接 return」
 的门（`src/input-method-relay.c`，上游 `832125ad` 引入），v1 客户端走 enable→activate，v2 客户端
 只认 `show_input_panel`（GTK 系从来不发）。而 `zenity` 4.x 起是 **GTK4**，拿它当 GTK3 样本会把
-「v2 客户端」误记成 GTK3 行为（`device/reports/g-e3a-gtk3-text-input-upstream-20261208.md` §5.1 的矛盾 A）。
+「v2 客户端」误记成 GTK3 行为（`reports/g-e3a-gtk3-text-input-upstream-20261208.md` §5.1 的矛盾 A）。
 
 设备侧用法（窗口会真的出现在会话里 3 s；不要放进用户桌面会话时先确认）：
 
-    scp ime/scripts/tools/ime-bind-version-probe.py root@192.168.7.1:/tmp/
+    scp tools/ime-bind-version-probe.py root@192.168.7.1:/tmp/
     ssh root@192.168.7.1 '
       E="XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus"
       WD=$(ls /run/user/1001 | grep -m1 "^wayland-[0-9]*$")

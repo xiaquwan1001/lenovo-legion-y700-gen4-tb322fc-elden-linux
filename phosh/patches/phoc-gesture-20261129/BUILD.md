@@ -17,7 +17,7 @@
 ## 主机侧交叉编（已验证）
 
 ```sh
-cd /home/xuqianhui/y700-elden
+cd <repo>
 # 基线树（0.46.0 原样，git worktree @ bee85fd，已验证 == tarball）
 git -C build/phoc046-edge-swipe worktree add build/phoc-baseline-20261129 bee85fd
 cd build/phoc-baseline-20261129

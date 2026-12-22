@@ -1,6 +1,6 @@
 # phoc 本地补丁：相对指针运动喂进手势 + 拖拽延后到指针真的移动（T125，2026-12-11）
 
-> 基线源码树 = `~/elden-cache/wt/phoc-pointer-drag-r77`（`branch phoc-pointer-drag-r77`，
+> 基线源码树 = `<build-cache>/wt/phoc-pointer-drag-r77`（`branch phoc-pointer-drag-r77`，
 > 基 = `phoc-059-rebase` 的 `0edc953` + `phoc-t98-20261203/0001` + `phoc-t114-tap-r72/0001`，
 > 即**设备在役件 345d1e64… 的同一源状态**，只少了当年遗留的 `t92dbg` 调试打印）。
 > 定因与上机读数 = `reports/t125-pointer-drag-r77-20261211.md`。

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DRAFT ONLY — not sent upstream, not implemented.
+
+  This is a D-Bus introspection XML for the stevia <-> external IME engine
+  boundary described in DESIGN.md / PROTOCOL.md.
+
+  The bus name, object path, interface name and error domain are PLACEHOLDERS
+  (TBD with the upstream maintainer). They follow the repo's existing
+  mobi.phosh.osk.* schema naming only as a convenience.
+
+    bus name (tentative) : mobi.phosh.osk.Completer1
+    object path          : /mobi/phosh/osk/completer1
+    interface            : mobi.phosh.osk.Completer1
+    error domain         : mobi.phosh.osk.Completer1.Error.*
+
+  NOT a Wayland protocol: text-input-v3 and input-method-unstable-v2 already
+  define the client-facing semantics; stevia relays to/from this interface.
+-->
+<node>
+  <interface name="mobi.phosh.osk.Completer1">
+
+    <!--
+        GetCapabilities:
+        @caps: dictionary of capabilities; keys:
+          "version"           (u) protocol version, 1 for this draft
+          "composes"          (b) engine composes by itself (preedit owned by engine)
+          "surrounding-text"  (b) engine wants SetSurroundingText() calls
+          "annotations"       (b) engine returns "label"/"comment" per candidate
+        Read once after the service name appears / reappears.
+    -->
+    <method name="GetCapabilities">
+      <arg name="caps" type="a{sv}" direction="out"/>
+    </method>
+
+    <!--
+        SetContext:
+        @lang:    language (e.g. "zh")
+        @region:  region (e.g. "cn")
+        @purpose: zwp_text_input_v3 content purpose (same numbering as IMF)
+        @hints:   zwp_text_input_v3 content hint bits (same numbering as IMF)
+        Mirrors zwp_input_method_v2.content_type plus the active language.
+    -->
+    <method name="SetContext">
+      <arg name="lang" type="s" direction="in"/>
+      <arg name="region" type="s" direction="in"/>
+      <arg name="purpose" type="u" direction="in"/>
+      <arg name="hints" type="u" direction="in"/>
+    </method>
+
+    <!--
+        SetSurroundingText:
+        @text:   plain text around the cursor, excluding preedit (<= 4000 bytes)
+        @cursor: byte offset of the cursor within @text
+        @anchor: byte offset of the selection anchor within @text
+        Same semantics as zwp_input_method_v2.surrounding_text. Only sent if the
+        engine announced "surrounding-text" and the content hint is not sensitive.
+    -->
+    <method name="SetSurroundingText">
+      <arg name="text" type="s" direction="in"/>
+      <arg name="cursor" type="u" direction="in"/>
+      <arg name="anchor" type="u" direction="in"/>
+    </method>
+
+    <!--
+        Process:
+        @serial:  request id chosen by stevia; echoed back; stale replies are dropped
+        @symbol:  key symbol as stevia sees it (printable UTF-8 text such as "n",
+                  " " or "1", or KEY_BACKSPACE / KEY_ENTER); "" = refresh only
+        @preedit: stevia's current preedit (source of truth)
+        @handled: true = stevia must not apply its default key handling
+        @result:  optional keys (all optional, absent = unchanged):
+                    "preedit"       (s)   replacement preedit, "" clears it
+                    "candidates"    (aa{sv}) ordered; item keys:
+                                          "text"    (s) commit text (required)
+                                          "label"   (s) display, defaults to text
+                                          "comment" (s) optional annotation
+                    "commit"        (s)   commit via commit_string, clears preedit
+                    "delete-before" (u)   delete N bytes before committing
+                    "delete-after"  (u)   delete N bytes after committing
+        Exactly one request is in flight per stevia instance.
+    -->
+    <method name="Process">
+      <arg name="serial" type="u" direction="in"/>
+      <arg name="symbol" type="s" direction="in"/>
+      <arg name="preedit" type="s" direction="in"/>
+      <arg name="serial_out" type="u" direction="out"/>
+      <arg name="handled" type="b" direction="out"/>
+      <arg name="result" type="a{sv}" direction="out"/>
+    </method>
+
+    <!--
+        Select:
+        @serial: request id, echoed back
+        @index:  zero-based index into the candidates of the last reply
+        @handled: always false for stevia's default handling
+        @result:  same shape as Process
+        Invoked when the user taps a candidate (PosCompleter::set_selected).
+    -->
+    <method name="Select">
+      <arg name="serial" type="u" direction="in"/>
+      <arg name="index" type="u" direction="in"/>
+      <arg name="serial_out" type="u" direction="out"/>
+      <arg name="handled" type="b" direction="out"/>
+      <arg name="result" type="a{sv}" direction="out"/>
+    </method>
+
+    <!--
+        Reset:
+        Abandon the current composition (focus loss, deactivate, layout switch,
+        cursor mode, completer change). Idempotent, no reply expected.
+    -->
+    <method name="Reset">
+    </method>
+
+  </interface>
+</node>

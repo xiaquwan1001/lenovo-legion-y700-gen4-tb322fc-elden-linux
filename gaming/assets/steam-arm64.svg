@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2838"/>
+      <stop offset="0.55" stop-color="#1f4e79"/>
+      <stop offset="1" stop-color="#66c0f4"/>
+    </linearGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d7ecfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="6"/>
+  <!-- stylized piston / steam mark -->
+  <circle cx="168" cy="92" r="26" fill="url(#pad)"/>
+  <circle cx="168" cy="92" r="11" fill="#1b2838"/>
+  <path d="M92 150 L148 118" stroke="url(#pad)" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="84" cy="156" r="30" fill="url(#pad)"/>
+  <circle cx="84" cy="156" r="13" fill="#1b2838"/>
+  <!-- gamepad hint -->
+  <path d="M82 196 h92 a16 16 0 0 0 15 -11 l10 -30 a18 18 0 0 0 -30 -18 l-10 10 h-52 l-10 -10 a18 18 0 0 0 -30 18 l10 30 a16 16 0 0 0 15 11 z"
+        fill="#ffffff" fill-opacity="0.9"/>
+  <circle cx="102" cy="184" r="6" fill="#1f4e79"/>
+  <circle cx="158" cy="180" r="6" fill="#1f4e79"/>
+  <circle cx="170" cy="192" r="6" fill="#1f4e79"/>
+  <rect x="86" y="180" width="12" height="8" rx="2" fill="#1f4e79"/>
+</svg>

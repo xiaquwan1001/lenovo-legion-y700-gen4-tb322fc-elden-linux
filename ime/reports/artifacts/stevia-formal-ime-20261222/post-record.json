@@ -1,0 +1,37 @@
+{
+ "target": "World/Phosh/stevia issue #57",
+ "note_id": 2973691,
+ "note_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/issues/57#note_2973691",
+ "note_api": "https://gitlab.gnome.org/api/v4/projects/19269/issues/57/notes/2973691",
+ "created_at": "2026-12-22T01:18:37.415Z",
+ "author": "xuqianhui1001",
+ "http_post_status": 201,
+ "draft_chars": 737,
+ "draft_lines": 12,
+ "draft_sha256": "1c64856eced3d186040708d941566cb4b3563e64c1e062e7dc131cc9aa5b5730",
+ "posted_exact_equal": true,
+ "readback_exact_equal": true,
+ "receipt_before": {
+  "file": "reports/artifacts/stevia-formal-ime-20261222/receipt-stevia-57-reply.json",
+  "rc": 0,
+  "counts": {
+   "pass": 19,
+   "warn": 1,
+   "fail": 0,
+   "skip": 1
+  },
+  "draft_sha256": "1c64856eced3d186040708d941566cb4b3563e64c1e062e7dc131cc9aa5b5730"
+ },
+ "receipt_after_readback": {
+  "file": "reports/artifacts/stevia-formal-ime-20261222/receipt-stevia-57-reply-readback.json",
+  "rc": 0,
+  "counts": {
+   "pass": 20,
+   "warn": 1,
+   "fail": 0,
+   "skip": 1
+  },
+  "draft_sha256": "1c64856eced3d186040708d941566cb4b3563e64c1e062e7dc131cc9aa5b5730"
+ },
+ "record_ledger_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/issues/57#note_2973691"
+}

@@ -4,3 +4,31 @@
 - `scripts/`：Waydroid 部署/网络/代理脚本。
 - `net/` `ota/`：代理与 OTA 资源；`reference/`：参考件。
 - `pitfalls/sessions/`：踩坑；`reports/`：报告；`archive/`：归档。
+
+---
+
+## 边界 / 上游 / 溯源（吸收自 armlinux-waydroid，2026-12-22）
+
+通用 ARM Linux 上游跟进仓（冷备）：**Waydroid / Android 容器（含容器相机、传感器、触觉、音频探针）**。
+测试机可能是 Lenovo Y700（elden/TB322FC），但本仓补丁/脚本不带产品/机型特例；设备 vendor.img、OTA zip、真机镜像证据留 `xqh/y700-elden`。
+
+## 边界
+- `patches-userland/waydroid-*`（sensors UDP / haptics AIDL 等）、`patches/waydroid-camera-*`
+- `scripts/{waydroid*,wd-*,mesa-build.sh,mesa-deploy.sh,extract-mesa-libs.sh,gapps-mirror-setup.sh,wd-audio-test/*}`
+- `rootfs/debian/import-waydroid.sh`、`reference/waydroid-buildtree/*`
+- `reports/{waydroid,wd-,c1-,c3-,c4-,c5-,c6-,c10-}*`
+- 不含：`waydroid-ota/` 二进制 zip（留 y700/云盘）、`net/waydroid-proxy` 设备证据、`patches/libcamera-*`（归 `armlinux-hw-support`）、设备 vendor 镜像
+
+## 上游
+Waydroid 上游 + AOSP `hardware/interfaces` / `device/*/waydroid*`（详见各补丁 README）。
+
+## 迁移来源
+见 `MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
+**104 文件 / 56 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-waydroid（public，main 已首推）；发展轨迹概况见 `TRAJECTORY.md`。
+
+## 红线
+- 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
+- 当前 G2 主路线已切 droidloom，本仓为冷备跟进，不阻塞主线。
+
+## 文档时效
+- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` front-matter 必填字段与 active 过期；`--selftest` 用坏样本阴性自测（必红）。

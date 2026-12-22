@@ -1,0 +1,301 @@
+{
+ "main_sha": "2160702a0e47d7f1a2090071061ba2475e5bc297",
+ "baseline_sha_in_docs": "2160702a",
+ "clone": "shallow clone https://gitlab.gnome.org/World/Phosh/stevia.git @ 2160702a0e47d7f1a2090071061ba2475e5bc297 (2026-12-20T04:10:25+00:00)",
+ "checked_at": "2026-12-22T01:14Z",
+ "refs_total": 29,
+ "refs_ok": 29,
+ "refs_missing": 0,
+ "rows": [
+  {
+   "ref": "doc/phosh-osk-stevia.rst:177-185",
+   "status": "ok",
+   "file": "doc/phosh-osk-stevia.rst",
+   "line": 177,
+   "end": 185,
+   "first_line": "TEXT COMPLETION USING PIPE",
+   "last_line": "completion patterns without having to modify ``phosh-osk-stevia``",
+   "in_range": true
+  },
+  {
+   "ref": "data/mobi.phosh.osk.gschema.xml:122-131",
+   "status": "ok",
+   "file": "data/mobi.phosh.osk.gschema.xml",
+   "line": 122,
+   "end": 131,
+   "first_line": "<schema id='mobi.phosh.osk.Completers.Pipe'",
+   "last_line": "</schema>",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-completer.c:453",
+   "status": "ok",
+   "file": "src/pos-completer.c",
+   "line": 453,
+   "end": 453,
+   "first_line": "pos_completer_add_preedit (PosCompleter *self, GString *preedit, const char *symbol)",
+   "last_line": "pos_completer_add_preedit (PosCompleter *self, GString *preedit, const char *symbol)",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-completer.c:460-483",
+   "status": "ok",
+   "file": "src/pos-completer.c",
+   "line": 460,
+   "end": 483,
+   "first_line": "if (g_strcmp0 (symbol, \"KEY_BACKSPACE\") == 0 && preedit->len) {",
+   "last_line": "}",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-input-surface.c:443-468",
+   "status": "ok",
+   "file": "src/pos-input-surface.c",
+   "line": 443,
+   "end": 468,
+   "first_line": "static void",
+   "last_line": "}",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-completer.h:61-70",
+   "status": "ok",
+   "file": "src/pos-completer.h",
+   "line": 61,
+   "end": 70,
+   "first_line": "* PosCompleterInterface::set_selected:",
+   "last_line": "gboolean       (*set_selected) (PosCompleter *self, const char *selected);",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-completer.h:44-88",
+   "status": "ok",
+   "file": "src/pos-completer.h",
+   "line": 44,
+   "end": 88,
+   "first_line": "GTypeInterface parent_iface;",
+   "last_line": "};",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-input-surface.c:1539-1560",
+   "status": "ok",
+   "file": "src/pos-input-surface.c",
+   "line": 1539,
+   "end": 1560,
+   "first_line": "on_im_surrounding_text_changed (PosInputSurface *self, GParamSpec *pspec, PosInputMethod *im)",
+   "last_line": "self->surround_before,",
+   "in_range": true
+  },
+  {
+   "ref": "src/completers/pos-completer-pipe.c:378-384",
+   "status": "ok",
+   "file": "src/completers/pos-completer-pipe.c",
+   "line": 378,
+   "end": 384,
+   "first_line": "pos_completer_pipe_interface_init (PosCompleterInterface *iface)",
+   "last_line": "}",
+   "in_range": true
+  },
+  {
+   "ref": "src/completers/pos-completer-pipe.c:350-372",
+   "status": "ok",
+   "file": "src/completers/pos-completer-pipe.c",
+   "line": 350,
+   "end": 372,
+   "first_line": "",
+   "last_line": "self);",
+   "in_range": true
+  },
+  {
+   "ref": "doc/phosh-osk-stevia.rst:177-196",
+   "status": "ok",
+   "file": "doc/phosh-osk-stevia.rst",
+   "line": 177,
+   "end": 196,
+   "first_line": "TEXT COMPLETION USING PIPE",
+   "last_line": "",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-completer.c:453-486",
+   "status": "ok",
+   "file": "src/pos-completer.c",
+   "line": 453,
+   "end": 486,
+   "first_line": "pos_completer_add_preedit (PosCompleter *self, GString *preedit, const char *symbol)",
+   "last_line": "}",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-completer.c:460-465",
+   "status": "ok",
+   "file": "src/pos-completer.c",
+   "line": 460,
+   "end": 465,
+   "first_line": "if (g_strcmp0 (symbol, \"KEY_BACKSPACE\") == 0 && preedit->len) {",
+   "last_line": "g_string_truncate (preedit, preedit->len - n);",
+   "in_range": true
+  },
+  {
+   "ref": "src/pos-input-surface.c:452-461",
+   "status": "ok",
+   "file": "src/pos-input-surface.c",
+   "line": 452,
+   "end": 461,
+   "first_line": "lookup = pos_completer_lookup_completion (self->completer, completion);",
+   "last_line": "if (pos_completer_set_selected (self->completer, completion) == FALSE)",
+   "in_range": true
+  },
+  {
+   "ref": "src/completers/pos-completer-pipe.c:363-372",
+   "status": "ok",
+   "file": "src/completers/pos-completer-pipe.c",
+   "line": 363,
+   "end": 372,
+   "first_line": "if (self->proc == NULL) {",
+   "last_line": "self);",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:1489-1534",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 1489,
+   "end": 1534,
+   "first_line": "on_im_purpose_changed (PosInputSurface *self, GParamSpec *pspec, PosInputMethod *im)",
+   "last_line": "pos_input_surface_set_completion_enabled (self, enable);",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:2580",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 2580,
+   "end": 2580,
+   "first_line": "return (pos_input_method_get_purpose (self->input_method) == POS_INPUT_METHOD_PURPOSE_NORMAL);",
+   "last_line": "return (pos_input_method_get_purpose (self->input_method) == POS_INPUT_METHOD_PURPOSE_NORMAL);",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:1539-1560",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 1539,
+   "end": 1560,
+   "first_line": "on_im_surrounding_text_changed (PosInputSurface *self, GParamSpec *pspec, PosInputMethod *im)",
+   "last_line": "self->surround_before,",
+   "in_range": true
+  },
+  {
+   "ref": "protocol/input-method-unstable-v2.xml:111-146",
+   "status": "ok",
+   "file": "protocol/input-method-unstable-v2.xml",
+   "line": 111,
+   "end": 146,
+   "first_line": "<event name=\"surrounding_text\">",
+   "last_line": "</event>",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:591-637",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 591,
+   "end": 637,
+   "first_line": "",
+   "last_line": "",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:481-495",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 481,
+   "end": 495,
+   "first_line": "on_completer_preedit_changed (PosInputSurface *self)",
+   "last_line": "",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:498-506",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 498,
+   "end": 506,
+   "first_line": "on_completer_completions_changed (PosInputSurface *self)",
+   "last_line": "",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:443-468",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 443,
+   "end": 468,
+   "first_line": "static void",
+   "last_line": "}",
+   "in_range": true
+  },
+  {
+   "ref": "pos-completer.c:150-165",
+   "status": "ok",
+   "file": "pos-completer.c",
+   "line": 150,
+   "end": 165,
+   "first_line": "* PosCompleter::commit-string:",
+   "last_line": "3,",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-method.c:521",
+   "status": "ok",
+   "file": "pos-input-method.c",
+   "line": 521,
+   "end": 521,
+   "first_line": "pos_input_method_send_string (PosInputMethod *self, const char *string, gboolean commit)",
+   "last_line": "pos_input_method_send_string (PosInputMethod *self, const char *string, gboolean commit)",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-method.c:557",
+   "status": "ok",
+   "file": "pos-input-method.c",
+   "line": 557,
+   "end": 557,
+   "first_line": "pos_input_method_delete_surrounding_text (PosInputMethod *self,",
+   "last_line": "pos_input_method_delete_surrounding_text (PosInputMethod *self,",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:535-550",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 535,
+   "end": 550,
+   "first_line": "pos_input_surface_submit_current_preedit (PosInputSurface *self)",
+   "last_line": "}",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:1514-1528",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 1514,
+   "end": 1528,
+   "first_line": "on_im_hint_changed (PosInputSurface *self, GParamSpec *pspec, PosInputMethod *im)",
+   "last_line": "g_debug (\"Hint changed: 0x%.2x\", pos_input_method_get_hint (im));",
+   "in_range": true
+  },
+  {
+   "ref": "pos-input-surface.c:460",
+   "status": "ok",
+   "file": "pos-input-surface.c",
+   "line": 460,
+   "end": 460,
+   "first_line": "/* Some completers like uim need more control than just submitting the selection */",
+   "last_line": "/* Some completers like uim need more control than just submitting the selection */",
+   "in_range": true
+  }
+ ]
+}

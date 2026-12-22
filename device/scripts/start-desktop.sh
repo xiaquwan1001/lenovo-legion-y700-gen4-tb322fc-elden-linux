@@ -1,5 +1,5 @@
 #!/bin/sh
-# start-desktop.sh — Phosh (Wayland) desktop on the TB322FC panel.
+# start-desktop.sh — Phosh (Wayland) desktop on the target device panel.
 #
 # Runs on the persistent (disk) root only; /init launches it when
 # $on_initramfs = 0 (i.e. root is /dev/sde79). Installed at

@@ -1,0 +1,10 @@
+{
+ "schema": "upstream-gate/channel/1",
+ "generated_at": "2026-12-22T01:10:54Z",
+ "forge": "gitlab",
+ "repo": "World/Phosh/stevia",
+ "archived": false,
+ "issues_enabled": true,
+ "pulls_enabled": true,
+ "permissions": {}
+}

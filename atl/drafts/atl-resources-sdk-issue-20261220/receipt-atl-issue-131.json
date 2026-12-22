@@ -1,0 +1,125 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-20T10:49:34Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "issue",
+ "repo": "android_translation_layer/android_translation_layer",
+ "draft": "body-atl-issue.md",
+ "draft_sha256": "ad2454127269dc24ed2922268f30ba23989af1bf13535785053957bf169ae407",
+ "inputs_sha256": "ad2454127269dc24ed2922268f30ba23989af1bf13535785053957bf169ae407",
+ "ttl_until": "2026-12-20T14:49:34Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 17,
+  "warn": 2,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "android_translation_layer/android_translation_layer 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：api-impl: Build.RESOURCES_SDK_INT / AssetManager resource qualifiers"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：apps with -vNN resources crash with ResourcesNotFoundException when minSdk is lower than targetSdk"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：Build.java:134-153, AssetManager.java:130"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重通过（4 组同义词 / state=all / 全历史 / issue+PR / 分支）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（12 行 / 1196 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line，register/hex，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui1001"
+  },
+  {
+   "id": "U16",
+   "level": "WARN",
+   "msg": "--env/正文未看到版本号、commit、OS/设备等环境线索"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：flower_finder before: ResourcesNotFoundException x8 + Fatal signal 6, window 1 colour; wi…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

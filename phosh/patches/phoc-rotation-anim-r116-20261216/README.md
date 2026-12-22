@@ -49,7 +49,7 @@
 
 ```sh
 # 以 r96+0001..0003 为基座打上本补丁后，沿用 r113 README 的免密入口
-sudo -n /usr/local/sbin/elden-chroot-build /tmp/r116-phoc-src --name t136-rotation-anim-r116 \
+sudo -n /usr/local/sbin/<chroot-build-wrapper> /tmp/r116-phoc-src --name t136-rotation-anim-r116 \
   --subprojects-from /opt/elden/arm64-sid/build-phoc-src0580/phoc -- \
   -Dbuildtype=release -Dembed-wlroots=enabled -Dgtk_doc=false -Dman=false \
   -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled

@@ -1,5 +1,5 @@
 #!/bin/sh
-# setup-session-greetd.sh — switch the TB322FC Alpine session between the
+# setup-session-greetd.sh — switch the target device Alpine session between the
 # legacy ad-hoc `phosh-session` loop and greetd+phrog+elogind (the
 # postmarketOS 25.12 model).  Idempotent.  Run on the device (persistent
 # root) as root, from a directory that also holds start-desktop.sh.

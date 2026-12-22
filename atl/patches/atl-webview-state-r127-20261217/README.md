@@ -41,9 +41,9 @@ App 调用即 `NoSuchMethodError`（本轮基线臂实测 8 条 = 4 访问器 ×
 ## 重放
 
 ```bash
-cd /home/xuqianhui/y700-elden
+cd "$(git rev-parse --show-toplevel)"   # 在 armlinux-atl 仓根执行
 bash scripts/atl-webview-state.sh --self-test                                                        # 43/43 含 NEG
-slots run y700-elden:ATL-state-r127 --jobs 8 -- bash scripts/atl-webview-state.sh --build-prefix     # 只装 api-impl.jar
+slots run <slot>:ATL-state-r127 --jobs 8 -- bash scripts/atl-webview-state.sh --build-prefix     # 只装 api-impl.jar；<slot> = 宿主 build-slot 名
 bash scripts/atl-webview-state.sh --build                                                            # 两枚探针 APK
 timeout -k 20 400 bash scripts/atl-webview-state.sh --run -t 40                                      # 三臂 → rc=0
 ```

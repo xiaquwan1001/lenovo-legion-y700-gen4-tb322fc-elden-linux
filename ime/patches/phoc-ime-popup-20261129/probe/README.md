@@ -14,7 +14,7 @@ attach 棋盘 buffer（320×96，品红/绿）→ commit。收到 SIGTERM 干净
               # libwayland-client.so.0 + libc）
 ```
 
-构建前 `build-slot take y700-elden:popup-probe --jobs 2`，退出时按槽位 id `drop`。
+构建前 `build-slot take armlinux-phosh:popup-probe --jobs 2`，退出时按槽位 id `drop`。
 
 ## 上机命令（设备 root@192.168.7.1）
 

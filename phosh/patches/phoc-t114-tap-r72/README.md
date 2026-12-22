@@ -1,6 +1,6 @@
 # phoc T114 本地补丁：输入法 activate 只在「tap」上发，拖拽滚动不再弹 OSK（2026-12-10）
 
-> 基线源码树 = `~/elden-cache/wt/phoc-059-rebase-20261202`（phoc **v0.59.0** + 在役本地补丁，HEAD `0edc953`，
+> 基线源码树 = `<build-cache>/wt/phoc-059-rebase-20261202`（phoc **v0.59.0** + 在役本地补丁，HEAD `0edc953`，
 > `git diff --stat` 基线 = 4 文件/99 行）。
 > 前置补丁 = `../phoc-t98-20261203/0001-input-method-activate-on-press.patch`（本补丁是它**之后**的增量，不替代它）。
 > 定因 = `reports/ux-ime-line-r72-20261210.md` §① 第 1 行 / §② 第 1 条；本轮落地报告 = `reports/phoc-t114-tap-r72-20261210.md`。
@@ -37,10 +37,10 @@ T98 让 phoc 在**按到「输入法已启用」的 surface** 时重发 `activat
 ## 4 落法 / 编译
 
 ```sh
-cd ~/elden-cache/wt/phoc-059-rebase-20261202
-git apply --check /home/xuqianhui/y700-elden/patches-userland/phoc-t114-tap-r72/0001-cursor-only-activate-im-on-tap.patch  # rc=0
+cd <build-cache>/wt/phoc-059-rebase-20261202
+git apply --check <repo>/patches-userland/phoc-t114-tap-r72/0001-cursor-only-activate-im-on-tap.patch  # rc=0
 git apply        …同路径…
-export ELDEN_AARCH64_SYSROOT=/home/xuqianhui/y700-elden/out/sysroot-sid-arm64
+export ELDEN_AARCH64_SYSROOT=<repo>/out/sysroot-sid-arm64
 ninja -C /tmp/phoc059-abi21-build -j8      # 7/7，rc=0，0 warning（只重编 cursor.c + 重链）
 patchelf --set-rpath '$ORIGIN:/opt/elden-phoc-059' src/phoc
 ```

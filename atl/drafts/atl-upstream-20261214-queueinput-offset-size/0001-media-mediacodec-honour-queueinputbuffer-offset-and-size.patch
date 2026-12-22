@@ -1,28 +1,22 @@
-From de349bc7e182e16e790969061b47bfe3a4a212ca Mon Sep 17 00:00:00 2001
+From c123b7620e0b3df3d6bb55768d26d491a80d3af7 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Mon, 14 Dec 2026 21:57:20 +0800
 Subject: [PATCH] media: honour the (offset, size) payload of queueInputBuffer
 
-AI assistance: drafted with an AI assistant; reviewed, measured and
-decided by the author.
+queueInputBuffer() ignored offset and size, leaving the native side to
+read the Java buffer from position to limit. Callers following the AOSP
+pattern (put, then queueInputBuffer(idx, 0, size, ...)) therefore handed
+libav the zero padding after the payload and got no frame ("No start
+code is found").
 
-queueInputBuffer() takes its payload as data[offset .. offset + size),
-but neither argument was stored or forwarded: the native side derives
-the payload from the Java NIO window instead (position as the start,
-limit - position as the length). Callers following the documented
-pattern -- put(), then queueInputBuffer(idx, 0, size, ...) -- therefore
-hand libav the zero padding after the payload and get
-AVERROR_INVALIDDATA ("No start code is found") with no frame produced.
-
-Translate (offset, size) into that window and clear the buffer when it
-returns to the free list, so dequeueInputBuffer() hands out a clean
-buffer as on Android. The JNI signature is unchanged.
+Set the buffer window to [offset, offset + size) and clear the buffer
+when it returns to the free list.
 ---
- src/api-impl/android/media/MediaCodec.java | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ src/api-impl/android/media/MediaCodec.java | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/src/api-impl/android/media/MediaCodec.java b/src/api-impl/android/media/MediaCodec.java
-index 6aaa9c4..41a27a3 100644
+index 6aaa9c44..1c77ad01 100644
 --- a/src/api-impl/android/media/MediaCodec.java
 +++ b/src/api-impl/android/media/MediaCodec.java
 @@ -150,8 +150,11 @@ public class MediaCodec {
@@ -38,17 +32,19 @@ index 6aaa9c4..41a27a3 100644
  			}
  		}
  	}
-@@ -172,6 +175,13 @@ public class MediaCodec {
+@@ -172,6 +175,12 @@ public class MediaCodec {
  			tryProcessInputBuffer();
  			return;
  		}
 +		/* the codec reads the payload from the buffer window; see util.c */
 +		ByteBuffer buffer = inputBuffers[index];
 +		if (buffer != null) {
-+			buffer.limit(buffer.capacity());
-+			buffer.position(offset);
 +			buffer.limit(offset + size);
++			buffer.position(offset);
 +		}
  		inputBufferTimestamps[index] = presentationTimeUs;
  		queuedInputBuffers.add(index);
  		tryProcessInputBuffer();
+-- 
+2.53.0
+

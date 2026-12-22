@@ -1,0 +1,20 @@
+[#680e8c 0B/0B CN:1 DL:0B]
+[#680e8c 0B/0B CN:1 DL:0B]
+[#680e8c 0B/0B CN:1 DL:0B]
+[#680e8c 0B/0B CN:1 DL:0B]
+[#680e8c 0B/0B CN:1 DL:0B]
+
+12/17 23:49:04 [[1;31mERROR[0m] CUID#7 - Download aborted. URI=https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-19/GE-Proton11-19-aarch64.tar.gz
+Exception: [AbstractCommand.cc:351] errorCode=1 URI=https://release-assets.githubusercontent.com/github-production-release-asset/161428437/9c83911a-1efd-4893-8d04-76186e93e92b?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T16%3A37%3A19Z&rscd=attachment%3B+filename%3DGE-Proton11-19-aarch64.tar.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T15%3A36%3A22Z&ske=2026-12-17T16%3A37%3A19Z&sks=b&skv=2018-11-09&sig=F2d8LjdDZs5M%2B4IWiJ2IehndaEPUU47wkRwBzBngroc%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzUyNjEzOSwibmJmIjoxNzk3NTIyNTM5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.5LHMiUcfY7bYku0rZnNbDSahRb6aUV0YpmzWwxER970&response-content-disposition=attachment%3B%20filename%3DGE-Proton11-19-aarch64.tar.gz&response-content-type=application%2Foctet-stream
+  -> [SocketCore.cc:1019] errorCode=1 SSL/TLS handshake failure: TLS 链接非正常地终止了。
+
+下载结果：
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+680e8c|ERR |       0B/s|/home/xuqianhui1001/g3-steam/dl/GE-Proton11-19-aarch64.tar.gz
+
+状态标识：
+(ERR):发生错误。
+
+传输重启后 aria2 可继续该下载。
+如果发生任何错误，请参阅日志文件。详细信息见帮助/手册页面中的“-l”选项。

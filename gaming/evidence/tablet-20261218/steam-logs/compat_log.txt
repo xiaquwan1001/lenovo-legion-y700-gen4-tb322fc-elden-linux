@@ -1,0 +1,49 @@
+
+
+[2026-12-17 23:56:51] Client version: 1792618285
+[2026-12-17 23:56:51] Mapping AppID 0 to tool "proton_experimental" with priority 75
+[2026-12-17 23:56:51] Processing local tool list at /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../compatibilitytools.d/proton-cachyos-11.0-20261205-base-8-g043733bd-arm64/compatibilitytool.vdf...
+[2026-12-17 23:56:51] Registering tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64, AppID 0
+[2026-12-17 23:56:51] Loaded manifest for tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64.
+
+
+[2026-12-18 00:03:54] Client version: 1792618285
+[2026-12-18 00:03:54] Mapping AppID 0 to tool "proton_experimental" with priority 75
+[2026-12-18 00:03:54] Processing local tool list at /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../compatibilitytools.d/proton-cachyos-11.0-20261205-base-8-g043733bd-arm64/compatibilitytool.vdf...
+[2026-12-18 00:03:54] Registering tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64, AppID 0
+[2026-12-18 00:03:54] Loaded manifest for tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64.
+
+
+[2026-12-18 00:08:01] Client version: 1792618285
+[2026-12-18 00:08:01] Mapping AppID 0 to tool "proton_experimental" with priority 75
+[2026-12-18 00:08:01] Processing local tool list at /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../compatibilitytools.d/proton-cachyos-11.0-20261205-base-8-g043733bd-arm64/compatibilitytool.vdf...
+[2026-12-18 00:08:01] Registering tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64, AppID 0
+[2026-12-18 00:08:01] Loaded manifest for tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64.
+
+
+[2026-12-18 00:10:41] Client version: 1792618285
+[2026-12-18 00:10:41] Mapping AppID 0 to tool "proton_experimental" with priority 75
+[2026-12-18 00:10:42] Processing local tool list at /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../compatibilitytools.d/proton-cachyos-11.0-20261205-base-8-g043733bd-arm64/compatibilitytool.vdf...
+[2026-12-18 00:10:42] Registering tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64, AppID 0
+[2026-12-18 00:10:42] Loaded manifest for tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64.
+
+
+[2026-12-18 00:15:02] Client version: 1792618285
+[2026-12-18 00:15:02] Mapping AppID 0 to tool "proton_experimental" with priority 75
+[2026-12-18 00:15:02] Processing local tool list at /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../compatibilitytools.d/proton-cachyos-11.0-20261205-base-8-g043733bd-arm64/compatibilitytool.vdf...
+[2026-12-18 00:15:02] Registering tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64, AppID 0
+[2026-12-18 00:15:02] Loaded manifest for tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64.
+
+
+[2026-12-18 00:35:57] Client version: 1792618285
+[2026-12-18 00:35:57] Mapping AppID 0 to tool "proton_experimental" with priority 75
+[2026-12-18 00:35:57] Processing local tool list at /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../compatibilitytools.d/proton-cachyos-11.0-20261205-base-8-g043733bd-arm64/compatibilitytool.vdf...
+[2026-12-18 00:35:57] Registering tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64, AppID 0
+[2026-12-18 00:35:57] Loaded manifest for tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64.
+
+
+[2026-12-18 00:38:43] Client version: 1792618285
+[2026-12-18 00:38:43] Mapping AppID 0 to tool "proton_experimental" with priority 75
+[2026-12-18 00:38:43] Processing local tool list at /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../compatibilitytools.d/proton-cachyos-11.0-20261205-base-8-g043733bd-arm64/compatibilitytool.vdf...
+[2026-12-18 00:38:43] Registering tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64, AppID 0
+[2026-12-18 00:38:43] Loaded manifest for tool proton-cachyos-11.0-20261205-base-8-g043733bd-arm64.

@@ -1,7 +1,7 @@
 # phosh T115 二阶：键盘展开概览时焦点落「窗口切换面」而不是搜索框
 
 补丁 = `0001-home-focus-app-switcher-not-app-search.patch`（3 文件 / +41−6）。
-源树 = `~/elden-cache/build/sync-phosh-20261129`（phosh 0.59.0，`rel-0.59.0` @ `d587ead`）。
+源树 = `<build-cache>/build/sync-phosh-20261129`（phosh 0.59.0，`rel-0.59.0` @ `d587ead`）。
 产物 / 部署 / 回滚 / 人肉验收 = `reports/phosh-alt-tab-r72-20261210.md`、`out/phosh-T115-alt-tab-r72/`。
 
 ## 为什么

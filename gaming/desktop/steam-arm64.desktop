@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Steam
+Comment=Steam (ARM64 client + Proton ARM64; see docs/STEAM-PROTON.md)
+Exec=steam-arm64
+Icon=steam-arm64
+Terminal=false
+Categories=Game;
+StartupNotify=false
+StartupWMClass=steam

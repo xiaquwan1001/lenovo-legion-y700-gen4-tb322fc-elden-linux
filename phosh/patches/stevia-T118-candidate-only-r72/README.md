@@ -1,7 +1,7 @@
 # stevia T118(4b)「隐藏键盘区、只保留候选栏」（第七十二轮 lane I，2026-12-10）
 
 > 基线 = 上一层补丁集 `../stevia-t116-t117-r72/`（v0.59.0 + 01–13 + 14/15），
-> 源树 `/home/xuqianhui/elden-cache/wt/stevia-rebase-20261202`。
+> 源树 `<build-cache>/wt/stevia-rebase-20261202`。
 > 定因来源 = `reports/ux-ime-line-r72-20261210.md` §②4b（`PosCompletionBar` 与 `deck` 是同一 layer surface 的两个兄弟；
 > exclusive-zone 跟 `height` 走），本轮逐行重核，行号以 `reports/stevia-candidate-only-r72-20261210.md` 为准。
 

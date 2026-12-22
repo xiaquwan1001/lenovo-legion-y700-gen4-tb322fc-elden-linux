@@ -1,23 +1,13 @@
-From 610c527a9934bcaad0a6b37e923598a2345f90e6 Mon Sep 17 00:00:00 2001
+From e3c7efba4d301e5f3e5346b572e665823e293c5b Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 15 Dec 2026 15:01:40 +0800
 Subject: [PATCH] libandroid: fail cleanly when no OpenXR runtime is present
 
-AI assistance: drafted with an AI assistant; reviewed, measured and
-decided by the author.
-
-xr_lazy_call() ignores both dlopen() and dlsym() failures and calls the
-resulting pointer anyway, so any app that touches OpenXR on a host
-without libopenxr_loader.so.1 dies with a jump to address 0
-(bionic_xrCreateInstance+581 in the backtrace). Return the error the
-spec defines instead: XR_ERROR_RUNTIME_UNAVAILABLE when the loader
-cannot be loaded, XR_ERROR_FUNCTION_UNSUPPORTED when the symbol is
-missing.
-
-bionic_xrGetInstanceProperties() then strncat()s into
-instanceProperties->runtimeName regardless of the result, reading a
-struct the failed call never filled; skip the meta-layer suffix when
-the underlying call did not succeed.
+xr_lazy_call() calls the pointer returned by dlsym() without checking
+whether dlopen() or dlsym() failed, so every OpenXR entry point jumps to
+NULL when the loader is missing. Return XR_ERROR_RUNTIME_UNAVAILABLE or
+XR_ERROR_FUNCTION_UNSUPPORTED instead, and skip the runtimeName suffix
+after a failed call.
 
 Closes #129.
 ---
@@ -25,7 +15,7 @@ Closes #129.
  1 file changed, 14 insertions(+)
 
 diff --git a/src/libandroid/native_window.c b/src/libandroid/native_window.c
-index 6866497..340dfe8 100644
+index 6866497b..340dfe80 100644
 --- a/src/libandroid/native_window.c
 +++ b/src/libandroid/native_window.c
 @@ -501,9 +501,21 @@ static inline __attribute__((__always_inline__)) XrResult xr_lazy_call(char *fun

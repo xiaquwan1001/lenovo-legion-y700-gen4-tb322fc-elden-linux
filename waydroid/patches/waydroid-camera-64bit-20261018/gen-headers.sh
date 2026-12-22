@@ -4,7 +4,7 @@
 # interfaces that merely re-declare an earlier version's interface).
 set -u
 cd "$(dirname "$0")"
-P=/home/xuqianhui/.local/hidlgen
+P=${HIDLGEN_DIR:-${HOME}/.local/hidlgen}
 export LD_LIBRARY_PATH=$P/usr/lib/x86_64-linux-gnu/android:$P/usr/lib/x86_64-linux-gnu
 HG=$P/usr/bin/hidl-gen
 ROOTS=(-r android.hardware:hw-interfaces -r android.hidl:libhidl/transport)

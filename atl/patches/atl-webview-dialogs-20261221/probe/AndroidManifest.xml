@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WebChromeClient JS 对话框（onJsAlert / onJsConfirm / onJsPrompt）判据探针的最小 manifest
+  （第 132 轮）。无资源、无权限、无服务：整枚 APK = 本 manifest + 一枚 classes.dex。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.example.atldialogprobe">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="29" />
+    <application android:label="atl-dialog-probe">
+        <activity android:name=".DialogProbeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

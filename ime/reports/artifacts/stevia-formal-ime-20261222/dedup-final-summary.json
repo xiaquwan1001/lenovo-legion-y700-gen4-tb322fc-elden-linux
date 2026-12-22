@@ -1,0 +1,53 @@
+{
+ "source": "dedup-stevia-57.json",
+ "keywords": [
+  "completer",
+  "dbus",
+  "surrounding text",
+  "candidate",
+  "selection",
+  "preedit",
+  "chinese",
+  "cjk",
+  "input method"
+ ],
+ "state": "all",
+ "all_time": true,
+ "stevia": {
+  "unique_total": 97,
+  "issues": {
+   "total": 47,
+   "opened": 20,
+   "closed": 27
+  },
+  "merge_requests": {
+   "total": 50,
+   "opened": 3,
+   "merged": 43,
+   "closed": 4
+  },
+  "target_issue_57": "opened, helpwanted, 0 human notes (2 system mention notes)",
+  "other_related_lineage": [
+   "#131 closed (pipe selection)",
+   "#74 closed (ibus/fcitx5 Chinese)",
+   "!343 opened (Fcitx5 backend)",
+   "#108/#109 (Chinese completion/candidate expand)",
+   "#20/#23/#28/#29/#32/#38/#30/#48/#113/#119/#127"
+  ],
+  "no_duplicate_new_issue_target": true
+ },
+ "neighbor_repos": {
+  "phoc": {
+   "total": 85,
+   "relevant_hits": 12
+  },
+  "phosh": {
+   "total": 291,
+   "relevant_hits": 22
+  },
+  "wayland-protocols": {
+   "total": 176,
+   "relevant_hits": 28
+  }
+ }
+}

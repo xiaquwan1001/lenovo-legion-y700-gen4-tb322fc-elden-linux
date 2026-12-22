@@ -16,7 +16,7 @@
 - 不新增 gschema key；不动 phoc；Esc/Alt+F4 属 phoc 上游缺能力，本轮不做（见 `TASKS/next/T120.md`）。
 
 ## 基线
-补丁基于 `~/elden-cache/build/sync-phosh-20261129`（phosh 0.59.0 + 本仓 T115 等未提交工作树改动，
+补丁基于 `<build-cache>/build/sync-phosh-20261129`（phosh 0.59.0 + 本仓 T115 等未提交工作树改动，
 即 r73 设备构建源）。因该共享树在并发 lane 下被反复还原，编译/判据改用私有副本
 `out/phosh-t120-r73/src/`（同一基线 rsync + 本补丁）。
 
@@ -30,7 +30,7 @@ git apply -R patches-userland/phosh-T120-drag-r73/0001-*.patch   # 在 phosh git
 
 ## 验证
 - `git apply --check` / `patch -p1 --dry-run` 对基线通过（本目录补丁，干净基线副本实测）。
-- 编译：`sudo -n /usr/local/sbin/elden-chroot-build out/phosh-t120-r73/src --name phosh-t120
+- 编译：`sudo -n /usr/local/sbin/<chroot-build-wrapper> out/phosh-t120-r73/src --name phosh-t120
   -- -Dtests=false -Dintrospection=false -Dman=false -Dgtk_doc=false -Dvapi=false
   -Dbindings-lib=false -Dphoc_tests=disabled` ⇒ 718/718，`RESULT: PASS`。
 - 判据：`scripts/t120-drag-probe.sh --check` / `--selftest`（三态退出码）。

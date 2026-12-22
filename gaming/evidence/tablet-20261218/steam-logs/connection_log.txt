@@ -1,0 +1,79 @@
+
+
+[2026-12-17 23:56:51] Client version: 1792618285
+[2026-12-17 23:56:51] Connectivity test: Starting test, fetching 'http://steamconnecttest.com/204'
+[2026-12-17 23:56:51] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-17 23:56:52] Connectivity test (203.69.141.18:80 (203.69.141.18:80)): OK!
+[2026-12-17 23:56:52] Connectivity test: result=Connected (since 0.0s ago), prev=Unknown, in progress=0
+[2026-12-17 23:56:52] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:a:100::f]:80 ([2404:3fc0:a:100::f]:80)) - SUCCESS
+[2026-12-17 23:56:52] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:a:100::f]:80 ([2404:3fc0:a:100::f]:80)) - server indicated we are using ipv6, external address = '2001:da8:d800:508c:c86a:acc4:b0dc:a92d'
+[2026-12-17 23:56:52] IPv6 UDP connectivity test (ipv6check-udp.steamserver.net / [2404:3fc0:a:100::f]:27019) - SUCCESS
+[2026-12-17 23:58:59] [Logged Off, 0, 0] [U:1:0] ResetVoiceRecording() (was recording: 0) (last get voice time: 1797523139 seconds ago)
+[2026-12-17 23:58:59] [Logged Off, 0, 0] [U:1:0] Log session ended
+
+
+[2026-12-18 00:03:54] Client version: 1792618285
+[2026-12-18 00:03:54] Connectivity test: Starting test, fetching 'http://steamconnecttest.com/204'
+[2026-12-18 00:03:54] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-18 00:03:54] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:2:101::671c:3699]:80 ([2404:3fc0:2:101::671c:3699]:80)) - SUCCESS
+[2026-12-18 00:03:54] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:2:101::671c:3699]:80 ([2404:3fc0:2:101::671c:3699]:80)) - server indicated we are using ipv6, external address = '2001:da8:d800:508c:c86a:acc4:b0dc:a92d'
+[2026-12-18 00:03:54] IPv6 UDP connectivity test (ipv6check-udp.steamserver.net / [2404:3fc0:2:101::671c:3695]:27019) - SUCCESS
+[2026-12-18 00:03:54] Connectivity test (203.69.141.18:80 (203.69.141.18:80)): OK!
+[2026-12-18 00:03:54] Connectivity test: result=Connected (since 0.0s ago), prev=Unknown, in progress=0
+[2026-12-18 00:06:55] [Logged Off, 0, 0] [U:1:0] ResetVoiceRecording() (was recording: 0) (last get voice time: 1797523615 seconds ago)
+[2026-12-18 00:06:55] [Logged Off, 0, 0] [U:1:0] Log session ended
+
+
+[2026-12-18 00:08:01] Client version: 1792618285
+[2026-12-18 00:08:01] Connectivity test: Starting test, fetching 'http://steamconnecttest.com/204'
+[2026-12-18 00:08:01] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-18 00:08:02] Connectivity test (203.69.141.18:80 (127.0.0.1:7890)): OK!
+[2026-12-18 00:08:02] Connectivity test: result=Connected (since 0.0s ago), prev=Unknown, in progress=0
+[2026-12-18 00:08:02] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:2:101::671c:3697]:80 (127.0.0.1:7890)) - SUCCESS
+[2026-12-18 00:08:02] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:2:101::671c:3697]:80 (127.0.0.1:7890)) - server indicated we are using ipv6, external address = '2406:da18:6c1:d100:95d3:1800:e944:8025'
+[2026-12-18 00:08:02] IPv6 UDP connectivity test (ipv6check-udp.steamserver.net / [2404:3fc0:a:100::10]:27019) - SUCCESS
+
+
+[2026-12-18 00:10:41] Client version: 1792618285
+[2026-12-18 00:10:41] Connectivity test: Starting test, fetching 'http://steamconnecttest.com/204'
+[2026-12-18 00:10:41] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-18 00:10:42] Connectivity test (203.69.141.24:80 (203.69.141.24:80)): OK!
+[2026-12-18 00:10:42] Connectivity test: result=Connected (since 0.0s ago), prev=Unknown, in progress=0
+[2026-12-18 00:10:42] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:a:100::a]:80 ([2404:3fc0:a:100::a]:80)) - SUCCESS
+[2026-12-18 00:10:42] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:a:100::a]:80 ([2404:3fc0:a:100::a]:80)) - server indicated we are using ipv6, external address = '2001:da8:d800:508c:c86a:acc4:b0dc:a92d'
+[2026-12-18 00:10:42] IPv6 UDP connectivity test (ipv6check-udp.steamserver.net / [2404:3fc0:a:100::10]:27019) - SUCCESS
+[2026-12-18 00:11:24] [Logged Off, 0, 0] [U:1:0] ResetVoiceRecording() (was recording: 0) (last get voice time: 1797523884 seconds ago)
+[2026-12-18 00:11:24] [Logged Off, 0, 0] [U:1:0] Log session ended
+
+
+[2026-12-18 00:15:02] Client version: 1792618285
+[2026-12-18 00:15:02] Connectivity test: Starting test, fetching 'http://steamconnecttest.com/204'
+[2026-12-18 00:15:02] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-18 00:15:02] Connectivity test (203.69.141.18:80 (127.0.0.1:7890)): OK!
+[2026-12-18 00:15:02] Connectivity test: result=Connected (since 0.0s ago), prev=Unknown, in progress=0
+[2026-12-18 00:15:04] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:a:100::4]:80 (127.0.0.1:7890)) - FAILURE (Bad Gateway)
+[2026-12-18 00:15:04] IPv6 UDP connectivity test (ipv6check-udp.steamserver.net / [2404:3fc0:a:100::f]:27019) - SUCCESS
+
+
+[2026-12-18 00:35:57] Client version: 1792618285
+[2026-12-18 00:35:57] Connectivity test: Starting test, fetching 'http://steamconnecttest.com/204'
+[2026-12-18 00:35:57] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-18 00:35:57] Connectivity test (203.69.141.24:80 (203.69.141.24:80)): OK!
+[2026-12-18 00:35:57] Connectivity test: result=Connected (since 0.0s ago), prev=Unknown, in progress=0
+[2026-12-18 00:35:57] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:a:100::7]:80 ([2404:3fc0:a:100::7]:80)) - SUCCESS
+[2026-12-18 00:35:57] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:a:100::7]:80 ([2404:3fc0:a:100::7]:80)) - server indicated we are using ipv6, external address = '2001:da8:d800:508c:c86a:acc4:b0dc:a92d'
+[2026-12-18 00:35:57] IPv6 UDP connectivity test (ipv6check-udp.steamserver.net / [2404:3fc0:2:101::671c:369a]:27019) - SUCCESS
+[2026-12-18 00:36:37] [Logged Off, 0, 0] [U:1:0] ResetVoiceRecording() (was recording: 0) (last get voice time: 1797525397 seconds ago)
+[2026-12-18 00:36:37] [Logged Off, 0, 0] [U:1:0] Log session ended
+
+
+[2026-12-18 00:38:43] Client version: 1792618285
+[2026-12-18 00:38:43] Connectivity test: Starting test, fetching 'http://steamconnecttest.com/204'
+[2026-12-18 00:38:43] [Logged Off, 0, 0] [U:1:0] CCMInterface::SetSteamID( [U:1:0] )
+[2026-12-18 00:38:44] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:2:100::671c:3685]:80 ([2404:3fc0:2:100::671c:3685]:80)) - SUCCESS
+[2026-12-18 00:38:44] IPv6 HTTP connectivity test (ipv6check-http.steamserver.net / [2404:3fc0:2:100::671c:3685]:80 ([2404:3fc0:2:100::671c:3685]:80)) - server indicated we are using ipv6, external address = '2001:da8:d800:508c:c86a:acc4:b0dc:a92d'
+[2026-12-18 00:38:44] Connectivity test (203.69.141.24:80 (203.69.141.24:80)): OK!
+[2026-12-18 00:38:44] Connectivity test: result=Connected (since 0.0s ago), prev=Unknown, in progress=0
+[2026-12-18 00:38:44] IPv6 UDP connectivity test (ipv6check-udp.steamserver.net / [2404:3fc0:a:100::f]:27019) - SUCCESS
+[2026-12-18 00:39:39] [Logged Off, 0, 0] [U:1:0] ResetVoiceRecording() (was recording: 0) (last get voice time: 1797525579 seconds ago)
+[2026-12-18 00:39:39] [Logged Off, 0, 0] [U:1:0] Log session ended

@@ -14,7 +14,10 @@ OUT=popup-probe
 [ -f "$XML" ] || { echo "missing protocol XML: $XML" >&2; exit 1; }
 [ -e "$SYSROOT/usr/lib/aarch64-linux-gnu/libwayland-client.so.0" ] || { echo "missing sysroot" >&2; exit 1; }
 
-SLOT=$(~/.pi/boot-agents/build-slot take y700-elden:popup-probe --jobs 2 | grep -o '[0-9]*-[0-9]*-y700-elden_popup-probe' | head -1) || true
+SLOT_LABEL=${SLOT_LABEL:-y700-elden}
+SLOT_NAME="$SLOT_LABEL:popup-probe"
+SLOT_PAT="$(printf '%s' "$SLOT_LABEL" | tr ':' '_')_popup-probe"
+SLOT=$(~/.pi/boot-agents/build-slot take "$SLOT_NAME" --jobs 2 | grep -o "[0-9]*-[0-9]*-${SLOT_PAT}" | head -1) || true
 echo "slot=$SLOT"
 trap '[ -n "$SLOT" ] && ~/.pi/boot-agents/build-slot drop "$SLOT" >/dev/null 2>&1; true' EXIT
 

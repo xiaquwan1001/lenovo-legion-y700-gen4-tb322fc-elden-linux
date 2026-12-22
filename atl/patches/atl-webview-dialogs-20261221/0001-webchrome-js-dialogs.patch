@@ -1,0 +1,180 @@
+diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jni/widgets/android_webkit_WebView.c
+index fda7dfe0..64893adf 100644
+--- a/src/api-impl-jni/widgets/android_webkit_WebView.c
++++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
+@@ -111,6 +111,39 @@ static void web_view_progress_changed(GObject *object, GParamSpec *pspec, gpoint
+ 	J__WebView__internalProgressChanged(env, wrapper->jobj, percent);
+ }
+ 
++static gboolean web_view_script_dialog(WebKitWebView *web_view, WebKitScriptDialog *dialog, gpointer user_data)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
++		return FALSE;
++
++	WebKitScriptDialogType type = webkit_script_dialog_get_dialog_type(dialog);
++	if (type != WEBKIT_SCRIPT_DIALOG_ALERT && type != WEBKIT_SCRIPT_DIALOG_CONFIRM && type != WEBKIT_SCRIPT_DIALOG_PROMPT)
++		return FALSE;
++
++	const gchar *message = webkit_script_dialog_get_message(dialog);
++	const gchar *default_text = type == WEBKIT_SCRIPT_DIALOG_PROMPT
++		? webkit_script_dialog_prompt_get_default_text(dialog) : NULL;
++
++	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(web_view)));
++	JNIEnv *env = get_jni_env();
++	jstring result = J__WebView__internalScriptDialog(env, wrapper->jobj, (jint)type,
++		_JSTRING(message ? message : ""), _JSTRING(default_text ? default_text : ""));
++	const gchar *result_str = result ? (*env)->GetStringUTFChars(env, result, NULL) : NULL;
++	gboolean confirmed = result_str != NULL && result_str[0] == '1';
++
++	if (type == WEBKIT_SCRIPT_DIALOG_CONFIRM) {
++		webkit_script_dialog_confirm_set_confirmed(dialog, confirmed);
++	} else if (type == WEBKIT_SCRIPT_DIALOG_PROMPT) {
++		webkit_script_dialog_prompt_set_text(dialog, confirmed && result_str[1] == '\n' ? result_str + 2 : NULL);
++	}
++
++	if (result_str)
++		(*env)->ReleaseStringUTFChars(env, result, result_str);
++	if (result)
++		(*env)->DeleteLocalRef(env, result);
++	return TRUE;
++}
++
+ static void web_view_load_changed(WebKitWebView *web_view, WebKitLoadEvent load_event, gpointer user_data)
+ {
+ 	WrapperWidget *wrapper = WRAPPER_WIDGET(gtk_widget_get_parent(GTK_WIDGET(web_view)));
+@@ -158,6 +191,8 @@ JNIEXPORT jlong JNICALL Java_android_webkit_WebView_native_1constructor(JNIEnv *
+ 	// WebChromeClient callbacks: title and load progress are WebKitWebView properties
+ 	g_signal_connect(webview, "notify::title", G_CALLBACK(web_view_title_changed), NULL);
+ 	g_signal_connect(webview, "notify::estimated-load-progress", G_CALLBACK(web_view_progress_changed), NULL);
++	// WebChromeClient.onJsAlert/onJsConfirm/onJsPrompt()
++	g_signal_connect(webview, "script-dialog", G_CALLBACK(web_view_script_dialog), NULL);
+ 	// JavaScript bridge: a single message handler carries every addJavascriptInterface() object
+ 	WebKitUserContentManager *content_manager = webkit_web_view_get_user_content_manager(WEBKIT_WEB_VIEW(webview));
+ 	if (content_manager) {
+diff --git a/src/api-impl/android/webkit/JsPromptResult.java b/src/api-impl/android/webkit/JsPromptResult.java
+new file mode 100644
+index 00000000..018d126c
+--- /dev/null
++++ b/src/api-impl/android/webkit/JsPromptResult.java
+@@ -0,0 +1,15 @@
++package android.webkit;
++
++public class JsPromptResult extends JsResult {
++	private String stringResult;
++
++	public void confirm(String result) {
++		stringResult = result;
++		confirm();
++	}
++
++	// used by WebView to read back the text entered in the prompt
++	final String getStringResult() {
++		return stringResult;
++	}
++}
+diff --git a/src/api-impl/android/webkit/JsResult.java b/src/api-impl/android/webkit/JsResult.java
+new file mode 100644
+index 00000000..0fcb785c
+--- /dev/null
++++ b/src/api-impl/android/webkit/JsResult.java
+@@ -0,0 +1,27 @@
++package android.webkit;
++
++public class JsResult {
++	private boolean confirmed;
++	private boolean handled;
++
++	JsResult() {}
++
++	public final void cancel() {
++		confirmed = false;
++		handled = true;
++	}
++
++	public final void confirm() {
++		confirmed = true;
++		handled = true;
++	}
++
++	// used by WebView to read back the choice made by the WebChromeClient
++	final boolean isConfirmed() {
++		return confirmed;
++	}
++
++	final boolean isHandled() {
++		return handled;
++	}
++}
+diff --git a/src/api-impl/android/webkit/WebChromeClient.java b/src/api-impl/android/webkit/WebChromeClient.java
+index 24cda629..ee526607 100644
+--- a/src/api-impl/android/webkit/WebChromeClient.java
++++ b/src/api-impl/android/webkit/WebChromeClient.java
+@@ -13,4 +13,16 @@ public class WebChromeClient {
+ 
+ 	@Deprecated
+ 	public void onConsoleMessage(String message, int lineNumber, String sourceId) {}
++
++	public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
++		return false;
++	}
++
++	public boolean onJsConfirm(WebView view, String url, String message, JsResult result) {
++		return false;
++	}
++
++	public boolean onJsPrompt(WebView view, String url, String message, String defaultValue, JsPromptResult result) {
++		return false;
++	}
+ }
+diff --git a/src/api-impl/android/webkit/WebView.java b/src/api-impl/android/webkit/WebView.java
+index a767175b..7a4d55e6 100644
+--- a/src/api-impl/android/webkit/WebView.java
++++ b/src/api-impl/android/webkit/WebView.java
+@@ -246,6 +246,34 @@ public class WebView extends ViewGroup {
+ 			webChromeClient.onReceivedTitle(this, title);
+ 	}
+ 
++	// to be used by native code (WebKitWebView "script-dialog"): type is the
++	// WebKitScriptDialogType ordinal (0=alert, 1=confirm, 2=prompt). Returns "1" if the user
++	// confirmed, "0" if cancelled; a confirmed prompt follows as "1\n<text>".
++	// Dialogs the app does not handle are dismissed (confirm/prompt cancelled).
++	@Export
++	String internalScriptDialog(int type, String message, String defaultValue) {
++		String pageUrl = url == null ? "" : url;
++		if (type == 0) {
++			JsResult result = new JsResult();
++			if (webChromeClient != null)
++				webChromeClient.onJsAlert(this, pageUrl, message, result);
++			return "1";
++		}
++		if (type == 1) {
++			JsResult result = new JsResult();
++			if (webChromeClient != null && webChromeClient.onJsConfirm(this, pageUrl, message, result) && result.isHandled())
++				return result.isConfirmed() ? "1" : "0";
++			return "0";
++		}
++		if (type == 2) {
++			JsPromptResult result = new JsPromptResult();
++			if (webChromeClient != null && webChromeClient.onJsPrompt(this, pageUrl, message, defaultValue, result) && result.isHandled())
++				return result.isConfirmed() ? "1\n" + (result.getStringResult() == null ? "" : result.getStringResult()) : "0";
++			return "0";
++		}
++		return "0";
++	}
++
+ 	private static ConsoleMessage.MessageLevel consoleLevel(int ordinal) {
+ 		switch (ordinal) {
+ 			case 0: return ConsoleMessage.MessageLevel.TIP;
+diff --git a/src/api-impl/meson.build b/src/api-impl/meson.build
+index d4c12e5f..49b35f7e 100644
+--- a/src/api-impl/meson.build
++++ b/src/api-impl/meson.build
+@@ -728,6 +728,8 @@ srcs = [
+ 	'android/webkit/CookieManager.java',
+ 	'android/webkit/CookieSyncManager.java',
+ 	'android/webkit/DownloadListener.java',
++	'android/webkit/JsPromptResult.java',
++	'android/webkit/JsResult.java',
+ 	'android/webkit/MimeTypeMap.java',
+ 	'android/webkit/ServiceWorkerClient.java',
+ 	'android/webkit/ServiceWorkerController.java',

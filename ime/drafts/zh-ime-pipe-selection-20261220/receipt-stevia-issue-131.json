@@ -1,0 +1,125 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-20T10:49:34Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "issue",
+ "repo": "World/Phosh/stevia",
+ "draft": "body-stevia-pipe-issue.md",
+ "draft_sha256": "cb8f70da58bf6b4a2fb44140a40a74a97819dc48af0e9c18502e45f9b3546de3",
+ "inputs_sha256": "cb8f70da58bf6b4a2fb44140a40a74a97819dc48af0e9c18502e45f9b3546de3",
+ "ttl_until": "2026-12-20T14:49:34Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 16,
+  "warn": 3,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/stevia 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'stevia pipe completer' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：CJK pipe backend cannot commit without trailing space, select by digit, or shrink syllable on backs…"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：PosCompleterPipe lifecycle and feed_symbol/on_communicate_finish"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 1 条，选择另起一线：new: #57 is a separate request for a DBus completer backend; this asks for a selection-ke…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（22 行 / 1468 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：test-count"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=1）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui1001"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：stevia main 2160702a and v0.59.0 (0.59.0-1)"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：pipe completer only receives preedit text: space commits preedit with space, digits appen…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "已按真人偏好跑特化门禁：route"
+  }
+ ]
+}

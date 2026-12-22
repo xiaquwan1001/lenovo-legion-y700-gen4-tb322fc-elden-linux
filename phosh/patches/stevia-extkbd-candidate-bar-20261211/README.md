@@ -1,6 +1,6 @@
 # stevia「接了外接键盘 ⇒ 屏幕键盘收敛成只剩候选词一栏」（第七十七轮，2026-12-11）
 
-> 基线 = 在役件的源状态（源树 `/home/xuqianhui/elden-cache/wt/stevia-rebase-20261202`，
+> 基线 = 在役件的源状态（源树 `<build-cache>/wt/stevia-rebase-20261202`，
 > `git diff` 未暂存部分 = T116/T117 那几枚；该状态 `ninja -C _b-059-rebase` 出件 =
 > `dd0e9ac34dcae10e…` 2 278 216 B = 设备上在役的 `/usr/bin/phosh-osk-stevia`，本轮实测）。
 > 定因/口径来源 = `reports/ux-extkbd-candidate-bar-r77-20261211.md`（检测通道对比、热插拔时间线、
@@ -34,13 +34,13 @@
 ## 验证
 
 ```console
-$ cd ~/elden-cache/wt/stevia-rebase-20261202      # 工作树 = 在役件源状态
+$ cd <build-cache>/wt/stevia-rebase-20261202      # 工作树 = 在役件源状态
 $ git apply --check <本目录>/01-…                 01 CHECK OK
 $ git apply --check <本目录>/02-…                 02 CHECK OK
 $ git apply <本目录>/01-… && git apply <本目录>/02-…
 $ sha256sum src/pos-input-surface.c src/pos-hw-tracker.c src/pos-hw-tracker.h src/pos-app.c data/mobi.phosh.osk.gschema.xml
 41223a40… 29387264… f934b615… b52e3456… d6cdc639…      # 与出件树的五个文件逐字节相同
-$ slots run elden:stevia-extkbd --mb 4000 -- ninja -C _b-059-rebase
+$ slots run armlinux-phosh:stevia-extkbd --mb 4000 -- ninja -C _b-059-rebase
 [13/13] Linking target src/phosh-osk-stevia             rc=0（唯一告警 purpose_wants_keypad 未用，既有）
 ```
 

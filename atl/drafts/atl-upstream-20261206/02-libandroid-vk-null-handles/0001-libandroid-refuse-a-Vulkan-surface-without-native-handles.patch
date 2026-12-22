@@ -1,30 +1,20 @@
-From 60de414229197bf6562c4f84e21d681e86dafc51 Mon Sep 17 00:00:00 2001
+From e1de0b74ae48f8f60b3bf4931d651ba1c8e4e223 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Date: Sun, 6 Dec 2026 19:08:46 +0800
+Date: Sat, 19 Dec 2026 11:02:43 +0800
 Subject: [PATCH] libandroid: refuse a Vulkan surface without native handles
 
-bionic_vkCreateAndroidSurfaceKHR() passes native_window->x11_display and
-->egl_window (or the Wayland pair) straight into the create-info. When
-ANativeWindow_fromSurface() has not created a sub-surface those fields are
-NULL, vkCreateXlibSurfaceKHR() still returns VK_SUCCESS, and the driver
-dereferences the NULL display in
-vkGetPhysicalDeviceSurfaceCapabilitiesKHR(): SIGSEGV in
-XGetWindowAttributes, si_addr=0x968.
-
-Refuse instead and return VK_ERROR_INITIALIZATION_FAILED, as the same
-function already does for an unknown GDK backend.
-
-Measured with sample_unity_app on the default architecture (no
-ATL_DIRECT_EGL): before, `signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault
-addr 0x968`; after, the app proceeds and renders its window.
-
-Assisted-by: pi coding agent (LLM)
+bionic_vkCreateAndroidSurfaceKHR() passed NULL x11_display/egl_window
+handles to the driver in the default architecture, and
+vkGetPhysicalDeviceSurfaceCapabilitiesKHR() then crashed in
+XGetWindowAttributes(). Return VK_ERROR_INITIALIZATION_FAILED when the
+native window has no handles, as the function already does for an
+unknown backend.
 ---
  src/libandroid/native_window.c | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/src/libandroid/native_window.c b/src/libandroid/native_window.c
-index 6866497..1800d7e 100644
+index 6866497b..1800d7ef 100644
 --- a/src/libandroid/native_window.c
 +++ b/src/libandroid/native_window.c
 @@ -406,6 +406,8 @@ VkResult bionic_vkCreateAndroidSurfaceKHR(VkInstance instance, const VkAndroidSu
@@ -47,3 +37,6 @@ index 6866497..1800d7e 100644
  		VkXlibSurfaceCreateInfoKHR x11_create_info = {
  			.sType = VK_STRUCTURE_TYPE_XLIB_SURFACE_CREATE_INFO_KHR,
  			.dpy = pCreateInfo->window->x11_display,
+-- 
+2.53.0
+

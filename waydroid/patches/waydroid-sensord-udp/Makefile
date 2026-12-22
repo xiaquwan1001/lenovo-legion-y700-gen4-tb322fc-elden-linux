@@ -1,4 +1,4 @@
-# waydroid-sensord-udp — route C (C4) sensor HAL for y700-elden
+# waydroid-sensord-udp — route C (C4) generic sensor HAL (UDP data source)
 #
 # Replaces upstream waydroid-sensors' sensorfw/libgbinder daemon data source
 # with a UDP text protocol (scripts/eldroid-sensord.c). service.cpp/Sensors.cpp

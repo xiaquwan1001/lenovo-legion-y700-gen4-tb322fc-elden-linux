@@ -42,7 +42,7 @@ Signed-off-by: <由用户核对后填写>
 
 1. **是不是上游该有的功能？** 是：`force-adaptive` 的 schema summary 明写「applications that are adaptive
    for phone usage but not marked as such in their desktop file」，没有 UI 等于半成品。
-2. **是否把下游私货带上去了？** 没有：0001 不含任何 elden 特有的名字、路径、包名；判据与
+2. **是否把下游私货带上去了？** 没有：0001 不含任何本机特有的名字、路径、包名；判据与
    `app-grid.c::filter_adaptive()` 完全同源（同 key、同子串语义），不引入新 schema key。
 3. **有没有更好的上游形状？** 有讨论空间：GNOME 生态更常见的是
    `X-Purism-FormFactor=mobile;` 这样的**标记写回 desktop file**（需要 root/覆盖文件），

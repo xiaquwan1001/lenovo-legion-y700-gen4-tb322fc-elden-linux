@@ -1,0 +1,52 @@
+{
+ "checked_at": "2026-12-22T01:13:30Z",
+ "project": "World/Phosh/stevia (id 19269)",
+ "issue_57": {
+  "id": 220120,
+  "iid": 57,
+  "title": "Add a \"DBus\" completer",
+  "state": "opened",
+  "labels": [
+   "helpwanted"
+  ],
+  "created_at": "2025-05-02T19:50:05.029Z",
+  "updated_at": "2025-12-16T13:42:57.297Z",
+  "closed_at": null,
+  "closed_by": null,
+  "user_notes_count": 0,
+  "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/work_items/57",
+  "description": "Would be nice to have a generic completer similar to the pipe completer that allows to get completions from a DBus service. In contrast to `pipe` we could support surrounding text and the completer could be implemented in any language, e.g. leveraging some of the Python libraries in that area.",
+  "notes": [
+   {
+    "id": 2544509,
+    "body": "mentioned in issue #74",
+    "created_at": "2025-09-09T13:43:06.671Z",
+    "system": true,
+    "author": "guidog"
+   },
+   {
+    "id": 2972010,
+    "body": "mentioned in issue #131",
+    "created_at": "2026-12-20T11:40:03.256Z",
+    "system": true,
+    "author": "guidog"
+   }
+  ]
+ },
+ "issue_131": {
+  "id": 251754,
+  "iid": 131,
+  "title": "stevia: let the pipe completer handle selection keys and CJK commits",
+  "state": "closed",
+  "labels": [],
+  "created_at": "2026-12-20T10:50:04.841Z",
+  "updated_at": "2026-12-20T12:50:35.939Z",
+  "closed_at": "2026-12-20T11:40:02.723Z",
+  "closed_by": "guidog",
+  "user_notes_count": 2,
+  "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/work_items/131",
+  "description": "The pipe completer only returns candidates: space commits the preedit text itself, digits\n1-9 are appended to the preedit, and backspace deletes one character before the command is\nconsulted. A CJK backend therefore cannot commit a candidate without a trailing space,\nselect candidate N with a digit, or shrink the syllable on backspace. Clicking a candidate\nalso always appends a trailing space.\n\nWould you accept an opt-in protocol for this? Add a `selection` boolean to the\n`mobi.phosh.osk.Completers.Pipe` schema (default false, so the existing `cat` setup is\nunchanged). When enabled, space, 1-9 and KEY_BACKSPACE with a non-empty preedit are sent as\n`\\x1fkey <symbol>\\n<preedit>`; stdout lines starting with U+001F are control lines\n(`\\x1fcommit\\t<text>`, `\\x1fpreedit\\t<text>`, `\\x1fcomposes`), other lines stay candidates.\n`\\x1fcomposes` keeps the completer active without the completion hint. It reuses the\nexisting PosCompleterPipe lifecycle and `feed_symbol`/`on_communicate_finish`.\n\nAn in-tree completer engine would be much bigger and needs a rebuild per release; the\nopt-in pipe protocol keeps the engine external.\n\nA draft patch against main (2160702a) touches 5 files, +62/-9 C lines plus the schema key;\nmain and v0.59.0 both pass `git apply --check`. Offline, 15 tests pass (7 positive, 8\nnegative), and a legacy-protocol control fails as expected. Only offline checks so far.\n\nAssisted-by: pi coding agent (LLM); reviewed and edited by the author."
+ },
+ "dedup_artifact": "dedup-stevia-57.json",
+ "main_sha_verified": "2160702a0e47d7f1a2090071061ba2475e5bc297"
+}

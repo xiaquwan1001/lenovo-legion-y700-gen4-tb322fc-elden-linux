@@ -19,7 +19,7 @@ sha256 `8e8b72197b32d3acb9f4586d61eaa88d8d083532c0765bad25320d884ecb3c95`
 构建（免密入口）：
 
 ```sh
-sudo -n /usr/local/sbin/elden-chroot-build /tmp/t136-phoc-src --name t136-rotation-freeze \
+sudo -n /usr/local/sbin/<chroot-build-wrapper> /tmp/t136-phoc-src --name t136-rotation-freeze \
   --subprojects-from /opt/elden/arm64-sid/build-phoc-src0580/phoc -- \
   -Dbuildtype=release -Dembed-wlroots=enabled -Dgtk_doc=false -Dman=false \
   -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled

@@ -1,0 +1,32 @@
+12/18 00:38:43 minidumps folder is set to /tmp/dumps
+[1218/003843.700298:WARNING:crash_reporting.cc(271)] Failed to set crash key: UserID with value: 0
+[1218/003843.700333:WARNING:crash_reporting.cc(271)] Failed to set crash key: BuildID with value: 1792618285
+[1218/003843.700336:WARNING:crash_reporting.cc(271)] Failed to set crash key: SteamUniverse with value: Public
+[1218/003843.700338:WARNING:crash_reporting.cc(271)] Failed to set crash key: Vendor with value: Valve
+[1218/003843.700340:WARNING:crash_reporting.cc(271)] Failed to set crash key: Platform with value: Linux
+[1218/003843.720767:WARNING:crash_reporting.cc(271)] Failed to set crash key: UserID with value: 0
+[1218/003843.720768:WARNING:crash_reporting.cc(271)] Failed to set crash key: UserID with value: 0
+[1218/003843.720820:WARNING:crash_reporting.cc(271)] Failed to set crash key: BuildID with value: 1792618285
+[1218/003843.720821:WARNING:crash_reporting.cc(271)] Failed to set crash key: BuildID with value: 1792618285
+[1218/003843.720823:WARNING:crash_reporting.cc(271)] Failed to set crash key: SteamUniverse with value: Public
+[1218/003843.720824:WARNING:crash_reporting.cc(271)] Failed to set crash key: SteamUniverse with value: Public
+[1218/003843.720825:WARNING:crash_reporting.cc(271)] Failed to set crash key: Vendor with value: Valve
+[1218/003843.720826:WARNING:crash_reporting.cc(271)] Failed to set crash key: Vendor with value: Valve
+[1218/003843.720827:WARNING:crash_reporting.cc(271)] Failed to set crash key: Platform with value: Linux
+[1218/003843.720828:WARNING:crash_reporting.cc(271)] Failed to set crash key: Platform with value: Linux
+[1218/003843.926830:WARNING:crash_reporting.cc(271)] Failed to set crash key: UserID with value: 0
+[1218/003843.926893:WARNING:crash_reporting.cc(271)] Failed to set crash key: BuildID with value: 1792618285
+[1218/003843.926896:WARNING:crash_reporting.cc(271)] Failed to set crash key: SteamUniverse with value: Public
+[1218/003843.926898:WARNING:crash_reporting.cc(271)] Failed to set crash key: Vendor with value: Valve
+[1218/003843.926901:WARNING:crash_reporting.cc(271)] Failed to set crash key: Platform with value: Linux
+src/webhelper/html_chrome.cpp (622) : CefCrashReportingEnabled()
+12/18 00:38:43 Init: Installing breakpad exception handler for appid(cefwebhelper)/version(1792618285)/tid(401500)
+assert_20261218003843_5.dmp[401691]: Uploading dump (out-of-process)
+/tmp/dumps/assert_20261218003843_5.dmp
+[401500:401500:1218/003845.387558:ERROR:atom_cache.cc(229)] Add STEAM_GAME to kAtomsToCache
+[401563:401563:1218/003848.038882:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 1 times!
+[401563:401563:1218/003848.049264:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 2 times!
+assert_20261218003843_5.dmp[401691]: Finished uploading minidump (out-of-process): success = yes
+assert_20261218003843_5.dmp[401691]: response: Discarded=1
+assert_20261218003843_5.dmp[401691]: file ''/tmp/dumps/assert_20261218003843_5.dmp'', upload yes: ''Discarded=1''
+[401563:401563:1218/003849.838838:ERROR:gl_surface_presentation_helper.cc(260)] GetVSyncParametersIfAvailable() failed for 3 times!

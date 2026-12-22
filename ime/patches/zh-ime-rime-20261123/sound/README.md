@@ -37,13 +37,14 @@
 ## 编译要点（复现）
 
 sysroot 里的 `glib-compile-resources` 是 aarch64 件，跑不起来（`qemu-aarch64: Could not open /lib/ld-linux-aarch64.so.1`）
-⇒ meson 必须叠一个 overlay cross-file，把该工具指回宿主：
+⇒ meson 必须叠一个 overlay cross-file，把该工具指回宿主（`CACHE` 为主机 sysroot 缓存根，定义见 `BUILD.md` 构建节）：
 
 ```sh
-meson setup "$B" --cross-file ~/elden-cache/sysroot/trixie/cross.txt --cross-file /tmp/cross-hosttools.ini \
+meson setup "$B" --cross-file "$CACHE/sysroot/trixie/cross.txt" --cross-file /tmp/cross-hosttools.ini \
       -Drime=true -Dman=false -Dgtk_doc=false -Dtests=false
 ```
 
 `/tmp/cross-hosttools.ini` 内容 = `[binaries] glib-compile-resources = '/usr/bin/glib-compile-resources'`
-+ `c_args/c_link_args` 加 `--sysroot=$HOME/elden-cache/sysroot/trixie/root`（**ini 里 `~` 不展开，必须写 `$HOME` 绝对路径**）与
++ `c_args/c_link_args` 加 `--sysroot=<展开后的绝对路径>/sysroot/trixie/root`（`$CACHE` 定义见 `BUILD.md` 构建节；
+  **ini 里 `~` 不展开，必须写展开后的绝对路径**）与
 `-Wno-error=format-nonliteral -Wno-error=declaration-after-statement`（rime 补丁的既有告警，与本轮新代码无关）。

@@ -28,10 +28,10 @@
 
 ```sh
 # 语法/类型（宿主 gcc -fsyntax-only，用 chroot 既有构建的 compile_commands）
-scripts/check-phosh-fork-syntax.sh ~/elden-cache/build/sync-phosh-20261129 src/home.c src/overview.c
+scripts/check-phosh-fork-syntax.sh <build-cache>/build/sync-phosh-20261129 src/home.c src/overview.c
 
 # 真构建（chroot，meson + ninja + 两个单测；免密 dispatcher）
-bash scripts/build-phosh-fork-tests.sh ~/elden-cache/build/sync-phosh-20261129   # 判据：末尾 RESULT: PASS
+bash scripts/build-phosh-fork-tests.sh <build-cache>/build/sync-phosh-20261129   # 判据：末尾 RESULT: PASS
 ```
 
 上机件 = `phosh`/`phosh-common` **0.59.0-1+b1+elden6**（`repack-elden3.sh 6`：解 elden2 的 deb → 只换
@@ -49,7 +49,7 @@ bash scripts/build-phosh-fork-tests.sh ~/elden-cache/build/sync-phosh-20261129  
 
 ```sh
 T=/tmp/t115base; rm -rf $T; mkdir -p $T
-git -C ~/elden-cache/build/sync-phosh-20261129 archive HEAD | tar -x -C $T
+git -C <build-cache>/build/sync-phosh-20261129 archive HEAD | tar -x -C $T
 patch -p1 -d $T < patches-userland/phosh-T115-alt-tab-r72/0001-home-focus-app-switcher-not-app-search.patch
 patch -p1 -d $T < patches-userland/phosh-T115-mru-r72/0002-home-step-through-running-windows-with-alt-tab.patch
 ```

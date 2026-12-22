@@ -39,7 +39,7 @@ git apply patches-userland/phoc-anim-strategy-r122-20261217/0006-output-Keep-the
 实测读数（本机 2026-12-17）：
 
 - `git apply --check` rc=0（干净 main + 当前 on-disk v2 系列；对 12:58 前的 5985f7e 树同样 rc=0）。
-- aarch64 chroot 构建（`elden-chroot-build`，`-Dbuildtype=release -Dembed-wlroots=enabled
+- aarch64 chroot 构建（`<chroot-build-wrapper>`，`-Dbuildtype=release -Dembed-wlroots=enabled
   -Dgtk_doc=false -Dman=false -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled`）：
   **RESULT: PASS**，712 targets。日志：
   `out/phoc-anim-strategy-r122-20261217/build-current-series.log`（当前 on-disk 系列 + 0006）、

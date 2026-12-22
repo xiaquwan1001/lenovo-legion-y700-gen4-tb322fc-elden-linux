@@ -41,7 +41,7 @@ ATL 原本只有写半边：`ClipboardManager.setPrimaryClip(ClipData)` → JNI 
 ## 重放
 
 ```bash
-cd /home/xuqianhui/y700-elden
+cd "$(git rev-parse --show-toplevel)"   # 在 armlinux-atl 仓根执行
 bash scripts/atl-clipboard.sh --build-prefix -o $PWD/out/atl-clipboard-20261215   # 树副本 + 打补丁 + meson/ninja + 只装两个产物
 bash scripts/atl-clipboard.sh --build -o $PWD/out/atl-clipboard-20261215          # 两枚探针 APK
 bash scripts/atl-clipboard.sh --run -t 40 -o $PWD/out/atl-clipboard-20261215      # 三臂（baseline / fixed / blank）

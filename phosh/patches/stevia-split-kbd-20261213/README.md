@@ -12,14 +12,14 @@
 
 ## 基线与门禁
 
-- 基线 = `/home/xuqianhui/elden-cache/wt/stevia-rebase-20261202`（v0.59.0 + 13 枚本地补丁，`HEAD=810aba7`）。
+- 基线 = `<build-cache>/wt/stevia-rebase-20261202`（v0.59.0 + 13 枚本地补丁，`HEAD=810aba7`）。
 - `git apply --check` 干净；对「预编辑快照」apply 后与该工作树**逐字节相同**（2026-12-13 实测）。
 - 静态门（不碰设备）：`python3 scripts/check-split-kbd-geometry.py --layout <树>/src/layouts/us-split.json --src <树>/src/pos-osk-widget.c --measured 240 --selftest` ⇒ rc=0、13 个负控制全红。
 
 ## 构建
 
 ```console
-$ ninja -C ~/elden-cache/wt/stevia-rebase-20261202/_b-059-rebase -j26
+$ ninja -C <build-cache>/wt/stevia-rebase-20261202/_b-059-rebase -j26
 $ sha256sum _b-059-rebase/src/phosh-osk-stevia
 ```
 

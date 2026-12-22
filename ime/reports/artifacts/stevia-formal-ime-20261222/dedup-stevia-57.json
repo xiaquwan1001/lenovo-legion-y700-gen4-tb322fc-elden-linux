@@ -1,0 +1,1392 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-22T01:07:04Z",
+ "forge": "gitlab",
+ "backend": "curl GitLab API /projects/19269/search?scope=issues|merge_requests (state=all via search API; 9 keyword groups) + repository/branches; upstream-gate dedup (glab) path returned 401/404 so equivalent raw API evidence recorded",
+ "repo": "World/Phosh/stevia",
+ "keywords": [
+  "completer",
+  "dbus",
+  "surrounding text",
+  "candidate",
+  "selection",
+  "preedit",
+  "chinese",
+  "cjk",
+  "input method"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "merge_requests",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 131,
+   "title": "stevia: let the pipe completer handle selection keys and CJK commits",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "candidate",
+    "selection",
+    "preedit",
+    "cjk"
+   ]
+  },
+  {
+   "number": 127,
+   "title": "Keypad backspace types \"KEY_BACKSPACE\" as text when an input method is active",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "surrounding text",
+    "preedit",
+    "input method"
+   ]
+  },
+  {
+   "number": 122,
+   "title": "Speech input improvements",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "selection"
+   ]
+  },
+  {
+   "number": 119,
+   "title": "Text typed by another client lands before the preedit word; no way to commit it",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "preedit",
+    "input method"
+   ]
+  },
+  {
+   "number": 117,
+   "title": "Handle more hints",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 113,
+   "title": "Improve Japanese input (UIM+Anthy)",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 109,
+   "title": "Allow expanding the completion list for chinese",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "chinese"
+   ]
+  },
+  {
+   "number": 108,
+   "title": "Support for Chinese word completion",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "chinese"
+   ]
+  },
+  {
+   "number": 97,
+   "title": "Missing \"ç\" in French (Switzerland) layout",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 83,
+   "title": "Scale up completion bar / keyboard shortcuts as well",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 57,
+   "title": "Add a \"DBus\" completer",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "dbus",
+    "surrounding text"
+   ]
+  },
+  {
+   "number": 50,
+   "title": "Character input does not work with apps made with Electron if the layout has many keys",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 48,
+   "title": "Button for offering word-suggestions on request",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 40,
+   "title": "Terminal layout improvments",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "selection"
+   ]
+  },
+  {
+   "number": 38,
+   "title": "Allow disabling automatically adding spaces after commas and periods",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 35,
+   "title": "Extreme instability with OSK after Puros updates",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "dbus"
+   ]
+  },
+  {
+   "number": 32,
+   "title": "Allow to chain completers",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 30,
+   "title": "Handle punctuation after completion",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 29,
+   "title": "Allow to query available completers",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "selection"
+   ]
+  },
+  {
+   "number": 28,
+   "title": "Make completers loadable modules",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 27,
+   "title": "Hitting '<Return>' doesn't work in Firefox search when word completion is forced on",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 23,
+   "title": "completion: Allow to add words to a completers dictionary",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer",
+    "selection",
+    "preedit"
+   ]
+  },
+  {
+   "number": 20,
+   "title": "completion: Allow to present more words than fit a single line",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 17,
+   "title": "varnam: Switch to govarnam",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 16,
+   "title": "varnam: Followups",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 332,
+   "title": "completers/uim: Add Mozc as a Japanese input method.",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "input method"
+   ]
+  },
+  {
+   "number": 317,
+   "title": "doc: Document uim completer",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 279,
+   "title": "speech-input: Handle speech inpout via vosk-server",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "selection"
+   ]
+  },
+  {
+   "number": 277,
+   "title": "ci: Build Alpine job with fzf, hunspell & uim completers",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 258,
+   "title": "completer: Check correct vfunc",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 257,
+   "title": "completers/fzf: Add meson option for a custom word list file",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 245,
+   "title": "Use uim for Japanese input",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "preedit",
+    "input method"
+   ]
+  },
+  {
+   "number": 223,
+   "title": "hunspell-completer: Fix additional completions",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 221,
+   "title": "Ensure completer description shows up correctly in mobile settings",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 218,
+   "title": "Handle default completer changes right away",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 213,
+   "title": "hunspell-completer: Reject non-UTF8 encodings",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 193,
+   "title": "Smoke test the completers",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 162,
+   "title": "Install completer information",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 155,
+   "title": "input-surface: Better check for completion mode and disable word grab in presage",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "surrounding text",
+    "preedit"
+   ]
+  },
+  {
+   "number": 122,
+   "title": "presage: Capitalize completions accoording to preedit",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "preedit"
+   ]
+  },
+  {
+   "number": 119,
+   "title": "completer: Special case Enter/Return",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "preedit"
+   ]
+  },
+  {
+   "number": 98,
+   "title": "Mention varnam based completer in the docs",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 97,
+   "title": "Automatically enable completer for layouts that require it",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 82,
+   "title": "Add hunspell based completer",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 81,
+   "title": "input-surface: Don't leak completions",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 78,
+   "title": "Add varnam based completer",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 77,
+   "title": "Allow to swipe over characters",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 76,
+   "title": "completers: Add unix pipe like completer",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "preedit"
+   ]
+  },
+  {
+   "number": 75,
+   "title": "doc: Fix POS_TEST_COMPLETER docs",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 68,
+   "title": "Split completer selection into a separate class",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "selection"
+   ]
+  },
+  {
+   "number": 57,
+   "title": "Make sure we sync dictionary and input purpose",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "input method"
+   ]
+  },
+  {
+   "number": 34,
+   "title": "Draft: Use uim for Japanese input",
+   "state": "closed",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "input method"
+   ]
+  },
+  {
+   "number": 27,
+   "title": "Draft: Use drag-surface",
+   "state": "closed",
+   "isPullRequest": true,
+   "_kw": [
+    "completer"
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Initial completion support",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "completer",
+    "surrounding text",
+    "input method"
+   ]
+  },
+  {
+   "number": 128,
+   "title": "Unable to start mobi.phosh.OSK.service next to the desktop app: restart loop, then the session restarts",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "dbus",
+    "input method"
+   ]
+  },
+  {
+   "number": 39,
+   "title": "Unable to build on Arch Linux",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "dbus",
+    "input method"
+   ]
+  },
+  {
+   "number": 260,
+   "title": "data: Use type=dbus for the system unit",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "dbus"
+   ]
+  },
+  {
+   "number": 184,
+   "title": "osk-stub: Add minimal GObject",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "dbus"
+   ]
+  },
+  {
+   "number": 31,
+   "title": "Allow another keyboard to take over",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "dbus"
+   ]
+  },
+  {
+   "number": 14,
+   "title": "build: Add generated sources to library dependency",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "dbus"
+   ]
+  },
+  {
+   "number": 344,
+   "title": "pos-input-surface: Don't submit \"KEY_BACKSPACE\" as text from the keypad",
+   "state": "closed",
+   "isPullRequest": true,
+   "_kw": [
+    "surrounding text",
+    "input method"
+   ]
+  },
+  {
+   "number": 343,
+   "title": "Add Fcitx5 support",
+   "state": "opened",
+   "isPullRequest": true,
+   "_kw": [
+    "candidate",
+    "selection",
+    "preedit",
+    "input method"
+   ]
+  },
+  {
+   "number": 125,
+   "title": "Character popup: sliding onto a symbol and lifting doesn't select it",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 115,
+   "title": "Selecting a capital umlaut doesn't switch back to the lowercase layer",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 107,
+   "title": "unable to select chinese layout after installing phosh-osk-stevia-uim",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection",
+    "chinese"
+   ]
+  },
+  {
+   "number": 77,
+   "title": "duplicate keyboard",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 64,
+   "title": "Insert the alternative character shown on the key when typing continues after long tap",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 59,
+   "title": "Unify indicator and character popover",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 55,
+   "title": "Ctrl key can't be used to select multiple files",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 53,
+   "title": "hebrew layout missing diacritical signs  (SI-1452 not implemented)",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 49,
+   "title": "Selected text is removed in Gnome Text Editor on switching to terminal layout",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 44,
+   "title": "Emoji layout issues on RTL interfaces",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 43,
+   "title": "the order of selecting \"123\" and \"shift\" is not interchangeable",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 42,
+   "title": "Act as clipboard manager / allow to paste older entries",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 15,
+   "title": "Keymap not updated when layout is switched via popover",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Copy buttons",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Special characters not working with Flatpak apps",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 303,
+   "title": "osk-widget: Select text with double-tap-and-hold on space",
+   "state": "opened",
+   "isPullRequest": true,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 291,
+   "title": "layouts/terminal: Improvements for muscle memory",
+   "state": "opened",
+   "isPullRequest": true,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 44,
+   "title": "Emit feedback on all button presses",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 32,
+   "title": "debian: Use update-alternatives and release 0.22.0~rc1",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "selection"
+   ]
+  },
+  {
+   "number": 171,
+   "title": "input-surface: Don't submit empty preedit",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "preedit"
+   ]
+  },
+  {
+   "number": 157,
+   "title": "input-surface: Submit preedit on layout changes to emoji or terminal",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "preedit"
+   ]
+  },
+  {
+   "number": 74,
+   "title": "Support Chinese input using ibus or fcitx5",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "chinese"
+   ]
+  },
+  {
+   "number": 123,
+   "title": "uim: Adding Mozc as a Japanese input method?",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 120,
+   "title": "Handle zwp_input_method_keyboard_grab_v2",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 104,
+   "title": "Input in simplenote",
+   "state": "closed",
+   "isPullRequest": false,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 7,
+   "title": "Indicate when not using input-method but virtual-keyboard",
+   "state": "opened",
+   "isPullRequest": false,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 348,
+   "title": "input-surface: Drop dead on_keypad_symbol_pressed()",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 334,
+   "title": "input-method: Notify when activated again while active",
+   "state": "closed",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 329,
+   "title": "input-method: Make hints a bitfield and add sensitivity property",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 304,
+   "title": "Add more modes for anythy-utf8",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 235,
+   "title": "Make backspace more clever",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 110,
+   "title": "Keep track of last language layout used when using input-method",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 106,
+   "title": "input-surface: Handle emojis when no input method is in use",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 84,
+   "title": "metainfo: Switch to inputmethod",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Move input-method to separate class",
+   "state": "merged",
+   "isPullRequest": true,
+   "_kw": [
+    "input method"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": [],
+ "branches": [
+  "main"
+ ],
+ "notes": "All 9 keywords searched across issues and merge_requests; both opened and closed states present in hits. Dedicated same-topic hit: issue #57 (target, opened, helpwanted, guidog); adjacent: #28,#29,#32,#23,#48,#38,#30,#109,#108,#119,#131,#74,#123; MR !343 open (Fcitx5 backend) and !57 merged (unrelated 2023 dictionary sync). Neighbor repos phoc/phosh/wayland-protocols searched with same keyword set (raw counts under neighbor_repos).",
+ "neighbor_repos": {
+  "phoc": {
+   "counts": {
+    "issues:completer": 6,
+    "merge_requests:completer": 0,
+    "issues:dbus": 8,
+    "merge_requests:dbus": 7,
+    "issues:surrounding text": 3,
+    "merge_requests:surrounding text": 0,
+    "issues:candidate": 1,
+    "merge_requests:candidate": 2,
+    "issues:selection": 21,
+    "merge_requests:selection": 9,
+    "issues:preedit": 1,
+    "merge_requests:preedit": 5,
+    "issues:chinese": 0,
+    "merge_requests:chinese": 1,
+    "issues:cjk": 1,
+    "merge_requests:cjk": 0,
+    "issues:input method": 9,
+    "merge_requests:input method": 11
+   },
+   "relevant_hits": [
+    {
+     "iid": 427,
+     "state": "closed",
+     "title": "Phoc can get stuck in a loop writing \"GL_CONTEXT_LOST in context lost\" to the log",
+     "kw": "completer"
+    },
+    {
+     "iid": 401,
+     "state": "opened",
+     "title": "Move org.gnome.Mutter DBus interfaces here",
+     "kw": "dbus"
+    },
+    {
+     "iid": 373,
+     "state": "closed",
+     "title": "PhoshShellState exported as a DBus signal",
+     "kw": "dbus"
+    },
+    {
+     "iid": 89,
+     "state": "closed",
+     "title": "implement org.gnome.ShellKeyGrabber.xml dbus protocol",
+     "kw": "dbus"
+    },
+    {
+     "iid": 167,
+     "state": "closed",
+     "title": "Replacing strings and input_method protocol",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 153,
+     "state": "opened",
+     "title": "input-method-v2 not setting cursor correctly",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 113,
+     "state": "opened",
+     "title": "Sends set_surrounding_text to input_method even when text input doesn't support it",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 10,
+     "state": "closed",
+     "title": "Make sure that the keyboard works fully",
+     "kw": "preedit"
+    },
+    {
+     "iid": 436,
+     "state": "closed",
+     "title": "OSK reopens on every drag-to-scroll while a text field keeps focus",
+     "kw": "input method"
+    },
+    {
+     "iid": 91,
+     "state": "opened",
+     "title": "Consider using input methods for entering typed text",
+     "kw": "input method"
+    },
+    {
+     "iid": 72,
+     "state": "closed",
+     "title": "GtkEntry on a LayerSurface doesn't activate input-method",
+     "kw": "input method"
+    },
+    {
+     "iid": 37,
+     "state": "closed",
+     "title": "Crashes when virtual keyboard closes (wlr_keyboard_destroy)",
+     "kw": "input method"
+    }
+   ]
+  },
+  "phosh": {
+   "counts": {
+    "issues:completer": 47,
+    "merge_requests:completer": 0,
+    "issues:dbus": 56,
+    "merge_requests:dbus": 67,
+    "issues:surrounding text": 0,
+    "merge_requests:surrounding text": 0,
+    "issues:candidate": 2,
+    "merge_requests:candidate": 1,
+    "issues:selection": 82,
+    "merge_requests:selection": 16,
+    "issues:preedit": 0,
+    "merge_requests:preedit": 2,
+    "issues:chinese": 1,
+    "merge_requests:chinese": 0,
+    "issues:cjk": 0,
+    "merge_requests:cjk": 0,
+    "issues:input method": 15,
+    "merge_requests:input method": 2
+   },
+   "relevant_hits": [
+    {
+     "iid": 910,
+     "state": "closed",
+     "title": "Phosh Takes a long time to load and freezes when certain wallpapers are chosen",
+     "kw": "completer"
+    },
+    {
+     "iid": 103,
+     "state": "closed",
+     "title": "Improve AM/PM time layout on lockscreen",
+     "kw": "completer"
+    },
+    {
+     "iid": 45,
+     "state": "closed",
+     "title": "Manual keyboard pop up button",
+     "kw": "completer"
+    },
+    {
+     "iid": 8,
+     "state": "opened",
+     "title": "Time-based (and optionally location-based) do-not-disturb mode",
+     "kw": "completer"
+    },
+    {
+     "iid": 1276,
+     "state": "closed",
+     "title": "Not all headers in `generated_dbus_headers`",
+     "kw": "dbus"
+    },
+    {
+     "iid": 1067,
+     "state": "closed",
+     "title": "PhoshShellState exported as a DBus signal",
+     "kw": "dbus"
+    },
+    {
+     "iid": 1068,
+     "state": "opened",
+     "title": "PhoshShellState exported as a DBus signal",
+     "kw": "dbus"
+    },
+    {
+     "iid": 1066,
+     "state": "closed",
+     "title": "power-menu: screenshots: Allow to select area and timeout",
+     "kw": "dbus"
+    },
+    {
+     "iid": 972,
+     "state": "closed",
+     "title": "media-player: Add manager object to track DBus changes, etc",
+     "kw": "dbus"
+    },
+    {
+     "iid": 458,
+     "state": "opened",
+     "title": "PhoshNotifyManager for DBus only",
+     "kw": "dbus"
+    },
+    {
+     "iid": 452,
+     "state": "opened",
+     "title": "dbus: gnome-shell: Ungrab accelerators when the client vanishes",
+     "kw": "dbus"
+    },
+    {
+     "iid": 435,
+     "state": "closed",
+     "title": "Lockscreen keys need to be touched twice to register input. fix is to restart phosh. Happens only occasionally",
+     "kw": "dbus"
+    },
+    {
+     "iid": 422,
+     "state": "opened",
+     "title": "phosh crashes with wlroots 0.12.0: error on 0 dimension without anchors",
+     "kw": "dbus"
+    },
+    {
+     "iid": 360,
+     "state": "closed",
+     "title": "Phosh only recovers the keyboard once.",
+     "kw": "dbus"
+    },
+    {
+     "iid": 322,
+     "state": "opened",
+     "title": "Use dbusmock in tests",
+     "kw": "dbus"
+    },
+    {
+     "iid": 279,
+     "state": "closed",
+     "title": "Settings causes keyboard to hide permanently",
+     "kw": "dbus"
+    },
+    {
+     "iid": 98,
+     "state": "closed",
+     "title": "Keyboard accelerators / media keys",
+     "kw": "dbus"
+    },
+    {
+     "iid": 33,
+     "state": "closed",
+     "title": "Implement gnome-shell's osd DBus interface",
+     "kw": "dbus"
+    },
+    {
+     "iid": 13,
+     "state": "closed",
+     "title": "Handle Redshift via gamma_control wayland protocol and org.gnome.Mutter.DisplayConfig dbus service",
+     "kw": "dbus"
+    },
+    {
+     "iid": 1004,
+     "state": "closed",
+     "title": "Feature request: Allow to switch between available onscreen keyboards",
+     "kw": "input method"
+    },
+    {
+     "iid": 662,
+     "state": "closed",
+     "title": "Input method button is a small target to press",
+     "kw": "input method"
+    },
+    {
+     "iid": 176,
+     "state": "closed",
+     "title": "GtkEntry on a LayerSurface doesn't activate input-method",
+     "kw": "input method"
+    }
+   ]
+  },
+  "wayland-protocols": {
+   "counts": {
+    "issues:completer": 28,
+    "merge_requests:completer": 0,
+    "issues:dbus": 7,
+    "merge_requests:dbus": 5,
+    "issues:surrounding text": 7,
+    "merge_requests:surrounding text": 6,
+    "issues:candidate": 2,
+    "merge_requests:candidate": 0,
+    "issues:selection": 24,
+    "merge_requests:selection": 9,
+    "issues:preedit": 5,
+    "merge_requests:preedit": 11,
+    "issues:chinese": 3,
+    "merge_requests:chinese": 1,
+    "issues:cjk": 3,
+    "merge_requests:cjk": 0,
+    "issues:input method": 28,
+    "merge_requests:input method": 37
+   },
+   "relevant_hits": [
+    {
+     "iid": 324,
+     "state": "opened",
+     "title": "Text Input: External Input Box",
+     "kw": "completer"
+    },
+    {
+     "iid": 322,
+     "state": "closed",
+     "title": "I hope to establish a unified protocol for right-click context menus.",
+     "kw": "completer"
+    },
+    {
+     "iid": 310,
+     "state": "closed",
+     "title": "Proposal for a Unified Focus Management Protocol to Address Persistent Input Method, Shortcut, and Focus Issues on Wayland",
+     "kw": "completer"
+    },
+    {
+     "iid": 309,
+     "state": "closed",
+     "title": "ext-image-copy-capture: add capture_time event for adaptive frame pacing",
+     "kw": "completer"
+    },
+    {
+     "iid": 175,
+     "state": "opened",
+     "title": "wp_presentation: Issues with definition of wp_presentation_feedback::presented timestamp semantics",
+     "kw": "completer"
+    },
+    {
+     "iid": 149,
+     "state": "opened",
+     "title": "Accessibility Input Protocol (`a11y_input_v1`)",
+     "kw": "completer"
+    },
+    {
+     "iid": 41,
+     "state": "opened",
+     "title": "Compositor Role in Input Methods",
+     "kw": "completer"
+    },
+    {
+     "iid": 39,
+     "state": "opened",
+     "title": "Input Method Hub",
+     "kw": "completer"
+    },
+    {
+     "iid": 36,
+     "state": "opened",
+     "title": "Ambiguity in presentation time",
+     "kw": "completer"
+    },
+    {
+     "iid": 66,
+     "state": "opened",
+     "title": "Raw, HID and Direct libInput Protocol.",
+     "kw": "completer"
+    },
+    {
+     "iid": 25,
+     "state": "opened",
+     "title": "Timestamps for synthetic input events",
+     "kw": "dbus"
+    },
+    {
+     "iid": 341,
+     "state": "opened",
+     "title": "text-input: Vietnamese input relies on editing already committed text",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 303,
+     "state": "opened",
+     "title": "text input: How does deletion even work in the terminal?",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 295,
+     "state": "opened",
+     "title": "text-input: Selection and deleting text",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 270,
+     "state": "opened",
+     "title": "text-input-v3 doesn't specify selection removal",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 42,
+     "state": "opened",
+     "title": "text-input: needs more preedit control",
+     "kw": "surrounding text"
+    },
+    {
+     "iid": 304,
+     "state": "opened",
+     "title": "text-input-v3: please elaborate the purpose of the cursor_end parameter in preedit_string events",
+     "kw": "preedit"
+    },
+    {
+     "iid": 342,
+     "state": "opened",
+     "title": "text-input-v3: Add a method to check whether an IME is active",
+     "kw": "input method"
+    },
+    {
+     "iid": 319,
+     "state": "closed",
+     "title": "User Requirement Description: Input Method Mode Switching Behavior",
+     "kw": "input method"
+    },
+    {
+     "iid": 306,
+     "state": "opened",
+     "title": "text-input and input-method version compatibility",
+     "kw": "input method"
+    },
+    {
+     "iid": 291,
+     "state": "opened",
+     "title": "text-input-v3: is sending enter/leave events mandatory?",
+     "kw": "input method"
+    },
+    {
+     "iid": 267,
+     "state": "opened",
+     "title": "Input method popup needs a way to define the geometry",
+     "kw": "input method"
+    },
+    {
+     "iid": 266,
+     "state": "opened",
+     "title": "input method popup: sub-popups",
+     "kw": "input method"
+    },
+    {
+     "iid": 144,
+     "state": "opened",
+     "title": "input-method: suggestion for activation sources and method types",
+     "kw": "input method"
+    },
+    {
+     "iid": 51,
+     "state": "closed",
+     "title": "Add support for client-side input configuration",
+     "kw": "input method"
+    },
+    {
+     "iid": 46,
+     "state": "opened",
+     "title": "Input method and key repetition",
+     "kw": "input method"
+    },
+    {
+     "iid": 40,
+     "state": "opened",
+     "title": "Requirements of Input Method Provider Protocol Side",
+     "kw": "input method"
+    },
+    {
+     "iid": 12,
+     "state": "opened",
+     "title": "RFC: Making it possible to use text-input without keyboard events",
+     "kw": "input method"
+    }
+   ]
+  }
+ }
+}

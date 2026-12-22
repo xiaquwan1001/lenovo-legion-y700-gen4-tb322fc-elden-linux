@@ -1,0 +1,10 @@
+{
+  "repo": "World/Phosh/stevia",
+  "applied": [
+    {
+      "dimension": "route",
+      "gate": "upstream-pr-etiquette",
+      "evidence": "stevia!350 review rounds asked to pin down the design before writing code; this #57 comment only asks placement/shape and offers DESIGN/XML, no patch or MR"
+    }
+  ]
+}

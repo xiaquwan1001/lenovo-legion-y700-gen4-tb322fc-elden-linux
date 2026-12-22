@@ -3,7 +3,7 @@
 > 基线 = 上一层补丁集 `../stevia-059-rebase-20261202/`（v0.59.0 + 01–13）。
 > 两枚补丁都只碰 `src/pos-input-surface.c`，**必须按编号顺序** apply 在 01–13 之后
 > （15 号的上下文含 14 号新增的两行，14 号的上下文含 03 号改过的 `"pipe"` 列表行）。
-> 源树 `/home/xuqianhui/elden-cache/wt/stevia-rebase-20261202`。
+> 源树 `<build-cache>/wt/stevia-rebase-20261202`。
 
 | # | 补丁 | 修什么 | 行数 | 证据 |
 |---|---|---|---|---|

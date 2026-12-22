@@ -46,13 +46,13 @@ git checkout -- scripts/device-ctl
 ## 复现（主机侧）
 
 ```sh
-# D5 源树 = out/stevia-d5d6-device-r117-20261216/work/stevia-src（~elden-cache/wt/stevia-rebase-20261202 复制 + 0003）
+# D5 源树 = out/stevia-d5d6-device-r117-20261216/work/stevia-src（<build-cache>/wt/stevia-rebase-20261202 复制 + 0003）
 git -C out/stevia-d5d6-device-r117-20261216/work/stevia-src apply --check $PWD/patches-userland/stevia-split-kbd-r116-20261216/0003-osk-split-hint-field-not-longpress.patch
 python3 patches-userland/stevia-split-kbd-r116-20261216/check-split-kbd-hint.py \
   --layout out/stevia-d5d6-device-r117-20261216/work/stevia-src/src/layouts/us-split.json \
   --widget out/stevia-d5d6-device-r117-20261216/work/stevia-src/src/pos-osk-widget.c \
   --key out/stevia-d5d6-device-r117-20261216/work/stevia-src/src/pos-osk-key.c \
   --header out/stevia-d5d6-device-r117-20261216/work/stevia-src/src/pos-osk-key.h \
-  --baseline-layout ~/elden-cache/wt/stevia-rebase-20261202/src/layouts/us-split.json --selftest
+  --baseline-layout <build-cache>/wt/stevia-rebase-20261202/src/layouts/us-split.json --selftest
 scripts/device-ctl --selftest        # 100/100 PASS
 ```

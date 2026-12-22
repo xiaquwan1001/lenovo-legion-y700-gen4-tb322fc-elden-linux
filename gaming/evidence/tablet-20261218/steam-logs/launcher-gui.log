@@ -1,0 +1,1390 @@
+Date: 2026-12-18 CST
+[00:02:18.475] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:02:18.475] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:02:18.475] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:02:18.475] Flight recorder: enabled, scopes subscribed: log
+[00:02:18.475] Starting with no config file.
+[00:02:18.475] Output repaint window is 7 ms maximum.
+[00:02:18.475] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:02:18.489] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:02:18.529] Using rendering device: /dev/dri/renderD128
+[00:02:18.534] EGL version: 1.5
+[00:02:18.534] EGL vendor: Mesa Project
+[00:02:18.534] EGL client APIs: OpenGL OpenGL_ES 
+[00:02:18.534] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:02:18.536] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:02:18.536] GLSL version: OpenGL ES GLSL ES 3.20
+[00:02:18.536] GL vendor: freedreno
+[00:02:18.536] GL renderer: Adreno (TM) 830
+[00:02:18.538] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:02:18.538] Using GL renderer
+[00:02:18.538] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:02:18.538] Color manager: no-op
+                 protocol support: no
+[00:02:18.538] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:02:18.538] Output 'wayland0' using color profile: stock sRGB color profile
+[00:02:18.538] Creating 1280x800 wayland output at (0, 0)
+[00:02:18.539] Mode switch failed
+[00:02:18.539] wayland-backend: Using xdg_wm_base
+[00:02:18.539] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:02:18.543] Output 'wayland0' enabled with head(s) wayland0
+[00:02:18.543] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:02:18.543] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:02:18.543] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:02:18.543] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:02:18.543] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:02:18.543] xserver listening on display :0
+[00:02:18.543] launching '/usr/libexec/weston-keyboard'
+[00:02:18.544] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+[00:02:18.602] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+2026-12-17T16:02:38Z weston/Xwayland failed to start
+[00:02:38.614] caught signal 15
+Date: 2026-12-18 CST
+[00:03:53.478] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:03:53.479] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:03:53.479] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:03:53.479] Flight recorder: enabled, scopes subscribed: log
+[00:03:53.479] Starting with no config file.
+[00:03:53.479] Output repaint window is 7 ms maximum.
+[00:03:53.479] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:03:53.491] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:03:53.520] Using rendering device: /dev/dri/renderD128
+[00:03:53.524] EGL version: 1.5
+[00:03:53.524] EGL vendor: Mesa Project
+[00:03:53.524] EGL client APIs: OpenGL OpenGL_ES 
+[00:03:53.524] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:03:53.526] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:03:53.526] GLSL version: OpenGL ES GLSL ES 3.20
+[00:03:53.526] GL vendor: freedreno
+[00:03:53.526] GL renderer: Adreno (TM) 830
+[00:03:53.528] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:03:53.528] Using GL renderer
+[00:03:53.528] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:03:53.528] Color manager: no-op
+                 protocol support: no
+[00:03:53.528] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:03:53.528] Output 'wayland0' using color profile: stock sRGB color profile
+[00:03:53.528] Creating 1280x800 wayland output at (0, 0)
+[00:03:53.529] Mode switch failed
+[00:03:53.529] wayland-backend: Using xdg_wm_base
+[00:03:53.529] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:03:53.533] Output 'wayland0' enabled with head(s) wayland0
+[00:03:53.533] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:03:53.533] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:03:53.533] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:03:53.533] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:03:53.533] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:03:53.533] xserver listening on display :0
+[00:03:53.533] launching '/usr/libexec/weston-keyboard'
+[00:03:53.534] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+[00:03:53.590] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+2026-12-17T16:03:53Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:03:53] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:03:53] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:03:53] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:03:53 minidumps folder is set to /tmp/dumps
+12/18 00:03:53 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(317698)
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:03:53] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:03:53 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:03:53] Using update UI: xwin
+12/18 00:03:53 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(317701)
+[2026-12-18 00:03:53] Create window
+[00:03:53.743] launching '/usr/bin/Xwayland'
+[2026-12-18 00:03:53] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:03:53] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:03:53] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:03:53] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:03:53] Verifying installation...
+[2026-12-18 00:03:53] Verifying file sizes only
+[2026-12-18 00:03:53] Verification complete
+UpdateUI: skip show logo
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+[00:03:53.801] xfixes version: 6.0
+[00:03:53.805] created wm, root 786
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Unsupported maximum keycode 709, clipping.
+>                   X11 cannot support keycodes above 255.
+Errors from xkbcomp are not fatal to the X server
+[2026-12-18 00:03:53] ProcessNextMessage: socket disconnected
+[2026-12-18 00:03:53] No more messages are expected - exiting
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+XOpenIM() failed, LANG = zh_CN.UTF-8
+XOpenIM() failed, LANG = zh_CN.UTF-8XRRGetOutputInfo Workaround: initialized with override: 0 real: (nil)
+Error: XRRGetOutputInfo() is not available
+12/18 00:03:53 minidumps folder is set to /tmp/dumps
+12/18 00:03:53 Init: Installing breakpad exception handler for appid(steamsysinfo)/version(1792618285)/tid(317731)
+Running query: 1 - GpuTopology
+Response: gpu_topology {
+  gpus {
+    id: 1
+    name: "Adreno (TM) 830"
+    vram_size_bytes: 11081351168
+    driver_id: k_EGpuDriverId_MesaTurnip
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  gpus {
+    id: 2
+    name: "llvmpipe (LLVM 22.1.8, 128 bits)"
+    vram_size_bytes: 14775443456
+    driver_id: k_EGpuDriverId_MesaLLVMPipe
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  default_gpu_id: 1
+}
+
+Exit code: 0
+Saving response to: /tmp/steamFjjJHd - 95 bytes
+Error: XRRGetOutputInfo() is not available
+setting LIBGL_KOPPER_DISABLE=true for steamwebhelper to get store working properly
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/gldriverquery: not found
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/vulkandriverquery: not found
+Steam Runtime Launch Service: starting steam-runtime-launcher-service
+Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 317937
+sh: 1: exec: steam-runtime-launcher-service: not found
+Steam Runtime Launch Service: steam-runtime-launcher-service pid 317937 exited
+Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[2026-12-18 00:05:55] Background update loop checking for update. . .
+[2026-12-18 00:05:55] Checking for available updates...
+[2026-12-18 00:05:55] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:05:55] Manifest download: send request
+[2026-12-18 00:05:55] Manifest download: waiting for download to finish
+[2026-12-18 00:06:03] Manifest download: finished
+[2026-12-18 00:06:03] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:06:03] Nothing to do
+[00:06:55.903] caught signal 15
+[00:06:55.903] xserver exited, will restart on demand
+(EE) failed to read Wayland events: Broken pipe
+[00:06:55.906] BUG: finalizing a layer with views still on it.
+2026-12-17T16:06:56Z steam exited rc=0
+Date: 2026-12-18 CST
+[00:07:58.447] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:07:58.447] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:07:58.447] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:07:58.447] Flight recorder: enabled, scopes subscribed: log
+[00:07:58.447] Starting with no config file.
+[00:07:58.447] Output repaint window is 7 ms maximum.
+[00:07:58.447] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:07:58.461] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:07:58.494] Using rendering device: /dev/dri/renderD128
+[00:07:58.499] EGL version: 1.5
+[00:07:58.499] EGL vendor: Mesa Project
+[00:07:58.499] EGL client APIs: OpenGL OpenGL_ES 
+[00:07:58.499] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:07:58.501] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:07:58.501] GLSL version: OpenGL ES GLSL ES 3.20
+[00:07:58.501] GL vendor: freedreno
+[00:07:58.501] GL renderer: Adreno (TM) 830
+[00:07:58.506] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:07:58.506] Using GL renderer
+[00:07:58.506] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:07:58.506] Color manager: no-op
+                 protocol support: no
+[00:07:58.506] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:07:58.506] Output 'wayland0' using color profile: stock sRGB color profile
+[00:07:58.506] Creating 1280x800 wayland output at (0, 0)
+[00:07:58.507] Mode switch failed
+[00:07:58.507] wayland-backend: Using xdg_wm_base
+[00:07:58.507] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:07:58.511] Output 'wayland0' enabled with head(s) wayland0
+[00:07:58.511] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:07:58.511] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:07:58.511] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:07:58.512] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:07:58.512] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:07:58.512] xserver listening on display :0
+[00:07:58.512] launching '/usr/libexec/weston-keyboard'
+[00:07:58.513] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+[00:07:58.580] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+2026-12-17T16:07:58Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:07:58] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:07:58] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:07:58] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:07:58 minidumps folder is set to /tmp/dumps
+12/18 00:07:58 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(328149)
+Looks like steam didn't shutdown cleanly, scheduling immediate update check
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:07:58] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:07:58 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:07:58] Using update UI: xwin
+12/18 00:07:58 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(328151)
+[2026-12-18 00:07:58] Create window
+[00:07:58.707] launching '/usr/bin/Xwayland'
+[2026-12-18 00:07:58] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:07:58] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:07:58] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:07:58] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:07:58] Checking for update on startup
+[2026-12-18 00:07:58] Checking for available updates...
+[2026-12-18 00:07:58] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:07:58] Manifest download: send request
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+[00:07:58.763] xfixes version: 6.0
+[00:07:58.767] created wm, root 786
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Unsupported maximum keycode 709, clipping.
+>                   X11 cannot support keycodes above 255.
+Errors from xkbcomp are not fatal to the X server
+[2026-12-18 00:07:58] Set percent complete: 0
+[2026-12-18 00:07:58] Set status message: Checking for available updates...
+[2026-12-18 00:07:58] Set percent complete: -1
+[2026-12-18 00:07:58] Manifest download: waiting for download to finish
+[2026-12-18 00:07:59] Manifest download: finished
+[2026-12-18 00:07:59] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:07:59] Nothing to do
+[2026-12-18 00:07:59] Verifying installation...
+[2026-12-18 00:07:59] Verifying all executable checksums
+[2026-12-18 00:07:59] Set percent complete: -1
+[2026-12-18 00:07:59] Set status message: Verifying installation...
+[2026-12-18 00:07:59] Show window
+[2026-12-18 00:08:01] Verification complete
+UpdateUI: skip show logo
+[2026-12-18 00:08:01] Destroy window
+[2026-12-18 00:08:01] ProcessNextMessage: socket disconnected
+[2026-12-18 00:08:01] No more messages are expected - exiting
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+XOpenIM() failed, LANG = zh_CN.UTF-8
+XOpenIM() failed, LANG = zh_CN.UTF-8ERROR: unsafe call to unsetenv count:1 var:'DESKTOP_STARTUP_ID'
+XRRGetOutputInfo Workaround: initialized with override: 0 real: (nil)
+Error: XRRGetOutputInfo() is not available
+12/18 00:08:01 minidumps folder is set to /tmp/dumps
+12/18 00:08:01 Init: Installing breakpad exception handler for appid(steamsysinfo)/version(1792618285)/tid(328281)
+Running query: 1 - GpuTopology
+Response: gpu_topology {
+  gpus {
+    id: 1
+    name: "Adreno (TM) 830"
+    vram_size_bytes: 11081351168
+    driver_id: k_EGpuDriverId_MesaTurnip
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  gpus {
+    id: 2
+    name: "llvmpipe (LLVM 22.1.8, 128 bits)"
+    vram_size_bytes: 14775443456
+    driver_id: k_EGpuDriverId_MesaLLVMPipe
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  default_gpu_id: 1
+}
+
+Exit code: 0
+Saving response to: /tmp/steamGbioah - 95 bytes
+Error: XRRGetOutputInfo() is not available
+setting LIBGL_KOPPER_DISABLE=true for steamwebhelper to get store working properly
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/gldriverquery: not found
+Couldn't initialize SDL: wayland not available
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/vulkandriverquery: not found
+Steam Runtime Launch Service: starting steam-runtime-launcher-service
+Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 328534
+sh: 1: exec: steam-runtime-launcher-service: not found
+Steam Runtime Launch Service: steam-runtime-launcher-service pid 328534 exited
+Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+setting LIBGL_KOPPER_DISABLE=true for steamwebhelper to get store working properly
+setting LIBGL_KOPPER_DISABLE=true for steamwebhelper to get store working properly
+setting LIBGL_KOPPER_DISABLE=true for steamwebhelper to get store working properly
+[00:08:35.006] xserver exited, will restart on demand
+(EE) failed to write to Xwayland fd: Broken pipe
+2026-12-17T16:08:35Z steam exited rc=0
+Steam is already running
+Date: 2026-12-18 CST
+[00:10:39.147] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:10:39.147] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:10:39.147] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:10:39.147] Flight recorder: enabled, scopes subscribed: log
+[00:10:39.147] Starting with no config file.
+[00:10:39.147] Output repaint window is 7 ms maximum.
+[00:10:39.147] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:10:39.161] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:10:39.196] Using rendering device: /dev/dri/renderD128
+[00:10:39.201] EGL version: 1.5
+[00:10:39.201] EGL vendor: Mesa Project
+[00:10:39.201] EGL client APIs: OpenGL OpenGL_ES 
+[00:10:39.201] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:10:39.203] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:10:39.203] GLSL version: OpenGL ES GLSL ES 3.20
+[00:10:39.203] GL vendor: freedreno
+[00:10:39.203] GL renderer: Adreno (TM) 830
+[00:10:39.204] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:10:39.204] Using GL renderer
+[00:10:39.204] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:10:39.204] Color manager: no-op
+                 protocol support: no
+[00:10:39.204] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:10:39.204] Output 'wayland0' using color profile: stock sRGB color profile
+[00:10:39.204] Creating 1280x800 wayland output at (0, 0)
+[00:10:39.205] Mode switch failed
+[00:10:39.205] wayland-backend: Using xdg_wm_base
+[00:10:39.205] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:10:39.209] Output 'wayland0' enabled with head(s) wayland0
+[00:10:39.209] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:10:39.209] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:10:39.209] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:10:39.210] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:10:39.210] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:10:39.210] xserver listening on display :0
+[00:10:39.210] launching '/usr/libexec/weston-keyboard'
+[00:10:39.210] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+[00:10:39.266] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+2026-12-17T16:10:39Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:10:39] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:10:39] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:10:39] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:10:39 minidumps folder is set to /tmp/dumps
+12/18 00:10:39 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(334320)
+Looks like steam didn't shutdown cleanly, scheduling immediate update check
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:10:39] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:10:39 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:10:39] Using update UI: xwin
+12/18 00:10:39 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(334322)
+[2026-12-18 00:10:39] Create window
+[00:10:39.411] launching '/usr/bin/Xwayland'
+[2026-12-18 00:10:39] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:10:39] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:10:39] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:10:39] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:10:39] Checking for update on startup
+[2026-12-18 00:10:39] Checking for available updates...
+[2026-12-18 00:10:39] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:10:39] Manifest download: send request
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+[00:10:39.473] xfixes version: 6.0
+[00:10:39.477] created wm, root 786
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Unsupported maximum keycode 709, clipping.
+>                   X11 cannot support keycodes above 255.
+Errors from xkbcomp are not fatal to the X server
+[2026-12-18 00:10:39] Set percent complete: 0
+[2026-12-18 00:10:39] Set status message: Checking for available updates...
+[2026-12-18 00:10:39] Set percent complete: -1
+[2026-12-18 00:10:39] Manifest download: waiting for download to finish
+[2026-12-18 00:10:39] Manifest download: finished
+[2026-12-18 00:10:39] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:10:39] Nothing to do
+[2026-12-18 00:10:39] Verifying installation...
+[2026-12-18 00:10:39] Verifying all executable checksums
+[2026-12-18 00:10:39] Set percent complete: -1
+[2026-12-18 00:10:39] Set status message: Verifying installation...
+[2026-12-18 00:10:39] Show window
+[2026-12-18 00:10:41] Verification complete
+UpdateUI: skip show logo
+[2026-12-18 00:10:41] Destroy window
+[2026-12-18 00:10:41] Shutdown
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+XOpenIM() failed, LANG = zh_CN.UTF-8
+XOpenIM() failed, LANG = zh_CN.UTF-8XRRGetOutputInfo Workaround: initialized with override: 0 real: (nil)
+Error: XRRGetOutputInfo() is not available
+12/18 00:10:41 minidumps folder is set to /tmp/dumps
+12/18 00:10:41 Init: Installing breakpad exception handler for appid(steamsysinfo)/version(1792618285)/tid(334414)
+Running query: 1 - GpuTopology
+Response: gpu_topology {
+  gpus {
+    id: 1
+    name: "Adreno (TM) 830"
+    vram_size_bytes: 11081351168
+    driver_id: k_EGpuDriverId_MesaTurnip
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  gpus {
+    id: 2
+    name: "llvmpipe (LLVM 22.1.8, 128 bits)"
+    vram_size_bytes: 14775443456
+    driver_id: k_EGpuDriverId_MesaLLVMPipe
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  default_gpu_id: 1
+}
+
+Exit code: 0
+Saving response to: /tmp/steambAOeKp - 95 bytes
+Error: XRRGetOutputInfo() is not available
+setting LIBGL_KOPPER_DISABLE=true for steamwebhelper to get store working properly
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/gldriverquery: not found
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/vulkandriverquery: not found
+Steam Runtime Launch Service: starting steam-runtime-launcher-service
+Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 334613
+sh: 1: exec: steam-runtime-launcher-service: not found
+Steam Runtime Launch Service: steam-runtime-launcher-service pid 334613 exited
+Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[00:11:24.273] caught signal 15
+[00:11:24.273] xserver exited, will restart on demand
+(EE) failed to read Wayland events: Broken pipe
+[00:11:24.276] BUG: finalizing a layer with views still on it.
+2026-12-17T16:11:24Z steam exited rc=0
+Date: 2026-12-18 CST
+[00:14:58.857] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:14:58.857] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:14:58.857] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:14:58.857] Flight recorder: enabled, scopes subscribed: log
+[00:14:58.857] Starting with no config file.
+[00:14:58.857] Output repaint window is 7 ms maximum.
+[00:14:58.857] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:14:58.869] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:14:58.894] Using rendering device: /dev/dri/renderD128
+[00:14:58.898] EGL version: 1.5
+[00:14:58.898] EGL vendor: Mesa Project
+[00:14:58.898] EGL client APIs: OpenGL OpenGL_ES 
+[00:14:58.898] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:14:58.900] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:14:58.900] GLSL version: OpenGL ES GLSL ES 3.20
+[00:14:58.900] GL vendor: freedreno
+[00:14:58.900] GL renderer: Adreno (TM) 830
+[00:14:58.901] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:14:58.902] Using GL renderer
+[00:14:58.902] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:14:58.902] Color manager: no-op
+                 protocol support: no
+[00:14:58.902] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:14:58.902] Output 'wayland0' using color profile: stock sRGB color profile
+[00:14:58.902] Creating 1280x800 wayland output at (0, 0)
+[00:14:58.902] Mode switch failed
+[00:14:58.902] wayland-backend: Using xdg_wm_base
+[00:14:58.902] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:14:58.906] Output 'wayland0' enabled with head(s) wayland0
+[00:14:58.906] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:14:58.906] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:14:58.906] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:14:58.907] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:14:58.907] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:14:58.907] xserver listening on display :0
+[00:14:58.907] launching '/usr/libexec/weston-keyboard'
+[00:14:58.908] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+[00:14:58.963] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+2026-12-17T16:14:59Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:14:59] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:14:59] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:14:59] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:14:59 minidumps folder is set to /tmp/dumps
+12/18 00:14:59 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(343693)
+Looks like steam didn't shutdown cleanly, scheduling immediate update check
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:14:59] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:14:59 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:14:59] Using update UI: xwin
+12/18 00:14:59 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(343740)
+[2026-12-18 00:14:59] Create window
+[00:14:59.119] launching '/usr/bin/Xwayland'
+[2026-12-18 00:14:59] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:14:59] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:14:59] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:14:59] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:14:59] Checking for update on startup
+[2026-12-18 00:14:59] Checking for available updates...
+[2026-12-18 00:14:59] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:14:59] Manifest download: send request
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Multiple symbols for level 1/group 1 on key <FK23>
+>                   Using F23, ignoring XF86TouchpadOff
+> Warning:          Symbol map for key <FK23> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Symbol map for key <FK24> redefined
+>                   Using last definition for conflicting fields
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOn
+> Warning:          Could not resolve keysym XF86ElectronicPrivacyScreenOff
+> Warning:          Could not resolve keysym XF86ActionOnSelection
+> Warning:          Could not resolve keysym XF86ContextualInsert
+> Warning:          Could not resolve keysym XF86ContextualQuery
+Errors from xkbcomp are not fatal to the X server
+[00:14:59.175] xfixes version: 6.0
+[00:14:59.179] created wm, root 786
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Unsupported maximum keycode 709, clipping.
+>                   X11 cannot support keycodes above 255.
+Errors from xkbcomp are not fatal to the X server
+[2026-12-18 00:14:59] Set percent complete: 0
+[2026-12-18 00:14:59] Set status message: Checking for available updates...
+[2026-12-18 00:14:59] Set percent complete: -1
+[2026-12-18 00:14:59] Manifest download: waiting for download to finish
+[2026-12-18 00:15:00] Manifest download: finished
+[2026-12-18 00:15:00] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:00] Nothing to do
+[2026-12-18 00:15:00] Verifying installation...
+[2026-12-18 00:15:00] Verifying all executable checksums
+[2026-12-18 00:15:00] Set percent complete: -1
+[2026-12-18 00:15:00] Set status message: Verifying installation...
+[2026-12-18 00:15:00] Show window
+[2026-12-18 00:15:01] Verification complete
+UpdateUI: skip show logo
+[2026-12-18 00:15:01] Destroy window
+[2026-12-18 00:15:01] Shutdown
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+XOpenIM() failed, LANG = zh_CN.UTF-8
+XOpenIM() failed, LANG = zh_CN.UTF-8XRRGetOutputInfo Workaround: initialized with override: 0 real: (nil)
+Error: XRRGetOutputInfo() is not available
+12/18 00:15:01 minidumps folder is set to /tmp/dumps
+12/18 00:15:01 Init: Installing breakpad exception handler for appid(steamsysinfo)/version(1792618285)/tid(343896)
+Running query: 1 - GpuTopology
+Response: gpu_topology {
+  gpus {
+    id: 1
+    name: "Adreno (TM) 830"
+    vram_size_bytes: 11081351168
+    driver_id: k_EGpuDriverId_MesaTurnip
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  gpus {
+    id: 2
+    name: "llvmpipe (LLVM 22.1.8, 128 bits)"
+    vram_size_bytes: 14775443456
+    driver_id: k_EGpuDriverId_MesaLLVMPipe
+    driver_version_major: 26
+    driver_version_minor: 2
+    driver_version_patch: 8
+    luid: 0
+  }
+  default_gpu_id: 1
+}
+
+Exit code: 0
+Saving response to: /tmp/steamemdijP - 95 bytes
+Error: XRRGetOutputInfo() is not available
+setting LIBGL_KOPPER_DISABLE=true for steamwebhelper to get store working properly
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/gldriverquery: not found
+/bin/sh: 1: /home/xuqianhui1001/.local/share/Steam/steamrtarm64/../steamrtarm32/vulkandriverquery: not found
+Steam Runtime Launch Service: starting steam-runtime-launcher-service
+Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 344176
+sh: 1: exec: steam-runtime-launcher-service: not found
+Steam Runtime Launch Service: steam-runtime-launcher-service pid 344176 exited
+Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[00:15:14.845] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+An output named 'wayland0' already existsThe XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Unsupported maximum keycode 709, clipping.
+>                   X11 cannot support keycodes above 255.
+> Warning:          Virtual modifier Hyper multiply defined
+>                   Using 0, ignoring 0
+> Warning:          Virtual modifier ScrollLock multiply defined
+>                   Using 0, ignoring 0
+Errors from xkbcomp are not fatal to the X server
+(EE) failed to read Wayland events: Connection reset by peer
+2026-12-17T16:15:16Z steam exited rc=0
+Date: 2026-12-18 CST
+[00:15:19.410] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:15:19.410] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:15:19.410] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:15:19.410] Flight recorder: enabled, scopes subscribed: log
+[00:15:19.410] Starting with no config file.
+[00:15:19.410] Output repaint window is 7 ms maximum.
+[00:15:19.410] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:15:19.423] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:15:19.451] Using rendering device: /dev/dri/renderD128
+[00:15:19.456] EGL version: 1.5
+[00:15:19.456] EGL vendor: Mesa Project
+[00:15:19.456] EGL client APIs: OpenGL OpenGL_ES 
+[00:15:19.456] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:15:19.458] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:15:19.458] GLSL version: OpenGL ES GLSL ES 3.20
+[00:15:19.458] GL vendor: freedreno
+[00:15:19.458] GL renderer: Adreno (TM) 830
+[00:15:19.460] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:15:19.460] Using GL renderer
+[00:15:19.460] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:15:19.460] Color manager: no-op
+                 protocol support: no
+[00:15:19.460] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:15:19.460] Output 'wayland0' using color profile: stock sRGB color profile
+[00:15:19.460] Creating 1280x800 wayland output at (0, 0)
+[00:15:19.460] Mode switch failed
+[00:15:19.460] wayland-backend: Using xdg_wm_base
+[00:15:19.460] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:15:19.464] Output 'wayland0' enabled with head(s) wayland0
+[00:15:19.464] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:15:19.464] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:15:19.464] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:15:19.464] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:15:19.464] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:15:19.465] unlinking stale lock file /tmp/.X0-lock
+[00:15:19.465] xserver listening on display :0
+[00:15:19.465] launching '/usr/libexec/weston-keyboard'
+[00:15:19.465] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+2026-12-17T16:15:19Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:19] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:19] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:19] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:15:19 minidumps folder is set to /tmp/dumps
+12/18 00:15:19 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(344877)
+Looks like steam didn't shutdown cleanly, scheduling immediate update check
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:19] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:15:19 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:15:19] Using update UI: xwin
+12/18 00:15:19 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(344879)
+[2026-12-18 00:15:19] Create window
+CBaseLinuxUpdateUI::BaseCreateWindow: XOpenDisplay failed
+Error: Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+[2026-12-18 00:15:19] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:19] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:19] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:19] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:19] Checking for update on startup
+[2026-12-18 00:15:19] Set percent complete: 0
+[2026-12-18 00:15:19] Checking for available updates...
+[2026-12-18 00:15:19] Set status message: Checking for available updates...
+Using host zenity for message
+[2026-12-18 00:15:19] Set percent complete: -1
+[2026-12-18 00:15:19] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:19] Manifest download: send request
+Error:
+Unable to open a connection to X
+
+Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+
+Press enter to continue: [2026-12-18 00:15:19] Manifest download: waiting for download to finish
+[2026-12-18 00:15:20] Manifest download: finished
+[2026-12-18 00:15:20] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:20] Nothing to do
+[2026-12-18 00:15:20] Verifying installation...
+[2026-12-18 00:15:20] Set percent complete: -1
+[2026-12-18 00:15:20] Verifying all executable checksums
+[2026-12-18 00:15:20] Set status message: Verifying installation...
+[2026-12-18 00:15:20] Show window
+[2026-12-18 00:15:21] Verification complete
+UpdateUI: skip show logo
+[2026-12-18 00:15:21] Destroy window
+[2026-12-18 00:15:22] Shutdown
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+Unable to open X11 display, exiting
+Unable to open X11 display, exiting2026-12-17T16:15:22Z steam exited rc=0
+Date: 2026-12-18 CST
+[00:15:22.431] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:15:22.431] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:15:22.431] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:15:22.431] Flight recorder: enabled, scopes subscribed: log
+[00:15:22.431] Starting with no config file.
+[00:15:22.432] Output repaint window is 7 ms maximum.
+[00:15:22.432] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:15:22.445] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:15:22.472] Using rendering device: /dev/dri/renderD128
+[00:15:22.477] EGL version: 1.5
+[00:15:22.477] EGL vendor: Mesa Project
+[00:15:22.477] EGL client APIs: OpenGL OpenGL_ES 
+[00:15:22.477] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:15:22.479] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:15:22.479] GLSL version: OpenGL ES GLSL ES 3.20
+[00:15:22.479] GL vendor: freedreno
+[00:15:22.479] GL renderer: Adreno (TM) 830
+[00:15:22.481] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:15:22.481] Using GL renderer
+[00:15:22.481] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:15:22.481] Color manager: no-op
+                 protocol support: no
+[00:15:22.481] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:15:22.481] Output 'wayland0' using color profile: stock sRGB color profile
+[00:15:22.481] Creating 1280x800 wayland output at (0, 0)
+[00:15:22.481] Mode switch failed
+[00:15:22.481] wayland-backend: Using xdg_wm_base
+[00:15:22.481] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:15:22.485] Output 'wayland0' enabled with head(s) wayland0
+[00:15:22.485] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:15:22.485] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:15:22.485] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:15:22.485] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:15:22.485] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:15:22.485] unlinking stale lock file /tmp/.X0-lock
+[00:15:22.486] xserver listening on display :0
+[00:15:22.486] launching '/usr/libexec/weston-keyboard'
+[00:15:22.487] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+2026-12-17T16:15:22Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:22] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:22] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:22] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:15:22 minidumps folder is set to /tmp/dumps
+12/18 00:15:22 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(345001)
+Looks like steam didn't shutdown cleanly, scheduling immediate update check
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:22] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:15:22 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:15:22] Using update UI: xwin
+12/18 00:15:22 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(345003)
+[2026-12-18 00:15:22] Create window
+CBaseLinuxUpdateUI::BaseCreateWindow: XOpenDisplay failed
+Error: Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+[2026-12-18 00:15:22] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:22] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:22] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:22] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:22] Checking for update on startup
+[2026-12-18 00:15:22] Set percent complete: 0
+[2026-12-18 00:15:22] Checking for available updates...
+[2026-12-18 00:15:22] Set status message: Checking for available updates...
+[2026-12-18 00:15:22] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:22] Set percent complete: -1
+Using host zenity for message
+[2026-12-18 00:15:22] Manifest download: send request
+Error:
+Unable to open a connection to X
+
+Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+
+Press enter to continue: [2026-12-18 00:15:22] Manifest download: waiting for download to finish
+[2026-12-18 00:15:23] Manifest download: finished
+[2026-12-18 00:15:23] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:23] Nothing to do
+[2026-12-18 00:15:23] Verifying installation...
+[2026-12-18 00:15:23] Set percent complete: -1
+[2026-12-18 00:15:23] Verifying all executable checksums
+[2026-12-18 00:15:23] Set status message: Verifying installation...
+[2026-12-18 00:15:23] Show window
+[2026-12-18 00:15:24] Verification complete
+UpdateUI: skip show logo
+[2026-12-18 00:15:24] Destroy window
+[2026-12-18 00:15:24] Shutdown
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+Unable to open X11 display, exiting
+Unable to open X11 display, exiting2026-12-17T16:15:24Z steam exited rc=0
+Date: 2026-12-18 CST
+[00:15:29.648] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:15:29.648] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:15:29.648] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:15:29.648] Flight recorder: enabled, scopes subscribed: log
+[00:15:29.648] Starting with no config file.
+[00:15:29.648] Output repaint window is 7 ms maximum.
+[00:15:29.648] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:15:29.660] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:15:29.685] Using rendering device: /dev/dri/renderD128
+[00:15:29.690] EGL version: 1.5
+[00:15:29.690] EGL vendor: Mesa Project
+[00:15:29.690] EGL client APIs: OpenGL OpenGL_ES 
+[00:15:29.690] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:15:29.692] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:15:29.692] GLSL version: OpenGL ES GLSL ES 3.20
+[00:15:29.692] GL vendor: freedreno
+[00:15:29.692] GL renderer: Adreno (TM) 830
+[00:15:29.693] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:15:29.694] Using GL renderer
+[00:15:29.694] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:15:29.694] Color manager: no-op
+                 protocol support: no
+[00:15:29.694] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:15:29.694] Output 'wayland0' using color profile: stock sRGB color profile
+[00:15:29.694] Creating 1280x800 wayland output at (0, 0)
+[00:15:29.694] Mode switch failed
+[00:15:29.694] wayland-backend: Using xdg_wm_base
+[00:15:29.694] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:15:29.697] Output 'wayland0' enabled with head(s) wayland0
+[00:15:29.697] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:15:29.697] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:15:29.698] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:15:29.698] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:15:29.698] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:15:29.698] unlinking stale lock file /tmp/.X0-lock
+[00:15:29.698] xserver listening on display :0
+[00:15:29.698] launching '/usr/libexec/weston-keyboard'
+[00:15:29.699] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+2026-12-17T16:15:29Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:29] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:29] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:29] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:15:29 minidumps folder is set to /tmp/dumps
+12/18 00:15:29 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(345381)
+Looks like steam didn't shutdown cleanly, scheduling immediate update check
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:29] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:15:29 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:15:29] Using update UI: xwin
+12/18 00:15:29 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(345383)
+[2026-12-18 00:15:29] Create window
+CBaseLinuxUpdateUI::BaseCreateWindow: XOpenDisplay failed
+Error: Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+Using host zenity for message
+[2026-12-18 00:15:29] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:29] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:29] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:29] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:29] Checking for update on startup
+[2026-12-18 00:15:29] Set percent complete: 0
+[2026-12-18 00:15:29] Checking for available updates...
+[2026-12-18 00:15:29] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:29] Set status message: Checking for available updates...
+[2026-12-18 00:15:29] Set percent complete: -1
+[2026-12-18 00:15:29] Manifest download: send request
+Error:
+Unable to open a connection to X
+
+Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+
+Press enter to continue: [2026-12-18 00:15:30] Manifest download: waiting for download to finish
+Steam is already running
+[2026-12-18 00:15:30] Manifest download: finished
+[2026-12-18 00:15:30] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:30] Nothing to do
+[2026-12-18 00:15:30] Verifying installation...
+[2026-12-18 00:15:30] Set percent complete: -1
+[2026-12-18 00:15:30] Verifying all executable checksums
+[2026-12-18 00:15:30] Set status message: Verifying installation...
+[2026-12-18 00:15:30] Show window
+[2026-12-18 00:15:32] Verification complete
+UpdateUI: skip show logo
+[2026-12-18 00:15:32] Destroy window
+[2026-12-18 00:15:32] Shutdown
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+Unable to open X11 display, exiting
+Unable to open X11 display, exiting2026-12-17T16:15:32Z steam exited rc=0
+Date: 2026-12-18 CST
+[00:15:40.535] weston 16.0.2
+               https://wayland.freedesktop.org
+               Bug reports to: https://gitlab.freedesktop.org/wayland/weston/issues/
+               Build: 16.0.2
+[00:15:40.535] Command line: weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0
+[00:15:40.535] OS: Linux, 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb, #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026, aarch64
+[00:15:40.535] Flight recorder: enabled, scopes subscribed: log
+[00:15:40.535] Starting with no config file.
+[00:15:40.535] Output repaint window is 7 ms maximum.
+[00:15:40.535] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/wayland-backend.so'
+[00:15:40.551] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/gl-renderer.so'
+[00:15:40.584] Using rendering device: /dev/dri/renderD128
+[00:15:40.589] EGL version: 1.5
+[00:15:40.589] EGL vendor: Mesa Project
+[00:15:40.589] EGL client APIs: OpenGL OpenGL_ES 
+[00:15:40.589] EGL features:
+               EGL Wayland extension: no
+               context priority: yes
+               buffer age: yes
+               partial update: no
+               swap buffers with damage: yes
+               configless context: yes
+               surfaceless context: yes
+               dmabuf support: modifiers
+               fence sync: yes (native, wait)
+[00:15:40.591] GL version: OpenGL ES 3.2 Mesa 26.2.8-2
+[00:15:40.591] GLSL version: OpenGL ES GLSL ES 3.20
+[00:15:40.591] GL vendor: freedreno
+[00:15:40.591] GL renderer: Adreno (TM) 830
+[00:15:40.593] GL ES 3.2 - renderer features:
+               read-back format: ARGB8888
+               glReadPixels supports y-flip: yes
+               glReadPixels supports PBO: yes
+               wl_shm 10 bpc formats: yes
+               wl_shm 16 bpc formats: yes
+               wl_shm half-float formats: yes
+               internal R and RG formats: yes
+               OES_EGL_image_external: yes
+               GPU timeline: yes
+               Texture immutability: yes
+               Required precision: yes
+               In-shader blending: yes
+[00:15:40.593] Using GL renderer
+[00:15:40.593] Registered plugin API 'weston_windowed_output_api_wayland_v2' of size 16
+[00:15:40.593] Color manager: no-op
+                 protocol support: no
+[00:15:40.593] Output 'wayland0' attempts EOTF mode SDR and colorimetry mode default.
+[00:15:40.593] Output 'wayland0' using color profile: stock sRGB color profile
+[00:15:40.593] Creating 1280x800 wayland output at (0, 0)
+[00:15:40.593] Mode switch failed
+[00:15:40.593] wayland-backend: Using xdg_wm_base
+[00:15:40.593] Chosen EGL config details: id:  31 rgba: 8 8 8 8 buf: 32 dep:  0 stcl: 0 int: 0-1 type: win|pbf val: fix vis_id: 0x34325241
+[00:15:40.597] Output 'wayland0' enabled with head(s) wayland0
+[00:15:40.597] Compositor capabilities:
+               arbitrary surface rotation: yes
+               screen capture uses y-flip: yes
+               cursor planes: no
+               arbitrary resolutions: no
+               view mask clipping: yes
+               explicit sync: yes
+               color operations: yes
+               color representation: yes
+               in-shader blending: yes
+               presentation clock: CLOCK_MONOTONIC_RAW, id 4
+               presentation clock resolution: 0.000000001 s
+[00:15:40.597] Loading module '/usr/lib/aarch64-linux-gnu/weston/desktop-shell.so'
+[00:15:40.597] Loading module '/usr/lib/aarch64-linux-gnu/libweston-16/xwayland.so'
+[00:15:40.598] Registered plugin API 'weston_xwayland_v3' of size 32
+[00:15:40.598] Registered plugin API 'weston_xwayland_surface_v2' of size 24
+[00:15:40.598] unlinking stale lock file /tmp/.X0-lock
+[00:15:40.598] xserver listening on display :0
+[00:15:40.598] launching '/usr/libexec/weston-keyboard'
+[00:15:40.599] launching '/usr/libexec/weston-desktop-shell'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+2026-12-17T16:15:40Z launching steam
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:40] Startup - updater built Oct 21 2026 21:09:58
+[2026-12-18 00:15:40] Startup - Steam Client launched with: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-noreactlog'
+[2026-12-18 00:15:40] Opted in to client beta 'steamdeck_stable' via beta file
+You are in the 'steamdeck_stable' client beta.
+12/18 00:15:40 minidumps folder is set to /tmp/dumps
+12/18 00:15:40 Init: Installing breakpad exception handler for appid(steam)/version(1792618285)/tid(345758)
+Looks like steam didn't shutdown cleanly, scheduling immediate update check
+CProcessEnvironmentManager is ready, 5 preallocated environment variables.
+WARNING: setlocale('en_US.UTF-8') failed, using locale: 'C'. International characters may not work.
+[2026-12-18 00:15:40] Process started with command-line: '/home/xuqianhui1001/.local/share/Steam/steamrtarm64/steam' '-child-update-ui' '-child-update-ui-socket' '8' '-noreactlog'
+12/18 00:15:40 minidumps folder is set to /tmp/dumps
+[2026-12-18 00:15:40] Using update UI: xwin
+12/18 00:15:40 Init: Installing breakpad exception handler for appid(steam)/version(0)/tid(345760)
+[2026-12-18 00:15:40] Create window
+CBaseLinuxUpdateUI::BaseCreateWindow: XOpenDisplay failed
+Error: Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+Using host zenity for message
+[2026-12-18 00:15:40] Loading cached metrics from disk (/home/xuqianhui1001/.local/share/Steam/package/steam_client_metrics.bin)
+[2026-12-18 00:15:40] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
+[2026-12-18 00:15:40] Using the following download hosts for Public, Realm steamglobal
+[2026-12-18 00:15:40] 1. https://client-update.steamstatic.com, /, Realm 'steamglobal', weight was 1, source = 'baked in'
+[2026-12-18 00:15:40] Checking for update on startup
+[2026-12-18 00:15:40] Set percent complete: 0
+[2026-12-18 00:15:40] Checking for available updates...
+[2026-12-18 00:15:40] Set status message: Checking for available updates...
+[2026-12-18 00:15:40] Downloading manifest: https://client-update.steamstatic.com/steam_client_steamdeck_stable_linuxarm64
+[2026-12-18 00:15:40] Set percent complete: -1
+[2026-12-18 00:15:40] Manifest download: send request
+Error:
+Unable to open a connection to X
+
+Check your DISPLAY environment variable and make sure that you have enabled X.
+If you are running remotely, make sure that you have a remote connection which will allow an X connection.
+
+For more information visit https://support.steampowered.com/kb_article.php?ref=4050-WOJB-0608
+
+Press enter to continue: [2026-12-18 00:15:41] Manifest download: waiting for download to finish
+Steam is already running
+[2026-12-18 00:15:41] Manifest download: finished
+[2026-12-18 00:15:41] Download skipped: /steam_client_steamdeck_stable_linuxarm64 version 1792618285, installed version 1792618285, existing pending version 0
+[2026-12-18 00:15:41] Nothing to do
+[2026-12-18 00:15:41] Verifying installation...
+[2026-12-18 00:15:41] Set percent complete: -1
+[2026-12-18 00:15:41] Verifying all executable checksums
+[2026-12-18 00:15:41] Set status message: Verifying installation...
+[2026-12-18 00:15:41] Show window
+[2026-12-18 00:15:43] Verification complete
+UpdateUI: skip show logo
+[2026-12-18 00:15:43] Destroy window
+[2026-12-18 00:15:43] Shutdown
+
+Steam logging initialized: directory: /home/xuqianhui1001/.local/share/Steam/logs
+
+Unable to open X11 display, exiting
+Unable to open X11 display, exiting2026-12-17T16:15:43Z steam exited rc=0

@@ -48,8 +48,8 @@ r117 的 `phoc_output_snapshot_scene()` 把快照渲染的 damage 区域算成�
 ## 构建（aarch64，0 新告警）
 
 ```sh
-sudo -n /usr/local/sbin/elden-chroot-build \
-  /home/xuqianhui/y700-elden/out/t136-rot-anim-r119-20261216/phoc-src \
+sudo -n /usr/local/sbin/<chroot-build-wrapper> \
+  <repo>/out/t136-rot-anim-r119-20261216/phoc-src \
   --name t136-rotation-anim-r119 \
   --subprojects-from /opt/elden/arm64-sid/build-phoc-src0580/phoc -- \
   -Dbuildtype=release -Dembed-wlroots=enabled -Dgtk_doc=false -Dman=false \

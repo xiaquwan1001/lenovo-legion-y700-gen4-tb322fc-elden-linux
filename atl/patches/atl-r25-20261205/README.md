@@ -13,7 +13,7 @@
 ## 构建与安装（只进一次性前缀）
 
 ```
-build-slot take y700-elden:atl-r25 --jobs 6
+build-slot take <slot>:atl-r25 --jobs 6      # <slot> = 宿主 build-slot 名
 ninja -C out/atl-20261204/src/android_translation_layer/build -j6 libandroid.so.0
 cp -a ~/.local/atl-wrap-20261205 ~/.local/atl-wrap-r25        # 基线前缀只读
 cp out/atl-20261204/src/android_translation_layer/build/libandroid.so.0 \

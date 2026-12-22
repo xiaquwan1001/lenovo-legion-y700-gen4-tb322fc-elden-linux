@@ -37,8 +37,8 @@ phoc: types/buffer/buffer.c:65: wlr_buffer_unlock: Assertion `buffer->n_locks > 
 ## 构建（aarch64，0 新告警；耗时 95.2 s）
 
 ```sh
-sudo -n /usr/local/sbin/elden-chroot-build \
-  /home/xuqianhui/y700-elden/out/t136-rot-anim-r117-20261216/phoc-src \
+sudo -n /usr/local/sbin/<chroot-build-wrapper> \
+  <repo>/out/t136-rot-anim-r117-20261216/phoc-src \
   --name t136-rotation-anim-r117 \
   --subprojects-from /opt/elden/arm64-sid/build-phoc-src0580/phoc -- \
   -Dbuildtype=release -Dembed-wlroots=enabled -Dgtk_doc=false -Dman=false \

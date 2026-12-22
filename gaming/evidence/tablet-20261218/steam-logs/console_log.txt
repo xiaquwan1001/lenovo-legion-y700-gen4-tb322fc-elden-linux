@@ -1,0 +1,309 @@
+
+
+[2026-12-17 23:56:50] Client version: 1792618285
+[2026-12-17 23:56:50] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-17 23:56:50] Warning: wayland init failed, some functionality may be unavailable
+[2026-12-17 23:56:50] Loaded SDL version 3.4.0-1576-gab5541ec5
+[2026-12-17 23:56:50] XOpenIM() failed, LANG = zh_CN.UTF-8
+[2026-12-17 23:56:50] GetWin32Stats: display was not open yet, good
+[2026-12-17 23:56:50] GetWin32Stats: display was not open yet, good
+[2026-12-17 23:56:50] Using udev for HIDAPI joystick device discovery
+[2026-12-17 23:56:50] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-17 23:56:50] PulseAudio connect failed (used only for Mic Volume Control) with error: Access denied
+[2026-12-17 23:56:50] PulseAudio context init failed
+[2026-12-17 23:56:50] Steam Runtime Launch Service: starting steam-runtime-launcher-service
+[2026-12-17 23:56:50] Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 303747
+[2026-12-17 23:56:50] WARNING: unable to link protobuf_parse_stats and protobuf_parse_stats because one or more is a ConCommand.
+[2026-12-17 23:56:50] Using udev for joystick device discovery
+[2026-12-17 23:56:50] Failed to init SteamVR because it isn't installed
+[2026-12-17 23:56:52] Skipping Virtual to VGUI translation for keyMap Key 138
+[2026-12-17 23:56:52] Skipping Virtual to VGUI translation for keyMap Key 139
+[2026-12-17 23:56:52] Skipping Virtual to VGUI translation for keyMap Key 140
+[2026-12-17 23:56:52] Skipping Virtual to VGUI translation for keyMap Key 141
+[2026-12-17 23:56:52] Skipping Virtual to VGUI translation for keyMap Key 142
+[2026-12-17 23:56:52] Skipping Virtual to VGUI translation for keyMap Key 143
+[2026-12-17 23:56:52] Skipping Virtual to VGUI translation for keyMap Key 144
+[2026-12-17 23:56:52] Console Log Start
+[2026-12-17 23:56:52] Steam Runtime Launch Service: steam-runtime-launcher-service pid 303747 exited
+[2026-12-17 23:56:52] Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[2026-12-17 23:56:53] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:48252
+[2026-12-17 23:56:53] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:56658
+[2026-12-17 23:56:53] GetIPCConnectionDetails: p303474
+[2026-12-17 23:56:53] GetIPCConnectionDetails: R303472
+[2026-12-17 23:56:53] GetIPCConnectionDetails: u1001
+[2026-12-17 23:56:53] GetIPCConnectionDetails: nlocalhost:45295->localhost:48252
+[2026-12-17 23:56:53] GetIPCConnectionDetails: p303849
+[2026-12-17 23:56:53] GetIPCConnectionDetails: R303609
+[2026-12-17 23:56:53] GetIPCConnectionDetails: u1001
+[2026-12-17 23:56:53] GetIPCConnectionDetails: nlocalhost:48252->localhost:45295
+[2026-12-17 23:56:53] GetIPCConnectionDetails: p303474
+[2026-12-17 23:56:53] GetIPCConnectionDetails: R303472
+[2026-12-17 23:56:53] GetIPCConnectionDetails: u1001
+[2026-12-17 23:56:53] GetIPCConnectionDetails: nlocalhost:44753->localhost:56658
+[2026-12-17 23:56:53] GetIPCConnectionDetails: p303849
+[2026-12-17 23:56:53] GetIPCConnectionDetails: R303609
+[2026-12-17 23:56:53] GetIPCConnectionDetails: u1001
+[2026-12-17 23:56:53] GetIPCConnectionDetails: nlocalhost:56658->localhost:44753
+[2026-12-17 23:56:53] STARTUP SlowJSMethodCall Updates.GetCurrentOSBranch took 8.5ms
+[2026-12-17 23:56:53] STARTUP SlowJSMethodCall User.RegisterForCurrentUserChanges took 1.5ms
+
+
+[2026-12-18 00:03:53] Client version: 1792618285
+[2026-12-18 00:03:53] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:03:53] Warning: wayland init failed, some functionality may be unavailable
+[2026-12-18 00:03:53] Loaded SDL version 3.4.0-1576-gab5541ec5
+[2026-12-18 00:03:53] XOpenIM() failed, LANG = zh_CN.UTF-8
+[2026-12-18 00:03:53] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:03:53] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:03:53] Using udev for HIDAPI joystick device discovery
+[2026-12-18 00:03:53] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:03:53] PulseAudio connect failed (used only for Mic Volume Control) with error: Access denied
+[2026-12-18 00:03:53] PulseAudio context init failed
+[2026-12-18 00:03:53] WARNING: unable to link protobuf_parse_stats and protobuf_parse_stats because one or more is a ConCommand.
+[2026-12-18 00:03:53] Using udev for joystick device discovery
+[2026-12-18 00:03:53] Steam Runtime Launch Service: starting steam-runtime-launcher-service
+[2026-12-18 00:03:53] Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 317937
+[2026-12-18 00:03:53] Failed to init SteamVR because it isn't installed
+[2026-12-18 00:03:55] Skipping Virtual to VGUI translation for keyMap Key 138
+[2026-12-18 00:03:55] Skipping Virtual to VGUI translation for keyMap Key 139
+[2026-12-18 00:03:55] Skipping Virtual to VGUI translation for keyMap Key 140
+[2026-12-18 00:03:55] Skipping Virtual to VGUI translation for keyMap Key 141
+[2026-12-18 00:03:55] Skipping Virtual to VGUI translation for keyMap Key 142
+[2026-12-18 00:03:55] Skipping Virtual to VGUI translation for keyMap Key 143
+[2026-12-18 00:03:55] Skipping Virtual to VGUI translation for keyMap Key 144
+[2026-12-18 00:03:55] Console Log Start
+[2026-12-18 00:03:56] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:47854
+[2026-12-18 00:03:56] GetIPCConnectionDetails: p317698
+[2026-12-18 00:03:56] GetIPCConnectionDetails: R317652
+[2026-12-18 00:03:56] GetIPCConnectionDetails: u1001
+[2026-12-18 00:03:56] GetIPCConnectionDetails: nlocalhost:39633->localhost:47854
+[2026-12-18 00:03:56] GetIPCConnectionDetails: p317987
+[2026-12-18 00:03:56] GetIPCConnectionDetails: R317747
+[2026-12-18 00:03:56] GetIPCConnectionDetails: u1001
+[2026-12-18 00:03:56] GetIPCConnectionDetails: nlocalhost:47854->localhost:39633
+[2026-12-18 00:03:56] IPC function call IClientUtils::GetAPICallResult took too long: 59 msec
+[2026-12-18 00:03:56] Steam Runtime Launch Service: steam-runtime-launcher-service pid 317937 exited
+[2026-12-18 00:03:56] Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[2026-12-18 00:03:56] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:35610
+[2026-12-18 00:03:56] GetIPCConnectionDetails: p317698
+[2026-12-18 00:03:56] GetIPCConnectionDetails: R317652
+[2026-12-18 00:03:56] GetIPCConnectionDetails: u1001
+[2026-12-18 00:03:56] GetIPCConnectionDetails: nlocalhost:36723->localhost:35610
+[2026-12-18 00:03:56] GetIPCConnectionDetails: p317987
+[2026-12-18 00:03:56] GetIPCConnectionDetails: R317747
+[2026-12-18 00:03:56] GetIPCConnectionDetails: u1001
+[2026-12-18 00:03:56] GetIPCConnectionDetails: nlocalhost:35610->localhost:36723
+
+
+[2026-12-18 00:08:01] Client version: 1792618285
+[2026-12-18 00:08:01] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:08:01] Warning: wayland init failed, some functionality may be unavailable
+[2026-12-18 00:08:01] Loaded SDL version 3.4.0-1576-gab5541ec5
+[2026-12-18 00:08:01] XOpenIM() failed, LANG = zh_CN.UTF-8
+[2026-12-18 00:08:01] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:08:01] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:08:01] Using udev for HIDAPI joystick device discovery
+[2026-12-18 00:08:01] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:08:01] PulseAudio connect failed (used only for Mic Volume Control) with error: Access denied
+[2026-12-18 00:08:01] PulseAudio context init failed
+[2026-12-18 00:08:01] WARNING: unable to link protobuf_parse_stats and protobuf_parse_stats because one or more is a ConCommand.
+[2026-12-18 00:08:01] Skipping Virtual to VGUI translation for keyMap Key 138
+[2026-12-18 00:08:01] Skipping Virtual to VGUI translation for keyMap Key 139
+[2026-12-18 00:08:01] Skipping Virtual to VGUI translation for keyMap Key 140
+[2026-12-18 00:08:01] Skipping Virtual to VGUI translation for keyMap Key 141
+[2026-12-18 00:08:01] Skipping Virtual to VGUI translation for keyMap Key 142
+[2026-12-18 00:08:01] Skipping Virtual to VGUI translation for keyMap Key 143
+[2026-12-18 00:08:01] Skipping Virtual to VGUI translation for keyMap Key 144
+[2026-12-18 00:08:01] Console Log Start
+[2026-12-18 00:08:01] Using udev for joystick device discovery
+[2026-12-18 00:08:01] Failed to init SteamVR because it isn't installed
+[2026-12-18 00:08:02] Steam Runtime Launch Service: starting steam-runtime-launcher-service
+[2026-12-18 00:08:02] Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 328534
+[2026-12-18 00:08:03] Steam Runtime Launch Service: steam-runtime-launcher-service pid 328534 exited
+[2026-12-18 00:08:03] Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[2026-12-18 00:08:11] Created mapping SteamChrome_MasterStream_uid1001_spid328149_mem when set to fail if created
+[2026-12-18 00:08:21] Created mapping SteamChrome_MasterStream_uid1001_spid328149_mem when set to fail if created
+[2026-12-18 00:08:31] Created mapping SteamChrome_MasterStream_uid1001_spid328149_mem when set to fail if created
+
+
+[2026-12-18 00:10:41] Client version: 1792618285
+[2026-12-18 00:10:41] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:10:41] Warning: wayland init failed, some functionality may be unavailable
+[2026-12-18 00:10:41] Loaded SDL version 3.4.0-1576-gab5541ec5
+[2026-12-18 00:10:41] XOpenIM() failed, LANG = zh_CN.UTF-8
+[2026-12-18 00:10:41] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:10:41] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:10:41] Using udev for HIDAPI joystick device discovery
+[2026-12-18 00:10:41] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:10:41] PulseAudio connect failed (used only for Mic Volume Control) with error: Access denied
+[2026-12-18 00:10:41] PulseAudio context init failed
+[2026-12-18 00:10:41] WARNING: unable to link protobuf_parse_stats and protobuf_parse_stats because one or more is a ConCommand.
+[2026-12-18 00:10:42] Skipping Virtual to VGUI translation for keyMap Key 138
+[2026-12-18 00:10:42] Skipping Virtual to VGUI translation for keyMap Key 139
+[2026-12-18 00:10:42] Skipping Virtual to VGUI translation for keyMap Key 140
+[2026-12-18 00:10:42] Skipping Virtual to VGUI translation for keyMap Key 141
+[2026-12-18 00:10:42] Skipping Virtual to VGUI translation for keyMap Key 142
+[2026-12-18 00:10:42] Skipping Virtual to VGUI translation for keyMap Key 143
+[2026-12-18 00:10:42] Skipping Virtual to VGUI translation for keyMap Key 144
+[2026-12-18 00:10:42] Using udev for joystick device discovery
+[2026-12-18 00:10:42] Steam Runtime Launch Service: starting steam-runtime-launcher-service
+[2026-12-18 00:10:42] Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 334613
+[2026-12-18 00:10:42] Console Log Start
+[2026-12-18 00:10:42] Failed to init SteamVR because it isn't installed
+[2026-12-18 00:10:43] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:49260
+[2026-12-18 00:10:43] GetIPCConnectionDetails: p334320
+[2026-12-18 00:10:43] GetIPCConnectionDetails: R334290
+[2026-12-18 00:10:43] GetIPCConnectionDetails: u1001
+[2026-12-18 00:10:43] GetIPCConnectionDetails: nlocalhost:44189->localhost:49260
+[2026-12-18 00:10:43] GetIPCConnectionDetails: p334635
+[2026-12-18 00:10:43] GetIPCConnectionDetails: R334425
+[2026-12-18 00:10:43] GetIPCConnectionDetails: u1001
+[2026-12-18 00:10:43] GetIPCConnectionDetails: nlocalhost:49260->localhost:44189
+[2026-12-18 00:10:43] IPC function call IClientUtils::GetAPICallResult took too long: 44 msec
+[2026-12-18 00:10:43] Steam Runtime Launch Service: steam-runtime-launcher-service pid 334613 exited
+[2026-12-18 00:10:43] Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[2026-12-18 00:10:43] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:44052
+[2026-12-18 00:10:43] GetIPCConnectionDetails: p334320
+[2026-12-18 00:10:43] GetIPCConnectionDetails: R334290
+[2026-12-18 00:10:43] GetIPCConnectionDetails: u1001
+[2026-12-18 00:10:43] GetIPCConnectionDetails: nlocalhost:42929->localhost:44052
+[2026-12-18 00:10:43] GetIPCConnectionDetails: p334635
+[2026-12-18 00:10:43] GetIPCConnectionDetails: R334425
+[2026-12-18 00:10:43] GetIPCConnectionDetails: u1001
+[2026-12-18 00:10:43] GetIPCConnectionDetails: nlocalhost:44052->localhost:42929
+
+
+[2026-12-18 00:15:01] Client version: 1792618285
+[2026-12-18 00:15:01] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:15:01] Warning: wayland init failed, some functionality may be unavailable
+[2026-12-18 00:15:01] Loaded SDL version 3.4.0-1576-gab5541ec5
+[2026-12-18 00:15:01] XOpenIM() failed, LANG = zh_CN.UTF-8
+[2026-12-18 00:15:01] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:15:01] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:15:01] Using udev for HIDAPI joystick device discovery
+[2026-12-18 00:15:01] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:15:01] PulseAudio connect failed (used only for Mic Volume Control) with error: Access denied
+[2026-12-18 00:15:01] PulseAudio context init failed
+[2026-12-18 00:15:01] WARNING: unable to link protobuf_parse_stats and protobuf_parse_stats because one or more is a ConCommand.
+[2026-12-18 00:15:02] Skipping Virtual to VGUI translation for keyMap Key 138
+[2026-12-18 00:15:02] Skipping Virtual to VGUI translation for keyMap Key 139
+[2026-12-18 00:15:02] Skipping Virtual to VGUI translation for keyMap Key 140
+[2026-12-18 00:15:02] Skipping Virtual to VGUI translation for keyMap Key 141
+[2026-12-18 00:15:02] Skipping Virtual to VGUI translation for keyMap Key 142
+[2026-12-18 00:15:02] Skipping Virtual to VGUI translation for keyMap Key 143
+[2026-12-18 00:15:02] Skipping Virtual to VGUI translation for keyMap Key 144
+[2026-12-18 00:15:02] Console Log Start
+[2026-12-18 00:15:02] Using udev for joystick device discovery
+[2026-12-18 00:15:02] Failed to init SteamVR because it isn't installed
+[2026-12-18 00:15:02] Steam Runtime Launch Service: starting steam-runtime-launcher-service
+[2026-12-18 00:15:02] Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 344176
+[2026-12-18 00:15:03] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:42006
+[2026-12-18 00:15:03] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:51608
+[2026-12-18 00:15:03] GetIPCConnectionDetails: p343693
+[2026-12-18 00:15:03] GetIPCConnectionDetails: R343598
+[2026-12-18 00:15:03] GetIPCConnectionDetails: u1001
+[2026-12-18 00:15:03] GetIPCConnectionDetails: nlocalhost:45557->localhost:42006
+[2026-12-18 00:15:03] GetIPCConnectionDetails: p344021
+[2026-12-18 00:15:03] GetIPCConnectionDetails: R343908
+[2026-12-18 00:15:03] GetIPCConnectionDetails: u1001
+[2026-12-18 00:15:03] GetIPCConnectionDetails: nlocalhost:42006->localhost:45557
+[2026-12-18 00:15:03] GetIPCConnectionDetails: p343693
+[2026-12-18 00:15:03] GetIPCConnectionDetails: R343598
+[2026-12-18 00:15:03] GetIPCConnectionDetails: u1001
+[2026-12-18 00:15:03] GetIPCConnectionDetails: nlocalhost:42893->localhost:51608
+[2026-12-18 00:15:03] GetIPCConnectionDetails: p344021
+[2026-12-18 00:15:03] GetIPCConnectionDetails: R343908
+[2026-12-18 00:15:03] GetIPCConnectionDetails: u1001
+[2026-12-18 00:15:03] GetIPCConnectionDetails: nlocalhost:51608->localhost:42893
+[2026-12-18 00:15:03] Steam Runtime Launch Service: steam-runtime-launcher-service pid 344176 exited
+[2026-12-18 00:15:03] Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+
+
+[2026-12-18 00:35:56] Client version: 1792618285
+[2026-12-18 00:35:56] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:35:56] Warning: wayland init failed, some functionality may be unavailable
+[2026-12-18 00:35:56] Loaded SDL version 3.4.0-1576-gab5541ec5
+[2026-12-18 00:35:56] XOpenIM() failed, LANG = zh_CN.UTF-8
+[2026-12-18 00:35:56] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:35:56] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:35:56] Using udev for HIDAPI joystick device discovery
+[2026-12-18 00:35:56] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:35:56] WARNING: unable to link protobuf_parse_stats and protobuf_parse_stats because one or more is a ConCommand.
+[2026-12-18 00:35:56] Using udev for joystick device discovery
+[2026-12-18 00:35:56] Steam Runtime Launch Service: starting steam-runtime-launcher-service
+[2026-12-18 00:35:56] Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 388799
+[2026-12-18 00:35:56] Failed to init SteamVR because it isn't installed
+[2026-12-18 00:35:58] Skipping Virtual to VGUI translation for keyMap Key 138
+[2026-12-18 00:35:58] Skipping Virtual to VGUI translation for keyMap Key 139
+[2026-12-18 00:35:58] Skipping Virtual to VGUI translation for keyMap Key 140
+[2026-12-18 00:35:58] Skipping Virtual to VGUI translation for keyMap Key 141
+[2026-12-18 00:35:58] Skipping Virtual to VGUI translation for keyMap Key 142
+[2026-12-18 00:35:58] Skipping Virtual to VGUI translation for keyMap Key 143
+[2026-12-18 00:35:58] Skipping Virtual to VGUI translation for keyMap Key 144
+[2026-12-18 00:35:58] Console Log Start
+[2026-12-18 00:35:59] Steam Runtime Launch Service: steam-runtime-launcher-service pid 388799 exited
+[2026-12-18 00:35:59] Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[2026-12-18 00:35:59] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:38794
+[2026-12-18 00:35:59] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:58784
+[2026-12-18 00:35:59] GetIPCConnectionDetails: p388449
+[2026-12-18 00:35:59] GetIPCConnectionDetails: p388449
+[2026-12-18 00:35:59] GetIPCConnectionDetails: R388447
+[2026-12-18 00:35:59] GetIPCConnectionDetails: R388447
+[2026-12-18 00:35:59] GetIPCConnectionDetails: u1001
+[2026-12-18 00:35:59] GetIPCConnectionDetails: u1001
+[2026-12-18 00:35:59] GetIPCConnectionDetails: nlocalhost:43761->localhost:38794
+[2026-12-18 00:35:59] GetIPCConnectionDetails: nlocalhost:35847->localhost:58784
+[2026-12-18 00:35:59] GetIPCConnectionDetails: p388900
+[2026-12-18 00:35:59] GetIPCConnectionDetails: p388900
+[2026-12-18 00:35:59] GetIPCConnectionDetails: R388664
+[2026-12-18 00:35:59] GetIPCConnectionDetails: R388664
+[2026-12-18 00:35:59] GetIPCConnectionDetails: u1001
+[2026-12-18 00:35:59] GetIPCConnectionDetails: u1001
+[2026-12-18 00:35:59] GetIPCConnectionDetails: nlocalhost:58784->localhost:35847
+[2026-12-18 00:35:59] GetIPCConnectionDetails: nlocalhost:38794->localhost:43761
+[2026-12-18 00:35:59] STARTUP SlowJSMethodCall MachineStorage.GetString took 2.7ms
+
+
+[2026-12-18 00:38:43] Client version: 1792618285
+[2026-12-18 00:38:43] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:38:43] Warning: wayland init failed, some functionality may be unavailable
+[2026-12-18 00:38:43] Loaded SDL version 3.4.0-1576-gab5541ec5
+[2026-12-18 00:38:43] XOpenIM() failed, LANG = zh_CN.UTF-8
+[2026-12-18 00:38:43] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:38:43] GetWin32Stats: display was not open yet, good
+[2026-12-18 00:38:43] Using udev for HIDAPI joystick device discovery
+[2026-12-18 00:38:43] wayland: skipping init because GAMESCOPE_WAYLAND_DISPLAY is not set
+[2026-12-18 00:38:43] WARNING: unable to link protobuf_parse_stats and protobuf_parse_stats because one or more is a ConCommand.
+[2026-12-18 00:38:43] Skipping Virtual to VGUI translation for keyMap Key 138
+[2026-12-18 00:38:43] Skipping Virtual to VGUI translation for keyMap Key 139
+[2026-12-18 00:38:43] Skipping Virtual to VGUI translation for keyMap Key 140
+[2026-12-18 00:38:43] Skipping Virtual to VGUI translation for keyMap Key 141
+[2026-12-18 00:38:43] Skipping Virtual to VGUI translation for keyMap Key 142
+[2026-12-18 00:38:43] Skipping Virtual to VGUI translation for keyMap Key 143
+[2026-12-18 00:38:43] Skipping Virtual to VGUI translation for keyMap Key 144
+[2026-12-18 00:38:44] Console Log Start
+[2026-12-18 00:38:44] Using udev for joystick device discovery
+[2026-12-18 00:38:44] Failed to init SteamVR because it isn't installed
+[2026-12-18 00:38:44] Steam Runtime Launch Service: starting steam-runtime-launcher-service
+[2026-12-18 00:38:44] Steam Runtime Launch Service: steam-runtime-launcher-service is running pid 401785
+[2026-12-18 00:38:44] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:41326
+[2026-12-18 00:38:44] GetIPCConnectionDetails: /usr/bin/lsof -P -F upnR -i TCP@127.0.0.1:57294
+[2026-12-18 00:38:44] GetIPCConnectionDetails: p401455
+[2026-12-18 00:38:44] GetIPCConnectionDetails: R401453
+[2026-12-18 00:38:44] GetIPCConnectionDetails: u1001
+[2026-12-18 00:38:44] GetIPCConnectionDetails: nlocalhost:38315->localhost:41326
+[2026-12-18 00:38:44] GetIPCConnectionDetails: p401618
+[2026-12-18 00:38:44] GetIPCConnectionDetails: R401500
+[2026-12-18 00:38:44] GetIPCConnectionDetails: u1001
+[2026-12-18 00:38:44] GetIPCConnectionDetails: nlocalhost:41326->localhost:38315
+[2026-12-18 00:38:44] GetIPCConnectionDetails: p401455
+[2026-12-18 00:38:44] GetIPCConnectionDetails: R401453
+[2026-12-18 00:38:44] GetIPCConnectionDetails: u1001
+[2026-12-18 00:38:44] GetIPCConnectionDetails: nlocalhost:46657->localhost:57294
+[2026-12-18 00:38:44] GetIPCConnectionDetails: p401618
+[2026-12-18 00:38:44] GetIPCConnectionDetails: R401500
+[2026-12-18 00:38:44] GetIPCConnectionDetails: u1001
+[2026-12-18 00:38:44] GetIPCConnectionDetails: nlocalhost:57294->localhost:46657
+[2026-12-18 00:38:45] Steam Runtime Launch Service: steam-runtime-launcher-service pid 401785 exited
+[2026-12-18 00:38:45] Steam Runtime Launch Service: steam-runtime-launcher-service possible problem, disabling
+[2026-12-18 00:38:45] STARTUP SlowJSMethodCall SharedConnection.RegisterOnLogonInfoChanged took 1.1ms

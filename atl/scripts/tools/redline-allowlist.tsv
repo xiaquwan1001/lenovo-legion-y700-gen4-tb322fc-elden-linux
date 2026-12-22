@@ -1,0 +1,48 @@
+# Redline ratchet allowlist (path<TAB>max line hits).
+# Baseline: y700-elden@05b1452 migration, 2026-12-18.
+# Regenerate with: python3 tools/redline-check.py --update
+LICENSE	1
+MIGRATION.md	2
+README.md	5
+TRAJECTORY.md	3
+patches-userland/atl-openxr-failfast-20261212/0001-libandroid-openxr-fail-fast-when-runtime-missing.patch	1
+reports/artifacts/atl-r106-20261215/webview-blank-verdict.txt	2
+reports/artifacts/atl-r106-20261215/webview-off-verdict.txt	2
+reports/artifacts/atl-r106-20261215/webview-on-verdict.txt	2
+reports/artifacts/atl-r109-20261215/clip-baseline-verdict.txt	2
+reports/artifacts/atl-r109-20261215/clip-blank-verdict.txt	2
+reports/artifacts/atl-r109-20261215/clip-fixed-verdict.txt	2
+reports/artifacts/atl-r109-20261215/prefix-artifacts.sha256	2
+reports/artifacts/atl-r109-20261215/prefix-vs-base.diff	2
+reports/artifacts/atl-r110-func-20261215/prefix-artifacts.sha256	2
+reports/artifacts/atl-r110-func-20261215/prefix-vs-base.diff	2
+reports/artifacts/atl-r116-func-20261216/bridge-baseline-verdict.txt	2
+reports/artifacts/atl-r116-func-20261216/bridge-blank-verdict.txt	2
+reports/artifacts/atl-r116-func-20261216/bridge-fixed-verdict.txt	2
+reports/artifacts/atl-r116-func-20261216/prefix-artifacts.sha256	2
+reports/artifacts/atl-r116-func-20261216/prefix-vs-base.diff	2
+reports/artifacts/atl-r121-func-20261217/chrome-baseline-verdict.txt	2
+reports/artifacts/atl-r121-func-20261217/chrome-blank-verdict.txt	2
+reports/artifacts/atl-r121-func-20261217/chrome-fixed-verdict.txt	2
+reports/artifacts/atl-r121-func-20261217/prefix-artifacts.sha256	3
+reports/artifacts/atl-r121-func-20261217/prefix-vs-base.diff	2
+reports/artifacts/atl-r121-func-20261217/prefix-vs-r116-prefix.diff	3
+reports/artifacts/atl-r121-func-20261217/reg-bridge-verdict.txt	2
+reports/artifacts/atl-r121-func-20261217/reg-js-verdict.txt	2
+reports/atl-feature-upstream-r127-20261217.md	3
+reports/atl-forge-r96-20261213.md	3
+reports/atl-func-r104-20261215.md	1
+reports/atl-func-r106-20261215.md	1
+reports/atl-func-r109-20261215.md	3
+reports/atl-func-r110-20261215.md	4
+reports/atl-func-r116-20261216.md	5
+reports/atl-func-r121-20261217.md	5
+reports/atl-gap-r69-20261209.md	1
+reports/atl-native-wrap-20261205.md	1
+reports/atl-opensles-20261205.md	3
+reports/atl-opensles-standalone-20261205.md	1
+reports/atl-p0-step5-r45-20261207.md	1
+reports/atl-pilinara-r71-20261209.md	2
+reports/atl-upstream-queueinput-offset-size-20261214.md	1
+# 2026-12-22 kb-unify A：历史复核报告引用源仓本机路径与红线模式原文（真实证据不删），按既有历史报告白名单冻结。
+reports/review-atl-webview-dialogs-20261221.md	4

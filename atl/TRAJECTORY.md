@@ -1,0 +1,47 @@
+---
+status: active
+verified_at: 2026-12-22
+review_after: 2027-03-22
+source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
+---
+# armlinux-atl — TRAJECTORY（方向 / 判据 / 未决）
+
+> 本文只保留方向决策、判据与未决；提交/文件/报告计数与阶段流水不入本文，统一用 `git log` / `git ls-files` 现场生成。
+> 旧版流水可从 git 历史复核：`git log -p -- TRAJECTORY.md`。
+
+## 1. 方向与边界
+
+- ATL（Android Translation Layer）通用上游跟进仓：上游补丁系列、功能探针/复现/构建脚本、历史报告。
+- 只收 ATL 通用前缀路径（`patches-userland/atl-*`、`scripts/atl-*`、`reports/atl-*` 等）；droidloom/Waydroid 运行时、设备镜像、设备 profile 留源仓（见 `MIGRATION.md` 与 `README.md` 边界节）。
+
+## 2. 关键决策与路线
+
+1. **通用仓边界与报告纪律**：报告头部均声明“零设备动作/零外发/不改系统路径”的纪律。
+2. **判据纪律 = 单变量 A/B + 阴性对照**：同一 APK、同 profile、只差 ATL 前一/两个产物或只差一个环境变量；基线前缀先前只读，新前缀一次性 `cp -a` 后替换单件。
+3. **诚实标注与证伪优先**：OpenXR fail-fast 未达端到端判据如实标注；“伪造 OpenXR 返回值”得到假绿后判死；上一轮 MediaCodec FAIL 判为“判据自伤”；T108 输入 ABI 假说被推翻；补丁不冒充功能修复。
+4. **P0 自编链脚本化**：`atl-p0-build.sh` 五步（wolfssl → bionic_translation → art_standalone → ATL → libopensles-standalone），前缀只落用户目录不落系统路径；step4 加严第二条判据（`atl-wrap-repro.sh --check` 缺项=0），堵住“源树打了补丁但没重编”。
+5. **上游化流程**：投前 `state=all` 全量落盘查重、核贡献要求（无 CONTRIBUTING、CI 仅 clang-format dry-run、无 DCO）、同版本 clang-format 门、同一仓每轮 ≤1 条；MR/issue 台账见 `reports/atl-*`；路线裁决例 `!369` 走“拒绝”，不默认建 X11 子窗。
+6. **明确不自研的路线**：`sample_unity_app` 的 Vulkan WSI 不自研；limbus 用 ATL 替代 droidloom 被三重否决。
+7. **迁移后红线治理**：通用红线走 ratchet（只减不增）；清理限于可证明安全处，不动设备侧已安装的二进制/服务/包名、不改历史 `reports/` 证据、不改 patch 的 `From:`/`Origin:` 元数据。
+
+## 3. 判据与红线
+
+- 判据必须可机判且带阴性对照；名义通过不等于严格通过（剔除伪造 OpenXR 假绿后的严格口径为准）。
+- 红线检查：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
+- 轨迹时效：`python3 tools/trajectory-check.py`（front-matter 必填/active 过期），`--selftest` 阴性样本必红。
+
+## 4. 未决与后续
+
+- **下一个待办**：WebView JS 对话框（`onJsAlert/onJsConfirm/onJsPrompt`）上游 MR — 补丁/描述已就绪（`patches-userland/atl-webview-dialogs-20261221/upstream/`），**等真实第三方 APK 卡点**（未修/已修前后判据）后按外发门投递；此前只留草案、不发。
+- **OpenXR**：墙在“没有真 OpenXR runtime”而非 ATL 桩本身；`!375`（fail-fast）与 `#129` 等维护者响应；“伪造返回值”不可取。
+- **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（`reports/atl-feature-upstream-r127-20261217.md`）。
+- **能力矩阵余项**：MediaCodec 完整面、多进程、32 位等未覆盖行；WebView 仍有 `§6.1` 余项待逐轮清理。
+- **桌面集成**：默认前缀恢复属本机状态、未入库；`atl-desktop.sh --install/--run` 已能按 `.desktop` 实跑。
+- **红线清理**：历史 `reports/`、`LICENSE`、patch `From:` 元数据与 `README/MIGRATION` 的迁移来源叙述暂保留在 allowlist；后续只减不增。
+
+## 5. 时间线入口与证据指针
+
+- 完整提交史：`git log --reverse --date=short --pretty=format:'%h %ad %s'`；文件级改动：`git log --reverse --stat`。
+- 迁移来源/源仓（未改）：`MIGRATION.md`；迁移 tag 名与快照 commit 见 `MIGRATION.md` 与 `README.md`。
+- 仓内报告：`reports/atl-*.md`、`reports/artifacts/`；补丁：`patches-userland/atl-*`；脚本：`scripts/atl-*`。
+- 检查入口：`python3 tools/redline-check.py`；`python3 tools/trajectory-check.py`（`--selftest`）。

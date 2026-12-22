@@ -1,0 +1,200 @@
+diff --git a/data/mobi.phosh.osk.gschema.xml b/data/mobi.phosh.osk.gschema.xml
+index 9aaa19f..c72705e 100644
+--- a/data/mobi.phosh.osk.gschema.xml
++++ b/data/mobi.phosh.osk.gschema.xml
+@@ -128,6 +128,16 @@
+       </summary>
+       <description/>
+     </key>
++    <key name='selection' type='b'>
++      <default>false</default>
++      <summary>Let the pipe command decide selection keys</summary>
++      <description>
++        When enabled, space, digits 1-9 and backspace are sent to the command as
++        a key event together with the preedit. Lines on stdout starting with
++        U+001F are control lines (commit, preedit, composes); other lines are
++        completions.
++      </description>
++    </key>
+   </schema>
+ 
+   <schema id="mobi.phosh.osk.application">
+diff --git a/src/completers/pos-completer-pipe.c b/src/completers/pos-completer-pipe.c
+index 8e12cd0..c4a4499 100644
+--- a/src/completers/pos-completer-pipe.c
++++ b/src/completers/pos-completer-pipe.c
+@@ -53,6 +53,9 @@ struct _PosCompleterPipe {
+   GStrv         command;
+   GSubprocess  *proc;
+   GCancellable *cancel;
++
++  gboolean      selection;
++  gboolean      composes_by_itself;
+ };
+ 
+ 
+@@ -290,6 +293,8 @@ on_communicate_finish (GObject *source, GAsyncResult *res, gpointer user_data)
+   g_autofree char *stdout_buf = NULL;
+   g_autofree char *stderr_buf = NULL;
+   g_auto (GStrv) completions = NULL;
++  g_auto (GStrv) lines = NULL;
++  g_autoptr (GPtrArray) candidates = g_ptr_array_new_with_free_func (g_free);
+   char *last_char;
+ 
+   g_return_if_fail (POS_IS_COMPLETER_PIPE (self));
+@@ -316,7 +321,22 @@ on_communicate_finish (GObject *source, GAsyncResult *res, gpointer user_data)
+   if (*last_char == '\n')
+     *last_char = '\0';
+ 
+-  completions = g_strsplit (stdout_buf, "\n", -1);
++  lines = g_strsplit (stdout_buf, "\n", -1);
++  for (char **line = lines; *line; line++) {
++    if (g_str_has_prefix (*line, "\x1f" "commit\t")) {
++      g_signal_emit_by_name (self, "commit-string", *line + strlen ("\x1f" "commit\t"), 0, 0);
++      pos_completer_pipe_set_preedit (POS_COMPLETER (self), NULL);
++    } else if (g_str_has_prefix (*line, "\x1f" "preedit\t")) {
++      pos_completer_pipe_set_preedit (POS_COMPLETER (self), *line + strlen ("\x1f" "preedit\t"));
++    } else if (g_str_equal (*line, "\x1f" "composes")) {
++      self->composes_by_itself = TRUE;
++    } else if (!g_str_has_prefix (*line, "\x1f")) {
++      g_ptr_array_add (candidates, g_strdup (*line));
++    }
++  }
++  g_ptr_array_add (candidates, NULL);
++  g_strfreev (completions);
++  completions = (GStrv) g_ptr_array_free (g_steal_pointer (&candidates), FALSE);
+ 
+ out:
+   if (stderr_buf)
+@@ -326,14 +346,28 @@ out:
+ }
+ 
+ 
++static gboolean
++pos_completer_pipe_composes_by_itself (PosCompleter *iface)
++{
++  return POS_COMPLETER_PIPE (iface)->composes_by_itself;
++}
++
++
+ static gboolean
+ pos_completer_pipe_feed_symbol (PosCompleter *iface, const char *symbol)
+ {
+   PosCompleterPipe *self = POS_COMPLETER_PIPE (iface);
+   g_autofree char *preedit = g_strdup (self->preedit->str);
++  g_autofree char *input = NULL;
+   g_autoptr (GError) err = NULL;
++  gboolean is_selection;
++
++  is_selection = self->selection && self->preedit->len &&
++    (g_strcmp0 (symbol, " ") == 0 || g_strcmp0 (symbol, "KEY_BACKSPACE") == 0 ||
++     (symbol[0] >= '1' && symbol[0] <= '9' && symbol[1] == '\0'));
+ 
+-  if (pos_completer_add_preedit (POS_COMPLETER (self), self->preedit, symbol)) {
++  if (!is_selection &&
++      pos_completer_add_preedit (POS_COMPLETER (self), self->preedit, symbol)) {
+     g_signal_emit_by_name (self, "commit-string", self->preedit->str, 0, 0);
+     pos_completer_pipe_set_preedit (POS_COMPLETER (self), NULL);
+ 
+@@ -345,10 +379,14 @@ pos_completer_pipe_feed_symbol (PosCompleter *iface, const char *symbol)
+   }
+ 
+   /* preedit didn't change and wasn't committed so we didn't handle it */
+-  if (g_strcmp0 (self->preedit->str, preedit) == 0)
++  if (!is_selection && g_strcmp0 (self->preedit->str, preedit) == 0)
+     return FALSE;
+ 
+-  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PREEDIT]);
++  input = is_selection ? g_strdup_printf ("\x1f" "key %s\n%s", symbol, self->preedit->str) :
++                         g_strdup (self->preedit->str);
++
++  if (!is_selection)
++    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PREEDIT]);
+   g_debug ("Looking up string '%s'", self->preedit->str);
+ 
+   if (self->proc && g_subprocess_get_if_exited (self->proc) == FALSE) {
+@@ -365,11 +403,8 @@ pos_completer_pipe_feed_symbol (PosCompleter *iface, const char *symbol)
+     return FALSE;
+   }
+ 
+-  g_subprocess_communicate_utf8_async (self->proc,
+-                                       self->preedit->str,
+-                                       self->cancel,
+-                                       on_communicate_finish,
+-                                       self);
++  g_subprocess_communicate_utf8_async (self->proc, input, self->cancel,
++                                       on_communicate_finish, self);
+   return TRUE;
+ }
+ 
+@@ -381,6 +416,7 @@ pos_completer_pipe_interface_init (PosCompleterInterface *iface)
+   iface->feed_symbol = pos_completer_pipe_feed_symbol;
+   iface->get_preedit = pos_completer_pipe_get_preedit;
+   iface->set_preedit = pos_completer_pipe_set_preedit;
++  iface->composes_by_itself = pos_completer_pipe_composes_by_itself;
+ }
+ 
+ 
+@@ -392,6 +428,7 @@ pos_completer_pipe_init (PosCompleterPipe *self)
+   self->name = "pipe";
+ 
+   self->settings = g_settings_new ("mobi.phosh.osk.Completers.Pipe");
++  self->selection = g_settings_get_boolean (self->settings, "selection");
+ }
+ 
+ /**
+diff --git a/src/pos-completer.c b/src/pos-completer.c
+index cad7956..91ed501 100644
+--- a/src/pos-completer.c
++++ b/src/pos-completer.c
+@@ -428,6 +428,17 @@ pos_completer_get_base_layout (PosCompleter *self)
+   return iface->get_base_layout (self);
+ }
+ 
++gboolean
++pos_completer_composes_by_itself (PosCompleter *self)
++{
++  PosCompleterInterface *iface;
++
++  g_return_val_if_fail (POS_IS_COMPLETER (self), FALSE);
++  iface = POS_COMPLETER_GET_IFACE (self);
++  return iface->composes_by_itself ? iface->composes_by_itself (self) : FALSE;
++}
++
++
+ /* Used by completers to simplify implementations */
+ 
+ /**
+diff --git a/src/pos-completer.h b/src/pos-completer.h
+index 33c9805..a0fd487 100644
+--- a/src/pos-completer.h
++++ b/src/pos-completer.h
+@@ -85,6 +85,7 @@ struct _PosCompleterInterface
+    * Get the base keyboard layout to be used with this completer. Defaults to "us".
+    */
+   const char *   (*get_base_layout) (PosCompleter *self);
++  gboolean       (*composes_by_itself) (PosCompleter *self);
+ };
+ 
+ /* Used by completion users */
+@@ -111,5 +112,6 @@ glong          pos_completer_find_prev_word_break (const char *text);
+ gboolean       pos_completer_set_selected (PosCompleter *self, const char *selected);
+ void           pos_completer_toggle_mode (PosCompleter *self);
+ const char *   pos_completer_get_base_layout (PosCompleter *self);
++gboolean       pos_completer_composes_by_itself (PosCompleter *self);
+ 
+ G_END_DECLS
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index 78a33a3..104fe79 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -2569,6 +2569,9 @@ pos_input_surface_is_completer_active (PosInputSurface *self)
+       return TRUE;
+   }
+ 
++  if (pos_completer_composes_by_itself (self->completer))
++    return TRUE;
++
+   if (self->completion_enabled == FALSE)
+     return FALSE;
+ 

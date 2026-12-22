@@ -1,7 +1,7 @@
 # stevia 分栏键盘 D5/D6 — 补丁目录 r116（2026-12-16）
 
 **报告 = `reports/stevia-split-kbd-d5d6-r116-20261216.md`**（判词/读数/原始日志指针）。
-上游基线 = `~/elden-cache/wt/stevia-rebase-20261202`（v0.59.0 + v2/v3 本地补丁，`HEAD=810aba7`）。
+上游基线 = `<build-cache>/wt/stevia-rebase-20261202`（v0.59.0 + v2/v3 本地补丁，`HEAD=810aba7`）。
 
 ## 文件
 
@@ -18,10 +18,10 @@
 W=out/stevia-d5d6-r116-20261216/work/stevia-src
 P=patches-userland/stevia-split-kbd-r116-20261216
 
-# D5 静态门 + 阴性对照 + 15 NEG（旧布局臂 = ~/elden-cache/wt/.../src/layouts/us-split.json）
+# D5 静态门 + 阴性对照 + 15 NEG（旧布局臂 = <build-cache>/wt/.../src/layouts/us-split.json）
 python3 $P/check-split-kbd-hint.py --layout $W/src/layouts/us-split.json \
   --widget $W/src/pos-osk-widget.c --key $W/src/pos-osk-key.c --header $W/src/pos-osk-key.h \
-  --baseline-layout ~/elden-cache/wt/stevia-rebase-20261202/src/layouts/us-split.json --selftest
+  --baseline-layout <build-cache>/wt/stevia-rebase-20261202/src/layouts/us-split.json --selftest
 
 # D5 几何门回归（既有脚本，不改）
 python3 scripts/check-split-kbd-geometry.py --layout $W/src/layouts/us-split.json \
@@ -33,7 +33,7 @@ python3 $P/check-split-kbd-touch-transform.py --selftest \
   --stock-device-ctl scripts/device-ctl --frame out/stevia-split-v3/port_v3_zh.png
 
 # 补丁可打性（只读）
-git -C ~/elden-cache/wt/stevia-rebase-20261202 apply --check $PWD/$P/0003-*.patch
+git -C <build-cache>/wt/stevia-rebase-20261202 apply --check $PWD/$P/0003-*.patch
 git apply --check $P/0004-*.patch
 ```
 
