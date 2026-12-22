@@ -1,0 +1,809 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-22T08:07:29Z",
+ "forge": "gitlab",
+ "backend": "GitLab API v4 /projects/:id/{issues,merge_requests}?search=&state=all&in=title,description (anonymous, direct) + repository/branches",
+ "repo": "World/Phosh/phosh",
+ "keywords": [
+  "immersive",
+  "fullscreen",
+  "hide bars",
+  "top bar",
+  "bottom bar",
+  "home bar",
+  "auto-hide",
+  "fullscreen state",
+  "inset",
+  "shell reveal"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "merge_requests",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 90,
+   "title": "Slide down from top border to exit fullscreen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-11-18T17:50:32.491Z",
+   "_kw": [
+    "app fullscreen",
+    "fullscreen",
+    "fullscreen app"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/90"
+  },
+  {
+   "number": 143,
+   "title": "show/hide top menu by swiping (one-finger) down/up",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-05-30T10:59:12.881Z",
+   "_kw": [
+    "hide bar",
+    "hide bars",
+    "hide top bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/143"
+  },
+  {
+   "number": 380,
+   "title": "UI design: In horizontal (landscape) mode the top and bottom bar takes 20% of the screen height",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-12-19T00:49:33.740Z",
+   "_kw": [
+    "bottom bar",
+    "status bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/380"
+  },
+  {
+   "number": 561,
+   "title": "App drawer bar usability: change to a fixed bar with icons",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2023-11-06T14:43:23.080Z",
+   "_kw": [
+    "hide bar",
+    "hide bars",
+    "hide top bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/561"
+  },
+  {
+   "number": 644,
+   "title": "Make \"mobile\" (undocked) mode easy to detect for apps",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2022-02-03T10:58:14.156Z",
+   "_kw": [
+    "hide bar",
+    "hide bars"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/644"
+  },
+  {
+   "number": 704,
+   "title": "Top and bottom bars don't hide when app enables full screen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-01-14T17:01:25.266Z",
+   "_kw": [
+    "bottom bar",
+    "full screen",
+    "hide bar",
+    "hide bars",
+    "hide bottom bar",
+    "hide top bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/704"
+  },
+  {
+   "number": 719,
+   "title": "The space at the bottom of the phosh shell is unnecessarily too wide, make it more narrower",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-02-03T12:12:39.406Z",
+   "_kw": [
+    "bottom bar",
+    "full screen",
+    "system bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/719"
+  },
+  {
+   "number": 747,
+   "title": "Feature Request: Hide Bar when an App is opened.",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-03-28T15:18:52.644Z",
+   "_kw": [
+    "bottom bar",
+    "hide bar",
+    "hide bars",
+    "hide bottom bar",
+    "hide top bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/747"
+  },
+  {
+   "number": 764,
+   "title": "top-bar: Lower top bar for fullscreen and system modal dialogs",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-06-14T08:05:36.227Z",
+   "_kw": [
+    "full screen",
+    "fullscreen",
+    "shell overlay",
+    "system bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/764"
+  },
+  {
+   "number": 767,
+   "title": "Panel swipe discoverability and usage accessibility without gesture",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2023-01-19T15:21:07.025Z",
+   "_kw": [
+    "gesture bar",
+    "home bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/767"
+  },
+  {
+   "number": 861,
+   "title": "Exit fullscreen mode",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-11-08T13:06:36.815Z",
+   "_kw": [
+    "app fullscreen",
+    "bottom bar",
+    "fullscreen",
+    "fullscreen app",
+    "fullscreen mode"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/861"
+  },
+  {
+   "number": 866,
+   "title": "top+bottom bar swipe thresholds should be configurable",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2022-12-02T18:03:03.542Z",
+   "_kw": [
+    "bottom bar",
+    "full screen",
+    "gesture bar",
+    "home bar",
+    "system bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/866"
+  },
+  {
+   "number": 965,
+   "title": "Manually toggle top & bottom bars",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-09-21T14:29:23.302Z",
+   "_kw": [
+    "app fullscreen",
+    "bottom bar",
+    "full screen",
+    "fullscreen",
+    "fullscreen app",
+    "hide bar",
+    "hide bars",
+    "hide bottom bar",
+    "hide top bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/965"
+  },
+  {
+   "number": 966,
+   "title": "Setting to automatically hide/show top and bottom bars when apps are loaded",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-12-02T10:18:06.038Z",
+   "_kw": [
+    "bottom bar",
+    "hide bar",
+    "hide bars",
+    "hide bottom bar",
+    "hide top bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/966"
+  },
+  {
+   "number": 1008,
+   "title": "Prevent bottom-bar to become too small on different scalings or devices",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-11-27T17:22:14.730Z",
+   "_kw": [
+    "bottom bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1008"
+  },
+  {
+   "number": 1157,
+   "title": "Keep fullscreen state after minimizing etc",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-12-28T13:54:49.227Z",
+   "_kw": [
+    "app fullscreen",
+    "bottom bar",
+    "fullscreen",
+    "fullscreen app",
+    "fullscreen window",
+    "maximized",
+    "system bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1157"
+  },
+  {
+   "number": 1158,
+   "title": "Bottom bar gesture to bring the whole screen down, accommodating single hand use",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-12-17T16:57:55.187Z",
+   "_kw": [
+    "bottom bar",
+    "gesture bar",
+    "home bar",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1158"
+  },
+  {
+   "number": 1226,
+   "title": "Fullscreen goes off fullscreen when changing app.",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-04-14T18:15:20.631Z",
+   "_kw": [
+    "app fullscreen",
+    "fullscreen",
+    "fullscreen app"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1226"
+  },
+  {
+   "number": 1312,
+   "title": "Full screen image view flickers in nheko",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2026-03-02T15:52:31.008Z",
+   "_kw": [
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1312"
+  },
+  {
+   "number": 1332,
+   "title": "Adaptive top bar height to fit cutouts",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-04-13T13:53:15.409Z",
+   "_kw": [
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1332"
+  },
+  {
+   "number": 934,
+   "title": "Use swipe gestures to open top-panel and overview",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-06-02T22:40:09.363Z",
+   "_kw": [
+    "bottom bar",
+    "exclusive zone",
+    "full screen",
+    "fullscreen",
+    "fullscreen mode",
+    "gesture bar",
+    "home bar",
+    "status bar",
+    "top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/934"
+  },
+  {
+   "number": 1073,
+   "title": "shell: Honor modal dialogs and full screen when raising top-bar",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-06-15T12:22:45.917Z",
+   "_kw": [
+    "full screen",
+    "system bar",
+    "top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1073"
+  },
+  {
+   "number": 1206,
+   "title": "make nav-bar small and add long press gesture for OSK keyboard",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2023-12-19T10:35:56.310Z",
+   "_kw": [
+    "gesture bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1206"
+  },
+  {
+   "number": 1584,
+   "title": "overview: Allow to unfullscreen apps",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2024-12-26T18:57:49.668Z",
+   "_kw": [
+    "app fullscreen",
+    "full screen",
+    "fullscreen",
+    "fullscreen app"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1584"
+  },
+  {
+   "number": 1597,
+   "title": "top-panel: Set background on top panel",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2024-12-31T08:24:00.382Z",
+   "_kw": [
+    "full screen",
+    "fullscreen",
+    "fullscreen mode",
+    "fullscreen window",
+    "home bar",
+    "shell reveal",
+    "show shell",
+    "top bar",
+    "under top bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1597"
+  },
+  {
+   "number": 1611,
+   "title": "panels: Restyle only the home bar on state changes",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-01-25T12:10:41.268Z",
+   "_kw": [
+    "home bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1611"
+  },
+  {
+   "number": 2013,
+   "title": "app-grid-button: Add \"Mark/Unmark as Mobile Friendly\" menu entries",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-11-30T06:51:23.940Z",
+   "_kw": [
+    "hide shell",
+    "show shell"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2013"
+  },
+  {
+   "number": 2018,
+   "title": "rotation-manager: add a sensor-suggest mode",
+   "state": "opened",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-09T09:12:57.084Z",
+   "_kw": [
+    "show shell"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2018"
+  },
+  {
+   "number": 931,
+   "title": "Draft: home: Anchor to all four edges and explicitly set exclusive zone anchor",
+   "state": "opened",
+   "isPullRequest": true,
+   "updatedAt": "2021-11-05T08:21:54.366Z",
+   "_kw": [
+    "exclusive zone",
+    "home bar"
+   ],
+   "url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/931"
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": [],
+ "neighbor_projects": {
+  "World/Phosh/phoc": [
+   {
+    "number": 74,
+    "title": "non gtk apps fullscreen",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2021-02-04T22:59:14.830Z",
+    "_kw": [
+     "app fullscreen",
+     "full screen",
+     "full-screen",
+     "fullscreen",
+     "fullscreen app",
+     "fullscreen window"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/74"
+   },
+   {
+    "number": 178,
+    "title": "Shell revealing doesn't work when fullscreen surface size doesn't match the screen",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2020-12-25T11:15:44.459Z",
+    "_kw": [
+     "full screen",
+     "fullscreen",
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/178"
+   },
+   {
+    "number": 182,
+    "title": "Phoc changes fullscreen app after second app launches",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2024-12-29T08:11:27.300Z",
+    "_kw": [
+     "app fullscreen",
+     "fullscreen",
+     "fullscreen app"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/182"
+   },
+   {
+    "number": 201,
+    "title": "Disable the gray content-less bar automatically when maximized in auto-maximize mode",
+    "state": "opened",
+    "isPullRequest": false,
+    "updatedAt": "2021-02-23T18:08:53.248Z",
+    "_kw": [
+     "full screen",
+     "maximized"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/201"
+   },
+   {
+    "number": 226,
+    "title": "Introduce PHOC_VIEW_STATE_FULLSCREEN",
+    "state": "opened",
+    "isPullRequest": false,
+    "updatedAt": "2021-10-13T09:21:10.077Z",
+    "_kw": [
+     "fullscreen"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/226"
+   },
+   {
+    "number": 237,
+    "title": "Enable app-drawer widget at the bottom to autohide",
+    "state": "opened",
+    "isPullRequest": false,
+    "updatedAt": "2021-11-19T14:15:02.847Z",
+    "_kw": [
+     "app fullscreen",
+     "auto-hide",
+     "autohide",
+     "full screen",
+     "full-screen",
+     "fullscreen",
+     "fullscreen app",
+     "video"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/237"
+   },
+   {
+    "number": 250,
+    "title": "Top and bottom bars don't hide when X11 app enables full screen",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2024-12-29T08:40:05.816Z",
+    "_kw": [
+     "bottom bar",
+     "full screen",
+     "hide bar",
+     "hide bars",
+     "hide bottom bar",
+     "hide top bar",
+     "top bar",
+     "under top bar"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/250"
+   },
+   {
+    "number": 265,
+    "title": "Dragable layer surface enhancements",
+    "state": "opened",
+    "isPullRequest": false,
+    "updatedAt": "2024-06-20T07:22:22.384Z",
+    "_kw": [
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/265"
+   },
+   {
+    "number": 299,
+    "title": "Electron apps don't work in fullscreen over X11",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2023-04-30T12:30:37.671Z",
+    "_kw": [
+     "app fullscreen",
+     "fullscreen",
+     "fullscreen app",
+     "fullscreen window"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/299"
+   },
+   {
+    "number": 321,
+    "title": "Default to fullscreen mode (efficient screen usage)",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2023-07-05T23:00:36.013Z",
+    "_kw": [
+     "auto-hide",
+     "bottom bar",
+     "full screen",
+     "fullscreen",
+     "fullscreen mode",
+     "fullscreen window",
+     "hide bar",
+     "hide bars",
+     "hide bottom bar",
+     "hide top bar",
+     "maximized",
+     "top bar",
+     "under top bar"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/321"
+   },
+   {
+    "number": 341,
+    "title": "Allow to avoid notch for fullscreen surfaces",
+    "state": "opened",
+    "isPullRequest": false,
+    "updatedAt": "2023-10-08T20:54:31.226Z",
+    "_kw": [
+     "fullscreen"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/341"
+   },
+   {
+    "number": 385,
+    "title": "Bottom bar gesture to bring the whole screen down, accommodating single hand use",
+    "state": "opened",
+    "isPullRequest": false,
+    "updatedAt": "2024-12-17T16:57:44.686Z",
+    "_kw": [
+     "bottom bar",
+     "gesture bar",
+     "home bar",
+     "top bar",
+     "under top bar"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/385"
+   },
+   {
+    "number": 386,
+    "title": "App should keep fullscreen state  after other app gets focus",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2026-02-04T11:07:38.092Z",
+    "_kw": [
+     "app fullscreen",
+     "bottom bar",
+     "fullscreen",
+     "fullscreen app",
+     "fullscreen window",
+     "maximized",
+     "system bar",
+     "top bar",
+     "under top bar"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/386"
+   },
+   {
+    "number": 428,
+    "title": "Full screen image view flickers in nheko",
+    "state": "closed",
+    "isPullRequest": false,
+    "updatedAt": "2026-03-11T21:33:09.548Z",
+    "_kw": [
+     "full screen",
+     "top bar",
+     "under top bar"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/work_items/428"
+   },
+   {
+    "number": 58,
+    "title": "Add a way to reveal shell on a fullscreen surface",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2019-11-18T17:50:32.325Z",
+    "_kw": [
+     "app fullscreen",
+     "full screen",
+     "fullscreen",
+     "fullscreen app",
+     "fullscreen mode",
+     "fullscreen window",
+     "hide shell",
+     "immersive",
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/58"
+   },
+   {
+    "number": 114,
+    "title": "view: Hide shell overlay when activating a fullscreen window",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2020-02-10T15:23:17.519Z",
+    "_kw": [
+     "full screen",
+     "fullscreen",
+     "fullscreen window",
+     "hide shell",
+     "shell overlay"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/114"
+   },
+   {
+    "number": 341,
+    "title": "layer-shell: Don't give focus to TOP layer when there's a fullscreen view",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2022-03-25T08:47:35.659Z",
+    "_kw": [
+     "full screen",
+     "fullscreen",
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/341"
+   },
+   {
+    "number": 344,
+    "title": "Gestures and dragable layer surfaces",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2022-05-18T13:54:41.071Z",
+    "_kw": [
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/344"
+   },
+   {
+    "number": 380,
+    "title": "Reveal shell when a layer-surface is focused or dragged",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2022-06-26T16:50:47.345Z",
+    "_kw": [
+     "full screen",
+     "fullscreen",
+     "fullscreen window",
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/380"
+   },
+   {
+    "number": 404,
+    "title": "output: Reveal the shell when a fullscreen view requests the keyboard",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2023-05-02T20:04:44.215Z",
+    "_kw": [
+     "full screen",
+     "fullscreen",
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/404"
+   },
+   {
+    "number": 594,
+    "title": "output: Check for shell reveal before scanning a fullscreen view out",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2024-10-21T12:13:21.509Z",
+    "_kw": [
+     "full screen",
+     "fullscreen",
+     "shell reveal"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/594"
+   },
+   {
+    "number": 752,
+    "title": "seat: Don't unfullscreen view when they lose focus",
+    "state": "merged",
+    "isPullRequest": true,
+    "updatedAt": "2026-02-04T11:07:37.994Z",
+    "_kw": [
+     "full screen",
+     "fullscreen"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/752"
+   },
+   {
+    "number": 819,
+    "title": "desktop: Also check whether TOP layer covers output for view visibility",
+    "state": "opened",
+    "isPullRequest": true,
+    "updatedAt": "2026-12-14T10:50:32.207Z",
+    "_kw": [
+     "full screen",
+     "fullscreen"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/819"
+   },
+   {
+    "number": 828,
+    "title": "layer-shell-effects: Compensate for offset when accepting drag gesture",
+    "state": "opened",
+    "isPullRequest": true,
+    "updatedAt": "2026-11-20T18:35:50.400Z",
+    "_kw": [
+     "bottom bar",
+     "gesture bar"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/828"
+   },
+   {
+    "number": 788,
+    "title": "Draft: Allow to blur textures",
+    "state": "opened",
+    "isPullRequest": true,
+    "updatedAt": "2026-08-04T08:59:50.003Z",
+    "_kw": [
+     "blur"
+    ],
+    "url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/788"
+   }
+  ],
+  "World/Phosh/gmobile": [],
+  "World/Phosh/phosh-mobile-settings": []
+ }
+}
