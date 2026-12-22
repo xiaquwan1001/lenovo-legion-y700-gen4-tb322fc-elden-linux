@@ -146,3 +146,37 @@ modprobe_rc=0 out= uptime=10.38
 - 设备：已回旧核 `g0c176e8fd5eb` 冷启；GUI/容器服务已恢复（`phoc` 在，`systemctl --failed=0`）；`kexec-irisprobe` service/script/symlink、`/var/tmp/kexec-irisprobe-*` 与 `/var/tmp/kexec-1826779` 已清理；`/var/lib/kdump/elden-kdump.kernel` 已恢复旧 `…g0c176` 并用 `elden-kdump-load.sh` 重载（`kexec_crash_loaded=1`）；临时部署的 `/var/lib/kdump/Image-…g688cf9119907` 已删除；`systemd-udev-trigger` 未改（static，正常）。
 - 设备遗留证据（未删）：`/var/crash/{dmesg-kdump-19700107T064049Z.txt,kdump-19700107T064049Z.meta,vmcore-kdump-19700107T064049Z}`。
 - 复现脚本暂存在 `artifacts/kexec-warm-test-20261222/run9-irisprobe.{sh,service}`，设备侧已清理。
+
+## 8. 线内累计进度与交接（2026-10-24 → 2026-12-22）
+
+> 交接任务：taskboard `t-20261222-160d7d`（board `y700-elden-bfe91ed6`）；kb pitfall 672/674、runbook 673。
+
+### 8.1 阶段链
+
+| 阶段 | 结论 / 读数 | 证据 |
+|---|---|---|
+| ① ITS 退出侧 quiesce（2026-10-24） | `gic_its_quiesce_for_kexec()`：ITS timeout 99→33 次，/init 126→43 s；残留 8 个 RD 继承 EnableLPI=1 | commit `bda8ff665c`（vk153） |
+| ② ITS incoming claim（2026-10-24） | 认领继承 LPI 表：timeout 99→0，/init 126.35→1.31 s；已上游投递 `kernel/interconnect/drafts/m-gic-its-claim-20261024` | commit `de2eba0047` / `87d3f40926`；lts-74 测试分支 `test/its-claim-20261222`=`688cf9119` |
+| ③ 暖启 panic 隔离（2026-12-22，e705270497） | patched 核 ITS timeout 0、到用户态 ~9 s，但 ~10.5 s panic；E1/E2/E3/E6/E8 排除 oops=warn、kdump-load、pstore-catch、ath12k-retry、camera；mask `systemd-udev-trigger` 后存活 ≥130 s 完整用户态（phoc/wlan/BT） | 报告 §1–§3；`journal-boot-e9.txt`、`journal-boot-e11.txt`、`kexec-survive-*.txt` |
+| ④ uevent 二分（2026-12-22，f6d660d6ee） | run7 锁定批次索引 [3530,3540)；run8 聚焦 10 条 ⇒ 单一触发 = `aa00000.video-codec` 的 `add` 事件（modalias `qcom,sm8750-iris` → `qcom_iris`） | 报告 §6；`run7-*`、`run8-*` |
+| ⑤ 单因 + panic 栈（2026-12-22，a3974c216d） | run9：`modprobe qcom_iris`（此前 `iris_loaded=0/driver=none`，`systemd-udev-trigger` 被 probe ordering 挡住）rc=0 @10.37 s，11 ms 后 abort；栈 `__pi_memset_generic ← iris_fw_load ← iris_core_init ← iris_open ← v4l2_open`，进程 `v4l_id`；地址 `video_mem video@9c300000` 8 MiB `no-map`；冷启同模块/固件正常 | 报告 §7；`run9-*`（栈在 `run9-dmesg-kdump.txt` L885–925） |
+
+### 8.2 当前判定（已证实 / 未证实）
+
+- **已证实**：触发 uevent = `aa00000.video-codec` add；`modprobe qcom_iris` 单因可复现；fault 在首个 open `/dev/video*`（udev `v4l_id`）拉起 core 后，`iris_load_fw_to_memory()` 首次 `memset(memremap(video@9c300000, 8 MiB), 0, 8 MiB)` 发生 synchronous external abort；冷启正常 ⇒ 暖启特有残留状态；暖启 kdump 可取证（crash kernel 用 ITS-claim patched Image，`dmesg_rc=0 vmcore_rc=0`）。
+- **未证实**：冷启旧核 iris 会话（`qcom_pas_auth_and_reset(9)` + `qcom_scm_mem_protect_video_var`）未 quiesce 是否为唯一根因；被拒层级是 TZ/XPU 保护还是 PAS/IOMMU 所有权。
+- **其他 open 项**：暖启新核无串口根因 = `i2c@a94000` geni_i2c tx DMA `-5`（`gpi a00000.dma-controller EV ALLOCATE -5`）→ `redriver@4f` 未探 → `88e3000.phy` deferred → `a600000.usb` deferred → 无 UDC/`ttyGS0`（kb 674；E11 dmesg L603–607/884–889/927）；`kexec-boot.sh` 假绿回退判据与 `/var/tmp/kexec-$$` 残留未修；宿主 `elden-serial-logger.service` ExecStart 仍指仓库重排前路径（`/home/xuqianhui/y700-elden/scripts/serial-fanout.sh`，2026-12-22 06:00 起 failed）未修。
+
+### 8.3 下一步对照（待做，任务 `t-20261222-160d7d`）
+
+- **a**：旧核 kexec 前 `rmmod qcom_iris`（`iris_remove→iris_core_deinit→iris_fw_unload→qcom_pas_shutdown`；驱动无 unprotect 调用）→ patched 暖启 → `modprobe qcom_iris`，看是否仍 abort。
+- **b**：旧核启动禁掉 iris 加载（不碰 `video_mem`）→ 暖启 → `modprobe qcom_iris`；成功即证残留源 = 旧核 iris 会话。
+- **c**：若 a/b 仍 abort ⇒ 查 TZ/XPU 层保护（需 SCM unprotect/assign_mem）或退出链 PAS/IOMMU quiesce 补丁。
+- 验收：对照结果写回 §7.4/§8；每轮用 run9 同款 probe + kdump 核对；收工恢复设备。
+
+### 8.4 环境与状态快照（2026-12-22 22:35 核查）
+
+- lts-74 worktree：HEAD=`573185765`（elden 0019.1，父 `3ea99c849`；21:12 提交）；测试分支 `test/its-claim-20261222`=`688cf9119`（19:56，基于 `3ea99c849`）。patched Image（UTS `…g688cf9119907`）在宿主 `/tmp/kexec-test-current/e12/Image-patched`；worktree 基线 Image（mtime 20:08，UTS `…g3ea99c8493cb`）**未含** 0019.1（纯 DTS binding 改动，与 iris 无关）；设备 `/lib/modules/…g688cf9119907` 保留。
+- 设备：旧核 `g0c176e8fd5eb` 冷启在线、桌面正常（`failed=0`）；`kexec_crash_loaded=1`（旧 Image 已重载）；`/var/lib/kdump` 4 件 + 旧 Image；临时 probe service/script/`/var/tmp/kexec-irisprobe-*` 已清；`/var/crash` 保留 `dmesg-kdump-19700107T064049Z.txt`、`kdump-19700107T064049Z.meta`、`vmcore-kdump-19700107T064049Z`（112,517,108 B）。
+- 复现载具：`device/scripts/kexec-boot.sh --image /tmp/kexec-test-current/e12/Image-patched --dtb /tmp/kexec-test-current/e12/dtb-patched --initrd device/out/ramdisk-vk181-working.cpio.gz --command-line "<旧核 cmdline> kexec_target=1"`；kexec 前 stop `greetd droidloomd waydroid-container waydroid-ipv6 droidloom-braun-camera-stub bluetooth wpa_supplicant` 且确认 `phoc=0`。
+- 宿主临时证据目录 `/tmp/kexec-test-current/{e9,e11,e12,e13}`（临时，非权威；权威件在仓库 artifacts）。
