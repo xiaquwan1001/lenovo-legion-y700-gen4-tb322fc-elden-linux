@@ -20,7 +20,7 @@ source_commit: 46473c80e8ba5c22c5c5d16be2e50972ae466fad
 2. **判据纪律 = 单变量 A/B + 阴性对照**：同一 APK、同 profile、只差 ATL 前一/两个产物或只差一个环境变量；基线前缀先前只读，新前缀一次性 `cp -a` 后替换单件。
 3. **诚实标注与证伪优先**：OpenXR fail-fast 未达端到端判据如实标注；“伪造 OpenXR 返回值”得到假绿后判死；上一轮 MediaCodec FAIL 判为“判据自伤”；T108 输入 ABI 假说被推翻；补丁不冒充功能修复。
 4. **P0 自编链脚本化**：`atl-p0-build.sh` 五步（wolfssl → bionic_translation → art_standalone → ATL → libopensles-standalone），前缀只落用户目录不落系统路径；step4 加严第二条判据（`atl-wrap-repro.sh --check` 缺项=0），堵住“源树打了补丁但没重编”。
-5. **上游化流程**：投前 `state=all` 全量落盘查重、核贡献要求（无 CONTRIBUTING、CI 仅 clang-format dry-run、无 DCO）、同版本 clang-format 门、同一仓每轮 ≤1 条；MR/issue 台账见 `reports/atl-*`；路线裁决例 `!369` 走“拒绝”，不默认建 X11 子窗。
+5. **上游化流程**：投前 `state=all` 全量落盘查重、核贡献要求（无 CONTRIBUTING、CI 仅 clang-format dry-run、无 DCO/Signed-off-by 硬线——SOB 仅内核路线要求，ATL 不要求）、同版本 clang-format 门；上游目前未对我方 MR/issue 施加频率约束，不再自限「每仓每轮 ≤1 条」，按候选证据成熟度逐件投 Draft（2026-12-22 用户口径）；MR/issue 台账见 `reports/atl-*`；路线裁决例 `!369` 走“拒绝”，不默认建 X11 子窗。
 6. **明确不自研的路线**：`sample_unity_app` 的 Vulkan WSI 不自研；limbus 用 ATL 替代 droidloom 被三重否决。
 7. **迁移后红线治理**：通用红线走 ratchet（只减不增）；清理限于可证明安全处，不动设备侧已安装的二进制/服务/包名、不改历史 `reports/` 证据、不改 patch 的 `From:`/`Origin:` 元数据。
 8. **不绕开能推进的项（2026-12-22 用户决策，kb id=669）**：只要还有能推进的项就全部走通；上游 MR 在闭环前保持 Draft（`!379` 已转 Draft），闭环 = arm64 运行时上机 + 已知缺口修复 + 独立 reviewer 复核规范。
