@@ -1,0 +1,146 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-22T09:53:52Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "reply",
+ "repo": "World/Phosh/phosh",
+ "draft": "/tmp/comment-body.md",
+ "draft_sha256": "7a75d8bd3f8b89b4c295c56afd00c98545715bfa5a04e55045872e0066c2ca48",
+ "inputs_sha256": "7a75d8bd3f8b89b4c295c56afd00c98545715bfa5a04e55045872e0066c2ca48",
+ "ttl_until": "2026-12-22T13:53:52Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [
+  {
+   "repo": "world/phosh/phosh",
+   "rule": "U7",
+   "symptom": "verbose-ai-tone",
+   "strikes": 2,
+   "level": "FAIL",
+   "reason": "维护者两次点名太长/AI 腔/少噪声",
+   "evidence": "reports/2026-12-18-upstream-feedback-patterns.md F2; phosh!2013",
+   "updated": "2026-12-18"
+  }
+ ],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 18,
+  "warn": 2,
+  "fail": 0,
+  "skip": 1
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/phosh 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'World/Phosh/phosh' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：media/photo/app pages need the whole screen; avoid duplicate protocol work and converge state model…"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：xdg_toplevel.set_fullscreen, phoc render.c/cursor.c shell reveal, phoc!752; existing #966 thread"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 29 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/966"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（12 行 / 863 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "已关联 issue #966"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "SKIP",
+   "msg": "后端缺失：scripts/mail-style-audit.py"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui1001"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "已按真人偏好跑特化门禁：style"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  }
+ ]
+}
