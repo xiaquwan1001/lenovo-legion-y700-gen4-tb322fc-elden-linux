@@ -1,9 +1,9 @@
 # upstream/ — 面对上游 master 的 MR 备料与投递记录
 
-> 状态：**已投 MR `!379`（Draft）**（2026-12-22 首投 0001；r135 增补 0002 异步 JsResult，HEAD `f8bf957e`；CI 3231519558 success；见 `SENT.md`）。
+> 状态：**已投 MR `!379`（Draft）**（2026-12-22 首投 0001；r135 增补 0002 异步 JsResult，HEAD `59d0b28e`（reviewer 修红后 amend）；CI 3231549238 success；见 `SENT.md`）。
 > 投递门：真实第三方 APK 卡点（Accelerrace，宿主 vscreen + arm64 平板 headless weston）+ 前后判据 + `upstream-gate check` r135 rc=0（FAIL=0 WARN=0 SKIP=0）。
 > 证据：`atl/reports/atl-webview-dialogs-real-apk-20261222.md`（宿主）与 `atl/reports/atl-arm64-accelerace-real-apk-20261222.md`（arm64 平板：弹窗/无 abort/30s 超时；x86 同源点击 OK 实测 confirm→reload）。
-> 投递时补了 clang-format 门：原补丁 3 行未格式化，amend 后 0001 为 +124/−1；0002 为 +64/−8，合计 **6 文件 +180/−1**。
+> 投递时补了 clang-format 门：原补丁 3 行未格式化，amend 后 0001 为 +124/−1；0002 为 +62/−8，合计 **6 文件 +178/−1**。
 >
 > **下一步**：等评审；闭环前保持 Draft（`!359` 合并后需 rebase）；`AlertDialog.Builder.setOnDismissListener` 与 `WebViewClient` API 对齐另轮投递。
 
@@ -14,7 +14,7 @@
 | `0001-api-impl-webchrome-js-dialogs-on-master-2db81583.patch` | `git format-patch` 首 commit（6 文件 +124/−1），对上游 master `2db81583` apply rc=0 |
 | `0002-api-impl-wait-for-asynchronous-jsresult-on-master-2db81583.patch` | r135 第二 commit（4 文件 +64/−8：异步 JsResult 等待 + first-wins），父 0001 |
 | `COMMIT-MESSAGE.txt` / `COMMIT-MESSAGE-0002.txt` | 两枚 commit message 正文（不含 AI trailer —— 披露写在 MR 描述） |
-| `MR-DESCRIPTION.md` | 已投 MR 描述正文（1196 字符；含 `Assisted-by:` / `Signed-off-by:` 与前后读数；远端回读一致） |
+| `MR-DESCRIPTION.md` | 已投 MR 描述正文（1195 字节；含 `Assisted-by:` / `Signed-off-by:` 与前后读数；远端回读一致） |
 | `SENT.md` | 投递记录（MR !379、sha、CI、门禁、查重回读） |
 
 ## 现查基线（只读 API，2026-12-21T12:32:44Z）

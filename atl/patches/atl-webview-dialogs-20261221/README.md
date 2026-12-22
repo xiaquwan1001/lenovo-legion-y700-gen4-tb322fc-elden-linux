@@ -10,7 +10,7 @@
 | 文件 | 内容 |
 |---|---|
 | `0001-webchrome-js-dialogs.patch` | 主补丁：6 文件 +120/−0（r127 基线；含投递时 clang-format 修正）。`git apply --check` rc=0 |
-| `0002-webview-async-jsdialog.patch` | r135 增补：异步 JsResult（分片嵌套 GMainLoop，30 s 超时）+ JsResult/JsPromptResult first-wins（4 文件；已作为 ≤379 第二 commit 投递 Draft）。`patch -p1 --dry-run` 对 r127 基线 rc=0 |
+| `0002-webview-async-jsdialog.patch` | r135 增补：异步 JsResult（分片嵌套 GMainLoop，30 s 超时）+ JsResult/JsPromptResult first-wins（4 文件；已作为 !379 第二 commit 投递 Draft）。`patch -p1 --dry-run` 对 r127 基线 rc=0 |
 | `probe/AndroidManifest.xml`、`probe/java/com/example/atldialogprobe/DialogProbeActivity.java` | 判据探针（`ProbeData.DO_DIALOG` 两个变体：probe / blank） |
 | `upstream/` | 面对上游 master `2db81583` 的干净补丁 + commit message + 已投 MR 描述 + 查重/现查记录 + `SENT.md`（MR `!379`） |
 

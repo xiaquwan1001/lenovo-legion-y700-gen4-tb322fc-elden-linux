@@ -1,4 +1,4 @@
-From f8bf957e383492b39039263b744b4e2a6c234068 Mon Sep 17 00:00:00 2001
+From 59d0b28edb5ee51ec2507857ef5208da93a69d13 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Tue, 22 Dec 2026 12:48:03 +0800
 Subject: [PATCH] api-impl: wait for asynchronous JsResult in script dialogs
@@ -17,8 +17,8 @@ choice.
  .../widgets/android_webkit_WebView.c          | 17 +++++++
  .../android/webkit/JsPromptResult.java        |  2 +
  src/api-impl/android/webkit/JsResult.java     |  6 +++
- src/api-impl/android/webkit/WebView.java      | 47 +++++++++++++++----
- 4 files changed, 64 insertions(+), 8 deletions(-)
+ src/api-impl/android/webkit/WebView.java      | 45 +++++++++++++++----
+ 4 files changed, 62 insertions(+), 8 deletions(-)
 
 diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jni/widgets/android_webkit_WebView.c
 index 28933e9..751fb08 100644
@@ -85,7 +85,7 @@ index 0fcb785..5d41cc7 100644
  		handled = true;
  	}
 diff --git a/src/api-impl/android/webkit/WebView.java b/src/api-impl/android/webkit/WebView.java
-index 50f36f3..f9a1ad2 100644
+index 50f36f3..9bf5cf0 100644
 --- a/src/api-impl/android/webkit/WebView.java
 +++ b/src/api-impl/android/webkit/WebView.java
 @@ -3,6 +3,7 @@ package android.webkit;
@@ -96,7 +96,7 @@ index 50f36f3..f9a1ad2 100644
  import android.util.AttributeSet;
  import android.util.Base64;
  import android.view.MotionEvent;
-@@ -71,25 +72,54 @@ public class WebView extends ViewGroup {
+@@ -71,25 +72,52 @@ public class WebView extends ViewGroup {
  		String pageUrl = url == null ? "" : url;
  		if (type == 0) {
  			JsResult result = new JsResult();
@@ -137,8 +137,6 @@ index 50f36f3..f9a1ad2 100644
 +	private static final int SCRIPT_DIALOG_SLICE_MS = 50;
 +	private static int scriptDialogWaitDepth;
 +
-+	private native void native_runMainLoop(int timeoutMs);
-+
 +	private void awaitScriptDialogResult(JsResult result) {
 +		if (result.isHandled())
 +			return; // answered synchronously by the WebChromeClient; never pump the main loop for it
@@ -159,7 +157,7 @@ index 50f36f3..f9a1ad2 100644
  	public void setVerticalScrollBarEnabled(boolean enabled) {}
  	public void setVerticalScrollbarOverlay(boolean overlay) {}
  	public void setInitialScale(int scaleInPercent) {}
-@@ -182,4 +212,5 @@ public class WebView extends ViewGroup {
+@@ -182,4 +210,5 @@ public class WebView extends ViewGroup {
  	protected native long native_constructor(Context context, AttributeSet attrs);
  	private native void native_loadDataWithBaseURL(long widget, String baseUrl, String data, String mimeType, String encoding);
  	private native void native_loadUrl(long widget, String url);
