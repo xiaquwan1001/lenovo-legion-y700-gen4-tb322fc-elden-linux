@@ -33,7 +33,9 @@ source_commit: 46473c80e8ba5c22c5c5d16be2e50972ae466fad
 
 ## 4. 未决与后续
 
-- **WebView JS 对话框 MR**：**`!379`（Draft）**，2026-12-22 已投、r135 增第二 commit（异步 JsResult 等待 + first-wins；6 文件 +178/−1，CI 3231549238 success，门禁 r135 receipt rc=0（PASS 21 / FAIL 0 / WARN 0 / SKIP 0））；基于真实 APK 卡点（Accelerrace，宿主 vscreen + arm64 平板 headless weston 实测弹窗/无 abort/30s 超时；x86 点击 OK 实测 confirm→reload）。相邻缺口已落补丁待另轮 MR：`AlertDialog.Builder.setOnDismissListener`（`atl/patches/atl-alertdialog-dismiss-20261222/`）、`WebViewClient` API 对齐（`atl/patches/atl-webview-client-r135-20261222/`）；`!359` 合并后需 rebase。探针已扩为五臂（含 client 覆写回调 `return false` 的 `dialog-falseclient`，`--self-test` 78/78，证据 `atl/reports/atl-falseclient-20261222.md`）；`--build-prefix` 遇软链前缀直接 rc=2 防写穿历史证据。
+- **WebView JS 对话框 MR**：**`!379`（Draft，r136 commit `6f34527d`）**，2026-12-22 首投、r135 增第二 commit、r136 修首轮三条 nit（`JsResult` volatile、嵌套取消注释、50 ms 分片改单嵌套 loop + deadline + wait-id 匹配 quit）；6 文件 **+306/−1**（0002 为 +192/−10），CI 3233083422 success，门禁 r136 receipt rc=0（PASS 21 / FAIL 0 / WARN 0 / SKIP 0）；基于真实 APK 卡点（Accelerrace，宿主 vscreen + arm64 平板 headless weston 实测弹窗/无 abort/30s 超时；x86 点击 OK 实测 confirm→reload）。
+- **相邻缺口新 MR**：**`!383`（Draft，`2bde3cc0`）`AlertDialog.Builder.setOnDismissListener`**（1 文件 +6；CI 3232906153 success；门禁 rc=0 PASS 20/WARN 1（U4 仅命中自有 !379））2026-12-22 投出；`WebViewClient` API 对齐（`atl/patches/atl-webview-client-r135-20261222/`）仍缺独立 after 证据且 `!359` 未合并，待后续。
+- **探针/工具**：五臂含 `dialog-falseclient`（`--self-test` 81/81，证据 `atl/reports/atl-falseclient-20261222.md`、`atl/reports/atl-nits-20261222.md`）；`--build-prefix` 现按 `PATCHES` 打 0001+0002 且遇软链前缀 rc=2 防写穿历史证据。
 - **OpenXR**：墙在“没有真 OpenXR runtime”而非 ATL 桩本身；`!375`（fail-fast）与 `#129` 等维护者响应；“伪造返回值”不可取。
 - **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（`reports/atl-feature-upstream-r127-20261217.md`）。
 - **能力矩阵余项**：MediaCodec 完整面、多进程、32 位等未覆盖行；WebView 仍有 `§6.1` 余项待逐轮清理。

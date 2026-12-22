@@ -10,7 +10,7 @@
 | 文件 | 内容 |
 |---|---|
 | `0001-webchrome-js-dialogs.patch` | 主补丁：6 文件 +120/−0（r127 基线；含投递时 clang-format 修正）。`git apply --check` rc=0 |
-| `0002-webview-async-jsdialog.patch` | r135 增补：异步 JsResult（分片嵌套 GMainLoop，30 s 超时）+ JsResult/JsPromptResult first-wins（4 文件；已作为 !379 第二 commit 投递 Draft）。`patch -p1 --dry-run` 对 r127 基线 rc=0 |
+| `0002-webview-async-jsdialog.patch` | r135/r136：异步 JsResult（单个嵌套 GMainLoop + 一次 deadline timeout + Java 侧 quit；30 s 超时；wait id 防 late quit 误伤）+ JsResult/JsPromptResult first-wins + `volatile` + 嵌套内层取消注释（4 文件；已作为 !379 第二 commit 投递 Draft）。`patch -p1 --dry-run` / `git apply --check` 对 r127 基线 rc=0 |
 | `probe/AndroidManifest.xml`、`probe/java/com/example/atldialogprobe/DialogProbeActivity.java` | 判据探针（`ProbeData.DO_DIALOG` / `HAS_CLIENT` / `RETURN_FALSE` 四个变体：probe / blank / unhandled / falseclient） |
 | `upstream/` | 面对上游 master `2db81583` 的干净补丁 + commit message + 已投 MR 描述 + 查重/现查记录 + `SENT.md`（MR `!379`） |
 
@@ -79,7 +79,7 @@ alert 被关闭 / confirm 与 prompt 按取消/null，期望 `PASS unhandled-dis
 `onPageStarted(WebView,String)` ⇒ 实测日志里不出现 `page_started` 行；判据不依赖它。
 P2-2 前的探针源与 2026-12-21 已跑 APK 逐字节一致；P2-2 已加 prompt 取消与 unhandled 变体并重编到
 `device/out/atl-webview-dialogs-p2-20261222/`；后续轮补 `falseclient` 变体并五臂重编/重跑到
-`device/out/atl-webview-dialogs-falseclient-20261222/`（`--self-test` 78/78），均不覆盖历史
+`device/out/atl-webview-dialogs-falseclient-20261222/`（`--self-test` 81/81），均不覆盖历史
 `device/out/atl-webview-dialogs-20261221/`。）
 
 ## 形态 / 上游判词
@@ -87,7 +87,7 @@ P2-2 前的探针源与 2026-12-21 已跑 APK 逐字节一致；P2-2 已加 prom
 - 通用 API 面补齐（无平台/产品特例）；WebKitGTK 6.0 的 `script-dialog` 是一等信号；`JsResult` / `JsPromptResult` /
   三个回调签名与 `android.jar` API 35 同形 ⇒ 技术上**该提**。
 - 按 **r133 §5** 新规（不再以「填能力矩阵」为由提 MR，候选须有**真实 APK 卡点 + 前后判据**）：本件已有自写探针五臂
-  （78/78）**加上 2026-12-22 补的真实第三方 APK 卡点**（Accelerrace `org.asafonov.accelerace` v0.12，sha256
+  （81/81）**加上 2026-12-22 补的真实第三方 APK 卡点**（Accelerrace `org.asafonov.accelerace` v0.12，sha256
   `fe705a15…`；未修 `FAIL/dialog-callbacks-missing` ↔ 已修 `PASS/webview-dialogs-ok`；宿主 vscreen、**未上机**），
   判据脚本 `atl/scripts/atl-webview-dialogs-real-apk.sh`（`--self-test` 32/32），详报
   `atl/reports/atl-webview-dialogs-real-apk-20261222.md`；上游草案**仍未外发**（外发门未过），见 `upstream/README.md`。
@@ -116,8 +116,8 @@ export ATL_DIALOG_OUT=$HIST/device/out/atl-webview-dialogs-replay-20261222   # �
 export ATL_ART_OUT=$HIST/device/out/atl-20261204/src/art_standalone/out/host/linux-x86
 export ATL_DIALOG_BASE_TREE=$HIST/device/out/atl-webview-state-r127-20261217/src/android_translation_layer
 export ATL_DIALOG_BASE_PREFIX=$HIST/device/out/atl-webview-state-r127-20261217/prefix
-bash atl/scripts/atl-webview-dialogs.sh --self-test                                     # 78/78
-timeout -k 20 900 bash atl/scripts/atl-webview-dialogs.sh --build-prefix                # 同树先后构建未修/已修前缀
+bash atl/scripts/atl-webview-dialogs.sh --self-test                                     # 81/81
+timeout -k 20 900 bash atl/scripts/atl-webview-dialogs.sh --build-prefix                # 同树先后构建未修/已修前缀（0001+0002）
 timeout -k 20 300 bash atl/scripts/atl-webview-dialogs.sh --build                       # 四枚探针 APK
 ATL_HOST_DISPLAY=:1 timeout -k 20 600 bash atl/scripts/atl-webview-dialogs.sh --run -t 40   # 五臂 → rc=0
 ```

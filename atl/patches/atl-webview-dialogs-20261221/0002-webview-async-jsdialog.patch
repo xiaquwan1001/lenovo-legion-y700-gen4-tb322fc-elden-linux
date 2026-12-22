@@ -1,3 +1,109 @@
+--- a/src/api-impl-jni/widgets/android_webkit_WebView.c
++++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
+@@ -111,6 +111,103 @@
+ 	J__WebView__internalProgressChanged(env, wrapper->jobj, percent);
+ }
+ 
++static gboolean script_dialog_wait_timeout(gpointer user_data)
++{
++	g_main_loop_quit((GMainLoop *)user_data);
++	return G_SOURCE_REMOVE;
++}
++
++// only the result whose wait id matches may quit the nested main loop: a late confirm()/cancel()
++// after the timeout must not end a later wait's loop
++static GMutex script_dialog_wait_lock = {0};
++static GMainLoop *script_dialog_wait_loop;
++static jlong script_dialog_wait_id;
++static jlong script_dialog_handled_wait_id;
++
++// quits the current nested main loop if its result was already handled before the loop started
++// running (g_main_loop_quit() before g_main_loop_run() would be lost)
++static gboolean script_dialog_check_handled(gpointer user_data)
++{
++	GMainLoop *loop = NULL;
++
++	g_mutex_lock(&script_dialog_wait_lock);
++	if (script_dialog_wait_loop != NULL && script_dialog_handled_wait_id == script_dialog_wait_id) {
++		script_dialog_handled_wait_id = 0;
++		loop = g_main_loop_ref(script_dialog_wait_loop);
++	}
++	g_mutex_unlock(&script_dialog_wait_lock);
++
++	if (loop != NULL) {
++		g_main_loop_quit(loop);
++		g_main_loop_unref(loop);
++	}
++	return G_SOURCE_REMOVE;
++}
++
++// runs a single nested main loop until native_quitScriptDialogWait() is called for the same wait
++// id or timeout_ms elapses: lets GTK keep dispatching input events (e.g. the clicks in a dialog
++// the WebChromeClient showed itself) while WebView waits for an asynchronous JsResult
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1waitScriptDialog(JNIEnv *env, jobject this, jlong wait_id, jint timeout_ms)
++{
++	GMainLoop *loop = NULL;
++	GSource *check_source = NULL;
++	GSource *timeout_source = NULL;
++
++	g_mutex_lock(&script_dialog_wait_lock);
++	if (script_dialog_handled_wait_id != wait_id) {
++		loop = g_main_loop_new(NULL, FALSE);
++		script_dialog_wait_loop = loop;
++		script_dialog_wait_id = wait_id;
++		check_source = g_idle_source_new();
++		g_source_set_callback(check_source, script_dialog_check_handled, NULL, NULL);
++		g_source_attach(check_source, NULL);
++		timeout_source = g_timeout_source_new((guint)(timeout_ms > 0 ? timeout_ms : 1));
++		g_source_set_callback(timeout_source, script_dialog_wait_timeout, loop, NULL);
++		g_source_attach(timeout_source, NULL);
++	}
++	script_dialog_handled_wait_id = 0;
++	g_mutex_unlock(&script_dialog_wait_lock);
++
++	if (loop == NULL)
++		return;
++
++	g_main_loop_run(loop);
++
++	g_source_destroy(timeout_source);
++	g_source_unref(timeout_source);
++	g_source_destroy(check_source);
++	g_source_unref(check_source);
++	g_mutex_lock(&script_dialog_wait_lock);
++	if (script_dialog_wait_loop == loop) {
++		script_dialog_wait_loop = NULL;
++		script_dialog_wait_id = 0;
++	}
++	g_mutex_unlock(&script_dialog_wait_lock);
++	g_main_loop_unref(loop);
++}
++
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1quitScriptDialogWait(JNIEnv *env, jobject this, jlong wait_id)
++{
++	GMainLoop *loop = NULL;
++
++	g_mutex_lock(&script_dialog_wait_lock);
++	if (script_dialog_wait_loop != NULL) {
++		if (script_dialog_wait_id == wait_id) {
++			script_dialog_handled_wait_id = wait_id;
++			loop = g_main_loop_ref(script_dialog_wait_loop);
++		}
++	} else {
++		// the result was handled before the loop was set up; native_waitScriptDialog() reads this
++		script_dialog_handled_wait_id = wait_id;
++	}
++	g_mutex_unlock(&script_dialog_wait_lock);
++
++	if (loop != NULL) {
++		g_main_loop_quit(loop);
++		g_main_loop_unref(loop);
++	}
++}
++
+ static gboolean web_view_script_dialog(WebKitWebView *web_view, WebKitScriptDialog *dialog, gpointer user_data)
+ {
+ 	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
 --- a/src/api-impl/android/webkit/JsPromptResult.java
 +++ b/src/api-impl/android/webkit/JsPromptResult.java
 @@ -4,6 +4,8 @@
@@ -11,7 +117,16 @@
  	}
 --- a/src/api-impl/android/webkit/JsResult.java
 +++ b/src/api-impl/android/webkit/JsResult.java
-@@ -6,12 +6,18 @@
+@@ -1,19 +1,56 @@
+ package android.webkit;
+ 
+ public class JsResult {
+-	private boolean confirmed;
+-	private boolean handled;
++	private volatile boolean confirmed;
++	private volatile boolean handled;
++	private WebView webView;
++	private long waitId;
  
  	JsResult() {}
  
@@ -22,6 +137,7 @@
 +			return;
  		confirmed = false;
  		handled = true;
++		notifyHandled();
  	}
  
  	public final void confirm() {
@@ -29,18 +145,40 @@
 +			return;
  		confirmed = true;
  		handled = true;
++		notifyHandled();
++	}
++
++	// called by WebView before it waits for this result on a nested main loop
++	final synchronized void startWaiting(WebView webView, long waitId) {
++		this.webView = webView;
++		this.waitId = waitId;
++		if (handled)
++			webView.onScriptDialogResultHandled(waitId);
++	}
++
++	final synchronized void stopWaiting(long waitId) {
++		if (this.waitId == waitId) {
++			this.webView = null;
++			this.waitId = 0;
++		}
++	}
++
++	// let WebView quit the nested main loop waiting for this result, if it is still that wait
++	private void notifyHandled() {
++		WebView view;
++		long id;
++		synchronized (this) {
++			view = webView;
++			id = waitId;
++		}
++		if (view != null && id != 0)
++			view.onScriptDialogResultHandled(id);
  	}
+ 
+ 	// used by WebView to read back the choice made by the WebChromeClient
 --- a/src/api-impl/android/webkit/WebView.java
 +++ b/src/api-impl/android/webkit/WebView.java
-@@ -3,6 +3,7 @@
- import android.atl.annotation.Export;
- import android.content.Context;
- import android.content.res.AssetManager;
-+import android.os.SystemClock;
- import android.util.AttributeSet;
- import android.util.Base64;
- import android.view.MotionEvent;
-@@ -255,25 +256,54 @@
+@@ -255,25 +255,69 @@
  		String pageUrl = url == null ? "" : url;
  		if (type == 0) {
  			JsResult result = new JsResult();
@@ -75,57 +213,53 @@
  
 +	// A WebChromeClient may answer a script dialog asynchronously: it returns true and later calls
 +	// JsResult.confirm()/cancel() from a click handler of a dialog it showed itself. GTK input
-+	// events can only be delivered while the main loop runs, so waiting for such a result pumps a
-+	// nested main loop in slices until the result is handled or the timeout expires.
-+	private static final long SCRIPT_DIALOG_TIMEOUT_MS = 30000;
-+	private static final int SCRIPT_DIALOG_SLICE_MS = 50;
++	// events can only be delivered while the main loop runs, so waiting for such a result runs a
++	// single nested main loop until the JsResult is handled or the timeout expires.
++	// A dialog raised while a nested main loop is already waiting (e.g. from code that runs inside
++	// the client's own dialog) is not waited for: it is treated as cancelled immediately.
++	private static final int SCRIPT_DIALOG_TIMEOUT_MS = 30000;
 +	private static int scriptDialogWaitDepth;
-+
-+	private native void native_runMainLoop(int timeoutMs);
++	private static long nextScriptDialogWaitId;
++	private static final Object scriptDialogWaitLock = new Object();
 +
 +	private void awaitScriptDialogResult(JsResult result) {
 +		if (result.isHandled())
 +			return; // answered synchronously by the WebChromeClient; never pump the main loop for it
-+		if (scriptDialogWaitDepth > 0)
-+			return; // a nested main loop is already pumping; do not nest any deeper
-+		long deadline = SystemClock.uptimeMillis() + SCRIPT_DIALOG_TIMEOUT_MS;
-+		scriptDialogWaitDepth++;
++		long waitId;
++		synchronized (scriptDialogWaitLock) {
++			if (scriptDialogWaitDepth > 0)
++				return; // nested while a main loop is already waiting: treat this dialog as cancelled
++			scriptDialogWaitDepth++;
++			waitId = ++nextScriptDialogWaitId;
++		}
++		result.startWaiting(this, waitId);
 +		try {
-+			while (!result.isHandled() && SystemClock.uptimeMillis() < deadline)
-+				native_runMainLoop(SCRIPT_DIALOG_SLICE_MS);
++			if (!result.isHandled())
++				native_waitScriptDialog(waitId, SCRIPT_DIALOG_TIMEOUT_MS);
 +		} finally {
-+			scriptDialogWaitDepth--;
++			result.stopWaiting(waitId);
++			synchronized (scriptDialogWaitLock) {
++				scriptDialogWaitDepth--;
++			}
 +		}
 +		if (!result.isHandled())
 +			System.out.println("ATL script dialog: timed out waiting for the JsResult to be handled");
 +	}
 +
++	// called by JsResult when confirm()/cancel() wins; quits only the nested main loop waiting for
++	// that same result, so a late confirm()/cancel() after the timeout or from an inner dialog
++	// cannot quit a later wait's loop
++	final void onScriptDialogResultHandled(long waitId) {
++		native_quitScriptDialogWait(waitId);
++	}
++
  	private static ConsoleMessage.MessageLevel consoleLevel(int ordinal) {
  		switch (ordinal) {
  			case 0: return ConsoleMessage.MessageLevel.TIP;
---- a/src/api-impl-jni/widgets/android_webkit_WebView.c
-+++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
-@@ -111,6 +111,23 @@
- 	J__WebView__internalProgressChanged(env, wrapper->jobj, percent);
+@@ -551,4 +595,6 @@
+ 	private native void native_loadUrl(long widget, String url);
+ 	private native void native_evaluateJavascript(long widget, String script);
+ 	private native void native_addJavascriptInterface(long widget, String script);
++	private native void native_waitScriptDialog(long waitId, int timeoutMs);
++	private native void native_quitScriptDialogWait(long waitId);
  }
- 
-+static gboolean main_loop_slice_timeout(gpointer user_data)
-+{
-+	g_main_loop_quit((GMainLoop *)user_data);
-+	return G_SOURCE_REMOVE;
-+}
-+
-+// runs a nested main loop for up to timeout_ms: lets GTK keep dispatching input events (e.g. the
-+// clicks in a dialog the WebChromeClient showed itself) while WebView waits for an asynchronous
-+// JsResult
-+JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1runMainLoop(JNIEnv *env, jobject this, jint timeout_ms)
-+{
-+	GMainLoop *loop = g_main_loop_new(NULL, FALSE);
-+	g_timeout_add((guint)(timeout_ms > 0 ? timeout_ms : 1), main_loop_slice_timeout, loop);
-+	g_main_loop_run(loop);
-+	g_main_loop_unref(loop);
-+}
-+
- static gboolean web_view_script_dialog(WebKitWebView *web_view, WebKitScriptDialog *dialog, gpointer user_data)
- {
- 	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))

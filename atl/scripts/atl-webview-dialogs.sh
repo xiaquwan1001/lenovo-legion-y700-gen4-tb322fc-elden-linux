@@ -31,7 +31,10 @@ SELF="$(basename "$0")"
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UTC_DATE="$(date -u +%Y%m%d)"
 PATCH_DIR="$REPO_ROOT/atl/patches/atl-webview-dialogs-20261221"
-PATCH="$PATCH_DIR/0001-webchrome-js-dialogs.patch"
+PATCHES=(
+  "$PATCH_DIR/0001-webchrome-js-dialogs.patch"
+  "$PATCH_DIR/0002-webview-async-jsdialog.patch"
+)
 PROBE_DIR="$PATCH_DIR/probe"
 ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
 HIST_OUT="$REPO_ROOT/device/out/atl-webview-dialogs-20261221"
@@ -421,7 +424,10 @@ do_build_prefix() {
   [ -d "$BASE_PREFIX/lib/x86_64-linux-gnu/java/dex/android_translation_layer" ] \
     || die_env "基线前缀不像 ATL 前缀: $BASE_PREFIX"
   [ -d "$BASE_TREE/src/api-impl" ] || die_env "找不到基线 ATL 源树: $BASE_TREE"
-  [ -f "$PATCH" ] || die_env "找不到补丁: $PATCH"
+  local p
+  for p in "${PATCHES[@]}"; do
+    [ -f "$p" ] || die_env "找不到补丁: $p"
+  done
   for pf in "$OUT/prefix-base" "$PREFIX"; do
     [ -L "$pf" ] && die_env "拒绝写穿软链前缀: $pf（--build-prefix 不能指向只读历史前缀软链；请用新目录）"
   done
@@ -452,13 +458,19 @@ do_build_prefix() {
   done
   rewrite_pc "$PREFIX" "$PC_DIR" || die_env "改写 .pc 失败"
 
-  # 3) 幂等：确保树处于未打补丁状态
-  if git -C "$TREE" apply --check --reverse "$PATCH" >/dev/null 2>&1; then
-    log "树里已有补丁，先反打以构建未修基线"
-    git -C "$TREE" apply --reverse "$PATCH" || die_env "反打补丁失败"
-  fi
-  git -C "$TREE" apply --check "$PATCH" >/dev/null 2>&1 \
-    || die_env "补丁无法干净应用到基线树（基线不匹配）: $PATCH"
+  # 3) 幂等：确保树处于未打补丁状态（多枚补丁按逆序反打）
+  local i
+  for ((i = ${#PATCHES[@]} - 1; i >= 0; i--)); do
+    p="${PATCHES[$i]}"
+    if git -C "$TREE" apply --check --reverse "$p" >/dev/null 2>&1; then
+      log "树里已有补丁 $(basename "$p")，先反打以构建未修基线"
+      git -C "$TREE" apply --reverse "$p" || die_env "反打补丁失败: $p"
+    fi
+  done
+  for p in "${PATCHES[@]}"; do
+    git -C "$TREE" apply --check "$p" >/dev/null 2>&1 \
+      || die_env "补丁无法干净应用到基线树（基线不匹配）: $p"
+  done
 
   # 4) 构建未修树 → 快照 → 装进 prefix-base（对照前缀）
   log "构建未修基线树（$TREE）"
@@ -467,9 +479,11 @@ do_build_prefix() {
   snapshot_artifacts "$OUT/base-artifacts"
   install_artifacts "$OUT/base-artifacts" "$OUT/prefix-base"
 
-  # 5) 打补丁 → 构建已修树 → 快照 → 装进 prefix
-  log "打补丁: $(basename "$PATCH")"
-  git -C "$TREE" apply "$PATCH" || die_env "补丁打不上: $PATCH"
+  # 5) 按序打补丁（0001+0002）→ 构建已修树 → 快照 → 装进 prefix
+  for p in "${PATCHES[@]}"; do
+    log "打补丁: $(basename "$p")"
+    git -C "$TREE" apply "$p" || die_env "补丁打不上: $p"
+  done
   log "构建已修树（$TREE）"
   build_tree || { log "已修树构建失败 rc=$?（见 $OUT/build-prefix.log）"; return 1; }
   snapshot_artifacts "$OUT/fixed-artifacts"
@@ -990,6 +1004,17 @@ self_test() {
     *) d=bad ;;
   esac
   chk "夹具 env 含 WebKit 沙箱关+WebView 开档" "ok" "$d"
+
+  # --- --build-prefix 必须打完整系列（0001+0002），不得漏掉第二枚 commit ---
+  d=ok
+  for p in "${PATCHES[@]}"; do [ -f "$p" ] || d=bad; done
+  chk "PATCHES 每枚补丁文件存在" "ok" "$d"
+  case " ${PATCHES[*]} " in
+    *0002-webview-async-jsdialog.patch*) d=ok ;;
+    *) d=bad ;;
+  esac
+  chk "PATCHES 含 0002（--build-prefix 不漏第二枚 commit）" "ok" "$d"
+  chk "PATCHES 顺序 0001→0002" "ok" "$( case "${PATCHES[0]} ${PATCHES[1]}" in *0001-webchrome-js-dialogs.patch*0002-webview-async-jsdialog.patch*) echo ok ;; *) echo bad ;; esac )"
 
   # --- 环境阴性：APK sha 不符 / 缺 APK / 缺前缀 / 未知臂 ⇒ rc=2（不得当成判 FAIL）---
   local rc=0 sub="$tmp/runsb"

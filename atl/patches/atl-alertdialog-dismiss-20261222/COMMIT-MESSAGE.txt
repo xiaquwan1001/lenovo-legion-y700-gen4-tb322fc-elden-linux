@@ -1,0 +1,14 @@
+api-impl: add AlertDialog.Builder.setOnDismissListener
+
+AlertDialog.Builder has no setOnDismissListener(), so an app that builds an
+AlertDialog and registers a dismissal callback hits NoSuchMethodError. In
+the real app Accelerrace 0.12 (org.asafonov.accelerace) the call is made
+right after the WebChromeClient.onJsConfirm() callback and the missing
+method aborts the process (JNI DETECTED ERROR, rc=134).
+
+AlertDialog.Builder already holds the AlertDialog it configures, and
+Dialog.setOnDismissListener() already exists, so forward the listener to
+that dialog and keep the Builder call chain.
+
+Real-APK check: without this method the run fails with NoSuchMethodError;
+with it the dialog is shown and the callback is recorded, with no abort.
