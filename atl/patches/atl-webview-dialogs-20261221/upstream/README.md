@@ -2,11 +2,13 @@
 
 > 状态：**仅备料**。未 push、未建 MR/issue、未评论、未发信；本轮零外发。
 > **未发原因（除本轮纪律外）**：r133 §5 新规 = 不再以「填能力矩阵」为由提 MR，候选须有**真实 APK 卡点 + 前后判据**。
-> 本件目前只有自写探针的前后判据，尚无真实第三方 APK 因缺 JS 对话框回调而失败的证据 ⇒ 留作草案，
-> 等出现真实卡点或维护者明确要该面时再按 T109 流程发（同仓每轮 ≤1 条、外发门）。
+> 2026-12-22 已补**真实第三方 APK 卡点**（Accelerrace，见下「真实第三方 APK 卡点」与 `MR-DESCRIPTION.md`）；
+> 证据是 **宿主 vscreen（未上机）**——平板现查无 ATL 运行时且前缀仅 x86-64（平板 aarch64），详见
+> `atl/reports/atl-webview-dialogs-real-apk-20261222.md` §4。**外发门仍未过 ⇒ 本件仍不发**，是否够发由父会话/用户裁定。
 >
-> **下一个待办（用户 2026-12-21 确认）**：找真实第三方 APK 在 ATL 下因 `onJsAlert/onJsConfirm/onJsPrompt` 缺失
-> 而卡住的现场，录下「未修/已修」前后判据后，再按 T109 外发门投本 MR。
+> **上一待办（用户 2026-12-21 确认，2026-12-22 部分完成）**：找真实第三方 APK 在 ATL 下因
+> `onJsAlert/onJsConfirm/onJsPrompt` 缺失而卡住的现场，录「未修/已修」前后判据。**已找到并录好（宿主 vscreen）**；
+> 剩余：**上机**（需 aarch64 ATL 前缀 + art_standalone，本轮无产物）与**外发门**。
 
 ## 文件
 
@@ -46,6 +48,29 @@
   且 `WebView` 没有 `url` 字段 ⇒ 补丁额外补上 `webChromeClient` 字段/setter 与 `internalLoadChanged` 里记 `url`，
   使 `onJsAlert(view, url, ...)` 的 `url` 参数可用（探针实测 `url=about:blank`）。
 - 两份补丁的语义一致：`JsResult`/`JsPromptResult` 类、三个 callback 声明与分派、`script-dialog` 回调、prompt 文本回传。
+
+## 真实第三方 APK 卡点（2026-12-22 补；宿主 vscreen，未上机）
+
+- **APK**：Accelerrace，包名 `org.asafonov.accelerace`，v0.12 / versionCode 12，minSdk 29 / targetSdk 35，911,070 B；
+  F-Droid 官方仓库 `https://f-droid.org/repo/org.asafonov.accelerace_12.apk`；sha256
+  `fe705a1599e6ce0c86f6a288bc361c9ffb3f6885dcfcc0baacca1921fe7a5a9e`（与 F-Droid `index-v2.json` 逐字一致）；
+  源码 `https://github.com/asafonov/accelerace.apk`（MIT；F-Droid 元数据逐字）。
+- **为何命中**：`MainActivity.java:32-34` 装 `MyWebChromeClient` 并 `loadUrl("file:///android_asset/index.html")`；
+  `MyWebChromeClient.java:17/43/77` 覆写 `onJsAlert/onJsConfirm/onJsPrompt`（`android.app.AlertDialog`）；
+  `assets/main.js:400` 撞车时 `if (confirm('Game over. Start again?')) location.reload()`。游戏自动开局、无需点击，
+  撞车即触发 JS `confirm()`（随机横坐标，本轮约 12 s 撞车；未修臂截图 t=20/30/40/45 s 四帧全同 = 冻结）。
+- **未修/已修判据（同 APK、同 `lob-remake` profile、同 env `WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1`，只差 ATL 前缀）**：
+  - 未修 `prefix-base`：**FAIL / `dialog-callbacks-missing`** —— App 启动出窗（`window_hit=1`），0 条 AlertDialog/回调标记；
+    画面冻结在 WebKitGTK 页内默认对话框 `JavaScript - android-asset:///assets/index.html` / `Game over. Start again?`。
+  - 已修 `prefix`：**PASS / `webview-dialogs-ok`** —— `AlertDialog.Builder setTitle 'asafonov.org'` /
+    `setMessage 'Game over. Start again?'` / `setPositiveButton 'OK'` / `setNegativeButton 'Cancel'`；栈帧
+    `org.asafonov.accelerace.MyWebChromeClient.onJsConfirm(MyWebChromeClient.java:44)` 与
+    `android.webkit.WebView.internalScriptDialog(WebView.java:264)`；WebKit 默认对话框不再出现。
+  - **独立缺口（不在本 MR 面）**：回调后 App 调 `AlertDialog.Builder.setOnDismissListener`，ATL 的 Builder 没有该方法 ⇒
+    `NoSuchMethodError` → ART abort（`atl_rc=134`）。即回调分派已通，但该 App 的对话框 UI 仍被另一个 ATL API 缺口挡住。
+- **复跑**：`atl/scripts/atl-webview-dialogs-real-apk.sh --run`（`--self-test` 32/32；缺环境 rc=2）；
+  证据 = `device/out/atl-webview-dialogs-real-apk-20261222/{summary.tsv,run-real-{baseline,fixed}/,evidence/}`；
+  详报 `atl/reports/atl-webview-dialogs-real-apk-20261222.md`。**未上机**（平板无 ATL 运行时 + 前缀 x86-64 vs 平板 aarch64）。
 
 ## 投递前剩余步骤（若父会话批准外发）
 

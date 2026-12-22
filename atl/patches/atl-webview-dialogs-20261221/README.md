@@ -73,8 +73,13 @@ document.location = 'atlprobe://dialog?yes=..&no=..&prompt=..';
 
 - 通用 API 面补齐（无平台/产品特例）；WebKitGTK 6.0 的 `script-dialog` 是一等信号；`JsResult` / `JsPromptResult` /
   三个回调签名与 `android.jar` API 35 同形 ⇒ 技术上**该提**。
-- 但按 **r133 §5** 新规（不再以「填能力矩阵」为由提 MR，候选须有**真实 APK 卡点 + 前后判据**），本件目前只有
-  自写探针的前后判据、尚无真实第三方 APK 卡点 ⇒ 上游草案**留作备料**（`upstream/`），等真实卡点或维护者明确要该面再发。
+- 按 **r133 §5** 新规（不再以「填能力矩阵」为由提 MR，候选须有**真实 APK 卡点 + 前后判据**）：本件已有自写探针三臂
+  （44/44）**加上 2026-12-22 补的真实第三方 APK 卡点**（Accelerrace `org.asafonov.accelerace` v0.12，sha256
+  `fe705a15…`；未修 `FAIL/dialog-callbacks-missing` ↔ 已修 `PASS/webview-dialogs-ok`；宿主 vscreen、**未上机**），
+  判据脚本 `atl/scripts/atl-webview-dialogs-real-apk.sh`（`--self-test` 32/32），详报
+  `atl/reports/atl-webview-dialogs-real-apk-20261222.md`；上游草案**仍未外发**（外发门未过），见 `upstream/README.md`。
+  真实 App 上另发现独立 ATL 缺口：回调后 `AlertDialog.Builder.setOnDismissListener` 缺方法 ⇒ `NoSuchMethodError`
+  （不在本 MR 面，已如实记在 MR 描述与报告）。
 - 与在飞第三方 **`!359`**（WebView JS 接口 / `evaluateJavascript` / console）**功能面不重叠**，但同改
   `WebChromeClient.java` / `WebView.java` ⇒ 合并后需 rebase（详见 `upstream/README.md`）。
 
