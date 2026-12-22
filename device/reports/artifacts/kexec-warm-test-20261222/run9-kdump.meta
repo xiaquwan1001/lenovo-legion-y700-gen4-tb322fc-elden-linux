@@ -1,0 +1,8 @@
+ts=19700107T064049Z
+rootdev=/dev/sda17
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907
+makedumpfile=397784
+dmesg_rc=0
+vmcore_rc=0
+free_mb_at_capture=157648
+log_tail=|The dmesg log is saved to /var/crash/dmesg-kdump-19700107T064049Z.txt.||makedumpfile Completed.|

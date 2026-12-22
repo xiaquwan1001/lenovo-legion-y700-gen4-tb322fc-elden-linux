@@ -1,0 +1,6 @@
+start uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 uptime=9.94 bid=190971f9-a97c-4cb2-a307-aaaf4a6635f0 rw_wait=0
+kdump_load_rc=0 out=[elden-kdump-load] loaded: Image-7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907 + initrd-kdump.cpio.gz（预留 805306368 B）
+kdump_loaded=1 crash_size=805306368
+before iris_loaded=0 driver=none
+modprobe_start uptime=10.37
+modprobe_rc=0 out= uptime=10.38

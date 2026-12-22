@@ -79,3 +79,70 @@
 - `aa00000.video-codec`：modalias `of:Nvideo-codecT(null)Cqcom,sm8750-iris`；`/lib/modules/…/modules.alias` 匹配 `qcom_iris`；udev 规则 `/usr/lib/udev/rules.d/80-drivers.rules:5` `ENV{MODALIAS}=="?*", RUN{builtin}+="kmod load"`。旧核当前该设备无 driver 绑定、`lsmod | grep iris` 未加载。
 - 假设（未证实）：patched 暖启核上该 uevent 驱动 udev `kmod load`/`qcom_iris` probe（继承旧核 venus/iris、IOMMU、clock/power 状态）触发 panic；下一步先验证 `modprobe qcom_iris` 是否单独复现，再评估 kexec 退出侧复位或 iris quarantine/preload 方案。
 - 证据：`device/reports/artifacts/kexec-warm-test-20261222/run7-probe.log`、`run7-trigger.log`、`run8-probe.log`、`run8-trigger.log`。
+
+## 7. `modprobe qcom_iris` 单因复现 + panic 栈拿到（2026-12-22 22:00，run9）
+
+> 结论：**`modprobe qcom_iris` 单因即可复现暖启 panic**（不需要 udev coldplug）；**panic 栈已通过 kdump 暖启捕获拿到**：进程 `v4l_id` 打开 `/dev/video*` → `iris_open` → `iris_core_init` → `iris_fw_load` → `memset(memremap(video@9c300000, 8 MiB), 0, 8 MiB)` 触发 **synchronous external abort**。冷启同模块/同固件正常（旧核桌面在跑、`/dev/video*` 在），故是**暖启继承的 iris/PAS/显存状态**问题（具体保护机制未证实，见 §7.4）。
+
+### 7.1 实验设置（run9）
+
+- 目标核：patched Image `…g688cf9119907`（ITS claim 分支）；dtb `e12/dtb-patched`；initrd `device/out/ramdisk-vk181-working.cpio.gz`；cmdline 沿用旧核 + `kexec_target=1`。
+- **暖启 kdump 的关键**：crash kernel 也换成同一 patched Image（原 `/var/lib/kdump` 的旧 `g0c176` Image 无 ITS claim；本轮临时把 `…g688cf9119` 部署到 `/var/lib/kdump/` 并把 `elden-kdump.kernel` 指向它），测试后已恢复旧指针与旧 Image。
+- 临时 probe：`kexec-irisprobe.service`（`DefaultDependencies=no; After=systemd-remount-fs.service; Before=systemd-udev-trigger.service; WantedBy=sysinit.target`），脚本先调 `/usr/local/sbin/elden-kdump-load.sh` 并断言 `kexec_crash_loaded=1`，再 `modprobe qcom_iris`，日志落 `/var/tmp/kexec-irisprobe-<boot_id>.log`。
+  ⇒ **`systemd-udev-trigger` 被本服务按 ordering 挡住（未 mask）**仍复现 ⇒ 与 coldplug 无关。
+- kexec 前按 §6 踩坑停纯 GUI/容器服务并确认 `phoc=0`；无分区写。
+
+### 7.2 读数（证据：`artifacts/kexec-warm-test-20261222/run9-*`）
+
+`run9-irisprobe.log`：
+```
+start uname=…g688cf9119907 uptime=9.94 bid=190971f9-… rw_wait=0
+kdump_load_rc=0 out=[elden-kdump-load] loaded: Image-…g688cf9119907 + initrd-kdump.cpio.gz（预留 805306368 B）
+kdump_loaded=1 crash_size=805306368
+before iris_loaded=0 driver=none
+modprobe_start uptime=10.37
+modprobe_rc=0 out= uptime=10.38
+```
+（无 `survived_5s` 行 ⇒ 随后 panic）
+
+`run9-dmesg-kdump.txt`（kdump 落盘，`run9-kdump.meta`: `dmesg_rc=0 vmcore_rc=0`；vmcore 112,517,108 B 留在设备 `/var/crash/vmcore-kdump-19700107T064049Z`）：
+```
+[   10.398083] [    T604] Internal error: synchronous external abort: 0000000096000010 [#1]  SMP
+[   10.398125] [    T604] CPU: 0 UID: 0 PID: 604 Comm: v4l_id Kdump: loaded Tainted: G   M  …g688cf9119907 #8 PREEMPT
+[   10.398144] [    T604] pc : __pi_memset_generic+0x16c/0x188
+[   10.398152] [    T604] lr : iris_fw_load+0x15c/0x4e8 [qcom_iris]
+…
+[   10.398220] [    T604] Call trace:
+[   10.398223] [    T604]  __pi_memset_generic+0x16c/0x188 (P)
+[   10.398228] [    T604]  iris_core_init+0xb4/0x180 [qcom_iris]
+[   10.398235] [    T604]  iris_open+0x84/0x448 [qcom_iris]
+[   10.398242] [    T604]  v4l2_open+0x74/0x170 [videodev]
+[   10.398255] [    T604]  chrdev_open+0xb4/0x218
+…
+[   10.398321] [    T604] SMP: stopping secondary CPUs
+[   10.398706] [    T604] Starting crashdump kernel...
+```
+- `modprobe rc=0` 后 11 ms 即 fault；触发进程是 udev 规则对新建 `/dev/video*` 拉起的 `v4l_id`（先 open 的设备节点）。
+- 寄存器/地址对齐：`x25=0x9c300000`、`x22=0x800000`、`x0=x8=ffff800084800000`。`0x9c300000` = DT `video_mem: video@9c300000 { reg = <0 0x9c300000 0 0x800000>; no-map; }`（iris `memory-region`）；`x0` 是 `memremap(mem_phys, res_size, MEMREMAP_WC)` 的 VA。
+- 源码落点：`drivers/media/platform/qcom/iris/iris_firmware.c` `iris_load_fw_to_memory()`：`mem_virt = memremap(mem_phys, res_size, MEMREMAP_WC); memset(mem_virt, 0, res_size);` ⇒ **fault 在该首次 memset**，在 `qcom_mdt_load`/`qcom_pas_auth_and_reset` 之前。
+- 整轮 kexec→panic→kdump 落盘→回旧核 ≈24 s（`run9-run.log`）；systemd 时间线见 dmesg 879–884 行。
+
+### 7.3 判定
+
+1. **单因果**：`modprobe qcom_iris` 在 patched 暖启核（`iris_loaded=0`、`driver=none`）单独即可复现，不需要 `systemd-udev-trigger`/全量 uevent；`aa00000.video-codec` 的 add uevent（§6）只是触发同一个 `kmod load`。
+2. **panic 栈已确认**：fault 不在 qcom_iris probe 阶段，而是**首个 open `/dev/video*`**（udev 的 `v4l_id`）把 core 拉起到 `iris_fw_load`，在清零 `video_mem`（8 MiB, `no-map` 预留）时发生同步外部中止。
+3. **冷启对照**：旧核冷启同样 `qcom_iris` 绑定、`/dev/video*` 在、桌面正常 ⇒ 非模块/固件/DT 本身坏，**暖启特有的残留硬件/TZ/PAS 状态**。
+
+### 7.4 根因假设（未证实）与下一步
+
+- 假设：旧核冷启的 udev 早已让 `iris_fw_load` 跑过 `qcom_pas_auth_and_reset(9)` + `qcom_scm_mem_protect_video_var(...)`；kexec 退出侧没有 quiesce（没关 iris/PAS、没把 `video_mem` 的 TZ/XPU 保护/所有权还给 HLOS），暖启新核 CPU 直接写 `video@9c300000` 被总线/XPU 拒绝 ⇒ external abort。
+- 对照实验（下一步，未做）：
+  a) 旧核 kexec 前 `rmmod qcom_iris`（走 `iris_remove→iris_core_deinit→iris_fw_unload→qcom_pas_shutdown`；注意驱动里**没有** unprotect 调用）后再暖启 + `modprobe qcom_iris`；
+  b) 或旧核启动时禁掉 iris 加载（不让旧核碰 video_mem）再暖启 → 验证「旧核 iris 会话是残留源」；
+  c) 若 a/b 仍 abort ⇒ 保护在 TZ/XPU 层且需 SCM unprotect/assign_mem（或 kexec 退出链复位 PAS/IOMMU）。
+
+### 7.5 收尾状态
+
+- 设备：已回旧核 `g0c176e8fd5eb` 冷启；GUI/容器服务已恢复（`phoc` 在，`systemctl --failed=0`）；`kexec-irisprobe` service/script/symlink、`/var/tmp/kexec-irisprobe-*` 与 `/var/tmp/kexec-1826779` 已清理；`/var/lib/kdump/elden-kdump.kernel` 已恢复旧 `…g0c176` 并用 `elden-kdump-load.sh` 重载（`kexec_crash_loaded=1`）；临时部署的 `/var/lib/kdump/Image-…g688cf9119907` 已删除；`systemd-udev-trigger` 未改（static，正常）。
+- 设备遗留证据（未删）：`/var/crash/{dmesg-kdump-19700107T064049Z.txt,kdump-19700107T064049Z.meta,vmcore-kdump-19700107T064049Z}`。
+- 复现脚本暂存在 `artifacts/kexec-warm-test-20261222/run9-irisprobe.{sh,service}`，设备侧已清理。
