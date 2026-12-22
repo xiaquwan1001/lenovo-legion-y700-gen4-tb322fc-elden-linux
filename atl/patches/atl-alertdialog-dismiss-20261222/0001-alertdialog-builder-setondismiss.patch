@@ -1,0 +1,15 @@
+--- a/src/api-impl/android/app/AlertDialog.java
++++ b/src/api-impl/android/app/AlertDialog.java
+@@ -151,6 +151,12 @@
+ 			return this;
+ 		}
+ 
++		public Builder setOnDismissListener(OnDismissListener onDismissListener) {
++			System.out.println("AlertDialog.Builder setOnDismissListener called");
++			dialog.setOnDismissListener(onDismissListener);
++			return this;
++		}
++
+ 		public AlertDialog create() {
+ 			return dialog;
+ 		}

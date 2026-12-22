@@ -1,0 +1,12 @@
+api-impl: wait for asynchronous JsResult in script dialogs
+
+A WebChromeClient may show its own dialog and return true without calling
+JsResult.confirm() or cancel() before returning. WebView read the result
+immediately, so JavaScript confirm() always observed false and prompt()
+lost its reply.
+
+Wait for the result when the client returns true, pumping a nested main
+loop in short slices so GTK can deliver input to the client's dialog, up
+to a 30 second timeout. Make the first confirm()/cancel() win so a cancel
+from a dismiss listener after the button's confirm() does not override the
+choice.

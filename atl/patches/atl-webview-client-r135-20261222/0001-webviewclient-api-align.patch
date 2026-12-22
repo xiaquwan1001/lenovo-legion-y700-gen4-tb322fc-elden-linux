@@ -1,0 +1,193 @@
+--- a/src/api-impl/android/webkit/WebViewClient.java
++++ b/src/api-impl/android/webkit/WebViewClient.java
+@@ -1,9 +1,23 @@
+ package android.webkit;
+ 
++import android.graphics.Bitmap;
++
+ public class WebViewClient {
+ 	public void onPageStarted(WebView view, String url) {}
++
++	// the two-argument onPageStarted() is what WebView used to call; API 35 only has this
++	// three-argument form, so WebView calls it and it forwards to the old form for compatibility
++	public void onPageStarted(WebView view, String url, Bitmap favicon) {
++		onPageStarted(view, url);
++	}
++
+ 	public void onPageFinished(WebView view, String url) {}
++
+ 	public boolean shouldOverrideUrlLoading(WebView view, String url) {
+ 		return false; // continue loading the URL
+ 	}
++
++	public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
++		return shouldOverrideUrlLoading(view, request.getUrl().toString());
++	}
+ }
+--- a/src/api-impl/android/webkit/WebView.java
++++ b/src/api-impl/android/webkit/WebView.java
+@@ -26,6 +26,9 @@
+ 	private String originalUrl;
+ 	private String title;
+ 	private int progress;
++	// URL of a load the app started with loadUrl()/loadDataWithBaseURL(): WebKit reports those
++	// navigations to decide-policy as well, but they must not be passed to shouldOverrideUrlLoading()
++	private String programmaticLoadUrl;
+ 
+ 	public WebView(Context context) {
+ 		this(context, null);
+@@ -79,21 +82,74 @@
+ 		this.url = url;
+ 		if (this.originalUrl == null)
+ 			this.originalUrl = url;
+-		if (loadState == /*WEBKIT_LOAD_STARTED*/ 0 && webViewClient != null) {
+-			webViewClient.onPageStarted(this, url);
++		if (loadState == /*WEBKIT_LOAD_STARTED*/ 0) {
++			programmaticLoadUrl = null; // the navigation decision for it has been made by now
++			if (webViewClient != null)
++				webViewClient.onPageStarted(this, url, null);
+ 		} else if (loadState == /*WEBKIT_LOAD_FINISHED*/ 3 && webViewClient != null) {
+ 			webViewClient.onPageFinished(this, url);
+ 		}
+ 	}
+ 
+ 	@Export
+-	boolean internalShouldOverrideUrlLoading(String url) {
++	boolean internalShouldOverrideUrlLoading(String url, boolean isRedirect, boolean hasGesture) {
++		// WebViewClient.shouldOverrideUrlLoading() is not called for navigations the app started
++		// itself with loadUrl()/loadDataWithBaseURL(); WebKit reports those to decide-policy too
++		if (programmaticLoadUrl != null && programmaticLoadUrl.equals(url)) {
++			programmaticLoadUrl = null;
++			return false;
++		}
+ 		if (webViewClient != null)
+-			return webViewClient.shouldOverrideUrlLoading(this, url);
++			return webViewClient.shouldOverrideUrlLoading(this, new NavigationRequest(android.net.Uri.parse(url), isRedirect, hasGesture));
+ 		else
+ 			return false;
+ 	}
+ 
++	// concrete WebResourceRequest passed to WebViewClient.shouldOverrideUrlLoading(). WebKit's
++	// navigation policy decision exposes the URI, whether it is a redirect and whether a user
++	// gesture triggered it, but not the frame, so isForMainFrame() is always true.
++	private static class NavigationRequest implements WebResourceRequest {
++		private final android.net.Uri uri;
++		private final boolean redirect;
++		private final boolean gesture;
++
++		NavigationRequest(android.net.Uri uri, boolean redirect, boolean gesture) {
++			this.uri = uri;
++			this.redirect = redirect;
++			this.gesture = gesture;
++		}
++
++		@Override
++		public android.net.Uri getUrl() {
++			return uri;
++		}
++
++		@Override
++		public boolean isForMainFrame() {
++			return true;
++		}
++
++		@Override
++		public boolean isRedirect() {
++			return redirect;
++		}
++
++		@Override
++		public boolean hasGesture() {
++			return gesture;
++		}
++
++		@Override
++		public String getMethod() {
++			return "GET";
++		}
++
++		@Override
++		public Map<String, String> getRequestHeaders() {
++			return Collections.emptyMap();
++		}
++	}
++
+ 	public void setVerticalScrollBarEnabled(boolean enabled) {}
+ 	public void setVerticalScrollbarOverlay(boolean overlay) {}
+ 	public void setInitialScale(int scaleInPercent) {}
+@@ -151,6 +207,7 @@
+ 		}
+ 		// webkit doesn't allow overwriting the file:// uri scheme. So we replace it with the android-asset:// scheme
+ 		data = data.replace("file:///android_asset/", "android-asset:///assets/");
++		programmaticLoadUrl = baseUrl;
+ 		native_loadDataWithBaseURL(widget, baseUrl, data, mimeType, encoding);
+ 	}
+ 
+@@ -161,11 +218,20 @@
+ 		}
+ 		// webkit doesn't allow overwriting the file:// uri scheme. So we replace it with the android-asset:// scheme
+ 		url = url.replace("file:///android_asset/", "android-asset:///assets/");
++		programmaticLoadUrl = url;
+ 		native_loadUrl(widget, url);
+ 	}
+ 
+ 	public void stopLoading() {}
+ 
++	public boolean canGoBack() {
++		return native_canGoBack(widget);
++	}
++
++	public void goBack() {
++		native_goBack(widget);
++	}
++
+ 	// to be used by native code
+ 	@Export
+ 	AssetManager internalGetAssetManager() {
+@@ -551,4 +617,6 @@
+ 	private native void native_loadUrl(long widget, String url);
+ 	private native void native_evaluateJavascript(long widget, String script);
+ 	private native void native_addJavascriptInterface(long widget, String script);
++	private native boolean native_canGoBack(long widget);
++	private native void native_goBack(long widget);
+ }
+--- a/src/api-impl-jni/widgets/android_webkit_WebView.c
++++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
+@@ -160,8 +160,15 @@
+ 		WebKitURIRequest *request = webkit_navigation_action_get_request(action);
+ 		const gchar *uri = webkit_uri_request_get_uri(request);
+ 
+-		JNIEnv *env = get_jni_env();
+-		jboolean result = J__WebView__internalShouldOverrideUrlLoading(env, wrapper->jobj, _JSTRING(uri));
++		// back/forward navigations are not page-initiated new navigations and WebView.goBack()
++		// must not end up in shouldOverrideUrlLoading()
++		WebKitNavigationType navigation_type = webkit_navigation_action_get_navigation_type(action);
++		jboolean result = FALSE;
++		if (navigation_type != WEBKIT_NAVIGATION_TYPE_BACK_FORWARD) {
++			JNIEnv *env = get_jni_env();
++			result = J__WebView__internalShouldOverrideUrlLoading(env, wrapper->jobj, _JSTRING(uri),
++				webkit_navigation_action_is_redirect(action), webkit_navigation_action_is_user_gesture(action));
++		}
+ 		if (result)
+ 			webkit_policy_decision_ignore(decision);
+ 		else
+@@ -294,3 +301,19 @@
+ 	(*env)->GetStringUTFRegion(env, data_jstr, 0, data_jlen, data);
+ 	webkit_web_view_load_bytes(webview, g_bytes_new(data, data_len), mime_type ? _CSTRING(mime_type) : "text/html", encoding ? _CSTRING(encoding) : NULL, base_url ? _CSTRING(base_url) : NULL);
+ }
++
++JNIEXPORT jboolean JNICALL Java_android_webkit_WebView_native_1canGoBack(JNIEnv *env, jobject this, jlong widget_ptr)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW") || !widget_ptr)
++		return JNI_FALSE;
++
++	return webkit_web_view_can_go_back(WEBKIT_WEB_VIEW(_PTR(widget_ptr))) ? JNI_TRUE : JNI_FALSE;
++}
++
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1goBack(JNIEnv *env, jobject this, jlong widget_ptr)
++{
++	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW") || !widget_ptr)
++		return;
++
++	webkit_web_view_go_back(WEBKIT_WEB_VIEW(_PTR(widget_ptr)));
++}

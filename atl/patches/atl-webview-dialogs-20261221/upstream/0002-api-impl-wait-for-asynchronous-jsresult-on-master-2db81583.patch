@@ -1,0 +1,170 @@
+From f8bf957e383492b39039263b744b4e2a6c234068 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 22 Dec 2026 12:48:03 +0800
+Subject: [PATCH] api-impl: wait for asynchronous JsResult in script dialogs
+
+A WebChromeClient may show its own dialog and return true without calling
+JsResult.confirm() or cancel() before returning. WebView read the result
+immediately, so JavaScript confirm() always observed false and prompt()
+lost its reply.
+
+Wait for the result when the client returns true, pumping a nested main
+loop in short slices so GTK can deliver input to the client's dialog, up
+to a 30 second timeout. Make the first confirm()/cancel() win so a cancel
+from a dismiss listener after the button's confirm() does not override the
+choice.
+---
+ .../widgets/android_webkit_WebView.c          | 17 +++++++
+ .../android/webkit/JsPromptResult.java        |  2 +
+ src/api-impl/android/webkit/JsResult.java     |  6 +++
+ src/api-impl/android/webkit/WebView.java      | 47 +++++++++++++++----
+ 4 files changed, 64 insertions(+), 8 deletions(-)
+
+diff --git a/src/api-impl-jni/widgets/android_webkit_WebView.c b/src/api-impl-jni/widgets/android_webkit_WebView.c
+index 28933e9..751fb08 100644
+--- a/src/api-impl-jni/widgets/android_webkit_WebView.c
++++ b/src/api-impl-jni/widgets/android_webkit_WebView.c
+@@ -29,6 +29,23 @@ static void asset_uri_scheme_request_cb(WebKitURISchemeRequest *request, gpointe
+ 	g_object_unref(stream);
+ }
+ 
++static gboolean main_loop_slice_timeout(gpointer user_data)
++{
++	g_main_loop_quit((GMainLoop *)user_data);
++	return G_SOURCE_REMOVE;
++}
++
++// runs a nested main loop for up to timeout_ms: lets GTK keep dispatching input events (e.g. the
++// clicks in a dialog the WebChromeClient showed itself) while WebView waits for an asynchronous
++// JsResult
++JNIEXPORT void JNICALL Java_android_webkit_WebView_native_1runMainLoop(JNIEnv *env, jobject this, jint timeout_ms)
++{
++	GMainLoop *loop = g_main_loop_new(NULL, FALSE);
++	g_timeout_add((guint)(timeout_ms > 0 ? timeout_ms : 1), main_loop_slice_timeout, loop);
++	g_main_loop_run(loop);
++	g_main_loop_unref(loop);
++}
++
+ static gboolean web_view_script_dialog(WebKitWebView *web_view, WebKitScriptDialog *dialog, gpointer user_data)
+ {
+ 	if (!getenv("ATL_UGLY_ENABLE_WEBVIEW"))
+diff --git a/src/api-impl/android/webkit/JsPromptResult.java b/src/api-impl/android/webkit/JsPromptResult.java
+index 018d126..a811e16 100644
+--- a/src/api-impl/android/webkit/JsPromptResult.java
++++ b/src/api-impl/android/webkit/JsPromptResult.java
+@@ -4,6 +4,8 @@ public class JsPromptResult extends JsResult {
+ 	private String stringResult;
+ 
+ 	public void confirm(String result) {
++		if (isHandled())
++			return;
+ 		stringResult = result;
+ 		confirm();
+ 	}
+diff --git a/src/api-impl/android/webkit/JsResult.java b/src/api-impl/android/webkit/JsResult.java
+index 0fcb785..5d41cc7 100644
+--- a/src/api-impl/android/webkit/JsResult.java
++++ b/src/api-impl/android/webkit/JsResult.java
+@@ -6,12 +6,18 @@ public class JsResult {
+ 
+ 	JsResult() {}
+ 
++	// the dialog result is read once by WebView; the first confirm()/cancel() wins, later calls
++	// (e.g. an OnDismissListener running after a button's confirm()) are ignored
+ 	public final void cancel() {
++		if (handled)
++			return;
+ 		confirmed = false;
+ 		handled = true;
+ 	}
+ 
+ 	public final void confirm() {
++		if (handled)
++			return;
+ 		confirmed = true;
+ 		handled = true;
+ 	}
+diff --git a/src/api-impl/android/webkit/WebView.java b/src/api-impl/android/webkit/WebView.java
+index 50f36f3..f9a1ad2 100644
+--- a/src/api-impl/android/webkit/WebView.java
++++ b/src/api-impl/android/webkit/WebView.java
+@@ -3,6 +3,7 @@ package android.webkit;
+ import android.atl.annotation.Export;
+ import android.content.Context;
+ import android.content.res.AssetManager;
++import android.os.SystemClock;
+ import android.util.AttributeSet;
+ import android.util.Base64;
+ import android.view.MotionEvent;
+@@ -71,25 +72,54 @@ public class WebView extends ViewGroup {
+ 		String pageUrl = url == null ? "" : url;
+ 		if (type == 0) {
+ 			JsResult result = new JsResult();
+-			if (webChromeClient != null)
+-				webChromeClient.onJsAlert(this, pageUrl, message, result);
++			if (webChromeClient != null && webChromeClient.onJsAlert(this, pageUrl, message, result))
++				awaitScriptDialogResult(result);
+ 			return "1";
+ 		}
+ 		if (type == 1) {
+ 			JsResult result = new JsResult();
+-			if (webChromeClient != null && webChromeClient.onJsConfirm(this, pageUrl, message, result) && result.isHandled())
+-				return result.isConfirmed() ? "1" : "0";
+-			return "0";
++			if (webChromeClient == null || !webChromeClient.onJsConfirm(this, pageUrl, message, result))
++				return "0";
++			awaitScriptDialogResult(result);
++			return result.isConfirmed() ? "1" : "0";
+ 		}
+ 		if (type == 2) {
+ 			JsPromptResult result = new JsPromptResult();
+-			if (webChromeClient != null && webChromeClient.onJsPrompt(this, pageUrl, message, defaultValue, result) && result.isHandled())
+-				return result.isConfirmed() ? "1\n" + (result.getStringResult() == null ? "" : result.getStringResult()) : "0";
+-			return "0";
++			if (webChromeClient == null || !webChromeClient.onJsPrompt(this, pageUrl, message, defaultValue, result))
++				return "0";
++			awaitScriptDialogResult(result);
++			return result.isConfirmed() ? "1\n" + (result.getStringResult() == null ? "" : result.getStringResult()) : "0";
+ 		}
+ 		return "0";
+ 	}
+ 
++	// A WebChromeClient may answer a script dialog asynchronously: it returns true and later calls
++	// JsResult.confirm()/cancel() from a click handler of a dialog it showed itself. GTK input
++	// events can only be delivered while the main loop runs, so waiting for such a result pumps a
++	// nested main loop in slices until the result is handled or the timeout expires.
++	private static final long SCRIPT_DIALOG_TIMEOUT_MS = 30000;
++	private static final int SCRIPT_DIALOG_SLICE_MS = 50;
++	private static int scriptDialogWaitDepth;
++
++	private native void native_runMainLoop(int timeoutMs);
++
++	private void awaitScriptDialogResult(JsResult result) {
++		if (result.isHandled())
++			return; // answered synchronously by the WebChromeClient; never pump the main loop for it
++		if (scriptDialogWaitDepth > 0)
++			return; // a nested main loop is already pumping; do not nest any deeper
++		long deadline = SystemClock.uptimeMillis() + SCRIPT_DIALOG_TIMEOUT_MS;
++		scriptDialogWaitDepth++;
++		try {
++			while (!result.isHandled() && SystemClock.uptimeMillis() < deadline)
++				native_runMainLoop(SCRIPT_DIALOG_SLICE_MS);
++		} finally {
++			scriptDialogWaitDepth--;
++		}
++		if (!result.isHandled())
++			System.out.println("ATL script dialog: timed out waiting for the JsResult to be handled");
++	}
++
+ 	public void setVerticalScrollBarEnabled(boolean enabled) {}
+ 	public void setVerticalScrollbarOverlay(boolean overlay) {}
+ 	public void setInitialScale(int scaleInPercent) {}
+@@ -182,4 +212,5 @@ public class WebView extends ViewGroup {
+ 	protected native long native_constructor(Context context, AttributeSet attrs);
+ 	private native void native_loadDataWithBaseURL(long widget, String baseUrl, String data, String mimeType, String encoding);
+ 	private native void native_loadUrl(long widget, String url);
++	private native void native_runMainLoop(int timeoutMs);
+ }
+-- 
+2.53.0
+

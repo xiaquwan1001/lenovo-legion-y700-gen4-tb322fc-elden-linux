@@ -23,6 +23,7 @@ source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
 5. **上游化流程**：投前 `state=all` 全量落盘查重、核贡献要求（无 CONTRIBUTING、CI 仅 clang-format dry-run、无 DCO）、同版本 clang-format 门、同一仓每轮 ≤1 条；MR/issue 台账见 `reports/atl-*`；路线裁决例 `!369` 走“拒绝”，不默认建 X11 子窗。
 6. **明确不自研的路线**：`sample_unity_app` 的 Vulkan WSI 不自研；limbus 用 ATL 替代 droidloom 被三重否决。
 7. **迁移后红线治理**：通用红线走 ratchet（只减不增）；清理限于可证明安全处，不动设备侧已安装的二进制/服务/包名、不改历史 `reports/` 证据、不改 patch 的 `From:`/`Origin:` 元数据。
+8. **不绕开能推进的项（2026-12-22 用户决策，kb id=669）**：只要还有能推进的项就全部走通；上游 MR 在闭环前保持 Draft（`!379` 已转 Draft），闭环 = arm64 运行时上机 + 已知缺口修复 + 独立 reviewer 复核规范。
 
 ## 3. 判据与红线
 
@@ -32,7 +33,7 @@ source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
 
 ## 4. 未决与后续
 
-- **WebView JS 对话框 MR**：已投 **`!379`**（2026-12-22；`atl/patches/atl-webview-dialogs-20261221/upstream/SENT.md`），基于真实 APK 卡点（Accelerrace，宿主 vscreen、未上机）；等维护者评审，`!359` 合并后需 rebase。附带缺口 `AlertDialog.Builder.setOnDismissListener` 缺方法另立项。
+- **WebView JS 对话框 MR**：**`!379`（Draft）**，2026-12-22 已投、r135 增第二 commit（异步 JsResult 等待 + first-wins；6 文件 +180/−1，CI 3231519558 success，门禁 r135 receipt rc=0 WARN=0）；基于真实 APK 卡点（Accelerrace，宿主 vscreen + arm64 平板 headless weston 实测弹窗/无 abort/30s 超时；x86 点击 OK 实测 confirm→reload）。相邻缺口已落补丁待另轮 MR：`AlertDialog.Builder.setOnDismissListener`（`atl/patches/atl-alertdialog-dismiss-20261222/`）、`WebViewClient` API 对齐（`atl/patches/atl-webview-client-r135-20261222/`）；`!359` 合并后需 rebase。
 - **OpenXR**：墙在“没有真 OpenXR runtime”而非 ATL 桩本身；`!375`（fail-fast）与 `#129` 等维护者响应；“伪造返回值”不可取。
 - **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（`reports/atl-feature-upstream-r127-20261217.md`）。
 - **能力矩阵余项**：MediaCodec 完整面、多进程、32 位等未覆盖行；WebView 仍有 `§6.1` 余项待逐轮清理。
