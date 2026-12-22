@@ -157,7 +157,7 @@ timeout -k 20 600 bash scripts/atl-webview-dialogs.sh --run -t 40               
    本件不得当「已可发」；`!359` 若合并需 rebase。
 7. **未做**：16 枚全语料重基线未跑；既有 WebView 判据只跑 `--self-test`（离线）未在新前缀跑 `--run`；上游 patch 只做 `apply --check` + 编译，
    未在上游前缀上跑探针三臂（本轮要求的三臂是本地 r127 基线）。
-8. **`out/` 未跟踪**：本仓 `.gitignore` 仅 `.pi/`，本轮新增 `out/atl-webview-dialogs-20261221/`（约 1.6 GB）为未跟踪产物；
+8. **`out/` 未跟踪**：本仓 `.gitignore` 仅 `.pi/`，本轮新增 `out/atl-webview-dialogs-20261221/`（约 2.0 GB）为未跟踪产物；
    未改 `.gitignore`、未 `git add`/commit/push；后续如要入库需另行裁定是否忽略 `out/`。
 
 ## 7. 复现命令总表

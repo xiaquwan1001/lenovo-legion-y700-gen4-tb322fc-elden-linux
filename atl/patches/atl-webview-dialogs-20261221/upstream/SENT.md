@@ -10,7 +10,8 @@
   - 累计 `2db8158..59d0b28`：**6 文件 +178/−1**（`changes_count=6`）
 - **CI**：pipeline **3231549238**（fork 89936235，sha `59d0b28e…`）= **success**；前序 3231519558/3231218213 均 success
   （注意：CI 唯一 job `lint` 只跑 clang-format，抓不到 Java 编译错——reviewer 的 P0 由本地 `meson+ninja` 复核补获）
-- **master 构建实证**：reviewer 修红后，在基于 pristine `2db81583` 的干净树（已 `git am` 0001+0002；`/tmp/atl-master-src`）跑
+- **master 构建实证**：reviewer 修红后，`/tmp/atl-master-src` 为**基于 pristine `2db81583` 干净树 `git am` 0001+0002 后的树**
+  （**不是** pristine 干净树；与该 MR HEAD `59d0b28e` 树只差构建重生成的 `generated_headers`），在其上跑
   `meson setup + ninja` = **144/144 rc=0**（日志 `/tmp/atl-master-build.log`；含 `api-impl.jar` 生成）。
 - **描述**：本地 `MR-DESCRIPTION.md` **1195 字节**（内容 1194 字符 ≤1200）；远端回读 `description` strip 后逐字节相等；
   含 `Assisted-by: pi coding agent (LLM)` + `Signed-off-by:`；已按 reviewer P1/P2 修正 arm64/x86 证据表述、旧臂 abort、未处理对话框取舍说明。

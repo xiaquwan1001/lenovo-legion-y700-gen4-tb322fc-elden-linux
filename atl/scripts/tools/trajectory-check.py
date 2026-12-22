@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """TRAJECTORY.md 时效门：front-matter 必填字段、日期合法性、active 过期、source_commit 存在性。
 
+脚本位于 atl/scripts/tools/：检查根 = ATL 主题目录 atl/（默认检查 atl/TRAJECTORY.md）；
+source_commit 用主仓 git 历史校验（toplevel 由 `git -C <atl> rev-parse --show-toplevel` 取）。
+
 用法:
-  python3 tools/trajectory-check.py            # 检查本仓 TRAJECTORY.md
-  python3 tools/trajectory-check.py --selftest # 阳性/阴性样本自测（坏样本必红）
-  python3 tools/trajectory-check.py --file PATH --today YYYY-MM-DD
+  python3 atl/scripts/tools/trajectory-check.py            # 检查 atl/TRAJECTORY.md
+  python3 atl/scripts/tools/trajectory-check.py --selftest # 阳性/阴性样本自测（坏样本必红）
+  python3 atl/scripts/tools/trajectory-check.py --file PATH --today YYYY-MM-DD
+
+退出码：0 = 通过；1 = 失败（front-matter 缺失/字段非法/日期非法/active 过期/source_commit 在 git 中不存在；
+`--selftest` 在非 git 树取不到 HEAD 也返回 1 并打印 SELFTEST FAIL）。
 """
 import argparse
 import datetime
@@ -74,7 +80,16 @@ def validate(text, today, root=None, check_git=True):
 
 
 def selftest(root):
-    head = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip()
+    try:
+        head = subprocess.check_output(
+            ["git", "-C", root, "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        print(
+            f"SELFTEST FAIL: 需要 git 仓库才能取 HEAD 作为 source_commit 样本（{exc}）",
+            file=sys.stderr,
+        )
+        return 1
     today = datetime.date.today()
     good = (
         f"---\nstatus: active\nverified_at: {today}\n"
@@ -108,26 +123,38 @@ def selftest(root):
 
 
 def main():
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # 脚本位于 atl/scripts/tools/ ⇒ 主题目录 = 上溯三层；git 校验用主仓 toplevel。
+    theme_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        git_root = subprocess.check_output(
+            ["git", "-C", theme_root, "rev-parse", "--show-toplevel"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        git_root = theme_root
     ap = argparse.ArgumentParser()
-    ap.add_argument("--file", default=os.path.join(root, "TRAJECTORY.md"))
+    ap.add_argument("--file", default=os.path.join(theme_root, "TRAJECTORY.md"))
     ap.add_argument("--today", default=datetime.date.today().isoformat())
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
-        return selftest(root)
+        return selftest(git_root)
     try:
         text = open(args.file, encoding="utf-8").read()
     except OSError as exc:
         print(f"TRAJECTORY FAIL: 无法读取 {args.file}: {exc}", file=sys.stderr)
         return 1
-    errors = validate(text, datetime.date.fromisoformat(args.today), root=root)
+    try:
+        today = datetime.date.fromisoformat(args.today)
+    except ValueError:
+        print(f"TRAJECTORY FAIL: --today 非法日期: {args.today}（需 YYYY-MM-DD）", file=sys.stderr)
+        return 1
+    errors = validate(text, today, root=git_root)
     if errors:
         print(f"TRAJECTORY FAIL: {len(errors)} 项", file=sys.stderr)
         for err in errors:
             print("  - " + err, file=sys.stderr)
         return 1
-    print(f"TRAJECTORY OK: {os.path.relpath(args.file, root)} front-matter 有效且未过期 (today={args.today})")
+    print(f"TRAJECTORY OK: {os.path.relpath(args.file, theme_root)} front-matter 有效且未过期 (today={args.today})")
     return 0
 
 

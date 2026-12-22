@@ -13,17 +13,19 @@ import android.webkit.WebViewClient;
  * （第 132 轮）。
  *
  * 建一个 android.webkit.WebView、装上带三个回调覆写的 WebChromeClient，加载一段内联 JS：
- * alert / confirm(确认) / confirm(取消) / prompt，脚本把三个返回值写进一个自定义 scheme
+ * alert / confirm(确认) / confirm(取消) / prompt(确认) / prompt(取消)，脚本把返回值写进一个自定义 scheme
  * 的 location，由 WebViewClient.shouldOverrideUrlLoading 拦下并打成 `PROBE js_result url=...`。
  * 「回调在不在、默认值传没传、返回值有没有回到 JS」全由外部夹具按行解析（本类不判分）。
  *
  * 未修前缀上 WebView 没有 script-dialog 通路，WebKit 走它自己的默认对话框（无头环境里会阻塞
  * 首个对话框），因此 PROBE 里只有 onCreate/content_view_set，没有任何 js_* 行。
  *
- * 同一份源码编出两种变体，差别只有 ProbeData.DO_DIALOG：
- *   DO_DIALOG=true  = 装 WebChromeClient + 加载带对话框的页面（probe 臂）
- *   DO_DIALOG=false = 只建 WebView 不加载（blank 臂 = 阴性对照：必须没有任何 js_* 标记，
+ * 同一份源码编出三种变体，差别在 ProbeData.DO_DIALOG / ProbeData.HAS_CLIENT：
+ *   probe     (DO_DIALOG=true,  HAS_CLIENT=true)  = 装 WebChromeClient + 加载带对话框的页面
+ *   blank     (DO_DIALOG=false, HAS_CLIENT=true)  = 只建 WebView 不加载（阴性对照：必须没有任何 js_* 标记，
  *                     否则说明判据能被非回调路径满足 ⇒ 判据没有牙）
+ *   unhandled (DO_DIALOG=true,  HAS_CLIENT=false) = 不装 WebChromeClient 但加载页面（未处理分支：
+ *                     页面不得阻塞、无任何 js_* 回调日志、alert 被关闭 / confirm 与 prompt 按取消/null）
  *
  * 标记（外部夹具按行解析，前缀固定 "PROBE "）：
  *   PROBE onCreate do_dialog=...
@@ -32,7 +34,7 @@ import android.webkit.WebViewClient;
  *   PROBE page_finished url=...
  *   PROBE js_alert msg=... url=...
  *   PROBE js_confirm msg=... action=confirm|cancel url=...
- *   PROBE js_prompt msg=... default=... url=...
+ *   PROBE js_prompt msg=... default=... action=confirm|cancel url=...
  *   PROBE js_result url=atlprobe://dialog?...
  *   PROBE dialog_skipped (negative control)
  */
@@ -46,10 +48,12 @@ public class DialogProbeActivity extends Activity {
 			+ "var cy = confirm('ATL-R132-CONFIRM-YES');"
 			+ "var cn = confirm('ATL-R132-CONFIRM-NO');"
 			+ "var p = prompt('ATL-R132-PROMPT','ATL-R132-DEFAULT');"
+			+ "var p2 = prompt('ATL-R132-PROMPT-CANCEL','ATL-R132-DEFAULT2');"
 			+ "document.location='atlprobe://dialog?'"
 			+ "+'yes='+(cy?'true':'false')"
 			+ "+'&no='+(cn?'true':'false')"
-			+ "+'&prompt='+encodeURIComponent(String(p));"
+			+ "+'&prompt='+encodeURIComponent(String(p))"
+			+ "+'&prompt_cancel_null='+(p2===null?'true':'false');"
 			+ "</script></body></html>";
 
 	private static void p(String s) {
@@ -62,7 +66,7 @@ public class DialogProbeActivity extends Activity {
 		super.onCreate(savedInstanceState);
 		p("onCreate do_dialog=" + ProbeData.DO_DIALOG);
 		final WebView wv = new WebView(this);
-		if (ProbeData.DO_DIALOG) {
+		if (ProbeData.DO_DIALOG && ProbeData.HAS_CLIENT) {
 			wv.setWebChromeClient(new WebChromeClient() {
 				@Override
 				public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
@@ -84,8 +88,12 @@ public class DialogProbeActivity extends Activity {
 
 				@Override
 				public boolean onJsPrompt(WebView view, String url, String message, String defaultValue, JsPromptResult result) {
-					p("js_prompt msg=" + message + " default=" + defaultValue + " url=" + url);
-					result.confirm(REPLY);
+					boolean cancel = message != null && message.endsWith("-CANCEL");
+					p("js_prompt msg=" + message + " default=" + defaultValue + " action=" + (cancel ? "cancel" : "confirm") + " url=" + url);
+					if (cancel)
+						result.cancel();
+					else
+						result.confirm(REPLY);
 					return true;
 				}
 			});

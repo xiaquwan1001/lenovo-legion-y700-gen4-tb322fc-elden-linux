@@ -10,18 +10,21 @@
 #
 # 用法：
 #   atl/scripts/atl-webview-dialogs.sh --build-prefix  # 构建未修/已修两套前缀（同树先后构建）
-#   atl/scripts/atl-webview-dialogs.sh --build         # 编两枚探针 APK（probe / blank）
-#   atl/scripts/atl-webview-dialogs.sh --run           # 跑三臂（dialog-baseline / fixed / blank）
+#   atl/scripts/atl-webview-dialogs.sh --build         # 编三枚探针 APK（probe / blank / unhandled）
+#   atl/scripts/atl-webview-dialogs.sh --run           # 跑四臂（dialog-baseline / fixed / blank / unhandled）
 #   atl/scripts/atl-webview-dialogs.sh --all           # build-prefix + build + run
 #   atl/scripts/atl-webview-dialogs.sh --self-test     # 全离线自检（判据正/负对照 + 坏值必红 + 臂契约 + 单变量）
-#   选项：-o/--out <目录>（默认 device/out/atl-webview-dialogs-20261221）
+#   选项：-o/--out <目录>（默认 device/out/atl-webview-dialogs-20261221，历史冻结证据目录）
+#         ★ 默认 OUT 是历史目录：未显式 -o/--out 且未设 ATL_DIALOG_OUT 时，非 self-test/help 模式直接 rc=2，
+#           避免裸 `--run` 覆盖 12-21 历史四臂证据；显式指定新目录即放行。
+#         ★ `--out` 不要放 `/tmp`（bwrap 每臂会把 /tmp bind 成自己的 tmp，prefix 会不可见，环境不可用=rc=2）
 #         --base-prefix <未修前缀>（默认 device/out/atl-webview-state-r127-20261217/prefix，只读）
 #         --base-tree <基线 ATL 源树>（默认 device/out/atl-webview-state-r127-20261217/src/android_translation_layer）
 #         --atl-prefix <已修前缀>（默认 <out>/prefix）
 #         -p/--profile <profile>（默认 lob-remake）
 #         -t/--timeout <秒>（默认 40）
-#         --arms "<臂列表>"（默认 dialog-baseline dialog-fixed dialog-blank）
-#   退出码：0 = 三臂契约全符合；1 = 任一臂契约不符（读数照落盘）；2 = 环境不可用
+#         --arms "<臂列表>"（默认 dialog-baseline dialog-fixed dialog-blank dialog-unhandled）
+#   退出码：0 = 四臂契约全符合；1 = 任一臂契约不符（读数照落盘）；2 = 环境不可用
 set -uo pipefail
 
 SELF="$(basename "$0")"
@@ -31,7 +34,10 @@ PATCH_DIR="$REPO_ROOT/atl/patches/atl-webview-dialogs-20261221"
 PATCH="$PATCH_DIR/0001-webchrome-js-dialogs.patch"
 PROBE_DIR="$PATCH_DIR/probe"
 ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
-OUT="${ATL_DIALOG_OUT:-$REPO_ROOT/device/out/atl-webview-dialogs-20261221}"
+HIST_OUT="$REPO_ROOT/device/out/atl-webview-dialogs-20261221"
+OUT="${ATL_DIALOG_OUT:-$HIST_OUT}"
+OUT_EXPLICIT=0
+if [ -n "${ATL_DIALOG_OUT:-}" ]; then OUT_EXPLICIT=1; fi
 BASE_PREFIX="${ATL_DIALOG_BASE_PREFIX:-$REPO_ROOT/device/out/atl-webview-state-r127-20261217/prefix}"
 BASE_TREE="${ATL_DIALOG_BASE_TREE:-$REPO_ROOT/device/out/atl-webview-state-r127-20261217/src/android_translation_layer}"
 SDK="${ATL_PROBE_SDK:-$HOME/android-dev/sdk}"
@@ -47,7 +53,7 @@ BUILD_TOOLS="${ATL_PROBE_BUILD_TOOLS:-$(pick_build_tools)}"
 PLATFORM_JAR="${ATL_PROBE_PLATFORM_JAR:-$SDK/platforms/android-35/android.jar}"
 PROFILE=lob-remake
 TIMEOUT=40
-ARMS="dialog-baseline dialog-fixed dialog-blank"
+ARMS="dialog-baseline dialog-fixed dialog-blank dialog-unhandled"
 DO_BUILD_PREFIX=0
 DO_BUILD=0
 DO_RUN=0
@@ -60,8 +66,11 @@ EXPECT_YES="ATL-R132-CONFIRM-YES"
 EXPECT_NO="ATL-R132-CONFIRM-NO"
 EXPECT_PROMPT="ATL-R132-PROMPT"
 EXPECT_DEFAULT="ATL-R132-DEFAULT"
+EXPECT_PROMPT_CANCEL="ATL-R132-PROMPT-CANCEL"
+EXPECT_DEFAULT2="ATL-R132-DEFAULT2"
 EXPECT_REPLY="ATL-R132-REPLY"
-EXPECT_RESULT="atlprobe://dialog?yes=true&no=false&prompt=$EXPECT_REPLY"
+EXPECT_RESULT="atlprobe://dialog?yes=true&no=false&prompt=$EXPECT_REPLY&prompt_cancel_null=true"
+EXPECT_UNHANDLED_RESULT="atlprobe://dialog?yes=false&no=false&prompt=null&prompt_cancel_null=true"
 
 log() { echo "[$SELF] $*" >&2; }
 die_env() { echo "[env-unavailable] $*" >&2; exit 2; }
@@ -77,13 +86,13 @@ derive_paths() {
   PC_DIR="$OUT/pc"
 }
 
-# 三臂共同夹具环境（三臂一致，不是 A/B 变量）：
+# 四臂共同夹具环境（四臂一致，不是 A/B 变量）：
 #   WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 — 外层 bwrap 内 WebKit 嵌套沙箱起不来（r106 定因）
 #   ATL_UGLY_ENABLE_WEBVIEW=1 — WebView 走 WebKitGTK 真实现档（T105 决策⑤「默认 stub 不算过」）
 WEBKIT_FIXTURE_ENV="WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1"
-arm_env() { # $1=arm；stdout=env 前置 token（三臂相同）
+arm_env() { # $1=arm；stdout=env 前置 token（四臂相同）
   case "$1" in
-    dialog-baseline|dialog-fixed|dialog-blank) printf '%s' "$WEBKIT_FIXTURE_ENV" ;;
+    dialog-baseline|dialog-fixed|dialog-blank|dialog-unhandled) printf '%s' "$WEBKIT_FIXTURE_ENV" ;;
     *) return 1 ;;
   esac
 }
@@ -111,7 +120,7 @@ verdict_of() {
   local logf="$1" arm="$2"
   local p; p="$(probe_lines "$logf")"
 
-  local started=0 cv=0 jsn=0
+  local started=0 cv=0 jsn=0 jsd=0
   if [ "$arm" = dialog-blank ]; then
     printf '%s\n' "$p" | grep -qxF 'PROBE onCreate do_dialog=false' && started=1
   else
@@ -119,12 +128,15 @@ verdict_of() {
   fi
   printf '%s\n' "$p" | grep -qxF 'PROBE content_view_set' && cv=1
   jsn="$(printf '%s\n' "$p" | grep -c '^PROBE js_' || true)"
+  jsd="$(printf '%s\n' "$p" | grep -cE '^PROBE js_(alert|confirm|prompt) ' || true)"
 
   local alert_exact="PROBE js_alert msg=$EXPECT_ALERT url=$EXPECT_URL"
   local yes_exact="PROBE js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL"
   local no_exact="PROBE js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL"
-  local prompt_exact="PROBE js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL"
+  local prompt_confirm_exact="PROBE js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL"
+  local prompt_cancel_exact="PROBE js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL"
   local result_exact="PROBE js_result url=$EXPECT_RESULT"
+  local unhandled_exact="PROBE js_result url=$EXPECT_UNHANDLED_RESULT"
 
   has() { printf '%s\n' "$p" | grep -qxF "$1"; }
   has_prefix() { printf '%s\n' "$p" | grep -qF -- "$1"; }  # 前缀/子串命中
@@ -162,20 +174,29 @@ verdict_of() {
       if [ "$(cnt 'PROBE js_confirm ')" -ne 2 ]; then
         printf 'FAIL\tdialog-call-count\tjs_confirm count=%s != 2\n' "$(cnt 'PROBE js_confirm ')"; return 0
       fi
-      if [ "$(cnt 'PROBE js_prompt ')" -lt 1 ]; then
-        printf 'FAIL\tprompt-not-reported\tno PROBE js_prompt line\n'; return 0
+      if [ "$(cnt 'PROBE js_prompt ')" -lt 2 ]; then
+        printf 'FAIL\tprompt-not-reported\texpected 2 PROBE js_prompt lines (confirm + cancel)\n'; return 0
       fi
-      if [ "$(cnt 'PROBE js_prompt ')" -gt 1 ]; then
-        printf 'FAIL\tdialog-call-count\tjs_prompt count=%s != 1\n' "$(cnt 'PROBE js_prompt ')"; return 0
+      if [ "$(cnt 'PROBE js_prompt ')" -gt 2 ]; then
+        printf 'FAIL\tdialog-call-count\tjs_prompt count=%s != 2\n' "$(cnt 'PROBE js_prompt ')"; return 0
       fi
-      if ! has_prefix "PROBE js_prompt msg=$EXPECT_PROMPT "; then
+      if [ "$(cnt "PROBE js_prompt msg=$EXPECT_PROMPT ")" -lt 1 ]; then
         printf 'FAIL\tprompt-msg-mismatch\texpected msg=%s\n' "$EXPECT_PROMPT"; return 0
       fi
-      if ! has_prefix "default=$EXPECT_DEFAULT"; then
+      if [ "$(cnt "PROBE js_prompt msg=$EXPECT_PROMPT_CANCEL ")" -lt 1 ]; then
+        printf 'FAIL\tprompt-cancel-not-reported\texpected msg=%s\n' "$EXPECT_PROMPT_CANCEL"; return 0
+      fi
+      if ! has_prefix "PROBE js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT "; then
         printf 'FAIL\tprompt-default-mismatch\texpected default=%s\n' "$EXPECT_DEFAULT"; return 0
       fi
-      if ! has "$prompt_exact"; then
-        printf 'FAIL\tprompt-mismatch\texpected: %s\n' "$prompt_exact"; return 0
+      if ! has_prefix "PROBE js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 "; then
+        printf 'FAIL\tprompt-cancel-default-mismatch\texpected default=%s\n' "$EXPECT_DEFAULT2"; return 0
+      fi
+      if ! has "$prompt_confirm_exact"; then
+        printf 'FAIL\tprompt-mismatch\texpected: %s\n' "$prompt_confirm_exact"; return 0
+      fi
+      if ! has "$prompt_cancel_exact"; then
+        printf 'FAIL\tprompt-cancel-mismatch\texpected: %s\n' "$prompt_cancel_exact"; return 0
       fi
       if ! has "PROBE page_finished url=$EXPECT_URL"; then
         printf 'FAIL\tpage-not-finished\tno PROBE page_finished url=%s\n' "$EXPECT_URL"; return 0
@@ -200,6 +221,27 @@ verdict_of() {
       fi
       printf 'PASS\tunexpected-dialog-callbacks\tunpatched prefix produced %s js_* lines (single-variable premise broken)\n' "$jsn"
       ;;
+    dialog-unhandled)
+      if [ "$started" != 1 ] || [ "$cv" != 1 ]; then
+        printf 'FAIL\tno-probe-output\tmissing onCreate/content_view_set\n'; return 0
+      fi
+      if [ "$jsd" -ne 0 ]; then
+        printf 'FAIL\tunhandled-callbacks\tno WebChromeClient but saw %s js_* dialog callback line(s)\n' "$jsd"; return 0
+      fi
+      if ! has "PROBE page_finished url=$EXPECT_URL"; then
+        printf 'FAIL\tpage-not-finished\tno PROBE page_finished url=%s\n' "$EXPECT_URL"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_result ')" -lt 1 ]; then
+        printf 'FAIL\tresult-not-reported\tno PROBE js_result line\n'; return 0
+      fi
+      if [ "$(cnt 'PROBE js_result ')" -gt 1 ]; then
+        printf 'FAIL\tdialog-call-count\tjs_result count=%s != 1\n' "$(cnt 'PROBE js_result ')"; return 0
+      fi
+      if ! has "$unhandled_exact"; then
+        printf 'FAIL\tresult-mismatch\texpected: %s\n' "$unhandled_exact"; return 0
+      fi
+      printf 'PASS\tunhandled-dismissed-ok\tno callback logs; alert dismissed and confirm/prompt cancelled/null\n'
+      ;;
     dialog-blank)
       if [ "$started" != 1 ] || [ "$cv" != 1 ] || ! has 'PROBE dialog_skipped (negative control)'; then
         printf 'FAIL\tno-probe-output\tmissing negative-control markers\n'; return 0
@@ -218,9 +260,10 @@ verdict_of() {
 arm_contract() { # $1=arm $2=verdict $3=reason；stdout=ok|mismatch
   local arm="$1" verdict="$2" reason="$3"
   case "$arm" in
-    dialog-baseline) { [ "$2" = FAIL ] && [ "$3" = dialog-callbacks-missing ]; } && echo ok || echo mismatch ;;
-    dialog-fixed)    { [ "$2" = PASS ] && [ "$3" = webview-dialogs-ok ]; } && echo ok || echo mismatch ;;
-    dialog-blank)    { [ "$2" = FAIL ] && [ "$3" = negative-control-blank ]; } && echo ok || echo mismatch ;;
+    dialog-baseline)  { [ "$2" = FAIL ] && [ "$3" = dialog-callbacks-missing ]; } && echo ok || echo mismatch ;;
+    dialog-fixed)     { [ "$2" = PASS ] && [ "$3" = webview-dialogs-ok ]; } && echo ok || echo mismatch ;;
+    dialog-blank)     { [ "$2" = FAIL ] && [ "$3" = negative-control-blank ]; } && echo ok || echo mismatch ;;
+    dialog-unhandled) { [ "$2" = PASS ] && [ "$3" = unhandled-dismissed-ok ]; } && echo ok || echo mismatch ;;
     *) echo mismatch ;;
   esac
 }
@@ -231,16 +274,18 @@ arm_apk() { # $1=arm；stdout=apk 路径
     dialog-baseline) printf '%s' "$OUT/atl-dialog-probe.apk" ;;
     dialog-fixed)    printf '%s' "$OUT/atl-dialog-probe.apk" ;;
     dialog-blank)    printf '%s' "$OUT/atl-dialog-blank.apk" ;;
+    dialog-unhandled) printf '%s' "$OUT/atl-dialog-unhandled.apk" ;;
     *) return 1 ;;
   esac
 }
 # 单变量：baseline 与 fixed 同一枚 APK，只差 ATL 前缀（分别由未修/已修树构建出的三个产物）；
-# blank 换阴性对照 APK、同已修前缀。
+# blank 换阴性对照 APK、同已修前缀；unhandled 换无 client 变体 APK、同已修前缀。
 arm_prefix() { # $1=arm；stdout=ATL 前缀路径
   case "$1" in
     dialog-baseline) printf '%s' "$OUT/prefix-base" ;;
     dialog-fixed)    printf '%s' "$PREFIX" ;;
     dialog-blank)    printf '%s' "$PREFIX" ;;
+    dialog-unhandled) printf '%s' "$PREFIX" ;;
     *) return 1 ;;
   esac
 }
@@ -395,20 +440,26 @@ do_build_prefix() {
 }
 
 # ---------- 构建：探针 APK ----------
-gen_probe_data() { # $1=probe|blank $2=目录
-  local variant="$1" dir="$2" flag=true
-  [ "$variant" = blank ] && flag=false
+gen_probe_data() { # $1=probe|blank|unhandled $2=目录
+  local variant="$1" dir="$2" flag=true has_client=true
+  case "$variant" in
+    probe) ;;
+    blank) flag=false ;;
+    unhandled) has_client=false ;;
+    *) die_env "未知探针变体: $variant" ;;
+  esac
   mkdir -p "$dir" || die_env "建不了 $dir"
   cat > "$dir/ProbeData.java" <<EOF
 package com.example.atldialogprobe;
 
 final class ProbeData {
 	static final boolean DO_DIALOG = $flag;
+	static final boolean HAS_CLIENT = $has_client;
 }
 EOF
 }
 
-build_variant() { # $1=probe|blank；stdout=apk 路径
+build_variant() { # $1=probe|blank|unhandled；stdout=apk 路径
   local variant="$1"
   local work="$OUT/build/$variant"
   mkdir -p "$work/classes" || die_env "建不了 $work/classes"
@@ -438,6 +489,7 @@ build_variant() { # $1=probe|blank；stdout=apk 路径
   case "$variant" in
     probe) apk="$OUT/atl-dialog-probe.apk" ;;
     blank) apk="$OUT/atl-dialog-blank.apk" ;;
+    unhandled) apk="$OUT/atl-dialog-unhandled.apk" ;;
     *) die_env "未知探针变体: $variant" ;;
   esac
   cp -f "$work/base.apk" "$apk" || die_env "拷 base.apk 失败"
@@ -450,7 +502,7 @@ build_variant() { # $1=probe|blank；stdout=apk 路径
 do_build() {
   mkdir -p "$OUT" || die_env "建不了 $OUT"
   local v apks="" a
-  for v in probe blank; do
+  for v in probe blank unhandled; do
     a="$(build_variant "$v")" || exit 2
     apks="$apks $a"
   done
@@ -514,6 +566,35 @@ run_one() { # $1=arm
       timeout -k 10 $((TIMEOUT + 45)) \
       bash "$REPO_ROOT/atl/scripts/atl-sandbox.sh" --run -t "$TIMEOUT" -p "$PROFILE" "$apk" \
       > "$rundir/sandbox.out" 2>&1 || run_rc=$?
+
+  # 环境门（P2-1，2026-12-22 收敛）：只有「夹具/环境不可用」才 rc=2 且不产出 verdict：
+  #   - sandbox.out 缺 stage=/attribution= 字段（夹具没跑起来）
+  #   - stage=2-art-boot（未进 App）
+  #   - attribution=ran_nowindow（App 起但没出窗，如 --out 在 /tmp 前缀不可见）
+  #   - attribution=unclear 且 signal=0（归因不明但无崩溃）
+  # 其余（stage=3-native / 4-framework 的 vulkan|gl|native_symbol|java_class|webview|system_service，
+  # 或 signal>0 的崩溃）走原 verdict 路径出 FAIL/rc=1 —— 真回归不得被读成「环境不可用」。
+  local sout="$rundir/sandbox.out"
+  local stage attribution signal why=""
+  stage="$(sed -n 's/^stage=//p' "$sout" 2>/dev/null | head -1)"
+  attribution="$(sed -n 's/^attribution=//p' "$sout" 2>/dev/null | head -1)"
+  signal="$(sed -n 's/.*signal=\([0-9][0-9]*\).*/\1/p' "$sout" 2>/dev/null | head -1)"
+  signal="${signal:-0}"
+  if [ ! -f "$sout" ] || [ -z "$stage" ] || [ -z "$attribution" ]; then
+    why="缺 sandbox.out 或 stage=/attribution= 字段"
+  elif [ "$signal" -gt 0 ]; then
+    why=""   # 有崩溃信号 ⇒ 走 verdict 路径（真回归判 FAIL，不归环境不可用）
+  elif [ "$stage" = "2-art-boot" ]; then
+    why="stage=2-art-boot（夹具未进 App）"
+  elif [ "$attribution" = "ran_nowindow" ]; then
+    why="attribution=ran_nowindow（App 未出窗）"
+  elif [ "$attribution" = "unclear" ]; then
+    why="attribution=unclear 且 signal=0（无崩溃）"
+  fi
+  if [ -n "$why" ]; then
+    log "$arm 环境不可用：$why（sandbox_rc=$run_rc；见 $sout）⇒ rc=2，不出判据"
+    return 2
+  fi
 
   local logf; logf="$(find "$rundir" -name atl.log -path '*/raw/*' 2>/dev/null | head -1)"
   # 没有 raw/atl.log = 夹具本身没跑起来 ⇒ 环境不可用，绝不拿空日志出假阴性
@@ -586,13 +667,40 @@ self_test() {
     if [ "$2" = "$3" ]; then n_pass=$((n_pass + 1)); printf '  PASS  %-44s %s\n' "$1" "$3"
     else n_fail=$((n_fail + 1)); fails="$fails $1"; printf '  FAIL  %-44s 期望=%s 实际=%s\n' "$1" "$2" "$3"; fi
   }
+  # 构造一份 fixed 臂日志；参数：文件，随后 KEY=VALUE（KEY ∈ alert yes no prompt prompt_cancel page result），
+  # 未给 KEY 用标准行，给 VALUE=- 表示省略该行。
+  mkfixed_log() {
+    local f="$1"; shift
+    local -A ov=()
+    local kv key line
+    for kv in "$@"; do ov["${kv%%=*}"]="${kv#*=}"; done
+    local -a lines=("onCreate do_dialog=true" "content_view_set")
+    for key in alert yes no prompt prompt_cancel page result; do
+      case "$key" in
+        alert) line="js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" ;;
+        yes) line="js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" ;;
+        no) line="js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" ;;
+        prompt) line="js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL" ;;
+        prompt_cancel) line="js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL" ;;
+        page) line="page_finished url=$EXPECT_URL" ;;
+        result) line="js_result url=$EXPECT_RESULT" ;;
+      esac
+      if [ -n "${ov[$key]+x}" ]; then
+        line="${ov[$key]}"
+        [ "$line" = "-" ] && continue
+      fi
+      lines+=("$line")
+    done
+    mklog "$f" "${lines[@]}"
+  }
   local common_fixed=(
     "onCreate do_dialog=true"
     "content_view_set"
     "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL"
     "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL"
     "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL"
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL"
+    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL"
+    "js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL"
     "page_finished url=$EXPECT_URL"
     "js_result url=$EXPECT_RESULT"
   )
@@ -618,109 +726,87 @@ self_test() {
   chk "blank 阴性⇒FAIL neg-ctl" "FAIL	negative-control-blank" "$(verdict_of "$tmp/blank.log" dialog-blank | cut -f1-2)"
 
   # --- fixed 臂坏值必红 ---
-  mklog "$tmp/f-alert-wrong.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=WRONG url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-alert-wrong.log" "alert=js_alert msg=WRONG url=$EXPECT_URL"
   chk "fixed alert 错值⇒alert-mismatch" "FAIL	alert-mismatch" "$(verdict_of "$tmp/f-alert-wrong.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-alert-missing.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-alert-missing.log" "alert=-"
   chk "fixed 缺 alert⇒alert-not-reported" "FAIL	alert-not-reported" "$(verdict_of "$tmp/f-alert-missing.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-yes-action.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=cancel url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-yes-action.log" "yes=js_confirm msg=$EXPECT_YES action=cancel url=$EXPECT_URL"
   chk "fixed confirm-yes 动作错⇒action-mismatch" "FAIL	confirm-action-mismatch" "$(verdict_of "$tmp/f-yes-action.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-yes-missing.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-yes-missing.log" "yes=-"
   chk "fixed 缺 confirm-yes⇒not-reported" "FAIL	confirm-yes-not-reported" "$(verdict_of "$tmp/f-yes-missing.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-no-action.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=confirm url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-no-action.log" "no=js_confirm msg=$EXPECT_NO action=confirm url=$EXPECT_URL"
   chk "fixed confirm-no 动作错⇒cancel-mismatch" "FAIL	confirm-cancel-mismatch" "$(verdict_of "$tmp/f-no-action.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-no-missing.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-no-missing.log" "no=-"
   chk "fixed 缺 confirm-no⇒not-reported" "FAIL	confirm-no-not-reported" "$(verdict_of "$tmp/f-no-missing.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-prompt-default.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=WRONG url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-prompt-default.log" "prompt=js_prompt msg=$EXPECT_PROMPT default=WRONG action=confirm url=$EXPECT_URL"
   chk "fixed prompt default 错⇒default-mismatch" "FAIL	prompt-default-mismatch" "$(verdict_of "$tmp/f-prompt-default.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-prompt-missing.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-prompt-missing.log" "prompt=-"
   chk "fixed 缺 prompt⇒prompt-not-reported" "FAIL	prompt-not-reported" "$(verdict_of "$tmp/f-prompt-missing.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-prompt-url.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=https://wrong" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-prompt-cancel-missing.log" "prompt_cancel=js_prompt msg=ATL-R132-OTHER default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL"
+  chk "fixed 缺 prompt-cancel⇒prompt-cancel-not-reported" "FAIL	prompt-cancel-not-reported" "$(verdict_of "$tmp/f-prompt-cancel-missing.log" dialog-fixed | cut -f1-2)"
+  mkfixed_log "$tmp/f-prompt-cancel-default.log" "prompt_cancel=js_prompt msg=$EXPECT_PROMPT_CANCEL default=WRONG action=cancel url=$EXPECT_URL"
+  chk "fixed prompt-cancel default 错⇒prompt-cancel-default-mismatch" "FAIL	prompt-cancel-default-mismatch" "$(verdict_of "$tmp/f-prompt-cancel-default.log" dialog-fixed | cut -f1-2)"
+  mkfixed_log "$tmp/f-prompt-cancel-action.log" "prompt_cancel=js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=confirm url=$EXPECT_URL"
+  chk "fixed prompt-cancel action 错⇒prompt-cancel-mismatch" "FAIL	prompt-cancel-mismatch" "$(verdict_of "$tmp/f-prompt-cancel-action.log" dialog-fixed | cut -f1-2)"
+  mkfixed_log "$tmp/f-prompt-url.log" "prompt=js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=https://wrong"
   chk "fixed prompt url 错⇒prompt-mismatch" "FAIL	prompt-mismatch" "$(verdict_of "$tmp/f-prompt-url.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-nopage.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-nopage.log" "page=-"
   chk "fixed 无 page_finished⇒page-not-finished" "FAIL	page-not-finished" "$(verdict_of "$tmp/f-nopage.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-noresult.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL"
+  mkfixed_log "$tmp/f-noresult.log" "result=-"
   chk "fixed 缺 js_result⇒result-not-reported" "FAIL	result-not-reported" "$(verdict_of "$tmp/f-noresult.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-result-wrong.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=atlprobe://dialog?yes=true&no=false&prompt=WRONG"
+  mkfixed_log "$tmp/f-result-wrong.log" "result=js_result url=atlprobe://dialog?yes=true&no=false&prompt=WRONG&prompt_cancel_null=true"
   chk "fixed 返回值错⇒result-mismatch" "FAIL	result-mismatch" "$(verdict_of "$tmp/f-result-wrong.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-result-yesfalse.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=atlprobe://dialog?yes=false&no=false&prompt=$EXPECT_REPLY"
+  mkfixed_log "$tmp/f-result-yesfalse.log" "result=js_result url=atlprobe://dialog?yes=false&no=false&prompt=$EXPECT_REPLY&prompt_cancel_null=true"
   chk "fixed confirm 返回错⇒result-mismatch" "FAIL	result-mismatch" "$(verdict_of "$tmp/f-result-yesfalse.log" dialog-fixed | cut -f1-2)"
-  mklog "$tmp/f-dup.log" "onCreate do_dialog=true" "content_view_set" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
-    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
-    "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
+  mkfixed_log "$tmp/f-result-cancel-null-false.log" "result=js_result url=atlprobe://dialog?yes=true&no=false&prompt=$EXPECT_REPLY&prompt_cancel_null=false"
+  chk "fixed prompt-cancel 非 null⇒result-mismatch" "FAIL	result-mismatch" "$(verdict_of "$tmp/f-result-cancel-null-false.log" dialog-fixed | cut -f1-2)"
+  mkfixed_log "$tmp/f-dup.log"
+  printf 'PROBE js_alert msg=%s url=%s\n' "$EXPECT_ALERT" "$EXPECT_URL" >> "$tmp/f-dup.log"
   chk "fixed alert 重复⇒dialog-call-count" "FAIL	dialog-call-count" "$(verdict_of "$tmp/f-dup.log" dialog-fixed | cut -f1-2)"
   chk "fixed 空日志⇒no-probe-output" "FAIL	no-probe-output" "$(verdict_of "$tmp/empty.log" dialog-fixed | cut -f1-2)"
   mklog "$tmp/f-nocv.log" "onCreate do_dialog=true" \
     "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
     "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
     "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
-    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT url=$EXPECT_URL" \
+    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL" \
+    "js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL" \
     "page_finished url=$EXPECT_URL" "js_result url=$EXPECT_RESULT"
   chk "fixed 缺 content_view_set⇒no-probe-output" "FAIL	no-probe-output" "$(verdict_of "$tmp/f-nocv.log" dialog-fixed | cut -f1-2)"
+
+  # --- unhandled 臂：无 WebChromeClient 时不得有 js_* 回调日志；页面不阻塞、返回值按取消/null ---
+  mklog "$tmp/unhandled.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "unhandled 正例⇒PASS unhandled-dismissed-ok" "PASS	unhandled-dismissed-ok" "$(verdict_of "$tmp/unhandled.log" dialog-unhandled | cut -f1-2)"
+  mklog "$tmp/unhandled-js.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "unhandled 竟有回调⇒unhandled-callbacks" "FAIL	unhandled-callbacks" "$(verdict_of "$tmp/unhandled-js.log" dialog-unhandled | cut -f1-2)"
+  mklog "$tmp/unhandled-nopage.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "unhandled 无 page_finished⇒page-not-finished" "FAIL	page-not-finished" "$(verdict_of "$tmp/unhandled-nopage.log" dialog-unhandled | cut -f1-2)"
+  mklog "$tmp/unhandled-nostart.log" "content_view_set" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "unhandled 无启动行⇒no-probe-output" "FAIL	no-probe-output" "$(verdict_of "$tmp/unhandled-nostart.log" dialog-unhandled | cut -f1-2)"
+  mklog "$tmp/unhandled-noresult.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "page_finished url=$EXPECT_URL"
+  chk "unhandled 缺 js_result⇒result-not-reported" "FAIL	result-not-reported" "$(verdict_of "$tmp/unhandled-noresult.log" dialog-unhandled | cut -f1-2)"
+  mklog "$tmp/unhandled-result-wrong.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=atlprobe://dialog?yes=true&no=false&prompt=null&prompt_cancel_null=true"
+  chk "unhandled yes 应为 false⇒result-mismatch" "FAIL	result-mismatch" "$(verdict_of "$tmp/unhandled-result-wrong.log" dialog-unhandled | cut -f1-2)"
+  mklog "$tmp/unhandled-cancel-not-null.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=atlprobe://dialog?yes=false&no=false&prompt=null&prompt_cancel_null=false"
+  chk "unhandled prompt-cancel 非 null⇒result-mismatch" "FAIL	result-mismatch" "$(verdict_of "$tmp/unhandled-cancel-not-null.log" dialog-unhandled | cut -f1-2)"
 
   # --- baseline 臂：未修前缀若竟有 js_* 行 ⇒ 单变量前提破了（判红给证据，不是当成 PASS）---
   mklog "$tmp/base-js.log" "onCreate do_dialog=true" "content_view_set" \
@@ -743,10 +829,12 @@ self_test() {
   chk "契约 baseline PASS 错配" "mismatch" "$(arm_contract dialog-baseline PASS unexpected-dialog-callbacks)"
   chk "契约 blank FAIL/neg-ctl" "ok" "$(arm_contract dialog-blank FAIL negative-control-blank)"
   chk "契约 blank PASS 错配" "mismatch" "$(arm_contract dialog-blank PASS criterion-vacuous)"
+  chk "契约 unhandled PASS/unhandled-dismissed-ok" "ok" "$(arm_contract dialog-unhandled PASS unhandled-dismissed-ok)"
+  chk "契约 unhandled FAIL 错配" "mismatch" "$(arm_contract dialog-unhandled FAIL result-mismatch)"
   chk "契约 未知臂" "mismatch" "$(arm_contract bogus PASS webview-dialogs-ok)"
   chk "契约 fixed PASS/alert-mismatch 错配" "mismatch" "$(arm_contract dialog-fixed PASS alert-mismatch)"
 
-  # --- 单变量结构：baseline 与 fixed 同一枚 APK、前缀不同；blank 同已修前缀、APK 不同；三臂 env 相同 ---
+  # --- 单变量结构：baseline 与 fixed 同一枚 APK、前缀不同；blank/unhandled 同已修前缀、APK 不同；四臂 env 相同 ---
   chk "baseline/fixed 同一枚 APK" "$(basename "$(arm_apk dialog-baseline)")" "$(basename "$(arm_apk dialog-fixed)")"
   a="$(basename "$(arm_apk dialog-baseline)")"; b="$(basename "$(arm_apk dialog-blank)")"
   [ "$a" != "$b" ] && d=ok || d=bad
@@ -757,7 +845,11 @@ self_test() {
   case "$a" in */prefix-base) d=ok ;; *) d=bad ;; esac
   chk "baseline 用未修对照前缀（*/prefix-base）" "ok" "$d"
   chk "fixed/blank 同一已修前缀" "$(arm_prefix dialog-fixed)" "$(arm_prefix dialog-blank)"
-  chk "三臂夹具 env 完全相同" "ok" "$( [ "$(arm_env dialog-baseline)" = "$(arm_env dialog-fixed)" ] && [ "$(arm_env dialog-fixed)" = "$(arm_env dialog-blank)" ] && echo ok || echo bad )"
+  chk "fixed/unhandled 同一已修前缀" "$(arm_prefix dialog-fixed)" "$(arm_prefix dialog-unhandled)"
+  a="$(basename "$(arm_apk dialog-baseline)")"; b="$(basename "$(arm_apk dialog-unhandled)")"
+  [ "$a" != "$b" ] && d=ok || d=bad
+  chk "unhandled 与 probe 是不同 APK" "ok" "$d"
+  chk "四臂夹具 env 完全相同" "ok" "$( [ "$(arm_env dialog-baseline)" = "$(arm_env dialog-fixed)" ] && [ "$(arm_env dialog-fixed)" = "$(arm_env dialog-blank)" ] && [ "$(arm_env dialog-blank)" = "$(arm_env dialog-unhandled)" ] && echo ok || echo bad )"
   case "$(arm_env dialog-fixed)" in
     *WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1*ATL_UGLY_ENABLE_WEBVIEW=1*) d=ok ;;
     *) d=bad ;;
@@ -785,6 +877,65 @@ self_test() {
     > "$tmp/run_one_noprefix.log" 2>&1 || rc=$?
   chk "前缀缺件⇒rc=2" "2" "$rc"
 
+  # --- P2-1 环境门：raw/atl.log 存在但 sandbox.out 未到窗口阶段 / 归因不明 ⇒ rc=2，不得产出 FAIL verdict ---
+  local gate="$tmp/sbgate"
+  mkdir -p "$gate/atl/scripts" "$gate/bin" "$gate/out" \
+    "$gate/out/prefix/lib/x86_64-linux-gnu/java/dex/android_translation_layer"
+  printf '#!/bin/sh\nexit 0\n' > "$gate/bin/vscreen" && chmod +x "$gate/bin/vscreen"
+  printf 'x\n' > "$gate/out/atl-dialog-probe.apk"
+  printf '%s  atl-dialog-probe.apk\n' "$(sha256sum "$gate/out/atl-dialog-probe.apk" | cut -d' ' -f1)" > "$gate/out/probe-apks.sha256"
+  cat > "$gate/atl/scripts/atl-sandbox.sh" <<'MOCK'
+#!/usr/bin/env bash
+mkdir -p "$ATL_P2_OUT/atl-dialog-probe/raw"
+cp "$MOCK_ATL_LOG" "$ATL_P2_OUT/atl-dialog-probe/raw/atl.log"
+cat "$MOCK_SANDBOX_OUT"
+MOCK
+  mklog "$tmp/gate_atl.log" "onCreate do_dialog=true" "content_view_set"
+  printf 'stage=2-art-boot\nattribution=unclear\ncounters=java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=0 signal=0\natl_rc=1 inner_rc=1 window_hit=0\n' > "$tmp/gate_nostage.out"
+  printf 'stage=4-framework\nattribution=unclear\ncounters=java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=0 signal=0\natl_rc=1 inner_rc=1 window_hit=0\n' > "$tmp/gate_unclear.out"
+  printf 'stage=4-framework\nattribution=ran_nowindow\ncounters=java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=1 signal=0\natl_rc=124 inner_rc=124 window_hit=0\n' > "$tmp/gate_nowindow.out"
+  printf 'stage=3-native\nattribution=native_symbol\ncounters=java=0 native=1 gl=0 vulkan=0 webview=0 service=0 lifecycle=0 signal=0\natl_rc=1 inner_rc=1 window_hit=0\n' > "$tmp/gate_native.out"
+  printf 'stage=4-framework\nattribution=unclear\ncounters=java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=0 signal=1\natl_rc=1 inner_rc=1 window_hit=0\n' > "$tmp/gate_signal.out"
+  rc=0
+  ( OUT="$gate/out"; PREFIX="$gate/out/prefix"; REPO_ROOT="$gate"; PATH="$gate/bin:$PATH"; \
+    export MOCK_ATL_LOG="$tmp/gate_atl.log" MOCK_SANDBOX_OUT="$tmp/gate_nostage.out"; \
+    run_one dialog-fixed ) > "$tmp/run_one_nostage.log" 2>&1 || rc=$?
+  chk "stage=2-art-boot⇒rc=2（夹具未进 App）" "2" "$rc"
+  chk "stage=2-art-boot 不产出 verdict.txt" "absent" "$( [ -e "$gate/out/run-dialog-fixed/verdict.txt" ] && echo present || echo absent )"
+  rc=0
+  ( OUT="$gate/out"; PREFIX="$gate/out/prefix"; REPO_ROOT="$gate"; PATH="$gate/bin:$PATH"; \
+    export MOCK_ATL_LOG="$tmp/gate_atl.log" MOCK_SANDBOX_OUT="$tmp/gate_unclear.out"; \
+    run_one dialog-fixed ) > "$tmp/run_one_unclear.log" 2>&1 || rc=$?
+  chk "attribution=unclear 且 signal=0⇒rc=2" "2" "$rc"
+  rc=0
+  ( OUT="$gate/out"; PREFIX="$gate/out/prefix"; REPO_ROOT="$gate"; PATH="$gate/bin:$PATH"; \
+    export MOCK_ATL_LOG="$tmp/gate_atl.log" MOCK_SANDBOX_OUT="$tmp/gate_nowindow.out"; \
+    run_one dialog-fixed ) > "$tmp/run_one_nowindow.log" 2>&1 || rc=$?
+  chk "attribution=ran_nowindow⇒rc=2" "2" "$rc"
+  # 真回归不得读成环境不可用：stage=3-native 崩溃 / signal>0 ⇒ 走 verdict 路径 FAIL（rc=1），不是 rc=2
+  rc=0
+  rm -f "$gate/out/run-dialog-fixed/verdict.txt"
+  ( OUT="$gate/out"; PREFIX="$gate/out/prefix"; REPO_ROOT="$gate"; PATH="$gate/bin:$PATH"; \
+    export MOCK_ATL_LOG="$tmp/gate_atl.log" MOCK_SANDBOX_OUT="$tmp/gate_native.out"; \
+    run_one dialog-fixed ) > "$tmp/run_one_native.log" 2>&1 || rc=$?
+  chk "stage=3-native⇒不是 rc=2，按 verdict 出 FAIL（rc=1）" "1" "$rc"
+  chk "stage=3-native verdict=FAIL" "FAIL" "$(sed -n 's/^verdict=//p' "$gate/out/run-dialog-fixed/verdict.txt" 2>/dev/null)"
+  rc=0
+  rm -f "$gate/out/run-dialog-fixed/verdict.txt"
+  ( OUT="$gate/out"; PREFIX="$gate/out/prefix"; REPO_ROOT="$gate"; PATH="$gate/bin:$PATH"; \
+    export MOCK_ATL_LOG="$tmp/gate_atl.log" MOCK_SANDBOX_OUT="$tmp/gate_signal.out"; \
+    run_one dialog-fixed ) > "$tmp/run_one_signal.log" 2>&1 || rc=$?
+  chk "signal>0（崩溃）⇒不是 rc=2，按 verdict 出 FAIL（rc=1）" "1" "$rc"
+  # 正对照：sandbox.out 到窗口阶段且归因清晰 ⇒ 正常产出 verdict（rc=0），门不误伤
+  mkfixed_log "$tmp/gate_fixed.log"
+  printf 'stage=5-window\nattribution=ran_ok\ncounters=java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0\natl_rc=124 inner_rc=124 window_hit=1\n' > "$tmp/gate_ok.out"
+  rc=0
+  ( OUT="$gate/out"; PREFIX="$gate/out/prefix"; REPO_ROOT="$gate"; PATH="$gate/bin:$PATH"; \
+    export MOCK_ATL_LOG="$tmp/gate_fixed.log" MOCK_SANDBOX_OUT="$tmp/gate_ok.out"; \
+    run_one dialog-fixed ) > "$tmp/run_one_gate_ok.log" 2>&1 || rc=$?
+  chk "sandbox.out 到 stage=5-window⇒rc=0（门不误伤）" "0" "$rc"
+  chk "正对照 verdict=PASS" "PASS" "$(sed -n 's/^verdict=//p' "$gate/out/run-dialog-fixed/verdict.txt" 2>/dev/null)"
+
   # --- 判据纯函数不依赖环境：同一日志两次调用同结果 ---
   chk "verdict_of 幂等" "$(verdict_of "$tmp/fixed.log" dialog-fixed)" "$(verdict_of "$tmp/fixed.log" dialog-fixed)"
 
@@ -802,7 +953,7 @@ self_test() {
 while [ $# -gt 0 ]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
-    -o|--out) OUT="${2:?--out 需要值}"; shift 2 ;;
+    -o|--out) OUT="${2:?--out 需要值}"; OUT_EXPLICIT=1; shift 2 ;;
     --base-prefix) BASE_PREFIX="${2:?--base-prefix 需要值}"; shift 2 ;;
     --base-tree) BASE_TREE="${2:?--base-tree 需要值}"; shift 2 ;;
     --atl-prefix) ATL_DIALOG_PREFIX="${2:?--atl-prefix 需要值}"; shift 2 ;;
@@ -826,6 +977,10 @@ if [ "$DO_SELF_TEST" = 1 ]; then self_test; exit $?; fi
 if [ "$DO_BUILD_PREFIX" = 0 ] && [ "$DO_BUILD" = 0 ] && [ "$DO_RUN" = 0 ]; then
   echo "[usage] 缺模式：--help / --build-prefix / --build / --run / --all / --self-test" >&2
   exit 2
+fi
+# P2-4 护栏：默认 OUT 是 12-21 历史冻结证据目录；未显式指定新目录时拒绝写历史证据。
+if [ "$OUT_EXPLICIT" = 0 ] && [ "$OUT" = "$HIST_OUT" ]; then
+  die_env "默认 OUT=$OUT 指向已冻结的历史证据目录；请用 --out <新目录>（或 ATL_DIALOG_OUT）显式指定，避免覆盖历史证据"
 fi
 [ "$DO_BUILD_PREFIX" = 1 ] && { do_build_prefix || exit $?; }
 [ "$DO_BUILD" = 1 ] && { do_build || exit 2; }

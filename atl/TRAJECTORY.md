@@ -2,7 +2,7 @@
 status: active
 verified_at: 2026-12-22
 review_after: 2027-03-22
-source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
+source_commit: 46473c80e8ba5c22c5c5d16be2e50972ae466fad
 ---
 # armlinux-atl — TRAJECTORY（方向 / 判据 / 未决）
 
@@ -12,7 +12,7 @@ source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
 ## 1. 方向与边界
 
 - ATL（Android Translation Layer）通用上游跟进仓：上游补丁系列、功能探针/复现/构建脚本、历史报告。
-- 只收 ATL 通用前缀路径（`patches-userland/atl-*`、`scripts/atl-*`、`reports/atl-*` 等）；droidloom/Waydroid 运行时、设备镜像、设备 profile 留源仓（见 `MIGRATION.md` 与 `README.md` 边界节）。
+- 收 ATL 通用主题目录（`atl/` 下 `patches/`、`drafts/`、`scripts/`、`reports/`、`archive/`）；droidloom/Waydroid 运行时、设备镜像、设备 profile 留源仓/别处（见 `MIGRATION.md` 与 `README.md` 边界节）。
 
 ## 2. 关键决策与路线
 
@@ -28,12 +28,12 @@ source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
 ## 3. 判据与红线
 
 - 判据必须可机判且带阴性对照；名义通过不等于严格通过（剔除伪造 OpenXR 假绿后的严格口径为准）。
-- 红线检查：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
-- 轨迹时效：`python3 tools/trajectory-check.py`（front-matter 必填/active 过期），`--selftest` 阴性样本必红。
+- 红线检查：`python3 atl/scripts/tools/redline-check.py` 必须 rc=0（基线见 `atl/scripts/tools/redline-allowlist.tsv`，只减不增）。
+- 轨迹时效：`python3 atl/scripts/tools/trajectory-check.py`（front-matter 必填/active 过期），`--selftest` 阴性样本必红。
 
 ## 4. 未决与后续
 
-- **WebView JS 对话框 MR**：**`!379`（Draft）**，2026-12-22 已投、r135 增第二 commit（异步 JsResult 等待 + first-wins；6 文件 +180/−1，CI 3231519558 success，门禁 r135 receipt rc=0 WARN=0）；基于真实 APK 卡点（Accelerrace，宿主 vscreen + arm64 平板 headless weston 实测弹窗/无 abort/30s 超时；x86 点击 OK 实测 confirm→reload）。相邻缺口已落补丁待另轮 MR：`AlertDialog.Builder.setOnDismissListener`（`atl/patches/atl-alertdialog-dismiss-20261222/`）、`WebViewClient` API 对齐（`atl/patches/atl-webview-client-r135-20261222/`）；`!359` 合并后需 rebase。
+- **WebView JS 对话框 MR**：**`!379`（Draft）**，2026-12-22 已投、r135 增第二 commit（异步 JsResult 等待 + first-wins；6 文件 +178/−1，CI 3231549238 success，门禁 r135 receipt rc=0（PASS 21 / FAIL 0 / WARN 0 / SKIP 0））；基于真实 APK 卡点（Accelerrace，宿主 vscreen + arm64 平板 headless weston 实测弹窗/无 abort/30s 超时；x86 点击 OK 实测 confirm→reload）。相邻缺口已落补丁待另轮 MR：`AlertDialog.Builder.setOnDismissListener`（`atl/patches/atl-alertdialog-dismiss-20261222/`）、`WebViewClient` API 对齐（`atl/patches/atl-webview-client-r135-20261222/`）；`!359` 合并后需 rebase。
 - **OpenXR**：墙在“没有真 OpenXR runtime”而非 ATL 桩本身；`!375`（fail-fast）与 `#129` 等维护者响应；“伪造返回值”不可取。
 - **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（`reports/atl-feature-upstream-r127-20261217.md`）。
 - **能力矩阵余项**：MediaCodec 完整面、多进程、32 位等未覆盖行；WebView 仍有 `§6.1` 余项待逐轮清理。
@@ -44,5 +44,5 @@ source_commit: 4d08820bcd194e5b6eef57e931f54c1281332214
 
 - 完整提交史：`git log --reverse --date=short --pretty=format:'%h %ad %s'`；文件级改动：`git log --reverse --stat`。
 - 迁移来源/源仓（未改）：`MIGRATION.md`；迁移 tag 名与快照 commit 见 `MIGRATION.md` 与 `README.md`。
-- 仓内报告：`reports/atl-*.md`、`reports/artifacts/`；补丁：`patches-userland/atl-*`；脚本：`scripts/atl-*`。
-- 检查入口：`python3 tools/redline-check.py`；`python3 tools/trajectory-check.py`（`--selftest`）。
+- 仓内报告：`atl/reports/atl-*.md`、`atl/reports/artifacts/`；补丁：`atl/patches/atl-*`；草稿：`atl/drafts/atl-*`；脚本：`atl/scripts/atl-*`；归档：`atl/archive/`。
+- 检查入口：`python3 atl/scripts/tools/redline-check.py`；`python3 atl/scripts/tools/trajectory-check.py`（`--selftest`）。
