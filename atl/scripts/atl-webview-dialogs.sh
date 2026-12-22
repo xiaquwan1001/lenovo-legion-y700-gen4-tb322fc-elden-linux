@@ -10,8 +10,8 @@
 #
 # 用法：
 #   atl/scripts/atl-webview-dialogs.sh --build-prefix  # 构建未修/已修两套前缀（同树先后构建）
-#   atl/scripts/atl-webview-dialogs.sh --build         # 编三枚探针 APK（probe / blank / unhandled）
-#   atl/scripts/atl-webview-dialogs.sh --run           # 跑四臂（dialog-baseline / fixed / blank / unhandled）
+#   atl/scripts/atl-webview-dialogs.sh --build         # 编四枚探针 APK（probe / blank / unhandled / falseclient）
+#   atl/scripts/atl-webview-dialogs.sh --run           # 跑五臂（dialog-baseline / fixed / blank / unhandled / falseclient）
 #   atl/scripts/atl-webview-dialogs.sh --all           # build-prefix + build + run
 #   atl/scripts/atl-webview-dialogs.sh --self-test     # 全离线自检（判据正/负对照 + 坏值必红 + 臂契约 + 单变量）
 #   选项：-o/--out <目录>（默认 device/out/atl-webview-dialogs-20261221，历史冻结证据目录）
@@ -23,8 +23,8 @@
 #         --atl-prefix <已修前缀>（默认 <out>/prefix）
 #         -p/--profile <profile>（默认 lob-remake）
 #         -t/--timeout <秒>（默认 40）
-#         --arms "<臂列表>"（默认 dialog-baseline dialog-fixed dialog-blank dialog-unhandled）
-#   退出码：0 = 四臂契约全符合；1 = 任一臂契约不符（读数照落盘）；2 = 环境不可用
+#         --arms "<臂列表>"（默认 dialog-baseline dialog-fixed dialog-blank dialog-unhandled dialog-falseclient）
+#   退出码：0 = 五臂契约全符合；1 = 任一臂契约不符（读数照落盘）；2 = 环境不可用
 set -uo pipefail
 
 SELF="$(basename "$0")"
@@ -53,7 +53,7 @@ BUILD_TOOLS="${ATL_PROBE_BUILD_TOOLS:-$(pick_build_tools)}"
 PLATFORM_JAR="${ATL_PROBE_PLATFORM_JAR:-$SDK/platforms/android-35/android.jar}"
 PROFILE=lob-remake
 TIMEOUT=40
-ARMS="dialog-baseline dialog-fixed dialog-blank dialog-unhandled"
+ARMS="dialog-baseline dialog-fixed dialog-blank dialog-unhandled dialog-falseclient"
 DO_BUILD_PREFIX=0
 DO_BUILD=0
 DO_RUN=0
@@ -86,13 +86,13 @@ derive_paths() {
   PC_DIR="$OUT/pc"
 }
 
-# 四臂共同夹具环境（四臂一致，不是 A/B 变量）：
+# 五臂共同夹具环境（五臂一致，不是 A/B 变量）：
 #   WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 — 外层 bwrap 内 WebKit 嵌套沙箱起不来（r106 定因）
 #   ATL_UGLY_ENABLE_WEBVIEW=1 — WebView 走 WebKitGTK 真实现档（T105 决策⑤「默认 stub 不算过」）
 WEBKIT_FIXTURE_ENV="WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1"
-arm_env() { # $1=arm；stdout=env 前置 token（四臂相同）
+arm_env() { # $1=arm；stdout=env 前置 token（五臂相同）
   case "$1" in
-    dialog-baseline|dialog-fixed|dialog-blank|dialog-unhandled) printf '%s' "$WEBKIT_FIXTURE_ENV" ;;
+    dialog-baseline|dialog-fixed|dialog-blank|dialog-unhandled|dialog-falseclient) printf '%s' "$WEBKIT_FIXTURE_ENV" ;;
     *) return 1 ;;
   esac
 }
@@ -242,6 +242,57 @@ verdict_of() {
       fi
       printf 'PASS\tunhandled-dismissed-ok\tno callback logs; alert dismissed and confirm/prompt cancelled/null\n'
       ;;
+    dialog-falseclient)
+      if [ "$started" != 1 ] || [ "$cv" != 1 ]; then
+        printf 'FAIL\tno-probe-output\tmissing onCreate/content_view_set (js_lines=%s)\n' "$jsn"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_alert ')" -ne 1 ]; then
+        printf 'FAIL\talert-not-reported\tjs_alert count=%s != 1\n' "$(cnt 'PROBE js_alert ')"; return 0
+      fi
+      if ! has "$alert_exact"; then
+        printf 'FAIL\talert-mismatch\texpected: %s\n' "$alert_exact"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_confirm ')" -ne 2 ]; then
+        printf 'FAIL\tdialog-call-count\tjs_confirm count=%s != 2\n' "$(cnt 'PROBE js_confirm ')"; return 0
+      fi
+      if ! has "$yes_exact"; then
+        printf 'FAIL\tconfirm-action-mismatch\texpected: %s\n' "$yes_exact"; return 0
+      fi
+      if ! has "$no_exact"; then
+        printf 'FAIL\tconfirm-cancel-mismatch\texpected: %s\n' "$no_exact"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_prompt ')" -ne 2 ]; then
+        printf 'FAIL\tprompt-not-reported\texpected 2 PROBE js_prompt lines (confirm + cancel), got %s\n' "$(cnt 'PROBE js_prompt ')"; return 0
+      fi
+      if ! has "$prompt_confirm_exact"; then
+        printf 'FAIL\tprompt-mismatch\texpected: %s\n' "$prompt_confirm_exact"; return 0
+      fi
+      if ! has "$prompt_cancel_exact"; then
+        printf 'FAIL\tprompt-cancel-mismatch\texpected: %s\n' "$prompt_cancel_exact"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_return type=alert return=false')" -ne 1 ]; then
+        printf 'FAIL\treturn-false-not-reported\tjs_return alert count=%s != 1\n' "$(cnt 'PROBE js_return type=alert return=false')"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_return type=confirm return=false')" -ne 2 ]; then
+        printf 'FAIL\treturn-false-not-reported\tjs_return confirm count=%s != 2\n' "$(cnt 'PROBE js_return type=confirm return=false')"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_return type=prompt return=false')" -ne 2 ]; then
+        printf 'FAIL\treturn-false-not-reported\tjs_return prompt count=%s != 2\n' "$(cnt 'PROBE js_return type=prompt return=false')"; return 0
+      fi
+      if ! has "PROBE page_finished url=$EXPECT_URL"; then
+        printf 'FAIL\tpage-not-finished\tno PROBE page_finished url=%s\n' "$EXPECT_URL"; return 0
+      fi
+      if [ "$(cnt 'PROBE js_result ')" -lt 1 ]; then
+        printf 'FAIL\tresult-not-reported\tno PROBE js_result line\n'; return 0
+      fi
+      if [ "$(cnt 'PROBE js_result ')" -gt 1 ]; then
+        printf 'FAIL\tdialog-call-count\tjs_result count=%s != 1\n' "$(cnt 'PROBE js_result ')"; return 0
+      fi
+      if ! has "$unhandled_exact"; then
+        printf 'FAIL\tresult-mismatch\texpected: %s\n' "$unhandled_exact"; return 0
+      fi
+      printf 'PASS\tfalseclient-cancelled-ok\tcallbacks invoked and returned false; alert dismissed and confirm/prompt cancelled/null\n'
+      ;;
     dialog-blank)
       if [ "$started" != 1 ] || [ "$cv" != 1 ] || ! has 'PROBE dialog_skipped (negative control)'; then
         printf 'FAIL\tno-probe-output\tmissing negative-control markers\n'; return 0
@@ -264,6 +315,7 @@ arm_contract() { # $1=arm $2=verdict $3=reason；stdout=ok|mismatch
     dialog-fixed)     { [ "$2" = PASS ] && [ "$3" = webview-dialogs-ok ]; } && echo ok || echo mismatch ;;
     dialog-blank)     { [ "$2" = FAIL ] && [ "$3" = negative-control-blank ]; } && echo ok || echo mismatch ;;
     dialog-unhandled) { [ "$2" = PASS ] && [ "$3" = unhandled-dismissed-ok ]; } && echo ok || echo mismatch ;;
+    dialog-falseclient) { [ "$2" = PASS ] && [ "$3" = falseclient-cancelled-ok ]; } && echo ok || echo mismatch ;;
     *) echo mismatch ;;
   esac
 }
@@ -275,17 +327,20 @@ arm_apk() { # $1=arm；stdout=apk 路径
     dialog-fixed)    printf '%s' "$OUT/atl-dialog-probe.apk" ;;
     dialog-blank)    printf '%s' "$OUT/atl-dialog-blank.apk" ;;
     dialog-unhandled) printf '%s' "$OUT/atl-dialog-unhandled.apk" ;;
+    dialog-falseclient) printf '%s' "$OUT/atl-dialog-falseclient.apk" ;;
     *) return 1 ;;
   esac
 }
 # 单变量：baseline 与 fixed 同一枚 APK，只差 ATL 前缀（分别由未修/已修树构建出的三个产物）；
-# blank 换阴性对照 APK、同已修前缀；unhandled 换无 client 变体 APK、同已修前缀。
+# blank 换阴性对照 APK、同已修前缀；unhandled 换无 client 变体 APK、同已修前缀；
+# falseclient 换覆写回调但 return false 变体 APK、同已修前缀。
 arm_prefix() { # $1=arm；stdout=ATL 前缀路径
   case "$1" in
     dialog-baseline) printf '%s' "$OUT/prefix-base" ;;
     dialog-fixed)    printf '%s' "$PREFIX" ;;
     dialog-blank)    printf '%s' "$PREFIX" ;;
     dialog-unhandled) printf '%s' "$PREFIX" ;;
+    dialog-falseclient) printf '%s' "$PREFIX" ;;
     *) return 1 ;;
   esac
 }
@@ -367,6 +422,9 @@ do_build_prefix() {
     || die_env "基线前缀不像 ATL 前缀: $BASE_PREFIX"
   [ -d "$BASE_TREE/src/api-impl" ] || die_env "找不到基线 ATL 源树: $BASE_TREE"
   [ -f "$PATCH" ] || die_env "找不到补丁: $PATCH"
+  for pf in "$OUT/prefix-base" "$PREFIX"; do
+    [ -L "$pf" ] && die_env "拒绝写穿软链前缀: $pf（--build-prefix 不能指向只读历史前缀软链；请用新目录）"
+  done
   command -v meson >/dev/null || die_env "缺 meson"
   command -v ninja >/dev/null || die_env "缺 ninja"
   command -v git >/dev/null || die_env "缺 git"
@@ -440,12 +498,13 @@ do_build_prefix() {
 }
 
 # ---------- 构建：探针 APK ----------
-gen_probe_data() { # $1=probe|blank|unhandled $2=目录
-  local variant="$1" dir="$2" flag=true has_client=true
+gen_probe_data() { # $1=probe|blank|unhandled|falseclient $2=目录
+  local variant="$1" dir="$2" flag=true has_client=true return_false=false
   case "$variant" in
     probe) ;;
     blank) flag=false ;;
     unhandled) has_client=false ;;
+    falseclient) return_false=true ;;
     *) die_env "未知探针变体: $variant" ;;
   esac
   mkdir -p "$dir" || die_env "建不了 $dir"
@@ -455,11 +514,12 @@ package com.example.atldialogprobe;
 final class ProbeData {
 	static final boolean DO_DIALOG = $flag;
 	static final boolean HAS_CLIENT = $has_client;
+	static final boolean RETURN_FALSE = $return_false;
 }
 EOF
 }
 
-build_variant() { # $1=probe|blank|unhandled；stdout=apk 路径
+build_variant() { # $1=probe|blank|unhandled|falseclient；stdout=apk 路径
   local variant="$1"
   local work="$OUT/build/$variant"
   mkdir -p "$work/classes" || die_env "建不了 $work/classes"
@@ -490,6 +550,7 @@ build_variant() { # $1=probe|blank|unhandled；stdout=apk 路径
     probe) apk="$OUT/atl-dialog-probe.apk" ;;
     blank) apk="$OUT/atl-dialog-blank.apk" ;;
     unhandled) apk="$OUT/atl-dialog-unhandled.apk" ;;
+    falseclient) apk="$OUT/atl-dialog-falseclient.apk" ;;
     *) die_env "未知探针变体: $variant" ;;
   esac
   cp -f "$work/base.apk" "$apk" || die_env "拷 base.apk 失败"
@@ -502,7 +563,7 @@ build_variant() { # $1=probe|blank|unhandled；stdout=apk 路径
 do_build() {
   mkdir -p "$OUT" || die_env "建不了 $OUT"
   local v apks="" a
-  for v in probe blank unhandled; do
+  for v in probe blank unhandled falseclient; do
     a="$(build_variant "$v")" || exit 2
     apks="$apks $a"
   done
@@ -808,6 +869,74 @@ self_test() {
     "js_result url=atlprobe://dialog?yes=false&no=false&prompt=null&prompt_cancel_null=false"
   chk "unhandled prompt-cancel 非 null⇒result-mismatch" "FAIL	result-mismatch" "$(verdict_of "$tmp/unhandled-cancel-not-null.log" dialog-unhandled | cut -f1-2)"
 
+  # --- falseclient 臂：覆写回调但返回 false ⇒ 回调日志（含 return=false ×5）照出，结果同取消/null ---
+  local -a fc_lines=(
+    "onCreate do_dialog=true"
+    "content_view_set"
+    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL"
+    "js_return type=alert return=false"
+    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL"
+    "js_return type=confirm return=false"
+    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL"
+    "js_return type=confirm return=false"
+    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL"
+    "js_return type=prompt return=false"
+    "js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL"
+    "js_return type=prompt return=false"
+    "page_finished url=$EXPECT_URL"
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  )
+  mklog "$tmp/falseclient.log" "${fc_lines[@]}"
+  chk "falseclient 正例⇒PASS falseclient-cancelled-ok" "PASS	falseclient-cancelled-ok" "$(verdict_of "$tmp/falseclient.log" dialog-falseclient | cut -f1-2)"
+  # 去掉 js_return 行 ⇒ 判红（不能靠 unhandled 日志冒充返回 false 分支）
+  mklog "$tmp/fc-no-return.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" \
+    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" \
+    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
+    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL" \
+    "js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "falseclient 缺 js_return⇒return-false-not-reported" "FAIL	return-false-not-reported" "$(verdict_of "$tmp/fc-no-return.log" dialog-falseclient | cut -f1-2)"
+  # 回调日志缺失（无 client 日志）⇒ 判红
+  mklog "$tmp/fc-no-callbacks.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "falseclient 无回调日志⇒alert-not-reported" "FAIL	alert-not-reported" "$(verdict_of "$tmp/fc-no-callbacks.log" dialog-falseclient | cut -f1-2)"
+  # 结果带 confirm 值 ⇒ 判红（返回 false 必须按取消/null）
+  mklog "$tmp/fc-yes-true.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" "js_return type=alert return=false" \
+    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" "js_return type=confirm return=false" \
+    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" "js_return type=confirm return=false" \
+    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL" "js_return type=prompt return=false" \
+    "js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL" "js_return type=prompt return=false" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=atlprobe://dialog?yes=true&no=false&prompt=null&prompt_cancel_null=true"
+  chk "falseclient 结果非取消/null⇒result-mismatch" "FAIL	result-mismatch" "$(verdict_of "$tmp/fc-yes-true.log" dialog-falseclient | cut -f1-2)"
+  # 只有 1 条 js_return confirm（少一条）⇒ 判红
+  mklog "$tmp/fc-short-return.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" "js_return type=alert return=false" \
+    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" "js_return type=confirm return=false" \
+    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" \
+    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL" "js_return type=prompt return=false" \
+    "js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL" "js_return type=prompt return=false" \
+    "page_finished url=$EXPECT_URL" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "falseclient 缺一条 return=false⇒return-false-not-reported" "FAIL	return-false-not-reported" "$(verdict_of "$tmp/fc-short-return.log" dialog-falseclient | cut -f1-2)"
+  mklog "$tmp/fc-nopage.log" \
+    "onCreate do_dialog=true" "content_view_set" \
+    "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL" "js_return type=alert return=false" \
+    "js_confirm msg=$EXPECT_YES action=confirm url=$EXPECT_URL" "js_return type=confirm return=false" \
+    "js_confirm msg=$EXPECT_NO action=cancel url=$EXPECT_URL" "js_return type=confirm return=false" \
+    "js_prompt msg=$EXPECT_PROMPT default=$EXPECT_DEFAULT action=confirm url=$EXPECT_URL" "js_return type=prompt return=false" \
+    "js_prompt msg=$EXPECT_PROMPT_CANCEL default=$EXPECT_DEFAULT2 action=cancel url=$EXPECT_URL" "js_return type=prompt return=false" \
+    "js_result url=$EXPECT_UNHANDLED_RESULT"
+  chk "falseclient 无 page_finished⇒page-not-finished" "FAIL	page-not-finished" "$(verdict_of "$tmp/fc-nopage.log" dialog-falseclient | cut -f1-2)"
+
   # --- baseline 臂：未修前缀若竟有 js_* 行 ⇒ 单变量前提破了（判红给证据，不是当成 PASS）---
   mklog "$tmp/base-js.log" "onCreate do_dialog=true" "content_view_set" \
     "js_alert msg=$EXPECT_ALERT url=$EXPECT_URL"
@@ -831,10 +960,12 @@ self_test() {
   chk "契约 blank PASS 错配" "mismatch" "$(arm_contract dialog-blank PASS criterion-vacuous)"
   chk "契约 unhandled PASS/unhandled-dismissed-ok" "ok" "$(arm_contract dialog-unhandled PASS unhandled-dismissed-ok)"
   chk "契约 unhandled FAIL 错配" "mismatch" "$(arm_contract dialog-unhandled FAIL result-mismatch)"
+  chk "契约 falseclient PASS/falseclient-cancelled-ok" "ok" "$(arm_contract dialog-falseclient PASS falseclient-cancelled-ok)"
+  chk "契约 falseclient FAIL 错配" "mismatch" "$(arm_contract dialog-falseclient FAIL result-mismatch)"
   chk "契约 未知臂" "mismatch" "$(arm_contract bogus PASS webview-dialogs-ok)"
   chk "契约 fixed PASS/alert-mismatch 错配" "mismatch" "$(arm_contract dialog-fixed PASS alert-mismatch)"
 
-  # --- 单变量结构：baseline 与 fixed 同一枚 APK、前缀不同；blank/unhandled 同已修前缀、APK 不同；四臂 env 相同 ---
+  # --- 单变量结构：baseline 与 fixed 同一枚 APK、前缀不同；blank/unhandled/falseclient 同已修前缀、APK 不同；五臂 env 相同 ---
   chk "baseline/fixed 同一枚 APK" "$(basename "$(arm_apk dialog-baseline)")" "$(basename "$(arm_apk dialog-fixed)")"
   a="$(basename "$(arm_apk dialog-baseline)")"; b="$(basename "$(arm_apk dialog-blank)")"
   [ "$a" != "$b" ] && d=ok || d=bad
@@ -846,10 +977,14 @@ self_test() {
   chk "baseline 用未修对照前缀（*/prefix-base）" "ok" "$d"
   chk "fixed/blank 同一已修前缀" "$(arm_prefix dialog-fixed)" "$(arm_prefix dialog-blank)"
   chk "fixed/unhandled 同一已修前缀" "$(arm_prefix dialog-fixed)" "$(arm_prefix dialog-unhandled)"
+  chk "fixed/falseclient 同一已修前缀" "$(arm_prefix dialog-fixed)" "$(arm_prefix dialog-falseclient)"
   a="$(basename "$(arm_apk dialog-baseline)")"; b="$(basename "$(arm_apk dialog-unhandled)")"
   [ "$a" != "$b" ] && d=ok || d=bad
   chk "unhandled 与 probe 是不同 APK" "ok" "$d"
-  chk "四臂夹具 env 完全相同" "ok" "$( [ "$(arm_env dialog-baseline)" = "$(arm_env dialog-fixed)" ] && [ "$(arm_env dialog-fixed)" = "$(arm_env dialog-blank)" ] && [ "$(arm_env dialog-blank)" = "$(arm_env dialog-unhandled)" ] && echo ok || echo bad )"
+  a="$(basename "$(arm_apk dialog-baseline)")"; b="$(basename "$(arm_apk dialog-falseclient)")"
+  [ "$a" != "$b" ] && d=ok || d=bad
+  chk "falseclient 与 probe 是不同 APK" "ok" "$d"
+  chk "五臂夹具 env 完全相同" "ok" "$( [ "$(arm_env dialog-baseline)" = "$(arm_env dialog-fixed)" ] && [ "$(arm_env dialog-fixed)" = "$(arm_env dialog-blank)" ] && [ "$(arm_env dialog-blank)" = "$(arm_env dialog-unhandled)" ] && [ "$(arm_env dialog-unhandled)" = "$(arm_env dialog-falseclient)" ] && echo ok || echo bad )"
   case "$(arm_env dialog-fixed)" in
     *WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1*ATL_UGLY_ENABLE_WEBVIEW=1*) d=ok ;;
     *) d=bad ;;

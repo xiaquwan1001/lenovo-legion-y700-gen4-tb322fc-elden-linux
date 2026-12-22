@@ -20,12 +20,14 @@ import android.webkit.WebViewClient;
  * 未修前缀上 WebView 没有 script-dialog 通路，WebKit 走它自己的默认对话框（无头环境里会阻塞
  * 首个对话框），因此 PROBE 里只有 onCreate/content_view_set，没有任何 js_* 行。
  *
- * 同一份源码编出三种变体，差别在 ProbeData.DO_DIALOG / ProbeData.HAS_CLIENT：
- *   probe     (DO_DIALOG=true,  HAS_CLIENT=true)  = 装 WebChromeClient + 加载带对话框的页面
- *   blank     (DO_DIALOG=false, HAS_CLIENT=true)  = 只建 WebView 不加载（阴性对照：必须没有任何 js_* 标记，
+ * 同一份源码编出四种变体，差别在 ProbeData.DO_DIALOG / ProbeData.HAS_CLIENT / ProbeData.RETURN_FALSE：
+ *   probe       (true, true, false)  = 装 WebChromeClient（回调确认/取消并返回 true）+ 加载带对话框的页面
+ *   blank       (false, true, false) = 只建 WebView 不加载（阴性对照：必须没有任何 js_* 标记，
  *                     否则说明判据能被非回调路径满足 ⇒ 判据没有牙）
- *   unhandled (DO_DIALOG=true,  HAS_CLIENT=false) = 不装 WebChromeClient 但加载页面（未处理分支：
+ *   unhandled   (true, false, false) = 不装 WebChromeClient 但加载页面（无 client 分支：
  *                     页面不得阻塞、无任何 js_* 回调日志、alert 被关闭 / confirm 与 prompt 按取消/null）
+ *   falseclient (true, true, true)   = 装 WebChromeClient、覆写三个回调但返回 false（client 返回 false 分支：
+ *                     回调日志照出 + js_return return=false ×5，页面不阻塞、结果同取消/null）
  *
  * 标记（外部夹具按行解析，前缀固定 "PROBE "）：
  *   PROBE onCreate do_dialog=...
@@ -35,6 +37,7 @@ import android.webkit.WebViewClient;
  *   PROBE js_alert msg=... url=...
  *   PROBE js_confirm msg=... action=confirm|cancel url=...
  *   PROBE js_prompt msg=... default=... action=confirm|cancel url=...
+ *   PROBE js_return type=alert|confirm|prompt return=false
  *   PROBE js_result url=atlprobe://dialog?...
  *   PROBE dialog_skipped (negative control)
  */
@@ -71,6 +74,10 @@ public class DialogProbeActivity extends Activity {
 				@Override
 				public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
 					p("js_alert msg=" + message + " url=" + url);
+					if (ProbeData.RETURN_FALSE) {
+						p("js_return type=alert return=false");
+						return false;
+					}
 					result.confirm();
 					return true;
 				}
@@ -79,6 +86,10 @@ public class DialogProbeActivity extends Activity {
 				public boolean onJsConfirm(WebView view, String url, String message, JsResult result) {
 					boolean yes = message != null && message.endsWith("-YES");
 					p("js_confirm msg=" + message + " action=" + (yes ? "confirm" : "cancel") + " url=" + url);
+					if (ProbeData.RETURN_FALSE) {
+						p("js_return type=confirm return=false");
+						return false;
+					}
 					if (yes)
 						result.confirm();
 					else
@@ -90,6 +101,10 @@ public class DialogProbeActivity extends Activity {
 				public boolean onJsPrompt(WebView view, String url, String message, String defaultValue, JsPromptResult result) {
 					boolean cancel = message != null && message.endsWith("-CANCEL");
 					p("js_prompt msg=" + message + " default=" + defaultValue + " action=" + (cancel ? "cancel" : "confirm") + " url=" + url);
+					if (ProbeData.RETURN_FALSE) {
+						p("js_return type=prompt return=false");
+						return false;
+					}
 					if (cancel)
 						result.cancel();
 					else

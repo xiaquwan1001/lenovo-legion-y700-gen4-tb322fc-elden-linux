@@ -11,7 +11,7 @@
 |---|---|
 | `0001-webchrome-js-dialogs.patch` | 主补丁：6 文件 +120/−0（r127 基线；含投递时 clang-format 修正）。`git apply --check` rc=0 |
 | `0002-webview-async-jsdialog.patch` | r135 增补：异步 JsResult（分片嵌套 GMainLoop，30 s 超时）+ JsResult/JsPromptResult first-wins（4 文件；已作为 !379 第二 commit 投递 Draft）。`patch -p1 --dry-run` 对 r127 基线 rc=0 |
-| `probe/AndroidManifest.xml`、`probe/java/com/example/atldialogprobe/DialogProbeActivity.java` | 判据探针（`ProbeData.DO_DIALOG` / `HAS_CLIENT` 三个变体：probe / blank / unhandled） |
+| `probe/AndroidManifest.xml`、`probe/java/com/example/atldialogprobe/DialogProbeActivity.java` | 判据探针（`ProbeData.DO_DIALOG` / `HAS_CLIENT` / `RETURN_FALSE` 四个变体：probe / blank / unhandled / falseclient） |
 | `upstream/` | 面对上游 master `2db81583` 的干净补丁 + commit message + 已投 MR 描述 + 查重/现查记录 + `SENT.md`（MR `!379`） |
 
 ## 补了什么（矩阵行 9 WebView 余项：r121 §6.1 / r127 §6 列出的 `onJsAlert/onJsConfirm/onJsPrompt`）
@@ -64,25 +64,30 @@ document.location = 'atlprobe://dialog?yes=..&no=..&prompt=..&prompt_cancel_null
 
 `WebViewClient.shouldOverrideUrlLoading` 拦下 `atlprobe://` 并打 `PROBE js_result url=...`，
 因此同时验证 **回调被调 + 默认值/URL 传参 + confirm/prompt(确认与取消)返回值回到 JS**。
-三变体只差 `ProbeData.DO_DIALOG` / `HAS_CLIENT`：
-- `probe`（true/true）= 装 client + 加载页面；
-- `blank`（false/true）= 只建 WebView（阴性对照）；
-- `unhandled`（true/false）= 不装 WebChromeClient 但加载页面（无 client 分支：页面不阻塞、无 js_* 回调日志、
-alert 被关闭 / confirm 与 prompt 按取消/null，期望 `PASS unhandled-dismissed-ok`）。
+四变体只差 `ProbeData.DO_DIALOG` / `HAS_CLIENT` / `RETURN_FALSE`：
+- `probe`（true/true/false）= 装 client（回调确认/取消并 `return true`）+ 加载页面；
+- `blank`（false/true/false）= 只建 WebView（阴性对照）；
+- `unhandled`（true/false/false）= 不装 WebChromeClient 但加载页面（无 client 分支：页面不阻塞、无 js_* 回调日志、
+alert 被关闭 / confirm 与 prompt 按取消/null，期望 `PASS unhandled-dismissed-ok`）；
+- `falseclient`（true/true/true）= 装 WebChromeClient 并覆写三个回调但 `return false`（client 返回 false 分支：
+  回调日志照出 + `js_return type=... return=false` ×5，页面不阻塞、结果同取消/null，期望 `PASS falseclient-cancelled-ok`）。
 
 标记：`PROBE onCreate do_dialog=...`、`PROBE content_view_set`、`PROBE js_alert/...`、`PROBE js_confirm/...`、
-`PROBE js_prompt/... action=confirm|cancel ...`、`PROBE page_finished url=...`、`PROBE js_result url=...`、`PROBE dialog_skipped (negative control)`。
+`PROBE js_prompt/... action=confirm|cancel ...`、`PROBE js_return type=alert|confirm|prompt return=false`、
+`PROBE page_finished url=...`、`PROBE js_result url=...`、`PROBE dialog_skipped (negative control)`。
 （`DialogProbeActivity` 里 `onPageStarted` 仍用 API 35 的 3 参 `@Override`，而 ATL 的 `WebViewClient` 走 2 参
 `onPageStarted(WebView,String)` ⇒ 实测日志里不出现 `page_started` 行；判据不依赖它。
 P2-2 前的探针源与 2026-12-21 已跑 APK 逐字节一致；P2-2 已加 prompt 取消与 unhandled 变体并重编到
-`device/out/atl-webview-dialogs-p2-20261222/`，不覆盖历史 `device/out/atl-webview-dialogs-20261221/`。）
+`device/out/atl-webview-dialogs-p2-20261222/`；后续轮补 `falseclient` 变体并五臂重编/重跑到
+`device/out/atl-webview-dialogs-falseclient-20261222/`（`--self-test` 78/78），均不覆盖历史
+`device/out/atl-webview-dialogs-20261221/`。）
 
 ## 形态 / 上游判词
 
 - 通用 API 面补齐（无平台/产品特例）；WebKitGTK 6.0 的 `script-dialog` 是一等信号；`JsResult` / `JsPromptResult` /
   三个回调签名与 `android.jar` API 35 同形 ⇒ 技术上**该提**。
-- 按 **r133 §5** 新规（不再以「填能力矩阵」为由提 MR，候选须有**真实 APK 卡点 + 前后判据**）：本件已有自写探针三臂
-  （68/68）**加上 2026-12-22 补的真实第三方 APK 卡点**（Accelerrace `org.asafonov.accelerace` v0.12，sha256
+- 按 **r133 §5** 新规（不再以「填能力矩阵」为由提 MR，候选须有**真实 APK 卡点 + 前后判据**）：本件已有自写探针五臂
+  （78/78）**加上 2026-12-22 补的真实第三方 APK 卡点**（Accelerrace `org.asafonov.accelerace` v0.12，sha256
   `fe705a15…`；未修 `FAIL/dialog-callbacks-missing` ↔ 已修 `PASS/webview-dialogs-ok`；宿主 vscreen、**未上机**），
   判据脚本 `atl/scripts/atl-webview-dialogs-real-apk.sh`（`--self-test` 32/32），详报
   `atl/reports/atl-webview-dialogs-real-apk-20261222.md`；上游草案**仍未外发**（外发门未过），见 `upstream/README.md`。
@@ -111,8 +116,8 @@ export ATL_DIALOG_OUT=$HIST/device/out/atl-webview-dialogs-replay-20261222   # �
 export ATL_ART_OUT=$HIST/device/out/atl-20261204/src/art_standalone/out/host/linux-x86
 export ATL_DIALOG_BASE_TREE=$HIST/device/out/atl-webview-state-r127-20261217/src/android_translation_layer
 export ATL_DIALOG_BASE_PREFIX=$HIST/device/out/atl-webview-state-r127-20261217/prefix
-bash atl/scripts/atl-webview-dialogs.sh --self-test                                     # 68/68
+bash atl/scripts/atl-webview-dialogs.sh --self-test                                     # 78/78
 timeout -k 20 900 bash atl/scripts/atl-webview-dialogs.sh --build-prefix                # 同树先后构建未修/已修前缀
-timeout -k 20 300 bash atl/scripts/atl-webview-dialogs.sh --build                       # 三枚探针 APK
-ATL_HOST_DISPLAY=:1 timeout -k 20 600 bash atl/scripts/atl-webview-dialogs.sh --run -t 40   # 四臂 → rc=0
+timeout -k 20 300 bash atl/scripts/atl-webview-dialogs.sh --build                       # 四枚探针 APK
+ATL_HOST_DISPLAY=:1 timeout -k 20 600 bash atl/scripts/atl-webview-dialogs.sh --run -t 40   # 五臂 → rc=0
 ```
