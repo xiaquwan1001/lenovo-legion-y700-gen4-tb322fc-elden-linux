@@ -1,0 +1,6 @@
+dedup check for reply on existing aw88461 binding thread (2026-12-22)
+state=all; 全历史 / all-time
+同义词 (synonyms): awinic,sync-flag / aw88461 phase sync / aw88395 constraints
+scope: kernel-mail issue/thread + MR/pull patchwork series 1249172
+lore-search "awinic,aw88395: drop unneeded AW88461 constraints" -> existing v2 thread only
+patchwork series 1249172 state=new (no duplicate series; reply attaches to thread)

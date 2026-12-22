@@ -1,0 +1,13 @@
+aw88461 v3 binding semantics after 0001 fix — 2026-12-22 UTC
+tree: /tmp/aw88461-v3-amtest (base f8943fa8851c + series 0001..0011, HEAD tree 1113c0a3494781281811f84b506680264011cd32)
+schema: /tmp/aw88461-v3-build/Documentation/devicetree/bindings/processed-schema.json
+
+dtb nodes:
+- amp-ok: awinic,aw88461, reg 0x34, #sound-dai-cells, awinic,audio-channel, dvdd-supply
+  => 0 diagnostics (reset-gpios / firmware-name / sync-flag all optional/accepted as intended)
+- amp-sync: awinic,aw88461 + awinic,sync-flag
+  => aw88461-sem.dtb: amp-sync (awinic,aw88461): False schema does not allow True
+- amp-88395-dvdd: awinic,aw88395 + dvdd-supply
+  => aw88461-sem.dtb: amp-88395-dvdd (awinic,aw88395): False schema does not allow [[1]]
+- amp-88261-nodvdd: awinic,aw88261 without dvdd-supply
+  => aw88461-sem.dtb: amp-88261-nodvdd (awinic,aw88261): 'dvdd-supply' is a required property

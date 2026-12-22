@@ -1,9 +1,12 @@
-# aw88461 v3 —— 可发件备料（cover + 11 枚；**未投递、未申请批准**）
+# aw88461 v3 —— 已发件记录（cover + 11 枚；**2026-12-22 已投递**，见 `SENT.md`）
 
-> 状态（2026-12-21）：处理了 2026-12-20 的 v2 实发系列收到的 3 封 sashiko 机器人评审
-> （MIDs `sashiko-outbox-280069/280074/280078@kernel.org`，1 Medium + 2 Low），
-> 产出完整 v3 系列并在基线 `f8943fa8851c` 上过 G1–G9 本地门。
-> 分诊报告 = `kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md`。
+> 状态（2026-12-22）：**已发**（12/12 `Result: 250`；lore 12/12 在档；Krzysztof 回信已发并在档，见 `SENT.md`）。
+> 处理了 v2 收到的 3 封 sashiko 评审（MIDs
+> `sashiko-outbox-280069/280074/280078@kernel.org`，1 Medium + 2 Low）与 Krzysztof
+> Kozlowski 2026-12-22 对 v2 01/11 的真人评审（MID
+> `<20261222-gay-tarsier-of-effort-6d988b@quoll>`，seq 16445）；0001 已按评审
+> 恢复 `awinic,sync-flag: false`。已在基线 `f8943fa8851c` 上重跑本地门。
+> 分诊报告 = `kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md`（K1 节）。
 > v2 实发原件保留在 `kernel/audio/drafts/aw88461-v2-20261220/`，未动。
 
 ## 1. v3 相对 v2 改了什么（逐条对 3 封评审）
@@ -14,19 +17,21 @@
 | M280078 Low：probe 无 reset 仍 `devm_add_action_or_reset()` 空回调 + 睡 3.0–3.7 ms | 0003 | 成立 | 新增 `aw88461_hw_reset()` 无 reset 早退（跳过脉冲与两次延迟）；devm 复位动作仅在 `amp->reset` 存在时注册；probe 改调 helper |
 | M280074 Low：0006 缺 `Fixes: e316e097ee60` | 0006 | 成立 | 0006 补 `Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")` |
 | M280069 Low：`enum aw88461_delay_us` 的 `AW88461_1000_US` 式命名只表时长、不表用途；`usleep_range()` 留有裸 `+200/+500` slack | 0007 | 成立 | 改为按步骤命名（`AW88461_MUTE_DELAY_US`、`AW88461_PLL_LOCK_TIMEOUT_US`、`AW88461_READY_TIMEOUT_US`、`AW88461_POLL_INTERVAL_US` 等 12 个），slack 也具名（`AW88461_DELAY_SLACK_US` 等 4 个）；**数值不变** |
+| Krzk 2026-12-22（v2 01/11）：接受删 `reset-gpios`/`firmware-name` 必填；质疑「`awinic,sync-flag` 是 driver capability 所以放行」的写法，认为错误属性不应扩散到新设备 | 0001 | **成立（评审口径正确）** | 0001 恢复 `awinic,sync-flag: false`（保持 AW88461 约束既有状态），提交信息改为「The AW88461 has no phase-sync input, so keep rejecting awinic,sync-flag for it」；只保留 reset-gpios/firmware-name 可选与 dvdd-supply 修正 |
 
 排序/形态不变：cover + 11 枚，fixes 先行（0001–0005）、cleanups 之后（0006–0011）。
-0001（dt-bindings）分仓后原只存在 `kernel/dts/drafts/aw88461-v2-20261220/series/`，
-本目录按「v3 自包含」复制一份进 `series/`（字节与 v2 相同，SHA256SUMS.series 已记）。
+0001（dt-bindings）在 v2 后按 Krzk 2026-12-22 评审修正，已不再等同 v2 原件；
+工作树分支 `aw88461-v3-20261221`，base `f8943fa8851c` + 11 commit。
 
-## 2. 本地门（2026-12-21 现跑，读数原样）
+## 2. 本地门（2026-12-22 修正 0001 后现跑，读数原样）
 
 | 门 | 命令 | 读数 |
 |---|---|---|
-| G1 正向落地 | fresh worktree @ `f8943fa8851c`，`git am --keep-cr series/0001..0011`（绝对路径） | **rc=0**，11 个 commit；落地 `HEAD^{tree}=c217a5d46f063d81106bd85ec6400bc5276ee4a0`，与备料分支 `aw88461-v3-20261221` 逐字节相同 |
+| G1 正向落地 | fresh worktree @ `f8943fa8851c`，`git am --keep-cr series/0001..0011`（绝对路径） | **rc=0**，11 个 commit；落地 `HEAD^{tree}=1113c0a3494781281811f84b506680264011cd32`，与备料分支 `aw88461-v3-20261221` 逐字节相同 |
 | G2 checkpatch | `perl <base>/scripts/checkpatch.pl --strict --no-tree --ignore=UNKNOWN_COMMIT_ID <绝对路径每封>` | **12/12 `0 errors, 0 warnings, 0 checks`**。裸跑（不加 `--ignore`）时 0001/0002/0003/0004/0006 各 1 条 `WARNING: Unknown commit id`（`2f1e8c7f7cd3`/`e316e097ee60` 在 broonie/sound for-7.5，本地浅代理树无对象，属预期）；负对照：在 0003 加一个行尾空格后同命令报 `ERROR: trailing whitespace`（证明 `--ignore` 只放过该已知项） |
 | G3 编译 W=1 | `make O=/tmp/aw88461-v3-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig` + `-m SND_SOC_AW88461`；`make ... W=1 sound/soc/codecs/aw88461.o` | **rc=0**，`CC [M] sound/soc/codecs/aw88461.o`，日志零 `warning:`/`error:` |
 | G4 dt_binding_check | `PATH=~/.local/bin:$PATH make ... dt_binding_check DT_SCHEMA_FILES=Documentation/devicetree/bindings/sound/awinic,aw88395.yaml` | **rc=0**（SCHEMA/CHKDT/LINT/STYLE/DTEX/DTC 全过） |
+| G4b binding 语义（0001 修正后） | `dt-validate -s processed-schema.json -l awinic,aw88395` 对 4 节点合成 DTB | **3 条预期诊断**：`amp-sync (awinic,aw88461)` → `False schema does not allow True`；`amp-88395-dvdd` → dvdd 被拒；`amp-88261-nodvdd` → 缺必填；`amp-ok (aw88461 无 reset/firmware/sync-flag，带 dvdd)` **0 条诊断**（证明恢复的 sync-flag 约束真生效，且接受的放宽未被误伤） |
 | G5 提交信息 | `python3 kernel/upstream/scripts/msg-style-check.py series/` | **12/12 GREEN**（`VERDICT: GREEN`，cover 3 段） |
 | G6 SoB | 每封首个 `---` 前 `grep -c '^Signed-off-by:'` | 12/12 = **1** |
 | G7 AI 披露 | 披露行在首个 `---` 之下 | 12/12 ✓（cover 47→48；单封同 v2 结构） |
@@ -48,7 +53,7 @@
 ## 3. 频率/日期准备（真源 `kernel/upstream/versions/send-log.tsv`）
 
 - v2 实发：2026-12-20T03:05:39Z，族键 `family:aw88461-followup`。
-- **最早可发**：`2026-12-22T03:05:39Z` 之后（同族两版间隔 ≥2 天）。
+- **最早可发**：`2026-12-22T03:05:39Z` 之后（同族两版间隔 ≥2 天）；**2026-12-22 当日现跑频率门再判**。
 - 2026-12-21 日层：**BLOCKED** 3 键（`devicetree@vger` / `linux-kernel@vger` / `kernel.org`，
   由 2026-12-21T08:13:50Z `elden-dts-v13-20261209` 占；见 `logs/rate-checks-20261221.txt`）。
 - 2026-12-22 `--no-pace`：**9 键全 clear**（含 `linux-sound@vger` 窗口 7 天 1/2）。
@@ -59,7 +64,8 @@
   `PATCH_VERSION=3` 供门校验 `[PATCH v3`）。
 - 发当日仍须现跑：`kernel/upstream/scripts/send-gate.sh check --series kernel/audio/drafts/aw88461-v3-20261221
   --base f8943fa8851c --tree <干净 worktree>` → `request` → 用户 `approve` → `status` → `send`（`--yes` 才真发）。
-  发前须由用户二次核对（外发审批闸）；本备料不碰设备、不外发、不 commit/push。
+  用户 2026-12-22 已口头授权「修改以后可以发送。今日可发」，仍须按流程写 receipt/approval 台账。
+  回信草稿 = `reply-krzk-20261222.txt`；发前过 `upstream-gate` / `msg-style-check --reply` / `mail-style-audit`。
 
 ## 4. 指针
 

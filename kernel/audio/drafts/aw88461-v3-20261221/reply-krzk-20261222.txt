@@ -1,0 +1,23 @@
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: broonie@kernel.org, marco_giunta@outlook.it, lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 01/11] ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+In-Reply-To: <20261222-gay-tarsier-of-effort-6d988b@quoll>
+References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn> <20261220030550.1032198-2-xiaqinghuan@mail.ustc.edu.cn> <20261222-gay-tarsier-of-effort-6d988b@quoll>
+
+*** AI-assistance disclosure ***
+This reply was prepared with an LLM coding assistant; I checked the cited
+driver and binding files in the tree, and the decisions and any errors are mine.
+
+The sync-flag rationale was wrong: awinic,sync-flag describes a hardware
+phase-sync input that the AW88461 does not have.  Only aw88261.c:1266,
+aw88081.c:1053 and aw88166.c:1719 parse it; aw88461.c does not, and it
+should not be allowed to spread to a new device.
+
+I restored the awinic,sync-flag: false constraint for aw88461 and kept
+only the reset-gpios/firmware-name drops and the dvdd-supply fix in that
+patch; the corrected series is now sent as v3.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+Regards,
+Qianhui Xu

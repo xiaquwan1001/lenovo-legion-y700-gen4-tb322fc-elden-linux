@@ -2,15 +2,15 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-21T12:29:32Z",
+ "generated_at": "2026-12-22T12:31:51Z",
  "profile": "y700-kernel",
  "channel": "kernel-mail",
  "kind": "patch",
  "repo": "",
- "series": "/home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-v14-20261221",
- "series_sha256": "d2eb7b0c0044c32e57ca5626dcc3df2c8fe7c9356611f31dbc4a2a05549fa31f",
- "inputs_sha256": "d2eb7b0c0044c32e57ca5626dcc3df2c8fe7c9356611f31dbc4a2a05549fa31f",
- "ttl_until": "2026-12-22T12:29:32Z",
+ "series": "/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221",
+ "series_sha256": "fb5990a1ed5474cb83165cccdaf615328e679894296e06625c92ed41aed5e8f1",
+ "inputs_sha256": "fb5990a1ed5474cb83165cccdaf615328e679894296e06625c92ed41aed5e8f1",
+ "ttl_until": "2026-12-23T12:31:51Z",
  "strict": false,
  "backends": {
   "msg_style": {
@@ -37,7 +37,7 @@
  "rc": 0,
  "exit_style": "cpg",
  "counts": {
-  "pass": 2,
+  "pass": 14,
   "warn": 1,
   "fail": 0,
   "skip": 0
@@ -46,12 +46,72 @@
   {
    "id": "K1",
    "level": "PASS",
-   "msg": "msg-style 绿 v14-0001-arm64-dts-qcom-sm8750-lenovo-elden-enable-iris-video.patch"
+   "msg": "msg-style 绿 0000-cover-letter.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch"
   },
   {
    "id": "K2",
    "level": "WARN",
    "msg": "clean-check 仅 WARN（narr 缺项；不判红）"
+  },
+  {
+   "id": "U23",
+   "level": "PASS",
+   "msg": "多枚系列有 cover（12 枚）"
   },
   {
    "id": "U10",

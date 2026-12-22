@@ -1,0 +1,38 @@
+aw88461 v3 local gates after 0001 fix (Krzysztof review 2026-12-22) — 2026-12-22T12:22Z
+worktree: kernel/cache/trees/active/aw88461-v3-20261221 (branch aw88461-v3-20261221)
+base: f8943fa8851c (sound-for-7.5 proxy: broonie/sound for-7.5 + 2f1e8c7f7cd3 + e316e097ee60)
+worktree HEAD: bce179b6acdc (tree 1113c0a3494781281811f84b506680264011cd32)
+
+G1 git am (fresh detached worktree /tmp/aw88461-v3-amtest @ f8943fa8851c):
+  series/0001..0011 with `git am --keep-cr` -> rc=0, 11 commits
+  HEAD^{tree}=1113c0a3494781281811f84b506680264011cd32 == branch HEAD^{tree}
+
+G2 checkpatch --strict (--no-tree --ignore=UNKNOWN_COMMIT_ID):
+  11 patches (0001..0011) -> 11/11 total: 0 errors, 0 warnings, 0 checks
+  (cover 0000 is not a patch; prior 12/12 included cover check? 0000 passed msg-style.)
+
+G3 W=1 compile:
+  make O=/tmp/aw88461-v3-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig
+  scripts/config --file ... -m SND_SOC_AW88461; olddefconfig
+  make ... W=1 sound/soc/codecs/aw88461.o -> rc=0, CC [M] sound/soc/codecs/aw88461.o
+  grep warning:/error: build log -> 0 hits
+
+G4 dt_binding_check:
+  PATH=$HOME/.local/bin:$PATH make O=/tmp/aw88461-v3-build ARCH=arm64 ... dt_binding_check \
+    DT_SCHEMA_FILES=Documentation/devicetree/bindings/sound/awinic,aw88395.yaml -> rc=0
+
+G4b binding semantics (4-node synthetic DTB, dt-validate -l awinic,aw88395):
+  amp-ok (aw88461, no reset/firmware/sync-flag, dvdd) -> 0 diagnostics
+  amp-sync (aw88461 + sync-flag) -> False schema does not allow True
+  amp-88395-dvdd -> False schema does not allow [[1]]
+  amp-88261-nodvdd -> 'dvdd-supply' is a required property
+  raw log = logs/binding-semantics-20261222.txt
+
+G5 msg-style-check.py series/ -> 12/12 OK, VERDICT: GREEN
+G5b reply: msg-style-check --reply reply-krzk-20261222.txt -> GREEN (10 own lines)
+    mail-style-audit --thread <seq 16445> reply-krzk-20261222.txt -> GREEN (M4 removed)
+    mail-draft-check -> OK (RFC 12 recipients)
+G6 SoB per patch (before first ---): 12/12 = 1
+G7 AI-assistance disclosure line > first --- line: 12/12 OK
+G8 non-ASCII bytes in series/0*.patch: 0
+G9 git mailinfo per patch: 12/12 extracted Author/Email/Subject/Date

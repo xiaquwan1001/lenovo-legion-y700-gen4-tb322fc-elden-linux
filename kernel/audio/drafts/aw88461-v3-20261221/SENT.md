@@ -1,0 +1,33 @@
+# aw88461 v3 实发记录（2026-12-22）
+
+- 系列：`aw88461-followup-v3-20261221`（目录 `kernel/audio/drafts/aw88461-v3-20261221/`，cover + 11 枚 = 12 封）
+- 发送时间：**2026-12-22T12:32:13Z**（邮件 Date 20:32:02 +0800；send-gate `send --yes`；12/12 `Result: 250`）
+- Message-ID（首/末）：
+  - cover：`<20261222123213.1311302-1-xiaqinghuan@mail.ustc.edu.cn>`
+  - 11/11：`<20261222123213.1311302-12-xiaqinghuan@mail.ustc.edu.cn>`
+- 收件面：To `broonie@kernel.org`；Cc `marco_giunta@outlook.it,lgirdwood@gmail.com,robh@kernel.org,krzk+dt@kernel.org,conor+dt@kernel.org,perex@perex.cz,tiwai@suse.com,linux-sound@vger.kernel.org,devicetree@vger.kernel.org,linux-kernel@vger.kernel.org`（11 人/列表）
+- 相对 v2 的关键修正：0001 按 Krzysztof Kozlowski 2026-12-22 评审恢复 `awinic,sync-flag: false`（不再以「driver capability」为由放行），仍保留 `reset-gpios`/`firmware-name` 可选与 `dvdd-supply` 修正；0003/0006/0007 按 3 封 sashiko 评审整改。
+- 门：
+  - upstream-gate（series）：`--profile y700-kernel` rc=0（FAIL=0 WARN=1）；crossgate receipt `device/reports/artifacts/send-preflight/aw88461-v3-20261221-crossgate-20261222T123144Z.json`
+  - `send-gate.sh check`（2026-12-22T12:31:44Z）`PREFLIGHT_OK`；receipt `device/reports/artifacts/send-gate/aw88461-v3-20261221-20261222T123144Z.txt`
+  - 基线代理树：`~/elden-cache/src/sound-for-7.5-f8943fa` @ `f8943fa8851c`（干净；preflight 真 apply）
+  - rate：`--date 2026-12-22` 9 键 clear（`linux-sound` 窗口 1/2）
+  - approval：`versions/send-approvals.tsv` approved by xuqianhui（指纹 `5f233db1…3056e`，用户 2026-12-22 会话「可以，我们修改以后可以发送。今日可发」）
+  - dry-run：`device/reports/artifacts/send-gate/logs/aw88461-v3-20261221-dry-run-20261222T123208Z.txt`
+  - send 日志：`device/reports/artifacts/send-gate/logs/aw88461-v3-20261221-sent-20261222T123213Z.txt`
+  - record：`versions/send-log.tsv` 2026-12-22T12:32:02Z
+- lore 归档回读：**12/12 封在档**（`mailctl.py lore-search "aw88461 v3"` 命中 cover+11，MID 与 send 日志逐字同）；patchwork 未复核（lore 为第一判据）。
+
+## Krzysztof 回信（2026-12-22）
+
+- 收：2026-12-22T08:37:15Z，seq 16445，MID `<20261222-gay-tarsier-of-effort-6d988b@quoll>`；认可删 `reset-gpios`/`firmware-name` 必填，质疑 `awinic,sync-flag` 放行理由。
+- 发：2026-12-22T12:32:57Z，MID `<179794277741.1339814.2491305399970651067@mail.ustc.edu.cn>`，To krzk@kernel.org + Cc 11（thread 原名单）；正文 17 行（自有 11 行）/726 B/纯 ASCII。
+- 草稿：`reply-krzk-20261222.txt`（body-only gate 输入 `logs/reply-krzk-20261222.body.txt`）。
+- 门：`msg-style-check --reply` GREEN；`mail-style-audit --thread` GREEN（锚点强 6）；`upstream-gate check --kind reply` rc=0（FAIL=0 WARN=4 SKIP=3）；`send-mail-ustc.py --send` rc=0。
+- lore 归档：2026-12-22T12:33:03Z 命中（`https://lore.kernel.org/all/179794277741.1339814.2491305399970651067@mail.ustc.edu.cn/`）。
+- 台账：`versions/send-log.tsv` +1 行 `reply-krzk-aw88461-20261222` @ 2026-12-22T12:32:57Z（reply 类别，不占 series 额度）。
+
+## 后续/未做
+
+- 本地 `lts-74` 的 `0d6c406e1`（elden 0019）仍按旧 v3 删了 `awinic,sync-flag: false`，与已发 v3 差此一条，需另补本地小 commit（不影响本机 DTS：本机无 sync-flag）。
+- 无 RSTN 板上软复位能否清 SYSST 粘滞位仍**未证实**（需上机/手册）。

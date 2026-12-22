@@ -20,6 +20,17 @@
 3 封邮件 → 4 条 finding **全部成立**（其中 Medium 的硬件机制断言仍标注「未证实」）。
 v3 本地门全过（`git am` / checkpatch / W=1 / dt_binding_check / msg-style / mailinfo / ASCII）。
 
+2026-12-22 追加 **K1（真人评审，Krzysztof Kozlowski）**：对 v2 01/11 回复（seq 16445，
+MID `<20261222-gay-tarsier-of-effort-6d988b@quoll>`）——认可删 `reset-gpios`/`firmware-name`
+必填，但不接受以「`awinic,sync-flag` 是 driver capability」为由为 AW88461 放行该属性
+（「If it is wrong, for sure should not keep spreading to new devices」）。
+**判定：成立**（Marco 2026-12-09 的原意是「该约束描述驱动而非硬件」，被作者扩写成
+「所以不应拒绝」；代码事实：仅 `aw88261.c:1266`/`aw88081.c:1053`/`aw88166.c:1719` 读该属性，
+`aw88461.c` 不读，本机板卡两颗 AW88461 DTS 也不带）。**v3 0001 已回改**：恢复
+`awinic,sync-flag: false`，只保留两项放宽与 dvdd-supply 修正；提交信息改成
+「The AW88461 has no phase-sync input, so keep rejecting awinic,sync-flag for it」。
+回信草稿 = `kernel/audio/drafts/aw88461-v3-20261221/reply-krzk-20261222.txt`。
+
 ## 1. 邮件原文（只读取证）
 
 | seq | Message-ID | Date (UTC) | Subject | In-Reply-To |

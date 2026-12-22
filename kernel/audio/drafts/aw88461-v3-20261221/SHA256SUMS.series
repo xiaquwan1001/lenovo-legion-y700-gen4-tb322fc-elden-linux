@@ -1,5 +1,5 @@
-a17d33c0866edd68dc17daa60878d818e6a02f0fa43bb19dd5d229ea8fb86450  series/0000-cover-letter.patch
-1f168e751b9f57a35a83c01b02680f5e4a89eca36b2577924ac8ddf684b88b89  series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+e79ac47150570698e12a213060e56fec3131b7f339901f1e36e4e8bc8d9014c6  series/0000-cover-letter.patch
+31a6ad4433513eeef0797c74172d252e3d291cc896b2007c26afbc9d9b3d6d79  series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
 c547e9fb0d5fb7770f2d50e84cfda93b6a3a99a739a3ab6493acfddce24b75f9  series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
 20916de31e683b4ac72c74ea69d82461ba51fc998f9e4a7a84c1bcbb78b4b1bc  series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
 9e11c2cc6193fe19e4931ac26e395b65eaa68b93aa54b7a464b108c84b5f4f1f  series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
