@@ -85,6 +85,9 @@ def main():
         try:
             chunk = os.read(fd, 65536)
         except OSError as e:
+            # select 可读后仍可能 EAGAIN（其他读者/驱动竞态），这是瞬时态不是致命错
+            if e.errno in (errno.EAGAIN, errno.EWOULDBLOCK, errno.EINTR):
+                continue
             if e.errno in (errno.ENODEV, errno.EIO, errno.EBADF):
                 os.close(fd)
                 fd = None
