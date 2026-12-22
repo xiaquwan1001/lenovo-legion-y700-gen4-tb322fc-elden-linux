@@ -36,6 +36,7 @@
 - 禁止未备份就写分区/GPT/boot 槽/固件（先 dump 将覆盖分区 + GPT 双表 + 记回滚路径）；写后读回校验。
 - 禁止跨容量档复用 GPT 二进制 ⇒ 每单元现 dump 再手术。
 - 禁止用 `fastboot fetch` 备份（本机 ABL 不支持）⇒ 设备侧 `dd`/EDL 读回。
+- kexec 暖启若旧核加载过 `qcom_iris`（未 quiesce PAS/video_mem），新核首次写 `video@9c300000` 会 external abort；暖启取证前先 `rmmod qcom_iris`（或旧核启动 `blacklist qcom_iris`），修复走驱动 `.shutdown`/kexec quiesce。
 - 只走 `device/scripts/lib-soft-bootloader.sh` 探测。
 - 新踩坑先问「能否机械化」：能 ⇒ 加门禁/测试；不能 ⇒ 在本节加一行断言，因果链放 `<topic>/pitfalls/`。
 - 汇报先数字结论、后细节，一页内；状态词只允许「未解 / 未证实 / 未上机」；失败与半成品必落盘（证据进 `<topic>/reports/`、补丁进 `<topic>/patches/`）。

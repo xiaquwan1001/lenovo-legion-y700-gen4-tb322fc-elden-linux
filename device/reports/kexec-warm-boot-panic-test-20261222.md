@@ -202,3 +202,25 @@ modprobe_rc=0 out= uptime=10.38
 - `/var/lib/kdump/elden-kdump.kernel` 恢复指向旧 `Image-…g0c176e8fd5eb`；临时部署的 `Image-…g688cf9119907` 已删；`kexec_crash_loaded=1`（`crash_size=805306368`）。
 - 临时 `kexec-irisprobe` service/script/symlink、`blacklist-iris.conf`、`/var/tmp/kexec-*`、`/var/tmp/kexec-irisprobe-*` 均已清理；`/var/crash` 仍保留 run9 三件证据。
 - 证据见 `run11b-final-state.txt`、`run11b-cleanup.txt`。
+
+## 9. 收束结论（2026-12-22 调查线结案）
+
+### 9.1 调查链（均已落盘可复现）
+
+1. ITS 跨 kexec：退出侧 quiesce vk153 + incoming claim 补丁（timeout 99→0，/init 126.35→1.31 s）。
+2. 暖启 panic 隔离：mask `systemd-udev-trigger` 后存活 ≥130 s ⇒ 触发在 udev coldplug。
+3. uevent 二分：run7/run8 锁定单一触发 = `aa00000.video-codec` add（`qcom,sm8750-iris` → `qcom_iris`）。
+4. 单因 + panic 栈：run9 `modprobe qcom_iris`（+udev `v4l_id` open /dev/video*）→ `iris_fw_load` 首次 `memset(video@9c300000)` 同步外部中止；patched crash kernel 的暖启 kdump 落盘成功（`dmesg_rc=0`、`vmcore_rc=0`）。
+5. 退出侧 quiesce 对照：run10a（旧核 `rmmod qcom_iris`）与 run11b（旧核启动 `blacklist qcom_iris`，从未碰 video_mem）暖启后 `modprobe qcom_iris` + open `/dev/video17` 均 rc=0 且存活 5 s，无 abort。
+
+### 9.2 结案判定
+
+- **根因已证实**：旧核 iris/PAS 会话（`qcom_pas_auth_and_reset(9)` + `qcom_scm_mem_protect_video_var`）在 kexec 退出侧未 quiesce，暖启新核 CPU 首次写 `video@9c300000` 被总线拒绝 ⇒ synchronous external abort。**不是**冷启驱动/固件/DT 问题。
+- **退出链缺口**：`kernel_kexec()` 走 `kernel_restart_prepare() → device_shutdown()`，只调用驱动 `.shutdown`；`qcom_iris` 平台驱动只有 `.remove`（`iris_probe.c:463`），没有 `.shutdown`/kexec quiesce 回调。
+- **修复方向（未实现，后续另立任务）**：给 `qcom_iris` 增加 `.shutdown`（执行 `iris_core_deinit → qcom_pas_shutdown`，并规避 `disable_irq→__synchronize_irq` D 态挂死路径）或统一 PAS/外设 kexec quiesce 机制；修复前暖启实验须先 `rmmod qcom_iris` 或旧核启动 `blacklist qcom_iris`。
+- **仍 open（不阻塞本调查线结案）**：
+  - 被拒/被保护层级（TZ/XPU 保护 vs PAS/IOMMU 所有权）未定位；未测 `qcom_scm_assign_mem`/unprotect。
+  - 一次旧核 `rmmod qcom_iris` 卡 D 态 `disable_irq→__synchronize_irq`（sysrq-b 恢复），与残留 IRQ/硬件态关系未证实。
+  - 暖启新核无串口（`i2c@a94000` geni_i2c tx DMA -5 → `a600000.usb` deferred → 无 UDC/`ttyGS0`）、`kexec-boot.sh` 假绿判据与 `/var/tmp/kexec-$$` 残留、宿主 `serial-fanout` 旧路径 unit 修复。
+- **证据与索引**：本报告 §7/§8；`artifacts/kexec-warm-test-20261222/run9-*`、`run10a-*`、`run11b-*`；pitfall #952（`device/pitfalls/sessions/952-*.md`）；task `t-20261222-160d7d`（收尾因 reservation 过期由用户豁免）。
+- **设备收尾**：旧核 `g0c176e8fd5eb` 冷启（`failed=0`、`phoc=1`、`qcom_iris` 已加载绑定）；kdump 指针恢复旧 Image、`kexec_crash_loaded=1`；临时 probe/blacklist/patched crash Image/`/var/tmp/kexec-*` 已清理，`/var/crash` 留 run9 三件证据。
