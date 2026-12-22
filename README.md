@@ -98,3 +98,25 @@ kernel/build/scripts/build-kernel.sh
 # 打包 boot.img
 VERSION=<tag> device/scripts/build-boot.sh
 ```
+
+---
+
+## 7. 外部运行环境与路径耦合（宿主/平板侧）
+
+下列入口在**宿主或平板侧**，不在本仓源树里；改任一路径前先查本节与 `AGENTS.md`（旧根 `scripts/` 已随 2026-12-21 分仓移除，当前脚本分别在 `device/scripts/`、`kernel/build/scripts/` 等主题目录）：
+
+| 依赖 | 现状入口 | 本仓消费点 |
+|---|---|---|
+| 虚拟屏 | `~/bin/vscreen`（兼容软链，实体在 agent-extras 的 `agent-generic/vscreen`） | `atl/scripts/*` 与 ATL/桌面验证 |
+| 提权辅助 | `~/.local/bin/pi-sudo`（兼容软链，依赖 `/usr/local/sbin/pi-root`） | `device/docs/RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md` |
+| 资源槽位 | `~/cross-project-gate/bin/slots` → `~/host-budget` 的 `build-slot`/`mem-slot`/`dev-lease`（PATH 入口在 `~/.local/bin`） | `AGENTS.md` 硬规则、`device/scripts/env-build.sh` 的 `kbuild()`（`build-slot take/drop`；`ELDEN_NO_SLOT=1` 可关） |
+| 配置同步 | `~/.pi/agent/tablet-sync/sync-tablet-agent`（源码在 `~/.pi/agent` 仓） | 平板配置面；交接入口为 `device/scripts/deploy-tablet-devenv.sh` 与 `device/scripts/device-ctl` |
+| agent-extras 收集 | `~/agent-extras/placeholders/y700-elden`（只读占位软链） | 源码未搬迁；通知已发 session `42d9cf9f-c9fb-4796-99af-a36967e53696`（幂等键 `agent-extras-notice-y700-elden`，见 `agent-extras/placeholders/NOTIFY.md`） |
+
+**硬编码宿主路径的已知点**（改前先确认构建/设备现场，本轮未改脚本）：
+
+- `device/scripts/mailbox-cleanup-weekly.sh`：`ROOT` 默认宿主仓路径，可用 `ELDEN_ROOT` 覆盖。
+- `kernel/build/scripts/check-modular-config.sh`：`ROOT` 默认宿主仓路径，可用 `ROOT` 覆盖。
+- `kernel/build/scripts/patch-claim-check.sh`：`PRISTINE_SRC` 写死宿主 `kernel/cache/src/geekidos-linux`。
+- `device/scripts/android-lpdump.py` / `device/scripts/android-rom-segassemble.py`：出厂 ROM 与 outdir 默认宿主路径。
+- `atl/scripts/*`：仅用 `/home/xuqianhui/.local/atl-20261204` 作 .pc 历史前缀清理的 needle（非运行路径依赖）。
