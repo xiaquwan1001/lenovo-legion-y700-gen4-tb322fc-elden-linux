@@ -1,1 +1,1 @@
-/home/xuqianhui/cross-project-gate/projects/y700/scripts/send-rate.py
+/home/xuqianhui/agent-extras-next/agent-tools/cross-project-gate/projects/y700/scripts/send-rate.py
