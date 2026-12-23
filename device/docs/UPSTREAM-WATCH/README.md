@@ -36,10 +36,11 @@ python3 device/scripts/upstream-watch.py --selftest                  # 纯离线
 
 `--check` 退出码：`0` 无 actionable｜`10` 有 actionable（不是错误）｜`2` 用法/清单校验错｜`3` 网络/provider 不可达｜`4` 凭据缺失或认证失败｜`6` SKIP（空清单/全 manual，不得当绿）。
 
-- provider：`gitlab`（只读 API）、`github`（可选）；`lore`/`debian`/`manual` 目前记 skipped，不记 error。
+- provider：`gitlab`（只读 API）、`github`（有 `GH_TOKEN` 才查，缺则 skipped）、`lore`（公开只读：`<host>/<list>/<mid>/t.atom`，UA `upstream-watch/1.0`；`watch_refs` 用 `mid:<message-id>`；`upstream_project` 形如 `lore.kernel.org/linux-sound`）、`debian`（公开只读：`sources.debian.org/api/src/<pkg>/`，按上游版本核与 `local_baseline` 比较）、`manual`（显式 skipped）。
+  `lore`/`debian` 的网络/解析/404/空响应按既有语义记 ERROR（网络/解析 rc=3；401/403/406 鉴权类 rc=4），不记 skipped、不静默判绿；lore 的 `local_baseline` 若可解析为 ISO 时间，线程最新 `updated` 晚于基线 ⇒ ACTIONABLE，否则仅确认线程可达并报 UNCHANGED（证据带 `msgs=`/`latest=`）。
 - `--json` 输出含 `checked`/`actionable`/`error`/`skipped` 与逐项 `items`。
 - `--emit-tasks`：对每个 ACTIONABLE 调 `taskboard create <title> --cwd <repo> --draft --key upstream-watch:<id>:<fingerprint> ...`；
-  fingerprint 由 id + 排序后的证据键/状态稳定哈希得出，同一事件重复扫描 key 相同 ⇒ 靠 taskboard `--key` 幂等，不建重复单；
+  fingerprint 由 id + 排序后的证据键/状态稳定哈希得出，并剔除会漂移的计数（gitlab `compare 得 N 个新提交`、github `N 个新提交`/`N new commits`）与 `branch <name> head <sha>` 的 head sha（保留分支名）；同一事件重复扫描 key 相同 ⇒ 靠 taskboard `--key` 幂等，不建重复单，新事件仍换 key；
   真实执行失败（非零/超时）⇒ rc=3，不静默吞掉。
 - `--dry-run`：配合 `--emit-tasks` 时只打印命令文本，不执行 taskboard、不产生副作用。
 - 凭据只读来源：先环境变量，再 `~/.config/pi-auto/tokens.env`（`GITLAB_TOKEN_GNOME`/`GITLAB_TOKEN_FREEDESKTOP`/`GITLAB_TOKEN`/`GH_TOKEN`）；**禁止 keyring**（无图形会话会锁死），不打印/不落盘凭据。
@@ -66,13 +67,13 @@ device/scripts/upstream-watch-run.sh --no-mailbox      # 跳过 mailbox 摘要
 ### systemd user timer（周期周扫）
 
 ```sh
-device/scripts/upstream-watch-install-units.sh   # 幂等：拷 unit → daemon-reload → enable --now timer
+device/scripts/upstream-watch-install-units.sh   # 幂等：渲染 @REPO@ service → 安装 unit → daemon-reload → enable --now timer
 systemctl --user list-timers --all | grep upstream-watch.timer
 systemctl --user start upstream-watch.service    # 需要立即扫一次时手动触发
 ```
 
 - 周期：`OnCalendar=Mon 08:30`（`Persistent=true`，`RandomizedDelaySec=600` 抖动）；
-- service：`Type=oneshot`，`ExecStart=%h/y700-elden/device/scripts/upstream-watch-run.sh`，`TimeoutStartSec=300`；
+- service：`Type=oneshot`，模板 `device/systemd-user/upstream-watch.service` 用 `@REPO@` 占位仓库根，安装脚本按实际仓路径渲染为 `ExecStart=<仓根>/device/scripts/upstream-watch-run.sh` 与 `WorkingDirectory=<仓根>`（不再写死 `%h/y700-elden`），安装后与渲染结果逐字节比对；`TimeoutStartSec=300`；
 - 只安装到 `~/.config/systemd/user/`，不动 `/etc/systemd/system`，无需图形会话。
 
 ### upstream-retire-check.py
@@ -104,4 +105,4 @@ python3 device/scripts/upstream-retire-check.py --selftest   # 纯离线
 
 - **P3 已实现**：`--emit-tasks`/`--dry-run` 幂等建单、周扫 wrapper（`upstream-watch-run.sh`，watch → retire `--scan-json` → mailbox-send 摘要；摘要同时落 `device/out/upstream-watch/mailbox-last.txt`，无在线会话时不丢）、
   systemd user timer/service 与幂等安装脚本（`upstream-watch-install-units.sh`）；周期 `OnCalendar=Mon 08:30`；service 显式 `Environment=PATH=%h/.pi/agent/bin:...`（保 taskboard/mailbox-send 可解析）。
-- `lore`/`debian` provider 目前只做 schema 占位（显式 skipped），网络实现仍留待后续。
+- **P3 残余已收口（2026-12-23）**：`lore`/`debian` provider 只读实现落地（替换骨架 skipped）；fingerprint 计数/`branch:` head sha 漂移已归一；close1 类验收取不到任务数改为显式 FAIL（含阴性对照，不再退化成 NA PASS）；service 路径改 `@REPO@` 安装时渲染。清单当前无 `debian` 行，其真实网络路径仅由离线夹具覆盖（见 `device/reports/upstream-watch-residual-20261223.md`）。

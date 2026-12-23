@@ -5,8 +5,10 @@
 用途：
   读 device/versions/upstream-watch.tsv（人工维护的声明式清单），对 provider=gitlab 的条目
   做只读 API 查询（MR/issue/commit/release/branch），判定 UNCHANGED / ACTIONABLE /
-  ERROR / SKIP；GitHub 可选（有 GH_TOKEN 才查，否则计 skipped）。只读：不写上游、不建单、
-  不改设备、不删补丁。
+  ERROR / SKIP；GitHub 可选（有 GH_TOKEN 才查，否则计 skipped）；lore 查
+  lore.kernel.org 的 mid 线程 Atom（只读，无需凭据）；debian 查 sources.debian.org
+  API 的源码包版本并按上游版本核与 local_baseline 比较（只读，无需凭据）。只读：不写上游、
+  不建单、不改设备、不删补丁。
 
 用法：
   device/scripts/upstream-watch.py [--manifest FILE] [--check] [--json] [--validate]
@@ -36,8 +38,8 @@
   3   网络/provider 不可达或数据坏（超时/5xx/解析坏/引用 404）；或 --emit-tasks 真实
       建单失败（taskboard 返回非零/超时）——失败会打印，绝不静默吞掉
   4   凭据缺失或认证失败（无 token / 401 / 403 / 406）
-  6   SKIP：空清单、空过滤结果或全部行 skipped（manual/lore/debian/github 无 token/
-      state=retired）——明确 SKIP，不算绿
+  6   SKIP：空清单、空过滤结果或全部行 skipped（manual/github 无 token/state=retired）
+      ——明确 SKIP，不算绿
 
 清单表头（TSV，`#` 注释与空行允许）：
   id topic component local_baseline provider upstream_project watch_refs watch_paths
@@ -52,6 +54,8 @@
 网络：
   单请求 timeout <= 8s，同一请求最多重试 1 次。gitlab.gnome.org 走直连（ProxyHandler({})），
   不走 http(s)_proxy——见 device/pitfalls #866：经本机 IPv4 代理出口一律 406。
+  lore.kernel.org 需显式 User-Agent=upstream-watch/1.0（默认 curl/urllib UA 会被 nginx 403），
+  debian 走 sources.debian.org 的公开只读 JSON API。
 """
 
 import argparse
@@ -70,6 +74,7 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 HEADER = (
     "id topic component local_baseline provider upstream_project watch_refs "
@@ -79,7 +84,7 @@ HEADER = (
 TOPICS = {"kernel", "phosh", "ime", "atl", "droidloom", "waydroid", "gaming", "device"}
 PROVIDERS = {"gitlab", "github", "lore", "debian", "manual"}
 STATES = {"watch", "upstream-pending", "temporary", "device-only", "retired"}
-SKIP_PROVIDERS = {"manual", "lore", "debian"}
+SKIP_PROVIDERS = {"manual"}
 
 DEFAULT_MANIFEST = "device/versions/upstream-watch.tsv"
 TOKENS_ENV = os.path.expanduser("~/.config/pi-auto/tokens.env")
@@ -248,6 +253,63 @@ def _http_get(url, headers, host=None, cache_dir=None, timeout=HTTP_TIMEOUT):
     raise last if last else FetchError("network", "请求失败 for %s" % url)
 
 
+def _http_get_text(url, headers, host=None, cache_dir=None, timeout=HTTP_TIMEOUT):
+    """GET 纯文本（lore Atom/raw）；错误分类与重试策略同 _http_get（timeout<=8s、最多重试 1 次）。"""
+    cache_path = None
+    if cache_dir:
+        key = hashlib.sha256(("text:" + url).encode("utf-8")).hexdigest()
+        cache_path = os.path.join(cache_dir, key + ".txt")
+        if os.path.exists(cache_path):
+            try:
+                with open(cache_path, encoding="utf-8") as f:
+                    return f.read()
+            except Exception:
+                pass
+
+    last = None
+    for _attempt in range(2):  # 最多重试 1 次
+        try:
+            req = urllib.request.Request(url, headers=headers, method="GET")
+            opener = _build_opener(host)
+            with opener.open(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", 200)
+                body = resp.read()
+            if status >= 500:
+                last = FetchError("network", "HTTP %d for %s" % (status, url))
+                continue
+            text = body.decode("utf-8", "replace")
+            if cache_path:
+                try:
+                    os.makedirs(cache_dir, exist_ok=True)
+                    with open(cache_path, "w", encoding="utf-8") as f:
+                        f.write(text)
+                except OSError:
+                    pass
+            return text
+        except urllib.error.HTTPError as e:
+            code = e.code
+            # lore 无凭据：nginx 403/429 属出口/限流面，重试 1 次后仍失败记 network（不误判 auth）
+            if code in (403, 429):
+                last = FetchError("network", "HTTP %d for %s" % (code, url))
+                if _attempt == 0:
+                    continue
+                raise last
+            if code in (401, 406):
+                raise FetchError("auth", "HTTP %d for %s" % (code, url))
+            if code == 404:
+                raise FetchError("notfound", "HTTP 404 for %s" % url)
+            if 500 <= code < 600:
+                last = FetchError("network", "HTTP %d for %s" % (code, url))
+                continue
+            raise FetchError("network", "HTTP %d for %s" % (code, url))
+        except FetchError:
+            raise
+        except (urllib.error.URLError, OSError, TimeoutError, socket.timeout) as e:
+            reason = getattr(e, "reason", e)
+            last = FetchError("network", "网络错误 for %s: %s" % (url, reason))
+    raise last if last else FetchError("network", "请求失败 for %s" % url)
+
+
 # ---------------------------------------------------------------- 清单校验
 
 def validate_row(r, lineno, seen_ids):
@@ -355,6 +417,8 @@ def parse_ref(tok):
         return "release", tok[4:]
     if tok.startswith("branch:"):
         return "branch", tok[7:]
+    if tok.startswith("mid:"):
+        return "mid", tok[4:]
     raise FetchError("parse", "未知 watch_ref: %s" % tok)
 
 
@@ -647,9 +711,139 @@ def check_github_row(r, http_get, tokens, cache_dir):
     return ("ACTIONABLE" if actionable else "UNCHANGED"), "; ".join(evidences)
 
 
+# ---------------------------------------------------------------- provider: lore（只读 Atom 线程）
+
+ATOM_NS = "{http://www.w3.org/2005/Atom}"
+LORE_HEADERS = {
+    "Accept": "application/atom+xml, text/plain",
+    "User-Agent": "upstream-watch/1.0",
+}
+DEBIAN_HEADERS = {
+    "Accept": "application/json",
+    "User-Agent": "upstream-watch/1.0",
+}
+
+
+def _split_lore_project(upstream_project):
+    p = re.sub(r"^https?://", "", (upstream_project or "").strip()).strip("/")
+    parts = [x for x in p.split("/") if x]
+    if not parts:
+        raise FetchError("parse", "lore upstream_project 为空: %r" % upstream_project)
+    if len(parts) == 1:
+        return "lore.kernel.org", parts[0]
+    return parts[0], "/".join(parts[1:])
+
+
+def check_lore_row(r, http_get_text, cache_dir):
+    """查 lore.kernel.org 的 mid 线程 Atom（只读）。
+
+    watch_refs 必须给 `mid:<message-id>`；upstream_project 形如
+    `lore.kernel.org/linux-sound`（省略 host 默认 lore.kernel.org）。
+    线程条目数为 0、Atom 解析坏、404/网络错 ⇒ FetchError（记 ERROR，不静默判绿）。
+    local_baseline 可写成 ISO 时间：线程最新 updated 晚于基线 ⇒ ACTIONABLE；
+    若 baseline 是不可解析的 ref（如分支名），仅确认线程可达并报 UNCHANGED。
+    """
+    host, list_name = _split_lore_project(r["upstream_project"])
+    mids = []
+    for tok in parse_refs(r["watch_refs"]):
+        kind, payload = parse_ref(tok)
+        if kind != "mid":
+            raise FetchError("parse", "lore 只支持 mid:<message-id>，得 %s" % tok)
+        if not payload or "@" not in payload:
+            raise FetchError("parse", "坏 lore mid: %s" % tok)
+        mids.append(payload)
+    if not mids:
+        raise FetchError("parse", "lore 行缺 mid:<message-id> watch_ref")
+
+    base = (r["local_baseline"] or "").strip()
+    base_dt = parse_iso(base) if base else None
+    evidences = []
+    actionable = False
+    for mid in mids:
+        url = "https://%s/%s/%s/t.atom" % (
+            host,
+            urllib.parse.quote(list_name, safe="/"),
+            urllib.parse.quote(mid, safe="@"),
+        )
+        text = http_get_text(url, dict(LORE_HEADERS), host, cache_dir)
+        if not isinstance(text, str) or not text.strip():
+            raise FetchError("parse", "lore 空响应 for %s" % mid)
+        try:
+            root = ET.fromstring(text)
+        except ET.ParseError as e:
+            raise FetchError("parse", "lore Atom 解析失败 for %s: %s" % (mid, e))
+        entries = root.findall(ATOM_NS + "entry")
+        if not entries:
+            raise FetchError("parse", "lore 线程无 entry: %s" % mid)
+        latest = None
+        for e in entries:
+            upd = e.findtext(ATOM_NS + "updated") or e.findtext(ATOM_NS + "published")
+            dt = parse_iso((upd or "").strip())
+            if dt is not None and (latest is None or dt > latest[0]):
+                latest = (dt, (upd or "").strip())
+        if latest is None:
+            raise FetchError("parse", "lore 线程 entry 缺可解析 updated 时间: %s" % mid)
+        msgs = len(entries)
+        if base_dt is not None:
+            if latest[0] > base_dt:
+                actionable = True
+                evidences.append("lore thread %s msgs=%d latest=%s > baseline %s" % (
+                    mid, msgs, latest[1], base))
+            else:
+                evidences.append("lore thread %s msgs=%d latest=%s <= baseline %s" % (
+                    mid, msgs, latest[1], base))
+        else:
+            evidences.append("lore thread %s msgs=%d latest=%s（baseline 非时间，仅确认线程可达）" % (
+                mid, msgs, latest[1]))
+    return ("ACTIONABLE" if actionable else "UNCHANGED"), "; ".join(evidences)
+
+
+# ---------------------------------------------------------------- provider: debian（只读 sources API）
+
+def check_debian_row(r, http_get, cache_dir):
+    """查 sources.debian.org /api/src/<pkg>/ 的版本列表，与 local_baseline 比较。
+
+    upstream_project = Debian 源码包名（也接受 `debian:<pkg>` 或 path 末段）。
+    版本按上游版本号核（version_core）比较：最新 > 基线 ⇒ ACTIONABLE，否则 UNCHANGED。
+    空 versions / 坏 JSON / 网络错 ⇒ FetchError（记 ERROR，不静默判绿）。
+    """
+    project = (r["upstream_project"] or "").strip()
+    if project.startswith("debian:"):
+        project = project[len("debian:"):]
+    pkg = project.strip("/").split("/")[-1]
+    if not re.match(r"^[a-z0-9][a-z0-9.+-]*$", pkg):
+        raise FetchError("parse", "坏 debian 包名: %r" % r["upstream_project"])
+    url = "https://sources.debian.org/api/src/%s/" % urllib.parse.quote(pkg, safe="")
+    data = http_get(url, dict(DEBIAN_HEADERS), "sources.debian.org", cache_dir)
+    if not isinstance(data, dict):
+        raise FetchError("parse", "debian 响应非对象: %s" % pkg)
+    versions = data.get("versions")
+    if not isinstance(versions, list) or not versions:
+        raise FetchError("parse", "debian 响应缺/空 versions: %s" % pkg)
+    best = None
+    for v in versions:
+        if not isinstance(v, dict):
+            raise FetchError("parse", "debian versions 条目非对象: %s" % pkg)
+        ver = (v.get("version") or "").strip()
+        core = version_core(ver)
+        if core is None:
+            continue
+        if best is None or core > best[0]:
+            best = (core, ver)
+    if best is None:
+        raise FetchError("parse", "debian versions 无可比版本号: %s" % pkg)
+    base = (r["local_baseline"] or "").strip()
+    base_core = version_core(base)
+    if base_core is None:
+        return "UNCHANGED", "debian %s 最新=%s（本地基线无编号 %s）" % (pkg, best[1], base or "-")
+    if best[0] > base_core:
+        return "ACTIONABLE", "debian %s 最新=%s > 基线 %s" % (pkg, best[1], base)
+    return "UNCHANGED", "debian %s 最新=%s <= 基线 %s" % (pkg, best[1], base)
+
+
 # ---------------------------------------------------------------- 扫描
 
-def check_row(r, lineno, http_get, tokens, cache_dir, today):
+def check_row(r, lineno, http_get, tokens, cache_dir, today, http_get_text=None):
     base = {
         "id": r["id"].strip(),
         "topic": r["topic"],
@@ -674,6 +868,10 @@ def check_row(r, lineno, http_get, tokens, cache_dir, today):
             state, ev = check_gitlab_row(r, http_get, tokens, cache_dir)
         elif prov == "github":
             state, ev = check_github_row(r, http_get, tokens, cache_dir)
+        elif prov == "lore":
+            state, ev = check_lore_row(r, http_get_text or _http_get_text, cache_dir)
+        elif prov == "debian":
+            state, ev = check_debian_row(r, http_get, cache_dir)
         else:
             item = dict(base)
             item["state"] = "SKIP"
@@ -704,7 +902,8 @@ def check_row(r, lineno, http_get, tokens, cache_dir, today):
     }
 
 
-def scan_manifest(path, today, only_topic=None, cache_dir=None, http_get=None, tokens=None):
+def scan_manifest(path, today, only_topic=None, cache_dir=None, http_get=None, tokens=None,
+                  http_get_text=None):
     """返回 (summary, schema_errors)。schema 坏时 summary=None。"""
     rows, errors = validate_manifest(path)
     if errors:
@@ -718,7 +917,8 @@ def scan_manifest(path, today, only_topic=None, cache_dir=None, http_get=None, t
     for lineno, r in rows:
         if only_topic and r["topic"] != only_topic:
             continue
-        items.append(check_row(r, lineno, http_get, tokens, cache_dir, today))
+        items.append(check_row(r, lineno, http_get, tokens, cache_dir, today,
+                               http_get_text=http_get_text))
 
     secrets = tokens.all_secrets() if hasattr(tokens, "all_secrets") else set()
     if secrets:
@@ -776,11 +976,15 @@ def resolve_taskboard_bin(cli_value=None, environ=None):
 def evidence_fingerprint(item):
     """稳定短哈希：id + 排序后的证据片段；同事件重复扫描同值，证据变化换值。
 
-    剔除会随上游推进而变的 compare 计数（`（compare 得 N 个新提交）`），
-    避免同一事件每周换 key 重复建草稿单。
+    剔除会随上游推进而变的计数/分支头：gitlab `（compare 得 N 个新提交）`、
+    github `（N 个新提交）` / `(N new commits)`，以及 `branch <name> head <sha>` 的
+    head sha（保留 branch 名）。新事件（状态/版本/标签/分支变化）仍换 key。
     """
     segs = [x.strip() for x in re.split(r"[;\n]+", item.get("evidence") or "") if x.strip()]
-    segs = [re.sub(r"[（(]compare 得 \d+ 个新提交[）)]", "", x).strip() for x in segs]
+    segs = [re.sub(
+        r"[（(]\s*(?:compare\s*得\s*)?\d+\s*(?:个新提交|new commits?)\s*[）)]",
+        "", x).strip() for x in segs]
+    segs = [re.sub(r"(\bbranch\s+\S+)\s+head\s+[0-9a-fA-F]+", r"\1", x).strip() for x in segs]
     segs = [x for x in segs if x]
     payload = "%s|%s" % (item.get("id", ""), ";".join(sorted(segs)))
     return hashlib.sha1(payload.encode("utf-8")).hexdigest()[:12]
@@ -1226,6 +1430,173 @@ def _sf_emit_tasks_failure(td):
     assert _apply_emit_rc(base_rc, res2) == 3, "超时应 rc=3"
 
 
+def _sf_fingerprint_normalization(td):
+    base = {"id": "fp-row", "evidence": "issue#1 closed"}
+    fp_base = evidence_fingerprint(base)
+    # gitlab compare 计数变体
+    gl_a = {"id": "fp-row",
+            "evidence": "issue#1 closed; commit abc1234 不在基线 v1 内（compare 得 75 个新提交）"}
+    gl_b = {"id": "fp-row",
+            "evidence": "issue#1 closed; commit abc1234 不在基线 v1 内（compare 得 1 个新提交）"}
+    assert evidence_fingerprint(gl_a) == evidence_fingerprint(gl_b), "gitlab compare 计数仍漂移"
+    assert evidence_fingerprint(gl_a) != fp_base, "剔除计数后误把不同事件归一"
+    # github 计数变体（`（N 个新提交）` 及英文 new commits）
+    gh_a = {"id": "fp-row",
+            "evidence": "issue#1 closed; commit abc1234 不在基线 v1 内（75 个新提交）"}
+    gh_b = {"id": "fp-row",
+            "evidence": "issue#1 closed; commit abc1234 不在基线 v1 内（3 个新提交）"}
+    gh_c = {"id": "fp-row",
+            "evidence": "issue#1 closed; commit abc1234 不在基线 v1 内 (3 new commits)"}
+    assert evidence_fingerprint(gh_a) == evidence_fingerprint(gh_b), "github 计数变体漂移"
+    assert evidence_fingerprint(gh_b) == evidence_fingerprint(gh_c), "英文 new commits 变体漂移"
+    # branch head sha 易变项剔除，但 branch 名变化仍换 key
+    br_a = {"id": "fp-row", "evidence": "branch main head 111111111111"}
+    br_b = {"id": "fp-row", "evidence": "branch main head 222222222222"}
+    br_c = {"id": "fp-row", "evidence": "branch next head 111111111111"}
+    assert evidence_fingerprint(br_a) == evidence_fingerprint(br_b), "branch head sha 仍漂移"
+    assert evidence_fingerprint(br_a) != evidence_fingerprint(br_c), "branch 变化未换 key"
+    # 新事件换 key
+    ev_new = {"id": "fp-row", "evidence": "issue#1 closed; 上游 tag v2 新于基线 v1"}
+    assert evidence_fingerprint(ev_new) != fp_base, "新事件未换 key"
+
+
+def _lore_atom(updated_list):
+    entries = "".join(
+        "<entry><updated>%s</updated><title>msg</title></entry>" % u
+        for u in updated_list)
+    return ('<?xml version="1.0" encoding="us-ascii"?>'
+            '<feed xmlns="http://www.w3.org/2005/Atom">%s</feed>' % entries)
+
+
+def _sf_lore_provider(td):
+    p = _write_tsv(td, "lore.tsv", [_row(_selftest_row(
+        id="lore1", provider="lore", upstream_project="lore.kernel.org/linux-sound",
+        watch_refs="mid:abc@example.com", local_baseline="sound-for-7.5@f8943fa"))])
+
+    calls = []
+
+    def ok_text(url, headers, host=None, cache_dir=None):
+        calls.append((url, headers, host))
+        assert url == "https://lore.kernel.org/linux-sound/abc@example.com/t.atom", url
+        assert headers.get("User-Agent") == "upstream-watch/1.0", headers
+        return _lore_atom(["2026-12-22T12:32:32Z", "2026-12-22T12:44:26Z"])
+
+    summary, errs = scan_manifest(p, "2026-12-23", http_get=_no_network,
+                                  http_get_text=ok_text, tokens=_fake_tokens())
+    assert not errs
+    assert summary["checked"] == 1 and summary["error"] == 0, summary
+    it = summary["items"][0]
+    assert it["state"] == "UNCHANGED", it
+    assert "lore thread abc@example.com msgs=2 latest=2026-12-22T12:44:26Z" in it["evidence"], it
+    assert exit_code(summary) == 0, exit_code(summary)
+
+    # local_baseline 可解析为时间 ⇒ 最新晚于基线 → ACTIONABLE
+    p2 = _write_tsv(td, "lore-time.tsv", [_row(_selftest_row(
+        id="lore2", provider="lore", upstream_project="lore.kernel.org/linux-sound",
+        watch_refs="mid:abc@example.com", local_baseline="2026-12-01T00:00:00Z"))])
+    s2, _ = scan_manifest(p2, "2026-12-23", http_get=_no_network,
+                          http_get_text=ok_text, tokens=_fake_tokens())
+    assert s2["items"][0]["state"] == "ACTIONABLE", s2
+    assert exit_code(s2) == 10, exit_code(s2)
+
+    # 网络失败 ⇒ ERROR kind=network，rc=3（不 skipped 不判绿）
+    def net_fail(url, headers, host=None, cache_dir=None):
+        raise FetchError("network", "网络错误 for %s: timed out" % url)
+
+    s3, _ = scan_manifest(p, "2026-12-23", http_get=_no_network,
+                          http_get_text=net_fail, tokens=_fake_tokens())
+    assert s3["error"] == 1 and s3["items"][0]["state"] == "ERROR", s3
+    assert s3["items"][0]["kind"] == "network", s3
+    assert exit_code(s3) == 3, exit_code(s3)
+
+    # 空线程 / 坏 Atom 响应 ⇒ ERROR kind=parse，rc=3
+    for label, body in (
+            ("empty", _lore_atom([])),
+            ("bad", "<html><body>not xml"),
+            ("blank", "   ")):
+        def fake_body(url, headers, host=None, cache_dir=None, body=body):
+            return body
+        s4, _ = scan_manifest(p, "2026-12-23", http_get=_no_network,
+                              http_get_text=fake_body, tokens=_fake_tokens())
+        assert s4["error"] == 1 and s4["items"][0]["kind"] == "parse", (label, s4)
+        assert exit_code(s4) == 3, (label, exit_code(s4))
+
+    # 404（不存在的 mid）⇒ ERROR notfound，rc=3
+    def not_found(url, headers, host=None, cache_dir=None):
+        raise FetchError("notfound", "HTTP 404 for %s" % url)
+
+    s5, _ = scan_manifest(p, "2026-12-23", http_get=_no_network,
+                          http_get_text=not_found, tokens=_fake_tokens())
+    assert s5["error"] == 1 and s5["items"][0]["kind"] == "notfound", s5
+    assert exit_code(s5) == 3, exit_code(s5)
+
+    # 坏 mid 引用 ⇒ ERROR parse，rc=3
+    p_bad = _write_tsv(td, "lore-badmid.tsv", [_row(_selftest_row(
+        id="lore3", provider="lore", upstream_project="lore.kernel.org/linux-sound",
+        watch_refs="mid:not-a-mid"))])
+    s6, _ = scan_manifest(p_bad, "2026-12-23", http_get=_no_network,
+                          http_get_text=_no_network, tokens=_fake_tokens())
+    assert s6["error"] == 1 and s6["items"][0]["kind"] == "parse", s6
+    assert exit_code(s6) == 3, exit_code(s6)
+
+
+def _sf_debian_provider(td):
+    p = _write_tsv(td, "debian.tsv", [_row(_selftest_row(
+        id="deb1", provider="debian", upstream_project="phosh",
+        watch_refs="-", local_baseline="0.59.0"))])
+
+    def ok_json(url, headers, host=None, cache_dir=None):
+        assert url == "https://sources.debian.org/api/src/phosh/", url
+        assert headers.get("User-Agent") == "upstream-watch/1.0", headers
+        return {"package": "phosh", "versions": [
+            {"version": "0.59.0-1", "suites": ["trixie"]},
+            {"version": "0.60.0-1", "suites": ["sid"]},
+        ]}
+
+    s1, errs = scan_manifest(p, "2026-12-23", http_get=ok_json, tokens=_fake_tokens())
+    assert not errs
+    assert s1["items"][0]["state"] == "ACTIONABLE", s1
+    assert "debian phosh 最新=0.60.0-1 > 基线 0.59.0" in s1["items"][0]["evidence"], s1
+    assert exit_code(s1) == 10, exit_code(s1)
+
+    # 最新 <= 基线 ⇒ UNCHANGED rc=0
+    p2 = _write_tsv(td, "debian-same.tsv", [_row(_selftest_row(
+        id="deb2", provider="debian", upstream_project="phosh",
+        watch_refs="-", local_baseline="0.60.0"))])
+    s2, _ = scan_manifest(p2, "2026-12-23", http_get=ok_json, tokens=_fake_tokens())
+    assert s2["items"][0]["state"] == "UNCHANGED", s2
+    assert exit_code(s2) == 0, exit_code(s2)
+
+    # 网络失败 ⇒ ERROR network rc=3
+    def net_fail(url, headers, host=None, cache_dir=None):
+        raise FetchError("network", "HTTP 503 for %s" % url)
+
+    s3, _ = scan_manifest(p, "2026-12-23", http_get=net_fail, tokens=_fake_tokens())
+    assert s3["error"] == 1 and s3["items"][0]["kind"] == "network", s3
+    assert exit_code(s3) == 3, exit_code(s3)
+
+    # 空 versions / 坏响应 / 坏 JSON ⇒ ERROR parse rc=3
+    bad_fixtures = [
+        {"package": "phosh", "versions": []},
+        {"package": "phosh", "versions": "nope"},
+        {"package": "phosh"},
+        ["not", "a", "dict"],
+    ]
+    for idx, resp in enumerate(bad_fixtures):
+        def fake_resp(url, headers, host=None, cache_dir=None, resp=resp):
+            return resp
+        s4, _ = scan_manifest(p, "2026-12-23", http_get=fake_resp, tokens=_fake_tokens())
+        assert s4["error"] == 1 and s4["items"][0]["kind"] == "parse", (idx, s4)
+        assert exit_code(s4) == 3, (idx, exit_code(s4))
+
+    def parse_fail(url, headers, host=None, cache_dir=None):
+        raise FetchError("parse", "JSON 解析失败 for %s" % url)
+
+    s5, _ = scan_manifest(p, "2026-12-23", http_get=parse_fail, tokens=_fake_tokens())
+    assert s5["error"] == 1 and s5["items"][0]["kind"] == "parse", s5
+    assert exit_code(s5) == 3, exit_code(s5)
+
+
 _SELFTEST_CASES = [
     ("empty_skip", _sf_empty_skip),
     ("invalid_row", _sf_invalid_row),
@@ -1237,6 +1608,9 @@ _SELFTEST_CASES = [
     ("emit_tasks_dry_run", _sf_emit_tasks_dry_run),
     ("emit_tasks_idempotent", _sf_emit_tasks_idempotent),
     ("emit_tasks_failure", _sf_emit_tasks_failure),
+    ("fingerprint_normalization", _sf_fingerprint_normalization),
+    ("lore_provider", _sf_lore_provider),
+    ("debian_provider", _sf_debian_provider),
 ]
 
 
