@@ -32,7 +32,7 @@
 | phoc-rotation-transition-438 | 无变：issue `#438` open（notes 2），MR `!838` Draft/opened head 9311df36，无新评论 | 无 | 等维护者回复 !838 形态 |
 | stevia-split-keyboard-350 | 无变：MR `!350` Draft head d9e43aa6，最后 note 2971982 我方；从属 `!351` head d0e665f5（need_rebase） | 无（!351 快照后变化） | 维持等 guido 设计答复；后续跟 !351 新形状 |
 | wayland-navigation-intent-343 | 无变：issue `#343` open（21 notes），最后 note 3869271 我方 12-20 | 无 | 继续等维护者/agx 表态 |
-| gtk-gtk4-shell-api | **有变**：gtk `!10010` v0.4 推送（2026-12-18T10:22:10Z，note 2970180，head 4718cff0：引入 GdkSurfaceRoleInterface、GtkPlain final、GdkCustomSurfaceInterface），pipeline 1168066 failed；`!9851` 仍 Draft，`!10387` merged，`#2132` open | 仓内 12-18 报告仍记 pre-otte 形状 | 更新路线图 §1.1 为 v0.4；查 failed job trace 后再定是否给消费方约束 |
+| gtk-gtk4-shell-api | **有变**：gtk `!10010` v0.4 推送（2026-12-18T10:22:10Z，note 2970180，head 4718cff0：引入 GdkSurfaceRoleInterface、GtkPlain final、GdkCustomSurfaceInterface），pipeline 1168066 failed；`!9851` 仍 Draft，`!10387` merged，`#2132` open | 仓内 12-18 报告仍记 pre-otte 形状 | 已更新路线图 §1.1 为 v0.4；trace 已查（`phosh/reports/gtk-10010-pipeline-1168066-trace-20261223.md`：3 个阻断项均为 v0.4 自家源码问题）⇒ 不给消费方追加约束/不基于 v0.4 写代码，等 v0.5 |
 | ime-stevia-dbus-completer-57 | 无变：stevia `#57` open/helpwanted，仅我方 note 2973691；main 2160702a | 无 | 维持 upstream-pending 等 guido |
 
 证据：
@@ -47,7 +47,7 @@
 - https://gitlab.gnome.org/GNOME/gtk/-/issues/2132
 - https://gitlab.gnome.org/World/Phosh/stevia/-/issues/57
 
-未证实：gtk `!10010` v0.4 是否被 otte 接受、管线 1168066 失败原因（未读 trace）。
+未证实：gtk `!10010` v0.4 是否被 otte 接受。管线 1168066 失败原因已查（见 `phosh/reports/gtk-10010-pipeline-1168066-trace-20261223.md`：gnomeos 编译/gobject-linter/reference docs 三项阻断，均为 v0.4 源码问题）。
 
 ## Lane C — kernel/audio + mesa
 
