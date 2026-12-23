@@ -31,6 +31,14 @@ MID `<20261222-gay-tarsier-of-effort-6d988b@quoll>`）——认可删 `reset-gpi
 「The AW88461 has no phase-sync input, so keep rejecting awinic,sync-flag for it」。
 回信草稿 = `kernel/audio/drafts/aw88461-v3-20261221/reply-krzk-20261222.txt`。
 
+2026-12-22 15:09:30Z 再收 Krzysztof 第二封（seq 16516，MID
+`<7228ccc9-9009-47d7-a297-372f0369dcd4@kernel.org>`）：引我方回信首行
+`*** AI-assistance disclosure ***` 后回复「So I am not talking with human. All your
+patches will be marked accordingly.」。背景核查（只读）：其此前涉我方线程的 AI/LLM 表态
+另有 seq 3899/3901/3976（2026-10-28，无披露时指责 LLM 文本）与 10-29 报告存档
+「And not with LLM.」。处置：技术点已在 16445 与 v3 0001 收束，**不再主动回信**；
+后续对其线程披露放 tearline 下或文末一行最短句，并走用户二次核对。
+
 ## 1. 邮件原文（只读取证）
 
 | seq | Message-ID | Date (UTC) | Subject | In-Reply-To |

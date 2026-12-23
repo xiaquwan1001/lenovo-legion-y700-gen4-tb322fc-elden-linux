@@ -26,8 +26,10 @@
 - 门：`msg-style-check --reply` GREEN；`mail-style-audit --thread` GREEN（锚点强 6）；`upstream-gate check --kind reply` rc=0（FAIL=0 WARN=4 SKIP=3）；`send-mail-ustc.py --send` rc=0。
 - lore 归档：2026-12-22T12:33:03Z 命中（`https://lore.kernel.org/all/179794277741.1339814.2491305399970651067@mail.ustc.edu.cn/`）。
 - 台账：`versions/send-log.tsv` +1 行 `reply-krzk-aw88461-20261222` @ 2026-12-22T12:32:57Z（reply 类别，不占 series 额度）。
+- 再收：2026-12-22T15:09:30Z，seq 16516，MID `<7228ccc9-9009-47d7-a297-372f0369dcd4@kernel.org>`；引我方回信首行 `*** AI-assistance disclosure ***` 后回复「So I am not talking with human. All your patches will be marked accordingly.」。处置：**不再主动回信**（技术点已在 16445 与 v3 0001 收束；继续回信无技术增益）。
 
 ## 后续/未做
 
 - [x] 本地 `lts-74` 已补 `573185765`（elden 0019.1）：在 `awinic,aw88395.yaml` 恢复 `awinic,sync-flag: false` 约束，与已发 v3 0001 对齐（只改 binding；本机 DTS 无 sync-flag，DTS 不变）；补丁 `kernel/dts/patches/local/dts-audit-20261222/0002-elden-0019.1-dts-bindings-restore-AW88461-sync-flag.patch`；门：`dt_binding_check` rc=0，`dt-validate` 对带 `awinic,sync-flag` 的 aw88461 节点报 `False schema does not allow True`、不带则通过。
+- [x] 台账补记 Krzysztof 第二封（seq 16516，2026-12-22T15:09:30Z）：已写入本文件「Krzysztof 回信」节，定不再主动回信。
 - 无 RSTN 板上软复位能否清 SYSST 粘滞位仍**未证实**（需上机/手册）。
