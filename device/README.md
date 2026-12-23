@@ -1,6 +1,6 @@
 # device/ — 设备、刷写、设备侧脚本与证据
 
-- `docs/`：设备口径与手册 —— `docs/DEVICE/README.md`（设备/分区/槽位）、`docs/RESOURCES/README.md`、`docs/RUNBOOK-BRINGUP/README.md`（解锁到起桌面）。
+- `docs/`：设备口径与手册 —— `docs/DEVICE/README.md`（设备/分区/槽位）、`docs/RESOURCES/README.md`、`docs/RUNBOOK-BRINGUP/README.md`（解锁到起桌面）、`docs/UPSTREAM-WATCH/README.md`（上游跟进清单与退役棘轮）。
 - `scripts/`：设备控制/刷写/构建/取证脚本（`device-ctl`、`device-job.sh`、`device-lock.sh`、`slot-switch.sh`、`linux-gpt-apply.sh`、`env-build.sh`、`build-boot.sh`、`qemu-full-chain-smoke.sh`、`device-regression.sh`…）。
 - `pitfalls/`：踩坑条目（`sessions/`）与索引 `PITFALLS-INDEX.md`。
 - `reports/`：设备侧专题报告与 `trials/` 上机记录；`archive/` 归档。
