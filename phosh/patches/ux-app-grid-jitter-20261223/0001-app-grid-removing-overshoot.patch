@@ -1,0 +1,47 @@
+From 0c31539aace15684cb07b6eab663498e831cd36f Mon Sep 17 00:00:00 2001
+From: alexandre minette <contact@alex-min.fr>
+Date: Sun, 15 Nov 2026 17:11:03 +0100
+Subject: [PATCH] app-grid: Removing the overshoot for improving performance
+
+Scrolling on the app grid when the bottom of the list is visible produces an overshoot.
+On devices where phosh is rasterized on the CPU, this is very expensive.
+Since the app list isn't very large, most of the time, this overshoot is computed as the bottom is never far.
+Removing this overshoot on samsung,jflte changes the app list framerate from ~20fps to ~45fps.
+
+The overshoot itself is also very hard to see under normal use.
+Undershoot removal was also tested but changed nothing to performance.
+
+Tested on Samsung Galaxy S4 I9505, codename jflte.
+
+Signed-off-by: Alexandre MINETTE <contact@alex-min.fr>
+Part-of: <https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2007>
+---
+ src/stylesheet/common.css | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/src/stylesheet/common.css b/src/stylesheet/common.css
+index 271b8bbc6..4d849e41c 100644
+--- a/src/stylesheet/common.css
++++ b/src/stylesheet/common.css
+@@ -407,6 +407,18 @@ phosh-app-grid separator {
+   margin: 0 12px;
+ }
+ 
++/*
++ * GTK3 renders the scrolled window overshoot indicator with two radial CSS
++ * gradients while the list is pulled past its end.
++ * This is expensive to compute for the rasterizer and the
++ * app grid is short enough that an edge is often visible.
++ */
++phosh-app-grid scrolledwindow overshoot {
++  background-image: none;
++  background-color: transparent;
++}
++
++
+ phosh-app-grid-button button {
+   font-size: 0.8rem;
+   border-radius: 9px;
+-- 
+GitLab
+
