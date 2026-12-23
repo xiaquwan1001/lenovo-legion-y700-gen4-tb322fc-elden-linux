@@ -169,9 +169,8 @@ boot_vk64() {
 			sleep 5; w=$((w+5)); up=$(SSH 'cut -d. -f1 /proc/uptime' | tr -d '\r')
 		done
 		if [ -z "$up" ]; then echo "  ❌ SSH 不可达且不在 fastboot：需要人工介入"; return 1; fi
-		REBOOT_FB
-		local t=0; while [ $t -lt 90 ]; do FB && break; sleep 3; t=$((t+3)); done
-		FB || { bl_gate "软路径 90 s 未进 fastboot（失败即停，不重试）"; return 1; }
+		if ! REBOOT_FB; then bl_gate "软路径 180 s 未进 fastboot（失败即停，不重试）"; return 1; fi
+		FB || { bl_gate "软路径 180 s 未进 fastboot（失败即停，不重试）"; return 1; }
 	fi
 	timeout 120 fastboot boot "$IMG" >/dev/null 2>&1 || { echo "  fastboot boot FAILED"; return 1; }
 	wait_ssh 120 || { echo "  SSH never came up"; return 1; }
@@ -198,7 +197,7 @@ EOF
 # 强制重开一次 vk64 RAM 内核（用于「已在 vk64 但显示栈已坏」的 boot，见下方显示健康门）
 # ★ 审计批 1（2026-11-22）：原 sysrq 逃生梯（echo b > /proc/sysrq-trigger）已删——
 #   软路径统一走 lib-soft-bootloader.sh（#712 实测可用）；失败就返回 1 停手，不盲梯。
-wait_fb() { local t=0; while [ $t -lt "${1:-90}" ]; do FB && return 0; sleep 3; t=$((t+3)); done; return 1; }
+wait_fb() { local t=0; while [ $t -lt "${1:-180}" ]; do FB && return 0; sleep 3; t=$((t+3)); done; return 1; }
 force_reboot_vk64() {
 	local up w=0 t=0
 	up=$(SSH 'cut -d. -f1 /proc/uptime' | tr -d '\r')

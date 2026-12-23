@@ -1,7 +1,7 @@
 # pms !418 — tyrylu a11y 未上机项复验 v3（2026-12-23）
 
 > 对象：`~/src/pms-133-adaptive` 分支 `pms-26-mr`，HEAD `5915b10682a9b61b92b674c6c3fac5a18373bf96`。
-> 目标判据（承 `pms-mr418-tyrylu-a11y-20261221.md` §5，对应 §7 编号）：② 标题完整可见、④ back 无 Gtk-CRITICAL、⑤ Reset 行（`AdwButtonRow` 点击实际触发 action）、⑧ 侧栏 / `last-panel`。
+> 目标判据（编号承 `pms-mr418-tyrylu-a11y-20261221.md` §5；该编号在旧报告 §7 表内为 ⑦）：② 标题完整可见、④ back 无 Gtk-CRITICAL、⑤ Reset 行（`AdwButtonRow` 点击实际触发 action）、⑧ 侧栏 / `last-panel`。
 > 本轮仅用户态部署与运行：未碰 boot / GPT / 分区，未跑 fastboot / EDL，QEMU 不适用（无启动链变更）。
 > 证据目录：`device/out/pms-26/mr418-v3/`（`SHA256SUMS` 36 项，含二进制/截图/日志/AT-SPI dump）。
 
@@ -9,7 +9,7 @@
 
 - **5/5 闭环保绿**：② PASS、④ PASS、⑤ PASS（含 `AdwButtonRow` 点击触发 action 写回）、⑧ PASS；⑥ `dpkg -V` 部署态/恢复后均 rc=0。
 - 设备现态：`device/scripts/device-ctl who` = 在线（Linux），host=elden，kernel `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`；adb 侧仅 MDX5T20730009849（P40pro，他人机，未做任何写操作）。
-- 产物与源码一致：chroot 构建副本 vs 本地 HEAD `diff -r --brief` rc=0；二进制 `2c4258ffc05657e5825fa71127806a0e3d530c28d37bd66cb6e6b92120bb6d98`（2 225 936 B），与 v2 产物同 sha。
+- 产物与源码一致（承 v2 `READINGS.md` §1）：chroot 构建副本 vs 本地 HEAD `diff -r --brief` rc=0；二进制 `2c4258ffc05657e5825fa71127806a0e3d530c28d37bd66cb6e6b92120bb6d98`（2 225 936 B），与 v2 产物同 sha。
 - 关键读数：标题像素扫描 `window_top=102`、两行墨迹 `(137–182)` / `(193–230)`、距窗顶 `35/91 px`、字高 `46/38 px`（旧裁切基线 `gap=0`）；`Gtk-CRITICAL=0` / `CRITICAL=0` / `assertion=0`；Reset 点击后 `force-adaptive=@as []`；日志有 `Resetting 'force-adaptive' to its default`（17:53:36.395）。
 - 设备已恢复：原件 sha `765a0acfe356be9d66ed6e93ae25fc46b2191ebe151bcab70c26ca499d2a7a77`（789 608 B），无 `.dpkg-dist` / divert / hold（pms），`force-adaptive=@as []`、`last-panel='applications'`，pms 进程 0，`device-lock.sh --status` = free。
 
