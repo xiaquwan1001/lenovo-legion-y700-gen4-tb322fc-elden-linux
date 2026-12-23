@@ -53,7 +53,7 @@ echo "[to-fastboot] device -> fastboot ..."
 # ⇒ 2026-11-19 那版「#690：无钩子 ⇒ 拒绝走软路径、直接要物理键」已作废（旧错因 = 只比 kallsyms
 # 的静态判据 + fail-closed 从未真发命令）。现在默认**真发**软路径，失败才打物理键文案。
 # 唯一实现 = device/scripts/lib-soft-bootloader.sh（别再各写一份）。
-SB_WAIT=${SB_WAIT:-90}
+SB_WAIT=${SB_WAIT:-180}
 . "$(dirname "$0")/lib-soft-bootloader.sh"
 if ! soft_to_bootloader "$SB_WAIT"; then
 	echo "[to-fastboot] ❌ 软路径未进 fastboot" >&2

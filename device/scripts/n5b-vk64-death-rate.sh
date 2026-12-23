@@ -88,7 +88,7 @@ FB()  { timeout 20 fastboot devices > /tmp/n5b-fbdev.txt 2>/dev/null; grep -q "$
 
 # ★ 审计批 1（2026-11-22，device/archive/20261219-reports-old/scripts-audit-20261122.md §3）：`reboot2 bootloader` 已停用，
 #   软路径统一口径 = device/scripts/lib-soft-bootloader.sh（`sync; systemctl reboot bootloader`）。
-REBOOT_FB() { . "$(dirname "$0")/lib-soft-bootloader.sh"; TAB=$DEV SER=${SER:-HA2EXB0E} soft_to_bootloader "${1:-90}"; }
+REBOOT_FB() { . "$(dirname "$0")/lib-soft-bootloader.sh"; TAB=$DEV SER=${SER:-HA2EXB0E} soft_to_bootloader "${1:-180}"; }
 # ★ 2026-11-24 更正（PITFALLS #712 + device/archive/20261219-reports-old/linux-to-bl-vendor-reset-20261123.md §0）：
 #   2026-11-21 的「#701：Linux→BL 三条软路径全灭」实测已作废（`reboot bootloader` 一直可用；
 #   旧错因 = 静态判据 + fail-closed 从未真发命令）。现在**先真发一次软路径**，真失败才停手要物理键。

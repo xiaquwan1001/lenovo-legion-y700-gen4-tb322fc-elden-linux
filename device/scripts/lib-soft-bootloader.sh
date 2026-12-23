@@ -18,12 +18,18 @@
 #   soft_to_bootloader [wait_s]     # 0 = 目标 fastboot 上线；1 = 失败（调用方打物理键文案）
 #
 # Env：TAB（ssh 目标，默认 root@192.168.7.1）、SER（可选；给了就只认该 SN 上线）
-#      SOFT_BL_WAIT（默认 90 s）
+#      SOFT_BL_WAIT（默认 180 s）
+#
+# ★ 2026-12-23 实机：aw88461 v4 测试时软路径后约 2.5 min（~150 s）才枚举为
+#   `HA2EXB0E fastboot`，旧默认 90 s 先超时退出（见 kernel/audio/reports/
+#   aw88461-v4-device-test-20261223.md §1.4）。等待时长本来就参数化（`soft_to_bootloader
+#   [wait_s]` / `SOFT_BL_WAIT`）；这里是抬高**默认值**到 180 s（150 s + 30 s 余量），
+#   显式传 30/45 s 的调用点自带后续轮询、不受影响。
 #
 # 纪律：fastboot 输出一次取全再判（PITFALLS #584：`fastboot devices | grep -q` 会 SIGPIPE 打断
 #       bulk 通道 ⇒ 只能物理 POR）；ssh 热复位不发 FIN（PITFALLS #628）⇒ rc=124 视为「命令已发出」。
 
-SOFT_BL_WAIT=${SOFT_BL_WAIT:-90}
+SOFT_BL_WAIT=${SOFT_BL_WAIT:-180}
 
 # ★ 2026-11-24 实机踩到：本机会话的 PATH 里**没有 fastboot**（在 ~/.local/opt/platform-tools），
 #   旧代码用裸 `fastboot devices` ⇒ sb_fb_alive 恒假 ⇒ 明明进了 fastboot 也报「软路径失效」。
@@ -113,10 +119,18 @@ exit "$(cat "$SB_SSH_RC")"
 EOF
 	cat > "$tmp/bin/fastboot" <<'EOF'
 #!/bin/bash
-# 行为：$SB_FB_MODE = never|always|after
+# 行为：$SB_FB_MODE = never|always|after|late
+#   late = ssh 调用后才开始计数，第 $SB_FB_AFTER（默认 45）次 fastboot devices 才上线
+#   （每轮 sleep 3 s 被桩为 no-op，但轮询拍数 = 真实秒数/3；45 拍 ⇒ 132 s > 90 s 旧默认）
 case "$SB_FB_MODE" in
 	always) echo -e "HA2EXB0E\tfastboot" ;;
 	after)  [ -f "$SB_FB_FLAG" ] && echo -e "HA2EXB0E\tfastboot" ;;
+	late)
+		if [ -f "$SB_LOG" ] && grep -q ssh-called "$SB_LOG" 2>/dev/null; then
+			n=$(cat "$SB_FB_COUNT" 2>/dev/null || echo 0)
+			n=$((n + 1)); echo "$n" > "$SB_FB_COUNT"
+			[ "$n" -ge "${SB_FB_AFTER:-45}" ] && echo -e "HA2EXB0E\tfastboot"
+		fi ;;
 	*) : ;;
 esac
 EOF
@@ -130,26 +144,39 @@ EOF
 EOF
 	chmod +x "$tmp/bin/sleep"
 	run_case() { # $1=名字 $2=期望rc $3=fb_mode $4=ssh_rc $5=是否预置 fastboot 标记
+		# $6=6|default（default = 不传实参、不设 SOFT_BL_WAIT，走库默认值）
+		# $7=输出必须包含的子串（可空） $8=SB_FB_AFTER（late 模式拍数，默认 45）
 		total=$((total + 1))
-		: > "$tmp/log"; rm -f "$tmp/fbflag"
+		: > "$tmp/log"; rm -f "$tmp/fbflag" "$tmp/fbcount"
 		[ "${5:-0}" = 1 ] && : > "$tmp/fbflag"
 		set +e
 		(
 			PATH="$tmp/bin:$PATH"; export PATH
 			SB_LOG="$tmp/log" SB_SSH_RC="$tmp/sshrc" SB_FB_MODE="$3" SB_FB_FLAG="$tmp/fbflag"
-			SER=HA2EXB0E SOFT_BL_WAIT=6 TAB=root@127.0.0.1
-			export SB_LOG SB_SSH_RC SB_FB_MODE SB_FB_FLAG SER SOFT_BL_WAIT TAB
+			SB_FB_COUNT="$tmp/fbcount" SB_FB_AFTER="${8:-45}"
+			SER=HA2EXB0E TAB=root@127.0.0.1
+			export SB_LOG SB_SSH_RC SB_FB_MODE SB_FB_FLAG SB_FB_COUNT SB_FB_AFTER SER TAB
 			echo "$4" > "$tmp/sshrc"
-			. "$0"; soft_to_bootloader 6
+			if [ "${6:-6}" = default ]; then
+				unset SOFT_BL_WAIT
+				. "$0"; soft_to_bootloader
+			else
+				SOFT_BL_WAIT=6; export SOFT_BL_WAIT
+				. "$0"; soft_to_bootloader 6
+			fi
 		) >"$tmp/out" 2>&1
 		rc=$?
 		set -e
-		if [ "$rc" = "$2" ]; then pass=$((pass + 1)); echo "[selftest] $1 rc=$rc expect=$2 PASS"; else
+		local ok=1
+		[ "$rc" = "$2" ] || ok=0
+		if [ -n "${7:-}" ] && ! grep -qF -- "$7" "$tmp/out"; then ok=0; echo "  missing output '$7'"; fi
+		if [ "$ok" = 1 ]; then pass=$((pass + 1)); echo "[selftest] $1 rc=$rc expect=$2 PASS"; else
 			echo "[selftest] $1 rc=$rc expect=$2 FAIL"; sed 's/^/           | /' "$tmp/out"; fi
 	}
 	# ③ 需要 fastboot 在“shh 之后”上线：用 after + 一个后台 touch
 	cat > "$tmp/bin/ssh2marker" <<'EOF'
 #!/bin/bash
+echo "ssh-called" >> "$SB_LOG"
 touch "$SB_FB_FLAG"; exit "$(cat "$SB_SSH_RC")"
 EOF
 	chmod +x "$tmp/bin/ssh2marker"
@@ -173,6 +200,9 @@ EOF2
 	run_case "ssh-124-then-up"  0 after  124 0
 	run_case "ssh-unreachable"  1 never  255 0
 	run_case "no-fastboot-ever" 1 never  0   0
+	# 2026-12-23 回归：默认等待必须覆盖 >90 s 的慢枚举（实测 ~150 s），但仍有上限
+	run_case "late-132s-default-ok"   0 late 0 0 default "fastboot 上线（132s）" 45
+	run_case "late-207s-default-fail" 1 late 0 0 default "180s 内未进 fastboot" 70
 	rm -rf "$tmp"
 	echo "== lib-soft-bootloader selftest $pass/$total PASS =="
 	[ "$pass" = "$total" ]

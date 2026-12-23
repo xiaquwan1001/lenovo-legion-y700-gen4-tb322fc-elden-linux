@@ -141,7 +141,7 @@ usage: device/scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
   get <设备绝对路径> <本地路径>
                            读设备文件：scp 回 → 两侧 sha256 比对 → 打印 size/sha；本地父目录自动建
   wait-ssh [secs]          轮询直到 SSH 通（默认 30 s）
-  wait-fastboot [secs]     轮询直到 fastboot 上线（默认 90 s）
+  wait-fastboot [secs]     轮询直到 fastboot 上线（默认 180 s）
   boot-bootloader          Linux → bootloader（会重启；无 --yes 时只打印并 rc=3）
   --install-uinput         把 device/out/tools/uinput-touch 部署到设备 /usr/local/bin（不自动构建）
 
@@ -972,7 +972,7 @@ cmd_wait_ssh() {
 }
 
 cmd_wait_fastboot() {
-	local secs=${1:-${SOFT_BL_WAIT:-90}} t=0
+	local secs=${1:-${SOFT_BL_WAIT:-180}} t=0
 	is_uint "$secs" || die_usage "wait-fastboot [secs]"
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] while [ $t -lt %s ]; do fastboot devices | grep fastboot && exit 0; sleep 3; done\n' "$secs"
@@ -1008,8 +1008,8 @@ EOF
 	fi
 	need_device
 	load_soft_bl
-	logcmd "soft_to_bootloader ${SOFT_BL_WAIT:-90}"
-	soft_to_bootloader "${SOFT_BL_WAIT:-90}"
+	logcmd "soft_to_bootloader ${SOFT_BL_WAIT:-180}"
+	soft_to_bootloader "${SOFT_BL_WAIT:-180}"
 	local rc=$?
 	[ "$rc" = 0 ] || bl_phys_hint >&2
 	return $rc
