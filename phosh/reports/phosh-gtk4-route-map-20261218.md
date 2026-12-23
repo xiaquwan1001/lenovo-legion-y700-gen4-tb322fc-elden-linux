@@ -33,6 +33,7 @@
 - guidog 2026-07-31 已出 v0.2（`GtkPlain`），2026-08-02 v0.3 修 sync/refcount；**截至 2026-12-18 head 仍是 pre-otte 形状**（GtkPlain 为 derivable type、`gtk_plain_new()`/`gdk_custom_surface_update_size()` 只声明未实现、版本宏不一致 —— 见 `reports/phosh-gtk4-migration-route-20261217.md` §3 与我方 note 2968855）。
 - 我方 note 2968855（2026-12-17）给的实机证据与 otte 方向一致（首次 measure width=0 / pre-configure buffer commit 是 GDK/GtkPlain 状态机问题，不应靠 demo 的 `gdk_display_sync()`）。
 - **结论**：GTK 侧还在 API 设计阶段，phosh 侧消费代码（!1563 重基线、layer-surface workaround、gtk4-layer-shell 补丁）都可能随接口变化返工；**当前唯一稳的 contrib 面 = #65 的 main-ready 准备项 + 在 !10010 上给消费方实测约束**。
+- **2026-12-23 上游刷新**：guidog 于 2026-12-18T10:22:10Z 推送 `!10010` **v0.4**（note `2970180`，head `4718cff0`，pipeline `1168066` failed）：引入 `GdkSurfaceRoleInterface`（map/unmap/request_size/ack_configure）、`GtkPlain` 改 final 并接收实现 role 的类、`GdkCustomSurfaceInterface`；晚于本报告 12-18 07:4xZ 的 pre-otte 快照。依赖未变：`!10387` merged、`!9851` 仍 Draft/opened、`#2132` open。v0.4 是否被 otte 接受与管线失败原因尚未证实（未读 job trace）。
 
 ## §2 phosh#65 的「可在 main 上做」清单（原文要点，2026-12-18 查）
 

@@ -110,3 +110,10 @@ source_commit: b0d1896a4a
 2. `pms !418` 未 resolve 的 inline discussions + `pms#26` 链接评论需用户放行（发帖属对外动作）。
 3. aw88461 是否按 sashiko Medium 修 `aw88461_recover()` 出 v4 需用户裁决。
 4. waydroid/gaming/device 可择机补 3 条 watch 行；kernel 线的 hexagonrpc#31 新活动建议建行。
+
+## 执行结果（2026-12-23 下午，用户放行后）
+
+- 回填完成：`device/versions/upstream-watch.tsv` 6 行 notes、`phosh/reports/pms-26-mr-20261220.md`、`phosh/reports/pms-mr418-guido-review-20261220.md`、`phosh/reports/phosh-gtk4-route-map-20261218.md`。
+- pms !418 discussions：API 现查 15 条 discussions 中 9 条 resolvable **全部 resolved**，无未解决项（本轮未做额外 PUT）。
+- pms #26 链接评论：本地草稿 `phosh/reports/pms-26-link-comment-20261223.md`（NOT SENT，待用户审阅）。
+- aw88461 v4：按 sashiko 284294(Medium)+284290(Low) 整改备料落 `kernel/audio/drafts/aw88461-v4-20261223/`（cover+11，HEAD `051f296d59e0`），本地门 G1/G2/G3/G5–G9 通过；**未发**，taskboard 草稿任务 `t-20261223-0d4d3f`（due 2026-12-24）。

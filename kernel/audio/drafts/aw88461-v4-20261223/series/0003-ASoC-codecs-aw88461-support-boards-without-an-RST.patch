@@ -1,0 +1,124 @@
+From 721bc0d8be6f9592dd85880b0cd7f09b166917a8 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 12 Dec 2026 08:43:42 +0800
+Subject: [PATCH v4 03/11] ASoC: codecs: aw88461: support boards without an
+ RSTN line
+
+RSTN can be tied high on a board, in which case there is no reset GPIO to
+request.  Take the GPIO as optional, and skip the reset pulse in the probe
+path when the line is absent; without that guard the probe would sleep
+through a pulse that never happens for every amplifier on such a board.
+The fault bits of SYSST are sticky in the chip: with a reset line pulse
+it, and without one still replay the ACF register sequence, which starts
+with the chip's software reset, restoring the I2S format computed in
+hw_params() because a reset drops it.  Parking the amplifier on a fault
+stays as before.  If replaying the profile fails, still call
+aw88461_down() so the amplifier is left muted and powered down rather than
+active.
+
+The same applies at shutdown: with a reset line the amplifier is held in
+reset, but without one that call is a no-op and the transmitter and the
+class-D stage would be left running across a reboot.  Run the stop
+sequence instead, which is the only path that disables them in order.
+
+Fixes: e316e097ee60 ("ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver")
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+---
+ sound/soc/codecs/aw88461.c | 49 +++++++++++++++++++++++++-------------
+ 1 file changed, 33 insertions(+), 16 deletions(-)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index c1a8cf14157e..3eb0656f85f7 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -78,6 +78,20 @@ static void aw88461_reset(void *data)
+ 	gpiod_set_value_cansleep(amp->reset, 1);
+ }
+ 
++/*
++ * RSTN is optional: a board may tie it high, in which case there is no line
++ * to pulse.
++ */
++static void aw88461_hw_reset(struct aw88461 *amp)
++{
++	if (!amp->reset)
++		return;
++	gpiod_set_value_cansleep(amp->reset, 1);
++	usleep_range(1000, 1200);
++	gpiod_set_value_cansleep(amp->reset, 0);
++	usleep_range(2000, 2500);
++}
++
+ static int aw88461_apply_seq(struct aw88461 *amp)
+ {
+ 	struct regmap *map = amp->aw_dev.regmap;
+@@ -147,20 +161,19 @@ static int aw88461_down(struct aw88461 *amp, int error)
+ }
+ 
+ /*
+- * The fault bits of SYSST are sticky in the chip, so a hardware fault needs a
+- * reset; the ACF register sequence and the I2S format computed in hw_params()
+- * are replayed afterwards because the reset also drops them.
++ * The fault bits of SYSST are sticky in the chip.  With an RSTN line, pulse
++ * it; without one, replay the profile through its software reset, which is
++ * the only reset path left.  After either reset the ACF register sequence and
++ * the I2S format computed in hw_params() are replayed because the reset
++ * drops them.
+  */
+ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+ {
+ 	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
+-	aw88461_reset(amp);
+-	usleep_range(1000, 1200);
+-	gpiod_set_value_cansleep(amp->reset, 0);
+-	usleep_range(2000, 2500);
++	aw88461_hw_reset(amp);
+ 	amp->powered = false;
+ 	if (aw88461_apply_seq(amp))
+-		return -EIO;
++		return aw88461_down(amp, -EIO);
+ 	if (amp->i2sctrl1)
+ 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1,
+ 				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
+@@ -609,15 +622,16 @@ static int aw88461_probe(struct i2c_client *client)
+ 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
+ 	if (IS_ERR(amp->aw_dev.regmap))
+ 		return PTR_ERR(amp->aw_dev.regmap);
+-	amp->reset = devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_HIGH);
++	/* RSTN can be tied high on a board, so the line is optional. */
++	amp->reset = devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(amp->reset))
+ 		return dev_err_probe(&client->dev, PTR_ERR(amp->reset), "reset GPIO unavailable\n");
+-	ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
+-	if (ret)
+-		return ret;
+-	usleep_range(1000, 1200);
+-	gpiod_set_value_cansleep(amp->reset, 0);
+-	usleep_range(2000, 2500);
++	if (amp->reset) {
++		ret = devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
++		if (ret)
++			return ret;
++	}
++	aw88461_hw_reset(amp);
+ 	ret = regmap_read(amp->aw_dev.regmap, AW88461_ID, &id);
+ 	if (ret)
+ 		return ret;
+@@ -639,7 +653,10 @@ static void aw88461_shutdown(struct i2c_client *client)
+ 
+ 	aw88461_cancel_work(amp);
+ 	guard(mutex)(&amp->lock);
+-	aw88461_reset(amp);
++	if (amp->reset)
++		aw88461_reset(amp);
++	else
++		aw88461_stop(amp);
+ }
+ 
+ static const struct of_device_id aw88461_of_match[] = {

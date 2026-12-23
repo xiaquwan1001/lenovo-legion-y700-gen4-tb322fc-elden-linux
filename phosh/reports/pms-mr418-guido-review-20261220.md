@@ -98,7 +98,9 @@
 1. **blocker（判据⑧ FAIL）**：每次 back 触发 `Gtk-CRITICAL **: gtk_widget_set_child_visible: assertion 'GTK_IS_WIDGET (widget)' failed`；根因 = `src/ms-window.c:on_back_activated()` 在 `adw_view_stack_set_visible_child_name("applications")` 后立即 `clear_application_page()`（`adw_view_stack_remove`）与 libadwaita `adw_animation_skip()` 交错。修法方向：动画结束后再移除（可取消 timer / 等 `notify::visible-child` / 复用隐藏页），并保持动态页不进侧栏、`last-panel` 不污染。
 2. **视觉**：per-app 页顶栏两行标题（应用名+comment）在 CJK 下顶部被裁（`shot-02-apppage-topbar-crop.png`）。修到完整可见、不含 desktop id，不回退 dialog。
 
-**远端状态（未动）**：`!418` 仍为 Draft，head 仍是旧 `67b43419`，pipeline `1168934` success；fork 分支 `applications-panel-26` 未推新提交；`pms#26` 链接评论未发（草稿见 §4.1）。
+**远端状态（§4.2 快照，2026-12-20；已被 2026-12-23 回填取代）**：`!418` 仍为 Draft，head 仍是旧 `67b43419`，pipeline `1168934` success；fork 分支 `applications-panel-26` 未推新提交；`pms#26` 链接评论未发（草稿见 §4.1）。
+
+> 2026-12-23 现查：head 已推 `5915b106`、pipeline `1170296` success、note `2973784` 已发、9/9 resolvable threads 已 resolved；详见 `phosh/reports/pms-26-mr-20261220.md`「上游状态回填（2026-12-23）」。`pms#26` 链接评论仍待用户审阅草稿 `phosh/reports/pms-26-link-comment-20261223.md`。
 
 **恢复工作的最小步骤**
 1. 修上述 2 缺陷 → chroot 构建/单测（§4 命令）→ 上机复验 ②④⑧（脚本在 `out/pms-26/mr418/`）→ `git -C ~/src/pms-133-adaptive commit --amend`。

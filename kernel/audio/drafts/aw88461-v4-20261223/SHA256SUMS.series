@@ -1,0 +1,12 @@
+b8381eb8d4244a0b5cc425467128c60c6ec831c12077cdd62e76f9f6273e6c91  series/0000-cover-letter.patch
+e0144d68b651af391f773ce6d2a23ea1b2f1f335672ffc973c2be347a6ddaf69  series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+bf7dc98e5431de2debe747e8cc55c7b08ffb8f3fd92360b4adbd994e3593e3c3  series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+e18232676c44929483cc7237d53c8cb80a7437413bed689335b945f2e7e4de3c  series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+2f08dc168fad75c4ce9a7285db98db4c2c9c9440ff2f051874a8e029dfeb89ba  series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+124290da18a0db1564d8b684c4ca86db1275af7df6a096dfc683b7f1301ef4da  series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+345d97637a0f5c45be6462fc1dd4bb1d511eaf7b594e43a07e11a53687df0f9e  series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+8da0eceff7094d150063512a5a8233520629118784b430020fe55b60fdf302ea  series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+da3bda0c711760a6c474f7af80f235e96ef8d77d3f4bbe65b17d6ff9b84614be  series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+9ec989d3829a28b97e7a0cfb8a3562b4aba1486b30deeb9cf6e3fc32a0c71c4b  series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+fa321b2a4dffded570d262072a2a745ace23af575b594fe54f7abf8c70cb0fa1  series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+eeffd1c43b8f715c4072d5e88ddd7550fdcd9cbe78a7f0f6488a40b3dd37983d  series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
