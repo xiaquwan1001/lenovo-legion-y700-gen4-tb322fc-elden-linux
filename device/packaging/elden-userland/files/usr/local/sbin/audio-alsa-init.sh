@@ -19,6 +19,8 @@ set -u
 
 MODE="${1:-all}"
 CARD="${ALSA_CARD:-0}"
+# 仅离线自测可覆盖；设备侧恒为 /proc/asound。
+ASOUND_DIR="${ASOUND_DIR:-/proc/asound}"
 
 # Playback gain applied by default.  The AW88461 hardware range is 0..1023,
 # but with no PipeWire software attenuator in the bare-ALSA case 1023 is very
@@ -27,10 +29,10 @@ PLAYBACK_VOLUME="${ALSA_PLAYBACK_VOLUME:-400}"
 
 # Wait for the card to be registered (modules are async on some boots).
 i=0
-while [ ! -r "/proc/asound/card${CARD}/id" ] && [ "$i" -lt 100 ]; do
+while [ ! -r "$ASOUND_DIR/card${CARD}/id" ] && [ "$i" -lt 100 ]; do
 	sleep 0.1; i=$((i + 1))
 done
-if [ ! -r "/proc/asound/card${CARD}/id" ]; then
+if [ ! -r "$ASOUND_DIR/card${CARD}/id" ]; then
 	echo "[audio-alsa-init] card${CARD} not present, nothing to do" >&2
 	exit 0
 fi
@@ -42,14 +44,29 @@ cset() {
 	fi
 }
 
+# cset_any <value> <name>...: set the first control name that the card
+# accepts; WARN only if every candidate fails.
+# v4 0006 (aw88461) renamed the speaker gain controls to
+# "Left/Right PCM Playback Volume" (TLV dB range); older kernels still expose
+# "Left/Right Playback Volume".
+cset_any() {
+	_va=$1; shift
+	for _n in "$@"; do
+		if amixer -c "$CARD" -q cset name="$_n" "$_va" >/dev/null 2>&1; then
+			return 0
+		fi
+	done
+	echo "[audio-alsa-init] WARN: control '$*' -> '$_va' failed" >&2
+}
+
 playback() {
 	# Connect the Secondary MI2S playback backend and lift the AW88461 gains.
 	# NB: the 'Audio Mixer MultiMediaX' route controls are stereo booleans whose
 	# channel-0 write is what the ASoC route keys on; setting the single value
 	# 'on' is the verified-working form (matches the UCM EnableSequence).
 	cset "SECONDARY_MI2S_RX Audio Mixer MultiMedia1" on
-	cset "Left Playback Volume" "$PLAYBACK_VOLUME"
-	cset "Right Playback Volume" "$PLAYBACK_VOLUME"
+	cset_any "$PLAYBACK_VOLUME" "Left PCM Playback Volume" "Left Playback Volume"
+	cset_any "$PLAYBACK_VOLUME" "Right PCM Playback Volume" "Right Playback Volume"
 }
 
 # getv: read back a control by name (amixer sget-by-name is unreliable for the
@@ -59,6 +76,15 @@ getv() {
 		| sed -n 's/^numid=\([0-9]*\).*/\1/p')
 	[ -n "$n" ] && amixer -c "$CARD" cget numid="$n" 2>/dev/null \
 		| sed -n 's/^[[:space:]]*: values=//p' | head -n1
+}
+
+# getv_any: read back the first control name that exists on this card.
+getv_any() {
+	for _n in "$@"; do
+		_v=$(getv "$_n")
+		[ -n "$_v" ] && { printf '%s\n' "$_v"; return 0; }
+	done
+	return 0
 }
 
 capture() {
@@ -82,6 +108,6 @@ esac
 
 # Show the resulting playback route as a one-line health marker.
 mm1=$(getv "SECONDARY_MI2S_RX Audio Mixer MultiMedia1")
-l=$(getv "Left Playback Volume")
-r=$(getv "Right Playback Volume")
+l=$(getv_any "Left PCM Playback Volume" "Left Playback Volume")
+r=$(getv_any "Right PCM Playback Volume" "Right Playback Volume")
 echo "[audio-alsa-init] mode=$MODE mm1[$mm1] L[$l] R[$r]"
