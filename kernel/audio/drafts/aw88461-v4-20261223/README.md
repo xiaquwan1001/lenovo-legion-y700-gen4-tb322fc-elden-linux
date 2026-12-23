@@ -9,8 +9,8 @@
 
 | 评审 | 补丁 | 改动 |
 |---|---|---|
-| 284294 Medium | 0003 | `aw88461_recover()` 在 `aw88461_apply_seq()` 失败路径改为 `return aw88461_down(amp, -EIO);`（静音、禁 TX、复位音量、下电）；提交信息补一句说明。 |
-| 284290 Low | 0008 | 提交信息改写：非零 0xff 条目原在校验阶段以 `-EINVAL` 被拒，去掉校验循环后在 apply 阶段到达 `regmap_write` 并以 `-EIO` 失败。代码 diff 不变。 |
+| 284294 Medium | 0003 | 唯一代码行为改动：`aw88461_recover()` 在 `aw88461_apply_seq()` 失败路径改为 `return aw88461_down(amp, -EIO);`（静音、禁 TX、复位音量、下电）；提交信息补一句说明。 |
+| 284290 Low | 0008 | 仅提交信息改写：非零 0xff 条目原在校验阶段以 `-EINVAL` 被拒，去掉校验循环后在 apply 阶段到达 `regmap_write` 并以 `-EIO` 失败。代码 diff 不变。 |
 | — | 0000 cover | 标题/版本改 v4，changelog 改为「What changed since v3」；其余段落与 v3 相同。 |
 
 其余 9 枚语义、排序与 v3 相同（cover + 11 枚），base 仍为 `f8943fa8851c`（sound-for-7.5 proxy，含 `2f1e8c7f7cd3` + `e316e097ee60`）。
@@ -32,12 +32,30 @@ v3 实发原件保留在 `kernel/audio/drafts/aw88461-v3-20261221/`（含 `SENT.
 
 注：G2 裸跑不加 `--ignore` 预计仍只有已知的 `Unknown commit id`（浅代理树无上游对象，与 v3 同）。
 
+## 上机回归（2026-12-23，本机 TB322FC，有 RSTN）
+
+- **结论：PASS（无回归）**。完整读数/命令/证据路径见 `kernel/audio/reports/aw88461-v4-device-test-20261223.md`。
+- 做法：同源 `lts-74 @ 0c176e8fd5eb`（= 在机内核提交）+ v4 最终 `sound/soc/codecs/aw88461.c` 整文件替换，
+  `build-kernel.sh Image.gz dtbs` + `build-boot.sh` 打包后 `fastboot boot` 零写盘起测试核
+  （UTS `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty`）。
+- 读数：两颗功放 `9-0034`/`9-0037` probe 成功（`supply dvdd not found, using dummy regulator`，无错误）；
+  `aplay -D hw:0,0` 冷/热播放均 **rc=0**；播放中只读寄存器 `SYSST=0x0315`、`SYSCTRL=0x7240`、
+  `I2SCTRL1=0x2408/0x2808`，冷后 `SYSST=0x0000`、热后/最终 `SYSST=0x0100`（`SYSCTRL` 结束均 `0xd343`）；dmesg `aw88461` 仅 2 行 probe，
+  `start failure`/`amplifier fault`/`underrun`/音频 PLL lock failed 均 0。已 `systemctl reboot` 回原核
+  `g0c176e8fd5eb`，设备/锁/槽位状态恢复。
+- AGENTS「上机先过 QEMU」：`device/scripts/qemu-full-chain-smoke.sh` 基线 **PASS 4/4**（12 s）；
+  QEMU virt 无 SM8750/AW88461，音频面显式 **需上机**。
+- 观察（非阻塞）：v4 0006 把音量控件改名为 `Left/Right PCM Playback Volume`，既有 `audio-alsa-init.sh`
+  仍按旧名设置并打印 WARN，但播放 rc=0；脚本控件名未在本轮同步。
+- 未证实：本机有 RSTN ⇒ v4 0003 无 RSTN probe/`recover()` 失败路径/无 RSTN shutdown **未覆盖，需无 RSTN 板**；
+  软复位能否清 SYSST 粘滞位同 v3 未证实。
+
 ## 排期（只排期，不立刻发）
 
 - 同族 `family:aw88461-followup` 间隔 ≥2 天：v3 实发 `2026-12-22T12:32:13Z` ⇒ **最早 2026-12-24T12:32:13Z**（UTC）。
 - 发前必须：用户二次核对（`send-approval`/approve）→ `upstream-gate check` → 当天现跑 `send-gate.sh check`（rate 日层+族层）→ `request` → 用户 `approve` → `send --yes`。
 - 已建 taskboard 草稿任务（due 2026-12-24）跟踪发前核对；**不自动发**。
-- 未做/未证实：无 RSTN 板上软件复位能否清 SYSST 粘滞位（同 v3 未证实）；本轮未跑上机播放回归（本机板有 RSTN，v4 只改无 RSTN 失败路径与提交信息）。
+- 未做/未证实：无 RSTN 板上软件复位能否清 SYSST 粘滞位（同 v3 未证实）；v4 0003 无 RSTN 失败/关闭路径本机有 RSTN 未覆盖（上机回归见上节，有 RSTN 正常路径 PASS；无 RSTN 需另一块板）。
 
 ## 指针
 
