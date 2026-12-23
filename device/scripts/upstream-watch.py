@@ -11,7 +11,8 @@
 用法：
   device/scripts/upstream-watch.py [--manifest FILE] [--check] [--json] [--validate]
                                    [--selftest] [--only-topic T] [--date YYYY-MM-DD]
-                                   [--cache-dir DIR] [--help]
+                                   [--cache-dir DIR] [--emit-tasks] [--dry-run]
+                                   [--taskboard-bin PATH] [--help]
 
   --manifest FILE    清单路径（默认 device/versions/upstream-watch.tsv）
   --validate         只做离线 schema 校验（不联网）：合法 rc=0，坏行 rc=2 并打印行号
@@ -22,13 +23,18 @@
   --cache-dir DIR    原始 API 响应落盘缓存（无 token，按 URL sha256 命名）
   --selftest         纯离线自检（monkeypatch HTTP，黑洞代理下也 rc=0），末行
                      `SELFTEST pass=N fail=0`
+  --emit-tasks       对每个 ACTIONABLE item 执行一条 `taskboard create ... --draft
+                     --key upstream-watch:<id>:<fingerprint> --level p2 ...`；key 幂等
+  --dry-run          配合 --emit-tasks：只打印命令文本，不执行 taskboard
+  --taskboard-bin P  taskboard 可执行文件（默认 env UPSTREAM_WATCH_TASKBOARD 或 taskboard）
 
 退出码（--check，优先级 2 > 4 > 3 > 10 > 0；另：无 checked 且无 error → 6）：
   0   扫描完成、至少 1 行真正被检查、无 actionable
   10  有 actionable（MR merged / issue closed / commit 或 release 新于 local_baseline /
       review_after 已过）
   2   用法或清单 schema 错（坏行/缺列/多列/枚举/日期/重复 id）
-  3   网络/provider 不可达或数据坏（超时/5xx/解析坏/引用 404）
+  3   网络/provider 不可达或数据坏（超时/5xx/解析坏/引用 404）；或 --emit-tasks 真实
+      建单失败（taskboard 返回非零/超时）——失败会打印，绝不静默吞掉
   4   凭据缺失或认证失败（无 token / 401 / 403 / 406）
   6   SKIP：空清单、空过滤结果或全部行 skipped（manual/lore/debian/github 无 token/
       state=retired）——明确 SKIP，不算绿
@@ -56,7 +62,9 @@ import io
 import json
 import os
 import re
+import shlex
 import socket
+import subprocess
 import sys
 import tempfile
 import urllib.error
@@ -76,7 +84,10 @@ SKIP_PROVIDERS = {"manual", "lore", "debian"}
 DEFAULT_MANIFEST = "device/versions/upstream-watch.tsv"
 TOKENS_ENV = os.path.expanduser("~/.config/pi-auto/tokens.env")
 HTTP_TIMEOUT = 8.0
+TASKBOARD_TIMEOUT = 30.0
 DIRECT_HOSTS = {"gitlab.gnome.org"}
+REPO_ROOT = os.path.abspath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -751,6 +762,126 @@ def render_human(summary):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- 幂等建单（--emit-tasks）
+
+def resolve_taskboard_bin(cli_value=None, environ=None):
+    """CLI 参数 > env UPSTREAM_WATCH_TASKBOARD > 默认 taskboard。"""
+    if cli_value:
+        return cli_value
+    env = os.environ if environ is None else environ
+    v = (env.get("UPSTREAM_WATCH_TASKBOARD") or "").strip()
+    return v or "taskboard"
+
+
+def evidence_fingerprint(item):
+    """稳定短哈希：id + 排序后的证据片段；同事件重复扫描同值，证据变化换值。
+
+    剔除会随上游推进而变的 compare 计数（`（compare 得 N 个新提交）`），
+    避免同一事件每周换 key 重复建草稿单。
+    """
+    segs = [x.strip() for x in re.split(r"[;\n]+", item.get("evidence") or "") if x.strip()]
+    segs = [re.sub(r"[（(]compare 得 \d+ 个新提交[）)]", "", x).strip() for x in segs]
+    segs = [x for x in segs if x]
+    payload = "%s|%s" % (item.get("id", ""), ";".join(sorted(segs)))
+    return hashlib.sha1(payload.encode("utf-8")).hexdigest()[:12]
+
+
+def build_task(item, repo_root=None):
+    rid = item.get("id", "")
+    fp = evidence_fingerprint(item)
+    key = "upstream-watch:%s:%s" % (rid, fp)
+    title = "upstream-watch: %s (%s) 上游变化跟进" % (rid, item.get("topic") or "-")
+    spec = ("upstream-watch 事件 id=%s topic=%s provider=%s key=%s 证据: %s" % (
+        rid, item.get("topic") or "-", item.get("provider") or "-", key,
+        item.get("evidence") or "-"))
+    acceptance = ("核对上游证据并更新 device/versions/upstream-watch.tsv 中 id=%s 行"
+                  "（state/retire_when/notes 与证据一致），或说明无需动作并关闭本单" % rid)
+    return {
+        "id": rid,
+        "topic": item.get("topic"),
+        "provider": item.get("provider"),
+        "fingerprint": fp,
+        "key": key,
+        "title": title,
+        "cwd": repo_root or REPO_ROOT,
+        "spec": spec,
+        "acceptance": acceptance,
+    }
+
+
+def taskboard_command(task, taskboard_bin):
+    return [taskboard_bin, "create", task["title"], "--cwd", task["cwd"],
+            "--draft", "--key", task["key"], "--level", "p2",
+            "--spec", task["spec"], "--acceptance", task["acceptance"]]
+
+
+def _taskboard_child_env():
+    """子进程不继承任何 *TOKEN* 环境变量（凭据不落到 taskboard 侧）。"""
+    return {k: v for k, v in os.environ.items() if "TOKEN" not in k}
+
+
+def _run_taskboard(cmd, timeout):
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                          env=_taskboard_child_env())
+    return proc.returncode, proc.stdout, proc.stderr
+
+
+def _apply_emit_rc(base_rc, emit_result):
+    """优先级 2>4>3>10>0：建单失败只在本来会返回 0/10 时抬成 3。"""
+    if emit_result and emit_result.get("failed") and base_rc in (0, 10):
+        return 3
+    return base_rc
+
+
+def render_emit_lines(emit_result, dry_run=False):
+    """人类模式输出行：dry-run 每 actionable 一条命令行；真实执行给每单一行结果。"""
+    lines = []
+    for t in emit_result.get("tasks", []):
+        if dry_run:
+            lines.append(t["command_line"])
+        elif t["status"] == "created":
+            lines.append("EMIT ok key=%s" % t["key"])
+        else:
+            lines.append("EMIT FAIL key=%s rc=%s error=%s" % (
+                t["key"], t["returncode"], t.get("error", "")))
+    return lines
+
+
+def emit_tasks(summary, taskboard_bin="taskboard", dry_run=False, runner=None,
+               timeout=TASKBOARD_TIMEOUT, repo_root=None):
+    """对每个 ACTIONABLE item 建单（dry-run 只打印）。返回 {tasks, emitted, failed}。"""
+    tasks = []
+    for item in summary.get("items", []):
+        if item.get("state") != "ACTIONABLE":
+            continue
+        t = build_task(item, repo_root=repo_root)
+        cmd = taskboard_command(t, taskboard_bin)
+        t["command"] = cmd
+        t["command_line"] = shlex.join(cmd)
+        if dry_run:
+            t["status"] = "printed"
+            t["returncode"] = None
+            t["error"] = ""
+            tasks.append(t)
+            continue
+        run = runner or _run_taskboard
+        try:
+            rc, _out, err = run(cmd, timeout)
+        except Exception as e:  # TimeoutExpired / OSError（含可执行缺失）/ 注入错误
+            rc, err = None, "%s: %s" % (type(e).__name__, e)
+        t["returncode"] = rc
+        if rc == 0:
+            t["status"] = "created"
+            t["error"] = ""
+        else:
+            t["status"] = "error"
+            t["error"] = (err or "").strip() or ("returncode=%s" % rc)
+        tasks.append(t)
+    emitted = sum(1 for t in tasks if t["status"] in ("created", "printed"))
+    failed = sum(1 for t in tasks if t["status"] == "error")
+    return {"tasks": tasks, "emitted": emitted, "failed": failed}
+
+
 # ---------------------------------------------------------------- selftest（离线）
 
 _SELFTEST_HEADER = "\t".join(HEADER)
@@ -976,6 +1107,125 @@ def _sf_token_no_leak(td):
     assert "***" in js, "redact 未生效"
 
 
+def _emit_fixture_summary(td, name, evidence_override=None):
+    p = _write_tsv(td, name, [_row(_selftest_row(id="emit-row", watch_refs="issue#607"))])
+
+    def fake(url, headers, host=None, cache_dir=None):
+        if url.endswith("/issues/607"):
+            return {"state": "closed"}
+        raise AssertionError("unexpected url: %s" % url)
+
+    summary, errs = scan_manifest(p, "2026-12-23", http_get=fake, tokens=_fake_tokens())
+    assert not errs and summary is not None
+    assert summary["actionable"] == 1 and summary["items"][0]["state"] == "ACTIONABLE", summary
+    if evidence_override is not None:
+        summary["items"][0]["evidence"] = evidence_override
+    return summary
+
+
+def _write_fake_taskboard(td, name, body):
+    path = os.path.join(td, name)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(body)
+    os.chmod(path, 0o755)
+    return path
+
+
+def _sf_emit_tasks_dry_run(td):
+    summary = _emit_fixture_summary(td, "emit-dry.tsv")
+    marker = os.path.join(td, "dry-called")
+    binp = _write_fake_taskboard(
+        td, "tb-dry.py",
+        "#!/usr/bin/env python3\n"
+        "open(%r, 'a').write('called\\n')\n" % marker)
+    res = emit_tasks(summary, taskboard_bin=binp, dry_run=True)
+    assert not os.path.exists(marker), "dry-run 真调了 taskboard"
+    assert res["failed"] == 0 and res["emitted"] == 1, res
+    assert len(res["tasks"]) == 1, res
+    line = res["tasks"][0]["command_line"]
+    for tok in ("create", "--draft", "--key upstream-watch:"):
+        assert tok in line, "dry-run 命令行缺 %s: %s" % (tok, line)
+    lines = render_emit_lines(res, dry_run=True)
+    assert len(lines) == 1, lines
+    assert "taskboard create" in lines[0].replace(binp, "taskboard"), lines[0]
+    assert exit_code(summary) == 10, "dry-run 不应改 ACTIONABLE rc"
+
+
+def _sf_emit_tasks_idempotent(td):
+    summary = _emit_fixture_summary(td, "emit-idem.tsv")
+    store = os.path.join(td, "tb-store.txt")
+    body = "\n".join([
+        "#!/usr/bin/env python3",
+        "import os, sys",
+        "store = %r" % store,
+        "args = sys.argv[1:]",
+        "key = ''",
+        "for i, a in enumerate(args):",
+        "    if a == '--key' and i + 1 < len(args):",
+        "        key = args[i + 1]",
+        "existing = []",
+        "if os.path.exists(store):",
+        "    with open(store, encoding='utf-8') as f:",
+        "        existing = [l.strip() for l in f if l.strip()]",
+        "if key in existing:",
+        "    print('exists key=' + key)",
+        "else:",
+        "    with open(store, 'a', encoding='utf-8') as f:",
+        "        f.write(key + '\\n')",
+        "    print('created key=' + key)",
+        "",
+    ])
+    binp = _write_fake_taskboard(td, "tb-idem.py", body)
+    r1 = emit_tasks(summary, taskboard_bin=binp)
+    r2 = emit_tasks(summary, taskboard_bin=binp)
+    assert r1["failed"] == 0 and r2["failed"] == 0, (r1, r2)
+    k1 = r1["tasks"][0]["key"]
+    k2 = r2["tasks"][0]["key"]
+    assert k1 == k2, "同事件重复扫描 key 变了: %s != %s" % (k1, k2)
+    assert k1.startswith("upstream-watch:emit-row:"), k1
+    assert len(k1.split(":")[-1]) == 12, "fingerprint 非 12 位短哈希: %s" % k1
+    with open(store, encoding="utf-8") as f:
+        lines = [l.strip() for l in f if l.strip()]
+    assert lines == [k1], "fake taskboard 幂等下应仅 1 单，得 %r" % lines
+
+    same_ev = _emit_fixture_summary(
+        td, "emit-idem3.tsv",
+        evidence_override="issue#607 closed（compare 得 99 个新提交）")
+    r_same = emit_tasks(same_ev, taskboard_bin=binp)
+    assert r_same["tasks"][0]["key"] == k1, "compare 计数变化不应换 key: %s" % r_same["tasks"][0]["key"]
+    changed = _emit_fixture_summary(
+        td, "emit-idem2.tsv",
+        evidence_override="issue#607 closed; 上游 tag v0.60.0 新于基线 v0.59.0")
+    r3 = emit_tasks(changed, taskboard_bin=binp)
+    k3 = r3["tasks"][0]["key"]
+    assert k3 != k1, "证据变化后 key 未变: %s" % k3
+    assert r3["failed"] == 0, r3
+    with open(store, encoding="utf-8") as f:
+        lines2 = [l.strip() for l in f if l.strip()]
+    assert len(lines2) == 2, "证据变化应新增一单，store=%r" % lines2
+
+
+def _sf_emit_tasks_failure(td):
+    summary = _emit_fixture_summary(td, "emit-fail.tsv")
+    binp = _write_fake_taskboard(
+        td, "tb-fail.sh", "#!/usr/bin/env sh\necho boom-nonzero >&2\nexit 1\n")
+    res = emit_tasks(summary, taskboard_bin=binp)
+    assert res["failed"] == 1 and res["emitted"] == 0, res
+    t = res["tasks"][0]
+    assert t["status"] == "error" and t["returncode"] == 1, t
+    assert "boom-nonzero" in t["error"], "失败细节被吞: %r" % t["error"]
+    base_rc = exit_code(summary)
+    assert base_rc == 10, base_rc
+    assert _apply_emit_rc(base_rc, res) == 3, "非零失败应 rc=3"
+
+    def timeout_runner(cmd, timeout):
+        raise subprocess.TimeoutExpired(cmd, timeout)
+
+    res2 = emit_tasks(summary, taskboard_bin=binp, runner=timeout_runner, timeout=0.01)
+    assert res2["failed"] == 1 and "TimeoutExpired" in res2["tasks"][0]["error"], res2
+    assert _apply_emit_rc(base_rc, res2) == 3, "超时应 rc=3"
+
+
 _SELFTEST_CASES = [
     ("empty_skip", _sf_empty_skip),
     ("invalid_row", _sf_invalid_row),
@@ -984,6 +1234,9 @@ _SELFTEST_CASES = [
     ("auth_error", _sf_auth_error),
     ("network_error", _sf_network_error),
     ("token_no_leak", _sf_token_no_leak),
+    ("emit_tasks_dry_run", _sf_emit_tasks_dry_run),
+    ("emit_tasks_idempotent", _sf_emit_tasks_idempotent),
+    ("emit_tasks_failure", _sf_emit_tasks_failure),
 ]
 
 
@@ -1012,8 +1265,9 @@ EPILOG = """\
   device/scripts/upstream-watch.py --validate
   device/scripts/upstream-watch.py --check
   device/scripts/upstream-watch.py --check --json
+  device/scripts/upstream-watch.py --check --emit-tasks --dry-run
   device/scripts/upstream-watch.py --selftest       # 纯离线，黑洞代理下也 rc=0
-退出码（--check）：0 无变化 / 10 actionable / 2 schema 错 / 3 网络坏 / 4 凭据或认证错 / 6 SKIP
+退出码（--check）：0 无变化 / 10 actionable / 2 schema 错 / 3 网络坏或建单失败 / 4 凭据或认证错 / 6 SKIP
 """
 
 
@@ -1033,6 +1287,12 @@ def build_parser():
     ap.add_argument("--only-topic", default=None, help="只扫指定 topic")
     ap.add_argument("--date", default=None, help="覆盖今天（YYYY-MM-DD）")
     ap.add_argument("--cache-dir", default=None, help="原始 API 响应落盘缓存目录")
+    ap.add_argument("--emit-tasks", action="store_true",
+                    help="对每个 ACTIONABLE 执行 taskboard create（--key 幂等，--draft）")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="配合 --emit-tasks：只打印命令，不执行 taskboard")
+    ap.add_argument("--taskboard-bin", default=None,
+                    help="taskboard 可执行文件（默认 env UPSTREAM_WATCH_TASKBOARD 或 taskboard）")
     return ap
 
 
@@ -1079,11 +1339,37 @@ def run(argv=None):
             print("  " + redact(e, secrets), file=sys.stderr)
         return 2
 
+    if args.dry_run and not args.emit_tasks:
+        print("NOTE: --dry-run 只在 --emit-tasks 下生效（本次仍执行只读扫描）", file=sys.stderr)
+
+    emit_result = None
+    if args.emit_tasks:
+        emit_result = emit_tasks(
+            summary,
+            taskboard_bin=resolve_taskboard_bin(args.taskboard_bin),
+            dry_run=args.dry_run,
+        )
+        summary["emitted"] = emit_result["emitted"]
+        if emit_result["failed"]:
+            summary["emit_failed"] = emit_result["failed"]
+        summary["tasks"] = emit_result["tasks"]
+
     if args.json:
         print(redact(json.dumps(summary, ensure_ascii=False, indent=2), secrets))
     else:
         print(redact(render_human(summary), secrets))
-    return exit_code(summary)
+        if emit_result is not None:
+            for line in render_emit_lines(emit_result, dry_run=args.dry_run):
+                print(redact(line, secrets))
+            if emit_result["failed"]:
+                for t in emit_result["tasks"]:
+                    if t["status"] == "error":
+                        print(redact("EMIT FAIL %s key=%s rc=%s: %s" % (
+                            t["id"], t["key"], t["returncode"], t.get("error", "")),
+                            secrets), file=sys.stderr)
+
+    rc = exit_code(summary)
+    return _apply_emit_rc(rc, emit_result)
 
 
 def main():

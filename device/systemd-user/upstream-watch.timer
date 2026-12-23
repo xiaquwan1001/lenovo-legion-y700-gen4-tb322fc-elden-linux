@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly upstream-watch timer for y700-elden
+
+[Timer]
+OnCalendar=Mon 08:30
+Persistent=true
+RandomizedDelaySec=600
+Unit=upstream-watch.service
+
+[Install]
+WantedBy=timers.target
