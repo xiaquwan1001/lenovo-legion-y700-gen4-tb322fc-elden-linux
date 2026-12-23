@@ -1,9 +1,9 @@
 # 模块化边界（SSOT，2026-10-27 收尾轮）
 
 > 回答一个问题：**哪些驱动可以翻 `=m`、哪些必须留 `=y`、凭什么判。**
-> 数据来源 `archive/20261219-reports-old/modular-driver-audit-20261026.md`（全量分类表，逐符号理由）；
+> 数据来源 `git log -3 -- kernel/build/archive/20261219-reports-old/modular-driver-audit-20261026.md`（全量分类表，逐符号理由）；
 > 片段本体 `fragment-modular-v2.config`（42 符号，行内带理由）；门禁 `scripts/check-modular-config.sh`
-> （已接进 `scripts/check-doctor.sh` §12）。数字以审计报告为准，本文只写规则。
+> （已接进 `scripts/check-doctor.sh`）。数字以审计报告为准，本文只写规则。
 
 ## 1. 分类规则（判据 = 启动早期是否需要）
 

@@ -1,9 +1,3 @@
----
-status: active
-verified_at: 2026-12-22
-review_after: 2027-03-22
-source_commit: 98882608bc3da77ad19458273680a2c0f744b46a
----
 # armlinux-gaming — TRAJECTORY（方向 / 判据 / 未决）
 
 > 本文只保留方向决策、判据与未决；提交/文件/报告计数与阶段流水不入本文，统一用 `git log` / `git ls-files` 现场生成。
@@ -13,7 +7,7 @@ source_commit: 98882608bc3da77ad19458273680a2c0f744b46a
 
 - 两条 ARM Linux 游戏路线：Limbus/AppSealing 反作弊研究（rootcap 取证与路线裁决）与 Steam/Proton/x86 兼容层路线。
 - 不收内核/DT/显示链补丁（留设备主仓）、droidloom 运行时主体、Waydroid 冷备、设备镜像/APK/大体积下载件。
-- 设备 profile 与真机镜像证据留源仓（见 `MIGRATION.md` 与 `README.md` 边界节）。
+- 设备 profile 与真机镜像证据留源仓（溯源与边界用 `git log -3 -- gaming/MIGRATION.md gaming/README.md` 复核）。
 
 ## 2. 关键决策与路线
 
@@ -28,7 +22,7 @@ source_commit: 98882608bc3da77ad19458273680a2c0f744b46a
 
 - 路线结论以可复现证据落盘（`reports/`、`evidence/`、`scripts/`），每次判词注明证据来源与未闭环项。
 - 红线检查：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
-- 轨迹时效：`python3 tools/trajectory-check.py`（front-matter 必填/active 过期），`--selftest` 阴性样本必红。
+- 轨迹时效：`python3 tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
 
 ## 4. 未决与后续
 
@@ -41,7 +35,7 @@ source_commit: 98882608bc3da77ad19458273680a2c0f744b46a
 ## 5. 时间线入口与证据指针
 
 - `git log --reverse --date=short --pretty='%h %ad %s'`；`git log --reverse --stat`。
-- **Limbus 报告**：`reports/limbus-*`、`reports/limbus-rootcap-*`、`reports/limbus-intel-r96-*.md`、`reports/artifacts/limbus-*`。
+- **Limbus 报告**：`reports/limbus-*`、`reports/limbus-rootcap-*`、`reports/limbus-intel-r96-*`、`reports/artifacts/limbus-*`。
 - **Limbus 件**：`patches-userland/limbus-rootcap-*`、`patches-userland/droidloom-*`、`scripts/limbus-rootcap/`、`scripts/limbus-*`。
-- **Steam/G3 报告与件**：`reports/g3-*`、`archive/topics/WIN-X86-*.md`、`docs/STEAM-PROTON.md`、`scripts/steam/`、`desktop/`、`assets/`、`evidence/tablet-20261218/`、`scripts/win-x86-*.sh`、`env-pass/scripts/gaming-mode.sh`。
-- **治理**：`README.md`、`MIGRATION.md`、`docs/plans/`、`tools/redline-check.py`、`tools/redline-allowlist.tsv`；检查入口 `python3 tools/redline-check.py`、`python3 tools/trajectory-check.py`（`--selftest`）。
+- **Steam/G3 报告与件**：`reports/g3-*`、`archive/topics/WIN-X86-*`、`docs/`、`scripts/steam/`、`desktop/`、`assets/`、`evidence/tablet-20261218/`、`scripts/win-x86-*.sh`、`env-pass/scripts/gaming-mode.sh`。
+- **治理**：`README`、`MIGRATION`、`docs/plans/`、`tools/redline-check.py`、`tools/redline-allowlist.tsv`；检查入口 `python3 tools/redline-check.py`、`python3 tools/trajectory-check.py`（`--selftest`）。

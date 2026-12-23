@@ -23,12 +23,12 @@
 Waydroid 上游 + AOSP `hardware/interfaces` / `device/*/waydroid*`（详见各补丁 README）。
 
 ## 迁移来源
-见 `MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
-**104 文件 / 56 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-waydroid（public，main 已首推）；发展轨迹概况见 `TRAJECTORY.md`。
+迁移来源见 `git log -3 -- waydroid/MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
+**104 文件 / 56 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-waydroid（public，main 已首推）；发展轨迹概况用 `git log --oneline -- waydroid/TRAJECTORY.md` 复核。
 
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 当前 G2 主路线已切 droidloom，本仓为冷备跟进，不阻塞主线。
 
 ## 文档时效
-- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` front-matter 必填字段与 active 过期；`--selftest` 用坏样本阴性自测（必红）。
+- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。

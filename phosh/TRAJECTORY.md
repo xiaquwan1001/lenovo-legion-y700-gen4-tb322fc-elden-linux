@@ -1,9 +1,3 @@
----
-status: active
-verified_at: 2026-12-22
-review_after: 2027-03-22
-source_commit: 8d21806c5004e11819871cf4b13851b5a523c64e
----
 # armlinux-phosh — TRAJECTORY（方向 / 判据 / 未决）
 
 > 本文只保留方向决策、判据与未决；提交/文件/报告计数与阶段流水不入本文，统一用 `git log` / `git ls-files` 现场生成。
@@ -13,7 +7,7 @@ source_commit: 8d21806c5004e11819871cf4b13851b5a523c64e
 
 - 通用 ARM Linux 上游跟进仓：Phosh / Phoc / Stevia / Gmobile / Phosh Mobile Settings / Wayland protocols + 桌面会话辅助脚本。
 - 不含中文输入法栈（独立仓 `armlinux-ime`）、设备 gsettings/dconf/服务清单、设备 gmobile profile、机型特例。
-- 设备 profile 与真机证据留源仓（见 `MIGRATION.md` 与 `README.md` 边界节）。
+- 设备 profile 与真机证据留源仓（溯源与边界用 `git log -3 -- phosh/MIGRATION.md phosh/README.md` 复核）。
 
 ## 2. 关键决策与路线
 
@@ -27,7 +21,7 @@ source_commit: 8d21806c5004e11819871cf4b13851b5a523c64e
 
 - 通用代码/文档不写产品/机型特例：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
 - 上游投递前按 upstream 贡献门禁自查；每条论断附可复现证据（报告/补丁/命令），不以“曾做到”代替判据闭环。
-- 轨迹时效：`python3 tools/trajectory-check.py`（front-matter 必填/active 过期），`--selftest` 阴性样本必红。
+- 轨迹时效：`python3 tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
 
 ## 4. 未决与后续
 
@@ -41,7 +35,7 @@ source_commit: 8d21806c5004e11819871cf4b13851b5a523c64e
 ## 5. 时间线入口与证据指针
 
 - 完整提交史：`git log --reverse --date=short --pretty='%h %ad %s'`；文件级改动：`git log --reverse --stat`。
-- 迁移 provenance：`MIGRATION.md`、`README.md`（tag 名见 `MIGRATION.md`）。
+- 迁移 provenance：`MIGRATION`、`README`（tag 名用 `git log -3 -- phosh/MIGRATION.md` 复核）。
 - 各组件报告：`reports/phoc-*`、`reports/phosh-*`、`reports/stevia-*`、`reports/gmobile-*`、`reports/pms-*`、`reports/gesture-*`、`reports/wayland-protocols-*`、`reports/ux-*`。
-- 补丁与构建说明：`patches-userland/<组件>-*/README.md`、`patches-userland/upstream/`。
+- 补丁与构建说明：`patches-userland/<组件>-*/README`、`patches-userland/upstream/`。
 - 检查入口：`python3 tools/redline-check.py`；`python3 tools/trajectory-check.py`（`--selftest`）。

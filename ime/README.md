@@ -22,12 +22,12 @@
 fcitx5 / Rime / squeekboard / stevia（OSK）及 `phosh` 的 input-method 协议面（具体落点见各补丁 README）。
 
 ## 迁移来源
-见 `MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
-**108 文件 / 82 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-ime（public，main 已首推）；发展轨迹概况见 `TRAJECTORY.md`。
+迁移来源见 `git log -3 -- ime/MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
+**108 文件 / 82 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-ime（public，main 已首推）；发展轨迹概况用 `git log --oneline -- ime/TRAJECTORY.md` 复核。
 
 ## 红线
 - 通用代码不写产品/机型特例（检查模式见 `tools/redline-check.py`）。
 - 投递上游前按 `upstream-pr-etiquette` 自查。
 
 ## 文档时效
-- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` front-matter 必填字段与 active 过期；`--selftest` 用坏样本阴性自测（必红）。
+- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。

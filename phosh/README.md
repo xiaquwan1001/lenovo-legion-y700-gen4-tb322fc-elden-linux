@@ -19,15 +19,15 @@
 
 ## 上游
 `gitlab.gnome.org/World/Phosh/{phoc,phosh,stevia,gmobile}`、`guidog/phosh-mobile-settings`、`wayland-protocols`。
-跨 freedesktop / GTK 上游跟踪索引：`device/drafts/freedesktop-upstream-20261221/`（不另拆 wlroots/gtk 子仓；GTK 备料见该目录 `gtk/INDEX.md`）。
+跨 freedesktop / GTK 上游跟踪索引：`device/drafts/freedesktop-upstream-20261221/`（不另拆 wlroots/gtk 子仓；GTK 备料用 `git ls-files 'device/drafts/freedesktop-upstream-20261221/gtk/*'` 现查）。
 
 ## 迁移来源
-见 `MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
-**414 文件 / 189 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-phosh（public，main 已首推）；发展轨迹概况见 `TRAJECTORY.md`。
+迁移来源见 `git log -3 -- phosh/MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
+**414 文件 / 189 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-phosh（public，main 已首推）；发展轨迹概况用 `git log --oneline -- phosh/TRAJECTORY.md` 复核。
 
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 投递上游前按 `upstream-pr-etiquette` 自查。
 
 ## 文档时效
-- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` front-matter 必填字段与 active 过期；`--selftest` 用坏样本阴性自测（必红）。
+- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。

@@ -3,19 +3,19 @@
 根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `device/` `kernel/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/`。
 每个主题内约定：`patches/`（补丁与备料）、`drafts/`（草稿/上游未定稿）、`scripts/`（脚本）、`reports/`（报告）、`pitfalls/`（踩坑）、`archive/`（归档），按需另有 `versions/` `reference/`。
 
-- **设备文档**：`device/docs/DEVICE/README.md`（设备/分区/槽位）、`device/docs/RESOURCES/README.md`、`device/docs/RUNBOOK-BRINGUP/README.md`。
+- **设备文档**：入口 `git ls-files 'device/docs/*'`（设备/分区/槽位、资源、上机手册）。
 - **脚本落点**：通用设备/构建/刷写脚本 = `device/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`。
-- **内核补丁**：`kernel/<子系统>/patches/`（上游系列备料见 `kernel/<子系统>/drafts/`，总则 `kernel/README.md`、`kernel/upstream/README.md`）。
-- **踩坑**：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`，索引 `device/pitfalls/PITFALLS-INDEX.md`。
+- **内核补丁**：`kernel/<子系统>/patches/`（上游系列备料见 `kernel/<子系统>/drafts/`；投递规则复核 `git log -5 -- kernel/upstream/README.md`）。
+- **踩坑**：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`，索引 `git log -3 -- device/pitfalls/PITFALLS-INDEX.md`。
 - **不纳管**：构建产物/运行镜像/备份（`device/out/` `device/backup/` `device/wt/` `device/logs/` `device/runs/` `kernel/cache/` 及上游源码软链）按 `.gitignore` 排除。
 
 ## 核心原则（每条只写判据口径，细节在指针处）
 
 - **chroot 构建免密入口**：phosh/phoc 一类只走 `sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`；封装 = `phosh/scripts/build-phosh-fork-tests.sh`（`--detach` 转后台）
 - **设备写入口优先**：能用 fastboot 完成的不进 EDL；先查 `device/scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）；归档 `.img` 禁跑 `fsck.f2fs -l` 一类原地改写工具。
-- **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）；QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。→ §附录 7.2
-- **能力缺口默认上游化**：默认 = 查上游是否已有人在做 + **尝试提 PR/MR/issue**，并把缺口登记；本机规避只作「合入前临时手段」，**不得替代立项**。→ §附录 7.3
-- **上游发信**：① 披露 AI 辅助；② 每条论断附可复现证据；③ 逐条回应 reviewer 不说套话；机器检查 `kernel/upstream/scripts/msg-style-check.py`。真正发出内核补丁/上游信件前须经用户二次核对（`kernel/upstream/scripts/send-approval.sh`）。→ §附录 7.5
+- **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）；QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。
+- **能力缺口默认上游化**：默认 = 查上游是否已有人在做 + **尝试提 PR/MR/issue**，并把缺口登记；本机规避只作「合入前临时手段」，**不得替代立项**。
+- **上游发信**：① 披露 AI 辅助；② 每条论断附可复现证据；③ 逐条回应 reviewer 不说套话；机器检查 `kernel/upstream/scripts/msg-style-check.py`。真正发出内核补丁/上游信件前须经用户二次核对（`kernel/upstream/scripts/send-approval.sh`）。
 
 ## 项目记忆（只留「违反即事故」的一行判据）
 

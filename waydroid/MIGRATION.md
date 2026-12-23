@@ -12,5 +12,5 @@
 ## Redline ratchet
 
 - 通用红线检查：`python3 tools/redline-check.py`（模式 `elden|TB322FC|Lenovo`；冻结基线 `tools/redline-allowlist.tsv`，来自 y700-elden@05b1452，2026-12-18）。
-- 现状（2026-12-18 迁移后清理）：历史 patches/reports 与设备专用集成脚本中仍有命中；本次新增 `TRAJECTORY.md` 因迁移溯源登记 2 行，低风险清理净减 4 行，基线由 37 文件 / 187 行收紧到 36 文件 / 185 行；ratchet 只允许减少，不允许新增代码路径/新增行。
+- 现状（2026-12-18 迁移后清理）：历史 patches/reports 与设备专用集成脚本中仍有命中；本次新增 `TRAJECTORY` 因迁移溯源登记 2 行，低风险清理净减 4 行，基线由 37 文件 / 187 行收紧到 36 文件 / 185 行；ratchet 只允许减少，不允许新增代码路径/新增行。
 - 清理时逐步收紧 allowlist（`--update` 重生成），直到非白名单为 0。

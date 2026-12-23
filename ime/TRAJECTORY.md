@@ -1,9 +1,3 @@
----
-status: active
-verified_at: 2026-12-22
-review_after: 2027-03-22
-source_commit: d924173c00b54a36a20c61cbca6bea031f4133e2
----
 # armlinux-ime — TRAJECTORY（方向 / 判据 / 未决）
 
 > 本文只保留方向决策、判据与未决；提交/文件/报告计数与阶段流水不入本文，统一用 `git log` / `git ls-files` 现场生成。
@@ -12,7 +6,7 @@ source_commit: d924173c00b54a36a20c61cbca6bea031f4133e2
 ## 1. 方向与边界
 
 - 中文输入法 / 虚拟键盘通用跟进仓：zh-ime、fcitx5/Rime、phosh-osk-stevia、OSK focusd 与 completer。
-- 设备 profile/包装件留源仓（见 `MIGRATION.md` 与 `README.md` 边界节）；stevia 源码补丁与上游 MR 台账归 `armlinux-phosh`，本仓负责输入法栈语义、规格与验收判据。
+- 设备 profile/包装件留源仓（溯源与边界用 `git log -3 -- ime/MIGRATION.md ime/README.md` 复核）；stevia 源码补丁与上游 MR 台账归 `armlinux-phosh`，本仓负责输入法栈语义、规格与验收判据。
 
 ## 2. 关键决策与路线
 
@@ -29,7 +23,7 @@ source_commit: d924173c00b54a36a20c61cbca6bea031f4133e2
 
 - 机判优先：`scripts/ime-single-stack.sh`（C1–C9）、`scripts/osk-flows.sh` + `osk-flows-selftest.sh`、`scripts/ime-pipe-proto-selftest.sh` 等，报告读数可复核。
 - 红线检查：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
-- 轨迹时效：`python3 tools/trajectory-check.py`（front-matter 必填/active 过期），`--selftest` 阴性样本必红。
+- 轨迹时效：`python3 tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
 
 ## 4. 未决与后续
 
@@ -40,6 +34,6 @@ source_commit: d924173c00b54a36a20c61cbca6bea031f4133e2
 ## 5. 时间线入口与证据指针
 
 - 完整提交史：`git log --reverse --date=short --pretty='%h %ad %s'`；文件级改动：`git log --reverse --stat`。
-- 迁移 provenance：`MIGRATION.md`、`README.md`（tag 名见 `MIGRATION.md`）。
-- 报告与补丁：`reports/`、`patches-userland/` 各 README/BUILD.md；源仓证据在源仓 `reports/`、`TASKS/`、`PITFALLS/`（见 `MIGRATION.md`）。
+- 迁移 provenance：`MIGRATION`、`README`（tag 名用 `git log -3 -- ime/MIGRATION.md` 复核）。
+- 报告与补丁：`reports/`、`patches-userland/` 各 README/BUILD；源仓证据在源仓 `reports/`、`TASKS/`、`PITFALLS/`（溯源用 `git log -3 -- ime/MIGRATION.md` 复核）。
 - 检查入口：`python3 tools/redline-check.py`；`python3 tools/trajectory-check.py`（`--selftest`）。

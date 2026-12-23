@@ -1,9 +1,3 @@
----
-status: active
-verified_at: 2026-12-22
-review_after: 2027-03-22
-source_commit: da91ae22c0dabaa956420f912d6d421c272e1c37
----
 # ATL 上游化：实投 Draft MR `!383`（`AlertDialog.Builder.setOnDismissListener`）
 
 > 触发：真实第三方 APK Accelerrace 在 `WebChromeClient.onJsConfirm` 回调后调

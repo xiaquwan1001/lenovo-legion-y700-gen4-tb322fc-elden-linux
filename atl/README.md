@@ -22,8 +22,8 @@
 Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*`）。
 
 ## 迁移来源
-见 `MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
-**289 文件 / 47 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-atl（public，main 已首推）；发展轨迹概况见 `TRAJECTORY.md`。
+迁移来源见 `git log -3 -- atl/MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
+**289 文件 / 47 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-atl（public，main 已首推）；发展轨迹概况用 `git log --oneline -- atl/TRAJECTORY.md` 复核。
 
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
@@ -31,4 +31,4 @@ Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*`）�
 - 投递上游前按 y700 仓技能 `upstream-pr-etiquette` 自查；每条论断附可复现证据。
 
 ## 文档时效
-- `python3 atl/scripts/tools/trajectory-check.py` 检查 `TRAJECTORY.md` front-matter 必填字段与 active 过期；`--selftest` 用坏样本阴性自测（必红）。
+- `python3 atl/scripts/tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。

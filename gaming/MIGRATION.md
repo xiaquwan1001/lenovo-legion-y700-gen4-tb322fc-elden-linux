@@ -26,8 +26,8 @@
 - `scripts/steam/{bootstrap-user.sh,run-steam-user.sh,steam-arm64.sh}`（从 `~/g3-steam/`、`~/.local/bin/steam-*.sh` 泛化路径后加入）
 - `desktop/steam-arm64.desktop`、`assets/steam-arm64.svg`
 - `evidence/tablet-20261218/`：Steam 日志 + g3-steam dl/work 小件（排除大体积 tar.xz）
-- `docs/STEAM-PROTON.md`：路线/根因/绕行/下一步（据平板会话实测与 PC 历史报告整理）
-- `docs/plans/`：自来源仓 @05b1452 的 `.pi/plans/lane-g3-x86/PLAN.md` 与 `.pi/plans/lane-limbus-appsealing/PLAN.md`
+- `docs/`（STEAM-PROTON）：路线/根因/绕行/下一步（据平板会话实测与 PC 历史报告整理）
+- `docs/plans/`：自来源仓 @05b1452 的 `lane-g3-x86` 与 `lane-limbus-appsealing` 计划快照
 
 ## Redline ratchet
 

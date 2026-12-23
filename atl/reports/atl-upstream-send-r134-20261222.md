@@ -1,9 +1,3 @@
----
-status: active
-verified_at: 2026-12-22
-review_after: 2027-03-22
-source_commit: 9b206add52ec9c8d83d6d2657a63dd0fa3d1c3b9
----
 # ATL 上游化 r134：实投 MR `!379`（WebView JS 对话框回调）
 
 > 触发：2026-12-22 已补真实第三方 APK 卡点（Accelerrace，未修 FAIL / 已修 PASS，宿主 vscreen、未上机），

@@ -4,10 +4,10 @@
 > `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `uefi/` `general/`）；
 > 上游系列草稿/备料在 `kernel/<子系统>/drafts/` 与 `kernel/upstream/`；内核配置/构建脚本与配置快照在 `kernel/build/`
 > （`kernel/build/scripts/`、`kernel/build/patches/`）。
-> 本文档沿用原 `patches/README.md` 口径；下文旧路径按上面对应新位置理解。
+> 本文档沿用原 `patches/` README 口径；下文旧路径按上面对应新位置理解。
 >
 > 迭代流程本身不在这里写，见 `kernel/build/scripts/build-kernel.sh`、`device/scripts/iterate.sh`、`device/scripts/mod-loop.sh`
-> 的头部注释与 `device/docs/RUNBOOK-BRINGUP/README.md`。
+> 的头部注释与设备上机手册（`git ls-files 'device/docs/RUNBOOK-BRINGUP/*'`）。
 
 ## 0. 内核树指针
 
@@ -26,21 +26,21 @@ git -C build/daily format-patch -o ../../kernel/<子系统>/drafts/<系列名>/ 
 ```
 
 - 一个逻辑改动一个提交；`From`/`SoB` 与投递版一致（`git format-patch` 生成，不手写）。
-- 投递过的系列进 `kernel/<子系统>/drafts/<系列名>/`（总则见 `kernel/upstream/README.md`），同目录 `README.md` 记：投递日期、Message-ID/URL、
-  reviewer 意见、v2/v3 变更、是否 superseded。**状态以各主题 `reports/upstream-status-*.md` 为准**。
+- 投递过的系列进 `kernel/<子系统>/drafts/<系列名>/`（总则复核 `git log -3 -- kernel/upstream/README.md`），同目录 `README` 记：投递日期、Message-ID/URL、
+  reviewer 意见、v2/v3 变更、是否 superseded。**状态以各主题 `reports/upstream-status-*` 为准**。
 - 候选/未实施补丁（`candidate-*.patch`、`draft-*.patch`）**保留备查**，文档里明确写「保留备查，不实施」。
 
 ## 2. 目录索引
 
 | 目录 | 装什么 | 权威文件 |
 |---|---|---|
-| `kernel/upstream/` + `<子系统>/drafts/` | 向上游投递过的系列备料 + 状态 | 各系列 `README.md`；各主题 `reports/upstream-status-*.md` |
-| `<子系统>/patches/kernel-history/`、`kernel/build/patches/kernel-history/` | 内核历史增量补丁集（浅克隆仓的权威文本记录） | `device/docs/RESOURCES/README.md` §3 |
+| `kernel/upstream/` + `<子系统>/drafts/` | 向上游投递过的系列备料 + 状态 | 各系列 `README`；各主题 `reports/upstream-status-*` |
+| `<子系统>/patches/kernel-history/`、`kernel/build/patches/kernel-history/` | 内核历史增量补丁集（浅克隆仓的权威文本记录） | `git log -3 -- device/docs/RESOURCES/README.md` |
 | `kernel/uefi/` | UEFI / EDK2 线的补丁与配方 | `kernel/uefi/versions/patches-uefi-status.tsv` |
 | `local/`、`dt/`、`extmod/` | 本地驱动/DT/外部模块改动 | 各目录 README（无则看补丁头） |
-| 各特性目录（`aw86927-*`、`m4-camss-*`、`gunyah/`、`phoc-*`、`waydroid-camera-*` …） | 一次性系列的备料与产物说明 | 目录内 `README.md` |
-| `kernel/build/patches/config-history-20261113/` | 历史 `.config` 快照归档（tar.zst + 逐件 sha） | 该目录 `README.md` |
-| `kernel/MODULAR-BOUNDARY.md` | 哪些驱动能 `=m`、哪些必须 `=y`、判据 | 该文档自身 |
+| 各特性目录（`aw86927-*`、`m4-camss-*`、`gunyah/`、`phoc-*`、`waydroid-camera-*` …） | 一次性系列的备料与产物说明 | 目录内 `README` |
+| `kernel/build/patches/config-history-20261113/` | 历史 `.config` 快照归档（tar.zst + 逐件 sha） | 该目录 `README` |
+| `kernel/MODULAR-BOUNDARY.md` | 哪些驱动能 `=m`、哪些必须 `=y`、判据 | `git log -3 -- kernel/MODULAR-BOUNDARY.md` |
 
 ## 3. 内核配置：fragment 是源，快照是记录
 
@@ -60,7 +60,7 @@ git -C build/daily format-patch -o ../../kernel/<子系统>/drafts/<系列名>/ 
 - **留在 `kernel/build/patches/` 平铺**：现役 SSOT（`config-daily-c1/c2/c3`）、脚本硬编码件
   （`config-vk40-bringup`、`config-vk127-working-*`、`config-vk163-modular-v2-*`、`config-m3v2-suspend-*`）。
 - **进归档包**：被取代的历史快照，攒到整理轮打进 `config-history-<date>.tar.zst`，
-  附逐件 `SHA256SUMS` 与索引 `README.md`（见 `config-history-20261113/README.md` 的清单与取回命令）。
+  附逐件 `SHA256SUMS` 与索引 `git log -3 -- kernel/build/patches/config-history-20261113/README.md`（清单与取回命令）。
 - 同一内容不另存第二份：先 `sha256sum` 比对（历史上出现过 3 件逐字节相同的模块化快照）。
 
 ## 4. 硬约束

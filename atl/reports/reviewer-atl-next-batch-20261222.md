@@ -1,9 +1,3 @@
----
-status: active
-verified_at: 2026-12-22
-review_after: 2027-03-22
-source_commit: 38dec0de22
----
 # Review：ATL 下一批两条 worker 产出（`atl-nits` MR !379 三条 nit 收口 / `atl-alertmr` 新 Draft MR !383）
 
 > 复核范围：主仓未提交改动（`atl/patches/atl-webview-dialogs-20261221/**`、`atl/patches/atl-alertdialog-dismiss-20261222/**`、
