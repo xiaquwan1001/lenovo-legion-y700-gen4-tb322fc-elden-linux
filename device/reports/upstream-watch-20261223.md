@@ -6,7 +6,7 @@ source_commit: 86dca2e682
 ---
 # upstream-watch 落地报告（2026-12-23）
 
-依据草案 `device/drafts/upstream-watch-20261223/DESIGN.md`，本轮完成 P1（清单+只读扫描+selftest）与 P2（退役棘轮+旧存量冻结），P3 未做留待办。
+依据草案 `device/drafts/upstream-watch-20261223/DESIGN.md`，本轮完成 P1（清单+只读扫描+selftest）与 P2（退役棘轮+旧存量冻结），P3 已由 a8786e02a7 完成（见 `device/reports/upstream-watch-p3-20261223.md`）。
 
 ## 交付
 
@@ -26,6 +26,6 @@ source_commit: 86dca2e682
 
 ## 未做 / 留待办
 
-- P3 未做：定时扫描（systemd user timer / pi-auto 入口）、taskboard `--key` 幂等建单、mailbox 摘要通知。
+- P3 已由 a8786e02a7 完成：定时扫描（systemd user timer / pi-auto 入口）、taskboard `--key` 幂等建单、mailbox 摘要通知；收口报告 `device/reports/upstream-watch-p3-20261223.md`。
 - `lore`/`debian` provider 仅 schema 占位（skipped）；`github` 依赖 `GH_TOKEN`（缺则 skipped 不记 error）。
 - `retirable` 的墙钟/上游 merged 联动依赖可选 `--scan-json`，本轮流程未接入；当前真仓 retirable=1 来自 `state=retired` 归档行。

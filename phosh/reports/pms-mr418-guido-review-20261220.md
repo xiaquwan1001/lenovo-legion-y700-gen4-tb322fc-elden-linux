@@ -100,7 +100,7 @@
 
 **远端状态（§4.2 快照，2026-12-20；已被 2026-12-23 回填取代）**：`!418` 仍为 Draft，head 仍是旧 `67b43419`，pipeline `1168934` success；fork 分支 `applications-panel-26` 未推新提交；`pms#26` 链接评论未发（草稿见 §4.1）。
 
-> 2026-12-23 现查：head 已推 `5915b106`、pipeline `1170296` success、note `2973784` 已发、9/9 resolvable threads 已 resolved；详见 `phosh/reports/pms-26-mr-20261220.md`「上游状态回填（2026-12-23）」。`pms#26` 链接评论仍待用户审阅草稿 `phosh/reports/pms-26-link-comment-20261223.md`。
+> 2026-12-23 现查：head 已推 `5915b106`、pipeline `1170296` success、note `2973784` 已发、9/9 resolvable threads 已 resolved；详见 `phosh/reports/pms-26-mr-20261220.md`「上游状态回填（2026-12-23）」。`pms#26` 链接评论已发 note `2974774`（2026-12-23，记录见 `phosh/reports/pms-26-link-comment-20261223.md`）。
 
 **恢复工作的最小步骤**
 1. 修上述 2 缺陷 → chroot 构建/单测（§4 命令）→ 上机复验 ②④⑧（脚本在 `out/pms-26/mr418/`）→ `git -C ~/src/pms-133-adaptive commit --amend`。
