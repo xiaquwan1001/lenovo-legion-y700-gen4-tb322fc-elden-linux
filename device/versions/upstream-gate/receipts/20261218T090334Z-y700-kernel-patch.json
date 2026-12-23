@@ -1,0 +1,61 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-18T09:03:34Z",
+ "profile": "y700-kernel",
+ "channel": "kernel-mail",
+ "kind": "patch",
+ "repo": "",
+ "series": "patches/upstream/drm-panel-failed-state-v5-20261204",
+ "series_sha256": "75856c6e68a4944df6c112b18ddd3f2d9c95d29771078fb50c386aa27958c4d7",
+ "inputs_sha256": "75856c6e68a4944df6c112b18ddd3f2d9c95d29771078fb50c386aa27958c4d7",
+ "ttl_until": "2026-12-19T09:03:34Z",
+ "strict": false,
+ "backends": {
+  "msg_style": {
+   "path": "/home/xuqianhui/y700-elden/scripts/msg-style-check.py",
+   "exists": true,
+   "sha256": "e14f6ed234b9805b991665521d5f1e919ef71cbdb6f5ee48bd5fe4fe829bad23"
+  },
+  "clean_check": {
+   "path": "/home/xuqianhui/y700-elden/scripts/upstream-clean-check.py",
+   "exists": true,
+   "sha256": "54bb4fca4826e7d1c992e9dc7c635915b22adc5ec09de5138ff810e1b41f0423"
+  },
+  "mail_audit": {
+   "path": "/home/xuqianhui/y700-elden/scripts/mail-style-audit.py",
+   "exists": true,
+   "sha256": "41101adf5e6450e6a70c42b1a718fe3d53ddd4402ce3710e6473140afe1dd9a4"
+  }
+ },
+ "disabled_rules": {
+  "U1/U2/U4/U5/U6/U12/U16/U17/U18": "kernel series profile：这些声明式证据由 Y700 G1-G9/SEND.conf/SENT.md 提供，不在 series 级重复判"
+ },
+ "rules_owner": "~/y700-elden/scripts/{msg-style-check.py,upstream-clean-check.py}",
+ "rc": 0,
+ "exit_style": "cpg",
+ "counts": {
+  "pass": 1,
+  "warn": 2,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "K1",
+   "level": "WARN",
+   "msg": "msg-style WARN 0001-drm-panel-skip-enable-after-a-failed-prepare.patch"
+  },
+  {
+   "id": "K2",
+   "level": "WARN",
+   "msg": "clean-check 仅 WARN（narr 缺项；不判红）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "全部补丁含 Signed-off-by"
+  }
+ ]
+}

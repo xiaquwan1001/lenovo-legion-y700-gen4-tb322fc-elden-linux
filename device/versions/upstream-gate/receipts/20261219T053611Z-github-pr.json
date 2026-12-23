@@ -1,0 +1,130 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-19T05:36:11Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "pr",
+ "repo": "denialwm/linux-perpetua",
+ "draft": "pr-linux-perpetua.md",
+ "draft_sha256": "04d394bfab9718881fb074e73323c8f435dad4daee1e7d4cb964ec654c53c962",
+ "inputs_sha256": "04d394bfab9718881fb074e73323c8f435dad4daee1e7d4cb964ec654c53c962",
+ "ttl_until": "2026-12-19T09:36:11Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 16,
+  "warn": 4,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "denialwm/linux-perpetua 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'linux-perpetua devices/elden and arch/arm64/boot/dts/qcom' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Lenovo Legion Y700 Gen4 (TB322FC) boots mainline/perpetua with display, touch, USB, Wi-Fi and audio"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：upstream novatek NT36536 touch, WCN7860 PMU/BT, sm8750.dtsi, android-gki boot adapter"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 15 条，选择另起一线：new:no existing elden/Lenovo Y700 line among 15 keyword hits (other devices: erhai SM8750…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U20",
+   "level": "PASS",
+   "msg": "文件级撞车 12 处，已给决策：new:no existing elden/Lenovo Y700 line among 15 keyword hits (other devices: er…"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "WARN",
+   "msg": "长度：1942 字符 > 软线 1200"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：real-device，command"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xiaquwan1001"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：perpetua/v7.3 538e1ecdc, arm64 LLVM=1, SM8750P TB322FC, stock Lenovo ZUXOS 1.5.10.259 And…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：devices/config elden OBJDIR -> make Image modules dtbs -> devices/check elden OBJDIR 538e…"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：25 commits: SM8750 dtsi updates, bindings then drivers (AW86937, display, iris, WL2868C/P…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

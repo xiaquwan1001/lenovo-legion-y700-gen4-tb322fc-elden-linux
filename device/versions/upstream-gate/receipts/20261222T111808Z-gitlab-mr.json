@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-22T11:18:08Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "android_translation_layer/android_translation_layer",
+ "draft": "atl/patches/atl-webview-dialogs-20261221/upstream/MR-DESCRIPTION.md",
+ "draft_sha256": "5d2a098c4ef794fdef3736c242837dc9b1a9b01590eace61790423b569f3ba2b",
+ "inputs_sha256": "5d2a098c4ef794fdef3736c242837dc9b1a9b01590eace61790423b569f3ba2b",
+ "ttl_until": "2026-12-22T15:18:08Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 21,
+  "warn": 0,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "android_translation_layer/android_translation_layer 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：api-impl: WebChromeClient JS dialog callbacks in android/webkit + android_webkit_WebView.c"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：ATL never dispatches WebChromeClient JS dialog callbacks; apps showing their own AlertDialog get co…"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing ATL WebView internals; no new deps"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重通过（5 组同义词 / state=all / 全历史 / issue+PR / 分支）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（14 行 / 1191 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=6"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：Qianhui Xu"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：ATL master 2db81583224fa23503ef38ada9dcc25340a5652a, host x86-64 Linux vscreen profile lo…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：run Accelerace org.asafonov.accelerace 0.12 (sha256 fe705a15...) with ATL_UGLY_ENABLE_WEB…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：6 files +306/-1: JsResult/JsPromptResult + WebChromeClient/WebView + meson + android_webk…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

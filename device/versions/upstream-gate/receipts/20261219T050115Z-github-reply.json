@@ -1,0 +1,125 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-19T05:01:15Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "reply",
+ "repo": "earendil-works/pi",
+ "draft": "/tmp/queue-rpc-comment.md",
+ "draft_sha256": "bd0777adf490e9ac8b622a7c7815bf392faac19041172890fdb13efe13c88ac5",
+ "inputs_sha256": "bd0777adf490e9ac8b622a7c7815bf392faac19041172890fdb13efe13c88ac5",
+ "ttl_until": "2026-12-19T09:01:15Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 15,
+  "warn": 4,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "earendil-works/pi 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'issue #13364' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Label AI-assisted issue text as required by CONTRIBUTING"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：rpc-types.ts and agent-session.ts"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 26 条，选择贴入已有线：attach:https://github.com/earendil-works/pi/issues/13364"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（1 行 / 327 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：url"
+  },
+  {
+   "id": "U9",
+   "level": "WARN",
+   "msg": "未含 Assisted-by（该仓未强制；建议仍披露）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "WARN",
+   "msg": "mail-style-audit.py WARN/SKIP：== /home/xuqianhui/.cache/pi-tmp/upstream-gate-f044nyf7/reply.txt 自有正文 0 行 / 锚点 强1 弱0 / 附和辞 0 / 感谢 0 / 过程表态 0 SKIP M1: 未给 --thread，无法比对 reviewer 措辞 SKIP M6: 未给 --thread，无法抽 reviewer 待答项 VERDICT: WARN"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xiaquwan1001"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  }
+ ]
+}

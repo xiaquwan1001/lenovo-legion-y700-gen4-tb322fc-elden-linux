@@ -1,0 +1,120 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-19T05:02:35Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "issue",
+ "repo": "denialwm/denial",
+ "draft": "issue7-firefox.md",
+ "draft_sha256": "5d784f3fde4afea11cd4f3f0ac2ec72ea56d96a07d5f4e7a62db88534221c323",
+ "inputs_sha256": "5d784f3fde4afea11cd4f3f0ac2ec72ea56d96a07d5f4e7a62db88534221c323",
+ "ttl_until": "2026-12-19T09:02:35Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 12,
+  "warn": 6,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "denialwm/denial 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'deniald mobile shell window geometry / Flutter mobile stage' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Firefox launched from the mobile home does not fill the screen; wallpaper strip below the window"
+  },
+  {
+   "id": "U3",
+   "level": "WARN",
+   "msg": "未给 --reuse（bugfix 可接受；若能指出复用点更好）"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 64 条，选择另起一线：new: #190/#230/#231 are mobile tiled states and initial configure, #420/#439 add osk.resi…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "WARN",
+   "msg": "长度：1660 字符 > 软线 1600"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "WARN",
+   "msg": "comments_24h=2 ≥ 软线 2"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xiaquwan1001 (device owner)"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：Denial 0.7.4-1, Debian 13 trixie aarch64, TB322FC/elden 1904x3040 at scale 2.5, Firefox E…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：Mobile shell, launch Firefox ESR from home; capture shows window 1904x2490 leaving wallpa…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

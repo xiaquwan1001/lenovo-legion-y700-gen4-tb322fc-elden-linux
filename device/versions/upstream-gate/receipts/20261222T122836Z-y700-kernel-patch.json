@@ -1,0 +1,122 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-22T12:28:36Z",
+ "profile": "y700-kernel",
+ "channel": "kernel-mail",
+ "kind": "patch",
+ "repo": "",
+ "series": "kernel/audio/drafts/aw88461-v3-20261221",
+ "series_sha256": "fb5990a1ed5474cb83165cccdaf615328e679894296e06625c92ed41aed5e8f1",
+ "inputs_sha256": "fb5990a1ed5474cb83165cccdaf615328e679894296e06625c92ed41aed5e8f1",
+ "ttl_until": "2026-12-23T12:28:36Z",
+ "strict": false,
+ "backends": {
+  "msg_style": {
+   "path": "/home/xuqianhui/y700-elden/kernel/upstream/scripts/msg-style-check.py",
+   "exists": true,
+   "sha256": "e14f6ed234b9805b991665521d5f1e919ef71cbdb6f5ee48bd5fe4fe829bad23"
+  },
+  "clean_check": {
+   "path": "/home/xuqianhui/y700-elden/kernel/upstream/scripts/upstream-clean-check.py",
+   "exists": true,
+   "sha256": "54bb4fca4826e7d1c992e9dc7c635915b22adc5ec09de5138ff810e1b41f0423"
+  },
+  "mail_audit": {
+   "path": "/home/xuqianhui/y700-elden/kernel/upstream/scripts/mail-style-audit.py",
+   "exists": true,
+   "sha256": "41101adf5e6450e6a70c42b1a718fe3d53ddd4402ce3710e6473140afe1dd9a4"
+  }
+ },
+ "disabled_rules": {
+  "U1/U2/U4/U5/U6/U12/U16/U17/U18": "kernel series profile：这些声明式证据由 Y700 G1-G9/SEND.conf/SENT.md 提供，不在 series 级重复判"
+ },
+ "rules_owner": "~/y700-elden/kernel/upstream/scripts/{msg-style-check.py,upstream-clean-check.py}",
+ "waivers": {},
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 14,
+  "warn": 1,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0000-cover-letter.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch"
+  },
+  {
+   "id": "K2",
+   "level": "WARN",
+   "msg": "clean-check 仅 WARN（narr 缺项；不判红）"
+  },
+  {
+   "id": "U23",
+   "level": "PASS",
+   "msg": "多枚系列有 cover（12 枚）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "全部补丁含 Signed-off-by"
+  }
+ ]
+}

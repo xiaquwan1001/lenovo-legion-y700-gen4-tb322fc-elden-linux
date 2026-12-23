@@ -1,0 +1,120 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-19T05:01:04Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "issue",
+ "repo": "earendil-works/pi",
+ "draft": "/tmp/queue-rpc-issue.md",
+ "draft_sha256": "4bd57a539b35c5f061d2dd19cef97a049e6ee618b0665eadc4a754bd0343275e",
+ "inputs_sha256": "4bd57a539b35c5f061d2dd19cef97a049e6ee618b0665eadc4a754bd0343275e",
+ "ttl_until": "2026-12-19T09:01:04Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 15,
+  "warn": 3,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "earendil-works/pi 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：rpc-mode: additive commands in packages/coding-agent/src/modes/rpc/rpc-types.ts and rpc-mode.ts"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Phone client can reorder/retarget/remove one queued message without clear_queue + replay, avoiding …"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：rpc-types.ts clear_queue response shape; queue_update payload; agent-session.ts getSteeringMessages…"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 26 条，选择另起一线：new: #13310 is delivery attribution, #12085/#9174/#12952 are extension-side queue access,…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（18 行 / 1534 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line"
+  },
+  {
+   "id": "U9",
+   "level": "WARN",
+   "msg": "未含 Assisted-by（该仓未强制；建议仍披露）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xiaquwan1001"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：Pi 1.10.0 and main efa4e75edc; Linux, RPC mode over stdin/stdout"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：With two messages queued while streaming, remove or move one: rpc-types.ts:22-38 only has…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

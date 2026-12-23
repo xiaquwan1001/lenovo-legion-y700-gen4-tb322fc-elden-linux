@@ -1,0 +1,136 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-18T09:00:17Z",
+ "profile": "pili",
+ "channel": "github",
+ "kind": "pr",
+ "repo": "Starfallan/PiliNara",
+ "draft": "/home/xuqianhui/cross-project-gate/fixtures/real/pili-commit-no-trailer.md",
+ "draft_sha256": "bcd0e3ff437e8f687c9b20954f12f177204dbee2d791cdab46447f5a1eaa4a04",
+ "inputs_sha256": "bcd0e3ff437e8f687c9b20954f12f177204dbee2d791cdab46447f5a1eaa4a04",
+ "ttl_until": "2026-12-18T13:00:17Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [
+  {
+   "repo": "Starfallan/PiliNara",
+   "rule": "U14",
+   "symptom": "channel-line-closed",
+   "strikes": 3,
+   "level": "BLOCK",
+   "reason": "arm64/Linux 线被撤回，PR 关闭",
+   "evidence": "blocklist.tsv:3; Pili++/.pi/memory/notes-history.md:51",
+   "updated": "2026-12-18"
+  }
+ ],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "cpg",
+ "counts": {
+  "pass": 11,
+  "warn": 3,
+  "fail": 3,
+  "skip": 2
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "FAIL",
+   "msg": "Starfallan/PiliNara [pr] LINE_CLOSED 2026-12-12: arm64/Linux 平台线已撤回（#499）；同线 PR 全部关闭；证据：Pili++/.pi/memory/notes-history.md; session 2026-12-12T07-16-47"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'lib/utils' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：crash fix"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing helpers"
+  },
+  {
+   "id": "U4",
+   "level": "FAIL",
+   "msg": "缺 --dedup-evidence（先跑 upstream-gate dedup：state=all、不限时间、同义词≥3、issue+MR 两边）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "SKIP",
+   "msg": "离线模式且无 --channel-evidence：通道可用性未核"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（7 行 / 380 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：test-count"
+  },
+  {
+   "id": "U9",
+   "level": "FAIL",
+   "msg": "缺 Assisted-by: <tool>（commit 尾 + PR/MR 描述各一行；不写长免责段）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "SKIP",
+   "msg": "离线模式且无 --flood-evidence：未核批量/刷屏"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：Flutter 3.47.9 / Linux arm64"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：invalid input triggers RangeError (13 tests)"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：guard invalid input; tests pass"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

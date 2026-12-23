@@ -1,0 +1,145 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-20T02:59:44Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "World/Phosh/phosh-mobile-settings",
+ "draft": "/tmp/pms26-mr-body.md",
+ "draft_sha256": "0ad60abb83e99823c47c062f4148033aeee8e7650cd89d5984964a8c0cf8c846",
+ "inputs_sha256": "0ad60abb83e99823c47c062f4148033aeee8e7650cd89d5984964a8c0cf8c846",
+ "ttl_until": "2026-12-20T06:59:44Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 21,
+  "warn": 2,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/phosh-mobile-settings 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'phosh-mobile-settings Applications panel' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Makes force-adaptive configurable from the settings app without gsettings and without a new schema …"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：MsPanel base framework; existing mobi.phosh.shell force-adaptive key; GAppInfo APIs; g_strv_contain…"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 9 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/work_items/26 (existi…"
+  },
+  {
+   "id": "U20",
+   "level": "PASS",
+   "msg": "文件级撞车 1 处，已给决策：attach:https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/work_items/…"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "先问证据：https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/work_items/26"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（9 行 / 1015 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line，test-count，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "已关联 issue #26"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "WARN",
+   "msg": "files-changed=21 > 10"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：Qianhui Xu"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：upstream main 86aabfc; Debian forky aarch64 container; phosh 0.59 mobi.phosh.shell schema"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：Add Applications panel and per-app dialog with MsApplicationSettingsSection registry and …"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

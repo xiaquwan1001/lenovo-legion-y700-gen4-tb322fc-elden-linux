@@ -1,0 +1,140 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-20T11:30:05Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "wayland/wayland-protocols",
+ "draft": "body-wp-minimal-mr.md",
+ "draft_sha256": "a77dafaba9f7e08a078f5580bc7d02e75193bb13412973c0e05bef9d5c1286a7",
+ "inputs_sha256": "a77dafaba9f7e08a078f5580bc7d02e75193bb13412973c0e05bef9d5c1286a7",
+ "ttl_until": "2026-12-20T15:30:05Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 19,
+  "warn": 1,
+  "fail": 2,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "wayland/wayland-protocols 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'wayland-protocols experimental/xx-navigation-intent' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：compositor cannot tell whether back/forward would do anything on a surface; client cannot receive i…"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：wl_surface, wl_touch.cancel discussion in #343"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 2 条，选择贴入已有线：attach:https://gitlab.freedesktop.org/wayland/wayland-protocols/-/issues/343 (dedup hit #…"
+  },
+  {
+   "id": "U20",
+   "level": "FAIL",
+   "msg": "查重证据缺文件级字段（需 files_fetched=true 与 pulls[].files[]）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "先问证据：https://gitlab.freedesktop.org/wayland/wayland-protocols/-/issues/343"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（8 行 / 658 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "FAIL",
+   "msg": "缺证据锚点（file:line / 命令 / 测试数 / 真机读数 / URL 任一）"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=3"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：wayland-protocols main 18c75ca1 (2026-12-10); wayland-scanner 1.26.0"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：add experimental/xx-navigation-intent/xx-navigation-intent-v1.xml + README + one meson.bu…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

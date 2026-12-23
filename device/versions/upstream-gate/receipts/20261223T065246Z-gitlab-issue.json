@@ -1,0 +1,130 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-23T06:52:46Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "issue",
+ "repo": "World/Phosh/phosh-mobile-settings",
+ "draft": "/tmp/pms26-comment-body.txt",
+ "draft_sha256": "7e16ac589fdc85c5c1b98ca3e5afca353d4ecd9ba4e066469e0cfd4d2488c4e9",
+ "inputs_sha256": "7e16ac589fdc85c5c1b98ca3e5afca353d4ecd9ba4e066469e0cfd4d2488c4e9",
+ "ttl_until": "2026-12-23T10:52:46Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 9,
+  "warn": 6,
+  "fail": 5,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/phosh-mobile-settings 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "FAIL",
+   "msg": "缺 --placement（格式 '组件/层: 为什么属于这里'；先问落点再写）"
+  },
+  {
+   "id": "U2",
+   "level": "FAIL",
+   "msg": "缺 --motivation（一句用户可见收益/回归防护；答不出就别提）"
+  },
+  {
+   "id": "U3",
+   "level": "WARN",
+   "msg": "未给 --reuse（bugfix 可接受；若能指出复用点更好）"
+  },
+  {
+   "id": "U4",
+   "level": "FAIL",
+   "msg": "缺 --dedup-evidence（先跑 upstream-gate dedup：state=all、不限时间、同义词≥3、issue+MR 两边）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "WARN",
+   "msg": "缺 --channel-evidence（issue 通道未核）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（3 行 / 180 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：url"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "给了 --issue 26 但正文没有 Fixes/Closes/#26"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "WARN",
+   "msg": "缺 --flood-evidence（issue 也建议核一下近期频率）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "FAIL",
+   "msg": "缺 --env（上游版本/commit + OS/设备/运行环境；读者要能复现你的环境）"
+  },
+  {
+   "id": "U17",
+   "level": "FAIL",
+   "msg": "缺 --repro（最小复现步骤：在什么输入/调用下原代码错了）"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

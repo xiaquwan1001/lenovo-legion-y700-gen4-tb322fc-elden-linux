@@ -1,0 +1,10 @@
+# repo	dimension	preference	gate	evidence	date
+# 真人回复里出现的明确倾向（风格/命名/路线/调用/频率）；命中 repo 时 check 需 --preference-evidence
+world/phosh/phosh	style	描述短、why+复用+证据三段式；禁长文/AI 腔	upstream-pr-etiquette	reports/2026-12-18-upstream-feedback-patterns.md F2; phosh!2013 "cut down on the noise"	2026-12-18
+world/phosh/phoc	route	先定协议/toolkit 层归属，没有 "back" 概念别塞进 compositor	upstream-pr-etiquette	phoc!829 "establish that on a Wayland protocol level/toolkits first"	2026-12-18
+world/phosh/stevia	route	实现前先 pin down full design，别先写大改	upstream-pr-etiquette	stevia!350 两轮评审要求先定设计	2026-12-18
+world/phosh/gmobile	naming	复用仓内既有 API/命名与布局模型，不新造术语	upstream-pr-etiquette	gmobile !131 / stevia 布局评审 "split layouts are regular wide layouts"	2026-12-18
+torvalds/linux	style	别像 chatbot 附和/转述；commit 与回帖短、人话	upstream-kernel-style	Konrad 12-08 "overly chatty comments"; Marco 12-10 "parroted back"; M1-M8	2026-12-18
+torvalds/linux	call	只用当前上游树已有符号/API，不改无关调用与缩进	upstream-kernel-style	report S5; phosh!2005 "还原无关缩进"	2026-12-18
+torvalds/linux	frequency	同族 >=2 天间隔；不重复 ping；撞车让路	upstream-mail-ustc	report S6; send-gate 频门; M1-U6/M6	2026-12-18
+torvalds/linux	naming	跟仓内最近 merged 的命名与提交信息格式	upstream-kernel-style	report S5/接受度对照表	2026-12-18

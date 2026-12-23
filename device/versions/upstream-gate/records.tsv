@@ -1,0 +1,14 @@
+ts	repo	kind	series	draft	draft_sha256	series_sha256	url	reviewed_by
+2026-12-19T04:40:53Z	denialwm/denial	issue		issue1-ime.md	c82d5e8c36d1528c77b6902d53b38b26ad43e73e460ae17274106f4ddda4a59a		https://github.com/denialwm/denial/issues/460	xiaquwan1001
+2026-12-19T04:40:53Z	denialwm/denial	issue		issue2-osk.md	7677a476650087d3ad61ee526b0f325e24545e98a03d8b31738133e34bfa9736		https://github.com/denialwm/denial/issues/461	xiaquwan1001
+2026-12-19T04:40:53Z	denialwm/denial-apps	issue		issue3-search.md	c6db79f7b17b90228326244b0ffe323e8559960fa2b5777b69bf789b342c9a1e		https://github.com/denialwm/denial-apps/issues/16	xiaquwan1001
+2026-12-19T04:40:53Z	denialwm/denial-apps	issue		issue4-font.md	78c2ce449da1c5d68dd1b57fce98c4fc03437ba64d81d203fc5900a9fe32385f		https://github.com/denialwm/denial-apps/issues/17	xiaquwan1001
+2026-12-19T04:40:54Z	denialwm/website	issue		issue5-manual.md	95582239639d44077e8ebc6eb930d35e660fd002afbb7576d8aa584ae7666381		https://github.com/denialwm/website/issues/5	xiaquwan1001
+2026-12-19T04:40:54Z	denialwm/denial-apps	issue		issue6-i18n.md	929acf2bce6d2e5b6fce28ecaa7e63f40975addc358ebf401c91dbbdba34f016		https://github.com/denialwm/denial-apps/issues/18	xiaquwan1001
+2026-12-19T05:03:03Z	denialwm/denial	issue		issue7-firefox.md	34a35cd1a6b5a858d558269ecf08da178a6321c77bb794b88e384bab83ecc3f9		https://github.com/denialwm/denial/issues/462	xiaquwan1001
+2026-12-20T02:57:14Z	GopeedLab/gopeed	reply		/tmp/ug1743/body.md	a433bb632f3d4c601b418f79f484b8f057e1d26a58e3707db2d21600e514c2a7		https://github.com/GopeedLab/gopeed/issues/1743#issuecomment-7879353799	parent-session
+2026-12-20T12:35:23Z	World/Phosh/phosh	reply		out/gitlab-2005-rebase-20261220/reply.txt	841a13e3416471912dd6f7ea6ce9088be0cff6f8a7f0c9c019a900d62c8b1b16		https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2005#note_2972021	xuqianhui
+2026-12-20T12:51:01Z	World/Phosh/stevia	reply		out/gitlab-stevia-131-20261220/reply.txt	c600fdc1e4a55f7a092841fc99b3ad77554b0db3ec4fd63b2a5714bf87f8794e		https://gitlab.gnome.org/World/Phosh/stevia/-/issues/131#note_2972063	xuqianhui
+2026-12-22T01:18:51Z	World/Phosh/stevia	reply		reports/artifacts/stevia-formal-ime-20261222/comment-57-body.txt	1c64856eced3d186040708d941566cb4b3563e64c1e062e7dc131cc9aa5b5730		https://gitlab.gnome.org/World/Phosh/stevia/-/issues/57#note_2973691	xuqianhui
+2026-12-22T05:46:18Z	World/Phosh/phosh-mobile-settings	reply		/tmp/pms418-reply-tyrylu-20261222.txt	34af87fdfe138ee4f487204afac565987bf2e4e28b402a1c7e2e37dc0618a56b		https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/merge_requests/418#note_2973784	xuqianhui
+2026-12-23T06:55:38Z	World/Phosh/phosh-mobile-settings	reply		/tmp/pms26-comment-body.txt	7e16ac589fdc85c5c1b98ca3e5afca353d4ecd9ba4e066469e0cfd4d2488c4e9		https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2974774	xuqianhui

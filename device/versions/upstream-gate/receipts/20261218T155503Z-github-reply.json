@@ -1,0 +1,125 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-18T15:55:03Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "reply",
+ "repo": "denialwm/denial",
+ "draft": "/tmp/body.md",
+ "draft_sha256": "63eb3a28b1d201d5a3b44e340666431e7196e8f48851d1ba8e0477ef4e19bf03",
+ "inputs_sha256": "63eb3a28b1d201d5a3b44e340666431e7196e8f48851d1ba8e0477ef4e19bf03",
+ "ttl_until": "2026-12-18T19:55:03Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 16,
+  "warn": 3,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "denialwm/denial 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：Mesa: freedreno Vulkan/Turnip — root cause and fix belong to Mesa, issue #392 is the report thread"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Unblock Vulkan rendering in Denial on Turnip by pointing to the upstream Mesa fix and a tested back…"
+  },
+  {
+   "id": "U3",
+   "level": "WARN",
+   "msg": "未给 --reuse（bugfix 可接受；若能指出复用点更好）"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 27 条，选择贴入已有线：attach:denialwm/denial#392 same signature and existing thread"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（7 行 / 1105 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line，url，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=1 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "WARN",
+   "msg": "mail-style-audit.py WARN/SKIP：== /home/xuqianhui/.cache/pi-tmp/upstream-gate-2gid_ej3/reply.txt 自有正文 3 行 / 锚点 强3 弱1 / 附和辞 0 / 感谢 0 / 过程表态 0 SKIP M1: 未给 --thread，无法比对 reviewer 措辞 SKIP M6: 未给 --thread，无法抽 reviewer 待答项 VERDICT: WARN"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  }
+ ]
+}

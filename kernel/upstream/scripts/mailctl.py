@@ -45,7 +45,7 @@ import subprocess
 import sys
 import datetime
 
-REPO = pathlib.Path(__file__).resolve().parents[2]
+REPO = pathlib.Path(__file__).resolve().parents[3]
 LORE_FETCH_RAW = REPO / "kernel" / "upstream" / "scripts" / "lore-fetch-raw.py"
 LORE_QUERY = pathlib.Path.home() / ".local" / "bin" / "lore-query.py"
 OUTLOOK_SH = REPO / "device" / "scripts" / "read-mail-outlook.sh"

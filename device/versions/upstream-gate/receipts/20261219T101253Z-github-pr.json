@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-19T10:12:53Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "pr",
+ "repo": "bi-box/Median",
+ "draft": "/tmp/ug-body.md",
+ "draft_sha256": "a57583c67a2f6797374d450e94253d419cf03c07459aad88e6bec90748ad7c7a",
+ "inputs_sha256": "a57583c67a2f6797374d450e94253d419cf03c07459aad88e6bec90748ad7c7a",
+ "ttl_until": "2026-12-19T14:12:53Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 19,
+  "warn": 0,
+  "fail": 2,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "bi-box/Median 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：app/src/main/java/com/xinyv/median/MainActivity.java: 网页滚动 chrome 手势状态机属于 MainActivity 现有沉浸布局"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：消除沉浸式滚动栏在轻触/静止时的闪烁"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：复用 MainActivity 现有 observeImmersiveTouch / settleImmersiveChrome / applyChromeGestureOffset，无新 API"
+  },
+  {
+   "id": "U4",
+   "level": "FAIL",
+   "msg": "查重证据不存在：/tmp/ug-dedup2.json"
+  },
+  {
+   "id": "U20",
+   "level": "FAIL",
+   "msg": "查重证据缺文件级字段（需 files_fetched=true 与 pulls[].files[]）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（10 行 / 590 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=2"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=1）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：pi-self-check"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：bi-box/Median main e2ba1d6（Android APK, 真机 P40 Pro / API 36）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：开启沉浸式滚动栏，上滑隐藏 chrome 后轻触或按住页面：顶/底栏与系统栏闪烁；此前 ACTION_UP 每次都重放 60ms settle 并调用系统栏 hide()"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：只在竖直拖动越过 slop 后接管 chrome，加抖动死区，settle 幂等且系统栏仅在状态切换时 hide/show"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-18T09:05:27Z",
+ "profile": "y700-kernel",
+ "channel": "kernel-mail",
+ "kind": "patch",
+ "repo": "",
+ "series": "patches/upstream/board-dts-conformance-20261201",
+ "series_sha256": "937bb10074e0a010dc552e4ffc721441136ae5faebed4a357bcd18f2f01d7f9e",
+ "inputs_sha256": "937bb10074e0a010dc552e4ffc721441136ae5faebed4a357bcd18f2f01d7f9e",
+ "ttl_until": "2026-12-19T09:05:27Z",
+ "strict": false,
+ "backends": {
+  "msg_style": {
+   "path": "/home/xuqianhui/y700-elden/scripts/msg-style-check.py",
+   "exists": true,
+   "sha256": "e14f6ed234b9805b991665521d5f1e919ef71cbdb6f5ee48bd5fe4fe829bad23"
+  },
+  "clean_check": {
+   "path": "/home/xuqianhui/y700-elden/scripts/upstream-clean-check.py",
+   "exists": true,
+   "sha256": "54bb4fca4826e7d1c992e9dc7c635915b22adc5ec09de5138ff810e1b41f0423"
+  },
+  "mail_audit": {
+   "path": "/home/xuqianhui/y700-elden/scripts/mail-style-audit.py",
+   "exists": true,
+   "sha256": "41101adf5e6450e6a70c42b1a718fe3d53ddd4402ce3710e6473140afe1dd9a4"
+  }
+ },
+ "disabled_rules": {
+  "U1/U2/U4/U5/U6/U12/U16/U17/U18": "kernel series profile：这些声明式证据由 Y700 G1-G9/SEND.conf/SENT.md 提供，不在 series 级重复判"
+ },
+ "rules_owner": "~/y700-elden/scripts/{msg-style-check.py,upstream-clean-check.py}",
+ "rc": 1,
+ "exit_style": "cpg",
+ "counts": {
+  "pass": 1,
+  "warn": 6,
+  "fail": 1,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "K1",
+   "level": "WARN",
+   "msg": "msg-style WARN 0001-dt-bindings-pci-qcom-pcie-sm8550-document-vdda-supply.patch"
+  },
+  {
+   "id": "K1",
+   "level": "WARN",
+   "msg": "msg-style WARN 0002-dt-bindings-leds-qcom-spmi-flash-led-document-battery-supply-properties.patch"
+  },
+  {
+   "id": "K1",
+   "level": "WARN",
+   "msg": "msg-style WARN 0003-dt-bindings-sound-qcom-sm8250-document-widgets.patch"
+  },
+  {
+   "id": "K1",
+   "level": "WARN",
+   "msg": "msg-style WARN 0004-dt-bindings-usb-snps-dwc3-document-usb-psy-name.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch"
+  },
+  {
+   "id": "K2",
+   "level": "WARN",
+   "msg": "clean-check 仅 WARN（narr 缺项；不判红）"
+  },
+  {
+   "id": "U23",
+   "level": "WARN",
+   "msg": "多枚系列（5 枚）缺 cover letter"
+  },
+  {
+   "id": "U10",
+   "level": "FAIL",
+   "msg": "缺 Signed-off-by：['0005-arm64-dts-qcom-sm8750-lenovo-elden-drop-undeclared-vdda-supply-from-pcie0.patch']"
+  }
+ ]
+}
