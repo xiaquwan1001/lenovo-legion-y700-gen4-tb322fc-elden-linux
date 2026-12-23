@@ -1,9 +1,3 @@
----
-status: sent
-verified_at: 2026-12-23
-review_after: 2027-01-22
-source_commit: 16cc38fc47
----
 # pms #26 链接评论（已发）
 
 - 目标：`World/Phosh/phosh-mobile-settings#26`（<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26>）

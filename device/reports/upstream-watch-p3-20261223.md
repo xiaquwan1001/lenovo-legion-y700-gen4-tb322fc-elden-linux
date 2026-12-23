@@ -1,9 +1,3 @@
----
-status: active
-verified_at: 2026-12-23
-review_after: 2027-01-22
-source_commit: a8786e02a7
----
 # upstream-watch P3 收口报告（2026-12-23）
 
 依据 `.pi/plans/upstream-watch-p3-20261223/`（PLAN/gate/LANE + 9 腿），本轮完成 P3：taskboard 幂等建单（`--emit-tasks`/`--dry-run`）、周扫 systemd timer + mailbox 摘要、`retire --scan-json` 退役联动。
