@@ -1,6 +1,7 @@
-# aw88461 v4 —— 按 sashiko v3 评审整改的备料（未发，已排期）
+# aw88461 v4 —— 按 sashiko v3 评审整改的备料（待发，未发）
 
-> 状态（2026-12-23）：**备料完成、未发**。用户指示「可以按 bot 修并出 v4，但不立刻发，只排期」。
+> 状态（2026-12-23）：**待发（用户已批准进入待发；最早可发 2026-12-24T12:32Z；发送前仍需当日 upstream-gate check + send-gate check 与用户二次核对）**。
+> 用户指示「aw88461 v4 可以进入待发」；当前不是发送窗口，**尚未发送，未创建 `SENT.md`/`SEND.sh`，不改 SENT 证据**。
 > 来源：v3 实发 2026-12-22T12:32:13Z 后新增的两封 sashiko 评审（读取原文 `lore-fetch-raw.py`）：
 > - `sashiko-outbox-284294@kernel.org`（2026-12-22T12:44:26Z，Re v3 03/11）：**[Medium]** 无 RSTN 时 `aw88461_recover()` 在 `aw88461_apply_seq()` 失败路径直接 `return -EIO`，未调 `aw88461_down()`，可能让功放保持上电。
 > - `sashiko-outbox-284290@kernel.org`（2026-12-22T12:43:36Z，Re v3 08/11）：**[Low]** 0008 提交信息误称非零 0xff sentinel 此前被静默丢弃；实际先前校验循环以 `-EINVAL` 拒绝，去掉后改为 `regmap_write` 中途 `-EIO`（仅提交信息表述问题）。
@@ -45,17 +46,26 @@ v3 实发原件保留在 `kernel/audio/drafts/aw88461-v3-20261221/`（含 `SENT.
   `g0c176e8fd5eb`，设备/锁/槽位状态恢复。
 - AGENTS「上机先过 QEMU」：`device/scripts/qemu-full-chain-smoke.sh` 基线 **PASS 4/4**（12 s）；
   QEMU virt 无 SM8750/AW88461，音频面显式 **需上机**。
-- 观察（非阻塞）：v4 0006 把音量控件改名为 `Left/Right PCM Playback Volume`，既有 `audio-alsa-init.sh`
-  仍按旧名设置并打印 WARN，但播放 rc=0；脚本控件名未在本轮同步。
-- 未证实：本机有 RSTN ⇒ v4 0003 无 RSTN probe/`recover()` 失败路径/无 RSTN shutdown **未覆盖，需无 RSTN 板**；
-  软复位能否清 SYSST 粘滞位同 v3 未证实。
+- 观察（小项 A，已修）：v4 0006 把音量控件改名为 `Left/Right PCM Playback Volume`，既有 `audio-alsa-init.sh`
+  仍按旧名设置并打印 2 条 WARN（播放 rc=0）。已修：`kernel/audio/scripts/audio-alsa-init.sh` 与
+  `device/packaging/elden-userland/files/usr/local/sbin/audio-alsa-init.sh` 优先新名、失败回退旧名
+  `Left/Right Playback Volume`（健康标记读回同口径）；离线自测 `kernel/audio/scripts/audio-alsa-init-selftest.sh`
+  **6/6 PASS**（新名 / 旧名回退 / 新旧并存优先新名 / 坏值必 WARN / 控件缺失 / 无卡），阴性对照必红。
+- 观察（小项 B，已修）：`lib-soft-bootloader.sh` 软路径进 fastboot 实测约 2.5 min（~150 s）才枚举为
+  `HA2EXB0E fastboot`，旧默认 90 s 先超时。等待本已参数化（`soft_to_bootloader [wait_s]` / `SOFT_BL_WAIT`）
+  ⇒ 最小修复 = 抬高**默认值** 90→180 s（150 s + 30 s 余量），同口径默认调用点（`to-fastboot.sh`/
+  `n5b-vk64-death-rate.sh`/`device-ctl`）同步 90→180；显式 30/45 s 且自带后续轮询的调用点未动。
+  `lib-soft-bootloader.sh --selftest` **8/8 PASS**（新增 late-132s 旧默认必红、late-207s 仍有上限）。
+- 未证实 / **不做（无硬件）**：本机有 RSTN ⇒ v4 0003 无 RSTN probe/`recover()` 失败路径/无 RSTN shutdown
+  **未覆盖，需无 RSTN 板 ⇒ 不做（无硬件）**（不改判 PASS）；软复位能否清 SYSST 粘滞位同 v3 **未证实**。
 
-## 排期（只排期，不立刻发）
+## 待发与发前门（不自动发）
 
 - 同族 `family:aw88461-followup` 间隔 ≥2 天：v3 实发 `2026-12-22T12:32:13Z` ⇒ **最早 2026-12-24T12:32:13Z**（UTC）。
 - 发前必须：用户二次核对（`send-approval`/approve）→ `upstream-gate check` → 当天现跑 `send-gate.sh check`（rate 日层+族层）→ `request` → 用户 `approve` → `send --yes`。
 - 已建 taskboard 草稿任务（due 2026-12-24）跟踪发前核对；**不自动发**。
-- 未做/未证实：无 RSTN 板上软件复位能否清 SYSST 粘滞位（同 v3 未证实）；v4 0003 无 RSTN 失败/关闭路径本机有 RSTN 未覆盖（上机回归见上节，有 RSTN 正常路径 PASS；无 RSTN 需另一块板）。
+- 未做/未证实：无 RSTN 板上软件复位能否清 SYSST 粘滞位（同 v3 未证实）；v4 0003 无 RSTN 失败/关闭路径
+  本机有 RSTN 未覆盖 ⇒ **不做（无硬件）**（上机回归见上节，有 RSTN 正常路径 PASS 仅此一项；无 RSTN 需另一块板，不改判 PASS）。
 
 ## 指针
 
