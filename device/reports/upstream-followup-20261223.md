@@ -115,5 +115,5 @@ source_commit: b0d1896a4a
 
 - 回填完成：`device/versions/upstream-watch.tsv` 6 行 notes、`phosh/reports/pms-26-mr-20261220.md`、`phosh/reports/pms-mr418-guido-review-20261220.md`、`phosh/reports/phosh-gtk4-route-map-20261218.md`。
 - pms !418 discussions：API 现查 15 条 discussions 中 9 条 resolvable **全部 resolved**，无未解决项（本轮未做额外 PUT）。
-- pms #26 链接评论：本地草稿 `phosh/reports/pms-26-link-comment-20261223.md`（NOT SENT，待用户审阅）。
+- pms #26 链接评论：用户 2026-12-23 放行后已发 note `2974774`（2026-12-23T06:55:07Z，<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2974774>），回读正文 strip 相等；记录见 `phosh/reports/pms-26-link-comment-20261223.md`。
 - aw88461 v4：按 sashiko 284294(Medium)+284290(Low) 整改备料落 `kernel/audio/drafts/aw88461-v4-20261223/`（cover+11，HEAD `051f296d59e0`），本地门 G1/G2/G3/G5–G9 通过；**未发**，taskboard 草稿任务 `t-20261223-0d4d3f`（due 2026-12-24）。
