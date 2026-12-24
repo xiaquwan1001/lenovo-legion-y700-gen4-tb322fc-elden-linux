@@ -6,6 +6,7 @@
 - 参考计划：`phosh/reports/phosh-1165-claim-policy-device-test-plan-20261224.md`（本记录为实跑读数，不改计划）
 - 原始日志摘录：`phosh/reports/artifacts/phosh-2018-device-test-20261224/rotation-journal.txt`（172 行，sha256 `66000ecbc0f4f8e0c28853f12d37bd6f975c2330dc628f8b3f7f94184eb1ae52`）
 - 状态：**P0 核心路径真机已验证；物理旋转触发的 orientation 变化未做（需人工旋转机身）；MR 描述/上游发言未发（按用户要求先真机再考虑外发）**。fork branch `rotation-suggestion` 在本轮开始前已 push 到 `563876e6`（MR !2018 head 已更新）。
+- 物理旋转 + 按钮 tap 检测脚本（2026-12-24 新增）：`phosh/scripts/phosh-2018-physical-test.sh`（自动部署 P0/开 debug/置 SENSOR_SUGGEST+解锁+inhibit=0、轮询打印 journal、Ctrl-C 后保存读数并恢复原版）。
 
 ## 1. 方法与环境
 
