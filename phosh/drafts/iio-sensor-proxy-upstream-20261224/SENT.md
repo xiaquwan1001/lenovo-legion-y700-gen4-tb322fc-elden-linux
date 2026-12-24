@@ -1,0 +1,12 @@
+# SENT — iio-sensor-proxy 上游评论（2026-12-24）
+
+用户批准外发后执行；未改代码、未 commit/push、未改设备。GitLab API 凭据取自本机 keyring/tokens 配置，未写入任何记录。
+
+| 落点 | Note ID | 时间 | URL | 草稿 sha256 | 回读 |
+|---|---|---|---|---|---|
+| issue #378（one-shot / sampling interval） | `3876319` | 2026-12-24T02:35Z 左右 | https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/378#note_3876319 | `70a7ee084c513c44092d9de566eda344477308d7e3754c517352aeb4285f2d99` | GET `/issues/378/notes/3876319`：stripped 与草稿一致（GitLab 去掉尾部换行，正文 1332 vs 草稿 1333 B） |
+| MR !383（global rate limiting） | `3876321` | 2026-12-24T02:35Z 左右 | https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/383#note_3876321 | `1eda758d18f317713417b0ec03f586a2adbe7a5333240d24023ca5bd6d9024f6` | GET `/merge_requests/383/notes/3876321`：stripped 与草稿一致（正文 854 vs 草稿 855 B） |
+
+- 门禁 receipt：`receipt-378.json`、`receipt-383.json`（rc=0；20 PASS / 1 WARN(U10) / 0 FAIL / 0 SKIP；TTL 2026-12-24T06:21:17Z；发帖前 `upstream-gate verify` PASS）。
+- 已用 `upstream-gate record` 写入 `device/versions/upstream-gate/records.tsv`（两行，url 见上）。
+- 未发自动 Release / 锁屏自动释放建议；未新开 issue/MR。
