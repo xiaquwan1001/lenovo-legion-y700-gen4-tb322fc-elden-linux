@@ -117,3 +117,4 @@
   EOF
   ```
 - 构建/轮次命令见 §1、§2；设备访问全部经 `device-lock.sh -w 7200` 或 `device-ctl`，未裸 ssh。
+- 说明：§5 恢复核对（sha/dpkg-divert/hold/进程 exe）当时取自 `device-ctl` 输出，未单独落盘为文件；原始 trace 12 份已入库，复核恢复态可复跑同一 `device-ctl` 断言。

@@ -1,0 +1,70 @@
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh attach
+[lock] acquired（1 pid=1097132）
+== start elden-sensorspd (single attach; keep disabled)
+start_utc=2026-12-24T08:48:19Z
+start_utc_done=2026-12-24T08:48:19Z
+== check device still alive + service state
+ 16:48:31 up 2 min,  2 users,  load average: 1.84, 1.10, 0.45
+ActiveState=active
+SubState=running
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Thu 2026-12-24 16:48:19 CST
+ExecMainStatus=0
+  12737 fastrpc  hexagonrpcd-pat /usr/local/bin/hexagonrpcd-patched -f /dev/fastrpc-adsp -d adsp -s -R /var/lib/hrpcd-root/ -O /var/lib/hexagonrpc
+== journal since start
+12月 24 16:48:19 elden systemd[1]: Started elden-sensorspd.service - hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors.
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open oemconfig.so: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/pakala_qsh_ble_0.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/bonito_qsh_ble_0.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/qsh_camera_imx688_4.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/sns_amd_sw_disabled.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/sns_presence_detect.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/sns_tilt_sw_disabled.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/qsh_ble.json: No such file or directory
+12月 24 16:48:20 elden elden-sensorspd-start[12737]: Could not open ./sns_tppe.so: No such file or directory
+12月 24 16:48:20 elden elden-sensorspd-start[12737]: Could not open /mnt/vendor/persist/sensors/registry/registry/sns_odp_config_params.bin: No such file or directory
+0 :: Could not open /mnt/vendor/persist/sensors/registry/sns_reg_version
+0 :: Could not open /mnt/vendor/persist/sensors/registry/parsed_file_list.csv
+0 :: Could not open /mnt/vendor/persist/sensors/registry/registry/DIR for writing
+0 :: sns_registry_4
+0 :: crash detected
+0 :: fatal error received
+0 :: PDM:
+== overlay files + sizes
+18628 /var/lib/hexagonrpc/persist/sensors/cam_registry_dump.txt
+3 /var/lib/hexagonrpc/persist/sensors/registry/DIR
+15719 /var/lib/hexagonrpc/persist/sensors/registry/parsed_file_list.csv
+295 /var/lib/hexagonrpc/persist/sensors/registry/qsh_camera.dbg_flags
+880 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v4_0_sensors.json.ccd_te0_sensor0
+524 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_cd0_sensor0
+755 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_gmd_sensor0
+699 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_gmd_sensor1
+880 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_te1_sensor0
+1239 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_te1_sensor1
+9 /var/lib/hexagonrpc/persist/sensors/registry/sns_reg_version
+D /var/lib/hexagonrpc
+D /var/lib/hexagonrpc/persist
+D /var/lib/hexagonrpc/persist/sensors
+D /var/lib/hexagonrpc/persist/sensors/registry
+ok size=18628 /var/lib/hexagonrpc/persist/sensors/cam_registry_dump.txt
+ok size=15719 /var/lib/hexagonrpc/persist/sensors/registry/parsed_file_list.csv
+ok size=3 /var/lib/hexagonrpc/persist/sensors/registry/DIR
+ok size=9 /var/lib/hexagonrpc/persist/sensors/registry/sns_reg_version
+ok undeclared_registry_files=7
+== sensorproxy sync + sensors
+sync_rc=0
+iio_active=active
+HasAccelerometer: b true
+HasAmbientLight: b true
+HasProximity: b true
+--- accelerometer samples
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.745855 m/s²
+Accelerometer sensor measurement: X=-0.117914 Y=1.478762 Z=9.750643 m/s²
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.741066 m/s²
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.745855 m/s²
+Accelerometer sensor measurement: X=-0.117914 Y=1.469185 Z=9.750643 m/s²
+accelerometer_lines=5
+failed_count=0
+remoteproc0=running
+ATTACH_RESULT=PASS

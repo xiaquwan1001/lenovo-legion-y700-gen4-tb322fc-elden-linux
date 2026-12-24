@@ -79,7 +79,7 @@
    解释（**researcher inference**）：stock phosh 常态**自己持有** accelerometer claim（`build-phosh-upstream/phosh/src/rotation-manager.c:294-311` `claim_or_release_accelerometer()`：未 blank、未 orientation-lock、mode=SENSOR ⇒ claim；`:228-238` `on_has_accelerometer_changed()` 默认置 SENSOR）。此时外部客户端的 Claim 命中 `handle_generic_method_call` 的「size != 1」分支（`3.9:src/iio-sensor-proxy.c:537-546`，**立即回成功、不进 delayed 数组**），不可能出现延迟/滞留。这也解释了为何 phosh P0 测试能命中：那一轮 phosh 自己在 suggest/blank/lock 间切换，是**唯一**客户端。
    **Sources:** 本轮设备命令输出；`build-phosh-upstream/phosh/src/rotation-manager.c`。**Support:** direct evidence（读数）/ inference（为何负）。**Confidence:** high（推断已被第 10 条正向实验证实）。
 
-10. **设备侧正向复现（确定性，独立于 phosh）** — 16:42 起设备锁一度被 `hexagonrpc-pr31` 会话占用（`device-lock.sh --status` BUSY，等锁 rc=124，按纪律不抢锁）；16:55 锁释放后设备**刚重启 3 min、phosh 不在运行**（`ps -eo comm | grep -x phosh` 无输出，iio-sensor-prox pid 925 存活）⇒ accelerometer **无任何客户端**，我们的 Claim 是首个客户端。同一脚本 `iio-claim-race-exp3.py Accelerometer` 的实测（`device-lock.sh -w 60 bash -c 'device-ctl put … && device-ctl ssh …'`，日志 `/tmp/run4.out`）：
+10. **设备侧正向复现（确定性，独立于 phosh）** — 16:42 起设备锁一度被 `hexagonrpc-pr31` 会话占用（`device-lock.sh --status` BUSY，等锁 rc=124，按纪律不抢锁）；16:55 锁释放后设备**刚重启 3 min、phosh 不在运行**（`ps -eo comm | grep -x phosh` 无输出，iio-sensor-prox pid 925 存活）⇒ accelerometer **无任何客户端**，我们的 Claim 是首个客户端。同一脚本 `iio-claim-race-exp3.py Accelerometer` 的实测（`device-lock.sh -w 60 bash -c 'device-ctl put … && device-ctl ssh …'`，日志 `phosh/reports/artifacts/iio-claim-release-20261224/run4.out`）：
 
     | 步骤 | 读数 |
     |---|---|
@@ -118,7 +118,7 @@
    [ 3019.8] drain-release reply OK
    [ 3311.6] done
    ```
-   **Sources:** 本轮设备输出 `/tmp/run4.out`；`rotation-journal.txt`；`3.9:src/iio-sensor-proxy.c:828-846`。**Support:** direct evidence。**Confidence:** high。
+   **Sources:** 本轮设备输出 `phosh/reports/artifacts/iio-claim-release-20261224/run4.out`；`rotation-journal.txt`；`3.9:src/iio-sensor-proxy.c:828-846`。**Support:** direct evidence。**Confidence:** high。
 
 ---
 
@@ -179,108 +179,3 @@
 4. **不要**把此条并进 #437/#441 的叙述里；内部文档口径：「3.9-1 稳态下首个客户端的 Claim+Release 同 tick 竞态会丢失 Claim 应答（GLib 25 s 超时 + 下次首测量抢答），与 #437/#441 同源（`sensor_startup_dbus_invocations_delayed`，`da8bee3`）但为独立缺陷，上游无对应 issue，仓内 0001/v2-0002 与 !415 均不修」。
 
 ---
-
-```acceptance-report
-{
-  "criteriaSatisfied": [
-    {
-      "id": "criterion-1",
-      "status": "satisfied",
-      "evidence": "本文件即交付：给出 25 s 超时的源码级定位（3.9:src/iio-sensor-proxy.c:418-431/529-546/828-846、drv-ssc-accel.c:120-129、da8bee3 引入点）、journal 时间戳闭合（20 claim = 13 Claimed + 3 Failed + 4 stale，两次 +25.002/+25.001 s）、**以及独立于 phosh 的设备正向复现（无主 accel 上同 tick Claim+Release → Claim 无回复 600 ms；后续干净 Claim 同一毫秒抢答 3 条 pending invocation）**；并给出归类结论（非 #437/#441，无上游 issue）。",
-      "notes": "只读调查：未改代码/包/配置，未发上游；设备访问全部经 device/scripts/device-ctl（内部 flock）。"
-    },
-    {
-      "id": "manual-notes",
-      "status": "satisfied",
-      "evidence": "manualNotes 见下（输出路径按 Output 契约写入 task-3.md，未写入任务文本里的 phosh/reports/ 路径）。"
-    },
-    {
-      "id": "residual-risks",
-      "status": "satisfied",
-      "evidence": "residualRisks 见下。"
-    }
-  ],
-  "changedFiles": [],
-  "testsAddedOrUpdated": [],
-  "commandsRun": [
-    {
-      "command": "git -C /tmp/iio-fdo show 3.9:src/iio-sensor-proxy.c | grep -n 'sensor_startup_dbus_invocations_delayed|driver_set_polling'",
-      "result": "passed",
-      "summary": "定位 529-546 延迟应答、418-431 client_release 不排空、828-846 maybe_notify（仅 4 个 *_changed_func 与 udev remove 1060-1076 排空）"
-    },
-    {
-      "command": "git -C /tmp/iio-fdo log -1 da8bee3; git tag --contains da8bee3",
-      "result": "passed",
-      "summary": "延迟应答由 da8bee3（Jonas Dreßler 2024-07-04）引入，3.6…3.9 及 master 均含"
-    },
-    {
-      "command": "git -C /tmp/iio-fdo show 3.9:src/drv-ssc-accel.c | grep -n ssc_accelerometer_set_polling -A 40",
-      "result": "passed",
-      "summary": "set_polling(FALSE) 在 close_sync 之前 g_clear_signal_handler（125 行）⇒ Release 后不会有 measurement"
-    },
-    {
-      "command": "grep -n 'g_dbus_proxy_call' /opt/elden/arm64-sid/build-phosh-fork/build/src/dbus/iio-sensor-proxy-dbus.c + rotation-manager.c 253-386",
-      "result": "passed",
-      "summary": "timeout=-1（GLib 默认 25 s）；serial 比较与 failed 时 desired_claim 复位"
-    },
-    {
-      "command": "msgunfmt /opt/elden/mobian-rootfs/usr/share/locale/zh_CN/LC_MESSAGES/glib20.mo | grep -n 已到超时限制",
-      "result": "passed",
-      "summary": "「已到超时限制」= GLib 'Timeout was reached'（G_IO_ERROR_TIMED_OUT，客户端侧）"
-    },
-    {
-      "command": "curl 'https://gitlab.freedesktop.org/api/v4/projects/5287/issues?search=<claim|timeout|hang|delayed|first reading|25>&state=all'",
-      "result": "passed",
-      "summary": "无对应上游 issue；437/441 仍 open；!415 未合并（沿用前轮读数）"
-    },
-    {
-      "command": "device/scripts/device-ctl ssh 'dpkg-query -W iio-sensor-proxy libssc2; sha256sum /usr/libexec/iio-sensor-proxy'",
-      "result": "passed",
-      "summary": "设备 = iio-sensor-proxy 3.9-1 / libssc2 0.4.4-2.1，bin sha256 dbe9ee03…69e6（原版）"
-    },
-    {
-      "command": "device/scripts/device-ctl put + ssh 'python3 /tmp/iio-claim-race-exp{,2,3}.py Accelerometer'（phosh 在运行）",
-      "result": "not-run",
-      "summary": "3 轮外部客户端同 tick Claim+Release 均未复现 25 s（claim 回复 1.8–10.5 ms）；归因=stock phosh 已持 accel claim ⇒ 命中 size!=1 立即回复分支（推断，已被下一项证实）"
-    },
-    {
-      "command": "device/scripts/device-lock.sh -w 60 bash -c 'device/scripts/device-ctl put /tmp/iio-claim-race-exp3.py /tmp/iio-claim-race-exp3.py --mode 644 && device/scripts/device-ctl ssh \"cd /tmp && timeout 60 python3 /tmp/iio-claim-race-exp3.py Accelerometer\"'（设备重启后 phosh 未运行、accel 无客户端）",
-      "result": "passed",
-      "summary": "正向复现：s1/s2/s3 同 tick Claim+Release 后 Claim 600 ms 无回复（只有 release reply +14.5 ms）；2.4 s 后 drain Claim 在 2451.7/2451.8/2451.8 ms 同时抢答 3 条 sN-claim"
-    },
-    {
-      "command": "device/scripts/device-ctl ssh 'ps -eo pid,comm,etime | grep iio-sensor-prox; rm -f /tmp/iio-claim-race-exp*.py …'",
-      "result": "passed",
-      "summary": "实验后 iio 仍为 pid 925（未重启/无断言）、设备临时脚本已删、传感器已 release 归还"
-    },
-    {
-      "command": "device/scripts/device-lock.sh --status",
-      "result": "passed",
-      "summary": "BUSY，holder pid=939956 run-device-session.sh（hexagonrpc-pr31-malformed-rpc-20261224）"
-    }
-  ],
-  "validationOutput": [
-    "journal 计数闭合：Claiming accelerometer:1 = 20 = 13 Claimed + 3 Failed + 4 Ignoring stale claim result（报告 §3 failed_claim=3 一致）。",
-    "超时差值：10:47:57.011→10:48:22.013 = +25.002 s；10:48:01.090→10:48:26.091 = +25.001 s；10:51:06.315→10:51:31.759 = +25.444 s（+0.44 s 推断为 gdb attach 冻结 0.55 s 后定时器补发）。",
-    "10:51:31.769 三条 stale 同时到达 = 10:51:31.746 的重新 claim 触发首测量，maybe_notify_sensor_startup_finished 用 g_ptr_array_steal 一次性抢答堆积的 3 条 invocation。",
-    "设备基线复核：iio-sensor-proxy 3.9-1 sha dbe9ee03…69e6（原版）、libssc2 0.4.4-2.1；测量期间 iio 存活、无断言（前轮报告 CPU 0.4% 单核）。",
-    "设备正向复现（/tmp/run4.out，设备重启后 phosh 未运行、accel 无客户端）：warmup claim reply OK +3.0 ms；s1/s2/s3 同 tick Claim+Release → 只有 release reply OK（+14.5/+14.3/+14.4 ms），sN-claim 600 ms 内无回复；drain claim 后 42.5 ms，s1/s2/s3-claim reply OK 同毫秒 2451.7/2451.8/2451.8 ms 一起到达 + drain-claim OK 2451.9。",
-    "实验后 iio 同 pid 925 存活（未重启），设备 /tmp 临时件已删，传感器由 drain-release 归还。"
-  ],
-  "residualRisks": [
-    "正向复现里我们在滞留 1.8 s 后就发 drain claim 把数组排空，没有在独立客户端上原样等满 25 s；『无人再 claim 则 25 s 超时』由 phosh 日志的 +25.002/+25.001 s 佐证。",
-    "正向复现只覆盖 accelerometer 与单一客户端形态（Gio python 同连接同 tick 两帧）；其它传感器（light/proximity/compass）与多 sender 组合未测。",
-    "『0.44 s 偏移 = gdb 冻结导致定时器延迟触发』是 timestamp 推断，未采集 iio 端 debug 直接印证。",
-    "『3.9-3elden/3.9-4elden 与上游 !415 仍会命中此缺陷』为 patch 文本阅读推断，未部署/未实测。",
-    "正向复现时设备处于另一会话（hexagonrpc-pr31）刚重启后的状态（phosh 未运行、可能 sensorspd 被 disabled）；该状态下的 accel/SSC 行为可能与常态不同（但 Claim/Release 路径与 phosh 在机时一致，不影响机制结论）。"
-  ],
-  "noStagedFiles": true,
-  "diffSummary": "未改仓库代码/配置/包；仅产出本报告（按 Output 契约写到 subagent-artifacts/outputs/433f8a43-.../task-3.md，未写入 phosh/reports/iio-claim-release-25s-20261224.md）。",
-  "reviewFindings": [
-    "no blockers: 25 s 成因已定位到源码行并给出网络/日志双证据；#437/#441 家族判定给出明确结论（不同缺陷、同源机制）；未证实部分已逐条标注。",
-    "attention: 任务文本要求的落盘路径 phosh/reports/iio-claim-release-25s-20261224.md 与 Output 契约（task-3.md 为权威）冲突 ⇒ 只写了 task-3.md；父会话如需入库，原样复制到 phosh/reports/iio-claim-release-25s-20261224.md 即可。",
-    "discrepancy: 输入报告 §2 #9 写『另 4 次极速 queue 出现 … 25 s 超时』，实际日志/§3 只有 3 次 Failed（+4 次 stale），已在报告 Contradictions 记录。"
-  ],
-  "manualNotes": "输出路径遵守 Output 契约（/home/xuqianhui/.pi/agent/sessions/--home-xuqianhui-y700-elden--/subagent-artifacts/outputs/433f8a43-9d38-45c4-8350-23944b83c25e/task-3.md），未写 phosh/reports/iio-claim-release-25s-20261224.md。核心结论：25 s 是 GLib 客户端默认超时，因 iio 3.9 首个客户端的 Claim invocation 被挂进 sensor_startup_dbus_invocations_delayed[] 而 client_release() 不排空 + SSC close 前断 measurement ⇒ 永不应答；滞留项在下次首测量被 maybe_notify 抢答（=迟到成功）。不属 #437/#441（同源机制 da8bee3=3.6 引入，但为稳态第三路径），上游无对应 issue，仓内 0001 / v2 0002 与上游 !415 均不修。设备正向复现已完成（无主 accel + 同 tick Claim/Release ⇒ Claim 无回复、后续 claim 同毫秒抢答 3 条）；设备 /tmp 临时件已删、包/配置/代码零改动；taskboard t-20261224-b570a3 已 claim→done（attempt=1）。"
-}
-```

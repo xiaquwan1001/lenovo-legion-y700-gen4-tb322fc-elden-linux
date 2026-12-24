@@ -1,0 +1,55 @@
+
+=== pre-state (production) ===
+UNAME=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+BOOT_ID=c3f5c83b-3ae4-40a2-93e1-c97aa32ca20d
+UPTIME=28
+POWER_NOW_PRESENT=0
+
+=== enter fastboot via lib-soft-bootloader (wait 240s) ===
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（186s）
+soft_to_bootloader rc=0
+current-slot: < waiting for HA2EXB0E>
+current-slot: b
+Finished. Total time: 0.004s
+
+=== boot arm pstore-guard (/home/xuqianhui/y700-elden/device/out/boot-elden-pstore-guard-20261224.img) ===
+73c7b75a04cc61516cc38ebe60c08359fbd65e5a6821f22acb5608f473389399  /home/xuqianhui/y700-elden/device/out/boot-elden-pstore-guard-20261224.img
+fastboot boot rc=0 out=Sending 'boot.img' (84232 KB)                      OKAY [  1.913s]
+Booting                                            OKAY [ 10.106s]
+Finished. Total time: 12.056s
+
+=== wait ssh for pstore-guard ===
+[wait] ssh root@192.168.7.1 可达 ok (~108s)
+--- arm pstore-guard summary ---
+UTC=2026-12-24T08:24:39Z
+UNAME=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty
+VERSION=Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Thu Dec 24 16:16:31 CST 2026
+BOOT_ID=186c50a5-0fef-4c3d-aae5-79c84d479e3f
+UPTIME=105
+POWER_NOW_PRESENT=0
+INITRD_START_HEX=00000000b4264000
+INITRD_END_HEX=00000000b7ffe5e1
+NODE=/proc/device-tree/reserved-memory/ramoops@b3000000
+qcom-battmgr-bat
+qcom-battmgr-usb
+qcom-battmgr-wls
+-- qcom-battmgr-bat files --
+-- qcom-battmgr-bat power_now --
+-- qcom-battmgr-bat uevent --
+POWER_SUPPLY_NAME=qcom-battmgr-bat
+-- qcom-battmgr-bat key props --
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring dmesg zone 0xb3000000-0xb4ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring console zone 0xb5000000-0xb6ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring pmsg zone 0xb7000000-0xb7ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: every zone overlaps the initrd; ramoops disabled for this boot
+
+=== return to production slot b ===
+production_return ok=1 t=120s
+UTC=2026-12-24T08:24:43Z
+UNAME=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+VERSION=Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+BOOT_ID=5c74eb8d-27e7-47b0-9bb6-203dd7fc9ee9
+UPTIME=13
+POWER_NOW_PRESENT=0
+ALL ARMS DONE rc=0

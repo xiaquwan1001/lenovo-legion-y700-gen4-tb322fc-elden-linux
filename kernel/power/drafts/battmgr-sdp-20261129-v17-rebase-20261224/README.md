@@ -98,6 +98,8 @@ TAOYAO / 其它新增上下文的交互核查（不改行为）：
 | 真机 A/B（v4 master 变体） | 同树 + 本目录 `torvalds-master/0001-…patch`（base→v4 = **+27/-2**）；boot.img sha `a6bf24e2…` | `uname` `…g0c176e8fd5eb-dirty #2`（16:15:28）；`/sys/class/power_supply/qcom-battmgr-bat/power_now` **不存在**，uevent 无 `POWER_SUPPLY_POWER_NOW`；保留 `status=Charging`/`capacity=79`/`current_now=494000`/`voltage_now=4178000`/`charge_control_{start,end}_threshold=70/80`/`charge_counter=5405970`；`OF_COMPATIBLE_0=qcom,sm8750-pmic-glink`；driver = `qcom_battmgr.pmic_glink_power_supply`；dmesg 无 battmgr 异常（仅既有 pmic-glink device-link 日志） | `device/reports/artifacts/pstore-battmgr-rebase-20261224/arm-battmgr-v4.remote.txt` |
 | 真机回程 | `sync; systemctl reboot` 回生产 `_b` 槽 | UNAME = `7.4.0-rc6-…g0c176e8fd5eb`（无 `-dirty`），`qbootctl -a` = `_b`；全程 `device/scripts/device-lock.sh -w 7200` 串行；软路径进 fastboot 186 s，`fastboot boot` `OKAY` 12.06 s，新核 SSH ~108 s | `device-run-20261224T081916Z.log`、`device-run-20261224T082716Z.log` |
 
+> 注：生产树 `lts-74` 的 `drivers/power/supply/qcom_battmgr.c` 已含 v3 语义（`sm8750_bat_psy_desc` 使用 `ARRAY_SIZE(sm8550_bat_props) - 1`），因此生产的 `_b` 核本身没有 `power_now`；baseline 臂是为了对照而把该文件换回上游 7.4 blob `4b7bf471…`，这才复现出 `power_now=111077708`。
+
 说明：`git am --3way` 的 for-next / linux-next 在整树副本执行（`/tmp/sre-ps`、
 `/tmp/ln-recheck` 均为 parent 建的 sparse 临时树，副本 `sparse-checkout disable` 后
 `reset --hard` 到各自 HEAD）；torvalds master 在 `/tmp/linux-master` 的全树副本

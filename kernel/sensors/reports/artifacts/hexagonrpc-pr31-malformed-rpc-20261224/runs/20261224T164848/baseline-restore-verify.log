@@ -1,0 +1,12 @@
+$ dctl ssh WAIT_ACTIVE_SECS=90 sh /tmp/hrpcd-pr31-device-test.sh baseline-restore-verify
+[lock] acquired（1 pid=1122899）
+manifest_rc=0 ok=491 fail=0
+bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2 (matches snapshot=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2)
+overlay_files=4
+sensorspd_enabled=enabled active=active NRestarts=0
+iio_active=active
+HasAccelerometer: b true
+HasAmbientLight: b true
+HasProximity: b true
+failed_count=0
+BASELINE_RESTORE_VERIFY_OK

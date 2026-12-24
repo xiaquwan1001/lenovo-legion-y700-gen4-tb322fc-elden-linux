@@ -1,0 +1,33 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=1127658）
+put: /tmp/iio-claim-race-exp3.py sha=ce71c0e1f049db8c50f47d45d1c3e33d7f68d6cc5b046ee1efb3cff6faf7862f size=1563
+[lock] acquired（1 pid=1127657）
+[    2.6] warmup control claim
+[    3.1] warm-claim sent
+[    6.1] warm-claim reply OK
+[  303.7] warm-release sent
+[  311.6] warm-release reply OK
+[  605.0] --- sample 1
+[  605.1] s1-claim sent
+[  605.2] s1-release sent
+[  605.2] both sent
+[  619.8] s1-release reply OK
+[ 1206.4] --- sample 2
+[ 1206.7] s2-claim sent
+[ 1206.8] s2-release sent
+[ 1206.8] both sent
+[ 1221.1] s2-release reply OK
+[ 1807.6] --- sample 3
+[ 1807.8] s3-claim sent
+[ 1807.9] s3-release sent
+[ 1807.9] both sent
+[ 1822.3] s3-release reply OK
+[ 2408.9] --- drain: clean claim
+[ 2409.2] drain-claim sent
+[ 2451.7] s1-claim reply OK
+[ 2451.8] s2-claim reply OK
+[ 2451.8] s3-claim reply OK
+[ 2451.9] drain-claim reply OK
+[ 3010.6] drain-release sent
+[ 3019.8] drain-release reply OK
+[ 3311.6] done

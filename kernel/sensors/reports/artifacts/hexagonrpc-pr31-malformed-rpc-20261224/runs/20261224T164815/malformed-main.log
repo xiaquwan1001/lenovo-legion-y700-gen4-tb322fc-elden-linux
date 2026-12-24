@@ -1,0 +1,43 @@
+method 3: unsupported handle: 1
+method 3: handles are not supported, but got 1 in, 0 out
+method 3: handles are not supported, but got 0 in, 1 out
+method 20: unsupported method (14000000)
+method 20: unsupported method (14000200)
+method 7: unsupported method (07000100)
+method 31: expected extended method ID, but got none
+method 31: expected extended method ID, but got none
+method 99: unsupported method (1f010000)
+method 4: invoked with 1/2 buffers, signature mismatch
+method 4: invoked with 1/0 buffers, signature mismatch
+method 5: invoked with 2/1 buffers, signature mismatch
+method 24: invoked with 2/1 buffers, signature mismatch
+method 31: invoked with 2/1 buffers, signature mismatch
+method 34: invoked with 3/1 buffers, signature mismatch
+method 36: invoked with 5/1 buffers, signature mismatch
+Input buffers larger than 524288 are not supported
+driver: ret=-1 init_calls=1 requests=23 replies=23 impl_calls=7
+PASS handle_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_in_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_out_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_method20 result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_nout2 result=20 outbufs_len=16 out_sizes=[0,0] encoded_written=8
+PASS impl_null_nout1 result=20 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_missing_inbufs result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS ext_method_short_word result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_mismatch_prim_short result=14 outbufs_len=24 out_sizes=[8,0] encoded_written=20
+PASS fread_mismatch_nout0 result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+PASS fread_extra_outbuf result=0 outbufs_len=40 out_sizes=[8,5,0] encoded_written=33
+PASS fwrite_mismatch_inbuf_size result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fwrite_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fremove_mismatch_extra_outbuf result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS stat_ext_mismatch_inbuf_size result=14 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS stat_ext_ok result=0 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS fopen_fd_ext_mismatch_path_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_mismatch_mode_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fread_after_errors_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+MALFORMED_LISTENER_CASES=23 FAILS=0
+MALFORMED_LISTENER_TEST_OK
