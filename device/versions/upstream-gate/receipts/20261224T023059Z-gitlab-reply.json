@@ -1,0 +1,151 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-24T02:30:59Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "reply",
+ "repo": "World/Phosh/phosh",
+ "draft": "phosh/drafts/phosh-2018-intent-20261224/mr-description.md",
+ "draft_sha256": "852ea3411fca22860454adc69adac3d9e9792d30854f7e1a1e8aa0d774b2e4c3",
+ "inputs_sha256": "852ea3411fca22860454adc69adac3d9e9792d30854f7e1a1e8aa0d774b2e4c3",
+ "ttl_until": "2026-12-24T06:30:59Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [
+  {
+   "repo": "world/phosh/phosh",
+   "rule": "U7",
+   "symptom": "verbose-ai-tone",
+   "strikes": 2,
+   "level": "FAIL",
+   "reason": "维护者两次点名太长/AI 腔/少噪声",
+   "evidence": "reports/2026-12-18-upstream-feedback-patterns.md F2; phosh!2013",
+   "updated": "2026-12-18"
+  }
+ ],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 9,
+  "warn": 4,
+  "fail": 8,
+  "skip": 1
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/phosh 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "FAIL",
+   "msg": "缺 --placement（格式 '组件/层: 为什么属于这里'；先问落点再写）"
+  },
+  {
+   "id": "U2",
+   "level": "FAIL",
+   "msg": "缺 --motivation（一句用户可见收益/回归防护；答不出就别提）"
+  },
+  {
+   "id": "U3",
+   "level": "WARN",
+   "msg": "未给 --reuse（bugfix 可接受；若能指出复用点更好）"
+  },
+  {
+   "id": "U4",
+   "level": "FAIL",
+   "msg": "缺 --dedup-evidence（先跑 upstream-gate dedup：state=all、不限时间、同义词≥3、issue+MR 两边）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "WARN",
+   "msg": "缺 --channel-evidence（issue 通道未核）"
+  },
+  {
+   "id": "U7",
+   "level": "FAIL",
+   "msg": "长度：41 行 > 硬线 22（软线 12）"
+  },
+  {
+   "id": "U8",
+   "level": "FAIL",
+   "msg": "缺证据锚点（file:line / 命令 / 测试数 / 真机读数 / URL 任一）"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "给了 --issue 2018 但正文没有 Fixes/Closes/#2018"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "FAIL",
+   "msg": "缺 --flood-evidence（先跑 upstream-gate flood；避开刚开通道就批量投 26 个 PR）"
+  },
+  {
+   "id": "U13",
+   "level": "SKIP",
+   "msg": "后端缺失：/home/xuqianhui/y700-elden/scripts/mail-style-audit.py"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "FAIL",
+   "msg": "该仓有真人偏好维度 style，缺 --preference-evidence JSON（逐维说明已跑特化门禁）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  },
+  {
+   "id": "U24",
+   "level": "FAIL",
+   "msg": "escalation FAIL（strikes=2）：U7 verbose-ai-tone — 维护者两次点名太长/AI 腔/少噪声"
+  }
+ ]
+}

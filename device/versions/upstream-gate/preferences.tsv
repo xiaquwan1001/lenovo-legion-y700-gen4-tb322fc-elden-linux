@@ -8,3 +8,7 @@ torvalds/linux	style	别像 chatbot 附和/转述；commit 与回帖短、人话
 torvalds/linux	call	只用当前上游树已有符号/API，不改无关调用与缩进	upstream-kernel-style	report S5; phosh!2005 "还原无关缩进"	2026-12-18
 torvalds/linux	frequency	同族 >=2 天间隔；不重复 ping；撞车让路	upstream-mail-ustc	report S6; send-gate 频门; M1-U6/M6	2026-12-18
 torvalds/linux	naming	跟仓内最近 merged 的命名与提交信息格式	upstream-kernel-style	report S5/接受度对照表	2026-12-18
+GopeedLab/gopeed	route	新增 UI 入口前先查既有批量工作流（例 Clear All 已由 Completed→Batch actions→Select all→Delete 覆盖，勿再加按钮）	upstream-contribution-gate	PR #1837 closed 2026-12-23: Gopeed 2.0 already supports clearing via batch actions; issue #1674 closed same reason	2026-12-23
+GopeedLab/gopeed	route	引擎契约：res.name 是根目录、file.path 相对；不要按同名目录猜剥路径（A/A/file.txt 合法），扩展重复根目录归扩展修复	upstream-contribution-gate	PR #1829 closed 2026-12-20: engine cannot tell whether matching directory name is redundant; fix belongs in extension	2026-12-23
+GopeedLab/gopeed	scope	既定产品行为不重开：创建面板默认目录勾选框置灰有意；从创建面板设默认只改默认目录、分类路径不跟随（#1752 已定）	upstream-contribution-gate	PR #1770 closed 2026-12-13: greyed-out checkbox intentional; categories stay unchanged after #1752 decision	2026-12-23
+GopeedLab/gopeed	process	动手前核对已合并 commit 的设计约束与既有 helper/测试（如 rebaseSeededBuiltinCategoryPaths），勿重复实现或改坏既有状态机	upstream-contribution-gate	PR #1770 reply: #1752 already provides rebaseSeededBuiltinCategoryPaths; create_task_window_page_test.dart asserts existing auto-check behavior	2026-12-23
