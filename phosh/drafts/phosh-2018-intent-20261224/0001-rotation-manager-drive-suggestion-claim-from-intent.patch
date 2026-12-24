@@ -1,0 +1,582 @@
+From 563876e68239512bae7b5ed8510c0a17b6184461 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 24 Dec 2026 10:16:33 +0800
+Subject: [PATCH] rotation-manager: Drive suggestion claim from intent and
+ guard async state
+
+Expose PhoshRotationManager:suggestion-inhibited as the single input for
+shell policy that suppresses rotation suggestions (e.g. a fullscreen
+landscape-only game or a lock-screen policy that wants no suggestions).
+In sensor-suggest mode it releases the accelerometer and clears suggestions
+without changing the selected mode, and the rotate button now follows the
+same suggestion state instead of duplicating shell-state checks. This keeps
+claim lifetime and UI visibility together and is extensible without tying the
+core to the lock screen.
+
+Guard the asynchronous Claim/Release path with a request serial and weak
+reference, track the desired claim state so state changes during a delayed
+Claim reply can still release, and ignore stale callbacks. Do not feed the
+cached orientation into the suggestion state machine before a claim has
+completed (iio-sensor-proxy keeps old values after Release and only replies
+to Claim after the first reading).
+
+Assisted-by: pi coding agent (LLM), reviewed by the author.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/rotate-button.c              |  28 +----
+ src/rotation-manager.c           | 205 +++++++++++++++++++++++++------
+ src/rotation-manager.h           |   3 +
+ src/rotation-suggestion.c        |   7 +-
+ src/rotation-suggestion.h        |   1 +
+ tests/test-rotation-suggestion.c |  21 +++-
+ 6 files changed, 199 insertions(+), 66 deletions(-)
+
+diff --git a/src/rotate-button.c b/src/rotate-button.c
+index 43eee10d..7c9b0569 100644
+--- a/src/rotate-button.c
++++ b/src/rotate-button.c
+@@ -52,17 +52,13 @@ phosh_rotate_button_dispose (GObject *object)
+ }
+ 
+ 
+-/* Whether the suggestion may be shown in the current shell state. */
++/* The rotation manager clears the suggested transform whenever the current
++ * mode, lock or intent suppresses suggestions, so the button follows exactly
++ * the same state that decides whether the sensor is claimed. */
+ static gboolean
+ phosh_rotate_button_is_visible (PhoshRotateButton *self)
+ {
+-  PhoshShellStateFlags state;
+-
+-  if (self->suggested_transform == PHOSH_MONITOR_TRANSFORM_NORMAL)
+-    return FALSE;
+-
+-  state = phosh_shell_get_state (phosh_shell_get_default ());
+-  return !(state & (PHOSH_STATE_LOCKED | PHOSH_STATE_BLANKED));
++  return self->suggested_transform != PHOSH_MONITOR_TRANSFORM_NORMAL;
+ }
+ 
+ 
+@@ -154,19 +150,6 @@ suggested_transform_changed (PhoshRotateButton    *self,
+ }
+ 
+ 
+-static void
+-shell_state_changed (PhoshRotateButton *self,
+-                     GParamSpec        *pspec,
+-                     PhoshShell        *shell)
+-{
+-  (void) pspec;
+-
+-  g_return_if_fail (PHOSH_IS_ROTATE_BUTTON (self));
+-  g_return_if_fail (PHOSH_IS_SHELL (shell));
+-
+-  update_visibility (self);
+-}
+-
+ 
+ static void
+ button_clicked (PhoshRotateButton *self, GtkButton *button)
+@@ -238,9 +221,6 @@ phosh_rotate_button_constructed (GObject *object)
+   g_signal_connect_object (self->rotation_manager, "notify::suggested-transform",
+                            G_CALLBACK (suggested_transform_changed), self,
+                            G_CONNECT_SWAPPED);
+-  g_signal_connect_object (phosh_shell_get_default (), "notify::shell-state",
+-                           G_CALLBACK (shell_state_changed), self,
+-                           G_CONNECT_SWAPPED);
+ 
+   /* Pick up a suggestion that was already active before we were mapped. */
+   suggested_transform_changed (self, NULL, self->rotation_manager);
+diff --git a/src/rotation-manager.c b/src/rotation-manager.c
+index 4fb31023..06a69ed7 100644
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -35,6 +35,7 @@ enum {
+   PROP_SENSOR_PROXY_MANAGER,
+   PROP_LOCKSCREEN_MANAGER,
+   PROP_ORIENTATION_LOCKED,
++  PROP_SUGGESTION_INHIBITED,
+   PROP_MONITOR,
+   PROP_MODE,
+   PROP_TRANSFORM,
+@@ -47,6 +48,8 @@ typedef struct _PhoshRotationManager {
+   GObject       parent;
+ 
+   gboolean      claimed;
++  gboolean      desired_claim;
++  guint         claim_serial;
+   GCancellable *cancel;
+   PhoshSensorProxyManager *sensor_proxy_manager;
+   PhoshLockscreenManager *lockscreen_manager;
+@@ -57,12 +60,18 @@ typedef struct _PhoshRotationManager {
+ 
+   GSettings    *settings;
+   gboolean      orientation_locked;
++  gboolean      suggestion_inhibited;
+ 
+   PhoshRotationSuggestion *suggestion;
+ 
+   PhoshRotationManagerMode mode;
+ } PhoshRotationManager;
+ 
++typedef struct _ClaimRequest {
++  GWeakRef weak_self;
++  guint    serial;
++} ClaimRequest;
++
+ G_DEFINE_TYPE (PhoshRotationManager, phosh_rotation_manager, G_TYPE_OBJECT);
+ 
+ 
+@@ -181,15 +190,40 @@ suggestion_enabled (PhoshRotationManager *self)
+   return phosh_rotation_suggestion_should_hint (
+     self->orientation_locked,
+     self->blanked,
++    self->suggestion_inhibited,
+     self->mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST);
+ }
+ 
++/* The accelerometer is claimed for the same reason the rotate button may be
++ * shown: in suggestion mode both follow suggestion_enabled(), in sensor mode
++ * it is needed to apply the orientation. This keeps claim lifetime and UI
++ * visibility from drifting apart. */
++static gboolean
++claim_accelerometer_needed (PhoshRotationManager *self)
++{
++  if (self->blanked || self->orientation_locked)
++    return FALSE;
++
++  switch (self->mode) {
++  case PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST:
++    return suggestion_enabled (self);
++  case PHOSH_ROTATION_MANAGER_MODE_SENSOR:
++    return TRUE;
++  case PHOSH_ROTATION_MANAGER_MODE_OFF:
++  default:
++    return FALSE;
++  }
++}
++
+ static void
+ update_rotation_suggestion (PhoshRotationManager *self)
+ {
+   const char *orient;
+ 
+-  if (!suggestion_enabled (self)) {
++  /* Before the claim finished the daemon's cached orientation can be stale:
++   * iio-sensor-proxy only replies to ClaimAccelerometer after the first
++   * reading and doesn't clear cached properties on Release. */
++  if (!suggestion_enabled (self) || !self->claimed) {
+     phosh_rotation_suggestion_reset (self->suggestion);
+     return;
+   }
+@@ -227,80 +261,132 @@ on_suggestion_orientation_changed (PhoshRotationManager    *self,
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SUGGESTED_TRANSFORM]);
+ }
+ 
++static ClaimRequest *
++claim_request_new (PhoshRotationManager *self, guint serial)
++{
++  ClaimRequest *req = g_new0 (ClaimRequest, 1);
++
++  g_weak_ref_init (&req->weak_self, self);
++  req->serial = serial;
++
++  return req;
++}
++
++static void
++claim_request_free (ClaimRequest *req)
++{
++  g_weak_ref_clear (&req->weak_self);
++  g_free (req);
++}
++
+ static void
+ on_accelerometer_claimed (PhoshSensorProxyManager *sensor_proxy_manager,
+                           GAsyncResult            *res,
+-                          PhoshRotationManager    *self)
++                          gpointer                 user_data)
+ {
++  ClaimRequest *req = user_data;
++  g_autoptr (PhoshRotationManager) self = g_weak_ref_get (&req->weak_self);
+   g_autoptr (GError) err = NULL;
+   gboolean success;
+ 
+-  g_return_if_fail (PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager));
++  if (!PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager)) {
++    claim_request_free (req);
++    return;
++  }
+ 
+   success = phosh_dbus_sensor_proxy_call_claim_accelerometer_finish (
+     PHOSH_DBUS_SENSOR_PROXY (sensor_proxy_manager),
+     res, &err);
+ 
++  if (self == NULL) {
++    claim_request_free (req);
++    return;
++  }
++
+   if (!success) {
+     phosh_async_error_warn (err, "Failed to claim accelerometer");
++    if (req->serial == self->claim_serial) {
++      /* Let a later state change retry instead of keeping a desired state
++       * that never became true. */
++      self->desired_claim = self->claimed;
++    }
++    claim_request_free (req);
+     return;
+   }
+ 
+-  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
+-  g_return_if_fail (sensor_proxy_manager == self->sensor_proxy_manager);
++  if (req->serial != self->claim_serial) {
++    g_debug ("Ignoring stale claim result");
++    claim_request_free (req);
++    return;
++  }
+ 
+   g_debug ("Claimed accelerometer");
+   self->claimed = TRUE;
+   update_rotation_suggestion (self);
+   match_orientation (self);
++  claim_request_free (req);
+ }
+ 
+ static void
+ on_accelerometer_released (PhoshSensorProxyManager *sensor_proxy_manager,
+                            GAsyncResult            *res,
+-                           PhoshRotationManager    *self)
++                           gpointer                 user_data)
+ {
++  ClaimRequest *req = user_data;
++  g_autoptr (PhoshRotationManager) self = g_weak_ref_get (&req->weak_self);
+   g_autoptr (GError) err = NULL;
+   gboolean success;
+ 
+-  g_return_if_fail (PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager));
++  if (!PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager)) {
++    claim_request_free (req);
++    return;
++  }
+ 
+   success = phosh_dbus_sensor_proxy_call_release_accelerometer_finish (
+     PHOSH_DBUS_SENSOR_PROXY (sensor_proxy_manager),
+     res, &err);
+ 
+-  if (!success) {
+-    phosh_async_error_warn (err, "Failed to release accelerometer cleanly");
+-    return;
++  if (self != NULL && req->serial == self->claim_serial) {
++    if (!success)
++      phosh_async_error_warn (err, "Failed to release accelerometer cleanly");
++    else
++      g_debug ("Released accelerometer");
++  } else {
++    g_debug ("Ignoring stale release result");
+   }
+ 
+-  g_debug ("Released accelerometer");
++  claim_request_free (req);
+ }
+ 
+ static void
+ phosh_rotation_manager_claim_accelerometer (PhoshRotationManager *self, gboolean claim)
+ {
+-  if (claim == self->claimed)
+-    return;
++  ClaimRequest *req;
++  guint serial;
+ 
+   if (!self->sensor_proxy_manager)
+     return;
+ 
++  serial = ++self->claim_serial;
++  req = claim_request_new (self, serial);
++
+   g_debug ("Claiming accelerometer: %d", claim);
+   if (claim) {
+     phosh_dbus_sensor_proxy_call_claim_accelerometer (
+       PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager),
+       self->cancel,
+       (GAsyncReadyCallback)on_accelerometer_claimed,
+-      self);
++      req);
+   } else {
++    /* Immediately mark the sensor as released and drop any suggestion that
++     * depended on it. */
++    self->claimed = FALSE;
++    update_rotation_suggestion (self);
+     phosh_dbus_sensor_proxy_call_release_accelerometer (
+       PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager),
+       self->cancel,
+       (GAsyncReadyCallback)on_accelerometer_released,
+-      self);
+-    /* Immediately mark the sensor as released */
+-    self->claimed = FALSE;
++      req);
+   }
+ }
+ 
+@@ -384,23 +470,15 @@ fixup_lockscreen_orientation (PhoshRotationManager *self, gboolean lock)
+ static void
+ claim_or_release_accelerometer (PhoshRotationManager *self)
+ {
+-  gboolean claim = TRUE;
+-
+-  /* No need for accel on screen blank, saves power */
+-  if (phosh_shell_get_state (phosh_shell_get_default ()) & PHOSH_STATE_BLANKED)
+-    claim = FALSE;
+-
+-  /* No need for accel on orientation lock, saves power */
+-  if (self->orientation_locked)
+-    claim = FALSE;
++  gboolean claim = claim_accelerometer_needed (self);
+ 
+-  /* No need for accel when automatic rotation is not requested or possible */
+-  if (self->mode == PHOSH_ROTATION_MANAGER_MODE_OFF)
+-    claim = FALSE;
+-
+-  if (claim == self->claimed)
++  /* desired_claim tracks the last request, not just the confirmed state: the
++   * Claim reply waits for the first sensor reading and can be cancelled by a
++   * state change before it arrives. */
++  if (claim == self->desired_claim)
+     return;
+ 
++  self->desired_claim = claim;
+   phosh_rotation_manager_claim_accelerometer (self, claim);
+ }
+ 
+@@ -471,6 +549,9 @@ on_accelerometer_orientation_changed (PhoshRotationManager    *self,
+   g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
+   g_return_if_fail (self->sensor_proxy_manager == sensor);
+ 
++  if (!self->claimed)
++    return;
++
+   update_rotation_suggestion (self);
+   match_orientation (self);
+ }
+@@ -519,6 +600,10 @@ phosh_rotation_manager_set_property (GObject      *object,
+     phosh_rotation_manager_set_orientation_locked (self,
+                                                    g_value_get_boolean (value));
+     break;
++  case PROP_SUGGESTION_INHIBITED:
++    phosh_rotation_manager_set_suggestion_inhibited (self,
++                                                     g_value_get_boolean (value));
++    break;
+   case PROP_MODE:
+     phosh_rotation_manager_set_mode (self, g_value_get_enum (value));
+     break;
+@@ -546,6 +631,9 @@ phosh_rotation_manager_get_property (GObject    *object,
+   case PROP_ORIENTATION_LOCKED:
+     g_value_set_boolean (value, self->orientation_locked);
+     break;
++  case PROP_SUGGESTION_INHIBITED:
++    g_value_set_boolean (value, self->suggestion_inhibited);
++    break;
+   case PROP_MODE:
+     g_value_set_enum (value, self->mode);
+     break;
+@@ -610,6 +698,7 @@ phosh_rotation_manager_dispose (GObject *object)
+ {
+   PhoshRotationManager *self = PHOSH_ROTATION_MANAGER (object);
+ 
++  self->claim_serial++;
+   g_cancellable_cancel (self->cancel);
+   g_clear_object (&self->cancel);
+ 
+@@ -683,6 +772,23 @@ phosh_rotation_manager_class_init (PhoshRotationManagerClass *klass)
+       TRUE,
+       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+ 
++  /**
++   * PhoshRotationManager:suggestion-inhibited:
++   *
++   * Whether the current interaction intent suppresses rotation suggestions.
++   * This is an input for shell policy (for example a fullscreen landscape-only
++   * game or a lock screen policy that doesn't want suggestions). In
++   * %PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST it releases the accelerometer
++   * and clears any pending suggestion without changing the selected mode.
++   */
++  props[PROP_SUGGESTION_INHIBITED] =
++    g_param_spec_boolean (
++      "suggestion-inhibited",
++      "Suggestions inhibited",
++      "Whether the current intent suppresses rotation suggestions",
++      FALSE,
++      G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
++
+   props[PROP_MODE] =
+     g_param_spec_enum (
+       "mode",
+@@ -753,11 +859,9 @@ phosh_rotation_manager_set_orientation_locked (PhoshRotationManager *self, gbool
+   self->orientation_locked = locked;
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ORIENTATION_LOCKED]);
+   update_rotation_suggestion (self);
++  claim_or_release_accelerometer (self);
+ 
+-  /* We don't need accel if orientation locked and vice versa */
+-  if (self->claimed == self->orientation_locked)
+-    claim_or_release_accelerometer (self);
+-  else
++  if (!self->orientation_locked)
+     match_orientation (self);
+ }
+ 
+@@ -769,6 +873,37 @@ phosh_rotation_manager_get_orientation_locked (PhoshRotationManager *self)
+   return self->orientation_locked;
+ }
+ 
++/**
++ * phosh_rotation_manager_set_suggestion_inhibited:
++ * @self: The #PhoshRotationManager
++ * @inhibited: Whether the current intent suppresses suggestions
++ *
++ * Tell the rotation manager that the current interaction intent doesn't want
++ * rotation suggestions. This releases the accelerometer in suggestion mode and
++ * clears any pending suggestion while keeping the mode itself unchanged.
++ */
++void
++phosh_rotation_manager_set_suggestion_inhibited (PhoshRotationManager *self, gboolean inhibited)
++{
++  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
++
++  if (inhibited == self->suggestion_inhibited)
++    return;
++
++  self->suggestion_inhibited = inhibited;
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SUGGESTION_INHIBITED]);
++  update_rotation_suggestion (self);
++  claim_or_release_accelerometer (self);
++}
++
++gboolean
++phosh_rotation_manager_get_suggestion_inhibited (PhoshRotationManager *self)
++{
++  g_return_val_if_fail (PHOSH_IS_ROTATION_MANAGER (self), FALSE);
++
++  return self->suggestion_inhibited;
++}
++
+ PhoshRotationManagerMode
+ phosh_rotation_manager_get_mode (PhoshRotationManager *self)
+ {
+diff --git a/src/rotation-manager.h b/src/rotation-manager.h
+index 11133b73..cd707e0d 100644
+--- a/src/rotation-manager.h
++++ b/src/rotation-manager.h
+@@ -36,6 +36,9 @@ PhoshRotationManager *phosh_rotation_manager_new (PhoshSensorProxyManager *senso
+ void                  phosh_rotation_manager_set_orientation_locked (PhoshRotationManager *self,
+                                                                      gboolean              locked);
+ gboolean              phosh_rotation_manager_get_orientation_locked (PhoshRotationManager *self);
++void                  phosh_rotation_manager_set_suggestion_inhibited (PhoshRotationManager *self,
++                                                                        gboolean              inhibited);
++gboolean              phosh_rotation_manager_get_suggestion_inhibited (PhoshRotationManager *self);
+ 
+ PhoshRotationManagerMode phosh_rotation_manager_get_mode (PhoshRotationManager *self);
+ gboolean                 phosh_rotation_manager_set_mode (PhoshRotationManager *self,
+diff --git a/src/rotation-suggestion.c b/src/rotation-suggestion.c
+index 185fa7b8..ca3b842e 100644
+--- a/src/rotation-suggestion.c
++++ b/src/rotation-suggestion.c
+@@ -296,19 +296,22 @@ phosh_rotation_suggestion_reset (PhoshRotationSuggestion *self)
+  * phosh_rotation_suggestion_should_hint:
+  * @orientation_locked: Whether the user locked the orientation
+  * @blanked: Whether the screen is blanked
++ * @inhibited: Whether the current intent suppresses suggestions
+  * @suggestion_mode: Whether the rotation manager only suggests what it sees
+  *
+  * A suggestion only makes sense when the screen does not follow the sensor
+  * although it could: the rotation manager has to be in suggestion mode, the
+  * user must not have locked the orientation (that's meant to silently keep
+- * everything as it is) and the screen has to be on.
++ * everything as it is), the screen has to be on and the current interaction
++ * intent must not inhibit suggestions (e.g. an exclusive landscape app).
+  *
+  * Returns: %TRUE when a suggestion should be tracked and shown.
+  */
+ gboolean
+ phosh_rotation_suggestion_should_hint (gboolean orientation_locked,
+                                        gboolean blanked,
++                                       gboolean inhibited,
+                                        gboolean suggestion_mode)
+ {
+-  return suggestion_mode && !orientation_locked && !blanked;
++  return suggestion_mode && !orientation_locked && !blanked && !inhibited;
+ }
+diff --git a/src/rotation-suggestion.h b/src/rotation-suggestion.h
+index 844f9119..0a61de0a 100644
+--- a/src/rotation-suggestion.h
++++ b/src/rotation-suggestion.h
+@@ -25,6 +25,7 @@ const char *phosh_rotation_suggestion_get_orientation (PhoshRotationSuggestion *
+ void     phosh_rotation_suggestion_reset           (PhoshRotationSuggestion *self);
+ gboolean phosh_rotation_suggestion_should_hint     (gboolean orientation_locked,
+                                                     gboolean blanked,
++                                                    gboolean inhibited,
+                                                     gboolean suggestion_mode);
+ 
+ G_END_DECLS
+diff --git a/tests/test-rotation-suggestion.c b/tests/test-rotation-suggestion.c
+index e1557697..f5ab2b0b 100644
+--- a/tests/test-rotation-suggestion.c
++++ b/tests/test-rotation-suggestion.c
+@@ -155,7 +155,7 @@ test_rotation_suggestion_reset (void)
+ static void
+ test_rotation_suggestion_hint_in_suggestion_mode (void)
+ {
+-  g_assert_true (phosh_rotation_suggestion_should_hint (FALSE, FALSE, TRUE));
++  g_assert_true (phosh_rotation_suggestion_should_hint (FALSE, FALSE, FALSE, TRUE));
+ }
+ 
+ /* Sensor mode: the rotation manager applies the sensor reading to the screen,
+@@ -163,7 +163,7 @@ test_rotation_suggestion_hint_in_suggestion_mode (void)
+ static void
+ test_rotation_suggestion_no_hint_in_sensor_mode (void)
+ {
+-  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, FALSE, FALSE));
++  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, FALSE, FALSE, FALSE));
+ }
+ 
+ /* Orientation locked means "never rotate": no hint is shown and the sensor
+@@ -171,15 +171,24 @@ test_rotation_suggestion_no_hint_in_sensor_mode (void)
+ static void
+ test_rotation_suggestion_no_hint_when_locked (void)
+ {
+-  g_assert_false (phosh_rotation_suggestion_should_hint (TRUE, FALSE, TRUE));
+-  g_assert_false (phosh_rotation_suggestion_should_hint (TRUE, FALSE, FALSE));
++  g_assert_false (phosh_rotation_suggestion_should_hint (TRUE, FALSE, FALSE, TRUE));
++  g_assert_false (phosh_rotation_suggestion_should_hint (TRUE, FALSE, FALSE, FALSE));
+ }
+ 
+ /* Blanked: nothing to look at and we release the sensor. */
+ static void
+ test_rotation_suggestion_no_hint_when_blanked (void)
+ {
+-  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, TRUE, TRUE));
++  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, TRUE, FALSE, TRUE));
++}
++
++/* The shell can suppress suggestions from the current interaction intent
++ * (e.g. an exclusive landscape fullscreen app) without changing the mode. */
++static void
++test_rotation_suggestion_no_hint_when_inhibited (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, FALSE, TRUE, TRUE));
++  g_assert_true (phosh_rotation_suggestion_should_hint (FALSE, FALSE, FALSE, TRUE));
+ }
+ 
+ 
+@@ -204,6 +213,8 @@ main (int   argc,
+                    test_rotation_suggestion_no_hint_when_locked);
+   g_test_add_func ("/phosh/rotation-suggestion/no-hint-when-blanked",
+                    test_rotation_suggestion_no_hint_when_blanked);
++  g_test_add_func ("/phosh/rotation-suggestion/no-hint-when-inhibited",
++                   test_rotation_suggestion_no_hint_when_inhibited);
+ 
+   return g_test_run ();
+ }
+-- 
+2.53.0
+
