@@ -1,0 +1,156 @@
+From 7eeb885ebd5c30413efa5a6d9d158eb420e1df41 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 21 Dec 2026 10:35:41 +0800
+Subject: [PATCH 08/16] hexagonrpcd: reject ".." in overlay paths
+
+gabin8 found that overlay paths are joined as text and resolved by the
+kernel, so a write, remove or rename with a ".." segment could reach outside
+the -O directory.  The read side already handles ".." in walk_openat() and
+stops at the root; reject any ".." segment in overlay_phys_path() so every
+overlay operation shares that boundary.
+
+test_overlay now checks that opening a path with ".." for writing fails with
+-EINVAL without creating a file next to the overlay, and that remove and
+rename with the same path leave that file untouched.
+
+Assisted-by: pi
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ hexagonrpcd/hexagonfs.c | 24 ++++++++++++++
+ tests/test_overlay.c    | 71 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 95 insertions(+)
+
+diff --git a/hexagonrpcd/hexagonfs.c b/hexagonrpcd/hexagonfs.c
+index 2872e87..04dd002 100644
+--- a/hexagonrpcd/hexagonfs.c
++++ b/hexagonrpcd/hexagonfs.c
+@@ -162,6 +162,27 @@ bool hexagonfs_overlay_enabled(void)
+ 	return overlay_enabled();
+ }
+ 
++/*
++ * Overlay paths are joined as text and resolved by the kernel, so a ".."
++ * segment would leave the overlay directory.
++ */
++static bool has_dotdot_segment(const char *path)
++{
++	size_t len;
++
++	while (*path != '\0') {
++		len = strcspn(path, "/");
++		if (len == 2 && path[0] == '.' && path[1] == '.')
++			return true;
++
++		path += len;
++		while (*path == '/')
++			path++;
++	}
++
++	return false;
++}
++
+ /* Map a DSP-visible path to the path below the overlay directory. */
+ static int overlay_phys_path(const char *vpath, char *buf, size_t size)
+ {
+@@ -170,6 +191,9 @@ static int overlay_phys_path(const char *vpath, char *buf, size_t size)
+ 	if (!overlay_enabled())
+ 		return -ENOSYS;
+ 
++	if (has_dotdot_segment(vpath))
++		return -EINVAL;
++
+ 	ret = snprintf(buf, size, "%s/%s", overlay_root, overlay_relative(vpath));
+ 	if (ret < 0 || (size_t) ret >= size)
+ 		return -ENAMETOOLONG;
+diff --git a/tests/test_overlay.c b/tests/test_overlay.c
+index 0c79444..0b366e4 100644
+--- a/tests/test_overlay.c
++++ b/tests/test_overlay.c
+@@ -227,6 +227,74 @@ static int test_rename_and_remove(const char *root, const char *overlay)
+ 	return 0;
+ }
+ 
++static int test_dotdot_rejected(const char *root, const char *overlay)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent dir = {
++		.name = "root",
++		.ops = &hexagonfs_mapped_ops,
++		.u.phys = root,
++	};
++	char escaped[PATH_MAX];
++	char vpath[PATH_MAX];
++	const char *base;
++	int fd, ret;
++
++	ret = hexagonfs_set_overlay(overlay);
++	if (ret)
++		return 1;
++
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret < 0)
++		return 1;
++
++	base = strrchr(overlay, '/');
++	base = base ? base + 1 : overlay;
++	snprintf(escaped, sizeof(escaped), "%s-escape", overlay);
++	snprintf(vpath, sizeof(vpath),
++		"/persist/sensors/config/../../../../%s-escape", base);
++
++	/* Opening for writing must not create a file outside the overlay. */
++	errno = 0;
++	fd = hexagonfs_openat_write(fds, 0, 0, vpath, 0);
++	if (fd >= 0)
++		hexagonfs_close(fds, fd);
++	if (fd != -EINVAL || access(escaped, F_OK) == 0) {
++		fprintf(stderr, "write with '..' was not rejected: fd=%d\n", fd);
++		unlink(escaped);
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++
++	/* remove must not unlink a file outside the overlay. */
++	ret = write_file(escaped, "sentinel");
++	if (ret) {
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++	ret = hexagonfs_remove(fds, 0, 0, vpath);
++	if (ret != -EINVAL || access(escaped, F_OK) != 0) {
++		fprintf(stderr, "remove with '..' was not rejected: ret=%d\n", ret);
++		unlink(escaped);
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++
++	/* rename must not move a file outside the overlay. */
++	ret = hexagonfs_rename(fds, 0, 0, vpath, "/persist/sensors/moved");
++	if (ret != -EINVAL || access(escaped, F_OK) != 0) {
++		fprintf(stderr, "rename with '..' was not rejected: ret=%d\n", ret);
++		unlink(escaped);
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++
++	unlink(escaped);
++	hexagonfs_close(fds, 0);
++
++	return 0;
++}
++
+ static void remove_tree(const char *path)
+ {
+ 	char cmd[PATH_MAX + 16];
+@@ -282,6 +350,9 @@ int main(void)
+ 	if (test_rename_and_remove(root, overlay))
+ 		goto out;
+ 
++	if (test_dotdot_rejected(root, overlay))
++		goto out;
++
+ 	ret = 0;
+ 
+ out:
+-- 
+2.53.0
+

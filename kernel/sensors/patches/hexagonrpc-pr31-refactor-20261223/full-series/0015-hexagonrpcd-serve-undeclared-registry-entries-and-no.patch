@@ -1,0 +1,1485 @@
+From bd6fc77720a7d7a47123bd4409f81befd26598ab Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 24 Dec 2026 09:56:15 +0800
+Subject: [PATCH 15/16] hexagonrpcd: serve undeclared registry entries and
+ no-slash dir fds
+
+Two regressions in the mapped-overlay refactor broke firmware paths that
+PR #31 already exercised on hardware.
+
+First, only names declared in the dirent tree could be opened for writing,
+so /persist/sensors/registry/fstempfile and
+/persist/sensors/cam_registry_dump.txt returned -ENOENT even though the
+previous implementation created both in the overlay.  Turn
+/persist/sensors and /persist/sensors/registry (and their /sns and
+/mnt/vendor aliases, which now share the same sensors directory) into
+virtual directories with a mapped overlay directory behind them: declared
+children (registry, sns_reg_version, parsed_file_list.csv) keep their
+exact virt_dir semantics, while any other name and all directory writes
+go through the mapped overlay backend.  Listed entries merge the virtual
+children with the lower/upper trees, and lower-only files still refuse
+remove/rename with -EPERM plus the existing log line.
+
+Second, mapped_overlay_from_dirent() treated a directory path without a
+trailing slash as a regular file: it kept only one side of the tree and
+the returned dirfd refused writes with -EROFS.  Check fstat() after
+opening and, for directories, open both lower and upper directory fds,
+mirror the upper directory and set writable accordingly, matching
+mapped_overlay_openat().
+
+Also document the user-visible tree change: all registry aliases share
+one directory definition, so /vendor/etc/sensors/registry/config is no
+longer exposed; config remains at /vendor/etc/sensors/config.
+
+Tests cover the two production construct_root_dir() paths, the shared
+aliases, declared entries, lower-only refusals, and no-slash opening of
+registry/registry with merged readdir and dirfd-relative writes.
+---
+ README.md                        |  20 +-
+ hexagonrpcd/hexagonfs.h          |  16 ++
+ hexagonrpcd/hexagonfs_mapped.c   |  86 +++++-
+ hexagonrpcd/hexagonfs_virt_dir.c | 439 +++++++++++++++++++++++++++++--
+ hexagonrpcd/hexagonrpcd.1        |  28 +-
+ hexagonrpcd/rpcd_builder.c       |  99 ++++++-
+ tests/meson.build                |   2 +
+ tests/test_overlay.c             | 333 +++++++++++++++++++++++
+ tests/test_rpcd_builder.c        | 105 +++++++-
+ 9 files changed, 1051 insertions(+), 77 deletions(-)
+
+diff --git a/README.md b/README.md
+index aa19177..d2b5849 100644
+--- a/README.md
++++ b/README.md
+@@ -140,15 +140,21 @@ These files and directories should be populated with files from your device's
+ Android firmware.
+ 
+ The tree below `-R` is never modified. With `-O DIR`, hexagonrpcd backs the
+-registry entries (`/persist/sensors/registry`, `/sns/sensors/registry` and
+-`/vendor/etc/sensors/registry`, plus their `/mnt/vendor` and `/system/vendor`
+-aliases) with a copy-up overlay in `DIR`: the first write copies the file from
+-`-R` into `DIR` (creating parent directories as needed), later reads and
+-directory listings prefer the overlay copy, and files that exist only below
+-`-R` cannot be removed or renamed (EPERM plus a log line). Other paths are
+-read-only. Without `-O`, opening a file for writing fails with
++registry entries and the directories holding them (`/persist/sensors` and
++`/persist/sensors/registry`, plus their `/sns/sensors/...`,
++`/vendor/etc/sensors/registry`, `/mnt/vendor/...` and `/system/vendor/...`
++aliases) with a copy-up overlay in `DIR`: files the DSP creates in those
++directories (such as `registry/fstempfile` and `cam_registry_dump.txt`) are
++written under `DIR/persist/sensors/...`, the first write to a declared file
++copies it from `-R` into `DIR` (creating parent directories as needed), later
++reads and directory listings prefer the overlay copy, and files that exist
++only below `-R` cannot be removed or renamed (EPERM plus a log line). Other
++paths are read-only. Without `-O`, opening a file for writing fails with
+ AEE_EUNSUPPORTED. Writing with mode `w` intentionally does not truncate the
+ overlay copy; the firmware reopens its registry for writing several times.
++All registry directory aliases share one directory definition, so the
++former `/vendor/etc/sensors/registry/config` alias entry is no longer
++exposed; `config` remains available as `/vendor/etc/sensors/config`.
+ 
+ If you can pass the `-R` option, the convention is to pass `-R
+ /usr/share/qcom/SOC/VENDOR/DEVICE`, where SOC is the SoC name in lowercase,
+diff --git a/hexagonrpcd/hexagonfs.h b/hexagonrpcd/hexagonfs.h
+index 335f85f..d5a9181 100644
+--- a/hexagonrpcd/hexagonfs.h
++++ b/hexagonrpcd/hexagonfs.h
+@@ -74,6 +74,20 @@ struct hexagonfs_mapped_path {
+ 	bool or_empty;
+ };
+ 
++struct hexagonfs_dirent;
++
++/*
++ * A virtual directory with declared children plus a physical directory
++ * behind it.  Lookups that hit a declared child are handled exactly like a
++ * plain virt_dir; every other name (and directory writes) is resolved in
++ * the backing overlay directory, so files the DSP creates next to the
++ * declared entries land in the writable overlay.
++ */
++struct hexagonfs_virt_overlay_dir {
++	struct hexagonfs_dirent *const *entries;
++	struct hexagonfs_mapped_path *path;
++};
++
+ struct hexagonfs_dirent {
+ 	const char *name;
+ 
+@@ -83,6 +97,7 @@ struct hexagonfs_dirent {
+ 		struct hexagonfs_dirent **dir;
+ 		const char *phys;
+ 		struct hexagonfs_mapped_path *mapped;
++		struct hexagonfs_virt_overlay_dir *overlay_dir;
+ 	} u;
+ };
+ 
+@@ -100,6 +115,7 @@ extern struct hexagonfs_file_ops hexagonfs_mapped_or_empty_ops;
+ extern struct hexagonfs_file_ops hexagonfs_mapped_sysfs_ops;
+ extern struct hexagonfs_file_ops hexagonfs_plat_subtype_name_ops;
+ extern struct hexagonfs_file_ops hexagonfs_virt_dir_ops;
++extern struct hexagonfs_file_ops hexagonfs_virt_overlay_dir_ops;
+ 
+ int hexagonfs_open_root(struct hexagonfs_fd **fds, struct hexagonfs_dirent *root);
+ int hexagonfs_openat(struct hexagonfs_fd **fds, int rootfd, int dirfd, const char *name);
+diff --git a/hexagonrpcd/hexagonfs_mapped.c b/hexagonrpcd/hexagonfs_mapped.c
+index 95fb081..4e8bc0e 100644
+--- a/hexagonrpcd/hexagonfs_mapped.c
++++ b/hexagonrpcd/hexagonfs_mapped.c
+@@ -679,11 +679,36 @@ static int mapped_sysfs_stat(struct hexagonfs_fd *fd, struct stat *stats)
+  * tree.  Directory carries both dirfds so the rest of hexagonfs never sees
+  * an overlay path.
+  */
++static int mapped_overlay_open_dir_path(struct mapped_ctx *ctx,
++					const struct hexagonfs_mapped_path *path)
++{
++	int lower_fd = -1, upper_fd = -1;
++
++	errno = 0;
++	if (path->lower != NULL)
++		lower_fd = open(path->lower, O_RDONLY | O_DIRECTORY);
++
++	if (path->upper != NULL && prepare_upper_dir(path->upper))
++		upper_fd = open(path->upper, O_RDONLY | O_DIRECTORY);
++
++	if (lower_fd < 0 && upper_fd < 0)
++		return errno != 0 ? -errno : -ENOENT;
++
++	ctx->fd = lower_fd;
++	ctx->upper_fd = upper_fd;
++	ctx->writable = upper_fd >= 0;
++
++	return 0;
++}
++
+ static int mapped_overlay_from_dirent(const void *dirent_data, bool dir,
+ 				      void **fd_data)
+ {
+ 	const struct hexagonfs_mapped_path *path = dirent_data;
+ 	struct mapped_ctx *ctx;
++	struct stat st, upper_st;
++	bool lower_is_dir = false, upper_is_dir = false;
++	int lower_fd = -1;
+ 	int ret;
+ 
+ 	ctx = mapped_ctx_alloc();
+@@ -693,24 +718,55 @@ static int mapped_overlay_from_dirent(const void *dirent_data, bool dir,
+ 	ctx->overlay = true;
+ 
+ 	if (dir) {
+-		int lower_fd = -1, upper_fd = -1;
++		ret = mapped_overlay_open_dir_path(ctx, path);
++		if (ret) {
++			mapped_close(ctx);
++			return ret;
++		}
+ 
+-		if (path->lower != NULL)
+-			lower_fd = open(path->lower, O_RDONLY | O_DIRECTORY);
++		*fd_data = ctx;
++		return 0;
++	}
+ 
+-		if (path->upper != NULL && prepare_upper_dir(path->upper))
+-			upper_fd = open(path->upper, O_RDONLY | O_DIRECTORY);
++	/*
++	 * Callers do not pass a trailing slash for paths that are used as
++	 * directories (opendir, relative writes), so decide from the actual
++	 * object instead of the request.  Both trees are kept when the path
++	 * names a directory, otherwise the upper regular file wins.
++	 */
++	errno = 0;
++	if (path->lower != NULL) {
++		lower_fd = open(path->lower, O_RDONLY);
++		if (lower_fd >= 0 && fstat(lower_fd, &st) == 0
++		 && S_ISDIR(st.st_mode))
++			lower_is_dir = true;
++	}
++
++	if (path->upper != NULL && stat(path->upper, &upper_st) == 0
++	 && S_ISDIR(upper_st.st_mode))
++		upper_is_dir = true;
++
++	if (lower_is_dir || upper_is_dir) {
++		if (path->upper != NULL && prepare_upper_dir(path->upper)) {
++			ctx->upper_fd = open(path->upper,
++					     O_RDONLY | O_DIRECTORY);
++		}
++
++		if (lower_is_dir) {
++			ctx->fd = lower_fd;
++			lower_fd = -1;
++		} else if (lower_fd >= 0) {
++			close(lower_fd);
++			lower_fd = -1;
++		}
+ 
+-		if (lower_fd < 0 && upper_fd < 0) {
++		if (ctx->fd < 0 && ctx->upper_fd < 0) {
+ 			ret = errno != 0 ? -errno : -ENOENT;
+ 			mapped_close(ctx);
+ 			return ret;
+ 		}
+ 
+-		ctx->fd = lower_fd;
+-		ctx->upper_fd = upper_fd;
+-		ctx->writable = upper_fd >= 0;
+-
++		ctx->writable = ctx->upper_fd >= 0;
+ 		*fd_data = ctx;
+ 		return 0;
+ 	}
+@@ -722,11 +778,15 @@ static int mapped_overlay_from_dirent(const void *dirent_data, bool dir,
+ 			ctx->fd = open(path->upper, O_RDONLY);
+ 	}
+ 
+-	if (ctx->fd < 0 && path->lower != NULL)
+-		ctx->fd = open(path->lower, O_RDONLY);
++	if (ctx->fd < 0 && lower_fd >= 0) {
++		ctx->fd = lower_fd;
++		lower_fd = -1;
++	} else if (lower_fd >= 0) {
++		close(lower_fd);
++	}
+ 
+ 	if (ctx->fd < 0 && !path->or_empty) {
+-		ret = -errno;
++		ret = errno != 0 ? -errno : -ENOENT;
+ 		mapped_close(ctx);
+ 		return ret;
+ 	}
+diff --git a/hexagonrpcd/hexagonfs_virt_dir.c b/hexagonrpcd/hexagonfs_virt_dir.c
+index bcf2521..32caf1d 100644
+--- a/hexagonrpcd/hexagonfs_virt_dir.c
++++ b/hexagonrpcd/hexagonfs_virt_dir.c
+@@ -21,9 +21,11 @@
+ 
+ #include <errno.h>
+ #include <stdbool.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/stat.h>
++#include <unistd.h>
+ 
+ #include "hexagonfs.h"
+ 
+@@ -31,19 +33,46 @@
+  * This function searches for the relevant path segment in the path directory.
+  * It is not optimized because it is dealing with small directories.
+  */
+-static const struct hexagonfs_dirent *walk_dir(const struct hexagonfs_dirent *const *dir,
++static const struct hexagonfs_dirent *walk_dir(struct hexagonfs_dirent *const *dir,
+ 					 const char *segment)
+ {
+-	const struct hexagonfs_dirent *const *curr = dir;
++	struct hexagonfs_dirent *const *curr = dir;
+ 
+-	while (*curr != NULL) {
++	while (curr != NULL && *curr != NULL) {
+ 		if (!strcmp(segment, (*curr)->name))
+ 			break;
+ 
+ 		curr++;
+ 	}
+ 
+-	return *curr;
++	return curr != NULL ? *curr : NULL;
++}
++
++static int open_declared_entry(struct hexagonfs_fd *dir,
++			       const struct hexagonfs_dirent *ent,
++			       bool expect_dir,
++			       struct hexagonfs_fd **out)
++{
++	struct hexagonfs_fd *fd;
++	int ret;
++
++	fd = calloc(1, sizeof(struct hexagonfs_fd));
++	if (fd == NULL)
++		return -ENOMEM;
++
++	fd->is_assigned = false;
++	fd->up = dir;
++	fd->ops = ent->ops;
++
++	ret = ent->ops->from_dirent(ent->u.ptr, expect_dir, &fd->data);
++	if (ret) {
++		free(fd);
++		return ret;
++	}
++
++	*out = fd;
++
++	return 0;
+ }
+ 
+ static int virt_dir_from_dirent(const void *dirent_data, bool dir, void **fd_data)
+@@ -65,34 +94,14 @@ static int virt_dir_openat(struct hexagonfs_fd *dir,
+ 			   bool expect_dir,
+ 			   struct hexagonfs_fd **out)
+ {
+-	const struct hexagonfs_dirent *const **dirlist = dir->data;
++	struct hexagonfs_dirent *const **dirlist = dir->data;
+ 	const struct hexagonfs_dirent *ent;
+-	struct hexagonfs_fd *fd;
+-	int ret;
+ 
+ 	ent = walk_dir(*dirlist, segment);
+ 	if (ent == NULL)
+ 		return -ENOENT;
+ 
+-	fd = calloc(1, sizeof(struct hexagonfs_fd));
+-	if (fd == NULL)
+-		return -ENOMEM;
+-
+-	fd->is_assigned = false;
+-	fd->up = dir;
+-	fd->ops = ent->ops;
+-
+-	ret = ent->ops->from_dirent(ent->u.ptr, expect_dir, &fd->data);
+-	if (ret)
+-		goto err;
+-
+-	*out = fd;
+-
+-	return 0;
+-
+-err:
+-	free(fd);
+-	return ret;
++	return open_declared_entry(dir, ent, expect_dir, out);
+ }
+ 
+ /*
+@@ -105,7 +114,7 @@ static int virt_dir_openat_write(struct hexagonfs_fd *dir,
+ 				 int flags,
+ 				 struct hexagonfs_fd **out)
+ {
+-	const struct hexagonfs_dirent *const **dirlist = dir->data;
++	struct hexagonfs_dirent *const **dirlist = dir->data;
+ 	const struct hexagonfs_dirent *ent;
+ 	struct hexagonfs_fd *fd;
+ 	void *fd_data;
+@@ -174,3 +183,379 @@ struct hexagonfs_file_ops hexagonfs_virt_dir_ops = {
+ 	.openat_write = virt_dir_openat_write,
+ 	.stat = virt_dir_stat,
+ };
++
++/*
++ * A virtual directory whose declared entries keep their exact virt_dir
++ * behaviour, while undeclared names are resolved in a mapped overlay
++ * directory.  The overlay directory is kept as a normal mapped_overlay fd so
++ * the read/write, copy-up and merged-readdir logic stays in one place.
++ */
++struct virt_overlay_dir_ctx {
++	const struct hexagonfs_virt_overlay_dir *vdir;
++	struct hexagonfs_fd overlay;
++	bool has_overlay;
++	size_t next_entry;
++	bool overlay_done;
++};
++
++static struct hexagonfs_fd *overlay_dir_fd(struct hexagonfs_fd *dir)
++{
++	if (dir->ops == &hexagonfs_mapped_overlay_ops)
++		return dir;
++
++	if (dir->ops == &hexagonfs_virt_overlay_dir_ops) {
++		struct virt_overlay_dir_ctx *ctx = dir->data;
++
++		if (ctx->has_overlay)
++			return &ctx->overlay;
++	}
++
++	return NULL;
++}
++
++static int virt_overlay_dir_from_dirent(const void *dirent_data, bool dir,
++					void **fd_data)
++{
++	const struct hexagonfs_virt_overlay_dir *vdir = dirent_data;
++	struct virt_overlay_dir_ctx *ctx;
++	int ret;
++
++	ctx = calloc(1, sizeof(*ctx));
++	if (ctx == NULL)
++		return -ENOMEM;
++
++	ctx->vdir = vdir;
++
++	if (vdir->path != NULL) {
++		ctx->overlay.ops = &hexagonfs_mapped_overlay_ops;
++		ret = hexagonfs_mapped_overlay_ops.from_dirent(vdir->path, true,
++							      &ctx->overlay.data);
++		if (ret == 0) {
++			ctx->has_overlay = true;
++		} else if (ret != -ENOENT) {
++			free(ctx);
++			return ret;
++		}
++	}
++
++	*fd_data = ctx;
++
++	return 0;
++}
++
++static void virt_overlay_dir_close(void *fd_data)
++{
++	struct virt_overlay_dir_ctx *ctx = fd_data;
++
++	if (ctx == NULL)
++		return;
++
++	if (ctx->has_overlay)
++		hexagonfs_mapped_overlay_ops.close(ctx->overlay.data);
++
++	free(ctx);
++}
++
++static int virt_overlay_dir_openat(struct hexagonfs_fd *dir,
++				   const char *segment,
++				   bool expect_dir,
++				   struct hexagonfs_fd **out)
++{
++	struct virt_overlay_dir_ctx *ctx = dir->data;
++	const struct hexagonfs_dirent *ent;
++	int ret;
++
++	ent = walk_dir(ctx->vdir->entries, segment);
++	if (ent != NULL)
++		return open_declared_entry(dir, ent, expect_dir, out);
++
++	if (!ctx->has_overlay)
++		return -ENOENT;
++
++	ret = ctx->overlay.ops->openat(&ctx->overlay, segment, expect_dir,
++				       out);
++	if (ret)
++		return ret;
++
++	(*out)->up = dir;
++
++	return 0;
++}
++
++static int virt_overlay_dir_openat_write(struct hexagonfs_fd *dir,
++					 const char *segment,
++					 int flags,
++					 struct hexagonfs_fd **out)
++{
++	struct virt_overlay_dir_ctx *ctx = dir->data;
++	const struct hexagonfs_dirent *ent;
++	struct hexagonfs_fd *fd;
++	void *fd_data;
++	int ret;
++
++	ent = walk_dir(ctx->vdir->entries, segment);
++	if (ent != NULL) {
++		if (ent->ops->open_write == NULL)
++			return -EROFS;
++
++		fd = calloc(1, sizeof(struct hexagonfs_fd));
++		if (fd == NULL)
++			return -ENOMEM;
++
++		ret = ent->ops->open_write(ent->u.ptr, flags, &fd_data);
++		if (ret) {
++			free(fd);
++			return ret;
++		}
++
++		fd->is_assigned = false;
++		fd->up = dir;
++		fd->ops = ent->ops;
++		fd->data = fd_data;
++		*out = fd;
++
++		return 0;
++	}
++
++	if (!ctx->has_overlay)
++		return -EROFS;
++
++	ret = ctx->overlay.ops->openat_write(&ctx->overlay, segment, flags,
++					     out);
++	if (ret)
++		return ret;
++
++	(*out)->up = dir;
++
++	return 0;
++}
++
++static int virt_overlay_dir_mkdir(struct hexagonfs_fd *dir, const char *name)
++{
++	struct virt_overlay_dir_ctx *ctx = dir->data;
++
++	if (walk_dir(ctx->vdir->entries, name) != NULL)
++		return -EEXIST;
++
++	if (!ctx->has_overlay)
++		return -EROFS;
++
++	return ctx->overlay.ops->mkdir(&ctx->overlay, name);
++}
++
++static int virt_overlay_dir_remove_declared(struct hexagonfs_fd *dir,
++					    const struct hexagonfs_dirent *ent,
++					    const char *name)
++{
++	struct virt_overlay_dir_ctx *ctx = dir->data;
++	const struct hexagonfs_mapped_path *path;
++	struct stat st;
++	int ret;
++
++	if (ent->ops != &hexagonfs_mapped_overlay_ops
++	 || ent->u.mapped == NULL
++	 || ent->u.mapped->upper == NULL) {
++		fprintf(stderr, "Refusing to remove %s: read-only tree\n", name);
++		return -EPERM;
++	}
++
++	path = ent->u.mapped;
++	if (lstat(path->upper, &st) == 0) {
++		if (!S_ISREG(st.st_mode)) {
++			fprintf(stderr, "Refusing to remove %s: declared entry is not a regular file\n",
++					name);
++			return -EPERM;
++		}
++
++		if (unlink(path->upper) < 0)
++			return -errno;
++
++		return 0;
++	}
++
++	if (errno != ENOENT)
++		return -errno;
++
++	if (path->lower != NULL && lstat(path->lower, &st) == 0) {
++		fprintf(stderr, "Refusing to remove %s: it only exists in the read-only tree\n",
++				name);
++		return -EPERM;
++	}
++
++	if (!ctx->has_overlay) {
++		fprintf(stderr, "Refusing to remove %s: read-only tree\n", name);
++		return -EPERM;
++	}
++
++	ret = ctx->overlay.ops->unlink(&ctx->overlay, name);
++	if (ret == -EROFS) {
++		fprintf(stderr, "Refusing to remove %s: read-only tree\n", name);
++		return -EPERM;
++	}
++
++	return ret;
++}
++
++static int virt_overlay_dir_unlink(struct hexagonfs_fd *dir, const char *name)
++{
++	struct virt_overlay_dir_ctx *ctx = dir->data;
++	const struct hexagonfs_dirent *ent;
++	int ret;
++
++	ent = walk_dir(ctx->vdir->entries, name);
++	if (ent != NULL)
++		return virt_overlay_dir_remove_declared(dir, ent, name);
++
++	if (!ctx->has_overlay) {
++		fprintf(stderr, "Refusing to remove %s: read-only tree\n", name);
++		return -EPERM;
++	}
++
++	ret = ctx->overlay.ops->unlink(&ctx->overlay, name);
++	if (ret == -EROFS) {
++		fprintf(stderr, "Refusing to remove %s: read-only tree\n", name);
++		return -EPERM;
++	}
++
++	return ret;
++}
++
++static int virt_overlay_dir_rename_declared(struct hexagonfs_fd *old_dir,
++					    const struct hexagonfs_dirent *ent,
++					    const char *old_name,
++					    struct hexagonfs_fd *new_dir,
++					    const char *new_name)
++{
++	const struct hexagonfs_mapped_path *path;
++	struct hexagonfs_fd *old_ovl, *new_ovl;
++	struct stat st;
++
++	if (ent->ops != &hexagonfs_mapped_overlay_ops
++	 || ent->u.mapped == NULL
++	 || ent->u.mapped->upper == NULL) {
++		fprintf(stderr, "Refusing to rename %s: read-only tree\n",
++				old_name);
++		return -EPERM;
++	}
++
++	path = ent->u.mapped;
++	if (lstat(path->upper, &st) == 0) {
++		if (!S_ISREG(st.st_mode)) {
++			fprintf(stderr, "Refusing to rename %s: declared entry is not a regular file\n",
++					old_name);
++			return -EPERM;
++		}
++	} else {
++		if (errno != ENOENT)
++			return -errno;
++
++		if (path->lower != NULL && lstat(path->lower, &st) == 0) {
++			fprintf(stderr, "Refusing to rename %s: it only exists in the read-only tree\n",
++					old_name);
++		}
++
++		return -EPERM;
++	}
++
++	old_ovl = overlay_dir_fd(old_dir);
++	new_ovl = overlay_dir_fd(new_dir);
++	if (old_ovl == NULL || new_ovl == NULL)
++		return -EPERM;
++
++	return old_ovl->ops->rename(old_ovl, old_name, new_ovl, new_name);
++}
++
++static int virt_overlay_dir_rename(struct hexagonfs_fd *old_dir,
++				   const char *old_name,
++				   struct hexagonfs_fd *new_dir,
++				   const char *new_name)
++{
++	struct virt_overlay_dir_ctx *ctx = old_dir->data;
++	const struct hexagonfs_dirent *ent;
++	struct hexagonfs_fd *new_ovl;
++	int ret;
++
++	ent = walk_dir(ctx->vdir->entries, old_name);
++	if (ent != NULL)
++		return virt_overlay_dir_rename_declared(old_dir, ent,
++							old_name, new_dir,
++							new_name);
++
++	new_ovl = overlay_dir_fd(new_dir);
++	if (new_ovl == NULL) {
++		fprintf(stderr, "Refusing to rename %s: read-only destination\n",
++				old_name);
++		return -EPERM;
++	}
++
++	if (!ctx->has_overlay) {
++		fprintf(stderr, "Refusing to rename %s: read-only tree\n",
++				old_name);
++		return -EPERM;
++	}
++
++	ret = ctx->overlay.ops->rename(&ctx->overlay, old_name, new_ovl,
++				       new_name);
++	if (ret == -EROFS) {
++		fprintf(stderr, "Refusing to rename %s: read-only tree\n",
++				old_name);
++		return -EPERM;
++	}
++
++	return ret;
++}
++
++static int virt_overlay_dir_readdir(struct hexagonfs_fd *fd, size_t size,
++				    char *out)
++{
++	struct virt_overlay_dir_ctx *ctx = fd->data;
++	struct hexagonfs_dirent *const *entries = ctx->vdir->entries;
++
++	while (entries != NULL && entries[ctx->next_entry] != NULL) {
++		const struct hexagonfs_dirent *ent = entries[ctx->next_entry++];
++
++		strncpy(out, ent->name, size);
++		out[size - 1] = '\0';
++		return 0;
++	}
++
++	if (ctx->has_overlay && !ctx->overlay_done) {
++		for (;;) {
++			int ret = ctx->overlay.ops->readdir(&ctx->overlay, size,
++							    out);
++
++			if (ret)
++				return ret;
++
++			if (out[0] == '\0') {
++				ctx->overlay_done = true;
++				break;
++			}
++
++			/* Declared entries were already listed above. */
++			if (walk_dir(ctx->vdir->entries, out) == NULL)
++				return 0;
++		}
++	}
++
++	out[0] = '\0';
++
++	return 0;
++}
++
++static int virt_overlay_dir_stat(struct hexagonfs_fd *fd, struct stat *stats)
++{
++	return virt_dir_stat(fd, stats);
++}
++
++struct hexagonfs_file_ops hexagonfs_virt_overlay_dir_ops = {
++	.close = virt_overlay_dir_close,
++	.from_dirent = virt_overlay_dir_from_dirent,
++	.openat = virt_overlay_dir_openat,
++	.openat_write = virt_overlay_dir_openat_write,
++	.readdir = virt_overlay_dir_readdir,
++	.stat = virt_overlay_dir_stat,
++	.mkdir = virt_overlay_dir_mkdir,
++	.unlink = virt_overlay_dir_unlink,
++	.rename = virt_overlay_dir_rename,
++};
+diff --git a/hexagonrpcd/hexagonrpcd.1 b/hexagonrpcd/hexagonrpcd.1
+index fe53b2e..42a73f7 100644
+--- a/hexagonrpcd/hexagonrpcd.1
++++ b/hexagonrpcd/hexagonrpcd.1
+@@ -65,18 +65,22 @@ The tree below \fB-R\fP is never modified\&. The registry entries (the
+ \fI/persist/sensors/registry\fP, \fI/sns/sensors/registry\fP and
+ \fI/vendor/etc/sensors/registry\fP paths, including their \fI/mnt/vendor\fP
+ and \fI/system/vendor\fP aliases) share one directory definition, so all of
+-them show the same files\&. When the DSP opens one of those files for writing
+-(the sensors PD does this for its registry), hexagonrpcd copies the read-only
+-file into the \fB-O\fP directory, keeping the path relative to the primary
+-mount point, and serves the write there instead\&. Files that exist in the
+-overlay are then also served for reading and listed first when the directory
+-is read, so the DSP sees what it wrote; files that only exist below \fB-R\fP
+-are still read from there\&. A file that exists only below \fB-R\fP cannot
+-be removed or renamed: such a request fails with EPERM and is logged\&. Other
+-directories below \fB-R\fP are read-only, so opening a file for writing there
+-fails with AEE_EUNSUPPORTED\&. Opening a file with mode \fBw\fP does not
+-truncate an existing overlay copy; this matches the firmware, which reopens
+-the same registry file for writing several times while building it\&.
++them show the same files\&. With \fB-O\fP, those directories and
++\fI/persist/sensors\fP (and its \fI/sns/sensors\fP aliases) are backed by a
++copy-up overlay in the \fB-O\fP directory: files the DSP creates there
++(\fIfstempfile\fP, \fIcam_registry_dump.txt\fP) are written below
++\fIDIR/persist/sensors\fP, and when the DSP opens a declared file for writing
++hexagonrpcd copies the read-only file into \fB-O\fP, keeping the path
++relative to the primary mount point, and serves the write there instead\&.
++Files that exist in the overlay are then also served for reading and listed
++first when the directory is read, so the DSP sees what it wrote; files that
++only exist below \fB-R\fP are still read from there\&. A file that exists
++only below \fB-R\fP cannot be removed or renamed: such a request fails with
++EPERM and is logged\&. Other directories below \fB-R\fP are read-only, so
++opening a file for writing there fails with AEE_EUNSUPPORTED\&. Opening a file
++with mode \fBw\fP does not truncate an existing overlay copy; this matches
++the firmware, which reopens the same registry file for writing several times
++while building it\&.
+ 
+ If you can pass the -R option, the convention is to pass -R
+ /usr/share/qcom/SOC/VENDOR/DEVICE, where SOC is the SoC name in lowercase,
+diff --git a/hexagonrpcd/rpcd_builder.c b/hexagonrpcd/rpcd_builder.c
+index 0c58c1f..2a26175 100644
+--- a/hexagonrpcd/rpcd_builder.c
++++ b/hexagonrpcd/rpcd_builder.c
+@@ -30,6 +30,7 @@
+ #define ACDBDATA		"/acdb/"
+ #define DSP_LIBS		"/dsp/"
+ #define SENSORS_CONFIG		"/sensors/config/"
++#define SENSORS_DIR		"/sensors/"
+ #define SENSORS_REGISTRY	"/sensors/registry/"
+ #define SNS_REG_CONFIG		"/sensors/sns_reg.conf"
+ #define SYSFS_SOCINFO		"/socinfo/"
+@@ -111,6 +112,74 @@ err_free_list:
+ 	return NULL;
+ }
+ 
++/*
++ * Build a virtual directory with declared children backed by a mapped
++ * overlay directory.  Declared children behave like hfs_mkdir() entries;
++ * any other name the DSP creates in this directory lands in the overlay.
++ */
++static struct hexagonfs_dirent *hfs_mkdir_overlay(const char *name,
++						  const char *lower,
++						  const char *upper,
++						  size_t n_ents, ...)
++{
++	struct hexagonfs_virt_overlay_dir *vdir;
++	struct hexagonfs_dirent **list;
++	struct hexagonfs_dirent *dir;
++	struct hexagonfs_dirent *ent;
++	va_list va;
++	size_t i;
++
++	vdir = calloc(1, sizeof(*vdir));
++	if (vdir == NULL)
++		return NULL;
++
++	vdir->path = calloc(1, sizeof(*vdir->path));
++	if (vdir->path == NULL)
++		goto err_free_vdir;
++
++	list = malloc(sizeof(struct hexagonfs_dirent *) * (n_ents + 1));
++	if (list == NULL)
++		goto err_free_path;
++
++	dir = malloc(sizeof(struct hexagonfs_dirent));
++	if (dir == NULL)
++		goto err_free_list;
++
++	va_start(va, n_ents);
++	for (i = 0; i < n_ents; i++) {
++		ent = va_arg(va, struct hexagonfs_dirent *);
++		if (ent == NULL) {
++			va_end(va);
++			goto err_free_dir;
++		}
++
++		list[i] = ent;
++	}
++	va_end(va);
++
++	list[n_ents] = NULL;
++
++	vdir->entries = list;
++	vdir->path->lower = lower;
++	vdir->path->upper = upper;
++
++	dir->name = name;
++	dir->ops = &hexagonfs_virt_overlay_dir_ops;
++	dir->u.overlay_dir = vdir;
++
++	return dir;
++
++err_free_dir:
++	free(dir);
++err_free_list:
++	free(list);
++err_free_path:
++	free(vdir->path);
++err_free_vdir:
++	free(vdir);
++	return NULL;
++}
++
+ static struct hexagonfs_dirent *hfs_map(const char *name, const char *path)
+ {
+ 	struct hexagonfs_dirent *file;
+@@ -183,15 +252,16 @@ struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp,
+ 					    const char *overlay)
+ {
+ 	char *acdbdata, *dsp_libs, *sns_cfg, *sns_reg, *sns_reg_config, *socinfo;
+-	char *sns_reg_version, *sns_reg_file_list;
+-	char *ovl_root = NULL, *ovl_reg = NULL;
++	char *sns_reg_version, *sns_reg_file_list, *sns_dir_path;
++	char *ovl_root = NULL, *ovl_reg = NULL, *ovl_sensors = NULL;
+ 	char *ovl_reg_version = NULL, *ovl_reg_file_list = NULL;
+-	struct hexagonfs_dirent *registry_dir;
++	struct hexagonfs_dirent *registry_dir, *sensors_dir;
+ 	struct hexagonfs_dirent *persist_dir, *vendor_dir, *sns_dir;
+ 
+ 	acdbdata = concat_paths(prefix, ACDBDATA, NULL);
+ 	sns_cfg = concat_paths(prefix, SENSORS_CONFIG, NULL);
+ 	sns_reg = concat_paths(prefix, SENSORS_REGISTRY, NULL);
++	sns_dir_path = concat_paths(prefix, SENSORS_DIR, NULL);
+ 	sns_reg_config = concat_paths(prefix, SNS_REG_CONFIG, NULL);
+ 	sns_reg_version = concat_paths(prefix, SENSORS_REGISTRY, "sns_reg_version");
+ 	sns_reg_file_list = concat_paths(prefix, SENSORS_REGISTRY, "parsed_file_list.csv");
+@@ -206,6 +276,8 @@ struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp,
+ 	if (overlay != NULL) {
+ 		ovl_root = strip_trailing_slash(overlay);
+ 		if (ovl_root != NULL) {
++			ovl_sensors = concat_paths(ovl_root, "/persist",
++						   SENSORS_DIR);
+ 			ovl_reg = concat_paths(ovl_root, "/persist",
+ 					       SENSORS_REGISTRY);
+ 			ovl_reg_version = concat_paths(ovl_reg, "sns_reg_version",
+@@ -220,9 +292,11 @@ struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp,
+ 	 * Every alias of the registry directory (/persist/..., /sns/...,
+ 	 * /vendor/etc/sensors/registry and the /mnt/vendor and /system/vendor
+ 	 * copies) points at this one directory so all of them list the same
+-	 * entries and share the same overlay files.
++	 * entries and share the same overlay files.  Undeclared entries (the
++	 * files the sensors PD creates, like fstempfile and
++	 * cam_registry_dump.txt) fall through to the same overlay directory.
+ 	 */
+-	registry_dir = hfs_mkdir("registry", 3,
++	registry_dir = hfs_mkdir_overlay("registry", sns_reg, ovl_reg, 3,
+ 			hfs_map_overlay("registry", sns_reg, ovl_reg, false),
+ 			hfs_map_overlay("sns_reg_version", sns_reg_version,
+ 					ovl_reg_version, true),
+@@ -230,20 +304,23 @@ struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp,
+ 					ovl_reg_file_list, true)
+ 		);
+ 
++	/*
++	 * /persist/sensors and /sns/sensors share this directory (the same
++	 * overlay path) and also accept undeclared files below them.
++	 */
++	sensors_dir = hfs_mkdir_overlay("sensors", sns_dir_path, ovl_sensors, 1,
++					registry_dir);
++
+ 	/*
+ 	 * Some platforms need this in / and some need it in /mnt/vendor. Form
+ 	 * a hard link between both locations.
+ 	 */
+-	persist_dir = hfs_mkdir("persist", 1,
+-				hfs_mkdir("sensors", 1, registry_dir)
+-		      );
++	persist_dir = hfs_mkdir("persist", 1, sensors_dir);
+ 
+ 	/*
+ 	 * sdm845-lg-judyln (LG G7 ThinQ) has this path hardcoded in slpi.mbn
+ 	 */
+-	sns_dir = hfs_mkdir("sns", 1,
+-			hfs_mkdir("sensors", 1, registry_dir)
+-		  );
++	sns_dir = hfs_mkdir("sns", 1, sensors_dir);
+ 
+ 	/*
+ 	 * Some platforms need vendor in / and some need it in /system. Form
+diff --git a/tests/meson.build b/tests/meson.build
+index 64d769c..04ac11f 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -28,6 +28,8 @@ test_overlay = executable('test_overlay',
+   'test_overlay.c',
+   '../hexagonrpcd/hexagonfs.c',
+   '../hexagonrpcd/hexagonfs_mapped.c',
++  '../hexagonrpcd/hexagonfs_virt_dir.c',
++  '../hexagonrpcd/rpcd_builder.c',
+   c_args : cflags,
+   include_directories : include,
+ )
+diff --git a/tests/test_overlay.c b/tests/test_overlay.c
+index f256e8c..60b8765 100644
+--- a/tests/test_overlay.c
++++ b/tests/test_overlay.c
+@@ -14,9 +14,12 @@
+ #include <unistd.h>
+ 
+ #include "../hexagonrpcd/hexagonfs.h"
++#include "../hexagonrpcd/rpcd_builder.h"
+ 
+ #define REGISTRY_PATH "/persist/sensors/registry/sns_reg_version"
+ 
++static void remove_tree(const char *path);
++
+ static int write_file(const char *path, const char *content)
+ {
+ 	int fd;
+@@ -36,6 +39,51 @@ static int write_file(const char *path, const char *content)
+ 	return 0;
+ }
+ 
++static int read_path(const char *path, char *buf, size_t size)
++{
++	int fd;
++	ssize_t n;
++
++	fd = open(path, O_RDONLY);
++	if (fd < 0)
++		return -errno;
++
++	n = read(fd, buf, size - 1);
++	close(fd);
++	if (n < 0)
++		return -errno;
++
++	buf[n] = '\0';
++	return 0;
++}
++
++static int read_via_fd(struct hexagonfs_fd **fds, int fd, char *buf, size_t size)
++{
++	ssize_t n;
++
++	n = hexagonfs_read(fds, fd, size - 1, buf);
++	if (n < 0)
++		return (int) n;
++
++	buf[n] = '\0';
++	return 0;
++}
++
++static int read_path_via(struct hexagonfs_fd **fds, const char *name,
++			 char *buf, size_t size)
++{
++	int fd, ret;
++
++	fd = hexagonfs_openat(fds, 0, 0, name);
++	if (fd < 0)
++		return fd;
++
++	ret = read_via_fd(fds, fd, buf, size);
++	hexagonfs_close(fds, fd);
++
++	return ret;
++}
++
+ static int make_root(struct hexagonfs_dirent *dirent,
+ 		     struct hexagonfs_mapped_path *path,
+ 		     const char *lower, const char *upper)
+@@ -602,6 +650,285 @@ static int test_stat_write_bit(const char *root, const char *overlay)
+ 	return 0;
+ }
+ 
++/*
++ * The production tree (construct_root_dir) must accept the two files the
++ * sensors PD creates next to the declared registry entries, and keep the
++ * declared entries and their aliases working.
++ */
++static int test_production_tree_writes(void)
++{
++	char prefix[] = "/tmp/test-overlay-prod-XXXXXX";
++	char overlay[] = "/tmp/test-overlay-prod-ovl-XXXXXX";
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent *root;
++	char path[PATH_MAX];
++	char buf[128];
++	int rootfd, fd, ret = 1;
++
++	if (mkdtemp(prefix) == NULL || mkdtemp(overlay) == NULL)
++		goto out_tmp;
++
++	snprintf(path, sizeof(path), "%s/sensors", prefix);
++	if (mkdir(path, 0755))
++		goto out_tmp;
++	snprintf(path, sizeof(path), "%s/sensors/registry", prefix);
++	if (mkdir(path, 0755))
++		goto out_tmp;
++	snprintf(path, sizeof(path), "%s/sensors/registry/sns_reg_version",
++		 prefix);
++	if (write_file(path, "version=0"))
++		goto out_tmp;
++	snprintf(path, sizeof(path),
++		 "%s/sensors/registry/parsed_file_list.csv", prefix);
++	if (write_file(path, "csv"))
++		goto out_tmp;
++	snprintf(path, sizeof(path), "%s/sensors/registry/lower.txt", prefix);
++	if (write_file(path, "lower"))
++		goto out_tmp;
++
++	root = construct_root_dir(prefix, "adsp", overlay);
++	if (root == NULL)
++		goto out_tmp;
++
++	rootfd = hexagonfs_open_root(fds, root);
++	if (rootfd < 0)
++		goto out_tmp;
++
++	/* The firmware writes these two paths during attach. */
++	fd = hexagonfs_openat_write(fds, rootfd, rootfd,
++				    "/persist/sensors/registry/fstempfile", 0);
++	if (fd < 0) {
++		fprintf(stderr, "fstempfile open failed: %d\n", fd);
++		goto err_root;
++	}
++	if (hexagonfs_write(fds, fd, 4, "temp") != 4
++	 || hexagonfs_close(fds, fd)) {
++		fprintf(stderr, "fstempfile write failed\n");
++		goto err_root;
++	}
++
++	snprintf(path, sizeof(path),
++		 "%s/persist/sensors/registry/fstempfile", overlay);
++	if (read_path(path, buf, sizeof(buf)) || strcmp(buf, "temp")) {
++		fprintf(stderr, "fstempfile not in overlay at %s\n", path);
++		goto err_root;
++	}
++
++	fd = hexagonfs_openat_write(fds, rootfd, rootfd,
++				    "/persist/sensors/cam_registry_dump.txt", 0);
++	if (fd < 0) {
++		fprintf(stderr, "cam_registry_dump.txt open failed: %d\n", fd);
++		goto err_root;
++	}
++	if (hexagonfs_write(fds, fd, 7, "camdump") != 7
++	 || hexagonfs_close(fds, fd)) {
++		fprintf(stderr, "cam_registry_dump.txt write failed\n");
++		goto err_root;
++	}
++
++	snprintf(path, sizeof(path),
++		 "%s/persist/sensors/cam_registry_dump.txt", overlay);
++	if (read_path(path, buf, sizeof(buf)) || strcmp(buf, "camdump")) {
++		fprintf(stderr, "cam_registry_dump.txt not in overlay at %s\n",
++				path);
++		goto err_root;
++	}
++
++	/* All aliases read the same overlay copy. */
++	if (read_path_via(fds, "/mnt/vendor/persist/sensors/registry/fstempfile",
++			  buf, sizeof(buf)) || strcmp(buf, "temp")
++	 || read_path_via(fds, "/sns/sensors/registry/fstempfile",
++			  buf, sizeof(buf)) || strcmp(buf, "temp")
++	 || read_path_via(fds, "/vendor/etc/sensors/registry/fstempfile",
++			  buf, sizeof(buf)) || strcmp(buf, "temp")
++	 || read_path_via(fds, "/mnt/vendor/persist/sensors/cam_registry_dump.txt",
++			  buf, sizeof(buf)) || strcmp(buf, "camdump")) {
++		fprintf(stderr, "aliases do not see the overlay files\n");
++		goto err_root;
++	}
++
++	/* Declared entries remain available. */
++	if (read_path_via(fds, "/persist/sensors/registry/sns_reg_version",
++			  buf, sizeof(buf)) || strcmp(buf, "version=0")
++	 || read_path_via(fds, "/persist/sensors/registry/parsed_file_list.csv",
++			  buf, sizeof(buf)) || strcmp(buf, "csv")
++	 || read_path_via(fds, "/persist/sensors/registry/registry/lower.txt",
++			  buf, sizeof(buf)) || strcmp(buf, "lower")) {
++		fprintf(stderr, "declared registry entries broken\n");
++		goto err_root;
++	}
++
++	/* Lower-only files still refuse removal and rename. */
++	ret = hexagonfs_remove(fds, rootfd, rootfd,
++			       "/persist/sensors/registry/registry/lower.txt");
++	if (ret != -EPERM) {
++		fprintf(stderr, "lower-only remove returned %d\n", ret);
++		ret = 1;
++		goto err_root;
++	}
++	ret = hexagonfs_remove(fds, rootfd, rootfd,
++			       "/persist/sensors/registry/lower.txt");
++	if (ret != -EPERM) {
++		fprintf(stderr, "lower-only registry remove returned %d\n", ret);
++		ret = 1;
++		goto err_root;
++	}
++	ret = hexagonfs_rename(fds, rootfd, rootfd,
++			       "/persist/sensors/registry/lower.txt",
++			       "/persist/sensors/registry/moved.txt");
++	if (ret != -EPERM) {
++		fprintf(stderr, "lower-only rename returned %d\n", ret);
++		ret = 1;
++		goto err_root;
++	}
++
++	hexagonfs_close(fds, rootfd);
++
++	/* Without -O the same writes are refused with -EROFS. */
++	root = construct_root_dir(prefix, "adsp", NULL);
++	if (root == NULL)
++		goto out_tmp;
++	rootfd = hexagonfs_open_root(fds, root);
++	if (rootfd < 0)
++		goto out_tmp;
++	ret = hexagonfs_openat_write(fds, rootfd, rootfd,
++				     "/persist/sensors/registry/fstempfile", 0);
++	if (ret >= 0) {
++		hexagonfs_close(fds, ret);
++		fprintf(stderr, "write without -O succeeded\n");
++		ret = 1;
++		goto err_root;
++	}
++	if (ret != -EROFS) {
++		fprintf(stderr, "write without -O returned %d\n", ret);
++		ret = 1;
++		goto err_root;
++	}
++	hexagonfs_close(fds, rootfd);
++	ret = 0;
++	goto out_tmp;
++
++err_root:
++	hexagonfs_close(fds, rootfd);
++out_tmp:
++	remove_tree(prefix);
++	remove_tree(overlay);
++	return ret;
++}
++
++/*
++ * Opening .../registry/registry without a trailing slash yields a directory
++ * fd that merges both trees and can be used as the base of relative writes.
++ */
++static int test_production_tree_dir_without_slash(void)
++{
++	char prefix[] = "/tmp/test-overlay-dir-XXXXXX";
++	char overlay[] = "/tmp/test-overlay-dir-ovl-XXXXXX";
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent *root;
++	char names[16][256];
++	char path[PATH_MAX];
++	char ent[256];
++	char buf[64];
++	int rootfd, dirfd, fd, n = 0, ret = 1;
++
++	if (mkdtemp(prefix) == NULL || mkdtemp(overlay) == NULL)
++		goto out_tmp;
++
++	snprintf(path, sizeof(path), "%s/sensors", prefix);
++	if (mkdir(path, 0755))
++		goto out_tmp;
++	snprintf(path, sizeof(path), "%s/sensors/registry", prefix);
++	if (mkdir(path, 0755))
++		goto out_tmp;
++	snprintf(path, sizeof(path), "%s/sensors/registry/lower.txt", prefix);
++	if (write_file(path, "lower"))
++		goto out_tmp;
++
++	root = construct_root_dir(prefix, "adsp", overlay);
++	if (root == NULL)
++		goto out_tmp;
++	rootfd = hexagonfs_open_root(fds, root);
++	if (rootfd < 0)
++		goto out_tmp;
++
++	/* Seed the overlay side with an entry only present in the upper tree. */
++	fd = hexagonfs_openat_write(fds, rootfd, rootfd,
++				    "/persist/sensors/registry/registry/upper.txt",
++				    0);
++	if (fd < 0) {
++		fprintf(stderr, "upper seed open failed: %d\n", fd);
++		goto err_root;
++	}
++	if (hexagonfs_write(fds, fd, 5, "upper") != 5
++	 || hexagonfs_close(fds, fd))
++		goto err_root;
++
++	dirfd = hexagonfs_openat(fds, rootfd, rootfd,
++				 "/persist/sensors/registry/registry");
++	if (dirfd < 0) {
++		fprintf(stderr, "no-slash dir open failed: %d\n", dirfd);
++		goto err_root;
++	}
++
++	while (n < 16) {
++		ent[0] = '\0';
++		if (hexagonfs_readdir(fds, dirfd, sizeof(ent), ent) < 0)
++			break;
++		if (ent[0] == '\0')
++			break;
++		strncpy(names[n], ent, sizeof(names[n]) - 1);
++		names[n][sizeof(names[n]) - 1] = '\0';
++		n++;
++	}
++
++	if (!has_name(names, (size_t) n, "lower.txt")
++	 || !has_name(names, (size_t) n, "upper.txt")
++	 || count_name(names, (size_t) n, "lower.txt") != 1
++	 || count_name(names, (size_t) n, "upper.txt") != 1
++	 || count_name(names, (size_t) n, ".") != 1
++	 || count_name(names, (size_t) n, "..") != 1) {
++		fprintf(stderr, "no-slash readdir not merged (n=%d)\n", n);
++		for (int i = 0; i < n; i++)
++			fprintf(stderr, "  %s\n", names[i]);
++		hexagonfs_close(fds, dirfd);
++		goto err_root;
++	}
++
++	/* The dirfd itself must accept relative writes. */
++	fd = hexagonfs_openat_write(fds, rootfd, dirfd, "rel.txt", 0);
++	if (fd < 0) {
++		fprintf(stderr, "relative write via no-slash dirfd: %d\n", fd);
++		hexagonfs_close(fds, dirfd);
++		goto err_root;
++	}
++	if (hexagonfs_write(fds, fd, 3, "rel") != 3
++	 || hexagonfs_close(fds, fd)) {
++		hexagonfs_close(fds, dirfd);
++		goto err_root;
++	}
++
++	snprintf(path, sizeof(path), "%s/persist/sensors/registry/rel.txt",
++		 overlay);
++	if (read_path(path, buf, sizeof(buf)) || strcmp(buf, "rel")) {
++		fprintf(stderr, "relative write landed in the wrong place\n");
++		hexagonfs_close(fds, dirfd);
++		goto err_root;
++	}
++
++	hexagonfs_close(fds, dirfd);
++	hexagonfs_close(fds, rootfd);
++	ret = 0;
++	goto out_tmp;
++
++err_root:
++	hexagonfs_close(fds, rootfd);
++out_tmp:
++	remove_tree(prefix);
++	remove_tree(overlay);
++	return ret;
++}
++
+ static void remove_tree(const char *path)
+ {
+ 	char cmd[PATH_MAX + 16];
+@@ -683,6 +1010,12 @@ int main(void)
+ 	if (reset_dir(overlay) || test_stat_write_bit(root, overlay))
+ 		goto out;
+ 
++	if (test_production_tree_writes())
++		goto out;
++
++	if (test_production_tree_dir_without_slash())
++		goto out;
++
+ 	ret = 0;
+ 
+ out:
+diff --git a/tests/test_rpcd_builder.c b/tests/test_rpcd_builder.c
+index 7fd5281..e24933c 100644
+--- a/tests/test_rpcd_builder.c
++++ b/tests/test_rpcd_builder.c
+@@ -11,17 +11,33 @@
+ #include "../hexagonrpcd/hexagonfs.h"
+ #include "../hexagonrpcd/rpcd_builder.h"
+ 
++static struct hexagonfs_dirent *const *dir_entries(struct hexagonfs_dirent *dir)
++{
++	if (dir == NULL)
++		return NULL;
++
++	if (dir->ops == &hexagonfs_virt_dir_ops)
++		return dir->u.dir;
++
++	if (dir->ops == &hexagonfs_virt_overlay_dir_ops
++	 && dir->u.overlay_dir != NULL)
++		return dir->u.overlay_dir->entries;
++
++	return NULL;
++}
++
+ static struct hexagonfs_dirent *find_child(struct hexagonfs_dirent *dir,
+ 					   const char *name)
+ {
++	struct hexagonfs_dirent *const *entries = dir_entries(dir);
+ 	size_t i;
+ 
+-	if (dir == NULL || dir->ops != &hexagonfs_virt_dir_ops)
++	if (entries == NULL)
+ 		return NULL;
+ 
+-	for (i = 0; dir->u.dir[i] != NULL; i++) {
+-		if (strcmp(dir->u.dir[i]->name, name) == 0)
+-			return dir->u.dir[i];
++	for (i = 0; entries[i] != NULL; i++) {
++		if (strcmp(entries[i]->name, name) == 0)
++			return entries[i];
+ 	}
+ 
+ 	return NULL;
+@@ -56,19 +72,46 @@ static const char *const registry_names[] = {
+ static int check_registry_dir(struct hexagonfs_dirent *dir, const char *lower,
+ 			      const char *upper)
+ {
++	struct hexagonfs_dirent *const *entries;
++	struct hexagonfs_virt_overlay_dir *vdir;
++	struct hexagonfs_mapped_path *dir_path;
+ 	size_t i, n_ents = 0;
+ 
+-	if (dir == NULL || dir->ops != &hexagonfs_virt_dir_ops)
++	if (dir == NULL || dir->ops != &hexagonfs_virt_overlay_dir_ops)
++		return 1;
++
++	vdir = dir->u.overlay_dir;
++	if (vdir == NULL || vdir->entries == NULL || vdir->path == NULL)
+ 		return 1;
+ 
++	entries = vdir->entries;
++
+ 	/* The array is NULL-terminated and its length matches the contents. */
+-	for (n_ents = 0; dir->u.dir[n_ents] != NULL; n_ents++)
++	for (n_ents = 0; entries[n_ents] != NULL; n_ents++)
+ 		;
+ 	if (n_ents != sizeof(registry_names) / sizeof(registry_names[0]))
+ 		return 1;
+ 
++	/* The fallback directory mirrors the same lower/upper tree. */
++	dir_path = vdir->path;
++	if (dir_path->lower == NULL || strcmp(dir_path->lower, lower) != 0)
++		return 1;
++
++	if (upper == NULL) {
++		if (dir_path->upper != NULL)
++			return 1;
++	} else {
++		char expected_dir_upper[256];
++
++		snprintf(expected_dir_upper, sizeof(expected_dir_upper),
++			 "%s/sensors/registry/", upper);
++		if (dir_path->upper == NULL
++		 || strcmp(dir_path->upper, expected_dir_upper) != 0)
++			return 1;
++	}
++
+ 	for (i = 0; i < n_ents; i++) {
+-		struct hexagonfs_dirent *ent = dir->u.dir[i];
++		struct hexagonfs_dirent *ent = entries[i];
+ 		struct hexagonfs_mapped_path *path;
+ 		const char *expected_lower;
+ 		bool or_empty;
+@@ -160,6 +203,50 @@ static int check_aliases(struct hexagonfs_dirent *root, const char *upper)
+ 	if (find_path(root, "/vendor/etc/sensors/sns_reg_config") == NULL)
+ 		return 1;
+ 
++	/*
++	 * Declared change: all registry aliases share the registry directory
++	 * definition, so the old /vendor/etc/sensors/registry/config entry is
++	 * not present any more (config stays at /vendor/etc/sensors/config).
++	 */
++	if (find_path(root, "/vendor/etc/sensors/registry/config") != NULL)
++		return 1;
++
++	/* /persist/sensors and /sns/sensors share one overlay directory. */
++	if (find_path(root, "/persist/sensors") == NULL
++	 || find_path(root, "/persist/sensors") != find_path(root, "/sns/sensors"))
++		return 1;
++
++	return 0;
++}
++
++static int check_sensors_dir(struct hexagonfs_dirent *root, const char *upper)
++{
++	struct hexagonfs_dirent *dir = find_path(root, "/persist/sensors");
++	struct hexagonfs_virt_overlay_dir *vdir;
++	struct hexagonfs_mapped_path *path;
++
++	if (dir == NULL || dir->ops != &hexagonfs_virt_overlay_dir_ops)
++		return 1;
++
++	vdir = dir->u.overlay_dir;
++	if (vdir == NULL || vdir->entries == NULL || vdir->path == NULL)
++		return 1;
++
++	path = vdir->path;
++	if (path->lower == NULL || strcmp(path->lower, "/test/sensors/") != 0)
++		return 1;
++
++	if (upper == NULL) {
++		if (path->upper != NULL)
++			return 1;
++	} else {
++		char expected[256];
++
++		snprintf(expected, sizeof(expected), "%s/sensors/", upper);
++		if (path->upper == NULL || strcmp(path->upper, expected) != 0)
++			return 1;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -173,6 +260,8 @@ int main(void)
+ 		return 1;
+ 	if (check_aliases(root, NULL))
+ 		return 1;
++	if (check_sensors_dir(root, NULL))
++		return 1;
+ 
+ 	/* With -O every alias gets the same overlay path. */
+ 	root = construct_root_dir("/test", "adsp", "/tmp/hrpcd-overlay/");
+@@ -180,6 +269,8 @@ int main(void)
+ 		return 1;
+ 	if (check_aliases(root, "/tmp/hrpcd-overlay/persist"))
+ 		return 1;
++	if (check_sensors_dir(root, "/tmp/hrpcd-overlay/persist"))
++		return 1;
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
+

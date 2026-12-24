@@ -1,0 +1,296 @@
+From bb5c9736e5a123bf68baff9eef609cdb00b8f241 Mon Sep 17 00:00:00 2001
+From: worker <worker@local>
+Date: Thu, 24 Dec 2026 09:05:45 +0800
+Subject: [PATCH 4/8] hexagonrpcd: hexagonfs_mapped: make writable state
+ deterministic
+
+mapped_from_dirent() and mapped_openat() left mapped_ctx.writable
+uninitialized while mapped_stat() read it to decide S_IWUSR, so the
+write bit the firmware sees depended on heap contents (with
+MALLOC_PERTURB_=1 a plain read-only file reported 100644 instead of
+100444).
+
+Zero the context with calloc, derive the stat write bit from the fd's
+open access mode, loop mapped_write() until the whole buffer is written,
+and give all three mapped tables explicit write/fsync implementations:
+writing a missing mapped_or_empty file now returns -EROFS instead of
+-ENOSYS (which apps_std used to turn into a fake success), and
+hexagonfs_fsync() reports -ENOSYS only for backends with no fsync.
+
+Extend tests/test_hexagonfs.c with the read-only stat assertion and the
+mapped_or_empty -EROFS assertion.
+---
+ hexagonrpcd/hexagonfs.c        |  2 +-
+ hexagonrpcd/hexagonfs_mapped.c | 69 +++++++++++++++++++++++++++++----
+ tests/test_hexagonfs.c         | 70 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 132 insertions(+), 9 deletions(-)
+
+diff --git a/hexagonrpcd/hexagonfs.c b/hexagonrpcd/hexagonfs.c
+index 04dd002..6084f2b 100644
+--- a/hexagonrpcd/hexagonfs.c
++++ b/hexagonrpcd/hexagonfs.c
+@@ -721,7 +721,7 @@ int hexagonfs_fsync(struct hexagonfs_fd **fds, int fileno)
+ 		return -EBADF;
+ 
+ 	if (fd->ops->fsync == NULL)
+-		return 0;
++		return -ENOSYS;
+ 
+ 	return fd->ops->fsync(fd);
+ }
+diff --git a/hexagonrpcd/hexagonfs_mapped.c b/hexagonrpcd/hexagonfs_mapped.c
+index bb17964..7aaf885 100644
+--- a/hexagonrpcd/hexagonfs_mapped.c
++++ b/hexagonrpcd/hexagonfs_mapped.c
+@@ -55,7 +55,7 @@ static int mapped_from_dirent(const void *dirent_data, bool dir, void **fd_data)
+ 	int flags = O_RDONLY;
+ 	int ret;
+ 
+-	ctx = malloc(sizeof(struct mapped_ctx));
++	ctx = calloc(1, sizeof(struct mapped_ctx));
+ 	if (ctx == NULL)
+ 		return -ENOMEM;
+ 
+@@ -69,6 +69,7 @@ static int mapped_from_dirent(const void *dirent_data, bool dir, void **fd_data)
+ 	}
+ 
+ 	ctx->dir = NULL;
++	ctx->writable = false;
+ 
+ 	*fd_data = ctx;
+ 
+@@ -90,7 +91,7 @@ static int mapped_openat(struct hexagonfs_fd *dir,
+ 	int flags = O_RDONLY;
+ 	int ret;
+ 
+-	ctx = malloc(sizeof(struct mapped_ctx));
++	ctx = calloc(1, sizeof(struct mapped_ctx));
+ 	if (ctx == NULL)
+ 		return -ENOMEM;
+ 
+@@ -110,6 +111,7 @@ static int mapped_openat(struct hexagonfs_fd *dir,
+ 	}
+ 
+ 	ctx->dir = NULL;
++	ctx->writable = false;
+ 
+ 	fd->is_assigned = false;
+ 	fd->up = dir;
+@@ -184,13 +186,26 @@ static ssize_t mapped_write(struct hexagonfs_fd *fd, size_t size,
+ 			    const void *ptr)
+ {
+ 	struct mapped_ctx *ctx = fd->data;
++	const char *buf = ptr;
++	size_t written = 0;
+ 	ssize_t ret;
+ 
+-	ret = write(ctx->fd, ptr, size);
+-	if (ret < 0)
+-		return -errno;
++	while (written < size) {
++		ret = write(ctx->fd, &buf[written], size - written);
++		if (ret < 0) {
++			if (errno == EINTR)
++				continue;
+ 
+-	return ret;
++			return written != 0 ? (ssize_t) written : -errno;
++		}
++
++		if (ret == 0)
++			break;
++
++		written += ret;
++	}
++
++	return written;
+ }
+ 
+ static int mapped_fsync(struct hexagonfs_fd *fd)
+@@ -203,6 +218,23 @@ static int mapped_fsync(struct hexagonfs_fd *fd)
+ 	return 0;
+ }
+ 
++/*
++ * A stat() result reports S_IWUSR only when this handle really can write,
++ * i.e. it was opened with a writable access mode.  (The backing file's mode
++ * is not consulted: a read-only handle must never look writable, and the
++ * open() call already enforced the file permissions.)
++ */
++static bool mapped_fd_writable(struct mapped_ctx *ctx)
++{
++	int flags;
++
++	flags = fcntl(ctx->fd, F_GETFL);
++	if (flags < 0)
++		return false;
++
++	return (flags & O_ACCMODE) != O_RDONLY;
++}
++
+ static int mapped_stat(struct hexagonfs_fd *fd, struct stat *stats)
+ {
+ 	struct mapped_ctx *ctx = fd->data;
+@@ -228,7 +260,7 @@ static int mapped_stat(struct hexagonfs_fd *fd, struct stat *stats)
+ 			       | S_IROTH | S_IXOTH;
+ 	} else {
+ 		stats->st_mode = S_IFREG | S_IRUSR | S_IRGRP | S_IROTH;
+-		if (ctx->writable)
++		if (ctx->writable && mapped_fd_writable(ctx))
+ 			stats->st_mode |= S_IWUSR;
+ 	}
+ 
+@@ -298,6 +330,23 @@ static int mapped_or_empty_seek(struct hexagonfs_fd *fd, off_t off, int whence)
+ 		return 0;
+ }
+ 
++static ssize_t mapped_or_empty_write(struct hexagonfs_fd *fd,
++				     size_t size, const void *ptr)
++{
++	if (fd->data == NULL)
++		return -EROFS;
++
++	return mapped_write(fd, size, ptr);
++}
++
++static int mapped_or_empty_fsync(struct hexagonfs_fd *fd)
++{
++	if (fd->data == NULL)
++		return 0;
++
++	return mapped_fsync(fd);
++}
++
+ static int mapped_or_empty_stat(struct hexagonfs_fd *fd, struct stat *stats)
+ {
+ 	if (fd->data) {
+@@ -362,7 +411,7 @@ int hexagonfs_mapped_open(const char *path, int flags,
+ 	struct hexagonfs_fd *fd;
+ 	int ret;
+ 
+-	ctx = malloc(sizeof(struct mapped_ctx));
++	ctx = calloc(1, sizeof(struct mapped_ctx));
+ 	if (ctx == NULL)
+ 		return -ENOMEM;
+ 
+@@ -414,8 +463,10 @@ struct hexagonfs_file_ops hexagonfs_mapped_or_empty_ops = {
+ 	.openat = mapped_or_empty_openat,
+ 	.read = mapped_or_empty_read,
+ 	.readdir = mapped_or_empty_readdir,
++	.write = mapped_or_empty_write,
+ 	.seek = mapped_or_empty_seek,
+ 	.stat = mapped_or_empty_stat,
++	.fsync = mapped_or_empty_fsync,
+ };
+ 
+ struct hexagonfs_file_ops hexagonfs_mapped_sysfs_ops = {
+@@ -424,6 +475,8 @@ struct hexagonfs_file_ops hexagonfs_mapped_sysfs_ops = {
+ 	.openat = mapped_openat,
+ 	.read = mapped_read,
+ 	.readdir = mapped_readdir,
++	.write = mapped_write,
+ 	.seek = mapped_seek,
+ 	.stat = mapped_sysfs_stat,
++	.fsync = mapped_fsync,
+ };
+diff --git a/tests/test_hexagonfs.c b/tests/test_hexagonfs.c
+index 38e767d..6c111b2 100644
+--- a/tests/test_hexagonfs.c
++++ b/tests/test_hexagonfs.c
+@@ -19,10 +19,12 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
+ 
++#include <errno.h>
+ #include <fcntl.h>
+ #include <stdbool.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/stat.h>
+ #include <unistd.h>
+ 
+ #include "../hexagonrpcd/hexagonfs.h"
+@@ -83,6 +85,66 @@ static int test_mapped_seq_read(const char *path)
+ 	return 0;
+ }
+ 
++/*
++ * A read-only mapped handle must never report S_IWUSR, no matter what is on
++ * the heap (the PR used to leave the writable flag uninitialized here, so
++ * MALLOC_PERTURB_ changed stat() results).
++ */
++static int test_mapped_readonly_stat(const char *path)
++{
++	struct hexagonfs_fd file = {
++		.is_assigned = true,
++		.up = NULL,
++		.ops = &hexagonfs_mapped_ops,
++	};
++	struct stat stats;
++	int ret;
++
++	ret = hexagonfs_mapped_ops.from_dirent(path, false, &file.data);
++	if (ret)
++		return 1;
++
++	ret = hexagonfs_mapped_ops.stat(&file, &stats);
++	hexagonfs_mapped_ops.close(file.data);
++	if (ret)
++		return 1;
++
++	if (!S_ISREG(stats.st_mode))
++		return 1;
++
++	if (stats.st_mode & S_IWUSR)
++		return 1;
++
++	return 0;
++}
++
++/*
++ * The shared mapped_or_empty type must not silently accept writes to a
++ * virtual (missing) file: it reports -EROFS instead of -ENOSYS.
++ */
++static int test_mapped_or_empty_write(void)
++{
++	struct hexagonfs_fd file = {
++		.is_assigned = true,
++		.up = NULL,
++		.ops = &hexagonfs_mapped_or_empty_ops,
++	};
++	char c = 0;
++	ssize_t ret;
++
++	ret = hexagonfs_mapped_or_empty_ops.from_dirent("/nonexistent/hexagonfs/test",
++							false, &file.data);
++	if (ret)
++		return 1;
++
++	ret = hexagonfs_mapped_or_empty_ops.write(&file, 1, &c);
++	hexagonfs_mapped_or_empty_ops.close(file.data);
++	if (ret != -EROFS)
++		return 1;
++
++	return 0;
++}
++
+ int main(int argc, const char **argv)
+ {
+ 	int ret;
+@@ -94,5 +156,13 @@ int main(int argc, const char **argv)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = test_mapped_readonly_stat(argv[1]);
++	if (ret)
++		return ret;
++
++	ret = test_mapped_or_empty_write();
++	if (ret)
++		return ret;
++
+ 	return 0;
+ }
+-- 
+2.53.0
+

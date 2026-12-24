@@ -1,0 +1,501 @@
+From 60b097ebc5cfab7fc38e9cac11b2494add49a3f9 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 24 Dec 2026 10:45:47 +0800
+Subject: [PATCH] variant B: defer w truncate until the first write
+
+Opening a file with mode 'w' now passes O_TRUNC to the mapped overlay,
+which records a pending truncate instead of passing O_TRUNC to the host
+open.  The first hexagonfs_write on that handle ftruncates the overlay
+file to zero and clears the flag, so:
+ - opening 'w' without writing preserves the previous contents;
+ - the first write replaces the old data;
+ - reopening with 'w'/'w+' and writing replaces again;
+ - later writes on the same handle do not truncate again;
+ - 'a'/'a+' append and 'r+' writes without truncating.
+
+Mode parsing is shared by fopen_with_env, fopen_fd and
+fopen_with_env_fd; flags=0 at the hexagonfs layer keeps the baseline A
+(no truncation) behavior.
+
+Tests: test_overlay deferred-truncate case and apps_std mode matrix
+across methods 19/34/36.
+---
+ README.md                      |  6 ++-
+ hexagonrpcd/apps_std.c         | 64 +++++++++++++++--------
+ hexagonrpcd/hexagonfs_mapped.c | 46 ++++++++++++++---
+ hexagonrpcd/hexagonrpcd.1      |  7 +--
+ tests/test_apps_std.c          | 94 +++++++++++++++++++++++++++++++++-
+ tests/test_overlay.c           | 69 +++++++++++++++++++++++++
+ 6 files changed, 253 insertions(+), 33 deletions(-)
+
+diff --git a/README.md b/README.md
+index d2b5849..b02d5cb 100644
+--- a/README.md
++++ b/README.md
+@@ -150,8 +150,10 @@ copies it from `-R` into `DIR` (creating parent directories as needed), later
+ reads and directory listings prefer the overlay copy, and files that exist
+ only below `-R` cannot be removed or renamed (EPERM plus a log line). Other
+ paths are read-only. Without `-O`, opening a file for writing fails with
+-AEE_EUNSUPPORTED. Writing with mode `w` intentionally does not truncate the
+-overlay copy; the firmware reopens its registry for writing several times.
++AEE_EUNSUPPORTED. Writing with mode `w` truncates the overlay copy on the
++first write rather than at open, so reopening a file without writing keeps
++its previous contents; the firmware reopens its registry for writing several
++times.
+ All registry directory aliases share one directory definition, so the
+ former `/vendor/etc/sensors/registry/config` alias entry is no longer
+ exposed; `config` remains available as `/vendor/etc/sensors/config`.
+diff --git a/hexagonrpcd/apps_std.c b/hexagonrpcd/apps_std.c
+index a168296..63ff664 100644
+--- a/hexagonrpcd/apps_std.c
++++ b/hexagonrpcd/apps_std.c
+@@ -56,24 +56,48 @@ static bool inbuf_str_ok(const struct fastrpc_io_buffer *buf)
+ 	return buf->s > 0 && ((const char *) buf->p)[buf->s - 1] == '\0';
+ }
+ 
++static bool apps_std_mode_writes(const char *mode)
++{
++	return strchr(mode, 'w') != NULL || strchr(mode, 'a') != NULL
++	       || strchr(mode, '+') != NULL;
++}
++
++static int apps_std_mode_flags(const char *mode)
++{
++	int flags = 0;
++
++	/*
++	 * 'w' asks the overlay for a truncate.  The mapped overlay defers
++	 * that truncate until the first write, so reopening a file without
++	 * writing keeps its previous contents.
++	 */
++	if (strchr(mode, 'w') != NULL)
++		flags |= O_TRUNC;
++	if (strchr(mode, 'a') != NULL)
++		flags |= O_APPEND;
++
++	return flags;
++}
++
+ /*
+  * Open a file for any of the three "open a file" methods.
+  *
+- * 'w' and 'a' go through the writable hexagonfs path; everything else is a
+- * read-only open.  'w' does not truncate the copied-up file: this firmware
+- * reopens the same file for writing several times while it builds its
+- * registry, so O_TRUNC loses everything written before (measured: the
+- * registry shrank and the accelerometer and proximity sensors disappeared
+- * from the sensor list).
++ * Modes containing 'w', 'a' or '+' go through the writable hexagonfs path;
++ * everything else is a read-only open.  'w' truncates on the first write
++ * (deferred truncate in the overlay): this firmware reopens the same file
++ * for writing several times while it builds its registry, so truncating at
++ * open loses everything written before (measured: the registry shrank and
++ * the accelerometer and proximity sensors disappeared from the sensor
++ * list).
+  */
+ static uint32_t apps_std_open_path(struct apps_std_ctx *ctx, int dirfd,
+-				   const char *path, char rw_mode, int *out_fd)
++				   const char *path, const char *mode, int *out_fd)
+ {
+ 	int fd;
+ 
+-	if (rw_mode == 'w' || rw_mode == 'a') {
++	if (apps_std_mode_writes(mode)) {
+ 		fd = hexagonfs_openat_write(ctx->fds, ctx->rootfd, dirfd, path,
+-					    rw_mode == 'a' ? O_APPEND : 0);
++					    apps_std_mode_flags(mode));
+ 		if (fd == -EROFS) {
+ 			fprintf(stderr, "Could not open %s for writing: the writable overlay is not configured\n",
+ 					path);
+@@ -235,7 +259,7 @@ static uint32_t apps_std_fopen_fd(void *data,
+ 
+ 	ret = apps_std_open_path(ctx, ctx->rootfd,
+ 				 (const char *) inbufs[1].p,
+-				 ((const char *) inbufs[2].p)[0], &fd);
++				 (const char *) inbufs[2].p, &fd);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -267,7 +291,7 @@ static uint32_t apps_std_fopen_with_env_fd(void *data,
+ 	uint32_t *out = outbufs[0].p;
+ 	const char *env = inbufs[1].p;
+ 	const char *path = inbufs[3].p;
+-	char rw_mode;
++	const char *mode = inbufs[4].p;
+ 	uint32_t ret;
+ 	int dirfd, fd;
+ 
+@@ -276,9 +300,8 @@ static uint32_t apps_std_fopen_with_env_fd(void *data,
+ 	 || !inbuf_str_ok(&inbufs[4]))
+ 		return AEE_EBADPARM;
+ 
+-	rw_mode = ((const char *) inbufs[4].p)[0];
+-	if (rw_mode == 'w' || rw_mode == 'a') {
+-		ret = apps_std_open_path(ctx, ctx->rootfd, path, rw_mode, &fd);
++	if (apps_std_mode_writes(mode)) {
++		ret = apps_std_open_path(ctx, ctx->rootfd, path, mode, &fd);
+ 		if (ret)
+ 			return ret;
+ 
+@@ -302,7 +325,7 @@ static uint32_t apps_std_fopen_with_env_fd(void *data,
+ 		return AEE_EFAILED;
+ 	}
+ 
+-	ret = apps_std_open_path(ctx, dirfd, path, rw_mode, &fd);
++	ret = apps_std_open_path(ctx, dirfd, path, mode, &fd);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -350,7 +373,7 @@ static uint32_t apps_std_fopen_with_env(void *data,
+ 	uint32_t *out = outbufs[0].p;
+ 	const char *env = inbufs[1].p;
+ 	const char *path = inbufs[3].p;
+-	char rw_mode;
++	const char *mode = inbufs[4].p;
+ 	uint32_t ret;
+ 	int dirfd, fd;
+ 
+@@ -360,9 +383,8 @@ static uint32_t apps_std_fopen_with_env(void *data,
+ 	 || ((const char *) inbufs[4].p)[inbufs[4].s - 1] != 0)
+ 		return AEE_EBADPARM;
+ 
+-	rw_mode = ((const char *) inbufs[4].p)[0];
+-	if (rw_mode == 'w' || rw_mode == 'a') {
+-		ret = apps_std_open_path(ctx, ctx->rootfd, path, rw_mode, &fd);
++	if (apps_std_mode_writes(mode)) {
++		ret = apps_std_open_path(ctx, ctx->rootfd, path, mode, &fd);
+ 		if (ret)
+ 			return ret;
+ 
+@@ -385,12 +407,12 @@ static uint32_t apps_std_fopen_with_env(void *data,
+ 		return AEE_EFAILED;
+ 	}
+ 
+-	ret = apps_std_open_path(ctx, dirfd, path, rw_mode, &fd);
++	ret = apps_std_open_path(ctx, dirfd, path, mode, &fd);
+ 	if (ret)
+ 		return ret;
+ 
+ #ifdef HEXAGONRPC_VERBOSE
+-	printf("openat($%s, %s, %c) -> %d\n", env, path, rw_mode, fd);
++	printf("openat($%s, %s, %s) -> %d\n", env, path, mode, fd);
+ #endif
+ 
+ 	*out = fd;
+diff --git a/hexagonrpcd/hexagonfs_mapped.c b/hexagonrpcd/hexagonfs_mapped.c
+index 4e8bc0e..c9dc000 100644
+--- a/hexagonrpcd/hexagonfs_mapped.c
++++ b/hexagonrpcd/hexagonfs_mapped.c
+@@ -42,6 +42,7 @@ struct mapped_ctx {
+ 	bool overlay;
+ 	bool writable;	/* node can be written through the overlay */
+ 	bool empty;	/* or_empty file with no backing file yet */
++	bool truncate_pending;	/* O_TRUNC deferred until the first write */
+ };
+ 
+ static struct mapped_ctx *mapped_ctx_alloc(void)
+@@ -450,6 +451,26 @@ static int mapped_seek(struct hexagonfs_fd *fd, off_t off, int whence)
+ 	return 0;
+ }
+ 
++/*
++ * Deferred truncate for 'w' opens: the overlay opens the host file without
++ * O_TRUNC and truncates it to zero on the first write instead.  Reopening a
++ * file for writing without writing anything therefore preserves its
++ * previous contents, and only the first write of a handle drops the old
++ * data.
++ */
++static int mapped_truncate_pending(struct mapped_ctx *ctx)
++{
++	if (!ctx->truncate_pending)
++		return 0;
++
++	if (ftruncate(ctx->fd, 0) < 0)
++		return -errno;
++
++	ctx->truncate_pending = false;
++
++	return 0;
++}
++
+ static ssize_t mapped_write(struct hexagonfs_fd *fd, size_t size,
+ 			    const void *ptr)
+ {
+@@ -461,6 +482,10 @@ static ssize_t mapped_write(struct hexagonfs_fd *fd, size_t size,
+ 	if (ctx->fd < 0)
+ 		return -EBADF;
+ 
++	ret = mapped_truncate_pending(ctx);
++	if (ret)
++		return ret;
++
+ 	while (written < size) {
+ 		ret = write(ctx->fd, &buf[written], size - written);
+ 		if (ret < 0) {
+@@ -968,18 +993,26 @@ static int mapped_overlay_openat_write(struct hexagonfs_fd *dir,
+ 	}
+ 
+ 	/*
+-	 * 'w' deliberately does not pass O_TRUNC: this firmware reopens the
+-	 * same file for writing several times while building its registry, so
+-	 * truncating here loses everything written before (measured on
+-	 * TB322FC: the registry shrank and the accelerometer and proximity
+-	 * sensors disappeared from the sensor list).
++	 * O_TRUNC is deferred until the first write (variant B).  This
++	 * firmware reopens the same file for writing several times while
++	 * building its registry, so truncating at open loses everything
++	 * written before (measured on TB322FC: the registry shrank and the
++	 * accelerometer and proximity sensors disappeared from the sensor
++	 * list).
+ 	 */
+ 	fd_num = openat(dir_ctx->upper_fd, name,
+ 			O_RDWR | O_CREAT | (flags & O_APPEND), 0644);
+ 	if (fd_num < 0)
+ 		return -errno;
+ 
+-	return mapped_overlay_new_fd(dir, fd_num, out);
++	ret = mapped_overlay_new_fd(dir, fd_num, out);
++	if (ret)
++		return ret;
++
++	((struct mapped_ctx *) (*out)->data)->truncate_pending
++		= (flags & O_TRUNC) != 0;
++
++	return 0;
+ }
+ 
+ static int mapped_overlay_mkdir(struct hexagonfs_fd *dir, const char *name)
+@@ -1091,6 +1124,7 @@ static int mapped_overlay_open_write(const void *dirent_data, int flags,
+ 	ctx->fd = fd_num;
+ 	ctx->overlay = true;
+ 	ctx->writable = true;
++	ctx->truncate_pending = (flags & O_TRUNC) != 0;
+ 	*fd_data = ctx;
+ 
+ 	return 0;
+diff --git a/hexagonrpcd/hexagonrpcd.1 b/hexagonrpcd/hexagonrpcd.1
+index 42a73f7..22d63dc 100644
+--- a/hexagonrpcd/hexagonrpcd.1
++++ b/hexagonrpcd/hexagonrpcd.1
+@@ -78,9 +78,10 @@ only exist below \fB-R\fP are still read from there\&. A file that exists
+ only below \fB-R\fP cannot be removed or renamed: such a request fails with
+ EPERM and is logged\&. Other directories below \fB-R\fP are read-only, so
+ opening a file for writing there fails with AEE_EUNSUPPORTED\&. Opening a file
+-with mode \fBw\fP does not truncate an existing overlay copy; this matches
+-the firmware, which reopens the same registry file for writing several times
+-while building it\&.
++with mode \fBw\fP truncates an existing overlay copy on the first write
++instead of at open, so reopening it without writing keeps its previous
++contents; the firmware reopens the same registry file for writing several
++times while building it\&.
+ 
+ If you can pass the -R option, the convention is to pass -R
+ /usr/share/qcom/SOC/VENDOR/DEVICE, where SOC is the SoC name in lowercase,
+diff --git a/tests/test_apps_std.c b/tests/test_apps_std.c
+index 9c8d5c9..ede5255 100644
+--- a/tests/test_apps_std.c
++++ b/tests/test_apps_std.c
+@@ -424,7 +424,7 @@ static int open_matrix(bool with_overlay)
+ 				continue;
+ 			}
+ 
+-			/* Writes with -O land in the overlay; 'w' does not truncate. */
++			/* Writes with -O land in the overlay; 'w' truncates on first write. */
+ 
+ 			if (call_write(e.iface, fd, "hello") != 0) {
+ 				teardown_env(&e);
+@@ -626,6 +626,95 @@ static int test_remove_rename_args(void)
+ 	return 0;
+ }
+ 
++/*
++ * Mode parsing at the apps_std layer: 'w' and 'w+' ask for a deferred
++ * truncate on the overlay, 'a'/'a+' append, and 'r+' opens read-write
++ * without truncating.  Opening 'w' without writing preserves the previous
++ * contents.
++ */
++static int test_modes_deferred_truncate(void)
++{
++	static const int methods[] = { 19, 34, 36 };
++	struct env e;
++	char path[512];
++	char buf[64];
++	size_t m;
++
++	memset(&e, 0, sizeof(e));
++	if (setup_env(&e, true))
++		return 1;
++
++	for (m = 0; m < sizeof(methods) / sizeof(methods[0]); m++) {
++		static const char *const steps[][2] = {
++			/* mode, data; NULL data means close without writing. */
++			{ "w", NULL },
++			{ "w", "hi" },
++			{ "w+", "x" },
++			{ "a", "!" },
++			{ "r+", "R" },
++		};
++		static const char *const expect[] = {
++			"original", "hi", "x", "x!", "R!",
++		};
++		size_t k;
++
++		snprintf(path, sizeof(path),
++			 "%s/persist/sensors/registry/sns_reg_version",
++			 e.overlay);
++		unlink(path);
++		snprintf(path, sizeof(path),
++			 "%s/sensors/registry/sns_reg_version", e.prefix);
++		if (write_file(path, "original")) {
++			teardown_env(&e);
++			return 1;
++		}
++
++		for (k = 0; k < sizeof(steps) / sizeof(steps[0]); k++) {
++			const char *mode = steps[k][0];
++			const char *data = steps[k][1];
++			uint32_t fd = 0, status;
++
++			status = call_open(e.iface, methods[m],
++					   "ADSP_LIBRARY_PATH",
++					   "/persist/sensors/registry/sns_reg_version",
++					   mode, &fd);
++			if (status != 0) {
++				fprintf(stderr,
++					"method %d mode %s: status %u\n",
++					methods[m], mode, status);
++				teardown_env(&e);
++				return 1;
++			}
++			if (data != NULL && call_write(e.iface, fd, data) != 0) {
++				fprintf(stderr,
++					"method %d mode %s: write failed\n",
++					methods[m], mode);
++				teardown_env(&e);
++				return 1;
++			}
++			if (call_close(e.iface, fd) != 0) {
++				teardown_env(&e);
++				return 1;
++			}
++
++			snprintf(path, sizeof(path),
++				 "%s/persist/sensors/registry/sns_reg_version",
++				 e.overlay);
++			if (read_file(path, buf, sizeof(buf))
++			    || strcmp(buf, expect[k]) != 0) {
++				fprintf(stderr,
++					"method %d mode %s: overlay has '%s' want '%s'\n",
++					methods[m], mode, buf, expect[k]);
++				teardown_env(&e);
++				return 1;
++			}
++		}
++	}
++
++	teardown_env(&e);
++	return 0;
++}
++
+ int main(void)
+ {
+ 	if (test_method_table())
+@@ -643,5 +732,8 @@ int main(void)
+ 	if (test_remove_rename_args())
+ 		return 1;
+ 
++	if (test_modes_deferred_truncate())
++		return 1;
++
+ 	return 0;
+ }
+diff --git a/tests/test_overlay.c b/tests/test_overlay.c
+index 60b8765..c7d9c3b 100644
+--- a/tests/test_overlay.c
++++ b/tests/test_overlay.c
+@@ -271,6 +271,72 @@ err:
+ 	return 1;
+ }
+ 
++static int test_deferred_truncate(const char *root, const char *overlay)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	char buf[64];
++	int fd, ret;
++
++	/* Opening for 'w' with O_TRUNC and not writing keeps the old data. */
++	ret = open_write_via(root, overlay, REGISTRY_PATH, O_TRUNC, &fd, fds);
++	if (ret)
++		return 1;
++	if (hexagonfs_close(fds, fd))
++		goto err;
++	ret = read_via(root, overlay, REGISTRY_PATH, buf, sizeof(buf));
++	if (ret || strcmp(buf, "version=0")) {
++		fprintf(stderr, "O_TRUNC without write changed '%s'\n", buf);
++		goto err;
++	}
++
++	/* The first write of an O_TRUNC handle replaces the old contents. */
++	fd = hexagonfs_openat_write(fds, 0, 0, REGISTRY_PATH, O_TRUNC);
++	if (fd < 0)
++		goto err;
++	if (hexagonfs_write(fds, fd, 3, "new") != 3
++	 || hexagonfs_write(fds, fd, 3, "123") != 3
++	 || hexagonfs_close(fds, fd))
++		goto err;
++	ret = read_via(root, overlay, REGISTRY_PATH, buf, sizeof(buf));
++	if (ret || strcmp(buf, "new123")) {
++		fprintf(stderr, "deferred truncate wrote '%s'\n", buf);
++		goto err;
++	}
++
++	/* A later O_TRUNC reopen truncates once more on its first write. */
++	fd = hexagonfs_openat_write(fds, 0, 0, REGISTRY_PATH, O_TRUNC);
++	if (fd < 0)
++		goto err;
++	if (hexagonfs_write(fds, fd, 4, "bye!") != 4
++	 || hexagonfs_close(fds, fd))
++		goto err;
++	ret = read_via(root, overlay, REGISTRY_PATH, buf, sizeof(buf));
++	if (ret || strcmp(buf, "bye!")) {
++		fprintf(stderr, "reopen deferred truncate wrote '%s'\n", buf);
++		goto err;
++	}
++
++	/* O_APPEND neither truncates nor loses data. */
++	fd = hexagonfs_openat_write(fds, 0, 0, REGISTRY_PATH, O_APPEND);
++	if (fd < 0)
++		goto err;
++	if (hexagonfs_write(fds, fd, 3, "END") != 3
++	 || hexagonfs_close(fds, fd))
++		goto err;
++	ret = read_via(root, overlay, REGISTRY_PATH, buf, sizeof(buf));
++	if (ret || strcmp(buf, "bye!END")) {
++		fprintf(stderr, "append after truncate wrote '%s'\n", buf);
++		goto err;
++	}
++
++	hexagonfs_close(fds, 0);
++	return 0;
++
++err:
++	hexagonfs_close(fds, 0);
++	return 1;
++}
++
+ static int test_overlay_original_unchanged(const char *root, const char *overlay)
+ {
+ 	char buf[64];
+@@ -998,6 +1064,9 @@ int main(void)
+ 	if (test_overlay_original_unchanged(root, overlay))
+ 		goto out;
+ 
++	if (reset_dir(overlay) || test_deferred_truncate(root, overlay))
++		goto out;
++
+ 	if (reset_dir(overlay) || test_rename_and_remove(root, overlay))
+ 		goto out;
+ 
+-- 
+2.53.0
+
