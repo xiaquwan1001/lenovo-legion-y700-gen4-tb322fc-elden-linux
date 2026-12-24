@@ -1,6 +1,6 @@
 # battmgr-sdp-20261129-v17 rebase 到当前 for-next/linux-next（2026-12-24）
 
-任务：解 ping-01（battmgr）指出的上游冲突。**未发送、未 git commit、未碰设备。**
+任务：解 ping-01（battmgr）指出的上游冲突。**未发送**；2026-12-24 已做真机 A/B 重测（`fastboot boot` 零写盘，见 §4/§8）。
 v3 原件保留在 `../battmgr-sdp-20261129-v17/`，本目录是 v4 备料与验证读数。
 
 ## 0. 一句话结论
@@ -93,7 +93,10 @@ TAOYAO / 其它新增上下文的交互核查（不改行为）：
 | `msg-style-check.py` | v3 / 主补丁 / master 变体 | **RED rc=1（三份同项）**：段落 6 > 3；WARN 实测行含 Lenovo/Y700/TB322FC；WARN R1 注释块 7 行 ≥ 5 | `logs/msg-style-check.log` |
 | mailinfo / SoB / ASCII | 主补丁 + master 变体 | `git mailinfo` rc=0；`From == Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>`；纯 ASCII；`file` = Mailbox text | `logs/mailinfo-ascii-sob.log` |
 | arm64 `W=1` 编译 | for-next + 主补丁（commit 151ab0d4 树，blob `a51b78d9bc8b4...`） | `defconfig` rc=0（`CONFIG_BATTERY_QCOM_BATTMGR=m`），`make W=1 drivers/power/supply/qcom_battmgr.o` **rc=0**，0 warning，ELF aarch64 relocatable | `logs/compile-w1.log` |
-| QEMU full-chain smoke（离线） | `timeout -k 5 300 device/scripts/qemu-full-chain-smoke.sh` | **PASS 4/4**（J1/J2 EFI-stub/J3 /init/J4 simpledrm，用时 15 s） | `device/reports/artifacts/qemu-smoke-20261224/qemu-full-chain-smoke-20261224.log` |
+| QEMU full-chain smoke（离线） | `timeout -k 5 300 device/scripts/qemu-full-chain-smoke.sh` | **PASS 4/4**（J1/J2 EFI-stub/J3 /init/J4 simpledrm，用时 **12 s**，2026-12-24 重跑） | `device/reports/artifacts/pstore-battmgr-rebase-20261224/qemu-full-chain-smoke-20261224.log` |
+| 真机 A/B（baseline，无补丁） | `lts-74` @ `0c176e8fd5eb` + `qcom_battmgr.c` = 上游 7.4 blob `4b7bf471…`；boot.img sha `a1de863f…` | `uname` `…g0c176e8fd5eb-dirty #1`（16:14:40）；`power_now` **存在**，`value=111077708`（≈111 W，当时 `current_now=451000 µA` / `voltage_now=4184000 µV` ≈ 1.9 W）；uevent 含 `POWER_SUPPLY_POWER_NOW=111077708` | `device/reports/artifacts/pstore-battmgr-rebase-20261224/arm-battmgr-base.remote.txt` |
+| 真机 A/B（v4 master 变体） | 同树 + 本目录 `torvalds-master/0001-…patch`（base→v4 = **+27/-2**）；boot.img sha `a6bf24e2…` | `uname` `…g0c176e8fd5eb-dirty #2`（16:15:28）；`/sys/class/power_supply/qcom-battmgr-bat/power_now` **不存在**，uevent 无 `POWER_SUPPLY_POWER_NOW`；保留 `status=Charging`/`capacity=79`/`current_now=494000`/`voltage_now=4178000`/`charge_control_{start,end}_threshold=70/80`/`charge_counter=5405970`；`OF_COMPATIBLE_0=qcom,sm8750-pmic-glink`；driver = `qcom_battmgr.pmic_glink_power_supply`；dmesg 无 battmgr 异常（仅既有 pmic-glink device-link 日志） | `device/reports/artifacts/pstore-battmgr-rebase-20261224/arm-battmgr-v4.remote.txt` |
+| 真机回程 | `sync; systemctl reboot` 回生产 `_b` 槽 | UNAME = `7.4.0-rc6-…g0c176e8fd5eb`（无 `-dirty`），`qbootctl -a` = `_b`；全程 `device/scripts/device-lock.sh -w 7200` 串行；软路径进 fastboot 186 s，`fastboot boot` `OKAY` 12.06 s，新核 SSH ~108 s | `device-run-20261224T081916Z.log`、`device-run-20261224T082716Z.log` |
 
 说明：`git am --3way` 的 for-next / linux-next 在整树副本执行（`/tmp/sre-ps`、
 `/tmp/ln-recheck` 均为 parent 建的 sparse 临时树，副本 `sparse-checkout disable` 后
@@ -148,13 +151,19 @@ python3 kernel/upstream/scripts/msg-style-check.py $P; echo rc=$?
 
 ## 8. 未证实项 / 残项
 
-- 未向任何邮件列表/维护者发送；未碰设备。
-- 2026-12-24 离线补跑 `qemu-full-chain-smoke.sh` **PASS 4/4**（15 s，日志见 §4）；
-  真机重测按用户要求「上机留最后/睡觉期间零设备访问」**未上机/未证实**，不沿用 v3 真机结论宣称 PASS
-  （补丁增删行与 v3 一致，但未重跑读数）。静态/编译门禁见 §4。
+- 未向任何邮件列表/维护者发送。
+- 2026-12-24 真机重测 **已重新跑读数**（不沿用 v3）：设备在机 `_b` 核 `7.4.0-rc6-…g0c176e8fd5eb`，
+  构建测试内核（`lts-74` @ `0c176e8fd` + qcom_battmgr.c 切换为上游 7.4 blob + v4 master 变体），
+  `fastboot boot` 零写盘 A/B：无补丁 `power_now=111077708`（存在）；v4 补丁后 `power_now` 消失且其余属性/充控阈值
+  不变（详见 §4 两行与 `device/reports/artifacts/pstore-battmgr-rebase-20261224/arm-battmgr-*.remote.txt`）。
+  设备树为 torvalds 7.4-rc6（无 TAOYAO 上下文）⇒ 设备上实跑的是 `torvalds-master/` 变体；
+  主补丁（for-next/linux-next）与它的 **+27/-2 增删行逐行一致**（`logs/verify-diff.log`），主补丁本身仍只做
+  静态/编译门（for-next 树无法带 elden payload 上机）。
+- 真机 A/B 仅验证 battmgr 节点属性面；未做完整桌面/UPower 会话回归（测试核为 `-dirty` UTS、无对应
+  `/lib/modules/<UTS>`，`systemctl is-system-running=starting` 时采样；驱动 builtin `=y`）。
 - torvalds master 的 `git am --3way` 在 `/tmp/linux-master` 全树副本上执行 rc=0；
   真实 master worktree（`/tmp/linux-master-check`）`git apply --check rc=0`；diff 正文==v3。
 - for-next / linux-next 的 `git am` 副本/编译树均来自 parent 的 sparse 临时树（`/tmp/sre-ps`、
   `/tmp/ln-recheck`），其 HEAD/blob 已核对与上表一致；未重新 fetch 上游。
 - `msg-style-check.py` RED 未修（见 §6），需父会话决定 v4 commit message 是否压缩。
-- 未改 `../battmgr-sdp-20261129-v17/` 原件与本仓任何已跟踪文件；仅新增本目录（未 `git add`）。
+- 未改 `../battmgr-sdp-20261129-v17/` 原件。本目录仅 README 在 2026-12-24 回填真机读数。

@@ -1,6 +1,6 @@
 # pstore/ram: 跳过与 initrd 重叠的 zone —— v1 在 2026-12-24 master 上的 rebase 备料
 
-**STATUS: DRAFT / 备料（未发信、未改原目录；2026-12-24 QEMU full-chain smoke 与 ramoops/initrd A/B 已重跑通过，真机未上机）**。
+**STATUS: DRAFT / 备料（未发信、未改原目录；2026-12-24 QEMU full-chain smoke 与 ramoops/initrd A/B 已重跑通过；同日真机 `fastboot boot` + 重叠 DTB 重测守卫生效，原 Mu UEFI/GRUB 路径因当前设备无 ESP 未复现，见 §6）**。
 原目录 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/` 原样保留。
 
 ## 1. 基线
@@ -55,8 +55,44 @@ diffstat（两枚合计）：`3 files changed, 125 insertions(+), 24 deletions(-
 
 - **msg-style-check RED**：见上；若真要发 v2，需先决定是否压缩 `0000`/`0002` commit message
   段落并在 diff 外处理 R1 长注释（会改动已分析过的文本/注释，本 rebase 未动）。
-- **真机 UEFI/GRUB 未重跑**：QEMU ramoops/initrd A/B 已于 2026-12-24 在 rebase 树重编内核重跑通过（见 §4 末两行）；
-  真机 UEFI/GRUB 验证（v1 见 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/README.md`）
-  按用户要求「上机留最后/睡觉期间零设备访问」未做，标 **未上机**。
+- **原 Mu UEFI/GRUB 路径未复现（未证实）**：当前设备为 stock GPT + Linux `_b`（`boot_a`/`boot_b` 均在，
+  `eldenesp` 分区不在，`/sys/firmware/efi` 不存在，`/boot` 空）；v1 那条 `set_active a` → Mu UEFI →
+  嵌入菜单 GRUB → `/boot/Image` + 64 MB initrd 的链路在当前设备上已不具备（v1 会触发「固件把 initrd
+  分配进 `ramoops@c2000000`」的原始路径）。本轮真机验证改走 `fastboot boot` + 启用 ramoops 的测试 DTB
+  （把 ramoops 挪到与实测 initrd 物理区间重叠），只覆盖内核守卫本身，不覆盖固件分配器路径 ⇒ 原路径标
+  **未证实/需恢复 ESP+UEFI 链路后再上机**。
 - **未改收件面 / 未发信**：`0000` 仍按 v1 的 To/Cc 语义；ping 收件面以 `out/mail-20261209/`
   那边为准。
+
+## 6. 真机重测（2026-12-24，rebase 树 + `fastboot boot` 零写盘）
+
+> 证据目录 `device/reports/artifacts/pstore-battmgr-rebase-20261224/`（`arm-pstore-guard.remote.txt`、
+> `pstore-boot-journal-search.txt`、`build-evidence.txt`、`qemu-full-chain-smoke-20261224.log`）。
+
+- **QEMU full-chain smoke（验收要求先跑）**：`timeout -k 5 300 device/scripts/qemu-full-chain-smoke.sh`
+  → **PASS 4/4**（J1/J2 EFI-stub/J3 `/init`/J4 simpledrm，12 s），日志
+  `device/reports/artifacts/pstore-battmgr-rebase-20261224/qemu-full-chain-smoke-20261224.log`。
+- **测试内核**：`lts-74` @ `0c176e8fd5eb`（7.4.0-rc6 + elden payload）worktree 上顺序 `git apply` 本目录
+  `0001`/`0002`（3 files, +125/-24 与 rebase 树一致）；仅测试 DT 改 `ramoops@b3000000`：
+  `status="okay"`、`reg=<0 0xb3000000 0 0x5000000>`（80 MiB）、`record=1M/console=32M/pmsg=16M`。
+  boot.img sha256 `73c7b75a04cc61516cc38ebe60c08359fbd65e5a6821f22acb5608f473389399`
+  （kernel UTS `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty`，`#1 SMP PREEMPT Thu Dec 24 16:16:31 CST 2026`）。
+- **设备基线**：在机 `_b` 槽 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`，
+  实测 `linux,initrd-start/end` = `0xb4264000-0xb7ffe5e1`（63 080 KiB，与 v1 同一 64 MB ramdisk）；
+  stock GPT 下 `boot_a`/`boot_b` 路径无 ESP、无 UEFI，`qbootctl -a` 见 §5。
+- **真机发射**（全部经 `device/scripts/device-lock.sh -w 7200` 串行；软路径进 fastboot 用时 **186 s**，
+  `fastboot -s HA2EXB0E boot` `OKAY` Booting 10.106 s，新核 SSH 上线 ~108 s）：
+  ```
+  12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring dmesg zone 0xb3000000-0xb4ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+  12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring console zone 0xb5000000-0xb6ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+  12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring pmsg zone 0xb7000000-0xb7ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+  12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: every zone overlaps the initrd; ramoops disabled for this boot
+  12月 24 16:23:04 elden kernel: Unpacking initramfs...
+  12月 24 16:23:04 elden kernel: Freeing initrd memory: 63080K
+  12月 24 16:23:04 elden kernel: Run /init as init process
+  ```
+  （原文见 `arm-pstore-guard.remote.txt` 与 `pstore-boot-journal-search.txt`）。测试核 boot_id `186c50a5-0fef-4c3d-aae5-79c84d479e3f`，
+  SSH 可达且 systemd 已起动，`/sys/fs/pstore` 空、`/sys/module/ramoops/parameters/*` 为模块默认值（本 boot 未注册
+  ramoops）；随后 `sync; systemctl reboot` 回生产 `_b` 核（boot_id `5c74eb8d-…`，UNAME 无 `-dirty`，uptime 13 s）。
+- **结论**：rebase 后 `initrd_phys_range()` + `ramoops_probe()` 守卫在真机（SM8750 + 真 64 MB initrd）成功拦截
+  与 initrd 重叠的三段 zone 并继续启动（**真机守卫行为 PASS**）；原 UEFI/GRUB 固件分配路径 **未复现/未证实**（见 §5）。
