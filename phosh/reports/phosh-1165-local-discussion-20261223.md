@@ -40,3 +40,19 @@
 - 公开资料：username `account1009`，name `Enrico`，user id `170775`，无 bio/邮箱/机构公开字段；不是 World/Phosh 维护者（phosh 项目 authored issue 仅 #1364 一条且同日关闭，authored MR=0；stevia 有 opened MR !291；fork 了 stevia/gnome-contacts/loupe/libshumate）。活动集中在 GNOME 用户态项目评论（Loupe/screenshots、libfeedback、PipeWire 等），属于活跃社区用户/贡献者，不是维护者/评审人。
 - 评论 note `2975317` 明确 `@guidog` 发问，是产品体验建议：Android 上 off 也等同 suggest，靠 timers 防误触/遮挡，两档更不易混淆；案例是 Pipeline 看视频。体验论点成立，但把 Android「锁定仍建议」与 phosh legacy `orientation-lock`（never rotate）混为一谈，且未覆盖 sensor claim/功耗与 guidog 的三档枚举要求。
 - 因此不代 guidog 回复，仅本地记录；等维护者自己回答或明确要两档后再改实现。
+
+## 基于 iio-sensor-proxy 3.9 调查的 phosh 侧优化（2026-12-24）
+
+证据：peer 报告 `phosh/reports/iio-sensor-proxy-contract-20261224.md`（3.9 tag 源码 + 设备只读版本 3.9-1）。
+
+关键边界：3.9 只有离散 orientation/tilt + Claim/Release；没有采样率、阈值、trigger、one-shot、角度 API。claim 按 sender 引用计数，首个 claim 才启动硬件且 D-Bus 回复延迟到首读数；release 仅最后一个客户端触发停硬件；daemon 不感知 blank/lock/suspend。本机 SSC accel 为固件 continuous 固定 rate；IIO buffer 最低 10 Hz；poll 固定 700/800 ms。3.9-1 还有 #437/#441 与 libssc 0.4.4 同步等待挂起风险，频繁 Claim/Release 有风险。
+
+phosh 侧可做（按优先级）：
+1. **P0：把 claim 触发条件与按钮可见性统一**。当前 `should_hint()` 只看 orientation_locked/blanked/mode；按钮在 `PHOSH_STATE_LOCKED` 也隐藏，但亮屏锁屏仍 claim。建议在 `sensor-suggest`（以及 phone 的 `sensor`）下增加 lockscreen release，并同步 reset suggestion；注意 tablet `sensor` 模式锁屏仍可能自动旋转，不能一刀切。
+2. **P0：修 claim/release 异步竞态与陈旧缓存处理**。Claim 回复延迟到首读数，Release 不清理 daemon 缓存属性；现有 `on_accelerometer_claimed()` 用立即缓存 orientation 更新建议/match。建议加 claim generation/epoch（丢弃过期回调、取消在飞 claim），release 时清 suggestion；首次 claim 后只接受新鲜 orientation 事件，不用旧缓存立即出按钮/应用旋转。
+3. **P1（需测）：Locked/Blank 切换防抖**。如果实测 unlock/blank 往返触发频繁 open/close，可对 claim/release 做短合并（注意仍要让 release 及时生效），降低 #437/#441/libssc 风险；这不降稳态功耗，只减少生命周期次数。
+4. **P1：claim 失败/超时保护**。3.9-1 claim 可能因 SSC/libssc 卡住；给 D-Bus claim 调用加超时/错误处理，失败时保持 `claimed=FALSE`，等下次状态变化再试，避免状态机卡死或循环重试。
+5. **不可做/不要做**：占空比周期 Claim/Release（首读数延迟 + 3.9-1 竞态/挂起风险大）；suggestion 过期后 Release（之后无新事件，建议永不重现）；在 phosh 伪造降采样（无 API，SSC 固件固定）；把 `sensor-suggest` 常驻 claim。
+6. **上游需求（非 phosh 可解）**：采样率/poll 控制、one-shot/阈值 trigger、角度/原始向量 API（iio-sensor-proxy #378/#357/#434），以及 #437/#441、libssc 等待修复。
+
+一句话协定：phosh 只优化 claim 生命周期（何时 claim/release、首读数与陈旧缓存、失败/竞态），不假装能控制采样率；3.9-1 上避免高频 claim/release，所有降采样/低功耗触发需求走上游。
