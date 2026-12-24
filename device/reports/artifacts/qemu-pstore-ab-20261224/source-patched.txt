@@ -1,0 +1,3 @@
+e70e95073 pstore/ram: skip zones overlapping the initrd
+957d208a4 init: initrd: add initrd_phys_range()
+8e6c3adc3 Merge tag 'asm-generic-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic

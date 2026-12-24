@@ -1,6 +1,6 @@
 # pstore/ram: 跳过与 initrd 重叠的 zone —— v1 在 2026-12-24 master 上的 rebase 备料
 
-**STATUS: DRAFT / 备料（未发信、未改原目录、未重跑硬件/QEMU 验证）**。
+**STATUS: DRAFT / 备料（未发信、未改原目录；2026-12-24 QEMU full-chain smoke 与 ramoops/initrd A/B 已重跑通过，真机未上机）**。
 原目录 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/` 原样保留。
 
 ## 1. 基线
@@ -48,12 +48,15 @@ diffstat（两枚合计）：`3 files changed, 125 insertions(+), 24 deletions(-
 | apply-check | 干净 master worktree（`8e6c3adc3a61`）逐枚 `git apply --check` | **2/2 rc=0**（v1 0001 同树 rc=1，0002 rc=0）→ `logs/10-apply-check-am.log` |
 | git am --3way | 同 master 干净 worktree 两枚顺序 `git am --3way` | **rc=0**，两 commit 落地，diffstat 与 v1 相同 → `logs/10-apply-check-am.log` |
 | W=1 编译（可选） | `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 W=1 fs/pstore/ram.o init/initramfs.o`（defconfig + PSTORE/PSTORE_RAM/BLK_DEV_INITRD=y） | **rc=0**，0 warning → `logs/11-build-w1.log` |
+| QEMU full-chain smoke | `timeout -k 5 300 device/scripts/qemu-full-chain-smoke.sh` | **PASS 4/4**（J1 Linux version / J2 EFI-stub 交接 / J3 initramfs 到 /init / J4 simpledrm，用时 15 s）→ `device/reports/artifacts/qemu-smoke-20261224/qemu-full-chain-smoke-20261224.log` |
+| QEMU ramoops/initrd A/B（12-24 rebase 树重编内核） | 守卫版 = `/tmp/linux-master`（`957d208a4`+`e70e95073`），未守卫版 = `/tmp/linux-master-check`（`8e6c3adc3`）；均 arm64 defconfig + `PSTORE{,_RAM,_CONSOLE,_PMSG}`/`BLK_DEV_INITRD`，`-M virt,acpi=off` + 注入 ramoops 节点覆盖 initrd，脚本 `qemu-ramoops-initrd-ab.sh`（取自 `1c4149de0c`） | 守卫版 **PASS**：`ignoring console zone=2`、`Run /init=2`、`unpack failed=0`、`panic/oops=0`；未守卫版 **PASS(expect-fail)**：`Initramfs unpacking failed: invalid magic`（0.288954 s）→ `device/reports/artifacts/qemu-pstore-ab-20261224/` |
 
 ## 5. 仍存风险 / 未做
 
 - **msg-style-check RED**：见上；若真要发 v2，需先决定是否压缩 `0000`/`0002` commit message
   段落并在 diff 外处理 R1 长注释（会改动已分析过的文本/注释，本 rebase 未动）。
-- **未重跑功能验证**：本目录只做 rebase + 静态/编译门；v1 的 QEMU A/B 与真机 UEFI/GRUB 验证
-  （`kernel/general/drafts/pstore-ram-initrd-overlap-20261116/README.md`）未在 12-24 master 上重跑。
+- **真机 UEFI/GRUB 未重跑**：QEMU ramoops/initrd A/B 已于 2026-12-24 在 rebase 树重编内核重跑通过（见 §4 末两行）；
+  真机 UEFI/GRUB 验证（v1 见 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/README.md`）
+  按用户要求「上机留最后/睡觉期间零设备访问」未做，标 **未上机**。
 - **未改收件面 / 未发信**：`0000` 仍按 v1 的 To/Cc 语义；ping 收件面以 `out/mail-20261209/`
   那边为准。

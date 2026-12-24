@@ -93,6 +93,7 @@ TAOYAO / 其它新增上下文的交互核查（不改行为）：
 | `msg-style-check.py` | v3 / 主补丁 / master 变体 | **RED rc=1（三份同项）**：段落 6 > 3；WARN 实测行含 Lenovo/Y700/TB322FC；WARN R1 注释块 7 行 ≥ 5 | `logs/msg-style-check.log` |
 | mailinfo / SoB / ASCII | 主补丁 + master 变体 | `git mailinfo` rc=0；`From == Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>`；纯 ASCII；`file` = Mailbox text | `logs/mailinfo-ascii-sob.log` |
 | arm64 `W=1` 编译 | for-next + 主补丁（commit 151ab0d4 树，blob `a51b78d9bc8b4...`） | `defconfig` rc=0（`CONFIG_BATTERY_QCOM_BATTMGR=m`），`make W=1 drivers/power/supply/qcom_battmgr.o` **rc=0**，0 warning，ELF aarch64 relocatable | `logs/compile-w1.log` |
+| QEMU full-chain smoke（离线） | `timeout -k 5 300 device/scripts/qemu-full-chain-smoke.sh` | **PASS 4/4**（J1/J2 EFI-stub/J3 /init/J4 simpledrm，用时 15 s） | `device/reports/artifacts/qemu-smoke-20261224/qemu-full-chain-smoke-20261224.log` |
 
 说明：`git am --3way` 的 for-next / linux-next 在整树副本执行（`/tmp/sre-ps`、
 `/tmp/ln-recheck` 均为 parent 建的 sparse 临时树，副本 `sparse-checkout disable` 后
@@ -147,9 +148,10 @@ python3 kernel/upstream/scripts/msg-style-check.py $P; echo rc=$?
 
 ## 8. 未证实项 / 残项
 
-- 未向任何邮件列表/维护者发送；未在 y700-elden 做 `git commit`；未碰设备。
-- 本轮未上机/QEMU 重测（补丁增删行与 v3 完全一致，沿用 v3 2026-11-29 在
-  Lenovo Legion Y700 Gen4 (TB322FC) 的实测结论）；只做了静态/编译门禁。
+- 未向任何邮件列表/维护者发送；未碰设备。
+- 2026-12-24 离线补跑 `qemu-full-chain-smoke.sh` **PASS 4/4**（15 s，日志见 §4）；
+  真机重测按用户要求「上机留最后/睡觉期间零设备访问」**未上机/未证实**，不沿用 v3 真机结论宣称 PASS
+  （补丁增删行与 v3 一致，但未重跑读数）。静态/编译门禁见 §4。
 - torvalds master 的 `git am --3way` 在 `/tmp/linux-master` 全树副本上执行 rc=0；
   真实 master worktree（`/tmp/linux-master-check`）`git apply --check rc=0`；diff 正文==v3。
 - for-next / linux-next 的 `git am` 副本/编译树均来自 parent 的 sparse 临时树（`/tmp/sre-ps`、

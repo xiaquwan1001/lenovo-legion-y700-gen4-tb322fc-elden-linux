@@ -1,0 +1,49 @@
+slots: y700-elden:qemu-pstore-ab ⇒ -j10 内存 4096
+RUN y700-elden:qemu-pstore-ab 4.0G → /home/xuqianhui/.local/bin/build-slot run y700-elden:qemu-pstore-ab --jobs 10 -- bash -c 
+set -o pipefail
+make -C /tmp/linux-master ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/qbuild-pstore-patched Image >/tmp/qbuild-patched.log 2>&1
+prc=$?
+make -C /tmp/linux-master-check ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/qbuild-pstore-plain Image >/tmp/qbuild-plain.log 2>&1
+lrc=$?
+echo "build patched=$prc plain=$lrc"
+ls -l /tmp/qbuild-pstore-patched/arch/arm64/boot/Image /tmp/qbuild-pstore-plain/arch/arm64/boot/Image 2>&1
+[ $prc = 0 ] && [ $lrc = 0 ] || exit 1
+echo "=== A/B patched (expect guard)"
+IMAGE=/tmp/qbuild-pstore-patched/arch/arm64/boot/Image W=/tmp/qemu-ramoops-ab-20261224 /tmp/qemu-ramoops-initrd-ab.sh /tmp/qbuild-pstore-patched/arch/arm64/boot/Image /home/xuqianhui/y700-elden/device/out/initramfs-slim.cpio.gz
+g=$?
+echo "=== A/B plain (expect fail)"
+IMAGE=/tmp/qbuild-pstore-plain/arch/arm64/boot/Image W=/tmp/qemu-ramoops-ab-20261224 /tmp/qemu-ramoops-initrd-ab.sh --expect-fail /tmp/qbuild-pstore-plain/arch/arm64/boot/Image /home/xuqianhui/y700-elden/device/out/initramfs-slim.cpio.gz
+f=$?
+echo "A/B results guard=$g expect-fail=$f"
+[ $g = 0 ] && [ $f = 0 ]
+
+RUN y700-elden:qemu-pstore-ab -j10 → bash -c 
+set -o pipefail
+make -C /tmp/linux-master ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/qbuild-pstore-patched Image >/tmp/qbuild-patched.log 2>&1
+prc=$?
+make -C /tmp/linux-master-check ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/qbuild-pstore-plain Image >/tmp/qbuild-plain.log 2>&1
+lrc=$?
+echo "build patched=$prc plain=$lrc"
+ls -l /tmp/qbuild-pstore-patched/arch/arm64/boot/Image /tmp/qbuild-pstore-plain/arch/arm64/boot/Image 2>&1
+[ $prc = 0 ] && [ $lrc = 0 ] || exit 1
+echo "=== A/B patched (expect guard)"
+IMAGE=/tmp/qbuild-pstore-patched/arch/arm64/boot/Image W=/tmp/qemu-ramoops-ab-20261224 /tmp/qemu-ramoops-initrd-ab.sh /tmp/qbuild-pstore-patched/arch/arm64/boot/Image /home/xuqianhui/y700-elden/device/out/initramfs-slim.cpio.gz
+g=$?
+echo "=== A/B plain (expect fail)"
+IMAGE=/tmp/qbuild-pstore-plain/arch/arm64/boot/Image W=/tmp/qemu-ramoops-ab-20261224 /tmp/qemu-ramoops-initrd-ab.sh --expect-fail /tmp/qbuild-pstore-plain/arch/arm64/boot/Image /home/xuqianhui/y700-elden/device/out/initramfs-slim.cpio.gz
+f=$?
+echo "A/B results guard=$g expect-fail=$f"
+[ $g = 0 ] && [ $f = 0 ]
+
+build patched=0 plain=0
+-rw-rw-r-- 1 xuqianhui xuqianhui 43637248 Dec 24 13:02 /tmp/qbuild-pstore-patched/arch/arm64/boot/Image
+-rw-rw-r-- 1 xuqianhui xuqianhui 43571712 Dec 24 13:02 /tmp/qbuild-pstore-plain/arch/arm64/boot/Image
+=== A/B patched (expect guard)
+log: /tmp/qemu-ramoops-ab-20261224/Image.guard.log
+  ignoring console zone = 2   Run /init = 2   unpack failed = 0   panic/oops = 0
+PASS(guard): 守卫跳过与 initrd 重叠的 console 段，initrd 完整解包并起进 /init
+=== A/B plain (expect fail)
+log: /tmp/qemu-ramoops-ab-20261224/Image.fail.log
+  ignoring console zone = 0   Run /init = 0   unpack failed = 2   panic/oops = 0
+PASS(expect-fail): 无守卫内核被自己的 ramoops console 写坏 initrd（复现真机现象）
+A/B results guard=0 expect-fail=0

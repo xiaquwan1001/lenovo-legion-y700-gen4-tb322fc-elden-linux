@@ -1,0 +1,16 @@
+[grub-arm64] 下载 https://mirrors.ustc.edu.cn/ubuntu-ports/pool/main/g/grub2-unsigned/grub-efi-arm64-bin_2.14-2ubuntu1_arm64.deb
+[grub-arm64] 解包 grub-efi-arm64-bin_2.14-2ubuntu1_arm64.deb
+[grub-arm64] 造大字字体 /tmp/qfc/grub-build/usr/share/grub/elden-big.pf2（40px ← DejaVuSansMono.ttf，287596 B）
+[grub-arm64] 补字体 /tmp/qfc/grub-build/usr/share/grub/unicode.pf2（取自宿主，2413171 B）
+[grub-arm64] 嵌入外部菜单 /tmp/qfc/menu.cfg（250 B）——设备上改不了，重建才生效
+[grub-arm64] grub-mkstandalone -O arm64-efi（模块 normal linux fdt ext2 fat disk part_gpt part_msdos search search_label search_fs_file echo test sleep reboot halt minicmd cat ls configfile font gfxterm all_video efi_gop）
+[grub-arm64] 自校验 PE machine = ARM64 ✔
+[grub-arm64] 产物 /tmp/qfc/grub-build/grubaa64.efi  7262208 B
+dffd193966639a660799becc4039d3286a6d3abf4b8ecb5b90fc4a5a5e241086  /tmp/qfc/grub-build/grubaa64.efi
+[qemu] 用时 15 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+---- serial.log: /tmp/qfc/serial.log
+== FULL-CHAIN PASS (4/4)
