@@ -1,10 +1,9 @@
 # aw88461 v4 delta —— 在已合入 v3 之上的单枚增量（**只备料，未发送**）
 
-> 状态（2026-12-24）：**备料完成，未发信、未排期、未建 SEND.conf/SEND.sh、未 git commit**。
+> 状态（2026-12-24）：**已发送**（2026-12-24T04:41:29Z，`Result: 250`，MID `<20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>`；lore t.mbox.gz HTTP 200；详见 `SENT.md`）。
 > 背景：aw88461 v3（cover+11）已于 2026-12-24T00:27:38Z 被 Mark Brown 合入
 > `broonie/sound.git` for-7.5（11/11 commits `9227a99cd9ba..b0a1c8a5ad04`，证据见
-> `../aw88461-v3-20261221/SENT.md`）。原 v4 整包 11 枚
-> （`../aw88461-v4-20261223/`）已作废、不得投递；本目录改为在已合入 v3 状态上只做增量。
+> `../aw88461-v3-20261221/SENT.md`）。原 v4 整包 11 枚（`../aw88461-v4-20261223/`）已按用户 2026-12-24 指示删除；本目录为在已合入 v3 状态上只做的 1 枚增量。
 
 ## 1. 本目录内容（只 1 枚）
 
@@ -72,18 +71,21 @@
 说明：本件只改 `sound/soc/codecs/aw88461.c` 1 行，binding/Kconfig 不动，未重跑 dt_binding_check；
 编译只在本地 host 交叉编译（未上设备、未在平板上编译）。
 
-## 5. 未做 / 未证实
+## 5. 发送记录 / 未做
 
-- **未发送任何邮件**；未跑 `upstream-gate`/`send-gate`/`send-rate`，未建 `SEND.conf`/`SEND.sh`，
-  未排期（系列名/版本号待用户决定；12-24 `linux-sound` 7 天窗口已满：v2 12-20 + v3 12-22）。
-- **未上机**：`aw88461_recover()` 失败路径需在故障注入/无 RSTN 场景验证，本机板（有 RSTN）未覆盖；
-  无 RSTN 板软复位能否清 SYSST 粘滞位仍**未证实**（同 v3）。本件不声称已上机验证。
+- **已发送**（用户 2026-12-24 会话批准）：SERIES_NAME `aw88461-followup-v4-20261224`；`send-gate` check/request/approve/send 全过，`Result: 250` 1/1；收件面 To `broonie@kernel.org` + Cc 10（同 v3）；
+  - send-gate receipt：`device/reports/artifacts/send-gate/aw88461-v4-delta-20261224-20261224T044121Z.txt`；
+  - 发送日志：`device/reports/artifacts/send-gate/logs/aw88461-v4-delta-20261224-sent-20261224T044129Z.txt`；
+  - 频率门：同族/`linux-sound` 节奏窗口未到（v2 12-20、v3 12-22），按用户明确指令以 `--override-reason` 放行并写入 `kernel/upstream/versions/send-log-overrides.tsv` 审计；
+  - lore 回读：`https://lore.kernel.org/all/20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn/`（t.mbox.gz HTTP 200）。
 - 08/11 Low 提交信息项**不做**（已合入提交不可改，见 §2）。
 - 未在真实上游 for-7.5 完整树跑 `git am`（本地无该对象包；已用上游只读 blob 哈希核对 pre-image
   与本地 v3 applied 树逐字相同，并在本地等价基线跑通 `git am --3way` rc=0）。
+- 无 RSTN 板的 aw88461 路线：按用户 2026-12-24 裁定**整条删除、不计为待办**（无硬件；不再作为未上机项跟踪）。
 
 ## 6. 指针
 
 - v3 实发/合入记录：`kernel/audio/drafts/aw88461-v3-20261221/SENT.md`
-- 原 v4 整包（**已作废，不得发送**）：`kernel/audio/drafts/aw88461-v4-20261223/`
+- 原 v4 整包（2026-12-24 按用户指示删除，已作废）：~~`kernel/audio/drafts/aw88461-v4-20261223/`~~
+- 本增量发送记录：`kernel/audio/drafts/aw88461-v4-delta-20261224/SENT.md`
 - 台账：`device/versions/upstream-watch.tsv` 的 `kernel-aw88461-v3` 行

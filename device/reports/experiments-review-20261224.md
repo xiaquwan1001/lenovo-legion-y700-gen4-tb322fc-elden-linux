@@ -23,7 +23,7 @@
    - hexagonrpc PR #31 review/PR comment（`kernel/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`，已回填真机证据，未发）；
    - aw88461 v4 增量 1 枚（`kernel/audio/drafts/aw88461-v4-delta-20261224/`，窗口已到但未发；taskboard `t-20261223-0d4d3f`）；
    - iio #378 是否追加固件实测（当前未发，需重新 upstream-gate）。
-5. **未上机 / 未证实（不要写成已解决）**：无 RSTN 板 audio 路径；hexagonrpc B variant；listener 畸形 RPC；App 网格单枚补丁归因；kexec `rmmod` D 态；pstore/battmgr 真机行为。
+5. **未上机 / 未证实（不要写成已解决）**：hexagonrpc B variant（已派子代理评估）；listener 畸形 RPC；App 网格单枚补丁归因；kexec `rmmod` D 态；pstore/battmgr 真机行为。无 RSTN 板 audio 路线按用户 2026-12-24 裁定整条删除、不计为待办。
 
 ## 2. 证据指针
 

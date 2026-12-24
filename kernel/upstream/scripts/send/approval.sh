@@ -53,7 +53,7 @@ SELF_RATE="$(dirname "$SELF")/rate.py"
 # SEND.conf 派生的系列规格（resolve_series 里填；空 = 该系列没有 SEND.conf，走旧 SEND.sh 口径）
 CONF="" CONF_SHA="" CONF_TO="" CONF_CC="" CONF_FROM="" CONF_PATCH_GLOB="" FAMILY_NAME=""
 
-MODE=""; SERIES_ARG=""; SEND_SH=""; BY=""; NOTE=""
+MODE=""; SERIES_ARG=""; SEND_SH=""; BY=""; NOTE=""; OVERRIDE_REASON=""
 usage() { sed -n '2,/^set -uo pipefail/p' "$0" | sed '$d'; exit 2; }
 
 while [ $# -gt 0 ]; do
@@ -65,6 +65,8 @@ while [ $# -gt 0 ]; do
 	--send-sh) SEND_SH="${2:?--send-sh 需要路径}"; shift 2 ;;
 	--by) BY="${2:?--by 需要用户名}"; shift 2 ;;
 	--note) NOTE="${2:?--note 需要文本}"; shift 2 ;;
+	--override-reason) OVERRIDE_REASON="${2:?--override-reason 需要理由}"; shift 2 ;;
+	--override-reason=*) OVERRIDE_REASON="${1#*=}"; shift ;;
 	-h|--help) usage ;;
 	*) echo "unknown arg: $1" >&2; usage ;;
 	esac
@@ -90,7 +92,8 @@ rate_gate() {
 		# SEND.conf 系列：收件面与族名都来自 conf（SEND.sh 只剩 shim，解析不出地址）。
 		[ -n "$CONF_TO$CONF_CC" ] || { echo "  [warn] SEND.conf 未写 TO/CC ⇒ 频率门未判定，人工复核"; return 0; }
 		out=$(timeout -k 5 120 python3 "$rate" --check --to "$CONF_TO" --cc "$CONF_CC" \
-			--series "$FAMILY_NAME" ${SEND_LOG_LEDGER:+--ledger "$SEND_LOG_LEDGER"} 2>&1); rc=$?
+			--series "$FAMILY_NAME" ${SEND_LOG_LEDGER:+--ledger "$SEND_LOG_LEDGER"} \
+			${OVERRIDE_REASON:+--override-reason "$OVERRIDE_REASON"} 2>&1); rc=$?
 		printf '%s\n' "$out" | sed 's/^/  /'
 		case $rc in
 		0) echo "  ✓ 频率/节奏门：今日无同域/同列表/同族重复（SEND.conf 收件面），节奏层未满（可发）" ;;
@@ -101,7 +104,8 @@ rate_gate() {
 	fi
 	[ -n "$sh" ] && [ -f "$sh" ] || sh="$SERIES_DIR/SEND.sh"
 	[ -f "$sh" ] || { echo "  [warn] 无 SEND.sh 且无 SEND.conf ⇒ 频率门未判（手工发送务必自跑 scripts/send/rate.py --check）"; return 0; }
-	out=$(timeout -k 5 120 python3 "$rate" --check --from-send-sh "$sh" 2>&1); rc=$?
+	out=$(timeout -k 5 120 python3 "$rate" --check --from-send-sh "$sh" \
+		${OVERRIDE_REASON:+--override-reason "$OVERRIDE_REASON"} 2>&1); rc=$?
 	printf '%s\n' "$out" | sed 's/^/  /'
 	case $rc in
 	0) echo "  ✓ 频率/节奏门：今日无同域/同列表/同族重复，且节奉层（列表 7 天 ≤2、同族间隔 ≥2 天）未满（可发）" ;;

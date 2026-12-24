@@ -102,7 +102,7 @@
 
 1. 回填 `device/versions/upstream-watch.tsv` 的 pms !418（head 5915b106/CI 1170296/note 2973784）、phosh !2022 notes、gtk !10010 v0.4、aw88461 v3 sashiko 两封；mesa 两项可标 retired（retire_when 已满足，Debian 落地后再撤本地件）。
 2. ~~`pms !418` 未 resolve 的 inline discussions + `pms#26` 链接评论需用户放行~~ **已完成（2026-12-23）**：`pms !418` 9/9 resolvable discussions 已全部 resolved；`pms#26` 链接评论已发 note `2974774`，证据 `phosh/reports/pms-26-link-comment-20261223.md`。
-3. ~~aw88461 是否按 sashiko Medium 修 `aw88461_recover()` 出 v4 需用户裁决~~ **已完成（2026-12-23）**：已按 sashiko 284294(Medium)+284290(Low) 整改，v4 已备料并上机回归 PASS，待发（最早 2026-12-24T12:32:13Z，未发），证据 `kernel/audio/drafts/aw88461-v4-20261223/README.md`、`kernel/audio/reports/aw88461-v4-device-test-20261223.md`。
+3. ~~aw88461 是否按 sashiko Medium 修 `aw88461_recover()` 出 v4 需用户裁决~~ **已完成（2026-12-23）**：已按 sashiko 284294(Medium)+284290(Low) 整改；v3 合入后改为 v4 增量 1 枚，2026-12-24 已发（见 `kernel/audio/drafts/aw88461-v4-delta-20261224/SENT.md`）；原 v4 整包目录已按用户指示删除；上机回归 PASS（有 RSTN）证据 `kernel/audio/reports/aw88461-v4-device-test-20261223.md`。
 4. waydroid/gaming/device 可择机补 3 条 watch 行；kernel 线的 hexagonrpc#31 新活动建议建行。
 
 ## 执行结果（2026-12-23 下午，用户放行后）
@@ -110,6 +110,6 @@
 - 回填完成：`device/versions/upstream-watch.tsv` 6 行 notes、`phosh/reports/pms-26-mr-20261220.md`、`phosh/reports/pms-mr418-guido-review-20261220.md`、`phosh/reports/phosh-gtk4-route-map-20261218.md`。
 - pms !418 discussions：API 现查 15 条 discussions 中 9 条 resolvable **全部 resolved**，无未解决项（本轮未做额外 PUT）。
 - pms #26 链接评论：用户 2026-12-23 放行后已发 note `2974774`（2026-12-23T06:55:07Z，<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2974774>），回读正文 strip 相等；记录见 `phosh/reports/pms-26-link-comment-20261223.md`。
-- aw88461 v4：按 sashiko 284294(Medium)+284290(Low) 整改备料落 `kernel/audio/drafts/aw88461-v4-20261223/`（cover+11，HEAD `051f296d59e0`），本地门 G1/G2/G3/G5–G9 通过，上机回归 PASS（`kernel/audio/reports/aw88461-v4-device-test-20261223.md`）；**已备料/上机回归 PASS，待发（最早 2026-12-24T12:32:13Z，未发）**，taskboard 草稿任务 `t-20261223-0d4d3f`（due 2026-12-24）。
+- aw88461 v4：按 sashiko 284294(Medium)+284290(Low) 整改备料（历史路径 `kernel/audio/drafts/aw88461-v4-20261223/` 已删除），本地门 G1/G2/G3/G5–G9 通过，上机回归 PASS（`kernel/audio/reports/aw88461-v4-device-test-20261223.md`）。
 
-> **2026-12-24 追记**：aw88461 v3 已合入 sound for-7.5（11/11）；上述 v4 整包 11 枚已作废不得发送，增量备料见 `kernel/audio/drafts/aw88461-v4-delta-20261224/`（1 枚，Fixes `c3638c80c06f`）。
+> **2026-12-24 追记**：aw88461 v3 已合入 sound for-7.5（11/11）；原 v4 整包 11 枚已作废并已删除；增量 1 枚（Fixes `c3638c80c06f`）已于 2026-12-24T04:41:29Z 发送，见 `kernel/audio/drafts/aw88461-v4-delta-20261224/SENT.md`；无 RSTN 板路线按用户裁定整条删除、不计为待办。

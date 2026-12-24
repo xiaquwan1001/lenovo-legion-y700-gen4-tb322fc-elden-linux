@@ -456,7 +456,7 @@ for p in "${PATCHES[@]}"; do
   # to be a unified-diff format patch」判红 ⇒ 整系列 PREFLIGHT_FAIL，而 4 枚真补丁全绿）。
   # G5（msg-style）**仍要查 cover** —— cover 的标题长度/段落数正是该门要抓的东西。
   case "$bn" in
-    *cover*|0000*)
+    *cover-letter*|0000*)
       is_cover=1 ;;
     *)
       is_cover=0 ;;

@@ -67,6 +67,7 @@ BASE_ARG="" TREE_ARG="" ALLOW_VERBOSE="" DATE_ARG=""
 BLOB_DRIFT=0 BLOB_DRIFT_STRICT=0
 NO_DUP_CHECK=0 DUP_ALLOW=""
 NO_CROSS_GATE="${ELDEN_NO_CROSS_GATE:-0}"
+OVERRIDE_REASON=""
 INIT_TO="" INIT_CC="" INIT_FROM="" INIT_NAME=""
 
 usage() { sed -n '2,/^set -uo pipefail/p' "$0" | sed '$d'; exit "${1:-2}"; }
@@ -95,6 +96,8 @@ while [ $# -gt 0 ]; do
                    [ -n "$DUP_ALLOW" ] || env_err "--dup-allow needs a non-empty reason" ;;
     --no-cross-gate) NO_CROSS_GATE=1; shift ;;
     --cross-gate) NO_CROSS_GATE=0; shift ;;
+    --override-reason) OVERRIDE_REASON="${2:?--override-reason 需要理由}"; shift 2 ;;
+    --override-reason=*) OVERRIDE_REASON="${1#*=}"; shift ;;
     --date) DATE_ARG="${2:?--date 需要 YYYY-MM-DD}"; shift 2 ;;
     --to) INIT_TO="${2:?--to 需要地址}"; shift 2 ;;
     --cc) INIT_CC="${2:?--cc 需要地址}"; shift 2 ;;
@@ -167,7 +170,7 @@ discover_patches() {
   # cover 必须在首位（send-email 的邮件线程顺序靠它：00/N 打头）。
   local i cover=-1
   for i in "${!PATCHES[@]}"; do
-    case "$(basename "${PATCHES[$i]}")" in *cover*) cover=$i ;; esac
+    case "$(basename "${PATCHES[$i]}")" in *cover-letter*) cover=$i ;; esac
   done
   if [ "$cover" -gt 0 ]; then
     PATCHES=("${PATCHES[$cover]}" "${PATCHES[@]:0:$cover}" "${PATCHES[@]:$((cover + 1))}")
@@ -212,6 +215,7 @@ rate_check() { # 读 conf 收件面；stdout = 判定输出；rc = rate.py 退�
   fi
   local -a rate_args=(--check --to "$TO" --cc "$CC" --series "$SERIES_NAME" --ledger "$SEND_LOG_LEDGER")
   [ -n "$DATE_ARG" ] && rate_args+=(--date "$DATE_ARG")
+  [ -n "$OVERRIDE_REASON" ] && rate_args+=(--override-reason "$OVERRIDE_REASON")
   timeout -k 5 180 python3 "$RATE" "${rate_args[@]}" 2>&1
 }
 
@@ -228,7 +232,7 @@ subject_of() {
 assert_subjects() {
   local cover=0 n total i=0 p subj tag denom
   for p in "${PATCHES[@]}"; do
-    case "$(basename "$p")" in *cover*) cover=$((cover + 1)) ;; esac
+    case "$(basename "$p")" in *cover-letter*) cover=$((cover + 1)) ;; esac
   done
   total=$(( ${#PATCHES[@]} - cover ))
   for p in "${PATCHES[@]}"; do
@@ -347,6 +351,7 @@ do_request() {
   echo "   指纹：$(fp_now || echo 算不出)"
   local -a args=(--request --series "$SERIES_DIR")
   [ -n "$NOTE" ] && args+=(--note "$NOTE")
+  [ -n "$OVERRIDE_REASON" ] && args+=(--override-reason "$OVERRIDE_REASON")
   bash "$APP" "${args[@]}"
   exit $?
 }
@@ -355,6 +360,7 @@ do_approve() {
   [ -n "$BY" ] || env_err "approve 需要 --by <用户名>（= 谁批的）"
   local -a args=(--approve --series "$SERIES_DIR" --by "$BY")
   [ -n "$NOTE" ] && args+=(--note "$NOTE")
+  [ -n "$OVERRIDE_REASON" ] && args+=(--override-reason "$OVERRIDE_REASON")
   bash "$APP" "${args[@]}"
   exit $?
 }
