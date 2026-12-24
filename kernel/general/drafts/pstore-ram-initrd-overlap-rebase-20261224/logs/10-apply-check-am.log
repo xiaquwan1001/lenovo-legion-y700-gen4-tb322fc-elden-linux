@@ -1,31 +1,7 @@
-Date: 2026-12-24T02:12:07Z
-Base tree: /tmp/linux-master-check (git worktree --detach master)
-  HEAD=8e6c3adc3a617e5bc13163945af4cbece30ee0f3 (2026-12-23 16:26:05 -0800)
-  "Merge tag 'asm-generic-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic"
-
-== git apply --check on pristine master ==
-$ git apply --check 0001-init-initrd-add-initrd_phys_range.patch
-rc=0
-$ git apply --check 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
-rc=0
-
-== git am --3way on pristine master (/tmp/linux-master-am) ==
-$ git am --3way 0001-...patch 0002-...patch
+HEAD=8e6c3adc3a617e5bc13163945af4cbece30ee0f3
+apply-check rc=0 0001-init-initrd-add-initrd_phys_range.patch
+apply-check rc=0 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
 应用：init: initrd: add initrd_phys_range()
 应用：pstore/ram: skip zones overlapping the initrd
-git_am_3way_rc=0
-$ git log --format='%H %an <%ae> %ad %s' --date=iso -2
-5666f5d52d7a7db2327a0a1fff719d7ae207562d Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn> 2026-11-16 10:54:59 +0800 pstore/ram: skip zones overlapping the initrd
-86c38f65f6f1c8025602a525e75de162e074540e Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn> 2026-11-16 10:54:58 +0800 init: initrd: add initrd_phys_range()
-$ git diff --stat HEAD~2..HEAD
- fs/pstore/ram.c        | 114 ++++++++++++++++++++++++++++++++++++++-----------
- include/linux/initrd.h |   7 +++
- init/initramfs.c       |  28 ++++++++++++
- 3 files changed, 125 insertions(+), 24 deletions(-)
-
-Pre-rebase baseline (original v1 0001) on the same master:
-$ git apply --check 0001-init-initrd-add-initrd_phys_range.patch (2026-11-16 copy)
-error: 打补丁失败：include/linux/initrd.h:19
-error: include/linux/initrd.h：补丁未应用
-rc=1
-(v1 0002 applied rc=0 — only 0001's initrd.h hunk was stale.)
+6dc6b9ef0 pstore/ram: skip zones overlapping the initrd
+7a532d459 init: initrd: add initrd_phys_range()

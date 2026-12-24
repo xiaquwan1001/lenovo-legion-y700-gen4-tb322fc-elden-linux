@@ -1,18 +1,74 @@
-Date: 2026-12-24T02:12:07Z
-Tree: /tmp/linux-master-am (= master 8e6c3adc3a61 + both rebased patches, git am --3way)
-Config: ARCH=arm64 defconfig + CONFIG_BLK_DEV_INITRD=y CONFIG_PSTORE=y CONFIG_PSTORE_RAM=y
-Toolchain: aarch64-linux-gnu-gcc 15.2.0-16ubuntu1; W=1
-
-Commands:
-  make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 defconfig
-  scripts/config --file /tmp/build-w1/.config -e PSTORE -e PSTORE_RAM -e PSTORE_CONSOLE -e BLK_DEV_INITRD
-  make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 olddefconfig
-  make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 W=1 fs/pstore/ram.o init/initramfs.o
-rc=0
-
-Tail:
+make[1]: 进入目录“/tmp/build-w1”
+  SYNC    include/config/auto.conf
+  UPD     /tmp/build-w1/Makefile
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTLD  scripts/kconfig/conf
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/fstree.o
+  HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/treesource.o
+  HOSTCC  scripts/dtc/srcpos.o
+  HOSTCC  scripts/dtc/checks.o
+  HOSTCC  scripts/dtc/util.o
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTLD  scripts/dtc/dtc
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  HOSTCC  scripts/gen_init_cpio
+  HOSTCC  scripts/kallsyms.o
+  HOSTCC  scripts/kallsyms-sysmap.o
+  HOSTCC  scripts/elf-parse.o
+  HOSTLD  scripts/kallsyms
+  HOSTCC  scripts/sorttable.o
+  HOSTLD  scripts/sorttable
+  HOSTCC  scripts/asn1_compiler
+  UPD     include/config/kernel.release
+  SYSHDR  arch/arm64/include/generated/uapi/asm/unistd_64.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_32.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_64.h
+  SYSHDR  arch/arm64/include/generated/asm/unistd_32.h
+  SYSHDR  arch/arm64/include/generated/asm/unistd_compat_32.h
+  UPD     include/generated/utsrelease.h
+  GEN     arch/arm64/include/generated/asm/cpucap-defs.h
+  GEN     arch/arm64/include/generated/asm/kernel-hwcap.h
+  GEN     arch/arm64/include/generated/asm/sysreg-defs.h
+  CC      kernel/bounds.s
+  CC      arch/arm64/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  AS      arch/arm64/kernel/vdso/note.o
+  AS      arch/arm64/kernel/vdso/sigreturn.o
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  AS      arch/arm64/kernel/vdso/vgetrandom-chacha.o
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
   CC      fs/pstore/ram.o
   CC      init/initramfs.o
 make[1]: 离开目录“/tmp/build-w1”
-
-grep -ci warning /tmp/build-w1.log => 0

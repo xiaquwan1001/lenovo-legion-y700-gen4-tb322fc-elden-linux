@@ -1,6 +1,6 @@
 # pstore/ram: 跳过与 initrd 重叠的 zone —— v1 在 2026-12-24 master 上的 rebase 备料
 
-**STATUS: DRAFT / 备料（未发信、未改原目录；2026-12-24 QEMU full-chain smoke 与 ramoops/initrd A/B 已重跑通过；同日真机 `fastboot boot` + 重叠 DTB 重测守卫生效，原 Mu UEFI/GRUB 路径因当前设备无 ESP 未复现，见 §6）**。
+**STATUS: DRAFT / 备料（未发信、未改原目录；2026-12-24 QEMU full-chain smoke 与 ramoops/initrd A/B 已重跑通过；同日真机 `fastboot boot` + 重叠 DTB 重测守卫生效，原 Mu UEFI/GRUB 路径因当前设备无 ESP 未复现，见 §6；同日完成 §5 修订：cover/0002 段落压缩 + R1 块注释精简，msg-style-check GREEN）**。
 原目录 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/` 原样保留。
 
 ## 1. 基线
@@ -16,45 +16,57 @@
 
 | 文件 | 说明 | sha256 |
 |---|---|---|
-| `0000-cover-letter.patch` | v1 cover，`base-commit` 更新到 `8e6c3adc3a61`，加 AI 披露 / SoB | `11a1acc2d2ed3a31036c021ebbe2d075c373096e890d0f8f3c03dc7345ae1c01` |
-| `0001-init-initrd-add-initrd_phys_range.patch` | rebase 后 1/2 | `64092772014b54dec5ba1b6f9a710f1cb44e2282a3b14d03ad5e66a98df3caa6` |
-| `0002-pstore-ram-skip-zones-overlapping-the-initrd.patch` | rebase 后 2/2 | `5eb29fd55f7070b601a786f43b989df0615f919124bee94910031ef88d1ad7c2` |
+| `0000-cover-letter.patch` | cover（3 段 / 30 行），`base-commit` 更新到 `8e6c3adc3a61`，AI 披露 / SoB | `7e57ff703a676eba020dfe813772d2df89bf49b0b1f4ca976684647742065f78` |
+| `0001-init-initrd-add-initrd_phys_range.patch` | 1/2（helper 注释 1 行） | `d2cbec5c58a095bf86cf86b7fb3391e87a5d1d8cb3325b38b0c1d6c5b5cf1da3` |
+| `0002-pstore-ram-skip-zones-overlapping-the-initrd.patch` | 2/2（message 3 段，注释 1 行） | `4445a3275dbd308030392aa660bef01e612835880e5114dea41f03aa9615b1a7` |
 
-diffstat（两枚合计）：`3 files changed, 125 insertions(+), 24 deletions(-)`。
+diffstat（两枚合计）：`3 files changed, 93 insertions(+), 24 deletions(-)`。
 
 ## 3. 相对 v1 改了什么
 
-- **代码改动零变化**：`0002` 的 diff body 与 v1 逐字节相同（除 `index` 行缩写）；`0001` 只改
-  `include/linux/initrd.h` hunk 的上下文与行号 —— 上游在 `#ifdef CONFIG_BLK_DEV_INITRD`
-  内新增了 `extern unsigned long initrd_mem_end;`（`initrd.h:21`），v1 的 3 行上下文不再连续
-  ⇒ `git apply --check` rc=1；新 hunk 以 `extern unsigned long initrd_mem_end;` 起头，
-  把 `initrd_phys_range()` 声明放在 `wait_for_initramfs()` 之后（同一 `#ifdef` 分支），
-  新增代码行一字未改。`0001` 的 `init/initramfs.c` hunk 仅行号从 768 移到 778。
-- commit message 正文沿用 v1（未改写），只在 `---` 后加 `*** AI-assistance disclosure ***`
-  段落（与 aw88461 v3 同形）并保留 `Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>`。
-- `0000-cover-letter.patch` 保留 v1 正文，`base-commit` 改为 `8e6c3adc3a61`，顶部加 AI 披露，
-  diffstat 后加 SoB。
+- **rebase 本身（代码逻辑零变化）**：`0001` 只改 `include/linux/initrd.h` hunk 的上下文与行号
+  —— 上游在 `#ifdef CONFIG_BLK_DEV_INITRD` 内新增了 `extern unsigned long initrd_mem_end;`
+  （`initrd.h:21`），v1 的 3 行上下文不再连续 ⇒ v1 0001 `git apply --check` rc=1；新 hunk 以
+  `extern unsigned long initrd_mem_end;` 起头，把 `initrd_phys_range()` 声明放在
+  `wait_for_initramfs()` 之后（同一 `#ifdef` 分支），新增代码行一字未改；`init/initramfs.c`
+  hunk 行号 768→778。`0002` 逻辑未改。
+- **2026-12-24 文本压缩（本轮 §5 修订，逻辑/行为不变）**：
+  - `0000` cover 正文 9 段/39 行 → **3 段/30 行**（问题+日志+修法 / 检查窗口+QEMU 与真机实测 /
+    stable 询问+披露句）；`base-commit: 8e6c3adc3a61` 与 SoB 保留。
+  - `0002` commit message 4 段 → **3 段**（第 3 段检查窗口并入第 2 段）。
+  - R1 两块 17 行长注释各压成 1 行：`0001` `init/initramfs.c` kernel-doc → `/* Report the initrd
+    physical range; false once it is freed. */`（原 kernel-doc 内容已在 commit message 中）；
+    `0002` `fs/pstore/ram.c` ramoops_skip_zone 注释 → `/* Skip a zone whose physical range overlaps
+    the still-live initrd. */`。
+  - `0001`/`0002` 的 `*** AI-assistance disclosure ***` 段与 SoB 保留；diff 行数
+    `0001` 28→12、`0002` 90→74，合计 125→93 insertions。
 
 ## 4. 门读数（2026-12-24，原始输出在 `logs/`）
 
 | 门 | 命令 | 读数 |
 |---|---|---|
-| checkpatch（裸跑） | 空目录 `perl /tmp/linux-master/scripts/checkpatch.pl --strict --no-tree 0001 0002` | **0 errors**；`0001` 1 CHECK（头文件 `extern`）；`0002` 1 WARNING（`LINUX_VERSION_CODE` 既有行）+ 1 CHECK（新增 pmsg 分支缩进后的对齐，`fs/pstore/ram.c:851`）；rc=1 → `logs/00-checkpatch-raw.log` |
+| checkpatch（裸跑） | 空目录 `perl /tmp/linux-master/scripts/checkpatch.pl --strict --no-tree 0001 0002` | **0 errors**；`0001` 1 CHECK（头文件 `extern`，40 行）；`0002` 1 WARNING（`LINUX_VERSION_CODE` 既有行）+ 1 CHECK（新增 pmsg 分支缩进后的对齐，`fs/pstore/ram.c:835`，133 行）；rc=1 → `logs/00-checkpatch-raw.log` |
 | checkpatch（ignore） | 同上 `--ignore=UNKNOWN_COMMIT_ID` | 计数相同（两次都没有 UNKNOWN_COMMIT_ID 报告）；rc=1 → `logs/01-checkpatch-ignore-unknown.log` |
-| msg-style-check | `python3 kernel/upstream/scripts/msg-style-check.py <本目录>` | **VERDICT: RED**（`0000` 9 段 >3、`0002` 4 段 >3；`0001`/`0002` 另有 R1 块注释 17 行 WARN）。对照：原 v1 目录同一脚本也是 RED（8 段 / 4 段）⇒ 红项是 v1 已投文本沿用，本次未改写正文 → `logs/02-msg-style-check.log` |
+| msg-style-check | `python3 kernel/upstream/scripts/msg-style-check.py <本目录>` | **VERDICT: GREEN**，rc=0（`0000` 3 段/30 行、`0001` 2 段/9 行、`0002` 3 段/17 行，均无 R1 WARN）；修订前为 RED（9/4 段 + 两块 17 行注释）→ `logs/02-msg-style-check.log` |
 | SoB | 两枚各 `grep -c '^Signed-off-by: Qianhui Xu ...$'` | 2/2 = 1（共 2 处） |
 | ASCII | `LC_ALL=C grep -c '[^[:print:][:space:]]'` | 2/2 = 0 行非 ASCII |
 | git mailinfo | 两枚逐枚 `git mailinfo` | 2/2 rc=0（Author/Email/Subject/Date 均可解析）→ `logs/03-mailinfo-sob-ascii.log` |
 | apply-check | 干净 master worktree（`8e6c3adc3a61`）逐枚 `git apply --check` | **2/2 rc=0**（v1 0001 同树 rc=1，0002 rc=0）→ `logs/10-apply-check-am.log` |
-| git am --3way | 同 master 干净 worktree 两枚顺序 `git am --3way` | **rc=0**，两 commit 落地，diffstat 与 v1 相同 → `logs/10-apply-check-am.log` |
+| git am --3way | 同 master 干净 worktree 两枚顺序 `git am --3way` | **rc=0**，两 commit 落地，diffstat = `3 files changed, 93 insertions(+), 24 deletions(-)` → `logs/10-apply-check-am.log` |
 | W=1 编译（可选） | `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 W=1 fs/pstore/ram.o init/initramfs.o`（defconfig + PSTORE/PSTORE_RAM/BLK_DEV_INITRD=y） | **rc=0**，0 warning → `logs/11-build-w1.log` |
 | QEMU full-chain smoke | `timeout -k 5 300 device/scripts/qemu-full-chain-smoke.sh` | **PASS 4/4**（J1 Linux version / J2 EFI-stub 交接 / J3 initramfs 到 /init / J4 simpledrm，用时 15 s）→ `device/reports/artifacts/qemu-smoke-20261224/qemu-full-chain-smoke-20261224.log` |
 | QEMU ramoops/initrd A/B（12-24 rebase 树重编内核） | 守卫版 = `/tmp/linux-master`（`957d208a4`+`e70e95073`），未守卫版 = `/tmp/linux-master-check`（`8e6c3adc3`）；均 arm64 defconfig + `PSTORE{,_RAM,_CONSOLE,_PMSG}`/`BLK_DEV_INITRD`，`-M virt,acpi=off` + 注入 ramoops 节点覆盖 initrd，脚本 `qemu-ramoops-initrd-ab.sh`（取自 `1c4149de0c`） | 守卫版 **PASS**：`ignoring console zone=2`、`Run /init=2`、`unpack failed=0`、`panic/oops=0`；未守卫版 **PASS(expect-fail)**：`Initramfs unpacking failed: invalid magic`（0.288954 s）→ `device/reports/artifacts/qemu-pstore-ab-20261224/` |
 
 ## 5. 仍存风险 / 未做
 
-- **msg-style-check RED**：见上；若真要发 v2，需先决定是否压缩 `0000`/`0002` commit message
-  段落并在 diff 外处理 R1 长注释（会改动已分析过的文本/注释，本 rebase 未动）。
+- **§5 文本修订已完成（2026-12-24）**：`0000`/`0002` 段落压缩、两块 R1 长注释压成 1 行，
+  msg-style-check **GREEN**、checkpatch 0 errors、W=1 rc=0、apply-check/am 2/2 rc=0（见 §3/§4）。
+  剩余 watch 项：`0001` 头文件 `extern` CHECK 与 `0002` 的 `LINUX_VERSION_CODE` WARNING 为上游既有/
+  沿用写法，按惯例接受。
+- **可选待办（不紧急，未排期）**：`②` 要向上游/高通报告 Mu UEFI 固件 bug（LoadFile2/AllocatePages
+  把 64 MB initrd 分配到 DTB `no-map` 保留区 `ramoops@c2000000` 之上，见 pitfall session 300 与
+  §6 原 v1 证据）。需要恢复 ESP+UEFI 链路并在当前固件版本复现后才够格投递；已登记 taskboard
+  （p3，`t-20261224-db1919`）。
 - **原 Mu UEFI/GRUB 路径未复现（未证实）**：当前设备为 stock GPT + Linux `_b`（`boot_a`/`boot_b` 均在，
   `eldenesp` 分区不在，`/sys/firmware/efi` 不存在，`/boot` 空）；v1 那条 `set_active a` → Mu UEFI →
   嵌入菜单 GRUB → `/boot/Image` + 64 MB initrd 的链路在当前设备上已不具备（v1 会触发「固件把 initrd

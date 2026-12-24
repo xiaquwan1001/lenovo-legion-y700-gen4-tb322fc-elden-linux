@@ -1,4 +1,4 @@
-From e70e950732e5841338dabe627f83adfd75598ac4 Mon Sep 17 00:00:00 2001
+From 33bf933a90246191befcc84acb4205ab080d9698 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Mon, 16 Nov 2026 10:54:59 +0800
 Subject: [PATCH 2/2] pstore/ram: skip zones overlapping the initrd
@@ -15,8 +15,7 @@ compressed archive".
 Refuse to register any zone that overlaps the initrd and log which one
 was dropped.  The dropped zone is not used for this boot only; the initrd
 is freed later, and nothing stops the memory from being used afterwards.
-
-This can only detect the overlap while the initrd still exists.  The
+This can only detect the overlap while the initrd still exists: the
 built-in driver probes at postcore_initcall(), well before the initramfs
 is unpacked, so the check covers the normal case; a module loaded later
 cannot see the initrd and gets no protection.
@@ -32,11 +31,11 @@ author reviewed every line, checked every quoted claim against the tree,
 and ran the gates quoted in the cover letter; the design decisions and
 any errors are the author's.
 ---
- fs/pstore/ram.c | 114 ++++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 90 insertions(+), 24 deletions(-)
+ fs/pstore/ram.c | 98 +++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 74 insertions(+), 24 deletions(-)
 
 diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
-index aa056d039..250d7d02b 100644
+index aa056d039..d696d5a5a 100644
 --- a/fs/pstore/ram.c
 +++ b/fs/pstore/ram.c
 @@ -21,6 +21,7 @@
@@ -47,27 +46,11 @@ index aa056d039..250d7d02b 100644
  
  #include "internal.h"
  #include "ram_internal.h"
-@@ -720,6 +721,41 @@ static int ramoops_parse_dt(struct platform_device *pdev,
+@@ -720,6 +721,25 @@ static int ramoops_parse_dt(struct platform_device *pdev,
  	return 0;
  }
  
-+/*
-+ * The area described in the device tree (or in the module parameters) can be
-+ * occupied by the initrd: the firmware that placed the initrd there cannot
-+ * know about a reservation that only exists in the device tree, so it is free
-+ * to hand out those pages to the boot loader for the initrd buffer.
-+ *
-+ * Writing to such a zone silently corrupts the initrd (the console zone in
-+ * particular is written continuously once it is registered as a printk
-+ * console), so refuse to use any zone that overlaps it.  The initrd is freed
-+ * later during boot, so a zone skipped here stays unused for this boot only.
-+ *
-+ * This can only see an overlap while the initrd is still around, because the
-+ * ranges are forgotten once it is freed.  The built-in driver probes at
-+ * postcore_initcall(), long before the initramfs is unpacked, so the check is
-+ * reliable there.  A module (or a probe deferred past the unpack) cannot tell
-+ * and gets no protection.
-+ */
++/* Skip a zone whose physical range overlaps the still-live initrd. */
 +static bool ramoops_skip_zone(struct device *dev, const char *name,
 +			      phys_addr_t start, size_t size)
 +{
@@ -89,7 +72,7 @@ index aa056d039..250d7d02b 100644
  static int ramoops_probe(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;
-@@ -786,32 +822,60 @@ static int ramoops_probe(struct platform_device *pdev)
+@@ -786,32 +806,60 @@ static int ramoops_probe(struct platform_device *pdev)
  
  	dump_mem_sz = cxt->size - cxt->console_size - cxt->ftrace_size
  			- cxt->pmsg_size;
@@ -169,7 +152,7 @@ index aa056d039..250d7d02b 100644
  
  	cxt->pstore.data = cxt;
  	/*
-@@ -855,15 +919,17 @@ static int ramoops_probe(struct platform_device *pdev)
+@@ -855,15 +903,17 @@ static int ramoops_probe(struct platform_device *pdev)
  
  	/*
  	 * Update the module parameter variables as well so they are visible
