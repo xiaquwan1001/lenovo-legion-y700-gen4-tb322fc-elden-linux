@@ -1,5 +1,7 @@
 # phosh!2005 第三轮评审应答补丁（2026-12-18）
 
+> **2026-12-23 已合入 upstream main**：MR `World/Phosh/phosh!2005` `state=merged`，`merge_commit_sha=754124168d60f5a6941f16ee68b18b6371d530d4`（marge-bot，`2026-12-23T17:48:59Z`；guidog note 2975212 `Thanks!`）。本地两枚补丁仅作 Debian `phosh 0.59.0` 回移，`phosh>=0.60` 退役；见 `phosh/reports/phosh-2005-merged-20261223.md`。
+
 > 上游对象：`World/Phosh/phosh!2005`，评审批次 guidog `2026-12-17T15:18:22Z`（note 2969347/2969348/2969349 + 2969350）。
 > 已 push fork `monitor-power-mode-unavailable` head `521037e`（rebase 到 upstream `main@cb545cc`；`999ef42` + `521037e`）。首轮 head `75c0682` 后 MR 显示 `need_rebase`，已无冲突变基并重推；回帖 note `2969966` + 2969350 线程回复 `2969967`；4 条讨论已 resolve。
 
