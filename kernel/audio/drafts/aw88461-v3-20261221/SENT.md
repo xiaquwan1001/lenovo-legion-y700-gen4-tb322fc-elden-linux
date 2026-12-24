@@ -35,3 +35,13 @@
 - [x] 本地 `lts-74` 已补 `573185765`（elden 0019.1）：在 `awinic,aw88395.yaml` 恢复 `awinic,sync-flag: false` 约束，与已发 v3 0001 对齐（只改 binding；本机 DTS 无 sync-flag，DTS 不变）；补丁 `kernel/dts/patches/local/dts-audit-20261222/0002-elden-0019.1-dts-bindings-restore-AW88461-sync-flag.patch`；门：`dt_binding_check` rc=0，`dt-validate` 对带 `awinic,sync-flag` 的 aw88461 节点报 `False schema does not allow True`、不带则通过。
 - [x] 台账补记 Krzysztof 第二封（seq 16516，2026-12-22T15:09:30Z）：已写入本文件「Krzysztof 回信」节，定不再主动回信。
 - 无 RSTN 板上软复位能否清 SYSST 粘滞位仍**未证实**（需上机/手册）。
+
+
+## 上游合入（2026-12-24）
+
+- 2026-12-24T00:27:38Z：Mark Brown (b4-ty) 回信 Applied to `broonie/sound.git` **for-7.5**，reply MID `<179806086636.962067.6921525443764573493.b4-ty@b4>`（lore 原文已取回 `lore-fetch-raw.py all …`）。
+- 11/11 枚进树（依次）：
+  - [01/11] 9227a99cd9ba · [02/11] 7124882b2c83 · [03/11] c3638c80c06f · [04/11] 3ea4da9b8ea7 · [05/11] fcbcc6d0b2b1 · [06/11] 2499731071db
+  - [07/11] 5fbffed93eaf · [08/11] 030a6c2827ee · [09/11] cbbc45b94f9d · [10/11] b858a59ef794 · [11/11] b0a1c8a5ad04
+- patchwork：alsa-devel 项目 v3 11/11 state=`accepted`（devicetree 列表侧 `handled-elsewhere`/0001 `changes-requested` 不作判据）。
+- 影响：v4 整包 11 枚（`kernel/audio/drafts/aw88461-v4-20261223/`）**作废，不得再发**；改为在已合入的 for-7.5 上重做增量（仅 03/11 的 Medium `aw88461_recover()` 失败路径补 `aw88461_down()`；08/11 Low 只是已合入提交信息表述，合入后不可改，记录不做）。

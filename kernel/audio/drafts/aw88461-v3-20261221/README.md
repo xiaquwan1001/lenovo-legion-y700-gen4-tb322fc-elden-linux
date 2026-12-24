@@ -1,6 +1,6 @@
-# aw88461 v3 —— 已发件记录（cover + 11 枚；**2026-12-22 已投递**，见 `SENT.md`）
+# aw88461 v3 —— 已发件记录（cover + 11 枚；**2026-12-22 已投递，2026-12-24 已合入 sound for-7.5**，见 `SENT.md`）
 
-> 状态（2026-12-22）：**已发**（12/12 `Result: 250`；lore 12/12 在档；Krzysztof 回信已发并在档，见 `SENT.md`）。
+> 状态（2026-12-24）：**已发 + 已进树**（12/12 `Result: 250`；lore 12/12 在档；Mark Brown 2026-12-24T00:27:38Z Applied to broonie/sound.git for-7.5，11/11 commits `9227a99cd9ba..b0a1c8a5ad04`；Krzysztof 回信已发并在档，见 `SENT.md`）。
 > 处理了 v2 收到的 3 封 sashiko 评审（MIDs
 > `sashiko-outbox-280069/280074/280078@kernel.org`，1 Medium + 2 Low）与 Krzysztof
 > Kozlowski 2026-12-22 对 v2 01/11 的真人评审（MID
