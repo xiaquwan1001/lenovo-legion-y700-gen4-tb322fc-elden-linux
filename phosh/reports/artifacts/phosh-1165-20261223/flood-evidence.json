@@ -1,0 +1,10 @@
+{
+ "schema": "upstream-gate/flood/1",
+ "repo": "World/Phosh/phosh",
+ "my_merged_total": 1,
+ "prs_24h": 0,
+ "prs_7d": 0,
+ "comments_24h": 1,
+ "comments_7d": 2,
+ "note": "author xuqianhui1001: !2005 merged 2026-12-23T17:48Z; comment on #1165 is reply to account1009; no new issue/MR"
+}

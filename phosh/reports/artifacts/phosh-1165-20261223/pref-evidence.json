@@ -1,0 +1,6 @@
+{
+ "repo": "World/Phosh/phosh",
+ "applied": [
+  {"dimension": "style", "gate": "upstream-pr-etiquette", "evidence": "9 lines / 520 chars; why + rationale + evidence anchors; no meta/AI tone; Assisted-by line"}
+ ]
+}

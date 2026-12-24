@@ -1,0 +1,28 @@
+{
+ "id": 2975394,
+ "type": null,
+ "body": "The three modes come from guidog's earlier review: `off` is manual and does not\nclaim the accelerometer (`src/rotation-manager.c:398`), `sensor` rotates\nautomatically, and `sensor-suggest` only offers the button. The timers you\ndescribe are already in !2018: a suggestion appears after a 300 ms hold and\nexpires after 5 s (`src/rotation-suggestion.c:40-41`).\n\nCollapsing `off` into `sensor-suggest` would keep the sensor claimed when\nautomatic rotation is off. I'm the author of !2018; if maintainers prefer two\nmodes, I can fold them together.\n\nAssisted-by: pi coding agent (LLM); reviewed and edited by the author.",
+ "author": {
+  "id": 176517,
+  "username": "xuqianhui1001",
+  "public_email": null,
+  "name": "xuqianhui1001",
+  "state": "active",
+  "locked": false,
+  "avatar_url": "https://secure.gravatar.com/avatar/7e8265963f07671ea8dfc840e6bb8a3319ae23dae3827e7925b1da9c220e8619?s=80&d=identicon",
+  "web_url": "https://gitlab.gnome.org/xuqianhui1001"
+ },
+ "created_at": "2026-12-24T00:52:14.696Z",
+ "updated_at": "2026-12-24T00:52:14.696Z",
+ "system": false,
+ "noteable_id": 212791,
+ "noteable_type": "Issue",
+ "project_id": 16747,
+ "resolvable": false,
+ "confidential": false,
+ "internal": false,
+ "imported": false,
+ "imported_from": "none",
+ "noteable_iid": 1165,
+ "commands_changes": {}
+}

@@ -2,20 +2,31 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-23T06:54:36Z",
+ "generated_at": "2026-12-24T00:52:08Z",
  "profile": "",
  "channel": "gitlab",
  "kind": "reply",
- "repo": "World/Phosh/phosh-mobile-settings",
- "draft": "/tmp/pms26-comment-body.txt",
- "draft_sha256": "7e16ac589fdc85c5c1b98ca3e5afca353d4ecd9ba4e066469e0cfd4d2488c4e9",
- "inputs_sha256": "7e16ac589fdc85c5c1b98ca3e5afca353d4ecd9ba4e066469e0cfd4d2488c4e9",
- "ttl_until": "2026-12-23T10:54:36Z",
+ "repo": "World/Phosh/phosh",
+ "draft": "phosh/reports/artifacts/phosh-1165-20261223/comment-draft.md",
+ "draft_sha256": "b351fa804a81ab1548ce71754cefc21b33496a052db607d0a5cfb1cd93302212",
+ "inputs_sha256": "b351fa804a81ab1548ce71754cefc21b33496a052db607d0a5cfb1cd93302212",
+ "ttl_until": "2026-12-24T04:52:08Z",
  "strict": false,
  "disabled_rules": {},
  "advisory_rules": [],
  "backends": {},
- "escalations": [],
+ "escalations": [
+  {
+   "repo": "world/phosh/phosh",
+   "rule": "U7",
+   "symptom": "verbose-ai-tone",
+   "strikes": 2,
+   "level": "FAIL",
+   "reason": "维护者两次点名太长/AI 腔/少噪声",
+   "evidence": "reports/2026-12-18-upstream-feedback-patterns.md F2; phosh!2013",
+   "updated": "2026-12-18"
+  }
+ ],
  "peer_review": null,
  "rc": 0,
  "exit_style": "legacy",
@@ -29,27 +40,27 @@
   {
    "id": "U14",
    "level": "PASS",
-   "msg": "World/Phosh/phosh-mobile-settings 不在拒绝名单"
+   "msg": "World/Phosh/phosh 不在拒绝名单"
   },
   {
    "id": "U1",
    "level": "WARN",
-   "msg": "落点组件名 'phosh-mobile-settings/issues' 未出现在草稿正文（确认读者能看出放哪）"
+   "msg": "落点组件名 'phosh rotation manager / rotate suggestion' 未出现在草稿正文（确认读者能看出放哪）"
   },
   {
    "id": "U2",
    "level": "PASS",
-   "msg": "动机已声明：Let #26 readers find the open Draft !418 implementing the Applications panel."
+   "msg": "动机已声明：clarify why sensor-suggest is a third mode and that hold/expire timers already exist"
   },
   {
    "id": "U3",
    "level": "PASS",
-   "msg": "复用了：existing issue #26 and Draft !418; no new tracker or code"
+   "msg": "复用了：existing #1165 thread, !2018 mode enum and timers"
   },
   {
    "id": "U4",
    "level": "PASS",
-   "msg": "查重命中 9 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26"
+   "msg": "查重命中 30 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1165"
   },
   {
    "id": "U5",
@@ -64,12 +75,12 @@
   {
    "id": "U7",
    "level": "PASS",
-   "msg": "长度/噪声通过（3 行 / 180 字符）"
+   "msg": "长度/噪声通过（11 行 / 617 字符）"
   },
   {
    "id": "U8",
    "level": "PASS",
-   "msg": "证据锚点：url"
+   "msg": "证据锚点：file:line"
   },
   {
    "id": "U9",
@@ -84,7 +95,7 @@
   {
    "id": "U10",
    "level": "WARN",
-   "msg": "给了 --issue 26 但正文没有 Fixes/Closes/#26"
+   "msg": "给了 --issue 1165 但正文没有 Fixes/Closes/#1165"
   },
   {
    "id": "U11",
@@ -94,7 +105,7 @@
   {
    "id": "U12",
    "level": "PASS",
-   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+   "msg": "近期频率正常（prs_24h=0 comments_24h=1 merged_total=1）"
   },
   {
    "id": "U13",
@@ -104,7 +115,7 @@
   {
    "id": "U15",
    "level": "PASS",
-   "msg": "人工核对：xuqianhui"
+   "msg": "人工核对：xuqianhui1001"
   },
   {
    "id": "U16",
@@ -124,7 +135,7 @@
   {
    "id": "U19",
    "level": "PASS",
-   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+   "msg": "已按真人偏好跑特化门禁：style"
   },
   {
    "id": "U21",
