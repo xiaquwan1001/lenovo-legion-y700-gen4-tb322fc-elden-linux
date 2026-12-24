@@ -1,0 +1,445 @@
+From 7da0e3d7a5358367fba1fb758541858823c55b98 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 24 Dec 2026 13:17:28 +0800
+Subject: [PATCH] shell: Inhibit rotation suggestions for landscape fullscreen
+ apps
+
+Compute PhoshRotationManager:suggestion-inhibited in the shell layer from
+the toplevel and monitor state instead of leaving the policy input without
+a caller. Suggestions are inhibited while an exclusive landscape fullscreen
+toplevel is activated, so a fullscreen game does not get a rotate button and
+the rotation manager can release the accelerometer in sensor-suggest mode.
+Leaving the state (unfullscreen, focus loss, closing, rotating back to
+portrait) restores suggestions. Only the suggestion-inhibited input is
+touched: the selected rotation mode is unchanged.
+
+The display's visible orientation comes from the primary monitor's native
+mode and current transform. Maximized toplevels are deliberately not
+enough since phosh maximizes ordinary apps, which should still be able to
+suggest a rotation. Locked and overview states are excluded so a toplevel
+that is still marked activated underneath them does not inhibit suggestions.
+
+The pure decision helpers live in rotation-suggestion and the unit tests
+cover landscape detection, fullscreen/portrait/foreground/locked/overview
+states, toggling and restore, and that hinting follows inhibited without
+changing suggestion mode.
+
+Assisted-by: pi coding agent (LLM), reviewed by the author.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/rotation-suggestion.c        |  57 ++++++++++++++
+ src/rotation-suggestion.h        |   8 ++
+ src/shell.c                      | 123 ++++++++++++++++++++++++++++++-
+ tests/test-rotation-suggestion.c | 119 ++++++++++++++++++++++++++++++
+ 4 files changed, 306 insertions(+), 1 deletion(-)
+
+diff --git a/src/rotation-suggestion.c b/src/rotation-suggestion.c
+index ca3b842e..4128a151 100644
+--- a/src/rotation-suggestion.c
++++ b/src/rotation-suggestion.c
+@@ -315,3 +315,60 @@ phosh_rotation_suggestion_should_hint (gboolean orientation_locked,
+ {
+   return suggestion_mode && !orientation_locked && !blanked && !inhibited;
+ }
++
++/**
++ * phosh_rotation_suggestion_is_landscape:
++ * @width: The monitor's native mode width
++ * @height: The monitor's native mode height
++ * @tilted: Whether the monitor's current transform swaps width and height
++ *
++ * Whether the visible monitor area is wider than tall. A portrait phone panel
++ * (e.g. 720x1440) is only landscape when tilted, a native landscape panel is
++ * landscape unless tilted.
++ *
++ * Returns: %TRUE when the visible area is landscape, %FALSE otherwise
++ */
++gboolean
++phosh_rotation_suggestion_is_landscape (int      width,
++                                        int      height,
++                                        gboolean tilted)
++{
++  int visible_width, visible_height;
++
++  if (width <= 0 || height <= 0)
++    return FALSE;
++
++  visible_width = tilted ? height : width;
++  visible_height = tilted ? width : height;
++
++  return visible_width > visible_height;
++}
++
++/**
++ * phosh_rotation_suggestion_should_inhibit:
++ * @locked: Whether the shell is locked
++ * @overview: Whether the overview is unfolded
++ * @activated: Whether the toplevel is focused
++ * @fullscreen: Whether the toplevel is fullscreen
++ * @landscape: Whether the visible monitor area is landscape
++ *
++ * Compute whether shell policy should suppress rotation suggestions for a
++ * toplevel. An exclusive landscape fullscreen app (e.g. a game) in the
++ * foreground owns the screen, so a rotate button would get in its way. Locked
++ * and overview states are excluded so a toplevel that is still marked active
++ * underneath them doesn't inhibit suggestions.
++ *
++ * Maximized toplevels are deliberately not enough: phosh maximizes ordinary
++ * apps, which should still be able to show a suggestion.
++ *
++ * Returns: %TRUE when suggestions should be inhibited for this toplevel
++ */
++gboolean
++phosh_rotation_suggestion_should_inhibit (gboolean locked,
++                                          gboolean overview,
++                                          gboolean activated,
++                                          gboolean fullscreen,
++                                          gboolean landscape)
++{
++  return activated && fullscreen && landscape && !locked && !overview;
++}
+diff --git a/src/rotation-suggestion.h b/src/rotation-suggestion.h
+index 0a61de0a..b1ea9d77 100644
+--- a/src/rotation-suggestion.h
++++ b/src/rotation-suggestion.h
+@@ -27,5 +27,13 @@ gboolean phosh_rotation_suggestion_should_hint     (gboolean orientation_locked,
+                                                     gboolean blanked,
+                                                     gboolean inhibited,
+                                                     gboolean suggestion_mode);
++gboolean phosh_rotation_suggestion_is_landscape    (int      width,
++                                                    int      height,
++                                                    gboolean tilted);
++gboolean phosh_rotation_suggestion_should_inhibit  (gboolean locked,
++                                                    gboolean overview,
++                                                    gboolean activated,
++                                                    gboolean fullscreen,
++                                                    gboolean landscape);
+ 
+ G_END_DECLS
+diff --git a/src/shell.c b/src/shell.c
+index 33affef8..57a967d7 100644
+--- a/src/shell.c
++++ b/src/shell.c
+@@ -87,6 +87,7 @@
+ #include "rotateinfo.h"
+ #include "rotate-button.h"
+ #include "rotation-manager.h"
++#include "rotation-suggestion.h"
+ #include "sensor-proxy-manager.h"
+ #include "screen-saver-manager.h"
+ #include "screenshot-manager.h"
+@@ -241,6 +242,107 @@ G_DEFINE_TYPE_WITH_CODE (PhoshShell, phosh_shell, G_TYPE_OBJECT,
+                          G_IMPLEMENT_INTERFACE (G_TYPE_ACTION_MAP, phosh_shell_action_map_iface_init)
+   )
+ 
++static gboolean
++shell_monitor_is_landscape (PhoshMonitor *monitor)
++{
++  if (monitor == NULL)
++    return FALSE;
++
++  return phosh_rotation_suggestion_is_landscape (
++    monitor->width,
++    monitor->height,
++    phosh_monitor_transform_is_tilted ((PhoshMonitorTransform) phosh_monitor_get_transform (monitor)));
++}
++
++
++/* Compute shell policy input for PhoshRotationManager:suggestion-inhibited.
++ *
++ * Rotation suggestions are inhibited while an exclusive landscape fullscreen
++ * toplevel is in the foreground. Locked and overview states are excluded so a
++ * toplevel that is still marked activated underneath them doesn't inhibit
++ * suggestions. The rotation mode is deliberately left alone: the rotation
++ * manager only suppresses suggestions and releases the sensor for them. */
++static void
++update_rotation_suggestion_inhibited (PhoshShell *self)
++{
++  PhoshShellPrivate *priv;
++  PhoshShellStateFlags state;
++  gboolean locked, overview, landscape, inhibited = FALSE;
++  gboolean old_inhibited;
++  guint num_toplevels;
++
++  g_return_if_fail (PHOSH_IS_SHELL (self));
++  priv = phosh_shell_get_instance_private (self);
++
++  if (!priv->rotation_manager || !priv->toplevel_manager)
++    return;
++
++  state = phosh_shell_get_state (self);
++  locked = !!(state & PHOSH_STATE_LOCKED);
++  overview = !!(state & PHOSH_STATE_OVERVIEW);
++  landscape = shell_monitor_is_landscape (priv->primary_monitor);
++  num_toplevels = phosh_toplevel_manager_get_num_toplevels (priv->toplevel_manager);
++
++  for (guint i = 0; i < num_toplevels; i++) {
++    PhoshToplevel *toplevel = phosh_toplevel_manager_get_toplevel (priv->toplevel_manager, i);
++
++    if (phosh_rotation_suggestion_should_inhibit (
++          locked,
++          overview,
++          phosh_toplevel_is_activated (toplevel),
++          phosh_toplevel_is_fullscreen (toplevel),
++          landscape)) {
++      inhibited = TRUE;
++      break;
++    }
++  }
++
++  old_inhibited = phosh_rotation_manager_get_suggestion_inhibited (priv->rotation_manager);
++  if (inhibited != old_inhibited)
++    g_debug ("Rotation suggestion inhibited: %d (landscape: %d)", inhibited, landscape);
++
++  phosh_rotation_manager_set_suggestion_inhibited (priv->rotation_manager, inhibited);
++}
++
++
++static void
++on_toplevel_state_changed_for_rotation_inhibit (PhoshShell   *self,
++                                                GParamSpec   *pspec,
++                                                PhoshToplevel *toplevel)
++{
++  update_rotation_suggestion_inhibited (self);
++}
++
++
++static void
++connect_toplevel_for_rotation_inhibit (PhoshShell *self, PhoshToplevel *toplevel)
++{
++  if (g_object_get_data (G_OBJECT (toplevel), "phosh-shell-rotation-inhibit"))
++    return;
++
++  g_object_set_data (G_OBJECT (toplevel), "phosh-shell-rotation-inhibit", GINT_TO_POINTER (TRUE));
++  g_signal_connect_object (toplevel,
++                           "notify::activated",
++                           G_CALLBACK (on_toplevel_state_changed_for_rotation_inhibit),
++                           self,
++                           G_CONNECT_SWAPPED);
++  g_signal_connect_object (toplevel,
++                           "notify::fullscreen",
++                           G_CALLBACK (on_toplevel_state_changed_for_rotation_inhibit),
++                           self,
++                           G_CONNECT_SWAPPED);
++}
++
++
++static void
++on_shell_state_changed_for_rotation_inhibit (PhoshShell *self,
++                                             GParamSpec *pspec,
++                                             gpointer    data)
++{
++  update_rotation_suggestion_inhibited (self);
++}
++
++
+ static void
+ on_top_panel_activated (PhoshShell    *self,
+                         PhoshTopPanel *window)
+@@ -383,6 +485,7 @@ on_primary_monitor_configured (PhoshShell *self, PhoshMonitor *monitor)
+ 
+   phosh_shell_get_area (self, NULL, &height);
+   phosh_layer_surface_set_size (PHOSH_LAYER_SURFACE (priv->top_panel), -1, height);
++  update_rotation_suggestion_inhibited (self);
+ }
+ 
+ 
+@@ -697,11 +800,13 @@ on_num_toplevels_changed (PhoshShell           *self,
+   /* all toplevels gone, show the overview */
+   if (!phosh_toplevel_manager_get_num_toplevels (toplevel_manager))
+     phosh_home_set_state (PHOSH_HOME (priv->home), PHOSH_HOME_STATE_UNFOLDED);
++
++  update_rotation_suggestion_inhibited (self);
+ }
+ 
+ 
+ static void
+-on_toplevel_added (PhoshShell *self, PhoshToplevel *unused, PhoshToplevelManager *toplevel_manager)
++on_toplevel_added (PhoshShell *self, PhoshToplevel *toplevel, PhoshToplevelManager *toplevel_manager)
+ {
+   PhoshShellPrivate *priv;
+ 
+@@ -711,6 +816,9 @@ on_toplevel_added (PhoshShell *self, PhoshToplevel *unused, PhoshToplevelManager
+   priv = phosh_shell_get_instance_private (self);
+   if (phosh_toplevel_manager_get_num_toplevels (toplevel_manager) == 1)
+     phosh_home_set_state (PHOSH_HOME (priv->home), PHOSH_HOME_STATE_FOLDED);
++
++  connect_toplevel_for_rotation_inhibit (self, toplevel);
++  update_rotation_suggestion_inhibited (self);
+ }
+ 
+ 
+@@ -879,6 +987,17 @@ setup_idle_cb (PhoshShell *self)
+                            self,
+                            G_CONNECT_SWAPPED);
+ 
++  g_signal_connect (self,
++                    "notify::shell-state",
++                    G_CALLBACK (on_shell_state_changed_for_rotation_inhibit),
++                    NULL);
++
++  for (guint i = 0; i < phosh_toplevel_manager_get_num_toplevels (priv->toplevel_manager); i++) {
++    connect_toplevel_for_rotation_inhibit (
++      self, phosh_toplevel_manager_get_toplevel (priv->toplevel_manager, i));
++  }
++  update_rotation_suggestion_inhibited (self);
++
+   /* Screen saver manager needs lock screen manager */
+   priv->screen_saver_manager = phosh_screen_saver_manager_new (priv->lockscreen_manager);
+   g_signal_connect_swapped (priv->screen_saver_manager,
+@@ -1625,6 +1744,7 @@ phosh_shell_set_primary_monitor (PhoshShell *self, PhoshMonitor *monitor)
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PRIMARY_MONITOR]);
+ 
+   setup_primary_monitor_signal_handlers (self);
++  update_rotation_suggestion_inhibited (self);
+ 
+   /* All monitors gone or disabled. See if monitor-manager finds a
+    * fallback to enable. Do that in an idle callback so GTK can process
+@@ -2319,6 +2439,7 @@ phosh_shell_get_rotation_manager (PhoshShell *self)
+      * when we create the rotation manager.
+      */
+     phosh_rotation_manager_set_monitor (priv->rotation_manager, priv->primary_monitor);
++    update_rotation_suggestion_inhibited (self);
+   }
+ 
+   g_return_val_if_fail (PHOSH_IS_ROTATION_MANAGER (priv->rotation_manager), NULL);
+diff --git a/tests/test-rotation-suggestion.c b/tests/test-rotation-suggestion.c
+index f5ab2b0b..b8d3de06 100644
+--- a/tests/test-rotation-suggestion.c
++++ b/tests/test-rotation-suggestion.c
+@@ -192,6 +192,109 @@ test_rotation_suggestion_no_hint_when_inhibited (void)
+ }
+ 
+ 
++/* Landscape is about the visible monitor area: a portrait phone panel only
++ * becomes landscape when the transform tilts it, a native landscape panel
++ * only stops being landscape when tilted. */
++static void
++test_rotation_suggestion_monitor_landscape (void)
++{
++  g_assert_false (phosh_rotation_suggestion_is_landscape (720, 1440, FALSE));
++  g_assert_true (phosh_rotation_suggestion_is_landscape (720, 1440, TRUE));
++  g_assert_true (phosh_rotation_suggestion_is_landscape (3040, 1904, FALSE));
++  g_assert_false (phosh_rotation_suggestion_is_landscape (3040, 1904, TRUE));
++  g_assert_false (phosh_rotation_suggestion_is_landscape (0, 1080, FALSE));
++  g_assert_false (phosh_rotation_suggestion_is_landscape (1080, 0, TRUE));
++  /* Degenerate sizes need the width/height guard: without it these two
++   * would compare 0 > -1 and report landscape. */
++  g_assert_false (phosh_rotation_suggestion_is_landscape (-1, 0, TRUE));
++  g_assert_false (phosh_rotation_suggestion_is_landscape (0, -1, FALSE));
++}
++
++
++/* An active fullscreen toplevel on a landscape display inhibits suggestions. */
++static void
++test_rotation_suggestion_inhibit_fullscreen_landscape (void)
++{
++  g_assert_true (phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, TRUE, TRUE));
++}
++
++
++/* Ordinary (even maximized) windows don't own the screen exclusively. */
++static void
++test_rotation_suggestion_no_inhibit_without_fullscreen (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, FALSE, TRUE));
++}
++
++
++static void
++test_rotation_suggestion_no_inhibit_in_portrait (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, TRUE, FALSE));
++}
++
++
++static void
++test_rotation_suggestion_no_inhibit_when_not_activated (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, FALSE, TRUE, TRUE));
++}
++
++
++/* A toplevel that is still marked active under the lock screen or the
++ * overview must not inhibit suggestions. */
++static void
++test_rotation_suggestion_no_inhibit_when_locked_or_overview (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_inhibit (TRUE, FALSE, TRUE, TRUE, TRUE));
++  g_assert_false (phosh_rotation_suggestion_should_inhibit (FALSE, TRUE, TRUE, TRUE, TRUE));
++}
++
++
++/* Leaving fullscreen, losing focus or rotating the display back to portrait
++ * all restore suggestions. */
++static void
++test_rotation_suggestion_inhibit_restore (void)
++{
++  gboolean inhibit;
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, TRUE, TRUE);
++  g_assert_true (inhibit);
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, FALSE, TRUE);
++  g_assert_false (inhibit);
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, TRUE, TRUE);
++  g_assert_true (inhibit);
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, FALSE, TRUE, TRUE);
++  g_assert_false (inhibit);
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, TRUE, TRUE);
++  g_assert_true (inhibit);
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, TRUE, FALSE);
++  g_assert_false (inhibit);
++}
++
++
++/* Hinting follows suggestion-inhibited; the shell keeps the suggestion mode
++ * unchanged by only setting that property (no set_mode call). */
++static void
++test_rotation_suggestion_inhibit_keeps_mode (void)
++{
++  gboolean inhibit;
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, TRUE, TRUE);
++  g_assert_true (inhibit);
++  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, FALSE, inhibit, TRUE));
++
++  inhibit = phosh_rotation_suggestion_should_inhibit (FALSE, FALSE, TRUE, FALSE, TRUE);
++  g_assert_false (inhibit);
++  g_assert_true (phosh_rotation_suggestion_should_hint (FALSE, FALSE, inhibit, TRUE));
++}
++
++
+ int
+ main (int   argc,
+       char *argv[])
+@@ -215,6 +318,22 @@ main (int   argc,
+                    test_rotation_suggestion_no_hint_when_blanked);
+   g_test_add_func ("/phosh/rotation-suggestion/no-hint-when-inhibited",
+                    test_rotation_suggestion_no_hint_when_inhibited);
++  g_test_add_func ("/phosh/rotation-suggestion/monitor-landscape",
++                   test_rotation_suggestion_monitor_landscape);
++  g_test_add_func ("/phosh/rotation-suggestion/inhibit-fullscreen-landscape",
++                   test_rotation_suggestion_inhibit_fullscreen_landscape);
++  g_test_add_func ("/phosh/rotation-suggestion/no-inhibit-without-fullscreen",
++                   test_rotation_suggestion_no_inhibit_without_fullscreen);
++  g_test_add_func ("/phosh/rotation-suggestion/no-inhibit-in-portrait",
++                   test_rotation_suggestion_no_inhibit_in_portrait);
++  g_test_add_func ("/phosh/rotation-suggestion/no-inhibit-when-not-activated",
++                   test_rotation_suggestion_no_inhibit_when_not_activated);
++  g_test_add_func ("/phosh/rotation-suggestion/no-inhibit-when-locked-or-overview",
++                   test_rotation_suggestion_no_inhibit_when_locked_or_overview);
++  g_test_add_func ("/phosh/rotation-suggestion/inhibit-restore",
++                   test_rotation_suggestion_inhibit_restore);
++  g_test_add_func ("/phosh/rotation-suggestion/inhibit-keeps-mode",
++                   test_rotation_suggestion_inhibit_keeps_mode);
+ 
+   return g_test_run ();
+ }
+-- 
+2.53.0
+
