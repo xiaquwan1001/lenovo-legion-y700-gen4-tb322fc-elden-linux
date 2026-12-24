@@ -1,0 +1,7 @@
+ README.md                      |  6 ++-
+ hexagonrpcd/apps_std.c         | 64 ++++++++++++++++++----------
+ hexagonrpcd/hexagonfs_mapped.c | 46 ++++++++++++++++++---
+ hexagonrpcd/hexagonrpcd.1      |  7 ++--
+ tests/test_apps_std.c          | 94 +++++++++++++++++++++++++++++++++++++++++-
+ tests/test_overlay.c           | 69 +++++++++++++++++++++++++++++++
+ 6 files changed, 253 insertions(+), 33 deletions(-)

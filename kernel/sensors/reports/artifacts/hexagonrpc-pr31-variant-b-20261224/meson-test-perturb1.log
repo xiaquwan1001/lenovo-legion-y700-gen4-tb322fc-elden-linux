@@ -1,0 +1,13 @@
+ninja: Entering directory `/tmp/pr31-variant-b-build'
+ninja: no work to do.
+1/6 fastrpc:iobuffer     OK              0.01s
+2/6 fastrpc:hexagonfs    OK              0.01s
+3/6 fastrpc:rpcd_builder OK              0.01s
+4/6 fastrpc:hexagonrpc   OK              0.00s
+5/6 fastrpc:apps_std     OK              0.01s
+6/6 fastrpc:overlay      OK              0.03s
+
+Ok:                6   
+Fail:              0   
+
+Full log written to /tmp/pr31-variant-b-build/meson-logs/testlog.txt

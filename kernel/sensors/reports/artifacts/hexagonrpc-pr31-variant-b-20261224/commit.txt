@@ -1,0 +1,1 @@
+60b097ebc5cfab7fc38e9cac11b2494add49a3f9 4afa501b49ba1554f68d0210e7e3c0b280d526f7 variant B: defer w truncate until the first write

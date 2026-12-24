@@ -1,0 +1,3 @@
+ninja: Entering directory `/tmp/pr31-variant-b-build'
+[1/2] Compiling C object tests/test_apps_std.p/test_apps_std.c.o
+[2/2] Linking target tests/test_apps_std
