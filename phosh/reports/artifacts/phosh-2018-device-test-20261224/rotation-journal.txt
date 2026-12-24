@@ -1,0 +1,172 @@
+12月 24 10:42:19.195375 elden phosh[1806653]: Setting mode: 1
+12月 24 10:42:19.195379 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:42:19.195426 elden phosh[1806653]: Orientation locked: 0
+12月 24 10:42:19.469116 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:42:19.501411 elden phosh[1806653]: Shell state changed: 28
+12月 24 10:42:20.161554 elden phosh[1806653]: Shell state changed: 20
+12月 24 10:42:21.049796 elden phosh[1806653]: Shell state changed: 4
+12月 24 10:43:32.145482 elden phosh[1806653]: Setting mode: 2
+12月 24 10:43:34.657273 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:43:34.676838 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:43:34.676998 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:43:39.678641 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:45:00.917090 elden phosh2018-test[1815959]: T1 start: reset off then suggest
+12月 24 10:45:01.457911 elden phosh[1806653]: Setting mode: 0
+12月 24 10:45:01.457935 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:45:01.462100 elden phosh[1806653]: Released accelerometer
+12月 24 10:45:04.022268 elden phosh[1806653]: Setting mode: 2
+12月 24 10:45:04.022289 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:45:04.037306 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:45:04.337807 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:45:04.338066 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:45:04.340519 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:45:09.345336 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:45:10.540545 elden phosh2018-test[1816230]: T2 start: inhibit true/false in suggest
+12月 24 10:45:11.128323 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:45:11.134438 elden phosh[1806653]: Released accelerometer
+12月 24 10:45:13.542374 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:45:13.571819 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:45:13.872397 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:45:13.872721 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:45:13.873448 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:45:18.874638 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:45:21.336434 elden phosh2018-test[1816580]: T3 start: sensor+inhibit, mode transitions
+12月 24 10:45:21.897143 elden phosh[1806653]: Setting mode: 1
+12月 24 10:45:21.897183 elden phosh[1806653]: Orientation locked: 0
+12月 24 10:45:28.002387 elden phosh[1806653]: Setting mode: 2
+12月 24 10:45:29.319715 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:45:29.320140 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:45:29.320792 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:45:29.974495 elden phosh[1806653]: Setting mode: 1
+12月 24 10:45:29.974508 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:45:29.974661 elden phosh[1806653]: Orientation locked: 0
+12月 24 10:45:35.875079 elden phosh2018-test[1815958]: T1-T3 done
+12月 24 10:46:46.335076 elden phosh2018-test[1819110]: T4 start: active inhibit clear/toggle
+12月 24 10:46:58.479839 elden phosh2018-test[1819486]: T5 start: sensor ignores inhibit, suggest obeys
+12月 24 10:47:02.996257 elden phosh[1806653]: Setting mode: 2
+12月 24 10:47:02.996279 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:47:03.001102 elden phosh[1806653]: Released accelerometer
+12月 24 10:47:05.138945 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:47:05.183210 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:47:05.483725 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:47:05.483976 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:47:05.484635 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:47:10.891768 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:47:12.635291 elden phosh2018-test[1819916]: T6 start: gsettings orientation-lock + stale cache
+12月 24 10:47:14.437277 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:47:14.440543 elden phosh[1806653]: Released accelerometer
+12月 24 10:47:16.392068 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:47:16.400062 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:47:16.700508 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:47:16.700722 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:47:16.701147 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:47:21.702802 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:47:24.432022 elden phosh2018-test[1819109]: T4-T6 done
+12月 24 10:47:46.497180 elden phosh2018-test[1820995]: T4b start: active suggestion then inhibit true
+12月 24 10:47:46.941704 elden phosh[1806653]: Setting mode: 0
+12月 24 10:47:46.941718 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:47:46.947005 elden phosh[1806653]: Released accelerometer
+12月 24 10:47:48.859128 elden phosh[1806653]: Setting mode: 2
+12月 24 10:47:48.859149 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:47:48.890444 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:47:49.190666 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:47:49.190927 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:47:49.191440 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:47:51.081727 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:47:51.081842 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:47:51.085572 elden phosh[1806653]: Released accelerometer
+12月 24 10:47:53.121033 elden phosh2018-test[1821261]: T7 start: in-flight claim/release race x2
+12月 24 10:47:53.518805 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:47:53.537886 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:47:53.838455 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:47:53.838834 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:47:53.839570 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:47:55.054142 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:47:55.054156 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:47:55.060880 elden phosh[1806653]: Released accelerometer
+12月 24 10:47:56.557966 elden phosh2018-test[1821386]: T7 sample1
+12月 24 10:47:57.011189 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:47:57.011826 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:47:57.019422 elden phosh[1806653]: Released accelerometer
+12月 24 10:48:00.529270 elden phosh2018-test[1821512]: T7 sample2
+12月 24 10:48:01.089772 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:48:01.091150 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:48:01.106588 elden phosh[1806653]: Released accelerometer
+12月 24 10:48:03.587609 elden phosh2018-test[1820994]: T4b-T7 done
+12月 24 10:48:22.013474 elden phosh[1806653]: Failed to claim accelerometer: 已到超时限制
+12月 24 10:48:26.090825 elden phosh[1806653]: Failed to claim accelerometer: 已到超时限制
+12月 24 10:49:43.220546 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:49:43.227118 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:49:43.527525 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:49:43.527850 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:49:43.528369 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:49:44.222769 elden phosh2018-test[1824526]: T8 start: power key blank
+12月 24 10:49:44.413287 elden phosh[1806653]: Shell state changed: 6
+12月 24 10:49:44.413292 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:49:44.413517 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:49:44.425638 elden phosh[1806653]: Released accelerometer
+12月 24 10:49:46.577118 elden phosh2018-test[1824619]: T8 blanked state read
+12月 24 10:49:52.543158 elden phosh[1806653]: Shell state changed: 4
+12月 24 10:49:52.543175 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:49:52.562138 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:49:52.862712 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:49:52.862967 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:49:52.863662 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:49:55.496136 elden phosh2018-test[1824881]: T8 unblanked state read
+12月 24 10:49:57.866307 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:50:13.403065 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:50:13.405682 elden phosh[1806653]: Released accelerometer
+12月 24 10:50:14.905096 elden phosh2018-test[1825613]: T7b race2 sample1
+12月 24 10:50:15.295179 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:50:15.327101 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:50:15.328070 elden phosh[1806653]: Ignoring stale claim result
+12月 24 10:50:15.330452 elden phosh[1806653]: Released accelerometer
+12月 24 10:50:29.842610 elden phosh2018-test[1826159]: T7b race2 sample2
+12月 24 10:50:30.174412 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:50:30.184525 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:50:30.207017 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:50:30.210766 elden phosh[1806653]: Released accelerometer
+12月 24 10:51:05.929077 elden phosh2018-test[1827210]: T7c race3 sample1
+12月 24 10:51:06.315571 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:51:06.325861 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:51:06.330088 elden phosh[1806653]: Released accelerometer
+12月 24 10:51:09.529244 elden phosh2018-test[1827339]: T7c race3 sample2
+12月 24 10:51:10.084380 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:51:10.093810 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:51:10.097016 elden phosh[1806653]: Released accelerometer
+12月 24 10:51:27.196668 elden phosh2018-test[1827924]: T7d race4 sample1
+12月 24 10:51:27.758928 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:51:27.782793 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:51:27.785439 elden phosh[1806653]: Released accelerometer
+12月 24 10:51:31.189868 elden phosh2018-test[1828183]: T7d race4 sample2
+12月 24 10:51:31.746898 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:51:31.759207 elden phosh[1806653]: Failed to claim accelerometer: 已到超时限制
+12月 24 10:51:31.768629 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:51:31.769924 elden phosh[1806653]: Ignoring stale claim result
+12月 24 10:51:31.769954 elden phosh[1806653]: Ignoring stale claim result
+12月 24 10:51:31.769972 elden phosh[1806653]: Ignoring stale claim result
+12月 24 10:51:31.774452 elden phosh[1806653]: Released accelerometer
+12月 24 10:52:41.943639 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:52:41.986159 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:52:42.286831 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:52:42.287063 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:52:42.287586 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:52:47.290659 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:53:27.937945 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:53:27.940584 elden phosh[1806653]: Released accelerometer
+12月 24 10:53:28.653823 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:53:28.658849 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:53:28.959293 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:53:28.959617 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:53:28.960269 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:53:33.962719 elden phosh[1806653]: Rotation suggestion: none
+12月 24 10:53:36.187669 elden phosh2018-test[1832136]: T9 screenshots
+12月 24 10:55:06.500070 elden phosh[1806653]: Shell state changed: 0
+12月 24 10:55:16.978046 elden phosh[1806653]: Claiming accelerometer: 0
+12月 24 10:55:16.980698 elden phosh[1806653]: Released accelerometer
+12月 24 10:55:17.794726 elden phosh[1806653]: Claiming accelerometer: 1
+12月 24 10:55:17.830395 elden phosh[1806653]: Claimed accelerometer
+12月 24 10:55:18.131081 elden phosh[1806653]: Rotation suggestion: right-up
+12月 24 10:55:18.131233 elden phosh[1806653]: Mapped 'phosh rotate button' (0xab84cc4d3830)
+12月 24 10:55:18.131456 elden phosh[1806653]: Configured 'phosh rotate button' (0xab84cc4d3830) (48x48)
+12月 24 10:55:23.132038 elden phosh[1806653]: Rotation suggestion: none
