@@ -1,0 +1,30 @@
+[lock] acquired（1 pid=1124085）
+ -7 84f9c00e28214e27938a018a2ae1846c Thu 2026-12-24 16:19:17 CST Thu 2026-12-24 16:21:29 CST
+ -6 e7c3cf6de931494593d7c4d066dbc98e Thu 2026-12-24 16:20:53 CST Thu 2026-12-24 16:22:40 CST
+ -5 1033b5f5b5444bb49f5b1f13882d074d Thu 2026-12-24 16:21:09 CST Thu 2026-12-24 16:23:06 CST
+ -4 c3f5c83b3ae440a293e1c97aa32ca20d Thu 2026-12-24 16:22:45 CST Thu 2026-12-24 16:24:35 CST
+ -3 186c50a50fef4c3daae579c84d479e3f Thu 2026-12-24 16:23:04 CST Thu 2026-12-24 16:25:01 CST
+ -2 5c74eb8d27e747b09bb6203dd7fc9ee9 Thu 2026-12-24 16:24:40 CST Thu 2026-12-24 16:26:23 CST
+ -1 548c6dfc322a40c3960099d9c6630194 Thu 2026-12-24 16:24:53 CST Thu 2026-12-24 16:50:21 CST
+  0 c34dab0808fe47d5b41bf9c5c62f69b9 Thu 2026-12-24 16:48:50 CST Thu 2026-12-24 16:49:46 CST
+===
+12月 22 22:00:01 elden kernel: Run /init as init process
+12月 22 22:00:01 elden kernel: Run /init as init process
+12月 22 22:02:03 elden kernel: Run /init as init process
+12月 23 15:14:55 elden kernel: Run /init as init process
+12月 23 15:16:41 elden kernel: Run /init as init process
+12月 24 11:11:48 elden kernel: Run /init as init process
+12月 24 11:21:32 elden kernel: Run /init as init process
+12月 24 11:35:19 elden kernel: Run /init as init process
+12月 24 16:19:17 elden kernel: Run /init as init process
+12月 24 16:20:53 elden kernel: Run /init as init process
+12月 24 16:21:09 elden kernel: Run /init as init process
+12月 24 16:22:45 elden kernel: Run /init as init process
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring dmesg zone 0xb3000000-0xb4ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring console zone 0xb5000000-0xb6ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: ignoring pmsg zone 0xb7000000-0xb7ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 24 16:23:04 elden kernel: ramoops b3000000.ramoops: every zone overlaps the initrd; ramoops disabled for this boot
+12月 24 16:23:04 elden kernel: Run /init as init process
+12月 24 16:24:40 elden kernel: Run /init as init process
+12月 24 16:24:53 elden kernel: Run /init as init process
+12月 24 16:48:50 elden kernel: Run /init as init process

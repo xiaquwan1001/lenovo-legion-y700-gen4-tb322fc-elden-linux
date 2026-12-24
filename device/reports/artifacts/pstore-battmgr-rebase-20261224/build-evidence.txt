@@ -1,0 +1,46 @@
+== date ==
+2026年 12月 24日 星期四 08:54:10 UTC
+== boot images ==
+a1de863f3e560d23bc35802cae888baf441d02dc50645ec62e628142df97822f  device/out/boot-elden-battmgr-base-20261224.img
+a6bf24e2eb8b64c788233cc9e78b76751a0376cd2777654a47cd128a331c249b  device/out/boot-elden-battmgr-v4-20261224.img
+73c7b75a04cc61516cc38ebe60c08359fbd65e5a6821f22acb5608f473389399  device/out/boot-elden-pstore-guard-20261224.img
+== battmgr qcom_battmgr.c base -> v4 diffstat ==
+insertions=27 deletions=2
+== base sha / v4 sha ==
+4b7bf471cbf5ff3d5ef6c2424a8c731d1e86bd6cf37122269d82917c78ee8c51  device/out/pstore-battmgr-rebase-20261224/build/qcom_battmgr.base.c
+a8991a59c234d26cac6a3eeef5b78dfef387836e3990adfb59fd7a57a67176f9  device/out/pstore-battmgr-rebase-20261224/build/qcom_battmgr.v4.c
+== pstore worktree diffstat (patches + test DT) ==
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts |  10 +-
+ fs/pstore/ram.c                                  | 114 ++++++++++++++++++-----
+ include/linux/initrd.h                           |   7 ++
+ init/initramfs.c                                 |  28 ++++++
+ 4 files changed, 130 insertions(+), 29 deletions(-)
+== pstore patch files sha256 ==
+64092772014b54dec5ba1b6f9a710f1cb44e2282a3b14d03ad5e66a98df3caa6  kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/0001-init-initrd-add-initrd_phys_range.patch
+5eb29fd55f7070b601a786f43b989df0615f919124bee94910031ef88d1ad7c2  kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+ae1ac9762b7318accae86c9609f60296515efa95953a00389c3bdc7c77312a40  kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/torvalds-master/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+== manifests ==
+-- device/reports/artifacts/pstore-battmgr-rebase-20261224/boot-elden-battmgr-base-20261224.manifest
+version=battmgr-base-20261224
+image_sha256=a1de863f3e560d23bc35802cae888baf441d02dc50645ec62e628142df97822f
+kernel_uts=Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty
+kernel_sha256=97686688ac053d6671094d973b9ab6ceb5e07138f4569379fa92029db0722e22
+dtb_sha256=0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+ramdisk_sha256=3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+kernel_git_head=0c176e8fd5eb6304e975854607310126b944803b
+-- device/reports/artifacts/pstore-battmgr-rebase-20261224/boot-elden-battmgr-v4-20261224.manifest
+version=battmgr-v4-20261224
+image_sha256=a6bf24e2eb8b64c788233cc9e78b76751a0376cd2777654a47cd128a331c249b
+kernel_uts=Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty
+kernel_sha256=c2e7bd0d77f17e03c5bf0b219c2286593ca9f59ac71653b7cc89af468552ffc0
+dtb_sha256=0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+ramdisk_sha256=3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+kernel_git_head=0c176e8fd5eb6304e975854607310126b944803b
+-- device/reports/artifacts/pstore-battmgr-rebase-20261224/boot-elden-pstore-guard-20261224.manifest
+version=pstore-guard-20261224
+image_sha256=73c7b75a04cc61516cc38ebe60c08359fbd65e5a6821f22acb5608f473389399
+kernel_uts=Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty
+kernel_sha256=4b2c27da704bbc9827408351276a146cbb0bbcde8cabfe28997af2075c06e9db
+dtb_sha256=0813077f0e74d84ee3a7599bb89f1cd8198dfb9c01b1f7491ccbfad9d158e6a0
+ramdisk_sha256=3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+kernel_git_head=0c176e8fd5eb6304e975854607310126b944803b

@@ -1,0 +1,273 @@
+== DATE ==
+2026年 12月 24日 星期四 08:04:41 UTC
+up 4 hours, 26 minutes
+== UNAME ==
+Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+== CMDLINE ==
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+== QBOOTCTL ==
+Active slot: _b
+== SLOTS sysfs ==
+lrwxrwxrwx 1 root root 11 12月24日 11:35 boot_a -> ../../sde12
+lrwxrwxrwx 1 root root 11 12月24日 11:35 boot_b -> ../../sde45
+lrwxrwxrwx 1 root root 11 12月24日 11:35 dtbo_a -> ../../sde16
+lrwxrwxrwx 1 root root 11 12月24日 11:35 dtbo_b -> ../../sde49
+lrwxrwxrwx 1 root root 11 12月24日 11:35 init_boot_a -> ../../sde27
+lrwxrwxrwx 1 root root 11 12月24日 11:35 init_boot_b -> ../../sde59
+lrwxrwxrwx 1 root root 11 12月24日 11:35 linux17 -> ../../sda17
+lrwxrwxrwx 1 root root 11 12月24日 11:35 vbmeta_a -> ../../sde15
+lrwxrwxrwx 1 root root 11 12月24日 11:35 vbmeta_b -> ../../sde48
+lrwxrwxrwx 1 root root 11 12月24日 11:35 vbmeta_system_a -> ../../sda11
+lrwxrwxrwx 1 root root 11 12月24日 11:35 vbmeta_system_b -> ../../sda12
+lrwxrwxrwx 1 root root 11 12月24日 11:35 vendor_boot_a -> ../../sde22
+lrwxrwxrwx 1 root root 11 12月24日 11:35 vendor_boot_b -> ../../sde55
+== PARTITIONS ==
+   7       14       6616 loop14
+   7       30       5920 loop30
+   7        8        264 loop8
+   7       19       4068 loop19
+   7       20       8680 loop20
+   7       23        880 loop23
+   7       22      28232 loop22
+   7       21      38228 loop21
+   7       31       6852 loop31
+   7       33      26064 loop33
+   7       13       1380 loop13
+   7       18       5380 loop18
+   7       24       6080 loop24
+   7       17      22524 loop17
+   7       35      19028 loop35
+   7       36        268 loop36
+   7       34      31312 loop34
+   7       42      26344 loop42
+   7       41      23808 loop41
+   7       40        372 loop40
+   7       39      16992 loop39
+   7       37       5704 loop37
+   7       43      24252 loop43
+   7       32       4956 loop32
+   7       45       4444 loop45
+   7       44        404 loop44
+   7       38        676 loop38
+   7       46      38420 loop46
+   7       47       2432 loop47
+   7       48       7784 loop48
+== BOOT DIR ==
+总计 8
+drwxr-xr-x  2 root root 4096 2026年 5月31日 .
+drwxr-xr-x 18 root root 4096 12月19日 19:08 ..
+== FIRMWARE EFI ==
+ls: 无法访问 '/sys/firmware/efi': 没有那个文件或目录
+== POWER SUPPLY ==
+-- /sys/class/power_supply/qcom-battmgr-bat
+capacity
+charge_control_end_threshold
+charge_control_start_threshold
+charge_counter
+charge_full
+charge_full_design
+charge_type
+current_now
+cycle_count
+device
+extensions
+health
+hwmon54
+internal_resistance
+model_name
+of_node
+power
+present
+state_of_health
+status
+subsystem
+technology
+temp
+time_to_empty_avg
+time_to_full_avg
+type
+uevent
+voltage_max
+voltage_now
+voltage_ocv
+waiting_for_supplier
+wakeup8
+-- /sys/class/power_supply/qcom-battmgr-usb
+current_max
+current_now
+device
+extensions
+hwmon55
+input_current_limit
+of_node
+online
+power
+subsystem
+type
+uevent
+usb_type
+voltage_max
+voltage_now
+waiting_for_supplier
+wakeup9
+-- /sys/class/power_supply/qcom-battmgr-wls
+current_max
+current_now
+device
+extensions
+hwmon56
+of_node
+online
+power
+subsystem
+type
+uevent
+voltage_max
+voltage_now
+waiting_for_supplier
+wakeup10
+-- /sys/class/power_supply/ucsi-source-psy-pmic_glink.ucsi.01
+charge_type
+current_max
+current_now
+device
+extensions
+hwmon57
+of_node
+online
+power
+scope
+status
+subsystem
+type
+uevent
+usb_type
+voltage_max
+voltage_min
+voltage_now
+waiting_for_supplier
+wakeup17
+-- /sys/class/power_supply/ucsi-source-psy-pmic_glink.ucsi.02
+charge_type
+current_max
+current_now
+device
+extensions
+hwmon58
+of_node
+online
+power
+scope
+status
+subsystem
+type
+uevent
+usb_type
+voltage_max
+voltage_min
+voltage_now
+waiting_for_supplier
+wakeup18
+== BATT UEVENT ==
+OF_COMPATIBLE_0=qcom,sm8750-pmic-glink
+OF_COMPATIBLE_1=qcom,sm8550-pmic-glink
+OF_COMPATIBLE_2=qcom,pmic-glink
+OF_COMPATIBLE_N=3
+POWER_SUPPLY_NAME=qcom-battmgr-bat
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CHARGE_TYPE=Fast
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=249
+POWER_SUPPLY_VOLTAGE_MAX=4480000
+POWER_SUPPLY_VOLTAGE_NOW=4211000
+POWER_SUPPLY_VOLTAGE_OCV=4202538
+POWER_SUPPLY_CURRENT_NOW=74000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=7600000
+POWER_SUPPLY_CHARGE_FULL=6843000
+POWER_SUPPLY_CHARGE_COUNTER=5542830
+POWER_SUPPLY_CHARGE_CONTROL_START_THRESHOLD=70
+POWER_SUPPLY_CHARGE_CONTROL_END_THRESHOLD=80
+POWER_SUPPLY_CAPACITY=81
+POWER_SUPPLY_TEMP=357
+POWER_SUPPLY_TIME_TO_EMPTY_AVG=1984140
+POWER_SUPPLY_TIME_TO_FULL_AVG=0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_INTERNAL_RESISTANCE=54395
+POWER_SUPPLY_STATE_OF_HEALTH=40
+POWER_SUPPLY_MODEL_NAME=2195MAH_QRD_PAKALASKU1_2S_AVERAGED_MASTERSLAVE_SEPT26TH2023
+== BATT POWER_NOW ==
+ls: 无法访问 '/sys/class/power_supply/qcom-battmgr-bat/power_now': 没有那个文件或目录
+cat: /sys/class/power_supply/qcom-battmgr-bat/power_now: 没有那个文件或目录
+== RAMOOPS DTB ==
+总计 0
+-r--r--r-- 1 root root  4 12月24日 16:04 #address-cells
+drwxr-xr-x 2 root root  0 12月24日 16:04 adsp-mhi@82380000
+drwxr-xr-x 2 root root  0 12月24日 16:04 adsp-rpc-remote-heap
+drwxr-xr-x 2 root root  0 12月24日 16:04 adspslpi@9ee00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 aop-cmd-db@81c60000
+drwxr-xr-x 2 root root  0 12月24日 16:04 aop-image@81c00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 aop-tme-uefi-merged@81c80000
+drwxr-xr-x 2 root root  0 12月24日 16:04 camera-2@9bb00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 camera@9b300000
+drwxr-xr-x 2 root root  0 12月24日 16:04 cdsp@9d200000
+drwxr-xr-x 2 root root  0 12月24日 16:04 cpucp@81200000
+drwxr-xr-x 2 root root  0 12月24日 16:04 cpucp-scandump@82000000
+drwxr-xr-x 2 root root  0 12月24日 16:04 cpusys-vm-mem@80e00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 cvp@9cb00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 dsm-partition-1@84a00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 dsm-partition-2@89300000
+drwxr-xr-x 2 root root  0 12月24日 16:04 global-sync@82600000
+drwxr-xr-x 2 root root  0 12月24日 16:04 gpu-micro-code@9b09a000
+drwxr-xr-x 2 root root  0 12月24日 16:04 gunyah-hyp@80000000
+drwxr-xr-x 2 root root  0 12月24日 16:04 hwfence-shbuf@d4e23000
+drwxr-xr-x 2 root root  0 12月24日 16:04 ipa-fw@9b080000
+drwxr-xr-x 2 root root  0 12月24日 16:04 ipa-gsi@9b090000
+drwxr-xr-x 2 root root  0 12月24日 16:04 llcc-lpi@ff800000
+drwxr-xr-x 2 root root  0 12月24日 16:04 mpss@8ba00000
+-r--r--r-- 1 root root 16 12月24日 16:04 name
+drwxr-xr-x 2 root root  0 12月24日 16:04 oem-vm@f7c00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 pdp-ns-shared@81f00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 pmic-minii-dump@823e0000
+drwxr-xr-x 2 root root  0 12月24日 16:04 pvmfw@824a0000
+drwxr-xr-x 2 root root  0 12月24日 16:04 q6-adsp-dtb@9ed80000
+drwxr-xr-x 2 root root  0 12月24日 16:04 q6-cdsp-dtb@9eb00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 q6-mpss-dtb@9b000000
+drwxr-xr-x 2 root root  0 12月24日 16:04 qdss@82800000
+drwxr-xr-x 2 root root  0 12月24日 16:04 ramoops@c2000000
+-r--r--r-- 1 root root  0 12月24日 16:04 ranges
+-r--r--r-- 1 root root  4 12月24日 16:04 #size-cells
+drwxr-xr-x 2 root root  0 12月24日 16:04 smem@81d00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 soccp@9ec00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 soccp-sdi@823a0000
+drwxr-xr-x 2 root root  0 12月24日 16:04 splash_region
+drwxr-xr-x 2 root root  0 12月24日 16:04 spss@9b0a0000
+drwxr-xr-x 2 root root  0 12月24日 16:04 spu-modem-shared@9b2c0000
+drwxr-xr-x 2 root root  0 12月24日 16:04 spu-tz-shared@9b280000
+drwxr-xr-x 2 root root  0 12月24日 16:04 trust-ui-vm@f3800000
+drwxr-xr-x 2 root root  0 12月24日 16:04 tz-merged@d8000000
+drwxr-xr-x 2 root root  0 12月24日 16:04 tz-stat@82700000
+drwxr-xr-x 2 root root  0 12月24日 16:04 video@9c300000
+drwxr-xr-x 2 root root  0 12月24日 16:04 xbl-dtlog@81a00000
+drwxr-xr-x 2 root root  0 12月24日 16:04 xbl-ramdump@b8000000
+总计 0
+-r--r--r-- 1 root root  8 12月24日 16:04 compatible
+-r--r--r-- 1 root root  4 12月24日 16:04 console-size
+-r--r--r-- 1 root root  8 12月24日 16:04 name
+-r--r--r-- 1 root root  0 12月24日 16:04 no-map
+-r--r--r-- 1 root root  4 12月24日 16:04 pmsg-size
+-r--r--r-- 1 root root  4 12月24日 16:04 record-size
+-r--r--r-- 1 root root 16 12月24日 16:04 reg
+-r--r--r-- 1 root root  9 12月24日 16:04 status
+== DMESG RAMOOPS ==
+== MODULES ==
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g3ea99c8493cb
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g688cf9119907
+== PROCS ==
+1
+1
+== SYSTEMD ==
+running

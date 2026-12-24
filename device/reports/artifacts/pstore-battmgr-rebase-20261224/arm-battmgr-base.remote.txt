@@ -1,0 +1,142 @@
+UTC=2026-12-24T08:20:52Z
+UNAME=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty
+UNAME_A=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty #1 SMP PREEMPT Thu Dec 24 16:14:40 CST 2026 aarch64 GNU/Linux
+VERSION=Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Thu Dec 24 16:14:40 CST 2026
+BOOT_ID=84f9c00e-2821-4e27-938a-018a2ae1846c
+UPTIME=105
+CMDLINE=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1
+-- power_supply dirs --
+qcom-battmgr-bat
+qcom-battmgr-usb
+qcom-battmgr-wls
+-- qcom-battmgr-bat files --
+capacity
+charge_control_end_threshold
+charge_control_start_threshold
+charge_counter
+charge_full
+charge_full_design
+charge_type
+current_now
+cycle_count
+device
+extensions
+health
+hwmon54
+internal_resistance
+model_name
+of_node
+power
+power_now
+present
+state_of_health
+status
+subsystem
+technology
+temp
+time_to_empty_avg
+time_to_full_avg
+type
+uevent
+voltage_max
+voltage_now
+voltage_ocv
+waiting_for_supplier
+wakeup8
+-- qcom-battmgr-bat power_now --
+POWER_NOW_PRESENT=1 value=111077708
+-- qcom-battmgr-bat uevent --
+DEVTYPE=power_supply
+OF_NAME=pmic-glink
+OF_FULLNAME=/pmic-glink
+OF_COMPATIBLE_0=qcom,sm8750-pmic-glink
+OF_COMPATIBLE_1=qcom,sm8550-pmic-glink
+OF_COMPATIBLE_2=qcom,pmic-glink
+OF_COMPATIBLE_N=3
+POWER_SUPPLY_NAME=qcom-battmgr-bat
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CHARGE_TYPE=Fast
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=249
+POWER_SUPPLY_VOLTAGE_MAX=4480000
+POWER_SUPPLY_VOLTAGE_NOW=4184000
+POWER_SUPPLY_VOLTAGE_OCV=4173914
+POWER_SUPPLY_CURRENT_NOW=451000
+POWER_SUPPLY_POWER_NOW=111077708
+POWER_SUPPLY_CHARGE_COUNTER=5405970
+POWER_SUPPLY_CHARGE_CONTROL_START_THRESHOLD=70
+POWER_SUPPLY_CHARGE_CONTROL_END_THRESHOLD=80
+POWER_SUPPLY_CAPACITY=79
+POWER_SUPPLY_TEMP=357
+POWER_SUPPLY_TIME_TO_EMPTY_AVG=43380
+POWER_SUPPLY_TIME_TO_FULL_AVG=0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_INTERNAL_RESISTANCE=58509
+POWER_SUPPLY_STATE_OF_HEALTH=40
+POWER_SUPPLY_MODEL_NAME=2195MAH_QRD_PAKALASKU1_2S_AVERAGED_MASTERSLAVE_SEPT26TH2023
+-- qcom-battmgr-bat key props --
+status=Charging
+capacity=79
+current_now=451000
+voltage_now=4184000
+charge_control_start_threshold=70
+charge_control_end_threshold=80
+charge_counter=5405970
+charge_full=cat: /sys/class/power_supply/qcom-battmgr-bat/charge_full: 没有可用的数据
+-- bat device driver --
+qcom_battmgr.pmic_glink_power_supply
+-- dmesg battmgr/pmic --
+[    0.053427] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053436] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43
+[    0.053509] [      T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053516] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053527] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.053615] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.053629] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.053637] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42
+[    0.053644] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.053792] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.690050] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.690080] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    3.932963] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    4.017179] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@1
+[    4.017197] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+[   18.406707] [     T98] auxiliary pmic_glink.altmode.0: deferred probe pending: pmic_glink_altmode.pmic_glink_altmode: failed to acquire mode-switch for port: 0
+-- journal bat ramoops/initrd --
+12月 24 16:19:17 elden kernel: Unpacking initramfs...
+12月 24 16:19:17 elden kernel: Freeing initrd memory: 63080K
+12月 24 16:19:17 elden unknown: [init] root fs type=tmpfs on_initramfs=1
+12月 24 16:19:17 elden unknown: [init] root fs type=ext2/ext3 on_initramfs=0
+-- chosen initrd --
+INITRD_START_HEX=00000000b4264000
+INITRD_END_HEX=00000000b7ffe5e1
+-- ramoops dt node --
+/proc/device-tree/reserved-memory/ramoops@c2000000
+NODE=/proc/device-tree/reserved-memory/ramoops@c2000000
+status=64697361626c656400
+reg=00000000c20000000000000000400000
+record-size=00100000
+console-size=00200000
+pmsg-size=00100000
+-- pstore params --
+console_size=4096
+dump_oops=-1
+ecc=0
+ftrace_size=4096
+max_reason=-1
+mem_address=0
+mem_name=(null)
+mem_size=0
+mem_type=0
+pmsg_size=4096
+record_size=4096
+-- fs pstore --
+总计 0
+drwxr-x---  2 root root 0 12月17日 23:53 .
+drwxr-xr-x 11 root root 0 1970年 1月 9日 ..
+-- systemd --
+starting
+-- failed units --

@@ -1,0 +1,15 @@
+== current ==
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+c34dab08-08fe-47d5-b41b-f9c5c62f69b9
+19
+== journal -b -1 (previous boot) ==
+12月 24 16:24:53 elden kernel: Unpacking initramfs...
+12月 24 16:24:53 elden kernel: Freeing initrd memory: 63080K
+12月 24 16:24:53 elden kernel: Run /init as init process
+== boot -1 id ==
+ -2 5c74eb8d27e747b09bb6203dd7fc9ee9 Thu 2026-12-24 16:24:40 CST Thu 2026-12-24 16:26:23 CST
+ -1 548c6dfc322a40c3960099d9c6630194 Thu 2026-12-24 16:24:53 CST Thu 2026-12-24 16:50:21 CST
+  0 c34dab0808fe47d5b41bf9c5c62f69b9 Thu 2026-12-24 16:48:50 CST Thu 2026-12-24 16:48:59 CST
+== slot ==
+Active slot: _b
+== failed ==
