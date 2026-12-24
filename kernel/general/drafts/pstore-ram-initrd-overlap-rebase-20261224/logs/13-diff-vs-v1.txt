@@ -1,0 +1,34 @@
+Diff between original v1 2026-11-16 patches and rebased 2026-12-24 patches
+(diff body from first `diff --git` to `-- `, ignoring `index` lines; disclosure block excluded).
+
+===== 0001-init-initrd-add-initrd_phys_range.patch =====
+--- old
++++ new
+@@ -10,8 +10,8 @@
+  /* starting block # of image */
+  extern int rd_image_start;
+  
+-@@ -19,9 +21,14 @@ extern void free_initrd_mem(unsigned long, unsigned long);
+- #ifdef CONFIG_BLK_DEV_INITRD
++@@ -21,9 +23,14 @@ extern void free_initrd_mem(unsigned long, unsigned long);
++ extern unsigned long initrd_mem_end;
+  extern void __init reserve_initrd_mem(void);
+  extern void wait_for_initramfs(void);
+ +extern bool initrd_phys_range(phys_addr_t *start, phys_addr_t *end);
+@@ -28,7 +28,7 @@
+ diff --git a/init/initramfs.c b/init/initramfs.c
+ --- a/init/initramfs.c
+ +++ b/init/initramfs.c
+-@@ -768,6 +768,34 @@ static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
++@@ -778,6 +778,34 @@ static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
+  	init_flush_fput();
+  }
+  
+
+===== 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch =====
+DIFF-BODY IDENTICAL
+
+Summary: code changes are byte-for-byte identical in 0002; 0001 keeps the same
+added lines, only the include/linux/initrd.h hunk context now follows the
+upstream `extern unsigned long initrd_mem_end;` declaration (added after v1)
+and hunk line numbers moved accordingly.

@@ -1,0 +1,85 @@
+# battmgr v4 rebase — 相对 v3 的差异与语义等价核对
+2026-12-24T10:31:55+08:00
+
+## unified diff: v3 -> fornext-v4
+--- /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch	2026-11-29 17:18:40.010651638 +0800
++++ /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch	2026-12-24 10:30:11.850715968 +0800
+@@ -1,7 +1,7 @@
+-From 480215d707b365a586f1b28dbdfa2b27fcc040a4 Mon Sep 17 00:00:00 2001
++From 53043487fd5c39c16fd8858f3895f10818f94cd3 Mon Sep 17 00:00:00 2001
+ From: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+ Date: Sun, 29 Nov 2026 16:09:12 +0800
+-Subject: [PATCH v3] power: supply: qcom_battmgr: do not report power_now on
++Subject: [PATCH v4] power: supply: qcom_battmgr: do not report power_now on
+  SM8750
+ 
+ The SM8750 QBG firmware fills BATT_POWER_NOW via its maximum-load updater
+@@ -34,18 +34,18 @@
+  1 file changed, 27 insertions(+), 2 deletions(-)
+ 
+ diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+-index 58e238e6fb2a1..21d33c06dbe42 100644
++index e8761aec932ff..a51b78d9bc8b4 100644
+ --- a/drivers/power/supply/qcom_battmgr.c
+ +++ b/drivers/power/supply/qcom_battmgr.c
+-@@ -24,6 +24,7 @@ enum qcom_battmgr_variant {
++@@ -23,6 +23,7 @@ enum qcom_battmgr_variant {
+  	QCOM_BATTMGR_SC8280XP,
+  	QCOM_BATTMGR_SM8350,
+  	QCOM_BATTMGR_SM8550,
+ +	QCOM_BATTMGR_SM8750,
++ 	QCOM_BATTMGR_TAOYAO,
+  	QCOM_BATTMGR_X1E80100,
+  };
+- 
+-@@ -917,9 +918,13 @@ static const enum power_supply_property sm8550_bat_props[] = {
++@@ -998,9 +999,13 @@ static const enum power_supply_property sm8550_bat_props[] = {
+  	POWER_SUPPLY_PROP_TIME_TO_EMPTY_AVG,
+  	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
+  	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
+@@ -60,7 +60,7 @@
+  };
+  
+  static const struct power_supply_desc sm8550_bat_psy_desc = {
+-@@ -932,6 +937,23 @@ static const struct power_supply_desc sm8550_bat_psy_desc = {
++@@ -1013,6 +1018,23 @@ static const struct power_supply_desc sm8550_bat_psy_desc = {
+  	.property_is_writeable = qcom_battmgr_bat_is_writeable,
+  };
+  
+@@ -84,15 +84,15 @@
+  static int qcom_battmgr_ac_get_property(struct power_supply *psy,
+  					enum power_supply_property psp,
+  					union power_supply_propval *val)
+-@@ -1644,6 +1666,7 @@ static const struct of_device_id qcom_battmgr_of_variants[] = {
++@@ -1785,6 +1807,7 @@ static const struct of_device_id qcom_battmgr_of_variants[] = {
+  	{ .compatible = "qcom,sc8180x-pmic-glink", .data = (void *)QCOM_BATTMGR_SC8280XP },
+  	{ .compatible = "qcom,sc8280xp-pmic-glink", .data = (void *)QCOM_BATTMGR_SC8280XP },
+  	{ .compatible = "qcom,sm8550-pmic-glink", .data = (void *)QCOM_BATTMGR_SM8550 },
+ +	{ .compatible = "qcom,sm8750-pmic-glink", .data = (void *)QCOM_BATTMGR_SM8750 },
+  	{ .compatible = "qcom,x1e80100-pmic-glink", .data = (void *)QCOM_BATTMGR_X1E80100 },
++ 	{ .compatible = "xiaomi,taoyao-pmic-glink", .data = (void *)QCOM_BATTMGR_TAOYAO },
+  	/* Unmatched devices falls back to QCOM_BATTMGR_SM8350 */
+- 	{}
+-@@ -1717,7 +1740,9 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
++@@ -1860,7 +1883,9 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+  			return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
+  					     "failed to register wireless charing power supply\n");
+  	} else {
+
+## unified diff: v3 -> master-v4
+--- /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch	2026-11-29 17:18:40.010651638 +0800
++++ /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/torvalds-master/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch	2026-12-24 10:30:11.851869322 +0800
+@@ -1,7 +1,7 @@
+-From 480215d707b365a586f1b28dbdfa2b27fcc040a4 Mon Sep 17 00:00:00 2001
++From f6bfa0417d59cbbd9ebb091eac25e3d6af018610 Mon Sep 17 00:00:00 2001
+ From: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+ Date: Sun, 29 Nov 2026 16:09:12 +0800
+-Subject: [PATCH v3] power: supply: qcom_battmgr: do not report power_now on
++Subject: [PATCH v4] power: supply: qcom_battmgr: do not report power_now on
+  SM8750
+ 
+ The SM8750 QBG firmware fills BATT_POWER_NOW via its maximum-load updater
+
+## 增删行对比（只看 diff --git 之后到邮件签名 '-- ' 之前的 +/- 行）
+fornext-v4: added lines identical=True (27), removed lines identical=True (2)
+master-v4: added lines identical=True (27), removed lines identical=True (2)

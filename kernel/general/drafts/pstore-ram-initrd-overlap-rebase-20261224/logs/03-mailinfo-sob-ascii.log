@@ -1,0 +1,21 @@
+Date: 2026-12-24T02:12:07Z
+
+== 0001-init-initrd-add-initrd_phys_range.patch
+$ git mailinfo /tmp/mi_msg /tmp/mi_patch < 0001-...patch
+Author: Qianhui Xu
+Email: xiaqinghuan@mail.ustc.edu.cn
+Subject: init: initrd: add initrd_phys_range()
+Date: Mon, 16 Nov 2026 10:54:58 +0800
+mailinfo_rc=0
+sob_count=1  (Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>)
+nonascii_lines=0
+
+== 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+$ git mailinfo /tmp/mi_msg /tmp/mi_patch < 0002-...patch
+Author: Qianhui Xu
+Email: xiaqinghuan@mail.ustc.edu.cn
+Subject: pstore/ram: skip zones overlapping the initrd
+Date: Mon, 16 Nov 2026 10:54:59 +0800
+mailinfo_rc=0
+sob_count=1  (Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>)
+nonascii_lines=0

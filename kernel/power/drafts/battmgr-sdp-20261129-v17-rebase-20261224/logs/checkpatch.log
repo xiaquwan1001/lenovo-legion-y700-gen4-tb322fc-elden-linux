@@ -1,0 +1,33 @@
+# battmgr v4 rebase — checkpatch --strict --no-tree 原始读数（空目录副本 patch 模式）
+2026-12-24T10:31:05+08:00
+checkpatch.pl: /tmp/bm-am-full/fornext/scripts/checkpatch.pl
+checkpatch.pl blob: b8b64f7201915b156fde14d996cee7a2e0f88689  (from for-next 0573359ca7a3 树 /tmp/bm-am-full/fornext)
+
+### 0001-fornext-v4.patch : perl /tmp/bm-am-full/fornext/scripts/checkpatch.pl --strict --no-tree 0001-fornext-v4.patch  （裸跑）
+total: 0 errors, 0 warnings, 0 checks, 61 lines checked
+
+0001-fornext-v4.patch has no obvious style problems and is ready for submission.
+rc=0
+
+### 0001-fornext-v4.patch : perl /tmp/bm-am-full/fornext/scripts/checkpatch.pl --strict --no-tree --ignore=UNKNOWN_COMMIT_ID 0001-fornext-v4.patch
+total: 0 errors, 0 warnings, 0 checks, 61 lines checked
+
+0001-fornext-v4.patch has no obvious style problems and is ready for submission.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+rc=0
+
+### 0002-master-v4.patch : perl /tmp/bm-am-full/fornext/scripts/checkpatch.pl --strict --no-tree 0002-master-v4.patch  （裸跑）
+total: 0 errors, 0 warnings, 0 checks, 61 lines checked
+
+0002-master-v4.patch has no obvious style problems and is ready for submission.
+rc=0
+
+### 0002-master-v4.patch : perl /tmp/bm-am-full/fornext/scripts/checkpatch.pl --strict --no-tree --ignore=UNKNOWN_COMMIT_ID 0002-master-v4.patch
+total: 0 errors, 0 warnings, 0 checks, 61 lines checked
+
+0002-master-v4.patch has no obvious style problems and is ready for submission.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+rc=0
+

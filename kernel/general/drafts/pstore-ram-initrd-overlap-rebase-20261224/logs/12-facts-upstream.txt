@@ -1,0 +1,19 @@
+Date: 2026-12-24T02:12:07Z (UTC, read-only network checks)
+
+SHAs (git ls-remote):
+  torvalds/linux master  = 8e6c3adc3a617e5bc13163945af4cbece30ee0f3
+  linux-next    master  = 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+
+curl -sSL https://git.kernel.org/pub/scm/linux/kernel/git/{torvalds/linux,next/linux-next}.git/plain/...
+  HTTP 200  19297 B  torvalds init/initramfs.c
+  HTTP 200  19297 B  linux-next init/initramfs.c
+  HTTP 200  26504 B  torvalds fs/pstore/ram.c
+  HTTP 200  26504 B  linux-next fs/pstore/ram.c
+
+grep counts:
+  torvalds init/initramfs.c initrd_phys_range = 0
+  linux-next init/initramfs.c initrd_phys_range = 0
+  torvalds fs/pstore/ram.c initrd = 0
+  linux-next fs/pstore/ram.c initrd = 0
+  torvalds include/linux/initrd.h initrd_mem_end = 1  (context line that made v1 0001 stale)
+  git grep initrd_phys_range in torvalds master worktree => no matches (rc=1)

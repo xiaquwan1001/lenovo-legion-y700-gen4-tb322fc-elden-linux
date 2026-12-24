@@ -33,6 +33,7 @@
 - 禁止在设备侧用 `pgrep -x`/`pkill -x` 判进程（busybox 语义相反）⇒ 用 `ps -eo comm | grep -cx <comm>`。
 - 禁止在归档 `.img` 上原地跑 `fsck.f2fs -l` 等改写工具 ⇒ 先复制副本再操作。
 - 禁止无设备证据写「已修复/已解决」；间歇性故障单次样本无效。
+- 禁止在仓根对 `.` 跑 `grep -rn`/`find`/`grep -rln`（会无差别扫进被忽略的 `kernel/cache/` 巨型树与 `device/out/`，子代理/会话实测多次 240s+ 卡死）⇒ 只查定向路径，或 `git grep ... -- ':!kernel/cache' ':!device/out'`；全树必须显式 `--exclude-dir={.git,out,cache,node_modules}`；因果链见 #953。
 - 禁止未备份就写分区/GPT/boot 槽/固件（先 dump 将覆盖分区 + GPT 双表 + 记回滚路径）；写后读回校验。
 - 禁止跨容量档复用 GPT 二进制 ⇒ 每单元现 dump 再手术。
 - 禁止用 `fastboot fetch` 备份（本机 ABL 不支持）⇒ 设备侧 `dd`/EDL 读回。

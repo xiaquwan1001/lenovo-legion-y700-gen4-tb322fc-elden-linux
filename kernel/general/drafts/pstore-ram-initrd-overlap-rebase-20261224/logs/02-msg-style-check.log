@@ -1,0 +1,26 @@
+Date: 2026-12-24T02:12:07Z
+Command:
+  python3 kernel/upstream/scripts/msg-style-check.py \
+    kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224
+rc=1
+
+== kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/0000-cover-letter.patch
+   subject: pstore/ram: refuse zones overlapping the initrd
+   长度: 正文 39 行(不含 1 行 trailer) / 最长行 74 列 / 9 段
+   RED: 段落 9 > 3
+== kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/0001-init-initrd-add-initrd_phys_range.patch
+   subject: init: initrd: add initrd_phys_range()
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   WARN: R1 diff 块注释连续 17 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: init/initramfs.c:65
+== kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+   subject: pstore/ram: skip zones overlapping the initrd
+   长度: 正文 17 行(不含 2 行 trailer) / 最长行 73 列 / 4 段
+   RED: 段落 4 > 3
+   WARN: R1 diff 块注释连续 17 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: fs/pstore/ram.c:54
+VERDICT: RED
+
+对照（同一脚本、同一规则，原 v1 目录 2026-11-16）：
+  0000-cover-letter.patch: 8 段 -> RED 段落 8 > 3
+  0001-...patch: WARN R1 块注释 17 行
+  0002-...patch: 4 段 -> RED 段落 4 > 3；WARN R1 块注释 17 行
+  => 红项沿用 v1 已投文本；本次 rebase 未改写 commit message 正文（只加 AI 披露）。

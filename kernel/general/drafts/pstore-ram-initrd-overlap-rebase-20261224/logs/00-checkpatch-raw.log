@@ -1,0 +1,40 @@
+Date: 2026-12-24T02:12:07Z
+Command:
+  TD=$(mktemp -d); cp 0001-*.patch 0002-*.patch "$TD"/
+  ( cd "$TD" && perl /tmp/linux-master/scripts/checkpatch.pl --strict --no-tree *.patch )
+rc=1  (0 errors; 0002 has 1 inherited WARNING + 1 CHECK, 0001 has 1 CHECK)
+
+--------------------------------------------
+0001-init-initrd-add-initrd_phys_range.patch
+--------------------------------------------
+CHECK: extern prototypes should be avoided in .h files
+#46: FILE: include/linux/initrd.h:26:
++extern bool initrd_phys_range(phys_addr_t *start, phys_addr_t *end);
+
+total: 0 errors, 0 warnings, 1 checks, 56 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0001-init-initrd-add-initrd_phys_range.patch has style problems, please review.
+-------------------------------------------------------
+0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+-------------------------------------------------------
+CHECK: Alignment should match open parenthesis
+#135: FILE: fs/pstore/ram.c:851:
++		err = ramoops_init_prz("pmsg", dev, cxt, &cxt->mprz, &paddr,
++					cxt->pmsg_size, 0);
+
+WARNING: LINUX_VERSION_CODE should be avoided, code should be for the version to which it is merged
+#156: FILE: fs/pstore/ram.c:866:
++					&cxt->max_ftrace_cnt, LINUX_VERSION_CODE,
+
+total: 0 errors, 1 warnings, 1 checks, 149 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+0002-pstore-ram-skip-zones-overlapping-the-initrd.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.

@@ -1,0 +1,49 @@
+# battmgr v4 rebase — mailinfo / SoB / ASCII 原始读数
+2026-12-24T10:31:06+08:00
+
+### fornext-v4 : /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+$ git mailinfo /tmp/mi-msg /tmp/mi-patch < patch
+Author: Xu Qianhui
+Email: xiaqinghuan@mail.ustc.edu.cn
+Subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+Date: Sun, 29 Nov 2026 16:09:12 +0800
+
+mailinfo rc=0
+--- decoded msg head ---
+The SM8750 QBG firmware fills BATT_POWER_NOW via its maximum-load updater
+instead of an instantaneous measurement: the property getter indexes
+context + 0x6a8 + 4 * property, so property 22 (BATT_POWER_NOW) reads the
+offset written by the maximum-load path.  Exposing that as power_now makes
+--- From / SoB ---
+2:From: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+31:Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+--- subject/author identity match ---
+MATCH: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+--- non-ASCII byte scan (LC_ALL=C grep -nP '[^\x00-\x7F]') ---
+none (pure ASCII)
+--- file(1) ---
+/home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch: Mailbox text, 1st line "From 53043487fd5c39c16fd8858f3895f10818f94cd3 Mon Sep 17 00:00:00 2001"
+
+### master-v4 : /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/torvalds-master/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+$ git mailinfo /tmp/mi-msg /tmp/mi-patch < patch
+Author: Xu Qianhui
+Email: xiaqinghuan@mail.ustc.edu.cn
+Subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+Date: Sun, 29 Nov 2026 16:09:12 +0800
+
+mailinfo rc=0
+--- decoded msg head ---
+The SM8750 QBG firmware fills BATT_POWER_NOW via its maximum-load updater
+instead of an instantaneous measurement: the property getter indexes
+context + 0x6a8 + 4 * property, so property 22 (BATT_POWER_NOW) reads the
+offset written by the maximum-load path.  Exposing that as power_now makes
+--- From / SoB ---
+2:From: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+31:Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+--- subject/author identity match ---
+MATCH: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+--- non-ASCII byte scan (LC_ALL=C grep -nP '[^\x00-\x7F]') ---
+none (pure ASCII)
+--- file(1) ---
+/home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/torvalds-master/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch: Mailbox text, 1st line "From f6bfa0417d59cbbd9ebb091eac25e3d6af018610 Mon Sep 17 00:00:00 2001"
+

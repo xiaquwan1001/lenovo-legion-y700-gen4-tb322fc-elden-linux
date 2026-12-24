@@ -1,0 +1,40 @@
+# battmgr v4 rebase — msg-style-check.py 原始读数
+2026-12-24T10:31:06+08:00
+script: kernel/upstream/scripts/msg-style-check.py
+
+### v3原件 : /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+== /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+   subject: power: supply: qcom_battmgr: do not report power_now on
+   长度: 正文 20 行(不含 2 行 trailer) / 最长行 75 列 / 6 段
+   RED: 段落 6 > 3
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Lenovo'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Y700'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'TB322FC'（灰区：仅作证据陈述）
+   WARN: R1 diff 块注释连续 7 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: drivers/power/supply/qcom_battmgr.c:67
+VERDICT: RED
+rc=1
+
+### fornext-v4 : /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+== /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+   subject: power: supply: qcom_battmgr: do not report power_now on
+   长度: 正文 20 行(不含 2 行 trailer) / 最长行 75 列 / 6 段
+   RED: 段落 6 > 3
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Lenovo'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Y700'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'TB322FC'（灰区：仅作证据陈述）
+   WARN: R1 diff 块注释连续 7 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: drivers/power/supply/qcom_battmgr.c:67
+VERDICT: RED
+rc=1
+
+### master-v4 : /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/torvalds-master/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+== /home/xuqianhui/y700-elden/kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/torvalds-master/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+   subject: power: supply: qcom_battmgr: do not report power_now on
+   长度: 正文 20 行(不含 2 行 trailer) / 最长行 75 列 / 6 段
+   RED: 段落 6 > 3
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Lenovo'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Y700'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'TB322FC'（灰区：仅作证据陈述）
+   WARN: R1 diff 块注释连续 7 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: drivers/power/supply/qcom_battmgr.c:67
+VERDICT: RED
+rc=1
+

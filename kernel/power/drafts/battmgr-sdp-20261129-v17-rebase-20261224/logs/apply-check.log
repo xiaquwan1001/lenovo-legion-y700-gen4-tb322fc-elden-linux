@@ -1,0 +1,119 @@
+# battmgr v4 rebase — git apply --check 原始读数
+2026-12-24T10:30:24+08:00
+git version 2.53.0
+GNU patch 2.8
+
+## 目标树上抓取（只读，不改树）
+### tree: /tmp/sre-ps
+commit 0573359ca7a313cfe272982d817e128af914aac5
+CommitDate: Mon Dec 7 20:48:21 2026 +0100
+Subject: power: supply: cw2217: Add support for Cellwise cw2217
+file size: 56502 bytes
+blob: e8761aec932ffd3da799d525c49443d3a7988229
+sparse entries: drivers/power/supply 
+
+### tree: /tmp/ln-recheck
+commit 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+CommitDate: Mon Dec 21 17:02:10 2026 +0000
+Subject: Add linux-next specific files for 20261221
+file size: 56486 bytes
+blob: 9015e735941de74702c219aa0bddfc384946ad02
+sparse entries: drivers/power/supply 
+
+### tree: /tmp/linux-master-check
+commit 8e6c3adc3a617e5bc13163945af4cbece30ee0f3
+CommitDate: Wed Dec 23 16:26:05 2026 -0800
+Subject: Merge tag 'asm-generic-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic
+file size: 51204 bytes
+blob: 58e238e6fb2a157c7c8b94ab10bcef90332df075
+sparse entries: 
+
+## v3 原件对照（背景：grep 现查）
+### v3 on /tmp/sre-ps
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+error: 在搜索：
+	QCOM_BATTMGR_SC8280XP,
+	QCOM_BATTMGR_SM8350,
+	QCOM_BATTMGR_SM8550,
+	QCOM_BATTMGR_X1E80100,
+};
+
+
+error: 打补丁失败：drivers/power/supply/qcom_battmgr.c:24
+error: drivers/power/supply/qcom_battmgr.c：补丁未应用
+rc=1
+
+### v3 on /tmp/ln-recheck
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+error: 在搜索：
+	QCOM_BATTMGR_SC8280XP,
+	QCOM_BATTMGR_SM8350,
+	QCOM_BATTMGR_SM8550,
+	QCOM_BATTMGR_X1E80100,
+};
+
+
+error: 打补丁失败：drivers/power/supply/qcom_battmgr.c:24
+error: drivers/power/supply/qcom_battmgr.c：补丁未应用
+rc=1
+
+### v3 on /tmp/linux-master-check
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+rc=0
+
+## 主补丁（for-next/linux-next 重基，[PATCH v4]）
+### fornext-v4 on /tmp/sre-ps
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+rc=0
+
+### fornext-v4 on /tmp/ln-recheck
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+rc=0
+
+### fornext-v4 on /tmp/linux-master-check
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+error: 在搜索：
+	QCOM_BATTMGR_SC8280XP,
+	QCOM_BATTMGR_SM8350,
+	QCOM_BATTMGR_SM8550,
+	QCOM_BATTMGR_TAOYAO,
+	QCOM_BATTMGR_X1E80100,
+};
+
+error: 打补丁失败：drivers/power/supply/qcom_battmgr.c:23
+error: drivers/power/supply/qcom_battmgr.c：补丁未应用
+rc=1
+
+## master 分树补丁（torvalds master 重基，[PATCH v4]）
+### master-v4 on /tmp/linux-master-check
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+rc=0
+
+### master-v4 on /tmp/sre-ps
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+error: 在搜索：
+	QCOM_BATTMGR_SC8280XP,
+	QCOM_BATTMGR_SM8350,
+	QCOM_BATTMGR_SM8550,
+	QCOM_BATTMGR_X1E80100,
+};
+
+
+error: 打补丁失败：drivers/power/supply/qcom_battmgr.c:24
+error: drivers/power/supply/qcom_battmgr.c：补丁未应用
+rc=1
+
+### master-v4 on /tmp/ln-recheck
+正在检查补丁 drivers/power/supply/qcom_battmgr.c...
+error: 在搜索：
+	QCOM_BATTMGR_SC8280XP,
+	QCOM_BATTMGR_SM8350,
+	QCOM_BATTMGR_SM8550,
+	QCOM_BATTMGR_X1E80100,
+};
+
+
+error: 打补丁失败：drivers/power/supply/qcom_battmgr.c:24
+error: drivers/power/supply/qcom_battmgr.c：补丁未应用
+rc=1
+

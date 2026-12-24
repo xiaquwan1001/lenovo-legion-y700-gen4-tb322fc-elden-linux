@@ -1,0 +1,18 @@
+Date: 2026-12-24T02:12:07Z
+Tree: /tmp/linux-master-am (= master 8e6c3adc3a61 + both rebased patches, git am --3way)
+Config: ARCH=arm64 defconfig + CONFIG_BLK_DEV_INITRD=y CONFIG_PSTORE=y CONFIG_PSTORE_RAM=y
+Toolchain: aarch64-linux-gnu-gcc 15.2.0-16ubuntu1; W=1
+
+Commands:
+  make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 defconfig
+  scripts/config --file /tmp/build-w1/.config -e PSTORE -e PSTORE_RAM -e PSTORE_CONSOLE -e BLK_DEV_INITRD
+  make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 olddefconfig
+  make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=/tmp/build-w1 W=1 fs/pstore/ram.o init/initramfs.o
+rc=0
+
+Tail:
+  CC      fs/pstore/ram.o
+  CC      init/initramfs.o
+make[1]: 离开目录“/tmp/build-w1”
+
+grep -ci warning /tmp/build-w1.log => 0

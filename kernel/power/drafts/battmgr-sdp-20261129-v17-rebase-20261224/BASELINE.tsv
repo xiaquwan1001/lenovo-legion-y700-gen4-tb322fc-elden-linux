@@ -1,0 +1,6 @@
+# battmgr-sdp-20261129-v17-rebase-20261224 的 pre-image 基线（2026-12-24 现查）。
+# 列：文件路径 <TAB> tree_ref@commit <TAB> blob sha <TAB> 文件字节数 <TAB> 用途
+# 所有 blob sha = `git -C <临时树> rev-parse <commit>:<path>`；字节数 = 该提交工作树文件实际大小。
+drivers/power/supply/qcom_battmgr.c	sre/linux-power-supply@for-next 0573359ca7a313cfe272982d817e128af914aac5	e8761aec932ffd3da799d525c49443d3a7988229	56502	主补丁（for-next）pre-image；主补丁对此树 git apply --check rc=0
+drivers/power/supply/qcom_battmgr.c	linux-next@master 742bc5bf1c12d4ca86de3d45fc3347781332dd54	9015e735941de74702c219aa0bddfc384946ad02	56486	主补丁（linux-next）pre-image；主补丁对此树 git apply --check rc=0
+drivers/power/supply/qcom_battmgr.c	torvalds@master 8e6c3adc3a617e5bc13163945af4cbece30ee0f3	58e238e6fb2a157c7c8b94ab10bcef90332df075	51204	master 分树补丁 pre-image（与 v3 pre-image 同 blob）；v3/master-v4 对此树 rc=0

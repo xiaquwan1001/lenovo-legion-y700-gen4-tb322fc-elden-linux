@@ -1,0 +1,63 @@
+# battmgr v4 rebase — git am --3way 原始读数
+2026-12-24T10:30:49+08:00
+
+## (1) for-next 整树副本 /tmp/bm-am-full/fornext（sparse 副本，已 sparse-checkout disable 后 reset 至 0573359ca7a3）
+base: 0573359ca7a313cfe272982d817e128af914aac5 power: supply: cw2217: Add support for Cellwise cw2217
+$ git am --3way <fornext-v4.patch>
+应用：power: supply: qcom_battmgr: do not report power_now on SM8750
+rc=0
+result: 151ab0d48d8cb2eae3bc9b787e76ca9562271cf9
+Author: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun Nov 29 16:09:12 2026 +0800
+Subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+ drivers/power/supply/qcom_battmgr.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
+
+## (2) linux-next 整树副本 /tmp/bm-am-full/next（742bc5bf1c12）
+base: 742bc5bf1c12d4ca86de3d45fc3347781332dd54 Add linux-next specific files for 20261221
+$ git am --3way <fornext-v4.patch>
+应用：power: supply: qcom_battmgr: do not report power_now on SM8750
+rc=0
+result: 8b67510304b619578003ef4b47f76ca020e64a00
+Author: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun Nov 29 16:09:12 2026 +0800
+Subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+ drivers/power/supply/qcom_battmgr.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
+
+## (3) torvalds master 整树副本 /tmp/bm-am-master-full（reset --hard 8e6c3adc3a61）
+base: 8e6c3adc3a617e5bc13163945af4cbece30ee0f3 Merge tag 'asm-generic-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic
+base blob: 58e238e6fb2a157c7c8b94ab10bcef90332df075
+$ git am --3way <master-v4.patch>
+应用：power: supply: qcom_battmgr: do not report power_now on SM8750
+rc=0
+result: 6167568accc8ef25ce4521e763a9e9e6a2708c6b
+Author: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun Nov 29 16:09:12 2026 +0800
+Subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+ drivers/power/supply/qcom_battmgr.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
+
+## (3b) torvalds master 最小仓库 /tmp/bm-am-master（精确 blob 58e238e6fb2a1，对照）
+base blob: 58e238e6fb2a157c7c8b94ab10bcef90332df075
+$ git am --3way <master-v4.patch>
+应用：power: supply: qcom_battmgr: do not report power_now on SM8750
+rc=0
+result: 807114d559e84294310c4937d942403c24997587
+Author: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun Nov 29 16:09:12 2026 +0800
+Subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+ drivers/power/supply/qcom_battmgr.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
+
+## (4) 反例：同一枚主补丁在 torvalds master 上 git am --3way（证明需分树）
+应用：power: supply: qcom_battmgr: do not report power_now on SM8750
+error: sha1 信息缺失或无效（drivers/power/supply/qcom_battmgr.c）。
+error: could not build fake ancestor
+hint: 用 'git am --show-current-patch=diff' 命令查看失败的补丁
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: 若要复原至原始分支并停止补丁操作，执行 "git am --abort"。
+hint: Disable this message with "git config set advice.mergeConflict false"
+打补丁失败于 0001 power: supply: qcom_battmgr: do not report power_now on SM8750
+rc=128
