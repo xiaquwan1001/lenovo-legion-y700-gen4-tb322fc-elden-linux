@@ -45,3 +45,4 @@
   - [07/11] 5fbffed93eaf · [08/11] 030a6c2827ee · [09/11] cbbc45b94f9d · [10/11] b858a59ef794 · [11/11] b0a1c8a5ad04
 - patchwork：alsa-devel 项目 v3 11/11 state=`accepted`（devicetree 列表侧 `handled-elsewhere`/0001 `changes-requested` 不作判据）。
 - 影响：v4 整包 11 枚（`kernel/audio/drafts/aw88461-v4-20261223/`）**作废，不得再发**；改为在已合入的 for-7.5 上重做增量（仅 03/11 的 Medium `aw88461_recover()` 失败路径补 `aw88461_down()`；08/11 Low 只是已合入提交信息表述，合入后不可改，记录不做）。
+- 增量备料指针（2026-12-24）：`kernel/audio/drafts/aw88461-v4-delta-20261224/`（单枚 `series/0001-*.patch`，Fixes `c3638c80c06f`，未发送）。

@@ -1,4 +1,5 @@
-# aw88461 v4 的 pre-image 基线（与 v3 相同，2026-12-23 生成）
+# ⛔ 2026-12-24：本目录 v4 整包 11 枚已作废，不得发送；增量备料见 ../aw88461-v4-delta-20261224/。
+# aw88461 v4 的 pre-image 基线（与 v3 相同，2026-12-23 生成；仅存档）
 #
 #   tree_ref = broonie/sound for-7.5 + 2f1e8c7f7cd3 (binding) + e316e097ee60 (codec)
 #   本地代理件 = ~/elden-cache/src/sound-for-7.5-f8943fa 的提交 f8943fa8851c

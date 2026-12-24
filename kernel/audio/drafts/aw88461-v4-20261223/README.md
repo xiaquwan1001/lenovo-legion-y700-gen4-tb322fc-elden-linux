@@ -1,10 +1,12 @@
-# aw88461 v4 —— 按 sashiko v3 评审整改的备料（待发，未发）
+# aw88461 v4 —— 按 sashiko v3 评审整改的备料（**整包已作废，不得发送**；增量见 `../aw88461-v4-delta-20261224/`）
 
 > **2026-12-24 状态变更（勿按旧文发整包）**：v3（本 v4 的基底）已于 2026-12-24T00:27:38Z 被 Mark Brown
 > 合入 `broonie/sound.git` for-7.5（11/11 commits `9227a99cd9ba..b0a1c8a5ad04`，证据见
-> `../aw88461-v3-20261221/SENT.md`）。因此本目录的 **v4 整包 11 枚已作废，不得投递**；应改为在 for-7.5 上
-> 重做增量：仅 03/11 Medium（`aw88461_recover()` 失败路径调 `aw88461_down()`，Fixes 已合入 commit `c3638c80c06f`）；
+> `../aw88461-v3-20261221/SENT.md`）。因此本目录的 **v4 整包 11 枚已作废，不得投递**；应改为在 for-7.5 已合入 v3
+> 状态上重做增量：仅 03/11 Medium（`aw88461_recover()` 失败路径调 `aw88461_down()`，Fixes 已合入 commit `c3638c80c06f`）；
 > 08/11 Low 仅提交信息表述，已合入不可改，记录不做。日位方面 12-24 的 `linux-sound` 7 天窗口也已满（v2 12-20 + v3 12-22）。
+> **增量备料已落在 `../aw88461-v4-delta-20261224/`**（只含 1 枚、基线 = for-7.5 v3 applied 状态，本地门见该目录 README）；
+> 本目录以下 2026-12-23 的待发文、本地门与上机读数为**作废整包的历史档案，不得据其发送**。
 
 
 > 状态（2026-12-23）：**待发（用户已批准进入待发；最早可发 2026-12-24T12:32Z；发送前仍需当日 upstream-gate check + send-gate check 与用户二次核对）**。
@@ -13,7 +15,7 @@
 > - `sashiko-outbox-284294@kernel.org`（2026-12-22T12:44:26Z，Re v3 03/11）：**[Medium]** 无 RSTN 时 `aw88461_recover()` 在 `aw88461_apply_seq()` 失败路径直接 `return -EIO`，未调 `aw88461_down()`，可能让功放保持上电。
 > - `sashiko-outbox-284290@kernel.org`（2026-12-22T12:43:36Z，Re v3 08/11）：**[Low]** 0008 提交信息误称非零 0xff sentinel 此前被静默丢弃；实际先前校验循环以 `-EINVAL` 拒绝，去掉后改为 `regmap_write` 中途 `-EIO`（仅提交信息表述问题）。
 
-## v4 相对 v3 的改动
+## v4 相对 v3 的改动（作废档案）
 
 | 评审 | 补丁 | 改动 |
 |---|---|---|
@@ -66,7 +68,7 @@ v3 实发原件保留在 `kernel/audio/drafts/aw88461-v3-20261221/`（含 `SENT.
 - 未证实 / **不做（无硬件）**：本机有 RSTN ⇒ v4 0003 无 RSTN probe/`recover()` 失败路径/无 RSTN shutdown
   **未覆盖，需无 RSTN 板 ⇒ 不做（无硬件）**（不改判 PASS）；软复位能否清 SYSST 粘滞位同 v3 **未证实**。
 
-## 待发与发前门（不自动发）
+## 待发与发前门（已作废，勿执行）
 
 - 同族 `family:aw88461-followup` 间隔 ≥2 天：v3 实发 `2026-12-22T12:32:13Z` ⇒ **最早 2026-12-24T12:32:13Z**（UTC）。
 - 发前必须：用户二次核对（`send-approval`/approve）→ `upstream-gate check` → 当天现跑 `send-gate.sh check`（rate 日层+族层）→ `request` → 用户 `approve` → `send --yes`。

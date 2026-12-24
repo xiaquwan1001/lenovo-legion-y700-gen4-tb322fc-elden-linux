@@ -111,3 +111,5 @@
 - pms !418 discussions：API 现查 15 条 discussions 中 9 条 resolvable **全部 resolved**，无未解决项（本轮未做额外 PUT）。
 - pms #26 链接评论：用户 2026-12-23 放行后已发 note `2974774`（2026-12-23T06:55:07Z，<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2974774>），回读正文 strip 相等；记录见 `phosh/reports/pms-26-link-comment-20261223.md`。
 - aw88461 v4：按 sashiko 284294(Medium)+284290(Low) 整改备料落 `kernel/audio/drafts/aw88461-v4-20261223/`（cover+11，HEAD `051f296d59e0`），本地门 G1/G2/G3/G5–G9 通过，上机回归 PASS（`kernel/audio/reports/aw88461-v4-device-test-20261223.md`）；**已备料/上机回归 PASS，待发（最早 2026-12-24T12:32:13Z，未发）**，taskboard 草稿任务 `t-20261223-0d4d3f`（due 2026-12-24）。
+
+> **2026-12-24 追记**：aw88461 v3 已合入 sound for-7.5（11/11）；上述 v4 整包 11 枚已作废不得发送，增量备料见 `kernel/audio/drafts/aw88461-v4-delta-20261224/`（1 枚，Fixes `c3638c80c06f`）。

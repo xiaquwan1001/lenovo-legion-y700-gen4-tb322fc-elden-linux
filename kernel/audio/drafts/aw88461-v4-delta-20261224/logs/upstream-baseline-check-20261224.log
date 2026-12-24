@@ -1,0 +1,6 @@
+live read-only upstream check (broonie/sound.git for-7.5), 2026-12-24
+url: https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/plain/sound/soc/codecs/aw88461.c?id=for-7.5
+downloaded sha1: d633d586da5c418ee89eae73640fe4b643b4f328
+git blob id: c695ac221e2576e49bea9efef8c06e0d0f97c301
+v3 HEAD aw88461.c blob id: c695ac221e2576e49bea9efef8c06e0d0f97c301
+cgit log for-7.5 contains: c3638c80c06fd97b76a7e87e4fb29a54ee4e3379 'ASoC: codecs: aw88461: support boards without an RSTN line'

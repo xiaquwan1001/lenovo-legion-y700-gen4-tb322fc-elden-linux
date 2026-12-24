@@ -1,0 +1,45 @@
+From dc91914ce2690131791173d47e44551e9d81ca8e Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 24 Dec 2026 09:10:00 +0800
+Subject: [PATCH] ASoC: codecs: aw88461: power down when recovery replay fails
+
+When the profile replay in aw88461_recover() fails, the function returns
+-EIO right after clearing amp->powered.  The amplifier can be left
+un-muted and powered, and a later stop returns early because the driver
+already marked it off.
+
+Call aw88461_down(amp, -EIO) on that path so the amplifier is muted, the
+transmitter is disabled, the volume is returned to mute, and the amplifier
+is powered down before the error is reported.
+
+Fixes: c3638c80c06f ("ASoC: codecs: aw88461: support boards without an RSTN line")
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+
+Applies on top of the aw88461 series merged into broonie/sound.git
+for-7.5; the affected code is in commit c3638c80c06f.
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line and verified every quoted claim against the
+tree; the design decisions and any errors are the author's.
+
+ sound/soc/codecs/aw88461.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+index c695ac221e25..4aef2cb455c1 100644
+--- a/sound/soc/codecs/aw88461.c
++++ b/sound/soc/codecs/aw88461.c
+@@ -204,7 +204,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
+ 	aw88461_hw_reset(amp);
+ 	amp->powered = false;
+ 	if (aw88461_apply_seq(amp))
+-		return -EIO;
++		return aw88461_down(amp, -EIO);
+ 	if (amp->i2sctrl1)
+ 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1_REG,
+ 				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
+-- 
+2.53.0
+

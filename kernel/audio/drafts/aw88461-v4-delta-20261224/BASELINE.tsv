@@ -1,0 +1,17 @@
+# aw88461 v4 delta 的 pre-image 基线（2026-12-24 生成）
+#
+# 本目录 = 单枚增量，叠在已合入 broonie/sound.git for-7.5 的 aw88461 v3 之后。
+#   v3 合入：2026-12-24T00:27:38Z Mark Brown，11/11 commits 9227a99cd9ba..b0a1c8a5ad04
+#   for-7.5 中 03/11 = c3638c80c06fd97b76a7e87e4fb29a54ee4e3379
+#     ("ASoC: codecs: aw88461: support boards without an RSTN line")
+#   上游当前 for-7.5 tip = 7a0582e0c1e80eb678743e3559af3a1bd5808bbc（只读 cgit plain 读取）
+#   本地等价基线 = kernel/cache/trees/active/aw88461-v3-20261221
+#                  HEAD bce179b6acdce7026a2fef5dec527b6325da8777
+#                  tree 1113c0a3494781281811f84b506680264011cd32（= v3 series 全部应用后的树）
+#   pre-image blob = c695ac221e2576e49bea9efef8c06e0d0f97c301
+#   post-image blob = 4aef2cb455c12f52847d19d81d09d7735607b341
+# 复现：
+#   git -C kernel/cache/trees/active/aw88461-v3-20261221 rev-parse HEAD:sound/soc/codecs/aw88461.c
+#   curl -sS 'https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/plain/sound/soc/codecs/aw88461.c?id=for-7.5' | git hash-object --stdin
+# 两条命令均得 c695ac221e2576e49bea9efef8c06e0d0f97c301（读数见 logs/upstream-baseline-check-20261224.log）。
+sound/soc/codecs/aw88461.c	broonie/sound.git@for-7.5 (v3 merged; 03/11=c3638c80c06f)	c695ac221e2576e49bea9efef8c06e0d0f97c301

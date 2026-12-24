@@ -1,0 +1,63 @@
+aw88461 v4 delta local gates — 2026-12-24T01:15Z
+host: Linux 7.0.0-56-generic
+patch: kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+patch sha256: 3f7c9a5ebe8db005f9e486ecf5db23c7a5bfc9c907c4c7f3301ae31c45eb14a3
+base worktree: kernel/cache/trees/active/aw88461-v3-20261221 @ bce179b6acdc (tree 1113c0a3494781281811f84b506680264011cd32)
+
+G1 checkpatch --strict --no-tree (empty dir copy, --ignore=UNKNOWN_COMMIT_ID):
+total: 0 errors, 0 warnings, 0 checks, 8 lines checked
+
+p.patch has no obvious style problems and is ready for submission.
+
+NOTE: Ignored message types: UNKNOWN_COMMIT_ID
+rc=0
+
+G1b bare checkpatch (without --ignore; expected unknown commit id locally):
+WARNING: Unknown commit id 'c3638c80c06f', maybe rebased or not pulled?
+#15: 
+Fixes: c3638c80c06f ("ASoC: codecs: aw88461: support boards without an RSTN line")
+
+total: 0 errors, 1 warnings, 0 checks, 8 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+p.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+rc=1
+
+G2 msg-style-check.py:
+== kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+   subject: ASoC: codecs: aw88461: power down when recovery replay fails
+   长度: 正文 7 行(不含 3 行 trailer) / 最长行 82 列 / 2 段
+   OK
+VERDICT: GREEN
+rc=0
+
+G3 Signed-off-by before first ---:
+count=1
+
+G4 non-ASCII bytes in patch:
+count=0
+
+G5 git mailinfo:
+Author: Qianhui Xu
+Email: xiaqinghuan@mail.ustc.edu.cn
+Subject: ASoC: codecs: aw88461: power down when recovery replay fails
+Date: Thu, 24 Dec 2026 09:10:00 +0800
+
+rc=0
+--- extracted msg ---
+When the profile replay in aw88461_recover() fails, the function returns
+-EIO right after clearing amp->powered.  The amplifier can be left
+un-muted and powered, and a later stop returns early because the driver
+already marked it off.
+
+Call aw88461_down(amp, -EIO) on that path so the amplifier is muted, the
+transmitter is disabled, the volume is returned to mute, and the amplifier
+is powered down before the error is reported.
+
+Fixes: c3638c80c06f ("ASoC: codecs: aw88461: support boards without an RSTN line")
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
