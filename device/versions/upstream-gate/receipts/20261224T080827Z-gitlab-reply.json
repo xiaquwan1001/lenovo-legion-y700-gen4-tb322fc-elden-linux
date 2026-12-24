@@ -1,0 +1,130 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-24T08:08:27Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "reply",
+ "repo": "hadess/iio-sensor-proxy",
+ "draft": "phosh/drafts/iio-sensor-proxy-upstream-20261224/issue-378-firmware-followup.md",
+ "draft_sha256": "21edb648cec0062d9923466cd552a29f5e1aa68ffd6c477bfa97e7f83c8a9bdc",
+ "inputs_sha256": "21edb648cec0062d9923466cd552a29f5e1aa68ffd6c477bfa97e7f83c8a9bdc",
+ "ttl_until": "2026-12-24T12:08:27Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 18,
+  "warn": 1,
+  "fail": 1,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "hadess/iio-sensor-proxy 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：iio-sensor-proxy: follow-up measurements on sampling interval"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：firmware sampling capability evidence for the one-shot/interval API gap"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing #378 thread and libssc/iio contract evidence in repo reports"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 29 条，选择贴入已有线：attach:https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/378"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（8 行 / 896 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "FAIL",
+   "msg": "缺证据锚点（file:line / 命令 / 测试数 / 真机读数 / URL 任一）"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "mail-style-audit.py 绿"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui (author)"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  }
+ ]
+}

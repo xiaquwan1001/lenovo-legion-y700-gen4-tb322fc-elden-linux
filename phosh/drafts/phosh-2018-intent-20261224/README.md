@@ -1,6 +1,6 @@
 # phosh!2018 P0：intent 驱动 claim/可见性 + 异步竞态/旧缓存修复（2026-12-24）
 
-> 状态：**已 push 到 fork branch/MR head `563876e6`；构建/单测 + 真机 P0 核心路径通过；MR 描述新草稿未发送（按用户要求先真机再考虑外发）**。
+> 状态：**已 push 到 fork branch/MR head `7da0e3d7`（含 P1）；P0/P1 离线 + 真机核心路径 PASS；MR !2018 描述已于 2026-12-24T08:09Z 更新为本文口径（外发记录见下）**。
 > 基线：`World/Phosh/phosh!2018` 远端 branch `rotation-suggestion` = `aed8d787`（2026-12-08）。
 > 本地提交：`563876e6`（父 `aed8d787`）；补丁 `0001-rotation-manager-drive-suggestion-claim-from-intent.patch`。
 > 本地工作树：`/tmp/phosh-2018-20261224`（`git@gitlab.gnome.org:xuqianhui1001/phosh.git` clone）。
@@ -28,12 +28,12 @@
 - 构建/单测：`bash phosh/scripts/build-phosh-fork-tests.sh /tmp/phosh-2018-20261224` → rc=0；ninja `[993/993]`；`rotate-button-geometry OK`、`rotation-suggestion OK`（2/2，Fail 0）；`RESULT: PASS`；日志 `/tmp/phosh-2018-build.log`（无 warning/error 行）。
 - `git diff --check` rc=0；改动 6 文件 +199/−66（`src/rotate-button.c` `src/rotation-manager.c` `src/rotation-manager.h` `src/rotation-suggestion.c` `src/rotation-suggestion.h` `tests/test-rotation-suggestion.c`）。
 - 真机（2026-12-24，见 `phosh/reports/phosh-2018-intent-device-test-20261224.md`）：临时部署 P0 件 `ff4d7ea6…` 到设备，实测 hold 300.4–300.5 ms / expire 5.002–5.008 s、inhibit 在 suggest 释放+清建议且不改 mode、sensor 档忽略 inhibit、orientation-lock/blank 立即 Release、在飞 Claim 翻转被 `Ignoring stale claim result` 丢弃且无泄漏、未锁屏按钮 154×154 px 可见、锁屏默认仍 claim/建议但按钮被遮挡；测试后已恢复原版 phosh `8f6dc44b…` 并撤 divert/hold/debug env。
-- 未做：物理旋转机身触发的 orientation 变化/抖动/翻转（需人工）、按钮点击 tap；MR 描述未发。
+- 物理旋转机身触发（left-up/right-up/bottom-up 与按钮 tap）已补测 PASS（见 §6）；偶发方向滞后未归因（§6.3）。
 
 ## 待用户/后续确认
 
-1. MR 描述更新草稿在 `phosh/drafts/phosh-2018-intent-20261224/mr-description.md`（intent 口径），**未发送**；待用户确认后再改 MR 描述/回帖。
-2. 默认 `suggestion-inhibited=FALSE` 真机实测：锁屏仍 claim 传感器并跑建议定时器，但按钮被锁屏层遮挡不可见（报告 §2 #11）；若想默认锁屏省电/不提示，需要 shell 策略层接一个输入源（例如 shell-state→inhibited），不要写回 core 硬编码。
+1. MR 描述已按 `phosh/drafts/phosh-2018-intent-20261224/mr-description.md` 更新到 !2018（2026-12-24T08:09:49Z，upstream-gate rc=0，receipt `receipt-mr2018.json`，回读与草稿一致 remote 1199B/local 1200B；records.tsv 已落账）。
+2. 默认锁屏策略留给上游 guido 裁定；本仓只列设想方案：`phosh/drafts/phosh-2018-intent-20261224/lockscreen-policy-options.md`（A 保持默认 FALSE / B shell 锁屏置 inhibited / C 不推荐）。
 3. 后续：① 人工物理旋转补测 orientation 变化/抖动翻转；② 独占横屏全屏 app 前台由 shell/activity 层计算 `suggestion-inhibited`：**P1 已接线（commit `7da0e3d7`，见下 §P1），真机核心路径已 PASS（2026-12-24）**；③ iio 3.9-1 同 tick Claim+Release 可挂 25 s 超时（已观察未归因）。
 
 ## P1（2026-12-24 离线）：shell 层接 `suggestion-inhibited`

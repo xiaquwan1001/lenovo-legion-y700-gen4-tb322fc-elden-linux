@@ -1,13 +1,13 @@
 # hexagonrpc PR #31 重构：外发 review/PR 草稿与用户决策记录（2026-12-24）
 
-- 状态：**草稿，未发布**（不发上游评论、不投递；上机证据与 whiteout 结论已回填，外发前由用户确认）
+- 状态：**已外发**（PR #31 comment 2026-12-24T08:10Z，实际正文见 `hexagonrpc-pr31-comment-20261224.md`；gate rc=0、回读一致）
 - 工作树：`/tmp/hexagonrpc-pr31-refactor`（HEAD `72e90cba72cf75ec2dd35308dfe5fae439482894`，基线 `3702396`）
 - 补丁：`kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/`（full-series 16 枚 / incremental 8 枚）
 - B 备料：`kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/variant-b-deferred-truncate/`
 - 上机备料与结果：`kernel/sensors/reports/artifacts/hexagonrpc-pr31-refactor-20261224/`（`runs/20261224T113421`、`runs/20261224T113517`）
 - 报告：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261223.md`、`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md`
 
-## 1. 英文可外发 comment / PR 说明草稿（未发布）
+## 1. 英文可外发 comment / PR 说明草稿（已压缩实发，正文见 `hexagonrpc-pr31-comment-20261224.md`；本长稿留档）
 
 > Draft for upstream. No greeting/meta text; on-device results (TB322FC) have been filled in.
 
@@ -83,4 +83,4 @@ What changed:
 - [ ] listener 错误 outbuf 形态：真机 attach 未触发异常，未做畸形 RPC 专项测试。
 - [ ] 维护者确认 `w` 语义（A vs B）以及 `registry/registry` 作为目录的既有形态。
 - [ ] release 交叉构建遗留 warning（2 条 `test_overlay.c` `-Wstringop-truncation`，见 20261224 报告）是否清理。
-- [ ] 外发前按用户确认，将本文件 §1 压缩成实际 PR comment/cover。
+- [x] 外发前按用户确认，将本文件 §1 压缩成实际 PR comment/cover——已发 `https://github.com/linux-msm/hexagonrpc/pull/31#issuecomment-8026085275`（2026-12-24T08:10Z，正文 sha 与回读一致，receipt `receipt-hexagonrpc-pr31-comment.json`，records.tsv 已落账）。

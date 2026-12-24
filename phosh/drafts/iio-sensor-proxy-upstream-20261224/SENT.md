@@ -10,3 +10,12 @@
 - 门禁 receipt：`receipt-378.json`、`receipt-383.json`（rc=0；20 PASS / 1 WARN(U10) / 0 FAIL / 0 SKIP；TTL 2026-12-24T06:21:17Z；发帖前 `upstream-gate verify` PASS）。
 - 已用 `upstream-gate record` 写入 `device/versions/upstream-gate/records.tsv`（两行，url 见上）。
 - 未发自动 Release / 锁屏自动释放建议；未新开 issue/MR。
+
+## 追加：issue #378 固件实测补充（2026-12-24T08:10Z，用户批准）
+
+| 落点 | Note ID | 时间 | URL | 草稿 sha256 | 回读 |
+|---|---|---|---|---|---|
+| issue #378 固件 rate/on-change 实测补充 | `3876521` | 2026-12-24T08:10:03Z | https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/issues/378#note_3876521 | `a3f69db4d26ea51daec804396abca`（见 records.tsv 全值） | GET `/issues/378/notes/3876521`：stripped 与草稿一致（915 B） |
+
+- 门禁 receipt：`receipt-378-firmware-followup.json`（rc=0，20 PASS/1 WARN(U10 SoB)/0 FAIL/0 SKIP）；`records.tsv` 已用 `upstream-gate record` 落账。
+- 草稿：`issue-378-firmware-followup.md`（8 行/896 字符；仅实证读数，未断言固件内部原因）。
