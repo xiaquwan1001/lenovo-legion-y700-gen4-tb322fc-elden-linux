@@ -10,7 +10,7 @@
 | iio-sensor-proxy / libssc 采样率与 on-change | **已上机**（设备结论明确） | accel 固件 attributes continuous/25 Hz；请求 5/1 Hz 实测仍 ≈25 Hz；请求 100 Hz 实测 99.68 Hz 但回执仍打 25 Hz；on-change 返回 Message 130 `0803`、0 测量、`open_sync` 挂起 rc=124；ALS 自然 on-change 无事件同样 0 测量 | ① Message 130/`0803` 语义解码（researcher，t-20261224-5b1709）；② 快速 Claim+Release 25 s 超时归因（researcher，t-20261224-b570a3）；③ libssc 可配 rate/stream-type 能力缺口是否上游化 |
 | iio-sensor-proxy 上游评论 | **已外发** | #378 note `3876319` + 固件补充 `3876521`、!383 note `3876321`；门禁 rc=0 | 等上游回复；无外发待办 |
 | pms !418 a11y 复验 v3 | **已上机**（5/5 PASS） | ②④⑤⑧ + `dpkg -V` 全 PASS；标题两行墨迹 `137–182 / 193–230`，`Gtk-CRITICAL=0`；Reset 点击写回 `force-adaptive=@as []` | 等 guidog 复核；MR 已开 Draft |
-| App 网格首滑抖动 A/B | **已上机**（组合包收敛；单枚归因未证实） | 组合包（!2007 + #607/!2022）首滑 DRM vblank max gap 90.9–97.0 ms → 30.3 ms，gaps>25 ms 3–4 → 1（两轮一致） | 单枚隔离/人眼复核（worker 进行中）；等 phosh 0.60 退役本地回移件 |
+| App 网格首滑抖动 A/B | **已上机**（单枚隔离完成，n=3/臂） | 组合 max gap 中位 24.2ms（18.2–36.4）；仅 !2007 84.8ms（18.2–90.9）；仅 #607 24.2ms（24.2–187.9）；base 242.4ms（66.7–363.6）；恢复原版 sha `8f6dc44b` | 无录屏/人眼复核（未证实）；等 phosh 0.60 退役本地回移件 |
 | phosh !2005 power save | 上游已合入（2026-12-23 marge-bot `75412416`） | 设备包仍 0.59.0-1+b1 未含 | phosh>=0.60 后撤本地回移补丁 |
 
 ## 1. 原始报告与证据指针
@@ -24,5 +24,5 @@
 ## 2. 待下一轮测试 / 子代理调研
 
 1. **上游待裁**：默认锁屏策略留给 guido；本仓只列设想方案（`phosh/drafts/phosh-2018-intent-20261224/lockscreen-policy-options.md`，t-20261224-a5be76）。
-2. **子代理调研（进行中）**：① iio 3.9-1 同 tick Claim+Release 可挂 25 s（t-20261224-b570a3）；② Message 130 `0803`/`0802` 语义与固件 rate/stream-type 能力及上游化缺口（t-20261224-5b1709）。
-3. **待真机验证（worker 进行中）**：App 网格抖动单枚补丁隔离/人眼复核（未证实）。
+2. **调研已完成**：① iio 3.9-1 同 tick Claim+Release 25 s 超时已定位到 3.9 延迟应答数组未排空（t-20261224-b570a3）；② Message 130 解码=`SNS_STD_ERROR_EVENT`（0803 INVALID_TYPE / 0802 NOT_SUPPORTED），上游化建议落 libssc（t-20261224-5b1709）。
+3. **App 网格单枚隔离已完成**：见 `phosh/reports/ux-app-grid-jitter-single-patch-20261224.md`（人眼/录屏复核未证实）。
