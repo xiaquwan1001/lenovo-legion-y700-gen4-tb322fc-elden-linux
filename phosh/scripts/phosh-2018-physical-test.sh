@@ -96,7 +96,11 @@ cleanup() {
 	if [ -f "$TMP/full-journal.txt" ]; then
 		cp -f "$TMP/full-journal.txt" "$LOG"
 	elif [ -n "${START_EPOCH:-}" ]; then
-		dc_ssh "journalctl -b --since '@$((START_EPOCH-1))' --no-pager -o short-precise | grep -E 'phosh\\[[0-9]+\\]'" 2>/dev/null | tail -500 > "$LOG" || true
+		dc_ssh "journalctl -b --since '@$((START_EPOCH-1))' --no-pager -o short-precise | grep -E 'phosh\\[[0-9]+\\]'" 2>/dev/null > "$LOG" || true
+	fi
+	if [ -n "${ORIG_LOCK:-}" ]; then
+		dc_ssh "runuser -u xuqianhui1001 -- dbus-run-session -- gsettings set org.gnome.settings-daemon.peripherals.touchscreen orientation-lock $ORIG_LOCK >/dev/null 2>&1 || true" >/dev/null 2>&1 || true
+		say "orientation_lock_restored=$ORIG_LOCK"
 	fi
 	if [ -f "$LOG" ]; then
 		{
@@ -133,6 +137,9 @@ if [ "$cur" != "$STOCK_SHA" ] && [ "$cur" != "$BIN_SHA" ]; then
 	echo "当前 /usr/libexec/phosh sha=$cur 既非 stock 也非测试件，拒绝继续（先人工核对）" >&2
 	exit 1
 fi
+ORIG_LOCK=$(dc_ssh 'runuser -u xuqianhui1001 -- dbus-run-session -- gsettings get org.gnome.settings-daemon.peripherals.touchscreen orientation-lock 2>/dev/null' 2>/dev/null | tail -1 | tr -d '\r')
+[ "$ORIG_LOCK" = true ] || ORIG_LOCK=false
+say "original_orientation_lock=$ORIG_LOCK"
 dc put "$BIN" /tmp/phosh-2018-intent --mode 755 >/dev/null
 dc put "$ROOT/phosh/scripts/phosh-install.sh" /tmp/phosh-install.sh --mode 755 >/dev/null
 if [ "$cur" != "$BIN_SHA" ]; then
@@ -162,11 +169,14 @@ START_EPOCH=$((START_EPOCH - 1))
 echo "== 3/5 开始监视 journal（实时打印旋转/建议事件）=="
 echo
 echo "请现在开始操作设备（建议先把屏幕点亮并解锁；按钮在左上角，5 秒后自动消失）："
+echo "  ⚠ 当前注入的是 SENSOR_SUGGEST 档：屏幕不会自动旋转，只会显示旋转建议按钮；"
+echo "  请停留在桌面或普通 app（不要在概览/快速设置里按按钮），并保持【旋屏锁定开关关闭】。"
 echo "  1) 竖直 normal：转到竖直方向，等界面出现旋转提示/按钮 → 点按按钮（如需）→ 保持/回正"
 echo "  2) 横屏 left-up：机身横放一侧，看到提示/按钮后点按按钮"
 echo "  3) 倒置 bottom-up：机身倒转，看到提示/按钮后点按按钮"
 echo "  4) 横屏 right-up：机身横放另一侧，看到提示/按钮后点按按钮"
 echo "  每个方向至少做 2 次；保持页面不在锁屏（锁屏会遮住按钮）。"
+echo "  若补测按钮 tap：看到按钮时点按，日志应出现 'Rotation suggestion N accepted'。"
 echo "  观察终端里出现 'Orientation changed: …' / 'Rotation suggestion: …' / 'Rotation suggestion N accepted'。"
 echo "  完成后按 Ctrl-C（或等待 ${DURATION}s 自动结束），脚本会自动恢复原版 phosh。"
 echo
@@ -180,9 +190,11 @@ while :; do
 	if LOCK_WAIT=5 timeout -k 3 15 "$DCTL" ssh "journalctl -b --since '@$START_EPOCH' --no-pager -o short-precise | grep -E 'phosh\\[[0-9]+\\]'" > "$tmpj" 2>/dev/null; then
 		total=$(wc -l < "$tmpj" | tr -d ' ')
 		if [ "$total" -gt "$seen" ]; then
-			sed -n "$((seen + 1)),${total}p" "$tmpj" | while IFS= read -r line; do
-				printf '%s\n' "$line"
-			done
+			sed -n "$((seen + 1)),${total}p" "$tmpj" > "$TMP/new-lines.txt"
+			cat "$TMP/new-lines.txt"
+			if grep -q 'change_notify: .*orientation-lock' "$TMP/new-lines.txt"; then
+				echo "  ⚠ 检测到旋屏锁定开关变化：若开关被打开，传感器会被释放、不会产生新建议；请保持开关关闭。" | tee -a "$SUMMARY"
+			fi
 			seen=$total
 		fi
 	fi
@@ -200,8 +212,9 @@ trap - INT TERM EXIT
 {
 	echo
 	echo "-- 判据提醒（对照 task t-20261224-3ffa1c）--"
-	echo "PASS 需：normal/left-up/right-up/bottom-up 各 ≥2 次一致（Orientation changed + Rotation suggestion 匹配），"
+	echo "PASS 需：left-up/right-up/bottom-up 各 ≥2 次一致出现 Rotation suggestion（normal/undefined 按设计不产生建议），"
 	echo "        且至少一次 'Rotation suggestion N accepted'（按钮 tap），无 'Failed to claim accelerometer'/coredump/phosh 崩溃。"
+	echo "注：claim 计数为监视窗口内的日志行；初始 Claim 发生在窗口开始前。"
 	echo "若某方向未出现或抖动翻转结果不一致，标未证实/未解，勿写已修复。"
 } >> "$SUMMARY"
 cat "$SUMMARY"

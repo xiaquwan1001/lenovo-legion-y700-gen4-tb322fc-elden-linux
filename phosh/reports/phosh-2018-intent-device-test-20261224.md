@@ -53,3 +53,36 @@
 - `gsettings orientation-lock` 已回 `false`；custom phosh 移除后 `dpkg-divert --package elden-phosh-override --divert /usr/libexec/phosh.dpkg-dist --rename --remove /usr/libexec/phosh` 把原版件还原（注：`phosh-install.sh --uninstall` 直接 `--rename --remove` 时因目标仍存在报错，需先 `rm /usr/libexec/phosh`；本轮手工走了该两步）。
 - 回滚后只读核对：`/usr/libexec/phosh` sha256 `8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e`（原版）、无 `.dpkg-dist`、`dpkg-divert --list | grep phosh` 无、`apt-mark showhold` 无 phosh；`systemctl restart greetd` 后 stock phosh 进程在位、`/proc/<phosh pid>/environ` 无 `G_MESSAGES_DEBUG`、user manager env 已 unset；`systemctl --failed` 空。
 - 设备 `/tmp` 临时件（测试脚本/二进制/截屏/日志摘录）已删；本地回滚备份在 `device/out/phosh-2018-20261224/`（未入库）。
+
+## 6. 2026-12-24 第二次真机测试：物理旋转 + 按钮 tap（用户执行，P0 件）
+
+- 状态：**P0 物理旋转建议与按钮 tap 已上机验证可用；偶发方向滞后/过渡不匹配已观察未归因（见 §6.3）**。
+- 运行：`phosh/scripts/phosh-2018-physical-test.sh`，产物目录 `phosh/reports/artifacts/phosh-2018-physical-test-20261224T064926Z/`（`rotation-journal.txt` 1531 行 / 180 KB，`summary.txt`）。
+- 环境：被测 P0 件 `ff4d7ea6…`（commit `563876e6`），设备 `TB322FC/elden` 内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`；注入 `mode=SENSOR_SUGGEST, claimed=1, desired=1, blanked=0, orientation_locked=0, suggestion_inhibited=0`。
+- 恢复：`restore=OK stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e`；`dpkg-divert`/`apt-mark hold` 已撤（核验输出 `0`/`0`），`orientation_lock_restored=false`，无 `/tmp/elden-phosh-physical-test.active`。
+
+### 6.1 读数（日志 grep 计数）
+
+| 指标 | 读数 |
+|---|---|
+| `Rotation suggestion: right-up` | **7** |
+| `Rotation suggestion: left-up` | **6** |
+| `Rotation suggestion: bottom-up` | **2** |
+| `Rotation suggestion: none` | 11 |
+| `Rotation suggestion N accepted`（按钮 tap） | **9**（accepted transform：1×4、2×2、3×3；每次 accepted 后日志出现 `Primary monitor ... transform is 1/2/3` 对应落地） |
+| `Failed to claim accelerometer` / `Ignoring stale` / `Claiming` / `Released`（监视窗口内） | **0 / 0 / 0 / 0**（初始 Claim 在 START_EPOCH 之前；窗口内无 release/stale/失败） |
+| 时间线示例 | 14:50:37.186 `right-up` → 37.980 accepted(3)；41.152 `bottom-up` → 43.362 accepted(2)；48.364 `left-up` → 49.917 accepted(1)；14:51:19.096 `right-up` → 22.340 accepted(3)；44.336 `right-up` → 45.684 accepted(3) |
+
+- 每次 accepted 后按钮隐藏，下一次方向变化重新映射/配置 `phosh rotate button`（48×48）；建议方向 left-up/right-up/bottom-up 均 ≥2 次且与按钮 tap 一致。
+- **`normal` 不产生 Rotation suggestion 是设计行为**：`src/rotation-suggestion.c` 明确 `normal` 与 `undefined` 永不成为 suggestion（代码注释 “A suggestion is the orientation reported by the sensor (`left-up`, `right-up` or `bottom-up`); `normal` and `undefined` never become one.”），本报告不把 normal 计入建议判据。
+- 首轮运行 `20261224T063443Z` 未出读数：用户切换过快速设置的旋屏锁定开关，`claim=0/released` 导致传感器释放、无新方向事件；脚本已修（不再 `tail -500` 丢早期日志、监视中警示 `orientation-lock` 变化、结束时恢复原锁设置、提示中明确“SENSOR_SUGGEST 不会自动转屏/保持锁定开关关闭”）。
+
+### 6.2 仍待/说明
+
+- 本轮部署的是 P0 件，不含 P1 `suggestion-inhibited`（`7da0e3d7`）；P1 真机/合成器验证仍未上机。
+- 物理旋转脚本只打印 phosh debug；P0 在 `SENSOR_SUGGEST` 档只写 `Rotation suggestion:`，`Orientation changed:` 仅在 `SENSOR` 档的 `match_orientation()` 打印（所以本轮 `Orientation changed` 计数为 0 属正常）。
+
+### 6.3 用户观察（原样记录，未归因）
+
+- 用户反馈：**“偶尔意图判断没跟上实际的方向，但功能可用”**。
+- 日志可见的过渡/滞后样本：14:51:14.130 `left-up` → 14:51:14.528 `bottom-up`（0.398 s 内切换）；部分建议在 5 s 到期后 `none`，以及 tap 后需等下一次方向变化才重新出现（one suggestion one confirm 设计，`rotate-button.c`）。是否属于 iio 方向抖动/`hold=300 ms`+`expire=5 s` 设计窗口或按钮消费后同方向不再通知，**未证实**，后续如需优化另立任务。
