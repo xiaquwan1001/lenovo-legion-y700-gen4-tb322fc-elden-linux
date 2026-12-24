@@ -1,0 +1,1037 @@
+Log of Meson test suite run on 2026-12-24T07:34:37.194305
+
+Inherited environment: HOME=/build-phosh-fork/home OLDPWD=/ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PWD=/build-phosh-fork/build 
+
+==================================== 1/50 ====================================
+test:         tools - phosh:Validate desktop file
+start time:   07:34:37
+duration:     0.20s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=132 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /usr/bin/desktop-file-validate data/mobi.phosh.Shell.desktop
+==============================================================================
+
+==================================== 2/50 ====================================
+test:         phosh:Validate mobi.phosh.shell.gschema.xml schema file
+start time:   07:34:37
+duration:     0.21s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 MALLOC_PERTURB_=102 /usr/bin/glib-compile-schemas --strict --dry-run /build-phosh-fork/build/data
+==============================================================================
+
+==================================== 3/50 ====================================
+test:         phosh:Validate mobi.phosh.plugins.launcher-box.gschema.xml schema file
+start time:   07:34:37
+duration:     0.21s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=132 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /usr/bin/glib-compile-schemas --strict --dry-run /build-phosh-fork/src/plugins/launcher-box
+==============================================================================
+
+==================================== 4/50 ====================================
+test:         phosh:Validate mobi.phosh.plugins.ticket-box.gschema.xml schema file
+start time:   07:34:37
+duration:     0.20s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=103 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /usr/bin/glib-compile-schemas --strict --dry-run /build-phosh-fork/src/plugins/ticket-box
+==============================================================================
+
+==================================== 5/50 ====================================
+test:         phosh:Validate mobi.phosh.plugins.upcoming-events.gschema.xml schema file
+start time:   07:34:37
+duration:     0.20s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=113 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /usr/bin/glib-compile-schemas --strict --dry-run /build-phosh-fork/src/plugins/upcoming-events
+==============================================================================
+
+==================================== 6/50 ====================================
+test:         phosh:Validate mobi.phosh.plugins.caffeine-quick-setting.gschema.xml schema file
+start time:   07:34:37
+duration:     0.19s
+result:       exit status 0
+command:      MALLOC_PERTURB_=248 MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /usr/bin/glib-compile-schemas --strict --dry-run /build-phosh-fork/src/plugins/caffeine-quick-setting
+==============================================================================
+
+==================================== 7/50 ====================================
+test:         phosh:Validate mobi.phosh.plugins.pomodoro.gschema.xml schema file
+start time:   07:34:37
+duration:     0.19s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=147 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /usr/bin/glib-compile-schemas --strict --dry-run /build-phosh-fork/src/plugins/pomodoro-quick-setting
+==============================================================================
+
+==================================== 8/50 ====================================
+test:         phosh:Validate mobi.phosh.plugins.screenshot-quick-setting.gschema.xml schema file
+start time:   07:34:37
+duration:     0.18s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 MALLOC_PERTURB_=175 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /usr/bin/glib-compile-schemas --strict --dry-run /build-phosh-fork/src/plugins/screenshot-quick-setting
+==============================================================================
+
+==================================== 9/50 ====================================
+test:         unit - phosh:auto-brightness-bucket
+start time:   07:34:37
+duration:     0.16s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_PERTURB_=178 MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-auto-brightness-bucket
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sd75f5fe7ec0880c8db6e1ae1762ef290
+1..1
+# Start of phosh tests
+# Start of auto-brightness-bucket tests
+ok 1 /phosh/auto-brightness-bucket/brightness
+# End of auto-brightness-bucket tests
+# End of phosh tests
+==============================================================================
+
+=================================== 10/50 ====================================
+test:         unit - phosh:backlight
+start time:   07:34:37
+duration:     0.16s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 MALLOC_PERTURB_=235 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-backlight
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sa27e165b2f748f79f151cf9acb5e9ec6
+1..2
+# Start of phosh tests
+# Start of backlight tests
+ok 1 /phosh/backlight/non-linear-scale
+ok 2 /phosh/backlight/linear-scale
+# End of backlight tests
+# End of phosh tests
+==============================================================================
+
+=================================== 11/50 ====================================
+test:         unit - phosh:gamma-table
+start time:   07:34:37
+duration:     0.11s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 MALLOC_PERTURB_=82 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-gamma-table
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S8c11228d9259673f1e082f999b556f89
+1..1
+# Start of phosh tests
+# Start of gamma-table tests
+ok 1 /phosh/gamma-table/fill
+# End of gamma-table tests
+# End of phosh tests
+==============================================================================
+
+=================================== 12/50 ====================================
+test:         unit - phosh:head
+start time:   07:34:37
+duration:     0.19s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME MALLOC_PERTURB_=158 G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-head
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S74e69b6fa5787e8b30b6de10625e965e
+1..1
+# Start of phosh tests
+# Start of head tests
+# Start of layout tests
+ok 1 /phosh/head/layout/set_transform
+# End of layout tests
+# End of head tests
+# End of phosh tests
+==============================================================================
+
+=================================== 13/50 ====================================
+test:         unit - phosh:camera-manager
+start time:   07:34:37
+duration:     0.26s
+result:       killed by signal 5 SIGTRAP
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 MALLOC_PERTURB_=161 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-camera-manager
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S882a9d501a115c18f59065506326d569
+1..1
+# Start of phosh tests
+# Start of camera-manager tests
+----------------------------------- stderr -----------------------------------
+[W][07:34:37.340534] pw.conf      | [          conf.c: 1189 try_load_conf()] can't load config client.conf: No such file or directory
+[E][07:34:37.343062] pw.conf      | [          conf.c: 1222 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+
+(/build-phosh-fork/build/tests/test-camera-manager:3853589): phosh-camera-manager-WARNING **: 07:34:37.351: Failed to create PipeWire context: No such file or directory
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+==============================================================================
+
+=================================== 14/50 ====================================
+test:         unit - phosh:mount-notification
+start time:   07:34:37
+duration:     0.20s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_PERTURB_=153 MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-mount-notification
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S3edbc2bf523b9af4c4ad3967c47f216c
+1..1
+# Start of phosh tests
+# Start of mount-notification tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/mount-notification/new
+# End of mount-notification tests
+# End of phosh tests
+==============================================================================
+
+=================================== 15/50 ====================================
+test:         unit - phosh:notification-list
+start time:   07:34:37
+duration:     0.12s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local MALLOC_PERTURB_=217 PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-notification-list
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S302d6b8332fa93e97a5243d5d0f9c48c
+1..5
+# Start of phosh tests
+# Start of notification-list tests
+ok 1 /phosh/notification-list/new
+ok 2 /phosh/notification-list/get-by
+ok 3 /phosh/notification-list/latest-on-top
+ok 4 /phosh/notification-list/source-empty
+ok 5 /phosh/notification-list/seek
+# End of notification-list tests
+# End of phosh tests
+==============================================================================
+
+=================================== 16/50 ====================================
+test:         unit - phosh:rotate-button-geometry
+start time:   07:34:37
+duration:     0.07s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory MALLOC_PERTURB_=201 GTK_A11Y=none DISPLAY=127.0.0.1:99 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-rotate-button-geometry
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sbf79dd3360d5948e0837d204c2b75486
+1..10
+# Start of phosh tests
+# Start of rotate-button-geometry tests
+ok 1 /phosh/rotate-button-geometry/normal-portrait
+ok 2 /phosh/rotate-button-geometry/rot90-portrait
+ok 3 /phosh/rotate-button-geometry/rot180-portrait
+ok 4 /phosh/rotate-button-geometry/rot270-portrait
+ok 5 /phosh/rotate-button-geometry/corners-distinct
+ok 6 /phosh/rotate-button-geometry/landscape
+ok 7 /phosh/rotate-button-geometry/hugs-corner
+ok 8 /phosh/rotate-button-geometry/clamped-small-screen
+ok 9 /phosh/rotate-button-geometry/clamped-degenerate
+ok 10 /phosh/rotate-button-geometry/deterministic
+# End of rotate-button-geometry tests
+# End of phosh tests
+==============================================================================
+
+=================================== 17/50 ====================================
+test:         unit - phosh:shell-notification
+start time:   07:34:37
+duration:     0.08s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME MALLOC_PERTURB_=109 G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-shell-notification
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sfadee1f15494bbe1b1616bd254175e6c
+1..1
+# Start of phosh tests
+# Start of shell-notification tests
+ok 1 /phosh/shell-notification/actioned
+# End of shell-notification tests
+# End of phosh tests
+==============================================================================
+
+=================================== 18/50 ====================================
+test:         unit - phosh:notify-feedback
+start time:   07:34:37
+duration:     0.20s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 MALLOC_PERTURB_=87 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-notify-feedback
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sdaa0eb9251598ece3b760b104082a2c4
+1..3
+# Start of phosh tests
+# Start of notifyfeedback tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /phosh/notifyfeedback/check-screen-wakeup
+ok 2 /phosh/notifyfeedback/find-event-inactive
+ok 3 /phosh/notifyfeedback/find-event-active
+# End of notifyfeedback tests
+# End of phosh tests
+==============================================================================
+
+=================================== 19/50 ====================================
+test:         unit - phosh:search-result-meta
+start time:   07:34:37
+duration:     0.09s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt MALLOC_PERTURB_=156 G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-search-result-meta
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S250fb475b8a0e9c56549b3c70a5dd3d0
+1..11
+# Start of phosh tests
+# Start of search-result-meta tests
+ok 1 /phosh/search-result-meta/new
+ok 2 /phosh/search-result-meta/refs
+ok 3 /phosh/search-result-meta/boxed
+ok 4 /phosh/search-result-meta/null-instance
+ok 5 /phosh/search-result-meta/serialise
+ok 6 /phosh/search-result-meta/deserialise
+# Start of serialise tests
+ok 7 /phosh/search-result-meta/serialise/no-description
+ok 8 /phosh/search-result-meta/serialise/no-icon
+ok 9 /phosh/search-result-meta/serialise/bad-icon
+ok 10 /phosh/search-result-meta/serialise/no-clipboard-text
+# End of serialise tests
+# Start of deserialise tests
+ok 11 /phosh/search-result-meta/deserialise/no-icon
+# End of deserialise tests
+# End of search-result-meta tests
+# End of phosh tests
+==============================================================================
+
+=================================== 20/50 ====================================
+test:         unit - phosh:notification
+start time:   07:34:37
+duration:     0.35s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 MALLOC_PERTURB_=240 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-notification
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S894b9c31cad1de9d68632ca76fa9784a
+1..8
+# Start of phosh tests
+# Start of notification tests
+ok 1 /phosh/notification/new_basic
+ok 2 /phosh/notification/new
+ok 3 /phosh/notification/actions
+ok 4 /phosh/notification/get
+ok 5 /phosh/notification/expires
+ok 6 /phosh/notification/close
+ok 7 /phosh/notification/get_prop_invalid
+ok 8 /phosh/notification/set_prop_invalid
+# End of notification tests
+# End of phosh tests
+==============================================================================
+
+=================================== 21/50 ====================================
+test:         unit - phosh:notification-source
+start time:   07:34:37
+duration:     0.26s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 MALLOC_PERTURB_=65 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-notification-source
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S9f6023fe6e842fc1ae9a5722d887510f
+1..5
+# Start of phosh tests
+# Start of notification-source tests
+ok 1 /phosh/notification-source/new
+ok 2 /phosh/notification-source/get
+ok 3 /phosh/notification-source/close-invalid
+ok 4 /phosh/notification-source/set_prop_invalid
+ok 5 /phosh/notification-source/get_prop_invalid
+# End of notification-source tests
+# End of phosh tests
+==============================================================================
+
+=================================== 22/50 ====================================
+test:         unit - phosh:search-source
+start time:   07:34:37
+duration:     0.13s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 MALLOC_PERTURB_=227 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-search-source
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Se157ed8fc80f01329c01e493daff5641
+1..6
+# Start of phosh tests
+# Start of search-source tests
+ok 1 /phosh/search-source/new
+ok 2 /phosh/search-source/refs
+ok 3 /phosh/search-source/boxed
+ok 4 /phosh/search-source/null-instance
+ok 5 /phosh/search-source/serialise
+ok 6 /phosh/search-source/deserialise
+# End of search-source tests
+# End of phosh tests
+==============================================================================
+
+=================================== 23/50 ====================================
+test:         unit - phosh:wall-clock
+start time:   07:34:37
+duration:     0.18s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 MALLOC_PERTURB_=71 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-wall-clock
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sb5c13a98c8cfa8424ff341795787b9f1
+1..1
+# Start of phosh tests
+# Start of wall-clock tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GnomeDesktop-DEBUG: clock_format: 24h
+# GnomeDesktop-DEBUG: show_weekday: FALSE
+# GnomeDesktop-DEBUG: show_full_date: TRUE
+# GnomeDesktop-DEBUG: show_seconds: FALSE
+# GnomeDesktop-DEBUG: format_string: %b %-e_%R
+# GnomeDesktop-DEBUG: no_enspace: %b %-e_%R
+# GnomeDesktop-DEBUG: replaced_format: Dec 24_07:34
+# GnomeDesktop-DEBUG: is_utf8: FALSE
+# GnomeDesktop-DEBUG: ret: Dec 24  07:34
+# GnomeDesktop-DEBUG: clock_format: 24h
+# GnomeDesktop-DEBUG: show_weekday: FALSE
+# GnomeDesktop-DEBUG: show_full_date: TRUE
+# GnomeDesktop-DEBUG: show_seconds: FALSE
+# GnomeDesktop-DEBUG: format_string: %b %-e_%R
+# GnomeDesktop-DEBUG: no_enspace: %b %-e_%R
+# GnomeDesktop-DEBUG: replaced_format: Dec 24_07:34
+# GnomeDesktop-DEBUG: is_utf8: FALSE
+# GnomeDesktop-DEBUG: ret: Dec 24  07:34
+# GnomeDesktop-DEBUG: clock_format: 24h
+# GnomeDesktop-DEBUG: show_weekday: FALSE
+# GnomeDesktop-DEBUG: show_full_date: FALSE
+# GnomeDesktop-DEBUG: show_seconds: FALSE
+# GnomeDesktop-DEBUG: format_string: %R
+# GnomeDesktop-DEBUG: no_enspace: %R
+# GnomeDesktop-DEBUG: replaced_format: 07:34
+# GnomeDesktop-DEBUG: is_utf8: FALSE
+# GnomeDesktop-DEBUG: ret: 07:34
+ok 1 /phosh/wall-clock/strip_am_pm
+# End of wall-clock tests
+# End of phosh tests
+==============================================================================
+
+=================================== 24/50 ====================================
+test:         unit - phosh:phosh --help
+start time:   07:34:37
+duration:     0.20s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none MALLOC_PERTURB_=26 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/src/phosh --help
+----------------------------------- stdout -----------------------------------
+Usage:
+  phosh [OPTION…] - A phone graphical shell
+
+Help Options:
+  -h, --help               Show help options
+  --help-all               Show all help options
+  --help-gtk               Show GTK+ Options
+
+Application Options:
+  -U, --unlocked           Don't start with screen locked
+  -L, --locked             Start with screen locked, no matter what
+  --version                Show version information
+  --display=DISPLAY        X display to use
+
+==============================================================================
+
+=================================== 25/50 ====================================
+test:         unit - phosh:phosh --version
+start time:   07:34:37
+duration:     0.18s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 MALLOC_PERTURB_=162 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/src/phosh --version
+----------------------------------- stdout -----------------------------------
+Phosh 0.59.0 - A Wayland shell for mobile devices
+==============================================================================
+
+=================================== 26/50 ====================================
+test:         tools - phosh:check-exported-symbols
+start time:   07:34:37
+duration:     0.17s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 MALLOC_PERTURB_=220 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /build-phosh-fork/src/tools/check-exported-symbols src/phosh
+==============================================================================
+
+=================================== 27/50 ====================================
+test:         unit - phosh:app-list-model
+start time:   07:34:37
+duration:     0.64s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 MALLOC_PERTURB_=223 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-app-list-model
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S8441caede0fceb6020c7c8a833211bf3
+1..2
+# Start of phosh tests
+# Start of app-list-model tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /phosh/app-list-model/new
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 2 /phosh/app-list-model/api
+# slow test /phosh/app-list-model/api executed in 0.56 secs
+# End of app-list-model tests
+# End of phosh tests
+==============================================================================
+
+=================================== 28/50 ====================================
+test:         unit - phosh:search-provider
+start time:   07:34:37
+duration:     0.31s
+result:       killed by signal 5 SIGTRAP
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none MALLOC_PERTURB_=3 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-search-provider
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S7f3349b2fea3d63a591e22228f438795
+1..6
+# Start of phosh tests
+# Start of search-provider tests
+----------------------------------- stderr -----------------------------------
+dbus-daemon[3853758]: Could not get password database information for UID of current process: Looking up user ID 1000: not found
+
+** (/build-phosh-fork/build/tests/test-search-provider:3853744): WARNING **: 07:34:37.882: [/org/gnome/Phosh/MockSearchProvider]: Unable to create proxy: The connection is closed
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+cleaning up pid 3853758
+==============================================================================
+
+=================================== 29/50 ====================================
+test:         tools - phosh:check-deprecated-ui-props
+start time:   07:34:37
+duration:     0.26s
+result:       exit status 127
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 MALLOC_PERTURB_=118 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /build-phosh-fork/src/tools/check-deprecated-ui-props /build-phosh-fork/src
+----------------------------------- stdout -----------------------------------
+Checking 'expand'
+Checking 'margin'
+Checking 'margin-left'
+Checking 'margin-right'
+
+Checking for deprecated <packing> attributes
+----------------------------------- stderr -----------------------------------
+/build-phosh-fork/src/tools/check-deprecated-ui-props: line 21: xmlstarlet: command not found
+==============================================================================
+
+=================================== 30/50 ====================================
+test:         unit - phosh:favorite-model
+start time:   07:34:37
+duration:     0.77s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 MALLOC_PERTURB_=213 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-favorite-model
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sf804a8dbf42f6d1d671ca2ab56ff2751
+1..11
+# Start of phosh tests
+# Start of favorites-list-model tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /phosh/favorites-list-model/new
+ok 2 /phosh/favorites-list-model/type
+ok 3 /phosh/favorites-list-model/length
+ok 4 /phosh/favorites-list-model/get
+ok 5 /phosh/favorites-list-model/add
+ok 6 /phosh/favorites-list-model/add_dup_invalid
+ok 7 /phosh/favorites-list-model/add_no_id_invalid
+ok 8 /phosh/favorites-list-model/remove
+ok 9 /phosh/favorites-list-model/remove_favorite_invalid
+ok 10 /phosh/favorites-list-model/remove_no_id_invalid
+ok 11 /phosh/favorites-list-model/is_favorite
+# End of favorites-list-model tests
+# End of phosh tests
+==============================================================================
+
+=================================== 31/50 ====================================
+test:         unit - phosh:folder-info
+start time:   07:34:37
+duration:     0.79s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 MALLOC_PERTURB_=45 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-folder-info
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sb6f29e3e82febd50a5750d6afe40a624
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..8
+# Start of phosh tests
+# Start of folder-info tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /phosh/folder-info/new
+ok 2 /phosh/folder-info/get_name
+ok 3 /phosh/folder-info/set_name
+ok 4 /phosh/folder-info/get_app_infos
+ok 5 /phosh/folder-info/contains
+ok 6 /phosh/folder-info/refilter
+ok 7 /phosh/folder-info/add_app_info
+ok 8 /phosh/folder-info/remove_app_info
+# End of folder-info tests
+# End of phosh tests
+==============================================================================
+
+=================================== 32/50 ====================================
+test:         unit - phosh:fading-label
+start time:   07:34:37
+duration:     0.86s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 MALLOC_PERTURB_=83 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-fading-label
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S52d4f6a90ee46bdc9c1be9ab70c23a9d
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..1
+# Start of phosh tests
+# Start of fading-label tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/fading-label/new
+# End of fading-label tests
+# End of phosh tests
+==============================================================================
+
+=================================== 33/50 ====================================
+test:         unit - phosh:connectivity-info
+start time:   07:34:37
+duration:     0.93s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt MALLOC_PERTURB_=188 G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-connectivity-info
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S6d1d19b200b94d14e4807ba64e454548
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..1
+# Start of phosh tests
+# Start of connectivity-info tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/connectivity-info/new
+# End of connectivity-info tests
+# End of phosh tests
+==============================================================================
+
+=================================== 34/50 ====================================
+test:         unit - phosh:activity
+start time:   07:34:37
+duration:     1.01s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME MALLOC_PERTURB_=246 G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-activity
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sc855038d23fa23fa6a6fdb3ca2c33193
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..1
+# Start of phosh tests
+# Start of activity tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /phosh/activity/new
+# End of activity tests
+# End of phosh tests
+----------------------------------- stderr -----------------------------------
+phosh-util-Message: 07:34:38.228: Could not find application for app-id 'com.example.foo'
+==============================================================================
+
+=================================== 35/50 ====================================
+test:         unit - phosh:keypad
+start time:   07:34:37
+duration:     0.95s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_PERTURB_=192 MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-keypad
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Saa344996888869b3b8c89ec85378123e
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..4
+# Start of phosh tests
+# Start of Keypad tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/Keypad/entry
+ok 2 /phosh/Keypad/start_action
+ok 3 /phosh/Keypad/end_action
+ok 4 /phosh/Keypad/shuffle
+# End of Keypad tests
+# End of phosh tests
+==============================================================================
+
+=================================== 36/50 ====================================
+test:         unit - phosh:media-player
+start time:   07:34:37
+duration:     0.95s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_PERTURB_=173 MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-media-player
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S8cf177b95b2f83f7fb574f0c90997b12
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..1
+# Start of phosh tests
+# Start of media-player tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/media-player/new
+# End of media-player tests
+# End of phosh tests
+==============================================================================
+
+=================================== 37/50 ====================================
+test:         unit - phosh:quick-setting
+start time:   07:34:37
+duration:     0.86s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_PERTURB_=241 MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-quick-setting
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S51a8e3d71c38bee0145e83ab980c44b8
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..13
+# Start of phosh tests
+# Start of quick-setting tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/quick-setting/new
+ok 2 /phosh/quick-setting/add_status_icon
+ok 3 /phosh/quick-setting/remove_status_icon
+ok 4 /phosh/quick-setting/set_active
+ok 5 /phosh/quick-setting/get_active
+ok 6 /phosh/quick-setting/set_can_show_status
+ok 7 /phosh/quick-setting/get_can_show_status
+ok 8 /phosh/quick-setting/set_showing_status
+ok 9 /phosh/quick-setting/get_showing_status
+ok 10 /phosh/quick-setting/set_status_page
+ok 11 /phosh/quick-setting/get_status_page
+ok 12 /phosh/quick-setting/get_long_press_action_name
+ok 13 /phosh/quick-setting/get_long_press_action_target
+# End of quick-setting tests
+# End of phosh tests
+==============================================================================
+
+=================================== 38/50 ====================================
+test:         unit - phosh:plugin-loader
+start time:   07:34:37
+duration:     0.88s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 MALLOC_PERTURB_=126 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-plugin-loader
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S460fbee3251e9aab39a0ff6f30177c74
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..2
+# Start of phosh tests
+# Start of plugin-loader tests
+ok 1 /phosh/plugin-loader/new
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 2 /phosh/plugin-loader/load
+# End of plugin-loader tests
+# End of phosh tests
+==============================================================================
+
+=================================== 39/50 ====================================
+test:         unit - phosh:app-grid-folder-button
+start time:   07:34:37
+duration:     1.09s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes NO_AT_BRIDGE=1 MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests MALLOC_PERTURB_=155 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-app-grid-folder-button
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S0478c39a1fb1feba27786cc3440fe664
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..1
+# Start of phosh tests
+# Start of app-grid-folder-button tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/app-grid-folder-button/new
+# End of app-grid-folder-button tests
+# End of phosh tests
+==============================================================================
+
+=================================== 40/50 ====================================
+test:         unit - phosh:status-icon
+start time:   07:34:37
+duration:     0.85s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ MALLOC_PERTURB_=233 GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-status-icon
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S5c1e9946d6cd1db7bb6040c81b6e7199
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..5
+# Start of phosh tests
+# Start of status-icon tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/status-icon/new
+ok 2 /phosh/status-icon/icon-size
+ok 3 /phosh/status-icon/pixel-size
+ok 4 /phosh/status-icon/icon-name
+ok 5 /phosh/status-icon/extra-widget
+# End of status-icon tests
+# End of phosh tests
+==============================================================================
+
+=================================== 41/50 ====================================
+test:         unit - phosh:css
+start time:   07:34:37
+duration:     1.08s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_PERTURB_=173 MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-css
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S1a6c700a4aa4128bc12af11d71c181d5
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..2
+# Start of phosh tests
+# Start of css tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/css/default
+ok 2 /phosh/css/highcontrast
+# End of css tests
+# End of phosh tests
+==============================================================================
+
+=================================== 42/50 ====================================
+test:         unit - phosh:timestamp-label
+start time:   07:34:37
+duration:     0.86s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME MALLOC_PERTURB_=150 G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-timestamp-label
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sa2e56a9398d46238d99fa9c308ea278d
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..4
+# Start of phosh tests
+# Start of timestamp-label tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/timestamp-label/new
+ok 2 /phosh/timestamp-label/get-set-timestamp
+ok 3 /phosh/timestamp-label/test_phosh_timestamp_label_destroy
+ok 4 /phosh/timestamp-label/test_phosh_time_diff_in_words
+# End of timestamp-label tests
+# End of phosh tests
+==============================================================================
+
+=================================== 43/50 ====================================
+test:         unit - phosh:notification-frame
+start time:   07:34:37
+duration:     1.05s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 MALLOC_PERTURB_=186 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-notification-frame
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S94783619eb00f218ef30af4aec3713f9
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..4
+# Start of phosh tests
+# Start of notification-frame tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/notification-frame/new
+ok 2 /phosh/notification-frame/new-filter
+ok 3 /phosh/notification-frame/needs-separator
+ok 4 /phosh/notification-frame/notification-activated
+# End of notification-frame tests
+# End of phosh tests
+==============================================================================
+
+=================================== 44/50 ====================================
+test:         unit - phosh:status-icons-box
+start time:   07:34:37
+duration:     0.89s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 MALLOC_PERTURB_=162 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-status-icons-box
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S8861bc9f351948ba42ffef6b1f3d343f
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..8
+# Start of phosh tests
+# Start of status-icons-box tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/status-icons-box/new
+ok 2 /phosh/status-icons-box/set_get_spacing
+ok 3 /phosh/status-icons-box/append_revealer
+ok 4 /phosh/status-icons-box/append_widget
+ok 5 /phosh/status-icons-box/append_status_icon
+ok 6 /phosh/status-icons-box/remove_revealer
+ok 7 /phosh/status-icons-box/remove_status_icon
+ok 8 /phosh/status-icons-box/remove_widget
+# End of status-icons-box tests
+# End of phosh tests
+==============================================================================
+
+=================================== 45/50 ====================================
+test:         unit - phosh:rotation-suggestion
+start time:   07:34:37
+duration:     0.94s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 MALLOC_PERTURB_=213 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-rotation-suggestion
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S476d6d48acfe6e9895c0f0824eeb63d6
+1..20
+# Start of phosh tests
+# Start of rotation-suggestion tests
+ok 1 /phosh/rotation-suggestion/hold
+ok 2 /phosh/rotation-suggestion/normal
+ok 3 /phosh/rotation-suggestion/expire
+ok 4 /phosh/rotation-suggestion/flip
+ok 5 /phosh/rotation-suggestion/jitter
+ok 6 /phosh/rotation-suggestion/undefined
+ok 7 /phosh/rotation-suggestion/reset
+ok 8 /phosh/rotation-suggestion/hint-in-suggestion-mode
+ok 9 /phosh/rotation-suggestion/no-hint-in-sensor-mode
+ok 10 /phosh/rotation-suggestion/no-hint-when-locked
+ok 11 /phosh/rotation-suggestion/no-hint-when-blanked
+ok 12 /phosh/rotation-suggestion/no-hint-when-inhibited
+ok 13 /phosh/rotation-suggestion/monitor-landscape
+ok 14 /phosh/rotation-suggestion/inhibit-fullscreen-landscape
+ok 15 /phosh/rotation-suggestion/no-inhibit-without-fullscreen
+ok 16 /phosh/rotation-suggestion/no-inhibit-in-portrait
+ok 17 /phosh/rotation-suggestion/no-inhibit-when-not-activated
+ok 18 /phosh/rotation-suggestion/no-inhibit-when-locked-or-overview
+ok 19 /phosh/rotation-suggestion/inhibit-restore
+ok 20 /phosh/rotation-suggestion/inhibit-keeps-mode
+# End of rotation-suggestion tests
+# End of phosh tests
+==============================================================================
+
+=================================== 46/50 ====================================
+test:         unit - phosh:quick-settings-box
+start time:   07:34:37
+duration:     0.95s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local MALLOC_PERTURB_=107 PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-quick-settings-box
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sf52bfe16de70e8a3fa6cac354aa475fa
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..8
+# Start of phosh tests
+# Start of quick-settings-box tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/quick-settings-box/new
+ok 2 /phosh/quick-settings-box/add
+ok 3 /phosh/quick-settings-box/remove
+ok 4 /phosh/quick-settings-box/get_max_columns
+ok 5 /phosh/quick-settings-box/get_spacing
+ok 6 /phosh/quick-settings-box/set_can_show_status
+ok 7 /phosh/quick-settings-box/get_can_show_status
+ok 8 /phosh/quick-settings-box/hide_status
+# End of quick-settings-box tests
+# End of phosh tests
+==============================================================================
+
+=================================== 47/50 ====================================
+test:         unit - phosh:util
+start time:   07:34:37
+duration:     0.98s
+result:       killed by signal 6 SIGABRT
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none MALLOC_PERTURB_=124 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-util
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sf31f61037375ab501cbfc4dedf1b8720
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..4
+# Start of phosh tests
+# Start of util tests
+ok 1 /phosh/util/escacpe-markup
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+not ok /phosh/util/data-uri-to-pixbuf - ERROR:../src/tests/test-util.c:57:test_phosh_util_data_uri_to_pixbuf: assertion failed (error == NULL): Loader process exited early with status '1'Command:  "bwrap" "--unshare-all" "--die-with-parent" "--chdir" "/" "--ro-bind" "/usr" "/usr" "--dev" "/dev" "--ro-bind-try" "/etc/ld.so.cache" "/etc/ld.so.cache" "--ro-bind-try" "/nix/store" "/nix/store" "--tmpfs" "/tmp-home" "--tmpfs" "/tmp-run" "--clearenv" "--setenv" "HOME" "/tmp-home" "--setenv" "XDG_RUNTIME_DIR" "/tmp-run" "--setenv" "XDG_RUNTIME_DIR" "/tmp/phosh-rt" "--symlink" "/usr/lib" "/lib" "--seccomp" "13" "/usr/libexec/glycin-loaders/2+/glycin-image-rs" "--dbus-fd" "12" (gdk-pixbuf-error-quark, 0)
+Bail out!
+----------------------------------- stderr -----------------------------------
+**
+ERROR:../src/tests/test-util.c:57:test_phosh_util_data_uri_to_pixbuf: assertion failed (error == NULL): Loader process exited early with status '1'Command:
+ "bwrap" "--unshare-all" "--die-with-parent" "--chdir" "/" "--ro-bind" "/usr" "/usr" "--dev" "/dev" "--ro-bind-try" "/etc/ld.so.cache" "/etc/ld.so.cache" "--ro-bind-try" "/nix/store" "/nix/store" "--tmpfs" "/tmp-home" "--tmpfs" "/tmp-run" "--clearenv" "--setenv" "HOME" "/tmp-home" "--setenv" "XDG_RUNTIME_DIR" "/tmp-run" "--setenv" "XDG_RUNTIME_DIR" "/tmp/phosh-rt" "--symlink" "/usr/lib" "/lib" "--seccomp" "13" "/usr/libexec/glycin-loaders/2+/glycin-image-rs" "--dbus-fd" "12" (gdk-pixbuf-error-quark, 0)
+qemu: uncaught target signal 6 (Aborted) - core dumped
+==============================================================================
+
+=================================== 48/50 ====================================
+test:         unit - phosh:overview
+start time:   07:34:37
+duration:     1.08s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none MALLOC_PERTURB_=94 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-overview
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Seb02e3abfd36b8c6a671b836a6d77d7b
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..1
+# Start of phosh tests
+# Start of overview tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /phosh/overview/new
+# End of overview tests
+# End of phosh tests
+==============================================================================
+
+=================================== 49/50 ====================================
+test:         unit - phosh:app-grid-button
+start time:   07:34:37
+duration:     1.59s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 MALLOC_PERTURB_=204 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-app-grid-button
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sdd64ce8b318d5b473abf83632beb3ff7
+# DEBUG: run 0x760134000b80~AsPool:load
+# GLib-DEBUG: setenv()/putenv() are not thread-safe and should not be used after threads are created
+# DEBUG: Pruning old cache data.
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+# DEBUG: adding existing file: /usr/share/applications/mimeinfo.cache
+# DEBUG: adding existing file: /usr/share/applications/python3.14.desktop
+# DEBUG: adding existing file: /usr/share/metainfo/de.urwpp.URWCoreFontSetLevel2.metainfo.xml
+# DEBUG: Not adding metadata catalog location '/usr/share/swcatalog': Not a directory, or does not exist.
+# DEBUG: Not adding metadata catalog location '/var/lib/swcatalog': Not a directory, or does not exist.
+# DEBUG: Not adding metadata catalog location '/var/cache/swcatalog': Not a directory, or does not exist.
+# DEBUG: run 0x760134000b80~AsPool:load_metainfo_desktop_data:local-metainfo
+# DEBUG: run 0x760134000b80~AsPool:get_desktop_entries_table
+# DEBUG: Searching for data in: /usr/share/applications
+# DEBUG: Reading: /usr/share/applications/python3.14.desktop
+# DEBUG: run 0x760134000b80~AsPool:load_metainfo_data:local-metainfo
+# DEBUG: Searching for data in: /usr/share/metainfo
+# DEBUG: Reading: /usr/share/metainfo/de.urwpp.URWCoreFontSetLevel2.metainfo.xml
+# DEBUG: Adding components from desktop-entry files to the metadata pool.
+# DEBUG: Storing cache data for section: system:C-local-metainfo
+# DEBUG: Language C can not be stemmed.
+# DEBUG: Stemming language is now: en
+# DEBUG: Writing cache file: /build-phosh-fork/home/.cache/appstream/C-local-metainfo.xb
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..12
+# Start of phosh tests
+# Start of app-grid-button tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /phosh/app-grid-button/new
+ok 2 /phosh/app-grid-button/new_favorite
+ok 3 /phosh/app-grid-button/set_app_info
+ok 4 /phosh/app-grid-button/set_mode
+ok 5 /phosh/app-grid-button/set_invalid_mode
+ok 6 /phosh/app-grid-button/null_app_info
+ok 7 /phosh/app-grid-button/menu
+ok 8 /phosh/app-grid-button/is_favorite
+ok 9 /phosh/app-grid-button/folder_add_action
+ok 10 /phosh/app-grid-button/folder_new_action
+ok 11 /phosh/app-grid-button/folder_remove_action
+ok 12 /phosh/app-grid-button/clean_up_empty_folder
+# End of app-grid-button tests
+# End of phosh tests
+==============================================================================
+
+=================================== 50/50 ====================================
+test:         unit - phosh:notification-content
+start time:   07:34:37
+duration:     1.85s
+result:       exit status 0
+command:      XDG_DATA_DIRS=/build-phosh-fork/src/tests/system/share/:/usr/local/share/:/usr/share/ GSETTINGS_SCHEMA_DIR=/build-phosh-fork/build/data:/build-phosh-fork/build/plugins/calendar:/build-phosh-fork/build/plugins/emergency-info:/build-phosh-fork/build/plugins/launcher-box:/build-phosh-fork/build/plugins/media-players:/build-phosh-fork/build/plugins/ticket-box:/build-phosh-fork/build/plugins/upcoming-events:/build-phosh-fork/build/plugins/caffeine-quick-setting:/build-phosh-fork/build/plugins/dark-mode-quick-setting:/build-phosh-fork/build/plugins/location-quick-setting:/build-phosh-fork/build/plugins/mobile-data-quick-setting:/build-phosh-fork/build/plugins/night-light-quick-setting:/build-phosh-fork/build/plugins/pomodoro-quick-setting:/build-phosh-fork/build/plugins/scaling-quick-setting:/build-phosh-fork/build/plugins/screenshot-quick-setting:/build-phosh-fork/build/plugins/simple-custom-quick-setting:/build-phosh-fork/build/plugins/ssh-quick-setting:/build-phosh-fork/build/plugins/syncthing-quick-setting:/build-phosh-fork/build/plugins/wifi-hotspot-quick-setting LSAN_OPTIONS=suppressions=/build-phosh-fork/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_RUNTIME_DIR=/tmp/phosh-rt G_DEBUG=gc-friendly,fatal-warnings XDG_CONFIG_HOME=/build-phosh-fork/src/tests/user/config/ GIO_USE_VFS=local MALLOC_PERTURB_=52 PHOSH_DBUS_RUNNER_VERBOSE=1 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory DISPLAY=127.0.0.1:99 GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 XDG_CURRENT_DESKTOP=Phosh:GNOME G_TEST_BUILDDIR=/build-phosh-fork/build/tests XDG_CONFIG_DIRS=/build-phosh-fork/src/tests/system/config/ MESON_TEST_ITERATION=1 G_TEST_SRCDIR=/build-phosh-fork/src/tests NO_AT_BRIDGE=1 XDG_DATA_HOME=/build-phosh-fork/src/tests/user/share/ ASAN_OPTIONS=fast_unwind_on_malloc=0 /build-phosh-fork/build/tests/test-notification-content
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S783fd8c394ccf4d16bac9222d8aa36d3
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..7
+# Start of phosh tests
+# Start of notification-content tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /phosh/notification-content/new
+ok 2 /phosh/notification-content/no-summary
+ok 3 /phosh/notification-content/new-filter
+ok 4 /phosh/notification-content/actions
+ok 5 /phosh/notification-content/bad-action
+ok 6 /phosh/notification-content/get_prop_invalid
+ok 7 /phosh/notification-content/set_prop_invalid
+# End of notification-content tests
+# End of phosh tests
+==============================================================================
+
+
+Summary of Failures:
+
+13/50 unit - phosh:camera-manager                                                        FAIL            0.26s   killed by signal 5 SIGTRAP
+28/50 unit - phosh:search-provider                                                       FAIL            0.31s   killed by signal 5 SIGTRAP
+29/50 tools - phosh:check-deprecated-ui-props                                            FAIL            0.26s   exit status 127
+47/50 unit - phosh:util                                                                  FAIL            0.98s   killed by signal 6 SIGABRT
+
+Ok:                46  
+Fail:              4   

@@ -1,0 +1,88 @@
+=== 1/4 同步源树 /tmp/phosh-2018-baseline → chroot:/build-phosh-baseline/src
+=== 1b/4 补 subprojects（来自 /opt/elden/arm64-sid/build-phosh-src0580/phosh）
+    + gvc
+    + libcall-ui
+=== 2/4 交给 uid 1000 构建（chroot:/build-phosh-baseline/build）
+    Tests                : YES
+    Phoc tests           : NO
+    Documentation        : NO
+    Introspection        : YES
+    Manual pages         : NO
+    Tools                : NO
+    Lockscreen Plugins   : YES
+    Quick Setting Plugins: YES
+    Animation slowdown   : 1
+    Bindings Library     : NO
+    ABI Compliance Check : NO
+    Searchd              : NO
+
+  Runtime
+    Compositor:          : /usr/bin/phoc
+
+  Subprojects (for host machine)
+    gvc                  : YES
+    libcall-ui           : YES
+
+  User defined options
+    bindings-lib         : false
+    gtk_doc              : false
+    introspection        : true
+    man                  : false
+    phoc_tests           : disabled
+    tests                : true
+    vapi                 : false
+
+Found ninja-1.13.2 at /usr/bin/ninja
+=== 4/4 ninja
+[974/993] Linking target tests/test-status-icons-box
+[975/993] Linking target tests/test-quick-settings-box
+[976/993] Linking target tests/test-plugin-loader
+[977/993] Linking target tests/test-connectivity-info
+[978/993] Linking target calendar-server/phosh-calendar-server
+[979/993] Linking target tests/test-media-player
+[980/993] Linking target tests/test-quick-setting
+[981/993] Linking target tests/test-search-result-meta
+[982/993] Linking target tests/test-timestamp-label
+[983/993] Linking target tests/test-wall-clock
+[984/993] Linking target tests/test-util
+[985/993] Linking target tests/test-head
+[986/993] Linking target tests/test-mount-notification
+[987/993] Linking target tools/plugin-prefs
+[988/993] Linking target tests/test-search-provider
+[989/993] Generating src/Phosh-0.typelib with a custom command
+[990/993] Linking target tests/test-search-source
+[991/993] Linking target tests/test-notify-feedback
+[992/993] Linking target tests/test-overview
+[993/993] Linking target tools/app-buttons
+=== 5/5 meson test: 'camera-manager' 'search-provider' 'util' 'check-deprecated-ui-props'
+stdout:
+TAP version 14
+# random seed: R02S766062b2578caf48e9b21e56db37c933
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..4
+# Start of phosh tests
+# Start of util tests
+ok 1 /phosh/util/escacpe-markup
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+not ok /phosh/util/data-uri-to-pixbuf - ERROR:../src/tests/test-util.c:57:test_phosh_util_data_uri_to_pixbuf: assertion failed (error == NULL): Loader process exited early with status '1'Command:  "bwrap" "--unshare-all" "--die-with-parent" "--chdir" "/" "--ro-bind" "/usr" "/usr" "--dev" "/dev" "--ro-bind-try" "/etc/ld.so.cache" "/etc/ld.so.cache" "--ro-bind-try" "/nix/store" "/nix/store" "--tmpfs" "/tmp-home" "--tmpfs" "/tmp-run" "--clearenv" "--setenv" "HOME" "/tmp-home" "--setenv" "XDG_RUNTIME_DIR" "/tmp-run" "--setenv" "XDG_RUNTIME_DIR" "/tmp/phosh-rt" "--symlink" "/usr/lib" "/lib" "--seccomp" "13" "/usr/libexec/glycin-loaders/2+/glycin-image-rs" "--dbus-fd" "12" (gdk-pixbuf-error-quark, 0)
+Bail out!
+stderr:
+**
+ERROR:../src/tests/test-util.c:57:test_phosh_util_data_uri_to_pixbuf: assertion failed (error == NULL): Loader process exited early with status '1'Command:
+ "bwrap" "--unshare-all" "--die-with-parent" "--chdir" "/" "--ro-bind" "/usr" "/usr" "--dev" "/dev" "--ro-bind-try" "/etc/ld.so.cache" "/etc/ld.so.cache" "--ro-bind-try" "/nix/store" "/nix/store" "--tmpfs" "/tmp-home" "--tmpfs" "/tmp-run" "--clearenv" "--setenv" "HOME" "/tmp-home" "--setenv" "XDG_RUNTIME_DIR" "/tmp-run" "--setenv" "XDG_RUNTIME_DIR" "/tmp/phosh-rt" "--symlink" "/usr/lib" "/lib" "--seccomp" "13" "/usr/libexec/glycin-loaders/2+/glycin-image-rs" "--dbus-fd" "12" (gdk-pixbuf-error-quark, 0)
+qemu: uncaught target signal 6 (Aborted) - core dumped
+――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――
+
+
+Summary of Failures:
+
+1/4 unit - phosh:camera-manager             FAIL            0.17s   killed by signal 5 SIGTRAP
+2/4 tools - phosh:check-deprecated-ui-props FAIL            0.22s   exit status 127
+3/4 unit - phosh:search-provider            FAIL            0.24s   killed by signal 5 SIGTRAP
+4/4 unit - phosh:util                       FAIL            0.75s   killed by signal 6 SIGABRT
+
+Ok:                0   
+Fail:              4   
+
+Full log written to /build-phosh-baseline/build/meson-logs/testlog.txt
+RESULT: FAIL (rc=1)

@@ -1,0 +1,88 @@
+=== 1/4 同步源树 /tmp/phosh-2018-20261224-fulltest → chroot:/build-phosh-fork/src
+=== 1b/4 补 subprojects（来自 /opt/elden/arm64-sid/build-phosh-src0580/phosh）
+    + gvc
+    + libcall-ui
+=== 2/4 交给 uid 1000 构建（chroot:/build-phosh-fork/build）
+    Tests                : YES
+    Phoc tests           : NO
+    Documentation        : NO
+    Introspection        : YES
+    Manual pages         : NO
+    Tools                : NO
+    Lockscreen Plugins   : YES
+    Quick Setting Plugins: YES
+    Animation slowdown   : 1
+    Bindings Library     : NO
+    ABI Compliance Check : NO
+    Searchd              : NO
+
+  Runtime
+    Compositor:          : /usr/bin/phoc
+
+  Subprojects (for host machine)
+    gvc                  : YES
+    libcall-ui           : YES
+
+  User defined options
+    bindings-lib         : false
+    gtk_doc              : false
+    introspection        : true
+    man                  : false
+    phoc_tests           : disabled
+    tests                : true
+    vapi                 : false
+
+Found ninja-1.13.2 at /usr/bin/ninja
+=== 4/4 ninja
+[974/993] Linking target tests/test-quick-setting
+[975/993] Linking target tests/test-wall-clock
+[976/993] Linking target tests/test-plugin-loader
+[977/993] Linking target tests/test-quick-settings-box
+[978/993] Linking target tests/test-search-source
+[979/993] Linking target tests/test-mount-notification
+[980/993] Linking target tests/test-media-player
+[981/993] Linking target tests/test-search-provider
+[982/993] Linking target tests/test-timestamp-label
+[983/993] Linking target tests/test-util
+[984/993] Linking target tests/test-status-icon
+[985/993] Linking target calendar-server/phosh-calendar-server
+[986/993] Linking target tests/test-head
+[987/993] Linking target tests/test-search-result-meta
+[988/993] Linking target tests/test-status-icons-box
+[989/993] Linking target tests/test-notify-feedback
+[990/993] Generating src/Phosh-0.typelib with a custom command
+[991/993] Linking target tools/plugin-prefs
+[992/993] Linking target tests/test-overview
+[993/993] Linking target tools/app-buttons
+=== 5/5 meson test: 'Validate desktop file' 'Validate mobi.phosh.shell.gschema.xml schema file' 'Validate mobi.phosh.plugins.launcher-box.gschema.xml schema file' 'Validate mobi.phosh.plugins.ticket-box.gschema.xml schema file' 'Validate mobi.phosh.plugins.upcoming-events.gschema.xml schema file' 'Validate mobi.phosh.plugins.caffeine-quick-setting.gschema.xml schema file' 'Validate mobi.phosh.plugins.pomodoro.gschema.xml schema file' 'Validate mobi.phosh.plugins.screenshot-quick-setting.gschema.xml schema file' 'activity' 'app-grid-button' 'app-grid-folder-button' 'app-list-model' 'auto-brightness-bucket' 'backlight' 'camera-manager' 'connectivity-info' 'css' 'fading-label' 'favorite-model' 'folder-info' 'gamma-table' 'head' 'keypad' 'media-player' 'mount-notification' 'notification' 'notification-content' 'notification-frame' 'notification-list' 'notification-source' 'notify-feedback' 'overview' 'plugin-loader' 'quick-setting' 'quick-settings-box' 'rotate-button-geometry' 'rotation-suggestion' 'shell-notification' 'status-icon' 'status-icons-box' 'timestamp-label' 'util' 'wall-clock' 'search-result-meta' 'search-source' 'search-provider' 'phosh --help' 'phosh --version' 'check-exported-symbols' 'check-deprecated-ui-props'
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+1..4
+# Start of phosh tests
+# Start of util tests
+ok 1 /phosh/util/escacpe-markup
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+not ok /phosh/util/data-uri-to-pixbuf - ERROR:../src/tests/test-util.c:57:test_phosh_util_data_uri_to_pixbuf: assertion failed (error == NULL): Loader process exited early with status '1'Command:  "bwrap" "--unshare-all" "--die-with-parent" "--chdir" "/" "--ro-bind" "/usr" "/usr" "--dev" "/dev" "--ro-bind-try" "/etc/ld.so.cache" "/etc/ld.so.cache" "--ro-bind-try" "/nix/store" "/nix/store" "--tmpfs" "/tmp-home" "--tmpfs" "/tmp-run" "--clearenv" "--setenv" "HOME" "/tmp-home" "--setenv" "XDG_RUNTIME_DIR" "/tmp-run" "--setenv" "XDG_RUNTIME_DIR" "/tmp/phosh-rt" "--symlink" "/usr/lib" "/lib" "--seccomp" "13" "/usr/libexec/glycin-loaders/2+/glycin-image-rs" "--dbus-fd" "12" (gdk-pixbuf-error-quark, 0)
+Bail out!
+stderr:
+**
+ERROR:../src/tests/test-util.c:57:test_phosh_util_data_uri_to_pixbuf: assertion failed (error == NULL): Loader process exited early with status '1'Command:
+ "bwrap" "--unshare-all" "--die-with-parent" "--chdir" "/" "--ro-bind" "/usr" "/usr" "--dev" "/dev" "--ro-bind-try" "/etc/ld.so.cache" "/etc/ld.so.cache" "--ro-bind-try" "/nix/store" "/nix/store" "--tmpfs" "/tmp-home" "--tmpfs" "/tmp-run" "--clearenv" "--setenv" "HOME" "/tmp-home" "--setenv" "XDG_RUNTIME_DIR" "/tmp-run" "--setenv" "XDG_RUNTIME_DIR" "/tmp/phosh-rt" "--symlink" "/usr/lib" "/lib" "--seccomp" "13" "/usr/libexec/glycin-loaders/2+/glycin-image-rs" "--dbus-fd" "12" (gdk-pixbuf-error-quark, 0)
+qemu: uncaught target signal 6 (Aborted) - core dumped
+――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――
+
+48/50 unit - phosh:overview                                                              OK              1.08s
+49/50 unit - phosh:app-grid-button                                                       OK              1.59s
+50/50 unit - phosh:notification-content                                                  OK              1.85s
+
+Summary of Failures:
+
+13/50 unit - phosh:camera-manager                                                        FAIL            0.26s   killed by signal 5 SIGTRAP
+28/50 unit - phosh:search-provider                                                       FAIL            0.31s   killed by signal 5 SIGTRAP
+29/50 tools - phosh:check-deprecated-ui-props                                            FAIL            0.26s   exit status 127
+47/50 unit - phosh:util                                                                  FAIL            0.98s   killed by signal 6 SIGABRT
+
+Ok:                46  
+Fail:              4   
+
+Full log written to /build-phosh-fork/build/meson-logs/testlog.txt
+RESULT: FAIL (rc=1)

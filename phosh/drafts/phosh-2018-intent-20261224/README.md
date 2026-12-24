@@ -4,7 +4,7 @@
 > 基线：`World/Phosh/phosh!2018` 远端 branch `rotation-suggestion` = `aed8d787`（2026-12-08）。
 > 本地提交：`563876e6`（父 `aed8d787`）；补丁 `0001-rotation-manager-drive-suggestion-claim-from-intent.patch`。
 > 本地工作树：`/tmp/phosh-2018-20261224`（`git@gitlab.gnome.org:xuqianhui1001/phosh.git` clone）。
-> **P1 跟进（2026-12-24）**：本地提交 `7da0e3d7`（父 `563876e6`），补丁 `0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`；**离线源码/单测/构建 + 真机核心路径 PASS（释放 sensor+清建议+恢复，mode 不变；全量 meson test 未跑）**，详见 `phosh/reports/phosh-2018-p1-offline-20261224.md` 与 `phosh/reports/phosh-2018-p1-device-test-20261224.md`。
+> **P1 跟进（2026-12-24）**：本地提交 `7da0e3d7`（父 `563876e6`），补丁 `0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`；**离线源码/单测/构建 + 真机核心路径 PASS（释放 sensor+清建议+恢复，mode 不变；全量 meson test 已补跑：46/50（4 项为环境缺口，基线同失败，见 P1 device test 报告 §4））**，详见 `phosh/reports/phosh-2018-p1-offline-20261224.md` 与 `phosh/reports/phosh-2018-p1-device-test-20261224.md`。
 
 ## 改动
 
@@ -38,7 +38,7 @@
 
 ## P1（2026-12-24 离线）：shell 层接 `suggestion-inhibited`
 
-> 状态：**离线源码 + 单测 + chroot 构建通过；真机核心路径 PASS（2026-12-24，见 `phosh/reports/phosh-2018-p1-device-test-20261224.md`）；全量 meson test 未跑**。
+> 状态：**离线源码 + 单测 + chroot 构建通过；真机核心路径 PASS（2026-12-24，见 `phosh/reports/phosh-2018-p1-device-test-20261224.md`）；全量 meson test 已补跑：46/50（4 项为环境缺口，基线同失败，见 P1 device test 报告 §4）**。
 > 提交：`7da0e3d7`（父 `563876e6`）；补丁 `0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`；报告 `phosh/reports/phosh-2018-p1-offline-20261224.md`。
 
 1. **判定口径（只在 shell 层计算，不写进 rotation-manager core）**
@@ -52,9 +52,11 @@
    - `src/shell.c`：`update_rotation_suggestion_inhibited()` 遍历 `PhoshToplevelManager` 计算策略并写 `suggestion-inhibited`；接入 `toplevel-added`、每个 toplevel 的 `notify::activated`/`notify::fullscreen`、`notify::num-toplevels`（关闭移除）、`notify::shell-state`（锁屏/overview）、主显示器 `configured`（transform/尺寸变化）、primary monitor 切换及 rotation manager 创建；用 toplevel 数据标记避免重复连接。
    - `tests/test-rotation-suggestion.c`：新增 8 个用例（共 20 个 subtest）：monitor-landscape、inhibit-fullscreen-landscape、no-inhibit-without-fullscreen、no-inhibit-in-portrait、no-inhibit-when-not-activated、no-inhibit-when-locked-or-overview、inhibit-restore（TRUE/FALSE 切换与离开恢复）、inhibit-keeps-mode（hint 跟随 inhibited 翻转；mode 不被改动由 shell 层无 `set_mode` 调用保证）。
 3. **离线验证读数**
-   - `bash phosh/scripts/build-phosh-fork-tests.sh /tmp/phosh-2018-20261224` → rc=0；ninja `[993/993]`；meson test `2/2 OK`（Fail 0）；`rotation-suggestion` TAP `1..20` 全 `ok`（含新增 8 个）；`rotate-button-geometry OK`；`RESULT: PASS`；原始日志 `/tmp/phosh-2018-p1-build.log`（复核重跑 `/tmp/phosh-2018-p1-build-recheck.log`；脚本默认只跑 `rotation-suggestion` 与 `rotate-button-geometry` 两个目标，**全量 meson test 未跑**）。
+   - `bash phosh/scripts/build-phosh-fork-tests.sh /tmp/phosh-2018-20261224` → rc=0；ninja `[993/993]`；meson test `2/2 OK`（Fail 0）；`rotation-suggestion` TAP `1..20` 全 `ok`（含新增 8 个）；`rotate-button-geometry OK`；`RESULT: PASS`；原始日志 `/tmp/phosh-2018-p1-build.log`（复核重跑 `/tmp/phosh-2018-p1-build-recheck.log`；脚本默认只跑 `rotation-suggestion` 与 `rotate-button-geometry` 两个目标，**全量 meson test 已补跑：46/50（4 项为环境缺口，基线同失败，见 P1 device test 报告 §4）**）。
    - `git diff --check` rc=0；改动 4 文件 +306/−1（`src/rotation-suggestion.c` `src/rotation-suggestion.h` `src/shell.c` `tests/test-rotation-suggestion.c`）。
-4. **未做/待验证（明确）**
-   - **未上机、未做合成器验证**：未部署到平板、未运行真机/QEMU/phoc 测试；未验证真实 fullscreen app 前台时 `Claiming 0`/`Released` 与建议清除、离开后重新 claim 并恢复建议，也未验证锁屏/overview 下不误抑制。**真机/合成器验证待用户醒后**。
+4. **真机结果与残项（明确）**
+   - **真机核心路径 PASS（2026-12-24）**：横屏全屏 app 前台时 `inhibited=1/claimed=0` + `Released`；关闭后 `inhibited=0/claimed=1` + `Claimed` + 建议恢复；mode 保持 `SENSOR_SUGGEST`；`RESULT=PASS`、`restore=OK`。证据：`phosh/reports/phosh-2018-p1-device-test-20261224.md`、`phosh/reports/artifacts/phosh-2018-p1-device-test-20261224T071312Z/`。
+   - **未逐个真机验证**（单测覆盖）：锁屏/overview/无 toplevel/最大化 app/竖屏全屏不误抑制；`SENSOR` 档 inhibited 不改变 claim。
    - `PhoshToplevelManager` 目前不对外发 `toplevel-changed`（只在 configured 变化时发），本轮按 overview 既有做法直接连每个 toplevel 的 `notify::activated`/`notify::fullscreen`，未改 toplevel-manager 信号面。
    - 焦点/全屏属性变化到 `suggestion-inhibited` 翻转仅在 shell 事件循环内同步完成，无额外防抖；真实 app 切换瞬间若出现一帧抑制/恢复抖动，需真机日志复核（未证实）。
+   - P1 `7da0e3d7` 已 push 到 `origin/rotation-suggestion`；MR !2018 描述更新待用户批准。

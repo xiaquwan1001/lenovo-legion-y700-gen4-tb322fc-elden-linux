@@ -1,0 +1,88 @@
+=== 1/4 同步源树 /tmp/phosh-2018-20261224 → chroot:/build-phosh-fork/src
+=== 1b/4 补 subprojects（来自 /opt/elden/arm64-sid/build-phosh-src0580/phosh）
+    + gvc
+    + libcall-ui
+=== 2/4 交给 uid 1000 构建（chroot:/build-phosh-fork/build）
+    Tests                : YES
+    Phoc tests           : NO
+    Documentation        : NO
+    Introspection        : YES
+    Manual pages         : NO
+    Tools                : NO
+    Lockscreen Plugins   : YES
+    Quick Setting Plugins: YES
+    Animation slowdown   : 1
+    Bindings Library     : NO
+    ABI Compliance Check : NO
+    Searchd              : NO
+
+  Runtime
+    Compositor:          : /usr/bin/phoc
+
+  Subprojects (for host machine)
+    gvc                  : YES
+    libcall-ui           : YES
+
+  User defined options
+    bindings-lib         : false
+    gtk_doc              : false
+    introspection        : true
+    man                  : false
+    phoc_tests           : disabled
+    tests                : true
+    vapi                 : false
+
+Found ninja-1.13.2 at /usr/bin/ninja
+=== 4/4 ninja
+[974/993] Linking target tests/test-media-player
+[975/993] Linking target tests/test-status-icon
+[976/993] Linking target tests/test-quick-settings-box
+[977/993] Linking target tests/test-plugin-loader
+[978/993] Linking target tests/test-mount-notification
+[979/993] Linking target tests/test-wall-clock
+[980/993] Linking target tests/test-timestamp-label
+[981/993] Linking target tests/test-quick-setting
+[982/993] Linking target calendar-server/phosh-calendar-server
+[983/993] Linking target tests/test-search-provider
+[984/993] Linking target tests/test-search-result-meta
+[985/993] Generating src/Phosh-0.typelib with a custom command
+[986/993] Linking target tests/test-head
+[987/993] Linking target tests/test-util
+[988/993] Linking target tests/test-search-source
+[989/993] Linking target tests/test-status-icons-box
+[990/993] Linking target tools/plugin-prefs
+[991/993] Linking target tests/test-notify-feedback
+[992/993] Linking target tests/test-overview
+[993/993] Linking target tools/app-buttons
+=== 5/5 meson test: 'Validate desktop file' 'Validate mobi.phosh.shell.gschema.xml schema file' 'Validate mobi.phosh.plugins.launcher-box.gschema.xml schema file' 'Validate mobi.phosh.plugins.ticket-box.gschema.xml schema file' 'Validate mobi.phosh.plugins.upcoming-events.gschema.xml schema file' 'Validate mobi.phosh.plugins.caffeine-quick-setting.gschema.xml schema file' 'Validate mobi.phosh.plugins.pomodoro.gschema.xml schema file' 'Validate mobi.phosh.plugins.screenshot-quick-setting.gschema.xml schema file' 'activity' 'app-grid-button' 'app-grid-folder-button' 'app-list-model' 'auto-brightness-bucket' 'backlight' 'camera-manager' 'connectivity-info' 'css' 'fading-label' 'favorite-model' 'folder-info' 'gamma-table' 'head' 'keypad' 'media-player' 'mount-notification' 'notification' 'notification-content' 'notification-frame' 'notification-list' 'notification-source' 'notify-feedback' 'overview' 'plugin-loader' 'quick-setting' 'quick-settings-box' 'rotate-button-geometry' 'rotation-suggestion' 'shell-notification' 'status-icon' 'status-icons-box' 'timestamp-label' 'util' 'wall-clock' 'search-result-meta' 'search-source' 'search-provider' 'phosh --help' 'phosh --version' 'check-exported-symbols' 'check-deprecated-ui-props'
+
+Summary of Failures:
+
+12/50 unit - phosh:camera-manager                                                        FAIL            0.28s   killed by signal 5 SIGTRAP
+13/50 unit - phosh:app-grid-folder-button                                                FAIL            0.30s   killed by signal 5 SIGTRAP
+14/50 unit - phosh:activity                                                              FAIL            0.32s   killed by signal 5 SIGTRAP
+16/50 unit - phosh:css                                                                   FAIL            0.30s   killed by signal 5 SIGTRAP
+17/50 unit - phosh:connectivity-info                                                     FAIL            0.31s   killed by signal 5 SIGTRAP
+19/50 unit - phosh:fading-label                                                          FAIL            0.35s   killed by signal 5 SIGTRAP
+20/50 unit - phosh:keypad                                                                FAIL            0.31s   killed by signal 5 SIGTRAP
+21/50 unit - phosh:folder-info                                                           FAIL            0.36s   killed by signal 5 SIGTRAP
+24/50 unit - phosh:media-player                                                          FAIL            0.38s   killed by signal 5 SIGTRAP
+25/50 unit - phosh:app-grid-button                                                       FAIL            0.48s   killed by signal 5 SIGTRAP
+26/50 unit - phosh:notification-content                                                  FAIL            0.37s   killed by signal 5 SIGTRAP
+27/50 unit - phosh:notification-frame                                                    FAIL            0.37s   killed by signal 5 SIGTRAP
+32/50 unit - phosh:plugin-loader                                                         FAIL            0.30s   killed by signal 5 SIGTRAP
+34/50 unit - phosh:quick-settings-box                                                    FAIL            0.28s   killed by signal 5 SIGTRAP
+35/50 unit - phosh:quick-setting                                                         FAIL            0.30s   killed by signal 5 SIGTRAP
+37/50 unit - phosh:overview                                                              FAIL            0.32s   killed by signal 5 SIGTRAP
+38/50 unit - phosh:status-icon                                                           FAIL            0.26s   killed by signal 5 SIGTRAP
+40/50 unit - phosh:status-icons-box                                                      FAIL            0.23s   killed by signal 5 SIGTRAP
+41/50 unit - phosh:timestamp-label                                                       FAIL            0.23s   killed by signal 5 SIGTRAP
+42/50 unit - phosh:search-provider                                                       FAIL            0.17s   killed by signal 5 SIGTRAP
+43/50 unit - phosh:util                                                                  FAIL            0.23s   killed by signal 5 SIGTRAP
+48/50 tools - phosh:check-deprecated-ui-props                                            FAIL            0.25s   exit status 127
+
+Ok:                28  
+Fail:              22  
+
+Full log written to /build-phosh-fork/build/meson-logs/testlog.txt
+RESULT: FAIL (rc=1)
