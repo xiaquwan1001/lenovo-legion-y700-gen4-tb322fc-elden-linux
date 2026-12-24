@@ -2,15 +2,15 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-24T08:09:48Z",
+ "generated_at": "2026-12-24T10:03:11Z",
  "profile": "",
  "channel": "github",
- "kind": "reply",
+ "kind": "issue",
  "repo": "linux-msm/hexagonrpc",
- "draft": "kernel/sensors/drafts/hexagonrpc-pr31-comment-20261224.md",
- "draft_sha256": "00a954d0b522a9840e26448062a58262e44447ee59e2d1a8e7539ea56c7c0e51",
- "inputs_sha256": "00a954d0b522a9840e26448062a58262e44447ee59e2d1a8e7539ea56c7c0e51",
- "ttl_until": "2026-12-24T12:09:48Z",
+ "draft": "kernel/sensors/drafts/hexagonrpc-listener-malformed-issue-20261224.md",
+ "draft_sha256": "3192340ad996108a87dbe40e8c856d109044fb9885443c2423db629452b76f38",
+ "inputs_sha256": "3192340ad996108a87dbe40e8c856d109044fb9885443c2423db629452b76f38",
+ "ttl_until": "2026-12-24T14:03:11Z",
  "strict": false,
  "disabled_rules": {},
  "advisory_rules": [],
@@ -20,8 +20,8 @@
  "rc": 0,
  "exit_style": "legacy",
  "counts": {
-  "pass": 19,
-  "warn": 1,
+  "pass": 17,
+  "warn": 2,
   "fail": 0,
   "skip": 0
  },
@@ -34,22 +34,22 @@
   {
    "id": "U1",
    "level": "PASS",
-   "msg": "落点已声明：overlay: hexagonrpc PR #31 overlay/mapped rework"
+   "msg": "落点已声明：hexagonrpcd listener: RPC request validation for malformed inbuf/outbuf counts"
   },
   {
    "id": "U2",
    "level": "PASS",
-   "msg": "动机已声明：reviewer asked for simpler overlay in existing mapped backend"
+   "msg": "动机已声明：a DSP-side malformed request crashes the daemon/listener instead of returning an error"
   },
   {
    "id": "U3",
    "level": "PASS",
-   "msg": "复用了：existing hexagonfs mapped backend and #21 whiteout discussion"
+   "msg": "复用了：existing count_sizes4/alloc_outbufs4 and reply_error(AEE_EBADPARM) path"
   },
   {
    "id": "U4",
-   "level": "PASS",
-   "msg": "查重命中 12 条，选择贴入已有线：attach:https://github.com/linux-msm/hexagonrpc/pull/31"
+   "level": "WARN",
+   "msg": "查重命中 5 条，选择另起一线：new: no existing issue or PR covers malformed listener RPC validation (dedup hits only PR…（确认已说明为何不能贴入）"
   },
   {
    "id": "U5",
@@ -64,12 +64,12 @@
   {
    "id": "U7",
    "level": "PASS",
-   "msg": "长度/噪声通过（4 行 / 995 字符）"
+   "msg": "长度/噪声通过（11 行 / 1413 字符）"
   },
   {
    "id": "U8",
    "level": "PASS",
-   "msg": "证据锚点：real-device"
+   "msg": "证据锚点：file:line，real-device"
   },
   {
    "id": "U9",
@@ -89,12 +89,12 @@
   {
    "id": "U12",
    "level": "PASS",
-   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+   "msg": "近期频率正常（prs_24h=0 comments_24h=1 merged_total=0）"
   },
   {
    "id": "U13",
    "level": "PASS",
-   "msg": "mail-style-audit.py 绿"
+   "msg": "该 kind 不需要回帖风格后端"
   },
   {
    "id": "U15",
@@ -104,12 +104,12 @@
   {
    "id": "U16",
    "level": "PASS",
-   "msg": "回帖不要求环境段（引用原线程环境即可）"
+   "msg": "环境已声明：hexagonrpc baseline 3702396; host x86_64 ASan/UBSan and device TB322FC aarch64 musl (kern…"
   },
   {
    "id": "U17",
    "level": "PASS",
-   "msg": "feature/回帖不强制最小复现"
+   "msg": "最小复现已声明：fread (sc_method 4) with n_in=0/n_out=2 or n_in=1/n_out=1 against listener.c from 3702396"
   },
   {
    "id": "U26",
@@ -120,11 +120,6 @@
    "id": "U19",
    "level": "PASS",
    "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
-  },
-  {
-   "id": "U21",
-   "level": "PASS",
-   "msg": "回帖文本 lint 通过"
   }
  ]
 }

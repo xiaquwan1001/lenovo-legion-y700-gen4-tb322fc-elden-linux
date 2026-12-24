@@ -1,0 +1,125 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-24T10:03:11Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "issue",
+ "repo": "linux-msm/hexagonrpc",
+ "draft": "kernel/sensors/drafts/hexagonrpc-listener-malformed-issue-20261224.md",
+ "draft_sha256": "3192340ad996108a87dbe40e8c856d109044fb9885443c2423db629452b76f38",
+ "inputs_sha256": "3192340ad996108a87dbe40e8c856d109044fb9885443c2423db629452b76f38",
+ "ttl_until": "2026-12-24T14:03:11Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 17,
+  "warn": 2,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "linux-msm/hexagonrpc 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：hexagonrpcd listener: RPC request validation for malformed inbuf/outbuf counts"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：a DSP-side malformed request crashes the daemon/listener instead of returning an error"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing count_sizes4/alloc_outbufs4 and reply_error(AEE_EBADPARM) path"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 5 条，选择另起一线：new: no existing issue or PR covers malformed listener RPC validation (dedup hits only PR…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（11 行 / 1413 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=1 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui (author)"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：hexagonrpc baseline 3702396; host x86_64 ASan/UBSan and device TB322FC aarch64 musl (kern…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：fread (sc_method 4) with n_in=0/n_out=2 or n_in=1/n_out=1 against listener.c from 3702396"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

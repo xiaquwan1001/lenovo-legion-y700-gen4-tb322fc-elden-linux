@@ -19,3 +19,8 @@
 
 - 门禁 receipt：`receipt-378-firmware-followup.json`（rc=0，20 PASS/1 WARN(U10 SoB)/0 FAIL/0 SKIP）；`records.tsv` 已用 `upstream-gate record` 落账。
 - 草稿：`issue-378-firmware-followup.md`（8 行/896 字符；仅实证读数，未断言固件内部原因）。
+
+## 未发（gate 拦截）：claim 25s 超时新 issue 草稿
+
+- 草稿：`issue-claim-25s-timeout.md`；2026-12-24 gate `rc=1`（U12 FAIL：`comments_24h=3 ≥ 硬线 3`，当日已发 3 条评论，无合并史档）。
+- 处理：过 24h 窗口后重跑 `upstream-gate` 再发（不是内容问题；U4/U7/U8/U9/U26 均 PASS）。

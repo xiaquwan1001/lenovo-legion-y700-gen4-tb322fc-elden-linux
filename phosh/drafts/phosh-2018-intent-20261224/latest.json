@@ -2,15 +2,15 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-24T08:08:17Z",
+ "generated_at": "2026-12-24T10:05:15Z",
  "profile": "",
  "channel": "gitlab",
- "kind": "mr",
+ "kind": "reply",
  "repo": "World/Phosh/phosh",
- "draft": "phosh/drafts/phosh-2018-intent-20261224/mr-description.md",
- "draft_sha256": "9e4659a9bf11d13ff400c1b065364805755a1624661d1fc46437ac53c38329fb",
- "inputs_sha256": "9e4659a9bf11d13ff400c1b065364805755a1624661d1fc46437ac53c38329fb",
- "ttl_until": "2026-12-24T12:08:17Z",
+ "draft": "phosh/drafts/phosh-2018-intent-20261224/lockscreen-comment-20261224.md",
+ "draft_sha256": "44bb3c60f52f674113d6abc096c7773759903e86b0ec6c1b13bb88c82cdb5660",
+ "inputs_sha256": "44bb3c60f52f674113d6abc096c7773759903e86b0ec6c1b13bb88c82cdb5660",
+ "ttl_until": "2026-12-24T14:05:15Z",
  "strict": false,
  "disabled_rules": {},
  "advisory_rules": [],
@@ -31,8 +31,8 @@
  "rc": 0,
  "exit_style": "legacy",
  "counts": {
-  "pass": 21,
-  "warn": 0,
+  "pass": 19,
+  "warn": 1,
   "fail": 0,
   "skip": 0
  },
@@ -45,17 +45,17 @@
   {
    "id": "U1",
    "level": "PASS",
-   "msg": "落点已声明：rotation: phosh rotation manager and shell suggestion policy"
+   "msg": "落点已声明：phosh: default lock-screen behaviour for rotation suggestions"
   },
   {
    "id": "U2",
    "level": "PASS",
-   "msg": "动机已声明：rotated phone can be turned back with an on-screen rotate button like Android"
+   "msg": "动机已声明：decide whether the accelerometer should stay claimed on the lock screen"
   },
   {
    "id": "U3",
    "level": "PASS",
-   "msg": "复用了：existing rotation manager mode, layer surface button and shell-state policy patterns in src/"
+   "msg": "复用了：existing suggestion-inhibited property and shell policy hook from this MR"
   },
   {
    "id": "U4",
@@ -75,7 +75,7 @@
   {
    "id": "U7",
    "level": "PASS",
-   "msg": "长度/噪声通过（8 行 / 1200 字符）"
+   "msg": "长度/噪声通过（10 行 / 679 字符）"
   },
   {
    "id": "U8",
@@ -89,18 +89,13 @@
   },
   {
    "id": "U10",
-   "level": "PASS",
-   "msg": "含 Signed-off-by"
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
   },
   {
    "id": "U11",
    "level": "PASS",
    "msg": "单主题"
-  },
-  {
-   "id": "U11",
-   "level": "PASS",
-   "msg": "files-changed=6"
   },
   {
    "id": "U12",
@@ -110,7 +105,7 @@
   {
    "id": "U13",
    "level": "PASS",
-   "msg": "该 kind 不需要回帖风格后端"
+   "msg": "mail-style-audit.py 绿"
   },
   {
    "id": "U15",
@@ -120,12 +115,12 @@
   {
    "id": "U16",
    "level": "PASS",
-   "msg": "环境已声明：phosh fork branch rotation-suggestion (aed8d787..7da0e3d7), GNOME 49/50 dev env, Debian a…"
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
   },
   {
    "id": "U17",
    "level": "PASS",
-   "msg": "最小复现已声明：enable sensor-suggest, rotate device; landscape fullscreen app sets suggestion-inhibited"
+   "msg": "feature/回帖不强制最小复现"
   },
   {
    "id": "U26",
@@ -133,14 +128,14 @@
    "msg": "无因果归因措辞"
   },
   {
-   "id": "U18",
-   "level": "PASS",
-   "msg": "改动面已声明：rotation manager sensor-suggest mode, rotate button and shell suggestion-inhibited driver"
-  },
-  {
    "id": "U19",
    "level": "PASS",
    "msg": "已按真人偏好跑特化门禁：style"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
   }
  ]
 }
