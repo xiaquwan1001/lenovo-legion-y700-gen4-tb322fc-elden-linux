@@ -1,0 +1,65 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-24T11:00:00Z",
+ "forge": "codeberg",
+ "backend": "codeberg API repos/DylanVanAssche/libssc issues+labels/branches",
+ "repo": "DylanVanAssche/libssc",
+ "keywords": [
+  "message 130",
+  "error event",
+  "open_sync",
+  "on-change",
+  "SNS_STD_ERROR_EVENT"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 125,
+   "title": "Crashes iio-sensor-proxy on config update",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-06-27T14:16:38+02:00",
+   "_kw": [
+    "open_sync"
+   ]
+  },
+  {
+   "number": 105,
+   "title": "New symbol leaks",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2026-02-01T16:46:55+01:00",
+   "_kw": [
+    "open_sync"
+   ]
+  },
+  {
+   "number": 129,
+   "title": "sensor: propagate GError when open/close fails",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-07-27T20:34:54+02:00",
+   "_kw": [
+    "open_sync"
+   ]
+  },
+  {
+   "number": 98,
+   "title": "Hangs on OnePlus 6T's proximity sensor",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-10-21T12:18:53+02:00",
+   "_kw": [
+    "on-change"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": []
+}

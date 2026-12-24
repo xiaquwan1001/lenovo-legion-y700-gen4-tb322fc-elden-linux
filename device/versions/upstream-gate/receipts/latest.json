@@ -2,54 +2,54 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-24T10:06:41Z",
+ "generated_at": "2026-12-24T11:44:14Z",
  "profile": "",
  "channel": "gitlab",
  "kind": "issue",
- "repo": "hadess/iio-sensor-proxy",
- "draft": "phosh/drafts/iio-sensor-proxy-upstream-20261224/issue-claim-25s-timeout.md",
- "draft_sha256": "0adf14ff946fc1e1d3bd33bf77b21c0a890c156b0d1c582c5b9fd2de7057e0bb",
- "inputs_sha256": "0adf14ff946fc1e1d3bd33bf77b21c0a890c156b0d1c582c5b9fd2de7057e0bb",
- "ttl_until": "2026-12-24T14:06:41Z",
+ "repo": "DylanVanAssche/libssc",
+ "draft": "phosh/drafts/libssc-upstream-20261224/issue-message-130.md",
+ "draft_sha256": "acbf561192c03b3bd585416185bf6f25fc419c33b20adcb72b9d5c8ed3797c1e",
+ "inputs_sha256": "acbf561192c03b3bd585416185bf6f25fc419c33b20adcb72b9d5c8ed3797c1e",
+ "ttl_until": "2026-12-24T15:44:14Z",
  "strict": false,
  "disabled_rules": {},
  "advisory_rules": [],
  "backends": {},
  "escalations": [],
  "peer_review": null,
- "rc": 1,
+ "rc": 0,
  "exit_style": "legacy",
  "counts": {
-  "pass": 16,
+  "pass": 17,
   "warn": 2,
-  "fail": 1,
+  "fail": 0,
   "skip": 0
  },
  "results": [
   {
    "id": "U14",
    "level": "PASS",
-   "msg": "hadess/iio-sensor-proxy 不在拒绝名单"
+   "msg": "DylanVanAssche/libssc 不在拒绝名单"
   },
   {
    "id": "U1",
    "level": "PASS",
-   "msg": "落点已声明：iio-sensor-proxy: Claim/Release startup reply handling in core"
+   "msg": "落点已声明：libssc: report_received handles SSC indication msg_id for a sensor task"
   },
   {
    "id": "U2",
    "level": "PASS",
-   "msg": "动机已声明：rotation clients can see 25 s Claim hangs and stale claims after a quick lock/unlock"
+   "msg": "动机已声明：open_sync hangs forever when firmware rejects an enable/config request with error event 130"
   },
   {
    "id": "U3",
    "level": "PASS",
-   "msg": "复用了：existing sensor_startup_dbus_invocations_delayed[] and maybe_notify_sensor_startup_finished() reply…"
+   "msg": "复用了：src/libssc-sensor.c report_received task completion; src/libssc-common-private.h message IDs"
   },
   {
    "id": "U4",
    "level": "WARN",
-   "msg": "查重命中 29 条，选择另起一线：new: dedup found no issue/PR for this Claim timeout path; #437/#441 are different defects…（确认已说明为何不能贴入）"
+   "msg": "查重命中 4 条，选择另起一线：new: #129 is GError propagation, #130/#133 are discovery/wait timeout, #98 is proximity h…（确认已说明为何不能贴入）"
   },
   {
    "id": "U5",
@@ -64,12 +64,12 @@
   {
    "id": "U7",
    "level": "PASS",
-   "msg": "长度/噪声通过（9 行 / 1360 字符）"
+   "msg": "长度/噪声通过（15 行 / 1551 字符）"
   },
   {
    "id": "U8",
    "level": "PASS",
-   "msg": "证据锚点：file:line，real-device"
+   "msg": "证据锚点：file:line"
   },
   {
    "id": "U9",
@@ -88,8 +88,8 @@
   },
   {
    "id": "U12",
-   "level": "FAIL",
-   "msg": "comments_24h=3 ≥ 硬线 3（无历史合并档：冷/敌意通道批量刷屏）"
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
   },
   {
    "id": "U13",
@@ -99,17 +99,17 @@
   {
    "id": "U15",
    "level": "PASS",
-   "msg": "人工核对：xuqianhui (author)"
+   "msg": "人工核对：xuqianhui"
   },
   {
    "id": "U16",
    "level": "PASS",
-   "msg": "环境已声明：iio-sensor-proxy 3.9-1, libssc2 0.4.4-2.1, Debian arm64 phone TB322FC, kernel 7.4.0-rc6-d…"
+   "msg": "环境已声明：libssc 0.4.4-2.1 / main 61d3f467, Debian sid arm64, iio-sensor-proxy 3.9-1, SM8750P Lenov…"
   },
   {
    "id": "U17",
    "level": "PASS",
-   "msg": "最小复现已声明：send ClaimAccelerometer then ReleaseAccelerometer in the same main-loop turn before first…"
+   "msg": "最小复现已声明：send enable report 514 on-change for icm4x6xa accel; firmware replies msg 130 payload 080…"
   },
   {
    "id": "U26",
