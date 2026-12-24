@@ -7,7 +7,7 @@
 - 原始日志摘录：`phosh/reports/artifacts/phosh-2018-device-test-20261224/rotation-journal.txt`（172 行，sha256 `66000ecbc0f4f8e0c28853f12d37bd6f975c2330dc628f8b3f7f94184eb1ae52`）
 - 状态：**P0 核心路径真机已验证；物理旋转触发的 orientation 变化未做（需人工旋转机身）；MR 描述/上游发言未发（按用户要求先真机再考虑外发）**。fork branch `rotation-suggestion` 在本轮开始前已 push 到 `563876e6`（MR !2018 head 已更新）。
 - 物理旋转 + 按钮 tap 检测脚本（2026-12-24 新增）：`phosh/scripts/phosh-2018-physical-test.sh`（自动部署 P0/开 debug/置 SENSOR_SUGGEST+解锁+inhibit=0、轮询打印 journal、Ctrl-C 后保存读数并恢复原版）。
-- **P1 离线跟进（2026-12-24）**：shell 层接 `suggestion-inhibited`（commit `7da0e3d7`，补丁 `phosh/drafts/phosh-2018-intent-20261224/0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`）仅完成离线源码/单测/构建（日志 `/tmp/phosh-2018-p1-build.log`；脚本仅跑 2 个目标，全量未跑），**未上机、未做合成器验证；真机验证待用户醒后**；详见 `phosh/reports/phosh-2018-p1-offline-20261224.md`。本报告 §2 的真机读数仍只属于 P0 件 `ff4d7ea6…`，不包含 P1。
+- **P1 离线跟进（2026-12-24）**：shell 层接 `suggestion-inhibited`（commit `7da0e3d7`，补丁 `phosh/drafts/phosh-2018-intent-20261224/0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`）离线源码/单测/构建 + **2026-12-24 真机核心路径 PASS**（`inhibited=1` 释放 sensor+清建议、离开恢复、mode 不变；证据 `phosh/reports/phosh-2018-p1-device-test-20261224.md`，`phosh/reports/artifacts/phosh-2018-p1-device-test-20261224T071312Z/`）；全量 meson test 未跑。本报告 §2/§6 的真机读数仍只属于 P0 件 `ff4d7ea6…`。
 
 ## 1. 方法与环境
 
@@ -79,7 +79,7 @@
 
 ### 6.2 仍待/说明
 
-- 本轮部署的是 P0 件，不含 P1 `suggestion-inhibited`（`7da0e3d7`）；P1 真机/合成器验证仍未上机。
+- 本轮部署的是 P0 件，不含 P1 `suggestion-inhibited`（`7da0e3d7`）；P1 真机核心路径随后已单独验证 PASS（见 `phosh/reports/phosh-2018-p1-device-test-20261224.md`）。
 - 物理旋转脚本只打印 phosh debug；P0 在 `SENSOR_SUGGEST` 档只写 `Rotation suggestion:`，`Orientation changed:` 仅在 `SENSOR` 档的 `match_orientation()` 打印（所以本轮 `Orientation changed` 计数为 0 属正常）。
 
 ### 6.3 用户观察（原样记录，未归因）

@@ -1,0 +1,63 @@
+start_utc=20261224T071312Z target_bin=b1b9a8f01fef673ec3380d348dd20a5010ad523019794462b440e3b2205a58a3 stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+original_orientation_lock=false
+== 建立 divert
+正在添加 通过 elden-phosh-override 从 /usr/libexec/phosh 到 /usr/libexec/phosh.dpkg-dist 的转移
+== 安装自编 phosh
+== 钉住
+== 现状
+    /usr/libexec/phosh  = b1b9a8f01fef673e  (10913496 B)
+    /usr/libexec/phosh.dpkg-dist = 8f6dc44b86c049c9  (2365464 B)
+    divert: 已在位
+    hold:   已在位
+    登记: b1b9a8f01fef673ec3380d348dd20a5010ad523019794462b440e3b2205a58a3  phosh-2018-p1
+
+生效需要重开桌面会话：systemctl restart greetd（会关掉所有 app）
+old_phosh_pid=392322
+debug_env=OK
+unlock_via_wtype=1
+[lock] acquired（1 pid=3707564）
+[Inferior 1 (process 402853) detached]
+[lock] acquired（1 pid=3707606）
+baseline_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+$1 = 0x0
+baseline_vals mode=2 claimed=1 inhibited=0 shell=0
+[lock] acquired（1 pid=3708229）
+app_pid=408599
+inhibit_on_log=SEEN
+fullscreen_state
+STATE mode=2 claimed=0 desired=0 lock=0 inhibited=1 blanked=0 shell=0
+$1 = 0x0
+fullscreen_vals mode=2 claimed=0 desired=0 inhibited=1
+fullscreen=PASS
+release_log=SEEN
+inhibit_off_log=SEEN
+after_close_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+$1 = 0xaae370d4fd90 "right-up"
+after_close_vals mode=2 claimed=1 desired=1 inhibited=0
+after_close=PASS
+== P1 真机摘要（20261224T071312Z）==
+log=/home/xuqianhui/y700-elden/phosh/reports/artifacts/phosh-2018-p1-device-test-20261224T071312Z/journal.txt lines=369
+-- P1 shell debug --
+12月 24 15:13:54.050624 elden phosh[402853]: Rotation suggestion inhibited: 1 (landscape: 1)
+12月 24 15:13:56.554837 elden phosh[402853]: Rotation suggestion inhibited: 0 (landscape: 1)
+-- 建议/claim 事件 --
+12月 24 15:13:37.510419 elden phosh[402853]: Rotation suggestion: right-up
+12月 24 15:13:42.529884 elden phosh[402853]: Rotation suggestion: none
+12月 24 15:13:54.050633 elden phosh[402853]: Claiming accelerometer: 0
+12月 24 15:13:54.058374 elden phosh[402853]: Released accelerometer
+12月 24 15:13:56.554845 elden phosh[402853]: Claiming accelerometer: 1
+12月 24 15:13:56.570573 elden phosh[402853]: Claimed accelerometer
+12月 24 15:13:56.870706 elden phosh[402853]: Rotation suggestion: right-up
+-- 计数 --
+inhibit_on=1 inhibit_off=1 accepted=0
+released=1 failed_claim=0 stale=0
+RESULT=PASS
+restore=OK stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+orientation_lock_restored=false

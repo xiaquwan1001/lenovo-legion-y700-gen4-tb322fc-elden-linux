@@ -4,7 +4,7 @@
 > 基线：`World/Phosh/phosh!2018` 远端 branch `rotation-suggestion` = `aed8d787`（2026-12-08）。
 > 本地提交：`563876e6`（父 `aed8d787`）；补丁 `0001-rotation-manager-drive-suggestion-claim-from-intent.patch`。
 > 本地工作树：`/tmp/phosh-2018-20261224`（`git@gitlab.gnome.org:xuqianhui1001/phosh.git` clone）。
-> **P1 离线跟进（2026-12-24）**：本地提交 `7da0e3d7`（父 `563876e6`），补丁 `0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`；**仅离线源码/单测/构建，真机/合成器验证未做（待用户醒后）**，详见 `phosh/reports/phosh-2018-p1-offline-20261224.md`。
+> **P1 跟进（2026-12-24）**：本地提交 `7da0e3d7`（父 `563876e6`），补丁 `0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`；**离线源码/单测/构建 + 真机核心路径 PASS（释放 sensor+清建议+恢复，mode 不变；全量 meson test 未跑）**，详见 `phosh/reports/phosh-2018-p1-offline-20261224.md` 与 `phosh/reports/phosh-2018-p1-device-test-20261224.md`。
 
 ## 改动
 
@@ -34,11 +34,11 @@
 
 1. MR 描述更新草稿在 `phosh/drafts/phosh-2018-intent-20261224/mr-description.md`（intent 口径），**未发送**；待用户确认后再改 MR 描述/回帖。
 2. 默认 `suggestion-inhibited=FALSE` 真机实测：锁屏仍 claim 传感器并跑建议定时器，但按钮被锁屏层遮挡不可见（报告 §2 #11）；若想默认锁屏省电/不提示，需要 shell 策略层接一个输入源（例如 shell-state→inhibited），不要写回 core 硬编码。
-3. 后续：① 人工物理旋转补测 orientation 变化/抖动翻转；② 独占横屏全屏 app 前台由 shell/activity 层计算 `suggestion-inhibited`：**P1 离线已接线（commit `7da0e3d7`，见下 §P1），真机/合成器验证待用户醒后**；③ iio 3.9-1 同 tick Claim+Release 可挂 25 s 超时（已观察未归因）。
+3. 后续：① 人工物理旋转补测 orientation 变化/抖动翻转；② 独占横屏全屏 app 前台由 shell/activity 层计算 `suggestion-inhibited`：**P1 已接线（commit `7da0e3d7`，见下 §P1），真机核心路径已 PASS（2026-12-24）**；③ iio 3.9-1 同 tick Claim+Release 可挂 25 s 超时（已观察未归因）。
 
 ## P1（2026-12-24 离线）：shell 层接 `suggestion-inhibited`
 
-> 状态：**离线源码 + 单测 + chroot 构建通过；真机/合成器验证未做（未上机，待用户醒后）**。
+> 状态：**离线源码 + 单测 + chroot 构建通过；真机核心路径 PASS（2026-12-24，见 `phosh/reports/phosh-2018-p1-device-test-20261224.md`）；全量 meson test 未跑**。
 > 提交：`7da0e3d7`（父 `563876e6`）；补丁 `0002-shell-inhibit-rotation-suggestions-for-landscape-fullscreen-apps.patch`；报告 `phosh/reports/phosh-2018-p1-offline-20261224.md`。
 
 1. **判定口径（只在 shell 层计算，不写进 rotation-manager core）**
