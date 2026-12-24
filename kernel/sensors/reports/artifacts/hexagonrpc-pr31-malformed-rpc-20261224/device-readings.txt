@@ -1,0 +1,461 @@
+device readings (verbatim excerpts from runs/*.log, 2026-12-24 malformed-RPC session)
+full .log files remain in this directory (gitignored per .gitignore reports/artifacts policy)
+
+================ session 20261224T164238-session.log (key lines: phases/rc/boot) ================
+file: runs/20261224T164238-session.log
+== [2026-12-24T08:42:38Z] session start dir=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224 (device lock held by outer device-lock.sh)
+== [2026-12-24T08:42:38Z] DEVICE_LOCK_HELD=1
+== [2026-12-24T08:42:38Z] phase status start
+== who: dctl who
+== put-device-script: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== phase status
+== device-status: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh status
+== DONE phase=status attach_rc=0 malformed_rc=0 restore_rc=0 run=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164238
+== [2026-12-24T08:42:39Z] phase status rc=0
+== [2026-12-24T08:42:39Z] phase snapshot start
+== who: dctl who
+== put-device-script: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== phase snapshot
+== device-snapshot: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh snapshot
+== get-snapshot-state.env: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/state.env /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-state.env
+== get-snapshot-state.txt: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/state.txt /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-state.txt
+== get-snapshot-bin.sha: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/bin.sha /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-bin.sha
+== get-snapshot-root-manifest.sha256: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/root-manifest.sha256 /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-root-manifest.sha256
+== get-snapshot-boot-id.pre: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/boot-id.pre /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-boot-id.pre
+== get-snapshot-uts.pre: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/uts.pre /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-uts.pre
+== get-snapshot-overlay.tar: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/overlay.tar /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-overlay.tar
+== get-snapshot-root.tar: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/root.tar /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-root.tar
+== get-snapshot-sensorspd-journal-boot.log: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/sensorspd-journal-boot.log /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239/snapshot-sensorspd-journal-boot.log
+== DONE phase=snapshot attach_rc=0 malformed_rc=0 restore_rc=0 run=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164239
+== [2026-12-24T08:42:44Z] phase snapshot rc=0
+== [2026-12-24T08:42:44Z] phase env-enter start
+== who: dctl who
+== put-device-script: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== phase env-enter
+== snapshot-check: dctl ssh test -d /var/lib/hrpcd-pr31-malformed-20261224-snapshot && test -f /var/lib/hrpcd-pr31-malformed-20261224-snapshot/boot-id.pre
+== baseline-enter: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh baseline-enter
+== get-enter-boot-id: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/boot-id.at-enter /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164244/boot-id.at-enter
+== env-enter: reboot device (old boot_id=5c74eb8d-27e7-47b0-9bb6-203dd7fc9ee9, wait <= 900s)
+== env-enter: new boot_id=548c6dfc-322a-40c3-9600-99d9c6630194 (waited 212s)
+== put-device-script-after-reboot: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== baseline-verify: dctl ssh WAIT_IIO_SECS=240 sh /tmp/hrpcd-pr31-device-test.sh baseline-verify
+== get-verified-boot-id: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/baseline-verified /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164244/boot-id.verified
+== DONE phase=env-enter attach_rc=0 malformed_rc=0 restore_rc=0 run=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164244
+== [2026-12-24T08:48:15Z] phase env-enter rc=0
+== [2026-12-24T08:48:15Z] phase all start
+== who: dctl who
+== put-device-script: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== phase prep
+== device-prep: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh prep
+== deploy-bin: dctl put /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-malformed-rpc-20261224/hexagonrpcd-patched.static /usr/local/bin/hexagonrpcd-patched --mode 755
+== prep-verify: dctl ssh EXPECT_NEW_SHA=fdbf6097f940ff25c2c8ed2d50df8d6687fa4f3facd761c382161a1128517b1b sh /tmp/hrpcd-pr31-device-test.sh prep-verify
+== put-testbin: dctl put /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-malformed-rpc-20261224/test_overlay.aarch64.static /tmp/hrpcd-test_overlay --mode 755
+== device-test-overlay: dctl ssh timeout -k 5 30 /tmp/hrpcd-test_overlay
+== rm-testbin: dctl ssh rm -f /tmp/hrpcd-test_overlay
+== put-testapps: dctl put /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-malformed-rpc-20261224/test_apps_std.aarch64.static /tmp/hrpcd-test_apps_std --mode 755
+== device-test-apps-std: dctl ssh timeout -k 5 30 /tmp/hrpcd-test_apps_std
+== rm-testapps: dctl ssh rm -f /tmp/hrpcd-test_apps_std
+== phase attach
+== device-attach: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh attach
+== get-overlay-tar: dctl get /tmp/hrpcd-overlay-after.tar /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815/overlay-after.tar
+== get-journal-attach: dctl get /tmp/hrpcd-journal-attach.log /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815/journal-attach.log
+== get-ssccli-log: dctl get /tmp/hrpcd-ssccli.log /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815/ssccli.log
+== phase malformed
+== put-malbin: dctl put /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-malformed-rpc-20261224/test_listener_malformed.aarch64.static /tmp/hrpcd-test_listener_malformed --mode 755
+== device-malformed: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh malformed
+== get-malformed-main: dctl get /tmp/hrpcd-malformed-main.log /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815/malformed-main.log
+== get-malformed-nin0: dctl get /tmp/hrpcd-malformed-nin0.log /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815/malformed-nin0.log
+== get-malformed-outbuf-short: dctl get /tmp/hrpcd-malformed-outbuf-short.log /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815/malformed-outbuf-short.log
+== get-malformed-journal: dctl get /tmp/hrpcd-malformed-journal.log /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815/malformed-journal.log
+== rm-malbin: dctl ssh rm -f /tmp/hrpcd-test_listener_malformed
+== phase restore
+== device-restore: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh restore
+== DONE phase=all attach_rc=0 malformed_rc=0 restore_rc=0 run=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164815
+== [2026-12-24T08:48:48Z] phase all rc=0
+== [2026-12-24T08:48:48Z] phase env-restore start
+== who: dctl who
+== put-device-script: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== phase env-restore
+== baseline-restore-arm: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh baseline-restore
+== get-arm-boot-id: dctl get /var/lib/hrpcd-pr31-malformed-20261224-snapshot/restore-armed.boot-id /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164848/restore-armed.boot-id
+== env-restore: reboot device (old boot_id=548c6dfc-322a-40c3-9600-99d9c6630194, wait <= 900s)
+== env-restore: new boot_id=c34dab08-08fe-47d5-b41b-f9c5c62f69b9 (waited 211s)
+== put-device-script-after-reboot: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== baseline-restore-verify: dctl ssh WAIT_ACTIVE_SECS=90 sh /tmp/hrpcd-pr31-device-test.sh baseline-restore-verify
+== device-status-after: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh status
+== cleanup-temp: dctl ssh rm -f /tmp/hrpcd-pr31-device-test.sh /tmp/hrpcd-test_overlay /tmp/hrpcd-test_apps_std /tmp/hrpcd-test_listener_malformed /tmp/hrpcd-overlay-after.tar /tmp/hrpcd-journal-attach.log /tmp/hrpcd-ssccli.log /tmp/hrpcd-ssccli-after.log /tmp/hrpcd-malformed-main.log /tmp/hrpcd-malformed-nin0.log /tmp/hrpcd-malformed-outbuf-short.log /tmp/hrpcd-malformed-journal.log
+== DONE phase=env-restore attach_rc=0 malformed_rc=0 restore_rc=0 run=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164848
+== [2026-12-24T08:52:23Z] phase env-restore rc=0
+== [2026-12-24T08:52:23Z] phase status start
+== who: dctl who
+== put-device-script: dctl put /home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/device-device.sh /tmp/hrpcd-pr31-device-test.sh --mode 755
+== phase status
+== device-status: dctl ssh sh /tmp/hrpcd-pr31-device-test.sh status
+== DONE phase=status attach_rc=0 malformed_rc=0 restore_rc=0 run=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T165223
+== [2026-12-24T08:52:24Z] phase status rc=0
+== [2026-12-24T08:52:24Z] session end all_rc=0 env_restore_rc=0 final_status_rc=0 log=/home/xuqianhui/y700-elden/kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/runs/20261224T164238-session.log
+
+================ snapshot state 20261224T164239 ================
+file: runs/20261224T164239/snapshot-state.txt
+boot_id=5c74eb8d-27e7-47b0-9bb6-203dd7fc9ee9
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+date_utc=2026-12-24T08:24:47Z
+uptime_sec=16
+sensorspd_enabled=enabled
+sensorspd_active=active
+sync_enabled=enabled
+iio_active=active
+hexagonrpcd_enabled=masked
+hexagonrpcd_adsp_enabled=masked
+failed_count=0
+journal_entries_this_boot=12
+remoteproc0=running
+fastrpc_adsp=present
+
+================ env-enter 20261224T164244 baseline-enter ================
+file: runs/20261224T164244/baseline-enter.log
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh baseline-enter
+[lock] acquired（1 pid=1033481）
+== disable + stop elden-sensorspd (current enabled=enabled)
+Removed '/etc/systemd/system/multi-user.target.wants/elden-sensorspd.service'.
+pre_reboot_boot_id=5c74eb8d-27e7-47b0-9bb6-203dd7fc9ee9
+BASELINE_ENTER_DONE enabled=disabled active=inactive; host must reboot and verify new boot
+
+================ env-enter 20261224T164244 baseline-verify ================
+file: runs/20261224T164244/baseline-verify.log
+$ dctl ssh WAIT_IIO_SECS=240 sh /tmp/hrpcd-pr31-device-test.sh baseline-verify
+[lock] acquired（1 pid=1071888）
+new_boot_id=548c6dfc-322a-40c3-9600-99d9c6630194 uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb iio_wait_secs=115
+failed_count=0
+BASELINE_VERIFY_OK
+
+================ prep 20261224T164815 ================
+file: runs/20261224T164815/device-prep.log
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh prep
+[lock] acquired（1 pid=1096068）
+== preconditions
+== backup manifest + binary + overlay + two -R files
+root_manifest_files=491
+overlay_backup=4
+removed_from_R=/var/lib/hrpcd-root/sensors/registry/DIR
+removed_from_R=/var/lib/hrpcd-root/sensors/registry/sns_reg_version
+overlay_ready=0 files owner=fastrpc:fastrpc 755
+PREP_DONE
+
+================ prep-verify 20261224T164815 ================
+file: runs/20261224T164815/prep-verify.log
+$ dctl ssh EXPECT_NEW_SHA=fdbf6097f940ff25c2c8ed2d50df8d6687fa4f3facd761c382161a1128517b1b sh /tmp/hrpcd-pr31-device-test.sh prep-verify
+[lock] acquired（1 pid=1096293）
+-rwxr-xr-x 1 root root 151144 12月24日 16:48 /usr/local/bin/hexagonrpcd-patched
+bin_sha=fdbf6097f940ff25c2c8ed2d50df8d6687fa4f3facd761c382161a1128517b1b
+Usage: /usr/local/bin/hexagonrpcd-patched [options] -f DEVICE
+
+Server for FastRPC remote procedure calls from Qualcomm DSPs
+PREP_VERIFY_OK old_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2 new_sha=fdbf6097f940ff25c2c8ed2d50df8d6687fa4f3facd761c382161a1128517b1b
+
+================ attach 20261224T164815 ================
+file: runs/20261224T164815/device-attach.log
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh attach
+[lock] acquired（1 pid=1097132）
+== start elden-sensorspd (single attach; keep disabled)
+start_utc=2026-12-24T08:48:19Z
+start_utc_done=2026-12-24T08:48:19Z
+== check device still alive + service state
+ 16:48:31 up 2 min,  2 users,  load average: 1.84, 1.10, 0.45
+ActiveState=active
+SubState=running
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Thu 2026-12-24 16:48:19 CST
+ExecMainStatus=0
+  12737 fastrpc  hexagonrpcd-pat /usr/local/bin/hexagonrpcd-patched -f /dev/fastrpc-adsp -d adsp -s -R /var/lib/hrpcd-root/ -O /var/lib/hexagonrpc
+== journal since start
+12月 24 16:48:19 elden systemd[1]: Started elden-sensorspd.service - hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors.
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open oemconfig.so: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/pakala_qsh_ble_0.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/bonito_qsh_ble_0.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/qsh_camera_imx688_4.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/sns_amd_sw_disabled.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/sns_presence_detect.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/sns_tilt_sw_disabled.json: No such file or directory
+12月 24 16:48:19 elden elden-sensorspd-start[12737]: Could not open /vendor/etc/sensors/config/qsh_ble.json: No such file or directory
+12月 24 16:48:20 elden elden-sensorspd-start[12737]: Could not open ./sns_tppe.so: No such file or directory
+12月 24 16:48:20 elden elden-sensorspd-start[12737]: Could not open /mnt/vendor/persist/sensors/registry/registry/sns_odp_config_params.bin: No such file or directory
+0 :: Could not open /mnt/vendor/persist/sensors/registry/sns_reg_version
+0 :: Could not open /mnt/vendor/persist/sensors/registry/parsed_file_list.csv
+0 :: Could not open /mnt/vendor/persist/sensors/registry/registry/DIR for writing
+0 :: sns_registry_4
+0 :: crash detected
+0 :: fatal error received
+0 :: PDM:
+== overlay files + sizes
+18628 /var/lib/hexagonrpc/persist/sensors/cam_registry_dump.txt
+3 /var/lib/hexagonrpc/persist/sensors/registry/DIR
+15719 /var/lib/hexagonrpc/persist/sensors/registry/parsed_file_list.csv
+295 /var/lib/hexagonrpc/persist/sensors/registry/qsh_camera.dbg_flags
+880 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v4_0_sensors.json.ccd_te0_sensor0
+524 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_cd0_sensor0
+755 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_gmd_sensor0
+699 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_gmd_sensor1
+880 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_te1_sensor0
+1239 /var/lib/hexagonrpc/persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_te1_sensor1
+9 /var/lib/hexagonrpc/persist/sensors/registry/sns_reg_version
+D /var/lib/hexagonrpc
+D /var/lib/hexagonrpc/persist
+D /var/lib/hexagonrpc/persist/sensors
+D /var/lib/hexagonrpc/persist/sensors/registry
+ok size=18628 /var/lib/hexagonrpc/persist/sensors/cam_registry_dump.txt
+ok size=15719 /var/lib/hexagonrpc/persist/sensors/registry/parsed_file_list.csv
+ok size=3 /var/lib/hexagonrpc/persist/sensors/registry/DIR
+ok size=9 /var/lib/hexagonrpc/persist/sensors/registry/sns_reg_version
+ok undeclared_registry_files=7
+== sensorproxy sync + sensors
+sync_rc=0
+iio_active=active
+HasAccelerometer: b true
+HasAmbientLight: b true
+HasProximity: b true
+--- accelerometer samples
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.745855 m/s²
+Accelerometer sensor measurement: X=-0.117914 Y=1.478762 Z=9.750643 m/s²
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.741066 m/s²
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.745855 m/s²
+Accelerometer sensor measurement: X=-0.117914 Y=1.469185 Z=9.750643 m/s²
+accelerometer_lines=5
+failed_count=0
+remoteproc0=running
+ATTACH_RESULT=PASS
+
+================ malformed 20261224T164815 ================
+file: runs/20261224T164815/device-malformed.log
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh malformed
+[lock] acquired（1 pid=1102540）
+testbin_sha=37a6ef78166142e84acf5b9d904225a7276903e4f9b3a3f3bb07758474d4af32
+malformed_pre_pid=12737 NRestarts=0 failed=0
+== run malformed RPC matrix (main; expect rc=0)
+malformed_main_rc=0
+method 3: unsupported handle: 1
+method 3: handles are not supported, but got 1 in, 0 out
+method 3: handles are not supported, but got 0 in, 1 out
+method 20: unsupported method (14000000)
+method 20: unsupported method (14000200)
+method 7: unsupported method (07000100)
+method 31: expected extended method ID, but got none
+method 31: expected extended method ID, but got none
+method 99: unsupported method (1f010000)
+method 4: invoked with 1/2 buffers, signature mismatch
+method 4: invoked with 1/0 buffers, signature mismatch
+method 5: invoked with 2/1 buffers, signature mismatch
+method 24: invoked with 2/1 buffers, signature mismatch
+method 31: invoked with 2/1 buffers, signature mismatch
+method 34: invoked with 3/1 buffers, signature mismatch
+method 36: invoked with 5/1 buffers, signature mismatch
+Input buffers larger than 524288 are not supported
+driver: ret=-1 init_calls=1 requests=23 replies=23 impl_calls=7
+PASS handle_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_in_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_out_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_method20 result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_nout2 result=20 outbufs_len=16 out_sizes=[0,0] encoded_written=8
+PASS impl_null_nout1 result=20 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_missing_inbufs result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS ext_method_short_word result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_mismatch_prim_short result=14 outbufs_len=24 out_sizes=[8,0] encoded_written=20
+PASS fread_mismatch_nout0 result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+PASS fread_extra_outbuf result=0 outbufs_len=40 out_sizes=[8,5,0] encoded_written=33
+PASS fwrite_mismatch_inbuf_size result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fwrite_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fremove_mismatch_extra_outbuf result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS stat_ext_mismatch_inbuf_size result=14 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS stat_ext_ok result=0 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS fopen_fd_ext_mismatch_path_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_mismatch_mode_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fread_after_errors_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+MALFORMED_LISTENER_CASES=23 FAILS=0
+MALFORMED_LISTENER_TEST_OK
+== run diagnostic probes (not pass criteria; record rc)
+probe_nin0_rc=0
+PROBE nin0: n_in=0 with apps_std_fread def
+method 4: invoked with 0/2 buffers, signature mismatch
+Input buffers larger than 524288 are not supported
+driver: ret=-1 init_calls=1 requests=1 replies=1 impl_calls=0
+OBS probe_nin0_fread result=14 outbufs_len=24
+probe_outbuf_short_rc=139
+PROBE outbuf-short: n_out=1 with apps_std_fread def (needs 2)
+timeout: 被监视的命令已核心转储
+Segmentation fault
+== service health after malformed harness
+malformed_post_pid=12737 NRestarts=0 active=active failed=0
+0 :: Could not open /mnt/vendor/persist/sensors/registry/sns_reg_version
+0 :: Could not open /mnt/vendor/persist/sensors/registry/parsed_file_list.csv
+0 :: Could not open /mnt/vendor/persist/sensors/registry/registry/DIR for writing
+0 :: sns_registry_4
+0 :: crash detected
+0 :: fatal error received
+0 :: PDM:
+0 :: Refusing to remove/rename
+0 :: signature mismatch
+0 :: unsupported handle
+0 :: unsupported method
+0 :: handles are not supported
+0 :: expected extended method ID
+0 :: Input buffers larger than
+0 :: Could not allocate error output buffers
+0 :: Could not fetch next FastRPC message
+0 :: Expected more input buffers
+== sensors alive after malformed harness
+HasAccelerometer: b true
+HasAmbientLight: b true
+HasProximity: b true
+Accelerometer sensor measurement: X=-0.117914 Y=1.473973 Z=9.745855 m/s²
+Accelerometer sensor measurement: X=-0.117914 Y=1.473973 Z=9.741066 m/s²
+Accelerometer sensor measurement: X=-0.117914 Y=1.473973 Z=9.745855 m/s²
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.741066 m/s²
+Accelerometer sensor measurement: X=-0.122702 Y=1.473973 Z=9.741066 m/s²
+accelerometer_lines_after=5
+remoteproc0=running
+MALFORMED_RESULT=PASS probes=(nin0_rc=0 outbuf_short_rc=139)
+
+================ malformed main matrix 20261224T164815 ================
+file: runs/20261224T164815/malformed-main.log
+method 3: unsupported handle: 1
+method 3: handles are not supported, but got 1 in, 0 out
+method 3: handles are not supported, but got 0 in, 1 out
+method 20: unsupported method (14000000)
+method 20: unsupported method (14000200)
+method 7: unsupported method (07000100)
+method 31: expected extended method ID, but got none
+method 31: expected extended method ID, but got none
+method 99: unsupported method (1f010000)
+method 4: invoked with 1/2 buffers, signature mismatch
+method 4: invoked with 1/0 buffers, signature mismatch
+method 5: invoked with 2/1 buffers, signature mismatch
+method 24: invoked with 2/1 buffers, signature mismatch
+method 31: invoked with 2/1 buffers, signature mismatch
+method 34: invoked with 3/1 buffers, signature mismatch
+method 36: invoked with 5/1 buffers, signature mismatch
+Input buffers larger than 524288 are not supported
+driver: ret=-1 init_calls=1 requests=23 replies=23 impl_calls=7
+PASS handle_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_in_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_out_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_method20 result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_nout2 result=20 outbufs_len=16 out_sizes=[0,0] encoded_written=8
+PASS impl_null_nout1 result=20 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_missing_inbufs result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS ext_method_short_word result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_mismatch_prim_short result=14 outbufs_len=24 out_sizes=[8,0] encoded_written=20
+PASS fread_mismatch_nout0 result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+PASS fread_extra_outbuf result=0 outbufs_len=40 out_sizes=[8,5,0] encoded_written=33
+PASS fwrite_mismatch_inbuf_size result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fwrite_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fremove_mismatch_extra_outbuf result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS stat_ext_mismatch_inbuf_size result=14 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS stat_ext_ok result=0 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS fopen_fd_ext_mismatch_path_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_mismatch_mode_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fread_after_errors_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+MALFORMED_LISTENER_CASES=23 FAILS=0
+MALFORMED_LISTENER_TEST_OK
+
+================ malformed probe nin0 20261224T164815 ================
+file: runs/20261224T164815/malformed-nin0.log
+PROBE nin0: n_in=0 with apps_std_fread def
+method 4: invoked with 0/2 buffers, signature mismatch
+Input buffers larger than 524288 are not supported
+driver: ret=-1 init_calls=1 requests=1 replies=1 impl_calls=0
+OBS probe_nin0_fread result=14 outbufs_len=24
+
+================ malformed probe outbuf-short 20261224T164815 ================
+file: runs/20261224T164815/malformed-outbuf-short.log
+PROBE outbuf-short: n_out=1 with apps_std_fread def (needs 2)
+timeout: 被监视的命令已核心转储
+Segmentation fault
+
+================ restore 20261224T164815 ================
+file: runs/20261224T164815/device-restore.log
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh restore
+[lock] acquired（1 pid=1104072）
+== stop services
+== restore binary
+binary_restored sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2
+== restore two -R files
+restored=/var/lib/hrpcd-root/sensors/registry/DIR size=3
+restored=/var/lib/hrpcd-root/sensors/registry/sns_reg_version size=9
+== restore overlay
+overlay_restored files=4
+== verify -R manifest unchanged
+manifest_rc=0 ok=491 fail=0
+== verify baseline state (test baseline: disabled/inactive)
+sensorspd_enabled=disabled
+sensorspd_active=inactive
+iio_active=inactive
+hexagonrpcd_enabled=masked
+hexagonrpcd_adsp_enabled=masked
+failed_count=0
+-rwxr-xr-x 1 root root 68704 12月19日 21:53 /usr/local/bin/hexagonrpcd-patched
+restored_bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2
+restore_target=test-baseline(sensorspd=disabled/inactive, hexagonrpcd*=masked)
+== clean temp files + backup dir (snapshot kept for production baseline restore)
+RESTORE_OK
+
+================ env-restore arm 20261224T164848 ================
+file: runs/20261224T164848/baseline-restore-arm.log
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh baseline-restore
+[lock] acquired（1 pid=1104531）
+== restore production baseline (original sensorspd enabled=enabled)
+Created symlink '/etc/systemd/system/multi-user.target.wants/elden-sensorspd.service' → '/etc/systemd/system/elden-sensorspd.service'.
+restore_arm_boot_id=548c6dfc-322a-40c3-9600-99d9c6630194
+BASELINE_RESTORE_ARMED enabled=enabled; host must reboot and verify production baseline
+
+================ env-restore verify 20261224T164848 ================
+file: runs/20261224T164848/baseline-restore-verify.log
+$ dctl ssh WAIT_ACTIVE_SECS=90 sh /tmp/hrpcd-pr31-device-test.sh baseline-restore-verify
+[lock] acquired（1 pid=1122899）
+manifest_rc=0 ok=491 fail=0
+bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2 (matches snapshot=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2)
+overlay_files=4
+sensorspd_enabled=enabled active=active NRestarts=0
+iio_active=active
+HasAccelerometer: b true
+HasAmbientLight: b true
+HasProximity: b true
+failed_count=0
+BASELINE_RESTORE_VERIFY_OK
+
+================ final status 20261224T165223 ================
+file: runs/20261224T165223/device-status.log
+$ dctl ssh sh /tmp/hrpcd-pr31-device-test.sh status
+[lock] acquired（1 pid=1123567）
+== boot_id=c34dab08-08fe-47d5-b41b-f9c5c62f69b9
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+ 16:48:58 up 0 min,  2 users,  load average: 4.13, 0.90, 0.29
+sensorspd_enabled=enabled
+sensorspd_active=active
+sync_enabled=enabled
+sync_active=active
+iio_active=active
+hexagonrpcd_enabled=masked
+hexagonrpcd_adsp_enabled=masked
+failed=0
+-rwxr-xr-x 1 root root 68704 12月19日 21:53 /usr/local/bin/hexagonrpcd-patched
+bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2
+sns_reg_conf_sha=577bae86c5cc0521c41514459c0a6b81655c911f1225fdf32165ad145d96f2ee size=271
+root_files=491
+rootfile_present=/var/lib/hrpcd-root/sensors/registry/DIR size=3
+rootfile_present=/var/lib/hrpcd-root/sensors/registry/sns_reg_version size=9
+overlay_entries=4
+overlay_dir=fastrpc:fastrpc 755
+backup_exists=no
+snapshot_exists=no
+journal_entries_this_boot=12
+fastrpc_node=present crw-rw---- fastrpc:fastrpc
+remoteproc0=running

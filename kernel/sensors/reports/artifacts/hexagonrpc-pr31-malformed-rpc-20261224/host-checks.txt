@@ -1,0 +1,96 @@
+host-side build + sanitizer checks for test_listener_malformed (2026-12-24)
+source: /tmp/hexagonrpc-pr31-refactor HEAD 72e90cba72cf75ec2dd35308dfe5fae439482894
+  listener.c         sha256 f4d26ea0a1991b09b172315752b25185f325279ef19e188401aa6fb9ad6265d5
+  iobuffer.c         sha256 61543cb6d64d7f94c8600ac208af85d50ea4e18c966261490f87cc3763fa2e7a
+  interface/apps_std.c         sha256 1cd702dba026acad9c5dce9d92557b004b40a8591f3248aa96763c3311d60f84
+  interface/adsp_listener.c    sha256 b5be1a7c22aa8c2921e465ba06c0eedce4de1b5f598213cfbeb3dd81fe7dfeac
+harness source: kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/test_listener_malformed.c
+  sha256 a28a7a37d290d452788558f2a83fccf9a8fac80b1db7f80d2265b0c3bbee6c12
+
+[1] host x86_64 ASan+UBSan build
+$ gcc -fsanitize=address,undefined -fno-sanitize=alignment -g -O1 -Wall -Wextra -Wno-unused-parameter \
+    -I$SRC/hexagonrpcd -I$SRC/include -o $OUT/test_listener_malformed.x86.asan \
+    $ART/test_listener_malformed.c \
+    $SRC/hexagonrpcd/listener.c $SRC/hexagonrpcd/iobuffer.c \
+    $SRC/hexagonrpcd/interface/apps_std.c $SRC/hexagonrpcd/interface/adsp_listener.c
+result: rc=0, 0 warnings; binary sha256 beaa2c4c0da18623a26ecf2f90b0cc22d184e0d9e5fb832e1be868a5655bb752
+
+[2] host ASan main matrix (outbufs/output);
+$ ASAN_OPTIONS=detect_leaks=0 $OUT/test_listener_malformed.x86.asan main 2>/dev/null
+driver: ret=-1 init_calls=1 requests=23 replies=23 impl_calls=7
+PASS handle_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_in_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS handles_out_args result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_method20 result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS def_null_nout2 result=20 outbufs_len=16 out_sizes=[0,0] encoded_written=8
+PASS impl_null_nout1 result=20 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_missing_inbufs result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS ext_method_short_word result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS ext_method_oob result=20 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_mismatch_prim_short result=14 outbufs_len=24 out_sizes=[8,0] encoded_written=20
+PASS fread_mismatch_nout0 result=14 outbufs_len=0 out_sizes=[] encoded_written=0
+PASS fread_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+PASS fread_extra_outbuf result=0 outbufs_len=40 out_sizes=[8,5,0] encoded_written=33
+PASS fwrite_mismatch_inbuf_size result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fwrite_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fremove_mismatch_extra_outbuf result=14 outbufs_len=8 out_sizes=[0] encoded_written=4
+PASS stat_ext_mismatch_inbuf_size result=14 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS stat_ext_ok result=0 outbufs_len=104 out_sizes=[96] encoded_written=104
+PASS fopen_fd_ext_mismatch_path_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_mismatch_mode_len result=14 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fopen_env_fd_ext_ok result=0 outbufs_len=16 out_sizes=[8] encoded_written=16
+PASS fread_after_errors_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+MALFORMED_LISTENER_CASES=23 FAILS=0
+MALFORMED_LISTENER_TEST_OK
+rc=0
+
+[3] host ASan+LSan main matrix (leak check)
+$ ASAN_OPTIONS=detect_leaks=1 $OUT/test_listener_malformed.x86.asan main >/dev/null 2>/tmp/asan_main_err.txt
+rc=1 (LSan found leaks)
+  Direct leak of 32 byte(s) alloc_outbufs4 listener.c:300 (returned array)
+  Indirect leak of 8 byte(s) alloc_outbufs4 listener.c:405 (out[0].p)
+  Indirect leak of 5 byte(s) alloc_outbufs4 listener.c:365 (out[1].p)
+  SUMMARY: AddressSanitizer: 45 byte(s) leaked in 3 allocation(s).
+Interpretation: exactly the `returned` buffers of the last processed request
+(fread_after_errors_ok: n_out=2 -> 32+8+5 bytes). run_fastrpc_listener() breaks
+out of the loop in return_for_next_invoke() on the oversized terminal request
+before the top-of-loop iobuf_free() runs; process exit reclaims them. No
+per-request leak: all 22 earlier replies/decoded buffers were freed.
+
+[4] host ASan probe nin0 (n_in=0 for apps_std_fread def)
+$ ASAN_OPTIONS=detect_leaks=0 $OUT/test_listener_malformed.x86.asan nin0
+==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x... at pc ... in count_sizes4
+READ of size 8 at 0x... thread T0
+    #0 count_sizes4 /tmp/hexagonrpc-pr31-refactor/hexagonrpcd/listener.c:107
+    #1 invoke_requested_procedure listener.c:631
+    #2 run_fastrpc_listener listener.c:694
+0x... is located 7 bytes after 1-byte region allocated by inbuf_decode_start iobuffer.c:146
+rc=1 (ABORTING)
+
+[5] host ASan probe outbuf-short (n_out=1 for apps_std_fread def which needs prim+OUT_BLOB_SEQ)
+$ ASAN_OPTIONS=detect_leaks=0 $OUT/test_listener_malformed.x86.asan outbuf-short
+==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x... WRITE of size 8
+    #0 alloc_outbufs4 /tmp/hexagonrpc-pr31-refactor/hexagonrpcd/listener.c:364
+    #1 invoke_requested_procedure listener.c:644
+    #2 run_fastrpc_listener listener.c:694
+0x... is located 0 bytes after 16-byte region [..) allocated by calloc in alloc_outbufs4 listener.c:300
+rc=1 (ABORTING)
+
+[6] host UBSan (alignment included on, single misaligned store)
+$ gcc -fsanitize=undefined ... -o /tmp/test_ubsan ... && /tmp/test_ubsan main 2>&1 | grep -i "runtime error" | sort | uniq -c
+      1 /tmp/hexagonrpc-pr31-refactor/hexagonrpcd/iobuffer.c:219:21: runtime error: store to misaligned address ... for type 'uint32_t', which requires 4 byte alignment
+(outbufs_encode writes the 4-byte LE size through an unaligned pointer when the
+previous buffer length is not 4-aligned; pre-existing, iobuffer.c untouched by PR #31)
+
+[7] aarch64 static build + qemu-aarch64 pre-flight
+$ ~/toolchains/aarch64-linux-musl-cross/bin/aarch64-linux-musl-gcc -static -O2 -Wall -Wextra \
+    -Wno-unused-parameter -I$SRC/hexagonrpcd -I$SRC/include \
+    -o $OUT/test_listener_malformed.aarch64.static $ART/test_listener_malformed.c \
+    $SRC/hexagonrpcd/listener.c $SRC/hexagonrpcd/iobuffer.c \
+    $SRC/hexagonrpcd/interface/apps_std.c $SRC/hexagonrpcd/interface/adsp_listener.c
+rc=0, 0 warnings; sha256 37a6ef78166142e84acf5b9d904225a7276903e4f9b3a3f3bb07758474d4af32
+$ qemu-aarch64 $OUT/test_listener_malformed.aarch64.static main   -> rc=0, MALFORMED_LISTENER_CASES=23 FAILS=0
+$ qemu-aarch64 $OUT/test_listener_malformed.aarch64.static nin0   -> rc=0, OBS result=14 outbufs_len=24
+$ qemu-aarch64 $OUT/test_listener_malformed.aarch64.static outbuf-short -> rc=139 (SIGSEGV, core dumped;
+    cwd core file qemu_...core removed before commit)
