@@ -38,3 +38,23 @@ rc=1
 VERDICT: RED
 rc=1
 
+### 2026-12-25 用户指示压缩 commit message 后（fornext-v4 / master-v4）
+== kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+   subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+   长度: 正文 17 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Lenovo'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Y700'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'TB322FC'（灰区：仅作证据陈述）
+   WARN: R1 diff 块注释连续 7 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: drivers/power/supply/qcom_battmgr.c:62
+VERDICT: WARN
+rc=2
+== kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/torvalds-master/0001-power-supply-qcom_battmgr-do-not-report-power_now-on.patch
+   subject: power: supply: qcom_battmgr: do not report power_now on SM8750
+   长度: 正文 17 行(不含 2 行 trailer) / 最长行 74 列 / 3 段
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Lenovo'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'Y700'（灰区：仅作证据陈述）
+   WARN: 『Tested on Lenovo Legion Y700 Gen4 (TB322」实测硬件行含产品名 'TB322FC'（灰区：仅作证据陈述）
+   WARN: R1 diff 块注释连续 7 行 ≥ 阈值 5 HIGH（≥7 行，Konrad r55 #1 量级）: drivers/power/supply/qcom_battmgr.c:62
+VERDICT: WARN
+rc=2
+

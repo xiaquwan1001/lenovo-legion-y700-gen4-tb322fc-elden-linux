@@ -1,6 +1,6 @@
 # pstore/ram: 跳过与 initrd 重叠的 zone —— v1 在 2026-12-24 master 上的 rebase 备料
 
-**STATUS: DRAFT / 备料（未发信、未改原目录；2026-12-24 QEMU full-chain smoke 与 ramoops/initrd A/B 已重跑通过；同日真机 `fastboot boot` + 重叠 DTB 重测守卫生效，原 Mu UEFI/GRUB 路径因当前设备无 ESP 未复现，见 §6；同日完成 §5 修订：cover/0002 段落压缩 + R1 块注释精简，msg-style-check GREEN）**。
+**STATUS: ping-08（末封 ping）已于 2026-12-25 发送**（MID `<179817548819.2753143.2141894663996874486@mail.ustc.edu.cn>`，Result 250，lore 200；v1/v2 补丁本体未重投；2026-12-24 QEMU full-chain smoke 与 ramoops/initrd A/B 已重跑通过；同日真机 `fastboot boot` + 重叠 DTB 重测守卫生效，原 Mu UEFI/GRUB 路径因当前设备无 ESP 未复现，见 §6；同日完成 §5 修订：cover/0002 段落压缩 + R1 块注释精简，msg-style-check GREEN）**。
 原目录 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/` 原样保留。
 
 ## 1. 基线

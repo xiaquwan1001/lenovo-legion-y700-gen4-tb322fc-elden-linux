@@ -1,6 +1,6 @@
 # battmgr-sdp-20261129-v17 rebase 到当前 for-next/linux-next（2026-12-24）
 
-任务：解 ping-01（battmgr）指出的上游冲突。**未发送**；2026-12-24 已做真机 A/B 重测（`fastboot boot` 零写盘，见 §4/§8）。
+任务：解 ping-01（battmgr）指出的上游冲突。**ping-01 已于 2026-12-25 发送**（MID `<179817569943.2904152.7736250069150290642@mail.ustc.edu.cn>`，末封 ping；v4 补丁仍为备料未单独投出）；2026-12-24 已做真机 A/B 重测（`fastboot boot` 零写盘，见 §4/§8）。
 v3 原件保留在 `../battmgr-sdp-20261129-v17/`，本目录是 v4 备料与验证读数。
 
 ## 0. 一句话结论
@@ -12,7 +12,7 @@ v3 在 for-next / linux-next 的唯一失败点是 hunk #1 的 enum 上下文：
 for-next 与 linux-next `git apply --check` / `git am --3way` 均 rc=0；torvalds master
 因不含 TAOYAO 两行上下文，另备一枚分树补丁（其 diff 正文与 v3 逐字节相同），对
 master rc=0。checkpatch（裸跑与 `--ignore=UNKNOWN_COMMIT_ID` 两口径）0E/0W/0C；
-arm64 `W=1` 编译 rc=0；`msg-style-check.py` 仍 RED（v3 同项 RED，继承未改）。
+arm64 `W=1` 编译 rc=0；`msg-style-check.py` 2026-12-25 按用户指示把 commit message 由 6 段压到 3 段（Subject 折行并入一行，事实未变）后由 RED 降为 **WARN**（剩产品名/R1 注释块 WARN，rc=2，preflight 只记 warn）。
 
 ## 1. 三树基线（2026-12-24 现查，详见 `BASELINE.tsv`）
 
@@ -43,7 +43,7 @@ logs/
   apply-check.log          # 三树 git apply --check（v3 对照、主补丁、master 变体、交叉反例）
   am-3way.log              # 三树 git am --3way（for-next/linux-next 整树副本 + master 最小仓库 + 反例）
   checkpatch.log           # 空目录副本 patch 模式，--strict --no-tree 裸跑 & --ignore=UNKNOWN_COMMIT_ID
-  msg-style-check.log      # v3 / fornext-v4 / master-v4 三份原始读数（均 RED，继承）
+  msg-style-check.log      # 2026-12-25 压缩后 主补丁/master 变体读数（均 WARN）
   mailinfo-ascii-sob.log   # git mailinfo、From==SoB、纯 ASCII、file(1)
   compile-w1.log           # arm64 defconfig + W=1 qcom_battmgr.o（for-next + 主补丁）
   verify-diff.log          # v3 -> 两枚 v4 的 unified diff 与 +/- 行等价核对
@@ -90,7 +90,7 @@ TAOYAO / 其它新增上下文的交互核查（不改行为）：
 | `git am --3way` 反例 | 主补丁 @ torvalds master 最小仓库 | rc=128（`sha1 信息缺失或无效 ... could not build fake ancestor`） | 同上 |
 | checkpatch `--strict --no-tree` 裸跑 | 主补丁 + master 变体（空目录副本 patch 模式） | **0 errors, 0 warnings, 0 checks, 61 lines**，rc=0 | `logs/checkpatch.log` |
 | checkpatch `--strict --no-tree --ignore=UNKNOWN_COMMIT_ID` | 同上 | **0 errors, 0 warnings, 0 checks, 61 lines**，rc=0 | 同上 |
-| `msg-style-check.py` | v3 / 主补丁 / master 变体 | **RED rc=1（三份同项）**：段落 6 > 3；WARN 实测行含 Lenovo/Y700/TB322FC；WARN R1 注释块 7 行 ≥ 5 | `logs/msg-style-check.log` |
+| `msg-style-check.py` | 主补丁 / master 变体（2026-12-25 压缩后） | **WARN rc=2**：正文 17 行 / 3 段；WARN 实测行含 Lenovo/Y700/TB322FC；WARN R1 注释块 7 行 ≥ 5（原 RED「段落 6 > 3」已消） | `logs/msg-style-check.log` |
 | mailinfo / SoB / ASCII | 主补丁 + master 变体 | `git mailinfo` rc=0；`From == Signed-off-by: Xu Qianhui <xiaqinghuan@mail.ustc.edu.cn>`；纯 ASCII；`file` = Mailbox text | `logs/mailinfo-ascii-sob.log` |
 | arm64 `W=1` 编译 | for-next + 主补丁（commit 151ab0d4 树，blob `a51b78d9bc8b4...`） | `defconfig` rc=0（`CONFIG_BATTERY_QCOM_BATTMGR=m`），`make W=1 drivers/power/supply/qcom_battmgr.o` **rc=0**，0 warning，ELF aarch64 relocatable | `logs/compile-w1.log` |
 | QEMU full-chain smoke（离线） | `timeout -k 5 300 device/scripts/qemu-full-chain-smoke.sh` | **PASS 4/4**（J1/J2 EFI-stub/J3 /init/J4 simpledrm，用时 **12 s**，2026-12-24 重跑） | `device/reports/artifacts/pstore-battmgr-rebase-20261224/qemu-full-chain-smoke-20261224.log` |
@@ -128,10 +128,9 @@ TAOYAO / 其它新增上下文的交互核查（不改行为）：
   changelog 写明「rebase onto current power-supply for-next; adapt to new
   `QCOM_BATTMGR_TAOYAO` enum and `xiaomi,taoyao-pmic-glink` context; no functional
   change; diffstat unchanged 27+/2-」。本次备料未在 `---` 后写 changelog，以便与 v3 逐行 diff。
-- `msg-style-check.py` 的 RED 是 v3 就有的（规则 2026-12-03 新增，晚于 v3 发送）：段落 6 > 3。
-  若发 v4，建议父会话决定是否把 commit message 压到 ≤3 段（会引入 commit message 变更，
-  超出本轮「仅上下文」口径，未擅自改）；WARN（Lenovo/Y700/TB322FC 实测行、7 行注释块）
-  属已有证据陈述/代码注释，非本轮引入。
+- `msg-style-check.py`：2026-12-25 用户指示压 commit message 后已由 RED（6 段 > 3）降为 WARN；
+  压缩把原第 1/2 段与第 3/4 段分别合并为 1 段并把 Subject 折行并入一行，事实未变；
+  WARN（Lenovo/Y700/TB322FC 实测行、7 行注释块）属已有证据陈述/代码注释，保留未动。
 
 ## 7. 复跑命令（要点）
 
@@ -167,5 +166,5 @@ python3 kernel/upstream/scripts/msg-style-check.py $P; echo rc=$?
   真实 master worktree（`/tmp/linux-master-check`）`git apply --check rc=0`；diff 正文==v3。
 - for-next / linux-next 的 `git am` 副本/编译树均来自 parent 的 sparse 临时树（`/tmp/sre-ps`、
   `/tmp/ln-recheck`），其 HEAD/blob 已核对与上表一致；未重新 fetch 上游。
-- `msg-style-check.py` RED 未修（见 §6），需父会话决定 v4 commit message 是否压缩。
+- `msg-style-check.py` 已于 2026-12-25 压缩到 3 段（WARN，不再 RED）；ping-01 已于同日发送（见顶部）。
 - 未改 `../battmgr-sdp-20261129-v17/` 原件。本目录仅 README 在 2026-12-24 回填真机读数。
