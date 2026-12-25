@@ -49,12 +49,13 @@ sha_direct() {
 }
 
 LUN=""; MAIN=""; BACKUP=""; APPLY=0; ENTER_EDL=0; RESTORE=""; DO_RESET=0
-SN=${SN:-HA2EXB0E}
+SN=${SN:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 # 主机工具落点 + 在线判据统一（PITFALLS #584 禁 `fastboot devices | grep -q`；#699 fastboot 不在 PATH）
 . "$(dirname "$0")/lib-hosttools.sh"
 ensure_hosttools --quiet
-LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
-QDL=${QDL:-$HOME/edl/qdl/build/qdl}
+LOADER=${LOADER:-$ROOT/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
+QDL=${QDL:-$ROOT/device/backup/fw/tb322fc-edl/qdl/build/qdl}
+[ -x "$QDL" ] || QDL=${QDL_ALT:-${QDL:-$(command -v qdl 2>/dev/null || true)}}
 READDIR=${READDIR:-$ROOT/device/backup/$SN-16+512/edl-apply-readback-$(date +%Y%m%d-%H%M%S)}
 
 while [ $# -gt 0 ]; do
@@ -160,12 +161,12 @@ echo "[write] 主备双表（单次 qdl 会话：读旧表留回退 → 写备�
 timeout -k 10 120 "$QDL" -s ufs -R "$LOADER" \
 	read "$LUN/0+6" "$READDIR/pre-write-primary.bin" \
 	2>&1 | tee "$READDIR/qdl-pre.log" | tail -3
-# ── live-GPT 交叉核对（2026-11-18 审计 R1 P0-③；2026-11-19 抽成 device/scripts/gpt-preflight.py = LTBox P0-5）
+# ── live-GPT 交叉核对（2026-11-18 审计 R1 P0-③；2026-11-19 抽成 Android/scripts/gpt-preflight.py = LTBox P0-5）
 #    写目标 LBA 只来自主机件时，dump 一过期就会把新数据写进「在用分区的中段」，而脚本仍会打印读回一致。
 #    判据（工具侧，`compare` 子命令）：新表**少掉**一个现表还存在的分区 ⇒ 默认拒绝（ALLOW_DROP=1 放过）；
 #    同时报「起点/跨度变化」与重名分区（按 label 定位的歧义源），并在读表时就校验头/条目 CRC。
-#    工具的离线自检：`python3 device/scripts/gpt-preflight.py --selftest`（doctor §21 每轮跑）。
-GPTPRE=$ROOT/device/scripts/gpt-preflight.py
+#    工具的离线自检：`python3 Android/scripts/gpt-preflight.py --selftest`（doctor §21 每轮跑）。
+GPTPRE=$ROOT/Android/scripts/gpt-preflight.py
 [ -f "$GPTPRE" ] || GPTPRE=$(dirname "$0")/gpt-preflight.py
 DROP_FLAG=""; [ -n "${ALLOW_DROP:-}" ] && DROP_FLAG="--allow-drop"
 if ! python3 "$GPTPRE" compare --base-main "$READDIR/pre-write-primary.bin" \
@@ -194,7 +195,7 @@ if [ -n "$OLD_ALT" ] && [ "$OLD_ALT" -gt 5 ]; then
 		read "$LUN/$OLD_BKP+5" "$READDIR/pre-write-backup.bin" \
 		2>&1 | tee -a "$READDIR/qdl-pre.log" | tail -2
 else
-	echo "!! 拿不到写前主表（回退基线缺失）⇒ 即使写成功也 rc=1；先跑 device/scripts/linux-gpt-dump.sh" >&2
+	echo "!! 拿不到写前主表（回退基线缺失）⇒ 即使写成功也 rc=1；先跑 Android/scripts/linux-gpt-dump.sh" >&2
 	OLD_BKP=""
 fi
 
@@ -241,7 +242,7 @@ if [ -s "$READDIR/pre-write-primary.bin" ] && [ -s "$READDIR/pre-write-backup.bi
 	echo "  $0 --lun $LUN --restore $READDIR/rollback --apply --reset"
 	echo "  ↑ #675 口径：新表若改动了在用分区的 LBA 区间，回滚表只让 GPT 回到旧样子，被覆盖的数据回不来"
 else
-	echo "!! 回退基线不齐（写前主/备表没取全）⇒ rc=1；以后先跑 device/scripts/linux-gpt-dump.sh" >&2
+	echo "!! 回退基线不齐（写前主/备表没取全）⇒ rc=1；以后先跑 Android/scripts/linux-gpt-dump.sh" >&2
 	ok=0
 fi
 
@@ -253,4 +254,4 @@ else
 	echo "设备仍在 EDL(9008)（-R 跳过 reset）。要回正常启动：scripts/… 或 \"$QDL -s ufs $LOADER reset\""
 fi
 [ "$ok" -eq 1 ] || exit 1
-echo "下一步（P1 判据）：读回目录跑 python3 device/scripts/gpt-audit-tb322fc.py --dev <dir> --stock ~/y700-elden/device/backup/official-rom-15.10.259"
+echo "下一步（P1 判据）：读回目录跑 python3 Android/scripts/gpt-audit-tb322fc.py --dev <dir> --stock device/backup/official-rom-15.10.259"

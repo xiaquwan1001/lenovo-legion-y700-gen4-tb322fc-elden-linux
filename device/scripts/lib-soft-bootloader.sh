@@ -21,7 +21,7 @@
 #      SOFT_BL_WAIT（默认 180 s）
 #
 # ★ 2026-12-23 实机：aw88461 v4 测试时软路径后约 2.5 min（~150 s）才枚举为
-#   `HA2EXB0E fastboot`，旧默认 90 s 先超时退出（见 kernel/audio/reports/
+#   `TESTSN0001 fastboot`，旧默认 90 s 先超时退出（见 kernel/audio/reports/
 #   aw88461-v4-device-test-20261223.md §1.4）。等待时长本来就参数化（`soft_to_bootloader
 #   [wait_s]` / `SOFT_BL_WAIT`）；这里是抬高**默认值**到 180 s（150 s + 30 s 余量），
 #   显式传 30/45 s 的调用点自带后续轮询、不受影响。
@@ -123,13 +123,13 @@ EOF
 #   late = ssh 调用后才开始计数，第 $SB_FB_AFTER（默认 45）次 fastboot devices 才上线
 #   （每轮 sleep 3 s 被桩为 no-op，但轮询拍数 = 真实秒数/3；45 拍 ⇒ 132 s > 90 s 旧默认）
 case "$SB_FB_MODE" in
-	always) echo -e "HA2EXB0E\tfastboot" ;;
-	after)  [ -f "$SB_FB_FLAG" ] && echo -e "HA2EXB0E\tfastboot" ;;
+	always) echo -e "TESTSN0001\tfastboot" ;;
+	after)  [ -f "$SB_FB_FLAG" ] && echo -e "TESTSN0001\tfastboot" ;;
 	late)
 		if [ -f "$SB_LOG" ] && grep -q ssh-called "$SB_LOG" 2>/dev/null; then
 			n=$(cat "$SB_FB_COUNT" 2>/dev/null || echo 0)
 			n=$((n + 1)); echo "$n" > "$SB_FB_COUNT"
-			[ "$n" -ge "${SB_FB_AFTER:-45}" ] && echo -e "HA2EXB0E\tfastboot"
+			[ "$n" -ge "${SB_FB_AFTER:-45}" ] && echo -e "TESTSN0001\tfastboot"
 		fi ;;
 	*) : ;;
 esac
@@ -154,7 +154,7 @@ EOF
 			PATH="$tmp/bin:$PATH"; export PATH
 			SB_LOG="$tmp/log" SB_SSH_RC="$tmp/sshrc" SB_FB_MODE="$3" SB_FB_FLAG="$tmp/fbflag"
 			SB_FB_COUNT="$tmp/fbcount" SB_FB_AFTER="${8:-45}"
-			SER=HA2EXB0E TAB=root@127.0.0.1
+			SER=TESTSN0001 TAB=root@127.0.0.1
 			export SB_LOG SB_SSH_RC SB_FB_MODE SB_FB_FLAG SB_FB_COUNT SB_FB_AFTER SER TAB
 			echo "$4" > "$tmp/sshrc"
 			if [ "${6:-6}" = default ]; then

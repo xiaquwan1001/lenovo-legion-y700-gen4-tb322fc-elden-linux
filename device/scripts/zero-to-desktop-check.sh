@@ -3,12 +3,12 @@
 #
 # 为什么有这个脚本（2026-11-19）：`device/docs/RUNBOOK-BRINGUP/ZERO-TO-DESKTOP.md` 的 S5–S12 各自都有判据，
 # 但**散在手册里**：设备回来时要么逐条手抄命令，要么凭记忆跳步。已有一个
-# `device/scripts/deploy-desktop-shell.sh --check`，但它只管 S11（桌面壳）本身——udev/路由/时钟/扩容/
+# `phosh/scripts/deploy-desktop-shell.sh --check`，但它只管 S11（桌面壳）本身——udev/路由/时钟/扩容/
 # 基线/GPU 六步的判断仍在人脑里。本脚本把它们收成一条命令，输出「每步 ok/MISS + 一行原因」。
 #
 # 分工：
 #   · 判据的**定义**仍以手册为准（本脚本每步注释里写明对应 S 步与坑号），改判据要同时改手册；
-#   · 真大型收敛动作（装包/写配置）不在这里，仍由 `device/scripts/deploy-desktop-shell.sh`、
+#   · 真大型收敛动作（装包/写配置）不在这里，仍由 `phosh/scripts/deploy-desktop-shell.sh`、
 #     `device/scripts/mobian-daily-baseline.sh` 负责——本脚本**只读**，不改设备任何状态。
 #
 # 用法：
@@ -56,7 +56,7 @@ STEPS=(
 "S8|时钟（与主机差 < 1 天）|S8|#684|date -u +%s"
 "S9|根扩容（df / ≥ 100 GiB）|S9|—|df -BG --output=size / | tail -1 | tr -dc 0-9"
 "S10|日用基线（49 包 MISS=0，委托 daily-baseline）|S10|—|@host:bash device/scripts/mobian-daily-baseline.sh --check"
-"S11|桌面壳（greetd+三进程+截图，委托 deploy-desktop-shell）|S11|#682|@host:bash device/scripts/deploy-desktop-shell.sh --check"
+"S11|桌面壳（greetd+三进程+截图，委托 deploy-desktop-shell）|S11|#682|@host:bash phosh/scripts/deploy-desktop-shell.sh --check"
 "S12|GPU（phoc 打开 renderD128）|S12|#683|ls -l /proc/\$(pidof phoc)/fd 2>/dev/null | grep -c renderD128"
 )
 

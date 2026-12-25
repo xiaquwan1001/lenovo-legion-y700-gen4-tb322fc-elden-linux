@@ -8,9 +8,9 @@ metadata_1..8.img 写在递增 LBA 上；拼回来才能 dump.f2fs 看里面有�
 空洞（段与段之间的 LBA 间隔）按 0 填充（用 truncate 保持稀疏）。
 
 用法：
-  device/scripts/android-rom-segassemble.py --xml device/backup/official-rom-15.10.259/rawprogram_save_persist_unsparse0.xml \
+  Android/scripts/android-rom-segassemble.py --xml device/backup/official-rom-15.10.259/rawprogram_save_persist_unsparse0.xml \
       --label metadata --out device/out/android-min-avb-20261118/metadata.img
-  device/scripts/android-rom-segassemble.py --xml ...xml --list          # 列出该 XML 里所有 label 及其段
+  Android/scripts/android-rom-segassemble.py --xml ...xml --list          # 列出该 XML 里所有 label 及其段
 """
 import argparse
 import os
@@ -18,7 +18,8 @@ import re
 import subprocess
 import sys
 
-ROM = "/home/xuqianhui/y700-elden/device/backup/official-rom-15.10.259"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+ROM = os.environ.get("ROM_DIR") or os.path.join(ROOT, "device", "backup", "official-rom-15.10.259")
 
 
 def parse(xml_path, label=None):

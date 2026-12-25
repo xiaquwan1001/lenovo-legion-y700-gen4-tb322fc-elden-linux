@@ -2,10 +2,10 @@
 # linux-gpt-dump.sh — EDL 只读 dump 六 LUN 的 GPT 主表 + 备表（零写盘），并更新 SHA256SUMS。
 #
 # 用法：
-#   device/scripts/linux-gpt-dump.sh                 # 输出到 device/backup/<SN>-16+512/edl-<ts>/
-#   device/scripts/linux-gpt-dump.sh --enter-edl     # 设备在 Android/fastboot 时先自动切 9008
-#   device/scripts/linux-gpt-dump.sh --out DIR       # 指定输出目录
-#   device/scripts/linux-gpt-dump.sh --reset-after   # 收尾显式 `qdl reset` 把设备踢出 9008（默认留 EDL）
+#   Android/scripts/linux-gpt-dump.sh                 # 输出到 device/backup/<SN>-16+512/edl-<ts>/
+#   Android/scripts/linux-gpt-dump.sh --enter-edl     # 设备在 Android/fastboot 时先自动切 9008
+#   Android/scripts/linux-gpt-dump.sh --out DIR       # 指定输出目录
+#   Android/scripts/linux-gpt-dump.sh --reset-after   # 收尾显式 `qdl reset` 把设备踢出 9008（默认留 EDL）
 #
 # qdl 语义（PITFALLS #674/#675）：`-R` = `--skip-reset`（**跳过**会话末尾的 reset），
 # 不是「执行 reset」；本脚本每一条 qdl 都带 -R ⇒ 设备在两条命令之间留在 9008，
@@ -16,7 +16,7 @@
 #   备表 LBA 从主表头 alt_lba 现算，不写死（不同 LUN 的 alt_lba 分别是 123871231/5119/5119/8191/1048575/8191）。
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-SN=${SN:-HA2EXB0E}
+SN=${SN:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 # 主机工具落点 + 在线判据统一（PITFALLS #584 禁 `fastboot devices | grep -q`；#699 fastboot 不在 PATH）
 . "$(dirname "$0")/lib-hosttools.sh"
 ensure_hosttools --quiet
@@ -101,4 +101,4 @@ if [ "$RESET_AFTER" -eq 1 ]; then
 else
 	echo "设备仍在 EDL(9008)（每条 qdl 都带 -R）。要回正常启动加 --reset-after 或手工 qdl reset"
 fi
-echo "下一步：python3 device/scripts/gpt-audit-tb322fc.py --dev $OUT --stock ~/y700-elden/device/backup/official-rom-15.10.259"
+echo "下一步：python3 Android/scripts/gpt-audit-tb322fc.py --dev $OUT --stock device/backup/official-rom-15.10.259"

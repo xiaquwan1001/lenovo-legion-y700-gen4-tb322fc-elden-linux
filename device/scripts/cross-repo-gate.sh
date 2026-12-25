@@ -30,7 +30,7 @@ fi
 
 # 1) y700 本仓：pitfall 台账 + 统一 kb 条目数
 if want y700; then
-  R="$HOME/y700-elden"
+  R=$(cd "$(dirname "$0")/../.." && pwd)
   if [ ! -d "$R" ]; then skip y700 "no y700 repo"
   else
     yfail=0
@@ -62,7 +62,7 @@ fi
 if want armlinux; then
   afail=0; aseen=0
   for r in phosh gaming ime waydroid atl; do
-    d="$HOME/y700-elden/$r/external/projects/armlinux-$r"
+    d="$R/$r/external/projects/armlinux-$r"
     [ -d "$d" ] || d="$HOME/projects/armlinux-$r"
     if [ ! -d "$d" ]; then skip "armlinux-$r" "missing repo"; continue; fi
     aseen=$((aseen + 1))

@@ -55,7 +55,7 @@ bootstrap_kernel() {
 	kbuild Image.gz dtbs
 	kbuild modules
 	VERSION=modloop-dev RAMDISK_KIND="$rk" bash "$ROOT/device/scripts/build-boot.sh" || {
-		echo "[mod] build-boot.sh 失败（内核闸门？见 device/scripts/assert-kernel-sane.sh）" >&2; exit 1; }
+		echo "[mod] build-boot.sh 失败（内核闸门？见 kernel/build/scripts/assert-kernel-sane.sh）" >&2; exit 1; }
 	# 2026-11-09 PITFALLS #584：先落变量再判断（`| grep -q` 的 SIGPIPE 会打断 fastboot 通道）
 	_fbd=$(timeout 8 fastboot devices 2>/dev/null)
 	if [ -z "$_fbd" ]; then
@@ -118,7 +118,7 @@ fi
 if [ -z "$KO_LIST" ]; then
 	echo "[mod] ❌ no .ko for $DIR under $KDIR/$DIR" >&2
 	echo "      若本应= y 到内核里（非模块），就没东西可热载：把 tristate 翻成 =m：" >&2
-	echo "        FRAG=\"kernel/build/patches/fragment-modular.config kernel/build/patches/fragment-modular-v2.config\" SNAP=kernel/build/patches/config-<snap> device/scripts/apply-kernel-fragment.sh" >&2
+	echo "        FRAG=\"kernel/build/patches/fragment-modular.config kernel/build/patches/fragment-modular-v2.config\" SNAP=kernel/build/patches/config-<snap> kernel/build/scripts/apply-kernel-fragment.sh" >&2
 	echo "      若是刚改完 .config 导致 modules.order 丢失：先跑一遍全量 'make modules'。" >&2
 	exit 1
 fi

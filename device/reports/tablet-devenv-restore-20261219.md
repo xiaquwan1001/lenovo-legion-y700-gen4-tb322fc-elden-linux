@@ -1,7 +1,7 @@
 # 平板开发环境（12-08/12-11 那一套）重建 —— B 块落地报告（2026-12-19）
 
 > 上游准备清单 = `reports/audio-share-and-sync-prep-20261219.md` **§3 B 块**（§B0–§B8）。
-> lane：**设备写 lane**，持 `scripts/device-lock.sh`（经 `scripts/device-ctl`）；**不碰** audio-share（另一 lane）、
+> lane：**设备写 lane**，持 `device/scripts/device-lock.sh`（经 `device/scripts/device-ctl`）；**不碰** audio-share（另一 lane）、
 > **不碰** boot_b/GPT/内核/刷写/EDL/fastboot、**不启停**传感器（elden-sensorspd/hexagonrpcd*）、**不重启/不挂起**设备。
 > 档位口径：**D3 = A（最小档）**（报告建议「A → B 分两批」）；B（pi agent 对等）/C（全对等）本轮只登记缺口，不落件。
 > 出网口径：**D4 = A**（设备只用宿主代理 `192.168.7.9:7890`；**不装** mihomo ⇒ `zz-proxy.sh` 因 7890 未监听而自 no-op）。
@@ -10,7 +10,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `bash scripts/deploy-tablet-devenv.sh --check`（**阴性对照**，动手前） | 判据 32 项：**PASS 9 / MISS 23** |
+| `bash device/scripts/deploy-tablet-devenv.sh --check`（**阴性对照**，动手前） | 判据 32 项：**PASS 9 / MISS 23** |
 | 同上（tier A 落位后、凭据面之前） | PASS 26 / MISS 6（6 项全是 `cred-*`） |
 | 同上（`--apply-creds` 之后 = 收工态） | **PASS 32 / MISS 0**（rc=0） |
 | 幂等复跑（再跑一遍 `--apply-creds`） | MISS 0；设备侧 `.bak-*` 计数 1 → 1（**不产生新备份**，内容不同才备份） |
@@ -22,7 +22,7 @@
 
 ## 1. §B0 现状盘点（动手前实测，2026-12-19 21:3x）
 
-日志：`reports/artifacts/tablet-devenv-restore-20261219/probe{1,2,3,4}.log`（另两条只读探针为内联调用、未单独落盘）（`scripts/device-ctl ssh`，持锁一条远端命令）。
+日志：`reports/artifacts/tablet-devenv-restore-20261219/probe{1,2,3,4}.log`（另两条只读探针为内联调用、未单独落盘）（`device/scripts/device-ctl ssh`，持锁一条远端命令）。
 
 - 设备：`Linux elden 7.4.0-rc6-debug-vk189-…`，`Debian GNU/Linux forky/sid`，根 `/dev/sda17` 189G 用 3.9G，`dpkg -l` = **1010** 包；RTC 仍坏（`rtc_date 1970-01-04`）。
 - 账户：`xuqianhui1001`(1001, sudo) + `root`；两处 `.ssh/` **只有** `authorized_keys`（各 725 B / 600）。
@@ -41,7 +41,7 @@
 
 | 产物 | 角色 |
 |---|---|
-| `scripts/deploy-tablet-devenv.sh`（新，755，20 720 B） | **唯一幂等入口**：`--check`（0 MISS 门）/ 无参（tier A 落位）/ `--apply-creds`（+凭据面）/ `--tier B`（未实现，只提示 D3 待裁）。只调既有入口（`device-ctl put/ssh/get`、`device-lock.sh`、`apt-get`），**不复制**它们逻辑，**不重启**任何服务 |
+| `device/scripts/deploy-tablet-devenv.sh`（新，755，20 720 B） | **唯一幂等入口**：`--check`（0 MISS 门）/ 无参（tier A 落位）/ `--apply-creds`（+凭据面）/ `--tier B`（未实现，只提示 D3 待裁）。只调既有入口（`device-ctl put/ssh/get`、`device-lock.sh`、`apt-get`），**不复制**它们逻辑，**不重启**任何服务 |
 | `scripts/tablet-devenv/manifest.tsv`（新） | **判据清单（唯一）**：37 行 = tier A 26 + cred 6 + tier B/C `note` 5；列 `id / tier / kind(file·tool·unit·note) / spec / desc` |
 | `scripts/tablet-devenv/device-ssh-config.in`（新） | 设备 `~/.ssh/config` 模板：反向别名 `pc`/`pc-campus` + 5 站出站（`@ELDEN_PROXY@` 部署期替换，默认 `192.168.7.9:7890`） |
 | `scripts/tablet-devenv/device-gitconfig`（新） | 设备 `~/.gitconfig`：5 站 → `/usr/local/bin/git-credential-glab`；GitHub → `!/usr/bin/gh auth git-credential`；**不含**主机专属 helper（`-pifile`/`-keyring`/`-oauth-refresh`/`-oauth-guarded`） |
@@ -89,11 +89,11 @@
 
 ### 3.3 不回归门（§B8 判据）
 
-- **`bash scripts/deploy-tablet-devenv.sh --check` → MISS 0/32**（rc=0）；**阴性对照**（动手前）MISS 23/32 ⇒ 门不是死门。
-- `bash scripts/deploy-desktop-shell.sh --check` → **MISS=2**（报告 12-19 记录为 MISS=3，**本 lane 未改它**）：
+- **`bash device/scripts/deploy-tablet-devenv.sh --check` → MISS 0/32**（rc=0）；**阴性对照**（动手前）MISS 23/32 ⇒ 门不是死门。
+- `bash phosh/scripts/deploy-desktop-shell.sh --check` → **MISS=2**（报告 12-19 记录为 MISS=3，**本 lane 未改它**）：
   ① `elden-sensorproxy-sync 状态 = disabled`（**传感器面，禁碰**）；② §26 `droidloom-cell-net.sh --selftest` 红（P2 幂等跳过规则，**与本 lane 无关**，属另一域）。
   其余含 §27（audio-share 客户端 0 MISS、wireplumber 四件一致）均 `ok`。
-- `bash scripts/device-regression.sh --quick` → **6 PASS / 2 FAIL / 2 SKIP**：`ssh` PASS、`session` PASS（phoc=1 phosh=1）、
+- `bash device/scripts/device-regression.sh --quick` → **6 PASS / 2 FAIL / 2 SKIP**：`ssh` PASS、`session` PASS（phoc=1 phosh=1）、
   **`failed-units` = 0 PASS**、**`audio` PASS**（`Speaker playback`）、`a11y` PASS、`lock-state` PASS；
   FAIL = `screenshot`（grab rc=1 bytes=0）+ `topbar-color`（DPMS/熄屏）—— 正是报告 §7-1 的**已知屏态**，**不据此判桌面/音频红**；SKIP = `windows`(0 toplevel) + `ui-row`(需 `--ui`)。
 - `bash scripts/check-doctor.sh` → **FAIL=5 / WARN=18**，逐条**无一来自设备写**：
@@ -114,7 +114,7 @@
 ## 5. 回退路径（同轮回退，全部可逆；无分区/GPT/固件写入）
 
 1. **回到落位前设备原态**（推荐）：
-   `bash scripts/device-ctl get backup/device-devenv-pre-20261219/pre-devenv-state.tar.gz` 的反向 —— 设备侧 `cd / && tar xzf /root/devenv-pre-20261219.tar.gz`（只含 `root/.ssh`、`home/xuqianhui1001/.ssh`、`etc/profile.d`、`etc/apt/apt.conf.d`、`etc/sudoers.d`），随后 `rm -f` 新增件。
+   `bash device/scripts/device-ctl get backup/device-devenv-pre-20261219/pre-devenv-state.tar.gz` 的反向 —— 设备侧 `cd / && tar xzf /root/devenv-pre-20261219.tar.gz`（只含 `root/.ssh`、`home/xuqianhui1001/.ssh`、`etc/profile.d`、`etc/apt/apt.conf.d`、`etc/sudoers.d`），随后 `rm -f` 新增件。
 2. **逐件下架**（最小回退，会保留 `authorized_keys`）：
    - `rm -f /root/.ssh/{id_rsa,id_rsa.pub,config,known_hosts}` 与 `/home/xuqianhui1001/.ssh/{同}`；
    - `rm -f /etc/profile.d/{elden-dev,zz-proxy,zz-fnm}.sh /usr/local/bin/git-credential-glab`；
@@ -135,7 +135,7 @@
 
 ## 7. 本轮发现的坑/事实（给下一个会话）
 
-1. **`scripts/device-ctl ssh` 默认 `S_TIMEOUT=10 s`**：第一次 `apt-get install` 就是被它切断的 —— **ssh 客户端被杀，设备上的 apt 继续跑**（实测 10 s 后断开、apt 仍跑到结束，`dpkg` 锁未坏）。**长命令必须 `S_TIMEOUT=<n> scripts/device-ctl ssh …`**（本脚本所有远端调用都显式给；apt 给 900）。
+1. **`device/scripts/device-ctl ssh` 默认 `S_TIMEOUT=10 s`**：第一次 `apt-get install` 就是被它切断的 —— **ssh 客户端被杀，设备上的 apt 继续跑**（实测 10 s 后断开、apt 仍跑到结束，`dpkg` 锁未坏）。**长命令必须 `S_TIMEOUT=<n> device/scripts/device-ctl ssh …`**（本脚本所有远端调用都显式给；apt 给 900）。
 2. **设备 WiFi 是 captive portal ⇒ 直连 TCP/HTTPS 全挂**（不只是 github/dl.google）：连 `git.ustc.edu.cn:22` 直连也不通。设备上任何出网要显式带代理：
    `curl --proxy http://192.168.7.9:7890` / `ssh` 用 `ProxyCommand nc -X connect -x 192.168.7.9:7890 %h %p` / `apt` 走 `99host-proxy`。
    **`git` over HTTPS 在设备上未配 proxy env ⇒ 不通**（D4=A 口径「零设备侧配置」的代价）；**git over SSH 通**（`config` 里已挂 ProxyCommand）⇒ 这是当前推荐通道。
@@ -152,28 +152,28 @@
 
 ```bash
 # 只读判据（0 MISS = 收敛；阴性对照可先删件再看 MISS 涨）
-bash scripts/deploy-tablet-devenv.sh --check
+bash device/scripts/deploy-tablet-devenv.sh --check
 
 # 幂等落位（tier A；已收敛时再跑无副作用：不产生 .bak，不重装包）
-bash scripts/deploy-tablet-devenv.sh
+bash device/scripts/deploy-tablet-devenv.sh
 
 # + 凭据面（照 §B5/§2b 复用宿主既有件；不打印值）
-bash scripts/deploy-tablet-devenv.sh --apply-creds
+bash device/scripts/deploy-tablet-devenv.sh --apply-creds
 
 # 关键判据（设备侧）
-scripts/device-ctl ssh 'ssh -o BatchMode=yes -T git@git.ustc.edu.cn; ssh -o BatchMode=yes pc hostname'
-scripts/device-ctl ssh 'cd /tmp && git ls-remote git@git.ustc.edu.cn:xqh/Median.git HEAD'
+device/scripts/device-ctl ssh 'ssh -o BatchMode=yes -T git@git.ustc.edu.cn; ssh -o BatchMode=yes pc hostname'
+device/scripts/device-ctl ssh 'cd /tmp && git ls-remote git@git.ustc.edu.cn:xqh/Median.git HEAD'
 
 # 不回归
-bash scripts/deploy-desktop-shell.sh --check | tail -3
-bash scripts/device-regression.sh --quick
+bash phosh/scripts/deploy-desktop-shell.sh --check | tail -3
+bash device/scripts/device-regression.sh --quick
 bash scripts/check-doctor.sh | tail -3
 ```
 
 ## 9. 本轮未做 / 交总管收口
 
 - **未 commit**（脚本/文档改动由父会话收口）；`git status --porcelain` 本轮新增/改动：
-  `?? scripts/deploy-tablet-devenv.sh`、`?? scripts/tablet-devenv/`、`?? packaging/elden-userland/extra/etc/profile.d/`、
+  `?? device/scripts/deploy-tablet-devenv.sh`、`?? scripts/tablet-devenv/`、`?? packaging/elden-userland/extra/etc/profile.d/`、
   `?? packaging/elden-userland/extra/usr/local/bin/git-credential-glab`、`?? reports/tablet-devenv-restore-20261219.md`、
   `?? reports/trials/20261219T143225Z-devenv-restore-tierA-20261219.json`、`?? reports/artifacts/tablet-devenv-restore-20261219/`（14 个日志，已 git 跟踪：`.gitignore` 第 191 行 `!reports/artifacts/**/`）；
   `backup/device-devenv-pre-20261219/` 在盘但**被 `.gitignore:80 /backup/*` 忽略**（不入库，属既有口径）。

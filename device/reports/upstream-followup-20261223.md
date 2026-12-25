@@ -1,6 +1,6 @@
 # 分线跟进上游动向（2026-12-23，只读）
 
-5 个 researcher lane 并行核查 `device/versions/upstream-watch.tsv` 15 条 + waydroid/gaming/device 空白线。
+5 个 researcher lane 并行核查 `upstream/versions/upstream-watch.tsv` 15 条 + waydroid/gaming/device 空白线。
 基线扫描：`upstream-watch.py --check --json` ⇒ rc=10，checked=13 actionable=6 error=0 skipped=2。
 
 **数字结论**：核查清单 15 项，相对仓内记录有新上游事实 **6 项**（A 2 / B 1 / C 3 / D 0）；空白线扫描 1666 文件、候选 9、现查 7、建议新增 watch 行 3。全程只读，未改上游、未发邮件、未碰设备。
@@ -100,14 +100,14 @@
 
 ## 待处理（建议）
 
-1. 回填 `device/versions/upstream-watch.tsv` 的 pms !418（head 5915b106/CI 1170296/note 2973784）、phosh !2022 notes、gtk !10010 v0.4、aw88461 v3 sashiko 两封；mesa 两项可标 retired（retire_when 已满足，Debian 落地后再撤本地件）。
+1. 回填 `upstream/versions/upstream-watch.tsv` 的 pms !418（head 5915b106/CI 1170296/note 2973784）、phosh !2022 notes、gtk !10010 v0.4、aw88461 v3 sashiko 两封；mesa 两项可标 retired（retire_when 已满足，Debian 落地后再撤本地件）。
 2. ~~`pms !418` 未 resolve 的 inline discussions + `pms#26` 链接评论需用户放行~~ **已完成（2026-12-23）**：`pms !418` 9/9 resolvable discussions 已全部 resolved；`pms#26` 链接评论已发 note `2974774`，证据 `phosh/reports/pms-26-link-comment-20261223.md`。
 3. ~~aw88461 是否按 sashiko Medium 修 `aw88461_recover()` 出 v4 需用户裁决~~ **已完成（2026-12-23）**：已按 sashiko 284294(Medium)+284290(Low) 整改；v3 合入后改为 v4 增量 1 枚，2026-12-24 已发（见 `kernel/audio/drafts/aw88461-v4-delta-20261224/SENT.md`）；原 v4 整包目录已按用户指示删除；上机回归 PASS（有 RSTN）证据 `kernel/audio/reports/aw88461-v4-device-test-20261223.md`。
 4. waydroid/gaming/device 可择机补 3 条 watch 行；kernel 线的 hexagonrpc#31 新活动建议建行。
 
 ## 执行结果（2026-12-23 下午，用户放行后）
 
-- 回填完成：`device/versions/upstream-watch.tsv` 6 行 notes、`phosh/reports/pms-26-mr-20261220.md`、`phosh/reports/pms-mr418-guido-review-20261220.md`、`phosh/reports/phosh-gtk4-route-map-20261218.md`。
+- 回填完成：`upstream/versions/upstream-watch.tsv` 6 行 notes、`phosh/reports/pms-26-mr-20261220.md`、`phosh/reports/pms-mr418-guido-review-20261220.md`、`phosh/reports/phosh-gtk4-route-map-20261218.md`。
 - pms !418 discussions：API 现查 15 条 discussions 中 9 条 resolvable **全部 resolved**，无未解决项（本轮未做额外 PUT）。
 - pms #26 链接评论：用户 2026-12-23 放行后已发 note `2974774`（2026-12-23T06:55:07Z，<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2974774>），回读正文 strip 相等；记录见 `phosh/reports/pms-26-link-comment-20261223.md`。
 - aw88461 v4：按 sashiko 284294(Medium)+284290(Low) 整改备料（历史路径 `kernel/audio/drafts/aw88461-v4-20261223/` 已删除），本地门 G1/G2/G3/G5–G9 通过，上机回归 PASS（`kernel/audio/reports/aw88461-v4-device-test-20261223.md`）。

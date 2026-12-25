@@ -11,7 +11,7 @@
 #
 # 值来源（宿主侧，任选）：
 #   device/out/sensord/eldroid-sensord --send <容器IP> --fake            # 兜底纯软件轨迹
-#   真值：另一单元 a 槽 Android 跑 device/env-pass/scripts/sensor-send-termux.sh
+#   真值：另一单元 a 槽 Android 跑 Android/scripts/env-pass/scripts/sensor-send-termux.sh
 #
 # 前置：设备已进 mainline（ssh root@192.168.7.1）+ waydroid 已 init（/var/lib/waydroid 存在）
 # 用法（主机）：

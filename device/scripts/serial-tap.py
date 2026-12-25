@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """serial-tap.py — 稳定的设备串口落盘（替代 serial-logger.sh 的 cat 循环）
 
-为什么不用 device/scripts/serial-logger.sh：那个脚本用 `cat $PORT &` + wait，
+为什么不用 device/scripts/serial-tap.py：那个脚本用 `cat $PORT &` + wait，
 本机实测在 ttyACM 存在但这端没有数据时会 **open/close 狂抖**（1 秒几十次，
 日志里全是 `===== serial opened/closed =====`，真数据一行没留）。
 原因 = cat 拿到 EOF/HUP 立即退出，循环再用 `sleep 0.3` 重开。

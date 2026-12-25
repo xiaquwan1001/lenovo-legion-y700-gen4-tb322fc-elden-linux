@@ -1,0 +1,7 @@
+file	note
+human-decisions-20261215.md	用户逐条裁定记录（决策类）→ 归档
+human-decisions-20261220.md	用户裁定 + 文档漂移倒查（决策类）→ 归档
+management-layer-simplification-draft-20261220.md	设计草案（未定稿，决策类）→ 归档
+pitfalls-db-migration-20261221.md	立项取证（机制已在 device/scripts/pitfall 落地）→ 归档
+pitfalls-kb-backfill-20261222.md	kb 回填过程账（schema 在 device/scripts/pitfall）→ 归档
+plugin-exec-acceptance-gaps-20261218.md	插件能力缺口证据（跨项目，已转达 owner）→ 归档

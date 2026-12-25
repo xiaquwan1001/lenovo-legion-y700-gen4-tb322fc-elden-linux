@@ -93,7 +93,7 @@ def union(ranges):
 
 
 def load_lp(path, slot=0):
-    """Minimal liblp reader (same field layout as device/scripts/android-super.py)."""
+    """Minimal liblp reader (same field layout as Android/scripts/android-super.py)."""
     f = open(path, "rb")
     f.seek(4096)
     g = f.read(52)

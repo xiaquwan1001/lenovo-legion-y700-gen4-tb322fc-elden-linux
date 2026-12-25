@@ -5,7 +5,7 @@
 debugfs 纯读、不需要 loop 设备，也不会碰 source 包。
 
 用法：
-  device/scripts/android-img-inventory.py --img device/out/android-min-avb-20261118/parts/system_a.img \
+  Android/scripts/android-img-inventory.py --img device/out/android-min-avb-20261118/parts/system_a.img \
       --out device/out/android-min-avb-20261118/inv-system.tsv [--max-depth 6] [--jobs 4]
 
 输出列：type(F=file,D=dir,L=symlink)  mode  uid  gid  size  path

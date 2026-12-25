@@ -279,7 +279,7 @@ def _cache_path():
     """缓存默认落在**仓库外**（$XDG_CACHE_HOME/elden-doctor/<root 哈希>/）。
 
     为什么不放仓库里 `$ROOT/.cache/`：`scripts/check-layout.sh`（§14）要求根目录每个条目
-    都在 device/versions/layout.tsv 登记 ⇒ 一个工具随手建的 `.cache/` 会把门禁弄成 FAIL。
+    都在 device/archive/2026-12-25-ledgers/layout.tsv 登记 ⇒ 一个工具随手建的 `.cache/` 会把门禁弄成 FAIL。
     缓存是可再生产物，本来就该跟着机器走，而不是跟着 git 走。
     """
     if _CACHE_PATH:

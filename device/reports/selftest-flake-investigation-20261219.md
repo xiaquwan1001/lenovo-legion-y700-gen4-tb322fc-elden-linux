@@ -5,7 +5,7 @@
 
 ## 0. 结论（数字先行）
 
-1. **根因（已复现）**：`scripts/deploy-desktop-shell.sh` §26 调用 selftest 时传了
+1. **根因（已复现）**：`phosh/scripts/deploy-desktop-shell.sh` §26 调用 selftest 时传了
    `DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1`，而 `selftest()` 未做环境隔离 ⇒ 未显式设预算的用例
    （P5/P6/R2/R3/R6 等）继承 **1 s** 的 EGRESS 预算。宿主高负载下，`wait_cell_egress`
    第 1 轮就把 1 s 耗尽（`call_limit` 归零 ⇒ 跳过 adb ⇒ 判定等满 1 s）⇒ 走 `skip_boot`
@@ -20,15 +20,15 @@
      `DL_WAIT_EGRESS=30 DL_EGRESS_POLL=1`（用例内显式 `DL_*=…` 前缀仍覆盖，**不改生产默认值、不删断言**）。
    - R1/R1b 改为 `RESOLVECTL=… RESOLV_CONF=…` 前缀钉夹具；T1b（`DL_SELFTEST_FULL=1`）显式补
      `DL_WAIT_EGRESS=300` 保住「等满 300s」断言。
-   - `scripts/deploy-desktop-shell.sh` §26 去掉 `DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1` 前缀污染，裸调
+   - `phosh/scripts/deploy-desktop-shell.sh` §26 去掉 `DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1` 前缀污染，裸调
      `timeout -k 5 240 "$CN_SRC" --selftest`（注释同步说明 hermetic）。
 4. **复验（父会话独立重跑）**：
    - 单跑：3/3 PASS（106 通过 / 0 失败）。
    - 强污染环境单跑（`DL_WAIT_EGRESS=1` + 各类假 `DL_*`）：PASS（106/0）。
    - **8 并发强污染**（`DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1` + 假 DL_*）：**8/8 PASS**。
    - **8 并发正常环境**：**8/8 PASS**。
-   - `bash -n scripts/droidloom-cell-net.sh`、`bash -n scripts/deploy-desktop-shell.sh` → OK。
-   - 上机侧：`bash scripts/deploy-desktop-shell.sh --check` 的 §26 输出
+   - `bash -n scripts/droidloom-cell-net.sh`、`bash -n phosh/scripts/deploy-desktop-shell.sh` → OK。
+   - 上机侧：`bash phosh/scripts/deploy-desktop-shell.sh --check` 的 §26 输出
      `ok 脚本 --selftest 绿（106 通过 / 0 失败）`，整脚本 **rc=0 / MISS=0 / WARN=1**（WARN=sensorspd disabled 安全态）。
 5. **对上一轮留账的回应**：上一轮记「`--selftest` 在本机 host resolver 夹具下偶发红（P5/R2/R3）导致
    `--check` 偶发 MISS=1」已关闭；设备侧判据与 WARN 归因不变。
@@ -49,7 +49,7 @@
 | 文件 | 改动 |
 |---|---|
 | `scripts/droidloom-cell-net.sh` | selftest 开头 hermetic 隔离块（unset DL_* + 复位 shell 默认 + 夹具默认预算 30s/1s）；R1/R1b 用 `RESOLVECTL/RESOLV_CONF` 前缀；T1b 显式 `DL_WAIT_EGRESS=300`；头部用法注释补一句 |
-| `scripts/deploy-desktop-shell.sh` | §26 selftest 调用去掉 `DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1`；注释改为 hermetic 说明 |
+| `phosh/scripts/deploy-desktop-shell.sh` | §26 selftest 调用去掉 `DL_WAIT_EGRESS=1 DL_EGRESS_POLL=1`；注释改为 hermetic 说明 |
 | `reports/artifacts/selftest-flake-20261219/*.log` | 单跑 ×3、强污染单跑、8 并发强污染 ×8、8 并发正常 ×8 的原始输出 |
 
 未改：任何生产默认值（`EGRESS_WAIT=300` 等）、任何断言语义、设备侧文件。

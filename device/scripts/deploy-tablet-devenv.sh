@@ -36,7 +36,7 @@ GITCFG="$ROOT/kernel/build/scripts/tablet-devenv/device-gitconfig"
 EXTRA="$ROOT/device/packaging/elden-userland/extra"
 STAMP=$(date -u +%Y%m%d-%H%M%S)
 
-DEVUSER=${DEVUSER:-xuqianhui1001}
+DEVUSER=${DEVUSER:-}
 PROXY=${ELDEN_PROXY:-192.168.7.9:7890}
 PC_HOST=${PC_HOST:-$(hostname)}
 BACKUP_DIR="device/backup/device-devenv-pre-20261219"
@@ -67,6 +67,10 @@ die() { printf 'deploy-tablet-devenv: %s\n' "$*" >&2; exit 2; }
 step() { printf '\n== %s ==\n' "$*"; }
 
 dssh() { local t=${1:-60}; shift; S_TIMEOUT=$t bash "$ROOT/device/scripts/device-ctl" ssh "$@"; }
+if [ -z "${DEVUSER:-}" ]; then
+	DEVUSER=$(dssh 20 "getent passwd 1001 2>/dev/null | cut -d: -f1" 2>/dev/null || true)
+fi
+[ -n "${DEVUSER:-}" ] || die "需 DEVUSER=<设备桌面用户>（或设备 1001 用户可查）"
 
 put() { # put <src> <dst> [mode] [owner]
 	local src=$1 dst=$2 mode=${3:-} owner=${4:-}
@@ -260,7 +264,7 @@ preflight() {
 		log "  备份已在盘：$BACKUP_DIR/pre-devenv-state.tar.gz（跳过重做）"
 	else
 		mkdir -p "$BACKUP_DIR"
-		dssh 90 'cd /; tar czf /root/devenv-pre-20261219.tar.gz root/.ssh home/xuqianhui1001/.ssh etc/profile.d etc/apt/apt.conf.d etc/sudoers.d 2>/dev/null; dpkg -l | grep "^ii" > /root/devenv-pre-dpkg.txt; ls -l /root/devenv-pre-20261219.tar.gz' || die "设备侧备份失败 ⇒ 停"
+		dssh 90 "cd /; tar czf /root/devenv-pre-20261219.tar.gz root/.ssh home/$DEVUSER/.ssh etc/profile.d etc/apt/apt.conf.d etc/sudoers.d 2>/dev/null; dpkg -l | grep \"^ii\" > /root/devenv-pre-dpkg.txt; ls -l /root/devenv-pre-20261219.tar.gz" || die "设备侧备份失败 ⇒ 停"
 		bash "$ROOT/device/scripts/device-ctl" get /root/devenv-pre-20261219.tar.gz "$BACKUP_DIR/pre-devenv-state.tar.gz" || die "备份取回失败 ⇒ 停"
 	fi
 }

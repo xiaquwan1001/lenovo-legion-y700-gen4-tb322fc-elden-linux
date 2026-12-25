@@ -8,7 +8,7 @@
 # 用法：kernel/wifi-bt/scripts/test-bt-guard.sh
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
-HOOK=$ROOT/device/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard
+HOOK=$ROOT/kernel/wifi-bt/scripts/50-elden-bt-guard
 [ -f "$HOOK" ] || { echo "缺 $HOOK" >&2; exit 1; }
 
 TMP=$(mktemp -d)

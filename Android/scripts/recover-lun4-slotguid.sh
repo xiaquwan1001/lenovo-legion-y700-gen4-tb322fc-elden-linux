@@ -8,10 +8,10 @@
 # 全账：device/archive/20261219-reports-old/bootloader-slotguid-brick-20261121.md
 #
 # 用法：
-#   device/scripts/recover-lun4-slotguid.sh                       # 默认 dry-run：只读设备现表 + 打印判定
-#   device/scripts/recover-lun4-slotguid.sh --apply               # 真正写回（走 linux-gpt-apply.sh，带读回校验）
-#   device/scripts/recover-lun4-slotguid.sh --from-dir DIR --dry-run   # 离线：用 DIR 里现成的表干跑判定
-#   device/scripts/recover-lun4-slotguid.sh --baseline DIR        # 指定「已知好」的基线表目录（默认见下）
+#   Android/scripts/recover-lun4-slotguid.sh                       # 默认 dry-run：只读设备现表 + 打印判定
+#   Android/scripts/recover-lun4-slotguid.sh --apply               # 真正写回（走 linux-gpt-apply.sh，带读回校验）
+#   Android/scripts/recover-lun4-slotguid.sh --from-dir DIR --dry-run   # 离线：用 DIR 里现成的表干跑判定
+#   Android/scripts/recover-lun4-slotguid.sh --baseline DIR        # 指定「已知好」的基线表目录（默认见下）
 #
 # 判定优先级：
 #   1) 现表 type GUID 与基线不同（GUID 侧被搬过）⇒ **写回基线那对表**（几何必须逐分区一致，否则拒绝）；
@@ -21,7 +21,7 @@
 # 纪律：一条命令只碰一个通道；fastboot 一律显式 -s；外命令全 timeout -k；写盘只经 linux-gpt-apply.sh。
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-SN=${SN:-HA2EXB0E}
+SN=${SN:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 LUN=${LUN:-4}
 SLOT=${SLOT:-b}
 BASE=${BASE:-$ROOT/device/backup/$SN-16+512/edl-20261120-2208}

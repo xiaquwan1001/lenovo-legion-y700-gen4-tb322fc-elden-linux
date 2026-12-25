@@ -17,7 +17,7 @@
   4. 若给 --super-img：镜像字节数必须 ≤ super 分区字节数（EDL 写 90504 不会越界到 vbmeta_system_a）。
 
 用法：
-  python3 device/scripts/android-linux-coexist-check.py --gpt <gpt0-primary.bin> [--super-img <img>]
+  python3 Android/scripts/android-linux-coexist-check.py --gpt <gpt0-primary.bin> [--super-img <img>]
 退出码：0 = 契约成立；1 = 违反（逐条打印）。
 """
 import argparse

@@ -45,7 +45,7 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}
 AS_HOST=${AS_HOST:-192.168.7.9}    # 主机 USB-NCM 侧地址（NM 连接 elden-usb-gadget）
 AS_PORT=${AS_PORT:-65530}
-DEV_USER=${DEV_USER:-xuqianhui1001}
+DEV_USER=${DEV_USER:-}
 DEV_UID=${DEV_UID:-1001}
 FORK_DIR=${FORK_DIR:-$HOME/forks/audio-share}
 PKG=audio-share-client
@@ -72,6 +72,10 @@ case "${1:-}" in
 esac
 
 SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10 "$TAB")
+if [ -z "${DEV_USER:-}" ]; then
+	DEV_USER=$("${SSH[@]}" "getent passwd 1001 2>/dev/null | cut -d: -f1" 2>/dev/null || true)
+fi
+[ -n "${DEV_USER:-}" ] || { echo "as-client-deploy: 需 DEV_USER=<设备桌面用户>（或设备 1001 用户可查）" >&2; exit 2; }
 say() { printf '%-6s %s\n' "$1" "$2"; }
 ok() { say ok "$1"; }
 no() { say MISS "$1"; }

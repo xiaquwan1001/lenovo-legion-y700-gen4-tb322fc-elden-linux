@@ -62,12 +62,12 @@
 /device/rootfs/debs/
 
 # ---- 大目录但保留少量文本 ----
-/device/env-pass/*
-!/device/env-pass/scripts/
-!/device/env-pass/tools/
+/Android/scripts/env-pass/*
+!/Android/scripts/env-pass/scripts/
+!/Android/scripts/env-pass/tools/
 
 /device/bootslot-b/*
-!/device/bootslot-b/README.md
+!/Android/docs/bootslot-b-README.md
 
 /device/backup/*
 !/device/backup/fw/
@@ -312,3 +312,9 @@ modules.order
 # 内核工作区缓存（不入库）
 /kernel/cache/
 /kernel/tmp/
+
+# pitfalls 索引数据库（可由 device/scripts/pitfall 从 md 重建；不入库）
+/device/pitfalls/*.db
+/device/pitfalls/*.db.*
+# 历史发信 untracked 遗留（原 device/out 忽略区）
+/device/out/_moved-untracked/

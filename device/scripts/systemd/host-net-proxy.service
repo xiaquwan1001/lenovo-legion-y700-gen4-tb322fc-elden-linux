@@ -29,15 +29,15 @@
 
 [Unit]
 Description=Expose Bettbox 127.0.0.1:7890 to 192.168.7.9:7897 for Waydroid container
-Documentation=file:%h/y700-elden/archive/20261219-reports-old/waydroid-proxy-systemd-20261030.md
+Documentation=file:%h/y700-elden/device/archive/20261219-reports-old/waydroid-proxy-systemd-20261030.md
 After=default.target
 
 [Service]
 Type=simple
 # 有界等待上游代理（Bettbox）就绪；超时不失败，仍继续暴露端口
-ExecStartPre=-/bin/bash %h/y700-elden/scripts/host-net-proxy.sh --wait-upstream 60
+ExecStartPre=-/bin/bash %h/y700-elden/device/scripts/host-net-proxy.sh --wait-upstream 60
 # --foreground = exec systemd-socket-activate（不 fork、不写 /tmp pidfile）
-ExecStart=/bin/bash %h/y700-elden/scripts/host-net-proxy.sh --foreground
+ExecStart=/bin/bash %h/y700-elden/device/scripts/host-net-proxy.sh --foreground
 # 进程退出（Bettbox 掉线、proxyd 崩）后自动重起；重启前再等一次上游
 Restart=always
 RestartSec=5

@@ -14,7 +14,7 @@
 #   device/scripts/to-bootloader.sh --arm psci      # 强制 PSCI（`systemctl reboot bootloader`）
 #   device/scripts/to-bootloader.sh --dry-run       # 只打印将发生什么
 #   device/scripts/to-bootloader.sh --clear-bcb     # 只清 misc 头 4 KiB（不重启）
-#   SER=HA2EXB0E TAB=root@192.168.7.1 WAIT=150 device/scripts/to-bootloader.sh
+#   SER=<SN> TAB=root@192.168.7.1 WAIT=150 device/scripts/to-bootloader.sh
 #
 # 判据三态：
 #   fastboot（目标 SN 出现）        ⇒ rc=0，打印下一步（并提示 `fastboot reboot-bootloader` 前先核通道独占）
@@ -24,7 +24,7 @@
 # 纪律：设备写入走 device/scripts/device-lock.sh 串行；fastboot 一律显式 -s $SER（PITFALLS #371）。
 set -uo pipefail
 ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
-SER=${SER:-HA2EXB0E}
+SER=${SER:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 TAB=${TAB:-root@192.168.7.1}
 WAIT=${WAIT:-150}
 SSH_BASE=(ssh -o StrictHostKeyChecking=no -o ConnectTimeout=6 -o BatchMode=yes "$TAB")

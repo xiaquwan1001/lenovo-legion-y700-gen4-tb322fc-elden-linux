@@ -14,9 +14,9 @@ grow `userdata` back to `last_usable` and delete the `linux*` partition.
   两道门都过后 build 会打印 §device 段（含写前读回门 + 写后读回校验），照那段执行。
 
 Usage:
-  M=device/env-pass/gpt-20261002/gpt_primary.bin; B=device/env-pass/gpt-20261002/gpt_backup.bin
+  M=Android/scripts/env-pass/gpt-20261002/gpt_primary.bin; B=Android/scripts/env-pass/gpt-20261002/gpt_backup.bin
   python3 gpt-restore-tb322fc.py build --main "$M" --backup "$B" \
-      --out-prefix device/env-pass/gpt-20261002/restore \
+      --out-prefix Android/scripts/env-pass/gpt-20261002/restore \
       --expect-fingerprint "$(sha256sum "$M" | cut -d' ' -f1),$(sha256sum "$B" | cut -d' ' -f1)"
   python3 gpt-restore-tb322fc.py list --main "$M"      # 只读列出分区
 """

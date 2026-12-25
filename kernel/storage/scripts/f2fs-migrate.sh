@@ -161,10 +161,10 @@ import sys
 b=open(sys.argv[1],"rb").read()
 assert b[4*4096:4*4096+8]==b"EFI PART", "备份表 dump 里第 5 个扇区不是 GPT 头"
 assert any(b[0:4096]), "备份表 entries 扇区全 0"' "$WORK/gpt_before_backup0.bin" || die "备份表 dump 内容不对"
-	python3 "$ROOT/device/scripts/gpt-surgery-tb322fc.py" list --main "$WORK/gpt_before_main0.bin" | head -3
+	python3 "$ROOT/Android/scripts/gpt-surgery-tb322fc.py" list --main "$WORK/gpt_before_main0.bin" | head -3
 
 	say "1. 生成新 GPT（先只生成，不写）"
-	python3 "$ROOT/device/scripts/gpt-surgery-tb322fc.py" shrink-append \
+	python3 "$ROOT/Android/scripts/gpt-surgery-tb322fc.py" shrink-append \
 		--main "$WORK/gpt_before_main0.bin" --backup "$WORK/gpt_before_backup0.bin" \
 		--out-prefix "$WORK/gpt_after" \
 		--shrink-name "$LABEL_OLD" --new-name "$LABEL_NEW" \

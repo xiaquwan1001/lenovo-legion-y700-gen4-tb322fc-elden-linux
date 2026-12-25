@@ -18,7 +18,7 @@
 #   device/scripts/d23-kdump-run.sh --go                 # deploy + trigger（一次跑完整链；触发前不再问）
 #   device/scripts/d23-kdump-run.sh --no-bl              # 跳过「Linux → bootloader」那一步（人已经把设备交在 BL）
 #   device/scripts/d23-kdump-run.sh --skip-install       # 设备上 kdump-tools 已装好（④⑤ 照跑）
-#   SER=HA2EXB0E TAB=root@192.168.7.1 IMAGE=... BOOT_WAIT=240 ... device/scripts/d23-kdump-run.sh --go
+#   SER=<SN> TAB=root@192.168.7.1 IMAGE=... BOOT_WAIT=240 ... device/scripts/d23-kdump-run.sh --go
 #
 # 六个阶段（与任务书的 ①–⑥ 一一对应）：
 #   ① deploy.boot    主机 `fastboot boot` 那个只加 crashkernel=512M 的零写盘件（不刷任何槽）
@@ -55,7 +55,7 @@
 set -uo pipefail
 
 ROOT=${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../.." && pwd)}
-SER=${SER:-HA2EXB0E}
+SER=${SER:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 TAB=${TAB:-root@192.168.7.1}
 export SER TAB
 # 默认镜像 = 任务书命名件（device/out/ 一级）。★ 上机窗口若要跑**全量** check-doctor，先按报告 §6 把它临时移出 device/out/ 一级

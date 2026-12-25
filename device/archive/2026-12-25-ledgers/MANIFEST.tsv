@@ -1,0 +1,11 @@
+old	new
+device/versions/cloud-backup-20261016.MANIFEST.sha256	device/archive/2026-12-25-ledgers/cloud-backup-20261016.MANIFEST.sha256
+device/versions/doctor-domains.tsv	device/archive/2026-12-25-ledgers/doctor-domains.tsv
+device/versions/doctor-warn-register.tsv	device/archive/2026-12-25-ledgers/doctor-warn-register.tsv
+device/versions/feature-registry.md	device/archive/2026-12-25-ledgers/feature-registry.md
+device/versions/feature-registry.tsv	device/archive/2026-12-25-ledgers/feature-registry.tsv
+device/versions/migration-gaps-2026-10-17.tsv	device/archive/2026-12-25-ledgers/migration-gaps-2026-10-17.tsv
+device/versions/repo-boundaries.tsv	device/archive/2026-12-25-ledgers/repo-boundaries.tsv
+device/versions/trim-20261205.tsv	device/archive/2026-12-25-ledgers/trim-20261205.tsv
+device/versions/trim2-20261205.tsv	device/archive/2026-12-25-ledgers/trim2-20261205.tsv
+device/versions/trim3-20261205.tsv	device/archive/2026-12-25-ledgers/trim3-20261205.tsv

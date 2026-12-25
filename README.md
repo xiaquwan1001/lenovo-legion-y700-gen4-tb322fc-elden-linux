@@ -72,6 +72,7 @@
 | `atl/` | Android Translation Layer（ATL）用户态 |
 | `ime/` | 中文输入法 / fcitx5 / rime / OSK 相关 |
 | `gaming/` | x86 模拟 / Steam / Limbus / 游戏相关 |
+| `upstream/` | 全仓上游修复跟进清单与下游退役棘轮（`upstream/README.md`、`upstream/scripts/upstream-watch*.py`） |
 
 每个主题目录内约定：`patches/`（补丁与备料）、`drafts/`（未定稿/上游草稿）、`scripts/`（脚本）、
 `reports/`（证据报告）、`pitfalls/`（踩坑条目）、`archive/`（归档），按需另有 `versions/` `reference/`。

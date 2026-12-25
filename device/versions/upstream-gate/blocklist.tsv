@@ -1,5 +1,0 @@
-# repo	scope	status	date	reason	evidence
-bggRGjQaUbCoE/PiliPlus	any	CHANNEL_DEAD	2026-12-18	作者点名「别到处发 AI 生成的 PR 和留言，OK?」并关闭我方 26 个 PR；停止任何 PR/issue 评论	gh api repos/bggRGjQaUbCoE/PiliPlus/issues/3744/comments; search/issues author:xiaquwan1001 (26 closed 07:32-07:33Z)
-Starfallan/PiliNara	pr	LINE_CLOSED	2026-12-12	arm64/Linux 平台线已撤回（#499）；同线 PR 全部关闭	Pili++/.pi/memory/notes-history.md; session 2026-12-12T07-16-47
-denialwm/droidloom	pr	CHANNEL_CLOSED	2026-11-28	PR API 404（beta 期关闭外部 PR），只能提 issue + compare 链接	y700-elden/PITFALLS/sessions/596-droidloom上游关闭PR通道只能提issue.md
-appshubcc/Bettbox	pr	REJECTED_CLASS	2026-12-12	引擎升级类 PR 被拒（#682：暂不考虑，刚回退 3.47.9）；不再提此类	Bettbox/.pi/memory/MEMORY.md:90-93

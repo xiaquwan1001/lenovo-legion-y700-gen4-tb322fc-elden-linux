@@ -13,8 +13,8 @@
   5. 自检                    : avbtool verify_image(init_boot) + 独立重算 sha256(salt||img) + 描述符逐条比对
 
 用法:
-  device/scripts/android-ksu-avb-build.py --out device/out/android-root-20261119
-  device/scripts/android-ksu-avb-build.py --flags 0 --out /tmp/ksu-flags0   # 需 stock super 才安全
+  Android/scripts/android-ksu-avb-build.py --out device/out/android-root-20261119
+  Android/scripts/android-ksu-avb-build.py --flags 0 --out /tmp/ksu-flags0   # 需 stock super 才安全
 """
 import argparse
 import hashlib

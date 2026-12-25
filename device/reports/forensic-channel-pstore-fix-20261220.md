@@ -1,9 +1,9 @@
 # forensic-channel pstore 检测口径修复 — 2026-12-20
 
-> 目的：修 `scripts/forensic-channel.sh --check` 的 `pstore attached=0` 假红（dmesg ring buffer 回绕导致），
+> 目的：修 `device/scripts/forensic-channel.sh --check` 的 `pstore attached=0` 假红（dmesg ring buffer 回绕导致），
 > 判据兼容 `journalctl -k -b`，并保持诚实三态（OK / FAIL / SKIP），不变成恒 PASS。
-> 边界：只改 `scripts/forensic-channel.sh` 与 `versions/scripts-inventory.tsv`（生成物刷新一行）；
-> 不改 TASKS/INDEX/ledger；不做设备写（设备访问只读，先 `scripts/device-ctl who` 确认在线 Linux）；
+> 边界：只改 `device/scripts/forensic-channel.sh` 与 `versions/scripts-inventory.tsv`（生成物刷新一行）；
+> 不改 TASKS/INDEX/ledger；不做设备写（设备访问只读，先 `device/scripts/device-ctl who` 确认在线 Linux）；
 > 未外发、未 push；本地 commit。
 > 原始证据：`reports/artifacts/forensic-pstore-20261220/`。
 > 历史依据：`reports/hw-route3-exec-20261220.md` §1.4（假红读数 + 等价证据）、
@@ -18,7 +18,7 @@
 | 诚实三态 | 两面有命中 ⇒ `[ok]` rc=0；两面皆 0 且 journal 可读 ⇒ `[FAIL]` rc=1（真未 attach）；两面皆 0 且 journal 不可读（dmesg 环可能回绕）⇒ `[skip]` rc=3（VERDICT: SKIP，未判绿）；设备状态证据面全空 ⇒ `[skip]` rc=3 |
 | 阴性对照 | 真缺失夹具 rc=1 红；「挂载在但两面无 attach、journal 可读」rc=1 红；journal 不可读夹具 rc=3 SKIP 不 PASS；空夹具 SKIP（judge rc=3）且整体非 PASS；非数字坏值夹具不误绿 |
 | 自证 | `bash -n` OK；`--selftest` **20/20 ok** rc=0；`static-scan.py --human` 无 BASHISM/DEAD |
-| 设备只读复核 | `scripts/device-ctl who` = 在线（Linux）；现 boot（G5 重启后，uptime 1295 s，dmesg 2305 行未回绕）`--check` = PASS rc=0；raw kv：`pstore_mounted=1` / `blkdev=/dev/disk/by-partlabel/pstoreblk` / `attached_dmesg=1` / `attached_journal=1` / `archive_n=8` |
+| 设备只读复核 | `device/scripts/device-ctl who` = 在线（Linux）；现 boot（G5 重启后，uptime 1295 s，dmesg 2305 行未回绕）`--check` = PASS rc=0；raw kv：`pstore_mounted=1` / `blkdev=/dev/disk/by-partlabel/pstoreblk` / `attached_dmesg=1` / `attached_journal=1` / `archive_n=8` |
 
 ## 1. 根因与判据口径
 
@@ -33,7 +33,7 @@ if mounted>=1 && blkdev!=none && attached>=1; then ok else FAIL
 `attached=0` ⇒ 即使挂载、backend、`/var/log/pstore` 归档、pstore-catch 全部健康，仍判 FAIL
 （2026-12-20 15:21 实测：dmesg 2737 行、首条 ts=579 s、`grep pstore`=0，而 `journalctl -k -b` 4 条 pstore 行俱在）。
 
-### 1.2 新实现（`judge_pstore`，`scripts/forensic-channel.sh`）
+### 1.2 新实现（`judge_pstore`，`device/scripts/forensic-channel.sh`）
 
 设备侧 kv 增加字段：
 
@@ -79,7 +79,7 @@ VERDICT: FAIL（红项见上）  rc=1
 
 ### 2.2 修复后（本轮只读实测）
 
-`scripts/device-ctl who` = 在线（Linux，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）。
+`device/scripts/device-ctl who` = 在线（Linux，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）。
 注意：G5 软重启后现 boot uptime 仅 1295 s、dmesg 2305 行且首条为 `[ 0.000000] Booting Linux`（**尚未回绕**），
 故旧脚本此刻也能读到 `attached=1`（`check-before.txt`：旧口径 PASS rc=0）；回绕假红由夹具 `wrap-healthy.kv.txt`
 复现（`attached_dmesg=0`，其余与 15:21 实测量一致）。新脚本实测（`check-after.txt`）：
@@ -98,7 +98,7 @@ rc=0
 
 ## 3. 阴性对照（主机夹具，`negative-controls.txt` + `--selftest`）
 
-全部经真实入口 `FORENSIC_DEV_STATE_FILE=<夹具> bash scripts/forensic-channel.sh --check`（串口段读宿主只读现态）：
+全部经真实入口 `FORENSIC_DEV_STATE_FILE=<夹具> bash device/scripts/forensic-channel.sh --check`（串口段读宿主只读现态）：
 
 | 夹具（`reports/artifacts/forensic-pstore-20261220/fixtures/`） | 模拟状态 | 期望 | 实测 |
 |---|---|---|---|
@@ -109,31 +109,31 @@ rc=0
 | `journal-unavailable.kv.txt` | 两面 0 且 journal 不可读 | SKIP rc=3，不 PASS | `[skip] … 无从判定，未判绿`，`VERDICT: SKIP` rc=3 |
 | `empty.kv.txt` | 0 字节空夹具 | 非 PASS（SKIP） | `[skip] pstore: 设备状态证据面为空/不可读 …`；kdump 行亦缺 ⇒ `VERDICT: FAIL` rc=1 |
 
-`bash scripts/forensic-channel.sh --selftest`（`selftest.txt`）：**20/20 ok** rc=0，覆盖上述 6 态 +
+`bash device/scripts/forensic-channel.sh --selftest`（`selftest.txt`）：**20/20 ok** rc=0，覆盖上述 6 态 +
 好样本读数非空（backend/两计数/归档份数逐项断言）+ 坏值夹具（`attached_dmesg=abc`、`attached_journal=???`
 归零后判红，不误绿）+ `judge_pstore` 空夹具直测 rc=3。
 
 ## 4. 改动文件 / 回滚
 
-- `scripts/forensic-channel.sh`（+167 行：`judge_pstore`、`check_device` 三态、`cmd_check` SKIP、`--selftest`、
+- `device/scripts/forensic-channel.sh`（+167 行：`judge_pstore`、`check_device` 三态、`cmd_check` SKIP、`--selftest`、
   `FORENSIC_DEV_STATE_FILE` 夹具入口、头注判据口径；`DEV_STATE_CMD` 新增 journalctl/sysfs 字段）。
 - `versions/scripts-inventory.tsv`：按生成命令刷新一行（`231/12087` → `398/21340`，`python3 scripts/static-scan.py --inventory` 全量与现表仅此一行差，未动其他行）。
 - 新增 `reports/forensic-channel-pstore-fix-20261220.md` 与 `reports/artifacts/forensic-pstore-20261220/`
   （`check-before.txt`、`check-after.txt`、`device-state-raw.txt`、`negative-controls.txt`、`selftest.txt`、`fixtures/*.kv.txt`）。
-- 回滚：`git checkout -- scripts/forensic-channel.sh versions/scripts-inventory.tsv && rm -rf reports/artifacts/forensic-pstore-20261220 reports/forensic-channel-pstore-fix-20261220.md`（脚本为纯检测口径改动，无设备侧持久改动，无需设备回滚）。
+- 回滚：`git checkout -- device/scripts/forensic-channel.sh versions/scripts-inventory.tsv && rm -rf reports/artifacts/forensic-pstore-20261220 reports/forensic-channel-pstore-fix-20261220.md`（脚本为纯检测口径改动，无设备侧持久改动，无需设备回滚）。
 
 ## 5. 复现命令
 
 ```sh
 cd /home/xuqianhui/y700-elden
-bash -n scripts/forensic-channel.sh
-bash scripts/forensic-channel.sh --selftest                      # 期望 20/20 ok, rc=0
-scripts/device-ctl who                                            # 只读；确认在线 Linux
-bash scripts/forensic-channel.sh --check                          # 期望 PASS rc=0（现 boot）
+bash -n device/scripts/forensic-channel.sh
+bash device/scripts/forensic-channel.sh --selftest                      # 期望 20/20 ok, rc=0
+device/scripts/device-ctl who                                            # 只读；确认在线 Linux
+bash device/scripts/forensic-channel.sh --check                          # 期望 PASS rc=0（现 boot）
 # 回绕假红复现（主机夹具，不碰设备）
 FORENSIC_DEV_STATE_FILE=reports/artifacts/forensic-pstore-20261220/fixtures/wrap-healthy.kv.txt \
-  bash scripts/forensic-channel.sh --check                        # 期望 PASS rc=0 + 回绕注记
+  bash device/scripts/forensic-channel.sh --check                        # 期望 PASS rc=0 + 回绕注记
 FORENSIC_DEV_STATE_FILE=reports/artifacts/forensic-pstore-20261220/fixtures/empty.kv.txt \
-  bash scripts/forensic-channel.sh --check                        # 期望 pstore [skip]，非 PASS
+  bash device/scripts/forensic-channel.sh --check                        # 期望 pstore [skip]，非 PASS
 python3 scripts/static-scan.py --human                            # 期望 BASHISM - / DEAD -
 ```

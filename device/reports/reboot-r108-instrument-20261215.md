@@ -1,7 +1,7 @@
 # r108 lane B · RESET-INSTRUMENT — 下一次硬复位的「死前现场」可观测化（2026-12-15）
 
 > 角色：worker（设备写，带备份/回滚）。设备 `root@192.168.7.1`（elden / TB322FC，内核
-> `7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06`）。全程 `scripts/device-lock.sh -w 900` 持锁。
+> `7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06`）。全程 `device/scripts/device-lock.sh -w 900` 持锁。
 > 上位：`.pi/plans/2026-12-15-r108.md` lane B、`TASKS/next/T134.md`、`reports/reboot-investigation-20261215.md` §4.1/§4.3、
 > `reports/reboot-investigation-hub-20261215.md` §4.2/§4.3、`reports/pstore-blk-console-storm-20261214.md`、`PITFALLS #928`。
 > 边界：未改内核/槽位/引导、未开 PMIC 硬看门狗、未在设备编译；物理动作归人；未碰非本机 adb 设备。

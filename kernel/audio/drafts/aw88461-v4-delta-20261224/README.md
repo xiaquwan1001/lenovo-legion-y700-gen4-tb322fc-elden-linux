@@ -88,4 +88,4 @@
 - v3 实发/合入记录：`kernel/audio/drafts/aw88461-v3-20261221/SENT.md`
 - 原 v4 整包（2026-12-24 按用户指示删除，已作废）：~~`kernel/audio/drafts/aw88461-v4-20261223/`~~
 - 本增量发送记录：`kernel/audio/drafts/aw88461-v4-delta-20261224/SENT.md`
-- 台账：`device/versions/upstream-watch.tsv` 的 `kernel-aw88461-v3` 行
+- 台账：`upstream/versions/upstream-watch.tsv` 的 `kernel-aw88461-v3` 行

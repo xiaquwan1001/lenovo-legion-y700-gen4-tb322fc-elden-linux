@@ -27,4 +27,4 @@
 - DTS：`kernel/dts/reports/dts-hardware-audit-20261222.md`（§4 上机读数）。
 - pstore：`kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/README.md`。
 - battmgr：`kernel/power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/`（README + 两枚补丁）。
-- 上游清单：`device/versions/upstream-watch.tsv`、`device/versions/upstream-gate/records.tsv`、`device/reports/upstream-followup-20261223.md`。
+- 上游清单：`upstream/versions/upstream-watch.tsv`、`device/versions/upstream-gate/records.tsv`、`device/reports/upstream-followup-20261223.md`。

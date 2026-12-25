@@ -13,7 +13,7 @@
 
 日常线树 = `kernel/general/patches/current-tree`（唯一一行有效内容，现指 `build/daily`）。
 `device/scripts/env-build.sh` 的 `KDIR` 默认值从它读；`device/scripts/iterate.sh` / `device/scripts/mod-loop.sh` / `kernel/build/scripts/build-kernel.sh` /
-`device/scripts/apply-kernel-fragment.sh` 全部经它取树。**裸跑脚本编错树是历史事故**（PITFALLS #162 同类），
+`kernel/build/scripts/apply-kernel-fragment.sh` 全部经它取树。**裸跑脚本编错树是历史事故**（PITFALLS #162 同类），
 换树只改这一行，临时覆盖用 `KDIR=`。
 
 ## 1. 补丁从哪来、放哪
@@ -44,7 +44,7 @@ git -C build/daily format-patch -o ../../kernel/<子系统>/drafts/<系列名>/ 
 ## 3. 内核配置：fragment 是源，快照是记录
 
 - **不要手改 `.config`**。新增/调整符号写进 `kernel/build/patches/fragment-*.config`，每条附一行理由。
-- 合并与解析：`FRAG="kernel/build/patches/fragment-a.config kernel/build/patches/fragment-b.config" SNAP=kernel/build/patches/config-<名> bash device/scripts/apply-kernel-fragment.sh`
+- 合并与解析：`FRAG="kernel/build/patches/fragment-a.config kernel/build/patches/fragment-b.config" SNAP=kernel/build/patches/config-<名> bash kernel/build/scripts/apply-kernel-fragment.sh`
   - 脚本会备份当前 `.config` 到 `kernel/build/patches/config-before-fragment-<时间>.bak`（**不入库**，整理轮删盘）；
   - 在**副本**上跑 `make olddefconfig` 解析依赖，并把 `ARCH_QCOM` 等锚点回钉；
   - 逐条核对片段里每个符号的最终取值（被 `bool`/依赖拉回会点名）；

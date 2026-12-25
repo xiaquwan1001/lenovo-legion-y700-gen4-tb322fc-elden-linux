@@ -5,14 +5,14 @@
 #   mod <dir>   模块快环：编该目录模块 → 推设备 → rmmod/modprobe。**不重启**（~30s）
 #               前提：目标驱动是 =m。一次性配好 = 两层片段都应用
 #               （FRAG="kernel/build/patches/fragment-modular.config kernel/build/patches/fragment-modular-v2.config"，
-#               见 device/scripts/apply-kernel-fragment.sh 与 RUNBOOK-BRINGUP §8）。
+#               见 kernel/build/scripts/apply-kernel-fragment.sh 与 RUNBOOK-BRINGUP §8）。
 #               内核树默认取 kernel/general/patches/current-tree（日常线），可用 KDIR= 覆盖。
 #   dtb         只重编 DTB → 用 kexec 热加载（无 fastboot、无 ABL、无重启按钮）
 #   kernel      重编 Image+DTB → 用 kexec 热加载
 #   ram         重编并用 fastboot boot 起一个纯 RAM 变体（零写盘，兜底/取证用）
 #
 # 启动方式（kernel/dtb 用）：
-#   --kexec   热重载（默认；无 fastboot）         → device/scripts/kexec-boot.sh
+#   --kexec   热重载（默认；无 fastboot）         → kernel/power/scripts/kexec-boot.sh
 #   --boot    fastboot 零写盘启动                 → device/scripts/to-fastboot.sh --boot
 #   --flash   在 Linux 内 dd 进 boot_b 再重启     → device/scripts/to-fastboot.sh --flash
 #
@@ -68,7 +68,7 @@ boot_it() {
 		kexec)
 			echo "[iterate] kexec hot-reload (no fastboot)"
 			[ -n "$rd" ] || { echo "no rootfs cpio for --initrd" >&2; exit 1; }
-			bash "$ROOT/device/scripts/kexec-boot.sh" --initrd "$rd" ;;
+			bash "$ROOT/kernel/power/scripts/kexec-boot.sh" --initrd "$rd" ;;
 		boot)
 			echo "[iterate] fastboot zero-write boot"
 			bash "$ROOT/device/scripts/to-fastboot.sh" --boot "$img" ;;

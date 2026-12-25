@@ -3,7 +3,7 @@
 
 ## 为什么需要它
 
-历史脚本 `device/scripts/abl-log.sh` 只读**第 1 段**，等于只保留最近一次启动；实测（2026-11-01，
+历史脚本 `uefi/scripts/abl-log.sh` 只读**第 1 段**，等于只保留最近一次启动；实测（2026-11-01，
 `uefi/archive/20261219-reports-old/uefi-observability-pivot-20261101.md` §1.1）该分区是 **10 段 64 KiB 环形**，
 每次启动写一段，第 11 次启动才覆盖最早那段 ⇒ 「上一发载荷死在哪」的 ABL 记录其实还在盘上。
 

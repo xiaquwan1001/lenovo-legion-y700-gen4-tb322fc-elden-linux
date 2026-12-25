@@ -10,11 +10,11 @@
 # 需 root 的只有 mount/loop 与 mke2fs 的属主保真（原始件属主是 root:root，含 security.selinux 与文件 caps）。
 #
 # 用法（一般用 sudo bash 跑；stage 可重入，已完成的会跳过）：
-#   sudo bash device/scripts/android-min-build.sh extract system_a
-#   sudo bash device/scripts/android-min-build.sh debloat
-#   sudo bash device/scripts/android-min-build.sh mkfs system_a --size-mib 5200
-#   sudo bash device/scripts/android-min-build.sh report
-#   sudo bash device/scripts/android-min-build.sh all          # extract+debloat+mkfs 全部（默认只 system_a）
+#   sudo bash Android/scripts/android-min-build.sh extract system_a
+#   sudo bash Android/scripts/android-min-build.sh debloat
+#   sudo bash Android/scripts/android-min-build.sh mkfs system_a --size-mib 5200
+#   sudo bash Android/scripts/android-min-build.sh report
+#   sudo bash Android/scripts/android-min-build.sh all          # extract+debloat+mkfs 全部（默认只 system_a）
 #
 # 环境变量：
 #   SRC=device/out/android-super-20261118/extract/lpunpack-slot0   （S1 的解包目录）

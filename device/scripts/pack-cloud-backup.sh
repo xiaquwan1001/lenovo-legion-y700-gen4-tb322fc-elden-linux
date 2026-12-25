@@ -24,12 +24,13 @@ ROOT=$(git rev-parse --show-toplevel)
 LIST_ONLY=0
 if [ "${1:-}" = "--list" ]; then LIST_ONLY=1; shift; fi
 DEST=${1:-"$HOME/cloud-backup-y700-elden-$(date +%Y%m%d)"}
-DL=${EDL_PACKAGE_DIR:-"$HOME/y700-elden/device/backup/fw/tb322fc-edl"}
-L2=${L2_DIR:-"/mnt/Samsung/l2"}
-MESA_DEFAULT="/mnt/Samsung/mesa-out"
+DL=${EDL_PACKAGE_DIR:-"$ROOT/device/backup/fw/tb322fc-edl"}
+SAMSUNG_MOUNT=${SAMSUNG_MOUNT:-/mnt/Samsung}
+L2=${L2_DIR:-"$SAMSUNG_MOUNT/l2"}
+MESA_DEFAULT="${MESA_DIR:-$SAMSUNG_MOUNT/mesa-out}"
 [ -d "$MESA_DEFAULT" ] || MESA_DEFAULT="$ROOT/device/external/mesa-out"   # 2026-11-02 起归项目内
 MESA=${MESA_OUT_DIR:-"$MESA_DEFAULT"}
-WBD=${WAYDROID_BUILD_DIR:-"/mnt/Samsung/waydroid-build"}
+WBD=${WAYDROID_BUILD_DIR:-"$SAMSUNG_MOUNT/waydroid-build"}
 
 # ---- T1：不可再生 ----
 # 每行 = 相对 $ROOT 的路径，或以 / 开头的绝对路径
@@ -68,7 +69,7 @@ T1+=(
 	"device/backup/doctor-scripts-wt-20261015"
 	"device/backup/kernel-git-repair-2026-10-08/elden-all-refs-1820.bundle"   # 内核现役线唯一备份
 	"device/backup/kernel-git-repair-2026-10-10/elden-all-refs-pre-boundary.bundle"
-	"device/env-pass/backup-20261002/linux17-rootfs-20261002.tar.gz"          # 过环境栈里程碑 rootfs 归档
+	"Android/scripts/env-pass/backup-20261002/linux17-rootfs-20261002.tar.gz"          # 过环境栈里程碑 rootfs 归档
 	"$L2/lp_tool.py"                       # LP v1.2 dump/extract/splice —— 全项目唯一副本
 	"$L2/dump-super.sh"
 )
@@ -81,7 +82,7 @@ T2=(
 	"device/backup/dtbo_a.img"
 	"y700四代工具"                          # 厂商工具 + 解锁工具箱（第三方源可能失效；含 sn 模板 ⇒ 敏感）
 	"$DL"                                  # EDL 全量包（救砖 programmer/loader，版本敏感）
-	"$MESA"                                # Waydroid bionic Mesa 交付包（7 M tar.gz + lib64；/mnt/Samsung 将清空）
+	"$MESA"                                # Waydroid bionic Mesa 交付包（7 M tar.gz + lib64；外置盘挂载点将清空）
 	"$WBD/out/target/product/waydroid_arm64_only/vendor.img"  # C2/C10 固化态构建产物（86 M；可重编 1–3 h）
 )
 

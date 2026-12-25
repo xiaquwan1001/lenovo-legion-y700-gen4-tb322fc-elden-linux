@@ -123,7 +123,7 @@ EOF
 	say "extra userland scripts/units"
 	[ -d "$REPO/device/packaging/elden-userland/extra/usr" ] && cp -a "$REPO/device/packaging/elden-userland/extra/usr/." "$R/usr/"
 	[ -d "$REPO/device/packaging/elden-userland/extra/etc" ] && cp -a "$REPO/device/packaging/elden-userland/extra/etc/." "$R/etc/"
-	install -m 755 "$REPO/device/scripts/fix-ab-mark-successful.sh" "$R/usr/local/sbin/ab-mark-successful"
+	install -m 755 "$REPO/Android/scripts/fix-ab-mark-successful.sh" "$R/usr/local/sbin/ab-mark-successful"
 	install -m 755 "$REPO/device/scripts/elden-time-baseline.sh" "$R/usr/local/sbin/elden-time-baseline.sh"
 	install -m 755 "$REPO/kernel/power/scripts/suspend-resource-sample.sh" "$R/usr/local/sbin/suspend-resource-sample.sh"
 	# greetd stop hook (stage.sh only installs hooks/*.pre; missing .stop logs 203/EXEC)

@@ -28,14 +28,14 @@
 退出码：0 全过 / 1 有 FAIL / 2 用法或解析错误（读不出的表件绝不当作「空表」）。
 
 用法举例：
-  device/scripts/gpt-preflight.py check --main device/backup/official-rom-15.10.259/gpt_main0.bin \\
+  Android/scripts/gpt-preflight.py check --main device/backup/official-rom-15.10.259/gpt_main0.bin \\
                                  --backup device/backup/official-rom-15.10.259/gpt_backup0.bin
-  device/scripts/gpt-preflight.py snapshot --main $RD/pre-write-primary.bin -o $RD/pre.json
-  device/scripts/gpt-preflight.py verify --expect $RD/pre.json --main gpt_main0.bin
-  device/scripts/gpt-preflight.py compare --base-main $RD/pre-write-primary.bin --main gpt_main0.bin
+  Android/scripts/gpt-preflight.py snapshot --main $RD/pre-write-primary.bin -o $RD/pre.json
+  Android/scripts/gpt-preflight.py verify --expect $RD/pre.json --main gpt_main0.bin
+  Android/scripts/gpt-preflight.py compare --base-main $RD/pre-write-primary.bin --main gpt_main0.bin
 
 自检（合成 GPT 对，好件必过 / 每类坏件必被抓，防检查器空转）：
-  device/scripts/gpt-preflight.py --selftest
+  Android/scripts/gpt-preflight.py --selftest
 """
 import argparse
 import json

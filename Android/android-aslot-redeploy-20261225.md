@@ -65,7 +65,7 @@
 - 证据：`14-ei-write.log`、`15-ei-reboot-observe.log`、`18-metadata-test-observe.log`、`logfs-after-…`。
 
 ### 3.3 真正根因：super LP extents 不是连续 LBA
-从 `/dev/disk/by-partlabel/super` 头 2 MiB 解析 LP geometry + metadata（脚本 `device/scripts/android-lpdump.py` 同格式）：
+从 `/dev/disk/by-partlabel/super` 头 2 MiB 解析 LP geometry + metadata（脚本 `Android/scripts/android-lpdump.py` 同格式）：
 
 - `system_a` 共 **15 段 extents**，总 2,996,381 个 4K 逻辑块；关键段：
   - ext0：LP `0..2898942` → 物理 LBA `303496..3202438`

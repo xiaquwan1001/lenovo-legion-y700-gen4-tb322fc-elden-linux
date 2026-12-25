@@ -1,5 +1,5 @@
 #!/bin/sh
-# 在役说明（2026-12-21 头注勘误；活引用：device/scripts/deploy-desktop-shell.sh:504,521 装机并校验 sha、
+# 在役说明（2026-12-21 头注勘误；活引用：phosh/scripts/deploy-desktop-shell.sh:504,521 装机并校验 sha、
 #   device/scripts/slot-switch.sh:17 回 b 槽后调用、droidloom/scripts/denial-rootfs-build.sh:126 装机）：
 #   本脚本现役。Debian 13 trixie（systemd PID1）根走 `--install` + `--mark-once`，由
 #   device/rootfs/debian/units-extra/ab-mark-successful.service 调用（见下方 2026-11-22 重写段）。
@@ -47,7 +47,7 @@
 #     ab-mark-successful --uninstall        # 回退：停用并删单元（不碰 distro qbootctl.service）
 #     ab-mark-successful --alpine-install   # 历史路径（Alpine/OpenRC 根）
 #   主机侧（从仓库跑）：
-#     sh device/scripts/fix-ab-mark-successful.sh --install
+#     sh Android/scripts/fix-ab-mark-successful.sh --install
 #
 # 回退：`--uninstall`（单元与软链删除；distro `qbootctl.service` 仍在 ⇒ 语义不丢）。
 #       再往上一级回退 = 该根重建（本单元不写 GPT、不写 misc，破坏面为零）。
@@ -208,7 +208,7 @@ do_install() {
 	command -v systemctl >/dev/null 2>&1 || die "不是 systemd 根（用 --alpine-install）" 3
 	command -v "$QBOOTCTL" >/dev/null 2>&1 || die "找不到 $QBOOTCTL（apt install qbootctl）" 4
 	SRC=$(find_unit_src) || die "找不到单元源 $UNIT_NAME；从仓库跑本脚本，或用 hosts 侧
-       device/scripts/deploy-desktop-shell.sh（§13 会把单元与脚本一起推上去）" 3
+       phosh/scripts/deploy-desktop-shell.sh（§13 会把单元与脚本一起推上去）" 3
 
 	mkdir -p "$UNIT_DIR" "$SBIN_DIR" || die "建目录失败" 3
 	# 1) 自身装成运行期入口
@@ -254,7 +254,7 @@ do_alpine_install() {
 	cat > "$INIT" <<'EOF'
 #!/sbin/openrc-run
 # Mark the current A/B slot successful on every boot.
-# 2026-11-22 fix (see device/scripts/fix-ab-mark-successful.sh): this service existed but was
+# 2026-11-22 fix (see Android/scripts/fix-ab-mark-successful.sh): this service existed but was
 # NOT in any runlevel -> BOOT_SUCCESSFUL never set -> ABL decremented tries_remaining
 # once per boot -> after 7 reboots the device stopped at fastboot.  Enabled in runlevel
 # `default`; explicit start() so OpenRC status reports `started`.

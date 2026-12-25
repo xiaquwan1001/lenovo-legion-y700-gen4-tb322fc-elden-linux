@@ -1,9 +1,9 @@
 #!/bin/bash
 # fix-fstab-samsung.sh — 给 /mnt/Samsung 的 fstab 条目补 nofail（掉盘不卡开机）
-# 用法： sudo bash ~/y700-elden/device/scripts/fix-fstab-samsung.sh
+# 用法： sudo bash device/scripts/fix-fstab-samsung.sh
 set -euo pipefail
 UUID=1847ae03-b2ee-4ed4-af0e-ffd8b50a440b
-MP=/mnt/Samsung
+MP=${SAMSUNG_MOUNT:-/mnt/Samsung}
 [ "$(id -u)" -eq 0 ] || { echo "请用 root：sudo bash $0"; exit 1; }
 command -v findmnt >/dev/null
 

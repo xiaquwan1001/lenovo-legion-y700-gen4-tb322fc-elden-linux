@@ -8,7 +8,7 @@
 > `gaming/reports/limbus-rootcap-kit-20261215.md` / `gaming/reports/limbus-rootcap-host-r121-20261217.md` /
 > `gaming/reports/limbus-rootcap-baseline-r127-20261217.md`；**现态**取 `Android/android-aslot-redeploy-20261225.md`（下称 R25）/
 > `Android/reports/android-native-consolidated-20261225.md`（下称 CONS25）；刷写入口取
-> `device/scripts/android-ksu-flash.sh` + `device/drafts/android-root-wechat-20261221/RUNBOOK.md`（下称 KSU-手册）。
+> `Android/scripts/android-ksu-flash.sh` + `device/drafts/android-root-wechat-20261221/RUNBOOK.md`（下称 KSU-手册）。
 > 证据分级：**[实测-本轮]**（本仓主机命令/读数，§9）/ **[既有实证]**（引既有报告判词，不重推）/
 > **[设计-待上机]**（本文件落盘的门序/判据，尚未在设备执行）/ **[未证实]**（不得当结论）。
 > 目标固定 = 本机 TB322FC（`HA2EXB0E`）a 槽原厂 ZUXOS 1.5.10.259 + `device/out/android-root-20261119` KSU 套件；
@@ -30,7 +30,7 @@
 4. **GPT 护栏不是当前第一阻塞（但有一处必须裁）**：现盘 LUN0 = **18 项双轨表**（12-25 dump sha `55c57bd7…` / 备 `e9ffbb27…`），
    `android-ksu-flash.sh §2b` 的 4 个期望值（`linux17=0x3040000000`、`userdata=0x402fe53000`、`super=0x580000000`、
    `pstoreblk=0x800000`）对 12-25 dump **逐项相同**（本轮主机实算）⇒ **§2b 会 PASS，不会 exit 3**。
-   但仓内 `device/docs/DEVICE/gpt-denial-limbus64/` 的 canonical 仍是 **Denial 16 项**：`elden-gpt-guard.py check`
+   但仓内 `device/assets/gpt-denial-limbus64/` 的 canonical 仍是 **Denial 16 项**：`elden-gpt-guard.py check`
    对现盘输出 `DRIFT` rc=1（本轮复现）；其 `restore --apply` 会写回 16 项（`userdata` 缩到 64 GiB、`linux17`/`eldenesp`/`pstoreblk`
    尾段被删）= **不可用**。详见 §2。
 5. **当前第一阻塞 = 用户批准门**（本路线到此为止没有任何设备写/重启授权；且现态在 Android a 槽，**进 fastboot 必须重启**，
@@ -91,7 +91,7 @@
 
 ### 2.1 现盘 18 项 vs 仓内 canonical 16 项（[实测-本轮]，主机只读）
 
-| 项 | 现盘（12-25 10:02 dump，`device/out/phase0-redeploy-20261224/lun0-{primary,backup}.bin`） | 仓内 canonical（`device/docs/DEVICE/gpt-denial-limbus64/`） |
+| 项 | 现盘（12-25 10:02 dump，`device/out/phase0-redeploy-20261224/lun0-{primary,backup}.bin`） | 仓内 canonical（`device/assets/gpt-denial-limbus64/`） |
 |---|---|---|
 | 条目数 | **18** | **16** |
 | `denial` | 无 | `22651904..123869178`（386.113 GiB） |
@@ -108,19 +108,19 @@
 
 本轮 host 复现护栏读数：
 
-- `python3 device/scripts/elden-gpt-guard.py check --main …/lun0-primary.bin --backup …/lun0-backup.bin`
+- `python3 Android/scripts/elden-gpt-guard.py check --main …/lun0-primary.bin --backup …/lun0-backup.bin`
   → `主表 missing(1): denial`、`主表 extra(3): linux17, pstoredump, rawdump`、`changed(3): pstoreblk / userdata / vbmeta_system_a`
   → **`DRIFT` rc=1**。
-- `python3 device/scripts/elden-gpt-guard.py list --main …/lun0-primary.bin` → `nents=32`、18 条有效条目（§2.1 表数字）。
+- `python3 Android/scripts/elden-gpt-guard.py list --main …/lun0-primary.bin` → `nents=32`、18 条有效条目（§2.1 表数字）。
 
 ### 2.2 影响面（谁用 Denial canonical）
 
 | 脚本 | 用法 | 在本盘上 |
 |---|---|---|
-| `device/scripts/elden-gpt-guard.py` | `check`（护栏判词）/ `restore --apply`（写回 canonical） | `check` = **DRIFT rc=1（假警报）**；`restore --apply` = **红线：会删 `linux17`/`eldenesp`/`pstoreblk` 尾段并把 `userdata` 缩到 64 GiB** ⇒ **禁止** |
-| `device/scripts/make-stock-guarded-xml.py` | 生成「Denial 守护」线刷 xml | 本路线**不使用**（整包线刷属 AGENTS 禁止项） |
-| `device/scripts/t2-stock-lun45.sh` | 原厂 LUN4/5 实验入口 | AGENTS 已禁 |
-| `device/scripts/android-ksu-flash.sh §2b` | fastboot `getvar partition-size` 4 值护栏 | **已对齐 18 项布局**（commit `ae06232ab6`），对现盘 **PASS**（§2.1） |
+| `Android/scripts/elden-gpt-guard.py` | `check`（护栏判词）/ `restore --apply`（写回 canonical） | `check` = **DRIFT rc=1（假警报）**；`restore --apply` = **红线：会删 `linux17`/`eldenesp`/`pstoreblk` 尾段并把 `userdata` 缩到 64 GiB** ⇒ **禁止** |
+| `Android/scripts/make-stock-guarded-xml.py` | 生成「Denial 守护」线刷 xml | 本路线**不使用**（整包线刷属 AGENTS 禁止项） |
+| `Android/scripts/t2-stock-lun45.sh` | 原厂 LUN4/5 实验入口 | AGENTS 已禁 |
+| `Android/scripts/android-ksu-flash.sh §2b` | fastboot `getvar partition-size` 4 值护栏 | **已对齐 18 项布局**（commit `ae06232ab6`），对现盘 **PASS**（§2.1） |
 | `device/scripts/linux-gpt-apply.sh` | 写回主/备表（`--gpt` 需 24576 B 切片 + 20480 B 备份） | 只作**回滚到 12-25 pre 双表**用（不是 Denial 表） |
 
 **结论（给执行者）**：本盘上**唯一**可用的 GPT 护栏是 `android-ksu-flash.sh §2b`（+ 直接用 12-25 dump 对账）。
@@ -150,7 +150,7 @@ DRIFT 不要按提示去「回写 canonical」。
 | P9 | KSU Manager APK 可装 | KernelSU-Next Manager **v3.4.2** —— **仓内无件、`device/out/android-root-20261119/` 与 `~/` 已知路径均无** | **缺件（阻塞）** |
 | P10 | 屏上授权 | Manager 显示 Working 后授 shell root；`adb shell su -c id` → `uid=0` | **需人** |
 
-**回退口径（重要）**：今天这一态的**精确回退** = `SERIAL=HA2EXB0E bash device/scripts/android-ksu-flash.sh --revert-preksu --apply`
+**回退口径（重要）**：今天这一态的**精确回退** = `SERIAL=HA2EXB0E bash Android/scripts/android-ksu-flash.sh --revert-preksu --apply`
 （写回 `vbmeta_a=419e01ac…` Flags=1 + `init_boot_a=e8206b81…`）。**不要**用 `--revert`
 （那是 Flags=0 verity 开，等于把 12-18 的 hashtree 尺寸不匹配问题请回来）。
 
@@ -196,10 +196,10 @@ DRIFT 不要按提示去「回写 canonical」。
 | 项 | 内容 |
 |---|---|
 | 前置门 | §2.4 全部 P1–P10；用户批准写 + 重启 + （若同意）EDL 备份；`fastboot devices` 只列 `HA2EXB0E`；`current-slot=a` / `unlocked=yes` / `product=TB322FC`；§2b 4 行 PASS；`SHA256SUMS` 8/8；`avbtool` 两件通过；写前备份在机值 = `419e01ac…` / `e8206b81…`（与 12-21/12-24 pre 备份一致） |
-| 入口 | ① 重启：`timeout -k 5 30 adb -s HA2EXB0E reboot bootloader`，轮询 `fastboot devices`（≤180 s；未见 → 请人「音量下+电源」物理进）；② `SERIAL=HA2EXB0E bash device/scripts/android-ksu-flash.sh --dry-run` 看 §2b/§2c 与 4 条命令；③ `SERIAL=HA2EXB0E bash device/scripts/android-ksu-flash.sh --apply`。写面**仅**：`4/137946+16`（`vbmeta_a` ← `vbmeta_a_root.img` `5d93ba43…`）、`4/205962+2048`（`init_boot_a` ← `init_boot_ksu.img` `e30ce75d…`）、`fastboot reboot`。**不碰** `boot_a`/`boot_b`/`abl`/`super`/`GPT`/`misc` |
+| 入口 | ① 重启：`timeout -k 5 30 adb -s HA2EXB0E reboot bootloader`，轮询 `fastboot devices`（≤180 s；未见 → 请人「音量下+电源」物理进）；② `SERIAL=HA2EXB0E bash Android/scripts/android-ksu-flash.sh --dry-run` 看 §2b/§2c 与 4 条命令；③ `SERIAL=HA2EXB0E bash Android/scripts/android-ksu-flash.sh --apply`。写面**仅**：`4/137946+16`（`vbmeta_a` ← `vbmeta_a_root.img` `5d93ba43…`）、`4/205962+2048`（`init_boot_a` ← `init_boot_ksu.img` `e30ce75d…`）、`fastboot reboot`。**不碰** `boot_a`/`boot_b`/`abl`/`super`/`GPT`/`misc` |
 | 判据 | 启动后 2–5 min：`ro.boot.slot_suffix=_a`、`ro.boot.veritymode=disabled`、`ro.boot.verifiedbootstate=orange`、`ls -l /data/adb/ksu` 出现；**装 KernelSU-Next Manager v3.4.2** → 显示「Working」；屏上给 shell 授 root → `adb shell su -c id` = `uid=0(root)` |
 | 失败即停 | 任一 `fastboot flash` 报 `FAILED`/掉线 → 停在 fastboot，不连刷，按回滚；出现 `ValidateSlotGuids` → 停 + EDL 写回 12-25 pre LUN4 双表；5 min 未达判据 → 判失败，不追加写；`--revert-preksu` |
-| 回滚 | `SERIAL=HA2EXB0E bash device/scripts/android-ksu-flash.sh --revert-preksu --apply`（`vbmeta_a=419e01ac…` + `init_boot_a=e8206b81…`），EDL 读回 sha 逐字节核；要回 Linux：单发 `fastboot --set-active=b` 并立刻读回 `current-slot`（**只此一次**）或写回 pre LUN4 双表 |
+| 回滚 | `SERIAL=HA2EXB0E bash Android/scripts/android-ksu-flash.sh --revert-preksu --apply`（`vbmeta_a=419e01ac…` + `init_boot_a=e8206b81…`），EDL 读回 sha 逐字节核；要回 Linux：单发 `fastboot --set-active=b` 并立刻读回 `current-slot`（**只此一次**）或写回 pre LUN4 双表 |
 | 需人动作 | 批准；屏上确认「是否进桌面 / 有没有卡动画 / 是否掉 recovery」；屏上安装/打开 Manager 并授权；**物理键备用**（音量下+电源进 fastboot；长按电源 10–15 s 断电） |
 | 阻塞 | ① 用户批准 + 重启授权；② **Manager APK 缺件**；③ `--backup-only`/写后读回是否走 EDL（裁定）；④ KSU 在 a 槽 ZUXOS 拿 root = **[未证实]** |
 
@@ -376,8 +376,8 @@ device/scripts/device-lock.sh -w 1800 bash -c '
   timeout -k 3 8  fastboot -s $SERIAL getvar unlocked       # yes
   timeout -k 3 8  fastboot -s $SERIAL getvar product        # TB322FC   （禁 getvar all | head）
   ( cd $ROOT/device/out/android-root-20261119 && sha256sum -c SHA256SUMS )   # 8/8
-  SERIAL=$SERIAL bash $ROOT/device/scripts/android-ksu-flash.sh --dry-run   # 期望 GPT-GUARD PASS 4 行
-  SERIAL=$SERIAL bash $ROOT/device/scripts/android-ksu-flash.sh --apply     # 只写 vbmeta_a + init_boot_a
+  SERIAL=$SERIAL bash $ROOT/Android/scripts/android-ksu-flash.sh --dry-run   # 期望 GPT-GUARD PASS 4 行
+  SERIAL=$SERIAL bash $ROOT/Android/scripts/android-ksu-flash.sh --apply     # 只写 vbmeta_a + init_boot_a
 '   # 启动后：装 Manager v3.4.2 → Working → 屏上授 shell → adb shell su -c id = uid=0
 
 # ---------- S3–S7（R0→R4）----------
@@ -400,7 +400,7 @@ device/scripts/device-lock.sh -w 1800 bash -c "$(cat $ROOT/device/out/limbus-roo
 # ---------- 收尾 ----------
 timeout -k 10 120 adb -s $SERIAL shell 'su -c "sh /tmp/limbus-rootcap/device-ftrace-rootcap.sh --cleanup"'
 timeout -k 5 60  adb -s $SERIAL shell 'su -c "rm -rf /tmp/limbus-rootcap"'
-# 回退 root（需要时）：SERIAL=HA2EXB0E bash device/scripts/android-ksu-flash.sh --revert-preksu --apply
+# 回退 root（需要时）：SERIAL=HA2EXB0E bash Android/scripts/android-ksu-flash.sh --revert-preksu --apply
 ```
 
 ---
@@ -436,7 +436,7 @@ timeout -k 5 60  adb -s $SERIAL shell 'su -c "rm -rf /tmp/limbus-rootcap"'
 | runblocks 语法 | `for f in device/out/limbus-rootcap-r121-20261217/runblocks/*.sh; do bash -n "$f"; done` | 5/5 OK（**但路径漂移 `bash -n` 抓不到，见 §5**） |
 | KSU 套件 sha | `( cd device/out/android-root-20261119 && sha256sum -c SHA256SUMS )` | **8/8 OK** rc=0 |
 | KSU 件 AVB | `avbtool verify_image --image <ln init_boot_ksu.img → init_boot.img>`；`avbtool info_image --image vbmeta_a_root.img` | `vbmeta: Successfully verified footer and NONE vbmeta struct` + `init_boot: Successfully verified sha256 hash … 2945024 bytes`；pubkey sha1 `2597c218…`、`Flags: 1`、`Rollback Index: 0` |
-| GPT 现盘解析 | `python3 device/scripts/elden-gpt-guard.py list --main device/out/phase0-redeploy-20261224/lun0-primary.bin` | `nents=32`、18 条有效、`linux17` 193 GiB |
+| GPT 现盘解析 | `python3 Android/scripts/elden-gpt-guard.py list --main device/out/phase0-redeploy-20261224/lun0-primary.bin` | `nents=32`、18 条有效、`linux17` 193 GiB |
 | GPT 护栏 DRIFT 复现 | 同上 `check --main … --backup …` | `DRIFT`（missing denial / extra linux17,pstoredump,rawdump / changed 3） |
 | §2b 期望值实算 | `(last-first+1)*4096` on 12-25 dump | 4/4 与 `android-ksu-flash.sh §2b` 相同 |
 | `boot_a` attr | 解析 `lun4-primary.bin` flags（byte6） | `boot_a=0x62`（bit7=0 可引导）、`boot_b=0x77` |
@@ -467,7 +467,7 @@ timeout -k 5 60  adb -s $SERIAL shell 'su -c "rm -rf /tmp/limbus-rootcap"'
 | `device/out/limbus-rootcap-r121-20261217/runblocks/r{0-deploy,1,2,3,4}.sh` | 命令块（**路径漂移见 §5**） |
 | `device/out/limbus-rootcap-r127-20261217/{u345-sample-blocks.sh,u345-baseline-matrix.tsv,rootcap-run-master.tsv}` | U3/U4/U5 采样与判读表 |
 | `gaming/{scripts/limbus-rootcap,patches/limbus-rootcap-*}` | 套件与三包（**12-21 后的唯一真身**） |
-| `device/scripts/android-ksu-flash.sh` | 刷/回退 KSU（默认 dry-run；§2b GPT 护栏已对齐 18 项） |
+| `Android/scripts/android-ksu-flash.sh` | 刷/回退 KSU（默认 dry-run；§2b GPT 护栏已对齐 18 项） |
 | `device/drafts/android-root-wechat-20261221/RUNBOOK.md` | KSU 用户自执行手册（**§0 前提已被 12-25 推翻：a 槽已进桌面**） |
 | `device/out/android-root-20261119/{MANIFEST.md,SHA256SUMS,flash-dryrun-20261119.txt}` | KSU 套件交付件/回退件/校验 |
 | `device/backup/android-root-wechat-20261221/pre/`、`device/backup/HA2EXB0E-16+512/redeploy-20261224/pre/` | 写前备份（`vbmeta_a`/`init_boot_a` 等） |

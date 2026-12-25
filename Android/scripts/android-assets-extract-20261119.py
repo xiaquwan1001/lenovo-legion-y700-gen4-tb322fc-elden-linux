@@ -14,8 +14,8 @@
 次源  = 同一镜像里的 apk（ZuiWallpaperSetting / ZuiStandbyMode / framework-res）
 
 用法:
-  python3 device/scripts/android-assets-extract-20261119.py            # 重建 assets 树（复用 staging）
-  python3 device/scripts/android-assets-extract-20261119.py --clean    # 先删 staging/assets 再重建
+  python3 Android/scripts/android-assets-extract-20261119.py            # 重建 assets 树（复用 staging）
+  python3 Android/scripts/android-assets-extract-20261119.py --clean    # 先删 staging/assets 再重建
 
 产物:
   device/assets/android-20261119/{wallpapers,lockscreen,sounds,bootanimation,fonts,meta}/

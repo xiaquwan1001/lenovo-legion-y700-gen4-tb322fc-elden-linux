@@ -155,7 +155,7 @@
 
 | # | 位置 | 现象 / 修法 |
 |---|---|---|
-| 1 | `device/scripts/android-ksu-flash.sh` §2b | `partition-size` 比较大小写敏感（`0x402FE53000` vs `0x402fe53000`）⇒ 假 DRIFT、`--apply` exit 3。修：两边 `tr 'A-F' 'a-f'` |
+| 1 | `Android/scripts/android-ksu-flash.sh` §2b | `partition-size` 比较大小写敏感（`0x402FE53000` vs `0x402fe53000`）⇒ 假 DRIFT、`--apply` exit 3。修：两边 `tr 'A-F' 'a-f'` |
 | 2 | 同 §2c | `product` 硬比 `TB322FC`，ABL 恒返回 `elden_prc_wifi`（TB322FC 代号，见 `device/docs/DEVICE/README.md`、`slot-switch.sh`）⇒ `--apply` exit 4。修：接受 `elden_prc_wifi`（或改比 `hwboardid TB322FC*`） |
 | 3 | `device-ftrace-rootcap.sh --place` | 创建 kprobe/uprobe 事件后未写 `events/{kprobes,uprobes}/*/enable=1`（`events/enable` 被 cleanup 置 0 后新事件默认 enable=0）⇒ 抓到 0 条 rcap。修：place 末尾逐个 `echo 1 > events/<group>/<event>/enable` |
 | 4 | `device-preflight.sh` | (a) 要求 `events/syscalls/sys_enter_{openat,statx,faccessat}/enable`，本机内核没有 `events/syscalls` 组（171 组，无 syscalls）⇒ 必 3 FAIL；(b) `buffer_total_size_kb ≤ 65536` 与 `--cleanup` 的 `RESTORE_BUF_KB=16387` × 8 CPU = 131096 冲突 ⇒ cleanup 后 preflight 必 1 FAIL。修：syscalls 缺失降级为 WARN/跳 s: 行；total cap 改按每 CPU 或 8×；或 cleanup 还原到原值（本机原值=7） |

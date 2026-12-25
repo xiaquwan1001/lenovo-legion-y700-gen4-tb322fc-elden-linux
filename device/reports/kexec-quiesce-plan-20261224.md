@@ -163,7 +163,7 @@ iris_hfi_queues_deinit(core)          iris_hfi_queue.c:292-317（dma_free_attrs�
 
 前置：设备现态按 `device/scripts/device-ctl who` 判（平板恒在 Linux，`ssh 192.168.7.1`）；旧核冷启且 `qcom_iris` 已加载绑定，并**已 open 过 `/dev/video*`**（保证旧核跑过 `iris_fw_load`：`qcom_pas_auth_and_reset(9)` + `qcom_scm_mem_protect_video_var`）。
 
-- **P1（旧核退出侧）**：`kexec-boot.sh`（`device/scripts/kexec-boot.sh --image … --dtb … --initrd device/out/ramdisk-vk181-working.cpio.gz --command-line "<旧核 cmdline> kexec_target=1"`）在**无 `rmmod`、无 blacklist** 的前提下完成；旧核 dmesg/pstore 有 `.shutdown` 探针行且无 `synchronous external abort`；kexec→新核的时间预算不劣化（对照无补丁时的 `kexec→panic→kdump→回旧核 ≈24 s`，`run9-run.log`；`.shutdown` 单次耗时建议记 `ktime` 或看 dmesg 时间戳差）。
+- **P1（旧核退出侧）**：`kexec-boot.sh`（`kernel/power/scripts/kexec-boot.sh --image … --dtb … --initrd device/out/ramdisk-vk181-working.cpio.gz --command-line "<旧核 cmdline> kexec_target=1"`）在**无 `rmmod`、无 blacklist** 的前提下完成；旧核 dmesg/pstore 有 `.shutdown` 探针行且无 `synchronous external abort`；kexec→新核的时间预算不劣化（对照无补丁时的 `kexec→panic→kdump→回旧核 ≈24 s`，`run9-run.log`；`.shutdown` 单次耗时建议记 `ktime` 或看 dmesg 时间戳差）。
 - **P2（新核暖启侧）**：`modprobe qcom_iris` rc=0；显式 `open` 新建的 `/dev/video*` rc=0（照 `run11-irisprobe.sh` 的形状，别只靠 udev `v4l_id`）；`survived_5s` 出现（建议 ≥30 s）；`/var/crash` **无新增条目**；新核 dmesg 无 `external abort`/`Internal error`；`/proc/modules` 有 iris、driver 绑定=`qcom-iris`。
   （判据取自对照 a/b 的成功读数：`run10a-irisprobe.log` `survived_5s uptime=15.13`、`run11b-irisprobe.log` `open_rc=0 @10.48`/`survived_5s uptime=15.49`。）
 - **P3（不回归 rmmod）**：`rmmod qcom_iris` rc=0 且**不再卡 D**（`ps -eo comm | grep -cx` 与 `/proc/<pid>/status` State 检查；P1-a 或 P1-b 生效后必须验证）。

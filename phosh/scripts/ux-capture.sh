@@ -53,7 +53,7 @@
 #   * 注入默认**不跑**，必须 `--allow-input`（否则 rc=3，且在任何设备访问之前就拒）。
 #   * 设备访问一律经 device/scripts/lib-device-lock.sh（fd 9 持锁到进程退出）+ `timeout -k` 包住 ssh。
 #   * 帧间等待遵守 uinput 约束：uinput-touch 每次 UI_DEV_CREATE 后等 400 ms、DESTROY 前 120 ms
-#     （device/scripts/tools/uinput-touch.c:66,148-149）⇒ 两次注入动作之间至少 --min-gap（默认 1.0 s）；
+#     （phosh/scripts/tools/uinput-touch.c:66,148-149）⇒ 两次注入动作之间至少 --min-gap（默认 1.0 s）；
 #     inventory §3.2 的结论也是「连拍间隔别小于 1 s」。截帧不受此限（grim 不动输入设备）。
 #   * 全程静止（所有帧 sha 相同）会打一条响亮的告警：那可能是注入空转（PITFALLS #893），
 #     不许当成「产品没复现」的结论。

@@ -138,7 +138,7 @@ LUN4 GPT 的 `boot_*` / `uefi_*` 条目 **attribute byte6**：
 ## 5. `super` LP（动态分区）布局与写入纪律
 
 - `super` = LUN0 22.00 GiB（LBA `90504..5857671`），内含逻辑分区 `system_a`、`system_b`、`vendor_a/b`、`product_a/b`、`odm_a/b`、`system_ext_a/b`、`*_dlkm*` 等（`a`/`b` 槽各一套）。
-- **LP 元数据**：`super` 头部（旧笔记记前 8 MiB；2026-12-25 解析用头 2 MiB 的 geom+metadata）。解析工具：`device/scripts/android-lpdump.py`（同格式）、`device/scripts/android-super.py`、`android-super-scan.py`。
+- **LP 元数据**：`super` 头部（旧笔记记前 8 MiB；2026-12-25 解析用头 2 MiB 的 geom+metadata）。解析工具：`Android/scripts/android-lpdump.py`（同格式）、`Android/scripts/android-super.py`、`android-super-scan.py`。
 - **逻辑分区不是连续 LBA**：`system_a` 实测 **15 段 extents**，例（2026-12-25）：
   - ext0：LP `0..2898942` → 物理 LBA `303496..3202438`
   - ext1：LP `2898943..2941463` → 物理 LBA `3784928..3827448`
@@ -222,7 +222,7 @@ scripts/linux-gpt-dump.sh                                 # 六 LUN 主/备表
 scripts/linux-gpt-apply.sh --lun 4 --apply --reset        # 写前对账 + 写后读回
 
 # super LP extents
-python3 device/scripts/android-lpdump.py < /dev/disk/by-partlabel/super
+python3 Android/scripts/android-lpdump.py < /dev/disk/by-partlabel/super
 
 # fastboot 侧（单条、带 -s）
 fastboot -s HA2EXB0E getvar current-slot

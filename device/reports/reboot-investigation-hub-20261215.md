@@ -2,7 +2,7 @@
 
 > lane F（r106）· 对象 `root@192.168.7.1`（elden / TB322FC，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06`）
 > 上位：`reports/reboot-investigation-20261215.md`、`-b.md`、`reports/reboot-investigation-20261214.md`、`TASKS/next/T134.md`
-> **边界：全程只读**（`scripts/device-lock.sh` 持锁 + `timeout -k` + 只读 ssh；零写盘、不 launch、不重启、不改槽位/系统；未碰他人机）。
+> **边界：全程只读**（`device/scripts/device-lock.sh` 持锁 + `timeout -k` + 只读 ssh；零写盘、不 launch、不重启、不改槽位/系统；未碰他人机）。
 > 新增证据面 = **平板侧 pi-hub 的会话 JSONL 与 pi-hub journal**（前两轮没查过）；原始件 `out/reboot-inv-hub-20261215/`。
 
 ## §0 一页结论（结论先行）

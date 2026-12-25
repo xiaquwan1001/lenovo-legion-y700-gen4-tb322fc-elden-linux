@@ -2,7 +2,7 @@
 
 > 目标：**精简掉不必要分区，降低调试负担**；只要 **Debian 派系最小系统**（无 Phosh 等桌面用户态）；
 > 从 **EDL/fastboot 冷启**能复现到「持久化 Linux」。
-> 工具：`scripts/gpt-minimal-build.py`（生成表，`--lun 0|4`）+ `scripts/gpt-audit-tb322fc.py`（逐字节对账）+ `scripts/linux-state-audit.sh`（体检）。
+> 工具：`Android/scripts/gpt-minimal-build.py`（生成表，`--lun 0|4`）+ `Android/scripts/gpt-audit-tb322fc.py`（逐字节对账）+ `device/scripts/linux-state-audit.sh`（体检）。
 > 复现步骤 = `RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md`。
 
 ---
@@ -174,11 +174,11 @@ Linux 分区 | `linux17` 192 GiB | **`linux` = LBA 90504..123871226 = 472.19 GiB
 |---|---|---|---|---|
 | 1 | EDL loader `xbl_s_devprg_ns.melf` | 1.7 MB | `backup/fw/tb322fc-edl/` | Sahara（内存） |
 | 2 | `qdl` v2.9（自建） | — | `~/edl/qdl/build/qdl` | 主机 |
-| 3 | 最小 GPT（main+backup，LUN0+LUN4） | 24+20 KB ×2 | `scripts/gpt-minimal-build.py --lun 0 / --lun 4` | LUN0/LUN4 LBA0..5 / 备表 |
-| 4 | `boot.img`（kernel+DTB+initramfs） | ~86 MiB | `scripts/build-boot.sh`（`build-kernel.sh` 编译） | `boot_b`（回退槽 `boot_a` 可选） |
+| 3 | 最小 GPT（main+backup，LUN0+LUN4） | 24+20 KB ×2 | `Android/scripts/gpt-minimal-build.py --lun 0 / --lun 4` | LUN0/LUN4 LBA0..5 / 备表 |
+| 4 | `boot.img`（kernel+DTB+initramfs） | ~86 MiB | `device/scripts/build-boot.sh`（`build-kernel.sh` 编译） | `boot_b`（回退槽 `boot_a` 可选） |
 | 5 | `vbmeta_b`（`Flags=3` 关校验） | 4 KiB | `backup/vbmeta_b-20261110.img`（或用 `tools/avbtool.py make_vbmeta_image` 重签） | `vbmeta_b` |
 | 6 | `dtbo` 假件（4 KiB 全零） | 4 KiB | `out/dtbo-dummy.img`（`ad7facb2…`） | `dtbo_b`（a 槽同理） |
-| 7 | rootfs ext4 镜像（最小档，**模块+固件已含在内**） | 6 GiB（实占 2.1 G） | ✅ `scripts/rootfs-minbase-build.sh`（debootstrap trixie minbase + 21 包 + `stage-min-*` + `mke2fs -d`）→ `out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`（label=`linux`，sha256 `d22c6a00…`） | `linux`（ext4，`LABEL=linux`） |
+| 7 | rootfs ext4 镜像（最小档，**模块+固件已含在内**） | 6 GiB（实占 2.1 G） | ✅ `device/scripts/rootfs-minbase-build.sh`（debootstrap trixie minbase + 21 包 + `stage-min-*` + `mke2fs -d`）→ `out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`（label=`linux`，sha256 `d22c6a00…`） | `linux`（ext4，`LABEL=linux`） |
 | 8 | 模块包（**同 UTS**） | ✅ 已在 7 内（1510 个 `.ko`，UTS `7.3.1-debug-vk189-…-g4bdf1711b5c0`） | `out/stage-min-20261118/lib/modules/` | 同上 |
 | 9 | 固件 blob（`/lib/firmware`） | ✅ 已在 7 内（44 MB，含 `Lenovo-Y700-Gen4-tplg.bin`） | `out/stage-debian/lib/firmware`（原厂 vendor 提取） | 同上 |
 
@@ -186,7 +186,7 @@ Linux 分区 | `linux17` 192 GiB | **`linux` = LBA 90504..123871226 = 472.19 GiB
 
 ### 3.2 最小 Debian 用户态（无桌面）——细化到命令
 
-> **✅ 2026-11-18：下面这套已落成脚本，不要手跑** —— `scripts/rootfs-minbase-build.sh`（需 root；`--dry-run` 可先看计划，`--background` 自分离 + `/tmp/elden-minbase-build.log`）。
+> **✅ 2026-11-18：下面这套已落成脚本，不要手跑** —— `device/scripts/rootfs-minbase-build.sh`（需 root；`--dry-run` 可先看计划，`--background` 自分离 + `/tmp/elden-minbase-build.log`）。
 > 内部 = `rootfs/debian/build-rootfs.sh` 的最小档（`APTLIST=apt-list-min.txt` `SUITE=trixie` `SKIP_DESKTOP=1` `GATE_MIN=1` `ROOTSPEC=LABEL=linux` `IMG_MIB=6144`）。
 > 实测：debootstrap+qemu 约 15 min、160 包、根 2.0 G、1510 个 `.ko`、15 项门禁全绿、`mke2fs -d` 出 6 GiB 镜像。
 > 两个坑：① 门禁取样模块不能写死 `ath12k.ko`（vk189/vk192 里是 built-in ⇒ 已改动态取 .ko）；② 必须真 root（`sudo`）——`proot`+`fakeroot` 路线已实测失败（`base-passwd` 处 signal 11 + `libfakeroot payload not recognized`）。
@@ -204,7 +204,7 @@ chroot /mnt/rootfs apt install -y iwd systemd-resolved rfkill
 | 项 | 内容 | 为什么 |
 |---|---|---|
 | `/etc/fstab` | `LABEL=linux / ext4 defaults,noatime 0 1`（**用 LABEL 不用 PARTLABEL**） | `init` 解析 `elden_root=` 走 busybox `findfs`：支持 `LABEL=`/`UUID=`，**不支持 `PARTLABEL=`**（那里只回退到 `blkid -t`，RAM 阶段未必有）；GPT 变过多次 ⇒ 名字比 `/dev/sdaN` 稳 |
-| cmdline | `elden_root=LABEL=linux`（initramfs 用；`root=` 是给无 initramfs 的内核用） | 见 `out/p2-minbase-20261118/boot-minbase-labellinux.img`；`scripts/build-boot.sh` 的 `ROOTARGS=` 可覆盖
+| cmdline | `elden_root=LABEL=linux`（initramfs 用；`root=` 是给无 initramfs 的内核用） | 见 `out/p2-minbase-20261118/boot-minbase-labellinux.img`；`device/scripts/build-boot.sh` 的 `ROOTARGS=` 可覆盖
 | 模块 | `/lib/modules/<UTS>` 整套 + `depmod -b` | 与内核 UTS 严格同源（`PITFALLS` 内核条） |
 | 网络 | `systemd-networkd` + `iwd`（或 `wpa_supplicant`），hostname/ssh key | S8 验收要 `ssh` 通 |
 | 自编件 | 若装自编 `phoc` 等：`dpkg-divert` + `apt-mark hold` | `PITFALLS #654`：只 `install` 会被 apt 静默冲回 |

@@ -4,7 +4,7 @@
 
 ## 0. 现状（2026-12-18 19:2x 只读核验）
 
-- `scripts/device-ctl who`：SSH 不通（`root@192.168.7.1` 超时）；`fastboot devices` = `HA2EXB0E fastboot`；`adb devices` 只有他人机 P40 `MDX5T20730009849`（禁止写）。
+- `device/scripts/device-ctl who`：SSH 不通（`root@192.168.7.1` 超时）；`fastboot devices` = `HA2EXB0E fastboot`；`adb devices` 只有他人机 P40 `MDX5T20730009849`（禁止写）。
 - 设备停在 fastboot；按前次取证：`current-slot=a`、`slot-unbootable:a=yes`、`slot-retry-count:a=0`、`slot-retry-count:b=6`；LUN0 当前为原厂 16 分区表（无 `linux17`/`pstoreblk`，`userdata` 449.75 GiB）。
 - 仓内**无** `linux17` 全量 rootfs 归档（只有 952 KB `rootfs/` overlay 骨架）；主机根盘 67 GiB 可用，容不下 193 GiB 备份 ⇒ 定位 = **重建，不是数据级恢复**。
 
@@ -13,11 +13,11 @@
 | 资产 | 路径 | 实测身份 / 用途 |
 |---|---|---|
 | LUN0 写前 GPT 双表 | `backup/android-restore-20261218/gpt/gpt0-primary.bin`（24K）、`gpt0-backup.bin`（20K） | 本地 `gpt-surgery-tb322fc.py list`：**18 分区**，含 `linux17` first=73277435 last=123871226 = **50593792 扇区 / 193.0 GiB**、`userdata` 5972392..73277434 = 256.7 GiB、`pstoreblk` 5970344..5972391（2048 扇区）；`gpt4-*` 同目录留作 LUN4 对账 |
-| 写表工具 | `scripts/linux-gpt-apply.sh` | 支持 `--lun 0 --restore <dir>`；单次 qdl 会话读旧表留回退 → 写备表 → 写主表 → 读回 → 设备端 `qdl sha256`；带双表 CRC/互指、live-GPT compare、O_DIRECT sha |
-| 最小 ext4 根镜像 | `out/min-restore-20261119/rootfs-minbase-gadget-20261119.ext4.img` | **6,442,450,944 B**；本报告现跑 `scripts/odirect-sha.py --tsv` 得 **`abf96ec47067b642677e47f33441be48bd17a6be914a3cba2fffb8ec3c9ee604`**，与 `.sha256` 一致；= 11-19 的 Debian 13 trixie 165 包 minbase（含 `/init`/`usb-gadget`/`udhcpd.conf`），**中间态** |
+| 写表工具 | `device/scripts/linux-gpt-apply.sh` | 支持 `--lun 0 --restore <dir>`；单次 qdl 会话读旧表留回退 → 写备表 → 写主表 → 读回 → 设备端 `qdl sha256`；带双表 CRC/互指、live-GPT compare、O_DIRECT sha |
+| 最小 ext4 根镜像 | `out/min-restore-20261119/rootfs-minbase-gadget-20261119.ext4.img` | **6,442,450,944 B**；本报告现跑 `device/scripts/odirect-sha.py --tsv` 得 **`abf96ec47067b642677e47f33441be48bd17a6be914a3cba2fffb8ec3c9ee604`**，与 `.sha256` 一致；= 11-19 的 Debian 13 trixie 165 包 minbase（含 `/init`/`usb-gadget`/`udhcpd.conf`），**中间态** |
 | vk212 启动件 | `out/kernel-r102/boot-elden-adsp-heap-nomap.img`（`out/boot-elden-vk212.img` 软链） | manifest：image_size **86,257,664 B**、sha **`1718a8fe202389c42ed19ecc3f5e8bb9663610b33d1379980cdba519c697d1f4`**；kernel UTS `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`；ramdisk = 全量 `out/ramdisk-vk181-working.cpio.gz`（`3282ae6c…`）；cmdline 含 `elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M` |
 | vk212 整套模块 | `out/kernel-r102/bundle/modules-full-7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb.tar.gz`（20 MB）/ `out/kernel-r102/modstage/lib/modules/<UTS>/` | 必须与 boot 的 UTS 同代，禁沿用旧 rootfs 里的模块树 |
-| 签名/槽资产 | `scripts/sign-boot-b.sh`、`backup/vbmeta_b-20261110.img`、`out/dtbo-dummy.img` | 生成 `bootslot-b/boot_b.img`；LUN4 的 vbmeta_b/dtbo_b 方案沿用 RUNBOOK |
+| 签名/槽资产 | `device/scripts/sign-boot-b.sh`、`backup/vbmeta_b-20261110.img`、`out/dtbo-dummy.img` | 生成 `bootslot-b/boot_b.img`；LUN4 的 vbmeta_b/dtbo_b 方案沿用 RUNBOOK |
 
 ## 2. 重建路线（推荐顺序）
 
@@ -29,7 +29,7 @@ timeout -k 5 20 fastboot -s $SN getvar product
 for v in current-slot slot-successful:b slot-unbootable:b slot-retry-count:b; do
   timeout -k 5 6 fastboot -s $SN getvar $v 2>&1 | head -1
 done
-scripts/linux-gpt-apply.sh --lun 0 --restore backup/android-restore-20261218/gpt --dry-run
+device/scripts/linux-gpt-apply.sh --lun 0 --restore backup/android-restore-20261218/gpt --dry-run
 ```
 
 判据：`getvar` 有真值、dry-run 打印 **18 分区**且两表 CRC/互指/entries 一致；设备锁由 `linux-gpt-apply.sh` 持有。
@@ -38,12 +38,12 @@ scripts/linux-gpt-apply.sh --lun 0 --restore backup/android-restore-20261218/gpt
 ### S2 还原 LUN0 GPT（先备表后主表，读回对账）
 
 ```sh
-scripts/linux-gpt-apply.sh --lun 0 --restore backup/android-restore-20261218/gpt \
+device/scripts/linux-gpt-apply.sh --lun 0 --restore backup/android-restore-20261218/gpt \
   --enter-edl --apply
 ```
 
 - 判据：读回主/备两表与 `backup/android-restore-20261218/gpt/gpt0-*.bin` 逐字节一致 + 设备端 `qdl sha256` 一致；`partlabel` 重新出现 `linux17`/`pstoreblk`，`userdata` 回到 256.7 GiB。
-- LUN4 不要盲写回滚：先用 `backup/android-restore-20261218/gpt/gpt4-*` 与设备现表对账，再用 `scripts/slot-attr.py` 确认 `active=b` / `mark-successful b`；boot_b 等内容按 S4 重写。
+- LUN4 不要盲写回滚：先用 `backup/android-restore-20261218/gpt/gpt4-*` 与设备现表对账，再用 `device/scripts/slot-attr.py` 确认 `active=b` / `mark-successful b`；boot_b 等内容按 S4 重写。
 
 ### S3 rootfs（二选一）
 
@@ -61,15 +61,15 @@ timeout -k 10 1800 ~/edl/qdl/build/qdl sha256 0/73277435+12582912
 
 **B. 更干净：主机侧重建当前基线 rootfs**
 
-- 入口 `rootfs/debian/build-rootfs.sh`（默认 `SUITE=sid`，最小档口径见 `scripts/rootfs-minbase-build.sh`），先确认 `rootfs/debian/stage.sh` / 模块树 / apt 源前置；主机磁盘可用 67 GiB 足够（rootfs 目标 ~15–20 GiB）。
+- 入口 `rootfs/debian/build-rootfs.sh`（默认 `SUITE=sid`，最小档口径见 `device/scripts/rootfs-minbase-build.sh`），先确认 `rootfs/debian/stage.sh` / 模块树 / apt 源前置；主机磁盘可用 67 GiB 足够（rootfs 目标 ~15–20 GiB）。
 - 输出 ext4 或 tar；ext4 走 EDL `qdl write 0/73277435`，tar 需主机侧做成 ext4 再写。好处：模块树/固件/包与 vk212 + 当前桌面基线同源，避免旧 minbase 的 UTS/包代差。
 
 ### S4 写 boot_b（vk212）
 
-fastboot 侧先签名再写（`scripts/flash-b.sh` 是从 Linux 内 ssh 写盘，当前不可用）：
+fastboot 侧先签名再写（`device/scripts/flash-b.sh` 是从 Linux 内 ssh 写盘，当前不可用）：
 
 ```sh
-scripts/sign-boot-b.sh out/kernel-r102/boot-elden-adsp-heap-nomap.img
+device/scripts/sign-boot-b.sh out/kernel-r102/boot-elden-adsp-heap-nomap.img
 timeout -k 5 60 fastboot -s $SN flash vbmeta_b backup/vbmeta_b-20261110.img
 timeout -k 5 60 fastboot -s $SN flash dtbo_b   out/dtbo-dummy.img
 timeout -k 5 60 fastboot -s $SN flash boot_b   bootslot-b/boot_b.img
@@ -87,18 +87,18 @@ timeout -k 5 60 fastboot -s $SN --set-active=b
 ### S6 收敛到标准 Linux（先网络，再基线，再桌面）
 
 1. 主机侧 `sudo scripts/ncm-host-up.sh` + NAT/DNS；设备侧确认 `usb0-host-route` 自愈路由。
-2. `scripts/mobian-daily-baseline.sh`：P0/P1 日用包 + sudo/NOPASSWD、locale、CJK 字体、输入法、zram 等配置。
-3. `scripts/deploy-desktop-shell.sh`：装并启用 `udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stevia libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland`，落 greetd/phoc/phosh 会话与返回关窗链。
-4. GPU：Mesa 26.1.6 / 自编 Adreno 830 件（`scripts/mesa-deploy.sh` / `scripts/install-mesa-a830.sh`）；否则 trixie Mesa 25.0.7 不认 830。
+2. `device/scripts/mobian-daily-baseline.sh`：P0/P1 日用包 + sudo/NOPASSWD、locale、CJK 字体、输入法、zram 等配置。
+3. `phosh/scripts/deploy-desktop-shell.sh`：装并启用 `udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stevia libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland`，落 greetd/phoc/phosh 会话与返回关窗链。
+4. GPU：Mesa 26.1.6 / 自编 Adreno 830 件（`waydroid/scripts/mesa-deploy.sh` / `scripts/install-mesa-a830.sh`）；否则 trixie Mesa 25.0.7 不认 830。
 5. 项目 overlay/自编件：`packaging/elden-userland`（phosh-mobile-settings、stevia、camera/audio/haptic/sensor 等）；自编件替换发行版同名包必须 `dpkg-divert` + `apt-mark hold`（`scripts/phoc-install.sh`，PITFALLS #654）。
 6. 非包状态：`xuqianhui1001` 的 `authorized_keys` + sudo 免密（`deploy-desktop-shell.sh` §3b）、NetworkManager 连接档（凭据由人输）、dconf/输入法配置；RTC 归零用 `fake-hwclock` + 时间基线。
 
 ### S7 验收
 
-- `scripts/deploy-desktop-shell.sh --check` → MISS=0
-- `scripts/mobian-daily-baseline.sh --check` → MISS=0
-- `scripts/zero-to-desktop-check.sh`（S5–S12 一条命令）
-- `scripts/device-regression.sh --quick` → 目标 **8P/0F/2S**
+- `phosh/scripts/deploy-desktop-shell.sh --check` → MISS=0
+- `device/scripts/mobian-daily-baseline.sh --check` → MISS=0
+- `device/scripts/zero-to-desktop-check.sh`（S5–S12 一条命令）
+- `device/scripts/device-regression.sh --quick` → 目标 **8P/0F/2S**
 - `scripts/doctor/43-desktop-baseline.py` → FAIL=0；`scripts/check-doctor.sh` → FAIL=0
 
 ## 3. 最小化路径的坑（按代价排序，全部来自既有事故）

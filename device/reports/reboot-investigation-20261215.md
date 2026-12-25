@@ -65,7 +65,7 @@ journalctl -b 0 | grep "corrupted or uncleanly"  → 2 行（system.journal / us
 ### 2.3 启动器 logfs（本次复位）
 
 当前 boot 启动时 `logfs` 已被重写（旧 ABL dump 被上面那个排序 bug 删了），直接在复位后首次 `ssh` 前就 `dd` 存了整块镜像：
-`out/reboot-inv-20261215/abl-current-logfs.img`（8 388 608 B，sha `8d132a4c…`）；解析（`scripts/abl-log.sh -i`）：
+`out/reboot-inv-20261215/abl-current-logfs.img`（8 388 608 B，sha `8d132a4c…`）；解析（`uefi/scripts/abl-log.sh -i`）：
 
 ```
 B -    351970 - PM: Reset by PSHOLD

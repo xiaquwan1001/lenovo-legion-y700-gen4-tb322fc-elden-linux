@@ -3,7 +3,7 @@
 > 目的：为「hexagonrpcd attach 硬崩面 #692」及 panic 取证做前置——确认/补齐串口、pstore(ramoops)、kdump 三条通道。
 > 边界：**没有** enable/start/unmask `hexagonrpcd*` / `elden-sensorspd`，**没有**重启/挂起/刷 boot/GPT/EDL/fastboot。
 > 设备：`root@192.168.7.1` @ `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（SSH 经 USB-NCM）。
-> 原始证据：`reports/artifacts/forensic-channel-20261219/`。产线工具：`scripts/forensic-channel.sh`（本轮新增）。
+> 原始证据：`reports/artifacts/forensic-channel-20261219/`。产线工具：`device/scripts/forensic-channel.sh`（本轮新增）。
 > 设备时钟比宿主慢约 25 min（本次实测：host 21:45 时 device 报 21:20）——**对时一律用内核 uptime + 宿主 `serial open/closed` 时间戳**。
 
 ## 0. 一页读数（结论先行）
@@ -43,7 +43,7 @@ pstore-catch enabled(oneshot) / kdump-load enabled(oneshot) / elden-sensorspd **
 设备侧 /dev/ttyGS0 在；/sys/class/tty/console/active = "ttyGS0 tty0"
 ```
 
-**缺口（盘点得到的）**：① 没有「起窗口 → 切窗口」的固定入口（唯一缺的服务缺口，本轮补 `scripts/forensic-channel.sh`）；
+**缺口（盘点得到的）**：① 没有「起窗口 → 切窗口」的固定入口（唯一缺的服务缺口，本轮补 `device/scripts/forensic-channel.sh`）；
 ② **kdump 落盘链断一环**：设备上 `/usr/bin/makedumpfile` **不在**（`kdump-load.sh --status` 报 `makedumpfile: 缺`、`落盘目录: 缺`）
 ⇒ panic 后 initrd 会走 `ERROR: /usr/bin/makedumpfile 不在根上`，只留 `.init-*.log`，拿不到 dmesg/vmcore。本轮已装包补齐（§2）。
 ③ ramoops 不是缺口（设计上已由 pstore/blk + kdump 取代）。
@@ -52,7 +52,7 @@ pstore-catch enabled(oneshot) / kdump-load enabled(oneshot) / elden-sensorspd **
 
 | 动作 | 读数 / 验证 | 回退路径 |
 |---|---|---|
-| 新增 `scripts/forensic-channel.sh`（`--check` / `--arm <label>` / `--collect <label>`） | `bash -n` OK；`--check` → **VERDICT: PASS**；`--arm`/`--collect` 自测落地（§3） | `rm scripts/forensic-channel.sh`（纯新增，无调用点） |
+| 新增 `device/scripts/forensic-channel.sh`（`--check` / `--arm <label>` / `--collect <label>`） | `bash -n` OK；`--check` → **VERDICT: PASS**；`--arm`/`--collect` 自测落地（§3） | `rm device/scripts/forensic-channel.sh`（纯新增，无调用点） |
 | 设备装包 `apt-get install -y makedumpfile`（连带 `crash 9.0.3+~16.3-1`） | 1:1.8.0-1（138 kB，走宿主代理 192.168.7.9:7890）；`/usr/bin/makedumpfile` 在；`--status` 复跑 `makedumpfile: /usr/bin/makedumpfile`、`落盘目录: /var/crash` | `apt-get remove -y makedumpfile crash`（无法解析时 `--fix-broken`） |
 | `mkdir -p /var/crash`（0755） | `ls -ld` 在；`--status` 落盘目录不再「缺」；`--failed=0` 未变 | `rmdir /var/crash`（空目录） |
 | pmsg 写读自检（`printf token > /dev/pmsg0` ×3） | UFS 分区 `dd` 读回 3 个 token（§3）；**残留**：pmsg zone 里躺着 3×26 B 自检记录，下次开机 `pstore-catch` 会归档成 `*-pmsg-pstore_blk-0` 并 unlink——**会看到它，不是崩溃证据**（token 前缀 `elden-pstore-probe-`） | 下次开机归档后 `rm /sys/fs/pstore/pmsg-pstore_blk-0` 即 erase（或留它自灭） |
@@ -70,7 +70,7 @@ systemctl is-active elden-serial-logger              # active
 tail -c 2000 /var/log/elden-serial/ttyACM0.log       # 有内核行（[  …][T…] ...）
 grep -cE '^\[[ ]*0\.000000\]|Linux version [0-9]' /var/log/elden-serial/ttyACM0.log   # 跨过启动 ⇒ >0
 # 端到端（设备写一行内核日志，看它是否从 console 送到宿主日志）
-scripts/forensic-channel.sh --arm selftest-20261219  # 实测 token 命中（切片 72 B，含 token 行）
+device/scripts/forensic-channel.sh --arm selftest-20261219  # 实测 token 命中（切片 72 B，含 token 行）
 ```
 实测输出（`reports/artifacts/forensic-channel-20261219/{check,arm2,collect2}.log`）：
 
@@ -86,7 +86,7 @@ serial_slice_bytes=72  serial_arm_token_hits=1  serial_panic_hits=0  serial_boot
 
 ```bash
 # a) backend 挂上了 + 归档在长（只读）
-scripts/forensic-channel.sh --check
+device/scripts/forensic-channel.sh --check
 #   实测：[ok] pstore: 挂载 ok / backend=/dev/disk/by-partlabel/pstoreblk / attached 命中 1 次 / 归档 3 份
 # b) 写路径实测（同 boot 内不重启 ⇒ 不看 /sys/fs/pstore，直读分区字节）
 ssh $TAB 'printf %s elden-pstore-probe-$(date +%s) > /dev/pmsg0;
@@ -105,7 +105,7 @@ ssh $TAB 'printf %s elden-pstore-probe-$(date +%s) > /dev/pmsg0;
 ### 3.3 kdump（panic 现场落盘）
 
 ```bash
-IMAGE=out/kernel-r102/obj/arch/arm64/boot/Image scripts/kdump-load.sh --status
+IMAGE=out/kernel-r102/obj/arch/arm64/boot/Image device/scripts/kdump-load.sh --status
 ```
 实测（`reports/artifacts/forensic-channel-20261219/kdump-status.txt`）：
 
@@ -157,21 +157,21 @@ makedumpfile: /usr/bin/makedumpfile      落盘目录: /var/crash      已有 du
 ## 5. 固定流程：下次复现「先起记录再操作」
 
 > 前提：串口 logger 已 enabled 常驻（宿主重启自恢复）。**不需要**再手工 `cat /dev/ttyACM0`（会分食端口、且非 dialout 不可读）。
-> 需要交互式敲串口时只用 `scripts/serial-console.sh`（tail/send/attach，它会先停 logger 再独占、用完恢复）。
+> 需要交互式敲串口时只用 `device/scripts/serial-console.sh`（tail/send/attach，它会先停 logger 再独占、用完恢复）。
 
 ```bash
 # 0) 窗口前门（只读；期望 VERDICT: PASS）
-scripts/forensic-channel.sh --check
+device/scripts/forensic-channel.sh --check
 
 # 1) 起窗口（★做风险操作前必跑：写一行内核标记做端到端实证 + 记宿主日志 offset）
-scripts/forensic-channel.sh --arm sensorspd-r1
+device/scripts/forensic-channel.sh --arm sensorspd-r1
 #    → out/forensics/sensorspd-r1.arm（label/armed_at/offset/token）
 
 # 2) 做那件风险操作（设备写一律在 device-lock 内、fastboot 类命令逐条跑）
-scripts/device-lock.sh ssh root@192.168.7.1 'systemctl start elden-sensorspd'   # ← 仅在用户裁定的窗口里
+device/scripts/device-lock.sh ssh root@192.168.7.1 'systemctl start elden-sensorspd'   # ← 仅在用户裁定的窗口里
 
 # 3) 出事/复现后切窗口（事后必跑）
-scripts/forensic-channel.sh --collect sensorspd-r1
+device/scripts/forensic-channel.sh --collect sensorspd-r1
 #    → out/forensics/sensorspd-r1/{serial-slice.log,device-state.txt,
 #                                  device-last-console-pstore.txt,summary.txt}
 
@@ -195,11 +195,11 @@ ls -la out/forensics/sensorspd-r1/   # 设备侧 /var/log/pstore、/var/crash、
 3. **pstore/blk panic 记录**：机制红（`psblk_generic_blk_write` 在 IRQs-off 时 `-EBUSY`）；已被 kdump 接替，不重复投入。
 4. **传感器复现本身**：不在本单（`elden-sensorspd` / `elden-sensorproxy-sync` 保持 disabled；复启前须过 §5 流程 + 用户裁决）。
 5. **SSOT 指针**：本报告需由总管从 `TASKS/`（T134/#692 相关行）或 `DEVICE/` 链到（子代理不写 SSOT）。
-   `scripts/forensic-channel.sh` 未挂 check-doctor 门（当前 `--fast` FAIL=0 WARN=1 为既有项）。
+   `device/scripts/forensic-channel.sh` 未挂 check-doctor 门（当前 `--fast` FAIL=0 WARN=1 为既有项）。
 
 ## 7. 改动文件 / git 状态
 
-- 新增：`scripts/forensic-channel.sh`（可执行，+x）；`reports/forensic-channel-serial-ramoops-20261219.md`；`reports/artifacts/forensic-channel-20261219/*`（18 件：盘点/自检/事故现场）。
+- 新增：`device/scripts/forensic-channel.sh`（可执行，+x）；`reports/forensic-channel-serial-ramoops-20261219.md`；`reports/artifacts/forensic-channel-20261219/*`（18 件：盘点/自检/事故现场）。
 - 忽略区：`out/forensics/{selftest,selftest2}-20261219*`（`out/*` 在 `.gitignore`）。
 - 设备侧持久改动（不在仓库 diff）：`apt-get install makedumpfile`(+`crash`)、`mkdir /var/crash`、pstoreblk pmsg 区 3 条自检记录、2 行 `/dev/kmsg` 标记。
 - **未 commit**（留给总管收口 + 补 SSOT 指针）。
@@ -208,12 +208,12 @@ ls -la out/forensics/sensorspd-r1/   # 设备侧 /var/log/pstore、/var/crash、
 
 ```bash
 # 复核本轮结论（只读）
-scripts/forensic-channel.sh --check
+device/scripts/forensic-channel.sh --check
 bash scripts/doctor/49-serial-evidence.sh | tail -14
-IMAGE=out/kernel-r102/obj/arch/arm64/boot/Image scripts/kdump-load.sh --status
+IMAGE=out/kernel-r102/obj/arch/arm64/boot/Image device/scripts/kdump-load.sh --status
 # 回退设备侧改动
 ssh $TAB 'apt-get remove -y makedumpfile crash; rmdir /var/crash 2>/dev/null; rmdir /var/crash'
 ssh $TAB 'rm -f /sys/fs/pstore/pmsg-pstore_blk-0'   # 下次开机归档后再删（erase）
 # 回退仓库侧
-rm scripts/forensic-channel.sh reports/forensic-channel-serial-ramoops-20261219.md
+rm device/scripts/forensic-channel.sh reports/forensic-channel-serial-ramoops-20261219.md
 ```

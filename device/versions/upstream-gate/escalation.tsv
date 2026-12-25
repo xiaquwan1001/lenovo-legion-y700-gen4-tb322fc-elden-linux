@@ -1,5 +1,0 @@
-# repo	rule	symptom	strikes	level	reason	evidence	updated
-bggRGjQaUbCoE/PiliPlus	U7/U9/U12	ai-spam-batch	3	BLOCK	作者点名别到处发 AI 生成 PR/留言，一次关闭 26 PR	reports/2026-12-18-upstream-feedback-patterns.md F2/F3; blocklist.tsv:2	2026-12-18
-Starfallan/PiliNara	U14	channel-line-closed	3	BLOCK	arm64/Linux 线被撤回，PR 关闭	blocklist.tsv:3; Pili++/.pi/memory/notes-history.md:51	2026-12-18
-GopeedLab/gopeed	U18	ci-script-scope-creep	2	FAIL	#1760 自造 CI 检查脚本被要求删除；#1752/#1770 改有意设计被要求收窄/撤回	reports/2026-12-18-upstream-feedback-subagents/gopeed.md G1/G2/G3	2026-12-18
-world/phosh/phosh	U7	verbose-ai-tone	2	FAIL	维护者两次点名太长/AI 腔/少噪声	reports/2026-12-18-upstream-feedback-patterns.md F2; phosh!2013	2026-12-18

@@ -7,7 +7,7 @@
 只在 --img 指定的**副本**上写；脚本拒绝在原包/parts 原件上运行（--i-know 跳过检查）。
 
 用法：
-  device/scripts/android-ext4-slim-test.py --img device/out/android-min-avb-20261118/exp/system-a-debloat-test.img \
+  Android/scripts/android-ext4-slim-test.py --img device/out/android-min-avb-20261118/exp/system-a-debloat-test.img \
       --inv device/out/android-min-avb-20261118/inv-system.tsv \
       --drop /system/preinstall /system/etc/AI --report device/out/android-min-avb-20261118/slim-test.txt
 """

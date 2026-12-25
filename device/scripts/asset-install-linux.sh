@@ -105,7 +105,7 @@ EOF
 }
 
 verify_manifest() {
-  [ -f "$MANIFEST" ] || die "缺 $MANIFEST（先跑 device/scripts/android-assets-extract-20261119.py）"
+  [ -f "$MANIFEST" ] || die "缺 $MANIFEST（先跑 Android/scripts/android-assets-extract-20261119.py）"
   local n=0 bad=0 f s h
   while IFS=$'\t' read -r f s h rest; do
     [ "$f" = file ] && continue

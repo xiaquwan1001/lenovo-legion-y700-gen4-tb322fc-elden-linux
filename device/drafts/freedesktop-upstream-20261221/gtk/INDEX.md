@@ -22,15 +22,15 @@
 ## 投递前置 / 待办
 
 - [ ] 不新建 `armlinux-gtk` 子仓；GTK 备料统一挂本索引（跨 freedesktop/桌面上游面），补丁仍在 `phosh/patches/wayland-nav-gdk-20261219/`。
-- [ ] GDK 导航意图补丁：等 `wayland-protocols #343` 有协议层结论 + 用户放行 + 重跑 `upstream-gate` 后再谈 MR；公开 API 形状先向 GTK 维护者问清（`device/reports/gtk-qt-outreach-targets-20261219.md`）。
+- [ ] GDK 导航意图补丁：等 `wayland-protocols #343` 有协议层结论 + 用户放行 + 重跑 `upstream-gate` 后再谈 MR；公开 API 形状先向 GTK 维护者问清（`phosh/reports/gtk-qt-outreach-targets-20261219.md`）。
 - [ ] GTK!10314 / !10010 只跟踪；若 #966 的“延伸到栏下”推进，按上游 insets 依赖记录，不另起我方实现。
 - [ ] `gtk4-layer-shell#134` 等维护者回复，不追加评论。
 
 ## 证据指针
 
 - `phosh/patches/wayland-nav-gdk-20261219/README.md`
-- `device/reports/gtk-nav-gdk-patch-20261219.md`
-- `device/reports/wayland-toolkit-design-20261219.md`（§2 GTK 侧）
-- `device/reports/gtk-qt-outreach-targets-20261219.md`
+- `phosh/reports/gtk-nav-gdk-patch-20261219.md`
+- `phosh/reports/wayland-toolkit-design-20261219.md`（§2 GTK 侧）
+- `phosh/reports/gtk-qt-outreach-targets-20261219.md`
 - `device/reports/review-r142-20261219.md`、`device/reports/review-r134-20261219.md`（干净 base apply / 编译实证）
-- `device/reports/wayland-343-reconcile-toolkit-plan-20261219.md`
+- `phosh/reports/wayland-343-reconcile-toolkit-plan-20261219.md`

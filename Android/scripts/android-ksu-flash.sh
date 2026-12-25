@@ -7,11 +7,11 @@
 #   绝不触碰：abl / boot / recovery / dtbo / vbmeta_system / super / GPT
 #
 # 用法：
-#   device/scripts/android-ksu-flash.sh                     # dry-run，看会做什么
-#   device/scripts/android-ksu-flash.sh --apply             # 真刷（需设备在 fastboot、current-slot=a）
-#   device/scripts/android-ksu-flash.sh --revert            # 回退到 259 原厂 init_boot+vbmeta（Flags=0，verity 开）
-#   device/scripts/android-ksu-flash.sh --revert-preksu     # 回退到 2026-11-18 在机状态（自签 Flags=1，testkey 不是我方）
-#   device/scripts/android-ksu-flash.sh --backup-only       # 只做 EDL 只读备份（写前必做）
+#   Android/scripts/android-ksu-flash.sh                     # dry-run，看会做什么
+#   Android/scripts/android-ksu-flash.sh --apply             # 真刷（需设备在 fastboot、current-slot=a）
+#   Android/scripts/android-ksu-flash.sh --revert            # 回退到 259 原厂 init_boot+vbmeta（Flags=0，verity 开）
+#   Android/scripts/android-ksu-flash.sh --revert-preksu     # 回退到 2026-11-18 在机状态（自签 Flags=1，testkey 不是我方）
+#   Android/scripts/android-ksu-flash.sh --backup-only       # 只做 EDL 只读备份（写前必做）
 #
 # 判据（写完怎么算成功，见报告 §6）：刷完 `ro.boot.veritymode=disabled` 且 KernelSU Manager 显示「工作中」。
 set -u
@@ -138,7 +138,7 @@ for _spec in "linux17:0x3040000000" "userdata:0x402fe53000" "super:0x580000000" 
 done
 if [ "$GPT_GUARD_OK" != 1 ]; then
   echo "   !! LUN0 GPT 不是 18 项双轨布局（linux17 几何被改或被换回原厂/Denial 表）：" >&2
-  echo "      先只读对账 LUN0 GPT（device/scripts/linux-gpt-dump.sh）并人工裁决；" >&2
+  echo "      先只读对账 LUN0 GPT（Android/scripts/linux-gpt-dump.sh）并人工裁决；" >&2
   echo "      写回前不要刷任何分区，更不要 fastboot -w。" >&2
   [ "$APPLY" = 1 ] && { echo "!! APPLY=1 且 GPT 护栏失败 ⇒ 停" >&2; exit 3; }
 fi

@@ -7,7 +7,7 @@
 
 - 在机旧核：`7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（boot_b 冷启）
 - 暖启目标：`lts-74` @ `3ea99c849`，UTS `…g3ea99c8493cb`；后续测试 ITS claim 时临时提交 `688cf9119`（已保留分支 `test/its-claim-20261222`，当前 lts-74 HEAD 已恢复 `3ea99c849` 并重建基线产物）
-- 载具：`device/scripts/kexec-boot.sh --initrd device/out/ramdisk-vk181-working.cpio.gz`；每轮锁设备；无分区写
+- 载具：`kernel/power/scripts/kexec-boot.sh --initrd device/out/ramdisk-vk181-working.cpio.gz`；每轮锁设备；无分区写
 - 现象对应：用户看到「只有背光、几分钟后关机/复位」= 暖启新核（MSI/DSI 未就绪，无内容）~136 s panic → `panic=15` 复位回旧核；不是正常冷启
 
 ## 1. 隔离实验（均未解决 panic）
@@ -193,7 +193,7 @@ modprobe_rc=0 out= uptime=10.38
 
 - lts-74 worktree：HEAD=`573185765`（elden 0019.1，父 `3ea99c849`；21:12 提交）；测试分支 `test/its-claim-20261222`=`688cf9119`（19:56，基于 `3ea99c849`）。patched Image（UTS `…g688cf9119907`）在宿主 `/tmp/kexec-test-current/e12/Image-patched`；worktree 基线 Image（mtime 20:08，UTS `…g3ea99c8493cb`）**未含** 0019.1（纯 DTS binding 改动，与 iris 无关）；设备 `/lib/modules/…g688cf9119907` 保留。
 - 设备：旧核 `g0c176e8fd5eb` 冷启在线、桌面正常（`failed=0`）；`kexec_crash_loaded=1`（旧 Image 已重载）；`/var/lib/kdump` 4 件 + 旧 Image；临时 probe service/script/`/var/tmp/kexec-irisprobe-*` 已清；`/var/crash` 保留 `dmesg-kdump-19700107T064049Z.txt`、`kdump-19700107T064049Z.meta`、`vmcore-kdump-19700107T064049Z`（112,517,108 B）。
-- 复现载具：`device/scripts/kexec-boot.sh --image /tmp/kexec-test-current/e12/Image-patched --dtb /tmp/kexec-test-current/e12/dtb-patched --initrd device/out/ramdisk-vk181-working.cpio.gz --command-line "<旧核 cmdline> kexec_target=1"`；kexec 前 stop `greetd droidloomd waydroid-container waydroid-ipv6 droidloom-braun-camera-stub bluetooth wpa_supplicant` 且确认 `phoc=0`。
+- 复现载具：`kernel/power/scripts/kexec-boot.sh --image /tmp/kexec-test-current/e12/Image-patched --dtb /tmp/kexec-test-current/e12/dtb-patched --initrd device/out/ramdisk-vk181-working.cpio.gz --command-line "<旧核 cmdline> kexec_target=1"`；kexec 前 stop `greetd droidloomd waydroid-container waydroid-ipv6 droidloom-braun-camera-stub bluetooth wpa_supplicant` 且确认 `phoc=0`。
 - 宿主临时证据目录 `/tmp/kexec-test-current/{e9,e11,e12,e13}`（临时，非权威；权威件在仓库 artifacts）。
 
 ### 8.6 收尾状态（2026-12-22 23:05 核查，本任务后）

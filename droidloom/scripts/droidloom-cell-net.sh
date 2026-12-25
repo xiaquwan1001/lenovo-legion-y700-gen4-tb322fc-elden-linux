@@ -41,7 +41,7 @@
 # 输出约定（2026-12-03 重 boot FAIL 的根因）：**诊断一律 stderr，只有最终取值走 stdout**。
 #   取值函数（detect_resolver）的 stdout 只允许一个 IPv4；`$()` 抓取值时因此不会被 `[warn] …` 污染。
 #
-# 安装（父代理设备窗；设备上没有仓库检出，脚本落 /usr/local/sbin —— 与 device/rootfs/elden-adsp.service
+# 安装（父代理设备窗；设备上没有仓库检出，脚本落 /usr/local/sbin —— 与 device/archive/2026-12-25-rootfs-legacy/elden-adsp.service
 #   的 /usr/local/sbin/elden-start-adsp 同口径）：
 #   device/scripts/device-ctl put droidloom/scripts/droidloom-cell-net.sh /usr/local/sbin/droidloom-cell-net.sh --mode 755
 #   device/scripts/device-ctl put droidloom/scripts/systemd/droidloom-cell-net.service \

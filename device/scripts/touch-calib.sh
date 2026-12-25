@@ -22,7 +22,7 @@ set -uo pipefail
 SELF=$(readlink -f "$0")
 TAB=${TAB:-root@192.168.7.1}
 LOCK=${LOCK:-scripts/device-lock.sh}
-DEV_USER=${DEV_USER:-xuqianhui1001}
+DEV_USER=${DEV_USER:-}
 DEV_UID=${DEV_UID:-1001}
 OUTDIR=${OUTDIR:-out/touch-calib}
 
@@ -86,9 +86,13 @@ selftest() {
 
 # ---------------- 上机实测（--run）----------------
 rsh() { timeout -k 5 90 "$LOCK" -w 900 ssh "$TAB" "$1"; }
-rcp() { timeout -k 5 90 "$LOCK" -w 900 scp "root@192.168.7.1:$1" "$2"; }
+rcp() { timeout -k 5 90 "$LOCK" -w 900 scp "${TAB}:$1" "$2"; }
 
 run_calib() {
+	if [ -z "${DEV_USER:-}" ]; then
+		DEV_USER=$(rsh "getent passwd 1001 2>/dev/null | cut -d: -f1" 2>/dev/null || true)
+	fi
+	[ -n "${DEV_USER:-}" ] || { echo "[touch-calib] 需 DEV_USER=<设备桌面用户>" >&2; return 2; }
 	local p X Y f tag
 	mkdir -p "$OUTDIR" || return 1
 	echo "[touch-calib] 1/4 开 TouchPoints（运行时 D-Bus 开关，结束会复原）"

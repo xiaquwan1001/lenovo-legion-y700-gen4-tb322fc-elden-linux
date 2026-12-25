@@ -14,7 +14,7 @@
 #
 # 用法：
 #   . "$(dirname "$0")/lib-fastboot.sh"
-#   SER=HA2EXB0E
+#   SER=<SN>
 #   fbx getvar product                 # → 落 $_FB_OUT，rc 可靠
 #   fbdevices && echo "目标在线"       # 是否有目标 SN（SER 可空 = 任意设备）
 #   sshc 'uptime'                      # 带全套超时的 ssh

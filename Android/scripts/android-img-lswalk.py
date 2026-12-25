@@ -5,7 +5,7 @@
 输入是镜像 + 若干根路径；不读文件内容。
 
 用法:
-  device/scripts/android-img-lswalk.py --img <img> --root /system/etc --root /system/app \
+  Android/scripts/android-img-lswalk.py --img <img> --root /system/etc --root /system/app \
       --out device/out/<lane>/ls-system.tsv [--jobs 8] [--max-depth 6]
 """
 import argparse, os, re, subprocess, sys

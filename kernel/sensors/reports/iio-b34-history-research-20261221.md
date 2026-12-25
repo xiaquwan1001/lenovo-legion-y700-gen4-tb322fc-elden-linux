@@ -18,7 +18,7 @@
 |---|---|---|---|
 | R1 | `kernel/sensors/reports/iio-b34-evidence-plan-20261221.md` | 12-20 18:56:34 `signal=11/SEGV`；`3h24m25.853s CPU / 3h24m52.940s wall`（99.8%）；`Duration=3h24m52.9s`；unit `Type=dbus`/`static`/**无 Restart=**；当时 `core_pattern=core`、无 core；同秒旁证（18:56:33 `ydotoold` 建 `input39` + novatek 面板固件，因果未证实） | 报告 |
 | R2 | `kernel/sensors/reports/iio-b34-device-run-20261221.md` | 12-21 pid 1628019：5 s +500 ticks=100%；strace 100% ppoll（186,605/3.08 s、393,021/11.05 s）；bt 主线程 `g_main_context_iteration→libssc→ssc_sensor_proximity_open_sync`；重启卡 deactivating ~80 s；新 pid 0% CPU | 报告 |
-| R3 | `device/reports/hw-route3-exec-20261220.md` §4 | **12-20 15:31:41 同一秒** `Started elden-sensorspd.service`（PID 878）与 `iio-sensor-proxy`（pid 888）——崩的那枚实例是 **boot 首秒起**；boot_id `72adb789-f9a9-4f97-8bfa-12b0451916f0` | 报告 |
+| R3 | `kernel/sensors/reports/hw-route3-exec-20261220.md` §4 | **12-20 15:31:41 同一秒** `Started elden-sensorspd.service`（PID 878）与 `iio-sensor-proxy`（pid 888）——崩的那枚实例是 **boot 首秒起**；boot_id `72adb789-f9a9-4f97-8bfa-12b0451916f0` | 报告 |
 | R4 | `kernel/sensors/reports/sensorproxy-sync-boot-policy-20261219.md` | `elden-sensorproxy-sync` 曾 240 s 超时；`iio` 是 `static`/常 active；三属性 true 的基线 | 报告 |
 | R5 | `kernel/sensors/reports/hexagonrpc-pr31-device-run-20261221.md` §1 | 首跑 `HasProximity=b false`（iio 早于 attach 自起、discovery 未就绪）⇒ claim/attach 时序问题在本机**可复现** | 报告 |
 | R6 | `.../hexagonrpc-pr31-hardware-verify-20261220.md`、R7 `.../hexagonrpc-pr31-device-prep-20261221.md` | 设备基线与 overlay/attach 的每次变更；12-20 15:31 boot 的对照读数 | 报告 |
@@ -155,7 +155,7 @@ Question: does your queued-claim change also cover a Claim dispatched while anot
 - `kernel/sensors/reports/iio-b34-device-run-20261221.md`、`iio-b34-evidence-plan-20261221.md` —— 已知读数与 P0/P1 口径。
 - `device/out/iio-b34/collect-20261221-131525/`（`live.core`、`gdb-bt.txt`、`strace-summary.txt`、`proc-{stat,limits,maps}`、`monitor.log`、`coredump-list.txt`）—— 本轮所有数字的出处。
 - 采集包 `bundle/{bin/iio-sensor-proxy, usr/lib/aarch64-linux-gnu/libssc.so.2}` + `device/out/denial-sensors-20261218/libssc.dis.txt` —— 反汇编与 sha 对齐。
-- `device/reports/hw-route3-exec-20261220.md` §4 —— 15:31:41 同秒起 sensorspd/iio。
+- `kernel/sensors/reports/hw-route3-exec-20261220.md` §4 —— 15:31:41 同秒起 sensorspd/iio。
 - `device/scripts/device-ctl` 只读探测（13:17 CST）—— 现态 pid 1110/armed/0.5% CPU。
 
 **上游（只读网络）**

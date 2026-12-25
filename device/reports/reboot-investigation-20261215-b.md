@@ -2,7 +2,7 @@
 
 > 上位：`reports/reboot-investigation-20261215.md`（结论：00:10:49 硬复位，非 panic/非掉电；ABL `Reset by PSHOLD`+`Hard Reset`；APSS 三路阴性）。
 > 本轮目标（只做增量）：① 触发者可证伪候选逐项排查（journal 末刻 / USB gadget 角色切换供电 / 充电热 / DPU-DSI-SPI / phoc 用户态 / 定时任务，对比 12-13 E1–E3 与已知干净重启样本）；② `abl-current-logfs.img` 全文解析（不只三行）；③ ABL dump 裁剪修复在下次启动的留存验证。
-> 边界：设备操作全程 `scripts/device-lock.sh` + `timeout -k`；不改内核/槽位、不刷机、不写代码；写面 `reports/reboot-investigation-20261215-b.md` + `out/reboot-inv-20261215-b/**`。
+> 边界：设备操作全程 `device/scripts/device-lock.sh` + `timeout -k`；不改内核/槽位、不刷机、不写代码；写面 `reports/reboot-investigation-20261215-b.md` + `out/reboot-inv-20261215-b/**`。
 > 原始件与命令对应表：`out/reboot-inv-20261215-b/`（`COMMANDS.md`、`SHA256SUMS`）。
 > **本轮做过一次计划内重启**（09:39，`systemctl reboot`，持 device-lock，未动槽位/未写内核盘）——用于 ③ 验证，设备确认空闲后执行（见 §4、§6）。
 
@@ -36,7 +36,7 @@
 
 ## §2 ABL logfs 全文解析与对照（`out/reboot-inv-20261215/abl-current-logfs.img`）
 
-解析命令：`scripts/abl-log.sh -i out/reboot-inv-20261215/abl-current-logfs.img` → `out/reboot-inv-20261215-b/abl-full-clean.txt`（65 012 B / 523 行，= 65536 B 带 CR）。
+解析命令：`uefi/scripts/abl-log.sh -i out/reboot-inv-20261215/abl-current-logfs.img` → `out/reboot-inv-20261215-b/abl-full-clean.txt`（65 012 B / 523 行，= 65536 B 带 CR）。
 
 ### 2.1 四个样本的归一化全文 diff
 
@@ -76,7 +76,7 @@
 | slot0 | 当前 boot 的 ABL 日志（本机 serial `…5a7fd29739`、ECID `0x045A7FD29739`、`SM8750P_16+512_13`、slot `_b`、UEFI 260611） | 4 个镜像各不相同（随启动变化） |
 | slot1..9 | 另一台 **SM8750P_12+256_12**（ECID `0x045AC096892B`、slot `_a`、UEFI `250606`）的 9 份旧日志；slot5 为 `Reset Type: Shutdown` + `KeyPress:258` + `Keypress SDAM payload 1` | **4 个镜像里 slot1..9 的 sha256 完全一致**（`5fa4b089… / 94440851… / 3e14a10f… / f6786c66… / 6e44ce09… / 8f9a363d… / c6c04291… / 1b93fed9… / ff049227…`）⇒ 静态出厂残留 |
 
-⇒ **用途/警告**：读 ABL 镜像必须只取 **slot0（或直接用 `scripts/abl-log.sh -i`，它按 FAT 链只读 UEFILOG1.TXT=slot0）**；不要扫全文找历史，否则会把另一台 12+256 机子的槽位读成本机「9 次历史复位」。本轮在 4 个镜像（`abl-current-logfs`、`abl-clean-87f95589`、`abl-e3-0ce0f586`、`abl-planned-1797298742`）上得到同一结论。
+⇒ **用途/警告**：读 ABL 镜像必须只取 **slot0（或直接用 `uefi/scripts/abl-log.sh -i`，它按 FAT 链只读 UEFILOG1.TXT=slot0）**；不要扫全文找历史，否则会把另一台 12+256 机子的槽位读成本机「9 次历史复位」。本轮在 4 个镜像（`abl-current-logfs`、`abl-clean-87f95589`、`abl-e3-0ce0f586`、`abl-planned-1797298742`）上得到同一结论。
 
 ## §3 与 12-13 E1–E3 / 干净重启样本的逐项对照（阴性对照）
 
@@ -101,13 +101,13 @@
 
 ### 4.1 前置（设备空闲判定，`out/reboot-inv-20261215-b/device-idle-check.txt`）
 
-- `scripts/device-lock.sh --status` = `free`；设备侧只有本 lane 的 root ssh（192.168.7.9）+ 空闲的 `seat0/tty7` phosh 会话（`w` 空闲 9h38m）；`load average 0.06–0.13`；`systemctl --failed` 空；droidloomd active；probe `awake=0`。无其他 agent 会话/命令。
+- `device/scripts/device-lock.sh --status` = `free`；设备侧只有本 lane 的 root ssh（192.168.7.9）+ 空闲的 `seat0/tty7` phosh 会话（`w` 空闲 9h38m）；`load average 0.06–0.13`；`systemctl --failed` 空；droidloomd active；probe `awake=0`。无其他 agent 会话/命令。
 - 设备侧实际单元名 = **`abl-dump.service`**（不是 `elden-abl-dump.service`；T134/report 里的 `elden-abl-dump.service` 是文档漂移——`systemctl list-unit-files | grep abl` 只有 `abl-dump.service enabled`；`ExecStart=/usr/local/sbin/elden-abl-dump.sh`；脚本 sha `f89932a71c5e4bb6965db879b702be00624a7854ff298ace6d7b8eb9d2b6b1b6`）。
 - 重启前（`preboot-state.txt`）：boot_id `0eebe23a-a91d-44cc-bba2-935b0abc4fb2`、btime `1797264669`、uptime-s `2026-12-15 00:11:09`、uname `7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06`、`/boot/Image` sha `0a55e52c…8024d8`、cmdline `androidboot.slot_suffix=_b`；`/var/log/elden-abl/` 20 个 `.img`（最旧 `1797180333-0ce0f586.img`，最新 `1797225872-290a89c0.img`）。
 
 ### 4.2 动作与结果
 
-- 动作（持锁）：`scripts/device-lock.sh bash -c 'ssh root@192.168.7.1 "logger -t LANE-B-planned-reboot …; sync; systemctl reboot"'`；设备 33 s 后回来。
+- 动作（持锁）：`device/scripts/device-lock.sh bash -c 'ssh root@192.168.7.1 "logger -t LANE-B-planned-reboot …; sync; systemctl reboot"'`；设备 33 s 后回来。
 - 重启后（`postboot-state.txt` / `postboot-extra.txt` / `abl-trim-diff.txt`）：
   - boot_id `c298aa27-9ff3-4fb8-9177-b9b0c7ccf45e`、btime `1797298742`、`uptime -s 09:39:02`；uname 与 `/boot/Image` sha **与重启前逐字相同**（`0a55e52c…8024d8`）；cmdline 仍 `slot_suffix=_b`（未动槽位/未写内核盘）。
   - `abl-dump.service` 在 09:39:12 `wrote /var/log/elden-abl/1797298742-c298aa27.img (8388608 B) meta=…/1797298742-c298aa27.meta`，code=exited status=0。

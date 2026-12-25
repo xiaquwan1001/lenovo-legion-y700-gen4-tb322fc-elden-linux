@@ -9,7 +9,7 @@
 > | Linux 侧 bringup / 重建 / 切槽与回 Android | `device/docs/RUNBOOK-BRINGUP/README.md` + `device/docs/RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md` |
 > | GPT 最小化设计（应用到单 `linux` 分区） | `device/docs/RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md` |
 > | 踩坑历史档案（编号 `#NNN` 证据） | `device/pitfalls/sessions/<原文>.md`（索引 `device/pitfalls/PITFALLS-INDEX.md`） |
-> | 资源/上游观察 | `device/docs/RESOURCES/README.md`、`device/docs/UPSTREAM-WATCH/README.md` |
+> | 资源/上游观察 | `device/docs/RESOURCES/README.md`、`upstream/README.md` |
 > | 现行硬断言/禁止项 | 仓根 `AGENTS.md` |
 >
 > 本目录只做「Android 侧一页可读」的提炼，**不含新结论**；每条数字都附了上表的指针，需要动手前请回权威源现查/现 dump。

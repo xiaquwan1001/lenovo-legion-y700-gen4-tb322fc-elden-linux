@@ -16,7 +16,7 @@
 #   bash device/scripts/linux-state-audit.sh --host                 # 只查主机资产（无需设备）
 #   bash device/scripts/linux-state-audit.sh --device               # 加查设备现态（adb/fastboot，自动选）
 #   bash device/scripts/linux-state-audit.sh --snapshot F.tsv       # 写成 TSV（--device 的超集）
-#   SN=HA2EXB0E bash device/scripts/linux-state-audit.sh --device   # 多机同总线时必须给 SN
+#   SN=<SN> bash device/scripts/linux-state-audit.sh --device   # 多机同总线时必须给 SN
 #   bash device/scripts/linux-state-audit.sh --edl                  # 额外做 EDL 只读（会切 9008，需人确认）
 #
 # 退出码：0 = 关键资产齐、无 DRIFT；1 = 有缺失/漂移/不可判（细节见输出，不阻塞继续实验）
@@ -48,13 +48,13 @@ sha_direct() {   # sha_direct <文件> → 64 位 sha256；文件不存在 → �
 }
 # 测试接缝：ODIRECT_SHA_LIB_ONLY=1 ⇒ 只定义函数、不进主流程（反例用例不碰设备）
 [ "${ODIRECT_SHA_LIB_ONLY:-0}" = 1 ] && { return 0 2>/dev/null || exit 0; }
-SN=${SN:-HA2EXB0E}
+SN=${SN:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 # 设备等价：备份目录名 = device/backup/<SN>-<容量档>/（含 '+'），逐单元发现而不是写死单机
 UNITS=""
 for _d in device/backup/*+*/; do [ -d "$_d" ] && UNITS="$UNITS ${_d%/}"; done
-PKG=${PKG:-$HOME/y700-elden/device/backup/official-rom-15.10.259}
-LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
-QDL=${QDL:-$HOME/edl/qdl/build/qdl}
+PKG=${PKG:-$ROOT/device/backup/official-rom-15.10.259}
+LOADER=${LOADER:-$ROOT/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
+QDL=${QDL:-$(command -v qdl 2>/dev/null || true)}
 MODE=host; SNAP=""; DO_EDL=0
 for a in "$@"; do
   case "$a" in
@@ -104,7 +104,7 @@ size_h() { du -sh "$1" 2>/dev/null | awk '{print $1}'; }
 sec "A. 主机资产：刷机通路（EDL）"
 check_file loader "$LOADER"
 if [ -f "$LOADER" ]; then emit "loader-alt" OK "device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf sha=$(sha8 device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf)"; fi
-if [ -x "$QDL" ]; then emit qdl OK "$QDL"; else emit qdl MISSING "$QDL（~/edl/qdl 未构建）"; cnt MISSING; fi
+if [ -x "$QDL" ]; then emit qdl OK "$QDL"; else emit qdl MISSING "${QDL:-qdl 未找到（可设 QDL=…）}"; cnt MISSING; fi
 for f in rawprogram1.xml rawprogram2.xml rawprogram3.xml rawprogram4.xml rawprogram5.xml \
          rawprogram_save_persist_unsparse0.xml patch0.xml patch1.xml patch2.xml patch3.xml patch4.xml patch5.xml \
          gpt_main0.bin gpt_backup0.bin gpt_main4.bin; do
@@ -143,7 +143,7 @@ sec "E. ESP 源件（GRUB/Loader/boot.img）"
 ls device/out/grub-arm64-*/ device/out/grub-*/ 2>/dev/null | head -0
 GN=$(ls -t device/out/grub-arm64-*/grubaa64*.efi device/out/grub-*/grubaa64*.efi 2>/dev/null | head -1)
 [ -n "$GN" ] && emit grub-efi OK "$GN sha=$(sha8 "$GN")" || { emit grub-efi WARN "device/out/ 下未找到 grubaa64*.efi（现役件只在 ESP 上？按台账重建）"; cnt WARN; }
-[ -f device/bootslot-b/README.md ] && emit "ESP 件台账" OK "device/bootslot-b/README.md + device/docs/DEVICE/README.md §1.1"
+[ -f Android/docs/bootslot-b-README.md ] && emit "ESP 件台账" OK "Android/docs/bootslot-b-README.md + device/docs/DEVICE/README.md §1.1"
 
 sec "F. rootfs 源件"
 # 库里没有全量 rootfs 归档 ⇒ F 项的备份实质 = 设备 linux17 分区本体（见文档 §2 F 行 / §3 S3 路径 a）
@@ -220,8 +220,8 @@ if [ "$MODE" = device ]; then
       for i in 1 2 3 4 5 6 7 8 9 10; do lsusb -d 05c6:9008 >/dev/null 2>&1 || { out_edl=yes; break; }; sleep 3; done
       [ "$out_edl" = yes ] || { emit "EDL出" DRIFT "reset 后 60 s 仍在 9008（设备停在 EDL）"; cnt DRIFT; }
       if [ "$rc" = 0 ] && [ -f "$D/gpt0-lba0-33.bin" ]; then
-        echo "  （EDL GPT 已取到 $D；运行：python3 device/scripts/gpt-audit-tb322fc.py --dev $D --stock $PKG）"
-        python3 device/scripts/gpt-audit-tb322fc.py --dev "$D" --stock "$PKG" --luns 0,4 2>&1 | sed -n '1,12p'
+        echo "  （EDL GPT 已取到 $D；运行：python3 Android/scripts/gpt-audit-tb322fc.py --dev $D --stock $PKG）"
+        python3 Android/scripts/gpt-audit-tb322fc.py --dev "$D" --stock "$PKG" --luns 0,4 2>&1 | sed -n '1,12p'
       else
         emit "EDL读" UNKNOWN "读 GPT 失败/不完整（loader/通道/单位）⇒ 不得据此判『GPT 无漂移』"; cnt UNKNOWN
       fi

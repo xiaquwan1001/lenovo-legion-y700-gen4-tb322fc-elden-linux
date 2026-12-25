@@ -4,7 +4,7 @@
 # ★2026-11-23 重要更正（实测推翻 PITFALLS #690/#701 的「只能物理键」结论）：
 #   在**无任何 vendor-reset 钩子**的日常核 vk192（7.3.1）上，同一次启动内对照实验：
 #     `systemctl reboot`            → 回 Linux
-#     `systemctl reboot bootloader` → **~21 s 进 fastboot**（`fastboot devices` 见 HA2EXB0E）
+#     `systemctl reboot bootloader` → **~21 s 进 fastboot**（`fastboot devices` 见目标 SN）
 #   7.4-rc3 两枚核（一个带本仓 vendor-reset 补丁、一个**不带**）表现相同 ⇒ **钩子不是必要条件**，
 #   真正起作用的是 `reboot(2)` 的 **cmd 字符串**（systemd 位置参数 → machine_restart(cmd)），
 #   ABL 依该字符串决定进 fastboot。历史结论之所以错，是因为旧工具**默认拒绝**发软命令（fail-closed），

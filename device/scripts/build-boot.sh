@@ -9,7 +9,7 @@
 #       ramdisk = device/out/rootfs-vk11.cpio.gz，cmdline 以 elden_root=LABEL=linux17 结尾）。
 #       已用 vk27 原内核 + 原 ramdisk 复现验证：输出与 device/out/boot-elden-vk27.img **逐字节相同**。
 set -e
-ROOT=${ROOT:-$HOME/y700-elden}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 . "$ROOT/device/scripts/env-build.sh"   # 树默认取 kernel/general/patches/current-tree（日常线），KDIR= 可覆盖
 KDIR=${KDIR:-$ROOT/kernel/linux}
 OUT=$ROOT/device/out
@@ -50,9 +50,9 @@ for f in "$KERNEL" "$DTB" "$IRAM/busybox" "$IRAM/init" "$IRAM/usb-gadget"; do
 	[ -e "$f" ] || { echo "missing: $f"; exit 1; }
 done
 
-# 打包前硬门：拒绝死内核 / 陈旧内核 / 异树内核（PITFALLS #162；见 device/scripts/assert-kernel-sane.sh）。
+# 打包前硬门：拒绝死内核 / 陈旧内核 / 异树内核（PITFALLS #162；见 kernel/build/scripts/assert-kernel-sane.sh）。
 # 绕过：SKIP_KERNEL_ASSERT=1 bash build-boot.sh ...
-bash "$ROOT/device/scripts/assert-kernel-sane.sh" "$KERNEL" || { echo "== 打包中止：内核未通过身份闸门 =="; exit 1; }
+bash "$ROOT/kernel/build/scripts/assert-kernel-sane.sh" "$KERNEL" || { echo "== 打包中止：内核未通过身份闸门 =="; exit 1; }
 
 # --- 最小 initramfs（fallback）-----------------------------------------
 # 唯一实现见 device/scripts/build-initramfs.sh（可复现 + 内嵌 /init 校验 + applet 合法性）。
@@ -133,4 +133,4 @@ RAMDISK_FILE=$RAMDISK MKBOOTIMG_ARGS="${MKBOOTIMG_ARGS[*]}" CMDLINE="$CMDLINE" K
 	echo "⚠️ manifest 生成失败"
 
 echo
-echo "Next: fastboot boot $OUT/boot-elden-$VERSION.img   （或 device/scripts/kexec-boot.sh 热重载）"
+echo "Next: fastboot boot $OUT/boot-elden-$VERSION.img   （或 kernel/power/scripts/kexec-boot.sh 热重载）"

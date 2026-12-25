@@ -22,7 +22,7 @@
 #
 # 树一律经 kernel/build/scripts/tree-lease.sh 登记（owner=elden:rambuild，收尾见 lease_free），不再裸
 # `git worktree add`。树根**留在 RAM_ROOT**（本脚本要的就是 tmpfs 树，不搬去
-# ~/y700-elden/kernel/cache/trees/active/），租约根随树根 ⇒ 树与租约同生灭；换根 = RAMBUILD_LEASE_ROOT。
+# kernel/cache/trees/active/），租约根随树根 ⇒ 树与租约同生灭；换根 = RAMBUILD_LEASE_ROOT。
 set -euo pipefail
 
 # pre-commit hook 会导出 GIT_DIR/GIT_INDEX_FILE 等（PITFALLS #874）：本脚本只在显式 -C <repo> 上工作，

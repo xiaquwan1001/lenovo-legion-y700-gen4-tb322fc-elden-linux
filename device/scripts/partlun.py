@@ -193,8 +193,9 @@ def _selftest():
        lun_from_sysfs("/dev/nvme0n1", lambda p: fake[p]) is None)
 
     # 5) 静态表必须与真实 dump 一致（有 dump 时才算，缺 dump 记为 skip 不算失败）
-    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
-                     "backup", "HA2EXB0E-16+512", "edl-20261118")
+    _bk = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backup")
+    _cands = sorted(__import__("glob").glob(os.path.join(_bk, "*-*+*", "edl-*")))
+    d = _cands[-1] if _cands else os.path.join(_bk, "none")
     if os.path.isdir(d):
         scanned = scan_dir(d)
         diff = []

@@ -438,7 +438,7 @@ write_uiclick_c() {
  * event at all (device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §3.2).
  * Why REL and not ABS: measured 2026-12-01 — ABS values are rescaled by the stack
  * (506/1013 landed at 49.9 mm), so absolute landing spots are not reproducible.
- * Rel shape mirrors device/scripts/gtk4-row-probe.sh (proven 5/5 on this device).
+ * Rel shape mirrors phosh/scripts/gtk4-row-probe.sh (proven 5/5 on this device).
  * usage: uiclick LOGICAL_X LOGICAL_Y [hold_ms]   (logical = grim px / scale)
  */
 #include <fcntl.h>
@@ -1050,7 +1050,7 @@ bash $SELF --go completion --print-click-calib
 #   3) 带标定值真跑：
 OSK_FLOWS_CLICK_ABS_X=<X> OSK_FLOWS_CLICK_ABS_Y=<Y> bash $SELF --go completion
 # 为什么不做静态坐标表：#769 —— Scale 3.0 + Transform 90 下小目标必错，且注入设备每次重建的
-# calibration 未定因 ⇒ 落点只能现标定（与 device/scripts/gtk4-row-probe.sh「行中心不做静态表」同源）。
+# calibration 未定因 ⇒ 落点只能现标定（与 phosh/scripts/gtk4-row-probe.sh「行中心不做静态表」同源）。
 EOF
 }
 

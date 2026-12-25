@@ -3,7 +3,7 @@
 # 备份策略：备份目录不存在或超过 30 天 ⇒ 先全量 mbox 备份（~/Mail/ustc-backup-<date>/，仓库外）。
 # 放到 ~/.config/systemd/user/elden-mailbox-cleanup.{service,timer}；日志 device/logs/mailbox-weekly-*.log。
 set -eu
-ROOT=${ELDEN_ROOT:-/home/xuqianhui/y700-elden}
+ROOT=${ELDEN_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 PY=${PYTHON:-python3}
 cd "$ROOT"
 LOG="device/logs/mailbox-weekly-$(date +%Y%m%d).log"

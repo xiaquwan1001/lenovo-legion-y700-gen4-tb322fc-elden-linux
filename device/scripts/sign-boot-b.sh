@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sign a mainline boot image for slot b (self-signed AVB, see device/bootslot-b/README.md).
+# Sign a mainline boot image for slot b (self-signed AVB, see Android/docs/bootslot-b-README.md).
 #
 # usage: device/scripts/sign-boot-b.sh <in.img> [out.img]
 #        out.default = device/bootslot-b/boot_b.img；历史默认输入 device/out/boot-elden-vk13.img 已归档，不再默认（必须显式给 in.img）

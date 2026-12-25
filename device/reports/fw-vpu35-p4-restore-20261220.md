@@ -9,7 +9,7 @@
 1. **仍有价值，必须恢复，且不可删台账行**：该件是板载硬件视频解码（`qcom iris` / VPU 3.5）在主线 Linux 上唯一可用固件；
    缺件时 `qcom-iris` 每次 init 都 `Direct firmware load … failed with error -2` → `core init failed`。
 2. **恢复完成**：从仓内备份 `backup/fw/vendor/firmware/vpu35_4v.mbn`（sha `9f6352d5…e6c7`，2392776 B，与台账逐字节一致）
-   安装到设备 `/lib/firmware/qcom/vpu/vpu35_p4.mbn`（644 root:root）；`scripts/firmware-audit.sh --check` **rc=0**（设备 120 件 / 台账 120 条 / 缺失 0 / sha 不一致 0）。
+   安装到设备 `/lib/firmware/qcom/vpu/vpu35_p4.mbn`（644 root:root）；`device/scripts/firmware-audit.sh --check` **rc=0**（设备 120 件 / 台账 120 条 / 缺失 0 / sha 不一致 0）。
 3. **不可用上游 `vpu35_p4_s7.mbn` 替换**（尽管 `WHENCE` 写 `Link: qcom/vpu/vpu35_p4.mbn -> vpu35_p4_s7.mbn`）：
    上游件是 QC test-key 签名，2026-12-08 已实测换装后 TZ 返 `-22 EINVAL`、iris init 失败（`reports/t83-a-class-device-r60-20261208.md` §6.2）。
 4. 恢复后 `scripts/check-doctor.sh` §36 转绿；全量 doctor 仅剩 `§66` P02（另一会话处理中，外部闸）。
@@ -53,7 +53,7 @@ $ ssh elden-root 'sha256sum /lib/firmware/qcom/vpu/vpu35_p4.mbn; stat -c "%s %a 
 门与功能验证：
 
 ```
-$ sh scripts/firmware-audit.sh --check
+$ sh device/scripts/firmware-audit.sh --check
 [ok] ① 盘→表：设备 120 个文件，未记账 0，sha 不一致 0，坏行 0
 [ok] ② 表→盘：台账 120 条，盘上缺失 0，sha 不一致 0，坏行 0
 RC=0

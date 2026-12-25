@@ -30,10 +30,10 @@ bash 刷机路径多做的四件事，这里用 python 独立实现，不引入 
      必须落在镜像件内，否则判「seek 到错误区域/短读」。`--lenient-attrs` 可关掉 R7 的严格档。
 
 用法：
-  device/scripts/rawprogram-preflight.py device/backup/official-rom-15.10.259/rawprogram*.xml
-  device/scripts/rawprogram-preflight.py --gpt device/backup/official-rom-15.10.259/gpt_main4.bin rawprogram4.xml
-  device/scripts/rawprogram-preflight.py --strict …          # 有任何 FAIL 即 rc=1（默认行为）
-  device/scripts/rawprogram-preflight.py --json …            # 机器可读
+  Android/scripts/rawprogram-preflight.py device/backup/official-rom-15.10.259/rawprogram*.xml
+  Android/scripts/rawprogram-preflight.py --gpt device/backup/official-rom-15.10.259/gpt_main4.bin rawprogram4.xml
+  Android/scripts/rawprogram-preflight.py --strict …          # 有任何 FAIL 即 rc=1（默认行为）
+  Android/scripts/rawprogram-preflight.py --json …            # 机器可读
 
 退出码：0 全过 / 1 有 FAIL / 2 用法错。
 """

@@ -19,7 +19,7 @@
 
 | 文件 | 大小 | sha256 | base | 验证 |
 |---|---|---|---|---|
-| `0001-experimental-add-xx-navigation-intent-v1-protocol.patch` | 11028 B | `a862924adc4a71375501c0790504472341667840eed25948bba0a17f99447f0d` | `18c75ca1ac8e`（当前 `main` HEAD） | 本轮 `git archive 18c75ca` 后的干净树 `git apply --check` = **OK**；与 `git format-patch 18c75ca..71f7797` 输出 sha256 一致；与 `device/out/wayland-343-minimal-mr-20261220/0001-…patch` 同物 |
+| `0001-experimental-add-xx-navigation-intent-v1-protocol.patch` | 11028 B | `a862924adc4a71375501c0790504472341667840eed25948bba0a17f99447f0d` | `18c75ca1ac8e`（当前 `main` HEAD） | 本轮 `git archive 18c75ca` 后的干净树 `git apply --check` = **OK**；与 `git format-patch 18c75ca..71f7797` 输出 sha256 一致；与 `phosh/patches/wayland-343-minimal-mr-20261220/0001-…patch` 同物 |
 
 ### commit message 与上游惯例核对
 
@@ -31,7 +31,7 @@
 
 ## 已有验证读数（历史实测，本轮未重跑，不伪造）
 
-- `wayland-scanner 1.26.0 --strict` 五模式（client-header / server-header / private-code / public-code / enum-header）对 `xx-navigation-intent-v1.xml`：**5/5 rc=0、stderr 0 B**（`device/reports/wayland-343-scanner-upgrade-20261220.md` §2；产物 `device/out/wayland-343-20261219-1.25/`）。
+- `wayland-scanner 1.26.0 --strict` 五模式（client-header / server-header / private-code / public-code / enum-header）对 `xx-navigation-intent-v1.xml`：**5/5 rc=0、stderr 0 B**（`phosh/reports/wayland-343-scanner-upgrade-20261220.md` §2；产物 `device/out/wayland-343-20261219-1.25/`）。
 - 上游单协议等价 build 检查（pedantic C99 / C++，`-Werror`）：两份 XML 均 rc=0（同上报告 §3.3）。
 - 未做：整棵 wayland-protocols `meson -Dtests=true`（需要把协议进树；12-20 报告已记为诚实边界）。
 
@@ -41,16 +41,16 @@
 2. 若决定开 Draft MR：
    - 重跑 `upstream-gate check`（12-20 的 receipt 已过 TTL）并确认 `main` 仍为 `18c75ca` 或重放补丁；
    - POST fork（`xuqianhui/wayland-protocols` 现不存在；12-21 `can_create_project=true`、`projects_limit=100`，12-20 的 limit 门已解除）；
-   - push `draft-xx-navigation-intent-minimal`，开 **Draft MR**；标题/正文见 `device/out/wayland-343-minimal-mr-20261220/mr-description.md`（备选完整版 `phosh/drafts/wayland-navigation-intent-20261129/draft-20261219/mr-description.md`）。
+   - push `draft-xx-navigation-intent-minimal`，开 **Draft MR**；标题/正文见 `phosh/patches/wayland-343-minimal-mr-20261220/mr-description.md`（备选完整版 `phosh/drafts/wayland-navigation-intent-20261129/draft-20261219/mr-description.md`）。
 3. 投递前需用户放行（本轮未发任何写请求）。
 
 ## 证据指针
 
-- `device/reports/wayland-343-draft-mr-prep-20261219.md`
-- `device/reports/wayland-343-scanner-upgrade-20261220.md`
-- `device/reports/nav-intent-community-scan-20261219.md`（§1.1 撞车核查：wp 无同题）
+- `phosh/reports/wayland-343-draft-mr-prep-20261219.md`
+- `phosh/reports/wayland-343-scanner-upgrade-20261220.md`
+- `phosh/reports/nav-intent-community-scan-20261219.md`（§1.1 撞车核查：wp 无同题）
 - `device/reports/upstream-guidog-feedback-20261220.md`（#343 note `3869271` 记录）
-- `device/out/wayland-343-minimal-mr-20261220/`（补丁、MR 文本、receipt）
+- `phosh/patches/wayland-343-minimal-mr-20261220/`（补丁、MR 文本、receipt）
 - `device/out/wayland-343-20261219-1.25/`（1.26.0 scanner 产物/日志）
 - `phosh/drafts/wayland-navigation-intent-20261129/draft-20261219/`（完整备料包；含 #343 描述修正版 `issue-343-description-amendment.md`、commit-message、mechanical-rename）
 - `phosh/patches/wayland-protocols-nav-intent-20261201/README.md`（旧 12-01 形状已废弃，仅历史留档，不得投）

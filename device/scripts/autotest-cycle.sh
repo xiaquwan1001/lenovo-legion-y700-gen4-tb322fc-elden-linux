@@ -34,7 +34,7 @@
 #   fastboot 一律显式 -s $SER（PITFALLS #371：裸命令会把别的手机当本机）。
 set -uo pipefail
 ROOT=${ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../.." && pwd)}
-SER=${SER:-HA2EXB0E}
+SER=${SER:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 TAB=${TAB:-root@192.168.7.1}
 FB=${FB:-$(command -v fastboot || echo "$HOME/.local/opt/platform-tools/fastboot")}
 

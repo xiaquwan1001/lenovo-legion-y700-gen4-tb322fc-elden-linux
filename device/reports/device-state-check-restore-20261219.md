@@ -1,6 +1,6 @@
 # 平板现态检查与「恢复历史最优」尝试（2026-12-19 19:2x–19:4x CST）
 
-> 角色：physical-exec（L1）。性质：只读探测 + 一次收敛尝试（幂等入口 `scripts/deploy-desktop-shell.sh`）+ 设备失联事故记录。
+> 角色：physical-exec（L1）。性质：只读探测 + 一次收敛尝试（幂等入口 `phosh/scripts/deploy-desktop-shell.sh`）+ 设备失联事故记录。
 > 证据落盘：`reports/artifacts/device-state-check-20261219/`（逐条命令原始输出）、`backup/device-root-pre-converge-20261219/`（改前备份）。
 
 ## 0. 结论（数字先行）
@@ -8,7 +8,7 @@
 - **设备在 19:20–19:24 实测**：Linux 在线（SSH 通），内核 **`7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`**，`boot_b` sha **`d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41`**（= vk212 签名件，**与历史最优一致**）；
   根 = **Debian forky/sid**（`/dev/sda17` 189G，已用 **3.0G / 2%**，**959** 包）；桌面最小态已起（`greetd=active`、`phoc=1`/`phosh=1`/`phosh-osk-stevia=1`、`/dev/dri/card0`+`renderD128`+`/dev/fb0`、`/dev/video*`=19、THP=`[always]`、tainted=0、截图 643,082 B）。
 - **与历史最优（2026-12-16 vk212 全量桌面态）差异**：`systemctl --failed` **8**（最优 0）；`device-regression --quick` **5P/3F/2S**（最优 **8P/0F/2S**）；`deploy-desktop-shell.sh --check` **MISS=56**（最优 **0**）；`mobian-daily-baseline --check` **未跑**（设备上无该脚本，主机入口未跑）。
-- **尝试恢复**：先取改前备份（1,250,694 B / sha `7643aa41…` / 1631 条），再跑幂等入口 `scripts/deploy-desktop-shell.sh`；
+- **尝试恢复**：先取改前备份（1,250,694 B / sha `7643aa41…` / 1631 条），再跑幂等入口 `phosh/scripts/deploy-desktop-shell.sh`；
   **未改到设备** —— 第 2 步 `apt-get install dbus-x11` **下载失败**（`连接失败 [IP: 202.38.95.110 80]`），脚本在 900 s 超时（rc=124）被打断。
 - **设备随后失联（超预期，已停手保现场）**：宿主内核 **19:39:14** 记 `usb 1-11.2: USB disconnect, device number 60`（`cdc_ncm … unregister`），之后
   `lsusb` 无 `1d6b:0104`（TB322FC mainline）、无 `/dev/ttyACM*`、`ssh 192.168.7.1` 超时、`device-ctl who` = **SSH 不通**；到 **19:42:41** 仍无重新枚举。
@@ -59,7 +59,7 @@
    - `pre-deploy-state.tar.zst` **1,250,694 B**，sha256 **`7643aa4117920a9579ecbaa949e79a83a9062face69605a6df1c55eaffb54ee1`**，`tar -t` **1631 条**（`/etc` `/usr/local` `/home/xuqianhui1001`）
    - `dpkg-selections.txt` **960 行**（改前 959 包的完整清单）
    - 回退：设备侧解开该 tar 覆盖同名路径即可（本轮没有成功写设备，实际无需回滚）。
-2. **尝试收敛**：`bash scripts/deploy-desktop-shell.sh`（幂等入口，900 s 超时）
+2. **尝试收敛**：`bash phosh/scripts/deploy-desktop-shell.sh`（幂等入口，900 s 超时）
    - 日志 `reports/artifacts/device-state-check-20261219/deploy-desktop-apply.txt`：第 1 步可达性通过；第 2 步 **`MISS dbus-x11 安装失败（/tmp/apt-dbus-x11.log）`** —— 原因为
      `忽略:1 http://mirrors.ustc.edu.cn/debian sid/main arm64 dbus-x11 … 连接失败 [IP: 202.38.95.110 80]`
    - 脚本在 `apt-get install xwayland` 处卡住，宿主 `timeout` 到点返回 **rc=124**；设备侧那个 apt 进程当时**仍在跑**（pid 32511/32526）。
@@ -73,7 +73,7 @@
 | 19:20–19:24 | 只读探测（§2）+ 取备份 + 跑 `deploy-desktop-shell.sh` | 见 §3 |
 | 19:39:0x | 宿主 `timeout` 收掉脚本（rc=124） | 设备侧 apt 进程仍在 |
 | **19:39:14** | 宿主内核：`usb 1-11.2: USB disconnect, device number 60` + `cdc_ncm … unregister` | 之后**无重新枚举** |
-| 19:41–19:42:41 | `lsusb` 无 `18d1/05c6/1d6b:0104`；`/dev/ttyACM*` 无；`ssh 192.168.7.1` 超时；`scripts/device-ctl who` = **SSH 不通** | 设备不可达 |
+| 19:41–19:42:41 | `lsusb` 无 `18d1/05c6/1d6b:0104`；`/dev/ttyACM*` 无；`ssh 192.168.7.1` 超时；`device/scripts/device-ctl who` = **SSH 不通** | 设备不可达 |
 
 - **未证实**：是设备断电/过热断电、内核 panic（cmdline 有 `panic=15`）后未起 USB、还是别的。宿主侧无 USB 错误/过流日志；设备侧日志取不到。
 - **切口对照**：设备在 19:09 冷起（uptime 11 min @19:20）；19:39 正好是启动后 30 min。**没有文档证据**表明 30 min 有定时器/看门狗（`q28-boot-watchdog.service` 上一条会话记录为 masked）。
@@ -88,9 +88,9 @@
 
 ## 6. 建议下一步（设备回网后，按序）
 
-1. 先只读复核：`scripts/device-ctl who` + `uname -r` + `sha256sum /dev/disk/by-partlabel/boot_b` + `systemctl --failed --no-legend | wc -l`（确认 §2 的 8 个 failed 与 root 状态未变）。
+1. 先只读复核：`device/scripts/device-ctl who` + `uname -r` + `sha256sum /dev/disk/by-partlabel/boot_b` + `systemctl --failed --no-legend | wc -l`（确认 §2 的 8 个 failed 与 root 状态未变）。
 2. **先修设备出网**（`apt` 到 `mirrors.ustc.edu.cn:80` 连接失败 = 当前收敛的最大阻塞）：查 `curl -v http://mirrors.ustc.edu.cn/...`、`ip r`、MTU（PITFALLS #49 手机热点 PMTU 黑洞）、AP 是否需认证。
-3. 网络通后按既有幂等入口收敛：`scripts/mobian-daily-baseline.sh`（检查/装 P0/P1）→ `bash scripts/deploy-desktop-shell.sh`（MISS→0）→ `bash scripts/zero-to-desktop-check.sh` → `scripts/device-regression.sh --quick`（目标 8P/0F/2S）+ `systemctl --failed`=0。
+3. 网络通后按既有幂等入口收敛：`device/scripts/mobian-daily-baseline.sh`（检查/装 P0/P1）→ `bash phosh/scripts/deploy-desktop-shell.sh`（MISS→0）→ `bash device/scripts/zero-to-desktop-check.sh` → `device/scripts/device-regression.sh --quick`（目标 8P/0F/2S）+ `systemctl --failed`=0。
 4. **fork 件口径需用户裁**：历史最优的在役 5 件（phosh `elden8` / phoc r119 / stevia D5 / PMS T138）是 **trixie 期**构建，现根是 **sid**（官方 0.59.0-1 蛋已能起桌面）。是否强行 `dpkg-divert` 覆盖 fork 件（需先验依赖 ABI），还是以 sid 官方件为新基线，留给总管/用户裁决（本报告不代决）。
 5. `~/elden-cache/models/voice-20261130/` 语音模型与 `out/tools/uinput-back` 等主机资产在（`deploy` 会用到），无需重造。
 6. 新报告引用：本文件须由 `DEVICE/README.md` 或 `TASKS/README.md` 指针链过去（孤儿门 §33），由总管收口。

@@ -1,0 +1,9 @@
+[Unit]
+Description=upstream-watch weekly scan (watch -> retire -> mailbox) for y700-elden
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+Environment=PATH=%h/.pi/agent/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=@REPO@/upstream/scripts/upstream-watch-run.sh
+TimeoutStartSec=300

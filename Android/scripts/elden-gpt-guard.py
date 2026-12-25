@@ -5,7 +5,7 @@
   * 12-18 安卓恢复会话全量线刷把 LUN0 GPT 换回原厂 16 项（userdata 扩到盘尾）并覆盖
     了当时的 linux17 根（device/reports/android-linux-destroyed-20261218.md）。
   * 现布局（droidloom/archive/20261219-denial-line/denial-layout-20261218.md）在 LUN0 保留最小安卓集 + `denial`(386.11 GiB)
-    + 尾部 `pstoreblk`，共 16 项；canonical 表在 device/docs/DEVICE/gpt-denial-limbus64/（SHA256SUMS 固定）。
+    + 尾部 `pstoreblk`，共 16 项；canonical 表在 device/assets/gpt-denial-limbus64/（SHA256SUMS 固定）。
   * 本脚本 = 机检护栏：把设备读回的 LUN0 主/备表与 canonical 逐字节比对；不一致就非零退出，
     并列出「缺了谁/多了谁/几何变了」；`--restore` 用 linux-gpt-apply.sh 写回 canonical。
 
@@ -15,11 +15,11 @@
   2 = ERROR     读不到/长度不对/CRC 坏/参数错（不当作 PASS）
 
 用法：
-  device/scripts/elden-gpt-guard.py --self-test
-  device/scripts/elden-gpt-guard.py check --main F --backup F
-  device/scripts/elden-gpt-guard.py check --edl [--enter-edl] [--serial SN]
-  device/scripts/elden-gpt-guard.py list --main F
-  device/scripts/elden-gpt-guard.py restore --enter-edl --apply
+  Android/scripts/elden-gpt-guard.py --self-test
+  Android/scripts/elden-gpt-guard.py check --main F --backup F
+  Android/scripts/elden-gpt-guard.py check --edl [--enter-edl] [--serial SN]
+  Android/scripts/elden-gpt-guard.py list --main F
+  Android/scripts/elden-gpt-guard.py restore --enter-edl --apply
 """
 import argparse
 import hashlib
@@ -28,14 +28,15 @@ import os
 import shutil
 import subprocess
 import sys
+import shutil
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-CANON_DIR = os.path.join(ROOT, "device", "docs", "DEVICE", "gpt-denial-limbus64")
+CANON_DIR = os.path.join(ROOT, "device", "assets", "gpt-denial-limbus64")
 SECTOR = 4096
-LOADER_DEFAULT = os.path.expanduser("~/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf")
-QDL_DEFAULT = os.path.expanduser("~/edl/qdl/build/qdl")
+LOADER_DEFAULT = os.environ.get("LOADER") or os.path.join(ROOT, "device", "backup", "fw", "tb322fc-edl", "xbl_s_devprg_ns.melf")
+QDL_DEFAULT = os.environ.get("QDL") or shutil.which("qdl") or ""
 
 
 def load_gptsurg():
@@ -159,11 +160,12 @@ def find_loader():
     return alt
 
 
-def read_edl(enter_edl=False, serial="HA2EXB0E", main_out=None, back_out=None):
+def read_edl(enter_edl=False, serial=None, main_out=None, back_out=None):
+    serial = serial or os.environ.get("ELDEN_SERIAL") or ""
     qdl = os.environ.get("QDL", QDL_DEFAULT)
     loader = os.environ.get("LOADER", find_loader())
-    if not os.access(qdl, os.X_OK):
-        raise RuntimeError(f"qdl 不可执行：{qdl}")
+    if not qdl or not os.access(qdl, os.X_OK):
+        raise RuntimeError(f"qdl 不可执行：{qdl or '（设 QDL= 或放进 PATH）'}")
     if not os.path.isfile(loader):
         raise RuntimeError(f"loader 不存在：{loader}")
     if enter_edl:
@@ -304,7 +306,7 @@ def main():
     c.add_argument("--backup")
     c.add_argument("--edl", action="store_true")
     c.add_argument("--enter-edl", action="store_true")
-    c.add_argument("--serial", default="HA2EXB0E")
+    c.add_argument("--serial", default=os.environ.get("ELDEN_SERIAL") or "")
     c.add_argument("--canonical", default=None)
 
     l = sub.add_parser("list")

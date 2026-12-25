@@ -14,7 +14,7 @@
 #   backup       不可再生备份（原厂 dump/固件）
 #   secret       含私钥/签名件（禁止外发）
 #   log          日志/回执工作区
-# 判据：`bash device/scripts/cache-audit.sh --check`（存在性 + 物理根 + 软链指向一致）；体积现查 `--sizes`。
+# 判据：`bash kernel/build/scripts/cache-audit.sh --check`（存在性 + 物理根 + 软链指向一致）；体积现查 `--sizes`。
 # 仓库外但属于本项目的缓存（不进本表行，故不受 cache-audit 检查；口径同源）：
 #   `~/.cache/ccache-elden`  编译缓存 20.7 G / 上限 60 G（`scripts/env-build.sh`；2026-11-26 上限 20→60 G，
 #                            依据 = 99.94% 占满 + 431 次 cleanup + 命中率 23.3%）；**跨内核树可复用**，删了只会慢。

@@ -20,17 +20,17 @@
 
 | 工具（仓内路径） | 用途 |
 |---|---|
-| `device/scripts/android-lpdump.py` | 只读解析原厂分段 super（`device/backup/official-rom-15.10.259/`、LP geometry/metadata 偏移、extents）；`--extract` 还原指定逻辑分区；`--verify` 校 checksum；`--probe` 判 fs。**offsets 按本机原厂包实测特殊布局，勿直接套通用 liblp 假设** |
-| `device/scripts/android-super.py` | 纯 Python liblp（无需 `lpunpack/lpdump`）：`list/size/extract/assemble --xml`；坐标系 `512 B` LP sector vs XML `4096 B` |
-| `device/scripts/android-super-scan.py` | 只读取证扫描：LP magic 的 checksum-valid 命中 + 段间空洞覆盖分析（防掺零拼错） |
+| `Android/scripts/android-lpdump.py` | 只读解析原厂分段 super（`device/backup/official-rom-15.10.259/`、LP geometry/metadata 偏移、extents）；`--extract` 还原指定逻辑分区；`--verify` 校 checksum；`--probe` 判 fs。**offsets 按本机原厂包实测特殊布局，勿直接套通用 liblp 假设** |
+| `Android/scripts/android-super.py` | 纯 Python liblp（无需 `lpunpack/lpdump`）：`list/size/extract/assemble --xml`；坐标系 `512 B` LP sector vs XML `4096 B` |
+| `Android/scripts/android-super-scan.py` | 只读取证扫描：LP magic 的 checksum-valid 命中 + 段间空洞覆盖分析（防掺零拼错） |
 | `device/scripts/tools/android-super-bin/{lpunpack,lpmake}` | 实际二进制；`simg2img/img2simg/append2simg` 是该目录下指向 `/usr/bin/` 的软链 |
-| `device/scripts/android-rom-segassemble.py` | 按 `rawprogram*.xml` 把分段 img（如 `metadata_1..8.img`）拼回整分区（空洞填 0） |
+| `Android/scripts/android-rom-segassemble.py` | 按 `rawprogram*.xml` 把分段 img（如 `metadata_1..8.img`）拼回整分区（空洞填 0） |
 | `device/scripts/boot-img-cmdline.py` | 拆/改/合 boot img：header v0/v1/v2、v3/v4，**及 vendor_boot v3/v4**；`--show/--dump/--verify`；只改 cmdline、三段载荷逐字节不变 |
 | `device/scripts/mkbootimg.py` | 自研 boot v2 打包/解包/`--selftest`（取代丢失的 AOSP mkbootimg；注意 v3/v4 需配套工具） |
 | `device/scripts/tools/avbtool.py` | AVB（`info_image` / `add_hash_footer` / `verify_image` 等；按报告实测不需 pycryptodome） |
-| `device/scripts/extract-avbpubkey.py` | 从 AVB 镜像提 public key blob（大端 header；自签链/公钥对账） |
+| `Android/scripts/extract-avbpubkey.py` | 从 AVB 镜像提 public key blob（大端 header；自签链/公钥对账） |
 | `device/scripts/sign-boot-b.sh`、`build-vbmeta-b.sh`、`build-locked-chain.sh` | b 槽自签（`bootslot-b/avb.key`）、vbmeta 构建、locked 链 testkey 重签（需原厂 key 时注意历史丢失说明） |
-| `device/scripts/android-ksu-avb-build.py`、`android-ksu-flash.sh` | KernelSU LKM 修补 `init_boot` + 自洽 `vbmeta_a`（纯主机）；刷机脚本含 GPT 护栏（现盘 18 项 vs canonical 可能 DRIFT，见 `route-plan-20261220-zuxos.md` §0.2） |
+| `Android/scripts/android-ksu-avb-build.py`、`android-ksu-flash.sh` | KernelSU LKM 修补 `init_boot` + 自洽 `vbmeta_a`（纯主机）；刷机脚本含 GPT 护栏（现盘 18 项 vs canonical 可能 DRIFT，见 `route-plan-20261220-zuxos.md` §0.2） |
 
 > `super` 写盘铁律：**逻辑分区必须按真实 LP extents 映射**（15 段 extents 等），不能按连续 LBA 写；写后要用真实 extents 挂载验证（2026-12-25 报告）。
 
@@ -38,12 +38,12 @@
 
 | 工具 | 用途 |
 |---|---|
-| `device/scripts/android-img-inventory.py` | 用 `debugfs` 只读遍历 ext4 镜像，输出 TSV 清单（无需挂载/loop） |
-| `device/scripts/android-img-grepmap.py`、`android-img-lswalk.py` | 镜像内内容检索/路径遍历 |
-| `device/scripts/android-assets-extract-20261119.py`、`android-apk-pkgname.py` | 资产提取 / APK 包名解析 |
-| `device/scripts/android-launcher-db-check.py`、`android-launcher-db-trim.py` | launcher DB 检查/裁剪 |
-| `device/scripts/android-ext4-slim-test.py`、`android-min-build.sh`、`android-slim-v2-plan.sh` | 最小化线刷包：解包/debloat/mkfs/重建（`android-min-build.sh` 需 root mount/loop，stage 可重入） |
-| `device/scripts/android-linux-coexist-check.py` | Android/Linux 共存分区契约（纯主机读 LUN0 GPT 主表：`super`/`userdata`/`linux17` 区间、不重叠、无旧 `linux`/`elden-super`/`elden-data` 单分区） |
+| `Android/scripts/android-img-inventory.py` | 用 `debugfs` 只读遍历 ext4 镜像，输出 TSV 清单（无需挂载/loop） |
+| `Android/scripts/android-img-grepmap.py`、`android-img-lswalk.py` | 镜像内内容检索/路径遍历 |
+| `Android/scripts/android-assets-extract-20261119.py`、`android-apk-pkgname.py` | 资产提取 / APK 包名解析 |
+| `Android/scripts/android-launcher-db-check.py`、`android-launcher-db-trim.py` | launcher DB 检查/裁剪 |
+| `Android/scripts/android-ext4-slim-test.py`、`android-min-build.sh`、`android-slim-v2-plan.sh` | 最小化线刷包：解包/debloat/mkfs/重建（`android-min-build.sh` 需 root mount/loop，stage 可重入） |
+| `Android/scripts/android-linux-coexist-check.py` | Android/Linux 共存分区契约（纯主机读 LUN0 GPT 主表：`super`/`userdata`/`linux17` 区间、不重叠、无旧 `linux`/`elden-super`/`elden-data` 单分区） |
 
 ## 3. 槽 / GPT / ABL / fastboot 入口（设备侧）
 
@@ -55,14 +55,14 @@
 | `device/scripts/lib-soft-bootloader.sh` | Linux→bootloader 唯一软路径（`soft_to_bootloader [wait_s]`，默认 180 s；`systemctl reboot --reboot-argument=bootloader` 探测） |
 | `device/scripts/lib-hosttools.sh` | 主机 fastboot/adb 落点解析（`PATH` → `~/.local/opt/platform-tools` → `/usr/lib/android-sdk/platform-tools`），导出 `FB_BIN/ADB_BIN` |
 | `device/scripts/to-bootloader.sh`、`to-fastboot.sh`、`elden-to-bootloader.sh` | 其它入口（先查 `lib-soft-bootloader.sh` 是否已覆盖） |
-| `device/scripts/fix-ab-mark-successful.sh` | 回 Linux 后把 `boot_b` 置 successful |
-| `device/scripts/gpt-dump.sh`、`linux-gpt-dump.sh` | 4096 B 扇区 GPT dump（写前备份） |
+| `Android/scripts/fix-ab-mark-successful.sh` | 回 Linux 后把 `boot_b` 置 successful |
+| `Android/scripts/gpt-dump.sh`、`linux-gpt-dump.sh` | 4096 B 扇区 GPT dump（写前备份） |
 | `device/scripts/linux-gpt-apply.sh` | 写 GPT 双表（`--gpt`/`--backup`/`--dry-run`/`--apply`；写前 CRC/互指/entries 一致、写后读回） |
-| `device/scripts/gpt-surgery-tb322fc.py`、`gpt-minimal-build.py`、`gpt-audit-tb322fc.py`、`gpt-preflight.py`、`elden-gpt-guard.py`、`make-stock-guarded-xml.py` | GPT 生成/审计/护栏（注意现盘 18 项与旧 canonical 差异，见 `route-plan-20261220-zuxos.md` §0.2） |
+| `Android/scripts/gpt-surgery-tb322fc.py`、`gpt-minimal-build.py`、`gpt-audit-tb322fc.py`、`gpt-preflight.py`、`elden-gpt-guard.py`、`make-stock-guarded-xml.py` | GPT 生成/审计/护栏（注意现盘 18 项与旧 canonical 差异，见 `route-plan-20261220-zuxos.md` §0.2） |
 | `device/scripts/gpt-slot-flip-active.py`、`gpt-slot-swap-guids.py`、`recover-lun4-slotguid.sh` | `fastboot --set-active` 半完成态/`ValidateSlotGuids` 掉 fastboot 的修复工具（只改属性/搬 type GUID；写盘仍走 `linux-gpt-apply.sh`） |
-| `device/scripts/t2-stock-lun45.sh` | **STALE / 最高危**：原厂全量线刷 LUN4+LUN0（会吞 `linux17`，历史事故见 `device/reports/android-linux-destroyed-20261218.md`；再启用须先 `rawprogram-preflight.py`+全 LUN dump） |
+| `Android/scripts/t2-stock-lun45.sh` | **STALE / 最高危**：原厂全量线刷 LUN4+LUN0（会吞 `linux17`，历史事故见 `device/reports/android-linux-destroyed-20261218.md`；再启用须先 `rawprogram-preflight.py`+全 LUN dump） |
 | `device/scripts/flash-b.sh`、`flash-recovery.sh`、`hide-android-partitions.sh` | b 槽/`recovery_b`/隐藏 Android 分区等小入口 |
-| `device/scripts/android-linux-coexist-check.py` | 共存契约（同 §2） |
+| `Android/scripts/android-linux-coexist-check.py` | 共存契约（同 §2） |
 | `device/scripts/qemu-full-chain-smoke.sh` | QEMU 全链（AAVMF→GRUB→EFI-stub→内核→串口）烟测；UEFI/GRUB 线用，**判不了真外设/电源域，需上机** |
 
 ## 4. EDL 工具链（仓外 `~/edl/`，2026-12-25 实查）
@@ -75,7 +75,7 @@
 | 入口顺序 | `AGENTS.md`：能用 fastboot 就不进 EDL（`device/pitfalls/sessions/949-*`：fastboot 已通仍走 `qdl write` 且 `qdl reset` aborted 后设备不可枚举） |
 | 会话生命周期 | **一条 qdl 命令结束 = 设备通常离开 9008**：除最后一条外每条加 `-R`，最后一条不带/或 `qdl reset`（`device/pitfalls/sessions/311-*` / #675；另 `t2-stock-lun45.sh` rc 被管道吞的历史事故） |
 | 第二把尺子 | EDL 静默给错数据/静默不写/大块读失联 ⇒ 用 `qdl sha256` 设备端算摘要 + 分块读（`qdl -u/--out-chunk-size`）；bkerler `edl.py --lun` 用错不报错（`device/pitfalls/sessions/305-*` / #669） |
-| 调用 EDL 的仓内脚本 | `device/scripts/t2-stock-lun45.sh`（STALE）、`linux-gpt-apply.sh --apply`、`esp-apply.sh --apply`、`recover-lun4-slotguid.sh --apply`（写读回件落 `device/backup/.../edl-apply-readback-<时间>/`） |
+| 调用 EDL 的仓内脚本 | `Android/scripts/t2-stock-lun45.sh`（STALE）、`linux-gpt-apply.sh --apply`、`esp-apply.sh --apply`、`recover-lun4-slotguid.sh --apply`（写读回件落 `device/backup/.../edl-apply-readback-<时间>/`） |
 
 > EDL 写盘前必须先 dump 将覆盖分区/GPT 双表并记回滚路径；写后读回校验（`AGENTS.md` 硬规则）。
 

@@ -9,7 +9,7 @@
 | aw88461 v4 增量（1 枚 `recover()` 失败路径改调 `aw88461_down`） | **已发送**（2026-12-24T04:41:29Z；MID `<20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>`；lore 200） | checkpatch 0E/0W、msg-style GREEN、`git am --3way` rc=0（tree `b592f67f…`）、W=1 0 warning；send-gate receipt 绿/批准/`Result: 250` 1/1；频率窗口未到按用户指令以 `--override-reason` 放行并留审计 | 等上游回复；不再有发送待办 |
 | aw88461 v4（旧整包）上机回归 | **已上机 PASS（本机有 RSTN）** | 2 片功放 probe 成功；`aplay hw:0,0` 冷/热 rc=0；播放中两片 `ID=0x2308`、`SYSST=0x0315`；dmesg aw88461 error/fail=0；回程原核 `g0c176e8f` | 仅证明有 RSTN 路径无回归 |
 | 无 RSTN 硬件路径 | 按用户 2026-12-24 裁定**整条删除、不计为待办** | — | 无 |
-| pipewire SBC / 其它改动 | 上游 issue #5659 等 watch 中（见 `device/versions/upstream-watch.tsv`） | 无代码补丁 | 等维护者回应 |
+| pipewire SBC / 其它改动 | 上游 issue #5659 等 watch 中（见 `upstream/versions/upstream-watch.tsv`） | 无代码补丁 | 等维护者回应 |
 
 ## 1. 路径指针
 

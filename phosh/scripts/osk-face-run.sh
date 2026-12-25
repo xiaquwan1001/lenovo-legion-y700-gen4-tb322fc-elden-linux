@@ -23,7 +23,8 @@
 set -u
 ROOT=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 . "$ROOT/device/scripts/lib-ssh.sh" 2>/dev/null || { echo "缺 device/scripts/lib-ssh.sh" >&2; exit 2; }
-UID_=1001; UNAME_=xuqianhui1001
+UID_=${DEV_UID:-1001}; UNAME_=${DEV_USER:-$(S 'getent passwd 1001 2>/dev/null | cut -d: -f1' 5)}
+[ -n "$UNAME_" ] || { echo "需 DEV_USER=<设备桌面用户>" >&2; exit 2; }
 DRVDST=/tmp/oskr73-drv.sh
 OUTROOT=$ROOT/device/out/osk-r73-manual
 FACE=""; SCEN=both; DRY=0; CHECK=""

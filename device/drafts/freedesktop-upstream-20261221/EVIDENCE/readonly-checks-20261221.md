@@ -15,7 +15,7 @@
 | wayland-protocols fork | `GET /api/v4/projects/xuqianhui%2Fwayland-protocols` | HTTP 404（尚未 fork） |
 | iio fork | `GET /api/v4/projects/xuqianhui%2Fiio-sensor-proxy` | HTTP 200；`id=29553`，forks from `hadess/iio-sensor-proxy` (5287) |
 
-> 说明：12-20 的 `projects_limit=0` / `can_create_project=false` 记录（见 `device/out/wayland-343-minimal-mr-20261220/README.md`）在本轮只读现查已不成立；本轮仍未执行任何 fork/MR/写请求。
+> 说明：12-20 的 `projects_limit=0` / `can_create_project=false` 记录（见 `phosh/patches/wayland-343-minimal-mr-20261220/README.md`）在本轮只读现查已不成立；本轮仍未执行任何 fork/MR/写请求。
 
 ## 1. wayland/wayland-protocols（project 2891）
 

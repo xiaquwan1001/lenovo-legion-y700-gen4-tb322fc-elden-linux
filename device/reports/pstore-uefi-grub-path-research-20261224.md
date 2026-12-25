@@ -49,7 +49,7 @@
 
 前置（缺一不可）：
 1. **写盘备份与许可**：先 dump 当前 6 LUN GPT 双表与将覆盖分区 + 记录回滚路径（AGENTS 硬规则）；确认用户批准写 GPT/分区。
-2. **恢复 `eldenesp` 512 MiB FAT32 分区**：按 `GPT-MINIMAL-DESIGN.md:216` 用 `--keep-esp-gib 0.5` 重新生成/写回 GPT（参考 `device/scripts/gpt-minimal-build.py`、`device/backup/HA2EXB0E-16+512/` 旧 GPT dump；注意 `:239` 当前约束与是否与现有 `linux` 分区布局冲突，需先只读审计）。
+2. **恢复 `eldenesp` 512 MiB FAT32 分区**：按 `GPT-MINIMAL-DESIGN.md:216` 用 `--keep-esp-gib 0.5` 重新生成/写回 GPT（参考 `Android/scripts/gpt-minimal-build.py`、`device/backup/HA2EXB0E-16+512/` 旧 GPT dump；注意 `:239` 当前约束与是否与现有 `linux` 分区布局冲突，需先只读审计）。
 3. **恢复 ESP 现役件**（按 `device/docs/DEVICE/README.md` §1.1 台账逐件 sha 核对）：`EFI/BOOT/BOOTAA64.EFI`（GRUB v10 嵌入菜单，sha `15a8ddf8…`，或 arming 件）、`EFI/elden/Loader.efi`（r73）、`boot/boot.img`、`menu.cfg`、`grubenv`、字体、`.bak`；参考 `device/out/grub-arm64-arming-20261116/` 与 `out/grub-20261114/`。
 4. **a 槽/arming**：`boot_a` 留原厂或空载件，准备 arming GRUB 件；按 `RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md:190-192` 的 (ii) ESP/UEFI 路线；`fastboot -s HA2EXB0E --set-active=a`（或 `slot-switch.sh`）+ 需通过 `fastboot boot` 同源测试核（含 0001/0002 rebase 补丁，DTB `ramoops@c2000000` enabled 原样）。
 5. **验证判据（原 v1 同口径）**：真机 dmesg 出现 `ramoops@c2000000` 三段 `ignoring … overlaps the initrd` + `ramoops disabled for this boot`，`Unpacking initramfs…` → `Run /init` → SSH 可达；记录 initrd 物理区间与 ramoops 区间交集；同时跑阴性对照（去掉内核守卫/expect-fail 或旧核）确认会 `broken padding`。

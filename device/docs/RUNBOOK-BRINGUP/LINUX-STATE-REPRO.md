@@ -30,14 +30,14 @@
 
 | # | 项 | 在哪里 | 校验 | 台账/来源 |
 |---|---|---|---|---|
-| **A** | **GPT（6 LUN）**：LUN0 必须含 `linux17`(≥192 GiB)、`eldenesp`(512 MiB)；LUN4 的 `boot_a/boot_b` 属性正常 | 设备 LUN0/LUN4 | `scripts/gpt-audit-tb322fc.py`（逐字节 vs 官方）+ `partlabel` 列表 | 本单元 dump：`backup/<SN>-16+512/gpt_*.bin` |
+| **A** | **GPT（6 LUN）**：LUN0 必须含 `linux17`(≥192 GiB)、`eldenesp`(512 MiB)；LUN4 的 `boot_a/boot_b` 属性正常 | 设备 LUN0/LUN4 | `Android/scripts/gpt-audit-tb322fc.py`（逐字节 vs 官方）+ `partlabel` 列表 | 本单元 dump：`backup/<SN>-16+512/gpt_*.bin` |
 | **B** | **b 槽内核镜像**（持久启动件） | `boot_b` 分区 | `qdl sha256 4/321824+24576` == 台账 sha | `bootslot-b/boot_b.img`（现 `06c081ca…` = vk192） |
 | **C** | **a 槽/ESP 链路件**（UEFI 那条） | `boot_a` 或 `eldenesp:\EFI\BOOT\BOOTAA64.EFI` | 同上 / `sha256sum` on ESP | `out/boot-elden-vk192.img`（`bdf47f5f…`）、`out/grub-*`、`Loader.efi` r73 |
 | **D** | **AVB 相关**：`vbmeta_b`(自签)、`dtbo_b`(4 KiB dummy)、`dtbo_a`(32 MiB 全 0) | LUN4 分区 | `qdl sha256` | `backup/vbmeta_b-20261110.img`（`e974ebab…`）、`out/dtbo-dummy.img` |
 | **E** | **ESP 内容**：`BOOTAA64.EFI`(GRUB v10 嵌入菜单) + `EFI/elden/Loader.efi`(r73) + `boot/boot.img` + `menu.cfg` + `grubenv` + 字体 + `.bak` | `eldenesp`（FAT32） | 目录清单 + 每件 sha | `DEVICE/README.md` §1.1 现役件段（唯一台账） |
 | **F** | **rootfs**：ext4 `linux17`，含 Debian/Phosh + `/lib/modules/<UTS>`（整套）+ `/boot/{Image,elden.dtb,initrd}` + `phoc` divert/hold | `linux17` | `findmnt /`、`lsmod \| wc -l`、`uname -r`、`dpkg-divert --list \| grep phoc` | **库里没有全量 rootfs 归档**（只有 `rootfs/` overlay 骨架 952 KB）⇒ F 项的「备份」实质 = **设备 `linux17` 分区本体 + 它的 LBA 台账**（见 §3 S3 两条路径） |
-| **G** | **槽属性**：Linux 槽 `byte[6]` 必须含 `bit6`(successful)+`tries=7`（否则约 7 次重启后被标 unbootable，`#181`） | LUN4 GPT `boot_b` 条目 | `scripts/slot-attr.py show`（双表都要读） | 同脚本 `mark-successful b` |
-| **H** | **回退资产**：原厂 259 全量包、本单元 GPT/独有分区 dump、`bootslot-b/*`、`out/*.img`+`*.manifest` | 主机 | `scripts/linux-state-audit.sh --host` | `RESOURCES/README.md` §2 |
+| **G** | **槽属性**：Linux 槽 `byte[6]` 必须含 `bit6`(successful)+`tries=7`（否则约 7 次重启后被标 unbootable，`#181`） | LUN4 GPT `boot_b` 条目 | `device/scripts/slot-attr.py show`（双表都要读） | 同脚本 `mark-successful b` |
+| **H** | **回退资产**：原厂 259 全量包、本单元 GPT/独有分区 dump、`bootslot-b/*`、`out/*.img`+`*.manifest` | 主机 | `device/scripts/linux-state-audit.sh --host` | `RESOURCES/README.md` §2 |
 
 > 判读口诀：**A/B/C/D/E/F 是「内容」，G 是「计数器」，H 是「后悔药」**。任何一项没读到，就不算「已核对」。
 >
@@ -55,7 +55,7 @@
 ## 2.5 控制面矩阵（「现在怎么和设备说话」——五条通道，逐条带判据）
 
 > 2026-11-19 实测现态：**USB-NCM SSH 通**（`root@192.168.7.1`，`uptime 1:56`、`systemd is-system-running=running`、`systemctl --failed` 空）。
-> 判据顺序固定：**先只读验活，再动手**；任何写操作走 `scripts/device-lock.sh` 串行。
+> 判据顺序固定：**先只读验活，再动手**；任何写操作走 `device/scripts/device-lock.sh` 串行。
 
 | # | 通道 | 用在什么时候 | 主机侧命令 | 判据 |
 |---|---|---|---|---|
@@ -75,8 +75,8 @@
 | Android | fastboot/EDL | `adb reboot bootloader` / `adb reboot edl` | 先 `adb devices` 确认是本机 |
 | 任意 | Linux（持久） | `fastboot -s $SN reboot`（走 `_b`，`slot-successful:b=yes`） | 回 Linux 后 45 s 内 gadget 必枚举（`lsusb \| grep 1d6b:0104`） |
 
-**设备侧「自检一条命令」**（只读，不连外网）：`bash scripts/zero-to-desktop-check.sh`（S5–S12 共 8 步，`--list` 机读）；
-**主机侧「资产自检」**：`bash scripts/linux-state-audit.sh --host`。
+**设备侧「自检一条命令」**（只读，不连外网）：`bash device/scripts/zero-to-desktop-check.sh`（S5–S12 共 8 步，`--list` 机读）；
+**主机侧「资产自检」**：`bash device/scripts/linux-state-audit.sh --host`。
 
 ---
 
@@ -103,7 +103,7 @@
 
 ```sh
 cd ~/y700-elden
-bash scripts/linux-state-audit.sh --host        # 逐项检查 A–H 的资产是否齐、sha 是否对
+bash device/scripts/linux-state-audit.sh --host        # 逐项检查 A–H 的资产是否齐、sha 是否对
 ```
 
 ### S1 只读取证（3 条通道，按现态选一条；**不许写**）
@@ -121,7 +121,7 @@ timeout -k 5 20 fastboot -s HA2EXB0E oem edl; sleep 6; lsusb | grep 05c6:9008
 然后 **对账**（这是本次事故里被跳过、代价最大的那一步）：
 
 ```sh
-python3 scripts/gpt-audit-tb322fc.py --dev <dump目录> --stock ~/文档/TB322FC_15.10.259
+python3 Android/scripts/gpt-audit-tb322fc.py --dev <dump目录> --stock ~/文档/TB322FC_15.10.259
 ```
 判读：`分区数/命名/属性字节` 与官方不同 = **GPT 非原厂**，在把这一项清掉之前，任何「镜像坏了/硬件坏了」的结论都无效。
 
@@ -143,7 +143,7 @@ adb devices | grep HA2EXB0E && adb -s HA2EXB0E reboot fastboot
 fastboot -s HA2EXB0E -w && fastboot -s HA2EXB0E reboot
 ```
 - **`-R` 是必须的**：同一台机的第二次 `qdl` 调用前，上一发默认会发 reset 把设备踢出 EDL ⇒ `SAHARA: failed to read request`。
-- **一条命令版**：`bash scripts/t2-stock-lun45.sh`（已把上述 ①②③ + reset + 120 s 轮询封好，日志落 `reports/artifacts/bl-stuck-20261118/flash/T2.log`；2026-11-17 用它的变体实际恢复成功）。
+- **一条命令版**：`bash Android/scripts/t2-stock-lun45.sh`（已把上述 ①②③ + reset + 120 s 轮询封好，日志落 `reports/artifacts/bl-stuck-20261118/flash/T2.log`；2026-11-17 用它的变体实际恢复成功）。
 - 期望：约 3 min 后 `adb devices` 出现 `HA2EXB0E device`，`getprop sys.boot_completed` = 1。
 - 失败分支：仍回 recovery ⇒ `fastboot -w` 再 reboot；仍落 fastboot ⇒ 回 S1，别猜硬件。
 - **这一步的意义**：把「未知状态」变成「逐字节原厂」，之后所有实验都有基线可退。
@@ -157,8 +157,8 @@ fastboot -s HA2EXB0E -w && fastboot -s HA2EXB0E reboot
 
 ```sh
 # 输入：旧 dump（例：本次 18:53 取的 gpt0-primary.bin，linux17 start=73277435 × 192 GiB、eldenesp start=123609088 × 512 MiB）
-python3 scripts/gpt-audit-tb322fc.py --dev <旧dump目录> --stock "$PKG" --luns 0   # 先看清原 start/size/名字
-python3 scripts/gpt-surgery-tb322fc.py add \
+python3 Android/scripts/gpt-audit-tb322fc.py --dev <旧dump目录> --stock "$PKG" --luns 0   # 先看清原 start/size/名字
+python3 Android/scripts/gpt-surgery-tb322fc.py add \
   --main "$PKG/gpt_main0.bin" --backup "$PKG/gpt_backup0.bin" \
   --part linux17:<start>:<nsectors> --part eldenesp:<start>:<nsectors> \
   --out-prefix "$BAK\/gpt_readd"      # 若脚本无 add 子命令：用 --linux-gib 同值 + 手校 start 与旧 dump 逐字段相等
@@ -171,10 +171,10 @@ mount /dev/disk/by-partlabel/linux17 /mnt/x && ls /mnt/x/usr/bin | head
 **(b) 数据已丢、要重建** —— 只有在这种情况下才新建分区 + 重装 rootfs（走 `RUNBOOK-BRINGUP/README.md` Phase 4，或从 Debian 基底重建 `rootfs/` overlay）：
 
 ```sh
-python3 scripts/gpt-surgery-tb322fc.py build \
+python3 Android/scripts/gpt-surgery-tb322fc.py build \
   --main "$BAK/gpt_main0.bin" --backup "$BAK/gpt_backup0.bin" \
   --out-prefix "$BAK/gpt_linux" --linux-gib 192 --esp-gib 0.5
-python3 scripts/gpt-surgery-tb322fc.py list --main "$BAK/gpt_linux_main0.bin"   # 记下 backup=<BLBA>
+python3 Android/scripts/gpt-surgery-tb322fc.py list --main "$BAK/gpt_linux_main0.bin"   # 记下 backup=<BLBA>
 ```
 
 - 必须**写主备双表**并重算 CRC（`slot-attr.py`/`gpt-surgery` 已处理）。
@@ -209,7 +209,7 @@ FAT32 + 现役件（台账 = `DEVICE/README.md` §1.1）：`/EFI/BOOT/BOOTAA64.E
 ```sh
 # 建根 = EDL 写 minbase ext4（ZERO-TO-DESKTOP S3）；无 tar 解包步骤
 # 模块：整套同 UTS 部署（脚本自动取当前 KV）
-bash scripts/deploy-modules.sh                      # 代替旧 `tar xzf out/modules-<UTS>.tar.gz` + depmod
+bash kernel/build/scripts/deploy-modules.sh                      # 代替旧 `tar xzf out/modules-<UTS>.tar.gz` + depmod
 # /boot 件 + 自编件 divert/hold
 cp out/boot-elden-vk192.img /mnt/new/boot/Image.tmp   # 实际按 manifest 的 kernel/dtb/initrd 组合
 scripts/phoc-install.sh                               # 自编件必须 divert + apt-mark hold（#654）
@@ -224,15 +224,15 @@ scripts/phoc-install.sh                               # 自编件必须 divert +
 
 ```sh
 # 只读先看（主备双表）：
-python3 scripts/slot-attr.py show --sn $SN
+python3 device/scripts/slot-attr.py show --sn $SN
 # 设备无 python3 ⇒ 由主机 dd 出 LUN4 主备 GPT → 打补丁 → 写回
-python3 scripts/slot-attr.py --image back4.bin mark-successful b     # 改两份表里的 byte[6]
+python3 device/scripts/slot-attr.py --image back4.bin mark-successful b     # 改两份表里的 byte[6]
 # 写完必须回读复核：主备 byte[6] 都含 0x40，且 `fastboot getvar slot-successful:b` = yes
 ```
 
 > **Linux→fastboot 软路径可用（更正 2026-11-24，PITFALLS `#712`）**：`ssh … 'sync; systemctl reboot --reboot-argument=bootloader'`
-> （systemd 257 起 reboot 位置参数被移除；老 root 用位置参数，`scripts/lib-soft-bootloader.sh` 自动探测）
-> 在无 vendor-reset 钩子的现役 vk192 上也进 fastboot（~21 s）⇒ 不再需要手工按键；唯一实现 = `scripts/lib-soft-bootloader.sh`。
+> （systemd 257 起 reboot 位置参数被移除；老 root 用位置参数，`device/scripts/lib-soft-bootloader.sh` 自动探测）
+> 在无 vendor-reset 钩子的现役 vk192 上也进 fastboot（~21 s）⇒ 不再需要手工按键；唯一实现 = `device/scripts/lib-soft-bootloader.sh`。
 > `#690` 旧结论（无钩子 ⇒ 软路径不成立）仅保留为静态事实，已不作动作判据。
 
 ### S8 冷起 + 验收
@@ -271,7 +271,7 @@ adb -s HA2EXB0E reboot fastboot && fastboot -s HA2EXB0E -w && fastboot -s HA2EXB
 ## 5. 台账与快照（每次变更都做，30 s）
 
 ```sh
-bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M).tsv
+bash device/scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M).tsv
 ```
 快照含：设备态（adb/fastboot/EDL）、8 项的存在性 + sha、GPT 与官方差异摘要、槽属性、电池。
 变更后立刻再拍一份，`diff` 两份快照 = 本次到底改了什么（取代「凭记忆复述」）。
@@ -312,7 +312,7 @@ bash scripts/linux-state-audit.sh --snapshot versions/state-$(date +%Y%m%d-%H%M)
 
 - **rootfs 无全量归档**（唯一硬缺口）：`F` 项的恢复依赖设备上 `linux17` 分区本体；一旦该分区的数据被真正覆盖（写 super/userdata 落到该 LBA 区间），只能重装。
   ⇒ 两次铁律：① **任何会落刀到 `linux17` 的写操作前，先确认它的 start/size 台账**；② 每次改 GPT 后立刻把新的 LUN0 dump 归入 `backup/<SN>-16+512/` 并更新 `SHA256SUMS`。
-- S3 的「EDL 直写 GPT」已完成主机侧自动化：`scripts/linux-gpt-apply.sh --gpt <main> --backup <backup>`
+- S3 的「EDL 直写 GPT」已完成主机侧自动化：`device/scripts/linux-gpt-apply.sh --gpt <main> --backup <backup>`
   从主表头取 `alt_lba` 算 `backup_lba`，**写前校验双表 header/entries CRC、互指、entries 一致**，写主备双表后读回逐字节对账；
   默认即 dry-run，`--dry-run` 可显式写。**未上机**（设备不在线）；判据 = 真机一次写表读回 sha 相等。
 - S5 ESP 组装已自动化：`scripts/esp-apply.sh --esp-dir <dir> --gpt <LUN0 主表 dump>`

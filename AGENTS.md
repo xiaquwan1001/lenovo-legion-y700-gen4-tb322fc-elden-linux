@@ -1,9 +1,10 @@
 ## 仓库布局（按主题分仓，2026-12-21）
 
-根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `device/` `kernel/` `uefi/` `Android/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/`。
+根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `device/` `kernel/` `uefi/` `Android/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/` `upstream/`。
 每个主题内约定：`patches/`（补丁与备料）、`drafts/`（草稿/上游未定稿）、`scripts/`（脚本）、`reports/`（报告）、`pitfalls/`（踩坑）、`archive/`（归档），按需另有 `versions/` `reference/`。
 
-- **设备文档**：入口 `git ls-files 'device/docs/*'`（设备/分区/槽位、资源、上机手册）。
+- **设备文档**：入口 `git ls-files 'device/docs/*'`（设备/分区/槽位、资源、上机手册）；`device/` 只留设备控制/取证/根镜像构建面，跨主题报告/脚本已归各主题。
+- **上游跟进闭环**：`upstream/`（`upstream/README.md`；扫描 `upstream/scripts/upstream-watch.py`、退役棘轮 `upstream/scripts/upstream-retire-check.py`、台账 `upstream/versions/*.tsv`）。
 - **脚本落点**：通用设备/构建/刷写脚本 = `device/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`；UEFI/引导链脚本 = `uefi/scripts/`。
 - **内核补丁**：`kernel/<子系统>/patches/`（上游系列备料见 `kernel/<子系统>/drafts/`；投递规则复核 `git log -5 -- kernel/upstream/README.md`）。
 - **踩坑**：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`，索引 `git log -3 -- device/pitfalls/PITFALLS-INDEX.md`。
@@ -16,6 +17,7 @@
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）；QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。
 - **能力缺口默认上游化**：默认 = 查上游是否已有人在做 + **尝试提 PR/MR/issue**，并把缺口登记；本机规避只作「合入前临时手段」，**不得替代立项**。
 - **上游发信**：① 披露 AI 辅助；② 每条论断附可复现证据；③ 逐条回应 reviewer 不说套话；机器检查 `kernel/upstream/scripts/msg-style-check.py`。真正发出内核补丁/上游信件前须经用户二次核对（`kernel/upstream/scripts/send-approval.sh`）。
+- **脚本硬编码**：新增/改写脚本用 `$(dirname "$0")`/仓根派生路径与环境变量（`ELDEN_SERIAL`、`TAB`、`SAMSUNG_MOUNT`/`L2_DIR`、`DEV_USER` 等）覆盖，不写死个人家目录、用户名、单机序列号。
 
 ## 项目记忆（只留「违反即事故」的一行判据）
 

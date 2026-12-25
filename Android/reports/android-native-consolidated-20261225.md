@@ -11,7 +11,7 @@
 
 1. **路线**：2026-11-28 用户裁定「Waydroid 收益低 → 冷备」、G2 主路线 = **droidloom**（应用兼容线）；原生 a 槽 ZUXOS 作为**备选/生产基线**一直保留。12-20 定的 6 候选里 C4（原厂 `rawprogram`/`patch0` + `fastboot -w`）**永久禁止**。12-25 a 槽在设备上实测进桌面（`sys.boot_completed=1`、slot `_a`）——原生路线获得一次有读数的成功。[文证 R25 §3.5；`A/android-compat-route-decision-20261128.md`；`R/route-plan-20261220-zuxos.md` §2]
 2. **a 槽起不来的根因不是单点，是一条分层链**（每层都有独立证据）：GPT 改名/type GUID 摆位 → `boot_a` 槽属性 unbootable → `metadata` 根 inode 损坏 → 原厂 `vbmeta_system` hashtree 尺寸不匹配（`-E2BIG`）→ 原厂 `ondevicepersonalization.capex` 损坏（zygote `NoClassDefFoundError`）→ **super LP extents 写错（12-25 才钉死：`system_a` 是 15 段非连续 extents，旧 E-I 的 r3/r4 写到了 `system_ext_a`）** → 进 recovery 后 `/data` 状态不一致（Factory data reset）。
-3. **super 内写块必须按 LP extents**，不能假设连续 LBA。写 super 前先解析 `/dev/disk/by-partlabel/super` 的 LP geometry/metadata（`device/scripts/android-lpdump.py` 同格式），写后必须用**真实 extents 映射**挂载验证，不能用连续 dm-linear 自证。[R25 §3.3-3.4, §4.1]
+3. **super 内写块必须按 LP extents**，不能假设连续 LBA。写 super 前先解析 `/dev/disk/by-partlabel/super` 的 LP geometry/metadata（`Android/scripts/android-lpdump.py` 同格式），写后必须用**真实 extents 映射**挂载验证，不能用连续 dm-linear 自证。[R25 §3.3-3.4, §4.1]
 4. **槽切换**：历史两次砖都来自 `fastboot --set-active` 半完成/重复/中断；但 12-25 实测**手改 LUN4 GPT 或只改 active 位不生效**（ABL 报 `Boot lun: 2 and BootableSlot: _a do not match`），**正确方式 = 单发 `fastboot --set-active=a`（会搬 type GUID 并把 boot LUN 2→1）+ 读回 `current-slot`**。这与 12-20 route-plan C0「禁用 `--set-active`」的写法相左，按 R25 实测为准。[R25 §2.1；`R/route-plan-20261220-zuxos.md` §2.3]
 5. **写盘工具坑（AGENTS.md 硬断言）**：
    - **禁止对归档 `.img` 原地跑 `fsck.f2fs -l`**（该工具 1.16 的 `-l` 会改写镜像）。两次实证：12-18 `metadata_stock.img` 被改成 `8024c326…`（原厂 `a735fbc7…`），且与 `out/android-min-avb-20261118/metadata.img` 硬链接同 inode 同被改坏；12-25 `pre/metadata.img` 与 `post-eh/metadata-9d4feed6.img` 各被 `-l` 改写 4 字节（offset 1032/1036、checkpoint 副本 5128/5132）。`dump.f2fs` 同样会写它 dump 的镜像。只读检查先复制副本。[`R/android-aslot-process-regression-20261218.md` §2.3；R25 §4.2；`A/artifacts/android-a-slot-forensics-20261121/README.md`]
@@ -93,7 +93,7 @@
 ## 4. super / 逻辑分区（LP）
 
 - 格式与工具链：`super` 22 GiB 容器，`lpmake/lpunpack` 往返验证过（`~/bin/`）；super 分片 `super_1..8` 的封装/空洞/精简额度研究见 `A/android-super-format-20261118.md`；包内 3 个候选 super 指纹：v1 `67ff7604…`、v3 `c6278f8e…`、原厂 `12c35980…`（原厂拼装件 sha `0c1b7963…`）。[`A/artifacts/android-a-slot-forensics-20261121/README.md`；`R/android-clean-boot-route-20261219.md` §1.2]
-- **写 super 内任意块前先解析 LP geometry/metadata**，算出逻辑块的真实物理 LBA（`device/scripts/android-lpdump.py` 同格式）；写后用**真实 extents** 映射挂载验证（不能用连续 dm-linear 自证）。12-25 的 15 段 extents 与旧脚本连续写法的对比见 R25 §3.3。[R25 §4.1]
+- **写 super 内任意块前先解析 LP geometry/metadata**，算出逻辑块的真实物理 LBA（`Android/scripts/android-lpdump.py` 同格式）；写后用**真实 extents** 映射挂载验证（不能用连续 dm-linear 自证）。12-25 的 15 段 extents 与旧脚本连续写法的对比见 R25 §3.3。[R25 §4.1]
 - **debug adb 补丁 5 块**（20 KiB）：`system_a` LBA `490538`、`490539`（build.prop：`ro.adb.secure`、`ro.debuggable`/`ro.force.debuggable`）；`vendor_a` LBA `3351335`、`3351337`（build.prop）、`3422683`（`init.qcom.usb.rc` `on boot` 强制 `sys.usb.config adb`）。12-25 后 `system_a` 两块已回退原厂，`vendor_a` 3 块暂留。[R25 §1、§3.6、§6.1；`R/android-clean-boot-route-20261219.md` §2.2]
 - **`metadata` 变更史**：`df4843e3…`（r121 前）→ `a4a7b81a…`（r121 a 槽启动写坏，根 inode 0）→ 原厂重建 `a735fbc7…`/`29b7be67…` → `0aa4d38c…`（12-18 后被格式化/双清）→ 12-25 `pre/metadata.img`（注意被 `fsck.f2fs -l` 改过又还原）。[`R/android-aslot-rawdump-rootcause-20261218.md` §0；`R/android-clean-boot-route-20261219.md` §1.2；R25 §4.2]
 
@@ -116,7 +116,7 @@
 
 - **AVB 链**：原厂 `vbmeta_a`（`55929c15…`，Flags=0，verity on）配原厂 `vbmeta_system_a`（`910e013b…`）时，hashtree 按完整 11.25 GiB `system` 计算，遇到 slim/异尺寸 `system_a`（5296 MiB）会 `verity: Hash device is too small (-E2BIG)`；自签 `vbmeta_a`（`419e01ac…`，Flags=1）使 `ro.boot.veritymode=disabled`，可绕开尺寸不匹配（与 11-18 两发成功一致）。[`R/android-aslot-rawdump-rootcause-20261218.md` §0-1]
 - **去预装/精简边界**：逻辑字节口径释放 6.53 GiB vs `debugfs` 实回收 6.24 GiB（`A/android-min-avb-facts-20261118.md` §0）；v2 为不出件中间方案，v3 为最终 slim 形态（`A/android-slim-v2-20261119.md`、`A/android-slim-v3-20261119.md`）。
-- **KSU 套件**：`out/android-root-20261119/`（`vbmeta_a_root.img` `5d93ba43…`、`init_boot_ksu.img` `e30ce75d…`，`sha256sum -c SHA256SUMS` 8/8 OK，`avbtool verify_image` OK）；`init_boot` 相对 stock 只多 `init.real` + `kernelsu.ko`（init 换壳）。造件报告 `A/android-ksu-avb-20261119.md`；刷写入口 `device/scripts/android-ksu-flash.sh`（默认 dry-run，含 GPT 护栏）。[`R/android-aslot-root-r121-20261217.md` §0；`R/android-boot-recovery-r127-20261217.md` F8]
+- **KSU 套件**：`out/android-root-20261119/`（`vbmeta_a_root.img` `5d93ba43…`、`init_boot_ksu.img` `e30ce75d…`，`sha256sum -c SHA256SUMS` 8/8 OK，`avbtool verify_image` OK）；`init_boot` 相对 stock 只多 `init.real` + `kernelsu.ko`（init 换壳）。造件报告 `A/android-ksu-avb-20261119.md`；刷写入口 `Android/scripts/android-ksu-flash.sh`（默认 dry-run，含 GPT 护栏）。[`R/android-aslot-root-r121-20261217.md` §0；`R/android-boot-recovery-r127-20261217.md` F8]
 - **KSU root 上机结果**：r121 刷入 `vbmeta_a_root` + `init_boot_ksu` 后 a 槽只到 recovery，`adb shell`/`su` 不可用 ⇒ **R1/R2 从未执行**；12-21 手册未执行；**「KSU 能否在 a 槽 ZUXOS 上拿到 root」[未证实]**（需在已进桌面的 12-25 状态上重新评估，且手册前提已变）。[`R/android-aslot-root-r121-20261217.md` §0；`A/android-root-wechat-20261221/RUNBOOK.md` §0]
 
 ---

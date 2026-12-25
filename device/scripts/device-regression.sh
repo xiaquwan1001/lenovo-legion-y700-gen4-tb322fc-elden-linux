@@ -38,7 +38,7 @@
 #   9  lock-state   `device-ctl lock-state` 的 state=                             yes/no = PASS；
 #                  unknown = SKIP（本机 greeter 态 LockedHint 不可信，
 #                  见 device/archive/20261219-reports-old/gtk4-row-activation-automation-20261130.md §2.1.1）
-#  10  ui-row       `device/scripts/gtk4-row-probe.sh --row 蓝牙`（仅 --ui）              rc=0；不跑时 SKIP
+#  10  ui-row       `phosh/scripts/gtk4-row-probe.sh --row 蓝牙`（仅 --ui）              rc=0；不跑时 SKIP
 #
 # 输出：每项一行 `[PASS]/[FAIL]/[SKIP] name  detail`，末尾 `== N PASS / M FAIL / K SKIP ==`；
 #       每项原始输出落 device/out/device-regression/<ts>/<name>.log，截图落同目录 grab.png。
@@ -54,7 +54,7 @@ set -uo pipefail
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
-ROW_PROBE=${GTK4_ROW_PROBE:-$ROOT/device/scripts/gtk4-row-probe.sh}
+ROW_PROBE=${GTK4_ROW_PROBE:-$ROOT/phosh/scripts/gtk4-row-probe.sh}
 SELFTEST=${DEVICE_REGRESSION_SELFTEST:-$ROOT/device/scripts/device-regression-selftest.sh}
 RUNROOT=${DEVICE_REGRESSION_OUT:-$ROOT/device/out/device-regression}
 
@@ -494,7 +494,7 @@ run_all "${SEL[@]}" || rc=$?
 if [ "$WITH_UI" = 0 ] && [ "$rc" != 3 ]; then
 	CUR=ui-row
 	LOG=$LOGDIR/ui-row.log
-	printf '%s\n' '未跑：--ui 才跑（会开 cc、约 1–2 分钟；判据 = device/scripts/gtk4-row-probe.sh --row 蓝牙 的 rc）' >"$LOG"
+	printf '%s\n' '未跑：--ui 才跑（会开 cc、约 1–2 分钟；判据 = phosh/scripts/gtk4-row-probe.sh --row 蓝牙 的 rc）' >"$LOG"
 	record ui-row SKIP "未跑（--ui 才跑；会开 cc、约 1–2 分钟）"
 fi
 

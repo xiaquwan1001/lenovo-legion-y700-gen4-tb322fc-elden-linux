@@ -1,2 +1,0 @@
-b false
-Call failed: 在路径 org.freedesktop.ScreenSaver 的对象上没有“/org/gnome/ScreenSaver”接口

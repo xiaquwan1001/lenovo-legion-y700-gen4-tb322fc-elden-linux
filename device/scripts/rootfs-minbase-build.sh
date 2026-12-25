@@ -27,7 +27,7 @@ export SKIP_DESKTOP=1
 export GATE_MIN=1
 export IMG_MIB=${IMG_MIB:-6144}            # 6 GiB：装得下 1.8 G 模块 + 44 M 固件 + base；设备上再 resize2fs
 export OUT=${OUT:-$ROOT/device/out}
-export SSH_PUB=${SSH_PUB:-/home/xuqianhui/.ssh/id_rsa.pub}
+export SSH_PUB=${SSH_PUB:-$HOME/.ssh/id_rsa.pub}
 export LOG=${LOG:-/tmp/elden-minbase-build.log}
 
 exec bash "$ROOT/device/rootfs/debian/build-rootfs.sh" "$@"

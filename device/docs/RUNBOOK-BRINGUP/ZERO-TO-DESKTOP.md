@@ -49,7 +49,7 @@ S12 GPU（可跳过但有代价）    →  Mesa 26.1.6（trixie-backports）= Ad
 ```sh
 cd ~/y700-elden
 export SN=HA2EXB0E BLK=/dev/sda          # 另一单元改 SN；容量相关值一律现读 GPT
-bash scripts/linux-state-audit.sh --host  # A–H 资产齐不齐、sha 对不对
+bash device/scripts/linux-state-audit.sh --host  # A–H 资产齐不齐、sha 对不对
 pi-sudo probe                            # 免密特权通道自检（apt/ip/service 白名单）
 ```
 
@@ -78,11 +78,11 @@ timeout -k 5 20 fastboot -s $SN oem edl; sleep 6; lsusb | grep 05c6:9008   # 进
 
 ```sh
 # 只读：LUN0/LUN4 主备表
-python3 scripts/slot-attr.py show --sn $SN         # 槽属性（双表对比）
-python3 scripts/gpt-audit-tb322fc.py --dev <dump> --stock ~/文档/TB322FC_15.10.259
+python3 device/scripts/slot-attr.py show --sn $SN         # 槽属性（双表对比）
+python3 Android/scripts/gpt-audit-tb322fc.py --dev <dump> --stock ~/文档/TB322FC_15.10.259
 # 写前必做：快照 + 校验（P0-5）
-python3 scripts/gpt-preflight.py snapshot --lun 0 --out /tmp/pre-write-snapshot.json
-python3 scripts/gpt-preflight.py compare  --snapshot /tmp/pre-write-snapshot.json --new /tmp/gpt-new.bin
+python3 Android/scripts/gpt-preflight.py snapshot --lun 0 --out /tmp/pre-write-snapshot.json
+python3 Android/scripts/gpt-preflight.py compare  --snapshot /tmp/pre-write-snapshot.json --new /tmp/gpt-new.bin
 ```
 - 今天用的手术表：`linux17` **193 GiB @LBA 73277435**、`userdata` 256.7 GiB；**安卓侧分区一个不动**
   （`super`/`vbmeta_system`/`metadata`/`rawdump`/`pstoredump` 保留）⇒ 安卓实验面随时可回。
@@ -108,7 +108,7 @@ timeout -k 5 1800 ~/edl/qdl/build/qdl sha256 $BLK/73277435+12582912
 ### S4 启动件：boot.img 重打 → 刷 boot_b
 
 ```sh
-bash scripts/build-boot.sh --kernel <Image> --dtb <elden.dtb> --ramdisk <rd> \
+bash device/scripts/build-boot.sh --kernel <Image> --dtb <elden.dtb> --ramdisk <rd> \
      --cmdline "… elden_root=LABEL=linux …" --out out/boot-elden-<tag>.img
 # 重打链可信性判据（强证据）：同输入重打 == 原件逐字节（本次 bdf47f5f… == vk192）
 timeout -k 5 60 fastboot -s $SN flash boot_b out/boot-elden-<tag>.img
@@ -116,7 +116,7 @@ timeout -k 5 60 fastboot -s $SN getvar slot-successful:b
 ```
 - 零写盘试发：`fastboot boot <img>`（RAM 起，不落盘）；写盘后一定要 `qdl sha256 4/…` 或读回比。
 - 失败形态：`fastboot boot` 落回 fastboot 而无串口/背光闪 ⇒ **不能**判「镜像是坏的」——
-  先按 `scripts/build-boot.sh` 正规重打（手工改尾部 DTB 会被 ABL 拒，见 `TASKS/sessions/2026-11-19-显示nodp实验与RAM路径复核.md`）。
+  先按 `device/scripts/build-boot.sh` 正规重打（手工改尾部 DTB 会被 ABL 拒，见 `TASKS/sessions/2026-11-19-显示nodp实验与RAM路径复核.md`）。
 
 ### S5 起机判据（别再说「设备坏了」）
 
@@ -185,18 +185,18 @@ ssh root@192.168.7.1 'blockdev --getsize64 /dev/sda17; resize2fs /dev/sda17; df 
 ### S10 日用基线（包 + 配置，两件套）
 
 ```sh
-bash scripts/mobian-daily-baseline.sh --check   # 先看缺什么
-bash scripts/mobian-daily-baseline.sh           # 装 P0+P1（49 包）+ 配置
+bash device/scripts/mobian-daily-baseline.sh --check   # 先看缺什么
+bash device/scripts/mobian-daily-baseline.sh           # 装 P0+P1（49 包）+ 配置
 ```
 - 表：`rootfs/debian/daily-baseline.tsv`（P0/P1 装、P2 只登记）；配置：`rootfs/debian/daily-baseline.sh`
   （sudo NOPASSWD / locale zh_CN / 字体 / fcitx5 unit / zram 门 / GPU devfreq）。
 - 判据：`--check` 尾行 `MISS=0`。本次首跑 `MISS=21 → MISS=1`（唯一剩项 = 桌面用户不存在，由 S11 建）。
 
-### S11 桌面壳：`scripts/deploy-desktop-shell.sh`（本次新增，幂等 + `--check`）
+### S11 桌面壳：`phosh/scripts/deploy-desktop-shell.sh`（本次新增，幂等 + `--check`）
 
 ```sh
-bash scripts/deploy-desktop-shell.sh --check   # 只报告
-bash scripts/deploy-desktop-shell.sh           # 收敛到「有桌面」
+bash phosh/scripts/deploy-desktop-shell.sh --check   # 只报告
+bash phosh/scripts/deploy-desktop-shell.sh           # 收敛到「有桌面」
 ```
 它按顺序保证（每条都有 `ok/MISS/FIX` 行）：
 
@@ -270,11 +270,11 @@ pi-sudo ip-addr add 192.168.7.3/24 dev enx021e5eede102
 # 3) 验活
 timeout -k 5 20 ssh -o StrictHostKeyChecking=no root@192.168.7.1 'uname -r; ps -p1 -o comm=; date -u'
 # 4) 链路自检（S5–S12 一条命令：起机/显示/网络/时钟/扩容/基线/桌面/GPU，只读）
-bash scripts/zero-to-desktop-check.sh          # 加 --dry-run 可先看它要跑什么
+bash device/scripts/zero-to-desktop-check.sh          # 加 --dry-run 可先看它要跑什么
 # 5) 有缺就收敛（先基线再桌面）
-bash scripts/mobian-daily-baseline.sh && bash scripts/deploy-desktop-shell.sh
+bash device/scripts/mobian-daily-baseline.sh && bash phosh/scripts/deploy-desktop-shell.sh
 # 6) 截图目视（非黑底转圈 = 桌面壳活着）
-TS=$(date +%Y%m%d-%H%M%S); scripts/device-ctl grab "out/zero-to-desktop-$TS.png"
+TS=$(date +%Y%m%d-%H%M%S); device/scripts/device-ctl grab "out/zero-to-desktop-$TS.png"
 #    ★grab 成功 ≠ 非黑底转圈：字节数只是代理量（黑底转圈 ~33 KB 与正常 60–97 KB 有重叠区），
 #      PNG 仍需人看（顶栏/内容是否出来）。
 ```
@@ -303,8 +303,8 @@ TS=$(date +%Y%m%d-%H%M%S); scripts/device-ctl grab "out/zero-to-desktop-$TS.png"
 | boot_b 件 sha | `740d431b…` | 同上；重打链对照 `out/boot-elden-test-ctrl.img` = `bdf47f5f…` |
 | 显示真因 = 缺 udev | DPU/DSI/DP/GPU 全 bound、fb0 1904×3040 | `TASKS/sessions/2026-11-19-显示修复=minbase缺udev.md` |
 | 根扩容 | 6.25 GB → 190 GiB（50593792 块） | 本会话命令输出 |
-| 日用基线 | 49 包、`MISS=21 → 1` | `scripts/mobian-daily-baseline.sh` 输出 |
-| 桌面壳 | greetd active + 3 进程 + 截图 78–141 KB | `scripts/deploy-desktop-shell.sh` 输出、`/tmp/desk-y700.png` |
+| 日用基线 | 49 包、`MISS=21 → 1` | `device/scripts/mobian-daily-baseline.sh` 输出 |
+| 桌面壳 | greetd active + 3 进程 + 截图 78–141 KB | `phosh/scripts/deploy-desktop-shell.sh` 输出、`/tmp/desk-y700.png` |
 | 时钟修复 | `chronyd -q` step 18955589 s；冷起模拟通过 | `/run/time-sync.log`（tries=0 ntp_ok=0） |
 | GPU | `Adreno (TM) 830` / Mesa 26.1.6 / glmark2 2594 | `eglinfo`、`glmark2-es2-wayland` 输出 |
 | 软合成负档 | phoc `fd_pipe_new2 unsupported GPU id 0x0` | `journalctl -t phoc` |

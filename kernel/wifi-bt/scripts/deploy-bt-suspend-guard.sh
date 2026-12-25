@@ -3,7 +3,7 @@
 #
 # 背景（2026-10-21，T9 实测）：WCN7850 固件下载 ~23 s >> hci_qca 的
 # FW_DOWNLOAD_TIMEOUT 3 s ⇒ 命中下载窗口的 suspend 会在 3.5 s 被 -110 弹出。
-# 钩子 = elogind system-sleep pre/post（源 device/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard）。
+# 钩子 = elogind system-sleep pre/post（源 kernel/wifi-bt/scripts/50-elden-bt-guard）。
 #
 # 用法：
 #   kernel/wifi-bt/scripts/deploy-bt-suspend-guard.sh            # 部署 + 自检
@@ -18,7 +18,7 @@
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 DEV=${DEV:-root@192.168.7.1}
-SRC=$ROOT/device/rootfs/persistent-overlay/usr-libexec-elogind-system-sleep/50-elden-bt-guard
+SRC=$ROOT/kernel/wifi-bt/scripts/50-elden-bt-guard
 DST=/usr/libexec/elogind/system-sleep/50-elden-bt-guard
 MODE=deploy
 for a in "$@"; do

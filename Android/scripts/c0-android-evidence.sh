@@ -9,8 +9,8 @@
 # 输出：device/backup/<SN>-<容量档>/c0-baseline/（设备专属，git 不纳管）
 #
 # 用法:
-#   device/scripts/c0-android-evidence.sh              # 自动探测设备
-#   device/scripts/c0-android-evidence.sh HA2ABH62     # 指定 serial
+#   Android/scripts/c0-android-evidence.sh              # 自动探测设备
+#   Android/scripts/c0-android-evidence.sh HA2ABH62     # 指定 serial
 #
 # 不自动化的部分（需人工，见脚本末尾提示）：目标 App 关键流程录屏、传感器 30 s CSV。
 set -uo pipefail

@@ -2,7 +2,7 @@
 
 > lane A（r108）· 对象 `root@192.168.7.1`（elden / TB322FC，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06`）
 > 上位：`reports/reboot-investigation-20261214.md`、`reports/reboot-investigation-20261215.md`、`-b.md`、`reports/reboot-investigation-hub-20261215.md`、`TASKS/next/T134.md`
-> **边界：全程只读**（`scripts/device-lock.sh -w 600` 持锁 + `timeout -k` + 只读 ssh / 只读宿主 journal 与 `/var/log/elden-serial`；零写盘、不 launch、不重启、不改系统；未碰他人机 `10AF5J0FHQ0039G`/`MDX5T20730009849`）。
+> **边界：全程只读**（`device/scripts/device-lock.sh -w 600` 持锁 + `timeout -k` + 只读 ssh / 只读宿主 journal 与 `/var/log/elden-serial`；零写盘、不 launch、不重启、不改系统；未碰他人机 `10AF5J0FHQ0039G`/`MDX5T20730009849`）。
 > 写面：本报告 + `out/reboot-r108-correlation/**` + `reports/artifacts/reboot-r108-correlation/**` + `reports/artifacts/r108/RESET-CORR/receipt.md`。
 > 时区：全篇 CST(+0800)。设备 RTC 无电池 ⇒ 绝对时刻以 **NTP 后墙钟 + `up=`/`btime`** 互校（同前报口径）；`journalctl --list-boots` 的 FIRST 列有假首条，本报告不使用。
 

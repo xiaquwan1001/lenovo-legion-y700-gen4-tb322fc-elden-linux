@@ -4,7 +4,7 @@
 > **⚠ 设备状态被改过（刷回安卓 / 卡 BL / 半刷坏）要重建 Linux 时，先读** **`LINUX-STATE-REPRO.md`**（8 项状态清单 + S0–S9 + 卡 BL 误判防护 + 反向回 Android），再回本文件查细节。
 > 本文件 = **首次上机全流程**（Phase −1…6，假设未动过的新机）；两者不重复：本文件讲「怎么装」，那篇讲「怎么把装好的状态复现回来」。
 > **要精简分区表 / 只要最小 Debian（无桌面）时**，另读 **`GPT-MINIMAL-DESIGN.md`**（LUN0 18→10 项、单 `linux` 472 GiB、刷机件清单、P0–P5 实验计划）。
-> **要从 EDL/fastboot 一路到「可用桌面」并逐环溯源时，读 `ZERO-TO-DESKTOP.md`**（2026-11-19 实测版：S1–S12 每步命令/判据/失败形态/回退 + 一页速查；驱动脚本 `scripts/deploy-desktop-shell.sh`）。
+> **要从 EDL/fastboot 一路到「可用桌面」并逐环溯源时，读 `ZERO-TO-DESKTOP.md`**（2026-11-19 实测版：S1–S12 每步命令/判据/失败形态/回退 + 一页速查；驱动脚本 `phosh/scripts/deploy-desktop-shell.sh`）。
 > 该链路的**静态回归门** = `scripts/doctor/22-desktop-chain.py`（check-doctor §22：链件语法 / 坑号锚点 / 手册步连续 / 删包必拒自检），交付与负向验证见 `../archive/20261219-reports-old/desktop-chain-gate-20261119.md`。
 
 > 本角度文件夹的策展 SSOT（`README.md`）；`sessions/` 存以会话为单位的进度。标准见 `INDEX.md` §2。
@@ -27,7 +27,7 @@
 | BL 锁 | 解锁状态 | `adb shell getprop ro.boot.flash.locked` | U1=0、**U2=0**（两台均已 unlocked）→ **§0.5 对 U1/U2 均跳过** |
 | `BLK` | LUN0 设备 | 主线内 `ls /dev/sd*` | 通常 `/dev/sda` |
 | `SECTOR` | 扇区 | `blockdev --getss $BLK` | 4096 |
-| `BACKUP_LBA` | 备份表起始 LBA | `scripts/gpt-dump.sh` 打印 | U1=`61390847`；**其他单元必须现 dump** |
+| `BACKUP_LBA` | 备份表起始 LBA | `Android/scripts/gpt-dump.sh` 打印 | U1=`61390847`；**其他单元必须现 dump** |
 | `LINUX_GIB` | Linux 分区大小 | **不预设固定值**：按 `../DEVICE/README.md` §3 体量估算表定，**一次给足** | 值域见 `../DEVICE/README.md` §3.2 |
 | `BAK` | 备份目录 | 命名规范见 `../DEVICE/README.md` §2.5 | `backup/${SN}-${CAP}/` |
 
@@ -48,12 +48,7 @@ export BAK="backup/${SN}-${CAP}"; mkdir -p "$BAK"
 
 | 资产 | 路径 | 说明 |
 |---|---|---|
-| **RAM 版内核**（首次 bring-up / 手术用） | `out/boot-elden-vk40-ram.img` | ⛔ 作废（Alpine 期件，已不在盘）；现役可取 `out/boot-elden-vk192.img` |
-| **持久版内核**（手术后用） | `out/boot-elden-vk40.img` | ⛔ 作废（同上，且 cmdline 为 `LABEL=linux17`）；现役 `bootslot-b/boot_b-minbase-labellinux-20261119.img` |
-| **b 槽直启包** | `bootslot-b/{boot_b_vk40-ram.img, boot_b_vk40.img, dtbo_b.img, vbmeta_b_flags3.img}` | ⛔ `boot_b_vk40*` 作废；`dtbo_b.img`/`vbmeta_b_flags3.img` 仍在盘可用 |
-| **全模块包** | `out/modules-7.2.0-debug-gba28ec16f01f-dirty.tar.gz` | ⛔ 作废（不在盘，且 7.2.0 vermagic ≠ 现役 UTS）；改用 `scripts/deploy-modules.sh` |
 | **相机模块包** | `out/camera-modules-*.tar.gz` | 20 个（外科部署用；2026-11-05 实测目录不在盘，可用时以 `ls` 为准） |
-| **持久 rootfs 归档** | `env-pass/backup-20261002/linux17-rootfs-20261002.tar.gz` | ⛔ 作废（Alpine 期件，已不在盘；恢复链 = minbase + `resize2fs`，见 `LINUX-STATE-REPRO.md`） |
 | **Waydroid Mesa** | `~/mesa-out/mesa-vendor-26.1.8_waydroid_arm64_only.tar.gz` | 已校验 |
 | **EDL 救砖** | `~/edl/qdl/build/qdl` + `~/下载/tb322fc/xbl_s_devprg_ns.melf` | 仅备用 |
 
@@ -95,7 +90,7 @@ nmcli connection add type ethernet ifname enx021e5eede102 con-name elden-usb-gad
      ≤ 1.1.11.073 / .076   → 解锁命令存在 → 跳到 3
      1.1.11.120            → ⛔ TRAP（显示成功但回滚）→ 先降级
      1.5.x（229/259/C16）   → 通道被堵 → 先降级           ← U2 本次即此路
-1) 拍 locked 基线   scripts/bl-preunlock-evidence.sh <SN>   ← 擦机前唯一机会（Widevine L1 等）
+1) 拍 locked 基线   device/scripts/bl-preunlock-evidence.sh <SN>   ← 擦机前唯一机会（Widevine L1 等）
 2) 全量降级 1.1.11.073（用户操作 LTBox Simple Flasher，或 qdl 全 LUN）
      ★ 必须含 GPT（只写内容 = 版本布局错配→卡 logo）；只用 lolinet/官方包（4PDA 改包改 SN/bootload_sn，变砖）
      ★ Gen4 无 rollback-index 保护 ⇒ 降级安全；包在 ~/文档/TB322FU_ZUXOS_1.1.11.073/image/
@@ -126,7 +121,7 @@ nmcli connection add type ethernet ifname enx021e5eede102 con-name elden-usb-gad
 | **A 自造解锁 blob** | 模板改字段：**A1** `0x2048` 写 `ro.serialno`（三代工具箱原法）· **A2** 改 `Bootloader_SN Part1+Part2`（= 本机 `ro.boot.bootload_sn` 两段 32 hex；本技能早前记录法，见 `PITFALLS` #83） | 零成本、失败不改设备状态；**四代 1.5.x 已实测无效**（ABL 换 key + 高固件不开放解锁命令） | ⛔ **已判死**（仅对 ≤1.1.11.073 或三代机有意义） |
 | **A3 第三方签名 blob** | `backup/HA2EXB0E-16+512/sn-neko-zuxos.img`（356 B，`lenovobl.neko.ink` 选 **ZUX OS** + 本机 64 位 `Bootloader_SN`）→ `flash unlock` → `oem unlock` | 结构自洽、SN 绑定正确，但 **2026-10-03 实测 `oem unlock` 在 259 上被拒**（离线 18 组合验签全败 ⇒ 四代 ABL 换 key）。取证 §5 | ⛔ **已判死**（不再买/不再求） |
 | **B 官网 `sn.img`** | 见 ② | 要账号/大陆邮箱/审核；1 号·年 3 台；**与 A3 同一道门 ⇒ 1.5.x 上同样无用** | ⚪ 仅旧固件（≤.073/.076）才值得申请 |
-| **C 不解锁，走 EDL** | `~/edl/qdl/build/qdl` + `xbl_s_devprg_ns.melf`（`fastboot oem edl` 进 9008） | 写分区/写 GPT 不受 lock 位限制；AVB 用 testkey 自签即被接受。**管线已就绪**：`scripts/build-locked-chain.sh`（从本单元 stock dump 自动读参数 → testkey 重打全链：vbmeta_b 顶层 2597c218 + chain boot:3 + recovery:1/vbmeta_system:2 原样 + 14 条原厂 props；`--follow_chain_partitions` 验证全绿）。⚠ **现有 `bootslot-b/` 的 fc1e3b33 自造密钥链不适用 locked**（green 态过不了 root-of-trust），必须用本管线重新生成 | ✅ **保留资产**（locked 单元/回锁场景；U2 已不需要） |
+| **C 不解锁，走 EDL** | `~/edl/qdl/build/qdl` + `xbl_s_devprg_ns.melf`（`fastboot oem edl` 进 9008） | 写分区/写 GPT 不受 lock 位限制；AVB 用 testkey 自签即被接受。**管线已就绪**：`device/scripts/build-locked-chain.sh`（从本单元 stock dump 自动读参数 → testkey 重打全链：vbmeta_b 顶层 2597c218 + chain boot:3 + recovery:1/vbmeta_system:2 原样 + 14 条原厂 props；`--follow_chain_partitions` 验证全绿）。⚠ **现有 `bootslot-b/` 的 fc1e3b33 自造密钥链不适用 locked**（green 态过不了 root-of-trust），必须用本管线重新生成 | ✅ **保留资产**（locked 单元/回锁场景；U2 已不需要） |
 | D 社区「免解重签包」 | `restore-259/重签包/`（**第三方改过的 `abl`**，与原厂差 229109 B） | 引第三方闭源引导器，与「只用自己引导链」冲突；只给 root 不给 fastboot 写权限 | ⛔ 应急 |
 
 > ★ **2026-10-03 实测结论（U2/HA2EXB0E）：实际走通的是「降级路」——第 5 条**。
@@ -134,7 +129,7 @@ nmcli connection add type ethernet ifname enx021e5eede102 con-name elden-usb-gad
 > **线刷降级到出厂 `TB322FU_ZUXOS_1.1.11.073`（Android15）后，直接 `fastboot oem unlock` 一次成功**（无需 sn.img）。
 > `getvar unlocked: yes`、`oem device-info: Device unlocked=true / critical unlocked=true`（orange）。
 > 代价：解锁+降级擦 `/data`、Widevine L1→L3。详见 `PITFALLS` #86。
-> **路 C 管线仍保留**（`scripts/build-locked-chain.sh`，对未解锁单元或将来回锁场景有用；U2 已不需要）。
+> **路 C 管线仍保留**（`device/scripts/build-locked-chain.sh`，对未解锁单元或将来回锁场景有用；U2 已不需要）。
 
 **A 路生成命令**（SN 现读、不写死；模板来自本地 `y700四代工具/解BL/Y700 三代解锁工具箱by某贼.zip`）——⚠ 四代 1.5.x 已实测无效，仅对 ≤1.1.11.073 或三代机型参考：
 
@@ -155,7 +150,7 @@ EOF
 ### ① 不可逆项先拍证（纯读，零风险；解锁会永久改变下面几项）
 
 ```bash
-scripts/bl-preunlock-evidence.sh <SN>     # 落盘 backup/<SN>-<CAP>/pre-unlock/，并打印申请表要填的两项
+device/scripts/bl-preunlock-evidence.sh <SN>     # 落盘 backup/<SN>-<CAP>/pre-unlock/，并打印申请表要填的两项
 ```
 采集内容：全量 `getprop`、`/dev/block/by-name`、传感器清单、`settings`、**Widevine 级别**
 （`sys.lenovo.widevine_security_level`，本机现 **L1**；解锁后预期永久降 L3，这是 `GAPS` Q1/Q5 的「标准答案」）。
@@ -248,12 +243,12 @@ scp root@192.168.7.1:/tmp/{boot_b,dtbo_b,vbmeta_b}.img "$BAK"/     # 设备无 s
 在 Phase 2 设备进入 mainline 后执行：
 
 ```bash
-scp scripts/gpt-dump.sh root@192.168.7.1:/tmp/
+scp Android/scripts/gpt-dump.sh root@192.168.7.1:/tmp/
 ssh root@192.168.7.1 'PREFIX=/tmp/gpt-new sh /tmp/gpt-dump.sh'
 scp root@192.168.7.1:/tmp/gpt-new-primary.bin "$BAK"/gpt_main0.bin
 scp root@192.168.7.1:/tmp/gpt-new-backup.bin  "$BAK"/gpt_backup0.bin
 ```
-校验：`python3 scripts/gpt-surgery-tb322fc.py list --main "$BAK"/gpt_main0.bin --backup "$BAK"/gpt_backup0.bin`
+校验：`python3 Android/scripts/gpt-surgery-tb322fc.py list --main "$BAK"/gpt_main0.bin --backup "$BAK"/gpt_backup0.bin`
 → 应看到 16 个分区、free slots 16–31，并打印**本单元的** `backup_lba` 与 `userdata` 大小
 （256G 档 `userdata` ≈ 211 GiB；512G 档 ≈ 470 GiB —— **以实际输出为准，不预设**。
 
@@ -261,7 +256,6 @@ scp root@192.168.7.1:/tmp/gpt-new-backup.bin  "$BAK"/gpt_backup0.bin
 
 ## 3. Phase 2 — b 槽直启（首次上机，零写盘）
 
-> ⛔ **作废：本节件已不在盘、且属 Alpine/label `linux17` 世代。** 下方 `bootslot-b/boot_b_vk40-ram.img`、
 > `bootslot-b/boot_b_vk40.img` 与 `out/modules-7.2.0-*.tar.gz` 全部 `ls` 不到 ⇒ 照跑必失败。
 > **替代件（现役现盘）= `bootslot-b/boot_b-minbase-labellinux-20261119.img`（vk192 核/DTB/initrd，cmdline `elden_root=LABEL=linux`）**；
 > 手册改读 `LINUX-STATE-REPRO.md`（S1–S9 现链）与 `ZERO-TO-DESKTOP.md`。以下原文仅存档。
@@ -284,7 +278,7 @@ fastboot reboot
 
 > ⚠️ **`fastboot boot` 跳过 flash 时会卡 logo**：stock `dtbo_a/b` 含 76 个 Android overlay，`fastboot boot` 时 ABL 会把它合并进内核 DT → 模型/面板不匹配 → 卡联想 logo 后回 fastboot。
 > 所以**要么按上面刷 blank `dtbo_b`，要么先用 `fastboot flash dtbo_b out/dtbo-dummy.img`**。
-> ⚠️ 每次 b 槽启动失败 ABL 会把 `boot_b` 的 `tries_remaining` 扣 1（`scripts/slot-attr.py show`）；扣到 0 则 b 被标 UNBOOTABLE。b 槽能稳定启动后跑一次 **`python3 scripts/slot-attr.py mark-successful b`**（把 `succ=1`/`retry=7` 写回 GPT），否则反复调试会把 b 槽试到不可启动。
+> ⚠️ 每次 b 槽启动失败 ABL 会把 `boot_b` 的 `tries_remaining` 扣 1（`device/scripts/slot-attr.py show`）；扣到 0 则 b 被标 UNBOOTABLE。b 槽能稳定启动后跑一次 **`python3 device/scripts/slot-attr.py mark-successful b`**（把 `succ=1`/`retry=7` 写回 GPT），否则反复调试会把 b 槽试到不可启动。
 
 **失败**（回 fastboot，不是砖）→ 回退：
 ```bash
@@ -296,17 +290,17 @@ fastboot reboot
 ```
 
 **验证清单（此步就要过 = G1 验收矩阵的硬件部分）**：显示/触屏、SSH、WiFi（若要）、CPU/温度、`ls $BLK*`、**`dmesg` 里原厂固件加载（ADSP / WCN / GPU zap / 触屏 FW）无失败**。
-OOB 串口：`bash scripts/serial-run.sh 'uname -r; id'`。
+OOB 串口：`bash device/scripts/serial-run.sh 'uname -r; id'`。
 
 > ★ **持久根（Phase 4/5）熄屏稳定性**：**未解 / 间歇性**。根因已锁定为单模块 **`cambistmclkcc-sm8750`**（相机 BIST MCLK 时钟控制器）× DT 电源域耦合（H1/D1/D2/H2 四种改法均未根治）；**无相机模块态安全**。
-> **★ 2026-10-19 口径更正**：「相机模块在位 ⇒ 熄屏必掉电」**不是绝对的** —— vk127（7.3 线）完整相机栈在位 + 真实熄屏 **41 发存活**，致死只在 vk64（7.2 血统）复现过（n=2:1死1活），suspend 已被能力级排除（`CONFIG_SUSPEND=n`）⇒ 待 N5b 扩样定性；下面的规避步骤仍作为**默认安全策略**保留，但做相机常驻类实验时不必因「必然掉电」而放弃（证据 `archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md`）。**★2026-11-14 作废其中的 `idle-delay=0` 一条**：Q24「相机 + 熄屏 ⇒ 掉电」在 7.2→7.3 切主线时已定性解决（`TASKS/README.md` §5 Q24 = 根因指名「7.2 缺 skip retention by default」，运营线 8/8 无坏发），继续禁空闲熄屏属**文档错位遗留**（本条旧文本被当成现行策略，实际已无依据），并直接造成「空闲不熄屏」被误当 bug 排查（同狱 `TASKS/sessions/2026-11-14-T20-电源键不熄屏.md`）。现行口径：**`idle-delay` 恢复用户值（默认 300 s）**；仍保留不自动加载相机模块（`elden_nocamera=1`），相机常驻实验仍按 Q24 的取证纪律单独开窗口。样本数/实验矩阵以 `../TASKS/README.md` §5 Q24 与 §1 G1-22/G1-33 为准（本文件不维护状态）。
+> **★ 2026-10-19 口径更正**：「相机模块在位 ⇒ 熄屏必掉电」**不是绝对的** —— vk127（7.3 线）完整相机栈在位 + 真实熄屏 **41 发存活**，致死只在 vk64（7.2 血统）复现过（n=2:1死1活），suspend 已被能力级排除（`CONFIG_SUSPEND=n`）⇒ 待 N5b 扩样定性；下面的规避步骤仍作为**默认安全策略**保留，但做相机常驻类实验时不必因「必然掉电」而放弃（证据 `archive/20261219-reports-old/q24-suspend-hypothesis-excluded-20261019.md`）。**★2026-11-14 作废其中的 `idle-delay=0` 一条**：Q24「相机 + 熄屏 ⇒ 掉电」在 7.2→7.3 切主线时已定性解决（`TASKS/README.md` §5 Q24 = 根因指名「7.2 缺 skip retention by default」，运营线 8/8 无坏发），继续禁空闲熄屏属**文档错位遗留**（本条旧文本被当成现行策略，实际已无依据），并直接造成「空闲不熄屏」被误当 bug 排查（同狱 `TASKS/sessions/2026-11-14-T20-电源键不熄屏.md`）。现行口径：**`idle-delay` 恢复用户值（默认 300 s）**；仍保留不自动加载相机模块（`elden_nocamera=1`），相机常驻实验仍按 Q24 的取证纪律单独开窗口。样本数/实验矩阵以 `../pitfalls/PITFALLS-INDEX.md` §5 Q24 与 §1 G1-22/G1-33 为准（本文件不维护状态）。
 > 规避（旧内核/未确认时用）：
 > ```bash
 > # 持久根上（拿到 phoc 的 session bus 后）
 > DBUS_SESSION_BUS_ADDRESS=$(tr '\0' '\n' </proc/$(ps -eo pid,args|awk '/[p]hoc -v/{print $1;exit}')/environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p') \
 >   gsettings set org.gnome.desktop.session idle-delay 0
 > ```
-> 并把它（或 phosh caffeine 常开）写进 `scripts/start-desktop.sh`，随 rootfs 归档固化。
+> 并把它（或 phosh caffeine 常开）写进 `phosh/scripts/start-desktop.sh`，随 rootfs 归档固化。
 > ⚠️ **不要在只能靠 SSH 进入的持久系统上做“把 idle-delay 改成 10”这类实验**——会直接把自己锁在外面。
 
 ---
@@ -318,7 +312,7 @@ OOB 串口：`bash scripts/serial-run.sh 'uname -r; id'`。
 ```bash
 cd ~/y700-elden
 # 容量值域见 ../DEVICE/README.md §3.2（一次给足）；输入必须是本单元自己的 dump
-python3 scripts/gpt-surgery-tb322fc.py build \
+python3 Android/scripts/gpt-surgery-tb322fc.py build \
   --main "$BAK"/gpt_main0.bin \
   --backup "$BAK"/gpt_backup0.bin \
   --out-prefix "$BAK"/gpt_new --linux-gib "$LINUX_GIB" --linux-name linux17
@@ -326,7 +320,7 @@ python3 scripts/gpt-surgery-tb322fc.py build \
 把产物送进设备并写入（**主表 seek=0；备表 seek=backup_lba，值由 `list` 打印**）：
 
 ```bash
-NEW_BLBA=$(python3 scripts/gpt-surgery-tb322fc.py list --main "$BAK"/gpt_new_main0.bin | sed -n 's/.*backup=\([0-9]*\).*/\1/p' | head -1)
+NEW_BLBA=$(python3 Android/scripts/gpt-surgery-tb322fc.py list --main "$BAK"/gpt_new_main0.bin | sed -n 's/.*backup=\([0-9]*\).*/\1/p' | head -1)
 scp "$BAK"/gpt_new_main0.bin   root@192.168.7.1:/tmp/
 scp "$BAK"/gpt_new_backup0.bin root@192.168.7.1:/tmp/
 ssh root@192.168.7.1 "dd if=/tmp/gpt_new_main0.bin   of=$BLK bs=4096 seek=0          conv=notrunc; \
@@ -340,7 +334,7 @@ ssh root@192.168.7.1 "dd if=/tmp/gpt_new_main0.bin   of=$BLK bs=4096 seek=0     
 > - **A（默认）不保留 Android**：不管 a 槽，直接当纯 Linux 机用；回退 = `backup/stock-259/` + EDL 全量刷。
 > - **B 暂时保留 a 槽**（Q5 真机对照取证期间需要；主体已于 2026-10-11 采完）：`fastboot erase userdata && fastboot erase metadata` 重建 `/data`。
 >   先例：U1 手术后重建 `/data` 146.4 GiB + FBE 正常（`archive/topics/复盘-2026-09-30-日.md`）。
-> **无论 A/B：真机对照取证主体已于 2026-10-11 采自 U2 a 槽（产物/剩余项见 `../TASKS/README.md §5` Q5）；覆盖 a 槽前只需核对该处剩余人工项。**
+> **无论 A/B：真机对照取证主体已于 2026-10-11 采自 U2 a 槽（产物/剩余项见 `../pitfalls/PITFALLS-INDEX.md §5` Q5）；覆盖 a 槽前只需核对该处剩余人工项。**
 
 ---
 
@@ -349,7 +343,7 @@ ssh root@192.168.7.1 "dd if=/tmp/gpt_new_main0.bin   of=$BLK bs=4096 seek=0     
 > ⛔ **2026-11-19 改写口径**：`linux17` 只是 **GPT 分区名**；现役 boot cmdline = `elden_root=LABEL=linux`、fstab 也用 `LABEL=linux`
 > ⇒ **fs label 必须是 `linux`**，写成 `linux17` 装完起不来（同源事故见 `DEVICE/README.md` §1.1）。
 > ⛔ 本节旧版「解 `linux17-rootfs-20261002.tar.gz` + `out/modules-7.2.0-*.tar.gz`」的**两个归档都不在盘**（Alpine/musl 世代），
-> 已删；现行步骤 = `LINUX-STATE-REPRO.md` S3（EDL 写 minbase ext4）→ S6（模块 = `scripts/deploy-modules.sh`）→ S9（`resize2fs` 扩到目标容量）。
+> 已删；现行步骤 = `LINUX-STATE-REPRO.md` S3（EDL 写 minbase ext4）→ S6（模块 = `kernel/build/scripts/deploy-modules.sh`）→ S9（`resize2fs` 扩到目标容量）。
 
 在 RAM 版 mainline 里：
 
@@ -362,7 +356,7 @@ mkdir -p /mnt/new && mount /dev/disk/by-partlabel/linux17 /mnt/new
 
 > ⛔ **历史（Alpine 期，已不可执行）**：旧版此处先 `scp env-pass/backup-20261002/linux17-rootfs-20261002.tar.gz`
 > 再 `tar xzf … -C /mnt/new`，以及 `scp out/modules-7.2.0-debug-gba28ec16f01f-dirty.tar.gz` + `depmod -b /mnt/new 7.2.0-…`。
-> 两个件均不在盘，且 7.2.0 vermagic ≠ 现役 UTS ⇒ **改用 `bash scripts/deploy-modules.sh`（自动取当前 KV）**。
+> 两个件均不在盘，且 7.2.0 vermagic ≠ 现役 UTS ⇒ **改用 `bash kernel/build/scripts/deploy-modules.sh`（自动取当前 KV）**。
 
 ---
 
@@ -377,7 +371,7 @@ fastboot reboot
 ```
 > ⛔ `bootslot-b/boot_b_vk40.img`（旧版此处引用的名字）已不在盘，勿再引用。
 **期望**：自己进 Linux，`findmnt /` = `/dev/sda17`（或新分区号），Phosh 桌面自启。
-之后改内核不再需要 fastboot：`scripts/flash-b.sh out/boot-elden-vkNN.img --reboot`。
+之后改内核不再需要 fastboot：`device/scripts/flash-b.sh out/boot-elden-vkNN.img --reboot`。
 
 ---
 
@@ -393,51 +387,50 @@ fastboot reboot
 | 相机 | `v4l2-ctl --list-devices` + `media-ctl -p` | media0 + video0-16 + subdev |
 | 音频 | `amixer -c0 cset numid=8 on; speaker-test` | **✅ 出声已验收**（G1-4，vk43+）；裸 ALSA 默认路由 `scripts/audio-alsa-init.sh` |
 | 温控 | `scripts/thermal-watch.sh`（主机推） | trip 70/82/90/105 |
-| 基准 | `bash scripts/bench-run.sh`（G1-8） | 出 CPU/GPU 分数 |
+| 基准 | `bash device/scripts/bench-run.sh`（G1-8） | 出 CPU/GPU 分数 |
 
 ---
 
 ## 8. 迭代快环（kexec / 模块热载 / Linux→fastboot）
 
 > 2026-10-04 起。目标：把「改一行驱动 → 重启 → fastboot」从 20–40 min 压到 30 s–2 min。
-> 统一入口 **`scripts/iterate.sh`**。~~（根目录 `build.sh`/`pack.sh`/`cycle.sh` 为兼容保留）~~ —— **作废**：这三个旧 cd 包装脚本已删除，不再存在（`INDEX.md` §4）。
+> 统一入口 **`device/scripts/iterate.sh`**。~~（根目录 `build.sh`/`pack.sh`/`cycle.sh` 为兼容保留）~~ —— **作废**：这三个旧 cd 包装脚本已删除，不再存在（`INDEX.md` §4）。
 
 | 环 | 命令 | 何时用 | 代价 |
 |---|---|---|---|
-| **0 模块热载** | `scripts/iterate.sh mod <driver-dir>` | 改的是 `=m` 驱动的 `.c`/寄存器序列 | **~30 s，不重启** |
-| **1 DTB** | `scripts/iterate.sh dtb --boot` | 改 DTS（pinctrl/regulator/面板时序） | `make dtbs` 秒级 + `--boot` ~1 min（**kexec 不传 DT**，见下） |
-| **2 内核** | `scripts/iterate.sh kernel` | 改 `=y` 代码 / 新补丁 | 全量编译（ccache 暖后复用）+ kexec ~2–5 min |
-| **3 RAM 兜底** | `scripts/iterate.sh ram` | 零写盘取证 / 回退验证 | fastboot boot（**需主机 USB**） |
+| **0 模块热载** | `device/scripts/iterate.sh mod <driver-dir>` | 改的是 `=m` 驱动的 `.c`/寄存器序列 | **~30 s，不重启** |
+| **1 DTB** | `device/scripts/iterate.sh dtb --boot` | 改 DTS（pinctrl/regulator/面板时序） | `make dtbs` 秒级 + `--boot` ~1 min（**kexec 不传 DT**，见下） |
+| **2 内核** | `device/scripts/iterate.sh kernel` | 改 `=y` 代码 / 新补丁 | 全量编译（ccache 暖后复用）+ kexec ~2–5 min |
+| **3 RAM 兜底** | `device/scripts/iterate.sh ram` | 零写盘取证 / 回退验证 | fastboot boot（**需主机 USB**） |
 
 **前置（一次性）**：应用模块化片段，否则环 0 不可用。模块化是**两层**，两层都要应用
 （只应用 v1 = 半模块化：TF/MMC/QRTR 等仍是 `=y`）——
 ```bash
 FRAG="patches/fragment-modular.config patches/fragment-modular-v2.config" \
   SNAP=patches/config-vk163-modular-v2-20261026 \
-  bash scripts/apply-kernel-fragment.sh
+  bash kernel/build/scripts/apply-kernel-fragment.sh
 bash scripts/check-modular-config.sh        # 门禁：锚点不回退 / olddefconfig 幂等
-bash scripts/iterate.sh kernel --boot       # 全量重编一次；此后驱动改动走环 0
+bash device/scripts/iterate.sh kernel --boot       # 全量重编一次；此后驱动改动走环 0
 ```
 - 树默认 = `patches/current-tree`（2026-11-05 起 = `build/daily`；旧值 `build/vk151` 已随资产清理归档，见 `RESOURCES/README.md` §3 B1），`KDIR=` 可覆盖；脚本会打印实际用的树。
 - 片段逐条符号取值会被核对（`DRIFT` 行 = 被 bool 子项/依赖拉回，属既定行为，见 `PITFALLS #162`）。
 
 **kexec 热重载**（`--kexec`，kernel 默认；**⚠️ 本机已定论不可用**）：
-- ⚠️ **根因/结论口径见 `../TASKS/README.md` §4**（2026-10-08 定位 = `device_shutdown()` 内 `cpufreq_suspend()` × 设备 `.shutdown()` 遍历多触发叠加掉电；唯一可靠规避 = 整段跳过 device_shutdown，但目标内核仍引导失败）。
+- ⚠️ **根因/结论口径见 `../pitfalls/PITFALLS-INDEX.md` §4**（2026-10-08 定位 = `device_shutdown()` 内 `cpufreq_suspend()` × 设备 `.shutdown()` 遍历多触发叠加掉电；唯一可靠规避 = 整段跳过 device_shutdown，但目标内核仍引导失败）。
   **日常改用 `--boot`（fastboot 零写盘）/ `--flash`。**
 - ⚠️ **DTB 不能走 kexec**：`kexec_file_load(2)` 无 DTB 形参，新内核 FDT 由**运行内核的 live DT** 重建
   （`drivers/of/kexec.c: of_kexec_alloc_and_setup_fdt`）⇒ `--dtb` 是空操作，`iterate.sh dtb` 环经 kexec 不成立。
 - 前置已就绪：内核 `CONFIG_KEXEC_FILE=y`（`KEXEC_SIG` 关）、设备 `kexec-tools 2.0.32`。
-- 关键约束：**只能喂未压缩 `Image`**（`Image.gz` 不行）；`scripts/kexec-boot.sh` 已处理。
-- 先验安全：`scripts/kexec-boot.sh --load-only`（只加载不切换）；失败时当前内核照常运行。
-- **kdump 崩溃转储（D23 A 案，2026-12-01 主机侧备料完成、待上机）**：上面的 kexec 热重载本机不可用，但**同机制的 `kexec -p` crash 内核**是另一回事（不靠 `device_shutdown()`，由 panic 路径进入），它才是无人值守可存盘的取证通道。一条链 = `scripts/d23-kdump-run.sh`（默认 `--dry-run` 只打印命令序列；`--go --phase deploy` 投放+装包+`kdump-config load`，`--go --phase trigger` 触发 panic 并回读 `/var/crash`），零写盘件 = `out/boot-elden-vk199-crashkernel.img`（vk199 的 cmdline-only 派生，只加 `crashkernel=512M`）。**本版本 kdump-tools 没有 `KDUMP_SAVEDIR`/`KDUMP_KERNELVER`/`KDUMP_IMMEDIATE_REBOOT` 三个字段**（真字段 = `KDUMP_COREDIR`/`KDUMP_FAIL_CMD`），产物默认也不叫 `vmcore` 而是 `dump.<ts>.dumpfile` —— 字段名与产物名的逐字出处、PASS/否证判据、以及「测不到就直接关闭 D23」的四条写死条件，见 `archive/20261219-reports-old/d23-kdump-prep-20261201.md`。
+- 关键约束：**只能喂未压缩 `Image`**（`Image.gz` 不行）；`kernel/power/scripts/kexec-boot.sh` 已处理。
+- 先验安全：`kernel/power/scripts/kexec-boot.sh --load-only`（只加载不切换）；失败时当前内核照常运行。
+- **kdump 崩溃转储（D23 A 案，2026-12-01 主机侧备料完成、待上机）**：上面的 kexec 热重载本机不可用，但**同机制的 `kexec -p` crash 内核**是另一回事（不靠 `device_shutdown()`，由 panic 路径进入），它才是无人值守可存盘的取证通道。一条链 = `device/scripts/d23-kdump-run.sh`（默认 `--dry-run` 只打印命令序列；`--go --phase deploy` 投放+装包+`kdump-config load`，`--go --phase trigger` 触发 panic 并回读 `/var/crash`），零写盘件 = `out/boot-elden-vk199-crashkernel.img`（vk199 的 cmdline-only 派生，只加 `crashkernel=512M`）。**本版本 kdump-tools 没有 `KDUMP_SAVEDIR`/`KDUMP_KERNELVER`/`KDUMP_IMMEDIATE_REBOOT` 三个字段**（真字段 = `KDUMP_COREDIR`/`KDUMP_FAIL_CMD`），产物默认也不叫 `vmcore` 而是 `dump.<ts>.dumpfile` —— 字段名与产物名的逐字出处、PASS/否证判据、以及「测不到就直接关闭 D23」的四条写死条件，见 `archive/20261219-reports-old/d23-kdump-prep-20261201.md`。
 - 首测务必用**与运行内核同源（同 config、同 `LOCALVERSION`）且已知可启**的内核，并保留 `fastboot boot` 作为带外回退。
 - 取证与根因分析：`archive/topics/KEXEC-2026-10-05.md`。
 
 **Linux → fastboot**（必要时）：
-- **主路径 = `ssh elden-root 'sync; systemctl reboot --reboot-argument=bootloader'`**（★2026-11-24 实机：systemd 257 移除了 reboot 位置参数，旧写法 `Too many arguments.` 且不动设备）（`PITFALLS` #712，2026-11-23 同启动内对照实测：**不需要** vendor-reset 钩子，无钩子的 vk192 上 ~21 s 进 fastboot）。唯一实现 = `scripts/lib-soft-bootloader.sh`（`scripts/to-fastboot.sh`、`slot-switch.sh`、`q26-recheck.sh`、`arm-window-hunt.sh`、`n5b-vk64-death-rate.sh` 都 source 它）。
-- ⛔ **作废**：2026-11-19 那条「现役 vk192 无 vendor RESTART2 钩子 ⇒ 软路径不存在、白等 90 s」是**错的**（旧判据只看 kallsyms 静态事实 + 工具 fail-closed 从未真发命令）。仍成立的两小点：`cycle.sh --soft`（sysrq-b 暖复位）不落 fastboot、`cycle.sh --fastboot`（misc BCB）ABL 不认（`PITFALLS` #65/#66）；`eldroid-bootctl` 已随 Alpine 根退场（现役根无 python3）。
+- **主路径 = `ssh elden-root 'sync; systemctl reboot --reboot-argument=bootloader'`**（★2026-11-24 实机：systemd 257 移除了 reboot 位置参数，旧写法 `Too many arguments.` 且不动设备）（`PITFALLS` #712，2026-11-23 同启动内对照实测：**不需要** vendor-reset 钩子，无钩子的 vk192 上 ~21 s 进 fastboot）。唯一实现 = `device/scripts/lib-soft-bootloader.sh`（`device/scripts/to-fastboot.sh`、`slot-switch.sh`、`q26-recheck.sh`、`arm-window-hunt.sh`、`n5b-vk64-death-rate.sh` 都 source 它）。
 - **软路径真失败 ⇒ 手工**：长按电源 10 s 断电 → 音量下 + 电源进 fastboot。
-- `scripts/to-fastboot.sh --flash <img>` 仍可用（先在 Linux 内 `dd` 写 boot_b 再重启，无需主机 fastboot 参与写盘）；`--boot` 不推荐。
+- `device/scripts/to-fastboot.sh --flash <img>` 仍可用（先在 Linux 内 `dd` 写 boot_b 再重启，无需主机 fastboot 参与写盘）；`--boot` 不推荐。
 
 **每条 boot 镜像都有 manifest**：`out/boot-elden-<ver>.manifest`（内核/DTB/config/ramdisk 哈希 + cmdline +
 `mkbootimg` argv + 两个 git HEAD），解决「vk49 打包命令丢失」。构建即生成，应随提交进 git。

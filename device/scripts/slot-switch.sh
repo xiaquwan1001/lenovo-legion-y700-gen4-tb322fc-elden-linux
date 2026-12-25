@@ -14,7 +14,7 @@
 #
 # 纪律：
 #   · fastboot 命令一律单条（PITFALLS #3）；本脚本已拆单条。
-#   · b 槽回 Linux 后自动跑 device/scripts/fix-ab-mark-successful.sh（PITFALLS #181：
+#   · b 槽回 Linux 后自动跑 Android/scripts/fix-ab-mark-successful.sh（PITFALLS #181：
 #     不置 BOOT_SUCCESSFUL ⇒ 每次启动扣 retry，~7 次卡 fastboot）。
 #   · Linux → fastboot 软路径 = device/scripts/lib-soft-bootloader.sh（`sync; systemctl reboot bootloader`，
 #     PITFALLS #712；不需要 vendor-reset 钩子）。旧 eldroid-bootctl 路径已废（python3 件、现役根无 python3；

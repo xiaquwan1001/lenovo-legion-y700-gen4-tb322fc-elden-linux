@@ -22,7 +22,7 @@
 # cpio --reproducible（inode/设备号归零）+ gzip -n（不写时间戳/名字）+ 固定顺序。
 set -eu
 
-ROOT=${ROOT:-$HOME/y700-elden}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 OUT=$ROOT/device/out
 INIT=$ROOT/device/initramfs/init
 BB=$ROOT/device/initramfs/busybox

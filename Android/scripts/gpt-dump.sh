@@ -5,7 +5,7 @@
 # 布局（4096 B 扇区，同型号通用；234 GiB 档首次实测）：LBA0 MBR / LBA1 主头 / LBA2 主条目(32×128B)=1 扇区；
 #   主表取 LBA0..5（6 扇区，LBA3..5 落在 first_usable 前，安全）；
 #   备表 = [backup_lba-4 .. backup_lba]（5 扇区：条目区 4 + 头 1）——与
-#   device/scripts/gpt-surgery-tb322fc.py 的 --backup 期望完全一致。
+#   Android/scripts/gpt-surgery-tb322fc.py 的 --backup 期望完全一致。
 #
 # 用法（设备上 root）：
 #   DEV=/dev/sda PREFIX=/tmp/gpt-new sh gpt-dump.sh

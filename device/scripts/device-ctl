@@ -481,7 +481,7 @@ cmd_touch() {
 	rrun "$guarded" 30
 	rc=$?
 	if [ "$rc" = 127 ]; then
-		echo "device-ctl: 装它：先 device/scripts/tools/uinput-touch-build.sh 交叉编译，再 $SELF --install-uinput" >&2
+		echo "device-ctl: 装它：先 phosh/scripts/tools/uinput-touch-build.sh 交叉编译，再 $SELF --install-uinput" >&2
 		return 1
 	fi
 	return $rc
@@ -943,8 +943,7 @@ cmd_who() {
 		case "$serial" in
 			MDX5T20730009849) note='P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）' ;;
 			emulator-*)       note='模拟器' ;;
-			HA2EXB0E|51318dc0) note='本机平板的 fastboot/adb 串号（只在 Android/BL 时出现）' ;;
-			*)                note='未知串号（先查 device/docs/DEVICE/README §1.1 再动）' ;;
+			*) if [ -n "${ELDEN_SERIAL:-}" ] && [ "$serial" = "$ELDEN_SERIAL" ]; then note='本机平板串号（ELDEN_SERIAL 指定；只在 Android/BL 时出现）'; else note='未知串号（先查 device/docs/DEVICE/README §1.1 再动）'; fi ;;
 		esac
 		printf '  %s  %s  = %s\n' "$serial" "$state" "$note"
 	done <<EOF
@@ -1019,7 +1018,7 @@ cmd_install_uinput() {
 	local bin=$ROOT/device/out/tools/uinput-touch
 	local dst=/usr/local/bin/uinput-touch
 	if [ ! -x "$bin" ]; then
-		echo "device-ctl: 本地缺 $bin（先跑 device/scripts/tools/uinput-touch-build.sh 交叉编译；本命令不自动构建）" >&2
+		echo "device-ctl: 本地缺 $bin（先跑 phosh/scripts/tools/uinput-touch-build.sh 交叉编译；本命令不自动构建）" >&2
 		return 1
 	fi
 	# T81：「最小权限 + 防呆」——不再 scp 到 /tmp 再 install，而是直接走 put（两侧 sha256 + 原子 mv），

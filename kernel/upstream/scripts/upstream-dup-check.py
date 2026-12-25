@@ -2,7 +2,7 @@
 """upstream-dup-check.py — 发前重复性门（G11；2026-12-18 camss v3 撞 e7c03fedf123a 后新增）。
 
 查两面：
-  ① 维护者树：按补丁改动路径匹配 device/versions/dup-check-trees.tsv 的 (prefix -> GitLab
+  ① 维护者树：按补丁改动路径匹配 upstream/versions/dup-check-trees.tsv 的 (prefix -> GitLab
      project/ref)，取该路径最近提交；若提交 message 含补丁 hunk 头里的函数名 ⇒ 判红。
   ② lore：按「函数名 + 补丁正文里最长的特色标识符」搜 lore（排除作者本人），
      命中非本方的 `[PATCH ...]`（非 Re:）⇒ 判红。
@@ -300,7 +300,7 @@ def main():
                 matched.append((P, row))
                 break
     if not matched:
-        print("   WARN: no maintainer-tree mapping for touched paths (device/versions/dup-check-trees.tsv)")
+        print("   WARN: no maintainer-tree mapping for touched paths (upstream/versions/dup-check-trees.tsv)")
         print("VERDICT: WARN")
         return 2
 

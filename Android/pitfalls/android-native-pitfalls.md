@@ -131,7 +131,7 @@
 ## 2. super LP（动态分区容器）
 
 ### SP-01 super 内逻辑分区必须按 LP extents 真实映射写，不能假设连续 LBA
-- **判据**：写 super 内任意块前先用 `device/scripts/android-lpdump.py` 同格式解析 `/dev/disk/by-partlabel/super` 的 geom/metadata，算出每个逻辑块的真实物理 LBA；写后要用**真实 extents 构造 dm-linear** 挂载验证，不能用连续映射自证。
+- **判据**：写 super 内任意块前先用 `Android/scripts/android-lpdump.py` 同格式解析 `/dev/disk/by-partlabel/super` 的 geom/metadata，算出每个逻辑块的真实物理 LBA；写后要用**真实 extents 构造 dm-linear** 挂载验证，不能用连续映射自证。
 - **因果**：`system_a` 共 **15 段 extents**（ext0 LP 0..2898942 → 物理 LBA 303496..3202438；ext1 LP 2898943..2941463 → 物理 3784928..3827448；ext2 → 3842836..3860726 …）。旧 E-I 5 段按连续偏移写 r3/r4 ⇒ 既没写对 `system_a`，又覆盖 `system_ext_a` 36 KiB ⇒ a 槽早期反复复位。
 - **证据**：`Android/android-aslot-redeploy-20261225.md` §3.3/§4（修正后 `system_a` capex sha `b3dfad96…` 与 GSI 完好件一致；恢复 `system_ext_a` 后 a 槽进 recovery → Factory data reset → 进 ZUXOS 桌面）。
 - **规避/门禁**：写前备份真实 r3/r4（`ei-true-pre/`）并确认哪块属于哪个逻辑分区；旧 `e-i/pre` 的 r3/r4 实际是 `system_ext_a` 备份（不是 `system_a`），别混用。写后判据 = 读回 sha 一致 + 真实 extents 挂载后文件大小/sha 一致。

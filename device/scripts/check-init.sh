@@ -35,10 +35,10 @@ if compgen -G 'device/scripts/patch-init-*.sh' >/dev/null; then
 else
 	ok "patch-init-*.sh 已全部退休"
 fi
-if grep -q 'device/initramfs/init' device/rootfs/build-rootfs.sh; then
-	ok "build-rootfs.sh 从 $INIT 安装 /init"
+if grep -q 'initramfs/init' device/rootfs/debian/build-rootfs.sh; then
+	ok "rootfs/debian/build-rootfs.sh 从 $INIT 安装 /init"
 else
-	bad "build-rootfs.sh 未指向 $INIT"
+	bad "rootfs/debian/build-rootfs.sh 未指向 initramfs/init"
 fi
 
 # ---------------------------------------------------------- 2. 语法

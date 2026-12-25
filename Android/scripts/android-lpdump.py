@@ -10,10 +10,10 @@ SECTOR_SIZE_IN_BYTES=4096)，写到 physical_partition_number=0、label="super" 
 打印分区表 / 组 / block device / extents，并可选 --extract 指定分区还原成独立镜像。
 
 用法：
-  device/scripts/android-lpdump.py                                  # 打印表
-  device/scripts/android-lpdump.py --verify                         # 顺带核对 geom/metadata checksum
-  device/scripts/android-lpdump.py --extract system product odm ... --outdir device/out/android-super-20261118/parts
-  device/scripts/android-lpdump.py --probe                          # 每个分区首扇区判文件系统
+  Android/scripts/android-lpdump.py                                  # 打印表
+  Android/scripts/android-lpdump.py --verify                         # 顺带核对 geom/metadata checksum
+  Android/scripts/android-lpdump.py --extract system product odm ... --outdir device/out/android-super-20261118/parts
+  Android/scripts/android-lpdump.py --probe                          # 每个分区首扇区判文件系统
 
 只读源包；除 --extract 的目标外不写任何东西。
 """
@@ -23,7 +23,8 @@ import os
 import struct
 import sys
 
-ROM = "/home/xuqianhui/y700-elden/device/backup/official-rom-15.10.259"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+ROM = os.environ.get("ROM_DIR") or os.path.join(ROOT, "device", "backup", "official-rom-15.10.259")
 SECTOR = 4096          # super 分区 / geometry 的 logical_block_size
 EXTSEC = 512           # ★ LP extent 的 num_sectors / target_data 单位 = 底层块设备 512B sector
                        #   交叉验证：product_a 首个 extent target_data=6144 ⇒ byte 3 145 728
@@ -220,7 +221,7 @@ def main():
     ap.add_argument("--backup-slot", action="store_true", help="用 backup metadata region（208896+）")
     ap.add_argument("--slot", type=int, default=0, help="metadata slot 号（0..N-1）")
     ap.add_argument("--extract", nargs="*", default=None)
-    ap.add_argument("--outdir", default="/home/xuqianhui/y700-elden/device/out/android-min-avb-20261118/parts")
+    ap.add_argument("--outdir", default=os.path.join(ROOT, "device", "out", "android-min-avb-20261118", "parts"))
     a = ap.parse_args()
 
     segs = load_segments_from_xml(a.from_xml) if os.path.exists(a.from_xml) else SEGMENTS
@@ -285,7 +286,7 @@ def main():
     if a.extract:
         if r.holes:
             sys.exit("refuse --extract: %d 次读取跨越段间空洞（最近 off=%d n=%d 中 %d B 无数据）"
-                     "——先跑 device/scripts/android-super-scan.py 看缺口，别产出掺零镜像"
+                     "——先跑 Android/scripts/android-super-scan.py 看缺口，别产出掺零镜像"
                      % (len(r.holes), r.holes[-1][0], r.holes[-1][1], r.holes[-1][2]))
         os.makedirs(a.outdir, exist_ok=True)
         want = set(a.extract) if a.extract else {p["name"] for p in md["partitions"]}

@@ -38,7 +38,7 @@ PEER_PREFIXES = (
     "kernel/upstream/",
     ".pi/plans/upstream-watch",
 )
-PEER_EXACT = {"device/reports/upstream-watch-20261223.md"}
+PEER_EXACT = {"upstream/reports/upstream-watch-20261223.md"}
 
 
 def repo_root_default():
