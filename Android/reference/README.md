@@ -11,11 +11,11 @@
 | 原生 Android 启动链（a 槽 ZUXOS / stock、super LP extents、vbmeta/AVB、slot/GPT、BCB/misc、EDL/fastboot、adb） | `Android/`（本目录仅作参考） | 设备上**原生** Android 分区/镜像/启动问题归这里；容器不是原生 Android |
 | Android 容器（droidloom 主路线、Waydroid 冷备） | `droidloom/` `waydroid/` | 宿主 Linux 里跑 Android 容器；其系统/网络/adb 边界在对应主题，**不在本目录搬运** |
 | ATL（Android Translation Layer） | `atl/` | Linux 用户态翻译层（跑 Android 应用，非 Android 系统/容器） |
-| UEFI 引导（Mu/GRUB/ESP/`recovery_b`/`vendor_boot_b`/双系统菜单/BCB） | `kernel/uefi/`（权威原件） | `Android/reference/uefi-bslot/` 只是 **Android 侧镜像副本**（见 §2）；结论/版本/补丁以 `kernel/uefi/` 为准 |
+| UEFI 引导（Mu/GRUB/ESP/`recovery_b`/`vendor_boot_b`/双系统菜单/BCB） | `uefi/`（权威原件） | `Android/reference/uefi-bslot/` 只留 **Android 侧摘要指针**（见 §2）；结论/版本/补丁以 `uefi/` 为准 |
 | 设备/分区/GPT/备份实证 | `device/`（`device/reports/android-*.md`、`device/scripts/android-*.py`、`device/backup/`） | 备份与运行产物不入 git（见 `android-assets-and-backup-index.md`） |
 | 内核 / 桌面栈 / 输入法 / 游戏 | `kernel/` `phosh/` `ime/` `gaming/` | 宿主侧；与原生 Android 仅在设备共享/适配面有交集 |
 
-**一句话**：原生 Android 归 `Android/`；Android 容器归 `droidloom/`/`waydroid/`；UEFI 引导归 `kernel/uefi/`；本目录的 `uefi-bslot/` 仅作 Android 侧镜像。
+**一句话**：原生 Android 归 `Android/`；Android 容器归 `droidloom/`/`waydroid/`；UEFI 引导归顶层 `uefi/`；本目录的 `uefi-bslot/` 仅作 Android 侧摘要指针。
 
 ## 1. 本目录文件
 
@@ -23,18 +23,18 @@
 |---|---|
 | `android-assets-and-backup-index.md` | Android 相关备份/资产位置与关键 sha/文件清单（实查 `device/backup/HA2EXB0E-16+512/` 与既有 manifest；只读、不复制 img） |
 | `android-toolchain-and-tools.md` | 原生 Android 相关工具指针（lpdump/super、boot img、AVB、fastboot、EDL、易混脚本）与本机路径约定 |
-| `uefi-bslot/` | 从 `kernel/uefi/` 复制的少量关键文档/脚本 + `uefi-bslot/README.md` 提炼结论 |
+| `uefi-bslot/` | 仅 `README.md`：UEFI 纯 b 槽/GRUB 双系统菜单的 Android 侧结论提炼与 `uefi/` 原件指针 |
 
-## 2. UEFI / 双系统相关（Android 侧镜像）
+## 2. UEFI / 双系统相关（Android 侧摘要指针）
 
-`Android/reference/uefi-bslot/` 中的文档/脚本**复制自** `kernel/uefi/`，供 Android 侧查阅：
-- `uefi-bslot-plan-20261121.md`（原 `kernel/uefi/archive/20261219-reports-old/`）：纯 b 槽部署 + GRUB 菜单放 a 槽 Android 的方案与未知量。
-- `uefi-dtbo-a-rootcause-20261110.md`（同上）：a 槽 `dtbo_a` 原厂 Android DTBO 会被 ABL 套到自研 DTB 上卡 logo；与原生 Android 需真 dtbo 冲突。
-- `191-…` `939-…` `76-…`（原 `kernel/uefi/pitfalls/sessions/`）：两形态枚举差异/槽自动回退、回落取证 `boot_id` 判据、fastboot v3 头与槽被标 unbootable。
-- `uefi-a-slot-prepare.sh`、`esp-install-grub.sh`、`esp-apply.sh`、`grubenv-set.sh`（原 `kernel/uefi/scripts/`）。
+`Android/reference/uefi-bslot/` 只保留 `README.md`（结论速览 + 原件指针；原逐字节副本已在主题迁移轮去重删除）。
+要读原件请到顶层 `uefi/`：
+- `uefi/archive/20261219-reports-old/uefi-bslot-plan-20261121.md`：纯 b 槽部署 + GRUB 菜单放 a 槽 Android 的方案与未知量。
+- `uefi/archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md`：a 槽 `dtbo_a` 原厂 Android DTBO 会被 ABL 套到自研 DTB 上卡 logo；与原生 Android 需真 dtbo 冲突。
+- `uefi/pitfalls/sessions/{191,939,76}-*`：两形态枚举差异/槽自动回退、回落取证 `boot_id` 判据、fastboot v3 头与槽被标 unbootable。
+- `uefi/scripts/{uefi-a-slot-prepare.sh,esp-install-grub.sh,esp-apply.sh,grubenv-set.sh}`：脚本原件（`ROOT` 按 `uefi/scripts/../..` 解析）。
 
-要点提炼与边界见 `uefi-bslot/README.md`。**原件仍在 `kernel/uefi/`**：脚本的 `ROOT` 按原位置（`kernel/uefi/scripts/../../..`）解析，
-本目录副本**不要直接运行**（要跑请跑到 `kernel/uefi/scripts/` 的原件，或复制回原位/显式改 `ROOT`）。
+要点提炼与边界见 `uefi-bslot/README.md`。
 
 ## 3. 其他主题里与原生 Android 相关的指针（只写指针，不搬运）
 

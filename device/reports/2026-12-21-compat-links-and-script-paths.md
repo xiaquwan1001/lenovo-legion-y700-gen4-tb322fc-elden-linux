@@ -72,7 +72,7 @@
 | `patches-userland/` | 7 行（非注释 3） | 少数注释/文档字符串（如 `osk-retrigger-probe.sh` 注释、`style-calibration.py` 说明） |
 
 - `~/elden-cache` 在脚本目录内已清零（均改 `~/y700-elden/kernel/cache`）；仓库外兼容软链 `~/elden-cache` 保留并指向 `kernel/cache`。
-- 复核补充的既有残留（分仓 `995ed7f3e8` 后即失效、本提交未引入）：`$ROOT/reports/*` 4 处（`kernel/display/scripts/q28-por-rounds.sh:28,143`、`kernel/uefi/scripts/uefi-build-variant.sh:22`、`kernel/uefi/scripts/uefi-flashed-trial.sh:78`）、`$ROOT/.githooks` 3 处（`device/scripts/vk-alloc.sh:32-35`），以及 9 个被跟踪 kbuild `.cmd` 产物被误做 `out/→device/out/` 字符串改写（噪声，建议清理归档）。另复核后已停掉卡在 `secret-tool` 的旧 `elden-mailbox-cleanup.service` 并 `systemctl --user reset-failed` 三个残留 failed 单元，两个 timer 仍 active。
+- 复核补充的既有残留（分仓 `995ed7f3e8` 后即失效、本提交未引入）：`$ROOT/reports/*` 4 处（`kernel/display/scripts/q28-por-rounds.sh:28,143`、`uefi/scripts/uefi-build-variant.sh:22`、`uefi/scripts/uefi-flashed-trial.sh:78`）、`$ROOT/.githooks` 3 处（`device/scripts/vk-alloc.sh:32-35`），以及 9 个被跟踪 kbuild `.cmd` 产物被误做 `out/→device/out/` 字符串改写（噪声，建议清理归档）。另复核后已停掉卡在 `secret-tool` 的旧 `elden-mailbox-cleanup.service` 并 `systemctl --user reset-failed` 三个残留 failed 单元，两个 timer 仍 active。
 - 待决策：`tree-lease.sh` 被上轮分仓按 meta 移出仓库，但 `device/scripts/rambuild.sh`、`kernel/build/scripts/patch-claim-check.sh`、`kernel/upstream/scripts/check-series-selfcontained.sh`、`gate-board-dts-pure-upstream.sh`、`gate-upstream-dtbs.sh` 仍引用它；本轮不改其语义（未恢复/未删功能），建议下一轮决定「恢复进 `kernel/build/scripts/` 并改指」或「改接 host-budget/dev-lease」。
 - 其他：`device/scripts/cache-audit.sh` 与 `kernel/build/versions/cache-ledger.tsv` 仍按旧根软链名（`build/`、`geekidos-linux/` 等）建账，删除根 `build` 软链后需下一轮把台账行迁到 `kernel/*` 新布局；`~/bin/elden-apply-recipe` 指旧 `build/uefi-woa-prep`（目标本已不存在）。
 

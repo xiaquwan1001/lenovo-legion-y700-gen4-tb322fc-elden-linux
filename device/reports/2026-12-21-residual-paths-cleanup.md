@@ -24,7 +24,7 @@
 - 原件：`~/backup/y700-meta-20261221/scripts/trial.sh`（498 行，设备实验闸门 + record + selftest）。
 - 处理：**恢复进 `device/scripts/trial.sh`**；内部 `ROOT` 改 `dirname "$0"/../..`（= 仓库根），下方 `$ROOT/scripts/*` 全改到新址：
   - `device/scripts/{odirect-sha.py, device-regression.sh, lib-device-lock.sh, lib-fastboot.sh, device-ctl}`
-  - `kernel/uefi/scripts/uefi-a-slot-prepare.sh`、`kernel/display/scripts/q28-devprobe.sh`
+  - `uefi/scripts/uefi-a-slot-prepare.sh`、`kernel/display/scripts/q28-devprobe.sh`
   - 默认 `OUT=$ROOT/device/out`、`TDIR=$ROOT/device/reports/trials`；usage 文字同步。
 - 调用方 **4 处**（报告只列 3 处，第 4 处是 `kernel/power/scripts/sleep-sweep.sh:45` 的 `TS="$(dirname "$0")/trial.sh"`，目录里没有它 ⇒ 健康门静默形同虚设）：
 
@@ -32,7 +32,7 @@
 |---|---|
 | `device/scripts/n5b-vk64-death-rate.sh:407` | `$ROOT/device/scripts/trial.sh`（record 默认落 `device/reports/trials`，与既有件一致） |
 | `kernel/display/scripts/q28-por-rounds.sh:121` | `$ROOT/device/scripts/trial.sh` + `TRIALS_DIR="$TDIR"`（保持 `kernel/display/reports/trials`） |
-| `kernel/uefi/scripts/uefi-flashed-trial.sh:224` | `$ROOT/device/scripts/trial.sh gate`（只 gate，不落 record） |
+| `uefi/scripts/uefi-flashed-trial.sh:224` | `$ROOT/device/scripts/trial.sh gate`（只 gate，不落 record） |
 | `kernel/power/scripts/sleep-sweep.sh:45` | 改指 `device/scripts/trial.sh`；缺件时照原样打 ⚠ 告警（不静默假成功） |
 
 - 验证：`device/scripts/trial.sh selftest` **全 PASS**。
@@ -42,10 +42,10 @@
 | 文件 | 行 | 前 → 后 |
 |---|---|---|
 | `kernel/display/scripts/q28-por-rounds.sh` | 28, 82, 88, 141, 143（+ 头注 4 行） | `reports/{trials,artifacts}` → `kernel/display/reports/{trials,artifacts}`（`TDIR`/`OUT_REL`/`Q32_REL`/汇总） |
-| `kernel/uefi/scripts/uefi-build-variant.sh` | 22 | `ART=$ROOT/reports/artifacts` → `$ROOT/kernel/uefi/reports/artifacts` |
-| `kernel/uefi/scripts/uefi-flashed-trial.sh` | 78 | `OUTDIR` → `$ROOT/kernel/uefi/reports/artifacts/uefi-flashed-...` |
-| `kernel/uefi/scripts/uefi-r21-sbstop-ladder.sh` | 79 | `OUTDIR` → `$ROOT/kernel/uefi/reports/artifacts/...` |
-| `kernel/uefi/scripts/uefi-r21-p7-ladder.sh` | 156,161,205 | `reports/artifacts` → `kernel/uefi/reports/artifacts`（+:208 `"$ROOT"/out/r21-sbstop-p*` → `"$ROOT"/device/out/...`） |
+| `uefi/scripts/uefi-build-variant.sh` | 22 | `ART=$ROOT/reports/artifacts` → `$ROOT/uefi/reports/artifacts` |
+| `uefi/scripts/uefi-flashed-trial.sh` | 78 | `OUTDIR` → `$ROOT/uefi/reports/artifacts/uefi-flashed-...` |
+| `uefi/scripts/uefi-r21-sbstop-ladder.sh` | 79 | `OUTDIR` → `$ROOT/uefi/reports/artifacts/...` |
+| `uefi/scripts/uefi-r21-p7-ladder.sh` | 156,161,205 | `reports/artifacts` → `uefi/reports/artifacts`（+:208 `"$ROOT"/out/r21-sbstop-p*` → `"$ROOT"/device/out/...`） |
 | `device/scripts/t2-stock-lun45.sh` | 24（+ :7 注释） | 绝对旧路径 → `/home/xuqianhui/y700-elden/device/reports/artifacts/bl-stuck-20261118/flash`（实存） |
 
 ## 4. `$ROOT/patches/upstream`（`upstream-blob-drift.sh:64`）
@@ -85,7 +85,7 @@
 | `waydroid/scripts/waydroid-haptics-bake-vendor.sh:39` | `"$OLDPWD/scripts/...py" \|\| ...` | 只留 `waydroid/scripts/waydroid-haptics-bake-patch.py` | 上一轮改后 `$OLDPWD` 那半本就试错 |
 | `phosh/scripts/build-phosh-arm64.sh:25,80` | `$REPO/patches-userland/upstream/0001-monitor-keep-power-save-state-consistent.patch`（件已不在） | `PATCH` 默认 = `phosh/drafts/phosh-2005-review-20261218`（系列目录，现形 2 枚），支持单文件或目录按名序 apply | 原单枚补丁已被 MR!2005 重写取代（`:11` 注释也改） |
 | `device/scripts/devlogs.sh:53-63` | `"$device/out/..."`（未定义变量，set -u 下崩） | `"$out/..."`（局部变量） | **上一轮批量改写 `out/`→`device/out/` 误伤 `$out`**；同一提交引入 |
-| `kernel/uefi/scripts/uefi-r21-p7-ladder.sh:190-191` | `$device/out/build.log`、`[ -f "$device/out/SM8750_EFI.fd" ]`（未定义，set -u 下崩） | `$out/build.log`、`[ -f "$out/SM8750_EFI.fd" ]` | 同上，上一轮改写误伤 |
+| `uefi/scripts/uefi-r21-p7-ladder.sh:190-191` | `$device/out/build.log`、`[ -f "$device/out/SM8750_EFI.fd" ]`（未定义，set -u 下崩） | `$out/build.log`、`[ -f "$out/SM8750_EFI.fd" ]` | 同上，上一轮改写误伤 |
 | `ime/scripts/deploy-zh-ime.sh:21` | `$HERE/../patches-userland/zh-ime` | `$HERE/../patches/zh-ime` | 断链（`ime/patches/zh-ime` 实存） |
 | `phosh/scripts/gesture-apk-flows-selftest.sh:18` | `$HERE/../tools/apk-install/apk_install.py`（`phosh/tools` 不存在，自检直接 exit 2） | `$HERE/../../device/scripts/tools/apk-install/apk_install.py` | 改后自检 **177/177 PASS** |
 | `kernel/power/scripts/pre-poweroff-snapshot.sh:35,44` | `mkdir -p logs`；`for pat in reports/*-r65-*.md`（旧根） | `mkdir -p device/logs`；`*/reports/*-r65-*.md` / `*.tsv` | 一次性 r65 快照脚本的 glob 改跨主题 |
@@ -151,7 +151,7 @@
 
 ## 13. 残余（**既存失效，非本轮分仓引入**，未改）
 
-- `kernel/uefi/scripts/uefi-build-variant.sh:20` 的 `REPO` 默认 `~/y700-elden/kernel/cache/build/uefi-woa-prep/repos/7-mu-lenovo`（= UEFI 树；整棵 `uefi-woa-prep` 已不在盘；路径形式已是规范落点）。
+- `uefi/scripts/uefi-build-variant.sh:20` 的 `REPO` 默认 `~/y700-elden/kernel/cache/build/uefi-woa-prep/repos/7-mu-lenovo`（= UEFI 树；整棵 `uefi-woa-prep` 已不在盘；路径形式已是规范落点）。
 - `kernel/audio/scripts/audio-tplg/build.sh:7` 的 `REPO=$HERE/../../stock-src/audioreach-topology`（`stock-src` 从未在库，分仓前即如此）。
 - `device/scripts/fix-ab-mark-successful.sh:197` 的设备侧单元源候选 `${ELDEN_REPO:-/nonexistent}/rootfs/...`（既有回退，未动）。
 - `kernel/build/scripts/ramoops-forensics` 与 `device/scripts/ramoops-forensics` 仍跟踪的 `.ko/.o/.mod/.mod.c/Module.symvers/modules.order`（只清 `.cmd`，未跨出本轮范围）。

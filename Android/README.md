@@ -2,7 +2,7 @@
 
 > **范围**：设备上的**原生** Android（原厂 ZUXOS、a/b 槽、ABL/GPT、super 动态分区、vbmeta/AVB/KSU、
 > recovery、debug adb、EDL/fastboot 写盘）。**不含** Android 容器（`droidloom/`、`waydroid/`）
-> 与 ATL（`atl/`）；UEFI 引导权威源在 `kernel/uefi/`（本目录只做 Android 侧参考镜像）。
+> 与 ATL（`atl/`）；UEFI 引导归顶层 `uefi/`（本目录只做 Android 侧摘要指针）。
 > 整理日期：2026-12-25；只提炼结论/代码/经验，**不搬运会话**。
 
 ## 子目录入口（按 AGENTS 主题分仓约定）
@@ -15,7 +15,7 @@
 | `archive/` | 11 月及更早的历史报告（原 `device/archive/20261219-reports-old/` 中 Android 相关件） |
 | `pitfalls/` | 原生 Android 侧踩坑索引 `README.md` + 归类判据集 `android-native-pitfalls.md`（58 条；原 `device/pitfalls/sessions/` 仍为权威源） |
 | `scripts/` | 从 `device/scripts/` 与 `device/reports/artifacts/` 逐字节复制的 53 个 Android/槽位/GPT/EDL 脚本 + `README.md` 用途/来源/风险索引；**原件仍是唯一改动源** |
-| `reference/` | 跨主题边界、备份资产实查索引、工具链指针、`uefi-bslot/`（`kernel/uefi/` 少量关键文档/脚本的 Android 侧副本，不可直接运行） |
+| `reference/` | 跨主题边界、备份资产实查索引、工具链指针、`uefi-bslot/`（`uefi/` 的 Android 侧摘要指针，仅 README） |
 | `patches/` | 暂无独立补丁件；debug/adb 相关改动目前以块级备份与报告记录（见 `patches/README.md`） |
 
 ## 先看这几条（违反即事故）
@@ -35,5 +35,5 @@
 - 设备/分区/槽位/双系统布局：`device/docs/DEVICE/README.md`、`device/docs/RUNBOOK-BRINGUP/*`
 - 踩坑原文与编号证据：`device/pitfalls/sessions/`（索引 `device/pitfalls/PITFALLS-INDEX.md`）
 - 脚本原件：`device/scripts/`；报告原件：`device/reports/`、`device/archive/`
-- UEFI/双系统菜单：`kernel/uefi/`（`reference/uefi-bslot/` 仅副本）
+- UEFI/双系统菜单：顶层 `uefi/`（`reference/uefi-bslot/` 仅摘要指针）
 - 现行硬断言：仓根 `AGENTS.md`（本目录不复制其口径，冲突以 `AGENTS.md` 为准）

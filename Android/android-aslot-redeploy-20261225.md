@@ -148,6 +148,6 @@
    - 用 `debug-patch/pre/{vendor_a_15007,vendor_a_15009,vendor_a_86355}.bin` 按真实 LP extents 回写 3 个物理位置；
    - 回写后 adb 可能停止/需授权，先确认能通过屏幕或 Linux b 侧操作；
    - 回写前保留当前 super 相关块备份与读回。
-2. **UEFI/GRUB 菜单部署（未上机）**：计划 `recovery_b ← Mu UEFI 载荷`、`vendor_boot_b ← FAT32 ESP(4K 扇区)`、`misc` BCB 触发；`boot_b` 保持 Linux 不动。资产/方案在 `kernel/uefi/`（`uefi-bslot-plan-20261121.md`、`grub-arm64-*.sh`、`esp-*.sh`）。注意任何 super 内写都必须走真实 LP extents。
+2. **UEFI/GRUB 菜单部署（未上机）**：计划 `recovery_b ← Mu UEFI 载荷`、`vendor_boot_b ← FAT32 ESP(4K 扇区)`、`misc` BCB 触发；`boot_b` 保持 Linux 不动。资产/方案在 `uefi/`（`uefi-bslot-plan-20261121.md`、`grub-arm64-*.sh`、`esp-*.sh`）。注意任何 super 内写都必须走真实 LP extents。
 3. **未解/未证实**：crash log 中另有 `vendor.qti.qvirt-service_rs` 找不到 `liblogger.dylib.so` 的周期性 linker 错误，以及一次 `vendor.qti.frameworks.utils` seapp context 报错；不属于本次开发人员选项崩溃，是否原厂既有、是否影响 ZUXOS 功能**未解**，后续可按需查。
 4. 进度记录：git commit trailers + 任务板 `t-20261225-15a47d`；本报告按用户要求放在 `Android/` 目录。

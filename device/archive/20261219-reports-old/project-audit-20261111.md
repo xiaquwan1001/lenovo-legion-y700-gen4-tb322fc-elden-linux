@@ -14,8 +14,8 @@
 |---|---|---|
 | `out/boot-elden-vk61.img` | TASKS:46（G1-30 行证据列）、versions/vk-triage.tsv、archive 多处 | **全仓不存在该文件**，且不在 `backup/out-history-20261105/ARCHIVE.tsv` 归档账内（账内 114 件无 vk61/vk63/dp5/vk74/m1-baseline）；仅剩 `out/boot-elden-vk61.manifest`。建议：G1-30 行改指 manifest + `versions/vk-kernel-identity.tsv` 逐字节证据，或补一行「镜像件已删、证据以 manifest+sha 为准」 |
 | `out/boot-elden-vk63.img` / `dp5.img` / `vk74-q28power.img` / `m1-baseline.img` / `cdsp-vk47clean.img` | TASKS 各行 | 同上：只剩 `.manifest`，镜像件已删 |
-| `out/r21-sbstop-p{38,45,58,59,61}/uefi-preamble*-r1.img` 及 `out/r21-sbstop/` | TASKS §5 多处（p45/p58/p59/p61 各块）| 2026-11-10「发送清理」会话：9 明言已删（释放 7.39 GiB）；但 TASKS §5 各历史块仍原样引用。建议：在这些块首统一加一行「镜像件已于 2026-11-10 删除，配方/补丁在 `patches/uefi/`，sha 见会话记录」，不必逐路径改 |
-| `patches/uefi/p58-kept.sh`、`scripts/envpass-provision.sh`、`scripts/sensor-send-termux.sh`、`tools/render.py`、`tools/verify.sh` | TASKS 各行 | 文件不存在（rg 全仓无引用或仅 TASKS 自引）。建议逐条改指现存等价物或删除引用 |
+| `out/r21-sbstop-p{38,45,58,59,61}/uefi-preamble*-r1.img` 及 `out/r21-sbstop/` | TASKS §5 多处（p45/p58/p59/p61 各块）| 2026-11-10「发送清理」会话：9 明言已删（释放 7.39 GiB）；但 TASKS §5 各历史块仍原样引用。建议：在这些块首统一加一行「镜像件已于 2026-11-10 删除，配方/补丁在 `patches/mu-silicium/`，sha 见会话记录」，不必逐路径改 |
+| `patches/mu-silicium/p58-kept.sh`、`scripts/envpass-provision.sh`、`scripts/sensor-send-termux.sh`、`tools/render.py`、`tools/verify.sh` | TASKS 各行 | 文件不存在（rg 全仓无引用或仅 TASKS 自引）。建议逐条改指现存等价物或删除引用 |
 
 参考脚注：`scripts/check-progress-counts.sh` 实跑输出 **G1 35/36、G2 8/13**，与 TASKS:14/24 的口径一致（未过期）。
 

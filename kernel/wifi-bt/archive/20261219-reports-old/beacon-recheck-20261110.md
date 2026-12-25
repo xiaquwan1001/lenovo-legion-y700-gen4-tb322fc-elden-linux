@@ -7,7 +7,7 @@
 
 复核人：独立子代理（只读；未用 fastboot，仅 2 条 ssh 只读命令核实分区现状）。
 材料：`reports/artifacts/uefi-p63-flash-20261109/`、`reports/artifacts/uefi-p62-flash-20261109/`、
-`patches/uefi/20261109R64..R67/`、`patches/uefi/p63/p65/p66-recipe.txt`、
+`patches/mu-silicium/20261109R64..R67/`、`patches/mu-silicium/p63/p65/p66-recipe.txt`、
 会话记录 `.pi/sessions/2026-11-09T06-09-58-*.jsonl`（用于钉死 dump↔启动形态的对应关系）。
 
 ## 0. dump ↔ 启动形态对应（先钉死，后面引用）
@@ -86,7 +86,7 @@
 
 ## 下一发怎么设计才能无歧义（具体到补丁）
 
-核心病灶：R66 信标 = **固定 LBA + 内容只随 stage 变 + 单块覆写** ⇒ 跨 boot 残留不可区分。改 `patches/uefi/20261109R66-beacon2/0001-*.patch` 中 `R66Beacon()`：
+核心病灶：R66 信标 = **固定 LBA + 内容只随 stage 变 + 单块覆写** ⇒ 跨 boot 残留不可区分。改 `patches/mu-silicium/20261109R66-beacon2/0001-*.patch` 中 `R66Beacon()`：
 
 1. **每 boot 唯一 nonce + 累积式轨迹**：
    - 静态 `m_R66Log[R66_BUF_SZ]`；新增 `R66BeaconInit()`：读 0x7FD000 块，若前 6 字节 ≠ `"R66LOG"` 则 `ZeroMem` 并写入 `R66LOG boot=<nonce>\n`，否则解析上一条轨迹长度续写。

@@ -54,7 +54,7 @@ code-boundary	reference/**	上游参照切片（只读参照集，边界判定�
 mail-io	patches/**	邮件系列目录（v1..vN 与 cover），与 impl-worker 共用同一目录
 mail-io	out/mail-*/**	邮件工作目录（收件/草稿/投递日志）：gitignore 不纳管，但 git status 会看到，必须有人认领
 mail-io	reports/**	收信分诊与发信报告的唯一落点（42-send-preflight 的对面）
-physical-exec	scripts/**	构建/打包/设备侧脚本（build-kernel/uefi/device-ctl 一族）
+physical-exec	scripts/**	构建/打包/设备侧脚本（build-uefi/device-ctl 一族）
 physical-exec	packaging/**	打包件（轮子/deb/线刷包描述）
 physical-exec	initramfs/**	initramfs 源与脚本
 physical-exec	rootfs/**	用户态镜像源（alpine/deb 工作树，多数被 gitignore）

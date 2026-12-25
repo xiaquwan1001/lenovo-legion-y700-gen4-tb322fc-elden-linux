@@ -1,7 +1,7 @@
 # kernel/ —— 内核补丁、配置与子系统（SSOT 规则）
 
 > **2026-12-21 分仓布局**：补丁按子系统分散在 `kernel/<子系统>/patches/`（`audio/` `display/` `dts/` `wifi-bt/`
-> `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `uefi/` `general/`）；
+> `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `general/`；UEFI/引导链已独立为顶层 `uefi/`）；
 > 上游系列草稿/备料在 `kernel/<子系统>/drafts/` 与 `kernel/upstream/`；内核配置/构建脚本与配置快照在 `kernel/build/`
 > （`kernel/build/scripts/`、`kernel/build/patches/`）。
 > 本文档沿用原 `patches/` README 口径；下文旧路径按上面对应新位置理解。
@@ -36,7 +36,6 @@ git -C build/daily format-patch -o ../../kernel/<子系统>/drafts/<系列名>/ 
 |---|---|---|
 | `kernel/upstream/` + `<子系统>/drafts/` | 向上游投递过的系列备料 + 状态 | 各系列 `README`；各主题 `reports/upstream-status-*` |
 | `<子系统>/patches/kernel-history/`、`kernel/build/patches/kernel-history/` | 内核历史增量补丁集（浅克隆仓的权威文本记录） | `git log -3 -- device/docs/RESOURCES/README.md` |
-| `kernel/uefi/` | UEFI / EDK2 线的补丁与配方 | `kernel/uefi/versions/patches-uefi-status.tsv` |
 | `local/`、`dt/`、`extmod/` | 本地驱动/DT/外部模块改动 | 各目录 README（无则看补丁头） |
 | 各特性目录（`aw86927-*`、`m4-camss-*`、`gunyah/`、`phoc-*`、`waydroid-camera-*` …） | 一次性系列的备料与产物说明 | 目录内 `README` |
 | `kernel/build/patches/config-history-20261113/` | 历史 `.config` 快照归档（tar.zst + 逐件 sha） | 该目录 `README` |

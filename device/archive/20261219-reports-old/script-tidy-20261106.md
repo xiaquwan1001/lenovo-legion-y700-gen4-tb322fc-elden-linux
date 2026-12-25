@@ -83,11 +83,11 @@
 | 从未被提及的脚本 | 处理完（见 §2.2） |
 | `patches/current-tree` 指向 | `build/daily` 存在（`ls -l patches/current-tree`） |
 | `build/` 树名引用 | 未做全量核对（上轮 11-05 归档过 29 棵旧树，脚本里的旧树名引用未逐条查）；**待下一轮**：`git grep -n 'build/[a-z0-9-]*' -- scripts/` 与 `ls build/` 求差 |
-| `patches/uefi/` 45 个目录分级 | **未做**（需逐目录读 patch + 对应报告，≥1 h）⇒ 明确留给下一轮 |
+| `patches/mu-silicium/` 45 个目录分级 | **未做**（需逐目录读 patch + 对应报告，≥1 h）⇒ 明确留给下一轮 |
 
 ## 5. 下一轮可直接执行的清单（按收益/代价排序）
 
-1. **`patches/uefi/` 分级**（45 目录，520 KB）：按「已推翻（对应报告已加作废头）/ 已定案（结论进 SSOT）/ 仍活（11-06 窗口用）」三类，
+1. **`patches/mu-silicium/` 分级**（45 目录，520 KB）：按「已推翻（对应报告已加作废头）/ 已定案（结论进 SSOT）/ 仍活（11-06 窗口用）」三类，
    把前两类移进 `archive/patches-uefi-<date>/` 并在 `TASKS` §5 留一行指针。判据：每个目录能在 `reports/` 找到唯一归属报告。
 2. **`p7`/`preamble7` 打包配方脚本化**（见 `archive/20261219-reports-old/out-uefi-trim-20261106.md` §3，与 UEFI 主线并行）。
 3. **家族索引两行**：`serial-*`（7 个）与 `waydroid-*`（12 个）各在 `RESOURCES` §2.1 加一行「成员 + 一句话区别」。

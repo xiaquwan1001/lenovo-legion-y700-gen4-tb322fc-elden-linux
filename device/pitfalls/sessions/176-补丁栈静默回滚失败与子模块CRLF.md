@@ -8,7 +8,7 @@
   裸 `git apply` 会静默对不上 ⇒ 补丁未进配方而构建「成功」。
 - 证据指针：`archive/20261219-reports-old/uefi-p45-ebscreen-prebuilt-20261107.md` §6、
   `scripts/uefi-build-variant.sh`（`apply_patch`/`revert_patch`/`reset_tree`）、
-  补丁 `patches/uefi/20261107R39-ebscreen/`、`patches/uefi/20261107R40-noclear/`
+  补丁 `patches/mu-silicium/20261107R39-ebscreen/`、`patches/mu-silicium/20261107R40-noclear/`
 - ★SSOT 待并入：`PITFALLS/README.md` #545（已并入）
 
 ## #545 补丁栈脚本「回滚失败也返回成功」⇒ 工作区残留改动藏在子模块里

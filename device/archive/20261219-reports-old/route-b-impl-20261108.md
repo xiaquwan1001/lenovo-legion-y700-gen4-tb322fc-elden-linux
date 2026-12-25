@@ -27,7 +27,7 @@
   DisplayVerifiedBootScreen/VBSendMilestone 全套；非 SUCCESS 则原逻辑继续（原行为零改动）。
 - 无 .inf/.dsc 改动：两个 GUID 实例已由 `LinuxLoader.inf`/`BootLib.inf` [Protocols] 链接。
 
-补丁：`patches/uefi/20261108R55-espboot/0001-verifiedboot-esp-first.patch`（头部含判据，
+补丁：`patches/mu-silicium/20261108R55-espboot/0001-verifiedboot-esp-first.patch`（头部含判据，
 正文为 `git diff` 原文，可 `git apply` 复现）。
 
 ## §2 构建账

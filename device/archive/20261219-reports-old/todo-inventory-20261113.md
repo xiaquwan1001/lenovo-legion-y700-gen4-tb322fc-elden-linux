@@ -44,7 +44,7 @@
 | **A21** | **U1 mainline 重做 GPT 手术**（U1 已逆手术：`linux17` 删、`/data` 回 211 GiB） | 写盘高风险，需批准 + 三选一备份；U1 现是唯一「stock a 槽 + root」单元，做完即丢 | `DEVICE/README.md` §2.2/§2.3；`TASKS/README.md` §5 §4 风险登记 |
 | **A22** | **上游合并候选「可选 9 条」（#4–#12）是否排期**（pinctrl UAF / uefisecapp 溢出 / dwc3 ×3 / camss ×1 组 / drm-msm ×2 / ath12k ×2 / cmd-db ×1） | 改 `build/daily` 内核树 + 需上机回归；**批 1（必修 3 + 顺带 3）已随 vk189 上机，可选 9 条未批准** | `TASKS/README.md`:142；`archive/20261219-reports-old/upstream-merge-candidates-20261112.md` §0 + §2 批 2/批 3 |
 | **A23** | **GitHub 侧 `attic/*` tag 补推**（hook 拒绝、120 s 超时；USTC 已有） | 需 PAT / 网页手动，agent 不代填凭据 | `archive/20261219-reports-old/git-tidy-20261113.md` §1「仍未收束」+ §5.2 |
-| **A24** | **`patches/` 大目录是否立项裁剪**（`patches/upstream/` 40 个系列目录、`patches/uefi/` 225 件） | git-tidy 明确「合并会破坏审计链 ⇒ 如需精简应单独立项」⇒ 需裁决是否立项、按什么判据裁 | `archive/20261219-reports-old/git-tidy-20261113.md` §5.3 |
+| **A24** | **`patches/` 大目录是否立项裁剪**（`patches/upstream/` 40 个系列目录、`patches/mu-silicium/` 225 件） | git-tidy 明确「合并会破坏审计链 ⇒ 如需精简应单独立项」⇒ 需裁决是否立项、按什么判据裁 | `archive/20261219-reports-old/git-tidy-20261113.md` §5.3 |
 
 ---
 

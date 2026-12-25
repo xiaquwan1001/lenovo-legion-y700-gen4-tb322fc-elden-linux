@@ -1,10 +1,10 @@
 ## 仓库布局（按主题分仓，2026-12-21）
 
-根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `device/` `kernel/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/`。
+根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `device/` `kernel/` `uefi/` `Android/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/`。
 每个主题内约定：`patches/`（补丁与备料）、`drafts/`（草稿/上游未定稿）、`scripts/`（脚本）、`reports/`（报告）、`pitfalls/`（踩坑）、`archive/`（归档），按需另有 `versions/` `reference/`。
 
 - **设备文档**：入口 `git ls-files 'device/docs/*'`（设备/分区/槽位、资源、上机手册）。
-- **脚本落点**：通用设备/构建/刷写脚本 = `device/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`。
+- **脚本落点**：通用设备/构建/刷写脚本 = `device/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`；UEFI/引导链脚本 = `uefi/scripts/`。
 - **内核补丁**：`kernel/<子系统>/patches/`（上游系列备料见 `kernel/<子系统>/drafts/`；投递规则复核 `git log -5 -- kernel/upstream/README.md`）。
 - **踩坑**：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`，索引 `git log -3 -- device/pitfalls/PITFALLS-INDEX.md`。
 - **不纳管**：构建产物/运行镜像/备份（`device/out/` `device/backup/` `device/wt/` `device/logs/` `device/runs/` `kernel/cache/` 及上游源码软链）按 `.gitignore` 排除。

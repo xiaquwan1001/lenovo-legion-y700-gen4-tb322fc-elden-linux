@@ -139,7 +139,7 @@
 
 ## 8. 未解 / 未证实 / 未上机（不得当结论）
 
-- **[未上机] UEFI/GRUB 菜单部署**：计划 `recovery_b ← Mu UEFI 载荷`、`vendor_boot_b ← FAT32 ESP(4K 扇区)`、`misc` BCB 触发，`boot_b` 保持 Linux 不动；资产在 `kernel/uefi/`，**尚未开始**。[R25 §6.2]
+- **[未上机] UEFI/GRUB 菜单部署**：计划 `recovery_b ← Mu UEFI 载荷`、`vendor_boot_b ← FAT32 ESP(4K 扇区)`、`misc` BCB 触发，`boot_b` 保持 Linux 不动；资产在 `uefi/`，**尚未开始**。[R25 §6.2]
 - **[未解] 彻底回原厂纯净 ZUXOS 基线**：`vendor_a` 3 个 debug 块仍在（强制 adb / `vendor.usb.use_gadget_hal=0` / `ro.adb.secure=0`）；回写后 adb 可能停/需授权，需先确认能通过屏幕或 Linux b 侧操作。[R25 §6.1]
 - **[未解] ZUXOS/userspace 残留报错**：crash log 另有 `vendor.qti.qvirt-service_rs` 找不到 `liblogger.dylib.so` 的周期性 linker 错误，以及一次 `vendor.qti.frameworks.utils` seapp context 报错；是否原厂既有、是否影响功能**未解**。[R25 §6.3]
 - **[未解] GPT canonical 漂移**：现盘 18 项双轨 vs 仓内 canonical Denial 16 项，护栏类脚本会 DRIFT/拒刷；是否需要改 canonical 或改护栏需裁决。[`R/route-plan-20261220-zuxos.md` §0 #2]

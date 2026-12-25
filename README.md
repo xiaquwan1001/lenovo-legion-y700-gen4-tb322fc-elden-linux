@@ -63,7 +63,9 @@
 | 路径 | 内容 |
 |---|---|
 | `device/` | 设备/分区/槽位口径（`device/docs/`）、刷机/构建/设备控制脚本（`device/scripts/`）、踩坑（`device/pitfalls/`）、报告（`device/reports/`）、镜像产物（`device/out/`，不入库） |
-| `kernel/` | 内核各子系统：`display/` `dts/` `audio/` `wifi-bt/` `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `uefi/` `general/`；构建与配置 `kernel/build/`；上游投递 `kernel/upstream/` |
+| `kernel/` | 内核各子系统：`display/` `dts/` `audio/` `wifi-bt/` `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `general/`；构建与配置 `kernel/build/`；上游投递 `kernel/upstream/` |
+| `uefi/` | UEFI 固件与引导链（Project Mu/Silicium 补丁与配方、ABL 槽/GPT/BCB、ESP/GRUB、双系统菜单；入口 `uefi/README.md`） |
+| `Android/` | 原生 Android（ZUXOS / 原厂 a/b 槽 / ABL/GPT / super / 双系统重部署，入口 `Android/README.md`） |
 | `phosh/` | Phosh/Phoc/Stevia 桌面栈补丁、脚本与报告 |
 | `droidloom/` | droidloom 安卓容器（主路线） |
 | `waydroid/` | Waydroid 安卓容器（冷备）+ 网络/OTA 资源 |

@@ -8,7 +8,7 @@
   显式 `ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-`，否则 Kbuild 按 `uname -m` 选 `arch/x86`。
 - 证据指针：`archive/20261219-reports-old/uefi-p46-kernel-boot-success-20261107.md` §2/§3/§5、
   `reports/artifacts/uefi-p46-boot-success/ring-0xE3F80000-32k.bin`、
-  `patches/uefi/20261107R41-noebdump/`
+  `patches/mu-silicium/20261107R41-noebdump/`
 - ★SSOT 待并入：`PITFALLS/README.md` #546（已并入）
 
 ## #546 EB 之后缓存的 `BlkIo` 协议实例已失效：`WriteBlocks` 读出 0 ⇒ `blr 0`

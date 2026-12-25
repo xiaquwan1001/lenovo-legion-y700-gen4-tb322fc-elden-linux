@@ -1,6 +1,6 @@
 # 原生 Android 工具链与本机路径约定（指针）
 
-> 2026-12-25 实查/转抄；工具本体都在仓内 `device/scripts/`（少量在 `kernel/uefi/scripts/`），
+> 2026-12-25 实查/转抄；工具本体都在仓内 `device/scripts/`（少量在 `uefi/scripts/`），
 > EDL 工具链在仓外 `~/edl/`，Android SDK 平台工具在 `~/.local/opt/platform-tools/`。
 > 本文件只给指针与约定，不复制工具；原脚本头注是权威用法。
 
@@ -8,8 +8,7 @@
 
 1. **脚本相对项目根解析**：
    - `device/scripts/*` 内约定 `ROOT=$(cd "$(dirname "$0")/../.." && pwd)`（部分用 `cd "$(dirname "$0")/../.."`），默认产物 `/ 落点 = $ROOT/device/out/...`、备份 = `$ROOT/device/backup/...`。
-   - `kernel/uefi/scripts/*` 约定 `ROOT=$(cd "$(dirname "$0")/../../.." && pwd)`。
-   - ⇒ `Android/reference/uefi-bslot/` 里的脚本副本**层级不同**，直接跑会算错 ROOT；请运行 `kernel/uefi/scripts/` 的原件，或复制回原位。
+   - `uefi/scripts/*` 约定 `ROOT=$(cd "$(dirname "$0")/../.." && pwd)`（顶层 `uefi/` 后层级少一层）。
 2. **不入库目录**：`device/backup/*`、`device/out/*`、`device/logs/`、`device/runs/`、`device/wt/`、`kernel/cache/` 等按 `.gitignore` 排除（备份/镜像/构建产物不入 git；清单/报告/脚本才入库）。
 3. **设备侧约定**：设备脚本只写 POSIX sh、整文件 `scp` 到 /tmp 再 `sh`；`slot-attr.py` 需连同 `partlun.py` 一起 scp 到设备 `/tmp`（`/tmp` 重启即清）。
    设备侧查进程 `ps -eo comm | grep -cx`（`pgrep -x` 在 busybox 语义有假阴性）；写字符组 + `grep -vw $$`。
@@ -80,22 +79,22 @@
 
 > EDL 写盘前必须先 dump 将覆盖分区/GPT 双表并记回滚路径；写后读回校验（`AGENTS.md` 硬规则）。
 
-## 5. UEFI / ESP / GRUB / BCB（Android 侧相关，原件在 `kernel/uefi/scripts/`）
+## 5. UEFI / ESP / GRUB / BCB（Android 侧相关，原件在 `uefi/scripts/`）
 
 | 工具（原件路径） | 用途 |
 |---|---|
-| `kernel/uefi/scripts/uefi-a-slot-prepare.sh` | 备份并清空 `dtbo_a`（32 MiB 全 0），让 a 槽能跑自研件；**副作用：原生 Android 不能再从 a 槽启动**；支持 `--check`；备份落 `device/backup/dtbo_a-pre-uefi-<date>.img` + `ROLLBACK.txt` |
-| `kernel/uefi/scripts/esp-install-grub.sh` | 把 standalone arm64 GRUB 装到 ESP `\EFI\BOOT\BOOTAA64.EFI`（默认 stage，`--activate` 切换、`--rollback` 回滚） |
-| `kernel/uefi/scripts/esp-apply.sh` | 主机侧 ESP 目录 → FAT32 镜像 → 按 `--gpt` 找 `eldenesp` 写入并读回（默认 dry-run；`--build-only`；`--apply` 走 qdl） |
-| `kernel/uefi/scripts/grubenv-set.sh` | 设备上直接改 1024 B `grubenv`（逐行跳过 `#`，不依赖 grub-editenv） |
-| `kernel/uefi/scripts/grub-arm64-standalone.sh`、`grub-arm64-arming-build.sh`、`grub-bootfiles.sh` | 主机侧造 arm64 GRUB / 固定 default 两枚 EFI 切臂 / bootfiles |
-| `kernel/uefi/scripts/uefi-flashed-trial.sh` | 单发写 `boot_a` 等并观测的试飞入口 |
+| `uefi/scripts/uefi-a-slot-prepare.sh` | 备份并清空 `dtbo_a`（32 MiB 全 0），让 a 槽能跑自研件；**副作用：原生 Android 不能再从 a 槽启动**；支持 `--check`；备份落 `device/backup/dtbo_a-pre-uefi-<date>.img` + `ROLLBACK.txt` |
+| `uefi/scripts/esp-install-grub.sh` | 把 standalone arm64 GRUB 装到 ESP `\EFI\BOOT\BOOTAA64.EFI`（默认 stage，`--activate` 切换、`--rollback` 回滚） |
+| `uefi/scripts/esp-apply.sh` | 主机侧 ESP 目录 → FAT32 镜像 → 按 `--gpt` 找 `eldenesp` 写入并读回（默认 dry-run；`--build-only`；`--apply` 走 qdl） |
+| `uefi/scripts/grubenv-set.sh` | 设备上直接改 1024 B `grubenv`（逐行跳过 `#`，不依赖 grub-editenv） |
+| `uefi/scripts/grub-arm64-standalone.sh`、`grub-arm64-arming-build.sh`、`grub-bootfiles.sh` | 主机侧造 arm64 GRUB / 固定 default 两枚 EFI 切臂 / bootfiles |
+| `uefi/scripts/uefi-flashed-trial.sh` | 单发写 `boot_a` 等并观测的试飞入口 |
 | `device/scripts/qemu-full-chain-smoke.sh` | 同上 QEMU 全链烟测 |
 
-> 副本在 `Android/reference/uefi-bslot/`（见其 `README.md`）；只作 Android 侧镜像参考。
+> Android 侧摘要指针见 `Android/reference/uefi-bslot/README.md`；原件统一在顶层 `uefi/`。
 
 ## 6. 相关报告与踩坑（读工具前先扫一眼）
 
 - 报告：`device/reports/android-a-slot-r110-20261215.md`、`android-aslot-ea-r128-20261217.md`、`android-aslot-root-r121-20261217.md`、`android-aslot-rawdump-rootcause-20261218.md`、`android-boot-recovery-r127-20261217.md`、`android-gpt-audit-r111-20261215.md`、`android-clean-boot-route-20261219.md`、`android-linux-destroyed-20261218.md`、`route-plan-20261220-zuxos.md`；最新总结 `Android/android-aslot-redeploy-20261225.md`。
-- 踩坑：`device/pitfalls/sessions/{327,600,828,857,949,305,311}-*`；`kernel/uefi/pitfalls/sessions/{76,191,939,304,...}-*`。
+- 踩坑：`device/pitfalls/sessions/{327,600,828,857,949,305,311}-*`；`uefi/pitfalls/sessions/{76,191,939,304,...}-*`。
 - 资源总表：`device/docs/RESOURCES/README.md` §2（工具落点/版本/丢失件）；`device/docs/DEVICE/README.md`；`device/docs/RUNBOOK-BRINGUP/README.md`。

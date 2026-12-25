@@ -628,7 +628,7 @@ $ git status --short
 | **A12** | ①`.pi/AGENT-OPS.md:129`、`.pi/ORCHESTRATION.md:44/§9`、`.pi/CONCURRENCY.md:31` 改口 `settings.json` 的 `subagents` 段；②`git rm .pi/fabric.json` + `rm -rf .pi/fabric/` | `grep -rn fabric.json .pi/*.md AGENTS.md` 现只余三处**已改口**的说明句；`grep -rln fabric scripts/ .githooks/` = 0（无消费者） |
 | **A8** | `scripts/static-scan.py` 的 `SELF_OUTPUT` 加 `scripts/README.md` | **实证成立**：`git add -N scripts/zz-orphan-*.sh` 造 tracked 孤儿 → 修前 DEAD=`-`（被索引自吞）；修后 DEAD 命中，且**重建索引后仍命中** |
 | **A17** | ①`python3 scripts/reports-index.py` 重生成（633 → **694 篇**）；②新建 `scripts/doctor/31-reports-index.sh` 并接进 `check-doctor.sh` 的 `ALL` 档 | §31 双阴性对照：新增 `reports/zz-doctor-probe.md` ⇒ `--check rc=1`；手改 `报告总数` ⇒ `[FAIL] 过期`；复原 ⇒ `[ok] 最新（694 篇）` |
-| **A15** | `scripts/check-doc-assets.sh` 前缀 glob 收紧为「前缀命中数 ≤3」 | 真树仍 `checked=703 missing=0 skipped=7 PASS`（两条真截断 `PITFALLS/sessions/01`、`patches/uefi/20261106R31` 实测 n=1 仍过）；阴性对照 `scripts/ch`/`reports/uefi`/`patches/0` **3/3 判 MISSING** |
+| **A15** | `scripts/check-doc-assets.sh` 前缀 glob 收紧为「前缀命中数 ≤3」 | 真树仍 `checked=703 missing=0 skipped=7 PASS`（两条真截断 `PITFALLS/sessions/01`、`patches/mu-silicium/20261106R31` 实测 n=1 仍过）；阴性对照 `scripts/ch`/`reports/uefi`/`patches/0` **3/3 判 MISSING** |
 | **A2** | `scripts/check-layout.sh` 新增第 4 步（`vcs=ignore` 区不得有 ≥5 MiB 或 `.img/.bin/.mbn/.elf/.ko` 的 tracked 件）+ `versions/layout.tsv` 表头写明「ignore = 默认不入库，不是一件都不许」 | 真树 `PASS`；阴性对照：`git add -fN` 造 `out/zz-probe/big.img`（6 MiB）⇒ **两条红线都判 FAIL**，撤回后回 PASS |
 
 ### 6.2 对 §1 的三处修正（父代理指出，避免下轮误用）

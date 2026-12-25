@@ -117,7 +117,7 @@ python3 /tmp/scan_scripts.py
 - 报告面：`device/reports` 受跟踪 50,123,297 B（`du -sh` 主仓含 ignored 72M）、`droidloom/reports` 23,480,513 B（主仓 du 37M）；`phosh/reports` 3.6M、`atl/reports` 4.8M。
 - 高价值下一轮：
   1. **>14 天报告归档批**：以 2026-12-21 计（cutoff < 2026-12-07）尚有 **102 篇 md**（device 45 / droidloom 14 / atl 19 / gaming 12 / phosh 2 / kernel dts 4 / wifi-bt 6）；需重写 references（旧 `reports-archive-old.py` 已出仓，得先重造归档器或手工 manifest）——**建议单独一轮，不混入本轮**。
-  2. `droidloom/reports/artifacts/.../org.fossify.keyboard_14.apk` **17,098,779 B**（单件最大，可重下）；`kernel/display/scripts/probes/q28latch/{dsidump,dsistat}` 各 709,280 B ELF；`kernel/uefi/reports/artifacts/uefi-retest2-20261114-220325/grubaa64-arming-v7.efi` 9.5M —— 建议出「大二进制出库/压 zstd」清单 + 批准后再动。
+  2. `droidloom/reports/artifacts/.../org.fossify.keyboard_14.apk` **17,098,779 B**（单件最大，可重下）；`kernel/display/scripts/probes/q28latch/{dsidump,dsistat}` 各 709,280 B ELF；`uefi/reports/artifacts/uefi-retest2-20261114-220325/grubaa64-arming-v7.efi` 9.5M —— 建议出「大二进制出库/压 zstd」清单 + 批准后再动。
   3. **重复证据去重**（151 组 / 4.89MB，§3）与 `device/reports/artifacts`/`trials` 加 `.ignore`（先裁再减检索面）。
   4. `droidloom` 升级链 9 脚本整组裁撤；`trim2-20261205-rollback.sh` 去留（需 owner 拍板是否仍保回滚）；4 例「RETIRED 头注 vs 活引用」改口径。
   5. `device/versions/scripts-inventory.tsv`、`device/reports/README.md` 过时生成物重生/归档；`kernel/audio/archive`、`kernel/sensors/archive` 补 `.ignore`（待该两目录 worker 放开）。

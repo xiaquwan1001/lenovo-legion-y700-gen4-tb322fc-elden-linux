@@ -26,10 +26,10 @@
 #                                 退码语义：rc=1（有 FAIL）⇒ probe_ok=false，**不改 verdict**（只在 note 写）；
 #                                 rc=3（设备不可达）⇒ probe_skipped="unreachable"
 #                                 --a-slot：目标 = a 槽（UEFI/flashed 形态）⇒ 前置「a 槽 dtbo 清零」门：
-#                                 先跑 kernel/uefi/scripts/uefi-a-slot-prepare.sh --check（只读）；非 READY 则**幂等调用**
+#                                 先跑 uefi/scripts/uefi-a-slot-prepare.sh --check（只读）；非 READY 则**幂等调用**
 #                                 uefi-a-slot-prepare.sh（备份 + 写 32 MiB 全 0 + 读回校验）再复检；
 #                                 --no-a-slot-prep 关掉自动修复（回到旧行为：非 READY 即中止）
-#                                 （真 dtbo_a 合 overlay 会卡 logo，kernel/uefi/archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md）
+#                                 （真 dtbo_a 合 overlay 会卡 logo，uefi/archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md）
 #                                  --max-wait：部署后等 SSH 回来的预算（秒，默认 300）；
 #                                  超时判 NOROUTE 时会把 fastboot 侧槽属性/getvar/lsusb 落成
 #                                  LOGDIR/fastboot-site.txt（判读现场，不再只有一句 README）
@@ -299,17 +299,17 @@ case "$cmd" in
 		require_reset "$RESET"
 		require_probe "$PROBE"   # 参数错必须在碰设备/取锁之前落地（rc=2）
 		if [ "$ASLOT" = 1 ]; then
-			st=$(bash "$ROOT/kernel/uefi/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
+			st=$(bash "$ROOT/uefi/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
 			if [ "$st" != "STATUS=READY" ] && [ "$ASLOT_PREP" = 1 ]; then
 				# B13 §3：分派入口幂等修复（脚本自带备份 + 写后读回；需要 SER 锁定目标）
 				echo "[trial] a 槽 dtbo 非 READY（${st:-?}）⇒ 调 uefi-a-slot-prepare.sh（备份+写后读回）"
-				SER=${SER:-} bash "$ROOT/kernel/uefi/scripts/uefi-a-slot-prepare.sh" || {
-					echo "[trial] ❌ a 槽前置脚本失败：先 SER=<SN> kernel/uefi/scripts/uefi-a-slot-prepare.sh 人工过一遍，或改 --deploy fastboot-boot 零写盘路径" >&2
+				SER=${SER:-} bash "$ROOT/uefi/scripts/uefi-a-slot-prepare.sh" || {
+					echo "[trial] ❌ a 槽前置脚本失败：先 SER=<SN> uefi/scripts/uefi-a-slot-prepare.sh 人工过一遍，或改 --deploy fastboot-boot 零写盘路径" >&2
 					exit 1; }
-				st=$(bash "$ROOT/kernel/uefi/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
+				st=$(bash "$ROOT/uefi/scripts/uefi-a-slot-prepare.sh" --check 2>/dev/null | grep -oE 'STATUS=[A-Z_]+' | head -1)
 			fi
 			if [ "$st" != "STATUS=READY" ]; then
-				echo "[trial] ❌ a 槽前置不满足（${st:-?}）：先跑 kernel/uefi/scripts/uefi-a-slot-prepare.sh（幂等，带备份+读回），或改 --deploy fastboot-boot 零写盘路径" >&2
+				echo "[trial] ❌ a 槽前置不满足（${st:-?}）：先跑 uefi/scripts/uefi-a-slot-prepare.sh（幂等，带备份+读回），或改 --deploy fastboot-boot 零写盘路径" >&2
 				exit 1
 			fi
 			echo "[trial] a 槽前置 OK（dtbo_a 已清零）"

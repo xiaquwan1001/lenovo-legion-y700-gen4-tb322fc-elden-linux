@@ -265,7 +265,7 @@
 | 233 | **#577** `gtk4-layer-shell` 在 Python 里必须 `LD_PRELOAD`，否则每条 `set_*` 都警告且无 layer surface | [577](sessions/05-设备上装包环境.md) |
 | 234 | **#578** Phosh 没有 SNI 托盘；Wayland 的输入法槽位（`text-input-v3`）OSK 与 fcitx5 **二选一 | [578](sessions/05-设备上装包环境.md) |
 | 235 | **#579** | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
-| 236 | **#580** ** `logfs` 记录**只由 FV 内 `LinuxLoader` 写**（`LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`，`patches/uefi/20261106R31`），BdsDxe 自己不写 ⇒ ⇒ 正文：`../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md` | <!-- archived=2026-11-14 -->
+| 236 | **#580** ** `logfs` 记录**只由 FV 内 `LinuxLoader` 写**（`LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`，`patches/mu-silicium/20261106R31`），BdsDxe 自己不写 ⇒ ⇒ 正文：`../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md` | <!-- archived=2026-11-14 -->
 | 237 | **#581** | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
 | 238 | **#582** | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
 | 239 | **#583** | grep -qx $SER` 再发 getvar，否则记 `alive=gone` | [uefi-p62-r63-fastboot-trial-20261109.md](../archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md) <!-- created=2026-11-09, last=2026-11-09 archived=2026-11-14 --> |
