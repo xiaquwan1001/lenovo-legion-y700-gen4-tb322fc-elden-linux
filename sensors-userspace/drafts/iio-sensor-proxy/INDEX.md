@@ -37,7 +37,7 @@
 - `kernel/sensors/patches/iio-sensor-proxy-20261128-v2/{README.md,artifacts/verify-20261221.txt}`
 - `kernel/sensors/reports/iio-b34-fix-analysis-20261221.md`（逐项缺陷与证据等级）
 - `kernel/sensors/reports/iio-b34-history-research-20261221.md`（历史检索/上游落点）
-- 本轮只读读数：`../EVIDENCE/readonly-checks-20261221.md`（`#441` notes、`master` 文件、补丁 apply check）
+- 本轮只读读数：`device/drafts/freedesktop-upstream-20261221/EVIDENCE/readonly-checks-20261221.md`（`#441` notes、`master` 文件、补丁 apply check）
 
 ## 待办
 

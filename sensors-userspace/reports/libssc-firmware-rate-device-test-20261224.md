@@ -1,6 +1,6 @@
 # elden SSC 固件 sample_rate / on-change 上机实验（2026-12-24）
 
-- 前置调查：`phosh/reports/iio-sensor-proxy-contract-20261224.md`、`phosh/reports/libssc-sample-rate-research-20261224.md`、`phosh/reports/libssc-firmware-sample-rate-research-20261224.md`。
+- 前置调查：`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、`sensors-userspace/reports/libssc-sample-rate-research-20261224.md`、`sensors-userspace/reports/libssc-firmware-sample-rate-research-20261224.md`。
 - 授权：用户 2026-12-24 明确允许一次会改变设备状态的传感器 enable 实验；全程只读/设备锁，未安装任何系统包、未改 `/usr`、未改配置。
 - 设备：TB322FC/elden，Debian `forky/sid` arm64；`iio-sensor-proxy 3.9-1`、`libssc2 0.4.4-2.1`。
 - 方法：在宿主交叉编译 libssc `v0.4.4`（含仓内 3 个同步/UAF 补丁）+ 仅测试用的环境变量覆盖，
@@ -59,7 +59,7 @@
 - 本机 accel 固件 attributes 固定 25 Hz continuous；
 - 低 rate 请求（5/1 Hz）即使客户端独占仍输出 25 Hz；
 - on-change 请求不产生可用流（Message 130 / 0 测量 / open_sync 挂起）。
-若需追加到 #378，可单独再走 `upstream-gate`（本轮未追加、未外发）。
+若需追加到 #378，可单独再走 `upstream-gate`（本轮未追加、未外发）。**后续（2026-12-24 08:10Z）已按用户批准追加 #378 固件实测补充 note `3876521`，见 `phosh/drafts/iio-sensor-proxy-upstream-20261224/SENT.md`。**
 
 ## 4. 设备清理与残余状态（如实记）
 

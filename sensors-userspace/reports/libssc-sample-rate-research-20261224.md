@@ -49,7 +49,7 @@
 ### 1.4 close 是否真的 DisableReport
 
 - **是**（直接证据）：`sensor_close()` 以 `msg_id = SSC_MSG_REQUEST_DISABLE_REPORT (10)`、payload `NULL` 发送（`src/libssc-sensor.c:120-139`；v0.4.4 同位置），并等待 QMI control 请求完成（`sensor_close_ready` → `ssc_client_send_finish`，`src/libssc-sensor.c:101-118`；QMI 发送/响应在 `src/libssc-client.c:131-156, 232-238`）。
-- 限制：`close_finish` 完成只代表 QMI 请求/应答层成功，不额外等待/确认 DSP 停止采样；且 iio-sensor-proxy 的 SSC 驱动在 Release 时确实调用 `ssc_sensor_*_close_sync()`（如 `/tmp/iio-fdo/src/drv-ssc-accel.c:120-130`、`drv-ssc-light.c:96-106`）。设备历史行为与现有报告一致：Release 后 report 停止继续流入（`phosh/reports/iio-sensor-proxy-contract-20261224.md:95`）。
+- 限制：`close_finish` 完成只代表 QMI 请求/应答层成功，不额外等待/确认 DSP 停止采样；且 iio-sensor-proxy 的 SSC 驱动在 Release 时确实调用 `ssc_sensor_*_close_sync()`（如 `/tmp/iio-fdo/src/drv-ssc-accel.c:120-130`、`drv-ssc-light.c:96-106`）。设备历史行为与现有报告一致：Release 后 report 停止继续流入（`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md:95`）。
 
 ---
 
@@ -122,7 +122,7 @@
    - `device/out/sensor-r71/ro.log.probe2:7-12`
      （`Attributes populated for 'accel' sensor` / `data-type: accel`，为设备侧 libssc attribute 日志样本；该截取未保留 stream-type/sample-rate 行）。
 4. **既有综合报告**：
-   - `phosh/reports/iio-sensor-proxy-contract-20261224.md:95,107-108`
+   - `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md:95,107-108`
      （SSC 驱动 behavior；accel continuous 为主功耗来源；`sample-rate`/`stream-type` 固件决定、3.9 无旋钮）。
 5. **libssc 0.4.4 同步等待风险（主张缩短 claim 生命周期时必读）**：
    - `kernel/sensors/reports/iio-b34-history-research-20261221.md:10,66-68`

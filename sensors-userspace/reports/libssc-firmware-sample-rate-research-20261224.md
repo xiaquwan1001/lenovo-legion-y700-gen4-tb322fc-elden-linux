@@ -2,7 +2,7 @@
 
 - 日期：2026-12-24（CST）
 - 边界：只读。设备侧仅 `device/scripts/device-ctl ssh` + `timeout` 执行 `ls/cat/grep/journalctl/systemctl is-active|show`（未写设备、未运行 `ssccli`、未 Claim/Enable/Disable、未改配置/服务）；未向外网发送任何内容（issue #140 等引自上一轮落盘 `/tmp/libssc-issues.json`）；未 commit/push。
-- 上一轮：`phosh/reports/libssc-sample-rate-research-20261224.md`、`phosh/reports/iio-sensor-proxy-contract-20261224.md`。
+- 上一轮：`sensors-userspace/reports/libssc-sample-rate-research-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`。
 - 设备现态（本轮只读）：`iio-sensor-proxy` active，`hexagonrpcd-patched` inactive（`is-active`）；当前 boot 无 `Enabling sensor`/`sample-rate:` 日志，也无 debug drop-in（`/etc/systemd/system/iio-sensor-proxy.service.d/` 为空）。
 - 本机源码：libssc `/tmp/b34-fix/libssc044`（v0.4.4+本地同步补丁）；iio `/tmp/iio-fdo` @ 3.9；逆向笔记 `/tmp/b34-fix/libssc044/docs/Qualcomm-Sensorcore-Docs.md`。
 
@@ -144,7 +144,7 @@ device `grep -rliE "sample_rate|..." /var/lib/hrpcd-root/sensors/registry/` 命�
 - Kept（本地文件）：
   - `device/backup/stock-elden/vendor-etc-sensors/sensors/config/{pakala_icm4x6xa_0,pakala_default_sensors,pakala_qrd_default_sensors}.json`
   - `device/backup/HA2EXB0E-16+512/c0-baseline/dumpsys-sensorservice.txt:11-16,44-49,75-80`
-  - `phosh/reports/libssc-sample-rate-research-20261224.md`、`phosh/reports/iio-sensor-proxy-contract-20261224.md`
+  - `sensors-userspace/reports/libssc-sample-rate-research-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`
   - `kernel/sensors/archive/20261219-reports-old/sensors-t52-deploy-20261128.md:122-124`；`kernel/sensors/pitfalls/sessions/107-...md:44`；`device/out/sensor-r71/ro.log.probe2:7-12`
   - `/tmp/b34-fix/libssc044/src/{libssc-common-private.h,libssc-sensor.c,libssc-sensor.h,libssc-cli.c}`、`data/ssc-common.proto`、`mocking/ssc_server/data/sensor-accelerometer.json`
   - `/tmp/b34-fix/libssc044/docs/Qualcomm-Sensorcore-Docs.md`（逆向笔记，非权威）；`/tmp/libssc-issues.json`（issue #140 存档）

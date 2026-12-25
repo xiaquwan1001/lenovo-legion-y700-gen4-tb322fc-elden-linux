@@ -3,7 +3,7 @@
 - 日期：2026-12-24（CST）· taskboard `t-20261224-5b1709`
 - 边界：只读。未改代码、未碰设备、未发上游；本地 libssc 树 `/tmp/b34-fix/libssc044`（v0.4.4）、
   上游 `codeberg.org/DylanVanAssche/libssc` 只读 API/raw 查询、Qualcomm 官方文档与开源 mirror 的 proto 文件只读引用。
-- 引用前序设备实证：`phosh/reports/libssc-firmware-rate-device-test-20261224.md`（读数全部照抄）；证据日志在
+- 引用前序设备实证：`sensors-userspace/reports/libssc-firmware-rate-device-test-20261224.md`（读数全部照抄）；证据日志在
   `phosh/reports/artifacts/libssc-firmware-rate-20261224/`。
 
 ## 结论摘要
@@ -60,7 +60,7 @@
 | 768 的 `sample_rate` 字段语义 | 官方：`SNS_STD_SENSOR_PHYSICAL_CONFIG_EVENT` 反映物理传感器当前配置；但首次 ack（25 Hz）先于第一次 1025 到达，且 100 Hz 实测证明实际率变了 ⇒ **首个 768 的 25 Hz 不可当作请求结果**（researcher inference：首个 768 为 ack/旧值，第二个才是切换后配置） | docs 80-80022-7；`isolated-rate100.log:64-69` | 推断 |
 | accel 强制 on-change | 被固件拒绝（§1） | `onchange-payload.log:60-64` | direct |
 | ALS 自然 on-change | 正常启用；无事件时 0 测量（不是错误） | `light-onchange-natural.log`；前序报告 §2 结论 4 | direct |
-| registry（本机真源） | accel 无 `id=16`（继承默认 continuous）、无 `sample_rate`/`odr` 字段；ALS/prox 显式 `id=16 val=1` | `phosh/reports/libssc-firmware-sample-rate-research-20261224.md:41-50` | direct |
+| registry（本机真源） | accel 无 `id=16`（继承默认 continuous）、无 `sample_rate`/`odr` 字段；ALS/prox 显式 `id=16 val=1` | `sensors-userspace/reports/libssc-firmware-sample-rate-research-20261224.md:41-50` | direct |
 | 同板原厂 Android 基线 | `icm4x6xa Accelerometer | continuous | minRate=1.00Hz | maxRate=400.00Hz` | `device/backup/HA2EXB0E-16+512/c0-baseline/dumpsys-sensorservice.txt:11-16` | direct（见矛盾） |
 
 **可请求更低客户端 rate 的协议机制（新发现，未在 elden 验证）**：Qualcomm 官方 `sns_client_request_msg` 带可选

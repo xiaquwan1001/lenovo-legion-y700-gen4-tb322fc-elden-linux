@@ -2,7 +2,7 @@
 
 - 日期：2026-12-24（CST）｜任务：taskboard `t-20261224-b570a3`
 - 边界：本轮**只读设备 D-Bus 与服务状态**（经 `device/scripts/device-ctl`，内部 flock 串行；**未改包、未改配置、未改代码、未发上游**）。设备侧仅在 /tmp 放过 3 个实验脚本 `/tmp/iio-claim-race-exp{,2,3}.py`，**实验后已删除**；未装包/未改任何系统文件/未改 gsettings。
-- 输入：`phosh/reports/phosh-2018-intent-device-test-20261224.md` §2 #9/§4、`phosh/reports/iio-437-441-libssc-background-20261224.md`、`phosh/reports/iio-sensor-proxy-contract-20261224.md`、日志原件 `phosh/reports/artifacts/phosh-2018-device-test-20261224/rotation-journal.txt`（172 行）。
+- 输入：`phosh/reports/phosh-2018-intent-device-test-20261224.md` §2 #9/§4、`sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、日志原件 `phosh/reports/artifacts/phosh-2018-device-test-20261224/rotation-journal.txt`（172 行）。
 - 源码：`/tmp/iio-fdo` tag `3.9` = `0085ddf8ecb173a1c5fcf2344aa40e561125354f`（`master` = `ca0d5b0`，仅 CI 改动）；phosh 端 `/opt/elden/arm64-sid/build-phosh-fork/src/src/rotation-manager.c`（`563876e6`）与 `build/src/dbus/iio-sensor-proxy-dbus.c`；设备 GLib 翻译 `/opt/elden/mobian-rootfs/usr/share/locale/zh_CN/LC_MESSAGES/glib20.mo`。
 
 ---
@@ -62,7 +62,7 @@
    | 共同点 | 都落在 `sensor_startup_dbus_invocations_delayed[]` 这条「延迟应答」机制上（`da8bee3`，3.6 起） | 同 | 同 |
 
    旁证（排除 libssc 自旋/固件挂起）：同一轮测试结束时 iio `user+sys 2 ticks / 5 s = 0.4% 单核`、无自旋、`assertion rarray/sensor_device` 命中 0、无 coredump、PID 存活（报告 §3）；libssc 自旋/挂起的签名是 100% 单核 + SIGTERM 无效 + 握手无回复（历史 `iio-b34-*` 报告），与「只有 Claim 这一帧没回、进程照常处理后续请求」完全不同。
-   **Sources:** `phosh/reports/iio-437-441-libssc-background-20261224.md` §1/§2；GitLab API issues 437/441（本轮复核仍 open）、search 结果；`iio-b34-history-research-20261221.md`；测试报告 §3。**Support:** direct evidence（状态/源码/指标）+ interpretation（分类）。**Confidence:** high。
+   **Sources:** `sensors-userspace/reports/iio-437-441-libssc-background-20261224.md` §1/§2；GitLab API issues 437/441（本轮复核仍 open）、search 结果；`iio-b34-history-research-20261221.md`；测试报告 §3。**Support:** direct evidence（状态/源码/指标）+ interpretation（分类）。**Confidence:** high。
 
 8. **仓内补丁与上游 `!415` 都不修这条路径**（源码阅读）—
    - `kernel/sensors/patches/iio-sensor-proxy-20261128/0001-claim-race-defer-Claim-until-discovery-finished.patch`：只在 `!driver_type_exists()` 分支引入 `pending_claims[]`；稳态仍走原 `sensor_startup_dbus_invocations_delayed[]` 加 `driver_set_polling(TRUE)`（patch 第 213 行附近），其 Release 分支只多 `pending_claim_remove(...)`（只清 pending 队列），**`client_release()` 的稳态排空仍然缺失**。
@@ -154,7 +154,7 @@
 - Kept: `/opt/elden/arm64-sid/build-phosh-upstream/phosh/src/rotation-manager.c:294-311` — stock phosh 常态持 accel claim（解释负结果）。
 - Kept: GitLab API `projects/5287/issues?search=…`（claim/timeout/hang/first reading/25 等）— 无对应上游 issue；`issues/437`、`issues/441` 仍 open。
 - Kept: `kernel/sensors/patches/iio-sensor-proxy-20261128/{0001-*.patch, SENT-441.md}`、`...-v2/0002-*.patch` — 现有补丁不覆盖该路径。
-- Kept: `phosh/reports/iio-437-441-libssc-background-20261224.md`、`phosh/reports/iio-sensor-proxy-contract-20261224.md`、`phosh/reports/phosh-2018-intent-device-test-20261224.md`。
+- Kept: `sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、`phosh/reports/phosh-2018-intent-device-test-20261224.md`。
 - Kept: 本轮设备读数：`dpkg-query -W iio-sensor-proxy libssc2`（3.9-1 / 0.4.4-2.1）、`sha256sum /usr/libexec/iio-sensor-proxy`（`dbe9ee03…69e6`）、`device-lock.sh --status`（BUSY，holder=hexagonrpc-pr31）。
 - Rejected/deprioritized: `device/archive/*` 的旧版本清单（与本题无关，版本以本轮实测为准）；`kernel/sensors/reports/iio-b34-*` 只作 libssc 自旋签名对照。
 

@@ -2,7 +2,7 @@
 
 - 日期：2026-12-24（CST）
 - 边界：只读调查 + 本地报告；未改代码、未访问设备、未对外发言（本轮设备/网络均只读，且**未做任何设备读写**，设备结论全部引自仓内既有报告与合同报告）。
-- 证据材料：`/tmp/iio-fdo`（tag `3.9` = `0085ddf8ecb173a1c5fcf2344aa40e561125354f`，`master` = `ca0d5b0`）、`/tmp/b34-fix/libssc044`（`v0.4.4` = `0cf77b9` + 本仓 3 枚补丁，HEAD `f767855`）、`phosh/reports/iio-sensor-proxy-contract-20261224.md`、`kernel/sensors/patches/{iio-sensor-proxy-20261128,iio-sensor-proxy-20261128-v2,libssc-20261221}`、`kernel/sensors/reports/iio-b34-*.md`、`phosh/patches/phosh-reclaim-20261128/`、`kernel/cache/build/phosh-fork-1156439-r59/src/rotation-manager.c`（`aed8d78`，!2018 分支）。
+- 证据材料：`/tmp/iio-fdo`（tag `3.9` = `0085ddf8ecb173a1c5fcf2344aa40e561125354f`，`master` = `ca0d5b0`）、`/tmp/b34-fix/libssc044`（`v0.4.4` = `0cf77b9` + 本仓 3 枚补丁，HEAD `f767855`）、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、`kernel/sensors/patches/{iio-sensor-proxy-20261128,iio-sensor-proxy-20261128-v2,libssc-20261221}`、`kernel/sensors/reports/iio-b34-*.md`、`phosh/patches/phosh-reclaim-20261128/`、`kernel/cache/build/phosh-fork-1156439-r59/src/rotation-manager.c`（`aed8d78`，!2018 分支）。
 - 本轮只读网络查证：GitLab API（projects/5287 issues 437/441、merge_requests 415/408 及 changes/approvals）、codeberg API（DylanVanAssche/libssc issues 129/130/133、tags、main 分支 `src/libssc-common.c`）、sources.debian.org（iio-sensor-proxy / libssc 各 suite 版本）。GitLab 匿名 `/notes` 返回 401，未能复核评论，沿用仓内 `SENT-441.md` 保存的原文。
 
 ---
@@ -29,7 +29,7 @@
 
 5. **上游另一修法 `!415`**：`iio-sensor-proxy.c: Fix race condition during boot`（janbrummer），created 2026-08-29，**state=opened、merged_at=None**，description 明写 `Fixes: .../work_items/437`，**approved_by = dylanvanassche（2026-09-28T16:39Z）**；fork 流水线 `1769787` 状态 **failed**（2026-10-18），MR `updated_at` = 2026-12-07。diff（1 文件）：把 `find_sensors()`/`driver_open()` 抽成 `setup_sensors()` 并**移到 `setup_dbus()`/`g_bus_own_name` 之前**，`clients[]` 与 `sensor_startup_dbus_invocations_delayed[]` 在 `main()` 里预建；`send_driver_changed_dbus_event()` 加 `if (!data->connection) return;`。按仓内 `SENT-441.md` 记载，维护者 Dylan 2026-10-18 明确偏好「把 `setup_sensors()` 移到 D-Bus 之前」这个方向。**Sources:** GitLab API `GET /projects/5287/merge_requests/415`、`/415/changes`、`/415/approvals`；`kernel/sensors/patches/iio-sensor-proxy-20261128/SENT-441.md`。**Support:** direct evidence。**Confidence:** high（状态/CI）；medium（"维护者偏好"依赖仓内转述）。**注意**：`!415` 用的是 `setup_sensors()` 在 D-Bus 之前，因此它同时覆盖 #437 与 #441 的窗口；但它把 discovery（含阻塞的 `driver_open`）放到导出总线名之前，可能推迟 name 出现（推断，未实测）。
 
-6. **是否已部署**：**没有（当前设备是原版 3.9-1）**。证据链：`phosh/reports/iio-sensor-proxy-contract-20261224.md`（12-24 设备只读：`iio-sensor-proxy 3.9-1`、二进制 sha256 `dbe9ee03…69e6`、= 原版 3.9-1 非补丁件）；`kernel/sensors/reports/iio-b34-history-research-20261221.md` §R8/§6（12-21 采集包内 bin 同 sha）。`3.9-4elden`（v2，含 #441 修复）仅产出 `kernel/sensors/patches/iio-sensor-proxy-20261128-v2/artifacts/iio-sensor-proxy_3.9-4elden_arm64.deb`（47,472 B，sha256 `8e2017…b8b2`），README 明写「Device deployment was not done」。**Sources:** 上述报告 + v2 README §Verification。**Support:** direct evidence。**Confidence:** high。
+6. **是否已部署**：**没有（当前设备是原版 3.9-1）**。证据链：`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`（12-24 设备只读：`iio-sensor-proxy 3.9-1`、二进制 sha256 `dbe9ee03…69e6`、= 原版 3.9-1 非补丁件）；`kernel/sensors/reports/iio-b34-history-research-20261221.md` §R8/§6（12-21 采集包内 bin 同 sha）。`3.9-4elden`（v2，含 #441 修复）仅产出 `kernel/sensors/patches/iio-sensor-proxy-20261128-v2/artifacts/iio-sensor-proxy_3.9-4elden_arm64.deb`（47,472 B，sha256 `8e2017…b8b2`），README 明写「Device deployment was not done」。**Sources:** 上述报告 + v2 README §Verification。**Support:** direct evidence。**Confidence:** high。
 
 ### 2. #441：SSC 后端启动 discovery 期间到达的 `Claim()` → 断言 / 自旋 / SEGV
 
@@ -67,11 +67,11 @@
 
 14. **上游状态（关键：自旋修复上游也没有）**：libssc 最新 tag 仍 **v0.4.4（2026-06-27）**；`#129`（GError）closed 2026-07-27、`#130`（"Spins iio-sensor-proxy at 100%"）closed 2026-09-03、`#133`（"sensor: End processing when we never get a message"，closes #130）closed 2026-09-09 —— **三者都在 v0.4.4 之后、且未有 release**。本轮直接抓 upstream **main 分支 `src/libssc-common.c`**：`ssc_common_wait_sync_context` **仍是 `g_main_context_iteration (g_main_context_default (), FALSE)`**（无超时）。⇒ **#133 关掉了 #130 但没有改这个等待循环**；我们的 `0003`（`FALSE→TRUE`）是本地修法，不是上游已修。**Sources:** codeberg API `issues/129,130,133`、`tags`；`GET https://codeberg.org/DylanVanAssche/libssc/raw/branch/main/src/libssc-common.c`（落 `/tmp/libssc-common-main.c`，45-60 行）。**Support:** direct evidence。**Confidence:** high。
 
-15. **受影响的设备包**：**`libssc2 0.4.4-2.1`**（`/usr/lib/aarch64-linux-gnu/libssc.so.2`，设备 sha256 `c45bc140…`），同源 `libssc-bin 0.4.4-2.1`（`ssccli`）。`sources.debian.org` 查得 **forky/sid 只有 `0.4.4-2.1`**（iio-sensor-proxy forky/sid = `3.9-1`），即 Debian 侧短期内不会带入 #129/#133。受影响消费者 = 设备 SSC 后端 `iio-sensor-proxy 3.9-1`（udev `ssc-light ssc-compass ssc-accel ssc-proximity`）与 `ssccli`。**Sources:** `phosh/reports/iio-sensor-proxy-contract-20261224.md` §头部；`sources.debian.org/api/src/libssc/`、`/api/src/iio-sensor-proxy/`；`iio-b34-history-research-20261221.md` §4。**Support:** direct evidence。**Confidence:** high。
+15. **受影响的设备包**：**`libssc2 0.4.4-2.1`**（`/usr/lib/aarch64-linux-gnu/libssc.so.2`，设备 sha256 `c45bc140…`），同源 `libssc-bin 0.4.4-2.1`（`ssccli`）。`sources.debian.org` 查得 **forky/sid 只有 `0.4.4-2.1`**（iio-sensor-proxy forky/sid = `3.9-1`），即 Debian 侧短期内不会带入 #129/#133。受影响消费者 = 设备 SSC 后端 `iio-sensor-proxy 3.9-1`（udev `ssc-light ssc-compass ssc-accel ssc-proximity`）与 `ssccli`。**Sources:** `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md` §头部；`sources.debian.org/api/src/libssc/`、`/api/src/iio-sensor-proxy/`；`iio-b34-history-research-20261221.md` §4。**Support:** direct evidence。**Confidence:** high。
 
 ### 4. 与 phosh Claim/Release 高频切换、代理启动瞬间 claim、锁屏/blank release 的交互
 
-16. **基线事实（决定风险面）**：3.9 的 Claim 按 D-Bus sender 引用计数；**首个 Claim 才 `driver_set_polling(TRUE)`，并把 D-Bus 回复延迟到首个读数**（`3.9:src/iio-sensor-proxy.c:529-536`）；**最后一个 Release 才关硬件**；daemon **不感知 blank/锁屏/suspend**（contract 报告 §2.3 已核 `src/` 与 service unit 无 logind 逻辑）。⇒ 在 SSC 后端上，**phosh 每次 blank↔unblank 或 lock↔unlock 的 claim/release 都对应一次 `open_sync`+`close_sync`（两次 libssc 同步等待）**，即每次都是一次 3.9-1 未修的竞态/挂起暴露机会。**Sources:** `phosh/reports/iio-sensor-proxy-contract-20261224.md` §2.1/§2.3；`3.9:src/iio-sensor-proxy.c:426-430, 509-550`。**Support:** direct evidence + interpretation。**Confidence:** high。
+16. **基线事实（决定风险面）**：3.9 的 Claim 按 D-Bus sender 引用计数；**首个 Claim 才 `driver_set_polling(TRUE)`，并把 D-Bus 回复延迟到首个读数**（`3.9:src/iio-sensor-proxy.c:529-536`）；**最后一个 Release 才关硬件**；daemon **不感知 blank/锁屏/suspend**（contract 报告 §2.3 已核 `src/` 与 service unit 无 logind 逻辑）。⇒ 在 SSC 后端上，**phosh 每次 blank↔unblank 或 lock↔unlock 的 claim/release 都对应一次 `open_sync`+`close_sync`（两次 libssc 同步等待）**，即每次都是一次 3.9-1 未修的竞态/挂起暴露机会。**Sources:** `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md` §2.1/§2.3；`3.9:src/iio-sensor-proxy.c:426-430, 509-550`。**Support:** direct evidence + interpretation。**Confidence:** high。
 
 17. **phosh 现有策略（!2018 / `aed8d78`）**：`claim_or_release_accelerometer()`（`kernel/cache/build/phosh-fork-1156439-r59/src/rotation-manager.c:385-405`）：`PHOSH_STATE_BLANKED`（390）、`orientation_locked`（394）、`mode == OFF`（398）任一成立即 Release；`on_shell_state_changed()`（:407-439）只在 blank 位变化时调用它。亮屏锁屏（`PHOSH_STATE_LOCKED` 且未 blank）**不释放**。**Sources:** 该文件 + contract 报告 §4.1。**Support:** direct evidence。**Confidence:** high。
 
@@ -152,7 +152,7 @@ grep -n 'claim == self->claimed\|self->claimed = TRUE\|PHOSH_STATE_BLANKED' \
 - Kept: `/tmp/b34-fix/libssc044`（`v0.4.4` = `0cf77b9` + 0001-0003，HEAD `f767855`）— 原版自旋循环与各 `*_sync` 行号。
 - Kept: codeberg API issues 129/130/133、tags（最新 v0.4.4）、main 分支 `libssc-common.c` — 上游「未修自旋」与「无新 release」。
 - Kept: sources.debian.org api libssc / iio-sensor-proxy — forky/sid 版本 `0.4.4-2.1` / `3.9-1`。
-- Kept: `phosh/reports/iio-sensor-proxy-contract-20261224.md` — 3.9 API/采样/claim 语义与设备只读版本，本轮避免重复读设备。
+- Kept: `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md` — 3.9 API/采样/claim 语义与设备只读版本，本轮避免重复读设备。
 - Kept: `kernel/sensors/patches/iio-sensor-proxy-20261128/README.md` + `0001-*.patch` + `SENT-441.md` — #437 补丁全文、#441 去重结论与上游原文。
 - Kept: `kernel/sensors/patches/iio-sensor-proxy-20261128-v2/README.md` + 两枚 patch — #441 修复与 `error->message` 空判；未部署声明。
 - Kept: `kernel/sensors/patches/libssc-20261221/README.md` — libssc 三枚补丁、验证读数、未部署声明。
@@ -180,81 +180,3 @@ grep -n 'claim == self->claimed\|self->claimed = TRUE\|PHOSH_STATE_BLANKED' \
 3. **先修 phosh 自己的记账竞态，再谈频次**：`rotation-manager.c:283/401` 的 `claim == self->claimed` 去重 + `:253` 才置位，导致在飞 claim 无法被 blank 释放（推断，需测试确认）；修法=引入 `claim_pending`/epoch，回调里按**当前**期望状态决定 Release，并丢弃陈旧 orientation 的 `match_orientation`。这条不改 API、不依赖上游。
 4. **代理修复与 phosh 功能解耦排序**：`libssc 0.4.4` 自旋/SEGV 与 iio 启动窗口是**部署/上游问题**，不要在 phosh 里绕；建议把「部署 3.9-4elden（#437+#441+空判）→ 重建并部署 libssc2 0.4.4-2.1+0001-0003」作为**独立**的桌面稳定性工作项立项（当前两者都只有备料、在机是原版 3.9-1）。phosh 的 !2018 可以在 3.9-1 上以「低频、blank-only release」的形态继续验证，不必等代理。
 5. **对外口径与上游跟踪**：内部文档只写「#437/#441 open、上游 `!415` approved 未合并、libssc 自旋在 main 仍未修、Debian forky/sid 是 3.9-1 / 0.4.4-2.1」；把「降采样/one-shot/阈值/角度 API」继续挂在 #378/#357/#434 名下，不在 phosh 用定时轮询伪造（本轮零外发）。
-
----
-
-```acceptance-report
-{
-  "criteriaSatisfied": [
-    {
-      "id": "criterion-1",
-      "status": "satisfied",
-      "evidence": "本文件即最终交付：含 Summary、5 节 Findings（#437/#441 现象-复现-根因-上游状态-仓内补丁-部署状态、libssc 0.4.4 wait_sync/open_sync/close_sync 源码行与补丁状态、phosh 交互与分界表、复现命令）、Contradictions（5 条）、Missing evidence（6 条）、Sources、Next steps 与 ≤5 条 phosh 行动建议；所有关键论断带绝对/仓内路径、源码行号与上游 API 读数。",
-      "notes": "本轮只读：未改代码、未访问设备、未外发；设备侧版本与 CPU/strace 数字全部引自仓内 12-21/12-24 落盘报告。"
-    },
-    {
-      "id": "manual-notes",
-      "status": "satisfied",
-      "evidence": "manualNotes = 见下方：输出路径按 Output 契约写入 subagent-artifacts/task-2.md，未写入任务文本提到的 phosh/reports/... （遵循『此路径为权威、忽略其他输出路径』）。"
-    },
-    {
-      "id": "residual-risks",
-      "status": "satisfied",
-      "evidence": "residualRisks = 见下方 4 条：phosh 在飞 claim 竞态为代码推断未实测；libssc .deb 未构建；GitLab 匿名 notes 401 未复核评论；在机 3.9-1 与历史 3.9-3elden 的回落无落盘记录。"
-    }
-  ],
-  "changedFiles": [],
-  "testsAddedOrUpdated": [],
-  "commandsRun": [
-    {
-      "command": "curl -sS https://gitlab.freedesktop.org/api/v4/projects/5287/issues/{437,441} + merge_requests/{415,408} (+changes, /approvals)",
-      "result": "passed",
-      "summary": "#437 open(2026-08-12)、#441 open(2026-12-15)；!415 open/approved/pipeline failed；!408 merged 且 in 3.9"
-    },
-    {
-      "command": "git -C /tmp/iio-fdo show 3.9:src/iio-sensor-proxy.c | sed -n '495,560p;735,800p' ; git merge-base --is-ancestor c40bedf 3.9",
-      "result": "passed",
-      "summary": "定位 #437 幽灵 claim(516-550) 与 #441 NULL 数组/设备(768/533/536/429) 行号；c40bedf 在 3.9 内"
-    },
-    {
-      "command": "git -C /tmp/b34-fix/libssc044 show v0.4.4:src/libssc-common.c | sed -n '45,70p'; grep -n open_sync|close_sync|wait_sync on v0.4.4 sensor files",
-      "result": "passed",
-      "summary": "v0.4.4 wait_sync 在 52-60 行用 may_block=FALSE 自旋；20 个 *_sync 调用点行号已取证"
-    },
-    {
-      "command": "curl codeberg api issues/129,130,133 + tags; curl raw main src/libssc-common.c",
-      "result": "passed",
-      "summary": "最新 tag 仍 v0.4.4；#129/#130/#133 均 closed 但 main 仍是 FALSE（自旋未修）"
-    },
-    {
-      "command": "curl https://sources.debian.org/api/src/{libssc,iio-sensor-proxy}/",
-      "result": "passed",
-      "summary": "forky/sid: libssc 0.4.4-2.1、iio-sensor-proxy 3.9-1（与设备一致）"
-    },
-    {
-      "command": "grep -n 'claim == self->claimed|self->claimed = TRUE|PHOSH_STATE_BLANKED' kernel/cache/build/phosh-fork-1156439-r59/src/rotation-manager.c",
-      "result": "passed",
-      "summary": "phosh !2018(aed8d78): 385-405 claim 决策、253 才置 claimed、281-283/401 去重（揭示在飞 claim 竞态）"
-    }
-  ],
-  "validationOutput": [
-    "GitLab: #437 state=opened updated 2026-08-16; #441 state=opened updated 2026-12-21; !415 state=opened merged_at=None approved_by=dylanvanassche(2026-09-28) head_pipeline=failed; !408 state=merged merged_at=2026-03-02 (in tag 3.9).",
-    "libssc: v0.4.4=0cf77b9 (2026-06-27) latest tag; main src/libssc-common.c:52-60 still g_main_context_iteration(default, FALSE); #129/#130/#133 closed after v0.4.4.",
-    "Debian sources: libssc forky,sid=[0.4.4-2.1]; iio-sensor-proxy forky,sid=[3.9-1], trixie=[3.7-3].",
-    "在机状态（引 12-21/12-24 报告）：iio-sensor-proxy 3.9-1 sha dbe9ee03…69e6（原版）、libssc2 0.4.4-2.1；3.9-4elden 与 libssc 补丁均未部署。"
-  ],
-  "residualRisks": [
-    "phosh 在飞 claim 遇 blank 未释放、解锁采纳陈旧 orientation 两条属于代码阅读推断（rotation-manager.c:253/283/401），本轮未上机/未用延迟注入复现。",
-    "libssc2 0.4.4-2.1 的补丁版 .deb 未构建（缺 Debian debian/ 打包流程），'部署 libssc 修复' 目前没有可装件。",
-    "GitLab 匿名 /notes 返回 401：上游评论（含 #441 维护者后续回复）未复核，依赖仓内 SENT-441.md 保存的 2026-12-21 原文。",
-    "在机 3.9-1 与历史 3.9-3elden(11-28..12-09 在机) 的回落没有落盘 rollback 记录，只能推断与 12-19 rootfs 重建相关；本轮未访问设备，未重新确认。"
-  ],
-  "noStagedFiles": true,
-  "diffSummary": "未改仓库代码/配置；仅产出本研究报告（按 Output 契约写到 subagent-artifacts/task-2.md，未写入 phosh/reports/ 以避免与权威输出路径冲突）。",
-  "reviewFindings": [
-    "no blockers: 任务三问均已回答并附路径/源码行/命令；发现一处新的 phosh 侧竞态（在飞 claim 无法被 blank 释放）并显式标为推断。",
-    "attention: 任务文本要求落 phosh/reports/iio-437-441-libssc-background-20261224.md，但 Output 契约指定 task-2.md 为权威路径 ⇒ 报告全文在 task-2.md，父会话若需入库请直接复制（内容已含建议的文件标题）。"
-  ],
-  "manualNotes": "输出路径遵守 Output 契约（/home/xuqianhui/.pi/agent/sessions/--home-xuqianhui-y700-elden--/subagent-artifacts/outputs/1e941cc7-9ba2-405b-a32f-33fef19da23f/task-2.md），未写入任务文本里的 phosh/reports/iio-437-441-libssc-background-20261224.md。若需入库，把 task-2.md 原样复制到该路径即可（无代码改动、无设备操作、零外发）。关键结论 = 设备在机是原版 3.9-1（#437/#441 都未修）+ libssc2 0.4.4-2.1（自旋未修，上游 main 也未修）；上游 !415 已 approved 但未合并；仓内 3.9-4elden 与 libssc 0001-0003 只是备料未部署；历史 11-28..12-09 曾装 3.9-3elden 但当前回落，无 rollback 记录。"
-}
-```
