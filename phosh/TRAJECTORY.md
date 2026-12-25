@@ -19,9 +19,9 @@
 
 ## 3. 判据与红线
 
-- 通用代码/文档不写产品/机型特例：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
+- 通用代码/文档不写产品/机型特例：`python3 phosh/scripts/tools/redline-check.py` 必须 rc=0（基线见 `phosh/scripts/tools/redline-allowlist.tsv`，只减不增）。
 - 上游投递前按 upstream 贡献门禁自查；每条论断附可复现证据（报告/补丁/命令），不以“曾做到”代替判据闭环。
-- 轨迹时效：`python3 tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
+- 轨迹时效：`python3 phosh/scripts/tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
 
 ## 4. 未决与后续
 

@@ -3,7 +3,7 @@
 #
 # 背景：phoc（0.55.1 / 0.58 / 0.59.rc1 全树）都不调用
 #   wlr_linux_drm_syncobj_manager_v1_create() ⇒ droidloom 的 presenter（硬绑定该全局）起不来。
-#   补丁 = phosh/patches/phoc-syncobj-20261111/0001-desktop-advertise-linux-drm-syncobj-v1.patch
+#   补丁 = phosh/phoc/patches/phoc-syncobj-20261111/0001-desktop-advertise-linux-drm-syncobj-v1.patch
 #
 # **设备在版 = phoc 0.58.0 + phosh 0.59~alpha1**（2026-11-11 实测），所以本脚本按 Debian 打包方式
 # 用 **内嵌 wlroots 静态**（`-Dembed-wlroots=enabled -Dwlroots:default_library=static`）构建：
@@ -14,7 +14,7 @@
 # ★2026-11-29 更正（本条曾误导 lane L 的版本判断）：设备已回落到 **phoc 0.46.0-1（trixie，wlroots 0.18.2-3）
 #   + 自编件（源码 0.46 + edge-swipe 补丁）**，不是 0.58/0.59；本脚本的 sid chroot + 内嵌 wlroots 0.20 路径
 #   只作历史参考，当前构建走 `phosh/scripts/build-phoc-cross.sh`（sysroot 交叉编）。设备在版版本用
-#   `dpkg-query -W phoc` / `phosh/scripts/phosh-gesture-metrics.sh` 现查，**不要在本文件写死**。
+#   `dpkg-query -W phoc` / `phosh/ux/scripts/phosh-gesture-metrics.sh` 现查，**不要在本文件写死**。
 #
 # 用法：sudo bash phosh/scripts/build-phoc-arm64.sh
 # 产物：device/out/phoc-syncobj-arm64-<日期>/phoc-0.58.0-syncobj（替换设备 /usr/bin/phoc）
@@ -27,7 +27,7 @@ VER=${VER:-0.58.0}
 DEBVER=${DEBVER:-0.58.0-1}
 SUITE=${SUITE:-sid}
 REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-PATCH=$REPO/phosh/patches/phoc-syncobj-20261111/0001-desktop-advertise-linux-drm-syncobj-v1.patch
+PATCH=$REPO/phosh/phoc/patches/phoc-syncobj-20261111/0001-desktop-advertise-linux-drm-syncobj-v1.patch
 STAMP=$(date +%Y%m%d)
 OUT=$REPO/device/out/phoc-syncobj-arm64-$STAMP
 WORK=$REPO/kernel/cache/build/phoc-src-$VER
@@ -87,7 +87,7 @@ rsync -a --delete "$SRC_DEB" "$D/debian/"
 cp "$PATCH" "$D/0001-syncobj.patch"
 # 额外补丁（可选）：patches/phoc-osk-versiongate-20261111/*.patch —— 让 enable 重新触发 OSK
 # （2026-11-11：phoc advertise text-input v3 version 2 ⇒ 版本门把所有客户端都挡掉，PITFALLS #615）
-EXTRA_DIR=${EXTRA_DIR:-$REPO/phosh/patches/phoc-osk-versiongate-20261111}
+EXTRA_DIR=${EXTRA_DIR:-$REPO/phosh/phoc/patches/phoc-osk-versiongate-20261111}
 EXTRA_N=0
 mkdir -p "$D/extra"; rm -f "$D/extra"/*.patch
 if [ -d "$EXTRA_DIR" ]; then
