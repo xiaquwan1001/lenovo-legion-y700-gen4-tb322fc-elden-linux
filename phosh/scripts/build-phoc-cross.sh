@@ -1,9 +1,8 @@
 #!/bin/bash
 # build-phoc-cross.sh — 交叉编 phoc（0.46 设备版或上游 main）到 Debian-13 arm64，**不需要 root/chroot**
 #
-# 前置（一次性，需 root）：
-#   sudo bash distro/scripts/sysroot-add-debs.sh <phoc 依赖包...>   # 或直接复用已有 device/out/sysroot-trixie-arm64
-#   sudo rsync -a /opt/elden/arm64-trixie/usr/{bin,lib/aarch64-linux-gnu,include,share} device/out/sysroot-trixie-arm64/usr/
+# 前置（一次性）：
+#   bash distro/scripts/sysroot-add.sh --add <phoc 依赖包...>   # 或直接复用已有 device/out/sysroot-trixie-arm64
 #
 # 用法：
 #   bash phosh/scripts/build-phoc-cross.sh [源码树] [构建目录名]

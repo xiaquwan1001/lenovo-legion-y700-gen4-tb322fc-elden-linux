@@ -14,7 +14,6 @@ out/vbmeta-b	verified	b 槽自签 vbmeta 生成件（flags=3，顶层 key + chai
 out/android-v3-bringup-20261120	pending	S1–S5 上机执行包所需件（metadata_stock 28 MiB + S5 两件 boot/vendor_boot 各 96 MiB）；删了设备窗口要重造，等首启判据	archive/20261219-reports-old/android-v3-bringup-packet-20261120.md	2026-11-21
 out/p2-minbase-20261118	superseded	旧 minbase 恢复件（boot-minbase-labellinux.img 82 MiB + rootfs sha 清单），已被 out/min-restore-20261119 完全覆盖（bigfile-verdict B 档「p2 是真子集」）⇒ **2026-11-21 已 mv 到 backup/out-history-20261121/**（归档不删，可回取）	archive/20261219-reports-old/disk-reclaim-20261121.md	2026-11-21
 out/stage-debian	superseded	rootfs overlay 构建中间目录（1891 文件/135 MiB，`rootfs/debian/stage.sh` 可重生）⇒ **2026-11-21 已删**，回收 135 MiB	archive/20261219-reports-old/disk-reclaim-20261121.md	2026-11-21
-out/modstage-vk163	superseded	vk163 模块 staging（1543 文件/89 MiB，`build-kernel.sh` 可重生）⇒ **2026-11-21 已删**	archive/20261219-reports-old/disk-reclaim-20261121.md	2026-11-21
 out/modstage-vk172	superseded	vk172 模块 staging（1652 文件/94 MiB，可重生）⇒ **2026-11-21 已删**	archive/20261219-reports-old/disk-reclaim-20261121.md	2026-11-21
 out/uefi-bslot-20261121	pending	GRUB 直起 a 槽安卓四件（Image 36.7M/initrd.img 9.5M/dtb 6.5M/bootconfig 232B，已拆自 boot_a+init_boot_a+vendor_boot_a）+ 段 2/3 待设备窗口	out/uefi-bslot-20261121/README.md	2026-11-21
 out/g7-20261121	pending	**dwc3 v11 G7 上机件**（boot.img 00912631825bc33a + rolehook 变体 727bb55f；7.4-rc3 worktree，只覆盖 USB 面）；禁删，等 G7 上机或「v11 落 daily 面」裁决	archive/20261219-reports-old/dwc3-g7-prep-20261121.md	2026-11-21

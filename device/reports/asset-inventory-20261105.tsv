@@ -12,7 +12,6 @@ out/corrupt-20261102	110292992	2	2026-11-02	keep	静默损坏取证件(TASKS/ses
 out/debian	714663007	5	2026-10-28	keep	rootfs固件链+debian包，G1依赖	RESOURCES §3	否	du -sb out/debian
 out/stage-debian	134384685	5	2026-10-26	delete-candidate	staging副本，与out/debian、modstage大量同sha(asset-inventory-20261101.md表1#9)	0(rg)	是(重staging)	rg -lF stage-debian --glob '!out/**' --glob '!build/**'
 out/m3v5-onboard	111234585	7	2026-10-30	keep	当前主线镜像配套内核+模块散件集	m3v5-onboard系列manifest/报告	部分	du -sb out/m3v5-onboard
-out/modstage-vk163	87908850	1	2026-10-26	keep	模块树(uts_dup共用,/lib/modules锚点)	DEVICE §1.1	是(重编译)	ls out/modstage-*
 out/modstage-vk172	92988900	1	2026-10-30	keep	当前在机vk172模块树(UTS锚)	DEVICE §1.1	是(重编译)	ls out/modstage-*
 bootslot-b	1610620899	20	2026-11-02	never-delete	avb私钥+全部boot_b分区备份(回退链)	DEVICE §1.1/scripts/sign-boot-b.sh	否	ls -l bootslot-b
 env-pass	3443814333	3	2026-10-02	mixed	主体=backup-20261002老rootfs归档	未证(无md引用命中)	部分(rootfs/脚本可重建)	du -sb env-pass/*

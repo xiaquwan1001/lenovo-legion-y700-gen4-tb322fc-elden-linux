@@ -38,13 +38,13 @@
 - **Denial 根内容**：原 Denial 根已被旧镜像覆盖在盘上，但主机 + 云盘双备份齐：
   - 本地 ext4 备份 `out/denial-rootfs/rootfs-denial-trixie-20261218.ext4.img`（6,442,450,944 B sha `5d7af0fc…`）+ 设备非再生状态备份 59,566,902 B sha `cc8d0d53…` + WiFi 配置 `backup-20261219/nm/`（0600）
   - 云盘 `pan:backup/os-images-20261219/denial/`（7 对象，含 `denial-rootfs-elden-20261219.ext4.img.zst` 863,834,692 B 与状态包）
-- **主机残留**：~~`/opt/elden/mobian-rootfs-20261219`（root:root，约 3.0 G 半成品）**待清**~~ ⇒ **作废（2026-12-20 复核：该目录已不存在）**。同晚 `reports/mobian-phosh-rebuild-r140-20261219.md` §3 起跑前即已确认不存在（旧基线在 `/opt/elden/mobian-rootfs`）；12-20 11:59Z `ls -ld` = No such file，`/opt/elden/` 现存 5 个 rootfs 目录、无 `*-20261219`。幂等清理脚本保留 = `distro/scripts/clean-mobian-rootfs-20261219.sh`（目标不存在时打印 OK 并 rc=0）。
+- **主机残留**：~~`/opt/elden/mobian-rootfs-20261219`（root:root，约 3.0 G 半成品）**待清**~~ ⇒ **作废（2026-12-20 复核：该目录已不存在）**。同晚 `reports/mobian-phosh-rebuild-r140-20261219.md` §3 起跑前即已确认不存在（旧基线在 `/opt/elden/mobian-rootfs`）；12-20 11:59Z `ls -ld` = No such file，`/opt/elden/` 现存 5 个 rootfs 目录、无 `*-20261219`。
 - **未动**：`~/src/denial/*` 本地分支、`out/mobian-phosh-base-20261219/qdl-write.log`、cloud 包、`versions/phosh-inservice-manifest-20261219.tsv`。
 
 ## 3. 恢复时按这个顺序（下次有设备窗口再做，本轮不执行）
 
 1. 用户物理长按电源关机 → 音量下+电源进 fastboot；主机确认 `fastboot devices` 见 `HA2EXB0E`。
-2. ~~`sudo rm -rf /opt/elden/mobian-rootfs-20261219` 清半成品~~（**2026-12-20 复核已不存在**；幂等入口 `distro/scripts/clean-mobian-rootfs-20261219.sh`）；修 `rootfs/debian/build-rootfs.sh` step 4 在 usr-merge rootfs 上的 overlay rsync 失败（先定位 `--keep-dirlinks`/`/lib` symlink）。
+2. ~~`sudo rm -rf /opt/elden/mobian-rootfs-20261219` 清半成品~~（**2026-12-20 复核已不存在**）；修 `rootfs/debian/build-rootfs.sh` step 4 在 usr-merge rootfs 上的 overlay rsync 失败（先定位 `--keep-dirlinks`/`/lib` symlink）。
 3. 重生成**当前基线最小根**：`SUITE=sid`、`APTLIST=rootfs/debian/apt-list-min.txt`、当前 `STAGE=out/stage-debian`（vk212 UTS 模块/固件/用户态/init）、`ROOTSPEC=LABEL=linux`、`SKIP_DESKTOP=1 GATE_MIN=1`；产出根/镜像必须自证模块 UTS == boot UTS。
 4. 写 `denial` 分区**优先 fastboot**（`fastboot flash denial <img>` 并验证可用）；EDL 仅当 fastboot 明确不可写时才用，写后必须验证回到 fastboot/Linux 而非只看 qdl rc。
 5. 起机后平板原生：`resize2fs` 扩到 386 GiB → 配网（WiFi 凭据在 backup-20261219/nm）→ sid apt 装 151 包 + 桌面 → 按 manifest 覆盖 fork 件（divert+hold）。

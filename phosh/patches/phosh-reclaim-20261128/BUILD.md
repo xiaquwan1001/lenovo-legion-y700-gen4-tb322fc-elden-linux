@@ -37,16 +37,6 @@ mkdir debian-x && tar xf phosh_0.46.0-3+deb13u1.debian.tar.xz -C debian-x
 
 仓库 sysroot `out/sysroot-trixie-arm64` 是 **root 所有**，本机 uid 1000 不能直接写；本轮做法是
 `cp -a` 到 `/tmp/phosh-reclaim/sysroot` 后往副本里 `dpkg-deb -x`（可完全复现、不动仓库产物）。
-若要让仓库 sysroot 也长期具备，用既有脚本（需 root）：
-
-```sh
-sudo bash scripts/sysroot-add-debs.sh \
-  libappstream-dev libecal2.0-dev libedataserver1.2-dev libgcr-3-dev \
-  gsettings-desktop-schemas-dev libfeedback-dev libhandy-1-dev libnm-dev \
-  libpolkit-agent-1-dev libsoup-3.0-dev libmm-glib-dev libsecret-1-dev \
-  libupower-glib-dev wayland-protocols libgnome-bluetooth-3.0-dev \
-  libcallaudio-dev libpulse-dev libpam0g-dev libadwaita-1-dev libevince-dev
-```
 
 本轮实测：这 20 个 `-dev` 包（含其 trixie arm64 依赖闭包，共 **556 个 .deb / 258 MB**）解进
 sysroot 副本后 `meson setup` 一次通过。闭包解析脚本思路 = 从

@@ -15,7 +15,7 @@
 # 用法：
 #   bash rootfs/debian/stage.sh                 # 全量组装 + 全部门禁
 #   bash rootfs/debian/stage.sh --check         # 只跑门禁（要求已组装过）
-#   VER=<deb 版本> MODSTAGE=out/modstage-vk163 UTS=... bash rootfs/debian/stage.sh
+#   VER=<deb 版本> MODSTAGE=device/out/modstage-<vk> UTS=... bash distro/rootfs/debian/stage.sh
 #
 # 门禁（任一 FAIL 即 rc=1）：
 #   A 固件：deb 内 `sm8750` 的 DT 固件名全在（复用 elden-firmware 的门禁）+ 传感器 DSP 树在
@@ -36,7 +36,10 @@ CHROOT=${CHROOT:-/opt/elden/arm64-sid}            # 依赖闭包模拟根（minb
 PKGROOT=${PKGROOT:-/opt/elden/mobian-rootfs}
 [ -d "$PKGROOT" ] || PKGROOT=$CHROOT
 STAGE=${STAGE:-$DEVROOT/out/stage-debian}
-MODSTAGE=${MODSTAGE:-$DEVROOT/out/modstage-vk163}
+if [ -z "${MODSTAGE:-}" ]; then
+	MODSTAGE=$(ls -dt "$DEVROOT"/out/modstage-* 2>/dev/null | head -1)
+fi
+MODSTAGE=${MODSTAGE:-$DEVROOT/out/modstage-<vk>}
 UNITS=$ROOT/packaging/elden-userland/out/units/systemd
 HOOKS=$ROOT/packaging/elden-userland/hooks
 OVERRIDES=$HERE/overrides.tsv                        # 有意改写的 MANIFEST 路径（见文件头）

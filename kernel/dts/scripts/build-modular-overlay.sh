@@ -1,7 +1,7 @@
 #!/bin/bash
 # build-modular-overlay.sh — layer the modularized payload driver bundle
 # (ATH12K + QDSP6/WCD939X + haptics/touch/backlight, all =m) onto the base
-# rootfs ramdisk as a second cpio layer, mirroring build-camera-overlay.sh.
+# rootfs ramdisk as a second cpio layer.
 #
 # The kernel unpacks concatenated cpio archives in order and overrides
 # existing regular files, so this layer overrides /init (adds the

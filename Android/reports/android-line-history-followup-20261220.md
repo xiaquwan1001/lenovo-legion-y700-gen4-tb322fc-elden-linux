@@ -73,7 +73,7 @@ PREP 写于 12-19 15:5x；其后按时间发生（均有报告/commit 证据）�
 | 传感器 | 曾 active（12-18） | 21:23 启 sensorspd 触发 ADSP 断言整机复位（误用 9 B 测试桩配置，非 #692 新故障）→ 安全态 disabled/masked | 保持安全态；boot 不再被 sync 阻塞（HEAD 修改） | `device-capability-restore:26-34`；`sensorproxy-sync-boot-policy-20261219.md:23-38,177-184` |
 | 开发环境 | — | 21:3x 恢复，`deploy-tablet-devenv --check` 32/32 PASS | 32/32；apt 走宿主代理 192.168.7.9:7890 | `tablet-devenv-restore:13-28` |
 | 事故/踩坑 | — | #948/#949/#950 已入 PITFALLS 与事故报告 | 规则文本已补（`AGENTS.md:55`、`AGENT-OPS:41`） | `incident:1-4`；`PITFALLS/README.md:761-763` |
-| 主机半成品 | — | ~~`/opt/elden/mobian-rootfs-20261219`（root:root 3.0G）待清~~ | **作废（2026-12-20 复核已不存在）**；幂等入口 `scripts/clean-mobian-rootfs-20261219.sh` | `incident:39`、`reports/human-decisions-20261220.md` §2 |
+| 主机半成品 | — | ~~`/opt/elden/mobian-rootfs-20261219`（root:root 3.0G）待清~~ | **作废（2026-12-20 复核已不存在）** | `incident:39`、`reports/human-decisions-20261220.md` §2 |
 | 上游 17 项 | 10 在飞 / 3 待裁 / 4 设备侧 | — | 本轮未联网复查，沿用 `TASKS/UPSTREAM.md §7` 与 PREP §1 | PREP §1 |
 
 **判读**（`[推断]`）：

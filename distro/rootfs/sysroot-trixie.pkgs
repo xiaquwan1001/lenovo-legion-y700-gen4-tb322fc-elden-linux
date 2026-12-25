@@ -1,8 +1,6 @@
 # trixie arm64 交叉编 sysroot 的**唯一包清单**（T47 第 1 步，2026-11-28）
 #
-# 谁用：`scripts/sysroot-add.sh`（零 root，apt -o Dir= 覆盖；闭包自动解析 + 写 lock）。
-# 历史写法（`scripts/sysroot-add-debs.sh` / `sysroot-add-droidloom-deps.sh`，都要 root + chroot）**已降级为遗留**，
-# 只在「要跑 arm64 发行版用户态」时才用（见 archive/20261219-reports-old/build-env-cross-vs-podman-20261128.md §5）。
+# 谁用：`distro/scripts/sysroot-add.sh`（零 root，apt -o Dir= 覆盖；闭包自动解析 + 写 lock）。
 #
 # 格式：`<pkg>` 一行一个；`#` 开头为注释；`#@group <名>` 只作分组标记（脚本忽略）。
 # 版本**不写在这里**：真源 = `rootfs/sysroot-trixie.lock`（脚本按需刷新），清单只表达「要什么」。

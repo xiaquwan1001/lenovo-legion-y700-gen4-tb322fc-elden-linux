@@ -102,7 +102,6 @@ echo "== 4. init 引用的 /usr/local/sbin 挂钩 =="
 missing_hook=0
 for h in $(grep -oE '/usr/local/sbin/[A-Za-z0-9._-]+\.sh' "$INIT" | sort -u); do
 	base=$(basename "$h")
-	# camera-modules-load.sh 由 build-camera-overlay.sh 安装（不在 device/scripts 的 rootfs 名单里）
 	hit=$(compgen -G "device/scripts/$base" || compgen -G "kernel/*/scripts/$base" || true)
 	if [ -n "$hit" ]; then
 		ok "$h  <- $hit"

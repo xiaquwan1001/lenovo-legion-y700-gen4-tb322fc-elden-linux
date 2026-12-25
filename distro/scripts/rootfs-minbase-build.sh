@@ -21,7 +21,10 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 export APTLIST=${APTLIST:-$ROOT/distro/rootfs/debian/apt-list-min.txt}
 export SUITE=${SUITE:-trixie}
 export ROOTDIR=${ROOTDIR:-/opt/elden/minbase-rootfs}
-export STAGE=${STAGE:-$ROOT/device/out/stage-min-20261118}
+if [ -z "${STAGE:-}" ]; then
+	STAGE=$(ls -dt "$ROOT"/device/out/stage-min-* 2>/dev/null | head -1)
+fi
+export STAGE=${STAGE:?缺 stage 目录（先用 stage.sh 生成 device/out/stage-min-<日期>，或显式 STAGE=…）}
 export ROOTSPEC=${ROOTSPEC:-LABEL=linux}   # busybox findfs 只支持 LABEL=（不支持 PARTLABEL=）
 export SKIP_DESKTOP=1
 export GATE_MIN=1
