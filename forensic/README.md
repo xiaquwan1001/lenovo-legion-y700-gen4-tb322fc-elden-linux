@@ -1,0 +1,65 @@
+# forensic/ — 取证通道（串口 / pstore / kexec / kdump）
+
+> **主题边界**：本目录收口「崩溃/复位前先起记录、事后切窗口取证」这条通道的入口脚本、判据口径与实证报告：
+> 宿主串口 logger、UFS `pstore/blk`（含 `pstoreblk` 分区读写自检）、kdump（panic → 崩溃内核 → `/var/crash`）、
+> kexec 暖启与 iris/PAS quiesce、ramoops 的按设计禁用结论。
+> 2026-12-25 从 `device/reports/`、`device/scripts/` 迁入；**不写设备**（`forensic-channel.sh` 只读或仅写一行 `/dev/kmsg`；
+> `d23-kdump-run.sh` 默认 `--dry-run`，碰设备必须显式 `--go`）。
+
+## 目录索引
+
+| 目录 | 放什么 |
+|---|---|
+| `reports/` | 5 篇现行报告：`forensic-channel-serial-ramoops-20261219.md`（三通道盘点 + 21:23 ADSP 事故现场）、`forensic-channel-pstore-fix-20261220.md`（pstore 判据三态修复 + 夹具自证）、`kexec-warm-boot-panic-test-20261222.md`（暖启 panic 隔离与 root cause）、`kexec-quiesce-plan-20261224.md`（`.shutdown` 调研方案）、`pstore-uefi-grub-path-research-20261224.md`（原 Mu UEFI/GRUB 分配路径只读调研） |
+| `scripts/` | `forensic-channel.sh`（`--check` / `--selftest` / `--arm` / `--collect`）、`kdump-load.sh`（`--deploy` / `--load` / `--status` / `--rehearse`）、`d23-kdump-run.sh`（D23 六阶段链，默认 `--dry-run`） |
+| `drafts/` | 预留（当前空；内核侧 pstore 补丁草稿见下方指针） |
+| `patches/` | 预留（当前空） |
+| `pitfalls/` | 预留（当前空；本主题相关坑条目仍在 `device/pitfalls/sessions/`，经 `device/scripts/pitfall query` 检索） |
+| `archive/` | 归档位（`.ignore` 全忽略：默认检索跳过本目录全部内容；归档件按需落盘，不入库） |
+
+## 按问题找入口
+
+- **做风险操作前起/切取证窗** → `scripts/forensic-channel.sh --arm <label>` → 做操作 → `--collect <label>`
+  （落 `device/out/forensics/<label>/`；判据/纪律见脚本头注与 `reports/forensic-channel-serial-ramoops-20261219.md`）
+- **当前通道是否就绪（只读门）** → `scripts/forensic-channel.sh --check`（全绿 rc=0；红 rc=1；证据不足 SKIP rc=3）
+- **改 pstore 判据后离线自证（不碰设备）** → `scripts/forensic-channel.sh --selftest`
+- **panic 落盘装/查/空跑** → `scripts/kdump-load.sh --status|--load|--deploy|--rehearse`
+- **D23 kdump 可行性全链（先看命令序列）** → `scripts/d23-kdump-run.sh --dry-run`（`--go` 才会碰设备）
+- **kexec 暖启 iris/PAS external abort 根因/方案** → `reports/kexec-warm-boot-panic-test-20261222.md`、
+  `reports/kexec-quiesce-plan-20261224.md`（修复前暖启须先 `rmmod qcom_iris` 或旧核启动 `blacklist qcom_iris`）
+- **pstore 原 Mu UEFI/GRUB 路径为何未复现** → `reports/pstore-uefi-grub-path-research-20261224.md`
+
+## 路径锚点与纪律
+
+- 三枚脚本的 `ROOT` 均从 `$(dirname "$0")/../..` 派生 ⇒ `forensic/scripts/` 与迁出前 `device/scripts/` 同深度，
+  仍指向仓根；对 `$ROOT/device/scripts/{device-lock.sh,lib-device-lock.sh,lib-fastboot.sh,device-ctl,…}` 的引用不变。
+- 设备访问一律经 `device/scripts/device-lock.sh`（全局单资源）；**绝不开 `/dev/ttyACM0` 端口**（常驻 logger 独占）。
+- 设备侧脚本/只读查询走 `TAB`（默认 `root@192.168.7.1`）；序列号用 `SER`/`ELDEN_SERIAL` 覆盖。
+- 证据件（artifacts）**本次未移动**，仍在 `device/reports/artifacts/`（`forensic-channel-20261219/`、`forensic-pstore-20261220/`、
+  `kexec-pstore-probe-20261024/`、`kexec-warm-test-20261222/`、`pstore-battmgr-rebase-20261224/`、`qemu-pstore-ab-20261224/`、`d23-kdump-20261201/`）；
+  报告内 `artifacts/...` 路径保持指向原位。
+
+## 边界（什么在别处）
+
+- **内核 pstore 补丁草稿**：仍在 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/` 与
+  `kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/`（W6 内核 drafts 与 upstream tsv 收口，本目录只记录位置指针）。
+- **内核构建/启动脚本**：`kernel/power/scripts/make-kdump-initrd.sh`、`kernel/power/scripts/kexec-boot.sh` 仍在 `kernel/power/scripts/`。
+- **设备控制/串口**：`device/scripts/serial-*.sh`、`device/scripts/device-ctl`、`device/scripts/device-lock.sh` 仍在 `device/scripts/`。
+- **设备侧用户态件**：`distro/packaging/elden-userland/files/usr/local/sbin/{pstore-catch.sh,elden-kdump-load.sh}` 与
+  `distro/packaging/elden-userland/services.tsv` 的 `kdump-load` 服务归 `distro/`。
+- **踩坑条目**：`device/pitfalls/sessions/`（如 #665/#733/#927/#928/#929/#940/#952）留在 `device/pitfalls/`，索引 `device/pitfalls/PITFALLS-INDEX.md`。
+- **pstore/battmgr rebase 的内核报告与证据**在 `kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/` 与 `device/reports/artifacts/pstore-battmgr-rebase-20261224/`，未迁入本目录。
+
+## 旧路径等价（2026-12-25 迁移前写法）
+
+- `device/reports/{forensic-channel-pstore-fix-20261220.md,forensic-channel-serial-ramoops-20261219.md,kexec-quiesce-plan-20261224.md,kexec-warm-boot-panic-test-20261222.md,pstore-uefi-grub-path-research-20261224.md}` → `forensic/reports/`
+- `device/scripts/{forensic-channel.sh,kdump-load.sh,d23-kdump-run.sh}` → `forensic/scripts/`
+
+被迁报告与脚本内的互指路径已同步改为 `forensic/...`；其它主题/文档里的旧路径引用保留原处（迁移时未改，见提交记录）。
+
+## 红线
+
+- 无设备证据不得写「已修复/已解决」；间歇性故障单次样本无效。
+- kexec 暖启前旧核若加载过 `qcom_iris`，未 quiesce 直接暖启会在新核首次写 `video@9c300000` 时 external abort。
+- kdump `--go --phase trigger` / `--load --rehearse` 属重启级动作，须经用户批准窗口；默认只跑 `--dry-run`/`--status`。
+- `forensic-channel.sh --arm` 前确认 `--check` 为 PASS；`pstoreblk` 归档/reset 证据只读，不原地改写归档件。

@@ -15,12 +15,12 @@
 #     这里必须显式报错，不要「load 成功但其实没预留」糊过去。
 #
 # usage:
-#   device/scripts/kdump-load.sh --deploy     # 把 Image + initrd 拷到设备 /var/lib/kdump/（按 sha 判重）
-#   device/scripts/kdump-load.sh --load       # 装载崩溃内核（kexec -p）并校验 kexec_crash_loaded=1
-#   device/scripts/kdump-load.sh --status     # 只读：预留/装载/件/落盘目录
-#   device/scripts/kdump-load.sh --rehearse   # 空跑：普通 kexec 跳进同一 initrd，验「它自己重启回来」
+#   forensic/scripts/kdump-load.sh --deploy     # 把 Image + initrd 拷到设备 /var/lib/kdump/（按 sha 判重）
+#   forensic/scripts/kdump-load.sh --load       # 装载崩溃内核（kexec -p）并校验 kexec_crash_loaded=1
+#   forensic/scripts/kdump-load.sh --status     # 只读：预留/装载/件/落盘目录
+#   forensic/scripts/kdump-load.sh --rehearse   # 空跑：普通 kexec 跳进同一 initrd，验「它自己重启回来」
 #                                      #   （不注入 panic；对照 = 本次不产出任何 dump 件）
-#   device/scripts/kdump-load.sh              # = --status
+#   forensic/scripts/kdump-load.sh              # = --status
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 TAB=${TAB:-root@192.168.7.1}

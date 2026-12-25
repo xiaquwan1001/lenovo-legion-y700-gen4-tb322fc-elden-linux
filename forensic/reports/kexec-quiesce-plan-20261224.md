@@ -185,7 +185,7 @@ iris_hfi_queues_deinit(core)          iris_hfi_queue.c:292-317（dma_free_attrs�
 ## 4. ④ 未证实项（显式列出，不得写成结论）
 
 1. **「rmmod 只走 `qcom_pas_shutdown` 为何足够」——表述本身不成立 / 未隔离。**
-   - 对照 a 的 `rmmod` 走的是完整 `iris_core_deinit()`：`iris_fw_unload`（= `qcom_pas_shutdown(9)`）+ `iris_vpu_power_off`（VPU 硬件下电 + OPP/icc/disable_irq）+ `iris_hfi_queues_deinit`（`iris_core.c:14-34`）。`device/reports/kexec-warm-boot-panic-test-20261222.md:189` 写「退出侧 `qcom_pas_shutdown` 已足以…」是**推断，不是隔离证据**。
+   - 对照 a 的 `rmmod` 走的是完整 `iris_core_deinit()`：`iris_fw_unload`（= `qcom_pas_shutdown(9)`）+ `iris_vpu_power_off`（VPU 硬件下电 + OPP/icc/disable_irq）+ `iris_hfi_queues_deinit`（`iris_core.c:14-34`）。`forensic/reports/kexec-warm-boot-panic-test-20261222.md:189` 写「退出侧 `qcom_pas_shutdown` 已足以…」是**推断，不是隔离证据**。
    - 要证实「PAS shutdown 单独就够」，需一枚隔离实验：`.shutdown`（或临时模块）只调 `iris_fw_unload(core)` 不调 `iris_vpu_power_off()`，看暖启是否仍 PASS。
    - 反之也可能「VPU 下电（关 PD/时钟/LPI）」才是让 `video_mem` 可写的关键 —— 这两种假设都未被区分。
 
@@ -212,7 +212,7 @@ iris_hfi_queues_deinit(core)          iris_hfi_queue.c:292-317（dma_free_attrs�
 
 ## 5. 证据与指针
 
-- 本机事故与 a/b 对照：`device/reports/kexec-warm-boot-panic-test-20261222.md` §7（run9 栈，L83-149）、§8.2（判定/异常观察，L165-171）、§8.5（a/b，L178-191）、§9（结案，L206-226）；artifacts `device/reports/artifacts/kexec-warm-test-20261222/{run9-dmesg-kdump.txt,run10a-*.log,run11b-*.log,run11-irisprobe.sh}`。
+- 本机事故与 a/b 对照：`forensic/reports/kexec-warm-boot-panic-test-20261222.md` §7（run9 栈，L83-149）、§8.2（判定/异常观察，L165-171）、§8.5（a/b，L178-191）、§9（结案，L206-226）；artifacts `device/reports/artifacts/kexec-warm-test-20261222/{run9-dmesg-kdump.txt,run10a-*.log,run11b-*.log,run11-irisprobe.sh}`。
 - pitfalls：`device/pitfalls/sessions/952-kexec-暖启-iris-external-abort-根因-旧核-iris-PAS-会话未-quiesce-rmmod-或旧核启动禁-iris-后暖启正常.md`。
 - 进度梳理（本任务派工处）：`device/reports/experiments-review-20261224.md` §0 表第 1 行、§1.2。
 - 内核源码（`kernel/cache/wt/lts-74`；日常线 `pristine-7.3.6` 同样无 `.shutdown`）：

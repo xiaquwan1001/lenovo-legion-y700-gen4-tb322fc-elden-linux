@@ -9,16 +9,16 @@
 #   并且**每一步都能先离线看到命令序列**（--dry-run），避免到设备窗口才发现少一步。
 #
 # 用法：
-#   device/scripts/d23-kdump-run.sh                      # = --dry-run（默认，只打印，绝不碰设备）
-#   device/scripts/d23-kdump-run.sh --dry-run            # 同上；退出码 = 0 表示命令序列完整可跑
-#   device/scripts/d23-kdump-run.sh --preflight          # 只跑主机侧预检（镜像 sha/cmdline + 工具路径），不碰设备
-#   device/scripts/d23-kdump-run.sh                      # = --dry-run --phase all：一次打印全部 ①–⑥ 的命令序列
-#   device/scripts/d23-kdump-run.sh --go --phase deploy  # ①②③④⑤：投放 + 装包 + 写配置 + kdump-config load
-#   device/scripts/d23-kdump-run.sh --go --phase trigger # ⑥：kexec_crash_loaded 复核 → 触发 panic → 等回来 → 回读 vmcore
-#   device/scripts/d23-kdump-run.sh --go                 # deploy + trigger（一次跑完整链；触发前不再问）
-#   device/scripts/d23-kdump-run.sh --no-bl              # 跳过「Linux → bootloader」那一步（人已经把设备交在 BL）
-#   device/scripts/d23-kdump-run.sh --skip-install       # 设备上 kdump-tools 已装好（④⑤ 照跑）
-#   SER=<SN> TAB=root@192.168.7.1 IMAGE=... BOOT_WAIT=240 ... device/scripts/d23-kdump-run.sh --go
+#   forensic/scripts/d23-kdump-run.sh                      # = --dry-run（默认，只打印，绝不碰设备）
+#   forensic/scripts/d23-kdump-run.sh --dry-run            # 同上；退出码 = 0 表示命令序列完整可跑
+#   forensic/scripts/d23-kdump-run.sh --preflight          # 只跑主机侧预检（镜像 sha/cmdline + 工具路径），不碰设备
+#   forensic/scripts/d23-kdump-run.sh                      # = --dry-run --phase all：一次打印全部 ①–⑥ 的命令序列
+#   forensic/scripts/d23-kdump-run.sh --go --phase deploy  # ①②③④⑤：投放 + 装包 + 写配置 + kdump-config load
+#   forensic/scripts/d23-kdump-run.sh --go --phase trigger # ⑥：kexec_crash_loaded 复核 → 触发 panic → 等回来 → 回读 vmcore
+#   forensic/scripts/d23-kdump-run.sh --go                 # deploy + trigger（一次跑完整链；触发前不再问）
+#   forensic/scripts/d23-kdump-run.sh --no-bl              # 跳过「Linux → bootloader」那一步（人已经把设备交在 BL）
+#   forensic/scripts/d23-kdump-run.sh --skip-install       # 设备上 kdump-tools 已装好（④⑤ 照跑）
+#   SER=<SN> TAB=root@192.168.7.1 IMAGE=... BOOT_WAIT=240 ... forensic/scripts/d23-kdump-run.sh --go
 #
 # 六个阶段（与任务书的 ①–⑥ 一一对应）：
 #   ① deploy.boot    主机 `fastboot boot` 那个只加 crashkernel=512M 的零写盘件（不刷任何槽）
@@ -201,7 +201,7 @@ put() {
 # ---------------------------------------------------------------- ④ 配置文件（真源 = 本函数，唯一一处）
 gen_kdump_defaults() {
 	cat <<'KEOF'
-# /etc/default/kdump-tools — D23 kdump 可行性实测（device/scripts/d23-kdump-run.sh 生成，2026-12-01）
+# /etc/default/kdump-tools — D23 kdump 可行性实测（forensic/scripts/d23-kdump-run.sh 生成，2026-12-01）
 # 字段名以本版本 kdump-config（Debian/Ubuntu kdump-tools 1.10.7 系列）为准：
 #   KDUMP_SAVEDIR / KDUMP_KERNELVER / KDUMP_IMMEDIATE_REBOOT 在本版本**不存在**，
 #   等价物 = KDUMP_COREDIR / KDUMP_KERNEL|KDUMP_INITRD 直指 $(uname -r) 的 /boot 件 / KDUMP_FAIL_CMD。
@@ -218,7 +218,7 @@ KDUMP_COREDIR=/var/crash
 KDUMP_FAIL_CMD="reboot -f"
 
 # 转储本身失败/成功之后由 kdump-tools-dump.service 走正常关机→复位；
-# 主机侧的复位判据见 device/scripts/d23-kdump-run.sh 头注（15 s 内复位且 /var/crash 空 = 否证条件 3）
+# 主机侧的复位判据见 forensic/scripts/d23-kdump-run.sh 头注（15 s 内复位且 /var/crash 空 = 否证条件 3）
 KDUMP_DUMP_DMESG=1
 MAKEDUMP_ARGS="-c -d 31"
 KEOF

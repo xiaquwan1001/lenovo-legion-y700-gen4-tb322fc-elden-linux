@@ -31,9 +31,9 @@
 # pstore 判据口径（2026-12-20 修）：attach 证据取两个面——dmesg 环与 `journalctl -k -b`（本 boot 完整）；
 #   dmesg 环回绕导致 attached=0 时，journal 命中即判绿（带「环已回绕」注记）；两面皆 0 且 journal 可读 ⇒
 #   真未 attach 判红；journal 不可读且 dmesg 无命中 ⇒ 诚实 SKIP（rc=3，未判绿）。证据面全空同样 SKIP。
-#   见 device/reports/forensic-channel-pstore-fix-20261220.md。
+#   见 forensic/reports/forensic-channel-pstore-fix-20261220.md。
 #
-# 判据（怎么算「通道已通」）= device/reports/forensic-channel-serial-ramoops-20261219.md §3。
+# 判据（怎么算「通道已通」）= forensic/reports/forensic-channel-serial-ramoops-20261219.md §3。
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -329,7 +329,7 @@ cmd_arm() {
 	} > "$f"
 	echo "[arm] label=$label token=$token"
 	echo "[arm] serial offset=$off → $f"
-	echo "[arm] 现在去做那件风险操作；事后跑： device/scripts/forensic-channel.sh --collect $label"
+	echo "[arm] 现在去做那件风险操作；事后跑： forensic/scripts/forensic-channel.sh --collect $label"
 }
 
 # ---------------------------------------------------------------- --collect
