@@ -2,15 +2,15 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-24T04:41:22Z",
+ "generated_at": "2026-12-25T05:46:13Z",
  "profile": "y700-kernel",
  "channel": "kernel-mail",
  "kind": "patch",
  "repo": "",
- "series": "/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224",
- "series_sha256": "276d9d0c29c227a41645883e97f043de8f0e496be3cf7510f06db4f5716054ff",
- "inputs_sha256": "276d9d0c29c227a41645883e97f043de8f0e496be3cf7510f06db4f5716054ff",
- "ttl_until": "2026-12-25T04:41:22Z",
+ "series": "/home/xuqianhui/y700-elden/kernel/dts/drafts/elden-dts-boot-draft-20261216",
+ "series_sha256": "71f3612a9a6a1d8ca6ece5a0f0df6d522b976b5e8f90bba9c93ab227217a8bb6",
+ "inputs_sha256": "71f3612a9a6a1d8ca6ece5a0f0df6d522b976b5e8f90bba9c93ab227217a8bb6",
+ "ttl_until": "2026-12-26T05:46:13Z",
  "strict": false,
  "backends": {
   "msg_style": {
@@ -37,8 +37,8 @@
  "rc": 0,
  "exit_style": "cpg",
  "counts": {
-  "pass": 2,
-  "warn": 1,
+  "pass": 3,
+  "warn": 2,
   "fail": 0,
   "skip": 0
  },
@@ -46,12 +46,22 @@
   {
    "id": "K1",
    "level": "PASS",
-   "msg": "msg-style 绿 0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch"
+   "msg": "msg-style 绿 0001-arm64-dts-qcom-sm8750-lenovo-elden-add-board-power-a.patch"
+  },
+  {
+   "id": "K1",
+   "level": "PASS",
+   "msg": "msg-style 绿 0002-arm64-dts-qcom-sm8750-lenovo-elden-fix-two-DTS-comme.patch"
   },
   {
    "id": "K2",
    "level": "WARN",
    "msg": "clean-check 仅 WARN（narr 缺项；不判红）"
+  },
+  {
+   "id": "U23",
+   "level": "WARN",
+   "msg": "多枚系列（2 枚）缺 cover letter"
   },
   {
    "id": "U10",

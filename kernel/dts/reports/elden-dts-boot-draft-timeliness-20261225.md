@@ -37,3 +37,29 @@
 3. 投递日：`check --series kernel/dts/drafts/elden-dts-boot-draft-20261216 --base ca0eb21c2777` → `request` →
    用户 `approve` → `send --yes`；同日随后发已批 reply（`send-mail-ustc.py .../reply.txt --send`）。
 4. 投递轮顺手同步 draft 内旧 reply.txt 与 README 过期读数（指纹 `b65126…`→`f30c29a9…`、旧路径）。
+
+## 处置结果（2026-12-25）
+
+### 逐项动作
+
+1. **CALENDAR 排期**：`device/out/mail-20261209/CALENDAR.tsv` 中 `elden-dts-boot-draft-20261216` 对应行日期列 `2026-12-25` → `2026-12-29`（仍 6 列）；尾部追加 12-25 顺延注释（只增不改），说明 12-25 频率占满、旧 receipt 已归档、12-29 当天须重跑 check/request/approve/send 并同日发已批 reply。
+2. **draft 目录清理**（`kernel/dts/drafts/elden-dts-boot-draft-20261216/`）：
+   - `README.md`：旧路径更新为现布局（`device/out/...`、`kernel/dts/reference/...`、`device/backup/...`、`kernel/dts/drafts/elden-dts-delta-v2-prep-20261206/`、`kernel/upstream/scripts/msg-style-check.py`）；§5a 按 2026-12-25 现态重写（未发；补丁计划 12-29，12-25 check 得 PREFLIGHT_OK receipt 但 <24h，批准仍 `no-approval`；reply 已 approved `f30c29a9…`、draft `reply.txt` 已同步为 sha256 `cc3e8d53…` 但无发送记录；旧 12-16 指纹 `b65126…` 作废；12-25 当日频率门仍 BLOCKED）；§6 纪律同步（无 SENT.md/无发送记录，补丁未 request/approve，未改在飞系列目录/台账）。
+   - `SEND.sh`：`scripts/send-gate.sh` → `kernel/upstream/scripts/send-gate.sh`。
+   - `BASELINE.tsv` / `SEND.conf`：复核无旧路径，未改。
+   - `reply.txt`：复核 sha256 `cc3e8d53950e2b58fd8af0808b4299716ac4f4f351db6809d8e8ff311e4a1db3` = `device/out/mail-20261216/reply-konrad-elden-dts/reply.txt`。
+3. **旧 receipt 归档**：`kernel/dts/reports/artifacts/send-gate/elden-dts-boot-draft-20261216-{20261216T135934Z,20261216T140006Z,20261220T051655Z}.txt` 用 `git mv` 移入 `kernel/dts/reports/artifacts/send-gate/archive/`，每份首行加 `# STALE (2026-12-25): ...` 说明；未删除、未伪造。
+4. **worktree prune + 门链验证**：
+   - `git -C kernel/cache/src/geekidos-linux worktree prune -v` → rc=0（无输出）。
+   - `bash kernel/upstream/scripts/send-gate.sh status --series kernel/dts/drafts/elden-dts-boot-draft-20261216` → rc=0；check 前 `receipt：一份都没有`，approval `no-approval`，rate 判 12-25 BLOCKED（kernel.org / linux-arm-msm@vger.kernel.org / linux-kernel@vger.kernel.org 已用满，占用者 pstore ping-08 05:11:31Z 与 battmgr ping-01 05:15:23Z），结论 `不可发`。
+   - `bash kernel/upstream/scripts/send-gate.sh check --series kernel/dts/drafts/elden-dts-boot-draft-20261216 --base ca0eb21c2777 --date 2026-12-29` → **rc=0 / PREFLIGHT_OK**，receipt `device/reports/artifacts/send-gate/elden-dts-boot-draft-20261216-20261225T054612Z.txt`（指纹 `41def58200ad5b8e8f690fd34f00b6a5724e2845192694d7e1c167539ed499e6`，preflight_rc=0，rate_rc=0；12-29 五键 devicetree@vger.kernel.org / family:elden-dts-boot / kernel.org / linux-arm-msm@vger.kernel.org / linux-kernel@vger.kernel.org 全 clear）；preflight G9/G11 仅 warn（既有叙述项缺项/无 maintainer-tree 映射），G10 cross-project-gate 绿（crossgate receipt sha `1f9a0ffe…`）。注意该 receipt 为 12-25 现跑产物，<24h 有效到 2026-12-26T05:46Z，**不能用于 12-29 投递**。
+   - check 后复跑 `status` → rc=0：receipt 显「绿且新鲜 <24 h」（上述 12-25 新件），approval `no-approval`，rate 12-25 仍 BLOCKED，结论 `不可发`。
+5. **新增产物（check 真实产出，未伪造）**：`device/reports/artifacts/send-gate/elden-dts-boot-draft-20261216-20261225T054612Z.txt`、`device/reports/artifacts/send-preflight/elden-dts-boot-draft-20261216-20261225T054612Z.txt`、`device/reports/artifacts/send-preflight/elden-dts-boot-draft-20261216-crossgate-20261225T054612Z.json`，以及 `device/reports/artifacts/send-preflight/latest.json` 更新。
+6. **未发邮件**：全程零外发；未产生 `SENT.md`/发送日志，未改无关未跟踪文件（`gaming/`、`kernel/uefi/`、`upstream-pr-etiquette/`）。
+
+### 仍剩阻塞 / 未证实项
+
+1. **正式投递日需用户 approve**：补丁系列当前 `no-approval`；12-29 当天 `check` 后须 `request` → 用户 `approve` → `send --yes`，不得用 12-25 receipt。
+2. **投递日须 <24h 重跑 check**：12-25 receipt 2026-12-26T05:46Z 失效；12-29 当天须重跑（含 `--base ca0eb21c2777 --date 2026-12-29`）。
+3. **reply 与补丁同日后置**：reply 已 approved（`f30c29a9…`），无发送记录；须在补丁 1/2 同一天投出并回读 Result 250 / lore，回填 `SENT.md` 与 `kernel/upstream/versions/send-log.tsv`。
+4. **12-25 当日不可发**：rate 门对 12-25 仍 BLOCKED（他人/当日的 pstore、battmgr 占用）。
