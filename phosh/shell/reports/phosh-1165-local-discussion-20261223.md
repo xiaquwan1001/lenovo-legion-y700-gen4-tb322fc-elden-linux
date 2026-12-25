@@ -43,7 +43,7 @@
 
 ## 基于 iio-sensor-proxy 3.9 调查的 phosh 侧优化（2026-12-24）
 
-证据：peer 报告 `phosh/reports/iio-sensor-proxy-contract-20261224.md`（3.9 tag 源码 + 设备只读版本 3.9-1）。
+证据：peer 报告 `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`（3.9 tag 源码 + 设备只读版本 3.9-1）。
 
 关键边界：3.9 只有离散 orientation/tilt + Claim/Release；没有采样率、阈值、trigger、one-shot、角度 API。claim 按 sender 引用计数，首个 claim 才启动硬件且 D-Bus 回复延迟到首读数；release 仅最后一个客户端触发停硬件；daemon 不感知 blank/lock/suspend。本机 SSC accel 为固件 continuous 固定 rate；IIO buffer 最低 10 Hz；poll 固定 700/800 ms。3.9-1 还有 #437/#441 与 libssc 0.4.4 同步等待挂起风险，频繁 Claim/Release 有风险。
 

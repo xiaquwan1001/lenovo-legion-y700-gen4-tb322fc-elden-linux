@@ -14,7 +14,7 @@
 ## 是否可投 / 阻塞
 
 - **否（无需投递）**：本地补丁与上游已有提交等价，再投会被直接 close。
-- 可选未做动作：将 `2061a5ee` 提名 backport 到 `mesa-26.2`（`kernel/general/drafts/mesa-turnip-830-44050001-20261208/README.md` §3：MR base/target 都指 `26.2`，`git cherry-pick -x 2061a5ee`，需用户批准）；这是 release-manager 流程，不是新代码。26.2 已到维护尾段，拒收无损失。
+- 可选未做动作：将 `2061a5ee` 提名 backport 到 `mesa-26.2`（`kernel/display/drafts/mesa-turnip-830-44050001-20261208/README.md` §3：MR base/target 都指 `26.2`，`git cherry-pick -x 2061a5ee`，需用户批准）；这是 release-manager 流程，不是新代码。26.2 已到维护尾段，拒收无损失。
 - 收尾条件（本地撤 divert/hold）：设备 `mesa-libgallium` ≥ 26.3 或 backport 落地后 26.2.9+ 且 §4 上机判据全绿（见 draft README）。
 
 ## 另见（非本清单投递项）
@@ -24,7 +24,7 @@
 ## 证据指针
 
 - `kernel/display/patches/mesa-a830-20261203/README.md`（上游 26.3.1 已有行，file:line 证据）
-- `kernel/general/drafts/mesa-turnip-830-44050001-20261208/README.md`（上游已有 `2061a5ee`/`712e23c1`；可选 26.2 backport 步骤）
+- `kernel/display/drafts/mesa-turnip-830-44050001-20261208/README.md`（上游已有 `2061a5ee`/`712e23c1`；可选 26.2 backport 步骤）
 - `kernel/general/patches/mesa-turnip-lazy-memory-report-20261218/{SENT.md,0001-*.patch}`（MR `!42828` / 上游 `78f9b71d`）
 - 本轮只读读数：`../EVIDENCE/readonly-checks-20261221.md`
 

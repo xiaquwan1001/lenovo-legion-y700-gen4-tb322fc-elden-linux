@@ -2,27 +2,27 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-24T10:06:41Z",
+ "generated_at": "2026-12-24T08:09:22Z",
  "profile": "",
  "channel": "gitlab",
- "kind": "issue",
+ "kind": "reply",
  "repo": "hadess/iio-sensor-proxy",
- "draft": "phosh/drafts/iio-sensor-proxy-upstream-20261224/issue-claim-25s-timeout.md",
- "draft_sha256": "0adf14ff946fc1e1d3bd33bf77b21c0a890c156b0d1c582c5b9fd2de7057e0bb",
- "inputs_sha256": "0adf14ff946fc1e1d3bd33bf77b21c0a890c156b0d1c582c5b9fd2de7057e0bb",
- "ttl_until": "2026-12-24T14:06:41Z",
+ "draft": "sensors-userspace/drafts/iio-sensor-proxy-upstream-20261224/issue-378-firmware-followup.md",
+ "draft_sha256": "a3f69db4d26ea51daec804396abcae9e48a5f0a955af1fe8617b935e2de2f4d7",
+ "inputs_sha256": "a3f69db4d26ea51daec804396abcae9e48a5f0a955af1fe8617b935e2de2f4d7",
+ "ttl_until": "2026-12-24T12:09:22Z",
  "strict": false,
  "disabled_rules": {},
  "advisory_rules": [],
  "backends": {},
  "escalations": [],
  "peer_review": null,
- "rc": 1,
+ "rc": 0,
  "exit_style": "legacy",
  "counts": {
-  "pass": 16,
-  "warn": 2,
-  "fail": 1,
+  "pass": 19,
+  "warn": 1,
+  "fail": 0,
   "skip": 0
  },
  "results": [
@@ -34,22 +34,22 @@
   {
    "id": "U1",
    "level": "PASS",
-   "msg": "落点已声明：iio-sensor-proxy: Claim/Release startup reply handling in core"
+   "msg": "落点已声明：iio-sensor-proxy: follow-up measurements on sampling interval"
   },
   {
    "id": "U2",
    "level": "PASS",
-   "msg": "动机已声明：rotation clients can see 25 s Claim hangs and stale claims after a quick lock/unlock"
+   "msg": "动机已声明：firmware sampling capability evidence for the one-shot/interval API gap"
   },
   {
    "id": "U3",
    "level": "PASS",
-   "msg": "复用了：existing sensor_startup_dbus_invocations_delayed[] and maybe_notify_sensor_startup_finished() reply…"
+   "msg": "复用了：existing #378 thread and libssc/iio contract evidence in repo reports"
   },
   {
    "id": "U4",
-   "level": "WARN",
-   "msg": "查重命中 29 条，选择另起一线：new: dedup found no issue/PR for this Claim timeout path; #437/#441 are different defects…（确认已说明为何不能贴入）"
+   "level": "PASS",
+   "msg": "查重命中 29 条，选择贴入已有线：attach:https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/378"
   },
   {
    "id": "U5",
@@ -64,12 +64,12 @@
   {
    "id": "U7",
    "level": "PASS",
-   "msg": "长度/噪声通过（9 行 / 1360 字符）"
+   "msg": "长度/噪声通过（8 行 / 916 字符）"
   },
   {
    "id": "U8",
    "level": "PASS",
-   "msg": "证据锚点：file:line，real-device"
+   "msg": "证据锚点：real-device"
   },
   {
    "id": "U9",
@@ -88,13 +88,13 @@
   },
   {
    "id": "U12",
-   "level": "FAIL",
-   "msg": "comments_24h=3 ≥ 硬线 3（无历史合并档：冷/敌意通道批量刷屏）"
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
   },
   {
    "id": "U13",
    "level": "PASS",
-   "msg": "该 kind 不需要回帖风格后端"
+   "msg": "mail-style-audit.py 绿"
   },
   {
    "id": "U15",
@@ -104,12 +104,12 @@
   {
    "id": "U16",
    "level": "PASS",
-   "msg": "环境已声明：iio-sensor-proxy 3.9-1, libssc2 0.4.4-2.1, Debian arm64 phone TB322FC, kernel 7.4.0-rc6-d…"
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
   },
   {
    "id": "U17",
    "level": "PASS",
-   "msg": "最小复现已声明：send ClaimAccelerometer then ReleaseAccelerometer in the same main-loop turn before first…"
+   "msg": "feature/回帖不强制最小复现"
   },
   {
    "id": "U26",
@@ -120,6 +120,11 @@
    "id": "U19",
    "level": "PASS",
    "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
   }
  ]
 }

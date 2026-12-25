@@ -2,7 +2,7 @@
 
 - 日期：2026-12-24（CST）｜任务：taskboard `t-20261224-b570a3`
 - 边界：本轮**只读设备 D-Bus 与服务状态**（经 `device/scripts/device-ctl`，内部 flock 串行；**未改包、未改配置、未改代码、未发上游**）。设备侧仅在 /tmp 放过 3 个实验脚本 `/tmp/iio-claim-race-exp{,2,3}.py`，**实验后已删除**；未装包/未改任何系统文件/未改 gsettings。
-- 输入：`phosh/reports/phosh-2018-intent-device-test-20261224.md` §2 #9/§4、`sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、日志原件 `phosh/reports/artifacts/phosh-2018-device-test-20261224/rotation-journal.txt`（172 行）。
+- 输入：`phosh/shell/reports/phosh-2018-intent-device-test-20261224.md` §2 #9/§4、`sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、日志原件 `phosh/reports/artifacts/phosh-2018-device-test-20261224/rotation-journal.txt`（172 行）。
 - 源码：`/tmp/iio-fdo` tag `3.9` = `0085ddf8ecb173a1c5fcf2344aa40e561125354f`（`master` = `ca0d5b0`，仅 CI 改动）；phosh 端 `/opt/elden/arm64-sid/build-phosh-fork/src/src/rotation-manager.c`（`563876e6`）与 `build/src/dbus/iio-sensor-proxy-dbus.c`；设备 GLib 翻译 `/opt/elden/mobian-rootfs/usr/share/locale/zh_CN/LC_MESSAGES/glib20.mo`。
 
 ---
@@ -154,7 +154,7 @@
 - Kept: `/opt/elden/arm64-sid/build-phosh-upstream/phosh/src/rotation-manager.c:294-311` — stock phosh 常态持 accel claim（解释负结果）。
 - Kept: GitLab API `projects/5287/issues?search=…`（claim/timeout/hang/first reading/25 等）— 无对应上游 issue；`issues/437`、`issues/441` 仍 open。
 - Kept: `kernel/sensors/patches/iio-sensor-proxy-20261128/{0001-*.patch, SENT-441.md}`、`...-v2/0002-*.patch` — 现有补丁不覆盖该路径。
-- Kept: `sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、`phosh/reports/phosh-2018-intent-device-test-20261224.md`。
+- Kept: `sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、`phosh/shell/reports/phosh-2018-intent-device-test-20261224.md`。
 - Kept: 本轮设备读数：`dpkg-query -W iio-sensor-proxy libssc2`（3.9-1 / 0.4.4-2.1）、`sha256sum /usr/libexec/iio-sensor-proxy`（`dbe9ee03…69e6`）、`device-lock.sh --status`（BUSY，holder=hexagonrpc-pr31）。
 - Rejected/deprioritized: `device/archive/*` 的旧版本清单（与本题无关，版本以本轮实测为准）；`kernel/sensors/reports/iio-b34-*` 只作 libssc 自旋签名对照。
 

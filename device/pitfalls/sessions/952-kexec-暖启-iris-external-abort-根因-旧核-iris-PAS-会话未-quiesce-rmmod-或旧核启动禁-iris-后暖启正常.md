@@ -21,4 +21,4 @@ kexec 退出链 `kernel_restart_prepare() → device_shutdown()` 只调驱动的
 - 暖启取证前若旧核加载过 iris，必须先 `rmmod qcom_iris`（或旧核启动 `blacklist qcom_iris`）；否则 `modprobe qcom_iris`/open 必触发 external abort。
 - 真正修复：给 `iris` 平台驱动加 `.shutdown`（执行 `iris_core_deinit → qcom_pas_shutdown`，注意绕过 `disable_irq→__synchronize_irq` 可能卡 D 态的路径）或接入 kexec/reboot 退出链。
 - 未证实：被拒层级（TZ/XPU 保护 vs PAS/IOMMU 所有权）未定位；一次旧核 `rmmod` 卡 `disable_irq→__synchronize_irq` D 态（sysrq-b 恢复）。
-- 证据：`device/reports/kexec-warm-boot-panic-test-20261222.md` §7、§8.5；`device/reports/artifacts/kexec-warm-test-20261222/{run9-dmesg-kdump.txt,run10a-*,run11b-*,run11-irisprobe.sh}`。
+- 证据：`forensic/reports/kexec-warm-boot-panic-test-20261222.md` §7、§8.5；`device/reports/artifacts/kexec-warm-test-20261222/{run9-dmesg-kdump.txt,run10a-*,run11b-*,run11-irisprobe.sh}`。

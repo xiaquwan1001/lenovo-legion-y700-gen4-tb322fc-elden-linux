@@ -44,7 +44,7 @@
 | `waydroid/` | `waydroid/README.md`、`waydroid/reports/route-plan-20261220-waydroid-coldbackup.md`、`waydroid/scripts/waydroid-cmdline-fix.sh` 等 | Waydroid 容器冷备（G2）；`vendor.img`/OTA 等设备无关大件不在本仓 |
 | `atl/` | `atl/README.md`、`atl/reports/route-plan-20261220-atl.md` | ATL 是 Linux 用户态 Android 翻译层；libandroid/media/WebView 等补丁与原生 Android 系统启动链无直接关系 |
 | `ime/` | `ime/README.md`、`ime/reports/route-plan-20261220-ime-osk.md` | 宿主中文输入法/OSK；与 droidloom Android 侧输入桥分属两端（宿主焦点 vs cell 内输入法） |
-| `gaming/` | `gaming/README.md`、`gaming/patches/droidloom-appsealing-identity-20261205/`、`gaming/reports/route-plan-20261220-limbus-zuxos-prep.md` | Limbus/AppSealing 身份实验与 `zuxos` 前置；依赖原生 Android a 槽 ZUXOS 状态（有报告指针） |
+| `gaming/` | `gaming/README.md`、`integrity/patches/droidloom-appsealing-identity-20261205/`、`gaming/reports/route-plan-20261220-limbus-zuxos-prep.md` | Limbus/AppSealing 身份实验与 `zuxos` 前置；依赖原生 Android a 槽 ZUXOS 状态（有报告指针） |
 | `phosh/` | `phosh/README.md` | 宿主合成器/桌面栈；原生 Android 不受其管辖 |
 
 ### 设备侧原生 Android 指针（在 `device/`，不在本目录）

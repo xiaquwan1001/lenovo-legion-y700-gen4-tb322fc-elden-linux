@@ -59,7 +59,7 @@
 - 本机 accel 固件 attributes 固定 25 Hz continuous；
 - 低 rate 请求（5/1 Hz）即使客户端独占仍输出 25 Hz；
 - on-change 请求不产生可用流（Message 130 / 0 测量 / open_sync 挂起）。
-若需追加到 #378，可单独再走 `upstream-gate`（本轮未追加、未外发）。**后续（2026-12-24 08:10Z）已按用户批准追加 #378 固件实测补充 note `3876521`，见 `phosh/drafts/iio-sensor-proxy-upstream-20261224/SENT.md`。**
+若需追加到 #378，可单独再走 `upstream-gate`（本轮未追加、未外发）。**后续（2026-12-24 08:10Z）已按用户批准追加 #378 固件实测补充 note `3876521`，见 `sensors-userspace/drafts/iio-sensor-proxy-upstream-20261224/SENT.md`。**
 
 ## 4. 设备清理与残余状态（如实记）
 

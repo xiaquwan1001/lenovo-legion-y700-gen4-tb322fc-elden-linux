@@ -55,7 +55,7 @@
    - `bash kernel/upstream/scripts/send-gate.sh check --series kernel/dts/drafts/elden-dts-boot-draft-20261216 --base ca0eb21c2777 --date 2026-12-29` → **rc=0 / PREFLIGHT_OK**，receipt `device/reports/artifacts/send-gate/elden-dts-boot-draft-20261216-20261225T054612Z.txt`（指纹 `41def58200ad5b8e8f690fd34f00b6a5724e2845192694d7e1c167539ed499e6`，preflight_rc=0，rate_rc=0；12-29 五键 devicetree@vger.kernel.org / family:elden-dts-boot / kernel.org / linux-arm-msm@vger.kernel.org / linux-kernel@vger.kernel.org 全 clear）；preflight G9/G11 仅 warn（既有叙述项缺项/无 maintainer-tree 映射），G10 cross-project-gate 绿（crossgate receipt sha `1f9a0ffe…`）。注意该 receipt 为 12-25 现跑产物，<24h 有效到 2026-12-26T05:46Z，**不能用于 12-29 投递**。
    - check 后复跑 `status` → rc=0：receipt 显「绿且新鲜 <24 h」（上述 12-25 新件），approval `no-approval`，rate 12-25 仍 BLOCKED，结论 `不可发`。
 5. **新增产物（check 真实产出，未伪造）**：`device/reports/artifacts/send-gate/elden-dts-boot-draft-20261216-20261225T054612Z.txt`、`device/reports/artifacts/send-preflight/elden-dts-boot-draft-20261216-20261225T054612Z.txt`、`device/reports/artifacts/send-preflight/elden-dts-boot-draft-20261216-crossgate-20261225T054612Z.json`，以及 `device/reports/artifacts/send-preflight/latest.json` 更新。
-6. **未发邮件**：全程零外发；未产生 `SENT.md`/发送日志，未改无关未跟踪文件（`gaming/`、`uefi/`、`upstream-pr-etiquette/`）。
+6. **未发邮件**：全程零外发；未产生 `SENT.md`/发送日志，未改无关未跟踪文件（`gaming/`、`uefi/`、`upstream/etiquette/`）。
 
 ### 仍剩阻塞 / 未证实项
 

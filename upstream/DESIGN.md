@@ -7,7 +7,7 @@ source_commit: 472974ecc6
 # 草案：全仓上游修复跟进与下游退役闭环（upstream-watch，2026-12-23）
 
 > 性质：**设计草案**，给下一个会话拆 `.pi/plans/<slug>/` + 派实施/复核子代理用；本轮不实现代码。
-> 动机实证：phosh App 网格首滑抖动（`phosh/reports/ux-app-grid-jitter-20261223.md`）暴露上游 `!2007`（2026-12-09 合入）、`!2022`（2026-12-22 合入）时，设备包 2026-11-15 构建、无人触发跟进，直到用户 2026-12-23 反馈才查。
+> 动机实证：phosh App 网格首滑抖动（`phosh/ux/reports/ux-app-grid-jitter-20261223.md`）暴露上游 `!2007`（2026-12-09 合入）、`!2022`（2026-12-22 合入）时，设备包 2026-11-15 构建、无人触发跟进，直到用户 2026-12-23 反馈才查。
 
 ## 0. 目标（判据）
 
@@ -143,7 +143,7 @@ upstream-watch.py [--manifest FILE] [--only-topic T] [--json] [--cache-dir DIR]
 
 ### 6.1 建议初始种子（至少这些，其余实现 lane 现查）
 
-- `phosh`：`issue#607,mr!2022,commit:c7d8f097`、`mr!2007,commit:0c31539a`（`local_artifacts` 指 `phosh/reports/ux-app-grid-jitter-20261223.md` + 如有回移补丁）；
+- `phosh`：`issue#607,mr!2022,commit:c7d8f097`、`mr!2007,commit:0c31539a`（`local_artifacts` 指 `phosh/ux/reports/ux-app-grid-jitter-20261223.md` + 如有回移补丁）；
 - `phosh`：`issue#966`（已收口，state=retired/notes 归档）、`pms mr!418,issue#26`、`phoc issue#438,mr!838`、`stevia mr!350`、`gmobile mr!131`、`wayland-protocols issue#343`、`gtk mr!10837,issue#8610`；
 - `mesa`：`commit:2061a5ee,commit:78f9b71d`（上游已含；核 26.3/backport 26.2 退役条件）；
 - `kernel`：至少 1 条在轨上游系列（取 `kernel/<subsys>/drafts/` 下有 SENT/review 的最近一项）；

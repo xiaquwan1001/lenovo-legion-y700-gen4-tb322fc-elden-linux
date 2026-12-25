@@ -18,7 +18,7 @@
   `phosh-install.sh`、`deploy-*.sh`、`start-desktop.sh`、`setup-session-greetd.sh`）与 `tools/`（红线/轨迹门、uinput 系工具件）。
 - `reports/artifacts/`：证据目录（跨组件共用、历史报告只读引用）；`reports/trials/` `reports/d-reboot-*/`：设备回归留档。
 - `drafts/external-drafts-20261220/`：跨组件外发批次（SENT + 各组件 receipt，拆开即断链）。
-- `reports/iio-*.md` `libssc-*.md` 与 `drafts/{iio-sensor-proxy,libssc}-upstream-20261224/`：传感器线上游件（不属桌面栈组件）。
+- 传感器用户态（libssc / iio-sensor-proxy）上游件已迁 `sensors-userspace/`（不属桌面栈组件）。
 - `pitfalls/sessions/`：桌面栈踩坑条目（编号在主题级全局引用，不按组件拆）；`archive/`：归档；`versions/`：版本台账。
 
 ---

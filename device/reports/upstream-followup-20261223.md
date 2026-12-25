@@ -32,7 +32,7 @@
 | phoc-rotation-transition-438 | 无变：issue `#438` open（notes 2），MR `!838` Draft/opened head 9311df36，无新评论 | 无 | 等维护者回复 !838 形态 |
 | stevia-split-keyboard-350 | 无变：MR `!350` Draft head d9e43aa6，最后 note 2971982 我方；从属 `!351` head d0e665f5（need_rebase） | 无（!351 快照后变化） | 维持等 guido 设计答复；后续跟 !351 新形状 |
 | wayland-navigation-intent-343 | 无变：issue `#343` open（21 notes），最后 note 3869271 我方 12-20 | 无 | 继续等维护者/agx 表态 |
-| gtk-gtk4-shell-api | **有变**：gtk `!10010` v0.4 推送（2026-12-18T10:22:10Z，note 2970180，head 4718cff0：引入 GdkSurfaceRoleInterface、GtkPlain final、GdkCustomSurfaceInterface），pipeline 1168066 failed；`!9851` 仍 Draft，`!10387` merged，`#2132` open | 仓内 12-18 报告仍记 pre-otte 形状 | 已更新路线图 §1.1 为 v0.4；trace 已查（`phosh/reports/gtk-10010-pipeline-1168066-trace-20261223.md`：3 个阻断项均为 v0.4 自家源码问题）⇒ 不给消费方追加约束/不基于 v0.4 写代码，等 v0.5 |
+| gtk-gtk4-shell-api | **有变**：gtk `!10010` v0.4 推送（2026-12-18T10:22:10Z，note 2970180，head 4718cff0：引入 GdkSurfaceRoleInterface、GtkPlain final、GdkCustomSurfaceInterface），pipeline 1168066 failed；`!9851` 仍 Draft，`!10387` merged，`#2132` open | 仓内 12-18 报告仍记 pre-otte 形状 | 已更新路线图 §1.1 为 v0.4；trace 已查（`phosh/gtk/reports/gtk-10010-pipeline-1168066-trace-20261223.md`：3 个阻断项均为 v0.4 自家源码问题）⇒ 不给消费方追加约束/不基于 v0.4 写代码，等 v0.5 |
 | ime-stevia-dbus-completer-57 | 无变：stevia `#57` open/helpwanted，仅我方 note 2973691；main 2160702a | 无 | 维持 upstream-pending 等 guido |
 
 证据：
@@ -47,7 +47,7 @@
 - https://gitlab.gnome.org/GNOME/gtk/-/issues/2132
 - https://gitlab.gnome.org/World/Phosh/stevia/-/issues/57
 
-未证实：gtk `!10010` v0.4 是否被 otte 接受。管线 1168066 失败原因已查（见 `phosh/reports/gtk-10010-pipeline-1168066-trace-20261223.md`：gnomeos 编译/gobject-linter/reference docs 三项阻断，均为 v0.4 源码问题）。
+未证实：gtk `!10010` v0.4 是否被 otte 接受。管线 1168066 失败原因已查（见 `phosh/gtk/reports/gtk-10010-pipeline-1168066-trace-20261223.md`：gnomeos 编译/gobject-linter/reference docs 三项阻断，均为 v0.4 源码问题）。
 
 ## Lane C — kernel/audio + mesa
 
@@ -101,15 +101,15 @@
 ## 待处理（建议）
 
 1. 回填 `upstream/versions/upstream-watch.tsv` 的 pms !418（head 5915b106/CI 1170296/note 2973784）、phosh !2022 notes、gtk !10010 v0.4、aw88461 v3 sashiko 两封；mesa 两项可标 retired（retire_when 已满足，Debian 落地后再撤本地件）。
-2. ~~`pms !418` 未 resolve 的 inline discussions + `pms#26` 链接评论需用户放行~~ **已完成（2026-12-23）**：`pms !418` 9/9 resolvable discussions 已全部 resolved；`pms#26` 链接评论已发 note `2974774`，证据 `phosh/reports/pms-26-link-comment-20261223.md`。
+2. ~~`pms !418` 未 resolve 的 inline discussions + `pms#26` 链接评论需用户放行~~ **已完成（2026-12-23）**：`pms !418` 9/9 resolvable discussions 已全部 resolved；`pms#26` 链接评论已发 note `2974774`，证据 `phosh/pms/reports/pms-26-link-comment-20261223.md`。
 3. ~~aw88461 是否按 sashiko Medium 修 `aw88461_recover()` 出 v4 需用户裁决~~ **已完成（2026-12-23）**：已按 sashiko 284294(Medium)+284290(Low) 整改；v3 合入后改为 v4 增量 1 枚，2026-12-24 已发（见 `kernel/audio/drafts/aw88461-v4-delta-20261224/SENT.md`）；原 v4 整包目录已按用户指示删除；上机回归 PASS（有 RSTN）证据 `kernel/audio/reports/aw88461-v4-device-test-20261223.md`。
 4. waydroid/gaming/device 可择机补 3 条 watch 行；kernel 线的 hexagonrpc#31 新活动建议建行。
 
 ## 执行结果（2026-12-23 下午，用户放行后）
 
-- 回填完成：`upstream/versions/upstream-watch.tsv` 6 行 notes、`phosh/reports/pms-26-mr-20261220.md`、`phosh/reports/pms-mr418-guido-review-20261220.md`、`phosh/reports/phosh-gtk4-route-map-20261218.md`。
+- 回填完成：`upstream/versions/upstream-watch.tsv` 6 行 notes、`phosh/pms/reports/pms-26-mr-20261220.md`、`phosh/pms/reports/pms-mr418-guido-review-20261220.md`、`phosh/shell/reports/phosh-gtk4-route-map-20261218.md`。
 - pms !418 discussions：API 现查 15 条 discussions 中 9 条 resolvable **全部 resolved**，无未解决项（本轮未做额外 PUT）。
-- pms #26 链接评论：用户 2026-12-23 放行后已发 note `2974774`（2026-12-23T06:55:07Z，<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2974774>），回读正文 strip 相等；记录见 `phosh/reports/pms-26-link-comment-20261223.md`。
+- pms #26 链接评论：用户 2026-12-23 放行后已发 note `2974774`（2026-12-23T06:55:07Z，<https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2974774>），回读正文 strip 相等；记录见 `phosh/pms/reports/pms-26-link-comment-20261223.md`。
 - aw88461 v4：按 sashiko 284294(Medium)+284290(Low) 整改备料（历史路径 `kernel/audio/drafts/aw88461-v4-20261223/` 已删除），本地门 G1/G2/G3/G5–G9 通过，上机回归 PASS（`kernel/audio/reports/aw88461-v4-device-test-20261223.md`）。
 
 > **2026-12-24 追记**：aw88461 v3 已合入 sound for-7.5（11/11）；原 v4 整包 11 枚已作废并已删除；增量 1 枚（Fixes `c3638c80c06f`）已于 2026-12-24T04:41:29Z 发送，见 `kernel/audio/drafts/aw88461-v4-delta-20261224/SENT.md`；无 RSTN 板路线按用户裁定整条删除、不计为待办。

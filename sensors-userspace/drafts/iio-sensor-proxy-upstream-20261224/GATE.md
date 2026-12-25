@@ -28,7 +28,7 @@ TTL：`2026-12-24T06:21:17Z`（生成后 4h；投递前须重跑）。
   `--channel-evidence /tmp/ug-iio-probe.json`
   `--flood-evidence /tmp/ug-iio-flood.json`
   `--topic-count 1 --reviewed-by "xuqianhui (author)"`
-  `--peer-review phosh/drafts/iio-sensor-proxy-upstream-20261224/peer-review.json`
+  `--peer-review sensors-userspace/drafts/iio-sensor-proxy-upstream-20261224/peer-review.json`
   `--env "iio-sensor-proxy 3.9 (tag 0085ddf), Debian arm64 phone, SSC accel; source read at tag 3.9"`
   `--changes "comment only, no patch"`
   `--attribution-evidence "…file:line / #432 URL…"`

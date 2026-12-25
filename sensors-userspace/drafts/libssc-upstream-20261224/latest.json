@@ -7,7 +7,7 @@
  "channel": "gitlab",
  "kind": "issue",
  "repo": "DylanVanAssche/libssc",
- "draft": "phosh/drafts/libssc-upstream-20261224/issue-message-130.md",
+ "draft": "sensors-userspace/drafts/libssc-upstream-20261224/issue-message-130.md",
  "draft_sha256": "acbf561192c03b3bd585416185bf6f25fc419c33b20adcb72b9d5c8ed3797c1e",
  "inputs_sha256": "acbf561192c03b3bd585416185bf6f25fc419c33b20adcb72b9d5c8ed3797c1e",
  "ttl_until": "2026-12-24T15:44:14Z",

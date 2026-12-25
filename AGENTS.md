@@ -1,12 +1,17 @@
 ## 仓库布局（按主题分仓，2026-12-21）
 
-根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `distro/` `device/` `kernel/` `uefi/` `Android/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/` `upstream/`。
+根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `distro/` `device/` `kernel/` `uefi/` `Android/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/` `upstream/` `forensic/` `hostnet/` `integrity/` `sensors-userspace/`。
 每个主题内约定：`patches/`（补丁与备料）、`drafts/`（草稿/上游未定稿）、`scripts/`（脚本）、`reports/`（报告）、`pitfalls/`（踩坑）、`archive/`（归档），按需另有 `versions/` `reference/`。
 
 - **设备文档**：入口 `git ls-files 'device/docs/*'`（设备/分区/槽位、资源、上机手册）；`device/` 只放「怎么和设备打交道」（设备控制/取证/写读/刷写），不放「设备上装什么」。
 - **发行版用户态**：`distro/`（`distro/README.md`）= 装进设备的 Linux 发行版面——`rootfs/`（根构建配方）、`initramfs/`（`init` 真源）、`packaging/elden-userland/`（用户态固化包）、`mobian/`（Mobian 下游打包/配方/CI 备料）。
-- **上游跟进闭环**：`upstream/`（`upstream/README.md`；扫描 `upstream/scripts/upstream-watch.py`、退役棘轮 `upstream/scripts/upstream-retire-check.py`、台账 `upstream/versions/*.tsv`）。
-- **脚本落点**：通用设备/刷写脚本 = `device/scripts/`；发行版构建/校验脚本 = `distro/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`；UEFI/引导链脚本 = `uefi/scripts/`。
+- **上游跟进闭环**：`upstream/`（`upstream/README.md`；扫描 `upstream/scripts/upstream-watch.py`、退役棘轮 `upstream/scripts/upstream-retire-check.py`、台账 `upstream/versions/*.tsv`）；投递礼仪/文风技能包在 `upstream/etiquette/`；内核投递门在 `kernel/upstream/`。
+- **桌面栈**：`phosh/` 按上游组件分 `shell/` `phoc/` `stevia/` `pms/` `gtk/` `ux/`（各含自己的 `patches/ drafts/ reports/ scripts/`）；主题级构建/部署脚本留 `phosh/scripts/`。
+- **取证通道**：`forensic/`（pstore/kexec/kdump/forensic-channel 报告与脚本）；内核态 pstore 补丁备料仍在 `kernel/general/drafts/`。
+- **主机侧网络/代理/时间**：`hostnet/`（`hostnet/scripts/`、`hostnet/waydroid-proxy/`）。
+- **安卓容器鉴权/完整性**：`integrity/`（Play Integrity / Widevine / AppSealing / KSU / ZUXOS 风控面）。
+- **传感器用户态**：`sensors-userspace/`（libssc / iio-sensor-proxy / sensorspd 用户态；内核态在 `kernel/sensors/`，部署包在 `distro/packaging/elden-userland/`）。
+- **脚本落点**：通用设备/刷写脚本 = `device/scripts/`；取证脚本 = `forensic/scripts/`；主机网络/代理/时间 = `hostnet/scripts/`；发行版构建/校验脚本 = `distro/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`（组件探针在 `phosh/<组件>/scripts/`）；UEFI/引导链脚本 = `uefi/scripts/`。
 - **内核补丁**：`kernel/<子系统>/patches/`（上游系列备料见 `kernel/<子系统>/drafts/`；投递规则复核 `git log -5 -- kernel/upstream/README.md`）。
 - **踩坑**：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`，索引 `git log -3 -- device/pitfalls/PITFALLS-INDEX.md`。
 - **不纳管**：构建产物/运行镜像/备份（`device/out/` `device/backup/` `device/wt/` `device/logs/` `device/runs/` `kernel/cache/` 及上游源码软链）按 `.gitignore` 排除。

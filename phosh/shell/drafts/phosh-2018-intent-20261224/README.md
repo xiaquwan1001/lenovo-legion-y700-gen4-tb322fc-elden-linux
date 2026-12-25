@@ -20,7 +20,7 @@
 3. **Claim/Release 异步竞态与旧缓存**
    - `claimed`（已确认）+ `desired_claim`（最后请求）+ `claim_serial`；每次 Claim/Release 递增 serial，`GWeakRef` 持对象，回调忽略过期 serial；在飞 Claim 期间状态变化可发 Release（旧代码 `claim==claimed` 早退会漏 Release）。
    - Claim 失败时重置 `desired_claim = claimed`，等下次状态变化重试（不循环重试）。
-   - `update_rotation_suggestion()` 在 `!claimed` 时 reset、不读缓存 orientation；`on_accelerometer_orientation_changed` 在未 claim 时直接返回。依据 iio-sensor-proxy 3.9：Claim 回复延迟到首读数、Release 不清缓存属性（见 `phosh/reports/iio-sensor-proxy-contract-20261224.md`）。
+   - `update_rotation_suggestion()` 在 `!claimed` 时 reset、不读缓存 orientation；`on_accelerometer_orientation_changed` 在未 claim 时直接返回。依据 iio-sensor-proxy 3.9：Claim 回复延迟到首读数、Release 不清缓存属性（见 `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`）。
    - `set_orientation_locked()` 改为总是 `claim_or_release_accelerometer()`，仅解锁时 `match_orientation()`。
 
 ## 验证读数

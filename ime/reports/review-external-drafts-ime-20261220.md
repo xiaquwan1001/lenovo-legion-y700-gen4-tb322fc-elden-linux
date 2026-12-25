@@ -2,7 +2,7 @@
 
 > 性质：**独立审核 + 直接修订**（审核者 = 产出方之外；不改 `y700-elden` 脏文件、不 commit 本仓、不外发、不评论、不 push、不碰设备）。
 > 被审仓：`/home/xuqianhui/projects/armlinux-ime`（分支 `armlinux-ime`，审核基于提交 `baa1440`）。
-> 审核依据：`upstream-contribution-gate/SKILL.md`（v3）、`upstream-pr-etiquette/SKILL.md`（v1）、`upstream-gate check --no-receipt`。
+> 审核依据：`upstream-contribution-gate/SKILL.md`（v3）、`upstream/etiquette/SKILL.md`（v1）、`upstream-gate check --no-receipt`。
 > 状态：**仍为 NOT SENT**（未发 issue、未开 MR、未评论、未 push、未碰设备）。
 
 ## §0 结论（一句话）

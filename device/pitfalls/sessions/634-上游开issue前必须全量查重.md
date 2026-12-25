@@ -20,7 +20,7 @@
 - **①** `scripts/upstream-context-mining.py`：
    - `mine_issues` 改**分页拉全量**（`get_paged`，按 `created_at` 升序），`--since` 只在明确要缩窗时用；
    - 新增**查重硬门** `--find "词1,词2,词3"`：`state=all`（含 closed）、不限时间、issue+MR 各查一遍、命中即 `rc=1`，并打印「类型/号/创建/最后活动/状态/标题」。
-- **②** 技能 `.pi/skills/upstream-pr-etiquette/SKILL.md` §1.6：四条硬要求（不限时间 / 含 closed / ≥3 组同义词 / 两边+邻近仓）。
+- **②** 技能 `.pi/skills/upstream/etiquette/SKILL.md` §1.6：四条硬要求（不限时间 / 含 closed / ≥3 组同义词 / 两边+邻近仓）。
 - **③** 命中之后的写法：**不开新件**，去老件里增量发言，首句写明「已读过 #NN / !NN」。
 
 **实测（本条自证，2026-12-01）**

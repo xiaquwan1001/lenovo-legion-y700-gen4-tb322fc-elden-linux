@@ -16,8 +16,8 @@
 ## 1. 原始报告与证据指针
 
 - phosh !2018 P0/P1 真机读数：`phosh/shell/reports/phosh-2018-intent-device-test-20261224.md`、`phosh/shell/reports/phosh-2018-p1-device-test-20261224.md`；补丁与 MR 描述：`phosh/shell/drafts/phosh-2018-intent-20261224/`。
-- iio-sensor-proxy 契约：`phosh/reports/iio-sensor-proxy-contract-20261224.md`；libssc 调查：`phosh/reports/libssc-sample-rate-research-20261224.md`、`phosh/reports/libssc-firmware-sample-rate-research-20261224.md`；固件上机实验：`phosh/reports/libssc-firmware-rate-device-test-20261224.md`。
-- iio 上游评论草稿/门禁/回读：`phosh/drafts/iio-sensor-proxy-upstream-20261224/`（`SENT.md`、`receipt-378.json`、`receipt-383.json`、`receipt-378-firmware-followup.json`）。
+- iio-sensor-proxy 契约：`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`；libssc 调查：`sensors-userspace/reports/libssc-sample-rate-research-20261224.md`、`sensors-userspace/reports/libssc-firmware-sample-rate-research-20261224.md`；固件上机实验：`sensors-userspace/reports/libssc-firmware-rate-device-test-20261224.md`。
+- iio 上游评论草稿/门禁/回读：`sensors-userspace/drafts/iio-sensor-proxy-upstream-20261224/`（`SENT.md`、`receipt-378.json`、`receipt-383.json`、`receipt-378-firmware-followup.json`）。
 - pms !418：`phosh/pms/reports/pms-mr418-a11y-device-reverify-20261223.md`；App 网格抖动：`phosh/ux/reports/ux-app-grid-jitter-20261223.md`；!2005：`phosh/shell/reports/phosh-2005-merged-20261223.md`。
 - 设备清理：iio/libssc 实验后临时 `/tmp/ssc-rate-exp` 已随重启清空；hexagonrpc 实验线已恢复 `ssc-udp-relay`、`iio-sensor-proxy`、生产基线（见 `kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md` §4）。
 

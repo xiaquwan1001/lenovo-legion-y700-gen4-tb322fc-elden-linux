@@ -4,7 +4,7 @@
 > 未外发/评论/建 MR、未 push、未碰设备。
 > 边界：本仓按 `README.md` 边界只保留「草稿」例外；上游投递前同步 `armlinux-phosh` 的 `stevia` 台账，
 > 构建/CI 归其源码树。
-> 依据：`armlinux-phosh/reports/stevia-pipe-completer-feasibility-20261129.md` §2/§3(a)；
+> 依据：`armlinux-phosh/archive/20261219-reports-old/stevia-pipe-completer-feasibility-20261129.md` §2/§3(a)；
 > 只读 `stevia` 当前 `main` 快照（`2160702a`，2026-12-20）与 `v0.59.0`（`810aba74`）。
 
 ## §0 产物与数字

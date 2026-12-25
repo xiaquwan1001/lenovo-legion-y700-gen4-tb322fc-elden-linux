@@ -324,7 +324,7 @@
 
 - R25：`Android/android-aslot-redeploy-20261225.md` §1/§2/§3/§6
 - 12-25 基线/备份：`device/backup/HA2EXB0E-16+512/redeploy-20261224/{lun0-primary.bin,lun0-backup.bin,lun4-primary.bin,lun4-backup.bin,pre/*}`；`device/out/phase0-redeploy-20261224/{00-baseline.txt,01-gpt-dump.log,02-partition-sha.txt,05-swap-guids-to-a.log,11-eh-set-active-a.log,21-set-active-a-ei-fixed.log}`
-- 12-24 只读基线：`device/reports/artifacts/pstore-battmgr-rebase-20261224/{00-device-recon.txt,01-device-bootinfo.txt}`；`device/reports/pstore-uefi-grub-path-research-20261224.md`
+- 12-24 只读基线：`device/reports/artifacts/pstore-battmgr-rebase-20261224/{00-device-recon.txt,01-device-bootinfo.txt}`；`forensic/reports/pstore-uefi-grub-path-research-20261224.md`
 - PLAN 与 UEFI 归档：`uefi/archive/20261219-reports-old/uefi-bslot-plan-20261121.md`、`uefi-mu-espfirst-replay-20261121.md`、`uefi-dtbo-a-rootcause-20261110.md`、`uefi-p69-flashed-and-vbmeta-20261110.md`、`uefi-espboot-r58b-success-20261108.md`
 - 踩坑：`uefi/pitfalls/sessions/{76,186,191,195,276,295,304,939,577}*`、`device/pitfalls/sessions/{327,333,334}*`、`device/pitfalls/sessions/954*`（#954 关机慢）
 - 脚本/主机件：`uefi/scripts/{uefi-r21-p7-ladder.sh,uefi-repack-v2aligned.py,grubfat-build-uefi-bootimg.sh,grub-arm64-standalone.sh,grub-arm64-arming-build.sh,esp-install-grub.sh,esp-put-loader.sh,esp-apply.sh,grub-bootfiles.sh}`；`device/out/uefi-bslot-20261121/{esp4k.img,android-a/*,esp/stub-external.cfg}`；`uefi/reports/artifacts/uefi-20261110R70-p69/`、`uefi-20261110R74-pc2/`

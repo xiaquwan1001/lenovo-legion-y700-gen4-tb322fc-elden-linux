@@ -25,4 +25,4 @@
 | `issue-title.txt` | **仅供方案 B**：标题 | 1 行 / 76 字符 |
 
 来源：`polish-pack-20261130/stevia-344-description.md`、MR 344 现有 note（guidog 两次：说 bug 在别处 / entry.py 复现不了）、
-`.pi/skills/upstream-pr-etiquette/SKILL.md`（≤1 屏、无 `##` 分节、1 行 `Assisted-by:` trailer）。
+`.pi/skills/upstream/etiquette/SKILL.md`（≤1 屏、无 `##` 分节、1 行 `Assisted-by:` trailer）。

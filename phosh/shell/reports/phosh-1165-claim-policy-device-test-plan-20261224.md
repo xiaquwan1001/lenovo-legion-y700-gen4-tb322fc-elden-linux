@@ -1,8 +1,8 @@
 # phosh !2018 sensor-suggest claim/permission 真机测试方案
 
 - 日期：2026-12-24（CST）；状态：**计划（未上机、未改代码、未对外发言）**
-- 依据：`phosh/reports/iio-sensor-proxy-contract-20261224.md`（iio 3.9 contract）、
-  `phosh/reports/iio-437-441-libssc-background-20261224.md`（#437/#441/libssc 风险）、
+- 依据：`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`（iio 3.9 contract）、
+  `sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`（#437/#441/libssc 风险）、
   `phosh/shell/reports/phosh-1165-local-discussion-20261223.md`（#1165 本地讨论）、
   `/tmp/phosh-2018-20261224/src/{rotation-manager.c,rotate-button.c,rotation-suggestion.c}`（`aed8d78`）、
   `device/scripts/device-ctl`（用法/入口，仅只读 ssh/ps/unlock/lock-state/grab）。

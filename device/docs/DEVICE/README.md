@@ -35,7 +35,7 @@
   `Android/reports/android-native-consolidated-20261225.md`。
 - 启动与恢复手册：`device/docs/RUNBOOK-BRINGUP/`（`ZERO-TO-DESKTOP.md`、
   `LINUX-STATE-REPRO.md`、`GPT-MINIMAL-DESIGN.md`）。
-- 取证通道：`device/scripts/forensic-channel.sh`、`kernel/power/scripts/kexec-boot.sh`、
+- 取证通道：`forensic/scripts/forensic-channel.sh`、`kernel/power/scripts/kexec-boot.sh`、
   `kernel/power/scripts/make-kdump-initrd.sh`、`device/scripts/serial-tap.py`。
 
 ## 硬件能力与开发环境

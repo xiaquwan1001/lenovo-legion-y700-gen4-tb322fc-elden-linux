@@ -66,7 +66,7 @@ Before writing code I wanted to ask: is <X> the right place for this, or should 
 live in <Y> (e.g. p-m-s / gmobile / protocol layer)?  If yes, I'd put it in <具体位置>.
 ```
 - 只问一个决定，不夹带实现细节与长论证；≤ 6 行。
-- 实例：`phosh/patches/phosh-appmenu-20261130/pms-placement.md`（p-m-s 落点，27 行草稿）。
+- 实例：`phosh/shell/patches/phosh-appmenu-20261130/pms-placement.md`（p-m-s 落点，27 行草稿）。
 - 投前用 §1.6 的全量查重硬门（`--find "同义词1,同义词2,同义词3"`，state=all、不限时间）；要看**被拒理由**再叠 `--n 20 --state closed --quotes`。
 
 ### 3. 评审回复四分类自查（每次外发前逐条打勾）

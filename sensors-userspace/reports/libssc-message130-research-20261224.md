@@ -87,7 +87,7 @@
   power / operating mode）仅命中 #140（引用固件列出多 rate）、#17（closed：取首个非零 rate）、#98（proximity 挂起）；
   PR 列表（50 条）无相关。
 - iio-sensor-proxy：`/tmp/ug-iio-dedup.json`（29 hits）显示相邻线只有 **#378**（one-shot / sampling interval，
-  我方评论 `3876319`、固件实测补充 `3876521` 已在 2026-12-24 发出，见 `phosh/drafts/iio-sensor-proxy-upstream-20261224/SENT.md`）、
+  我方评论 `3876319`、固件实测补充 `3876521` 已在 2026-12-24 发出，见 `sensors-userspace/drafts/iio-sensor-proxy-upstream-20261224/SENT.md`）、
   **#351**（Qualcomm SSC support）、**!383**（global rate limiting）、#357（closed，IIO buffer 采样率）。
 
 **建议（researcher 推断，交 supervisor 裁定）**

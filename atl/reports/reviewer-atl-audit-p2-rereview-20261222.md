@@ -78,7 +78,7 @@ PASS/unhandled-dismissed-ok）。
 - `git diff` 面：已跟踪改动 12 个全在 `atl/`（MIGRATION/README/TRAJECTORY、patch README + probe Java、
   upstream README+SENT、`atl-func-webview-dialogs-20261221.md` 1 行、`atl-webview-dialogs.sh`、3 个 tools 文件）；
   未跟踪仅 2 份报告 + `phosh/` 2 条（`phosh/drafts/pms-applications-panel-26/SENT.md` 只含 `!418` 内容；
-  `phosh/reports/pms-mr418-tyrylu-a11y-20261221.md`）→ 与本工单无关。
+  `phosh/pms/reports/pms-mr418-tyrylu-a11y-20261221.md`）→ 与本工单无关。
 - 红线面：两份新报告（`atl-p2-fixes-20261222.md`、首轮复核报告）对三词红线命中数均为 **0** ⇒ 提交后
   仍应保持 76/186（本复核报告同口径，正文不出现那三词）。
 

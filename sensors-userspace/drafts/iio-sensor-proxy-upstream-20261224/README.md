@@ -1,7 +1,7 @@
 # iio-sensor-proxy 上游优化建议草稿（2026-12-24，已按用户批准外发，见 SENT.md）
 
-调查依据：`phosh/reports/iio-sensor-proxy-contract-20261224.md`；libssc 调研见
-`phosh/reports/libssc-sample-rate-research-20261224.md`（researcher peer 产出）。
+调查依据：`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`；libssc 调研见
+`sensors-userspace/reports/libssc-sample-rate-research-20261224.md`（researcher peer 产出）。
 
 ## 范围（用户 2026-12-24 裁定）
 

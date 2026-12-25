@@ -67,13 +67,17 @@
 | `kernel/` | 内核各子系统：`display/` `dts/` `audio/` `wifi-bt/` `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `general/`；构建与配置 `kernel/build/`；上游投递 `kernel/upstream/` |
 | `uefi/` | UEFI 固件与引导链（Project Mu/Silicium 补丁与配方、ABL 槽/GPT/BCB、ESP/GRUB、双系统菜单；入口 `uefi/README.md`） |
 | `Android/` | 原生 Android（ZUXOS / 原厂 a/b 槽 / ABL/GPT / super / 双系统重部署，入口 `Android/README.md`） |
-| `phosh/` | Phosh/Phoc/Stevia 桌面栈补丁、脚本与报告 |
+| `phosh/` | 桌面栈，按上游组件分 `shell/` `phoc/` `stevia/` `pms/` `gtk/` `ux/`，主题级构建/部署脚本在 `phosh/scripts/` |
 | `droidloom/` | droidloom 安卓容器（主路线） |
 | `waydroid/` | Waydroid 安卓容器（冷备）+ 网络/OTA 资源 |
 | `atl/` | Android Translation Layer（ATL）用户态 |
 | `ime/` | 中文输入法 / fcitx5 / rime / OSK 相关 |
 | `gaming/` | x86 模拟 / Steam / Limbus / 游戏相关 |
-| `upstream/` | 全仓上游修复跟进清单与下游退役棘轮（`upstream/README.md`、`upstream/scripts/upstream-watch*.py`） |
+| `upstream/` | 全仓上游修复跟进清单与下游退役棘轮（`upstream/README.md`、`upstream/scripts/upstream-watch*.py`）；投递礼仪/文风技能包在 `upstream/etiquette/` |
+| `forensic/` | 取证通道（pstore / kexec / kdump / forensic-channel 报告与脚本；入口 `forensic/README.md`） |
+| `hostnet/` | 主机侧网络/代理/时间基线脚本与证据（含 `hostnet/waydroid-proxy/`；入口 `hostnet/README.md`） |
+| `integrity/` | 安卓容器鉴权/完整性（Play Integrity / Widevine / AppSealing / KSU / ZUXOS 风控面；入口 `integrity/README.md`） |
+| `sensors-userspace/` | 传感器用户态（libssc / iio-sensor-proxy / sensorspd；内核态在 `kernel/sensors/`，入口 `sensors-userspace/README.md`） |
 
 每个主题目录内约定：`patches/`（补丁与备料）、`drafts/`（未定稿/上游草稿）、`scripts/`（脚本）、
 `reports/`（证据报告）、`pitfalls/`（踩坑条目）、`archive/`（归档），按需另有 `versions/` `reference/`。

@@ -32,7 +32,7 @@
 
 - 内核子系统参考：`kernel/<subsystem>/reference/`；UEFI 参考：`uefi/reference/`；
   Android 工具链/资产索引：`Android/reference/`；Waydroid：`waydroid/reference/`。
-- 上游 etiquette 与外发规范：`upstream-pr-etiquette/`、`kernel/upstream/`。
+- 上游 etiquette 与外发规范：`upstream/etiquette/`、`kernel/upstream/`。
 
 ## 4. 资源类脚本
 
