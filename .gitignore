@@ -43,7 +43,7 @@
 # /out 用 /* 而非整目录忽略：否则 `!` 无法复活子文件（git 规则）；manifest 是可复现指纹，要入库
 /device/out/*
 !/device/out/*.manifest
-# 根 out/ 仅剩 host-queue 运行时状态（2026-12-21 分仓后残留）；仓库外产物仍在 device/out/
+# 运行态产物统一放 device/out/；根 out/ 已清理（2026-12-25）
 /out/
 /bootslot-b-u2/
 /device/logs/

@@ -1,10 +1,10 @@
 # Limbus 反作弊探测面整理 + ZUXOS 风控实证 + droidloom 落地清单（2026-12-25）
 
-> 本轮范围：`gaming/` + `Android/` 相关只读分析；设备动作仅在 `device/scripts/device-lock.sh` 持锁窗内执行
+> 本轮范围：`gaming/` + `Android/` 相关只读分析（2026-12-25 拆分后相关件归 `integrity/`）；设备动作仅在 `device/scripts/device-lock.sh` 持锁窗内执行
 > （ZUXOS a 槽：装/跑 SPIC、只读采集、一次 25 s Limbus 基线；未改系统分区/GPT/super/SElinux；未 ptrace/Frida；
 > 未写/删 `.sealing_reports`；未碰 vivo/P40；未 commit 设备或 peer 文件）。
-> 证据根：`gaming/evidence/zuxos-risk-20261225/`；脚本：`gaming/scripts/limbus-probe-analyze.py`、
-> `gaming/scripts/zuxos-risk-probe.sh`、`gaming/patches/limbus-risk-droidloom-20261225/`。
+> 证据根：`integrity/evidence/zuxos-risk-20261225/`；脚本：`integrity/scripts/limbus-probe-analyze.py`、
+> `integrity/scripts/zuxos-risk-probe.sh`、`integrity/patches/limbus-risk-droidloom-20261225/`。
 
 ## 0. 结论（数字先行）
 
@@ -30,9 +30,9 @@
      SPIC v1.4.0 请求成功绑定 `com.android.vending/com.google.android.finsky.integrityservice.IntegrityService`；
    - **原始回包**：`deviceIntegrity.deviceRecognitionVerdict = []`（UI=`NO_INTEGRITY`，**BASIC/DEVICE/STRONG 三档均不满足**）；
      `appIntegrity.appRecognitionVerdict=UNEVALUATED`、`accountDetails.appLicensingVerdict=UNEVALUATED`
-     （`gaming/evidence/play-integrity-20261225/pi-after-store2/spic-raw.json`；SPIC 首启还弹了一次「Google Play 商店尝试读取应用列表」，已点允许）；
+     （`integrity/evidence/play-integrity-20261225/pi-after-store2/spic-raw.json`；SPIC 首启还弹了一次「Google Play 商店尝试读取应用列表」，已点允许）；
    - 游戏 APK 的 Firebase App Check 依赖确有 Play Integrity：`shared_prefs` 记录
-     `fire-app-check-play-integrity/18.0.0`；但 **Limbus 1.122.0 在 `deviceRecognitionVerdict=[]` 下仍存活 25 s / `Kill Process=0`**（`gaming/evidence/play-integrity-20261225/limbus-baseline-after-store/`）⇒ 该依赖当前不是标题/登录/存活硬门。
+     `fire-app-check-play-integrity/18.0.0`；但 **Limbus 1.122.0 在 `deviceRecognitionVerdict=[]` 下仍存活 25 s / `Kill Process=0`**（`integrity/evidence/play-integrity-20261225/limbus-baseline-after-store/`）⇒ 该依赖当前不是标题/登录/存活硬门。
 4. **本轮 25 s 基线复测**：Limbus 1.122.0 启动后存活（`alive=yes`，2 个进程/线程行），`Kill Process=0`，
    `.sealing_reports` 目录下仍 0 文件（无 `.hkr/.ro/.str`；与 12-25 第二轮一致）。
 5. **给 droidloom 的硬结论**：ZUXOS 上 **`/system/bin/su`、`kernelsu` 模块、`ksud`、ADB/开发选项、orange/verity disabled
@@ -51,7 +51,7 @@
 | **proc/hosts/status** | `/system/etc/hosts` 26 次（+5.418 s 起）；`/proc/self/status` 1 次（+10.191 s）；`/proc/<pid>/task/<tid>/status` 全线程批量（每 tid 多次）；`/proc/self/maps` 在 12-25a 0.72 s 抓到 4 次 | dump/out 窗 | `paths.tsv`、`risk-hits.tsv` |
 | **App Check / Firebase 线程** | `Firebase_Backgr` 线程在 12-25a（1.118）`+0.379 s` `faccess(/system/xbin/su,/system/app/Superuser.apk)` 各 4 次；12-25b 同线程读 `firebase` prefs 与 `PersistedInstallation` | 早窗 | `probe-20261225a/risk-hits.tsv`；`firebase-prefs.txt` |
 | **内存 strings（既有）** | `libcovault-appsec.so` rw 区：`/proc/self/maps`、`/system/build.prop`、`.sealing_reports`、`Root_Detection`、`hackingDetectedTimeFromLaunch`、`ptrace`、`frida`、`Insufficient memory, Kill Process`；`base.apk`：`/system/xbin/su` | 12-25b R4 定向 dump | `gaming/reports/limbus-rootcap-complete-20261225.md` |
-| **报告面** | 当前 1.122.0+完整资源：启动前后 `.sealing_reports` 均空；12-25 第一轮 1.118.0 无水无资源时有 `.str`+`.ro`（ErrCode **70036** `PackageManager2 size: 1 (RO)`，`Root_Detection` 空），无 `.hkr`；本轮 25 s 基线仍无任何文件 | — | `gaming/evidence/zuxos-risk-20261225/limbus-baseline/` |
+| **报告面** | 当前 1.122.0+完整资源：启动前后 `.sealing_reports` 均空；12-25 第一轮 1.118.0 无水无资源时有 `.str`+`.ro`（ErrCode **70036** `PackageManager2 size: 1 (RO)`，`Root_Detection` 空），无 `.hkr`；本轮 25 s 基线仍无任何文件 | — | `integrity/evidence/zuxos-risk-20261225/limbus-baseline/` |
 
 **分析口径修正**：上一轮 `host-parse-trace.py` 只按 comm 匹配 app，漏掉切名为 `Thread-3/Thread-4` 的 AppSealing
 线程；本轮 `limbus-probe-analyze.py` 增加了 `/proc/<tid>` 家族推断并写入 `summary.json:app_pids_inferred`，
@@ -61,17 +61,17 @@
 
 | 脚本 | 用途 | 自测/验证 |
 |---|---|---|
-| `gaming/scripts/limbus-probe-analyze.py` | ftrace `rcap_*` → 去噪路径/属性/风险命中 TSV+summary；自动推断 app 家族 tid；支持 `--self-test` | `--self-test` PASS；对 12-25b/12-25a 各跑一次，输出 `gaming/evidence/zuxos-risk-20261225/probe-20261225{b,a}/` |
-| `gaming/scripts/zuxos-risk-probe.sh` | `collect`（只读 29 项风控面）、`pi [--install]`（SPIC 请求+UI dump 解析）、`limbus-baseline [秒]`（启动观察） | `bash -n` OK；本机 ZUXOS 实跑 collect/pi/limbus-baseline，证据 `gaming/evidence/zuxos-risk-20261225/{collect,pi?,limbus-baseline}` |
-| `gaming/patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh` | droidloom cell 只读对照探针：覆盖本轮所有新增/既有探测面；TSV 输出 | `sh -n` OK；在 ZUXOS shell 只读试跑输出 40+ 行（root_paths/emulator_paths/props/proc/packages） |
+| `integrity/scripts/limbus-probe-analyze.py` | ftrace `rcap_*` → 去噪路径/属性/风险命中 TSV+summary；自动推断 app 家族 tid；支持 `--self-test` | `--self-test` PASS；对 12-25b/12-25a 各跑一次，输出 `integrity/evidence/zuxos-risk-20261225/probe-20261225{b,a}/` |
+| `integrity/scripts/zuxos-risk-probe.sh` | `collect`（只读 29 项风控面）、`pi [--install]`（SPIC 请求+UI dump 解析）、`limbus-baseline [秒]`（启动观察） | `bash -n` OK；本机 ZUXOS 实跑 collect/pi/limbus-baseline，证据 `integrity/evidence/zuxos-risk-20261225/{collect,pi?,limbus-baseline}` |
+| `integrity/patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh` | droidloom cell 只读对照探针：覆盖本轮所有新增/既有探测面；TSV 输出 | `sh -n` OK；在 ZUXOS shell 只读试跑输出 40+ 行（root_paths/emulator_paths/props/proc/packages） |
 
 使用入口（设备动作仍须 `device-lock`）：
 
 ```sh
-SERIAL=HA2EXB0E gaming/scripts/zuxos-risk-probe.sh collect OUTDIR
-SERIAL=HA2EXB0E gaming/scripts/zuxos-risk-probe.sh pi --install OUTDIR
-SERIAL=HA2EXB0E gaming/scripts/zuxos-risk-probe.sh limbus-baseline 25 OUTDIR
-python3 gaming/scripts/limbus-probe-analyze.py TRACE --out-dir OUTDIR
+SERIAL=HA2EXB0E integrity/scripts/zuxos-risk-probe.sh collect OUTDIR
+SERIAL=HA2EXB0E integrity/scripts/zuxos-risk-probe.sh pi --install OUTDIR
+SERIAL=HA2EXB0E integrity/scripts/zuxos-risk-probe.sh limbus-baseline 25 OUTDIR
+python3 integrity/scripts/limbus-probe-analyze.py TRACE --out-dir OUTDIR
 ```
 
 ## 3. ZUXOS 风控实证（2026-12-25 设备现态）
@@ -118,8 +118,8 @@ python3 gaming/scripts/limbus-probe-analyze.py TRACE --out-dir OUTDIR
 
 ## 4. 用于 Linux 分区 droidloom 跑 Limbus 的落地清单
 
-1. **先只读对照**：Linux/droidloom 上线后用 `gaming/patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh`
-   采集 droidloom cell 实际面，与 `gaming/evidence/zuxos-risk-20261225/collect/checks.tsv` 并列。不要先改。
+1. **先只读对照**：Linux/droidloom 上线后用 `integrity/patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh`
+   采集 droidloom cell 实际面，与 `integrity/evidence/zuxos-risk-20261225/collect/checks.tsv` 并列。不要先改。
 2. **新增必查面（本轮 ftrace 才看到的）**：
    - 早期模拟器/VM 路径扫描（76 条）：确认 droidloom cell 里这些路径都不存在（`emulator_paths=OK`）；
    - `/proc/modules` 与 `/sys/module`：ZUXOS 上即使暴露 `kernelsu` 也不杀，但 droidloom 共享宿主内核，需记录是否有

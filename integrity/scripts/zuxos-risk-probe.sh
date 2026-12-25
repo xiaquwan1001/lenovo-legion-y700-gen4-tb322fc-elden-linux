@@ -6,10 +6,10 @@
 # Limbus and observes it without changing system state.
 #
 # Usage:
-#   SERIAL=HA2EXB0E gaming/scripts/zuxos-risk-probe.sh collect [OUTDIR]
-#   SERIAL=HA2EXB0E gaming/scripts/zuxos-risk-probe.sh pi [--install] [OUTDIR]
-#   SERIAL=HA2EXB0E gaming/scripts/zuxos-risk-probe.sh limbus-baseline [SECONDS] [OUTDIR]
-#   SERIAL=HA2EXB0E gaming/scripts/zuxos-risk-probe.sh list
+#   SERIAL=HA2EXB0E integrity/scripts/zuxos-risk-probe.sh collect [OUTDIR]
+#   SERIAL=HA2EXB0E integrity/scripts/zuxos-risk-probe.sh pi [--install] [OUTDIR]
+#   SERIAL=HA2EXB0E integrity/scripts/zuxos-risk-probe.sh limbus-baseline [SECONDS] [OUTDIR]
+#   SERIAL=HA2EXB0E integrity/scripts/zuxos-risk-probe.sh list
 #
 # Device actions must run under device/scripts/device-lock.sh by the caller.
 set -uo pipefail
@@ -113,7 +113,7 @@ PY
 }
 
 collect() {
-  local out=${1:-$ROOT/gaming/evidence/zuxos-risk-$(date +%Y%m%d-%H%M%S)}
+  local out=${1:-$ROOT/integrity/evidence/zuxos-risk-$(date +%Y%m%d-%H%M%S)}
   mkdir -p "$out"
   need_device
   date -Is >"$out/timestamp.txt"
@@ -146,7 +146,7 @@ collect() {
 pi() {
   local install=0 out="" apk="$ROOT/device/out/apk/spic-v1.4.0.apk"
   while [ $# -gt 0 ]; do case "$1" in --install) install=1;; --apk) shift; apk=${1:-};; *) out=$1;; esac; shift; done
-  out=${out:-$ROOT/gaming/evidence/zuxos-risk-$(date +%Y%m%d-%H%M%S)}
+  out=${out:-$ROOT/integrity/evidence/zuxos-risk-$(date +%Y%m%d-%H%M%S)}
   mkdir -p "$out"
   need_device
   if [ "$install" = 1 ]; then
@@ -205,7 +205,7 @@ PY
 }
 
 limbus_baseline() {
-  local secs=${1:-25} out=${2:-$ROOT/gaming/evidence/zuxos-risk-$(date +%Y%m%d-%H%M%S)}
+  local secs=${1:-25} out=${2:-$ROOT/integrity/evidence/zuxos-risk-$(date +%Y%m%d-%H%M%S)}
   mkdir -p "$out"; need_device
   $ADB shell am force-stop com.ProjectMoon.LimbusCompany </dev/null >/dev/null 2>&1
   su_sh "$out/sealing-pre.txt" 'find /data/user/0/com.ProjectMoon.LimbusCompany/.sealing_reports -maxdepth 3 -type f 2>/dev/null | sort'

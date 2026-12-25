@@ -1,6 +1,6 @@
 # limbus-risk-droidloom-20261225 — ZUXOS 风控探测面 → droidloom 只读对照探针
 
-来源：`gaming/reports/limbus-risk-control-zuxos-20261225.md`（2026-12-25，ZUXOS a 槽 1.122.0 ftrace 复析 + 风险面采集 + SPIC 实测）。
+来源：`integrity/reports/limbus-risk-control-zuxos-20261225.md`（2026-12-25，ZUXOS a 槽 1.122.0 ftrace 复析 + 风险面采集 + SPIC 实测）。
 
 ## 内容
 
@@ -15,13 +15,13 @@
 ```sh
 # 目标示例：cell adb（按现场实际 serial/ip 替换；绝不用 vivo/P40）
 ADB="adb -s 10.177.0.2:5555"
-$ADB push gaming/patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh /tmp/
-$ADB shell sh /tmp/device-droidloom-surface-probe.sh > gaming/evidence/droidloom-surface-$(date +%Y%m%d).tsv
+$ADB push integrity/patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh /tmp/
+$ADB shell sh /tmp/device-droidloom-surface-probe.sh > integrity/evidence/droidloom-surface-$(date +%Y%m%d).tsv
 ```
 
 判读：先看 `root_paths` / `emulator_paths` / `proc_modules` / `proc_kallsyms` / `prop.ro.*` / `proc_mounts` /
 `proc_environ` / `hosts`。**不要**在没有基线读数前改 droidloom；每一项都要与 ZUXOS 采集
-（`gaming/evidence/zuxos-risk-20261225/collect/checks.tsv`）对照后再做单变量。
+（`integrity/evidence/zuxos-risk-20261225/collect/checks.tsv`）对照后再做单变量。
 
 ## 边界
 
