@@ -764,3 +764,4 @@
 | 731 | **#951** 板级使能 iris 必须写板级 `firmware-name`（同一 rootfs 跨多设备），commit message 只写本 patch 相关（Konrad 2026-12-21） | [951](../../kernel/dts/pitfalls/sessions/951-板级使能必须写板级firmware-name-共享rootfs.md) |
 | 732 | **#952** kexec 暖启 iris external abort 根因=旧核 iris/PAS 会话未 quiesce；rmmod 或旧核启动禁 iris 后暖启正常 | [952-kexec-暖启-iris-external-abort-根因-旧核-iris-PAS-会话未-quiesce-rmmod-或旧核启动禁-iris-后暖启正常.md](sessions/952-kexec-暖启-iris-external-abort-根因-旧核-iris-PAS-会话未-quiesce-rmmod-或旧核启动禁-iris-后暖启正常.md) |
 | 733 | **#953** 禁止在仓根对 . 跑 grep -rn/find：扫进 kernel/cache 巨型树导致子代理 240s+ 卡死 | [953-禁止在仓根对-.-跑-grep--rn-find-扫进-kernel-cache-巨型树导致子代理-240s-卡死.md](sessions/953-禁止在仓根对-.-跑-grep--rn-find-扫进-kernel-cache-巨型树导致子代理-240s-卡死.md) |
+| 734 | **#954** Linux关机等待用户服务退出可拖90s-实测session-c1超时audio-share-client要等user@1001 | [954-Linux关机等待用户服务退出可拖90s-实测session-c1超时audio-share-client要等user-1001.md](sessions/954-Linux关机等待用户服务退出可拖90s-实测session-c1超时audio-share-client要等user-1001.md) |
