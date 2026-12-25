@@ -9,6 +9,14 @@ source_commit: 960f89d7f5
 跟踪对象与下游 artifact 的唯一清单，确定性只读扫描上游状态，退役检查用棘轮防新增未登记下游补丁。
 设计判据见 `upstream/DESIGN.md`。
 
+## 目录边界
+
+| 目录 | 管什么 |
+|---|---|
+| `upstream/`（本目录） | 上游修复跟进闭环：watch 清单 + 退役棘轮（机器只读扫描） |
+| `upstream/etiquette/` | 上游投递技能包（人读规则：GitLab issue/MR 礼仪、内核文风、USTC 邮箱通道），入口 `upstream/etiquette/README.md` |
+| `kernel/upstream/` | 内核补丁提交前 checklist 与内核发信工具/台账（入口 `kernel/upstream/README.md`） |
+
 ## 文件
 
 | 文件 | 作用 |

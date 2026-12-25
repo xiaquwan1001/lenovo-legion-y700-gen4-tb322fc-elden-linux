@@ -228,11 +228,11 @@ droidloom/patches/local/droidloom-local-20261130/README.md	droidloom	patches	202
 droidloom/patches/local/droidloom-local-20261130/mr-draft-0001-composer-follow-latest-configure.patch	droidloom	patches	2026-12-23
 droidloom/patches/local/droidloom-r1-mounts-20261130/0001-r1-mounts-cleanup.patch	droidloom	patches	2026-12-23
 droidloom/patches/local/droidloom-r1-mounts-20261130/README.md	droidloom	patches	2026-12-23
-gaming/drafts/aw86927-v4-prep-20261124/logs/G3-W1-build.log	gaming	drafts	2026-12-23
-gaming/drafts/aw88461-20261201-v3/logs/G3-obj.log	gaming	drafts	2026-12-23
-gaming/drafts/nt36536-ts-20261201/logs/v3-gates-20261202/v2-modules-x86_64-FAILS-bitfield.log	gaming	drafts	2026-12-23
-gaming/drafts/nt36536-ts-20261201/logs/v3-gates-20261202/v3-modules-x86_64.log	gaming	drafts	2026-12-23
-gaming/drafts/nt36536-ts-20261201/logs/v3b-gates-20261202/v3b-modules-x86_64-w1.log	gaming	drafts	2026-12-23
+kernel/haptics/drafts/aw86927-v4-prep-20261124/logs/G3-W1-build.log	kernel	drafts	2026-12-23
+kernel/audio/drafts/aw88461-20261201-v3/logs/G3-obj.log	kernel	drafts	2026-12-23
+kernel/display/drafts/nt36536-ts-20261201/logs/v3-gates-20261202/v2-modules-x86_64-FAILS-bitfield.log	kernel	drafts	2026-12-23
+kernel/display/drafts/nt36536-ts-20261201/logs/v3-gates-20261202/v3-modules-x86_64.log	kernel	drafts	2026-12-23
+kernel/display/drafts/nt36536-ts-20261201/logs/v3b-gates-20261202/v3b-modules-x86_64-w1.log	kernel	drafts	2026-12-23
 gaming/patches/droidloom-appsealing-identity-20261205/RETIRED.md	gaming	patches	2026-12-23
 gaming/patches/droidloom-appsealing-identity-20261205/app_properties-r22-incremental.diff	gaming	patches	2026-12-23
 gaming/patches/limbus-rootcap-20261215/README.md	gaming	patches	2026-12-23
