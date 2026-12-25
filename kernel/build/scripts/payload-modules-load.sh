@@ -4,8 +4,7 @@
 #
 # Idempotent, quiet, safe to run at every boot (from /init right after
 # camera-modules-load.sh) or by hand.  Expects the module bundle for the
-# running kernel under /lib/modules/$(uname -r)/ (built by
-# kernel/dts/scripts/build-modular-overlay.sh from a `make modules_install` staging dir).
+# running kernel under /lib/modules/$(uname -r)/.
 #
 # Loads, in dependency order:
 #   audio:  snd-q6apm (pulls the whole qdsp6 stack: q6core/q6prm/q6adm/q6asm/

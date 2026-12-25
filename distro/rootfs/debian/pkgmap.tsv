@@ -1,6 +1,6 @@
 # pkgmap.tsv — Alpine(apk) 包集合 → Debian(sid/forky) 包集合 的唯一映射表
 #
-# 来源：rootfs/persistent-overlay/apk-world.txt（120 行，设备实际 apk world）
+# 来源：device/archive/2026-12-25-rootfs-legacy/persistent-overlay/apk-world.txt（120 行，设备实际 apk world）
 #      + 设备上不在 world 里的必需包（hexagonrpcd / iio-sensor-proxy / squeekboard /
 #        fcitx5 栈 / qbootctl / nav 工具）= 本文件 action=add 的行。
 #

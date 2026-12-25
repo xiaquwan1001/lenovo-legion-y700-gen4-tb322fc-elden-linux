@@ -21,7 +21,7 @@ set -uo pipefail
 ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 CHROOT=${CHROOT:-/opt/elden/arm64-sid}
 MAP="$ROOT/rootfs/debian/pkgmap.tsv"
-WORLD="$ROOT/rootfs/persistent-overlay/apk-world.txt"
+WORLD="$ROOT/../device/archive/2026-12-25-rootfs-legacy/persistent-overlay/apk-world.txt"
 OUT="$ROOT/rootfs/debian/apt-list.txt"
 DEPS="$ROOT/rootfs/debian/svc-deps.tsv"
 USERLAND="$ROOT/packaging/elden-userland"

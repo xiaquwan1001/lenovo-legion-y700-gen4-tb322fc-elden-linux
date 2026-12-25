@@ -178,8 +178,8 @@ Linux 分区 | `linux17` 192 GiB | **`linux` = LBA 90504..123871226 = 472.19 GiB
 | 4 | `boot.img`（kernel+DTB+initramfs） | ~86 MiB | `device/scripts/build-boot.sh`（`build-kernel.sh` 编译） | `boot_b`（回退槽 `boot_a` 可选） |
 | 5 | `vbmeta_b`（`Flags=3` 关校验） | 4 KiB | `backup/vbmeta_b-20261110.img`（或用 `tools/avbtool.py make_vbmeta_image` 重签） | `vbmeta_b` |
 | 6 | `dtbo` 假件（4 KiB 全零） | 4 KiB | `out/dtbo-dummy.img`（`ad7facb2…`） | `dtbo_b`（a 槽同理） |
-| 7 | rootfs ext4 镜像（最小档，**模块+固件已含在内**） | 6 GiB（实占 2.1 G） | ✅ `distro/scripts/rootfs-minbase-build.sh`（debootstrap trixie minbase + 21 包 + `stage-min-*` + `mke2fs -d`）→ `out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`（label=`linux`，sha256 `d22c6a00…`） | `linux`（ext4，`LABEL=linux`） |
-| 8 | 模块包（**同 UTS**） | ✅ 已在 7 内（1510 个 `.ko`，UTS `7.3.1-debug-vk189-…-g4bdf1711b5c0`） | `out/stage-min-20261118/lib/modules/` | 同上 |
+| 7 | rootfs ext4 镜像（最小档，**模块+固件已含在内**） | 6 GiB（实占 2.1 G） | ✅ `distro/scripts/rootfs-minbase-build.sh`（debootstrap trixie minbase + 21 包 + `stage-min-*` + `mke2fs -d`）→ `device/out/p2-minbase-<日期>/rootfs-minbase-<日期>.ext4.img`（label=`linux`） | `linux`（ext4，`LABEL=linux`） |
+| 8 | 模块包（**同 UTS**） | ✅ 已在 7 内（1510 个 `.ko`，UTS `7.3.1-debug-vk189-…-g4bdf1711b5c0`） | `device/out/stage-min-<日期>/lib/modules/` | 同上 |
 | 9 | 固件 blob（`/lib/firmware`） | ✅ 已在 7 内（44 MB，含 `Lenovo-Y700-Gen4-tplg.bin`） | `out/stage-debian/lib/firmware`（原厂 vendor 提取） | 同上 |
 
 **不需要**：原厂全量包（除回 Android）、`bootslot-b/` 历史镜像（只留台账那一件）、ESP/GRUB 四件（§3.3）。
