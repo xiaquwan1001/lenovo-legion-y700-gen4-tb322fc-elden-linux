@@ -1,0 +1,8 @@
+418f6e468bb5a45ffff5dfa65eb2cfc36879394e6306ac9b4bfe12c197b26481  device/backup/android-root-wechat-20261221/pre/device-info.txt
+e8206b81d5523d52c96f8f2eb11dfade3e80edcc4b76b796a7f74d6f45c25033  device/backup/android-root-wechat-20261221/pre/init_boot_a.bin
+d1caffe1127e290f1d07caaf4a9092d28e7412e4243193637611f3836cd0fa8c  device/backup/android-root-wechat-20261221/pre/lun0-gpt-backup.bin
+2e132da40fa755e8a8bb2d6565472da44f85903fa4ff368365b3532f3fe7fdbb  device/backup/android-root-wechat-20261221/pre/lun0-gpt-primary.bin
+ff09692e599e09f778edc10c8792b3b396d30ce3a00ad3a1eb94cc5fb9c7ae37  device/backup/android-root-wechat-20261221/pre/lun4-gpt-backup.bin
+f4624f6329986909e5b4caf1a04537be5687269b5c271775bf51d67200c516d8  device/backup/android-root-wechat-20261221/pre/lun4-gpt-primary.bin
+ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7  device/backup/android-root-wechat-20261221/pre/misc-head4k.bin
+419e01ac8af7345e69a0f7f43d0e08a71079e912c9add92a5748cf1876716f31  device/backup/android-root-wechat-20261221/pre/vbmeta_a.bin

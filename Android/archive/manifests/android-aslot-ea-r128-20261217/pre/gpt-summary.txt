@@ -1,0 +1,7 @@
+== backup/android-aslot-ea-r128-20261217/pre/lun0-gpt-primary.bin
+  misc first=89992 last=90247 guid=82acc91f-357c-4a68-9c8f-689e1b1a23a1 byte6=0x00
+== backup/android-aslot-ea-r128-20261217/pre/lun4-gpt-primary.bin
+  abl_a first=96518 last=96773 guid=77036cd4-03d5-42bb-8ed1-37e5a88baa34 byte6=0x0b
+  boot_a first=113318 last=137893 guid=77036cd4-03d5-42bb-8ed1-37e5a88baa34 byte6=0x22
+  abl_b first=305024 last=305279 guid=bd6928a1-4ce0-a038-4f3a-1495e3eddffb byte6=0x7f
+  boot_b first=321824 last=346399 guid=20117f86-e985-4357-b9ee-374bc1d8487d byte6=0x7f

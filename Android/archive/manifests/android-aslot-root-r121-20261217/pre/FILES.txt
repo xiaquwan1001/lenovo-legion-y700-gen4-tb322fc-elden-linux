@@ -1,0 +1,12 @@
+total 252
+-rw-rw-r-- 1 xuqianhui xuqianhui      0 Dec 17 11:43 FILES.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui    340 Dec 17 11:43 SHA256SUMS.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui   3299 Dec 17 11:43 gpt-summary.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui  65536 Dec 17 11:43 logfs-seg0-64k.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui  20480 Dec 17 11:43 lun4-gpt-backup.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui 139264 Dec 17 11:43 lun4-gpt-primary.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui     16 Dec 17 11:43 lun4-size.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui   4096 Dec 17 11:43 misc-head4k.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui   1028 Dec 17 11:43 qbootctl.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui    984 Dec 17 11:43 sha256.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui   4565 Dec 17 11:43 slot-attr-show.txt

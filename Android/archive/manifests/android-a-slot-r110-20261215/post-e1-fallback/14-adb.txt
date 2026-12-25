@@ -1,0 +1,6 @@
+== adb devices -l ==
+List of devices attached
+10AF5J0FHQ0039G        device usb:1-11.2 product:PD2454 model:V2454A device:PD2454 transport_id:2
+MDX5T20730009849       device usb:1-8 product:ELS-AN00 model:ELS_AN00 device:HWELS transport_id:4
+
+== lsusb ==

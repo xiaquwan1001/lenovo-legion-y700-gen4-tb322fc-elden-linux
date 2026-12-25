@@ -1,0 +1,2 @@
+55929c1580d437ad9d5f43e897c37f0d6aa1f1469ffb8ede5928f4b43387f387  out/android-aslot-root-r121-20261217/ksu-pkg/pre/20261217-114533/vbmeta_a.bin
+e8206b81d5523d52c96f8f2eb11dfade3e80edcc4b76b796a7f74d6f45c25033  out/android-aslot-root-r121-20261217/ksu-pkg/pre/20261217-114533/init_boot_a.bin

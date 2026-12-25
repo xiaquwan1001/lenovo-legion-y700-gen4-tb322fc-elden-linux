@@ -1,0 +1,26 @@
+== date: 2026-12-15T16:10:02+08:00 ==
+== boot_id ==
+d69d2cee-9ca7-4000-ac0c-50bb9c07a166
+== uname -r ==
+7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06
+== uptime ==
+ 16:08:59 up 0 min,  2 users,  load average: 1.98, 0.63, 0.22
+== /proc/cmdline ==
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+== qbootctl ==
+Current slot: _b
+SLOT _a:
+	Active      : 0
+	Successful  : 0
+	Bootable    : 0
+SLOT _b:
+	Active      : 1
+	Successful  : 1
+	Bootable    : 1
+== qbootctl -a ==
+Active slot: _b
+== slot-attr show boot_a/boot_b ==
+python3: can't open file '/tmp/slot-attr.py': [Errno 2] No such file or directory
+== systemctl --failed ==
+== recovery.log present? ==
+ls: 无法访问 '/tmp/recovery.log': 没有那个文件或目录

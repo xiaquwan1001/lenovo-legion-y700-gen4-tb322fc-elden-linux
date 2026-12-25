@@ -1,0 +1,14 @@
+== blkid userdata/metadata ==
+/dev/disk/by-partlabel/userdata: UUID="fcf01c4d-fbfa-4260-8dec-c4cfb6adb51e" BLOCK_SIZE="4096" TYPE="f2fs" PARTLABEL="userdata" PARTUUID="fc95ed5b-2706-4d8c-3f93-2874dbc12277"
+/dev/disk/by-partlabel/metadata: UUID="6f873075-3826-47b9-be32-43002598575c" BLOCK_SIZE="4096" TYPE="f2fs" PARTLABEL="metadata" PARTUUID="eeb3ff7b-41c9-cf09-d24b-10ee11e33d97"
+== f2fs superblock (userdata-head8k / metadata-head8k) ==
+--- backup/android-a-slot-r110-20261215/pre/userdata-head8k.bin (8192 B) ---
+f2fs magic=0xf2f52010 (0xF2F52010=f2fs) version=1.16
+log_blocksize=12 block_count=67305043 feature=0x828 encryption_level=0
+version='6.6.118-android15-8-g350f378eb496-ab14943902-4k'
+ext4 magic@1024+56 = 0x000a (0xef53=ext)
+--- backup/android-a-slot-r110-20261215/pre/metadata-head8k.bin (8192 B) ---
+f2fs magic=0xf2f52010 (0xF2F52010=f2fs) version=1.16
+log_blocksize=12 block_count=16384 feature=0x499 encryption_level=0
+version='6.6.118-android15-8-g350f378eb496-ab14943902-4k'
+ext4 magic@1024+56 = 0x0002 (0xef53=ext)

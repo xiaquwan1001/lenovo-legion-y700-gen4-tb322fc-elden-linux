@@ -1,0 +1,3 @@
+  primary boot_a byte6: 0x22 -> 0x7a
+  backup  boot_a byte6: 0x22 -> 0x7a
+  written + CRCs fixed + read-back verified (primary & backup)

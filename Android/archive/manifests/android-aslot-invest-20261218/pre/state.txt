@@ -1,0 +1,12 @@
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+b3634e35-c942-4fea-b271-bb7f60ed34f4
+Active slot: _b
+Current slot: _b
+SLOT _a:
+	Active      : 0
+	Successful  : 0
+	Bootable    : 1
+SLOT _b:
+	Active      : 1
+	Successful  : 1
+	Bootable    : 1

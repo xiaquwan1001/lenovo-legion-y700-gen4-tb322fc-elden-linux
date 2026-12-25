@@ -1,0 +1,2 @@
+01-01 20:08:31.757   508   508 F adbd    : shell_service.cpp:380 Could not set SELinux context for subprocess
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 508 (adbd), pid 508 (adbd)

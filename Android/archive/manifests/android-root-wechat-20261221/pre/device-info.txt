@@ -1,0 +1,6 @@
+507376566272
+4294967296
+419e01ac8af7345e69a0f7f43d0e08a71079e912c9add92a5748cf1876716f31  /dev/disk/by-partlabel/vbmeta_a
+e8206b81d5523d52c96f8f2eb11dfade3e80edcc4b76b796a7f74d6f45c25033  /dev/disk/by-partlabel/init_boot_a
+b428a31dadc5db3f91620c1f4114f5ee7702e34e0789ed9bf84a878a49898f20  /dev/disk/by-partlabel/boot_a
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  /dev/disk/by-partlabel/boot_b

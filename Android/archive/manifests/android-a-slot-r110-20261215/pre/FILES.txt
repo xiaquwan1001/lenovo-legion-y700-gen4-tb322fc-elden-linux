@@ -1,0 +1,14 @@
+total 892
+-rw-rw-r-- 1 xuqianhui xuqianhui      0 Dec 15 16:06 FILES.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui   1037 Dec 15 16:06 fs-info.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui  65536 Dec 15 16:06 logfs-seg0-64k.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui 139264 Dec 15 16:06 lun4-gpt-backup.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui 139264 Dec 15 16:06 lun4-gpt-primary.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui     16 Dec 15 16:06 lun4-size.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui   8192 Dec 15 16:06 metadata-head8k.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui   4096 Dec 15 16:06 misc-head4k.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui    980 Dec 15 16:06 qbootctl.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui    984 Dec 15 16:06 sha256.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui   4565 Dec 15 16:06 slot-attr-show.txt
+-rw-rw-r-- 1 xuqianhui xuqianhui 524288 Dec 15 16:06 super-head512k.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui   8192 Dec 15 16:06 userdata-head8k.bin

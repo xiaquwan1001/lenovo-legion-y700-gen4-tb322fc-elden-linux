@@ -1,0 +1,15 @@
+== date: 2026-12-15T16:08:22+08:00 ==
+== boot_id ==
+ssh: connect to host 192.168.7.1 port 22: Connection refused
+== uname -r ==
+ssh: connect to host 192.168.7.1 port 22: Connection refused
+== /proc/cmdline ==
+ssh: connect to host 192.168.7.1 port 22: Connection refused
+== qbootctl ==
+ssh: connect to host 192.168.7.1 port 22: Connection refused
+== qbootctl -a ==
+ssh: connect to host 192.168.7.1 port 22: Connection refused
+== slot-attr show boot_a/boot_b ==
+ssh: connect to host 192.168.7.1 port 22: Connection refused
+== systemctl --failed ==
+ssh: connect to host 192.168.7.1 port 22: Connection refused
