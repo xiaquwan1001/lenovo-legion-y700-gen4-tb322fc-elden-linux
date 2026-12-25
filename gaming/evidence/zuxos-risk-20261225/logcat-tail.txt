@@ -1,0 +1,503 @@
+--------- beginning of main
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.service.controls.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.text.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.providers.contactkeys.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.companion.virtualdevice.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.uprobestats.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.net.thread.platform.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.view.contentprotection.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.dreams is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.graphics.surfaceflinger.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.hardware.input is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.sdk is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.input.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.tracing is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.biometrics is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.view.contentcapture.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.job is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.content.res is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.net.platform.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.aconfig.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.graphics.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.server.app is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.speech.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.stats is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.hardware.biometrics is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.car.feature is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.adpf is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.location.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.settingslib.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.managedprovisioning.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.assist.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.net is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.settingslib.widget.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.internal.camera.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.hardware.libsensor.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.internal.jank is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.providers.settings is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.multiuser is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.power.optimization is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.media.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.graphics.libvulkan.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.appfunctions.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.smartspace.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.shell.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.media.aaudio is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.hardware.radio is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: suspend_service.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.media.midi is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.libcore.readonly is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.settingslib.widget.selectorwithwidgetpreference.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.service.notification is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.systemui.shared is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.jank is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.wearable is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.media.audio is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.service.chooser is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.compat is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.alarm is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.apex.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.service.quickaccesswallet is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.usage is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.accessibility is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app.supervision.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.utils is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.chre.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.content.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.media.codec is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.internal.os is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.nfc.nci.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.app is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.security.keystore2 is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.crashrecovery.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.tradeinmode.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.hardware.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.telecom.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.settingslib.media.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.policy is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.media.audiopolicy is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.internal.compat.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.security is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.service.autofill is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.example.android.aconfig.demo.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.view.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.companion.virtual.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.aconfig_new_storage is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.feature.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.systemui is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.power.batterysaver is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.widget.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.media.editing.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.media.codec.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.powerstats is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.graphics.egl.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.media.audioserver is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.deviceidle is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.nfc is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.permission.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.service.voice.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.content.pm is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.power.hint is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.os is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.service.dreams is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.graphics.libgui.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.hardware.usb.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.provider is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.job is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.internal.foldables.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.internal.telephony.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.webkit is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.credentials.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.display.feature.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.notification is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.appwidget.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.frameworks.sensorservice.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.printspooler.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.window.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.adaptiveauth is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.net.wifi.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.media.tv.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.usb.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.os.vibrator is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.hardware.devicestate.feature.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.usage is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.server is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.wm.shell is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.view.inputmethod is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.graphics.hwui.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.backup is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.internal.pm.pkg.component.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.view.accessibility is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.media.audio is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.am is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.media.playback.flags is mapped to system
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.systemui.accessibility.accessibilitymenu is mapped to system_ext
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.server.policy.feature.flags is mapped to system_ext
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.settings.flags is mapped to system_ext
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.launcher3 is mapped to system_ext
+12-25 17:58:56.835 13542 13542 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-25 17:58:56.835 13542 13542 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-25 17:58:56.836 13542 13542 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-25 17:58:56.836 13542 13542 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-25 17:58:56.836 13542 13542 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-25 17:58:56.836 13542 13542 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-25 17:58:56.836 13542 13542 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-25 17:58:56.836 13542 13542 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-25 17:58:56.836 13542 13542 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-25 17:58:56.836 13542 13542 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-25 17:58:56.836 13542 13542 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-25 17:58:56.837 13542 13542 D UiAutomationConnection: Created on user UserHandle{0}
+12-25 17:58:56.837 13542 13542 I UiAutomation: Initialized for user 0 on display 0
+12-25 17:58:56.837 13542 13542 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+--------- beginning of system
+12-25 17:58:56.837  2563  2927 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-25 17:58:56.837  2563  2927 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-25 17:58:56.837  2563  2927 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-25 17:58:56.838  2563  2927 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-25 17:58:56.840  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.841  2563  2563 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-25 17:58:56.841  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.841  2563  2563 W WindowManager: Cannot find window which accessibility connection is added to
+12-25 17:58:56.841  2563  2927 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-25 17:58:56.841  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.842  2563  2927 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-25 17:58:56.842  2563  3264 W WindowManager: Cannot find window which accessibility connection is added to
+12-25 17:58:56.842  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.842  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.842  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.842  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.842  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.842  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.842  1721  2512 I SurfaceFlinger: MotionDetector::motion status changed to refresh
+12-25 17:58:56.842  1721  2512 I Scheduler: notifyRefresh isMotionStatic = 0
+12-25 17:58:56.843  1721  2417 I Scheduler: refreshTimerCallback state = 0
+12-25 17:58:56.843  1721  2417 I Scheduler: refreshTimerCallback ->applyPolicy 1
+12-25 17:58:56.843  1721  2417 I RefreshRateSelector: ZuiAutoRefresh: 0 pen
+12-25 17:58:56.843  5708  5708 I SafetyCenterAccessibilityListener: accessibility event occurred, safety center feature not enabled.
+12-25 17:58:56.843  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.843  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.843  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.843  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.843  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.843  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.843  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.843  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.847  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:56.855  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:58:56.872  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:58:56.935  1651  1934 I SDM     : DisplayBase::CommitThread: Received Idle Timeout, panel: video, timeout: 70000 us
+12-25 17:58:57.043  1721  2417 I Scheduler: refreshTimerCallback state = 1
+12-25 17:58:57.043  1721  2417 I Scheduler: refreshTimerCallback ->applyPolicy 1
+12-25 17:58:57.048  1992  1992 I CNSS    : /sys/wifi/dump_in_progress doesn't exist
+12-25 17:58:57.048  1992  1992 I CNSS    : /sys/wifi/max_chipset_log_size doesn't exist
+12-25 17:58:57.277  2563  4902 D ThermalManagerService: adapterLCMLimit entor 
+12-25 17:58:57.278  2563  4902 D ThermalManagerService:  pkgName=com.henrikherzig.playintegritychecker, isVisible=true, focused=true, WindowingMode=1
+12-25 17:58:57.278  2563  4902 D ThermalManagerService:  pkgName=com.android.settings, isVisible=false, focused=false, WindowingMode=1
+12-25 17:58:57.278  2563  4902 D ThermalManagerService:  pkgName=com.zui.launcher, isVisible=false, focused=false, WindowingMode=1
+12-25 17:58:57.278  2563  4902 D ThermalManagerService:  pkgName=com.appshub.bettbox, isVisible=false, focused=false, WindowingMode=1
+12-25 17:58:57.280  2563  4902 D ThermalManagerService: LCM_THERMAL_PATH  /sys/class/thermal/thermal_zone71/temp
+12-25 17:58:57.281  2563  4902 D ThermalManagerService: lcm_Temp = 27037
+12-25 17:58:57.281  2563  4902 D ThermalManagerService: special_flag0
+12-25 17:58:57.281  2563  4902 D ThermalManagerService: oldlcmLimitValue=255
+12-25 17:58:57.281  2563  4902 D ThermalManagerService: lcmLimit=255
+12-25 17:58:57.595  2563  2976 D AlarmManager: alarms fired, need delivery
+12-25 17:58:57.596  2563  2976 D AlarmManager: sending alarm Alarm{e145b4a type 3 origWhen 14073703 whenElapsed 14073703 package com.google.android.gms alarminfo null flag 128 tag *alarm*:com.google.android.gms.auth.authzen.cryptauth.DEVICE_STATE_CHECK_DELAY_COMPLETE}
+12-25 17:58:57.600  2563  2976 D AlarmManager: final first Wakeup:14147361 now: 14084960 isInZuiPowerSaveMode:false
+12-25 17:58:57.601  2563  3264 D AlarmManager: set(PendingIntent{1f40bd8: PendingIntentRecord{1950b31 com.google.android.gms/com.google.android.gms.container startService}}) : type=3 triggerAtTime=315374084962 win=3600000 tElapsed=315374084962 maxElapsed=315377684962 interval=0 flags=0x80 listenerTag=null alarmClock null
+12-25 17:58:57.602  2563  3264 D AlarmManager: final first Wakeup:14147361 now: 14084962 isInZuiPowerSaveMode:false
+12-25 17:58:57.608  9277 13558 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-25 17:58:57.852  3926  4893 W cleanmgr_filewatcher: ++++++event =:::::::::::: 256++++++++++++++++++++++++++
+12-25 17:58:57.852  3926  4893 I cleanmgr_filewatcher: CREATE: /storage/emulated/0/zx-ui2.xml
+12-25 17:58:57.852  3926  4893 I cleanmgr_filewatcher: --------before avoidWithOtherCase------
+12-25 17:58:57.852  3926  4893 I cleanmgr_filewatcher: --------before judgeCacheRemanentSystem------
+12-25 17:58:57.852  3926  4893 W cleanmgr_filewatcher: event = 256 usedTime= 0 sumTime 1
+12-25 17:58:57.866 13542 13542 W AccessibilityNodeInfoDumper: Fetch time: 15ms
+12-25 17:58:57.866  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.866  2563  3264 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-25 17:58:57.867  2563  3264 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-25 17:58:57.867  2563  3264 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-25 17:58:57.868  2563  2563 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-25 17:58:57.868  2563  2563 W WindowManager: Cannot find window which accessibility connection is added to
+12-25 17:58:57.868 13542 13542 D AndroidRuntime: Shutting down VM
+12-25 17:58:57.868 13542 13551 W IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-25 17:58:57.869 13542 13560 W IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-25 17:58:57.869 13542 13553 W IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-25 17:58:57.869  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.869  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.869  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.870  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.870  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.870  2563  2927 W WindowManager: Cannot find window which accessibility connection is added to
+12-25 17:58:57.870  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.870  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.870  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.870  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.871  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.871  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.871  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.871  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.871  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.872  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.872  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.872  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.881  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:58:57.889  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:58:57.906  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:58:57.922  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:58:57.980  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: unbindService is called for service : com.google.android.gms/.chimera.PersistentDirectBootAwareApiService and for client com.google.android.gms.persistent
+12-25 17:58:57.986  1651  1934 I SDM     : DisplayBase::CommitThread: Received Idle Timeout, panel: video, timeout: 70000 us
+--------- beginning of crash
+12-25 17:58:58.027 13564 13564 F linker  : CANNOT LINK EXECUTABLE "/product/bin/vendor.qti.qvirt-service_rs": library "liblogger.dylib.so" not found: needed by main executable
+12-25 17:58:58.040 13565 13565 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
+12-25 17:58:58.040 13565 13565 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.
+12-25 17:58:58.793 13567 13567 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-25 17:58:58.793 13567 13567 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-25 17:58:58.793 13567 13567 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-25 17:58:58.794  1646 21905 I SnapAlloc: Using graphics libs for alignment calculations
+12-25 17:58:58.795  1721  2512 E HwcComposer: getLuts failed Status(-129, EX_TRANSACTION_FAILED): 'UNKNOWN_TRANSACTION: '
+12-25 17:58:58.815 13567 13569 D qdgralloc: Fetching IMapper5 from QtiMapper5
+12-25 17:58:58.821 13567 13569 I SnapAlloc: Graphics lib is available
+12-25 17:58:58.822  3926  4893 W cleanmgr_filewatcher: ++++++event =:::::::::::: 256++++++++++++++++++++++++++
+12-25 17:58:58.823  3926  4893 I cleanmgr_filewatcher: CREATE: /storage/emulated/0/zx-ui2.png
+12-25 17:58:58.823  3926  4893 I cleanmgr_filewatcher: --------before avoidWithOtherCase------
+12-25 17:58:58.823  3926  4893 I cleanmgr_filewatcher: --------before judgeCacheRemanentSystem------
+12-25 17:58:58.823  3926  4893 W cleanmgr_filewatcher: event = 256 usedTime= 1 sumTime 2
+12-25 17:58:58.976  2563  9720 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-25 17:58:58.977  2563  9720 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+12-25 17:58:58.978  2563  9720 W JobInfo : Job 'com.android.providers.media.module/com.android.providers.media.MediaService#-300' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-25 17:58:58.979  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: bindService is called for service : com.android.providers.media.module/com.android.providers.media.MediaService and for client system
+12-25 17:58:58.979  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: total connections for service : com.android.providers.media.module/com.android.providers.media.MediaServiceare :1
+12-25 17:58:58.979  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: total connections for client : systemare :20
+12-25 17:58:58.980  2563  2618 I ActivityManager: Broadcast completed: result=0
+12-25 17:58:58.980  3873  4731 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-25 17:58:58.982  3873  4731 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 17:58:58.987  3873  4731 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-25 17:58:58.988  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: unbindService is called for service : com.android.providers.media.module/com.android.providers.media.MediaService and for client system
+12-25 17:58:58.988  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: size of service connections for service: com.android.providers.media.module/com.android.providers.media.MediaServiceafter removal is 0
+12-25 17:58:58.988  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: size of client connections for client: systemafter removal is 19
+12-25 17:58:58.988  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: destroyService is called for service : com.android.providers.media.module/com.android.providers.media.MediaService
+12-25 17:58:58.989  3873  4318 D WM-SystemJobScheduler: Scheduling work ID 1015a065-6707-441b-8ad1-2681ff8c6f17Job ID 3
+12-25 17:58:58.989  2563  3434 D AlarmManager: set(null) : type=3 triggerAtTime=14098514 win=9123 tElapsed=14098514 maxElapsed=14107637 interval=0 flags=0x80 listenerTag=*job.delay* alarmClock null
+12-25 17:58:58.990  2563  3434 D AlarmManager: final first Wakeup:14147361 now: 14086350 isInZuiPowerSaveMode:false
+12-25 17:58:58.990  2563  3434 D AlarmManager: final first Wakeup:14147361 now: 14086350 isInZuiPowerSaveMode:false
+12-25 17:58:59.079 13579 13579 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: connectivity
+12-25 17:58:59.900  1721  2420 I RefreshRateSelector: ZuiAutoRefresh: 0 pen
+12-25 17:59:00.000  2563  2976 D AlarmManager: alarms fired, need delivery
+12-25 17:59:00.000  2563  2976 D AlarmManager: sending alarm Alarm{10947dd type 3 origWhen 14087360 whenElapsed 14087360 package android alarminfo null flag 9 tag *alarm*:TIME_TICK}
+12-25 17:59:00.000  2563  2976 D AlarmManager: set(null) : type=3 triggerAtTime=14147361 win=0 tElapsed=14147361 maxElapsed=14147361 interval=0 flags=0x9 listenerTag=TIME_TICK alarmClock null
+12-25 17:59:00.000  2563  2976 D AlarmManager: final first Wakeup:14147361 now: 14087361 isInZuiPowerSaveMode:false
+12-25 17:59:00.002  2563  2976 D AlarmManager: final first Wakeup:14147361 now: 14087362 isInZuiPowerSaveMode:false
+12-25 17:59:00.004  3137  3137 I Clock   : buffer result = 17:59 pm style = 0
+12-25 17:59:00.005  3137  3137 I Clock   : buffer result = 17:59 pm style = 0
+12-25 17:59:00.006  3137  3137 D KeyguardUpdateMonitor: KeyguardUpdateMonitor:handleMessage: 301
+12-25 17:59:00.006  3137  3137 I AnimatableClockView: refreshFormatReal use24=true
+12-25 17:59:00.006  3137  3137 I AnimatableClockView: refreshTime formattedText=17:59,isLarge=false,dateText=12月25日 周五,lastDateText=12月25日 周五
+12-25 17:59:00.006  3137  3137 I AnimatableClockView: refreshFormatReal use24=true
+12-25 17:59:00.006  3137  3137 I AnimatableClockView: refreshTime formattedText=17:59,isLarge=true,dateText=12月25日 周五,lastDateText=12月25日 周五
+12-25 17:59:00.022  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:59:00.022  1721  2420 I RefreshRateSelector: ZuiAutoRefresh: 0 pen
+12-25 17:59:00.056  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:59:00.121  1651  1934 I SDM     : DisplayBase::CommitThread: Received Idle Timeout, panel: video, timeout: 70000 us
+12-25 17:59:00.259  1721  1721 I SurfaceFlinger: MotionDetector::motion status changed to static
+12-25 17:59:00.259  1721  1721 I Scheduler: notifyRefresh isMotionStatic = 1
+12-25 17:59:00.260  1721  2417 I Scheduler: refreshTimerCallback state = 0
+12-25 17:59:00.260  1721  2417 I Scheduler: refreshTimerCallback ->applyPolicy 0
+12-25 17:59:00.260  1721  2417 I RefreshRateSelector: ZuiAutoRefresh: 0 pen
+12-25 17:59:00.460  1721  2417 I Scheduler: refreshTimerCallback state = 1
+12-25 17:59:00.460  1721  2417 I Scheduler: refreshTimerCallback ->applyPolicy 0
+12-25 17:59:00.490  3873  3873 D WM-DelayedWorkTracker: Scheduling work 1015a065-6707-441b-8ad1-2681ff8c6f17
+12-25 17:59:00.490  3873  3873 D WM-GreedyScheduler: Starting tracking for 1015a065-6707-441b-8ad1-2681ff8c6f17
+12-25 17:59:00.492  3873  4314 D WM-ConstraintTracker: BatteryNotLowTracker: initial state = true
+12-25 17:59:00.492  3873  4314 D WM-BrdcstRcvrCnstrntTrc: BatteryNotLowTracker: registering receiver
+12-25 17:59:00.493  3873  4314 D WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=1015a065-6707-441b-8ad1-2681ff8c6f17, generation=0)
+12-25 17:59:00.494  3873  4314 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=1015a065-6707-441b-8ad1-2681ff8c6f17, generation=0)
+12-25 17:59:00.496  3873  3873 D WM-WorkerWrapper: Starting work for com.android.providers.media.photopicker.sync.ProactiveSyncWorker
+12-25 17:59:00.497  3873 13585 I PSyncWorker: Starting proactive picker sync from sync source: 1
+12-25 17:59:00.498  3873 13585 I PickerSyncTracker: Created new sync future java.util.concurrent.CompletableFuture@c45c7b[Not completed, 1 dependents]. Future map: {1015a065-6707-441b-8ad1-2681ff8c6f17=java.util.concurrent.CompletableFuture@c45c7b[Not completed, 1 dependents]}
+12-25 17:59:00.498  3873 13585 D PickerSyncController: syncAllMediaFromProvider() LOCAL, auth=com.android.providers.media.photopicker, retry=true
+12-25 17:59:00.498  3873 13585 D PickerSyncController: getSyncRequestParams() LOCAL, auth=com.android.providers.media.photopicker
+12-25 17:59:00.502  3478  3478 D XuiDeskClock: LauncherIconView : onReceive :: android.intent.action.TIME_TICK
+12-25 17:59:00.502  3478  3478 D XuiDeskClock: LauncherIconView : onReceive :: android.intent.action.TIME_TICK
+12-25 17:59:00.504  3873 13585 D PickerSyncController:    Latest ID/Gen=87411aac4c31dc9f:external_primary/196
+12-25 17:59:00.504  3873 13585 D PickerSyncController:    Cached ID/Gen=87411aac4c31dc9f:external_primary/191
+12-25 17:59:00.505  3873 13585 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_INCREMENTAL, gen=191, latest=Bundle[{last_media_sync_generation=196, media_collection_id=87411aac4c31dc9f:external_primary}], pageSize=1000}
+12-25 17:59:00.505  3873 13585 I PickerSyncController: Executing SyncAdd. isLocal: true. authority: com.android.providers.media.photopicker
+12-25 17:59:00.505  3873 13585 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-25 17:59:00.505  3873 13585 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Locked by thread pool-4-thread-2]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.505  3873 13585 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.505  3873 13585 D ExternalDbFacade: Token received for queryMedia = null
+12-25 17:59:00.508  3873 13585 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-25 17:59:00.508  3873 13585 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Locked by thread pool-4-thread-2]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.508  3873 13585 D PickerSyncController: Saving next page token: 1798192738000|56 for key: local_provider:media_add:resume
+12-25 17:59:00.508  3873 13585 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.509  3873 13585 D PickerNotificationSender: Sending a notification for media update
+12-25 17:59:00.509  3873 13585 D PickerNotificationSender: Sending a notification for merged album media update Favorites
+12-25 17:59:00.509  3873 13585 D PickerNotificationSender: Sending a notification for album media update Favorites
+12-25 17:59:00.510  3873 13585 D PickerNotificationSender: Sending a notification for merged album media update Videos
+12-25 17:59:00.510  3873 13585 D PickerNotificationSender: Sending a notification for album media update Videos
+12-25 17:59:00.510  3873 13585 D ExternalDbFacade: Token received for queryMedia = 1798192738000|56
+12-25 17:59:00.511  3873 13585 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-25 17:59:00.511  3873 13585 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Locked by thread pool-4-thread-2]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.511  3873 13585 D PickerSyncController: Clearing next page token for key: local_provider:media_add:resume
+12-25 17:59:00.511  3873 13585 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.511  3873 13585 D PickerNotificationSender: Sending a notification for media update
+12-25 17:59:00.511  3873 13585 D PickerNotificationSender: Sending a notification for merged album media update Favorites
+12-25 17:59:00.511  3873 13585 D PickerNotificationSender: Sending a notification for album media update Favorites
+12-25 17:59:00.512  3873 13585 D PickerNotificationSender: Sending a notification for merged album media update Videos
+12-25 17:59:00.512  3873 13585 D PickerNotificationSender: Sending a notification for album media update Videos
+12-25 17:59:00.512  3873 13585 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.PAGE_TOKEN=1798192738000|56, android.provider.extra.SYNC_GENERATION=191, android.provider.extra.PAGE_SIZE=1000}] Total Rows: 1
+12-25 17:59:00.512  3873 13585 I PickerSyncController: Executing SyncRemove. isLocal: true. authority: com.android.providers.media.photopicker
+12-25 17:59:00.512  3873 13585 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-25 17:59:00.512  3873 13585 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Locked by thread pool-4-thread-2]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.512  3873 13585 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.513  3873 13585 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [] with timeout.
+12-25 17:59:00.513  3873 13585 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Locked by thread pool-4-thread-2]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.513  3873 13585 D PickerSyncController: Clearing next page token for key: local_provider:media_remove:resume
+12-25 17:59:00.513  3873 13585 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@a86eca9[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-25 17:59:00.513  3873 13585 D PickerNotificationSender: Sending a notification for media update
+12-25 17:59:00.514  3873 13585 D PickerNotificationSender: Sending a notification for merged album media update Favorites
+12-25 17:59:00.514  3873 13585 D PickerNotificationSender: Sending a notification for album media update Favorites
+12-25 17:59:00.514  3873 13585 D PickerNotificationSender: Sending a notification for merged album media update Videos
+12-25 17:59:00.514  3873 13585 D PickerNotificationSender: Sending a notification for album media update Videos
+12-25 17:59:00.514  3873 13585 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.PAGE_TOKEN=1798192738000|56, android.provider.extra.SYNC_GENERATION=191, android.provider.extra.PAGE_SIZE=1000}] Total Rows: 0
+12-25 17:59:00.515  3873 13585 I PickerSyncTracker: Marked sync future complete for work id: 1015a065-6707-441b-8ad1-2681ff8c6f17. Future map: {}
+12-25 17:59:00.515  3873 13585 I PSyncWorker: Completed picker proactive sync complete from local provider.
+12-25 17:59:00.516  3873  4314 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=1015a065-6707-441b-8ad1-2681ff8c6f17, tags={ com.android.providers.media.photopicker.sync.ProactiveSyncWorker } ]
+12-25 17:59:00.516  3873  3873 D WM-Processor: Processor 1015a065-6707-441b-8ad1-2681ff8c6f17 executed; reschedule = false
+12-25 17:59:00.516  3873  3873 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=1015a065-6707-441b-8ad1-2681ff8c6f17, generation=0)
+12-25 17:59:00.517  2563  3434 D AlarmManager: set(null) : type=3 triggerAtTime=14406651 win=239080 tElapsed=14406651 maxElapsed=14645731 interval=0 flags=0x80 listenerTag=*job.delay* alarmClock null
+12-25 17:59:00.517  2563  3434 D AlarmManager: final first Wakeup:14147361 now: 14087878 isInZuiPowerSaveMode:false
+12-25 17:59:00.517  2563  3434 D AlarmManager: final first Wakeup:14147361 now: 14087878 isInZuiPowerSaveMode:false
+12-25 17:59:00.518  3873  4314 D WM-GreedyScheduler: Cancelling work ID 1015a065-6707-441b-8ad1-2681ff8c6f17
+12-25 17:59:00.518  3873  4314 D WM-BrdcstRcvrCnstrntTrc: BatteryNotLowTracker: unregistering receiver
+12-25 17:59:01.068  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: unbindService is called for service : com.motorola.mobiledesktop/com.motorola.readyfor.tile.ReadyForTile and for client com.android.systemui
+12-25 17:59:01.068  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: size of service connections for service: com.motorola.mobiledesktop/com.motorola.readyfor.tile.ReadyForTileafter removal is 0
+12-25 17:59:01.068  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: size of client connections for client: com.android.systemuiafter removal is 1
+12-25 17:59:01.069  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: destroyService is called for service : com.motorola.mobiledesktop/com.motorola.readyfor.tile.ReadyForTile
+12-25 17:59:02.031  1721  2420 I RefreshRateSelector: ZuiAutoRefresh: 0 pen
+12-25 17:59:02.031  1721  2420 D DisplayModeController: setDesiredMode 4630946261688083603 {mode={fps=30.00 Hz, modePtr={id=5, vsyncRate=30.00 Hz, peakRefreshRate=30.00 Hz}}, emitEvent=false, force=false}
+12-25 17:59:02.047  1651  1651 W SDM     : HWDeviceDRM::GetSupportedBitClkRate: Requested rate not supported: 758650000
+12-25 17:59:02.048  1651  1651 I SDM     : HWDeviceDRM::UpdateMixerAttributes: Mixer WxH 1904x3040-1 for Peripheral
+12-25 17:59:02.050  1651  1934 I SDM     : HWDeviceDRM::SetDisplaySwitchMode: Mode 5 already set
+12-25 17:59:02.057  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:59:02.073  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:59:02.134  1651  1934 I SDM     : DisplayBase::CommitThread: Received Idle Timeout, panel: video, timeout: 70000 us
+12-25 17:59:02.274  2563  4902 D ThermalManagerService: adapterLCMLimit entor 
+12-25 17:59:02.275  2563  4902 D ThermalManagerService:  pkgName=com.henrikherzig.playintegritychecker, isVisible=true, focused=true, WindowingMode=1
+12-25 17:59:02.275  2563  4902 D ThermalManagerService:  pkgName=com.android.settings, isVisible=false, focused=false, WindowingMode=1
+12-25 17:59:02.275  2563  4902 D ThermalManagerService:  pkgName=com.zui.launcher, isVisible=false, focused=false, WindowingMode=1
+12-25 17:59:02.276  2563  4902 D ThermalManagerService:  pkgName=com.appshub.bettbox, isVisible=false, focused=false, WindowingMode=1
+12-25 17:59:02.277  2563  4902 D ThermalManagerService: LCM_THERMAL_PATH  /sys/class/thermal/thermal_zone71/temp
+12-25 17:59:02.279  2563  4902 D ThermalManagerService: lcm_Temp = 27128
+12-25 17:59:02.279  2563  4902 D ThermalManagerService: special_flag0
+12-25 17:59:02.279  2563  4902 D ThermalManagerService: oldlcmLimitValue=255
+12-25 17:59:02.279  2563  4902 D ThermalManagerService: lcmLimit=255
+12-25 17:59:03.037 13591 13591 F linker  : CANNOT LINK EXECUTABLE "/product/bin/vendor.qti.qvirt-service_rs": library "liblogger.dylib.so" not found: needed by main executable
+12-25 17:59:03.049 13592 13592 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
+12-25 17:59:03.049 13592 13592 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.
+12-25 17:59:04.336  1721  2511 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:59:04.336  1721  2420 I RefreshRateSelector: ZuiAutoRefresh: 0 pen
+12-25 17:59:04.337  2563  2621 I DisplayDeviceRepository: Display device changed render timings: "内置屏幕", renderFrameRate=30.000002, presentationDeadlineNanos=17666666, appVsyncOffsetNanos=3000001, frameRateOverrides=[]
+12-25 17:59:04.338  2563  2619 D WindowManager: DeferredDisplayUpdater: partially applying DisplayInfo(1904 x 3040) immediately
+12-25 17:59:04.339  1709  2625 D DeviceHalAidl: [default] setParameters: parameters: "screen_state=on"
+12-25 17:59:04.340  3478  3478 I Launcher.MultiDisplay: onDisplayChanged--0
+12-25 17:59:04.340  1586  9778 I PAL: ResourceManager: setParameter: 11142: Screen State:1
+12-25 17:59:04.340  1709  2625 D DeviceHalAidl: [usb] setParameters: parameters: "screen_state=on"
+12-25 17:59:04.341  1586  9778 D AHAL_Module: updateScreenState: usb: 1
+12-25 17:59:04.341  3478  3478 I Launcher.MultiDisplay: display info :0, display size : 1904, 3040
+12-25 17:59:04.341  1709  2625 D DeviceHalAidl: [r_submix] setParameters: parameters: "screen_state=on"
+12-25 17:59:04.341  1586  9778 D AHAL_Module: updateScreenState: r_submix: 1
+12-25 17:59:04.341  1709  2625 D DeviceHalAidl: [bluetooth] setParameters: parameters: "screen_state=on"
+12-25 17:59:04.341  1586  9778 D AHAL_Module: updateScreenState: bluetooth: 1
+12-25 17:59:04.341  3137  3137 D SmartConnectProjectionManager: onDisplayChanged display=0}
+12-25 17:59:04.346  1721  2512 E SurfaceFlinger: isStylusTargetLayer notifyTargetLayerDisconnect in
+12-25 17:59:04.375  1651  2881 I Dpps    : AbaContext::ProcessAbaCommands():218 command recieved kHistogramEvent, display 0
+12-25 17:59:04.418  1651  1934 I SDM     : DisplayBase::CommitThread: Received Idle Timeout, panel: video, timeout: 70000 us
+12-25 17:59:04.618  1668  1668 I vendor.qti.hardware.servicetrackeraidl-service: destroyService is called for service : com.google.android.gms/.chimera.GmsIntentOperationService
+12-25 17:59:04.619  2563  2927 D AlarmManager: final first Wakeup:14147361 now: 14091979 isInZuiPowerSaveMode:false
+12-25 17:59:04.620  2563  2927 D ActivityManager: try to freeze uid[10160], pid[9266], com.google.android.gms.persistent, adj: 200
+12-25 17:59:04.620  2563  2927 D ActivityManager: try to freeze uid[10160], pid[9469], com.google.android.gms.unstable, adj: 905
+12-25 17:59:04.620  2563  2927 D ActivityManager: try to freeze uid[10160], pid[9319], com.google.android.gms.ui, adj: 925
+12-25 17:59:04.620  2563  2927 D ActivityManager: try to freeze uid[10160], pid[9277], com.google.android.gms, adj: 905
+12-25 17:59:04.693  2563  3092 I ZuiModeService: judgeGameMode: has Visible FULLSCREEN non game pkg com.henrikherzig.playintegritychecker
+12-25 17:59:04.693  2563  3092 I ZuiModeService: judgeGameMode: should not in GameMode by hasFullVisibleNonGameApp
+12-25 17:59:05.773  2563  2946 D ZBMS_[OverDischargingProtection]: Should send over discharging protection broadcast? isShouldShutdown = false, mLevel = 75, mStatus = 2, mPlugType = 2, time interval = 34454, value = 259200000, 15
+12-25 17:59:05.774  3137  3137 I ZuiCoreImpl: showOverProtectNotification is not ok
+12-25 17:59:05.774  3137  3137 I ZuiCoreImpl: chargePlug is 2
+12-25 17:59:05.774  2563  2563 D ZuiPerformanceService: BroadcastReceiver.onReceive:android.intent.action.BATTERY_CHANGED
+12-25 17:59:05.774  3137  3137 I ZuiCoreImpl: mChargeRate type is 1
+12-25 17:59:05.774  2563  2563 E ZuiPerformanceService: updatePowerSavingMode lastle===75 batterylast==75 switch==2 chargedType==2 oldChargeType==2
+12-25 17:59:05.774  2563  2563 D ZuiDisplayService: isCharging: true
+12-25 17:59:05.775  3137  3137 I BatteryMeterView: updateShowPercent: user = 0,showing = false,isShowPercent = false currentUser = 0
+12-25 17:59:05.777  3137  3137 D BatteryMeterView: onBatteryLevelChanged: new mLevel=75, mPluggedIn=true, mCharging=true
+12-25 17:59:05.777  3137  3137 I BatteryMeterView: updateShowPercent: user = 0,showing = false,isShowPercent = false currentUser = 0
+12-25 17:59:05.778  3137  3137 D BatteryMeterView: onBatteryLevelChanged: new mLevel=75, mPluggedIn=true, mCharging=true
+12-25 17:59:05.778  3137  3137 I BatteryMeterView: updateShowPercent: user = 0,showing = false,isShowPercent = false currentUser = 0
+12-25 17:59:05.779  3137  3137 D BatteryMeterView: onBatteryLevelChanged: new mLevel=75, mPluggedIn=true, mCharging=true
+12-25 17:59:05.780  3137  3137 I BatteryMeterView: updateShowPercent: user = 0,showing = false,isShowPercent = false currentUser = 0
+12-25 17:59:05.781  3137  3137 I BatteryMeterView: updateShowPercent: user = 0,showing = false,isShowPercent = false currentUser = 0
+12-25 17:59:05.782  3137  3137 I BatteryMeterView: updateShowPercent: user = 0,showing = false,isShowPercent = false currentUser = 0
+12-25 17:59:05.782  3137  3137 D PowerUI : onReceive to showplugged= true buckert= 1 level= 75oldpluge= true
+12-25 17:59:05.782  3137  8279 D PowerUI : can't show warning due to - plugged: true status unknown: false
+12-25 17:59:05.783  3137  8279 I PowerUI.Notification: cancel low battery notification
+12-25 17:59:05.783  3137  3137 D KeyguardUpdateMonitor: KeyguardUpdateMonitor:handleMessage: 302
+12-25 17:59:05.783  3137  3137 I KeyguardUpdateMonitor: isBatteryUpdateInteresting lastRate=1,mRate=1
+12-25 17:59:06.276  6102  6102 I UDevice : BatteryReceiver::onReceive[29] action:android.intent.action.BATTERY_CHANGED
+12-25 17:59:06.276  6102  6102 I UDevice : BatteryReceiver::onReceive[58] ACTION_BATTERY_CHANGED:75 isCharge:true
+12-25 17:59:06.277  6102  6102 D UDevice : BatteryDataUtilsKt::saveBatteryModel[90] saveDefaultTest one:BatteryModel(type=10, battery=75, isBreak=false, isCharge=true, address=, timeMills=9223372036854775807) batteryModelList:[BatteryModel(type=10, battery=75, isBreak=false, isCharge=true, address=, timeMills=9223372036854775807)]
+12-25 17:59:06.277  6102  6102 D UDevice : BatteryDataUtilsKt::saveBatteryModel[156] saveDefaultTest two:[BatteryModel(type=10, battery=75, isBreak=false, isCharge=true, address=, timeMills=9223372036854775807)]
+12-25 17:59:06.277  6102  6102 D UDevice : BatteryDataUtilsKt::saveBatteryModel[158] saveDefaultTest three:[BatteryModel(type=10, battery=75, isBreak=false, isCharge=true, address=, timeMills=9223372036854775807)]
+12-25 17:59:06.347  1721  2420 I RefreshRateSelector: ZuiAutoRefresh: 0 pen
+12-25 17:59:07.008  1992  1992 I CNSS    : /sys/wifi/dump_in_progress doesn't exist
+12-25 17:59:07.008  1992  1992 I CNSS    : /sys/wifi/max_chipset_log_size doesn't exist
+12-25 17:59:07.274  2563  4902 D ThermalManagerService: adapterLCMLimit entor 
+12-25 17:59:07.275  2563  4902 D ThermalManagerService:  pkgName=com.henrikherzig.playintegritychecker, isVisible=true, focused=true, WindowingMode=1
+12-25 17:59:07.275  2563  4902 D ThermalManagerService:  pkgName=com.android.settings, isVisible=false, focused=false, WindowingMode=1
+12-25 17:59:07.275  2563  4902 D ThermalManagerService:  pkgName=com.zui.launcher, isVisible=false, focused=false, WindowingMode=1
+12-25 17:59:07.275  2563  4902 D ThermalManagerService:  pkgName=com.appshub.bettbox, isVisible=false, focused=false, WindowingMode=1
+12-25 17:59:07.276  2563  4902 D ThermalManagerService: LCM_THERMAL_PATH  /sys/class/thermal/thermal_zone71/temp
+12-25 17:59:07.278  2563  4902 D ThermalManagerService: lcm_Temp = 27112
+12-25 17:59:07.278  2563  4902 D ThermalManagerService: special_flag0
+12-25 17:59:07.278  2563  4902 D ThermalManagerService: oldlcmLimitValue=255
+12-25 17:59:07.278  2563  4902 D ThermalManagerService: lcmLimit=255
+12-25 17:59:08.051 13598 13598 F linker  : CANNOT LINK EXECUTABLE "/product/bin/vendor.qti.qvirt-service_rs": library "liblogger.dylib.so" not found: needed by main executable
+12-25 17:59:08.066 13600 13600 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
+12-25 17:59:08.066 13600 13600 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.
+12-25 17:59:08.080 13603 13603 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-25 17:59:08.090 13300 13302 I artd    : GetBestInfo: odex next to the dex file (/product/priv-app/GooglePlayServicesUpdaterStub/oat/arm64/GooglePlayServicesUpdaterStub.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 17:59:08.097 13607 13607 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-25 17:59:08.241 13300 13302 I artd    : GetBestInfo: odex in dalvik-cache (/data/dalvik-cache/arm64/product@priv-app@GmsCore@GmsCore.apk@classes.dex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 17:59:08.246 13300 13302 I artd    : GetBestInfo: odex next to the dex file (/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/oat/arm64/CronetDynamite.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 17:59:08.247 13300 13302 I artd    : GetBestInfo: odex next to the dex file (/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/oat/arm64/DynamiteLoader.odex) is kOatUpToDate with filter 'speed' executable 'false'
+12-25 17:59:08.251 13300 13302 I artd    : GetBestInfo: odex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/95D18CA2AB3796263A81495A676A815A478D0767/oat/arm64/the.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 17:59:08.253 13300 13302 E artd    : Unable to resolve path '/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/QL2MUTJTVI0JIRDB59CQ7FU5OKPCOF4U.dex': No such file or directory
+12-25 17:59:08.253 13300 13302 W artd    : ClassLoaderContext classpath element mismatch. expected=/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/QL2MUTJTVI0JIRDB59CQ7FU5OKPCOF4U.dex, found=/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/V0L2T5NSJ07W99O3VFNIAON7ADHVICKD.dex (DLC[];PCL[/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/base.apk*2098306856:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/QL2MUTJTVI0JIRDB59CQ7FU5OKPCOF4U.dex*1490138182:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/G7GAG0JBIKAGBOSWX4MKZW54WVW0Q1V6.dex*58017463] | DLC[];PCL[/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/base.apk*2098306856:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/V0L2T5NSJ07W99O3VFNIAON7ADHVICKD.dex*1490138182:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/S6VLRYTRZGNOQBR17UZHYNOO0LKYD4C5.dex*58017463])
+12-25 17:59:08.254 13300 13302 I artd    : GetBestInfo: odex next to the dex file (/data/user_de/0/com.google.android.gms/app_chimera/m/00000007/oat/arm64/MeasurementDynamite.odex) is kOatContextOutOfDate with filter 'speed' executable 'false': ClassLoaderContext check failed. Context was DLC[];PCL[/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/base.apk*2098306856:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/QL2MUTJTVI0JIRDB59CQ7FU5OKPCOF4U.dex*1490138182:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/G7GAG0JBIKAGBOSWX4MKZW54WVW0Q1V6.dex*58017463]. The expected context is DLC[];PCL[/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/base.apk*2098306856:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/V0L2T5NSJ07W99O3VFNIAON7ADHVICKD.dex*1490138182:/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/S6VLRYTRZGNOQBR17UZHYNOO0LKYD4C5.dex*58017463]
+12-25 17:59:08.254 13300 13302 I artd    : GetBestInfo: vdex next to the dex file (/data/user_de/0/com.google.android.gms/app_chimera/m/00000007/oat/arm64/MeasurementDynamite.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-25 17:59:08.318 13620 13620 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: connectivity

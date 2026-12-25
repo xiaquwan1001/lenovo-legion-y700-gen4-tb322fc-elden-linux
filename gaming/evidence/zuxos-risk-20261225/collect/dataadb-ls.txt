@@ -1,0 +1,7 @@
+total 6917
+drwx------  4 root   root      3452 2026-06-11 05:20 .
+drwxrwx--x 56 system system    4096 2026-06-11 05:15 ..
+drwx------  5 root   root      3452 2026-06-11 05:23 ksu
+-rwxr-xr-x  1 root   root   7059584 2026-06-11 05:20 ksud
+drwxrwxrwx  2 root   root      3452 1970-01-10 05:55 modules
+rc=0

@@ -1,0 +1,3 @@
+    versionCode=252431035 minSdk=35 targetSdk=36
+    versionName=25.24.31 (260400-772615181)
+rc=0

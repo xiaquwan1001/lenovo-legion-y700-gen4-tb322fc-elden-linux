@@ -1,0 +1,33 @@
+verdict=OK parsed_rows=416723 malformed_rows=0 app_rows=11711 non_app=405012 in_window=103 dump_window=7835 out_of_window=3773
+unique_paths=322 unique_props=191 root_path_hits=94 risky_prop_hits=95 proc_sensitive_hits=3935
+top risk hits:
+     83 dump_window    risky-prop       persist.sys.lenovo.is_test_mode
+     37 out_of_window  proc-sensitive   /proc/self/task
+     37 out_of_window  proc-sensitive   /proc/self/task/15146/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15148/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15149/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15150/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15151/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15152/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15153/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15154/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15155/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15156/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15164/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15168/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15171/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15189/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15193/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15194/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15196/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15202/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15209/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15210/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15211/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15220/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15222/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15223/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15224/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15225/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15226/status
+     37 out_of_window  proc-sensitive   /proc/self/task/15227/status

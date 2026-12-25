@@ -1,0 +1,4 @@
+=== attempt1 install -r (local streamed) over stub
+Performing Streamed Install
+Success
+rc=0

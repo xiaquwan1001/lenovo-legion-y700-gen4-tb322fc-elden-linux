@@ -1,0 +1,8 @@
+package:/product/priv-app/GooglePlayServicesUpdaterStub/GooglePlayServicesUpdaterStub.apk
+Users:
+	UserInfo{0:机主:4c13} running
+    codePath=/product/priv-app/GooglePlayServicesUpdaterStub
+    versionCode=82275402 minSdk=23 targetSdk=33
+    versionName=22.7.54-23 [2] [PR] 371265832
+    signatures=PackageSignatures{cb594d6 version:3, signatures:[e3ca78d8], past signatures:[]}
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]

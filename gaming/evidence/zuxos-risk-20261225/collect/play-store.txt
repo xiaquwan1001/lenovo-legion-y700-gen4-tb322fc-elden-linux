@@ -1,0 +1,6 @@
+package:/product/priv-app/GooglePlayServicesUpdaterStub/GooglePlayServicesUpdaterStub.apk
+-rw-r--r-- 1 root root 25247 2009-01-01 08:00 /product/priv-app/GooglePlayServicesUpdaterStub/GooglePlayServicesUpdaterStub.apk
+    versionCode=82275402 minSdk=23 targetSdk=33
+    versionName=22.7.54-23 [2] [PR] 371265832
+vending-real=no
+rc=0

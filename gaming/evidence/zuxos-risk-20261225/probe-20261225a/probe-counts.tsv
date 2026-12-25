@@ -1,0 +1,16 @@
+bucket	probe	count
+dump_window	rcap_faccess	119
+dump_window	rcap_openat2	821
+dump_window	rcap_pfind	502
+dump_window	rcap_pforeach	2
+dump_window	rcap_pget	286
+dump_window	rcap_preadcb	1964
+dump_window	rcap_pserial	4141
+in_window	rcap_faccess	2
+in_window	rcap_pfind	5
+in_window	rcap_pserial	96
+out_of_window	rcap_faccess	127
+out_of_window	rcap_openat2	3496
+out_of_window	rcap_pfind	28
+out_of_window	rcap_pget	19
+out_of_window	rcap_pserial	103

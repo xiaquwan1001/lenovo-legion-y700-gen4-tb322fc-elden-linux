@@ -1,0 +1,17 @@
+{
+  "accountDetails": {
+    "appLicensingVerdict": "UNEVALUATED"
+  },
+  "appIntegrity": {
+    "appRecognitionVerdict": "UNEVALUATED",
+    "certificateSha256Digest": []
+  },
+  "deviceIntegrity": {
+    "deviceRecognitionVerdict": []
+  },
+  "requestDetails": {
+    "nonce": "dzdLYUlTTlZwZHJaaDVMMko1SVhuM2JEU1cxTllHZjltOGZxcTR2OXVUZEZyRmo3SHE\u003d",
+    "requestPackageName": "com.henrikherzig.playintegritychecker",
+    "timestampMillis": 1798196657039
+  }
+}

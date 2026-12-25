@@ -1,0 +1,4 @@
+seconds=25
+kill_process_count=0
+ps_lines=2
+alive=yes

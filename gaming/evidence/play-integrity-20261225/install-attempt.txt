@@ -1,0 +1,14 @@
+=== attempt1 install -r over stub
+Performing Streamed Install
+adb: failed to stat /data/local/tmp/playstore-55.1.15.apk: No such file or directory
+rc=1
+=== attempt2 uninstall --user 0 stub
+Success
+uninstall_rc=0
+=== attempt3 install as user app
+Performing Streamed Install
+adb: failed to stat /data/local/tmp/playstore-55.1.15.apk: No such file or directory
+install_rc=1
+=== restore stub for user 0
+Package com.android.vending installed for user: 0
+package:/product/priv-app/GooglePlayServicesUpdaterStub/GooglePlayServicesUpdaterStub.apk

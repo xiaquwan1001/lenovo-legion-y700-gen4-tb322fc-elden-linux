@@ -1,0 +1,21 @@
+0000000000000000 t ext4_chksum
+0000000000000000 t ext4_chksum
+0000000000000000 t calc_chksums
+0000000000000000 t fat_checksum
+0000000000000000 T exfat_update_dir_chksum
+0000000000000000 T exfat_update_dir_chksum_with_entry_set
+0000000000000000 T exfat_calc_chksum16
+0000000000000000 T exfat_calc_chksum32
+0000000000000000 T f2fs_inode_chksum_verify
+0000000000000000 t f2fs_inode_chksum
+0000000000000000 T f2fs_inode_chksum_set
+0000000000000000 t chksum_init
+0000000000000000 t chksum_update
+0000000000000000 t chksum_final
+0000000000000000 t chksum_finup
+0000000000000000 t chksum_digest
+0000000000000000 t chksum_setkey
+0000000000000000 T nd_sb_checksum
+0000000000000000 t kone_set_settings_checksum
+0000000000000000 T skb_checksum
+rc=0

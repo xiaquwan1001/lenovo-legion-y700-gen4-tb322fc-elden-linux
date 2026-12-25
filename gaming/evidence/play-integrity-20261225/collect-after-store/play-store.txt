@@ -1,0 +1,8 @@
+package:/data/app/~~Mdc7KBMwk5veEJHo6FPzHg==/com.android.vending-e7pKVt1zyanTuw9KcV5WAw==/base.apk
+-rw-r--r-- 1 system system 118334430 2026-12-25 19:03 /data/app/~~Mdc7KBMwk5veEJHo6FPzHg==/com.android.vending-e7pKVt1zyanTuw9KcV5WAw==/base.apk
+    versionCode=85511500 minSdk=24 targetSdk=37
+    versionName=55.1.15-24 [0] [PR] 1047245551
+    versionCode=82275402 minSdk=23 targetSdk=33
+    versionName=22.7.54-23 [2] [PR] 371265832
+vending-real=maybe
+rc=0

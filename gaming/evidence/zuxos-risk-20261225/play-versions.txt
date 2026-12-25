@@ -1,0 +1,8 @@
+    versionCode=82275402 minSdk=23 targetSdk=33
+    versionName=22.7.54-23 [2] [PR] 371265832
+    versionCode=252431035 minSdk=35 targetSdk=36
+    versionName=25.24.31 (260400-772615181)
+package:com.android.vending
+package:com.google.android.overlay.gmsconfig.gsa
+package:com.google.android.overlay.gmsconfig.common
+package:com.google.android.gms

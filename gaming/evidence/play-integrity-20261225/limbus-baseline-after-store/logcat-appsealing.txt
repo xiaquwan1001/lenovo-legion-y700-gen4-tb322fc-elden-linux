@@ -1,0 +1,10 @@
+--------- beginning of main
+12-25 19:05:29.891 19282 19282 D AppSealing: [JAVA] AppSealingLoader ...........................................
+12-25 19:05:29.892 19282 19282 I AppSealing: BUILD VERSION : 2.35.1.0
+12-25 19:05:29.892 19282 19282 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-25 19:05:29.893 19282 19282 I AppSealing: ASBA:0x6e98c01000
+12-25 19:05:29.911 19282 19282 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-25 19:05:30.521 19352 19352 I AppSealing: BUILD VERSION : 2.35.1.0
+12-25 19:05:30.521 19352 19352 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-25 19:05:30.522 19352 19352 I AppSealing: ASBA:0x6f03400000
+12-25 19:05:30.545 19352 19352 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)

@@ -1,0 +1,2 @@
+u0_a263      19282  1478   18170640 376560 do_epoll_wait       0 S com.ProjectMoon.LimbusCompany
+u0_a263      19300 19282   17050484  64276 __arm64_sys_nanosleep 0 S com.ProjectMoon.LimbusCompany

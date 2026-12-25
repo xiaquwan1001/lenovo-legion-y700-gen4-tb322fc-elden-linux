@@ -1,0 +1,2 @@
+fire-app-check-play-integrity/18.0.0 android-min-sdk/26 fire-installations/18.0.0 fire-auth/23.2.0 android-installer/ device-model/TB322FC fire-app-check/18.0.0 fire-app-check-debug/18.0.0 device-name/TB322FC_PRC fire-android/36 fire-core/21.0.0 fire-cls-ndk/19.4.2 fire-core-ktx/21.0.0 fire-sessions/2.1.0 fire-analytics/22.4.0 android-platform/ device-brand/Lenovo kotlin/1.9.22 fire-cls/19.4.2 fire-transport/19.0.0 android-target-sdk/36
+rc=0

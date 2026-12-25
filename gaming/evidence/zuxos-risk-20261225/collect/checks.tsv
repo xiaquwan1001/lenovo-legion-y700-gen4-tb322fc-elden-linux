@@ -1,0 +1,30 @@
+item	value	verdict	note
+boot.verifiedbootstate	orange	RISK	orange=unlocked/custom; green=locked stock
+boot.flash.locked	0	RISK	
+boot.vbmeta.device_state	unlocked	RISK	
+boot.veritymode	disabled	RISK	
+build.fingerprint	Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys	INFO	certified fingerprint check is server-side
+build.tags	release-keys	OK	
+build.type	user	OK	
+ro.debuggable	0	OK	
+ro.force.debuggable	0	OK	
+ro.adb.secure	1	INFO	
+selinux	Enforcing	OK	
+settings.adb_enabled	1	RISK	enabled ADB is visible to app via Settings/Global if permitted
+settings.developer_options	1	RISK	
+root.su_path	/system/bin/su present	RISK	
+root.kernel_module	kernelsu/ksu in /proc/modules	RISK	
+root.sys_module_susfs	absent	OK	
+root.data_adb	ksud/ksu present	RISK	
+root.manager_pkg	com.rifsxd.ksunext	RISK	
+root.modules_dir	entries=0	INFO	
+proc.tracerpid	read from proc-status.txt	INFO	
+proc.seccomp	read from proc-status.txt	INFO	
+gms.installed	com.google.android.gms	INFO	
+play_store.real	stub/absent	INFO	package:/product/priv-app/GooglePlayServicesUpdaterStub/GooglePlayServicesUpdaterStub.apk; -rw-r--r-- 1 root root 25247 2009-01-01 08:00 /product/priv-app/GooglePlayServicesUpdaterStub/GooglePlayServicesUpdaterStub.apk; 
+play_integrity.checker	com.henrikherzig.playintegritychecker	INFO	
+play_integrity.result	-9: Integrity API error (-9): Binding to the service in the Play Store has failed. This can be due to having an old Play Store version installed on the device. Ask the user to update Play Store.  (https://developer.android.com/reference/com/google/android/play/core/integrity/model/IntegrityErrorCode	BLOCKED	
+pkg.suspicious	com.rifsxd.ksunext	RISK	
+limbus.version	1.122.0 (code 514)	INFO	
+limbus.firebase_appcheck_pi	yes	INFO	Firebase App Check Play Integrity dependency in shared_prefs
+limbus.sealing_reports	files=0	INFO	

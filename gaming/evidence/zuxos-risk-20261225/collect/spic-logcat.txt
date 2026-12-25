@@ -1,0 +1,5 @@
+--------- beginning of main
+12-25 18:40:15.652 15604 15652 I PlayCore: UID: [10267]  PID: [15604] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=Z1RnS084OHVlNWY1NmVGeXhLZEF6ZWJkMHU2RHZ4WndsVU1OZ0E3bkJtenhEWmZoSVE=
+12-25 18:40:15.652 15604 15652 I PlayCore: , cloudProjectNumber=null})
+12-25 18:40:15.652 15604 15712 I PlayCore: UID: [10267]  PID: [15604] IntegrityService : Initiate binding to the service.
+12-25 18:40:15.652 15604 15712 I PlayCore: UID: [10267]  PID: [15604] IntegrityService : Failed to bind to the service.

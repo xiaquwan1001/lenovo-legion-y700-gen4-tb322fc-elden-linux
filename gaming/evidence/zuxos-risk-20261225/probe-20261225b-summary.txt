@@ -1,0 +1,33 @@
+verdict=OK parsed_rows=539375 malformed_rows=0 app_rows=78905 non_app=460470 in_window=247 dump_window=1279 out_of_window=77379
+unique_paths=7169 unique_props=166 root_path_hits=129 risky_prop_hits=31 proc_sensitive_hits=4374
+top risk hits:
+     24 out_of_window  proc-sensitive   /proc/self/task/28706/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28707/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28708/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28709/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28710/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28711/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28712/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28713/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28714/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28715/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28716/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28717/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28718/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28719/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28720/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28721/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28722/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28723/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28724/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28725/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28726/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28730/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28731/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28732/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28739/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28740/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28741/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28742/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28743/status
+     24 out_of_window  proc-sensitive   /proc/self/task/28744/status

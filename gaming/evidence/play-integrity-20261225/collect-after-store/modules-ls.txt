@@ -1,0 +1,4 @@
+total 6
+drwxrwxrwx 2 root root 3452 1970-01-10 05:55 .
+drwx------ 4 root root 3452 2026-06-11 05:20 ..
+rc=0

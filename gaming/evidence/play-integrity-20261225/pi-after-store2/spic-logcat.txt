@@ -1,0 +1,8 @@
+--------- beginning of main
+12-25 19:04:13.875 18840 18887 I PlayCore: UID: [10267]  PID: [18840] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=dzdLYUlTTlZwZHJaaDVMMko1SVhuM2JEU1cxTllHZjltOGZxcTR2OXVUZEZyRmo3SHE=
+12-25 19:04:13.875 18840 18887 I PlayCore: , cloudProjectNumber=null})
+12-25 19:04:13.875 18840 18941 I PlayCore: UID: [10267]  PID: [18840] IntegrityService : Initiate binding to the service.
+12-25 19:04:13.906 18840 18840 I PlayCore: UID: [10267]  PID: [18840] IntegrityService : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.integrityservice.IntegrityService})
+12-25 19:04:13.907 18840 18941 I PlayCore: UID: [10267]  PID: [18840] IntegrityService : linkToDeath
+12-25 19:04:17.081 18840 18850 I PlayCore: UID: [10267]  PID: [18840] OnRequestIntegrityTokenCallback : onRequestIntegrityToken
+12-25 19:04:17.081 18840 18941 I PlayCore: UID: [10267]  PID: [18840] IntegrityService : Unbind from service.

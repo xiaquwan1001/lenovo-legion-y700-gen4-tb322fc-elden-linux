@@ -1,0 +1,5 @@
+ls: /system/xbin/su: No such file or directory
+ls: /su: No such file or directory
+-rwxr-xr-x 1 root root 7059584 2026-06-11 05:20 /data/adb/ksud
+-rwxr-xr-x 1 root root 7059584 2026-06-11 05:20 /system/bin/su
+rc=1
