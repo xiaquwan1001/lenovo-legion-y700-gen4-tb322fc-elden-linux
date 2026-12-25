@@ -18,11 +18,12 @@ CC=${CC:-aarch64-linux-gnu-gcc}
 need_file "$REPO/rootfs/reboot2.c"
 need aarch64-linux-gnu-gcc gcc-aarch64-linux-gnu
 
+OUTROOT=$(device_root)/out/reboot2
 note "产物 out/reboot2/reboot2（aarch64 static，-Os，已 strip）"
-run mkdir -p "$REPO/out/reboot2"
-run "$CC" -static -Os -o "$REPO/out/reboot2/reboot2" "$REPO/rootfs/reboot2.c"
-run aarch64-linux-gnu-strip "$REPO/out/reboot2/reboot2"
+run mkdir -p "$OUTROOT"
+run "$CC" -static -Os -o "$OUTROOT/reboot2" "$REPO/rootfs/reboot2.c"
+run aarch64-linux-gnu-strip "$OUTROOT/reboot2"
 if [ "$DRY_RUN" = 0 ]; then
-	run sh -c "file '$REPO/out/reboot2/reboot2'; sha256sum '$REPO/out/reboot2/reboot2'"
+	run sh -c "file '$OUTROOT/reboot2'; sha256sum '$OUTROOT/reboot2'"
 fi
 finish reboot2

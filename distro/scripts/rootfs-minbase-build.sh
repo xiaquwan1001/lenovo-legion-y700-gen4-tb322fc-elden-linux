@@ -6,9 +6,9 @@
 # 这里把档位参数固化一处，命令行只留 `--background` / `--from=N`。
 #
 # 用法（需 root）：
-#   sudo bash device/scripts/rootfs-minbase-build.sh --dry-run      # 免 root 也行：只验前置 + 打印计划
-#   sudo bash device/scripts/rootfs-minbase-build.sh --background   # 自分离跑，日志 $LOG（默认 /tmp/elden-minbase-build.log）
-#   sudo bash device/scripts/rootfs-minbase-build.sh                # 前台跑（几十分钟，别挂工具调用上）
+#   sudo bash distro/scripts/rootfs-minbase-build.sh --dry-run      # 免 root 也行：只验前置 + 打印计划
+#   sudo bash distro/scripts/rootfs-minbase-build.sh --background   # 自分离跑，日志 $LOG（默认 /tmp/elden-minbase-build.log）
+#   sudo bash distro/scripts/rootfs-minbase-build.sh                # 前台跑（几十分钟，别挂工具调用上）
 #
 # 产物：
 #   /opt/elden/minbase-rootfs/                     目标根（可重入：已存在的步骤跳过）

@@ -17,8 +17,8 @@ set -euo pipefail
 # 产出目录默认 = 仓内 <repo>/out/audio-share-dist（out/ 已被 .gitignore 挡掉，不会污染工作树）。
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)        # 本目录（＝上游 linux-client/）
-TOP=$(cd "$ROOT/../../.." 2>/dev/null && pwd || true)
-REPO=${REPO:-${TOP:-$(cd "$ROOT/.." && pwd)}}   # 仓根（out/ 的父目录）
+TOP=$(cd "$ROOT/../../../../device" 2>/dev/null && pwd || true)
+REPO=${REPO:-${TOP:-$(cd "$ROOT/../../../../device" && pwd)}}   # device 根（out/ 的父目录）
 PKG=audio-share-client
 VER=${VER:-0.3.45}
 ARCH=${ARCH:-arm64}

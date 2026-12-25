@@ -178,7 +178,7 @@ Linux 分区 | `linux17` 192 GiB | **`linux` = LBA 90504..123871226 = 472.19 GiB
 | 4 | `boot.img`（kernel+DTB+initramfs） | ~86 MiB | `device/scripts/build-boot.sh`（`build-kernel.sh` 编译） | `boot_b`（回退槽 `boot_a` 可选） |
 | 5 | `vbmeta_b`（`Flags=3` 关校验） | 4 KiB | `backup/vbmeta_b-20261110.img`（或用 `tools/avbtool.py make_vbmeta_image` 重签） | `vbmeta_b` |
 | 6 | `dtbo` 假件（4 KiB 全零） | 4 KiB | `out/dtbo-dummy.img`（`ad7facb2…`） | `dtbo_b`（a 槽同理） |
-| 7 | rootfs ext4 镜像（最小档，**模块+固件已含在内**） | 6 GiB（实占 2.1 G） | ✅ `device/scripts/rootfs-minbase-build.sh`（debootstrap trixie minbase + 21 包 + `stage-min-*` + `mke2fs -d`）→ `out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`（label=`linux`，sha256 `d22c6a00…`） | `linux`（ext4，`LABEL=linux`） |
+| 7 | rootfs ext4 镜像（最小档，**模块+固件已含在内**） | 6 GiB（实占 2.1 G） | ✅ `distro/scripts/rootfs-minbase-build.sh`（debootstrap trixie minbase + 21 包 + `stage-min-*` + `mke2fs -d`）→ `out/p2-minbase-20261118/rootfs-minbase-20261118.ext4.img`（label=`linux`，sha256 `d22c6a00…`） | `linux`（ext4，`LABEL=linux`） |
 | 8 | 模块包（**同 UTS**） | ✅ 已在 7 内（1510 个 `.ko`，UTS `7.3.1-debug-vk189-…-g4bdf1711b5c0`） | `out/stage-min-20261118/lib/modules/` | 同上 |
 | 9 | 固件 blob（`/lib/firmware`） | ✅ 已在 7 内（44 MB，含 `Lenovo-Y700-Gen4-tplg.bin`） | `out/stage-debian/lib/firmware`（原厂 vendor 提取） | 同上 |
 
@@ -186,7 +186,7 @@ Linux 分区 | `linux17` 192 GiB | **`linux` = LBA 90504..123871226 = 472.19 GiB
 
 ### 3.2 最小 Debian 用户态（无桌面）——细化到命令
 
-> **✅ 2026-11-18：下面这套已落成脚本，不要手跑** —— `device/scripts/rootfs-minbase-build.sh`（需 root；`--dry-run` 可先看计划，`--background` 自分离 + `/tmp/elden-minbase-build.log`）。
+> **✅ 2026-11-18：下面这套已落成脚本，不要手跑** —— `distro/scripts/rootfs-minbase-build.sh`（需 root；`--dry-run` 可先看计划，`--background` 自分离 + `/tmp/elden-minbase-build.log`）。
 > 内部 = `rootfs/debian/build-rootfs.sh` 的最小档（`APTLIST=apt-list-min.txt` `SUITE=trixie` `SKIP_DESKTOP=1` `GATE_MIN=1` `ROOTSPEC=LABEL=linux` `IMG_MIB=6144`）。
 > 实测：debootstrap+qemu 约 15 min、160 包、根 2.0 G、1510 个 `.ko`、15 项门禁全绿、`mke2fs -d` 出 6 GiB 镜像。
 > 两个坑：① 门禁取样模块不能写死 `ath12k.ko`（vk189/vk192 里是 built-in ⇒ 已改动态取 .ko）；② 必须真 root（`sudo`）——`proot`+`fakeroot` 路线已实测失败（`base-passwd` 处 signal 11 + `libfakeroot payload not recognized`）。

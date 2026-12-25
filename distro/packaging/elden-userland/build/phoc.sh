@@ -24,9 +24,9 @@ REPO=$(repo_root)
 VER=${VER:-0.59~rc1}
 DEBVER=${DEBVER:-0.59~rc1-1}
 WRAPMODE=${WRAPMODE:-nodownload}
-BUILD=$REPO/scripts/build-phoc-arm64.sh
-INSTALL=$REPO/scripts/phoc-install.sh
-SOURCES="patches/phoc-syncobj-20261111/ patches/phoc-osk-versiongate-20261111/"
+BUILD=$REPO/../phosh/scripts/build-phoc-arm64.sh
+INSTALL=$REPO/../phosh/scripts/phoc-install.sh
+SOURCES="../phosh/patches/phoc-syncobj-20261111/ ../phosh/patches/phoc-osk-versiongate-20261111/"
 
 need_file "$BUILD" || exit 1
 need_file "$INSTALL" || exit 1
@@ -34,7 +34,7 @@ for d in $SOURCES; do need_file "$REPO/$d" || exit 1; done
 
 note "phoc $VER；构建脚本 $BUILD"
 note "补丁源: $SOURCES"
-note "产物: $REPO/out/phoc-syncobj-arm64-<日期>/phoc-${VER}-syncobj-osk"
+note "产物: $(device_root)/out/phoc-syncobj-arm64-<日期>/phoc-${VER}-syncobj-osk"
 note "上机钉住: $INSTALL --install <产物>（dpkg-divert + apt-mark hold，见 PITFALLS #654）"
 
 # 产物命名与 build-phoc-arm64.sh 的 OUTTAG 逻辑一致：有额外补丁 ⇒ syncobj-osk
@@ -43,7 +43,7 @@ TAG=syncobj-osk
 run env VER="$VER" DEBVER="$DEBVER" WRAPMODE="$WRAPMODE" bash "$BUILD"
 
 if [ "$DRY_RUN" = 0 ]; then
-	OUT=$(ls -d "$REPO"/out/phoc-syncobj-arm64-* 2>/dev/null | tail -1)
+	OUT=$(ls -d "$(device_root)"/out/phoc-syncobj-arm64-* 2>/dev/null | tail -1)
 	if [ -n "$OUT" ] && [ -f "$OUT/phoc-${VER}-${TAG}" ]; then
 		printf '[run] sha256sum %s\n' "$OUT/phoc-${VER}-${TAG}"
 		sha256sum "$OUT/phoc-${VER}-${TAG}"

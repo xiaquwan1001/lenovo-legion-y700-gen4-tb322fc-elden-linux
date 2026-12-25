@@ -61,7 +61,7 @@ timeout -k 10 1800 ~/edl/qdl/build/qdl sha256 0/73277435+12582912
 
 **B. 更干净：主机侧重建当前基线 rootfs**
 
-- 入口 `rootfs/debian/build-rootfs.sh`（默认 `SUITE=sid`，最小档口径见 `device/scripts/rootfs-minbase-build.sh`），先确认 `rootfs/debian/stage.sh` / 模块树 / apt 源前置；主机磁盘可用 67 GiB 足够（rootfs 目标 ~15–20 GiB）。
+- 入口 `rootfs/debian/build-rootfs.sh`（默认 `SUITE=sid`，最小档口径见 `distro/scripts/rootfs-minbase-build.sh`），先确认 `rootfs/debian/stage.sh` / 模块树 / apt 源前置；主机磁盘可用 67 GiB 足够（rootfs 目标 ~15–20 GiB）。
 - 输出 ext4 或 tar；ext4 走 EDL `qdl write 0/73277435`，tar 需主机侧做成 ext4 再写。好处：模块树/固件/包与 vk212 + 当前桌面基线同源，避免旧 minbase 的 UTS/包代差。
 
 ### S4 写 boot_b（vk212）
@@ -87,7 +87,7 @@ timeout -k 5 60 fastboot -s $SN --set-active=b
 ### S6 收敛到标准 Linux（先网络，再基线，再桌面）
 
 1. 主机侧 `sudo scripts/ncm-host-up.sh` + NAT/DNS；设备侧确认 `usb0-host-route` 自愈路由。
-2. `device/scripts/mobian-daily-baseline.sh`：P0/P1 日用包 + sudo/NOPASSWD、locale、CJK 字体、输入法、zram 等配置。
+2. `distro/scripts/mobian-daily-baseline.sh`：P0/P1 日用包 + sudo/NOPASSWD、locale、CJK 字体、输入法、zram 等配置。
 3. `phosh/scripts/deploy-desktop-shell.sh`：装并启用 `udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stevia libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland`，落 greetd/phoc/phosh 会话与返回关窗链。
 4. GPU：Mesa 26.1.6 / 自编 Adreno 830 件（`waydroid/scripts/mesa-deploy.sh` / `scripts/install-mesa-a830.sh`）；否则 trixie Mesa 25.0.7 不认 830。
 5. 项目 overlay/自编件：`packaging/elden-userland`（phosh-mobile-settings、stevia、camera/audio/haptic/sensor 等）；自编件替换发行版同名包必须 `dpkg-divert` + `apt-mark hold`（`scripts/phoc-install.sh`，PITFALLS #654）。
@@ -96,7 +96,7 @@ timeout -k 5 60 fastboot -s $SN --set-active=b
 ### S7 验收
 
 - `phosh/scripts/deploy-desktop-shell.sh --check` → MISS=0
-- `device/scripts/mobian-daily-baseline.sh --check` → MISS=0
+- `distro/scripts/mobian-daily-baseline.sh --check` → MISS=0
 - `device/scripts/zero-to-desktop-check.sh`（S5–S12 一条命令）
 - `device/scripts/device-regression.sh --quick` → 目标 **8P/0F/2S**
 - `scripts/doctor/43-desktop-baseline.py` → FAIL=0；`scripts/check-doctor.sh` → FAIL=0

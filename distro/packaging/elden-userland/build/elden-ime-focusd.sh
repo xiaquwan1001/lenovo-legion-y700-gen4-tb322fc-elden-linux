@@ -12,10 +12,10 @@ set -euo pipefail
 . "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 parse_args "$@"
 REPO=$(repo_root)
-SRCDIR=patches-userland/zh-ime
+SRCDIR=../ime/patches/zh-ime
 CHROOT_DIR=${CHROOT_DIR:-/opt/elden/arm64-sid}
 MIRROR=${MIRROR:-https://mirrors.ustc.edu.cn/debian}
-OUT=$REPO/out/ime-host
+OUT=$(device_root)/out/ime-host
 
 need_file "$REPO/$SRCDIR/elden-ime-focusd.c"
 need_file "$REPO/$SRCDIR/build-elden-ime.sh"

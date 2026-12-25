@@ -11,10 +11,10 @@ set -euo pipefail
 parse_args "$@"
 REPO=$(repo_root)
 
-need_file "$REPO/scripts/elden-hapticd.c"
-need_file "$REPO/scripts/build-hapticd.sh"
+need_file "$REPO/../kernel/haptics/scripts/elden-hapticd.c"
+need_file "$REPO/../kernel/haptics/scripts/build-hapticd.sh"
 need aarch64-linux-gnu-gcc gcc-aarch64-linux-gnu
 
 note "产物 out/hapticd/elden-hapticd（aarch64 static，Alpine/Debian 通吃）"
-run bash "$REPO/scripts/build-hapticd.sh"
+run bash "$REPO/../kernel/haptics/scripts/build-hapticd.sh"
 finish elden-hapticd

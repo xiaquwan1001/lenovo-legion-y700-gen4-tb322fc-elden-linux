@@ -12,10 +12,10 @@ set -euo pipefail
 parse_args "$@"
 REPO=$(repo_root)
 
-need_file "$REPO/scripts/eldroid-sensord.c"
-need_file "$REPO/scripts/build-sensord.sh"
+need_file "$REPO/../kernel/sensors/scripts/eldroid-sensord.c"
+need_file "$REPO/../kernel/sensors/scripts/build-sensord.sh"
 need aarch64-linux-gnu-gcc gcc-aarch64-linux-gnu
 
 note "产物 out/sensord/eldroid-sensord（aarch64 static）+ -host（本机）"
-run bash "$REPO/scripts/build-sensord.sh"
+run bash "$REPO/../kernel/sensors/scripts/build-sensord.sh"
 finish eldroid-sensord

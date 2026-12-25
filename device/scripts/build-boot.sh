@@ -55,9 +55,9 @@ done
 bash "$ROOT/kernel/build/scripts/assert-kernel-sane.sh" "$KERNEL" || { echo "== 打包中止：内核未通过身份闸门 =="; exit 1; }
 
 # --- 最小 initramfs（fallback）-----------------------------------------
-# 唯一实现见 device/scripts/build-initramfs.sh（可复现 + 内嵌 /init 校验 + applet 合法性）。
+# 唯一实现见 distro/scripts/build-initramfs.sh（可复现 + 内嵌 /init 校验 + applet 合法性）。
 # 这里不再重复逻辑，避免两份实现漂移（PITFALLS #109 同类教训）。
-bash "$ROOT/device/scripts/build-initramfs.sh" slim
+bash "$ROOT/distro/scripts/build-initramfs.sh" slim
 
 # --- 选择 ramdisk -------------------------------------------------------
 # 显式优先：RAMDISK=/path/to.cpio.gz 覆盖一切（可复现构建要求记录到 manifest）。
@@ -71,7 +71,7 @@ elif [ "${RAMDISK_KIND:-rootfs}" = busybox ]; then
 	RAMDISK="$OUT/initramfs-slim.cpio.gz"
 elif [ "${RAMDISK_KIND:-rootfs}" = full ]; then
 	RAMDISK="$OUT/initramfs-full-elden.cpio.gz"
-	[ -e "$RAMDISK" ] || { echo "缺 $RAMDISK，先跑 device/scripts/build-initramfs.sh full" >&2; exit 1; }
+	[ -e "$RAMDISK" ] || { echo "缺 $RAMDISK，先跑 distro/scripts/build-initramfs.sh full" >&2; exit 1; }
 else
 	RAMDISK=""
 	for c in "$OUT/rootfs-overlaid-camera.cpio.gz" "$OUT/rootfs-overlaid.cpio.gz" "$OUT/rootfs.cpio.gz" "$OUT/rootfs-vk11.cpio.gz"; do

@@ -27,14 +27,16 @@
 #   G 单元启用状态 / H 单元依赖名可解析 / I 磁盘根 /init 工具链（防「root 被判不完整」）
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../.." && pwd)
+REPO=$(cd "$HERE/../../.." && pwd)
+ROOT=$REPO/distro
+DEVROOT=$REPO/device
 CHROOT=${CHROOT:-/opt/elden/arm64-sid}            # 依赖闭包模拟根（minbase，含 build-essential）
 # PKGROOT = 「包自带的二进制」去哪查：chroot 是依赖模拟根，**不含** greetd/qbootctl 这些
 # 只在目标根里才有的包；真正的 833 包完整根在 /opt/elden/mobian-rootfs（T18 产物）。
 PKGROOT=${PKGROOT:-/opt/elden/mobian-rootfs}
 [ -d "$PKGROOT" ] || PKGROOT=$CHROOT
-STAGE=${STAGE:-$ROOT/out/stage-debian}
-MODSTAGE=${MODSTAGE:-$ROOT/out/modstage-vk163}
+STAGE=${STAGE:-$DEVROOT/out/stage-debian}
+MODSTAGE=${MODSTAGE:-$DEVROOT/out/modstage-vk163}
 UNITS=$ROOT/packaging/elden-userland/out/units/systemd
 HOOKS=$ROOT/packaging/elden-userland/hooks
 OVERRIDES=$HERE/overrides.tsv                        # 有意改写的 MANIFEST 路径（见文件头）
@@ -59,12 +61,12 @@ die()  { printf 'FATAL  %s\n' "$*" >&2; exit 1; }
 # ---------------------------------------------------------------- 选版本/UTS
 UTS=${UTS:-$(ls -1 "$MODSTAGE/lib/modules" 2>/dev/null | head -1)}
 [ -n "${UTS:-}" ] || die "找不到模块树：$MODSTAGE/lib/modules/*（先跑 scripts/build-kernel.sh / modules_install）"
-DEB=${DEB:-$(ls -1t "$ROOT"/out/debian/elden-firmware_*.deb 2>/dev/null | head -1)}
+DEB=${DEB:-$(ls -1t "$DEVROOT"/out/debian/elden-firmware_*.deb 2>/dev/null | head -1)}
 [ -n "${DEB:-}" ] || die "找不到固件 deb：out/debian/elden-firmware_*.deb（先跑 rootfs/debian/elden-firmware/build.sh --all）"
 
-printf 'stage   : %s\n' "${STAGE#$ROOT/}"
-printf 'modules : %s\n' "${MODSTAGE#$ROOT/}/lib/modules/$UTS"
-printf 'firmware: %s\n' "${DEB#$ROOT/}"
+printf 'stage   : %s\n' "${STAGE#$DEVROOT/}"
+printf 'modules : %s\n' "${MODSTAGE#$DEVROOT/}/lib/modules/$UTS"
+printf 'firmware: %s\n' "${DEB#$DEVROOT/}"
 
 # ---------------------------------------------------------------- 组装
 if [ "$MODE" != check ]; then
@@ -587,5 +589,5 @@ else
 fi
 rm -f /tmp/stage-init-preflight.$$
 
-printf '\n==== stage: FAIL=%d WARN=%d  （产物 %s）\n' "$fail" "$warn" "${STAGE#$ROOT/}"
+printf '\n==== stage: FAIL=%d WARN=%d  （产物 %s）\n' "$fail" "$warn" "${STAGE#$DEVROOT/}"
 [ "$fail" -eq 0 ] || exit 1

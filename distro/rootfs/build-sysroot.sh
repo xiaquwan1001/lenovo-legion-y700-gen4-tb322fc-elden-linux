@@ -8,8 +8,9 @@
 set -euo pipefail
 
 # 默认路径按仓根推导（2026-11-28 修正：旧值 /home/xuqianhui1001/… 在本机不存在）
-REPO=${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
-SYSROOT=${SYSROOT:-$REPO/out/sysroot-arm64}
+REPO=${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}
+DEVROOT=$REPO/device
+SYSROOT=${SYSROOT:-$DEVROOT/out/sysroot-arm64}
 APT=$SYSROOT/.apt
 # SUITE/MIRROR 可按需换（例：在 Debian trixie 设备上取同版 dev 包）
 SUITE=${SUITE:-resolute}

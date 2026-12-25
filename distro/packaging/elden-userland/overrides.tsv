@@ -18,4 +18,4 @@
 #   recipe     : packaging/elden-userland/build/ 下的配方（可 `--dry-run` 为门禁判据）
 #   patch_dirs : 打进去的本地补丁目录（逗号分隔，相对仓库根）
 #   evidence   : 判据/证据指针
-/usr/bin/phoc	phoc	/usr/bin/phoc.dpkg-dist	yes	phoc.sh	patches/phoc-syncobj-20261111/,patches/phoc-osk-versiongate-20261111/	2026-11-13 C-U7：我们的件 6125964331… vs dpkg 原件 e561c4f5…；`wayland-info` 56→57 全局、含 wp_linux_drm_syncobj_manager_v1 v1；droidloom-wayland 0 次 bind failure。全账 reports/device-session-20261113-vk191.md 追加节 + PITFALLS #653/#654
+/usr/bin/phoc	phoc	/usr/bin/phoc.dpkg-dist	yes	phoc.sh	../phosh/patches/phoc-syncobj-20261111/,../phosh/patches/phoc-osk-versiongate-20261111/	2026-11-13 C-U7：我们的件 6125964331… vs dpkg 原件 e561c4f5…；`wayland-info` 56→57 全局、含 wp_linux_drm_syncobj_manager_v1 v1；droidloom-wayland 0 次 bind failure。全账 reports/device-session-20261113-vk191.md 追加节 + PITFALLS #653/#654

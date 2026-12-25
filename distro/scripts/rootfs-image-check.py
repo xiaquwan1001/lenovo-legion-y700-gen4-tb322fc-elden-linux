@@ -14,12 +14,12 @@
 （防止磁盘 /init 分叉成第二份 init）。
 
 用法：
-  device/scripts/rootfs-image-check.py <img>                       # 默认档 minbase（起得来）
-  device/scripts/rootfs-image-check.py <img> --profile net         # + 网络登入件（usb-gadget/udhcpd.conf）
-  device/scripts/rootfs-image-check.py <img> --require /opt/x:exec  # 追加断言（path[:exec|:dir|:any]）
-  device/scripts/rootfs-image-check.py <img> --expect-init distro/initramfs/init --strict-init
-  device/scripts/rootfs-image-check.py --selftest                  # 内置好/坏两个合成镜像自检
-  device/scripts/rootfs-image-check.py <img> --json                # 机器可读
+  distro/scripts/rootfs-image-check.py <img>                       # 默认档 minbase（起得来）
+  distro/scripts/rootfs-image-check.py <img> --profile net         # + 网络登入件（usb-gadget/udhcpd.conf）
+  distro/scripts/rootfs-image-check.py <img> --require /opt/x:exec  # 追加断言（path[:exec|:dir|:any]）
+  distro/scripts/rootfs-image-check.py <img> --expect-init distro/initramfs/init --strict-init
+  distro/scripts/rootfs-image-check.py --selftest                  # 内置好/坏两个合成镜像自检
+  distro/scripts/rootfs-image-check.py <img> --json                # 机器可读
 
 退出码：0 = 全 PASS（WARN 不阻塞）；1 = 有 FAIL；2 = 用法/环境错误。
 """

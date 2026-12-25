@@ -1,16 +1,16 @@
 #!/bin/bash
 # sysroot-add.sh — 给交叉编 sysroot 加依赖：**零 root**、闭包自动解析、版本落 lock（T47 第 2/3 步，2026-11-28）
 #
-# 取代（不是删除）`device/scripts/sysroot-add-debs.sh` 与 `droidloom/scripts/sysroot-add-droidloom-deps.sh`：
+# 取代（不是删除）`distro/scripts/sysroot-add-debs.sh` 与 `droidloom/scripts/sysroot-add-droidloom-deps.sh`：
 #   那两个走 `chroot /opt/elden/arm64-trixie && apt-get download`，因此**必须 root** ⇒ 子代理 lane 被堵
 #   （device/archive/20261219-reports-old/build-env-cross-vs-podman-20261128.md §2 的「权限」一行）。本脚本改走 `apt-get -o Dir=<sysroot>/.apt`，
 #   与 `distro/rootfs/build-sysroot.sh` 同一套机制，因此**普通用户即可**。
 #
 # 用法：
-#   bash device/scripts/sysroot-add.sh                      # 装 distro/rootfs/sysroot-trixie.pkgs 的**全量**（幂等，缺什么补什么）
-#   bash device/scripts/sysroot-add.sh --add libfoo-dev ...  # 临时补包（不写清单，只下载+解包+更新 lock）
-#   bash device/scripts/sysroot-add.sh --check               # 只读：清单包是否都在 sysroot 的 pkgconfig/dpkg 账里 + lock 一致性
-#   bash device/scripts/sysroot-add.sh --lock-only           # 只刷新 distro/rootfs/sysroot-trixie.lock，不动 sysroot
+#   bash distro/scripts/sysroot-add.sh                      # 装 distro/rootfs/sysroot-trixie.pkgs 的**全量**（幂等，缺什么补什么）
+#   bash distro/scripts/sysroot-add.sh --add libfoo-dev ...  # 临时补包（不写清单，只下载+解包+更新 lock）
+#   bash distro/scripts/sysroot-add.sh --check               # 只读：清单包是否都在 sysroot 的 pkgconfig/dpkg 账里 + lock 一致性
+#   bash distro/scripts/sysroot-add.sh --lock-only           # 只刷新 distro/rootfs/sysroot-trixie.lock，不动 sysroot
 #   环境变量：SYSROOT=（默认 device/out/sysroot-trixie-arm64） SUITE=（默认 trixie）
 #             MIRROR=（默认 http://deb.debian.org/debian） JOBS=（默认 8，下载并发）
 #
@@ -148,7 +148,7 @@ fix_symlinks() {
 write_lock() {
 	local tmp; tmp=$(mktemp)
 	{
-		echo "# trixie arm64 sysroot 版本锁（T47；由 device/scripts/sysroot-add.sh 生成，勿手改）"
+		echo "# trixie arm64 sysroot 版本锁（T47；由 distro/scripts/sysroot-add.sh 生成，勿手改）"
 		echo "# 格式：<pkg>=<version>   —— 与 <SYSROOT>/debs/<pkg>_<version>_<arm64|all>.deb 一一对应（生成路径不写死，避免跨机器噪声）"
 		# 2026-11-29 修（lane C §35 门抓到的真 bug）：原只 glob *_arm64.deb ⇒ arch:all 包
 		#   （linux-libc-dev、wayland-protocols 等 62 个）全部漏出 lock，清单覆盖判定必然红。

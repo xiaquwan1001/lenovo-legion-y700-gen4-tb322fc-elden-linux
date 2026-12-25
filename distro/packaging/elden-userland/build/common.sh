@@ -26,6 +26,7 @@ parse_args() {
 }
 
 repo_root() { cd -- "$(dirname -- "$(readlink -f "${BASH_SOURCE[1]}")")/../../.." && pwd; }
+device_root() { cd -- "$(repo_root)/../device" && pwd; }
 
 # run <cmd...> — dry-run 时只打印（带 `+` 前缀，便于复制），否则执行
 run() {

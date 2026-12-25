@@ -90,7 +90,7 @@
 
 1. 先只读复核：`device/scripts/device-ctl who` + `uname -r` + `sha256sum /dev/disk/by-partlabel/boot_b` + `systemctl --failed --no-legend | wc -l`（确认 §2 的 8 个 failed 与 root 状态未变）。
 2. **先修设备出网**（`apt` 到 `mirrors.ustc.edu.cn:80` 连接失败 = 当前收敛的最大阻塞）：查 `curl -v http://mirrors.ustc.edu.cn/...`、`ip r`、MTU（PITFALLS #49 手机热点 PMTU 黑洞）、AP 是否需认证。
-3. 网络通后按既有幂等入口收敛：`device/scripts/mobian-daily-baseline.sh`（检查/装 P0/P1）→ `bash phosh/scripts/deploy-desktop-shell.sh`（MISS→0）→ `bash device/scripts/zero-to-desktop-check.sh` → `device/scripts/device-regression.sh --quick`（目标 8P/0F/2S）+ `systemctl --failed`=0。
+3. 网络通后按既有幂等入口收敛：`distro/scripts/mobian-daily-baseline.sh`（检查/装 P0/P1）→ `bash phosh/scripts/deploy-desktop-shell.sh`（MISS→0）→ `bash device/scripts/zero-to-desktop-check.sh` → `device/scripts/device-regression.sh --quick`（目标 8P/0F/2S）+ `systemctl --failed`=0。
 4. **fork 件口径需用户裁**：历史最优的在役 5 件（phosh `elden8` / phoc r119 / stevia D5 / PMS T138）是 **trixie 期**构建，现根是 **sid**（官方 0.59.0-1 蛋已能起桌面）。是否强行 `dpkg-divert` 覆盖 fork 件（需先验依赖 ABI），还是以 sid 官方件为新基线，留给总管/用户裁决（本报告不代决）。
 5. `~/elden-cache/models/voice-20261130/` 语音模型与 `out/tools/uinput-back` 等主机资产在（`deploy` 会用到），无需重造。
 6. 新报告引用：本文件须由 `DEVICE/README.md` 或 `TASKS/README.md` 指针链过去（孤儿门 §33），由总管收口。

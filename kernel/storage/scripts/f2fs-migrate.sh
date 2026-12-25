@@ -316,7 +316,7 @@ assert any(b[0:4096]), "备份表 entries 扇区全 0"' "$WORK/gpt_before_backup
 bootimg() {
 	say "构建 elden_root=LABEL=$LABEL_NEW 的镜像（内核/DTB 逐字取自 vk152，ramdisk 用仓库 /init）"
 	[ -e "$ROOT/device/out/initramfs-full-elden.cpio.gz" ] || \
-		bash "$ROOT/device/scripts/build-initramfs.sh" full "$ROOT/device/out/rootfs-vk127.cpio.gz"
+		bash "$ROOT/distro/scripts/build-initramfs.sh" full "$ROOT/device/out/rootfs-vk127.cpio.gz"
 	local kd=${KDIR:?需显式给内核树（旧内部默认树已归档；例：KDIR=kernel/cache/build/daily）}
 	local kimg=$ROOT/device/out/.migrate-kernel.img
 	[ -e "$kimg" ] || python3 "$ROOT/device/scripts/mkbootimg.py" --unpack "$ROOT/device/out/boot-elden-vk152.img" \

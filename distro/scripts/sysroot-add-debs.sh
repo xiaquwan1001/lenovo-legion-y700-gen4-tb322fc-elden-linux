@@ -1,12 +1,12 @@
 #!/bin/bash
 # sysroot-add-debs.sh — 通用：把 trixie arm64 的 deb 解进 sysroot（供交叉编）
 #
-# 用法（需 root）：sudo bash device/scripts/sysroot-add-debs.sh <pkg> [pkg...]
+# 用法（需 root）：sudo bash distro/scripts/sysroot-add-debs.sh <pkg> [pkg...]
 #   SYSROOT=（默认 device/out/sysroot-trixie-arm64） CH=（默认 /opt/elden/arm64-trixie）
 # 幂等：dpkg -x 覆盖同名文件即可；不动 chroot 已安装状态（只 `apt-get download`）。
 # 末尾自动补 /lib/aarch64-linux-gnu 的 libc/libm/libmvec/ld 链接（trixie 的 ld script 用绝对路径）。
 #
-# ⚠️ 2026-11-28（T47 第 2 步）起**首选** `device/scripts/sysroot-add.sh`：零 root、闭包自动解析、写 lock。
+# ⚠️ 2026-11-28（T47 第 2 步）起**首选** `distro/scripts/sysroot-add.sh`：零 root、闭包自动解析、写 lock。
 #    本脚本保留是因为它走 chroot 的 apt，**能看到 arm64 发行版的包状态**（少数排查场景有用）；
 #    日常加依赖不要再用它（要 root ⇒ 子代理 lane 被堵），见 device/archive/20261219-reports-old/sysroot-t47-zeroroot-20261128.md。
 set -euo pipefail

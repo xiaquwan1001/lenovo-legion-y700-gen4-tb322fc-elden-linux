@@ -32,12 +32,15 @@
 #   * 内核/模块树 = 自编（stage-debian 带来），与 Debian 内核包无关
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../.." && pwd)
+DISTRO=$(cd "$HERE/../.." && pwd)
+ROOT_DEV=$(cd "$DISTRO/../device" && pwd)
+ROOT=$ROOT_DEV
+unset ROOT_DEV
 ROOTDIR=${ROOTDIR:-/opt/elden/mobian-rootfs}
 SUITE=${SUITE:-sid}
 MIRROR=${MIRROR:-https://mirrors.ustc.edu.cn/debian}
 STAGE=${STAGE:-$ROOT/out/stage-debian}
-APTLIST=${APTLIST:-$ROOT/rootfs/debian/apt-list.txt}
+APTLIST=${APTLIST:-$DISTRO/rootfs/debian/apt-list.txt}
 OUT=${OUT:-$ROOT/out/debian}
 # 最小档旋钮（空/0 = 老行为，桌面根）
 ROOTSPEC=${ROOTSPEC:-LABEL=linux17}          # /etc/fstab 的根设备写法（最小档/denial 新布局必须显式 LABEL=linux）

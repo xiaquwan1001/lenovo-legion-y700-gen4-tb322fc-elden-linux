@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # check-init.sh — init 单一真源 / 可运行性自检（主机侧，只读）
 #
-# 用法:  device/scripts/check-init.sh        （退出码 0=全绿，1=有 FAIL）
+# 用法:  distro/scripts/check-init.sh        （退出码 0=全绿，1=有 FAIL）
 #
 # 背景（2026-10-06 init 固化）：
 #   * 旧状态：distro/initramfs/init（boot 镜像）与 distro/rootfs/init（磁盘根）= 设备 /init
@@ -118,7 +118,7 @@ echo
 echo "== 5. initramfs 资产（内嵌 /init == 真源）=="
 _asset_check() {
 	_a=$ROOT/$1
-	[ -f "$_a" ] || { warnf "$(basename "$1") 不存在（先跑 device/scripts/build-initramfs.sh slim|full）"; return; }
+	[ -f "$_a" ] || { warnf "$(basename "$1") 不存在（先跑 distro/scripts/build-initramfs.sh slim|full）"; return; }
 	_t=/tmp/ck-init-asset.$$
 	rm -rf "$_t"; mkdir -p "$_t"
 	( cd "$_t" && gzip -dc "$_a" | cpio -idm --quiet 2>/dev/null )
@@ -132,7 +132,7 @@ _asset_check() {
 _asset_check device/out/initramfs-slim.cpio.gz
 _asset_check device/out/initramfs-full-elden.cpio.gz
 if [ "${CHECK_INIT_DEEP:-0}" = 1 ]; then
-	if bash device/scripts/build-initramfs.sh verify >/tmp/ck-init-repro.$$ 2>&1; then
+	if bash distro/scripts/build-initramfs.sh verify >/tmp/ck-init-repro.$$ 2>&1; then
 		ok "资产可复现（deep）：$(grep -c '可复现 OK' /tmp/ck-init-repro.$$) 项"
 	else
 		bad "资产不可复现（deep）：$(tail -1 /tmp/ck-init-repro.$$)"

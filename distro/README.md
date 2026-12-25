@@ -12,11 +12,9 @@
   `probe-device.sh`。
 - `packaging/elden-userland/`：发行版无关用户态固化包 —— `MANIFEST.tsv` / `files/` / `extra/` /
   `services.tsv` / `out/units/`；`files/` 为装机快照，主题目录脚本为权威改动源。
-
-## 当前边界说明
-
-- 构建/校验脚本仍在 `device/scripts/`（`build-boot.sh`、`build-initramfs.sh`、`check-init.sh`、
-  `test-init-preflight.sh`、`rootfs-minbase-build.sh`、`rootfs-image-check.py`、`sysroot-add.sh`、
-  `mobian-daily-baseline.sh` 等），路径已改指 `distro/`；后续可整批收归 `distro/scripts/`。
-- 历史文档/归档里出现旧路径 `device/rootfs/` `device/initramfs/` `device/packaging/` 均为 2026-12-25
-  前写法，等价于本目录下同名路径。
+- `scripts/`：发行版构建/校验脚本 —— `build-initramfs.sh`、`check-init.sh`、`test-init-preflight.sh`、
+  `rootfs-minbase-build.sh`、`rootfs-image-check.py`、`sysroot-add.sh`、`sysroot-add-debs.sh`、
+  `mobian-daily-baseline.sh`、`clean-mobian-rootfs-20261219.sh`。
+- 设备控制/刷写脚本（如 `build-boot.sh`、`deploy-tablet-devenv.sh`、`serial-*`）仍在 `device/scripts/`。
+- 历史文档/归档里出现旧路径 `device/rootfs/` `device/initramfs/` `device/packaging/` 与
+  `device/scripts/<上述发行版脚本>` 均为 2026-12-25 前写法，分别等价于本目录下同名路径。

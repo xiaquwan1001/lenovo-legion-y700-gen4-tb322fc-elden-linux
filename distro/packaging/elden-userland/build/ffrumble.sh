@@ -12,11 +12,11 @@ set -euo pipefail
 parse_args "$@"
 REPO=$(repo_root)
 
-need_file "$REPO/scripts/ffrumble.c"
-need_file "$REPO/scripts/build-ffrumble.sh"
+need_file "$REPO/../gaming/scripts/ffrumble.c"
+need_file "$REPO/../gaming/scripts/build-ffrumble.sh"
 need aarch64-linux-gnu-gcc gcc-aarch64-linux-gnu
 
 note "产物 out/ffrumble/ffrumble（aarch64 static）+ out/ffrumble/ffrumble-host（本机自测）"
-run bash "$REPO/scripts/build-ffrumble.sh"
-[ "$DRY_RUN" = 1 ] || run bash "$REPO/packaging/elden-userland/sources/ffrumble/check-abi.sh" "$REPO/out/ffrumble/ffrumble"
+run bash "$REPO/../gaming/scripts/build-ffrumble.sh"
+[ "$DRY_RUN" = 1 ] || run bash "$REPO/packaging/elden-userland/sources/ffrumble/check-abi.sh" "$(device_root)/out/ffrumble/ffrumble"
 finish ffrumble

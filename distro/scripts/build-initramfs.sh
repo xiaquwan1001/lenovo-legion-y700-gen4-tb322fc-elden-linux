@@ -2,20 +2,20 @@
 # build-initramfs.sh — 可复现地构建 initramfs 资产（唯一真源 = distro/initramfs/init）
 #
 # 用法：
-#   device/scripts/build-initramfs.sh slim
+#   distro/scripts/build-initramfs.sh slim
 #       → device/out/initramfs-slim.cpio.gz
 #         最小 busybox root，只够 switch_root；**无 /lib/firmware**，
 #         仅用于纯 RAM 研究。切勿用它做驱动/DTS 验证（vk60 的教训：内置探针
 #         在 RAM 阶段 -ENOENT 且不重试 ⇒ 外设全废，属 C 层干扰）。
 #
-#   device/scripts/build-initramfs.sh full [BASE]
+#   distro/scripts/build-initramfs.sh full [BASE]
 #       → device/out/initramfs-full-elden.cpio.gz
 #         含 /lib/firmware 的完整 ramdisk，**只把 /init 换成唯一真源**。
 #         这是驱动/DTS 版本验证的标准载具：内核与 DTB 之外无 C 层变量。
 #         BASE 可为 boot.img（自动解包取 ramdisk）或 .cpio.gz；缺省
 #         device/out/boot-elden-vk61.img（已验证可启动）。
 #
-#   device/scripts/build-initramfs.sh verify
+#   distro/scripts/build-initramfs.sh verify
 #       重建并与现有资产比 sha（可复现性门），并校验内嵌 /init == 真源。
 #
 # 可复现三要素（缺一不可，2026-10-06 实测）：mtime 钉到 SOURCE_DATE_EPOCH +

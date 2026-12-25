@@ -28,15 +28,16 @@
 #   D 解包到临时目录后再跑一遍 A（防止"文件在暂存树里但没进包"）
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../../.." && pwd)
+REPO=$(cd "$HERE/../../../.." && pwd)
+ROOT=$REPO/device
 OUT=${OUT:-$ROOT/out/debian}
 STAGE=${STAGE:-$OUT/firmware-root}
 DEV=${DEV:-root@192.168.7.1}
 SRC=${SRC:-}                       # 留空 = 用设备
 VERSION=${VERSION:-1.0~$(date -u +%Y%m%d)}
 PKG=elden-firmware
-DTS="$ROOT/build/vk151/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts"
-DTSI="$ROOT/build/vk151/arch/arm64/boot/dts/qcom/sm8750.dtsi"
+DTS="$REPO/build/vk151/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts"
+DTSI="$REPO/build/vk151/arch/arm64/boot/dts/qcom/sm8750.dtsi"
 DTS_ONLY=0
 REQUIRED_FW_TSV="$HERE/required-firmware.tsv"   # 本机固件能力集合 SSOT（清单格式见文件头注释）
 A2_STATUS=ok                                     # ok | skip（skip 不计为通过，也不 FAIL）
@@ -245,10 +246,10 @@ resolve_kdir() { # A2 内核树解析：显式 KDIR= → build/daily → 最新 
 	local d best="" bt=0 t
 	if [ -n "${KDIR:-}" ]; then
 		KDIR_RESOLVED=$KDIR
-	elif [ -e "$ROOT/build/daily/.git" ]; then
-		KDIR_RESOLVED="$ROOT/build/daily"
+	elif [ -e "$REPO/build/daily/.git" ]; then
+		KDIR_RESOLVED="$REPO/build/daily"
 	else
-		for d in "$ROOT"/build/*/; do
+		for d in "$REPO"/build/*/; do
 			[ -e "$d.config" ] || continue
 			t=$(stat -c %Y "$d.config" 2>/dev/null) || t=0
 			if [ "$t" -gt "$bt" ]; then bt=$t; best=$d; fi

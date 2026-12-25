@@ -43,11 +43,11 @@ for a in "${ARGS[@]:-}"; do
 	esac
 done
 REPO=$(repo_root)
-SRC=$REPO/patches-userland/waydroid-sensord-udp
+SRC=$REPO/../waydroid/patches/waydroid-sensord-udp
 CHROOT_DIR=${CHROOT_DIR:-/opt/elden/arm64-sid}
 ALPINE_DIR=${ALPINE_DIR:-/opt/elden/arm64-alpine}
 MIRROR=${MIRROR:-https://mirrors.ustc.edu.cn/debian}
-OUT=$REPO/out/sensord-host
+OUT=$(device_root)/out/sensord-host
 
 need_file "$SRC/Makefile"
 need_file "$SRC/service.cpp"

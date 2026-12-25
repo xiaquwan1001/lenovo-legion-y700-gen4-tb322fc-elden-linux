@@ -30,10 +30,11 @@ set -uo pipefail
 
 HERE=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 REPO=$(cd -- "$HERE/../.." && pwd)
+DEVROOT=$(cd -- "$REPO/../device" && pwd)
 OFFLINE=0
 SSH_TARGET=${SSH_TARGET:-root@192.168.7.1}
 LOCAL_ROOT=${LOCAL_ROOT:-}
-STAGE=${STAGE:-$REPO/out/stage-debian}
+STAGE=${STAGE:-$DEVROOT/out/stage-debian}
 [ -d "$STAGE" ] || STAGE=
 REBUILD_ONLY=0   # 0=不跑 H；1=只跑 H（--rebuildable）；2=H+H2（--rebuild）
 for a in "$@"; do
@@ -113,8 +114,13 @@ section_rebuild() {
 
     # H4. 已产出件 sha 对照（参考项，不算 FAIL）
     local rel=""
-    if [ "$art" != "-" ] && [ -f "$REPO/$art" ]; then
-      local got; got=$(sha256sum "$REPO/$art" | cut -d' ' -f1)
+    local art_path=""
+    if [ "$art" != "-" ]; then
+      [ -f "$DEVROOT/$art" ] && art_path="$DEVROOT/$art"
+      [ -z "$art_path" ] && [ -f "$REPO/$art" ] && art_path="$REPO/$art"
+    fi
+    if [ -n "$art_path" ]; then
+      local got; got=$(sha256sum "$art_path" | cut -d' ' -f1)
       if [ "$got" = "$sha" ]; then rel=identical; n_art_same=$((n_art_same + 1))
       else rel=diff; n_art_diff=$((n_art_diff + 1)); fi
     else
@@ -177,7 +183,8 @@ section_rebuild() {
         dst2=$(awk -F'\t' -v r="$r.sh" '$2==r{print $1}' "$HERE/build/artifacts.tsv")
         art2=$(awk -F'\t' -v r="$r.sh" '$2==r{print $3}' "$HERE/build/artifacts.tsv")
         sha2=$(awk -F'\t' -v d="$dst2" '$1==d{print $3}' "$HERE/MANIFEST.tsv")
-        got2=$(sha256sum "$REPO/$art2" 2>/dev/null | cut -d' ' -f1)
+        got2=$(sha256sum "$DEVROOT/$art2" 2>/dev/null | cut -d' ' -f1)
+        [ -n "$got2" ] || got2=$(sha256sum "$REPO/$art2" 2>/dev/null | cut -d' ' -f1)
         if [ -z "$got2" ]; then fail "$r: 构建成功但无产物 $art2"
         elif [ "$got2" = "$sha2" ]; then ok "$r: 重建产物与 MANIFEST 逐字一致（${got2:0:16}…）"
         else warn "$r: 重建产物 sha 与清单不同（重建 ${got2:0:12}… / 清单 ${sha2:0:12}…）⇒ 功能等价口径"; fi
@@ -502,7 +509,7 @@ fi
 # ---------------------------------------------------------------- G. 第 4 处真源
 sec "G. rootfs/build-rootfs.sh 白名单 ⊆ MANIFEST（防第 4 处漂移）"
 list=$(awk '/^for s in /{flag=1} flag{sub(/\\$/,""); printf "%s ", $0} /do$/{if(flag){exit}}' \
-         "$REPO/rootfs/build-rootfs.sh" 2>/dev/null | sed 's/^for s in //; s/ do$//')
+         "$REPO/rootfs/debian/build-rootfs.sh" 2>/dev/null | sed 's/^for s in //; s/ do$//')
 if [ -z "$list" ]; then
   warn "未能解析 build-rootfs.sh 的 helper 白名单（脚本结构变了？）"
 else

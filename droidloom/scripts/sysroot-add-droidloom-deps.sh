@@ -9,7 +9,7 @@
 # 用法（需 root）：sudo bash droidloom/scripts/sysroot-add-droidloom-deps.sh
 # 幂等：已存在的 .pc/.so 会跳过；只往 device/out/sysroot-trixie-arm64/ 里加文件。
 #
-# ⚠️ 2026-11-28（T47 第 2 步）起**首选** `device/scripts/sysroot-add.sh`：零 root、闭包自动解析、写 lock。
+# ⚠️ 2026-11-28（T47 第 2 步）起**首选** `distro/scripts/sysroot-add.sh`：零 root、闭包自动解析、写 lock。
 #    本脚本保留是因为它走 chroot 的 apt，**能看到 arm64 发行版的包状态**（少数排查场景有用）；
 #    日常加依赖不要再用它（要 root ⇒ 子代理 lane 被堵），见 device/archive/20261219-reports-old/sysroot-t47-zeroroot-20261128.md。
 set -euo pipefail

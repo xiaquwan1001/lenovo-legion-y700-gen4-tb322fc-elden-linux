@@ -185,8 +185,8 @@ ssh root@192.168.7.1 'blockdev --getsize64 /dev/sda17; resize2fs /dev/sda17; df 
 ### S10 日用基线（包 + 配置，两件套）
 
 ```sh
-bash device/scripts/mobian-daily-baseline.sh --check   # 先看缺什么
-bash device/scripts/mobian-daily-baseline.sh           # 装 P0+P1（49 包）+ 配置
+bash distro/scripts/mobian-daily-baseline.sh --check   # 先看缺什么
+bash distro/scripts/mobian-daily-baseline.sh           # 装 P0+P1（49 包）+ 配置
 ```
 - 表：`rootfs/debian/daily-baseline.tsv`（P0/P1 装、P2 只登记）；配置：`rootfs/debian/daily-baseline.sh`
   （sudo NOPASSWD / locale zh_CN / 字体 / fcitx5 unit / zram 门 / GPU devfreq）。
@@ -272,7 +272,7 @@ timeout -k 5 20 ssh -o StrictHostKeyChecking=no root@192.168.7.1 'uname -r; ps -
 # 4) 链路自检（S5–S12 一条命令：起机/显示/网络/时钟/扩容/基线/桌面/GPU，只读）
 bash device/scripts/zero-to-desktop-check.sh          # 加 --dry-run 可先看它要跑什么
 # 5) 有缺就收敛（先基线再桌面）
-bash device/scripts/mobian-daily-baseline.sh && bash phosh/scripts/deploy-desktop-shell.sh
+bash distro/scripts/mobian-daily-baseline.sh && bash phosh/scripts/deploy-desktop-shell.sh
 # 6) 截图目视（非黑底转圈 = 桌面壳活着）
 TS=$(date +%Y%m%d-%H%M%S); device/scripts/device-ctl grab "out/zero-to-desktop-$TS.png"
 #    ★grab 成功 ≠ 非黑底转圈：字节数只是代理量（黑底转圈 ~33 KB 与正常 60–97 KB 有重叠区），
@@ -303,7 +303,7 @@ TS=$(date +%Y%m%d-%H%M%S); device/scripts/device-ctl grab "out/zero-to-desktop-$
 | boot_b 件 sha | `740d431b…` | 同上；重打链对照 `out/boot-elden-test-ctrl.img` = `bdf47f5f…` |
 | 显示真因 = 缺 udev | DPU/DSI/DP/GPU 全 bound、fb0 1904×3040 | `TASKS/sessions/2026-11-19-显示修复=minbase缺udev.md` |
 | 根扩容 | 6.25 GB → 190 GiB（50593792 块） | 本会话命令输出 |
-| 日用基线 | 49 包、`MISS=21 → 1` | `device/scripts/mobian-daily-baseline.sh` 输出 |
+| 日用基线 | 49 包、`MISS=21 → 1` | `distro/scripts/mobian-daily-baseline.sh` 输出 |
 | 桌面壳 | greetd active + 3 进程 + 截图 78–141 KB | `phosh/scripts/deploy-desktop-shell.sh` 输出、`/tmp/desk-y700.png` |
 | 时钟修复 | `chronyd -q` step 18955589 s；冷起模拟通过 | `/run/time-sync.log`（tries=0 ntp_ok=0） |
 | GPU | `Adreno (TM) 830` / Mesa 26.1.6 / glmark2 2594 | `eglinfo`、`glmark2-es2-wayland` 输出 |

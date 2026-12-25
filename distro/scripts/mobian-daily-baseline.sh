@@ -7,9 +7,9 @@
 #   本脚本                              设备侧驱动：解析 tsv → apt-get → 推配置脚本并执行 → 复查
 #
 # 用法：
-#   device/scripts/mobian-daily-baseline.sh              # 真跑（装 P0+P1 并配置）
-#   device/scripts/mobian-daily-baseline.sh --check      # 只报告：缺哪些包 / 哪些配置项 MISS（不改设备）
-#   device/scripts/mobian-daily-baseline.sh --list       # 只打印将被安装的包
+#   distro/scripts/mobian-daily-baseline.sh              # 真跑（装 P0+P1 并配置）
+#   distro/scripts/mobian-daily-baseline.sh --check      # 只报告：缺哪些包 / 哪些配置项 MISS（不改设备）
+#   distro/scripts/mobian-daily-baseline.sh --list       # 只打印将被安装的包
 #
 # Env：TAB（缺省 root@192.168.7.1）、T（ssh 超时，缺省 8）
 #
