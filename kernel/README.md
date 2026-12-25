@@ -37,6 +37,7 @@ git -C build/daily format-patch -o ../../kernel/<子系统>/drafts/<系列名>/ 
 | `kernel/upstream/` + `<子系统>/drafts/` | 向上游投递过的系列备料 + 状态 | 各系列 `README`；各主题 `reports/upstream-status-*` |
 | `<子系统>/patches/kernel-history/`、`kernel/build/patches/kernel-history/` | 内核历史增量补丁集（浅克隆仓的权威文本记录） | `git log -3 -- device/docs/RESOURCES/README.md` |
 | `local/`、`dt/`、`extmod/` | 本地驱动/DT/外部模块改动 | 各目录 README（无则看补丁头） |
+| `distro/mobian/`（在顶层 `distro/`） | Mobian 下游内核打包（debian 脚手架/quilt 系列）与配方/CI 备料 | `distro/README.md` |
 | 各特性目录（`aw86927-*`、`m4-camss-*`、`gunyah/`、`phoc-*`、`waydroid-camera-*` …） | 一次性系列的备料与产物说明 | 目录内 `README` |
 | `kernel/build/patches/config-history-20261113/` | 历史 `.config` 快照归档（tar.zst + 逐件 sha） | 该目录 `README` |
 | `kernel/MODULAR-BOUNDARY.md` | 哪些驱动能 `=m`、哪些必须 `=y`、判据 | `git log -3 -- kernel/MODULAR-BOUNDARY.md` |

@@ -25,7 +25,6 @@
 - `out/`：`*.manifest` 构建身份账（其余内容不入库）。
 - `assets/`：`gpt-denial-limbus64/` canonical GPT 双表（原厂 ROM 资产目录本地 ignore）。
 - `reference/`：设备侧上游/厂商对照快照。
-- `patches/`：仅剩 `droid-juicer-elden-20261203/`（用户态补丁/备料已归各主题）。
 - `drafts/`：跨项目上游跟踪面 `freedesktop-upstream-20261221/`。
 - `out/ backup/ wt/ logs/ runs/ external/`：本地产物/备份/工作树/日志/外部软链（**不入库**）。
 

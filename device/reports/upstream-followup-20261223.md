@@ -83,7 +83,7 @@
 ## Lane E — waydroid / gaming / device 空白线候选
 
 - 清单现 16 行，topic 仅覆盖 phosh/kernel/atl/ime/droidloom，waydroid/gaming/device **0 行**；扫描 patches/drafts/reports+README 跟踪件 1666（waydroid 48 / gaming 139 / device 1479），文本 970，URL 命中 55 文件（全在 device，waydroid/gaming 0）。
-- **建议新增 watch 行 3 条（均在 device）**：① `droid-juicer-elden-46`（gitlab.com/mobian1/droid-juicer `!46`，opened 无新活动，本地 `device/patches/droid-juicer-elden-20261203/`）；② `gtk4-layer-shell-134`（github.com/wmww/gtk4-layer-shell `#134`，open 0 comments，本地补丁未入库，`device/drafts/freedesktop-upstream-20261221/gtk/INDEX.md`）；③ `pipewire-sbc-channel-mode-5659`（gitlab.freedesktop.org/pipewire/pipewire `#5659`，opened / work item，`device/drafts/freedesktop-upstream-20261221/pipewire/INDEX.md`）。
+- **建议新增 watch 行 3 条（均在 device）**：① `droid-juicer-elden-46`（gitlab.com/mobian1/droid-juicer `!46`，opened 无新活动，本地 `distro/mobian/droid-juicer-elden-20261203/`）；② `gtk4-layer-shell-134`（github.com/wmww/gtk4-layer-shell `#134`，open 0 comments，本地补丁未入库，`device/drafts/freedesktop-upstream-20261221/gtk/INDEX.md`）；③ `pipewire-sbc-channel-mode-5659`（gitlab.freedesktop.org/pipewire/pipewire `#5659`，opened / work item，`device/drafts/freedesktop-upstream-20261221/pipewire/INDEX.md`）。
 - 其他候选：`hexagonrpc#31`（open，comments 5/review 2，12-21 有新活动，但产物属 kernel topic，建议 kernel 线建行）、`audioreach-topology#99`（open 0 评论，属 kernel/audio）、`qcom-linux#61`（opened 仅提问帖，低优先/不建行）、`iio-sensor-proxy#441`（12-21 已裁定重复不投）、mobian-ci salsa fork（未推，非上游对象）、gtk-issue 草稿（NOT SENT）→ 不建行。
 - waydroid/gaming：本地件均无我方上游提交引用（仅 AOSP/外部 issue 背景），建议 0 行。
 

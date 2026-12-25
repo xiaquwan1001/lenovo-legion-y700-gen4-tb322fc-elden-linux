@@ -135,12 +135,12 @@ device/drafts/upstream/polish-pack-20261130/polish-checklist.md	device	drafts	20
 device/drafts/upstream/review-log.md	device	drafts	2026-12-23
 device/patches/README.md	device	patches	2026-12-23
 device/patches/build-deps.txt	device	patches	2026-12-23
-device/patches/droid-juicer-elden-20261203/MR-DESCRIPTION.md	device	patches	2026-12-23
-device/patches/droid-juicer-elden-20261203/README.md	device	patches	2026-12-23
-device/patches/droid-juicer-elden-20261203/lenovo,elden.toml	device	patches	2026-12-23
+distro/mobian/droid-juicer-elden-20261203/MR-DESCRIPTION.md	distro	patches	2026-12-23
+distro/mobian/droid-juicer-elden-20261203/README.md	distro	patches	2026-12-23
+distro/mobian/droid-juicer-elden-20261203/lenovo,elden.toml	distro	patches	2026-12-23
 device/patches/install-on-device.sh	device	patches	2026-12-23
-kernel/build/patches/distro/mobian-ci-20261203/0001-debian-watch-v7.x.patch	device	patches	2026-12-23
-kernel/build/patches/distro/mobian-ci-20261203/README.md	device	patches	2026-12-23
+distro/mobian/mobian-ci-20261203/0001-debian-watch-v7.x.patch	distro	patches	2026-12-23
+distro/mobian/mobian-ci-20261203/README.md	distro	patches	2026-12-23
 device/patches/withdrawn/README.md	device	patches	2026-12-23
 droidloom/drafts/droidloom-camera-stub-20261212/SENT.md	droidloom	drafts	2026-12-23
 droidloom/drafts/droidloom-camera-stub-20261212/UPSTREAM-NOTE.md	droidloom	drafts	2026-12-23
