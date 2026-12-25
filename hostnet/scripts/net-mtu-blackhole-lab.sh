@@ -17,9 +17,9 @@
 #   C  probing=1 + 默认曲线                        期望 ok  ⇒ 根治面成立
 #
 # 用法（宿主侧运行）：
-#   device/scripts/net-mtu-blackhole-lab.sh --self-test   # 纯离线（分类器/解析器/臂表，绝不连设备）
-#   device/scripts/net-mtu-blackhole-lab.sh [--run]       # 真跑（约 40 s，会建/删设备上的 mtulab-* netns）
-#   device/scripts/net-mtu-blackhole-lab.sh --keep        # 跑完保留 netns（排障用；默认 teardown）
+#   hostnet/scripts/net-mtu-blackhole-lab.sh --self-test   # 纯离线（分类器/解析器/臂表，绝不连设备）
+#   hostnet/scripts/net-mtu-blackhole-lab.sh [--run]       # 真跑（约 40 s，会建/删设备上的 mtulab-* netns）
+#   hostnet/scripts/net-mtu-blackhole-lab.sh --keep        # 跑完保留 netns（排障用；默认 teardown）
 #
 # 产物：device/out/net-mtu-lab-<ts>/{setup.txt,arm-A.log,arm-B.log,arm-C.log,arms.tsv,lab.log}
 # 退出码：0 = 三臂读数与预期一致；1 = 读数不符/实验失败；2 = 用法错；3 = 前置缺失（设备不可达等）

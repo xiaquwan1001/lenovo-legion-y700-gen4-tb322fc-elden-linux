@@ -1,7 +1,7 @@
 #!/bin/bash
 # Configure the host side of the TB322FC USB-NCM link (tablet is 192.168.7.1).
 # Run once per tablet boot (the NCM iface re-enumerates and loses its addrs):
-#   sudo bash device/scripts/elden-net.sh
+#   sudo bash hostnet/scripts/elden-net.sh
 set -e
 IF=${IF:-$(ip -br link | awk '/enx/{print $1; exit}')}
 HOST_IP=${HOST_IP:-192.168.7.2}

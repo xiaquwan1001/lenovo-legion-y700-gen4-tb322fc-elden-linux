@@ -10,17 +10,17 @@
 # 自己写 python 中继会间歇丢 TLS 首包（实测 6 连里挂 2–3 发），别回头用。
 #
 # 用法：
-#   device/scripts/host-net-proxy.sh            # 起（幂等；已在跑/被 systemd 接管只报告）
-#   device/scripts/host-net-proxy.sh --check    # 只检查；退出码 = 问题数
-#   device/scripts/host-net-proxy.sh --stop     # 停临时进程（不动 systemd unit）
-#   device/scripts/host-net-proxy.sh --foreground       # 给 systemd unit 用：前台 exec，不 fork/不写 pidfile
-#   device/scripts/host-net-proxy.sh --wait-upstream N  # 等 127.0.0.1:$UPSTREAM_PORT 就绪，最多 N 秒（unit 的 ExecStartPre）
+#   hostnet/scripts/host-net-proxy.sh            # 起（幂等；已在跑/被 systemd 接管只报告）
+#   hostnet/scripts/host-net-proxy.sh --check    # 只检查；退出码 = 问题数
+#   hostnet/scripts/host-net-proxy.sh --stop     # 停临时进程（不动 systemd unit）
+#   hostnet/scripts/host-net-proxy.sh --foreground       # 给 systemd unit 用：前台 exec，不 fork/不写 pidfile
+#   hostnet/scripts/host-net-proxy.sh --wait-upstream N  # 等 127.0.0.1:$UPSTREAM_PORT 就绪，最多 N 秒（unit 的 ExecStartPre）
 # 环境变量：UPSTREAM_PORT（默认 7890）、EXPOSE_IP（默认 192.168.7.9）、EXPOSE_PORT（默认 7897）
 #
-# 【开机自启（推荐，取代手工启动）】—— unit 文件在仓库 scripts/systemd/ 下，
+# 【开机自启（推荐，取代手工启动）】—— unit 文件在仓库 hostnet/scripts/systemd/ 下，
 # 安装（用户级，无需 root；登录后自动起，Bettbox 后起也会自愈）：
 #   mkdir -p ~/.config/systemd/user
-#   cp device/scripts/systemd/host-net-proxy.service ~/.config/systemd/user/
+#   cp hostnet/scripts/systemd/host-net-proxy.service ~/.config/systemd/user/
 #   systemctl --user daemon-reload
 #   systemctl --user enable --now host-net-proxy.service
 #   # 可选：不登录也在后台跑（需 root 一次）  sudo loginctl enable-linger "$USER"

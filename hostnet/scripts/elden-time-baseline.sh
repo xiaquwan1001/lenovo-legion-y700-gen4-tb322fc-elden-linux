@@ -94,7 +94,7 @@ if [ "$MODE" = check ]; then
 		[ -f "$(P "$u")" ] && { UB=$u; break; }
 	done
 	if [ -z "$UB" ]; then
-		warnf "elden-time-baseline.service 未部署（配方：scp distro/rootfs/debian/units-extra/elden-time-baseline.service → /etc/systemd/system/；scp device/scripts/elden-time-baseline.sh → /usr/local/sbin/ 并 chmod 755；ln -sfn ../elden-time-baseline.service /etc/systemd/system/multi-user.target.wants/）"
+		warnf "elden-time-baseline.service 未部署（配方：scp distro/rootfs/debian/units-extra/elden-time-baseline.service → /etc/systemd/system/；scp hostnet/scripts/elden-time-baseline.sh → /usr/local/sbin/ 并 chmod 755；ln -sfn ../elden-time-baseline.service /etc/systemd/system/multi-user.target.wants/）"
 	else
 		ok "elden-time-baseline.service 在位（$UB）"
 		if [ -e "$(P /etc/systemd/system/multi-user.target.wants/elden-time-baseline.service)" ]; then

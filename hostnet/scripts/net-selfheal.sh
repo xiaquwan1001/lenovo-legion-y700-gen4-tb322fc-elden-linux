@@ -157,7 +157,7 @@ ensure_nm_dispatcher() {
 		cat >"$NM_DISPATCHER" <<-EOS
 		#!/bin/sh
 		# elden (TB322FC) — G1-39：wlan 起来/换网后重跑自愈（否则 boot 顺序会让 MTU 停在 1500）
-		# 生成者 = device/scripts/net-selfheal.sh（幂等），判据 = net-selfheal.sh --check rc=0
+		# 生成者 = hostnet/scripts/net-selfheal.sh（幂等），判据 = net-selfheal.sh --check rc=0
 		case "\$1:\$2" in
 		wlan*:up|wlan*:dhcp4-change|wlan*:connectivity-change) ;;
 		*) exit 0 ;;

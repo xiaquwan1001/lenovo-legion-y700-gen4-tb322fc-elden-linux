@@ -58,7 +58,7 @@ cmd_mirrors() {
   ip route get 202.38.95.110 | head -1
   ip route get 166.111.4.203 | head -1
   echo
-  echo "提示：这是**临时**路由，重启失效。要持久化见同目录 NET-EGRESS-PLAN 文档。"
+  echo "提示：这是**临时**路由，重启失效。要持久化见 device/archive/topics/NET-EGRESS-PLAN-2026-10-01.md。"
 }
 
 cmd_all() {

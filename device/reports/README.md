@@ -3,7 +3,7 @@
 > 索引口径：只列仍在库的顶层报告；过程性 review/round/进度汇报与过时报告已清理（git 历史可查）。
 > 证据件在 `artifacts/`、`trials/`；跨主题报告已吸收到 `Android/` `phosh/` `kernel/` 等主题。
 
-- 顶层报告：24 篇
+- 顶层报告：23 篇
 - artifacts：607 件
 - trials：30 件（仅保留 2026-12 起可追溯记录）
 
@@ -28,7 +28,6 @@
 | `selftest-flake-investigation-20261219.md` | `droidloom-cell-net.sh --selftest` 偶发红（P5/P6/R2/R3/R6）—— 根因、修复与复验 |
 | `t134-fstrim-20261216.md` | T134 ⑤ 补充单变量：`fstrim` 路径 → 硬复位判否（2026-12-16） |
 | `tablet-devenv-restore-20261219.md` | 平板开发环境（12-08/12-11 那一套）重建 —— B 块落地报告（2026-12-19） |
-| `time-baseline-captive-portal-investigation-20261219.md` | elden-time-baseline.service 阻塞 boot：机理、实测与修法调查（2026-12-20 只读） |
 | `upstream-followup-20261223.md` | 分线跟进上游动向（2026-12-23，只读） |
 | `upstream-watch-20261223.md` | upstream-watch 落地报告（2026-12-23） |
 | `upstream-watch-p3-20261223.md` | upstream-watch P3 收口报告（2026-12-23） |
