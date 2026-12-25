@@ -3,7 +3,7 @@
 #
 # ✅ 2026-12-15 r104（lane D 落实 lane C 2026-11-29 审计）：`:46` 的 `rc-update show/add` 与
 #   `/etc/init.d/elden-hapticd start`（Alpine/OpenRC 语法，Debian trixie 根恒失败）已改为
-#   `systemctl enable --now elden-hapticd`（现役 unit 见 device/rootfs/debian/stage.sh:412）。
+#   `systemctl enable --now elden-hapticd`（现役 unit 见 distro/rootfs/debian/stage.sh:412）。
 #
 # 原理
 #   容器里的 waydroid vibrator HAL（android.hardware.vibrator@1.0-service.waydroid）

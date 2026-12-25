@@ -2,11 +2,11 @@
 # openrc-enable.sh — switch the TB322FC (elden) persistent root from the ad-hoc
 # "/init starts every service by hand" model to native Alpine OpenRC.
 #
-# 适用范围（2026-12-21 头注勘误；活引用：device/packaging/elden-userland/MANIFEST.tsv:86 装
+# 适用范围（2026-12-21 头注勘误；活引用：distro/packaging/elden-userland/MANIFEST.tsv:86 装
 #   /usr/local/sbin/openrc-enable.sh、device/archive/2026-12-25-rootfs-legacy/build-rootfs.sh:76 从 device/scripts 拷入根、
-#   device/archive/2026-12-25-rootfs-legacy/persistent-overlay/restore.sh:123 调 `enable`，device/initramfs/init 与 persistent-overlay
+#   device/archive/2026-12-25-rootfs-legacy/persistent-overlay/restore.sh:123 调 `enable`，distro/initramfs/init 与 persistent-overlay
 #   的 init/README 注释引用）：Alpine/OpenRC 专用开关。
-#   现役 Debian 13 trixie 根 = systemd PID1，勿在 Debian 根运行（已列 device/rootfs/debian/debian-exclude.tsv:24
+#   现役 Debian 13 trixie 根 = systemd PID1，勿在 Debian 根运行（已列 distro/rootfs/debian/debian-exclude.tsv:24
 #   排除；历史沿革见 device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P2）。
 #
 # WHY: /init (PID1, a shell) + /usr/local/sbin/start-desktop.sh hand-start

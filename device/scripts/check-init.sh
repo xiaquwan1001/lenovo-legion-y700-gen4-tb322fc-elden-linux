@@ -4,15 +4,15 @@
 # 用法:  device/scripts/check-init.sh        （退出码 0=全绿，1=有 FAIL）
 #
 # 背景（2026-10-06 init 固化）：
-#   * 旧状态：device/initramfs/init（boot 镜像）与 device/rootfs/init（磁盘根）= 设备 /init
+#   * 旧状态：distro/initramfs/init（boot 镜像）与 distro/rootfs/init（磁盘根）= 设备 /init
 #     三者分叉；磁盘 /init 还是 scripts/patch-init-*.sh 用 awk 原地拼出来的。
-#   * 新状态：device/initramfs/init 为唯一真源，build-rootfs.sh / build-boot.sh 都从
+#   * 新状态：distro/initramfs/init 为唯一真源，build-rootfs.sh / build-boot.sh 都从
 #     它生成；patch-init-*.sh 已退休。本脚本防止再次分叉。
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$PWD
-INIT=device/initramfs/init
-APPLETS=device/initramfs/busybox-applets.txt
+INIT=distro/initramfs/init
+APPLETS=distro/initramfs/busybox-applets.txt
 
 fail=0
 ok()   { printf '  [ok]   %s\n' "$1"; }
@@ -25,17 +25,17 @@ echo "== check-init — $ROOT =="
 echo
 echo "== 1. 单一真源 =="
 [ -f "$INIT" ] && ok "$INIT 存在" || bad "$INIT 缺失"
-if [ -e device/rootfs/init ]; then
-	bad "device/rootfs/init 仍存在（第二份 init）；它应由 build-rootfs.sh 从 $INIT 生成"
+if [ -e distro/rootfs/init ]; then
+	bad "distro/rootfs/init 仍存在（第二份 init）；它应由 build-rootfs.sh 从 $INIT 生成"
 else
-	ok "device/rootfs/init 已退休（无第二份）"
+	ok "distro/rootfs/init 已退休（无第二份）"
 fi
 if compgen -G 'device/scripts/patch-init-*.sh' >/dev/null; then
 	bad "device/scripts/patch-init-*.sh 仍存在（awk 打补丁时代残留）"
 else
 	ok "patch-init-*.sh 已全部退休"
 fi
-if grep -q 'initramfs/init' device/rootfs/debian/build-rootfs.sh; then
+if grep -q 'initramfs/init' distro/rootfs/debian/build-rootfs.sh; then
 	ok "rootfs/debian/build-rootfs.sh 从 $INIT 安装 /init"
 else
 	bad "rootfs/debian/build-rootfs.sh 未指向 initramfs/init"
@@ -49,14 +49,14 @@ if command -v dash >/dev/null 2>&1; then
 else
 	warnf "无 dash，跳过 POSIX 语法检查"
 fi
-if [ -x "$ROOT/device/initramfs/busybox" ]; then
-	if "$ROOT/device/initramfs/busybox" sh -n "$INIT" 2>/dev/null; then
+if [ -x "$ROOT/distro/initramfs/busybox" ]; then
+	if "$ROOT/distro/initramfs/busybox" sh -n "$INIT" 2>/dev/null; then
 		ok "busybox ash -n 通过"
 	else
 		bad "busybox ash -n 失败"
 	fi
 else
-	warnf "无 device/initramfs/busybox，跳过 ash 语法检查"
+	warnf "无 distro/initramfs/busybox，跳过 ash 语法检查"
 fi
 
 # ---------------------------------------------------------- 3. applet 覆盖
@@ -81,12 +81,12 @@ if [ -f "$APPLETS" ]; then
 		bad "无 findfs 也无 blkid：LABEL/UUID 根解析会失败"
 	fi
 	# 名单必须与真实 busybox 一致（2026-10-06 发现旧名单含假的 blkid/mountpoint）
-	if command -v qemu-aarch64 >/dev/null 2>&1 && [ -x "$ROOT/device/initramfs/busybox" ]; then
-		qemu-aarch64 "$ROOT/device/initramfs/busybox" --list 2>/dev/null | LC_ALL=C sort -u > /tmp/ck-init-applets.$$
+	if command -v qemu-aarch64 >/dev/null 2>&1 && [ -x "$ROOT/distro/initramfs/busybox" ]; then
+		qemu-aarch64 "$ROOT/distro/initramfs/busybox" --list 2>/dev/null | LC_ALL=C sort -u > /tmp/ck-init-applets.$$
 		if diff -q /tmp/ck-init-applets.$$ "$APPLETS" >/dev/null 2>&1; then
 			ok "busybox-applets.txt 与实际二进制 --list 一致（$(wc -l < "$APPLETS") 项）"
 		else
-			bad "busybox-applets.txt 与二进制 --list 不一致（跑 qemu-aarch64 device/initramfs/busybox --list | sort -u 重建）"
+			bad "busybox-applets.txt 与二进制 --list 不一致（跑 qemu-aarch64 distro/initramfs/busybox --list | sort -u 重建）"
 		fi
 		rm -f /tmp/ck-init-applets.$$
 	else

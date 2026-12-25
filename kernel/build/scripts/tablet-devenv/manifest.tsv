@@ -24,7 +24,7 @@ ssh-known-user	A	file	/home/xuqianhui1001/.ssh/known_hosts:600	1001 known_hosts�
 ssh-authkeys-root	A	unit	authkeys_root	/root/.ssh/authorized_keys 未被动过（入站授权）
 ssh-authkeys-user	A	unit	authkeys_user	1001 authorized_keys 未被动过（入站授权）
 
-# --- B6 统一 env（POSIX sh；真源在 device/packaging/elden-userland/extra/etc/profile.d/） ---
+# --- B6 统一 env（POSIX sh；真源在 distro/packaging/elden-userland/extra/etc/profile.d/） ---
 profile-elden-dev	A	unit	profile_elden_dev	/etc/profile.d/elden-dev.sh 在 + sh -n rc=0 + source 后 PATH 含 $HOME/.local/bin
 profile-zz-proxy	A	unit	profile_zz_proxy	/etc/profile.d/zz-proxy.sh 在 + sh -n rc=0（7890 不通时不 export）
 profile-zz-fnm	A	unit	profile_zz_fnm	/etc/profile.d/zz-fnm.sh 在 + sh -n rc=0（fnm 未装时 no-op）

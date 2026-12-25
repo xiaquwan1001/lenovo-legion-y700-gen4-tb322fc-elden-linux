@@ -15,7 +15,7 @@
 #
 # The charger is re-detected on every (re)plug and the limit resets, so poll and
 # re-apply.  Started by systemd `charge-watch.service`（sources
-# device/packaging/elden-userland/services.tsv；deploy gate = deploy-desktop-shell.sh §17）.
+# distro/packaging/elden-userland/services.tsv；deploy gate = deploy-desktop-shell.sh §17）.
 #
 # 用法：charge-watch.sh            # 常驻（unit 用）
 #       charge-watch.sh --check    # 一次性报告；online 但 ICL<500 mA ⇒ rc=1

@@ -58,8 +58,8 @@ put_file() { # put_file <src> <dst> <mode> [owner]
 		|| { echo "put_file: put 失败 $1 -> $2（具体原因见上一行 device-ctl stderr）" >&2; return 1; }
 	return 0
 }
-SESS_USER=$ROOT/device/packaging/elden-userland/files/usr/local/sbin/elden-session-user
-ENSURE_USER=$ROOT/device/rootfs/debian/ensure-desktop-user.sh
+SESS_USER=$ROOT/distro/packaging/elden-userland/files/usr/local/sbin/elden-session-user
+ENSURE_USER=$ROOT/distro/rootfs/debian/ensure-desktop-user.sh
 PKGS="udev phosh phoc greetd seatd gnome-session-bin phosh-osk-stevia libglib2.0-bin gnome-settings-daemon upower dbus-x11 xwayland" # xwayland: 2026-11-30 加入（PITFALLS #787：自编 phoc 的 Xwayland 基线依赖，不该靠临时装）
 # 2026-12-07：OSK 件 phosh-osk-stub → phosh-osk-stevia（phosh 0.59 栈改名；#682 的事故语义不变 =
 # 「没有 OSK 会话总线必黑底转圈」，设备现态 `phosh-osk-stevia 0.59.0-1`，`phosh-osk-stub` 不在位）
@@ -180,7 +180,7 @@ else
 fi
 
 echo "== 4b) 时间同步脚本（RTC 写不了 ⇒ 每次冷起都要补时钟）=="
-TSYNC=$ROOT/device/packaging/elden-userland/files/usr/local/sbin/time-sync.sh
+TSYNC=$ROOT/distro/packaging/elden-userland/files/usr/local/sbin/time-sync.sh
 if [ -f "$TSYNC" ]; then
 	if [ "$("${SSH[@]}" 'sha256sum /usr/local/sbin/time-sync.sh 2>/dev/null | cut -d" " -f1')" = "$(sha256sum "$TSYNC" | cut -d' ' -f1)" ]; then
 		ok "time-sync.sh 与仓内一致"
@@ -456,7 +456,7 @@ fi
 echo "== 12) T9 资源采样器（重启根必丢：脚本 + timer + /var/lib/elden，2026-11-21 实测） =="
 # 为什么在本脚本里：T9 = 「同一设备同一软件跨 suspend 周期」的资源趋势采样（用户 2026-11-13 口径，
 # 不追精密电流）。它由 kernel/power/scripts/suspend-resource-sample.sh + 两枚手写单元
-# （device/rootfs/debian/units-extra/elden-resource-sample.{service,timer}）组成，**都不是包**：
+# （distro/rootfs/debian/units-extra/elden-resource-sample.{service,timer}）组成，**都不是包**：
 # 11-19 重建根后脚本/单元/数据目录三样全无 ⇒ 设备上"没有数据"被读成"还没到下结论的时候"。
 # 判据四件：脚本在且与仓内逐字节相同 + timer enabled + timer active + TSV ≥1 行（含表头）。
 T9_TSV=/var/lib/elden/suspend-resource.tsv
@@ -475,8 +475,8 @@ elif [ "$MODE" = check ]; then
 	no "T9 采样器未就绪（缺件数=$T9_STATE，脚本 sha 设备=${T9_SHA_DEV:-无} 仓内=${T9_SHA_LOCAL:-无}）"
 else
 	timeout -k 3 60 scp "$ROOT/kernel/power/scripts/suspend-resource-sample.sh" "$TAB:/usr/local/sbin/suspend-resource-sample.sh" >/dev/null 2>&1 || true
-	timeout -k 3 60 scp "$ROOT/device/rootfs/debian/units-extra/elden-resource-sample.service" \
-		"$ROOT/device/rootfs/debian/units-extra/elden-resource-sample.timer" "$TAB:/etc/systemd/system/" >/dev/null 2>&1 || true
+	timeout -k 3 60 scp "$ROOT/distro/rootfs/debian/units-extra/elden-resource-sample.service" \
+		"$ROOT/distro/rootfs/debian/units-extra/elden-resource-sample.timer" "$TAB:/etc/systemd/system/" >/dev/null 2>&1 || true
 	"${SSH[@]}" 'set -e
 chmod 755 /usr/local/sbin/suspend-resource-sample.sh
 mkdir -p /var/lib/elden
@@ -501,7 +501,7 @@ echo "== 13) A/B 槽自动 mark-successful（重启体检；不置位 ~7 次重�
 # 为什么在本脚本里：SUCCESSFUL 位不置 ⇒ ABL 每次启动扣 tries_remaining，扣到 0 把槽标
 # UNBOOTABLE，设备停在 fastboot（#181），11-20 的「重启又回 fastboot」正是这条（#697）。
 # 件 = Android/scripts/fix-ab-mark-successful.sh（运行期 `--mark-once`，读回校验、不吞错）
-#      + device/rootfs/debian/units-extra/ab-mark-successful.service（oneshot，Authored 走 /bin/sh 前缀）。
+#      + distro/rootfs/debian/units-extra/ab-mark-successful.service（oneshot，Authored 走 /bin/sh 前缀）。
 # 判据五件（--check 只读）：脚本在且 sha 与仓内一致 / 单元在 / is-enabled=enabled /
 #   上一次 Result≠failed / 当前 active 槽 `qbootctl -n` = marked successful。
 # 与 distro 的 qbootctl.service 关系：同语义另一份实现，两者幂等（本单元先只读、已成功零写盘）。
@@ -523,7 +523,7 @@ elif [ "$MODE" = check ]; then
 else
 	_abc_rc=0
 	put_file "$ROOT/Android/scripts/fix-ab-mark-successful.sh" /usr/local/sbin/ab-mark-successful 755 || { _abc_rc=1; no "§13 put 失败（脚本 sha 未对齐/0 字节；设备旧件未被破坏）"; }
-	put_file "$ROOT/device/rootfs/debian/units-extra/ab-mark-successful.service" /etc/systemd/system/ab-mark-successful.service 644 || { _abc_rc=1; no "§13 put 失败（unit 未落，后续 enable 一步全不做）"; }
+	put_file "$ROOT/distro/rootfs/debian/units-extra/ab-mark-successful.service" /etc/systemd/system/ab-mark-successful.service 644 || { _abc_rc=1; no "§13 put 失败（unit 未落，后续 enable 一步全不做）"; }
 	if [ "$_abc_rc" != 0 ]; then
 		no "A/B mark-successful 落件失败（put 未通过 ⇒ 不 chmod / 不 daemon-reload / 不 enable）"
 	else
@@ -757,7 +757,7 @@ fi
 #   ③ 应用 import 得动 GTK4 + Adw（缺 gir1.2-gtk-4.0 / gir1.2-adw-1 时界面起不来，且报错只在 stderr）
 #   ⚠ 2026-12-01：本节的 .desktop（D18 v0）已 `NoDisplay=true`（网格入口让给 §23 的 v1：两代同 Name=键盘设置），
 #   **件仍必须在位**（判据①不看可见性），可见性由 §23 ⑤ 断言。
-KS_DIR=$ROOT/device/packaging/elden-userland/files
+KS_DIR=$ROOT/distro/packaging/elden-userland/files
 KS_APP_SHA=$(sha256sum "$KS_DIR/usr/local/bin/elden-keyboard-settings" 2>/dev/null | awk '{print $1}')
 _ks_bad=$("${SSH[@]}" 'for f in /usr/local/bin/elden-keyboard-settings /usr/local/sbin/elden-keyboard-apply /usr/share/applications/elden-keyboard-settings.desktop /etc/elden-keyboard.conf; do [ -e "$f" ] || echo "MISS $f"; done; command -v python3 >/dev/null || echo "MISS python3"' 2>/dev/null || true)
 _ks_sha=$("${SSH[@]}" 'sha256sum /usr/local/bin/elden-keyboard-settings 2>/dev/null | awk "{print \$1}"' 2>/dev/null || true)
@@ -799,7 +799,7 @@ CW_DEV=/usr/local/sbin/charge-watch.sh
 CICL_DEV=/usr/local/sbin/charge-icl-fix.sh
 CWRULE=/etc/udev/rules.d/90-elden-charge.rules
 CW_SHA=$(sha256sum "$ROOT/kernel/power/scripts/charge-watch.sh" | awk '{print $1}')
-CICL_SHA=$(sha256sum "$ROOT/device/rootfs/debian/usr-local-sbin/charge-icl-fix.sh" | awk '{print $1}')
+CICL_SHA=$(sha256sum "$ROOT/distro/rootfs/debian/usr-local-sbin/charge-icl-fix.sh" | awk '{print $1}')
 echo "== 17) 充电链（#734：charge-watch + udev 事件路，缺一即净放电）=="
 _cw_sha=$("${SSH[@]}" "sha256sum $CW_DEV 2>/dev/null | awk '{print \$1}'" 2>/dev/null || true)
 _cicl_sha=$("${SSH[@]}" "sha256sum $CICL_DEV 2>/dev/null | awk '{print \$1}'" 2>/dev/null || true)
@@ -826,16 +826,16 @@ else
 			"${SSH[@]}" "chmod 755 $CW_DEV" && { fix "已更新 charge-watch.sh"; need_restart=1; } || no "更新 charge-watch.sh 失败"
 	fi
 	if [ "$_cicl_sha" != "$CICL_SHA" ]; then
-		"${SCP[@]}" "$ROOT/device/rootfs/debian/usr-local-sbin/charge-icl-fix.sh" "$TAB:$CICL_DEV" && \
+		"${SCP[@]}" "$ROOT/distro/rootfs/debian/usr-local-sbin/charge-icl-fix.sh" "$TAB:$CICL_DEV" && \
 			"${SSH[@]}" "chmod 755 $CICL_DEV" && fix "已更新 charge-icl-fix.sh" || no "更新 charge-icl-fix.sh 失败"
 	fi
 	if [ "$_rule" != yes ]; then
 		"${SSH[@]}" 'mkdir -p /etc/udev/rules.d' &&
-			"${SCP[@]}" "$ROOT/device/rootfs/debian/udev/90-elden-charge.rules" "$TAB:$CWRULE" &&
+			"${SCP[@]}" "$ROOT/distro/rootfs/debian/udev/90-elden-charge.rules" "$TAB:$CWRULE" &&
 			"${SSH[@]}" 'udevadm control --reload-rules >/dev/null 2>&1 || true' &&
-			fix "已装 udev 规则 $CWRULE（源 device/rootfs/debian/udev/）并 reload" || no "装 udev 规则失败"
+			fix "已装 udev 规则 $CWRULE（源 distro/rootfs/debian/udev/）并 reload" || no "装 udev 规则失败"
 	fi
-	"${SSH[@]}" 'install -m 644 /dev/stdin /etc/systemd/system/charge-watch.service' <"$ROOT/device/packaging/elden-userland/out/units/systemd/charge-watch.service" &&
+	"${SSH[@]}" 'install -m 644 /dev/stdin /etc/systemd/system/charge-watch.service' <"$ROOT/distro/packaging/elden-userland/out/units/systemd/charge-watch.service" &&
 		"${SSH[@]}" 'systemctl daemon-reload; systemctl enable charge-watch.service >/dev/null 2>&1; systemctl restart charge-watch.service' &&
 		fix "charge-watch.service 已装/启用/重启（含洼地保护版）" || no "装/启用 charge-watch.service 失败"
 	[ "$need_restart" = 0 ] || fix "（脚本已更新，服务已随上面 restart 生效）"
@@ -857,7 +857,7 @@ fi
 #   2026-11-26 它是**手工 additive 装到设备**的：仓内唯一源件是 kernel/power/scripts/wake-screen.sh，
 #   两个 unit **从未进仓** ⇒ 重建根后通道静默消失，而 deploy 门一路 ok。
 # 本节把两个 unit 的逐字节内容收进本脚本（口径同 §15 的 WM_CLOSE_SH：仓内即 SSOT，
-#   `grep -rn elden-wake device/packaging/` 为空 = packaging 里根本没有它），判据才能拿 sha 直接比。
+#   `grep -rn elden-wake distro/packaging/` 为空 = packaging 里根本没有它），判据才能拿 sha 直接比。
 # 四件判据（缺一即 MISS）：
 #   ① 两个 unit 在设备上且 sha 与本脚本 heredoc 渲染出的**逐字节相同**（防半装/手改）
 #   ② `systemctl is-enabled elden-wake.path` = enabled（重开机能自动回来）
@@ -953,12 +953,12 @@ fi
 # 19) 传感器出数后再起 iio-sensor-proxy（D16 开机竞态；2026-11-27 vk197 实测）
 # 背景：`iio-sensor-proxy`(3.9 ssc) 先于 hexagonrpcd 的 SSC attach 起来 ⇒ HasAccelerometer
 #   恒 false；手工 `systemctl restart iio-sensor-proxy` 才三属性 true。固化件 =
-#   `device/rootfs/debian/units-extra/elden-sensorproxy-sync.service` +
-#   `device/packaging/elden-userland/files/usr/local/sbin/elden-sensorproxy-sync.sh`。
+#   `distro/rootfs/debian/units-extra/elden-sensorproxy-sync.service` +
+#   `distro/packaging/elden-userland/files/usr/local/sbin/elden-sensorproxy-sync.sh`。
 # 判据四件：脚本 sha 与仓内一致 / unit sha 与 units-extra 一致 / unit enabled / 三属性 true。
 echo "== 19) 传感器出数后同步代理（elden-sensorproxy-sync）=="
-SPS_SCRIPT=$ROOT/device/packaging/elden-userland/files/usr/local/sbin/elden-sensorproxy-sync.sh
-SPS_UNIT=$ROOT/device/rootfs/debian/units-extra/elden-sensorproxy-sync.service
+SPS_SCRIPT=$ROOT/distro/packaging/elden-userland/files/usr/local/sbin/elden-sensorproxy-sync.sh
+SPS_UNIT=$ROOT/distro/rootfs/debian/units-extra/elden-sensorproxy-sync.service
 SPS_DST=/usr/local/sbin/elden-sensorproxy-sync.sh
 SPS_UNIT_DST=/etc/systemd/system/elden-sensorproxy-sync.service
 for _f in "$SPS_SCRIPT" "$SPS_UNIT"; do
@@ -1027,7 +1027,7 @@ fi
 #   判据五件：unit 与仓内逐字节一致 / Type=simple / RestartPreventExitStatus 含 4 / SubState=running 且 NRestarts=0 /
 #   本 boot 无 "Could not attach to FastRPC node"。
 echo "== 20) 传感器 FastRPC 服务不重启-loop（elden-sensorspd，#772）=="
-SSD_UNIT=$ROOT/device/packaging/elden-userland/files/etc/systemd/system/elden-sensorspd.service
+SSD_UNIT=$ROOT/distro/packaging/elden-userland/files/etc/systemd/system/elden-sensorspd.service
 SSD_DST=/etc/systemd/system/elden-sensorspd.service
 if [ -f "$SSD_UNIT" ]; then
 	SSD_SHA=$(sha256sum "$SSD_UNIT" | cut -d' ' -f1)
@@ -1070,9 +1070,9 @@ fi
 #   MIME 默认处理器 = apk-install.desktop / 工具 --self-test 在设备上仍绿（纯本地，不联网）。
 echo "== 21) 双击 .apk 图形入口（apk-install-gui + MIME 关联，#T51）=="
 APK_TOOL_SRC=$ROOT/device/scripts/tools/apk-install/apk_install.py
-APK_GUI_SRC=$ROOT/device/packaging/elden-userland/files/usr/local/bin/apk-install-gui
-APK_DESK_SRC=$ROOT/device/packaging/elden-userland/files/usr/share/applications/apk-install.desktop
-APK_MGR_SRC=$ROOT/device/packaging/elden-userland/files/usr/share/applications/apk-manager.desktop
+APK_GUI_SRC=$ROOT/distro/packaging/elden-userland/files/usr/local/bin/apk-install-gui
+APK_DESK_SRC=$ROOT/distro/packaging/elden-userland/files/usr/share/applications/apk-install.desktop
+APK_MGR_SRC=$ROOT/distro/packaging/elden-userland/files/usr/share/applications/apk-manager.desktop
 APK_TOOL_DST=/usr/lib/elden/apk-install/apk_install.py
 APK_GUI_DST=/usr/local/bin/apk-install-gui
 APK_DESK_DST=/usr/share/applications/apk-install.desktop
@@ -1123,8 +1123,8 @@ fi
 #   判据四件：两件源文件在 + sha 与仓内一致 / .desktop 通过 desktop-file-validate（主机侧）/
 #   设备上 --selftest 绿（RESULT PASS）/ 不碰 phosh/OSK（本节零依赖改它们）。
 echo "== 22) 语音输入一键入口（elden-voice-input + .desktop）=="
-VI_BIN_SRC=$ROOT/device/packaging/elden-userland/extra/usr/local/bin/elden-voice-input
-VI_DESK_SRC=$ROOT/device/packaging/elden-userland/extra/usr/share/applications/elden-voice-input.desktop
+VI_BIN_SRC=$ROOT/distro/packaging/elden-userland/extra/usr/local/bin/elden-voice-input
+VI_DESK_SRC=$ROOT/distro/packaging/elden-userland/extra/usr/share/applications/elden-voice-input.desktop
 VI_BIN_DST=/usr/local/bin/elden-voice-input
 VI_DESK_DST=/usr/share/applications/elden-voice-input.desktop
 if [ -f "$VI_BIN_SRC" ] && [ -f "$VI_DESK_SRC" ]; then
@@ -1211,8 +1211,8 @@ kbd_grid_verdict() {
 #   ⑤ 应用网格里「键盘设置」**可见**条目恰好 1 个且可见条目 Name= 不撞（2026-12-01 加，见下方
 #      kbd-grid-dedup 段：D18 v0/v1 两代 .desktop 同 Name，v0 已置 NoDisplay=true）。
 echo "== 23) 自研「键盘设置」GUI（elden-kbd-settings，D18 v1）=="
-KBD_SRC=$ROOT/device/packaging/elden-userland/extra/usr/local/bin/elden-kbd-settings
-KBD_DESK_SRC=$ROOT/device/packaging/elden-userland/extra/usr/share/applications/elden-kbd-settings.desktop
+KBD_SRC=$ROOT/distro/packaging/elden-userland/extra/usr/local/bin/elden-kbd-settings
+KBD_DESK_SRC=$ROOT/distro/packaging/elden-userland/extra/usr/share/applications/elden-kbd-settings.desktop
 KBD_DST=/usr/local/bin/elden-kbd-settings
 KBD_DESK_DST=/usr/local/share/applications/elden-kbd-settings.desktop
 if [ -f "$KBD_SRC" ] && [ -f "$KBD_DESK_SRC" ]; then
@@ -1327,8 +1327,8 @@ echo "== 25) 语音链（Stevia 语音键 → elden-vosk-bridge → whisper，T5
 #   2026-11-30 三处设备侧手工改动必须能重放：① 桥件（段内 partial + 可 kill 子进程 + 默认 min(8,cpu) 线程）
 #   ② user unit（ELDEN_VOSK_PARTIAL=1 / PARTIAL_MODEL=base-q8_0 / ELDEN_VOSK_MODEL=small-q8_0 / PARTIAL_INTERVAL=1.2）
 #   ③ 三个模型件（终稿 small-q8_0、partial base-q8_0、对照 base-q5_1）—— 模型大件不进仓，只校验 sha。
-VB_SRC=$ROOT/device/packaging/elden-userland/extra/usr/local/bin/elden-vosk-bridge
-VU_SRC=$ROOT/device/packaging/elden-userland/extra/usr/lib/systemd/user/elden-vosk-bridge.service
+VB_SRC=$ROOT/distro/packaging/elden-userland/extra/usr/local/bin/elden-vosk-bridge
+VU_SRC=$ROOT/distro/packaging/elden-userland/extra/usr/lib/systemd/user/elden-vosk-bridge.service
 VB_DST=/usr/local/bin/elden-vosk-bridge
 VU_DST=/usr/lib/systemd/user/elden-vosk-bridge.service
 VMD=/var/lib/elden/voice
@@ -1587,7 +1587,7 @@ echo "== 27) audio share 客户端常驻 + wireplumber 冷起自愈四件（清�
 # 本节只**调用既有幂等入口**（不复制它们的逻辑）：
 #   · device/scripts/as-client-deploy.sh          —— 10 项体检（--check）/ 建 deb + dpkg -i + 写 config + enable 起服务
 #   · kernel/audio/scripts/deploy-wireplumber-alsa-wait.sh —— 四件落位 + enable（--verify-only 自带判据）
-# 不写死 `~/forks` 路径：建件真源回落规则在 as-client-deploy.sh 里（现役真源 = device/rootfs/debian/audio-share/），
+# 不写死 `~/forks` 路径：建件真源回落规则在 as-client-deploy.sh 里（现役真源 = distro/rootfs/debian/audio-share/），
 # 可用 AS_DEB=<deb> / FORK_DIR=<fork> 覆盖。
 AS_DEPLOY=$ROOT/device/scripts/as-client-deploy.sh
 AS_HEAL_DEPLOY=$ROOT/kernel/audio/scripts/deploy-wireplumber-alsa-wait.sh
@@ -1623,7 +1623,7 @@ else
 		[ "${_as2:-0}" -eq 0 ] && fix "audio-share 客户端已装回（as-client-deploy.sh；装前 $AS_MISS MISS 归 0）" \
 			|| no "装回后仍有 ${_as2:-?} MISS（/tmp/dds-as-deploy.log）"
 	else
-		no "as-client-deploy.sh 失败（/tmp/dds-as-deploy.log；建件真源缺就查 device/rootfs/debian/audio-share/ 或用 FORK_DIR=/AS_DEB= 覆盖）"
+		no "as-client-deploy.sh 失败（/tmp/dds-as-deploy.log；建件真源缺就查 distro/rootfs/debian/audio-share/ 或用 FORK_DIR=/AS_DEB= 覆盖）"
 	fi
 	if [ "$AS_HEAL_MISS" -ne 0 ] || [ "$AS_HEAL_EN" != enabled ]; then
 		if bash "$AS_HEAL_DEPLOY" >/tmp/dds-as-selfheal.log 2>&1; then

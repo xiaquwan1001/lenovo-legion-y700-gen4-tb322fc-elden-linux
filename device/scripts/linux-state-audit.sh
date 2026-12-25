@@ -147,7 +147,7 @@ GN=$(ls -t device/out/grub-arm64-*/grubaa64*.efi device/out/grub-*/grubaa64*.efi
 
 sec "F. rootfs 源件"
 # 库里没有全量 rootfs 归档 ⇒ F 项的备份实质 = 设备 linux17 分区本体（见文档 §2 F 行 / §3 S3 路径 a）
-if [ -d rootfs ]; then emit rootfs-overlay OK "device/rootfs/（$(size_h rootfs)，仅 overlay 骨架，≠ 全量 rootfs）"; else emit rootfs-overlay WARN "无 device/rootfs/"; cnt WARN; fi
+if [ -d distro/rootfs ]; then emit rootfs-overlay OK "distro/rootfs/（$(size_h distro/rootfs)，仅 overlay 骨架，≠ 全量 rootfs）"; else emit rootfs-overlay WARN "无 distro/rootfs/"; cnt WARN; fi
 emit rootfs-全量 WARN "库里无全量 rootfs 归档 ⇒ 依赖设备 linux17 本体 + LBA 台账（§3 S3a）"; cnt WARN
 MT=$(ls -t device/out/modules-*.tar.gz 2>/dev/null | head -1)
 [ -n "$MT" ] && emit modules OK "$MT ($(size_h "$MT"))" || { emit modules WARN "无 device/out/modules-*.tar.gz"; cnt WARN; }

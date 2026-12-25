@@ -1,5 +1,5 @@
 #!/bin/sh
-# test-init-preflight.sh — `device/initramfs/init` 的 preflight 回归测试（免 root、离线）
+# test-init-preflight.sh — `distro/initramfs/init` 的 preflight 回归测试（免 root、离线）
 #
 # 为什么需要：2026-10-26 M6 事故里，Debian 根的 `/init` 在 **preflight 第一屏**
 # 就把自己判成「根不完整」→ rescue shell（PID 1 无 tty ⇒ 全静默，看起来像挂死）。
@@ -7,7 +7,7 @@
 # 只装 `/bin/busybox`、不装 applet 链接。见
 # `device/archive/20261219-reports-old/m6-switch-root-breakpoint-resolved-20261026.md`。
 #
-# 做法：从 `device/initramfs/init` 里**逐字抽出** preflight 段（awk 定位，不复制逻辑），
+# 做法：从 `distro/initramfs/init` 里**逐字抽出** preflight 段（awk 定位，不复制逻辑），
 # 在受限 PATH 的沙箱里跑 4 个用例。任何一条不符即 rc=1。
 #
 # 用例：
@@ -18,7 +18,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
-INIT_SCRIPT=$ROOT/device/initramfs/init
+INIT_SCRIPT=$ROOT/distro/initramfs/init
 [ -f "$INIT_SCRIPT" ] || { echo "缺 $INIT_SCRIPT" >&2; exit 1; }
 
 pass=0; fail=0

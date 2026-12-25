@@ -51,7 +51,7 @@
 #   STEVIA_A11Y=auto|enabled      设备上 phosh-osk-stevia 是否注册了 AT-SPI（现值需现读，见报告 §2）；
 #                                 非 enabled ⇒ keypad 判不了 ⇒ SKIP
 #   OSK_FLOWS_TARGET=<设备路径>    靶子件在设备上的路径（默认 /usr/local/bin/elden-osk-flow-target）
-#   OSK_FLOWS_TARGET_SRC=<本地路径> 靶子源件（默认 device/packaging/elden-userland/files/usr/local/bin/…）
+#   OSK_FLOWS_TARGET_SRC=<本地路径> 靶子源件（默认 distro/packaging/elden-userland/files/usr/local/bin/…）
 #   OSK_FLOWS_AUTO_INSTALL=1      靶子缺失时用 device-ctl put 自动装（默认 0 ⇒ SKIP 并打印装它的命令）
 #   OSK_FLOWS_OUT=<dir>           日志根（默认 device/out/osk-flows）
 #   OSK_FLOWS_SELFTEST=<path>     自检脚本（默认 phosh/scripts/osk-flows-selftest.sh）
@@ -73,7 +73,7 @@ DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
 PROBE=${ATSPI_PROBE:-$ROOT/phosh/scripts/atspi-probe.sh}
 POPUP_PROBE=${POPUP_PROBE:-$ROOT/ime/patches/phoc-ime-popup-20261129/probe/popup-probe}
 TARGET_DEV=${OSK_FLOWS_TARGET:-/usr/local/bin/elden-osk-flow-target}
-TARGET_SRC=${OSK_FLOWS_TARGET_SRC:-$ROOT/device/packaging/elden-userland/files/usr/local/bin/elden-osk-flow-target}
+TARGET_SRC=${OSK_FLOWS_TARGET_SRC:-$ROOT/distro/packaging/elden-userland/files/usr/local/bin/elden-osk-flow-target}
 STEVIA_A11Y=${STEVIA_A11Y:-auto}
 RUNROOT=${OSK_FLOWS_OUT:-$ROOT/device/out/osk-flows}
 TARGET_MIN_BYTES=${OSK_FLOWS_TARGET_MIN_BYTES:-2000}

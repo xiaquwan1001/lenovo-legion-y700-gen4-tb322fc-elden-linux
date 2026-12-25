@@ -2,7 +2,7 @@
 # 在役说明（2026-12-21 头注勘误；活引用：phosh/scripts/deploy-desktop-shell.sh:504,521 装机并校验 sha、
 #   device/scripts/slot-switch.sh:17 回 b 槽后调用、droidloom/scripts/denial-rootfs-build.sh:126 装机）：
 #   本脚本现役。Debian 13 trixie（systemd PID1）根走 `--install` + `--mark-once`，由
-#   device/rootfs/debian/units-extra/ab-mark-successful.service 调用（见下方 2026-11-22 重写段）。
+#   distro/rootfs/debian/units-extra/ab-mark-successful.service 调用（见下方 2026-11-22 重写段）。
 #   `--alpine-install` 分支是 Alpine/OpenRC 历史路径（/etc/init.d/qbootctl + rc-update/rc-service）；
 #   现役 Debian 根无 apk/OpenRC，勿在 Debian 根跑该分支（槽标记由上述 systemd 单元或 distro
 #   qbootctl.service 负责；见 PITFALLS #126 与 device/archive/20261219-reports-old/script-cleanup-audit-20261112.md P1）。
@@ -20,7 +20,7 @@
 #
 # 2026-11-22 重写（现役根是 Debian/systemd，不是 Alpine/OpenRC）：
 #   · 运行期逻辑收进本脚本的 `--mark-once`（被 systemd 单元
-#     device/rootfs/debian/units-extra/ab-mark-successful.service 调用），单元本身不再内联
+#     distro/rootfs/debian/units-extra/ab-mark-successful.service 调用），单元本身不再内联
 #     `/bin/sh -c '…'`（旧版把 sed 正则 + python3 调用塞进 ExecStart 的引号层里，
 #     既无法 `systemd-analyze verify` 细看，也把错误全吞在 `|| true` 后面）。
 #   · 槽位判据改为 **`qbootctl -a` 的 active 槽**。旧版读 /proc/cmdline 的

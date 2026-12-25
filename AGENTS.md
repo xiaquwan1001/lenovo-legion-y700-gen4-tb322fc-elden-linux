@@ -1,11 +1,12 @@
 ## 仓库布局（按主题分仓，2026-12-21）
 
-根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `device/` `kernel/` `uefi/` `Android/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/` `upstream/`。
+根目录只保留 `README.md` 与 `AGENTS.md`；其余全部按主题放入 `distro/` `device/` `kernel/` `uefi/` `Android/` `phosh/` `droidloom/` `waydroid/` `atl/` `ime/` `gaming/` `upstream/`。
 每个主题内约定：`patches/`（补丁与备料）、`drafts/`（草稿/上游未定稿）、`scripts/`（脚本）、`reports/`（报告）、`pitfalls/`（踩坑）、`archive/`（归档），按需另有 `versions/` `reference/`。
 
-- **设备文档**：入口 `git ls-files 'device/docs/*'`（设备/分区/槽位、资源、上机手册）；`device/` 只留设备控制/取证/根镜像构建面，跨主题报告/脚本已归各主题。
+- **设备文档**：入口 `git ls-files 'device/docs/*'`（设备/分区/槽位、资源、上机手册）；`device/` 只放「怎么和设备打交道」（设备控制/取证/写读/刷写），不放「设备上装什么」。
+- **发行版用户态**：`distro/`（`distro/README.md`）= 装进设备的 Linux 发行版面——`rootfs/`（根构建配方）、`initramfs/`（`init` 真源）、`packaging/elden-userland/`（用户态固化包）。
 - **上游跟进闭环**：`upstream/`（`upstream/README.md`；扫描 `upstream/scripts/upstream-watch.py`、退役棘轮 `upstream/scripts/upstream-retire-check.py`、台账 `upstream/versions/*.tsv`）。
-- **脚本落点**：通用设备/构建/刷写脚本 = `device/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`；UEFI/引导链脚本 = `uefi/scripts/`。
+- **脚本落点**：通用设备/构建/刷写脚本 = `device/scripts/`（distro 构建脚本暂留此处，待收归 `distro/scripts/`）；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`；UEFI/引导链脚本 = `uefi/scripts/`。
 - **内核补丁**：`kernel/<子系统>/patches/`（上游系列备料见 `kernel/<子系统>/drafts/`；投递规则复核 `git log -5 -- kernel/upstream/README.md`）。
 - **踩坑**：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`，索引 `git log -3 -- device/pitfalls/PITFALLS-INDEX.md`。
 - **不纳管**：构建产物/运行镜像/备份（`device/out/` `device/backup/` `device/wt/` `device/logs/` `device/runs/` `kernel/cache/` 及上游源码软链）按 `.gitignore` 排除。

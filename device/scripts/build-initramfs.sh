@@ -1,5 +1,5 @@
 #!/bin/bash
-# build-initramfs.sh — 可复现地构建 initramfs 资产（唯一真源 = device/initramfs/init）
+# build-initramfs.sh — 可复现地构建 initramfs 资产（唯一真源 = distro/initramfs/init）
 #
 # 用法：
 #   device/scripts/build-initramfs.sh slim
@@ -24,9 +24,9 @@ set -eu
 
 ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
 OUT=$ROOT/device/out
-INIT=$ROOT/device/initramfs/init
-BB=$ROOT/device/initramfs/busybox
-APPLETS=$ROOT/device/initramfs/busybox-applets.txt
+INIT=$ROOT/distro/initramfs/init
+BB=$ROOT/distro/initramfs/busybox
+APPLETS=$ROOT/distro/initramfs/busybox-applets.txt
 UNPACK=${UNPACK:-$ROOT/device/scripts/mkbootimg.py}   # 2026-10-17: 由重写的 mkbootimg --unpack 取代丢失的 tools/mkbootimg/unpack_bootimg.py
 mkdir -p "$OUT"
 
@@ -86,8 +86,8 @@ build_slim() {
 	done < "$APPLETS"
 	[ -f "$R/bin/busybox" ] && [ ! -L "$R/bin/busybox" ] || die "applet 链接近乎替换了真二进制"
 	sed 's/\r$//' "$INIT" > "$R/init"; chmod 755 "$R/init"
-	[ -f "$ROOT/device/initramfs/usb-gadget" ] && { sed 's/\r$//' "$ROOT/device/initramfs/usb-gadget" > "$R/bin/usb-gadget"; chmod 755 "$R/bin/usb-gadget"; }
-	# MARKER=1 bakes the kexec-marker sentinel (see device/initramfs/init); used by the
+	[ -f "$ROOT/distro/initramfs/usb-gadget" ] && { sed 's/\r$//' "$ROOT/distro/initramfs/usb-gadget" > "$R/bin/usb-gadget"; chmod 755 "$R/bin/usb-gadget"; }
+	# MARKER=1 bakes the kexec-marker sentinel (see distro/initramfs/init); used by the
 	# kexec survival test so the run does not rely on a custom cmdline.
 	[ "${MARKER:-0}" = 1 ] && : > "$R/etc/kexec-marker-on"
 	mknod -m 600 "$R/dev/console" c 5 1 2>/dev/null || true
@@ -122,9 +122,9 @@ build_full() {
 	# --- 同步 ramdisk 内的 usb-gadget（2026-11-13 修 B12③）------------------------
 	# 基底 ramdisk 里的 usr/local/sbin/usb-gadget 是 2026-10-26 的旧件（写死 `HA2CB1KY`），
 	# 而 init 在 switch_root 前调的就是它 ⇒ 只换 /init 不会让 SN 锚定生效。
-	# 真源 = device/initramfs/usb-gadget（运行时取 DT → cmdline androidboot.serialno → /etc/elden-serial）。
+	# 真源 = distro/initramfs/usb-gadget（运行时取 DT → cmdline androidboot.serialno → /etc/elden-serial）。
 	# 装到基底里**已存在**的那个路径（历史件在 usr/local/sbin/，新版 slim 在 bin/）。
-	GD="$ROOT/device/initramfs/usb-gadget"
+	GD="$ROOT/distro/initramfs/usb-gadget"
 	if [ -f "$GD" ]; then
 		for gp in usr/local/sbin/usb-gadget bin/usb-gadget; do
 			if [ -f "$R/root/$gp" ]; then

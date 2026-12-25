@@ -2,8 +2,8 @@
 # mobian-daily-baseline.sh — 把 Debian/Mobian 目标根补齐到「日用可用」（幂等；主机侧驱动）
 #
 # 三件套（别混）：
-#   device/rootfs/debian/daily-baseline.tsv   包清单（P0/P1 装，P2 只登记）
-#   device/rootfs/debian/daily-baseline.sh    **配置**逻辑（sudo 组/NOPASSWD、locale、IM 自启、zram 门）——构建 chroot 与设备共用同一份
+#   distro/rootfs/debian/daily-baseline.tsv   包清单（P0/P1 装，P2 只登记）
+#   distro/rootfs/debian/daily-baseline.sh    **配置**逻辑（sudo 组/NOPASSWD、locale、IM 自启、zram 门）——构建 chroot 与设备共用同一份
 #   本脚本                              设备侧驱动：解析 tsv → apt-get → 推配置脚本并执行 → 复查
 #
 # 用法：
@@ -22,8 +22,8 @@
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
-TSV=$ROOT/device/rootfs/debian/daily-baseline.tsv
-CFG=$ROOT/device/rootfs/debian/daily-baseline.sh
+TSV=$ROOT/distro/rootfs/debian/daily-baseline.tsv
+CFG=$ROOT/distro/rootfs/debian/daily-baseline.sh
 TAB=${TAB:-root@192.168.7.1}
 T=${T:-8}
 SSH=(ssh -o StrictHostKeyChecking=no -o ConnectTimeout="$T" -o ConnectionAttempts=1 -o BatchMode=yes -b 0 "$TAB")

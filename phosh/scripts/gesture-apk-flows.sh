@@ -583,7 +583,7 @@ edge_geom() {
 	esac
 }
 # visual_left_edge <transform> → 视觉左缘对应的**物理边**（L/T/R/B）
-# 与 device/packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe 的 rot_k()/dir_edge() 同一张表：
+# 与 distro/packaging/elden-userland/files/usr/local/bin/lisgd-edge-swipe 的 rot_k()/dir_edge() 同一张表：
 # k = normal 0 / 90→270 / 180→180 / 270→90；视觉左边方位角 270 ⇒ 物理边 = dir_edge((270+k)%360)。
 # transform=90（本机横屏实测值）⇒ 物理 B，与工单里「transform=90 下视觉左缘内滑 ⇒ 物理 B+DU」一致。
 visual_left_edge() {

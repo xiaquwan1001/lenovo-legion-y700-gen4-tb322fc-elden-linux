@@ -33,7 +33,7 @@ cd "$ROOT" || exit 2
 MANIFEST="$ROOT/kernel/build/scripts/tablet-devenv/manifest.tsv"
 SSHCFG_IN="$ROOT/kernel/build/scripts/tablet-devenv/device-ssh-config.in"
 GITCFG="$ROOT/kernel/build/scripts/tablet-devenv/device-gitconfig"
-EXTRA="$ROOT/device/packaging/elden-userland/extra"
+EXTRA="$ROOT/distro/packaging/elden-userland/extra"
 STAMP=$(date -u +%Y%m%d-%H%M%S)
 
 DEVUSER=${DEVUSER:-}
@@ -287,7 +287,7 @@ apply_ssh() {
 }
 
 apply_profile() {
-	step "2. B6 统一 env + 平板变体 credential helper（真源在 device/packaging/elden-userland/extra/）"
+	step "2. B6 统一 env + 平板变体 credential helper（真源在 distro/packaging/elden-userland/extra/）"
 	local f
 	for f in etc/profile.d/elden-dev.sh etc/profile.d/zz-proxy.sh etc/profile.d/zz-fnm.sh; do
 		put_keep_old "$EXTRA/$f" "/$f" 644 root:root || die "put /$f 失败"

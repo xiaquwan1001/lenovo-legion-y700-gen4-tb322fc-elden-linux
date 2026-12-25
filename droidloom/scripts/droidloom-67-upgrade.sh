@@ -99,7 +99,7 @@
 #   ⇒ 新版 recipe 新增的覆盖项（61 = `bin/installd`、`lib64/libgui.so`）永远装不上，表现为 61 档
 #   `surfaceflinger` 加载期 CANNOT LINK（b2a）。现在 apply 在「文件换完、cell 还没起」的窗口里调
 #   `$SCRIPT_DIR/droidloom-cell-override.sh --merge-recipe <recipe>`（只改数据、不重启、带备份）；
-#   recipe 物料 = `$PKG_DIR/cell-spec-arm64.json`（从源码树 device/packaging/ 拷，image 包里没有），缺件只 WARN，
+#   recipe 物料 = `$PKG_DIR/cell-spec-arm64.json`（从源码树 distro/packaging/ 拷，image 包里没有），缺件只 WARN，
 #   因为缺覆盖项会被判据 1（cell 起不来）抓住并自动回滚。CELL_OVERRIDE=0 可关（A/B 测量用）。
 # 2026-12-06 第三十五轮（#859 审计，复位根因排查的防线）：
 #   ① 设备侧单实例锁 LOCK_FILE=/run/lock/droidloom-61-upgrade.lock（flock -n）——两个升级脚本同时跑会互停/互起
@@ -373,7 +373,7 @@ merge_cell_overrides() {
     done
   fi
   if [ -z "$recipe" ] || [ ! -f "$recipe" ]; then
-    log "WARNING: 缺 recipe（$PKG_DIR/cell-spec-<arch>.json；从源码树 device/packaging/ 拷）⇒ 跳过覆盖项合并"
+    log "WARNING: 缺 recipe（$PKG_DIR/cell-spec-<arch>.json；从源码树 distro/packaging/ 拷）⇒ 跳过覆盖项合并"
     log "         缺项会用「判据 1 cell 起不来 → 自动回滚」兜住，但这不是绿"
     return 0
   fi

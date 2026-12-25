@@ -2,7 +2,7 @@
 # droidloom-61-stage.sh — 61 档升级「物料清单」的唯一入口：校验 → 生成清单 → （可选）下发设备。
 #
 # 为什么要有这个脚本（2026-12-06 第三十四轮，承接 #852 / 第三十三轮报告 §5.1）：
-#   61 的发布包 recipe（`device/packaging/cell-spec-arm64.json`，53 条 `android_file_overrides`）
+#   61 的发布包 recipe（`distro/packaging/cell-spec-arm64.json`，53 条 `android_file_overrides`）
 #   **不在** image 包里 —— 它只存在于源码树。升级脚本 `droidloom-61-upgrade.sh --apply`
 #   要靠它合并 `cell.json` 的覆盖项（`merge_cell_overrides()`）；缺件只 WARN，
 #   而缺的覆盖项正是 b2a（`bin/installd`、`lib64/libgui.so`）。所以 recipe 与合并工具

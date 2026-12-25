@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 工具说明（2026-12-21 头注勘误；活引用：device/packaging/elden-userland/files/usr/local/bin/eldroid-bootctl
+# 工具说明（2026-12-21 头注勘误；活引用：distro/packaging/elden-userland/files/usr/local/bin/eldroid-bootctl
 #   镜像副本、sources.tsv:16、tools/sync-from-device.sh:94，及 device/docs/{DEVICE,RESOURCES,RUNBOOK-BRINGUP}
 #   多篇文档）：本文件是 eldroid-bootctl 的仓内权威副本（Python 3 脚本），仍随 userland 镜像与文档引用。
 #   packaging MANIFEST.tsv 当前不装它；现役 Debian minbase 根无 python3，设备侧调用前先确认根有 python3。

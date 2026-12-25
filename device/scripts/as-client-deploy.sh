@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # as-client-deploy.sh — 把 Audio Share 的 Linux 客户端（deb 包：as-client + GUI + 图标 + user unit）装到平板
 #
-# 现状（2026-12-19）：**建件真源已收进仓内** `device/rootfs/debian/audio-share/`（= 上游 fork
+# 现状（2026-12-19）：**建件真源已收进仓内** `distro/rootfs/debian/audio-share/`（= 上游 fork
 # `xiaquwan1001/audio-share` 的 `linux-client/`，取件提交 99d206e0；12-18/19 重建根后
 # `~/forks/audio-share` 已不存在）。本脚本 = 主机交叉编 deb → 推到平板 → `dpkg -i` → 写配置 → 起 user unit。
-# 建件真源解析顺序：`$FORK_DIR/linux-client`（若在）→ 仓内 `device/rootfs/debian/audio-share/`；
+# 建件真源解析顺序：`$FORK_DIR/linux-client`（若在）→ 仓内 `distro/rootfs/debian/audio-share/`；
 # 产物 deb 落 `$AS_DIST_DIR`（默认 `<repo>/out/audio-share-dist`，已 gitignore）。
 # 也可 `AS_DEB=<现成 deb>` 直接装（不建件）。
 #
@@ -50,12 +50,12 @@ DEV_UID=${DEV_UID:-1001}
 FORK_DIR=${FORK_DIR:-$HOME/forks/audio-share}
 PKG=audio-share-client
 MODE=apply
-# 建件真源（2026-12-19）：上游 fork 优先，不在则用仓内 `device/rootfs/debian/audio-share/`（现役真源）。
+# 建件真源（2026-12-19）：上游 fork 优先，不在则用仓内 `distro/rootfs/debian/audio-share/`（现役真源）。
 SRC_DIR=""
 if [ -d "$FORK_DIR/linux-client" ]; then
 	SRC_DIR=$FORK_DIR/linux-client
-elif [ -f "$ROOT/device/rootfs/debian/audio-share/deb/build-deb.sh" ]; then
-	SRC_DIR=$ROOT/device/rootfs/debian/audio-share
+elif [ -f "$ROOT/distro/rootfs/debian/audio-share/deb/build-deb.sh" ]; then
+	SRC_DIR=$ROOT/distro/rootfs/debian/audio-share
 fi
 AS_DIST_DIR=${AS_DIST_DIR:-$ROOT/device/out/audio-share-dist}
 
@@ -112,7 +112,7 @@ if [ "$MODE" = check ]; then
 fi
 
 if [ "${SKIP_BUILD:-0}" != 1 ]; then
-	[ -n "$SRC_DIR" ] || { echo "缺建件真源：$FORK_DIR/linux-client 不在，仓内 device/rootfs/debian/audio-share/ 也没有（设 FORK_DIR=…）" >&2; exit 1; }
+	[ -n "$SRC_DIR" ] || { echo "缺建件真源：$FORK_DIR/linux-client 不在，仓内 distro/rootfs/debian/audio-share/ 也没有（设 FORK_DIR=…）" >&2; exit 1; }
 	echo "== 1) 建 deb（arm64，musl 静态 as-client + GTK GUI）from $SRC_DIR"
 	(cd "$SRC_DIR" && OUT="$AS_DIST_DIR" ./deb/build-deb.sh) | tail -3
 fi

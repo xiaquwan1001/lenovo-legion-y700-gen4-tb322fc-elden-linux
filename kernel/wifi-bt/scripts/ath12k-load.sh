@@ -1,5 +1,5 @@
 #!/bin/sh
-# 工具说明（2026-12-21 头注勘误；活引用：device/packaging/elden-userland/MANIFEST.tsv:57 仍装
+# 工具说明（2026-12-21 头注勘误；活引用：distro/packaging/elden-userland/MANIFEST.tsv:57 仍装
 #   /usr/local/sbin/ath12k-load.sh，device/docs/DEVICE/CAPABILITIES.md:82 与
 #   kernel/build/patches/config-capbatch-20261127.fragment:16 引用作 MHI 竞态兜底）：
 #   加载/重绑 ath12k（WCN7861 "Peach"）的晚启模块加载脚本，避免 built-in 在 initcall 阶段卡 /init。

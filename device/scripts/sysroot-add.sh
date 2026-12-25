@@ -4,13 +4,13 @@
 # 取代（不是删除）`device/scripts/sysroot-add-debs.sh` 与 `droidloom/scripts/sysroot-add-droidloom-deps.sh`：
 #   那两个走 `chroot /opt/elden/arm64-trixie && apt-get download`，因此**必须 root** ⇒ 子代理 lane 被堵
 #   （device/archive/20261219-reports-old/build-env-cross-vs-podman-20261128.md §2 的「权限」一行）。本脚本改走 `apt-get -o Dir=<sysroot>/.apt`，
-#   与 `device/rootfs/build-sysroot.sh` 同一套机制，因此**普通用户即可**。
+#   与 `distro/rootfs/build-sysroot.sh` 同一套机制，因此**普通用户即可**。
 #
 # 用法：
-#   bash device/scripts/sysroot-add.sh                      # 装 device/rootfs/sysroot-trixie.pkgs 的**全量**（幂等，缺什么补什么）
+#   bash device/scripts/sysroot-add.sh                      # 装 distro/rootfs/sysroot-trixie.pkgs 的**全量**（幂等，缺什么补什么）
 #   bash device/scripts/sysroot-add.sh --add libfoo-dev ...  # 临时补包（不写清单，只下载+解包+更新 lock）
 #   bash device/scripts/sysroot-add.sh --check               # 只读：清单包是否都在 sysroot 的 pkgconfig/dpkg 账里 + lock 一致性
-#   bash device/scripts/sysroot-add.sh --lock-only           # 只刷新 device/rootfs/sysroot-trixie.lock，不动 sysroot
+#   bash device/scripts/sysroot-add.sh --lock-only           # 只刷新 distro/rootfs/sysroot-trixie.lock，不动 sysroot
 #   环境变量：SYSROOT=（默认 device/out/sysroot-trixie-arm64） SUITE=（默认 trixie）
 #             MIRROR=（默认 http://deb.debian.org/debian） JOBS=（默认 8，下载并发）
 #
@@ -25,8 +25,8 @@ SYSROOT=${SYSROOT:-$REPO/device/out/sysroot-trixie-arm64}
 SUITE=${SUITE:-trixie}
 MIRROR=${MIRROR:-http://deb.debian.org/debian}
 JOBS=${JOBS:-8}
-PKGS_FILE=${PKGS_FILE:-$REPO/device/rootfs/sysroot-trixie.pkgs}
-LOCK=${LOCK:-$REPO/device/rootfs/sysroot-trixie.lock}
+PKGS_FILE=${PKGS_FILE:-$REPO/distro/rootfs/sysroot-trixie.pkgs}
+LOCK=${LOCK:-$REPO/distro/rootfs/sysroot-trixie.lock}
 APT=$SYSROOT/.apt
 
 MODE=install

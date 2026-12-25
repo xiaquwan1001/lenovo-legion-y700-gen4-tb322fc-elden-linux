@@ -10,14 +10,14 @@
   ⇒ 判据必须在**镜像**上核，而不是在 stage 目录上核。
 
 做法：只用 `debugfs -R` 读（**不 loop mount、不 sudo、不需要 root**），逐个断言必需件的
-存在性 / 类型 / 可执行位，再可选地核对 `/init` 是否仍与真源 `device/initramfs/init` 同字节
+存在性 / 类型 / 可执行位，再可选地核对 `/init` 是否仍与真源 `distro/initramfs/init` 同字节
 （防止磁盘 /init 分叉成第二份 init）。
 
 用法：
   device/scripts/rootfs-image-check.py <img>                       # 默认档 minbase（起得来）
   device/scripts/rootfs-image-check.py <img> --profile net         # + 网络登入件（usb-gadget/udhcpd.conf）
   device/scripts/rootfs-image-check.py <img> --require /opt/x:exec  # 追加断言（path[:exec|:dir|:any]）
-  device/scripts/rootfs-image-check.py <img> --expect-init device/initramfs/init --strict-init
+  device/scripts/rootfs-image-check.py <img> --expect-init distro/initramfs/init --strict-init
   device/scripts/rootfs-image-check.py --selftest                  # 内置好/坏两个合成镜像自检
   device/scripts/rootfs-image-check.py <img> --json                # 机器可读
 
@@ -153,7 +153,7 @@ def check(img, requires, expect_init=None, strict_init=False, res=None):
                             res.fail("/init != %s（%d B vs %d B）⇒ 磁盘 /init 已分叉"
                                      % (expect_init, len(a), len(b)))
                         else:
-                            res.warn("/init != %s（%d B vs %d B）—— 若是有意改的，把 device/initramfs/init 也更新"
+                            res.warn("/init != %s（%d B vs %d B）—— 若是有意改的，把 distro/initramfs/init 也更新"
                                      % (expect_init, len(a), len(b)))
     return res
 

@@ -33,7 +33,7 @@ set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 TARGET=${TARGET:-root@192.168.7.1}
 SSH_OPTS=${SSH_OPTS:--o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR}
-RULE_SRC=$ROOT/device/packaging/elden-userland/files/etc/udev/rules.d/81-libssc-elden.rules
+RULE_SRC=$ROOT/distro/packaging/elden-userland/files/etc/udev/rules.d/81-libssc-elden.rules
 PIN_FILE=/etc/apt/preferences.d/elden-iio-sensor-proxy.pref
 MODE="exec"
 FROM_DEBIAN=0

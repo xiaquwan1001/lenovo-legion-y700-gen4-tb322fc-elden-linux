@@ -1,7 +1,9 @@
 # device/ — 设备主题（设备口径、控制脚本、证据与构建面）
 
 > 2026-12-25 重整：跨主题内容已吸收回各主题目录（Android / phosh / kernel / uefi / waydroid /
-> droidloom / ime / gaming），上游跟进闭环抽到顶层 `upstream/`；本目录只保留设备自身内容。
+> droidloom / ime / gaming），上游跟进闭环抽到顶层 `upstream/`；Linux 发行版面（原
+> `rootfs/` `initramfs/` `packaging/`）抽到顶层 `distro/`。本目录只保留「怎么和设备打交道」
+> 的设备自身内容，不放「设备上装什么」。
 
 ## 目录
 
@@ -17,10 +19,6 @@
   索引 `device/pitfalls/PITFALLS-INDEX.md`。`pitfalls.db` 为本地可重建索引，不入库。
 - `reports/`：现行设备专题报告（`README.md` 索引）+ `artifacts/` 证据 + `trials/` 2026-12 起上机记录。
 - `archive/`：历史归档（旧报告/旧轮次/迁移前文档/旧 ledger/旧 rootfs 快照），默认不检索。
-- `rootfs/`：现役 Debian/Mobian 根构建面（`rootfs/debian/`、交叉编译 ini、sysroot 钉、tools）。
-- `packaging/elden-userland/`：发行版无关用户态固化包（`MANIFEST.tsv` / `files/` / `extra/` /
-  `services.tsv` / `out/units/`）；`files/` 为装机快照，主题目录脚本为权威改动源。
-- `initramfs/`：`init`（唯一真源）、`busybox`、`usb-gadget`、`probe-device.sh`。
 - `versions/`：设备级台账（`firmware-manifest.tsv`、`out-artifacts.tsv`、`lane-scope.tsv`、
   `backup-manifest.tsv`、`local-bins.tsv`、`retired-scripts.tsv` 等）。
 - `backup/`：解锁前基线证据（18 件文本，见 `backup/README.md`；其余为本机未跟踪大件）。
@@ -33,7 +31,7 @@
 
 ## 边界
 
-- 原生 Android / GPT / 槽位 / EDL 工具：`Android/`；UEFI/GRUB/引导链：`uefi/`；
+- 发行版根/initramfs/用户态包：`distro/`；原生 Android / GPT / 槽位 / EDL 工具：`Android/`；UEFI/GRUB/引导链：`uefi/`；
   内核构建与子系统脚本：`kernel/`；用户态桌面：`phosh/`；容器：`waydroid/` `droidloom/`；
   IME：`ime/`；游戏/输入：`gaming/` `atl/`；上游修复跟进与退役闭环：`upstream/`。
 - 设备现态判据 = `device/scripts/device-ctl who`；写分区/GPT/槽/固件前必须先备份现读。

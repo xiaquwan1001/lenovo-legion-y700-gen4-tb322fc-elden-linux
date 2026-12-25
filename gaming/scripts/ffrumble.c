@@ -10,7 +10,7 @@
  * `magnitude` 支持 0x 前缀；本实现**照此实现**，避免把 0x2000 解释成 8192 ms 的长振动。
  * 与设备上原二进制**接口逐字相同**（默认值 /dev/input/event2、600 ms、0xffff；
  * 输出行 `rumble ON id=%d dev=%s mag=0x%x %dms`），因此可以直接替换。
- * 原二进制源码从未入库（见 device/packaging/elden-userland/sources.tsv），本文件按用法重写。
+ * 原二进制源码从未入库（见 distro/packaging/elden-userland/sources.tsv），本文件按用法重写。
  *
  * 用法：ffrumble [dev] [ms] [magnitude]
  *   dev        默认 /dev/input/event2

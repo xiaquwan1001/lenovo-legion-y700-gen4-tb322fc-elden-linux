@@ -57,9 +57,9 @@
 /twrp/
 /y700四代工具/
 /flashing-bundle/
-/device/rootfs/alpine/
-/device/rootfs/dl/
-/device/rootfs/debs/
+/distro/rootfs/alpine/
+/distro/rootfs/dl/
+/distro/rootfs/debs/
 
 # ---- 大目录但保留少量文本 ----
 /Android/scripts/env-pass/*

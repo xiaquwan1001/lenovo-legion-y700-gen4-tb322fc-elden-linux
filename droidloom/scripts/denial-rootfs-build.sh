@@ -25,7 +25,7 @@ say() { printf '[denial-rootfs %s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 die() { printf '[denial-rootfs] FATAL %s\n' "$*" >&2; exit 1; }
 
 # chown(2) 会清掉非目录文件的 SUID/SGID 位与 security.capability（即使是 root 对同主同组 chown，
-# 2026-12-19 在设备上实测：`chown root:root` 后 4755 → 0755）。对已有 device/rootfs/overlay 做 chown 时，
+# 2026-12-19 在设备上实测：`chown root:root` 后 4755 → 0755）。对已有 distro/rootfs/overlay 做 chown 时，
 # 先快照 s 位模式与 file caps，chown 后再原样恢复。
 chown_keep_bits() {
 	local owner=$1 dir=$2 snap capsnap mode p caps line
@@ -59,15 +59,15 @@ do_build() {
 		rm -rf "$SM/lib"
 	fi
 	chown_keep_bits root:root "$SM" || die "chown stage failed"
-	# /init truth = device/initramfs/init (MANIFEST files/init is stale)
-	cp -a "$ROOT/device/initramfs/init" "$SM/init" || die "copy init failed"
+	# /init truth = distro/initramfs/init (MANIFEST files/init is stale)
+	cp -a "$ROOT/distro/initramfs/init" "$SM/init" || die "copy init failed"
 	# drop build symlink pointing at host kernel tree (fails build gate)
 	find "$SM/usr/lib/modules" -maxdepth 2 -name build -type l -delete 2>/dev/null || true
 	export SUITE=trixie MIRROR=https://mirrors.ustc.edu.cn/debian ROOTDIR=$R STAGE=$SM \
 	       APTLIST=$APTLIST ROOTSPEC=LABEL=linux SKIP_DESKTOP=0 GATE_MIN=1 OUT=$LOG_DIR \
 	       SSH_PUB=/home/xuqianhui/.ssh/id_rsa.pub
 	unset IMG_MIB
-	bash "$ROOT/device/rootfs/debian/build-rootfs.sh" --from="$from" || die "build-rootfs failed"
+	bash "$ROOT/distro/rootfs/debian/build-rootfs.sh" --from="$from" || die "build-rootfs failed"
 }
 
 do_postinstall() {
@@ -121,14 +121,14 @@ EOF
 
 	# overlay extras not copied by stage.sh
 	say "extra userland scripts/units"
-	[ -d "$REPO/device/packaging/elden-userland/extra/usr" ] && cp -a "$REPO/device/packaging/elden-userland/extra/usr/." "$R/usr/"
-	[ -d "$REPO/device/packaging/elden-userland/extra/etc" ] && cp -a "$REPO/device/packaging/elden-userland/extra/etc/." "$R/etc/"
+	[ -d "$REPO/distro/packaging/elden-userland/extra/usr" ] && cp -a "$REPO/distro/packaging/elden-userland/extra/usr/." "$R/usr/"
+	[ -d "$REPO/distro/packaging/elden-userland/extra/etc" ] && cp -a "$REPO/distro/packaging/elden-userland/extra/etc/." "$R/etc/"
 	install -m 755 "$REPO/Android/scripts/fix-ab-mark-successful.sh" "$R/usr/local/sbin/ab-mark-successful"
 	install -m 755 "$REPO/device/scripts/elden-time-baseline.sh" "$R/usr/local/sbin/elden-time-baseline.sh"
 	install -m 755 "$REPO/kernel/power/scripts/suspend-resource-sample.sh" "$R/usr/local/sbin/suspend-resource-sample.sh"
 	# greetd stop hook (stage.sh only installs hooks/*.pre; missing .stop logs 203/EXEC)
-	if [ -f "$REPO/device/packaging/elden-userland/out/units/hooks/greetd.stop" ]; then
-		install -m 755 "$REPO/device/packaging/elden-userland/out/units/hooks/greetd.stop" "$R/usr/local/libexec/elden/greetd.stop"
+	if [ -f "$REPO/distro/packaging/elden-userland/out/units/hooks/greetd.stop" ]; then
+		install -m 755 "$REPO/distro/packaging/elden-userland/out/units/hooks/greetd.stop" "$R/usr/local/libexec/elden/greetd.stop"
 	fi
 	# audio UCM + WirePlumber wait/selfheal + haptics (2026-12-18：重建根实测这些 overlay 之外件会丢)
 	mkdir -p "$R/usr/share/alsa/ucm2/Qualcomm/sm8750/Lenovo-Y700-Gen4" \
