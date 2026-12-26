@@ -1,0 +1,7 @@
+# arm=reboot-no-linux serial=/home/xuqianhui/y700-elden/uefi/reports/artifacts/uefi-grub-qemu-20261226T105033Z/negative-reboot/serial.log
+j1_linux_version=0 j2_efi=0 j3_init=0 j4_fbcon=0
+cmdline=
+cmdline_token_20261225=0 cmdline_token_wrong=0 has_elden_bootmenu_grub=0
+serial_total_token_20261225=0 serial_total_token_wrong=0
+# 注：串口内核日志因 keep_bootcon/earlycon 有重复行 + 'Unknown kernel command line parameters' + init 环境转储，
+#     令牌在整份串口里会出现多次；判据口径 = Kernel command line 行内恰 1 次（draft §2.3 Q-3）。

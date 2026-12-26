@@ -1,0 +1,17 @@
+# uefi-grub-qemu fixture summary（L2 QEMU 预演轨；纯主机，零设备）
+layer=L2
+mode=qemu-menu-qmp
+utc=2026-12-26T10:51:26Z
+arm=all
+artifacts=/home/xuqianhui/y700-elden/uefi/reports/artifacts/uefi-grub-qemu-20261226T105033Z
+image=/home/xuqianhui/y700-elden/device/out/vk188-bootfiles/Image
+initrd=/home/xuqianhui/y700-elden/device/out/initramfs-slim.cpio.gz
+hil=未执行（需设备窗口 + HIL 件；L2 通过不得写成设备/双系统已验证）
+qemu_system_aarch64_residual_procs=1
+PASS Q-1 menu-ready: 菜单就绪 ratio=0.0579 size=7662 dim=800x600
+PASS Q-2 highlight: AE(00,01)=24778 AE(00,02)=1004 (limit=6194) still=0
+PASS Q-3 positive: J1-J4 全绿；Kernel command line 含 elden_bootmenu=grub + token=20261225×1
+PASS Q-4 wrong-entry: cmdline token=WRONG_ENTRY_20261226×1 且不含 20261225（j1..j4=1111）
+PASS Q-5 timeout: 未按键自动选默认项（J1 + cmdline token=20261225×1 + elden_bootmenu=grub）
+PASS Q-6 reboot-no-linux: 串口无 Linux version 且无任何 GRUB 令牌（阴性对照成立）
+result=PASS
