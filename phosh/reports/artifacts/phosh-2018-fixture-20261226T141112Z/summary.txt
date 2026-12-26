@@ -1,0 +1,31 @@
+start_utc=20261226T141112Z target_bin_sha=d59c020d0d730da656eb56aaff86f17425aa792afa977411973c0dbe63c0845f stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e cases= F0 F1 F2 F3 F8 out=/home/xuqianhui/y700-elden/phosh/reports/artifacts/phosh-2018-fixture-20261226T141112Z dry_run=0 no_deploy=0
+== F0 前置/基线（只读）==
+pre_phosh_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e bin_sha=d59c020d0d730da656eb56aaff86f17425aa792afa977411973c0dbe63c0845f
+pre_pids=1 greetd=active divert=0 orientation_lock=true
+pre_  Transform: 270
+pre_  Scale: 3.199219
+f0=PASS
+== F1 部署+置档 ==
+mock_up=OK
+new_phosh_pid=237402 old=223845 exe_sha=d59c020d0d730da656eb56aaff86f17425aa792afa977411973c0dbe63c0845f
+debug_env=OK
+unlock_via_wtype=1
+orientation_lock_now=false
+[lock] acquired（1 pid=2812850）
+[Inferior 1 (process 237402) detached]
+[lock] acquired（1 pid=2812933）
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=(null)
+BUTTON transform=0
+baseline_vals mode=2 claimed=1 inhibited=0 blanked=0 shell=0 sugg=(null) button=0 pids=1
+baseline=PASS
+f1=PASS
+== F2 四方向注入（SensorProxy 替身，L1）==
+f2=FAIL
+== F3 300 ms / 5 s 时序（L1）==
+f3=FAIL reason=no-suggestion-or-no-epoch
+== F8 恢复读回（9 项）==
+orientation_lock_restored=true (original=true)
+f8=PASS restore_verification=9/9
+cases= F0 F1 F2 F3 F8 result=FAIL
+RESULT=FAIL
