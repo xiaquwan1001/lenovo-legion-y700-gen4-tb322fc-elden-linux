@@ -1,0 +1,24 @@
+fixture=rotate-4dir
+utc=2026-12-26T13:16:53Z
+tag=rotate-4dir
+status=FAIL
+layer=L1
+layers_observed=L1
+physical_residual=unverified
+hil=not-executed
+exit_code=1
+asserts_total=2
+asserts_pass=1
+asserts_fail=1
+asserts_skip=0
+asserts_blocked=0
+negative_control=MISSING
+five_pieces=inputs:ok effects:ok negative:missing restore:ok evidence_dir:ok
+restore=BASELINE_MATCH
+settle_seconds=4.000
+stop_reason=FAIL:assert_transform
+evidence_dir=device/reports/artifacts/rotate-4dir-20261226T131636Z
+assert	1	transform	FAIL	source=readback-left-up.txt transform=270 criterion=eq:90 verdict=FAIL	--file effects/readback-left-up.txt --eq 90	neg=0
+assert	2	exit_restore	PASS	baseline=baseline-readback.txt restore=restore-readback.txt compared=15 diff_fields=0 restore=BASELINE_MATCH verdict=PASS		neg=0
+residual=物理触摸控制器/真实压力: HIL 未执行 (L3)
+residual=传感器 SSC/音频 codec 模拟通路: 未上机 (L1 假源不覆盖)

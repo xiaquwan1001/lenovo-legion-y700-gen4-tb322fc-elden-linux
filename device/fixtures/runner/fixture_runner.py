@@ -42,7 +42,7 @@ ASSERT_NAMES = (
 )
 INPUT_ADAPTERS = ("touch", "key", "key-input", "sensor", "audio", "android", "qemu")
 BASELINE_SUBS = ("frame", "a11y-dump", "readback", "capture")
-CAPTURE_SUBS = ("frame", "log-window", "screencap", "record", "readback")
+CAPTURE_SUBS = ("frame", "log-window", "screencap", "record", "readback", "a11y-dump")
 
 HELP = """usage: fixture_runner.py <scene> --out DIR [options]
        fixture_runner.py --validate-only <scene> [<scene>...]
@@ -265,7 +265,12 @@ def parse_scene(path):
             if args[0] == "restore-baseline":
                 if len(args) != 1:
                     raise DslError("第 %d 行：restore restore-baseline 不带参数" % lineno)
-            elif args[0] in ADAPTERS and len(args) == 2 and args[1] == "teardown":
+            elif args[0] in ADAPTERS and len(args) >= 2:
+                # restore <adapter> <args...>（如 `restore key-input act key 125`）或 teardown；
+                # 恢复阶段写设备/注入同样受 --allow-input 门
+                if args[1] != "teardown":
+                    scene.has_input = True
+            elif args[0] == "device-ctl" and len(args) >= 2:
                 scene.has_input = True
             else:
                 raise DslError("第 %d 行：restore 子命令未知 %r" % (lineno, args))
@@ -401,7 +406,9 @@ def build_restore(scene_line, settings, baseline_name):
     args = scene_line.args
     if args[0] == "restore-baseline":
         return [str(settings.adapter("observe")), "readback", baseline_name]
-    return [str(settings.adapter(args[0])), args[1]]
+    if args[0] == "device-ctl":
+        return [str(settings.device_ctl)] + args[1:]
+    return [str(settings.adapter(args[0]))] + args[1:]
 
 
 class Plan:
@@ -426,8 +433,10 @@ def build_baseline_or_capture(scene_line, settings, out, phase_name):
             else ("effects/capture-%s.png" % name)
         return Plan([obs, "frame", name], phase_name, "effects", expect=expect, is_observe=True)
     if sub == "a11y-dump":
+        expect = ("effects/baseline-a11y-dump.txt" if phase_name == "baseline"
+                  else "effects/capture-a11y-dump.txt")
         return Plan([obs, "a11y-dump"] + rest, phase_name, "effects",
-                    expect="effects/a11y-dump.txt", expect_stdout=True, is_observe=True)
+                    expect=expect, expect_stdout=True, is_observe=True)
     if sub == "readback":
         name = rest[0] if rest else "readback"
         if phase_name == "baseline":
@@ -648,9 +657,9 @@ def run_restore(state, line):
     env = s.child_env(state.out, "restore", "restore", state.allow_input)
     state.log("run: %s" % " ".join(shq(c) for c in cmd))
     res = run_cmd(cmd, env, s.act_timeout, s.root)
-    state.log("rc=%s teardown=%s" % (res.rc, line.args[0]))
+    state.log("rc=%s restore=%s" % (res.rc, "-".join(line.args[:2])))
     state.log_seq += 1
-    state.write_evidence_capture("restore/teardown-%s.log" % line.args[0],
+    state.write_evidence_capture("restore/restore-%s.log" % "-".join(line.args[:2]),
                                  "$ %s\nrc=%d\n--stdout--\n%s\n--stderr--\n%s\n" % (
                                      " ".join(cmd), res.rc, res.out, res.err))
     if res.rc != 0:
@@ -729,12 +738,12 @@ def execute(scene, state):
         elif line.verb in ("action", "negative-control"):
             res = run_action(state, line)
             if res.rc != 0:
-                state.action_fail = line.verb
                 if res.rc == 4 or res.rc == 3:
                     state.blocked_reason = "action_%s_rc%d" % (line.args[0], res.rc)
                     if state.stop_reason == "none":
                         state.stop_reason = "BLOCKED:action_%s_rc%d" % (line.args[0], res.rc)
                 else:
+                    state.action_fail = line.verb
                     if state.stop_reason == "none":
                         state.stop_reason = "FAIL:action_%s_rc%d" % (line.args[0], res.rc)
                 state.aborted = True
@@ -1096,7 +1105,7 @@ case "${1:-}" in
   log-window)
     f="$OUT/effects/log-window.txt"; printf '== source=journal ==\\nSOURCE_ABSENT journal\\n== source=dmesg ==\\n' > "$f"; echo "log=$f"; exit 0;;
   a11y-dump)
-    f="$OUT/effects/a11y-dump.txt"; printf 'depth=0|app=phosh|role=frame|name=设置|actions=0\\n' > "$f"; cat "$f"; exit 0;;
+    f="$OUT/effects/${P}-a11y-dump.txt"; printf 'depth=0|app=phosh|role=frame|name=设置|actions=0\\n' > "$f"; cat "$f"; exit 0;;
   screencap) printf 'PNGSTUB\\n' > "$OUT/effects/screen-stub.png"; exit 0;;
   record) printf 'RAW' > "$OUT/effects/${2:-audio.raw}"; exit 0;;
   teardown) exit 0;;

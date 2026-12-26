@@ -1,0 +1,8 @@
+{
+  "adapter": "key-input",
+  "verb": "act",
+  "action": "power 800",
+  "utc": "2026-12-26T13:19:37Z",
+  "blocked": "KEY_POWER uinput 工具待 P1-1（uinput-touch 只带 BTN_TOUCH）",
+  "rc": "4"
+}

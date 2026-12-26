@@ -1,0 +1,319 @@
+== source=journal ==
+2026-12-26T21:19:32+08:00 elden sshd-session[99961]: Accepted publickey for root from 192.168.7.9 port 45678 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:32+08:00 elden sshd-session[99961]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:32+08:00 elden systemd-logind[904]: New session '502' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:32+08:00 elden systemd[1]: Started session-502.scope - Session 502 of User root.
+2026-12-26T21:19:32+08:00 elden sshd-session[99961]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:32+08:00 elden sshd-session[99973]: Received disconnect from 192.168.7.9 port 45678:11: disconnected by user
+2026-12-26T21:19:32+08:00 elden sshd-session[99973]: Disconnected from user root 192.168.7.9 port 45678
+2026-12-26T21:19:32+08:00 elden sshd-session[99961]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:32+08:00 elden systemd-logind[904]: Session 502 logged out. Waiting for processes to exit.
+2026-12-26T21:19:32+08:00 elden systemd[1]: session-502.scope: Deactivated successfully.
+2026-12-26T21:19:32+08:00 elden systemd-logind[904]: Removed session 502.
+2026-12-26T21:19:32+08:00 elden sshd-session[99976]: Accepted publickey for root from 192.168.7.9 port 45692 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:32+08:00 elden sshd-session[99976]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:32+08:00 elden systemd-logind[904]: New session '503' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:32+08:00 elden systemd[1]: Started session-503.scope - Session 503 of User root.
+2026-12-26T21:19:32+08:00 elden sshd-session[99976]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:32+08:00 elden kernel: input: elden-virtual-touch as /devices/virtual/input/input39
+2026-12-26T21:19:32+08:00 elden ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+2026-12-26T21:19:32+08:00 elden ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+2026-12-26T21:19:33+08:00 elden dbus-daemon[1474]: [session uid=1001 pid=1474 pidfd=5] Activating service name='org.gnome.Settings' requested by ':1.27' (uid=1001 pid=1720 comm="/usr/libexec/phosh")
+2026-12-26T21:19:33+08:00 elden dbus-daemon[1474]: [session uid=1001 pid=1474 pidfd=5] Successfully activated service 'org.gnome.Settings'
+2026-12-26T21:19:33+08:00 elden seatd[886]: 00:55:09.551 [ERROR] [seatd/seat.c:455] Could not revoke evdev on device fd: No such device
+2026-12-26T21:19:33+08:00 elden sshd-session[99993]: Received disconnect from 192.168.7.9 port 45692:11: disconnected by user
+2026-12-26T21:19:33+08:00 elden sshd-session[99993]: Disconnected from user root 192.168.7.9 port 45692
+2026-12-26T21:19:33+08:00 elden sshd-session[99976]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:33+08:00 elden systemd[1]: session-503.scope: Deactivated successfully.
+2026-12-26T21:19:33+08:00 elden systemd-logind[904]: Session 503 logged out. Waiting for processes to exit.
+2026-12-26T21:19:33+08:00 elden systemd-logind[904]: Removed session 503.
+2026-12-26T21:19:35+08:00 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 632.
+2026-12-26T21:19:35+08:00 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+2026-12-26T21:19:35+08:00 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+2026-12-26T21:19:35+08:00 elden (elden-hapticd)[100098]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+2026-12-26T21:19:35+08:00 elden (elden-hapticd)[100098]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+2026-12-26T21:19:35+08:00 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+2026-12-26T21:19:35+08:00 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+2026-12-26T21:19:36+08:00 elden sshd-session[100125]: Accepted publickey for root from 192.168.7.9 port 45698 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:36+08:00 elden sshd-session[100125]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: New session '504' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:36+08:00 elden systemd[1]: Started session-504.scope - Session 504 of User root.
+2026-12-26T21:19:36+08:00 elden sshd-session[100125]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:36+08:00 elden sshd-session[100142]: Received disconnect from 192.168.7.9 port 45698:11: disconnected by user
+2026-12-26T21:19:36+08:00 elden sshd-session[100142]: Disconnected from user root 192.168.7.9 port 45698
+2026-12-26T21:19:36+08:00 elden sshd-session[100125]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:36+08:00 elden systemd[1]: session-504.scope: Deactivated successfully.
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: Session 504 logged out. Waiting for processes to exit.
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: Removed session 504.
+2026-12-26T21:19:36+08:00 elden sshd-session[100151]: Accepted publickey for root from 192.168.7.9 port 45710 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:36+08:00 elden sshd-session[100151]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: New session '505' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:36+08:00 elden systemd[1]: Started session-505.scope - Session 505 of User root.
+2026-12-26T21:19:36+08:00 elden sshd-session[100151]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:36+08:00 elden sshd-session[100166]: Received disconnect from 192.168.7.9 port 45710:11: disconnected by user
+2026-12-26T21:19:36+08:00 elden sshd-session[100166]: Disconnected from user root 192.168.7.9 port 45710
+2026-12-26T21:19:36+08:00 elden sshd-session[100151]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:36+08:00 elden systemd[1]: session-505.scope: Deactivated successfully.
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: Session 505 logged out. Waiting for processes to exit.
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: Removed session 505.
+2026-12-26T21:19:36+08:00 elden sshd-session[100169]: Accepted publickey for root from 192.168.7.9 port 45726 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:36+08:00 elden sshd-session[100169]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: New session '506' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:36+08:00 elden systemd[1]: Started session-506.scope - Session 506 of User root.
+2026-12-26T21:19:36+08:00 elden sshd-session[100169]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:36+08:00 elden sshd-session[100186]: Received disconnect from 192.168.7.9 port 45726:11: disconnected by user
+2026-12-26T21:19:36+08:00 elden sshd-session[100186]: Disconnected from user root 192.168.7.9 port 45726
+2026-12-26T21:19:36+08:00 elden sshd-session[100169]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: Session 506 logged out. Waiting for processes to exit.
+2026-12-26T21:19:36+08:00 elden systemd[1]: session-506.scope: Deactivated successfully.
+2026-12-26T21:19:36+08:00 elden systemd-logind[904]: Removed session 506.
+2026-12-26T21:19:36+08:00 elden sshd-session[100189]: Accepted publickey for root from 192.168.7.9 port 45734 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:37+08:00 elden sshd-session[100189]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: New session '507' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:37+08:00 elden systemd[1]: Started session-507.scope - Session 507 of User root.
+2026-12-26T21:19:37+08:00 elden sshd-session[100189]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:37+08:00 elden sshd-session[100201]: Received disconnect from 192.168.7.9 port 45734:11: disconnected by user
+2026-12-26T21:19:37+08:00 elden sshd-session[100201]: Disconnected from user root 192.168.7.9 port 45734
+2026-12-26T21:19:37+08:00 elden sshd-session[100189]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:37+08:00 elden systemd[1]: session-507.scope: Deactivated successfully.
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Session 507 logged out. Waiting for processes to exit.
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Removed session 507.
+2026-12-26T21:19:37+08:00 elden sshd-session[100204]: Accepted publickey for root from 192.168.7.9 port 45740 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:37+08:00 elden sshd-session[100204]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: New session '508' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:37+08:00 elden systemd[1]: Started session-508.scope - Session 508 of User root.
+2026-12-26T21:19:37+08:00 elden sshd-session[100204]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:37+08:00 elden sshd-session[100221]: Received disconnect from 192.168.7.9 port 45740:11: disconnected by user
+2026-12-26T21:19:37+08:00 elden sshd-session[100221]: Disconnected from user root 192.168.7.9 port 45740
+2026-12-26T21:19:37+08:00 elden sshd-session[100204]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Session 508 logged out. Waiting for processes to exit.
+2026-12-26T21:19:37+08:00 elden systemd[1]: session-508.scope: Deactivated successfully.
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Removed session 508.
+2026-12-26T21:19:37+08:00 elden sshd-session[100226]: Accepted publickey for root from 192.168.7.9 port 45742 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:37+08:00 elden sshd-session[100226]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: New session '509' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:37+08:00 elden systemd[1]: Started session-509.scope - Session 509 of User root.
+2026-12-26T21:19:37+08:00 elden sshd-session[100226]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:37+08:00 elden sshd-session[100238]: Received disconnect from 192.168.7.9 port 45742:11: disconnected by user
+2026-12-26T21:19:37+08:00 elden sshd-session[100238]: Disconnected from user root 192.168.7.9 port 45742
+2026-12-26T21:19:37+08:00 elden sshd-session[100226]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Session 509 logged out. Waiting for processes to exit.
+2026-12-26T21:19:37+08:00 elden systemd[1]: session-509.scope: Deactivated successfully.
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Removed session 509.
+2026-12-26T21:19:37+08:00 elden sshd-session[100242]: Accepted publickey for root from 192.168.7.9 port 45746 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:37+08:00 elden sshd-session[100242]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: New session '510' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:37+08:00 elden systemd[1]: Started session-510.scope - Session 510 of User root.
+2026-12-26T21:19:37+08:00 elden sshd-session[100242]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:19:37+08:00 elden sshd-session[100259]: Received disconnect from 192.168.7.9 port 45746:11: disconnected by user
+2026-12-26T21:19:37+08:00 elden sshd-session[100259]: Disconnected from user root 192.168.7.9 port 45746
+2026-12-26T21:19:37+08:00 elden sshd-session[100242]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Session 510 logged out. Waiting for processes to exit.
+2026-12-26T21:19:37+08:00 elden systemd[1]: session-510.scope: Deactivated successfully.
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: Removed session 510.
+2026-12-26T21:19:37+08:00 elden sshd-session[100273]: Accepted publickey for root from 192.168.7.9 port 45752 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:19:37+08:00 elden sshd-session[100273]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:19:37+08:00 elden systemd-logind[904]: New session '511' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:19:37+08:00 elden systemd[1]: Started session-511.scope - Session 511 of User root.
+2026-12-26T21:19:37+08:00 elden sshd-session[100273]: gkr-pam: couldn't unlock the login keyring.
+== source=dmesg ==
+[   30.521407] [   T1257] net-up: wlan0 up via NM: inet 114.214.195.169
+[   41.625540] [   T5138] healthd: battery l=68 v=4036 t=30.7 h=2 st=2 c=-1140000 fc=6823000 cc=252 chg=u
+[   47.064640] [   T5138] healthd: battery l=68 v=4042 t=30.9 h=2 st=2 c=-1118000 fc=6819000 cc=252 chg=u
+[   47.799795] [   T5138] healthd: battery l=68 v=4038 t=31.1 h=2 st=2 c=-1164000 fc=6816000 cc=252 chg=u
+[   49.344911] [   T5138] healthd: battery l=68 v=4035 t=30.9 h=2 st=2 c=-945000 fc=6831000 cc=252 chg=u
+[   50.884735] [   T5138] healthd: battery l=68 v=4040 t=31.1 h=2 st=2 c=-1023000 fc=6838000 cc=252 chg=u
+[   66.015826] [  T10297] input: ydotoold virtual device as /devices/virtual/input/input10
+[   66.016257] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[   66.016359] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[   74.957141] [   T5138] healthd: battery l=68 v=4035 t=31.3 h=2 st=2 c=-975000 fc=6831000 cc=252 chg=u
+[   80.539708] [  T10764] input: ydotoold virtual device as /devices/virtual/input/input11
+[   80.540000] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[   80.540043] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[   87.877773] [   T5138] healthd: battery l=68 v=4050 t=31.5 h=2 st=2 c=-966000 fc=6834000 cc=252 chg=u
+[  103.564045] [  T11439] input: ydotoold virtual device as /devices/virtual/input/input12
+[  103.567548] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  103.567616] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[  124.863179] [   T5138] healthd: battery l=68 v=4045 t=32.1 h=2 st=2 c=-878000 fc=6831000 cc=252 chg=u
+[  134.956874] [   T5138] healthd: battery l=68 v=4039 t=32.1 h=2 st=2 c=-926000 fc=6831000 cc=252 chg=u
+[  146.432986] [   T5138] healthd: battery l=68 v=4039 t=32.5 h=2 st=2 c=-817000 fc=6842000 cc=252 chg=u
+[  194.848860] [   T5138] healthd: battery l=68 v=4060 t=32.5 h=2 st=2 c=-179000 fc=6820000 cc=252 chg=u
+[  208.860705] [  T14281] input: ydotoold virtual device as /devices/virtual/input/input13
+[  208.860994] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  208.861126] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[  240.289936] [  T15409] input: ydotoold virtual device as /devices/virtual/input/input14
+[  240.290836] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  240.290965] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[  246.992909] [      T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[  246.993057] [      T1] systemd[1]: Detected architecture arm64.
+[  247.031890] [      T1] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[  254.852077] [   T5138] healthd: battery l=68 v=4060 t=32.5 h=2 st=2 c=-97000 fc=6842000 cc=252 chg=u
+[  314.852606] [   T5138] healthd: battery l=68 v=4065 t=32.5 h=2 st=2 c=45000 fc=6793000 cc=252 chg=u
+[  358.984845] [   T4627] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[  358.985425] [   T4627] servicemanager: Caller(pid=887,uid=1082,sid=u:r:droidloom_unconfined:s0) Unregistering artd
+[  358.985469] [   T4627] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ff5f83e25be0) with descriptor: '(not cached)'
+[  374.850038] [   T5138] healthd: battery l=68 v=4065 t=32.5 h=2 st=2 c=-61000 fc=6815000 cc=252 chg=u
+[  411.220219] [   T5138] healthd: battery l=68 v=4065 t=32.3 h=2 st=2 c=-115000 fc=6815000 cc=252 chg=u
+[  414.300285] [   T5138] healthd: battery l=68 v=4064 t=32.5 h=2 st=2 c=-137000 fc=6815000 cc=252 chg=u
+[  415.835657] [   T5138] healthd: battery l=68 v=4064 t=32.3 h=2 st=2 c=-74000 fc=6815000 cc=252 chg=u
+[  434.849374] [   T5138] healthd: battery l=68 v=4065 t=32.3 h=2 st=2 c=-88000 fc=6842000 cc=252 chg=u
+[  471.261304] [   T5138] healthd: battery l=68 v=4065 t=31.9 h=2 st=2 c=209000 fc=6794000 cc=252 chg=u
+[  494.849109] [   T5138] healthd: battery l=68 v=4066 t=31.9 h=2 st=2 c=213000 fc=6794000 cc=252 chg=u
+[  554.847822] [   T5138] healthd: battery l=68 v=4065 t=31.5 h=2 st=2 c=196000 fc=6794000 cc=252 chg=u
+[  579.013766] [   T5138] healthd: battery l=68 v=4066 t=31.3 h=2 st=2 c=224000 fc=6794000 cc=252 chg=u
+[  583.629677] [   T5138] healthd: battery l=68 v=4065 t=31.5 h=2 st=2 c=183000 fc=6794000 cc=252 chg=u
+[  585.169099] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=152000 fc=6794000 cc=252 chg=u
+[  592.870885] [   T5138] healthd: battery l=68 v=4061 t=31.5 h=2 st=2 c=126000 fc=6794000 cc=252 chg=u
+[  594.402752] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=89000 fc=6794000 cc=252 chg=u
+[  599.022575] [   T5138] healthd: battery l=68 v=4062 t=31.5 h=2 st=2 c=121000 fc=6794000 cc=252 chg=u
+[  600.561025] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=119000 fc=6794000 cc=252 chg=u
+[  606.720269] [   T5138] healthd: battery l=68 v=4063 t=31.5 h=2 st=2 c=125000 fc=6794000 cc=252 chg=u
+[  608.259060] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=121000 fc=6794000 cc=252 chg=u
+[  611.346649] [   T5138] healthd: battery l=68 v=4063 t=31.5 h=2 st=2 c=121000 fc=6794000 cc=252 chg=u
+[  614.846084] [   T5138] healthd: battery l=68 v=4060 t=31.5 h=2 st=2 c=128000 fc=6794000 cc=252 chg=u
+[  674.845947] [   T5138] healthd: battery l=68 v=4061 t=31.5 h=2 st=2 c=-174000 fc=6821000 cc=252 chg=u
+[  734.847158] [   T5138] healthd: battery l=68 v=4051 t=31.7 h=2 st=2 c=-438000 fc=6842000 cc=252 chg=u
+[  794.847205] [   T5138] healthd: battery l=68 v=4063 t=31.7 h=2 st=2 c=-385000 fc=6842000 cc=252 chg=u
+[  854.845209] [   T5138] healthd: battery l=68 v=4063 t=31.7 h=2 st=2 c=-128000 fc=6842000 cc=252 chg=u
+[  914.845195] [   T5138] healthd: battery l=68 v=4064 t=31.9 h=2 st=2 c=146000 fc=6797000 cc=252 chg=u
+[  974.845705] [   T5138] healthd: battery l=68 v=4066 t=31.9 h=2 st=2 c=237000 fc=6797000 cc=252 chg=u
+[ 1034.845346] [   T5138] healthd: battery l=68 v=4065 t=31.9 h=2 st=2 c=226000 fc=6797000 cc=252 chg=u
+[ 1094.844884] [   T5138] healthd: battery l=68 v=4060 t=31.9 h=2 st=2 c=-38000 fc=6797000 cc=252 chg=u
+[ 1150.121375] [   T5138] healthd: battery l=68 v=4064 t=31.3 h=2 st=2 c=112000 fc=6798000 cc=252 chg=u
+[ 1154.843280] [   T5138] healthd: battery l=68 v=4065 t=31.3 h=2 st=2 c=110000 fc=6798000 cc=252 chg=u
+[ 1214.843299] [   T5138] healthd: battery l=68 v=4066 t=31.3 h=2 st=2 c=71000 fc=6798000 cc=252 chg=u
+[ 1274.842865] [   T5138] healthd: battery l=68 v=4066 t=31.1 h=2 st=2 c=91000 fc=6798000 cc=252 chg=u
+[ 1280.961900] [   T5138] healthd: battery l=68 v=4065 t=30.9 h=2 st=2 c=89000 fc=6798000 cc=252 chg=u
+[ 1334.843406] [   T5138] healthd: battery l=68 v=4067 t=30.7 h=2 st=2 c=131000 fc=6798000 cc=252 chg=u
+[ 1394.843447] [   T5138] healthd: battery l=68 v=4068 t=30.5 h=2 st=2 c=121000 fc=6798000 cc=252 chg=u
+[ 1454.842856] [   T5138] healthd: battery l=68 v=4067 t=30.5 h=2 st=2 c=132000 fc=6798000 cc=252 chg=u
+[ 1467.218160] [   T5138] healthd: battery l=68 v=4069 t=30.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1468.756454] [   T5138] healthd: battery l=68 v=4069 t=30.5 h=2 st=2 c=112000 fc=6798000 cc=252 chg=u
+[ 1470.296038] [   T5138] healthd: battery l=68 v=4068 t=30.3 h=2 st=2 c=102000 fc=6798000 cc=252 chg=u
+[ 1514.842260] [   T5138] healthd: battery l=68 v=4069 t=30.3 h=2 st=2 c=134000 fc=6798000 cc=252 chg=u
+[ 1574.842941] [   T5138] healthd: battery l=68 v=4068 t=30.1 h=2 st=2 c=102000 fc=6798000 cc=252 chg=u
+[ 1584.201995] [   T5138] healthd: battery l=68 v=4067 t=29.9 h=2 st=2 c=93000 fc=6798000 cc=252 chg=u
+[ 1585.744868] [   T5138] healthd: battery l=68 v=4069 t=30.1 h=2 st=2 c=86000 fc=6798000 cc=252 chg=u
+[ 1588.819604] [   T5138] healthd: battery l=68 v=4068 t=29.9 h=2 st=2 c=97000 fc=6798000 cc=252 chg=u
+[ 1634.841529] [   T5138] healthd: battery l=68 v=4070 t=29.9 h=2 st=2 c=131000 fc=6798000 cc=252 chg=u
+[ 1694.842016] [   T5138] healthd: battery l=68 v=4071 t=29.9 h=2 st=2 c=126000 fc=6798000 cc=252 chg=u
+[ 1747.365502] [   T5138] healthd: battery l=69 v=4070 t=29.7 h=2 st=2 c=98000 fc=6798000 cc=252 chg=u
+[ 1754.840859] [   T5138] healthd: battery l=69 v=4068 t=29.7 h=2 st=2 c=80000 fc=6798000 cc=252 chg=u
+[ 1765.600195] [   T5138] healthd: battery l=69 v=4070 t=29.7 h=2 st=2 c=123000 fc=6798000 cc=252 chg=u
+[ 1814.841334] [   T5138] healthd: battery l=69 v=4070 t=29.5 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1873.588922] [   T5138] healthd: battery l=69 v=4071 t=29.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1874.841845] [   T5138] healthd: battery l=69 v=4071 t=29.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1934.840263] [   T5138] healthd: battery l=69 v=4072 t=29.3 h=2 st=2 c=144000 fc=6798000 cc=252 chg=u
+[ 1994.838771] [   T5138] healthd: battery l=69 v=4073 t=29.1 h=2 st=2 c=136000 fc=6798000 cc=252 chg=u
+[ 1996.734443] [   T5138] healthd: battery l=69 v=4073 t=28.9 h=2 st=2 c=137000 fc=6797000 cc=252 chg=u
+[ 2054.839862] [   T5138] healthd: battery l=69 v=4072 t=28.7 h=2 st=2 c=131000 fc=6798000 cc=252 chg=u
+[ 2114.839950] [   T5138] healthd: battery l=69 v=4073 t=28.7 h=2 st=2 c=110000 fc=6798000 cc=252 chg=u
+[ 2161.435242] [   T5138] healthd: battery l=69 v=4073 t=29.1 h=2 st=2 c=102000 fc=6798000 cc=252 chg=u
+[ 2164.514617] [   T5138] healthd: battery l=69 v=4073 t=28.9 h=2 st=2 c=108000 fc=6798000 cc=252 chg=u
+[ 2166.057022] [   T5138] healthd: battery l=69 v=4074 t=29.1 h=2 st=2 c=104000 fc=6798000 cc=252 chg=u
+[ 2174.839612] [   T5138] healthd: battery l=69 v=4070 t=29.1 h=2 st=2 c=0 fc=6818000 cc=252 chg=u
+[ 2234.839291] [   T5138] healthd: battery l=69 v=4074 t=29.1 h=2 st=2 c=96000 fc=6798000 cc=252 chg=u
+[ 2294.838088] [   T5138] healthd: battery l=69 v=4074 t=29.1 h=2 st=2 c=135000 fc=6798000 cc=252 chg=u
+[ 2354.837014] [   T5138] healthd: battery l=69 v=4074 t=29.3 h=2 st=2 c=129000 fc=6797000 cc=252 chg=u
+[ 2414.838090] [   T5138] healthd: battery l=69 v=4074 t=29.3 h=2 st=2 c=32000 fc=6798000 cc=252 chg=u
+[ 2447.749326] [   T5138] healthd: battery l=69 v=4074 t=29.5 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 2449.288175] [   T5138] healthd: battery l=69 v=4074 t=29.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 2450.827994] [   T5138] healthd: battery l=69 v=4074 t=29.5 h=2 st=2 c=117000 fc=6798000 cc=252 chg=u
+[ 2474.837439] [   T5138] healthd: battery l=69 v=4074 t=29.5 h=2 st=2 c=119000 fc=6798000 cc=252 chg=u
+[ 2534.836201] [   T5138] healthd: battery l=69 v=4075 t=29.5 h=2 st=2 c=120000 fc=6798000 cc=252 chg=u
+[ 2594.837319] [   T5138] healthd: battery l=69 v=4075 t=29.7 h=2 st=2 c=117000 fc=6798000 cc=252 chg=u
+[ 2633.289296] [  T74560] input: ydotoold virtual device as /devices/virtual/input/input15
+[ 2633.289570] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2633.289664] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2647.422347] [   T4627] servicemanager: Caller(pid=1299,uid=10084,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[ 2654.837285] [   T5138] healthd: battery l=69 v=4075 t=29.9 h=2 st=2 c=109000 fc=6842000 cc=252 chg=u
+[ 2656.758671] [  T75248] input: ydotoold virtual device as /devices/virtual/input/input16
+[ 2656.759012] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2656.759272] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2661.027213] [  T75717] input: elden-virtual-touch as /devices/virtual/input/input17
+[ 2661.027539] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 2661.027660] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 2706.803127] [  T77181] input: ydotoold virtual device as /devices/virtual/input/input18
+[ 2706.803359] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2706.803447] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2714.837129] [   T5138] healthd: battery l=69 v=4075 t=29.9 h=2 st=2 c=129000 fc=6798000 cc=252 chg=u
+[ 2744.839813] [  T78365] input: ydotoold virtual device as /devices/virtual/input/input19
+[ 2744.840073] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2744.840163] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2744.993309] [  T78395] input: elden-virtual-touch as /devices/virtual/input/input20
+[ 2744.993534] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 2744.993608] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 2774.835416] [   T5138] healthd: battery l=69 v=4071 t=29.9 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2792.565851] [   T5138] healthd: battery l=69 v=4070 t=30.1 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2794.105171] [   T5138] healthd: battery l=69 v=4074 t=29.9 h=2 st=2 c=46000 fc=6818000 cc=252 chg=u
+[ 2795.642972] [   T5138] healthd: battery l=69 v=4074 t=30.1 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2834.835148] [   T5138] healthd: battery l=69 v=4073 t=30.1 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2842.421462] [  T81128] input: ydotoold virtual device as /devices/virtual/input/input21
+[ 2842.421798] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2842.421983] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2863.845245] [  T81780] input: ydotoold virtual device as /devices/virtual/input/input22
+[ 2863.846162] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2863.846248] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2894.836196] [   T5138] healthd: battery l=69 v=4075 t=30.1 h=2 st=2 c=120000 fc=6798000 cc=252 chg=u
+[ 2954.835829] [   T5138] healthd: battery l=69 v=4075 t=30.3 h=2 st=2 c=111000 fc=6798000 cc=252 chg=u
+[ 2969.582478] [   T5138] healthd: battery l=69 v=4075 t=30.5 h=2 st=2 c=126000 fc=6798000 cc=252 chg=u
+[ 2971.122276] [   T5138] healthd: battery l=69 v=4075 t=30.3 h=2 st=2 c=125000 fc=6798000 cc=252 chg=u
+[ 2972.661616] [   T5138] healthd: battery l=69 v=4074 t=30.5 h=2 st=2 c=120000 fc=6798000 cc=252 chg=u
+[ 3014.834537] [   T5138] healthd: battery l=69 v=4076 t=30.5 h=2 st=2 c=129000 fc=6798000 cc=252 chg=u
+[ 3015.879314] [  T85575] input: ydotoold virtual device as /devices/virtual/input/input23
+[ 3015.879602] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3015.879695] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3020.673561] [  T86059] input: elden-virtual-touch as /devices/virtual/input/input24
+[ 3020.673828] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3020.673913] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3026.623102] [  T86435] input: elden-virtual-touch as /devices/virtual/input/input25
+[ 3026.623344] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3026.623414] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3051.851127] [  T87317] input: ydotoold virtual device as /devices/virtual/input/input26
+[ 3051.851426] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3051.851496] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3057.105165] [  T87808] input: elden-virtual-touch as /devices/virtual/input/input27
+[ 3057.105578] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3057.105666] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3063.124438] [  T88195] input: elden-virtual-touch as /devices/virtual/input/input28
+[ 3063.124776] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3063.124878] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3074.833865] [   T5138] healthd: battery l=69 v=4074 t=30.5 h=2 st=2 c=98000 fc=6842000 cc=252 chg=u
+[ 3089.635323] [  T89081] input: ydotoold virtual device as /devices/virtual/input/input29
+[ 3089.636247] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3089.636339] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3094.089357] [  T89553] input: elden-virtual-touch as /devices/virtual/input/input30
+[ 3094.089637] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3094.089738] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3100.154832] [  T89932] input: elden-virtual-touch as /devices/virtual/input/input31
+[ 3100.155109] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3100.155218] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3126.773060] [  T90854] input: ydotoold virtual device as /devices/virtual/input/input32
+[ 3126.773385] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3126.773482] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3134.833788] [   T5138] healthd: battery l=69 v=4074 t=30.5 h=2 st=2 c=50000 fc=6799000 cc=252 chg=u
+[ 3143.250360] [  T91882] input: ydotoold virtual device as /devices/virtual/input/input33
+[ 3143.250643] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3143.250746] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3179.867398] [  T94330] input: ydotoold virtual device as /devices/virtual/input/input34
+[ 3179.867693] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3179.867867] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3194.833746] [   T5138] healthd: battery l=69 v=4075 t=30.7 h=2 st=2 c=121000 fc=6799000 cc=252 chg=u
+[ 3250.133758] [  T96091] input: ydotoold virtual device as /devices/virtual/input/input35
+[ 3250.134017] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3250.134106] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3254.833086] [   T5138] healthd: battery l=69 v=4072 t=30.7 h=2 st=2 c=35000 fc=6799000 cc=252 chg=u
+[ 3266.484919] [   T4627] servicemanager: Caller(pid=1299,uid=10084,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[ 3268.439760] [  T97441] input: ydotoold virtual device as /devices/virtual/input/input36
+[ 3268.440075] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3268.440177] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3291.454997] [  T98915] input: ydotoold virtual device as /devices/virtual/input/input37
+[ 3291.455474] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3291.455548] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3314.832402] [   T5138] healthd: battery l=69 v=4075 t=30.7 h=2 st=2 c=109000 fc=6799000 cc=252 chg=u
+[ 3315.370192] [  T99578] input: ydotoold virtual device as /devices/virtual/input/input38
+[ 3315.370478] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3315.370613] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3318.834913] [  T99995] input: elden-virtual-touch as /devices/virtual/input/input39
+[ 3318.835209] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3318.835422] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory

@@ -1,4 +1,5 @@
 # touch-smoke — 触摸命中 + 阴性空白点对照（L1 设备软件注入）
+# 前置：设备在应用网格（phosh overview，Super 打开）；点击「设置」图标打开可控窗口，最后杀进程回网格。
 # 坐标 = 逻辑坐标（device-ctl touch_native 换算唯一实现）；HIL/真实压力保留 unverified。
 fixture touch-smoke
 layer L1
@@ -8,17 +9,19 @@ setup touch probe
 baseline frame pre
 baseline a11y-dump --json
 baseline readback
-action touch tap 512 420
-settle 1.2
+action touch tap 65 342
+settle 2.5
 capture frame after
+capture a11y-dump --json
 capture log-window 5
-assert screen_bbox --base pre --frame after --region 0,0,1013,634 --diff-ratio>=0.02
-assert a11y --grep 设置
-negative-control touch tap 5 5
-settle 1.0
-capture frame neg-after
-assert screen_bbox --base after --frame neg-after --region 0,0,1013,634 --diff-ratio<0.005 --tag neg
+assert screen_bbox --base pre --frame after --region 0,80,3040,1824 --diff-ratio>=0.02
+assert a11y --file effects/capture-a11y-dump.txt --grep 设置
 assert no_log --win 30 --re 'CRITICAL|assertion|Timeout' --source journal --comm phoc
 assert prop --key wlr-randr.transform --eq 270
+negative-control touch tap 5 5
+settle 0.8
+capture frame neg-after
+assert screen_bbox --base after --frame neg-after --region 0,80,3040,1824 --diff-ratio<0.005 --tag neg
+restore device-ctl kill-by-name gnome-control-c --yes
 restore restore-baseline
 assert exit_restore

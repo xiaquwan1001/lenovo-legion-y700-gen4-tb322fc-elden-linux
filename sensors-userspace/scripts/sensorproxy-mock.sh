@@ -134,6 +134,8 @@ cmd_up() {
 	fi
 
 	stop_mock >/dev/null || true
+	# device-ctl put 的原子落点先写 <dst>.dctl-new（同目录），目标目录必须先存在
+	dc_ssh "mkdir -p $DEV_DIR" >/dev/null
 	dc put "$MOCK_PY" "$DEV_PY" --mode 755 >/dev/null
 	if [ -n "${SENSOR_MOCK_SCRIPT:-}" ]; then
 		dc put "$SENSOR_MOCK_SCRIPT" "$DEV_DIR/script.txt" --mode 644 >/dev/null

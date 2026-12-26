@@ -1,0 +1,16 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py screen_bbox --base after --frame neg-after --region 0,80,3040,1824 --diff-ratio<0.005 --tag neg
+rc=0
+--stdout--
+base=capture-after.png
+frame=capture-neg-after.png
+region=0,80,3040,1824
+changed_px=594
+total_px=5544960
+ratio=0.000107
+bbox=64,318,1753,1879
+criterion=ratio<0.005
+verdict=PASS
+tag=neg
+
+--stderr--
+

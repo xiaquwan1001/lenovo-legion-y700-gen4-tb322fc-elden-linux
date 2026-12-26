@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py screen_bbox --base pre --frame after --region 0,80,3040,1904 --diff-ratio>=0.02
+rc=2
+--stdout--
+error=region_out_of_bounds
+image=3040x1904
+region=0,80,3040,1904
+
+--stderr--
+

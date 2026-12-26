@@ -1,0 +1,824 @@
+== source=journal ==
+2026-12-26T21:15:48+08:00 elden dbus-daemon[1474]: [session uid=1001 pid=1474 pidfd=5] Successfully activated service 'org.gnome.Settings'
+2026-12-26T21:15:48+08:00 elden seatd[886]: 00:51:24.819 [ERROR] [seatd/seat.c:455] Could not revoke evdev on device fd: No such device
+2026-12-26T21:15:48+08:00 elden sshd-session[89551]: Received disconnect from 192.168.7.9 port 42720:11: disconnected by user
+2026-12-26T21:15:48+08:00 elden sshd-session[89551]: Disconnected from user root 192.168.7.9 port 42720
+2026-12-26T21:15:48+08:00 elden sshd-session[89534]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:48+08:00 elden systemd[1]: session-254.scope: Deactivated successfully.
+2026-12-26T21:15:48+08:00 elden systemd-logind[904]: Session 254 logged out. Waiting for processes to exit.
+2026-12-26T21:15:48+08:00 elden systemd-logind[904]: Removed session 254.
+2026-12-26T21:15:51+08:00 elden sshd-session[89670]: Accepted publickey for root from 192.168.7.9 port 42736 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:51+08:00 elden sshd-session[89670]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:51+08:00 elden systemd-logind[904]: New session '255' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:51+08:00 elden systemd[1]: Started session-255.scope - Session 255 of User root.
+2026-12-26T21:15:51+08:00 elden sshd-session[89670]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:51+08:00 elden sshd-session[89687]: Received disconnect from 192.168.7.9 port 42736:11: disconnected by user
+2026-12-26T21:15:51+08:00 elden sshd-session[89687]: Disconnected from user root 192.168.7.9 port 42736
+2026-12-26T21:15:51+08:00 elden sshd-session[89670]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:51+08:00 elden systemd[1]: session-255.scope: Deactivated successfully.
+2026-12-26T21:15:51+08:00 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 589.
+2026-12-26T21:15:51+08:00 elden systemd-logind[904]: Session 255 logged out. Waiting for processes to exit.
+2026-12-26T21:15:51+08:00 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+2026-12-26T21:15:51+08:00 elden systemd-logind[904]: Removed session 255.
+2026-12-26T21:15:51+08:00 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+2026-12-26T21:15:51+08:00 elden (elden-hapticd)[89707]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+2026-12-26T21:15:51+08:00 elden (elden-hapticd)[89707]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+2026-12-26T21:15:51+08:00 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+2026-12-26T21:15:51+08:00 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+2026-12-26T21:15:51+08:00 elden sshd-session[89700]: Accepted publickey for root from 192.168.7.9 port 42752 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:51+08:00 elden sshd-session[89700]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:51+08:00 elden systemd-logind[904]: New session '256' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:51+08:00 elden systemd[1]: Started session-256.scope - Session 256 of User root.
+2026-12-26T21:15:51+08:00 elden sshd-session[89700]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:51+08:00 elden sshd-session[89717]: Received disconnect from 192.168.7.9 port 42752:11: disconnected by user
+2026-12-26T21:15:51+08:00 elden sshd-session[89717]: Disconnected from user root 192.168.7.9 port 42752
+2026-12-26T21:15:51+08:00 elden sshd-session[89700]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:51+08:00 elden systemd[1]: session-256.scope: Deactivated successfully.
+2026-12-26T21:15:51+08:00 elden systemd-logind[904]: Session 256 logged out. Waiting for processes to exit.
+2026-12-26T21:15:51+08:00 elden systemd-logind[904]: Removed session 256.
+2026-12-26T21:15:52+08:00 elden sshd-session[89720]: Accepted publickey for root from 192.168.7.9 port 42764 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:52+08:00 elden sshd-session[89720]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: New session '257' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:52+08:00 elden systemd[1]: Started session-257.scope - Session 257 of User root.
+2026-12-26T21:15:52+08:00 elden sshd-session[89720]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:52+08:00 elden sshd-session[89737]: Received disconnect from 192.168.7.9 port 42764:11: disconnected by user
+2026-12-26T21:15:52+08:00 elden sshd-session[89737]: Disconnected from user root 192.168.7.9 port 42764
+2026-12-26T21:15:52+08:00 elden sshd-session[89720]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: Session 257 logged out. Waiting for processes to exit.
+2026-12-26T21:15:52+08:00 elden systemd[1]: session-257.scope: Deactivated successfully.
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: Removed session 257.
+2026-12-26T21:15:52+08:00 elden sshd-session[89740]: Accepted publickey for root from 192.168.7.9 port 42778 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:52+08:00 elden sshd-session[89740]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: New session '258' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:52+08:00 elden systemd[1]: Started session-258.scope - Session 258 of User root.
+2026-12-26T21:15:52+08:00 elden sshd-session[89740]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:52+08:00 elden sshd-session[89752]: Received disconnect from 192.168.7.9 port 42778:11: disconnected by user
+2026-12-26T21:15:52+08:00 elden sshd-session[89752]: Disconnected from user root 192.168.7.9 port 42778
+2026-12-26T21:15:52+08:00 elden sshd-session[89740]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:52+08:00 elden systemd[1]: session-258.scope: Deactivated successfully.
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: Session 258 logged out. Waiting for processes to exit.
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: Removed session 258.
+2026-12-26T21:15:52+08:00 elden sshd-session[89755]: Accepted publickey for root from 192.168.7.9 port 42786 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:52+08:00 elden sshd-session[89755]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: New session '259' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:52+08:00 elden systemd[1]: Started session-259.scope - Session 259 of User root.
+2026-12-26T21:15:52+08:00 elden sshd-session[89755]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh-osk-stevia[2392]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden phosh-osk-stevia[2392]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+2026-12-26T21:15:52+08:00 elden xdg-desktop-portal-gtk[2907]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden xdg-desktop-portal-gtk[2907]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+2026-12-26T21:15:52+08:00 elden com.appshub.bettbox[2412]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+2026-12-26T21:15:52+08:00 elden com.appshub.bettbox[2412]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+2026-12-26T21:15:52+08:00 elden sshd-session[89772]: Received disconnect from 192.168.7.9 port 42786:11: disconnected by user
+2026-12-26T21:15:52+08:00 elden sshd-session[89772]: Disconnected from user root 192.168.7.9 port 42786
+2026-12-26T21:15:52+08:00 elden sshd-session[89755]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:52+08:00 elden systemd[1]: session-259.scope: Deactivated successfully.
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: Session 259 logged out. Waiting for processes to exit.
+2026-12-26T21:15:52+08:00 elden systemd-logind[904]: Removed session 259.
+2026-12-26T21:15:53+08:00 elden sshd-session[89799]: Accepted publickey for root from 192.168.7.9 port 42802 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:53+08:00 elden sshd-session[89799]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: New session '260' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:53+08:00 elden systemd[1]: Started session-260.scope - Session 260 of User root.
+2026-12-26T21:15:53+08:00 elden sshd-session[89799]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:53+08:00 elden sshd-session[89811]: Received disconnect from 192.168.7.9 port 42802:11: disconnected by user
+2026-12-26T21:15:53+08:00 elden sshd-session[89811]: Disconnected from user root 192.168.7.9 port 42802
+2026-12-26T21:15:53+08:00 elden sshd-session[89799]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:53+08:00 elden systemd[1]: session-260.scope: Deactivated successfully.
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Session 260 logged out. Waiting for processes to exit.
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Removed session 260.
+2026-12-26T21:15:53+08:00 elden sshd-session[89814]: Accepted publickey for root from 192.168.7.9 port 42806 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:53+08:00 elden sshd-session[89814]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: New session '261' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:53+08:00 elden systemd[1]: Started session-261.scope - Session 261 of User root.
+2026-12-26T21:15:53+08:00 elden sshd-session[89814]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:53+08:00 elden sshd-session[89831]: Received disconnect from 192.168.7.9 port 42806:11: disconnected by user
+2026-12-26T21:15:53+08:00 elden sshd-session[89831]: Disconnected from user root 192.168.7.9 port 42806
+2026-12-26T21:15:53+08:00 elden sshd-session[89814]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Session 261 logged out. Waiting for processes to exit.
+2026-12-26T21:15:53+08:00 elden systemd[1]: session-261.scope: Deactivated successfully.
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Removed session 261.
+2026-12-26T21:15:53+08:00 elden sshd-session[89836]: Accepted publickey for root from 192.168.7.9 port 42810 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:53+08:00 elden sshd-session[89836]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: New session '262' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:53+08:00 elden systemd[1]: Started session-262.scope - Session 262 of User root.
+2026-12-26T21:15:53+08:00 elden sshd-session[89836]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:53+08:00 elden sshd-session[89848]: Received disconnect from 192.168.7.9 port 42810:11: disconnected by user
+2026-12-26T21:15:53+08:00 elden sshd-session[89848]: Disconnected from user root 192.168.7.9 port 42810
+2026-12-26T21:15:53+08:00 elden sshd-session[89836]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Session 262 logged out. Waiting for processes to exit.
+2026-12-26T21:15:53+08:00 elden systemd[1]: session-262.scope: Deactivated successfully.
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Removed session 262.
+2026-12-26T21:15:53+08:00 elden sshd-session[89852]: Accepted publickey for root from 192.168.7.9 port 42814 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:53+08:00 elden sshd-session[89852]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: New session '263' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:53+08:00 elden systemd[1]: Started session-263.scope - Session 263 of User root.
+2026-12-26T21:15:53+08:00 elden sshd-session[89852]: gkr-pam: couldn't unlock the login keyring.
+2026-12-26T21:15:53+08:00 elden sshd-session[89869]: Received disconnect from 192.168.7.9 port 42814:11: disconnected by user
+2026-12-26T21:15:53+08:00 elden sshd-session[89869]: Disconnected from user root 192.168.7.9 port 42814
+2026-12-26T21:15:53+08:00 elden sshd-session[89852]: pam_unix(sshd:session): session closed for user root
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Session 263 logged out. Waiting for processes to exit.
+2026-12-26T21:15:53+08:00 elden systemd[1]: session-263.scope: Deactivated successfully.
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: Removed session 263.
+2026-12-26T21:15:53+08:00 elden sshd-session[89874]: Accepted publickey for root from 192.168.7.9 port 42816 ssh2: RSA SHA256:8l6+vt+co8M4341zCOScq+vax04ZFwVhtXYzDBwxA7U
+2026-12-26T21:15:53+08:00 elden sshd-session[89874]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-26T21:15:53+08:00 elden systemd-logind[904]: New session '264' of user 'root' with class 'user' and type 'tty'.
+2026-12-26T21:15:53+08:00 elden systemd[1]: Started session-264.scope - Session 264 of User root.
+2026-12-26T21:15:53+08:00 elden sshd-session[89874]: gkr-pam: couldn't unlock the login keyring.
+== source=dmesg ==
+[   22.509905] [     T90] ath12k_wifi7_pci 0000:01:00.0: chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40210200
+[   22.509951] [     T90] ath12k_wifi7_pci 0000:01:00.0: fw_version 0x100effff fw_build_timestamp 2025-05-29 06:58 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.GNG.1.0-03869-QCAGNGSWPL_V1.0_V2.0_SILICONZ-1.108007.3.112099.4
+[   22.509955] [     T90] ath12k_wifi7_pci 0000:01:00.0: fw_caps 0xf
+[   22.525435] [     T90] ath12k_wifi7_pci 0000:01:00.0: qmi TME-L power-on hardware-restricted (stock-compatible, continuing)
+[   22.569594] [     T90] ath12k_wifi7_pci 0000:01:00.0: qmi AUX_UC request succeeded
+[   22.576595] [     T90] ath12k_wifi7_pci 0000:01:00.0: qmi FW_INIT_DONE received: hang_offset_valid=0 hang_offset=0 hang_length_valid=0 hang_length=0 soft_sku_valid=1 soft_sku=0x1
+[   24.366259] [   T4700] apexd: Failed to open device-mapper: No such file or directory
+[   24.366319] [   T4700] apexd: DM_LIST_DEVICES failed: Bad file descriptor
+[   24.366322] [   T4700] apexd: Failed to fetch dm devices
+[   24.366365] [   T4700] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[   24.366509] [   T4627] servicemanager: Caller(pid=160,uid=0,sid=u:r:droidloom_unconfined:s0) Unregistering apexservice
+[   24.366524] [   T4627] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ff5f83e0d350) with descriptor: '(not cached)'
+[   24.366568] [   T4700] libbinder.AidlLazyServiceRegistrar: Unregistered all clients and exiting
+[   24.408435] [   T5138] healthd: battery l=69 v=4030 t=30.7 h=2 st=2 c=-1820000 fc=6793000 cc=252 chg=u
+[   24.489907] [   T1257] net-up: wireless iface detected: wlan0
+[   24.911781] [   T7650] input: ydotoold virtual device as /devices/virtual/input/input9
+[   24.912132] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[   24.913237] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[   26.379315] [   T4127] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_270/cgroup.kill: No such file or directory
+[   27.492198] [    T803] ath12k-retry: phy0 up (try 2)
+[   28.211904] [   T1077] wlan0: authenticate with 30:5f:77:13:2d:e0 (local address=00:03:7f:12:f9:f3)
+[   28.211947] [   T1077] wlan0: send auth to 30:5f:77:13:2d:e0 (try 1/3)
+[   28.217666] [   T7208] wlan0: authenticated
+[   28.220316] [   T7208] wlan0: associate with 30:5f:77:13:2d:e0 (try 1/3)
+[   28.234041] [   T7208] wlan0: RX AssocResp from 30:5f:77:13:2d:e0 (capab=0x8001 status=0 aid=8)
+[   28.250751] [   T7208] wlan0: associated
+[   29.208767] [     T93] Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+[   29.515921] [     T93] Bluetooth: hci0: QCA FW build version: BTFW.BRAHMA.2.0.0-00306-PATCHZ-1_DEF NVM_LABEL:BTFW.BRAHMA.2.0.0-00262-PATCHZ-1_DEF
+[   29.516659] [     T93] Bluetooth: hci0: QCA setup on UART is completed
+[   29.516684] [     T93] Bluetooth: hci0: HFP non-HCI data transport is supported
+[   29.543888] [    T810] Bluetooth: MGMT ver 1.23
+[   29.545921] [   T8406] NET: Registered PF_ALG protocol family
+[   30.521407] [   T1257] net-up: wlan0 up via NM: inet 114.214.195.169
+[   41.625540] [   T5138] healthd: battery l=68 v=4036 t=30.7 h=2 st=2 c=-1140000 fc=6823000 cc=252 chg=u
+[   47.064640] [   T5138] healthd: battery l=68 v=4042 t=30.9 h=2 st=2 c=-1118000 fc=6819000 cc=252 chg=u
+[   47.799795] [   T5138] healthd: battery l=68 v=4038 t=31.1 h=2 st=2 c=-1164000 fc=6816000 cc=252 chg=u
+[   49.344911] [   T5138] healthd: battery l=68 v=4035 t=30.9 h=2 st=2 c=-945000 fc=6831000 cc=252 chg=u
+[   50.884735] [   T5138] healthd: battery l=68 v=4040 t=31.1 h=2 st=2 c=-1023000 fc=6838000 cc=252 chg=u
+[   66.015826] [  T10297] input: ydotoold virtual device as /devices/virtual/input/input10
+[   66.016257] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[   66.016359] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[   74.957141] [   T5138] healthd: battery l=68 v=4035 t=31.3 h=2 st=2 c=-975000 fc=6831000 cc=252 chg=u
+[   80.539708] [  T10764] input: ydotoold virtual device as /devices/virtual/input/input11
+[   80.540000] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[   80.540043] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[   87.877773] [   T5138] healthd: battery l=68 v=4050 t=31.5 h=2 st=2 c=-966000 fc=6834000 cc=252 chg=u
+[  103.564045] [  T11439] input: ydotoold virtual device as /devices/virtual/input/input12
+[  103.567548] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  103.567616] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[  124.863179] [   T5138] healthd: battery l=68 v=4045 t=32.1 h=2 st=2 c=-878000 fc=6831000 cc=252 chg=u
+[  134.956874] [   T5138] healthd: battery l=68 v=4039 t=32.1 h=2 st=2 c=-926000 fc=6831000 cc=252 chg=u
+[  146.432986] [   T5138] healthd: battery l=68 v=4039 t=32.5 h=2 st=2 c=-817000 fc=6842000 cc=252 chg=u
+[  194.848860] [   T5138] healthd: battery l=68 v=4060 t=32.5 h=2 st=2 c=-179000 fc=6820000 cc=252 chg=u
+[  208.860705] [  T14281] input: ydotoold virtual device as /devices/virtual/input/input13
+[  208.860994] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  208.861126] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[  240.289936] [  T15409] input: ydotoold virtual device as /devices/virtual/input/input14
+[  240.290836] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[  240.290965] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[  246.992909] [      T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[  246.993057] [      T1] systemd[1]: Detected architecture arm64.
+[  247.031890] [      T1] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[  254.852077] [   T5138] healthd: battery l=68 v=4060 t=32.5 h=2 st=2 c=-97000 fc=6842000 cc=252 chg=u
+[  314.852606] [   T5138] healthd: battery l=68 v=4065 t=32.5 h=2 st=2 c=45000 fc=6793000 cc=252 chg=u
+[  358.984845] [   T4627] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[  358.985425] [   T4627] servicemanager: Caller(pid=887,uid=1082,sid=u:r:droidloom_unconfined:s0) Unregistering artd
+[  358.985469] [   T4627] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ff5f83e25be0) with descriptor: '(not cached)'
+[  374.850038] [   T5138] healthd: battery l=68 v=4065 t=32.5 h=2 st=2 c=-61000 fc=6815000 cc=252 chg=u
+[  411.220219] [   T5138] healthd: battery l=68 v=4065 t=32.3 h=2 st=2 c=-115000 fc=6815000 cc=252 chg=u
+[  414.300285] [   T5138] healthd: battery l=68 v=4064 t=32.5 h=2 st=2 c=-137000 fc=6815000 cc=252 chg=u
+[  415.835657] [   T5138] healthd: battery l=68 v=4064 t=32.3 h=2 st=2 c=-74000 fc=6815000 cc=252 chg=u
+[  434.849374] [   T5138] healthd: battery l=68 v=4065 t=32.3 h=2 st=2 c=-88000 fc=6842000 cc=252 chg=u
+[  471.261304] [   T5138] healthd: battery l=68 v=4065 t=31.9 h=2 st=2 c=209000 fc=6794000 cc=252 chg=u
+[  494.849109] [   T5138] healthd: battery l=68 v=4066 t=31.9 h=2 st=2 c=213000 fc=6794000 cc=252 chg=u
+[  554.847822] [   T5138] healthd: battery l=68 v=4065 t=31.5 h=2 st=2 c=196000 fc=6794000 cc=252 chg=u
+[  579.013766] [   T5138] healthd: battery l=68 v=4066 t=31.3 h=2 st=2 c=224000 fc=6794000 cc=252 chg=u
+[  583.629677] [   T5138] healthd: battery l=68 v=4065 t=31.5 h=2 st=2 c=183000 fc=6794000 cc=252 chg=u
+[  585.169099] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=152000 fc=6794000 cc=252 chg=u
+[  592.870885] [   T5138] healthd: battery l=68 v=4061 t=31.5 h=2 st=2 c=126000 fc=6794000 cc=252 chg=u
+[  594.402752] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=89000 fc=6794000 cc=252 chg=u
+[  599.022575] [   T5138] healthd: battery l=68 v=4062 t=31.5 h=2 st=2 c=121000 fc=6794000 cc=252 chg=u
+[  600.561025] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=119000 fc=6794000 cc=252 chg=u
+[  606.720269] [   T5138] healthd: battery l=68 v=4063 t=31.5 h=2 st=2 c=125000 fc=6794000 cc=252 chg=u
+[  608.259060] [   T5138] healthd: battery l=68 v=4063 t=31.3 h=2 st=2 c=121000 fc=6794000 cc=252 chg=u
+[  611.346649] [   T5138] healthd: battery l=68 v=4063 t=31.5 h=2 st=2 c=121000 fc=6794000 cc=252 chg=u
+[  614.846084] [   T5138] healthd: battery l=68 v=4060 t=31.5 h=2 st=2 c=128000 fc=6794000 cc=252 chg=u
+[  674.845947] [   T5138] healthd: battery l=68 v=4061 t=31.5 h=2 st=2 c=-174000 fc=6821000 cc=252 chg=u
+[  734.847158] [   T5138] healthd: battery l=68 v=4051 t=31.7 h=2 st=2 c=-438000 fc=6842000 cc=252 chg=u
+[  794.847205] [   T5138] healthd: battery l=68 v=4063 t=31.7 h=2 st=2 c=-385000 fc=6842000 cc=252 chg=u
+[  854.845209] [   T5138] healthd: battery l=68 v=4063 t=31.7 h=2 st=2 c=-128000 fc=6842000 cc=252 chg=u
+[  914.845195] [   T5138] healthd: battery l=68 v=4064 t=31.9 h=2 st=2 c=146000 fc=6797000 cc=252 chg=u
+[  974.845705] [   T5138] healthd: battery l=68 v=4066 t=31.9 h=2 st=2 c=237000 fc=6797000 cc=252 chg=u
+[ 1034.845346] [   T5138] healthd: battery l=68 v=4065 t=31.9 h=2 st=2 c=226000 fc=6797000 cc=252 chg=u
+[ 1094.844884] [   T5138] healthd: battery l=68 v=4060 t=31.9 h=2 st=2 c=-38000 fc=6797000 cc=252 chg=u
+[ 1150.121375] [   T5138] healthd: battery l=68 v=4064 t=31.3 h=2 st=2 c=112000 fc=6798000 cc=252 chg=u
+[ 1154.843280] [   T5138] healthd: battery l=68 v=4065 t=31.3 h=2 st=2 c=110000 fc=6798000 cc=252 chg=u
+[ 1214.843299] [   T5138] healthd: battery l=68 v=4066 t=31.3 h=2 st=2 c=71000 fc=6798000 cc=252 chg=u
+[ 1274.842865] [   T5138] healthd: battery l=68 v=4066 t=31.1 h=2 st=2 c=91000 fc=6798000 cc=252 chg=u
+[ 1280.961900] [   T5138] healthd: battery l=68 v=4065 t=30.9 h=2 st=2 c=89000 fc=6798000 cc=252 chg=u
+[ 1334.843406] [   T5138] healthd: battery l=68 v=4067 t=30.7 h=2 st=2 c=131000 fc=6798000 cc=252 chg=u
+[ 1394.843447] [   T5138] healthd: battery l=68 v=4068 t=30.5 h=2 st=2 c=121000 fc=6798000 cc=252 chg=u
+[ 1454.842856] [   T5138] healthd: battery l=68 v=4067 t=30.5 h=2 st=2 c=132000 fc=6798000 cc=252 chg=u
+[ 1467.218160] [   T5138] healthd: battery l=68 v=4069 t=30.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1468.756454] [   T5138] healthd: battery l=68 v=4069 t=30.5 h=2 st=2 c=112000 fc=6798000 cc=252 chg=u
+[ 1470.296038] [   T5138] healthd: battery l=68 v=4068 t=30.3 h=2 st=2 c=102000 fc=6798000 cc=252 chg=u
+[ 1514.842260] [   T5138] healthd: battery l=68 v=4069 t=30.3 h=2 st=2 c=134000 fc=6798000 cc=252 chg=u
+[ 1574.842941] [   T5138] healthd: battery l=68 v=4068 t=30.1 h=2 st=2 c=102000 fc=6798000 cc=252 chg=u
+[ 1584.201995] [   T5138] healthd: battery l=68 v=4067 t=29.9 h=2 st=2 c=93000 fc=6798000 cc=252 chg=u
+[ 1585.744868] [   T5138] healthd: battery l=68 v=4069 t=30.1 h=2 st=2 c=86000 fc=6798000 cc=252 chg=u
+[ 1588.819604] [   T5138] healthd: battery l=68 v=4068 t=29.9 h=2 st=2 c=97000 fc=6798000 cc=252 chg=u
+[ 1634.841529] [   T5138] healthd: battery l=68 v=4070 t=29.9 h=2 st=2 c=131000 fc=6798000 cc=252 chg=u
+[ 1694.842016] [   T5138] healthd: battery l=68 v=4071 t=29.9 h=2 st=2 c=126000 fc=6798000 cc=252 chg=u
+[ 1747.365502] [   T5138] healthd: battery l=69 v=4070 t=29.7 h=2 st=2 c=98000 fc=6798000 cc=252 chg=u
+[ 1754.840859] [   T5138] healthd: battery l=69 v=4068 t=29.7 h=2 st=2 c=80000 fc=6798000 cc=252 chg=u
+[ 1765.600195] [   T5138] healthd: battery l=69 v=4070 t=29.7 h=2 st=2 c=123000 fc=6798000 cc=252 chg=u
+[ 1814.841334] [   T5138] healthd: battery l=69 v=4070 t=29.5 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1873.588922] [   T5138] healthd: battery l=69 v=4071 t=29.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1874.841845] [   T5138] healthd: battery l=69 v=4071 t=29.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 1934.840263] [   T5138] healthd: battery l=69 v=4072 t=29.3 h=2 st=2 c=144000 fc=6798000 cc=252 chg=u
+[ 1994.838771] [   T5138] healthd: battery l=69 v=4073 t=29.1 h=2 st=2 c=136000 fc=6798000 cc=252 chg=u
+[ 1996.734443] [   T5138] healthd: battery l=69 v=4073 t=28.9 h=2 st=2 c=137000 fc=6797000 cc=252 chg=u
+[ 2054.839862] [   T5138] healthd: battery l=69 v=4072 t=28.7 h=2 st=2 c=131000 fc=6798000 cc=252 chg=u
+[ 2114.839950] [   T5138] healthd: battery l=69 v=4073 t=28.7 h=2 st=2 c=110000 fc=6798000 cc=252 chg=u
+[ 2161.435242] [   T5138] healthd: battery l=69 v=4073 t=29.1 h=2 st=2 c=102000 fc=6798000 cc=252 chg=u
+[ 2164.514617] [   T5138] healthd: battery l=69 v=4073 t=28.9 h=2 st=2 c=108000 fc=6798000 cc=252 chg=u
+[ 2166.057022] [   T5138] healthd: battery l=69 v=4074 t=29.1 h=2 st=2 c=104000 fc=6798000 cc=252 chg=u
+[ 2174.839612] [   T5138] healthd: battery l=69 v=4070 t=29.1 h=2 st=2 c=0 fc=6818000 cc=252 chg=u
+[ 2234.839291] [   T5138] healthd: battery l=69 v=4074 t=29.1 h=2 st=2 c=96000 fc=6798000 cc=252 chg=u
+[ 2294.838088] [   T5138] healthd: battery l=69 v=4074 t=29.1 h=2 st=2 c=135000 fc=6798000 cc=252 chg=u
+[ 2354.837014] [   T5138] healthd: battery l=69 v=4074 t=29.3 h=2 st=2 c=129000 fc=6797000 cc=252 chg=u
+[ 2414.838090] [   T5138] healthd: battery l=69 v=4074 t=29.3 h=2 st=2 c=32000 fc=6798000 cc=252 chg=u
+[ 2447.749326] [   T5138] healthd: battery l=69 v=4074 t=29.5 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 2449.288175] [   T5138] healthd: battery l=69 v=4074 t=29.3 h=2 st=2 c=128000 fc=6798000 cc=252 chg=u
+[ 2450.827994] [   T5138] healthd: battery l=69 v=4074 t=29.5 h=2 st=2 c=117000 fc=6798000 cc=252 chg=u
+[ 2474.837439] [   T5138] healthd: battery l=69 v=4074 t=29.5 h=2 st=2 c=119000 fc=6798000 cc=252 chg=u
+[ 2534.836201] [   T5138] healthd: battery l=69 v=4075 t=29.5 h=2 st=2 c=120000 fc=6798000 cc=252 chg=u
+[ 2594.837319] [   T5138] healthd: battery l=69 v=4075 t=29.7 h=2 st=2 c=117000 fc=6798000 cc=252 chg=u
+[ 2633.289296] [  T74560] input: ydotoold virtual device as /devices/virtual/input/input15
+[ 2633.289570] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2633.289664] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2647.422347] [   T4627] servicemanager: Caller(pid=1299,uid=10084,sid=u:r:droidloom_unconfined:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[ 2654.837285] [   T5138] healthd: battery l=69 v=4075 t=29.9 h=2 st=2 c=109000 fc=6842000 cc=252 chg=u
+[ 2656.758671] [  T75248] input: ydotoold virtual device as /devices/virtual/input/input16
+[ 2656.759012] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2656.759272] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2661.027213] [  T75717] input: elden-virtual-touch as /devices/virtual/input/input17
+[ 2661.027539] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 2661.027660] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 2706.803127] [  T77181] input: ydotoold virtual device as /devices/virtual/input/input18
+[ 2706.803359] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2706.803447] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2714.837129] [   T5138] healthd: battery l=69 v=4075 t=29.9 h=2 st=2 c=129000 fc=6798000 cc=252 chg=u
+[ 2744.839813] [  T78365] input: ydotoold virtual device as /devices/virtual/input/input19
+[ 2744.840073] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2744.840163] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2744.993309] [  T78395] input: elden-virtual-touch as /devices/virtual/input/input20
+[ 2744.993534] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 2744.993608] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 2774.835416] [   T5138] healthd: battery l=69 v=4071 t=29.9 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2792.565851] [   T5138] healthd: battery l=69 v=4070 t=30.1 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2794.105171] [   T5138] healthd: battery l=69 v=4074 t=29.9 h=2 st=2 c=46000 fc=6818000 cc=252 chg=u
+[ 2795.642972] [   T5138] healthd: battery l=69 v=4074 t=30.1 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2834.835148] [   T5138] healthd: battery l=69 v=4073 t=30.1 h=2 st=2 c=0 fc=6842000 cc=252 chg=u
+[ 2842.421462] [  T81128] input: ydotoold virtual device as /devices/virtual/input/input21
+[ 2842.421798] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2842.421983] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2863.845245] [  T81780] input: ydotoold virtual device as /devices/virtual/input/input22
+[ 2863.846162] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2863.846248] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2894.836196] [   T5138] healthd: battery l=69 v=4075 t=30.1 h=2 st=2 c=120000 fc=6798000 cc=252 chg=u
+[ 2954.835829] [   T5138] healthd: battery l=69 v=4075 t=30.3 h=2 st=2 c=111000 fc=6798000 cc=252 chg=u
+[ 2969.582478] [   T5138] healthd: battery l=69 v=4075 t=30.5 h=2 st=2 c=126000 fc=6798000 cc=252 chg=u
+[ 2971.122276] [   T5138] healthd: battery l=69 v=4075 t=30.3 h=2 st=2 c=125000 fc=6798000 cc=252 chg=u
+[ 2972.661616] [   T5138] healthd: battery l=69 v=4074 t=30.5 h=2 st=2 c=120000 fc=6798000 cc=252 chg=u
+[ 3014.834537] [   T5138] healthd: battery l=69 v=4076 t=30.5 h=2 st=2 c=129000 fc=6798000 cc=252 chg=u
+[ 3015.879314] [  T85575] input: ydotoold virtual device as /devices/virtual/input/input23
+[ 3015.879602] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3015.879695] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3020.673561] [  T86059] input: elden-virtual-touch as /devices/virtual/input/input24
+[ 3020.673828] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3020.673913] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3026.623102] [  T86435] input: elden-virtual-touch as /devices/virtual/input/input25
+[ 3026.623344] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3026.623414] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3051.851127] [  T87317] input: ydotoold virtual device as /devices/virtual/input/input26
+[ 3051.851426] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3051.851496] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3057.105165] [  T87808] input: elden-virtual-touch as /devices/virtual/input/input27
+[ 3057.105578] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3057.105666] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3063.124438] [  T88195] input: elden-virtual-touch as /devices/virtual/input/input28
+[ 3063.124776] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3063.124878] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 3074.833865] [   T5138] healthd: battery l=69 v=4074 t=30.5 h=2 st=2 c=98000 fc=6842000 cc=252 chg=u
+[ 3089.635323] [  T89081] input: ydotoold virtual device as /devices/virtual/input/input29
+[ 3089.636247] [   T4188] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 3089.636339] [   T4188] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 3094.089357] [  T89553] input: elden-virtual-touch as /devices/virtual/input/input30
+[ 3094.089637] [   T4188] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 3094.089738] [   T4188] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory

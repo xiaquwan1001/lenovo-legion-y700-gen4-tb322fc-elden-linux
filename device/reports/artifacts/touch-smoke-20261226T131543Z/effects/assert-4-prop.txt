@@ -1,0 +1,11 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py prop --key wlr-randr.transform --eq 270
+rc=0
+--stdout--
+source=baseline-readback.txt
+key=transform
+actual=270
+criterion=eq:270
+verdict=PASS
+
+--stderr--
+

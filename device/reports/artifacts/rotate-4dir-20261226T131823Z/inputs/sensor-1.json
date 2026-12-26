@@ -1,0 +1,13 @@
+{
+  "adapter": "sensor",
+  "verb": "act",
+  "action": "orientation left-up",
+  "utc": "2026-12-26T13:18:29Z",
+  "mode": "SensorProxy-mock(L1)",
+  "delivery": "sensorproxy-mock.sh emit -> ctl.fifo -> net.hadess.SensorProxy PropertiesChanged",
+  "cmd": "/home/xuqianhui/y700-elden/sensors-userspace/scripts/sensorproxy-mock.sh emit left-up",
+  "emit_rc": "0",
+  "rc": "4",
+  "blocked": "no-claimer: net.hadess.SensorProxy 无 ClaimAccelerometer 消费者（phosh/当前会话未启用传感器），注入无下游可观测效应",
+  "output": "[lock] acquired（1 pid=2509986）\nemit=OK orient=left-up log_line=mono=3255.281162 epoch=1798291109.238343 kind=emit orient=left-up dest=none claimers=0"
+}

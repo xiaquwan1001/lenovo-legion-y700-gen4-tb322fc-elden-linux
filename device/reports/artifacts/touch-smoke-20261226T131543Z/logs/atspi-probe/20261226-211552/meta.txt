@@ -1,0 +1,2 @@
+mode_cmd=timeout -k 5 60 python3 /tmp/atspi-probe.py 'list' '--json' '--max-depth' '8'
+lock_rc=0 rc=0

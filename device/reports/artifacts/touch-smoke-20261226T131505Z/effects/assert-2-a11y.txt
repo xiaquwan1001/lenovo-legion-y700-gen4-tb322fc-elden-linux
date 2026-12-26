@@ -1,0 +1,12 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py a11y --file effects/capture-a11y-dump.txt --grep 设置
+rc=0
+--stdout--
+source=capture-a11y-dump.txt
+json=1
+grep=设置
+path=
+matched=2
+verdict=PASS
+
+--stderr--
+

@@ -1,0 +1,12 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py exit_restore
+rc=0
+--stdout--
+baseline=baseline-readback.txt
+restore=restore-readback.txt
+compared=15
+diff_fields=0
+restore=BASELINE_MATCH
+verdict=PASS
+
+--stderr--
+

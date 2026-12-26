@@ -5,7 +5,7 @@
 #   observe.sh [--dry-run] probe
 #   observe.sh [--dry-run] frame NAME            # device-ctl grab -> effects/<phase>-<NAME>.png
 #   observe.sh [--dry-run] log-window SECS       # 上传 device/log-window.sh 后只读抓取 -> effects/log-window.txt
-#   observe.sh [--dry-run] a11y-dump [ARGS...]   # AT-SPI（强制 phosh/ux/scripts 路径）-> effects/a11y-dump.txt
+#   observe.sh [--dry-run] a11y-dump [ARGS...]   # AT-SPI（强制 phosh/ux/scripts 路径）-> effects/<phase>-a11y-dump.txt
 #   observe.sh [--dry-run] readback [NAME]       # 上传 device/readback-restore.sh 只读快照
 #   observe.sh [--dry-run] screencap [NAME]      # 转 android.sh read screencap
 #   observe.sh [--dry-run] record WAV            # 转 audio.sh read record
@@ -85,7 +85,9 @@ log-window)
 	exit 0 ;;
 a11y-dump)
 	adapter_need_out
-	dest="$FIXTURE_OUT/effects/a11y-dump.txt"
+	phase=${FIXTURE_PHASE:-capture}
+	phase=$(printf '%s' "$phase" | tr -c 'A-Za-z0-9._-' '_')
+	dest="$FIXTURE_OUT/effects/${phase}-a11y-dump.txt"
 	if adapter_dry; then
 		echo "[dry-run] ATSPI_PROBE=$ATSPI_PROBE OUT_ROOT=$FIXTURE_OUT/logs/atspi-probe $ATSPI_PROBE $* > $dest"
 		exit 0

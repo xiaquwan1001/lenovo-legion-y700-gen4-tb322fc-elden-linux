@@ -1,0 +1,11 @@
+{
+  "adapter": "sensor",
+  "verb": "act",
+  "action": "orientation bottom-up",
+  "utc": "2026-12-26T13:16:47Z",
+  "mode": "SensorProxy-mock(L1)",
+  "delivery": "sensorproxy-mock.sh emit -> ctl.fifo -> net.hadess.SensorProxy PropertiesChanged",
+  "cmd": "/home/xuqianhui/y700-elden/sensors-userspace/scripts/sensorproxy-mock.sh emit bottom-up",
+  "rc": "0",
+  "output": "[lock] acquired（1 pid=2506476）\nemit=OK orient=bottom-up log_line=mono=3152.960852 epoch=1798291006.918033 kind=emit orient=bottom-up dest=none claimers=0"
+}

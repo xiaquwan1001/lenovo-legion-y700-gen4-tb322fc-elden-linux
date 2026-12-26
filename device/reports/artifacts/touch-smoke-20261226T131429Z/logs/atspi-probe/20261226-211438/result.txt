@@ -1,0 +1,9707 @@
+[
+ {
+  "depth": 0,
+  "app": "phosh",
+  "role": "application",
+  "name": "phosh",
+  "actions": [],
+  "extents": null,
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/root"
+ },
+ {
+  "depth": 1,
+  "app": "phosh",
+  "role": "frame",
+  "name": "phosh panel",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   595
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/1"
+ },
+ {
+  "depth": 1,
+  "app": "phosh",
+  "role": "frame",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   595
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/2"
+ },
+ {
+  "depth": 1,
+  "app": "phosh",
+  "role": "frame",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   563
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/3"
+ },
+ {
+  "depth": 1,
+  "app": "phosh",
+  "role": "frame",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   595
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/4"
+ },
+ {
+  "depth": 1,
+  "app": "phosh",
+  "role": "frame",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   595
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/5"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   148,
+   37
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/6"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/7"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "phosh",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/8"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/9"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   148,
+   37
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/10"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   28
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/11"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/12"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "phosh",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/13"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/14"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/15"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "关闭",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   26
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/16"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   498,
+   37
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/17"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   563
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/18"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/19"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/20"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/21"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/22"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/23"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/24"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/25"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/26"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/27"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/28"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/29"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/30"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/31"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/32"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/33"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/34"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/35"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/36"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/37"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/38"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/39"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/40"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/41"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/42"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/43"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/44"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/45"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/46"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/47"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/48"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/49"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/50"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/51"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/52"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/53"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/54"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/55"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/56"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/57"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/58"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/59"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/60"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/61"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/62"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/63"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/64"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/65"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/66"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/67"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/68"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/69"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/70"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/71"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/72"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/73"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/74"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/75"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/76"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/77"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/78"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/79"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/80"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/81"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/82"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/83"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/84"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/85"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/86"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/87"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/88"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/89"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/90"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/91"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/92"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/93"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/94"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/95"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/96"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/97"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/98"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/99"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/100"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/101"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/102"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/103"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/104"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/105"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/106"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/107"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/108"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/109"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/110"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/111"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/112"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/113"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/114"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/115"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/116"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/117"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/118"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/119"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/120"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/121"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/122"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "播放/暂停",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/123"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "下一曲",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/124"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "上一曲",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/125"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/126"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/127"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/128"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/129"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/130"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/131"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/132"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/133"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/134"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/135"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/136"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/137"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/138"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/139"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/140"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/141"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/142"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/143"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/144"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/145"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/146"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/147"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/148"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/149"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/150"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/151"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/152"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/153"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/154"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "编写消息",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/155"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "新建窗口",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/156"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/157"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/158"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/159"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/160"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/161"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/162"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/163"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/164"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/165"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/166"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/167"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/168"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/169"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/170"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/171"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/172"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/173"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/174"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/175"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/176"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/177"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/178"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/179"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/180"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/181"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/182"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/183"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/184"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/185"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/186"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/187"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/188"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/189"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/190"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/191"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/192"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/193"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/194"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/195"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/196"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/197"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/198"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/199"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/200"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/201"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/202"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/203"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/204"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/205"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/206"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/207"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/208"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/209"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/210"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/211"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/212"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/213"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/214"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/215"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/216"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/217"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/218"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/219"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/220"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/221"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/222"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/223"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/224"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/225"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/226"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/227"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/228"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/229"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/230"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/231"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/232"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/233"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/234"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/235"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/236"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/237"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/238"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/239"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/240"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/241"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/242"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/243"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/244"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/245"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/246"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/247"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/248"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/249"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/250"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/251"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/252"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/253"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/254"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/255"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "新建窗口",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/256"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/257"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/258"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/259"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/260"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/261"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/262"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/263"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/264"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/265"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/266"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/267"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/268"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/269"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/270"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/271"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "新建窗口",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/272"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/273"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/274"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/275"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/276"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/277"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/278"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/279"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/280"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/281"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/282"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/283"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/284"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/285"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/286"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/287"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/288"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/289"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/290"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/291"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/292"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/293"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/294"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/295"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/296"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/297"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/298"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/299"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/300"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/301"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/302"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/303"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/304"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/305"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/306"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/307"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/308"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/309"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/310"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/311"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/312"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/313"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/314"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/315"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/316"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/317"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/318"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/319"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/320"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/321"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/322"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/323"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/324"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/325"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/326"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/327"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/328"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/329"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/330"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/331"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/332"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/333"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/334"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/335"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/336"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/337"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/338"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/339"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/340"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/341"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/342"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/343"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/344"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/345"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/346"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/347"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/348"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/349"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/350"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/351"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/352"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/353"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/354"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/355"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/356"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/357"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/358"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/359"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/360"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/361"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/362"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/363"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/364"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/365"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/366"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/367"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/368"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/369"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/370"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/371"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/372"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/373"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/374"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/375"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/376"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/377"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/378"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/379"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/380"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/381"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/382"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/383"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/384"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/385"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "新建窗口",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/386"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "新建标签页",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/387"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/388"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/389"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/390"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/391"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/392"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/393"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/394"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/395"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/396"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/397"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/398"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/399"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/400"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/401"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/402"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/403"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/404"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/405"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/406"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/407"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/408"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/409"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/410"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/411"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/412"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/413"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/414"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/415"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/416"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/417"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/418"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/419"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/420"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/421"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/422"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/423"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/424"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/425"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/426"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/427"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/428"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/429"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/430"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/431"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/432"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/433"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/434"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/435"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/436"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/437"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/438"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/439"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/440"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/441"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/442"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/443"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/444"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/445"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/446"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/447"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/448"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/449"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/450"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/451"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/452"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/453"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/454"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/455"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/456"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/457"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/458"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "Stop Waydroid",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/459"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "Initialize Waydroid",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/460"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/461"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/462"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/463"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/464"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/465"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/466"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/467"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/468"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/469"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/470"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "添加到收藏夹(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/471"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/472"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/473"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/474"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/475"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/476"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/477"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/478"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/479"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/480"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/481"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/482"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/483"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/484"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "从收藏夹中移除(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/485"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/486"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/487"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/488"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/489"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/490"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/491"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/492"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/493"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/494"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/495"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/496"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/497"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/498"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "从收藏夹中移除(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/499"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/500"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/501"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/502"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/503"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/504"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/505"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/506"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/507"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/508"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/509"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/510"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/511"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/512"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "从收藏夹中移除(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/513"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/514"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/515"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/516"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/517"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/518"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/519"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/520"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/521"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/522"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/523"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/524"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/525"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/526"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "从收藏夹中移除(F)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/527"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "查看详情(D)",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/528"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "button",
+  "name": "卸载",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/529"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/530"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   15
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/531"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   15,
+   950,
+   548
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/532"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   15,
+   950,
+   234
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/533"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   255,
+   950,
+   308
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/534"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   255,
+   950,
+   308
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/535"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   255,
+   950,
+   308
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/536"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   255,
+   950,
+   308
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/537"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/538"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/539"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/540"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   255,
+   950,
+   52
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/541"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "scroll pane",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   307,
+   950,
+   256
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/542"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   287,
+   15,
+   375,
+   234
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/617"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   287,
+   15,
+   375,
+   234
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/618"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "button",
+  "name": "",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   287,
+   15,
+   375,
+   234
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/619"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   375,
+   0,
+   200,
+   15
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/543"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   375,
+   0,
+   200,
+   15
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/544"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   375,
+   0,
+   200,
+   15
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/545"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   28
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/546"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/547"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "phosh",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/548"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/549"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/550"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "关闭",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   26
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/551"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   148,
+   37
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/552"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   28
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/553"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/554"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "phosh",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   74,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/555"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/556"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/557"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "关闭",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   26
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/558"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   250,
+   37
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/559"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   595
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/560"
+ },
+ {
+  "depth": 2,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/561"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/562"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "关机(P)…",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/563"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "重启(R)…",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/564"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "挂起(S)…",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/565"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "登出(L)…",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/566"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   76
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/567"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   76,
+   950,
+   419
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/568"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   495,
+   950,
+   100
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/569"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   495,
+   950,
+   100
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/570"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   563,
+   950,
+   32
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/571"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   567,
+   57,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/572"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "label",
+  "name": "21:14",
+  "actions": [],
+  "extents": [
+   453,
+   569,
+   44,
+   22
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/573"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   497,
+   567,
+   453,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/574"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   497,
+   567,
+   444,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/575"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   890,
+   567,
+   51,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/576"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   890,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/577"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   890,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/578"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   890,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/579"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   890,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/580"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   890,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/581"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   890,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/582"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   9,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/583"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   9,
+   567,
+   24,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/584"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   33,
+   567,
+   24,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/585"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   57,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/586"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   57,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/587"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   57,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/588"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   57,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/589"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   57,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/590"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   57,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/591"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   33,
+   567,
+   24,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/592"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   9,
+   567,
+   24,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/593"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   9,
+   567,
+   1,
+   24
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/594"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "scroll pane",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   76,
+   950,
+   419
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/595"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "viewport",
+  "name": "",
+  "actions": [],
+  "extents": [
+   6,
+   76,
+   938,
+   419
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/596"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "scroll bar",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/597"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "scroll bar",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   5,
+   150
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/598"
+ },
+ {
+  "depth": 6,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   18,
+   76,
+   914,
+   419
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/599"
+ },
+ {
+  "depth": 7,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   131,
+   76,
+   687,
+   419
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/600"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   131,
+   76,
+   341,
+   419
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/601"
+ },
+ {
+  "depth": 8,
+  "app": "phosh",
+  "role": "panel",
+  "name": "",
+  "actions": [],
+  "extents": [
+   478,
+   76,
+   340,
+   419
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/602"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   16,
+   16,
+   40,
+   44
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/603"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   422,
+   16,
+   106,
+   44
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/604"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "toggle button",
+  "name": "菜单",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   894,
+   16,
+   40,
+   44
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/605"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "label",
+  "name": "21:14",
+  "actions": [],
+  "extents": [
+   422,
+   18,
+   106,
+   20
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/606"
+ },
+ {
+  "depth": 5,
+  "app": "phosh",
+  "role": "label",
+  "name": "12月26日 星期六",
+  "actions": [],
+  "extents": [
+   422,
+   38,
+   106,
+   22
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/607"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   28
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/608"
+ },
+ {
+  "depth": 3,
+  "app": "phosh",
+  "role": "filler",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   114,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/609"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "phosh panel",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   114,
+   19
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/610"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "label",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/611"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "separator",
+  "name": "",
+  "actions": [],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   1,
+   1
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/612"
+ },
+ {
+  "depth": 4,
+  "app": "phosh",
+  "role": "button",
+  "name": "关闭",
+  "actions": [
+   "点击"
+  ],
+  "extents": [
+   -2147483648,
+   -2147483648,
+   26,
+   26
+  ],
+  "bus": ":1.1",
+  "path": "/org/a11y/atspi/accessible/613"
+ },
+ {
+  "depth": 0,
+  "app": "phosh-osk-stevia",
+  "role": "application",
+  "name": "phosh-osk-stevia",
+  "actions": [],
+  "extents": null,
+  "bus": ":1.3",
+  "path": "/org/a11y/atspi/accessible/root"
+ },
+ {
+  "depth": 0,
+  "app": "xdg-desktop-portal-gtk",
+  "role": "application",
+  "name": "xdg-desktop-portal-gtk",
+  "actions": [],
+  "extents": null,
+  "bus": ":1.5",
+  "path": "/org/a11y/atspi/accessible/root"
+ },
+ {
+  "depth": 0,
+  "app": "com.appshub.bettbox",
+  "role": "application",
+  "name": "com.appshub.bettbox",
+  "actions": [],
+  "extents": null,
+  "bus": ":1.4",
+  "path": "/org/a11y/atspi/accessible/root"
+ },
+ {
+  "depth": 0,
+  "app": "gnome-control-center",
+  "role": "application",
+  "name": "gnome-control-center",
+  "actions": [],
+  "extents": null,
+  "bus": ":1.10",
+  "path": "/org/a11y/atspi/accessible/root"
+ },
+ {
+  "depth": 1,
+  "app": "gnome-control-center",
+  "role": "window",
+  "name": "设置",
+  "actions": [
+   "window.close",
+   "default.activate",
+   "window.toggle-maximized"
+  ],
+  "extents": [
+   0,
+   0,
+   950,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/f1c577f3_8453_4b95_a75f_dfbd115fdf8e"
+ },
+ {
+  "depth": 2,
+  "app": "gnome-control-center",
+  "role": "generic",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/09b964f3_f819_4a23_981d_5bb1feb249f4"
+ },
+ {
+  "depth": 3,
+  "app": "gnome-control-center",
+  "role": "generic",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/f3389e5d_8ad9_4d9c_ab26_81a49d85ed65"
+ },
+ {
+  "depth": 4,
+  "app": "gnome-control-center",
+  "role": "generic",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   950,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/c14235e3_c3cd_4db9_b7db_b8e4c1c5bf49"
+ },
+ {
+  "depth": 5,
+  "app": "gnome-control-center",
+  "role": "group",
+  "name": "",
+  "actions": [
+   "navigation.pop"
+  ],
+  "extents": [
+   0,
+   0,
+   950,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/9df00cd7_8aac_49f1_adcf_9e11d748d3d8"
+ },
+ {
+  "depth": 6,
+  "app": "gnome-control-center",
+  "role": "generic",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   237,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/4fc97bf5_34fe_42f9_8cd6_ca1b654186b5"
+ },
+ {
+  "depth": 6,
+  "app": "gnome-control-center",
+  "role": "generic",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   713,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/87899a35_06fd_4303_9f6f_efbdd8542967"
+ },
+ {
+  "depth": 7,
+  "app": "gnome-control-center",
+  "role": "group",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   713,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/05a5b94b_f87c_416a_810b_5afec0972d65"
+ },
+ {
+  "depth": 8,
+  "app": "gnome-control-center",
+  "role": "group",
+  "name": "",
+  "actions": [
+   "navigation.pop"
+  ],
+  "extents": [
+   0,
+   0,
+   713,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/ef2525c4_6980_4241_aba2_ef7a248f65f8"
+ },
+ {
+  "depth": 7,
+  "app": "gnome-control-center",
+  "role": "group",
+  "name": "设置",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   237,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/fcf5bd39_1b0a_458e_a058_d39e74df68d1"
+ },
+ {
+  "depth": 8,
+  "app": "gnome-control-center",
+  "role": "group",
+  "name": "",
+  "actions": [],
+  "extents": [
+   0,
+   0,
+   237,
+   548
+  ],
+  "bus": ":1.10",
+  "path": "/org/gnome/Settings/a11y/c6775d2e_3ee6_4086_9155_569c1af53d57"
+ }
+]

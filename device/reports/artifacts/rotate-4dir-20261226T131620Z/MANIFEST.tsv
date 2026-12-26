@@ -1,0 +1,16 @@
+idx	category	name	utc	elapsed_ms	sha256	bytes	file
+1	effects	assert-1-exit_restore.txt	2026-12-26T13:16:25Z	0	36848c151e22eb1739da9b098000d2b0a970246d6b83e70063610d56b9cb3ab8	248	effects/assert-1-exit_restore.txt
+2	inputs	sensor-1.json	2026-12-26T13:16:25Z	0	fd86eb5a1f4f3cde91c426e2d08f68a3b71ba989a4b31061eb02be085113e970	698	inputs/sensor-1.json
+3	logs	action-5.log	2026-12-26T13:16:25Z	0	8610847b933ee011b9d30667b566a30f58d48098fe08df3d31d90dd580b22273	754	logs/action-5.log
+4	logs	cmd.log	2026-12-26T13:16:25Z	0	ffdf36eacbf2b643174134ba6d5a537df5e5bb8a845b4f4c3de42696d0cdc722	1548	logs/cmd.log
+5	logs	observe-4.log	2026-12-26T13:16:25Z	0	64e2dfc4180b0ef810853b97c0e2c33fdf07cb8d290e763d000a5cafb43ab708	384	logs/observe-4.log
+6	logs	observe-7.log	2026-12-26T13:16:25Z	0	a95416257736895a545c971e63d15d76718342420b346540e7fa00671075ed85	383	logs/observe-7.log
+7	logs	readback.stderr	2026-12-26T13:16:25Z	0	e622b559ce082e2e94fe2aa835a552efc282dbde25a9a4d4db25b17337914cda	35	logs/readback.stderr
+8	logs	setup-1.log	2026-12-26T13:16:25Z	0	7de666dceb818914ea0ee35d675ca76d2b1171c9e6bf903c47ebbace46be5fe1	165	logs/setup-1.log
+9	logs	setup-2.log	2026-12-26T13:16:25Z	0	2cc2daee806069ba497ca40c25249b88da0a8bcbc4a7fbfbfa079c9e8c0c524e	322	logs/setup-2.log
+10	logs	setup-3.log	2026-12-26T13:16:25Z	0	87f7b52fe0f5305737698c3ab8a4b27709c509e6591bca14754f8a8ccf5dbfa7	320	logs/setup-3.log
+11	restore	baseline-readback.txt	2026-12-26T13:16:25Z	0	4ac433343877946b29f5fc4edd1a7213c6a0033d4b09c54802e0ac4f02a2a68e	333	restore/baseline-readback.txt
+12	restore	restore-readback.txt	2026-12-26T13:16:25Z	0	4ac433343877946b29f5fc4edd1a7213c6a0033d4b09c54802e0ac4f02a2a68e	333	restore/restore-readback.txt
+13	restore	restore-sensor-teardown.log	2026-12-26T13:16:25Z	0	49af53e8e851b6d1ef60008db9d5d4bce9b5515e8e9737cd0765e421adb91000	362	restore/restore-sensor-teardown.log
+14	root	scene.txt	2026-12-26T13:16:25Z	0	213f8205fff925913aca07d419bff3625cab7a526ed9b9676aae9f23dbbd42fb	1186	scene.txt
+15	root	summary.txt	2026-12-26T13:16:25Z	0	db8a5f084edf88bcb6700d5a3836923b086f8f8cc907ab68925822bee6d1dc2e	790	summary.txt

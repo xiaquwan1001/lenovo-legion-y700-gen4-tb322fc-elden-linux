@@ -188,10 +188,9 @@ def prim_screen_bbox(ctx, argv):
     def resolve_frame(name, kind):
         if Path(name).is_file():
             return Path(name)
-        for rel in ("effects/%s-%s.png" % (kind, name), "effects/%s.png" % name,
-                    "effects/%s-%s.png" % (kind, name) if ctx.out is None else ""):
-            if not rel:
-                continue
+        kinds = [kind] + [k for k in ("baseline", "capture") if k != kind]
+        cands = ["effects/%s-%s.png" % (k, name) for k in kinds] + ["effects/%s.png" % name]
+        for rel in cands:
             p = ctx.out / rel if ctx.out else Path(rel)
             if p.is_file():
                 return p
@@ -346,8 +345,8 @@ def prim_a11y(ctx, argv):
         if not p.is_file():
             return 4, ["error=source_missing", "file=%s" % p]
     else:
-        p = find_latest(ctx, ["effects/a11y-dump.json", "effects/a11y-dump.txt",
-                              "effects/a11y-*.json", "effects/a11y-*.txt"])
+        p = find_latest(ctx, ["effects/capture-a11y-dump.txt", "effects/a11y-dump.json", "effects/a11y-dump.txt",
+                              "effects/a11y-*.json", "effects/a11y-*.txt", "effects/baseline-a11y-dump.txt"])
         if p is None:
             return 4, ["error=source_missing", "source=a11y-dump"]
     text = p.read_text(errors="replace")
@@ -573,10 +572,26 @@ def prim_no_log(ctx, argv):
     if source in section_markers and not any(m in text for m in section_markers[source]):
         return 5, ["source=%s" % source, "source_absent=section_missing",
                    "file=%s" % p.name, "verdict=SKIP"]
+    # 只取目标 source 的段（journal 行与 dmesg 行格式不同）；给了 --comm 时只匹配该进程名
+    scan_text = text
+    if source in section_markers:
+        key = section_markers[source][0]
+        marker = "== %s ==" % key
+        idx = text.find(marker)
+        if idx >= 0:
+            rest_txt = text[idx + len(marker):]
+            end = rest_txt.find("\n== source=")
+            scan_text = rest_txt if end < 0 else rest_txt[:end]
+    comm_rx = None
+    if comm:
+        comm_rx = re.compile(r"(?:^|\s)%s\[\d+\]:" % re.escape(comm))
     hits = []
-    for ln in text.splitlines():
-        if rx.search(ln):
-            hits.append(ln.strip()[:160])
+    for ln in scan_text.splitlines():
+        if not rx.search(ln):
+            continue
+        if comm_rx is not None and not comm_rx.search(ln):
+            continue
+        hits.append(ln.strip()[:160])
     ok = not hits
     lines = [
         "source=%s" % source, "file=%s" % p.name,

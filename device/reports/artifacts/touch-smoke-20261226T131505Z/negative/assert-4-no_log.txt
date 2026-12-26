@@ -1,0 +1,16 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py no_log --win 30 --re CRITICAL|assertion|Timeout --source journal --comm phoc
+rc=1
+--stdout--
+source=journal
+file=log-window.txt
+window=30
+re=CRITICAL|assertion|Timeout
+comm=phoc
+hits=503
+verdict=FAIL
+hit=2026-12-26T21:15:15+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+hit=2026-12-26T21:15:15+08:00 elden phosh[1720]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+hit=2026-12-26T21:15:15+08:00 elden phosh[1720]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+
+--stderr--
+

@@ -1,0 +1,11 @@
+{
+  "adapter": "touch",
+  "verb": "act",
+  "action": "tap 5 5",
+  "utc": "2026-12-26T13:14:41Z",
+  "logical_xy": "5,5",
+  "cmd": "/home/xuqianhui/y700-elden/device/scripts/device-ctl tap 5 5",
+  "delivery": "device-ctl->uinput-touch->/dev/uinput (TouchPoints/VS_W/H)",
+  "rc": "0",
+  "output": "[lock] acquired（1 pid=2493436）"
+}

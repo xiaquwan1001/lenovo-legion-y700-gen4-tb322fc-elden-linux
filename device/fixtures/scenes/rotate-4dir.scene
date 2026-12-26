@@ -28,5 +28,6 @@ settle 0.8
 capture readback neg-normal
 assert transform --file effects/readback-neg-normal.txt --eq 0 --tag neg
 assert no_log --win 30 --re 'CRITICAL|assertion|Timeout' --source journal --comm phoc
+restore sensor teardown
 restore restore-baseline
 assert exit_restore

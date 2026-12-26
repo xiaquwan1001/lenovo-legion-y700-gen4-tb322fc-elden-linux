@@ -1,0 +1,10 @@
+{
+  "adapter": "sensor",
+  "verb": "act",
+  "action": "orientation left-up",
+  "utc": "2026-12-26T13:16:24Z",
+  "mode": "SensorProxy-mock(L1)",
+  "stage": "up",
+  "rc": "1",
+  "output": "[lock] acquired（1 pid=2503318）\n[lock] acquired（1 pid=2503335）\nscp: dest open \"/tmp/sensorproxy-mock/sensorproxy-mock.py.dctl-new\": No such file or directory\r\nscp: failed to upload file /home/xuqianhui/y700-elden/sensors-userspace/scripts/sensorproxy-mock.py to /tmp/sensorproxy-mock/sensorproxy-mock.py.dctl-new\r\ndevice-ctl: scp 上传失败（/home/xuqianhui/y700-elden/sensors-userspace/scripts/sensorproxy-mock.py → root@192.168.7.1:/tmp/sensorproxy-mock/sensorproxy-mock.py.dctl-new）"
+}

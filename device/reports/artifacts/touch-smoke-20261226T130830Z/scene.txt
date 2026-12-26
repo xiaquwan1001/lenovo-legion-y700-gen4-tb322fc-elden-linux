@@ -1,0 +1,24 @@
+# touch-smoke — 触摸命中 + 阴性空白点对照（L1 设备软件注入）
+# 坐标 = 逻辑坐标（device-ctl touch_native 换算唯一实现）；HIL/真实压力保留 unverified。
+fixture touch-smoke
+layer L1
+setup device-ctl wait-ssh 30
+setup observe probe
+setup touch probe
+baseline frame pre
+baseline a11y-dump --json
+baseline readback
+action touch tap 512 420
+settle 1.2
+capture frame after
+capture log-window 5
+assert screen_bbox --base pre --frame after --region 0,0,1013,634 --diff-ratio>=0.02
+assert a11y --grep 设置
+negative-control touch tap 5 5
+settle 1.0
+capture frame neg-after
+assert screen_bbox --base after --frame neg-after --region 0,0,1013,634 --diff-ratio<0.005 --tag neg
+assert no_log --win 30 --re 'CRITICAL|assertion|Timeout' --source journal --comm phoc
+assert prop --key wlr-randr.transform --eq 270
+restore restore-baseline
+assert exit_restore

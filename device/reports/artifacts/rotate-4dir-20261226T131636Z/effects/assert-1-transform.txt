@@ -1,0 +1,10 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py transform --file effects/readback-left-up.txt --eq 90
+rc=1
+--stdout--
+source=readback-left-up.txt
+transform=270
+criterion=eq:90
+verdict=FAIL
+
+--stderr--
+

@@ -1,0 +1,12 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py a11y --grep 设置
+rc=1
+--stdout--
+source=a11y-dump.txt
+json=1
+grep=设置
+path=
+matched=0
+verdict=FAIL
+
+--stderr--
+

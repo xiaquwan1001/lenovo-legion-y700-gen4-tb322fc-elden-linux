@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py screen_bbox --base after --frame neg-after --region 0,80,3040,1904 --diff-ratio<0.005 --tag neg
+rc=4
+--stdout--
+error=source_missing
+base=None
+frame=/home/xuqianhui/y700-elden/device/reports/artifacts/touch-smoke-20261226T131429Z/effects/capture-neg-after.png
+
+--stderr--
+

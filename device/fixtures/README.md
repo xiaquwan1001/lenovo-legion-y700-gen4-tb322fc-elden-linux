@@ -137,7 +137,19 @@ L0–L2 只证明下游软件链路，**不得**写成物理通路已验证。
 `device-ctl` / `atspi-probe.sh` 见该 env 继承同一把锁而不自锁。`--selftest` 里已验证：
 子进程见 `DEVICE_LOCK_HELD=1`、运行中锁被外层持有、嵌套 `device_lock_acquire` 立即返回 0。
 
-## 本轮状态（P0 host-only）
+## 真机首轮接入（2026-12-26；L1）
+
+报告：`device/reports/fixture-platform-device-20261226.md`
+
+- **touch-smoke = PASS（6/6 断言）**：`device/reports/artifacts/touch-smoke-20261226T131543Z/`
+  （app 网格点按 `设置` 图标 → AT-SPI `设置` 命中 → 空白点阴性对照 diff=0.00011 → 杀 `gnome-control-c` 回网格，15 字段读回一致）。
+- **rotate-4dir = BLOCKED（显式原因）**：`device/reports/artifacts/rotate-4dir-20261226T131841Z/`
+  —— SensorProxy 替身 up/emit 成功（`emit=OK ... claimers=0`），但当前会话 phosh 未 `ClaimAccelerometer`，
+  无下游消费者；替身 teardown 恢复 `iio-sensor-proxy active / HasAccelerometer=b true`，读回一致。
+- **inhibit-boundary = BLOCKED（显式原因）**：`device/reports/artifacts/inhibit-boundary-20261226T131928Z/`
+  —— `key-input act power` 属 P1-1（独立 KEY_POWER uinput 工具未接线），关窗+读回恢复通过。
+
+## 状态（P0 host-only；真机首轮见上）
 
 - 已实现可离线验收：runner/入口/断言库/适配器薄封装/设备侧只读脚本/3 条样例场景/自测。
 - 真实执行能力：`observe`（frame/log-window/a11y/readback）、`touch`（tap/swipe/arc）、

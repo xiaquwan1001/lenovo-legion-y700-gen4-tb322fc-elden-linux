@@ -1,0 +1,13 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py no_log --win 30 --re CRITICAL|assertion|Timeout --source journal --comm phoc
+rc=0
+--stdout--
+source=journal
+file=log-window.txt
+window=30
+re=CRITICAL|assertion|Timeout
+comm=phoc
+hits=0
+verdict=PASS
+
+--stderr--
+

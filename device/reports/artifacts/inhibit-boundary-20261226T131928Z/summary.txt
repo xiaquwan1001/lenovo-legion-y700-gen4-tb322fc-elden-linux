@@ -1,0 +1,23 @@
+fixture=inhibit-boundary
+utc=2026-12-26T13:19:39Z
+tag=inhibit-boundary
+status=BLOCKED
+layer=L1
+layers_observed=L1
+physical_residual=unverified
+hil=not-executed
+exit_code=4
+asserts_total=1
+asserts_pass=1
+asserts_fail=0
+asserts_skip=0
+asserts_blocked=0
+negative_control=MISSING
+five_pieces=inputs:ok effects:ok negative:missing restore:ok evidence_dir:ok
+restore=BASELINE_MATCH
+settle_seconds=2.500
+stop_reason=BLOCKED:action_key_rc4
+evidence_dir=device/reports/artifacts/inhibit-boundary-20261226T131928Z
+assert	1	exit_restore	PASS	baseline=baseline-readback.txt restore=restore-readback.txt compared=15 diff_fields=0 restore=BASELINE_MATCH verdict=PASS		neg=0
+residual=物理触摸控制器/真实压力: HIL 未执行 (L3)
+residual=传感器 SSC/音频 codec 模拟通路: 未上机 (L1 假源不覆盖)

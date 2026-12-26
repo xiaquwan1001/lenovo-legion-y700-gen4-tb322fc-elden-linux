@@ -1,0 +1,15 @@
+$ /usr/bin/python3 /home/xuqianhui/y700-elden/device/fixtures/asserts/assert_lib.py screen_bbox --base pre --frame after --region 0,0,1013,634 --diff-ratio>=0.02
+rc=0
+--stdout--
+base=baseline-pre.png
+frame=capture-after.png
+region=0,0,1013,634
+changed_px=630851
+total_px=642242
+ratio=0.982264
+bbox=0,0,1012,633
+criterion=ratio>=0.02
+verdict=PASS
+
+--stderr--
+
