@@ -1,0 +1,588 @@
+[  1%] Generating qcom/qcs8300/MONACO-EVK.conf
+[  2%] Generating qcom/qcs8300/arduino-monza.conf
+[  3%] Generating qcom/shikra/shikra-iqs-evk.conf
+[  4%] Generating qcom/maili/MAILI-MTP.conf
+[  4%] Generating qcom/molokai/Motorola-Vantage.conf
+[  5%] Generating qcom/hawi/HAWI-MTP.conf
+[  5%] Generating qcom/sa8775p/LEMANS-AXON-PRO.conf
+[  6%] Generating qcom/sa8775p/LEMANS-EVK.conf
+[  6%] Generating qcom/maili/MAILI-MTP-tplg.bin
+[  6%] Generating qcom/qcs8300/arduino-monza-tplg.bin
+[  8%] Generating qcom/qcs8300/MONACO-EVK-tplg.bin
+[  8%] Generating qcom/shikra/shikra-iqs-evk-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'AIF RX1 TDM1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'LPI RX0 MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'LPI TX0 MI2S Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'LPI RX4 MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'LPI TX1 MI2S Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'LPI RX1 MI2S Playback'
+[  9%] Generating qcom/molokai/Motorola-Vantage-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'AIF RX0 MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'AIF TX0 MI2S Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Secondary MI2S Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Senary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+[ 10%] Generating qcom/sa8775p/LEMANS-AXON-PRO-tplg.bin
+[ 10%] Generating qcom/qcs8300/MONACO-EVK.html, qcom/qcs8300/MONACO-EVK-high.svg, qcom/qcs8300/MONACO-EVK-low.svg
+[ 10%] Generating qcom/hawi/HAWI-MTP-tplg.bin
+[ 10%] Generating qcom/molokai/Motorola-Vantage.html, qcom/molokai/Motorola-Vantage-high.svg, qcom/molokai/Motorola-Vantage-low.svg
+[ 11%] Generating qcom/maili/MAILI-MTP.html, qcom/maili/MAILI-MTP-high.svg, qcom/maili/MAILI-MTP-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Secondary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Secondary MI2S Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Tertiary MI2S Capture'
+[ 11%] Generating qcom/sa8775p/LEMANS-EVK-tplg.bin
+[ 12%] Generating qcom/qcs8300/arduino-monza.html, qcom/qcs8300/arduino-monza-high.svg, qcom/qcs8300/arduino-monza-low.svg
+[ 12%] Generating qcom/shikra/shikra-iqs-evk.html, qcom/shikra/shikra-iqs-evk-high.svg, qcom/shikra/shikra-iqs-evk-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'AIF RX1 TDM1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Tertiary MI2S Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 13%] Generating qcom/hawi/HAWI-MTP.html, qcom/hawi/HAWI-MTP-high.svg, qcom/hawi/HAWI-MTP-low.svg
+[ 13%] Generating qcom/sa8775p/LEMANS-AXON-PRO.html, qcom/sa8775p/LEMANS-AXON-PRO-high.svg, qcom/sa8775p/LEMANS-AXON-PRO-low.svg
+[ 14%] Generating qcom/sa8775p/LEMANS-EVK.html, qcom/sa8775p/LEMANS-EVK-high.svg, qcom/sa8775p/LEMANS-EVK-low.svg
+wrote /tmp/art99-build/qcom/qcs8300/MONACO-EVK.html
+wrote /tmp/art99-build/qcom/hawi/HAWI-MTP.html
+wrote /tmp/art99-build/qcom/qcs8300/arduino-monza.html
+wrote /tmp/art99-build/qcom/shikra/shikra-iqs-evk.html
+wrote /tmp/art99-build/qcom/molokai/Motorola-Vantage.html
+wrote /tmp/art99-build/qcom/sa8775p/LEMANS-AXON-PRO.html
+wrote /tmp/art99-build/qcom/maili/MAILI-MTP.html
+[ 14%] Built target topology_HAWI-MTP
+[ 14%] Built target topology_MONACO-EVK
+[ 14%] Built target topology_shikra-iqs-evk
+wrote /tmp/art99-build/qcom/sa8775p/LEMANS-EVK.html
+[ 14%] Built target topology_arduino-monza
+[ 14%] Built target topology_LEMANS-AXON-PRO
+[ 15%] Generating qcom/nord/NORD-RIDE.conf
+[ 15%] Built target topology_Motorola-Vantage
+[ 15%] Built target topology_MAILI-MTP
+[ 16%] Generating qcom/nord/NORD-RRD.conf
+[ 17%] Generating qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0.conf
+[ 17%] Generating qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-compress.conf
+[ 17%] Built target topology_LEMANS-EVK
+[ 17%] Generating qcom/nord/NORD-RIDE-tplg.bin
+[ 17%] Generating qcom/sm8250/SM8250-MTP-WCD9380-WSA8810-VA-DMIC.conf
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'AIF RX8 TDM8 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'AIF TX8 TDM8 Capture'
+[ 18%] Generating qcom/nord/NORD-RIDE.html, qcom/nord/NORD-RIDE-high.svg, qcom/nord/NORD-RIDE-low.svg
+[ 19%] Generating qcom/sm8450/SM8450-HDK.conf
+[ 19%] Generating qcom/eliza/eliza-cqs-evk.conf
+[ 20%] Generating qcom/nord/NORD-RRD-tplg.bin
+[ 21%] Generating qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-tplg.bin
+[ 22%] Generating qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-compress-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'AIF RX8 TDM8 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'AIF TX8 TDM8 Capture'
+[ 23%] Generating qcom/kaanapali/Kaanapali-MTP.conf
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream ' Audio Mixer'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'TERTIARY_MI2S_RX MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TERTIARY_MI2S_RX Audio Mixer'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Tertiary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+[ 24%] Generating qcom/sm8250/SM8250-MTP-WCD9380-WSA8810-VA-DMIC-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream ' Audio Mixer'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'SECONDARY_MI2S_RX MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 24%] Generating qcom/nord/NORD-RRD.html, qcom/nord/NORD-RRD-high.svg, qcom/nord/NORD-RRD-low.svg
+[ 24%] Generating qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0.html, qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-high.svg, qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-low.svg
+[ 24%] Generating qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-compress.html, qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-compress-high.svg, qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-compress-low.svg
+[ 24%] Generating qcom/sm8250/SM8250-MTP-WCD9380-WSA8810-VA-DMIC.html, qcom/sm8250/SM8250-MTP-WCD9380-WSA8810-VA-DMIC-high.svg, qcom/sm8250/SM8250-MTP-WCD9380-WSA8810-VA-DMIC-low.svg
+[ 25%] Generating qcom/eliza/eliza-cqs-evk-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 25%] Generating qcom/sm8450/SM8450-HDK-tplg.bin
+[ 26%] Generating qcom/kaanapali/Kaanapali-MTP-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 26%] Generating qcom/eliza/eliza-cqs-evk.html, qcom/eliza/eliza-cqs-evk-high.svg, qcom/eliza/eliza-cqs-evk-low.svg
+[ 27%] Generating qcom/sm8450/SM8450-HDK.html, qcom/sm8450/SM8450-HDK-high.svg, qcom/sm8450/SM8450-HDK-low.svg
+[ 27%] Generating qcom/kaanapali/Kaanapali-MTP.html, qcom/kaanapali/Kaanapali-MTP-high.svg, qcom/kaanapali/Kaanapali-MTP-low.svg
+wrote /tmp/art99-build/qcom/nord/NORD-RIDE.html
+wrote /tmp/art99-build/qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0-compress.html
+wrote /tmp/art99-build/qcom/nord/NORD-RRD.html
+wrote /tmp/art99-build/qcom/sm8250/Qualcomm-RB5-WSA8815-Speakers-DMIC0.html
+wrote /tmp/art99-build/qcom/sm8250/SM8250-MTP-WCD9380-WSA8810-VA-DMIC.html
+wrote /tmp/art99-build/qcom/sm8450/SM8450-HDK.html
+[ 27%] Built target topology_NORD-RRD
+[ 27%] Built target topology_NORD-RIDE
+[ 27%] Built target topology_Qualcomm-RB5-WSA8815-Speakers-DMIC0-compress
+[ 27%] Built target topology_Qualcomm-RB5-WSA8815-Speakers-DMIC0
+wrote /tmp/art99-build/qcom/eliza/eliza-cqs-evk.html
+[ 27%] Built target topology_SM8250-MTP-WCD9380-WSA8810-VA-DMIC
+[ 28%] Generating qcom/sm8550/SM8550-HDK.conf
+[ 28%] Generating qcom/sm8650/SM8650-MTP.conf
+wrote /tmp/art99-build/qcom/kaanapali/Kaanapali-MTP.html
+[ 29%] Generating qcom/sm8650/SM8650-QRD.conf
+[ 29%] Generating qcom/sm8550/SM8550-QRD.conf
+[ 30%] Generating qcom/sm8650/ayaneo/ps2/SM8650-APS2.conf
+[ 30%] Built target topology_eliza-cqs-evk
+[ 30%] Built target topology_SM8450-HDK
+[ 31%] Generating qcom/sm8550/SM8550-HDK-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 31%] Generating qcom/sm8550/SM8550-HDK.html, qcom/sm8550/SM8550-HDK-high.svg, qcom/sm8550/SM8550-HDK-low.svg
+[ 32%] Generating qcom/sm8650/SM8650-MTP-tplg.bin
+[ 32%] Generating qcom/sm8650/ayaneo/ps2/SM8650-APS2-tplg.bin
+[ 32%] Generating qcom/sm8650/SM8650-QRD-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 33%] Generating qcom/sm8650/ayaneo/ps2/SM8650-APS2.html, qcom/sm8650/ayaneo/ps2/SM8650-APS2-high.svg, qcom/sm8650/ayaneo/ps2/SM8650-APS2-low.svg
+[ 34%] Generating qcom/sm8650/SM8650-HDK.conf
+[ 34%] Generating qcom/sm8650/SM8650-MTP.html, qcom/sm8650/SM8650-MTP-high.svg, qcom/sm8650/SM8650-MTP-low.svg
+[ 34%] Built target topology_Kaanapali-MTP
+[ 35%] Generating qcom/sm8550/SM8550-QRD-tplg.bin
+[ 36%] Generating qcom/sm8650/SM8650-QRD.html, qcom/sm8650/SM8650-QRD-high.svg, qcom/sm8650/SM8650-QRD-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 37%] Generating qcom/sm8750/SM8750-MTP.conf
+[ 37%] Generating qcom/sm8550/SM8550-QRD.html, qcom/sm8550/SM8550-QRD-high.svg, qcom/sm8550/SM8550-QRD-low.svg
+[ 37%] Generating qcom/sm8750/SM8750-QRD.conf
+[ 38%] Generating qcom/sm8650/SM8650-HDK-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+wrote /tmp/art99-build/qcom/sm8550/SM8550-HDK.html
+[ 38%] Generating qcom/sm8650/SM8650-HDK.html, qcom/sm8650/SM8650-HDK-high.svg, qcom/sm8650/SM8650-HDK-low.svg
+wrote /tmp/art99-build/qcom/sm8650/SM8650-MTP.html
+[ 39%] Generating qcom/sm8750/SM8750-MTP-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 40%] Generating qcom/sm8750/SM8750-QRD-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+[ 40%] Generating qcom/sm8750/SM8750-MTP.html, qcom/sm8750/SM8750-MTP-high.svg, qcom/sm8750/SM8750-MTP-low.svg
+[ 40%] Built target topology_SM8550-HDK
+[ 40%] Generating qcom/sm8750/SM8750-QRD.html, qcom/sm8750/SM8750-QRD-high.svg, qcom/sm8750/SM8750-QRD-low.svg
+wrote /tmp/art99-build/qcom/sm8650/ayaneo/ps2/SM8650-APS2.html
+[ 40%] Built target topology_SM8650-MTP
+wrote /tmp/art99-build/qcom/sm8650/SM8650-QRD.html
+[ 41%] Built target topology_Lenovo-Y700-Gen4
+[ 42%] Generating qcom/sc8280xp/LENOVO/21BX/audioreach.conf
+wrote /tmp/art99-build/qcom/sm8550/SM8550-QRD.html
+[ 43%] Generating qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK.conf
+[ 43%] Built target topology_SM8650-APS2
+wrote /tmp/art99-build/qcom/sm8750/SM8750-MTP.html
+[ 43%] Built target topology_SM8650-QRD
+[ 43%] Generating qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK-tplg.bin
+wrote /tmp/art99-build/qcom/sm8650/SM8650-HDK.html
+[ 44%] Generating qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B.conf
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+[ 45%] Generating qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 45%] Built target topology_SM8550-QRD
+[ 46%] Generating qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK.html, qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK-high.svg, qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK-low.svg
+[ 46%] Generating qcom/sc8280xp/LENOVO/21BX/audioreach.html, qcom/sc8280xp/LENOVO/21BX/audioreach-high.svg, qcom/sc8280xp/LENOVO/21BX/audioreach-low.svg
+[ 46%] Generating qcom/sc7180/Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3.conf
+[ 46%] Built target topology_SM8750-MTP
+[ 47%] Generating qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+wrote /tmp/art99-build/qcom/sm8750/SM8750-QRD.html
+[ 47%] Generating qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B.html, qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-high.svg, qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-low.svg
+[ 47%] Built target topology_SM8650-HDK
+[ 48%] Generating qcom/x1e80100/X1E80100-CRD.conf
+[ 49%] Generating qcom/x1e80100/X1E80100-EVK.conf
+[ 50%] Generating qcom/sc7180/Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Secondary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 51%] Generating qcom/glymur/GLYMUR-CRD.conf
+[ 51%] Generating qcom/sc7180/Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3.html, qcom/sc7180/Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3-high.svg, qcom/sc7180/Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3-low.svg
+[ 51%] Generating qcom/x1e80100/X1E80100-CRD-tplg.bin
+[ 51%] Built target topology_SM8750-QRD
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+wrote /tmp/art99-build/qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK.html
+[ 52%] Generating qcom/x1e80100/X1E80100-EVK-tplg.bin
+wrote /tmp/art99-build/qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B.html
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+[ 53%] Generating qcom/x1e80100/X1E80100-CRD.html, qcom/x1e80100/X1E80100-CRD-high.svg, qcom/x1e80100/X1E80100-CRD-low.svg
+wrote /tmp/art99-build/qcom/sc8280xp/LENOVO/21BX/audioreach.html
+[ 53%] Generating qcom/x1e80100/X1E80100-EVK.html, qcom/x1e80100/X1E80100-EVK-high.svg, qcom/x1e80100/X1E80100-EVK-low.svg
+[ 53%] Generating qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA.conf
+[ 54%] Generating qcom/glymur/GLYMUR-CRD-tplg.bin
+[ 54%] Built target topology_SC8280XP-MICROSOFT-BLACKROCK
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+[ 54%] Built target topology_SC8280XP-Radxa-Dragon-Q8B
+[ 54%] Generating qcom/glymur/GLYMUR-CRD.html, qcom/glymur/GLYMUR-CRD-high.svg, qcom/glymur/GLYMUR-CRD-low.svg
+[ 55%] Generating qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin
+[ 55%] Built target topology_audioreach
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+[ 56%] Generating qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7.conf
+[ 57%] Generating qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA.conf
+[ 57%] Generating qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA.html, qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-high.svg, qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-low.svg
+wrote /tmp/art99-build/qcom/sc7180/Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3.html
+wrote /tmp/art99-build/qcom/x1e80100/X1E80100-EVK.html
+[ 58%] Generating qcom/x1e80100/X1E001DE-DEVKIT.conf
+[ 59%] Generating qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin
+[ 59%] Generating qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 59%] Generating qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7.html, qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-high.svg, qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-low.svg
+wrote /tmp/art99-build/qcom/x1e80100/X1E80100-CRD.html
+[ 59%] Built target topology_X1E80100-EVK
+[ 60%] Generating qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA.html, qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-high.svg, qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-low.svg
+[ 60%] Built target topology_Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3
+wrote /tmp/art99-build/qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA.html
+[ 61%] Generating qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin
+[ 61%] Generating qcom/x1e80100/X1E001DE-DEVKIT.html, qcom/x1e80100/X1E001DE-DEVKIT-high.svg, qcom/x1e80100/X1E001DE-DEVKIT-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+wrote /tmp/art99-build/qcom/glymur/GLYMUR-CRD.html
+[ 61%] Generating qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1.conf
+[ 61%] Built target topology_X1E80100-CRD
+[ 62%] Generating qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441.conf
+[ 62%] Built target topology_GLYMUR-ASUS-Zenbook-A14-UX3407NA
+wrote /tmp/art99-build/qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7.html
+[ 62%] Built target topology_GLYMUR-CRD
+[ 63%] Generating qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin
+[ 63%] Generating qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441.html, qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-high.svg, qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 64%] Generating qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin
+[ 64%] Generating qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455.conf
+[ 65%] Generating qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345.conf
+[ 65%] Generating qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1.html, qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-high.svg, qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+[ 65%] Built target topology_Lenovo-ThinkPad-T14s-Gen-7
+wrote /tmp/art99-build/qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA.html
+[ 65%] Generating qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+[ 67%] Generating qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin
+[ 67%] Generating qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini.conf
+wrote /tmp/art99-build/qcom/x1e80100/X1E001DE-DEVKIT.html
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 68%] Generating qcom/x1e80100/LENOVO/83N3/X1E80100-LENOVO-Ideapad-3.conf
+[ 69%] Generating qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345.html, qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-high.svg, qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-low.svg
+wrote /tmp/art99-build/qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441.html
+[ 69%] Generating qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455.html, qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-high.svg, qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-low.svg
+wrote /tmp/art99-build/qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1.html
+[ 69%] Built target topology_GLYMUR-ASUS-Zenbook-A16-UX3607OA
+[ 69%] Built target topology_X1E001DE-DEVKIT
+[ 69%] Generating qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin
+[ 69%] Built target topology_X1E80100-Dell-Inspiron-14p-7441
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 70%] Generating qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini.html, qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-high.svg, qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-low.svg
+[ 71%] Generating qcom/x1e80100/LENOVO/83N3/X1E80100-LENOVO-Ideapad-3-tplg.bin
+[ 71%] Generating qcom/x1e80100/X1E80100-ACER-SWIFT-14.conf
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 71%] Built target topology_X1E80100-MEDION-SPRCHRGD-14-S1
+[ 72%] Generating qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16.conf
+[ 73%] Generating qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15.conf
+[ 73%] Generating qcom/x1e80100/LENOVO/83N3/X1E80100-LENOVO-Ideapad-3.html, qcom/x1e80100/LENOVO/83N3/X1E80100-LENOVO-Ideapad-3-high.svg, qcom/x1e80100/LENOVO/83N3/X1E80100-LENOVO-Ideapad-3-low.svg
+wrote /tmp/art99-build/qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345.html
+[ 73%] Generating qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14.conf
+[ 73%] Generating qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin
+[ 74%] Generating qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin
+[ 75%] Generating qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+wrote /tmp/art99-build/qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455.html
+[ 76%] Generating qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16.html, qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-high.svg, qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-low.svg
+[ 76%] Built target topology_X1E80100-Dell-XPS-13-9345
+[ 76%] Generating qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15.html, qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-high.svg, qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-low.svg
+[ 76%] Generating qcom/x1e80100/X1E80100-ACER-SWIFT-14.html, qcom/x1e80100/X1E80100-ACER-SWIFT-14-high.svg, qcom/x1e80100/X1E80100-ACER-SWIFT-14-low.svg
+wrote /tmp/art99-build/qcom/x1e80100/LENOVO/83N3/X1E80100-LENOVO-Ideapad-3.html
+[ 77%] Generating qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+wrote /tmp/art99-build/qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini.html
+[ 77%] Generating qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14.conf
+[ 77%] Built target topology_X1E80100-Dell-Latitude-7455
+[ 77%] Generating qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14.html, qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-high.svg, qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-low.svg
+[ 78%] Generating qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s.conf
+[ 78%] Built target topology_X1E80100-LENOVO-Ideapad-3
+wrote /tmp/art99-build/qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16.html
+wrote /tmp/art99-build/qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15.html
+[ 78%] Built target topology_X1E80100-LENOVO-IdeaCentre-Mini
+[ 79%] Generating qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin
+[ 79%] Generating qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14.html, qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-high.svg, qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 79%] Generating qcom/x1e80100/LENOVO/21NH/X1E80100-LENOVO-ThinkBook-16.conf
+[ 79%] Built target topology_X1E80100-ASUS-Vivobook-16
+[ 79%] Generating qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 79%] Built target topology_X1E80100-ASUS-Vivobook-S15
+wrote /tmp/art99-build/qcom/x1e80100/X1E80100-ACER-SWIFT-14.html
+[ 80%] Generating qcom/x1e80100/X1E80100-Romulus.conf
+[ 81%] Generating qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s.html, qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-high.svg, qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-low.svg
+[ 81%] Generating qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in.conf
+[ 82%] Generating qcom/x1e80100/X1E80100-Romulus-tplg.bin
+[ 83%] Generating qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11.conf
+[ 84%] Generating qcom/x1e80100/LENOVO/21NH/X1E80100-LENOVO-ThinkBook-16-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+wrote /tmp/art99-build/qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14.html
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_2 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 85%] Generating qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin
+[ 85%] Built target topology_X1E80100-ACER-SWIFT-14
+[ 85%] Generating qcom/x1e80100/X1E80100-Romulus.html, qcom/x1e80100/X1E80100-Romulus-high.svg, qcom/x1e80100/X1E80100-Romulus-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+[ 85%] Generating qcom/x1e80100/LENOVO/21NH/X1E80100-LENOVO-ThinkBook-16.html, qcom/x1e80100/LENOVO/21NH/X1E80100-LENOVO-ThinkBook-16-high.svg, qcom/x1e80100/LENOVO/21NH/X1E80100-LENOVO-ThinkBook-16-low.svg
+wrote /tmp/art99-build/qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14.html
+[ 85%] Generating qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in.html, qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-high.svg, qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-low.svg
+[ 85%] Generating qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_1 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+[ 86%] Generating qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x.conf
+wrote /tmp/art99-build/qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s.html
+[ 87%] Generating qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11.html, qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-high.svg, qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-low.svg
+[ 87%] Built target topology_X1E80100-ASUS-Zenbook-A14
+[ 87%] Built target topology_X1E80100-HP-OMNIBOOK-X14
+[ 87%] Built target topology_X1E80100-LENOVO-Thinkpad-T14s
+wrote /tmp/art99-build/qcom/x1e80100/X1E80100-Romulus.html
+[ 88%] Generating qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin
+[ 88%] Generating qcom/qcm6490/QCM6490-IDP.conf
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+[ 88%] Generating qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x.html, qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-high.svg, qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-low.svg
+[ 89%] Generating qcom/qcs6490/QCS6490-RB3Gen2-Industrial-Mezz.conf
+[ 90%] Generating qcom/qcm6490/QCM6490-IDP-tplg.bin
+[ 90%] Generating qcom/qcs6490/radxa/dragon-q6a/QCS6490-Radxa-Dragon-Q6A.conf
+wrote /tmp/art99-build/qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in.html
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+wrote /tmp/art99-build/qcom/x1e80100/LENOVO/21NH/X1E80100-LENOVO-ThinkBook-16.html
+[ 90%] Built target topology_X1E80100-Romulus
+[ 90%] Generating qcom/qcm6490/QCM6490-IDP.html, qcom/qcm6490/QCM6490-IDP-high.svg, qcom/qcm6490/QCM6490-IDP-low.svg
+[ 91%] Generating qcom/qcs6490/QCS6490-RB3Gen2-Industrial-Mezz-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+wrote /tmp/art99-build/qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11.html
+wrote /tmp/art99-build/qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x.html
+[ 92%] Generating qcom/qcs6490/radxa/dragon-q6a/QCS6490-Radxa-Dragon-Q6A-tplg.bin
+[ 92%] Generating qcom/qcs6490/QCS6490-RB3Gen2-Industrial-Mezz.html, qcom/qcs6490/QCS6490-RB3Gen2-Industrial-Mezz-high.svg, qcom/qcs6490/QCS6490-RB3Gen2-Industrial-Mezz-low.svg
+[ 93%] Generating qcom/qcs6490/QCS6490-RB3Gen2.conf
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[ 93%] Built target topology_X1P42100-Microsoft-Surface-Pro-12in
+[ 93%] Built target topology_X1E80100-LENOVO-ThinkBook-16
+[ 93%] Generating qcom/qcs6490/radxa/dragon-q6a/QCS6490-Radxa-Dragon-Q6A.html, qcom/qcs6490/radxa/dragon-q6a/QCS6490-Radxa-Dragon-Q6A-high.svg, qcom/qcs6490/radxa/dragon-q6a/QCS6490-Radxa-Dragon-Q6A-low.svg
+[ 93%] Generating qcom/qcs6490/QCS6490-RB3Gen2-tplg.bin
+[ 94%] Generating qcom/qcs6490/QCS6490-RB3Gen2.html, qcom/qcs6490/QCS6490-RB3Gen2-high.svg, qcom/qcs6490/QCS6490-RB3Gen2-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'WSA_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Secondary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'DISPLAY_PORT_RX_0 Playback'
+wrote /tmp/art99-build/qcom/qcm6490/QCM6490-IDP.html
+[ 94%] Built target topology_X1E80100-LENOVO-Yoga-Slim7x
+[ 94%] Built target topology_X1E80100-Microsoft-Surface-Pro-11
+[ 95%] Generating qcom/qcs6490/Thundercomm/RubikPi3/QCS6490-Thundercomm-RubikPi3.conf
+[ 96%] Generating qcom/qcs615/TALOS-EVK.conf
+[ 97%] Generating qcom/shikra/shikra-cqs-evk.conf
+[ 97%] Built target topology_QCM6490-IDP
+[ 97%] Generating qcom/qcs615/TALOS-EVK-tplg.bin
+[ 98%] Generating qcom/qcs615/TALOS-EVK.html, qcom/qcs615/TALOS-EVK-high.svg, qcom/qcs615/TALOS-EVK-low.svg
+[ 99%] Generating qcom/qcs6490/Thundercomm/RubikPi3/QCS6490-Thundercomm-RubikPi3.html, qcom/qcs6490/Thundercomm/RubikPi3/QCS6490-Thundercomm-RubikPi3-high.svg, qcom/qcs6490/Thundercomm/RubikPi3/QCS6490-Thundercomm-RubikPi3-low.svg
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Primary MI2S Capture'
+[ 99%] Generating qcom/qcs6490/Thundercomm/RubikPi3/QCS6490-Thundercomm-RubikPi3-tplg.bin
+wrote /tmp/art99-build/qcom/qcs6490/QCS6490-RB3Gen2.html
+wrote /tmp/art99-build/qcom/qcs6490/QCS6490-RB3Gen2-Industrial-Mezz.html
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Primary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Quaternary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Tertiary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Quinary MI2S Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Primary MI2S Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Tertiary MI2S Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'Quinary MI2S Capture'
+[100%] Generating qcom/shikra/shikra-cqs-evk-tplg.bin
+[100%] Generating qcom/shikra/shikra-cqs-evk.html, qcom/shikra/shikra-cqs-evk-high.svg, qcom/shikra/shikra-cqs-evk-low.svg
+wrote /tmp/art99-build/qcom/qcs6490/radxa/dragon-q6a/QCS6490-Radxa-Dragon-Q6A.html
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'AIF RX2 TDM2 Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_1 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_0 Capture'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'VA_CODEC_DMA_TX_1 Capture'
+[100%] Built target topology_QCS6490-RB3Gen2
+[100%] Built target topology_QCS6490-RB3Gen2-Industrial-Mezz
+[100%] Built target topology_QCS6490-Radxa-Dragon-Q6A
+wrote /tmp/art99-build/qcom/qcs6490/Thundercomm/RubikPi3/QCS6490-Thundercomm-RubikPi3.html
+wrote /tmp/art99-build/qcom/qcs615/TALOS-EVK.html
+wrote /tmp/art99-build/qcom/shikra/shikra-cqs-evk.html
+[100%] Built target topology_TALOS-EVK
+[100%] Built target topology_QCS6490-Thundercomm-RubikPi3
+[100%] Built target topology_shikra-cqs-evk
+[100%] Built target topologies

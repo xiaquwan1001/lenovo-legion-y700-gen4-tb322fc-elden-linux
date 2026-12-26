@@ -1,0 +1,107 @@
+[lock] acquired（1 pid=1994501）
+=== RESTORE 2026-12-26T03:12:50Z ===
+TPL_SHA_BEFORE=779a4465b8b6e6aa91c45fd1697417c7c46bd94be0ae98b2b9857c6eb68b6cda  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+BACKUP_SHA=c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42
+TPL_SHA_AFTER=c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+TPL_SIZE_AFTER=18236
+总计 34664
+drwxrwxr-x 3 root root    4096 12月26日 11:12 .
+drwxrwxr-x 4 root root    4096 12月20日 11:19 ..
+-rwxr-xr-x 1 root root    1876  9月28日 22:55 adsp.b00
+-rwxr-xr-x 1 root root   20888  9月28日 22:55 adsp.b01
+-rwxr-xr-x 1 root root   38924  9月28日 22:55 adsp.b02
+-rwxr-xr-x 1 root root  110659  9月28日 22:55 adsp.b03
+-rwxr-xr-x 1 root root   32756  9月28日 22:55 adsp.b04
+-rwxr-xr-x 1 root root   84180  9月28日 22:55 adsp.b05
+-rwxr-xr-x 1 root root  196608  9月28日 22:55 adsp.b06
+-rwxr-xr-x 1 root root     368  9月28日 22:55 adsp.b07
+-rwxr-xr-x 1 root root    9236  9月28日 22:55 adsp.b08
+-rwxr-xr-x 1 root root 3106196  9月28日 22:55 adsp.b09
+-rwxr-xr-x 1 root root  264108  9月28日 22:55 adsp.b10
+-rwxr-xr-x 1 root root    2584  9月28日 22:55 adsp.b11
+-rwxr-xr-x 1 root root   60396  9月28日 22:55 adsp.b12
+-rwxr-xr-x 1 root root    7112  9月28日 22:55 adsp.b13
+-rwxr-xr-x 1 root root  250024  9月28日 22:55 adsp.b14
+-rwxr-xr-x 1 root root  162048  9月28日 22:55 adsp.b15
+-rwxr-xr-x 1 root root  479232  9月28日 22:55 adsp.b16
+-rwxr-xr-x 1 root root 2782788  9月28日 22:55 adsp.b17
+-rwxr-xr-x 1 root root   27536  9月28日 22:55 adsp.b18
+-rwxr-xr-x 1 root root     272  9月28日 22:55 adsp.b19
+-rwxr-xr-x 1 root root  384125  9月28日 22:55 adsp.b20
+-rwxr-xr-x 1 root root 1019904  9月28日 22:55 adsp.b21
+-rwxr-xr-x 1 root root 1358684  9月28日 22:55 adsp.b22
+-rwxr-xr-x 1 root root   30049  9月28日 22:55 adsp.b23
+-rwxr-xr-x 1 root root      20  9月28日 22:55 adsp.b24
+-rwxr-xr-x 1 root root   36133  9月28日 22:55 adsp.b25
+-rwxr-xr-x 1 root root  131072  9月28日 22:55 adsp.b26
+-rwxr-xr-x 1 root root 2703128  9月28日 22:55 adsp.b27
+-rwxr-xr-x 1 root root  475140  9月28日 22:55 adsp.b28
+-rwxr-xr-x 1 root root     592  9月28日 22:55 adsp.b30
+-rwxr-xr-x 1 root root   13592  9月28日 22:55 adsp.b31
+-rwxr-xr-x 1 root root   36312  9月28日 22:55 adsp.b32
+-rwxr-xr-x 1 root root  475028  9月28日 22:55 adsp.b33
+-rwxr-xr-x 1 root root  172677  9月28日 22:55 adsp.b34
+-rwxr-xr-x 1 root root  154044  9月28日 22:55 adsp.b35
+-rwxr-xr-x 1 root root  170656  9月28日 22:55 adsp.b36
+-rwxr-xr-x 1 root root   16796  9月28日 22:55 adsp.b37
+-rwxr-xr-x 1 root root    9144  9月28日 22:55 adsp.b38
+-rwxr-xr-x 1 root root   15556  9月28日 22:55 adsp.b39
+-rwxr-xr-x 1 root root   55504  9月28日 22:55 adsp.b40
+-rwxr-xr-x 1 root root  298068  9月28日 22:55 adsp.b41
+-rwxr-xr-x 1 root root    5176  9月28日 22:55 adsp.b42
+-rwxr-xr-x 1 root root 6700992  9月28日 22:55 adsp.b43
+-rwxr-xr-x 1 root root  270344  9月28日 22:55 adsp.b44
+-rwxr-xr-x 1 root root      20  9月28日 22:55 adsp.b45
+-rwxr-xr-x 1 root root   23868  9月28日 22:55 adsp.b46
+-rwxr-xr-x 1 root root   25888  9月28日 22:55 adsp.b47
+-rwxr-xr-x 1 root root   30328  9月28日 22:55 adsp.b48
+-rwxr-xr-x 1 root root  469684  9月28日 22:55 adsp.b49
+-rwxr-xr-x 1 root root   10052  9月28日 22:55 adsp.b50
+-rwxr-xr-x 1 root root   73824  9月28日 22:55 adsp.b51
+-rwxr-xr-x 1 root root      82  9月28日 22:55 adsp.b52
+-rwxr-xr-x 1 root root   84735  9月28日 22:55 adsp.b53
+-rwxr-xr-x 1 root root   53248  9月28日 22:55 adsp.b54
+-rwxr-xr-x 1 root root    6488  9月28日 22:55 adsp.b56
+-rwxr-xr-x 1 root root     148  9月28日 22:55 adsp_dtb.b00
+-rwxr-xr-x 1 root root  159900  9月28日 22:55 adsp_dtb.b01
+-rwxr-xr-x 1 root root    3896  9月28日 22:55 adsp_dtb.b02
+-rw-r--r-- 1 root root   25820  9月28日 22:07 adsp_dtb.mbn.zst
+-rwxr-xr-x 1 root root    4044  9月28日 22:55 adsp_dtb.mdt
+-rw-r--r-- 1 root root 6317899  9月28日 22:07 adsp.mbn.zst
+-rwxr-xr-x 1 root root    8364  9月28日 22:55 adsp.mdt
+-rw-r--r-- 1 root root     513  9月28日 22:07 adspr.jsn
+-rw-r--r-- 1 root root     515  9月28日 22:07 adsps.jsn
+-rw-r--r-- 1 root root     703  9月28日 22:07 adspua.jsn
+-rw-r--r-- 1 root root     512  9月28日 22:07 adspuo.jsn
+-rwxr-xr-x 1 root root     564 10月 7日 12:35 cdsp.b00
+-rwxr-xr-x 1 root root   27636 10月 7日 12:35 cdsp.b01
+-rwxr-xr-x 1 root root   79076 10月 7日 12:35 cdsp.b02
+-rwxr-xr-x 1 root root  140303 10月 7日 12:35 cdsp.b03
+-rwxr-xr-x 1 root root    1376 10月 7日 12:35 cdsp.b04
+-rwxr-xr-x 1 root root 2412804 10月 7日 12:35 cdsp.b05
+-rwxr-xr-x 1 root root  114696 10月 7日 12:35 cdsp.b06
+-rwxr-xr-x 1 root root    2840 10月 7日 12:35 cdsp.b07
+-rwxr-xr-x 1 root root  124406 10月 7日 12:35 cdsp.b08
+-rwxr-xr-x 1 root root  786460 10月 7日 12:35 cdsp.b09
+-rwxr-xr-x 1 root root   14016 10月 7日 12:35 cdsp.b10
+-rwxr-xr-x 1 root root    3184 10月 7日 12:35 cdsp.b11
+-rwxr-xr-x 1 root root  114256 10月 7日 12:35 cdsp.b12
+-rwxr-xr-x 1 root root    5600 10月 7日 12:35 cdsp.b13
+-rwxr-xr-x 1 root root    4520 10月 7日 12:35 cdsp.b15
+-rwxr-xr-x 1 root root     148 10月 7日 12:35 cdsp_dtb.b00
+-rwxr-xr-x 1 root root   29812 10月 7日 12:35 cdsp_dtb.b01
+-rwxr-xr-x 1 root root    3896 10月 7日 12:35 cdsp_dtb.b02
+-rw-r--r-- 1 root root    7983  9月28日 22:07 cdsp_dtb.mbn.zst
+-rwxr-xr-x 1 root root    4044 10月 7日 12:35 cdsp_dtb.mdt
+-rw-r--r-- 1 root root 1658250  9月28日 22:07 cdsp.mbn.zst
+-rwxr-xr-x 1 root root    5084 10月 7日 12:35 cdsp.mdt
+-rw-r--r-- 1 root root     513  9月28日 22:07 cdspr.jsn
+-rw-r--r-- 1 root root   25340  9月28日 22:21 gen80000_aqe.fw
+-rw-r--r-- 1 root root   88896  9月28日 22:21 gen80000_gmu.bin
+-rw-r--r-- 1 root root  111892  9月28日 22:21 gen80000_sqe.fw
+-rw-r--r-- 1 root root   12088  9月28日 22:21 gen80000_zap.mbn
+drwxr-xr-x 3 root root    4096 12月21日 20:29 LENOVO
+-rw-r--r-- 1 root root   18236 12月26日 11:12 Lenovo-Y700-Gen4-tplg.bin
+-rw-r--r-- 1 root root    1526  9月28日 22:07 SM8750-MTP-tplg.bin.zst
+-rw-r--r-- 1 root root    1526  9月28日 22:07 SM8750-QRD-tplg.bin.zst
+RESTORE_RC=0

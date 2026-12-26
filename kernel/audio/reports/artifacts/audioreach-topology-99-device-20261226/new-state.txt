@@ -1,0 +1,32 @@
+[lock] acquired（1 pid=1993943）
+=== NEW STATE 2026-12-26T03:12:44Z ===
+BOOT_ID=c0e05df1-0968-45f8-a297-dab9b1d7c4b7 UPTIME=700.74
+779a4465b8b6e6aa91c45fd1697417c7c46bd94be0ae98b2b9857c6eb68b6cda  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+size=13268 mode=644 owner=root:root mtime=2026-12-26 10:55:59.726586492 +0800
+--- card ---
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-02: MultiMedia3 Capture (*) :  : capture 1
+controls_total=129
+--- amps ---
+9-0034 driver=../../../../../../../bus/i2c/drivers/aw88461
+9-0037 driver=../../../../../../../bus/i2c/drivers/aw88461
+--- services ---
+unit_pipewire=active
+unit_pipewire.socket=active
+unit_pipewire-pulse=active
+unit_pipewire-pulse.socket=active
+unit_wireplumber=active
+unit_wireplumber-alsa-selfheal=inactive
+PROCS: pipewire=1 pipewire-pulse=1 wireplumber=1 aplay=0 pw-play=0 pw-record=0
+--- sink/source ---
+ ├─ Sinks:
+ │  *   54. 内置音频 Speaker playback       [vol: 0.18]
+ │  
+ ├─ Sources:
+ ├─ Sinks:
+ │  
+Volume: 0.18
+--- dmesg audio errors (since boot, filtered) ---
+DMESG_AUDIO_ERRCOUNT=0

@@ -1,0 +1,56 @@
+{
+ "hits": 5,
+ "branch_hits": 0,
+ "branches_scanned": true,
+ "items": [
+  {
+   "number": 99,
+   "state": "open",
+   "isPullRequest": true,
+   "title": "sm8750: Add Lenovo Y700 Gen4 topology",
+   "kw": [
+    "Y700",
+    "Lenovo-TB322FC",
+    "sm8750",
+    "Lenovo Legion"
+   ]
+  },
+  {
+   "number": 41,
+   "state": "closed",
+   "isPullRequest": true,
+   "title": "CMakeLists.txt: stop excluding several platforms",
+   "kw": [
+    "sm8750"
+   ]
+  },
+  {
+   "number": 33,
+   "state": "closed",
+   "isPullRequest": true,
+   "title": "audioreach: sm8550: add compress playback DAI",
+   "kw": [
+    "sm8750"
+   ]
+  },
+  {
+   "number": 11,
+   "state": "closed",
+   "isPullRequest": true,
+   "title": "audioreach: x1e80100: add TUXEDO Elite 14 Gen1 tplg",
+   "kw": [
+    "sm8750"
+   ]
+  },
+  {
+   "number": 8,
+   "state": "closed",
+   "isPullRequest": true,
+   "title": "Sm8750",
+   "kw": [
+    "sm8750"
+   ]
+  }
+ ],
+ "branch_matches": []
+}

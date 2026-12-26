@@ -1,0 +1,3 @@
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Secondary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'

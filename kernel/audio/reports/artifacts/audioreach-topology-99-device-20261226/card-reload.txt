@@ -1,0 +1,33 @@
+[lock] acquired（1 pid=1786672）
+=== CARD RELOAD 2026-12-26T03:04:15Z ===
+TPL_SHA=779a4465b8b6e6aa91c45fd1697417c7c46bd94be0ae98b2b9857c6eb68b6cda  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+=== STOP USER PIPEWIRE (card must be idle before unbind) ===
+PW_LEFT wireplumber=0 pipewire=0 pipewire-pulse=0
+=== BEFORE ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-01: MultiMedia2 Playback (*) :  : playback 1
+00-02: MultiMedia3 Capture (*) :  : capture 1
+=== UNBIND ===
+UNBIND_RC=0
+--- no soundcards ---
+pcm_after_unbind: ls: 无法访问 '/proc/asound/card0/': 没有那个文件或目录 
+=== BIND ===
+BIND_RC=0
+=== AFTER ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+pcm_list:
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-02: MultiMedia3 Capture (*) :  : capture 1
+controls_total=129
+MIXER_MM_ROUTES:
+numid=59,iface=MIXER,name='MultiMedia3 Mixer TX_CODEC_DMA_TX_3'
+numid=61,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+numid=60,iface=MIXER,name='SECONDARY_MI2S_RX Audio Mixer MultiMedia1'
+numid=58,iface=MIXER,name='stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+=== DMESG (last 40 matching) ===
+[  194.551578] [  T14548] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[  194.572468] [  T14548] input: Lenovo-Y700-Gen4 Headset Jack as /devices/platform/sound/sound/card0/input14
+CARD_RELOAD_DONE=1

@@ -1,0 +1,3 @@
+[lock] acquired（1 pid=1814147）
+TAG=c1 rc=0 secs=4
+TAG=h1 rc=0 secs=4

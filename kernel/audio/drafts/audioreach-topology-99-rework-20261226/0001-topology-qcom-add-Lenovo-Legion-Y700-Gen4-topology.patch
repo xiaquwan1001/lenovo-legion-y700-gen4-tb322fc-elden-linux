@@ -1,0 +1,123 @@
+From 8237a665c7ae24d515900b3ad4010b8d112223ab Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:38:03 +0800
+Subject: [PATCH] topology: qcom: add Lenovo Legion Y700 Gen4 topology
+
+Add an AudioReach topology for the Lenovo Legion Y700 Gen4 tablet
+(TB322FC, SM8750): two Awinic AW88461 I2S speaker amplifiers on
+Secondary MI2S, WCD939x headphone playback on RX_CODEC_DMA_RX_0, and
+WCD939x analog microphone capture on TX_CODEC_DMA_TX_3. MultiMedia1 is
+the playback frontend and MultiMedia3 the capture frontend.
+
+SM8750 boards reuse sm8550/SM8550-HDK.m4 as their base in CMakeLists.txt,
+so the board file sits in the sm8550 directory next to the other SM8750
+entries.
+
+The amplifiers are wired to I2S SD1 (gpio124), not SD0: the Google
+SC7180 template copy drove SD0 and the amplifiers received no data.
+
+Prepared with AI assistance (pi coding agent); the author reviewed and
+built the result.
+
+Assisted-by: pi coding agent (LLM)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ CMakeLists.txt                    |  1 +
+ sm8550/SM8750-Lenovo-Y700-Gen4.m4 | 73 +++++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 sm8550/SM8750-Lenovo-Y700-Gen4.m4
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4c29f31..db3447e 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -27,6 +27,7 @@ set(TPLGS
+ 	"sm8550/SM8550-HDK\;SM8650-HDK\;qcom/sm8650\;"
+ 	"sm8550/SM8550-HDK\;SM8750-MTP\;qcom/sm8750\;"
+ 	"sm8550/SM8550-HDK\;SM8750-QRD\;qcom/sm8750\;"
++	"sm8550/SM8750-Lenovo-Y700-Gen4\;Lenovo-Y700-Gen4\;qcom/sm8750\;"
+ 	"sc8280xp/SC8280XP-LENOVO-X13S\;audioreach\;qcom/sc8280xp/LENOVO/21BX\;"
+ 	"sc8280xp/SC8280XP-MICROSOFT-BLACKROCK\;SC8280XP-MICROSOFT-BLACKROCK\;qcom/sc8280xp/microsoft/blackrock\;"
+ 	"sc8280xp/SC8280XP-Radxa-Dragon-Q8B\;SC8280XP-Radxa-Dragon-Q8B\;qcom/sc8280xp/radxa/dragon-q8b\;"
+diff --git a/sm8550/SM8750-Lenovo-Y700-Gen4.m4 b/sm8550/SM8750-Lenovo-Y700-Gen4.m4
+new file mode 100644
+index 0000000..28cac6d
+--- /dev/null
++++ b/sm8550/SM8750-Lenovo-Y700-Gen4.m4
+@@ -0,0 +1,73 @@
++# Lenovo Legion Y700 Gen4 (TB322FC, SM8750) — AudioReach topology
++# SPDX-License-Identifier: BSD-3-Clause
++#
++# MultiMedia1 (FE) playback runs through the ADSP graph out to Secondary MI2S
++# (BE), which drives two external Awinic AW88461 I2S speaker amplifiers.
++# Reference: Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3.m4 (how
++# SECONDARY_MI2S_RX is wired) and SM8550-HDK.m4 (the SM8750 series reuses it
++# as their base topology in CMakeLists.txt).
++# Device DT: link-name "Secondary MI2S", cpu=<&q6apmbedai SECONDARY_MI2S_RX>,
++# codec=<aw88461 L/R>.
++include(`audioreach/audioreach.m4')
++include(`audioreach/stream-subgraph.m4')
++include(`audioreach/device-subgraph.m4')
++include(`util/route.m4')
++include(`util/mixer.m4')
++include(`audioreach/tokens.m4')
++#
++# Stream SubGraph for PCM Playback (MultiMedia1)
++#   [WR_SH] -> [PCM DEC] -> [PCM CONV] -> [VOL] -> [LOG]
++#
++STREAM_SG_PCM_ADD(audioreach/subgraph-stream-vol-playback.m4, FRONTEND_DAI_MULTIMEDIA1,
++	`S16_LE', 48000, 48000, 2, 2,
++	0x00004001, 0x00004001, 0x00006001, `110000')
++#
++# Device SubGraph for Secondary MI2S RX (BE)
++#   Mixer -> [LOG] -> [I2S EP]
++#
++dnl DEVICE_SG_ADD(m4, stream-name, stream-dai-id,
++dnl   format, min-rate, max-rate, min-ch, max-ch,
++dnl   interface-type, interface-index, sd-line-idx, data-format,
++dnl   sg-iid, cont-iid, mod-iid, dai-name)
++# SD line: the amp I2S DIN is on gpio124 = i2s1_data1 = SD1, confirmed by the
++# board DT dump.  The original SD0 copy from the Google SC7180 template drove
++# gpio122 instead -> amp received no data.
++DEVICE_SG_ADD(audioreach/subgraph-device-i2s-playback.m4, `Secondary', SECONDARY_MI2S_RX,
++	`S16_LE', 48000, 48000, 2, 2,
++	LPAIF_INTF_TYPE_LPAIF, I2S_INTF_TYPE_SECONDARY, SD_LINE_IDX_I2S_SD1, DATA_FORMAT_FIXED_POINT,
++	0x00004005, 0x00004005, 0x00006050, `SECONDARY_MI2S_RX')
++dnl
++#
++# Device SubGraph for WCD939x RX (headphone/earpiece) — RX_CODEC_DMA_RX_0
++#   Mixer -> [LOG] -> [CODEC_DMA RX0 EP] -> RX macro (swr1) -> WCD939x DAC -> HPHL/HPHR
++#   interface LPAIF_INTF_TYPE_RXTX / CODEC_INTF_IDX_RX0, as in the upstream
++#   Google-SC7180-...-WCD-TX3.m4 and SM8750-MTP.
++DEVICE_SG_ADD(audioreach/subgraph-device-codec-dma-playback.m4, `RX_CODEC_DMA_RX_0', RX_CODEC_DMA_RX_0,
++	`S16_LE', 48000, 48000, 2, 2,
++	LPAIF_INTF_TYPE_RXTX, CODEC_INTF_IDX_RX0, 0, DATA_FORMAT_FIXED_POINT,
++	0x00004006, 0x00004006, 0x00006060, `RX_CODEC_DMA_RX_0')
++dnl
++STREAM_DEVICE_PLAYBACK_MIXER(SECONDARY_MI2S_RX, ``SECONDARY_MI2S_RX'', ``MultiMedia1'')
++STREAM_DEVICE_PLAYBACK_MIXER(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0'', ``MultiMedia1'')
++STREAM_DEVICE_PLAYBACK_ROUTE(SECONDARY_MI2S_RX, ``SECONDARY_MI2S_RX Audio Mixer'', ``MultiMedia1, stream0.logger1'')
++STREAM_DEVICE_PLAYBACK_ROUTE(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0 Audio Mixer'', ``MultiMedia1, stream0.logger1'')
++
++#
++# Capture: built-in analog microphone on WCD939x (FE MultiMedia3)
++#   [RD_SH] <- [PCM ENC] <- [PCM CONV] <- [MFC] <- [LOG]  - Mixer -
++#   <- WCD939x TX3 codec-DMA -> AMIC
++#
++STREAM_SG_PCM_ADD(audioreach/subgraph-stream-capture.m4, FRONTEND_DAI_MULTIMEDIA3,
++	`S16_LE', 48000, 48000, 2, 2,
++	0x00004003, 0x00004003, 0x00006020, `110000')
++dnl
++dnl WCD939x TX3 Capture (built-in analog mic: AMIC -> WCD ADC -> SWR2 -> TX macro)
++dnl   interface LPAIF_INTF_TYPE_RXTX / CODEC_INTF_IDX_TX3, as in SM8550-HDK.m4
++dnl   (no VA DMIC path: this board has no DMIC, the mic is analog on WCD939x)
++DEVICE_SG_ADD(audioreach/subgraph-device-codec-dma-capture.m4, `TX_CODEC_DMA_TX_3', TX_CODEC_DMA_TX_3,
++	`S16_LE', 48000, 48000, 1, 2,
++	LPAIF_INTF_TYPE_RXTX, CODEC_INTF_IDX_TX3, 0, DATA_FORMAT_FIXED_POINT,
++	0x00004008, 0x00004008, 0x00006080, `TX_CODEC_DMA_TX_3')
++dnl
++STREAM_DEVICE_CAPTURE_MIXER(FRONTEND_DAI_MULTIMEDIA3, ``TX_CODEC_DMA_TX_3'')
++STREAM_DEVICE_CAPTURE_ROUTE(FRONTEND_DAI_MULTIMEDIA3, ``MultiMedia3 Mixer'', ``TX_CODEC_DMA_TX_3, device120.logger1'')
+-- 
+2.53.0
+

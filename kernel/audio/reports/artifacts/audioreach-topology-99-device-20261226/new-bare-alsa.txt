@@ -1,0 +1,113 @@
+[lock] acquired（1 pid=1928328）
+=== META bare-alsa ===
+2026-12-26T03:10:35Z
+UTS_RELEASE=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+BOOT_ID=c0e05df1-0968-45f8-a297-dab9b1d7c4b7
+TPL_SHA=779a4465b8b6e6aa91c45fd1697417c7c46bd94be0ae98b2b9857c6eb68b6cda  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+CMDLINE_TONEFILE=768044 bytes
+=== SOUND CARD ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+=== REG BEFORE ===
+-- amp 0x34 (before)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2408
+I2C_READ_RC=0
+-- amp 0x37 (before)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2808
+I2C_READ_RC=0
+=== STOP USER PIPEWIRE (free hw:0,0 for bare ALSA) ===
+PW_LEFT wireplumber=0 pipewire=0 pipewire-pulse=0
+PCM_STATUS=closed 
+=== AUDIO ALSA INIT ===
+[audio-alsa-init] mode=playback mm1[on,off] L[400] R[400]
+AUDIO_INIT_RC=0
+=== MIXER VALUES ===
+control[SECONDARY_MI2S_RX Audio Mixer MultiMedia1]: amixer: Unable to find simple control 'name=SECONDARY_MI2S_RX Audio Mixer MultiMedia1',0  
+control[Left PCM Playback Volume]: amixer: Unable to find simple control 'name=Left PCM Playback Volume',0  
+control[Right PCM Playback Volume]: amixer: Unable to find simple control 'name=Right PCM Playback Volume',0  
+=== REG DURING cold ===
+-- amp 0x34 (during-cold)
+0x00: 0x2308
+0x01: 0x0315
+0x04: 0x7240
+0x06: 0x2408
+I2C_READ_RC=0
+-- amp 0x37 (during-cold)
+0x00: 0x2308
+0x01: 0x0315
+0x04: 0x7240
+0x06: 0x2808
+I2C_READ_RC=0
+APLAY_during-cold_RC=0
+Playing WAVE '/tmp/art99-tone.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+=== REG AFTER during-cold ===
+-- amp 0x34 (after-during-cold)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2408
+I2C_READ_RC=0
+-- amp 0x37 (after-during-cold)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2808
+I2C_READ_RC=0
+=== REG DURING hot ===
+-- amp 0x34 (during-hot)
+0x00: 0x2308
+0x01: 0x0315
+0x04: 0x7240
+0x06: 0x2408
+I2C_READ_RC=0
+-- amp 0x37 (during-hot)
+0x00: 0x2308
+0x01: 0x0315
+0x04: 0x7240
+0x06: 0x2808
+I2C_READ_RC=0
+APLAY_during-hot_RC=0
+Playing WAVE '/tmp/art99-tone.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+=== REG AFTER during-hot ===
+-- amp 0x34 (after-during-hot)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2408
+I2C_READ_RC=0
+-- amp 0x37 (after-during-hot)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2808
+I2C_READ_RC=0
+=== REG FINAL ===
+-- amp 0x34 (final)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2408
+I2C_READ_RC=0
+-- amp 0x37 (final)
+0x00: 0x2308
+0x01: 0x0000
+0x04: 0xd343
+0x06: 0x2808
+I2C_READ_RC=0
+=== RESIDUAL ===
+APLAY_LEFT=0
+=== START USER PIPEWIRE ===
+unit_pipewire=active
+unit_pipewire.socket=active
+unit_pipewire-pulse=active
+unit_pipewire-pulse.socket=active
+unit_wireplumber=active
+unit_wireplumber-alsa-selfheal=inactive
+PW_AFTER wireplumber=1 pipewire=1 pipewire-pulse=1
+TEST_DONE=1

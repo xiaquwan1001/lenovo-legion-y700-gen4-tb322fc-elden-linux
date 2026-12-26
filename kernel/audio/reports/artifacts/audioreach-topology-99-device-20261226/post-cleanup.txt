@@ -1,0 +1,25 @@
+[lock] acquired（1 pid=2006957）
+=== CLEANUP 2026-12-26T03:15:03Z ===
+-rw-r--r-- 1 root root     88 12月26日 11:13 /tmp/art99-aplay-cold.log
+-rw-r--r-- 1 root root     88 12月26日 11:13 /tmp/art99-aplay-cold.log
+-rw-r--r-- 1 root root     88 12月26日 11:13 /tmp/art99-aplay-hot.log
+-rw-r--r-- 1 root root     88 12月26日 11:13 /tmp/art99-aplay-hot.log
+-rwxr-xr-x 1 root root   4247 12月26日 11:13 /tmp/art99-audio-alsa-init.sh
+-rwxr-xr-x 1 root root   4247 12月26日 11:13 /tmp/art99-audio-alsa-init.sh
+-rwxr-xr-x 1 root root   3272 12月26日 11:13 /tmp/art99-bare-alsa.sh
+-rwxr-xr-x 1 root root   3272 12月26日 11:13 /tmp/art99-bare-alsa.sh
+-rw-r--r-- 1 root root   2786 12月26日 11:13 /tmp/art99-i2c.py
+-rw-r--r-- 1 root root   2786 12月26日 11:13 /tmp/art99-i2c.py
+-rwxr-xr-x 1 root root   3022 12月26日 11:13 /tmp/art99-probe.sh
+-rwxr-xr-x 1 root root   3022 12月26日 11:13 /tmp/art99-probe.sh
+-rw-r--r-- 1 root root 768044 12月26日 11:13 /tmp/art99-tone.wav
+-rw-r--r-- 1 root root 768044 12月26日 11:13 /tmp/art99-tone.wav
+-rwxr-xr-x 1 root root    838 12月26日 11:14 /tmp/elden-apv-rec.sh
+-rw-r--r-- 1 root root 384044 12月26日 11:14 /tmp/elden-apv-tone.wav
+--- after cleanup hits ---
+ls: 无法访问 '/tmp/art99-*': 没有那个文件或目录
+ls: 无法访问 '/tmp/art99*': 没有那个文件或目录
+ls: 无法访问 '/tmp/elden-apv-*': 没有那个文件或目录
+ls: 无法访问 '/dev/shm/apv-*': 没有那个文件或目录
+ls: 无法访问 '/root/art99*': 没有那个文件或目录
+HITS=0

@@ -1,0 +1,145 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-26T04:26:08Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "pr",
+ "repo": "linux-msm/audioreach-topology",
+ "draft": "PR-BODY.md",
+ "draft_sha256": "1ad5e59783412585d97e95ea9bb222fa437492c870e8b4aebadef851ad379581",
+ "inputs_sha256": "1ad5e59783412585d97e95ea9bb222fa437492c870e8b4aebadef851ad379581",
+ "ttl_until": "2026-12-26T08:26:08Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 17,
+  "warn": 4,
+  "fail": 0,
+  "skip": 2
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "linux-msm/audioreach-topology 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：sm8550/SM8750-Lenovo-Y700-Gen4.m4"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：add the missing AudioReach topology for the Lenovo Legion Y700 Gen4 board"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：sm8550/SM8550-HDK.m4 and sc7180/Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3.m4 as templates"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 5 条，选择另起一线：new: only one open board topology is affected (#99 itself); the other dedup hits (#41, #3…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "SKIP",
+   "msg": "离线模式且无 --channel-evidence：通道可用性未核"
+  },
+  {
+   "id": "U7",
+   "level": "WARN",
+   "msg": "长度：51 行 > 软线 30（同仓 merged 常态很短）"
+  },
+  {
+   "id": "U7",
+   "level": "WARN",
+   "msg": "长度：2385 字符 > 软线 1200"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：register/hex，command"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "给了 --issue 99 但正文没有 Fixes/Closes/#99"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=2"
+  },
+  {
+   "id": "U12",
+   "level": "SKIP",
+   "msg": "离线模式且无 --flood-evidence：未核批量/刷屏"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：main 592149f12d16; Ubuntu host cmake/alsa-utils 1.2.15.2; board TB322FC (SM8750); device …"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：without this topology the kernel requests qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin and the b…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：one new board topology file and one TPLGS entry"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

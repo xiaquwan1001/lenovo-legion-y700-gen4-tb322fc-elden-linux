@@ -1,0 +1,77 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-26T01:39:34Z",
+ "forge": "github",
+ "backend": "gh api search/issues (state=all, issues+pulls)",
+ "repo": "linux-msm/audioreach-topology",
+ "keywords": [
+  "Y700",
+  "Lenovo-TB322FC",
+  "sm8750",
+  "Lenovo Legion"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 99,
+   "title": "sm8750: Add Lenovo Y700 Gen4 topology",
+   "state": "open",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-11T03:57:09Z",
+   "_kw": [
+    "Y700",
+    "Lenovo-TB322FC",
+    "sm8750",
+    "Lenovo Legion"
+   ]
+  },
+  {
+   "number": 41,
+   "title": "CMakeLists.txt: stop excluding several platforms",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2025-12-16T06:06:45Z",
+   "_kw": [
+    "sm8750"
+   ]
+  },
+  {
+   "number": 33,
+   "title": "audioreach: sm8550: add compress playback DAI",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2025-08-31T09:05:46Z",
+   "_kw": [
+    "sm8750"
+   ]
+  },
+  {
+   "number": 11,
+   "title": "audioreach: x1e80100: add TUXEDO Elite 14 Gen1 tplg",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2025-03-19T16:08:52Z",
+   "_kw": [
+    "sm8750"
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Sm8750",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2024-11-22T07:50:33Z",
+   "_kw": [
+    "sm8750"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": []
+}

@@ -1,0 +1,21 @@
+total 672
+-rw-rw-r-- 1 xuqianhui xuqianhui   7910 Dec 26 09:36 Lenovo-Y700-Gen4-high.svg
+-rw-rw-r-- 1 xuqianhui xuqianhui  11809 Dec 26 09:36 Lenovo-Y700-Gen4-low.svg
+-rw-rw-r-- 1 xuqianhui xuqianhui  13268 Dec 26 09:36 Lenovo-Y700-Gen4-tplg.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui  43338 Dec 26 09:36 Lenovo-Y700-Gen4.conf
+-rw-rw-r-- 1 xuqianhui xuqianhui  23978 Dec 26 09:36 Lenovo-Y700-Gen4.html
+-rw-rw-r-- 1 xuqianhui xuqianhui  24628 Dec 26 09:36 SM8750-MTP-high.svg
+-rw-rw-r-- 1 xuqianhui xuqianhui  40352 Dec 26 09:36 SM8750-MTP-low.svg
+-rw-rw-r-- 1 xuqianhui xuqianhui  38540 Dec 26 09:36 SM8750-MTP-tplg.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui 103447 Dec 26 09:36 SM8750-MTP.conf
+-rw-rw-r-- 1 xuqianhui xuqianhui  72959 Dec 26 09:36 SM8750-MTP.html
+-rw-rw-r-- 1 xuqianhui xuqianhui  24628 Dec 26 09:36 SM8750-QRD-high.svg
+-rw-rw-r-- 1 xuqianhui xuqianhui  40352 Dec 26 09:36 SM8750-QRD-low.svg
+-rw-rw-r-- 1 xuqianhui xuqianhui  38540 Dec 26 09:36 SM8750-QRD-tplg.bin
+-rw-rw-r-- 1 xuqianhui xuqianhui 103447 Dec 26 09:36 SM8750-QRD.conf
+-rw-rw-r-- 1 xuqianhui xuqianhui  72959 Dec 26 09:36 SM8750-QRD.html
+779a4465b8b6e6aa91c45fd1697417c7c46bd94be0ae98b2b9857c6eb68b6cda  art99-build/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+354db301e22a9db2f8283598144620b338d41fcd0bac15d76477e375abe492d5  art99-build/qcom/sm8750/Lenovo-Y700-Gen4.conf
+sha256sum: /tmp/old-base.bin: No such file or directory
+c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42  /tmp/art99-main-prfile/old-on-main.bin
+c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42  /home/xuqianhui/y700-elden/kernel/audio/scripts/audio-tplg/out/Lenovo-Y700-Gen4-tplg.bin

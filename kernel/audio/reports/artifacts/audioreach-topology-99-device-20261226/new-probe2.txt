@@ -1,0 +1,35 @@
+[lock] acquired（1 pid=1740016）
+--- tplg copies ---
+/lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+/usr/lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+--- /boot ---
+总计 8
+drwxr-xr-x  2 root root 4096 2026年 5月31日 .
+drwxr-xr-x 18 root root 4096 12月19日 19:08 ..
+--- boot log grep ---
+[    0.061246] [    T1] clocksource: Switched to clocksource arch_sys_counter
+[    0.069068] [   T75] Unpacking initramfs...
+[    0.355714] [  T102] platform ae01000.display-controller: boot framebuffer mapped before SID switch: iova=0x00000000fc800000 size=2b00000 translated=0x00000000fc800000
+[    7.752208] [    T1] [init] root fs type=tmpfs on_initramfs=1
+[    8.073306] [    T1] [init] switching root to /dev/sda17 (/init)
+[    8.101849] [    T1] [init] root fs type=ext2/ext3 on_initramfs=0
+--- boot log count ---
+829 /run/dmesg-boot.txt
+--- [init] lines head ---
+[    7.752208] [    T1] [init] root fs type=tmpfs on_initramfs=1
+[    7.754051] [    T1] [init] sleep policy: mem_sleep=[s2idle] deep
+[    7.754982] [    T1] [init] disk root requested: LABEL=linux
+[    8.061271] [    T1] [init] resolved LABEL=linux -> /dev/sda17
+[    8.062828] [    T1] [init] root fstype: ext4
+[    8.062854] [    T1] [init] DBG mount start: dev=/dev/sda17 fstype=ext4 target=/newroot cmdline_elden_root=LABEL=linux
+[    8.071197] [    T1] [init] DBG mount ok: 13 mounts; newroot has 20 entries
+[    8.073276] [    T1] [init] trace fd opened on newroot/var/tmp/elden-init-trace.log
+[    8.073306] [    T1] [init] switching root to /dev/sda17 (/init)
+[    8.075053] [    T1] [init] DBG newinit: /init size=35482 sha=09357417fbd3 shebang=#!/bin/sh
+[    8.101849] [    T1] [init] root fs type=ext2/ext3 on_initramfs=0
+[    8.107903] [    T1] [init] sleep policy: mem_sleep=[s2idle] deep
+--- fstab/root ---
+SOURCE     FSTYPE OPTIONS
+/dev/sda17 ext4   rw,noatime,stripe=128
+--- tplg sha ---
+779a4465b8b6e6aa91c45fd1697417c7c46bd94be0ae98b2b9857c6eb68b6cda  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin

@@ -1,0 +1,1 @@
+8237a665c7ae24d515900b3ad4010b8d112223ab topology: qcom: add Lenovo Legion Y700 Gen4 topology

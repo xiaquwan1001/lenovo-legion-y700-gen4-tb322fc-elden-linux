@@ -1,0 +1,125 @@
+[lock] acquired（1 pid=1753323）
+--- platform drivers (snd/qcom/apr) ---
+dwc3-qcom
+dwc3-qcom-legacy
+i2c-qcom-cci
+ipq6018-pinctrl
+leds-qcom-flash
+pwrseq-qcom_wcn
+q6afe-clock
+q6afe-dai
+q6apm-dai
+q6apm-lpass-dais
+q6asm-dai
+q6prm-lpass-clock
+q6routing
+qcom-a53pll
+qcom_aoss_qmp
+qcom_aoss_reset
+qcom_apcs_ipc
+qcom-apcs-msm8916-clk
+qcom-apcs-msm8996-clk
+qcom,apss-ipq6018-clk
+qcom-bwmon
+qcom-camss
+qcom-clk-smd-rpm
+qcom-cpr
+qcom_cpucp_mbox
+qcom-cpufreq-hw
+qcom-ebi2
+qcom-eusb2-repeater
+qcom,fastrpc-cb
+qcom,gcc-ipq5018
+qcom,gcc-ipq5210
+qcom,gcc-ipq5424
+qcom,gcc-ipq6018
+qcom,gcc-ipq8074
+qcom,gcc-ipq9574
+qcom,gcc-ipq9650
+qcom_geni_serial
+qcom_glink_rpm
+qcom-hfpll
+qcom_hwspinlock
+qcom-ice
+qcom-iommu
+qcom-iommu-ctx
+qcom-ipcc
+qcom-ipq-apss-pll
+qcom-iris
+qcom-llcc
+qcom-m31eusb2-phy
+qcom_mpm
+qcom-msm8996-apcc
+qcom-msm8996-cbf
+qcom-nandc
+qcom-pcie
+qcom_pdc
+qcom_pmic_glink
+qcom-pon
+qcom_q6v5_pas
+qcom,qfprom
+qcom-qmp-combo-phy
+qcom-qmp-pcie-phy
+qcom-qmp-ufs-phy
+qcom-qmp-usbc-phy
+qcom-qmp-usb-phy
+qcom_qseecom
+qcom_rng
+qcom-rpmhpd
+qcom-rpmh-regulator
+qcom-rpmpd
+qcom-rpm-proc
+qcom_rpm_smd_regulator
+qcom_scm
+qcom-sm8650-lpass-lpi-pinctrl
+qcom-smd
+qcom-smem
+qcom_smp2p
+qcom-smsm
+qcom-socinfo
+qcom-soundwire
+qcom-spmi-adc5
+qcom-spmi-adc5-gen3
+qcom-spmi-adc-tm5
+qcom-spmi-gpio
+qcom-spmi-mpp
+qcom-spmi-regulator
+qcom,spmi-sdam
+qcom_stats
+qcom_tbu
+qcomtee
+qcom-tsens
+qcom_wdt
+snd-sc8280xp
+snvs_lpgpr
+ufshcd-qcom
+wcd939x_codec
+--- devices bound ---
+DRV /sys/bus/platform/drivers/q6apm-dai: 6800000.remoteproc:glink-edge:gpr:service@3:dais bind module uevent unbind 
+DRV /sys/bus/platform/drivers/q6apm-lpass-dais: 6800000.remoteproc:glink-edge:gpr:service@3:bedais bind module uevent unbind 
+DRV /sys/bus/platform/drivers/snd-sc8280xp: bind module sound uevent unbind 
+DRV /sys/bus/platform/drivers/qcom-soundwire: 6ad0000.soundwire 7630000.soundwire bind module uevent unbind 
+--- sound device ---
+总计 0
+drwxr-xr-x  9 root root    0 12月26日 10:56 .
+drwxr-xr-x 33 root root    0 12月26日 10:56 ..
+lrwxrwxrwx  1 root root    0 12月26日 10:56 driver -> ../../../bus/platform/drivers/snd-sc8280xp
+-rw-r--r--  1 root root 4096 12月26日 10:58 driver_override
+-r--r--r--  1 root root 4096 12月26日 10:58 modalias
+drwxr-xr-x  3 root root    0 12月26日 10:58 MultiMedia1 Playback
+drwxr-xr-x  3 root root    0 12月26日 10:58 MultiMedia2 Playback
+../../../bus/platform/drivers/snd-sc8280xp
+--- gpr devices ---
+6800000.remoteproc:glink-edge:gpr:service@3:bedais
+6800000.remoteproc:glink-edge:gpr:service@3:dais
+6800000.remoteproc:glink-edge:gpr:service@7:clock-controller
+6ad0000.soundwire
+7630000.soundwire
+sound
+--- dev links ---
+6800000.remoteproc:glink-edge:gpr:service@3:bedais -> ../../../../../../../../../../bus/platform/drivers/q6apm-lpass-dais
+6800000.remoteproc:glink-edge:gpr:service@3:dais -> ../../../../../../../../../../bus/platform/drivers/q6apm-dai
+6800000.remoteproc:glink-edge:gpr:service@7:clock-controller -> ../../../../../../../../../../bus/platform/drivers/q6prm-lpass-clock
+6ad0000.soundwire -> ../../../../bus/platform/drivers/qcom-soundwire
+7630000.soundwire -> ../../../../bus/platform/drivers/qcom-soundwire
+sound -> ../../../bus/platform/drivers/snd-sc8280xp

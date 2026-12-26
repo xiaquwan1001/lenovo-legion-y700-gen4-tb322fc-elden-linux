@@ -1,0 +1,13 @@
+[lock] acquired（1 pid=1626261）
+--- dmesg-boot audio ---
+[    1.238689] [  T151] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:3
+[    6.369233] [  T151] qcom-apm gprsvc:service:2:3: CMD timeout for [1001021] opcode
+[    6.371454] [  T151] platform 6800000.remoteproc:glink-edge:gpr:service@3:dais: Adding to iommu group 16
+[    6.373236] [  T151] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:7
+--- count ---
+831
+--- live dmesg audio (non-droidloom) ---
+--- dmesg size ---
+10745
+--- card proc files ---
+/proc/asound/card0/: id pcm0p pcm1p pcm2c  /sys/class/sound/: card0 controlC0 pcmC0D0p pcmC0D1p pcmC0D2c timer 

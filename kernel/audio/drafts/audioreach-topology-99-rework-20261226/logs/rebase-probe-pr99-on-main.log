@@ -1,0 +1,9 @@
+正在变基（1/1）自动合并 CMakeLists.txt
+冲突（内容）：合并冲突于 CMakeLists.txt
+error: 无法应用 9f4c0a4... sm8750: Add Lenovo Y700 Gen4 topology
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+无法应用 9f4c0a4... # sm8750: Add Lenovo Y700 Gen4 topology

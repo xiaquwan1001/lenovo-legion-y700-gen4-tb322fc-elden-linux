@@ -1,0 +1,2 @@
+[lock] acquired（1 pid=1854398）
+OK tag=n1 rc=0 secs=5

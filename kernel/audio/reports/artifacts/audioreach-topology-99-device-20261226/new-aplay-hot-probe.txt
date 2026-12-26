@@ -1,0 +1,31 @@
+[lock] acquired（1 pid=1804613）
+--- aplay hot log ---
+Playing WAVE '/tmp/art99-tone.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+--- aplay cold log ---
+Playing WAVE '/tmp/art99-tone.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+--- dmesg audio ---
+[    9.050397] [      T1] systemd[1]: Queued start job for default target graphical.target.
+[   11.305179] [   T1553]  MultiMedia2 Playback: ASoC: no backend DAIs enabled for MultiMedia2 Playback, possibly missing ALSA mixer-based routing or UCM profile
+[   14.976788] [   T4526] servicemanager: Caller(pid=248,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   14.976846] [   T4526] servicemanager: Caller(pid=255,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[   15.024772] [   T4526] servicemanager: Caller(pid=266,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[   15.160300] [   T4526] servicemanager: Caller(pid=334,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.160576] [   T4526] servicemanager: Caller(pid=334,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.173963] [   T4526] servicemanager: Caller(pid=334,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.174087] [   T4526] servicemanager: Caller(pid=334,uid=1003,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.202550] [   T4526] servicemanager: Caller(pid=266,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.202849] [   T4526] servicemanager: Caller(pid=266,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.882529] [   T4526] servicemanager: Caller(pid=395,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   15.883237] [   T4526] servicemanager: Caller(pid=395,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   17.037269] [   T4526] servicemanager: Caller(pid=279,uid=1046,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   17.037663] [   T4526] servicemanager: Caller(pid=279,uid=1046,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   17.380744] [   T4526] servicemanager: Caller(pid=768,uid=10102,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   17.381089] [   T4526] servicemanager: Caller(pid=768,uid=10102,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   18.422106] [   T4526] servicemanager: Caller(pid=962,uid=10103,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[   18.422737] [   T4526] servicemanager: Caller(pid=962,uid=10103,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  194.551578] [  T14548] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+--- single aplay with timeout ---
+03:06:33
+Playing WAVE '/tmp/art99-tone.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+APLAY_SINGLE_RC=0
+03:06:37

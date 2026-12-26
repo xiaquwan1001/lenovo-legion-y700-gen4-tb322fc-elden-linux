@@ -1,0 +1,32 @@
+=== FINAL STATE 2026-12-26T03:18:41Z ===
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+[lock] acquired（1 pid=2007213）
+BOOT_ID=9adb4b17-0f29-4d36-93df-cac1f387c57f UPTIME=150.83 KERN=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+--- tplg ---
+c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+size=18236 mode=644 owner=root:root mtime=2026-12-26 11:12:50.582920059 +0800
+LIB_USR_SAME=1
+--- card ---
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-01: MultiMedia2 Playback (*) :  : playback 1
+00-02: MultiMedia3 Capture (*) :  : capture 1
+controls_total=130
+--- services ---
+unit_pipewire=active
+unit_pipewire.socket=active
+unit_pipewire-pulse=active
+unit_pipewire-pulse.socket=active
+unit_wireplumber=active
+RESIDUAL: aplay=0 pw-play=0 pw-record=0 pipewire=1 pipewire-pulse=1 wireplumber=1
+sink=Volume: 0.18
+--- dmesg audio err ---
+DMESG_AUDIO_ERRCOUNT=0
+--- tmp artifacts ---
+TMP_HITS=0
+systemctl_failed=0

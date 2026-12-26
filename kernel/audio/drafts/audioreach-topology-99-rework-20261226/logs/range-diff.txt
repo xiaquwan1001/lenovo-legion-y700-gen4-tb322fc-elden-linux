@@ -1,0 +1,136 @@
+1:  9f4c0a4 ! 1:  8237a66 sm8750: Add Lenovo Y700 Gen4 topology
+    @@ Metadata
+     Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+     
+      ## Commit message ##
+    -    sm8750: Add Lenovo Y700 Gen4 topology
+    +    topology: qcom: add Lenovo Legion Y700 Gen4 topology
+     
+         Add an AudioReach topology for the Lenovo Legion Y700 Gen4 tablet
+    -    (TB322FC, SM8750): two AW88461 I2S speaker amplifiers on Secondary MI2S,
+    -    WCD939x headset playback on RX_CODEC_DMA_RX_0, and WCD939x analog
+    -    microphone capture on TX_CODEC_DMA_TX_3. MultiMedia1 and MultiMedia2 feed
+    -    both playback backends through their own mixer, so speakers and
+    -    headphones share the two playback frontends; MultiMedia3 is the capture
+    -    frontend.
+    +    (TB322FC, SM8750): two Awinic AW88461 I2S speaker amplifiers on
+    +    Secondary MI2S, WCD939x headphone playback on RX_CODEC_DMA_RX_0, and
+    +    WCD939x analog microphone capture on TX_CODEC_DMA_TX_3. MultiMedia1 is
+    +    the playback frontend and MultiMedia3 the capture frontend.
+     
+    -    The amplifiers are wired to I2S SD1 (gpio124), not SD0: the stock
+    -    template copy of this board drove SD0 and the amplifiers received no
+    -    data.
+    +    SM8750 boards reuse sm8550/SM8550-HDK.m4 as their base in CMakeLists.txt,
+    +    so the board file sits in the sm8550 directory next to the other SM8750
+    +    entries.
+     
+    +    The amplifiers are wired to I2S SD1 (gpio124), not SD0: the Google
+    +    SC7180 template copy drove SD0 and the amplifiers received no data.
+    +
+    +    Prepared with AI assistance (pi coding agent); the author reviewed and
+    +    built the result.
+    +
+    +    Assisted-by: pi coding agent (LLM)
+         Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+     
+      ## CMakeLists.txt ##
+     @@ CMakeLists.txt: set(TPLGS
+    - 	"QCS6490-RB3Gen2\;QCS6490-RB3Gen2\;qcom/qcs6490\;"
+    - 	"QCS6490-Thundercomm-RubikPi3\;QCS6490-Thundercomm-RubikPi3\;qcom/qcs6490/Thundercomm/RubikPi3\;"
+    - 	"TALOS-EVK\;TALOS-EVK\;qcom/qcs615\;"
+    -+	"sm8750/SM8750-Lenovo-Y700-Gen4\;Lenovo-Y700-Gen4\;qcom/sm8750\;"
+    -   )
+    - 
+    - # The list of directories to skip when synchronizing to linux-firmware
+    + 	"sm8550/SM8550-HDK\;SM8650-HDK\;qcom/sm8650\;"
+    + 	"sm8550/SM8550-HDK\;SM8750-MTP\;qcom/sm8750\;"
+    + 	"sm8550/SM8550-HDK\;SM8750-QRD\;qcom/sm8750\;"
+    ++	"sm8550/SM8750-Lenovo-Y700-Gen4\;Lenovo-Y700-Gen4\;qcom/sm8750\;"
+    + 	"sc8280xp/SC8280XP-LENOVO-X13S\;audioreach\;qcom/sc8280xp/LENOVO/21BX\;"
+    + 	"sc8280xp/SC8280XP-MICROSOFT-BLACKROCK\;SC8280XP-MICROSOFT-BLACKROCK\;qcom/sc8280xp/microsoft/blackrock\;"
+    + 	"sc8280xp/SC8280XP-Radxa-Dragon-Q8B\;SC8280XP-Radxa-Dragon-Q8B\;qcom/sc8280xp/radxa/dragon-q8b\;"
+     
+    - ## sm8750/SM8750-Lenovo-Y700-Gen4.m4 (new) ##
+    + ## sm8550/SM8750-Lenovo-Y700-Gen4.m4 (new) ##
+     @@
+    -+# TB322FC (elden/SM8750) — AudioReach topology: Lenovo-Y700-Gen4
+    ++# Lenovo Legion Y700 Gen4 (TB322FC, SM8750) — AudioReach topology
+     +# SPDX-License-Identifier: BSD-3-Clause
+     +#
+    -+# 目标：让 MultiMedia1 (FE) 播放经 ADSP 图输出到 Secondary MI2S (BE)，
+    -+# 外接两片 Awinic AW88461 (I2S 功放) 出声。
+    -+# 参考：linux-msm/audioreach-topology 的
+    -+#   Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3.m4（SECONDARY_MI2S_RX 用法）
+    -+#   SM8550-HDK.m4（SM8750 系列被 CMake 复用为该 base）
+    -+# 设备 DT：link-name "Secondary MI2S"，cpu=<&q6apmbedai SECONDARY_MI2S_RX>，codec=<aw88461 L/R>
+    ++# MultiMedia1 (FE) playback runs through the ADSP graph out to Secondary MI2S
+    ++# (BE), which drives two external Awinic AW88461 I2S speaker amplifiers.
+    ++# Reference: Google-SC7180-WSA-Speakers-SEC-I2S-VA-DMIC-WCD-TX3.m4 (how
+    ++# SECONDARY_MI2S_RX is wired) and SM8550-HDK.m4 (the SM8750 series reuses it
+    ++# as their base topology in CMakeLists.txt).
+    ++# Device DT: link-name "Secondary MI2S", cpu=<&q6apmbedai SECONDARY_MI2S_RX>,
+    ++# codec=<aw88461 L/R>.
+     +include(`audioreach/audioreach.m4')
+     +include(`audioreach/stream-subgraph.m4')
+     +include(`audioreach/device-subgraph.m4')
+    @@ sm8750/SM8750-Lenovo-Y700-Gen4.m4 (new)
+     +STREAM_SG_PCM_ADD(audioreach/subgraph-stream-vol-playback.m4, FRONTEND_DAI_MULTIMEDIA1,
+     +	`S16_LE', 48000, 48000, 2, 2,
+     +	0x00004001, 0x00004001, 0x00006001, `110000')
+    -+dnl
+    -+dnl Stream SubGraph for PCM Playback (MultiMedia2) — 备用第二路
+    -+STREAM_SG_PCM_ADD(audioreach/subgraph-stream-vol-playback.m4, FRONTEND_DAI_MULTIMEDIA2,
+    -+	`S16_LE', 48000, 48000, 2, 2,
+    -+	0x00004002, 0x00004002, 0x00006010, `110000')
+     +#
+     +# Device SubGraph for Secondary MI2S RX (BE)
+     +#   Mixer -> [LOG] -> [I2S EP]
+     +#
+     +dnl DEVICE_SG_ADD(m4, stream-name, stream-dai-id,
+    -+#	dnl   format, min-rate, max-rate, min-ch, max-ch,
+    -+#	dnl   interface-type, interface-index, sd-line-idx, data-format,
+    -+#	dnl   sg-iid, cont-iid, mod-iid, dai-name)
+    -+# SD line: the amp I2S DIN is on gpio124 = i2s1_data1 = SD1 (confirmed by the
+    -+# stock DT dump, probe/result/devicetree.dts).  The original SD0 copy from the
+    -+# Google SC7180 template drove gpio122 instead -> amp received no data.
+    ++dnl   format, min-rate, max-rate, min-ch, max-ch,
+    ++dnl   interface-type, interface-index, sd-line-idx, data-format,
+    ++dnl   sg-iid, cont-iid, mod-iid, dai-name)
+    ++# SD line: the amp I2S DIN is on gpio124 = i2s1_data1 = SD1, confirmed by the
+    ++# board DT dump.  The original SD0 copy from the Google SC7180 template drove
+    ++# gpio122 instead -> amp received no data.
+     +DEVICE_SG_ADD(audioreach/subgraph-device-i2s-playback.m4, `Secondary', SECONDARY_MI2S_RX,
+     +	`S16_LE', 48000, 48000, 2, 2,
+     +	LPAIF_INTF_TYPE_LPAIF, I2S_INTF_TYPE_SECONDARY, SD_LINE_IDX_I2S_SD1, DATA_FORMAT_FIXED_POINT,
+    @@ sm8750/SM8750-Lenovo-Y700-Gen4.m4 (new)
+     +	LPAIF_INTF_TYPE_RXTX, CODEC_INTF_IDX_RX0, 0, DATA_FORMAT_FIXED_POINT,
+     +	0x00004006, 0x00004006, 0x00006060, `RX_CODEC_DMA_RX_0')
+     +dnl
+    -+STREAM_DEVICE_PLAYBACK_MIXER(SECONDARY_MI2S_RX, ``SECONDARY_MI2S_RX'', ``MultiMedia1'', ``MultiMedia2'')
+    -+STREAM_DEVICE_PLAYBACK_MIXER(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0'', ``MultiMedia1'', ``MultiMedia2'')
+    -+STREAM_DEVICE_PLAYBACK_ROUTE(SECONDARY_MI2S_RX, ``SECONDARY_MI2S_RX Audio Mixer'', ``MultiMedia1, stream0.logger1'', ``MultiMedia2, stream1.logger1'')
+    -+STREAM_DEVICE_PLAYBACK_ROUTE(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0 Audio Mixer'', ``MultiMedia1, stream0.logger1'', ``MultiMedia2, stream1.logger1'')
+    ++STREAM_DEVICE_PLAYBACK_MIXER(SECONDARY_MI2S_RX, ``SECONDARY_MI2S_RX'', ``MultiMedia1'')
+    ++STREAM_DEVICE_PLAYBACK_MIXER(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0'', ``MultiMedia1'')
+    ++STREAM_DEVICE_PLAYBACK_ROUTE(SECONDARY_MI2S_RX, ``SECONDARY_MI2S_RX Audio Mixer'', ``MultiMedia1, stream0.logger1'')
+    ++STREAM_DEVICE_PLAYBACK_ROUTE(RX_CODEC_DMA_RX_0, ``RX_CODEC_DMA_RX_0 Audio Mixer'', ``MultiMedia1, stream0.logger1'')
+     +
+     +#
+    -+# Capture: 4x DMIC on the VA macro (FE MultiMedia3)
+    ++# Capture: built-in analog microphone on WCD939x (FE MultiMedia3)
+     +#   [RD_SH] <- [PCM ENC] <- [PCM CONV] <- [MFC] <- [LOG]  - Mixer -
+    -+#   -> VA codec-DMA TX0 -> DMIC
+    ++#   <- WCD939x TX3 codec-DMA -> AMIC
+     +#
+     +STREAM_SG_PCM_ADD(audioreach/subgraph-stream-capture.m4, FRONTEND_DAI_MULTIMEDIA3,
+     +	`S16_LE', 48000, 48000, 2, 2,
+    @@ sm8750/SM8750-Lenovo-Y700-Gen4.m4 (new)
+     +dnl
+     +dnl WCD939x TX3 Capture (built-in analog mic: AMIC -> WCD ADC -> SWR2 -> TX macro)
+     +dnl   interface LPAIF_INTF_TYPE_RXTX / CODEC_INTF_IDX_TX3, as in SM8550-HDK.m4
+    -+dnl   (VA DMIC path removed: this board has no DMIC, mic is analog on WCD939x)
+    ++dnl   (no VA DMIC path: this board has no DMIC, the mic is analog on WCD939x)
+     +DEVICE_SG_ADD(audioreach/subgraph-device-codec-dma-capture.m4, `TX_CODEC_DMA_TX_3', TX_CODEC_DMA_TX_3,
+     +	`S16_LE', 48000, 48000, 1, 2,
+     +	LPAIF_INTF_TYPE_RXTX, CODEC_INTF_IDX_TX3, 0, DATA_FORMAT_FIXED_POINT,

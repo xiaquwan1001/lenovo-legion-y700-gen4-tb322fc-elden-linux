@@ -1,0 +1,8 @@
+[  0%] Generating qcom/sm8750/Lenovo-Y700-Gen4.conf
+[100%] Generating qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'Secondary MI2S Playback'
+ALSA lib dapm.c:225:(tplg_build_routes) [error.topology] undefined sink widget/stream 'RX_CODEC_DMA_RX_0 Playback'
+ALSA lib dapm.c:248:(tplg_build_routes) [error.topology] undefined source widget/stream 'TX_CODEC_DMA_TX_3 Capture'
+[100%] Generating qcom/sm8750/Lenovo-Y700-Gen4.html, qcom/sm8750/Lenovo-Y700-Gen4-high.svg, qcom/sm8750/Lenovo-Y700-Gen4-low.svg
+wrote /tmp/art99-build/qcom/sm8750/Lenovo-Y700-Gen4.html
+[100%] Built target topology_Lenovo-Y700-Gen4

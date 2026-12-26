@@ -1,0 +1,199 @@
+[lock] acquired（1 pid=2002033）
+=== META ===
+2026-12-26T03:13:32Z
+Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+UTS_RELEASE=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+BOOT_ID=9adb4b17-0f29-4d36-93df-cac1f387c57f
+UPTIME=46.79 268.73
+CMDLINE=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1 silent_boot.mode=nonsilent
+=== TPLG FILE ===
+总计 34664
+drwxrwxr-x 3 root root    4096 12月26日 11:12 .
+drwxrwxr-x 4 root root    4096 12月20日 11:19 ..
+-rwxr-xr-x 1 root root    1876  9月28日 22:55 adsp.b00
+-rwxr-xr-x 1 root root   20888  9月28日 22:55 adsp.b01
+-rwxr-xr-x 1 root root   38924  9月28日 22:55 adsp.b02
+-rwxr-xr-x 1 root root  110659  9月28日 22:55 adsp.b03
+-rwxr-xr-x 1 root root   32756  9月28日 22:55 adsp.b04
+-rwxr-xr-x 1 root root   84180  9月28日 22:55 adsp.b05
+-rwxr-xr-x 1 root root  196608  9月28日 22:55 adsp.b06
+-rwxr-xr-x 1 root root     368  9月28日 22:55 adsp.b07
+-rwxr-xr-x 1 root root    9236  9月28日 22:55 adsp.b08
+-rwxr-xr-x 1 root root 3106196  9月28日 22:55 adsp.b09
+-rwxr-xr-x 1 root root  264108  9月28日 22:55 adsp.b10
+-rwxr-xr-x 1 root root    2584  9月28日 22:55 adsp.b11
+-rwxr-xr-x 1 root root   60396  9月28日 22:55 adsp.b12
+-rwxr-xr-x 1 root root    7112  9月28日 22:55 adsp.b13
+-rwxr-xr-x 1 root root  250024  9月28日 22:55 adsp.b14
+-rwxr-xr-x 1 root root  162048  9月28日 22:55 adsp.b15
+-rwxr-xr-x 1 root root  479232  9月28日 22:55 adsp.b16
+-rwxr-xr-x 1 root root 2782788  9月28日 22:55 adsp.b17
+-rwxr-xr-x 1 root root   27536  9月28日 22:55 adsp.b18
+-rwxr-xr-x 1 root root     272  9月28日 22:55 adsp.b19
+-rwxr-xr-x 1 root root  384125  9月28日 22:55 adsp.b20
+-rwxr-xr-x 1 root root 1019904  9月28日 22:55 adsp.b21
+-rwxr-xr-x 1 root root 1358684  9月28日 22:55 adsp.b22
+-rwxr-xr-x 1 root root   30049  9月28日 22:55 adsp.b23
+-rwxr-xr-x 1 root root      20  9月28日 22:55 adsp.b24
+-rwxr-xr-x 1 root root   36133  9月28日 22:55 adsp.b25
+-rwxr-xr-x 1 root root  131072  9月28日 22:55 adsp.b26
+-rwxr-xr-x 1 root root 2703128  9月28日 22:55 adsp.b27
+-rwxr-xr-x 1 root root  475140  9月28日 22:55 adsp.b28
+-rwxr-xr-x 1 root root     592  9月28日 22:55 adsp.b30
+-rwxr-xr-x 1 root root   13592  9月28日 22:55 adsp.b31
+-rwxr-xr-x 1 root root   36312  9月28日 22:55 adsp.b32
+-rwxr-xr-x 1 root root  475028  9月28日 22:55 adsp.b33
+-rwxr-xr-x 1 root root  172677  9月28日 22:55 adsp.b34
+-rwxr-xr-x 1 root root  154044  9月28日 22:55 adsp.b35
+-rwxr-xr-x 1 root root  170656  9月28日 22:55 adsp.b36
+-rwxr-xr-x 1 root root   16796  9月28日 22:55 adsp.b37
+-rwxr-xr-x 1 root root    9144  9月28日 22:55 adsp.b38
+-rwxr-xr-x 1 root root   15556  9月28日 22:55 adsp.b39
+-rwxr-xr-x 1 root root   55504  9月28日 22:55 adsp.b40
+-rwxr-xr-x 1 root root  298068  9月28日 22:55 adsp.b41
+-rwxr-xr-x 1 root root    5176  9月28日 22:55 adsp.b42
+-rwxr-xr-x 1 root root 6700992  9月28日 22:55 adsp.b43
+-rwxr-xr-x 1 root root  270344  9月28日 22:55 adsp.b44
+-rwxr-xr-x 1 root root      20  9月28日 22:55 adsp.b45
+-rwxr-xr-x 1 root root   23868  9月28日 22:55 adsp.b46
+-rwxr-xr-x 1 root root   25888  9月28日 22:55 adsp.b47
+-rwxr-xr-x 1 root root   30328  9月28日 22:55 adsp.b48
+-rwxr-xr-x 1 root root  469684  9月28日 22:55 adsp.b49
+-rwxr-xr-x 1 root root   10052  9月28日 22:55 adsp.b50
+-rwxr-xr-x 1 root root   73824  9月28日 22:55 adsp.b51
+-rwxr-xr-x 1 root root      82  9月28日 22:55 adsp.b52
+-rwxr-xr-x 1 root root   84735  9月28日 22:55 adsp.b53
+-rwxr-xr-x 1 root root   53248  9月28日 22:55 adsp.b54
+-rwxr-xr-x 1 root root    6488  9月28日 22:55 adsp.b56
+-rwxr-xr-x 1 root root     148  9月28日 22:55 adsp_dtb.b00
+-rwxr-xr-x 1 root root  159900  9月28日 22:55 adsp_dtb.b01
+-rwxr-xr-x 1 root root    3896  9月28日 22:55 adsp_dtb.b02
+-rw-r--r-- 1 root root   25820  9月28日 22:07 adsp_dtb.mbn.zst
+-rwxr-xr-x 1 root root    4044  9月28日 22:55 adsp_dtb.mdt
+-rw-r--r-- 1 root root 6317899  9月28日 22:07 adsp.mbn.zst
+-rwxr-xr-x 1 root root    8364  9月28日 22:55 adsp.mdt
+-rw-r--r-- 1 root root     513  9月28日 22:07 adspr.jsn
+-rw-r--r-- 1 root root     515  9月28日 22:07 adsps.jsn
+-rw-r--r-- 1 root root     703  9月28日 22:07 adspua.jsn
+-rw-r--r-- 1 root root     512  9月28日 22:07 adspuo.jsn
+-rwxr-xr-x 1 root root     564 10月 7日 12:35 cdsp.b00
+-rwxr-xr-x 1 root root   27636 10月 7日 12:35 cdsp.b01
+-rwxr-xr-x 1 root root   79076 10月 7日 12:35 cdsp.b02
+-rwxr-xr-x 1 root root  140303 10月 7日 12:35 cdsp.b03
+-rwxr-xr-x 1 root root    1376 10月 7日 12:35 cdsp.b04
+-rwxr-xr-x 1 root root 2412804 10月 7日 12:35 cdsp.b05
+-rwxr-xr-x 1 root root  114696 10月 7日 12:35 cdsp.b06
+-rwxr-xr-x 1 root root    2840 10月 7日 12:35 cdsp.b07
+-rwxr-xr-x 1 root root  124406 10月 7日 12:35 cdsp.b08
+-rwxr-xr-x 1 root root  786460 10月 7日 12:35 cdsp.b09
+-rwxr-xr-x 1 root root   14016 10月 7日 12:35 cdsp.b10
+-rwxr-xr-x 1 root root    3184 10月 7日 12:35 cdsp.b11
+-rwxr-xr-x 1 root root  114256 10月 7日 12:35 cdsp.b12
+-rwxr-xr-x 1 root root    5600 10月 7日 12:35 cdsp.b13
+-rwxr-xr-x 1 root root    4520 10月 7日 12:35 cdsp.b15
+-rwxr-xr-x 1 root root     148 10月 7日 12:35 cdsp_dtb.b00
+-rwxr-xr-x 1 root root   29812 10月 7日 12:35 cdsp_dtb.b01
+-rwxr-xr-x 1 root root    3896 10月 7日 12:35 cdsp_dtb.b02
+-rw-r--r-- 1 root root    7983  9月28日 22:07 cdsp_dtb.mbn.zst
+-rwxr-xr-x 1 root root    4044 10月 7日 12:35 cdsp_dtb.mdt
+-rw-r--r-- 1 root root 1658250  9月28日 22:07 cdsp.mbn.zst
+-rwxr-xr-x 1 root root    5084 10月 7日 12:35 cdsp.mdt
+-rw-r--r-- 1 root root     513  9月28日 22:07 cdspr.jsn
+-rw-r--r-- 1 root root   25340  9月28日 22:21 gen80000_aqe.fw
+-rw-r--r-- 1 root root   88896  9月28日 22:21 gen80000_gmu.bin
+-rw-r--r-- 1 root root  111892  9月28日 22:21 gen80000_sqe.fw
+-rw-r--r-- 1 root root   12088  9月28日 22:21 gen80000_zap.mbn
+drwxr-xr-x 3 root root    4096 12月21日 20:29 LENOVO
+-rw-r--r-- 1 root root   18236 12月26日 11:12 Lenovo-Y700-Gen4-tplg.bin
+-rw-r--r-- 1 root root    1526  9月28日 22:07 SM8750-MTP-tplg.bin.zst
+-rw-r--r-- 1 root root    1526  9月28日 22:07 SM8750-QRD-tplg.bin.zst
+c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42  /lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+size=18236 mode=644 owner=root:root mtime=2026-12-26 11:12:50.582920059 +0800
+REALPATH=/usr/lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg.bin
+DPKG_OWNER=dpkg-query: 没有找到与 *Lenovo-Y700-Gen4-tplg.bin* 相匹配的路径
+=== MODULES ===
+MODDIR_LIST:
+kernel
+modules.alias
+modules.alias.bin
+modules.builtin
+modules.builtin.alias.bin
+modules.builtin.bin
+modules.builtin.modinfo
+modules.dep
+LSMOD_AUDIO:
+(none)
+PAYLOAD_MODULES_LOAD:
+sed：无法读取 /usr/local/sbin/payload-modules-load.sh：没有那个文件或目录
+=== SOUND CARD ===
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+CARD0_DIR: id pcm0p pcm1p pcm2c 
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-01: MultiMedia2 Playback (*) :  : playback 1
+00-02: MultiMedia3 Capture (*) :  : capture 1
+=== MIXER ===
+controls_total=130
+MM_CONTROLS:
+  numid=60,iface=MIXER,name='MultiMedia3 Mixer TX_CODEC_DMA_TX_3'
+ROUTE_STATE (current, read-only):
+  route[SECONDARY_MI2S_RX Audio Mixer MultiMedia1]=amixer: Unable to find simple control 'name=SECONDARY_MI2S_RX Audio Mixer MultiMedia1',0  
+  route[SECONDARY_MI2S_RX Audio Mixer MultiMedia2]=amixer: Unable to find simple control 'name=SECONDARY_MI2S_RX Audio Mixer MultiMedia2',0  
+  route[MultiMedia3 Mixer TX_CODEC_DMA_TX_3]=amixer: Unable to find simple control 'name=MultiMedia3 Mixer TX_CODEC_DMA_TX_3',0  
+=== AMP BIND / I2C ===
+9-0034 driver=../../../../../../../bus/i2c/drivers/aw88461
+9-0037 driver=../../../../../../../bus/i2c/drivers/aw88461
+/dev/i2c-10 /dev/i2c-11 /dev/i2c-12 /dev/i2c-13 /dev/i2c-5 /dev/i2c-6 /dev/i2c-9 
+=== SERVICES (uid 1001 user units) ===
+unit_pipewire=active
+unit_pipewire.socket=active
+unit_pipewire-pulse=active
+unit_pipewire-pulse.socket=active
+unit_wireplumber=active
+unit_wireplumber-alsa-selfheal=inactive
+NEW_PROCS: pipewire=2 pipewire-pulse=1 wireplumber=1 aplay=0 pw-play=0
+=== DMESG (audio/tplg) ===
+[    1.306331] [     T13] PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+[    6.368630] [    T162] qcom-apm gprsvc:service:2:3: CMD timeout for [1001021] opcode
+[    6.412251] [    T182] wcd939x_codec audio-codec: bound sdw:2:0:0217:010e:00:4 (ops wcd_sdw_component_ops)
+[    6.412277] [    T182] wcd939x_codec audio-codec: bound sdw:3:0:0217:010e:00:3 (ops wcd_sdw_component_ops)
+[   14.037321] [   T3966] init: Parsing file /system/etc/init/audioserver.rc...
+[   14.039393] [   T3966] init: Parsing file /system_ext/etc/init/android.hardware.audio.parameter_parser.example_service.rc...
+[   14.087550] [   T4052] apexd-bootstrap: Found pre-installed APEX /vendor/apex/com.android.hardware.audio.droidloom.apex
+[   14.264453] [   T3966] init: Parsing file /apex/com.android.hardware.audio.droidloom/etc/droidloom.audio.service.rc...
+[   14.651800] [   T4627] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.audio.droidloom.apex
+[   14.658821] [   T4627] apexd: Found "/apex/com.android.hardware.audio.droidloom@1" backed by file /vendor/apex/com.android.hardware.audio.droidloom.apex
+[   15.221972] [   T4499] servicemanager: Caller(pid=261,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.230075] [   T4499] servicemanager: Caller(pid=260,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+[   15.230294] [   T4499] servicemanager: Caller(pid=260,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.300637] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.300775] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.322226] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.322330] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.346201] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.346261] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.357870] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.357940] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   18.076063] [   T5886] [com.android.hardware.audio.droidloom] Success
+DMESG_TPLGLINE_COUNT=0
+=== DMESG error-ish (audio context) ===
+[    0.689125] [    T101] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.689155] [    T101] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    3.941482] [    T101] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    4.032929] [    T101] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@1
+[    4.032964] [    T101] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+[    6.368630] [    T162] qcom-apm gprsvc:service:2:3: CMD timeout for [1001021] opcode
+[    9.906149] [    T626] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    9.928248] [    T626] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[   15.221972] [   T4499] servicemanager: Caller(pid=261,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.230075] [   T4499] servicemanager: Caller(pid=260,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+[   15.230294] [   T4499] servicemanager: Caller(pid=260,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.300637] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.300775] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.322226] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.322330] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.346201] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.346261] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[   15.357870] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[   15.357940] [   T4499] servicemanager: Caller(pid=262,uid=1041,sid=u:r:droidloom_unconfined:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+PROBE_DONE=1
