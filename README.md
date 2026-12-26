@@ -50,7 +50,7 @@
 | G1 驱动 bring-up | 多数驱动已工作，日常线 stable 7.3.6 | 在机槽位用 `device/scripts/device-ctl who` 现查 |
 | G2 安卓容器 | 主链路已通 | Waydroid 图形/内核/GAPPS/代理可用；音频、输入法、相机预览已验收；Play Integrity/Widevine 收口中 |
 | G3 x86 模拟 | PoC 已失效；Steam 原生客户端曾到登录界面，当前不可复现 | 端到端未上机 |
-| 拓展 UEFI 间接引导 | 两种形态都通 | 剩余菜单交互目视、冷起回归两项非阻塞 |
+| 拓展 UEFI 间接引导 | GRUB 菜单真机 PASS | p71 `fastboot boot` 进菜单并起 Linux；写盘形态未上机 |
 
 **已工作**：显示/GPU 硬渲、触屏、WiFi/BT、USB、音频、温控、CDSP、DP、相机出流、持久根 + Phosh 自启、A/B 槽、容器传感器/音频/输入法/相机预览、桌面深色模式/亮度/自动旋转。
 

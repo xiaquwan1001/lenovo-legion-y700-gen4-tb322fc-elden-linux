@@ -26,7 +26,7 @@
 | 模块 | 树内 1520 个 `.ko`（= vk212 同数），vermagic `…-gb0e1bc378bff`；已部署到设备 `/lib/modules/<UTS>` 并读回校验 **1520/1520** |
 | 身份表 | `vk-kernel-identity.tsv` 新增 `vk213` 行（171→176 行；`--update` 报「新增 5 / 更新 1 / 保留 169」，**无行丢失**） |
 | 真机（2026-12-26 晚） | active=b 下 `SER=HA2EXB0E device/scripts/fb-boot.sh device/out/boot-elden-vk213.img` → 12 s 内 SSH 起来：`uname -r`=新 UTS、`boot_id=2259ea21-…`、`Unpacking initramfs`=1、`broken padding`/`no cpio`=0、`overlaps the initrd`/`every zone overlaps`=0（生产 DTB disabled 预期）、ramoops 参数全默认（`mem_size=0`）、`/sys/fs/pstore` 空、`systemctl --failed`=0、`lsmod`=53、`device-regression --quick` 9P/0F/1S（a11y 用 `ATSPI_PROBE=phosh/ux/scripts/atspi-probe.sh`）、`boot_b` sha 仍 `d7265948…` |
-| 未做 | **未写 `boot_b`（生命线未动）、未走 GRUB 菜单臂、未刷 `recovery_b`/p70 UEFI** |
+| 未做 | 未写 `boot_b`、未刷 `recovery_b`/p71 UEFI；GRUB 菜单臂见 §4.4 |
 
 ---
 
@@ -246,8 +246,6 @@ device/scripts/fb-boot.sh device/out/boot-elden-vk213.img     # 走槽闸入口�
 
 ## 6. 残留风险（如实）
 
-1. **未上机**：vk213 只在静态/QEMU/manifest 层验收；`fastboot boot` 与真机 GRUB 链路均未跑。
-2. **模块未部署**：`/lib/modules/7.4.0-…-gb0e1bc378bff` 不在设备上，直接 `fastboot boot` 会所有 `=m` 驱动 defer（假绿来源，见 PITFALLS #780 类）。
 3. **身份表 22 行既有欠账**使 `vk-identity.py --check` rc=1（与本次构建无关，更新前即为 22）；`--gate` 对 vk213 仍报 `src_missing`（按规则未登记进 `kernel-src-archive.tsv`）。
 4. **config sha 与 vk212 manifest 不同**（`a20a2a95…` vs 补丁件 `0bb07a1d…`），差异只在 `CONFIG_RUSTC_VERSION*` 三行（宿主机 rustc 1.99.1→1.100.1；语义相同、与 vk212 实际构建 `.config` 逐字节一致）。
 5. **guard 不解决 Mu UEFI `AllocatePages` / LoadFile2 / 内存图类问题**（见取证报告 §3.3）；本件生产 DTB 的 ramoops 为 `disabled`，所以守卫在正常路径**不会被触发**，它只是「将来重新启用 ramoops 或换测试 DTB」时的保险。
@@ -266,4 +264,4 @@ device/scripts/fb-boot.sh device/out/boot-elden-vk213.img     # 走槽闸入口�
 | `…/qemu-ramoops-ab-expect-fail.log.gz` | 无守卫对照臂串口（142 次 unpack failed） |
 | `…/vk-identity-check.txt` | `--check` 输出（表独有 22 / 扫描独有 0） |
 | `device/out/boot-elden-vk213.img` `.manifest` | 镜像与 manifest（`verification=NOT_TESTED_ON_DEVICE`） |
-| `device/out/vk213-bundle/modules-7.4.0-…-gb0e1bc378bff.tar.gz` | 1520 枚 `.ko` staging tar（未部署） |
+| `device/out/vk213-bundle/modules-7.4.0-…-gb0e1bc378bff.tar.gz` | 1520 枚 `.ko`（§4.3 已部署） |

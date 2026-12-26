@@ -15,7 +15,7 @@
 - `phosh/stevia/stevia-350/reports/stevia-350-rework-device-20261226.md`（横屏 + 注入触摸已上机；竖屏/真手指/长按未上机）
 - `phosh/ux/app-grid-jitter/reports/ux-app-grid-jitter-single-patch-20261224.md`（单枚隔离 + 帧时序已上机；人眼/录屏未证实）
 - `phosh/phoc/phoc-838/reports/t136-mr838-split-device-20261226.md`、`t136-mr838-split-risk-20261226.md`（单输出已上机；多输出/热插拔未上机）
-- `uefi/reports/uefi-dual-boot-survey-20261225.md`（UEFI/GRUB 双系统菜单全方案未上机）
+- `uefi/reports/uefi-dual-boot-survey-20261225.md`（12-26 晚 p71 真机 GRUB 菜单/启动 PASS；写盘形态未上机）
 - `Android/reports/android-aslot-redeploy-20261225.md`、`Android/reports/android-native-consolidated-20261225.md`（a 槽 ZUXOS 已进桌面一次；首启向导/桌面操作无逐项留档）
 - `kernel/audio/reports/audioreach-topology-99-device-20261226.md`、`audioreach-topology-99-rework-20261226.md`、`mute-ctrl-ok-rootcause-20261226.md`（AW88461 播放/声学已上机；耳机 HPH / WCD939x RX_CODEC / TX3 直测未上机）
 - `phosh/gtk/gtk-10837/reports/gtk-10837-runtime-verification-plan-20261226.md`（仅 host x86_64 对照；arm64/真机运行时未上机，未形成可执行人工门）
@@ -43,7 +43,7 @@
 | 1 | phosh !2018 物理旋转+真实 tap+inhibit 边界（`human-batch:20261226:phosh-2018-physical`） | `t-20261226-73a9f6` | p1 | **未解（代码缺陷）/ 未上机（真实触摸+inhibit 边界）** |
 | 2 | stevia !350 竖屏 split+真手指观感/长按候选（`human-batch:20261226:stevia-350-portrait`） | `t-20261226-51ff96` | p1 | **未上机**（横屏+注入触摸已 PASS） |
 | 3 | phosh App 网格首滑抖动 人眼/录屏复核（`human-batch:20261226:phosh-ux-jitter`） | `t-20261226-5e74a8` | p2 | **未证实（人眼/录屏）**（帧时序 A/B 已上机） |
-| 4 | UEFI/GRUB 双系统菜单视觉交互（`human-batch:20261226:uefi-grub-menu`） | `t-20261226-0556e6` | p1 | **未上机**（计划稿，写盘需逐步用户批准） |
+| 4 | UEFI/GRUB 写盘形态部署 + 物理按键/看屏（`human-batch:20261226:uefi-grub-menu`） | `t-20261226-0556e6` | p1 | 菜单/启动已真机 PASS；写盘形态与物理按键/看屏未上机 |
 | 5 | Android ZUXOS 首启界面/开机向导操作（`human-batch:20261226:android-zuxos-firstboot`） | `t-20261226-1fedf7` | p2 | **未上机（人工向导逐项）/ 已进桌面一次**（12-25） |
 | 6 | phoc !838 多输出/外接屏热插拔（`human-batch:20261226:phoc-838-multioutput`） | `t-20261226-2a91df` | p2 | **未上机（条件：需外接屏）** |
 | 7 | kernel audio 耳机 HPH 插拔听感+TX3 模拟麦（`human-batch:20261226:kernel-audio-headset`） | `t-20261226-cc8c6a` | p2 | **未上机**（AW88461 播放/声学已 PASS） |
@@ -289,7 +289,7 @@ device/scripts/device-ctl ssh 'loginctl terminate-user xuqianhui1001; systemctl 
 ## 4. [p1] UEFI/GRUB 双系统菜单视觉交互
 
 - task：`t-20261226-0556e6`；slug：`uefi-grub-menu`。
-- 状态：`uefi/reports/uefi-dual-boot-survey-20261225.md` 全方案 **未上机**（设备写、恢复 `recovery_b`/`vendor_boot_b`/`misc`/`linux17:/boot` 均未执行）；
+- 状态（12-26 晚）：菜单/启动已真机 PASS（`uefi/reports/uefi-logfs-selfblind-fix-20261226.md` §5.0）；**写盘形态（`recovery_b`/BCB）与物理按键/看屏未上机**；
   Android a 菜单臂（方案 G，U1–U5）**未上机/未证实**，首轮不进默认菜单。
 - 前置硬件/风险认知：进 fastboot 物理键 = **音量下 + 电源**；GRUB 菜单键 = **音量上/下移动、电源键确认**；Mu UEFI p69 有
   PrePi 3×25 s 台阶停留（~75 s 属正常，勿判死机）；Linux 关机慢（#954，~91 s），软重启/回 fastboot 预算 ≥180–240 s；

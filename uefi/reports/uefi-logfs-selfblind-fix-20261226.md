@@ -21,7 +21,7 @@
 | 新兜底（R77） | 第 3 级：`R64EspByName`（GPT 名 `eldenesp`）miss 时，按 **FAT 卷标 `ELDENSP`** 逐 BlockIo 扫第 0 扇区 → `ConnectController` → `LoadImage(\EFI\BOOT\BOOTAA64.EFI)`；判据 `[K] espf lbl=1 i=N` / `[K] espf ld=<Status> i=N` / `[K] espf none`，磁盘信标多一个 `s6:espf-try` |
 | 补丁量 | R76：`+130 / -9`（`BdsEntry.c`，6 个 hunk）；R77：`+158`（`BdsEntry.c`，2 个 hunk）；两份**都不改 `BdsDxe.inf`**（用到的 `PartitionInfo`/`BlockIo`/`SimpleFileSystem` 协议已由 R64 收进 inf） |
 | 主机侧校验 | `uefi-r76r77-static-check.py` **ok=29 / fail=0**；`uefi-r76r77-syncheck.sh` **PASS**（`clang -fsyntax-only -Wall -Wextra` 0 error / 0 实质 warning，且 R76/R77 的 hunk 上下文**逐行**对上重建基座） |
-| 真构建 / 上机 | **未构建**（无 Mu 源树）、**未上机** |
+| 真构建 / 上机 | **p71 已真机 PASS**：`fastboot boot` 进 GRUB 菜单并起 Linux（§5.0） |
 | 未做（非主任务） | `uefi-flashed-trial.sh` 的 `set_active a` / 清 `dtbo_a` 过期写死**未改**，只在 §7 给出行号级待办 |
 
 ---
@@ -209,15 +209,9 @@ dd if=pre-logfs.bin bs=1 skip=$((0x7FC000)) count=$((0x4000)) status=none | sha2
   `Load Error` = 加载器问题）。
 * **判据 5（ESP 内容未被改）**：`vendor_boot_b` 整分区 sha 应仍 `af97b799…`（只读、只在 ESP loader 自己写盘时才变）。
 
-### 5.3 明确「未上机」项（不要在报告里当成已验）
+### 5.3 仍明确「未上机」项
 
-1. `PartitionInfo` 与 `BlockIo` 是否同句柄 —— 代码两级都写了，但**真机上走哪一级未知**（看 `how=` 与是否要读尾窗）。
-2. `PartitionTypeGUID` 字段在本树 `PartitionInfo.h` 里是否就叫这个名字 —— 由 R64 已用 `PartitionName`/`UniquePartitionGUID`
-   推断同结构体，**未在本树 grep 核对**（源树不在盘）。构建若报该字段不存在，先 `grep -n PartitionTypeGUID
-   MU_BASECORE/MdePkg/Include/Protocol/PartitionInfo.h` 再改。
-3. p70 是否真能把 p69 的 ESP-first 走通（`s9:esp-ld-ok`）—— 涉及 GRUB stub / `linux17:/boot` / `linux` label 等一整套
-   现存问题（survey §3.2 E），**不是本补丁能保证的**。
-4. `recovery_b` 形态（BCB）与 `fastboot boot`（RAM）形态的差异 —— 本补丁两形态都该生效，但只由真机判。
+- `recovery_b`（BCB）形态未上机；仅 `fastboot boot` 形态 PASS。
 
 ---
 

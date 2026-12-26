@@ -6,7 +6,7 @@
 2. **E-I「好 capex 起不来」真正根因 = super LP extent 映射写错**：当前 `system_a` 是 **15 段 extents**，旧 E-I 的 r3/r4 被按连续 LBA 写到了 `system_ext_a`，既没改对 `system_a`，又覆盖了 `system_ext_a` 36 KiB。按真实 LP extents 修正并恢复 `system_ext_a` 后，a 槽不再早期复位。
 3. 修正后 a 槽先落到 Android recovery（`Can't load Android system / Your data may be corrupt`），执行 **Factory data reset** 后正常进桌面（只影响 userdata/metadata；当前 18 项 GPT 下不碰 `linux17`/`boot_b`）。
 4. 设置 → 开发人员选项崩溃根因 = debug adb 补丁把 `ro.debuggable`/`ro.force.debuggable` 改为 `1`，触发 Settings 的 `LogpersistPreferenceController` 写 `persist.logd.logpersistd.buffer`，被 SELinux 拒绝（`permissive=0`）→ `RuntimeException: failed to set system property`。已回退 `system_a` build.prop 两块为原厂 pre（`ro.debuggable=0`），复测正常；vendor_a 的 3 个 debug 块暂时保留（强制 adb），adb 仍可用。
-5. Linux b 侧全程未破坏：`boot_b` sha 保持 `d7265948…e46b41`，`linux17` 未写。UEFI/GRUB 菜单部署**未上机**（尚未开始）。
+5. Linux b 侧全程未破坏：`boot_b` sha 保持 `d7265948…e46b41`，`linux17` 未写。（12-26 晚补记：p71 真机 GRUB 菜单/启动 PASS；写盘形态未上机。）
 
 ---
 
@@ -148,6 +148,6 @@
    - 用 `debug-patch/pre/{vendor_a_15007,vendor_a_15009,vendor_a_86355}.bin` 按真实 LP extents 回写 3 个物理位置；
    - 回写后 adb 可能停止/需授权，先确认能通过屏幕或 Linux b 侧操作；
    - 回写前保留当前 super 相关块备份与读回。
-2. **UEFI/GRUB 菜单部署（未上机）**：计划 `recovery_b ← Mu UEFI 载荷`、`vendor_boot_b ← FAT32 ESP(4K 扇区)`、`misc` BCB 触发；`boot_b` 保持 Linux 不动。资产/方案在 `uefi/`（`uefi-bslot-plan-20261121.md`、`grub-arm64-*.sh`、`esp-*.sh`）。注意任何 super 内写都必须走真实 LP extents。
+2. **UEFI/GRUB 写盘形态部署（未上机）**：`recovery_b`/BCB 触发；菜单与启动已真机 PASS。资产/方案在 `uefi/`（`uefi-bslot-plan-20261121.md`、`grub-arm64-*.sh`、`esp-*.sh`）。注意任何 super 内写都必须走真实 LP extents。
 3. **未解/未证实**：crash log 中另有 `vendor.qti.qvirt-service_rs` 找不到 `liblogger.dylib.so` 的周期性 linker 错误，以及一次 `vendor.qti.frameworks.utils` seapp context 报错；不属于本次开发人员选项崩溃，是否原厂既有、是否影响 ZUXOS 功能**未解**，后续可按需查。
 4. 进度记录：git commit trailers + 任务板 `t-20261225-15a47d`；本报告按用户要求放在 `Android/` 目录。

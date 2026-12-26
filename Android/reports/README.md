@@ -10,7 +10,7 @@
 
 | 文件 | 主题 | 日期 | 状态 | 位置 |
 |---|---|---|---|---|
-| `../android-aslot-redeploy-20261225.md` | UEFI+原厂安卓双系统重部署：a 槽恢复 ZUXOS 当日两轮总结（LP extents 根因、factory reset、开发人员选项崩溃） | 2026-12-25 | a 槽已进桌面（有设备实测：`sys.boot_completed=1`、slot `_a`）；UEFI/GRUB 菜单**未上机**；vendor_a 3 debug 块未回退 | `Android/android-aslot-redeploy-20261225.md` |
+| `../android-aslot-redeploy-20261225.md` | UEFI+原厂安卓双系统重部署：a 槽恢复 ZUXOS 当日两轮总结（LP extents 根因、factory reset、开发人员选项崩溃） | 2026-12-25 | a 槽已进桌面（有设备实测：`sys.boot_completed=1`、slot `_a`）；UEFI/GRUB 菜单已真机 PASS（写盘形态未上机）；vendor_a 3 debug 块未回退 | `Android/android-aslot-redeploy-20261225.md` |
 | `android-native-consolidated-20261225.md` | 历史主线浓缩（路线决策、根因链、GPT/槽位、super LP、EDL 教训、AVB/KSU、当前状态与未解项） | 2026-12-25 | 汇总件（只提炼，不新增设备裁决） | 本目录 |
 
 ## 1. `Android/reports/` — 现行证据链（2026-12-15 .. 12-20，复制保留原名）

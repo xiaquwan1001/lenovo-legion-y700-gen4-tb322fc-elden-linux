@@ -32,7 +32,7 @@
    - ABL 会自动回退：失败扣 `slot-retry-count`，降到 0 标 `slot-unbootable=yes` 再起另一槽（#572）；但「7 次尝试 ≠ 7 次失败」。
    - `fastboot boot` v3 header 在本机 ABL「接受但不跳」⇒ 实验镜像一律 v0；失败会把当前槽标 unbootable；`logfs` 有 ABL 决策日志但不含崩溃那一发（#387）。
    - 安卓 a 槽失败自动回落 b 后，`logfs` seg0 只剩 `_b`（a 次被覆盖）；等待回落不能拿「ssh 可达」当判据，必须看 `/proc/sys/kernel/random/boot_id` 变化（#939）。
-7. **当前状态（2026-12-25）**：`Android/android-aslot-redeploy-20261225.md` §6.2 记录 **UEFI/GRUB 菜单部署尚未上机**；a 槽已回原厂 ZUXOS 并进桌面、`dtbo_a` 为原厂件。本目录内容属于计划/镜像参考，不代表已落地。
+7. **当前状态（2026-12-26 晚）**：p71 `fastboot boot` 真机进 GRUB 菜单并起 Linux（vk212 + 独立 vk213 项 PASS，见 `uefi/reports/uefi-logfs-selfblind-fix-20261226.md` §5.0）；`recovery_b`/BCB 写盘形态未上机。a 槽原厂 ZUXOS、`dtbo_a` 原厂件。
 
 > 注：`uefi-bslot-plan-20261121.md` §7 的部分判断在该文末尾已被晚些时候的实测更正（见原目录 `uefi-mu-espfirst-replay-20261121.md` 引用）；读时以 `uefi/` 最新报告为准。
 

@@ -238,6 +238,6 @@ python3 scripts/rawprogram-preflight.py <pkgdir>
 
 ## 10. 未解 / 未证实 / 未上机（汇总，避免读成「已完成」）
 
-- **未上机**：`scripts/eldroid-bootctl` 的 `--no-unbootable`+回读 与 `scripts/slot-attr.py` 写序改造（2026-11-18 起）；`mark-successful b` 把 `boot_b` 写成 `0x7c` 是否无害；`android-v3-bringup-walkthrough.sh` S1 缺的「复位 `boot_a` 属性」补丁；UEFI/GRUB 菜单双系统部署（`recovery_b ← Mu UEFI 载荷`、`vendor_boot_b ← FAT32 ESP`、`misc` BCB 触发）尚未开始。
+- **未上机**：`scripts/eldroid-bootctl` 的 `--no-unbootable`+回读 与 `scripts/slot-attr.py` 写序改造（2026-11-18 起）；`mark-successful b` 把 `boot_b` 写成 `0x7c` 是否无害；`android-v3-bringup-walkthrough.sh` S1 缺的「复位 `boot_a` 属性」补丁。
 - **未证实**：`vendor_a` 3 个 debug 块（强制 adb/`vendor.usb.use_gadget_hal=0`/`ro.adb.secure=0`）长期保留是否有副作用；crash log 里 `vendor.qti.qvirt-service_rs` 缺 `liblogger.dylib.so` 是否原厂既有；a 槽恢复后「ABL 选 recovery_a」属无证据命题（`334-…` 已按 #703 收紧）。
 - **未解**：`linux17` 192/193 GiB 边界口径差（§3.2，现 dump 为准）；`audio-share-client` 是否自身忽略 SIGTERM（`954-…`）；暖复位后立刻 `fastboot boot` 崩坏的残留未解释项（`286-…`，无 pstore 记录）。

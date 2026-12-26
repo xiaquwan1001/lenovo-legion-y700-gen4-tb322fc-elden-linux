@@ -28,7 +28,7 @@
 | 2026-12-02 .. 12-04 | 不编译 AOSP 的六路线打标 + 内核契约 + 可执行路线 + 原生进程运行选型（应用兼容线，均只读） | `A/android-without-aosp-20261202.md`、`A/android-compat-no-aosp-research-20261202.md`、`A/android-no-aosp-executable-route-20261203.md`、`A/android-native-runtime-selection-20261204.md` |
 | 2026-12-19 | 路线规划：**A = 现行 Linux 内起 droidloom cell（首选，零 boot 链改动）**；**B = 原生 a 槽单发（备选，需用户裁决 + 物理看屏窗口）** | `R/android-clean-boot-route-20261219.md` §4/§5 |
 | 2026-12-20 | 路线 6（ZUXOS 部署）：C0 零新写单发 → C1 原位修 capex → C2 原厂干净 super+补 capex；**C4 原厂线刷+`-w` 判禁止**；C5 Denial 布局重建高不可逆需另裁；门序 G0–G7；**首要阻塞 = 现盘 LUN0 18 项 vs canonical Denial 16 项漂移**（护栏会 DRIFT/拒刷） | `R/route-plan-20261220-zuxos.md` §0 #6-7、§2 |
-| 2026-12-25 | 双系统重部署（Phase 0 基线 + a 槽两轮）：**a 槽实测进桌面**；剩余 = 彻底回原厂纯净基线（vendor_a 3 debug 块）、UEFI/GRUB 菜单（未上机） | R25 §0、§3、§6 |
+| 2026-12-25 | 双系统重部署（Phase 0 基线 + a 槽两轮）：**a 槽实测进桌面**；剩余 = 彻底回原厂纯净基线（vendor_a 3 debug 块）；UEFI/GRUB 菜单已真机 PASS（写盘形态未上机） | R25 §0、§3、§6 |
 
 ---
 
@@ -139,7 +139,7 @@
 
 ## 8. 未解 / 未证实 / 未上机（不得当结论）
 
-- **[未上机] UEFI/GRUB 菜单部署**：计划 `recovery_b ← Mu UEFI 载荷`、`vendor_boot_b ← FAT32 ESP(4K 扇区)`、`misc` BCB 触发，`boot_b` 保持 Linux 不动；资产在 `uefi/`，**尚未开始**。[R25 §6.2]
+- **[未上机] UEFI/GRUB 写盘形态部署**：`recovery_b`/BCB 触发；菜单与 GRUB→Linux 启动已真机 PASS（`uefi/reports/uefi-logfs-selfblind-fix-20261226.md` §5.0）。[R25 §6.2]
 - **[未解] 彻底回原厂纯净 ZUXOS 基线**：`vendor_a` 3 个 debug 块仍在（强制 adb / `vendor.usb.use_gadget_hal=0` / `ro.adb.secure=0`）；回写后 adb 可能停/需授权，需先确认能通过屏幕或 Linux b 侧操作。[R25 §6.1]
 - **[未解] ZUXOS/userspace 残留报错**：crash log 另有 `vendor.qti.qvirt-service_rs` 找不到 `liblogger.dylib.so` 的周期性 linker 错误，以及一次 `vendor.qti.frameworks.utils` seapp context 报错；是否原厂既有、是否影响功能**未解**。[R25 §6.3]
 - **[未解] GPT canonical 漂移**：现盘 18 项双轨 vs 仓内 canonical Denial 16 项，护栏类脚本会 DRIFT/拒刷；是否需要改 canonical 或改护栏需裁决。[`R/route-plan-20261220-zuxos.md` §0 #2]

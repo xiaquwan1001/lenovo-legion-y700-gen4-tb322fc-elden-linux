@@ -77,8 +77,7 @@
 
 | # | 条目 | 来源 file:line | 现状判定 | 下一步归属 | 证据指针 | task id |
 |---|---|---|---|---|---|---|
-| U1 | UEFI/GRUB 菜单部署 P1–P3（未上机；需裁定 payload/菜单形式/切 active/失去 TWRP） | `uefi/reports/uefi-dual-boot-survey-20261225.md:308`（§4 路线） | **需人工裁决** + **需上机**（看屏/按键/物理） | human+device | 报告 §4/§6；当前 active `_a`，BCB 会命中 `recovery_a` | t-20261226-a5dace |
-| U2 | P0 主机备料：更新 grub.cfg（LABEL=linux）+ `/boot` 三件 + QEMU 预检 | `uefi/reports/uefi-dual-boot-survey-20261225.md:204,205` | **主机可推进** | host | esp4k.img 内 grub.cfg 过期用 linux17；`/boot` 空 | t-20261226-2a7ca2 |
+| U1 | UEFI/GRUB **写盘形态**部署（`recovery_b`/BCB 触发；菜单/启动已真机 PASS） | `uefi/reports/uefi-logfs-selfblind-fix-20261226.md` §5.0 | **需人工裁决** + **需上机**（写盘/看屏/按键） | human+device | `recovery_b`/BCB 写盘形态未上机 | t-20261226-a5dace |
 | U3 | 旧 UEFI 脚本适配现盘（`/dev/sda18`=pstoreblk、无 eldenesp、LABEL=linux、vendor_boot_b、dtbo_a 守卫） | `uefi/reports/uefi-dual-boot-survey-20261225.md:318` | **主机可推进** | host | `uefi/README.md` 使用警告同列 5 个危险脚本 | t-20261226-bd63f1 |
 | U4 | PLAN 2026-11-21 的 7 处盘面前提（recovery_b=TWRP 非原厂、vendor_boot_b 空 ESP、dtbo_b 非全 0 等） | `uefi/reports/uefi-dual-boot-survey-20261225.md:169-190`（§3.1 表） | **已过期**（由 12-25 调研纠正） | — | §3.1 对照表；新路线按现盘面修正 | — |
 
@@ -132,7 +131,7 @@
 | F1 | kexec 暖启 panic 根因（`modprobe qcom_iris` / iris_open `memset(video@9c300000)` external abort） | `forensic/reports/kexec-warm-boot-panic-test-20261222.md:85,189` | **已收口**（根因证实；仅残留保护层级未证实） | — | kdump 暖启捕获 panic 栈；a/b 对照 `rmmod` 后不再 abort | — |
 | F2 | kexec 退出侧 `.shutdown` quiesce 修复（仅方案） | `forensic/reports/kexec-quiesce-plan-20261224.md:11,185` | **主机可推进** | host | 同 K15 | t-20261226-3e960c |
 | F3 | kdump D23 `--go` 全链触发未执行（重启级动作需批准） | `forensic/README.md:27`；`forensic/reports/kexec-warm-boot-panic-test-20261222.md:47` | **需人工裁决**（批准窗口） | human | `d23-kdump-run.sh` 默认 dry-run；-`likely`证据在 `/var/crash` 未删 | t-20261226-f4e11b |
-| F4 | pstore 原 Mu UEFI/GRUB 固件分配路径未复现（缺 ESP+UEFI 链路） | `forensic/reports/pstore-uefi-grub-path-research-20261224.md:12,48` | **需人工裁决** + 需上机（写 GPT/切槽） | human+device | 唯一真复现路径要恢复 eldenesp + ESP；与 U1 联动 | t-20261226-3b39a0 |
+| F4 | pstore 原 Mu UEFI/GRUB 固件分配路径未复现（缺 ESP+UEFI 链路） | `forensic/reports/pstore-uefi-grub-path-research-20261224.md:12,48` | **需人工裁决** + 需上机（写 GPT/切槽） | human+device | 唯一真复现路径要恢复 eldenesp + ESP；p71 已证 ESP+GRUB 通道可用 | t-20261226-3b39a0 |
 | F5 | forensic-channel pstore 判据三态修复 + 夹具自证 | `forensic/reports/forensic-channel-pstore-fix-20261220.md:139` | **已收口**（selftest 夹具通过） | — | 脚本 `forensic/scripts/forensic-channel.sh --selftest` | — |
 
 ## 9. 路线 hostnet
@@ -152,7 +151,7 @@
 | 批次候选 | 项 | 为何必须人工 | 来源/任务 |
 |---|---|---|---|
 | **HB-1** | [device] Android `vendor_a` 3 debug 块回写原厂 | 回写后 adb 可能停用/需屏上确认 USB 调试与桌面可用；需人在场兜底 | `Android/android-aslot-redeploy-20261225.md:147`；t-20261226-47480d |
-| **HB-2** | [device] UEFI/GRUB 菜单部署（P0 备料后可进 P1–P3） | Mu UEFI 3×25 s 台阶/GRUB 菜单只能目视；需**看屏/拍照**与**音量键+电源键**操作；切 active 后 SSH/NCM 会断 | `uefi/reports/uefi-dual-boot-survey-20261225.md:308,§4.7`；t-20261226-a5dace |
+| **HB-2** | [device] UEFI/GRUB 写盘形态部署 + 物理按键/看屏 | 写盘需批准；按键/屏上确认需人在场 | `uefi/reports/uefi-logfs-selfblind-fix-20261226.md` §5.0；t-20261226-a5dace |
 | **HB-3** | [device] phosh !2018 物理旋转 + 真实触摸 tap 补测 | 需**手持物理旋转机身** normal/left-up/right-up/bottom-up 并**真手指点按旋转按钮**；并看屏核按钮位置/视觉；inhibit 边界需逐个真机 | `phosh/shell/phosh-2018/reports/phosh-2018-rework-device-20261226.md:82`；t-20261226-824bd9 |
 | **HB-4** | [device] App 网格首滑抖动人工观感/录屏复核 | 设备无 `wf-recorder`/`kooha`，Wayland 录屏链路未就绪 ⇒ **人眼或外部录屏**判「不抽搐」 | `phosh/ux/app-grid-jitter/reports/ux-app-grid-jitter-single-patch-20261224.md:87`；t-20261226-a044f1 |
 | **HB-5** | [device] stevia !350 真手指/竖屏/长按候选/KEY_DRAG | 本轮只横屏 transform 270 + 注入触摸；**真手指落点手感/竖屏拇指可达性/长按候选**必须人工；且需看屏 | `phosh/stevia/stevia-350/reports/stevia-350-rework-device-20261226.md:103-113`；t-20261226-742db7 |
