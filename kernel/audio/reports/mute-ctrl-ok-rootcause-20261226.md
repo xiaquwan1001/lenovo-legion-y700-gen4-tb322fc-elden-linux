@@ -15,7 +15,7 @@
 | 2 | **静音实际生效**：三次 12-26 运行的 `muted` 录音里 **1 kHz 纯音消失** | `muted-mic.band_frac` = **0.001 / 0.013 / 0.014**（tone 时 **0.98 / 0.999 / 0.617**）；1 kHz 带 `band_dbfs` 比 tone 低 **−31.7 / −37.6 / −6.3 dB** | 已证实（离线重算 raw → FFT） | `apv-new-vol55/…/muted-mic.metrics`、`apv-restored-vol55b/…/muted-mic.metrics`、`apv-new/…/muted-mic.metrics` |
 | 3 | `mute_ctrl_ok=0` 的直接原因是 **muted 录音窗抓到了与纯音无关的环境/瞬态噪声**（宽带），把 `rms_dbfs` 抬高 10.0–14.7 dB，超过 2 dB 门 | `muted_gain_db` = **+10.1 / +14.7 / +10.0**；`muted-mic` 的三次频谱形状互不相同：vol55 那次 **16–24 kHz 占 0.709**（20 ms 起就响，早于 tone 起播 0.3 s）；restored 那次 20–200 Hz 占 0.216（77 Hz 峰值）；apv-new 那次 2–8 kHz 占 0.25 | 已证实（离线重算） | 见 §2 表 |
 | 4 | 环境噪声在 12-26 运行中本身高度不稳定（同 run 内 floor 从 −53.9 到 −43.9；100 ms 窗内 bursts −40…−33 dBFS） | `apv-new-vol55/…/floor-mic.metrics` `rms_dbfs=-43.9`（`band_frac=0.017`）vs `apv-new/…/floor-mic.metrics` `-53.9` | 已证实 | 同上 |
-| 5 | **AW88461 没有 mute switch 控件**，只有 0–1023 的音量 `Left/Right Playback Volume`（0 = 底部 = mute）；tplg 侧只有 `stream0.vol_ctrl0 MultiMedia1 Playback Volume`（PGA，TLV min 0 / mute 0）与 DAPM 路由布尔 `SECONDARY_MI2S_RX Audio Mixer MultiMedia1` | 130/129 控件全表里**没有任何播放路径的 `* Playback Switch`**（只有 HPH/ADC/DMIC/DAPM 的那些）；`SOC_SINGLE_EXT("Playback Volume", SND_SOC_NOPM, 0, 1023, …)`，`Playback Switch` 明确「留给后续 ABI 小系列」 | 已证实（源码/工件） | `new-controls-and-dmesg.txt`、`baseline-extra.txt`、`kernel/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch:26`、`0006-*.patch:117-119` |
+| 5 | **AW88461 没有 mute switch 控件**，只有 0–1023 的音量 `Left/Right Playback Volume`（0 = 底部 = mute）；tplg 侧只有 `stream0.vol_ctrl0 MultiMedia1 Playback Volume`（PGA，TLV min 0 / mute 0）与 DAPM 路由布尔 `SECONDARY_MI2S_RX Audio Mixer MultiMedia1` | 130/129 控件全表里**没有任何播放路径的 `* Playback Switch`**（只有 HPH/ADC/DMIC/DAPM 的那些）；`SOC_SINGLE_EXT("Playback Volume", SND_SOC_NOPM, 0, 1023, …)`，`Playback Switch` 明确「留给后续 ABI 小系列」 | 已证实（源码/工件） | `new-controls-and-dmesg.txt`、`baseline-extra.txt`、`kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch:26`、`0006-*.patch:117-119` |
 | 6 | **UCM 不映射音量/静音**：`HiFi.conf` 的 Speaker 设备只写 `PlaybackPCM`/通道/优先级，verb 里 `cset Left/Right Playback Volume 1023`（功放满档）就完；没有 `PlaybackVolume`/`PlaybackSwitch`/`PlaybackMute` | 全仓 `git grep PlaybackVolume\|PlaybackSwitch\|PlaybackMute` = **0 命中**；`HiFi.conf` 全文见 §3 | 已证实（源码） | `kernel/audio/scripts/audio-ucm/HiFi.conf` |
 | 7 | 因此 `wpctl set-mute @DEFAULT_SINK@ 1` **不应有**对应 ALSA mixer 控件；它是 **PipeWire 节点级软件静音**（在 `.monitor` 取样点之后、写 ALSA 之前）——这正好解释「monitor 仍 −9.7 dBFS、麦克风里 1 kHz 消失」 | 三次运行 `muted-mon` 全部 `rms_dbfs=-9.7/-9.7/-9.7`、`band_frac=1.0`；`muted-mic` 1 kHz 带消失 | 已证实（工件自洽 + 源码推算）；「mixer 值前后逐字节不变」**需上机只读确认**（见 §5-B） | `*-mon.metrics`、§5-B |
 | 8 | 12-06 历史运行时曾出现「muted 里纯音仍在」的真失败（`muted-mic.band_frac=0.981`、`band_dbfs=-38.4` vs tone −24.7；同 run 音量 0.45→0.33 被改），与本轮 12-26 三次「纯音消失」矛盾 | `device/out/audio-path-verdict/20261206-121525/muted-mic.metrics` | 未解（旧运行、当时状态未记；不影响 12-26 结论） | 同左 |
@@ -220,8 +220,8 @@ $AS wpctl set-mute @DEFAULT_SINK@ 0
   `kernel/audio/scripts/audio-metrics.py`（`band_frac`/`band_dbfs` 定义）。
 - UCM/tplg/驱动：`kernel/audio/scripts/audio-ucm/HiFi.conf`、`.../Lenovo-Y700-Gen4.conf`、`.../install.sh`、
   `kernel/audio/scripts/audio-tplg/out/Lenovo-Y700-Gen4.conf:288-330`、
-  `kernel/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch:26`、`0006-…patch:117-119`、
-  `kernel/audio/drafts/aw88461-followup-20261210/README.md` §1 #3。
+  `kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch:26`、`0006-…patch:117-119`、
+  `kernel/aw88461/audio/drafts/aw88461-followup-20261210/README.md` §1 #3。
 - 12-26 工件（`kernel/audio/reports/artifacts/audioreach-topology-99-device-20261226/`）：
   `new-apv.log`、`new-apv-vol55.log`、`restored-apv-vol55b.log`、
   `apv-new/20261226-111101/*`、`apv-new-vol55/20261226-111154/*`、`apv-restored-vol55b/20261226-111807/*`（含 `*.raw`/`*.metrics`/`dev-rec.sh`）、

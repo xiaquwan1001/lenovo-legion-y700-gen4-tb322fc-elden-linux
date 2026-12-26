@@ -7,7 +7,7 @@
 - 工作副本：`/tmp/hexagonrpc-pr31-refactor`（`git status` 干净，无 staged 文件）
 - 清单来源：`/home/xuqianhui/.pi/agent/sessions/--home-xuqianhui-y700-elden--/subagent-artifacts/outputs/e3211dd5-b282-47e2-8fa2-288370f44ac0/research.md`
 - Review 证据：`/home/xuqianhui/.pi/agent/sessions/--home-xuqianhui-y700-elden--/subagent-artifacts/d3a98a06-0597-4e58-bc1c-e1be808a1a80_reviewer_0_output.md`
-- 补丁目录：`kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/`（`full-series/` 16 枚 = `3702396..HEAD`；`incremental/` 8 枚 = `7eeb885..HEAD`）
+- 补丁目录：`kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/`（`full-series/` 16 枚 = `3702396..HEAD`；`incremental/` 8 枚 = `7eeb885..HEAD`）
 
 ## 0. Review findings 修复映射（2026-12-24 返工）
 
@@ -116,9 +116,9 @@ ninja -C /tmp/pr31-fix-a64 2>&1 | tee /tmp/fix-cross-build.log
 
 ## 3. 产物位置
 
-- 补丁：`/home/xuqianhui/y700-elden/kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/full-series/`（`0001`–`0016`）
-- 增量补丁：`/home/xuqianhui/y700-elden/kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/incremental/`（`0001`–`0008`）
-- 说明：`/home/xuqianhui/y700-elden/kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/README.md`
+- 补丁：`/home/xuqianhui/y700-elden/kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/full-series/`（`0001`–`0016`）
+- 增量补丁：`/home/xuqianhui/y700-elden/kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/incremental/`（`0001`–`0008`）
+- 说明：`/home/xuqianhui/y700-elden/kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/README.md`
 - 本报告：`/home/xuqianhui/y700-elden/kernel/sensors/reports/hexagonrpc-pr31-refactor-20261223.md`
 - 原始构建日志：`/tmp/fix-build.log`、`/tmp/fix-cross-build.log`、`/tmp/fix-setup.log`、`/tmp/fix-cross-setup.log`（未要求入库，仅本机留存）
 
@@ -135,6 +135,6 @@ ninja -C /tmp/pr31-fix-a64 2>&1 | tee /tmp/fix-cross-build.log
 
 ## 5. 2026-12-24 后续（用户决策 / B variant / 上机备料）
 
-- 用户 2026-12-24 已定 6 项决策（`w` 截断取 A、`registry/registry` 保持目录、暂不加 whiteout、512 KiB 保持、接受树/路径变化、listener outbuf 等上机），落地记录见 `kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md` 与草稿 `kernel/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`。
+- 用户 2026-12-24 已定 6 项决策（`w` 截断取 A、`registry/registry` 保持目录、暂不加 whiteout、512 KiB 保持、接受树/路径变化、listener outbuf 等上机），落地记录见 `kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md` 与草稿 `kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`。
 - B variant（deferred truncate，独立分支 `variant-b-deferred-truncate`，commit `60b097e`，**未上机、默认不启用**）补丁位于本目录 `variant-b-deferred-truncate/`。
 - 上机脚本与 aarch64 交叉产物：`kernel/sensors/reports/artifacts/hexagonrpc-pr31-refactor-20261224/`、`device/out/hexagonrpc-pr31-refactor-20261224/`（dry-run 通过，仍**未上机**）。

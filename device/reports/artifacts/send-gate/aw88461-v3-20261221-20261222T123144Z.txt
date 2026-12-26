@@ -2,7 +2,7 @@
 # 判据 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>` + 全文（非注释行）无 VERDICT: FAIL + date_utc < 24 h
 series: aw88461-v3-20261221
 series_name: aw88461-followup-v3-20261221
-series_dir: kernel/audio/drafts/aw88461-v3-20261221
+series_dir: kernel/aw88461/audio/drafts/aw88461-v3-20261221
 date_utc: 20261222T123144Z
 fingerprint: 5f233db14b08d326483a4b3a10126a2803652f47d0aaedee479a6b0eb2e3056e
 patch_count: 12
@@ -18,8 +18,8 @@ patch_count: 12
   series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
   series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
   series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
-send_conf: kernel/audio/drafts/aw88461-v3-20261221/SEND.conf
-preflight_cmd: bash /home/xuqianhui/agent-extras/agent-generic/cross-project-gate/projects/y700/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221 --no-rcpt --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa --base f8943fa8851c
+send_conf: kernel/aw88461/audio/drafts/aw88461-v3-20261221/SEND.conf
+preflight_cmd: bash /home/xuqianhui/agent-extras/agent-generic/cross-project-gate/projects/y700/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221 --no-rcpt --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa --base f8943fa8851c
 preflight_rc: 0
 rate_cmd: python3 /home/xuqianhui/agent-extras/agent-generic/cross-project-gate/projects/y700/scripts/send/rate.py --check --to <SEND.conf TO> --cc <SEND.conf CC> --series aw88461-followup-v3-20261221
 rate_rc: 0
@@ -50,171 +50,171 @@ patches: 12
 --G1 git apply --check
 [ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
 [ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch
 [ok]   G5 msg-style 绿
 
 ===== 0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch   # 累积（已应用 0 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch   # 累积（已应用 0 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 1 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
 [ok]   G5 msg-style 绿
 
 ===== 0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch   # 累积（已应用 1 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch   # 累积（已应用 1 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 2 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
 [ok]   G5 msg-style 绿
 
 ===== 0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch   # 累积（已应用 2 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch   # 累积（已应用 2 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 3 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
 [ok]   G5 msg-style 绿
 
 ===== 0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch   # 累积（已应用 3 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch   # 累积（已应用 3 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 4 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
 [ok]   G5 msg-style 绿
 
 ===== 0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch   # 累积（已应用 4 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch   # 累积（已应用 4 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 5 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
 [ok]   G5 msg-style 绿
 
 ===== 0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch   # 累积（已应用 5 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch   # 累积（已应用 5 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 6 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
 [ok]   G5 msg-style 绿
 
 ===== 0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch   # 累积（已应用 6 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch   # 累积（已应用 6 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 7 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
 [ok]   G5 msg-style 绿
 
 ===== 0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch   # 累积（已应用 7 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch   # 累积（已应用 7 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 8 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
 [ok]   G5 msg-style 绿
 
 ===== 0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch   # 累积（已应用 8 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch   # 累积（已应用 8 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 9 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
 [ok]   G5 msg-style 绿
 
 ===== 0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch   # 累积（已应用 9 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch   # 累积（已应用 9 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 10 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
 [ok]   G5 msg-style 绿
 
 ===== 0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch   # 累积（已应用 10 枚）
+$ git -C /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch   # 累积（已应用 10 枚）
 [ok]   G1 applies clean on f8943fa8851c（累积第 11 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch --tree /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+$ /home/xuqianhui/elden-cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
 [ok]   G5 msg-style 绿
 
 [ok]   G1 外部 tree 回退完成（11 个路径已 checkout 回 pristine）
 ===== G6 mail-sub-check（列表订阅状态，#815）=====
-$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221
 [ok]   G6 列表订阅状态全 confirmed/not-needed
 
 ===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
@@ -227,7 +227,7 @@ $ python3 scripts/send/rate.py --check --from-send-sh
 [warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
 
 ===== G9 upstream-clean-check（干净上游补丁门）=====
-$ python3 scripts/upstream-clean-check.py --name aw88461-v3-20261221 --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+$ python3 scripts/upstream-clean-check.py --name aw88461-v3-20261221 --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
 [warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项：
        WARN: [narr-rollback] 0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch: 缺回退/降级策略
        WARN: [narr-rollback] 0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch: 缺回退/降级策略
@@ -237,12 +237,12 @@ $ python3 scripts/upstream-clean-check.py --name aw88461-v3-20261221 --patch /ho
        WARN: [narr-rollback] 0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch: 缺回退/降级策略
 
 ===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
-$ python3 scripts/upstream-dup-check.py --name aw88461-v3-20261221 --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+$ python3 scripts/upstream-dup-check.py --name aw88461-v3-20261221 --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
 [warn] G11 upstream-dup-check rc=2（无维护者树映射/网络不可达/无函数符号：未判定，不计入 verdict，人工复核）；未判定项：
        WARN: no maintainer-tree mapping for touched paths (device/versions/dup-check-trees.tsv)
 
 ===== G10 cross-project-gate（跨项目通用门禁）=====
-$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/aw88461-v3-20261221-crossgate-20261222T123144Z.json --series /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/aw88461-v3-20261221-crossgate-20261222T123144Z.json --series /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221
        {
         "schema": "upstream-gate/receipt/1",
         "schema_rev": 2,
@@ -252,7 +252,7 @@ $ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --chann
         "channel": "kernel-mail",
         "kind": "patch",
         "repo": "",
-        "series": "/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221",
+        "series": "/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221",
         "series_sha256": "fb5990a1ed5474cb83165cccdaf615328e679894296e06625c92ed41aed5e8f1",
         "inputs_sha256": "fb5990a1ed5474cb83165cccdaf615328e679894296e06625c92ed41aed5e8f1",
 [ok]   G10 cross-project-gate 绿

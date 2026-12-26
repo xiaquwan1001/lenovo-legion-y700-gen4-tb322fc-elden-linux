@@ -34,7 +34,7 @@
 
 ## 3. 外发 review/PR 草稿
 
-- 路径：`kernel/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`（原无 hexagonrpc/pr31 草稿，新建）。
+- 路径：`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`（原无 hexagonrpc/pr31 草稿，新建）。
 - 内容：英文可外发 comment/cover 草稿（无问候/meta 套话；按 existing file types 重构、overlay 在 mapped 后端、无 vpath/global overlay、A 基线、不选 C 及 TB322FC 6851→699 B/accel+prox 证据、`registry/registry` 目录设计、B 备料未启用、whiteout 调研结论（保持 A，引 lumag/z3ntu 原话）、512 KiB 保持、上机证据已回填）；中文决策记录与待回填项。
 - **未发布**；外发前需用户确认。
 

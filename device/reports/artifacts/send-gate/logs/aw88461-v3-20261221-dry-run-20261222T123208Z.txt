@@ -1,15 +1,15 @@
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0000-cover-letter.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0001-ASoC-dt-bindings-awinic-aw88395-drop-unneeded-AW8.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0002-ASoC-codecs-aw88461-fix-the-I2SCTRL1-field-writes.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0003-ASoC-codecs-aw88461-support-boards-without-an-RST.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0004-ASoC-codecs-aw88461-fall-back-to-a-default-ACF-fi.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0005-ASoC-codecs-aw88461-enable-the-DVDD-supply.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0006-ASoC-codecs-aw88461-give-the-volume-control-a-TLV.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0007-ASoC-codecs-aw88461-use-named-delays-and-poll-tim.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0008-ASoC-codecs-aw88461-simplify-the-profile-loader.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0009-ASoC-codecs-aw88461-use-dev_err_probe-in-the-prob.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0010-ASoC-codecs-aw88461-keep-the-stop-error-paths-uni.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/0011-ASoC-codecs-aw88461-name-registers-and-masks-cons.patch
 Dry-OK. Log says:
 Server: smtp.ustc.edu.cn
 MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>

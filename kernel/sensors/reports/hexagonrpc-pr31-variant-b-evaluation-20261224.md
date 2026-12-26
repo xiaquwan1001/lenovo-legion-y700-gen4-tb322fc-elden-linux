@@ -3,7 +3,7 @@
 - 状态：**只读评估 + 主机单测复核；不改默认 A、不启用 B、未上机、未外发。**
 - 基线 A：`/tmp/hexagonrpc-pr31-refactor` HEAD `72e90cba72cf75ec2dd35308dfe5fae439482894`（tree `b542c72b…`，未改动）。
 - B 分支：`/tmp/hexagonrpc-pr31-variant-b`，commit `60b097ebc5cfab7fc38e9cac11b2494add49a3f9`（父 `72e90cb`，tree `4afa501b49ba1554f68d0210e7e3c0b280d526f7`）。
-- 备料/补丁：`kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/variant-b-deferred-truncate/`（README + `0001-variant-B-defer-w-truncate-until-the-first-write.patch`）。
+- 备料/补丁：`kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/variant-b-deferred-truncate/`（README + `0001-variant-B-defer-w-truncate-until-the-first-write.patch`）。
 - 上机基线：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md`（A 已于 2026-12-24 真机 attach=`PASS` / restore=`RESTORE_OK` / 生产基线恢复=`BASELINE_RESTORE_VERIFY_OK`）。
 - 说明：本报告的调研子代理在 2026-12-24 12:54 因交接被中止（未产出最终文件）；以下结论由本会话读取其 transcript、源码/补丁/日志后重新核对，并在主机独立重跑测试得到。
 
@@ -26,7 +26,7 @@
 | `flags=0` 的 `hexagonfs_openat_write` | — | 保持 A 语义（不截断），旧 A 用例全部保留 |
 
 改动面（B）：6 文件 `+253/−33`（`apps_std.c` 64、`hexagonfs_mapped.c` 46、`tests/test_apps_std.c` 94、`tests/test_overlay.c` 69、`README.md` 6、`hexagonrpcd.1` 7）。
-证据：`kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/variant-b-deferred-truncate/0001-variant-B-defer-w-truncate-until-the-first-write.patch`；
+证据：`kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/variant-b-deferred-truncate/0001-variant-B-defer-w-truncate-until-the-first-write.patch`；
 diffstat 克隆在 `kernel/sensors/reports/artifacts/hexagonrpc-pr31-variant-b-20261224/diffstat.txt`。
 
 ## 2. 核心判据：TB322FC 旧 A/B 数字能支持到哪一步
@@ -98,10 +98,10 @@ diffstat 克隆在 `kernel/sensors/reports/artifacts/hexagonrpc-pr31-variant-b-2
 
 ## 8. 引用
 
-- `kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/variant-b-deferred-truncate/README.md`
+- `kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/variant-b-deferred-truncate/README.md`
 - 同目录 `0001-variant-B-defer-w-truncate-until-the-first-write.patch`
 - `kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md` §2、§4、§5
-- `kernel/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md` §1/§2
+- `kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md` §1/§2
 - `kernel/sensors/archive/20261219-reports-old/hexagonrpcd-overlay-hexagonfs-20261127.md` §2/§3
 - `device/pitfalls/sessions/583-写模式w不能O_TRUNC-固件会多次reopen同一registry文件.md`
 - 上游评论：`linux-msm/hexagonrpc#31` issue comments `8008143880`、`8010205481`、`discussion_r4728000684`；`#21` issue comments `4558878429`、`4124623447`

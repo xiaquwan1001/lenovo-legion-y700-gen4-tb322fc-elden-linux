@@ -7,7 +7,7 @@
  "channel": "kernel-mail",
  "kind": "patch",
  "repo": "",
- "series": "/home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218",
+ "series": "/home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218",
  "series_sha256": "6d4063ef4164dfd4c43af81b500960d0f7e764f36b201af320fb015c863e94b2",
  "inputs_sha256": "6d4063ef4164dfd4c43af81b500960d0f7e764f36b201af320fb015c863e94b2",
  "ttl_until": "2026-12-27T03:19:23Z",

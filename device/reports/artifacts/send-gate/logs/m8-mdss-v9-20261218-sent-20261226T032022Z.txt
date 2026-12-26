@@ -1,7 +1,7 @@
-/home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch
-/home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
-/home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
-/home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+/home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch
+/home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
+/home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
+/home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
 /home/xuqianhui/bin/git-credential-pifile get: 1: /home/xuqianhui/bin/git-credential-pifile: not found
 /home/xuqianhui/bin/git-credential-pifile store: 1: /home/xuqianhui/bin/git-credential-pifile: not found
 OK. Log says:

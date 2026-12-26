@@ -6,6 +6,14 @@
 > （`kernel/build/scripts/`、`kernel/build/patches/`）。
 > 本文档沿用原 `patches/` README 口径；下文旧路径按上面对应新位置理解。
 >
+> **2026-12-26 主题内细分（跨子系统系列收拢）**：同一上游系列横跨多个子系统时，补丁/草稿统一收进 `kernel/<系列>/<子系统>/{patches,drafts}/`（保留原版本目录名，不做拍扁）：
+> `kernel/aw86927/`（haptics/power/dts）、`kernel/aw88461/`（audio/dts）、`kernel/b18-flash-led/`（camera/dts/thermal）、
+> `kernel/camss/`（camera/dts）、`kernel/dwc3/`（usb/dts）、`kernel/hexagonrpc/`（sensors/dts）、
+> `kernel/nt36536/`（display/dts）、`kernel/m8-mdss/`（display/dts）、`kernel/sm8750/`（audio/dts/sensors/interconnect/power/general）。
+> 子系统目录保留 `reports/` `scripts/` `pitfalls/` `reference/` `archive/` 与 `patches/{kernel-history,local,replay-*,...}`；
+> `kernel/build/`、`kernel/upstream/` 为共享锚点未动；`reference/` 与 `patches/kernel-history/` 上游形状未动。
+> 本次未删除版本序列内重复哈希文件（同系列各版本快照/reference 快照按上游形状保留）。
+>
 > 迭代流程本身不在这里写，见 `kernel/build/scripts/build-kernel.sh`、`device/scripts/iterate.sh`、`device/scripts/mod-loop.sh`
 > 的头部注释与设备上机手册（`git ls-files 'device/docs/RUNBOOK-BRINGUP/*'`）。
 

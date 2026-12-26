@@ -2,13 +2,13 @@
 # 判据 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>` + 全文（非注释行）无 VERDICT: FAIL + date_utc < 24 h
 series: aw88461-v4-delta-20261224
 series_name: aw88461-followup-v4-20261224
-series_dir: kernel/audio/drafts/aw88461-v4-delta-20261224
+series_dir: kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224
 date_utc: 20261224T044121Z
 fingerprint: 0fa621d519bb2dc3e86a33e50703397c3041076a1b1fea9238a56e3c2267a2ab
 patch_count: 1
   series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
-send_conf: kernel/audio/drafts/aw88461-v4-delta-20261224/SEND.conf
-preflight_cmd: bash /home/xuqianhui/y700-elden/kernel/upstream/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224 --no-rcpt --tree kernel/cache/trees/active/aw88461-v3-20261221 --base bce179b6acdc
+send_conf: kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/SEND.conf
+preflight_cmd: bash /home/xuqianhui/y700-elden/kernel/upstream/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224 --no-rcpt --tree kernel/cache/trees/active/aw88461-v3-20261221 --base bce179b6acdc
 preflight_rc: 0
 rate_cmd: python3 /home/xuqianhui/y700-elden/kernel/upstream/scripts/send/rate.py --check --to <SEND.conf TO> --cc <SEND.conf CC> --series aw88461-followup-v4-20261224
 rate_rc: 0
@@ -26,20 +26,20 @@ patches: 1
 --G1 mode: single
 ===== 0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch =====
 --G1 git apply --check
-$ git -C kernel/cache/trees/active/aw88461-v3-20261221 apply --check /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+$ git -C kernel/cache/trees/active/aw88461-v3-20261221 apply --check /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
 [ok]   G1 applies clean on bce179b6acdc
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch --tree kernel/cache/trees/active/aw88461-v3-20261221
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch --tree kernel/cache/trees/active/aw88461-v3-20261221
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ kernel/cache/trees/active/aw88461-v3-20261221/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+$ kernel/cache/trees/active/aw88461-v3-20261221/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
 [ok]   G5 msg-style 绿
 
 ===== G6 mail-sub-check（列表订阅状态，#815）=====
-$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224
 [ok]   G6 列表订阅状态全 confirmed/not-needed
 
 ===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
@@ -52,19 +52,19 @@ $ python3 scripts/send/rate.py --check --from-send-sh
 [warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
 
 ===== G9 upstream-clean-check（干净上游补丁门）=====
-$ python3 scripts/upstream-clean-check.py --name aw88461-v4-delta-20261224 --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+$ python3 scripts/upstream-clean-check.py --name aw88461-v4-delta-20261224 --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
 [warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项：
        WARN: [narr-test-env] 0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch: 缺测试环境（板/内核版本/defconfig/qemu/构建命令）
        WARN: [narr-test-results] 0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch: 缺测试结果（命令+数字；缺 数字）
        WARN: [narr-rollback] 0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch: 缺回退/降级策略
 
 ===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
-$ python3 scripts/upstream-dup-check.py --name aw88461-v4-delta-20261224 --patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+$ python3 scripts/upstream-dup-check.py --name aw88461-v4-delta-20261224 --patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
 [warn] G11 upstream-dup-check rc=2（无维护者树映射/网络不可达/无函数符号：未判定，不计入 verdict，人工复核）；未判定项：
        WARN: no maintainer-tree mapping for touched paths (device/versions/dup-check-trees.tsv)
 
 ===== G10 cross-project-gate（跨项目通用门禁）=====
-$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/aw88461-v4-delta-20261224-crossgate-20261224T044121Z.json --series /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/aw88461-v4-delta-20261224-crossgate-20261224T044121Z.json --series /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224
        {
         "schema": "upstream-gate/receipt/1",
         "schema_rev": 2,
@@ -74,7 +74,7 @@ $ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --chann
         "channel": "kernel-mail",
         "kind": "patch",
         "repo": "",
-        "series": "/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224",
+        "series": "/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224",
         "series_sha256": "276d9d0c29c227a41645883e97f043de8f0e496be3cf7510f06db4f5716054ff",
         "inputs_sha256": "276d9d0c29c227a41645883e97f043de8f0e496be3cf7510f06db4f5716054ff",
 [ok]   G10 cross-project-gate 绿

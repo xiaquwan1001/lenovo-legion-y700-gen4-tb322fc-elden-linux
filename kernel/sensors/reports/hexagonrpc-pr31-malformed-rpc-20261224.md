@@ -2,7 +2,7 @@
 
 - 状态：**已上机完成**——设备侧 listener 畸形 RPC 主矩阵 **23/23 PASS**；活服务健康判据 **PASS**（同 PID、`NRestarts=0`、`failed=0`、journal 17 条反例/异常串计数全 0）；生产基线恢复 **`BASELINE_RESTORE_VERIFY_OK`**（manifest **491/491**、旧 binary sha **`55ac86a0…`**、`sensorspd`/`iio` active、`hexagonrpcd*` masked）。**本次专项未再外发、未改上游工作树、未刷盘、未改系统包**（PR #31 评论已于 2026-12-24T08:10Z 由 commit `392f4930ef` 发出，早于本专项会话 08:42Z）。
 - 设备：TB322FC/elden（`root@192.168.7.1`），kernel `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`（两次重启后均校验 kernel 未变、未切 BL）。
-- 输入：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md`、`kernel/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md` §3、`kernel/sensors/reports/hexagonrpc-pr31-variant-b-evaluation-20261224.md`。
+- 输入：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md`、`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md` §3、`kernel/sensors/reports/hexagonrpc-pr31-variant-b-evaluation-20261224.md`。
 - 备料/证据：`kernel/sensors/reports/artifacts/hexagonrpc-pr31-malformed-rpc-20261224/`（harness 源码、设备脚本、`host-checks.txt`、`runs/`）。
 
 ## 0. 一句话结论
@@ -78,7 +78,7 @@
   - `test_listener_malformed.c`（sha256 `a28a7a37…`）、`host-checks.txt`（主机 ASan/UBSan/LSan/qemu 读数）、`device-readings.txt`（设备关键日志逐字摘录，可入库证据）、`device-device.sh`（`e1494692…`）、`device-test.sh`（`d6c81833…`）、`run-device-session.sh`、`README.md`
   - `runs/20261224T164238-session.log`、`runs/20261224T164239/`（snapshot 含 `snapshot-root-manifest.sha256`、`snapshot-state.txt`）、`runs/20261224T164244/`（env-enter）、`runs/20261224T164815/`（`device-attach.log`、`device-malformed.log`、`malformed-main.log`、`malformed-nin0.log`、`malformed-outbuf-short.log`、`malformed-journal.log`、`device-prep.log`、`device-restore.log`、`overlay-after.tar`、`journal-attach.log`、`ssccli.log`）、`runs/20261224T164848/`（`baseline-restore-verify.log`、`device-status-after.log`）、`runs/20261224T165223/device-status.log`
 - 产物（gitignored）：`device/out/hexagonrpc-pr31-malformed-rpc-20261224/`（`test_listener_malformed.aarch64.static` `37a6ef78…`、`test_listener_malformed.x86.asan` `beaa2c4c…`、`hexagonrpcd-patched.static` `fdbf6097…`、`test_overlay.aarch64.static`、`test_apps_std.aarch64.static`）
-- 前序：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md`、`kernel/sensors/reports/hexagonrpc-pr31-variant-b-evaluation-20261224.md`、`kernel/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`（§3 已回填）
+- 前序：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md`、`kernel/sensors/reports/hexagonrpc-pr31-variant-b-evaluation-20261224.md`、`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`（§3 已回填）
 
 ## 7. 未证实 / 未做 / 需决策
 

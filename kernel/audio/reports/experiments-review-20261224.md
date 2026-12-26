@@ -13,9 +13,9 @@
 
 ## 1. 路径指针
 
-- v3 实发/合入：`kernel/audio/drafts/aw88461-v3-20261221/SENT.md`。
+- v3 实发/合入：`kernel/aw88461/audio/drafts/aw88461-v3-20261221/SENT.md`。
 - 原 v4 整包：`kernel/audio/drafts/aw88461-v4-20261223/`（2026-12-24 按用户指示删除，已作废）。
-- 增量备料与发送：`kernel/audio/drafts/aw88461-v4-delta-20261224/`（1 枚 patch + 本地门日志 + `SENT.md` + `SEND.conf`/`SEND.sh`）。
+- 增量备料与发送：`kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/`（1 枚 patch + 本地门日志 + `SENT.md` + `SEND.conf`/`SEND.sh`）。
 - v4 上机回归：`kernel/audio/reports/aw88461-v4-device-test-20261223.md`（含 2026-12-24 追记：整包作废、增量替代）。
 - 本地 `audio-alsa-init.sh` 已补 v4 新音量控件名兼容（旧名回退 + 离线自测）。
 

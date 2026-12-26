@@ -1,12 +1,12 @@
 # aw88461 v2 sashiko 评审分诊与整改 —— 2026-12-21
 
-> 对象：2026-12-20T03:05:50Z 实发的 v2 系列（`kernel/audio/drafts/aw88461-v2-20261220/`，
+> 对象：2026-12-20T03:05:50Z 实发的 v2 系列（`kernel/aw88461/audio/drafts/aw88461-v2-20261220/`，
 > cover + 11；`aw88461-followup-v2-20261220`）当日收到的 **3 封 sashiko 机器人评审**
 > （1 Medium + 2 Low，共 **4 条 finding**）。
 > 方法：只读取证。邮件原文经 `kernel/upstream/scripts/mailctl.py show`（BODY.PEEK，只读）取；
 > 代码证据取 v2 落地树 `58c06e33428e`（= `f8943fa8851c` + v2 11 commit）与基线
 > `f8943fa8851c`；**未上机、未外发、未发帖**。
-> 产出：完整 v3 重投件在 `kernel/audio/drafts/aw88461-v3-20261221/`（详见其 README/PLAN）。
+> 产出：完整 v3 重投件在 `kernel/aw88461/audio/drafts/aw88461-v3-20261221/`（详见其 README/PLAN）。
 
 ## 0. 数字结论
 
@@ -29,7 +29,7 @@ MID `<20261222-gay-tarsier-of-effort-6d988b@quoll>`）——认可删 `reset-gpi
 `aw88461.c` 不读，本机板卡两颗 AW88461 DTS 也不带）。**v3 0001 已回改**：恢复
 `awinic,sync-flag: false`，只保留两项放宽与 dvdd-supply 修正；提交信息改成
 「The AW88461 has no phase-sync input, so keep rejecting awinic,sync-flag for it」。
-回信草稿 = `kernel/audio/drafts/aw88461-v3-20261221/reply-krzk-20261222.txt`。
+回信草稿 = `kernel/aw88461/audio/drafts/aw88461-v3-20261221/reply-krzk-20261222.txt`。
 
 2026-12-22 15:09:30Z 再收 Krzysztof 第二封（seq 16516，MID
 `<7228ccc9-9009-47d7-a297-372f0369dcd4@kernel.org>`）：引我方回信首行
@@ -184,7 +184,7 @@ diff 字节未变。
 
 ## 3. v3 产物与验证读数
 
-产物目录：`kernel/audio/drafts/aw88461-v3-20261221/`
+产物目录：`kernel/aw88461/audio/drafts/aw88461-v3-20261221/`
 （`series/0000-cover-letter.patch` + 0001–0011，共 12 件；README/PLAN/SEND.conf/SEND.sh/BASELINE/SHA256SUMS）。
 改动只落 `kernel/audio/{drafts,reports}`；`kernel/dts` 的 v2 0001 只读复制，未改。
 
@@ -236,17 +236,17 @@ git -C kernel/cache/trees/active/aw88461-v3-20261221 show 58c06e33428e:sound/soc
 
 # G1/G2/G3/G4/G5
 git worktree add --detach /tmp/aw88461-v3-amtest f8943fa8851c
-cd /tmp/aw88461-v3-amtest && git am --keep-cr /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/000[1-9]-*.patch /home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v3-20261221/series/001[01]-*.patch
+cd /tmp/aw88461-v3-amtest && git am --keep-cr /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/000[1-9]-*.patch /home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/001[01]-*.patch
 perl kernel/cache/src/sound-for-7.5-f8943fa/scripts/checkpatch.pl --strict --no-tree --ignore=UNKNOWN_COMMIT_ID <abs-patch>
 make O=/tmp/aw88461-v3-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- W=1 sound/soc/codecs/aw88461.o
 PATH=$HOME/.local/bin:$PATH make O=/tmp/aw88461-v3-build ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- dt_binding_check DT_SCHEMA_FILES=Documentation/devicetree/bindings/sound/awinic,aw88395.yaml
-python3 kernel/upstream/scripts/msg-style-check.py kernel/audio/drafts/aw88461-v3-20261221/series/
+python3 kernel/upstream/scripts/msg-style-check.py kernel/aw88461/audio/drafts/aw88461-v3-20261221/series/
 python3 kernel/upstream/scripts/send/rate.py --check --no-pace --date 2026-12-22 --series aw88461-followup-v3-20261221 --to broonie@kernel.org --cc "..."
 ```
 
 ## 7. 指针
 
-- v3 备料：`kernel/audio/drafts/aw88461-v3-20261221/{README.md,PLAN.md,SEND.conf,SEND.sh,series/,logs/}`
-- v2 实发原件：`kernel/audio/drafts/aw88461-v2-20261220/`（未改）
+- v3 备料：`kernel/aw88461/audio/drafts/aw88461-v3-20261221/{README.md,PLAN.md,SEND.conf,SEND.sh,series/,logs/}`
+- v2 实发原件：`kernel/aw88461/audio/drafts/aw88461-v2-20261220/`（未改）
 - 上一轮取证报告：`kernel/audio/reports/aw88461-v2-review-verify-20261212.md`、
   `kernel/audio/reports/aw88461-followup-review-r72-20261210.md`（§「未核」软复位 sticky 断言）

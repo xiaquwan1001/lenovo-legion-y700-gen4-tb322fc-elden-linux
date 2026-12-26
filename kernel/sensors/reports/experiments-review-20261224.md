@@ -10,9 +10,9 @@
 
 ## 1. 报告、补丁与上机脚本指针
 
-- 备料与 review 返工：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261223.md`；补丁：`kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/`（`full-series/` 16 枚、`incremental/` 8 枚、`variant-b-deferred-truncate/` 1 枚）。
+- 备料与 review 返工：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261223.md`；补丁：`kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/`（`full-series/` 16 枚、`incremental/` 8 枚、`variant-b-deferred-truncate/` 1 枚）。
 - 上机与基线恢复：`kernel/sensors/reports/hexagonrpc-pr31-refactor-20261224.md`；脚本与实跑 run：`kernel/sensors/reports/artifacts/hexagonrpc-pr31-refactor-20261224/`（`runs/20261224T113421`、`runs/20261224T113517`）。
-- 外发草稿（未发）：`kernel/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`。
+- 外发草稿（未发）：`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-refactor-review-20261224.md`。
 - 说明：`reports/artifacts/` 下 `.log`/tar 按根 `.gitignore` 不入库，本目录保留 md/txt/sha256/脚本证据。
 
 ## 2. 未验证 / 未证实（不得写成已解决）

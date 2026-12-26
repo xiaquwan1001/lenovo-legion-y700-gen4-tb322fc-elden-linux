@@ -15,7 +15,7 @@ patches: 4
 --G1 git apply --check
 [ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
 == patch-claim-check: v9-0000-cover-letter.patch
 == pristine tree: /home/xuqianhui/elden-cache/src/msm-next-probe
 == RESULT: PASS (rc 0)
@@ -23,8 +23,8 @@ $ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/display
 --G3 checkpatch.pl --no-tree --strict
 [ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch
-== /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch
+== /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch
    subject: drm/msm/mdss: reset all block resets described in DT
    长度: 正文 18 行(不含 2 行 trailer) / 最长行 75 列 / 3 段
    OK
@@ -33,23 +33,23 @@ VERDICT: GREEN
 
 ===== v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/msm-next-probe apply --check /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch   # 累积（已应用 0 枚）
+$ git -C /home/xuqianhui/elden-cache/src/msm-next-probe apply --check /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch   # 累积（已应用 0 枚）
 [ok]   G1 applies clean on b1aa8624ea18f29fee8ce2f343071d7f7563c54f（累积第 1 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
 == patch-claim-check: v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
 == pristine tree: /home/xuqianhui/elden-cache/src/msm-next-probe
 == RESULT: PASS (rc 0)
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/msm-next-probe/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
+$ /home/xuqianhui/elden-cache/src/msm-next-probe/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
 total: 0 errors, 0 warnings, 0 checks, 290 lines checked
 
 "[PATCH v9 1/3] dt-bindings: display: msm: mdss-common: describe" has no obvious style problems and is ready for submission.
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
-== /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
+== /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch
    subject: dt-bindings: display: msm: mdss-common: describe
    长度: 正文 14 行(不含 2 行 trailer) / 最长行 71 列 / 3 段
    OK
@@ -58,23 +58,23 @@ VERDICT: GREEN
 
 ===== v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/msm-next-probe apply --check /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch   # 累积（已应用 1 枚）
+$ git -C /home/xuqianhui/elden-cache/src/msm-next-probe apply --check /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch   # 累积（已应用 1 枚）
 [ok]   G1 applies clean on b1aa8624ea18f29fee8ce2f343071d7f7563c54f（累积第 2 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
 == patch-claim-check: v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
 == pristine tree: /home/xuqianhui/elden-cache/src/msm-next-probe
 == RESULT: PASS (rc 0)
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/msm-next-probe/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
+$ /home/xuqianhui/elden-cache/src/msm-next-probe/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
 total: 0 errors, 0 warnings, 0 checks, 16 lines checked
 
 "[PATCH v9 2/3] drm/msm/mdss: reset all block resets described in DT" has no obvious style problems and is ready for submission.
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
-== /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
+== /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch
    subject: drm/msm/mdss: reset all block resets described in DT
    长度: 正文 11 行(不含 2 行 trailer) / 最长行 72 列 / 2 段
    OK
@@ -83,23 +83,23 @@ VERDICT: GREEN
 
 ===== v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch =====
 --G1 git apply --check
-$ git -C /home/xuqianhui/elden-cache/src/msm-next-probe apply --check /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch   # 累积（已应用 2 枚）
+$ git -C /home/xuqianhui/elden-cache/src/msm-next-probe apply --check /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch   # 累积（已应用 2 枚）
 [ok]   G1 applies clean on b1aa8624ea18f29fee8ce2f343071d7f7563c54f（累积第 3 枚）
 --G2 patch-claim-check
-$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch --tree /home/xuqianhui/elden-cache/src/msm-next-probe
 == patch-claim-check: v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
 == pristine tree: /home/xuqianhui/elden-cache/src/msm-next-probe
 == RESULT: PASS (rc 0)
 [ok]   G2 claim check rc=0
 --G3 checkpatch.pl --no-tree --strict
-$ /home/xuqianhui/elden-cache/src/msm-next-probe/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+$ /home/xuqianhui/elden-cache/src/msm-next-probe/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
 total: 0 errors, 0 warnings, 0 checks, 9 lines checked
 
 "[PATCH v9 3/3] arm64: dts: qcom: sm8750: describe the second MDSS" has no obvious style problems and is ready for submission.
 [ok]   G3 checkpatch 无 ERROR
 --G5 msg-style-check
-$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
-== /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+== /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
    subject: arm64: dts: qcom: sm8750: describe the second MDSS
    长度: 正文 20 行(不含 5 行 trailer) / 最长行 70 列 / 3 段
    OK
@@ -108,7 +108,7 @@ VERDICT: GREEN
 
 [ok]   G1 外部 tree 回退完成（33 个路径已 checkout 回 pristine）
 ===== G6 mail-sub-check（列表订阅状态，#815）=====
-$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218
 == 系列 m8-mdss-v9-20261218：SEND.sh = ../display/drafts/m8-mdss-v9-20261218/SEND.sh
 == 0 个列表收件人（只发给个人维护者）⇒ 无订阅要求
 [ok]   G6 列表订阅状态全 confirmed/not-needed
@@ -123,7 +123,7 @@ send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
 [warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
 
 ===== G9 upstream-clean-check（干净上游补丁门）=====
-$ python3 scripts/upstream-clean-check.py --name m8-mdss-v9-20261218 --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+$ python3 scripts/upstream-clean-check.py --name m8-mdss-v9-20261218 --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
 upstream-clean-check: m8-mdss-v9-20261218
   patch v9-0000-cover-letter.patch                                     class=COVER
   patch v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patc class=FEAT  prep=no fix=no feat=yes
@@ -150,7 +150,7 @@ VERDICT: WARN
        WARN: [narr-rollback] v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch: 缺回退/降级策略
 
 ===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
-$ python3 scripts/upstream-dup-check.py --name m8-mdss-v9-20261218 --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch --patch /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
+$ python3 scripts/upstream-dup-check.py --name m8-mdss-v9-20261218 --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch --patch /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch
 == upstream-dup-check: m8-mdss-v9-20261218 (4 patches)
    paths: Documentation/devicetree/bindings/display/msm/mdss-common.yaml, Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml, Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml, Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml, Documentation/devicetree/bi
    symbols: msm_mdss_reset
@@ -161,7 +161,7 @@ VERDICT: WARN
        WARN: no maintainer-tree mapping for touched paths (upstream/versions/dup-check-trees.tsv)
 
 ===== G10 cross-project-gate（跨项目通用门禁）=====
-$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/m8-mdss-v9-20261218-crossgate-20261226T031921Z.json --series /home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/m8-mdss-v9-20261218-crossgate-20261226T031921Z.json --series /home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218
        {
         "schema": "upstream-gate/receipt/1",
         "schema_rev": 2,
@@ -171,7 +171,7 @@ $ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --chann
         "channel": "kernel-mail",
         "kind": "patch",
         "repo": "",
-        "series": "/home/xuqianhui/y700-elden/kernel/display/drafts/m8-mdss-v9-20261218",
+        "series": "/home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218",
         "series_sha256": "6d4063ef4164dfd4c43af81b500960d0f7e764f36b201af320fb015c863e94b2",
         "inputs_sha256": "6d4063ef4164dfd4c43af81b500960d0f7e764f36b201af320fb015c863e94b2",
 [ok]   G10 cross-project-gate 绿

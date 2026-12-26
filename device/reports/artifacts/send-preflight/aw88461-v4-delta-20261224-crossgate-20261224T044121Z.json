@@ -7,7 +7,7 @@
  "channel": "kernel-mail",
  "kind": "patch",
  "repo": "",
- "series": "/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224",
+ "series": "/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224",
  "series_sha256": "276d9d0c29c227a41645883e97f043de8f0e496be3cf7510f06db4f5716054ff",
  "inputs_sha256": "276d9d0c29c227a41645883e97f043de8f0e496be3cf7510f06db4f5716054ff",
  "ttl_until": "2026-12-25T04:41:22Z",

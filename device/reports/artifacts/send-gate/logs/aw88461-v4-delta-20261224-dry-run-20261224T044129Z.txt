@@ -1,4 +1,4 @@
-/home/xuqianhui/y700-elden/kernel/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
+/home/xuqianhui/y700-elden/kernel/aw88461/audio/drafts/aw88461-v4-delta-20261224/series/0001-ASoC-codecs-aw88461-power-down-when-recovery-replay-fails.patch
 Dry-OK. Log says:
 Server: smtp.ustc.edu.cn
 MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>

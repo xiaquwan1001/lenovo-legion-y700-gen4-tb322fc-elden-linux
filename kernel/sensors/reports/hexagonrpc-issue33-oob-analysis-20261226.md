@@ -2,7 +2,7 @@
 
 - 状态：**纯离线调研完成；未上机、未外发（无 push/评论/issue）、未改现有文件**；本报告为唯一新增文件。未改动 `/tmp/hexagonrpc-pr31-rework-20261226`（HEAD `0caaeaa`，工作树干净）；验证在独立 scratch 目录 `/tmp/hexagonrpc-issue33-verify/` 内完成（只读复制 + 新文件）。
 - 上游：`linux-msm/hexagonrpc` **issue #33**（open，0 评论，我方 2026-12-24 开）／PR **#31**（open，rework head `0caaeaa`，未 push）。
-- 输入：`kernel/sensors/reports/hexagonrpc-pr31-rework-device-20261226.md`、`kernel/sensors/reports/hexagonrpc-pr31-malformed-rpc-20261224.md`、`kernel/sensors/drafts/hexagonrpc-listener-malformed-issue-20261224.md`、`kernel/sensors/drafts/hexagonrpc-pr31-rework-20261226/`。
+- 输入：`kernel/sensors/reports/hexagonrpc-pr31-rework-device-20261226.md`、`kernel/sensors/reports/hexagonrpc-pr31-malformed-rpc-20261224.md`、`kernel/hexagonrpc/sensors/drafts/hexagonrpc-listener-malformed-issue-20261224.md`、`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-rework-20261226/`。
 - 源码对象：`/tmp/hexagonrpc-pr31-rework-20261226` HEAD `0caaeaa31937a8d00b4007464b22090920ed8e74`（下称 **head**）与 `git show 3702396:hexagonrpcd/listener.c`（下称 **base**，issue 报告的行号即 base 行号）。
 
 ## 0. 结论先行（数字）

@@ -45,7 +45,7 @@ snap() {
       for p in $pat; do [ -e "$p" ] && echo "- \`$p\` ($(wc -c <"$p") B)"; done
     done
     for d in kernel/dts/patches/local/binding-r65-20261208 kernel/wifi-bt/patches/local/ath12k-vht-only-20261208 \
-             kernel/audio/drafts/linux-firmware-sm8750-tplg-20261208 device/out/phoc-stack-r65 device/out/t82-r65; do
+             kernel/sm8750/audio/drafts/linux-firmware-sm8750-tplg-20261208 device/out/phoc-stack-r65 device/out/t82-r65; do
       [ -d "$d" ] && echo "- 目录 \`$d\`（$(find "$d" -type f | wc -l) 文件）"
     done
     echo

@@ -6,7 +6,7 @@
 - 旧 PR/fork head：`7eeb885ebd5c30413efa5a6d9d158eb420e1df41`（2026-12-21；12-24 评论声称的 rework 未推）
 - 本地新 head：`0caaeaa31937a8d00b4007464b22090920ed8e74`（tree `a5d10ac2047786fb5f2698b6822fd3cc757b17e9`；5 commits，5/5 带 `Signed-off-by` + `Assisted-by: pi`）
 - 工作副本：`/tmp/hexagonrpc-pr31-rework-20261226`（branch `writable-overlay-rework`；独立分支 `listener-resilience`）；旧 `/tmp/hexagonrpc-pr31-refactor` 保留未动
-- 备料：`kernel/sensors/drafts/hexagonrpc-pr31-rework-20261226/`
+- 备料：`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-rework-20261226/`
 - 设备报告：`kernel/sensors/reports/hexagonrpc-pr31-rework-device-20261226.md`（新 head `0caaeaa` TB322FC 上机 **PASS**，2026-12-26）
 - 状态：**本地整理与主机/设备验证完成；外发未执行（待用户放行）；上机证据与 issue #33 未解缺口已回填到待发草稿（gate preflight 已重跑）**
 
@@ -17,7 +17,7 @@
 - review thread：`PRRT_kwDOMoib2869GJZm`，首条 comment `4728000684`（flamingradian 11-28，要求用现有 file types 而非新 overlay type），`isResolved=false`、`isOutdated=false`、`path=hexagonrpcd/hexagonfs.c`、`line=478`。
 - issue #33（我方 12-24 开）：`open`、`comments=0`、`updated_at=2026-12-24T10:03:17Z`。
 - CI：`7eeb885` check-runs 仅 `DCO success`；`Build+test` run `50715563195` 结论 `action_required`（fork 首次贡献待维护者审批）。
-- 本地证据：`/tmp/hexagonrpc-pr31-refactor` HEAD `72e90cba72cf75ec2dd35308dfe5fae439482894`（tree `b542c72b…`）完整无损；`72e90cb` 及原 16 枚补丁均在 `/tmp/hexagonrpc-pr31`/仓内 `kernel/sensors/patches/hexagonrpc-pr31-refactor-20261223/`。
+- 本地证据：`/tmp/hexagonrpc-pr31-refactor` HEAD `72e90cba72cf75ec2dd35308dfe5fae439482894`（tree `b542c72b…`）完整无损；`72e90cb` 及原 16 枚补丁均在 `/tmp/hexagonrpc-pr31`/仓内 `kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-refactor-20261223/`。
 
 ## 1. 改动（clean 系列 5 枚）
 
@@ -70,7 +70,7 @@
 
 - 投前证据（本次 2026-12-26 重跑）：`receipts/probe-linux-msm-hexagonrpc-20261226.json`（permissions pull-only）、`flood-…-20261226.json`（`my_merged_total=0 / prs_24h=0 / comments_24h=0 / comments_7d=4`）、`dedup-…-20261226.json`（20 命中）+ `dedup-…-with-files.json`（`files_fetched=true`、10 pulls；重叠 #31/#21 已给 `--attach-decision`）。
 - 建议顺序：push → 回读 head → PR body → 更正评论 → resolve thread → 观察/请求 Build+test 审批。更正评论保留「前次评论的 rework 未推」口径，并回填**新 head `0caaeaa` 已在 TB322FC 上机**（attach PASS、restore 491/491、畸形桩 23/23、issue #33 两条既有 OOB 仍复现、DSP 端到端未证实）；listener 语义改动单独成 commit 可 drop。
-- 发送后回填：`kernel/sensors/patches/hexagonrpc-pr31-20261127/SENT.md` 追加本轮 push/评论/receipt；`upstream/versions/upstream-watch.tsv` **未改**（归 watch 子代理）。
+- 发送后回填：`kernel/hexagonrpc/sensors/patches/hexagonrpc-pr31-20261127/SENT.md` 追加本轮 push/评论/receipt；`upstream/versions/upstream-watch.tsv` **未改**（归 watch 子代理）。
 
 ## 4. 上机风险与未证实项
 
@@ -87,5 +87,5 @@
 ## 5. 产物路径
 
 - 报告：`kernel/sensors/reports/hexagonrpc-pr31-rework-20261226.md`；设备测试报告：`kernel/sensors/reports/hexagonrpc-pr31-rework-device-20261226.md`；设备证据：`kernel/sensors/reports/artifacts/hexagonrpc-pr31-rework-device-20261226/`（构建产物 `device/out/hexagonrpc-pr31-rework-20261226/`，gitignored）
-- 备料目录：`kernel/sensors/drafts/hexagonrpc-pr31-rework-20261226/`（`README.md`、`patch/0001..0005*.patch` + `from-7eeb885-to-rework.diff`、`listener-resilience/0001..0002*.patch`、`PR-BODY.md`、`COMMENT.md`、`COMMANDS.sh`、`files-changed.txt`、`receipts/`）
+- 备料目录：`kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-rework-20261226/`（`README.md`、`patch/0001..0005*.patch` + `from-7eeb885-to-rework.diff`、`listener-resilience/0001..0002*.patch`、`PR-BODY.md`、`COMMENT.md`、`COMMANDS.sh`、`files-changed.txt`、`receipts/`）
 - 本地代码：`/tmp/hexagonrpc-pr31-rework-20261226`（`writable-overlay-rework`、`listener-resilience`；无 staged）

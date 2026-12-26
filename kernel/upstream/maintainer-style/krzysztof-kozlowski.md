@@ -38,7 +38,7 @@
 | **[事实]** | 他的披露在"第 2 段 / 文末一行 / 补丁 tearline 下"的期间**没有**对 AI 发过任何表态 | 11-04 5145/5147、12-05 10879/10882、12-09 11855、12-15 14045、12-16 14438/14440、12-22 16445 全文无 AI 字样 |
 | **[事实]** | 他的两条流程硬要求：披露**不进 commit message**（`This does not go to commit msg, but changelog`）；版本迭代**不要串到上一代线程**、不要一天多版 | `comm-triage-20261123.md:97,31`；10701「Five versions sent within one day. Slow down, I drop your patches from DT Patchwork.」；10882「v1 was sent three hours before. I think you just keep ignoring our feedback」 |
 | **[事实]** | 他多次把"受理门槛"绑在工具与消费者上：`Please start using Git`（3976）、`Where is any user of that?`（3972）、`I still see no users of this binding`（10-29） | 原文见 §0.1；`mail-triage-20261029b.md:216-225` |
-| **[事实]** | 我方 12-22 回信里「AW88461 does not have phase-sync input」是**仓内无手册/寄存器支撑的硬件断言** | `kernel/audio/drafts/aw88461-followup-20261210/claims.tsv:7`（C5）；task-2 §0 #7、§4 |
+| **[事实]** | 我方 12-22 回信里「AW88461 does not have phase-sync input」是**仓内无手册/寄存器支撑的硬件断言** | `kernel/aw88461/audio/drafts/aw88461-followup-20261210/claims.tsv:7`（C5）；task-2 §0 #7、§4 |
 | **[推断]** | 他"看口吻不看披露"：10-28 没有披露却被判 LLM，说明判据是长度/结构/口吻（2392 的"过长即忽略"、"LLM proxy"与之同型） | 由 3899/2392 原文推；无他自述判据的直接文字 |
 | **[推断]** | 12-22 首行披露 = "把机器身份举到脸前"，触发的是"人格终止"而不是技术争议（他 16445 还在正常评审） | 由 16445→我方回信→16516 的时序与引用范围推；他未说明理由 |
 | **[推断]** | 对他：短（≤12 自有行）+ 逐条 + 引用锚点，可显著降低"被当 LLM"概率 | 基于 2392 + 3899 + 我方 10-31/12-10 两次未激怒的样本（样本量小，n=2） |
@@ -122,14 +122,14 @@
 | 10-31 首次披露（第 2 段） | `device/out/mail-20261031/re-krzysztof-wl2868c.txt:7-13`；`…/re-krzysztof-camss.txt:9-12` | 披露位置迭代第 2 阶段 |
 | 11-21 K1/K2 | `kernel/cache/trim2/20261205/reports/comm-triage-20261123.md:31,97,128-145`；`<20261121-icy-bright-partridge-afe8de@quoll>` | "不进 commit msg，进 changelog" / "新线程" / "wasting our time" |
 | 12-10 文末一行披露 | `device/out/mail-20261210/reply-krzysztof/reply.txt`；`device/out/mail-20261210/RUNBOOK.md:3`；`kernel/upstream/versions/send-approvals.tsv:23` | 披露位置迭代第 3 阶段 + 用户「披露ai口径」批准 |
-| 12-22 首行披露 → 16516 | `kernel/audio/drafts/aw88461-v3-20261221/reply-krzk-20261222.txt:7-9,20-23`；`…/SENT.md:26-34`；`mailctl show 16516` | **披露位置迭代第 4 阶段 = 触发点**；处置"不再主动回信" |
+| 12-22 首行披露 → 16516 | `kernel/aw88461/audio/drafts/aw88461-v3-20261221/reply-krzk-20261222.txt:7-9,20-23`；`…/SENT.md:26-34`；`mailctl show 16516` | **披露位置迭代第 4 阶段 = 触发点**；处置"不再主动回信" |
 | 16445 技术反驳 | `mailctl show 16445`；`<20261222-gay-tarsier-of-effort-6d988b@quoll>` | 他按我方 v2 文本前提推理无误（task-2 §2） |
 | 频率/重投批评 | 10701 `<f85b712f-…@kernel.org>`；10882 `<aaf06f08-…@kernel.org>`；11-21 `<20261121-icy-bright-partridge-afe8de@quoll>` | 同系列高频重投触发 |
 | 泛论「过长即忽略」 | `mailctl show 2392`（To Selvarasu，2026-10-20） | 长度/口吻判据的旁证 |
 | 硬规则 | `AGENTS.md:18`；`kernel/upstream/README.md:58-66,78` | 披露/证据/逐条 + 用户二次核对 + send-gate 唯一入口 + 频率门 + 署名格式 |
 | 机器口径 | `kernel/upstream/scripts/msg-style-check.py:81-82,90-117`；`kernel/upstream/scripts/mail-style-audit.py:18,20,23,28,33` | 回信自有行 12/22、R8/R9/R9b、M1–M8 阈值来源 |
-| 未证实断言台账 | `kernel/audio/drafts/aw88461-followup-20261210/claims.tsv:7`（C5） | 「AW88461 无 phase-sync 输入」无手册/寄存器证据 |
+| 未证实断言台账 | `kernel/aw88461/audio/drafts/aw88461-followup-20261210/claims.tsv:7`（C5） | 「AW88461 无 phase-sync 输入」无手册/寄存器证据 |
 
 **已知矛盾 / 待用户裁决（本文件不改规则，仅记录）**
-1. `AGENTS.md:18` 把「① 披露 AI 辅助」列在三前提**第一位**，且 `kernel/audio/drafts/aw88461-followup-20261210/README.md:90` 记 2026-12-10 复核意见把披露**从末尾挪到开头** —— 但 16516 证明"回信首行披露"对 krzk 是触发点。⇒ 本文件建议**对 krzk 线程按"补丁 tearline 下 / 回信文末一行"落地**，该差异是否升为通用口径需用户裁。
+1. `AGENTS.md:18` 把「① 披露 AI 辅助」列在三前提**第一位**，且 `kernel/aw88461/audio/drafts/aw88461-followup-20261210/README.md:90` 记 2026-12-10 复核意见把披露**从末尾挪到开头** —— 但 16516 证明"回信首行披露"对 krzk 是触发点。⇒ 本文件建议**对 krzk 线程按"补丁 tearline 下 / 回信文末一行"落地**，该差异是否升为通用口径需用户裁。
 2. task-1 报告说 `aw88461-v3-20261221/SENT.md` 未记录 16516 —— 现已记录（`SENT.md:29,34`），该缺口已闭合；task-1 引 `reply-krzk-20261222.txt:8-10` 实为 `:7-9`（行号小偏差）。
