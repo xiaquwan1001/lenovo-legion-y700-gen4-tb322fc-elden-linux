@@ -1,0 +1,218 @@
+Subject: [PATCH] BdsDxe: logfs 识别改按 GPT 分区名 / 分区类型 GUID（修 R68 自盲）
+
+2026-12-26R76 y700-elden（PITFALLS #591 家族；取证 device/reports/device-d1-ondevice-20261226.md、
+uefi/reports/uefi-logfs-selfblind-fix-20261226.md）。
+
+## 为什么（自盲）
+
+R66/R68 的 `R66IsLogfs()` 唯一判据 = 「分区最后 16 KiB 内搜到 `SBLOG0`」。2026-12-26 只读复核：
+logfs 整分区 8 388 608 B（sha `10798664…`）、尾 16 KiB（0x7FC000 起）**16 384 字节全 0**
+（sha `4fe7b59a…`，`grep -acF SBLOG0` = 0）⇒ 即使 BdsDxe 跑了，`R68Trace` 也一行信标都不写、
+屏上也没有任何报错。于是「没有 R68LOG」既不能证「BdsDxe 没执行」也不能证「执行到哪」。
+
+## 改法
+
+* `R66IsLogfs()` → `R76IsLogfs (Handle, BlkIo)`：先按 **GPT 元数据**认 ——
+  ① 分区名精确等于 `logfs`（第 5 字符后必须就是结尾）；② 分区类型 GUID ==
+  `bc0330eb-3410-4951-a617-03898dbe3372`（与固件侧 `gEfiLogFSPartitionGuid` 同值；由本机 LUN4
+  GPT 各代 dump 逐份核对一致，含 12-26 现态 `HA2EXB0E-16+512/activeb-gpt-20261226/gpt4-primary.bin`）。
+  PartitionInfo 若不在这个 BlockIo 句柄上，则按 device path 里的 GPT UniquePartitionGUID 对回
+  PartitionInfo 句柄（R64 同法，本板已验证可用）。
+* 旧的尾窗 `SBLOG0` 指纹降为**第三级兜底**（只在拿不到该分区 PartitionInfo 时才用），不再必需。
+* 命中方式打屏：`[K] tr how=<name|type|sb0>`（每次启动一行）；整轮都没认出来打 `how=none`。
+* 写入位置与语义不变（尾窗第 2 块、`R68LOG n=… s<n>:<tag>` 累积轨迹、整块重写、`[K] tr st=`）。
+
+## 判读
+
+* 屏：`[K] tr how=name`（或 `type`）⇒ GPT 元数据认出 logfs；`how=none` ⇒ 一个候选都没认出来。
+* 盘（Linux 侧，`dd` 字节数必须 = 8 388 608）：
+  `dd if=/dev/disk/by-partlabel/logfs bs=1M status=none | grep -a R68LOG`
+  · `R68LOG n=<比上一发大> … s9:esp-ld-ok` ⇒ 走到 ESP 侧 boot.img 的 LoadImage；
+  · 只有低 stage ⇒ 崩在该 stage 之后；`s8:notfound` ⇒ 分区/FAT 层没找到 ESP。
+
+diff --git a/MdeModulePkg/Universal/BdsDxe/BdsEntry.c b/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
+index 4a009d4..ecd57f0 100644
+--- a/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
++++ b/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
+@@ -873,20 +873,74 @@ R61HookException (
+ #define R66_BUF_SZ  16384
+ STATIC UINT8  m_R66Buf[R66_BUF_SZ];
+ STATIC UINT8  m_R68Buf[R66_BUF_SZ];   // 2026-11-10R68：轨迹专用（R66IsLogfs 会读写 m_R66Buf）
++// 2026-12-26R76 y700-elden: `logfs` 的 GPT **分区类型 GUID** = bc0330eb-3410-4951-a617-03898dbe3372。
++// 取值来源（主机侧可复核）：本机 LUN4 GPT 各代 dump 逐份比对一致 ——
++//   device/backup/official-rom-15.10.259/gpt_main4.bin、
++//   device/backup/HA2EXB0E-16+512/activeb-gpt-20261226/gpt4-primary.bin（12-26 现态）等；
++// 与固件侧 FV LinuxLoader 定位 SBLOG 窗口用的 `gEfiLogFSPartitionGuid` 同值。
++STATIC CONST EFI_GUID  m_R76LogfsType = {
++  0xbc0330eb, 0x3410, 0x4951, { 0xa6, 0x17, 0x03, 0x89, 0x8d, 0xbe, 0x33, 0x72 }
++};
++STATIC BOOLEAN  m_R76Logged = FALSE;   // `[K] tr how=` 每次启动只打一行
++STATIC BOOLEAN  R64DpPart (EFI_DEVICE_PATH_PROTOCOL *Dp, UINT32 *Num, EFI_GUID *Guid);
++STATIC BOOLEAN  R64NameEq (CHAR16 *Name, CONST CHAR8 *Want);
++
++// 2026-12-26R76 y700-elden: `R66IsLogfs` → `R76IsLogfs`：logfs 识别**改成按 GPT 元数据**，
++// 彻底不再要求尾窗里有 `SBLOG0`（修自盲）。
++//
++// 旧法（R66/R68 的 `R66IsLogfs()`）唯一判据 = 「分区最后 16 KiB 内搜到 `SBLOG0`」；2026-12-26 只读复核：
++//   logfs 整分区 8 388 608 B（sha 10798664…）、尾 16 KiB（0x7FC000 起）**16 384 字节全 0**
++//   （sha 4fe7b59a…，`grep -acF SBLOG0` = 0）⇒ 即使 BdsDxe 跑了，`R68Trace` 也一行信标都不写，
++//   屏上也没有 `[K] tr st=` ⇒ 「没有 R68LOG」既不能证「BdsDxe 没执行」也不能证「执行到哪」（自盲）。
++//
++// 新判据（命中即返回，方式打到屏上 `[K] tr how=<name|type|sb0>`，一次启动一行）：
++//   ① GPT 分区名 == "logfs"（精确匹配，第 5 字符后必须就是结尾）；
++//   ② GPT 分区类型 GUID == m_R76LogfsType（与 `gEfiLogFSPartitionGuid` 同值）；
++//   ③ 兜底：旧的尾窗 `SBLOG0` 指纹（只在 ①② 都拿不到该分区的 PartitionInfo 时才用，不再必需）。
++// 副作用（好的）：识别不再每 stage 读一次尾窗，只有走 ③ 才读。
++// 判读：屏上 `[K] tr how=none` = 一个候选都没认出来（分区层没出来）；
++//       `how=name`/`how=type` = 走 GPT 元数据认出；`how=sb0` = 还在靠旧指纹（说明 PartitionInfo 不可用）。
++
++STATIC
++VOID
++R76LogHow (
++  IN CONST CHAR8  *How
++  )
++{
++  CHAR8  Line[96];
++  UINTN  Len;
++
++  if (m_R76Logged) {
++    return;
++  }
++
++  m_R76Logged = TRUE;
++  Len         = AsciiSPrint (Line, sizeof (Line), "[K] tr how=%a\n\r", How);
++  SerialPortWrite ((UINT8 *)Line, Len);
++}
+ 
+ STATIC
+ BOOLEAN
+-R66IsLogfs (
++R76IsLogfs (
++  IN EFI_HANDLE    Handle,   // 2026-12-26R76：BlockIo 句柄（取 GPT 分区名 / 类型 GUID 用）
+   IN EFI_BLOCK_IO  *BlkIo
+   )
+ {
+-  UINTN       Bs;
+-  UINTN       Need;
+-  UINTN       N;
+-  UINT64      Total;
+-  UINT64      Lba;
+-  EFI_STATUS  St;
+-  UINTN       I;
++  UINTN                        Bs;
++  UINTN                        Need;
++  UINTN                        N;
++  UINT64                       Total;
++  UINT64                       Lba;
++  EFI_STATUS                   St;
++  UINTN                        I;
++  EFI_PARTITION_INFO_PROTOCOL  *Pi;
++  EFI_HANDLE                   *PiHandles;
++  UINTN                        PiCount;
++  UINTN                        K;
++  EFI_GUID                     PartGuid;
++  EFI_GUID                     Guid;
++  UINT32                       PartNum;
++  EFI_DEVICE_PATH_PROTOCOL     *Dp;
+ 
+   Bs    = (UINTN)BlkIo->Media->BlockSize;
+   Total = (UINT64)(BlkIo->Media->LastBlock + 1) * (UINT64)Bs;
+@@ -894,6 +948,69 @@ R66IsLogfs (
+     return FALSE;
+   }
+ 
++  // --- ① / ② GPT 元数据 ---
++  Pi = NULL;
++  if ((Handle != NULL) &&
++      (!EFI_ERROR (gBS->HandleProtocol (Handle, &gEfiPartitionInfoProtocolGuid, (VOID **)&Pi))) &&
++      (Pi != NULL) && (Pi->Type == PARTITION_TYPE_GPT))
++  {
++    if (R64NameEq (Pi->Info.Gpt.PartitionName, "logfs") && (Pi->Info.Gpt.PartitionName[5] == 0)) {
++      R76LogHow ("name");
++      return TRUE;
++    }
++
++    if (CompareGuid (&Pi->Info.Gpt.PartitionTypeGUID, &m_R76LogfsType)) {
++      R76LogHow ("type");
++      return TRUE;
++    }
++
++    // PartitionInfo 明说这不是 logfs ⇒ 不用再往下猜（省掉 16 KiB 尾窗读）。
++    return FALSE;
++  }
++
++  // PartitionInfo 不在这个 BlockIo 句柄上 ⇒ 按 device path 里的 GPT UniquePartitionGUID 去对
++  // PartitionInfo 句柄（R64 已经证明本板这套取法可用）。
++  PartNum = 0;
++  ZeroMem (&PartGuid, sizeof (PartGuid));
++  Dp = (Handle != NULL) ? DevicePathFromHandle (Handle) : NULL;
++  if (R64DpPart (Dp, &PartNum, &PartGuid)) {
++    PiHandles = NULL;
++    PiCount   = 0;
++    if (!EFI_ERROR (gBS->LocateHandleBuffer (ByProtocol, &gEfiPartitionInfoProtocolGuid, NULL, &PiCount, &PiHandles))) {
++      for (K = 0; K < PiCount; K++) {
++        ZeroMem (&Guid, sizeof (Guid));
++        Dp = DevicePathFromHandle (PiHandles[K]);
++        if (!R64DpPart (Dp, NULL, &Guid) || !CompareGuid (&Guid, &PartGuid)) {
++          continue;
++        }
++
++        Pi = NULL;
++        if (EFI_ERROR (gBS->HandleProtocol (PiHandles[K], &gEfiPartitionInfoProtocolGuid, (VOID **)&Pi)) ||
++            (Pi == NULL) || (Pi->Type != PARTITION_TYPE_GPT))
++        {
++          continue;
++        }
++
++        if (R64NameEq (Pi->Info.Gpt.PartitionName, "logfs") && (Pi->Info.Gpt.PartitionName[5] == 0)) {
++          R76LogHow ("name");
++          FreePool (PiHandles);
++          return TRUE;
++        }
++
++        if (CompareGuid (&Pi->Info.Gpt.PartitionTypeGUID, &m_R76LogfsType)) {
++          R76LogHow ("type");
++          FreePool (PiHandles);
++          return TRUE;
++        }
++
++        break;
++      }
++
++      FreePool (PiHandles);
++    }
++  }
++
++  // --- ③ 兜底：旧的尾窗 `SBLOG0` 指纹（不再必需） ---
+   Need = (R66_BUF_SZ < Total) ? R66_BUF_SZ : (UINTN)Total;
+   N    = (Need + Bs - 1) / Bs;
+   if ((N == 0) || (N * Bs > R66_BUF_SZ)) {
+@@ -908,6 +1025,7 @@ R66IsLogfs (
+ 
+   for (I = 0; I + 6 < N * Bs; I++) {
+     if (CompareMem (m_R66Buf + I, "SBLOG0", 6) == 0) {
++      R76LogHow ("sb0");
+       return TRUE;
+     }
+   }
+@@ -953,7 +1071,7 @@ R68Trace (
+       continue;
+     }
+ 
+-    if (!R66IsLogfs (BlkIo)) {
++    if (!R76IsLogfs (Handles[Index], BlkIo)) {
+       continue;
+     }
+ 
+@@ -997,6 +1115,11 @@ R68Trace (
+     break;
+   }
+ 
++  // 2026-12-26R76 y700-elden: 整轮都没认出 logfs 时也留一行（分不清「没分区」还是「跑了没写」就是自盲）。
++  if (!m_R76Logged) {
++    R76LogHow ("none");
++  }
++
+   FreePool (Handles);
+ }
+ 

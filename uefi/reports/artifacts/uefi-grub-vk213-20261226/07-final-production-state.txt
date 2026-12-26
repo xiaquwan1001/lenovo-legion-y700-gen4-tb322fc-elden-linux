@@ -1,0 +1,7 @@
+5db8fb71-94ab-4890-bddc-a062d7d81794
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal silent_boot.mode=nonsilent
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  -
+af97b799153fc5207cee83f579d03267855d6273bf0de347991656a51ffc46bd  -
+06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab  /boot/grub/grub.cfg
+da666d35cd6643cdd9da52c15474d89d721d5dc26fd2ccf1d51edd87df6903b5  /boot/Image-vk213-guard

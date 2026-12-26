@@ -1,0 +1,4 @@
+71760fef-cc82-41d9-8c4a-9d30ed6c412e
+7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff
+BOOT_IMAGE=/boot/Image-vk213-guard console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M silent_boot.mode=nonsilent elden_bootmenu=grub-vk213-guard elden_grub_token=20261226
+ 20:15:01 up 0 min,  2 users,  load average: 0.77, 0.16, 0.05

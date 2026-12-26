@@ -145,7 +145,12 @@ if [ -n "$GEN" ]; then
 		p69) _rec=uefi/mu-silicium/patches/p69-recipe.txt; _bd=uefi-20261110R70-p69;               _kept=/dev/null; _out=r21-sbstop-p69;;
 		pc1) _rec=uefi/mu-silicium/patches/pc1-recipe.txt; _bd=uefi-20261110R71-pc1;               _kept=/dev/null; _out=r21-sbstop-pc1;;
 		pc2) _rec=uefi/mu-silicium/patches/pc2-recipe.txt; _bd=uefi-20261110R74-pc2;               _kept=/dev/null; _out=r21-sbstop-pc2;;
-		*) die "--gen 只认 p7/p54/p58/p59/p60/p61/p62/p63/p64/p65/p66/p67/p68/p69/pc1/pc2（见脚本头部）；收到: $GEN";;
+		# 2026-12-26R76/R77：p70 = p69 + R76（logfs 按 GPT 元数据认）+ R77（ESP 按 FAT 卷标认）。
+		# **未构建**（Mu 源树 7-mu-lenovo 不在盘）⇒ 本世代没有构建归档，`--mkimg-only` 必须同时 `--rebuild`。
+		p70) _rec=uefi/mu-silicium/patches/p70-recipe.txt; _bd=uefi-20261226R77-p70;               _kept=/dev/null; _out=r21-sbstop-p70;;
+		# 2026-12-26R78：p71 = p70 + FatDxe 允许小容量 FAT32（现盘 96 MiB/4K 扇区 ESP 24,496 clusters）。
+		p71) _rec=uefi/mu-silicium/patches/p71-recipe.txt; _bd=uefi-20261226R78-p71;               _kept=/dev/null; _out=r21-sbstop-p71;;
+		*) die "--gen 只认 p7/p54/p58/p59/p60/p61/p62/p63/p64/p65/p66/p67/p68/p69/pc1/pc2/p70/p71（见脚本头部）；收到: $GEN";;
 	esac
 	[ -n "${PFX_EXPLICIT:-}" ] || PFX=$GEN
 	[ -n "${RECIPE_EXPLICIT:-}" ] || RECIPE=$ROOT/$_rec
@@ -174,7 +179,7 @@ build_variant() {
 	while IFS=$'\t' read -r kind val; do
 		case "$kind" in
 			''|\#*) continue;;
-			patch)  args+=(--patch "$ROOT/$val");;
+			patch)  local p="$ROOT/$val"; [ -r "$p" ] || p="$ROOT/uefi/$val"; args+=(--patch "$p");;
 			scale)  args+=(--scale "$val");;
 			shim)   args+=(--shim "$val");;
 			ufsdxe) args+=(--ufsdxe "$val");;

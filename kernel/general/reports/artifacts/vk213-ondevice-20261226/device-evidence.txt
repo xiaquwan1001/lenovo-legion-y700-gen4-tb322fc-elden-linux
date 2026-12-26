@@ -1,0 +1,15 @@
+UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff
+BOOTID=2259ea21-1862-4f1f-aef2-7a75dd720dc3
+CMDLINE=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1 androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal
+---dmesg-match-counts---
+broken padding=0
+no cpio=0
+Unpacking initramfs=1
+overlaps the initrd=0
+every zone overlaps=0
+ramoops_params_dir=11
+pstore_entries=0
+lsmod=53
+failed_units=0
+modules_new=1520
+boot_b_sha=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41

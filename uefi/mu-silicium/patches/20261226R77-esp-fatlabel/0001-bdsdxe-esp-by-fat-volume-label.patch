@@ -1,0 +1,213 @@
+Subject: [PATCH] BdsDxe: ESP 兜底按 FAT 卷标 ELDENSP 命中（现盘没有 GPT 名 eldenesp）
+
+2026-12-26R77 y700-elden（对应 2026-12-26 只读复核的部署缺口；
+uefi/reports/uefi-logfs-selfblind-fix-20261226.md、uefi/reports/uefi-dual-boot-survey-20261225.md）。
+
+## 缺口（现盘 ESP 命不中）
+
+`R64EspByName()` 只认 GPT 分区名 `eldenesp`。2026-12-26 只读复核：**现盘没有 `eldenesp`**
+（LUN0 的 `/dev/sda18` 早改成了 `pstoreblk`），ESP 实际在 LUN4 `vendor_boot_b`
+（FAT32 / 4096 B 扇区 / 卷标 `ELDENSP` / 整分区 sha `af97b799…`）。
+⇒ R54 的「逐 SimpleFileSystem 卷 LoadImage」与 R64 的「按 GPT 名定位」两级都够不到现盘 ESP，
+`[K] espb name=0` 恒成立、`s8:notfound` 也是必然。
+
+## 改法（第三级兜底，不替换前两级）
+
+新增 `R77EspByLabel()`，只在 `!Found` 且 R64 也没命中时调用：
+1. 逐 BlockIo 分区读**第 0 扇区**（静态 4 KiB 缓冲，不依赖堆）；
+2. 要求 FAT 引导扇区签名 `0x55AA`；
+3. 取 11 字节卷标：`root_entries == 0` ⇒ FAT32（偏移 0x47），否则 FAT12/16（偏移 0x2B）；
+   卷标（大小写不敏感、右补空格）等于 `ELDENESP` 即命中（`R77LblEq`）；
+4. 命中后 `ConnectController(该分区, TRUE)` 让 FatDxe 绑上，再
+   `FileDevicePath(分区句柄, \EFI\BOOT\BOOTAA64.EFI)` + `LoadImage`；
+5. 判据行：`[K] espf lbl=1 i=<序号>` / `[K] espf ld=<Status> i=<n>` / `[K] espf none`；
+   磁盘信标多一个 stage：`R68Trace (6, "espf-try")`（`s6:` 出现在 `s7:census` 之后）。
+
+## 主机侧对照（同判据已验证）
+
+`device/out/uefi-bslot-20261121/esp4k.img` 第 0 扇区首 4096 B：
+`bytes/sector 4096 / sectors/cluster 1 / reserved 32 / nfats 2 / root_entries 0 /
+卷标@0x47 = "ELDENESP   " / 签名 0x55AA` —— 与 R77LblEq 的取法逐字段一致。
+
+## 判读
+
+* 屏 `[K] espf lbl=1` + `[K] espf ld=Success` ⇒ 现盘 ESP 被 FAT 卷标命中并加载；
+* 屏 `[K] espf none` ⇒ 一个卷标都没命中（分区层没出来，或 ESP 卷标被改过）；
+* 盘 `R68LOG … s6:espf-try s9:esp-ld-ok` ⇒ 走的是本兜底且加载成功。
+
+diff --git a/MdeModulePkg/Universal/BdsDxe/BdsEntry.c b/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
+index 5d71abd..64a4e97 100644
+--- a/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
++++ b/MdeModulePkg/Universal/BdsDxe/BdsEntry.c
+@@ -1335,6 +1335,151 @@ R64EspByName (
+   return (BOOLEAN)(*SfsOut != NULL);
+ }
+ 
++// 2026-12-26R77 y700-elden: ESP 兜底 —— 按 **FAT 卷标 `ELDENSP`** 找 ESP（现盘没有 `eldenesp`）。
++//
++// 缺口（2026-12-26 只读复核）：R64 的 `R64EspByName()` 只认 GPT 分区名 `eldenesp`；现盘**没有**
++// `eldenesp`（LUN0 的 `sda18` 现为 `pstoreblk`），ESP 实际在 LUN4 `vendor_boot_b`
++// （FAT32 / 4096 B 扇区 / 卷标 `ELDENSP`，整分区 sha af97b799…）⇒ 那一级必然 `[K] espb name=0`，
++// 也就是 R54 的「逐 SFS 卷 LoadImage」与 R64 的「按 GPT 名」**两级都够不到现盘 ESP**。
++// 本函数是它之后的第三级（不替换前两级，只在 `!Found` 时调用）：
++//   逐 BlockIo 分区读**第 0 扇区**（FAT 引导扇区）：要求 0x55AA 签名，再比卷标 ——
++//   FAT12/16 的卷标在偏移 0x2B、FAT32 在偏移 0x47（以 root_entries==0 判 FAT32）；11 字节卷标
++//   （右补空格）等于 `ELDENESP` 即命中 ⇒ `ConnectController(该分区)` 让 FatDxe 绑定，再按该分区的
++//   device path 加 `\EFI\BOOT\BOOTAA64.EFI` 调 `LoadImage`。
++// 判据行（屏上）：`[K] espf lbl=1 i=<BlockIo 句柄序号>` / `[K] espf ld=<Status> i=<n>` /
++//   `[K] espf none`（没有任何卷标命中）。命中走通时 R68 照样写 `s9:esp-ld-ok`。
++// 主机侧对照（同一条判据，已验证）：`device/out/uefi-bslot-20261121/esp4k.img` 的第 0 扇区首 4096 B
++//   = `bytes/sector 4096 / sectors/cluster 1 / reserved 32 / nfats 2 / root_entries 0 / 卷标@0x47 =
++//   "ELDENESP   " / 签名 0x55AA`。
++STATIC UINT8  m_R77Buf[4096];   // 第 0 扇区（≤4096 B）；静态数组，不依赖早期待分配的堆
++
++STATIC
++BOOLEAN
++R77LblEq (
++  IN CONST UINT8  *Lbl,     // 11 字节 FAT 卷标（右补空格）
++  IN CONST CHAR8  *Want
++  )
++{
++  UINTN    I;
++  UINT8    C;
++  BOOLEAN  Done;
++
++  Done = FALSE;
++  for (I = 0; I < 11; I++) {
++    C = Lbl[I];
++    if ((C >= (UINT8)'a') && (C <= (UINT8)'z')) {
++      C = (UINT8)(C - (UINT8)'a' + (UINT8)'A');
++    }
++
++    if (!Done && (Want[I] == 0)) {
++      Done = TRUE;
++    }
++
++    if (Done) {
++      if ((C != (UINT8)' ') && (C != 0)) {
++        return FALSE;
++      }
++    } else if (C != (UINT8)Want[I]) {
++      return FALSE;
++    }
++  }
++
++  return TRUE;
++}
++
++STATIC
++BOOLEAN
++R77EspByLabel (
++  OUT EFI_HANDLE  *ImageOut
++  )
++{
++  EFI_STATUS                Status;
++  EFI_HANDLE                *Handles;
++  UINTN                     Count;
++  UINTN                     Index;
++  EFI_BLOCK_IO              *BlkIo;
++  EFI_DEVICE_PATH_PROTOCOL  *Dp;
++  UINTN                     Bs;
++  UINTN                     LblOff;
++  CHAR8                     Line[160];
++  UINTN                     Len;
++  CHAR16                    *Path;
++  BOOLEAN                   Found;
++
++  *ImageOut = NULL;
++  Found     = FALSE;
++  Path      = L"\\EFI\\BOOT\\BOOTAA64.EFI";
++
++  Handles = NULL;
++  Count   = 0;
++  Status  = gBS->LocateHandleBuffer (ByProtocol, &gEfiBlockIoProtocolGuid, NULL, &Count, &Handles);
++  if (EFI_ERROR (Status)) {
++    Count = 0;
++  }
++
++  for (Index = 0; (Index < Count) && (!Found); Index++) {
++    BlkIo = NULL;
++    if (EFI_ERROR (gBS->HandleProtocol (Handles[Index], &gEfiBlockIoProtocolGuid, (VOID **)&BlkIo)) ||
++        (BlkIo == NULL) || (BlkIo->Media == NULL) || (!BlkIo->Media->MediaPresent))
++    {
++      continue;
++    }
++
++    Bs = (UINTN)BlkIo->Media->BlockSize;
++    if ((Bs < 512) || (Bs > sizeof (m_R77Buf))) {
++      continue;
++    }
++
++    ZeroMem (m_R77Buf, sizeof (m_R77Buf));
++    if (EFI_ERROR (BlkIo->ReadBlocks (BlkIo, BlkIo->Media->MediaId, 0, Bs, m_R77Buf))) {
++      continue;
++    }
++
++    if ((m_R77Buf[510] != 0x55) || (m_R77Buf[511] != 0xAA)) {
++      continue;   // 不是 FAT 引导扇区
++    }
++
++    // root_entries == 0 ⇒ FAT32（卷标在 0x47）；否则 FAT12/16（卷标在 0x2B）。
++    LblOff = ((m_R77Buf[17] == 0) && (m_R77Buf[18] == 0)) ? 0x47 : 0x2B;
++    if (!R77LblEq (m_R77Buf + LblOff, "ELDENESP")) {
++      continue;
++    }
++
++    Len = AsciiSPrint (Line, sizeof (Line), "[K] espf lbl=1 i=%d\n\r", (UINT32)Index);
++    SerialPortWrite ((UINT8 *)Line, Len);
++
++    // 卷标命中：先把 FatDxe 绑上（R54 已经对本板 BlockIo 逐句柄 ConnectController，重复调用幂等），
++    // 再按这个分区的 device path 加载默认应用。
++    gBS->ConnectController (Handles[Index], NULL, NULL, TRUE);
++
++    Dp = FileDevicePath (Handles[Index], Path);
++    if (Dp == NULL) {
++      continue;
++    }
++
++    Status = gBS->LoadImage (TRUE, gImageHandle, Dp, NULL, 0, ImageOut);
++    Len    = AsciiSPrint (Line, sizeof (Line), "[K] espf ld=%r i=%d\n\r", Status, (UINT32)Index);
++    SerialPortWrite ((UINT8 *)Line, Len);
++    FreePool (Dp);
++    if (!EFI_ERROR (Status)) {
++      Found = TRUE;
++    } else {
++      *ImageOut = NULL;
++    }
++  }
++
++  if (Handles != NULL) {
++    FreePool (Handles);
++  }
++
++  if (!Found) {
++    Len = AsciiSPrint (Line, sizeof (Line), "[K] espf none\n\r");
++    SerialPortWrite ((UINT8 *)Line, Len);
++  }
++
++  return Found;
++}
++
+ STATIC
+ BOOLEAN
+ R54TryEspBoot (
+@@ -1444,6 +1589,19 @@ R54TryEspBoot (
+         }
+       }
+     }
++
++    // 2026-12-26R77 y700-elden: R64 按 GPT 名 `eldenesp` 没命中 ⇒ 退一级按 FAT 卷标 `ELDENSP` 找
++    // （现盘 ESP = LUN4 `vendor_boot_b`，盘上没有 `eldenesp`；见 R77EspByLabel 注释）。
++    if (!Found) {
++      EFI_HANDLE  EspfImage;
++
++      EspfImage = NULL;
++      R68Trace (6, "espf-try");
++      if (R77EspByLabel (&EspfImage)) {
++        ImageHandle = EspfImage;
++        Found       = TRUE;
++      }
++    }
+   }
+ 
+   // 2026-11-10R68 y700-elden: st=8 **只在真的没找到时**写（R66 把它放在 if 之前，误导读了两轮）。

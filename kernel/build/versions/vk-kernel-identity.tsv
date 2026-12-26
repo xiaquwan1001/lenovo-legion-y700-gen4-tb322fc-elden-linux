@@ -100,7 +100,7 @@ vk199	boot-elden-vk199.img	vk199	7.3.6-debug-vk189-suspend-ga6726a2def8f	1604b21
 vk200	boot-elden-vk200.img	vk200	7.3.6-debug-vk189-suspend-ga6726a2def8f	b0af85aa7943	a6726a2def8f	missing		a6726a2def8f	clean	src_missing|kbin_shared2|uts_dup4
 vk201	boot-elden-vk201.img	vk201	7.3.6-debug-vk189-suspend-gb479fc4471fd	bc99122176e8	b479fc4471fd	missing		b479fc4471fd	clean	src_missing
 vk64	boot-elden-vk64.img	vk64	7.2.0-debug-vk64-gd02658e63cf6	1483a9c6c542	d02658e63cf6	unreachable		d02658e63cf6	clean	src_unreachable|uts_dup7
-(unversioned)	boot-elden.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g06781135fc2d	2ec2883c5a61	06781135fc2d	missing			-	unversioned|no_manifest|src_missing|kbin_shared2
+(unversioned)	boot-elden.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty	c7a2a9e0636b	0c176e8fd5eb-dirty	missing			-	unversioned|no_manifest|src_missing|kbin_shared2|uts_dup4
 (no-payload)	dtbo-dummy.img	-	(无内核载荷)						-	skip
 (slot-dump)	linuxstop1.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162	24223e44ad80-dirty	unreachable			-	slot_dump
 (slot-dump)	linuxstop2.img	-	7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172	5543b181e162	24223e44ad80-dirty	unreachable			-	slot_dump
@@ -169,3 +169,8 @@ vk209	boot-elden-vk209.img	vk209	7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6c
 vk210	boot-elden-vk210.img	vk210	7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06	ed87c4f5269b	ecf6cff7cb06	missing			-	src_missing|tree_head_missing|kbin_shared3
 vk211	boot-elden-vk211.img	vk211	7.4.0-rc6-debug-vk189-suspend-rustbinder-gecf6cff7cb06	ed87c4f5269b	ecf6cff7cb06	missing			-	src_missing|tree_head_missing|kbin_shared3
 vk212	boot-elden-vk212.img	vk212	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb	411782781119	0c176e8fd5eb	missing			-	src_missing|tree_head_missing
+battmgr-base-20261224	boot-elden-battmgr-base-20261224.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty	bf1d1ab471da	0c176e8fd5eb-dirty	missing			-	no_manifest|src_missing|uts_dup4
+battmgr-v4-20261224	boot-elden-battmgr-v4-20261224.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty	6454201643ae	0c176e8fd5eb-dirty	missing			-	no_manifest|src_missing|uts_dup4
+pstore-guard-20261224	boot-elden-pstore-guard-20261224.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty	57259965375e	0c176e8fd5eb-dirty	missing			-	no_manifest|src_missing|uts_dup4
+pstore-guard-v2-20261226	boot-elden-pstore-guard-v2-20261226.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty	c7a2a9e0636b	0c176e8fd5eb-dirty	missing		0c176e8fd5eb	dirty	src_missing|kbin_shared2|uts_dup4
+vk213	boot-elden-vk213.img	vk213	7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff	da666d35cd66	b0e1bc378bff	missing		b0e1bc378bff	clean	src_missing

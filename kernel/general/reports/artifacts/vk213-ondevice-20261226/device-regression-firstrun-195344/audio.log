@@ -1,0 +1,72 @@
+[lock] acquired（1 pid=2195942）
+E 17:50:59.816900             mod.rt ../src/modules/module-rt.c:295:pw_rtkit_bus_get: Failed to connect to session bus: Failed to connect to socket /run/user/0/bus: 权限不够
+PipeWire 'pipewire-0' [1.6.12, xuqianhui1001@elden, cookie:597238592]
+ └─ Clients:
+        33. WirePlumber                         [1.6.12, xuqianhui1001@elden, pid:1551]
+        34. pipewire                            [1.6.12, xuqianhui1001@elden, pid:1555]
+        48. WirePlumber [client]                [1.6.12, xuqianhui1001@elden, pid:1551]
+        77. CallAudio                           [1.6.12, xuqianhui1001@elden, pid:1776]
+        78. pw-cat                              [1.6.12, xuqianhui1001@elden, pid:1837]
+        84. Phone Shell 音量控制            [1.6.12, xuqianhui1001@elden, pid:1723]
+        89. phosh                               [1.6.12, xuqianhui1001@elden, pid:1723]
+        90. GNOME Volume Control Media Keys     [1.6.12, xuqianhui1001@elden, pid:2384]
+        91. xdg-desktop-portal                  [1.6.12, xuqianhui1001@elden, pid:2811]
+        92. xdg-desktop-portal-wlr              [1.6.12, xuqianhui1001@elden, pid:3900]
+        93. feedbackd                           [1.6.12, xuqianhui1001@elden, pid:1758]
+        94. Droidloom volume                    [1.6.12, xuqianhui1001@elden, pid:6188]
+        95. wpctl                               [1.6.12, xuqianhui1001@elden, pid:9068]
+
+Audio
+ ├─ Devices:
+ │      49. 内置音频                        [alsa]
+ │  
+ ├─ Sinks:
+ │  *   50. 内置音频 Speaker playback       [vol: 0.18]
+ │  
+ ├─ Sources:
+ │  *   51. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        79. pw-cat                                                      
+             80. output_FL       > Speaker playback:playback_FL	[active]
+             81. output_FR       > Speaker playback:playback_FR	[active]
+
+Video
+ ├─ Devices:
+ │      44. Iris Encoder                        [v4l2]
+ │      45. Iris Decoder                        [v4l2]
+ │      52. Qualcomm Camera Subsystem           [v4l2]
+ │      53. Qualcomm Camera Subsystem           [v4l2]
+ │      54. Qualcomm Camera Subsystem           [v4l2]
+ │      55. Qualcomm Camera Subsystem           [v4l2]
+ │      56. Qualcomm Camera Subsystem           [v4l2]
+ │      57. Qualcomm Camera Subsystem           [v4l2]
+ │      58. Qualcomm Camera Subsystem           [v4l2]
+ │      59. Qualcomm Camera Subsystem           [v4l2]
+ │      60. Qualcomm Camera Subsystem           [v4l2]
+ │      61. Qualcomm Camera Subsystem           [v4l2]
+ │      62. Qualcomm Camera Subsystem           [v4l2]
+ │      63. Qualcomm Camera Subsystem           [v4l2]
+ │      64. Qualcomm Camera Subsystem           [v4l2]
+ │      65. Qualcomm Camera Subsystem           [v4l2]
+ │      66. Qualcomm Camera Subsystem           [v4l2]
+ │      67. Qualcomm Camera Subsystem           [v4l2]
+ │      68. Qualcomm Camera Subsystem           [v4l2]
+ │      69. s5kjns                              [libcamera]
+ │      70. gc08a8                              [libcamera]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │      85. 内置后摄像头                 
+ │  *   87. 内置前摄像头                 
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+--> [PASS] Sink 含 Speaker: 50. 内置音频 Speaker playback       [vol: 0.18]

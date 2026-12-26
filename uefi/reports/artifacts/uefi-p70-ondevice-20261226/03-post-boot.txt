@@ -1,0 +1,4 @@
+3a2c90fc-404f-41c8-adae-217e4038a804
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.serialno=51318dc0 androidboot.baseband=apq elden_bootpath=uefi initcall_debug
+ 19:57:44 up 0 min,  2 users,  load average: 3.33, 0.70, 0.23

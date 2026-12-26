@@ -115,3 +115,6 @@ dir	patches	in_recipe	status	reason	evidence
 20261110R68-trace	1	1	ACTIVE	在 p69 定版配方内（收尾现查）	mu-silicium/patches/p69-recipe.txt
 20261110R69-prepi-hold	1	1	ACTIVE	在 p69 定版配方内（收尾现查）	mu-silicium/patches/p69-recipe.txt
 20261110R70-prepi-timing	1	1	ACTIVE	在 p69 定版配方内（收尾现查）	mu-silicium/patches/p69-recipe.txt
+20261226R76-logfs-gpt	1	1	ACTIVE	2026-12-26 新增：R66IsLogfs 改按 GPT 分区名/类型 GUID 认 logfs（修「尾窗全 0 ⇒ 信标静默不写」自盲）；在 p70/p71 配方内；**已上机验证（p70/p71 fastboot boot：屏/环 `[K] tr how=name`，R68LOG n=1..2 s9:esp-ld-ok）**	mu-silicium/patches/p71-recipe.txt
+20261226R77-esp-fatlabel	1	1	ACTIVE	2026-12-26 新增：ESP 兜底加判 FAT 卷标 ELDENSP（现盘没有 GPT 名 eldenesp）；p70 上机命中 `espf lbl=1 i=91` 但 FatDxe 拒挂小 FAT32 ⇒ p71 配 R78 后 `s9:esp-ld-ok`；**已上机验证**	mu-silicium/patches/p71-recipe.txt
+20261226R78-fat32-small-volume	1	1	ACTIVE	2026-12-26 新增：FatPkg 允许 BPB 明示 FAT32 的小簇数卷（MaxCluster < FAT_MAX_FAT16_CLUSTER，仅保 >= FAT_MIN_CLUSTER），修现盘 96 MiB / 4K 扇区 ESP（esp4k.img，24,496 clusters）无法挂载（`fs=7` 不含 ESP，R77 LoadImage Not Found）；**p71 已构建/上机 PASS**	mu-silicium/patches/p71-recipe.txt

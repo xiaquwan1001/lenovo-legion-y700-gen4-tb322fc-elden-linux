@@ -1,0 +1,20 @@
+set timeout=10
+set default=0
+insmod all_video
+insmod gfxterm
+terminal_output gfxterm
+menuentry "Elden Linux (root LABEL=linux, vk212)" {
+  search --no-floppy --label linux --set=root
+  linux /boot/Image console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M silent_boot.mode=nonsilent elden_bootmenu=grub elden_grub_token=20261226
+  initrd /boot/initrd.img
+  devicetree /boot/elden.dtb
+}
+
+menuentry "Elden Linux vk213 guard (root LABEL=linux, vk213-pstore-guard)" {
+  search --no-floppy --label linux --set=root
+  linux /boot/Image-vk213-guard console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M silent_boot.mode=nonsilent elden_bootmenu=grub-vk213-guard elden_grub_token=20261226
+  initrd /boot/initrd.img
+  devicetree /boot/elden.dtb
+}
+menuentry "Reboot" { reboot }
+menuentry "Power off" { halt }

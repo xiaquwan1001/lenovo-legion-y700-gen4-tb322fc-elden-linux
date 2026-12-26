@@ -1,0 +1,5 @@
+vk-kernel-identity.tsv 过期（行集合不一致）：表独有 22 行 / 扫描独有 0 行
+  表里有、扫描面没有: 736-chipid	boot-elden-736-chipid.img
+  表里有、扫描面没有: 736-dtsonly	boot-elden-736-dtsonly.img
+  表里有、扫描面没有: 736-replay	boot-elden-736-replay.img
+  处置：kernel/build/scripts/vk-identity.py --update（增量合并，保留扫描面外的行）；**不要**用 `> kernel/build/versions/vk-kernel-identity.tsv` 整表重写 —— 那会丢掉云盘归档/退役件

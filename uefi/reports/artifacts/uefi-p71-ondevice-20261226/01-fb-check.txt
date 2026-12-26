@@ -1,0 +1,1 @@
+[fb-guard] OK active=b（fastboot boot 安全）

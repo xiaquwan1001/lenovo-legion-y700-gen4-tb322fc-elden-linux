@@ -1,0 +1,2 @@
+device-ctl: 缺 /home/xuqianhui/y700-elden/phosh/scripts/atspi-probe.sh（atspi-probe.sh 不在位）
+--> [FAIL] a11y-dump rc=1（4=无匹配 5=bus 不通 6=无动作）

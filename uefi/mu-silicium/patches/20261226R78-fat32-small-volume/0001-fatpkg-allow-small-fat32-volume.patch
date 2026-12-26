@@ -1,0 +1,37 @@
+Subject: [PATCH] FatPkg: allow small FAT32 volumes (4K-sector 96 MiB ESP) to mount
+
+2026-12-26R78 y700-elden. On-device p70 run (habitual fastboot boot, logfs
+tail ring) showed R76 works (`[K] tr how=name`) and R77 found the FAT label
+(`[K] espf lbl=1 i=91`) but `LoadImage` returned Not Found; R67 showed
+`blk=120 fs=7` (the ESP volume was never mounted).
+
+Root cause: stock EnhancedFatDxe `FatOpenDevice()` rejects any FAT32 volume
+whose cluster count is below FAT_MAX_FAT16_CLUSTER. Our current ESP is
+device/out/uefi-bslot-20261121/esp4k.img: 96 MiB, 4096-byte sectors, FAT32
+created with mkfs.fat -F 32 -S 4096 -> 24,496 clusters (< 65,525), so FatDxe
+returns EFI_VOLUME_CORRUPTED even though the BPB explicitly encodes FAT32.
+
+Fix: for FAT32 (BPB SectorsPerFat == 0), allow MaxCluster < FAT_MAX_FAT16_CLUSTER
+as long as MaxCluster >= FAT_MIN_CLUSTER. FAT32 FAT entries are 4 bytes and the
+cluster numbers remain valid; only the spec's size heuristic is relaxed.
+
+diff --git a/FatPkg/EnhancedFatDxe/Init.c b/FatPkg/EnhancedFatDxe/Init.c
+index 9c51ed5b7b..2deaf8599f 100644
+--- a/FatPkg/EnhancedFatDxe/Init.c
++++ b/FatPkg/EnhancedFatDxe/Init.c
+@@ -366,7 +366,14 @@ FatOpenDevice (
+     Volume->FatEntrySize = sizeof (UINT16);
+     DirtyMask            = FAT16_DIRTY_MASK;
+   } else {
+-    if (Volume->MaxCluster < FAT_MAX_FAT16_CLUSTER) {
++    //
++    // 2026-12-26R78 y700-elden: allow small FAT32 volumes (MaxCluster < FAT_MAX_FAT16_CLUSTER).
++    // BPB already selected FAT32 (SectorsPerFat == 0); stock EDK2 heuristic rejects the
++    // 96 MiB / 4 KiB-sector ESP image from mkfs.fat -F 32 -S 4096 (24,496 clusters < 65,525),
++    // leaving the ESP unmountable (R67 blk=120 fs=7; R77 raw label found, LoadImage Not Found).
++    // Keep only the minimal sanity bound so a truly broken volume still fails.
++    //
++    if (Volume->MaxCluster < FAT_MIN_CLUSTER) {
+       return EFI_VOLUME_CORRUPTED;
+     }
+ 

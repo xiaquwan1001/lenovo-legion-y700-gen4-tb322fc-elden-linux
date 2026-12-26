@@ -1,8 +1,21 @@
 # `mu-silicium/patches/` — UEFI（G1-29）补丁栈：谁在活线上、谁已经废了
 
-> 本目录是 UEFI 间接引导线 2026-10-28 → 2026-11-15 的全部补丁，**现 116 个目录 / 139 个 `.patch`**（2026-11-06 整理时为 75 目录 / 98 件；现含顶层 2 个补丁、本文件、`p7…p36-recipe.txt`，以及少量试验件 `.S/.bin/.o`）。
+> 本目录是 UEFI 间接引导线 2026-10-28 → 2026-12-26 的全部补丁，**现 118 个目录 / 139 个目录内 `.patch` + 2 个顶层 `.patch`**（2026-11-06 整理时为 75 目录 / 98 件；现含顶层 2 个补丁、本文件、`p7…p36-recipe.txt` 与新增 `p70-recipe.txt`，以及少量试验件 `.S/.bin/.o`）。
 > 逐目录分级（机器可读）= **`../../../versions/patches-uefi-status.tsv`**（列：dir / patches / in_recipe / status / 理由 / 证据）。
-> 结论：**目录数与分级一律以 `versions/patches-uefi-status.tsv` 现查为准**（本行不写死计数，2026-11-10 收尾时加了 R50–R70 共 14 行补登）。
+> 结论：**目录数与分级一律以 `versions/patches-uefi-status.tsv` 现查为准**（本行不写死计数，2026-11-10 收尾时加了 R50–R70 共 14 行补登；2026-12-26 补登 R76/R77 两行）。
+
+## 0a0. 2026-12-26：**p70 = p69 + R76 + R77；p71 = p70 + R78（FatDxe 小 FAT32）** —— 均已构建并上机
+
+| 项 | 值 |
+|---|---|
+| 世代 | **`p70`** = `p69` + `20261226R76-logfs-gpt` + `20261226R77-esp-fatlabel`；**`p71`** = `p70` + `20261226R78-fat32-small-volume` |
+| 配方 | `p70-recipe.txt`（86 个 patch 行）；`p71-recipe.txt`（87 个 patch 行）；`../scripts/uefi-r21-p7-ladder.sh --gen p70|p71 --list` 可用；复现需 `--mkimg-only --rebuild` |
+| 构建/上机（2026-12-26 晚） | `p70` sha `5b161ca1…`（67 194 880 B）：`fastboot boot` 实测 `[K] tr how=name`，但 `[K] espf lbl=1 i=91` 后 `espf ld=Not Found`（FatDxe 拒小 FAT32，`fs=7` 不含 ESP）→ FV LinuxLoader 回退起 vk212。加 **R78**（`FatPkg/EnhancedFatDxe/Init.c` 允许 BPB 明示 FAT32 的 `MaxCluster < FAT_MAX_FAT16_CLUSTER`，仅保留 `>= FAT_MIN_CLUSTER`；现盘 `esp4k.img` 96 MiB / 4 KiB 扇区仅 24,496 clusters）后 `p71` sha `9427e573280099a085e40db5925738c32616414eb7dc7eb1a23fc6d509e7fdcb`（67 194 880 B）：`R68LOG n=1..2 … s9:esp-ld-ok`，`fastboot boot` 进 GRUB 菜单并起 vk212（cmdline `elden_bootmenu=grub elden_grub_token=20261226`）；GRUB 选独立 vk213 guard 项也成功（见 vk213 报告） |
+| 状态 | **已构建、已上机（RAM `fastboot boot`，零写盘）**；未刷 `recovery_b`/BCP，未改 `boot_b` 生命线 |
+| R76 | `R66IsLogfs()` → `R76IsLogfs (Handle, BlkIo)`：先按 **GPT 分区名 `logfs`** / **分区类型 GUID `bc0330eb-3410-4951-a617-03898dbe3372`**（= `gEfiLogFSPartitionGuid` 同值）认；旧尾窗 `SBLOG0` 指纹降为第三级兜底。命中方式打屏 `[K] tr how=<name\|type\|sb0\|none>`。**动因 = 自盲**：2026-12-26 只读复核发现 logfs 尾 16 KiB 全 0 ⇒ 旧判据下 BdsDxe 跑了也不写信标 |
+| R77 | 新增 `R77EspByLabel()`：R64 按 GPT 名 `eldenesp` 没命中时，退一级按 **FAT 卷标 `ELDENSP`** 找 ESP（读第 0 扇区、`0x55AA` 签名、FAT32 卷标@0x47 / FAT12-16@0x2B）→ `ConnectController` → `LoadImage`；判据 `[K] espf lbl=1/ld=/none`，磁盘信标加 `s6:espf-try`。**动因 = 现盘没有 `eldenesp`**（ESP 实为 LUN4 `vendor_boot_b`，FAT32 4096 B，卷标 `ELDENSP`） |
+| 主机侧校验 | `../scripts/uefi-r76r77-static-check.py`（GPT dump 里的 logfs type GUID / ESP 镜像的 FAT 卷标判据 / p70 配方顺序）与 `../scripts/uefi-r76r77-syncheck.sh`（从 R54→R68 重建基座 + 打 R76/R77 + `clang -fsyntax-only -Wall -Wextra`） |
+| 正文 | `../../../reports/uefi-logfs-selfblind-fix-20261226.md` |
 
 ## 0a. 2026-11-10 晚新增：**pc1「干净世代」**（去掉 debug 输出与人为停留）+ **R72 loader 菜单修复**
 

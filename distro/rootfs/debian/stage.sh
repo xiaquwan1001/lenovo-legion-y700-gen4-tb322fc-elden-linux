@@ -166,6 +166,38 @@ if [ "$MODE" != check ]; then
 	done
 	ok "启动前置 hook: $nhook 个 → /usr/local/libexec/elden/"
 
+	# 4b/6b 停止 hook（ExecStop 的目标文件，如 greetd.stop）
+	# 2026-12-26 修复：此前只安装 hooks/*.pre，导致 render.py 渲染的
+	# ExecStop=-/usr/local/libexec/elden/greetd.stop 实际是空操作（文件不存在），
+	# greetd 只能靠 TimeoutStopSec=5 兜底（实测仍是 Failed with result 'timeout'）。
+	# 与 *.pre 同理：片段可能无 shebang，安装时补齐；有 shebang 则原样保留。
+	nstop=0
+	for h in "$HOOKS"/*.stop; do
+		[ -f "$h" ] || continue
+		dest="$STAGE/usr/local/libexec/elden/$(basename "$h")"
+		mkdir -p "$(dirname "$dest")"
+		if head -n1 "$h" | grep -q '^#!'; then
+			cat "$h" > "$dest"
+		else
+			{ echo '#!/bin/sh'; cat "$h"; } > "$dest"
+		fi
+		chmod 755 "$dest"
+		nstop=$((nstop+1))
+	done
+	ok "停止 hook: $nstop 个 → /usr/local/libexec/elden/"
+
+	# 4b/6c 关机停等上限（2026-12-26 从 12-08 设备侧修法回收到可重建打包链）：
+	# gnome-session-init-worker 不响应 SIGTERM ⇒ session-c1.scope 默认卡 DefaultTimeoutStopSec=90s。
+	# 三个 drop-in 一起装：system 默认 15s + user 默认 15s + user@ 服务上限 20s（Debian 包内是 120s）。
+	for _f in /etc/systemd/system.conf.d/99-elden-timeout.conf \
+	          /etc/systemd/user.conf.d/99-elden-timeout.conf \
+	          /etc/systemd/system/user@.service.d/99-elden-faststop.conf; do
+		[ -f "$STAGE$_f" ] || bad "缺关机超时配置 $_f（MANIFEST 未铺出？）"
+	done
+	grep -q '^DefaultTimeoutStopSec=15s$' "$STAGE/etc/systemd/system.conf.d/99-elden-timeout.conf" \
+		&& ok "关机超时上限：system DefaultTimeoutStopSec=15s" \
+		|| bad "system.conf.d 缺 DefaultTimeoutStopSec=15s（或行内注释让解析回落 90s）"
+
 	# 4c/6 Debian 专属覆盖：greetd 的 greeter 与 appliance 模式冲突
 	# 为什么：Debian 包 `greetd-phrog` 装了
 	#   /usr/lib/systemd/system/greetd.service.d/phrog.conf
@@ -444,9 +476,9 @@ for u in "$STAGE"/usr/lib/systemd/system/*.service; do
 		bad "D2 $b 引用不存在的可执行文件: $path"
 	done
 done
-for h in "$STAGE"/usr/local/libexec/elden/*.pre; do
+for h in "$STAGE"/usr/local/libexec/elden/*.pre "$STAGE"/usr/local/libexec/elden/*.stop; do
 	[ -f "$h" ] || continue
-	head -n1 "$h" | grep -q '^#!' || bad "D2 $(basename "$h") 没有 shebang（ExecStartPre 会 203/EXEC）"
+	head -n1 "$h" | grep -q '^#!' || bad "D2 $(basename "$h") 没有 shebang（Exec*Pre/Stop 会 203/EXEC）"
 done
 ok "D2 单元引用的可执行文件均已解析（overlay ∪ PKGROOT），hook 均带 shebang"
 grep -q "hexagonrpcd_extra=-s" "$STAGE/etc/systemd/system/hexagonrpcd.service.d/elden.conf" \
