@@ -1,0 +1,5 @@
+start_utc=20261226T134549Z target_bin_sha=d67e1875d7828df7b873e0a3bea8e672b52a590bd1ba1ef2ce60f210f97877d4 stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e cases= F0 F1 F2 F3 F4 F7 F8 out=/home/xuqianhui/y700-elden/phosh/reports/artifacts/phosh-2018-fixture-host-20261226T134549Z dry_run=1 no_deploy=0
+dry_run=1 cases= F0 F1 F2 F3 F4 F7 F8 bin_sha=d67e1875d7828df7b873e0a3bea8e672b52a590bd1ba1ef2ce60f210f97877d4 out=/home/xuqianhui/y700-elden/phosh/reports/artifacts/phosh-2018-fixture-host-20261226T134549Z
+RESULT=DRY_RUN
+RESULT=DRY_RUN
+RESULT=FAIL

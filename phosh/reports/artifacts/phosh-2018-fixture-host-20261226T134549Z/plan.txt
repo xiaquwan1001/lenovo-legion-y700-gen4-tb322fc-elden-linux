@@ -1,0 +1,72 @@
+# phosh-2018-fixture.sh --dry-run 计划（不连设备）
+ts_utc=20261226T134549Z
+bin=device/out/phosh-2018-rework-20261226/phosh-2018-rework-9889e244
+bin_sha=d67e1875d7828df7b873e0a3bea8e672b52a590bd1ba1ef2ce60f210f97877d4
+stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+cases= F0 F1 F2 F3 F4 F7 F8
+out=/home/xuqianhui/y700-elden/phosh/reports/artifacts/phosh-2018-fixture-host-20261226T134549Z
+no_deploy=0
+
+== F0 前置/基线（只读）==
+device-ctl who                                        # 必须含「在线（Linux）」
+device-ctl ssh sha256sum /usr/libexec/phosh           # 须 = STOCK_SHA 或 BIN_SHA，否则拒绝继续
+device-ctl ssh ps -eo comm | grep -cx phosh
+device-ctl ssh systemctl is-active greetd
+device-ctl ssh dpkg-divert --list | grep -c elden-phosh-override
+device-ctl ssh apt-mark showhold
+device-ctl ssh setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/home/xuqianhui1001 XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus gsettings get org.gnome.settings-daemon.peripherals.touchscreen orientation-lock   # 记 ORIG_LOCK（在线会话总线）
+device-ctl ssh setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/home/xuqianhui1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus wlr-randr --output DSI-1      # Transform/Scale
+
+== F1 部署+置档 ==
+device-ctl put device/out/phosh-2018-rework-20261226/phosh-2018-rework-9889e244 /tmp/phosh-2018-bin --mode 755
+device-ctl put /home/xuqianhui/y700-elden/phosh/shell/phosh-2018/scripts/phosh-2018-state-ctl.sh /tmp/phosh-2018-state-ctl.sh --mode 755
+device-ctl put /home/xuqianhui/y700-elden/phosh/scripts/phosh-install.sh /tmp/phosh-install.sh --mode 755        # --no-deploy 时跳过 install
+device-ctl ssh sh /tmp/phosh-install.sh --install /tmp/phosh-2018-bin
+device-ctl put <临时 .phoshdebug> /home/xuqianhui1001/.phoshdebug --mode 644 --owner 1001:1001
+device-ctl ssh systemctl restart greetd
+轮询 ≤80 s：phosh pid 唯一且 != 旧 pid、/proc/<pid>/exe sha == d67e1875d7828df7b873e0a3bea8e672b52a590bd1ba1ef2ce60f210f97877d4、G_MESSAGES_DEBUG=all 在 environ
+device-ctl ssh setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/home/xuqianhui1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus wtype -k space               # 解锁；journal Removing PHOSH_STATE_LOCKED|Shell state changed: 0
+device-ctl ssh setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/home/xuqianhui1001 XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus gsettings set org.gnome.settings-daemon.peripherals.touchscreen orientation-lock false
+device-ctl ssh sh /tmp/phosh-2018-state-ctl.sh set-mode 2
+device-ctl ssh setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/home/xuqianhui1001 XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus wlr-randr --output DSI-1 --transform 270
+device-ctl ssh sh /tmp/phosh-2018-state-ctl.sh state               # 断言 mode=2 claimed=1 inhibited=0 blanked=0 shell=0 SUGG=(null) BUTTON=0
+
+== F2 四方向注入（SensorProxy 替身，L1）==
+/home/xuqianhui/y700-elden/sensors-userspace/scripts/sensorproxy-mock.sh up                          # 停 iio-sensor-proxy → 起替身（须在 F1 重启 greetd 之前）
+/home/xuqianhui/y700-elden/sensors-userspace/scripts/sensorproxy-mock.sh emit left-up; printf 'orient=left-up, delay_ms=150' > /tmp/sensorproxy-mock/ctl.fifo   # 每个方向 ≥2 次，含一次慢发
+等 ≤5 s：state SUGG orient=<orient> + BUTTON transform=1|2|3；journal 
+等 ≤8 s expire：SUGG=(null)/BUTTON=0 + journal 
+阴性①：不注入 6 s 窗口无 suggestion 行
+阴性②：emit normal / undefined → SUGG=(null)/BUTTON=0、无 suggestion 行
+阴性③：orientation-lock=true → claimed=0、无建议；解锁后 claimed=1
+
+== F3 300 ms / 5 s 时序（L1）==
+reset-sugg → /home/xuqianhui/y700-elden/sensors-userspace/scripts/sensorproxy-mock.sh emit left-up → 取 /tmp/sensorproxy-mock/emit.log 末行 epoch= 与 journal short-unix  行时间戳差
+判据：appear_delay ≤500 ms（>500 记 WARN）；expire_delay ≈5 s（4.0–6.5 s）；SUGG=(null)/BUTTON=0/journal none
+阴性：不注入 6 s 窗口无 suggestion 行
+
+== F4 真实 tap 接受（L1，uinput → libinput → phoc → GTK）==
+对 N=1/2/3（left-up/bottom-up/right-up）：reset-sugg → transform 270 → grab pre → emit → 等 BUTTON=N
+ → grab post → PNG diff 找按钮 bbox → PNG/scale = 逻辑坐标 → device-ctl tap
+判据：journal  +  + wlr-randr Transform: 90|180|270 + BUTTON=0
+阴性：空白点（无建议时点按钮位置）/ 错误方向（left-up 建议下点 right-up 按钮位置）/ 无建议点击 → 均不 accepted
+
+== F7 进程/日志纪律 ==
+device-ctl ssh ps -eo comm | grep -cx phosh          # 须 1
+device-ctl ssh journalctl -b --since @$START_EPOCH | grep -E 'phosh\[[0-9]+\]' > journal.txt
+计数：CRITICAL / assertion / Failed to claim accelerometer / Ignoring stale claim result 均须 0
+device-ctl ssh coredumpctl list --since @$START_EPOCH | grep -c phosh   # 须 0
+
+== F8 恢复读回（9 项）==
+先 restore_device（撤件 / divert / unhold / rm .phoshdebug / unset G_MESSAGES_DEBUG / restart greetd
+ / 在线会话总线写回 orientation-lock=${ORIG_LOCK}）
+1) sha256sum /usr/libexec/phosh == 8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+2) ps -eo comm | grep -cx phosh == 1（轮询 ≤60 s）
+3) systemctl is-active greetd == active
+4) dpkg-divert --list | grep -c elden-phosh-override == 0
+5) apt-mark showhold：无 phosh 且仍含 iio-sensor-proxy / libssc-bin / libssc2
+6) gsettings get … orientation-lock == 原值（在线会话总线）
+7) wlr-randr：Transform: 270 + Scale 行在
+8) /tmp/{/tmp/phosh-2018-bin,/tmp/phosh-2018-state-ctl.sh,/tmp/phosh-install.sh} 与 /home/xuqianhui1001/.phoshdebug 均不在、phosh environ 无 G_MESSAGES_DEBUG
+9) systemctl is-active iio-sensor-proxy == active 且 HasAccelerometer == b true
+

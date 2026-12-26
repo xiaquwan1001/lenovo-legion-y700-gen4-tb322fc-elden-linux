@@ -1,0 +1,7 @@
+phosh_pids=1
+journal_critical=0
+journal_assertion=0
+journal_failed_claim=0
+journal_ignoring_stale_claim=0
+coredump_phosh=0
+journal_lines=1657

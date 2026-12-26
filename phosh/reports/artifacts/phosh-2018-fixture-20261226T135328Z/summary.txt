@@ -1,0 +1,43 @@
+start_utc=20261226T135328Z target_bin_sha=d67e1875d7828df7b873e0a3bea8e672b52a590bd1ba1ef2ce60f210f97877d4 stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e cases= F0 F1 F2 F3 F4 F7 F8 out=/home/xuqianhui/y700-elden/phosh/reports/artifacts/phosh-2018-fixture-20261226T135328Z dry_run=0 no_deploy=0
+== F0 前置/基线（只读）==
+pre_phosh_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e bin_sha=d67e1875d7828df7b873e0a3bea8e672b52a590bd1ba1ef2ce60f210f97877d4
+pre_pids=1 greetd=active divert=0 orientation_lock=true
+pre_  Transform: 270
+pre_  Scale: 3.199219
+f0=PASS
+== F1 部署+置档 ==
+mock_up=OK
+new_phosh_pid=175771 old=165389 exe_sha=d67e1875d7828df7b873e0a3bea8e672b52a590bd1ba1ef2ce60f210f97877d4
+debug_env=OK
+unlock_via_wtype=0
+orientation_lock_now=false
+[lock] acquired（1 pid=2632913）
+[Inferior 1 (process 175771) detached]
+[lock] acquired（1 pid=2632934）
+set_mode_log=MISSING
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=(null)
+BUTTON transform=0
+baseline_vals mode=2 claimed=1 inhibited=0 blanked=0 shell=0 sugg=(null) button=0 pids=1
+baseline=PASS
+f1=PASS
+== F2 四方向注入（SensorProxy 替身，L1）==
+f2=PASS
+== F3 300 ms / 5 s 时序（L1）==
+f3=PASS appear_ms=300.5 expire_ms=5001.3
+== F4 真实 tap 接受（L1，uinput → libinput → phoc → GTK）==
+f4=FAIL
+== F7 进程/日志纪律 ==
+phosh_pids=1
+journal_critical=0
+journal_assertion=0
+journal_failed_claim=0
+journal_ignoring_stale_claim=0
+coredump_phosh=0
+journal_lines=1525
+f7=PASS
+== F8 恢复读回（9 项）==
+orientation_lock_restored=true (original=true)
+f8=PASS restore_verification=9/9
+cases= F0 F1 F2 F3 F4 F7 F8 result=FAIL
+RESULT=FAIL

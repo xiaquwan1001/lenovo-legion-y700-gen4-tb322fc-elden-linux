@@ -1,0 +1,12 @@
+when_utc=20261226T135328Z
+phosh_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+phosh_pids=1
+greetd=active
+divert_elden_phosh_override=0
+orientation_lock=true
+wlr_  Transform: 270
+wlr_  Scale: 3.199219
+-- apt-mark showhold --
+iio-sensor-proxy
+libssc-bin
+libssc2
