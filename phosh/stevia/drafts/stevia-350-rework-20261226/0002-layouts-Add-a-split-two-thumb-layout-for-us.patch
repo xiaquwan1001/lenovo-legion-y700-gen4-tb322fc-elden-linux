@@ -1,0 +1,765 @@
+From 1e2295deb271e39fea6b7b992ce114414aed5c5b Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:53:53 +0800
+Subject: [PATCH 2/2] layouts: Add a split (two thumb) layout for us
+
+Add a wide variant of the us layout that places the keys in a left and
+a right cluster. Each row is a regular layout row: the keys left and
+right of an expandable spacer, so no split specific code is needed. The
+declared width leaves room for the spacer to push the clusters to the
+edges and the half key spacers in the second row stagger it.
+
+Layout files that aren't backed by an xkb keymap (like this one) are
+loaded directly by the input surface and the layout test helper, while
+the layout is still offered as a (Split) variant next to its base
+layout.
+
+Closes: https://gitlab.gnome.org/World/Phosh/stevia/-/issues/72
+Assisted-by: pi coding agent (LLM)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/layouts/meson.build             |   1 +
+ src/layouts/us-split.json           | 211 +++++++++++++++++++
+ src/phosh-osk-stevia.gresources.xml |   1 +
+ src/pos-input-surface.c             |  76 ++++++-
+ src/pos-osk-widget.c                |   5 +-
+ tests/meson.build                   |   1 +
+ tests/test-load-layouts.c           |  20 +-
+ tests/test-osk-split-layout.c       | 304 ++++++++++++++++++++++++++++
+ 8 files changed, 603 insertions(+), 16 deletions(-)
+ create mode 100644 src/layouts/us-split.json
+ create mode 100644 tests/test-osk-split-layout.c
+
+diff --git a/src/layouts/meson.build b/src/layouts/meson.build
+index 75a8f67..3a87818 100644
+--- a/src/layouts/meson.build
++++ b/src/layouts/meson.build
+@@ -55,6 +55,7 @@ layouts = [
+   'tr.json',
+   'ua.json',
+   'us.json',
++  'us-split.json',
+   'us+colemak.json',
+   'us+dvorak.json',
+   'us+workman.json',
+diff --git a/src/layouts/us-split.json b/src/layouts/us-split.json
+new file mode 100644
+index 0000000..9de03b7
+--- /dev/null
++++ b/src/layouts/us-split.json
+@@ -0,0 +1,211 @@
++{
++  "name": "English United States (Split)",
++  "locale": "en-US",
++  "width": 17,
++  "levels": [
++    {
++      "level": "",
++      "mode": "default",
++      "rows": [
++        [
++          ["q"],
++          ["w"],
++          ["e", "è", "é", "ê", "ë", "ē"],
++          ["r"],
++          ["t"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["y"],
++          ["u", "û", "ü", "ù", "ú", "ū"],
++          ["i", "î", "ï", "í", "ī", "ì"],
++          ["o", "ô", "ö", "ò", "ó", "œ", "ø", "ō", "õ"],
++          ["p"]
++        ],
++        [
++          {"use": "spacer", "width": 0.5},
++          ["a", "à", "á", "â", "ä", "æ", "ã", "å", "ā"],
++          ["s", "ß"],
++          ["d"],
++          ["f"],
++          ["g"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["h"],
++          ["j"],
++          ["k"],
++          ["l"],
++          {"use": "spacer", "width": 0.5}
++        ],
++        [
++          ["z"],
++          ["x"],
++          ["c", "ç"],
++          ["v"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["b"],
++          ["n", "ñ"],
++          ["m"]
++        ],
++        [
++          [","],
++          [" "],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          [" "],
++          [".", "#", "!", ",", "?", "-", ":", "'", "@"]
++        ]
++      ]
++    },
++    {
++      "level": "shift",
++      "mode": "latched",
++      "rows": [
++        [
++          ["Q"],
++          ["W"],
++          ["E", "È", "É", "Ê", "Ë", "Ē"],
++          ["R"],
++          ["T"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["Y"],
++          ["U", "Û", "Ü", "Ù", "Ú", "Ū"],
++          ["I", "Î", "Ï", "Í", "Ī", "Ì"],
++          ["O", "Ô", "Ö", "Ò", "Ó", "Œ", "Ø", "Ō", "Õ"],
++          ["P"]
++        ],
++        [
++          {"use": "spacer", "width": 0.5},
++          ["A", "À", "Á", "Â", "Ä", "Æ", "Ã", "Å", "Ā"],
++          ["S", "ẞ", "SS"],
++          ["D"],
++          ["F"],
++          ["G"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["H"],
++          ["J"],
++          ["K"],
++          ["L"],
++          {"use": "spacer", "width": 0.5}
++        ],
++        [
++          ["Z"],
++          ["X"],
++          ["C", "Ç"],
++          ["V"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["B"],
++          ["N", "Ñ"],
++          ["M"]
++        ],
++        [
++          [","],
++          [" "],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          [" "],
++          [".", "#", "!", ",", "?", "-", ":", "'", "@"]
++        ]
++      ]
++    },
++    {
++      "level": "opt",
++      "mode": "locked",
++      "rows": [
++        [
++          ["1", "¹", "½", "⅓", "¼", "⅛"],
++          ["2", "²", "⅔"],
++          ["3", "³", "¾", "⅜"],
++          ["4", "⁴"],
++          ["5", "⅝"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["6"],
++          ["7", "⅞"],
++          ["8"],
++          ["9"],
++          ["0", "ⁿ", "∅"]
++        ],
++        [
++          {"use": "spacer", "width": 0.5},
++          ["@"],
++          ["#"],
++          ["$", "¢", "£", "€", "¥", "₱"],
++          ["%", "‰"],
++          ["&"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["-", "_", "–", "—", "·"],
++          ["+", "±"],
++          ["(", "<", "{", "["],
++          [")", ">", "}", "]"],
++          {"use": "spacer", "width": 0.5}
++        ],
++        [
++          ["*", "†", "‡", "★"],
++          ["\"", "“", "”", "«", "»"],
++          ["'", "‘", "’", "‹", "›"],
++          [":"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          [";"],
++          ["!", "¡"],
++          ["?", "¿"]
++        ],
++        [
++          ["_"],
++          ["/"],
++          [" "],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          [" "],
++          [","],
++          [".", "…"]
++        ]
++      ]
++    },
++    {
++      "level": "opt+shift",
++      "mode": "locked",
++      "rows": [
++        [
++          ["~"],
++          ["`"],
++          ["|"],
++          ["•", "♪", "♥", "♠", "♦", "♣"],
++          ["√"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["Π", "π"],
++          ["÷"],
++          ["×"],
++          ["¶", "§"],
++          ["∆"]
++        ],
++        [
++          {"use": "spacer", "width": 0.5},
++          ["£"],
++          ["¢"],
++          ["€"],
++          ["¥"],
++          ["^", "↑", "↓", "←", "→"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["°", "′", "″"],
++          ["=", "≠", "≈", "∞"],
++          ["{"],
++          ["}"],
++          {"use": "spacer", "width": 0.5}
++        ],
++        [
++          ["\\"],
++          ["©"],
++          ["®"],
++          ["™"],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          ["℅"],
++          ["["],
++          ["]"]
++        ],
++        [
++          ["<", "‹", "≤", "«"],
++          [">", "›", "≥", "»"],
++          [" "],
++          {"use": "spacer", "expand": true, "width": 1.0},
++          [" "],
++          [","],
++          [".", "…"]
++        ]
++      ]
++    }
++  ]
++}
+diff --git a/src/phosh-osk-stevia.gresources.xml b/src/phosh-osk-stevia.gresources.xml
+index 96d85ee..e0edbbd 100644
+--- a/src/phosh-osk-stevia.gresources.xml
++++ b/src/phosh-osk-stevia.gresources.xml
+@@ -68,6 +68,7 @@
+     <file preprocess="json-stripblanks">layouts/tr.json</file>
+     <file preprocess="json-stripblanks">layouts/ua.json</file>
+     <file preprocess="json-stripblanks">layouts/us.json</file>
++    <file preprocess="json-stripblanks">layouts/us-split.json</file>
+     <file preprocess="json-stripblanks">layouts/us+colemak.json</file>
+     <file preprocess="json-stripblanks">layouts/us+dvorak.json</file>
+     <file preprocess="json-stripblanks">layouts/us+workman.json</file>
+diff --git a/src/pos-input-surface.c b/src/pos-input-surface.c
+index 78a33a3..91868b4 100644
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -2122,10 +2122,57 @@ build_xkb_layout_name (PosInputSurface *self, const char *layout_id)
+ }
+ 
+ 
++static char *
++split_osk_name (const char *name)
++{
++  return g_strdup_printf ("%s:split", name);
++}
++
++
++/*
++ * insert_xkb_split_layout:
++ *
++ * Add the split (two thumb) variant of a layout if the layout ships one
++ * (e.g. `us-split.json`). It keeps the keymap (`layout_id`) of the plain
++ * layout so only the keyboard geometry differs.
++ */
++static void
++insert_xkb_split_layout (PosInputSurface *self,
++                         const char      *name,
++                         const char      *layout_id,
++                         const char      *display_name,
++                         const char      *layout)
++{
++  g_autofree char *split_layout = NULL;
++  g_autofree char *split_path = NULL;
++  g_autofree char *split_name = NULL;
++  g_autofree char *split_display = NULL;
++  g_autoptr (GBytes) data = NULL;
++  PosOskWidget *osk_widget;
++
++  split_layout = g_strdup_printf ("%s-split", layout);
++  split_path = g_strdup_printf ("/mobi/phosh/stevia/layouts/%s.json", split_layout);
++  data = g_resources_lookup_data (split_path, G_RESOURCE_LOOKUP_FLAGS_NONE, NULL);
++  if (data == NULL)
++    return;
++
++  split_name = split_osk_name (name);
++  /* Translators: %s is the name of a keyboard layout */
++  split_display = g_strdup_printf (_("%s (Split)"), display_name);
++
++  osk_widget = insert_osk (self, split_name, layout_id, split_display, split_layout, NULL, NULL);
++  if (osk_widget == NULL)
++    return;
++
++  g_debug ("Added split variant '%s' of layout '%s'", split_name, layout_id);
++}
++
++
+ static PosOskWidget *
+ insert_xkb_layout (PosInputSurface *self, const char *type, const char *layout_id)
+ {
+   g_autofree char *name = NULL;
++  PosOskWidget *osk_widget;
+   const char *layout = NULL;
+   const char *variant = NULL;
+   const char *display_name = NULL;
+@@ -2135,21 +2182,27 @@ insert_xkb_layout (PosInputSurface *self, const char *type, const char *layout_i
+     return NULL;
+   }
+ 
+-  name = build_xkb_layout_name (self, layout_id);
+-  if (name == NULL)
+-    return NULL;
+-
+   if (!gnome_xkb_info_get_layout_info (self->xkbinfo,
+                                        layout_id,
+                                        &display_name,
+                                        NULL,
+                                        &layout,
+                                        &variant)) {
+-    g_warning ("Failed to get layout info for %s", layout_id);
+-    return NULL;
++    /* Layout files that aren't backed by an xkb keymap (e.g. geometry
++     * variants like `us-split`) are loaded directly */
++    g_debug ("No xkb layout info for %s, loading the layout file directly", layout_id);
++    return insert_osk (self, layout_id, layout_id, NULL, layout_id, NULL, NULL);
+   }
+ 
+-  return insert_osk (self, name, layout_id, display_name, layout, variant, NULL);
++  name = build_xkb_layout_name (self, layout_id);
++  if (name == NULL)
++    return NULL;
++
++  osk_widget = insert_osk (self, name, layout_id, display_name, layout, variant, NULL);
++  if (osk_widget)
++    insert_xkb_split_layout (self, name, layout_id, display_name, layout);
++
++  return osk_widget;
+ }
+ 
+ 
+@@ -2247,8 +2300,13 @@ on_input_setting_changed (PosInputSurface *self, const char *key, GSettings *set
+   }
+ 
+   /* If nothing is left add a default */
+-  if (self->osks->len == 0)
+-    insert_osk (self, "us", "us", "English (USA)", "us", NULL, NULL);
++  if (self->osks->len == 0) {
++    PosOskWidget *osk_widget;
++
++    osk_widget = insert_osk (self, "us", "us", "English (USA)", "us", NULL, NULL);
++    if (osk_widget)
++      insert_xkb_split_layout (self, "us", "us", "English (USA)", "us");
++  }
+ 
+   set_keymap (self);
+ }
+diff --git a/src/pos-osk-widget.c b/src/pos-osk-widget.c
+index 21c9a69..f4dd8ad 100644
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -776,6 +776,9 @@ parse_layout (PosOskWidget *self, const char *json, gsize size)
+     return FALSE;
+   }
+   self->layout.name = g_strdup (name);
++  /* Fall back to the layout's name when no display name was given */
++  if (self->display_name == NULL)
++    self->display_name = g_strdup (name);
+ 
+   if (json_object_has_member (keyboard, "width"))
+     self->layout.width = json_object_get_double_member (keyboard, "width");
+@@ -2008,7 +2011,7 @@ parse_lang (PosOskWidget *self, const char *layout, const char *variant)
+  *  e.g. in the case of terminal where we use a `terminal` layout but an xkb keymap `us`.
+  *  The widget should treat this as opaque value.
+  * @display_name: The display name. Should be used when displaying layout information
+- *    to the user. (E.g. 'English (US)')
++ *    to the user. (E.g. 'English (US)'). If %NULL the layout's `name` field is used.
+  * @layout: The name of the layout. to set e.g. `jp`, `de`, 'terminal'
+  * @variant:(nullable): The layout variant to set , e.g. `ch`
+  * @err: The error location
+diff --git a/tests/meson.build b/tests/meson.build
+index 19a5752..0aba0f3 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -29,6 +29,7 @@ tests = [
+   'input-surface',
+   'load-layouts',
+   'osk-widget',
++  'osk-split-layout',
+   'size-manager',
+   'vk-driver',
+ ]
+diff --git a/tests/test-load-layouts.c b/tests/test-load-layouts.c
+index ba04d0c..027cbbd 100644
+--- a/tests/test-load-layouts.c
++++ b/tests/test-load-layouts.c
+@@ -54,12 +54,20 @@ test_load_layouts (void)
+     g_test_message ("Loading layout %s", layout_id);
+ 
+     if (g_strcmp0 (names[i], "terminal.json")) {
+-      g_assert_true (gnome_xkb_info_get_layout_info (xkbinfo,
+-                                                     layout_id,
+-                                                     NULL,
+-                                                     NULL,
+-                                                     &layout,
+-                                                     &variant));
++      gboolean has_xkb_layout;
++
++      has_xkb_layout = gnome_xkb_info_get_layout_info (xkbinfo,
++                                                       layout_id,
++                                                       NULL,
++                                                       NULL,
++                                                       &layout,
++                                                       &variant);
++      /* Layouts without an xkb keymap (e.g. geometry variants like `us-split`)
++       * load their layout file directly */
++      if (!has_xkb_layout) {
++        layout = layout_id;
++        variant = NULL;
++      }
+       pos_osk_widget_set_layout (osk_widget,
+                                  "doesnotmatter",
+                                  layout_id,
+diff --git a/tests/test-osk-split-layout.c b/tests/test-osk-split-layout.c
+new file mode 100644
+index 0000000..c28d3b3
+--- /dev/null
++++ b/tests/test-osk-split-layout.c
+@@ -0,0 +1,304 @@
++/*
++ * Copyright (C) 2025 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#include "pos-osk-widget.c"
++
++#include "pos-main.h"
++
++#include <glib.h>
++
++#define SURFACE_WIDTH  1200
++#define SURFACE_HEIGHT 240
++/* Width (in key units) declared by src/layouts/us-split.json */
++#define SPLIT_LAYOUT_WIDTH 17.0
++
++
++static void
++allocate_osk (PosOskWidget *widget, int width, int height)
++{
++  GdkRectangle allocation = { 0, 0, width, height };
++
++  gtk_widget_show (GTK_WIDGET (widget));
++  pos_osk_widget_size_allocate (GTK_WIDGET (widget), &allocation);
++}
++
++
++static PosOskWidget *
++create_widget_for_layout (const char *layout, const char *layout_id)
++{
++  g_autoptr (GError) err = NULL;
++  g_autofree char *name = g_strdup_printf ("xkb:%s", layout);
++  PosOskWidget *widget = pos_osk_widget_new (PHOSH_OSK_FEATURE_DEFAULT);
++  gboolean success;
++
++  success = pos_osk_widget_set_layout (widget, name, layout_id,
++                                       "English (US) (Split)", layout, NULL, &err);
++  g_assert_no_error (err);
++  g_assert_true (success);
++
++  return g_object_ref_sink (widget);
++}
++
++
++static gint
++compare_boxes (gconstpointer a, gconstpointer b)
++{
++  const GdkRectangle *box_a = a;
++  const GdkRectangle *box_b = b;
++
++  return box_a->x - box_b->x;
++}
++
++
++static void
++test_split_layout_geometry (void)
++{
++  g_autoptr (PosOskWidget) widget = NULL;
++  double key_width = SURFACE_WIDTH / SPLIT_LAYOUT_WIDTH;
++  double eps = 0.01;
++
++  widget = create_widget_for_layout ("us-split", "us");
++  allocate_osk (widget, SURFACE_WIDTH, SURFACE_HEIGHT);
++
++  for (int l = 0; l <= POS_OSK_WIDGET_LAST_LAYER; l++) {
++    PosOskWidgetKeyboardLayer *layer = pos_osk_widget_get_keyboard_layer (widget, l);
++
++    /* The layout's declared width is used even though no row is that wide */
++    g_assert_cmpfloat_with_epsilon (layer->width, SPLIT_LAYOUT_WIDTH, eps);
++    g_assert_cmpuint (layer->n_rows, ==, 4);
++    g_assert_cmpfloat_with_epsilon (layer->key_width, key_width, eps);
++
++    for (int r = 0; r < layer->n_rows; r++) {
++      PosOskWidgetRow *row = pos_osk_widget_get_layer_row (widget, l, r);
++      g_autoptr (GArray) boxes = g_array_new (FALSE, FALSE, sizeof (GdkRectangle));
++      PosOskKey *spring = NULL;
++
++      g_assert_cmpuint (row->keys->len, >, 0);
++
++      for (guint k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++        PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++        const GdkRectangle *box = pos_osk_key_get_box (key);
++
++        g_assert_cmpint (box->width, >, 0);
++        g_assert_cmpint (box->height, >, 0);
++        g_assert_cmpfloat_with_epsilon (box->width,
++                                        pos_osk_key_get_width (key) * key_width, 1.5);
++
++        if (pos_osk_key_get_use (key) != POS_OSK_KEY_USE_SPACER) {
++          g_array_append_val (boxes, *box);
++          continue;
++        }
++        g_assert_null (pos_osk_key_get_symbol (key));
++        if (!pos_osk_key_get_expand (key))
++          continue;
++        /* A row has exactly one spring */
++        g_assert_null (spring);
++        spring = key;
++      }
++      g_assert_nonnull (spring);
++      g_assert_cmpfloat (pos_osk_key_get_width (spring), >, 3.0);
++      g_array_sort (boxes, compare_boxes);
++
++      /* The keys stay within the surface and don't overlap */
++      for (guint i = 0; i < boxes->len; i++) {
++        GdkRectangle *box = &g_array_index (boxes, GdkRectangle, i);
++
++        g_assert_cmpfloat (box->x, >=, -1.5);
++        g_assert_cmpfloat (box->x + box->width, <=, SURFACE_WIDTH + 1.5);
++        if (i > 0) {
++          GdkRectangle *prev = &g_array_index (boxes, GdkRectangle, i - 1);
++
++          g_assert_cmpfloat (box->x, >=, prev->x + prev->width - 1.5);
++        }
++      }
++
++      /* Row 1 is staggered inwards by half a key, the other rows are flush */
++      if (r == 1) {
++        g_assert_cmpfloat_with_epsilon (g_array_index (boxes, GdkRectangle, 0).x,
++                                        0.5 * key_width, 1.5);
++      } else {
++        g_assert_cmpfloat_with_epsilon (g_array_index (boxes, GdkRectangle, 0).x, 0.0, 1.5);
++      }
++      {
++        GdkRectangle *last = &g_array_index (boxes, GdkRectangle, boxes->len - 1);
++        double expected_end = r == 1 ? SURFACE_WIDTH - 0.5 * key_width : SURFACE_WIDTH;
++
++        g_assert_cmpfloat_with_epsilon (last->x + last->width, expected_end, 1.5);
++      }
++    }
++  }
++}
++
++
++static void
++test_split_layout_spring (void)
++{
++  g_autoptr (PosOskWidget) widget = NULL;
++  PosOskWidgetKeyboardLayer *layer;
++  PosOskWidgetRow *row;
++  PosOskKey *spring = NULL;
++  g_autoptr (GArray) spaces = g_array_new (FALSE, FALSE, sizeof (double));
++  double spring_width = -1.0;
++
++  widget = create_widget_for_layout ("us-split", "us");
++  allocate_osk (widget, SURFACE_WIDTH, SURFACE_HEIGHT);
++
++  layer = pos_osk_widget_get_keyboard_layer (widget, POS_OSK_WIDGET_LAYER_NORMAL);
++  row = pos_osk_widget_get_layer_row (widget, POS_OSK_WIDGET_LAYER_NORMAL, 3);
++
++  /* The space bars keep their width, the spring takes the free space */
++  for (guint k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++    PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++
++    if (pos_osk_key_get_use (key) == POS_OSK_KEY_USE_SPACER) {
++      spring = key;
++      spring_width = pos_osk_key_get_width (key);
++      continue;
++    }
++    if (g_strcmp0 (pos_osk_key_get_symbol (key), " ") == 0) {
++      double width = pos_osk_key_get_width (key);
++
++      g_array_append_val (spaces, width);
++    }
++  }
++
++  g_assert_nonnull (spring);
++  g_assert_cmpuint (spaces->len, ==, 2);
++  g_assert_cmpfloat_with_epsilon (g_array_index (spaces, double, 0), 2.0, 0.01);
++  g_assert_cmpfloat_with_epsilon (g_array_index (spaces, double, 1), 2.0, 0.01);
++  g_assert_cmpfloat_with_epsilon (spring_width, SPLIT_LAYOUT_WIDTH - 10.0, 0.01);
++  g_assert_cmpfloat_with_epsilon (layer->width, SPLIT_LAYOUT_WIDTH, 0.01);
++
++  /* The spacer has no symbol, so it can't truncate the widget's symbol list */
++  g_assert_null (pos_osk_key_get_symbol (spring));
++  g_assert_nonnull (pos_osk_widget_get_symbols (widget));
++}
++
++
++static void
++test_split_layout_spacer_not_pressable (void)
++{
++  g_autoptr (PosOskWidget) widget = NULL;
++  double key_width = SURFACE_WIDTH / SPLIT_LAYOUT_WIDTH;
++  double key_height = SURFACE_HEIGHT / 4.0;
++  PosOskKey *key = NULL;
++
++  widget = create_widget_for_layout ("us-split", "us");
++  allocate_osk (widget, SURFACE_WIDTH, SURFACE_HEIGHT);
++  pos_osk_widget_set_layer (widget, POS_OSK_WIDGET_LAYER_NORMAL);
++
++  /* Center of the spring in row 0 (between 't' and 'y') */
++  g_assert_null (pos_osk_widget_locate_key (widget, 8.5 * key_width, 0.5 * key_height));
++
++  /* Center of the stagger spacer in row 1 (left of 'a') */
++  g_assert_null (pos_osk_widget_locate_key (widget, 0.25 * key_width, 1.5 * key_height));
++
++  /* Letters on either side of the spring are still pressable */
++  key = pos_osk_widget_locate_key (widget, 0.5 * key_width, 0.5 * key_height);
++  g_assert_nonnull (key);
++  g_assert_cmpstr (pos_osk_key_get_symbol (key), ==, "q");
++
++  key = pos_osk_widget_locate_key (widget, 16.5 * key_width, 0.5 * key_height);
++  g_assert_nonnull (key);
++  g_assert_cmpstr (pos_osk_key_get_symbol (key), ==, "p");
++
++  key = pos_osk_widget_locate_key (widget, 3.5 * key_width, 0.5 * key_height);
++  g_assert_nonnull (key);
++  g_assert_cmpstr (pos_osk_key_get_symbol (key), ==, "r");
++}
++
++
++static GPtrArray *
++collect_layer_symbols (PosOskWidget *widget, PosOskWidgetLayer layer)
++{
++  PosOskWidgetKeyboardLayer *osk_layer = pos_osk_widget_get_keyboard_layer (widget, layer);
++  g_autoptr (GPtrArray) symbols = g_ptr_array_new ();
++
++  for (int r = 0; r < osk_layer->n_rows; r++) {
++    PosOskWidgetRow *row = pos_osk_widget_get_layer_row (widget, layer, r);
++
++    for (guint k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++      PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++
++      if (pos_osk_key_get_use (key) == POS_OSK_KEY_USE_SPACER)
++        continue;
++      g_ptr_array_add (symbols, (gpointer)pos_osk_key_get_symbol (key));
++    }
++  }
++
++  return g_ptr_array_ref (g_steal_pointer (&symbols));
++}
++
++
++static gint
++compare_symbols (gconstpointer a, gconstpointer b)
++{
++  return g_strcmp0 (*(const char **) a, *(const char **) b);
++}
++
++
++static void
++test_split_layout_has_same_keys (void)
++{
++  g_autoptr (PosOskWidget) plain = NULL;
++  g_autoptr (PosOskWidget) split = NULL;
++
++  plain = create_widget_for_layout ("us", "us");
++  split = create_widget_for_layout ("us-split", "us");
++
++  for (int l = 0; l <= POS_OSK_WIDGET_LAST_LAYER; l++) {
++    g_autoptr (GPtrArray) plain_syms = collect_layer_symbols (plain, l);
++    g_autoptr (GPtrArray) split_syms = collect_layer_symbols (split, l);
++    guint n_spaces = 0;
++
++    /* The split layout has one space bar per thumb, all other keys match */
++    for (guint i = 0; i < plain_syms->len; i++) {
++      if (g_strcmp0 (g_ptr_array_index (plain_syms, i), " ") == 0) {
++        g_ptr_array_remove_index (plain_syms, i);
++        i--;
++        n_spaces++;
++      }
++    }
++    for (guint i = 0; i < split_syms->len; i++) {
++      if (g_strcmp0 (g_ptr_array_index (split_syms, i), " ") == 0) {
++        g_ptr_array_remove_index (split_syms, i);
++        i--;
++      }
++    }
++    g_assert_cmpuint (n_spaces, >, 0);
++
++    g_ptr_array_sort (plain_syms, compare_symbols);
++    g_ptr_array_sort (split_syms, compare_symbols);
++
++    g_assert_cmpuint (split_syms->len, ==, plain_syms->len);
++    for (guint i = 0; i < plain_syms->len; i++) {
++      g_assert_cmpstr (g_ptr_array_index (split_syms, i), ==,
++                       g_ptr_array_index (plain_syms, i));
++    }
++  }
++}
++
++
++int
++main (int argc, char *argv[])
++{
++  int ret;
++
++  gtk_test_init (&argc, &argv, NULL);
++
++  pos_init ();
++
++  g_test_add_func ("/pos/osk-split-layout/geometry", test_split_layout_geometry);
++  g_test_add_func ("/pos/osk-split-layout/spring", test_split_layout_spring);
++  g_test_add_func ("/pos/osk-split-layout/spacer-not-pressable",
++                   test_split_layout_spacer_not_pressable);
++  g_test_add_func ("/pos/osk-split-layout/same-keys", test_split_layout_has_same_keys);
++
++  ret = g_test_run ();
++
++  pos_uninit ();
++  return ret;
++}
+-- 
+2.53.0
+

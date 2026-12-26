@@ -1,0 +1,272 @@
+From e2b95db06c1fa9a2dc264e74b482255e511f4e17 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:50:52 +0800
+Subject: [PATCH 1/2] osk-widget: Support spacer keys and a keyboard width
+
+A wide layout needs blank space between its key clusters. Add a "spacer"
+key use: it takes up the width given in key units, isn't drawn and can't
+be pressed. If a spacer is marked as expandable it takes the free space
+of its row, so the keys on either side get pushed apart.
+
+This also lets a layout declare a width (in key units) that is wider
+than any of its rows, otherwise a spacer could only distribute the space
+left over by the widest row.
+
+Spacers can be narrower than one key unit so they can stagger a row and
+they're kept out of the widget's symbol list.
+
+Assisted-by: pi coding agent (LLM)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ src/pos-enums.h         |  3 +++
+ src/pos-osk-key.c       |  5 ++--
+ src/pos-osk-widget.c    | 40 +++++++++++++++++++++------
+ tests/test-osk-widget.c | 60 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 98 insertions(+), 10 deletions(-)
+
+diff --git a/src/pos-enums.h b/src/pos-enums.h
+index 34e235c..eb2a942 100644
+--- a/src/pos-enums.h
++++ b/src/pos-enums.h
+@@ -47,6 +47,8 @@ typedef enum {
+  * @POS_OSK_KEY_USE_DELETE: A key to delete text
+  * @POS_OSK_KEY_USE_TOGGLE: a key that toggles another layer
+  * @POS_OSK_KEY_USE_MENU: a key that opens a popup menu
++ * @POS_OSK_KEY_USE_SPACER: a blank key that only takes up space, e.g. to keep
++ *   the keys of a wide layout apart. It is neither drawn nor pressable.
+  *
+  * The use (purpose) of a key.
+  */
+@@ -55,6 +57,7 @@ typedef enum  {
+   POS_OSK_KEY_USE_DELETE,
+   POS_OSK_KEY_USE_TOGGLE,
+   POS_OSK_KEY_USE_MENU,
++  POS_OSK_KEY_USE_SPACER,
+ } PosOskKeyUse;
+ 
+ /**
+diff --git a/src/pos-osk-key.c b/src/pos-osk-key.c
+index e8af83c..90b262d 100644
+--- a/src/pos-osk-key.c
++++ b/src/pos-osk-key.c
+@@ -180,11 +180,12 @@ pos_osk_key_class_init (PosOskKeyClass *klass)
+   /**
+    * PosOskKey:width
+    *
+-   * Width of key in "key units" (smallest key width).
++   * Width of key in "key units" (smallest key width). A spacer can be narrower
++   * than one key unit, e.g. to stagger a row.
+    */
+   props[PROP_WIDTH] =
+     g_param_spec_double ("width", "", "",
+-                         1.0, 10.0, 1.0,
++                         0.01, 10.0, 1.0,
+                          G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
+   /**
+    * PosOskKey:symbol
+diff --git a/src/pos-osk-widget.c b/src/pos-osk-widget.c
+index 563d1d6..21c9a69 100644
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -398,6 +398,7 @@ pos_osk_widget_layout_free (PosOskWidgetLayout *layout)
+ {
+   g_clear_pointer (&layout->name, g_free);
+   g_clear_pointer (&layout->locale, g_free);
++  layout->width = 0.0;
+ 
+   for (int l = 0; l < POS_OSK_WIDGET_LAST_LAYER + 1; l++) {
+     for (int r = 0; r < layout->n_rows; r++) {
+@@ -595,7 +596,9 @@ parse_row (PosOskWidget     *self,
+     }
+ 
+     row->width += pos_osk_key_get_width (key);
+-    g_ptr_array_add (self->symbols, (gpointer)pos_osk_key_get_symbol (key));
++    /* Spacers only take up space, they aren't part of the symbols */
++    if (pos_osk_key_get_use (key) != POS_OSK_KEY_USE_SPACER)
++      g_ptr_array_add (self->symbols, (gpointer)pos_osk_key_get_symbol (key));
+     g_ptr_array_add (row->keys, g_steal_pointer (&key));
+   }
+ 
+@@ -634,7 +637,9 @@ parse_rows (PosOskWidget *self, PosOskWidgetKeyboardLayer *layer, JsonArray *row
+ 
+     max_width = MAX (row->width, max_width);
+   }
+-  layer->width = max_width;
++  /* A layout can be wider than its widest row, e.g. to leave room for the
++     keys a spacer expands into */
++  layer->width = MAX (max_width, self->layout.width);
+ 
+   /* If the row has a key that should be expanded use that one to fill
+      the maximum width */
+@@ -642,13 +647,16 @@ parse_rows (PosOskWidget *self, PosOskWidgetKeyboardLayer *layer, JsonArray *row
+     PosOskWidgetRow *row = pos_osk_widget_get_layer_row (self, l, r);
+     PosOskKey *expand_key = NULL;
+ 
+-    /* Find possible key to expand */
++    /* Find possible key to expand, preferring a spacer over e.g. the space bar */
+     for (int k = 0; k < row->keys->len; k++) {
+       PosOskKey *key = g_ptr_array_index (row->keys, k);
+ 
+-      if (pos_osk_key_get_expand (key)) {
++      if (!pos_osk_key_get_expand (key))
++        continue;
++      if (expand_key == NULL || pos_osk_key_get_use (key) == POS_OSK_KEY_USE_SPACER) {
+         expand_key = key;
+-        break;
++        if (pos_osk_key_get_use (key) == POS_OSK_KEY_USE_SPACER)
++          break;
+       }
+     }
+ 
+@@ -769,6 +777,9 @@ parse_layout (PosOskWidget *self, const char *json, gsize size)
+   }
+   self->layout.name = g_strdup (name);
+ 
++  if (json_object_has_member (keyboard, "width"))
++    self->layout.width = json_object_get_double_member (keyboard, "width");
++
+   locale = json_object_get_string_member (keyboard, "locale");
+   if (locale != NULL)
+     self->layout.locale = g_strdup (locale);
+@@ -964,6 +975,10 @@ pos_osk_widget_locate_key (PosOskWidget *self, double x, double y)
+ 
+   g_return_val_if_fail (key != NULL, NULL);
+ 
++  /* A spacer isn't pressable */
++  if (pos_osk_key_get_use (key) == POS_OSK_KEY_USE_SPACER)
++    return NULL;
++
+   return key;
+ }
+ 
+@@ -1009,7 +1024,9 @@ pos_osk_widget_key_press (PosOskWidget *self, double x, double y)
+   PosOskKey *key = NULL;
+ 
+   key = pos_osk_widget_locate_key (self, x, y);
+-  g_return_val_if_fail (key != NULL, GDK_EVENT_PROPAGATE);
++  /* Nothing to press, e.g. when the press landed on a spacer */
++  if (key == NULL)
++    return GDK_EVENT_PROPAGATE;
+ 
+   if (self->current) {
+     g_warning ("Got button press event for %s while another key %s is pressed",
+@@ -1087,6 +1104,10 @@ pos_osk_widget_key_release_action (PosOskWidget *self, PosOskKey *key)
+   case POS_OSK_KEY_USE_MENU:
+     pos_osk_widget_show_menu (self, key);
+     break;
++
++  case POS_OSK_KEY_USE_SPACER:
++    /* Spacers are never pressed */
++    break;
+   default:
+     g_assert_not_reached ();
+   }
+@@ -1179,7 +1200,7 @@ pos_osk_widget_touch_event (GtkWidget *widget, GdkEventTouch *event)
+ 
+     key = pos_osk_widget_locate_key (self, event->x, event->y);
+     if (self->current && key != self->current) {
+-      gboolean accept = !!(self->features & PHOSH_OSK_FEATURE_KEY_DRAG);
++      gboolean accept = !!(self->features & PHOSH_OSK_FEATURE_KEY_DRAG) && key != NULL;
+ 
+       g_debug ("Crossed key boundary, %s", accept ? "accepting" : "canceling");
+       if (accept) {
+@@ -1210,7 +1231,7 @@ pos_osk_widget_motion_notify_event (GtkWidget *widget, GdkEventMotion *event)
+ 
+   key = pos_osk_widget_locate_key (self, event->x, event->y);
+   if (self->current && key != self->current) {
+-    gboolean accept = !!(self->features & PHOSH_OSK_FEATURE_KEY_DRAG);
++    gboolean accept = !!(self->features & PHOSH_OSK_FEATURE_KEY_DRAG) && key != NULL;
+ 
+     g_debug ("Crossed key boundary, %s", accept ? "accepting" : "canceling");
+     if (accept) {
+@@ -1613,6 +1634,9 @@ pos_osk_widget_draw (GtkWidget *widget, cairo_t *cr)
+     for (int k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
+       PosOskKey *key = pos_osk_widget_row_get_key (row, k);
+ 
++      /* Spacers aren't drawn */
++      if (pos_osk_key_get_use (key) == POS_OSK_KEY_USE_SPACER)
++        continue;
+       if (gdk_rectangle_intersect (pos_osk_key_get_box (key), &clip, NULL))
+         draw_key (self, key, cr);
+     }
+diff --git a/tests/test-osk-widget.c b/tests/test-osk-widget.c
+index a585985..f2b6690 100644
+--- a/tests/test-osk-widget.c
++++ b/tests/test-osk-widget.c
+@@ -148,6 +148,65 @@ test_switch_layer (void)
+ }
+ 
+ 
++static void
++test_spacer_keys (void)
++{
++  g_autoptr (PosOskWidget) osk_widget = NULL;
++  const char *layout =
++    "{"
++    "  \"name\": \"Test\","
++    "  \"locale\": \"en\","
++    "  \"width\": 12,"
++    "  \"levels\": [{"
++    "    \"level\": \"\","
++    "    \"rows\": ["
++    "      [[\"a\"], {\"use\": \"spacer\", \"expand\": true, \"width\": 1.0}, [\"b\"]],"
++    "      [{\"use\": \"spacer\", \"width\": 0.5}, [\"c\"]]"
++    "    ]"
++    "  }]"
++    "}";
++  PosOskWidgetKeyboardLayer *layer;
++  PosOskWidgetRow *row;
++  PosOskKey *key;
++  const char * const *symbols;
++
++  osk_widget = g_object_ref_sink (pos_osk_widget_new (PHOSH_OSK_FEATURE_DEFAULT));
++  g_ptr_array_free (osk_widget->symbols, TRUE);
++  osk_widget->symbols = g_ptr_array_new ();
++
++  g_assert_true (parse_layout (osk_widget, layout, strlen (layout)));
++  layer = pos_osk_widget_get_keyboard_layer (osk_widget, POS_OSK_WIDGET_LAYER_NORMAL);
++
++  /* The layout's declared width is wider than any of its rows */
++  g_assert_cmpfloat_with_epsilon (layer->width, 12.0, 0.01);
++  g_assert_cmpuint (layer->n_rows, ==, 2);
++
++  /* The spacer expands to the declared width: 1 + 1 + 1 + 1.5 = 4.5 */
++  row = pos_osk_widget_get_layer_row (osk_widget, POS_OSK_WIDGET_LAYER_NORMAL, 0);
++  key = NULL;
++  for (guint k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++    PosOskKey *candidate = pos_osk_widget_row_get_key (row, k);
++
++    if (pos_osk_key_get_use (candidate) == POS_OSK_KEY_USE_SPACER)
++      key = candidate;
++  }
++  g_assert_nonnull (key);
++  g_assert_cmpfloat_with_epsilon (pos_osk_key_get_width (key), 8.5, 0.01);
++  g_assert_cmpfloat_with_epsilon (row->width, 12.0, 0.01);
++
++  /* A row without an expandable key is centered */
++  row = pos_osk_widget_get_layer_row (osk_widget, POS_OSK_WIDGET_LAYER_NORMAL, 1);
++  g_assert_cmpfloat_with_epsilon (row->offset_x, 0.5 * (12.0 - 5.5), 0.01);
++
++  /* Spacers aren't part of the symbol list */
++  symbols = pos_osk_widget_get_symbols (osk_widget);
++  g_assert_cmpstr (symbols[0], ==, "a");
++  g_assert_cmpstr (symbols[1], ==, "b");
++  g_assert_cmpstr (symbols[2], ==, "c");
++  g_assert_null (symbols[3]);
++}
++
++
+ int
+ main (int argc, char *argv[])
+ {
+@@ -158,6 +217,7 @@ main (int argc, char *argv[])
+   pos_init ();
+ 
+   g_test_add_func ("/pos/osk-widget/switch_layer", test_switch_layer);
++  g_test_add_func ("/pos/osk-widget/spacer_keys", test_spacer_keys);
+ 
+   ret = g_test_run ();
+ 
+-- 
+2.53.0
+

@@ -1,0 +1,102 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-26T01:57:04Z",
+ "forge": "gitlab",
+ "backend": "GitLab API search (issues+merge_requests) and repository branches via glab api",
+ "repo": "World/Phosh/stevia",
+ "keywords": [
+  "split keyboard",
+  "split layout",
+  "wide layout",
+  "two thumb",
+  "split osk"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "branches_scanned": true,
+ "hits": [
+  {
+   "number": 72,
+   "iid": 72,
+   "title": "Split layouts in landscape",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2025-11-20T16:48:59.159Z",
+   "scope": "issues",
+   "_kw": [
+    "split keyboard",
+    "split layout",
+    "wide layout"
+   ]
+  },
+  {
+   "number": 96,
+   "iid": 96,
+   "title": "Allow to replace built-in layouts",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-06-19T19:04:40.670Z",
+   "scope": "issues",
+   "_kw": [
+    "wide layout"
+   ]
+  },
+  {
+   "number": 47,
+   "iid": 47,
+   "title": "Idea to dynamically change keyboard shortcuts based on information provided by active program",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2025-12-16T13:32:42.080Z",
+   "scope": "issues",
+   "_kw": [
+    "wide layout"
+   ]
+  },
+  {
+   "number": 122,
+   "iid": 122,
+   "title": "Speech input improvements",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-11-05T13:43:43.738Z",
+   "scope": "issues",
+   "_kw": [
+    "split osk"
+   ]
+  },
+  {
+   "number": 350,
+   "iid": 350,
+   "title": "Draft: osk-widget: Add split (two thumb) layouts",
+   "state": "opened",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-20T10:49:59.257Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "split layout",
+    "wide layout",
+    "two thumb",
+    "split osk"
+   ]
+  },
+  {
+   "number": 279,
+   "iid": 279,
+   "title": "speech-input: Handle speech inpout via vosk-server",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-06T12:24:05.897Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "split osk"
+   ]
+  }
+ ],
+ "branch_hits": []
+}

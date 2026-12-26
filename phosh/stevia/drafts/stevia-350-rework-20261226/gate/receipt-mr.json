@@ -1,0 +1,140 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-26T04:27:18Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "World/Phosh/stevia",
+ "draft": "MR-DESCRIPTION.md",
+ "draft_sha256": "17f40ef2935ed1a78dd5a4e7ae1cb6406bbe49fb38037a21e4e2f39fe7cb5e2d",
+ "inputs_sha256": "17f40ef2935ed1a78dd5a4e7ae1cb6406bbe49fb38037a21e4e2f39fe7cb5e2d",
+ "ttl_until": "2026-12-26T08:27:18Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 21,
+  "warn": 1,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/stevia 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：stevia osk-widget: layout geometry belongs to the layout data/OSK widget, no new GSettings"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：wide (two thumb) layouts make thumb typing reachable on phones (closes #72)"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：PosOskKey expand (src/pos-osk-key.c), row expansion in parse_rows (src/pos-osk-widget.c), layout me…"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 6 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/350"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "先问证据：https://gitlab.gnome.org/World/Phosh/stevia/-/issues/72"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（22 行 / 1189 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：register/hex，url，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "已关联 issue #350"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "WARN",
+   "msg": "files-changed=11 > 10"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=1）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：Qianhui Xu"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：stevia main ec0d0a7, Debian sid aarch64 cross sysroot, qemu-aarch64, GTK 3.24, meson 1.10"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：osk-widget: spacer key use + declared layout width; us-split.json regular wide layout; su…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

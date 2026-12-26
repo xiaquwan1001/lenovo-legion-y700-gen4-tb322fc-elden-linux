@@ -1,0 +1,144 @@
+DEPRECATION: "pkgconfig" entry is deprecated and should be replaced by "pkg-config"
+The Meson build system
+Version: 1.10.1
+Source dir: /tmp/stevia-rework-2626
+Build dir: /tmp/svbuild/_b3
+Build type: cross build
+Project name: phosh-osk-stevia
+Project version: 0.59.0
+C compiler for the host machine: /tmp/svbuild/cc-aarch64-elden.sh (gcc 15.2.0 "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+C linker for the host machine: /tmp/svbuild/cc-aarch64-elden.sh ld.bfd 2.46
+C compiler for the build machine: /usr/bin/ccache cc (gcc 15.2.0 "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+C linker for the build machine: cc ld.bfd 2.46
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: aarch64
+Target machine cpu family: aarch64
+Target machine cpu: aarch64
+Found pkg-config: YES (/usr/bin/pkg-config) 2.5.1
+Run-time dependency systemd found: YES 257
+Compiler for C supports arguments -Wcast-align: YES 
+Compiler for C supports arguments -Wdate-time: YES 
+Compiler for C supports arguments -Wdeclaration-after-statement: YES 
+Compiler for C supports arguments -Werror=format-security -Werror=format=2: YES 
+Compiler for C supports arguments -Wendif-labels: YES 
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES 
+Compiler for C supports arguments -Werror=missing-declarations: YES 
+Compiler for C supports arguments -Werror=overflow: YES 
+Compiler for C supports arguments -Werror=return-type: YES 
+Compiler for C supports arguments -Werror=shift-count-overflow: YES 
+Compiler for C supports arguments -Werror=shift-overflow=2: YES 
+Compiler for C supports arguments -Werror=implicit-fallthrough=3: YES 
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+Compiler for C supports arguments -Wfloat-equal: YES 
+Compiler for C supports arguments -Wformat-nonliteral: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Winit-self: YES 
+Compiler for C supports arguments -Wmaybe-uninitialized: YES 
+Compiler for C supports arguments -Wmissing-field-initializers: YES 
+Compiler for C supports arguments -Wmissing-include-dirs: YES 
+Compiler for C supports arguments -Wmissing-noreturn: YES 
+Compiler for C supports arguments -Wnested-externs: YES 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-sign-compare: YES 
+Compiler for C supports arguments -Wno-strict-aliasing: YES 
+Compiler for C supports arguments -Wno-unused-parameter: YES 
+Compiler for C supports arguments -Wold-style-definition: YES 
+Compiler for C supports arguments -Wpointer-arith: YES 
+Compiler for C supports arguments -Wredundant-decls: YES 
+Compiler for C supports arguments -Wshadow: YES 
+Compiler for C supports arguments -Wstrict-prototypes: YES 
+Compiler for C supports arguments -Wswitch-default: YES 
+Compiler for C supports arguments -Wswitch-enum: YES 
+Compiler for C supports arguments -Wtype-limits: YES 
+Compiler for C supports arguments -Wundef: YES 
+Compiler for C supports arguments -Wunused-function: YES 
+Compiler for C supports arguments -fstack-protector-strong: YES 
+Run-time dependency dconf found: YES 51.0
+Run-time dependency glib-2.0 found: YES 2.90.1
+Run-time dependency gio-2.0 found: YES 2.90.1
+Run-time dependency gobject-2.0 found: YES 2.90.1
+Run-time dependency gmobile found: YES 0.7.5
+Run-time dependency gnome-desktop-3.0 found: YES 51.0
+Run-time dependency gsettings-desktop-schemas found: YES 48.0
+Run-time dependency gstreamer-1.0 found: YES 1.29.2
+Run-time dependency gstreamer-app-1.0 found: YES 1.26.2
+Run-time dependency gtk+-3.0 found: YES 3.24.49
+Run-time dependency gtk+-wayland-3.0 found: YES 3.24.49
+Run-time dependency gdk-3.0 found: YES 3.24.49
+Run-time dependency gdk-wayland-3.0 found: YES 3.24.49
+Run-time dependency json-glib-1.0 found: YES 1.10.8
+Run-time dependency libfeedback-0.0 found: YES 0.8.11
+Run-time dependency libhandy-1 found: YES 1.8.3
+Run-time dependency libsystemd found: YES 263
+Run-time dependency libsoup-3.0 found: YES 3.6.6
+Run-time dependency wayland-client found: YES 1.26.0
+Run-time dependency wayland-protocols found: YES 1.50
+Run-time dependency xkbcommon found: YES 1.13.1
+Run-time dependency hunspell found: YES 1.7.2
+Program fzf found: YES (/usr/bin/fzf)
+Found CMake: NO
+Run-time dependency presage found: NO (tried pkgconfig and cmake)
+Library presage found: NO
+Run-time dependency uim found: NO (tried pkgconfig and cmake)
+Run-time dependency govarnam found: NO (tried pkgconfig and cmake)
+Checking for function "memfd_create" : YES 
+Configuring pos-config.h using configuration
+Configuring run using configuration
+Configuring sm.puri.OSK0.desktop.in using configuration
+Program msgfmt found: YES (/usr/bin/msgfmt)
+Configuring mobi.phosh.OSK.service using configuration
+Found pkg-config: YES (/usr/bin/pkg-config) 2.5.1
+Build-time dependency glib-2.0 found: YES 2.88.0
+Program /usr/bin/glib-mkenums found: YES (/usr/bin/glib-mkenums)
+Program glib-compile-schemas found: YES (/usr/bin/glib-compile-schemas)
+Program glib-compile-schemas found: YES (/usr/bin/glib-compile-schemas)
+Program appstreamcli found: YES (/usr/bin/appstreamcli)
+Program msginit found: YES (/usr/bin/msginit)
+Program msgmerge found: YES (/usr/bin/msgmerge)
+Program xgettext found: YES (/usr/bin/xgettext)
+Program wayland-scanner found: YES (/usr/bin/wayland-scanner)
+Build-time dependency gio-2.0 found: YES 2.88.0
+Program /usr/bin/gdbus-codegen found: YES (/usr/bin/gdbus-codegen)
+Program json-glib-validate found: NO
+Program /tmp/stevia-rework-2626/tools/write-layout-info.py found: YES (/tmp/stevia-rework-2626/tools/write-layout-info.py)
+Dependency glib-2.0 found: YES 2.88.0 (cached)
+Program /usr/bin/glib-mkenums found: YES (/usr/bin/glib-mkenums)
+Dependency glib-2.0 found: YES 2.88.0 (cached)
+Program /usr/bin/glib-mkenums found: YES (/usr/bin/glib-mkenums)
+Library m found: YES
+Library rt found: YES
+Dependency gio-2.0 found: YES 2.88.0 (cached)
+Program /usr/bin/glib-compile-resources found: YES (/usr/bin/glib-compile-resources)
+Dependency gio-2.0 found: YES 2.88.0 (cached)
+Program /usr/lib/x86_64-linux-gnu/glib-2.0/glib-compile-schemas found: YES (/usr/lib/x86_64-linux-gnu/glib-2.0/glib-compile-schemas)
+Build targets in project: 76
+
+phosh-osk-stevia 0.59.0
+
+  Build
+    Tests             : YES
+    Documentation     : NO
+    Manpages          : NO
+
+  Completers
+    Default           : hunspell
+    Presage           : NO
+    Fzf               : YES
+    Varnam            : NO
+    Uim               : NO
+    Hunspell          : YES
+
+  Run
+    Use as default OSK: YES
+
+  User defined options
+    Cross files       : /tmp/svbuild/cross-aarch64-test.ini
+    buildtype         : debugoptimized
+    gtk_doc           : false
+    man               : false
+    tests             : true
+
+Found ninja-1.13.2 at /usr/bin/ninja
+Generating targets:   0%|          | 0/76 eta ?Generating targets:  92%|█████████▏| 70/76 eta 00:00                                                    Writing build.ninja:   0%|          | 0/322 eta ?                                                 

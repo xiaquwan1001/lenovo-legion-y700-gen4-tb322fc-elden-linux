@@ -1,0 +1,222 @@
+=== test-clipboard-manager
+TAP version 14
+# random seed: R02Sfd1ad515bab1ac8801efaef33c6f16e1
+1..1
+# Start of pos tests
+# Start of clipboard-manager tests
+ok 1 /pos/clipboard-manager/new
+# End of clipboard-manager tests
+# End of pos tests
+--- rc=0
+=== test-completer
+TAP version 14
+# random seed: R02S60e98abb8017f75d572fc4dab0a3e71e
+1..2
+# Start of pos tests
+# Start of completer tests
+ok 1 /pos/completer/grab_last_word
+ok 2 /pos/completer/find_prev_word_break
+# End of completer tests
+# End of pos tests
+--- rc=0
+=== test-completer-base
+TAP version 14
+# random seed: R02Sa4d289eab0737e3702743f1dcf5f8d72
+1..1
+# Start of pos tests
+# Start of completer-base tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /pos/completer-base/test_punctuation
+# End of completer-base tests
+# End of pos tests
+--- rc=0
+=== test-completer-hunspell
+TAP version 14
+# random seed: R02Sce3bbb16b40b9bbcaaed42f4696e0093
+1..1
+# Start of pos tests
+# Start of completer tests
+# Start of hunspell tests
+ok 1 /pos/completer/hunspell/object # SKIP Hunspell data not found
+# End of hunspell tests
+# End of completer tests
+# End of pos tests
+--- rc=0
+=== test-completers
+TAP version 14
+# random seed: R02S1b5ff43b8277fb974b6f9049bf433fc0
+1..3
+# Start of pos tests
+# Start of completer tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /pos/completer/pipe
+ok 2 /pos/completer/fzf
+ok 3 /pos/completer/varnam # SKIP Varnam completer not available
+# End of completer tests
+# End of pos tests
+--- rc=0
+=== test-emoji-db
+TAP version 14
+# random seed: R02S96c1d59265fd1b5b0a471f2b5ef77103
+1..1
+# Start of pos tests
+# Start of emoji-db tests
+ok 1 /pos/emoji-db/match
+# End of emoji-db tests
+# End of pos tests
+--- rc=0
+=== test-input-surface
+TAP version 14
+# random seed: R02S9aa14e02832bc5de6c0691d23aaa66d4
+1..1
+# Start of pos tests
+# Start of osk-input-surface tests
+ok 1 /pos/osk-input-surface/build-layout-name
+# End of osk-input-surface tests
+# End of pos tests
+--- rc=0
+=== test-load-layouts
+TAP version 14
+# random seed: R02S07910f7fdc416fadadeb37254778c039
+1..1
+# Start of pos tests
+# Start of completer tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+# Loading layout am
+# Loading layout ara
+# Loading layout be
+# Loading layout bg
+# Loading layout by
+# Loading layout ca
+# Loading layout ch+fr
+# Loading layout ch
+# Loading layout cz
+# Loading layout de
+# Loading layout dk
+# Loading layout ee
+# Loading layout epo
+# Loading layout es+cat
+# Loading layout es
+# Loading layout fi
+# Loading layout fr
+# Loading layout gb
+# Loading layout ge
+# Loading layout gr
+# Loading layout hr
+# Loading layout hu
+# Loading layout id
+# Loading layout il
+# Loading layout in+bolnagri
+# Loading layout in+mal
+# Loading layout ir
+# Loading layout is
+# Loading layout it
+# Loading layout ke
+# Loading layout kg
+# Loading layout kh
+# Loading layout la
+# Loading layout latam
+# Loading layout lt
+# Loading layout lv
+# Loading layout mk
+# Loading layout mn
+# Loading layout my
+# Loading layout nl
+# Loading layout no
+# Loading layout ph
+# Loading layout pl
+# Loading layout pt
+# Loading layout ro
+# Loading layout rs
+# Loading layout ru
+# Loading layout se
+# Loading layout si
+# Loading layout sk
+# Loading layout terminal
+# Loading layout th
+# Loading layout tr
+# Loading layout ua
+# Loading layout us+colemak
+# Loading layout us+dvorak
+# Loading layout us+workman
+# Loading layout us-split
+# Loading layout us
+# Loading layout vn
+# Loading layout za
+ok 1 /pos/completer/load_layouts
+# slow test /pos/completer/load_layouts executed in 0.59 secs
+# End of completer tests
+# End of pos tests
+--- rc=0
+=== test-osk-widget
+TAP version 14
+# random seed: R02S3e5285d3569a2b6c1c957dd76983423b
+1..2
+# Start of pos tests
+# Start of osk-widget tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /pos/osk-widget/switch_layer
+ok 2 /pos/osk-widget/spacer_keys
+# End of osk-widget tests
+# End of pos tests
+--- rc=0
+=== test-osk-split-layout
+TAP version 14
+# random seed: R02Sef80b84078eeba2bd70b65cf267e92a1
+1..4
+# Start of pos tests
+# Start of osk-split-layout tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /pos/osk-split-layout/geometry
+ok 2 /pos/osk-split-layout/spring
+ok 3 /pos/osk-split-layout/spacer-not-pressable
+ok 4 /pos/osk-split-layout/same-keys
+# End of osk-split-layout tests
+# End of pos tests
+--- rc=0
+=== test-size-manager
+TAP version 14
+# random seed: R02Sb4fb177a4fa0c55c547efd7b0882c45a
+1..10
+# Start of pos tests
+# Start of size-manager tests
+# Start of landscape tests
+# Start of display tests
+ok 1 /pos/size-manager/landscape/display/no_phys_height
+ok 2 /pos/size-manager/landscape/display/too_little_phys_height
+# End of display tests
+# Start of osk tests
+ok 3 /pos/size-manager/landscape/osk/too_little_logical_height
+# Start of scale_up tests
+ok 4 /pos/size-manager/landscape/osk/scale_up/l11@150
+ok 5 /pos/size-manager/landscape/osk/scale_up/transform
+ok 6 /pos/size-manager/landscape/osk/scale_up/fw13@150
+# End of scale_up tests
+# End of osk tests
+# End of landscape tests
+# Start of portrait tests
+# Start of osk tests
+ok 7 /pos/size-manager/portrait/osk/too_little_logical_height
+ok 8 /pos/size-manager/portrait/osk/too_little_physical_height
+# Start of scale_up tests
+ok 9 /pos/size-manager/portrait/osk/scale_up/op6t@250
+ok 10 /pos/size-manager/portrait/osk/scale_up/l5@200
+# End of scale_up tests
+# End of osk tests
+# End of portrait tests
+# End of size-manager tests
+# End of pos tests
+--- rc=0
+=== test-vk-driver
+TAP version 14
+# random seed: R02S551f36687a20acf01a5fa0aeb8b7a26b
+1..1
+# Start of pos tests
+# Start of vk-driver tests
+# Start of overlay-keymap tests
+ok 1 /pos/vk-driver/overlay-keymap/keeps-reserved-keys
+# End of overlay-keymap tests
+# End of vk-driver tests
+# End of pos tests
+--- rc=0

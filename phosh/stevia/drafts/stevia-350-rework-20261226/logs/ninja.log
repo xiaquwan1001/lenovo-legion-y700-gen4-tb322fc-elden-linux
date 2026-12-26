@@ -1,0 +1,294 @@
+ninja: Entering directory `_b2'
+[1/289] Generating protocol/xdg-shell client header with a custom command
+[2/289] Generating protocol/xdg-shell source with a custom command
+[3/289] Generating protocol/ext-data-control-v1 client header with a custom command
+[4/289] Generating protocol/ext-data-control-v1 source with a custom command
+[5/289] Generating protocol/xdg-output-unstable-v1 client header with a custom command
+[6/289] Generating protocol/xdg-output-unstable-v1 source with a custom command
+[7/289] Generating protocol/input-method-unstable-v2 client header with a custom command
+[8/289] Generating protocol/input-method-unstable-v2 source with a custom command
+[9/289] Generating protocol/phoc-device-state-unstable-v1 client header with a custom command
+[10/289] Generating protocol/phoc-device-state-unstable-v1 source with a custom command
+[11/289] Generating protocol/virtual-keyboard-unstable-v1 client header with a custom command
+[12/289] Generating protocol/virtual-keyboard-unstable-v1 source with a custom command
+[13/289] Generating protocol/wlr-foreign-toplevel-management-unstable-v1 client header with a custom command
+[14/289] Generating protocol/wlr-foreign-toplevel-management-unstable-v1 source with a custom command
+[15/289] Generating protocol/wlr-layer-shell-unstable-v1 client header with a custom command
+[16/289] Generating protocol/wlr-layer-shell-unstable-v1 source with a custom command
+[17/289] Generating src/pos-resources_h with a custom command
+请求了 xml-stripblanks 预处理，但未设定 XMLLINT，且 xmllint 不在 PATH 内
+请求了 json-stripblanks 预处理，但未设定 JSON_GLIB_FORMAT，且 json-glib-format 不在 PATH 内
+[18/289] Generating data/copy-gschema-to-builddir with a custom command
+[19/289] Building translation po/ar/LC_MESSAGES/phosh-osk-stevia-ar.mo
+[20/289] Building translation po/az/LC_MESSAGES/phosh-osk-stevia-az.mo
+[21/289] Building translation po/cs/LC_MESSAGES/phosh-osk-stevia-cs.mo
+[22/289] Building translation po/bg/LC_MESSAGES/phosh-osk-stevia-bg.mo
+[23/289] Building translation po/de/LC_MESSAGES/phosh-osk-stevia-de.mo
+[24/289] Building translation po/eo/LC_MESSAGES/phosh-osk-stevia-eo.mo
+[25/289] Building translation po/fa/LC_MESSAGES/phosh-osk-stevia-fa.mo
+[26/289] Building translation po/eu/LC_MESSAGES/phosh-osk-stevia-eu.mo
+[27/289] Building translation po/fi/LC_MESSAGES/phosh-osk-stevia-fi.mo
+[28/289] Building translation po/he/LC_MESSAGES/phosh-osk-stevia-he.mo
+[29/289] Building translation po/hu/LC_MESSAGES/phosh-osk-stevia-hu.mo
+[30/289] Building translation po/ja/LC_MESSAGES/phosh-osk-stevia-ja.mo
+[31/289] Building translation po/kk/LC_MESSAGES/phosh-osk-stevia-kk.mo
+[32/289] Building translation po/ka/LC_MESSAGES/phosh-osk-stevia-ka.mo
+[33/289] Building translation po/nn/LC_MESSAGES/phosh-osk-stevia-nn.mo
+[34/289] Building translation po/pl/LC_MESSAGES/phosh-osk-stevia-pl.mo
+[35/289] Generating src/pos-resources_c with a custom command
+请求了 xml-stripblanks 预处理，但未设定 XMLLINT，且 xmllint 不在 PATH 内
+请求了 json-stripblanks 预处理，但未设定 JSON_GLIB_FORMAT，且 json-glib-format 不在 PATH 内
+[36/289] Building translation po/pt/LC_MESSAGES/phosh-osk-stevia-pt.mo
+[37/289] Building translation po/pt_BR/LC_MESSAGES/phosh-osk-stevia-pt_BR.mo
+[38/289] Building translation po/ro/LC_MESSAGES/phosh-osk-stevia-ro.mo
+[39/289] Building translation po/ru/LC_MESSAGES/phosh-osk-stevia-ru.mo
+[40/289] Building translation po/sl/LC_MESSAGES/phosh-osk-stevia-sl.mo
+[41/289] Building translation po/sr/LC_MESSAGES/phosh-osk-stevia-sr.mo
+[42/289] Building translation po/sv/LC_MESSAGES/phosh-osk-stevia-sv.mo
+[43/289] Building translation po/tr/LC_MESSAGES/phosh-osk-stevia-tr.mo
+[44/289] Building translation po/zh_CN/LC_MESSAGES/phosh-osk-stevia-zh_CN.mo
+[45/289] Building translation po/uk/LC_MESSAGES/phosh-osk-stevia-uk.mo
+[46/289] Generating gdbus header src/dbus/pos-osk0-dbus.h
+[47/289] Generating gdbus source src/dbus/pos-osk0-dbus.c
+[48/289] Merging translations for data/completers/hunspell.completer
+[49/289] Merging translations for data/sm.puri.OSK0.desktop
+[50/289] Merging translations for data/mobi.phosh.Stevia.metainfo.xml
+[51/289] Generating src/layouts/build-info with a custom command (wrapped by meson to set env)
+[52/289] Generating GObject enum file src/pos-enum-types.c (wrapped by meson because command contains newlines, to capture output)
+[53/289] Generating GObject enum file src/pos-enum-types.h (wrapped by meson because command contains newlines, to capture output)
+[54/289] Generating GObject enum file data/mobi.phosh.osk.enums.xml (wrapped by meson to capture output)
+[55/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[56/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[57/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[58/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[59/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[60/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[61/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[62/289] Compiling C object src/libpos.a.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[63/289] Compiling C object src/libpos.a.p/meson-generated_.._pos-enum-types.c.o
+[64/289] Compiling C object src/completers/libpos-completer-pipe.a.p/pos-completer-pipe.c.o
+[65/289] Compiling C object src/libpos.a.p/meson-generated_.._pos-resources.c.o
+[66/289] Compiling C object src/libpos.a.p/pos-completer-manager.c.o
+[67/289] Compiling C object src/completers/libpos-completer-fzf.a.p/pos-completer-fzf.c.o
+[68/289] Compiling C object src/completers/libpos-completer-hunspell.a.p/pos-completer-hunspell.c.o
+[69/289] Compiling C object src/libpos.a.p/pos-completer-base.c.o
+[70/289] Compiling C object src/libpos.a.p/pos-clipboard-manager.c.o
+[71/289] Compiling C object src/libpos.a.p/pos-completions-box.c.o
+[72/289] Compiling C object src/libpos.a.p/meson-generated_.._dbus_pos-osk0-dbus.c.o
+[73/289] Compiling C object src/libpos.a.p/pos-hw-tracker.c.o
+[74/289] Compiling C object src/libpos.a.p/pos-logind-session.c.o
+[75/289] Compiling C object src/libpos.a.p/pos-input-method.c.o
+[76/289] Compiling C object src/libpos.a.p/pos-completer.c.o
+[77/289] Compiling C object src/libpos.a.p/pos-char-popup.c.o
+[78/289] Compiling C object src/libpos.a.p/pos-emoji-picker.c.o
+[79/289] Compiling C object src/libpos.a.p/pos-emoji-db.c.o
+[80/289] Compiling C object src/libpos.a.p/pos-completion-bar.c.o
+[81/289] Compiling C object src/libpos.a.p/pos-keypad-button.c.o
+[82/289] Compiling C object src/libpos.a.p/pos-activation-filter.c.o
+[83/289] Compiling C object src/libpos.a.p/pos-keypad.c.o
+[84/289] Compiling C object src/libpos.a.p/pos-app.c.o
+[85/289] Compiling C object src/libpos.a.p/pos-main.c.o
+[86/289] Compiling C object src/libpos.a.p/pos-settings-panel.c.o
+[87/289] Linking static target src/completers/libpos-completer-pipe.a
+[88/289] Linking static target src/completers/libpos-completer-fzf.a
+[89/289] Compiling C object src/libpos.a.p/pos-indicator-popup.c.o
+[90/289] Linking static target src/completers/libpos-completer-hunspell.a
+[91/289] Compiling C object src/libpos.a.p/pos-osk-dbus.c.o
+[92/289] Compiling C object src/libpos.a.p/pos-size-manager.c.o
+[93/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._pos-enum-types.c.o
+[94/289] Compiling C object src/libpos.a.p/pos-style-manager.c.o
+[95/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[96/289] Compiling C object src/libpos.a.p/pos-output.c.o
+[97/289] Compiling C object src/libpos.a.p/pos-osk-key.c.o
+[98/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[99/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[100/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[101/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._pos-resources.c.o
+[102/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[103/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[104/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[105/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[106/289] Compiling C object src/libpos.a.p/pos-wayland.c.o
+[107/289] Compiling C object src/libpos.a.p/pos-vk-driver.c.o
+[108/289] Compiling C object src/libpos.a.p/pos-shortcuts-bar.c.o
+[109/289] Compiling C object src/libpos.a.p/contrib_util.c.o
+[110/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[111/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[112/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[113/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[114/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[115/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[116/289] Compiling C object src/libpos.a.p/pos-speech-input.c.o
+[117/289] Compiling C object src/libpos.a.p/pos-virtual-keyboard.c.o
+[118/289] Compiling C object src/phosh-osk-stevia.p/dh-dconf-migration.c.o
+[119/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[120/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[121/289] Compiling C object src/phosh-osk-stevia.p/meson-generated_.._dbus_pos-osk0-dbus.c.o
+[122/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[123/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[124/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[125/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._src_pos-resources.c.o
+[126/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._src_pos-enum-types.c.o
+[127/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[128/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[129/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[130/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[131/289] Compiling C object tests/test-completer.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[132/289] Compiling C object tests/test-completer.p/meson-generated_.._.._src_pos-enum-types.c.o
+[133/289] Compiling C object src/libpos.a.p/pos-osk-widget.c.o
+[134/289] Compiling C object src/libpos.a.p/pos-input-surface.c.o
+[135/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[136/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[137/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[138/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[139/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[140/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[141/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[142/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[143/289] Compiling C object tests/test-clipboard-manager.p/test-clipboard-manager.c.o
+[144/289] Compiling C object tests/test-clipboard-manager.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[145/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[146/289] Compiling C object tests/test-completer.p/test-completer.c.o
+[147/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[148/289] Compiling C object src/libpos.a.p/contrib_layersurface.c.o
+[149/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[150/289] Linking static target src/libpos.a
+[151/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._src_pos-enum-types.c.o
+[152/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[153/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[154/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[155/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._src_pos-resources.c.o
+[156/289] Compiling C object tests/test-completer-base.p/test-completer-base.c.o
+[157/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[158/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[159/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[160/289] Compiling C object tests/test-completer.p/meson-generated_.._.._src_pos-resources.c.o
+[161/289] Compiling C object src/phosh-osk-stevia.p/phosh-osk-stevia.c.o
+[162/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[163/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._src_pos-enum-types.c.o
+[164/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[165/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[166/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[167/289] Compiling C object tests/test-completer.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[168/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[169/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[170/289] Compiling C object tests/test-completers.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[171/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[172/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[173/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[174/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[175/289] Compiling C object tests/test-completer-base.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[176/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[177/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[178/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[179/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[180/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[181/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[182/289] Compiling C object tests/test-completers.p/test-completers.c.o
+[183/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[184/289] Compiling C object tests/test-completer-hunspell.p/meson-generated_.._.._src_pos-resources.c.o
+[185/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._src_pos-enum-types.c.o
+[186/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[187/289] Compiling C object tests/test-completers.p/meson-generated_.._.._src_pos-enum-types.c.o
+[188/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[189/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[190/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[191/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[192/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[193/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._src_pos-resources.c.o
+[194/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[195/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._src_pos-resources.c.o
+[196/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[197/289] Compiling C object tests/test-completers.p/meson-generated_.._.._src_pos-resources.c.o
+[198/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._src_pos-enum-types.c.o
+[199/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[200/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[201/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[202/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[203/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[204/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[205/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[206/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[207/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[208/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._src_pos-enum-types.c.o
+[209/289] Compiling C object tests/test-emoji-db.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[210/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[211/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._src_pos-enum-types.c.o
+[212/289] Compiling C object tests/test-emoji-db.p/test-emoji-db.c.o
+[213/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[214/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[215/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._src_pos-resources.c.o
+[216/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[217/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[218/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[219/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[220/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[221/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[222/289] Compiling C object tests/test-load-layouts.p/test-load-layouts.c.o
+[223/289] Compiling C object tests/test-completers.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[224/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[225/289] Compiling C object tests/test-completer-hunspell.p/test-completer-hunspell.c.o
+[226/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[227/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[228/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[229/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[230/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._src_pos-resources.c.o
+[231/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[232/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[233/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._src_pos-enum-types.c.o
+[234/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[235/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[236/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[237/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._src_pos-resources.c.o
+[238/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[239/289] Compiling C object tests/test-load-layouts.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[240/289] Compiling C object tests/test-input-surface.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[241/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[242/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._src_pos-enum-types.c.o
+[243/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[244/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[245/289] Compiling C object tests/test-osk-widget.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[246/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[247/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[248/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[249/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[250/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[251/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[252/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._src_pos-resources.c.o
+[253/289] Compiling C object tests/test-osk-split-layout.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[254/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_ext-data-control-v1-protocol.c.o
+[255/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_xdg-shell-protocol.c.o
+[256/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_input-method-unstable-v2-protocol.c.o
+[257/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._src_pos-enum-types.c.o
+[258/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._src_pos-enum-types.c.o
+[259/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_xdg-output-unstable-v1-protocol.c.o
+[260/289] Generating data/glib-compile-schemas with a custom command
+[261/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_phoc-device-state-unstable-v1-protocol.c.o
+[262/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_virtual-keyboard-unstable-v1-protocol.c.o
+[263/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_wlr-layer-shell-unstable-v1-protocol.c.o
+[264/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._protocol_wlr-foreign-toplevel-management-unstable-v1-protocol.c.o
+[265/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._src_pos-resources.c.o
+[266/289] Linking target tests/test-clipboard-manager
+[267/289] Compiling C object tests/test-vk-driver.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[268/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._src_pos-resources.c.o
+[269/289] Linking target tests/test-completer-base
+[270/289] Linking target tests/test-completer
+[271/289] Linking target tests/test-completer-hunspell
+[272/289] Linking target tests/test-completers
+[273/289] Linking target src/phosh-osk-stevia
+[274/289] Compiling C object tools/pos-speech-test.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[275/289] Compiling C object tests/test-size-manager.p/test-size-manager.c.o
+[276/289] Compiling C object tests/test-input-surface.p/test-input-surface.c.o
+[277/289] Linking target tests/test-load-layouts
+[278/289] Linking target tests/test-emoji-db
+[279/289] Compiling C object tests/test-size-manager.p/meson-generated_.._.._src_dbus_pos-osk0-dbus.c.o
+[280/289] Compiling C object tests/test-vk-driver.p/test-vk-driver.c.o
+[281/289] Compiling C object tools/pos-speech-test.p/pos-speech-test.c.o
+[282/289] Linking target tests/test-input-surface
+[283/289] Compiling C object tests/test-osk-widget.p/test-osk-widget.c.o
+[284/289] Linking target tests/test-size-manager
+[285/289] Linking target tools/pos-speech-test
+[286/289] Linking target tests/test-vk-driver
+[287/289] Linking target tests/test-osk-widget
+[288/289] Compiling C object tests/test-osk-split-layout.p/test-osk-split-layout.c.o
+[289/289] Linking target tests/test-osk-split-layout
