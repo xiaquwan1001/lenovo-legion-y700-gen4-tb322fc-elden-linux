@@ -1,0 +1,32 @@
+# rotate-4dir — 传感器四方向 -> phosh 旋转（L1 传感器假源；SSC 硬件通路不覆盖）
+# 每次 action 后 capture readback 落独立快照，末尾统一断言（阶段机固定顺序）。
+fixture rotate-4dir
+layer L1
+setup device-ctl wait-ssh 30
+setup observe probe
+setup sensor probe
+baseline readback
+action sensor orientation left-up
+settle 1.0
+capture readback left-up
+action sensor orientation right-up
+settle 1.0
+capture readback right-up
+action sensor orientation bottom-up
+settle 1.0
+capture readback bottom-up
+action sensor orientation normal
+settle 1.0
+capture readback normal
+capture log-window 5
+assert transform --file effects/readback-left-up.txt --eq 90
+assert transform --file effects/readback-right-up.txt --eq 180
+assert transform --file effects/readback-bottom-up.txt --eq 270
+assert transform --file effects/readback-normal.txt --eq 0
+negative-control sensor orientation normal
+settle 0.8
+capture readback neg-normal
+assert transform --file effects/readback-neg-normal.txt --eq 0 --tag neg
+assert no_log --win 30 --re 'CRITICAL|assertion|Timeout' --source journal --comm phoc
+restore restore-baseline
+assert exit_restore

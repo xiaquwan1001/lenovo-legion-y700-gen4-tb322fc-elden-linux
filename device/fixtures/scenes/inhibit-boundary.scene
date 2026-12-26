@@ -1,0 +1,26 @@
+# inhibit-boundary — OSK/锁屏抑制边界（L1；KEY_POWER 备件待 P1-1，未上机前 hil=not-executed）
+# 先 touch 命中，再 key power 触发亮灭/锁屏边界，阴性空白点效应≈0。
+fixture inhibit-boundary
+layer L1
+setup device-ctl wait-ssh 30
+setup observe probe
+setup key-input probe
+baseline frame pre
+baseline a11y-dump --json
+baseline readback
+action touch tap 512 420
+settle 1.2
+capture frame after
+capture log-window 5
+action key power 800
+settle 1.5
+capture frame locked
+assert screen_bbox --base pre --frame after --region 0,0,1013,634 --diff-ratio>=0.02
+assert screen_bbox --base after --frame locked --region 0,0,1013,634 --diff-ratio>=0.02
+negative-control touch tap 5 5
+settle 1.0
+capture frame neg-after
+assert screen_bbox --base locked --frame neg-after --region 0,0,1013,634 --diff-ratio<0.005 --tag neg
+assert no_log --win 30 --re 'CRITICAL|assertion|Timeout' --source journal --comm phoc
+restore restore-baseline
+assert exit_restore
