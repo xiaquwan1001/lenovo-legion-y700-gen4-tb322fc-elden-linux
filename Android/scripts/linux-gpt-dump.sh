@@ -18,7 +18,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SN=${SN:-${ELDEN_SERIAL:-$(timeout -k 2 5 fastboot devices 2>/dev/null | awk '$2=="fastboot"{print $1; exit}')}}
 # 主机工具落点 + 在线判据统一（PITFALLS #584 禁 `fastboot devices | grep -q`；#699 fastboot 不在 PATH）
-. "$(dirname "$0")/lib-hosttools.sh"
+. "$ROOT/device/scripts/lib-hosttools.sh"
 ensure_hosttools --quiet
 LOADER=${LOADER:-$HOME/y700-elden/device/backup/fw/tb322fc-edl/xbl_s_devprg_ns.melf}
 QDL=${QDL:-$HOME/edl/qdl/build/qdl}
