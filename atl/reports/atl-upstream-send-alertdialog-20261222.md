@@ -30,8 +30,8 @@
 
 - 工作树：`device/out/atl-upstream-send-alertdialog-20261222/work`（clone 自 pristine `device/out/atl-r96/upstream-src/android_translation_layer`，
   HEAD 检出于 `2db81583224fa23503ef38ada9dcc25340a5652a`，分支 `feat/alertdialog-builder-setondismiss`）。
-- commit message = `atl/patches/atl-alertdialog-dismiss-20261222/COMMIT-MESSAGE.txt`（`git cat-file commit HEAD` 正文与之逐字节相同）。
-- `git format-patch -1 --stdout` → `atl/patches/atl-alertdialog-dismiss-20261222/upstream/0001-alertdialog-builder-setondismiss.patch`
+- commit message = `atl/api-impl/patches/atl-alertdialog-dismiss-20261222/COMMIT-MESSAGE.txt`（`git cat-file commit HEAD` 正文与之逐字节相同）。
+- `git format-patch -1 --stdout` → `atl/api-impl/patches/atl-alertdialog-dismiss-20261222/upstream/0001-alertdialog-builder-setondismiss.patch`
   （与生成输出 `diff` 逐字节相同）。
 
 | 验证 | 命令 | 结果 |
@@ -71,7 +71,7 @@
 ```
 upstream-gate check --channel gitlab --kind mr \
   --repo android_translation_layer/android_translation_layer \
-  --draft atl/patches/atl-alertdialog-dismiss-20261222/MR-DESCRIPTION.md \
+  --draft atl/api-impl/patches/atl-alertdialog-dismiss-20261222/MR-DESCRIPTION.md \
   --placement "api-impl: AlertDialog.Builder listener in src/api-impl/android/app/AlertDialog.java" \
   --motivation "apps building AlertDialog with setOnDismissListener hit NoSuchMethodError after WebChromeClient dialog callback" \
   --reuse "existing AlertDialog.Builder-owned AlertDialog and Dialog.setOnDismissListener" \
@@ -108,9 +108,9 @@ upstream-gate check --channel gitlab --kind mr \
 
 ## 5. 落盘清单
 
-- `atl/patches/atl-alertdialog-dismiss-20261222/upstream/0001-alertdialog-builder-setondismiss.patch`（新）
-- `atl/patches/atl-alertdialog-dismiss-20261222/{COMMIT-MESSAGE.txt,MR-DESCRIPTION.md,SENT.md}`（新）
-- `atl/patches/atl-alertdialog-dismiss-20261222/README.md`（改为已投 Draft MR `!383`；去掉「同仓每轮≤1条」旧说法）
+- `atl/api-impl/patches/atl-alertdialog-dismiss-20261222/upstream/0001-alertdialog-builder-setondismiss.patch`（新）
+- `atl/api-impl/patches/atl-alertdialog-dismiss-20261222/{COMMIT-MESSAGE.txt,MR-DESCRIPTION.md,SENT.md}`（新）
+- `atl/api-impl/patches/atl-alertdialog-dismiss-20261222/README.md`（改为已投 Draft MR `!383`；去掉「同仓每轮≤1条」旧说法）
 - 本报告（新）
 - 证据目录 `device/out/atl-upstream-send-alertdialog-20261222/`（未跟踪）：`work/`、`MR-CREATE.json`、`mr383.json`、
   `mr383-changes.json`、`receipt.json`、`receipt-nosob.json`、`latest.json`、`dedup*.json`、`branches.json`、

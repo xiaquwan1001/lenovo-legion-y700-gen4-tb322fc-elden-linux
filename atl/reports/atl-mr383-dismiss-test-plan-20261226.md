@@ -46,7 +46,7 @@ runuser -u "$U" -- timeout -k 10 110 env -u DISPLAY PATH=… … "$PREFIX/bin/an
 - 同一份 log 开头：`(android-translation-layer:…): Gtk-WARNING **: Unable to acquire session bus: Could not connect: Permission denied`
   ⇒ **那次 ATL 进程没连上 session bus**（脚本 env 没给 `DBUS_SESSION_BUS_ADDRESS`，`XDG_RUNTIME_DIR` 又指到 `/tmp/atl-rt`）⇒
   GTK4 的 AT-SPI 桥没有注册点，a11y 面在那一轮是「关着」的（**这是 R1 的关键前置，不是不存在的证明**）。
-- `atl/reports/atl-arm64-accelerace-real-apk-20261222.md` §3 记：headless 下 `wtype` 实测 **rc=1**（无 `zwp_virtual_keyboard_manager_v1`）。
+- `atl/runtime/reports/atl-arm64-accelerace-real-apk-20261222.md` §3 记：headless 下 `wtype` 实测 **rc=1**（无 `zwp_virtual_keyboard_manager_v1`）。
 
 ## 2. 设备侧已有工具盘点（仓库内可查的读数，未再上机复核）
 
@@ -285,7 +285,7 @@ runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=w
 ## 8. 引用（本轮只读证据）
 
 - `device/reports/device-tests-atl-gtk-misc-20261226.md` §2/§6；`device/reports/artifacts/device-tests-atl-gtk-misc-20261226/{device-run-atl-mr383-v2.sh,07-atl-rework-mr383-weston.log,07-atl-rework-mr383-atl.log,01-probe-readonly.txt}`
-- `atl/reports/atl-arm64-accelerace-real-apk-20261222.md` §3/§4；`atl/reports/researcher-atl-accelerace-gaps-20261222.md` §0/§1.3
+- `atl/runtime/reports/atl-arm64-accelerace-real-apk-20261222.md` §3/§4；`atl/runtime/reports/researcher-atl-accelerace-gaps-20261222.md` §0/§1.3
 - `device/pitfalls/sessions/{348,608,846,849,861,895}*`；`phosh/pitfalls/sessions/594-*`
 - `device/archive/2026-12-21-decisions/input-sim-feasibility-r77-20261211.md` §1/§2/§3/§6/§7
 - `phosh/archive/20261219-reports-old/t80-atspi-pilot-20261203.md`

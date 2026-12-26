@@ -1,7 +1,7 @@
 # Review：ATL 下一批两条 worker 产出（`atl-nits` MR !379 三条 nit 收口 / `atl-alertmr` 新 Draft MR !383）
 
-> 复核范围：主仓未提交改动（`atl/patches/atl-webview-dialogs-20261221/**`、`atl/patches/atl-alertdialog-dismiss-20261222/**`、
-> `atl/reports/atl-nits-20261222.md`、`atl/reports/atl-upstream-send-alertdialog-20261222.md`）与远端 MR `!379`/`!383`。
+> 复核范围：主仓未提交改动（`atl/webview/patches/atl-webview-dialogs-20261221/**`、`atl/api-impl/patches/atl-alertdialog-dismiss-20261222/**`、
+> `atl/webview/reports/atl-nits-20261222.md`、`atl/reports/atl-upstream-send-alertdialog-20261222.md`）与远端 MR `!379`/`!383`。
 > 方法：**全部亲手重跑 / 只读 API**（token 取自 `~/.config/pi-auto/tokens.env` 的 `GITLAB_TOKEN_COM`，未打印）；
 > 独立复跑一律放 `/tmp/rev-atl-20261222/`；外部命令套 `timeout -k`；**只读复核，唯一落盘 = 本文件**（未改被复核文件、未 git add/commit/push）。
 > 复核时刻：2026-12-22 19:25–19:55 +0800（11:25–11:55Z）。
@@ -18,7 +18,7 @@
 - 三条 nit：`volatile` 在位（`JsResult.java:4-5`）、嵌套取消注释在位（`WebView.java:111-112`）、50 ms 分片常量与 slice 循环**已删干净**
   （`grep SCRIPT_DIALOG_SLICE_MS|SystemClock|native_runMainLoop|main_loop_slice_timeout|g_timeout_add` = 0 命中），
   单 loop + 一次性 deadline + wait-id 匹配 quit 逻辑**无 UAF、无 late-quit 误伤**；旧的 `g_timeout_add` 提前退出 UAF 被顺带修掉。
-- 自测：`bash atl/scripts/atl-webview-dialogs.sh --self-test` → **SELF-TEST PASS: 78/78，rc=0**（我重跑 1.4 s）；
+- 自测：`bash atl/webview/scripts/atl-webview-dialogs.sh --self-test` → **SELF-TEST PASS: 78/78，rc=0**（我重跑 1.4 s）；
   五臂 `summary.tsv` 契约全 `ok`，`sandbox.out` 五臂全 `stage=5-window`；历史目录 `device/out/atl-webview-dialogs-20261221` **未被写穿**。
 - 门禁：两 receipt `upstream-gate verify` 均 **rc=0（`[PASS] U22`）**，`draft_sha256` 绑定当前 `MR-DESCRIPTION.md`
   （`5d2a098c…` / `77abd740…`）；`redline-check.py` rc=0（76 files / 186 hits ≤ baseline），**新/改文件产品/机型三词扫描 0 命中**（正则 = `atl/scripts/tools/redline-check.py:20` 的 `PAT`，逐字未在本文复写）。
@@ -82,7 +82,7 @@ CI 作业：`!383` pipeline `3232906153` jobs = `[19214453464 lint success 28.92
 | `git format-patch -1`（work `2bde3cc0`）vs `upstream/0001-…patch` | **IDENTICAL** |
 
 `!383` MR 描述含 `Assisted-by: pi coding agent (LLM)`（`MR-DESCRIPTION.md:11`）与 `Signed-off-by:`（`:12`）；commit 保持干净（符合用户口径）。
-另：`atl/patches/atl-alertdialog-dismiss-20261222/0001-alertdialog-builder-setondismiss.patch`（427 B，已入库的裸 diff，r127 交付件）
+另：`atl/api-impl/patches/atl-alertdialog-dismiss-20261222/0001-alertdialog-builder-setondismiss.patch`（427 B，已入库的裸 diff，r127 交付件）
 与 `upstream/0001-…`（format-patch 版）**不同属预期**（前者无 mail 头），README 已写明「交付前裸补丁 / 上游件在 `upstream/`」。
 
 本地 r127 系列：在 `/tmp` 复制 `device/out/atl-webview-state-r127-20261217/src/android_translation_layer`（126 M）后
@@ -125,7 +125,7 @@ CI 作业：`!383` pipeline `3232906153` jobs = `[19214453464 lint success 28.92
   同线程重入已被 depth 拦下，跨线程重入也被同一 `synchronized(scriptDialogWaitLock)` 串行 ⇒ 当前模型下成立（记为 F5 假设）。
 
 **局限（必须如实记）**：五臂探针的 `WebChromeClient` 在回调**内部同步**调 `result.confirm()/cancel()`
-（`atl/patches/atl-webview-dialogs-20261221/probe/java/com/example/atldialogprobe/DialogProbeActivity.java:81,94,96,109,111`），
+（`atl/webview/patches/atl-webview-dialogs-20261221/probe/java/com/example/atldialogprobe/DialogProbeActivity.java:81,94,96,109,111`），
 `awaitScriptDialogResult` 首行 `isHandled()` 即返回 ⇒ **新单 loop / quit / timeout / 嵌套 路径没有被任何五臂执行**；
 这部分只由「编译 + `javap`/`nm` 符号 + 代码审阅」保证，**未**在真实点击的异步弹窗上复测**（worker 报告 §4 已如实披露）。
 
@@ -144,7 +144,7 @@ CI 作业：`!383` pipeline `3232906153` jobs = `[19214453464 lint success 28.92
 
 | 命令 / 检查 | rc | 读数 |
 |---|---|---|
-| `timeout -k 10 300 bash atl/scripts/atl-webview-dialogs.sh --self-test` | **0** | `SELF-TEST PASS: 78/78 对照符合契约（含判红阴性对照）`（1.4 s；我用默认 OUT=历史目录跑，纯离线，未写任何文件） |
+| `timeout -k 10 300 bash atl/webview/scripts/atl-webview-dialogs.sh --self-test` | **0** | `SELF-TEST PASS: 78/78 对照符合契约（含判红阴性对照）`（1.4 s；我用默认 OUT=历史目录跑，纯离线，未写任何文件） |
 | `cat device/out/atl-webview-dialogs-nits-20261222/summary.tsv` | — | 5 行全 `contract=ok`：baseline `FAIL/dialog-callbacks-missing`、fixed `PASS/webview-dialogs-ok`、blank `FAIL/negative-control-blank`、unhandled `PASS/unhandled-dismissed-ok`、falseclient `PASS/falseclient-cancelled-ok` |
 | 各臂 `verdict.txt` vs `summary.tsv` | — | 逐字段一致（verdict/reason/contract/apk_sha256/env_spec） |
 | `sandbox.out` 末行 | — | 5 臂全 `stage=5-window` |
@@ -154,8 +154,8 @@ CI 作业：`!383` pipeline `3232906153` jobs = `[19214453464 lint success 28.92
 | `device/out/atl-webview-dialogs-nits-20261222/{master,local}-ninja.log` | — | `144/144` 收尾、`grep -c error:` = 0（两套） |
 | `selftest.log` | — | 存在（5875 B，19:01），末行同 78/78 |
 
-**F1 核实（`--build-prefix` 只打 0001）**：`atl/scripts/atl-webview-dialogs.sh:34` `PATCH="$PATCH_DIR/0001-webchrome-js-dialogs.patch"`，
-`do_build_prefix` 只 `git apply "$PATCH"`（:456-472），**没有 0002**；`grep -n "0002" atl/scripts/atl-webview-dialogs.sh` = **0 命中**。
+**F1 核实（`--build-prefix` 只打 0001）**：`atl/webview/scripts/atl-webview-dialogs.sh:34` `PATCH="$PATCH_DIR/0001-webchrome-js-dialogs.patch"`，
+`do_build_prefix` 只 `git apply "$PATCH"`（:456-472），**没有 0002**；`grep -n "0002" atl/webview/scripts/atl-webview-dialogs.sh` = **0 命中**。
 即：`--build-prefix` / `--all` 造出的「已修前缀」= r127+0001，**不含** MR `!379` 的第二枚 commit；而五臂全绿（因只走同步路径）⇒ 会静默掩盖 0002 缺失。
 本轮 nits 前缀是手工 0001+0002 构建（我用 `nm`/dex strings 已证实含新 native），与报告 §4 的披露一致。
 
@@ -163,8 +163,8 @@ CI 作业：`!383` pipeline `3232906153` jobs = `[19214453464 lint success 28.92
 
 | 项 | 命令 | 读数 |
 |---|---|---|
-| `!379` receipt verify | `upstream-gate verify --receipt device/out/atl-webview-dialogs-nits-20261222/gate-receipt.json --draft atl/patches/atl-webview-dialogs-20261221/upstream/MR-DESCRIPTION.md` | **rc=0** `[PASS] U22`；receipt `rc=0, pass 21 / warn 0 / fail 0 / skip 0`，`draft_sha256=5d2a098c…` == `sha256sum MR-DESCRIPTION.md` ✓ |
-| `!383` receipt verify | `upstream-gate verify --receipt device/out/atl-upstream-send-alertdialog-20261222/receipt.json --draft atl/patches/atl-alertdialog-dismiss-20261222/MR-DESCRIPTION.md` | **rc=0** `[PASS] U22`；receipt `rc=0, pass 20 / warn 1 / fail 0 / skip 0`（WARN=U4 另起一线），`draft_sha256=77abd740…` == 本地 sha ✓ |
+| `!379` receipt verify | `upstream-gate verify --receipt device/out/atl-webview-dialogs-nits-20261222/gate-receipt.json --draft atl/webview/patches/atl-webview-dialogs-20261221/upstream/MR-DESCRIPTION.md` | **rc=0** `[PASS] U22`；receipt `rc=0, pass 21 / warn 0 / fail 0 / skip 0`，`draft_sha256=5d2a098c…` == `sha256sum MR-DESCRIPTION.md` ✓ |
+| `!383` receipt verify | `upstream-gate verify --receipt device/out/atl-upstream-send-alertdialog-20261222/receipt.json --draft atl/api-impl/patches/atl-alertdialog-dismiss-20261222/MR-DESCRIPTION.md` | **rc=0** `[PASS] U22`；receipt `rc=0, pass 20 / warn 1 / fail 0 / skip 0`（WARN=U4 另起一线），`draft_sha256=77abd740…` == 本地 sha ✓ |
 | 仓内红线棘轮 | `python3 atl/scripts/tools/redline-check.py` | **rc=0** `REDLINE OK: 76 files / 186 hits <= frozen baseline` |
 | 新/改文件三词扫描（同 `redline-check.py:20` 的 `PAT`，三词见源码） | 自写 python 扫 `git status` 列出的 15 个新/改文件（脚本只扫 `git ls-files`，未跟踪新文件它漏扫） | **0 命中** |
 | `git status --porcelain` | — | 仅预期（worker 产出 14 项 = 8×`M`：两个 patch 目录的 README + `0002-webview-async-jsdialog.patch` + `upstream/{0002,COMMIT-MESSAGE-0002,MR-DESCRIPTION,README,SENT}`；6×`??`：`atl-alertdialog-…/{COMMIT-MESSAGE,MR-DESCRIPTION,SENT}.md`、`…/upstream/`、两份新报告）；加本复核报告 = 15 项；**无 staged**；`HEAD=38dec0de22` |
@@ -205,9 +205,9 @@ notes：`/projects/23475119/events?action=commented&after=2026-12-14` 中 `xiaqu
 
 ### P1
 
-- **F1（P1，工具链路）`atl/scripts/atl-webview-dialogs.sh` 的 `--build-prefix` 只打 0001、漏 0002 ⇒ 「已修前缀」与 MR head 不一致且五臂会静默通过**
-  - 位置：`atl/scripts/atl-webview-dialogs.sh:34`（`PATCH="$PATCH_DIR/0001-webchrome-js-dialogs.patch"`）+ `:456-472`（`do_build_prefix` 只 apply `$PATCH`）；
-    `grep -n "0002" atl/scripts/atl-webview-dialogs.sh` = 0 命中。
+- **F1（P1，工具链路）`atl/webview/scripts/atl-webview-dialogs.sh` 的 `--build-prefix` 只打 0001、漏 0002 ⇒ 「已修前缀」与 MR head 不一致且五臂会静默通过**
+  - 位置：`atl/webview/scripts/atl-webview-dialogs.sh:34`（`PATCH="$PATCH_DIR/0001-webchrome-js-dialogs.patch"`）+ `:456-472`（`do_build_prefix` 只 apply `$PATCH`）；
+    `grep -n "0002" atl/webview/scripts/atl-webview-dialogs.sh` = 0 命中。
   - 证据：本轮 nits「fixed」前缀是**手工** 0001+0002 构建（我用 `nm -D` 查到 `Java_android_webkit_WebView_native_1waitScriptDialog`/`…quitScriptDialogWait`、
     `unzip -p api-impl.jar '*.dex' | strings` 各 1 命中）；若有人照脚本跑 `--build-prefix`/`--all`，得到的是 r127+0001（无 0002），
     五臂仍 `contract=ok`（探针只走同步回调）⇒ 会把「0002 丢了」掩盖成绿灯。worker 报告 §4/§5 已披露「未改脚本」，故不阻塞远端 MR，但应尽快补。
@@ -218,8 +218,8 @@ notes：`/projects/23475119/events?action=commented&after=2026-12-14` 中 `xiaqu
 ### P2
 
 - **F2（P2，文档数字）`0002` 增量写成 `+182/−10`，实际 `+192/−10`**
-  - 位置：`atl/reports/atl-nits-20261222.md:13`、`atl/patches/atl-webview-dialogs-20261221/upstream/SENT.md:10`、
-    `atl/patches/atl-webview-dialogs-20261221/upstream/README.md:6` 与 `:16`。
+  - 位置：`atl/webview/reports/atl-nits-20261222.md:13`、`atl/webview/patches/atl-webview-dialogs-20261221/upstream/SENT.md:10`、
+    `atl/webview/patches/atl-webview-dialogs-20261221/upstream/README.md:6` 与 `:16`。
   - 证据：`git show --numstat 6f34527` = `97+2+39+54 = 192` 增、`2+8 = 10` 删（我 /tmp 重放同值）；patch 自身头部 `…0002-….patch:23` 写 `4 files changed, 192 insertions(+), 10 deletions(-)`。
     **累计 `+306/−1` 是对的**（远端 compare 306/1），差异原因：0002 删掉的 10 行里有 8 行是 0001 新加的、2 行是 `private boolean` 替换成 `volatile`，净额不等于两枚之和。
   - 最小修法：4 处 `182` → `192`，并在括号里补一句「（净额 +306/−1 因 0002 删掉 0001 新加的 8 行 + 2 行替换，非两枚直加）」。
@@ -254,13 +254,13 @@ notes：`/projects/23475119/events?action=commented&after=2026-12-14` 中 `xiaqu
 ## 9. 可提交清单 / 需返工项
 
 可提交（均已独立复核通过，改动全在 `atl/`，无 staged、无需 `AGENTS.md`/`phosh` 联动）：
-- `atl/patches/atl-webview-dialogs-20261221/{0002-webview-async-jsdialog.patch,README.md}`
-- `atl/patches/atl-webview-dialogs-20261221/upstream/{0002-api-impl-wait-for-asynchronous-jsresult-on-master-2db81583.patch,COMMIT-MESSAGE-0002.txt,MR-DESCRIPTION.md,README.md,SENT.md}`
-- `atl/patches/atl-alertdialog-dismiss-20261222/{upstream/0001-alertdialog-builder-setondismiss.patch,COMMIT-MESSAGE.txt,MR-DESCRIPTION.md,SENT.md,README.md}`
-- `atl/reports/atl-nits-20261222.md`、`atl/reports/atl-upstream-send-alertdialog-20261222.md`
+- `atl/webview/patches/atl-webview-dialogs-20261221/{0002-webview-async-jsdialog.patch,README.md}`
+- `atl/webview/patches/atl-webview-dialogs-20261221/upstream/{0002-api-impl-wait-for-asynchronous-jsresult-on-master-2db81583.patch,COMMIT-MESSAGE-0002.txt,MR-DESCRIPTION.md,README.md,SENT.md}`
+- `atl/api-impl/patches/atl-alertdialog-dismiss-20261222/{upstream/0001-alertdialog-builder-setondismiss.patch,COMMIT-MESSAGE.txt,MR-DESCRIPTION.md,SENT.md,README.md}`
+- `atl/webview/reports/atl-nits-20261222.md`、`atl/reports/atl-upstream-send-alertdialog-20261222.md`
 
 需返工（建议同批修完再提交，均不阻塞远端 MR `!379`/`!383`）：
-1. **F1（P1）** `atl/scripts/atl-webview-dialogs.sh`：`PATCHES` 数组补上 0002 + 自测断言。
+1. **F1（P1）** `atl/webview/scripts/atl-webview-dialogs.sh`：`PATCHES` 数组补上 0002 + 自测断言。
 2. **F2（P2）** 4 处 `+182/−10` → `+192/−10`。
 3. **F3（P2）** 刷新 `device/out/atl-webview-dialogs-nits-20261222/prefix-artifacts.sha256` 并补 `prefix-vs-base.diff`。
 4. **F4/F5/F6（P2）** 可选：`JsResult` 真原子 first-wins、C 侧单等待者显式守卫、`!383` 构建日志落盘。
@@ -290,7 +290,7 @@ unzip -p api-impl.jar '*.dex' | strings | grep -c native_waitScriptDialog
 # 门禁/自测/收尾
 upstream-gate verify --receipt <两个 receipt> --draft <对应 MR-DESCRIPTION.md>   # 均 rc=0
 python3 atl/scripts/tools/redline-check.py                                       # rc=0
-bash atl/scripts/atl-webview-dialogs.sh --self-test                              # 78/78 rc=0（F1 返工后 81/81，见 §11）
+bash atl/webview/scripts/atl-webview-dialogs.sh --self-test                              # 78/78 rc=0（F1 返工后 81/81，见 §11）
 ps -eo comm | grep -cx android-translation-layer                                 # 0
 ```
 
@@ -303,22 +303,22 @@ ps -eo comm | grep -cx android-translation-layer                                
 
 ### 11.1 F1（P1）已修 ✅
 
-- `atl/scripts/atl-webview-dialogs.sh:34-37`：`PATCH` 单路径已换成有序数组 `PATCHES=(0001-webchrome-js-dialogs.patch 0002-webview-async-jsdialog.patch)`；
+- `atl/webview/scripts/atl-webview-dialogs.sh:34-37`：`PATCH` 单路径已换成有序数组 `PATCHES=(0001-webchrome-js-dialogs.patch 0002-webview-async-jsdialog.patch)`；
   `do_build_prefix` 相应改成：逐枚存在校验（`:427-430`）→ **逆序**反打（`:462-469`）→ 逐枚 `apply --check`（`:470-473`）→ **按序**打 0001+0002（`:482-486`）。
-  `git diff --stat atl/scripts/atl-webview-dialogs.sh` = `1 file changed, 37 insertions(+), 12 deletions(-)`，无 `--run`/`--build`/verdict 逻辑改动（我逐行看过 diff）。
+  `git diff --stat atl/webview/scripts/atl-webview-dialogs.sh` = `1 file changed, 37 insertions(+), 12 deletions(-)`，无 `--run`/`--build`/verdict 逻辑改动（我逐行看过 diff）。
 - 自测新增 3 条断言（`:1010-1017`）：每枚存在 / `PATCHES` 含 0002 / 顺序 `0001→0002` ⇒ 计数 78 → **81**。
-- 重跑：`bash atl/scripts/atl-webview-dialogs.sh --self-test` → **`SELF-TEST PASS: 81/81`，rc=0**（仓内直跑）；
+- 重跑：`bash atl/webview/scripts/atl-webview-dialogs.sh --self-test` → **`SELF-TEST PASS: 81/81`，rc=0**（仓内直跑）；
   另在 `/tmp/rev-atl-20261222/clean`（只 `cp -a atl/` 的隔离副本，不带 `device/out`）重跑 → **同样 `SELF-TEST PASS: 81/81`，rc=0** ⇒ 自测不依赖未跟踪证据目录。
-- 残留检查：`grep -rn "78/78" atl/` 仅剩**历史记录类**文本，且 `atl/reports/atl-nits-20261222.md:21,81` 都带「（复核后补 F1 脚本断言，现为 81/81）」括注；
-  `atl/patches/atl-webview-dialogs-20261221/README.md:82,90,119`、`atl/patches/…/upstream/SENT.md:30`、`atl/TRAJECTORY.md:38` 已写 81/81；
-  `atl/reports/atl-p2-fixes-20261222.md:140` / `atl-falseclient-20261222.md` 的 78/78 是上一轮历史报告（不应改）。
-  `grep -rn "0002" atl/scripts/atl-webview-dialogs.sh` 现命中 4 处（原 0）。
+- 残留检查：`grep -rn "78/78" atl/` 仅剩**历史记录类**文本，且 `atl/webview/reports/atl-nits-20261222.md:21,81` 都带「（复核后补 F1 脚本断言，现为 81/81）」括注；
+  `atl/webview/patches/atl-webview-dialogs-20261221/README.md:82,90,119`、`atl/patches/…/upstream/SENT.md:30`、`atl/TRAJECTORY.md:38` 已写 81/81；
+  `atl/webview/reports/atl-p2-fixes-20261222.md:140` / `atl-falseclient-20261222.md` 的 78/78 是上一轮历史报告（不应改）。
+  `grep -rn "0002" atl/webview/scripts/atl-webview-dialogs.sh` 现命中 4 处（原 0）。
 
 ### 11.2 F2（P2）已改 ✅
 
-- 4 处 `+182/−10` → `+192/−10`：`atl/reports/atl-nits-20261222.md:13`、`atl/patches/atl-webview-dialogs-20261221/upstream/README.md:6` 与 `:16`、`…/upstream/SENT.md:10`；
+- 4 处 `+182/−10` → `+192/−10`：`atl/webview/reports/atl-nits-20261222.md:13`、`atl/webview/patches/atl-webview-dialogs-20261221/upstream/README.md:6` 与 `:16`、`…/upstream/SENT.md:10`；
   且都补了净额解释（「净额 +306/−1 因 0002 删掉 0001 新加 8 行并替换 2 行」）。
-- 残留 `182`：`grep -rn "182/−10"` 仅命中 `atl/reports/atl-nits-20261222.md:115`，那是「F2 已改：`+182/−10` → `+192/−10`」的变更记录（**合理保留**）。
+- 残留 `182`：`grep -rn "182/−10"` 仅命中 `atl/webview/reports/atl-nits-20261222.md:115`，那是「F2 已改：`+182/−10` → `+192/−10`」的变更记录（**合理保留**）。
 - 与实测一致：`git show --numstat 6f34527`（我 /tmp 重放）仍 = 192 增 / 10 删，patch 头部第 23 行同。
 
 ### 11.3 F3（P2）已刷新 ✅
@@ -334,12 +334,12 @@ ps -eo comm | grep -cx android-translation-layer                                
 - `python3 atl/scripts/tools/trajectory-check.py` → **rc=0**（`front-matter 有效且未过期 (today=2026-12-22)`）。
 - `python3 atl/scripts/tools/redline-check.py` → **rc=0**（`76 files / 186 hits <= frozen baseline`）；新增已跟踪文件无红字命中。
 - 两 receipt `upstream-gate verify` → **均 rc=0**（`[PASS] U22 receipt 校验通过`），sha 绑定未变（`5d2a098c…` / `77abd740…`）。
-- `git status --porcelain`：仍均预期（新增仅 `M atl/TRAJECTORY.md`、`M atl/scripts/atl-webview-dialogs.sh`；无 staged，`HEAD=38dec0de22`）；
+- `git status --porcelain`：仍均预期（新增仅 `M atl/TRAJECTORY.md`、`M atl/webview/scripts/atl-webview-dialogs.sh`；无 staged，`HEAD=38dec0de22`）；
   `ps -eo comm | grep -cx android-translation-layer` = **0**。
 
 ### 11.5 返工后剩余 note（P2，不阻塞）
 
-- **D1（P2，文档内部矛盾，1 行）**：`atl/reports/atl-nits-20261222.md:97` 仍写「未改 `atl/scripts/atl-webview-dialogs.sh`（其 `--build-prefix` 仍只应用本地 0001…）」，
+- **D1（P2，文档内部矛盾，1 行）**：`atl/webview/reports/atl-nits-20261222.md:97` 仍写「未改 `atl/webview/scripts/atl-webview-dialogs.sh`（其 `--build-prefix` 仍只应用本地 0001…）」，
   与同文件 `:113` 的「F1 已修」矛盾。最小修：在 `:97` 尾加「（复核后已改：现按 `PATCHES` 打 0001+0002 并增自测断言，见 §6）」。
 - **D2（P2，证据快照）**：`device/out/atl-webview-dialogs-nits-20261222/selftest.log` 仍是 19:01 的 **78/78**（未重跑落盘；报告 `atl-nits-20261222.md:81` 已括注「现 81/81」）。
   最小修：重跑 `--self-test` 落盘一份 `selftest-81.log`（或改名保留两份），避免读数与当前脚本对不上。
@@ -349,5 +349,5 @@ ps -eo comm | grep -cx android-translation-layer                                
 
 - **PASS**（0 P0 / **0 P1** / 8 P2：F2–F7 中 F2/F3 已闭环，F4/F5/F6/F7 为已知 note；另加 D1/D2 两条新 note）。
 - **Merge verdict: OK**（仅剩 2 条单行级 P2 文档/证据 note，可在提交时顺手带上，不阻塞合并；远端 MR `!379`/`!383` 状态未因返工变动，仍 Draft）。
-- 可提交清单在 §9 基础上追加：`atl/scripts/atl-webview-dialogs.sh`、`atl/TRAJECTORY.md`（即当前 `git status` 的 10×`M` + 6×`??` + 本报告，均由本轮与上轮改动构成，无外来文件）。
+- 可提交清单在 §9 基础上追加：`atl/webview/scripts/atl-webview-dialogs.sh`、`atl/TRAJECTORY.md`（即当前 `git status` 的 10×`M` + 6×`??` + 本报告，均由本轮与上轮改动构成，无外来文件）。
 

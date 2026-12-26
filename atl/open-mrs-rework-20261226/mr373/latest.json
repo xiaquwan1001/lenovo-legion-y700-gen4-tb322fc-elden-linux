@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-26T04:25:19Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "android_translation_layer/android_translation_layer",
+ "draft": "atl/open-mrs-rework-20261226/mr373/MR-DESCRIPTION.reworked.md",
+ "draft_sha256": "2d8e8229eeeb963b486a6834f93112747b141b7b4d44ebb6a5806c55ecebb184",
+ "inputs_sha256": "2d8e8229eeeb963b486a6834f93112747b141b7b4d44ebb6a5806c55ecebb184",
+ "ttl_until": "2026-12-26T08:25:19Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 20,
+  "warn": 1,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "android_translation_layer/android_translation_layer 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：media: MediaCodec.queueInputBuffer (offset, size) in src/api-impl/android/media/MediaCodec.java"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：queueInputBuffer ignored offset/size so the AOSP call pattern handed libav the padding"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing native get_nio_buffer()/get_nio_buffer_size() buffer window (src/api-impl-jni/util.c)"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重通过（5 组同义词 / state=all / 全历史 / issue+PR / 分支）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "WARN",
+   "msg": "长度：1315 字符 > 软线 1200"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：register/hex"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=1"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：Qianhui Xu"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：ATL b87f0455f, host x86-64 Linux"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：1-frame H.264 testsrc 320x240, surface attached, put() without flip() then queueInputBuff…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：map (offset, size) onto the Java buffer window and clear the buffer on free (1 file, +10/…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

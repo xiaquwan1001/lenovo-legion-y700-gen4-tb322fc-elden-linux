@@ -6,7 +6,7 @@
 ## 1. 方向与边界
 
 - ATL（Android Translation Layer）通用上游跟进仓：上游补丁系列、功能探针/复现/构建脚本、历史报告。
-- 收 ATL 通用主题目录（`atl/` 下 `patches/`、`drafts/`、`scripts/`、`reports/`、`archive/`）；droidloom/Waydroid 运行时、设备镜像、设备 profile 留源仓/别处（溯源与边界用 `git log -3 -- atl/MIGRATION.md atl/README.md` 复核）。
+- 收 ATL 通用主题目录（`atl/` 下按功能面分 `webview/` `clipboard/` `opensles-audio/` `openxr/` `api-impl/` `runtime/`，另有任务目录 `open-mrs-rework-20261226/`、主题根 `reports/` `scripts/` 与 `archive/`）；droidloom/Waydroid 运行时、设备镜像、设备 profile 留源仓/别处（溯源与边界用 `git log -3 -- atl/MIGRATION.md atl/README.md` 复核）。
 
 ## 2. 关键决策与路线
 
@@ -27,10 +27,10 @@
 ## 4. 未决与后续
 
 - **WebView JS 对话框 MR**：**`!379`（Draft，r136 commit `6f34527d`）**，2026-12-22 首投、r135 增第二 commit、r136 修首轮三条 nit（`JsResult` volatile、嵌套取消注释、50 ms 分片改单嵌套 loop + deadline + wait-id 匹配 quit）；6 文件 **+306/−1**（0002 为 +192/−10），CI 3233083422 success，门禁 r136 receipt rc=0（PASS 21 / FAIL 0 / WARN 0 / SKIP 0）；基于真实 APK 卡点（Accelerrace，宿主 vscreen + arm64 平板 headless weston 实测弹窗/无 abort/30s 超时；x86 点击 OK 实测 confirm→reload）。
-- **相邻缺口新 MR**：**`!383`（Draft，`2bde3cc0`）`AlertDialog.Builder.setOnDismissListener`**（1 文件 +6；CI 3232906153 success；门禁 rc=0 PASS 20/WARN 1（U4 仅命中自有 !379））2026-12-22 投出；`WebViewClient` API 对齐（`atl/patches/atl-webview-client-r135-20261222/`）仍缺独立 after 证据且 `!359` 未合并，待后续。
-- **探针/工具**：五臂含 `dialog-falseclient`（`--self-test` 81/81，证据 `git log -3 -- atl/reports/atl-falseclient-20261222.md atl/reports/atl-nits-20261222.md`）；`--build-prefix` 现按 `PATCHES` 打 0001+0002 且遇软链前缀 rc=2 防写穿历史证据。
+- **相邻缺口新 MR**：**`!383`（Draft，`2bde3cc0`）`AlertDialog.Builder.setOnDismissListener`**（1 文件 +6；CI 3232906153 success；门禁 rc=0 PASS 20/WARN 1（U4 仅命中自有 !379））2026-12-22 投出；`WebViewClient` API 对齐（`atl/webview/patches/atl-webview-client-r135-20261222/`）仍缺独立 after 证据且 `!359` 未合并，待后续。
+- **探针/工具**：五臂含 `dialog-falseclient`（`--self-test` 81/81，证据 `git log -3 -- atl/runtime/reports/atl-falseclient-20261222.md atl/webview/reports/atl-nits-20261222.md`）；`--build-prefix` 现按 `PATCHES` 打 0001+0002 且遇软链前缀 rc=2 防写穿历史证据。
 - **OpenXR**：墙在“没有真 OpenXR runtime”而非 ATL 桩本身；`!375`（fail-fast）与 `#129` 等维护者响应；“伪造返回值”不可取。
-- **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（证据 `git log -3 -- atl/reports/atl-feature-upstream-r127-20261217.md`）。
+- **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（证据 `git log -3 -- atl/webview/reports/atl-feature-upstream-r127-20261217.md`）。
 - **能力矩阵余项**：MediaCodec 完整面、多进程、32 位等未覆盖行；WebView 仍有能力矩阵余项待逐轮清理。
 - **桌面集成**：默认前缀恢复属本机状态、未入库；`atl-desktop.sh --install/--run` 已能按 `.desktop` 实跑。
 - **红线清理**：历史 `reports/`、`LICENSE`、patch `From:` 元数据与 `README/MIGRATION` 的迁移来源叙述保持原样。
@@ -39,4 +39,4 @@
 
 - 完整提交史：`git log --reverse --date=short --pretty=format:'%h %ad %s'`；文件级改动：`git log --reverse --stat`。
 - 迁移来源/源仓（未改）：`git log -3 -- atl/MIGRATION.md atl/README.md`。
-- 仓内报告：`atl/reports/atl-*`、`atl/reports/artifacts/`；补丁：`atl/patches/atl-*`；草稿：`atl/drafts/atl-*`；脚本：`atl/scripts/atl-*`；归档：`atl/archive/`。
+- 仓内按功能面分节：`atl/webview/`（补丁/脚本/报告/artifacts）、`atl/clipboard/`、`atl/opensles-audio/`、`atl/openxr/`、`atl/api-impl/`（补丁/草稿/脚本/探针）、`atl/runtime/`（补丁/草稿/脚本/报告）；上游整备任务 `atl/open-mrs-rework-20261226/`；主题根跨面板 `atl/reports/`（轮次报告+sends+artifacts）；脚本全部随功能面入各节；归档：`atl/archive/`。

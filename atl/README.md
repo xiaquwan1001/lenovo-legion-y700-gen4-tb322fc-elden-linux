@@ -1,8 +1,35 @@
-# atl/ — Android Translation Layer（ATL 用户态）
+# atl/ — Android Translation Layer（ATL 用户态，主题内按功能面分节）
 
-- `patches/` `drafts/`：ATL / bionic / art 相关补丁与上游草稿。
-- `scripts/`：ATL 构建、沙箱与探针脚本。
-- `reports/`：ATL 能力面与实测报告；`archive/`：归档。
+> 2026-12-26 主题内细分：`webview/ clipboard/ opensles-audio/ openxr/ api-impl/ runtime/` + 上游整备任务 `open-mrs-rework-20261226/`。
+> 主题根保留跨轮次 `reports/` 与 `archive/`；脚本随功能面入各节。
+
+## 目录（主题内小板块）
+
+- `webview/`：**WebView / WebChromeClient 功能面（r106/r110/r116/r121/r127/r135 + dialogs !379）**
+  - `patches/`：`atl-webview-*`、`atl-webchrome-client-r121`、`atl-webview-dialogs-20261221`（含 upstream/）
+  - `scripts/`：`atl-webview.sh`、`atl-webview-js.sh`、`atl-webview-bridge.sh`、`atl-webview-state.sh`、`atl-webchrome-client.sh`、`atl-webview-dialogs.sh`、`atl-webview-dialogs-real-apk.sh`
+  - `reports/`：`atl-feature-upstream-r127`、`atl-func-r106/r110/r116/r121`、`atl-func-webview-dialogs`、`atl-webview-dialogs-real-apk`、`atl-nits`、`atl-p2-fixes`、review/reviewer 复核件；`reports/artifacts/`（r106/r110-func/r116-func/r121-func/r121/r127）
+- `clipboard/`：**剪贴板读路径（r109，MR !377 已关闭留档）**
+  - `patches/atl-clipboard-20261215/`、`drafts/atl-upstream-20261217-clipboard-read-path/`（SENT/MR 描述；重复 patch 已删）、`scripts/atl-clipboard.sh`、`reports/atl-func-r109-20261215.md`、`reports/artifacts/atl-r109-20261215/`
+- `opensles-audio/`：**OpenSLES / 音频与桌面集成（r126）**
+  - `patches/atl-opensles-audio-20261205/`、`scripts/{atl-opensles-install.sh,atl-opensles-shim.sh,atl-audio-matrix.sh,atl-audio-probe.sh}`、`reports/atl-desktop-r126-20261217.md`、`reports/artifacts/r126/`
+- `openxr/`：**OpenXR fail-fast / forge 与 Vulkan/GLES surface**
+  - `patches/{atl-openxr-failfast-20261212,atl-openxr-forge-20261213}`、`drafts/01-libandroid-openxr-null-guards/`（!375 草案）、`scripts/{atl-vulkan-wsi.sh,atl-gles-surface.sh}`
+- `api-impl/`：**api-impl / libandroid 侧补丁与上游 MR 草案（!368/!369/!373/!374/!376/!383 等）**
+  - `patches/`：`atl-20261205`（input accessors）、`atl-alertdialog-dismiss-20261222`（!383）、`atl-gap-r69`、`atl-r25`、`atl-r71`、`atl-r74`
+  - `drafts/`：`atl-upstream-20261206`（!368/!369）、`atl-upstream-20261214-queueinput-offset-size`（!373）、`atl-upstream-20261215-compose-stubs`（!374）、`02-api-impl-fragment-activity-created`（!376）
+  - `scripts/{atl-api-impl-patch.sh,atl-func-mediacodec.sh}`、`probes/atl-mediacodec/`
+- `runtime/`：**运行时/沙箱/自编链/资源 SDK（跨功能面工具链）**
+  - `patches/{atl-20261205-r22,atl-gap-r86-20261212}`、`drafts/atl-resources-sdk-issue-20261220/`
+  - `scripts/{atl-run.sh,atl-sandbox.sh,atl-sandbox-matrix.sh,atl-sandbox-tmpdir.sh,atl-p0-build.sh,atl-wrap-repro.sh,atl-pthread-probe.sh,atl-desktop.sh}`
+  - `reports/{atl-func-r104,atl-falseclient-20261222,atl-arm64-accelerace-real-apk-20261222,researcher-atl-accelerace-gaps-20261222,worker-atl-accelerace-closure-20261222,atl-resources-sdk-draft-20261220}.md`
+- `open-mrs-rework-20261226/`：**open MR 整备一批任务（mr368–mr383 的 README/patch/evidence/outbound + 整备报告）**
+- 主题根（跨轮次）：`reports/`（route-plan、maintainer-reply、upstream-send-r*、reviewer audit、`atl-mr383-dismiss-test-plan` 等 + `artifacts/` 轮次证据）、`archive/`（历史归档，默认不检索）。
+
+**2026-12-26 删除（重复/过时，不再搬运）**
+- `atl/reports/MOVED-TO-armlinux-atl.md`：迁移期纯指针文档。
+- `atl/drafts/atl-upstream-20261217-clipboard-read-path/0001-clipboard-read-path.patch`：与 `atl/clipboard/patches/atl-clipboard-20261215/0001-clipboard-read-path.patch` 逐字节重复（保留 patches 版，草稿目录留 SENT/MR 描述）。
+- `atl/drafts/atl-upstream-draft-20261215/`（父 README）：其 01/02 两件已分入 `openxr/drafts/` 与 `api-impl/drafts/`，父目录仅剩索引且与 `reports/atl-upstream-draft-20261215.md` 重复。
 
 ---
 
@@ -12,14 +39,13 @@
 测试机可能是 Lenovo Y700（elden/TB322FC），但本仓代码/补丁**不带产品/机型特例**；设备 profile 与硬件证据留在 `xqh/y700-elden`。
 
 ## 边界
-- `patches/atl-*`：ATL 上游补丁系列（WebView / Clipboard / OpenXR / OpenSLES / Compose stubs 等）；`drafts/atl-*`：上游草稿
-- `scripts/atl-*`：功能探针/复现/构建脚本
-- `reports/atl-*`：相关历史报告（由 y700-elden 按路径前缀迁移；历史证据全量仍在 y700）；`archive/`：归档
+- 各功能面下 `patches/`：ATL 上游补丁系列；`drafts/`：上游草稿；`scripts/`：功能探针/复现/构建脚本；`reports/`：报告与证据。
+- 主线台账：`upstream/versions/upstream-watch.tsv`（ATL 8 条 in-flight MR）；轮次报告与 artifacts 在 `atl/reports/`。
 - 不收：droidloom/Waydroid 运行时、设备镜像、含 `elden` 名的设备 profile（留 y700）
 - `external/`（gitignore，仅本地）：ATL 大件工作区收归——`atl-arm64/`（arm64 交叉 rootfs/工具链，7.2G）、`atl-review-dialogs-20261221/`（对话框复核前缀/探针/证据，1.8G）、`projects/armlinux-atl/`（外部 clone + `out` 软链）；`~/atl-arm64`、`~/atl-review-dialogs-20261221`、`~/projects` 留同名软链指向此处（文档内绝对路径继续可用，2026-12-22 迁入）
 
 ## 上游
-Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*`）。
+Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*` 与 `upstream/versions/upstream-watch.tsv`）。
 
 ## 迁移来源
 迁移来源见 `git log -3 -- atl/MIGRATION.md`：来自 `xqh/y700-elden@05b145253f7a2d29ca3c67936ef5e9cd1417f770`，
@@ -27,4 +53,4 @@ Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*`）�
 
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
-- 投递上游前按 y700 仓技能 `upstream-pr-etiquette` 自查；每条论断附可复现证据。
+- 投递上游前按 `upstream/etiquette` 自查；每条论断附可复现证据。

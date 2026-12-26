@@ -79,9 +79,9 @@ clang-format -i src/api-impl-jni/widgets/android_webkit_WebView.c
 
 ## 4. 落盘清单
 
-- `atl/patches/atl-webview-dialogs-20261221/upstream/SENT.md`（新）、`MR-DESCRIPTION.md`（改为正式投递正文）、
+- `atl/webview/patches/atl-webview-dialogs-20261221/upstream/SENT.md`（新）、`MR-DESCRIPTION.md`（改为正式投递正文）、
   `README.md`（状态/统计更新）、`0001-...patch`（clang-format 修正后重生成，+124/−1）
-- `atl/patches/atl-webview-dialogs-20261221/0001-webchrome-js-dialogs.patch`（同步 3 行格式，+120/−0）、`README.md`
+- `atl/webview/patches/atl-webview-dialogs-20261221/0001-webchrome-js-dialogs.patch`（同步 3 行格式，+120/−0）、`README.md`
 - `atl/TRAJECTORY.md`（下一待办 → 已投 !379）
 - 本报告；证据目录 `device/out/atl-upstream-send-r134-20261222/`（未跟踪：`work/`、`MR-CREATE.json`、`mr379.json`、`jobs.json`、`receipt.json`、`mr-description.md`）
 

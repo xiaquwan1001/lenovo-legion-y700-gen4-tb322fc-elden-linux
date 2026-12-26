@@ -3,7 +3,7 @@
 > 复核者纪律：只读被复核树（不改任何被复核文件、不 commit / 不 push / 不投上游 / 不动远端 MR）；
 > 阴性对照全部在仓外临时目录（`/tmp/atl-review-neg` 本仓 `git clone --no-hardlinks` 副本 + `/tmp/gatecheck`
 > mock 目录）完成；唯一落盘文件 = 本报告。所有外部命令套 `timeout -k`。
-> 复核对象 = `git diff`（`atl/` 12 文件 + 新增 `atl/reports/atl-p2-fixes-20261222.md`；
+> 复核对象 = `git diff`（`atl/` 12 文件 + 新增 `atl/webview/reports/atl-p2-fixes-20261222.md`；
 > 工作区另有 `phosh/drafts/pms-applications-panel-26/SENT.md` 与 `phosh/pms/reports/pms-mr418-tyrylu-a11y-20261221.md`
 > 属另一工单，已核对与本轮无关、未判为本工单问题）。
 
@@ -24,13 +24,13 @@
 | `atl/scripts/tools/redline-allowlist.tsv` | 76 条路径 / 186 hits；实测 `--update` 输出与文件**逐字节相同**（clone 内 `diff` 空）⇒ 脚本生成，非手改 |
 | `atl/{README.md,MIGRATION.md,TRAJECTORY.md}` | 入口全部改为 `python3 atl/scripts/tools/…`；布局改为 `patches/ drafts/ scripts/ reports/ archive/`；`source_commit` = `46473c80e8…`（`git cat-file -e` 有效，= 改动前 HEAD） |
 
-历史 reports 仅改 1 处数字（`atl/reports/atl-func-webview-dialogs-20261221.md:160` `1.6 GB`→`2.0 GB`；实测
+历史 reports 仅改 1 处数字（`atl/webview/reports/atl-func-webview-dialogs-20261221.md:160` `1.6 GB`→`2.0 GB`；实测
 `du -sh device/out/atl-webview-dialogs-20261221` = `2.0G`）；`git diff --stat` 内无其它历史报告/补丁改动。
 `phosh/drafts/pms-applications-panel-26/SENT.md` diff 只含 `!418` 内容（与本轮无关）。
 
 ### B 三条 P2
 
-- **P2-1 环境门**（`atl/scripts/atl-webview-dialogs.sh:571-584`）：`run_one()` 在解析 verdict 前检查
+- **P2-1 环境门**（`atl/webview/scripts/atl-webview-dialogs.sh:571-584`）：`run_one()` 在解析 verdict 前检查
   `sandbox.out`：必须含 `stage=5-window`，且不含 `attribution=unclear` / `window_hit=0`，否则 `return 2` 且**不写
   `verdict.txt`**；用法头注加 `--out` 不要放 `/tmp`（`:20`）。自测新增 5 条（`:862-905`）。
 - **P2-2 探针补全**（`…/probe/…/DialogProbeActivity.java:51,70,90-97`、脚本 `:58-67,117-134,438-500,556-580`）：
@@ -55,7 +55,7 @@
 | `python3 atl/scripts/tools/trajectory-check.py` | 0 | `TRAJECTORY OK: TRAJECTORY.md front-matter 有效且未过期 (today=2026-12-22)` |
 | `python3 atl/scripts/tools/trajectory-check.py --selftest` | 0 | `SELFTEST OK: 1 positive + 6 negative cases (all red as expected)` |
 | `python3 atl/scripts/tools/redline-check.py` | 0 | `REDLINE OK: 76 files / 186 hits <= frozen baseline (76 allowlisted paths)` |
-| `bash atl/scripts/atl-webview-dialogs.sh --self-test` | 0 | `SELF-TEST PASS: 65/65 对照符合契约（含判红阴性对照）`（1.1 s） |
+| `bash atl/webview/scripts/atl-webview-dialogs.sh --self-test` | 0 | `SELF-TEST PASS: 65/65 对照符合契约（含判红阴性对照）`（1.1 s） |
 | 干净 clone 内同命令（`/tmp/atl-review-neg`，`device/out` 不存在） | **1** | `SELF-TEST FAIL: 63/65`（见 Finding P1-1） |
 
 ### 独立阴性对照（仓外临时目录，未改工作区）
@@ -125,7 +125,7 @@
 
 **P1-1｜`--self-test` 依赖未跟踪证据前缀 ⇒ 干净 clone 上 63/65 rc=1**
 
-- 位置：`atl/scripts/atl-webview-dialogs.sh:887-905`（新增 P2-1 正对照）；根因是 `run_one()` 里
+- 位置：`atl/webview/scripts/atl-webview-dialogs.sh:887-905`（新增 P2-1 正对照）；根因是 `run_one()` 里
   `[ -d "$prefix/lib/x86_64-linux-gnu/java/dex/android_translation_layer" ]` 用的是 `derive_paths()` 预先算出的
   `PREFIX`（默认 `$REPO_ROOT/device/out/atl-webview-dialogs-20261221/prefix`，**未跟踪**），子壳里只覆盖了 `OUT`。
 - 证据：本工作区 `--self-test` = `65/65 rc=0`；本仓干净 clone（`git clone --no-hardlinks`，无 `device/out`）同命令 =
@@ -140,7 +140,7 @@
 
 **P2-1｜环境门把「App 启动后崩溃」也归成 rc=2（环境不可用）**
 
-- 位置：`atl/scripts/atl-webview-dialogs.sh:571-579`；归因口径见 `atl/scripts/atl-sandbox.sh:186-195, 380-389`。
+- 位置：`atl/webview/scripts/atl-webview-dialogs.sh:571-579`；归因口径见 `atl/runtime/scripts/atl-sandbox.sh:186-195, 380-389`。
 - 事实：门只认 `stage=5-window`（且无 `attribution=unclear`/`window_hit=0`）。而 `stage=3-native`
   (`vulkan|gl|native_symbol`)、`stage=4-framework` (`java_class|webview|system_service`)、甚至 `SIGSEGV`（`nx>0` ⇒
   `attribution=unclear`）都会落到 `return 2` + 无 verdict ⇒ **真回归导致的前段崩溃会被读成「环境不可用」**而非判据 FAIL。
@@ -150,7 +150,7 @@
 
 **P2-2｜报告里 allowlist 重冻结的描述不实**
 
-- 位置：`atl/reports/atl-p2-fixes-20261222.md:20-22`「用脚本 `--update` 后人工核对，未引入新路径名」。
+- 位置：`atl/webview/reports/atl-p2-fixes-20261222.md:20-22`「用脚本 `--update` 后人工核对，未引入新路径名」。
 - 实测：旧 44 路径 / 99 hits → 新 76 / 186；**新增 42 路径（+103 hits）**，移除 10 路径（−16 hits，含 7 篇已删旧报告与
   改名的 `patches-userland/→patches/`）。新增 42 路径里 39 条是 12-21 迁移/归并提交带入（`archive/…`、`reports/artifacts/r*/receipt.md`、
   `reports/MOVED-TO-…`、`scripts/atl-p0-build.sh`、`patches/atl-openxr-…`），**3 条/8 hits 是 12-22 新报告**
@@ -162,19 +162,19 @@
 
 **P2-3｜patch README 重放小节标题仍写旧仓名**
 
-- 位置：`atl/patches/atl-webview-dialogs-20261221/README.md:106` 「在 armlinux-atl 仓根执行」，而其命令是
+- 位置：`atl/webview/patches/atl-webview-dialogs-20261221/README.md:106` 「在 armlinux-atl 仓根执行」，而其命令是
   `bash atl/scripts/…`（当前主题布局，只能在主仓仓根跑）。最小修法：改成「在主仓仓根执行」。
 
 **P2-4｜脚本默认 `OUT` 仍指向**已冻结的**历史证据目录（foot-gun）**
 
-- 位置：`atl/scripts/atl-webview-dialogs.sh:35`（`OUT="${ATL_DIALOG_OUT:-$REPO_ROOT/device/out/atl-webview-dialogs-20261221}"`，
+- 位置：`atl/webview/scripts/atl-webview-dialogs.sh:35`（`OUT="${ATL_DIALOG_OUT:-$REPO_ROOT/device/out/atl-webview-dialogs-20261221}"`，
   非本轮引入）。`--run` 会 `rm -rf "$OUT/run-$arm"`，裸跑即覆盖 12-21 历史四臂证据与 `summary.tsv`；报告只在「遗留」提了
   `--build-prefix` 会写穿 symlink。最小修法：默认改到新目录（如 `…-p2-20261222`）或在 `[ "$OUT" = "<历史目录>" ]` 且用户
   未显式 `-o` 时 `die_env` 提示用 `--out`。
 
 **P2-5｜「历史证据目录只读未改」措辞过宽**
 
-- 位置：`atl/reports/atl-p2-fixes-20261222.md:3` 与 §B 末「历史目录未被写入（`find … -newermt "2026-12-22 13:40:00"` 为空）」。
+- 位置：`atl/webview/reports/atl-p2-fixes-20261222.md:3` 与 §B 末「历史目录未被写入（`find … -newermt "2026-12-22 13:40:00"` 为空）」。
 - 实测：`13:40` 后命中 0 ✔；但目录内 1911 项在 `12-22 11:13–12:41` 被**前轮**改过（`src/` 11:32–11:34、`build/` 12:41）。
   建议改成「本轮（13:48 起）未写入；当日上午前轮改过 `src/build`（非本轮）」，免与后续复核打架。
 
@@ -188,9 +188,9 @@
 
 **P2-7｜两处小瑕疵（报告性质）**
 
-- `atl/scripts/atl-webview-dialogs.sh:559` 把 `# shellcheck disable=SC2086` 换成了 `# shellcheck:SC2086`（不再是指令，
+- `atl/webview/scripts/atl-webview-dialogs.sh:559` 把 `# shellcheck disable=SC2086` 换成了 `# shellcheck:SC2086`（不再是指令，
   SC2086 不再被抑制）；照抄指令原名即可。
-- `atl/reports/reviewer-atl-mr379-rereview-20261222.md:13` 记 `1199 字符（文件 1200）`，与现行 `MR-DESCRIPTION.md`
+- `atl/webview/reports/reviewer-atl-mr379-rereview-20261222.md:13` 记 `1199 字符（文件 1200）`，与现行 `MR-DESCRIPTION.md`
   （1195 B / 1194 字符，receipt sha 一致）不一致；历史报告按纪律未改，仅记录。另 `trajectory-check.py:145`
   `--today` 非法值、`redline-check.py:22` 仓外调用会抛 traceback（未友好报错），属可选加固。
 
@@ -208,7 +208,7 @@
 
 ## 7. 最小返工项（若要清零 P1）
 
-1. `atl/scripts/atl-webview-dialogs.sh` 的 P2-1 自测正/负四条 case：子壳里补
+1. `atl/webview/scripts/atl-webview-dialogs.sh` 的 P2-1 自测正/负四条 case：子壳里补
    `mkdir -p "$gate/out/prefix/lib/x86_64-linux-gnu/java/dex/android_translation_layer"` 并设 `PREFIX="$gate/out/prefix"`，
    使 `--self-test` 在无 `device/out` 的干净 clone 上仍 65/65 rc=0。（P2-2/3/5 建议同轮改字；P2-1 门收敛可选。）
 
@@ -219,7 +219,7 @@ cd <主仓仓根>
 timeout -k 10 120 python3 atl/scripts/tools/trajectory-check.py                              # rc=0
 timeout -k 10 120 python3 atl/scripts/tools/trajectory-check.py --selftest                    # rc=0
 timeout -k 10 180 python3 atl/scripts/tools/redline-check.py                                  # rc=0, 76 files / 186 hits
-timeout -k 20 300 bash atl/scripts/atl-webview-dialogs.sh --self-test                         # rc=0, 65/65
+timeout -k 20 300 bash atl/webview/scripts/atl-webview-dialogs.sh --self-test                         # rc=0, 65/65
 timeout -k 10 120 du -sh device/out/atl-webview-dialogs-20261221                              # 2.0G
 find device/out/atl-webview-dialogs-20261221 -newermt "2026-12-22 13:40:00" | wc -l           # 0
 sha256sum device/out/atl-webview-dialogs-p2-20261222/*.apk                                   # 与 probe-apks.sha256 一致
