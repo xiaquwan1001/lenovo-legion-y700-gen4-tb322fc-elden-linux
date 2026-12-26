@@ -19,7 +19,7 @@
   索引 `device/pitfalls/PITFALLS-INDEX.md`。`pitfalls.db` 为本地可重建索引，不入库。
 - `reports/`：现行设备专题报告（`README.md` 索引）+ `artifacts/` 证据 + `trials/` 2026-12 起上机记录。
 - `archive/`：历史归档（旧报告/旧轮次/迁移前文档/旧 ledger/旧 rootfs 快照），默认不检索。
-- `versions/`：设备级台账（`firmware-manifest.tsv`、`out-artifacts.tsv`、`lane-scope.tsv`、
+- `versions/`：设备级台账（`firmware-manifest.tsv`、`out-artifacts.tsv`、
   `backup-manifest.tsv`、`local-bins.tsv`、`retired-scripts.tsv` 等）。
 - `backup/`：解锁前基线证据（18 件文本，见 `backup/README.md`；其余为本机未跟踪大件）。
 - `out/`：`*.manifest` 构建身份账（其余内容不入库）。

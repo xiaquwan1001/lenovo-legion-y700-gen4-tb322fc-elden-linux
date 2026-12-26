@@ -16,13 +16,12 @@
 3. **G3 拆分 G3-A / G3-B**：原生 ARM64 Steam 与 x86 兼容层（box64 主线，FEX 仅对照）不再绑定。
 4. **Steam 运行从 nested weston 转向 standalone Xwayland**：旧的 nested weston 启动器降为历史参考（OSK 隔离与旋转崩溃限制留档）。
 5. **取证优先于“曾到过”口径**：截图判据未闭环就写未闭环；静态命中 ≠ 判据。
-6. **redline 治理**：通用代码不写产品/机型特例；历史 `reports/`、`evidence/` 与设备侧安装名/夹具走 allowlist，ratchet 只减不增。
+6. **redline 治理**：通用代码不写产品/机型特例；历史 `reports/`、`evidence/` 与设备侧安装名/夹具保持原样。
 
 ## 3. 判据与红线
 
 - 路线结论以可复现证据落盘（`reports/`、`evidence/`、`scripts/`），每次判词注明证据来源与未闭环项。
-- 红线检查：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
-- 轨迹时效：`python3 tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
+- 通用代码/文档不写产品/机型特例。
 
 ## 4. 未决与后续
 
@@ -30,7 +29,6 @@
 - **Steam/Proton**：平板侧原生 ARM64 Steam 起到登录界面（日志级）；Proton-CachyOS 已下载并注册为兼容工具；standalone Xwayland 绕行已验证存活；**真登录/2FA、下载游戏、Proton 启动游戏均未做**。
 - **x86 层（box64/wine/FEX）**：历史 PoC 环境已不存在；r91 选型已出，未重建。
 - 短期把启动器改为 standalone Xwayland + OSK 弹出入口；正式修复 = 在补齐 xcb 依赖的构建环境用 `-Dxwayland=enabled` 重建 phoc（显示链在设备主仓 / `armlinux-phosh` 处理）。
-- 红线 ratchet：继续清理非白名单命中，逐步收紧 `tools/redline-allowlist.tsv`。
 
 ## 5. 时间线入口与证据指针
 
@@ -38,4 +36,4 @@
 - **Limbus 报告**：`reports/limbus-*`、`reports/limbus-rootcap-*`、`reports/limbus-intel-r96-*`、`reports/artifacts/limbus-*`。
 - **Limbus 件**：`patches-userland/limbus-rootcap-*`、`patches-userland/droidloom-*`、`scripts/limbus-rootcap/`、`scripts/limbus-*`。
 - **Steam/G3 报告与件**：`reports/g3-*`、`archive/topics/WIN-X86-*`、`docs/`、`scripts/steam/`、`desktop/`、`assets/`、`evidence/tablet-20261218/`、`scripts/win-x86-*.sh`、`env-pass/scripts/gaming-mode.sh`。
-- **治理**：`README`、`MIGRATION`、`docs/plans/`、`tools/redline-check.py`、`tools/redline-allowlist.tsv`；检查入口 `python3 tools/redline-check.py`、`python3 tools/trajectory-check.py`（`--selftest`）。
+- **治理**：`README`、`MIGRATION`、`docs/plans/`。

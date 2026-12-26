@@ -64,7 +64,7 @@ bash $S/send-gate.sh send    --series <dir> --yes            # 真发：**无 --
 ```
 
 - 顺序固定 **check → request → approve → status → send --dry-run → send**；**`send` 无 force 开关**：receipt（< 24 h、无 FAIL）/ 批准（指纹一致）/ 当日频率三道任一红即 `exit 1`（退出码 0 过 / 1 门拒 / 2 用法或环境错）；跨 UTC 日必须重跑 `check`。
-- **旧入口已取代**：`send-preflight.sh` / `send-approval.sh` / `SEND-TEMPLATE.sh`（仅留 wrapper 兼容）；系列目录 `SEND.sh` 已降为 shim（无参 = dry-run，`--yes` = 真发）。件生成仍用 `git format-patch -N --cover-letter -o out/`。
+- **旧入口已删除**：`send-preflight.sh` / `send-approval.sh` / `send-rate.py` / `SEND-TEMPLATE.sh`（由 `send-gate.sh` 取代）；系列目录 `SEND.sh` 已降为 shim（无参 = dry-run，`--yes` = 真发）。件生成仍用 `git format-patch -N --cover-letter -o out/`。
 - 发完必须回读归档（本技能 §5）并把 MID/Result/patchwork 写回该系列 `SENT.md`；台账只认 `logs/sent-*.txt`。
 
 配置在 `~/.gitconfig`（`sendemail.smtpServer=smtp.ustc.edu.cn`、465/ssl、`smtpUser=xiaqinghuan@mail.ustc.edu.cn`、

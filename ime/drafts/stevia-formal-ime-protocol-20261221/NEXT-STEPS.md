@@ -34,7 +34,7 @@
    （`protocol/input-method-unstable-v2.xml`）。
 6. **工具门禁**：发前跑 `upstream-gate check --channel gitlab --kind reply --repo World/Phosh/stevia`（或 issue），
    留 receipt；发后 API 回读与草稿 strip 相等；成功后追加 `SENT`/`records.tsv` 记录。
-7. **红线**：新文件不含产品/机型标识（`tools/redline-check.py` 只扫 tracked 文件，新目录需另跑同规则 grep 复核；
+7. **红线**：新文件不含产品/机型标识（新目录需另跑同规则 grep 复核；
    2026-12-22 已复核 0 命中）；不写本机路径；不改历史报告；本目录本轮只新增任务文件（按用户放行提交）。
 8. **人工润色**：逐字读过、删 meta 套话、不用 `## Problem/## Root cause` 式四级标题模板。
 

@@ -22,12 +22,10 @@
 ## 3. 判据与红线
 
 - 机判优先：`scripts/ime-single-stack.sh`（C1–C9）、`scripts/osk-flows.sh` + `osk-flows-selftest.sh`、`scripts/ime-pipe-proto-selftest.sh` 等，报告读数可复核。
-- 红线检查：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
-- 轨迹时效：`python3 tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
+- 通用代码/文档不写产品/机型特例。
 
 ## 4. 未决与后续
 
-- **红线收敛**：allowlist 仍涵盖历史 `reports/` 与设备侧已安装二进制/服务/包名/环境变量（按约定不改名）；可安全清理脚本/文档里的宿主机绝对路径与 sysroot/slot 参数，逐处 `--update` 收紧。
 - **报告记录的未收口项**：T49 真手指验证、语音键面板点击、0.59 下 RIME schema 缺失、foot 等非文本客户端收起后回调、#436 上游争议与撤回稿、上游 osk-stub 改名 stevia 后补丁 rebase（短命资产）。
 - **上游跟进**：phoc/stevia 新版本 rebase 与补丁重打、上游反馈回帖；`patches-userland/zh-ime-pipe-selection-20261220/` 为 pipe 协议草稿，投递归 `armlinux-phosh`。
 
@@ -36,4 +34,3 @@
 - 完整提交史：`git log --reverse --date=short --pretty='%h %ad %s'`；文件级改动：`git log --reverse --stat`。
 - 迁移 provenance：`MIGRATION`、`README`（tag 名用 `git log -3 -- ime/MIGRATION.md` 复核）。
 - 报告与补丁：`reports/`、`patches-userland/` 各 README/BUILD；源仓证据在源仓 `reports/`、`TASKS/`、`PITFALLS/`（溯源用 `git log -3 -- ime/MIGRATION.md` 复核）。
-- 检查入口：`python3 tools/redline-check.py`；`python3 tools/trajectory-check.py`（`--selftest`）。

@@ -22,7 +22,7 @@
 - **设备写入口优先**：能用 fastboot 完成的不进 EDL；先查 `device/scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）；归档 `.img` 禁跑 `fsck.f2fs -l` 一类原地改写工具。
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）；QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。
 - **能力缺口默认上游化**：默认 = 查上游是否已有人在做 + **尝试提 PR/MR/issue**，并把缺口登记；本机规避只作「合入前临时手段」，**不得替代立项**。
-- **上游发信**：① 披露 AI 辅助；② 每条论断附可复现证据；③ 逐条回应 reviewer 不说套话；机器检查 `kernel/upstream/scripts/msg-style-check.py`。真正发出内核补丁/上游信件前须经用户二次核对（`kernel/upstream/scripts/send-approval.sh`）。
+- **上游发信**：① 披露 AI 辅助；② 每条论断附可复现证据；③ 逐条回应 reviewer 不说套话；机器检查 `kernel/upstream/scripts/msg-style-check.py`。真正发出内核补丁/上游信件前须经用户二次核对（`kernel/upstream/scripts/send-gate.sh`）。
 - **脚本硬编码**：新增/改写脚本用 `$(dirname "$0")`/仓根派生路径与环境变量（`ELDEN_SERIAL`、`TAB`、`SAMSUNG_MOUNT`/`L2_DIR`、`DEV_USER` 等）覆盖，不写死个人家目录、用户名、单机序列号。
 
 ## 项目记忆（只留「违反即事故」的一行判据）

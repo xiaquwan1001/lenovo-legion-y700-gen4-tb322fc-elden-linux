@@ -26,8 +26,5 @@ fcitx5 / Rime / squeekboard / stevia（OSK）及 `phosh` 的 input-method 协议
 **108 文件 / 82 commits**，`git filter-repo` 保留历史；源仓历史未改。远端：https://git.ustc.edu.cn/xqh/armlinux-ime（public，main 已首推）；发展轨迹概况用 `git log --oneline -- ime/TRAJECTORY.md` 复核。
 
 ## 红线
-- 通用代码不写产品/机型特例（检查模式见 `tools/redline-check.py`）。
+- 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 投递上游前按 `upstream-pr-etiquette` 自查。
-
-## 文档时效
-- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。

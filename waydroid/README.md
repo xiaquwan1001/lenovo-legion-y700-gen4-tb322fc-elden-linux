@@ -29,6 +29,3 @@ Waydroid 上游 + AOSP `hardware/interfaces` / `device/*/waydroid*`（详见各�
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 当前 G2 主路线已切 droidloom，本仓为冷备跟进，不阻塞主线。
-
-## 文档时效
-- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。

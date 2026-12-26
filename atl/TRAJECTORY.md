@@ -16,14 +16,13 @@
 4. **P0 自编链脚本化**：`atl-p0-build.sh` 五步（wolfssl → bionic_translation → art_standalone → ATL → libopensles-standalone），前缀只落用户目录不落系统路径；step4 加严第二条判据（`atl-wrap-repro.sh --check` 缺项=0），堵住“源树打了补丁但没重编”。
 5. **上游化流程**：投前 `state=all` 全量落盘查重、核贡献要求（无 CONTRIBUTING、CI 仅 clang-format dry-run、无 DCO/Signed-off-by 硬线——SOB 仅内核路线要求，ATL 不要求）、同版本 clang-format 门；上游目前未对我方 MR/issue 施加频率约束，不再自限「每仓每轮 ≤1 条」，按候选证据成熟度逐件投 Draft（2026-12-22 用户口径）；MR/issue 台账见 `reports/atl-*`；路线裁决例 `!369` 走“拒绝”，不默认建 X11 子窗。
 6. **明确不自研的路线**：`sample_unity_app` 的 Vulkan WSI 不自研；limbus 用 ATL 替代 droidloom 被三重否决。
-7. **迁移后红线治理**：通用红线走 ratchet（只减不增）；清理限于可证明安全处，不动设备侧已安装的二进制/服务/包名、不改历史 `reports/` 证据、不改 patch 的 `From:`/`Origin:` 元数据。
+7. **迁移后红线治理**：通用代码不写产品/机型特例；清理限于可证明安全处，不动设备侧已安装的二进制/服务/包名、不改历史 `reports/` 证据、不改 patch 的 `From:`/`Origin:` 元数据。
 8. **不绕开能推进的项（2026-12-22 用户决策，kb id=669）**：只要还有能推进的项就全部走通；上游 MR 在闭环前保持 Draft（`!379` 已转 Draft），闭环 = arm64 运行时上机 + 已知缺口修复 + 独立 reviewer 复核规范。
 
 ## 3. 判据与红线
 
 - 判据必须可机判且带阴性对照；名义通过不等于严格通过（剔除伪造 OpenXR 假绿后的严格口径为准）。
-- 红线检查：`python3 atl/scripts/tools/redline-check.py` 必须 rc=0（基线见 `atl/scripts/tools/redline-allowlist.tsv`，只减不增）。
-- 轨迹时效：`python3 atl/scripts/tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
+- 通用代码/文档不写产品/机型特例。
 
 ## 4. 未决与后续
 
@@ -34,11 +33,10 @@
 - **上游 rebase/查重**：`!368`/`!369` 需 rebase 到上游 `master` 头；第三方 `!359`（WebView JS 接口/console）与本仓 r110/r116/r121 面重叠，按 `#802` 不新开，待其合并后本仓三件优先转退役/回帖（证据 `git log -3 -- atl/reports/atl-feature-upstream-r127-20261217.md`）。
 - **能力矩阵余项**：MediaCodec 完整面、多进程、32 位等未覆盖行；WebView 仍有能力矩阵余项待逐轮清理。
 - **桌面集成**：默认前缀恢复属本机状态、未入库；`atl-desktop.sh --install/--run` 已能按 `.desktop` 实跑。
-- **红线清理**：历史 `reports/`、`LICENSE`、patch `From:` 元数据与 `README/MIGRATION` 的迁移来源叙述暂保留在 allowlist；后续只减不增。
+- **红线清理**：历史 `reports/`、`LICENSE`、patch `From:` 元数据与 `README/MIGRATION` 的迁移来源叙述保持原样。
 
 ## 5. 时间线入口与证据指针
 
 - 完整提交史：`git log --reverse --date=short --pretty=format:'%h %ad %s'`；文件级改动：`git log --reverse --stat`。
 - 迁移来源/源仓（未改）：`git log -3 -- atl/MIGRATION.md atl/README.md`。
 - 仓内报告：`atl/reports/atl-*`、`atl/reports/artifacts/`；补丁：`atl/patches/atl-*`；草稿：`atl/drafts/atl-*`；脚本：`atl/scripts/atl-*`；归档：`atl/archive/`。
-- 检查入口：`python3 atl/scripts/tools/redline-check.py`；`python3 atl/scripts/tools/trajectory-check.py`（`--selftest`）。

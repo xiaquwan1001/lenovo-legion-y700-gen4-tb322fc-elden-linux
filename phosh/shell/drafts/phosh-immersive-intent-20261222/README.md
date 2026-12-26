@@ -108,7 +108,7 @@
 - `dedup-evidence.json`：GitLab API 实查命中（phosh 主仓 + phoc 邻仓），`state=all/all_time=true/branches_scanned=true`，含本次 `attach` 决策所需的命中列表。
 - `channel-evidence.json`：`upstream-gate probe --forge gitlab --repo World/Phosh/phosh` 原始输出。
 - `flood-evidence.json`：我方近 24h/7d 投递/评论计数（均 0；作者 `xuqianhui1001` 现有 3 个 MR：2 open / 1 closed，无 merged）。
-- 本地检查：新文件按 `upstream-pr-etiquette` 红线词表 grep = 0 命中（产品/机型标识不落盘；根 `redline-check.py` 的 allowlist 路径在迁移后指向分仓，本轮不把它当门）；`upstream-gate check --kind reply --offline` = **rc=0, FAIL=0, WARN=2**（U1 正文只写 `phosh/phoc` 未写全仓路径；U10 评论未加 Signed-off-by），SKIP=1（U13 缺 `scripts/mail-style-audit.py` 后端）。草案经独立复核 + 用户批准后才可外发；发前补 `upstream-gate` receipt。
+- 本地检查：新文件按 `upstream-pr-etiquette` 红线词表 grep = 0 命中（产品/机型标识不落盘；旧根 `redline-check.py` 门已拆除，本轮按同规则自行 grep）；`upstream-gate check --kind reply --offline` = **rc=0, FAIL=0, WARN=2**（U1 正文只写 `phosh/phoc` 未写全仓路径；U10 评论未加 Signed-off-by），SKIP=1（U13 缺 `scripts/mail-style-audit.py` 后端）。草案经独立复核 + 用户批准后才可外发；发前补 `upstream-gate` receipt。
 
 ## 7. 证据来源（可复跑）
 

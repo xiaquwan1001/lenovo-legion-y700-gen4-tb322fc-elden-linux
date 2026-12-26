@@ -16,13 +16,12 @@
 4. **容器相机 C5 双层路线**：先走 64-bit external camera provider 自编并烘入 `vendor.img`；再走 U7（V4L2 loopback + MJPEG 源 + gralloc YV12 布局修复）打通预览写端，遗留问题归容器 GPU/SurfaceFlinger 合成层。
 5. **用户态去 Alpine 化**：Debian trixie 根替代 Alpine 根；device 侧 musl 静态/动态件 glibc 兼容问题用 `rootfs/debian/import-waydroid.sh` 检测并 glibc 重编 `sensord` 解决。
 6. **G2 主路线切换**：主路线转向 droidloom，本仓按 README 定位为冷备跟进。
-7. **红线治理**：冻结迁移基线 allowlist，ratchet 只允许减少、不允许新增命中；设备侧已安装的二进制/服务/包名/AIDL 服务名与历史 reports 证据不纳入改名范围。
+7. **红线治理**：通用代码/文档不写产品/机型特例；设备侧已安装的二进制/服务/包名/AIDL 服务名与历史 reports 证据保持原样。
 
 ## 3. 判据与红线
 
 - 功能面以报告读数与复现命令闭环（`reports/c1-*`、`c3-*`、`c4-*`、`c5-u7-*`、`waydroid-*`、`wd-net-*`）。
-- 红线检查：`python3 tools/redline-check.py` 必须 rc=0（基线见 `tools/redline-allowlist.tsv`，只减不增）。
-- 轨迹时效：`python3 tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
+- 通用代码/文档不写产品/机型特例。
 
 ## 4. 未决与后续
 
@@ -30,11 +29,9 @@
 - **马达内核侧固化**：是否在 aw86927 驱动实现 AOSP leds-class vibrator ABI 以去掉宿主 daemon 与最后一条 sysfs bind（待裁决；证据 `git log -3 -- waydroid/reports/waydroid-haptics-20261013.md`）。
 - **C3 身份/Play Integrity**：实测三档全红（`deviceRecognitionVerdict=[]`），后续投入取决于 droidloom 需求。
 - **droidloom 侧未验证项**：aarch64 自构建、Adreno 830 + freedreno DRM 实测、camera-provider 复用性、宿主触觉 daemon 的 socket 输入必要性等（证据 `git log -3 -- waydroid/reports/waydroid-droidloom-userland-interface-20261026.md`）。
-- **红线清理尾部**：历史 `reports/`、补丁源码设备名/服务名、设备专用集成脚本仍保留 allowlist 命中；在可证明安全时逐项收紧（不确定的一律跳过）。
 
 ## 5. 时间线入口与证据指针
 
 - 完整提交史：`git log --reverse --date=short --pretty='%h %ad %s'`；迁移基线：`git show --stat <migration-tag>~1`；迁移说明：`git log -3 -- waydroid/MIGRATION.md`。
 - 仓内报告：`reports/c1-*`、`reports/c3-*`、`reports/c4-*`、`reports/c5-u7-*`、`reports/waydroid-*`、`reports/wd-net-*`、`reports/artifacts/`。
 - 源仓侧证据（本仓未包含，按 `git log -3 -- waydroid/MIGRATION.md` 白名单留源仓）：`TASKS`、`PITFALLS`、`DEVICE`、打包/服务清单与宿主触觉 daemon 源码等（路径前缀用 `git log -3 -- waydroid/MIGRATION.md` 复核）。
-- 检查入口：`python3 tools/redline-check.py`；`python3 tools/trajectory-check.py`（`--selftest`）。

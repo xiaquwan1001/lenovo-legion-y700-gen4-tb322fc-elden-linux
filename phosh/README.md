@@ -15,7 +15,7 @@
 主题级共享件（不分组件）：
 
 - `scripts/`：构建/安装/部署/会话脚本（`build-phoc-*.sh`、`build-phosh-*.sh`、`phoc-install.sh`、
-  `phosh-install.sh`、`deploy-*.sh`、`start-desktop.sh`、`setup-session-greetd.sh`）与 `tools/`（红线/轨迹门、uinput 系工具件）。
+  `phosh-install.sh`、`deploy-*.sh`、`start-desktop.sh`、`setup-session-greetd.sh`）与 `tools/`（uinput 系工具件）。
 - `reports/artifacts/`：证据目录（跨组件共用、历史报告只读引用）；`reports/trials/` `reports/d-reboot-*/`：设备回归留档。
 - `drafts/external-drafts-20261220/`：跨组件外发批次（SENT + 各组件 receipt，拆开即断链）。
 - 传感器用户态（libssc / iio-sensor-proxy）上游件已迁 `sensors-userspace/`（不属桌面栈组件）。
@@ -45,6 +45,3 @@
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 投递上游前按 `upstream-pr-etiquette` 自查。
-
-## 文档时效
-- `python3 phosh/scripts/tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。

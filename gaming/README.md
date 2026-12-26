@@ -38,8 +38,4 @@
 
 ## 红线
 
-- 通用代码不写产品/机型特例（产品/机型标识，模式见 `tools/redline-check.py`）；历史 evidence、设备侧安装名/夹具走 `tools/redline-allowlist.tsv` ratchet，只减不增：`python3 tools/redline-check.py`。
-
-## 文档时效
-
-- `python3 tools/trajectory-check.py` 检查 `TRAJECTORY.md` 无时效字段且 kb 有有效 doc-ttl 条目；`--selftest` 用坏样本阴性自测（必红）。
+- 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。

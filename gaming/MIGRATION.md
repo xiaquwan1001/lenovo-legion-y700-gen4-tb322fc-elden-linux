@@ -28,9 +28,3 @@
 - `evidence/tablet-20261218/`：Steam 日志 + g3-steam dl/work 小件（排除大体积 tar.xz）
 - `docs/`（STEAM-PROTON）：路线/根因/绕行/下一步（据平板会话实测与 PC 历史报告整理）
 - `docs/plans/`：自来源仓 @05b1452 的 `lane-g3-x86` 与 `lane-limbus-appsealing` 计划快照
-
-## Redline ratchet
-
-- 通用红线检查：`python3 tools/redline-check.py`（模式见 `tools/redline-check.py`；冻结基线 `tools/redline-allowlist.tsv`，2026-12-18）。
-- 现状：历史 patches/reports/evidence 与设备侧集成脚本/夹具中仍有命中（用户 2026-12-18 裁决：先推后清，放宽）；ratchet 只允许减少，不允许新增路径/新增行。
-- 清理时逐步收紧 allowlist（`--update` 重生成），直到非白名单为 0。

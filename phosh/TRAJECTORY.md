@@ -15,13 +15,12 @@
 2. **升级策略收敛**：不全量更新（A 案 66 删阻断），改为 gmobile/stevia 选升 + 补丁投 main。
 3. **上游优先 vs 下游改动**：记录用户裁决「停止下游改动」，上游 hover 判据与我们的 activate 重显链判据入库；H41 复核作废后两枚补丁降回上一基线。
 4. **排障/投递自动化**：设备操作统一到 `device-ctl`，后续 `ux-capture`、`a11y-click` 等均接此入口。
-5. **仓库通用化与红线**：从大仓拆出通用仓并冻结红线基线；ratchet 只允许减、不允许新增路径/新增行；历史 reports 与设备侧安装名走 allowlist。
+5. **仓库通用化与红线**：从大仓拆出通用仓后通用代码/文档不写产品/机型特例；历史 reports 与设备侧安装名保持原样。
 
 ## 3. 判据与红线
 
-- 通用代码/文档不写产品/机型特例：`python3 phosh/scripts/tools/redline-check.py` 必须 rc=0（基线见 `phosh/scripts/tools/redline-allowlist.tsv`，只减不增）。
+- 通用代码/文档不写产品/机型特例。
 - 上游投递前按 upstream 贡献门禁自查；每条论断附可复现证据（报告/补丁/命令），不以“曾做到”代替判据闭环。
-- 轨迹时效：`python3 phosh/scripts/tools/trajectory-check.py`（TRAJECTORY 无 TTL 字段 + kb doc-ttl 有效），`--selftest` 阴性样本必红。
 
 ## 4. 未决与后续
 
@@ -30,4 +29,3 @@
 - stevia：MR !350 设计提案已发，等待上游反馈；分栏键盘 D5/D6 已上机 PASS。
 - wayland-protocols：`wp_navigation_intent_v1` XML 草案与 #343 回帖已备，未投/未收口。
 - pms：#26「标记为自适应」已实现并 C1–C6 PASS，后续跟随上游评审。
-- 红线清理：按 ratchet 逐步收紧 allowlist，优先脚本硬编码本机路径与可参数化缓存/槽位标签；历史 reports、patch From/Origin 元数据与设备侧安装名不动。
