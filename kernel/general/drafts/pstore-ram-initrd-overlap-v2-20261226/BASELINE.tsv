@@ -1,0 +1,5 @@
+# pstore-ram-initrd-overlap-v2-20261226 的 pre-image 基线（2026-12-26 现查）。
+# 列：文件路径<TAB>tree_ref@commit<TAB>blob sha<TAB>字节数<TAB>用途
+fs/pstore/ram.c	torvalds@master +8e6c3adc3a617e5bc13163945af4cbece30ee0f3	aa056d0395a4d756128c834b8579f3bfde197277	26504	v2 pre-image；git apply --check 对 8e6c3adc3a61 rc=0
+include/linux/initrd.h	torvalds@master +8e6c3adc3a617e5bc13163945af4cbece30ee0f3	3086a462da764b2e9291252b14bc4cf053bf9476	1039	v2 pre-image；git apply --check 对 8e6c3adc3a61 rc=0
+init/initramfs.c	torvalds@master +8e6c3adc3a617e5bc13163945af4cbece30ee0f3	11030cc1f35df4cdeede1026d5acba3f9c9e6164	19297	v2 pre-image；git apply --check 对 8e6c3adc3a61 rc=0

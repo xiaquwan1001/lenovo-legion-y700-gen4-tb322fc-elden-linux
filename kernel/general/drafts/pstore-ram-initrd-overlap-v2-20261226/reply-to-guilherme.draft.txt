@@ -1,0 +1,14 @@
+Hi Guilherme,
+
+Thanks for the review. Both points make sense; I've sent v2 as a new
+series:
+
+- Patch 1 now reports the range through struct range with an inclusive
+  end.
+- Patch 2 builds a struct range per zone and uses range_overlaps();
+  comments trimmed to one line each.
+
+I also kept the cover-letter question about Cc stable open.
+
+Best regards,
+Qianhui Xu

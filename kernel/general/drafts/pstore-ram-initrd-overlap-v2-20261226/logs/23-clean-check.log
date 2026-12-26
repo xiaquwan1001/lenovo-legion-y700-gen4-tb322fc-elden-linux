@@ -1,0 +1,10 @@
+upstream-clean-check: pstore-ram-initrd-overlap-v2-20261226
+  patch 0000-cover-letter.patch                                        class=COVER
+  patch 0001-init-initrd-add-initrd_phys_range.patch                   class=FEAT  prep=no fix=no feat=yes
+  patch 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch        class=PATCH prep=no fix=no feat=no
+   WARN: [narr-rollback] 0000-cover-letter.patch: 缺回退/降级策略
+   WARN: [narr-rollback] 0001-init-initrd-add-initrd_phys_range.patch: 缺回退/降级策略
+   WARN: [narr-rollback] 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch: 缺回退/降级策略
+   info: [cover-evidence] pstore-ram-initrd-overlap-v2-20261226: cover letter 提供系列级测试证据（test-env=True test-results=True）
+counts: red=0 warn=3
+VERDICT: WARN

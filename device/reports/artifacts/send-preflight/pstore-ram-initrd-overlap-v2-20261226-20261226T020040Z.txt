@@ -1,0 +1,177 @@
+# send-preflight receipt
+series: pstore-ram-initrd-overlap-v2-20261226
+date_utc: 20261226T020040Z
+baseline_tag: 8e6c3adc3a617e5bc13163945af4cbece30ee0f3
+tree: /tmp/linux-master-check
+baseline_source: 显式 --tree /tmp/linux-master-check @ 8e6c3adc3a617e5bc13163945af4cbece30ee0f3 (8e6c3adc3a617e5bc13163945af4cbece30ee0f3)
+patches: 3
+  0000-cover-letter.patch
+  0001-init-initrd-add-initrd_phys_range.patch
+  0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+
+--G1 mode: cumulative
+===== 0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch --tree /tmp/linux-master-check
+== patch-claim-check: 0000-cover-letter.patch
+== pristine tree: /tmp/linux-master-check
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch
+== /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch
+   subject: pstore/ram: refuse zones overlapping the initrd
+   长度: 正文 35 行(不含 4 行 trailer) / 最长行 87 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0001-init-initrd-add-initrd_phys_range.patch =====
+--G1 git apply --check
+$ git -C /tmp/linux-master-check apply --check /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on 8e6c3adc3a617e5bc13163945af4cbece30ee0f3（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch --tree /tmp/linux-master-check
+== patch-claim-check: 0001-init-initrd-add-initrd_phys_range.patch
+== pristine tree: /tmp/linux-master-check
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/linux-master-check/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch
+CHECK: extern prototypes should be avoided in .h files
+#46: FILE: include/linux/initrd.h:26:
++extern bool initrd_phys_range(struct range *range);
+
+total: 0 errors, 0 warnings, 1 checks, 40 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 1/2] init: initrd: add initrd_phys_range()" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch
+== /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch
+   subject: init: initrd: add initrd_phys_range()
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+===== 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch =====
+--G1 git apply --check
+$ git -C /tmp/linux-master-check apply --check /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on 8e6c3adc3a617e5bc13163945af4cbece30ee0f3（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch --tree /tmp/linux-master-check
+== patch-claim-check: 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+== pristine tree: /tmp/linux-master-check
+== RESULT: PASS (rc 0)
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/linux-master-check/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+CHECK: Alignment should match open parenthesis
+#123: FILE: fs/pstore/ram.c:840:
++		err = ramoops_init_prz("pmsg", dev, cxt, &cxt->mprz, &paddr,
++					cxt->pmsg_size, 0);
+
+WARNING: LINUX_VERSION_CODE should be avoided, code should be for the version to which it is merged
+#144: FILE: fs/pstore/ram.c:855:
++					&cxt->max_ftrace_cnt, LINUX_VERSION_CODE,
+
+total: 0 errors, 1 warnings, 1 checks, 138 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+"[PATCH v2 2/2] pstore/ram: skip zones overlapping the initrd" has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+== /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+   subject: pstore/ram: skip zones overlapping the initrd
+   长度: 正文 17 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN
+[ok]   G5 msg-style 绿
+
+[ok]   G1 外部 tree 回退完成（3 个路径已 checkout 回 pristine）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226
+== 系列 pstore-ram-initrd-overlap-v2-20261226：SEND.sh = ../general/drafts/pstore-ram-initrd-overlap-v2-20261226/SEND.sh
+== 列表收件人 3 个：linux-fsdevel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+[ok]   linux-fsdevel@vger.kernel.org              lore        confirmed  since 2026-12-07
+[ok]   linux-arm-msm@vger.kernel.org              lore        confirmed  since 2026-11-27
+[ok]   linux-kernel@vger.kernel.org               lore        confirmed  since 2026-11-27
+== 结论：3/3 个列表 confirmed/not-needed
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send/rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+backfill: 新事件 36，跳过 13，台账 /home/xuqianhui/y700-elden/kernel/upstream/versions/send-log.tsv（dry-run，--write 才落盘）
+  + 2026-12-01T06:03:08Z  aw88461-20261201-v3  keys=alsa-project.org,awinic.com,devicetree@vger.kernel.org,family:aw88461,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=3
+  + 2026-12-11T03:58:26Z  aw88461-followup-20261210  keys=devicetree@vger.kernel.org,family:aw88461-followup,gmail.com,kernel.org,linux-kernel@vger.kernel.org,linux-sound@vger.kernel.org,perex.cz,suse.com  n_msg=11
+$ python3 scripts/send/rate.py --check --from-send-sh 
+send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== G9 upstream-clean-check（干净上游补丁门）=====
+$ python3 scripts/upstream-clean-check.py --name pstore-ram-initrd-overlap-v2-20261226 --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+upstream-clean-check: pstore-ram-initrd-overlap-v2-20261226
+  patch 0000-cover-letter.patch                                        class=COVER
+  patch 0001-init-initrd-add-initrd_phys_range.patch                   class=FEAT  prep=no fix=no feat=yes
+  patch 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch        class=PATCH prep=no fix=no feat=no
+   WARN: [narr-rollback] 0000-cover-letter.patch: 缺回退/降级策略
+   WARN: [narr-rollback] 0001-init-initrd-add-initrd_phys_range.patch: 缺回退/降级策略
+   WARN: [narr-rollback] 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch: 缺回退/降级策略
+   info: [cover-evidence] pstore-ram-initrd-overlap-v2-20261226: cover letter 提供系列级测试证据（test-env=True test-results=True）
+counts: red=0 warn=3
+VERDICT: WARN
+[warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项：
+       WARN: [narr-rollback] 0000-cover-letter.patch: 缺回退/降级策略
+       WARN: [narr-rollback] 0001-init-initrd-add-initrd_phys_range.patch: 缺回退/降级策略
+       WARN: [narr-rollback] 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch: 缺回退/降级策略
+
+===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
+$ python3 scripts/upstream-dup-check.py --name pstore-ram-initrd-overlap-v2-20261226 --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+== upstream-dup-check: pstore-ram-initrd-overlap-v2-20261226 (3 patches)
+   paths: fs/pstore/ram.c, include/linux/initrd.h, init/initramfs.c
+   symbols: free_initrd_mem, do_populate_rootfs, ramoops_parse_dt, ramoops_probe
+   second token: initrd_phys_range
+   WARN: no maintainer-tree mapping for touched paths (upstream/versions/dup-check-trees.tsv)
+VERDICT: WARN
+[warn] G11 upstream-dup-check rc=2（无维护者树映射/网络不可达/无函数符号：未判定，不计入 verdict，人工复核）；未判定项：
+       WARN: no maintainer-tree mapping for touched paths (upstream/versions/dup-check-trees.tsv)
+
+===== G10 cross-project-gate（跨项目通用门禁）=====
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/pstore-ram-initrd-overlap-v2-20261226-crossgate-20261226T020040Z.json --series /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226
+       {
+        "schema": "upstream-gate/receipt/1",
+        "schema_rev": 2,
+        "engine": "cpg",
+        "generated_at": "2026-12-26T02:00:44Z",
+        "profile": "y700-kernel",
+        "channel": "kernel-mail",
+        "kind": "patch",
+        "repo": "",
+        "series": "/home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226",
+        "series_sha256": "99d3d8d5cdbdfdfb8869b8327800546742673bc1583370e858093f3ed58eb987",
+        "inputs_sha256": "99d3d8d5cdbdfdfb8869b8327800546742673bc1583370e858093f3ed58eb987",
+[ok]   G10 cross-project-gate 绿
+CROSSGATE_RESULT: PASS
+cross_gate: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/pstore-ram-initrd-overlap-v2-20261226-crossgate-20261226T020040Z.json 60d0f30426d9e32ee033138020cae4bbffcd3104574f5d81894b6ff6a4147bea
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 7680d5b18406570aa9e0e762102bb2024e2150f945a4b19f0bb99d2c1976410f
+PREFLIGHT_OK pstore-ram-initrd-overlap-v2-20261226 /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/pstore-ram-initrd-overlap-v2-20261226-20261226T020040Z.txt 20261226T020040Z 7680d5b18406570aa9e0e762102bb2024e2150f945a4b19f0bb99d2c1976410f

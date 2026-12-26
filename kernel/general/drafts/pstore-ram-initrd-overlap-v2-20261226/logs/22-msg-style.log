@@ -1,0 +1,13 @@
+== kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch
+   subject: pstore/ram: refuse zones overlapping the initrd
+   长度: 正文 35 行(不含 4 行 trailer) / 最长行 87 列 / 3 段
+   OK
+== kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch
+   subject: init: initrd: add initrd_phys_range()
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 73 列 / 2 段
+   OK
+== kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+   subject: pstore/ram: skip zones overlapping the initrd
+   长度: 正文 17 行(不含 2 行 trailer) / 最长行 73 列 / 3 段
+   OK
+VERDICT: GREEN

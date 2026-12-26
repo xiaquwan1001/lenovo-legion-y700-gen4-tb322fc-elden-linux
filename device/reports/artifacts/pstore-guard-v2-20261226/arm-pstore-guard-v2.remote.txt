@@ -1,0 +1,59 @@
+UTC=2026-12-25T03:39:23Z
+UNAME=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty
+UNAME_A=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty #1 SMP PREEMPT Sat Dec 26 09:21:13 CST 2026 aarch64 GNU/Linux
+VERSION=Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Sat Dec 26 09:21:13 CST 2026
+BOOT_ID=bdfbc0a7-98ab-4169-8907-4b642f7f5f42
+UPTIME=104
+CMDLINE=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal androidboot.force_normal_boot=1
+-- chosen initrd --
+INITRD_START_HEX=00000000b4264000
+INITRD_END_HEX=00000000b7ffe5e1
+-- ramoops dt node --
+/proc/device-tree/reserved-memory/ramoops@b3000000
+NODE=/proc/device-tree/reserved-memory/ramoops@b3000000
+status=6f6b617900
+reg=00000000b30000000000000005000000
+record-size=00100000
+console-size=02000000
+pmsg-size=01000000
+-- pstore params --
+console_size=4096
+dump_oops=-1
+ecc=0
+ftrace_size=4096
+max_reason=-1
+mem_address=0
+mem_name=(null)
+mem_size=0
+mem_type=0
+pmsg_size=4096
+record_size=4096
+-- fs pstore --
+总计 0
+drwxr-x---  2 root root 0 12月17日 23:53 .
+drwxr-xr-x 11 root root 0 1970年 1月11日 ..
+-- journal ramoops/initrd/initramfs --
+12月 25 11:37:48 elden kernel: OF: reserved mem: Reserved memory: failed to reserve memory for node 'ramoops@b3000000': base 0x00000000b3000000, size 80 MiB
+12月 25 11:37:48 elden kernel: OF: reserved mem: 0x00000000b3000000..0x00000000b7ffffff (81920 KiB) nomap non-reusable ramoops@b3000000
+12月 25 11:37:48 elden kernel: ramoops b3000000.ramoops: ignoring dmesg zone 0xb3000000-0xb4ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 25 11:37:48 elden kernel: ramoops b3000000.ramoops: ignoring console zone 0xb5000000-0xb6ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 25 11:37:48 elden kernel: ramoops b3000000.ramoops: ignoring pmsg zone 0xb7000000-0xb7ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+12月 25 11:37:48 elden kernel: ramoops b3000000.ramoops: every zone overlaps the initrd; ramoops disabled for this boot
+12月 25 11:37:48 elden kernel: Unpacking initramfs...
+12月 25 11:37:48 elden kernel: Freeing initrd memory: 63080K
+12月 25 11:37:48 elden unknown: [init] root fs type=tmpfs on_initramfs=1
+12月 25 11:37:48 elden unknown: [init] root fs type=ext2/ext3 on_initramfs=0
+-- dmesg ramoops/initrd/initramfs --
+[    0.000000] [      T0] OF: reserved mem: Reserved memory: failed to reserve memory for node 'ramoops@b3000000': base 0x00000000b3000000, size 80 MiB
+[    0.000000] [      T0] OF: reserved mem: 0x00000000b3000000..0x00000000b7ffffff (81920 KiB) nomap non-reusable ramoops@b3000000
+[    0.026697] [      T1] ramoops b3000000.ramoops: ignoring dmesg zone 0xb3000000-0xb4ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+[    0.026704] [      T1] ramoops b3000000.ramoops: ignoring console zone 0xb5000000-0xb6ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+[    0.026709] [      T1] ramoops b3000000.ramoops: ignoring pmsg zone 0xb7000000-0xb7ffffff: it overlaps the initrd (0xb4264000-0xb7ffe5e0)
+[    0.026715] [      T1] ramoops b3000000.ramoops: every zone overlaps the initrd; ramoops disabled for this boot
+[    0.068539] [     T76] Unpacking initramfs...
+[    0.589378] [     T76] Freeing initrd memory: 63080K
+[    7.755455] [      T1] [init] root fs type=tmpfs on_initramfs=1
+[    8.055407] [      T1] [init] root fs type=ext2/ext3 on_initramfs=0
+-- systemd --
+starting
+-- failed units --

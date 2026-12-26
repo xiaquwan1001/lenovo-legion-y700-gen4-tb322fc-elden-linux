@@ -1,0 +1,4 @@
+769fb84544b8bce3ae852ce531e4f54c127d7a5cd0e6968952d4beef9b2b1c91  0000-cover-letter.patch
+3b3f4e34767acce72ccd938e6363177ec735bcd8c1a7aa0928639c42f15b0e3c  0001-init-initrd-add-initrd_phys_range.patch
+af87d3ad683d79106c8f65d6a9d05d4784d334677b06ab04aada02d0034dc21c  0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+930ea9adad3c381b10c0b05490f062d676e6659f108f9e9cb2998f2b8f305460  SEND.conf

@@ -1,0 +1,15 @@
+UTC=2026-12-25T03:39:39Z
+UNAME=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+UNAME_A=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+BOOT_ID=ab11fe54-2ecb-4e32-a5ff-bfb40017fed1
+UPTIME=16
+-- qbootctl --
+Active slot: _b
+-- slot attrs --
+-- ramoops/initrd --
+12月 25 11:39:33 elden kernel: Unpacking initramfs...
+12月 25 11:39:33 elden kernel: Freeing initrd memory: 63080K
+12月 25 11:39:33 elden unknown: [init] root fs type=tmpfs on_initramfs=1
+12月 25 11:39:33 elden unknown: [init] root fs type=ext2/ext3 on_initramfs=0
+-- systemd --
+starting

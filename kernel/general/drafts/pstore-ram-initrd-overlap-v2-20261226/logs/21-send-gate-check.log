@@ -1,0 +1,61 @@
+== check：kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226（SERIES_NAME=pstore-ram-initrd-overlap-v2-20261226，3 件）
+   preflight：--series /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226 --no-rcpt --tree /tmp/linux-master-check --base 8e6c3adc3a617e5bc13163945af4cbece30ee0f3（G4 收件人探针 = off（--rcpt 打开））
+  $ python3 scripts/send/rate.py --check --from-send-sh 
+         send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+  [warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+  
+  ===== G9 upstream-clean-check（干净上游补丁门）=====
+  $ python3 scripts/upstream-clean-check.py --name pstore-ram-initrd-overlap-v2-20261226 --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+  [warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项：
+         WARN: [narr-test-results] 0000-cover-letter.patch: 缺测试结果（命令+数字；缺 数字）
+         WARN: [narr-rollback] 0000-cover-letter.patch: 缺回退/降级策略
+         WARN: [narr-test-results] 0001-init-initrd-add-initrd_phys_range.patch: 缺测试结果（命令+数字；缺 数字+命令/过程）
+         WARN: [narr-rollback] 0001-init-initrd-add-initrd_phys_range.patch: 缺回退/降级策略
+         WARN: [narr-test-results] 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch: 缺测试结果（命令+数字；缺 数字）
+         WARN: [narr-rollback] 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch: 缺回退/降级策略
+  
+  ===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
+  $ python3 scripts/upstream-dup-check.py --name pstore-ram-initrd-overlap-v2-20261226 --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch --patch /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+  [warn] G11 upstream-dup-check rc=2（无维护者树映射/网络不可达/无函数符号：未判定，不计入 verdict，人工复核）；未判定项：
+         WARN: no maintainer-tree mapping for touched paths (upstream/versions/dup-check-trees.tsv)
+  
+  ===== G10 cross-project-gate（跨项目通用门禁）=====
+  $ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/pstore-ram-initrd-overlap-v2-20261226-crossgate-20261226T015857Z.json --series /home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226
+         {
+          "schema": "upstream-gate/receipt/1",
+          "schema_rev": 2,
+          "engine": "cpg",
+          "generated_at": "2026-12-26T01:59:01Z",
+          "profile": "y700-kernel",
+          "channel": "kernel-mail",
+          "kind": "patch",
+          "repo": "",
+          "series": "/home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226",
+          "series_sha256": "9fa17a738f079c1aeae86889b7c8b5d37ae865eb6ed9430d198c3c8746086b97",
+          "inputs_sha256": "9fa17a738f079c1aeae86889b7c8b5d37ae865eb6ed9430d198c3c8746086b97",
+  [ok]   G10 cross-project-gate 绿
+  cross_gate: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/pstore-ram-initrd-overlap-v2-20261226-crossgate-20261226T015857Z.json 02db0d1f11824deddb6ef2d299d8ac5dbac89911ee92af63326566e1e00e6526
+  
+  ===== verdict =====
+  VERDICT: OK（全部门绿，可进入 SEND 流程）
+  script_sha256: 7680d5b18406570aa9e0e762102bb2024e2150f945a4b19f0bb99d2c1976410f
+  receipt: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/pstore-ram-initrd-overlap-v2-20261226-20261226T015857Z.txt
+    WARN  冷却：family:pstore-ram-initrd-overlap 在 2026-12-25T05:11:31Z 已发过（pstore-ram-initrd-overlap-20261116）⇒ 同族连投会被维护者点名，建议 ≥24h 间隔
+    PACE  family:pstore-ram-initrd-overlap：同系列族 pstore-ram-initrd-overlap-20261116 已发过（2026-12-25T05:11:31Z）⇒ 两版间隔 ≥2 天（Marco 口径：给人类时间）
+    PACE  广播列表不计频率（devicetree/dri-devel/linux-arm-kernel/linux-arm-msm/linux-kernel）：5 张。
+  ❌ 拒发：1 个频率键在 2026-12-26 已用满（family:pstore-ram-initrd-overlap）
+     节奏层（Marco 口径，INBOX 12052）：同一目标列表 7 天内 ≤2 次、同系列族间隔 ≥2 天。
+     要么等窗口滑过/间隔够了，要么 --override-reason 写明对方要求加快或急修。
+  send-rate: 判定日 2026-12-26（UTC）· 类别 series · 上限 1 次/天 · 收件人 9 个 · 键 9 个
+             节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+    family:pstore-ram-initrd-overlap           PACE-BLOCKED   
+    igalia.com                                 clear          
+    intel.com                                  clear          
+    kernel.org                                 clear          
+    linux-arm-msm@vger.kernel.org              clear          
+    linux-fsdevel@vger.kernel.org              窗口 1/2         2026-12-25T05:11:31Z(pstore-ram-initrd-overlap-20261116)
+    linux-kernel@vger.kernel.org               clear          
+    suse.cz                                    clear          
+    zeniv.linux.org.uk                         clear          
+receipt: /home/xuqianhui/y700-elden/device/reports/artifacts/send-gate/pstore-ram-initrd-overlap-v2-20261226-20261226T015856Z.txt
+PREFLIGHT_FAIL pstore-ram-initrd-overlap-v2-20261226 /home/xuqianhui/y700-elden/device/reports/artifacts/send-gate/pstore-ram-initrd-overlap-v2-20261226-20261226T015856Z.txt 20261226T015856Z
