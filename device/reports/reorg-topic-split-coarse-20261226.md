@@ -1,7 +1,8 @@
-# 主题拆分粗筛（2026-12-26）
+# 主题拆分粗筛（2026-12-26，v2 修订）
 
 > 判据（用户口径）：一个主题有**多个任务**、**多个被跟踪的上游**、或**一个文档/脚本跨多个目录被引用** ⇒ 单独整理位置；
-> 每个子目录的**深度嵌套拍扁**。本文件只做**粗筛**，未移动任何文件。
+> 但**以使用频率过滤**（低频/冷备不拆无收益）、**保护 git 历史与上游自身形状**、**不为降深度硬拆主题**（改为主题内细分小板块）。
+> 本文件只做**粗筛**，未移动任何文件。
 
 ## 0. 数字结论
 
@@ -11,29 +12,41 @@
 | 路径深度 ≥5 的文件 | 7,607（70.1%）；深度分布 1–4 层 3,246 / 5 层 4,978 / 6 层 2,197 / ≥7 层 1,192 |
 | 被 ≥2 个 topic/sub 目录引用的已跟踪文件 | 330 |
 | upstream-watch 在管项 | 30 行 / 6 个 topic（phosh 13、atl 8、kernel 4、device 3、droidloom 2、ime 1） |
-| patch/draft 任务簇（按 topic） | atl 26、droidloom 12、ime 12、waydroid 7；gaming 3、sensors-userspace 3；integrity 2 |
-| patch/draft 任务簇（kernel/phosh 子系统级） | kernel/dts 79、display 74、camera 29、power 28、audio 22、usb 21、wifi-bt 21、sensors 16、haptics 12、interconnect 10；uefi/patches/mu-silicium 188 个目录；phoc 27、shell 23、stevia 21、ux 8、gtk 6、pms 5 |
-| 跨 kernel 子系统重复出现的同一系列 | 9 组（见 §2） |
+| patch/draft 任务簇 | atl 26、droidloom 12、ime 12、waydroid 7；gaming 3、sensors-userspace 3；integrity 2 |
+| 子系统级任务簇 | kernel/dts 79、display 74、camera 29、power 28、audio 22、usb 21、wifi-bt 21、sensors 16、haptics 12、interconnect 10；uefi/patches/mu-silicium 188 个目录；phoc 27、shell 23、stevia 21、ux 8、gtk 6、pms 5 |
+| 跨 kernel 子系统重复系列 | 9 组（§2） |
 
-## 1. 多任务 / 多上游 → 建议独立位置（粗筛候选）
+## 1. 使用频率闸门（先过滤，低频不拆）
 
-| 现主题 | 多任务/多上游证据 | 粗筛候选拆分 |
-|---|---|---|
-| `atl/` | 26 个 patch/draft 簇；upstream-watch 8 行（MR 368/369/373/374/375/376/379/383） | 按上游 MR/功能面拆：`atl-webview`（r110/116/121/127/135 + dialogs/bridge/state/js/webchrome）、`atl-opensles`、`atl-openxr`、`atl-clipboard`、`atl-compose-stubs`、`atl-api-impl/input`、`atl-alertdialog`、`atl-open-mrs-rework-20261226`（mr368–383） |
-| `gaming/` | 两个独立上游/任务面（MIGRATION 自述 Limbus/AppSealing + Steam/Proton/x86） | `gaming/limbus`（rootcap r121/r127 + AppSealing 身份）、`gaming/steam-x86`（G3/Steam/Proton/evidence） |
-| `ime/` | 12 簇；4 条支线（zh-ime/rime、phoc-ime、stevia-formal-ime、wayland-nav） | `ime/zh-ime`、`ime/phoc-ime`、`ime/stevia-formal-ime`、`ime/wayland-nav` |
-| `waydroid/` | 7 簇（camera-64bit、haptics-aidl、sensord-udp、boardconfig、buildtree/mesa、c2-codecs、ota） | 按功能面拆：`waydroid/camera`、`waydroid/haptics`、`waydroid/sensors`、`waydroid/build-mesa`、`waydroid/ota` |
-| `sensors-userspace/` | 2 个被跟踪上游（libssc、iio-sensor-proxy） | `sensors-userspace/libssc`、`sensors-userspace/iio-sensor-proxy` |
-| `integrity/` | 3 个独立面（Play Integrity、ZUXOS 风控、Limbus 风控/AppSealing） | `integrity/play-integrity`、`integrity/zuxos-risk`、`integrity/limbus-risk` |
-| `droidloom/` | 12 簇；upstream-watch 2 行（issue130、mesa turnip） | `droidloom/camera`、`droidloom/sensors`（含 sensors-hal）、`droidloom/single-key`、`droidloom/vendor-probe`、`droidloom/denial-line` |
-| `distro/` | 4 个上游/面（Debian rootfs、initramfs、elden-userland、Mobian/droid-juicer） | 可保持 `distro/<面>`；`mobian/` 下 7 个日期目录按任务收拢 |
-| `uefi/` | `patches/mu-silicium` 188 个 p*/recipe 目录；`reports/artifacts` 255 个任务目录（1,537 件） | 拆 `uefi/mu-silicium`、`uefi/grub-esp`、`uefi/slot-gpt-bcb`；mu-silicium 内按 p 世代拍扁 |
-| `kernel/<子系统>` | 每子系统多为多个独立上游系列（见下） | 按**同一系列**聚成一个主题位置，而非按子系统堆放 |
-| `phosh/<组件>` | 组件内多 MR/任务（phoc 27、shell 23、stevia 21…） | 组件内按 MR/任务收拢（如 shell：!2005 / !2018 / gmobile / alpine；phoc：!838 / edge-swipe / rotation / osk；stevia：!350 / formal-ime；gtk：!10837 / !10010 / wayland-nav） |
+证据口径：主题 README/TRAJECTORY 定位 + upstream-watch 在管/退役状态 + 路径内日期与报告落盘时间（reorg 迁移提交的修改日期不计）。
 
-`kernel/` 内部系列级粗筛（优先拍扁的重复簇）：
+| 活跃度 | 主题 | 证据 | 处置 |
+|---|---|---|---|
+| **冷备 / 不拆** | `waydroid/` | README/TRAJECTORY 明示「G2 冷备，主线已切 droidloom」；upstream-watch 0 行；功能报告停在 10/11 月，路径最新 2026-12-20 仅冷备 route-plan（119 文件） | **跳过，内部不再拆** |
+| 低活跃 / 单批 | `hostnet/`（20 件·1 篇）、`forensic/`（10 件·5 篇）、`integrity/`（120 件·12-25 单批）、`sensors-userspace/`（30 件·12-24 单批）、`distro/`（407 件·最新路径日期 12-12）、`uefi/`（1990 件·12-25 单批） | 文件少或集中于单批 | 不新增顶层；需要时只在主题内分小节 |
+| 中活跃 / 多任务 | `atl/`（8 in-flight MR）、`ime/`（4 支线）、`gaming/`（2 面）、`droidloom/`（12 簇，issue130 已 retired）、`Android/`、`upstream/` | — | 主题内按任务/上游细分小板块 |
+| 高活跃 / 多上游 | `phosh/`（13 watch 行/组件已分）、`kernel/`（4 watch 行 + 多系列）、`device/`（3 watch 行、共享锚点） | — | 主题内细分，不拆顶层 |
 
-- `aw86927`：`dts` / `haptics` / `power` 三处
+结论：上一版把 `waydroid` 等列入拆分候选作废；低活跃区（含 waydroid）**保持原状**，省下移动与断链成本。
+
+## 2. 多任务 / 多上游 → 改为「主题内细分小板块」（不新增顶层）
+
+原则：同一任务/上游的补丁+草稿+报告+脚本放同一小板块，避免一个 MR 的 history 被按 artifact 类型拆散；不把主题拆成多个顶层目录。
+
+| 主题 | 建议主题内小板块（示例） |
+|---|---|
+| `atl/` | `atl/<mr-or-feature>/`：webview（r110/116/121/127/135 + dialogs/bridge/state/js/webchrome）、opensles、openxr、clipboard、compose-stubs、alertdialog、open-mrs-rework-20261226（mr368–383） |
+| `gaming/` | `gaming/limbus/`（rootcap r121/r127 + AppSealing 身份）、`gaming/steam-x86/`（G3/Steam/Proton/evidence） |
+| `ime/` | `ime/zh-ime/`、`ime/phoc-ime/`、`ime/stevia-formal-ime/`、`ime/wayland-nav/` |
+| `droidloom/` | `droidloom/camera/`、`sensors/`、`single-key/`、`vendor-probe/`、`denial-line/` |
+| `kernel/` | 按**同一系列**收拢到 `kernel/<系列>/` 内小板块（而非按子系统堆放）；重复系列见下 |
+| `phosh/` | 组件内按 MR 收拢（shell：!2005/!2018/gmobile/alpine；phoc：!838/edge-swipe/rotation/osk；stevia：!350/formal-ime；gtk：!10837/!10010/wayland-nav；pms：!418/!26；ux：nav-343/app-grid-jitter） |
+| `uefi/` | 主题内分 `mu-silicium/`（188 目录，按 p 世代）、`grub-esp/`、`slot-gpt-bcb/` |
+| `distro/` | 主题内已有 `rootfs/ initramfs/ packaging/ mobian/`（不新增顶层） |
+
+kernel 重复系列（优先主题内合并，不拆顶层）：
+
+- `aw86927`：`dts` / `haptics` / `power`
 - `aw88461`：`dts` / `audio`
 - `b18-flash-led`：`camera` / `dts` / `thermal`
 - `camss`：`camera` / `dts`
@@ -42,54 +55,46 @@
 - `nt36536`：`display` / `dts`
 - `m8-mdss`：`display` / `dts`
 - `sm8750`：`dts` / `power` / `sensors` / `interconnect`
-- 单子系统内大簇：`kernel/audio`（audioreach-topology-99、aw88461-*）、`kernel/sensors`（hexagonrpc-pr31-*、iio-sensor-proxy-*）、`kernel/power`（battmgr-sdp-*、charger-icl）、`kernel/display`（drm-panel-failed-state-*、dispcc-reset、dpu-gamma-lut）、`kernel/usb`（dwc3-v10..v18）、`kernel/wifi-bt`（wcn7861-bt、ath12k-*）
 
-## 2. 跨多目录被引用 → 已有独立位置（应保持为全局锚点，不要埋进子主题）
+## 3. 跨多目录被引用 → 已是独立全局锚点（禁止移动）
 
-引用数前 20（被 ≥N 个 topic/sub 目录引用）：
+引用数前 12：`device/scripts/device-ctl`（34 dirs/14 主题）、`device/scripts/device-lock.sh`（26/9）、`upstream/versions/upstream-watch.tsv`（15/5）、`device/docs/DEVICE/README.md`（13/8）、`device/pitfalls/PITFALLS-INDEX.md`（12/7）、`device/scripts/qemu-full-chain-smoke.sh`（9/7）、`device/scripts/pitfall`（9/6）、`upstream/README.md`（8/6）、`device/scripts/odirect-sha.py`（8/5）、`upstream/scripts/upstream-watch.py`（8/4）、`kernel/upstream/scripts/msg-style-check.py`（8/4）、`kernel/build/scripts/build-kernel.sh`（7/5）。
+以及 `lib-device-lock.sh`、`lib-soft-bootloader.sh`、`slot-switch.sh`、`lib-ssh.sh`、`phosh/scripts/deploy-desktop-shell.sh`、`kernel/power/scripts/kexec-boot.sh`、`kernel/general/patches/current-tree` 等（均 ≥4 dirs）。
 
-| 引用目录数 | 文件 |
-|---|---|
-| 34（14 主题） | `device/scripts/device-ctl` |
-| 26（9 主题） | `device/scripts/device-lock.sh` |
-| 15（5 主题） | `upstream/versions/upstream-watch.tsv` |
-| 13（8 主题） | `device/docs/DEVICE/README.md` |
-| 12（7 主题） | `device/pitfalls/PITFALLS-INDEX.md` |
-| 9（7 主题） | `device/scripts/qemu-full-chain-smoke.sh` |
-| 9（6 主题） | `device/scripts/pitfall` |
-| 8（6 主题） | `upstream/README.md` |
-| 8（5 主题） | `device/scripts/odirect-sha.py` |
-| 8（4 主题） | `upstream/scripts/upstream-watch.py` |
-| 8（4 主题） | `kernel/upstream/scripts/msg-style-check.py` |
-| 7（5 主题） | `kernel/build/scripts/build-kernel.sh` |
-| 6（5 主题） | `device/scripts/lib-device-lock.sh`、`device/scripts/lib-soft-bootloader.sh`、`device/scripts/to-fastboot.sh` |
-| 6（4 主题） | `device/scripts/slot-switch.sh`、`device/scripts/lib-ssh.sh`、`phosh/scripts/deploy-desktop-shell.sh` |
-| 5–6 | `device/scripts/linux-gpt-apply.sh`、`device/scripts/slot-attr.py`、`device/scripts/env-build.sh`、`device/scripts/build-boot.sh`、`kernel/power/scripts/kexec-boot.sh`、`kernel/general/patches/current-tree` |
+结论：这些是跨主题共享锚点，**保持原路径**，任何搬迁前必须全仓改引用。
 
-结论：这些是跨主题共享锚点，**不在本轮拆分范围内**（保持现有路径，避免断引用）。
+## 4. git 历史与上游自身形状（谨慎/不拍扁）
 
-## 3. 深度嵌套拍扁候选
+**git 历史考量**
+- 单文件 `git mv` 后 `git log --follow -- <file>` 可追；但**目录级 `git log -- <dir>` 会断**，且同一 MR 的 patch/draft/report/script 若分到不同目录，history 会散。
+- 因此：① 只做同主题内小板块（同一任务工件同处）；② 不做跨顶层分裂；③ 共享锚点不动；④ 每次迁移用 `git mv`（保留重命名检测），迁移后查断链。
 
-真需要拍扁（结构性，不含 vendored/生成树/安装 payload）：
+**上游自身形状 / 生成树 / 安装镜像（禁拍扁、禁拆）**
 
-- `atl/patches/atl-*/probe/java/com/example/<probe>/`（8 层）→ 拍平探针源码
-- `device/archive/2026-12-plans-rounds/<round>/{baseline,checks,lanes/<lane>}/`（5–6 层，197 件）→ 每轮一目录
-- `kernel/*/reports/trials/`（display 293 件）与 `kernel/*/reports/artifacts/` → 按任务一层的扁平命名
-- `kernel/dts/archive/topics/`（263）、`kernel/usb/archive/topics/`（125）、`kernel/*/archive/topics/` → 去 `topics/` 一层
+| 路径 | 形状/证据 | 原因 |
+|---|---|---|
+| `kernel/virtualization/reference/gunyah-refs/DroidVM/` | 完整上游 Android app 源树（LICENSE/.gitmodules/`app/src/main/java/...`），15 层，106 件 | 上游仓库形状，拍扁/拆开下次同步需重克隆 |
+| `kernel/camera/dl-cam/gen-src/android/...` | 生成的 Android AIDL/C++ 包路径（10 层，40 件） | 生成代码按包名目录，重建即恢复 |
+| `distro/packaging/elden-userland/files/`（153 件）+ `out/units/` | 装机 rootfs 镜像路径（`usr/lib/...`、`etc/...`） | 镜像安装布局，非主题嵌套 |
+| `distro/mobian/mobian-*/debian/` | Debian 打包树（`debian/config`、`debian/patches`、changelog） | 上游 debian 包形状 |
+| `distro/rootfs/debian/audio-share/` 等 | 源码+`deb/`打包子目录 | 上游项目形状 |
+| `waydroid/reference/waydroid-buildtree/`、`waydroid/ota/<system|vendor>/lineage/waydroid_arm64_only/` | AOSP `local_manifests`/构建日志；OTA 资源按 lineage 目录 | 上游 buildtree / 镜像名形状（且 waydroid 冷备不拆） |
+| `uefi/reference/upstream-mu-silicium/`、`uefi/patches/mu-silicium/`（188 目录） | Mu/Silicium 上游快照与按 p 世代补丁栈 | 上游基线/历史序列，保持目录 |
+| `kernel/*/patches/kernel-history/`（build 59、audio 38 等） | 历史系列 patch 集（`elden_sd-*`） | 历史记录形状，按序列保留 |
+| `*/reference/upstream-*/`（display/camera/device/gaming 等） | 上游补丁/参考快照 | 上游形状 |
+| `atl/**/probe/java/com/example/atl*probe/`、`waydroid/scripts/wd-audio-test/*.java` | Java 包目录（可编译探针） | 包名与路径耦合；要么整目录搬，要么归档，不拆内部 |
+
+**可安全拍扁的结构性嵌套（非上游形状）**
+
+- `device/archive/2026-12-plans-rounds/<round>/{baseline,checks,lanes/<lane>}/`（197 件）→ 每轮一层扁平命名
+- `kernel/*/archive/topics/`、`kernel/dts/archive/topics/`（263）、`kernel/usb/archive/topics/`（125）→ 去掉 `topics/` 一层
+- `kernel/*/reports/{artifacts,trials}/<任务>/`（display trials 293 件等）→ 任务目录内拍平
 - `uefi/reports/artifacts/<255 任务目录>/`（1,537 件）→ 任务目录内拍平
-- `phosh/pms/reports/artifacts/` 等各主题 artifacts 深层 → 统一「任务目录/文件」两层
-- `Android/archive/manifests/<任务>/<phase>/`（最深 6 层）→ 任务+phase 扁平命名
-- `distro/packaging/elden-userland/build/all.sh`（4 层，可直接提一层）
+- `Android/archive/manifests/<任务>/<phase>/`（最深 6 层、77 件）→ 任务+phase 扁平命名
+- `device/pitfalls/sessions/` 已是可接受深度；`device/reports/artifacts/<任务>/` 内保持两层
 
-**不拍扁**（语义路径必须保留）：
+## 5. 下一步
 
-- `kernel/virtualization/reference/gunyah-refs/DroidVM/app/src/main/java/...`（15 层，上游源码包路径）
-- `kernel/camera/dl-cam/gen-src/...`（10 层，生成代码包路径）
-- `distro/packaging/elden-userland/files/usr/...`（5+ 层，装机路径镜像）
-- Java 探针若要保留可编译性，包目录须保留（否则只能归档）
-
-## 4. 下一步（待确认后执行）
-
-1. 先按 §1 做**粗拆分**：`gaming`、`sensors-userspace`、`ime`、`atl`、`waydroid`、`integrity`、`droidloom`、`kernel/*`、`phosh/*`、`uefi`。
-2. 再按 §3 做**拍扁**：先做非 vendored 的结构目录，逐个 `git mv` 并同步路径锚点（读 `device/scripts` 与 `upstream` 的引用）。
-3. 每次迁移后跑：`git grep` 检查断链 + `python3 upstream/scripts/upstream-retire-check.py --check` + `upstream-watch.py --validate`。
+1. 只对 §1 的中/高活跃主题做**主题内小板块**细分（atl/ime/gaming/droidloom/kernel/phosh），不新增顶层、不拆 waydroid。
+2. 拍扁只动 §4 末列结构性嵌套；上游/生成/安装形状一律不动。
+3. 每次迁移后检查：断链 grep、`upstream-retire-check.py --check`、`upstream-watch.py --validate`。
