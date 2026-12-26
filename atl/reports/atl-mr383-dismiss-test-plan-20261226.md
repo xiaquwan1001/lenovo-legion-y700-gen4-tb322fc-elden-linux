@@ -59,7 +59,7 @@ runuser -u "$U" -- timeout -k 10 110 env -u DISPLAY PATH=… … "$PREFIX/bin/an
 | `grim` | phoc screencopy | 对 weston **结构不可能**（weston 不实现 `wlr_screencopy`/`ext_image_copy_capture`） | `g3-steam-screenshot-paths-20261029.md` §0 #3 |
 | AT-SPI（`phosh/ux/scripts/atspi-probe.py` + `sh` 包装；`device-ctl a11y-dump/a11y-act/a11y-click`） | **带外**（session bus + a11y bus），与合成器无关 | `--list` 只读、无白名单；`--apply` **白名单只放 `phosh`/`phosh-osk-stevia`**（第三方 app 会 rc=3） | `atspi-probe.py:240-330`；t80 12-03 上机；#861 |
 | `weston` 16.0.2 | 设备上 `/usr/bin/weston`；模块目录 `/usr/lib/aarch64-linux-gnu/libweston-16/`（**本轮未上机 ls，用 sid 包内容作依据**） | 包内含 `drm/headless/wayland/x11/rdp/vnc/pipewire` 后端 + gl/vulkan renderer + `xwayland.so`；**无 `weston-test.so`、无 `screenshooter.so`** | `g3-steam-screenshot-paths-20261029.md` §2 尾 |
-| X11 注入（`xdotool`/XTEST） | 需 X server；**phoc r119 是 `-Dxwayland=disabled`**（会话内无原生 Xwayland） | 设备上可另起 standalone `Xwayland :1`（gaming 2026-12-18 实测）；与本次 ATL 无关（ATL 走 Wayland） | `gaming/docs/STEAM-PROTON.md` §0 |
+| X11 注入（`xdotool`/XTEST） | 需 X server；**phoc r119 是 `-Dxwayland=disabled`**（会话内无原生 Xwayland） | 设备上可另起 standalone `Xwayland :1`（gaming 2026-12-18 实测）；与本次 ATL 无关（ATL 走 Wayland） | `gaming/steam-x86/docs/STEAM-PROTON.md` §0 |
 
 宿主侧（本机，本轮实测 `which`/`dpkg -l`）：`vncviewer`、`xvncviewer`、`remmina`、`Xvfb`、`xdotool`、`libvncclient.so.1` **全在**；
 `vncdotool` 无（python 模块未装）。⇒ R2 的宿主侧不需要装任何新包。
@@ -92,7 +92,7 @@ runuser -u "$U" -- timeout -k 10 110 env -u DISPLAY PATH=… … "$PREFIX/bin/an
 ### 3.3 R3：nested weston（`--backend=wayland`）+ phoc 侧注入（**占物理屏，但部件全在本机证过**）
 
 - 设备上跑过：`weston --backend=wayland --socket=wl-g3 --xwayland --width=1280 --height=800 --idle-time=0`
-  （`gaming/scripts/steam/steam-arm64.sh:31`、`gaming/evidence/tablet-20261218/steam-logs/launcher-gui.log:6`）⇒ `--width/--height` 在这台设备可用。
+  （`gaming/steam-x86/scripts/steam/steam-arm64.sh:31`、`gaming/steam-x86/evidence/tablet-20261218/steam-logs/launcher-gui.log:6`）⇒ `--width/--height` 在这台设备可用。
 - 注入面在 phoc（`wayland-0`）上：`uinput-touch`（触摸）/`ydotool`（指针+键）/`wlrctl pointer`（未证）—— 打到 nested weston 窗户上，
   nested weston 再转成 `wl_pointer`/`wl_touch` 给 ATL。
 - 三个已知风险（都要写进报告边界）：
@@ -289,7 +289,7 @@ runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=w
 - `device/pitfalls/sessions/{348,608,846,849,861,895}*`；`phosh/pitfalls/sessions/594-*`
 - `device/archive/2026-12-21-decisions/input-sim-feasibility-r77-20261211.md` §1/§2/§3/§6/§7
 - `phosh/archive/20261219-reports-old/t80-atspi-pilot-20261203.md`
-- `gaming/docs/STEAM-PROTON.md` §0；`gaming/archive/20261219-reports-old/g3-steam-screenshot-paths-20261029.md` §0/§2
+- `gaming/steam-x86/docs/STEAM-PROTON.md` §0；`gaming/archive/20261219-reports-old/g3-steam-screenshot-paths-20261029.md` §0/§2
 - `phosh/scripts/tools/uinput-touch.c`、`phosh/ux/scripts/atspi-probe.py`、`device/scripts/device-ctl`（`tap`/`windows`/`a11y-*`/`AS_USER`）
 - ATL 源快照（宿主 `device/out/atl-webview-dialogs-20261221/src/.../`）：`android/app/Dialog.java:143-157`、`android/webkit/JsResult.java`、`android/webkit/WebView.java:321-361`；
   `atl/external/atl-arm64/baseline-r127/src/api-impl/android/app/AlertDialog.java:39-50`

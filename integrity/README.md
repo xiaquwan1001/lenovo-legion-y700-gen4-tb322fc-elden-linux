@@ -23,10 +23,10 @@
 - **`Android/`**：原生 Android 槽的固件/AVB/KSU 恢复与刷写流程。AVB 免签 + KSU 的实测与刷写方案仍在
   `Android/docs/restore-259-AVB-KSU-2026-09-29.md`（留原位，本目录只引用不改）；`integrity/` 不承接其恢复流程，
   也不重复其报告。
-- **`gaming/`**：x86/Steam/Proton 通用路线，以及历史 Limbus rootcap 捕获套件（`gaming/patches/limbus-rootcap-*`、
-  `gaming/scripts/limbus-rootcap/` 的 ftrace kprobe/uprobe 采集器与 selftest 夹具）。本目录的
+- **`gaming/`**：x86/Steam/Proton 通用路线，以及历史 Limbus rootcap 捕获套件（`gaming/limbus/patches/limbus-rootcap-*`、
+  `gaming/limbus/scripts/limbus-rootcap/` 的 ftrace kprobe/uprobe 采集器与 selftest 夹具）。本目录的
   `limbus-probe-analyze.py` 消费该套件产出的 ftrace dump；内存 strings 依据仍在
-  `gaming/reports/limbus-rootcap-complete-20261225.md`（本轮未迁移，报告按原路径引用）。
+  `gaming/limbus/reports/limbus-rootcap-complete-20261225.md`（本轮未迁移，报告按原路径引用）。
 - **`droidloom/`**：容器运行时主体、补丁与验收报告归 `droidloom/`。本目录只提供「droidloom cell 只读对照探针 +
   ZUXOS 基线」作为输入判据，不改 droidloom 运行时、不写其部署脚本。
 
@@ -48,11 +48,11 @@ python3 integrity/scripts/limbus-probe-analyze.py --self-test
 
 2026-12-25 拆分自 `gaming/`（来源路径与历史用 `git log --follow` 复核）：
 
-- `gaming/evidence/play-integrity-20261225/` → `integrity/evidence/play-integrity-20261225/`
-- `gaming/evidence/zuxos-risk-20261225/` → `integrity/evidence/zuxos-risk-20261225/`
+- `gaming/steam-x86/evidence/play-integrity-20261225/` → `integrity/evidence/play-integrity-20261225/`
+- `gaming/steam-x86/evidence/zuxos-risk-20261225/` → `integrity/evidence/zuxos-risk-20261225/`
 - `gaming/patches/limbus-risk-droidloom-20261225/` → `integrity/patches/limbus-risk-droidloom-20261225/`
 - `gaming/patches/droidloom-appsealing-identity-20261205/` → `integrity/patches/droidloom-appsealing-identity-20261205/`
-- `gaming/reports/limbus-risk-control-zuxos-20261225.md` → `integrity/reports/limbus-risk-control-zuxos-20261225.md`
+- `gaming/limbus/reports/limbus-risk-control-zuxos-20261225.md` → `integrity/reports/limbus-risk-control-zuxos-20261225.md`
 - `gaming/scripts/zuxos-risk-probe.sh`、`gaming/scripts/limbus-probe-analyze.py` → `integrity/scripts/`
 
 ## 红线

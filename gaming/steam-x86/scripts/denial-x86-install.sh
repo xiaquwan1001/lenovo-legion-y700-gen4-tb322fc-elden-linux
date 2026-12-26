@@ -3,7 +3,7 @@
 # Denial Mobile（Debian trixie aarch64，root@192.168.7.1）并 bootstrap 原生 ARM64 Steam 树。
 #
 # 由 device/scripts/device-lock.sh 包住调用（本脚本不自行取锁，避免双层锁）：
-#   device/scripts/device-lock.sh -w 600 bash gaming/scripts/denial-x86-install.sh [选项]
+#   device/scripts/device-lock.sh -w 600 bash gaming/steam-x86/scripts/denial-x86-install.sh [选项]
 #
 # 选项：
 #   --dl DIR       主机侧下载目录（默认 /tmp/denial-x86-dl）

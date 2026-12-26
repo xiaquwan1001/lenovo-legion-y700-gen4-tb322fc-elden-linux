@@ -1,8 +1,22 @@
-# gaming/ — x86 模拟 / Steam / 游戏相关
+# gaming/ — x86 模拟 / Steam / Limbus（按两条路线分小节）
 
-- `patches/` `drafts/`：limbus / box64 / Steam 与 rootcap 相关补丁与备料。
-- `scripts/`：构建/运行/探针脚本。
-- `reference/`：参考件；`pitfalls/sessions/`：踩坑；`reports/`：报告；`archive/`：归档。
+> 2026-12-26 主题内细分：`limbus/`（反作弊/rootcap 捕获）与 `steam-x86/`（G3 Steam/Proton/x86）。
+> 归档 `archive/`、主题根通用脚本 `scripts/` 留主题根。不新增顶层、不动上游形状。
+
+## 目录
+
+- `limbus/`：**Limbus/AppSealing rootcap 捕获与本机 root 路径**
+  - `patches/limbus-rootcap-*/`：设备侧捕获套件（ftrace kprobe/uprobe + 内存 dump + `.sealing_reports` 只读）
+  - `scripts/limbus-rootcap/`、`scripts/limbus-localversion-ab-arm.sh`：主机侧套件/selftest 夹具/身份 A/B 脚本
+  - `reports/limbus-*`、`reports/route-plan-20261220-limbus-zuxos-prep.md`、`reports/artifacts/{limbus-*,r108,r109,r116,r121,r127,droidloom-deploy-20261126}/`
+  - `docs/plans/lane-limbus-appsealing-PLAN.md`
+- `steam-x86/`：**G3 原生 ARM64 Steam / Proton / x86 兼容层**
+  - `scripts/steam/`（bootstrap/旧 weston 启动器 + `steam-xwayland-launch.sh` standalone Xwayland 启动器 + `osk-toggle.sh` OSK 开关）、`scripts/{win-x86-*,denial-x86-*,fetch-x86-assets.sh}`
+  - `desktop/`、`assets/`、`docs/STEAM-PROTON.md`、`docs/plans/lane-g3-x86-PLAN.md`
+  - `evidence/tablet-20261218/`、`reference/upstream-armadaos-freedom/`、`reports/artifacts/{g3-steam-20261028,m3v5-*,wl2868c-v4-20261031}/`
+- `scripts/`（主题根通用件）：`build-ffrumble.sh` / `ffrumble.c`（触觉 EV_FF 客户端；被 `distro/packaging/elden-userland/`、`phosh/scripts/deploy-desktop-shell.sh` 引用）、`hk-save-decrypt.py`。
+- `archive/`：历史归档（旧轮次/旧报告/旧计划），默认不检索。
+- 已迁出：Limbus 风控/Play Integrity/AppSealing 身份面 → `integrity/`；误置的内核构建踩坑（#57/#911）→ `kernel/build/pitfalls/sessions/`。
 
 ---
 
@@ -14,15 +28,15 @@
 ## 边界
 
 - **Limbus 反作弊（AppSealing）**
-  - `patches-userland/limbus-rootcap-*`：设备侧捕获套件（ftrace kprobe/uprobe + 内存 dump + .sealing_reports 只读）
-  - `patches-userland/droidloom-appsealing-*`、`patches-userland/droidloom-single-key-*`：身份/props 面实验（含 RETIRED）
-  - `scripts/limbus*`、`scripts/limbus-rootcap/*`：主机侧套件与 selftest fixtures
-  - `reports/limbus-*`、`reports/artifacts/limbus-*`：历史报告与证据（按路径前缀自设备主仓迁移）
+  - `limbus/patches/limbus-rootcap-*`：设备侧捕获套件（ftrace kprobe/uprobe + 内存 dump + `.sealing_reports` 只读）
+  - `limbus/scripts/limbus-rootcap/*`、`limbus/scripts/limbus-localversion-ab-arm.sh`：主机侧套件与 selftest fixtures
+  - `limbus/reports/limbus-*`、`limbus/reports/artifacts/limbus-*`：报告与证据
+  - AppSealing 身份/props 面实验已在 `integrity/`（`droidloom-appsealing-identity-*` 等）
 - **Steam / Proton / x86（G3）**
-  - `reports/g3-*`、`reports/artifacts/g3-*`、`scripts/win-x86*`、`scripts/fetch-x86-assets.sh`、`env-pass/scripts/gaming-mode.sh`、`archive/topics/WIN-X86-*`
-  - `scripts/steam/`（bootstrap/旧 weston 启动器 + `steam-xwayland-launch.sh` standalone Xwayland 启动器 + `osk-toggle.sh` OSK 开关）、`desktop/`、`assets/`、`docs/`、`evidence/tablet-20261218/`（2026-12-17/18 平板侧实测落地件与日志）
-  - `reference/upstream-armadaos-freedom/steam-bootstrap-BASE.env`（Steam bootstrap pin 参考）
-  - `docs/plans/`：lane-g3-x86、lane-limbus-appsealing 计划快照
+  - `steam-x86/scripts/{win-x86*,fetch-x86-assets.sh,denial-x86*}`、`steam-x86/scripts/steam/`、`steam-x86/desktop/`、`steam-x86/assets/`、`steam-x86/docs/`、`steam-x86/evidence/tablet-20261218/`
+  - `steam-x86/reference/upstream-armadaos-freedom/steam-bootstrap-BASE.env`（Steam bootstrap pin 参考）
+  - `steam-x86/docs/plans/lane-g3-x86-PLAN.md`、`limbus/docs/plans/lane-limbus-appsealing-PLAN.md`
+  - 历史归档仍在 `archive/`（如 `archive/topics/WIN-X86-*`）
 - **不收**：内核/DT/显示链补丁（留设备主仓）、droidloom 运行时主体（`xqh/armlinux-droidloom`）、Waydroid 冷备（`xqh/armlinux-waydroid`）、设备镜像/APK/大体积下载件（tar.xz/Steam 树不入库）。
 
 ## 关联仓

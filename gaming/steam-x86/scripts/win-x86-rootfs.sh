@@ -9,9 +9,9 @@
 # 设备侧（--deploy）：scp 到设备并 bind-mount /dev /proc /sys /dev/shm /dev/pts /run。
 #
 # 用法：
-#   gaming/scripts/win-x86-rootfs.sh build [distro]     # 下载并解包到 device/out/glibc-rootfs
-#   gaming/scripts/win-x86-rootfs.sh deploy <host>      # scp 到 <host>:/root/glibc-rootfs 并挂载验证
-#   gaming/scripts/win-x86-rootfs.sh debootstrap        # debootstrap 交叉构建（需 root + qemu）
+#   gaming/steam-x86/scripts/win-x86-rootfs.sh build [distro]     # 下载并解包到 device/out/glibc-rootfs
+#   gaming/steam-x86/scripts/win-x86-rootfs.sh deploy <host>      # scp 到 <host>:/root/glibc-rootfs 并挂载验证
+#   gaming/steam-x86/scripts/win-x86-rootfs.sh debootstrap        # debootstrap 交叉构建（需 root + qemu）
 #
 # 本机既有教训：github/镜像直连/代理会反转且静默卡死 → 双路径 + precheck。
 set -eu

@@ -2,7 +2,7 @@
 # denial-x86-steam.sh — 在 Denial Mobile（Wayland + 自带 rootless Xwayland :0）上启原生 ARM64 Steam
 # （G3-A），采样进程/窗口/登录日志并截图。主机侧执行；设备动作须由 device/scripts/device-lock.sh 包住。
 #
-#   device/scripts/device-lock.sh -w 600 bash gaming/scripts/denial-x86-steam.sh [选项]
+#   device/scripts/device-lock.sh -w 600 bash gaming/steam-x86/scripts/denial-x86-steam.sh [选项]
 #
 # 选项：
 #   --secs N      Steam 运行秒数（timeout -k 10，默认 240）

@@ -357,7 +357,7 @@ rg -n "gpt-denial|CANON_DIR|partition-size:denial|exit 3" scripts/elden-gpt-guar
 - a 槽定因/实验：`reports/android-aslot-rawdump-rootcause-20261218.md`（§0、§2–§7）、`reports/android-aslot-root-r121-20261217.md:129`、`reports/android-aslot-ea-r128-20261217.md`、`reports/android-boot-recovery-r127-20261217.md`、`reports/android-a-slot-r110-20261215.md`、`archive/20261219-reports-old/android-boot-audit-20261122.md`。
 - 现态/路线：`reports/android-clean-boot-route-20261219.md`（§0、§1.1–1.2、§2.2–2.3、§3、§5、§6、§9）、`reports/progress-consolidated-20261220.md`（§0/§1）、`DEVICE/README.md` §1.1/§2.2、`TASKS/HUMAN.md:92`（H57）、`TASKS/GAPS.md` Q5/风险登记（`:48`、`:113-114`）。
 - 布局/护栏：`archive/20261219-denial-line/denial-layout-20261218.md`（§0–§5）、`archive/20261219-denial-line/denial-line-elden-plan-20261218.md:15-17`、`scripts/elden-gpt-guard.py`、`scripts/make-stock-guarded-xml.py`、`scripts/android-ksu-flash.sh`、`scripts/t2-stock-lun45.sh`。
-- Limbus：`reports/limbus-rootcap-plan-20261215.md`、`reports/limbus-rootcap-host-r121-20261217.md`、`reports/limbus-rootcap-baseline-r127-20261217.md`、`out/limbus-rootcap-r121-20261217/RUNBOOK.md`、`~/projects/armlinux-gaming/scripts/limbus-rootcap/README.md`、`MIGRATED.md:13`、`TRAJECTORY.md:63-66,131`。
+- Limbus：`reports/limbus-rootcap-plan-20261215.md`、`reports/limbus-rootcap-host-r121-20261217.md`、`reports/limbus-rootcap-baseline-r127-20261217.md`、`out/limbus-rootcap-r121-20261217/RUNBOOK.md`、`~/projects/armlinux-gaming/limbus/scripts/limbus-rootcap/README.md`、`MIGRATED.md:13`、`TRAJECTORY.md:63-66,131`。
 - 事故/规则：`reports/incident-20261219-mobian-rootfs-mistake.md`（#948/#949/#950）、`reports/device-state-check-restore-20261219.md` §5、`reports/device-capability-restore-20261219.md` §2–§4、`AGENTS.md`、`.pi/AGENT-OPS.md` §2/§5。
 
 ### 5.3 本报告未做 / 未证实

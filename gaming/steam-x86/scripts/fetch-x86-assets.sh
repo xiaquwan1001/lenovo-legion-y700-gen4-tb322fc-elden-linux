@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # fetch-x86-assets.sh — 主机侧下载 Win-x86 转译 PoC 所需离线资产到 pkgs-x86/
-# 用法: bash gaming/scripts/fetch-x86-assets.sh [rootfs|hangover|box64|all]
+# 用法: bash gaming/steam-x86/scripts/fetch-x86-assets.sh [rootfs|hangover|box64|all]
 # 教训: github 直连/代理会时间反转且静默卡死 → 双路径 + precheck + 超时。
 set -u
 DIR="$HOME/y700-elden/pkgs-x86"

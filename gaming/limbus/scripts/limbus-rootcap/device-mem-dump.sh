@@ -1,7 +1,7 @@
 #!/bin/sh
 # device-mem-dump.sh — limbus-rootcap device-side non-ptrace memory dump + /proc snapshot + read-only report enumeration
 #
-# 设计约束（gaming/reports/limbus-rootcap-plan-20261215.md §2 M4/M7）：
+# 设计约束（gaming/limbus/reports/limbus-rootcap-plan-20261215.md §2 M4/M7）：
 #   - 内存读取只用 /proc/<pid>/mem（内核 ptrace_may_access 权限检查，不做 ptrace attach，
 #     因此不改目标 /proc/<pid>/status 的 TracerPid；AppSealing Debugger Detection 查 TracerPid）。
 #     不用 gcore/ptrace/Frida。

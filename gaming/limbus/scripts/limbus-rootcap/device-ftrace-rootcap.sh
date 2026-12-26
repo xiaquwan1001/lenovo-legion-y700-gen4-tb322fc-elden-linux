@@ -3,7 +3,7 @@
 #
 # 用途：在带 root 的安卓目标（设备等价，不按 SN/物理机区分；本机 a 槽 stock 259 + root 套件）上，
 #       为「limbus 反作弊判定瞬间读取集」布 kprobe/uprobe + 少量 syscall 事件，并在用后完整清理。
-# 设计约束（gaming/reports/limbus-rootcap-plan-20261215.md §2）：
+# 设计约束（gaming/limbus/reports/limbus-rootcap-plan-20261215.md §2）：
 #   - 环形缓冲上限 4096 KiB/CPU（默认 2048）；超过即 RED 拒绝 —— PITFALLS #843（256 MB/CPU 曾致设备硬复位）。
 #   - 判定在 launch 后 47–132 ms 完成，进程约 +3.1–3.9 s 被 SIGALRM 杀；trace 用环形缓冲回看，
 #     因此本脚本默认窗口 = +0.2…+2.8 s（内存 dump 活窗，见 device-mem-dump.sh）。

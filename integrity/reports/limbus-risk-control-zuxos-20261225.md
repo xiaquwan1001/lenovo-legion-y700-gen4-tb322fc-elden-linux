@@ -50,7 +50,7 @@
 | **内核/模块面** | `openat2("/proc/modules")` **9 次** + `//sys/module`、`/sys/module/vboxsf/*`、`/sys/module/redfinger_audio` 等 | +0.080 s | `probe-20261225b/paths.tsv` |
 | **proc/hosts/status** | `/system/etc/hosts` 26 次（+5.418 s 起）；`/proc/self/status` 1 次（+10.191 s）；`/proc/<pid>/task/<tid>/status` 全线程批量（每 tid 多次）；`/proc/self/maps` 在 12-25a 0.72 s 抓到 4 次 | dump/out 窗 | `paths.tsv`、`risk-hits.tsv` |
 | **App Check / Firebase 线程** | `Firebase_Backgr` 线程在 12-25a（1.118）`+0.379 s` `faccess(/system/xbin/su,/system/app/Superuser.apk)` 各 4 次；12-25b 同线程读 `firebase` prefs 与 `PersistedInstallation` | 早窗 | `probe-20261225a/risk-hits.tsv`；`firebase-prefs.txt` |
-| **内存 strings（既有）** | `libcovault-appsec.so` rw 区：`/proc/self/maps`、`/system/build.prop`、`.sealing_reports`、`Root_Detection`、`hackingDetectedTimeFromLaunch`、`ptrace`、`frida`、`Insufficient memory, Kill Process`；`base.apk`：`/system/xbin/su` | 12-25b R4 定向 dump | `gaming/reports/limbus-rootcap-complete-20261225.md` |
+| **内存 strings（既有）** | `libcovault-appsec.so` rw 区：`/proc/self/maps`、`/system/build.prop`、`.sealing_reports`、`Root_Detection`、`hackingDetectedTimeFromLaunch`、`ptrace`、`frida`、`Insufficient memory, Kill Process`；`base.apk`：`/system/xbin/su` | 12-25b R4 定向 dump | `gaming/limbus/reports/limbus-rootcap-complete-20261225.md` |
 | **报告面** | 当前 1.122.0+完整资源：启动前后 `.sealing_reports` 均空；12-25 第一轮 1.118.0 无水无资源时有 `.str`+`.ro`（ErrCode **70036** `PackageManager2 size: 1 (RO)`，`Root_Detection` 空），无 `.hkr`；本轮 25 s 基线仍无任何文件 | — | `integrity/evidence/zuxos-risk-20261225/limbus-baseline/` |
 
 **分析口径修正**：上一轮 `host-parse-trace.py` 只按 comm 匹配 app，漏掉切名为 `Thread-3/Thread-4` 的 AppSealing

@@ -12,8 +12,8 @@
 #   不靠 cell 时钟（cell 与宿主有 0–40 s 漂移，实测）。
 #
 # 用法（设备侧动作，必须已持 device-lock）：
-#   device/scripts/device-lock.sh -w 900 bash gaming/scripts/limbus-localversion-ab-arm.sh B-control
-#   device/scripts/device-lock.sh -w 900 bash gaming/scripts/limbus-localversion-ab-arm.sh A-generic
+#   device/scripts/device-lock.sh -w 900 bash gaming/limbus/scripts/limbus-localversion-ab-arm.sh B-control
+#   device/scripts/device-lock.sh -w 900 bash gaming/limbus/scripts/limbus-localversion-ab-arm.sh A-generic
 #
 # 写面：只读设备（logcat/pidof/getprop/读 .hkr）；对 cell 只做 `am force-stop` 清态（不碰分区/cell.json）。
 set -uo pipefail

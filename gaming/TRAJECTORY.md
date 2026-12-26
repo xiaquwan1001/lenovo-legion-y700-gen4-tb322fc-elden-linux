@@ -33,7 +33,7 @@
 ## 5. 时间线入口与证据指针
 
 - `git log --reverse --date=short --pretty='%h %ad %s'`；`git log --reverse --stat`。
-- **Limbus 报告**：`reports/limbus-*`、`reports/limbus-rootcap-*`、`reports/limbus-intel-r96-*`、`reports/artifacts/limbus-*`。
-- **Limbus 件**：`patches-userland/limbus-rootcap-*`、`patches-userland/droidloom-*`、`scripts/limbus-rootcap/`、`scripts/limbus-*`。
-- **Steam/G3 报告与件**：`reports/g3-*`、`archive/topics/WIN-X86-*`、`docs/`、`scripts/steam/`、`desktop/`、`assets/`、`evidence/tablet-20261218/`、`scripts/win-x86-*.sh`、`env-pass/scripts/gaming-mode.sh`。
-- **治理**：`README`、`MIGRATION`、`docs/plans/`。
+- **Limbus 报告**：`limbus/reports/limbus-*`、`limbus/reports/limbus-rootcap-*`、`limbus/reports/artifacts/limbus-*`。
+- **Limbus 件**：`limbus/patches/limbus-rootcap-*`、`limbus/scripts/limbus-rootcap/`、`limbus/scripts/limbus-localversion-ab-arm.sh`（身份/AppSealing 实验已迁 `integrity/`）。
+- **Steam/G3 报告与件**：`steam-x86/reports/artifacts/g3-*`、`archive/topics/WIN-X86-*`、`steam-x86/docs/`、`steam-x86/scripts/steam/`、`steam-x86/desktop/`、`steam-x86/assets/`、`steam-x86/evidence/tablet-20261218/`、`steam-x86/scripts/win-x86-*.sh`。
+- **治理**：`README`、`MIGRATION`；计划快照 `limbus/docs/plans/` `steam-x86/docs/plans/`。

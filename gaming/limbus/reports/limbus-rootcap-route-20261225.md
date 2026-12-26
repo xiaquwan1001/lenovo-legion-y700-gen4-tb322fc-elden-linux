@@ -3,10 +3,10 @@
 > 性质：**主机侧路线整理**。本轮零设备动作：未 ssh / 未 adb / 未 fastboot / 未 EDL(qdl) / 未
 > `device-lock` / 未 launch / 未重启 / 未写任何设备文件；未 git commit、未 push。只读主机文件 + 只读主机
 > 自测（§9）。
-> 上位（本文件不推翻、只增量）：`gaming/reports/route-plan-20261220-limbus-zuxos-prep.md`（门序 G0–G10）/
-> `device/out/limbus-rootcap-r121-20261217/RUNBOOK.md`（R0–R4 执行单）/ `gaming/reports/limbus-rootcap-plan-20261215.md`（R5–R8）/
-> `gaming/reports/limbus-rootcap-kit-20261215.md` / `gaming/reports/limbus-rootcap-host-r121-20261217.md` /
-> `gaming/reports/limbus-rootcap-baseline-r127-20261217.md`；**现态**取 `Android/android-aslot-redeploy-20261225.md`（下称 R25）/
+> 上位（本文件不推翻、只增量）：`gaming/limbus/reports/route-plan-20261220-limbus-zuxos-prep.md`（门序 G0–G10）/
+> `device/out/limbus-rootcap-r121-20261217/RUNBOOK.md`（R0–R4 执行单）/ `gaming/limbus/reports/limbus-rootcap-plan-20261215.md`（R5–R8）/
+> `gaming/limbus/reports/limbus-rootcap-kit-20261215.md` / `gaming/limbus/reports/limbus-rootcap-host-r121-20261217.md` /
+> `gaming/limbus/reports/limbus-rootcap-baseline-r127-20261217.md`；**现态**取 `Android/android-aslot-redeploy-20261225.md`（下称 R25）/
 > `Android/reports/android-native-consolidated-20261225.md`（下称 CONS25）；刷写入口取
 > `Android/scripts/android-ksu-flash.sh` + `device/drafts/android-root-wechat-20261221/RUNBOOK.md`（下称 KSU-手册）。
 > 证据分级：**[实测-本轮]**（本仓主机命令/读数，§9）/ **[既有实证]**（引既有报告判词，不重推）/
@@ -268,7 +268,7 @@ DRIFT 不要按提示去「回写 canonical」。
 | 项 | 内容 |
 |---|---|
 | 前置门 | **已有 R2 PASS-baseline**（或用户明确接受在 FAIL 基线上做）；每项单独批准；每轮单变量 + 撤销回基线 + 阴性对照（只改无效项仍应被 kill） |
-| 入口 | `gaming/reports/limbus-rootcap-plan-20261215.md` §4 的 R5a–R5f：`R5a` resetprop 单键 / `R5b` 单条 bind / `R5c` 单处 mountstats 源字段 / `R5d` 单包黑名单（阳性对照：`bin.mt.plus`、Lucky Patcher、`com.droidloom.*`）/ `R5e` environ（需 hook，自曝高）/ `R5f` `/proc/modules` 只读对照；R6 = droidloom 环境修（T57 推翻条件） |
+| 入口 | `gaming/limbus/reports/limbus-rootcap-plan-20261215.md` §4 的 R5a–R5f：`R5a` resetprop 单键 / `R5b` 单条 bind / `R5c` 单处 mountstats 源字段 / `R5d` 单包黑名单（阳性对照：`bin.mt.plus`、Lucky Patcher、`com.droidloom.*`）/ `R5e` environ（需 hook，自曝高）/ `R5f` `/proc/modules` 只读对照；R6 = droidloom 环境修（T57 推翻条件） |
 | 判据 | 注入后 `Root_Detection` 0→1 ∧ `Kill Process` 出现 ∧ 存活变短；撤销回 0；`resolve-activity` 仍可解析（R6 附加门） |
 | 失败即停 | 任一注入不可撤销（无 revert 路径）→ 不做；R2 无 PASS-baseline 且未获特批 → 不做 |
 | 回滚 | resetprop revert / `umount` / `adb uninstall` / 逐字节 sha 还原（R6） |
@@ -303,19 +303,19 @@ DRIFT 不要按提示去「回写 canonical」。
 
 | 文件:行 | 旧路径 | 现路径 | 能否 env 覆盖 |
 |---|---|---|---|
-| `r0-deploy.sh:9,10` | `$ROOT/patches-userland/limbus-rootcap-20261215` / `-r121-20261217` | `$ROOT/gaming/patches/…` | **能**（`R109`/`R121`） |
-| `r1.sh:11` | `$ROOT/scripts/limbus-rootcap/host-r1-readonly.sh` | `$ROOT/gaming/scripts/limbus-rootcap/…` | **不能**（硬编码） |
+| `r0-deploy.sh:9,10` | `$ROOT/patches-userland/limbus-rootcap-20261215` / `-r121-20261217` | `$ROOT/gaming/limbus/patches/…` | **能**（`R109`/`R121`） |
+| `r1.sh:11` | `$ROOT/scripts/limbus-rootcap/host-r1-readonly.sh` | `$ROOT/gaming/limbus/scripts/limbus-rootcap/…` | **不能**（硬编码） |
 | `r2.sh:13` | `$ROOT/out/limbus-howto-20261205` | `$ROOT/device/out/limbus-howto-20261205` | **能**（`APK_DIR`） |
 | `r3.sh:9` | `$ROOT/out/limbus-rootcap-r121-20261217/probes-stock-r121.spec` | `$ROOT/device/out/limbus-rootcap-r121-20261217/probes-stock-r121.spec` | **不能**（硬编码） |
-| `r3.sh:68,73` | `$ROOT/scripts/limbus-rootcap/host-parse-trace.py` | `$ROOT/gaming/scripts/limbus-rootcap/…` | **不能** |
-| `r4.sh:74` | `$ROOT/scripts/limbus-rootcap/host-scan-memory-strings.py` | `$ROOT/gaming/scripts/limbus-rootcap/…` | **不能** |
-| `u345-sample-blocks.sh:19` | `$ROOT/patches-userland/limbus-rootcap-r127-20261217/host-u345-classify.py` | `$ROOT/gaming/patches/limbus-rootcap-r127-20261217/…` | **不能**（硬编码） |
+| `r3.sh:68,73` | `$ROOT/scripts/limbus-rootcap/host-parse-trace.py` | `$ROOT/gaming/limbus/scripts/limbus-rootcap/…` | **不能** |
+| `r4.sh:74` | `$ROOT/scripts/limbus-rootcap/host-scan-memory-strings.py` | `$ROOT/gaming/limbus/scripts/limbus-rootcap/…` | **不能** |
+| `u345-sample-blocks.sh:19` | `$ROOT/patches-userland/limbus-rootcap-r127-20261217/host-u345-classify.py` | `$ROOT/gaming/limbus/patches/limbus-rootcap-r127-20261217/…` | **不能**（硬编码） |
 | 注释里的 `scripts/device-lock.sh` | `scripts/…` | `device/scripts/device-lock.sh` | — |
 
 **建议（待批，本轮未改）**：在主机侧一次性把那 6 处硬编码改成新路径（`sed` 或补 `R109/R121/HOSTRC/DIR` 等 env 变量），
 再跑一遍 `bash -n` + `sh -n`。在此之前，**不许**为了让脚本跑起来而在仓根造 `scripts/` `patches-userland/` `out/…` 软链
 （会产生未纳管路径，违背分仓约定）。执行窗口若赶时间：`r1/r3/r4` 按 RUNBOOK §6 的手工等价命令做（那条路只依赖
-`gaming/scripts/…` 与 `gaming/patches/…`，不受漂移影响）。
+`gaming/limbus/scripts/…` 与 `gaming/limbus/patches/…`，不受漂移影响）。
 
 ---
 
@@ -382,8 +382,8 @@ device/scripts/device-lock.sh -w 1800 bash -c '
 
 # ---------- S3–S7（R0→R4）----------
 export OUT=$ROOT/device/out/limbus-rootcap-r121-20261217/run-$(date +%Y%m%d-%H%M%S)
-export R109=$ROOT/gaming/patches/limbus-rootcap-20261215
-export R121=$ROOT/gaming/patches/limbus-rootcap-r121-20261217
+export R109=$ROOT/gaming/limbus/patches/limbus-rootcap-20261215
+export R121=$ROOT/gaming/limbus/patches/limbus-rootcap-r121-20261217
 export APK_DIR=$ROOT/device/out/limbus-howto-20261205
 mkdir -p "$OUT"
 # R0
@@ -429,10 +429,10 @@ timeout -k 5 60  adb -s $SERIAL shell 'su -c "rm -rf /tmp/limbus-rootcap"'
 
 | 项 | 命令 | 结果 |
 |---|---|---|
-| 套件自测 | `sh gaming/scripts/limbus-rootcap/run-selftests.sh /tmp/limbus-selftest-route20261225` | **OVERALL PASS**（6 脚本；89/89） |
-| r121 设备脚本自测 | `sh gaming/patches/limbus-rootcap-r121-20261217/device-preflight.sh --self-test` / `device-window-sampler.sh --self-test` | **14/14** / **21/21** PASS |
-| r127 分类器自测 | `python3 gaming/patches/limbus-rootcap-r127-20261217/host-u345-classify.py --self-test` | **22/22** PASS |
-| 三包 sha | `( cd gaming/patches/<pkg> && sha256sum -c SHA256SUMS )` | **20/20 / 4/4 / 2/2** OK |
+| 套件自测 | `sh gaming/limbus/scripts/limbus-rootcap/run-selftests.sh /tmp/limbus-selftest-route20261225` | **OVERALL PASS**（6 脚本；89/89） |
+| r121 设备脚本自测 | `sh gaming/limbus/patches/limbus-rootcap-r121-20261217/device-preflight.sh --self-test` / `device-window-sampler.sh --self-test` | **14/14** / **21/21** PASS |
+| r127 分类器自测 | `python3 gaming/limbus/patches/limbus-rootcap-r127-20261217/host-u345-classify.py --self-test` | **22/22** PASS |
+| 三包 sha | `( cd gaming/limbus/patches/<pkg> && sha256sum -c SHA256SUMS )` | **20/20 / 4/4 / 2/2** OK |
 | runblocks 语法 | `for f in device/out/limbus-rootcap-r121-20261217/runblocks/*.sh; do bash -n "$f"; done` | 5/5 OK（**但路径漂移 `bash -n` 抓不到，见 §5**） |
 | KSU 套件 sha | `( cd device/out/android-root-20261119 && sha256sum -c SHA256SUMS )` | **8/8 OK** rc=0 |
 | KSU 件 AVB | `avbtool verify_image --image <ln init_boot_ksu.img → init_boot.img>`；`avbtool info_image --image vbmeta_a_root.img` | `vbmeta: Successfully verified footer and NONE vbmeta struct` + `init_boot: Successfully verified sha256 hash … 2945024 bytes`；pubkey sha1 `2597c218…`、`Flags: 1`、`Rollback Index: 0` |
