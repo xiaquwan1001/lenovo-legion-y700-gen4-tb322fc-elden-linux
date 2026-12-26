@@ -1,0 +1,751 @@
+0|phosh-mobile-settings|application|phosh-mobile-settings|-|-
+1|phosh-mobile-settings|window|Mobile Settings|win.back,window.close,win.search,window.toggle-maximized,default.activate|0,0,950,548
+2|phosh-mobile-settings|generic||-|0,0,950,548
+3|phosh-mobile-settings|generic||-|0,0,950,548
+4|phosh-mobile-settings|generic||-|0,0,950,548
+5|phosh-mobile-settings|group||navigation.pop|0,0,950,548
+6|phosh-mobile-settings|generic||-|0,0,237,548
+6|phosh-mobile-settings|generic||-|0,0,713,548
+7|phosh-mobile-settings|group||-|0,0,713,548
+8|phosh-mobile-settings|group||-|0,0,713,548
+9|phosh-mobile-settings|group||-|0,0,713,502
+9|phosh-mobile-settings|group||-|0,0,713,46
+9|phosh-mobile-settings|group||-|0,0,713,0
+10|phosh-mobile-settings|generic||-|0,0,713,0
+11|phosh-mobile-settings|generic||-|0,0,713,0
+10|phosh-mobile-settings|generic||-|0,0,713,46
+11|phosh-mobile-settings|generic||-|0,0,713,46
+12|phosh-mobile-settings|group||-|0,0,715,46
+13|phosh-mobile-settings|generic||-|0,0,715,46
+14|phosh-mobile-settings|generic||-|0,0,715,46
+15|phosh-mobile-settings|generic||-|0,0,0,34
+15|phosh-mobile-settings|generic||-|0,0,115,34
+15|phosh-mobile-settings|generic||-|0,0,40,34
+16|phosh-mobile-settings|generic||-|0,0,34,34
+17|phosh-mobile-settings|group||-|0,0,34,34
+18|phosh-mobile-settings|button|Close|Click|0,0,34,34
+16|phosh-mobile-settings|generic||-|0,0,115,34
+17|phosh-mobile-settings|generic||-|0,0,115,18
+18|phosh-mobile-settings|generic||-|0,0,115,18
+19|phosh-mobile-settings|label|Applications|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,115,18
+10|phosh-mobile-settings|tab panel|Welcome|-|0,0,-1145894556,43737
+10|phosh-mobile-settings|tab panel|Top Bar|-|0,0,713,502
+10|phosh-mobile-settings|tab panel|Overview|-|0,0,-1128342076,43737
+10|phosh-mobile-settings|tab panel|Applications|-|0,0,713,502
+10|phosh-mobile-settings|tab panel|Feedback|-|0,0,-1142734508,43737
+10|phosh-mobile-settings|tab panel|Compositor|-|0,0,-1130254140,43737
+10|phosh-mobile-settings|tab panel|Lockscreen|-|0,0,-1128319612,43737
+10|phosh-mobile-settings|tab panel|Convergence|-|0,0,-1142354460,43737
+10|phosh-mobile-settings|tab panel|On Screen Keyboard|-|0,0,-1128331132,43737
+10|phosh-mobile-settings|tab panel|Emergency Alerts|-|0,0,-1149360620,43737
+10|phosh-mobile-settings|tab panel|Sensors|-|0,0,-1129059692,43737
+10|phosh-mobile-settings|tab panel|Experimental features|-|0,0,-1128328540,43737
+10|phosh-mobile-settings|tab panel|Language|-|0,0,-1153142060,43737
+10|phosh-mobile-settings|tab panel|Sound|-|0,0,-1142756380,43737
+10|phosh-mobile-settings|tab panel|OS Updates|-|0,0,-1142730876,43737
+10|phosh-mobile-settings|tab panel|About|-|0,0,-1146225212,43737
+10|phosh-mobile-settings|tab panel|Wi-Fi|-|0,0,-1153641932,43737
+10|phosh-mobile-settings|tab panel|Network|-|0,0,-1146224460,43737
+10|phosh-mobile-settings|tab panel|Bluetooth|-|0,0,-1153873676,43737
+10|phosh-mobile-settings|tab panel|Cellular|-|0,0,-1142226908,43737
+10|phosh-mobile-settings|tab panel|Online Accounts|-|0,0,-1154108284,43737
+11|phosh-mobile-settings|generic||applications-panel.reset-adaptive|0,0,713,502
+12|phosh-mobile-settings|generic||-|0,0,713,502
+13|phosh-mobile-settings|generic||-|0,0,713,502
+14|phosh-mobile-settings|group||-|0,0,713,502
+15|phosh-mobile-settings|generic||-|0,0,713,502
+16|phosh-mobile-settings|generic||-|0,0,713,502
+16|phosh-mobile-settings|scroll bar||-|0,0,11,502
+17|phosh-mobile-settings|generic||-|0,0,11,502
+17|phosh-mobile-settings|group||-|0,0,713,3950
+18|phosh-mobile-settings|generic||-|0,0,554,3902
+19|phosh-mobile-settings|group|Applications|-|0,0,554,3736
+19|phosh-mobile-settings|group|Adaptive|-|0,0,554,142
+20|phosh-mobile-settings|generic||-|0,0,554,142
+21|phosh-mobile-settings|generic||-|0,0,554,86
+21|phosh-mobile-settings|generic||-|0,0,554,44
+22|phosh-mobile-settings|list||-|0,0,554,44
+23|phosh-mobile-settings|button|Reset to default|-|0,0,554,44
+24|phosh-mobile-settings|generic||-|0,0,113,40
+25|phosh-mobile-settings|label|Reset to default|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,113,40
+22|phosh-mobile-settings|generic||-|0,0,554,86
+23|phosh-mobile-settings|label|Adaptive|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,554,18
+23|phosh-mobile-settings|label|Applications marked as adaptive are shown in the app grid when it is filtered down to adaptive applications. Reset to default removes the adaptive mark from all applications.|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,554,62
+20|phosh-mobile-settings|generic||-|0,0,554,3736
+21|phosh-mobile-settings|generic||-|0,0,554,45
+21|phosh-mobile-settings|generic||-|0,0,554,3679
+22|phosh-mobile-settings|list||-|0,0,554,3679
+23|phosh-mobile-settings|button|Advanced Network Configuration|-|0,0,554,55
+23|phosh-mobile-settings|button|Android apps|-|0,0,554,55
+23|phosh-mobile-settings|button|Anthy Dictionary editor|-|0,0,554,55
+23|phosh-mobile-settings|button|Anti-Spam|-|0,0,554,55
+23|phosh-mobile-settings|button|Audio Share|-|0,0,554,55
+23|phosh-mobile-settings|button|Bettbox|-|0,0,554,55
+23|phosh-mobile-settings|button|Calculator|-|0,0,554,55
+23|phosh-mobile-settings|button|Calendar|-|0,0,554,55
+23|phosh-mobile-settings|button|Calls|-|0,0,554,55
+23|phosh-mobile-settings|button|Camera|-|0,0,554,55
+23|phosh-mobile-settings|button|Chats|-|0,0,554,55
+23|phosh-mobile-settings|button|Clocks|-|0,0,554,55
+23|phosh-mobile-settings|button|Console|-|0,0,554,55
+23|phosh-mobile-settings|button|Contacts|-|0,0,554,55
+23|phosh-mobile-settings|button|Document Viewer|-|0,0,554,55
+23|phosh-mobile-settings|button|Endeavour|-|0,0,554,55
+23|phosh-mobile-settings|button|Evince|-|0,0,554,55
+23|phosh-mobile-settings|button|Fcitx 5 Configuration|-|0,0,554,55
+23|phosh-mobile-settings|button|Fcitx 5 Migration Wizard|-|0,0,554,55
+23|phosh-mobile-settings|button|File Roller|-|0,0,554,55
+23|phosh-mobile-settings|button|Files|-|0,0,554,55
+23|phosh-mobile-settings|button|Firefox ESR Web Browser|-|0,0,554,55
+23|phosh-mobile-settings|button|Firefox Web Browser|-|0,0,554,55
+23|phosh-mobile-settings|button|Firmware|-|0,0,554,55
+23|phosh-mobile-settings|button|Foot|-|0,0,554,55
+23|phosh-mobile-settings|button|Foot Client|-|0,0,554,55
+23|phosh-mobile-settings|button|Foot Server|-|0,0,554,55
+23|phosh-mobile-settings|button|Gapless|-|0,0,554,55
+23|phosh-mobile-settings|button|Geary|-|0,0,554,55
+23|phosh-mobile-settings|button|Htop|-|0,0,554,55
+23|phosh-mobile-settings|button|Image Viewer|-|0,0,554,55
+23|phosh-mobile-settings|button|ImageMagick (color depth=q16)|-|0,0,554,55
+23|phosh-mobile-settings|button|Input Method|-|0,0,554,55
+23|phosh-mobile-settings|button|Input Method|-|0,0,554,55
+23|phosh-mobile-settings|button|Keyboard|-|0,0,554,55
+23|phosh-mobile-settings|button|Keyboard layout viewer|-|0,0,554,55
+23|phosh-mobile-settings|button|Light Video|-|0,0,554,55
+23|phosh-mobile-settings|button|Lollypop|-|0,0,554,55
+23|phosh-mobile-settings|button|Maps|-|0,0,554,55
+23|phosh-mobile-settings|button|Megapixels|-|0,0,554,55
+23|phosh-mobile-settings|button|Open File|-|0,0,554,55
+23|phosh-mobile-settings|button|Portfolio|-|0,0,554,55
+23|phosh-mobile-settings|button|Screen recording|-|0,0,554,55
+23|phosh-mobile-settings|button|Settings|-|0,0,554,55
+23|phosh-mobile-settings|button|Software|-|0,0,554,55
+23|phosh-mobile-settings|button|Text Editor|-|0,0,554,55
+23|phosh-mobile-settings|button|Usage|-|0,0,554,68
+23|phosh-mobile-settings|button|Vim|-|0,0,554,55
+23|phosh-mobile-settings|button|Visual Voicemail|-|0,0,554,55
+23|phosh-mobile-settings|button|Voice input|-|0,0,554,68
+23|phosh-mobile-settings|button|Waydroid|-|0,0,554,55
+23|phosh-mobile-settings|button|Weather|-|0,0,554,55
+23|phosh-mobile-settings|button|mpv Media Player|-|0,0,554,55
+23|phosh-mobile-settings|button|大作业 实验报告 PDF|-|0,0,554,60
+23|phosh-mobile-settings|button|大作业 机检|-|0,0,554,60
+23|phosh-mobile-settings|button|大作业 演示视频|-|0,0,554,60
+23|phosh-mobile-settings|button|大作业 答辩（13 页）|-|0,0,554,60
+23|phosh-mobile-settings|button|大作业 课堂汇报（幻灯片）|-|0,0,554,60
+23|phosh-mobile-settings|button|大作业 调研汇报（5 分钟）|-|0,0,554,60
+23|phosh-mobile-settings|button|实验三 报告 PDF|-|0,0,554,60
+23|phosh-mobile-settings|button|实验三 文档源码|-|0,0,554,60
+23|phosh-mobile-settings|button|实验三 机检|-|0,0,554,60
+23|phosh-mobile-settings|button|实验三 演示|-|0,0,554,78
+23|phosh-mobile-settings|button|实验三 验收文档|-|0,0,554,60
+23|phosh-mobile-settings|button|输入法 中/英 切换|-|0,0,554,60
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|输入法 中/英 切换|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|切换 Fcitx5 中文(Rime)/英文（等效 fcitx5-remote -t）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|实验三 验收文档|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|evince 打开平板验收指南（PDF，可直接翻）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,73
+25|phosh-mobile-settings|generic||-|0,0,32,73
+25|phosh-mobile-settings|generic||-|0,0,460,61
+25|phosh-mobile-settings|generic||-|0,0,16,73
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,73
+26|phosh-mobile-settings|label|实验三 演示|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|三维 Sierpinski 镂垫交互演示：拖动旋转、点选三角形、光照与仿射变换（PB24111701 夏卿桓）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,36
+26|phosh-mobile-settings|image||-|0,0,32,73
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|实验三 机检|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|终端里跑 verify.sh：几何数字 + 29 项单测 + 离屏渲染，末行给 PASS/FAIL|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|实验三 文档源码|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|终端里看验收指南 Markdown 源（less，上下键翻页，q 退出）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|实验三 报告 PDF|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|evince 打开 13 页实验报告（平板可直接翻）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|大作业 调研汇报（5 分钟）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|直接打开 12-21 课堂汇报那份（9 页），全屏滑动翻页|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|大作业 课堂汇报（幻灯片）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|全屏展示调研汇报与答辩 PPT：左右滑动翻页，点中间出工具条（目录/讲稿/退出）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|大作业 答辩（13 页）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|直接打开 1-9 答辩那份（13 页），全屏滑动翻页|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|大作业 演示视频|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|mpv 全屏播放布料建模仿真演示（23 s，1280x720）|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|大作业 机检|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|终端里跑 verify.sh：幻灯片页数/讲稿/视频/图标，末行给 PASS/FAIL|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,55
+25|phosh-mobile-settings|generic||-|0,0,32,55
+25|phosh-mobile-settings|generic||-|0,0,460,43
+25|phosh-mobile-settings|generic||-|0,0,16,55
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,55
+26|phosh-mobile-settings|label|大作业 实验报告 PDF|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,22
+26|phosh-mobile-settings|label|evince 打开 11 页实验报告|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,55
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|mpv Media Player|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Play movies and songs|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Weather|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Show weather conditions and forecast|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Waydroid|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Run Android apps in a containerized environment.|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,63
+25|phosh-mobile-settings|generic||-|0,0,32,63
+25|phosh-mobile-settings|generic||-|0,0,460,51
+25|phosh-mobile-settings|generic||-|0,0,16,63
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,63
+26|phosh-mobile-settings|label|Voice input|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Speak → offline speech-to-text → paste into focused field (whisper.cpp + wl-copy + Ctrl+V)|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,30
+26|phosh-mobile-settings|image||-|0,0,32,63
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Visual Voicemail|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Visaul Voicemail Management application|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Vim|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Edit text files|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,63
+25|phosh-mobile-settings|generic||-|0,0,32,63
+25|phosh-mobile-settings|generic||-|0,0,460,51
+25|phosh-mobile-settings|generic||-|0,0,16,63
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,63
+26|phosh-mobile-settings|label|Usage|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|A nice way to view information about use of system resources, like memory and disk space|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,30
+26|phosh-mobile-settings|image||-|0,0,32,63
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Text Editor|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|View and edit text files|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Software|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Add, remove or update software on this computer|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Settings|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Android application via Droidloom|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Screen recording|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Start / stop a full-screen recording (saved to ~/Videos/Screencasts)|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Portfolio|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Manage files on the go|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Open File|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Open Files|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,18
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Megapixels|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Maps|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|A simple maps application|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Lollypop|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Play and organize your music collection|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Light Video|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Play videos|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Keyboard layout viewer|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|View keyboard layout|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Keyboard|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Android application via Droidloom|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Input Method|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Customize uim input method environment|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Input Method|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Set Keyboard Input Method|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|ImageMagick (color depth=q16)|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Display and edit image files|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Image Viewer|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|View and edit images|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Htop|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Show System Processes|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Geary|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Send and receive email|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Gapless|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Play your music elegantly|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Foot Server|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|A wayland native terminal emulator (server)|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Foot Client|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|A wayland native terminal emulator (client)|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Foot|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|A wayland native terminal emulator|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Firmware|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Install firmware on devices|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Firefox Web Browser|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Browse the World Wide Web|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Firefox ESR Web Browser|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Browse the World Wide Web|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Files|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Android application via Droidloom|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|File Roller|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Create and modify an archive|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Fcitx 5 Migration Wizard|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Import data from other input method such as Fcitx 4|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Fcitx 5 Configuration|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Change Fcitx 5 Configuration|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Evince|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|View multi-page documents|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Endeavour|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Manage your personal tasks|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Document Viewer|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|View multi-page documents|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Contacts|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Manage your contacts|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,18
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Console|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Clocks|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Clocks for world times, plus alarms, stopwatch and a timer|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Chats|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|SMS/MMS, Matrix and XMPP chat application|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Camera|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Take pictures and videos|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Calls|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|A phone dialer and call handler|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Calendar|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Access and manage your calendars|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Calculator|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Perform arithmetic, scientific or financial calculations|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,18
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Bettbox|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Audio Share|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Play the audio of your PC on this device|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Anti-Spam|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Application to block spam on GNOME Calls|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Anthy Dictionary editor|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Edit Anthy dictionary.|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Android apps|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Install or uninstall Android applications in the droidloom cell|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+24|phosh-mobile-settings|generic||-|0,0,526,50
+25|phosh-mobile-settings|generic||-|0,0,32,50
+25|phosh-mobile-settings|generic||-|0,0,460,36
+25|phosh-mobile-settings|generic||-|0,0,16,50
+26|phosh-mobile-settings|image|Open settings|-|0,0,16,50
+26|phosh-mobile-settings|label|Advanced Network Configuration|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,18
+26|phosh-mobile-settings|label|Manage and change your network connection settings|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,460,15
+26|phosh-mobile-settings|image||-|0,0,32,50
+22|phosh-mobile-settings|generic||-|0,0,554,45
+23|phosh-mobile-settings|label|Applications|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,554,18
+23|phosh-mobile-settings|label|Choose an application to configure its settings.|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,554,21
+7|phosh-mobile-settings|group|Mobile Settings|-|0,0,237,548
+8|phosh-mobile-settings|group||-|0,0,237,548
+9|phosh-mobile-settings|generic||-|0,0,237,502
+9|phosh-mobile-settings|group||-|0,0,237,46
+9|phosh-mobile-settings|group||-|0,0,237,0
+10|phosh-mobile-settings|generic||-|0,0,237,0
+11|phosh-mobile-settings|generic||-|0,0,237,0
+10|phosh-mobile-settings|generic||-|0,0,237,46
+11|phosh-mobile-settings|generic||-|0,0,237,46
+12|phosh-mobile-settings|group||-|0,0,239,40
+12|phosh-mobile-settings|search||-|0,0,237,0
+13|phosh-mobile-settings|group||-|0,0,237,0
+13|phosh-mobile-settings|generic||-|0,0,239,40
+14|phosh-mobile-settings|generic||-|0,0,239,40
+15|phosh-mobile-settings|generic||-|0,0,40,34
+15|phosh-mobile-settings|generic||-|0,0,136,34
+15|phosh-mobile-settings|generic||-|0,0,40,34
+16|phosh-mobile-settings|generic||-|0,0,34,34
+17|phosh-mobile-settings|button||-|0,0,34,34
+18|phosh-mobile-settings|toggle button||Click|0,0,34,34
+19|phosh-mobile-settings|generic||-|0,0,16,24
+16|phosh-mobile-settings|label|Mobile Settings|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,136,18
+16|phosh-mobile-settings|generic||-|0,0,34,34
+17|phosh-mobile-settings|toggle button|Search|Click|0,0,34,34
+10|phosh-mobile-settings|generic||-|0,0,237,502
+11|phosh-mobile-settings|generic||-|0,0,237,502
+12|phosh-mobile-settings|generic||-|0,0,237,502
+13|phosh-mobile-settings|generic||-|0,0,237,502
+14|phosh-mobile-settings|generic||-|0,0,237,502
+14|phosh-mobile-settings|scroll bar||-|0,0,11,502
+15|phosh-mobile-settings|generic||-|0,0,11,502
+15|phosh-mobile-settings|generic||-|0,0,237,626
+16|phosh-mobile-settings|list||-|0,0,237,626
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|About|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Language|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Experimental features|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Sensors|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Emergency Alerts|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|On Screen Keyboard|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Convergence|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Lockscreen|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Compositor|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Feedback|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Applications|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Overview|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Top Bar|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Welcome|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18

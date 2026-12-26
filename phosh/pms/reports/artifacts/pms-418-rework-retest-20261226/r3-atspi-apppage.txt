@@ -1,0 +1,143 @@
+0|phosh-mobile-settings|application|phosh-mobile-settings|-|-
+1|phosh-mobile-settings|window|Mobile Settings|win.back,window.close,win.search,window.toggle-maximized,default.activate|0,0,950,548
+2|phosh-mobile-settings|generic||-|0,0,950,548
+3|phosh-mobile-settings|generic||-|0,0,950,548
+4|phosh-mobile-settings|generic||-|0,0,950,548
+5|phosh-mobile-settings|group||navigation.pop|0,0,950,548
+6|phosh-mobile-settings|generic||-|0,0,237,548
+6|phosh-mobile-settings|generic||-|0,0,713,548
+7|phosh-mobile-settings|group||-|0,0,713,548
+8|phosh-mobile-settings|group||-|0,0,713,548
+9|phosh-mobile-settings|group||-|0,0,713,499
+9|phosh-mobile-settings|group||-|0,0,713,49
+9|phosh-mobile-settings|group||-|0,0,713,0
+10|phosh-mobile-settings|generic||-|0,0,713,0
+11|phosh-mobile-settings|generic||-|0,0,713,0
+10|phosh-mobile-settings|generic||-|0,0,713,49
+11|phosh-mobile-settings|generic||-|0,0,713,49
+12|phosh-mobile-settings|group||-|0,0,715,49
+13|phosh-mobile-settings|generic||-|0,0,715,49
+14|phosh-mobile-settings|generic||-|0,0,715,49
+15|phosh-mobile-settings|generic||-|0,0,40,37
+15|phosh-mobile-settings|generic||-|0,0,339,37
+15|phosh-mobile-settings|generic||-|0,0,40,37
+16|phosh-mobile-settings|generic||-|0,0,34,37
+17|phosh-mobile-settings|group||-|0,0,34,37
+18|phosh-mobile-settings|button|Close|Click|0,0,34,37
+16|phosh-mobile-settings|generic||-|0,0,339,37
+17|phosh-mobile-settings|generic||-|0,0,339,33
+18|phosh-mobile-settings|generic||-|0,0,339,33
+19|phosh-mobile-settings|label|Advanced Network Configuration|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,339,18
+19|phosh-mobile-settings|label|Manage and change your network connection settings|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,339,15
+16|phosh-mobile-settings|generic||-|0,0,34,37
+17|phosh-mobile-settings|button|Back|Click|0,0,34,37
+10|phosh-mobile-settings|tab panel|Welcome|-|0,0,-1527724876,43728
+10|phosh-mobile-settings|tab panel|Top Bar|-|0,0,-1527714988,43728
+10|phosh-mobile-settings|tab panel|Overview|-|0,0,-1512620956,43728
+10|phosh-mobile-settings|tab panel|Applications|-|0,0,713,502
+10|phosh-mobile-settings|tab panel|Feedback|-|0,0,-1514916812,43728
+10|phosh-mobile-settings|tab panel|Compositor|-|0,0,-1512773548,43728
+10|phosh-mobile-settings|tab panel|Lockscreen|-|0,0,-1513439868,43728
+10|phosh-mobile-settings|tab panel|Convergence|-|0,0,-1512807276,43728
+10|phosh-mobile-settings|tab panel|On Screen Keyboard|-|0,0,-1513695004,43728
+10|phosh-mobile-settings|tab panel|Emergency Alerts|-|0,0,-1513699500,43728
+10|phosh-mobile-settings|tab panel|Sensors|-|0,0,-1527697036,43728
+10|phosh-mobile-settings|tab panel|Experimental features|-|0,0,-1528437772,43728
+10|phosh-mobile-settings|tab panel|Language|-|0,0,-1528318060,43728
+10|phosh-mobile-settings|tab panel|Sound|-|0,0,-1524251436,43728
+10|phosh-mobile-settings|tab panel|OS Updates|-|0,0,-1535178428,43728
+10|phosh-mobile-settings|tab panel|About|-|0,0,-1570889948,43728
+10|phosh-mobile-settings|tab panel|Wi-Fi|-|0,0,-1531329356,43728
+10|phosh-mobile-settings|tab panel|Network|-|0,0,-1534962460,43728
+10|phosh-mobile-settings|tab panel|Bluetooth|-|0,0,-1534885100,43728
+10|phosh-mobile-settings|tab panel|Cellular|-|0,0,-1570850396,43728
+10|phosh-mobile-settings|tab panel|Online Accounts|-|0,0,-1532635740,43728
+7|phosh-mobile-settings|group|Mobile Settings|-|0,0,237,548
+8|phosh-mobile-settings|group||-|0,0,237,548
+9|phosh-mobile-settings|generic||-|0,0,237,502
+9|phosh-mobile-settings|group||-|0,0,237,46
+9|phosh-mobile-settings|group||-|0,0,237,0
+10|phosh-mobile-settings|generic||-|0,0,237,0
+11|phosh-mobile-settings|generic||-|0,0,237,0
+10|phosh-mobile-settings|generic||-|0,0,237,46
+11|phosh-mobile-settings|generic||-|0,0,237,46
+12|phosh-mobile-settings|group||-|0,0,239,40
+12|phosh-mobile-settings|search||-|0,0,237,0
+13|phosh-mobile-settings|group||-|0,0,237,0
+13|phosh-mobile-settings|generic||-|0,0,239,40
+14|phosh-mobile-settings|generic||-|0,0,239,40
+15|phosh-mobile-settings|generic||-|0,0,40,34
+15|phosh-mobile-settings|generic||-|0,0,136,34
+15|phosh-mobile-settings|generic||-|0,0,40,34
+16|phosh-mobile-settings|generic||-|0,0,34,34
+17|phosh-mobile-settings|button||-|0,0,34,34
+18|phosh-mobile-settings|toggle button||Click|0,0,34,34
+19|phosh-mobile-settings|generic||-|0,0,16,24
+16|phosh-mobile-settings|label|Mobile Settings|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,136,18
+16|phosh-mobile-settings|generic||-|0,0,34,34
+17|phosh-mobile-settings|toggle button|Search|Click|0,0,34,34
+10|phosh-mobile-settings|generic||-|0,0,237,502
+11|phosh-mobile-settings|generic||-|0,0,237,502
+12|phosh-mobile-settings|generic||-|0,0,237,502
+13|phosh-mobile-settings|generic||-|0,0,237,502
+14|phosh-mobile-settings|generic||-|0,0,237,502
+14|phosh-mobile-settings|scroll bar||-|0,0,11,502
+15|phosh-mobile-settings|generic||-|0,0,11,502
+15|phosh-mobile-settings|generic||-|0,0,237,626
+16|phosh-mobile-settings|list||-|0,0,237,626
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+17|phosh-mobile-settings|list item||-|0,0,225,42
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|About|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Language|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Experimental features|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Sensors|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Emergency Alerts|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|On Screen Keyboard|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Convergence|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Lockscreen|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Compositor|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Feedback|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Applications|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Overview|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Top Bar|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18
+18|phosh-mobile-settings|generic||-|0,0,225,42
+19|phosh-mobile-settings|generic||-|0,0,169,18
+20|phosh-mobile-settings|label|Welcome|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,169,18

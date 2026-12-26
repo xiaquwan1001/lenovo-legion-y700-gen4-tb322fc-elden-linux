@@ -1,0 +1,130 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-26T04:31:12Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "reply",
+ "repo": "World/Phosh/phosh-mobile-settings",
+ "draft": "phosh/pms/drafts/pms-418-rework-20261226/mr418-comment.md",
+ "draft_sha256": "0e01ed1c5ba17f3d1189880e687988f6aa282466e3a3d7ec553102070d999caf",
+ "inputs_sha256": "0e01ed1c5ba17f3d1189880e687988f6aa282466e3a3d7ec553102070d999caf",
+ "ttl_until": "2026-12-26T08:31:12Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 17,
+  "warn": 2,
+  "fail": 0,
+  "skip": 1
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/phosh-mobile-settings 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：src/ms-window.c: confirm Applications panel wording, heuristic and navigation"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Get maintainer confirmation on three open design questions before marking Draft ready"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：ms_app_info_is_adaptive() src/ms-util.c:143; hidden AdwViewStackPage src/ms-window.c:470"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 18 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/merge_requests/418"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（11 行 / 2236 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line，test-count，url，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "SKIP",
+   "msg": "后端缺失：/home/xuqianhui/y700-elden/scripts/mail-style-audit.py"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  }
+ ]
+}

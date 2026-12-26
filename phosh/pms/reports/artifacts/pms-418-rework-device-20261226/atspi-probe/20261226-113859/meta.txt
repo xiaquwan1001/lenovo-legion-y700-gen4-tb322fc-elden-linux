@@ -1,0 +1,2 @@
+mode_cmd=timeout -k 5 60 python3 /tmp/atspi-probe.py 'list' '--app' 'phosh-mobile-settings' '--max-depth' '32'
+lock_rc=0 rc=0

@@ -1,0 +1,13 @@
+{
+ "schema": "upstream-gate/flood/1",
+ "generated_at": "2026-12-26T01:48:44Z",
+ "forge": "gitlab",
+ "repo": "World/Phosh/phosh-mobile-settings",
+ "login": "xuqianhui1001",
+ "my_merged_total": 0,
+ "prs_24h": 0,
+ "prs_7d": 1,
+ "comments_24h": 0,
+ "comments_7d": 2,
+ "source": "GitLab API: project 21486 merge_requests author_username=xuqianhui1001 + users/xuqianhui1001/events"
+}

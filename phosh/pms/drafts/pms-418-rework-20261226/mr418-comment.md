@@ -1,0 +1,11 @@
+Rebased onto current main and fixed format-check: `.gitlab-ci/check-style.py -d` is clean, g-style is clean, build is 388/388 ninja targets with `meson test force-adaptive application-sections` 2/2 (12 tests). The rebase resolves the overlap with the cc-panels rework (`src/ms-window.c`, `src/ms-panel-switcher.c`) and keeps the hidden per-application page compatible with on-demand cc panel creation.
+
+Since the rebase I also fixed a toast issue found on device: the Applications panel attached its child with `<child>` instead of `<property name="content">`, so the MsPanel toast overlay was never created and `ms_panel_add_toast()` hit a `g_return_if_fail` assertion on Reset. It now uses `content` (`src/ui/ms-applications-panel.ui:5`) like the other panels, and the Reset toast shows on device. Device retest after the rebase: Applications panel, per-application page, adaptive toggle write/undo, back, sidebar and Reset (force-adaptive back to `@as []`, toast visible) all pass with no Gtk-CRITICAL, CRITICAL or assertions.
+
+Three points I'd like your confirmation on before marking this ready:
+
+1. Adaptive wording on the Applications panel: #26 (https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26#note_2964976) said the panel shouldn't talk about adaptive apps. Currently the panel has an "Adaptive" group whose Reset to default row resets the `force-adaptive` list (`src/ui/ms-applications-panel.ui`). Should I keep it (option A) or rename it to a generic "Defaults" group with "Reset the per-application settings to their defaults." and a matching toast (option B, 2 files, +3/-3 lines)?
+2. The per-application switch sensitivity uses a desktop file heuristic: `ms_app_info_is_adaptive()` (`src/ms-util.c:143`) treats `X-Purism-FormFactor` containing "mobile" or `X-KDE-FormFactor` containing "handset" as already adaptive and makes the switch insensitive in that case. Is that acceptable?
+3. Navigation: the per-application page is a hidden AdwViewStackPage; the header bar shows a back button on non-panel pages and the sidebar filters non-panel pages (`src/ms-window.c:83`, `src/ms-panel-switcher.c:268`). Fine to keep that shape?
+
+Assisted-by: pi coding agent (LLM); reviewed and edited by the author.

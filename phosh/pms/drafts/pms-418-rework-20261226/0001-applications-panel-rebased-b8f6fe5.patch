@@ -1,0 +1,1522 @@
+From 4e27a1b2eccd763f2748768c06dd80d1360ee6e8 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 20 Dec 2026 10:53:13 +0800
+Subject: [PATCH] applications-panel: Add Applications panel
+
+Add an Applications panel that lists user visible applications and opens
+a per application page when a row is activated. The page currently
+contains an Adaptive section with a "Treat as adaptive" switch that
+adds or removes the application's desktop id in the existing
+mobi.phosh.shell force-adaptive list, and an overall reset row to return
+that list to its default. This makes the setting reachable from the UI
+without adding a schema key.
+
+Each group on the application page is built by a function registered in
+one place, so adding further per application settings only needs a new
+builder entry. The per application page is a dynamic AdwViewStackPage
+of the main window's stack, hidden from the sidebar, with a back button
+returning to the Applications panel. Rows and the page header use the
+application's localized name and comment instead of its desktop file id.
+
+Closes: https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/work_items/26
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ po/POTFILES.in                        |   3 +
+ src/meson.build                       |   8 +
+ src/mobile-settings.gresource.xml     |   1 +
+ src/ms-application-page.c             |  45 +++++
+ src/ms-application-page.h             |  15 ++
+ src/ms-application-row.c              |  39 +++++
+ src/ms-application-row.h              |  19 +++
+ src/ms-application-settings-section.c | 175 ++++++++++++++++++++
+ src/ms-application-settings-section.h |  32 ++++
+ src/ms-applications-panel.c           | 228 ++++++++++++++++++++++++++
+ src/ms-applications-panel.h           |  19 +++
+ src/ms-main.c                         |   2 +
+ src/ms-panel-switcher.c               |  19 ++-
+ src/ms-util.c                         |  77 +++++++++
+ src/ms-util.h                         |   4 +
+ src/ms-window.c                       | 115 +++++++++++--
+ src/ms-window.h                       |   3 +
+ src/ui/ms-applications-panel.ui       |  41 +++++
+ src/ui/ms-window.ui                   |  62 ++++++-
+ tests/meson.build                     |   2 +
+ tests/test-application-sections.c     |  89 ++++++++++
+ tests/test-force-adaptive.c           | 152 +++++++++++++++++
+ 22 files changed, 1128 insertions(+), 22 deletions(-)
+ create mode 100644 src/ms-application-page.c
+ create mode 100644 src/ms-application-page.h
+ create mode 100644 src/ms-application-row.c
+ create mode 100644 src/ms-application-row.h
+ create mode 100644 src/ms-application-settings-section.c
+ create mode 100644 src/ms-application-settings-section.h
+ create mode 100644 src/ms-applications-panel.c
+ create mode 100644 src/ms-applications-panel.h
+ create mode 100644 src/ui/ms-applications-panel.ui
+ create mode 100644 tests/test-application-sections.c
+ create mode 100644 tests/test-force-adaptive.c
+
+diff --git a/po/POTFILES.in b/po/POTFILES.in
+index 33b8021..ecb5b9a 100644
+--- a/po/POTFILES.in
++++ b/po/POTFILES.in
+@@ -11,7 +11,9 @@ libpms/lang/ms-util.c
+ src/conf-tweaks/ms-tweaks-callback-handlers.c
+ src/conf-tweaks/ms-tweaks-preferences-page.c
+ src/ms-alerts-panel.c
++src/ms-application-settings-section.c
+ src/ms-application.c
++src/ms-applications-panel.c
+ src/ms-audio-devices.c
+ src/ms-cb-message-row.c
+ src/ms-feedback-panel.c
+@@ -27,6 +29,7 @@ src/ms-util.c
+ src/ms-window.c
+ src/ui/ms-about-panel.ui
+ src/ui/ms-alerts-panel.ui
++src/ui/ms-applications-panel.ui
+ src/ui/ms-audio-device-row.ui
+ src/ui/ms-compositor-panel.ui
+ src/ui/ms-convergence-panel.ui
+diff --git a/src/meson.build b/src/meson.build
+index 4576a16..2b51ec5 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -17,6 +17,14 @@ mobile_settings_sources = [
+   'ms-alerts-panel.h',
+   'ms-application.c',
+   'ms-application.h',
++  'ms-application-page.c',
++  'ms-application-page.h',
++  'ms-application-row.c',
++  'ms-application-row.h',
++  'ms-application-settings-section.c',
++  'ms-application-settings-section.h',
++  'ms-applications-panel.c',
++  'ms-applications-panel.h',
+   'ms-audio-device-row.c',
+   'ms-audio-device-row.h',
+   'ms-audio-device.c',
+diff --git a/src/mobile-settings.gresource.xml b/src/mobile-settings.gresource.xml
+index 2e6eac5..161aeb0 100644
+--- a/src/mobile-settings.gresource.xml
++++ b/src/mobile-settings.gresource.xml
+@@ -4,6 +4,7 @@
+     <file>style.css</file>
+     <file>ui/ms-about-panel.ui</file>
+     <file>ui/ms-alerts-panel.ui</file>
++    <file>ui/ms-applications-panel.ui</file>
+     <file>ui/ms-audio-device-row.ui</file>
+     <file>ui/ms-cb-message-row.ui</file>
+     <file>ui/ms-compositor-panel.ui</file>
+diff --git a/src/ms-application-page.c b/src/ms-application-page.c
+new file mode 100644
+index 0000000..96e7e33
+--- /dev/null
++++ b/src/ms-application-page.c
+@@ -0,0 +1,45 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "ms-application-page"
++
++#include "mobile-settings-config.h"
++
++#include "ms-application-page.h"
++#include "ms-application-settings-section.h"
++
++/**
++ * ms_application_page_new:
++ * @app_info: the application to configure
++ * @settings: the settings shared with the Applications panel
++ *
++ * Builds the per application settings page from the sections in
++ * ms_application_settings_sections_get().
++ *
++ * Returns: (transfer full): a new #AdwPreferencesPage
++ */
++GtkWidget *
++ms_application_page_new (GAppInfo *app_info, GSettings *settings)
++{
++  AdwPreferencesPage *page;
++  const MsApplicationSettingsSection *sections;
++  gsize n_sections;
++
++  g_return_val_if_fail (G_IS_APP_INFO (app_info), NULL);
++  g_return_val_if_fail (G_IS_SETTINGS (settings), NULL);
++
++  page = ADW_PREFERENCES_PAGE (adw_preferences_page_new ());
++  sections = ms_application_settings_sections_get (&n_sections);
++
++  for (gsize i = 0; i < n_sections; i++) {
++    AdwPreferencesGroup *group = sections[i].build (app_info, settings);
++
++    if (group)
++      adw_preferences_page_add (page, group);
++  }
++
++  return GTK_WIDGET (page);
++}
+diff --git a/src/ms-application-page.h b/src/ms-application-page.h
+new file mode 100644
+index 0000000..470a47b
+--- /dev/null
++++ b/src/ms-application-page.h
+@@ -0,0 +1,15 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include <adwaita.h>
++
++G_BEGIN_DECLS
++
++GtkWidget *ms_application_page_new (GAppInfo *app_info, GSettings *settings);
++
++G_END_DECLS
+diff --git a/src/ms-application-row.c b/src/ms-application-row.c
+new file mode 100644
+index 0000000..c014281
+--- /dev/null
++++ b/src/ms-application-row.c
+@@ -0,0 +1,39 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "ms-application-row"
++
++#include "mobile-settings-config.h"
++
++#include "ms-application-row.h"
++
++struct _MsApplicationRow {
++  AdwActionRow parent;
++};
++G_DEFINE_TYPE (MsApplicationRow, ms_application_row, ADW_TYPE_ACTION_ROW)
++
++
++static void
++ms_application_row_class_init (MsApplicationRowClass *klass)
++{
++  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
++
++  /* Activating the row opens the per application page, so expose it as a button */
++  gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_BUTTON);
++}
++
++
++static void
++ms_application_row_init (MsApplicationRow *self)
++{
++}
++
++
++MsApplicationRow *
++ms_application_row_new (void)
++{
++  return MS_APPLICATION_ROW (g_object_new (MS_TYPE_APPLICATION_ROW, NULL));
++}
+diff --git a/src/ms-application-row.h b/src/ms-application-row.h
+new file mode 100644
+index 0000000..0f59063
+--- /dev/null
++++ b/src/ms-application-row.h
+@@ -0,0 +1,19 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include <adwaita.h>
++
++G_BEGIN_DECLS
++
++#define MS_TYPE_APPLICATION_ROW (ms_application_row_get_type ())
++
++G_DECLARE_FINAL_TYPE (MsApplicationRow, ms_application_row, MS, APPLICATION_ROW, AdwActionRow)
++
++MsApplicationRow *ms_application_row_new (void);
++
++G_END_DECLS
+diff --git a/src/ms-application-settings-section.c b/src/ms-application-settings-section.c
+new file mode 100644
+index 0000000..4f5b059
+--- /dev/null
++++ b/src/ms-application-settings-section.c
+@@ -0,0 +1,175 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "ms-application-settings-section"
++
++#include "mobile-settings-config.h"
++
++#include "ms-application-settings-section.h"
++#include "ms-util.h"
++
++#include <gio/gdesktopappinfo.h>
++#include <glib/gi18n.h>
++
++#define FORCE_ADAPTIVE_KEY "force-adaptive"
++
++typedef struct {
++  GAppInfo     *app_info;
++  GSettings    *settings;
++  AdwSwitchRow *adaptive_row;
++  gboolean      updating;
++} MsAdaptiveSection;
++
++
++static gboolean
++app_is_forced_adaptive (MsAdaptiveSection *self)
++{
++  const char *app_id = g_app_info_get_id (self->app_info);
++  g_auto (GStrv) force_adaptive = NULL;
++
++  force_adaptive = g_settings_get_strv (self->settings, FORCE_ADAPTIVE_KEY);
++
++  return g_strv_contains ((const char * const *) force_adaptive, app_id);
++}
++
++
++static void
++ms_adaptive_section_update (MsAdaptiveSection *self)
++{
++  gboolean marked_adaptive, forced, active;
++
++  marked_adaptive = ms_app_info_is_adaptive (self->app_info);
++  forced = app_is_forced_adaptive (self);
++  active = marked_adaptive || forced;
++
++  self->updating = TRUE;
++  adw_switch_row_set_active (self->adaptive_row, active);
++  /* Nothing to toggle if the desktop file already says it's adaptive */
++  gtk_widget_set_sensitive (GTK_WIDGET (self->adaptive_row), !marked_adaptive);
++  self->updating = FALSE;
++}
++
++
++static void
++ms_adaptive_section_set_forced (MsAdaptiveSection *self, gboolean forced)
++{
++  const char *app_id = g_app_info_get_id (self->app_info);
++  g_auto (GStrv) force_adaptive = NULL;
++  g_auto (GStrv) force_adaptive_new = NULL;
++
++  g_assert (app_id);
++
++  force_adaptive = g_settings_get_strv (self->settings, FORCE_ADAPTIVE_KEY);
++  force_adaptive_new = ms_force_adaptive_update (force_adaptive, app_id, forced);
++
++  g_settings_set_strv (self->settings, FORCE_ADAPTIVE_KEY,
++                       (const char * const *) force_adaptive_new);
++}
++
++
++static void
++on_adaptive_row_notify_active (MsAdaptiveSection *self)
++{
++  gboolean active;
++
++  if (self->updating)
++    return;
++
++  active = adw_switch_row_get_active (self->adaptive_row);
++  g_debug ("%s application '%s' as adaptive",
++           active ? "Marking" : "Unmarking",
++           g_app_info_get_id (self->app_info));
++
++  ms_adaptive_section_set_forced (self, active);
++}
++
++
++static void
++on_force_adaptive_changed (MsAdaptiveSection *self)
++{
++  ms_adaptive_section_update (self);
++}
++
++
++static void
++ms_adaptive_section_free (gpointer data)
++{
++  MsAdaptiveSection *self = data;
++
++  g_signal_handlers_disconnect_by_func (self->settings,
++                                        on_force_adaptive_changed, self);
++  g_clear_object (&self->app_info);
++  g_clear_object (&self->settings);
++  g_free (self);
++}
++
++
++static AdwPreferencesGroup *
++build_adaptive_section (GAppInfo *app_info, GSettings *settings)
++{
++  MsAdaptiveSection *self;
++  AdwPreferencesGroup *group;
++  AdwSwitchRow *row;
++
++  g_return_val_if_fail (G_IS_APP_INFO (app_info), NULL);
++  g_return_val_if_fail (G_IS_SETTINGS (settings), NULL);
++
++  self = g_new0 (MsAdaptiveSection, 1);
++  self->app_info = g_object_ref (app_info);
++  self->settings = g_object_ref (settings);
++
++  group = ADW_PREFERENCES_GROUP (adw_preferences_group_new ());
++  adw_preferences_group_set_title (group, _("Adaptive"));
++  adw_preferences_group_set_description (
++    group,
++    _(
++      "Applications marked as adaptive are shown in the app grid when it is filtered down to adaptive applications."));
++
++  row = ADW_SWITCH_ROW (adw_switch_row_new ());
++  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), _("Treat as adaptive"));
++  adw_action_row_set_subtitle (
++    ADW_ACTION_ROW (row),
++    _(
++      "Show this application in the adaptive app grid even if its desktop file doesn't mark it as adaptive"));
++  self->adaptive_row = row;
++  adw_preferences_group_add (group, GTK_WIDGET (row));
++
++  g_object_set_data_full (G_OBJECT (group), "ms-adaptive-section", self,
++                          ms_adaptive_section_free);
++
++  g_signal_connect_swapped (self->adaptive_row, "notify::active",
++                            G_CALLBACK (on_adaptive_row_notify_active), self);
++  g_signal_connect_swapped (self->settings, "changed::" FORCE_ADAPTIVE_KEY,
++                            G_CALLBACK (on_force_adaptive_changed), self);
++
++  ms_adaptive_section_update (self);
++
++  return group;
++}
++
++
++static const MsApplicationSettingsSection sections[] = {
++  { .name = "adaptive", .build = build_adaptive_section },
++};
++
++
++/**
++ * ms_application_settings_sections_get:
++ * @n_sections: (out): the number of sections returned
++ *
++ * All per application settings groups, in the order they appear on an
++ * application's page.
++ *
++ * Returns: (array length=n_sections) (transfer none): the section table
++ */
++const MsApplicationSettingsSection *
++ms_application_settings_sections_get (gsize *n_sections)
++{
++  g_return_val_if_fail (n_sections != NULL, NULL);
++
++  *n_sections = G_N_ELEMENTS (sections);
++  return sections;
++}
+diff --git a/src/ms-application-settings-section.h b/src/ms-application-settings-section.h
+new file mode 100644
+index 0000000..5b9b512
+--- /dev/null
++++ b/src/ms-application-settings-section.h
+@@ -0,0 +1,32 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include <adwaita.h>
++
++G_BEGIN_DECLS
++
++typedef AdwPreferencesGroup *(*MsApplicationSettingsSectionBuilder) (GAppInfo  *app_info,
++                                                                     GSettings *settings);
++
++/**
++ * MsApplicationSettingsSection:
++ * @name: identifier of the section
++ * @build: builds the section's preferences group
++ *
++ * One per application settings group. The table returned by
++ * ms_application_settings_sections_get() defines the order and is the single
++ * place to add further per application settings.
++ */
++typedef struct {
++  const char *name;
++  MsApplicationSettingsSectionBuilder build;
++} MsApplicationSettingsSection;
++
++const MsApplicationSettingsSection *ms_application_settings_sections_get (gsize *n_sections);
++
++G_END_DECLS
+diff --git a/src/ms-applications-panel.c b/src/ms-applications-panel.c
+new file mode 100644
+index 0000000..53e5249
+--- /dev/null
++++ b/src/ms-applications-panel.c
+@@ -0,0 +1,228 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "ms-applications-panel"
++
++#include "mobile-settings-config.h"
++
++#include "ms-applications-panel.h"
++#include "ms-application-row.h"
++#include "ms-window.h"
++
++#include <gio/gdesktopappinfo.h>
++#include <glib/gi18n.h>
++
++#define PHOSH_SCHEMA_ID     "mobi.phosh.shell"
++#define FORCE_ADAPTIVE_KEY  "force-adaptive"
++
++/**
++ * MsApplicationsPanel:
++ *
++ * Panel listing the installed applications. Each application opens a
++ * per application page with its settings.
++ */
++
++struct _MsApplicationsPanel {
++  MsPanel       parent;
++
++  GSettings    *settings;
++  GtkListBox   *apps_listbox;
++  AdwButtonRow *reset_adaptive_row;
++};
++
++G_DEFINE_TYPE (MsApplicationsPanel, ms_applications_panel, MS_TYPE_PANEL)
++
++
++static void
++on_row_activated (MsApplicationsPanel *self, GtkListBoxRow *row)
++{
++  GAppInfo *app_info;
++  MsWindow *window;
++
++  g_assert (MS_IS_APPLICATIONS_PANEL (self));
++  g_assert (GTK_IS_LIST_BOX_ROW (row));
++
++  app_info = g_object_get_data (G_OBJECT (row), "app-info");
++  g_assert (G_IS_APP_INFO (app_info));
++
++  window = MS_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (self), MS_TYPE_WINDOW));
++  g_return_if_fail (MS_IS_WINDOW (window));
++
++  g_debug ("Opening per application page for '%s'", g_app_info_get_id (app_info));
++
++  ms_window_show_application_page (window, app_info, self->settings);
++}
++
++
++static void
++update_reset_row (MsApplicationsPanel *self)
++{
++  g_autoptr (GVariant) current_val = NULL, default_val = NULL;
++  gboolean is_default;
++
++  current_val = g_settings_get_value (self->settings, FORCE_ADAPTIVE_KEY);
++  default_val = g_settings_get_default_value (self->settings, FORCE_ADAPTIVE_KEY);
++  is_default = g_variant_equal (default_val, current_val);
++  gtk_widget_set_visible (GTK_WIDGET (self->reset_adaptive_row), !is_default);
++}
++
++
++static void
++on_force_adaptive_changed (MsApplicationsPanel *self)
++{
++  update_reset_row (self);
++}
++
++
++static void
++on_reset_adaptive_activated (GtkWidget  *widget,
++                             const char *action_name,
++                             GVariant   *parameter)
++{
++  MsApplicationsPanel *self = MS_APPLICATIONS_PANEL (widget);
++
++  g_debug ("Resetting 'force-adaptive' to its default");
++
++  /* The whole list goes back to the default, not just a single entry */
++  g_settings_reset (self->settings, FORCE_ADAPTIVE_KEY);
++
++  ms_panel_add_toast (MS_PANEL (self), adw_toast_new (_("Adaptive marks reset to default")));
++}
++
++
++static int
++compare_apps (gconstpointer a, gconstpointer b)
++{
++  GAppInfo *app_a = G_APP_INFO ((gpointer) a);
++  GAppInfo *app_b = G_APP_INFO ((gpointer) b);
++
++  return g_utf8_collate (g_app_info_get_display_name (app_a),
++                         g_app_info_get_display_name (app_b));
++}
++
++
++static GtkWidget *
++create_app_row (GAppInfo *app_info)
++{
++  GtkWidget *row, *chevron;
++  GIcon *icon;
++  const char *name, *comment;
++
++  name = g_app_info_get_display_name (app_info);
++  comment = g_app_info_get_description (app_info);
++
++  row = GTK_WIDGET (ms_application_row_new ());
++  adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), name);
++  if (comment && *comment)
++    adw_action_row_set_subtitle (ADW_ACTION_ROW (row), comment);
++  /* Rows open the per application page on a tap, see on_row_activated() */
++  gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), TRUE);
++
++  icon = g_app_info_get_icon (app_info);
++  if (icon) {
++    GtkWidget *image = gtk_image_new_from_gicon (icon);
++
++    gtk_image_set_pixel_size (GTK_IMAGE (image), 32);
++    adw_action_row_add_prefix (ADW_ACTION_ROW (row), image);
++  }
++
++  chevron = gtk_image_new_from_icon_name ("go-next-symbolic");
++  gtk_widget_set_tooltip_text (chevron, _("Open settings"));
++  gtk_widget_add_css_class (chevron, "dim-label");
++  adw_action_row_add_suffix (ADW_ACTION_ROW (row), chevron);
++
++  g_object_set_data_full (G_OBJECT (row), "app-info", g_object_ref (app_info), g_object_unref);
++
++  return row;
++}
++
++
++static void
++populate_apps (MsApplicationsPanel *self)
++{
++  GList *apps;
++  GtkWidget *row;
++
++  apps = g_app_info_get_all ();
++
++  /* Sort by name alphabetically */
++  apps = g_list_sort (apps, compare_apps);
++
++  for (GList *l = apps; l; l = l->next) {
++    GAppInfo *app_info = G_APP_INFO (l->data);
++
++    /* Only show applications that are meant to be shown to the user */
++    if (!g_app_info_should_show (app_info))
++      continue;
++
++    if (!g_app_info_get_id (app_info))
++      continue;
++
++    row = create_app_row (app_info);
++    gtk_list_box_append (self->apps_listbox, row);
++  }
++
++  gtk_list_box_set_placeholder (self->apps_listbox,
++                                gtk_label_new (_("No applications found")));
++
++  g_list_free_full (apps, g_object_unref);
++}
++
++
++static void
++ms_applications_panel_dispose (GObject *object)
++{
++  MsApplicationsPanel *self = MS_APPLICATIONS_PANEL (object);
++
++  g_clear_object (&self->settings);
++
++  G_OBJECT_CLASS (ms_applications_panel_parent_class)->dispose (object);
++}
++
++
++static void
++ms_applications_panel_class_init (MsApplicationsPanelClass *klass)
++{
++  GObjectClass *object_class = G_OBJECT_CLASS (klass);
++  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
++
++  object_class->dispose = ms_applications_panel_dispose;
++
++  gtk_widget_class_set_template_from_resource (widget_class,
++                                               "/mobi/phosh/MobileSettings/ui/"
++                                               "ms-applications-panel.ui");
++  gtk_widget_class_bind_template_child (widget_class, MsApplicationsPanel, apps_listbox);
++  gtk_widget_class_bind_template_child (widget_class, MsApplicationsPanel, reset_adaptive_row);
++
++  gtk_widget_class_bind_template_callback (widget_class, on_row_activated);
++
++  gtk_widget_class_install_action (widget_class,
++                                   "applications-panel.reset-adaptive",
++                                   NULL,
++                                   on_reset_adaptive_activated);
++}
++
++
++static void
++ms_applications_panel_init (MsApplicationsPanel *self)
++{
++  gtk_widget_init_template (GTK_WIDGET (self));
++
++  self->settings = g_settings_new (PHOSH_SCHEMA_ID);
++
++  populate_apps (self);
++  update_reset_row (self);
++
++  g_signal_connect_swapped (self->settings, "changed::" FORCE_ADAPTIVE_KEY,
++                            G_CALLBACK (on_force_adaptive_changed), self);
++}
++
++
++MsApplicationsPanel *
++ms_applications_panel_new (void)
++{
++  return MS_APPLICATIONS_PANEL (g_object_new (MS_TYPE_APPLICATIONS_PANEL, NULL));
++}
+diff --git a/src/ms-applications-panel.h b/src/ms-applications-panel.h
+new file mode 100644
+index 0000000..a19b6e8
+--- /dev/null
++++ b/src/ms-applications-panel.h
+@@ -0,0 +1,19 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#pragma once
++
++#include "ms-panel.h"
++
++G_BEGIN_DECLS
++
++#define MS_TYPE_APPLICATIONS_PANEL (ms_applications_panel_get_type ())
++
++G_DECLARE_FINAL_TYPE (MsApplicationsPanel, ms_applications_panel, MS, APPLICATIONS_PANEL, MsPanel)
++
++MsApplicationsPanel *ms_applications_panel_new (void);
++
++G_END_DECLS
+diff --git a/src/ms-main.c b/src/ms-main.c
+index 1953c1c..2988fb3 100644
+--- a/src/ms-main.c
++++ b/src/ms-main.c
+@@ -14,6 +14,7 @@
+ #include "mobile-settings-resources.h"
+ #include "ms-about-panel.h"
+ #include "ms-alerts-panel.h"
++#include "ms-applications-panel.h"
+ #include "ms-compositor-panel.h"
+ #include "ms-convergence-panel.h"
+ #include "ms-features-panel.h"
+@@ -34,6 +35,7 @@ ms_init_types (void)
+ {
+   g_type_ensure (MS_TYPE_ABOUT_PANEL);
+   g_type_ensure (MS_TYPE_ALERTS_PANEL);
++  g_type_ensure (MS_TYPE_APPLICATIONS_PANEL);
+   g_type_ensure (MS_TYPE_COMPOSITOR_PANEL);
+   g_type_ensure (MS_TYPE_CONVERGENCE_PANEL);
+   g_type_ensure (MS_TYPE_FEATURES_PANEL);
+diff --git a/src/ms-panel-switcher.c b/src/ms-panel-switcher.c
+index 7afc46f..1be721e 100644
+--- a/src/ms-panel-switcher.c
++++ b/src/ms-panel-switcher.c
+@@ -136,12 +136,13 @@ populate_sidebar (MsPanelSwitcher *self)
+     adw_sidebar_append (self->sidebar, section);
+ 
+   visible_child = adw_view_stack_get_visible_child (self->stack);
+-  if (visible_child) {
++  if (visible_child && MS_IS_PANEL (visible_child)) {
+     AdwSidebarItem *item;
+ 
+     page = adw_view_stack_get_page (self->stack, visible_child);
+     item = g_hash_table_lookup (self->items, page);
+-    index = adw_sidebar_item_get_index (item);
++    if (item)
++      index = adw_sidebar_item_get_index (item);
+   }
+ 
+   adw_sidebar_set_selected (self->sidebar, index);
+@@ -165,10 +166,12 @@ on_selection_changed (MsPanelSwitcher   *self,
+   GtkWidget *visible_child = adw_view_stack_get_visible_child (self->stack);
+   guint index = GTK_INVALID_LIST_POSITION;
+ 
+-  if (visible_child) {
++  if (visible_child && MS_IS_PANEL (visible_child)) {
+     AdwViewStackPage *page = adw_view_stack_get_page (self->stack, visible_child);
+     AdwSidebarItem *item = g_hash_table_lookup (self->items, page);
+-    index = adw_sidebar_item_get_index (item);
++
++    if (item)
++      index = adw_sidebar_item_get_index (item);
+   }
+ 
+   adw_sidebar_set_selected (self->sidebar, index);
+@@ -262,6 +265,9 @@ panels_filter_func (gpointer item_, gpointer user_data)
+ 
+   stack_child = adw_view_stack_page_get_child (page);
+ 
++  if (!MS_IS_PANEL (stack_child))
++    return FALSE;
++
+   if (self->only_tweaks && !MS_IS_TWEAKS_PREFERENCES_PAGE (stack_child))
+     return FALSE;
+ 
+@@ -454,6 +460,11 @@ ms_panel_switcher_set_active_panel_name (MsPanelSwitcher *self, const char *pane
+     return FALSE;
+   }
+ 
++  if (!MS_IS_PANEL (panel)) {
++    g_debug ("Page '%s' is not a panel", panelname);
++    return FALSE;
++  }
++
+   if (!ms_panel_get_enabled (MS_PANEL (panel))) {
+     g_debug ("Panel '%s' not enabled", panelname);
+     return FALSE;
+diff --git a/src/ms-util.c b/src/ms-util.c
+index 1b6e326..5b232a3 100644
+--- a/src/ms-util.c
++++ b/src/ms-util.c
+@@ -130,6 +130,83 @@ ms_get_desktop_app_info_for_app_id (const char *app_id)
+ }
+ 
+ 
++/**
++ * ms_app_info_is_adaptive:
++ * @app_info: a #GAppInfo
++ *
++ * Whether an application's desktop file marks it as adaptive
++ * (i.e. suitable for phone usage).
++ *
++ * Returns: %TRUE if the desktop file announces a mobile form factor
++ */
++gboolean
++ms_app_info_is_adaptive (GAppInfo *app_info)
++{
++  g_autofree char *form_factor = NULL;
++
++  g_return_val_if_fail (G_IS_APP_INFO (app_info), FALSE);
++
++  if (!G_IS_DESKTOP_APP_INFO (app_info))
++    return FALSE;
++
++  form_factor = g_desktop_app_info_get_string (G_DESKTOP_APP_INFO (app_info),
++                                               "X-Purism-FormFactor");
++  if (form_factor && strstr (form_factor, "mobile"))
++    return TRUE;
++
++  g_clear_pointer (&form_factor, g_free);
++  form_factor = g_desktop_app_info_get_string (G_DESKTOP_APP_INFO (app_info),
++                                               "X-KDE-FormFactor");
++  if (form_factor && strstr (form_factor, "handset"))
++    return TRUE;
++
++  return FALSE;
++}
++
++/**
++ * ms_force_adaptive_update:
++ * @current: (nullable): the current `force-adaptive` list
++ * @app_id: the desktop file id of the application
++ * @adaptive: whether the application should be treated as adaptive
++ *
++ * Updates @current by adding @app_id when @adaptive is %TRUE and removing it
++ * otherwise. The order of the remaining entries is kept and duplicates are
++ * dropped, so repeated calls are idempotent.
++ *
++ * Returns: (transfer full): the updated list
++ */
++GStrv
++ms_force_adaptive_update (char * const *current, const char *app_id, gboolean adaptive)
++{
++  g_autoptr (GStrvBuilder) builder = g_strv_builder_new ();
++  g_autoptr (GHashTable) seen = g_hash_table_new (g_str_hash, g_str_equal);
++  gboolean present = FALSE;
++
++  g_return_val_if_fail (app_id != NULL, NULL);
++
++  for (guint i = 0; current && current[i]; i++) {
++    if (g_strcmp0 (current[i], app_id) == 0)
++      present = TRUE;
++  }
++
++  for (guint i = 0; current && current[i]; i++) {
++    /* Drop duplicates and our entry when it should go away */
++    if (g_hash_table_contains (seen, current[i]))
++      continue;
++    if (!adaptive && g_strcmp0 (current[i], app_id) == 0)
++      continue;
++    g_hash_table_add (seen, current[i]);
++    g_strv_builder_add (builder, current[i]);
++  }
++
++  /* Only append when marking; when it's already there keep its position */
++  if (adaptive && !present)
++    g_strv_builder_add (builder, app_id);
++
++  return g_strv_builder_end (builder);
++}
++
++
+ MsFeedbackProfile
+ ms_feedback_profile_from_setting (const char *name)
+ {
+diff --git a/src/ms-util.h b/src/ms-util.h
+index 3bef2d2..e00dbbb 100644
+--- a/src/ms-util.h
++++ b/src/ms-util.h
+@@ -49,5 +49,9 @@ GtkStringList    *ms_get_casefolded_string_list (GtkStringList *strlist);
+ const char       *ms_get_event_id_for_media_role (MsMediaRole role);
+ const char       *ms_get_media_role_as_string (MsMediaRole role);
+ void              ms_util_end_session (MsEndSessionMode mode);
++gboolean         ms_app_info_is_adaptive (GAppInfo *app_info);
++GStrv            ms_force_adaptive_update (char * const *current,
++                                           const char   *app_id,
++                                           gboolean      adaptive);
+ 
+ G_END_DECLS
+diff --git a/src/ms-window.c b/src/ms-window.c
+index b0fd28d..8d97ac0 100644
+--- a/src/ms-window.c
++++ b/src/ms-window.c
+@@ -13,6 +13,7 @@
+ #include "mobile-settings-config.h"
+ 
+ #include "ms-application.h"
++#include "ms-application-page.h"
+ #include "ms-cc-panels.h"
+ #include "ms-window.h"
+ 
+@@ -31,16 +32,21 @@ struct _MsWindow {
+   GtkSearchEntry         *search_entry;
+ 
+   AdwNavigationSplitView *split_view;
++  AdwHeaderBar           *header_bar;
+   AdwViewStack           *stack;
+   MsPanelSwitcher        *panel_switcher;
+-  GListModel *enabled_pages;
+-  MsPanel                *cc_slot;
++  GListModel       *enabled_pages;
++  MsPanel          *cc_slot;
+ 
+-  GSettings *settings;
+-  MsTweaksParser         *ms_tweaks_parser;
++  GSettings        *settings;
++  MsTweaksParser   *ms_tweaks_parser;
+ 
+   guint idle_filter_id;
+-  GtkFilterChange         idle_filter_change;
++  GtkFilterChange   idle_filter_change;
++
++  GtkWidget        *back_button;
++  GtkWidget        *application_page;
++  AdwViewStackPage *application_stack_page;
+ };
+ 
+ G_DEFINE_TYPE (MsWindow, ms_window, ADW_TYPE_APPLICATION_WINDOW)
+@@ -73,25 +79,48 @@ on_search_activated (GtkWidget *widget, const char *action_name, GVariant *param
+ }
+ 
+ 
++static void
++on_back_activated (GtkWidget *widget, const char *action_name, GVariant *parameter)
++{
++  MsWindow *self = MS_WINDOW (widget);
++
++  /* The per application page is reused and stays in the stack; removing it
++   * right away would race the view stack's animation */
++  adw_view_stack_set_visible_child_name (self->stack, "applications");
++}
++
++
+ static void
+ show_content_cb (MsWindow *self)
+ {
++  GtkWidget *visible_child;
+   const char *panelname;
++  gboolean is_panel;
+ 
+   adw_navigation_split_view_set_show_content (self->split_view, TRUE);
+ 
+-  panelname = adw_view_stack_get_visible_child_name (self->stack);
++  visible_child = adw_view_stack_get_visible_child (self->stack);
++  is_panel = visible_child && MS_IS_PANEL (visible_child);
+ 
+-  g_settings_set_string (self->settings, "last-panel", panelname);
++  gtk_widget_set_visible (self->back_button, visible_child != NULL && !is_panel);
++  adw_header_bar_set_show_back_button (self->header_bar, !visible_child || is_panel);
+ 
+   /* Clear search entry to display all panels again */
+   if (gtk_search_bar_get_search_mode (self->search_bar)) {
+     gtk_search_bar_set_search_mode (self->search_bar, FALSE);
+     gtk_editable_delete_text (GTK_EDITABLE (self->search_entry), 0, -1);
+   }
++
++  /* Don't persist transient per-application pages as the last panel */
++  if (!is_panel)
++    return;
++
++  panelname = adw_view_stack_get_visible_child_name (self->stack);
++  g_settings_set_string (self->settings, "last-panel", panelname);
+ }
+ 
+ 
++
+ /*
+  * Like g-c-c only keep the shown panel around as panels do work (e.g.
+  * Wi-Fi scans, audio level monitoring) until they're disposed.
+@@ -138,6 +167,27 @@ stack_child_to_title (gpointer target, AdwViewStack *stack, GtkWidget *child)
+ }
+ 
+ 
++static char *
++stack_child_to_subtitle (gpointer target, AdwViewStack *stack, GtkWidget *child)
++{
++  AdwViewStackPage *page;
++  const char *subtitle;
++
++  g_assert (ADW_IS_VIEW_STACK (stack));
++
++  if (child == NULL)
++    return NULL;
++
++  page = adw_view_stack_get_page (stack, child);
++  if (page == NULL)
++    return NULL;
++
++  subtitle = g_object_get_data (G_OBJECT (page), "ms-subtitle");
++
++  return g_strdup (subtitle);
++}
++
++
+ static void
+ on_idle_filter (gpointer data)
+ {
+@@ -316,7 +366,9 @@ ms_window_class_init (MsWindowClass *klass)
+   gtk_widget_class_bind_template_child (widget_class, MsWindow, search_bar);
+   gtk_widget_class_bind_template_child (widget_class, MsWindow, search_entry);
+   gtk_widget_class_bind_template_child (widget_class, MsWindow, split_view);
++  gtk_widget_class_bind_template_child (widget_class, MsWindow, header_bar);
+   gtk_widget_class_bind_template_child (widget_class, MsWindow, stack);
++  gtk_widget_class_bind_template_child (widget_class, MsWindow, back_button);
+   gtk_widget_class_bind_template_child (widget_class, MsWindow, panel_switcher);
+ 
+   gtk_widget_class_bind_template_callback (widget_class, on_panel_enabled_changed);
+@@ -324,8 +376,10 @@ ms_window_class_init (MsWindowClass *klass)
+   gtk_widget_class_bind_template_callback (widget_class, on_search_entry_activated);
+   gtk_widget_class_bind_template_callback (widget_class, show_content_cb);
+   gtk_widget_class_bind_template_callback (widget_class, stack_child_to_title);
++  gtk_widget_class_bind_template_callback (widget_class, stack_child_to_subtitle);
+ 
+   gtk_widget_class_install_action (widget_class, "win.search", NULL, on_search_activated);
++  gtk_widget_class_install_action (widget_class, "win.back", NULL, on_back_activated);
+ }
+ 
+ 
+@@ -333,13 +387,15 @@ static gboolean
+ match_enabled_filter (gpointer item, gpointer user_data)
+ {
+   AdwViewStackPage *view_stack_page = ADW_VIEW_STACK_PAGE (item);
+-  MsPanel *panel;
++  GtkWidget *child;
+ 
+   g_return_val_if_fail (ADW_IS_VIEW_STACK_PAGE (item), FALSE);
+ 
+-  panel = MS_PANEL (adw_view_stack_page_get_child (view_stack_page));
++  child = adw_view_stack_page_get_child (view_stack_page);
++  if (!MS_IS_PANEL (child))
++    return FALSE;
+ 
+-  return ms_panel_get_enabled (panel);
++  return ms_panel_get_enabled (MS_PANEL (child));
+ }
+ 
+ 
+@@ -408,3 +464,42 @@ ms_window_enable_cc_panel (MsWindow *self, const char *name)
+ 
+   ms_panel_set_enabled (MS_PANEL (child), TRUE);
+ }
++
++
++void
++ms_window_show_application_page (MsWindow *self, GAppInfo *app_info, GSettings *settings)
++{
++  GtkWidget *page;
++  const char *name, *comment;
++
++  g_return_if_fail (MS_IS_WINDOW (self));
++  g_return_if_fail (G_IS_APP_INFO (app_info));
++  g_return_if_fail (G_IS_SETTINGS (settings));
++
++  if (self->application_page == NULL) {
++    self->application_page = GTK_WIDGET (adw_bin_new ());
++    self->application_stack_page = adw_view_stack_add_titled (self->stack,
++                                                              self->application_page,
++                                                              "application",
++                                                              _("Application"));
++    /* Per-application pages are reached from the Applications panel, not the sidebar */
++    adw_view_stack_page_set_visible (self->application_stack_page, FALSE);
++  }
++
++  name = g_app_info_get_display_name (app_info);
++  comment = g_app_info_get_description (app_info);
++  adw_view_stack_page_set_title (self->application_stack_page,
++                                 name && *name ? name : _("Application"));
++  if (comment && *comment) {
++    g_object_set_data_full (G_OBJECT (self->application_stack_page), "ms-subtitle",
++                            g_strdup (comment), g_free);
++  } else {
++    g_object_set_data (G_OBJECT (self->application_stack_page), "ms-subtitle", NULL);
++  }
++
++  page = ms_application_page_new (app_info, settings);
++  g_return_if_fail (page != NULL);
++
++  adw_bin_set_child (ADW_BIN (self->application_page), page);
++  adw_view_stack_set_visible_child (self->stack, self->application_page);
++}
+diff --git a/src/ms-window.h b/src/ms-window.h
+index 1d33921..5c68d6c 100644
+--- a/src/ms-window.h
++++ b/src/ms-window.h
+@@ -23,5 +23,8 @@ GListModel *     ms_window_get_stack_pages    (MsWindow *self);
+ MsPanelSwitcher *ms_window_get_panel_switcher (MsWindow *self);
+ void             ms_window_enable_cc_panel    (MsWindow   *self,
+                                                const char *name);
++void             ms_window_show_application_page (MsWindow  *self,
++                                                  GAppInfo  *app_info,
++                                                  GSettings *settings);
+ 
+ G_END_DECLS
+diff --git a/src/ui/ms-applications-panel.ui b/src/ui/ms-applications-panel.ui
+new file mode 100644
+index 0000000..aa63bcb
+--- /dev/null
++++ b/src/ui/ms-applications-panel.ui
+@@ -0,0 +1,41 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<interface>
++  <requires lib="gtk" version="4.0"/>
++  <template class="MsApplicationsPanel" parent="MsPanel">
++    <property name="content">
++      <object class="GtkScrolledWindow">
++        <child>
++          <object class="AdwPreferencesPage">
++            <child>
++              <object class="AdwPreferencesGroup" id="apps_group">
++                <property name="title" translatable="yes">Applications</property>
++                <property name="description" translatable="yes">Choose an application to configure its settings.</property>
++                <child>
++                  <object class="GtkListBox" id="apps_listbox">
++                    <property name="selection-mode">none</property>
++                    <signal name="row-activated" handler="on_row_activated" object="MsApplicationsPanel" swapped="yes"/>
++                    <style>
++                      <class name="boxed-list"/>
++                    </style>
++                  </object>
++                </child>
++              </object>
++            </child>
++            <child>
++              <object class="AdwPreferencesGroup">
++                <property name="title" translatable="yes">Adaptive</property>
++                <property name="description" translatable="yes">Applications marked as adaptive are shown in the app grid when it is filtered down to adaptive applications. Reset to default removes the adaptive mark from all applications.</property>
++                <child>
++                  <object class="AdwButtonRow" id="reset_adaptive_row">
++                    <property name="title" translatable="yes">Reset to default</property>
++                    <property name="action-name">applications-panel.reset-adaptive</property>
++                  </object>
++                </child>
++              </object>
++            </child>
++          </object>
++        </child>
++      </object>
++    </property>
++  </template>
++</interface>
+diff --git a/src/ui/ms-window.ui b/src/ui/ms-window.ui
+index 30507a0..33e1ca4 100644
+--- a/src/ui/ms-window.ui
++++ b/src/ui/ms-window.ui
+@@ -77,15 +77,40 @@
+             <property name="child">
+               <object class="AdwToolbarView">
+                 <child type="top">
+-                  <object class="AdwHeaderBar">
++                  <object class="AdwHeaderBar" id="header_bar">
++                    <child type="start">
++                      <object class="GtkButton" id="back_button">
++                        <property name="icon-name">go-previous-symbolic</property>
++                        <property name="tooltip-text" translatable="yes">Back</property>
++                        <property name="visible">False</property>
++                        <property name="action-name">win.back</property>
++                        <accessibility>
++                          <property name="label" translatable="yes">Back</property>
++                        </accessibility>
++                      </object>
++                    </child>
+                     <property name="title-widget">
+-                      <object class="AdwWindowTitle">
+-                        <binding name="title">
+-                          <closure type='gchararray' function='stack_child_to_title'>
+-                            <constant>stack</constant>
+-                            <lookup name="visible-child">stack</lookup>
+-                          </closure>
+-                        </binding>
++                      <object class="GtkBox">
++                        <property name="orientation">vertical</property>
++                        <child>
++                          <object class="AdwWindowTitle">
++                            <!-- Extra vertical room so two line titles with tall scripts aren't clipped -->
++                            <property name="margin-top">8</property>
++                            <property name="margin-bottom">8</property>
++                            <binding name="title">
++                              <closure type='gchararray' function='stack_child_to_title'>
++                                <constant>stack</constant>
++                                <lookup name="visible-child">stack</lookup>
++                              </closure>
++                            </binding>
++                            <binding name="subtitle">
++                              <closure type='gchararray' function='stack_child_to_subtitle'>
++                                <constant>stack</constant>
++                                <lookup name="visible-child">stack</lookup>
++                              </closure>
++                            </binding>
++                          </object>
++                        </child>
+                       </object>
+                     </property>
+                   </object>
+@@ -147,6 +172,27 @@
+                       </object>
+                     </child>
+ 
++                    <child>
++                      <object class="AdwViewStackPage">
++                        <property name="title" translatable="yes">Applications</property>
++                        <property name="name">applications</property>
++                        <property name="icon-name">applications-symbolic</property>
++                        <property name="child">
++                          <object class="MsApplicationsPanel" id="applications_page">
++                            <property name="keywords">
++                              <object class="GtkStringList">
++                                <items>
++                                  <item translatable="yes">Adaptive</item>
++                                  <item translatable="yes">Apps</item>
++                                  <item translatable="yes">Applications</item>
++                                </items>
++                              </object>
++                            </property>
++                          </object>
++                        </property>
++                      </object>
++                    </child>
++
+                     <child>
+                       <object class="AdwViewStackPage">
+                         <property name="title" translatable="yes">Feedback</property>
+diff --git a/tests/meson.build b/tests/meson.build
+index 8089a57..e4b061d 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -22,6 +22,8 @@ phoc = find_program('phoc', required: false)
+ 
+ unit_tests = [
+   'add-shortcut-dialog',
++  'application-sections',
++  'force-adaptive',
+   'tweaks-backend-gsettings',
+   'tweaks-backend-gtk3settings',
+   'tweaks-backend-symlink',
+diff --git a/tests/test-application-sections.c b/tests/test-application-sections.c
+new file mode 100644
+index 0000000..cab03c1
+--- /dev/null
++++ b/tests/test-application-sections.c
+@@ -0,0 +1,89 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "test-application-sections"
++
++#include "ms-application-settings-section.h"
++
++#include <glib.h>
++
++static void
++test_sections_not_empty (void)
++{
++  gsize n_sections = 0;
++  const MsApplicationSettingsSection *sections;
++
++  sections = ms_application_settings_sections_get (&n_sections);
++
++  g_assert_nonnull (sections);
++  g_assert_cmpuint (n_sections, >, 0);
++}
++
++
++static void
++test_sections_builders_are_set (void)
++{
++  gsize n_sections = 0;
++  const MsApplicationSettingsSection *sections;
++
++  sections = ms_application_settings_sections_get (&n_sections);
++
++  for (gsize i = 0; i < n_sections; i++) {
++    g_assert_nonnull (sections[i].name);
++    g_assert_cmpstr (sections[i].name, !=, "");
++    g_assert_nonnull (sections[i].build);
++  }
++}
++
++
++static void
++test_section_names_are_unique (void)
++{
++  gsize n_sections = 0;
++  const MsApplicationSettingsSection *sections;
++
++  sections = ms_application_settings_sections_get (&n_sections);
++
++  for (gsize i = 0; i < n_sections; i++) {
++    for (gsize j = i + 1; j < n_sections; j++)
++      g_assert_cmpstr (sections[i].name, !=, sections[j].name);
++  }
++}
++
++
++static void
++test_adaptive_section_registered (void)
++{
++  gsize n_sections = 0, found = 0;
++  const MsApplicationSettingsSection *sections;
++
++  sections = ms_application_settings_sections_get (&n_sections);
++
++  for (gsize i = 0; i < n_sections; i++) {
++    if (g_strcmp0 (sections[i].name, "adaptive") == 0)
++      found++;
++  }
++
++  g_assert_cmpuint (found, ==, 1);
++}
++
++
++int
++main (int argc, char *argv[])
++{
++  g_test_init (&argc, &argv, NULL);
++
++  g_test_add_func ("/phosh-mobile-settings/application-sections/sections-not-empty",
++                   test_sections_not_empty);
++  g_test_add_func ("/phosh-mobile-settings/application-sections/builders-are-set",
++                   test_sections_builders_are_set);
++  g_test_add_func ("/phosh-mobile-settings/application-sections/names-are-unique",
++                   test_section_names_are_unique);
++  g_test_add_func ("/phosh-mobile-settings/application-sections/adaptive-section-registered",
++                   test_adaptive_section_registered);
++
++  return g_test_run ();
++}
+diff --git a/tests/test-force-adaptive.c b/tests/test-force-adaptive.c
+new file mode 100644
+index 0000000..36e9da2
+--- /dev/null
++++ b/tests/test-force-adaptive.c
+@@ -0,0 +1,152 @@
++/*
++ * Copyright (C) 2026 Phosh.mobi e.V.
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ */
++
++#define G_LOG_DOMAIN "test-force-adaptive"
++
++#include "ms-util.h"
++
++#include <glib.h>
++
++
++static void
++assert_strv_equal (char * const *actual, char * const *expected)
++{
++  for (guint i = 0; ; i++) {
++    g_assert_cmpstr (actual ? actual[i] : NULL, ==, expected[i]);
++    if (expected[i] == NULL)
++      break;
++  }
++}
++
++
++static void
++test_force_adaptive_add (void)
++{
++  g_auto (GStrv) new_strv = NULL;
++  char * const empty[] = { NULL };
++  char * const expected[] = { "org.gnome.Todo.desktop", NULL };
++
++  new_strv = ms_force_adaptive_update (empty, "org.gnome.Todo.desktop", TRUE);
++
++  assert_strv_equal (new_strv, expected);
++}
++
++
++static void
++test_force_adaptive_append_keeps_order (void)
++{
++  g_auto (GStrv) new_strv = NULL;
++  char * const cur[] = { "a.desktop", "b.desktop", NULL };
++  char * const expected[] = { "a.desktop", "b.desktop", "c.desktop", NULL };
++
++  new_strv = ms_force_adaptive_update (cur, "c.desktop", TRUE);
++
++  assert_strv_equal (new_strv, expected);
++}
++
++
++static void
++test_force_adaptive_add_is_idempotent (void)
++{
++  g_auto (GStrv) once = NULL;
++  g_auto (GStrv) twice = NULL;
++  char * const cur[] = { "a.desktop", "b.desktop", NULL };
++  char * const expected[] = { "a.desktop", "b.desktop", NULL };
++
++  once = ms_force_adaptive_update (cur, "a.desktop", TRUE);
++  twice = ms_force_adaptive_update (once, "a.desktop", TRUE);
++
++  assert_strv_equal (once, expected);
++  assert_strv_equal (twice, expected);
++}
++
++
++static void
++test_force_adaptive_remove (void)
++{
++  g_auto (GStrv) new_strv = NULL;
++  char * const cur[] = { "a.desktop", "b.desktop", "c.desktop", NULL };
++  char * const expected[] = { "a.desktop", "c.desktop", NULL };
++
++  new_strv = ms_force_adaptive_update (cur, "b.desktop", FALSE);
++
++  assert_strv_equal (new_strv, expected);
++}
++
++
++static void
++test_force_adaptive_remove_missing (void)
++{
++  g_auto (GStrv) new_strv = NULL;
++  char * const cur[] = { "a.desktop", NULL };
++  char * const expected[] = { "a.desktop", NULL };
++
++  new_strv = ms_force_adaptive_update (cur, "b.desktop", FALSE);
++
++  assert_strv_equal (new_strv, expected);
++}
++
++
++static void
++test_force_adaptive_drops_duplicates (void)
++{
++  g_auto (GStrv) new_strv = NULL;
++  char * const cur[] = { "a.desktop", "b.desktop", "a.desktop", NULL };
++  char * const expected[] = { "a.desktop", "b.desktop", NULL };
++
++  new_strv = ms_force_adaptive_update (cur, "a.desktop", TRUE);
++
++  assert_strv_equal (new_strv, expected);
++}
++
++
++static void
++test_force_adaptive_empty_remove (void)
++{
++  g_auto (GStrv) new_strv = NULL;
++  char * const empty[] = { NULL };
++  char * const expected[] = { NULL };
++
++  new_strv = ms_force_adaptive_update (empty, "a.desktop", FALSE);
++
++  assert_strv_equal (new_strv, expected);
++}
++
++
++static void
++test_force_adaptive_null_list (void)
++{
++  g_auto (GStrv) new_strv = NULL;
++  char * const expected[] = { "a.desktop", NULL };
++
++  new_strv = ms_force_adaptive_update (NULL, "a.desktop", TRUE);
++
++  assert_strv_equal (new_strv, expected);
++}
++
++
++int
++main (int argc, char *argv[])
++{
++  g_test_init (&argc, &argv, NULL);
++
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/add", test_force_adaptive_add);
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/append-keeps-order",
++                   test_force_adaptive_append_keeps_order);
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/add-is-idempotent",
++                   test_force_adaptive_add_is_idempotent);
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/remove", test_force_adaptive_remove);
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/remove-missing",
++                   test_force_adaptive_remove_missing);
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/drops-duplicates",
++                   test_force_adaptive_drops_duplicates);
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/empty-remove",
++                   test_force_adaptive_empty_remove);
++  g_test_add_func ("/phosh-mobile-settings/force-adaptive/null-list",
++                   test_force_adaptive_null_list);
++
++  return g_test_run ();
++}
+-- 
+2.53.0
+

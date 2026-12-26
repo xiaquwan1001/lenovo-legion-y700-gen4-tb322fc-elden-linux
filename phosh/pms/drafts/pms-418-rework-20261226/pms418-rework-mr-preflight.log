@@ -1,0 +1,23 @@
+[PASS] U14 World/Phosh/phosh-mobile-settings 不在拒绝名单
+[PASS] U1 落点已声明：ms-application-settings-section.c: Applications panel builder table
+[PASS] U2 动机已声明：Make the existing force-adaptive setting reachable from a UI
+[PASS] U3 复用了：ms_force_adaptive_update() src/ms-util.c:179
+[PASS] U4 查重命中 18 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26
+[PASS] U5 先问证据：https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings/-/issues/26
+[PASS] U6 通道可用（非归档、对应入口开启）
+[PASS] U7 长度/噪声通过（9 行 / 1198 字符）
+[PASS] U8 证据锚点：file:line，test-count
+[PASS] U9 已含披露（Assisted-by 或仓允许的披露形态）
+[PASS] U10 含 Signed-off-by
+[PASS] U10 已关联 issue #26
+[PASS] U11 单主题
+[WARN] U11 files-changed=22 > 10
+[PASS] U12 近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）
+[PASS] U13 该 kind 不需要回帖风格后端
+[WARN] U15 未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）
+[PASS] U16 环境已声明：main b8f6fe5; Debian sid aarch64 chroot build
+[PASS] U17 最小复现已声明：meson test force-adaptive application-sections -> 2/2 suites, 12 tests
+[PASS] U26 无因果归因措辞
+[PASS] U18 改动面已声明：Adds Applications panel, per-application page and tests
+[PASS] U19 该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）
+== gitlab/mr rc=0 (FAIL=0 WARN=2 SKIP=0) ==

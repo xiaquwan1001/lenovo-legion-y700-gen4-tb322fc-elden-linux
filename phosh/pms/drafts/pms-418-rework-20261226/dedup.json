@@ -1,0 +1,247 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-26T01:48:43Z",
+ "forge": "gitlab",
+ "backend": "GitLab API search (issues+merge_requests) and repository branches via glab api",
+ "repo": "World/Phosh/phosh-mobile-settings",
+ "keywords": [
+  "applications panel",
+  "force-adaptive",
+  "adaptive apps",
+  "application settings",
+  "per-application"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 128,
+   "iid": 128,
+   "title": "panel-switcher: Use enabled_panels list model",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-12-12T15:49:36.239Z",
+   "scope": "issues",
+   "_kw": [
+    "applications panel"
+   ]
+  },
+  {
+   "number": 88,
+   "iid": 88,
+   "title": "SIGABRT during start",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-10-21T08:49:31.099Z",
+   "scope": "issues",
+   "_kw": [
+    "applications panel",
+    "application settings"
+   ]
+  },
+  {
+   "number": 418,
+   "iid": 418,
+   "title": "Draft: applications-panel: Add Applications panel",
+   "state": "opened",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-23T06:04:14.774Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "applications panel",
+    "force-adaptive",
+    "application settings"
+   ]
+  },
+  {
+   "number": 98,
+   "iid": 98,
+   "title": "Restrict bits of application panel to recent enough GTK",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2024-01-19T20:54:42.062Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "applications panel"
+   ]
+  },
+  {
+   "number": 78,
+   "iid": 78,
+   "title": "Draft: Create new Applications panel",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2024-10-15T14:09:49.898Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "applications panel",
+    "adaptive apps",
+    "application settings"
+   ]
+  },
+  {
+   "number": 143,
+   "iid": 143,
+   "title": "Where should per-app \"mark as mobile friendly\" live? (force-adaptive has no UI)",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2026-11-30T14:49:53.282Z",
+   "scope": "issues",
+   "_kw": [
+    "force-adaptive",
+    "adaptive apps"
+   ]
+  },
+  {
+   "number": 28,
+   "iid": 28,
+   "title": "Allow to configure app-filter-mode",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2024-02-24T19:14:55.388Z",
+   "scope": "issues",
+   "_kw": [
+    "adaptive apps"
+   ]
+  },
+  {
+   "number": 26,
+   "iid": 26,
+   "title": "Allow to mark applications as adaptive",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-12-23T06:55:07.777Z",
+   "scope": "issues",
+   "_kw": [
+    "adaptive apps"
+   ]
+  },
+  {
+   "number": 144,
+   "iid": 144,
+   "title": "Silent Feedback setting is ignored for On-screen keyboard: keys pressed still vibrate",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2026-12-09T11:03:15.717Z",
+   "scope": "issues",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 120,
+   "iid": 120,
+   "title": "`--only-conf-tweaks` without any valid tweaks YAML results in confusing UX",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-04-11T06:34:58.046Z",
+   "scope": "issues",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 113,
+   "iid": 113,
+   "title": "GVC_IS_MIXER_UI_DEVICE assertion failing",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2026-03-13T20:32:30.150Z",
+   "scope": "issues",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 47,
+   "iid": 47,
+   "title": "Application fails to start if `feedbackd` is not installed on Fedora 39",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-04-01T07:39:11.617Z",
+   "scope": "issues",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 378,
+   "iid": 378,
+   "title": "Perform os-updater check sync",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2026-06-30T20:20:46.632Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 289,
+   "iid": 289,
+   "title": "Use consistent namespace",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-12-07T14:39:43.618Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 195,
+   "iid": 195,
+   "title": "overview panel: Allow to set wallpaper",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-05-19T11:53:51.373Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 109,
+   "iid": 109,
+   "title": "application: Don't use self for GApplication",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2024-02-02T18:50:09.813Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 102,
+   "iid": 102,
+   "title": "application-panel: Allow to set app filter mode settings",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2024-03-04T12:16:13.937Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "application settings"
+   ]
+  },
+  {
+   "number": 59,
+   "iid": 59,
+   "title": "Add Troubleshooting Tab",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2023-09-28T06:52:40.673Z",
+   "scope": "merge_requests",
+   "_kw": [
+    "application settings"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": []
+}

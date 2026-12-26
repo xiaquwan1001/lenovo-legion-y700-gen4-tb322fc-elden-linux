@@ -1,0 +1,28 @@
+diff --git a/src/ms-applications-panel.c b/src/ms-applications-panel.c
+index 53e5249..6c345ee 100644
+--- a/src/ms-applications-panel.c
++++ b/src/ms-applications-panel.c
+@@ -89,7 +89,7 @@ on_reset_adaptive_activated (GtkWidget  *widget,
+   /* The whole list goes back to the default, not just a single entry */
+   g_settings_reset (self->settings, FORCE_ADAPTIVE_KEY);
+ 
+-  ms_panel_add_toast (MS_PANEL (self), adw_toast_new (_("Adaptive marks reset to default")));
++  ms_panel_add_toast (MS_PANEL (self), adw_toast_new (_("Application settings reset to default")));
+ }
+ 
+ 
+diff --git a/src/ui/ms-applications-panel.ui b/src/ui/ms-applications-panel.ui
+index 65b1f19..5a09e5f 100644
+--- a/src/ui/ms-applications-panel.ui
++++ b/src/ui/ms-applications-panel.ui
+@@ -23,8 +23,8 @@
+             </child>
+             <child>
+               <object class="AdwPreferencesGroup">
+-                <property name="title" translatable="yes">Adaptive</property>
+-                <property name="description" translatable="yes">Applications marked as adaptive are shown in the app grid when it is filtered down to adaptive applications. Reset to default removes the adaptive mark from all applications.</property>
++                <property name="title" translatable="yes">Defaults</property>
++                <property name="description" translatable="yes">Reset the per-application settings to their defaults.</property>
+                 <child>
+                   <object class="AdwButtonRow" id="reset_adaptive_row">
+                     <property name="title" translatable="yes">Reset to default</property>

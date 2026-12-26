@@ -1,0 +1,2 @@
+phosh/pms/reports/artifacts/pms-418-rework-device-20261226/shot-02-apppage.png: size=3040x1904 window_top=102 ink_runs=[(137, 182), (193, 230)] gap_from_top=[35, 91] heights=[46, 38]
+phosh/pms/reports/artifacts/pms-418-rework-device-20261226/shot-01-apps.png: size=3040x1904 window_top=102 ink_runs=[(137, 182)] gap_from_top=[35] heights=[46]

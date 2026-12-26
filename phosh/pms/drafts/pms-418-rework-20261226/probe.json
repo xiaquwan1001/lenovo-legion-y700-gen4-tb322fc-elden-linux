@@ -1,0 +1,10 @@
+{
+ "schema": "upstream-gate/channel/1",
+ "generated_at": "2026-12-26T01:47:49Z",
+ "forge": "gitlab",
+ "repo": "World/Phosh/phosh-mobile-settings",
+ "archived": false,
+ "issues_enabled": true,
+ "pulls_enabled": true,
+ "permissions": {}
+}
