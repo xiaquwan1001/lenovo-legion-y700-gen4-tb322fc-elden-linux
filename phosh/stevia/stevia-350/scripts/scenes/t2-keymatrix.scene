@@ -1,0 +1,356 @@
+# T2 全键命中矩阵（默认层 35 键逐键文本读回；P0 默认四朝向 0/90/180/270）
+# 期望字符串由 us-split.json 派生键序生成（不手抄符号表）
+baseline-name t2-keymatrix
+set-orientation 270
+select-layout split
+target-reset ""
+frame t2-t270-pre
+touch tap q
+assert-text "q"
+touch tap w
+assert-text "qw"
+touch tap e
+assert-text "qwe"
+touch tap r
+assert-text "qwer"
+touch tap t
+assert-text "qwert"
+touch tap y
+assert-text "qwerty"
+touch tap u
+assert-text "qwertyu"
+touch tap i
+assert-text "qwertyui"
+touch tap o
+assert-text "qwertyuio"
+touch tap p
+assert-text "qwertyuiop"
+touch tap a
+assert-text "qwertyuiopa"
+touch tap s
+assert-text "qwertyuiopas"
+touch tap d
+assert-text "qwertyuiopasd"
+touch tap f
+assert-text "qwertyuiopasdf"
+touch tap g
+assert-text "qwertyuiopasdfg"
+touch tap h
+assert-text "qwertyuiopasdfgh"
+touch tap j
+assert-text "qwertyuiopasdfghj"
+touch tap k
+assert-text "qwertyuiopasdfghjk"
+touch tap l
+assert-text "qwertyuiopasdfghjkl"
+touch tap z
+assert-text "qwertyuiopasdfghjklz"
+touch tap x
+assert-text "qwertyuiopasdfghjklzx"
+touch tap c
+assert-text "qwertyuiopasdfghjklzxc"
+touch tap v
+assert-text "qwertyuiopasdfghjklzxcv"
+touch tap b
+assert-text "qwertyuiopasdfghjklzxcvb"
+touch tap n
+assert-text "qwertyuiopasdfghjklzxcvbn"
+touch tap m
+assert-text "qwertyuiopasdfghjklzxcvbnm"
+touch tap ,
+assert-text "qwertyuiopasdfghjklzxcvbnm,"
+touch tap .
+assert-text "qwertyuiopasdfghjklzxcvbnm,."
+touch tap spaceL
+assert-text "qwertyuiopasdfghjklzxcvbnm,. "
+touch tap spaceR
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  "
+touch tap shift
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  Aa"
+touch tap backspace
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap 123
+frame t2-t270-symbols
+touch tap 1
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1"
+touch tap ABC
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1a"
+touch tap enter
+frame t2-t270-enter
+assert-pid
+assert-no-log critical assertion
+target-reset ""
+negative tap-center-spacer
+assert-text ""
+negative move-without-down
+assert-text ""
+negative wrong-orientation-tap q
+set-orientation 90
+select-layout split
+target-reset ""
+frame t2-t90-pre
+touch tap q
+assert-text "q"
+touch tap w
+assert-text "qw"
+touch tap e
+assert-text "qwe"
+touch tap r
+assert-text "qwer"
+touch tap t
+assert-text "qwert"
+touch tap y
+assert-text "qwerty"
+touch tap u
+assert-text "qwertyu"
+touch tap i
+assert-text "qwertyui"
+touch tap o
+assert-text "qwertyuio"
+touch tap p
+assert-text "qwertyuiop"
+touch tap a
+assert-text "qwertyuiopa"
+touch tap s
+assert-text "qwertyuiopas"
+touch tap d
+assert-text "qwertyuiopasd"
+touch tap f
+assert-text "qwertyuiopasdf"
+touch tap g
+assert-text "qwertyuiopasdfg"
+touch tap h
+assert-text "qwertyuiopasdfgh"
+touch tap j
+assert-text "qwertyuiopasdfghj"
+touch tap k
+assert-text "qwertyuiopasdfghjk"
+touch tap l
+assert-text "qwertyuiopasdfghjkl"
+touch tap z
+assert-text "qwertyuiopasdfghjklz"
+touch tap x
+assert-text "qwertyuiopasdfghjklzx"
+touch tap c
+assert-text "qwertyuiopasdfghjklzxc"
+touch tap v
+assert-text "qwertyuiopasdfghjklzxcv"
+touch tap b
+assert-text "qwertyuiopasdfghjklzxcvb"
+touch tap n
+assert-text "qwertyuiopasdfghjklzxcvbn"
+touch tap m
+assert-text "qwertyuiopasdfghjklzxcvbnm"
+touch tap ,
+assert-text "qwertyuiopasdfghjklzxcvbnm,"
+touch tap .
+assert-text "qwertyuiopasdfghjklzxcvbnm,."
+touch tap spaceL
+assert-text "qwertyuiopasdfghjklzxcvbnm,. "
+touch tap spaceR
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  "
+touch tap shift
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  Aa"
+touch tap backspace
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap 123
+frame t2-t90-symbols
+touch tap 1
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1"
+touch tap ABC
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1a"
+touch tap enter
+frame t2-t90-enter
+assert-pid
+assert-no-log critical assertion
+target-reset ""
+negative tap-center-spacer
+assert-text ""
+negative move-without-down
+assert-text ""
+negative wrong-orientation-tap q
+set-orientation 0
+select-layout split
+target-reset ""
+frame t2-t0-pre
+touch tap q
+assert-text "q"
+touch tap w
+assert-text "qw"
+touch tap e
+assert-text "qwe"
+touch tap r
+assert-text "qwer"
+touch tap t
+assert-text "qwert"
+touch tap y
+assert-text "qwerty"
+touch tap u
+assert-text "qwertyu"
+touch tap i
+assert-text "qwertyui"
+touch tap o
+assert-text "qwertyuio"
+touch tap p
+assert-text "qwertyuiop"
+touch tap a
+assert-text "qwertyuiopa"
+touch tap s
+assert-text "qwertyuiopas"
+touch tap d
+assert-text "qwertyuiopasd"
+touch tap f
+assert-text "qwertyuiopasdf"
+touch tap g
+assert-text "qwertyuiopasdfg"
+touch tap h
+assert-text "qwertyuiopasdfgh"
+touch tap j
+assert-text "qwertyuiopasdfghj"
+touch tap k
+assert-text "qwertyuiopasdfghjk"
+touch tap l
+assert-text "qwertyuiopasdfghjkl"
+touch tap z
+assert-text "qwertyuiopasdfghjklz"
+touch tap x
+assert-text "qwertyuiopasdfghjklzx"
+touch tap c
+assert-text "qwertyuiopasdfghjklzxc"
+touch tap v
+assert-text "qwertyuiopasdfghjklzxcv"
+touch tap b
+assert-text "qwertyuiopasdfghjklzxcvb"
+touch tap n
+assert-text "qwertyuiopasdfghjklzxcvbn"
+touch tap m
+assert-text "qwertyuiopasdfghjklzxcvbnm"
+touch tap ,
+assert-text "qwertyuiopasdfghjklzxcvbnm,"
+touch tap .
+assert-text "qwertyuiopasdfghjklzxcvbnm,."
+touch tap spaceL
+assert-text "qwertyuiopasdfghjklzxcvbnm,. "
+touch tap spaceR
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  "
+touch tap shift
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  Aa"
+touch tap backspace
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap 123
+frame t2-t0-symbols
+touch tap 1
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1"
+touch tap ABC
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1a"
+touch tap enter
+frame t2-t0-enter
+assert-pid
+assert-no-log critical assertion
+target-reset ""
+negative tap-center-spacer
+assert-text ""
+negative move-without-down
+assert-text ""
+negative wrong-orientation-tap q
+set-orientation 180
+select-layout split
+target-reset ""
+frame t2-t180-pre
+touch tap q
+assert-text "q"
+touch tap w
+assert-text "qw"
+touch tap e
+assert-text "qwe"
+touch tap r
+assert-text "qwer"
+touch tap t
+assert-text "qwert"
+touch tap y
+assert-text "qwerty"
+touch tap u
+assert-text "qwertyu"
+touch tap i
+assert-text "qwertyui"
+touch tap o
+assert-text "qwertyuio"
+touch tap p
+assert-text "qwertyuiop"
+touch tap a
+assert-text "qwertyuiopa"
+touch tap s
+assert-text "qwertyuiopas"
+touch tap d
+assert-text "qwertyuiopasd"
+touch tap f
+assert-text "qwertyuiopasdf"
+touch tap g
+assert-text "qwertyuiopasdfg"
+touch tap h
+assert-text "qwertyuiopasdfgh"
+touch tap j
+assert-text "qwertyuiopasdfghj"
+touch tap k
+assert-text "qwertyuiopasdfghjk"
+touch tap l
+assert-text "qwertyuiopasdfghjkl"
+touch tap z
+assert-text "qwertyuiopasdfghjklz"
+touch tap x
+assert-text "qwertyuiopasdfghjklzx"
+touch tap c
+assert-text "qwertyuiopasdfghjklzxc"
+touch tap v
+assert-text "qwertyuiopasdfghjklzxcv"
+touch tap b
+assert-text "qwertyuiopasdfghjklzxcvb"
+touch tap n
+assert-text "qwertyuiopasdfghjklzxcvbn"
+touch tap m
+assert-text "qwertyuiopasdfghjklzxcvbnm"
+touch tap ,
+assert-text "qwertyuiopasdfghjklzxcvbnm,"
+touch tap .
+assert-text "qwertyuiopasdfghjklzxcvbnm,."
+touch tap spaceL
+assert-text "qwertyuiopasdfghjklzxcvbnm,. "
+touch tap spaceR
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  "
+touch tap shift
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  Aa"
+touch tap backspace
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A"
+touch tap 123
+frame t2-t180-symbols
+touch tap 1
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1"
+touch tap ABC
+touch tap a
+assert-text "qwertyuiopasdfghjklzxcvbnm,.  A1a"
+touch tap enter
+frame t2-t180-enter
+assert-pid
+assert-no-log critical assertion
+target-reset ""
+negative tap-center-spacer
+assert-text ""
+negative move-without-down
+assert-text ""
+negative wrong-orientation-tap q
+restore-check

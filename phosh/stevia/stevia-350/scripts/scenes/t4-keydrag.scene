@@ -1,0 +1,50 @@
+# T4 key-drag（按住 + 多步 move；开启与关闭基线对照）
+# 前置：记录 gsettings osk-features 原值（期望 ['key-indicator']）并用在线会话总线开启 key-drag
+baseline-name t4-keydrag
+set-orientation 270
+select-layout split
+target-reset ""
+enable-keydrag on
+frame t4-before
+# 1 同键微动：down q → 8 步 dy=8px（~160ms）→ up ⇒ 输出 q
+touch script $OUT/t4-same-key.ui
+sleep 0.3
+assert-text "q"
+target-reset ""
+# 2 跨键 A→B：down q → 多步 move 到 w 中心 → hold 100ms → up ⇒ 落点键 w
+touch script $OUT/t4-q-to-w.ui
+sleep 0.3
+assert-text "w"
+target-reset ""
+# 3 右簇对称：h → j ⇒ j
+touch script $OUT/t4-h-to-j.ui
+sleep 0.3
+assert-text "j"
+target-reset ""
+# 4 跨 spacer 取消：t → 中央 spring、y → row1 边缘 0.5u spacer ⇒ 无输入
+touch script $OUT/t4-t-to-spring.ui
+sleep 0.3
+assert-text ""
+touch script $OUT/t4-y-to-edge-spacer.ui
+sleep 0.3
+assert-text ""
+target-reset ""
+# 5 按住不动基线：v hold 200ms ⇒ v
+touch script $OUT/t4-v-hold.ui
+sleep 0.3
+assert-text "v"
+target-reset ""
+# 6 关闭对照：key-drag off 后重放 q→w ⇒ 取消（无输入）
+enable-keydrag off
+touch script $OUT/t4-q-to-w.ui
+sleep 0.3
+assert-text ""
+# 阴性：未按住拖动 / 空白点按住 / 错误朝向坐标
+negative move-without-down
+assert-text ""
+negative long-press-center-spacer
+assert-text ""
+negative wrong-orientation-tap q
+assert-pid
+assert-no-log critical assertion
+restore-check

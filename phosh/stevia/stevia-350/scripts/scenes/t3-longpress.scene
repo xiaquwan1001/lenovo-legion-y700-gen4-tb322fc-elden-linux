@@ -1,0 +1,72 @@
+# T3 长按字符候选弹窗（bbox + glyphs/a11y + 插入字符硬判）
+# 对象键：e(左簇) / o(右簇) / a / n / .（候选数 2..9）
+baseline-name t3-longpress
+set-orientation 270
+select-layout split
+target-reset ""
+frame t3-pre-e
+touch long-press e 900
+sleep 0.3
+frame t3-popup-e
+assert-popup visible key=e
+assert-popup-glyphs key=e
+touch tap-candidate e 1
+sleep 0.3
+assert-text "è"
+frame t3-closed-e
+# 基准候选（index 0 = 键面字符）
+target-reset ""
+touch long-press e 900
+sleep 0.3
+frame t3-popup-e0
+assert-popup visible key=e
+touch tap-candidate e 0
+assert-text "e"
+# 右簇 o（9 候选，靠右不裁切）
+target-reset ""
+frame t3-pre-o
+touch long-press o 900
+sleep 0.3
+frame t3-popup-o
+assert-popup visible key=o
+assert-popup-glyphs key=o
+touch tap-candidate o 1
+sleep 0.3
+assert-text "ô"
+frame t3-closed-o
+# 加测 a / n / .
+target-reset ""
+touch long-press a 900
+sleep 0.3
+frame t3-popup-a
+assert-popup visible key=a
+touch tap-candidate a 1
+assert-text "à"
+target-reset ""
+touch long-press n 900
+sleep 0.3
+frame t3-popup-n
+assert-popup visible key=n
+touch tap-candidate n 1
+assert-text "ñ"
+target-reset ""
+touch long-press . 900
+sleep 0.3
+frame t3-popup-dot
+assert-popup visible key=.
+touch tap-candidate . 1
+assert-text "#"
+# 阴性：短按只出基准字符、无弹窗
+target-reset ""
+negative short-press e
+assert-text "e"
+# 阴性：空白点长按中央 spring
+target-reset ""
+negative long-press-center-spacer
+assert-text ""
+# 阴性：未按住拖动
+negative move-without-down
+assert-text ""
+# 阴性：错误朝向坐标长按
+negative wrong-orientation-tap e
+restore-check

@@ -1,0 +1,5 @@
+start_utc=20261226T105004Z target_bin_sha=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e cases= F0 F1 F7 F8 out=phosh/reports/artifacts/phosh-2018-fixture-host-20261226T104956Z/fixture-dryrun-out dry_run=1 no_deploy=0
+dry_run=1 cases= F0 F1 F7 F8 bin_sha=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa out=phosh/reports/artifacts/phosh-2018-fixture-host-20261226T104956Z/fixture-dryrun-out
+RESULT=DRY_RUN
+RESULT=DRY_RUN
+RESULT=FAIL

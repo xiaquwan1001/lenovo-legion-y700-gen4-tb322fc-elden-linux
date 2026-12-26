@@ -1,0 +1,18 @@
+# T0 标定与坐标自检（每次设备窗口首跑；host 侧可用 --dry-run/校验器检查语法）
+# 每朝向 T∈{0,90,180,270} 依次：touch-calib.sh 三点标定 → assert-geometry 出 keymap.json
+# 阳性判据：残差 <20px / 镜像 >1000px / 判别比 >100x；keymap 35 键；模板中心 vs 实测 ≤0.2u
+baseline-name t0-calib
+target-reset ""
+set-orientation 270
+frame t0-pre
+# TouchPoints=true 下 long-press 保持 ~4000ms 供 grim 连拍差分（坐标逻辑→原生由 device-ctl touch_native）
+# runner 在 set-orientation 后调 device/scripts/touch-calib.sh --run（P1 扩 --selftest-orient）
+touch long-press 475 300 4000
+frame t0-hold
+assert-geometry --orientation 270
+assert-pid
+assert-no-log critical assertion
+# 阴性 1：用另一朝向公式算出的坐标注入（落点偏离 >1u，命中/几何必红）
+negative wrong-orientation-tap q
+# 阴性 2：镜像/错位 1u 模板 → 几何断言必红（离线由 stevia-geometry.py --selftest 覆盖）
+restore-check

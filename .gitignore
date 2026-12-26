@@ -53,6 +53,8 @@
 /pkgs/
 /pkgs-phosh/
 /pkgs-x86/
+/phosh/out/
+/phosh/scripts/tools/jitter-capture
 /probe/
 /twrp/
 /y700四代工具/

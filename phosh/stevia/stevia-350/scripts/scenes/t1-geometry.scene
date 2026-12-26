@@ -1,0 +1,35 @@
+# T1 split 几何断言（Transform 0/90/180 + 基线 270；每个朝向独立判）
+# 逻辑盒：0/180 竖 595.15x950.23；90/270 横 950.23x595.15；4 行键数 10/9/9/7；spring 7u±0.25u；
+# 双 space 各 2u 对称；无裁切/无重叠；行高一致 ±15%
+baseline-name t1-geometry
+target-reset ""
+set-orientation 270
+select-layout split
+frame t1-t270-frame
+assert-geometry --orientation 270
+negative tap-center-spacer
+assert-text ""
+negative move-without-down
+assert-text ""
+set-orientation 90
+select-layout split
+frame t1-t90-frame
+assert-geometry --orientation 90
+negative tap-center-spacer
+assert-text ""
+set-orientation 0
+select-layout split
+frame t1-t0-frame
+assert-geometry --orientation 0
+negative tap-center-spacer
+assert-text ""
+set-orientation 180
+select-layout split
+frame t1-t180-frame
+assert-geometry --orientation 180
+negative tap-center-spacer
+assert-text ""
+# 阴性：错误朝向模板坐标（在 T 朝向下用另一朝向模板坐标点 q/space，不产生期望字符）
+negative wrong-orientation-tap q
+# 阴性：裁切对照（离线把已知框帧裁掉底部 1 行 → stevia-geometry.py --selftest 必红）
+restore-check
