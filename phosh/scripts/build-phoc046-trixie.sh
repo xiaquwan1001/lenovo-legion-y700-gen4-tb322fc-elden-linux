@@ -52,7 +52,7 @@ echo "=== 5/5 取产物 + 兼容性判据"
 cp "$DEST/build/src/phoc" "$OUT/phoc"
 {
   echo "src=$SRC"; echo "chroot=$CH"; echo "built_at=$(date -Is)"
-  echo "patch=$(sha256sum "$REPO/phosh/phoc/patches/phoc-046-edge-swipe-20261128/0001-cursor-Add-an-edge-swipe-back-gesture.patch" | awk '{print $1}')"
+  echo "patch=$(sha256sum "$REPO/phosh/phoc/edge-swipe/patches/phoc-046-edge-swipe-20261128/0001-cursor-Add-an-edge-swipe-back-gesture.patch" | awk '{print $1}')"
   echo "sha256=$(sha256sum "$OUT/phoc" | awk '{print $1}')"
   file "$OUT/phoc"
   echo "--- NEEDED:"; objdump -p "$OUT/phoc" | awk '/NEEDED/{print $2}' | sort | tr '\n' ' '; echo

@@ -51,7 +51,7 @@
 ## 2. 我们之前的相关内容（防重/接续）
 
 - `phosh/external/projects/armlinux-phosh/archive/20261219-reports-old/phosh-gesture-bar-issue-20261202.md`：底部 home bar 的 `exclusive-zone`/`.p-solid` 实测与上游查重（#719/#1008/#966/#965/phoc#321/#250/!931）；已在 #966 发过 12-02 评论。
-- `phosh/ux/drafts/wayland-nav-343-20261204/README.md`、`phosh/ux/drafts/wayland-navigation-intent-20261129/README.md`：`#343` 返回意图协议；**与本题不同轴**（导航 back/forward 意图不是系统栏显隐，不要混进 #343）。
+- `phosh/ux/nav-343/drafts/wayland-nav-343-20261204/README.md`、`phosh/ux/nav-343/drafts/wayland-navigation-intent-20261129/README.md`：`#343` 返回意图协议；**与本题不同轴**（导航 back/forward 意图不是系统栏显隐，不要混进 #343）。
 - `phosh/external/projects/armlinux-phosh/archive/20261219-reports-old/phosh-touch-ux-gap-vs-ios-android-harmony-20261201.md`：Android 触屏交互缺口矩阵（旋转建议/手势/全屏等参照）；未展开沉浸栏协议。
 - `droidloom/.../docs/contracts/navigation-insets.md`：Android app 的 `WindowInsetsController` 无法隐藏宿主栏；宿主栏与手势由 host 负责，Android `hide(statusBars())` 请求上送后由 presenter 转成宿主 `xdg_toplevel.set_fullscreen`；宿主 `DenialMessage::Insets` 是另一层未来事项。
 - `droidloom/.../docs/native-app-integration.md`：`SetFullscreen`（协议 1.13 `TASK_FULLSCREEN`）在手机布局/`mobile` 会话调 `xdg_toplevel.set_fullscreen`/`unset_fullscreen`；桌面模式不转发（上游 droidloom#76 是桌面 opt-out 的另一诉求，与本草案不冲突）。

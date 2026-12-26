@@ -87,7 +87,7 @@ rsync -a --delete "$SRC_DEB" "$D/debian/"
 cp "$PATCH" "$D/0001-syncobj.patch"
 # 额外补丁（可选）：patches/phoc-osk-versiongate-20261111/*.patch —— 让 enable 重新触发 OSK
 # （2026-11-11：phoc advertise text-input v3 version 2 ⇒ 版本门把所有客户端都挡掉，PITFALLS #615）
-EXTRA_DIR=${EXTRA_DIR:-$REPO/phosh/phoc/patches/phoc-osk-versiongate-20261111}
+EXTRA_DIR=${EXTRA_DIR:-$REPO/phosh/phoc/osk/patches/phoc-osk-versiongate-20261111}
 EXTRA_N=0
 mkdir -p "$D/extra"; rm -f "$D/extra"/*.patch
 if [ -d "$EXTRA_DIR" ]; then

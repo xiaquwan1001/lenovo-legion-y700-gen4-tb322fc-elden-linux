@@ -30,7 +30,7 @@
 | 本地分支 | `~/src/wp-minimal-draft` | `git branch -av` → `draft-xx-navigation-intent-minimal 71f7797` 基于 `main 18c75ca`；`git status` 干净 |
 | 补丁一致性 | `git format-patch --stdout 18c75ca..71f7797` vs 现存补丁 | 两者 sha256 均为 `a862924adc4a71375501c0790504472341667840eed25948bba0a17f99447f0d`（11028 B） |
 | 干净 base apply | `git archive 18c75ca` 到临时树 → `git apply --check` 补丁 | OK（3 files: `experimental/xx-navigation-intent/README`、`…-v1.xml`、`meson.build`） |
-| 应用后 XML 一致 | 临时树 `sha256sum experimental/xx-navigation-intent/xx-navigation-intent-v1.xml` | `1a76a77b6661a5c9e34511e71f02f2b426734a8c6b5d492e98a40d620869fba5`，与 `phosh/ux/drafts/wayland-navigation-intent-20261129/draft-20261219/xx-navigation-intent-v1.xml` 相同 |
+| 应用后 XML 一致 | 临时树 `sha256sum experimental/xx-navigation-intent/xx-navigation-intent-v1.xml` | `1a76a77b6661a5c9e34511e71f02f2b426734a8c6b5d492e98a40d620869fba5`，与 `phosh/ux/nav-343/drafts/wayland-navigation-intent-20261129/draft-20261219/xx-navigation-intent-v1.xml` 相同 |
 
 ## 2. hadess/iio-sensor-proxy（project 5287）
 

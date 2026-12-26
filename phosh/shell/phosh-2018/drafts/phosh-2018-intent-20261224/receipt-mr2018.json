@@ -1,0 +1,146 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-24T08:08:17Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "World/Phosh/phosh",
+ "draft": "phosh/shell/phosh-2018/drafts/phosh-2018-intent-20261224/mr-description.md",
+ "draft_sha256": "9e4659a9bf11d13ff400c1b065364805755a1624661d1fc46437ac53c38329fb",
+ "inputs_sha256": "9e4659a9bf11d13ff400c1b065364805755a1624661d1fc46437ac53c38329fb",
+ "ttl_until": "2026-12-24T12:08:17Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [
+  {
+   "repo": "world/phosh/phosh",
+   "rule": "U7",
+   "symptom": "verbose-ai-tone",
+   "strikes": 2,
+   "level": "FAIL",
+   "reason": "维护者两次点名太长/AI 腔/少噪声",
+   "evidence": "reports/2026-12-18-upstream-feedback-patterns.md F2; phosh!2013",
+   "updated": "2026-12-18"
+  }
+ ],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 21,
+  "warn": 0,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/phosh 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：rotation: phosh rotation manager and shell suggestion policy"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：rotated phone can be turned back with an on-screen rotate button like Android"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing rotation manager mode, layer surface button and shell-state policy patterns in src/"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 21 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2018"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（8 行 / 1200 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=6"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=8）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：xuqianhui (author)"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：phosh fork branch rotation-suggestion (aed8d787..7da0e3d7), GNOME 49/50 dev env, Debian a…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：enable sensor-suggest, rotate device; landscape fullscreen app sets suggestion-inhibited"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：rotation manager sensor-suggest mode, rotate button and shell suggestion-inhibited driver"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "已按真人偏好跑特化门禁：style"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+# GTK !10837 + issue #8610 preflight 重跑命令（2026-12-26；本地只读，无 receipt）
+# 运行目录：phosh/gtk/gtk-10837/drafts/gtk-10837-rework-20261226/
+# 三份日志：preflight-mr.log / preflight-issue-comment.log / preflight-dedup.log
+
+## 1) MR 描述（preflight-mr.log）
+upstream-gate check --channel gitlab --kind mr --repo GNOME/gtk --issue 10837 \
+  --draft MR-DESC.md \
+  --placement "gtk/deprecated: 改动在 gtk/deprecated/gtkentrycompletion.c 的内部函数 _gtk_entry_completion_resize_popup" \
+  --motivation "GtkEntryCompletion 弹窗打开后每帧抖动（>10 匹配时行高在 22/26 px 间来回），修补后行高稳定不再重排" \
+  --reuse "沿用同一函数里已有的 tree_req（gtk_widget_get_preferred_size）测量，不新增状态/API" \
+  --env "libgtk-4 4.22.4 (Ubuntu 包与自建 4.22.4) 复现；4.18.5 亦复现；Wayland/Adwaita；GtkEntryCompletion 已弃用" \
+  --repro "Nautilus Ctrl+L 输入匹配 >10 条的前缀，或 issue #8610 的 ec_repro.py（rows>=11 时 8 秒内 ~413 次 popup 高度变化）" \
+  --changes "在 _gtk_entry_completion_resize_popup 里用 tree_req.height/matches 推导稳定行高，仅在 matches>0 且 tree_req.height>0 时生效" \
+  --files-changed 1 --files-changed-list files-changed.txt \
+  --reviewed-by xuqianhui --offline --no-receipt > preflight-mr.log 2>&1
+# rc=1  == gitlab/mr rc=1 (FAIL=3 WARN=5 SKIP=2) ==
+
+## 2) issue 评论（preflight-issue-comment.log）
+upstream-gate check --channel gitlab --kind reply --repo GNOME/gtk --issue 8610 \
+  --draft ISSUE-COMMENT.md \
+  --placement "issue #8610: 修正 issue 描述的附件违规与 AI 披露" \
+  --motivation "纠正附件违规（patch 不走 issue）并按 GTK AI 政策补披露" \
+  --reuse "不新增内容：仅指向已有 MR !10837" \
+  --reviewed-by xuqianhui --offline --no-receipt > preflight-issue-comment.log 2>&1
+# rc=1  == gitlab/reply rc=1 (FAIL=1 WARN=5 SKIP=3) ==
+
+## 3) dedup（preflight-dedup.log）
+upstream-gate dedup --forge gitlab --repo GNOME/gtk \
+  --keywords 'entrycompletion,resize_popup,GtkEntryCompletion popup' > preflight-dedup.log 2>&1
+# rc=2  stderr: glab api failed: {"error":"404 Not Found"}glab: HTTP 404
+
+## 4) dedup 失败原因只读核验（不改工具，仅记录）
+# glab api --help: "-f/--field ... Changes the default HTTP method to POST."
+# upstream-gate dedup 的 gitlab 分支调用 `glab api projects/<repo>/search -f ...`（无 -X GET）→ POST /search → 404。
+# 同端点只读 GET（直连 gitlab.gnome.org，不走代理）实测可返回 issue 8610：
+env -u https_proxy -u http_proxy -u HTTPS_PROXY -u HTTP_PROXY -u ALL_PROXY -u all_proxy \
+  glab api -X GET 'projects/665/search' -f scope=issues -f search=resize_popup -f per_page=5
+# 另：即使 dedup 成功，cmd_dedup 输出也无 files_fetched / pulls[].files[] ⇒ U20 仍 FAIL。

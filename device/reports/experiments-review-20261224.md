@@ -17,7 +17,7 @@
 
 1. **真机重测已完成**：pstore/battmgr rebase（t-20261224-b84322 done）；pstore 原 UEFI/GRUB 路径未复现/未证实。
 2. **调研已完成（待上游/后续实施）**：kexec 退出链 quiesce 方案（t-20261224-756996）；iio 25 s 超时归因已定位（t-20261224-b570a3）；libssc Message 130 解码与上游化建议（t-20261224-5b1709）。
-3. **上游待裁**：默认锁屏策略（留给 guido；本仓只列设想方案 `phosh/shell/drafts/phosh-2018-intent-20261224/lockscreen-policy-options.md`，t-20261224-a5be76）。
+3. **上游待裁**：默认锁屏策略（留给 guido；本仓只列设想方案 `phosh/shell/phosh-2018/drafts/phosh-2018-intent-20261224/lockscreen-policy-options.md`，t-20261224-a5be76）。
 4. **外发已清零（2026-12-24）**：phosh !2018 描述、hexagonrpc PR #31 comment、iio #378 固件补充已发并回读落账（`device/versions/upstream-gate/records.tsv`）；aw88461 v4 增量此前已发。
 5. **未上机 / 未证实**：hexagonrpc B variant（判定不上机）、kexec `rmmod` D 态、pstore 原 UEFI/GRUB 路径；listener 畸形 RPC（23/23 PASS）与 App 网格单枚隔离已完成（见 topic 报告），未证实的仅人眼/录屏与最终因果。
 

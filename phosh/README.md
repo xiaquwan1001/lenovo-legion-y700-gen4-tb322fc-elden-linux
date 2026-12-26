@@ -1,16 +1,23 @@
 # phosh/ — Phosh / Phoc / Stevia 桌面栈
 
-## 目录（按上游组件分子目录，2026-12-25 拆分）
+## 目录（按上游组件分子目录，2026-12-25 拆分；2026-12-26 组件内按 MR/任务收拢）
 
-- `shell/`：**phosh shell 本体**（含 gmobile / alpine 发行版补丁、greetd/会话备料、GTK4 移植）。
-- `phoc/`：**phoc 合成器**（旋转过渡 / 手势 / output-power / syncobj 等）。
-- `stevia/`：**stevia OSK**（分栏键盘、候选条、退格/滑动手势）。
-- `pms/`：**phosh-mobile-settings**（applications 面板、gcc-panels）。
-- `gtk/`：**GTK 工具包面**（GTK4 迁移 !10010、gdk nav 补丁、GTK/Qt 玩具客户端与 outreach）。
-- `ux/`：**跨组件交互与验证**（app-grid 抖动、a11y/atspi 探针、gesture/OSK 流程探针、
-  `wayland-protocols` navigation-intent 跨组件协议与上机验证）。
+- `shell/`：**phosh shell 本体**。主题内任务小节：`phosh-2005/`（!2005 power-mode 评审/合并）、
+  `phosh-2018/`（!2018 rotation suggestion claim/rework/#1165 测试方案）、`gmobile/`（gmobile 面板与 u1 面板备料）、
+  `alpine/`（Alpine 发行版修补）；其余 GTK4 !1563 / appmenu / reclaim / docked-osk / swipe-away 等留组件根。
+- `phoc/`：**phoc 合成器**。主题内任务小节：`phoc-838/`（MR !838 layout-transaction 拆分/rework + upstream draft）、
+  `edge-swipe/`（!829 edge swipe + 复现）、`rotation/`（旋转过渡动画 r113–r122）、`osk/`（输入法激活/弹出/键盘抓取/extkbd）；
+  其余 output-power / syncobj / touch-swipe / pointer-drag 等留组件根。
+- `stevia/`：**stevia OSK**。主题内任务小节：`stevia-350/`（!350 split two-thumb 键盘 r111–r117 + rework）；
+  formal IME 协议在 `ime/stevia-formal-ime/`（不属 phosh 组件）；其余 0.59/127/keypad/swipe 补丁留组件根。
+- `pms/`：**phosh-mobile-settings**。主题内任务小节：`pms-418/`（MR !418 rework/a11y 复核）、`pms-26/`（#26 applications 面板）；
+  gcc-panels T138 等留组件根。
+- `gtk/`：**GTK 工具包面**。主题内任务小节：`gtk-10837/`（entrycompletion 行高 MR !10837）、`gtk-10010/`（GTK4 迁移闸门 trace）、
+  `wayland-nav/`（gdk nav patch + 玩具客户端 + outreach）。
+- `ux/`：**跨组件交互与验证**。主题内任务小节：`nav-343/`（wayland-protocols #343 navigation-intent 全套）、
+  `app-grid-jitter/`（app-grid 抖动补丁与复验）；a11y/gesture/OSK 探针脚本留 `ux/scripts/`。
 
-每个组件内沿用 `patches/` `drafts/` `reports/` `scripts/`（按实际有内容建）。
+各组件内任务小节沿用 `patches/` `drafts/` `reports/` `scripts/`（按实际有内容建）；未归入小节的跨任务件留组件根同名目录。
 
 主题级共享件（不分组件）：
 
@@ -20,6 +27,9 @@
 - `drafts/external-drafts-20261220/`：跨组件外发批次（SENT + 各组件 receipt，拆开即断链）。
 - 传感器用户态（libssc / iio-sensor-proxy）上游件已迁 `sensors-userspace/`（不属桌面栈组件）。
 - `pitfalls/sessions/`：桌面栈踩坑条目（编号在主题级全局引用，不按组件拆）；`archive/`：归档；`versions/`：版本台账。
+
+**2026-12-26 删除（重复/过时，不再搬运）**
+- `phosh/reports/MOVED-TO-armlinux-phosh.md`：迁移期纯指针文档（迁移事实见 `git log` 与 `MIGRATED.md`）。
 
 ---
 

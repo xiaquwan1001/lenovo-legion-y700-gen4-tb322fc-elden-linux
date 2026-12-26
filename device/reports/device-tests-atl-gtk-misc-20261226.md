@@ -68,7 +68,7 @@
 - 库：`/usr/lib/aarch64-linux-gnu/libgtk-4.so.1 -> libgtk-4.so.1.2400.1`（13,880,240 B，2026-10-04）；导出 `gtk_entry_completion_*` 符号 **25** 个；`gtk_tree_view_column_cell_get_size` 导出 1；`_gtk_entry_completion_resize_popup` 不导出（内部符号，`nm -D` 0 命中——与 MR 改动落在内部函数一致）。
 - 复现/构建面：`/usr/include/gtk-4.0` 不存在；`pkg-config --exists gtk4` **rc=1**；`gtk4-demo`/`gtk4-demo-application`/`gtk4-widget-factory`/`gtk4-builder-tool`/`gtk4-encode-symbolic-svg` 全 **absent**；`/usr/bin` 下只有 `gtk4-update-icon-cache`/`gtk-update-icon-cache`。
 - 系统依赖：`phoc_n=1 phosh_n=1`（桌面合成器/壳跑在系统 GTK 上）；`toybox` 无（不相关）。
-- 本机（宿主）rework 状态（`phosh/gtk/reports/gtk-10837-rework-20261226.md` §3）：目标文件可编，但 `libgtk-4.so` 链接被环境 fontconfig 2.17.1（subproject pango 需 ≥2.19）挡住 ⇒ **没有任何已构建的 patched `libgtk-4.so`** 可部署。
+- 本机（宿主）rework 状态（`phosh/gtk/gtk-10837/reports/gtk-10837-rework-20261226.md` §3）：目标文件可编，但 `libgtk-4.so` 链接被环境 fontconfig 2.17.1（subproject pango 需 ≥2.19）挡住 ⇒ **没有任何已构建的 patched `libgtk-4.so`** 可部署。
 
 结论：**未上机 / 未证实**。原因按优先级：① 没有 patched `libgtk-4.so` 可部署（宿主链接被环境挡）；② 设备无 GTK dev 头/pkg-config/测试程序，无法在设备上构建「>10 匹配项 → 测弹窗行高抖动」的复现程序（且设备侧编译被纪律禁止）；③ 换系统 `libgtk-4.so.1` 会影响正在跑的 `phoc`/`phosh`，属核心库替换，不在本任务低风险范围。该 MR 的「25 px 稳定行高」行为真机/宿主运行时复现仍是**未证实**缺口（改动的上游数值口径也未获维护者确认）。
 

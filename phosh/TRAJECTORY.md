@@ -17,6 +17,8 @@
 4. **排障/投递自动化**：设备操作统一到 `device-ctl`，后续 `ux-capture`、`a11y-click` 等均接此入口。
 5. **仓库通用化与红线**：从大仓拆出通用仓后通用代码/文档不写产品/机型特例；历史 reports 与设备侧安装名保持原样。
 
+- **组件内任务收拢（2026-12-26）**：各组件按 MR/任务建小节（shell `phosh-2005/phosh-2018/gmobile/alpine`、phoc `phoc-838/edge-swipe/rotation/osk`、stevia `stevia-350`、pms `pms-418/pms-26`、gtk `gtk-10837/gtk-10010/wayland-nav`、ux `nav-343/app-grid-jitter`）；主题级 `reports/artifacts`、`scripts/`、`drafts/external-drafts-20261220`、`pitfalls/`、`archive/` 未动。
+
 ## 3. 判据与红线
 
 - 通用代码/文档不写产品/机型特例。

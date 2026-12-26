@@ -23,10 +23,10 @@ DEBVER=${DEBVER:-0.58.0-1}
 SUITE=${SUITE:-sid}
 REPO=$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 # 补丁源：单个 .patch 或一个系列目录（按文件名序全套）。phosh !2005 现形（原单枚
-# 0001-monitor-keep-power-save-state-consistent.patch 已不在）：phosh/shell/drafts/phosh-2005-review-20261218/
+# 0001-monitor-keep-power-save-state-consistent.patch 已不在）：phosh/shell/phosh-2005/drafts/phosh-2005-review-20261218/
 # 2026-12-23 已合入 upstream main（75412416），但 Debian sid 0.59.0 未含；
-# 本地补丁保留到 phosh>=0.60 退役（见 phosh/shell/reports/phosh-2005-merged-20261223.md）。
-PATCH=${PATCH:-$REPO/phosh/shell/drafts/phosh-2005-review-20261218}
+# 本地补丁保留到 phosh>=0.60 退役（见 phosh/shell/phosh-2005/reports/phosh-2005-merged-20261223.md）。
+PATCH=${PATCH:-$REPO/phosh/shell/phosh-2005/drafts/phosh-2005-review-20261218}
 STAMP=$(date +%Y%m%d)
 OUT=$REPO/device/out/phosh-arm64-$STAMP
 WORK=$REPO/kernel/cache/build/phosh-src-$VER

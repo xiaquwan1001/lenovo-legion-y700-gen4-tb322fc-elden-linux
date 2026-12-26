@@ -4,7 +4,7 @@
 > 阴性对照全部在仓外临时目录（`/tmp/atl-review-neg` 本仓 `git clone --no-hardlinks` 副本 + `/tmp/gatecheck`
 > mock 目录）完成；唯一落盘文件 = 本报告。所有外部命令套 `timeout -k`。
 > 复核对象 = `git diff`（`atl/` 12 文件 + 新增 `atl/webview/reports/atl-p2-fixes-20261222.md`；
-> 工作区另有 `phosh/drafts/pms-applications-panel-26/SENT.md` 与 `phosh/pms/reports/pms-mr418-tyrylu-a11y-20261221.md`
+> 工作区另有 `phosh/drafts/pms-applications-panel-26/SENT.md` 与 `phosh/pms/pms-418/reports/pms-mr418-tyrylu-a11y-20261221.md`
 > 属另一工单，已核对与本轮无关、未判为本工单问题）。
 
 ## 结论

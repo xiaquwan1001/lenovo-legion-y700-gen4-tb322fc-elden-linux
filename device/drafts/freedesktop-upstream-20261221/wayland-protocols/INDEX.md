@@ -5,7 +5,7 @@
 - 上游仓库：<https://gitlab.freedesktop.org/wayland/wayland-protocols>（project id `2891`，默认分支 `main`）。
 - `main` HEAD：`18c75ca1ac8e`（2026-12-10，`ext-background-effect: clarify capabilities event semantics`）——与本地分支基线一致。
 - 本地分支：`~/src/wp-minimal-draft` 的 `draft-xx-navigation-intent-minimal` = `71f7797`（基 `18c75ca`），3 文件、+191 行：
-  - `experimental/xx-navigation-intent/xx-navigation-intent-v1.xml`（sha256 `1a76a77b6661a5c9e34511e71f02f2b426734a8c6b5d492e98a40d620869fba5`，与 `phosh/ux/drafts/wayland-navigation-intent-20261129/draft-20261219/xx-navigation-intent-v1.xml` 逐字节一致）
+  - `experimental/xx-navigation-intent/xx-navigation-intent-v1.xml`（sha256 `1a76a77b6661a5c9e34511e71f02f2b426734a8c6b5d492e98a40d620869fba5`，与 `phosh/ux/nav-343/drafts/wayland-navigation-intent-20261129/draft-20261219/xx-navigation-intent-v1.xml` 逐字节一致）
   - `experimental/xx-navigation-intent/README`（`Maintainers:` 行）
   - `meson.build`（`experimental_protocols` 加 `'xx-navigation-intent': {'v1': []},` 一行）
 - issue **#343**：`opened`，`user_notes_count=21`，`updated_at=2026-12-20T11:45:35.886Z`；最新 note = `xuqianhui` `3869271`（2026-12-20T11:45:35.853Z），**已把本包同一补丁作为附件贴进 #343**（upload id `d3daba532f57e87b1c7615366b13e55b`），并问「direction wanted / experimental+xx_ 是否合适」。
@@ -31,7 +31,7 @@
 
 ## 已有验证读数（历史实测，本轮未重跑，不伪造）
 
-- `wayland-scanner 1.26.0 --strict` 五模式（client-header / server-header / private-code / public-code / enum-header）对 `xx-navigation-intent-v1.xml`：**5/5 rc=0、stderr 0 B**（`phosh/ux/reports/wayland-343-scanner-upgrade-20261220.md` §2；产物 `device/out/wayland-343-20261219-1.25/`）。
+- `wayland-scanner 1.26.0 --strict` 五模式（client-header / server-header / private-code / public-code / enum-header）对 `xx-navigation-intent-v1.xml`：**5/5 rc=0、stderr 0 B**（`phosh/ux/nav-343/reports/wayland-343-scanner-upgrade-20261220.md` §2；产物 `device/out/wayland-343-20261219-1.25/`）。
 - 上游单协议等价 build 检查（pedantic C99 / C++，`-Werror`）：两份 XML 均 rc=0（同上报告 §3.3）。
 - 未做：整棵 wayland-protocols `meson -Dtests=true`（需要把协议进树；12-20 报告已记为诚实边界）。
 
@@ -46,9 +46,9 @@
 
 ## 证据指针
 
-- `phosh/ux/reports/wayland-343-draft-mr-prep-20261219.md`
-- `phosh/ux/reports/wayland-343-scanner-upgrade-20261220.md`
-- `phosh/ux/reports/nav-intent-community-scan-20261219.md`（§1.1 撞车核查：wp 无同题）
+- `phosh/ux/nav-343/reports/wayland-343-draft-mr-prep-20261219.md`
+- `phosh/ux/nav-343/reports/wayland-343-scanner-upgrade-20261220.md`
+- `phosh/ux/nav-343/reports/nav-intent-community-scan-20261219.md`（§1.1 撞车核查：wp 无同题）
 - `device/reports/upstream-guidog-feedback-20261220.md`（#343 note `3869271` 记录）
 - `phosh/patches/wayland-343-minimal-mr-20261220/`（补丁、MR 文本、receipt）
 - `device/out/wayland-343-20261219-1.25/`（1.26.0 scanner 产物/日志）

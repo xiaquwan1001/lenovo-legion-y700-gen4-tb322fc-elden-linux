@@ -1,0 +1,53 @@
+# upstream-gate preflight rerun after device-test backfill (2026-12-26T04:27:18Z)
+# cwd: phosh/stevia/stevia-350/drafts/stevia-350-rework-20261226
+
+## MR description
+[PASS] U14 World/Phosh/stevia 不在拒绝名单
+[PASS] U1 落点已声明：stevia osk-widget: layout geometry belongs to the layout data/OSK widget, no new GSettings
+[PASS] U2 动机已声明：wide (two thumb) layouts make thumb typing reachable on phones (closes #72)
+[PASS] U3 复用了：PosOskKey expand (src/pos-osk-key.c), row expansion in parse_rows (src/pos-osk-widget.c), layout me…
+[PASS] U4 查重命中 6 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/350
+[PASS] U5 先问证据：https://gitlab.gnome.org/World/Phosh/stevia/-/issues/72
+[PASS] U6 通道可用（非归档、对应入口开启）
+[PASS] U7 长度/噪声通过（22 行 / 1189 字符）
+[PASS] U8 证据锚点：register/hex，url，real-device
+[PASS] U9 已含披露（Assisted-by 或仓允许的披露形态）
+[PASS] U10 含 Signed-off-by
+[PASS] U10 已关联 issue #350
+[PASS] U11 单主题
+[WARN] U11 files-changed=11 > 10
+[PASS] U12 近期频率正常（prs_24h=0 comments_24h=0 merged_total=1）
+[PASS] U13 该 kind 不需要回帖风格后端
+[PASS] U15 人工核对：Qianhui Xu
+[PASS] U16 环境已声明：stevia main ec0d0a7, Debian sid aarch64 cross sysroot, qemu-aarch64, GTK 3.24, meson 1.10
+[PASS] U17 feature/回帖不强制最小复现
+[PASS] U26 无因果归因措辞
+[PASS] U18 改动面已声明：osk-widget: spacer key use + declared layout width; us-split.json regular wide layout; su…
+[PASS] U19 该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）
+== gitlab/mr rc=0 (FAIL=0 WARN=1 SKIP=0) ==
+rc=0
+
+## Reply
+[PASS] U14 World/Phosh/stevia 不在拒绝名单
+[PASS] U1 落点已声明：stevia osk-widget: layout geometry belongs to the layout data/OSK widget, no new GSettings
+[PASS] U2 动机已声明：wide (two thumb) layouts make thumb typing reachable on phones; this rework answers the review to k…
+[PASS] U3 复用了：PosOskKey expand (src/pos-osk-key.c), row expansion in parse_rows (src/pos-osk-widget.c), layout me…
+[PASS] U4 查重命中 6 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/350
+[PASS] U5 非新功能，不要求先问
+[PASS] U6 通道可用（非归档、对应入口开启）
+[WARN] U7 长度：22 行 > 软线 12（同仓 merged 常态很短）
+[PASS] U8 证据锚点：test-count，register/hex，real-device
+[PASS] U9 已含披露（Assisted-by 或仓允许的披露形态）
+[WARN] U10 未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）
+[PASS] U10 已关联 issue #350
+[PASS] U11 单主题
+[PASS] U12 近期频率正常（prs_24h=0 comments_24h=0 merged_total=1）
+[SKIP] U13 后端缺失：/home/xuqianhui/y700-elden/scripts/mail-style-audit.py
+[PASS] U15 人工核对：Qianhui Xu
+[PASS] U16 回帖不要求环境段（引用原线程环境即可）
+[PASS] U17 feature/回帖不强制最小复现
+[PASS] U26 无因果归因措辞
+[PASS] U19 该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）
+[PASS] U21 回帖文本 lint 通过
+== gitlab/reply rc=0 (FAIL=0 WARN=2 SKIP=1) ==
+rc=0
