@@ -3,7 +3,7 @@ name: "upstream-pr-etiquette"
 description: "向 World/Phosh/*（phosh/phoc/p-m-s/stevia/gmobile）提 issue/MR 前的投前自查：落点、长度硬线、AI 腔口径与评审回复分类。"
 version: 2
 created: "2026-11-30"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 ## When to Use
 准备向 `gitlab.gnome.org/World/Phosh/*`（phosh / phoc / phosh-mobile-settings / stevia / gmobile）、
@@ -21,7 +21,7 @@ updated: "2026-12-25"
 
 ## Procedure
 
-### 1. 投前 5 问（答案写进 issue/MR 首段，不是写在心里）
+### 1. 投前 6 问（答案写进 issue/MR 首段，不是写在心里）
 1. **落点**：这块属于哪个组件/哪一层？（shell / phoc / p-m-s / gmobile / iio-sensor-proxy / hwdb / 内核驱动 / 协议层）
    - distro/机型定制、开关、面板类 → 默认 **p-m-s**（`phosh!2013`、`phosh!1614` 两次原话）。
    - 设备数据（cutout/面板/触觉/传感器标定）→ 默认 **gmobile**（`phoc!562`「Let's indeed move this to gmobile」）。
@@ -31,6 +31,7 @@ updated: "2026-12-25"
 3. **复用了什么**：列出仓内已有 API/manager/基类（文件名:行）；`grep` 过再写（`phosh!1963` 连问 5 次「Why can't you use…」）。
 4. **长度**：描述 ≤ **1200 字符 / 30 行**（同仓 merged 中位 95–189 字符；我们历史 883–3934）。
 5. **人工过一遍**：逐字读，删掉营销句、自造术语、四级标题模板（`## Problem/## Root cause/...`）。
+6. **MR 需要拆分干净主题**：一个 MR 只做一件事；无关缩进/空白/格式/类型/reflow 改动一律回退，行为改动与机械重构/prep 分 MR（或至少分独立 commit）；CI 的 allow_failure 不得当绿。维护者原话见 `phoc!838` note 2976364/2976365（"unrelated indent changes" / "make the MR really about one thing only"）与 `phosh!2005` note 2969347/2969348。
 
 ### 1.6 投前查重（**硬门，2026-12-01 加；不跑必重工**）
 
@@ -117,3 +118,4 @@ live in <Y> (e.g. p-m-s / gmobile / protocol layer)?  If yes, I'd put it in <具
 3. 新功能类：issue 已存在且含 §2 三句式（贴链接进 MR 描述）。
 4. `device/drafts/upstream/review-log.md` 对最近一次回帖有对应行。
 5. 统一门禁：`upstream-gate check ...` rc=0（receipt 落 `~/.pi/agent/state/upstream-gate/receipts/`）。
+6. 干净主题自查：MR diff 无无关缩进/格式/类型/reflow churn，单主题（行为改动与机械重构已拆 commit/MR）；`--files-changed` / `--topic-count=1` 与实际 diff 一致。
