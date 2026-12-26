@@ -1,0 +1,20 @@
+# Android ZUXOS 首启夹具逐屏检查点表（草案 §6.2/§9/§11；锚点为候选，--collect 首轮采样后回填）
+# 字段：id kind phase screen anchor_re tap_re next_anchor_re action expect_focus_re expect_xml_re expect_setting expect_prop params notes
+# 约定：'-' = 不适用；expect_setting/expect_prop 多个用 ';' 分隔的 key=value；params 用 ';' 分隔 key=value
+id	kind	phase	screen	anchor_re	tap_re	next_anchor_re	action	expect_focus_re	expect_xml_re	expect_setting	expect_prop	params	notes
+A	identity	run	identity_assert	-	-	-	identity_assert	-	-	-	sys.boot_completed=1;ro.boot.slot_suffix=_a;ro.build.fingerprint=Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys;ro.debuggable=0;ro.force.debuggable=0;ro.adb.secure=1;ro.boot.veritymode=disabled;getenforce=Enforcing;shell_uid=2000	-	§6.2 组A 身份断言：任一不符 rc=4 STOP
+S1a	step	run	language_select	欢迎|Welcome|选择语言|Select language|开始|Start	简体中文	开始|Start|下一步|Next	start	-	-	-	-	-	选简体中文；已默认则跳过点按（tap optional）
+S1b	step	run	welcome_start	欢迎|Welcome|开始|Start|选择语言|Select language|设置向导	开始|Start|下一步|Next	选择 WLAN|选择 Wi-Fi|连接 WLAN|WLAN|跳过|Skip|暂不连接	tap	-	-	-	-	-	点开始/下一步进 Wi-Fi 屏
+N2	negative	run	blank_tap	选择 WLAN|跳过|Skip|暂不连接|WLAN|Wi-Fi	-	-	negative_blank_tap	-	-	-	-	diff_max=0.001	阴性 N2：点 clickable=false 空白点，期望画面/焦点不变
+N3	negative	run	wait_no_input	选择 WLAN|跳过|Skip|暂不连接|WLAN|Wi-Fi	-	-	negative_wait_no_input	-	-	-	-	wait=15	阴性 N3：Wi-Fi 屏零输入停留 ≥15 s 不前进
+S2	step	run	wifi_skip	选择 WLAN|选择 Wi-Fi|WLAN|Wi‑Fi|Wi-Fi|跳过|Skip|暂不连接|下一步	跳过|Skip|暂不连接	同意|接受|Agree|Accept|用户协议|隐私|继续|Next	tap	-	-	-	-	-	D5 默认跳过 Wi-Fi（不输口令不改网络）；无跳过节点⇒STOP
+S3	step	run	protocol	同意|接受|Agree|Accept|用户协议|隐私|继续|Next	同意|接受|Agree|Accept|继续|Next	跳过|Skip|暂不登录|以后再说|登录|账号|完成|Finish|进入桌面|开始使用	tap_until	-	-	-	-	max_taps=3	用户协议/隐私可能多屏：连点至下一屏
+S4	step	run	login_skip	跳过|Skip|暂不登录|以后再说|登录|账号	跳过|Skip|暂不登录|以后再说	完成|Finish|进入桌面|开始使用|完成设置	tap	-	-	-	-	-	账号/登录屏默认跳过；强制登录无跳过⇒STOP
+S5	step	run	finish	完成|Finish|进入桌面|开始使用|完成设置	^完成$|^Finish$|^进入桌面$|^开始使用$	-	tap_then_home	launcher|Launcher	-	global/device_provisioned=1;secure/user_setup_complete=1	-	-	点完成 + KEYCODE_HOME；断言桌面焦点与 provisioned/setup_complete
+S6	step	run	desktop	设置|Settings|图库|Gallery|浏览器|Browser	-	-	desktop_swipe_assert	launcher|Launcher	-	-	-	swipe=50,50,25,50,300;diff_min=0.0001;launcher_pkg=com.android.launcher3	桌面存活 + 一次 swipe 翻页帧差（阈值首轮标定）
+S7a	step	run	settings_launch	设置|Settings|图库|Gallery|浏览器|Browser	设置|Settings	关于平板|关于本机|网络与互联网|显示|应用	tap	com\.android\.settings	-	-	-	-	桌面点设置 app 启动（L0 语义层）
+S7b	step	run	settings_item	关于平板|关于本机|网络与互联网|显示|应用	显示|网络与互联网|通知|电池	-	tap_then_back	com\.android\.settings	-	-	-	-	点一个设置项再 KEYCODE_BACK 返回列表
+S8	step	run	about	关于平板|关于本机|网络与互联网|显示|应用	关于平板|关于本机	版本号|型号|Android 版本|关于平板|关于本机	tap	com\.android\.settings	ZUXOS_1\.5\.10\.259_260611_PRC	-	-	-	关于本机：XML 文本含 ZUXOS 指纹串
+S9	step	run	dev_options	关于平板|关于本机|版本号|设置	-	-	open_dev_options	com\.android\.settings	-	-	-	settle=5;crash_scan=1	12-25 开发人员选项崩溃回归：am start + ≥5 s 复查 + crash 增量断言；命中⇒rc=7 STOP
+R1	restore	run	cleanup_readback	-	-	-	cleanup_readback	-	-	-	-	allowed=global/device_provisioned:0->1;secure/user_setup_complete:0->1	设备侧残留清理与读回：window_dump.xml 不存在、/data/local/tmp 无新增、settings 无非预期 delta
+R2	restore	post	post_compare	-	-	-	compare_pre_post	-	-	-	-	uname_re=vk212;uname_re2=g0c176e8fd5eb;qbootctl_re=_b;boot_b_sha_prefix=d7265948;boot_b_sha_suffix=e46b41;misc_head4k_sha_prefix=ad7facb2	post 与 pre 逐项比对（linux17 头 16MiB sha 与 pre 相等）
