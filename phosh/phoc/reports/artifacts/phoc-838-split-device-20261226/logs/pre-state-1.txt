@@ -1,0 +1,25 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=1324812）
+sha_phoc=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 /usr/bin/phoc
+sha_dpkg=
+sha256sum: /usr/bin/phoc.dpkg-dist: 没有那个文件或目录
+ls: 无法访问 '/usr/bin/phoc.dpkg-dist': 没有那个文件或目录
+ls: 无法访问 '/root/phoc-*': 没有那个文件或目录
+-rwxr-xr-x 1 root root 1775992 11月15日 16:25 /usr/bin/phoc
+divert:
+hold:
+iio-sensor-proxy
+libssc-bin
+libssc2
+greetd=active
+0
+phoc=1 phosh=1
+cores=0
+ls: 无法访问 '/var/lib/coredump/': 没有那个文件或目录
+to=0
+asrt=0
+ab=251
+hc=0
+rec=0
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+1587.61

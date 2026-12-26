@@ -1,0 +1,48 @@
+tag=osk-A
+date=2026-12-26 10:25:59 +0800
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2296.19
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80  /usr/bin/phoc
+greetd=active
+failed=0
+phoc=1
+phosh=1
+hc=0
+rec=0
+gres=0
+to=0
+ab=640
+asrt=0
+cores=0
+transform=normal
+drift=1798249663.501462
+ROTREQ 0 90 pre_mono=2297.459880 post_mono=2297.489141 pre_wall=1798251960.961342 post_wall=1798251960.990605 rc=0 out='' err=''
+ROTREQ 1 270 pre_mono=2300.989272 post_mono=2301.015458 pre_wall=1798251964.490735 post_wall=1798251964.516920 rc=0 out='' err=''
+ROTREQ 2 normal pre_mono=2304.515609 post_mono=2304.543048 pre_wall=1798251968.017079 post_wall=1798251968.044511 rc=0 out='' err=''
+ROTREQ 3 90 pre_mono=2308.043134 post_mono=2308.076361 pre_wall=1798251971.544597 post_wall=1798251971.577824 rc=0 out='' err=''
+ROTREQ 4 normal pre_mono=2311.576518 post_mono=2311.609589 pre_wall=1798251975.077981 post_wall=1798251975.111052 rc=0 out='' err=''
+ROTREQ 5 180 pre_mono=2315.109700 post_mono=2315.136767 pre_wall=1798251978.611163 post_wall=1798251978.638230 rc=0 out='' err=''
+ROTREQ 6 normal pre_mono=2318.636853 post_mono=2318.670115 pre_wall=1798251982.138317 post_wall=1798251982.171578 rc=0 out='' err=''
+ROTREQ 7 270 pre_mono=2322.170228 post_mono=2322.198414 pre_wall=1798251985.671692 post_wall=1798251985.699876 rc=0 out='' err=''
+ROTREQ 8 90 pre_mono=2325.698551 post_mono=2325.719474 pre_wall=1798251989.200019 post_wall=1798251989.220937 rc=0 out='' err=''
+ROTREQ 9 180 pre_mono=2329.219592 post_mono=2329.251722 pre_wall=1798251992.721055 post_wall=1798251992.753185 rc=0 out='' err=''
+ROTREQ 10 normal pre_mono=2332.751833 post_mono=2332.780537 pre_wall=1798251996.253297 post_wall=1798251996.282000 rc=0 out='' err=''
+PHASE start_mono=2297.459876 end_mono=2337.280706
+tag=osk-A-after
+date=2026-12-26 10:26:42 +0800
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2339.33
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80  /usr/bin/phoc
+greetd=active
+failed=0
+phoc=1
+phosh=1
+hc=0
+rec=0
+gres=0
+to=3
+ab=640
+asrt=0
+cores=0
+transform=normal
+drift=1798249663.501462

@@ -1,0 +1,40 @@
+[ 2948.721685] [ T143392] servicemanager: Notifying media.codeclist.generator they don't (previously: do) have clients when we now have no record of a client
+[ 2948.721725] [ T143619] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
+[ 2948.721737] [ T143619] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+[ 2948.721866] [ T143392] servicemanager: Caller(pid=634,uid=1013,sid=u:r:droidloom_unconfined:s0) Unregistering media.codeclist.generator
+[ 2948.721881] [ T143392] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ff05e7a29c90) with descriptor: '(not cached)'
+[ 2953.827301] [ T143517] apexd: Failed to open device-mapper: No such file or directory
+[ 2953.827512] [ T143517] apexd: DM_LIST_DEVICES failed: Bad file descriptor
+[ 2953.827529] [ T143517] apexd: Failed to fetch dm devices
+[ 2953.827637] [ T143517] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[ 2953.827949] [ T143392] servicemanager: Caller(pid=157,uid=0,sid=u:r:droidloom_unconfined:s0) Unregistering apexservice
+[ 2953.827986] [ T143392] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400ff05e7a102d0) with descriptor: '(not cached)'
+[ 2953.828185] [ T143517] libbinder.AidlLazyServiceRegistrar: Unregistered all clients and exiting
+[ 2955.641371] [ T143107] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_276/cgroup.kill: No such file or directory
+[ 2956.953770] [ T144135] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2956.953777] [ T144135] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2956.966910] [ T143392] servicemanager: Caller(pid=270,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[ 2956.967208] [ T143392] servicemanager: Caller(pid=270,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[ 2956.967397] [ T143392] servicemanager: Caller(pid=270,uid=1000,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[ 2956.979385] [ T143392] servicemanager: Caller(pid=394,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[ 2956.979503] [ T143392] servicemanager: Caller(pid=394,uid=1000,sid=u:r:droidloom_unconfined:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[ 2956.979668] [ T143392] servicemanager: Caller(pid=394,uid=1000,sid=u:r:droidloom_unconfined:s0) Found mapper/minigbm in device VINTF manifest.
+[ 2957.619732] [ T144052] healthd: battery l=91 v=4271 t=36.1 h=2 st=2 c=-1167000 fc=6842000 cc=251 chg=u
+[ 2960.710565] [ T144052] healthd: battery l=91 v=4280 t=35.9 h=2 st=2 c=-888000 fc=6842000 cc=251 chg=u
+[ 2964.008949] [ T146308] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2964.008956] [ T146308] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2967.544629] [ T146619] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2967.544652] [ T146619] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2969.969616] [ T144052] healthd: battery l=91 v=4277 t=36.1 h=2 st=2 c=-912000 fc=6842000 cc=251 chg=u
+[ 2971.097536] [ T146742] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2971.097543] [ T146742] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2981.665956] [ T146874] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2981.665963] [ T146874] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2988.702173] [ T147148] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2988.702179] [ T147148] receive SurfaceFlinger request: peer closed the protocol connection
+

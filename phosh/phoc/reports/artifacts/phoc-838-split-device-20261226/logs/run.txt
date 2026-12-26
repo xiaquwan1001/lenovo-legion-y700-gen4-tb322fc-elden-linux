@@ -1,0 +1,492 @@
+uploaded device scripts -> /tmp/r126-*.sh
+== pre snapshot
+== stock /usr/bin/phoc backup
+[lock] acquired（1 pid=1361069）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/backup/stock-phoc-0f2b6bd8 sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 size=1775992
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/backup/stock-phoc-0f2b6bd8
+== device-side copy /root/phoc-r126-backup-stock
+[lock] acquired（1 pid=1361108）
+put: /root/phoc-r126-backup-stock sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 size=1775992
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /root/phoc-r126-backup-stock
+== dirs before
+总计 12
+drwxr-xr-x  3 root root 4096 12月22日 12:37 .
+drwxr-xr-x 18 root root 4096 12月19日 19:08 ..
+drwxrwxr-x  6 1000 1000 4096 12月22日 11:14 atl-arm64
+-rwxr-xr-x 1 root root 1775992 12月26日 10:19 /root/phoc-r126-backup-stock
+-rwxr-xr-x 1 root root 1228 12月26日 10:19 /tmp/r126-gsettings.sh
+-rwxr-xr-x 1 root root  378 12月26日 10:19 /tmp/r126-restart-greetd.sh
+-rwxr-xr-x 1 root root  280 12月26日 10:19 /tmp/r126-rotate.sh
+-rwxr-xr-x 1 root root 2033 12月26日 10:19 /tmp/r126-state.sh
+uploaded device scripts -> /tmp/r126-*.sh
+== upload install script + 0001 binary + libwlroots
+[lock] acquired（1 pid=1361538）
+put: /tmp/r126-install.sh sha=957c162143c92794c2c2f6d2afc2a89f7c708db5bd86baa147058f2adc63ec18 size=4350
+[lock] acquired（1 pid=1361597）
+put: /tmp/r126-phoc sha=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80 size=838904
+[lock] acquired（1 pid=1361647）
+put: /tmp/r126-libwlroots-0.20.so sha=c2fecbd7eb2a44511d8bb860f42f36ca39f3201e1d59d43b2e91b64d21f1ff12 size=1516232
+9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80  /tmp/r126-phoc
+c2fecbd7eb2a44511d8bb860f42f36ca39f3201e1d59d43b2e91b64d21f1ff12  /tmp/r126-libwlroots-0.20.so
+957c162143c92794c2c2f6d2afc2a89f7c708db5bd86baa147058f2adc63ec18  /tmp/r126-install.sh
+== install 0001 (divert + hold + /opt/elden-phoc-059)
+[lock] acquired（1 pid=1361736）
+正在添加 通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移
+== 现状
+    /usr/bin/phoc = 9db962563ccb5030 (838904 B)
+    /usr/bin/phoc.dpkg-dist = 0f2b6bd8f4627663 (1775992 B)
+    /opt/elden-phoc-059/libwlroots-0.20.so = c2fecbd7eb2a4451 (1516232 B)
+    divert: 在位
+    hold: 在位
+    RUNPATH: (无 patchelf)
+    补丁标记 phoc-gesture-edge-swipe: 缺失
+    补丁标记 linux_drm_syncobj: 缺失
+    补丁标记 input_popup: 缺失
+    补丁标记 edge_swipe: 缺失
+== 完成。重启会话生效：systemctl restart greetd
+== restart greetd
+[lock] acquired（1 pid=1361753）
+greetd=activating
+phoc=0 phosh=0
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+failed=0
+== snapshot after deploy-0001
+tag=deploy-0001
+date=2026-12-26 10:19:37
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=1914.37
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+size_phoc=838904
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=activating
+failed=0
+phoc=0
+phosh=0
+core=0
+hc=0
+rec=0
+gres=0
+to=0
+asrt=0
+crit=0
+ab=251
+transform=
+uploaded device scripts -> /tmp/r126-*.sh
+== backup device gschema (host + device)
+[lock] acquired（1 pid=1367180）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/backup/mobi.phosh.phoc.gschema.xml.orig sha=5bbd6e52b3574ac208983accec050c636ba3bd84e737ef21b84d2116efeaae7b size=1394
+[lock] acquired（1 pid=1367211）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/backup/gschemas.compiled.orig sha=7dbf4e55f94d5ccb5bb346b6db7e102bb0a5cc497daf760ace2b06bbfff432b7 size=137230
+[lock] acquired（1 pid=1367245）
+== deploy main gschema (adds hide-cursor-timeout default 0) + compile
+[lock] acquired（1 pid=1367268）
+put: /tmp/r126-schema.xml sha=cffa0025f5a6ed20587c684743d9cbbadb3c78c4d335dd0356a3d3c238ce9eef size=1654
+[lock] acquired（1 pid=1367454）
+compile_rc=0
+focus-frame hide-cursor-timeout 
+uploaded device scripts -> /tmp/r126-*.sh
+== gsettings original (save to device /tmp/r126-gs-orig)
+[lock] acquired（1 pid=1370275）
+put: /home/xuqianhui1001/bright-r126.png sha=ccb734a0070c64e10ad31681a418f3ca1098a5f3904d618f3e60b32f5fbb645e size=26135
+== set bright wallpaper
+set uri=file:///home/xuqianhui1001/bright-r126.png
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+transform=270,
+== transform normal + restart greetd
+[lock] acquired（1 pid=1370563）
+[lock] acquired（1 pid=1370589）
+greetd=active
+phoc=1 phosh=1
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+failed=0
+tag=env-bright
+date=2026-12-26 10:21:34
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2030.99
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+size_phoc=838904
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=0
+asrt=0
+crit=0
+ab=640
+transform=normal,
+uploaded device scripts -> /tmp/r126-*.sh
+== upload probe + driver
+[lock] acquired（1 pid=1371773）
+put: /tmp/r126-bin/wlr-cap-timeline sha=92299d601edaf45fbea619bf5ec467e91b48d884c9cde1441bef7883e5d544aa size=73424
+[lock] acquired（1 pid=1371827）
+put: /tmp/r126-bin/device_run_phase.py sha=531b53bdb6c2c0830b61d40cf2f12f871daf1fb9660c89056720d6e6c9d437b8 size=5338
+== run 11-rotation phase A (probe+driver)
+[lock] acquired（1 pid=1371903）
+== fetch data/A
+[lock] acquired（1 pid=1375118）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/driver.log sha=eb319e039075c689abcfddc34a5f49cdbc73a893668884478893e9e15b596b7f size=2150
+[lock] acquired（1 pid=1375150）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/frames.log sha=d0c0edfd7ed59519db6d04a8cdaa0579669584e189902bb25fd66b15b4574738 size=231077
+[lock] acquired（1 pid=1375181）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/frames.fp sha=0e6e8817c8db5e5fa99e1814cd9355f10566f98ec3d41280940cd109d501a2f9 size=8205312
+[lock] acquired（1 pid=1375212）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/journal-phoc-window.txt sha=ac90b461ca35fc4d61b67baa3f522199db9cc354e02da930e8b0547f477f62f8 size=3190
+[lock] acquired（1 pid=1375243）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/dmesg-tail.txt sha=5c2ed579d56535a6d07edf26116246463ce6546c46352812193beca6964666d2 size=3883
+== snapshot after phase A
+tag=phase-A
+date=2026-12-26 10:22:29
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2086.20
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+size_phoc=838904
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=0
+asrt=0
+crit=0
+ab=640
+transform=normal,
+uploaded device scripts -> /tmp/r126-*.sh
+== osk phase A: launch foot + show OSK, then 11 rotations with probe
+[lock] acquired（1 pid=1381734）
+  76327 foot
+  84776 foot
+[lock] acquired（1 pid=1382261）
+com.appshub.bettbox: Bettbox
+foot: foot
+== tap center logical (297,300) to focus foot / raise OSK
+[lock] acquired（1 pid=1382284）
+[lock] acquired（1 pid=1382416）
+grabbed: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A-pretap.png (137980 bytes)
+[lock] acquired（1 pid=1382466）
+1
+== run osk-A (probe+driver 11 rotations with foot/OSK up)
+[lock] acquired（1 pid=1382494）
+== fetch data/A
+[lock] acquired（1 pid=1385135）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/driver.log sha=b2ebda6536e435ddc2a3a57679cbb1ba2d99c26e8f920bd7daa88d4293de33b8 size=2158
+[lock] acquired（1 pid=1385167）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/frames.log sha=923d31e725e3e8b7144e2d79368241baa0fa035c0a21f389eda85a64d3dbeb33 size=210569
+[lock] acquired（1 pid=1385198）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/frames.fp sha=18f2407db6667c47813561f8c10dfb2765142fb00c2bc0b0f8eea69428dbd884 size=7480320
+[lock] acquired（1 pid=1385233）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/journal-phoc-window.txt sha=399671db0bde175a8e72e6579ef8b6c288f8fd7f3bece9e27f7d12015ea322e2 size=3190
+[lock] acquired（1 pid=1385264）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A/dmesg-tail.txt sha=c9784af5c62ace1e0fceac2d857721ba010871ac4fbf77f6402789d2fd1e8f0f size=3271
+[lock] acquired（1 pid=1385296）
+grabbed: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A-post.png (129079 bytes)
+[lock] acquired（1 pid=1385341）
+0
+tag=osk-A
+date=2026-12-26 10:24:39
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2215.50
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+size_phoc=838904
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=0
+asrt=0
+crit=0
+ab=640
+transform=normal,
+uploaded device scripts -> /tmp/r126-*.sh
+== osk phase osk-A: foot + OSK must already be visible; 11 rotations with probe
+[lock] acquired（1 pid=1392925）
+  88440 foot
+com.appshub.bettbox: Bettbox
+foot: foot
+[lock] acquired（1 pid=1392988）
+grabbed: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A-pretap.png (186377 bytes)
+== run osk-A (probe+driver 11 rotations with foot/OSK up)
+[lock] acquired（1 pid=1393023）
+== fetch data/osk-A
+[lock] acquired（1 pid=1395930）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A/driver.log sha=96f5b47e40d4ec36bff92168b10d08fd141653287d3420a091993ae3124154b8 size=2158
+[lock] acquired（1 pid=1395972）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A/frames.log sha=b57f2a0afed50938117632d78709bd7330738c9ed6895101e0d92cf2e7e4170e size=197739
+[lock] acquired（1 pid=1396009）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A/frames.fp sha=bdf3fe6b880161d3b1b6e77ffb40b046434e59e73780b97dde40df9726caf78b size=7120896
+[lock] acquired（1 pid=1396050）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A/journal-phoc-window.txt sha=011c35e4b8c56a28de60daa9ecedf12e59555e3e1979d8f368b86dc81f0fcd76 size=3874
+[lock] acquired（1 pid=1396128）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A/dmesg-tail.txt sha=a785985ecc15fce5d744a19c48d0533e66f8f9229c4f137444f38f527a7b0b4e size=3172
+[lock] acquired（1 pid=1396183）
+grabbed: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-A-post.png (186609 bytes)
+tag=osk-A
+date=2026-12-26 10:26:45
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2342.12
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+size_phoc=838904
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=3
+asrt=0
+crit=0
+ab=640
+transform=normal,
+uploaded device scripts -> /tmp/r126-*.sh
+== upload probe + driver
+[lock] acquired（1 pid=1398211）
+put: /tmp/r126-bin/wlr-cap-timeline sha=92299d601edaf45fbea619bf5ec467e91b48d884c9cde1441bef7883e5d544aa size=73424
+[lock] acquired（1 pid=1398303）
+put: /tmp/r126-bin/device_run_phase.py sha=531b53bdb6c2c0830b61d40cf2f12f871daf1fb9660c89056720d6e6c9d437b8 size=5338
+== run 11-rotation phase A-clean (probe+driver)
+[lock] acquired（1 pid=1398424）
+== fetch data/A-clean
+[lock] acquired（1 pid=1402606）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A-clean/driver.log sha=712fe846548ae5871f1a118e4df88fa0ab9222acc872c8f28101e4dafbdfb0b2 size=2162
+[lock] acquired（1 pid=1402638）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A-clean/frames.log sha=89d27221362576aabf38b18c214c70a8b05a0d7bd69124b23934e872c7edc1e5 size=205863
+[lock] acquired（1 pid=1402678）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A-clean/frames.fp sha=102f9eb7c6616ba44e436b84839779da0a2144def2c6ddc5cde45b5bf3227ff2 size=7314432
+[lock] acquired（1 pid=1402721）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A-clean/journal-phoc-window.txt sha=0d84c8c5131bfd97da3630ef253fdddefdb9673286cc6d1df9f06dc760897f5e size=3190
+[lock] acquired（1 pid=1402753）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/A-clean/dmesg-tail.txt sha=898ac79d1803883e0074a9bb60f420b4934edc864823feaaf38c327eab382324 size=3787
+== snapshot after phase A
+tag=phase-A
+date=2026-12-26 10:28:09
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2425.50
+sha_phoc=9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80
+size_phoc=838904
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=3
+asrt=3
+crit=0
+ab=720
+transform=normal,
+!! missing /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/bin/phoc-838-0002b
+uploaded device scripts -> /tmp/r126-*.sh
+== upload install script + 0002b binary + libwlroots
+[lock] acquired（1 pid=1403155）
+put: /tmp/r126-install.sh sha=957c162143c92794c2c2f6d2afc2a89f7c708db5bd86baa147058f2adc63ec18 size=4350
+[lock] acquired（1 pid=1403210）
+put: /tmp/r126-phoc sha=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d size=773408
+[lock] acquired（1 pid=1403272）
+put: /tmp/r126-libwlroots-0.20.so sha=c2fecbd7eb2a44511d8bb860f42f36ca39f3201e1d59d43b2e91b64d21f1ff12 size=1516232
+bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d  /tmp/r126-phoc
+c2fecbd7eb2a44511d8bb860f42f36ca39f3201e1d59d43b2e91b64d21f1ff12  /tmp/r126-libwlroots-0.20.so
+957c162143c92794c2c2f6d2afc2a89f7c708db5bd86baa147058f2adc63ec18  /tmp/r126-install.sh
+== install 0002b (divert + hold + /opt/elden-phoc-059)
+[lock] acquired（1 pid=1403537）
+== 现状
+    /usr/bin/phoc = bd29f397ccc4943a (773408 B)
+    /usr/bin/phoc.dpkg-dist = 0f2b6bd8f4627663 (1775992 B)
+    /opt/elden-phoc-059/libwlroots-0.20.so = c2fecbd7eb2a4451 (1516232 B)
+    divert: 在位
+    hold: 在位
+    RUNPATH: (无 patchelf)
+    补丁标记 phoc-gesture-edge-swipe: 缺失
+    补丁标记 linux_drm_syncobj: 缺失
+    补丁标记 input_popup: 缺失
+    补丁标记 edge_swipe: 缺失
+== 完成。重启会话生效：systemctl restart greetd
+== restart greetd
+[lock] acquired（1 pid=1403553）
+greetd=active
+phoc=1 phosh=1
+sha_phoc=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d
+failed=0
+== snapshot after deploy-0002b
+tag=deploy-0002b
+date=2026-12-26 10:28:36
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2453.28
+sha_phoc=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d
+size_phoc=773408
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=3
+asrt=3
+crit=0
+ab=1003
+transform=normal,
+uploaded device scripts -> /tmp/r126-*.sh
+== upload probe + driver
+[lock] acquired（1 pid=1404690）
+put: /tmp/r126-bin/wlr-cap-timeline sha=92299d601edaf45fbea619bf5ec467e91b48d884c9cde1441bef7883e5d544aa size=73424
+[lock] acquired（1 pid=1404744）
+put: /tmp/r126-bin/device_run_phase.py sha=531b53bdb6c2c0830b61d40cf2f12f871daf1fb9660c89056720d6e6c9d437b8 size=5338
+== run 11-rotation phase B-clean (probe+driver)
+[lock] acquired（1 pid=1404815）
+== fetch data/B-clean
+[lock] acquired（1 pid=1409397）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/B-clean/driver.log sha=ecf287d2b326523c5fb6361eef9cb689cb93a644a05118013dc2229dd31d4ea6 size=2164
+[lock] acquired（1 pid=1409429）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/B-clean/frames.log sha=d4c6fe890ddbaec773747e6f9097343cf901b6a229b55a2716b43c4e49aeb372 size=217254
+[lock] acquired（1 pid=1409476）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/B-clean/frames.fp sha=a54c016d0d074d17720d0aedf9225b7fd2c92f3959580b95fbc6f8678a0ed38f size=7716864
+[lock] acquired（1 pid=1409621）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/B-clean/journal-phoc-window.txt sha=465dfc3b2915919f1682dde26896c76d540539c8b4ae415208fef4cac8e693e4 size=3223
+[lock] acquired（1 pid=1409732）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/B-clean/dmesg-tail.txt sha=76808016732c8aacf82029d678ef1b6bc6ec9e9d96f1b625480a03e8dbcb41ff size=3872
+== snapshot after phase B
+tag=phase-B
+date=2026-12-26 10:29:40
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2516.56
+sha_phoc=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d
+size_phoc=773408
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=3
+asrt=3
+crit=0
+ab=1003
+transform=normal,
+uploaded device scripts -> /tmp/r126-*.sh
+== osk phase osk-B: foot + OSK must already be visible; 11 rotations with probe
+[lock] acquired（1 pid=1412341）
+ 102607 foot
+ 109975 foot
+com.appshub.bettbox: Bettbox
+foot: foot
+[lock] acquired（1 pid=1412355）
+grabbed: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-pretap.png (217872 bytes)
+== run osk-B (probe+driver 11 rotations with foot/OSK up)
+[lock] acquired（1 pid=1412416）
+== fetch data/osk-B
+[lock] acquired（1 pid=1416579）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B/driver.log sha=c46b2798a6a109f6f31d7c1aa8caa3d50eb8d9af9feaf1cd66fa170a592beab4 size=2160
+[lock] acquired（1 pid=1416638）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B/frames.log sha=18388f2fbf17d803cdcaba09271cda4b614bfac062ed395513ead1c6d07b28d9 size=187808
+[lock] acquired（1 pid=1416678）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B/frames.fp sha=4ba07cba98e9cbf7a7f0fbc946ce79c6d58b693e857ff09e454fe8aac88721e7 size=6749184
+[lock] acquired（1 pid=1416719）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B/journal-phoc-window.txt sha=e0086877cb7965a46e9f7ec0631bfb103d363b8344758e3ed98bf05ae8d2a09e size=3490
+[lock] acquired（1 pid=1416750）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B/dmesg-tail.txt sha=1f6f1b2f6c7ada4dc9d9c5f62d8ea94de5663a8f8b9d78a6bb3dbeb3ea6b752c size=2571
+[lock] acquired（1 pid=1416781）
+grabbed: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-post.png (217767 bytes)
+tag=osk-B
+date=2026-12-26 10:30:45
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=2582.34
+sha_phoc=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d
+size_phoc=773408
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=6
+asrt=3
+crit=0
+ab=1003
+transform=normal,
+uploaded device scripts -> /tmp/r126-*.sh
+== restore: device gschema back to phoc-common 0.59.0-1 version
+== restore: uninstall custom phoc (unhold + divert remove + rm /opt/elden-phoc-059)
+== restore gsettings
+== transform back to as-found (270) + restart greetd
+== verify restore

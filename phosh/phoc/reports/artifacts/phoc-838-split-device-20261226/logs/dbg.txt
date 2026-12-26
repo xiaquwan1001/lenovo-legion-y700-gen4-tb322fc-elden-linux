@@ -1,0 +1,70 @@
+== upload dbg scripts
+== dbg-on
+[lock] acquired（1 pid=1456964）
+
+export G_MESSAGES_DEBUG="phoc-layer-surface phoc-layout-transaction phoc-layer-shell"
+exec /usr/bin/phosh-session
+== restart greetd
+[lock] acquired（1 pid=1456981）
+greetd=active
+phoc=1 phosh=1
+sha_phoc=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d
+failed=0
+pid=140593
+G_MESSAGES_DEBUG=phoc-layer-surface phoc-layout-transaction phoc-layer-shell
+== unlock + foot
+[lock] acquired（1 pid=1458183）
+[lock] acquired（1 pid=1458260）
+ 141615 foot
+ 145929 foot
+[lock] acquired（1 pid=1458508）
+grabbed: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-dbg-pretap.png (186291 bytes)
+== run 11 rotations (debug on)
+[lock] acquired（1 pid=1458578）
+== fetch
+[lock] acquired（1 pid=1463418）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-dbg/journal-phoc-window.txt sha=c8ef9d858bdc9347bcbd20ad0e88df49d01a564a2262abb182fa710a49216317 size=18442
+[lock] acquired（1 pid=1463503）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-dbg/driver.log sha=8af4a2dcd0967e30852f786e8a4fa691422eb072f7348ece3ef992f8d021ae77 size=2170
+[lock] acquired（1 pid=1463610）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-dbg/frames.log sha=a60b0e0be25df63895101975eeec7a43997556ef02c36be04f98bba25174ddb8 size=197482
+[lock] acquired（1 pid=1463708）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-dbg/frames.fp sha=04aa994424b10952c48967303a7e93acf9108f0e5469dfac2a7f62356b9dead3 size=7111680
+[lock] acquired（1 pid=1463824）
+get: /home/xuqianhui/y700-elden/device/out/t136-mr838-split-device-20261226/data/osk-B-dbg/dmesg-tail.txt sha=3389ca3a6ba2e6e122cf188c6bfd51217c4a72d822d82ceb678f020453c9605f size=3989
+== counters
+[lock] acquired（1 pid=1463866）
+tag=post-dbg3
+date=2026-12-26 10:37:44
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=3001.06
+sha_phoc=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d
+size_phoc=773408
+sha_dpkgdist=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert_phoc=1
+divert_line=通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移|
+hold_phoc=1
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,phoc,
+opt059=/opt/elden-phoc-059
+opt059_lib=/opt/elden-phoc-059/libwlroots-0.20.so
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=15
+asrt=3
+crit=0
+ab=1420
+transform=normal,
+== dbg-off + restart greetd
+[lock] acquired（1 pid=1463901）
+015fbb3ba59619bbc40968464c380f2a27119a878b589045038c36331d98abf9  /usr/local/sbin/elden-session-user
+[lock] acquired（1 pid=1463916）
+greetd=active
+phoc=1 phosh=1
+sha_phoc=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d
+failed=0

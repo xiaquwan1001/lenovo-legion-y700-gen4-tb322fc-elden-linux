@@ -1,0 +1,63 @@
+[lock] acquired（1 pid=1468827）
+compile_rc=0
+5bbd6e52b3574ac208983accec050c636ba3bd84e737ef21b84d2116efeaae7b  /usr/share/glib-2.0/schemas/mobi.phosh.phoc.gschema.xml
+7dbf4e55f94d5ccb5bb346b6db7e102bb0a5cc497daf760ace2b06bbfff432b7  /usr/share/glib-2.0/schemas/gschemas.compiled
+[lock] acquired（1 pid=1468849）
+== 回滚：apt-mark unhold + 撤 divert（--rename 把 .dpkg-dist 改名回 /usr/bin/phoc）+ 删私有 lib
+正在删除 通过 elden-phoc-059-override 从 /usr/bin/phoc 到 /usr/bin/phoc.dpkg-dist 的转移
+== 现状
+    /usr/bin/phoc = 0f2b6bd8f4627663 (1775992 B)
+    /usr/bin/phoc.dpkg-dist 不存在
+    /opt/elden-phoc-059/libwlroots-0.20.so 不存在
+    divert: *** 缺失 ***
+    hold: *** 缺失 ***
+    RUNPATH: (无 patchelf)
+    补丁标记 phoc-gesture-edge-swipe: 缺失
+    补丁标记 linux_drm_syncobj: 存在
+    补丁标记 input_popup: 存在
+    补丁标记 edge_swipe: 缺失
+== 记得 systemctl reset-failed greetd && systemctl restart greetd
+[lock] acquired（1 pid=1468879）
+restored from /tmp/r126-gs-orig: file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml
+[lock] acquired（1 pid=1468906）
+bg_picture='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+bg_picture_dark='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+saver_picture='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+[lock] acquired（1 pid=1468924）
+[lock] acquired（1 pid=1468957）
+[lock] acquired（1 pid=1469019）
+greetd=active
+phoc=1 phosh=1
+sha_phoc=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+failed=0
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /usr/bin/phoc
+sha256sum: /usr/bin/phoc.dpkg-dist: 没有那个文件或目录
+dpkgV_rc=0
+tag=restore-final
+date=2026-12-26 10:39:03
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+uptime=3080.05
+sha_phoc=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+size_phoc=1775992
+sha_dpkgdist=
+divert_phoc=0
+divert_line=
+hold_phoc=0
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,
+opt059=absent
+opt059_lib=absent
+greetd=active
+failed=0
+phoc=1
+phosh=1
+core=0
+hc=0
+rec=0
+gres=0
+to=15
+asrt=3
+crit=0
+ab=1527
+transform=270,
+/tmp/r126-dbg-off.sh
+/tmp/r126-dbg-on.sh

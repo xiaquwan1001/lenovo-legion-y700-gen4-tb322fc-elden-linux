@@ -1,0 +1,188 @@
+{
+  "dir": "data/osk-A",
+  "frames": 2318,
+  "n_rot": 11,
+  "n_commit_lines": 11,
+  "n_timeout": 3,
+  "n_assertion": 3,
+  "n_critical": 0,
+  "misc_lines": [
+    "1798251963.991102 elden phoc[75160]: Timeout (3000ms) expired with 1 configures pending",
+    "1798251968.416898 elden phoc[75160]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed",
+    "1798251974.587432 elden phoc[75160]: Timeout (3000ms) expired with 1 configures pending",
+    "1798251975.480823 elden phoc[75160]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed",
+    "1798251988.709448 elden phoc[75160]: Timeout (3000ms) expired with 1 configures pending",
+    "1798251993.101854 elden phoc[75160]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed"
+  ],
+  "stats": {
+    "commit_ms": {
+      "n": 11,
+      "min": 9.3,
+      "median": 21.9,
+      "mean": 21.5,
+      "max": 29.9
+    },
+    "black_ms": {
+      "n": 11,
+      "min": 4.3,
+      "median": 316.6,
+      "mean": 921.9,
+      "max": 3034.6
+    },
+    "steady_ms": {
+      "n": 11,
+      "min": 4.3,
+      "median": 795.7,
+      "mean": 1078.0,
+      "max": 3125.5
+    },
+    "req_to_steady_ms": {
+      "n": 11,
+      "min": 19.8,
+      "median": 825.6,
+      "mean": 1099.5,
+      "max": 3153.2
+    },
+    "black_frames": {
+      "n": 11,
+      "min": 0,
+      "median": 8.0,
+      "mean": 48.0,
+      "max": 172
+    }
+  },
+  "rows": [
+    {
+      "idx": 0,
+      "from": "normal",
+      "to": "90",
+      "rc": 0,
+      "commit_ms": 24.4,
+      "black_ms": 3027.0,
+      "steady_ms": 3124.1,
+      "req_to_steady_ms": 3148.6,
+      "black_frames": 172,
+      "black_frames_longest_run": 172
+    },
+    {
+      "idx": 1,
+      "from": "90",
+      "to": "270",
+      "rc": 0,
+      "commit_ms": 24.3,
+      "black_ms": 6.9,
+      "steady_ms": 6.9,
+      "req_to_steady_ms": 31.3,
+      "black_frames": 0,
+      "black_frames_longest_run": 0
+    },
+    {
+      "idx": 2,
+      "from": "270",
+      "to": "normal",
+      "rc": 0,
+      "commit_ms": 17.4,
+      "black_ms": 358.3,
+      "steady_ms": 809.0,
+      "req_to_steady_ms": 826.4,
+      "black_frames": 9,
+      "black_frames_longest_run": 9
+    },
+    {
+      "idx": 3,
+      "from": "normal",
+      "to": "90",
+      "rc": 0,
+      "commit_ms": 29.6,
+      "black_ms": 3032.6,
+      "steady_ms": 3123.6,
+      "req_to_steady_ms": 3153.2,
+      "black_frames": 166,
+      "black_frames_longest_run": 166
+    },
+    {
+      "idx": 4,
+      "from": "90",
+      "to": "normal",
+      "rc": 0,
+      "commit_ms": 21.0,
+      "black_ms": 316.6,
+      "steady_ms": 835.3,
+      "req_to_steady_ms": 856.3,
+      "black_frames": 9,
+      "black_frames_longest_run": 9
+    },
+    {
+      "idx": 5,
+      "from": "normal",
+      "to": "180",
+      "rc": 0,
+      "commit_ms": 21.9,
+      "black_ms": 4.3,
+      "steady_ms": 4.3,
+      "req_to_steady_ms": 26.2,
+      "black_frames": 0,
+      "black_frames_longest_run": 0
+    },
+    {
+      "idx": 6,
+      "from": "180",
+      "to": "normal",
+      "rc": 0,
+      "commit_ms": 20.9,
+      "black_ms": 11.6,
+      "steady_ms": 11.6,
+      "req_to_steady_ms": 32.5,
+      "black_frames": 0,
+      "black_frames_longest_run": 0
+    },
+    {
+      "idx": 7,
+      "from": "normal",
+      "to": "270",
+      "rc": 0,
+      "commit_ms": 21.9,
+      "black_ms": 3034.6,
+      "steady_ms": 3125.5,
+      "req_to_steady_ms": 3147.4,
+      "black_frames": 164,
+      "black_frames_longest_run": 164
+    },
+    {
+      "idx": 8,
+      "from": "270",
+      "to": "90",
+      "rc": 0,
+      "commit_ms": 9.3,
+      "black_ms": 10.5,
+      "steady_ms": 10.5,
+      "req_to_steady_ms": 19.8,
+      "black_frames": 0,
+      "black_frames_longest_run": 0
+    },
+    {
+      "idx": 9,
+      "from": "90",
+      "to": "180",
+      "rc": 0,
+      "commit_ms": 29.9,
+      "black_ms": 327.5,
+      "steady_ms": 795.7,
+      "req_to_steady_ms": 825.6,
+      "black_frames": 8,
+      "black_frames_longest_run": 8
+    },
+    {
+      "idx": 10,
+      "from": "180",
+      "to": "normal",
+      "rc": 0,
+      "commit_ms": 15.8,
+      "black_ms": 11.3,
+      "steady_ms": 11.3,
+      "req_to_steady_ms": 27.0,
+      "black_frames": 0,
+      "black_frames_longest_run": 0
+    }
+  ]
+}

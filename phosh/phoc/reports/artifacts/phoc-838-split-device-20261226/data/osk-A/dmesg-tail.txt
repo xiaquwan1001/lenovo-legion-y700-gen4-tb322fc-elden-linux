@@ -1,0 +1,40 @@
+[ 2199.611166] [  T60965] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[ 2199.667591] [  T60965] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[ 2199.667625] [  T60965] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[ 2201.520640] [  T86006] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2201.520645] [  T86006] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2207.206322] [  T78632] healthd: battery l=93 v=4295 t=35.5 h=2 st=2 c=-868000 fc=6841000 cc=251 chg=u
+[ 2235.515278] [  T87446] input: ydotoold virtual device as /devices/virtual/input/input25
+[ 2235.515733] [  T77737] ueventd: Cannot chown /dev/input/mouse2 0 4294967295: No such file or directory
+[ 2235.516052] [  T77737] ueventd: Cannot chown /dev/input/event8 0 4294967295: No such file or directory
+[ 2236.538588] [  T87573] input: elden-virtual-touch as /devices/virtual/input/input26
+[ 2236.538924] [  T77737] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 2236.539012] [  T77737] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 2248.006154] [  T87940] input: elden-virtual-touch as /devices/virtual/input/input27
+[ 2248.008231] [  T77737] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 2248.008358] [  T77737] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 2267.207995] [  T78632] healthd: battery l=93 v=4311 t=35.7 h=2 st=2 c=-421000 fc=6842000 cc=251 chg=u
+[ 2297.488844] [  T86187] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2297.488851] [  T86187] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2304.541847] [  T89899] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2304.541853] [  T89899] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2308.080842] [  T90184] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2308.080848] [  T90184] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2311.616477] [  T90281] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2311.616484] [  T90281] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2313.199088] [  T60967] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[ 2313.199099] [  T60967] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[ 2313.254942] [  T60967] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[ 2313.254958] [  T60967] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[ 2322.202389] [  T90376] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2322.202396] [  T90376] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2327.205463] [  T78632] healthd: battery l=93 v=4292 t=35.5 h=2 st=2 c=-843000 fc=6842000 cc=251 chg=u
+[ 2329.254553] [  T90630] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2329.254561] [  T90630] receive SurfaceFlinger request: peer closed the protocol connection
+

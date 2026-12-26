@@ -1,0 +1,171 @@
+From a3178084c9685e92d8ec4487f3e41f8123d309da Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 17 Dec 2026 10:37:18 +0800
+Subject: [PATCH] layout-transaction: Track layout transactions per output
+
+A single global layout transaction couples unrelated outputs: a configure pending on one output keeps the transaction open for all of them and the timeout aborts the others too. Give each PhocOutput its own transaction and let layer surfaces join/ack the transaction of the output they are on.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+Assisted-by: pi coding agent (LLM)
+---
+ src/layer-surface.c      | 16 +++++++++++++---
+ src/layout-transaction.c | 17 +++++------------
+ src/layout-transaction.h |  2 +-
+ src/output.c             | 23 ++++++++++++++++++++++-
+ src/output.h             |  2 ++
+ 5 files changed, 43 insertions(+), 17 deletions(-)
+
+diff --git a/src/layer-surface.c b/src/layer-surface.c
+index 1398019..dcd8173 100644
+--- a/src/layer-surface.c
++++ b/src/layer-surface.c
+@@ -283,8 +283,13 @@ handle_surface_commit (struct wl_listener *listener, void *data)
+ 
+   if (self->pending_serial &&
+       self->layer_surface->current.configure_serial >= self->pending_serial) {
++    PhocOutput *layer_output = phoc_layer_surface_get_output (self);
++
+     g_debug ("layer-surface ack'ed serial %d", self->layer_surface->current.configure_serial);
+-    phoc_layout_transaction_notify_layer_configured (phoc_layout_transaction_get_default ());
++    if (layer_output) {
++      phoc_layout_transaction_notify_layer_configured (
++        phoc_output_get_layout_transaction (layer_output));
++    }
+     self->pending_serial = 0;
+   }
+ }
+@@ -738,8 +743,13 @@ phoc_layer_surface_send_configure (PhocLayerSurface *self)
+   g_assert (PHOC_IS_LAYER_SURFACE (self));
+ 
+   /* We're not part of a transaction yet but need to */
+-  if (!self->pending_serial)
+-    phoc_layout_transaction_add_layer_dirty (phoc_layout_transaction_get_default ());
++  if (!self->pending_serial) {
++    PhocOutput *output = phoc_layer_surface_get_output (self);
++
++    g_return_if_fail (output);
++    phoc_layout_transaction_add_layer_dirty (
++      phoc_output_get_layout_transaction (output));
++  }
+ 
+   pending_serial = wlr_layer_surface_v1_configure (self->layer_surface,
+                                                    self->geo.width,
+diff --git a/src/layout-transaction.c b/src/layout-transaction.c
+index 2beea27..e87c35a 100644
+--- a/src/layout-transaction.c
++++ b/src/layout-transaction.c
+@@ -134,23 +134,16 @@ phoc_layout_transaction_init (PhocLayoutTransaction *self)
+ }
+ 
+ /**
+- * phoc_layout_transaction_get_default:
++ * phoc_layout_transaction_new:
+  *
+- * Get the layout transaction singleton
++ * Create a layout transaction
+  *
+- * Returns: (transfer none):The layout transaction singleton
++ * Returns: (transfer full): The new layout transaction
+  */
+ PhocLayoutTransaction *
+-phoc_layout_transaction_get_default (void)
++phoc_layout_transaction_new (void)
+ {
+-  static PhocLayoutTransaction *instance;
+-
+-  if (G_UNLIKELY (instance == NULL)) {
+-    g_debug ("Creating layout transaction singleton");
+-    instance = g_object_new (PHOC_TYPE_LAYOUT_TRANSACTION, NULL);
+-    g_object_add_weak_pointer (G_OBJECT (instance), (gpointer *)&instance);
+-  }
+-  return instance;
++  return g_object_new (PHOC_TYPE_LAYOUT_TRANSACTION, NULL);
+ }
+ 
+ 
+diff --git a/src/layout-transaction.h b/src/layout-transaction.h
+index ba63942..1145976 100644
+--- a/src/layout-transaction.h
++++ b/src/layout-transaction.h
+@@ -16,7 +16,7 @@ G_DECLARE_FINAL_TYPE (PhocLayoutTransaction, phoc_layout_transaction, PHOC, LAYO
+                       GObject)
+ 
+ PhocLayoutTransaction *
+-                  phoc_layout_transaction_get_default (void);
++phoc_layout_transaction_new (void);
+ gboolean          phoc_layout_transaction_is_active (PhocLayoutTransaction *self);
+ void              phoc_layout_transaction_notify_layer_configured (PhocLayoutTransaction *self);
+ void              phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self);
+diff --git a/src/output.c b/src/output.c
+index d95d6db..c79c94b 100644
+--- a/src/output.c
++++ b/src/output.c
+@@ -300,8 +300,9 @@ phoc_output_init (PhocOutput *self)
+   wl_list_init (&self->output_destroy.link);
+ 
+   priv->scale_filter = PHOC_OUTPUT_SCALE_FILTER_AUTO;
++  priv->transaction = phoc_layout_transaction_new ();
+ 
+-  g_signal_connect_object (phoc_layout_transaction_get_default (),
++  g_signal_connect_object (priv->transaction,
+                            "notify::active",
+                            G_CALLBACK (on_transaction_active_changed),
+                            self,
+@@ -309,6 +310,25 @@ phoc_output_init (PhocOutput *self)
+ 
+ }
+ 
++/**
++ * phoc_output_get_layout_transaction:
++ * @self: The output
++ *
++ * Get the layout transaction for this output.
++ *
++ * Returns: (transfer none): The output's layout transaction
++ */
++PhocLayoutTransaction *
++phoc_output_get_layout_transaction (PhocOutput *self)
++{
++  PhocOutputPrivate *priv;
++
++  g_assert (PHOC_IS_OUTPUT (self));
++  priv = phoc_output_get_instance_private (self);
++
++  return priv->transaction;
++}
++
+ PhocOutput *
+ phoc_output_new (struct wlr_output *wlr_output, GError **error)
+ {
+@@ -1140,6 +1160,7 @@ phoc_output_finalize (GObject *object)
+ 
+   g_clear_object (&priv->cutouts);
+   g_clear_object (&priv->shield);
++  g_clear_object (&priv->transaction);
+ 
+   G_OBJECT_CLASS (phoc_output_parent_class)->finalize (object);
+ }
+diff --git a/src/output.h b/src/output.h
+index 1e7f5b7..853c4b2 100644
+--- a/src/output.h
++++ b/src/output.h
+@@ -2,6 +2,7 @@
+ 
+ #include "animatable.h"
+ #include "drag-icon.h"
++#include "layout-transaction.h"
+ #include "phoc-animation.h"
+ #include "render.h"
+ #include "view.h"
+@@ -130,6 +131,7 @@ void        phoc_output_unmanaged_for_each_surface (PhocOutput            *self,
+                                                     PhocSurfaceIterator    iterator,
+                                                     void                  *user_data);
+ 
++PhocLayoutTransaction *phoc_output_get_layout_transaction (PhocOutput *self);
+ GQueue     *phoc_output_get_layer_surfaces_for_layer (PhocOutput                     *self,
+                                                       enum zwlr_layer_shell_v1_layer  layer);
+ void        phoc_output_set_layer_dirty (PhocOutput *self, enum zwlr_layer_shell_v1_layer  layer);
+-- 
+2.53.0
+

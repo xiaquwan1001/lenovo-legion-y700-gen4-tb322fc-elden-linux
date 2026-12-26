@@ -1,0 +1,96 @@
+{
+  "mr_status": 200,
+  "mr_id": 141188,
+  "mr_iid": 838,
+  "mr_title": "Draft: layout-transaction: Track transactions per output",
+  "mr_state": "opened",
+  "mr_draft": true,
+  "mr_source_branch": "layout-transaction-per-output",
+  "mr_source_project_id": 41085,
+  "mr_target_branch": "main",
+  "mr_sha": "9311df362f2aa61298d25b24a4d52d7f5fb8f109",
+  "mr_merge_status": "can_be_merged",
+  "mr_detailed_merge_status": "draft_status",
+  "mr_has_conflicts": false,
+  "mr_updated_at": "2026-12-25T18:19:29.305Z",
+  "mr_web_url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/838",
+  "mr_description": "A single global layout transaction couples unrelated outputs: a configure pending on one output keeps the transaction open for all of them and the timeout aborts the others too.\n\nThis series first gives each `PhocOutput` its own `PhocLayoutTransaction` and lets `PhocLayerSurface` join/ack the transaction of the output it is on. It then makes sure unmapped/destroyed surfaces leave a transaction so configures that can never be acked don't stall it until the 3 s timeout, and bumps the generation on abort so late acks from an aborted transaction aren't counted against a new one.\n\nThis is a prep series for #438 (output transform transition animation); the freeze/transition patches will follow on top.\n\nBuild-tested with embedded wlroots 0.20.2 on aarch64 (`-Dbuildtype=release -Dembed-wlroots=enabled -Dgtk_doc=false -Dman=false -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled`).\n\nAssisted-by: pi coding agent (LLM)",
+  "notes_status": 200,
+  "notes": [
+    {
+      "id": 2976365,
+      "author": "guidog",
+      "created_at": "2026-12-25T18:19:29.277Z",
+      "body": ">  Draft: layout-transaction: Track transactions per output \n\n\u2026but you also change behavior. I'd make the MR really about one thing only: making transactions per output.",
+      "position": null
+    },
+    {
+      "id": 2976364,
+      "author": "guidog",
+      "created_at": "2026-12-25T18:18:09.211Z",
+      "body": "unrelated indent changes (remember what we talked about on the Phosh side)?",
+      "position": {
+        "base_sha": "51808950fc4fb2cf3fc4c22d1d608b5ee9038fe9",
+        "start_sha": "51808950fc4fb2cf3fc4c22d1d608b5ee9038fe9",
+        "head_sha": "9311df362f2aa61298d25b24a4d52d7f5fb8f109",
+        "old_path": "src/layer-surface.c",
+        "new_path": "src/layer-surface.c",
+        "position_type": "text",
+        "old_line": 256,
+        "new_line": null,
+        "line_range": {
+          "start": {
+            "line_code": "9133b691cb21c05caca6905ca6582db8803cf39e_256_280",
+            "type": "old",
+            "old_line": 256,
+            "new_line": null
+          },
+          "end": {
+            "line_code": "9133b691cb21c05caca6905ca6582db8803cf39e_256_280",
+            "type": "old",
+            "old_line": 256,
+            "new_line": null
+          }
+        }
+      }
+    }
+  ],
+  "notes_total": 4,
+  "commits_status": 200,
+  "commits": [
+    {
+      "id": "9311df362f2aa61298d25b24a4d52d7f5fb8f109",
+      "short_id": "9311df36",
+      "title": "layout-transaction: Do not wait for configures that never get acked",
+      "author_name": "Qianhui Xu",
+      "created_at": "2026-12-17T13:01:50.000+08:00",
+      "message": "layout-transaction: Do not wait for configures that never get acked\n\nLayer surfaces that are unmapped or destroyed can not commit a buffer for a configure, so a per-output layout transaction would wait for them until it times out after 3s. Only queue mapped surfaces into a transaction, let unmapped/"
+    },
+    {
+      "id": "0434b668c695f5a29bffa6e39548940d708b0fd3",
+      "short_id": "0434b668",
+      "title": "layout-transaction: Track layout transactions per output",
+      "author_name": "Qianhui Xu",
+      "created_at": "2026-12-17T12:56:17.000+08:00",
+      "message": "layout-transaction: Track layout transactions per output\n\nA single global layout transaction couples unrelated outputs: a configure pending on one output keeps the transaction open for all of them and the timeout aborts the others too. Give each PhocOutput its own transaction and let layer surfaces "
+    }
+  ],
+  "main_status": 200,
+  "main_sha": "01b6fde7da975d08d60f7e920c35ce6c69d3494a",
+  "main_title": "Merge branch 'test-timeout' into 'main'",
+  "source_project_id": 41085,
+  "fork_branch_status": 200,
+  "fork_branch_sha": "9311df362f2aa61298d25b24a4d52d7f5fb8f109",
+  "fork_branch_title": "layout-transaction: Do not wait for configures that never get acked",
+  "fork_web": "https://gitlab.gnome.org/xuqianhui1001/phoc/-/tree/layout-transaction-per-output",
+  "fork_project_id": 41085,
+  "pipeline_status": 200,
+  "pipelines": [
+    {
+      "id": 1167227,
+      "sha": "9311df362f2aa61298d25b24a4d52d7f5fb8f109",
+      "status": "success",
+      "updated_at": "2026-12-17T05:04:08.493Z"
+    }
+  ]
+}

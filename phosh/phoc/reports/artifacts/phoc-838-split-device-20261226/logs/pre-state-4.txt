@@ -1,0 +1,25 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=1332923）
+---ps
+   1351 六 12月 26 09:47:53 2026 greetd
+   1357 六 12月 26 09:47:53 2026 greetd
+   1533 六 12月 26 09:47:54 2026 phoc
+   1734 六 12月 26 09:47:54 2026 phosh
+   2365 六 12月 26 09:47:55 2026 phosh-osk-stevi
+   2381 六 12月 26 09:47:55 2026 phosh-antispam
+---j
+12月 26 10:15:21 elden systemd[50811]: Startup finished in 453ms.
+12月 26 10:15:21 elden gnome-keyring-daemon[50842]: GNOME_KEYRING_CONTROL=/run/user/0/keyring
+12月 26 10:15:21 elden sshd-session[50793]: gkr-pam: couldn't unlock the login keyring.
+---jd
+ -2 7ef4903ce24c454d8303d8d8563439e7 Fri 2026-12-25 11:22:34 CST Fri 2026-12-25 11:39:19 CST
+ -1 bdfbc0a798ab416989074b642f7f5f42 Fri 2026-12-25 11:37:48 CST Fri 2026-12-25 11:39:50 CST
+  0 ab11fe542ecb4e32a5ffbfb40017fed1 Fri 2026-12-25 11:39:33 CST Sat 2026-12-26 10:15:21 CST
+---verify
+rc=0
+---markers
+linux_drm_syncobj=\3 phoc-gesture-edge-swipe=\0 PhocGestureTouchSwipe=\0 
+---libs
+---gl
+# Tailscale packages for debian forky
+deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/debian forky main

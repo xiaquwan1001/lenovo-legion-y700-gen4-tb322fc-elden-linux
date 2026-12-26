@@ -1,0 +1,40 @@
+
+[ 2486.665227] [ T108330] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2486.665233] [ T108330] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2497.250385] [ T108418] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2497.250390] [ T108418] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2504.318984] [ T108730] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2504.318991] [ T108730] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2509.900850] [ T105277] healthd: battery l=92 v=4286 t=36.7 h=2 st=2 c=-870000 fc=6842000 cc=251 chg=u
+[ 2518.619209] [   T1135] wlan0: disconnect from AP 30:5f:77:13:2d:e0 for new auth to 30:5f:77:13:8a:c0
+[ 2519.142485] [   T1135] wlan0: authenticate with 30:5f:77:13:8a:c0 (local address=00:03:7f:12:48:6f)
+[ 2519.142523] [   T1135] wlan0: send auth to 30:5f:77:13:8a:c0 (try 1/3)
+[ 2519.191201] [  T34272] wlan0: authenticated
+[ 2519.197514] [  T42564] wlan0: associate with 30:5f:77:13:8a:c0 (try 1/3)
+[ 2519.238171] [  T34272] wlan0: RX ReassocResp from 30:5f:77:13:8a:c0 (capab=0x8001 status=0 aid=4)
+[ 2519.256443] [  T34272] wlan0: associated
+[ 2520.574641] [ T109698] input: elden-virtual-touch as /devices/virtual/input/input29
+[ 2520.576768] [ T104442] ueventd: Cannot chown /dev/input/mouse3 0 4294967295: No such file or directory
+[ 2520.576889] [ T104442] ueventd: Cannot chown /dev/input/event9 0 4294967295: No such file or directory
+[ 2537.604799] [ T108914] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2537.604805] [ T108914] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2544.677621] [ T110825] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2544.677627] [ T110825] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2548.213185] [ T111105] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2548.213193] [ T111105] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2551.749628] [ T111212] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2551.749635] [ T111212] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2562.338260] [ T111359] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2562.338267] [ T111359] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2569.390834] [ T111703] Droidloom SurfaceFlinger bridge disconnected: 
+[ 2569.390843] [ T111703] receive SurfaceFlinger request: peer closed the protocol connection
+
+[ 2569.902786] [ T105277] healthd: battery l=92 v=4286 t=36.7 h=2 st=2 c=-892000 fc=6839000 cc=251 chg=u

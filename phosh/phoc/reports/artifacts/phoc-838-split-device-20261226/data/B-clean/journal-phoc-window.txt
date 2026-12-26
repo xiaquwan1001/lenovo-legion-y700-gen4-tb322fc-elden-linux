@@ -1,0 +1,33 @@
+1798252136.051389 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252136.051395 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252136.051398 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252139.581611 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252139.581618 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252139.581621 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252143.107844 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252143.107851 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252143.107854 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252146.632905 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252146.632912 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252146.632957 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252150.164103 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252150.164111 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252150.164114 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252153.699759 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252153.699766 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252153.699770 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252157.225582 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252157.225589 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252157.225592 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252160.751244 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252160.751250 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252160.751253 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252164.274983 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252164.274991 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252164.274995 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252167.814140 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252167.814148 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252167.814152 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252171.344282 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252171.344289 elden phoc[101510]: Adjusting output scale from 3.200000 to 3.200000
+1798252171.344292 elden phoc[101510]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz

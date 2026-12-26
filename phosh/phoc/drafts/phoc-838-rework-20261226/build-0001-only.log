@@ -1,0 +1,58 @@
+=== 1/4 同步源树 /tmp/phoc-838-rework-20261226 → chroot:/build-phoc-838-0001-r126/src
+=== 1b/4 补 subprojects（来自 /opt/elden/arm64-sid/build-phoc-src0580/phoc）
+    + gmobile
+    + gvdb
+    + wlroots-0.20.x
+=== 2/4 交给 uid 1000 构建（chroot:/build-phoc-838-0001-r126/build）
+    xcb-errors       : NO
+    egl              : YES
+    libliftoff       : YES
+
+phoc 0.59.0
+
+  Build
+    wlroots version      : 0.20.2
+    wlroots as subproject: YES
+    Xwayland             : NO
+    Documentation        : NO
+    Manual pages         : NO
+    Tracing (dtrace)     : NO
+    Tracing (sysprof)    : NO
+    Tests                : NO
+
+  Subprojects (for host machine)
+    gvdb                 : YES
+    wlroots              : YES
+
+  User defined options
+    buildtype            : release
+    embed-wlroots        : enabled
+    gtk_doc              : false
+    man                  : false
+    wlroots:renderers    : gles2
+    tests                : false
+    xwayland             : disabled
+
+Found ninja-1.13.2 at /usr/bin/ninja
+=== 4/4 ninja
+           │      |                         |
+           │      |                         (41) returning to ‘file_builder_add_hash’ from ‘file_builder_allocate’
+           │  423 |                                                &entry->value.pointer);
+           │      |                                                ~~~~~~~~~~~~~~~~~~~~~~
+           │......
+           │  426 |               for (child = item->child; child; child = child->sibling)
+           │      |                                         ~~~~~
+           │      |                                         |
+           │      |                                         (42) following ‘true’ branch (when ‘child’ is non-NULL)... ─>─┐
+           │      |                                                                                                       │
+           │      |                                                                                                       │
+           │      |┌──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+           │  427 |│                offsets[i++] = child->assigned_index;
+           │      |│                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           │      |│                         |   |
+           │      |│                         |   (44) ⚠️  dereference of NULL ‘offsets + (long unsigned int)i * 4’
+           │      |└────────────────────────>(43) ...to here
+           │
+[711/712] Linking target src/phoc
+[712/712] Linking target tools/phoc-outputs-states
+RESULT: PASS

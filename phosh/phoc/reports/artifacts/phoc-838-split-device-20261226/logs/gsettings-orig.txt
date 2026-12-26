@@ -1,0 +1,6 @@
+bg_picture='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+bg_picture_dark='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+saver_picture='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+G_BG='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+G_BGD='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'
+G_SAV='file:///usr/share/desktop-base/emerald-theme/wallpaper/gnome-background.xml'

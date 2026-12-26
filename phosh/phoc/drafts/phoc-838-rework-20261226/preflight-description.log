@@ -1,0 +1,23 @@
+[PASS] U14 World/Phosh/phoc 不在拒绝名单
+[WARN] U1 落点组件名 'layout-transaction.c' 未出现在草稿正文（确认读者能看出放哪）
+[PASS] U2 动机已声明：make layout transactions per output
+[PASS] U3 复用了：existing PhocLayoutTransaction and PhocOutput
+[FAIL] U4 缺 --dedup-evidence（先跑 upstream-gate dedup：state=all、不限时间、同义词≥3、issue+MR 两边）
+[PASS] U5 非新功能，不要求先问
+[SKIP] U6 离线模式且无 --channel-evidence：通道可用性未核
+[PASS] U7 长度/噪声通过（13 行 / 1193 字符）
+[PASS] U8 证据锚点：real-device
+[PASS] U9 已含披露（Assisted-by 或仓允许的披露形态）
+[PASS] U10 含 Signed-off-by
+[WARN] U10 给了 --issue 838 但正文没有 Fixes/Closes/#838
+[PASS] U11 单主题
+[PASS] U11 files-changed=5
+[SKIP] U12 离线模式且无 --flood-evidence：未核批量/刷屏
+[PASS] U13 该 kind 不需要回帖风格后端
+[PASS] U15 人工核对：xuqianhui
+[PASS] U16 环境已声明：main 01b6fde7da975d08d60f7e920c35ce6c69d3494a, aarch64, embedded wlroots 0.20.2, tablet w…
+[PASS] U17 最小复现已声明：rotate an output 11x on main 01b6fde7 with a global layout transaction; a configure pendi…
+[PASS] U26 无因果归因措辞
+[PASS] U18 改动面已声明：give each PhocOutput its own PhocLayoutTransaction and let layer surfaces join/ack their …
+[PASS] U19 该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）
+== gitlab/mr rc=1 (FAIL=1 WARN=2 SKIP=2) ==

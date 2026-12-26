@@ -1,0 +1,105 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=1331208）
+---ldd
+	linux-vdso.so.1 (0x0000ff06dec8c000)
+	libinput.so.10 => /usr/lib/aarch64-linux-gnu/libinput.so.10 (0x0000ff06de9f0000)
+	libdrm.so.2 => /usr/lib/aarch64-linux-gnu/libdrm.so.2 (0x0000ff06de9b0000)
+	libgio-2.0.so.0 => /usr/lib/aarch64-linux-gnu/libgio-2.0.so.0 (0x0000ff06de780000)
+	libgobject-2.0.so.0 => /usr/lib/aarch64-linux-gnu/libgobject-2.0.so.0 (0x0000ff06de6f0000)
+	libglib-2.0.so.0 => /usr/lib/aarch64-linux-gnu/libglib-2.0.so.0 (0x0000ff06de570000)
+	libGLESv2.so.2 => /usr/lib/aarch64-linux-gnu/libGLESv2.so.2 (0x0000ff06de520000)
+	libgmobile.so.0 => /usr/lib/aarch64-linux-gnu/libgmobile.so.0 (0x0000ff06de4f0000)
+	libgnome-desktop-3.so.21 => /usr/lib/aarch64-linux-gnu/libgnome-desktop-3.so.21 (0x0000ff06de490000)
+	libpangocairo-1.0.so.0 => /usr/lib/aarch64-linux-gnu/libpangocairo-1.0.so.0 (0x0000ff06de460000)
+	libpango-1.0.so.0 => /usr/lib/aarch64-linux-gnu/libpango-1.0.so.0 (0x0000ff06de3d0000)
+	libcairo.so.2 => /usr/lib/aarch64-linux-gnu/libcairo.so.2 (0x0000ff06de270000)
+	libm.so.6 => /usr/lib/aarch64-linux-gnu/libm.so.6 (0x0000ff06de1a0000)
+	libpixman-1.so.0 => /usr/lib/aarch64-linux-gnu/libpixman-1.so.0 (0x0000ff06de0e0000)
+	libudev.so.1 => /usr/lib/aarch64-linux-gnu/libudev.so.1 (0x0000ff06de070000)
+	libwayland-server.so.0 => /usr/lib/aarch64-linux-gnu/libwayland-server.so.0 (0x0000ff06de030000)
+	libxkbcommon.so.0 => /usr/lib/aarch64-linux-gnu/libxkbcommon.so.0 (0x0000ff06ddfb0000)
+	libEGL.so.1 => /usr/lib/aarch64-linux-gnu/libEGL.so.1 (0x0000ff06ddf70000)
+	libgbm.so.1 => /usr/lib/aarch64-linux-gnu/libgbm.so.1 (0x0000ff06ddf40000)
+	libvulkan.so.1 => /usr/lib/aarch64-linux-gnu/libvulkan.so.1 (0x0000ff06dde70000)
+---dpkgL
+/.
+/usr
+/usr/bin
+/usr/bin/phoc
+/usr/bin/phoc-outputs-states
+/usr/bin/scale-to-fit
+/usr/share
+/usr/share/applications
+/usr/share/applications/mobi.phosh.Phoc.desktop
+/usr/share/doc
+/usr/share/doc/phoc
+/usr/share/doc/phoc/NEWS.gz
+/usr/share/doc/phoc/changelog.Debian.gz
+/usr/share/doc/phoc/copyright
+/usr/share/glib-2.0
+/usr/share/glib-2.0/schemas
+/usr/share/glib-2.0/schemas/mobi.phosh.phoc.gschema.xml
+/usr/share/icons
+/usr/share/icons/hicolor
+/usr/share/icons/hicolor/symbolic
+/usr/share/icons/hicolor/symbolic/apps
+/usr/share/icons/hicolor/symbolic/apps/mobi.phosh.Phoc.svg
+/usr/share/locale
+/usr/share/locale/de
+/usr/share/locale/de/LC_MESSAGES
+/usr/share/locale/de/LC_MESSAGES/phoc.mo
+/usr/share/locale/ja
+/usr/share/locale/ja/LC_MESSAGES
+/usr/share/locale/ja/LC_MESSAGES/phoc.mo
+/usr/share/locale/ka
+---find
+总计 12
+drwxr-xr-x  3 root root 4096 12月19日 21:53 .
+drwxr-xr-x 11 root root 4096 12月18日 21:01 ..
+drwxr-xr-x  3 root root 4096 12月19日 19:02 python3.14
+bin
+include
+lib
+share
+---dpkgwl
+ii  wayvnc                                     0.10.1-1                              arm64    VNC server for wlroots-based Wayland compositors
+ii  wlrctl                                     0.2.2-2+b1                            arm64    command line utility for miscellaneous wlroots Wayland extensions
+ii  xdg-desktop-portal-wlr                     0.9.0-1                               arm64    xdg-desktop-portal backend for wlroots
+---journal
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:37 elden phoc[1533]: [backend/drm/atomic.c:82] connector DSI-1: Atomic commit failed: Device or resource busy
+12月 25 11:39:43 elden phoc[1533]: [backend/drm/drm.c:1781] Scanning DRM connectors on /dev/dri/card0
+12月 25 11:39:46 elden phoc[1533]: [xwayland/server.c:215] Restarting Xwayland (lazy)
+---wlrrandr
+DSI-1 "(null) (null) (DSI-1)"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px, 165.000000 Hz (preferred, current)
+    1904x3040 px, 144.000000 Hz
+    1904x3040 px, 120.000000 Hz
+    1904x3040 px, 90.000000 Hz
+    1904x3040 px, 60.000000 Hz
+    1904x3040 px, 40.000000 Hz
+    1904x3040 px, 30.000000 Hz
+    1904x3040 px, 24.000000 Hz
+  Position: 0,0
+  Transform: 270
+  Scale: 3.199219
+  Adaptive Sync: disabled

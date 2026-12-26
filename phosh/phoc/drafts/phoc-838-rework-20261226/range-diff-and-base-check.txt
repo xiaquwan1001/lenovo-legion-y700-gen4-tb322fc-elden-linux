@@ -1,0 +1,32 @@
+=== range-diff: old (51808950fc..0434b668) vs new (01b6fde7..a3178084) ===
+1:  0434b66 = 1:  a317808 layout-transaction: Track layout transactions per output
+
+=== new main 4 commits changed files (51808950fc..01b6fde7) ===
+subprojects/packagefiles/wlroots/0001-backend-libinput-add-support-for-v1.33.patch
+subprojects/wlroots.wrap
+tests/testlib.c
+
+=== overlap with MR changed files ===
+(empty = no overlap)
+
+=== 0001 stat (new base) ===
+ src/layer-surface.c      | 16 +++++++++++++---
+ src/layout-transaction.c | 17 +++++------------
+ src/layout-transaction.h |  2 +-
+ src/output.c             | 23 ++++++++++++++++++++++-
+ src/output.h             |  2 ++
+ 5 files changed, 43 insertions(+), 17 deletions(-)
+
+=== 0002b stat ===
+ src/layer-surface.c      | 61 +++++++++++++++++++++++++++++++++++++-----------
+ src/layer-surface.h      |  1 +
+ src/layout-transaction.c | 22 +++++++++++++++++
+ src/layout-transaction.h |  1 +
+ 4 files changed, 71 insertions(+), 14 deletions(-)
+
+=== old 0002 stat (9311df36) ===
+ src/layer-surface.c      | 64 ++++++++++++++++++++++++++++++++++++------------
+ src/layer-surface.h      |  9 ++++---
+ src/layout-transaction.c | 32 ++++++++++++++++++++----
+ src/layout-transaction.h |  1 +
+ 4 files changed, 81 insertions(+), 25 deletions(-)

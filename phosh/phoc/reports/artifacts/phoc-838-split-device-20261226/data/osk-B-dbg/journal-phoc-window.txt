@@ -1,0 +1,204 @@
+1798252620.448142 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252620.448148 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252620.448150 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252620.453790 elden phoc[140593]: Starting new layout transaction
+1798252620.453799 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 0, new pending serial 53
+1798252620.453801 elden phoc[140593]: Layout transaction, adding 2th pending configure
+1798252620.453803 elden phoc[140593]: Layersurface 0xab176911f520: current pending serial: 0, new pending serial 54
+1798252620.453804 elden phoc[140593]: Layout transaction, adding 3th pending configure
+1798252620.453806 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 0, new pending serial 55
+1798252620.453812 elden phoc[140593]: Usable area changed, rearranging views
+1798252620.453816 elden phoc[140593]: Layout transaction, adding 4th pending configure
+1798252620.453817 elden phoc[140593]: Layersurface 0xab1768cc8810: current pending serial: 0, new pending serial 57
+1798252620.453819 elden phoc[140593]: Layout transaction, adding 5th pending configure
+1798252620.453820 elden phoc[140593]: Layersurface 0xab17688949f0: current pending serial: 0, new pending serial 58
+1798252620.453822 elden phoc[140593]: Layout transaction, adding 6th pending configure
+1798252620.453823 elden phoc[140593]: Layersurface 0xab17690d9050: current pending serial: 0, new pending serial 59
+1798252620.553475 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 55, new pending serial 61
+1798252620.553489 elden phoc[140593]: Usable area changed, rearranging views
+1798252620.763942 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 53, new pending serial 63
+1798252620.779374 elden phoc[140593]: layer-surface ack'ed serial 54
+1798252620.779380 elden phoc[140593]: Layout transaction has 5 configures pending
+1798252620.790559 elden phoc[140593]: layer-surface ack'ed serial 57
+1798252620.790565 elden phoc[140593]: Layout transaction has 4 configures pending
+1798252620.794031 elden phoc[140593]: layer-surface ack'ed serial 58
+1798252620.794037 elden phoc[140593]: Layout transaction has 3 configures pending
+1798252620.797112 elden phoc[140593]: layer-surface ack'ed serial 59
+1798252620.797117 elden phoc[140593]: Layout transaction has 2 configures pending
+1798252620.840194 elden phoc[140593]: layer-surface ack'ed serial 63
+1798252620.840199 elden phoc[140593]: Layout transaction has 1 configures pending
+1798252623.461691 elden phoc[140593]: Timeout (3000ms) expired with 1 configures pending
+1798252623.461697 elden phoc[140593]: Would apply layout transaction
+1798252623.982840 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252623.982847 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252623.982850 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252627.518693 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252627.518699 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252627.518702 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252627.520473 elden phoc[140593]: Starting new layout transaction
+1798252627.520485 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 0, new pending serial 65
+1798252627.520487 elden phoc[140593]: Layout transaction, adding 2th pending configure
+1798252627.520489 elden phoc[140593]: Layersurface 0xab176911f520: current pending serial: 0, new pending serial 66
+1798252627.520491 elden phoc[140593]: Layout transaction, adding 3th pending configure
+1798252627.520493 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 0, new pending serial 67
+1798252627.520500 elden phoc[140593]: Usable area changed, rearranging views
+1798252627.520505 elden phoc[140593]: Layout transaction, adding 4th pending configure
+1798252627.520507 elden phoc[140593]: Layersurface 0xab1768cc8810: current pending serial: 0, new pending serial 69
+1798252627.520509 elden phoc[140593]: Layout transaction, adding 5th pending configure
+1798252627.520511 elden phoc[140593]: Layersurface 0xab17688949f0: current pending serial: 0, new pending serial 70
+1798252627.520513 elden phoc[140593]: Layout transaction, adding 6th pending configure
+1798252627.520515 elden phoc[140593]: Layersurface 0xab17690d9050: current pending serial: 0, new pending serial 71
+1798252627.548849 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 67, new pending serial 73
+1798252627.548863 elden phoc[140593]: Usable area changed, rearranging views
+1798252627.637228 elden phoc[140593]: layer-surface ack'ed serial 73
+1798252627.637236 elden phoc[140593]: Layout transaction has 5 configures pending
+1798252627.804692 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 65, new pending serial 75
+1798252627.817654 elden phoc[140593]: layer-surface ack'ed serial 66
+1798252627.817661 elden phoc[140593]: Layout transaction has 4 configures pending
+1798252627.829170 elden phoc[140593]: layer-surface ack'ed serial 69
+1798252627.829176 elden phoc[140593]: Layout transaction has 3 configures pending
+1798252627.835392 elden phoc[140593]: layer-surface ack'ed serial 70
+1798252627.835399 elden phoc[140593]: Layout transaction has 2 configures pending
+1798252627.838567 elden phoc[140593]: layer-surface ack'ed serial 71
+1798252627.838574 elden phoc[140593]: Layout transaction has 1 configures pending
+1798252627.882875 elden phoc[140593]: layer-surface ack'ed serial 75
+1798252627.882884 elden phoc[140593]: Layout transaction finished after 362ms
+1798252627.882899 elden phoc[140593]: Would apply layout transaction
+1798252631.042343 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252631.042350 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252631.042352 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252631.053882 elden phoc[140593]: Starting new layout transaction
+1798252631.053896 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 0, new pending serial 80
+1798252631.053899 elden phoc[140593]: Layout transaction, adding 2th pending configure
+1798252631.053902 elden phoc[140593]: Layersurface 0xab176911f520: current pending serial: 0, new pending serial 81
+1798252631.053904 elden phoc[140593]: Layout transaction, adding 3th pending configure
+1798252631.053906 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 0, new pending serial 82
+1798252631.053915 elden phoc[140593]: Usable area changed, rearranging views
+1798252631.053921 elden phoc[140593]: Layout transaction, adding 4th pending configure
+1798252631.053923 elden phoc[140593]: Layersurface 0xab1768cc8810: current pending serial: 0, new pending serial 84
+1798252631.053926 elden phoc[140593]: Layout transaction, adding 5th pending configure
+1798252631.053928 elden phoc[140593]: Layersurface 0xab17688949f0: current pending serial: 0, new pending serial 85
+1798252631.053930 elden phoc[140593]: Layout transaction, adding 6th pending configure
+1798252631.053932 elden phoc[140593]: Layersurface 0xab17690d9050: current pending serial: 0, new pending serial 86
+1798252631.107319 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 82, new pending serial 88
+1798252631.107333 elden phoc[140593]: Usable area changed, rearranging views
+1798252631.401845 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 80, new pending serial 90
+1798252631.420409 elden phoc[140593]: layer-surface ack'ed serial 81
+1798252631.420416 elden phoc[140593]: Layout transaction has 5 configures pending
+1798252631.433059 elden phoc[140593]: layer-surface ack'ed serial 84
+1798252631.433064 elden phoc[140593]: Layout transaction has 4 configures pending
+1798252631.436675 elden phoc[140593]: layer-surface ack'ed serial 85
+1798252631.436681 elden phoc[140593]: Layout transaction has 3 configures pending
+1798252631.439693 elden phoc[140593]: layer-surface ack'ed serial 86
+1798252631.439700 elden phoc[140593]: Layout transaction has 2 configures pending
+1798252631.482348 elden phoc[140593]: layer-surface ack'ed serial 90
+1798252631.482354 elden phoc[140593]: Layout transaction has 1 configures pending
+1798252634.059145 elden phoc[140593]: Timeout (3000ms) expired with 1 configures pending
+1798252634.059149 elden phoc[140593]: Would apply layout transaction
+1798252634.593451 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252634.593458 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252634.593461 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252634.599350 elden phoc[140593]: Starting new layout transaction
+1798252634.599364 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 0, new pending serial 91
+1798252634.599366 elden phoc[140593]: Layout transaction, adding 2th pending configure
+1798252634.599369 elden phoc[140593]: Layersurface 0xab176911f520: current pending serial: 0, new pending serial 92
+1798252634.599371 elden phoc[140593]: Layout transaction, adding 3th pending configure
+1798252634.599373 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 0, new pending serial 93
+1798252634.599381 elden phoc[140593]: Usable area changed, rearranging views
+1798252634.599387 elden phoc[140593]: Layout transaction, adding 4th pending configure
+1798252634.599390 elden phoc[140593]: Layersurface 0xab1768cc8810: current pending serial: 0, new pending serial 95
+1798252634.599393 elden phoc[140593]: Layout transaction, adding 5th pending configure
+1798252634.599395 elden phoc[140593]: Layersurface 0xab17688949f0: current pending serial: 0, new pending serial 96
+1798252634.599397 elden phoc[140593]: Layout transaction, adding 6th pending configure
+1798252634.599399 elden phoc[140593]: Layersurface 0xab17690d9050: current pending serial: 0, new pending serial 97
+1798252634.631077 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 93, new pending serial 99
+1798252634.631094 elden phoc[140593]: Usable area changed, rearranging views
+1798252634.724906 elden phoc[140593]: layer-surface ack'ed serial 99
+1798252634.724914 elden phoc[140593]: Layout transaction has 5 configures pending
+1798252634.872487 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 91, new pending serial 101
+1798252634.886549 elden phoc[140593]: layer-surface ack'ed serial 92
+1798252634.886555 elden phoc[140593]: Layout transaction has 4 configures pending
+1798252634.897893 elden phoc[140593]: layer-surface ack'ed serial 95
+1798252634.897899 elden phoc[140593]: Layout transaction has 3 configures pending
+1798252634.903605 elden phoc[140593]: layer-surface ack'ed serial 96
+1798252634.903610 elden phoc[140593]: Layout transaction has 2 configures pending
+1798252634.906407 elden phoc[140593]: layer-surface ack'ed serial 97
+1798252634.906414 elden phoc[140593]: Layout transaction has 1 configures pending
+1798252634.949758 elden phoc[140593]: layer-surface ack'ed serial 101
+1798252634.949767 elden phoc[140593]: Layout transaction finished after 350ms
+1798252634.949779 elden phoc[140593]: Would apply layout transaction
+1798252638.104993 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252638.105001 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252638.105004 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252641.637351 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252641.637357 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252641.637360 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252645.157969 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252645.157976 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252645.157979 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252645.169126 elden phoc[140593]: Starting new layout transaction
+1798252645.169142 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 0, new pending serial 108
+1798252645.169145 elden phoc[140593]: Layout transaction, adding 2th pending configure
+1798252645.169147 elden phoc[140593]: Layersurface 0xab176911f520: current pending serial: 0, new pending serial 109
+1798252645.169150 elden phoc[140593]: Layout transaction, adding 3th pending configure
+1798252645.169152 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 0, new pending serial 110
+1798252645.169161 elden phoc[140593]: Usable area changed, rearranging views
+1798252645.169167 elden phoc[140593]: Layout transaction, adding 4th pending configure
+1798252645.169170 elden phoc[140593]: Layersurface 0xab1768cc8810: current pending serial: 0, new pending serial 112
+1798252645.169172 elden phoc[140593]: Layout transaction, adding 5th pending configure
+1798252645.169174 elden phoc[140593]: Layersurface 0xab17688949f0: current pending serial: 0, new pending serial 113
+1798252645.169177 elden phoc[140593]: Layout transaction, adding 6th pending configure
+1798252645.169179 elden phoc[140593]: Layersurface 0xab17690d9050: current pending serial: 0, new pending serial 114
+1798252645.226847 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 110, new pending serial 116
+1798252645.226861 elden phoc[140593]: Usable area changed, rearranging views
+1798252645.430913 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 108, new pending serial 118
+1798252645.446402 elden phoc[140593]: layer-surface ack'ed serial 109
+1798252645.446409 elden phoc[140593]: Layout transaction has 5 configures pending
+1798252645.457725 elden phoc[140593]: layer-surface ack'ed serial 112
+1798252645.457731 elden phoc[140593]: Layout transaction has 4 configures pending
+1798252645.461212 elden phoc[140593]: layer-surface ack'ed serial 113
+1798252645.461218 elden phoc[140593]: Layout transaction has 3 configures pending
+1798252645.464339 elden phoc[140593]: layer-surface ack'ed serial 114
+1798252645.464345 elden phoc[140593]: Layout transaction has 2 configures pending
+1798252645.506239 elden phoc[140593]: layer-surface ack'ed serial 118
+1798252645.506245 elden phoc[140593]: Layout transaction has 1 configures pending
+1798252648.181209 elden phoc[140593]: Timeout (3000ms) expired with 1 configures pending
+1798252648.181216 elden phoc[140593]: Would apply layout transaction
+1798252648.693591 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252648.693599 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252648.693602 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252652.202599 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252652.202607 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252652.202610 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+1798252652.211602 elden phoc[140593]: Starting new layout transaction
+1798252652.211615 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 0, new pending serial 120
+1798252652.211618 elden phoc[140593]: Layout transaction, adding 2th pending configure
+1798252652.211621 elden phoc[140593]: Layersurface 0xab176911f520: current pending serial: 0, new pending serial 121
+1798252652.211623 elden phoc[140593]: Layout transaction, adding 3th pending configure
+1798252652.211625 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 0, new pending serial 122
+1798252652.211633 elden phoc[140593]: Usable area changed, rearranging views
+1798252652.211639 elden phoc[140593]: Layout transaction, adding 4th pending configure
+1798252652.211641 elden phoc[140593]: Layersurface 0xab1768cc8810: current pending serial: 0, new pending serial 124
+1798252652.211643 elden phoc[140593]: Layout transaction, adding 5th pending configure
+1798252652.211645 elden phoc[140593]: Layersurface 0xab17688949f0: current pending serial: 0, new pending serial 125
+1798252652.211647 elden phoc[140593]: Layout transaction, adding 6th pending configure
+1798252652.211649 elden phoc[140593]: Layersurface 0xab17690d9050: current pending serial: 0, new pending serial 126
+1798252652.244547 elden phoc[140593]: Layersurface 0xab1769356390: current pending serial: 122, new pending serial 128
+1798252652.244588 elden phoc[140593]: Usable area changed, rearranging views
+1798252652.325721 elden phoc[140593]: layer-surface ack'ed serial 128
+1798252652.325728 elden phoc[140593]: Layout transaction has 5 configures pending
+1798252652.438455 elden phoc[140593]: Layersurface 0xab1768fa2d10: current pending serial: 120, new pending serial 130
+1798252652.452895 elden phoc[140593]: layer-surface ack'ed serial 121
+1798252652.452902 elden phoc[140593]: Layout transaction has 4 configures pending
+1798252652.464206 elden phoc[140593]: layer-surface ack'ed serial 124
+1798252652.464213 elden phoc[140593]: Layout transaction has 3 configures pending
+1798252652.470544 elden phoc[140593]: layer-surface ack'ed serial 125
+1798252652.470551 elden phoc[140593]: Layout transaction has 2 configures pending
+1798252652.474029 elden phoc[140593]: layer-surface ack'ed serial 126
+1798252652.474037 elden phoc[140593]: Layout transaction has 1 configures pending
+1798252652.521298 elden phoc[140593]: layer-surface ack'ed serial 130
+1798252652.521307 elden phoc[140593]: Layout transaction finished after 309ms
+1798252652.521321 elden phoc[140593]: Would apply layout transaction
+1798252655.739809 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252655.739816 elden phoc[140593]: Adjusting output scale from 3.200000 to 3.200000
+1798252655.739818 elden phoc[140593]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz

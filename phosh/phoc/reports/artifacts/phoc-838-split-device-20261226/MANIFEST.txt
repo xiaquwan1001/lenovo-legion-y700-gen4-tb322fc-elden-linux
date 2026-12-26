@@ -1,0 +1,49 @@
+# r126 phoc !838 split device test — artifacts manifest
+# date: 2026-12-26 10:39 CST ; device: TB322FC/elden (root@192.168.7.1, Linux b slot)
+# working copies live in device/out/t136-mr838-split-device-20261226/ (gitignored)
+
+## device baseline (backed up to host before any write)
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  backup/stock-phoc-0f2b6bd8          # /usr/bin/phoc as found (Debian phoc 0.59.0-1, 1775992 B)
+5bbd6e52b3574ac208983accec050c636ba3bd84e737ef21b84d2116efeaae7b  backup/... (host only) mobi.phosh.phoc.gschema.xml.orig
+7dbf4e55f94d5ccb5bb346b6db7e102bb0a5cc497daf760ace2b06bbfff432b7  backup/... (host only) gschemas.compiled.orig
+015fbb3ba59619bbc40968464c380f2a27119a878b589045038c36331d98abf9  backup/... (host only) elden-session-user.orig
+
+## deployed test binaries (host patchelf rpath '$ORIGIN:/opt/elden-phoc-059')
+9db962563ccb503097e775aa59804b78e57cef28f8395b809d2397693dd0dc80  backup/phoc-838-0001         (838904 B, rework-838-per-output a3178084)
+bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d  backup/phoc-838-0001-0002b   (773408 B, rework-838-behavior 6883eff2)
+c2fecbd7eb2a44511d8bb860f42f36ca39f3201e1d59d43b2e91b64d21f1ff12  backup/libwlroots-0.20.so    (1516232 B, identical in both chroot builds)
+
+## backup/ — 上机件与设备基线件（*.so / 无扩展名二进制按 .gitignore 不入库；sha 见上，副本在 device/out/.../bin 与 backup/）
+backup/phoc-838-0001, backup/phoc-838-0001-0002b, backup/libwlroots-0.20.so, backup/stock-phoc-0f2b6bd8
+
+## harness (source in device/out/t136-mr838-split-device-20261226/)
+92299d601edaf45fbea619bf5ec467e91b48d884c9cde1441bef7883e5d544aa  probe/wlr-cap-timeline (aarch64, host cross-compiled)
+531b53bdb6c2c0830b61d40cf2f12f871daf1fb9660c89056720d6e6c9d437b8  probe/device_run_phase.py
+e7d7a77032955f8203b97655ae30530ee67169bbb0122d2d7092787cd3cdccf8  probe/analyze_r126.py
+bed6c509adf822eb0d52203373f1cfd5d7528fd47d7da7f5d9ebf09e78b2e18c  run.sh
+3ae550e92ac072a0dfe72f347ca5bc43a0b782d3221fbe814ed60c9b54d52957  dbg-capture.sh
+7411cddf24d81e3a8bb732dfab3ceaf64bea05c02b47a6aef52485c125622820  device-scripts/r126-state.sh
+7825f77f8916691c6a790b188717f5f3c636d5a12cfa69573d5627705cdb73f1  device-scripts/r126-gsettings.sh
+0f281b1636321a3573545cf08207f1290b5fdec1f9e386041bd5d486879738f8  device-scripts/r126-restart-greetd.sh
+c38f7822eafd56704174e236c096d14b75197ec595fcbbebccffb70b2c638dbc  device-scripts/r126-rotate.sh
+ec89fa10293f77626e253586357d130040a210005a9560e8cc762bfd1a6d429f  device-scripts/r126-dbg-on.sh
+cfaf152bd75ae8aaaf994157fd35dda0ecdf129385035caa8afd37627163dad1  device-scripts/r126-dbg-off.sh
+
+## data dirs (driver.txt / journal-phoc-window.txt / summary-r126.json / dmesg-tail.txt)
+# 说明：artifacts 口径只入库 .txt/.json/.png（.gitignore:188-210）；日志原件 .log 与 frames.fp 保留在
+data/A-clean    phoc-838-0001        clean lock screen, 11 rotations, 2026-12-26 10:27:29-10:28:08
+data/B-clean    phoc-838-0001-0002b  clean lock screen, 11 rotations, 2026-12-26 10:29:00-10:29:39
+data/osk-A      phoc-838-0001        unlocked + foot + stevia OSK, 11 rotations, 2026-12-26 10:26:07-10:26:45
+data/osk-B      phoc-838-0001-0002b  unlocked + foot + stevia OSK, 11 rotations, 2026-12-26 10:30:05-10:30:44
+data/osk-B-dbg  phoc-838-0001-0002b  same + G_MESSAGES_DEBUG=phoc-layer-surface phoc-layout-transaction phoc-layer-shell, 10:36:20-10:36:58
+# device/out/t136-mr838-split-device-20261226/（工作副本，gitignored）另有 *.log 原件与 frames.fp（7-8 MB/阶段）
+
+## logs (.txt = run.log/restore.log/dbg.log/pre-state-*.log 的副本)
+logs/run.txt, logs/restore.txt, logs/dbg.txt, logs/gsettings-orig.txt, logs/pre-state-1..4.txt
+
+## screens
+screens/foot-check.png        unlocked + foot + stevia OSK visible (0001)
+screens/osk-A-post.png        0001 OSK phase after rotations (lock screen: session restarted before)
+screens/osk-B-pretap.png      0002b OSK phase pre-state (foot + OSK visible)
+screens/osk-B-dbg-pretap.png  0002b debug-capture pre-state (foot + OSK visible)
+screens/osk-B-post.png        0002b OSK phase post-state

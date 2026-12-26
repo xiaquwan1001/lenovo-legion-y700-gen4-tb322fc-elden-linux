@@ -1,0 +1,203 @@
+From 6883eff27eef51b8211238ac21961361396e1635 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 17 Dec 2026 10:37:23 +0800
+Subject: [PATCH] layout-transaction: Do not wait for configures that never get
+ acked
+
+Layer surfaces that are unmapped or destroyed can not commit a buffer for a configure, so a per-output layout transaction would wait for them until it times out after 3s. Only queue mapped surfaces into a transaction, let unmapped/destroyed surfaces leave it and remember the transaction generation so a late ack from an aborted transaction is not counted against a new one.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+
+Assisted-by: pi coding agent (LLM)
+---
+ src/layer-surface.c      | 61 +++++++++++++++++++++++++++++++---------
+ src/layer-surface.h      |  1 +
+ src/layout-transaction.c | 22 +++++++++++++++
+ src/layout-transaction.h |  1 +
+ 4 files changed, 71 insertions(+), 14 deletions(-)
+
+diff --git a/src/layer-surface.c b/src/layer-surface.c
+index dcd8173..d22c172 100644
+--- a/src/layer-surface.c
++++ b/src/layer-surface.c
+@@ -61,6 +61,30 @@ G_DEFINE_TYPE_WITH_CODE (PhocLayerSurface, phoc_layer_surface, G_TYPE_OBJECT,
+ 
+ static void phoc_layer_surface_apply_damage (PhocLayerSurface *self);
+ 
++/*
++ * Stop being part of the layout transaction. When the configure is still
++ * part of the current transaction tell it, otherwise (the transaction
++ * timed out meanwhile) just forget it.
++ */
++static void
++phoc_layer_surface_leave_transaction (PhocLayerSurface *self)
++{
++  PhocOutput *output;
++  PhocLayoutTransaction *transaction;
++
++  if (!self->pending_serial)
++    return;
++
++  output = phoc_layer_surface_get_output (self);
++  if (output) {
++    transaction = phoc_output_get_layout_transaction (output);
++    if (self->pending_generation == phoc_layout_transaction_get_generation (transaction))
++      phoc_layout_transaction_notify_layer_configured (transaction);
++  }
++
++  self->pending_serial = 0;
++}
++
+ static void
+ phoc_layer_surface_child_root_get_box (PhocChildRoot *root, struct wlr_box *box)
+ {
+@@ -283,14 +307,8 @@ handle_surface_commit (struct wl_listener *listener, void *data)
+ 
+   if (self->pending_serial &&
+       self->layer_surface->current.configure_serial >= self->pending_serial) {
+-    PhocOutput *layer_output = phoc_layer_surface_get_output (self);
+-
+     g_debug ("layer-surface ack'ed serial %d", self->layer_surface->current.configure_serial);
+-    if (layer_output) {
+-      phoc_layout_transaction_notify_layer_configured (
+-        phoc_output_get_layout_transaction (layer_output));
+-    }
+-    self->pending_serial = 0;
++    phoc_layer_surface_leave_transaction (self);
+   }
+ }
+ 
+@@ -384,6 +402,8 @@ handle_unmap (struct wl_listener *listener, void *data)
+   PhocOutput *output = phoc_layer_surface_get_output (self);
+ 
+   self->mapped = false;
++  /* An unmapped surface won't commit a buffer for the configure */
++  phoc_layer_surface_leave_transaction (self);
+ 
+   wl_list_remove (&self->new_subsurface.link);
+   phoc_layer_surface_drop_child_surfaces (self);
+@@ -404,6 +424,8 @@ handle_destroy (struct wl_listener *listener, void *data)
+ {
+   PhocLayerSurface *self = wl_container_of (listener, self, destroy);
+ 
++  /* A destroyed surface never acks the configure */
++  phoc_layer_surface_leave_transaction (self);
+   /* Emit this before dropping the last ref so reference holders can react
+    * while the object is still alive. */
+   g_signal_emit (self, signals[SIGNAL_DESTROY], 0);
+@@ -739,16 +761,26 @@ phoc_layer_surface_covers_output (PhocLayerSurface *self)
+ void
+ phoc_layer_surface_send_configure (PhocLayerSurface *self)
+ {
++  PhocOutput *output;
++  PhocLayoutTransaction *transaction;
+   guint32 pending_serial;
+   g_assert (PHOC_IS_LAYER_SURFACE (self));
+ 
+-  /* We're not part of a transaction yet but need to */
+-  if (!self->pending_serial) {
+-    PhocOutput *output = phoc_layer_surface_get_output (self);
++  output = phoc_layer_surface_get_output (self);
++  g_return_if_fail (output);
++  transaction = phoc_output_get_layout_transaction (output);
++
++  /* The transaction this configure was part of timed out */
++  if (self->pending_serial &&
++      self->pending_generation != phoc_layout_transaction_get_generation (transaction))
++    self->pending_serial = 0;
+ 
+-    g_return_if_fail (output);
+-    phoc_layout_transaction_add_layer_dirty (
+-      phoc_output_get_layout_transaction (output));
++  /* We're not part of a transaction yet but need to. Unmapped surfaces
++   * aren't visible and may not commit until they get mapped again, so
++   * waiting for them would only stall the transaction until it times out. */
++  if (!self->pending_serial && self->mapped) {
++    phoc_layout_transaction_add_layer_dirty (transaction);
++    self->pending_generation = phoc_layout_transaction_get_generation (transaction);
+   }
+ 
+   pending_serial = wlr_layer_surface_v1_configure (self->layer_surface,
+@@ -758,7 +790,8 @@ phoc_layer_surface_send_configure (PhocLayerSurface *self)
+            self,
+            self->pending_serial,
+            pending_serial);
+-  self->pending_serial = pending_serial;
++  if (self->pending_serial || self->mapped)
++    self->pending_serial = pending_serial;
+ }
+ 
+ /**
+diff --git a/src/layer-surface.h b/src/layer-surface.h
+index 1cb2c48..9b11855 100644
+--- a/src/layer-surface.h
++++ b/src/layer-surface.h
+@@ -43,6 +43,7 @@ struct _PhocLayerSurface {
+   GSList            *child_surfaces;
+   /* Last not yet ACKed serial */
+   uint32_t           pending_serial;
++  guint              pending_generation;
+ };
+ 
+ PhocLayerSurface *phoc_layer_surface_new (struct wlr_layer_surface_v1 *layer_surface);
+diff --git a/src/layout-transaction.c b/src/layout-transaction.c
+index e87c35a..f47e3bb 100644
+--- a/src/layout-transaction.c
++++ b/src/layout-transaction.c
+@@ -34,6 +34,9 @@ struct _PhocLayoutTransaction {
+   gint64                starttime;
+   guint                 pending_layer_configures;
+   guint                 layer_timer_id;
++  /* Bumped when a transaction is aborted so configures that were pending
++   * in it can't be counted against a later one */
++  guint                 generation;
+ };
+ G_DEFINE_TYPE (PhocLayoutTransaction, phoc_layout_transaction, G_TYPE_OBJECT)
+ 
+@@ -53,6 +56,7 @@ abort_transaction (PhocLayoutTransaction *self)
+   apply_transaction (self);
+ 
+   self->pending_layer_configures = 0;
++  self->generation++;
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ACTIVE]);
+ }
+ 
+@@ -155,6 +159,24 @@ phoc_layout_transaction_is_active (PhocLayoutTransaction *self)
+   return self->pending_layer_configures > 0;
+ }
+ 
++/**
++ * phoc_layout_transaction_get_generation:
++ * @self: The transaction
++ *
++ * Layer surfaces remember the generation they joined a transaction in.
++ * Once a transaction got aborted (timeout) the generation changes and
++ * stale configures must not be reported anymore.
++ *
++ * Returns: The current generation
++ */
++guint
++phoc_layout_transaction_get_generation (PhocLayoutTransaction *self)
++{
++  g_assert (PHOC_IS_LAYOUT_TRANSACTION (self));
++
++  return self->generation;
++}
++
+ /**
+  * phoc_layout_transaction_add_layer_dirty:
+  * @self: The transaction
+diff --git a/src/layout-transaction.h b/src/layout-transaction.h
+index 1145976..70f161a 100644
+--- a/src/layout-transaction.h
++++ b/src/layout-transaction.h
+@@ -20,5 +20,6 @@ phoc_layout_transaction_new (void);
+ gboolean          phoc_layout_transaction_is_active (PhocLayoutTransaction *self);
+ void              phoc_layout_transaction_notify_layer_configured (PhocLayoutTransaction *self);
+ void              phoc_layout_transaction_add_layer_dirty (PhocLayoutTransaction *self);
++guint             phoc_layout_transaction_get_generation (PhocLayoutTransaction *self);
+ 
+ G_END_DECLS
+-- 
+2.53.0
+

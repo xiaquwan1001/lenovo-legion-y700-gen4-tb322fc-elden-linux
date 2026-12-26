@@ -1,0 +1,92 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=1329599）
+2026年 12月 26日 星期六 10:14:42 CST
+---root
+总计 240
+drwx------ 15 root root   4096 12月24日 16:50 .
+drwxr-xr-x 18 root root   4096 12月19日 19:08 ..
+drwxr-x---  2 root root   4096 12月19日 20:30 .android
+drwxr-xr-x  2 root root   4096 12月19日 22:14 bak-navintent-20261219
+-rw-r--r--  1 root root    607 2026年 5月31日 .bashrc
+drwx------  3 root root   4096 12月23日 15:16 .cache
+drwx------  9 root root   4096 12月24日 11:05 .config
+-rw-r--r--  1 root root    571 12月20日 14:34 denial-droidloom-phase.log
+-rw-r--r--  1 root root   3936 12月19日 21:43 devenv-pre-20261219.tar.gz
+-rw-r--r--  1 root root 136267 12月19日 21:43 devenv-pre-dpkg.txt
+-rw-r--r--  1 root root    528 12月21日 16:19 droidloom-67-phase.log
+drwxr-xr-x  4 root root   4096 12月21日 16:19 droidloom-backup-67-20261221-161901
+drwxr-xr-x  2 root root   4096 12月20日 14:34 droidloom-backup-d67-20261220-063423
+drwxr-xr-x  2 root root   4096 12月20日 14:36 droidloom-backup-d67-stage6-20261220-063601
+drwxr-xr-x  2 root root   4096 12月20日 14:33 droidloom-backup-pre-20261220-063352
+drwx------  7 root root   4096 12月20日 14:34 droidloom-d67
+-rw-r--r--  1 root root   1767 12月19日 22:00 .gitconfig
+drwx------  3 root root   4096 12月19日 19:05 .local
+drwxr-xr-x  2 root root   4096 12月21日 16:19 logs
+-rw-r--r--  1 root root  13523 12月25日 11:39 powerlog.txt
+drwxr-xr-x  4 root root   4096 12月21日 06:57 pre-mobian-20261220
+-rw-r--r--  1 root root    132 2026年 5月31日 .profile
+drwx------  2 root root   4096 12月19日 22:00 .ssh
+-rw-r--r--  1 root root      2 12月24日 16:50 tracing_on
+---opt
+总计 12
+drwxr-xr-x  3 root root 4096 12月22日 12:37 .
+drwxr-xr-x 18 root root 4096 12月19日 19:08 ..
+drwxrwxr-x  6 1000 1000 4096 12月22日 11:14 atl-arm64
+ls: 无法访问 '/opt/elden-phoc-059': 没有那个文件或目录
+---wlroots
+ls: 无法访问 '/usr/lib/aarch64-linux-gnu/libwlroots*': 没有那个文件或目录
+---dpkg
+ii  libphosh-0.45-0:arm64                      0.59.0-1+b1                           arm64    Pure Wayland shell for mobile devices - binding shared library
+ii  mobian-phosh                               0.5.6                                 all      Mobian -- full Phosh environment
+ii  mobian-phosh-base                          0.5.6                                 all      Mobian -- base Phosh environment
+ii  mobian-phosh-extras                        0.5.6                                 all      Mobian -- extra applications for the Phosh environment
+ii  mobian-phosh-phone                         0.5.6                                 all      Mobian -- telephony applications for the Phosh environment
+ii  mobian-tweaks-phosh                        0.6.1                                 all      Mobian -- Configuration settings for Phosh
+ii  phoc                                       0.59.0-1                              arm64    Wayland compositor for mobile phones
+ii  phosh                                      0.59.0-1+b1                           arm64    Pure Wayland shell for mobile devices
+ii  phosh-antispam                             3.5-1+b2                              arm64    Reject spam calls for gnome-calls
+ii  phosh-common                               0.59.0-1                              all      Pure Wayland shell for mobile devices - Common files
+---os
+PRETTY_NAME="Debian GNU/Linux forky/sid"
+NAME="Debian GNU/Linux"
+VERSION_CODENAME=forky
+---home
+总计 1036
+drwx------ 29 xuqianhui1001 xuqianhui1001   4096 12月25日 09:34 .
+drwxr-xr-x  3 root          root            4096 12月19日 19:08 ..
+drwxr-xr-x  2 xuqianhui1001 xuqianhui1001   4096 12月19日 19:08 公共
+drwxr-xr-x  2 xuqianhui1001 xuqianhui1001   4096 12月19日 19:08 模板
+drwxr-sr-x  3 xuqianhui1001 xuqianhui1001   4096 12月20日 14:36 视频
+drwxr-sr-x  3 xuqianhui1001 xuqianhui1001   4096 12月20日 14:36 图片
+drwxr-sr-x  2 xuqianhui1001 xuqianhui1001   4096 12月19日 19:08 文档
+drwxr-sr-x  2 xuqianhui1001 xuqianhui1001   4096 12月21日 23:01 下载
+drwxr-xr-x  4 xuqianhui1001 xuqianhui1001   4096 12月22日 10:08 项目
+drwxr-sr-x  3 xuqianhui1001 xuqianhui1001   4096 12月20日 14:36 音乐
+drwxr-xr-x  2 xuqianhui1001 xuqianhui1001   4096 12月19日 19:08 桌面
+drwxrwxr-x  5 xuqianhui1001 xuqianhui1001   4096 12月24日 17:26 agent-utility
+drwxr-x---  3 xuqianhui1001 xuqianhui1001   4096 12月23日 01:20 .android
+drwxrwxr-x  4 xuqianhui1001 xuqianhui1001   4096 12月23日 00:19 android-dev
+-rw-r--r--  1 root          root          911070 12月22日 12:37 atl-accelerace.apk
+drwx------  3 xuqianhui1001 xuqianhui1001   4096 12月24日 00:41 backups
+-rw-------  1 xuqianhui1001 xuqianhui1001   1458 12月25日 09:40 .bash_history
+-rw-r--r--  1 xuqianhui1001 xuqianhui1001    220  9月 4日 16:34 .bash_logout
+-rw-r--r--  1 xuqianhui1001 xuqianhui1001   3640 12月24日 08:20 .bashrc
+---tmp
+adb.1001.log
+Bettbox_9df5e09f.sock
+node-compile-cache
+pi-config-sync.origin.err
+pi-config-sync.ustc.err
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-bluetooth.service-ohthYn
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-chrony.service-6BrPky
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-droidloom-braun-camera-stub.service-V9vC2k
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-iio-sensor-proxy.service-q63a24
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-lm-sensors.service-dxo4TI
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-ModemManager.service-sbyT22
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-NetworkManager.service-APPzCz
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-polkit.service-8VXBs6
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-power-profiles-daemon.service-v784Qh
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-systemd-logind.service-egnpN0
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-upower.service-3t917h
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-vnstat.service-OOvfI3
+systemd-private-ab11fe542ecb4e32a5ffbfb40017fed1-vvmd.service-36QOQX
