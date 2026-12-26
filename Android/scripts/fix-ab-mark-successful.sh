@@ -1,6 +1,6 @@
 #!/bin/sh
 # 在役说明（2026-12-21 头注勘误；活引用：phosh/scripts/deploy-desktop-shell.sh:504,521 装机并校验 sha、
-#   device/scripts/slot-switch.sh:17 回 b 槽后调用、droidloom/scripts/denial-rootfs-build.sh:126 装机）：
+#   device/scripts/slot-switch.sh:17 回 b 槽后调用、droidloom/denial-line/scripts/denial-rootfs-build.sh:126 装机）：
 #   本脚本现役。Debian 13 trixie（systemd PID1）根走 `--install` + `--mark-once`，由
 #   distro/rootfs/debian/units-extra/ab-mark-successful.service 调用（见下方 2026-11-22 重写段）。
 #   `--alpine-install` 分支是 Alpine/OpenRC 历史路径（/etc/init.d/qbootctl + rc-update/rc-service）；

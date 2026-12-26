@@ -31,7 +31,7 @@
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="$(cd "$HERE/../.." && pwd)"
+REPO="$(cd "$HERE/../../../.." && pwd)"
 PAYLOAD="${PAYLOAD:-$HERE/payload/droidloom-probe}"
 TARGET_PATH="/bin/hw/droidloom-probe"
 SRC="${SRC:-$HOME/.cache/pi-tmp/dl61/pkg/image/usr/lib/droidloom/images/images/vendor.raw.img}"
@@ -174,8 +174,8 @@ log "S5 改后超级块"
 
 # ---------------------------------------------------------------- S6 全树元数据
 log "S6 全树元数据（android-img-lswalk.py，只读）"
-t python3 "$REPO/scripts/android-img-lswalk.py" --img "$BASE_IMG"  --root / --out "$OUT/06-tree-base.tsv"  --max-depth 12 --jobs 8 2>&1 | sed 's/^/[base] /'
-t python3 "$REPO/scripts/android-img-lswalk.py" --img "$PROBE_IMG" --root / --out "$OUT/06-tree-probe.tsv" --max-depth 12 --jobs 8 2>&1 | sed 's/^/[probe] /'
+t python3 "$REPO/Android/scripts/android-img-lswalk.py" --img "$BASE_IMG"  --root / --out "$OUT/06-tree-base.tsv"  --max-depth 12 --jobs 8 2>&1 | sed 's/^/[base] /'
+t python3 "$REPO/Android/scripts/android-img-lswalk.py" --img "$PROBE_IMG" --root / --out "$OUT/06-tree-probe.tsv" --max-depth 12 --jobs 8 2>&1 | sed 's/^/[probe] /'
 
 # ---------------------------------------------------------------- S7 全树内容 sha（逐件）
 content_manifest() { # $1=img $2=meta.tsv $3=out.tsv

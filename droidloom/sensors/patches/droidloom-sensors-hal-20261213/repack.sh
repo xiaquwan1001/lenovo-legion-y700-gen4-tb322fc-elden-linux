@@ -12,12 +12,12 @@
 # 退出码：0=成功且差异恰为 5 added；2=前置不满足；3=断言失败
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="$(cd "$HERE/../.." && pwd)"
+REPO="$(cd "$HERE/../../../.." && pwd)"
 BASE="${1:-$HERE/dl64/usr/lib/droidloom/images/images/vendor.raw.img}"
 OUT="${2:-$HERE/vendor-r94-sensors.img}"
 PAYLOAD="${PAYLOAD:-$HERE/payload}"
 LOG="$HERE/repack.log"
-LSWALK="$REPO/scripts/android-img-lswalk.py"
+LSWALK="$REPO/Android/scripts/android-img-lswalk.py"
 t() { timeout -k 5 600 "$@"; }
 
 [ -f "$BASE" ] || { echo "FATAL: 缺基础镜像 $BASE" >&2; exit 2; }

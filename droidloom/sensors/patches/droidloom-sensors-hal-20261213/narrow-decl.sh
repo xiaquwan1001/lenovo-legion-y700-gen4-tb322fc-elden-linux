@@ -13,12 +13,12 @@
 # 退出码：0=成功；2=前置不满足；3=断言失败
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="$(cd "$HERE/../.." && pwd)"
+REPO="$(cd "$HERE/../../../.." && pwd)"
 IN_IMG="${1:?用法: $0 <入镜像> <出镜像>}"
 OUT_IMG="${2:?用法: $0 <入镜像> <出镜像>}"
 PAYLOAD="${PAYLOAD:-$HERE/payload/app-compatibility.xml}"
 TARGET=/etc/permissions/android.hardware.droidloom_app_compatibility.xml
-LSWALK="$REPO/scripts/android-img-lswalk.py"
+LSWALK="$REPO/Android/scripts/android-img-lswalk.py"
 LOG="$HERE/narrow-decl.log"
 t() { timeout -k 5 900 "$@"; }
 

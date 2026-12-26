@@ -46,7 +46,7 @@
 # 66 相对 64 的相关面：`text_input.rs` +183（ime_options / action_id / enter_action / submit action）、
 #   `main.rs` +113 ⇒ 0002（held）需按 66 上下文 rebase（1 个 hunk 手工落位：forced-enable 段前已插入
 #   enter_action 调用），0003（key_target）在 66 上 `git apply --check` rc=0 原样重放。
-#   重打件 = droidloom/patches/local/droidloom-66/{0002,0003}；产物 = device/out/droidloom-66/runtime-bins/。
+#   重打件 = droidloom/local-patches/patches/droidloom-66/{0002,0003}；产物 = device/out/droidloom-66/runtime-bins/。
 # helper 用 **66 官方件**（runuser 形态 B，check_helper_004 双形态兼容；我方 004 已由上游 e22c6ff 收）。
 # 未上机前的边界：aarch64 `droidloom-base` 仍停 0.1.0-49（#112 现态仍成立），base 面只能用 49
 #   （image / runtime 的 aarch64 已有 66 包）。

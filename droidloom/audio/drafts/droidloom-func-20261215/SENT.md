@@ -32,4 +32,4 @@ timeout -k 20 120 gh api repos/denialwm/droidloom/issues/130 --jq .body | diff -
 ## 2026-12-21 回复 #130（作者称不可复现）
 
 - 回复 comment：`7912576868` <https://github.com/denialwm/droidloom/issues/130#issuecomment-7912576868>（`2026-12-21T12:51:34Z`，1148 字符 / 8 行；`upstream-gate check --kind reply` rc=0，attach `#130`）。
-- 复核结论见 `droidloom/reports/droidloom-issue130-followup-20261221.md`：屏亮 + AudioPreview 前台时 `mutedState:none`、sink monitor rms=121.74/137.39；r106 未记录 DPMS/wlopm 是最小方法缺口，原静音读数与「显示休眠/非前台加固」一致。
+- 复核结论见 `droidloom/audio/reports/droidloom-issue130-followup-20261221.md`：屏亮 + AudioPreview 前台时 `mutedState:none`、sink monitor rms=121.74/137.39；r106 未记录 DPMS/wlopm 是最小方法缺口，原静音读数与「显示休眠/非前台加固」一致。

@@ -4,7 +4,7 @@
 # Runs as root via pi-root run-script (root copy).
 # Usage: denial-rootfs-build.sh [all|build|postinstall|image] [--background]
 set -uo pipefail
-ROOT=/home/xuqianhui/y700-elden
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 MODE=${1:-all}
 if [ "${2:-}" = "--background" ]; then
 	LOG_DIR=$ROOT/device/out/denial-rootfs

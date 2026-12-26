@@ -1,10 +1,10 @@
 #!/bin/bash
 # denial-sensors-verify.sh — read-only acceptance for the Denial Mobile SSC sensor stack.
-# Usage: bash droidloom/scripts/denial-sensors-verify.sh [TARGET]
+# Usage: bash droidloom/denial-line/scripts/denial-sensors-verify.sh [TARGET]
 #   TARGET default root@192.168.7.1. Holds device/scripts/device-lock.sh, per-command timeout -k.
 # Exit: 0 all checks pass; 1 any check fails.
 set -uo pipefail
-ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 TARGET=${1:-${TARGET:-root@192.168.7.1}}
 SSH_OPTS=${SSH_OPTS:--o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR}
 rsh() { timeout -k 5 "${STMO:-20}" ssh $SSH_OPTS "$TARGET" "$@"; }

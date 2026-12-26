@@ -37,7 +37,7 @@ frames=472064 rms=137.39 peak=1360
 第二轮（保留 Settings 窗口在屏、屏亮，再起播 AudioPreview）：
 `mCurrentFocus=...com.android.music.AudioPreview`、`mutedState:none`、`frames=424960 rms=121.74 peak=1463`。
 
-对照：r106 全部臂（`droidloom/reports/droidloom-func-r106-20261215.md` §4.1）`mutedState:opControlAudio`、`rms=0.00 peak=0`；当时 `am start` 前宿主焦点读数为 Settings，且未读 `wlopm`/DPMS。
+对照：r106 全部臂（`droidloom/audio/reports/droidloom-func-r106-20261215.md` §4.1）`mutedState:opControlAudio`、`rms=0.00 peak=0`；当时 `am start` 前宿主焦点读数为 Settings，且未读 `wlopm`/DPMS。
 
 `wlopm`/output-power caveat 现查：
 ```
@@ -54,7 +54,7 @@ droidloom-wayland[...]: Droidloom output-power control retired; waiting for outp
 
 - 草稿 `/tmp/r130-reply.md`（8 行 / 1148 字符）；`upstream-gate probe/dedup/flood + check --kind reply --attach-decision attach:https://github.com/denialwm/droidloom/issues/130` ⇒ rc=0。
 - 实发：`gh issue comment 130 -R denialwm/droidloom --body-file /tmp/r130-reply.md` → <https://github.com/denialwm/droidloom/issues/130#issuecomment-7912576868>；`gh api repos/denialwm/droidloom/issues/comments/7912576868` 回读 `user=xiaquwan1001`、`length=1148`、`created_at=2026-12-21T12:51:34Z`。
-- 台账：`droidloom/drafts/droidloom-func-20261215/SENT.md` 追加本次回帖记录。
+- 台账：`droidloom/audio/drafts/droidloom-func-20261215/SENT.md` 追加本次回帖记录。
 
 ## 3 未做 / 边界
 
