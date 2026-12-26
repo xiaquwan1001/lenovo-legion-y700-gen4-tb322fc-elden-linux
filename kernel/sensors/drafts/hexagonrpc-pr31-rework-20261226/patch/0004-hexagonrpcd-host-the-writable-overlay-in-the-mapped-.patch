@@ -1,0 +1,3881 @@
+From baa006e0343a64e06771652432a5b979b9989706 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:39:44 +0800
+Subject: [PATCH 4/5] hexagonrpcd: host the writable overlay in the mapped file
+ type
+
+Rework the writable overlay so it no longer spreads through hexagonfs:
+
+ - hexagonfs.c goes back to upstream's segment walker (fd->up/pop_dir).
+   The global overlay_root, fd->vpath, path_init/path_append/path_pop,
+   overlay_vpath, open_maybe_overlaid and walk_openat are gone, and read
+   paths no longer stat a second path per segment.
+ - The overlay lives inside hexagonfs_mapped.c: a new dirent type
+   struct hexagonfs_mapped_path { lower, upper, or_empty } is selected
+   explicitly by rpcd_builder.  Mapped overlay directories keep both
+   dirfds, prefer the upper tree while reading, mirror lower directories
+   in the upper tree while descending, merge readdir (upper entries
+   shadow and deduplicate lower ones), and copy files up on the write
+   path.  'w' still does not truncate the copied-up file.
+ - mapped_ctx is zero-initialized and writable is set explicitly, so
+   mapped_stat() reports S_IWUSR deterministically instead of depending on
+   heap contents; mapped_write() loops on short writes; the mapped tables
+   implement write/fsync, and hexagonfs_fsync() returns -ENOSYS only for
+   backends with no fsync.
+ - Directory-level openat_write/mkdir/unlink/rename and file-level
+   open_write callbacks are added to struct hexagonfs_file_ops.
+   hexagonfs_openat_write/remove/rename resolve the parent through the
+   normal tree walk, so dirfd and absolute paths behave like reads, and
+   reject '..' segments.  Lower-only sources return -EPERM with a loud
+   stderr log line; virt_dir refuses unlink/rename the same way.
+ - rpcd_builder takes the -O directory and builds one registry directory
+   shared by /persist, /sns, /vendor/etc/sensors/registry and their
+   /mnt/vendor and /system/vendor aliases, with sns_reg_version and
+   parsed_file_list.csv kept as or-empty entries.  -O no longer sets a
+   process-wide static; rpcd.c passes it to construct_root_dir().
+ - hexagonfs.h drops hexagonfs_set_overlay/overlay_enabled and
+   hexagonfs_mapped_open; interface/apps_std.h declares the method
+   definitions const.
+ - apps_std implements the methods declared in interface/apps_std:
+   fwrite (5), fsync (23), fremove (24), frename (33), fopen_fd (34),
+   fclose_fd (35) and fopen_with_env_fd (36).  The decoder puts scalar
+   arguments in inbufs[0] and each BLOB_SEQ in inbufs[1..], so fix the
+   indices for 24 (path = inbufs[1]), 33 (from/to = inbufs[1]/[2]),
+   34 (path/mode = inbufs[1]/[2]) and 36 (env/path/mode = inbufs[1]/[3]/[4]).
+   Methods 19/34/36 share one apps_std_open_path() helper so 'w'/'a'
+   either all take the writable hexagonfs path or all return
+   AEE_EUNSUPPORTED, add NUL-termination checks, fix the
+   strerror(errno)/strerror(-fd) mixes, log failed remove/rename calls,
+   and close fds from the top down in deinit so the root is not freed
+   before its children.  The upstream positional apps_std_procs[] table
+   style is kept; the new methods are filled into their slots instead of
+   rewriting the table.
+ - README and the man page document the -O semantics: all registry
+   aliases share one overlay file, lower-only files cannot be removed or
+   renamed (EPERM plus a log line), and mode 'w' intentionally does not
+   truncate the overlay copy.
+ - tests/test_overlay.c is rewritten for the new type (copy-up, no
+   truncate, append, overlay-only file/dir, merged readdir, dirfd-relative
+   remove/rename, '..' rejection, EPERM on lower-only sources, stat write
+   bit with and without -O); tests/test_hexagonfs.c gains the read-only
+   stat and mapped_or_empty -EROFS assertions; tests/test_rpcd_builder.c
+   checks every alias, the unified dirent pointer, the entry count and
+   overlay paths; tests/test_apps_std.c is new: method-table invariants,
+   the 24/33 argument layout, and the 19/34/36 x r/w/a x overlay matrix.
+
+This change was prepared with AI assistance (pi); the author reviewed the code,
+reproduced the measurements on the hardware and takes responsibility for it.
+
+Assisted-by: pi
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ README.md                        |  11 +
+ hexagonrpcd/apps_std.c           | 336 ++++++++++++-
+ hexagonrpcd/hexagonfs.c          | 254 +++++++++-
+ hexagonrpcd/hexagonfs.h          |  44 +-
+ hexagonrpcd/hexagonfs_mapped.c   | 785 ++++++++++++++++++++++++++++++-
+ hexagonrpcd/hexagonfs_virt_dir.c |  44 ++
+ hexagonrpcd/hexagonrpcd.1        |  23 +
+ hexagonrpcd/rpcd.c               |  14 +-
+ hexagonrpcd/rpcd_builder.c       | 169 ++++---
+ hexagonrpcd/rpcd_builder.h       |   3 +-
+ tests/meson.build                |  33 ++
+ tests/test_apps_std.c            | 564 ++++++++++++++++++++++
+ tests/test_hexagonfs.c           |  70 +++
+ tests/test_overlay.c             | 692 +++++++++++++++++++++++++++
+ tests/test_rpcd_builder.c        | 185 ++++++++
+ 15 files changed, 3117 insertions(+), 110 deletions(-)
+ create mode 100644 tests/test_apps_std.c
+ create mode 100644 tests/test_overlay.c
+ create mode 100644 tests/test_rpcd_builder.c
+
+diff --git a/README.md b/README.md
+index c2f29dc..aa19177 100644
+--- a/README.md
++++ b/README.md
+@@ -139,6 +139,17 @@ defined by the `-R` option, or in `/usr/share/qcom` by default:
+ These files and directories should be populated with files from your device's
+ Android firmware.
+ 
++The tree below `-R` is never modified. With `-O DIR`, hexagonrpcd backs the
++registry entries (`/persist/sensors/registry`, `/sns/sensors/registry` and
++`/vendor/etc/sensors/registry`, plus their `/mnt/vendor` and `/system/vendor`
++aliases) with a copy-up overlay in `DIR`: the first write copies the file from
++`-R` into `DIR` (creating parent directories as needed), later reads and
++directory listings prefer the overlay copy, and files that exist only below
++`-R` cannot be removed or renamed (EPERM plus a log line). Other paths are
++read-only. Without `-O`, opening a file for writing fails with
++AEE_EUNSUPPORTED. Writing with mode `w` intentionally does not truncate the
++overlay copy; the firmware reopens its registry for writing several times.
++
+ If you can pass the `-R` option, the convention is to pass `-R
+ /usr/share/qcom/SOC/VENDOR/DEVICE`, where SOC is the SoC name in lowercase,
+ VENDOR is the capitalized name of the device vendor, and DEVICE is the device
+diff --git a/hexagonrpcd/apps_std.c b/hexagonrpcd/apps_std.c
+index 7172bf0..272c6af 100644
+--- a/hexagonrpcd/apps_std.c
++++ b/hexagonrpcd/apps_std.c
+@@ -20,7 +20,9 @@
+  */
+ 
+ #include <errno.h>
++#include <fcntl.h>
+ #include <libhexagonrpc/error.h>
++#include <stdbool.h>
+ #include <stdio.h>
+ #include <stdint.h>
+ #include <string.h>
+@@ -45,6 +47,53 @@ static const int apps_std_whence_table[] = {
+ 	SEEK_END,
+ };
+ 
++/*
++ * Every string argument is passed as a BLOB_SEQ, so the decoder gives us
++ * its length in the buffer itself rather than the NUL-terminated length.
++ */
++static bool inbuf_str_ok(const struct fastrpc_io_buffer *buf)
++{
++	return buf->s > 0 && ((const char *) buf->p)[buf->s - 1] == '\0';
++}
++
++/*
++ * Open a file for any of the three "open a file" methods.
++ *
++ * 'w' and 'a' go through the writable hexagonfs path; everything else is a
++ * read-only open.  'w' does not truncate the copied-up file: this firmware
++ * reopens the same file for writing several times while it builds its
++ * registry, so O_TRUNC loses everything written before (measured: the
++ * registry shrank and the accelerometer and proximity sensors disappeared
++ * from the sensor list).
++ */
++static uint32_t apps_std_open_path(struct apps_std_ctx *ctx, int dirfd,
++				   const char *path, char rw_mode, int *out_fd)
++{
++	int fd;
++
++	if (rw_mode == 'w' || rw_mode == 'a') {
++		fd = hexagonfs_openat_write(ctx->fds, ctx->rootfd, dirfd, path,
++					    rw_mode == 'a' ? O_APPEND : 0);
++		if (fd == -EROFS) {
++			fprintf(stderr, "Could not open %s for writing: the writable overlay is not configured\n",
++					path);
++			return AEE_EUNSUPPORTED;
++		}
++	} else {
++		fd = hexagonfs_openat(ctx->fds, ctx->rootfd, dirfd, path);
++	}
++
++	if (fd < 0) {
++		fprintf(stderr, "Could not open %s: %s\n", path,
++				strerror(-fd));
++		return AEE_EFAILED;
++	}
++
++	*out_fd = fd;
++
++	return 0;
++}
++
+ /*
+  * This is a placeholder function used to complete any I/O operations.
+  * File descriptors do not have a flush operation because their reads and
+@@ -120,6 +169,149 @@ static uint32_t apps_std_fread(void *data,
+ 	return 0;
+ }
+ 
++static uint32_t apps_std_fwrite(void *data,
++				const struct fastrpc_io_buffer *inbufs,
++				struct fastrpc_io_buffer *outbufs)
++{
++	struct apps_std_ctx *ctx = data;
++	const struct {
++		uint32_t fd;
++		uint32_t buf_size;
++	} *first_in = inbufs[0].p;
++	struct {
++		uint32_t written;
++		uint32_t is_eof;
++	} *first_out = outbufs[0].p;
++	ssize_t ret;
++
++	ret = hexagonfs_write(ctx->fds, first_in->fd, first_in->buf_size,
++			      inbufs[1].p);
++	if (ret < 0) {
++		/*
++		 * Virtual files cannot be written; the firmware is happy as
++		 * long as the write is accepted.  The real mapped backends now
++		 * report -EROFS/-EBADF instead of silently succeeding.
++		 */
++		if (ret == -ENOSYS) {
++			static bool warned;
++
++			if (!warned) {
++				fprintf(stderr, "Ignoring writes to virtual files\n");
++				warned = true;
++			}
++
++			first_out->written = first_in->buf_size;
++			first_out->is_eof = 0;
++
++			return 0;
++		}
++
++		fprintf(stderr, "Could not write file: %s\n", strerror(-ret));
++		return AEE_EFAILED;
++	}
++
++#ifdef HEXAGONRPC_VERBOSE
++	printf("write(%u, %u) -> %ld\n", first_in->fd, first_in->buf_size, ret);
++#endif
++
++	first_out->written = ret;
++	first_out->is_eof = 0;
++
++	return 0;
++}
++
++static uint32_t apps_std_fopen_fd(void *data,
++				  const struct fastrpc_io_buffer *inbufs,
++				  struct fastrpc_io_buffer *outbufs)
++{
++	struct apps_std_ctx *ctx = data;
++	uint32_t *out = outbufs[0].p;
++	uint32_t ret;
++	int fd;
++
++	/* inbufs[0] is the scalar buffer; the strings start at inbufs[1]. */
++	if (!inbuf_str_ok(&inbufs[1]) || !inbuf_str_ok(&inbufs[2]))
++		return AEE_EBADPARM;
++
++	ret = apps_std_open_path(ctx, ctx->rootfd,
++				 (const char *) inbufs[1].p,
++				 ((const char *) inbufs[2].p)[0], &fd);
++	if (ret)
++		return ret;
++
++	out[0] = fd;
++	out[1] = 0;
++
++	return 0;
++}
++
++static uint32_t apps_std_fclose_fd(void *data,
++				   const struct fastrpc_io_buffer *inbufs,
++				   struct fastrpc_io_buffer *outbufs)
++{
++	struct apps_std_ctx *ctx = data;
++	/*
++	 * Methods above 30 carry the method ID as the first word of the scalar
++	 * buffer (see listener.c), so the fd argument follows it.
++	 */
++	const uint32_t *fd = (const uint32_t *) inbufs[0].p + 1;
++
++	return hexagonfs_close(ctx->fds, *fd) ? AEE_EFAILED : 0;
++}
++
++static uint32_t apps_std_fopen_with_env_fd(void *data,
++					   const struct fastrpc_io_buffer *inbufs,
++					   struct fastrpc_io_buffer *outbufs)
++{
++	struct apps_std_ctx *ctx = data;
++	uint32_t *out = outbufs[0].p;
++	const char *env = inbufs[1].p;
++	const char *path = inbufs[3].p;
++	char rw_mode;
++	uint32_t ret;
++	int dirfd, fd;
++
++	/* inbufs[0] is the scalar buffer; the strings start at inbufs[1]. */
++	if (!inbuf_str_ok(&inbufs[1]) || !inbuf_str_ok(&inbufs[3])
++	 || !inbuf_str_ok(&inbufs[4]))
++		return AEE_EBADPARM;
++
++	rw_mode = ((const char *) inbufs[4].p)[0];
++	if (rw_mode == 'w' || rw_mode == 'a') {
++		ret = apps_std_open_path(ctx, ctx->rootfd, path, rw_mode, &fd);
++		if (ret)
++			return ret;
++
++		out[0] = fd;
++		out[1] = 0;
++		return 0;
++	}
++
++	if (!strcmp(env, "ADSP_LIBRARY_PATH")) {
++		dirfd = ctx->adsp_library_dirfd;
++	} else if (!strcmp(env, "ADSP_AVS_CFG_PATH")) {
++		dirfd = ctx->adsp_avs_cfg_dirfd;
++	} else {
++		fprintf(stderr, "Unknown search directory %s\n", env);
++		return AEE_EBADPARM;
++	}
++
++	if (dirfd < 0) {
++		fprintf(stderr, "Could not open virtual %s: %s\n", env,
++				strerror(-dirfd));
++		return AEE_EFAILED;
++	}
++
++	ret = apps_std_open_path(ctx, dirfd, path, rw_mode, &fd);
++	if (ret)
++		return ret;
++
++	out[0] = fd;
++	out[1] = 0;
++
++	return 0;
++}
++
+ static uint32_t apps_std_fseek(void *data,
+ 			       const struct fastrpc_io_buffer *inbufs,
+ 			       struct fastrpc_io_buffer *outbufs)
+@@ -156,7 +348,10 @@ static uint32_t apps_std_fopen_with_env(void *data,
+ {
+ 	struct apps_std_ctx *ctx = data;
+ 	uint32_t *out = outbufs[0].p;
++	const char *env = inbufs[1].p;
++	const char *path = inbufs[3].p;
+ 	char rw_mode;
++	uint32_t ret;
+ 	int dirfd, fd;
+ 
+ 	// The name and environment variable must also be NULL-terminated
+@@ -167,40 +362,35 @@ static uint32_t apps_std_fopen_with_env(void *data,
+ 
+ 	rw_mode = ((const char *) inbufs[4].p)[0];
+ 	if (rw_mode == 'w' || rw_mode == 'a') {
+-		fprintf(stderr, "Tried to open %s for writing\n",
+-				(const char *) inbufs[3].p);
+-		return AEE_EUNSUPPORTED;
++		ret = apps_std_open_path(ctx, ctx->rootfd, path, rw_mode, &fd);
++		if (ret)
++			return ret;
++
++		*out = (uint32_t) fd;
++		return 0;
+ 	}
+ 
+-	if (!strcmp(inbufs[1].p, "ADSP_LIBRARY_PATH")) {
++	if (!strcmp(env, "ADSP_LIBRARY_PATH")) {
+ 		dirfd = ctx->adsp_library_dirfd;
+-	} else if (!strcmp(inbufs[1].p, "ADSP_AVS_CFG_PATH")) {
++	} else if (!strcmp(env, "ADSP_AVS_CFG_PATH")) {
+ 		dirfd = ctx->adsp_avs_cfg_dirfd;
+ 	} else {
+-		fprintf(stderr, "Unknown search directory %s\n",
+-				(const char *) inbufs[1].p);
++		fprintf(stderr, "Unknown search directory %s\n", env);
+ 		return AEE_EBADPARM;
+ 	}
+ 
+ 	if (dirfd < 0) {
+-		fprintf(stderr, "Could not open virtual %s: %s\n",
+-				(const char *) inbufs[1].p, strerror(-dirfd));
++		fprintf(stderr, "Could not open virtual %s: %s\n", env,
++				strerror(-dirfd));
+ 		return AEE_EFAILED;
+ 	}
+ 
+-	fd = hexagonfs_openat(ctx->fds, ctx->rootfd, dirfd, inbufs[3].p);
+-	if (fd < 0) {
+-		fprintf(stderr, "Could not open %s: %s\n",
+-				(const char *) inbufs[3].p,
+-				strerror(errno));
+-		return AEE_EFAILED;
+-	}
++	ret = apps_std_open_path(ctx, dirfd, path, rw_mode, &fd);
++	if (ret)
++		return ret;
+ 
+ #ifdef HEXAGONRPC_VERBOSE
+-	printf("openat($%s, %s, %c) -> %d\n", (const char *) inbufs[1].p,
+-					      (const char *) inbufs[3].p,
+-					      rw_mode,
+-					      fd);
++	printf("openat($%s, %s, %c) -> %d\n", env, path, rw_mode, fd);
+ #endif
+ 
+ 	*out = fd;
+@@ -323,7 +513,7 @@ static uint32_t apps_std_stat(void *data,
+ 	ret = hexagonfs_fstat(ctx->fds, fd, &stats);
+ 	if (ret) {
+ 		fprintf(stderr, "Could not stat %s: %s\n",
+-				pathname, strerror(-fd));
++				pathname, strerror(-ret));
+ 		return AEE_EFAILED;
+ 	}
+ 
+@@ -396,7 +586,12 @@ void fastrpc_apps_std_deinit(struct fastrpc_interface *iface)
+ 	struct apps_std_ctx *ctx = iface->data;
+ 	int i;
+ 
+-	for (i = 0; i < HEXAGONFS_MAX_FD; i++) {
++	/*
++	 * Close from the last fd down: the root is fd 0 and every other fd's
++	 * ".." chain ends at it, so closing the root first would leave the
++	 * remaining fds pointing at freed memory.
++	 */
++	for (i = HEXAGONFS_MAX_FD - 1; i >= 0; i--) {
+ 		if (ctx->fds[i] != NULL)
+ 			hexagonfs_close(ctx->fds, i);
+ 	}
+@@ -405,6 +600,66 @@ void fastrpc_apps_std_deinit(struct fastrpc_interface *iface)
+ 	free(iface);
+ }
+ 
++static uint32_t apps_std_fsync(void *data,
++			       const struct fastrpc_io_buffer *inbufs,
++			       struct fastrpc_io_buffer *outbufs)
++{
++	struct apps_std_ctx *ctx = data;
++	const uint32_t *fd = inbufs[0].p;
++	int ret;
++
++	ret = hexagonfs_fsync(ctx->fds, *fd);
++	if (ret == -ENOSYS) {
++		/* Virtual files have nothing to flush. */
++		return 0;
++	}
++
++	return ret ? AEE_EFAILED : 0;
++}
++
++static uint32_t apps_std_fremove(void *data,
++				 const struct fastrpc_io_buffer *inbufs,
++				 struct fastrpc_io_buffer *outbufs)
++{
++	struct apps_std_ctx *ctx = data;
++	const char *path = inbufs[1].p;
++	int ret;
++
++	if (!inbuf_str_ok(&inbufs[1]))
++		return AEE_EBADPARM;
++
++	ret = hexagonfs_remove(ctx->fds, ctx->rootfd, ctx->rootfd, path);
++	if (ret) {
++		fprintf(stderr, "Could not remove %s: %s\n", path,
++				strerror(-ret));
++		return AEE_EFAILED;
++	}
++
++	return 0;
++}
++
++static uint32_t apps_std_frename(void *data,
++				 const struct fastrpc_io_buffer *inbufs,
++				 struct fastrpc_io_buffer *outbufs)
++{
++	struct apps_std_ctx *ctx = data;
++	const char *from = inbufs[1].p;
++	const char *to = inbufs[2].p;
++	int ret;
++
++	if (!inbuf_str_ok(&inbufs[1]) || !inbuf_str_ok(&inbufs[2]))
++		return AEE_EBADPARM;
++
++	ret = hexagonfs_rename(ctx->fds, ctx->rootfd, ctx->rootfd, from, to);
++	if (ret) {
++		fprintf(stderr, "Could not rename %s to %s: %s\n", from, to,
++				strerror(-ret));
++		return AEE_EFAILED;
++	}
++
++	return 0;
++}
++
+ static const struct fastrpc_function_impl apps_std_procs[] = {
+ 	{ .def = NULL, .impl = NULL, },
+ 	{ .def = NULL, .impl = NULL, },
+@@ -420,7 +675,10 @@ static const struct fastrpc_function_impl apps_std_procs[] = {
+ 		.def = &apps_std_fread_def,
+ 		.impl = apps_std_fread,
+ 	},
+-	{ .def = NULL, .impl = NULL, },
++	{
++		.def = &apps_std_fwrite_def,
++		.impl = apps_std_fwrite,
++	},
+ 	{ .def = NULL, .impl = NULL, },
+ 	{ .def = NULL, .impl = NULL, },
+ 	{ .def = NULL, .impl = NULL, },
+@@ -444,8 +702,14 @@ static const struct fastrpc_function_impl apps_std_procs[] = {
+ 	{ .def = NULL, .impl = NULL, },
+ 	{ .def = NULL, .impl = NULL, },
+ 	{ .def = NULL, .impl = NULL, },
+-	{ .def = NULL, .impl = NULL, },
+-	{ .def = NULL, .impl = NULL, },
++	{
++		.def = &apps_std_fsync_def,
++		.impl = apps_std_fsync,
++	},
++	{
++		.def = &apps_std_fremove_def,
++		.impl = apps_std_fremove,
++	},
+ 	{ .def = NULL, .impl = NULL, },
+ 	{
+ 		.def = &apps_std_opendir_def,
+@@ -465,10 +729,30 @@ static const struct fastrpc_function_impl apps_std_procs[] = {
+ 		.def = &apps_std_stat_def,
+ 		.impl = apps_std_stat,
+ 	},
++	{ .def = NULL, .impl = NULL, },
++	{
++		.def = &apps_std_frename_def,
++		.impl = apps_std_frename,
++	},
++	{
++		.def = &apps_std_fopen_fd_def,
++		.impl = apps_std_fopen_fd,
++	},
++	{
++		.def = &apps_std_fclose_fd_def,
++		.impl = apps_std_fclose_fd,
++	},
++	{
++		.def = &apps_std_fopen_with_env_fd_def,
++		.impl = apps_std_fopen_with_env_fd,
++	},
+ };
+ 
+ const struct fastrpc_interface apps_std_interface = {
+ 	.name = "apps_std",
+-	.n_procs = 32,
++	.n_procs = HRPC_ARRAY_SIZE(apps_std_procs),
+ 	.procs = apps_std_procs,
+ };
++
++_Static_assert(HRPC_ARRAY_SIZE(apps_std_procs) == 37,
++	       "apps_std_procs must be indexed by the AOSP apps_std IDL");
+diff --git a/hexagonrpcd/hexagonfs.c b/hexagonrpcd/hexagonfs.c
+index bd9f353..d5c6b21 100644
+--- a/hexagonrpcd/hexagonfs.c
++++ b/hexagonrpcd/hexagonfs.c
+@@ -1,5 +1,5 @@
+ /*
+- * Virtual read-only filesystem for Hexagon processors
++ * Virtual filesystem for Hexagon processors
+  *
+  * Copyright (C) 2023 The Sensor Shell Contributors
+  *
+@@ -191,6 +191,122 @@ err:
+ 	return ret;
+ }
+ 
++/*
++ * Write paths resolve the same tree as reads, but they must never leave the
++ * served tree.  Tree traversal with pop_dir() already cannot escape the
++ * root; rejecting ".." outright keeps the write helpers simple and makes a
++ * rejected write path fail the same way it always has (-EINVAL).
++ */
++static bool has_dotdot_segment(const char *path)
++{
++	size_t len;
++
++	while (*path != '\0') {
++		len = strcspn(path, "/");
++		if (len == 2 && path[0] == '.' && path[1] == '.')
++			return true;
++
++		path += len;
++		while (*path == '/')
++			path++;
++	}
++
++	return false;
++}
++
++/*
++ * Walk from rootfd/dirfd to the parent directory of name and return the
++ * final segment.  Intermediate directories are opened through the normal
++ * read path; the caller owns the returned unassigned fd chain and has to
++ * destroy_file_descriptor() it (or hand it to a newly allocated fd).
++ */
++static int resolve_parent(struct hexagonfs_fd **fds, int rootfd, int dirfd,
++			  const char *name, bool create_dirs,
++			  struct hexagonfs_fd **parent, char **segment)
++{
++	struct hexagonfs_fd *fd;
++	const char *curr = name;
++	char **parts;
++	char *buf, *save = NULL, *tok;
++	size_t n_parts = 0, i;
++	int ret = 0;
++
++	if (name == NULL || name[0] == '\0')
++		return -EINVAL;
++
++	if (has_dotdot_segment(name))
++		return -EINVAL;
++
++	buf = strdup(name);
++	if (buf == NULL)
++		return -ENOMEM;
++
++	parts = calloc(strlen(name) + 1, sizeof(char *));
++	if (parts == NULL) {
++		free(buf);
++		return -ENOMEM;
++	}
++
++	for (tok = strtok_r(buf, "/", &save); tok != NULL;
++	     tok = strtok_r(NULL, "/", &save)) {
++		if (!strcmp(tok, "."))
++			continue;
++
++		parts[n_parts++] = tok;
++	}
++
++	if (n_parts == 0) {
++		ret = -EINVAL;
++		goto out;
++	}
++
++	if (*curr == '/') {
++		fd = fds[rootfd];
++
++		while (*curr == '/')
++			curr++;
++	} else {
++		fd = fds[dirfd];
++	}
++
++	if (fd == NULL) {
++		ret = -EBADF;
++		goto out;
++	}
++
++	for (i = 0; i + 1 < n_parts; i++) {
++		struct hexagonfs_fd *next;
++
++		ret = fd->ops->openat(fd, parts[i], true, &next);
++		if (ret == -ENOENT && create_dirs && fd->ops->mkdir != NULL) {
++			ret = fd->ops->mkdir(fd, parts[i]);
++			if (ret == 0 || ret == -EEXIST)
++				ret = fd->ops->openat(fd, parts[i], true, &next);
++		}
++
++		if (ret) {
++			destroy_file_descriptor(fd);
++			goto out;
++		}
++
++		fd = next;
++	}
++
++	*segment = strdup(parts[n_parts - 1]);
++	if (*segment == NULL) {
++		ret = -ENOMEM;
++		destroy_file_descriptor(fd);
++		goto out;
++	}
++
++	*parent = fd;
++
++out:
++	free(parts);
++	free(buf);
++	return ret;
++}
++
+ int hexagonfs_close(struct hexagonfs_fd **fds, int fileno)
+ {
+ 	struct hexagonfs_fd *fd;
+@@ -210,6 +326,46 @@ int hexagonfs_close(struct hexagonfs_fd **fds, int fileno)
+ 	return 0;
+ }
+ 
++int hexagonfs_openat_write(struct hexagonfs_fd **fds, int rootfd, int dirfd,
++			   const char *name, int flags)
++{
++	struct hexagonfs_fd *parent = NULL, *fd = NULL;
++	char *segment = NULL;
++	int ret;
++
++	ret = resolve_parent(fds, rootfd, dirfd, name, true,
++			     &parent, &segment);
++	if (ret)
++		return ret;
++
++	if (parent->ops->openat_write == NULL) {
++		fprintf(stderr, "Refusing to open %s for writing: read-only tree\n",
++				name);
++		ret = -EROFS;
++		goto out;
++	}
++
++	ret = parent->ops->openat_write(parent, segment, flags, &fd);
++	if (ret)
++		goto out;
++
++	ret = allocate_file_number(fds, fd);
++	if (ret < 0) {
++		destroy_file_descriptor(fd);
++		parent = NULL;
++		goto out;
++	}
++
++	/* The new fd keeps the unassigned parent chain alive through fd->up. */
++	parent = NULL;
++
++out:
++	free(segment);
++	destroy_file_descriptor(parent);
++
++	return ret;
++}
++
+ int hexagonfs_lseek(struct hexagonfs_fd **fds, int fileno, off_t off, int whence)
+ {
+ 	struct hexagonfs_fd *fd;
+@@ -277,3 +433,99 @@ int hexagonfs_fstat(struct hexagonfs_fd **fds, int fileno, struct stat *stats)
+ 
+ 	return fd->ops->stat(fd, stats);
+ }
++
++ssize_t hexagonfs_write(struct hexagonfs_fd **fds, int fileno, size_t size,
++			const void *ptr)
++{
++	struct hexagonfs_fd *fd;
++
++	if (fileno < 0 || fileno >= HEXAGONFS_MAX_FD)
++		return -EBADF;
++
++	fd = fds[fileno];
++	if (fd == NULL)
++		return -EBADF;
++
++	if (fd->ops->write == NULL)
++		return -ENOSYS;
++
++	return fd->ops->write(fd, size, ptr);
++}
++
++int hexagonfs_fsync(struct hexagonfs_fd **fds, int fileno)
++{
++	struct hexagonfs_fd *fd;
++
++	if (fileno < 0 || fileno >= HEXAGONFS_MAX_FD)
++		return -EBADF;
++
++	fd = fds[fileno];
++	if (fd == NULL)
++		return -EBADF;
++
++	if (fd->ops->fsync == NULL)
++		return -ENOSYS;
++
++	return fd->ops->fsync(fd);
++}
++
++int hexagonfs_remove(struct hexagonfs_fd **fds, int rootfd, int dirfd,
++		     const char *name)
++{
++	struct hexagonfs_fd *parent = NULL;
++	char *segment = NULL;
++	int ret;
++
++	ret = resolve_parent(fds, rootfd, dirfd, name, false,
++			     &parent, &segment);
++	if (ret)
++		return ret;
++
++	if (parent->ops->unlink == NULL) {
++		fprintf(stderr, "Refusing to remove %s: read-only tree\n", name);
++		ret = -EPERM;
++	} else {
++		ret = parent->ops->unlink(parent, segment);
++	}
++
++	free(segment);
++	destroy_file_descriptor(parent);
++
++	return ret;
++}
++
++int hexagonfs_rename(struct hexagonfs_fd **fds, int rootfd, int dirfd,
++		     const char *from, const char *to)
++{
++	struct hexagonfs_fd *old_parent = NULL, *new_parent = NULL;
++	char *old_segment = NULL, *new_segment = NULL;
++	int ret;
++
++	ret = resolve_parent(fds, rootfd, dirfd, from, false,
++			     &old_parent, &old_segment);
++	if (ret)
++		return ret;
++
++	ret = resolve_parent(fds, rootfd, dirfd, to, false,
++			     &new_parent, &new_segment);
++	if (ret) {
++		free(old_segment);
++		destroy_file_descriptor(old_parent);
++		return ret;
++	}
++
++	if (old_parent->ops->rename == NULL) {
++		fprintf(stderr, "Refusing to rename %s: read-only tree\n", from);
++		ret = -EPERM;
++	} else {
++		ret = old_parent->ops->rename(old_parent, old_segment,
++					      new_parent, new_segment);
++	}
++
++	free(old_segment);
++	free(new_segment);
++	destroy_file_descriptor(old_parent);
++	destroy_file_descriptor(new_parent);
++
++	return ret;
++}
+diff --git a/hexagonrpcd/hexagonfs.h b/hexagonrpcd/hexagonfs.h
+index 7682604..335f85f 100644
+--- a/hexagonrpcd/hexagonfs.h
++++ b/hexagonrpcd/hexagonfs.h
+@@ -40,8 +40,38 @@ struct hexagonfs_file_ops {
+ 		      struct hexagonfs_fd **out);
+ 	int (*readdir)(struct hexagonfs_fd *fd, size_t size, char *out);
+ 	ssize_t (*read)(struct hexagonfs_fd *fd, size_t size, void *ptr);
++	ssize_t (*write)(struct hexagonfs_fd *fd, size_t size, const void *ptr);
+ 	int (*stat)(struct hexagonfs_fd *fd, struct stat *stats);
+ 	int (*seek)(struct hexagonfs_fd *fd, off_t off, int whence);
++	int (*fsync)(struct hexagonfs_fd *fd);
++	/*
++	 * Writable backends implement directory-level operations.  Path
++	 * resolution (dirfd, ".", "..") stays in hexagonfs.c; the backend
++	 * only sees the parent directory and the final segment name.
++	 */
++	int (*openat_write)(struct hexagonfs_fd *dir, const char *name,
++			    int flags, struct hexagonfs_fd **out);
++	int (*mkdir)(struct hexagonfs_fd *dir, const char *name);
++	int (*unlink)(struct hexagonfs_fd *dir, const char *name);
++	int (*rename)(struct hexagonfs_fd *old_dir, const char *old_name,
++		      struct hexagonfs_fd *new_dir, const char *new_name);
++	/*
++	 * File-level write open, used when a static directory (virt_dir)
++	 * owns the named entry.  Implemented by the mapped overlay type.
++	 */
++	int (*open_write)(const void *dirent_data, int flags, void **fd_data);
++};
++
++/*
++ * Backing paths of a mapped file or directory.  "upper" is the matching
++ * path in the writable overlay directory, or NULL for a plain read-only
++ * node.  "or_empty" makes a missing file behave like an empty one until it
++ * is written (used for registry files the DSP reads before writing).
++ */
++struct hexagonfs_mapped_path {
++	const char *lower;
++	const char *upper;
++	bool or_empty;
+ };
+ 
+ struct hexagonfs_dirent {
+@@ -52,6 +82,7 @@ struct hexagonfs_dirent {
+ 		void *ptr;
+ 		struct hexagonfs_dirent **dir;
+ 		const char *phys;
++		struct hexagonfs_mapped_path *mapped;
+ 	} u;
+ };
+ 
+@@ -64,6 +95,7 @@ struct hexagonfs_fd {
+ };
+ 
+ extern struct hexagonfs_file_ops hexagonfs_mapped_ops;
++extern struct hexagonfs_file_ops hexagonfs_mapped_overlay_ops;
+ extern struct hexagonfs_file_ops hexagonfs_mapped_or_empty_ops;
+ extern struct hexagonfs_file_ops hexagonfs_mapped_sysfs_ops;
+ extern struct hexagonfs_file_ops hexagonfs_plat_subtype_name_ops;
+@@ -71,11 +103,21 @@ extern struct hexagonfs_file_ops hexagonfs_virt_dir_ops;
+ 
+ int hexagonfs_open_root(struct hexagonfs_fd **fds, struct hexagonfs_dirent *root);
+ int hexagonfs_openat(struct hexagonfs_fd **fds, int rootfd, int dirfd, const char *name);
++int hexagonfs_openat_write(struct hexagonfs_fd **fds, int rootfd, int dirfd,
++			   const char *name, int flags);
+ int hexagonfs_close(struct hexagonfs_fd **fds, int fileno);
+ 
+ int hexagonfs_fstat(struct hexagonfs_fd **fds, int fileno, struct stat *stats);
+ int hexagonfs_lseek(struct hexagonfs_fd **fds, int fileno, off_t pos, int whence);
+-int hexagonfs_readdir(struct hexagonfs_fd **fds, int fileno, size_t size, char *name);
++int hexagonfs_readdir(struct hexagonfs_fd **fds, int fileno, size_t ent_size, char *ent);
+ ssize_t hexagonfs_read(struct hexagonfs_fd **fds, int fileno, size_t size, void *ptr);
++ssize_t hexagonfs_write(struct hexagonfs_fd **fds, int fileno, size_t size,
++			const void *ptr);
++
++int hexagonfs_fsync(struct hexagonfs_fd **fds, int fileno);
++int hexagonfs_remove(struct hexagonfs_fd **fds, int rootfd, int dirfd,
++		     const char *name);
++int hexagonfs_rename(struct hexagonfs_fd **fds, int rootfd, int dirfd,
++		     const char *from, const char *to);
+ 
+ #endif
+diff --git a/hexagonrpcd/hexagonfs_mapped.c b/hexagonrpcd/hexagonfs_mapped.c
+index fd28c8c..95fb081 100644
+--- a/hexagonrpcd/hexagonfs_mapped.c
++++ b/hexagonrpcd/hexagonfs_mapped.c
+@@ -22,26 +22,253 @@
+ #include <dirent.h>
+ #include <errno.h>
+ #include <fcntl.h>
+-#include <unistd.h>
++#include <limits.h>
+ #include <stdbool.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/stat.h>
+ #include <sys/types.h>
++#include <unistd.h>
+ 
+ #include "hexagonfs.h"
+ 
+ struct mapped_ctx {
+-	int fd;
+-	DIR *dir;
++	int fd;		/* open file fd, or lower directory fd */
++	int upper_fd;	/* overlay directory fd, or -1 */
++	DIR *dir;	/* readdir stream over fd */
++	DIR *upper_dir;	/* readdir stream over upper_fd */
++	bool upper_done;
++	bool overlay;
++	bool writable;	/* node can be written through the overlay */
++	bool empty;	/* or_empty file with no backing file yet */
+ };
+ 
++static struct mapped_ctx *mapped_ctx_alloc(void)
++{
++	struct mapped_ctx *ctx;
++
++	ctx = calloc(1, sizeof(*ctx));
++	if (ctx != NULL) {
++		ctx->fd = -1;
++		ctx->upper_fd = -1;
++	}
++
++	return ctx;
++}
++
++static int mkdir_p(const char *path)
++{
++	char *copy, *p;
++	int ret = 0;
++
++	if (path == NULL || path[0] == '\0')
++		return -EINVAL;
++
++	copy = strdup(path);
++	if (copy == NULL)
++		return -ENOMEM;
++
++	for (p = copy + 1; *p != '\0'; p++) {
++		if (*p != '/')
++			continue;
++
++		*p = '\0';
++		if (mkdir(copy, 0755) < 0 && errno != EEXIST) {
++			ret = -errno;
++			*p = '/';
++			goto out;
++		}
++		*p = '/';
++	}
++
++	if (mkdir(copy, 0755) < 0 && errno != EEXIST)
++		ret = -errno;
++
++out:
++	free(copy);
++	return ret;
++}
++
++static char *path_dirname(const char *path)
++{
++	const char *slash;
++	char *dir;
++	size_t len;
++
++	slash = strrchr(path, '/');
++	if (slash == NULL)
++		return strdup(".");
++
++	len = slash - path;
++	if (len == 0)
++		return strdup("/");
++
++	dir = malloc(len + 1);
++	if (dir == NULL)
++		return NULL;
++
++	memcpy(dir, path, len);
++	dir[len] = '\0';
++
++	return dir;
++}
++
++/* Create any missing parent directories of upper so a file can live there. */
++static int make_parent_dirs(const char *upper)
++{
++	char *dir;
++	int ret;
++
++	dir = path_dirname(upper);
++	if (dir == NULL)
++		return -ENOMEM;
++
++	ret = 0;
++	if (strcmp(dir, ".") != 0) {
++		ret = mkdir_p(dir);
++		if (ret) {
++			fprintf(stderr, "Could not create overlay directory for %s: %s\n",
++					upper, strerror(-ret));
++		}
++	}
++
++	free(dir);
++	return ret;
++}
++
++static bool prepare_upper_dir(const char *upper)
++{
++	int ret;
++
++	ret = mkdir_p(upper);
++	if (ret) {
++		fprintf(stderr, "Could not create overlay directory %s: %s\n",
++				upper, strerror(-ret));
++		return false;
++	}
++
++	return access(upper, W_OK) == 0;
++}
++
++static bool prepare_upper_file(const char *upper)
++{
++	char *dir;
++	bool ok;
++
++	if (upper == NULL)
++		return false;
++
++	if (access(upper, F_OK) == 0)
++		return access(upper, W_OK) == 0;
++
++	if (make_parent_dirs(upper))
++		return false;
++
++	dir = path_dirname(upper);
++	if (dir == NULL)
++		return false;
++
++	ok = access(dir, W_OK) == 0;
++	free(dir);
++
++	return ok;
++}
++
++static int copy_fd_data(int src, int dst)
++{
++	char buf[4096];
++	ssize_t n, w;
++	size_t off;
++
++	while ((n = read(src, buf, sizeof(buf))) > 0) {
++		off = 0;
++		while (off < (size_t) n) {
++			w = write(dst, &buf[off], n - off);
++			if (w < 0) {
++				if (errno == EINTR)
++					continue;
++
++				return -errno;
++			}
++			if (w == 0)
++				return -EIO;
++
++			off += w;
++		}
++	}
++
++	if (n < 0)
++		return -errno;
++
++	return 0;
++}
++
++/* Copy a regular file from lower_fd/name into upper_fd/name. */
++static int copy_up_at(int lower_fd, int upper_fd, const char *name)
++{
++	int src, dst, ret;
++
++	src = openat(lower_fd, name, O_RDONLY);
++	if (src < 0)
++		return -errno;
++
++	dst = openat(upper_fd, name, O_WRONLY | O_CREAT | O_EXCL, 0644);
++	if (dst < 0) {
++		ret = -errno;
++		close(src);
++		return ret;
++	}
++
++	ret = copy_fd_data(src, dst);
++	close(dst);
++	close(src);
++	if (ret)
++		unlinkat(upper_fd, name, 0);
++
++	return ret;
++}
++
++/* Copy a regular file from the lower path into the upper path. */
++static int copy_up_path(const char *lower, const char *upper)
++{
++	int src, dst, ret;
++
++	src = open(lower, O_RDONLY);
++	if (src < 0)
++		return -errno;
++
++	dst = open(upper, O_WRONLY | O_CREAT | O_EXCL, 0644);
++	if (dst < 0) {
++		ret = -errno;
++		close(src);
++		return ret;
++	}
++
++	ret = copy_fd_data(src, dst);
++	close(dst);
++	close(src);
++	if (ret)
++		unlink(upper);
++
++	return ret;
++}
++
+ static void mapped_close(void *fd_data)
+ {
+ 	struct mapped_ctx *ctx = fd_data;
+ 
++	if (ctx == NULL)
++		return;
++
++	if (ctx->upper_dir != NULL)
++		closedir(ctx->upper_dir);
++	else if (ctx->upper_fd >= 0)
++		close(ctx->upper_fd);
++
+ 	if (ctx->dir != NULL)
+ 		closedir(ctx->dir);
+-	else
++	else if (ctx->fd >= 0)
+ 		close(ctx->fd);
+ 
+ 	free(ctx);
+@@ -54,7 +281,7 @@ static int mapped_from_dirent(const void *dirent_data, bool dir, void **fd_data)
+ 	int flags = O_RDONLY;
+ 	int ret;
+ 
+-	ctx = malloc(sizeof(struct mapped_ctx));
++	ctx = mapped_ctx_alloc();
+ 	if (ctx == NULL)
+ 		return -ENOMEM;
+ 
+@@ -67,14 +294,14 @@ static int mapped_from_dirent(const void *dirent_data, bool dir, void **fd_data)
+ 		goto err;
+ 	}
+ 
+-	ctx->dir = NULL;
++	ctx->writable = false;
+ 
+ 	*fd_data = ctx;
+ 
+ 	return 0;
+ 
+ err:
+-	free(ctx);
++	mapped_close(ctx);
+ 	return ret;
+ }
+ 
+@@ -89,11 +316,11 @@ static int mapped_openat(struct hexagonfs_fd *dir,
+ 	int flags = O_RDONLY;
+ 	int ret;
+ 
+-	ctx = malloc(sizeof(struct mapped_ctx));
++	ctx = mapped_ctx_alloc();
+ 	if (ctx == NULL)
+ 		return -ENOMEM;
+ 
+-	fd = malloc(sizeof(struct hexagonfs_fd));
++	fd = calloc(1, sizeof(struct hexagonfs_fd));
+ 	if (fd == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err;
+@@ -108,7 +335,7 @@ static int mapped_openat(struct hexagonfs_fd *dir,
+ 		goto err_free_fd;
+ 	}
+ 
+-	ctx->dir = NULL;
++	ctx->writable = false;
+ 
+ 	fd->is_assigned = false;
+ 	fd->up = dir;
+@@ -122,7 +349,7 @@ static int mapped_openat(struct hexagonfs_fd *dir,
+ err_free_fd:
+ 	free(fd);
+ err:
+-	free(ctx);
++	mapped_close(ctx);
+ 	return ret;
+ }
+ 
+@@ -131,6 +358,9 @@ static ssize_t mapped_read(struct hexagonfs_fd *fd, size_t size, void *out)
+ 	struct mapped_ctx *ctx = fd->data;
+ 	ssize_t ret;
+ 
++	if (ctx->fd < 0)
++		return 0;
++
+ 	ret = read(ctx->fd, out, size);
+ 	if (ret < 0)
+ 		return -errno;
+@@ -143,26 +373,64 @@ static int mapped_readdir(struct hexagonfs_fd *fd, size_t size, char *out)
+ 	struct mapped_ctx *ctx = fd->data;
+ 	struct dirent *ent;
+ 
+-	if (ctx->dir == NULL) {
+-		ctx->dir = fdopendir(ctx->fd);
+-		if (ctx->dir == NULL)
++	if (ctx->upper_fd >= 0 && ctx->upper_dir == NULL) {
++		DIR *d = fdopendir(ctx->upper_fd);
++
++		if (d == NULL)
++			return -errno;
++
++		ctx->upper_dir = d;
++		ctx->upper_fd = dirfd(d);
++		if (ctx->upper_fd == -1)
+ 			return -errno;
++	}
++
++	/* Entries in the upper tree shadow and are listed before the lower ones. */
++	if (ctx->upper_dir != NULL && !ctx->upper_done) {
++		errno = 0;
++		ent = readdir(ctx->upper_dir);
++		if (ent != NULL) {
++			strncpy(out, ent->d_name, size);
++			out[size - 1] = '\0';
++			return 0;
++		}
++
++		ctx->upper_done = true;
++	}
+ 
+-		ctx->fd = dirfd(ctx->dir);
++	if (ctx->fd >= 0 && ctx->dir == NULL) {
++		DIR *d = fdopendir(ctx->fd);
++
++		if (d == NULL)
++			return -errno;
++
++		ctx->dir = d;
++		ctx->fd = dirfd(d);
+ 		if (ctx->fd == -1)
+ 			return -errno;
+ 	}
+ 
+-	errno = 0;
++	if (ctx->dir != NULL) {
++		errno = 0;
++		while ((ent = readdir(ctx->dir)) != NULL) {
++			if (ctx->upper_dir != NULL) {
++				struct stat st;
+ 
+-	ent = readdir(ctx->dir);
+-	if (ent == NULL) {
+-		out[0] = '\0';
+-		return -errno;
++				if (fstatat(dirfd(ctx->upper_dir), ent->d_name,
++					    &st, AT_SYMLINK_NOFOLLOW) == 0)
++					continue;
++			}
++
++			strncpy(out, ent->d_name, size);
++			out[size - 1] = '\0';
++			return 0;
++		}
++
++		if (errno != 0)
++			return -errno;
+ 	}
+ 
+-	strncpy(out, ent->d_name, size);
+-	out[size - 1] = '\0';
++	out[0] = '\0';
+ 
+ 	return 0;
+ }
+@@ -172,6 +440,9 @@ static int mapped_seek(struct hexagonfs_fd *fd, off_t off, int whence)
+ 	struct mapped_ctx *ctx = fd->data;
+ 	int ret;
+ 
++	if (ctx->fd < 0)
++		return 0;
++
+ 	ret = lseek(ctx->fd, off, whence);
+ 	if (ret == -1)
+ 		return -errno;
+@@ -179,13 +450,65 @@ static int mapped_seek(struct hexagonfs_fd *fd, off_t off, int whence)
+ 	return 0;
+ }
+ 
++static ssize_t mapped_write(struct hexagonfs_fd *fd, size_t size,
++			    const void *ptr)
++{
++	struct mapped_ctx *ctx = fd->data;
++	const char *buf = ptr;
++	size_t written = 0;
++	ssize_t ret;
++
++	if (ctx->fd < 0)
++		return -EBADF;
++
++	while (written < size) {
++		ret = write(ctx->fd, &buf[written], size - written);
++		if (ret < 0) {
++			if (errno == EINTR)
++				continue;
++
++			return written != 0 ? (ssize_t) written : -errno;
++		}
++
++		if (ret == 0)
++			break;
++
++		written += ret;
++	}
++
++	return written;
++}
++
++static int mapped_fsync(struct hexagonfs_fd *fd)
++{
++	struct mapped_ctx *ctx = fd->data;
++
++	if (ctx->fd < 0)
++		return 0;
++
++	if (fsync(ctx->fd) < 0)
++		return -errno;
++
++	return 0;
++}
++
+ static int mapped_stat(struct hexagonfs_fd *fd, struct stat *stats)
+ {
+ 	struct mapped_ctx *ctx = fd->data;
+ 	struct stat phys;
+-	int ret;
++	int base, ret;
++
++	base = ctx->fd >= 0 ? ctx->fd : ctx->upper_fd;
++	if (base < 0) {
++		/* or_empty file that has not been written yet. */
++		memset(stats, 0, sizeof(*stats));
++		stats->st_mode = S_IFREG | S_IRUSR | S_IRGRP | S_IROTH;
++		if (ctx->writable)
++			stats->st_mode |= S_IWUSR;
++		return 0;
++	}
+ 
+-	ret = fstat(ctx->fd, &phys);
++	ret = fstat(base, &phys);
+ 	if (ret)
+ 		return -errno;
+ 
+@@ -204,6 +527,13 @@ static int mapped_stat(struct hexagonfs_fd *fd, struct stat *stats)
+ 			       | S_IROTH | S_IXOTH;
+ 	} else {
+ 		stats->st_mode = S_IFREG | S_IRUSR | S_IRGRP | S_IROTH;
++		/*
++		 * The write bit reflects whether writes will be accepted: only
++		 * overlay-backed nodes report S_IWUSR, and only while their
++		 * upper tree is actually usable.  Plain mapped nodes never do.
++		 */
++		if (ctx->writable)
++			stats->st_mode |= S_IWUSR;
+ 	}
+ 
+ 	stats->st_atim.tv_sec = phys.st_atim.tv_sec;
+@@ -272,6 +602,23 @@ static int mapped_or_empty_seek(struct hexagonfs_fd *fd, off_t off, int whence)
+ 		return 0;
+ }
+ 
++static ssize_t mapped_or_empty_write(struct hexagonfs_fd *fd,
++				     size_t size, const void *ptr)
++{
++	if (fd->data == NULL)
++		return -EROFS;
++
++	return mapped_write(fd, size, ptr);
++}
++
++static int mapped_or_empty_fsync(struct hexagonfs_fd *fd)
++{
++	if (fd->data == NULL)
++		return 0;
++
++	return mapped_fsync(fd);
++}
++
+ static int mapped_or_empty_stat(struct hexagonfs_fd *fd, struct stat *stats)
+ {
+ 	if (fd->data) {
+@@ -322,14 +669,400 @@ static int mapped_sysfs_stat(struct hexagonfs_fd *fd, struct stat *stats)
+ 	return 0;
+ }
+ 
++/*
++ * The overlay-backed mapped type.
++ *
++ * A node of this type is a normal mapped file or directory that also has a
++ * matching path in the writable overlay directory.  The overlay lives only
++ * inside this backend: reads prefer the overlay copy and fall back to the
++ * read-only tree, while writes copy the file up (or create it) in the upper
++ * tree.  Directory carries both dirfds so the rest of hexagonfs never sees
++ * an overlay path.
++ */
++static int mapped_overlay_from_dirent(const void *dirent_data, bool dir,
++				      void **fd_data)
++{
++	const struct hexagonfs_mapped_path *path = dirent_data;
++	struct mapped_ctx *ctx;
++	int ret;
++
++	ctx = mapped_ctx_alloc();
++	if (ctx == NULL)
++		return -ENOMEM;
++
++	ctx->overlay = true;
++
++	if (dir) {
++		int lower_fd = -1, upper_fd = -1;
++
++		if (path->lower != NULL)
++			lower_fd = open(path->lower, O_RDONLY | O_DIRECTORY);
++
++		if (path->upper != NULL && prepare_upper_dir(path->upper))
++			upper_fd = open(path->upper, O_RDONLY | O_DIRECTORY);
++
++		if (lower_fd < 0 && upper_fd < 0) {
++			ret = errno != 0 ? -errno : -ENOENT;
++			mapped_close(ctx);
++			return ret;
++		}
++
++		ctx->fd = lower_fd;
++		ctx->upper_fd = upper_fd;
++		ctx->writable = upper_fd >= 0;
++
++		*fd_data = ctx;
++		return 0;
++	}
++
++	/* Regular file: prefer the copy in the upper tree. */
++	if (path->upper != NULL) {
++		ctx->writable = prepare_upper_file(path->upper);
++		if (access(path->upper, F_OK) == 0)
++			ctx->fd = open(path->upper, O_RDONLY);
++	}
++
++	if (ctx->fd < 0 && path->lower != NULL)
++		ctx->fd = open(path->lower, O_RDONLY);
++
++	if (ctx->fd < 0 && !path->or_empty) {
++		ret = -errno;
++		mapped_close(ctx);
++		return ret;
++	}
++
++	if (ctx->fd < 0)
++		ctx->empty = true;
++
++	*fd_data = ctx;
++	return 0;
++}
++
++static int mapped_overlay_openat(struct hexagonfs_fd *dir,
++				 const char *segment,
++				 bool expect_dir,
++				 struct hexagonfs_fd **out)
++{
++	struct mapped_ctx *dir_ctx = dir->data;
++	struct hexagonfs_fd *fd;
++	struct mapped_ctx *ctx;
++	struct stat st;
++	int ret;
++
++	ctx = mapped_ctx_alloc();
++	if (ctx == NULL)
++		return -ENOMEM;
++
++	ctx->overlay = true;
++
++	if (expect_dir) {
++		/*
++		 * Mirror directories in the upper tree while descending so
++		 * writes below them can create entries without a separate
++		 * mkdir pass.  This only happens for directories that already
++		 * exist in the read-only tree.
++		 */
++		if (dir_ctx->upper_fd >= 0
++		    && fstatat(dir_ctx->upper_fd, segment, &st, 0) < 0
++		    && errno == ENOENT
++		    && dir_ctx->fd >= 0
++		    && fstatat(dir_ctx->fd, segment, &st, 0) == 0
++		    && S_ISDIR(st.st_mode))
++			mkdirat(dir_ctx->upper_fd, segment, 0755);
++
++		if (dir_ctx->fd >= 0)
++			ctx->fd = openat(dir_ctx->fd, segment,
++					 O_RDONLY | O_DIRECTORY);
++		if (dir_ctx->upper_fd >= 0)
++			ctx->upper_fd = openat(dir_ctx->upper_fd, segment,
++					       O_RDONLY | O_DIRECTORY);
++
++		if (ctx->fd < 0 && ctx->upper_fd < 0) {
++			ret = -errno;
++			goto err;
++		}
++
++		ctx->writable = ctx->upper_fd >= 0;
++	} else {
++		int upper, lower;
++
++		upper = -1;
++		lower = -1;
++		if (dir_ctx->upper_fd >= 0)
++			upper = openat(dir_ctx->upper_fd, segment, O_RDONLY);
++		if (dir_ctx->fd >= 0)
++			lower = openat(dir_ctx->fd, segment, O_RDONLY);
++
++		if (upper < 0 && lower < 0) {
++			ret = -errno;
++			goto err;
++		}
++
++		/*
++		 * The caller did not say whether this is a directory (paths
++		 * without a trailing slash do not).  If it is one, keep both
++		 * fds so directory listing merges the two trees.
++		 */
++		if (fstat(upper >= 0 ? upper : lower, &st) == 0
++		    && S_ISDIR(st.st_mode)) {
++			if (upper < 0 && dir_ctx->upper_fd >= 0) {
++				mkdirat(dir_ctx->upper_fd, segment, 0755);
++				upper = openat(dir_ctx->upper_fd, segment,
++					       O_RDONLY | O_DIRECTORY);
++			}
++
++			ctx->fd = lower;
++			ctx->upper_fd = upper;
++			ctx->writable = upper >= 0;
++		} else {
++			if (upper >= 0) {
++				ctx->fd = upper;
++				if (lower >= 0)
++					close(lower);
++			} else {
++				ctx->fd = lower;
++			}
++			ctx->writable = dir_ctx->upper_fd >= 0;
++		}
++	}
++
++	fd = calloc(1, sizeof(struct hexagonfs_fd));
++	if (fd == NULL) {
++		ret = -ENOMEM;
++		goto err;
++	}
++
++	fd->is_assigned = false;
++	fd->up = dir;
++	fd->ops = &hexagonfs_mapped_overlay_ops;
++	fd->data = ctx;
++
++	*out = fd;
++
++	return 0;
++
++err:
++	mapped_close(ctx);
++	return ret;
++}
++
++static int mapped_overlay_new_fd(struct hexagonfs_fd *dir, int fd_num,
++				 struct hexagonfs_fd **out)
++{
++	struct mapped_ctx *ctx;
++	struct hexagonfs_fd *fd;
++
++	ctx = mapped_ctx_alloc();
++	if (ctx == NULL) {
++		close(fd_num);
++		return -ENOMEM;
++	}
++	ctx->fd = fd_num;
++	ctx->overlay = true;
++	ctx->writable = true;
++
++	fd = calloc(1, sizeof(struct hexagonfs_fd));
++	if (fd == NULL) {
++		mapped_close(ctx);
++		return -ENOMEM;
++	}
++
++	fd->is_assigned = false;
++	fd->up = dir;
++	fd->ops = &hexagonfs_mapped_overlay_ops;
++	fd->data = ctx;
++
++	*out = fd;
++
++	return 0;
++}
++
++static int mapped_overlay_openat_write(struct hexagonfs_fd *dir,
++				       const char *name, int flags,
++				       struct hexagonfs_fd **out)
++{
++	struct mapped_ctx *dir_ctx = dir->data;
++	struct stat st;
++	int ret, fd_num;
++
++	if (dir_ctx->upper_fd < 0)
++		return -EROFS;
++
++	ret = fstatat(dir_ctx->upper_fd, name, &st, AT_SYMLINK_NOFOLLOW);
++	if (ret < 0) {
++		if (errno != ENOENT)
++			return -errno;
++
++		if (dir_ctx->fd >= 0
++		    && fstatat(dir_ctx->fd, name, &st, 0) == 0) {
++			if (S_ISDIR(st.st_mode))
++				return -EISDIR;
++
++			if (S_ISREG(st.st_mode)) {
++				ret = copy_up_at(dir_ctx->fd, dir_ctx->upper_fd,
++						 name);
++				if (ret)
++					return ret;
++			}
++		}
++	}
++
++	/*
++	 * 'w' deliberately does not pass O_TRUNC: this firmware reopens the
++	 * same file for writing several times while building its registry, so
++	 * truncating here loses everything written before (measured on
++	 * TB322FC: the registry shrank and the accelerometer and proximity
++	 * sensors disappeared from the sensor list).
++	 */
++	fd_num = openat(dir_ctx->upper_fd, name,
++			O_RDWR | O_CREAT | (flags & O_APPEND), 0644);
++	if (fd_num < 0)
++		return -errno;
++
++	return mapped_overlay_new_fd(dir, fd_num, out);
++}
++
++static int mapped_overlay_mkdir(struct hexagonfs_fd *dir, const char *name)
++{
++	struct mapped_ctx *dir_ctx = dir->data;
++
++	if (dir_ctx->upper_fd < 0)
++		return -EROFS;
++
++	if (mkdirat(dir_ctx->upper_fd, name, 0755) < 0)
++		return -errno;
++
++	return 0;
++}
++
++static int mapped_overlay_unlink(struct hexagonfs_fd *dir, const char *name)
++{
++	struct mapped_ctx *dir_ctx = dir->data;
++	struct stat st;
++
++	if (dir_ctx->upper_fd < 0)
++		return -EROFS;
++
++	if (fstatat(dir_ctx->upper_fd, name, &st, AT_SYMLINK_NOFOLLOW) == 0) {
++		int flags = S_ISDIR(st.st_mode) ? AT_REMOVEDIR : 0;
++
++		if (unlinkat(dir_ctx->upper_fd, name, flags) < 0)
++			return -errno;
++
++		return 0;
++	}
++
++	if (dir_ctx->fd >= 0
++	    && fstatat(dir_ctx->fd, name, &st, AT_SYMLINK_NOFOLLOW) == 0) {
++		fprintf(stderr, "Refusing to remove %s: it only exists in the read-only tree\n",
++				name);
++		return -EPERM;
++	}
++
++	return -ENOENT;
++}
++
++static int mapped_overlay_rename(struct hexagonfs_fd *old_dir,
++				 const char *old_name,
++				 struct hexagonfs_fd *new_dir,
++				 const char *new_name)
++{
++	struct mapped_ctx *old_ctx = old_dir->data;
++	struct mapped_ctx *new_ctx = new_dir->data;
++	struct stat st;
++
++	if (old_ctx->upper_fd < 0 || new_ctx->upper_fd < 0)
++		return -EROFS;
++
++	if (fstatat(old_ctx->upper_fd, old_name, &st, AT_SYMLINK_NOFOLLOW) < 0) {
++		if (old_ctx->fd >= 0
++		    && fstatat(old_ctx->fd, old_name, &st, AT_SYMLINK_NOFOLLOW) == 0) {
++			fprintf(stderr, "Refusing to rename %s: it only exists in the read-only tree\n",
++					old_name);
++			return -EPERM;
++		}
++
++		return -errno;
++	}
++
++	if (renameat(old_ctx->upper_fd, old_name,
++		     new_ctx->upper_fd, new_name) < 0)
++		return -errno;
++
++	return 0;
++}
++
++/*
++ * File-level write open for entries owned by a static directory (virt_dir).
++ * Returns the new mapped context; the caller wraps it in a hexagonfs_fd.
++ */
++static int mapped_overlay_open_write(const void *dirent_data, int flags,
++				     void **fd_data)
++{
++	const struct hexagonfs_mapped_path *path = dirent_data;
++	struct mapped_ctx *ctx;
++	int fd_num, ret;
++
++	if (path->upper == NULL)
++		return -EROFS;
++
++	ret = make_parent_dirs(path->upper);
++	if (ret)
++		return ret;
++
++	if (access(path->upper, F_OK) != 0) {
++		if (path->lower != NULL && access(path->lower, F_OK) == 0) {
++			ret = copy_up_path(path->lower, path->upper);
++			if (ret)
++				return ret;
++		}
++	}
++
++	fd_num = open(path->upper, O_RDWR | O_CREAT | (flags & O_APPEND), 0644);
++	if (fd_num < 0)
++		return -errno;
++
++	ctx = mapped_ctx_alloc();
++	if (ctx == NULL) {
++		close(fd_num);
++		return -ENOMEM;
++	}
++
++	ctx->fd = fd_num;
++	ctx->overlay = true;
++	ctx->writable = true;
++	*fd_data = ctx;
++
++	return 0;
++}
++
+ struct hexagonfs_file_ops hexagonfs_mapped_ops = {
+ 	.close = mapped_close,
+ 	.from_dirent = mapped_from_dirent,
+ 	.openat = mapped_openat,
+ 	.read = mapped_read,
+ 	.readdir = mapped_readdir,
++	.write = mapped_write,
++	.seek = mapped_seek,
++	.stat = mapped_stat,
++	.fsync = mapped_fsync,
++};
++
++struct hexagonfs_file_ops hexagonfs_mapped_overlay_ops = {
++	.close = mapped_close,
++	.from_dirent = mapped_overlay_from_dirent,
++	.openat = mapped_overlay_openat,
++	.readdir = mapped_readdir,
++	.read = mapped_read,
++	.write = mapped_write,
+ 	.seek = mapped_seek,
+ 	.stat = mapped_stat,
++	.fsync = mapped_fsync,
++	.openat_write = mapped_overlay_openat_write,
++	.mkdir = mapped_overlay_mkdir,
++	.unlink = mapped_overlay_unlink,
++	.rename = mapped_overlay_rename,
++	.open_write = mapped_overlay_open_write,
+ };
+ 
+ struct hexagonfs_file_ops hexagonfs_mapped_or_empty_ops = {
+@@ -338,8 +1071,10 @@ struct hexagonfs_file_ops hexagonfs_mapped_or_empty_ops = {
+ 	.openat = mapped_or_empty_openat,
+ 	.read = mapped_or_empty_read,
+ 	.readdir = mapped_or_empty_readdir,
++	.write = mapped_or_empty_write,
+ 	.seek = mapped_or_empty_seek,
+ 	.stat = mapped_or_empty_stat,
++	.fsync = mapped_or_empty_fsync,
+ };
+ 
+ struct hexagonfs_file_ops hexagonfs_mapped_sysfs_ops = {
+@@ -348,6 +1083,8 @@ struct hexagonfs_file_ops hexagonfs_mapped_sysfs_ops = {
+ 	.openat = mapped_openat,
+ 	.read = mapped_read,
+ 	.readdir = mapped_readdir,
++	.write = mapped_write,
+ 	.seek = mapped_seek,
+ 	.stat = mapped_sysfs_stat,
++	.fsync = mapped_fsync,
+ };
+diff --git a/hexagonrpcd/hexagonfs_virt_dir.c b/hexagonrpcd/hexagonfs_virt_dir.c
+index eaba520..df7a1f0 100644
+--- a/hexagonrpcd/hexagonfs_virt_dir.c
++++ b/hexagonrpcd/hexagonfs_virt_dir.c
+@@ -95,6 +95,49 @@ err:
+ 	return ret;
+ }
+ 
++/*
++ * Forward a write open to the named entry.  The entry itself decides whether
++ * it has a writable overlay; an entry without one reports -EROFS so all the
++ * open-for-write methods agree on "writes are not available here".
++ */
++static int virt_dir_openat_write(struct hexagonfs_fd *dir,
++				 const char *segment,
++				 int flags,
++				 struct hexagonfs_fd **out)
++{
++	const struct hexagonfs_dirent *const **dirlist = dir->data;
++	const struct hexagonfs_dirent *ent;
++	struct hexagonfs_fd *fd;
++	void *fd_data;
++	int ret;
++
++	ent = walk_dir(*dirlist, segment);
++	if (ent == NULL)
++		return -ENOENT;
++
++	if (ent->ops->open_write == NULL)
++		return -EROFS;
++
++	fd = malloc(sizeof(struct hexagonfs_fd));
++	if (fd == NULL)
++		return -ENOMEM;
++
++	ret = ent->ops->open_write(ent->u.ptr, flags, &fd_data);
++	if (ret) {
++		free(fd);
++		return ret;
++	}
++
++	fd->is_assigned = false;
++	fd->up = dir;
++	fd->ops = ent->ops;
++	fd->data = fd_data;
++
++	*out = fd;
++
++	return 0;
++}
++
+ static void virt_dir_close(void *fd_data)
+ {
+ 	free(fd_data);
+@@ -128,5 +171,6 @@ struct hexagonfs_file_ops hexagonfs_virt_dir_ops = {
+ 	.close = virt_dir_close,
+ 	.from_dirent = virt_dir_from_dirent,
+ 	.openat = virt_dir_openat,
++	.openat_write = virt_dir_openat_write,
+ 	.stat = virt_dir_stat,
+ };
+diff --git a/hexagonrpcd/hexagonrpcd.1 b/hexagonrpcd/hexagonrpcd.1
+index 05add18..fe53b2e 100644
+--- a/hexagonrpcd/hexagonrpcd.1
++++ b/hexagonrpcd/hexagonrpcd.1
+@@ -25,6 +25,12 @@ Run client program with shared file descriptor
+ \fB\-R \fIDIR\fP
+ Root directory of served files (default: /usr/share/qcom/)
+ .TP
++\fB\-O \fIDIR\fP
++Writable overlay directory for the registry files the DSP opens for
++writing\&. The directory and its parents are created if missing, but must
++be creatable and writable by the user hexagonrpcd runs as\&. Without this
++option, opening a file for writing fails with AEE_EUNSUPPORTED\&.
++.TP
+ \fB\-s\fP
+ Attach to sensorspd
+ .TP
+@@ -55,6 +61,23 @@ socinfo                 /sys/devices/soc0
+ These files and directories should be populated with files from your device's
+ Android firmware.
+ 
++The tree below \fB-R\fP is never modified\&. The registry entries (the
++\fI/persist/sensors/registry\fP, \fI/sns/sensors/registry\fP and
++\fI/vendor/etc/sensors/registry\fP paths, including their \fI/mnt/vendor\fP
++and \fI/system/vendor\fP aliases) share one directory definition, so all of
++them show the same files\&. When the DSP opens one of those files for writing
++(the sensors PD does this for its registry), hexagonrpcd copies the read-only
++file into the \fB-O\fP directory, keeping the path relative to the primary
++mount point, and serves the write there instead\&. Files that exist in the
++overlay are then also served for reading and listed first when the directory
++is read, so the DSP sees what it wrote; files that only exist below \fB-R\fP
++are still read from there\&. A file that exists only below \fB-R\fP cannot
++be removed or renamed: such a request fails with EPERM and is logged\&. Other
++directories below \fB-R\fP are read-only, so opening a file for writing there
++fails with AEE_EUNSUPPORTED\&. Opening a file with mode \fBw\fP does not
++truncate an existing overlay copy; this matches the firmware, which reopens
++the same registry file for writing several times while building it\&.
++
+ If you can pass the -R option, the convention is to pass -R
+ /usr/share/qcom/SOC/VENDOR/DEVICE, where SOC is the SoC name in lowercase,
+ VENDOR is the capitalized name of the device vendor, and DEVICE is the device
+diff --git a/hexagonrpcd/rpcd.c b/hexagonrpcd/rpcd.c
+index 600237b..6e37f87 100644
+--- a/hexagonrpcd/rpcd.c
++++ b/hexagonrpcd/rpcd.c
+@@ -77,6 +77,7 @@ static void print_usage(const char *argv0)
+ 	       "\t-f DEVICE\tFastRPC device node to attach to\n"
+ 	       "\t-p PROGRAM\tRun client program with shared file descriptor\n"
+ 	       "\t-R DIR\t\tRoot directory of served files (default: /usr/share/qcom/)\n"
++	       "\t-O DIR\t\tWritable overlay directory for DSP file writes\n"
+ 	       "\t-s\t\tAttach to sensorspd\n"
+ 	       "\t-h\t\tPrint help and exit\n");
+ }
+@@ -188,7 +189,8 @@ static int start_clients(size_t n_progs, const char **progs, pid_t *pids)
+ 	return 0;
+ }
+ 
+-static void *start_reverse_tunnel(int fd, const char *device_dir, const char *dsp)
++static void *start_reverse_tunnel(int fd, const char *device_dir, const char *dsp,
++				  const char *overlay_dir)
+ {
+ 	struct fastrpc_interface **ifaces;
+ 	struct hexagonfs_dirent *root_dir;
+@@ -199,7 +201,7 @@ static void *start_reverse_tunnel(int fd, const char *device_dir, const char *ds
+ 	if (ifaces == NULL)
+ 		return NULL;
+ 
+-	root_dir = construct_root_dir(device_dir, dsp);
++	root_dir = construct_root_dir(device_dir, dsp, overlay_dir);
+ 
+ 	/*
+ 	 * The apps_remotectl interface patiently waits for this function to
+@@ -350,6 +352,7 @@ int main(int argc, char* argv[])
+ 	const char *device_dir = "/usr/share/qcom/";
+ 	const char *dsp = "";
+ 	const char *create_shell = NULL;
++	const char *overlay_dir = NULL;
+ 	const char *guessed_device_dir;
+ 	const char **progs;
+ 	pid_t *pids;
+@@ -373,7 +376,7 @@ int main(int argc, char* argv[])
+ 	if (guessed_device_dir != NULL)
+ 		device_dir = guessed_device_dir;
+ 
+-	while ((opt = getopt(argc, argv, "c:d:f:p:R:sh")) != -1) {
++	while ((opt = getopt(argc, argv, "c:d:f:p:R:O:sh")) != -1) {
+ 		switch (opt) {
+ 			case 'c':
+ 				create_shell = optarg;
+@@ -391,6 +394,9 @@ int main(int argc, char* argv[])
+ 			case 'R':
+ 				device_dir = optarg;
+ 				break;
++			case 'O':
++				overlay_dir = optarg;
++				break;
+ 			case 's':
+ 				attach_sns = true;
+ 				break;
+@@ -438,7 +444,7 @@ int main(int argc, char* argv[])
+ 	if (ret)
+ 		goto err_close_dev;
+ 
+-	start_reverse_tunnel(fd, device_dir, dsp);
++	start_reverse_tunnel(fd, device_dir, dsp, overlay_dir);
+ 
+ 	terminate_clients(n_progs, pids);
+ 
+diff --git a/hexagonrpcd/rpcd_builder.c b/hexagonrpcd/rpcd_builder.c
+index 2488c68..0c58c1f 100644
+--- a/hexagonrpcd/rpcd_builder.c
++++ b/hexagonrpcd/rpcd_builder.c
+@@ -20,6 +20,7 @@
+  */
+ 
+ #include <stdarg.h>
++#include <stdbool.h>
+ #include <stdlib.h>
+ #include <string.h>
+ 
+@@ -33,6 +34,40 @@
+ #define SNS_REG_CONFIG		"/sensors/sns_reg.conf"
+ #define SYSFS_SOCINFO		"/socinfo/"
+ 
++static char *concat_paths(const char *a, const char *b, const char *c)
++{
++	char *res;
++	size_t len;
++
++	len = strlen(a) + strlen(b) + (c != NULL ? strlen(c) : 0) + 1;
++	res = malloc(len);
++	if (res == NULL)
++		return NULL;
++
++	strcpy(res, a);
++	strcat(res, b);
++	if (c != NULL)
++		strcat(res, c);
++
++	return res;
++}
++
++static char *strip_trailing_slash(const char *path)
++{
++	char *copy;
++	size_t len;
++
++	copy = strdup(path);
++	if (copy == NULL)
++		return NULL;
++
++	len = strlen(copy);
++	while (len > 1 && copy[len - 1] == '/')
++		copy[--len] = '\0';
++
++	return copy;
++}
++
+ static struct hexagonfs_dirent *hfs_mkdir(const char *name, size_t n_ents, ...)
+ {
+ 	struct hexagonfs_dirent *dir;
+@@ -52,8 +87,10 @@ static struct hexagonfs_dirent *hfs_mkdir(const char *name, size_t n_ents, ...)
+ 	va_start(va, n_ents);
+ 	for (i = 0; i < n_ents; i++) {
+ 		ent = va_arg(va, struct hexagonfs_dirent *);
+-		if (ent == NULL)
++		if (ent == NULL) {
++			va_end(va);
+ 			goto err_free_dir;
++		}
+ 
+ 		list[i] = ent;
+ 	}
+@@ -105,81 +142,109 @@ static struct hexagonfs_dirent *hfs_map_or_empty(const char *name, const char *p
+ }
+ 
+ /*
+- * Construct the root directory
+- *
+- * TODO: Make this free()-able with reference counts
++ * A mapped node with an optional writable-overlay path.  Passing upper == NULL
++ * gives a plain read-only node of the same type (used when -O is not given).
+  */
+-struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp)
++static struct hexagonfs_dirent *hfs_map_overlay(const char *name,
++						const char *lower,
++						const char *upper,
++						bool or_empty)
+ {
+-	char *acdbdata, *dsp_libs, *sns_cfg, *sns_reg, *sns_reg_config, *socinfo;
+-	size_t n_prefix;
+-	struct hexagonfs_dirent *persist_dir, *vendor_dir, *sns_dir;
++	struct hexagonfs_dirent *file;
++	struct hexagonfs_mapped_path *path;
+ 
+-	n_prefix = strlen(prefix);
++	file = malloc(sizeof(struct hexagonfs_dirent));
++	if (file == NULL)
++		return NULL;
+ 
+-	acdbdata = malloc(n_prefix + strlen(ACDBDATA) + 1);
+-	sns_cfg = malloc(n_prefix + strlen(SENSORS_CONFIG) + 1);
+-	sns_reg = malloc(n_prefix + strlen(SENSORS_REGISTRY) + 1);
+-	sns_reg_config = malloc(n_prefix + strlen(SNS_REG_CONFIG) + 1);
+-	socinfo = malloc(n_prefix + strlen(SYSFS_SOCINFO) + 1);
++	path = calloc(1, sizeof(struct hexagonfs_mapped_path));
++	if (path == NULL) {
++		free(file);
++		return NULL;
++	}
+ 
+-	dsp_libs = malloc(n_prefix + strlen(DSP_LIBS) + strlen(dsp) + 1);
++	path->lower = lower;
++	path->upper = upper;
++	path->or_empty = or_empty;
+ 
+-	if (acdbdata != NULL) {
+-		strcpy(acdbdata, prefix);
+-		strcat(acdbdata, ACDBDATA);
+-	}
++	file->name = name;
++	file->ops = &hexagonfs_mapped_overlay_ops;
++	file->u.mapped = path;
+ 
+-	if (sns_cfg != NULL) {
+-		strcpy(sns_cfg, prefix);
+-		strcat(sns_cfg, SENSORS_CONFIG);
+-	}
++	return file;
++}
+ 
+-	if (sns_reg != NULL) {
+-		strcpy(sns_reg, prefix);
+-		strcat(sns_reg, SENSORS_REGISTRY);
+-	}
++/*
++ * Construct the root directory
++ *
++ * TODO: Make this free()-able with reference counts
++ */
++struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp,
++					    const char *overlay)
++{
++	char *acdbdata, *dsp_libs, *sns_cfg, *sns_reg, *sns_reg_config, *socinfo;
++	char *sns_reg_version, *sns_reg_file_list;
++	char *ovl_root = NULL, *ovl_reg = NULL;
++	char *ovl_reg_version = NULL, *ovl_reg_file_list = NULL;
++	struct hexagonfs_dirent *registry_dir;
++	struct hexagonfs_dirent *persist_dir, *vendor_dir, *sns_dir;
+ 
+-	if (sns_reg_config != NULL) {
+-		strcpy(sns_reg_config, prefix);
+-		strcat(sns_reg_config, SNS_REG_CONFIG);
+-	}
++	acdbdata = concat_paths(prefix, ACDBDATA, NULL);
++	sns_cfg = concat_paths(prefix, SENSORS_CONFIG, NULL);
++	sns_reg = concat_paths(prefix, SENSORS_REGISTRY, NULL);
++	sns_reg_config = concat_paths(prefix, SNS_REG_CONFIG, NULL);
++	sns_reg_version = concat_paths(prefix, SENSORS_REGISTRY, "sns_reg_version");
++	sns_reg_file_list = concat_paths(prefix, SENSORS_REGISTRY, "parsed_file_list.csv");
++	socinfo = concat_paths(prefix, SYSFS_SOCINFO, NULL);
++	dsp_libs = concat_paths(prefix, DSP_LIBS, dsp);
+ 
+-	if (socinfo != NULL) {
+-		strcpy(socinfo, prefix);
+-		strcat(socinfo, SYSFS_SOCINFO);
++	/*
++	 * The overlay path mirrors the primary mount point of the tree, so
++	 * /persist and /mnt/vendor/persist (the same dirents) share one
++	 * overlay file instead of creating one per alias.
++	 */
++	if (overlay != NULL) {
++		ovl_root = strip_trailing_slash(overlay);
++		if (ovl_root != NULL) {
++			ovl_reg = concat_paths(ovl_root, "/persist",
++					       SENSORS_REGISTRY);
++			ovl_reg_version = concat_paths(ovl_reg, "sns_reg_version",
++						       NULL);
++			ovl_reg_file_list = concat_paths(ovl_reg,
++							 "parsed_file_list.csv",
++							 NULL);
++		}
+ 	}
+ 
+-	if (dsp_libs != NULL) {
+-		strcpy(dsp_libs, prefix);
+-		strcat(dsp_libs, DSP_LIBS);
+-		strcat(dsp_libs, dsp);
+-	}
++	/*
++	 * Every alias of the registry directory (/persist/..., /sns/...,
++	 * /vendor/etc/sensors/registry and the /mnt/vendor and /system/vendor
++	 * copies) points at this one directory so all of them list the same
++	 * entries and share the same overlay files.
++	 */
++	registry_dir = hfs_mkdir("registry", 3,
++			hfs_map_overlay("registry", sns_reg, ovl_reg, false),
++			hfs_map_overlay("sns_reg_version", sns_reg_version,
++					ovl_reg_version, true),
++			hfs_map_overlay("parsed_file_list.csv", sns_reg_file_list,
++					ovl_reg_file_list, true)
++		);
+ 
+ 	/*
+ 	 * Some platforms need this in / and some need it in /mnt/vendor. Form
+ 	 * a hard link between both locations.
+ 	 */
+ 	persist_dir = hfs_mkdir("persist", 1,
+-				hfs_mkdir("sensors", 1,
+-					hfs_mkdir("registry", 1,
+-						hfs_map("registry", sns_reg)
+-					)
+-				)
++				hfs_mkdir("sensors", 1, registry_dir)
+ 		      );
+ 
+ 	/*
+ 	 * sdm845-lg-judyln (LG G7 ThinQ) has this path hardcoded in slpi.mbn
+ 	 */
+ 	sns_dir = hfs_mkdir("sns", 1,
+-			hfs_mkdir("sensors", 1,
+-				hfs_mkdir("registry", 1,
+-					hfs_map("registry", sns_reg)
+-				)
+-			)
++			hfs_mkdir("sensors", 1, registry_dir)
+ 		  );
+ 
+-
+ 	/*
+ 	 * Some platforms need vendor in / and some need it in /system. Form
+ 	 * a hard link between both locations.
+@@ -188,9 +253,7 @@ struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp)
+ 				hfs_mkdir("etc", 2,
+ 					hfs_mkdir("sensors", 3,
+ 						hfs_map_or_empty("config", sns_cfg),
+-						hfs_mkdir("registry", 1,
+-							hfs_map_or_empty("config", sns_cfg)
+-						),
++						registry_dir,
+ 						hfs_map("sns_reg_config", sns_reg_config)
+ 					),
+ 					hfs_map("acdbdata", acdbdata)
+diff --git a/hexagonrpcd/rpcd_builder.h b/hexagonrpcd/rpcd_builder.h
+index b68e6c4..019ff16 100644
+--- a/hexagonrpcd/rpcd_builder.h
++++ b/hexagonrpcd/rpcd_builder.h
+@@ -24,6 +24,7 @@
+ 
+ #include "hexagonfs.h"
+ 
+-struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp);
++struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp,
++					    const char *overlay);
+ 
+ #endif
+diff --git a/tests/meson.build b/tests/meson.build
+index 70fd8ee..64d769c 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -24,6 +24,36 @@ test_hexagonfs = executable('test_hexagonfs',
+   include_directories : include,
+ )
+ 
++test_overlay = executable('test_overlay',
++  'test_overlay.c',
++  '../hexagonrpcd/hexagonfs.c',
++  '../hexagonrpcd/hexagonfs_mapped.c',
++  c_args : cflags,
++  include_directories : include,
++)
++
++test_rpcd_builder = executable('test_rpcd_builder',
++  'test_rpcd_builder.c',
++  '../hexagonrpcd/hexagonfs.c',
++  '../hexagonrpcd/hexagonfs_mapped.c',
++  '../hexagonrpcd/hexagonfs_virt_dir.c',
++  '../hexagonrpcd/rpcd_builder.c',
++  c_args : cflags,
++  include_directories : include,
++)
++
++test_apps_std = executable('test_apps_std',
++  'test_apps_std.c',
++  '../hexagonrpcd/apps_std.c',
++  '../hexagonrpcd/hexagonfs.c',
++  '../hexagonrpcd/hexagonfs_mapped.c',
++  '../hexagonrpcd/hexagonfs_virt_dir.c',
++  '../hexagonrpcd/interface/apps_std.c',
++  '../hexagonrpcd/rpcd_builder.c',
++  c_args : cflags,
++  include_directories : include,
++)
++
+ test_hexagonrpc = executable('test_hexagonrpc',
+   'test_hexagonrpc.c',
+   '../libhexagonrpc/hexagonrpc.c',
+@@ -33,4 +63,7 @@ test_hexagonrpc = executable('test_hexagonrpc',
+ 
+ test('iobuffer', test_iobuffer)
+ test('hexagonfs', test_hexagonfs, args : [sample_file])
++test('overlay', test_overlay)
++test('rpcd_builder', test_rpcd_builder)
++test('apps_std', test_apps_std)
+ test('hexagonrpc', test_hexagonrpc)
+diff --git a/tests/test_apps_std.c b/tests/test_apps_std.c
+new file mode 100644
+index 0000000..e506ca6
+--- /dev/null
++++ b/tests/test_apps_std.c
+@@ -0,0 +1,564 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++/*
++ * Tests for the apps_std interface: method table layout, argument indexing
++ * for the file methods, and the open-mode/overlay matrix.
++ */
++#include <errno.h>
++#include <fcntl.h>
++#include <libhexagonrpc/error.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <sys/types.h>
++#include <unistd.h>
++
++#include "../hexagonrpcd/apps_std.h"
++#include "../hexagonrpcd/hexagonfs.h"
++#include "../hexagonrpcd/interface/apps_std.h"
++#include "../hexagonrpcd/listener.h"
++#include "../hexagonrpcd/rpcd_builder.h"
++
++static int write_file(const char *path, const char *content)
++{
++	int fd;
++	ssize_t len = strlen(content);
++
++	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
++	if (fd < 0)
++		return -errno;
++
++	if (write(fd, content, len) != len) {
++		close(fd);
++		return -EIO;
++	}
++
++	close(fd);
++	return 0;
++}
++
++static int read_file(const char *path, char *buf, size_t size)
++{
++	int fd;
++	ssize_t n;
++
++	fd = open(path, O_RDONLY);
++	if (fd < 0)
++		return -errno;
++
++	n = read(fd, buf, size - 1);
++	close(fd);
++	if (n < 0)
++		return -errno;
++
++	buf[n] = '\0';
++	return 0;
++}
++
++static int mkdirs(const char *path)
++{
++	char *copy, *p;
++	int ret = 0;
++
++	copy = strdup(path);
++	if (copy == NULL)
++		return -ENOMEM;
++
++	for (p = copy + 1; *p != '\0'; p++) {
++		if (*p != '/')
++			continue;
++		*p = '\0';
++		if (mkdir(copy, 0755) < 0 && errno != EEXIST) {
++			ret = -errno;
++			break;
++		}
++		*p = '/';
++	}
++	if (ret == 0 && mkdir(copy, 0755) < 0 && errno != EEXIST)
++		ret = -errno;
++
++	free(copy);
++	return ret;
++}
++
++static void remove_tree(const char *path)
++{
++	char cmd[512];
++
++	snprintf(cmd, sizeof(cmd), "rm -rf '%s'", path);
++	if (system(cmd) != 0)
++		fprintf(stderr, "Could not remove %s\n", path);
++}
++
++static uint32_t call_open(struct fastrpc_interface *iface, int method,
++			  const char *env, const char *path, const char *mode,
++			  uint32_t *out_fd)
++{
++	struct fastrpc_io_buffer inbufs[5];
++	struct fastrpc_io_buffer outbufs[1];
++	const char *unused = "";
++	uint32_t prim[6] = { 0 };
++	uint32_t out[2] = { 0xffffffff, 0xffffffff };
++	size_t env_len = strlen(env) + 1;
++	size_t unused_len = strlen(unused) + 1;
++	size_t path_len = strlen(path) + 1;
++	size_t mode_len = strlen(mode) + 1;
++
++	memset(inbufs, 0, sizeof(inbufs));
++	memset(outbufs, 0, sizeof(outbufs));
++	outbufs[0].p = out;
++	outbufs[0].s = sizeof(out);
++
++	switch (method) {
++	case 19:
++		prim[0] = env_len;
++		prim[1] = unused_len;
++		prim[2] = path_len;
++		prim[3] = mode_len;
++		inbufs[0].p = prim;
++		inbufs[0].s = sizeof(prim);
++		inbufs[1].p = (void *) env;
++		inbufs[1].s = env_len;
++		inbufs[2].p = (void *) unused;
++		inbufs[2].s = unused_len;
++		inbufs[3].p = (void *) path;
++		inbufs[3].s = path_len;
++		inbufs[4].p = (void *) mode;
++		inbufs[4].s = mode_len;
++		break;
++	case 34:
++		prim[0] = 34;
++		prim[1] = path_len;
++		prim[2] = mode_len;
++		inbufs[0].p = prim;
++		inbufs[0].s = sizeof(prim);
++		inbufs[1].p = (void *) path;
++		inbufs[1].s = path_len;
++		inbufs[2].p = (void *) mode;
++		inbufs[2].s = mode_len;
++		break;
++	case 36:
++		prim[0] = 36;
++		prim[1] = env_len;
++		prim[2] = unused_len;
++		prim[3] = path_len;
++		prim[4] = mode_len;
++		inbufs[0].p = prim;
++		inbufs[0].s = sizeof(prim);
++		inbufs[1].p = (void *) env;
++		inbufs[1].s = env_len;
++		inbufs[2].p = (void *) unused;
++		inbufs[2].s = unused_len;
++		inbufs[3].p = (void *) path;
++		inbufs[3].s = path_len;
++		inbufs[4].p = (void *) mode;
++		inbufs[4].s = mode_len;
++		break;
++	default:
++		return AEE_EBADPARM;
++	}
++
++	{
++		uint32_t ret = apps_std_interface.procs[method].impl(iface->data,
++								     inbufs, outbufs);
++		*out_fd = out[0];
++		return ret;
++	}
++}
++
++static uint32_t call_close(struct fastrpc_interface *iface, uint32_t fd)
++{
++	struct fastrpc_io_buffer inbufs[1];
++	struct fastrpc_io_buffer outbufs[1];
++
++	memset(inbufs, 0, sizeof(inbufs));
++	memset(outbufs, 0, sizeof(outbufs));
++	inbufs[0].p = &fd;
++	inbufs[0].s = sizeof(fd);
++
++	return apps_std_interface.procs[3].impl(iface->data, inbufs, outbufs);
++}
++
++static uint32_t call_write(struct fastrpc_interface *iface, uint32_t fd,
++			   const char *data)
++{
++	struct fastrpc_io_buffer inbufs[2];
++	struct fastrpc_io_buffer outbufs[1];
++	struct {
++		uint32_t fd;
++		uint32_t buf_size;
++	} prim;
++	uint32_t out[2] = { 0, 0 };
++	size_t len = strlen(data);
++
++	memset(inbufs, 0, sizeof(inbufs));
++	memset(outbufs, 0, sizeof(outbufs));
++	prim.fd = fd;
++	prim.buf_size = len;
++	inbufs[0].p = &prim;
++	inbufs[0].s = sizeof(prim);
++	inbufs[1].p = (void *) data;
++	inbufs[1].s = len;
++	outbufs[0].p = out;
++	outbufs[0].s = sizeof(out);
++
++	return apps_std_interface.procs[5].impl(iface->data, inbufs, outbufs);
++}
++
++static uint32_t call_remove(struct fastrpc_interface *iface, const char *path)
++{
++	struct fastrpc_io_buffer inbufs[2];
++	struct fastrpc_io_buffer outbufs[1] = { 0 };
++	uint32_t prim = strlen(path) + 1; /* what an off-by-one impl would read */
++
++	memset(inbufs, 0, sizeof(inbufs));
++	inbufs[0].p = &prim;
++	inbufs[0].s = sizeof(prim);
++	inbufs[1].p = (void *) path;
++	inbufs[1].s = strlen(path) + 1;
++
++	return apps_std_interface.procs[24].impl(iface->data, inbufs, outbufs);
++}
++
++static uint32_t call_rename(struct fastrpc_interface *iface,
++			    const char *from, const char *to)
++{
++	struct fastrpc_io_buffer inbufs[3];
++	struct fastrpc_io_buffer outbufs[1] = { 0 };
++	uint32_t prim[2];
++
++	prim[0] = 33; /* extended method ID word */
++	prim[1] = strlen(from) + 1;
++
++	memset(inbufs, 0, sizeof(inbufs));
++	inbufs[0].p = prim;
++	inbufs[0].s = sizeof(prim);
++	inbufs[1].p = (void *) from;
++	inbufs[1].s = strlen(from) + 1;
++	inbufs[2].p = (void *) to;
++	inbufs[2].s = strlen(to) + 1;
++
++	return apps_std_interface.procs[33].impl(iface->data, inbufs, outbufs);
++}
++
++static int test_method_table(void)
++{
++	size_t i;
++
++	if (apps_std_interface.n_procs != 37)
++		return 1;
++
++	if (apps_std_interface.procs == NULL)
++		return 1;
++
++	for (i = 0; i < apps_std_interface.n_procs; i++) {
++		const struct fastrpc_function_impl *p =
++			&apps_std_interface.procs[i];
++
++		if (p->def == NULL)
++			continue;
++
++		if (p->def->msg_id != i) {
++			fprintf(stderr, "proc %zu has msg_id %u\n", i,
++					p->def->msg_id);
++			return 1;
++		}
++	}
++
++	/* The fixed methods must stay in the table. */
++	if (apps_std_interface.procs[19].def != &apps_std_fopen_with_env_def
++	 || apps_std_interface.procs[24].def != &apps_std_fremove_def
++	 || apps_std_interface.procs[33].def != &apps_std_frename_def
++	 || apps_std_interface.procs[34].def != &apps_std_fopen_fd_def
++	 || apps_std_interface.procs[36].def != &apps_std_fopen_with_env_fd_def)
++		return 1;
++
++	/* Their input layouts decide the inbufs[] indexes the impls use. */
++	if (apps_std_fremove_def.n_args != 1
++	 || apps_std_frename_def.n_args != 2
++	 || apps_std_fopen_fd_def.n_args != 4
++	 || apps_std_fopen_with_env_fd_def.n_args != 6)
++		return 1;
++
++	return 0;
++}
++
++struct env {
++	char prefix[256];
++	char overlay[256];
++	struct hexagonfs_dirent *root;
++	struct fastrpc_interface *iface;
++};
++
++static int setup_env(struct env *e, bool with_overlay)
++{
++	char path[512];
++
++	snprintf(e->prefix, sizeof(e->prefix), "/tmp/test-apps-std-root-XXXXXX");
++	snprintf(e->overlay, sizeof(e->overlay), "/tmp/test-apps-std-ovl-XXXXXX");
++
++	if (mkdtemp(e->prefix) == NULL)
++		return 1;
++	if (mkdtemp(e->overlay) == NULL)
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/dsp", e->prefix);
++	if (mkdirs(path))
++		return 1;
++	snprintf(path, sizeof(path), "%s/dsp/test.txt", e->prefix);
++	if (write_file(path, "lib"))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/sensors/registry", e->prefix);
++	if (mkdirs(path))
++		return 1;
++	snprintf(path, sizeof(path), "%s/sensors/registry/sns_reg_version",
++		 e->prefix);
++	if (write_file(path, "orig"))
++		return 1;
++	snprintf(path, sizeof(path), "%s/sensors/registry/parsed_file_list.csv",
++		 e->prefix);
++	if (write_file(path, "csv"))
++		return 1;
++
++	e->root = construct_root_dir(e->prefix, "",
++				     with_overlay ? e->overlay : NULL);
++	if (e->root == NULL)
++		return 1;
++
++	e->iface = fastrpc_apps_std_init(e->root);
++	if (e->iface == NULL)
++		return 1;
++
++	return 0;
++}
++
++static void teardown_env(struct env *e)
++{
++	if (e->iface != NULL)
++		fastrpc_apps_std_deinit(e->iface);
++	remove_tree(e->prefix);
++	remove_tree(e->overlay);
++}
++
++static int open_matrix(bool with_overlay)
++{
++	static const int methods[] = { 19, 34, 36 };
++	static const char *const modes[] = { "r", "w", "a" };
++	struct env e;
++	char path[512];
++	char buf[64];
++	size_t m, k;
++
++	memset(&e, 0, sizeof(e));
++	if (setup_env(&e, with_overlay))
++		return 1;
++
++	for (m = 0; m < sizeof(methods) / sizeof(methods[0]); m++) {
++		for (k = 0; k < sizeof(modes) / sizeof(modes[0]); k++) {
++			const char *mode = modes[k];
++			const char *open_path;
++			uint32_t fd = 0, status;
++
++			snprintf(path, sizeof(path),
++				 "%s/persist/sensors/registry/sns_reg_version",
++				 e.overlay);
++			unlink(path);
++			snprintf(path, sizeof(path),
++				 "%s/sensors/registry/sns_reg_version", e.prefix);
++			if (write_file(path, "orig"))
++				return 1;
++
++			if (mode[0] == 'r')
++				open_path = "/usr/lib/qcom/adsp/test.txt";
++			else
++				open_path = "/persist/sensors/registry/sns_reg_version";
++
++			status = call_open(e.iface, methods[m],
++					   "ADSP_LIBRARY_PATH", open_path, mode,
++					   &fd);
++			if (!with_overlay && mode[0] != 'r') {
++				if (status != AEE_EUNSUPPORTED) {
++					fprintf(stderr,
++						"method %d mode %s without -O: status %u\n",
++						methods[m], mode, status);
++					teardown_env(&e);
++					return 1;
++				}
++				continue;
++			}
++
++			if (status != 0) {
++				fprintf(stderr,
++					"method %d mode %s overlay %d: status %u\n",
++					methods[m], mode, with_overlay, status);
++				teardown_env(&e);
++				return 1;
++			}
++
++			if (mode[0] == 'r') {
++				if (call_close(e.iface, fd) != 0) {
++					teardown_env(&e);
++					return 1;
++				}
++				continue;
++			}
++
++			/* Writes with -O land in the overlay; 'w' does not truncate. */
++
++			if (call_write(e.iface, fd, "hello") != 0) {
++				teardown_env(&e);
++				return 1;
++			}
++			if (call_close(e.iface, fd) != 0) {
++				teardown_env(&e);
++				return 1;
++			}
++
++			snprintf(path, sizeof(path),
++				 "%s/persist/sensors/registry/sns_reg_version",
++				 e.overlay);
++			if (read_file(path, buf, sizeof(buf))) {
++				teardown_env(&e);
++				return 1;
++			}
++
++			if (mode[0] == 'w' && strcmp(buf, "hello") != 0) {
++				fprintf(stderr, "method %d w: overlay has '%s'\n",
++					methods[m], buf);
++				teardown_env(&e);
++				return 1;
++			}
++			if (mode[0] == 'a' && strcmp(buf, "orighello") != 0) {
++				fprintf(stderr, "method %d a: overlay has '%s'\n",
++					methods[m], buf);
++				teardown_env(&e);
++				return 1;
++			}
++		}
++	}
++
++	teardown_env(&e);
++	return 0;
++}
++
++static int open_without_overlay(void)
++{
++	static const int methods[] = { 19, 34, 36 };
++	struct env e;
++	size_t m;
++
++	memset(&e, 0, sizeof(e));
++	if (setup_env(&e, false))
++		return 1;
++
++	for (m = 0; m < sizeof(methods) / sizeof(methods[0]); m++) {
++		uint32_t fd = 0, status;
++
++		status = call_open(e.iface, methods[m], "ADSP_LIBRARY_PATH",
++				   "/persist/sensors/registry/sns_reg_version",
++				   "w", &fd);
++		if (status != AEE_EUNSUPPORTED) {
++			fprintf(stderr,
++				"method %d without -O returned %u, expected %u\n",
++				methods[m], status, AEE_EUNSUPPORTED);
++			teardown_env(&e);
++			return 1;
++		}
++	}
++
++	teardown_env(&e);
++	return 0;
++}
++
++static int test_remove_rename_args(void)
++{
++	struct env e;
++	char path[512];
++	uint32_t fd = 0;
++
++	memset(&e, 0, sizeof(e));
++	if (setup_env(&e, true))
++		return 1;
++
++	/* Create an overlay file inside the mapped-overlay registry dir. */
++	if (call_open(e.iface, 19, "ADSP_LIBRARY_PATH",
++		      "/persist/sensors/registry/registry/a.txt", "w",
++		      &fd) != 0) {
++		teardown_env(&e);
++		return 1;
++	}
++	if (call_write(e.iface, fd, "data") != 0
++	 || call_close(e.iface, fd) != 0) {
++		teardown_env(&e);
++		return 1;
++	}
++
++	snprintf(path, sizeof(path),
++		 "%s/persist/sensors/registry/a.txt", e.overlay);
++	if (access(path, F_OK) != 0) {
++		fprintf(stderr, "overlay file not created at %s\n", path);
++		teardown_env(&e);
++		return 1;
++	}
++
++	/* frename(from, to) uses inbufs[1] and inbufs[2]. */
++	if (call_rename(e.iface,
++			"/persist/sensors/registry/registry/a.txt",
++			"/persist/sensors/registry/registry/b.txt") != 0) {
++		teardown_env(&e);
++		return 1;
++	}
++	if (access(path, F_OK) == 0) {
++		teardown_env(&e);
++		return 1;
++	}
++	snprintf(path, sizeof(path),
++		 "%s/persist/sensors/registry/b.txt", e.overlay);
++	if (access(path, F_OK) != 0) {
++		teardown_env(&e);
++		return 1;
++	}
++
++	/* fremove(path) uses inbufs[1]. */
++	if (call_remove(e.iface,
++			"/persist/sensors/registry/registry/b.txt") != 0) {
++		teardown_env(&e);
++		return 1;
++	}
++	if (access(path, F_OK) == 0) {
++		teardown_env(&e);
++		return 1;
++	}
++
++	/* Lower-only files are refused (and logged). */
++	if (call_remove(e.iface, "/persist/sensors/registry/registry/sns_reg_version")
++	    != AEE_EFAILED) {
++		/* parent is a mapped overlay dir; lower-only source -> -EPERM */
++		fprintf(stderr, "removing lower-only file was accepted\n");
++		teardown_env(&e);
++		return 1;
++	}
++
++	teardown_env(&e);
++	return 0;
++}
++
++int main(void)
++{
++	if (test_method_table())
++		return 1;
++
++	if (open_matrix(true))
++		return 1;
++
++	if (open_without_overlay())
++		return 1;
++
++	if (test_remove_rename_args())
++		return 1;
++
++	return 0;
++}
+diff --git a/tests/test_hexagonfs.c b/tests/test_hexagonfs.c
+index 38e767d..6c111b2 100644
+--- a/tests/test_hexagonfs.c
++++ b/tests/test_hexagonfs.c
+@@ -19,10 +19,12 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  */
+ 
++#include <errno.h>
+ #include <fcntl.h>
+ #include <stdbool.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/stat.h>
+ #include <unistd.h>
+ 
+ #include "../hexagonrpcd/hexagonfs.h"
+@@ -83,6 +85,66 @@ static int test_mapped_seq_read(const char *path)
+ 	return 0;
+ }
+ 
++/*
++ * A read-only mapped handle must never report S_IWUSR, no matter what is on
++ * the heap (the PR used to leave the writable flag uninitialized here, so
++ * MALLOC_PERTURB_ changed stat() results).
++ */
++static int test_mapped_readonly_stat(const char *path)
++{
++	struct hexagonfs_fd file = {
++		.is_assigned = true,
++		.up = NULL,
++		.ops = &hexagonfs_mapped_ops,
++	};
++	struct stat stats;
++	int ret;
++
++	ret = hexagonfs_mapped_ops.from_dirent(path, false, &file.data);
++	if (ret)
++		return 1;
++
++	ret = hexagonfs_mapped_ops.stat(&file, &stats);
++	hexagonfs_mapped_ops.close(file.data);
++	if (ret)
++		return 1;
++
++	if (!S_ISREG(stats.st_mode))
++		return 1;
++
++	if (stats.st_mode & S_IWUSR)
++		return 1;
++
++	return 0;
++}
++
++/*
++ * The shared mapped_or_empty type must not silently accept writes to a
++ * virtual (missing) file: it reports -EROFS instead of -ENOSYS.
++ */
++static int test_mapped_or_empty_write(void)
++{
++	struct hexagonfs_fd file = {
++		.is_assigned = true,
++		.up = NULL,
++		.ops = &hexagonfs_mapped_or_empty_ops,
++	};
++	char c = 0;
++	ssize_t ret;
++
++	ret = hexagonfs_mapped_or_empty_ops.from_dirent("/nonexistent/hexagonfs/test",
++							false, &file.data);
++	if (ret)
++		return 1;
++
++	ret = hexagonfs_mapped_or_empty_ops.write(&file, 1, &c);
++	hexagonfs_mapped_or_empty_ops.close(file.data);
++	if (ret != -EROFS)
++		return 1;
++
++	return 0;
++}
++
+ int main(int argc, const char **argv)
+ {
+ 	int ret;
+@@ -94,5 +156,13 @@ int main(int argc, const char **argv)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = test_mapped_readonly_stat(argv[1]);
++	if (ret)
++		return ret;
++
++	ret = test_mapped_or_empty_write();
++	if (ret)
++		return ret;
++
+ 	return 0;
+ }
+diff --git a/tests/test_overlay.c b/tests/test_overlay.c
+new file mode 100644
+index 0000000..81d5cbe
+--- /dev/null
++++ b/tests/test_overlay.c
+@@ -0,0 +1,692 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++/*
++ * Tests for the writable overlay served by the mapped overlay file type.
++ */
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <sys/types.h>
++#include <unistd.h>
++
++#include "../hexagonrpcd/hexagonfs.h"
++
++#define REGISTRY_PATH "/persist/sensors/registry/sns_reg_version"
++
++static int write_file(const char *path, const char *content)
++{
++	int fd;
++	ssize_t len = strlen(content);
++
++	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
++	if (fd < 0)
++		return -errno;
++
++	if (write(fd, content, len) != len) {
++		close(fd);
++		return -EIO;
++	}
++
++	close(fd);
++
++	return 0;
++}
++
++static int make_root(struct hexagonfs_dirent *dirent,
++		     struct hexagonfs_mapped_path *path,
++		     const char *lower, const char *upper)
++{
++	memset(path, 0, sizeof(*path));
++	path->lower = lower;
++	path->upper = upper;
++
++	memset(dirent, 0, sizeof(*dirent));
++	dirent->name = "root";
++	dirent->ops = &hexagonfs_mapped_overlay_ops;
++	dirent->u.mapped = path;
++
++	return 0;
++}
++
++static int read_via(const char *root_lower, const char *root_upper,
++		    const char *name, char *buf, size_t size)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent dir;
++	struct hexagonfs_mapped_path path;
++	ssize_t n;
++	int fd, ret;
++
++	make_root(&dir, &path, root_lower, root_upper);
++
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret < 0)
++		return ret;
++
++	fd = hexagonfs_openat(fds, 0, 0, name);
++	if (fd < 0) {
++		hexagonfs_close(fds, 0);
++		return fd;
++	}
++
++	n = hexagonfs_read(fds, fd, size - 1, buf);
++	if (n < 0) {
++		hexagonfs_close(fds, fd);
++		hexagonfs_close(fds, 0);
++		return n;
++	}
++
++	buf[n] = '\0';
++
++	hexagonfs_close(fds, fd);
++	hexagonfs_close(fds, 0);
++
++	return 0;
++}
++
++static int open_write_via(const char *root_lower, const char *root_upper,
++			  const char *name, int flags, int *out_fd,
++			  struct hexagonfs_fd **fds)
++{
++	struct hexagonfs_dirent dir;
++	struct hexagonfs_mapped_path path;
++	int ret;
++
++	make_root(&dir, &path, root_lower, root_upper);
++
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret < 0)
++		return ret;
++
++	ret = hexagonfs_openat_write(fds, 0, 0, name, flags);
++	if (ret < 0) {
++		hexagonfs_close(fds, 0);
++		return ret;
++	}
++
++	*out_fd = ret;
++
++	return 0;
++}
++
++static int collect_dir(const char *root_lower, const char *root_upper,
++		       const char *name, char names[][256], size_t max)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent dir;
++	struct hexagonfs_mapped_path path;
++	char ent[256];
++	size_t n = 0;
++	int fd, ret;
++
++	make_root(&dir, &path, root_lower, root_upper);
++
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret < 0)
++		return -1;
++
++	fd = hexagonfs_openat(fds, 0, 0, name);
++	if (fd < 0) {
++		hexagonfs_close(fds, 0);
++		return -1;
++	}
++
++	while (n < max) {
++		ent[0] = '\0';
++		ret = hexagonfs_readdir(fds, fd, sizeof(ent), ent);
++		if (ret < 0)
++			break;
++		if (ent[0] == '\0')
++			break;
++		snprintf(names[n], sizeof(names[n]), "%s", ent);
++		n++;
++	}
++
++	hexagonfs_close(fds, fd);
++	hexagonfs_close(fds, 0);
++
++	return (int) n;
++}
++
++static int count_name(char names[][256], size_t n, const char *name)
++{
++	size_t i, count = 0;
++
++	for (i = 0; i < n; i++) {
++		if (strcmp(names[i], name) == 0)
++			count++;
++	}
++
++	return (int) count;
++}
++
++static bool has_name(char names[][256], size_t n, const char *name)
++{
++	return count_name(names, n, name) > 0;
++}
++
++static int test_copy_up_and_overlay_first(const char *root, const char *overlay)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	char buf[64];
++	int fd, ret;
++
++	/* Opening for writing copies the read-only file into the overlay. */
++	ret = open_write_via(root, overlay, REGISTRY_PATH, 0, &fd, fds);
++	if (ret)
++		return 1;
++
++	ret = hexagonfs_write(fds, fd, 9, "version=3");
++	if (ret != 9)
++		goto err;
++	ret = hexagonfs_fsync(fds, fd);
++	if (ret)
++		goto err;
++	hexagonfs_close(fds, fd);
++
++	/* A second 'w' open must not truncate what was written before. */
++	ret = hexagonfs_openat_write(fds, 0, 0, REGISTRY_PATH, 0);
++	if (ret < 0)
++		goto err;
++	fd = ret;
++	ret = hexagonfs_write(fds, fd, 3, "new");
++	hexagonfs_close(fds, fd);
++	if (ret != 3)
++		goto err;
++
++	/* Appending works through O_APPEND. */
++	ret = hexagonfs_openat_write(fds, 0, 0, REGISTRY_PATH, O_APPEND);
++	if (ret < 0)
++		goto err;
++	fd = ret;
++	ret = hexagonfs_write(fds, fd, 4, "END!");
++	hexagonfs_close(fds, fd);
++	if (ret != 4)
++		goto err;
++
++	hexagonfs_close(fds, 0);
++
++	/* Reads must see the overlay copy, not the read-only original. */
++	ret = read_via(root, overlay, REGISTRY_PATH, buf, sizeof(buf));
++	if (ret || strcmp(buf, "newsion=3END!"))
++		return 1;
++
++	return 0;
++
++err:
++	hexagonfs_close(fds, 0);
++	return 1;
++}
++
++static int test_overlay_original_unchanged(const char *root, const char *overlay)
++{
++	char buf[64];
++	char path[PATH_MAX];
++	int fd;
++	ssize_t n;
++
++	snprintf(path, sizeof(path), "%s%s", root, REGISTRY_PATH);
++	fd = open(path, O_RDONLY);
++	if (fd < 0)
++		return 1;
++	n = read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++	if (n < 0)
++		return 1;
++	buf[n] = '\0';
++
++	if (strcmp(buf, "version=0")) {
++		fprintf(stderr, "lower file changed: %s\n", buf);
++		return 1;
++	}
++
++	/* The overlay must hold a real file at the mirrored path. */
++	snprintf(path, sizeof(path), "%s%s", overlay, REGISTRY_PATH);
++	if (access(path, F_OK) != 0) {
++		fprintf(stderr, "overlay file missing: %s\n", path);
++		return 1;
++	}
++
++	return 0;
++}
++
++static int test_create_new_file(const char *root, const char *overlay)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	char buf[64];
++	char names[16][256];
++	int fd, ret, n;
++
++	/* Creating a file in a directory that exists in the lower tree. */
++	ret = open_write_via(root, overlay, "/persist/sensors/config/DIR", 0,
++			     &fd, fds);
++	if (ret)
++		return 1;
++
++	ret = hexagonfs_write(fds, fd, 3, "DIR");
++	hexagonfs_close(fds, fd);
++	hexagonfs_close(fds, 0);
++	if (ret != 3)
++		return 1;
++
++	ret = read_via(root, overlay, "/persist/sensors/config/DIR",
++		       buf, sizeof(buf));
++	if (ret || strcmp(buf, "DIR"))
++		return 1;
++
++	/* Merged readdir must show the new entry and the lower-only one once. */
++	n = collect_dir(root, overlay, "/persist/sensors/config", names, 16);
++	if (n < 0)
++		return 1;
++	if (!has_name(names, n, "DIR") || !has_name(names, n, "loweronly")) {
++		fprintf(stderr, "readdir missing entries (n=%d)\n", n);
++		return 1;
++	}
++	if (count_name(names, n, ".") != 1 || count_name(names, n, "..") != 1) {
++		fprintf(stderr, "readdir duplicated dot entries\n");
++		return 1;
++	}
++	if (count_name(names, n, "DIR") != 1) {
++		fprintf(stderr, "readdir duplicated DIR\n");
++		return 1;
++	}
++
++	/* A directory that exists in neither tree is created on the write path. */
++	ret = open_write_via(root, overlay,
++			     "/persist/sensors/config/newdir/nested.txt", 0,
++			     &fd, fds);
++	if (ret)
++		return 1;
++	ret = hexagonfs_write(fds, fd, 5, "hello");
++	hexagonfs_close(fds, fd);
++	hexagonfs_close(fds, 0);
++	if (ret != 5)
++		return 1;
++
++	ret = read_via(root, overlay, "/persist/sensors/config/newdir/nested.txt",
++		       buf, sizeof(buf));
++	if (ret || strcmp(buf, "hello"))
++		return 1;
++
++	n = collect_dir(root, overlay, "/persist/sensors/config/newdir",
++			names, 16);
++	if (n < 0 || !has_name(names, n, "nested.txt"))
++		return 1;
++
++	return 0;
++}
++
++static int test_rename_and_remove(const char *root, const char *overlay)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent dir;
++	struct hexagonfs_mapped_path path;
++	char buf[64];
++	int fd, ret;
++
++	make_root(&dir, &path, root, overlay);
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret < 0)
++		return 1;
++
++	/* Lower-only files cannot be removed or renamed. */
++	ret = hexagonfs_remove(fds, 0, 0, "/persist/sensors/sns_reg.conf");
++	if (ret != -EPERM)
++		goto err;
++	ret = hexagonfs_rename(fds, 0, 0, "/persist/sensors/sns_reg.conf",
++			       "/persist/sensors/renamed.conf");
++	if (ret != -EPERM)
++		goto err;
++
++	hexagonfs_close(fds, 0);
++
++	/* Copy up a file and rename its overlay copy. */
++	ret = open_write_via(root, overlay, REGISTRY_PATH, 0, &fd, fds);
++	if (ret)
++		return 1;
++	ret = hexagonfs_write(fds, fd, 9, "changed=1");
++	hexagonfs_close(fds, fd);
++	hexagonfs_close(fds, 0);
++	if (ret != 9)
++		return 1;
++
++	make_root(&dir, &path, root, overlay);
++	if (hexagonfs_open_root(fds, &dir) < 0)
++		return 1;
++
++	ret = hexagonfs_rename(fds, 0, 0, REGISTRY_PATH,
++			       "/persist/sensors/registry/moved");
++	if (ret)
++		goto err;
++
++	/* The renamed overlay file is visible; the lower original is back. */
++	if (read_via(root, overlay, "/persist/sensors/registry/moved",
++		     buf, sizeof(buf)) != 0 || strcmp(buf, "changed=1"))
++		goto err;
++	if (read_via(root, overlay, REGISTRY_PATH, buf, sizeof(buf)) != 0
++	    || strcmp(buf, "version=0"))
++		goto err;
++
++	/* Only the overlay copy can be removed. */
++	ret = hexagonfs_remove(fds, 0, 0, "/persist/sensors/registry/moved");
++	if (ret)
++		goto err;
++	ret = hexagonfs_remove(fds, 0, 0, REGISTRY_PATH);
++	if (ret != -EPERM)
++		goto err;
++
++	hexagonfs_close(fds, 0);
++
++	return 0;
++
++err:
++	hexagonfs_close(fds, 0);
++	return 1;
++}
++
++static int test_dirfd_relative(const char *root, const char *overlay)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent dir;
++	struct hexagonfs_mapped_path path;
++	char buf[64];
++	char path_buf[PATH_MAX];
++	int dirfd, fd, ret;
++
++	make_root(&dir, &path, root, overlay);
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret < 0)
++		return 1;
++
++	dirfd = hexagonfs_openat(fds, 0, 0, "/persist/sensors/registry");
++	if (dirfd < 0)
++		goto err;
++
++	/* Relative write resolves below dirfd, not below root. */
++	fd = hexagonfs_openat_write(fds, 0, dirfd, "rel.txt", 0);
++	if (fd < 0)
++		goto err;
++	ret = hexagonfs_write(fds, fd, 3, "rel");
++	hexagonfs_close(fds, fd);
++	if (ret != 3)
++		goto err;
++
++	if (read_via(root, overlay, "/persist/sensors/registry/rel.txt",
++		     buf, sizeof(buf)) != 0 || strcmp(buf, "rel"))
++		goto err;
++
++	snprintf(path_buf, sizeof(path_buf), "%s/persist/sensors/registry/rel.txt",
++		 overlay);
++	if (access(path_buf, F_OK) != 0)
++		goto err;
++
++	/* Relative rename resolves both names below dirfd. */
++	ret = hexagonfs_rename(fds, 0, dirfd, "rel.txt", "rel2.txt");
++	if (ret)
++		goto err;
++	if (read_via(root, overlay, "/persist/sensors/registry/rel2.txt",
++		     buf, sizeof(buf)) != 0 || strcmp(buf, "rel"))
++		goto err;
++
++	/* A name that only exists next to the root must not be touched. */
++	ret = hexagonfs_remove(fds, 0, dirfd, "root-only.txt");
++	if (ret != -ENOENT)
++		goto err;
++	snprintf(path_buf, sizeof(path_buf), "%s/root-only.txt", root);
++	if (access(path_buf, F_OK) != 0)
++		goto err;
++
++	/* Relative remove resolves below dirfd. */
++	ret = hexagonfs_remove(fds, 0, dirfd, "rel2.txt");
++	if (ret)
++		goto err;
++
++	hexagonfs_close(fds, dirfd);
++	hexagonfs_close(fds, 0);
++
++	return 0;
++
++err:
++	hexagonfs_close(fds, 0);
++	return 1;
++}
++
++static int test_dotdot_rejected(const char *root, const char *overlay)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent dir;
++	struct hexagonfs_mapped_path path;
++	char escaped[PATH_MAX];
++	char badpath[PATH_MAX];
++	const char *base;
++	int dirfd, fd, ret;
++
++	make_root(&dir, &path, root, overlay);
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret)
++		return 1;
++
++	base = strrchr(overlay, '/');
++	base = base ? base + 1 : overlay;
++	snprintf(escaped, sizeof(escaped), "%s-escape", overlay);
++	snprintf(badpath, sizeof(badpath),
++		"/persist/sensors/config/../../../../%s-escape", base);
++
++	/* Opening for writing must not create a file outside the overlay. */
++	fd = hexagonfs_openat_write(fds, 0, 0, badpath, 0);
++	if (fd >= 0)
++		hexagonfs_close(fds, fd);
++	if (fd != -EINVAL || access(escaped, F_OK) == 0) {
++		fprintf(stderr, "write with '..' was not rejected: fd=%d\n", fd);
++		unlink(escaped);
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++
++	/* remove must not unlink a file outside the overlay. */
++	ret = write_file(escaped, "sentinel");
++	if (ret) {
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++	ret = hexagonfs_remove(fds, 0, 0, badpath);
++	if (ret != -EINVAL || access(escaped, F_OK) != 0) {
++		fprintf(stderr, "remove with '..' was not rejected: ret=%d\n", ret);
++		unlink(escaped);
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++
++	/* rename must not move a file outside the overlay. */
++	ret = hexagonfs_rename(fds, 0, 0, badpath, "/persist/sensors/moved");
++	if (ret != -EINVAL || access(escaped, F_OK) != 0) {
++		fprintf(stderr, "rename with '..' was not rejected: ret=%d\n", ret);
++		unlink(escaped);
++		hexagonfs_close(fds, 0);
++		return 1;
++	}
++
++	/* The same check applies to a dirfd-relative path. */
++	dirfd = hexagonfs_openat(fds, 0, 0, "/persist/sensors/config");
++	if (dirfd >= 0) {
++		fd = hexagonfs_openat_write(fds, 0, dirfd, "../config/../../escape",
++					    0);
++		if (fd >= 0)
++			hexagonfs_close(fds, fd);
++		hexagonfs_close(fds, dirfd);
++		if (fd != -EINVAL) {
++			fprintf(stderr, "relative write with '..' not rejected: %d\n",
++					fd);
++			unlink(escaped);
++			hexagonfs_close(fds, 0);
++			return 1;
++		}
++	}
++
++	unlink(escaped);
++	hexagonfs_close(fds, 0);
++
++	return 0;
++}
++
++static int stat_mode(const char *root, const char *overlay, const char *name,
++		     mode_t *mode)
++{
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	struct hexagonfs_dirent dir;
++	struct hexagonfs_mapped_path path;
++	struct stat st;
++	int fd, ret;
++
++	make_root(&dir, &path, root, overlay);
++	ret = hexagonfs_open_root(fds, &dir);
++	if (ret)
++		return ret;
++
++	fd = hexagonfs_openat(fds, 0, 0, name);
++	if (fd < 0) {
++		hexagonfs_close(fds, 0);
++		return fd;
++	}
++
++	ret = hexagonfs_fstat(fds, fd, &st);
++	hexagonfs_close(fds, fd);
++	hexagonfs_close(fds, 0);
++	if (ret)
++		return ret;
++
++	*mode = st.st_mode;
++
++	return 0;
++}
++
++static int test_stat_write_bit(const char *root, const char *overlay)
++{
++	mode_t mode;
++	char buf[64];
++	struct hexagonfs_fd *fds[HEXAGONFS_MAX_FD] = { 0 };
++	int fd, ret;
++
++	/* Read-only lower node on a plain mapped root: never writable. */
++	ret = stat_mode(root, NULL, "/persist/sensors/sns_reg.conf", &mode);
++	if (ret || (mode & S_IWUSR))
++		return 1;
++
++	/* Overlay-backed node: writable even through a read-only open. */
++	ret = stat_mode(root, overlay, "/persist/sensors/registry/sns_reg_version",
++			&mode);
++	if (ret || !(mode & S_IWUSR))
++		return 1;
++
++	/* Without -O (upper == NULL) the same node is read-only. */
++	ret = stat_mode(root, NULL, "/persist/sensors/registry/sns_reg_version",
++			&mode);
++	if (ret || (mode & S_IWUSR))
++		return 1;
++
++	/* And writes return -EROFS. */
++	ret = open_write_via(root, NULL, REGISTRY_PATH, 0, &fd, fds);
++	if (ret != -EROFS)
++		return 1;
++
++	/* Reads still work without an overlay. */
++	ret = read_via(root, NULL, REGISTRY_PATH, buf, sizeof(buf));
++	if (ret || strcmp(buf, "version=0"))
++		return 1;
++
++	return 0;
++}
++
++static void remove_tree(const char *path)
++{
++	char cmd[PATH_MAX + 16];
++
++	snprintf(cmd, sizeof(cmd), "rm -rf '%s'", path);
++	if (system(cmd) != 0)
++		fprintf(stderr, "Could not remove %s\n", path);
++}
++
++static int reset_dir(const char *path)
++{
++	remove_tree(path);
++	return mkdir(path, 0755);
++}
++
++int main(void)
++{
++	char root[] = "/tmp/test-overlay-root-XXXXXX";
++	char overlay[] = "/tmp/test-overlay-dir-XXXXXX";
++	char path[PATH_MAX];
++	int ret = 1;
++
++	if (mkdtemp(root) == NULL)
++		return 1;
++
++	if (mkdtemp(overlay) == NULL)
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/persist", root);
++	if (mkdir(path, 0755))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/persist/sensors", root);
++	if (mkdir(path, 0755))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/persist/sensors/registry", root);
++	if (mkdir(path, 0755))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s%s", root, REGISTRY_PATH);
++	if (write_file(path, "version=0"))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/persist/sensors/sns_reg.conf", root);
++	if (write_file(path, "version=0"))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/persist/sensors/config", root);
++	if (mkdir(path, 0755))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/persist/sensors/config/loweronly", root);
++	if (write_file(path, "lower"))
++		return 1;
++
++	snprintf(path, sizeof(path), "%s/root-only.txt", root);
++	if (write_file(path, "root"))
++		return 1;
++
++	if (reset_dir(overlay) || test_create_new_file(root, overlay))
++		goto out;
++
++	if (reset_dir(overlay) || test_copy_up_and_overlay_first(root, overlay))
++		goto out;
++
++	if (test_overlay_original_unchanged(root, overlay))
++		goto out;
++
++	if (reset_dir(overlay) || test_rename_and_remove(root, overlay))
++		goto out;
++
++	if (reset_dir(overlay) || test_dirfd_relative(root, overlay))
++		goto out;
++
++	if (reset_dir(overlay) || test_dotdot_rejected(root, overlay))
++		goto out;
++
++	if (reset_dir(overlay) || test_stat_write_bit(root, overlay))
++		goto out;
++
++	ret = 0;
++
++out:
++	remove_tree(root);
++	remove_tree(overlay);
++
++	return ret;
++}
+diff --git a/tests/test_rpcd_builder.c b/tests/test_rpcd_builder.c
+new file mode 100644
+index 0000000..7fd5281
+--- /dev/null
++++ b/tests/test_rpcd_builder.c
+@@ -0,0 +1,185 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++/*
++ * Tests for the paths exposed by the HexagonFS builder.
++ */
++#include <stdbool.h>
++#include <stddef.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "../hexagonrpcd/hexagonfs.h"
++#include "../hexagonrpcd/rpcd_builder.h"
++
++static struct hexagonfs_dirent *find_child(struct hexagonfs_dirent *dir,
++					   const char *name)
++{
++	size_t i;
++
++	if (dir == NULL || dir->ops != &hexagonfs_virt_dir_ops)
++		return NULL;
++
++	for (i = 0; dir->u.dir[i] != NULL; i++) {
++		if (strcmp(dir->u.dir[i]->name, name) == 0)
++			return dir->u.dir[i];
++	}
++
++	return NULL;
++}
++
++static struct hexagonfs_dirent *find_path(struct hexagonfs_dirent *root,
++					  const char *path)
++{
++	struct hexagonfs_dirent *dir = root;
++	char buf[256];
++	char *save = NULL, *tok;
++
++	strncpy(buf, path, sizeof(buf) - 1);
++	buf[sizeof(buf) - 1] = '\0';
++
++	for (tok = strtok_r(buf, "/", &save); tok != NULL;
++	     tok = strtok_r(NULL, "/", &save)) {
++		dir = find_child(dir, tok);
++		if (dir == NULL)
++			return NULL;
++	}
++
++	return dir;
++}
++
++static const char *const registry_names[] = {
++	"registry",
++	"sns_reg_version",
++	"parsed_file_list.csv",
++};
++
++static int check_registry_dir(struct hexagonfs_dirent *dir, const char *lower,
++			      const char *upper)
++{
++	size_t i, n_ents = 0;
++
++	if (dir == NULL || dir->ops != &hexagonfs_virt_dir_ops)
++		return 1;
++
++	/* The array is NULL-terminated and its length matches the contents. */
++	for (n_ents = 0; dir->u.dir[n_ents] != NULL; n_ents++)
++		;
++	if (n_ents != sizeof(registry_names) / sizeof(registry_names[0]))
++		return 1;
++
++	for (i = 0; i < n_ents; i++) {
++		struct hexagonfs_dirent *ent = dir->u.dir[i];
++		struct hexagonfs_mapped_path *path;
++		const char *expected_lower;
++		bool or_empty;
++
++		if (strcmp(ent->name, registry_names[i]) != 0)
++			return 1;
++
++		if (ent->ops != &hexagonfs_mapped_overlay_ops)
++			return 1;
++
++		path = ent->u.mapped;
++		if (path == NULL)
++			return 1;
++
++		if (i == 0) {
++			expected_lower = lower;
++			or_empty = false;
++		} else if (i == 1) {
++			expected_lower = "/test/sensors/registry/sns_reg_version";
++			or_empty = true;
++		} else {
++			expected_lower = "/test/sensors/registry/parsed_file_list.csv";
++			or_empty = true;
++		}
++
++		if (path->lower == NULL || strcmp(path->lower, expected_lower) != 0)
++			return 1;
++
++		if (path->or_empty != or_empty)
++			return 1;
++
++		if (upper == NULL) {
++			if (path->upper != NULL)
++				return 1;
++		} else {
++			char expected_upper[256];
++
++			if (i == 0)
++				snprintf(expected_upper, sizeof(expected_upper),
++					 "%s/sensors/registry/", upper);
++			else
++				snprintf(expected_upper, sizeof(expected_upper),
++					 "%s/sensors/registry/%s", upper,
++					 registry_names[i]);
++
++			if (path->upper == NULL
++			 || strcmp(path->upper, expected_upper) != 0)
++				return 1;
++		}
++	}
++
++	return 0;
++}
++
++static int check_aliases(struct hexagonfs_dirent *root, const char *upper)
++{
++	static const char *const aliases[] = {
++		"/persist/sensors/registry",
++		"/mnt/vendor/persist/sensors/registry",
++		"/sns/sensors/registry",
++		"/mnt/vendor/sns/sensors/registry",
++		"/vendor/etc/sensors/registry",
++		"/system/vendor/etc/sensors/registry",
++	};
++	struct hexagonfs_dirent *shared = NULL;
++	size_t i;
++
++	for (i = 0; i < sizeof(aliases) / sizeof(aliases[0]); i++) {
++		struct hexagonfs_dirent *dir = find_path(root, aliases[i]);
++
++		if (dir == NULL)
++			return 1;
++
++		if (shared == NULL)
++			shared = dir;
++		else if (dir != shared)
++			return 1;
++
++		/* /persist and /sns share the registry entries; the overlay
++		 * path mirrors the primary /persist mount point. */
++		if (check_registry_dir(dir, "/test/sensors/registry/",
++				       upper) != 0)
++			return 1;
++	}
++
++	/* The sibling config directory and sns_reg_config are still there. */
++	if (find_path(root, "/vendor/etc/sensors/config") == NULL)
++		return 1;
++	if (find_path(root, "/vendor/etc/sensors/sns_reg_config") == NULL)
++		return 1;
++
++	return 0;
++}
++
++int main(void)
++{
++	struct hexagonfs_dirent *root;
++
++	/* Without -O the registry nodes are present but have no overlay. */
++	root = construct_root_dir("/test", "adsp", NULL);
++	if (root == NULL)
++		return 1;
++	if (check_aliases(root, NULL))
++		return 1;
++
++	/* With -O every alias gets the same overlay path. */
++	root = construct_root_dir("/test", "adsp", "/tmp/hrpcd-overlay/");
++	if (root == NULL)
++		return 1;
++	if (check_aliases(root, "/tmp/hrpcd-overlay/persist"))
++		return 1;
++
++	return 0;
++}
+-- 
+2.53.0
+

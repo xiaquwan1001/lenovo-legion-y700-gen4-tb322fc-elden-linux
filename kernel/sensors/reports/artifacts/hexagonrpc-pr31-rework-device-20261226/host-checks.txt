@@ -1,0 +1,37 @@
+host-side build + sanitizer checks for new head 0caaeaa (2026-12-26)
+source: /tmp/hexagonrpc-pr31-rework-20261226 HEAD 0caaeaa31937a8d00b4007464b22090920ed8e74 (git archive -> device/out/hexagonrpc-pr31-rework-20261226/src-static, shared_library->library copy-only)
+
+[1] meson cross build (release static library)
+$ meson setup --cross-file aarch64.txt -Dbuildtype=release -Ddefault_library=static -Dlibexecdir=lib -Dprefix=/usr
+ninja rc=0 targets=55/55; warnings=14 (all pre-existing sites)
+hexagonrpcd sha256: 4bc00e33c03e67e3996eb55968dacd96fceff5e13b3b02536e8906a58d40a22b  device/out/hexagonrpc-pr31-rework-20261226/hexagonrpcd-patched.static
+
+[2] aarch64 static unit tests
+test_overlay build warnings=0; qemu-aarch64 rc=0
+test_apps_std build warnings=0; qemu-aarch64 rc=0
+
+[3] test_listener_malformed (new head sources)
+x86 asan build rc=0; aarch64 musl static build rc=0
+host ASan main:
+PASS fread_after_errors_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+MALFORMED_LISTENER_CASES=23 FAILS=0
+MALFORMED_LISTENER_TEST_OK
+qemu-aarch64 main:
+PASS fread_after_errors_ok result=0 outbufs_len=29 out_sizes=[8,5] encoded_written=29
+MALFORMED_LISTENER_CASES=23 FAILS=0
+MALFORMED_LISTENER_TEST_OK
+host ASan nin0 (diagnostic probe, pre-existing OOB):
+==1331648==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x786ee65e0018 at pc 0x6020c0aef287 bp 0x7ffc88bb2710 sp 0x7ffc88bb2700
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-rework-20261226/src-static/hexagonrpcd/listener.c:107 in count_sizes4
+host ASan outbuf-short:
+==1331654==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7b0bf6fe0080 at pc 0x5f22039a5c89 bp 0x7ffecb7c2280 sp 0x7ffecb7c2270
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-rework-20261226/src-static/hexagonrpcd/listener.c:364 in alloc_outbufs4
+qemu-aarch64 nin0 rc=0
+qemu-aarch64 outbuf-short rc=139
+
+[4] sha256
+4bc00e33c03e67e3996eb55968dacd96fceff5e13b3b02536e8906a58d40a22b  /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-rework-20261226/hexagonrpcd-patched.static
+e72d6d5382be0a48a99449a0c915e87ffaf18cb5c074c9949ed30609d976d485  /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-rework-20261226/test_apps_std.aarch64.static
+a1f78a1ecdd1166315c5e6e31cdc11289a9503cf649aecbc6df81c2b3ef97628  /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-rework-20261226/test_overlay.aarch64.static
+37a6ef78166142e84acf5b9d904225a7276903e4f9b3a3f3bb07758474d4af32  /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-rework-20261226/test_listener_malformed.aarch64.static
+b2f3ec53f595d0b40e801ddaaad94fc29d72f744d455429550ac9b55ea70dd01  /home/xuqianhui/y700-elden/device/out/hexagonrpc-pr31-rework-20261226/test_listener_malformed.x86.asan

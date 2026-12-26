@@ -1,0 +1,14 @@
+boot_id=9adb4b17-0f29-4d36-93df-cac1f387c57f
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+date_utc=2026-12-26T03:43:16Z
+uptime_sec=1624
+sensorspd_enabled=enabled
+sensorspd_active=active
+sync_enabled=enabled
+iio_active=active
+hexagonrpcd_enabled=masked
+hexagonrpcd_adsp_enabled=masked
+failed_count=0
+journal_entries_this_boot=12
+remoteproc0=running
+fastrpc_adsp=present

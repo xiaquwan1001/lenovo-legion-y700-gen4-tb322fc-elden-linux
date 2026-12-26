@@ -1,0 +1,114 @@
+From 6820097f600d5dd30fad11af191c018d1b298b41 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:38:55 +0800
+Subject: [PATCH 2/5] hexagonrpcd: listener: raise the encoded input buffer to
+ 512 KiB
+
+The DSP sends its registry blobs through fwrite, which is far above the
+256-byte stack buffer that return_for_next_invoke() used, so the listener
+rejected the message and the sensors PD never finished attaching.
+
+Raise the limit to 512 KiB and allocate the buffer once in
+run_fastrpc_listener() instead of on every request.
+
+This change was prepared with AI assistance (pi); the author reviewed the code,
+reproduced the measurements on the hardware and takes responsibility for it.
+
+Assisted-by: pi
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ hexagonrpcd/listener.c | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/hexagonrpcd/listener.c b/hexagonrpcd/listener.c
+index 3414974..8022fe8 100644
+--- a/hexagonrpcd/listener.c
++++ b/hexagonrpcd/listener.c
+@@ -24,12 +24,15 @@
+ #include <libhexagonrpc/hexagonrpc.h>
+ #include <stddef.h>
+ #include <stdint.h>
++#include <stdlib.h>
+ #include <stdio.h>
+ 
+ #include "interface/adsp_listener.h"
+ #include "iobuffer.h"
+ #include "listener.h"
+ 
++#define HRPC_INBUFS_MAX (512 * 1024)
++
+ static int count_sizes_in_type4(const struct hrpc_inner_type_def_interp4 *type,
+ 				const struct fastrpc_io_buffer **curr_inbuf,
+ 				const struct fastrpc_io_buffer *inbufs_end,
+@@ -422,10 +425,10 @@ static int return_for_next_invoke(int fd,
+ 				  uint32_t *handle,
+ 				  uint32_t *sc,
+ 				  const struct fastrpc_io_buffer *returned,
+-				  struct fastrpc_io_buffer **decoded)
++				  struct fastrpc_io_buffer **decoded,
++				  char *inbufs)
+ {
+ 	struct fastrpc_decoder_context *ctx;
+-	char inbufs[256];
+ 	char *outbufs = NULL;
+ 	uint32_t inbufs_len;
+ 	uint32_t outbufs_len;
+@@ -447,7 +450,7 @@ static int return_for_next_invoke(int fd,
+ 				  *rctx, result,
+ 				  outbufs_len, outbufs,
+ 				  rctx, handle, sc,
+-				  &inbufs_len, 256, inbufs);
++				  &inbufs_len, HRPC_INBUFS_MAX, inbufs);
+ 	if (ret) {
+ 		if (ret == -1)
+ 			perror("Could not fetch next FastRPC message");
+@@ -457,8 +460,9 @@ static int return_for_next_invoke(int fd,
+ 		goto err_free_outbufs;
+ 	}
+ 
+-	if (inbufs_len > 256) {
+-		fprintf(stderr, "Large (>256B) input buffers aren't implemented\n");
++	if (inbufs_len > HRPC_INBUFS_MAX) {
++		fprintf(stderr, "Input buffers larger than %d are not supported\n",
++				HRPC_INBUFS_MAX);
+ 		ret = -1;
+ 		goto err_free_outbufs;
+ 	}
+@@ -571,6 +575,7 @@ int run_fastrpc_listener(int fd,
+ 	uint32_t rctx = 0;
+ 	uint32_t sc = REMOTE_SCALARS_MAKE(0, 0, 0);
+ 	uint32_t n_outbufs = 0;
++	char *inbufs;
+ 	int ret;
+ 
+ 	ret = adsp_listener_init2(fd);
+@@ -579,10 +584,17 @@ int run_fastrpc_listener(int fd,
+ 		return ret;
+ 	}
+ 
++	/* Reused for every incoming message instead of reallocating 512 KiB. */
++	inbufs = malloc(HRPC_INBUFS_MAX);
++	if (inbufs == NULL) {
++		perror("Could not allocate encoded input buffer");
++		return -1;
++	}
++
+ 	while (!ret) {
+ 		ret = return_for_next_invoke(fd,
+ 					     result, &rctx, &handle, &sc,
+-					     returned, &decoded);
++					     returned, &decoded, inbufs);
+ 		if (ret)
+ 			break;
+ 
+@@ -601,5 +613,7 @@ int run_fastrpc_listener(int fd,
+ 		n_outbufs = REMOTE_SCALARS_OUTBUFS(sc);
+ 	}
+ 
++	free(inbufs);
++
+ 	return ret;
+ }
+-- 
+2.53.0
+

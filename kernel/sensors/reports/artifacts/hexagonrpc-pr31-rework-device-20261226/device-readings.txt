@@ -1,0 +1,117 @@
+hexagonrpc PR #31 new head 0caaeaa device readings (2026-12-26), verbatim excerpts
+
+== start status (runs/20261226T114313/device-status.log)
+boot_id=9adb4b17-0f29-4d36-93df-cac1f387c57f
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+sensorspd_enabled=enabled sensorspd_active=active sync_enabled=enabled iio_active=active
+hexagonrpcd_enabled=masked hexagonrpcd_adsp_enabled=masked failed=0
+bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2 (68704 B)
+root_files=491 overlay_entries=4 backup_exists=no snapshot_exists=no remoteproc0=running
+
+== snapshot (runs/20261226T114314/device-snapshot.log)
+snapshot_root_files=491 snapshot_overlay_files=4 SNAPSHOT_DONE dir=/var/lib/hrpcd-pr31-rework-20261226-snapshot
+
+== baseline-enter / baseline-verify (runs/20261226T114319)
+BASELINE_ENTER_DONE enabled=disabled active=inactive
+new_boot_id=094d00bc-f2cf-416d-a6f0-f14bca17632b uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb iio_wait_secs=120
+failed_count=0
+BASELINE_VERIFY_OK
+
+== prep / prep-verify (runs/20261226T114742)
+root_manifest_files=491 overlay_backup=4
+removed_from_R=/var/lib/hrpcd-root/sensors/registry/DIR
+removed_from_R=/var/lib/hrpcd-root/sensors/registry/sns_reg_version
+overlay_ready=0 files owner=fastrpc:fastrpc 755
+PREP_DONE
+PREP_VERIFY_OK old_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2 new_sha=4bc00e33c03e67e3996eb55968dacd96fceff5e13b3b02536e8906a58d40a22b
+
+== attach (runs/20261226T114742/device-attach.log)
+ExecMainPID (ps): 13013 fastrpc hexagonrpcd-pat /usr/local/bin/hexagonrpcd-patched -f /dev/fastrpc-adsp -d adsp -s -R /var/lib/hrpcd-root/ -O /var/lib/hexagonrpc
+journal since start: 11 lines (only Could not open vendor config/ble/oemconfig/tppe/sns_odp_config_params)
+0 :: Could not open /mnt/vendor/persist/sensors/registry/sns_reg_version
+0 :: Could not open /mnt/vendor/persist/sensors/registry/parsed_file_list.csv
+0 :: Could not open /mnt/vendor/persist/sensors/registry/registry/DIR for writing
+0 :: sns_registry_4 / 0 :: crash detected / 0 :: fatal error received / 0 :: PDM:
+overlay files:
+18628 .../persist/sensors/cam_registry_dump.txt
+3 .../persist/sensors/registry/DIR
+15719 .../persist/sensors/registry/parsed_file_list.csv
+295 .../persist/sensors/registry/qsh_camera.dbg_flags
+880 .../persist/sensors/registry/sns_ccd_v4_0_sensors.json.ccd_te0_sensor0
+524 .../persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_cd0_sensor0
+755 .../persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_gmd_sensor0
+699 .../persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_gmd_sensor1
+880 .../persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_te1_sensor0
+1239 .../persist/sensors/registry/sns_ccd_v6_0_sensors.json.ccd_te1_sensor1
+9 .../persist/sensors/registry/sns_reg_version
+ok size=18628 /var/lib/hexagonrpc/persist/sensors/cam_registry_dump.txt
+ok size=15719 /var/lib/hexagonrpc/persist/sensors/registry/parsed_file_list.csv
+ok size=3 /var/lib/hexagonrpc/persist/sensors/registry/DIR
+ok size=9 /var/lib/hexagonrpc/persist/sensors/registry/sns_reg_version
+ok undeclared_registry_files=7
+sync_rc=0
+iio_active=active
+HasAccelerometer: b true / HasAmbientLight: b true / HasProximity: b true
+accelerometer_lines=5
+failed_count=0
+remoteproc0=running
+ATTACH_RESULT=PASS
+
+== malformed listener (runs/20261226T114742/device-malformed.log)
+testbin_sha=37a6ef78166142e84acf5b9d904225a7276903e4f9b3a3f3bb07758474d4af32
+malformed_pre_pid=13013 NRestarts=0 failed=0
+malformed_main_rc=0
+driver: ret=-1 init_calls=1 requests=23 replies=23 impl_calls=7
+MALFORMED_LISTENER_CASES=23 FAILS=0
+MALFORMED_LISTENER_TEST_OK
+probe_nin0_rc=0  (OBS probe_nin0_fread result=14 outbufs_len=24)
+probe_outbuf_short_rc=139 (Segmentation fault, timeout reported core dumped; ulimit -c 0, no new core file)
+malformed_post_pid=13013 NRestarts=0 active=active failed=0
+journal counters (17 strings) all 0, including:
+0 :: Refusing to remove/rename
+0 :: signature mismatch
+0 :: unsupported handle
+0 :: unsupported method
+0 :: handles are not supported
+0 :: expected extended method ID
+0 :: Input buffers larger than
+0 :: Could not allocate error output buffers
+0 :: Could not fetch next FastRPC message
+0 :: Expected more input buffers
+HasAccelerometer: b true / HasAmbientLight: b true / HasProximity: b true
+accelerometer_lines_after=5
+remoteproc0=running
+MALFORMED_RESULT=PASS probes=(nin0_rc=0 outbuf_short_rc=139)
+
+== restore (runs/20261226T114742/device-restore.log)
+binary_restored sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2
+restored=/var/lib/hrpcd-root/sensors/registry/DIR size=3
+restored=/var/lib/hrpcd-root/sensors/registry/sns_reg_version size=9
+overlay_restored files=4
+manifest_rc=0 ok=491 fail=0
+sensorspd_enabled=disabled sensorspd_active=inactive iio_active=inactive
+hexagonrpcd_enabled=masked hexagonrpcd_adsp_enabled=masked failed_count=0
+restored_bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2
+RESTORE_OK
+
+== env-restore (runs/20261226T114815)
+Created symlink '/etc/systemd/system/multi-user.target.wants/elden-sensorspd.service'
+BASELINE_RESTORE_ARMED enabled=enabled
+new_boot_id=91517fe6-5c08-4653-9cf1-d60557d338dd (waited 212s)
+manifest_rc=0 ok=491 fail=0
+bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2 (matches snapshot=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2)
+overlay_files=4
+sensorspd_enabled=enabled active=active NRestarts=0
+iio_active=active
+HasAccelerometer: b true / HasAmbientLight: b true / HasProximity: b true
+failed_count=0
+BASELINE_RESTORE_VERIFY_OK
+
+== final status (runs/20261226T115151/device-status.log)
+boot_id=91517fe6-5c08-4653-9cf1-d60557d338dd
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+sensorspd_enabled=enabled sensorspd_active=active sync_enabled=enabled sync_active=active iio_active=active
+hexagonrpcd_enabled=masked hexagonrpcd_adsp_enabled=masked failed=0
+bin_sha=55ac86a038f7fe326049deb7846cc9769536b3df22c1f95cf245d81c7a9c76f2
+root_files=491 overlay_entries=4 backup_exists=no snapshot_exists=no
+remoteproc0=running fastrpc_node=present

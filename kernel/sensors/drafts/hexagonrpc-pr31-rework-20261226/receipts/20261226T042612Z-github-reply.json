@@ -1,0 +1,140 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-26T04:26:12Z",
+ "profile": "",
+ "channel": "github",
+ "kind": "reply",
+ "repo": "linux-msm/hexagonrpc",
+ "draft": "kernel/sensors/drafts/hexagonrpc-pr31-rework-20261226/COMMENT.md",
+ "draft_sha256": "7e38acb757cf43eee1a54150e5965efedb161e0767b9372ad6ee7f0592ef50ab",
+ "inputs_sha256": "7e38acb757cf43eee1a54150e5965efedb161e0767b9372ad6ee7f0592ef50ab",
+ "ttl_until": "2026-12-26T08:26:12Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 15,
+  "warn": 5,
+  "fail": 1,
+  "skip": 1
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "linux-msm/hexagonrpc 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'hexagonrpcd' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：correct the record that the previous comment described an un-pushed tree; give the reviewer the act…"
+  },
+  {
+   "id": "U3",
+   "level": "WARN",
+   "msg": "未给 --reuse（bugfix 可接受；若能指出复用点更好）"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 20 条，选择贴入已有线：attach: this is PR #31's own review thread; related issues are #19/#21/#29"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "WARN",
+   "msg": "长度：20 行 > 软线 12（同仓 merged 常态很短）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "给了 --issue 31 但正文没有 Fixes/Closes/#31"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "SKIP",
+   "msg": "后端缺失：/home/xuqianhui/y700-elden/scripts/mail-style-audit.py"
+  },
+  {
+   "id": "U15",
+   "level": "PASS",
+   "msg": "人工核对：Qianhui Xu"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "FAIL",
+   "msg": "回帖含裸本地 commit sha '55ac86a0'（无 URL）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  }
+ ]
+}
