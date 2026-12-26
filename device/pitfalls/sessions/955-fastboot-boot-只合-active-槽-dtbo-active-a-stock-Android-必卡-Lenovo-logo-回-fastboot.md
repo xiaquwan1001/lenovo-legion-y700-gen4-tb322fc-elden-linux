@@ -18,7 +18,7 @@ SER=<SN> device/scripts/device-ctl fb-boot device/out/<img>
 SER=<SN> device/scripts/fb-boot.sh --check
 # 保 Android 回 b 槽；确需 a 槽试件先清零 dtbo_a（代价 = Android a 槽不可起）
 device/scripts/slot-switch.sh b
-# 或：SER=<SN> uefi/scripts/uefi-a-slot-prepare.sh && FB_ALLOW_ACTIVE_A=1 ...
+# 或：SER=<SN> uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh && FB_ALLOW_ACTIVE_A=1 ...
 ```
 
 - 离线自检：`device/scripts/fb-boot-selftest.sh`（假 fastboot 桩断言 active=a 拒绝 / b 放行 / override）。

@@ -47,7 +47,7 @@ menuentry "qemu-smoke" {
 }
 EOF
 WORK=$W/grub-build MODULES="normal linux fdt ext2 fat disk part_gpt part_msdos search search_label search_fs_file echo test sleep reboot halt minicmd cat ls configfile font gfxterm all_video efi_gop" \
-  CFG=$W/menu.cfg GRUB_FONT_SIZE=40 bash "$ROOT/uefi/scripts/grub-arm64-standalone.sh" >&2 || exit 3
+  CFG=$W/menu.cfg GRUB_FONT_SIZE=40 bash "$ROOT/uefi/grub-esp/scripts/grub-arm64-standalone.sh" >&2 || exit 3
 
 # 2) 真 FAT32 ESP（≈100 MB 够 64 MiB Image + initrd；不使用 vvfat，见头注）
 dd if=/dev/zero of=$W/esp.img bs=1M count=320 2>/dev/null

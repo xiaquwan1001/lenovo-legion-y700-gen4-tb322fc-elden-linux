@@ -133,7 +133,7 @@ fb_active_slot() {
 #     · active=a：现在是 stock Android，dtbo_a 是原厂 Android overlay（23 MB,
 #       magic D7B7AB1E）→ 合进 Linux DTB → 卡 Lenovo logo 后回落 fastboot。
 #   所以“两个系统（a=Android, b=Linux）”共存态下，fastboot boot 必须 active=b。
-#   覆盖：仅当已确认 dtbo_a 全 0（如 uefi/scripts/uefi-a-slot-prepare.sh，代价 =
+#   覆盖：仅当已确认 dtbo_a 全 0（如 uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh，代价 =
 #   Android a 槽不再可起）时设 FB_ALLOW_ACTIVE_A=1 放行。
 #   rc: 0 可继续；1 拒绝（原因打到 stderr，含修法）。
 fb_boot_guard() {
@@ -157,7 +157,7 @@ fb_boot_guard() {
     · 切到 b 槽（推荐，保住 a 槽 Android）：
         SER=${SER:-<SN>} device/scripts/slot-switch.sh b
     · 或先给 dtbo_a 清零（32 MiB 全 0；代价 = Android a 槽不再可起）：
-        SER=<SN> uefi/scripts/uefi-a-slot-prepare.sh
+        SER=<SN> uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh
       然后 FB_ALLOW_ACTIVE_A=1 重跑。
   说明：device/scripts/fb-boot.sh 与各脚本的 fastboot boot 都走本闸；
         详见 device/docs/DEVICE/README.md §槽位 / pitfall #194。

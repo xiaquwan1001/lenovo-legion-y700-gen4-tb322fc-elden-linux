@@ -94,7 +94,7 @@
 块 #1 成功应用于 1810（偏移 48 行）
 块 #2 成功应用于 1871（偏移 48 行）
 成功应用补丁 Platforms/QcomModulePkg/Library/avb/VerifiedBoot.c。
-patch does not apply anywhere: /home/xuqianhui/y700-elden/patches/mu-silicium/20261105R2-vsstop-fix/0001-vs-stop-inline-parse.patch
+patch does not apply anywhere: /home/xuqianhui/y700-elden/mu-silicium/patches/20261105R2-vsstop-fix/0001-vs-stop-inline-parse.patch
 正在检查补丁 BootShim/BootShim.S...
 成功应用补丁 BootShim/BootShim.S。
 正在检查补丁 Platforms/AndromedaPkg/PrePi/PrePi.c...

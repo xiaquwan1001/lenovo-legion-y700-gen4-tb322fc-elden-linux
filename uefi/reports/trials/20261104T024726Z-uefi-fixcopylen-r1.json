@@ -4,7 +4,7 @@
   "image": "out/uefi-20261104-fixcopylen.img",
   "image_sha256": "c0118018ccadec8a01af5a54437edf42af42893d7130988e46141c3d359ef624",
   "build_artifact": "reports/artifacts/uefi-fixcopylen-20261104/",
-  "patch_set": "patches/mu-silicium/20261104-fixcopylen + 20261104-prepi/0001 + 20261104-dxe/{0004,0010,0013,0003,0005,0006,0007,0001,0002}",
+  "patch_set": "mu-silicium/patches/20261104-fixcopylen + 20261104-prepi/0001 + 20261104-dxe/{0004,0010,0013,0003,0005,0006,0007,0001,0002}",
   "baseline_before": {
     "uts": "7.3.0-rc7-debug-vk127-00002-g24223e44ad80-dirty-debug-vk172",
     "boot_id": "bf8d2fb1-558f-438c-97f4-b9629170ec58",

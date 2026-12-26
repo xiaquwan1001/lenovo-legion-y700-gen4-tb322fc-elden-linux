@@ -6,7 +6,7 @@
 - 结论：① **每模块一份库静态变量 ⇒ 自检打印被刷上百遍把屏吃光**；② `ReadBlocks/WriteBlocks` 的
   LBA 是**块号不是字节偏移**（写侧同 bug ⇒ logfs 一直没真写进去）；③ fastboot 响应只有 64 B；
   ④ `oem` 的 `Arg` 带命令名，不能按字面前缀剥。
-- 证据指针：`archive/20261219-reports-old/uefi-p34-p36-logfs-20261106.md`、`patches/mu-silicium/20261106R{29..32}-*/`、
+- 证据指针：`archive/20261219-reports-old/uefi-p34-p36-logfs-20261106.md`、`mu-silicium/patches/20261106R{29..32}-*/`、
   `scripts/uefi-logfs-read.py`
 - ★SSOT 待并入：`TASKS/README.md` §5「夜·五」（已并入）；`PITFALLS/README.md` #534–#537（已并入）
 
@@ -62,7 +62,7 @@
   ⇒ `blr x8` 跳 0。**这一次「EB 之后立刻死」极可能是我方探针自杀**，与 `#534`（探针把屏写爆）同类。
 - **第二处漏改**：`SbWriteLogWindowNoBs()` 的 `Base` 仍按**字节偏移**算却当 LBA 传（`SbWriteLogWindow()`
   在 `R32` 已修，NoBs 版本漏了）⇒ 即使不崩也恒 `EFI_INVALID_PARAMETER`。
-- **修法**（`patches/mu-silicium/20261107R33-true-nobs/`）：EB 后路径全部改**静态缓冲 + 内存拷贝**，
+- **修法**（`mu-silicium/patches/20261107R33-true-nobs/`）：EB 后路径全部改**静态缓冲 + 内存拷贝**，
   Base 走 `LastBlock + 1 - (窗口/BlockSize)`；并在 EB 前后各留环内标记（`[K] EBC-call` / `EBC-ret0|ret!`）
   与一次带 `cbz` 守卫的 `gBS` 内存读，让下一发能把「EB 之前成员就已为 0」与「EB 把它失效了」分开。
 - **纪律**：写「某阶段不可用的服务」时，**先机械扫一遍该路径上的符号**（`grep -n "AllocatePool\|FreePool\|gBS->"`），
@@ -97,7 +97,7 @@
 **#201** 同 **#544**（2026-12-21 去重：重复正文已删，权威见 #544）。
 ## 索引回填（编号 234）：580 logfs 记录只由 FV 内 LinuxLoader 写
 
-**#234** `LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`（`patches/mu-silicium/20261106R31`），BdsDxe 自己不写 ⇒ flashed 形态没走到 FV LinuxLoader 时 logfs 零记录，「logfs 没动静」≠「UEFI 没跑」，先分层确认走到了哪层。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md
+**#234** `LinuxLoader.c` 入口 `SbDumpLog("entry")` + `BootLinux()` 的 `"preeb"`（`mu-silicium/patches/20261106R31`），BdsDxe 自己不写 ⇒ flashed 形态没走到 FV LinuxLoader 时 logfs 零记录，「logfs 没动静」≠「UEFI 没跑」，先分层确认走到了哪层。原文：archive/20261219-reports-old/uefi-p62-r63-fastboot-trial-20261109.md
 
 ## 索引回填（编号 240）：586 落盘信标必须带世代串+单调计数
 

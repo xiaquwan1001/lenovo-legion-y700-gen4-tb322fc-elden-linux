@@ -19,5 +19,5 @@ Finished. Total time: 0.009s
 [17:43:20] 落 /home/xuqianhui/y700-elden/reports/artifacts/uefi-flashed-20261110-174233-ctrl-vbmeta-a-orig-flags0/post.txt
 [17:43:23] logfs 快照 post = 8388608 B ✔
 [17:43:24] T_total = 29.2s   landed kernel = 7.3.1-debug-vk184-00003-gec74c4795a43   androidboot.slot_suffix=_b
-[17:43:24] == 结束。判读表见 patches/mu-silicium/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
+[17:43:24] == 结束。判读表见 mu-silicium/patches/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
 [17:43:24]    回滚：fastboot flash vbmeta_a backup/vbmeta_a-orig-20261110.img（原厂 Flags=0）

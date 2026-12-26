@@ -134,7 +134,7 @@ prune --major 2027.01: 候选 19 行（active 且 major < 2027.01）
 | `limbus-rootcap` | Limbus rootcap/appsealing 工具 | `patches-userland/limbus-rootcap-r127-20261217` | `eadce2989e` | `reports/limbus-rootcap-baseline-r127-20261217.md` |
 | `atl-webview-bridge` | ATL WebView JS 桥 | `patches-userland/atl-webview-bridge-r116-20261216;scripts/atl-webview-bridge.sh` | `e2f02e1140` | `reports/atl-func-r116-20261216.md` |
 | `atl-opensles-audio` | ATL OpenSLES 音频 shim | `patches-userland/atl-opensles-audio-20261205;scripts/atl-opensles-shim.sh` | `1fa7b0a66c` | `atl-audio-r24-20261205.md`（旧报告已删除，见 git 历史） |
-| `uefi-indirect-boot` | UEFI 间接引导补丁集 | `patches/mu-silicium;scripts/uefi-build-variant.sh` | `927b01d16f` | `reports/trials/20261108T150553Z-uefi-p60-r63-both-fixed.json` |
+| `uefi-indirect-boot` | UEFI 间接引导补丁集 | `mu-silicium/patches;scripts/uefi-build-variant.sh` | `927b01d16f` | `reports/trials/20261108T150553Z-uefi-p60-r63-both-fixed.json` |
 | `kernel-vk212-adsp-nomap` | 内核 vk212 ADSP no-map | `patches/local/adsp-heap-nomap-20261216;versions/vk-registry.tsv` | `d9aab412ec` | `reports/abrupt-reset-adsp-remote-heap-thp-20261216.md` |
 | `turnip-vulkan-a830` | Turnip/Mesa 830 chip-id | `patches-userland/mesa-a830-20261203;patches-userland/gpu-rc4-20261203` | `f47f569e50` | `reports/turnip-upstream-r71-20261209.md` |
 | `phosh-reclaim-rotation` | phosh 旋转状态回收 | `patches-userland/phosh-reclaim-20261128` | `62f83745ce` | `reports/phosh-reclaim-reinstall-r71-20261209.md` |

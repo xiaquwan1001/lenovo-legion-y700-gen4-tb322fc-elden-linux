@@ -4,7 +4,7 @@
 块 #1 成功应用于 89（偏移 -45 行）
 成功应用补丁 BootShim/BootShim.S。
 正在检查补丁 Platforms/AndromedaPkg/PrePi/PrePi.c...
-/home/xuqianhui/y700-elden/patches/mu-silicium/20261104-dxe/0014-prepi-two-block-tables.patch:113: new blank line at EOF.
+/home/xuqianhui/y700-elden/mu-silicium/patches/20261104-dxe/0014-prepi-two-block-tables.patch:113: new blank line at EOF.
 +
 成功应用补丁 Platforms/AndromedaPkg/PrePi/PrePi.c。
 warning: 1 行新增了空白字符误用。

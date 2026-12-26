@@ -36,7 +36,7 @@
 
 ## §2 ABL logfs 全文解析与对照（`out/reboot-inv-20261215/abl-current-logfs.img`）
 
-解析命令：`uefi/scripts/abl-log.sh -i out/reboot-inv-20261215/abl-current-logfs.img` → `out/reboot-inv-20261215-b/abl-full-clean.txt`（65 012 B / 523 行，= 65536 B 带 CR）。
+解析命令：`uefi/mu-silicium/scripts/abl-log.sh -i out/reboot-inv-20261215/abl-current-logfs.img` → `out/reboot-inv-20261215-b/abl-full-clean.txt`（65 012 B / 523 行，= 65536 B 带 CR）。
 
 ### 2.1 四个样本的归一化全文 diff
 
@@ -76,7 +76,7 @@
 | slot0 | 当前 boot 的 ABL 日志（本机 serial `…5a7fd29739`、ECID `0x045A7FD29739`、`SM8750P_16+512_13`、slot `_b`、UEFI 260611） | 4 个镜像各不相同（随启动变化） |
 | slot1..9 | 另一台 **SM8750P_12+256_12**（ECID `0x045AC096892B`、slot `_a`、UEFI `250606`）的 9 份旧日志；slot5 为 `Reset Type: Shutdown` + `KeyPress:258` + `Keypress SDAM payload 1` | **4 个镜像里 slot1..9 的 sha256 完全一致**（`5fa4b089… / 94440851… / 3e14a10f… / f6786c66… / 6e44ce09… / 8f9a363d… / c6c04291… / 1b93fed9… / ff049227…`）⇒ 静态出厂残留 |
 
-⇒ **用途/警告**：读 ABL 镜像必须只取 **slot0（或直接用 `uefi/scripts/abl-log.sh -i`，它按 FAT 链只读 UEFILOG1.TXT=slot0）**；不要扫全文找历史，否则会把另一台 12+256 机子的槽位读成本机「9 次历史复位」。本轮在 4 个镜像（`abl-current-logfs`、`abl-clean-87f95589`、`abl-e3-0ce0f586`、`abl-planned-1797298742`）上得到同一结论。
+⇒ **用途/警告**：读 ABL 镜像必须只取 **slot0（或直接用 `uefi/mu-silicium/scripts/abl-log.sh -i`，它按 FAT 链只读 UEFILOG1.TXT=slot0）**；不要扫全文找历史，否则会把另一台 12+256 机子的槽位读成本机「9 次历史复位」。本轮在 4 个镜像（`abl-current-logfs`、`abl-clean-87f95589`、`abl-e3-0ce0f586`、`abl-planned-1797298742`）上得到同一结论。
 
 ## §3 与 12-13 E1–E3 / 干净重启样本的逐项对照（阴性对照）
 

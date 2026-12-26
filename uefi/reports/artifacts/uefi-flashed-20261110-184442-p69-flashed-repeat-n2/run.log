@@ -19,5 +19,5 @@ Finished. Total time: 0.005s
 [18:47:25] 落 /home/xuqianhui/y700-elden/reports/artifacts/uefi-flashed-20261110-184442-p69-flashed-repeat-n2/post.txt
 [18:47:26] logfs 快照 post = 8388608 B ✔
 [18:47:26] T_total = 129.2s   landed kernel = 7.3.1-debug-vk184-00002-g4da9a8b69fc8   androidboot.slot_suffix=_b
-[18:47:26] == 结束。判读表见 patches/mu-silicium/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
+[18:47:26] == 结束。判读表见 mu-silicium/patches/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
 [18:47:26]    回滚：fastboot flash boot_a backup/boot_a-pre-uefi-20261108.img && fastboot set_active b

@@ -1,7 +1,7 @@
 # Android/reference/uefi-bslot/ — UEFI 纯 b 槽 + GRUB 双系统菜单（Android 侧摘要指针）
 
 > **本目录只保留 Android 侧摘要与本 README 指针**（2026-12-26 主题迁移轮去重：原逐字节副本已删除）。
-> 权威原件、后续更新、补丁/构建物都在顶层 `uefi/`；脚本在 `uefi/scripts/` 原位运行。
+> 权威原件、后续更新、补丁/构建物都在顶层 `uefi/`；脚本在 `uefi/{mu-silicium,grub-esp,slot-gpt-bcb}/scripts/` 运行。
 
 ## 0. 结论速览（从原件提炼）
 
@@ -45,8 +45,8 @@
 | 两形态枚举差异与槽自动回退 | `uefi/pitfalls/sessions/191-UEFI落地两形态差异与槽自动回退.md` |
 | 回落取证 `boot_id` 判据 | `uefi/pitfalls/sessions/939-安卓a槽失败自动回落b槽-logfs-seg0被覆盖且等待回落须判boot_id变化.md` |
 | fastboot v3 头 / 槽被标 unbootable | `uefi/pitfalls/sessions/76-UEFI载荷fastboot三坑-v3不跳与槽被标记unbootable.md` |
-| `dtbo_a` 备份/清零 | `uefi/scripts/uefi-a-slot-prepare.sh` |
-| ESP/GRUB 安装与写入 | `uefi/scripts/esp-install-grub.sh`、`uefi/scripts/esp-apply.sh`、`uefi/scripts/grubenv-set.sh` |
+| `dtbo_a` 备份/清零 | `uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh` |
+| ESP/GRUB 安装与写入 | `uefi/grub-esp/scripts/esp-install-grub.sh`、`uefi/grub-esp/scripts/esp-apply.sh`、`uefi/grub-esp/scripts/grubenv-set.sh` |
 
 其他相关原件（按需去 `uefi/` 查）：
 - 报告：`archive/20261219-reports-old/{uefi-clean-pc1-and-grub-menu-20261110.md, grub-direct-vs-secondstage-20261110.md, esp-gpt-apply-automation-20261118.md, uefi-mu-espfirst-replay-20261121.md}`

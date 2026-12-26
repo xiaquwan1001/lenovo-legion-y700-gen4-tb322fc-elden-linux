@@ -32,7 +32,7 @@
   - active=`b` = Linux，`dtbo_b` = 4 KiB 全 0 假件 ⇒ ABL 跳过 overlay，`fastboot boot` 安全。
   ⇒ 统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh <img>`（内部 `fb_boot_guard`
   自动读 `current-slot` 并在 active=a 时拒绝）；要保 a 槽 Android 就 `slot-switch.sh b`；
-  确需 a 槽试件则先用 `uefi/scripts/uefi-a-slot-prepare.sh` 清零 `dtbo_a`（代价 = Android a 槽不可起）
+  确需 a 槽试件则先用 `uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh` 清零 `dtbo_a`（代价 = Android a 槽不可起）
   再 `FB_ALLOW_ACTIVE_A=1`。现态行（`device-ctl who`）会直接打印 active 槽与风险。
 - 禁止：跨容量档复用 GPT 二进制；未备份就写分区/GPT/槽；归档 `.img` 上跑原地改写工具。
 

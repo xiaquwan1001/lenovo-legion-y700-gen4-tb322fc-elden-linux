@@ -32,7 +32,7 @@
 - `uefi/archive/20261219-reports-old/uefi-bslot-plan-20261121.md`：纯 b 槽部署 + GRUB 菜单放 a 槽 Android 的方案与未知量。
 - `uefi/archive/20261219-reports-old/uefi-dtbo-a-rootcause-20261110.md`：a 槽 `dtbo_a` 原厂 Android DTBO 会被 ABL 套到自研 DTB 上卡 logo；与原生 Android 需真 dtbo 冲突。
 - `uefi/pitfalls/sessions/{191,939,76}-*`：两形态枚举差异/槽自动回退、回落取证 `boot_id` 判据、fastboot v3 头与槽被标 unbootable。
-- `uefi/scripts/{uefi-a-slot-prepare.sh,esp-install-grub.sh,esp-apply.sh,grubenv-set.sh}`：脚本原件（`ROOT` 按 `uefi/scripts/../..` 解析）。
+- `uefi/{slot-gpt-bcb,grub-esp}/scripts/{uefi-a-slot-prepare.sh,esp-install-grub.sh,esp-apply.sh,grubenv-set.sh}`：脚本原件（`ROOT` 按 `uefi/<小节>/scripts/../../..` 解析）。
 
 要点提炼与边界见 `uefi-bslot/README.md`。
 

@@ -2,8 +2,8 @@
 
 ## 0. 最重要的更正（推翻上一轮 10 发的判读）
 
-`patches/mu-silicium/20261105-vsbisect/0001` 的 `VS_STOP(n)` 判的是全局 `SbStopStage`，而该全局的
-**唯一赋值点在 `BootLinux()` 内**（`patches/mu-silicium/20261104R20-stage-bisect/0001`），
+`mu-silicium/patches/20261105-vsbisect/0001` 的 `VS_STOP(n)` 判的是全局 `SbStopStage`，而该全局的
+**唯一赋值点在 `BootLinux()` 内**（`mu-silicium/patches/20261104R20-stage-bisect/0001`），
 `CmdBoot` 的调用序却是 `LoadImageAndAuth()` → `BootLinux()` ⇒ 进入 `LoadImageAndAuth` 时它恒为 `-1`
 ⇒ **`VS_STOP(16..25)` 一次都不会命中**。
 
@@ -13,7 +13,7 @@
 
 ## 1. 修法（主机侧，两版）
 
-`patches/mu-silicium/20261105R2-vsstop-fix/0001-vs-stop-inline-parse.patch`：在 `LoadImageAndAuth()` 入口
+`mu-silicium/patches/20261105R2-vsstop-fix/0001-vs-stop-inline-parse.patch`：在 `LoadImageAndAuth()` 入口
 当场从 `Info->Images[0].ImageBuffer` 的 boot image 头 cmdline 解析（与 `FastbootCmds.c` 的
 finebisect 同一做法）。
 
@@ -44,7 +44,7 @@ finebisect 同一做法）。
   `reports/artifacts/uefi-20261105R3-vsstopfix2/`（R3，在用）
 - 镜像：`out/r21-sbstop/uefi-preamble2-r1.img`（`ecb521e7…`）、
   `out/r21-sbstop/uefi-preamble3-r1.img`（`25263ba3…`）；件 `out/r21-sbstop/p3-stop{0,17,18,19}.img`
-- 补丁：`patches/mu-silicium/20261105R2-vsstop-fix/0001-vs-stop-inline-parse.patch`
+- 补丁：`mu-silicium/patches/20261105R2-vsstop-fix/0001-vs-stop-inline-parse.patch`
 
 ## 4. 纪律更正
 

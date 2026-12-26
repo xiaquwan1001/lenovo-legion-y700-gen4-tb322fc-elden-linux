@@ -6,7 +6,7 @@
 
 - 现象：屏上稳定出现 `Synchronous Exception at 0x…` + `Recursive exception occurred while dumping the CPU state` 成对无限重印。
 - 根因：`MdeModulePkg` 的 `DefaultExceptionHandler` 在 RELEASE 里只剩「第一行（SerialPortWrite）」+「`gST->ConOut->OutputString`」两条有效路径，`DEBUG()` 全被编掉；而**屏满后**的 `SerialPortWrite` 要经过 `FrameBufferSerialPortLib` 的滚屏路径，在那里又触发一次异常 ⇒ 递归打印，永远到不了 `CpuDeadLoop()`。
-- 处置：① 异常报告只用 `\r` 覆盖同一行、不带 `\n`；② 或把 `gST->ConOut->OutputString` 换成 no-op 再 `CpuDeadLoop()`（本轮 `patches/mu-silicium/20261104R7-loadmap`）。判据：屏**停住不动**才算成功。
+- 处置：① 异常报告只用 `\r` 覆盖同一行、不带 `\n`；② 或把 `gST->ConOut->OutputString` 换成 no-op 再 `CpuDeadLoop()`（本轮 `mu-silicium/patches/20261104R7-loadmap`）。判据：屏**停住不动**才算成功。
 
 ## #499 设备 `Binaries/` 里预编译的 `ArmPkg/*.efi + .inf` 会让**源码补丁对未来运行时无效**
 
@@ -51,6 +51,6 @@ R7 的 `DxeMain.c` 补丁把 `gST->ConOut->OutputString` 换成 no-op（让异�
 noauth 路径把整个分区当 dtbo 镜像读取；本机 `dtbo_b` 是 32 MiB 且**内容全 0**。
 `EFI_OUT_OF_RESOURCES` 被 `LoadImageNoAuth()` 改写成 `EFI_LOAD_ERROR`，
 fastboot 两条路（`continue` / `boot`）都报 "Load Error"。
-修法见 `patches/mu-silicium/20261104R16-dtboclamp` + `20261104R17-bootmarkers`：
+修法见 `mu-silicium/patches/20261104R16-dtboclamp` + `20261104R17-bootmarkers`：
 先读一页表头，magic 不合法 ⇒ `EFI_NO_MEDIA`（当没有 overlay），合法 ⇒ 按 `total_size`
 装载并把缓冲区按 4 KiB 取整（`LoadImageFromPartition` 按块大小向上取整读）。

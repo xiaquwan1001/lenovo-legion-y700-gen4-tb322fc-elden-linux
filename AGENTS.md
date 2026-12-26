@@ -11,7 +11,7 @@
 - **主机侧网络/代理/时间**：`hostnet/`（`hostnet/scripts/`、`hostnet/waydroid-proxy/`）。
 - **安卓容器鉴权/完整性**：`integrity/`（Play Integrity / Widevine / AppSealing / KSU / ZUXOS 风控面）。
 - **传感器用户态**：`sensors-userspace/`（libssc / iio-sensor-proxy / sensorspd 用户态；内核态在 `kernel/sensors/`，部署包在 `distro/packaging/elden-userland/`）。
-- **脚本落点**：通用设备/刷写脚本 = `device/scripts/`；取证脚本 = `forensic/scripts/`；主机网络/代理/时间 = `hostnet/scripts/`；发行版构建/校验脚本 = `distro/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`（组件探针在 `phosh/<组件>/scripts/`）；UEFI/引导链脚本 = `uefi/scripts/`。
+- **脚本落点**：通用设备/刷写脚本 = `device/scripts/`；取证脚本 = `forensic/scripts/`；主机网络/代理/时间 = `hostnet/scripts/`；发行版构建/校验脚本 = `distro/scripts/`；内核构建/配置脚本 = `kernel/build/scripts/`；上游发信工具 = `kernel/upstream/scripts/`；桌面栈脚本 = `phosh/scripts/`（组件探针在 `phosh/<组件>/scripts/`）；UEFI/引导链脚本 = `uefi/<小节>/scripts/`（`mu-silicium/` `grub-esp/` `slot-gpt-bcb/`）。
 - **内核补丁**：`kernel/<子系统>/patches/`（上游系列备料见 `kernel/<子系统>/drafts/`；投递规则复核 `git log -5 -- kernel/upstream/README.md`）。
 - **踩坑**：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`，索引 `git log -3 -- device/pitfalls/PITFALLS-INDEX.md`。
 - **不纳管**：构建产物/运行镜像/备份（`device/out/` `device/backup/` `device/wt/` `device/logs/` `device/runs/` `kernel/cache/` 及上游源码软链）按 `.gitignore` 排除。

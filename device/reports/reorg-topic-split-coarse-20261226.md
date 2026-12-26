@@ -13,7 +13,7 @@
 | 被 ≥2 个 topic/sub 目录引用的已跟踪文件 | 330 |
 | upstream-watch 在管项 | 30 行 / 6 个 topic（phosh 13、atl 8、kernel 4、device 3、droidloom 2、ime 1） |
 | patch/draft 任务簇 | atl 26、droidloom 12、ime 12、waydroid 7；gaming 3、sensors-userspace 3；integrity 2 |
-| 子系统级任务簇 | kernel/dts 79、display 74、camera 29、power 28、audio 22、usb 21、wifi-bt 21、sensors 16、haptics 12、interconnect 10；uefi/patches/mu-silicium 188 个目录；phoc 27、shell 23、stevia 21、ux 8、gtk 6、pms 5 |
+| 子系统级任务簇 | kernel/dts 79、display 74、camera 29、power 28、audio 22、usb 21、wifi-bt 21、sensors 16、haptics 12、interconnect 10；uefi/mu-silicium/patches 188 个目录；phoc 27、shell 23、stevia 21、ux 8、gtk 6、pms 5 |
 | 跨 kernel 子系统重复系列 | 9 组（§2） |
 
 ## 1. 使用频率闸门（先过滤，低频不拆）
@@ -79,7 +79,7 @@ kernel 重复系列（优先主题内合并，不拆顶层）：
 | `distro/mobian/mobian-*/debian/` | Debian 打包树（`debian/config`、`debian/patches`、changelog） | 上游 debian 包形状 |
 | `distro/rootfs/debian/audio-share/` 等 | 源码+`deb/`打包子目录 | 上游项目形状 |
 | `waydroid/reference/waydroid-buildtree/`、`waydroid/ota/<system|vendor>/lineage/waydroid_arm64_only/` | AOSP `local_manifests`/构建日志；OTA 资源按 lineage 目录 | 上游 buildtree / 镜像名形状（且 waydroid 冷备不拆） |
-| `uefi/reference/upstream-mu-silicium/`、`uefi/patches/mu-silicium/`（188 目录） | Mu/Silicium 上游快照与按 p 世代补丁栈 | 上游基线/历史序列，保持目录 |
+| `uefi/reference/upstream-mu-silicium/`、`uefi/mu-silicium/patches/`（188 目录） | Mu/Silicium 上游快照与按 p 世代补丁栈 | 上游基线/历史序列，保持目录 |
 | `kernel/*/patches/kernel-history/`（build 59、audio 38 等） | 历史系列 patch 集（`elden_sd-*`） | 历史记录形状，按序列保留 |
 | `*/reference/upstream-*/`（display/camera/device/gaming 等） | 上游补丁/参考快照 | 上游形状 |
 | `atl/**/probe/java/com/example/atl*probe/`、`waydroid/scripts/wd-audio-test/*.java` | Java 包目录（可编译探针） | 包名与路径耦合；要么整目录搬，要么归档，不拆内部 |

@@ -1,6 +1,6 @@
 # 2026-11-06 中间构建：大文件已移出仓库（保留 manifest/build.log/SHA256SUMS 以便复现）
 # 去向：backup/uefi-builds-20261106/uefi-20261105R6-probeorth/
-# 复现：patches 序列 = manifest.txt 的 patches= 行 + patches/mu-silicium/20261105R{2,4,5,6}*/
+# 复现：patches 序列 = manifest.txt 的 patches= 行 + mu-silicium/patches/20261105R{2,4,5,6}*/
 
 7542dd09fda8a0a7a6be77fe70b470af1306dd8fab89dcf8100eddba1d46bbca  bootpayload.bin
 51a57a9e224fe017e34462dea067ccaf1b2910cb6d59a4f77d353c7d74f21f66  BootShim.bin

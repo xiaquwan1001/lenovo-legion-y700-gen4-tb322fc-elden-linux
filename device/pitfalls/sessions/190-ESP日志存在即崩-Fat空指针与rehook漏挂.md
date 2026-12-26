@@ -51,7 +51,7 @@ the CPU state`；**同一件（r58b）有时能进、有时崩**，且 ESP 上�
   ⇒ 一次真异常被放大成屏上无限递归，真 PC 只剩 `0x…E2C` 一个数字。
 - 判据（主机侧，不用上机）：p59 FD 内层 FV 里 `DxeCore` 含 `FLT pc=`、`BdsDxe` 含 `esp ld=`，
   但屏上两者一个都没出现 ⇒ 说明注册的那份没被用上，而不是补丁没编进去。
-- 处置：把 rehook 提成独立函数，在**进入 `R54TryEspBoot()` 之前**调用一次（`patches/mu-silicium/20261108R61-hoist-exchook/`）。
+- 处置：把 rehook 提成独立函数，在**进入 `R54TryEspBoot()` 之前**调用一次（`mu-silicium/patches/20261108R61-hoist-exchook/`）。
   装上后 handler 用 BdsDxe 自己那份（带 `FrameBufferSerialPortLib` 有界滚屏）⇒ 递归 dump 消失、`[K] FLT` 出来。
 - 通用纪律：**任何「新增一条启动路径」的补丁都要检查带副作用的初始化（异常 handler / watchdog /
   console 预算 / 定时器）是否还在这条路径的上游**；把 R13 的调用挪走时，一并挪走它体内的仪式。

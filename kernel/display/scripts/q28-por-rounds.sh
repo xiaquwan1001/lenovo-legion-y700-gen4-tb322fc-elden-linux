@@ -86,7 +86,7 @@ for k in $(seq 0 $((N - 1))); do
 
 	# ---- 1b) Q32 证据（复位深度 + 固件活显示），与同一发样本绑定 ----
 	Q32_REL="kernel/display/reports/artifacts/q32-boot-$B8.txt"
-	$SSH "$T" 'RESET_DECLARED=por sh -s' < "$ROOT/uefi/scripts/q32-boot-evidence.sh" >/dev/null 2>&1
+	$SSH "$T" 'RESET_DECLARED=por sh -s' < "$ROOT/uefi/mu-silicium/scripts/q32-boot-evidence.sh" >/dev/null 2>&1
 	$SSH "$T" "cat /var/tmp/q32-boot-$B8.txt" > "$ROOT/$Q32_REL" 2>/dev/null
 	[ -s "$ROOT/$Q32_REL" ] || echo "  ⚠ q32 证据为空：$Q32_REL" >&2
 

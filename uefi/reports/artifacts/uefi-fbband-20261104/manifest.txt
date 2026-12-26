@@ -7,5 +7,5 @@ clang=Ubuntu clang version 21.1.8 (6ubuntu1)
 python=Python 3.14.4
 uefi_base=0xff300000 uefi_size=0x400000
 variant.ufsdxe=mu variant.rmvmdxe=mu variant.shim=stock variant.scale3=0
-patches=/home/xuqianhui/y700-elden/patches/mu-silicium/20261103-posctrl/0002-bootshim-text-offset-zero-plus-marks.patch /home/xuqianhui/y700-elden/patches/mu-silicium/20261104-fbband/0001-bootshim-fb-band-milestones.patch
+patches=/home/xuqianhui/y700-elden/mu-silicium/patches/20261103-posctrl/0002-bootshim-text-offset-zero-plus-marks.patch /home/xuqianhui/y700-elden/mu-silicium/patches/20261104-fbband/0001-bootshim-fb-band-milestones.patch
 worktree_after= M BootShim/BootShim.S; M Common/MU_TIANO;?? Platforms/PakalaPkg/Device/lenovo-y700g4/Binaries/QcomPkg/Drivers/RmVmDxe/RmVmDxe.efi.orig-mu;?? Platforms/PakalaPkg/Device/lenovo-y700g4/PatchedBinaries/UFSDxe.efi.orig-mu;

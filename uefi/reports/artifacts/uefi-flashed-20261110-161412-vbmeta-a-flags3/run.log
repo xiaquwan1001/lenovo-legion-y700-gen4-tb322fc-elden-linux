@@ -22,5 +22,5 @@ Finished. Total time: 0.025s
 [16:19:32] T_total >= 300s：SSH 未起（可能停在 payload 或没回落）
 ssh: connect to host 192.168.7.1 port 22: Connection timed out
 [16:20:12] 落 /home/xuqianhui/y700-elden/reports/artifacts/uefi-flashed-20261110-161412-vbmeta-a-flags3/timeout-state.txt
-[16:20:12] == 结束。判读表见 patches/mu-silicium/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
+[16:20:12] == 结束。判读表见 mu-silicium/patches/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
 [16:20:12]    回滚：fastboot flash vbmeta_a backup/vbmeta_a-orig-20261110.img（原厂 Flags=0）

@@ -10,7 +10,7 @@
   4. **设备侧 FD 内容已被改坏**：块表（64×64 KiB 的 32 位 FNV）显示 **块 0–15（0–1 MiB）全部正确**（仅 2 个单比特翻转），**从块 16（FD `0x100000`）起 48 块全错**；坏内容 ≠ ramdisk、≠ gz 载荷、≠ 全 `0xFF`、≠ 全 `0x00`。
   5. **未定**：损坏发生在 **PrePi 之前**（shim 拷贝 / ABL 解 gz）还是 **PrePi 之内**（内存图把 `0xFF300000` 声明为 `BsData` = 可分配空闲内存）。第 11 发（`[A]`/`[B]` 两张块表）屏纯黑无输出，该判据未取到；本轮按用户要求收尾。
 - **证据指针**：
-  - 补丁：`patches/mu-silicium/20261104-dxe/0001…0014`（`0001` DxeMain 相位点、`0002` Dispatcher `>`、`0003/0005` PrePiLib 装载/FV 发现、`0004/0010…0014` PrePi 状态与校验、`0006/0007/0008/0009` FwVol GUIDED 段与载荷校验）
+  - 补丁：`mu-silicium/patches/20261104-dxe/0001…0014`（`0001` DxeMain 相位点、`0002` Dispatcher `>`、`0003/0005` PrePiLib 装载/FV 发现、`0004/0010…0014` PrePi 状态与校验、`0006/0007/0008/0009` FwVol GUIDED 段与载荷校验）
   - 构建产物：`reports/artifacts/uefi-dxe{,2…11}-20261104/`（各含 `SM8750_EFI.fd`/`BootShim.bin`/`manifest.txt`/`build.log`）
   - 镜像：`out/uefi-20261104-dxe{,2…11}.img`（全部 `fastboot boot` 零写盘）
   - 上机现场：`reports/artifacts/uefi-boot-20261103-dxe{,2…11}/boot.txt`

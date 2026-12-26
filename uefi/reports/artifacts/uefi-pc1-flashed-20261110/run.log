@@ -22,5 +22,5 @@ Finished. Total time: 0.004s
 [20:15:00] 落 reports/artifacts/uefi-pc1-flashed-20261110/post.txt
 [20:15:02] logfs 快照 post = 8388608 B ✔
 [20:15:02] T_total = 37.0s   landed kernel = 7.3.1-debug-vk184-00002-g4da9a8b69fc8   androidboot.slot_suffix=_b
-[20:15:02] == 结束。判读表见 patches/mu-silicium/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
+[20:15:02] == 结束。判读表见 mu-silicium/patches/20261110R70-prepi-timing/0001-prepi-timing-bands.patch 头部
 [20:15:02]    回滚：fastboot flash boot_a backup/boot_a-pre-uefi-20261108.img && fastboot set_active b
