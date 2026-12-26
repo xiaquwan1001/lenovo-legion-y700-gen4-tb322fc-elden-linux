@@ -1,0 +1,18 @@
+== current-slot
+current-slot: b
+Finished. Total time: 0.004s
+== slot-unbootable:b
+slot-unbootable:b: no
+Finished. Total time: 0.005s
+== slot-retry-count:b
+slot-retry-count:b: 7
+Finished. Total time: 0.005s
+== slot-successful:b
+slot-successful:b: yes
+Finished. Total time: 0.005s
+== slot-unbootable:a
+slot-unbootable:a: no
+Finished. Total time: 0.004s
+== slot-retry-count:a
+slot-retry-count:a: 2
+Finished. Total time: 0.005s

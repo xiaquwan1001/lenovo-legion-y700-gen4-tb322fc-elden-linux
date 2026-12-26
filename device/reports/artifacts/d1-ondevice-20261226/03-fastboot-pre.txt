@@ -1,0 +1,7 @@
+HA2EXB0E	 fastboot
+current-slot: b
+Finished. Total time: 0.004s
+product: elden_prc_wifi
+Finished. Total time: 0.004s
+slot-unbootable:b: no
+Finished. Total time: 0.004s

@@ -1,0 +1,17 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=735666）
+lrwxrwxrwx  1 root root   11 12月26日 17:29 logfs -> ../../sde68
+lrwxrwxrwx  1 root root   10 12月26日 17:29 misc -> ../../sda7
+lrwxrwxrwx  1 root root   11 12月26日 17:29 pstoreblk -> ../../sda18
+lrwxrwxrwx  1 root root   11 12月26日 17:29 pstoredump -> ../../sda15
+lrwxrwxrwx  1 root root   11 12月26日 17:29 rawdump -> ../../sda14
+8388608
+总计 0
+drwxr-x---  2 root root 0 12月26日 17:29 .
+drwxr-xr-x 12 root root 0 1970年 1月11日 ..
+[    9.065145] [      T1] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[   10.001002] [    T867] pstore_zone: registered pstore_blk as backend for kmsg(Oops,panic_write) pmsg console
+[   10.001033] [    T867] pstore: Using crash dump compression: deflate
+[   10.023568] [    T867] printk: legacy console [pstore_blk-1] enabled
+[   10.049789] [    T867] pstore: Registered pstore_blk as persistent store backend
+[   10.049800] [    T867] pstore_blk: attached /dev/disk/by-partlabel/pstoreblk (8388608) (no dedicated panic_write!)

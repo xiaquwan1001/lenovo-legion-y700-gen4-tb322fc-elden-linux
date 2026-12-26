@@ -1,0 +1,11 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=670262）
+411782781119f20d2753f16a63f4f7022c63ec40896ee47133bf6df0b729eddf  /boot/Image
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  /boot/initrd.img
+0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d  /boot/elden.dtb
+9a03b0ea2afbd33260d34095142a74dcb635e44b78d6c212a04542de8e444e50  /boot/grub/grub.cfg
+   M   Z
+disabled
+1
+0
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  /dev/disk/by-partlabel/boot_b

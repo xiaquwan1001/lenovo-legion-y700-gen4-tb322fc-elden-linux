@@ -1,0 +1,25 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=739433）
+Traceback (most recent call last):
+  File "/tmp/slot-attr.py", line 463, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/slot-attr.py", line 439, in main
+    _spec.loader.exec_module(partlun)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 896, in get_code
+  File "<frozen importlib._bootstrap_external>", line 954, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/partlun.py'
+---
+lrwxrwxrwx 1 root root 11 12月26日 17:29 /dev/disk/by-partlabel/boot_a -> ../../sde12
+lrwxrwxrwx 1 root root 11 12月26日 17:29 /dev/disk/by-partlabel/init_boot_a -> ../../sde27
+lrwxrwxrwx 1 root root 11 12月26日 17:29 /dev/disk/by-partlabel/vbmeta_a -> ../../sde15
+e30ce75d380f6b273f6730b127c148edc50438d91144819174113268d118c88b  /dev/disk/by-partlabel/init_boot_a
+5d93ba43b0e9b96876ebd1e26e6bb1830d240049ca077a7fceab8f25a20aa7bd  /dev/disk/by-partlabel/vbmeta_a
+910e013bbab9ac8aed5cc3d824b411488518ccec697c21b90ae715994faef7dc  /dev/disk/by-partlabel/vbmeta_system_a
+b428a31dadc5db3f91620c1f4114f5ee7702e34e0789ed9bf84a878a49898f20  /dev/disk/by-partlabel/boot_a
+---
+3351335 54b09193824ea84ac2b05609cab4f2af0a6daabcf7fb203aeae2b5ce3e1b4270  -
+3351337 c823ebf87c21a066e4a5dc5dc61ff39e2e86671d3b5ed96fdfcce205d7da76ba  -
+3422683 9e5a1a462b647edfec7f00a49cfdba244783783511ea5251b6876d222afe5385  -

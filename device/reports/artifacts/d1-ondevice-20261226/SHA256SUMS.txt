@@ -1,0 +1,15 @@
+80dc5743c94167bc7225a1190f2c141f11b92498a59222079feba5cae4a2c036  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/lun0-backup.bin
+2e132da40fa755e8a8bb2d6565472da44f85903fa4ff368365b3532f3fe7fdbb  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/lun0-primary.bin
+cc96fdf5374784663c5c7ff6c157d8e16b0b697f9ee029411013c8ce19050889  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/lun4-backup.bin
+fc7dc2214725d1048ab82c840a884725a3572e2d2449f321c226763822f74102  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/lun4-primary.bin
+3ce08a0611b3ad66189fa26ea9affbf3f9f3fa26580e8dd5fd2ecd83a99a84ec  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/target_vendor_a_15007.bin
+0f70a86e5aa1bf154f0e61d4d7ec24ff6175d880e243aea9c0291dc197942a2a  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/target_vendor_a_15009.bin
+e86cc40f45a25122bc57c5afc3fde397ad9a9921e43814dbe147204d11e2e491  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/target_vendor_a_86355.bin
+54b09193824ea84ac2b05609cab4f2af0a6daabcf7fb203aeae2b5ce3e1b4270  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/vendor_a_15007.cur-debug.bin
+c823ebf87c21a066e4a5dc5dc61ff39e2e86671d3b5ed96fdfcce205d7da76ba  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/vendor_a_15009.cur-debug.bin
+9e5a1a462b647edfec7f00a49cfdba244783783511ea5251b6876d222afe5385  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/vendor_a_86355.cur-debug.bin
+e30ce75d380f6b273f6730b127c148edc50438d91144819174113268d118c88b  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/init_boot_a.ksu-e30ce75d.img
+85094313ebd62c04d8ce35eb11ea19d48b616d54b762b98b3b6fb0a832037187  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/misc.img
+e8206b81d5523d52c96f8f2eb11dfade3e80edcc4b76b796a7f74d6f45c25033  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/target_init_boot_a_259stock.img
+419e01ac8af7345e69a0f7f43d0e08a71079e912c9add92a5748cf1876716f31  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/target_vbmeta_a_flags1_19ac.img
+5d93ba43b0e9b96876ebd1e26e6bb1830d240049ca077a7fceab8f25a20aa7bd  device/backup/HA2EXB0E-16+512/aslot-clean-20261226/vbmeta_a.ksu-5d93ba43.img

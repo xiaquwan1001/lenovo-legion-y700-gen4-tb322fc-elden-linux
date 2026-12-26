@@ -1,0 +1,13 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=741053）
+=== vendor_a readback
+3351335 3ce08a0611b3ad66189fa26ea9affbf3f9f3fa26580e8dd5fd2ecd83a99a84ec  -
+3351337 0f70a86e5aa1bf154f0e61d4d7ec24ff6175d880e243aea9c0291dc197942a2a  -
+3422683 e86cc40f45a25122bc57c5afc3fde397ad9a9921e43814dbe147204d11e2e491  -
+=== a parts readback
+e8206b81d5523d52c96f8f2eb11dfade3e80edcc4b76b796a7f74d6f45c25033  /dev/disk/by-partlabel/init_boot_a
+419e01ac8af7345e69a0f7f43d0e08a71079e912c9add92a5748cf1876716f31  /dev/disk/by-partlabel/vbmeta_a
+e8206b81d5523d52c96f8f2eb11dfade3e80edcc4b76b796a7f74d6f45c25033  -
+419e01ac8af7345e69a0f7f43d0e08a71079e912c9add92a5748cf1876716f31  -
+=== boot_b unchanged
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  /dev/disk/by-partlabel/boot_b

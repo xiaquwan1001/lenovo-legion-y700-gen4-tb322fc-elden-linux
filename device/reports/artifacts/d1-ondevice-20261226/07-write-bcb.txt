@@ -1,0 +1,3 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=687582）
+8698abf44b69b8040dd109feefc23706f070a26932c47f2b44a835efb2b9c801  -

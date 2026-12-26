@@ -1,0 +1,27 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=746150）
+=== readback slices
+04fe58e99f40fc3ebc3db38716f9d74c704a4e1df5b2d03053fd47db3d4e1f9d  -
+ad2dedcf77b4652d57af8ebdb058ca27c365a13d8732cf21e695991133aa3224  -
+=== slot-attr show a/b
+  uefi_a             byte6=0x7c retry=7 active=1 succ=1 unbootable=0
+  boot_a             byte6=0x57 retry=2 active=1 succ=1 unbootable=0
+  vendor_boot_a      byte6=0x7c retry=7 active=1 succ=1 unbootable=0
+  recovery_a         byte6=0x7c retry=7 active=1 succ=1 unbootable=0
+  init_boot_a        byte6=0x7c retry=7 active=1 succ=1 unbootable=0
+  uefi_b             byte6=0x7b retry=7 active=0 succ=1 unbootable=0
+  boot_b             byte6=0x7a retry=7 active=0 succ=1 unbootable=0
+  vendor_boot_b      byte6=0x7b retry=7 active=0 succ=1 unbootable=0
+  recovery_b         byte6=0x7b retry=7 active=0 succ=1 unbootable=0
+  init_boot_b        byte6=0x7b retry=7 active=0 succ=1 unbootable=0
+=== set boot_a attrs retry7 succ
+  primary boot_a byte6: 0x57 -> 0x7f
+  backup  boot_a byte6: 0x57 -> 0x7f
+  written + CRCs fixed + read-back verified (primary & backup)
+  boot_a             byte6=0x7f retry=7 active=1 succ=1 unbootable=0
+  vendor_boot_a      byte6=0x7c retry=7 active=1 succ=1 unbootable=0
+  init_boot_a        byte6=0x7c retry=7 active=1 succ=1 unbootable=0
+  boot_b             byte6=0x7a retry=7 active=0 succ=1 unbootable=0
+  vendor_boot_b      byte6=0x7b retry=7 active=0 succ=1 unbootable=0
+  init_boot_b        byte6=0x7b retry=7 active=0 succ=1 unbootable=0
+Active slot: _a

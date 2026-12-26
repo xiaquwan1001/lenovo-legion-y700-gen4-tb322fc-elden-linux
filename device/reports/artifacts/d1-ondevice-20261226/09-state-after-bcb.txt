@@ -1,0 +1,12 @@
+== fastboot
+HA2EXB0E	 fastboot
+== adb
+List of devices attached
+10AF5J0FHQ0039G	device
+MDX5T20730009849	device
+
+== lsusb
+Bus 001 Device 074: ID 18d1:d00d Google Inc. Xiaomi Mi/Redmi 2 (fastboot)
+== ping
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
