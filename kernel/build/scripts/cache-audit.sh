@@ -18,7 +18,7 @@
 #   kernel/build/scripts/cache-audit.sh --sizes     # 现查各条目体积（du，慢；不参与门）
 #   kernel/build/scripts/cache-audit.sh --list      # 人读表
 set -uo pipefail
-cd "$(dirname "$0")/../.." || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 TSV=kernel/build/versions/cache-ledger.tsv
 LAYOUT=device/versions/layout.tsv
 MODE=${1:---check}

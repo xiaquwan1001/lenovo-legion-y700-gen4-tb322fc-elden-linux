@@ -81,7 +81,12 @@ HEADER = (
     "watch_paths local_artifacts state retire_when review_after notes"
 ).split()
 
-TOPICS = {"kernel", "phosh", "ime", "atl", "droidloom", "waydroid", "gaming", "device"}
+# 合法 topic = 仓库主题目录（顶层目录按主题分仓；`Android/` 在清单里写作小写 android）。
+TOPICS = {
+    "kernel", "phosh", "ime", "atl", "droidloom", "waydroid", "gaming", "device",
+    "sensors-userspace", "integrity", "android", "distro", "uefi", "forensic",
+    "hostnet",
+}
 PROVIDERS = {"gitlab", "github", "lore", "debian", "manual"}
 STATES = {"watch", "upstream-pending", "temporary", "device-only", "retired"}
 SKIP_PROVIDERS = {"manual"}

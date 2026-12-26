@@ -16,7 +16,7 @@
 #   OUT     默认 device/out/kdump-20261214/qemu
 # 退出码：0 = PASS；1 = 判据不符；2 = 缺前置。
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 IMAGE=${IMAGE:-$ROOT/device/out/kernel-r99/obj/arch/arm64/boot/Image}
 INITRD=${INITRD:-$ROOT/device/out/kdump-20261214/initrd-kdump.cpio.gz}
 OUT=${OUT:-$ROOT/device/out/kdump-20261214/qemu}

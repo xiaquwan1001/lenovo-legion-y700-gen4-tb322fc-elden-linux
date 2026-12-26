@@ -1,0 +1,134 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3581207）
+put: /tmp/d2-probe2.sh sha=112fa646f9207790172550a0e3ef92d80309f0aae14ca3fcd75a3e05ee05f691 size=1273
+[lock] acquired（1 pid=3581364）
+== process tree (phoc/phosh/stevia/foot)
+   1663       1 gnome-session-i /usr/libexec/gnome-session-init-worker phosh
+ 114789       1 gnome-session-i /usr/libexec/gnome-session-init-worker phosh
+ 137545       1 gnome-session-i /usr/libexec/gnome-session-init-worker phosh
+ 144635  144628 phoc            /usr/bin/phoc -v -S -C /usr/share/phosh/phoc.ini -E gnome-session --session=phosh
+ 144782  144635 gnome-session-i /usr/libexec/gnome-session-init-worker phosh
+ 144830    1317 gnome-session-s /usr/libexec/gnome-session-service --session=phosh
+ 144844    1317 phosh           /usr/libexec/phosh
+ 145392    1317 phosh-osk-stevi /usr/bin/phosh-osk-stevia --allow-replacement
+ 145409    1317 phosh-antispam  /usr/bin/phosh-antispam --daemon
+ 145691    1317 foot            /usr/bin/foot --server=3
+ 146747    1317 xdg-desktop-por /usr/libexec/xdg-desktop-portal-phosh
+== stevia pid + environ
+stevia_pid=145392
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+GDK_BACKEND=wayland
+MOZ_ENABLE_WAYLAND=1
+QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+WAYLAND_DISPLAY=wayland-0
+XDG_CURRENT_DESKTOP=Phosh:GNOME
+XDG_DATA_DIRS=/usr/share/gnome:/home/xuqianhui1001/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+XDG_MENU_PREFIX=gnome-
+XDG_RUNTIME_DIR=/run/user/1001
+XDG_SESSION_DESKTOP=phosh
+XDG_SESSION_TYPE=wayland
+cmdline=/usr/bin/phosh-osk-stevia --allow-replacement 
+== phosh pid environ
+phosh_pid=144844 cmdline=/usr/libexec/phosh 
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+MOZ_ENABLE_WAYLAND=1
+QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+WAYLAND_DISPLAY=wayland-0
+XDG_CURRENT_DESKTOP=Phosh:GNOME
+XDG_DATA_DIRS=/usr/share/gnome:/home/xuqianhui1001/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+XDG_MENU_PREFIX=gnome-
+XDG_RUNTIME_DIR=/run/user/1001
+XDG_SESSION_DESKTOP=phosh
+XDG_SESSION_TYPE=wayland
+== phoc cmdline
+phoc_pid=144635 cmdline=/usr/bin/phoc -v -S -C /usr/share/phosh/phoc.ini -E gnome-session --session=phosh 
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+MOZ_ENABLE_WAYLAND=1
+WLR_BACKENDS=drm,libinput
+XDG_CURRENT_DESKTOP=Phosh:GNOME
+XDG_DATA_DIRS=/usr/share/gnome:/home/xuqianhui1001/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+XDG_RUNTIME_DIR=/run/user/1001
+XDG_SEAT=seat0
+XDG_SESSION_DESKTOP=phosh
+XDG_SESSION_ID=c10
+XDG_SESSION_TYPE=wayland
+XDG_VTNR=7
+== which stevia binary / debug symbols
+/usr/bin/phosh-osk-stevia
+-rwxr-xr-x 1 root root 992640 12月26日 11:33 /usr/bin/phosh-osk-stevia
+== journal: phoc debug domains currently enabled?
+12月 26 14:46:39 elden phoc[144635]: [backend/drm/drm.c:984] connector DSI-1: Turning off
+12月 26 14:47:59 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 14:48:06 elden phoc[144635]: [backend/drm/drm.c:984] connector DSI-1: Turning off
+12月 26 15:37:16 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:37:31 elden phoc[144635]: [backend/drm/drm.c:984] connector DSI-1: Turning off
+== end
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3587372）
+13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /usr/bin/phosh-osk-stevia
+??5??????   /usr/bin/phosh-osk-stevia
+dpkgV_rc=0
+Package: phosh-osk-stevia
+Status: install ok installed
+Priority: optional
+Section: x11
+Installed-Size: 700
+Maintainer: Guido Günther <agx@sigxcpu.org>
+Architecture: arm64
+Version: 0.59.0-1
+-rwxr-xr-x 1 root root 992640 12月26日 11:33 /usr/bin/phosh-osk-stevia
+12月 26 13:09:09 elden phosh-osk-stevia[138104]: unwatch_fast: "/org/gnome/desktop/a11y/applications/" (active: 1, establishing: 0)
+12月 26 13:09:09 elden phosh-osk-stevia[138104]: unwatch_fast: "/mobi/phosh/osk/" (active: 1, establishing: 0)
+12月 26 13:09:09 elden systemd[1317]: Stopped mobi.phosh.OSK.service - Stevia, a user friendly on screen keyboard.
+12月 26 13:09:09 elden gnome-session-service[137589]: GsmManager: disconnect client: /org/gnome/SessionManager/Client14 (app: mobi.phosh.Stevia)
+12月 26 13:09:09 elden systemd[1317]: Stopped fcitx5.service - Fcitx5 input method (Rime; waylandim disabled: phosh-osk-stevia owns the OSK slot).
+12月 26 13:09:21 elden systemd[1317]: Starting fcitx5.service - Fcitx5 input method (Rime; waylandim disabled: phosh-osk-stevia owns the OSK slot)...
+12月 26 13:09:21 elden systemd[1317]: Started fcitx5.service - Fcitx5 input method (Rime; waylandim disabled: phosh-osk-stevia owns the OSK slot).
+12月 26 13:09:22 elden systemd[1317]: Starting mobi.phosh.OSK.service - Stevia, a user friendly on screen keyboard...
+12月 26 13:09:22 elden systemd[1317]: Started mobi.phosh.OSK.service - Stevia, a user friendly on screen keyboard.
+12月 26 13:09:22 elden phosh-osk-stevia[145392]: WARNING: Glycin running without sandbox. Bubblewrap (bwrap) doesn't work in the environment.
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3589619）
+907f47ba52659bdc0c964c5e5610aa55  usr/bin/phosh-osk-stevia
+efcbcc019a52029f7ced1c3fde72c78c  usr/share/doc/phosh-osk-stevia/NEWS.gz
+52bcefb7127ab20ae583ce7f60517749  usr/share/doc/phosh-osk-stevia/changelog.Debian.gz
+afb66d4d75eac6347510740b8778533a  usr/share/doc/phosh-osk-stevia/copyright
+30006267492aec84de24be9c8d624f49  usr/share/man/man1/phosh-osk-stevia.1.gz
+de97397383d8a27aa224adb8bcd3e350  usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop
+2a9d0247ec6171f8b77c7fc33c606680  usr/share/phosh-osk-stevia/mobi.phosh.Stevia.service
+2697b28807cc1c7eb2d6bad4b76818b3  /usr/bin/phosh-osk-stevia
+divert_rc=1
+iio-sensor-proxy
+libssc-bin
+libssc2
+总计 1212
+drwx------ 15 root root   4096 12月26日 12:00 .
+drwxr-xr-x 18 root root   4096 12月19日 19:08 ..
+drwxr-x---  2 root root   4096 12月19日 20:30 .android
+drwxr-xr-x  2 root root   4096 12月19日 22:14 bak-navintent-20261219
+-rwxr-xr-x  1 root root 992640 12月25日 02:42 bak-stevia-pre-r350-20261226
+-rw-r--r--  1 root root    607 2026年 5月31日 .bashrc
+drwx------  3 root root   4096 12月26日 10:57 .cache
+drwx------  9 root root   4096 12月24日 11:05 .config
+-rw-r--r--  1 root root    571 12月20日 14:34 denial-droidloom-phase.log
+-rw-r--r--  1 root root   3936 12月19日 21:43 devenv-pre-20261219.tar.gz
+-rw-r--r--  1 root root 136267 12月19日 21:43 devenv-pre-dpkg.txt
+-rw-r--r--  1 root root    528 12月21日 16:19 droidloom-67-phase.log
+drwxr-xr-x  4 root root   4096 12月21日 16:19 droidloom-backup-67-20261221-161901
+drwxr-xr-x  2 root root   4096 12月20日 14:34 droidloom-backup-d67-20261220-063423
+drwxr-xr-x  2 root root   4096 12月20日 14:36 droidloom-backup-d67-stage6-20261220-063601
+drwxr-xr-x  2 root root   4096 12月20日 14:33 droidloom-backup-pre-20261220-063352
+drwx------  7 root root   4096 12月20日 14:34 droidloom-d67
+-rw-r--r--  1 root root   1767 12月19日 22:00 .gitconfig
+drwx------  3 root root   4096 12月19日 19:05 .local
+drwxr-xr-x  2 root root   4096 12月21日 16:19 logs
+-rw-r--r--  1 root root  15109 12月26日 11:49 powerlog.txt
+drwxr-xr-x  4 root root   4096 12月21日 06:57 pre-mobian-20261220
+-rw-r--r--  1 root root    132 2026年 5月31日 .profile
+drwx------  2 root root   4096 12月19日 22:00 .ssh
+-rw-r--r--  1 root root      2 12月24日 16:50 tracing_on
+总计 12
+drwxr-xr-x  3 root root 4096 12月26日 10:38 .
+drwxr-xr-x 18 root root 4096 12月19日 19:08 ..
+drwxrwxr-x  6 1000 1000 4096 12月22日 11:14 atl-arm64
+-rwxr-xr-x 1 root root 992640 12月26日 11:33 /usr/bin/phosh-osk-stevia

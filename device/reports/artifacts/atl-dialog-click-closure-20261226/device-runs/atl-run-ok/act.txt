@@ -1,0 +1,2 @@
+node: app=android-translation-layer role=button name=OK actions=Click extents=0,0,213,26 path=/com/example/demo_application/a11y/8fe685d1_e617_41dd_8b8a_9ba982ccd9e3
+applied: DoAction(0) -> true

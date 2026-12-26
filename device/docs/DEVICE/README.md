@@ -18,7 +18,7 @@
 ## 分区 / 槽位（UFS LUN 布局）
 
 - LUN0 / LUN4 是双 GPT 单元（写表前必须现 dump：`Android/scripts/linux-gpt-dump.sh`、
-  `Android/scripts/gpt-dump.sh`；写表走 `Android/scripts/linux-gpt-apply.sh` 或
+  `Android/scripts/gpt-dump.sh`；写表走 `device/scripts/linux-gpt-apply.sh` 或
   `device/scripts/slot-switch.sh`）。
 - 现行设备布局（原厂 18 项双轨表：`super` / `userdata` / `linux17` / `boot_a|b` 等）与
   Denial 16 项 canonical 的差异、LUN/GUID/slot 规则见

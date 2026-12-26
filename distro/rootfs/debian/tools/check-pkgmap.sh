@@ -71,9 +71,13 @@ while IFS=$'\x1f' read -r apk action debian note; do
 			hexagonrpcd*) bad "永不安装的包被映射进来: $p（attach ADSP 硬崩整机，PITFALLS #692/#694）"; continue ;;
 		esac
 		printf '%s\n' "$p" >> "$tmp_apt"
-		v=$(apt_show "$p")
-		if [ -z "$v" ]; then
-			bad "sid 索引里不存在: $p（来自 $apk）"; nmiss=$((nmiss+1))
+		if [ "$LIST_ONLY" = 1 ]; then
+			: # --list 只出清单，不查 apt 索引（离线小门禁要秒回）
+		else
+			v=$(apt_show "$p")
+			if [ -z "$v" ]; then
+				bad "sid 索引里不存在: $p（来自 $apk）"; nmiss=$((nmiss+1))
+			fi
 		fi
 	done
 done < <(awk -F'\t' 'BEGIN{OFS="\x1f"} !/^#/ && NF {print $1,$2,$3,$4}' "$MAP")
@@ -95,7 +99,9 @@ if [ -f "$DAILY" ]; then
 		case "$prio" in
 			P0|P1)
 				ndaily=$((ndaily+1)); printf '%s\n' "$pkg" >> "$tmp_apt"
-				[ -z "$(apt_show "$pkg")" ] && { bad "daily-baseline: sid 索引里不存在: $pkg（prio=$prio）"; ndmiss=$((ndmiss+1)); }
+				if [ "$LIST_ONLY" != 1 ]; then
+					[ -z "$(apt_show "$pkg")" ] && { bad "daily-baseline: sid 索引里不存在: $pkg（prio=$prio）"; ndmiss=$((ndmiss+1)); }
+				fi
 				;;
 			P2) np2=$((np2+1)) ;;
 			*)  warnf "daily-baseline: 未知 prio '$prio'（$pkg）" ;;

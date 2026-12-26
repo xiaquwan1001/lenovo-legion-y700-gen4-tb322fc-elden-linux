@@ -1,0 +1,126 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+=== dialog_up_after_secs=17
+=== act close (--name asafonov.org --role window --index 0)
+node: app=android-translation-layer role=window name=asafonov.org actions=window.close,default.activate extents=0,0,213,112 path=/com/example/demo_application/a11y/226d8d87_fb4d_4b35_b1df_7917c92d2f16
+applied: DoAction(0) -> true
+
+Session terminated, killing shell... ...killed.
+=== meta ===
+tag=close
+jar_sha_at_run=0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503
+apk_sha_at_run=fe705a1599e6ce0c86f6a288bc361c9ffb3f6885dcfcc0baacca1921fe7a5a9e
+date_start=2026-12-26T08:11:51Z
+weston_wait_loops=1
+dialog_up_after_secs=17
+a11y_list_rc=0
+a11y_actions_rc=0
+act_rc=0
+second_dialog_count=1
+date_end=2026-12-26T08:12:58Z
+=== marker counts ===
+onJsConfirm=1
+making an AlertDialog=1
+setPositiveButton called=1
+setNegativeButton called=1
+setOnDismissListener=0
+showing the Dialog=1
+onCreate - Dialog=1
+timed out waiting for the JsResult=0
+dismissing the Dialog=1
+NoSuchMethodError=0
+JNI DETECTED ERROR=0
+Fatal signal=0
+SIGABRT=0
+SIGSEGV=0
+=== key lines (numbered) ===
+110:I/Activity(411914): - onCreate - yay!
+119:making an AlertDialog$Builder as we speak, my word!
+131:W/PackageParser(411914): 	at org.asafonov.accelerace.MyWebChromeClient.onJsConfirm(MyWebChromeClient.java:44)
+134:AlertDialog.Builder setMessage called with: 'Game over. Start again?'
+135:AlertDialog setMessage called with: 'Game over. Start again?'
+136:AlertDialog.Builder setPositiveButton called with text: 'OK'
+137:AlertDialog.Builder setNegativeButton called with text: 'Cancel'
+138:showing the Dialog android.app.AlertDialog@952c305
+139:- onCreate - Dialog!
+140:dismissing the Dialog android.app.AlertDialog@952c305
+=== key lines tail ===
+AlertDialog setMessage called with: 'Game over. Start again?'
+AlertDialog.Builder setPositiveButton called with text: 'OK'
+AlertDialog.Builder setNegativeButton called with text: 'Cancel'
+showing the Dialog android.app.AlertDialog@952c305
+- onCreate - Dialog!
+dismissing the Dialog android.app.AlertDialog@952c305
+
+Session terminated, killing shell... ...killed.
+=== a11y (list, first 60) ===
+0|android-translation-layer|application|android-translation-layer|-|-
+1|android-translation-layer|window|Accelerrace|window.close,window.minimize,window.toggle-maximized,default.activate|0,0,960,540
+1|android-translation-layer|window|asafonov.org|window.close,default.activate|0,0,213,112
+2|android-translation-layer|generic||-|0,0,213,73
+2|android-translation-layer|group||-|0,0,213,39
+3|android-translation-layer|generic||-|0,0,205,30
+4|android-translation-layer|generic||-|0,0,205,30
+5|android-translation-layer|generic||-|0,0,0,30
+5|android-translation-layer|label|asafonov.org|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,119,18
+5|android-translation-layer|generic||-|0,0,37,30
+6|android-translation-layer|group||-|0,0,36,30
+7|android-translation-layer|button|Close|Click|0,0,36,30
+3|android-translation-layer|label|Game over. Start again?|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,213,18
+3|android-translation-layer|list||list.unselect-all,list.select-all|0,0,213,0
+3|android-translation-layer|generic||-|0,0,213,26
+3|android-translation-layer|generic||-|0,0,213,26
+4|android-translation-layer|button|Cancel|Click|0,0,213,26
+5|android-translation-layer|generic||-|0,0,211,24
+6|android-translation-layer|label|Cancel|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,49,24
+4|android-translation-layer|button|OK|Click|0,0,213,26
+5|android-translation-layer|generic||-|0,0,211,24
+6|android-translation-layer|label|OK|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,22,24
+2|android-translation-layer|group||-|0,0,960,493
+2|android-translation-layer|group||-|0,0,960,47
+3|android-translation-layer|generic||-|0,0,948,46
+4|android-translation-layer|generic||-|0,0,948,46
+5|android-translation-layer|generic||-|0,0,36,46
+5|android-translation-layer|label|Accelerrace|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,112,18
+5|android-translation-layer|generic||-|0,0,42,46
+6|android-translation-layer|group||-|0,0,41,46
+7|android-translation-layer|button|Close|Click|0,0,41,46
+6|android-translation-layer|button||Click|0,0,36,34
+3|android-translation-layer|tab panel||-|0,0,960,493
+4|android-translation-layer|generic||-|0,0,960,493
+5|android-translation-layer|generic||-|0,0,960,493
+6|android-translation-layer|generic||-|0,0,0,0
+7|android-translation-layer|generic||-|0,0,0,0
+8|android-translation-layer|generic||-|0,0,960,493
+9|android-translation-layer|generic||-|0,0,960,493
+10|android-translation-layer|generic||-|0,0,960,493
+10|android-translation-layer|text box||clipboard.copy,selection.delete,text.clear,clipboard.paste,misc.insert-emoji,clipboard.cut,menu.popup,selection.select-all|0,0,0,0
+=== a11y (actions-only, first 60) ===
+1|android-translation-layer|window|Accelerrace|window.close,window.minimize,window.toggle-maximized,default.activate|0,0,960,540
+1|android-translation-layer|window|asafonov.org|window.close,default.activate|0,0,213,112
+5|android-translation-layer|label|asafonov.org|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,119,18
+7|android-translation-layer|button|Close|Click|0,0,36,30
+3|android-translation-layer|label|Game over. Start again?|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,213,18
+3|android-translation-layer|list||list.unselect-all,list.select-all|0,0,213,0
+4|android-translation-layer|button|Cancel|Click|0,0,213,26
+6|android-translation-layer|label|Cancel|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,49,24
+4|android-translation-layer|button|OK|Click|0,0,213,26
+6|android-translation-layer|label|OK|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,22,24
+5|android-translation-layer|label|Accelerrace|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,112,18
+7|android-translation-layer|button|Close|Click|0,0,41,46
+6|android-translation-layer|button||Click|0,0,36,34
+10|android-translation-layer|text box||clipboard.copy,selection.delete,text.clear,clipboard.paste,misc.insert-emoji,clipboard.cut,menu.popup,selection.select-all|0,0,0,0
+=== files ===
+总计 44
+drwxr-xr-x  2 xuqianhui1001 xuqianhui1001   180 12月26日 16:12 .
+drwxrwxrwt 29 root          root           1100 12月26日 16:11 ..
+-rw-r--r--  1 root          root           1599 12月26日 16:12 a11y-actions.txt
+-rw-r--r--  1 root          root            262 12月26日 16:12 a11y-asafonov.txt
+-rw-r--r--  1 root          root           2956 12月26日 16:12 a11y-list.txt
+-rw-r--r--  1 root          root            230 12月26日 16:12 act.txt
+-rw-r--r--  1 root          root          19111 12月26日 16:12 atl.log
+-rw-r--r--  1 root          root            340 12月26日 16:12 meta
+-rw-r--r--  1 xuqianhui1001 xuqianhui1001  1919 12月26日 16:12 weston.log

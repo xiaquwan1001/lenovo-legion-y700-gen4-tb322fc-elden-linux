@@ -1,0 +1,10 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3713111）
+dpkgV_phoc_rc=0
+??5??????   /usr/bin/phosh-osk-stevia
+dpkgV_stevia_rc=0
+ls: 无法访问 '/tmp/d2*': 没有那个文件或目录
+0
+1
+1
+1

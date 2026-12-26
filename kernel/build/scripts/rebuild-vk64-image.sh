@@ -24,7 +24,7 @@
 #
 # 退出码：0=成功；1=前置检查失败；2=构建失败；3=身份不匹配（产物已生成但不应用）
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 KDIR=${KDIR:?需显式给 vk64 树（旧 kernel/cache/build/vk83-tree 已归档；重建示例：git worktree add kernel/cache/build/vk64-tree vk64）}
 VERSION=${VERSION:-vk64}
 IMG=$ROOT/device/out/boot-elden-$VERSION.img
@@ -43,7 +43,7 @@ fail() { echo "❌ $*" >&2; exit 1; }
 # 兜底并打 WARN。为什么必须 O_DIRECT（2026-11-20 实测）：页缓存被污染时 buffered 连读多次
 # 「稳定但错」（v1 件 637a9965… vs 真值 e3d0d26f…），旧「双 sha256 硬门」抓不到。
 # 工具：device/scripts/odirect-sha.py（--tsv 第 3 列 = sha）；取证：device/archive/20261219-reports-old/odirect-sha-gate-20261120.md。
-ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../.." && pwd)/device/scripts/odirect-sha.py}
+ODIRECT_SHA=${ODIRECT_SHA:-$(cd "$(dirname "$0")/../../.." && pwd)/device/scripts/odirect-sha.py}
 sha_direct() {
 	local f=$1 out v
 	[ -n "$f" ] && [ -e "$f" ] || { printf '%s\n' ""; return 0; }

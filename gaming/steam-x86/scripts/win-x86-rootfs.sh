@@ -15,7 +15,7 @@
 #
 # 本机既有教训：github/镜像直连/代理会反转且静默卡死 → 双路径 + precheck。
 set -eu
-HERE="$(cd "$(dirname "$0")/../.." && pwd)"
+HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
 DIR="$HERE/out"
 ASSETS="$HERE/pkgs-x86"
 PROXY="${HTTP_PROXY:-http://127.0.0.1:7897}"

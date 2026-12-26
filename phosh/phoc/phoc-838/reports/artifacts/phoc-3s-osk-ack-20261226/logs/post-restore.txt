@@ -1,0 +1,38 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3711805）
+put: /tmp/d2-state.sh sha=aeef5d8b75832d51bb8d238528b622f34c48414d79b07ebf875593d772b953fb size=2585
+[lock] acquired（1 pid=3711943）
+tag=post-restore
+date=2026-12-26 15:57:57
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=91517fe6-5c08-4653-9cf1-d60557d338dd
+uptime=14784.61
+sha_phoc=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+sha_stevia=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+size_stevia=992640
+divert_phoc=0
+divert_stevia=0
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,
+opt059=absent
+gschema_sha=5bbd6e52b3574ac208983accec050c636ba3bd84e737ef21b84d2116efeaae7b
+gschema_compiled_sha=7dbf4e55f94d5ccb5bb346b6db7e102bb0a5cc497daf760ace2b06bbfff432b7
+session_user_sha=015fbb3ba59619bbc40968464c380f2a27119a878b589045038c36331d98abf9
+greetd=active
+failed=0
+phoc=1
+phosh=1
+stevia=1
+foot=1
+osk_unit=active
+osk_pid=388870
+osk_dropins=override.conf,
+to=6
+asrt=5
+crit=0
+core=0
+hc=0
+rec=0
+gres=3
+toplevels=
+transform=270,
+end

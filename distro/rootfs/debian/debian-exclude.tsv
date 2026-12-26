@@ -24,3 +24,4 @@
 /usr/local/sbin/openrc-enable.sh	alpine-tool	本脚本的**全部功能**就是 `rc-update add` 把 runlevel 写进 /etc/runlevels 并切换 /etc/elden-init-mode=openrc。Debian 侧 PID1 是 systemd、init_mode=systemd，跑它只会写出一份永不生效的 runlevel 树，并把模式标记改错 ⇒ 必须排除
 /usr/local/sbin/elden-powerlog.initd	alpine-tool	这是 `/etc/init.d/elden-powerlog` 的**权威副本**（openrc-run shebang + `eend`），只在 OpenRC shutdown runlevel 下有意义；systemd 侧用的是 `extra/usr/local/sbin/elden-powerlog-mark.sh`（已经由 services.tsv 的 elden-powerlog 行渲染）。留在根里会让人误以为它是可执行脚本
 /usr/local/sbin/setup-session-greetd.sh	alpine-tool	装机助手，install 分支里直接 `apk add -q greetd greetd-phrog`。Debian 侧 greetd 由 apt-list 提供（pkgmap.tsv），这个脚本在 Debian 上只会报 apk not found
+/usr/local/sbin/q28-watchdog.sh	alpine-tool	主机侧 SSH 管理脚本（install/on/off/status 在设备上写 OpenRC local.d 钩子）；Debian/systemd 根不需要任何 OpenRC 启动钩子，本文件只是设备运维驱动，不应铺进 Debian 根

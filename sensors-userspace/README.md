@@ -7,7 +7,7 @@
 - **内核态**：SSC/ADSP 驱动、DTS、内核补丁与真机证据在 `kernel/sensors/`（`patches/`、`reports/`、`drafts/`、`pitfalls/`），不在本主题。
 - **实际部署文件**：`distro/packaging/elden-userland/`（`files/`、`hooks/`、`build/`、`extra/`）与 `distro/rootfs/`、`distro/mobian/`，不在本主题。
 - **容器/安卓侧**：`droidloom/`（Android sensors HAL）、`waydroid/`（容器 sensors UDP），不在本主题。
-- **`phosh/` 侧**：phosh 旋转/Claim 生命周期代码、phosh 上游草稿（`phosh/drafts/iio-sensor-proxy-upstream-20261224/`、`phosh/drafts/libssc-upstream-20261224/`）与 `phosh/reports/` 其它文件由 phosh 主题管理。
+- **`phosh/` 侧**：phosh 旋转/Claim 生命周期代码与 `phosh/reports/` 其它文件由 phosh 主题管理；本主题两份上游草稿已归位 `sensors-userspace/drafts/`（`iio-sensor-proxy-upstream-20261224/`、`libssc-upstream-20261224/`）。
 
 ## 目录
 

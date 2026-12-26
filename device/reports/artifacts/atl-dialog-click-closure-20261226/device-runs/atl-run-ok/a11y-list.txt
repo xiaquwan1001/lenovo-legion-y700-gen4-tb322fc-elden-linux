@@ -1,0 +1,41 @@
+0|android-translation-layer|application|android-translation-layer|-|-
+1|android-translation-layer|window|Accelerrace|window.close,window.minimize,window.toggle-maximized,default.activate|0,0,960,540
+1|android-translation-layer|window|asafonov.org|window.close,default.activate|0,0,213,112
+2|android-translation-layer|generic||-|0,0,213,73
+2|android-translation-layer|group||-|0,0,213,39
+3|android-translation-layer|generic||-|0,0,205,30
+4|android-translation-layer|generic||-|0,0,205,30
+5|android-translation-layer|generic||-|0,0,0,30
+5|android-translation-layer|label|asafonov.org|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,119,18
+5|android-translation-layer|generic||-|0,0,37,30
+6|android-translation-layer|group||-|0,0,36,30
+7|android-translation-layer|button|Close|Click|0,0,36,30
+3|android-translation-layer|label|Game over. Start again?|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,213,18
+3|android-translation-layer|list||list.unselect-all,list.select-all|0,0,213,0
+3|android-translation-layer|generic||-|0,0,213,26
+3|android-translation-layer|generic||-|0,0,213,26
+4|android-translation-layer|button|Cancel|Click|0,0,213,26
+5|android-translation-layer|generic||-|0,0,211,24
+6|android-translation-layer|label|Cancel|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,49,24
+4|android-translation-layer|button|OK|Click|0,0,213,26
+5|android-translation-layer|generic||-|0,0,211,24
+6|android-translation-layer|label|OK|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,22,24
+2|android-translation-layer|group||-|0,0,960,493
+2|android-translation-layer|group||-|0,0,960,47
+3|android-translation-layer|generic||-|0,0,948,46
+4|android-translation-layer|generic||-|0,0,948,46
+5|android-translation-layer|generic||-|0,0,36,46
+5|android-translation-layer|label|Accelerrace|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,112,18
+5|android-translation-layer|generic||-|0,0,42,46
+6|android-translation-layer|group||-|0,0,41,46
+7|android-translation-layer|button|Close|Click|0,0,41,46
+6|android-translation-layer|button||Click|0,0,36,34
+3|android-translation-layer|tab panel||-|0,0,960,493
+4|android-translation-layer|generic||-|0,0,960,493
+5|android-translation-layer|generic||-|0,0,960,493
+6|android-translation-layer|generic||-|0,0,0,0
+7|android-translation-layer|generic||-|0,0,0,0
+8|android-translation-layer|generic||-|0,0,960,493
+9|android-translation-layer|generic||-|0,0,960,493
+10|android-translation-layer|generic||-|0,0,960,493
+10|android-translation-layer|text box||clipboard.copy,selection.delete,text.clear,clipboard.paste,misc.insert-emoji,clipboard.cut,menu.popup,selection.select-all|0,0,0,0

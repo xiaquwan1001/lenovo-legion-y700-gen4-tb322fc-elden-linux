@@ -103,7 +103,7 @@ python3 upstream/scripts/upstream-retire-check.py --selftest   # 纯离线
 
 ## 清单字段约束
 
-- `id` 唯一且匹配 `[a-z0-9][a-z0-9._-]*`；`topic ∈ kernel/phosh/ime/atl/droidloom/waydroid/gaming/device`；
+- `id` 唯一且匹配 `[a-z0-9][a-z0-9._-]*`；`topic ∈ kernel/phosh/ime/atl/droidloom/waydroid/gaming/device/sensors-userspace/integrity/android/distro/uefi/forensic/hostnet`（按仓库主题目录；顶层 `Android/` 写作 `android`）；
   `provider ∈ gitlab/github/lore/debian/manual`；`state ∈ watch/upstream-pending/temporary/device-only/retired`。
 - `state=temporary` 必须同时有 `retire_when`（可机检条件，如 `phosh>=0.60`）与 `review_after`（`YYYY-MM-DD`）。
 - `watch_refs` 逗号分隔 `issue#`/`mr!`/`commit:`/`release:`/`branch:`（lore 行用 `mid:<message-id>`）；

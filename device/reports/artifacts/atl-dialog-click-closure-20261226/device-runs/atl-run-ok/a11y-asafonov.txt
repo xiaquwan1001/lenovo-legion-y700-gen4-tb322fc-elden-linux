@@ -1,0 +1,2 @@
+1|android-translation-layer|window|asafonov.org|window.close,default.activate|0,0,213,112
+5|android-translation-layer|label|asafonov.org|clipboard.copy,selection.delete,clipboard.paste,link.open,clipboard.cut,link.copy,menu.popup,selection.select-all|0,0,119,18

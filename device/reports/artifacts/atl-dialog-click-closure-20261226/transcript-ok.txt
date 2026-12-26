@@ -1,0 +1,59 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-none'
+=== dialog_up_after_secs=13
+=== act ok (--name OK --role button --index 0)
+node: app=android-translation-layer role=button name=OK actions=Click extents=0,0,213,26 path=/com/example/demo_application/a11y/8fe685d1_e617_41dd_8b8a_9ba982ccd9e3
+applied: DoAction(0) -> true
+
+Session terminated, killing shell... ...killed.
+=== meta ===
+tag=ok
+jar_sha_at_run=0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503
+apk_sha_at_run=fe705a1599e6ce0c86f6a288bc361c9ffb3f6885dcfcc0baacca1921fe7a5a9e
+date_start=2026-12-26T08:10:05Z
+weston_wait_loops=1
+dialog_up_after_secs=13
+a11y_list_rc=0
+a11y_actions_rc=0
+act_rc=0
+second_dialog_after_secs=13
+second_dialog_count=2
+date_end=2026-12-26T08:10:40Z
+=== marker counts ===
+onJsConfirm=1
+making an AlertDialog=2
+setPositiveButton called=2
+setNegativeButton called=2
+setOnDismissListener=0
+showing the Dialog=2
+onCreate - Dialog=2
+timed out waiting for the JsResult=0
+dismissing the Dialog=2
+NoSuchMethodError=0
+JNI DETECTED ERROR=0
+Fatal signal=0
+SIGABRT=0
+SIGSEGV=0
+=== key lines (numbered) ===
+110:I/Activity(408578): - onCreate - yay!
+119:making an AlertDialog$Builder as we speak, my word!
+131:W/PackageParser(408578): 	at org.asafonov.accelerace.MyWebChromeClient.onJsConfirm(MyWebChromeClient.java:44)
+134:AlertDialog.Builder setMessage called with: 'Game over. Start again?'
+135:AlertDialog setMessage called with: 'Game over. Start again?'
+136:AlertDialog.Builder setPositiveButton called with text: 'OK'
+137:AlertDialog.Builder setNegativeButton called with text: 'Cancel'
+138:showing the Dialog android.app.AlertDialog@64c0e7b
+139:- onCreate - Dialog!
+140:dismissing the Dialog android.app.AlertDialog@64c0e7b
+141:dismissing the Dialog android.app.AlertDialog@64c0e7b
+142:making an AlertDialog$Builder as we speak, my word!
+144:AlertDialog.Builder setMessage called with: 'Game over. Start again?'
+145:AlertDialog setMessage called with: 'Game over. Start again?'
+146:AlertDialog.Builder setPositiveButton called with text: 'OK'
+147:AlertDialog.Builder setNegativeButton called with text: 'Cancel'
+148:showing the Dialog android.app.AlertDialog@8edd498
+149:- onCreate - Dialog!
+=== key lines tail ===

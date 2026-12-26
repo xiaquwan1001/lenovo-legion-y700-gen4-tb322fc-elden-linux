@@ -25,9 +25,10 @@
 
 ## 4. 未决与后续
 
-- **Limbus/AppSealing**：droidloom cell 上仍会被杀（结构性门槛）；主机侧 rootcap 套件自检全绿、待 a 槽 root 安卓目标上线后执行 R1–R4 与 U3/U4/U5 采样（需 device-lock 与回滚）。
+- **Limbus/AppSealing**：droidloom cell 上仍会被杀（结构性门槛）；a 槽原厂 ZUXOS + KernelSU 已于 2026-12-25 上机（两轮：1.118.0 无资源未登录、1.122.0+完整数据已登录），R0–R2 通过、R3 部分通过（需手工 enable 事件）、R4 快照通过但全量 dump 超 256 MiB cap 改定向 dump；ftrace 已抓到 root 扫描两轮（+5.5 s / +10.4 s，magisk/su 路径 `faccess`）。**未解**：`.sealing_reports` ErrCode 70036 在 1.122 轮消失且无 `.hkr`；R5a–R5f 单变量注入与 R6 droidloom 环境修逐项待人工裁决；GPT canonical 口径待裁。证据：`limbus/reports/limbus-rootcap-{run,complete}-20261225.md`、`limbus/reports/limbus-rootcap-route-20261225.md` §10。
 - **Steam/Proton**：平板侧原生 ARM64 Steam 起到登录界面（日志级）；Proton-CachyOS 已下载并注册为兼容工具；standalone Xwayland 绕行已验证存活；**真登录/2FA、下载游戏、Proton 启动游戏均未做**。
 - **x86 层（box64/wine/FEX）**：历史 PoC 环境已不存在；r91 选型已出，未重建。
+- **路线报告（2026-12-20 门序 G0–G10）**：G1–G7 已由 12-25 两轮上机覆盖（原厂 capex 坏件已按真实 LP extents 写回、`sys.boot_completed=1` 已取得、KSU root uid=0）；门序文档本身保留为历史口径，非现行执行单。现行执行单 = `limbus/reports/limbus-rootcap-route-20261225.md`。
 - 短期把启动器改为 standalone Xwayland + OSK 弹出入口；正式修复 = 在补齐 xcb 依赖的构建环境用 `-Dxwayland=enabled` 重建 phoc（显示链在设备主仓 / `armlinux-phosh` 处理）。
 
 ## 5. 时间线入口与证据指针

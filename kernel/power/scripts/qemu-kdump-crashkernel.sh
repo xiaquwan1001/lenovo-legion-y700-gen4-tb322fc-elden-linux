@@ -23,7 +23,7 @@
 #   - TCG 无 KVM，单轮 ≈ 35 s；`panic=-1` 让 panic 不自动重启，日志留在原地。
 set -euo pipefail
 
-ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 IMAGE=${IMAGE:-$ROOT/device/out/kernel-r99/obj/arch/arm64/boot/Image}
 SRC_INITRD=${SRC_INITRD:-$ROOT/device/out/initramfs-slim.cpio.gz}
 OUT=${OUT:-$ROOT/device/out/kdump-20261214/qemu}

@@ -1,0 +1,2 @@
+node: app=android-translation-layer role=button name=Cancel actions=Click extents=0,0,213,26 path=/com/example/demo_application/a11y/c1f3a5cb_cb26_4390_9c06_9550ba691645
+applied: DoAction(0) -> true

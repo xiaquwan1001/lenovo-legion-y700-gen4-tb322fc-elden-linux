@@ -35,7 +35,7 @@ import subprocess
 import sys
 import zlib
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 DEFAULT_BASE = os.path.join(ROOT, "uefi/reports/artifacts/uefi-posctrl-20261103/boot_b-live.img")
 
 

@@ -55,6 +55,7 @@ DTSTREE_ARM64=arch/arm64/boot/dts
 WT_ROOT=${GATE_DTBS_WT_ROOT:-${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}/active}   # 树根（默认 active/，接 tree-lease）
 WORK_ROOT=${GATE_DTBS_WORK_ROOT:-${TREE_LEASE_ROOT:-$HOME/y700-elden/kernel/cache/trees}/gate-dtbs}  # obj/日志（不是 worktree，不占 active/）
 SELFTEST_OUT=/tmp/gate-dtbs-selftest
+SELFTEST_FULL=${GATE_DTBS_SELFTEST_FULL:-0}  # 0=快速自检（只验 G1/G2 正反样本）；1=连 G3/G4 内核 make 也真跑（约 10min+）
 # tree-lease：树根 = active/ 时建树/收尾都走租约（owner=y700-elden:gate-upstream-dtbs）。
 # TTL 0 = 不自动回收：本门的树本来就是 --keep 跨轮复用的缓存；不 keep 时 cleanup 会 release。
 TREE_LEASE=${GATE_DTBS_TREE_LEASE:-$ROOT/kernel/build/scripts/tree-lease.sh}
@@ -350,6 +351,10 @@ gate_checkpatch() {
 # ---------------------------------------------------------------- G3 dt_binding_check
 
 gate_binding_check() {
+	if [ "${GATE_DTBS_IN_SELFTEST:-0}" = 1 ] && [ "$SELFTEST_FULL" != 1 ]; then
+		record G3 SKIP "self-test 快速模式：略过全量 dt_binding_check（需 --self-test 配 GATE_DTBS_SELFTEST_FULL=1）"
+		return 0
+	fi
 	if [ "${#BINDING_CHANGED[@]}" -eq 0 ]; then
 		record G3 SKIP "系列未改 Documentation/devicetree/bindings（无 binding 可检）"
 		return 0
@@ -371,6 +376,10 @@ gate_binding_check() {
 # ---------------------------------------------------------------- G4 dtbs_check
 
 gate_dtbs_check() {
+	if [ "${GATE_DTBS_IN_SELFTEST:-0}" = 1 ] && [ "$SELFTEST_FULL" != 1 ]; then
+		record G4 SKIP "self-test 快速模式：略过 dtbs_check 内核 make（需 --self-test 配 GATE_DTBS_SELFTEST_FULL=1）"
+		return 0
+	fi
 	if [ "${#DTS_CHANGED[@]}" -eq 0 ]; then
 		record G4 SKIP "系列未改 arch/*/boot/dts/**/*.dts|dtsi（无 dtb 可检）"
 		return 0
@@ -583,6 +592,7 @@ run_gate() {
 # ---------------------------------------------------------------- 自检
 
 # --self-test：正样本必须 rc=0，反样本（改坏一枚补丁）必须 rc=1。
+# 默认快速模式（只验 G1/G2，秒级）；GATE_DTBS_SELFTEST_FULL=1 才连 G3/G4 内核 make 真跑（约 10min+）。
 # 两面都真跑并落日志 —— 「门会红」这件事只有真红过一次才算验过。
 #
 # 正样本夹具（2026-12-06 修）：v10 系列投出后 patch 件按 2026-12-02 的仓库整理
@@ -610,7 +620,7 @@ self_test() {
 	[ -f "$dep" ] && args+=(--extra-binding "$dep")
 
 	say "[self-test 1/2] 正样本 $pos 期望 rc=0"
-	bash "$SELF" "$pos" "${args[@]}" >"$SELFTEST_OUT/positive.log" 2>&1 || pos_rc=$?
+	env GATE_DTBS_IN_SELFTEST=1 bash "$SELF" "$pos" "${args[@]}" >"$SELFTEST_OUT/positive.log" 2>&1 || pos_rc=$?
 	say "  实际 rc=$pos_rc（日志 $SELFTEST_OUT/positive.log）"
 
 	say "[self-test 2/2] 反样本（拷一份改坏一枚补丁的上下文行）期望 rc=1"
@@ -623,7 +633,7 @@ self_test() {
 	awk 'BEGIN{done=0} /^@@/ {inhunk=1} inhunk && !done && /^ / {print " GATE-SELFTEST-BROKEN-CONTEXT"; done=1; next} {print}' \
 		"$last" > "$last.broken" && mv "$last.broken" "$last"
 	say "   改坏: $(basename "$last")（首条上下文行 → GATE-SELFTEST-BROKEN-CONTEXT）"
-	bash "$SELF" "$broken" "${args[@]}" >"$SELFTEST_OUT/negative.log" 2>&1 || neg_rc=$?
+	env GATE_DTBS_IN_SELFTEST=1 bash "$SELF" "$broken" "${args[@]}" >"$SELFTEST_OUT/negative.log" 2>&1 || neg_rc=$?
 	say "   实际 rc=$neg_rc（日志 $SELFTEST_OUT/negative.log）"
 
 	hr

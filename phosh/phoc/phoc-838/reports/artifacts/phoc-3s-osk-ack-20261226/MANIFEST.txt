@@ -1,0 +1,37 @@
+D2 · phoc !838「带 stevia OSK 旋转 3 s Timeout」归属定位 — 证据清单（2026-12-26）
+
+设备：TB322FC / root@192.168.7.1，Linux b 槽，boot_id 91517fe6-5c08-4653-9cf1-d60557d338dd
+在役（as-found，未替换）：/usr/bin/phoc = 0f2b6bd8…（stock 0.59.0-1，1775992 B）
+                          /usr/bin/phosh-osk-stevia = 13b74d18…（992640 B，非包原件，遗留件）
+运行时间窗：2026-12-26 15:47:15 – 15:58（+08:00）
+
+归档口径：本目录只放 .txt/.png（.gitignore:188-210）；完整 72 649 B 的
+stevia WAYLAND_DEBUG=client 原始日志与截图原件在
+device/out/t136-phoc-3s-osk-ack-20261226/{data,logs}（不入库），sha 见下。
+
+---- 脚本（本目录 scripts/，复跑用）----
+run.sh（宿主编排，自锁 device-lock）、d2-state.sh、d2-seq.sh、d2-foot-open.sh、
+d2-stevia-probe-on.sh、d2-stevia-probe-off.sh、d2-restore.sh、d2-probe.sh、d2-probe2.sh、
+analyze_d2.py.txt（WAYLAND_DEBUG 逐转表：configure/ack_configure/attach/commit；
+因 .gitignore 白名单不收 *.py，归档时改名 .py.txt，原件在 device/out/…/probe/analyze_d2.py）。
+
+---- 本目录文件 sha256 ----
+fd872b865000dfd7794fe5cfc6aae92d03aad9a57a8c33a8d7a71d2b060ca9a7  data/e1-stock/journal.txt
+dac9a82f376f5007cf88e70b73c4c35e38d9ca419acab6942a2936c714e2ac49  data/e1-stock/seq.txt
+63436011cd70069dc9648874c8472cba736740382de1fb4871d7de53ccb595a5  data/e2-stevia/attribution.txt
+a850464e0c1ae48d31a56989d46cea1e861463c9c6d744b0fcbf42876ca35e16  data/e2-stevia/journal.txt
+b6a731de74eb53637d9d66ee1f38fd699fdff0169f44e96b1db71def7a86855c  data/e2-stevia/seq.txt
+af673d06121143248e605b7f2be8cd32a9137fbac7af38eeb565dc4179851603  data/e2-stevia/wayland-trace-excerpt.txt
+f7f348deb487d4827c8e5e8fd38ec3886cba5b5f7198b9a40587ac6ba89e8426  logs/boot-phoc-timeouts.txt
+370015e87c77c3ad5147e5749936ad1689eab47831bdce4437300172092ff38e  logs/final-verify.txt
+a3d317db2da85cc6377a306c03da5fb2d7c2a428219e8b579bac7a36ddc212e9  logs/post-restore.txt
+f605180147976a84e6b773d3cbec3b2c1e5dc610d756cfbc5d8618fcbbdc4a79  logs/pre-state.txt
+62028de290021147bb4e2250548be073431b56702887e26ce7d4066e09bb0323  logs/probe.txt
+060d01918b10a87be84accb4dfc878eb08002ec99e2247b43d3cc6d284f803e9  logs/run.txt
+fe0eda5ea787a341e9fcec3ff3e6b93f661bee898bebca332a3a7008500263ed  screens/as-found-desktop.png
+2bbeeff7533ef972ae6a09c9227589f4640e9ff544e35acaa23eeae63b092601  screens/e1-foot-osk-open.png
+---- 不入库原件 sha256（device/out/…）----
+6d71ca64c4d25e59edb624297dcb940cd4dd920e9d3edc212a6e156becada372  data/e2-stevia/stevia-wayland-debug.log (72 649 B)
+---- 归档时在役件 sha256 ----
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /usr/bin/phoc (1 775 992 B)
+13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /usr/bin/phosh-osk-stevia (992 640 B)

@@ -1,0 +1,22 @@
+arm=ok
+dialog_up_after_secs=21
+--- counts (clean log)
+  showing the Dialog                            2
+  making an AlertDialog$Builder                 2
+  setOnDismissListener                          2
+  dismissing the Dialog                         2
+  timed out waiting for the JsResult            0
+  NoSuchMethodError                             0
+  JNI DETECTED ERROR                            0
+  Fatal signal                                  0
+  SIGABRT                                       0
+  SIGSEGV                                       0
+--- timeline (grep -n)
+130:making an AlertDialog$Builder as we speak, my word!
+149:AlertDialog.Builder setOnDismissListener called
+150:showing the Dialog android.app.AlertDialog@54578a4
+154:dismissing the Dialog android.app.AlertDialog@54578a4
+155:dismissing the Dialog android.app.AlertDialog@54578a4
+156:making an AlertDialog$Builder as we speak, my word!
+162:AlertDialog.Builder setOnDismissListener called
+163:showing the Dialog android.app.AlertDialog@c2e860d

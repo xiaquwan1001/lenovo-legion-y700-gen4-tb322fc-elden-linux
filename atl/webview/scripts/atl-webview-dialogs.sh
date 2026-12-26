@@ -1039,7 +1039,7 @@ self_test() {
 
   # --- P2-1 环境门：raw/atl.log 存在但 sandbox.out 未到窗口阶段 / 归因不明 ⇒ rc=2，不得产出 FAIL verdict ---
   local gate="$tmp/sbgate"
-  mkdir -p "$gate/atl/scripts" "$gate/bin" "$gate/out" \
+  mkdir -p "$gate/atl/scripts" "$gate/atl/runtime/scripts" "$gate/bin" "$gate/out" \
     "$gate/out/prefix/lib/x86_64-linux-gnu/java/dex/android_translation_layer"
   printf '#!/bin/sh\nexit 0\n' > "$gate/bin/vscreen" && chmod +x "$gate/bin/vscreen"
   printf 'x\n' > "$gate/out/atl-dialog-probe.apk"

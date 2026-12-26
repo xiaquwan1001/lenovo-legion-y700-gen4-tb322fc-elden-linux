@@ -367,7 +367,7 @@ sec "F. 设备逐字比对"
 #     （例：`/etc/conf.d/greetd` 在 systemd 的 EnvironmentFile 里不能带 `export`）。
 #   - openrc 专属路径（`/etc/init.d`、`/etc/local.d`）在 systemd 根上不存在是**预期**，不是漂移。
 #   ⇒ 期望表 = MANIFEST 文本行 + 渲染单元；每条的期望 sha 优先取 overlay 同名文件。
-is_openrc_only() { case "$1" in /etc/init.d/*|/etc/local.d/*) return 0 ;; *) return 1 ;; esac; }
+is_openrc_only() { case "$1" in "/etc/init.d/"*|"/etc/local.d/"*) return 0 ;; *) return 1 ;; esac; }
 
 probe_profile() {   # → systemd | openrc
   case "${ROOT_PROFILE:-}" in systemd|openrc) echo "$ROOT_PROFILE"; return 0 ;; esac
@@ -506,21 +506,9 @@ else
   warn "设备不可达（$SSH_TARGET 或 LOCAL_ROOT），跳过 F"
 fi
 
-# ---------------------------------------------------------------- G. 第 4 处真源
-sec "G. rootfs/build-rootfs.sh 白名单 ⊆ MANIFEST（防第 4 处漂移）"
-list=$(awk '/^for s in /{flag=1} flag{sub(/\\$/,""); printf "%s ", $0} /do$/{if(flag){exit}}' \
-         "$REPO/rootfs/debian/build-rootfs.sh" 2>/dev/null | sed 's/^for s in //; s/ do$//')
-if [ -z "$list" ]; then
-  warn "未能解析 build-rootfs.sh 的 helper 白名单（脚本结构变了？）"
-else
-  miss=0
-  for f in $(echo "$list" | tr ';' ' '); do
-    case "$f" in do|""|for) continue ;; esac
-    grep -qP "\t/\S*/\Q$f\E\t|/\Q$f\E\t" "$HERE/MANIFEST.tsv" \
-      || { warn "白名单项 $f 不在 MANIFEST"; miss=$((miss + 1)); }
-  done
-  [ "$miss" = 0 ] && ok "白名单 $(echo "$list" | wc -w) 项全部在 MANIFEST 中"
-fi
+# ---------------------------------------------------------------- G. (已退役)
+# 旧「build-rootfs.sh helper 白名单 ⊆ MANIFEST」聚合段随 build-rootfs.sh 重构失效（原 for s in 列表已不存在）；
+# 2026-12-26 按收尾裁决删除，改由 distro/scripts/check-init.sh / test-init-preflight.sh / rootfs-image-check.py 等主题内小门禁承担。
 
 # ---------------------------------------------------------------- I. 未登记单元
 sec "I. 未登记单元（sync-from-device --list-uncovered --check）"

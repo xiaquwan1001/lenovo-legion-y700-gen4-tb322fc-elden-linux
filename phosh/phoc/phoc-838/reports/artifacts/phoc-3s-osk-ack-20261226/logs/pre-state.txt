@@ -1,0 +1,89 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3568818）
+put: /tmp/d2-probe.sh sha=8fddae54c046d3965e21bd4f8af88a2c50778437588dc2df19837e51310cc9bd size=2437
+[lock] acquired（1 pid=3568888）
+== tag=pre date=2026-12-26 15:47:15 kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb uptime=14142.35
+== phoc
+sha_phoc=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+size_phoc=1775992
+sha_dpkgdist=
+divert_phoc=0
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,
+opt059=absent
+gschema_sha=5bbd6e52b3574ac208983accec050c636ba3bd84e737ef21b84d2116efeaae7b
+gschema_compiled_sha=7dbf4e55f94d5ccb5bb346b6db7e102bb0a5cc497daf760ace2b06bbfff432b7
+session_user_sha=015fbb3ba59619bbc40968464c380f2a27119a878b589045038c36331d98abf9
+== services/processes
+greetd=active
+failed=0
+proc_phoc=1
+proc_phosh=1
+proc_foot=1
+proc_squeekboard=0
+proc_stevia=0
+proc_wvkbd=0
+== ps all (comm,pid) filtered
+ 144635 phoc  144844 phosh  145392 phosh-osk-stevi  145409 phosh-antispam  145691 foot 
+== journal counters (this boot, _COMM=phoc)
+to=0
+asrt=0
+crit=0
+boots=44
+== boot/prio (first/last 3 boots)
+ -2 9adb4b170f294d3693dfcac1f387c57f Sat 2026-12-26 11:12:56 CST Sat 2026-12-26 11:43:38 CST
+ -1 094d00bcf2cf416da6f0f14bca17632b Sat 2026-12-26 11:43:21 CST Sat 2026-12-26 11:49:48 CST
+  0 91517fe65c0846539cf1d60557d338dd Sat 2026-12-26 11:48:17 CST Sat 2026-12-26 15:47:15 CST
+== packages
+libphosh-0.45-0:arm64 0.59.0-1+b1
+libpms-1.0-0 0.59.0-1
+libpms-1.0-common 0.59.0-1
+mobian-phosh 0.5.6
+mobian-phosh-base 0.5.6
+mobian-phosh-extras 0.5.6
+mobian-phosh-phone 0.5.6
+mobian-tweaks-phosh 0.6.1
+pfs-common 0.2.1-1
+pfs-utils 0.2.1-1
+phoc 0.59.0-1
+phosh 0.59.0-1+b1
+phosh-antispam 3.5-1+b2
+phosh-common 0.59.0-1
+phosh-core 57.1
+phosh-full 57.1
+phosh-games 57.1
+phosh-mobile-settings 0.59.0-1
+phosh-mobile-tweaks 0.59.0-1
+phosh-osk-stevia 0.59.0-1
+phosh-osk-stevia-common 0.59.0-1
+phosh-osk-stevia-uim 0.59.0-1
+phosh-phone 57.1
+phosh-pim 57.1
+phosh-plugins 0.59.0-1+b1
+phosh-tablet 57.1
+phosh-tour 0.59.0-1
+phosh-wallpapers 0.55.0-1
+plymouth-theme-phosh 0.55.0-1
+sound-theme-phosh 0.55.0-1
+squeekboard 1.43.1-3
+xdg-desktop-portal-phosh 0.59.0-1
+== session user script tail
+mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null || true
+chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null || true
+
+exec /usr/bin/phosh-session
+== transform
+DSI-1 "(null) (null) (DSI-1)"
+    1904x3040 px, 165.000000 Hz (preferred)
+    1904x3040 px, 144.000000 Hz
+    1904x3040 px, 120.000000 Hz
+    1904x3040 px, 90.000000 Hz
+    1904x3040 px, 60.000000 Hz
+    1904x3040 px, 40.000000 Hz
+    1904x3040 px, 30.000000 Hz
+    1904x3040 px, 24.000000 Hz
+== /tmp leftovers
+ls: 无法访问 '/tmp/r126*': 没有那个文件或目录
+ls: 无法访问 '/root/r126*': 没有那个文件或目录
+ls: 无法访问 '/root/d2*': 没有那个文件或目录
+/tmp/d2-probe.sh
+== end

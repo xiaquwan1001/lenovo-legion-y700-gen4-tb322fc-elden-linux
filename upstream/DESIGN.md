@@ -61,7 +61,7 @@ source_commit: 472974ecc6
 | 列 | 含义 | 例 |
 |---|---|---|
 | `id` | 唯一 slug（`[a-z0-9][a-z0-9._-]*`） | `phosh-app-grid-first-scroll` |
-| `topic` | 目录/topic：`kernel|phosh|ime|atl|droidloom|waydroid|gaming|device` | `phosh` |
+| `topic` | 目录/topic：仓库主题目录（`kernel|phosh|ime|atl|droidloom|waydroid|gaming|device|sensors-userspace|integrity|android|distro|uefi|forensic|hostnet`；顶层 `Android/` 写作 `android`） | `phosh` |
 | `component` | 组件名 | `phosh` / `phoc` / `pms` / `stevia` / `gtk` / `mesa` / `linux` |
 | `local_baseline` | 本仓/设备基线（tag/版本/commit） | `v0.59.0` / `0.59.0-1+b1` |
 | `provider` | `gitlab|github|lore|debian|manual` | `gitlab` |

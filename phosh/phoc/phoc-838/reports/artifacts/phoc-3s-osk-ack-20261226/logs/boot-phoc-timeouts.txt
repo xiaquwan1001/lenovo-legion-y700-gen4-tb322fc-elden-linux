@@ -1,0 +1,42 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3712195）
+12月 26 13:08:29.619527 elden phoc[136919]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 13:08:35.378662 elden phoc[137406]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 13:09:09.576046 elden phoc[143782]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 13:09:15.367432 elden phoc[144241]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 13:09:21.148852 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 14:46:35.505054 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 14:47:59.501084 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:37:16.480787 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:49:31.088943 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:02.329174 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:06.349689 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:09.356213 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending
+12月 26 15:52:09.877878 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:13.407327 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:13.759636 elden phoc[144635]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 26 15:52:16.922905 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:19.925883 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending
+12月 26 15:52:20.452515 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:20.874153 elden phoc[144635]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 26 15:52:24.009476 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:27.538201 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:31.055757 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:34.059305 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending
+12月 26 15:52:34.572038 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:38.105371 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:52:38.553351 elden phoc[144635]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 26 15:52:41.625327 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:53:52.805594 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:53:55.811134 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending
+12月 26 15:53:56.323752 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:53:59.857324 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:54:00.292640 elden phoc[144635]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 26 15:54:03.377429 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:54:06.380921 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending
+12月 26 15:54:06.902662 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:54:10.433317 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:54:10.844355 elden phoc[144635]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 26 15:54:13.954690 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:57:50.330753 elden phoc[144635]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 26 15:57:53.332182 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending

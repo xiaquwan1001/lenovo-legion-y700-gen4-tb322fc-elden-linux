@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""analyze_d2.py — per-rotation view of the stevia WAYLAND_DEBUG=client trace.
+
+Input:  data/e2-stevia/stevia-wayland-debug.log (WAYLAND_DEBUG=client of the osk
+        layer surface, UTC timestamps), data/e2-stevia/seq.log (rotation times,
+        local +08:00 epoch seconds), data/e2-stevia/journal.txt (phoc lines).
+Output: per-rotation configure / ack_configure / wl_surface.commit table and the
+        attribution verdict (did a commit follow the last ack?).
+
+Usage: analyze_d2.py <data-dir>
+"""
+import re
+import sys
+import datetime
+
+LAYER = "zwlr_layer_surface_v1#53"
+SURF = "wl_surface#49"
+
+ts_re = re.compile(r"^\[(\d\d:\d\d:\d\d\.\d+)\]")
+cfg_re = re.compile(re.escape(LAYER) + r"\.configure\((\d+), (\d+), (\d+)\)")
+ack_re = re.compile(re.escape(LAYER) + r"\.ack_configure\((\d+)\)")
+cbuf_re = re.compile(r"create_buffer\(new id wl_buffer#(\d+), \d+, (\d+), (\d+),")
+attach_re = re.compile(re.escape(SURF) + r"\.attach\(wl_buffer#(\d+)")
+commit_re = re.compile(re.escape(SURF) + r"\.commit\(\)")
+
+
+def parse_trace(path):
+    events = []  # (utc_seconds, kind, payload)
+    bufs = {}
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            m = ts_re.match(line)
+            if not m:
+                continue
+            hh, mm, ss = m.group(1).split(":")
+            t = int(hh) * 3600 + int(mm) * 60 + float(ss)
+            m = cfg_re.search(line)
+            if m:
+                events.append((t, "configure", (int(m.group(1)), int(m.group(2)), int(m.group(3)))))
+                continue
+            m = ack_re.search(line)
+            if m:
+                events.append((t, "ack", int(m.group(1))))
+                continue
+            m = cbuf_re.search(line)
+            if m:
+                bufs[int(m.group(1))] = (int(m.group(2)), int(m.group(3)))
+                continue
+            m = attach_re.search(line)
+            if m:
+                events.append((t, "attach", bufs.get(int(m.group(1)), (-1, -1))))
+                continue
+            m = commit_re.search(line)
+            if m:
+                events.append((t, "commit", None))
+                continue
+    return events
+
+
+def parse_seq(path):
+    rots = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            m = re.match(r"rot=(\d+) prev=(\S+) to=(\S+) rc=(\d+) t=(\d+\.\d+)", line)
+            if m:
+                rots.append((int(m.group(1)), m.group(2), m.group(3),
+                             int(m.group(4)), float(m.group(5))))
+    return rots
+
+
+def main():
+    d = sys.argv[1].rstrip("/")
+    events = parse_trace(f"{d}/stevia-wayland-debug.log")
+    rots = parse_seq(f"{d}/seq.log")
+    journal = open(f"{d}/journal.txt", encoding="utf-8", errors="replace").read()
+
+    # sequential epoch -> log time-of-day: WAYLAND_DEBUG prints UTC seconds-of-day
+    # (device local time is UTC+8, but epoch%86400 is already the UTC time-of-day)
+    def utc_of(epoch):
+        return epoch % 86400
+
+    print("== rotation table (stevia osk layer surface: connect -> ack -> commit) ==")
+    for idx, prev, to, rc, epoch in rots:
+        t0 = utc_of(epoch)
+        t1 = t0 + 3.4
+        seg = [e for e in events if t0 - 0.5 <= e[0] <= t1]
+        for later in rots:
+            if later[0] == idx + 1:
+                t1 = utc_of(later[4])
+                seg = [e for e in events if t0 - 0.5 <= e[0] < t1]
+        cfgs = [e for e in seg if e[1] == "configure"]
+        acks = [e for e in seg if e[1] == "ack"]
+        commits = [e for e in seg if e[1] == "commit"]
+        attaches = [e for e in seg if e[1] == "attach"]
+        # first commit after the last ack
+        tail_commit = None
+        if acks:
+            last_ack_t = acks[-1][0]
+            for e in seg:
+                if e[1] == "commit" and e[0] > last_ack_t:
+                    tail_commit = e[0]
+                    break
+        print(f"rot#{idx} {prev}->{to} rc={rc} start_utc={t0:.3f}")
+        for e in seg:
+            if e[1] == "configure":
+                print(f"   configure {e[2][0]:>3d} {e[2][1]}x{e[2][2]}  t={e[0]:.6f}")
+            elif e[1] == "ack":
+                print(f"   ack_configure {e[2]:>3d}  t={e[0]:.6f}")
+            elif e[1] == "attach":
+                print(f"   attach buffer {e[2][0]}x{e[2][1]}  t={e[0]:.6f}")
+            elif e[1] == "commit":
+                print(f"   wl_surface.commit  t={e[0]:.6f}")
+        if len(acks) >= 2:
+            delta = (tail_commit - acks[-1][0]) if tail_commit else None
+            print(f"   -> configures={len(cfgs)} acks={len(acks)} commits={len(commits)} "
+                  f"commit_after_last_ack={'%.3fs' % delta if delta is not None else 'NONE (within window)'}")
+        elif cfgs:
+            print(f"   -> configures={len(cfgs)} acks={len(acks)} commits={len(commits)} (single configure)")
+        else:
+            print("   -> no layer configure (logical size unchanged)")
+        print()
+
+    print("== phoc journal (this window) ==")
+    for line in journal.splitlines():
+        if "phoc[" in line and ("Timeout" in line or "assertion" in line):
+            print(line)
+
+    print()
+    print("== summary ==")
+    failed = []
+    for idx, prev, to, rc, epoch in rots:
+        pass
+    print("see table above; 3s timeouts are counted by phoc (journal) and correlated above")
+
+
+if __name__ == "__main__":
+    main()

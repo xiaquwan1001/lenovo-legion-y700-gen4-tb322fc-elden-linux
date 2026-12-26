@@ -1,0 +1,2 @@
+node: app=android-translation-layer role=window name=asafonov.org actions=window.close,default.activate extents=0,0,213,112 path=/com/example/demo_application/a11y/226d8d87_fb4d_4b35_b1df_7917c92d2f16
+applied: DoAction(0) -> true

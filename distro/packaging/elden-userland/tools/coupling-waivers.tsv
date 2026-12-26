@@ -21,11 +21,11 @@
 path_regex	kind	stage	reason
 # ---- openrc-enable.sh：整个脚本就是 Alpine OpenRC 的开关，进 Debian 根毫无意义（已 skip） ----
 packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:25	all	skip	BRINGUP=/etc/local.d/... 是该脚本写 boot 钩子的目标路径；脚本已被 debian-exclude.tsv 排除，不进 Debian 根
-packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:39	locald	skip	同上：mkdir /etc/local.d 只为写 Alpine 的 local 钩子；脚本不进 Debian 根
-packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:71	rc-update	skip	rc-update add sysinit：Alpine runlevel 概念，Debian 侧等价物是 systemctl --root enable（stage.sh 7/7 已做）
-packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:72	rc-update	skip	同上（boot runlevel）
-packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:73	rc-update	skip	同上（default runlevel）
-packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:93	rc-update	skip	rc-update add elden-powerlog shutdown：systemd 侧由 services.tsv 的 elden-powerlog 行（WantedBy=poweroff/reboot/halt.target）承担
+packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:43	locald	skip	同上：mkdir /etc/local.d 只为写 Alpine 的 local 钩子；脚本不进 Debian 根
+packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:75	rc-update	skip	rc-update add sysinit：Alpine runlevel 概念，Debian 侧等价物是 systemctl --root enable（stage.sh 7/7 已做）
+packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:76	rc-update	skip	同上（boot runlevel）
+packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:77	rc-update	skip	同上（default runlevel）
+packaging/elden-userland/files/usr/local/sbin/openrc-enable\.sh:97	rc-update	skip	rc-update add elden-powerlog shutdown：systemd 侧由 services.tsv 的 elden-powerlog 行（WantedBy=poweroff/reboot/halt.target）承担
 # ---- elden-powerlog.initd：openrc-run 工件，systemd 侧用 extra/elden-powerlog-mark.sh ----
 packaging/elden-userland/files/usr/local/sbin/elden-powerlog\.initd:23	rc-service	skip	rc-status 只在 OpenRC shutdown runlevel 有意义；本文件已被 debian-exclude.tsv 排除，Debian 侧等价物是 extra/usr/local/sbin/elden-powerlog-mark.sh（已带 command -v 双分支）
 # ---- 用户可见提示语（token 在引号内，不执行） ----
@@ -34,3 +34,13 @@ packaging/elden-userland/files/usr/local/sbin/bt-up\.sh:19	apk	message	同上：
 packaging/elden-userland/files/usr/local/sbin/greetd-initial-session\.sh:80	apk	message	同上：`echo "$GREETD missing (apk add greetd)"` 是错误提示，随后 exit 1
 packaging/elden-userland/files/usr/local/sbin/setup-session-greetd\.sh:40	apk	message	`echo "[session] apk add greetd greetd-phrog"` 是下一步的提示文案；真正执行在 :41（该文件已被 debian-exclude.tsv 排除）
 packaging/elden-userland/files/usr/local/sbin/setup-session-greetd\.sh:41	apk	skip	真调用 `apk add -q greetd greetd-phrog`，但本文件已被 debian-exclude.tsv 排除（Debian 侧 greetd 由 apt-list 提供），不会进 Debian 根
+
+# ---- q28-watchdog.sh：主机侧 SSH 管理脚本（不是设备侧 boot 钩子本体） ----
+packaging/elden-userland/files/usr/local/sbin/q28-watchdog\.sh:24	locald	skip	主机侧管理脚本：在设备上建 /etc/local.d 只服务于 OpenRC 侧 q28 看门狗安装；该文件已列入 debian-exclude.tsv，不进 Debian 根
+packaging/elden-userland/files/usr/local/sbin/q28-watchdog\.sh:45	locald	skip	同上：在设备侧写 /etc/local.d/elden-bringup.start（OpenRC 启动钩子），文件不进 Debian 根
+packaging/elden-userland/files/usr/local/sbin/q28-watchdog\.sh:46	locald	skip	同上（sed 改设备侧 local.d 钩子）
+packaging/elden-userland/files/usr/local/sbin/q28-watchdog\.sh:47	locald	skip	同上（grep 设备侧 local.d 钩子）
+packaging/elden-userland/files/usr/local/sbin/q28-watchdog\.sh:49	locald	skip	同上（ls/grep 设备侧 local.d 钩子）
+# ---- verify.sh：自己就是校验器，提到 /etc/local.d 是「预期跳过」逻辑/提示文案 ----
+packaging/elden-userland/tools/verify\.sh:370	locald	message	校验器自身：case 模式字符串 "/etc/local.d/"* 用来识别 OpenRC 专属路径（不是安装/调用），token 在引号内
+packaging/elden-userland/tools/verify\.sh:482	locald	message	校验器自身：ok 提示文案里的字符串（token 在引号内），不安装/调用 local.d

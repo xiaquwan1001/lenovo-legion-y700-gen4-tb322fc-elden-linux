@@ -14,7 +14,7 @@
 | 固件与产物台账 | `device/versions/firmware-manifest.tsv`、`out-artifacts.tsv`、`out-images-sha256-20261105.tsv`、`backup-manifest.tsv`、`offsite-archives.tsv` | 逐项查表，不再在文档里手抄 |
 | 构建产物身份 | `device/out/*.manifest` | 可复现指纹；`device/out/` 其余内容不入库 |
 | 内核构建缓存账 | `kernel/build/versions/cache-ledger.tsv` | `kernel/cache/` 与仓外缓存软链对账，门禁 `kernel/build/scripts/cache-audit.sh --check` |
-| 上游修复跟进台账 | `upstream/versions/upstream-watch.tsv`、`upstream-patch-baseline.tsv` | 扫描器 `upstream/scripts/upstream-watch.py` |
+| 上游修复跟进台账 | `upstream/versions/upstream-watch.tsv`、`upstream/versions/upstream-patch-baseline.tsv` | 扫描器 `upstream/scripts/upstream-watch.py` |
 | 版本账（内核） | `kernel/build/versions/vk-registry.tsv` | 唯一内核/镜像身份表；更新走 `vk-identity.py --update` |
 
 ## 2. 仓外 / 大件（不入库）

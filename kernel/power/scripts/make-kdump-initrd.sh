@@ -14,7 +14,7 @@
 #   产物：<out>/initrd-kdump.cpio.gz + .manifest（sha256/大小/来源）
 #   env：BBSRC = 取静态 busybox 的来源 cpio.gz（默认 device/out/initramfs-slim.cpio.gz）
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 OUT=${OUT:-$ROOT/device/out/kdump-20261214}
 BBSRC=${BBSRC:-$ROOT/device/out/initramfs-slim.cpio.gz}
 while [ $# -gt 0 ]; do

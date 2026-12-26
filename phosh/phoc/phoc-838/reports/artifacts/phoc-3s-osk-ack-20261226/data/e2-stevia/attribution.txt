@@ -1,0 +1,58 @@
+== rotation table (stevia osk layer surface: connect -> ack -> commit) ==
+rot#0 normal->90 rc=0 start_utc=28432.803
+   configure 189 950x244  t=28432.812923
+   ack_configure 189  t=28432.812934
+   attach buffer 3800x1072  t=28432.891918
+   wl_surface.commit  t=28432.891965
+   configure 194 950x268  t=28432.899845
+   ack_configure 194  t=28432.899857
+   -> configures=2 acks=2 commits=1 commit_after_last_ack=NONE (within window)
+
+rot#1 90->270 rc=0 start_utc=28436.320
+   -> no layer configure (logical size unchanged)
+
+rot#2 270->normal rc=0 start_utc=28439.854
+   configure 201 595x268  t=28439.867854
+   ack_configure 201  t=28439.867889
+   attach buffer 2380x1072  t=28439.886417
+   wl_surface.commit  t=28439.886562
+   configure 206 595x244  t=28439.890858
+   ack_configure 206  t=28439.890871
+   attach buffer 2380x976  t=28439.952813
+   wl_surface.commit  t=28439.952851
+   -> configures=2 acks=2 commits=2 commit_after_last_ack=0.062s
+
+rot#3 normal->270 rc=0 start_utc=28443.374
+   configure 212 950x244  t=28443.392886
+   ack_configure 212  t=28443.392900
+   attach buffer 3800x1072  t=28443.420136
+   wl_surface.commit  t=28443.420201
+   configure 217 950x268  t=28443.427569
+   ack_configure 217  t=28443.427581
+   -> configures=2 acks=2 commits=1 commit_after_last_ack=NONE (within window)
+
+rot#4 270->90 rc=0 start_utc=28446.899
+   -> no layer configure (logical size unchanged)
+
+rot#5 90->180 rc=0 start_utc=28450.430
+   configure 224 595x268  t=28450.444383
+   ack_configure 224  t=28450.444395
+   attach buffer 2380x1072  t=28450.462664
+   wl_surface.commit  t=28450.462713
+   configure 229 595x244  t=28450.467362
+   ack_configure 229  t=28450.467373
+   attach buffer 2380x976  t=28450.531229
+   wl_surface.commit  t=28450.531284
+   -> configures=2 acks=2 commits=2 commit_after_last_ack=0.064s
+
+rot#6 180->normal rc=0 start_utc=28453.951
+   -> no layer configure (logical size unchanged)
+
+== phoc journal (this window) ==
+12月 26 15:53:55.811134 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending
+12月 26 15:54:00.292640 elden phoc[144635]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 26 15:54:06.380921 elden phoc[144635]: Timeout (3000ms) expired with 1 configures pending
+12月 26 15:54:10.844355 elden phoc[144635]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+
+== summary ==
+see table above; 3s timeouts are counted by phoc (journal) and correlated above

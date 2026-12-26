@@ -1,0 +1,78 @@
+uploaded d2-*.sh -> /tmp/
+[lock] acquired（1 pid=3672822）
+tag=pre-d2
+date=2026-12-26 15:51:26
+kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=91517fe6-5c08-4653-9cf1-d60557d338dd
+uptime=14393.71
+sha_phoc=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+sha_stevia=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+size_stevia=992640
+divert_phoc=0
+divert_stevia=0
+hold_all=iio-sensor-proxy,libssc-bin,libssc2,
+opt059=absent
+gschema_sha=5bbd6e52b3574ac208983accec050c636ba3bd84e737ef21b84d2116efeaae7b
+gschema_compiled_sha=7dbf4e55f94d5ccb5bb346b6db7e102bb0a5cc497daf760ace2b06bbfff432b7
+session_user_sha=015fbb3ba59619bbc40968464c380f2a27119a878b589045038c36331d98abf9
+greetd=active
+failed=0
+phoc=1
+phosh=1
+stevia=1
+foot=1
+osk_unit=active
+osk_pid=145392
+osk_dropins=override.conf,
+to=0
+asrt=0
+crit=0
+core=0
+hc=0
+rec=0
+gres=3
+toplevels=
+transform=270,
+end
+[lock] acquired（1 pid=3674901）
+foot_before=1 foot_after=2
+toplevels=foot: foot|
+foot_pids=145691,378417,
+[lock] acquired（1 pid=3689233）
+get: /home/xuqianhui/y700-elden/device/out/t136-phoc-3s-osk-ack-20261226/data/e1-stock/seq.log sha=dac9a82f376f5007cf88e70b73c4c35e38d9ca419acab6942a2936c714e2ac49 size=765
+[lock] acquired（1 pid=3689265）
+get: /home/xuqianhui/y700-elden/device/out/t136-phoc-3s-osk-ack-20261226/data/e1-stock/journal.txt sha=fd872b865000dfd7794fe5cfc6aae92d03aad9a57a8c33a8d7a71d2b060ca9a7 size=23295
+[lock] acquired（1 pid=3695085）
+osk_unit=active
+osk_pid=382151
+env_wayland_debug=1
+env_g_messages_debug=1
+log_bytes=56415
+[lock] acquired（1 pid=3698335）
+seq_done tag=e2-stevia
+start_epoch=1798271632.797824947
+start_date=2026-12-26 15:53:52.798287970
+rot=0 prev=normal to=90 rc=0 t=1798271632.802641744
+rot=1 prev=90 to=270 rc=0 t=1798271636.320296964
+rot=2 prev=270 to=normal rc=0 t=1798271639.854121128
+rot=3 prev=normal to=270 rc=0 t=1798271643.374151100
+rot=4 prev=270 to=90 rc=0 t=1798271646.899303289
+rot=5 prev=90 to=180 rc=0 t=1798271650.430036394
+rot=6 prev=180 to=normal rc=0 t=1798271653.951270435
+end_epoch=1798271657.477257212
+end_date=2026-12-26 15:54:17.477775496
+journal_lines=109
+phoc_timeouts=2
+phoc_assertions=2
+[lock] acquired（1 pid=3698847）
+get: /home/xuqianhui/y700-elden/device/out/t136-phoc-3s-osk-ack-20261226/data/e2-stevia/stevia-wayland-debug.log sha=6d71ca64c4d25e59edb624297dcb940cd4dd920e9d3edc212a6e156becada372 size=72649
+[lock] acquired（1 pid=3698890）
+get: /home/xuqianhui/y700-elden/device/out/t136-phoc-3s-osk-ack-20261226/data/e2-stevia/seq.log sha=b6a731de74eb53637d9d66ee1f38fd699fdff0169f44e96b1db71def7a86855c size=554
+[lock] acquired（1 pid=3698922）
+get: /home/xuqianhui/y700-elden/device/out/t136-phoc-3s-osk-ack-20261226/data/e2-stevia/journal.txt sha=a850464e0c1ae48d31a56989d46cea1e861463c9c6d744b0fcbf42876ca35e16 size=13115
+[lock] acquired（1 pid=3710115）
+osk_unit=active
+osk_pid=388870
+dropins=override.conf,
+env_wayland_debug=0
+env_pos_debug=1

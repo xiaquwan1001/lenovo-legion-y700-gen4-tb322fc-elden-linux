@@ -13,7 +13,7 @@
 #
 # 退出：0=通过；1=不通过（已打印具体原因）。
 set -uo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 . "$ROOT/device/scripts/env-build.sh"
 
 # 树已由 env-build.sh 解析（默认 = kernel/general/patches/current-tree 指向的日常线树）；

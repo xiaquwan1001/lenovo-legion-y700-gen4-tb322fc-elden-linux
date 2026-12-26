@@ -92,8 +92,7 @@ bash scripts/capability-audit.sh config|bind|fw    # 单段
 # 固件面
 bash rootfs/debian/elden-firmware/build.sh --check-fw-only   # A2 固件门禁（31 条，含厂商件三态）
 bash rootfs/debian/elden-firmware/build.sh --check-fw-only SRC=<本地固件目录>   # 离线
-# 门禁
-bash scripts/check-doctor.sh
+# 门禁（聚合 check-doctor 已退役；用主题内小门禁，索引见 device/reports/local-gates-reorg-20261226.md）
 ```
 
 ## 5. 已裁决「不投入」的硬件面（勿重推）

@@ -28,6 +28,7 @@
 
 - **报告记录的未收口项**：T49 真手指验证、语音键面板点击、0.59 下 RIME schema 缺失、foot 等非文本客户端收起后回调、#436 上游争议与撤回稿、上游 osk-stub 改名 stevia 后补丁 rebase（短命资产）。
 - **上游跟进**：phoc/stevia 新版本 rebase 与补丁重打、上游反馈回帖；`stevia-formal-ime/drafts/zh-ime-pipe-selection-20261220/` 为 pipe 协议草稿（留档不投），正式方向见 `stevia-formal-ime/drafts/stevia-formal-ime-protocol-20261221/`，投递归 `armlinux-phosh`。
+- **路线 4 收口进度（2026-12-20 路线）**：N1 补丁映射（11/11 判词）与 N3 上游只读复核**已收口**（`reports/ime-osk-patch-inventory-20261220.md`、`reports/ime-osk-upstream-recheck-20261220.md`，后者裁定 `!348` 已合并、不得再投 cleanup）；pipe 协议提案已改走正式 D-Bus completer 方向，2026-12-22 在开放 `stevia#57` 发了短评 note `2973691`（`#131` 保持 closed 未碰）；**未收口**：N4 判据脚本「stock 0.59 / overlay 两态」适配、N5 `stevia#120` grab 设计笔记、真机 D-Bus 往返延迟（未上机）；证据 `stevia-formal-ime/drafts/stevia-formal-ime-protocol-20261221/NEXT-STEPS.md` §3。
 
 ## 5. 时间线入口与证据指针
 

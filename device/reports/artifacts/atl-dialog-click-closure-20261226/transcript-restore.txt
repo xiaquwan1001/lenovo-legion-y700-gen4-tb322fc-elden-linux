@@ -1,0 +1,18 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+=== before restore
+0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503  /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057  /root/atl-backup-20261226-d4/api-impl.jar
+=== after restore
+f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057  /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+-rw-r--r-- 1 1000 1000 1260625 12月22日 12:37 /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+restore_sha_ok=yes
+=== cleanup /tmp (this batch only)
+=== residue check
+-rw-r--r--  1 xuqianhui1001 xuqianhui1001 994798 12月26日 12:27 .wake-screen-probe.png
+drwxr-xr-x  4 root root   4096 12月21日 16:19 droidloom-backup-67-20261221-161901
+drwxr-xr-x  2 root root   4096 12月20日 14:34 droidloom-backup-d67-20261220-063423
+drwxr-xr-x  2 root root   4096 12月20日 14:36 droidloom-backup-d67-stage6-20261220-063601
+drwxr-xr-x  2 root root   4096 12月20日 14:33 droidloom-backup-pre-20261220-063352
+weston_n=0 atl_n=0 wl_n=0
+-rw-r--r-- 1 1000 1000 1260625 12月22日 12:37 /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+=== done

@@ -100,7 +100,7 @@
 | `rawdump` / `pstoredump` | 有（`5874088..5939623` / `5939624..5970343`） | 无 |
 | `pstoreblk` | `5970344..5972391`（`0x800000`） | `123869179..123871226`（尾段） |
 | 主/备 sha | `55c57bd7…` / `e9ffbb27…` | `3c158ad6…` / (canonical 备表) |
-| `eldenesp` | 无（`linux17` 直抵尾段；与 `device/docs/DEVICE/README` 口径差见 `Android/docs/android-device-layout.md §3.2`） | 无 |
+| `eldenesp` | 无（`linux17` 直抵尾段；与 `device/docs/DEVICE/README.md` 口径差见 `Android/docs/android-device-layout.md §3.2`） | 无 |
 
 现盘 4 个 `§2b` 期望值实算（`(last-first+1)×4096`）：
 `linux17=207232172032=0x3040000000`、`userdata=275681456128=0x402fe53000`、`super=23622320128=0x580000000`、

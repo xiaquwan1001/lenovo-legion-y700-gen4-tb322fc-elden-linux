@@ -15,7 +15,7 @@
 # Safety: if the new kernel panics, the SoC watchdog/slot returns control; a
 # failed `kexec -l` leaves the current kernel running.  First test `--load-only`.
 set -euo pipefail
-ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 . "$ROOT/device/scripts/env-build.sh"   # 树默认取 kernel/general/patches/current-tree（日常线），KDIR= 可覆盖
 KDIR=${KDIR:-$ROOT/kernel/linux}
 TAB=${TAB:-root@192.168.7.1}

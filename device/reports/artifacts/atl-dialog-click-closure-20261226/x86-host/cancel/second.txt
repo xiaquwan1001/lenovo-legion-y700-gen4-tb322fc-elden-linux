@@ -1,0 +1,2 @@
+dismissing_after_click=2
+second_dialog=no
