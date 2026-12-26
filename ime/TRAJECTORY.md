@@ -27,10 +27,10 @@
 ## 4. 未决与后续
 
 - **报告记录的未收口项**：T49 真手指验证、语音键面板点击、0.59 下 RIME schema 缺失、foot 等非文本客户端收起后回调、#436 上游争议与撤回稿、上游 osk-stub 改名 stevia 后补丁 rebase（短命资产）。
-- **上游跟进**：phoc/stevia 新版本 rebase 与补丁重打、上游反馈回帖；`patches-userland/zh-ime-pipe-selection-20261220/` 为 pipe 协议草稿，投递归 `armlinux-phosh`。
+- **上游跟进**：phoc/stevia 新版本 rebase 与补丁重打、上游反馈回帖；`stevia-formal-ime/drafts/zh-ime-pipe-selection-20261220/` 为 pipe 协议草稿（留档不投），正式方向见 `stevia-formal-ime/drafts/stevia-formal-ime-protocol-20261221/`，投递归 `armlinux-phosh`。
 
 ## 5. 时间线入口与证据指针
 
 - 完整提交史：`git log --reverse --date=short --pretty='%h %ad %s'`；文件级改动：`git log --reverse --stat`。
 - 迁移 provenance：`MIGRATION`、`README`（tag 名用 `git log -3 -- ime/MIGRATION.md` 复核）。
-- 报告与补丁：`reports/`、`patches-userland/` 各 README/BUILD；源仓证据在源仓 `reports/`、`TASKS/`、`PITFALLS/`（溯源用 `git log -3 -- ime/MIGRATION.md` 复核）。
+- 报告与补丁：`zh-ime/{patches,reports,scripts}`、`phoc-ime/{patches,drafts,reports}`、`stevia-formal-ime/{drafts,scripts,reports}` 各 README/BUILD；主题根 `reports/` `scripts/`；源仓证据在源仓（溯源用 `git log -3 -- ime/MIGRATION.md` 复核）。

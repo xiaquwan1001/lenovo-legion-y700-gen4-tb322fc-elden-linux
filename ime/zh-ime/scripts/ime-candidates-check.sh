@@ -12,14 +12,14 @@
 #         而 .service 里 Exec 没带 --disable waylandim → 拉起第二个实例（2026-11-15 实测发生）。
 #         查 owner 一律用 `busctl --user list`（走 ListNames，不激活）。）
 #
-# 用法：ime/scripts/ime-candidates-check.sh [-H ssh目标] [-q]
+# 用法：ime/zh-ime/scripts/ime-candidates-check.sh [-H ssh目标] [-q]
 #   默认 HOST=elden-root；-q 只打汇总行。exit 0 = 全部 PASS，1 = 有 FAIL。
 #   （默认目标经 device/scripts/device-ctl ssh；判据与阈值未改，只换通道 + 加设备锁）
 set -u
 HOST_SET=${HOST:+1}          # 只有显式 env HOST / -H 才算覆盖；未覆盖时走 device-ctl（只认 TAB）
 HOST="${HOST:-elden-root}"
 TAB=${TAB:-root@192.168.7.1}
-ROOT=${ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
 QUIET=0
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -109,7 +109,7 @@ sec() { printf '%s\n' "$out" | awk -v s="### $1" '$0==s{f=1;next} /^### /{f=0} f
 fails=0; passes=0; defers=0
 # 策略（2026-11-21 用户裁决）：`OSK_FIRST=1`（默认）= 优先「虚拟键盘自动弹」，
 # 把「候选窗/kimpanel/waylandim/focusd」这一路需要的项记为 DEFER（延后项），不再计 FAIL。
-# 想按旧口径（候选窗也要求）判就 `OSK_FIRST=0 ime/scripts/ime-candidates-check.sh`。
+# 想按旧口径（候选窗也要求）判就 `OSK_FIRST=0 ime/zh-ime/scripts/ime-candidates-check.sh`。
 OSK_FIRST=${OSK_FIRST:-1}
 chk_defer() { # 在 osk-first 策略下不判 FAIL 的项
   local name="$1" want="$2" got="$3"

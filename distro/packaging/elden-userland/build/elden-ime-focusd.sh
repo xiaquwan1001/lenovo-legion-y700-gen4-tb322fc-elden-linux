@@ -12,7 +12,7 @@ set -euo pipefail
 . "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 parse_args "$@"
 REPO=$(repo_root)
-SRCDIR=../ime/patches/zh-ime
+SRCDIR=../ime/zh-ime/patches/zh-ime
 CHROOT_DIR=${CHROOT_DIR:-/opt/elden/arm64-sid}
 MIRROR=${MIRROR:-https://mirrors.ustc.edu.cn/debian}
 OUT=$(device_root)/out/ime-host

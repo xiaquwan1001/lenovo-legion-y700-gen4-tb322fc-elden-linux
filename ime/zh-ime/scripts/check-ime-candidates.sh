@@ -5,7 +5,7 @@
 # v4 起必须返回真词。本脚本按**会话用户身份**跑在役 `/usr/local/bin/elden-pinyin-completer`，
 # 断言「简拼必须 ≥1 个候选」+「期望词必须在候选里」（只断言出现，不断言排序：换词库后排序会变）。
 #
-# 用法：bash ime/scripts/check-ime-candidates.sh [user@host]   # 默认 root@192.168.7.1
+# 用法：bash ime/zh-ime/scripts/check-ime-candidates.sh [user@host]   # 默认 root@192.168.7.1
 #       rc=0 全过；rc=1 有断言失败；rc=2 环境不可用
 set -u
 TARGET=${1:-root@192.168.7.1}

@@ -13,7 +13,7 @@
 
 **词频**却不能用 rime 的那两份：实测 rime 预设词表缺现代常用词（`数据`/`手机`/`时间`/`实际`/`世纪`
 全是 0，`世界` 却有 84532）⇒ 带 `--freq` 时以现代词频表为准（jieba `dict.txt` 形状 `词 频次 词性`，
-与 `ime/scripts/gen-pinyin-lexicon.py --freq` 同一份数据），没给才退回 rime 权重。
+与 `ime/zh-ime/scripts/gen-pinyin-lexicon.py --freq` 同一份数据），没给才退回 rime 权重。
 
 产出：`<out>/aux/<首字母>.json`：
   {"syl": {"shouji": "shou ji", ...}, "w": {"收集": 13379, ...}}

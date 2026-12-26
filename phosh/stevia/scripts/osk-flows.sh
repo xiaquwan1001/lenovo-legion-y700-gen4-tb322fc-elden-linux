@@ -71,7 +71,7 @@ ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 
 DC=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
 PROBE=${ATSPI_PROBE:-$ROOT/phosh/ux/scripts/atspi-probe.sh}
-POPUP_PROBE=${POPUP_PROBE:-$ROOT/ime/patches/phoc-ime-popup-20261129/probe/popup-probe}
+POPUP_PROBE=${POPUP_PROBE:-$ROOT/ime/phoc-ime/patches/phoc-ime-popup-20261129/probe/popup-probe}
 TARGET_DEV=${OSK_FLOWS_TARGET:-/usr/local/bin/elden-osk-flow-target}
 TARGET_SRC=${OSK_FLOWS_TARGET_SRC:-$ROOT/distro/packaging/elden-userland/files/usr/local/bin/elden-osk-flow-target}
 STEVIA_A11Y=${STEVIA_A11Y:-auto}

@@ -78,5 +78,5 @@ cat <<EOF
 chroot : $CHROOT_DIR   (suite=$SUITE, arch=arm64, mirror=$MIRROR)
 用法   : sudo chroot $CHROOT_DIR /bin/bash
 注意   : 换 glibc 后 **动态 musl** 的 elden-ime-focusd 也要在这里重编：
-         cp -a ime/patches/zh-ime $CHROOT_DIR/root/ && chroot ... sh -c 'cd /root/zh-ime && sh build-elden-ime.sh'
+         cp -a ime/zh-ime/patches/zh-ime $CHROOT_DIR/root/ && chroot ... sh -c 'cd /root/zh-ime && sh build-elden-ime.sh'
 EOF

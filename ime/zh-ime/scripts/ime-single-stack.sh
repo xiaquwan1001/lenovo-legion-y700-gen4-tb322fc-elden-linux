@@ -16,9 +16,9 @@
 #   （`phosh-osk-stub.c:221-238`）⇒ 收到 activate 也不弹。重建根后该项是默认 false。
 #
 # 用法：
-#   ime/scripts/ime-single-stack.sh            # = --check（只读）
-#   ime/scripts/ime-single-stack.sh --apply    # 收敛成单栈（幂等；可 --rollback）
-#   ime/scripts/ime-single-stack.sh --rollback # 回到老路（fcitx5 自启 + focusd + 图钉/指示器）
+#   ime/zh-ime/scripts/ime-single-stack.sh            # = --check（只读）
+#   ime/zh-ime/scripts/ime-single-stack.sh --apply    # 收敛成单栈（幂等；可 --rollback）
+#   ime/zh-ime/scripts/ime-single-stack.sh --rollback # 回到老路（fcitx5 自启 + focusd + 图钉/指示器）
 #
 # 判据（--check 全绿 = 单栈成立）：
 #   C1 `screen-keyboard-enabled` = true            （OSK 能弹的硬前提）
@@ -39,7 +39,8 @@
 
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-. "$HERE/lib-ssh.sh"
+ROOT=$(cd "$HERE/../../.." && pwd)
+. "$ROOT/device/scripts/lib-ssh.sh"
 
 MODE=check
 case "${1:-}" in
