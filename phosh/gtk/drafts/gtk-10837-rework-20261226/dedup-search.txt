@@ -1,0 +1,36 @@
+=== issues search: entrycompletion
+  8245 opened EntryCompletion popup does not close when clicking away or focusing other widget
+  3316 opened EntryCompletion doesn't pop up correctly under sway (wayland) unless parent wind
+  1541 closed GtkEntryCompletion and GtkComboBox only show top level nodes when using GtkTreeM
+  470 opened GtkEntryCompletion with inline selection behaves oddly on cursor move after inse
+=== mrs search: entrycompletion
+  10837 opened entrycompletion: use a stable row height for the popup
+  9675 merged demos: Make build reproducible.
+  8089 opened wayland: set monitor workarea
+  6665 merged Offscreen window fixes for GIMP3
+  5956 opened entrycompletion: Increase the reference count of completion->popup_window so...
+  5078 merged Deprecate GtkEntryCompletion
+  4892 merged entrycompletion: Fix inserted-text handler
+  4502 closed gtkentrycompletion.c: Auto-hide popup window on outside clicks
+  3932 opened GtkEntryCompletion: position using gdk_window_move_to_rect()
+  3487 opened GtkEntryCompletion: position using gdk_window_move_to_rect()
+=== issues search: resize_popup
+  8610 opened GtkEntryCompletion: popup resizes in a loop when there are more than 10 matches
+  1391 closed gtk 3.24 crashes starting application
+=== mrs search: resize_popup
+  10837 opened entrycompletion: use a stable row height for the popup
+  6665 merged Offscreen window fixes for GIMP3
+  60 merged Fix filechooser dialog using non default display (gtk4)
+  59 merged Fix filechooser dialog using non default display (gtk3)
+=== issues search: GtkEntryCompletion popup
+  8610 opened GtkEntryCompletion: popup resizes in a loop when there are more than 10 matches
+  6950 closed GtkEntryCompletion popup blocks typing on macOS
+  2794 opened Wrong GtkEntryCompletion position on wayland with multi-monitor configuration
+  2440 closed Add missing accessors
+  2389 closed Style class review
+  2099 closed GtkEntryCompletion width is not the same as the entry
+  683 closed Stop using gdk_monitor_get_workarea() for calculating popup positions
+=== mrs search: GtkEntryCompletion popup
+  8089 opened wayland: set monitor workarea
+  6665 merged Offscreen window fixes for GIMP3
+  4502 closed gtkentrycompletion.c: Auto-hide popup window on outside clicks

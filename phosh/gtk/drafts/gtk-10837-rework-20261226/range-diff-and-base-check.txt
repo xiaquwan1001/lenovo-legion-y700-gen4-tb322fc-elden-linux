@@ -1,0 +1,48 @@
+== range-diff 640a0634^..640a0634 vs 9fae511e77..HEAD (content identical, only message)
+1:  640a0634a7 ! 1:  f9e07ddc77 entrycompletion: use a stable row height for the popup
+    @@ Metadata
+      ## Commit message ##
+         entrycompletion: use a stable row height for the popup
+     
+    -    `gtk_tree_view_column_cell_get_size()` reports the cell's minimum height on
+    -    some passes and its natural height on others. The value is fed into the
+    -    scrolled window's `min-content-height`, and `GtkEntry`'s size allocation
+    -    calls `_gtk_entry_completion_resize_popup()` on every frame, so whenever the
+    -    completion list has to scroll the popup keeps resizing itself: with more
+    -    than 10 matches its height alternates by one row, and the row at the bottom
+    -    appears and disappears on every frame.
+    -
+    -    Nautilus' location bar shows this as a dropdown that twitches permanently
+    -    while it is open (`Ctrl+L`, then type a prefix with more than 10 matches in
+    -    the current directory).
+    +    gtk_tree_view_column_cell_get_size() reports the cell's minimum height
+    +    on some passes and its natural height on others. The value ends up in
+    +    the scrolled window's min-content-height, and GtkEntry's size allocation
+    +    calls _gtk_entry_completion_resize_popup() on every frame, so with more
+    +    than 10 matches the popup height alternates by one row and the bottom
+    +    row keeps appearing and disappearing.
+     
+         Derive the row height from the tree view's own natural height instead,
+    -    which is stable: with 11 rows it is a constant 25 px, so `items * height`
+    -    stops changing and there is nothing left to oscillate.
+    +    which is stable (25 px with 11 rows).
+     
+    -    See: GNOME/gtk#8610
+    +    Closes #8610
+     
+      ## gtk/deprecated/gtkentrycompletion.c ##
+     @@ gtk/deprecated/gtkentrycompletion.c: _gtk_entry_completion_resize_popup (GtkEntryCompletion *completion)
+
+== diff text identity (excluding index)
+IDENTICAL (incl. index line below)
+orig:
+index 59f654aa68..18c6dc1c1f 100644
+new :
+index 59f654aa68..18c6dc1c1f 100644
+
+== apply --check on clean origin/main worktree
+rc=0 (gtk/deprecated/gtkentrycompletion.c)
+
+== base drift
+640a0634..origin/main commits = 61
+commits touching gtk/deprecated/gtkentrycompletion.c since 640a0634 = 0

@@ -1,0 +1,25 @@
+[PASS] U14 GNOME/gtk 不在拒绝名单
+[WARN] U1 落点组件名 'gtk/deprecated' 未出现在草稿正文（确认读者能看出放哪）
+[PASS] U2 动机已声明：GtkEntryCompletion 弹窗打开后每帧抖动（>10 匹配时行高在 22/26 px 间来回），修补后行高稳定不再重排
+[PASS] U3 复用了：沿用同一函数里已有的 tree_req（gtk_widget_get_preferred_size）测量，不新增状态/API
+[FAIL] U4 缺 --dedup-evidence（先跑 upstream-gate dedup：state=all、不限时间、同义词≥3、issue+MR 两边）
+[FAIL] U20 查重证据缺文件级字段（需 files_fetched=true 与 pulls[].files[]）
+[PASS] U5 非新功能，不要求先问
+[SKIP] U6 离线模式且无 --channel-evidence：通道可用性未核
+[WARN] U7 长度：42 行 > 软线 30（同仓 merged 常态很短）
+[WARN] U7 长度：2224 字符 > 软线 1200
+[PASS] U8 证据锚点：real-device
+[WARN] U9 未含 Assisted-by（该仓未强制；建议仍披露）
+[FAIL] U10 缺 Signed-off-by（DCO/提交规范硬门）
+[WARN] U10 给了 --issue 10837 但正文没有 Fixes/Closes/#10837
+[PASS] U11 单主题
+[PASS] U11 files-changed=1
+[SKIP] U12 离线模式且无 --flood-evidence：未核批量/刷屏
+[PASS] U13 该 kind 不需要回帖风格后端
+[PASS] U15 人工核对：xuqianhui
+[PASS] U16 环境已声明：libgtk-4 4.22.4 (Ubuntu 包与自建 4.22.4) 复现；4.18.5 亦复现；Wayland/Adwaita；GtkEntryCompletion 已弃用
+[PASS] U17 最小复现已声明：Nautilus Ctrl+L 输入匹配 >10 条的前缀，或 issue #8610 的 ec_repro.py（rows>=11 时 8 秒内 ~413 次 popup 高度…
+[PASS] U26 无因果归因措辞
+[PASS] U18 改动面已声明：在 _gtk_entry_completion_resize_popup 里用 tree_req.height/matches 推导稳定行高，仅在 matches>0 且 tre…
+[PASS] U19 该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）
+== gitlab/mr rc=1 (FAIL=3 WARN=5 SKIP=2) ==

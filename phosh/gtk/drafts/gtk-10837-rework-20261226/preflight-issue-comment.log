@@ -1,0 +1,22 @@
+[PASS] U14 GNOME/gtk 不在拒绝名单
+[WARN] U1 落点组件名 'issue #8610' 未出现在草稿正文（确认读者能看出放哪）
+[PASS] U2 动机已声明：纠正附件违规（patch 不走 issue）并按 GTK AI 政策补披露
+[PASS] U3 复用了：不新增内容：仅指向已有 MR !10837
+[FAIL] U4 缺 --dedup-evidence（先跑 upstream-gate dedup：state=all、不限时间、同义词≥3、issue+MR 两边）
+[PASS] U5 非新功能，不要求先问
+[SKIP] U6 离线模式且无 --channel-evidence：通道可用性未核
+[WARN] U7 长度：20 行 > 软线 12（同仓 merged 常态很短）
+[PASS] U8 证据锚点：real-device
+[WARN] U9 未含 Assisted-by（该仓未强制；建议仍披露）
+[WARN] U10 未含 Signed-off-by（GitHub 部分仓不强制，但清一下更好）
+[WARN] U10 给了 --issue 8610 但正文没有 Fixes/Closes/#8610
+[PASS] U11 单主题
+[SKIP] U12 离线模式且无 --flood-evidence：未核批量/刷屏
+[SKIP] U13 后端缺失：/home/xuqianhui/y700-elden/scripts/mail-style-audit.py
+[PASS] U15 人工核对：xuqianhui
+[PASS] U16 回帖不要求环境段（引用原线程环境即可）
+[PASS] U17 feature/回帖不强制最小复现
+[PASS] U26 无因果归因措辞
+[PASS] U19 该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）
+[PASS] U21 回帖文本 lint 通过
+== gitlab/reply rc=1 (FAIL=1 WARN=5 SKIP=3) ==

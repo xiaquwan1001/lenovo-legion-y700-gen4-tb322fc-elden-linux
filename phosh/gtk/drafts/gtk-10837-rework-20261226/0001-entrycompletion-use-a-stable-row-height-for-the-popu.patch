@@ -1,0 +1,48 @@
+From f9e07ddc772ac492bc41133743e87d2445feaae3 Mon Sep 17 00:00:00 2001
+From: xuqianhui1001 <xuqianhui1001@outlook.com>
+Date: Sat, 26 Dec 2026 09:37:45 +0800
+Subject: [PATCH] entrycompletion: use a stable row height for the popup
+
+gtk_tree_view_column_cell_get_size() reports the cell's minimum height
+on some passes and its natural height on others. The value ends up in
+the scrolled window's min-content-height, and GtkEntry's size allocation
+calls _gtk_entry_completion_resize_popup() on every frame, so with more
+than 10 matches the popup height alternates by one row and the bottom
+row keeps appearing and disappearing.
+
+Derive the row height from the tree view's own natural height instead,
+which is stable (25 px with 11 rows).
+
+Closes #8610
+---
+ gtk/deprecated/gtkentrycompletion.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/gtk/deprecated/gtkentrycompletion.c b/gtk/deprecated/gtkentrycompletion.c
+index 59f654aa68..18c6dc1c1f 100644
+--- a/gtk/deprecated/gtkentrycompletion.c
++++ b/gtk/deprecated/gtkentrycompletion.c
+@@ -1158,7 +1158,19 @@ _gtk_entry_completion_resize_popup (GtkEntryCompletion *completion)
+    * cells before calling into the cell size functions.
+    */
+   gtk_widget_get_preferred_size (completion->tree_view, &tree_req, NULL);
+-  gtk_tree_view_column_cell_get_size (completion->column, NULL, NULL, NULL, &height);
++  /* gtk_tree_view_column_cell_get_size() reports the cell's minimum height on
++   * some passes and its natural height on others. The value ends up in the
++   * scrolled window's min-content-height below, and GtkEntry's size allocation
++   * calls this function every frame, so alternating values make the popup
++   * resize itself in a loop: with more than 10 matches the popup height
++   * alternates by one row and the row at the bottom keeps appearing and
++   * disappearing. Derive a stable row height from the tree view's own natural
++   * height instead.
++   */
++  if (matches > 0 && tree_req.height > 0)
++    height = (tree_req.height + matches - 1) / matches;
++  else
++    gtk_tree_view_column_cell_get_size (completion->column, NULL, NULL, NULL, &height);
+ 
+   gtk_widget_realize (completion->tree_view);
+ 
+-- 
+2.53.0
+

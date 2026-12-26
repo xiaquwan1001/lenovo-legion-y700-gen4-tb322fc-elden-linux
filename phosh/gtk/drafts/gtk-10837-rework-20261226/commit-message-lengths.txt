@@ -1,0 +1,13 @@
+  1  54 entrycompletion: use a stable row height for the popup
+  2   0 
+  3  70 gtk_tree_view_column_cell_get_size() reports the cell's minimum height
+  4  69 on some passes and its natural height on others. The value ends up in
+  5  72 the scrolled window's min-content-height, and GtkEntry's size allocation
+  6  71 calls _gtk_entry_completion_resize_popup() on every frame, so with more
+  7  69 than 10 matches the popup height alternates by one row and the bottom
+  8  37 row keeps appearing and disappearing.
+  9   0 
+ 10  70 Derive the row height from the tree view's own natural height instead,
+ 11  37 which is stable (25 px with 11 rows).
+ 12   0 
+ 13  12 Closes #8610
