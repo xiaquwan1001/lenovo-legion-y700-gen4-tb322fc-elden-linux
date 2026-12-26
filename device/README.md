@@ -14,6 +14,8 @@
   `device-job.sh`、`trial.sh`、`iterate.sh`、`flash-b.sh`、`forensic-channel.sh`、
   `slot-switch.sh`、`slot-attr.py`、`gpt-slot-*.py`、`linux-gpt-apply.sh`、`serial-*.sh`、
   `qemu-full-chain-smoke.sh`、`device-regression.sh`、`env-build.sh`、`build-boot.sh`…）。
+  `fastboot boot` 统一入口 = `fb-boot.sh`（槽闸 `fb_boot_guard`，离线自检 `fb-boot-selftest.sh`）；
+  `device-ctl who` 会打印 active 槽与 fastboot boot 风险。
   共享库 `lib-*.sh`；子目录 `tools/`（avbtool、apk-install 等）、`probes/`、`ramoops-forensics/`。
 - `pitfalls/`：踩坑条目（`sessions/`，只追加历史档案）；查询 `device/scripts/pitfall query`，
   索引 `device/pitfalls/PITFALLS-INDEX.md`。`pitfalls.db` 为本地可重建索引，不入库。
@@ -33,4 +35,5 @@
 - 发行版根/initramfs/用户态包：`distro/`；原生 Android / GPT / 槽位 / EDL 工具：`Android/`；UEFI/GRUB/引导链：`uefi/`；
   内核构建与子系统脚本：`kernel/`；用户态桌面：`phosh/`；容器：`waydroid/` `droidloom/`；
   IME：`ime/`；游戏/输入：`gaming/` `atl/`；上游修复跟进与退役闭环：`upstream/`。
-- 设备现态判据 = `device/scripts/device-ctl who`；写分区/GPT/槽/固件前必须先备份现读。
+- 设备现态判据 = `device/scripts/device-ctl who`（含 active 槽/风险行；a=Android 时 fastboot boot 会卡 logo）；
+  写分区/GPT/槽/固件前必须先备份现读。

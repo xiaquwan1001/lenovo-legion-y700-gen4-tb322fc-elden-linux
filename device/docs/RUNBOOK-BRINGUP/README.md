@@ -278,6 +278,11 @@ fastboot reboot
 
 > ⚠️ **`fastboot boot` 跳过 flash 时会卡 logo**：stock `dtbo_a/b` 含 76 个 Android overlay，`fastboot boot` 时 ABL 会把它合并进内核 DT → 模型/面板不匹配 → 卡联想 logo 后回 fastboot。
 > 所以**要么按上面刷 blank `dtbo_b`，要么先用 `fastboot flash dtbo_b out/dtbo-dummy.img`**。
+>!
+> **2026-12-26 再确认（两系统共存）**：ABL 只合 **active 槽** 的 dtbo。a 槽 = stock Android
+> （`dtbo_a` 含原厂 overlay）⇒ active=a 时正确的 Linux 镜像也会卡 logo 回 fastboot；
+> active=b 且 dtbo_b 为假件才安全。统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh`
+> 自动查 active 槽并拒绝 a 槽启动；要保 Android 就先 `slot-switch.sh b`。
 > ⚠️ 每次 b 槽启动失败 ABL 会把 `boot_b` 的 `tries_remaining` 扣 1（`device/scripts/slot-attr.py show`）；扣到 0 则 b 被标 UNBOOTABLE。b 槽能稳定启动后跑一次 **`python3 device/scripts/slot-attr.py mark-successful b`**（把 `succ=1`/`retry=7` 写回 GPT），否则反复调试会把 b 槽试到不可启动。
 
 **失败**（回 fastboot，不是砖）→ 回退：

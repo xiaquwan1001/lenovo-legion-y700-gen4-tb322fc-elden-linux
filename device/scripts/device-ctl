@@ -142,6 +142,10 @@ usage: device/scripts/device-ctl [--dry-run] [--yes] <子命令> [参数...]
                            读设备文件：scp 回 → 两侧 sha256 比对 → 打印 size/sha；本地父目录自动建
   wait-ssh [secs]          轮询直到 SSH 通（默认 30 s）
   wait-fastboot [secs]     轮询直到 fastboot 上线（默认 180 s）
+  fb-boot <boot.img>       唯一推荐的 fastboot boot 入口（转 device/scripts/fb-boot.sh）
+                           ⚠ 带槽闸（#194/#600）：active=a 时 dtbo_a 原厂 Android overlay
+                           会合进 Linux DT → 卡 Lenovo logo；必须先 slot-switch.sh b（或
+                           dtbo_a 已清零时设 FB_ALLOW_ACTIVE_A=1）
   boot-bootloader          Linux → bootloader（会重启；无 --yes 时只打印并 rc=3）
   --install-uinput         把 device/out/tools/uinput-touch 部署到设备 /usr/local/bin（不自动构建）
 
@@ -916,14 +920,35 @@ cmd_ssh() {
 cmd_who() {
 	printf '本机平板（TB322FC/elden）\n'
 	printf '  ssh 目标 : %s（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）\n' "$TAB"
-	local rc=0 up kver host
+	local rc=0 up kver host slot
 	up=$(rrun 'echo up' 8 2>/dev/null) || true
 	if [ "$up" = up ]; then
 		kver=$(rrun 'uname -r' 8 2>/dev/null) || kver='?'
 		host=$(rrun 'hostname' 8 2>/dev/null) || host='?'
 		printf '  状态     : 在线（Linux）  内核=%s  host=%s\n' "$kver" "$host"
+		# 槽位一行（一眼发现 fastboot boot 风险，见 device/docs/DEVICE/README.md §槽位）
+		slot=$(rrun 'qbootctl -a 2>/dev/null | head -1' 8 2>/dev/null) || slot=''
+		case "$slot" in
+			*_a*) printf '  active槽 : _a ⚠ 原厂 Android 槽（dtbo_a 含 Android overlay）—— 切 b 后再 fastboot boot（slot-switch.sh b）\n' ;;
+			*_b*) printf '  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全\n' ;;
+			*)    printf '  active槽 : %s（读不到；fastboot getvar current-slot 现查）\n' "${slot:-?}" ;;
+		esac
 	else
 		printf '  状态     : **SSH 不通**（可能在 BL/fastboot，或宿主 NCM 未起）\n'
+		# fastboot 侧最好-effort 读 current-slot：active=a 是「卡 logo 回 fastboot」的典型现场。
+		local fb sn fbd fb_slot
+		fb=${FB_BIN:-$(command -v fastboot 2>/dev/null || echo "$HOME/.local/opt/platform-tools/fastboot")}
+		fbd=''
+		[ "$DRY" = 1 ] || fbd=$(timeout 8 "$fb" devices 2>/dev/null | awk 'NF{print $1"\t"$2}')
+		if [ -n "$fbd" ]; then
+			sn=$(printf '%s\n' "$fbd" | awk 'NR==1{print $1}')
+			fb_slot=$(timeout 8 "$fb" -s "$sn" getvar current-slot 2>&1 | sed -n 's/^current-slot: *//p' | head -1 | tr -d '\r')
+			printf '  fastboot : 在线 SN=%s current-slot=%s\n' "$sn" "${fb_slot:-?}"
+			case "$fb_slot" in
+				a) printf '  槽位风险 : ❌ active=a（dtbo_a 原厂 overlay）⇒ fastboot boot 会卡 Lenovo logo 回 fastboot；先 SER=%s device/scripts/slot-switch.sh b\n' "$sn" ;;
+				b) printf '  槽位风险 : ✓ active=b（dtbo_b 假件）—— fastboot boot 安全\n' ;;
+			esac
+		fi
 		rc=1
 	fi
 	printf 'adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）\n'
@@ -950,6 +975,19 @@ cmd_who() {
 $adbout
 EOF
 	return "$rc"
+}
+
+cmd_fb_boot() {
+	local img=${1:-}
+	[ -n "$img" ] || die_usage "fb-boot <boot.img>"
+	local ser=${SER:-${ELDEN_SERIAL:-}}
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] SER=%s %s %q   # fb-boot.sh 含 active 槽闸（#194/#600）\n' "${ser:-<SN>}" "$ROOT/device/scripts/fb-boot.sh" "$img"
+		return 0
+	fi
+	need_device
+	[ -n "$ser" ] || { echo "device-ctl: fb-boot 需要显式 SER=<SN> 或 ELDEN_SERIAL（#371）" >&2; return 2; }
+	SER="$ser" bash "$ROOT/device/scripts/fb-boot.sh" "$img"
 }
 
 cmd_wait_ssh() {
@@ -1187,6 +1225,9 @@ selftest() {
 	check "dry-run-grab" 0 'grim' --dry-run grab
 	check "dry-run-boot-bootloader" 0 'reboot' --dry-run boot-bootloader
 	check "boot-bootloader-needs-yes" 3 'yes' boot-bootloader
+	# fb-boot（唯一推荐的 fastboot boot 入口，带 active 槽闸 #194/#600）
+	check "dry-run-fb-boot" 0 'fb-boot.sh' --dry-run fb-boot /tmp/x.img
+	check "fb-boot-argc" 2 'fb-boot <boot.img>' fb-boot
 	# 新增断言类子命令的 dry-run（均只打印，不连设备）
 	check "dry-run-windows" 0 'wlrctl toplevel list' --dry-run windows
 	check "dry-run-assert-window" 0 'grep -E' --dry-run assert-window '.*'
@@ -1661,6 +1702,7 @@ type) cmd_type "${ARGS[@]}" ;;
 who) cmd_who ;;
 wait-ssh) cmd_wait_ssh "${ARGS[@]}" ;;
 wait-fastboot) cmd_wait_fastboot "${ARGS[@]}" ;;
+fb-boot) cmd_fb_boot "${ARGS[@]}" ;;
 boot-bootloader) cmd_boot_bootloader ;;
 *) echo "device-ctl: 未知子命令 '$SUB'" >&2; usage >&2; exit 2 ;;
 esac

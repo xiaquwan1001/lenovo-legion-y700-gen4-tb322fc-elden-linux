@@ -29,7 +29,7 @@
 # 不解析就会让所有 fbx/fbdevices 在设备窗口里报「command not found」而看起来像设备问题。
 . "$(dirname "${BASH_SOURCE[0]}")/lib-hosttools.sh"
 ensure_hosttools --quiet
-FB=${FB_BIN:-fastboot}
+FB=${FB_BIN:-${FB:-fastboot}}
 _FB_TMPDIR=${FBTMPDIR:-${TMPDIR:-/tmp}}
 _FB_OUT=""   # 最近一次 fbx 的 stdout（先落文件再读，绝不进管道）
 
@@ -118,6 +118,68 @@ fborphans() {
 fbprobe() {
 	FBTO=5 fbx getvar product >/dev/null 2>&1 || return 1
 	case "$_FB_OUT" in *product:*) return 0 ;; *) return 1 ;; esac
+}
+
+# fb_active_slot
+#   读 fastboot 侧 current-slot，打印 a 或 b（失败打印空、rc≠0）。
+fb_active_slot() {
+	fbx getvar current-slot >/dev/null 2>&1 || return 1
+	printf '%s' "$_FB_OUT" | sed -n 's/^current-slot: *//p' | head -1 | tr -d '\r'
+}
+
+# fb_boot_guard — `fastboot boot` 前必须过的槽闸（PITFALLS #194/#600；2026-12-26 再确认）
+#   机理：ABL 的 BootLinux 会把 **active 槽** 的 dtbo 合并进我们的内核 DT。
+#     · active=b：dtbo_b 是 4 KiB 全 0 假件 → ABL 跳过 overlay → 安全；
+#     · active=a：现在是 stock Android，dtbo_a 是原厂 Android overlay（23 MB,
+#       magic D7B7AB1E）→ 合进 Linux DTB → 卡 Lenovo logo 后回落 fastboot。
+#   所以“两个系统（a=Android, b=Linux）”共存态下，fastboot boot 必须 active=b。
+#   覆盖：仅当已确认 dtbo_a 全 0（如 uefi/scripts/uefi-a-slot-prepare.sh，代价 =
+#   Android a 槽不再可起）时设 FB_ALLOW_ACTIVE_A=1 放行。
+#   rc: 0 可继续；1 拒绝（原因打到 stderr，含修法）。
+fb_boot_guard() {
+	local slot
+	slot=$(fb_active_slot) || {
+		echo "[fb-guard] ❌ 读不到 current-slot（fastboot 通道不可用？先 fbprobe 查 #658）" >&2
+		return 1
+	}
+	case "$slot" in
+		b) return 0 ;;
+		a)
+			if [ "${FB_ALLOW_ACTIVE_A:-0}" = 1 ]; then
+				echo "[fb-guard] ⚠ active=a，FB_ALLOW_ACTIVE_A=1 覆盖（仅当已确认 dtbo_a 全 0）" >&2
+				return 0
+			fi
+			cat >&2 <<EOF
+[fb-guard] ❌ 拒绝 fastboot boot：active 槽 = a（stock Android）
+  ABL 会把 active 槽的 dtbo 合并进内核 DT；dtbo_a 是原厂 Android overlay
+  ⇒ Linux 起不来，会卡在 Lenovo logo 后回到 fastboot。
+  修法（任选）：
+    · 切到 b 槽（推荐，保住 a 槽 Android）：
+        SER=${SER:-<SN>} device/scripts/slot-switch.sh b
+    · 或先给 dtbo_a 清零（32 MiB 全 0；代价 = Android a 槽不再可起）：
+        SER=<SN> uefi/scripts/uefi-a-slot-prepare.sh
+      然后 FB_ALLOW_ACTIVE_A=1 重跑。
+  说明：device/scripts/fb-boot.sh 与各脚本的 fastboot boot 都走本闸；
+        详见 device/docs/DEVICE/README.md §槽位 / pitfall #194。
+EOF
+			return 1 ;;
+		*)
+			echo "[fb-guard] ❌ current-slot='${slot:-?}' 非 a/b，拒绝 fastboot boot" >&2
+			return 1 ;;
+	esac
+}
+
+# fb_boot_safe <img> — 唯一推荐的 `fastboot boot` 入口（SER 门 → 孤儿/通道门 → 槽闸 → boot）
+#   输出落在 $_FB_OUT（同 fbx）；rc=0 成功。
+fb_boot_safe() {
+	local img=${1:?fb_boot_safe 需要镜像路径}
+	[ -n "${SER:-}" ] || { echo "[fb-guard] ❌ 需要显式 SER=<SN>（#371）" >&2; return 64; }
+	[ -e "$img" ] || { echo "[fb-guard] ❌ 镜像不存在：$img" >&2; return 66; }
+	local orph; orph=$(fborphans)
+	[ "$orph" = 0 ] || { echo "[fb-guard] ❌ 本机有 $orph 个 fastboot 进程（#658：先清孤儿）" >&2; return 1; }
+	fbprobe || { echo "[fb-guard] ❌ fastboot 通道不可用（5 s getvar 无回显，#658）" >&2; return 1; }
+	fb_boot_guard || return 1
+	fbx boot "$img"
 }
 
 # wait_ssh_up [max_s] [interval_s]

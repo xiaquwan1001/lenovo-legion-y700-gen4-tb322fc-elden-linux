@@ -20,6 +20,7 @@
 
 - **chroot 构建免密入口**：phosh/phoc 一类只走 `sudo -n /usr/local/sbin/elden-chroot-build <源树> --name <名> [--test <名>…] -- <meson 参数…>`；封装 = `phosh/scripts/build-phosh-fork-tests.sh`（`--detach` 转后台）
 - **设备写入口优先**：能用 fastboot 完成的不进 EDL；先查 `device/scripts/` 既有入口（`slot-switch.sh`/`linux-gpt-apply.sh`/`gpt-slot-*.py`）；归档 `.img` 禁跑 `fsck.f2fs -l` 一类原地改写工具。
+- **`fastboot boot` 必须走槽闸**：统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh <img>`（`lib-fastboot.sh` 的 `fb_boot_safe`/`fb_boot_guard`）。两系统共存下 a 槽 = stock Android（`dtbo_a` 含原厂 Android overlay），b 槽 = Linux（`dtbo_b` 为假件）；ABL 只把 **active 槽** 的 dtbo 合并进内核 DT ⇒ active=a 时 `fastboot boot` 必卡 Lenovo logo 后回 fastboot。先 `slot-switch.sh b`（或确认 `dtbo_a` 已全 0 再 `FB_ALLOW_ACTIVE_A=1`）。
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`，单轮 ~35 s）；QEMU 判不了的面（真外设、EFI-stub 差异、电源域）显式写「需上机」。
 - **能力缺口默认上游化**：默认 = 查上游是否已有人在做 + **尝试提 PR/MR/issue**，并把缺口登记；本机规避只作「合入前临时手段」，**不得替代立项**。
 - **上游发信**：① 披露 AI 辅助；② 每条论断附可复现证据；③ 逐条回应 reviewer 不说套话；机器检查 `kernel/upstream/scripts/msg-style-check.py`。真正发出内核补丁/上游信件前须经用户二次核对（`kernel/upstream/scripts/send-gate.sh`）。
@@ -47,6 +48,7 @@
 - 禁止用 `fastboot fetch` 备份（本机 ABL 不支持）⇒ 设备侧 `dd`/EDL 读回。
 - kexec 暖启若旧核加载过 `qcom_iris`（未 quiesce PAS/video_mem），新核首次写 `video@9c300000` 会 external abort；暖启取证前先 `rmmod qcom_iris`（或旧核启动 `blacklist qcom_iris`），修复走驱动 `.shutdown`/kexec quiesce。
 - 只走 `device/scripts/lib-soft-bootloader.sh` 探测。
+- 禁止在 active=a（stock Android，`dtbo_a` 非假件）时直接 `fastboot boot`：ABL 会把 active 槽的 dtbo 合进内核 DT ⇒ 卡 Lenovo logo 后回 fastboot（#194/#600）；先 `device/scripts/slot-switch.sh b`，`device-ctl who` 现态行会提示 active 槽。
 - 新踩坑先问「能否机械化」：能 ⇒ 加门禁/测试；不能 ⇒ 在本节加一行断言，因果链放 `<topic>/pitfalls/`。
 - 汇报先数字结论、后细节，一页内；状态词只允许「未解 / 未证实 / 未上机」；失败与半成品必落盘（证据进 `<topic>/reports/`、补丁进 `<topic>/patches/`）。
 

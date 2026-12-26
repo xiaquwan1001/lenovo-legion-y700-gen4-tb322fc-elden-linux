@@ -25,6 +25,15 @@
   `Android/docs/android-device-layout.md`；canonical 表件在 `device/assets/gpt-denial-limbus64/`。
 - 槽属性/active 切换：`device/scripts/slot-attr.py`、`device/scripts/gpt-slot-flip-active.py`、
   `device/scripts/gpt-slot-swap-guids.py`、`device/scripts/slot-switch.sh`。
+- **`fastboot boot` 的 active 槽铁律（#194/#600，2026-12-26 内核线再确认）**：ABL 只把
+  **active 槽** 的 dtbo 合并进内核 DT。现态双系统：
+  - active=`a` = stock Android，`dtbo_a` 是原厂 Android overlay（23 MB，magic `D7B7AB1E`）
+    ⇒ `fastboot boot <Linux 件>` 必卡 **Lenovo logo** 后回落 fastboot（不是内核/镜像问题）；
+  - active=`b` = Linux，`dtbo_b` = 4 KiB 全 0 假件 ⇒ ABL 跳过 overlay，`fastboot boot` 安全。
+  ⇒ 统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh <img>`（内部 `fb_boot_guard`
+  自动读 `current-slot` 并在 active=a 时拒绝）；要保 a 槽 Android 就 `slot-switch.sh b`；
+  确需 a 槽试件则先用 `uefi/scripts/uefi-a-slot-prepare.sh` 清零 `dtbo_a`（代价 = Android a 槽不可起）
+  再 `FB_ALLOW_ACTIVE_A=1`。现态行（`device-ctl who`）会直接打印 active 槽与风险。
 - 禁止：跨容量档复用 GPT 二进制；未备份就写分区/GPT/槽；归档 `.img` 上跑原地改写工具。
 
 ## 引导链与双系统

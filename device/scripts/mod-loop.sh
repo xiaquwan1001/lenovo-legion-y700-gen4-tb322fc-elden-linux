@@ -64,6 +64,11 @@ bootstrap_kernel() {
 		echo "      手动：fastboot boot $img   或   device/scripts/to-fastboot.sh --boot $img" >&2
 		exit 1
 	fi
+	# 槽闸（#194/#600）：active=a（stock Android）时 dtbo_a 原厂 overlay 会污染 DT → 卡 logo。
+	. "$ROOT/device/scripts/lib-fastboot.sh"
+	[ -n "${SER:-}" ] || SER=$(timeout 8 fastboot devices 2>/dev/null | awk 'NF{print $1; exit}')
+	[ -n "${SER:-}" ] || { echo "[mod] ❌ 需要显式 SER=<SN>（或总线上唯一 fastboot 设备）" >&2; exit 1; }
+	fb_boot_guard || { echo "[mod] ❌ 槽闸拒绝 fastboot boot（先 SER=$SER device/scripts/slot-switch.sh b）" >&2; exit 1; }
 	echo "[mod] fastboot boot $img"
 	timeout 180 fastboot boot "$img" 2>&1 | tail -2
 	local i=0

@@ -334,6 +334,10 @@ case "$cmd" in
 				fbprobe || {
 					echo "[trial] ❌ 不在可用 fastboot（5 s getvar 无回显）。冷起需物理 POR + 按键（用户动作）。" >&2
 					echo "        若只是想在已启动设备上取证，用 --deploy none。" >&2; exit 1; }
+				# 槽闸（#194/#600）：active=a（stock Android）时 dtbo_a 原厂 overlay 会污染 DT → 卡 logo。
+				# `--aslot` 路径前面已用 uefi-a-slot-prepare.sh --check 证过 dtbo_a 全 0 → 允许 overray a 槽。
+				[ "${ASLOT:-0}" = 1 ] && export FB_ALLOW_ACTIVE_A=1
+				fb_boot_guard || { echo "[trial] ❌ 槽闸拒绝 fastboot boot（先 SER=<SN> device/scripts/slot-switch.sh b，或 --aslot 走 dtbo_a 清零前置）" >&2; exit 1; }
 				IMGSZ=$(stat -c%s "$IMAGE" 2>/dev/null || echo 0)
 				echo "[trial] fastboot boot $IMAGE (${IMGSZ} B)"
 				fbx boot "$IMAGE"; rc=$?

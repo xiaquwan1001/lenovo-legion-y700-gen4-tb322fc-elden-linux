@@ -150,7 +150,12 @@ for r in $(seq 1 "$ROUNDS"); do
 	fi
 	if ! fb_sn; then say "❌ 到不了 fastboot" | tee -a "$LOGD/index.txt"; FAIL=11; break; fi
 
-	# 2) 零写盘投放
+	# 2) 零写盘投放（先过槽闸，#194/#600：active=a 的 dtbo_a 原厂 overlay 会污染 DT 卡 logo）
+	. "$ROOT/device/scripts/lib-fastboot.sh"
+	fb_boot_guard || {
+		say "❌ 槽闸拒绝 fastboot boot（active=a 且 dtbo_a 非假件）⇒ 先 device/scripts/slot-switch.sh b" | tee -a "$LOGD/index.txt"
+		FAIL=11; break
+	}
 	t0=$(date +%s)
 	timeout -k 5 180 "$FB" -s "$SER" boot "$IMAGE" >"$LOGD/round$r-fastboot.txt" 2>&1
 	if ! grep -q '^Booting' "$LOGD/round$r-fastboot.txt"; then

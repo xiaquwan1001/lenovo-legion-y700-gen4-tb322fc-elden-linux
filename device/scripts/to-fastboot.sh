@@ -76,6 +76,8 @@ if [ -n "$BOOT" ]; then
 	fbx reboot-bootloader || { echo "[to-fastboot] ❌ reboot-bootloader 失败 rc=$?" >&2; exit 3; }
 	wait_until "fastboot 重新上线" 60 wa_fastboot_alive || { echo "[to-fastboot] reboot-bootloader 后 fastboot 未回" >&2; exit 3; }
 	fbprobe || { echo "[to-fastboot] ❌ 重初始化后通道仍不可用（#658）" >&2; exit 3; }
+	# 槽闸（#194/#600）：active=a（stock Android）时 dtbo_a 原厂 overlay 会污染 DT → 卡 logo。
+	fb_boot_guard || exit 2
 	echo "[to-fastboot] fastboot boot $BOOT"
 	fbx boot "$BOOT"; rc=$?
 	printf '%s\n' "$_FB_OUT"
