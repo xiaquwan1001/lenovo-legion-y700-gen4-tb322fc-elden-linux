@@ -1,0 +1,1021 @@
+From c372b25d6203d2db175755dd2ef489fdbcb71a8d Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:43:46 +0800
+Subject: [PATCH 2/4] rotation-manager: Add a sensor-suggest mode
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Add PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST. The sensor stays claimed
+but orientation changes are only exposed as
+PhoshRotationManager:suggested-transform (300 ms hold, 5 s expiry via the
+new PhoshRotationSuggestion helper) instead of being applied.
+
+orientation-lock now means "never rotate" and releases the sensor in every
+mode; quick settings cycles off/sensor/sensor-suggest on long press.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM) — reviewed by the author.
+---
+ src/meson.build                  |   2 +
+ src/quick-settings.c             |   4 +
+ src/rotateinfo.c                 |   4 +-
+ src/rotation-manager.c           | 161 ++++++++++++++--
+ src/rotation-manager.h           |   4 +
+ src/rotation-suggestion.c        | 314 +++++++++++++++++++++++++++++++
+ src/rotation-suggestion.h        |  30 +++
+ tests/meson.build                |   1 +
+ tests/test-rotation-suggestion.c | 209 ++++++++++++++++++++
+ 9 files changed, 711 insertions(+), 18 deletions(-)
+ create mode 100644 src/rotation-suggestion.c
+ create mode 100644 src/rotation-suggestion.h
+ create mode 100644 tests/test-rotation-suggestion.c
+
+diff --git a/src/meson.build b/src/meson.build
+index 00f9aa54..a2f6652a 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -274,6 +274,7 @@ phosh_tool_sources = files(
+   'quick-settings-box.c',
+   'quick-settings.c',
+   'revealer.c',
++  'rotation-suggestion.c',
+   'splash-manager.c',
+   'splash.c',
+   'status-icon.c',
+@@ -362,6 +363,7 @@ phosh_headers = files(
+   'proximity.h',
+   'rotateinfo.h',
+   'rotation-manager.h',
++  'rotation-suggestion.h',
+   'run-command-dialog.h',
+   'run-command-manager.h',
+   'screen-saver-manager.h',
+diff --git a/src/quick-settings.c b/src/quick-settings.c
+index c36d42e9..c360c0ac 100644
+--- a/src/quick-settings.c
++++ b/src/quick-settings.c
+@@ -126,6 +126,7 @@ on_rotate_clicked (PhoshQuickSettings *self, PhoshQuickSetting *child)
+     phosh_rotation_manager_set_transform (rotation_manager, transform);
+     break;
+   case PHOSH_ROTATION_MANAGER_MODE_SENSOR:
++  case PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST:
+     locked = phosh_rotation_manager_get_orientation_locked (rotation_manager);
+     phosh_rotation_manager_set_orientation_locked (rotation_manager, !locked);
+     break;
+@@ -151,6 +152,9 @@ on_rotate_long_pressed (PhoshQuickSettings *self, PhoshQuickSetting *child)
+     mode = PHOSH_ROTATION_MANAGER_MODE_SENSOR;
+     break;
+   case PHOSH_ROTATION_MANAGER_MODE_SENSOR:
++    mode = PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST;
++    break;
++  case PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST:
+     mode = PHOSH_ROTATION_MANAGER_MODE_OFF;
+     break;
+   default:
+diff --git a/src/rotateinfo.c b/src/rotateinfo.c
+index 7d0f3a17..34d4be6e 100644
+--- a/src/rotateinfo.c
++++ b/src/rotateinfo.c
+@@ -68,7 +68,8 @@ on_transform_changed (PhoshRotateInfo *self)
+   gboolean monitor_is_landscape;
+   gboolean portrait;
+ 
+-  if (phosh_rotation_manager_get_mode (self->manager) != PHOSH_ROTATION_MANAGER_MODE_OFF)
++  /* Only in sensor mode the current transform is managed by us */
++  if (phosh_rotation_manager_get_mode (self->manager) == PHOSH_ROTATION_MANAGER_MODE_SENSOR)
+     return;
+ 
+   if (!monitor)
+@@ -139,6 +140,7 @@ on_mode_or_monitor_changed (PhoshRotateInfo *self)
+   g_debug ("Rotation manager mode: %d, has-builtin: %d", mode, present);
+   switch (mode) {
+   case PHOSH_ROTATION_MANAGER_MODE_OFF:
++  case PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST:
+     on_transform_changed (self);
+     break;
+   case PHOSH_ROTATION_MANAGER_MODE_SENSOR:
+diff --git a/src/rotation-manager.c b/src/rotation-manager.c
+index e65e9f52..2804387e 100644
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -9,6 +9,7 @@
+ 
+ #include "phosh-config.h"
+ #include "rotation-manager.h"
++#include "rotation-suggestion.h"
+ #include "shell-priv.h"
+ #include "sensor-proxy-manager.h"
+ #include "util.h"
+@@ -37,6 +38,7 @@ enum {
+   PROP_MONITOR,
+   PROP_MODE,
+   PROP_TRANSFORM,
++  PROP_SUGGESTED_TRANSFORM,
+   LAST_PROP,
+ };
+ static GParamSpec *props[LAST_PROP];
+@@ -58,6 +60,8 @@ typedef struct _PhoshRotationManager {
+   GSettings               *settings;
+   gboolean                 orientation_locked;
+ 
++  PhoshRotationSuggestion *suggestion;
++
+   PhoshRotationManagerMode mode;
+ } PhoshRotationManager;
+ 
+@@ -105,13 +109,41 @@ apply_transform (PhoshRotationManager *self, PhoshMonitorTransform transform)
+   phosh_monitor_manager_apply_monitor_config (monitor_manager);
+ }
+ 
++/**
++ * orientation_to_transform:
++ * @orient: The `AccelerometerOrientation` reported by the sensor
++ * @transform: (out): The matching #PhoshMonitorTransform
++ *
++ * Map a sensor orientation to a monitor transform. `undefined` and unknown
++ * orientations are not mapped.
++ *
++ * Returns: %TRUE if @orient was mapped, otherwise %FALSE.
++ */
++static gboolean
++orientation_to_transform (const char            *orient,
++                          PhoshMonitorTransform *transform)
++{
++  if (!g_strcmp0 ("normal", orient))
++    *transform = PHOSH_MONITOR_TRANSFORM_NORMAL;
++  else if (!g_strcmp0 ("right-up", orient))
++    *transform = PHOSH_MONITOR_TRANSFORM_270;
++  else if (!g_strcmp0 ("bottom-up", orient))
++    *transform = PHOSH_MONITOR_TRANSFORM_180;
++  else if (!g_strcmp0 ("left-up", orient))
++    *transform = PHOSH_MONITOR_TRANSFORM_90;
++  else
++    return FALSE;
++
++  return TRUE;
++}
++
+ /**
+  * match_orientation:
+  * @self: The #PhoshRotationManager
+  *
+  * Match the screen orientation to the sensor output.
+- * Do nothing if orientation lock is on or there's no
+- * sensor claimed.
++ * Do nothing if orientation lock is on, if there's no sensor claimed or if
++ * the sensor output isn't meant to be applied in the current mode.
+  *
+  * Returns: %TRUE if the orientation was matched, otherwise %FALSE.
+  */
+@@ -121,7 +153,9 @@ match_orientation (PhoshRotationManager *self)
+   const char *orient;
+   PhoshMonitorTransform transform;
+ 
+-  if (self->orientation_locked || !self->claimed || self->mode == PHOSH_ROTATION_MANAGER_MODE_OFF)
++  if (self->orientation_locked ||
++      !self->claimed ||
++      self->mode != PHOSH_ROTATION_MANAGER_MODE_SENSOR)
+     return FALSE;
+ 
+   if (phosh_lockscreen_manager_get_locked (self->lockscreen_manager) && is_phone (self))
+@@ -132,17 +166,10 @@ match_orientation (PhoshRotationManager *self)
+ 
+   g_debug ("Orientation changed: %s", orient);
+ 
+-  if (!g_strcmp0 ("normal", orient)) {
+-    transform = PHOSH_MONITOR_TRANSFORM_NORMAL;
+-  } else if (!g_strcmp0 ("right-up", orient)) {
+-    transform = PHOSH_MONITOR_TRANSFORM_270;
+-  } else if (!g_strcmp0 ("bottom-up", orient)) {
+-    transform = PHOSH_MONITOR_TRANSFORM_180;
+-  } else if (!g_strcmp0 ("left-up", orient)) {
+-    transform = PHOSH_MONITOR_TRANSFORM_90;
+-  } else if (!g_strcmp0 ("undefined", orient)) {
++  if (!g_strcmp0 ("undefined", orient))
+     return FALSE; /* just leave as is */
+-  } else {
++
++  if (!orientation_to_transform (orient, &transform)) {
+     g_warning ("Unknown orientation '%s'", orient);
+     return FALSE;
+   }
+@@ -151,6 +178,63 @@ match_orientation (PhoshRotationManager *self)
+   return TRUE;
+ }
+ 
++/* Whether we keep the accelerometer claimed to offer a rotation suggestion:
++ * the user asked for suggestions (mode), the screen is on and the orientation
++ * isn't locked. */
++static gboolean
++suggestion_enabled (PhoshRotationManager *self)
++{
++  return phosh_rotation_suggestion_should_hint (
++    self->orientation_locked,
++    self->blanked,
++    self->mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST);
++}
++
++static void
++update_rotation_suggestion (PhoshRotationManager *self)
++{
++  const char *orient;
++
++  /* Before the claim finished the daemon's cached orientation can be stale:
++   * iio-sensor-proxy only replies to ClaimAccelerometer after the first
++   * reading and doesn't clear cached properties on Release. */
++  if (!suggestion_enabled (self) || !self->claimed) {
++    phosh_rotation_suggestion_reset (self->suggestion);
++    return;
++  }
++
++  orient = phosh_dbus_sensor_proxy_get_accelerometer_orientation (
++    PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
++  phosh_rotation_suggestion_set_orientation (self->suggestion, orient);
++}
++
++static PhoshMonitorTransform
++get_suggested_transform (PhoshRotationManager *self)
++{
++  const char *orient;
++  PhoshMonitorTransform transform = PHOSH_MONITOR_TRANSFORM_NORMAL;
++
++  orient = phosh_rotation_suggestion_get_orientation (self->suggestion);
++  if (orient == NULL)
++    return PHOSH_MONITOR_TRANSFORM_NORMAL;
++
++  if (!orientation_to_transform (orient, &transform))
++    return PHOSH_MONITOR_TRANSFORM_NORMAL;
++
++  return transform;
++}
++
++static void
++on_suggestion_orientation_changed (PhoshRotationManager    *self,
++                                   GParamSpec              *pspec,
++                                   PhoshRotationSuggestion *suggestion)
++{
++  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
++  g_return_if_fail (self->suggestion == suggestion);
++
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SUGGESTED_TRANSFORM]);
++}
++
+ static ClaimRequest *
+ claim_request_new (PhoshRotationManager *self, guint serial)
+ {
+@@ -212,6 +296,7 @@ on_accelerometer_claimed (PhoshSensorProxyManager *sensor_proxy_manager,
+ 
+   g_debug ("Claimed accelerometer");
+   self->claimed = TRUE;
++  update_rotation_suggestion (self);
+   match_orientation (self);
+   claim_request_free (req);
+ }
+@@ -354,7 +439,9 @@ fixup_lockscreen_orientation (PhoshRotationManager *self, gboolean lock)
+ }
+ 
+ 
+-/* The accelerometer is only needed when the sensor drives the screen. */
++/* The accelerometer is claimed for the same reason the rotate button may be
++ * shown: in suggestion mode both follow suggestion_enabled(), in sensor mode
++ * it is needed to apply the orientation. */
+ static gboolean
+ claim_accelerometer_needed (PhoshRotationManager *self)
+ {
+@@ -362,6 +449,8 @@ claim_accelerometer_needed (PhoshRotationManager *self)
+     return FALSE;
+ 
+   switch (self->mode) {
++  case PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST:
++    return suggestion_enabled (self);
+   case PHOSH_ROTATION_MANAGER_MODE_SENSOR:
+     return TRUE;
+   case PHOSH_ROTATION_MANAGER_MODE_OFF:
+@@ -406,6 +495,7 @@ on_shell_state_changed (PhoshRotationManager  *self,
+   if (blanked == self->blanked)
+     return;
+   self->blanked = blanked;
++  update_rotation_suggestion (self);
+ 
+   /* Claim/unclaim sensor if blank state changed */
+   claim_or_release_accelerometer (self);
+@@ -535,6 +625,9 @@ phosh_rotation_manager_get_property (GObject    *object,
+   case PROP_TRANSFORM:
+     g_value_set_enum (value, self->transform);
+     break;
++  case PROP_SUGGESTED_TRANSFORM:
++    g_value_set_enum (value, get_suggested_transform (self));
++    break;
+   default:
+     G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
+     break;
+@@ -595,6 +688,7 @@ phosh_rotation_manager_dispose (GObject *object)
+   g_clear_object (&self->cancel);
+ 
+   g_clear_object (&self->settings);
++  g_clear_object (&self->suggestion);
+ 
+   if (self->sensor_proxy_manager) {
+     g_signal_handlers_disconnect_by_data (self->sensor_proxy_manager,
+@@ -680,6 +774,21 @@ phosh_rotation_manager_class_init (PhoshRotationManagerClass *klass)
+                        PHOSH_MONITOR_TRANSFORM_NORMAL,
+                        G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
+ 
++  /**
++   * PhoshRotationManager:suggested-transform:
++   *
++   * The transform we suggest to rotate to in
++   * %PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST, or
++   * %PHOSH_MONITOR_TRANSFORM_NORMAL when there is no suggestion.
++   */
++  props[PROP_SUGGESTED_TRANSFORM] =
++    g_param_spec_enum ("suggested-transform",
++                       "Suggested transform",
++                       "Transform suggested instead of being applied",
++                       PHOSH_TYPE_MONITOR_TRANSFORM,
++                       PHOSH_MONITOR_TRANSFORM_NORMAL,
++                       G_PARAM_READABLE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
++
+   g_object_class_install_properties (object_class, LAST_PROP, props);
+ }
+ 
+@@ -687,6 +796,11 @@ static void
+ phosh_rotation_manager_init (PhoshRotationManager *self)
+ {
+   self->cancel = g_cancellable_new ();
++  self->suggestion = phosh_rotation_suggestion_new ();
++  g_signal_connect_swapped (self->suggestion,
++                            "notify::orientation",
++                            (GCallback) on_suggestion_orientation_changed,
++                            self);
+ }
+ 
+ 
+@@ -712,6 +826,7 @@ phosh_rotation_manager_set_orientation_locked (PhoshRotationManager *self, gbool
+ 
+   self->orientation_locked = locked;
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ORIENTATION_LOCKED]);
++  update_rotation_suggestion (self);
+   claim_or_release_accelerometer (self);
+ 
+   if (!self->orientation_locked)
+@@ -741,7 +856,7 @@ phosh_rotation_manager_get_mode (PhoshRotationManager *self)
+  *
+  * Sets the given mode.
+  * Returns: %TRUE if setting the mode was possible, otherwise %FALSE (e.g. when trying
+- * to set %PHOSH_ROTATION_MANAGER_MODE_SENSOR without having a sensor.
++ * to set a sensor mode without having a sensor.
+  */
+ gboolean
+ phosh_rotation_manager_set_mode (PhoshRotationManager *self, PhoshRotationManagerMode mode)
+@@ -756,12 +871,14 @@ phosh_rotation_manager_set_mode (PhoshRotationManager *self, PhoshRotationManage
+   has_accel = phosh_dbus_sensor_proxy_get_has_accelerometer (
+     PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
+ 
+-  if (mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR && !has_accel)
++  if ((mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR ||
++       mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST) && !has_accel)
+     return FALSE;
+ 
+   self->mode = mode;
+ 
+   g_debug ("Setting mode: %d", mode);
++  update_rotation_suggestion (self);
+   claim_or_release_accelerometer (self);
+ 
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MODE]);
+@@ -774,11 +891,21 @@ phosh_rotation_manager_set_transform (PhoshRotationManager   *self,
+                                       PhoshMonitorTransform  transform)
+ {
+   g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
+-  g_return_if_fail (self->mode == PHOSH_ROTATION_MANAGER_MODE_OFF);
++  g_return_if_fail (self->mode == PHOSH_ROTATION_MANAGER_MODE_OFF ||
++                    self->mode == PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST);
+ 
+   apply_transform (self, transform);
+ }
+ 
++PhoshMonitorTransform
++phosh_rotation_manager_get_suggested_transform (PhoshRotationManager *self)
++{
++  g_return_val_if_fail (PHOSH_IS_ROTATION_MANAGER (self),
++                        PHOSH_MONITOR_TRANSFORM_NORMAL);
++
++  return get_suggested_transform (self);
++}
++
+ PhoshMonitorTransform
+ phosh_rotation_manager_get_transform (PhoshRotationManager *self)
+ {
+diff --git a/src/rotation-manager.h b/src/rotation-manager.h
+index 53ca1e32..11133b73 100644
+--- a/src/rotation-manager.h
++++ b/src/rotation-manager.h
+@@ -15,12 +15,15 @@ G_BEGIN_DECLS
+  * PhoshRotationManagerMode:
+  * @PHOSH_ROTATION_MANAGER_MODE_OFF: automatic rotation off
+  * @PHOSH_ROTATION_MANAGER_MODE_SENSOR: rotation driven by sensor orientation
++ * @PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST: sensor orientation is suggested
++ *   instead of applied
+  *
+  * The mode of a #PhoshRotationManager
+  */
+ typedef enum {
+   PHOSH_ROTATION_MANAGER_MODE_OFF,
+   PHOSH_ROTATION_MANAGER_MODE_SENSOR,
++  PHOSH_ROTATION_MANAGER_MODE_SENSOR_SUGGEST,
+ } PhoshRotationManagerMode;
+ 
+ #define PHOSH_TYPE_ROTATION_MANAGER (phosh_rotation_manager_get_type ())
+@@ -40,6 +43,7 @@ gboolean                 phosh_rotation_manager_set_mode (PhoshRotationManager *
+ void                     phosh_rotation_manager_set_transform (PhoshRotationManager  *self,
+                                                                PhoshMonitorTransform  transform);
+ PhoshMonitorTransform    phosh_rotation_manager_get_transform  (PhoshRotationManager *self);
++PhoshMonitorTransform    phosh_rotation_manager_get_suggested_transform (PhoshRotationManager *self);
+ PhoshMonitor            *phosh_rotation_manager_get_monitor    (PhoshRotationManager *self);
+ void                     phosh_rotation_manager_set_monitor    (PhoshRotationManager *self,
+                                                                 PhoshMonitor *monitor);
+diff --git a/src/rotation-suggestion.c b/src/rotation-suggestion.c
+new file mode 100644
+index 00000000..185fa7b8
+--- /dev/null
++++ b/src/rotation-suggestion.c
+@@ -0,0 +1,314 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++ */
++
++#define G_LOG_DOMAIN "phosh-rotation-suggestion"
++
++#include "phosh-config.h"
++
++#include "rotation-suggestion.h"
++
++/**
++ * PhoshRotationSuggestion:
++ *
++ * Turn accelerometer orientation changes into a rotation suggestion.
++ *
++ * iio-sensor-proxy only exposes the discrete
++ * `net.hadess.SensorProxy.AccelerometerOrientation` property, so a device
++ * that stays in a different orientation for a while has to be told apart
++ * from one that is just passing through: the orientation has to persist for
++ * #PhoshRotationSuggestion:hold-timeout before it becomes a suggestion, and
++ * an untouched suggestion expires after #PhoshRotationSuggestion:expire-timeout.
++ *
++ * A suggestion is the orientation reported by the sensor (`left-up`,
++ * `right-up` or `bottom-up`); `normal` and `undefined` never become one.
++ */
++
++enum {
++  PROP_0,
++  PROP_ORIENTATION,
++  PROP_HOLD_TIMEOUT,
++  PROP_EXPIRE_TIMEOUT,
++  PROP_LAST_PROP
++};
++static GParamSpec *props[PROP_LAST_PROP];
++
++#define HOLD_TIMEOUT_DEFAULT   300
++#define EXPIRE_TIMEOUT_DEFAULT 5000
++
++struct _PhoshRotationSuggestion {
++  GObject parent;
++
++  char   *orientation;
++  char   *pending;
++  guint   hold_timeout;
++  guint   expire_timeout;
++  guint   hold_id;
++  guint   expire_id;
++};
++
++G_DEFINE_TYPE (PhoshRotationSuggestion, phosh_rotation_suggestion, G_TYPE_OBJECT)
++
++
++static void
++clear_timeout (guint *id)
++{
++  if (*id == 0)
++    return;
++
++  g_clear_handle_id (id, g_source_remove);
++}
++
++
++static void
++set_orientation (PhoshRotationSuggestion *self, const char *orientation)
++{
++  if (!g_strcmp0 (self->orientation, orientation))
++    return;
++
++  g_debug ("Rotation suggestion: %s", orientation ? orientation : "none");
++  g_free (self->orientation);
++  self->orientation = g_strdup (orientation);
++  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ORIENTATION]);
++}
++
++
++static gboolean
++on_expire_timeout (gpointer data)
++{
++  PhoshRotationSuggestion *self = PHOSH_ROTATION_SUGGESTION (data);
++
++  self->expire_id = 0;
++  set_orientation (self, NULL);
++  return G_SOURCE_REMOVE;
++}
++
++
++static gboolean
++on_hold_timeout (gpointer data)
++{
++  PhoshRotationSuggestion *self = PHOSH_ROTATION_SUGGESTION (data);
++  g_autofree char *orientation = NULL;
++
++  self->hold_id = 0;
++  orientation = g_steal_pointer (&self->pending);
++  if (orientation == NULL)
++    return G_SOURCE_REMOVE;
++
++  set_orientation (self, orientation);
++
++  g_clear_handle_id (&self->expire_id, g_source_remove);
++  self->expire_id = g_timeout_add (self->expire_timeout, on_expire_timeout, self);
++
++  return G_SOURCE_REMOVE;
++}
++
++
++static void
++phosh_rotation_suggestion_set_property (GObject      *object,
++                                        guint         property_id,
++                                        const GValue *value,
++                                        GParamSpec   *pspec)
++{
++  PhoshRotationSuggestion *self = PHOSH_ROTATION_SUGGESTION (object);
++
++  switch (property_id) {
++  case PROP_HOLD_TIMEOUT:
++    self->hold_timeout = g_value_get_uint (value);
++    break;
++  case PROP_EXPIRE_TIMEOUT:
++    self->expire_timeout = g_value_get_uint (value);
++    break;
++  default:
++    G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
++    break;
++  }
++}
++
++
++static void
++phosh_rotation_suggestion_get_property (GObject    *object,
++                                        guint       property_id,
++                                        GValue     *value,
++                                        GParamSpec *pspec)
++{
++  PhoshRotationSuggestion *self = PHOSH_ROTATION_SUGGESTION (object);
++
++  switch (property_id) {
++  case PROP_ORIENTATION:
++    g_value_set_string (value, self->orientation);
++    break;
++  case PROP_HOLD_TIMEOUT:
++    g_value_set_uint (value, self->hold_timeout);
++    break;
++  case PROP_EXPIRE_TIMEOUT:
++    g_value_set_uint (value, self->expire_timeout);
++    break;
++  default:
++    G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
++    break;
++  }
++}
++
++
++static void
++phosh_rotation_suggestion_dispose (GObject *object)
++{
++  PhoshRotationSuggestion *self = PHOSH_ROTATION_SUGGESTION (object);
++
++  g_clear_handle_id (&self->hold_id, g_source_remove);
++  g_clear_handle_id (&self->expire_id, g_source_remove);
++  g_clear_pointer (&self->pending, g_free);
++  g_clear_pointer (&self->orientation, g_free);
++
++  G_OBJECT_CLASS (phosh_rotation_suggestion_parent_class)->dispose (object);
++}
++
++
++static void
++phosh_rotation_suggestion_class_init (PhoshRotationSuggestionClass *klass)
++{
++  GObjectClass *object_class = G_OBJECT_CLASS (klass);
++
++  object_class->get_property = phosh_rotation_suggestion_get_property;
++  object_class->set_property = phosh_rotation_suggestion_set_property;
++  object_class->dispose = phosh_rotation_suggestion_dispose;
++
++  /**
++   * PhoshRotationSuggestion:orientation:
++   *
++   * The orientation the device was held in long enough to be suggested, or
++   * %NULL when there is no suggestion.
++   */
++  props[PROP_ORIENTATION] =
++    g_param_spec_string ("orientation", "", "",
++                         NULL,
++                         G_PARAM_READABLE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
++
++  /**
++   * PhoshRotationSuggestion:hold-timeout:
++   *
++   * How long (in milliseconds) an orientation has to persist before it is
++   * suggested.
++   */
++  props[PROP_HOLD_TIMEOUT] =
++    g_param_spec_uint ("hold-timeout", "", "",
++                       0, G_MAXUINT32, HOLD_TIMEOUT_DEFAULT,
++                       G_PARAM_READWRITE | G_PARAM_CONSTRUCT | G_PARAM_STATIC_STRINGS);
++
++  /**
++   * PhoshRotationSuggestion:expire-timeout:
++   *
++   * How long (in milliseconds) an untouched suggestion is kept.
++   */
++  props[PROP_EXPIRE_TIMEOUT] =
++    g_param_spec_uint ("expire-timeout", "", "",
++                       0, G_MAXUINT32, EXPIRE_TIMEOUT_DEFAULT,
++                       G_PARAM_READWRITE | G_PARAM_CONSTRUCT | G_PARAM_STATIC_STRINGS);
++
++  g_object_class_install_properties (object_class, PROP_LAST_PROP, props);
++}
++
++
++static void
++phosh_rotation_suggestion_init (PhoshRotationSuggestion *self)
++{
++}
++
++
++PhoshRotationSuggestion *
++phosh_rotation_suggestion_new (void)
++{
++  return g_object_new (PHOSH_TYPE_ROTATION_SUGGESTION, NULL);
++}
++
++
++/**
++ * phosh_rotation_suggestion_set_orientation:
++ * @self: The #PhoshRotationSuggestion
++ * @orientation: The `AccelerometerOrientation` reported by the sensor
++ *
++ * Feed the current sensor orientation in. An orientation that persists for
++ * #PhoshRotationSuggestion:hold-timeout becomes the suggestion, going back to
++ * `normal` clears it and `undefined` is ignored.
++ */
++void
++phosh_rotation_suggestion_set_orientation (PhoshRotationSuggestion *self,
++                                           const char              *orientation)
++{
++  g_return_if_fail (PHOSH_IS_ROTATION_SUGGESTION (self));
++
++  clear_timeout (&self->hold_id);
++  g_clear_pointer (&self->pending, g_free);
++
++  if (orientation == NULL || !g_strcmp0 (orientation, "undefined"))
++    return;
++
++  if (!g_strcmp0 (orientation, "normal")) {
++    clear_timeout (&self->expire_id);
++    set_orientation (self, NULL);
++    return;
++  }
++
++  self->pending = g_strdup (orientation);
++  self->hold_id = g_timeout_add (self->hold_timeout, on_hold_timeout, self);
++}
++
++
++/**
++ * phosh_rotation_suggestion_get_orientation:
++ * @self: The #PhoshRotationSuggestion
++ *
++ * Returns: (transfer none) (nullable): the suggested orientation or %NULL
++ */
++const char *
++phosh_rotation_suggestion_get_orientation (PhoshRotationSuggestion *self)
++{
++  g_return_val_if_fail (PHOSH_IS_ROTATION_SUGGESTION (self), NULL);
++
++  return self->orientation;
++}
++
++
++/**
++ * phosh_rotation_suggestion_reset:
++ * @self: The #PhoshRotationSuggestion
++ *
++ * Drop any pending or active suggestion.
++ */
++void
++phosh_rotation_suggestion_reset (PhoshRotationSuggestion *self)
++{
++  g_return_if_fail (PHOSH_IS_ROTATION_SUGGESTION (self));
++
++  clear_timeout (&self->hold_id);
++  clear_timeout (&self->expire_id);
++  g_clear_pointer (&self->pending, g_free);
++  set_orientation (self, NULL);
++}
++
++
++/**
++ * phosh_rotation_suggestion_should_hint:
++ * @orientation_locked: Whether the user locked the orientation
++ * @blanked: Whether the screen is blanked
++ * @suggestion_mode: Whether the rotation manager only suggests what it sees
++ *
++ * A suggestion only makes sense when the screen does not follow the sensor
++ * although it could: the rotation manager has to be in suggestion mode, the
++ * user must not have locked the orientation (that's meant to silently keep
++ * everything as it is) and the screen has to be on.
++ *
++ * Returns: %TRUE when a suggestion should be tracked and shown.
++ */
++gboolean
++phosh_rotation_suggestion_should_hint (gboolean orientation_locked,
++                                       gboolean blanked,
++                                       gboolean suggestion_mode)
++{
++  return suggestion_mode && !orientation_locked && !blanked;
++}
+diff --git a/src/rotation-suggestion.h b/src/rotation-suggestion.h
+new file mode 100644
+index 00000000..d2c9d7d6
+--- /dev/null
++++ b/src/rotation-suggestion.h
+@@ -0,0 +1,30 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++ */
++
++#pragma once
++
++#include <glib-object.h>
++
++G_BEGIN_DECLS
++
++#define PHOSH_TYPE_ROTATION_SUGGESTION (phosh_rotation_suggestion_get_type ())
++
++G_DECLARE_FINAL_TYPE (PhoshRotationSuggestion, phosh_rotation_suggestion, PHOSH,
++                      ROTATION_SUGGESTION, GObject)
++
++PhoshRotationSuggestion *phosh_rotation_suggestion_new (void);
++
++void        phosh_rotation_suggestion_set_orientation (PhoshRotationSuggestion *self,
++                                                       const char              *orientation);
++const char *phosh_rotation_suggestion_get_orientation (PhoshRotationSuggestion *self);
++void        phosh_rotation_suggestion_reset           (PhoshRotationSuggestion *self);
++gboolean    phosh_rotation_suggestion_should_hint     (gboolean orientation_locked,
++                                                       gboolean blanked,
++                                                       gboolean suggestion_mode);
++
++G_END_DECLS
+diff --git a/tests/meson.build b/tests/meson.build
+index 0e13fce0..6773411f 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -138,6 +138,7 @@ tests_unit = [
+   'plugin-loader',
+   'quick-setting',
+   'quick-settings-box',
++  'rotation-suggestion',
+   'shell-notification',
+   'status-icon',
+   'status-icons-box',
+diff --git a/tests/test-rotation-suggestion.c b/tests/test-rotation-suggestion.c
+new file mode 100644
+index 00000000..e1557697
+--- /dev/null
++++ b/tests/test-rotation-suggestion.c
+@@ -0,0 +1,209 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++ */
++
++#include <glib.h>
++
++#include "rotation-suggestion.h"
++
++#define HOLD_MS   40
++#define EXPIRE_MS 80
++
++static PhoshRotationSuggestion *
++new_suggestion (void)
++{
++  return g_object_new (PHOSH_TYPE_ROTATION_SUGGESTION,
++                       "hold-timeout", HOLD_MS,
++                       "expire-timeout", EXPIRE_MS,
++                       NULL);
++}
++
++static gboolean
++on_quit_timeout (gpointer data)
++{
++  g_main_loop_quit (data);
++
++  return G_SOURCE_REMOVE;
++}
++
++
++/* Let the main loop (and therefore our timeouts) run for @ms milliseconds */
++static void
++run_for (guint ms)
++{
++  g_autoptr (GMainLoop) loop = g_main_loop_new (NULL, FALSE);
++
++  g_timeout_add (ms, on_quit_timeout, loop);
++  g_main_loop_run (loop);
++}
++
++
++static void
++test_rotation_suggestion_hold (void)
++{
++  g_autoptr (PhoshRotationSuggestion) suggestion = new_suggestion ();
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "left-up");
++  g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++
++  run_for (HOLD_MS / 4);
++  g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++
++  run_for (HOLD_MS);
++  g_assert_cmpstr (phosh_rotation_suggestion_get_orientation (suggestion), ==, "left-up");
++}
++
++
++static void
++test_rotation_suggestion_normal (void)
++{
++  g_autoptr (PhoshRotationSuggestion) suggestion = new_suggestion ();
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "bottom-up");
++  run_for (HOLD_MS * 2);
++  g_assert_cmpstr (phosh_rotation_suggestion_get_orientation (suggestion), ==, "bottom-up");
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "normal");
++  g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++}
++
++
++static void
++test_rotation_suggestion_expire (void)
++{
++  g_autoptr (PhoshRotationSuggestion) suggestion = new_suggestion ();
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "right-up");
++  run_for (HOLD_MS * 2);
++  g_assert_cmpstr (phosh_rotation_suggestion_get_orientation (suggestion), ==, "right-up");
++
++  run_for (EXPIRE_MS * 2);
++  g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++}
++
++
++static void
++test_rotation_suggestion_flip (void)
++{
++  g_autoptr (PhoshRotationSuggestion) suggestion = new_suggestion ();
++
++  /* Passing through one orientation must not suggest the one we settled in */
++  phosh_rotation_suggestion_set_orientation (suggestion, "left-up");
++  run_for (HOLD_MS / 2);
++  g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "right-up");
++  run_for (HOLD_MS * 2);
++  g_assert_cmpstr (phosh_rotation_suggestion_get_orientation (suggestion), ==, "right-up");
++}
++
++
++static void
++test_rotation_suggestion_jitter (void)
++{
++  g_autoptr (PhoshRotationSuggestion) suggestion = new_suggestion ();
++  int i;
++
++  for (i = 0; i < 8; i++) {
++    phosh_rotation_suggestion_set_orientation (suggestion, i % 2 ? "left-up" : "right-up");
++    run_for (HOLD_MS / 2);
++    g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++  }
++}
++
++
++static void
++test_rotation_suggestion_undefined (void)
++{
++  g_autoptr (PhoshRotationSuggestion) suggestion = new_suggestion ();
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "bottom-up");
++  run_for (HOLD_MS * 2);
++  g_assert_cmpstr (phosh_rotation_suggestion_get_orientation (suggestion), ==, "bottom-up");
++
++  /* undefined means "don't know", it must not drop or retrigger a suggestion */
++  phosh_rotation_suggestion_set_orientation (suggestion, "undefined");
++  g_assert_cmpstr (phosh_rotation_suggestion_get_orientation (suggestion), ==, "bottom-up");
++}
++
++
++static void
++test_rotation_suggestion_reset (void)
++{
++  g_autoptr (PhoshRotationSuggestion) suggestion = new_suggestion ();
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "left-up");
++  phosh_rotation_suggestion_reset (suggestion);
++  run_for (HOLD_MS * 2);
++  g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++
++  phosh_rotation_suggestion_set_orientation (suggestion, "left-up");
++  run_for (HOLD_MS * 2);
++  g_assert_cmpstr (phosh_rotation_suggestion_get_orientation (suggestion), ==, "left-up");
++
++  phosh_rotation_suggestion_reset (suggestion);
++  g_assert_null (phosh_rotation_suggestion_get_orientation (suggestion));
++}
++
++
++/* Suggestion mode with a lit screen: the screen does not follow the sensor,
++ * so the sensor reading is hinted at instead. */
++static void
++test_rotation_suggestion_hint_in_suggestion_mode (void)
++{
++  g_assert_true (phosh_rotation_suggestion_should_hint (FALSE, FALSE, TRUE));
++}
++
++/* Sensor mode: the rotation manager applies the sensor reading to the screen,
++ * so there is nothing to hint at. */
++static void
++test_rotation_suggestion_no_hint_in_sensor_mode (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, FALSE, FALSE));
++}
++
++/* Orientation locked means "never rotate": no hint is shown and the sensor
++ * is released, no matter which mode is set. */
++static void
++test_rotation_suggestion_no_hint_when_locked (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_hint (TRUE, FALSE, TRUE));
++  g_assert_false (phosh_rotation_suggestion_should_hint (TRUE, FALSE, FALSE));
++}
++
++/* Blanked: nothing to look at and we release the sensor. */
++static void
++test_rotation_suggestion_no_hint_when_blanked (void)
++{
++  g_assert_false (phosh_rotation_suggestion_should_hint (FALSE, TRUE, TRUE));
++}
++
++
++int
++main (int   argc,
++      char *argv[])
++{
++  g_test_init (&argc, &argv, NULL);
++
++  g_test_add_func ("/phosh/rotation-suggestion/hold", test_rotation_suggestion_hold);
++  g_test_add_func ("/phosh/rotation-suggestion/normal", test_rotation_suggestion_normal);
++  g_test_add_func ("/phosh/rotation-suggestion/expire", test_rotation_suggestion_expire);
++  g_test_add_func ("/phosh/rotation-suggestion/flip", test_rotation_suggestion_flip);
++  g_test_add_func ("/phosh/rotation-suggestion/jitter", test_rotation_suggestion_jitter);
++  g_test_add_func ("/phosh/rotation-suggestion/undefined", test_rotation_suggestion_undefined);
++  g_test_add_func ("/phosh/rotation-suggestion/reset", test_rotation_suggestion_reset);
++  g_test_add_func ("/phosh/rotation-suggestion/hint-in-suggestion-mode",
++                   test_rotation_suggestion_hint_in_suggestion_mode);
++  g_test_add_func ("/phosh/rotation-suggestion/no-hint-in-sensor-mode",
++                   test_rotation_suggestion_no_hint_in_sensor_mode);
++  g_test_add_func ("/phosh/rotation-suggestion/no-hint-when-locked",
++                   test_rotation_suggestion_no_hint_when_locked);
++  g_test_add_func ("/phosh/rotation-suggestion/no-hint-when-blanked",
++                   test_rotation_suggestion_no_hint_when_blanked);
++
++  return g_test_run ();
++}

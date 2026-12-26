@@ -1,0 +1,748 @@
+From 64bb05f7260d6c4d28c52916d057f25d08660152 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:44:10 +0800
+Subject: [PATCH 3/4] shell: Show a rotate button for rotation suggestions
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Show a round top-layer button in the corner of the visible screen when
+PhoshRotationManager:suggested-transform is set; tapping it applies the
+suggestion. The button takes no exclusive zone and its placement derives
+from the monitor transform via a pure geometry helper.
+
+The button follows suggested-transform only: the rotation manager already
+clears the suggestion when mode, orientation-lock or intent suppresses it.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM) — reviewed by the author.
+---
+ src/meson.build                     |   4 +
+ src/rotate-button-geometry.c        |  92 ++++++++++
+ src/rotate-button-geometry.h        |  82 +++++++++
+ src/rotate-button.c                 | 251 ++++++++++++++++++++++++++++
+ src/rotate-button.h                 |  22 +++
+ src/shell.c                         |   6 +
+ tests/meson.build                   |   1 +
+ tests/test-rotate-button-geometry.c | 158 +++++++++++++++++
+ 8 files changed, 616 insertions(+)
+ create mode 100644 src/rotate-button-geometry.c
+ create mode 100644 src/rotate-button-geometry.h
+ create mode 100644 src/rotate-button.c
+ create mode 100644 src/rotate-button.h
+ create mode 100644 tests/test-rotate-button-geometry.c
+
+diff --git a/src/meson.build b/src/meson.build
+index a2f6652a..5dc0f7fa 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -274,6 +274,7 @@ phosh_tool_sources = files(
+   'quick-settings-box.c',
+   'quick-settings.c',
+   'revealer.c',
++  'rotate-button-geometry.c',
+   'rotation-suggestion.c',
+   'splash-manager.c',
+   'splash.c',
+@@ -361,6 +362,8 @@ phosh_headers = files(
+   'portal-access-manager.h',
+   'portal-request.h',
+   'proximity.h',
++  'rotate-button.h',
++  'rotate-button-geometry.h',
+   'rotateinfo.h',
+   'rotation-manager.h',
+   'rotation-suggestion.h',
+@@ -433,6 +436,7 @@ phosh_sources = files(
+   'portal-access-manager.c',
+   'portal-request.c',
+   'proximity.c',
++  'rotate-button.c',
+   'rotateinfo.c',
+   'rotation-manager.c',
+   'run-command-dialog.c',
+diff --git a/src/rotate-button-geometry.c b/src/rotate-button-geometry.c
+new file mode 100644
+index 00000000..ae3f1ffb
+--- /dev/null
++++ b/src/rotate-button-geometry.c
+@@ -0,0 +1,92 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Pure geometry for the rotation suggestion button; see the header for
++ * the derivation.  No GTK/GObject types so it can be unit tested as a
++ * plain C binary.
++ */
++
++#include "rotate-button-geometry.h"
++
++static void
++clamp_rect (int screen_w, int screen_h, int button_size, int *x, int *y)
++{
++  int max_x = screen_w - button_size;
++  int max_y = screen_h - button_size;
++
++  if (max_x < 0)
++    max_x = 0;
++  if (max_y < 0)
++    max_y = 0;
++
++  if (*x < 0)
++    *x = 0;
++  if (*x > max_x)
++    *x = max_x;
++  if (*y < 0)
++    *y = 0;
++  if (*y > max_y)
++    *y = max_y;
++}
++
++PhoshRotateButtonAnchor
++phosh_rotate_button_anchor_for (PhoshMonitorTransform transform,
++                                int                   screen_w,
++                                int                   screen_h,
++                                int                   button_size)
++{
++  PhoshRotateButtonAnchor anchor = { PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_LEFT, 0, 0 };
++  int inset = PHOSH_ROTATE_BUTTON_EDGE_INSET (button_size);
++  int visible_w, visible_h;
++  int x_v, y_v; /* visible-space top-left of the button */
++  int x, y;
++
++  g_return_val_if_fail (screen_w > 0 && screen_h > 0, anchor);
++  g_return_val_if_fail (button_size > 0, anchor);
++
++  if (transform == PHOSH_MONITOR_TRANSFORM_90 ||
++      transform == PHOSH_MONITOR_TRANSFORM_270) {
++    visible_w = screen_h;
++    visible_h = screen_w;
++  } else {
++    visible_w = screen_w;
++    visible_h = screen_h;
++  }
++  (void) visible_w; /* documented in the header derivation; only
++                       visible_h feeds the placement below */
++
++  /* Visible bottom-left, one inset away from both visible edges. */
++  x_v = inset;
++  y_v = visible_h - inset - button_size;
++
++  switch (transform) {
++  case PHOSH_MONITOR_TRANSFORM_90:
++    x = y_v;
++    y = screen_h - x_v - button_size;
++    anchor.corner = PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_RIGHT;
++    break;
++  case PHOSH_MONITOR_TRANSFORM_180:
++    x = screen_w - x_v - button_size;
++    y = screen_h - y_v - button_size;
++    anchor.corner = PHOSH_ROTATE_BUTTON_CORNER_TOP_RIGHT;
++    break;
++  case PHOSH_MONITOR_TRANSFORM_270:
++    x = screen_w - y_v - button_size;
++    y = x_v;
++    anchor.corner = PHOSH_ROTATE_BUTTON_CORNER_TOP_LEFT;
++    break;
++  case PHOSH_MONITOR_TRANSFORM_NORMAL:
++  default:
++    x = x_v;
++    y = y_v;
++    anchor.corner = PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_LEFT;
++    break;
++  }
++
++  clamp_rect (screen_w, screen_h, button_size, &x, &y);
++  anchor.x = x;
++  anchor.y = y;
++  return anchor;
++}
+diff --git a/src/rotate-button-geometry.h b/src/rotate-button-geometry.h
+new file mode 100644
+index 00000000..86ac849e
+--- /dev/null
++++ b/src/rotate-button-geometry.h
+@@ -0,0 +1,82 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Pure geometry for the rotation suggestion button (T84 step 2).
++ *
++ * The button is a layer-shell surface pinned to one bottom corner of the
++ * *visible* screen (the thumb corner of the current grip).  Layer-shell
++ * anchors and margins are evaluated in the output's native (panel)
++ * coordinate frame, so for a transformed output the visible corner maps
++ * to a different physical corner.  This file computes that mapping so it
++ * can be unit tested without GTK or Wayland.
++ *
++ * Derivation (y points down, transform T = rotation applied to the
++ * framebuffer when displaying, W/H = panel width/height, V_w/V_h the
++ * visible dims; for 90/270 V_w = H and V_h = W):
++ *
++ *   T        visible (x_v, y_v) -> native (x_p, y_p)
++ *   NORMAL   x_p = x_v               y_p = y_v
++ *   90 (CW)  x_p = y_v               y_p = H - x_v
++ *   180      x_p = W - x_v           y_p = H - y_v
++ *   270(CCW) x_p = W - y_v           y_p = x_v
++ *
++ * The button is a button_size x button_size square at the visible
++ * bottom-left with inset = button_size from both visible edges (the gap
++ * doubles as clearance above the home bar / away from the OSK).
++ * Mapping the visible rect through the formulas above gives the native
++ * top-left (x, y) below and the hugged native corner:
++ *
++ *   T        native corner of the visible bottom-left button
++ *   NORMAL   BOTTOM_LEFT
++ *   90       BOTTOM_RIGHT
++ *   180      TOP_RIGHT
++ *   270      TOP_LEFT
++ */
++
++#pragma once
++
++#include <glib.h>
++
++G_BEGIN_DECLS
++
++/* Standalone (selftest) builds have no phosh headers. */
++#if !defined(PHOSH_TYPE_MONITOR_TRANSFORM)
++typedef enum {
++  PHOSH_MONITOR_TRANSFORM_NORMAL = 0,
++  PHOSH_MONITOR_TRANSFORM_90     = 1,
++  PHOSH_MONITOR_TRANSFORM_180    = 2,
++  PHOSH_MONITOR_TRANSFORM_270    = 3,
++} PhoshMonitorTransform;
++#endif
++
++/**
++ * PhoshRotateButtonCorner:
++ * The native (panel) corner the button hugs.
++ */
++typedef enum {
++  PHOSH_ROTATE_BUTTON_CORNER_TOP_LEFT,
++  PHOSH_ROTATE_BUTTON_CORNER_TOP_RIGHT,
++  PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_LEFT,
++  PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_RIGHT,
++} PhoshRotateButtonCorner;
++
++typedef struct {
++  PhoshRotateButtonCorner corner;
++  int x; /* native top-left of the button */
++  int y;
++} PhoshRotateButtonAnchor;
++
++/* Distance from the visible edges to the button edge.  Equal to the
++ * button size so the empty gap around the button is one button wide;
++ * this keeps it clear of the 15 px home bar and out of the OSK's
++ * centred footprint. */
++#define PHOSH_ROTATE_BUTTON_EDGE_INSET(button_size) ((int) (button_size))
++
++PhoshRotateButtonAnchor phosh_rotate_button_anchor_for (PhoshMonitorTransform transform,
++                                                        int                   screen_w,
++                                                        int                   screen_h,
++                                                        int                   button_size);
++
++G_END_DECLS
+diff --git a/src/rotate-button.c b/src/rotate-button.c
+new file mode 100644
+index 00000000..7c9b0569
+--- /dev/null
++++ b/src/rotate-button.c
+@@ -0,0 +1,251 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++ */
++
++#define G_LOG_DOMAIN "phosh-rotate-button"
++
++#include "phosh-config.h"
++
++#include "feedback-manager.h"
++#include "layersurface-priv.h"
++#include "monitor/monitor.h"
++#include "phosh-wayland.h"
++#include "rotate-button.h"
++#include "rotate-button-geometry.h"
++#include "rotation-manager.h"
++#include "shell.h"
++#include "shell-priv.h"
++
++/**
++ * PhoshRotateButton:
++ *
++ * A round button on a top layer surface that follows
++ * #PhoshRotationManager:suggested-transform and applies the suggestion when
++ * clicked. Suggestion timeouts are owned by the rotation manager; the button
++ * never times anything itself.
++ */
++
++#define PHOSH_ROTATE_BUTTON_SIZE 48 /* logical px */
++
++struct _PhoshRotateButton {
++  PhoshLayerSurface     parent;
++
++  PhoshRotationManager *rotation_manager; /* owned by the shell */
++  PhoshMonitorTransform suggested_transform; /* NORMAL = hidden */
++  GtkWidget *button;
++};
++G_DEFINE_TYPE (PhoshRotateButton, phosh_rotate_button, PHOSH_TYPE_LAYER_SURFACE)
++
++
++static void
++phosh_rotate_button_dispose (GObject *object)
++{
++  PhoshRotateButton *self = PHOSH_ROTATE_BUTTON (object);
++
++  self->rotation_manager = NULL;
++
++  G_OBJECT_CLASS (phosh_rotate_button_parent_class)->dispose (object);
++}
++
++
++/* The rotation manager clears the suggested transform whenever the current
++ * mode, lock or intent suppresses suggestions, so the button follows exactly
++ * the same state that decides whether the sensor is claimed. */
++static gboolean
++phosh_rotate_button_is_visible (PhoshRotateButton *self)
++{
++  return self->suggested_transform != PHOSH_MONITOR_TRANSFORM_NORMAL;
++}
++
++
++/* Position the layer surface at the native corner computed by the pure
++ * geometry helper for the current suggested transform and monitor size. */
++static void
++phosh_rotate_button_update_placement (PhoshRotateButton *self)
++{
++  PhoshMonitor *monitor;
++  PhoshRotateButtonAnchor anchor;
++  guint32 layer_anchor;
++  int size = PHOSH_ROTATE_BUTTON_SIZE;
++  int w, h;
++
++  monitor = phosh_rotation_manager_get_monitor (self->rotation_manager);
++  if (monitor == NULL || monitor->width <= 0 || monitor->height <= 0)
++    return;
++
++  w = monitor->width;
++  h = monitor->height;
++  anchor = phosh_rotate_button_anchor_for (self->suggested_transform, w, h, size);
++
++  switch (anchor.corner) {
++  case PHOSH_ROTATE_BUTTON_CORNER_TOP_LEFT:
++    layer_anchor = ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP | ZWLR_LAYER_SURFACE_V1_ANCHOR_LEFT;
++    g_object_set (self, "anchor", layer_anchor, NULL);
++    phosh_layer_surface_set_margins (PHOSH_LAYER_SURFACE (self), anchor.y, 0, 0, anchor.x);
++    break;
++  case PHOSH_ROTATE_BUTTON_CORNER_TOP_RIGHT:
++    layer_anchor = ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP | ZWLR_LAYER_SURFACE_V1_ANCHOR_RIGHT;
++    g_object_set (self, "anchor", layer_anchor, NULL);
++    phosh_layer_surface_set_margins (PHOSH_LAYER_SURFACE (self),
++                                     anchor.y, w - anchor.x - size, 0, 0);
++    break;
++  case PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_LEFT:
++    layer_anchor = ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM | ZWLR_LAYER_SURFACE_V1_ANCHOR_LEFT;
++    g_object_set (self, "anchor", layer_anchor, NULL);
++    phosh_layer_surface_set_margins (PHOSH_LAYER_SURFACE (self),
++                                     0, 0, h - anchor.y - size, anchor.x);
++    break;
++  case PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_RIGHT:
++    layer_anchor = ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM | ZWLR_LAYER_SURFACE_V1_ANCHOR_RIGHT;
++    g_object_set (self, "anchor", layer_anchor, NULL);
++    phosh_layer_surface_set_margins (PHOSH_LAYER_SURFACE (self),
++                                     0, w - anchor.x - size, h - anchor.y - size, 0);
++    break;
++  default:
++    g_assert_not_reached ();
++  }
++
++  phosh_layer_surface_set_size (PHOSH_LAYER_SURFACE (self), size, size);
++}
++
++
++static void
++update_visibility (PhoshRotateButton *self)
++{
++  gboolean visible = phosh_rotate_button_is_visible (self);
++
++  if (visible) {
++    phosh_rotate_button_update_placement (self);
++    gtk_widget_set_visible (GTK_WIDGET (self), TRUE);
++    gtk_window_present (GTK_WINDOW (self));
++  } else {
++    gtk_widget_set_visible (GTK_WIDGET (self), FALSE);
++  }
++}
++
++
++static void
++suggested_transform_changed (PhoshRotateButton    *self,
++                             GParamSpec           *pspec,
++                             PhoshRotationManager *manager)
++{
++  PhoshMonitorTransform transform;
++
++  (void) pspec;
++
++  g_return_if_fail (PHOSH_IS_ROTATE_BUTTON (self));
++  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (manager));
++
++  transform = phosh_rotation_manager_get_suggested_transform (manager);
++
++  if (transform == self->suggested_transform)
++    return;
++
++  self->suggested_transform = transform;
++  update_visibility (self);
++}
++
++
++
++static void
++button_clicked (PhoshRotateButton *self, GtkButton *button)
++{
++  (void) button;
++
++  g_return_if_fail (PHOSH_IS_ROTATE_BUTTON (self));
++
++  if (!phosh_rotate_button_is_visible (self))
++    return;
++
++  g_debug ("Rotation suggestion %d accepted", self->suggested_transform);
++  phosh_trigger_feedback ("button-pressed", FALSE);
++  phosh_rotation_manager_set_transform (self->rotation_manager,
++                                        self->suggested_transform);
++
++  /* Consumed: hide until the manager raises a new suggestion. If it keeps
++   * suggesting the same transform the property does not notify again and
++   * the button stays hidden, giving "one suggestion, one confirm". */
++  self->suggested_transform = PHOSH_MONITOR_TRANSFORM_NORMAL;
++  gtk_widget_set_visible (GTK_WIDGET (self), FALSE);
++}
++
++
++static void
++phosh_rotate_button_constructed (GObject *object)
++{
++  PhoshRotateButton *self = PHOSH_ROTATE_BUTTON (object);
++  PhoshWayland *wl = phosh_wayland_get_default ();
++  PhoshMonitor *monitor;
++  GtkWidget *image;
++
++  G_OBJECT_CLASS (phosh_rotate_button_parent_class)->constructed (object);
++
++  /* The shell owns us and outlives us, so don't take a reference: that
++   * would make the shell unfinalizable. */
++  self->rotation_manager =
++    phosh_shell_get_rotation_manager (phosh_shell_get_default ());
++
++  monitor = phosh_rotation_manager_get_monitor (self->rotation_manager);
++  if (monitor == NULL)
++    monitor = phosh_shell_get_primary_monitor (phosh_shell_get_default ());
++
++  g_object_set (PHOSH_LAYER_SURFACE (self),
++                "layer-shell", phosh_wayland_get_zwlr_layer_shell_v1 (wl),
++                "wl-output", monitor ? phosh_monitor_get_wl_output (monitor) : NULL,
++                /* Above regular windows, below the OSK and modals. */
++                "layer", ZWLR_LAYER_SHELL_V1_LAYER_TOP,
++                "kbd-interactivity", FALSE,
++                /* Don't take exclusive space so nothing gets pushed around. */
++                "exclusive-zone", 0,
++                "namespace", "phosh rotate button",
++                NULL);
++
++  gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (self)),
++                               "phosh-rotate-button");
++
++  self->suggested_transform = PHOSH_MONITOR_TRANSFORM_NORMAL;
++  self->button = gtk_button_new ();
++  gtk_button_set_relief (GTK_BUTTON (self->button), GTK_RELIEF_NONE);
++  image = gtk_image_new_from_icon_name ("object-rotate-right-symbolic",
++                                        GTK_ICON_SIZE_BUTTON);
++  gtk_button_set_image (GTK_BUTTON (self->button), image);
++  g_signal_connect_swapped (self->button, "clicked",
++                            G_CALLBACK (button_clicked), self);
++  gtk_container_add (GTK_CONTAINER (self), self->button);
++  gtk_widget_show (self->button);
++
++  g_signal_connect_object (self->rotation_manager, "notify::suggested-transform",
++                           G_CALLBACK (suggested_transform_changed), self,
++                           G_CONNECT_SWAPPED);
++
++  /* Pick up a suggestion that was already active before we were mapped. */
++  suggested_transform_changed (self, NULL, self->rotation_manager);
++}
++
++
++static void
++phosh_rotate_button_class_init (PhoshRotateButtonClass *klass)
++{
++  GObjectClass *object_class = G_OBJECT_CLASS (klass);
++
++  object_class->constructed = phosh_rotate_button_constructed;
++  object_class->dispose = phosh_rotate_button_dispose;
++}
++
++
++static void
++phosh_rotate_button_init (PhoshRotateButton *self)
++{
++  gtk_widget_set_visible (GTK_WIDGET (self), FALSE);
++}
++
++
++GtkWidget *
++phosh_rotate_button_new (void)
++{
++  return g_object_new (PHOSH_TYPE_ROTATE_BUTTON, NULL);
++}
+diff --git a/src/rotate-button.h b/src/rotate-button.h
+new file mode 100644
+index 00000000..4af88fdc
+--- /dev/null
++++ b/src/rotate-button.h
+@@ -0,0 +1,22 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++ */
++
++#pragma once
++
++#include "layersurface.h"
++
++G_BEGIN_DECLS
++
++#define PHOSH_TYPE_ROTATE_BUTTON (phosh_rotate_button_get_type ())
++
++G_DECLARE_FINAL_TYPE (PhoshRotateButton, phosh_rotate_button, PHOSH, ROTATE_BUTTON,
++                      PhoshLayerSurface)
++
++GtkWidget *phosh_rotate_button_new (void);
++
++G_END_DECLS
+diff --git a/src/shell.c b/src/shell.c
+index 5c9a51aa..3fd94722 100644
+--- a/src/shell.c
++++ b/src/shell.c
+@@ -85,6 +85,7 @@
+ #include "quick-setting.h"
+ #include "run-command-manager.h"
+ #include "rotateinfo.h"
++#include "rotate-button.h"
+ #include "rotation-manager.h"
+ #include "sensor-proxy-manager.h"
+ #include "screen-saver-manager.h"
+@@ -213,6 +214,7 @@ typedef struct {
+   PhoshProximity             *proximity;
+   PhoshAmbient               *ambient;
+   PhoshRotationManager       *rotation_manager;
++  PhoshRotateButton          *rotate_button;
+ 
+   gboolean                    startup_finished;
+   guint startup_finished_id;
+@@ -435,6 +437,9 @@ panels_create (PhoshShell *self)
+                                                    monitor));
+   g_object_bind_property (self, "overview-visible", priv->home, "visible", G_BINDING_SYNC_CREATE);
+ 
++  /* Rotation suggestion button, shown by the rotation manager's suggestion */
++  priv->rotate_button = PHOSH_ROTATE_BUTTON (phosh_rotate_button_new ());
++
+   g_signal_connect_swapped (priv->top_panel,
+                             "activated",
+                             G_CALLBACK (on_top_panel_activated),
+@@ -464,6 +469,7 @@ panels_dispose (PhoshShell *self)
+ {
+   PhoshShellPrivate *priv = phosh_shell_get_instance_private (self);
+ 
++  g_clear_pointer (&priv->rotate_button, phosh_cp_widget_destroy);
+   g_clear_pointer (&priv->top_panel, phosh_cp_widget_destroy);
+   g_clear_pointer (&priv->home, phosh_cp_widget_destroy);
+ }
+diff --git a/tests/meson.build b/tests/meson.build
+index 6773411f..1d03546f 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -138,6 +138,7 @@ tests_unit = [
+   'plugin-loader',
+   'quick-setting',
+   'quick-settings-box',
++  'rotate-button-geometry',
+   'rotation-suggestion',
+   'shell-notification',
+   'status-icon',
+diff --git a/tests/test-rotate-button-geometry.c b/tests/test-rotate-button-geometry.c
+new file mode 100644
+index 00000000..54ef4b86
+--- /dev/null
++++ b/tests/test-rotate-button-geometry.c
+@@ -0,0 +1,158 @@
++/*
++ * Copyright (C) 2026 Qianhui Xu
++ *
++ * SPDX-License-Identifier: GPL-3.0-or-later
++ *
++ * Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
++ */
++
++#include <glib.h>
++
++#include "rotate-button-geometry.h"
++
++/* Natural panel size of a portrait phone, in pixels. */
++#define W  1200
++#define H  2000
++#define SZ 48
++
++static void
++assert_anchor (PhoshRotateButtonAnchor anchor,
++               PhoshRotateButtonCorner corner,
++               int                     x,
++               int                     y)
++{
++  g_assert_cmpint (anchor.corner, ==, corner);
++  g_assert_cmpint (anchor.x, ==, x);
++  g_assert_cmpint (anchor.y, ==, y);
++}
++
++
++static void
++test_normal_portrait (void)
++{
++  assert_anchor (phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_NORMAL, W, H, SZ),
++                 PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_LEFT, SZ, H - 2 * SZ);
++}
++
++
++static void
++test_rot90_portrait (void)
++{
++  /* The visible bottom-left corner maps to the native bottom-right one. */
++  assert_anchor (phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_90, W, H, SZ),
++                 PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_RIGHT, W - 2 * SZ, H - 2 * SZ);
++}
++
++
++static void
++test_rot180_portrait (void)
++{
++  assert_anchor (phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_180, W, H, SZ),
++                 PHOSH_ROTATE_BUTTON_CORNER_TOP_RIGHT, W - 2 * SZ, SZ);
++}
++
++
++static void
++test_rot270_portrait (void)
++{
++  assert_anchor (phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_270, W, H, SZ),
++                 PHOSH_ROTATE_BUTTON_CORNER_TOP_LEFT, SZ, SZ);
++}
++
++
++static void
++test_corners_distinct (void)
++{
++  PhoshRotateButtonAnchor anchors[4];
++  int i, j;
++
++  anchors[0] = phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_NORMAL, W, H, SZ);
++  anchors[1] = phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_90, W, H, SZ);
++  anchors[2] = phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_180, W, H, SZ);
++  anchors[3] = phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_270, W, H, SZ);
++
++  for (i = 0; i < 4; i++)
++    for (j = i + 1; j < 4; j++)
++      g_assert_cmpint (anchors[i].corner, !=, anchors[j].corner);
++}
++
++
++static void
++test_landscape (void)
++{
++  assert_anchor (phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_NORMAL, H, W, SZ),
++                 PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_LEFT, SZ, W - 2 * SZ);
++  assert_anchor (phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_90, H, W, SZ),
++                 PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_RIGHT, H - 2 * SZ, W - 2 * SZ);
++}
++
++
++static void
++test_hugs_corner (void)
++{
++  PhoshRotateButtonAnchor anchor =
++    phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_90, W, H, SZ);
++
++  g_assert_cmpint (anchor.x + SZ, ==, W - SZ);
++  g_assert_cmpint (anchor.y + SZ, ==, H - SZ);
++}
++
++
++static void
++test_clamped_small_screen (void)
++{
++  PhoshRotateButtonAnchor anchor =
++    phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_NORMAL, 100, 100, SZ);
++
++  g_assert_cmpint (anchor.corner, ==, PHOSH_ROTATE_BUTTON_CORNER_BOTTOM_LEFT);
++  g_assert_cmpint (anchor.x, >=, 0);
++  g_assert_cmpint (anchor.y, >=, 0);
++  g_assert_cmpint (anchor.x + SZ, <=, 100);
++  g_assert_cmpint (anchor.y + SZ, <=, 100);
++}
++
++
++static void
++test_clamped_degenerate (void)
++{
++  PhoshRotateButtonAnchor anchor =
++    phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_180, 100, 100, 200);
++
++  g_assert_cmpint (anchor.x, ==, 0);
++  g_assert_cmpint (anchor.y, ==, 0);
++}
++
++
++static void
++test_deterministic (void)
++{
++  PhoshRotateButtonAnchor a =
++    phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_270, W, H, SZ);
++  PhoshRotateButtonAnchor b =
++    phosh_rotate_button_anchor_for (PHOSH_MONITOR_TRANSFORM_270, W, H, SZ);
++
++  g_assert_cmpint (a.corner, ==, b.corner);
++  g_assert_cmpint (a.x, ==, b.x);
++  g_assert_cmpint (a.y, ==, b.y);
++}
++
++
++int
++main (int   argc,
++      char *argv[])
++{
++  g_test_init (&argc, &argv, NULL);
++
++  g_test_add_func ("/phosh/rotate-button-geometry/normal-portrait", test_normal_portrait);
++  g_test_add_func ("/phosh/rotate-button-geometry/rot90-portrait", test_rot90_portrait);
++  g_test_add_func ("/phosh/rotate-button-geometry/rot180-portrait", test_rot180_portrait);
++  g_test_add_func ("/phosh/rotate-button-geometry/rot270-portrait", test_rot270_portrait);
++  g_test_add_func ("/phosh/rotate-button-geometry/corners-distinct", test_corners_distinct);
++  g_test_add_func ("/phosh/rotate-button-geometry/landscape", test_landscape);
++  g_test_add_func ("/phosh/rotate-button-geometry/hugs-corner", test_hugs_corner);
++  g_test_add_func ("/phosh/rotate-button-geometry/clamped-small-screen", test_clamped_small_screen);
++  g_test_add_func ("/phosh/rotate-button-geometry/clamped-degenerate", test_clamped_degenerate);
++  g_test_add_func ("/phosh/rotate-button-geometry/deterministic", test_deterministic);
++
++  return g_test_run ();
++}

@@ -1,0 +1,44 @@
+phosh !2018 rework b92b97a5 — post-test restore readback (2026-12-26, UTC 02:51-02:54)
+device: TB322FC/elden, Linux b slot, kernel 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+
+command (device side, via device-ctl ssh under device-lock):
+  sha256sum /usr/libexec/phosh | cut -d' ' -f1
+  echo pids=$(ps -eo comm | grep -cx phosh)
+  echo divert=$(dpkg-divert --list 2>/dev/null | grep -c elden-phosh-override)
+  echo hold=$(apt-mark showhold 2>/dev/null | grep -cx phosh)
+  pid=$(ps -eo pid=,comm= | awk '$2=="phosh"{print $1; exit}')
+  echo debugenv=$(tr '\0' '\n' < /proc/$pid/environ | grep -c ^G_MESSAGES_DEBUG=)
+  echo left=$(ls /tmp/phosh2018-* /tmp/phosh-2018-rework /tmp/p1-fullscreen-test.py \
+              /tmp/elden-phosh-2018-rework-test.active /home/xuqianhui1001/.phoshdebug 2>/dev/null)
+  runuser -u xuqianhui1001 -- env HOME=/home/xuqianhui1001 XDG_RUNTIME_DIR=/run/user/1001 \
+    DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus sh -c \
+    'gsettings get org.gnome.settings-daemon.peripherals.touchscreen orientation-lock;
+     wlr-randr --output DSI-1 | grep -i transform'
+  systemctl is-active greetd
+
+readback:
+  8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e   (stock /usr/libexec/phosh sha256)
+  pids=1
+  divert=0
+  hold=0
+  debugenv=0
+  left=            (no leftover files)
+  lock=true        (pre-test value read at run1 start: true; see note below)
+    Transform: 270 (same value as at run1 phosh startup before any test action: transform is 3)
+  active           (greetd)
+
+backup of overwritten file:
+  on device: /usr/libexec/phosh -> diverted to /usr/libexec/phosh.dpkg-dist by phosh-install.sh
+             (byte-identical stock, sha 8f6dc44b..., restored by dpkg-divert --rename --remove)
+  host copy: device/out/phosh-2018-20261224/orig-phosh-stock-8f6dc44b.bin
+             sha256 8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+
+note on orientation-lock:
+  run1 read original_orientation_lock=true. The script's cleanup restores via
+  `runuser -u xuqianhui1001 -- dbus-run-session -- gsettings set ...` (separate bus);
+  the live session dconf-service kept the value written during the test (false), so
+  run2/run3 read original=false and restored false.
+  After run3 the value was explicitly restored to true on the live session bus
+  (XDG_RUNTIME_DIR=/run/user/1001 + DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus)
+  and read back `true` (see readback above). transform 270 was not changed back because
+  it already was 3 (270) at run1 phosh startup before any test action.

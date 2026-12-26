@@ -1,0 +1,108 @@
+start_utc=20261226T024441Z target_bin=d59c020d0d730da656eb56aaff86f17425aa792afa977411973c0dbe63c0845f stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+branch_head=b92b97a5 (rotation-suggestion-rework, 4 commits)
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  10AF5J0FHQ0039G  device  = 未知串号（先查 device/docs/DEVICE/README §1.1 再动）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+pre_phosh_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+original_orientation_lock=true
+== 建立 divert
+正在添加 通过 elden-phosh-override 从 /usr/libexec/phosh 到 /usr/libexec/phosh.dpkg-dist 的转移
+== 安装自编 phosh
+== 钉住
+== 现状
+    /usr/libexec/phosh  = d59c020d0d730da6  (10941608 B)
+    /usr/libexec/phosh.dpkg-dist = 8f6dc44b86c049c9  (2365464 B)
+    divert: 已在位
+    hold:   已在位
+    登记: d59c020d0d730da656eb56aaff86f17425aa792afa977411973c0dbe63c0845f  phosh-2018-rework
+
+生效需要重开桌面会话：systemctl restart greetd（会关掉所有 app）
+old_phosh_pid=156231
+new_phosh_pid=172288 old=156231 pids=1
+debug_env=OK
+/usr/libexec/phosh
+d59c020d0d730da656eb56aaff86f17425aa792afa977411973c0dbe63c0845f
+unlock_via_wtype=1
+[lock] acquired（1 pid=1489660）
+There is no member named priv.
+[Inferior 1 (process 172288) detached]
+[lock] acquired（1 pid=1489864）
+baseline_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=(null)
+baseline_vals mode=2 claimed=1 inhibited=0 shell=0 sugg=(null) button= pids=1
+baseline=PASS
+[lock] acquired（1 pid=1490050）
+There is no member named priv.
+[Inferior 1 (process 172288) detached]
+sugg_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=left-up
+sugg_vals orient=left-up button=
+sugg_on=FAIL
+sugg_expired_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=(null)
+sugg_expired_vals orient=(null) button=
+sugg_expire=FAIL
+pre_click_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=left-up
+[lock] acquired（1 pid=1490672）
+There is no member named priv.
+Attempt to extract a component of a value that is not a structure pointer.
+[Inferior 1 (process 172288) detached]
+accepted_log=MISSING
+post_click_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=(null)
+post_click_button= monitor_  Transform: 270
+suggestion_accept=FAIL
+pre_p1_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=(null)
+[lock] acquired（1 pid=1491115）
+app_pid=179229
+inhibit_on_log=SEEN
+fullscreen_state
+STATE mode=2 claimed=0 desired=0 lock=0 inhibited=1 blanked=0 shell=0
+SUGG orient=(null)
+fullscreen_vals mode=2 claimed=0 desired=0 inhibited=1
+fullscreen=PASS
+release_log=SEEN
+inhibit_off_log=SEEN
+after_close_state
+STATE mode=2 claimed=1 desired=1 lock=0 inhibited=0 blanked=0 shell=0
+SUGG orient=(null)
+after_close_vals mode=2 claimed=1 desired=1 inhibited=0
+after_close=PASS
+final_phosh_count=1
+journal_critical=0 journal_warning=0
+== phosh !2018 rework b92b97a5 真机摘要（20261226T024441Z）==
+log=/home/xuqianhui/y700-elden/phosh/reports/artifacts/phosh-2018-rework-device-20261226/journal.txt lines=489
+-- inhibit 日志 --
+12月 26 10:45:37.625863 elden phosh[172288]: Rotation suggestion inhibited: 1 (landscape: 1)
+12月 26 10:45:40.704664 elden phosh[172288]: Rotation suggestion inhibited: 0 (landscape: 1)
+-- claim/accept/rotate 事件 --
+12月 26 10:45:05.711020 elden phosh[172288]: Claiming accelerometer: 1
+12月 26 10:45:05.752682 elden phosh[172288]: Claimed accelerometer
+12月 26 10:45:06.444984 elden phosh[172288]: Setting mode: 2
+12月 26 10:45:37.625869 elden phosh[172288]: Claiming accelerometer: 0
+12月 26 10:45:37.634822 elden phosh[172288]: Released accelerometer
+12月 26 10:45:40.704686 elden phosh[172288]: Claiming accelerometer: 1
+12月 26 10:45:40.733334 elden phosh[172288]: Claimed accelerometer
+-- 计数 --
+inhibit_on=1 inhibit_off=1 accepted=0
+released=1 failed_claim=0 stale=0
+critical=0 warning=0
+restore=OK stock_sha=8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e
+restore_pids=0
+restore_divert=0
+restore_hold=0
+restore_debugenv=none
+orientation_lock_restored=true (original=true)
+RESULT=FAIL

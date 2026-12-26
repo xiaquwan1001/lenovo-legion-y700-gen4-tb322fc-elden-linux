@@ -1,0 +1,297 @@
+From 4f7558e1e98bbeb151fe3782921e09db908df1c0 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:37:58 +0800
+Subject: [PATCH 1/4] rotation-manager: Guard async Claim/Release and keep
+ picked mode
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Track the desired claim state separately from the confirmed one so a state
+change while a delayed Claim reply is in flight still releases the
+accelerometer. Drop stale callbacks with a request serial and a weak
+reference, and retry on a later state change when a Claim fails.
+
+Always release the sensor on orientation-lock and don't let a
+has-accelerometer change override a mode the user picked.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM) — reviewed by the author.
+---
+ src/rotation-manager.c | 144 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 109 insertions(+), 35 deletions(-)
+
+diff --git a/src/rotation-manager.c b/src/rotation-manager.c
+index 0645fa7a..e65e9f52 100644
+--- a/src/rotation-manager.c
++++ b/src/rotation-manager.c
+@@ -45,6 +45,8 @@ typedef struct _PhoshRotationManager {
+   GObject                  parent;
+ 
+   gboolean                 claimed;
++  gboolean                 desired_claim;
++  guint                    claim_serial;
+   GCancellable            *cancel;
+   PhoshSensorProxyManager *sensor_proxy_manager;
+   PhoshLockscreenManager  *lockscreen_manager;
+@@ -59,6 +61,11 @@ typedef struct _PhoshRotationManager {
+   PhoshRotationManagerMode mode;
+ } PhoshRotationManager;
+ 
++typedef struct _ClaimRequest {
++  GWeakRef weak_self;
++  guint    serial;
++} ClaimRequest;
++
+ G_DEFINE_TYPE (PhoshRotationManager, phosh_rotation_manager, G_TYPE_OBJECT);
+ 
+ 
+@@ -144,77 +151,127 @@ match_orientation (PhoshRotationManager *self)
+   return TRUE;
+ }
+ 
++static ClaimRequest *
++claim_request_new (PhoshRotationManager *self, guint serial)
++{
++  ClaimRequest *req = g_new0 (ClaimRequest, 1);
++
++  g_weak_ref_init (&req->weak_self, self);
++  req->serial = serial;
++
++  return req;
++}
++
++static void
++claim_request_free (ClaimRequest *req)
++{
++  g_weak_ref_clear (&req->weak_self);
++  g_free (req);
++}
++
+ static void
+ on_accelerometer_claimed (PhoshSensorProxyManager *sensor_proxy_manager,
+                           GAsyncResult            *res,
+-                          PhoshRotationManager    *self)
++                          gpointer                 user_data)
+ {
++  ClaimRequest *req = user_data;
++  g_autoptr (PhoshRotationManager) self = g_weak_ref_get (&req->weak_self);
+   g_autoptr (GError) err = NULL;
+   gboolean success;
+ 
+-  g_return_if_fail (PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager));
++  if (!PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager)) {
++    claim_request_free (req);
++    return;
++  }
+ 
+   success = phosh_dbus_sensor_proxy_call_claim_accelerometer_finish (
+     PHOSH_DBUS_SENSOR_PROXY (sensor_proxy_manager),
+     res, &err);
+ 
++  if (self == NULL) {
++    claim_request_free (req);
++    return;
++  }
++
+   if (!success) {
+     phosh_async_error_warn (err, "Failed to claim accelerometer");
++    if (req->serial == self->claim_serial) {
++      /* Let a later state change retry instead of keeping a desired state
++       * that never became true. */
++      self->desired_claim = self->claimed;
++    }
++    claim_request_free (req);
+     return;
+   }
+ 
+-  g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
+-  g_return_if_fail (sensor_proxy_manager == self->sensor_proxy_manager);
++  if (req->serial != self->claim_serial) {
++    g_debug ("Ignoring stale claim result");
++    claim_request_free (req);
++    return;
++  }
+ 
+   g_debug ("Claimed accelerometer");
+   self->claimed = TRUE;
+   match_orientation (self);
++  claim_request_free (req);
+ }
+ 
+ static void
+ on_accelerometer_released (PhoshSensorProxyManager *sensor_proxy_manager,
+                            GAsyncResult            *res,
+-                           PhoshRotationManager    *self)
++                           gpointer                 user_data)
+ {
++  ClaimRequest *req = user_data;
++  g_autoptr (PhoshRotationManager) self = g_weak_ref_get (&req->weak_self);
+   g_autoptr (GError) err = NULL;
+   gboolean success;
+ 
+-  g_return_if_fail (PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager));
++  if (!PHOSH_IS_SENSOR_PROXY_MANAGER (sensor_proxy_manager)) {
++    claim_request_free (req);
++    return;
++  }
+ 
+   success = phosh_dbus_sensor_proxy_call_release_accelerometer_finish (
+     PHOSH_DBUS_SENSOR_PROXY (sensor_proxy_manager),
+     res, &err);
+ 
+-  if (!success) {
+-    phosh_async_error_warn (err, "Failed to release accelerometer cleanly");
+-    return;
++  if (self != NULL && req->serial == self->claim_serial) {
++    if (!success)
++      phosh_async_error_warn (err, "Failed to release accelerometer cleanly");
++    else
++      g_debug ("Released accelerometer");
++  } else {
++    g_debug ("Ignoring stale release result");
+   }
+ 
+-  g_debug ("Released accelerometer");
++  claim_request_free (req);
+ }
+ 
+ static void
+ phosh_rotation_manager_claim_accelerometer (PhoshRotationManager *self, gboolean claim)
+ {
+-  if (claim == self->claimed)
+-    return;
++  ClaimRequest *req;
++  guint serial;
+ 
+   if (!self->sensor_proxy_manager)
+     return;
+ 
++  serial = ++self->claim_serial;
++  req = claim_request_new (self, serial);
++
+   g_debug ("Claiming accelerometer: %d", claim);
+   if (claim) {
+     phosh_dbus_sensor_proxy_call_claim_accelerometer (
+       PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager),
+       self->cancel,
+       (GAsyncReadyCallback)on_accelerometer_claimed,
+-      self);
++      req);
+   } else {
+     phosh_dbus_sensor_proxy_call_release_accelerometer (
+       PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager),
+       self->cancel,
+       (GAsyncReadyCallback)on_accelerometer_released,
+-      self);
++      req);
+     /* Immediately mark the sensor as released */
+     self->claimed = FALSE;
+   }
+@@ -226,15 +283,22 @@ on_has_accelerometer_changed (PhoshRotationManager    *self,
+                               PhoshSensorProxyManager *proxy)
+ {
+   gboolean has_accel;
+-  PhoshRotationManagerMode mode;
+ 
+   has_accel = phosh_dbus_sensor_proxy_get_has_accelerometer (
+     PHOSH_DBUS_SENSOR_PROXY (self->sensor_proxy_manager));
+ 
+   g_debug ("Found %s accelerometer", has_accel ? "a" : "no");
+ 
+-  mode = has_accel ? PHOSH_ROTATION_MANAGER_MODE_SENSOR : PHOSH_ROTATION_MANAGER_MODE_OFF;
+-  phosh_rotation_manager_set_mode (self, mode);
++  if (!has_accel) {
++    phosh_rotation_manager_set_mode (self, PHOSH_ROTATION_MANAGER_MODE_OFF);
++    return;
++  }
++
++  /* Don't override a mode the user picked */
++  if (self->mode != PHOSH_ROTATION_MANAGER_MODE_OFF)
++    return;
++
++  phosh_rotation_manager_set_mode (self, PHOSH_ROTATION_MANAGER_MODE_SENSOR);
+ }
+ 
+ /**
+@@ -290,26 +354,34 @@ fixup_lockscreen_orientation (PhoshRotationManager *self, gboolean lock)
+ }
+ 
+ 
+-static void
+-claim_or_release_accelerometer (PhoshRotationManager *self)
++/* The accelerometer is only needed when the sensor drives the screen. */
++static gboolean
++claim_accelerometer_needed (PhoshRotationManager *self)
+ {
+-  gboolean claim = TRUE;
+-
+-  /* No need for accel on screen blank, saves power */
+-  if (phosh_shell_get_state (phosh_shell_get_default ()) & PHOSH_STATE_BLANKED)
+-    claim = FALSE;
++  if (self->blanked || self->orientation_locked)
++    return FALSE;
+ 
+-  /* No need for accel on orientation lock, saves power */
+-  if (self->orientation_locked)
+-    claim = FALSE;
++  switch (self->mode) {
++  case PHOSH_ROTATION_MANAGER_MODE_SENSOR:
++    return TRUE;
++  case PHOSH_ROTATION_MANAGER_MODE_OFF:
++  default:
++    return FALSE;
++  }
++}
+ 
+-  /* No need for accel when automatic rotation is not requested or possible */
+-  if (self->mode == PHOSH_ROTATION_MANAGER_MODE_OFF)
+-    claim = FALSE;
++static void
++claim_or_release_accelerometer (PhoshRotationManager *self)
++{
++  gboolean claim = claim_accelerometer_needed (self);
+ 
+-  if (claim == self->claimed)
++  /* desired_claim tracks the last request, not just the confirmed state: the
++   * Claim reply waits for the first sensor reading and can be cancelled by a
++   * state change before it arrives. */
++  if (claim == self->desired_claim)
+     return;
+ 
++  self->desired_claim = claim;
+   phosh_rotation_manager_claim_accelerometer (self, claim);
+ }
+ 
+@@ -380,6 +452,9 @@ on_accelerometer_orientation_changed (PhoshRotationManager    *self,
+   g_return_if_fail (PHOSH_IS_ROTATION_MANAGER (self));
+   g_return_if_fail (self->sensor_proxy_manager == sensor);
+ 
++  if (!self->claimed)
++    return;
++
+   match_orientation (self);
+ }
+ 
+@@ -515,6 +590,7 @@ phosh_rotation_manager_dispose (GObject *object)
+ {
+   PhoshRotationManager *self = PHOSH_ROTATION_MANAGER (object);
+ 
++  self->claim_serial++;
+   g_cancellable_cancel (self->cancel);
+   g_clear_object (&self->cancel);
+ 
+@@ -636,11 +712,9 @@ phosh_rotation_manager_set_orientation_locked (PhoshRotationManager *self, gbool
+ 
+   self->orientation_locked = locked;
+   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ORIENTATION_LOCKED]);
++  claim_or_release_accelerometer (self);
+ 
+-  /* We don't need accel if orientation locked and vice versa */
+-  if (self->claimed == self->orientation_locked)
+-    claim_or_release_accelerometer (self);
+-  else
++  if (!self->orientation_locked)
+     match_orientation (self);
+ }
+ 
