@@ -1,0 +1,24 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2422712）
+---fw-outputs
+/usr/lib/firmware/qcom/sm8750/gen80000_zap.mbn=12088 9月28日 22:21 /usr/lib/firmware/qcom/sm8750/gen80000_zap.mbn
+/usr/lib/firmware/qcom/sm8750/gen80000_gmu.bin=88896 9月28日 22:21 /usr/lib/firmware/qcom/sm8750/gen80000_gmu.bin
+/usr/lib/firmware/qcom/sm8750/gen80000_sqe.fw=111892 9月28日 22:21 /usr/lib/firmware/qcom/sm8750/gen80000_sqe.fw
+/usr/lib/firmware/qcom/sm8750/gen80000_aqe.fw=25340 9月28日 22:21 /usr/lib/firmware/qcom/sm8750/gen80000_aqe.fw
+/usr/lib/firmware/novatek_ts_csot_3k_fw.bin=253952 9月28日 22:55 /usr/lib/firmware/novatek_ts_csot_3k_fw.bin
+/usr/lib/firmware/awinic/y700-gen4-speakers.bin=1792 9月28日 23:19 /usr/lib/firmware/awinic/y700-gen4-speakers.bin
+/usr/lib/firmware/qcom/vpu/vpu35_p4.mbn=2392776 12月20日 11:19 /usr/lib/firmware/qcom/vpu/vpu35_p4.mbn
+/usr/lib/firmware/qca/tmel_peach_20.elf=56752 10月28日 09:55 /usr/lib/firmware/qca/tmel_peach_20.elf
+/usr/share/qcom/sm8750/LENOVO/TB322FC/sensors/sns_reg.conf=271 10月 9日 09:01
+---sensorsdir
+总计 28
+drwxr-xr-x 4 root root  4096 10月28日 09:55 .
+drwxr-xr-x 5 root root  4096 12月18日 21:01 ..
+drwxr-xr-x 2 root root 12288 10月 9日 09:01 config
+drwxrwxr-x 2 root root  4096 10月28日 09:55 registry
+-rw-r--r-- 1 root root   271 10月 9日 09:01 sns_reg.conf
+---super
+lrwxrwxrwx 1 root root 11 12月26日 11:48 /dev/disk/by-partlabel/super -> ../../sda10
+lrwxrwxrwx 1 root root 11 12月26日 11:48 /dev/disk/by-partlabel/userdata -> ../../sda16
+---cleanup
+tmp_clean

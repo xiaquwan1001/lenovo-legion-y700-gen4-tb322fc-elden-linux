@@ -1,0 +1,25 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2420921）
+---all-partlabels
+abl_a abl_b ALIGN_TO_128K_1 ALIGN_TO_128K_2 aop_a aop_b aop_config_a aop_config_b apdp apdpb bluetooth_a bluetooth_b boot_a boot_b cdt connsec cpucp_a cpucp_b cpucp_dtb_a cpucp_dtb_b ddr devcfg_a devcfg_b devinfo dpm dsp_a dsp_b dtbo_a dtbo_b featenabler_a featenabler_b frp fsc fsg hyp_a hyp_b imagefv_a imagefv_b init_boot_a init_boot_b keymaster_a keymaster_b keystore lenovocust lenovolock lenovoraw linux17 logfs mdcompress metadata misc modem_a modem_b modemst1 modemst2 multiimgoem_a multiimgoem_b multiimgqti_a multiimgqti_b pdp_a pdp_b pdp_cdb_a pdp_cdb_b persist proinfo pstoreblk pstoredump pvmfw_a pvmfw_b qmcs qupfw_a qupfw_b qweslicstore_a qweslicstore_b rawdump recovery_a recovery_b secdata shrm_a shrm_b soccp_dcd_a soccp_dcd_b soccp_debug_a soccp_debug_b spunvm spuservice_a spuservice_b ssd storsec super toolsfv tz_a tz_b tzsc uefi_a uefi_b uefisecapp_a uefisecapp_b uefivarstore userdata vbmeta_a vbmeta_b vbmeta_system_a vbmeta_system_b vendor_boot_a vendor_boot_b xbl_a xbl_b xbl_config_a xbl_config_b xbl_ramdump_a xbl_ramdump_b xbl_sc_logs xbl_sc_test_mode 
+---sde-list
+lrwxrwxrwx 1 root root 10 12月26日 11:48 bluetooth_a -> ../../sde7
+lrwxrwxrwx 1 root root 11 12月26日 11:48 bluetooth_b -> ../../sde40
+lrwxrwxrwx 1 root root 10 12月26日 11:48 modem_a -> ../../sde6
+lrwxrwxrwx 1 root root 11 12月26日 11:48 modem_b -> ../../sde39
+---blkid-readonly
+NAME          SIZE FSTYPE LABEL
+loop0       914.6M erofs  
+loop1       246.2M erofs  
+loop2       221.4M erofs  
+loop3           1G ext4   vendor
+loop4        29.6M ext4   
+loop5         1.2M ext4   
+loop6         268K ext4   
+loop7         8.6M ext4   
+loop8         264K ext4   
+loop9         4.6M ext4   
+loop10       28.1M ext4   
+---vendor-any
+vendor_boot_a
+vendor_boot_b

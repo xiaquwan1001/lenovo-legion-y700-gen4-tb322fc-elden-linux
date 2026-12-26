@@ -1,0 +1,52 @@
+# rework jar vs device stock jar (dex-level structural equivalence)
+date_utc=2026-12-26T03:26:55Z
+stock_jar  sha256=f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057  defer_from_device=/opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar (f5f765df…, tar 12-22)
+rework_jar sha256=0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503
+stock_dex  sha256=0f4e02b4dcf1b4a25d1cdc909de1571a2aeb3b46e30554ced59578422b305f87
+rework_dex sha256=b96ef1f1c4d5df510942ce166c8c8960bdb5285102fe3db354e4b61d57cb3156
+dexdump=/home/xuqianhui/android-dev/sdk/build-tools/36.0.0/dexdump
+
+## dexdump -l plain: class count
+stock=1704 rework=1704
+## method signature multiset diff (41523 signatures each)
+only_in_stock=0 only_in_rework=0
+## method body (insns size) diff over 13010 code bodies
+only_in_stock={('Landroid/app/AlertDialog$Builder;', 'setOnDismissListener', '(Landroid/content/DialogInterface$OnDismissListener;)Landroid/app/AlertDialog$Builder;', 13)}
+only_in_rework={('Landroid/app/AlertDialog$Builder;', 'setOnDismissListener', '(Landroid/content/DialogInterface$OnDismissListener;)Landroid/app/AlertDialog$Builder;', 6)}
+
+## Builder.setOnDismissListener bytecode (stock, 13 code units, has println)
+      name          : 'setOnDismissListener'
+      type          : '(Landroid/content/DialogInterface$OnDismissListener;)Landroid/app/AlertDialog$Builder;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 4
+      ins           : 2
+      outs          : 2
+      insns size    : 13 16-bit code units
+0d3220:                                        |[0d3220] android.app.AlertDialog$Builder.setOnDismissListener:(Landroid/content/DialogInterface$OnDismissListener;)Landroid/app/AlertDialog$Builder;
+0d3230: 6200 a666                              |0000: sget-object v0, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@66a6
+0d3234: 1a01 9f06                              |0002: const-string v1, "AlertDialog.Builder setOnDismissListener called" // string@069f
+0d3238: 6e20 9e3d 1000                         |0004: invoke-virtual {v0, v1}, Ljava/io/PrintStream;.println:(Ljava/lang/String;)V // method@3d9e
+0d323e: 5420 a80f                              |0007: iget-object v0, v2, Landroid/app/AlertDialog$Builder;.dialog:Landroid/app/AlertDialog; // field@0fa8
+0d3242: 6e20 6203 3000                         |0009: invoke-virtual {v0, v3}, Landroid/app/AlertDialog;.setOnDismissListener:(Landroid/content/DialogInterface$OnDismissListener;)V // method@0362
+0d3248: 1102                                   |000c: return-object v2
+      catches       : (none)
+      positions     :
+## Builder.setOnDismissListener bytecode (rework, 6 code units, no println)
+      name          : 'setOnDismissListener'
+      type          : '(Landroid/content/DialogInterface$OnDismissListener;)Landroid/app/AlertDialog$Builder;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 2
+      insns size    : 6 16-bit code units
+0ac340:                                        |[0ac340] android.app.AlertDialog$Builder.setOnDismissListener:(Landroid/content/DialogInterface$OnDismissListener;)Landroid/app/AlertDialog$Builder;
+0ac350: 5410 a80f                              |0000: iget-object v0, v1, Landroid/app/AlertDialog$Builder;.dialog:Landroid/app/AlertDialog; // field@0fa8
+0ac354: 6e20 6203 2000                         |0002: invoke-virtual {v0, v2}, Landroid/app/AlertDialog;.setOnDismissListener:(Landroid/content/DialogInterface$OnDismissListener;)V // method@0362
+0ac35a: 1101                                   |0005: return-object v1
+      catches       : (none)
+      positions     :
+## strings check in classes.dex
+stock  'setOnDismissListener called' count=1
+rework 'setOnDismissListener called' count=0

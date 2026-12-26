@@ -1,0 +1,7 @@
+libandroid: fail cleanly when no OpenXR runtime is present
+
+xr_lazy_call() called the dlopen()/dlsym() result unchecked, so a
+missing loader jumped to NULL. Return XR_ERROR_RUNTIME_UNAVAILABLE or
+XR_ERROR_FUNCTION_UNSUPPORTED and skip the runtimeName suffix.
+
+Closes #129.

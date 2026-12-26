@@ -1,0 +1,52 @@
+From f25516611b06fdd08a8c631ddcaba9f8057e2701 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:38:36 +0800
+Subject: [PATCH] libandroid: fail cleanly when no OpenXR runtime is present
+
+xr_lazy_call() called the dlopen()/dlsym() result unchecked, so a
+missing loader jumped to NULL. Return XR_ERROR_RUNTIME_UNAVAILABLE or
+XR_ERROR_FUNCTION_UNSUPPORTED and skip the runtimeName suffix.
+
+Closes #129.
+---
+ src/libandroid/native_window.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/src/libandroid/native_window.c b/src/libandroid/native_window.c
+index 6866497..340dfe8 100644
+--- a/src/libandroid/native_window.c
++++ b/src/libandroid/native_window.c
+@@ -501,9 +501,21 @@ static inline __attribute__((__always_inline__)) XrResult xr_lazy_call(char *fun
+ {
+ 	if (!openxr_loader_handle) {
+ 		openxr_loader_handle = dlopen("libopenxr_loader.so.1", RTLD_LAZY);
++		if (!openxr_loader_handle) {
++			fprintf(stderr, "xr: cannot load libopenxr_loader.so.1 (%s); returning XR_ERROR_RUNTIME_UNAVAILABLE for %s\n",
++			        dlerror(), func_name);
++			return XR_ERROR_RUNTIME_UNAVAILABLE;
++		}
+ 	}
+ 
++	dlerror();
+ 	xr_func func = dlsym(openxr_loader_handle, func_name);
++	if (!func) {
++		fprintf(stderr, "xr: libopenxr_loader.so.1 has no symbol %s (%s); returning XR_ERROR_FUNCTION_UNSUPPORTED\n",
++		        func_name, dlerror());
++		return XR_ERROR_FUNCTION_UNSUPPORTED;
++	}
++
+ 	return func(__builtin_va_arg_pack());
+ }
+ 
+@@ -545,6 +557,8 @@ XrResult bionic_xrCreateSession(XrInstance instance, XrSessionCreateInfo *create
+ XrResult bionic_xrGetInstanceProperties(XrInstance instance, XrInstanceProperties *instanceProperties)
+ {
+ 	XrResult ret = xr_lazy_call("xrGetInstanceProperties", instance, instanceProperties);
++	if (ret != XR_SUCCESS)
++		return ret;
+ 
+ 	strncat(instanceProperties->runtimeName, " (With ATL meta-layer)",
+ 	        XR_MAX_RUNTIME_NAME_SIZE - 1 - strlen(instanceProperties->runtimeName));
+-- 
+2.53.0
+

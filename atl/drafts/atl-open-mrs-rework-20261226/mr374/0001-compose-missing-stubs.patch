@@ -1,0 +1,46 @@
+From dc08d30f1f6831d1975eda3d54f4100ddfd27d3b Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:38:36 +0800
+Subject: [PATCH] api-impl: add ViewGroup.setTransitionGroup and
+ WindowInsets.inset stubs
+
+Compose apps call both methods and abort with NoSuchMethodError without
+them. Add no-op stubs, like the existing inset getters that return 0.
+
+Closes #130.
+---
+ src/api-impl/android/view/ViewGroup.java    | 2 ++
+ src/api-impl/android/view/WindowInsets.java | 4 ++++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/src/api-impl/android/view/ViewGroup.java b/src/api-impl/android/view/ViewGroup.java
+index d1aa152..412845a 100644
+--- a/src/api-impl/android/view/ViewGroup.java
++++ b/src/api-impl/android/view/ViewGroup.java
+@@ -630,6 +630,8 @@ public class ViewGroup extends View implements ViewParent, ViewManager {
+ 
+ 	public boolean getClipToPadding() { return false; }
+ 
++	public void setTransitionGroup(boolean transitionGroup) {}
++
+ 	public boolean isTransitionGroup() { return false; }
+ 
+ 	public static class LayoutParams {
+diff --git a/src/api-impl/android/view/WindowInsets.java b/src/api-impl/android/view/WindowInsets.java
+index 15b38c4..7a407c7 100644
+--- a/src/api-impl/android/view/WindowInsets.java
++++ b/src/api-impl/android/view/WindowInsets.java
+@@ -25,6 +25,10 @@ public class WindowInsets {
+ 		return this;
+ 	}
+ 
++	public WindowInsets inset(int left, int top, int right, int bottom) {
++		return this;
++	}
++
+ 	public int getSystemWindowInsetLeft() {
+ 		return 0;
+ 	}
+-- 
+2.53.0
+

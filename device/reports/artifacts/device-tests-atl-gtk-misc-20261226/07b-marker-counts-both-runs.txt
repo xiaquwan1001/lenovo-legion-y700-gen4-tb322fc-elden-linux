@@ -1,0 +1,28 @@
+== 07-atl-rework-mr383-atl.log lines=140
+  onJsConfirm                                1
+  AlertDialog.Builder setMessage called      1
+  setPositiveButton called                   1
+  setNegativeButton called                   1
+  setOnDismissListener                       0
+  showing the Dialog                         1
+  - onCreate - Dialog!                       1
+  timed out waiting for the JsResult         1
+  NoSuchMethodError                          0
+  JNI DETECTED ERROR                         0
+  Fatal signal                               0
+  SIGABRT                                    0
+  SIGSEGV                                    0
+== 09b-atl-stock-control-atl.log lines=141
+  onJsConfirm                                1
+  AlertDialog.Builder setMessage called      1
+  setPositiveButton called                   1
+  setNegativeButton called                   1
+  setOnDismissListener                       1
+  showing the Dialog                         1
+  - onCreate - Dialog!                       1
+  timed out waiting for the JsResult         1
+  NoSuchMethodError                          0
+  JNI DETECTED ERROR                         0
+  Fatal signal                               0
+  SIGABRT                                    0
+  SIGSEGV                                    0

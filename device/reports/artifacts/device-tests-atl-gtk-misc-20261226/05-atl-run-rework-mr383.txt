@@ -1,0 +1,16 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+=== pre-run jar sha (device) ===
+[lock] acquired（1 pid=2404004）
+0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503  /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+fe705a1599e6ce0c86f6a288bc361c9ffb3f6885dcfcc0baacca1921fe7a5a9e  /home/xuqianhui1001/atl-accelerace.apk
+2026年 12月 26日 星期六 03:55:05 UTC
+=== put device script ===
+[lock] acquired（1 pid=2404243）
+put: /tmp/device-run-atl-mr383-v2.sh sha=4a810b56a99e2765610b0fc3b35f56723b03378629e539a3e29c97bfd252e9ff size=2788
+=== run atl (rework jar, tag mr383v2) ===
+[lock] acquired（1 pid=2404297）
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+=== host rc=124 ===

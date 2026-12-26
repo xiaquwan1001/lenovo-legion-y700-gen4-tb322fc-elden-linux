@@ -1,0 +1,66 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2412261）
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+
+Session terminated, killing shell... ...killed.
+=== meta ===
+jar_sha_at_run=f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057
+apk_sha_at_run=fe705a1599e6ce0c86f6a288bc361c9ffb3f6885dcfcc0baacca1921fe7a5a9e
+date_start=2026-12-26T03:58:45Z
+weston_wait_loops=1
+date_end=2026-12-26T04:00:36Z
+=== marker counts ===
+onCreate=2
+onJsConfirm=1
+making an AlertDialog=1
+setMessage called=2
+setPositiveButton called=1
+setNegativeButton called=1
+setOnDismissListener=1
+setOnDismissListener called=1
+showing the Dialog=1
+onCreate - Dialog=1
+timed out waiting for the JsResult=1
+dismissing the Dialog=0
+NoSuchMethodError=0
+JNI DETECTED ERROR=0
+Fatal signal=0
+SIGABRT=0
+SIGSEGV=0
+=== key lines (numbered) ===
+110:I/Activity(20965): - onCreate - yay!
+119:making an AlertDialog$Builder as we speak, my word!
+131:W/PackageParser(20965): 	at org.asafonov.accelerace.MyWebChromeClient.onJsConfirm(MyWebChromeClient.java:44)
+134:AlertDialog.Builder setMessage called with: 'Game over. Start again?'
+135:AlertDialog setMessage called with: 'Game over. Start again?'
+136:AlertDialog.Builder setPositiveButton called with text: 'OK'
+137:AlertDialog.Builder setNegativeButton called with text: 'Cancel'
+138:AlertDialog.Builder setOnDismissListener called
+139:showing the Dialog android.app.AlertDialog@2f2bf13
+140:- onCreate - Dialog!
+141:ATL script dialog: timed out waiting for the JsResult to be handled
+=== log tail ===
+W/PackageParser(20965): 	at android.app.AlertDialog$Builder.<init>(AlertDialog.java:67)
+W/PackageParser(20965): 	at org.asafonov.accelerace.MyWebChromeClient.onJsConfirm(MyWebChromeClient.java:44)
+W/PackageParser(20965): 	at android.webkit.WebView.internalScriptDialog(WebView.java:331)
+AlertDialog.Builder setTitle called with: 'asafonov.org'
+AlertDialog.Builder setMessage called with: 'Game over. Start again?'
+AlertDialog setMessage called with: 'Game over. Start again?'
+AlertDialog.Builder setPositiveButton called with text: 'OK'
+AlertDialog.Builder setNegativeButton called with text: 'Cancel'
+AlertDialog.Builder setOnDismissListener called
+showing the Dialog android.app.AlertDialog@2f2bf13
+- onCreate - Dialog!
+ATL script dialog: timed out waiting for the JsResult to be handled
+=== files ===
+总计 32
+drwxr-xr-x  2 xuqianhui1001 xuqianhui1001   120 12月26日 12:00 .
+drwxrwxrwt 26 root          root            720 12月26日 12:00 ..
+-rw-r--r--  1 root          root          19015 12月26日 11:59 atl.log
+-rw-r--r--  1 root          root            242 12月26日 12:00 meta
+-rw-r--r--  1 root          root             11 12月26日 12:00 rc
+-rw-r--r--  1 xuqianhui1001 xuqianhui1001  1961 12月26日 12:00 weston.log
+host_rc=0

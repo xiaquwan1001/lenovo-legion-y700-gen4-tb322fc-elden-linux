@@ -1,0 +1,31 @@
+From 2b4346ba0bd771a5f9535bb22e59afac36fb4bd6 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:36:38 +0800
+Subject: [PATCH] api-impl: add AlertDialog.Builder.setOnDismissListener
+
+Apps that register a dismissal callback on an AlertDialog.Builder hit
+NoSuchMethodError; Accelerrace does this from its onJsConfirm path. The
+builder already holds the dialog, so forward the listener to it.
+---
+ src/api-impl/android/app/AlertDialog.java | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/api-impl/android/app/AlertDialog.java b/src/api-impl/android/app/AlertDialog.java
+index 83dedb6..d69b240 100644
+--- a/src/api-impl/android/app/AlertDialog.java
++++ b/src/api-impl/android/app/AlertDialog.java
+@@ -151,6 +151,11 @@ public class AlertDialog extends Dialog implements DialogInterface {
+ 			return this;
+ 		}
+ 
++		public Builder setOnDismissListener(OnDismissListener onDismissListener) {
++			dialog.setOnDismissListener(onDismissListener);
++			return this;
++		}
++
+ 		public AlertDialog create() {
+ 			return dialog;
+ 		}
+-- 
+2.53.0
+

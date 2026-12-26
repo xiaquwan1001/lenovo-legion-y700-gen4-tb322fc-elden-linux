@@ -1,0 +1,14 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+before_cleanup_jar_sha=f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057
+=== cleanup + final state ===
+[lock] acquired（1 pid=2417650）
+after_cleanup_jar_sha=f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057
+weston_n=0 atl_n=0
+---jar_ls
+-rw-r--r-- 1 1000 1000 1260625 12月22日 12:37 /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+---tmp_leftover
+none
+---backup_dir
+ls: 无法访问 '/root/atl-backup-20261226': 没有那个文件或目录
+---date
+2026-12-26T04:00:57Z

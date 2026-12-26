@@ -1,0 +1,5 @@
+api-impl: wait for asynchronous JsResult in script dialogs
+
+A client that returns true without answering synchronously made
+confirm() see false immediately. Run one nested main loop with a 30 s
+timeout; the first confirm()/cancel() wins and quits the loop.

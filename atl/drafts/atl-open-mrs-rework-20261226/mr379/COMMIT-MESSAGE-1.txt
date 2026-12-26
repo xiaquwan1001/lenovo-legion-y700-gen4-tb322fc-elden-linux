@@ -1,0 +1,6 @@
+api-impl: implement WebChromeClient JavaScript dialog callbacks
+
+WebChromeClient's onJsAlert/onJsConfirm/onJsPrompt were never called:
+JsResult and JsPromptResult did not exist and the WebKit script-dialog
+signal was not connected. Add the result types and route the signal to
+the client through a WebView upcall.

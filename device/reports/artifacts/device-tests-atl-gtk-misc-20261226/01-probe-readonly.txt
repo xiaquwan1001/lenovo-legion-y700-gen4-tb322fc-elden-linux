@@ -1,0 +1,123 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2076365）
+[lock] acquired（1 pid=2076419）
+=== identity ===
+2026年 12月 26日 星期六 03:20:50 UTC
+Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux forky/sid"
+NAME="Debian GNU/Linux"
+VERSION_CODENAME=forky
+=== ATL deployment ===
+drwxrwxr-x 6 1000 1000   4096 12月22日 11:14 /opt/atl-arm64
+-rwxr-xr-x 1 1000 1000 183816 12月22日 12:37 /opt/atl-arm64/bin/android-translation-layer
+/opt/atl-arm64/bin:
+总计 33192
+drwxr-xr-x 2 1000 1000     4096 12月22日 12:37 .
+drwxrwxr-x 6 1000 1000     4096 12月22日 11:14 ..
+-rwxr-xr-x 1 1000 1000   183816 12月22日 12:37 android-translation-layer
+-rwxr-xr-x 1 1000 1000   426624 12月22日 12:29 dalvikvm
+-rwxr-xr-x 1 1000 1000 33353896 12月22日 12:29 dex2oat
+-rwxr-xr-x 1 1000 1000     2852 12月22日 12:29 dx
+-rwxr-xr-x 1 1000 1000     4003 12月22日 11:14 wolfssl-config
+
+/opt/atl-arm64/lib:
+总计 5272
+drwxrwxr-x 6 1000 1000    4096 12月22日 12:39 .
+drwxrwxr-x 6 1000 1000    4096 12月22日 11:14 ..
+drwxr-xr-x 3 1000 1000    4096 12月22日 12:37 aarch64-linux-gnu
+drwxr-xr-x 2 1000 1000    4096 12月22日 12:29 art
+drwxr-xr-x 3 1000 1000    4096 12月22日 12:39 java
+lrwxrwxrwx 1 1000 1000      13 12月22日 11:14 libc_bio.so -> libc_bio.so.0
+-rwxr-xr-x 1 1000 1000  110976 12月22日 11:14 libc_bio.so.0
+lrwxrwxrwx 1 1000 1000      14 12月22日 11:14 libdl_bio.so -> libdl_bio.so.0
+lrwxrwxrwx 1 1000 1000      18 12月22日 11:14 libdl_bio.so.0 -> libdl_bio.so.0.0.1
+-rwxr-xr-x 1 1000 1000  205936 12月22日 11:14 libdl_bio.so.0.0.1
+lrwxrwxrwx 1 1000 1000      19 12月22日 11:14 libpthread_bio.so -> libpthread_bio.so.0
+-rwxr-xr-x 1 1000 1000  100832 12月22日 11:14 libpthread_bio.so.0
+lrwxrwxrwx 1 root root      19 12月22日 12:38 libspeechd.so.2 -> libspeechd.so.2.6.0
+-rw-r--r-- 1 root root   67552 12月22日 12:38 libspeechd.so.2.6.0
+lrwxrwxrwx 1 1000 1000      18 12月22日 11:14 libstdc++_bio.so -> libstdc++_bio.so.0
+-rwxr-xr-x 1 1000 1000  177552 12月22日 11:14 libstdc++_bio.so.0
+lrwxrwxrwx 1 root root      16 12月22日 12:39 libvixl.so.5 -> libvixl.so.5.1.0
+-rw-r--r-- 1 root root 3017296 12月22日 12:39 libvixl.so.5.1.0
+-rw-r--r-- 1 1000 1000 1260625 12月22日 12:37 /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057  /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+lrwxrwxrwx 1 root root 71 12月22日 12:39 /opt/atl-arm64/lib/java/dex/android_translation_layer -> /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer
+-rw-r--r-- 1 1000 1000 1260625 12月22日 12:37 /opt/atl-arm64/lib/java/dex/android_translation_layer/api-impl.jar
+lrwxrwxrwx 1 root root      19 12月22日 12:38 /opt/atl-arm64/lib/libspeechd.so.2 -> libspeechd.so.2.6.0
+-rw-r--r-- 1 root root   67552 12月22日 12:38 /opt/atl-arm64/lib/libspeechd.so.2.6.0
+lrwxrwxrwx 1 root root      16 12月22日 12:39 /opt/atl-arm64/lib/libvixl.so.5 -> libvixl.so.5.1.0
+-rw-r--r-- 1 root root 3017296 12月22日 12:39 /opt/atl-arm64/lib/libvixl.so.5.1.0
+-rw-r--r-- 1 root root 911070 12月22日 12:37 /home/xuqianhui1001/atl-accelerace.apk
+fe705a1599e6ce0c86f6a288bc361c9ffb3f6885dcfcc0baacca1921fe7a5a9e  /home/xuqianhui1001/atl-accelerace.apk
+ls: 无法访问 '/tmp/atl-accelerace.apk': 没有那个文件或目录
+weston=0 atl=0
+/usr/bin/weston
+=== GTK ===
+gir1.2-gtk-4.0 4.24.1+ds-1 install ok installed
+libadwaita-1-0 1.10.0-2 install ok installed
+libgtk-4-1 4.24.1+ds-1 install ok installed
+libgtk-4-bin  unknown ok not-installed
+libgtk-4-common 4.24.1+ds-1 install ok installed
+lrwxrwxrwx 1 root root       20 10月 4日 18:43 /usr/lib/aarch64-linux-gnu/libgtk-4.so.1 -> libgtk-4.so.1.2400.1
+-rw-r--r-- 1 root root 13880240 10月 4日 18:43 /usr/lib/aarch64-linux-gnu/libgtk-4.so.1.2400.1
+gtk_symbol_entry_completion=25
+000000000043c5a8 T gtk_entry_completion_complete
+000000000043cb60 T gtk_entry_completion_compute_prefix
+000000000043cce4 T gtk_entry_completion_get_completion_prefix
+000000000043c120 T gtk_entry_completion_get_entry
+000000000043cf80 T gtk_entry_completion_get_inline_completion
+000000000043d750 T gtk_entry_completion_get_inline_selection
+000000000043c520 T gtk_entry_completion_get_minimum_key_length
+000000000043c320 T gtk_entry_completion_get_model
+Package gtk4 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `gtk4.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'gtk4' not found
+pkg-config:absent
+ls: 无法访问 '/usr/bin/gtk4-demo': 没有那个文件或目录
+ls: 无法访问 '/usr/bin/gtk4-demo-application': 没有那个文件或目录
+ls: 无法访问 '/usr/bin/gtk4-widget-factory': 没有那个文件或目录
+=== droid-juicer ===
+ls: 无法访问 '/usr/bin/droid-juicer': 没有那个文件或目录
+dpkg-query: 没有找到与 droid-juicer 相匹配的软件包
+timeout: 无法运行命令 "droid-juicer": 没有那个文件或目录
+dj_version_rc=127
+timeout: 无法运行命令 "droid-juicer": 没有那个文件或目录
+--- unit ---
+LoadState=masked
+ActiveState=inactive
+FragmentPath=/etc/systemd/system/droid-juicer.service
+UnitFileState=masked
+lrwxrwxrwx 1 root root 9 12月18日 21:01 /etc/systemd/system/droid-juicer.service -> /dev/null
+masked
+inactive
+droid_juicer_proc=0
+--- configs ---
+ls: 无法访问 '/usr/share/droid-juicer/configs/': 没有那个文件或目录
+--- partitions/firmware ---
+lrwxrwxrwx  1 root root   10 12月26日 11:12 bluetooth_a -> ../../sde7
+lrwxrwxrwx  1 root root   11 12月26日 11:12 bluetooth_b -> ../../sde40
+lrwxrwxrwx  1 root root   10 12月26日 11:12 modem_a -> ../../sde6
+lrwxrwxrwx  1 root root   11 12月26日 11:12 modem_b -> ../../sde39
+lrwxrwxrwx  1 root root   10 12月26日 11:12 modemst1 -> ../../sdf2
+lrwxrwxrwx  1 root root   10 12月26日 11:12 modemst2 -> ../../sdf3
+lrwxrwxrwx  1 root root   10 12月26日 11:12 persist -> ../../sda6
+lrwxrwxrwx  1 root root   11 12月26日 11:12 super -> ../../sda10
+lrwxrwxrwx  1 root root   11 12月26日 11:12 vendor_boot_a -> ../../sde22
+lrwxrwxrwx  1 root root   11 12月26日 11:12 vendor_boot_b -> ../../sde55
+总计 28
+drwxr-xr-x 4 root root  4096 10月28日 09:55 .
+drwxr-xr-x 5 root root  4096 12月18日 21:01 ..
+drwxr-xr-x 2 root root 12288 10月 9日 09:01 config
+drwxrwxr-x 2 root root  4096 10月28日 09:55 registry
+-rw-r--r-- 1 root root   271 10月 9日 09:01 sns_reg.conf
+amss.bin
+aux_ucode.bin
+board-2.bin
+board.bin
+m3.bin
+qdss_trace_config.bin
+regdb.bin
+tmel.bin
+=== end ===

@@ -1,0 +1,92 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2419992）
+put: /tmp/probe-gtk-dj.sh sha=ffe36554f3a6bde14b2145f1774118505d38dcb3b65da837d5e5bba371a50c96 size=3114
+[lock] acquired（1 pid=2420102）
+=== identity ===
+2026-12-26T04:01:40Z
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+PRETTY_NAME="Debian GNU/Linux forky/sid"
+NAME="Debian GNU/Linux"
+
+=== GTK !10837 (gtk/deprecated/gtkentrycompletion.c _gtk_entry_completion_resize_popup) ===
+dpkg-query: 没有找到与 libgtk-4-dev 相匹配的软件包
+dpkg-query: 没有找到与 gtk-4-examples 相匹配的软件包
+gir1.2-gtk-4.0 4.24.1+ds-1 install ok installed
+libadwaita-1-0 1.10.0-2 install ok installed
+libgtk-4-1 4.24.1+ds-1 install ok installed
+libgtk-4-common 4.24.1+ds-1 install ok installed
+lrwxrwxrwx 1 root root       20 10月 4日 18:43 /usr/lib/aarch64-linux-gnu/libgtk-4.so.1 -> libgtk-4.so.1.2400.1
+-rw-r--r-- 1 root root 13880240 10月 4日 18:43 /usr/lib/aarch64-linux-gnu/libgtk-4.so.1.2400.1
+gtk_symbol_entry_completion_defined=25
+gtk_resize_popup_exported=0
+gtk_tree_view_col_cell_get_size_exported=1
+--- test harness / dev surface ---
+ls: 无法访问 '/usr/include/gtk-4.0': 没有那个文件或目录
+bin_gtk4-demo=absent
+bin_gtk4-demo-application=absent
+bin_gtk4-widget-factory=absent
+bin_gtk4-builder-tool=absent
+bin_gtk4-encode-symbolic-svg=absent
+tool_gcc=/usr/bin/gcc
+tool_meson=/usr/bin/meson
+tool_ninja=/usr/bin/ninja
+tool_pkg-config=/usr/bin/pkg-config
+pkgconfig_gtk4_rc=1
+gtk4-update-icon-cache
+gtk-update-icon-cache
+--- who links libgtk-4.so.1 (lib consumers, read-only) ---
+-rw-r--r-- 1 root root 13880240 10月 4日 18:43 /usr/lib/aarch64-linux-gnu/libgtk-4.so.1.2400.1
+--- process state that depends on system GTK ---
+phoc_n=1 phosh_n=1
+
+=== droid-juicer !46 (configs/lenovo,elden.toml extraction face) ===
+which=
+ls: 无法访问 '/usr/bin/droid-juicer': 没有那个文件或目录
+dpkg-query: 没有找到与 droid-juicer 相匹配的软件包
+/etc/systemd/system/droid-juicer.service
+--- unit ---
+LoadState=masked
+ActiveState=inactive
+FragmentPath=/etc/systemd/system/droid-juicer.service
+UnitFileState=masked
+lrwxrwxrwx 1 root root 9 12月18日 21:01 /etc/systemd/system/droid-juicer.service -> /dev/null
+masked
+inactive
+droid_juicer_proc=0
+--- configs ---
+ls: 无法访问 '/usr/share/droid-juicer/': 没有那个文件或目录
+ls: 无法访问 '/usr/share/droid-juicer/configs/': 没有那个文件或目录
+--- source partitions (by-partlabel, read-only) ---
+part_modem_a=../../sde6
+part_modem_b=../../sde39
+part_bluetooth_a=../../sde7
+part_bluetooth_b=../../sde40
+part_vendor_a=
+part_vendor_b=
+part_persist=../../sda6
+--- mounts touching modem/bluetooth/vendor ---
+--- target firmware dirs (read-only) ---
+总计 9568
+drwxrwxr-x 2 root root    4096 1970年 1月 3日 .
+drwxrwxr-x 3 root root    4096 1970年10月24日 ..
+-rw-r--r-- 1 root root 6959168 1970年 1月 1日 amss.bin
+-rw-r--r-- 1 root root   61440 1970年 1月 1日 aux_ucode.bin
+-rw-r--r-- 1 root root 2253964 1970年 1月 1日 board-2.bin
+-rw-r--r-- 1 root root  125420 1970年 1月 1日 board.bin
+-rw-r--r-- 1 root root  290816 1970年 1月 1日 m3.bin
+-rwxr-xr-x 1 root root    6237 1970年 1月 2日 qdss_trace_config.bin
+-rw-r--r-- 1 root root   24278 1970年 1月 1日 regdb.bin
+-rw-r--r-- 1 root root   56752 1970年 1月 1日 tmel.bin
+总计 2348
+drwxr-xr-x 2 root root    4096 12月20日 11:19 .
+drwxrwxr-x 4 root root    4096 12月20日 11:19 ..
+-rw-r--r-- 1 root root 2392776 12月20日 11:19 vpu35_p4.mbn
+总计 320
+drwxrwxr-x 2 root root   4096 10月28日 09:55 .
+drwxrwxr-x 6 root root   4096 10月28日 09:53 ..
+-rwxr-xr-x 1 root root 219296  9月28日 22:55 brhbtfw20.tlv
+-rwxr-xr-x 1 root root  13319  9月28日 22:55 brhbtnv20.bin
+-rwxr-xr-x 1 root root  19884  9月28日 22:55 brhperifw20.tlv
+-rwxr-xr-x 1 root root    741  9月28日 22:55 brhperinv20.bin
+-rwxr-xr-x 1 root root  56752 10月28日 09:55 tmel_peach_20.elf
+=== end ===

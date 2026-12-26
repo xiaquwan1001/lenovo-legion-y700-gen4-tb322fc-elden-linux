@@ -1,0 +1,22 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+=== who ===
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  无设备（正常：本机平板在 Linux 时不走 adb）
+=== date/ps ===
+[lock] acquired（1 pid=2403423）
+2026年 12月 26日 星期六 03:54:43 UTC
+---ps
+weston_n=0
+atl_n=0
+---tmp
+---jar
+-rw-r--r-- 1 1000 1000 1206859 12月26日 11:21 /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503  /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057  /root/atl-backup-20261226/api-impl.jar
+---runlog
+ls: 无法访问 '/tmp/atl-run-mr383/': 没有那个文件或目录
+cat: /tmp/atl-run-mr383/rc: 没有那个文件或目录

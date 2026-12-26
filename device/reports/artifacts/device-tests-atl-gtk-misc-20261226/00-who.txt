@@ -1,0 +1,8 @@
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  10AF5J0FHQ0039G  device  = 未知串号（先查 device/docs/DEVICE/README §1.1 再动）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+2026年 12月 26日 星期六 03:20:48 UTC

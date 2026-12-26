@@ -1,0 +1,14 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+=== backup original jar ===
+[lock] acquired（1 pid=2077654）
+-rw-r--r-- 1 1000 1000 1260625 12月22日 12:37 /root/atl-backup-20261226/api-impl.jar
+f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057  /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057  /root/atl-backup-20261226/api-impl.jar
+=== put rework jar to /tmp ===
+[lock] acquired（1 pid=2077679）
+put: /tmp/api-impl-rework.jar sha=0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503 size=1206859
+=== install rework jar ===
+[lock] acquired（1 pid=2077754）
+0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503  /tmp/api-impl-rework.jar
+-rw-r--r-- 1 1000 1000 1206859 12月26日 11:21 /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503  /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar

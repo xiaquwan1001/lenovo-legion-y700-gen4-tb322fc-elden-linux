@@ -1,0 +1,21 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2096957）
+2026年 12月 26日 星期六 03:21:53 UTC
+总计 24
+drwxr-xr-x  2 xuqianhui1001 xuqianhui1001    80 12月26日 11:21 .
+drwxrwxrwt 25 root          root            680 12月26日 11:21 ..
+-rw-r--r--  1 root          root          18901 12月26日 11:21 atl.log
+-rw-r--r--  1 xuqianhui1001 xuqianhui1001  1817 12月26日 11:21 weston.log
+  19464 runuser         runuser -u xuqianhui1001 -- env XDG_RUNTIME_DIR=/tmp/atl-rt WAYLAND_DISPLAY=atl-test timeout -k 5 90 weston --backend=headless --socket=atl-test --log=/tmp/atl-run-mr383/weston.log
+  19466 timeout         timeout -k 5 90 weston --backend=headless --socket=atl-test --log=/tmp/atl-run-mr383/weston.log
+  19467 weston          weston --backend=headless --socket=atl-test --log=/tmp/atl-run-mr383/weston.log
+  19468 weston-keyboard /usr/libexec/weston-keyboard
+  19469 weston-desktop- /usr/libexec/weston-desktop-shell
+  19492 runuser         runuser -u xuqianhui1001 -- timeout -k 10 60 env -u DISPLAY PATH=/opt/atl-arm64/bin:/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR=/tmp/atl-rt WAYLAND_DISPLAY=atl-test HOME=/tmp/atl-home TMPDIR=/tmp/atl-tmp ANDROID_APP_DATA_DIR=/tmp/atl-appdata WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1 GSK_RENDERER=cairo LD_LIBRARY_PATH=/opt/atl-arm64/lib/aarch64-linux-gnu:/opt/atl-arm64/lib/art:/opt/atl-arm64/lib /opt/atl-arm64/bin/android-translation-layer /home/xuqianhui1001/atl-accelerace.apk
+  19493 timeout         timeout -k 10 60 env -u DISPLAY PATH=/opt/atl-arm64/bin:/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR=/tmp/atl-rt WAYLAND_DISPLAY=atl-test HOME=/tmp/atl-home TMPDIR=/tmp/atl-tmp ANDROID_APP_DATA_DIR=/tmp/atl-appdata WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ATL_UGLY_ENABLE_WEBVIEW=1 GSK_RENDERER=cairo LD_LIBRARY_PATH=/opt/atl-arm64/lib/aarch64-linux-gnu:/opt/atl-arm64/lib/art:/opt/atl-arm64/lib /opt/atl-arm64/bin/android-translation-layer /home/xuqianhui1001/atl-accelerace.apk
+  19494 main            /opt/atl-arm64/bin/android-translation-layer /home/xuqianhui1001/atl-accelerace.apk
+---rc
+cat: /tmp/atl-run-mr383/rc: 没有那个文件或目录
+---markers
+0
+grep: /tmp/atl-run-mr383/atl.log: 匹配到二进制文件

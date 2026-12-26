@@ -1,0 +1,6 @@
+api-impl: add ViewGroup.setTransitionGroup and WindowInsets.inset stubs
+
+Compose apps call both methods and abort with NoSuchMethodError without
+them. Add no-op stubs, like the existing inset getters that return 0.
+
+Closes #130.

@@ -1,0 +1,8 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2077811）
+put: /tmp/device-run-atl-mr383.sh sha=e6e915a447432cc3fc62c130526e1fac01aa7c35babbc522c0098cac7c532604 size=2301
+[lock] acquired（1 pid=2077864）
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'

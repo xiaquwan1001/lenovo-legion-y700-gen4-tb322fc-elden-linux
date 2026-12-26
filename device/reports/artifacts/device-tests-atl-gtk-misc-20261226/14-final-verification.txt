@@ -1,0 +1,18 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+=== device-ctl who ===
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  无设备（正常：本机平板在 Linux 时不走 adb）
+=== final read-only state ===
+[lock] acquired（1 pid=2423773）
+2026-12-26T04:03:26Z
+jar_sha=f5f765df9c46a773ca70b9cdc6253c6f2540b6b0724ab040d45bc965b6ad8057
+weston_n=0 atl_n=0
+-rw-r--r-- 1 1000 1000 1260625 12月22日 12:37 /opt/atl-arm64/lib/aarch64-linux-gnu/java/dex/android_translation_layer/api-impl.jar
+---tmp_leftover
+none
+---backup_dir
+ls: 无法访问 '/root/atl-backup-20261226': 没有那个文件或目录

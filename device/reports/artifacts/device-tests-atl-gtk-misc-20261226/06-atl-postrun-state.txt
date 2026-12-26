@@ -1,0 +1,20 @@
+2026年 12月 26日 星期六 03:58:18 UTC
+---ps
+weston_n=0
+atl_n=0
+---out
+总计 32
+drwxr-xr-x  2 xuqianhui1001 xuqianhui1001   120 12月26日 11:56 .
+drwxrwxrwt 25 root          root            660 12月26日 11:56 ..
+-rw-r--r--  1 root          root          18966 12月26日 11:55 atl.log
+-rw-r--r--  1 root          root            242 12月26日 11:56 meta
+-rw-r--r--  1 root          root             11 12月26日 11:56 rc
+-rw-r--r--  1 xuqianhui1001 xuqianhui1001  1957 12月26日 11:56 weston.log
+---rc
+atl_rc=124
+---meta
+jar_sha_at_run=0312a9769f2e5406fb001e441776d195d999152e3a5201a98b27d746fc8ea503
+apk_sha_at_run=fe705a1599e6ce0c86f6a288bc361c9ffb3f6885dcfcc0baacca1921fe7a5a9e
+date_start=2026-12-26T03:55:05Z
+weston_wait_loops=1
+date_end=2026-12-26T03:56:56Z

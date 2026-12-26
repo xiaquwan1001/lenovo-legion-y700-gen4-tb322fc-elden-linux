@@ -1,0 +1,5 @@
+api-impl: add AlertDialog.Builder.setOnDismissListener
+
+Apps that register a dismissal callback on an AlertDialog.Builder hit
+NoSuchMethodError; Accelerrace does this from its onJsConfirm path. The
+builder already holds the dialog, so forward the listener to it.

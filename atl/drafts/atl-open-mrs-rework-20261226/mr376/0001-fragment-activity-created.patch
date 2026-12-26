@@ -1,0 +1,44 @@
+From dce513a6853df20f356129ddd1249e8c906cc010 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sat, 26 Dec 2026 09:38:36 +0800
+Subject: [PATCH] FragmentTransaction: defer onActivityCreated to
+ Activity.onPostCreate
+
+Calling it from commit() ran it during Activity.onCreate(), which made
+androidx ReportFragment move LifecycleRegistry to CREATED too early.
+Dispatch from Activity.onPostCreate() as AOSP does.
+---
+ src/api-impl/android/app/Activity.java            | 5 +++++
+ src/api-impl/android/app/FragmentTransaction.java | 1 -
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/api-impl/android/app/Activity.java b/src/api-impl/android/app/Activity.java
+index 9c7d4b8..c308352 100644
+--- a/src/api-impl/android/app/Activity.java
++++ b/src/api-impl/android/app/Activity.java
+@@ -160,6 +160,11 @@ public class Activity extends ContextThemeWrapper implements Window.Callback, La
+ 	@Export
+ 	protected void onPostCreate(Bundle savedInstanceState) {
+ 		Slog.i(TAG, "- onPostCreate - yay!");
++		/* Android delivers the activity-created callback only after onCreate has
++		 * returned (FragmentManager.dispatchActivityCreated()). */
++		for (Fragment fragment : fragments) {
++			fragment.onActivityCreated(savedInstanceState);
++		}
+ 		return;
+ 	}
+ 
+diff --git a/src/api-impl/android/app/FragmentTransaction.java b/src/api-impl/android/app/FragmentTransaction.java
+index 0af56b0..90c4e0f 100644
+--- a/src/api-impl/android/app/FragmentTransaction.java
++++ b/src/api-impl/android/app/FragmentTransaction.java
+@@ -80,6 +80,5 @@ public class FragmentTransaction {
+ 			container.addView(fragment.view);
+ 		}
+ 		fragment.onViewCreated(fragment.view, null);
+-		fragment.onActivityCreated(null);
+ 	}
+ }
+-- 
+2.53.0
+

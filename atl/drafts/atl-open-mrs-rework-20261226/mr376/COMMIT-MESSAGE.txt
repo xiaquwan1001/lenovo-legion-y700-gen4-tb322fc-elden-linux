@@ -1,0 +1,5 @@
+FragmentTransaction: defer onActivityCreated to Activity.onPostCreate
+
+Calling it from commit() ran it during Activity.onCreate(), which made
+androidx ReportFragment move LifecycleRegistry to CREATED too early.
+Dispatch from Activity.onPostCreate() as AOSP does.
