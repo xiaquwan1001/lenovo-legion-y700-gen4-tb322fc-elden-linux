@@ -1,0 +1,11 @@
+id	layer	device	hil	human	inject	metric	thresholds	desc
+c1-metrics-selftest	L0	no	no	no	-	band_frac,rms_dbfs,thd_db,fr_rel_db,sep_db	T1,T4,T9,T10,T11	host-only 夹具自证：指标件/信号件/门/变异件（0 设备窗口，P0）
+c2-userspace-loopback	L0	yes	no	no	tone1k,silence,noise	band_frac,rms_dbfs,band_dbfs	T1,T5,T6,T7	userspace null-sink 环回先验：注入→采集→指标→门整条管线（P1）
+c3-playback-capture	L1	yes	no	no	tone1k,silence	band_frac,band_dbfs,rms_dbfs	T1,T2,T4,T5,T6,T7	设备默认 sink 播放 + monitor/mic 成对采集 + 静音阴性对照（P1）
+c4-mute-mixer-readonly	L1	yes	no	no	-	mixer_snapshot	R	mute 前后 mixer 只读逐值不变（证 PipeWire 软件静音、无硬件 mute 映射，P1）
+c5-hph-readonly	L1	yes	no	no	-	amixer_cget,R,route_present	R	HPH 控件存在性/枚举域 + Headphone/Mic Jack + RX_CODEC_DMA_RX_0 路由只读探测（P1）
+c5-hph-loopback	L3	yes	yes	no	tone1k,sweep,tone1k-L,tone1k-R,silence	band_frac,band_dbfs,clip_frac,thd_db,fr_rel_db,sep_db	T1,T3,T4,T9,T10,T11,T12,R	HPH 电声环回：设备 3.5 mm → 环回线 → USB 声卡 line-in（需 HIL #1/#2/#3，P2）
+c6-tx3-capture	L1	yes	partial	no	tone1k,silence	band_frac,band_dbfs	T8,T9,R	TX3 模拟麦通路直测：audio-alsa-init capture → arecord hw:0,2（P1）
+c6-headset-mic-inject	L3	yes	yes	no	tone1k,noise	band_frac,band_dbfs	T3,T4,T9,R	耳麦麦（AMIC2）假麦头电注入：隔直 + 限流 → 3.5 mm MIC 环（需 HIL #4，P2）
+c7-jack-dmesg	L1	yes	partial	yes	-	jack_value,dmesg_audio	T13,T14,R	jack 插拔事件 + dmesg 洁净（P1 人工一次 / P2 继电器，需 HIL #6）
+c8-restore-readback	L1	yes	no	no	-	restore_keys	R	统一恢复读回：tplg sha/尺寸、PCM 数、控件数、PID/服务、sink 音量静音、残留
