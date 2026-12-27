@@ -1,3 +1,5 @@
+> **2026-12-27 已外发更新**：实际正文已删除 `Suggested direction` 句（其余现象/位置/未修声明保留）；实际回读见 `hexagonrpc-pr31-rework-20261226/SENT.md`。本文件为投前旧稿。
+
 Writing malformed fread-style FastRPC requests to the hexagonrpcd listener hits two out-of-bounds accesses in count_sizes4/alloc_outbufs4; both exist at 3702396.
 
 Observed on device (TB322FC, aarch64 musl, listener.c/iobuffer.c from 3702396 with a stub transport, 23-case matrix) and on host ASan/UBSan:

@@ -25,3 +25,23 @@
 - PR #143 `PATCH`：标题从分支名 `fix-message-130` 改为 `sensor: fail pending task on SSC firmware error event (message 130)`；正文补齐为 `pr-141-description.md` 去标题行后的全文（含 `Assisted-by` 披露行）。
 - API 回读：`state=open, mergeable=true, head=3b90734d, base=61d3f467`；正文与草稿逐字节一致；2 个 commit（`f80b7e88`、`3b90734d`）均含 `Signed-off-by`。未 force-push（提交树本就基于当前 main 且合并态）。
 - 维护者约束备注：Dylan 在 #141 要求 PR/issue 由人类撰写并测试，Codeberg 不接受 LLM projects；本轮按用户授权保留仓草稿 `Assisted-by` 披露行（最终措辞由用户裁定）。
+
+## 2026-12-27 11:03+01:00 维护者后续评论（issue #141）
+
+- DylanVanAssche: “Thanks! I will review the PR soon :) The main issue I have with the LLMs is the descriptions, they are longer then they should be to convey the message. I get overloaded with information to understand it sometimes.”
+- 对照：`pr-141-description.md` 与 Codeberg PR #143 当前正文仍含较长 Testing 细节；按 `upstream/etiquette/SKILL.md` §7 的 PR 正文取舍，后续如再更新可把 Testing 压成 1–2 行（通过/失败 + 关键设备结果），详细数字留评论/报告。
+- issue #141 实际回帖与本地 `issue-141-reply-draft.md` 仅差收尾 `Patch and test are in the PR #143.`（本地草稿为 `in the PR.`）；第二条 `Got it.I personally worked on it to obey the regulations.` 为现场追加，无本地草稿。
+
+## 2026-12-27 13:30+01:00 实际正文再次精简（Codeberg PR #143）
+
+- 已删除正文首行重复标题（`sensor: ... #143`），按 §7 压缩为当前正文（回读如下）；`pr-141-description.md` 为投前旧稿。
+
+```markdown
+`open_sync()` hangs forever when the firmware rejects a request with an error event, because that event is never handled. Now the error event is decoded and the pending sensor task is completed with a firmware error, including errors during discovery.
+
+Add mock server support for returning a firmware error on enable, plus a test for `/libssc/sensor/firmware-error`.
+
+Testing: mock suite passes (including the new firmware-error case); on-device, the previously hanging scenario now returns a firmware error immediately, and a normal continuous open is unaffected.
+
+Fixes: #141
+```

@@ -1,6 +1,8 @@
-# audioreach-topology #99 rework — 本地清理备料（2026-12-26）
+# audioreach-topology #99 rework — 本地清理备料（2026-12-26；2026-12-27 已外发）
 
-> 仅本地产物：未 push、未改 GitHub PR/描述/评论、未外发。设备测试已由独立报告完成并回填本目录；
+> **2026-12-27 实际外发**：用户已推送 head `8237a66` 并按精简规范改发 PR 正文/评论；本目录 `PR-BODY.md`、`PING-COMMENT.md` 是投前旧稿，实际回读文本见 `SENT.md`。
+
+> 编写时仅本地产物；**2026-12-27 已 push head `8237a66` 并按精简规范更新 PR 正文/评论（实际回读见 `SENT.md`）**。设备测试已由独立报告完成并回填本目录；
 > 测试后设备已还原 stock（未留设备改动）。
 > 上游 PR：`linux-msm/audioreach-topology#99`（open, ready），fork 分支
 > `xiaquwan1001:sm8750-lenovo-y700-gen4`（head `9f4c0a4596ad`，父 `993a17dcb6`，2026-09-18）。

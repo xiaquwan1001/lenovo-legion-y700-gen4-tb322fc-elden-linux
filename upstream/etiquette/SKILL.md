@@ -1,20 +1,20 @@
 ---
 name: "upstream-pr-etiquette"
-description: "向 World/Phosh/*（phosh/phoc/p-m-s/stevia/gmobile）提 issue/MR 前的投前自查：落点、长度硬线、AI 腔口径与评审回复分类。"
-version: 2
+description: "向 World/Phosh/*（phosh/phoc/p-m-s/stevia/gmobile）及 GitHub/Codeberg 仓提 issue/MR/PR 前的投前自查：落点、长度硬线、PR/Issue 正文取舍、AI 腔口径与评审回复分类。"
+version: 3
 created: "2026-11-30"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 ## When to Use
 准备向 `gitlab.gnome.org/World/Phosh/*`（phosh / phoc / phosh-mobile-settings / stevia / gmobile）、
-`gitlab.freedesktop.org`（wayland-protocols 等）提 **issue 或 MR**，
-或收到维护者（guidog 等）「太啰嗦 / 放错地方 / 不要 AI」类回复时。
+`gitlab.freedesktop.org`（wayland-protocols 等）或 GitHub/Codeberg 仓（linux-msm/*、libssc 等）提 **issue / MR / PR**，
+或收到维护者（guidog 等）「太啰嗦 / 放错地方 / 不要 AI」类回复时。PR/Issue 正文取舍见 §7。
 
 - **统一门禁（2026-12-18 起）**：外发前最后一步必须跑
   `upstream-gate check --draft ... --channel gitlab --kind issue|mr --repo ...`
   （规则号 U1–U26 以 `upstream-gate` / `cpg` 为准，本技能是 GNOME 域细则）。
 - **内核邮件列表不适用本技能**：用 `upstream-kernel-style`（文风）+ `upstream-mail-ustc`（通道/归档）。
-  三者共用规则只在此定义一次：AI 披露 = 本文 §4；外发放行 = 本文 §6；邮件长度/回信风格 = kernel-style。
+  三者共用规则只在此定义一次：AI 披露 = 本文 §4；外发放行 = 本文 §6；PR/Issue 正文取舍 = 本文 §7；邮件长度/回信风格 = kernel-style。
 
 触发证据 = 6 周内 4 次点名（`phoc!820` 2026-10-18、`phosh!2005` 11-14、`phoc!829` 11-28、`phosh!2013` 11-30）；
 数字与逐字原话见 `device/archive/20261219-reports-old/upstream-context-mining-20261130.md`。
@@ -107,6 +107,39 @@ live in <Y> (e.g. p-m-s / gmobile / protocol layer)?  If yes, I'd put it in <具
   AI 披露（§4）/ 可复现证据（§3）/ 逐条回应（§3）。
 - 单件是否放行/暂 hold 属动态状态，以当前会话用户裁决与草稿目录记录为准，**不写死在技能里**。
 - 待发件统一放 `<topic>/drafts/upstream/polish-pack-<日期>/`：README 操作单 + 可整段粘贴的描述 + 待发 comment + 润色清单。
+
+### 7. PR/MR 正文与 Issue 正文取舍（决策材料，不是开发日志）
+
+判据一句话：**正文是给「没看过你代码的人」做合并决定用的**，删掉一句后维护者仍能判断该不该合 ⇒ 删；
+删了就不能判断 ⇒ 留（改了什么 / 为什么需要 / 行为契约 / 怎么验证 / 风险与未修项）。
+发前对每句做「删掉还能不能判断」测试；过程数据、可复现哈希、设备现场状态、重复内容全部留白。
+
+**PR/MR 正文该留（5 类）**：
+1. **问题动机**：为什么需要（1–3 句，关联 issue/现象）。
+2. **方案概述**：改了什么、放哪、边界在哪（不展开修订史）。
+3. **行为契约**：调用方/用户可观察到的行为变化与明确取舍。
+4. **已知未修**：明确「不在这修」并指向 issue。
+5. **验证摘要**：测试通过 + 关键设备结果，压到 1–3 行（通过/失败 + 关键数字）；署名 `Assisted-by:` 一行。
+
+**PR/MR 正文不该留（6 类）**：
+1. **过程叙事**：`force-pushed` / `history rewritten` / `correction to previous comment` / 「之前的树未推」。
+2. **逐条回复复述**：评论里已经回复过的确认/修复说明，正文不再重抄。
+3. **commit 拆分细节**：`Commits` 标签页自动可见；正文不写「最后一枚拆成三个主题」。
+4. **自证材料**：sha256 全值、逐项字节数/B 数、`remaining 14 warnings are pre-existing`、`reviewed and edited by the author`、
+   构建产物细节/时间戳/设备当前跑的是哪版——维护者可自行复现，或合并后即过时。
+5. **替维护者下结论**：无权判定 review 线程失效（`On the review thread: it no longer applies`）。
+6. **LLM 免责声明堆叠**：一行 `Assisted-by` 足够，不在正文和每条评论里重复长免责。
+
+**Issue 正文该留（问题陈述，不是方案汇报）**：
+1. **现象**：设备、固件、关键日志/报错（只贴关键几行）。
+2. **复现步骤**：最小可复现路径。
+3. **期望 vs 实际**。
+4. **影响**：导致什么（如 DSP resets the device / open_sync hangs）。
+5. **已排查**（可选）：排除了什么。
+
+**Issue 正文不该留**：解决方案细节、测试数据、commit 计划（属于 PR 或评论）；正文只给现象 + 位置 + 未修声明。
+（2026-12-27 实例：`linux-msm/hexagonrpc#33` 是 Issue 正面样本；PR #31 / audioreach-topology #99 的 PR 正文按上述 5 类精简，
+设备详细数字/逐条回复放评论。）
 
 ## 触发词
 

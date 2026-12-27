@@ -1,11 +1,13 @@
-# hexagonrpc PR #31：clean series 备料（2026-12-26，未外发）
+# hexagonrpc PR #31：clean series 备料（2026-12-26；2026-12-27 已外发）
+
+> **2026-12-27 实际外发**：用户已推送 head `fa08e49` 并按精简规范改发 PR 正文/评论；本目录 `PR-BODY.md`、`COMMENT.md` 是投前旧稿，实际回读文本见 `SENT.md`。
 
 - 上游：`linux-msm/hexagonrpc` PR **#31**（open），基线 `3702396`
 - 旧 PR/fork head：`7eeb885ebd5c30413efa5a6d9d158eb420e1df41`（2026-12-21；12-24 评论声称的 rework 未推）
 - 本地新 head：`0caaeaa31937a8d00b4007464b22090920ed8e74`（tree `a5d10ac2047786fb5f2698b6822fd3cc757b17e9`；基于 `3702396` 的 **5 commits**，5/5 带 `Signed-off-by` + `Assisted-by: pi`）
 - 本地 clone/branch：`/tmp/hexagonrpc-pr31-rework-20261226` = `writable-overlay-rework`（旧工作树 `/tmp/hexagonrpc-pr31-refactor` 保留未动）
 - 报告：`kernel/sensors/reports/hexagonrpc-pr31-rework-20261226.md`（clean 系列/主机验证）、**`kernel/sensors/reports/hexagonrpc-pr31-rework-device-20261226.md`（新 head `0caaeaa` TB322FC 上机 PASS）**
-- 外发状态：**未外发**（push/PR body/评论/resolve/workflow 均待用户放行；命令见 `COMMANDS.sh`）
+- 外发状态：**2026-12-27 已外发**（推 head `fa08e49`；PR 正文/评论按精简规范更新，实际回读见 `SENT.md`；`COMMANDS.sh` 留作投前记录）
 
 ## 1. 只读复核（2026-12-26）
 

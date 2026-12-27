@@ -58,3 +58,9 @@
   - 草稿 `reply-device-verify-20261221.md`（757 B；回读 `match True`）
   - `upstream-gate check --kind reply --issue 31`：**rc=0 / FAIL=0 WARN=4 SKIP=1**；receipt `receipts/20261221T1330Z-github-reply.json`
 - 内容：TB322FC 真机 aarch64 `test_overlay` rc=0（含 `..` 三条），fresh-boot 单次 attach NRestarts=0、7 条反例串 0、overlay 5 文件、三属性 true、accel 5 行、manifest 491/491 还原；详见 `kernel/sensors/reports/hexagonrpc-pr31-device-run-20261221.md`。
+
+## 2026-12-26/27 rework 系列实际外发（head fa08e49）
+
+- 新 head `fa08e49`（tree `a5d10ac2`；与设备实测树相同，最后一枚拆成三主题不改树）已推送到 `xiaquwan1001/hexagonrpc:writable-overlay`。
+- PR #31 正文与两条评论按「决策材料非开发日志」精简后已更新/发出（正文删过程叙事/自检数字/拆分细节；设备读数与 bug 确认放评论）；实际回读文本见 `../../drafts/hexagonrpc-pr31-rework-20261226/SENT.md`。
+- issue #33（既有 listener OOB）保持为 Issue 现象+位置+未修声明；本 PR 的 `PR-BODY.md`/`COMMENT.md` 旧备料稿已被实际版取代。
