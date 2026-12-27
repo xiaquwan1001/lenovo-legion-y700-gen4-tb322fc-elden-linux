@@ -124,6 +124,8 @@ teardown)
 		exit 1
 	fi
 	echo "teardown=ok adapter=sensor note=iio-sensor-proxy restored"
+	# 屏态终态钩子：替身自身不代替调用方熄屏；场景在 restore 之后统一跑 screen-teardown blank
+	echo "screen_teardown_hint=场景在 restore 之后执行 screen-teardown blank（或调用方调 sensorproxy-mock.sh screen-teardown --out DIR）"
 	exit 0 ;;
 *)
 	echo "sensor: 未知子命令 '$SUB'" >&2; usage >&2; exit 2 ;;

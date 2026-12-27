@@ -18,3 +18,18 @@
 - `archive/`：归档（默认检索跳过）。
 
 - 报告内的 `phosh/reports/artifacts/...` 取证路径仍指向原处（本次未移动 artifacts）；旧 `phosh/reports/` 报告引用已在文件内更新为新路径。
+
+## 收尾屏态终态口径（2026-12-27 增补；SensorProxy 替身）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- `scripts/sensorproxy-mock.sh down` 固定读回断言（缺一即 rc=1）：
+  `systemctl is-active iio-sensor-proxy` = active、`HasAccelerometer` = b true、
+  `ps -eo comm` 的 `iio-sensor-pro` ≥ 1、`mock_proc=0`、`/tmp/sensorproxy-mock` 已清空（`residue_dir=absent`）；
+  `emit.log` 尾部先打到输出当证据再清空目录。
+- **屏态终态钩子**：替身自身**不**代替调用方熄屏；调用方夹具（如 `phosh-2018-fixture.sh`、
+  `device/fixtures/scenes/rotate-4dir.scene`）在 `down` 之后统一执行熄屏并读回 `drm_dpms=Off`：
+  直接调 `device/scripts/fixture-screen-teardown.sh --out <证据目录>`，或调替身封装的
+  `sensorproxy-mock.sh screen-teardown --out <DIR>`（薄封装同一入口）。
+- 自测：`sh sensors-userspace/scripts/sensorproxy-mock.sh selftest`（假 device-ctl，不碰设备；
+  含 down 固定断言、残留目录必红、屏态钩子 PASS 读回）。
+- 状态：host selftest 全绿；设备重跑**未上机**。
