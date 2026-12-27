@@ -17,11 +17,14 @@
 dynpart = "super"
 
 firmware = [
-    # GPU (Adreno 830): zap-shader firmware-name in the board DT is
-    # "qcom/sm8750/gen80000_zap.mbn"; the adreno driver requests the
-    # gmu/sqe/aqe files by fixed name in the same directory.
+    # GPU (Adreno 830): only zap-shader is named by the board DT
+    # ("qcom/sm8750/gen80000_zap.mbn"). The adreno driver requests the
+    # gmu/sqe/aqe files as "qcom/<name>" (falling back to bare "<name>"),
+    # never from qcom/sm8750/.
     { partition = "vendor", origin = "firmware", destination = "qcom/sm8750", files = [
             { name = "gen80000_zap.mbn" },
+        ] },
+    { partition = "vendor", origin = "firmware", destination = "qcom", files = [
             { name = "gen80000_gmu.bin" },
             { name = "gen80000_sqe.fw" },
             { name = "gen80000_aqe.fw" },

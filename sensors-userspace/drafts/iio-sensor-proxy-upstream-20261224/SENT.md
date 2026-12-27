@@ -24,3 +24,13 @@
 
 - 草稿：`issue-claim-25s-timeout.md`；2026-12-24 gate `rc=1`（U12 FAIL：`comments_24h=3 ≥ 硬线 3`，当日已发 3 条评论，无合并史档）。
 - 处理：过 24h 窗口后重跑 `upstream-gate` 再发（不是内容问题；U4/U7/U8/U9/U26 均 PASS）。
+
+## 2026-12-27 追加外发（用户授权；第 3 项 #442）
+
+| 落点 | 时间 | URL | 草稿 sha256 | 回读 |
+|---|---|---|---|---|
+| issue #442（Claim/Release 同 tick 25 s 超时） | 2026-12-27T07:11:55Z | https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/442 | `0adf14ff946fc1e1d3bd33bf77b21c0a890c156b0d1c582c5b9fd2de7057e0bb` | GET `/issues/442`：状态 open，正文带 25 s 证据/独立复现/`Assisted-by` 披露，与草稿 stripped 一致 |
+
+- 标题：`Claim() reply is never sent when the last client releases before the first measurement`。
+- 发前查重：GitLab project 5287 issues/MRs 关键词检索（Claim timeout / 25 s / first measurement / ReleaseAccelerometer / stale claim / startup invocations / maybe_notify / drain）无同题。
+- 未做：`!415` 未解决线程（2 个 discussion：`349fae5a`、`f4a71736`）无本地回复草稿 ⇒ 不代答/不擅自 resolve；#437/#441 无新草稿且 25 s 属独立缺陷（报告 `iio-claim-release-25s-20261224.md` 明确不并入 #437/#441）；#378/!383 无新增证据草稿。

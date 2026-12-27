@@ -1,4 +1,4 @@
-From 1e2295deb271e39fea6b7b992ce114414aed5c5b Mon Sep 17 00:00:00 2001
+From 0079e0375fa38e5cdf8f2ae330293088093a61d9 Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Sat, 26 Dec 2026 09:53:53 +0800
 Subject: [PATCH 2/2] layouts: Add a split (two thumb) layout for us
@@ -452,7 +452,7 @@ index ba04d0c..027cbbd 100644
                                   layout_id,
 diff --git a/tests/test-osk-split-layout.c b/tests/test-osk-split-layout.c
 new file mode 100644
-index 0000000..c28d3b3
+index 0000000..5348e71
 --- /dev/null
 +++ b/tests/test-osk-split-layout.c
 @@ -0,0 +1,304 @@
@@ -687,7 +687,7 @@ index 0000000..c28d3b3
 +    }
 +  }
 +
-+  return g_ptr_array_ref (g_steal_pointer (&symbols));
++  return g_steal_pointer (&symbols);
 +}
 +
 +

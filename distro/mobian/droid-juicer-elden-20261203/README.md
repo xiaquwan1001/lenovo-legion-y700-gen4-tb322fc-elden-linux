@@ -23,6 +23,14 @@
 | MR `!46` | `opened` / 2 commits / `user_notes_count=1`（更新说明 note `4387231095`）/ `updated_at 13:57:37Z` |
 | 本目录 | 本 toml = 线上 `b8795b9` 的同一份；`9 组 / 20 件 / 2 folders`，`tomllib` 解析通过 |
 
+## 2026-12-27 追加修正（P1：Adreno destination）
+
+- 源码语义复核（`device/reports/droid-juicer-46-source-audit-20261226.md` §4-F1）：`gen80000_{gmu,sqe,aqe}` 被
+  `adreno_request_fw()` 以 `qcom/<name>` 请求，不会读 `qcom/sm8750/<name>`；只有 `gen80000_zap.mbn` 由板级 DT 指名。
+- 推送 `--force-with-lease` 到既有分支：`b8795b9..03966c9`（新增 1 个 clean commit，未改写既有提交），**未新开 MR**。
+- MR `!46`：3 commits / head `03966c9f`；本目录 toml 已同步为 `03966c9`（`10 组 / 20 件 / 2 folders`）。
+- 未上机验证：设备无 `droid-juicer` 可执行文件/配置目录且 `droid-juicer.service` masked（诚实限定，MR note 已写明）。
+
 > 回滚：`reset --hard ea9fe3d5` + `push --force-with-lease`，或关闭 `!46`；仓内 = `git checkout -- patches-userland/droid-juicer-elden-20261203/`。
 
 ## 仍未验（诚实限定）
