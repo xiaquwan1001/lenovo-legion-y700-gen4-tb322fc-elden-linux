@@ -3,7 +3,7 @@
 > 联想拯救者 Y700 四代（Lenovo Legion Y700 Gen 4 / 4th Gen）· 机型 **TB322FC** · 代号 **elden** ·
 > SoC **Qualcomm SM8750(P) Snapdragon 8 Gen 4/Elite 系** —— 让它跑**功能完整的上游 Linux** 的公开研究工作区。
 
-[![status](https://img.shields.io/badge/status-research%20%2F%20work%20in%20progress-orange)](#-状态诚实版)
+[![status](https://img.shields.io/badge/status-research%20%2F%20work%20in%20progress-orange)](#0-一句话现状)
 [![target](https://img.shields.io/badge/SBC-TB322FC%20%2F%20elden-blue)]()
 
 ---
@@ -18,6 +18,8 @@
 
 ## 1. 设备（关键词速查）
 
+| 项 | 值 |
+|---|---|
 | 商品名 | Lenovo Legion Y700 第四代 / **Legion Y700 Gen 4** / 4th gen |
 | 型号 | **TB322FC** |
 | 项目代号 | **elden** |

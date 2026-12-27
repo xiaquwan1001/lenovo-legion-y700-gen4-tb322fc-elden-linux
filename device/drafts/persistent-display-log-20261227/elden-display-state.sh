@@ -34,7 +34,7 @@ header_row() {
 
 rd() { [ -r "$1" ] && cat "$1" 2>/dev/null || printf 'na'; }
 now_iso() { date '+%Y-%m-%dT%H:%M:%S%z' 2>/dev/null || date '+%Y-%m-%dT%H:%M:%S' 2>/dev/null || echo na; }
-ps_count() { ps -eo comm 2>/dev/null | grep -cx "$1" 2>/dev/null || echo 0; }
+ps_count() { c=$(ps -eo comm 2>/dev/null | grep -cx "$1" 2>/dev/null); echo "${c:-0}"; }
 
 drm_dir() {
 	for d in "$DRM_DIR"/card*-"$CONN" "$DRM_DIR/card0-$CONN"; do
@@ -132,6 +132,7 @@ selftest() {
 	tick || { echo "FAIL tick"; fail=1; }
 	head -1 "$OUT" | grep -q '^ts	iso	uptime_s	boot_id	drm_dpms	' || { echo "FAIL header"; fail=1; }
 	[ "$(grep -c '	On	' "$OUT")" -ge 1 ] || { echo "FAIL row append"; fail=1; }
+	[ -z "$(awk -F'\t' 'NF!=17' "$OUT")" ] || { echo "FAIL column count"; fail=1; }
 	# 轮转：反复写直到 > MAX_BYTES
 	i=0
 	while [ "$i" -lt 30 ]; do tick; i=$((i + 1)); done

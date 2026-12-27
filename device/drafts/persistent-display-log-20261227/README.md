@@ -3,17 +3,19 @@
 > 背景：2026-12-26 夜测试后平板亮屏过夜（电流 −0.75~−0.88A、电池 31°C、load 0.02–0.22），
 > 但「屏亮」结论只能由 `/var/lib/elden/suspend-resource.tsv` 反推——上一夜 boot 的 journal 已被清空，
 > 缺直接 `DPMS=On/Off` / 背光 / 锁屏状态日志。本草案给出一个**不依赖 journal 保留窗口**的持久化方法。
-> 性质：**设计 + 可运行原型（未部署/未上机）**；不改设备、不改既有服务、不提交 services.tsv。
-> 状态：**未上机**（原型仅在 host 以假 sysfs 跑过 `selftest`）。
+> 性质：**设计 + 可运行原型（未部署）**；不改设备、不改既有服务、不提交 services.tsv。
+> 状态：**仍未部署**；2026-12-27 已在在线 Linux 设备（内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）
+> 只读核实 sysfs 依赖，并在设备 dash 上跑过脚本 `selftest`/`probe`/`tick`/轮转（输出全在 `/tmp` 已清理）；
+> 未安装 timer、未改 `/etc`/`/usr`。实测结果与偏差见 §6。
 
 ## 0. 结论（数字先行）
 
 - 两个低成本落点叠加，缺一不可：
   1. **专用小日志环** `/var/lib/elden/display-state.tsv`：30 s 采样一行（~170 B），只读 sysfs，按 8 MiB ×2 轮转；
-     日增约 **0.5 MB**，可留 **~32 天**，完全不受 37 次 boot-loop 8 MB journal 挤压影响。
-  2. **journald 保留上限显式提高**：`/etc/systemd/journald.conf.d/99-elden-persist.conf`
+     日增约 **0.5 MB**，可留 **~32 天**，不受 boot-loop 期间 journal 轮转/清空影响。
+  2. **journald 保留上限显式提高**：`/etc/systemd/journald.conf.d/journal-persist-elden.conf`
      （`SystemMaxUse=2G` / `SystemMaxFileSize=32M` / `SystemMaxFiles=256` / `MaxRetentionSec=2week`）；
-     根分区 `/dev/sda17` 可用 **152 GB**，2G 无压力，37 次 boot-loop（≈300 MB）也挤不掉上一夜 journal。
+     根分区 `/dev/sda17` 可用 **152 GB**，2G 无压力；实测直接触顶项是默认 `SystemMaxFiles=100`，`256` 为对症项。
 - 采样字段覆盖「屏态直接证据」：`drm_dpms`、`bl_power`、`brightness`/`actual_brightness`、`fb_blank`、
   `phoc`/`phosh` 进程数、`boot_id`/`uptime_s`、电池 `capacity/status/current_now/temp`、`suspend_stats`。
 - 30 s 定时采样（非长驻轮询）沿用现有 `elden-resource-sample.{service,timer}` 的 units-extra 模式；
@@ -23,7 +25,7 @@
 
 | 方案 | 能证明 | 问题 |
 |---|---|---|
-| 只调大 journald | 有 `DPMS` 状态时整夜 journal 可留 2 周 | 本次被挤掉根因就是 journal 体积（37 次 boot-loop × 8 MB ≈ 300 MB + 原来已达 ~470–526 MB）；单独依赖 journal 仍有被异常日志挤爆风险；且 journal 含大量噪声 |
+| 只调大 journald | 有 `DPMS` 状态时整夜 journal 可留 2 周 | 本次被挤掉根因是文件数上限（默认 `SystemMaxFiles=100` 已被 101 文件触顶，叠加 RTC 归零反复 rotating）；单独依赖 journal 仍有被异常日志挤爆风险；且 journal 含大量噪声 |
 | 只靠 `suspend-resource.tsv`（30 min） | 电流/温度/负载趋势（已证足够判「比平时高 4–5 倍」） | 无 `dpms`/背光/会话态，无法直接证明「屏亮」；采样间隔 30 min 抓不到熄屏时刻 |
 | **本方案：专用 display-state.tsv + journald 调大** | 直接 DPMS/背光证据，按分钟级时间线跨 boot 可查；journal 同时保底 | 需要部署一次 timer（脚本+2 units+1 drop-in） |
 
@@ -36,7 +38,7 @@
 | `device/drafts/persistent-display-log-20261227/elden-display-state.sh` | `/usr/local/sbin/elden-display-state.sh`（755） | 草案原型，可先 `selftest` |
 | 同上 `elden-display-state.service` | `/etc/systemd/system/elden-display-state.service` | oneshot；`ExecStart=/bin/sh /usr/local/sbin/elden-display-state.sh tick`（经 `/bin/sh` 走 D2 可解析，仿 T9） |
 | 同上 `elden-display-state.timer` | `/etc/systemd/system/elden-display-state.timer` | `OnBootSec=30s; OnUnitActiveSec=30s; AccuracySec=5s` |
-| 同上 `99-elden-persist.conf` | `/etc/systemd/journald.conf.d/99-elden-persist.conf` | journald 保留上限（见 §3） |
+| 同上 `journal-persist-elden.conf` | `/etc/systemd/journald.conf.d/journal-persist-elden.conf` | journald 保留上限（见 §3） |
 
 > 落点遵循 T9 先例：脚本放仓内脚本源，units 放 `distro/rootfs/debian/units-extra/`（stage.sh 自动安装并建
 > `timers.target.wants` 软链），部署在 `phosh/scripts/deploy-desktop-shell.sh` 的 T9 段旁加一段 check/fix；
@@ -52,7 +54,7 @@ ts	iso	uptime_s	boot_id	drm_dpms	bl_power	brightness	actual_brightness	fb_blank	
 
 - 每 30 s 追加一行；缺失的 sysfs 字段写 `na`，不写空字段/不写换行。
 - `drm_dpms` 取 `/sys/class/drm/card*-DSI-1/dpms`（`On`/`Off`）；`bl_power`/`brightness`/`actual_brightness`
-  取 `/sys/class/backlight/*/`；`fb_blank` 取 `/sys/class/graphics/fb0/blank`（4=FB_BLANK_POWERDOWN）。
+  取 `/sys/class/backlight/*/`；`fb_blank` 取 `/sys/class/graphics/fb0/blank`（实测恒 4，**不能**用于判屏灭，仅作参考列；判屏态以 `drm_dpms` + `bl_power`/`actual_brightness` 为准，见 §6.1）。
 - `boot_id` + `uptime_s` 用于跨重启对齐；**注意本机 RTC 每次开机回 1970/慢 3h+，NTP 校正前 `ts/iso` 会跳**，
   所以跨 boot 比较以 `boot_id` 分组 + `uptime_s` 差为准，`ts` 只做 NTP 校正后的参考。
 - 轮转：文件超过 `MAX_BYTES`（默认 8 MiB）→ 旧文件改名 `display-state.tsv.1`（只留 1 份旧档）；
@@ -63,11 +65,11 @@ ts	iso	uptime_s	boot_id	drm_dpms	bl_power	brightness	actual_brightness	fb_blank	
 ```sh
 # 看最近 24 行
 tail -24 /var/lib/elden/display-state.tsv
-# 按 boot 统计 DPMS=On 的采样点数（30s/点：120 点 ≈ 1h）
+# 按 boot+dpms 统计采样点数（30s/点：120 点 ≈ 1h）
 awk -F'\t' 'NR>1{c[$4" "$5]++} END{for(k in c) print c[k], k}' /var/lib/elden/display-state.tsv | sort -k2
 # 看所有熄屏/亮屏切换时刻（前后行）
 awk -F'\t' 'NR>1 && $5!=p {print NR": "$2" up="$3" dpms="$5" bright="$8; p=$5}' /var/lib/elden/display-state.tsv | tail -20
-# 昨夜的 10 分钟粒度摘要（以 NTP 校正后的 iso 为准）
+# 昨夜的分钟粒度摘要（以 NTP 校正后的 iso 为准）
 awk -F'\t' 'NR>1 && $2 ~ /^2026-12-27T0[0-6]/ {print substr($2,1,15), $5, $12"%", $14"uA", $15"mC"}' \
   /var/lib/elden/display-state.tsv | uniq -c
 ```
@@ -81,7 +83,7 @@ sh elden-display-state.sh selftest    # 已在本机跑过：SELFTEST PASS（假
 
 ## 3. 方法 B：journald 保留上限 drop-in
 
-`/etc/systemd/journald.conf.d/99-elden-persist.conf`：
+`/etc/systemd/journald.conf.d/journal-persist-elden.conf`：
 
 ```ini
 [Journal]
@@ -92,9 +94,7 @@ SystemMaxFiles=256
 MaxRetentionSec=2week
 ```
 
-- 现状：设备 `/etc/systemd/journald.conf` 已有 `MaxRetentionSec=1week`、`ForwardToSyslog=yes`；
-  `/var/log/journal` 实测约 470–526 MB，12-27 05:48 前的老 boot journal 已被清空（`journalctl --list-boots`
-  最早只剩 05:35 的 boot-loop 轮次）——本次「无直接 DPMS 日志」的直接原因就是它。
+- 现状（2026-12-27 实测）：`/etc/systemd/journald.conf` 全为注释默认值；`MaxRetentionSec=1week` 来自 `/etc/systemd/journald.conf.d/journal-max-retention.conf`，`ForwardToSyslog=yes` 来自发行版 `/usr/lib/systemd/journald.conf.d/syslog.conf`；`/var/log/journal` 实测 649.4M / 101 files（默认 `SystemMaxFiles=100` 已触顶），12-27 11:53 前的 boot journal 已被清空——本次「无直接 DPMS 日志」的直接原因就是它。
 - 设备根分区：`/dev/sda17 189G`，已用 28G、可用 152G ⇒ 2G 上限安全。
 - 落地后：`systemctl restart systemd-journald`（或下次重启生效）；验收 `journalctl --disk-usage` 上限放宽、
   `journalctl --list-boots` 可跨多日，且 `journalctl -b -1` 在 boot-loop 后仍保留。
@@ -103,7 +103,7 @@ MaxRetentionSec=2week
 ## 4. 建议部署顺序（单独任务，未做）
 
 1. 把原型脚本落到 `distro/packaging/elden-userland/extra/usr/local/sbin/elden-display-state.sh`（或确认与 T9 同处），
-   units 落到 `distro/rootfs/debian/units-extra/`，并新增 `99-elden-persist.conf` 到 stage overlay/部署脚本。
+   units 落到 `distro/rootfs/debian/units-extra/`，并新增 `journal-persist-elden.conf` 到 stage overlay/部署脚本。
 2. `phosh/scripts/deploy-desktop-shell.sh` 的 T9 段（§12）旁加新段：check 四件（脚本 sha、timer enabled+active、
    TSV ≥2 行、journald drop-in sha）→ fix 时 scp + `systemctl daemon-reload && systemctl enable --now
    elden-display-state.timer` + 立即 `tick` + `systemctl restart systemd-journald`。
@@ -122,5 +122,72 @@ MaxRetentionSec=2week
   真要硬实时落盘设 `SYNC=1`。
 - **不采集 `wakeup_count`**：其读取会阻塞（PITFALLS #651），已有采样器也套 timeout；本采样器只读普通小文件。
 - **不采集锁屏/blanked 语义**：phosh locked/blanked 状态需 D-Bus/gdb，成本高且版本相关；
-  `drm_dpms` + `bl_power` + `fb_blank` 已足以判「屏亮/屏灭」，会话锁屏态由夹具 `readback` 另行采集。
-- **未部署/未上机**：本目录只是可运行原型与设计；实际落点/部署/验收全在后续任务。
+  `drm_dpms` + `bl_power`/`actual_brightness` 已足以判「屏亮/屏灭」，会话锁屏态由夹具 `readback` 另行采集。
+- **未部署**：本目录只是可运行原型与设计（已做设备只读核实与 /tmp 脚本验证，见 §6）；实际落点/部署/验收全在后续任务。
+
+## 6. 上机核实（2026-12-27，只读；未安装/未改 /etc /usr）
+
+设备现态：`device-ctl who` = 在线（Linux），host=elden，active=b，当前时间 2026-12-27 13:35 CST
+（`timedatectl`：System clock synchronized=yes，NTP active；RTC time=**1970-01-11 21:53:33**，印证 §2.2 的 RTC 归零假设）。
+
+### 6.1 sysfs 依赖实测（17 字段全部可读，大小写/路径核对）
+
+| 草案依赖 | 设备实测 | 结论 |
+|---|---|---|
+| `/sys/class/drm/card*-DSI-1/dpms` | `card0-DSI-1` 存在；`dpms=On`，另有 `enabled=enabled`、`status=connected` | ✅ 路径/取值符合 |
+| `/sys/class/backlight/*` | 唯一 `aw99706-backlight`；`bl_power=0`、`brightness=1024`、`actual_brightness=1024`、`max_brightness=4095` | ✅ 路径/字段符合 |
+| `/sys/class/graphics/fb0/blank` | 存在且可读，**当前值恒为 `4`**（此时 `dpms=On`、`brightness=1024`、屏亮） | ⚠️ **语义偏差**：Linux 桌面走 DRM，fbcon 已 blank 故 `fb0/blank=4` 与真实屏态无关；**不能**用 `fb_blank==4` 判「屏灭」，判屏态以 `drm_dpms` + `bl_power`/`actual_brightness` 为准 |
+| `/sys/power/suspend_stats/{success,fail}` | 目录存在，`success=0`、`fail=0`（本 boot 无挂起尝试） | ✅ 可读；另还有 `last_failed_*` 等字段 |
+| `/sys/class/power_supply/qcom-battmgr-bat` | 存在；`capacity=89`、`status=Charging`、`current_now=0`（充电时可为 0，随后采样见 `-41000`/`-128000`）、`temp=331` | ✅ 路径符合；注意 `temp` 单位是 **0.1°C**（331=33.1°C），列名 `bat_temp_mc` 沿用了既有 `suspend-resource.tsv` 命名但并非毫摄氏度 |
+| `/proc/sys/kernel/random/boot_id`、`/proc/uptime` | `c06c5b5c-...`、`1615.25 ...` | ✅ |
+| `ps -eo comm` 计 `phoc`/`phosh` | 各命中 1 个 | ✅（进程数统计可用） |
+| `/var/lib/elden` | 存在；当前只有 `suspend-resource.tsv`、`voice/`，无 `display-state.tsv`（另见一条既有自指软链 `elden -> /var/lib/elden`，与本草案无关） | ✅ 落盘目录存在 |
+
+### 6.2 脚本设备侧运行验证（`/bin/sh -> dash`，POSIX sh）
+
+- `put` 整文件到 `/tmp/elden-display-state-test.sh`（sha 对齐 5784 B），设备侧执行：
+  - `selftest`：`SELFTEST PASS`（rc=0，含表头/追加/轮转）
+  - `probe` 真机读数（单行 17 字段）：`... dpms=On, bl_power=0, brightness=1024, actual_brightness=1024, fb_blank=4, phoc=1, phosh=1, capacity=89, Charging, bat_uA=-41000, bat_temp_mc=331, suspend_ok=0, suspend_fail=0`
+  - `tick` 写 `OUT=/tmp/display-state-test.tsv`（非 `/var/lib`）：两次 rc=0，3 行（表头+2 行），每行 17 字段
+  - 缺路径探测（全部输入指向 `/nonexistent`）：仍输出 17 字段、缺失值 `na`，rc=0
+  - 小 `MAX_BYTES=200` 连写 8 次：生成 `.tsv` + `.tsv.1` 轮转正常
+  - `OUT` 父目录不存在（`/tmp/display-nodir/sub/...`）：自动 `mkdir -p` 并落盘，rc=0
+- 设备侧工具链齐全：`date/tr/wc/mktemp/mkdir/dirname/grep/cat/rm/mv/sync/awk` 均在 `/usr/bin`。
+- 脚本未安装到 `/usr/local/sbin/`，`/etc/systemd/system` 无 `elden-display-state.*`（当前只有既有 `elden-resource-sample.*`）。
+
+### 6.3 journald 现状与草案假设的偏差（重要）
+
+- **配置来源与草案描述不符**：`/etc/systemd/journald.conf` 当前**全部是注释掉的默认值**，并无草案 §3 所说
+  「已有 `MaxRetentionSec=1week`、`ForwardToSyslog=yes`」。实际：
+  - `MaxRetentionSec=1week` 来自 `/etc/systemd/journald.conf.d/journal-max-retention.conf`（32 B，2024-11-21）；
+  - `ForwardToSyslog=yes` 来自 `/usr/lib/systemd/journald.conf.d/syslog.conf`（发行版自带）。
+  - `Storage=persistent` 已事实生效（`/var/log/journal/13733ab7.../` 存在）。
+- **实测用量/文件数**：`journalctl --disk-usage` = **649.4M**（草案写 470–526 MB，已增长）；目录 `du -sh` = 650M；
+  目录内共 **101 个文件** = 47 个 `.journal` + 54 个 `.journal~`（归档），单文件 8 MiB。
+  当前保留 `journalctl --list-boots` 54 个 boot，**最早只到 2026-12-27 11:53:32**（即只剩当天 11:53 之后的
+  boot-loop 轮次，前几日 journal 已不在）。
+- **根因修正**：`/etc/systemd/journald.conf` 注释行显示默认 `SystemMaxFiles=100`；实测文件数 101 已越过该上限。
+  同时 journald 日志显示每次 boot-loop 因 RTC 回 1970 反复出现
+  `Realtime clock jumped backwards relative to last journal entry, rotating` / `Time jumped backwards, rotating`，
+  **每次异常重启会新开/归档多份 journal 文件**。因此旧 journal 消失更像是**文件数上限（100）先被触顶**
+  （约每 boot-loop 2 份文件 ≈ 50 次即满），而不是草案所说「37×8 MB≈300 MB 挤爆体积」；
+  `SystemMaxUse=2G` 仍有价值，但草案 `SystemMaxFiles=256` 才是直接对症项。
+- **drop-in 命名排序坑（需落盘前修正）**：systemd journald 按文件名顺序叠加 `journald.conf.d/*.conf`；
+  草案文件名 `99-elden-persist.conf` 的 `'9'` 排在现有 `journal-max-retention.conf` 的 `'j'` **之前**，
+  现有 `MaxRetentionSec=1week` 会覆盖草案的 `2week`。落盘时应改名使排序在其后（如
+  `journal-persist-elden.conf`，`'p' > 'm'`），或直接改现有 drop-in。
+- 根分区核实与草案一致：`/dev/sda17 189G`，已用 28G、可用 152G（16%）。
+
+### 6.4 缺口/待修清单（供后续部署任务）
+
+1. ~~`Documentation=file:///home/...` 写死家目录~~ 已改仓库 URL。
+2. ~~drop-in 排序坑~~ 已改名为 `journal-persist-elden.conf`（排在 `journal-max-retention.conf` 之后）。
+3. ~~README §2.2/§3/§6 口径~~ 已按实测修正（不用 `fb_blank` 判屏态；`bat_temp_mc` 实为 0.1°C；journald 根因/现状按 §6.3）。
+4. 部署前仍缺设备闭环（装上 timer 后）：`uinput-power`/ScreenSaver 熄屏→亮屏 30 s 内 TSV 出现 `Off` 与 `bl_power=4`、
+   以及 `reboot` 后 `boot_id` 变化且旧行保留（本次只读核实未做）。
+
+### 6.5 清理确认
+
+设备侧 `/tmp/elden-display-state-test.sh`、`/tmp/display-state-test.tsv`、`/tmp/display-rot.tsv*`、
+`/tmp/display-nodir` 已全部删除（`ls /tmp | grep display` 空）；`selftest` 自建临时目录由脚本自行删除；
+设备 `/var/lib`、`/etc`、`/usr`、systemd 单元均未写入。

@@ -39,7 +39,7 @@
 
 - `receipt-issue-141-reply.json`：reply rc=0，19 PASS / 1 WARN(U10 无 Signed-off-by，回帖惯例接受) / 0 FAIL / 0 SKIP。
 - `receipt-pr-141.json`：pr rc=0，20 PASS / 1 WARN(U10 无 Signed-off-by，补丁 commit 已有 Signed-off-by) / 0 FAIL / 0 SKIP。
-- 注意：发前若草稿一字节改动或超过 TTL，须重跑 gate 并用 `upstream-gate verify` 确认；Codeberg 无专用 channel 选项，沿用 issue 首次投递口径 `--channel gitlab`。命令见 `README.md` 同级投递记录与 receipt 内的 `channel=gitlab`。
+- 注意：发前若草稿一字节改动或超过 TTL，须重跑 gate 并用 `upstream-gate verify` 确认；Codeberg 无专用 channel 选项，沿用 issue 首次投递口径 `--channel gitlab`。命令见 `sensors-userspace/patches/libssc-message130-20261227/README.md`与 receipt 内的 `channel=gitlab`。
 
 重跑示例（在仓根）：
 

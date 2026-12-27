@@ -8,7 +8,7 @@
 | MR !383（global rate limiting） | `3876321` | 2026-12-24T02:35Z 左右 | https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/383#note_3876321 | `1eda758d18f317713417b0ec03f586a2adbe7a5333240d24023ca5bd6d9024f6` | GET `/merge_requests/383/notes/3876321`：stripped 与草稿一致（正文 854 vs 草稿 855 B） |
 
 - 门禁 receipt：`receipt-378.json`、`receipt-383.json`（rc=0；20 PASS / 1 WARN(U10) / 0 FAIL / 0 SKIP；TTL 2026-12-24T06:21:17Z；发帖前 `upstream-gate verify` PASS）。
-- 已用 `upstream-gate record` 写入 `device/versions/upstream-gate/records.tsv`（两行，url 见上）。
+- 已用 `upstream-gate record` 写入 `device/versions/upstream-gate/records.tsv（重排后已不在仓内）`（两行，url 见上）。
 - 未发自动 Release / 锁屏自动释放建议；未新开 issue/MR。
 
 ## 追加：issue #378 固件实测补充（2026-12-24T08:10Z，用户批准）

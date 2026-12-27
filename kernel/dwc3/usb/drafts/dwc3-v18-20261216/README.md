@@ -6,15 +6,14 @@
   maintainers for the new driver and binding, and make sure it's tested in both host and
   device roles. … review your replies yourself.”）。
 - 本目录 = 正式投递件：cover + 3 枚 patch + SEND.conf + SEND.sh shim + BASELINE.tsv。
-- **上机前置缺口（发 v18 前必须补）**：host role 尚未实测（现有 run4 证据只有 device role）。
-  cover 里第 3 段末尾有标记 `@@HOST_ROLE_TEST@@`，做两个连接器的 host role 实测后替换成
-  实际结果，再删掉这行标记；未测试前不得发送。
+- **前置缺口已闭环**：两个连接器的 host role 实测已完成并写入 cover（已无 `@@HOST_ROLE_TEST@@` 标记），
+  系列已按 4/4 Result 250 发出。
 
 ## 1. 文件与内容
 
 | 件 | 说明 |
 |---|---|
-| `v18-0000-cover-letter.patch` | 短 cover（14 行正文）：系列形状 + v17→v18 改动 + 测试状态；含 `base-commit: ed33571be2468`；`@@HOST_ROLE_TEST@@` 待填 |
+| `v18-0000-cover-letter.patch` | 短 cover（14 行正文）：系列形状 + v17→v18 改动 + 测试状态；含 `base-commit: ed33571be2468`；host role 实测句已写入 |
 | `v18-0001-…patch` | dt-bindings: usb: add USB HS connector mux binding（新 `usb-hs-mux.yaml`，独立 `usb-hs-mux` 节点） |
 | `v18-0002-…patch` | usb: roles: look up role switches attached to a graph endpoint（`class.c` 复用 v17 2/3） |
 | `v18-0003-…patch` | usb: roles: add USB High Speed connector multiplexer driver（`drivers/usb/roles/usb-hs-mux.c`） |
@@ -28,7 +27,7 @@
 2. mux 独立节点：binding 新增 `usb-hs-mux.yaml`（0001），不在 `&usb` 下。
 3. 同 role 换口不再 reinit controller：只切 mux；kprobe 实测：gadget/host exit/init、
    set_prtcap、core_soft_reset、event_buffers 全 0 命中（device role 场景）。
-4. 两口切换已做 device role 硬件测试（run4）；**host role 待补**。
+4. 两口切换 device role（run4）与 host role 硬件实测均已完成并写入 cover。
 5. 基座已 rebase 到 usb-testing `ed33571be2468`。
 
 ## 3. 已修的出件问题
@@ -41,11 +40,11 @@
 
 ```sh
 # 基线干净树（临时）
-git -C wt/dwc3-v18-usb-testing worktree add --detach /tmp/dwc3-v18-base ed33571be
-bash scripts/send-gate.sh check --series patches/upstream/dwc3-v18-20261216 \
+git worktree add --detach /tmp/dwc3-v18-base ed33571be
+kernel/upstream/scripts/send-gate.sh check --series kernel/dwc3/usb/drafts/dwc3-v18-20261216 \
   --tree /tmp/dwc3-v18-base --base ed33571be
-bash scripts/send-gate.sh request --series patches/upstream/dwc3-v18-20261216
+kernel/upstream/scripts/send-gate.sh request --series kernel/dwc3/usb/drafts/dwc3-v18-20261216
 ```
 
-- 发信前把 cover 中 `@@HOST_ROLE_TEST@@` 替换为实测结果并重算指纹。
+- 已发送状态见 `SENT.md`（4/4 Result 250）。
 - 不发送任何单独回信；v18 系列本身即回复。

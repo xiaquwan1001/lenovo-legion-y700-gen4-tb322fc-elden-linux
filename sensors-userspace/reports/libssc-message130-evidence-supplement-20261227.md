@@ -44,11 +44,11 @@
 
 1. 宿主 `/tmp` 复制 libssc 源码副本（`main` 61d3f467 + 仓内 message130 补丁，与 `sensors-userspace/patches/libssc-message130-20261227/` 同源），
    在 `src/libssc-sensor.c` 的 attributes 分支开头加一段临时 `g_debug("ATTRPROBE id=%d n=%zu <values>")`，遍历 `attr_msg->attr[i]` 与 `value_array->v[j]` 打印全部值。
-   补丁后源码留档：`sensors-userspace/reports/artifacts/libssc-attr-probe-20261227/libssc-sensor.c.attrprobe-patched`。
+   补丁后源码留档：`sensors-userspace/reports/artifacts/libssc-attr-probe-20261227/libssc-sensor.c.attrprobe-patched`（未入库，本地留档）。
 2. 交叉编译（`aarch64-linux-gnu-gcc`，cross file `/tmp/b34-fix/sscbuild/cross.ini`，`PATH` 补 `/tmp/b34-fix/hostbin/usr/bin` 以取 `protoc-gen-c`）得到 `libssc.so.2`
    （sha256 `aed375677c0163f75ed71a01eef620b9eae0b9f669e8183d212e136c6af372a3`）。
 3. 写一个最小 probe（`probe-attrs.c`）：只调 `ssc_sensor_accelerometer_new_sync()`（= SUID + `SSC_MSG_REQUEST_GET_ATTRIBUTES`，
-   **不发 513/514、不 open**，见 `libssc-sensor.c:521-616`），打印属性后退出（sha256 `778022b6b6f734b7c214c2bac44bef4afca7163185e5cb1e3b16597865d8725d`）。
+   **不发 513/514、不 open**，见 `libssc-sensor.c:521-616`），打印属性后退出（交叉编出的 `probe-attrs` 二进制 sha256 `778022b6b6f734b7c214c2bac44bef4afca7163185e5cb1e3b16597865d8725d`；源件 `probe-attrs.c` 见 artifacts）。
 4. `device-ctl put` 上传到设备 `/tmp/ssc-attr-probe-exp/`，在 `device-lock` 下 `timeout -k 2 20 probe-attrs`（`G_MESSAGES_DEBUG=all`）。
    执行脚本：`…/artifacts/libssc-attr-probe-20261227/device-run.sh`；完整日志：`…/artifacts/libssc-attr-probe-20261227/device-attrprobe.log`（sha256 `68d7834f856ef9c45129bc4fba1f146403476ecbea2de2619c3628c2f7d2fd22`）。
 

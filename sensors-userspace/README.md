@@ -13,7 +13,8 @@
 
 - `reports/`：2026-12-24 传感器用户态调查报告（iio-sensor-proxy 3.9 契约 / #437/#441 / 25 s Claim 超时 / libssc 采样率与 Message 130、SSC 固件 rate 上机实验）。
 - `drafts/iio-sensor-proxy/INDEX.md`：iio-sensor-proxy 上游投递归档（原 `device/drafts/freedesktop-upstream-20261221/iio-sensor-proxy/`）。
-- `patches/`、`scripts/`、`pitfalls/`：预留落点。当前本地补丁仍在 `kernel/sensors/patches/{libssc-20261221,iio-sensor-proxy-20261128,iio-sensor-proxy-20261128-v2}/`，探针/部署脚本仍在 `kernel/sensors/scripts/` 与 `distro/packaging/elden-userland/`，踩坑仍在 `kernel/sensors/pitfalls/`、`device/pitfalls/sessions/`。
+- `patches/`：`libssc-message130-20261227`（新）；旧批仍在 `kernel/sensors/patches/{libssc-20261221,iio-sensor-proxy-20261128,iio-sensor-proxy-20261128-v2}/`。`scripts/`、`pitfalls/` 为预留落点，探针/部署脚本仍在 `kernel/sensors/scripts/` 与 `distro/packaging/elden-userland/`，踩坑仍在 `kernel/sensors/pitfalls/`、`device/pitfalls/sessions/`。
+- 历史迁移：原 `device/drafts/freedesktop-upstream-20261221/iio-sensor-proxy/` → `drafts/iio-sensor-proxy/`；`phosh/reports/` 传感器报告 → `reports/`。
 - `archive/`：归档（默认检索跳过）。
 
 - 报告内的 `phosh/reports/artifacts/...` 取证路径仍指向原处（本次未移动 artifacts）；旧 `phosh/reports/` 报告引用已在文件内更新为新路径。

@@ -9,7 +9,9 @@
 - `forensic/`：pstore/kexec/kdump/forensic-channel 报告与脚本；内核态 pstore 补丁备料仍在 `kernel/general/drafts/`。
 - `hostnet/`：主机侧网络/代理/时间。
 - 脚本落点：通用设备/刷写 = `device/scripts/`；取证 = `forensic/scripts/`；主机网络 = `hostnet/scripts/`；发行版构建 = `distro/scripts/`；内核构建 = `kernel/build/scripts/`；上游发信 = `kernel/upstream/scripts/`；桌面栈 = `phosh/scripts/`；UEFI/引导链 = `uefi/<小节>/scripts/`。
-- 踩坑：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`。
+- 设备文档入口：`device/docs/{DEVICE,RESOURCES,RUNBOOK-BRINGUP}`。
+- 踩坑：`device/pitfalls/` 及 `<topic>/pitfalls/sessions/`；检索 `device/scripts/pitfall query`；索引 `git log -3 -- device/pitfalls/PITFALLS-INDEX.md`。
+- 汇报：先数字结论、后细节，状态词只允许「未解/未证实/未上机/未部署」；失败与半成品必落盘（证据进 `<topic>/reports/`、补丁进 `<topic>/patches/`）。
 - 不纳管：构建产物/运行镜像/备份按 `.gitignore` 排除（`device/out/` `device/backup/` `device/wt/` `device/logs/` `device/runs/` `kernel/cache/` 及上游源码软链）。
 
 ## 核心原则（每条只写判据口径，细节在指针处）
