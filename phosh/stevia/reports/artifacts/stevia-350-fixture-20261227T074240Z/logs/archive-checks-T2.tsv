@@ -1,0 +1,61 @@
+T2	270	osk-session	PASS	PASS	396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json	
+T2	270	char-and-space-keys	PASS	30/30 exact	30/30	
+T2	270	key-shift-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	270	key-a-after-shift	PASS	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	
+T2	270	key-backspace	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	270	key-123-layer-switch	PASS	frame diff > 0.01	ratio=0.0236	
+T2	270	key-1-in-symbols	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1'	'qwertyuiopasdfghjklzxcvbnm,.  A1'	
+T2	270	key-abc-return-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	
+T2	270	key-enter	PASS	no crash (PID stable)	TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024	
+T2	270	key-menu	PASS	open>0.002 closed<0.02 text=''	open_ratio=0.0800 closed_ratio=0.0000 text=''	
+T2	270	negative-blank-taps	FAIL		'q'	
+T2	270	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text='' [lock] acquired（1 pid=2293685）
+uinput-touch: /tmp/neg-move-nodown-T270.ui:1: slot 0 未 down 就 move	
+T2	270	negative-wrong-orientation-tap	PASS	not 'q'	W=180 inject=(1818,1811) rc=0 text=''	
+T2	270	pid-stable	PASS	same MainPID	150065 -> 150065	
+T2	90	osk-session	PASS	PASS	 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json	
+T2	90	char-and-space-keys	PASS	30/30 exact	30/30	
+T2	90	key-shift-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	90	key-a-after-shift	PASS	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	
+T2	90	key-backspace	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	90	key-123-layer-switch	PASS	frame diff > 0.01	ratio=0.0236	
+T2	90	key-1-in-symbols	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1'	'qwertyuiopasdfghjklzxcvbnm,.  A1'	
+T2	90	key-abc-return-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	
+T2	90	key-enter	PASS	no crash (PID stable)	TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024	
+T2	90	key-menu	PASS	open>0.002 closed<0.02 text=''	open_ratio=0.0800 closed_ratio=0.0000 text=''	
+T2	90	negative-blank-taps	FAIL		'q'	
+T2	90	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text='' [lock] acquired（1 pid=2297081）
+uinput-touch: /tmp/neg-move-nodown-T90.ui:1: slot 0 未 down 就 move	
+T2	90	negative-wrong-orientation-tap	PASS	not 'q'	W=0 inject=(86,1229) rc=0 text=''	
+T2	90	pid-stable	PASS	same MainPID	150065 -> 150065	
+T2	0	osk-session	PASS	PASS	: 248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T0.json	
+T2	0	char-and-space-keys	PASS	30/30 exact	30/30	
+T2	0	key-shift-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	0	key-a-after-shift	PASS	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	
+T2	0	key-backspace	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	0	key-123-layer-switch	PASS	frame diff > 0.01	ratio=0.0152	
+T2	0	key-1-in-symbols	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1'	'qwertyuiopasdfghjklzxcvbnm,.  A1'	
+T2	0	key-abc-return-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	
+T2	0	key-enter	PASS	no crash (PID stable)	TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024	
+T2	0	key-menu	PASS	open>0.002 closed<0.02 text=''	open_ratio=0.0910 closed_ratio=0.0000 text=''	
+T2	0	negative-blank-taps	FAIL		'q'	
+T2	0	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text='' [lock] acquired（1 pid=2300757）
+uinput-touch: /tmp/neg-move-nodown-T0.ui:1: slot 0 未 down 就 move	
+T2	0	negative-wrong-orientation-tap	PASS	not 'q' (out-of-bounds)	native=None W=270 text=''	
+T2	0	pid-stable	PASS	same MainPID	150065 -> 150065	
+T2	180	osk-session	PASS	PASS	248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T180.json	
+T2	180	char-and-space-keys	PASS	30/30 exact	30/30	
+T2	180	key-shift-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	180	key-a-after-shift	PASS	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	'qwertyuiopasdfghjklzxcvbnm,.  Aa'	
+T2	180	key-backspace	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A'	'qwertyuiopasdfghjklzxcvbnm,.  A'	
+T2	180	key-123-layer-switch	PASS	frame diff > 0.01	ratio=0.0152	
+T2	180	key-1-in-symbols	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1'	'qwertyuiopasdfghjklzxcvbnm,.  A1'	
+T2	180	key-abc-return-a	PASS	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	'qwertyuiopasdfghjklzxcvbnm,.  A1a'	
+T2	180	key-enter	PASS	no crash (PID stable)	TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024	
+T2	180	key-menu	PASS	open>0.002 closed<0.02 text=''	open_ratio=0.0911 closed_ratio=0.0000 text=''	
+T2	180	negative-blank-taps	FAIL		'w'	
+T2	180	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text='' [lock] acquired（1 pid=2304399）
+uinput-touch: /tmp/neg-move-nodown-T180.ui:1: slot 0 未 down 就 move	
+T2	180	negative-wrong-orientation-tap	PASS	not 'q' (out-of-bounds)	native=None W=90 text=''	
+T2	180	pid-stable	PASS	same MainPID	150065 -> 150065	
+T2		journal-no-critical-assertion	PASS	0/0	critical=0 assertion=0 lines=1	

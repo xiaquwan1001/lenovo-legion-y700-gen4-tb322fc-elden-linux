@@ -1,0 +1,19 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2122896）
+[lock] acquired（1 pid=2122931）
+MODE=entry
+PID=155442
+WINDOW_MAPPED=yes
+CLICKS=1
+WINDOW_CLICKS=0
+IM_PURPOSE=normal
+TEXT_BASE=
+TEXT=0	
+COMMIT_COUNT=0
+COMMITTED=0	
+COMPLETION_ACTIVE=no
+FOCUSED=no
+WINDOW_FOCUSED=yes
+FOCUS_DEBUG=can=True mapped=True realized=True focuswid=True active=True
+[lock] acquired（1 pid=2122895）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/02-after-tap-entry-t270.png (270416 bytes)

@@ -1,0 +1,11 @@
+T1		geometry-selftest-crop-neg	PASS	7/7 PASS	[stevia-geometry] PASS (7/7)	
+T1	270	geometry	PASS	PASS	[stevia-geometry] PASS keys=35 u=55.896 spring={0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json	
+T1	270	geometry-metrics	PASS	keys=35 rows=10/9/9/7	keys=35 u=55.896 spring={'0': 396.03, '1': 396.03, '2': 396.03, '3': 396.03} spaces=[106.9, 107.21] box=[950.23, 595.14] row_h=[51.89, 51.89, 51.89, 52.2]	
+T1	270	negative-spacer-tap	PASS		''	
+T1	270	negative-wrong-orientation-tap	PASS	not 'q'	W=180 inject=(1818,1811) rc=0 text=''	
+T1	90	geometry	PASS	PASS	[stevia-geometry] PASS keys=35 u=55.896 spring={0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json	
+T1	90	geometry-metrics	PASS	keys=35 rows=10/9/9/7	keys=35 u=55.896 spring={'0': 396.03, '1': 396.03, '2': 396.03, '3': 396.03} spaces=[106.9, 107.21] box=[950.23, 595.14] row_h=[51.89, 51.89, 51.89, 52.2]	
+T1	90	negative-spacer-tap	PASS		''	
+T1	90	negative-wrong-orientation-tap	PASS	not 'q'	W=0 inject=(86,1229) rc=0 text=''	
+T1	0	geometry	FAIL	PASS	[stevia-geometry] FAIL detect: 检出 3 条键行带，期望 4 条（Otsu thr=83；bands=[{'y0': 2359, 'y1': 2504, 'nseg': 10}, {'y0': 2519, 'y1': 2664, 'nseg': 9}, {'y0': 2679, 'y1': 2824, 'nseg': 7}, {'y0': 2833, 'y1': 2991, 'nseg': 5}]）	
+T1	180	geometry	FAIL	PASS	[stevia-geometry] FAIL detect: 检出 3 条键行带，期望 4 条（Otsu thr=83；bands=[{'y0': 2359, 'y1': 2504, 'nseg': 10}, {'y0': 2519, 'y1': 2664, 'nseg': 9}, {'y0': 2679, 'y1': 2824, 'nseg': 7}, {'y0': 2833, 'y1': 2991, 'nseg': 5}]）	

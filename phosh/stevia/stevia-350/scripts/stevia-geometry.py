@@ -77,11 +77,16 @@ def detect_rows(img_arr, tmpl):
     import numpy as np
     h, w, _ = img_arr.shape
     g = img_arr.mean(axis=2)
+    # 键 fill 以中性灰为主：Otsu 阈值只在“中性且非纯白”像素上统计（portrait 实测洋红靶子输入框/
+    # 青绿壁纸会把阈值从 72 抬到 83，把功能键 fill 落到阈值下）；is_fill 仍按 g>thr 全场取（绿色
+    # enter 键是高饱和但必须计入），非键盘亮带由下方 min_row_keys 过滤。
+    chroma = img_arr.max(axis=2).astype("int16") - img_arr.min(axis=2).astype("int16")
+    neutral = (chroma < 25) & (g < 230)
     ybase = int(h * 0.5)
-    lower = g[ybase:, :]
-    if float(lower.std()) < 1.0:
-        raise GeometryError(f"下半屏灰度方差过小（std={float(lower.std()):.3f}），无法分割键 fill")
-    thr = otsu_threshold(lower.ravel())
+    lower = g[ybase:, :][neutral[ybase:, :]]
+    if lower.size == 0 or float(lower.std()) < 1.0:
+        raise GeometryError(f"下半屏中性像素方差过小（n={lower.size}），无法分割键 fill")
+    thr = otsu_threshold(lower.astype("float64"))
     is_fill = g > thr
     row_has = is_fill[ybase:, :].any(axis=1)
     ys = np.where(row_has)[0] + ybase
@@ -99,6 +104,7 @@ def detect_rows(img_arr, tmpl):
     min_band_h = max(20, int(0.02 * h))
     min_seg_w = max(10, int(0.01 * w))
     merge_gap = max(2, int(0.0015 * w))
+    min_row_keys = min(int(r["count"]) for r in tmpl["rows"])
     rows = []
     sample = []
     for (y0, y1) in bands:
@@ -125,6 +131,11 @@ def detect_rows(img_arr, tmpl):
                 merged.append(seg)
         sample.append({"y0": y0, "y1": y1, "nseg": len(merged)})
         if not merged:
+            continue
+        # 背景亮带过滤（portrait 青绿壁纸实测 2 段亮带混入下半屏）：split 每行至少
+        # min_row_keys=7 键（row3=7），段数更少的亮带不是键行。整行真缺陷少键时该行被
+        # 滤掉 ⇒ 行数 <4 仍 FAIL，不放松行键数断言。
+        if len(merged) < min_row_keys:
             continue
         rows.append({"row": len(rows), "y0": y0, "y1": y1, "segs": [tuple(s) for s in merged]})
     if len(rows) != len(tmpl["rows"]):

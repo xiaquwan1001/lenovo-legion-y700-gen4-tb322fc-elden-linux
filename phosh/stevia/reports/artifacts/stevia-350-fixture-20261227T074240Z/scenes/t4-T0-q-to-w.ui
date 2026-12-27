@@ -1,0 +1,11 @@
+down 0 54 2431
+move 0 68 2431
+move 0 82 2431
+move 0 96 2431
+move 0 110 2431
+move 0 124 2431
+move 0 138 2431
+move 0 152 2431
+move 0 166 2431
+sleep 100
+up 0

@@ -1,0 +1,13 @@
+[16:26:27] T1 start: split 几何断言 + 阴性（四朝向）
+[16:26:34] PASS geometry-selftest-crop-neg T= expected='7/7 PASS' actual='[stevia-geometry] PASS (7/7)' 
+[16:26:42] PASS geometry T=270 expected='PASS' actual='[stevia-geometry] PASS keys=35 u=55.896 spring={0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json' 
+[16:26:42] PASS geometry-metrics T=270 expected='keys=35 rows=10/9/9/7' actual="keys=35 u=55.896 spring={'0': 396.03, '1': 396.03, '2': 396.03, '3': 396.03} spaces=[106.9, 107.21] box=[950.23, 595.14] row_h=[51.89, 51.89, 51.89, 52.2]" 
+[16:26:49] PASS negative-spacer-tap T=270 expected='' actual="''" 
+[16:26:52] PASS negative-wrong-orientation-tap T=270 expected="not 'q'" actual="W=180 inject=(1818,1811) rc=0 text=''" 
+[16:26:56] PASS geometry T=90 expected='PASS' actual='[stevia-geometry] PASS keys=35 u=55.896 spring={0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json' 
+[16:26:56] PASS geometry-metrics T=90 expected='keys=35 rows=10/9/9/7' actual="keys=35 u=55.896 spring={'0': 396.03, '1': 396.03, '2': 396.03, '3': 396.03} spaces=[106.9, 107.21] box=[950.23, 595.14] row_h=[51.89, 51.89, 51.89, 52.2]" 
+[16:27:03] PASS negative-spacer-tap T=90 expected='' actual="''" 
+[16:27:05] PASS negative-wrong-orientation-tap T=90 expected="not 'q'" actual="W=0 inject=(86,1229) rc=0 text=''" 
+[16:27:17] FAIL geometry T=0 expected='PASS' actual="[stevia-geometry] FAIL detect: 检出 3 条键行带，期望 4 条（Otsu thr=83；bands=[{'y0': 2359, 'y1': 2504, 'nseg': 10}, {'y0': 2519, 'y1': 2664, 'nseg': 9}, {'y0': 2679, 'y1': 2824, 'nseg': 7}, {'y0': 2833, 'y1': 2991, 'nseg': 5}]）" 
+[16:27:29] FAIL geometry T=180 expected='PASS' actual="[stevia-geometry] FAIL detect: 检出 3 条键行带，期望 4 条（Otsu thr=83；bands=[{'y0': 2359, 'y1': 2504, 'nseg': 10}, {'y0': 2519, 'y1': 2664, 'nseg': 9}, {'y0': 2679, 'y1': 2824, 'nseg': 7}, {'y0': 2833, 'y1': 2991, 'nseg': 5}]）" 
+[16:27:29] T1 done: fails=2

@@ -1,0 +1,16 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2127466）
+[lock] acquired（1 pid=2127487）
+  Enabled: yes
+    1904x3040 px, 165.000000 Hz (preferred, current)
+    1904x3040 px, 144.000000 Hz
+    1904x3040 px, 120.000000 Hz
+    1904x3040 px, 90.000000 Hz
+    1904x3040 px, 60.000000 Hz
+    1904x3040 px, 40.000000 Hz
+    1904x3040 px, 30.000000 Hz
+    1904x3040 px, 24.000000 Hz
+  Transform: normal
+  Scale: 3.199219
+[lock] acquired（1 pid=2127465）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/05-rot0-split.png (743546 bytes)

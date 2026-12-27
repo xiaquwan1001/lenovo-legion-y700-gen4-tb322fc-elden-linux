@@ -1,0 +1,11 @@
+down 0 1402 609
+move 0 1346 609
+move 0 1289 609
+move 0 1233 609
+move 0 1176 609
+move 0 1120 609
+move 0 1064 609
+move 0 1007 609
+move 0 951 609
+sleep 100
+up 0

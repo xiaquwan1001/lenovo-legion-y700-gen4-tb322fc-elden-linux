@@ -1,0 +1,35 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2157472）
+put: /tmp/restart-target.sh sha=4e065dfe39b6de2bc706deba13ec573915c8e1016b149eea986987fc6c66209d size=743
+[lock] acquired（1 pid=2157691）
+put: /tmp/osk-set.sh sha=2b92473258a59778760a5f7297a3a209488afe68bedca69424e85f26c768e594 size=658
+[lock] acquired（1 pid=2157912）
+put: /tmp/rot.sh sha=aac1d09a04fc41d517c402c74503981cd1580d0fc1fa976abe320b7bd3698485 size=514
+[lock] acquired（1 pid=2158020）
+put: /tmp/dump-target.sh sha=8cc537a0c19d962fc3b50e1ff90dd742912b3dd531b5fd76a489a9ed51398977 size=112
+[lock] acquired（1 pid=2158136）
+MODE=entry
+PID=175024
+WINDOW_MAPPED=yes
+CLICKS=0
+WINDOW_CLICKS=0
+IM_PURPOSE=normal
+TEXT_BASE=
+TEXT=0	
+COMMIT_COUNT=0
+COMMITTED=0	
+COMPLETION_ACTIVE=no
+FOCUSED=no
+WINDOW_FOCUSED=yes
+FOCUS_DEBUG=can=True mapped=True realized=True focuswid=True active=True
+[lock] acquired（1 pid=2158333）
+[lock] acquired（1 pid=2158567）
+键不可写
+true
+[lock] acquired（1 pid=2158651）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/05c-rot0-nosk-gsettings.png (1136907 bytes)
+[lock] acquired（1 pid=2158764）
+键不可写
+true
+[lock] acquired（1 pid=2157471）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/05d-rot0-osk-gsettings.png (1136907 bytes)

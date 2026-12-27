@@ -1,0 +1,62 @@
+0|phosh-osk-stevia|application|phosh-osk-stevia|-|-
+1|phosh-osk-stevia|frame||-|0,0,950,226
+2|phosh-osk-stevia|panel||-|-2147483648,-2147483648,898,37
+2|phosh-osk-stevia|panel||-|0,0,950,226
+2|phosh-osk-stevia|panel||-|0,-46,179,132
+2|phosh-osk-stevia|panel||-|-2147483648,-2147483648,68,71
+2|phosh-osk-stevia|panel||-|-2147483648,-2147483648,209,303
+2|phosh-osk-stevia|panel||-|-2147483648,-2147483648,1,1
+2|phosh-osk-stevia|panel||-|-2147483648,-2147483648,1,1
+2|phosh-osk-stevia|panel||-|-2147483648,-2147483648,1,1
+3|phosh-osk-stevia|label||-|-2147483648,-2147483648,1,1
+3|phosh-osk-stevia|label||-|-2147483648,-2147483648,1,1
+3|phosh-osk-stevia|filler||-|-2147483648,-2147483648,179,273
+4|phosh-osk-stevia|filler||-|-2147483648,-2147483648,179,144
+4|phosh-osk-stevia|separator||-|-2147483648,-2147483648,179,7
+4|phosh-osk-stevia|filler||-|-2147483648,-2147483648,179,76
+4|phosh-osk-stevia|filler||-|-2147483648,-2147483648,85,34
+5|phosh-osk-stevia|button||Click|-2147483648,-2147483648,85,34
+5|phosh-osk-stevia|check box|Word completion|Click|-2147483648,-2147483648,179,36
+5|phosh-osk-stevia|button|Keyboard Settings|Click|-2147483648,-2147483648,179,40
+5|phosh-osk-stevia|radio button|English (US)|Click|-2147483648,-2147483648,179,36
+5|phosh-osk-stevia|radio button|English (US) (Split)|Click|-2147483648,-2147483648,179,36
+5|phosh-osk-stevia|radio button|Terminal|Click|-2147483648,-2147483648,179,36
+5|phosh-osk-stevia|radio button|Emoji|Click|-2147483648,-2147483648,179,36
+3|phosh-osk-stevia|label|a|-|-2147483648,-2147483648,44,47
+3|phosh-osk-stevia|panel||-|12,-34,155,108
+4|phosh-osk-stevia|button|ā|Click|129,20,36,52
+4|phosh-osk-stevia|button|å|Click|93,20,36,52
+4|phosh-osk-stevia|button|ã|Click|57,20,36,52
+4|phosh-osk-stevia|button|æ|Click|14,20,43,52
+4|phosh-osk-stevia|button|ä|Click|129,-32,36,52
+4|phosh-osk-stevia|button|â|Click|93,-32,36,52
+4|phosh-osk-stevia|button|á|Click|57,-32,36,52
+4|phosh-osk-stevia|button|à|Click|14,-32,43,52
+3|phosh-osk-stevia|filler||-|0,0,950,226
+4|phosh-osk-stevia|filler||-|-2147483648,-2147483648,1,1
+4|phosh-osk-stevia|filler||-|-2147483648,-2147483648,1,1
+4|phosh-osk-stevia|panel||-|0,2,950,224
+5|phosh-osk-stevia|drawing area||-|0,2,950,224
+5|phosh-osk-stevia|drawing area||-|-2147483648,-2147483648,950,224
+5|phosh-osk-stevia|drawing area||-|-2147483648,-2147483648,1,1
+5|phosh-osk-stevia|filler||-|-2147483648,-2147483648,1,1
+5|phosh-osk-stevia|panel||-|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|panel||-|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|filler||-|-2147483648,-2147483648,1,1
+5|phosh-osk-stevia|scroll pane||-|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|viewport||-|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|scroll bar||-|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|scroll bar||-|-2147483648,-2147483648,1,1
+5|phosh-osk-stevia|button||Click|-2147483648,-2147483648,1,1
+5|phosh-osk-stevia|toggle button||Click|-2147483648,-2147483648,1,1
+5|phosh-osk-stevia|scroll pane||-|-2147483648,-2147483648,1,1
+5|phosh-osk-stevia|button||Click|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|viewport||-|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|scroll bar||-|-2147483648,-2147483648,1,1
+6|phosh-osk-stevia|scroll bar||-|-2147483648,-2147483648,1,1
+3|phosh-osk-stevia|filler||-|-2147483648,-2147483648,28,28
+3|phosh-osk-stevia|filler||-|-2147483648,-2147483648,150,19
+4|phosh-osk-stevia|label|phosh-osk-stevia|-|-2147483648,-2147483648,150,19
+4|phosh-osk-stevia|label||-|-2147483648,-2147483648,1,1
+4|phosh-osk-stevia|separator||-|-2147483648,-2147483648,1,1
+4|phosh-osk-stevia|button|Close|Click|-2147483648,-2147483648,28,28

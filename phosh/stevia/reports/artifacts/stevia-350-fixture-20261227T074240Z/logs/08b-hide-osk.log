@@ -1,0 +1,11 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+-- hide OSK by tapping desktop (300,500)
+[lock] acquired（1 pid=2150847）
+[lock] acquired（1 pid=2150928）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/05b-rot0-nosk.png (826624 bytes)
+[lock] acquired（1 pid=2150846）
+com.appshub.bettbox: Bettbox
+python3: elden-osk-flow-target
+MODE=entry
+PID=155442
+WINDOW_MAPPED=yes

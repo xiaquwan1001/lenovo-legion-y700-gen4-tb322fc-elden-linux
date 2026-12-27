@@ -1,0 +1,92 @@
+[16:44:50] T3 start: 长按字符候选弹窗（AT-SPI 候选+像素 bbox+插入字符）四朝向
+[16:45:01] PASS osk-session T=270 expected='PASS' actual='396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json' 
+[16:45:07] PASS popup-e-visible T=270 expected='bbox area>=2000 within screen' actual='area=84245 bbox=(81.9, 264.1, 194.1, 384.2) edge=False' 
+[16:45:17] SKIP popup-e-glyphs T=270 expected='candidate set == symbols[1:]' actual='atspi_rc=0 err=atspi 无候选 button 节点' 
+[16:45:22] FAIL popup-o-visible T=270 expected='bbox area>=2000 within screen' actual='area=112507 bbox=(781.1, 264.1, 938.4, 384.2) edge=True' 
+[16:45:24] PASS popup-o-glyphs T=270 expected='symbols[1:]=ôöòóœøōõ' actual='òóôõöøōœ' 
+[16:45:25] PASS popup-o-select1 T=270 expected="'ö'" actual="'ö'" 
+[16:45:31] PASS popup-a-visible T=270 expected='bbox area>=2000 within screen' actual='area=166632 bbox=(11.9, 320.1, 167.2, 440.1) edge=False' 
+[16:45:32] PASS popup-a-glyphs T=270 expected='symbols[1:]=àáâäæãåā' actual='àáâãäåæā' 
+[16:45:34] PASS popup-a-select1 T=270 expected="'á'" actual="'á'" 
+[16:45:39] FAIL popup-n-visible T=270 expected='bbox area>=2000 within screen' actual='area=25890 bbox=(758.9, 427.9, 803.3, 496.1) edge=True' 
+[16:45:40] PASS popup-n-glyphs T=270 expected='symbols[1:]=ñ' actual='ñ' 
+[16:45:41] PASS popup-n-select0 T=270 expected="'ñ'" actual="'ñ'" 
+[16:45:47] FAIL popup-.-visible T=270 expected='bbox area>=2000 within screen' actual='area=172381 bbox=(731.1, 432.0, 888.3, 552.0) edge=True' 
+[16:45:58] PASS popup-.-glyphs T=270 expected="symbols[1:]=#!,?-:'@" actual="!#',-:?@" 
+[16:45:59] PASS popup-.-select1 T=270 expected="'!'" actual="'!'" 
+[16:46:04] PASS negative-short-press-e T=270 expected="text='e' no popup" actual="text='e' diff_area=0" 
+[16:46:10] PASS negative-longpress-spring T=270 expected="text='' no popup" actual="text='' diff_area=0" 
+[16:46:12] PASS negative-move-without-down T=270 expected="rc!=0 text=''" actual="rc=2 text=''" 
+[16:46:18] FAIL negative-wrong-orientation-longpress T=270 expected="text='' no popup" actual="text='' area=255478 W=180" 
+[16:46:18] PASS pid-stable T=270 expected='same MainPID' actual='150065 -> 150065' 
+[16:46:27] PASS osk-session T=90 expected='PASS' actual=' 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json' 
+[16:46:32] PASS popup-e-visible T=90 expected='bbox area>=2000 within screen' actual='area=84245 bbox=(81.9, 264.1, 194.1, 384.2) edge=False' 
+[16:46:42] PASS popup-e-glyphs T=90 expected='symbols[1:]=èéêëē' actual='èéêëē' 
+[16:46:44] PASS popup-e-select0 T=90 expected="'è'" actual="'è'" 
+[16:47:10] PASS popup-e-select1 T=90 expected="'é'" actual="'é'" 
+[16:47:12] PASS popup-e-closed T=90 expected='no residual popup' actual='area=776' 
+[16:47:17] FAIL popup-o-visible T=90 expected='bbox area>=2000 within screen' actual='area=112507 bbox=(781.1, 264.1, 938.4, 384.2) edge=True' 
+[16:47:18] PASS popup-o-glyphs T=90 expected='symbols[1:]=ôöòóœøōõ' actual='òóôõöøōœ' 
+[16:47:20] PASS popup-o-select1 T=90 expected="'ö'" actual="'ö'" 
+[16:47:26] PASS popup-a-visible T=90 expected='bbox area>=2000 within screen' actual='area=166632 bbox=(11.9, 320.1, 167.2, 440.1) edge=False' 
+[16:47:27] PASS popup-a-glyphs T=90 expected='symbols[1:]=àáâäæãåā' actual='àáâãäåæā' 
+[16:47:29] PASS popup-a-select1 T=90 expected="'á'" actual="'á'" 
+[16:47:34] FAIL popup-n-visible T=90 expected='bbox area>=2000 within screen' actual='area=25890 bbox=(758.9, 427.9, 803.3, 496.1) edge=True' 
+[16:47:35] PASS popup-n-glyphs T=90 expected='symbols[1:]=ñ' actual='ñ' 
+[16:47:36] PASS popup-n-select0 T=90 expected="'ñ'" actual="'ñ'" 
+[16:47:42] FAIL popup-.-visible T=90 expected='bbox area>=2000 within screen' actual='area=172381 bbox=(731.1, 432.0, 888.3, 552.0) edge=True' 
+[16:47:52] PASS popup-.-glyphs T=90 expected="symbols[1:]=#!,?-:'@" actual="!#',-:?@" 
+[16:47:54] PASS popup-.-select1 T=90 expected="'!'" actual="'!'" 
+[16:47:58] PASS negative-short-press-e T=90 expected="text='e' no popup" actual="text='e' diff_area=0" 
+[16:48:04] PASS negative-longpress-spring T=90 expected="text='' no popup" actual="text='' diff_area=735" 
+[16:48:06] PASS negative-move-without-down T=90 expected="rc!=0 text=''" actual="rc=2 text=''" 
+[16:48:13] FAIL negative-wrong-orientation-longpress T=90 expected="text='' no popup" actual="text='' area=255478 W=0" 
+[16:48:13] PASS pid-stable T=90 expected='same MainPID' actual='150065 -> 150065' 
+[16:48:22] PASS osk-session T=0 expected='PASS' actual=': 248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T0.json' 
+[16:48:27] FAIL popup-e-visible T=0 expected='bbox area>=2000 within screen' actual='area=123680 bbox=(30.9, 640.2, 143.2, 760.2) edge=True' 
+[16:48:37] PASS popup-e-glyphs T=0 expected='symbols[1:]=èéêëē' actual='èéêëē' 
+[16:48:39] PASS popup-e-select0 T=0 expected="'è'" actual="'è'" 
+[16:49:05] PASS popup-e-select1 T=0 expected="'é'" actual="'é'" 
+[16:49:06] PASS popup-e-closed T=0 expected='no residual popup' actual='area=867' 
+[16:49:12] FAIL popup-o-visible T=0 expected='bbox area>=2000 within screen' actual='area=173010 bbox=(426.0, 640.5, 583.3, 760.2) edge=True' 
+[16:49:13] PASS popup-o-glyphs T=0 expected='symbols[1:]=ôöòóœøōõ' actual='òóôõöøōœ' 
+[16:49:14] PASS popup-o-select1 T=0 expected="'ö'" actual="'ö'" 
+[16:49:20] FAIL popup-a-visible T=0 expected='bbox area>=2000 within screen' actual='area=171217 bbox=(11.9, 690.2, 167.2, 810.2) edge=True' 
+[16:49:30] PASS popup-a-glyphs T=0 expected='symbols[1:]=àáâäæãåā' actual='àáâãäåæā' 
+[16:49:32] PASS popup-a-select1 T=0 expected="'á'" actual="'á'" 
+[16:49:37] FAIL popup-n-visible T=0 expected='bbox area>=2000 within screen' actual='area=25648 bbox=(467.0, 792.1, 511.4, 860.2) edge=True' 
+[16:49:55] PASS popup-n-glyphs T=0 expected='symbols[1:]=ñ' actual='ñ' 
+[16:49:57] PASS popup-n-select0 T=0 expected="'ñ'" actual="'ñ'" 
+[16:50:02] FAIL popup-.-visible T=0 expected='bbox area>=2000 within screen' actual='area=171985 bbox=(426.0, 790.2, 583.3, 910.2) edge=True' 
+[16:50:20] PASS popup-.-glyphs T=0 expected="symbols[1:]=#!,?-:'@" actual="!#',-:?@" 
+[16:50:21] PASS popup-.-select1 T=0 expected="'!'" actual="'!'" 
+[16:50:26] PASS negative-short-press-e T=0 expected="text='e' no popup" actual="text='e' diff_area=985" 
+[16:50:32] PASS negative-longpress-spring T=0 expected="text='' no popup" actual="text='' diff_area=232" 
+[16:50:34] PASS negative-move-without-down T=0 expected="rc!=0 text=''" actual="rc=2 text=''" 
+[16:50:35] PASS negative-wrong-orientation-longpress T=0 expected='out-of-bounds rejected' actual="native=None W=270 text=''" 
+[16:50:35] PASS pid-stable T=0 expected='same MainPID' actual='150065 -> 150065' 
+[16:50:39] PASS osk-session T=180 expected='PASS' actual='248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T180.json' 
+[16:50:45] FAIL popup-e-visible T=180 expected='bbox area>=2000 within screen' actual='area=123680 bbox=(30.9, 640.2, 143.2, 760.2) edge=True' 
+[16:50:55] PASS popup-e-glyphs T=180 expected='symbols[1:]=èéêëē' actual='èéêëē' 
+[16:50:57] PASS popup-e-select0 T=180 expected="'è'" actual="'è'" 
+[16:51:23] PASS popup-e-select1 T=180 expected="'é'" actual="'é'" 
+[16:51:25] PASS popup-e-closed T=180 expected='no residual popup' actual='area=1080' 
+[16:51:30] FAIL popup-o-visible T=180 expected='bbox area>=2000 within screen' actual='area=173010 bbox=(426.0, 640.5, 583.3, 760.2) edge=True' 
+[16:51:45] PASS popup-o-glyphs T=180 expected='symbols[1:]=ôöòóœøōõ' actual='òóôõöøōœ' 
+[16:51:47] PASS popup-o-select1 T=180 expected="'ö'" actual="'ö'" 
+[16:51:52] FAIL popup-a-visible T=180 expected='bbox area>=2000 within screen' actual='area=171217 bbox=(11.9, 690.2, 167.2, 810.2) edge=True' 
+[16:51:53] PASS popup-a-glyphs T=180 expected='symbols[1:]=àáâäæãåā' actual='àáâãäåæā' 
+[16:51:55] PASS popup-a-select1 T=180 expected="'á'" actual="'á'" 
+[16:52:01] FAIL popup-n-visible T=180 expected='bbox area>=2000 within screen' actual='area=25649 bbox=(467.0, 792.1, 511.4, 860.2) edge=True' 
+[16:52:01] PASS popup-n-glyphs T=180 expected='symbols[1:]=ñ' actual='ñ' 
+[16:52:03] PASS popup-n-select0 T=180 expected="'ñ'" actual="'ñ'" 
+[16:52:09] FAIL popup-.-visible T=180 expected='bbox area>=2000 within screen' actual='area=171985 bbox=(426.0, 790.2, 583.3, 910.2) edge=True' 
+[16:52:10] PASS popup-.-glyphs T=180 expected="symbols[1:]=#!,?-:'@" actual="!#',-:?@" 
+[16:52:12] PASS popup-.-select1 T=180 expected="'!'" actual="'!'" 
+[16:52:17] PASS negative-short-press-e T=180 expected="text='e' no popup" actual="text='e' diff_area=987" 
+[16:52:22] PASS negative-longpress-spring T=180 expected="text='' no popup" actual="text='' diff_area=174" 
+[16:52:24] PASS negative-move-without-down T=180 expected="rc!=0 text=''" actual="rc=2 text=''" 
+[16:52:25] PASS negative-wrong-orientation-longpress T=180 expected='out-of-bounds rejected' actual="native=None W=90 text=''" 
+[16:52:26] PASS pid-stable T=180 expected='same MainPID' actual='150065 -> 150065' 
+[16:52:26] FAIL journal-no-critical-assertion T= expected='0/0' actual='critical=0 assertion=1032 lines=1032' 
+[16:52:26] T3 done: fails=19

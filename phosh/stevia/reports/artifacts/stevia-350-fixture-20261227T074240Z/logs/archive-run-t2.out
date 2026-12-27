@@ -1,0 +1,60 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[16:37:00] T2 start: 全键命中矩阵 + 阴性（四朝向）
+[16:37:11] PASS osk-session T=270 expected='PASS' actual='396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json' 
+[16:37:55] PASS char-and-space-keys T=270 expected='30/30 exact' actual='30/30' 
+[16:37:58] PASS key-shift-a T=270 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:37:59] PASS key-a-after-shift T=270 expected="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" actual="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" 
+[16:38:01] PASS key-backspace T=270 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:38:05] PASS key-123-layer-switch T=270 expected='frame diff > 0.01' actual='ratio=0.0236' 
+[16:38:06] PASS key-1-in-symbols T=270 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1'" 
+[16:38:09] PASS key-abc-return-a T=270 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" 
+[16:38:11] PASS key-enter T=270 expected='no crash (PID stable)' actual="TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024" 
+[16:38:19] PASS key-menu T=270 expected="open>0.002 closed<0.02 text=''" actual="open_ratio=0.0800 closed_ratio=0.0000 text=''" 
+[16:38:28] FAIL negative-blank-taps T=270 expected='' actual="'q'" 
+[16:38:30] PASS negative-move-without-down T=270 expected="rc!=0 text=''" actual="rc=2 text='' [lock] acquired（1 pid=2293685）\nuinput-touch: /tmp/neg-move-nodown-T270.ui:1: slot 0 未 down 就 move" 
+[16:38:33] PASS negative-wrong-orientation-tap T=270 expected="not 'q'" actual="W=180 inject=(1818,1811) rc=0 text=''" 
+[16:38:33] PASS pid-stable T=270 expected='same MainPID' actual='150065 -> 150065' 
+[16:38:41] PASS osk-session T=90 expected='PASS' actual=' 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json' 
+[16:39:26] PASS char-and-space-keys T=90 expected='30/30 exact' actual='30/30' 
+[16:39:28] PASS key-shift-a T=90 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:39:30] PASS key-a-after-shift T=90 expected="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" actual="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" 
+[16:39:31] PASS key-backspace T=90 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:39:35] PASS key-123-layer-switch T=90 expected='frame diff > 0.01' actual='ratio=0.0236' 
+[16:39:36] PASS key-1-in-symbols T=90 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1'" 
+[16:39:39] PASS key-abc-return-a T=90 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" 
+[16:39:41] PASS key-enter T=90 expected='no crash (PID stable)' actual="TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024" 
+[16:39:49] PASS key-menu T=90 expected="open>0.002 closed<0.02 text=''" actual="open_ratio=0.0800 closed_ratio=0.0000 text=''" 
+[16:39:58] FAIL negative-blank-taps T=90 expected='' actual="'q'" 
+[16:40:00] PASS negative-move-without-down T=90 expected="rc!=0 text=''" actual="rc=2 text='' [lock] acquired（1 pid=2297081）\nuinput-touch: /tmp/neg-move-nodown-T90.ui:1: slot 0 未 down 就 move" 
+[16:40:02] PASS negative-wrong-orientation-tap T=90 expected="not 'q'" actual="W=0 inject=(86,1229) rc=0 text=''" 
+[16:40:03] PASS pid-stable T=90 expected='same MainPID' actual='150065 -> 150065' 
+[16:40:11] PASS osk-session T=0 expected='PASS' actual=': 248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T0.json' 
+[16:40:55] PASS char-and-space-keys T=0 expected='30/30 exact' actual='30/30' 
+[16:40:57] PASS key-shift-a T=0 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:40:59] PASS key-a-after-shift T=0 expected="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" actual="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" 
+[16:41:00] PASS key-backspace T=0 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:41:04] PASS key-123-layer-switch T=0 expected='frame diff > 0.01' actual='ratio=0.0152' 
+[16:41:05] PASS key-1-in-symbols T=0 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1'" 
+[16:41:08] PASS key-abc-return-a T=0 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" 
+[16:41:10] PASS key-enter T=0 expected='no crash (PID stable)' actual="TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024" 
+[16:41:17] PASS key-menu T=0 expected="open>0.002 closed<0.02 text=''" actual="open_ratio=0.0910 closed_ratio=0.0000 text=''" 
+[16:41:27] FAIL negative-blank-taps T=0 expected='' actual="'q'" 
+[16:41:29] PASS negative-move-without-down T=0 expected="rc!=0 text=''" actual="rc=2 text='' [lock] acquired（1 pid=2300757）\nuinput-touch: /tmp/neg-move-nodown-T0.ui:1: slot 0 未 down 就 move" 
+[16:41:30] PASS negative-wrong-orientation-tap T=0 expected="not 'q' (out-of-bounds)" actual="native=None W=270 text=''" 
+[16:41:30] PASS pid-stable T=0 expected='same MainPID' actual='150065 -> 150065' 
+[16:41:34] PASS osk-session T=180 expected='PASS' actual='248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T180.json' 
+[16:42:18] PASS char-and-space-keys T=180 expected='30/30 exact' actual='30/30' 
+[16:42:21] PASS key-shift-a T=180 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:42:22] PASS key-a-after-shift T=180 expected="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" actual="'qwertyuiopasdfghjklzxcvbnm,.  Aa'" 
+[16:42:24] PASS key-backspace T=180 expected="'qwertyuiopasdfghjklzxcvbnm,.  A'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A'" 
+[16:42:28] PASS key-123-layer-switch T=180 expected='frame diff > 0.01' actual='ratio=0.0152' 
+[16:42:29] PASS key-1-in-symbols T=180 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1'" 
+[16:42:32] PASS key-abc-return-a T=180 expected="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" actual="'qwertyuiopasdfghjklzxcvbnm,.  A1a'" 
+[16:42:34] PASS key-enter T=180 expected='no crash (PID stable)' actual="TEXT 'qwertyuiopasdfghjklzxcvbnm,.  A1a'->'qwertyuiopasdfghjklzxcvbnm,.  A1a' COMMIT 0->0 PID 175024->175024" 
+[16:42:41] PASS key-menu T=180 expected="open>0.002 closed<0.02 text=''" actual="open_ratio=0.0911 closed_ratio=0.0000 text=''" 
+[16:42:51] FAIL negative-blank-taps T=180 expected='' actual="'w'" 
+[16:42:53] PASS negative-move-without-down T=180 expected="rc!=0 text=''" actual="rc=2 text='' [lock] acquired（1 pid=2304399）\nuinput-touch: /tmp/neg-move-nodown-T180.ui:1: slot 0 未 down 就 move" 
+[16:42:54] PASS negative-wrong-orientation-tap T=180 expected="not 'q' (out-of-bounds)" actual="native=None W=90 text=''" 
+[16:42:54] PASS pid-stable T=180 expected='same MainPID' actual='150065 -> 150065' 
+[16:42:54] PASS journal-no-critical-assertion T= expected='0/0' actual='critical=0 assertion=0 lines=1' 
+[16:42:54] T2 done: fails=4

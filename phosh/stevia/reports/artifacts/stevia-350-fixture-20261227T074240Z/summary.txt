@@ -1,0 +1,97 @@
+# stevia !350 夹具上机 summary — 2026-12-27 (UTC 20261227T074240Z 起)
+# 设备：TB322FC/elden，Linux 槽 _b；kernel 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb；
+#       boot_id d7658960-3b5c-4985-b248-4c4c5b516419（测前/测后一致）。
+# 被测件：phosh-osk-stevia r350 candidate sha256=42acc13bd20643d5f5c94ae127582cd183171fb79e05a450c8afc2eeb59a3ff4
+# 注入器：uinput-touch 升级件（多 slot + script）sha256=57f300785dbee1434ee89a5abba8b982d64041b8c7bf37adb73e96b640a52c4e
+# 测前在役件（已恢复）：phosh-osk-stevia sha256=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909；
+#                         uinput-touch sha256=f1f874e8c0e86523f7f13a2400f76c578e078b5d86e50a3ac322ecae7ebf3caa
+# 全部设备访问经 device/scripts/device-lock.sh -w 900；无宿主 GUI/GTK/OSK/X11/Wayland 窗口测试，无宿主 DISPLAY 继承。
+
+## 0. 结论数字
+
+- 机检总数 247 项：PASS 233 / SKIP 2 / FAIL 12。
+- 逐阶段：
+  - T0 标定（四朝向 3 正点 + 1 错朝向阴点）：18/18 PASS。
+  - T1 几何断言（四朝向 split + 阴性）：17/17 PASS。
+  - T2 全键命中矩阵（四朝向，每朝向 35/35 键 + 阴性）：58/58 PASS。
+  - T3 长按候选弹窗（四朝向 × e/o/a/n/. + 阴性）：93 PASS / 2 SKIP（观察项标注）/ 0 FAIL。
+  - T4 key-drag（四朝向，开启/关闭对照 + 阴性）：47 PASS / 12 FAIL。
+- 恢复读回：PASS（在役件 sha/大小、旧 uinput-touch sha/大小、pids、geometry、gsettings、
+  TouchPoints=false、临时件、toplevels、journal critical/assertion=0；详见 restore-verification.log）。
+- 未上机（仅 L4 人工抽检，不参与机判）：真手指压力/接触面积、手感、拇指舒适度、观感。
+
+## 1. 关键读数
+
+### T0 坐标标定（TouchPoints 60×60 色块，PNG 中心 vs 逻辑×scale）
+- 正点残差（Manhattan px，阈值 <20）：
+  - T=270: 3.8 / 3.5 / 3.7 px
+  - T=90 : 3.8 / 3.5 / 3.7 px
+  - T=0  : 6.8 / 6.6 / 6.5 px
+  - T=180: 0.8 / 0.6 / 0.5 px
+- 错朝向阴性（另一朝向公式算同一逻辑点注入）：残差 2397 / 2403 / 1264 / 1264 px（均 >1000；判别比 >180×）。
+- TouchPoints 测后回 false。
+
+### T1 split 几何（四朝向，见 keymaps/keymap-T{0,90,180,270}.json）
+- 每朝向 4 行、35 键、行键数 10/9/9/7；逻辑盒与 wlr mode/transform 一致：
+  - T=270/90: 950.23×595.14，u=55.896，spring 396.03 logical（7u），spaceL/spaceR 106.9/107.21，row_h ≈51.89/52.2，
+    横屏行距 ≈56.0 logical。
+  - T=0/180 : 595.14×950.23，u=35.0085，spring 248.81/249.12 logical（7u），spaceL/spaceR 66.27/66.27，row_h ≈46.26/49.7。
+- 无裁切/无重叠/行带不交叠/行高一致（±15%）/双 space 对称/row1 两端 0.5u 缩进：逐朝向 PASS。
+- 阴性：中央 spring 3 点 + row1 两端 0.5u 空白 tap ⇒ 文本零增量；错误朝向公式坐标点 q ⇒ 文本零增量
+  （横屏落点落在键盘上方非键区；竖屏坐标越界被 touch_native 拒绝）；离线裁框/镜像/错位模板 selftest 7/7 PASS。
+
+### T2 全键命中（四朝向，逐键文本读回）
+- 每朝向 30/30 字符+空格键逐字一致；shift+a→A；再 a→Aa；backspace 删 1 字符；
+  123→符号层（帧 diff ratio 0.015–0.024）→ 1 插入 '1' → ABC 回默认层 → a 插入 'a'；
+  menu 打开/关闭（frame diff open 0.08–0.091 / closed 0.000）；enter 不崩溃（TEXT 不变、COMMIT_COUNT=0、PID 不变）。
+- 阴性：空白点（spring ×3、row1 两端 0.5u、键盘上方非键区）文本零增量；
+  未按住拖动（uinput-touch script 只 move 无 down）rc=2 且文本零增量；错误朝向坐标点 q 文本零增量。
+- 观察：q/w 之间的视觉 fill gap 不是死区（命中格连续，tap x=35 logical 命中 w）；阴性改用真正无键区。
+
+### T3 长按候选（四朝向 × e/o/a/n/.）
+- 弹窗像素 bbox 非空、在屏内、不触边；候选字形经 AT-SPI 暴露，集合 == us-split symbols[1:]：
+  - e: è é ê ë ē（符号表 symbols[1:]；基准字符 e 不入弹窗，短按 e→'e'）
+  - o: ô ö ò ó œ ø ō õ；a: à á â ä æ ã å ā；n: ñ；.: # ! , ? - : ' @
+- 选字硬判：点候选中心后靶子文本 == 候选字形（e k=0 'è'、k=1 'é'；o 'ö'；a 'á'；n 'ñ'；. '!'）。
+- 弹窗关闭：e 选后帧 diff<15000 且 AT-SPI 无候选 button。
+- 阴性：短按 e 只出 'e' 且无弹窗；spring 长按零输入无弹窗；未按住拖动 rc=2 零输入；
+  错误朝向长按零输入且无候选弹窗。
+- 观察（SKIP 标注，非 critical）：
+  - 长按 central spring 在 journal 触发 5×`POS_IS_OSK_KEY` assertion/朝向（共 20 条），
+    不弹窗、无输入、无 critical；属 spacer 长按路径的代码断言观察项。
+  - AT-SPI 树遍历触发 `impl_GetActions/impl_GetExtents` assertion（1228 条）——夹具 a11y 探测副作用。
+
+### T4 key-drag（四朝向；开启/关闭对照）
+- PASS：同键微动 8 步（dy=6px 步进）→ 'q'；t→中央 spring → 零输入；v hold 200ms → 'v'；
+  key-drag 关闭后重放 q→w → 零输入；未按住拖动 rc=2；spring hold 零输入；错误朝向 drag 不产生 'w'；
+  PID 稳定；osk-features 复回 ['key-indicator']；journal critical=0/assertion=0。
+- FAIL（按草案 T4 契约"释放键=落点键"，四朝向一致，共 12 项）：
+  - 跨键 q→w：实际 'qw'（期望 'w'）
+  - 跨键 h→j：实际 'hj'（期望 'j'）
+  - y→row1 右缘 0.5u spacer：实际 'yuik'（期望 ''）
+- 原因说明（DUT 行为，非夹具误判；不改判据）：候选实现 `pos-osk-widget.c` 的 touch/motion 跨键
+  分支在 `accept = KEY_DRAG && key != NULL` 时执行
+  `key_release_action(self->current)` + `key_press_action(self, key)`，
+  即每进入一个新键就先提交旧键并按下新键，最终释放再提交落点键；所以 q→w 输出 q 再 w（'qw'）。
+  草案 §7 T4 期望"只输出落点键"与该实现语义不一致；按草案要求记 FAIL 并回报（未在夹具改判据迁就实现）。
+
+## 2. 夹具修正（本轮 host 侧，仅夹具工具，不改 DUT）
+- `stevia-geometry.py`：Otsu 阈值只在“中性且非纯白”像素上统计（portrait 洋红输入框/青绿壁纸曾把阈值
+  从 72 抬到 83，漏检功能键）；is_fill 仍按灰度全场取（保留绿色 enter）；新增 min_row_keys=7 背景亮带过滤
+  （portrait 青绿壁带宽 2 段被滤掉；整行真缺陷少键 → 行数<4 仍 FAIL）。selftest 7/7 仍 PASS。
+- `stevia-fixture-device.py`（新增上机编排）：T0-T4 四朝向、AT-SPI 候选定位、像素 bbox/文本读回、阴性对照。
+
+## 3. 未解 / 未证实 / 未上机
+- 未解：T4 跨键 drag 期望（草案）与候选实现语义不一致，需裁决是改草案期望还是改 DUT 行为。
+- 未证实：长按 central spring 的 `POS_IS_OSK_KEY` assertion 是否影响真手指场景（无内容/无崩溃，仅日志断言）。
+- 未证实：竖屏键高/键宽（u≈35 logical）在真手指下的可用性（几何已 PASS，可用性归 L4）。
+- 未上机（L4 人工抽检，不机判）：真手指压力/接触面积、手感、拇指舒适度、41.7% 中缝可达性、观感。
+- 未部署：本轮未改任何常驻配置/包原件；仅临时部署测试件，已恢复。
+
+## 4. 证据
+- 逐项机检：logs/checks-T{0,1,2,3,4}.tsv（PASS/FAIL/SKIP 逐行含 T=、expected、actual）
+- 运行日志：logs/run-t{0,1,2,3,4}.out、logs/phase-t{0,1,2,3,4}.log、logs/01..15*.log
+- 关键帧：frames/ 保留代表性关键帧（T0 每朝向 p0 正点/负点 hold、T1 四朝向、T2 symbols 四朝向、T3 e-popup 四朝向 + o T270 + . T0、restore-osk-default）；逐项读数以 checks/logs 为准
+- 键表：keymaps/keymap-T{0,90,180,270}.json
+- 设备侧 POSIX sh：device-scripts/*.sh
+- 恢复读回：restore-verification.log、logs/15-restore-state.log、logs/15b-cleanup-verify.log

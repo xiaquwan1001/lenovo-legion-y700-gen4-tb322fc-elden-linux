@@ -1,0 +1,11 @@
+down 0 452 449
+move 0 438 449
+move 0 424 449
+move 0 410 449
+move 0 396 449
+move 0 382 449
+move 0 368 449
+move 0 354 449
+move 0 340 449
+sleep 100
+up 0

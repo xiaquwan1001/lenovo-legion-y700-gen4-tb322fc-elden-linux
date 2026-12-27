@@ -1,0 +1,20 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+== keydrag off ==
+[lock] acquired（1 pid=2433332）
+['key-indicator']
+== rot 270 ==
+[lock] acquired（1 pid=2433362）
+  Enabled: yes
+  Transform: 270
+  Scale: 3.199219
+== restore binaries from device backups ==
+[lock] acquired（1 pid=2433679）
+13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /usr/bin/phosh-osk-stevia
+f1f874e8c0e86523f7f13a2400f76c578e078b5d86e50a3ac322ecae7ebf3caa  /usr/local/bin/uinput-touch
+6439780 992640 1798363672 /usr/bin/phosh-osk-stevia
+6450325 777120 1798363672 /usr/local/bin/uinput-touch
+== restart OSK ==
+[lock] acquired（1 pid=2433331）
+active
+407607
+1

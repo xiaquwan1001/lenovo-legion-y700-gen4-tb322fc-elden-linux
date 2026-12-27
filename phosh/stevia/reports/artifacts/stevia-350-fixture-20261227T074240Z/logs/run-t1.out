@@ -1,0 +1,20 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[16:31:09] T1 start: split 几何断言 + 阴性（四朝向）
+[16:31:18] PASS geometry-selftest-crop-neg T= expected='7/7 PASS' actual='[stevia-geometry] PASS (7/7)' 
+[16:31:22] PASS geometry T=270 expected='PASS' actual='[stevia-geometry] PASS keys=35 u=55.896 spring={0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json' 
+[16:31:22] PASS geometry-metrics T=270 expected='keys=35 rows=10/9/9/7' actual="keys=35 u=55.896 spring={'0': 396.03, '1': 396.03, '2': 396.03, '3': 396.03} spaces=[106.9, 107.21] box=[950.23, 595.14] row_h=[51.89, 51.89, 51.89, 52.2]" 
+[16:31:29] PASS negative-spacer-tap T=270 expected='' actual="''" 
+[16:31:31] PASS negative-wrong-orientation-tap T=270 expected="not 'q'" actual="W=180 inject=(1818,1811) rc=0 text=''" 
+[16:31:36] PASS geometry T=90 expected='PASS' actual='[stevia-geometry] PASS keys=35 u=55.896 spring={0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json' 
+[16:31:36] PASS geometry-metrics T=90 expected='keys=35 rows=10/9/9/7' actual="keys=35 u=55.896 spring={'0': 396.03, '1': 396.03, '2': 396.03, '3': 396.03} spaces=[106.9, 107.21] box=[950.23, 595.14] row_h=[51.89, 51.89, 51.89, 52.2]" 
+[16:31:43] PASS negative-spacer-tap T=90 expected='' actual="''" 
+[16:31:45] PASS negative-wrong-orientation-tap T=90 expected="not 'q'" actual="W=0 inject=(86,1229) rc=0 text=''" 
+[16:31:49] PASS geometry T=0 expected='PASS' actual='[stevia-geometry] PASS keys=35 u=35.0085 spring={0: 248.81, 1: 249.12, 2: 249.12, 3: 248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T0.json' 
+[16:31:49] PASS geometry-metrics T=0 expected='keys=35 rows=10/9/9/7' actual="keys=35 u=35.0085 spring={'0': 248.81, '1': 249.12, '2': 249.12, '3': 248.81} spaces=[66.27, 66.27] box=[595.14, 950.23] row_h=[46.26, 46.26, 46.26, 49.7]" 
+[16:31:57] PASS negative-spacer-tap T=0 expected='' actual="''" 
+[16:31:58] PASS negative-wrong-orientation-tap T=0 expected="not 'q' (out-of-bounds rejected)" actual="native=None W=270 text=''" 
+[16:32:02] PASS geometry T=180 expected='PASS' actual='[stevia-geometry] PASS keys=35 u=35.0085 spring={0: 248.81, 1: 249.12, 2: 249.12, 3: 248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T180.json' 
+[16:32:02] PASS geometry-metrics T=180 expected='keys=35 rows=10/9/9/7' actual="keys=35 u=35.0085 spring={'0': 248.81, '1': 249.12, '2': 249.12, '3': 248.81} spaces=[66.27, 66.27] box=[595.14, 950.23] row_h=[46.26, 46.26, 46.26, 49.7]" 
+[16:32:09] PASS negative-spacer-tap T=180 expected='' actual="''" 
+[16:32:10] PASS negative-wrong-orientation-tap T=180 expected="not 'q' (out-of-bounds rejected)" actual="native=None W=90 text=''" 
+[16:32:10] T1 done: fails=0

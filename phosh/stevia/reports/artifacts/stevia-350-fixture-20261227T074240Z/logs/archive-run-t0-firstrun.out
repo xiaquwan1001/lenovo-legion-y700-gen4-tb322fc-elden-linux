@@ -1,0 +1,32 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[16:19:11] T0 start: TouchPoints 标定（四朝向 3 正点 + 1 错朝向阴点）
+[16:19:18] PASS touchpoints-on T= expected='b true' actual='b true\n[lock] acquired（1 pid=2218314）' 
+[16:19:28] PASS calib-point0 T=270 expected='<20px' actual='res=3.8px blob=(316.5,319.5) want=(319.9,319.9) inject=(1584,320)' 
+[16:19:35] FAIL calib-point1-blob T=270 expected='60x60 blob' actual='absent' 
+[16:19:42] PASS calib-point2 T=270 expected='<20px' actual='res=3.7px blob=(380.5,959.5) want=(383.9,959.8) inject=(944,384)' 
+[16:19:49] PASS calib-neg-wrong-orient T=270 expected='>1000px' actual='res=2397.0px inject=(1584,2720) W=180' 
+[16:19:57] PASS calib-point0 T=90 expected='<20px' actual='res=3.8px blob=(319.5,316.5) want=(319.9,319.9) inject=(320,2720)' 
+[16:20:04] FAIL calib-point1-blob T=90 expected='60x60 blob' actual='absent' 
+[16:20:11] PASS calib-point2 T=90 expected='<20px' actual='res=3.7px blob=(383.5,956.5) want=(383.9,959.8) inject=(960,2656)' 
+[16:20:18] PASS calib-neg-wrong-orient T=90 expected='>1000px' actual='res=2403.0px inject=(320,320) W=0' 
+[16:20:27] PASS calib-point0 T=0 expected='<20px' actual='res=6.8px blob=(316.5,476.5) want=(319.9,479.9) inject=(320,480)' 
+[16:20:34] PASS calib-point1 T=0 expected='<20px' actual='res=6.6px blob=(956.5,796.5) want=(959.8,799.8) inject=(960,800)' 
+[16:20:41] PASS calib-point2 T=0 expected='<20px' actual='res=6.5px blob=(316.5,1916.5) want=(319.9,1919.5) inject=(320,1920)' 
+[16:20:48] PASS calib-neg-wrong-orient T=0 expected='>1000px' actual='res=1264.0px inject=(1424,320) W=270' 
+[16:20:56] PASS calib-point0 T=180 expected='<20px' actual='res=0.8px blob=(319.5,479.5) want=(319.9,479.9) inject=(1584,2560)' 
+[16:21:03] PASS calib-point1 T=180 expected='<20px' actual='res=0.6px blob=(959.5,799.5) want=(959.8,799.8) inject=(944,2240)' 
+[16:21:10] PASS calib-point2 T=180 expected='<20px' actual='res=0.5px blob=(319.5,1919.5) want=(319.9,1919.5) inject=(1584,1120)' 
+[16:21:17] PASS calib-neg-wrong-orient T=180 expected='>1000px' actual='res=1264.0px inject=(480,2720) W=90' 
+[16:21:18] PASS touchpoints-restore T= expected='b false' actual='b false\n[lock] acquired（1 pid=2222503）' 
+[16:21:18] T0 done: fails=2
+Traceback (most recent call last):
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 420, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 415, in main
+    log("%s done: fails=%d" % (PHASE, fails))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 39, in log
+    LOG.write(line + "\n")
+    ~~~~~~~~~^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
