@@ -87,3 +87,4 @@ case "${1:-}" in
   deploy) shift; deploy "${1:-}";;
   *) echo "usage: $0 {build|debootstrap|deploy} ..." >&2; exit 2;;
 esac
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host rootfs build/deploy 工具（不启 GUI、不改变屏态；无 Linux 面板收尾需求）\n'

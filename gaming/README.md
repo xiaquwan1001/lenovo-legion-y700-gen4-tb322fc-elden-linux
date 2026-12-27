@@ -53,3 +53,15 @@
 ## 红线
 
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
+
+## 收尾屏态终态口径（2026-12-27 增补）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- Steam/Win-x86 设备侧夹具：`steam-x86/scripts/denial-x86-steam.sh`（Steam 退出后）、
+  `denial-x86-install.sh`（安装/引导后）调 `device/scripts/fixture-screen-teardown.sh --out <OUT>`
+  熄屏并读回 `drm_dpms=Off`；设备侧 `win-x86-run.sh` 的 cleanup trap 内联 ScreenSaver.SetActive(true)
+  + dpms/bl_power 读回（输出 `screen_teardown=PASS|FAIL`）。
+- `limbus-rootcap/device-{ftrace-rootcap,mem-dump}.sh`：Android a 槽 rootcap 探针（无 Linux 面板、不 launch app）
+  → 显式 `screen_teardown=N/A` + 原因；宿主 limbus 夹具统一收尾。
+- `fetch-x86-assets.sh`（主机下载）、`win-x86-rootfs.sh`（主机 rootfs 构建/部署）→ host-only N/A + 原因。
+- 状态：syntax/离线 selftest 绿（limbus 两份 20/20）；真机重跑**未上机**。

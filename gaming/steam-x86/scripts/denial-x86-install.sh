@@ -72,3 +72,17 @@ if [ "$BOOTSTRAP" = 1 ]; then
 	run timeout -k 5 60 $SSH "ls -la /home/$USR/.local/share/Steam/steamrtarm64/steam && du -sh /home/$USR/.local/share/Steam"
 fi
 echo "[done] denial-x86-install"
+# 收尾统一屏态终态：安装/引导阶段结束后熄屏读回 dpms=Off（防长时间设备操作后亮屏过夜）
+if [ "$DRY" = 1 ]; then
+	echo "screen_teardown=N/A (dry-run: 未碰设备)"
+else
+	ROOT_ST=${ROOT_ST:-$(cd "$(dirname "$0")/../../.." && pwd)}
+	SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT_ST/device/scripts/fixture-screen-teardown.sh}
+	if [ -x "$SCREEN_TEARDOWN_SH" ]; then
+		tdrc=0; tdout=$(bash "$SCREEN_TEARDOWN_SH" --out "${OUT:-$ROOT_ST/device/out/denial-x86-install-teardown}" 2>&1) || tdrc=$?
+		printf '%s\n' "$tdout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' || true
+		[ "$tdrc" = 0 ] || echo "screen_teardown=FAIL rc=$tdrc"
+	else
+		echo "screen_teardown=FAIL reason=missing-helper"
+	fi
+fi

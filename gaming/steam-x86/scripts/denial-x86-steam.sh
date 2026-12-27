@@ -119,4 +119,14 @@ timeout -k 10 $((SECS + 150)) $SSH "bash -s" < "$OUT/remote-steam.sh" 2>&1 | tee
 # 拉回设备侧日志（小件）
 timeout -k 10 120 $SSH "tar -C /home/$USR/g3-steam/logs -cf - ." 2>/dev/null | tar -C "$OUT" -xf - 2>/dev/null || true
 timeout -k 10 120 $SSH "tar -C /home/$USR/.local/share/Steam/logs -cf - ." 2>/dev/null | tar -C "$OUT" -xf - 2>/dev/null || true
+# 收尾统一屏态终态：游戏/Steam 退出后回桌面再熄屏，读回 drm_dpms=Off（防亮屏过夜）
+ROOT_ST=${ROOT_ST:-$(cd "$(dirname "$0")/../../.." && pwd)}
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT_ST/device/scripts/fixture-screen-teardown.sh}
+if [ -x "$SCREEN_TEARDOWN_SH" ]; then
+	tdrc=0; tdout=$(bash "$SCREEN_TEARDOWN_SH" --out "$OUT" 2>&1) || tdrc=$?
+	printf '%s\n' "$tdout" | tee -a "$OUT/screen-teardown.log"
+	[ "$tdrc" = 0 ] || echo "screen_teardown=FAIL rc=$tdrc（屏态终态未达 dpms=Off）"
+else
+	echo "screen_teardown=FAIL reason=missing-helper $SCREEN_TEARDOWN_SH"
+fi
 ls -la "$OUT" | head -30

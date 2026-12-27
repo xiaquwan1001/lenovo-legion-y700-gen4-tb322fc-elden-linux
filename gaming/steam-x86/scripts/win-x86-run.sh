@@ -43,6 +43,24 @@ cleanup() {
     pkill -9 -x "$p" 2>/dev/null || true
   done
   for p in $(cat "$GUARD/cgroup.procs" 2>/dev/null); do kill -9 "$p" 2>/dev/null || true; done
+  # 收尾统一屏态终态：Wine/Box64 GUI 退出后熄屏并读回 drm_dpms=Off（防亮屏过夜）
+  _pid=$(ps -eo pid=,comm= 2>/dev/null | awk '$2=="phoc"{print $1; exit}')
+  if [ -n "${_pid:-}" ]; then
+    _uid=$(awk '/^Uid:/{print $2; exit}' "/proc/$_pid/status" 2>/dev/null)
+    if [ -n "${_uid:-}" ]; then
+      _home=$(getent passwd "$_uid" 2>/dev/null | cut -d: -f6)
+      setpriv --reuid="$_uid" --regid="$_uid" --init-groups \
+        env HOME="${_home:-/run/user/$_uid}" XDG_RUNTIME_DIR="/run/user/$_uid" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$_uid/bus" \
+        timeout 8 gdbus call --session --dest org.gnome.ScreenSaver \
+        --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.SetActive true >/dev/null 2>&1 || true
+      sleep 1
+    fi
+  fi
+  _dpms=$(cat /sys/class/drm/card*-DSI-*/dpms 2>/dev/null | head -1)
+  _blp=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1)
+  echo "screen_teardown_dpms=${_dpms:-na} bl_power=${_blp:-na}"
+  if [ "${_dpms:-na}" = Off ] || [ "${_blp:-na}" = 4 ]; then echo "screen_teardown=PASS"; else echo "screen_teardown=FAIL"; fi
 }
 trap cleanup EXIT
 

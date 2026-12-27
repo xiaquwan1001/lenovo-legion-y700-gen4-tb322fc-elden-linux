@@ -270,6 +270,7 @@ cmd_selftest() {
   [ "$st_fail" -eq 0 ]
 }
 
+printf 'screen_teardown=N/A\nscreen_teardown_reason=Android a 槽 rootcap 内存探针（无 Linux 面板；不 launch app；宿主 limbus 夹具统一收尾）\n'
 case "${1:-}" in
   --self-test|--selftest) cmd_selftest ;;
   --window-check) shift; win_check "${1:-}" "${2:-}" ;;

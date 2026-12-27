@@ -45,3 +45,4 @@ case "${1:-all}" in
   all) get "$ROOTFS_URL" "ubuntu-base-24.04.5-base-arm64.tar.gz"; get "$HANGOVER_URL" "hangover_11.16_ubuntu2404_noble_arm64.tar";;
   *) echo "unknown"; exit 2;;
 esac
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only asset fetch（不碰设备/无 Linux 面板）\n'
