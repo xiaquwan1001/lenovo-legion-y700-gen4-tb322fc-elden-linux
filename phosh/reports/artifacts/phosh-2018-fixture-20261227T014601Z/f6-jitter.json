@@ -1,0 +1,37 @@
+{
+  "inhibit_flaps": 0,
+  "inhibit_on_events": 1,
+  "inhibit_off_events": 1,
+  "suggestion_nonzero_while_inhibited": 0,
+  "suggestion_transient_lt_1s": 0,
+  "events": [
+    {
+      "t": 1798336196.193276,
+      "kind": "inhibit",
+      "value": 1
+    },
+    {
+      "t": 1798336196.193283,
+      "kind": "sugg",
+      "value": "none"
+    },
+    {
+      "t": 1798336200.529282,
+      "kind": "inhibit",
+      "value": 0
+    },
+    {
+      "t": 1798336200.954042,
+      "kind": "sugg",
+      "value": "left-up"
+    },
+    {
+      "t": 1798336205.954725,
+      "kind": "sugg",
+      "value": "none"
+    }
+  ],
+  "pass": true,
+  "neg_control_flaps": 0,
+  "all_pass": true
+}

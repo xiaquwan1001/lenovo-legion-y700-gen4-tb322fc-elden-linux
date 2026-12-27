@@ -16,23 +16,39 @@
 #   F4 真实 tap 接受（L1）：对 N=1/2/3 三个建议方向各截帧找按钮 bbox → 逻辑坐标 tap → journal
 #      `Rotation suggestion N accepted` + `Rotating DSI-1 to N` + wlr-randr Transform + BUTTON=0；
 #      阴性：空白点/错误方向/无建议点击均不 accepted
+#   F5a 横屏全屏 inhibit（L1）：全屏 app 前台 → journal `Rotation suggestion inhibited: 1 (landscape: 1)`
+#      + `Claiming accelerometer: 0`/`Released`；state inhibited=1 claimed=0 desired=0 SUGG=(null) BUTTON=0；
+#      关闭 app ⇒ inhibited=0 claimed=1 + 建议可再次出现；竖屏全屏（transform normal）只记录不判 PASS/FAIL
+#   F5b maximized（L1）：GTK4 maximize app 前台 ⇒ 不抑制（inhibited=0 claimed=1），注入后建议仍出现；
+#      对照 F5a（全屏=1 / 最大化=0）互斥自检
+#   F5c overview（L1）：全屏 app 前台进 overview（KEY_LEFTMETA）⇒ `!overview` 使 inhibited=0 claimed=1；
+#      退出 overview ⇒ inhibited 回 1；关 app ⇒ 0/claimed=1；overview 内建议出现与否只记录
+#   F5d 锁屏 blank/亮屏（L1）：uinput-power 熄屏 ⇒ blanked、claimed=0 desired=0 SUGG=(null) BUTTON=0 +
+#      `Claiming accelerometer: 0`/`Released`；亮回 ⇒ claimed=1；锁屏亮屏注入只记录策略实测不判 PASS/FAIL；
+#      解锁后 shell=0 claimed=1 Transform 270
+#   F5e SENSOR 档（L1）：set-mode 1 注入 ⇒ 自动旋转 Transform: 90、SUGG=(null) BUTTON=0、无 accepted；
+#      切回 mode 2 注入另一方向 ⇒ 只出建议、transform 不变（互斥对照）
+#   F6 一帧抖动（L1）：全屏 app 前台↔退出窗口的 journal 事件：inhibited 不出现额外翻转
+#      （inhibit_flaps<=1）、建议不在 inhibited 期间非 0、无 <1 s 瞬时非 0；静止阴性 0 次跳变；
+#      翻转前后各 3 帧落盘（f6-frames/）
 #   F7 进程/日志纪律：pids==1、journal CRITICAL/assertion/claim 失败计数==0、无 coredump
 #   F8 恢复读回：先 `restore_device`，再 9 项读回（stock sha/pids/greetd/divert/hold/
 #                orientation-lock/transform/residual/iio-sensor-proxy）
 #
-# **未包含**（需设备注入的用例，草案 P1-1/P1-5 另有任务）：F5a F5b F5c F5d F5e F6
-#   —— 传这些 id 会被本脚本拒绝（rc=2），不静默跳过、不假装 PASS。
+# 说明：F2/F3/F4/F5a/F5b/F5c/F5d/F5e/F6 需 SensorProxy 替身（L1）；F5d 另需 uinput-power（默认
+#       phosh/out/tools/uinput-power，可 UINPUT_POWER= 覆盖）；F5a/F5b/F5c/F5d/F5e/F6 需同轮 F1
+#       部署（或 --no-deploy 复用设备现件/已放测试 app、power 件）。
 #
 # 用法:
-#   bash phosh-2018-fixture.sh --case F0,F1,F2,F3,F4,F7,F8 --bin <被测件> --bin-sha <sha> \
+#   bash phosh-2018-fixture.sh --case F0,F1,F2,F3,F4,F5a,F5b,F5c,F5d,F5e,F6,F7,F8 --bin <被测件> --bin-sha <sha> \
 #        [--out DIR] [--no-deploy] [--dry-run]
-#   --case / CASES        逗号分隔（默认 F0,F1,F2,F3,F4,F7,F8；`all` 同默认）
+#   --case / CASES        逗号分隔（默认 F0,F1,F2,F3,F4,F5a,F5b,F5c,F5d,F5e,F6,F7,F8；`all` 同默认）
 #   --bin  / BIN          被测 phosh 二进制（宿主路径）
 #   --bin-sha / BIN_SHA   **必给**（缺 ⇒ rc=2：防拿旧件冒充，草案 §5 A6）
 #   --out  / OUT          证据目录（默认 phosh/reports/artifacts/phosh-2018-fixture[-host]-<UTC>）
 #   --no-deploy           跳过 F1 的部署（假设设备上已是 $BIN_SHA）
 #   --dry-run             只打印将执行的远端命令；不连设备（缺 BIN_SHA 仍 rc=2）
-# Env: TAB LOCK_WAIT SSH_TIMEOUT STOCK_SHA OUT_ROOT DEV_UID DEV_USER WAYLAND_DISP
+# Env: TAB LOCK_WAIT SSH_TIMEOUT STOCK_SHA OUT_ROOT DEV_UID DEV_USER WAYLAND_DISP UINPUT_POWER
 #
 # 约定：
 #   - **不**自己抢设备锁：调用方 `device/scripts/device-lock.sh -w 7200 bash phosh-2018-fixture.sh …`。
@@ -58,6 +74,11 @@ GLOBAL_SCHEMA=${GLOBAL_SCHEMA:-org.gnome.settings-daemon.peripherals.touchscreen
 DEV_BIN=/tmp/phosh-2018-bin
 DEV_STATE_CTL=/tmp/phosh-2018-state-ctl.sh
 DEV_INSTALL_SH=/tmp/phosh-install.sh
+DEV_APP=/tmp/phosh-2018-fixture-app.py
+DEV_POWER=/tmp/phosh-2018-uinput-power
+DEV_APP_LOG=/tmp/phosh-2018-fixture-app.log
+FIXTURE_APP=${FIXTURE_APP:-$SELF_DIR/phosh-2018-fixture-app.py}
+UINPUT_POWER=${UINPUT_POWER:-$ROOT/phosh/out/tools/uinput-power}
 MOCK_SH=${SENSOR_MOCK_WRAPPER:-$ROOT/sensors-userspace/scripts/sensorproxy-mock.sh}
 MOCK_DIR=${SENSOR_MOCK_DEV_DIR:-/tmp/sensorproxy-mock}
 MOCK_FIFO=$MOCK_DIR/ctl.fifo
@@ -66,11 +87,12 @@ MOCK_LOG=$MOCK_DIR/emit.log
 usage() {
 	cat <<'EOF'
 usage: phosh-2018-fixture.sh --bin <被测件> --bin-sha <sha256>
-                             [--case F0,F1,F2,F3,F4,F7,F8] [--out DIR] [--no-deploy] [--dry-run]
+                             [--case F0,F1,F2,F3,F4,F5a,F5b,F5c,F5d,F5e,F6,F7,F8] [--out DIR] [--no-deploy] [--dry-run]
   可用 case：F0（基线只读） F1（部署+置档） F2（四方向注入） F3（300ms/5s 时序）
-             F4（真实 tap 接受） F7（进程/日志纪律） F8（恢复读回）
-  未实现 case（需设备注入）：F5a F5b F5c F5d F5e F6 —— 传入即 rc=2
-  F2/F3/F4 需要 SensorProxy 替身（L1）且需同轮 F1 已部署被测件（或 --no-deploy 复用设备现件）
+             F4（真实 tap 接受） F5a（横屏全屏 inhibit） F5b（maximized） F5c（overview）
+             F5d（锁屏 blank/亮屏） F5e（SENSOR 档） F6（一帧抖动） F7（进程/日志纪律） F8（恢复读回）
+  F2-F6 需要 SensorProxy 替身（L1）且需同轮 F1 已部署被测件（或 --no-deploy 复用设备现件）；
+  F5d 另需 uinput-power（默认 phosh/out/tools/uinput-power，UINPUT_POWER 可覆盖）
 EOF
 }
 
@@ -79,7 +101,7 @@ BIN_SHA=${BIN_SHA:-}
 NO_DEPLOY=${NO_DEPLOY:-0}
 DRY=${DRY_RUN:-0}
 OUT=${OUT:-}
-CASES_RAW=${CASES:-F0,F1,F2,F3,F4,F7,F8}
+CASES_RAW=${CASES:-F0,F1,F2,F3,F4,F5a,F5b,F5c,F5d,F5e,F6,F7,F8}
 
 while [ $# -gt 0 ]; do
 	case "$1" in
@@ -108,27 +130,28 @@ case "$BIN_SHA" in
 esac
 [ "${#BIN_SHA}" = 64 ] || { echo "phosh-2018-fixture: BIN_SHA 长度需 64：$BIN_SHA" >&2; exit 2; }
 
-CASES_RAW=${CASES_RAW//all/F0,F1,F2,F3,F4,F7,F8}
+CASES_RAW=${CASES_RAW//all/F0,F1,F2,F3,F4,F5a,F5b,F5c,F5d,F5e,F6,F7,F8}
 SELECTED=""
 for _c in $(printf '%s' "$CASES_RAW" | tr ',' ' '); do
-	case " F0 F1 F2 F3 F4 F7 F8 " in
+	case " F0 F1 F2 F3 F4 F5a F5b F5c F5d F5e F6 F7 F8 " in
 		*" $_c "*) ;;
 		*)
-			case " F5a F5b F5c F5d F5e F6 " in
-				*" $_c "*) echo "phosh-2018-fixture: case $_c 是设备注入用例（草案 P1-1/P1-5），本脚本未实现 ⇒ rc=2" >&2 ;;
-				*) echo "phosh-2018-fixture: 未知 case：$_c" >&2 ;;
-			esac
+			echo "phosh-2018-fixture: 未知 case：$_c" >&2
 			exit 2 ;;
 	esac
 	case " $SELECTED " in *" $_c "*) ;; *) SELECTED="$SELECTED $_c" ;; esac
 done
 CASES=""
-for _c in F0 F1 F2 F3 F4 F7 F8; do
+for _c in F0 F1 F2 F3 F4 F5a F5b F5c F5d F5e F6 F7 F8; do
 	case " $SELECTED " in *" $_c "*) CASES="$CASES $_c" ;; esac
 done
 [ -n "$CASES" ] || { echo "phosh-2018-fixture: case 列表为空" >&2; exit 2; }
 NEED_MOCK=0
-case " $CASES " in *" F2 "*|*" F3 "*|*" F4 "*) NEED_MOCK=1 ;; esac
+case " $CASES " in *" F2 "*|*" F3 "*|*" F4 "*|*" F5a "*|*" F5b "*|*" F5c "*|*" F5d "*|*" F5e "*|*" F6 "*) NEED_MOCK=1 ;; esac
+NEED_APP=0
+case " $CASES " in *" F5a "*|*" F5b "*|*" F5c "*|*" F6 "*) NEED_APP=1 ;; esac
+NEED_POWER=0
+case " $CASES " in *" F5d "*) NEED_POWER=1 ;; esac
 
 if [ "$DRY" != 1 ]; then
 	case " $CASES " in
@@ -227,6 +250,49 @@ mock_emit_delayed() {
 	dc_ssh "printf 'orient=$orient, delay_ms=$ms\\n' > $MOCK_FIFO" 2>&1
 }
 
+# ---- F5/F6 测试 app / power 件 / 位值 helpers ----
+app_alive() { dc_ssh "ps -eo args= | grep -c '[p]hosh-2018-fixture-app.py'" 2>/dev/null | tail -1 | tr -d '\r'; }
+stop_app() {
+	if [ "$DRY" = 1 ]; then echo "[dry-run] stop_app: pkill -f [p]hosh-2018-fixture-app.py"; return 0; fi
+	dc_ssh "pkill -f '[p]hosh-2018-fixture-app.py' >/dev/null 2>&1 || true" >/dev/null 2>&1 || true
+	sleep 0.4
+}
+app_start() {
+	local mode=$1
+	if [ "$DRY" = 1 ]; then echo "[dry-run] $WL_USER nohup python3 $DEV_APP --mode $mode >$DEV_APP_LOG 2>&1 &"; return 0; fi
+	stop_app
+	dc_ssh "$WL_USER sh -c 'nohup python3 $DEV_APP --mode $mode >$DEV_APP_LOG 2>&1 & echo app_pid=\$!'" 2>&1 | tail -2
+}
+enum_vals_get() { dc_ssh "sh $DEV_STATE_CTL enum-vals" 2>/dev/null | tr -d '\r'; }
+bitval() { printf '%s\n' "$1" | sed -n "s/^$2=//p" | head -1; }
+wait_shell_bit() { # <timeout_s> <enum_name> <want 0|1> → 命中打印 state
+	local timeout_s=$1 name=$2 want=$3 i ev bits v st sh
+	ev=$(enum_vals_get)
+	bits=$(bitval "$ev" "PHOSH_STATE_$name")
+	[ -n "$bits" ] || { printf 'enum-missing:%s\n' "$name"; return 1; }
+	for i in $(seq 1 $((timeout_s * 4))); do
+		st=$(gstate)
+		sh=$(state_field "$st" shell)
+		if [ -n "$sh" ]; then
+			v=$((sh & bits))
+			if [ "$want" = 1 ] && [ "$v" -ne 0 ]; then printf '%s\n' "$st"; return 0; fi
+			if [ "$want" = 0 ] && [ "$v" -eq 0 ]; then printf '%s\n' "$st"; return 0; fi
+		fi
+		sleep 0.25
+	done
+	printf '%s\n' "$st"
+	return 1
+}
+wait_log_pattern() { # <since_epoch> <fixed_pattern> <timeout_s>
+	local since=$1 pat=$2 timeout_s=${3:-10} i line
+	for i in $(seq 1 $((timeout_s * 2))); do
+		line=$(journal_since_unix "$since" "$pat")
+		if [ -n "$line" ]; then printf '%s\n' "$line"; return 0; fi
+		sleep 0.5
+	done
+	return 1
+}
+
 # wait_state_fields <timeout_s> <field> <want> [<field> <want> ...] → 命中打印 state 并 rc=0
 wait_state_fields() {
 	local timeout_s=$1; shift
@@ -294,8 +360,8 @@ restore_device() {
 		MOCK_STARTED=0
 	fi
 	if [ "$DRY" = 1 ]; then
-		printf '[dry-run] device-ctl ssh rm -f /usr/libexec/phosh %s %s %s %s/.phoshdebug /usr/local/share/elden-phosh-build.txt\n' \
-			"$DEV_BIN" "$DEV_STATE_CTL" "$DEV_INSTALL_SH" "$DEV_HOME"
+		printf '[dry-run] device-ctl ssh pkill -f [p]hosh-2018-fixture-app.py; rm -f /usr/libexec/phosh %s %s %s %s %s %s %s %s/.phoshdebug /usr/local/share/elden-phosh-build.txt\n' \
+			"$DEV_BIN" "$DEV_STATE_CTL" "$DEV_INSTALL_SH" "$DEV_APP" "$DEV_POWER" "$DEV_APP_LOG" "$DEV_HOME"
 		printf '[dry-run] device-ctl ssh apt-mark unhold phosh; dpkg-divert --rename --remove /usr/libexec/phosh（如存在）\n'
 		printf '[dry-run] device-ctl ssh %s systemctl --user unset-environment G_MESSAGES_DEBUG\n' "$AS_USER"
 		printf '[dry-run] device-ctl ssh systemctl restart greetd\n'
@@ -303,7 +369,8 @@ restore_device() {
 			"$AS_USER" "$GLOBAL_SCHEMA" "${ORIG_LOCK:-<原值>}"
 		return 0
 	fi
-	dc_ssh "rm -f /usr/libexec/phosh $DEV_BIN $DEV_STATE_CTL $DEV_INSTALL_SH $DEV_HOME/.phoshdebug /usr/local/share/elden-phosh-build.txt 2>/dev/null; apt-mark unhold phosh >/dev/null 2>&1 || true; if dpkg-divert --list 2>/dev/null | grep -q elden-phosh-override; then dpkg-divert --package elden-phosh-override --divert /usr/libexec/phosh.dpkg-dist --rename --remove /usr/libexec/phosh >/dev/null 2>&1 || true; fi; rm -f /usr/libexec/phosh.dpkg-dist; $AS_USER systemctl --user unset-environment G_MESSAGES_DEBUG >/dev/null 2>&1 || true; systemctl restart greetd >/dev/null 2>&1 || true" >/dev/null 2>&1 || true
+	dc_ssh "pkill -f '[p]hosh-2018-fixture-app.py' >/dev/null 2>&1 || true" >/dev/null 2>&1 || true
+	dc_ssh "rm -f /usr/libexec/phosh $DEV_BIN $DEV_STATE_CTL $DEV_INSTALL_SH $DEV_APP $DEV_POWER $DEV_APP_LOG $DEV_HOME/.phoshdebug /usr/local/share/elden-phosh-build.txt 2>/dev/null; apt-mark unhold phosh >/dev/null 2>&1 || true; if dpkg-divert --list 2>/dev/null | grep -q elden-phosh-override; then dpkg-divert --package elden-phosh-override --divert /usr/libexec/phosh.dpkg-dist --rename --remove /usr/libexec/phosh >/dev/null 2>&1 || true; fi; rm -f /usr/libexec/phosh.dpkg-dist; $AS_USER systemctl --user unset-environment G_MESSAGES_DEBUG >/dev/null 2>&1 || true; systemctl restart greetd >/dev/null 2>&1 || true" >/dev/null 2>&1 || true
 	if [ -n "${ORIG_LOCK:-}" ]; then
 		orient_lock_set "$ORIG_LOCK"
 		say "orientation_lock_restored=$(orient_lock_get) (original=$ORIG_LOCK)"
@@ -361,6 +428,8 @@ device-ctl put $STATE_CTL $DEV_STATE_CTL --mode 755
 device-ctl put $INSTALL_SH $DEV_INSTALL_SH --mode 755        # --no-deploy 时跳过 install
 device-ctl ssh sh $DEV_INSTALL_SH --install $DEV_BIN
 device-ctl put <临时 .phoshdebug> $DEV_HOME/.phoshdebug --mode 644 --owner $DEV_UID:$DEV_UID
+device-ctl put $FIXTURE_APP $DEV_APP --mode 755        # NEED_APP（F5a/F5b/F5c/F6）
+device-ctl put $UINPUT_POWER $DEV_POWER --mode 755    # NEED_POWER（F5d）
 device-ctl ssh systemctl restart greetd
 轮询 ≤80 s：phosh pid 唯一且 != 旧 pid、/proc/<pid>/exe sha == $BIN_SHA、G_MESSAGES_DEBUG=all 在 environ
 device-ctl ssh $WL_USER wtype -k space               # 解锁；journal Removing PHOSH_STATE_LOCKED|Shell state changed: 0
@@ -394,6 +463,49 @@ EOF
  → grab post → PNG diff 找按钮 bbox → PNG/scale = 逻辑坐标 → device-ctl tap
 判据：journal `Rotation suggestion N accepted` + `Rotating DSI-1 to N` + wlr-randr Transform: 90|180|270 + BUTTON=0
 阴性：空白点（无建议时点按钮位置）/ 错误方向（left-up 建议下点 right-up 按钮位置）/ 无建议点击 → 均不 accepted
+EOF
+					;;
+				F5a) cat <<EOF
+== F5a 横屏全屏 inhibit（L1）==
+transform 270 + 全屏 app（$DEV_APP --mode fullscreen）前台
+判据：journal inhibited: 1 (landscape: 1) + Claiming accelerometer: 0/Released；state inhibited=1 claimed=0 desired=0 SUGG=(null) BUTTON=0
+关闭 app ⇒ inhibited=0 claimed=1 + 注入 left-up 建议再次出现
+记录项（不判 PASS/FAIL）：transform normal 竖屏全屏的 inhibited/landscape
+EOF
+					;;
+				F5b) cat <<EOF
+== F5b maximized（L1）==
+transform 270 + maximize app（$DEV_APP --mode maximize）前台
+判据：inhibited=0 claimed=1；注入 left-up 建议出现（SUGG=left-up BUTTON=1，Transform 仍 270）
+互斥自检：F5a 全屏=1 vs F5b 最大化=0
+EOF
+					;;
+				F5c) cat <<EOF
+== F5c overview（L1）==
+全屏 app 前台（inhibited=1）→ device-ctl key 125 进 overview ⇒ shell OVERVIEW 位 + inhibited=0 claimed=1
+overview 内注入 left-up 只记录（代码现状 overview 不抑制建议）
+再 key 125 退出 overview ⇒ inhibited 回 1；关 app ⇒ inhibited=0 claimed=1
+EOF
+					;;
+				F5d) cat <<EOF
+== F5d 锁屏 blank/亮屏（L1）==
+阴性/链路：亮屏未锁注入 left-up 出建议 → reset-sugg
+uinput-power（$DEV_POWER --hold-ms 200）熄屏 ⇒ shell BLANKED 位 + claimed=0 desired=0 SUGG=(null) BUTTON=0 + journal Claiming accelerometer: 0/Released
+屏灭注入 left-up 无建议；再 uinput-power 亮回 ⇒ claimed=1
+锁屏亮屏注入只记录（策略 A/B/C 未裁决）；wtype space 解锁回 shell locked=0 claimed=1
+EOF
+					;;
+				F5e) cat <<EOF
+== F5e SENSOR 档（L1）==
+set-mode 1 + 注入 left-up ⇒ wlr Transform: 90，SUGG=(null) BUTTON=0，无 accepted/suggestion 行
+切回 set-mode 2 + transform 270 + 注入 bottom-up ⇒ SUGG=bottom-up BUTTON=2，Transform 仍 270
+EOF
+					;;
+				F6) cat <<EOF
+== F6 一帧抖动（L1 + 帧）==
+建议 left-up 可见 → t0 启动全屏 app（inhibited 1，抓 3 帧）→ 关闭 app（inhibited 0，建议恢复，抓 3 帧）
+journal 窗口事件解析：inhibit_flaps<=1、inhibited 期间无非零建议、无 <1 s 瞬时非零
+阴性：静止窗口 3 s ⇒ neg_control_flaps=0
 EOF
 					;;
 				F7) cat <<EOF
@@ -513,6 +625,14 @@ case_f1() {
 	fi
 	dc put "$TMP/.phoshdebug" "$DEV_HOME/.phoshdebug" --mode 644 --owner "$DEV_UID:$DEV_UID" >/dev/null \
 		|| { say "f1=FAIL reason=put-phoshdebug"; return 1; }
+	if [ "$NEED_APP" = 1 ]; then
+		[ -f "$FIXTURE_APP" ] || { say "f1=FAIL reason=missing-fixture-app $FIXTURE_APP"; return 1; }
+		dc put "$FIXTURE_APP" "$DEV_APP" --mode 755 >/dev/null || { say "f1=FAIL reason=put-fixture-app"; return 1; }
+	fi
+	if [ "$NEED_POWER" = 1 ]; then
+		[ -x "$UINPUT_POWER" ] || { say "f1=FAIL reason=missing-uinput-power $UINPUT_POWER"; return 1; }
+		dc put "$UINPUT_POWER" "$DEV_POWER" --mode 755 >/dev/null || { say "f1=FAIL reason=put-uinput-power"; return 1; }
+	fi
 	local old_pid new_pid pids pids2 exe_sha try
 	old_pid=$(dc_ssh 'pid=$(ps -eo pid=,comm= | awk "\$2==\"phosh\"{print \$1; exit}"); echo "${pid:-none}"' | tail -1 | tr -d '\r')
 	dc_ssh 'systemctl restart greetd >/dev/null 2>&1; echo restart_issued=1' >/dev/null
@@ -572,6 +692,516 @@ case_f1() {
 	fi
 	say "baseline=FAIL"
 	say "f1=FAIL reason=baseline-state-mismatch"
+	return 1
+}
+
+
+F5A_INHIBITED=""
+case_f5a() {
+	say "== F5a 横屏全屏 inhibit（L1）=="
+	local logf="$OUT/f5a-inhibit.log" ok=1 st stp base t0 j_on j_rel j_portrait tr dirs
+	: > "$logf"
+	if [ "$DRY" = 1 ]; then
+		ensure_mock_up; app_start fullscreen
+		dc_ssh "sh $DEV_STATE_CTL state"
+		dc grab "$OUT/f5a-dry.png"; stop_app
+		return 0
+	fi
+	ensure_mock_up || { say "f5a=FAIL reason=mock-up-failed"; return 1; }
+	stop_app
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	dc_ssh "sh $DEV_STATE_CTL set-mode 2" >/dev/null 2>&1 || true
+	st=$(wait_state_fields 8 mode 2 claimed 1 inhibited 0)
+	printf 'baseline: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	if [ "$(state_field "$st" claimed)" != 1 ] || [ "$(state_field "$st" inhibited)" != 0 ]; then
+		printf 'baseline: FAIL (want claimed=1 inhibited=0)\n' >> "$logf"
+		say "f5a=FAIL reason=baseline"
+		return 1
+	fi
+	t0=$(dc_ssh 'date +%s.%N' | tail -1 | tr -d '\r')
+	app_start fullscreen >> "$logf"
+	st=$(wait_state_fields 8 inhibited 1 claimed 0 desired 0)
+	printf 'fullscreen_state: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	j_on=$(wait_log_pattern "$t0" 'Rotation suggestion inhibited: 1 (landscape: 1)' 12 || true)
+	j_rel=$(wait_log_pattern "$t0" 'Claiming accelerometer: 0' 4 || true)
+	[ -n "$j_rel" ] || j_rel=$(wait_log_pattern "$t0" 'Released accelerometer' 4 || true)
+	tr=$(wlr_transform)
+	printf 'fullscreen_log_on=%s log_release=%s transform=%s\n' "${j_on:-missing}" "${j_rel:+present}" "$tr" >> "$logf"
+	if [ "$(state_field "$st" inhibited)" = 1 ] && [ "$(state_field "$st" claimed)" = 0 ] \
+	   && [ "$(state_field "$st" desired)" = 0 ] && [ "$(state_field "$st" orient)" = "(null)" ] \
+	   && [ "$(state_field "$st" transform)" = 0 ] && [ -n "$j_on" ] && [ -n "$j_rel" ]; then
+		F5A_INHIBITED=1
+		printf 'landscape_fullscreen: PASS\n' >> "$logf"
+	else
+		F5A_INHIBITED=0
+		printf 'landscape_fullscreen: FAIL state=%s on=%s rel=%s\n' "$(printf '%s' "$st" | tr '\n' ' ')" "${j_on:+present}" "${j_rel:+present}" >> "$logf"
+		ok=0
+	fi
+
+	# 记录项：竖屏全屏（transform normal）— 代码 landscape=FALSE ⇒ 期望 inhibited=0，不判 PASS/FAIL（草案 §7 未解 2）
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform normal" >/dev/null 2>&1 || true
+	sleep 1.2
+	stp=$(gstate)
+	j_portrait=$(journal_since_unix "$t0" 'Rotation suggestion inhibited: 0 (landscape: 0)')
+	printf 'portrait_fullscreen_record: state=%s journal_landscape0=%s (only recorded)\n' \
+		"$(printf '%s' "$stp" | tr '\n' ' ')" "${j_portrait:+present}" >> "$logf"
+
+	# 回横屏确认抑制恢复，再关闭 app 验证恢复
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	wait_state_fields 6 inhibited 1 >/dev/null 2>&1 || true
+	stop_app
+	st=$(wait_state_fields 8 inhibited 0 claimed 1)
+	printf 'after_close_state: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	if [ "$(state_field "$st" inhibited)" != 0 ] || [ "$(state_field "$st" claimed)" != 1 ]; then
+		printf 'after_close: FAIL (want inhibited=0 claimed=1)\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	sleep 0.5
+	mock_emit left-up >/dev/null 2>&1
+	st=$(wait_state_fields 5 orient left-up transform 1)
+	printf 'after_close_suggestion: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	if [ "$(state_field "$st" orient)" = left-up ] && [ "$(state_field "$st" transform)" = 1 ]; then
+		printf 'after_close_suggestion: PASS\n' >> "$logf"
+	else
+		printf 'after_close_suggestion: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	stop_app
+	if [ "$ok" = 1 ]; then say "f5a=PASS"; return 0; fi
+	say "f5a=FAIL"
+	return 1
+}
+
+case_f5b() {
+	say "== F5b maximized 不抑制（L1）=="
+	local logf="$OUT/f5b-maximized.log" ok=1 st base t0 tr alive rule
+	: > "$logf"
+	if [ "$DRY" = 1 ]; then
+		ensure_mock_up; app_start maximize; dc_ssh "sh $DEV_STATE_CTL state"; stop_app; return 0
+	fi
+	ensure_mock_up || { say "f5b=FAIL reason=mock-up-failed"; return 1; }
+	stop_app
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	st=$(wait_state_fields 8 mode 2 claimed 1 inhibited 0)
+	printf 'baseline: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	app_start maximize >> "$logf"
+	sleep 2.0
+	alive=$(app_alive)
+	st=$(gstate)
+	printf 'maximized_state: %s app_alive=%s\n' "$(printf '%s' "$st" | tr '\n' ' ')" "$alive" >> "$logf"
+	if [ "${alive:-0}" -ge 1 ] 2>/dev/null && [ "$(state_field "$st" inhibited)" = 0 ] && [ "$(state_field "$st" claimed)" = 1 ]; then
+		printf 'maximized_no_inhibit: PASS\n' >> "$logf"
+	else
+		printf 'maximized_no_inhibit: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	sleep 0.4
+	mock_emit left-up >/dev/null 2>&1
+	st=$(wait_state_fields 5 orient left-up transform 1)
+	tr=$(wlr_transform)
+	printf 'maximized_suggestion: state=%s transform=%s\n' "$(printf '%s' "$st" | tr '\n' ' ')" "$tr" >> "$logf"
+	if [ "$(state_field "$st" orient)" = left-up ] && [ "$(state_field "$st" transform)" = 1 ] && printf '%s' "$tr" | grep -q 270; then
+		printf 'maximized_suggestion: PASS\n' >> "$logf"
+	else
+		printf 'maximized_suggestion: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	if [ "${F5A_INHIBITED:-}" = 1 ]; then
+		rule=PASS
+	elif [ -z "${F5A_INHIBITED:-}" ]; then
+		rule="SKIP(f5a-not-run)"
+	else
+		rule=FAIL
+		ok=0
+	fi
+	printf 'inhibit_rule=%s (fullscreen=%s maximized=0)\n' "$rule" "${F5A_INHIBITED:-unset}" >> "$logf"
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	stop_app
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	wait_state_fields 6 inhibited 0 claimed 1 >/dev/null 2>&1 || true
+	if [ "$ok" = 1 ]; then say "f5b=PASS"; return 0; fi
+	say "f5b=FAIL"
+	return 1
+}
+
+case_f5c() {
+	say "== F5c overview（L1）=="
+	local logf="$OUT/f5c-overview.log" ok=1 st base t0 j_on ev ov_bits sh st_ov st_out tr i
+	: > "$logf"
+	if [ "$DRY" = 1 ]; then
+		ensure_mock_up; app_start fullscreen; dc key 125; dc_ssh "sh $DEV_STATE_CTL state"; dc key 125; stop_app; return 0
+	fi
+	ensure_mock_up || { say "f5c=FAIL reason=mock-up-failed"; return 1; }
+	ev=$(enum_vals_get)
+	ov_bits=$(bitval "$ev" PHOSH_STATE_OVERVIEW)
+	[ -n "$ov_bits" ] || { say "f5c=FAIL reason=no-OVERVIEW-enum"; return 1; }
+	stop_app
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	st=$(wait_state_fields 8 mode 2 claimed 1 inhibited 0)
+	printf 'baseline: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	t0=$(dc_ssh 'date +%s.%N' | tail -1 | tr -d '\r')
+	app_start fullscreen >> "$logf"
+	st=$(wait_state_fields 8 inhibited 1 claimed 0)
+	j_on=$(wait_log_pattern "$t0" 'Rotation suggestion inhibited: 1 (landscape: 1)' 8 || true)
+	printf 'fullscreen_state: %s log_on=%s\n' "$(printf '%s' "$st" | tr '\n' ' ')" "${j_on:+present}" >> "$logf"
+	dc key 125 >/dev/null 2>&1 || true
+	local ov_seen=0
+	for i in $(seq 1 24); do
+		st=$(gstate)
+		sh=$(state_field "$st" shell)
+		if [ -n "$sh" ] && [ $((sh & ov_bits)) -ne 0 ]; then ov_seen=1; break; fi
+		sleep 0.25
+	done
+	st_ov=$(wait_state_fields 6 inhibited 0 claimed 1 || true)
+	printf 'overview_state: %s overview_bit=%s\n' "$(printf '%s' "$st_ov" | tr '\n' ' ')" "$ov_seen" >> "$logf"
+	if [ "$ov_seen" = 1 ] && [ "$(state_field "$st_ov" inhibited)" = 0 ] && [ "$(state_field "$st_ov" claimed)" = 1 ]; then
+		printf 'overview_overrides_inhibit: PASS\n' >> "$logf"
+	else
+		printf 'overview_overrides_inhibit: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	# overview 内注入：按代码现状（overview 不抑制建议）只记录，不判 PASS/FAIL
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	sleep 0.4
+	mock_emit left-up >/dev/null 2>&1
+	sleep 1.2
+	st=$(gstate)
+	printf 'overview_suggestion_record: state=%s (only recorded; default policy overview does not inhibit suggestion)\n' \
+		"$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc key 125 >/dev/null 2>&1 || true
+	local ov_off=0
+	for i in $(seq 1 24); do
+		st=$(gstate)
+		sh=$(state_field "$st" shell)
+		if [ -n "$sh" ] && [ $((sh & ov_bits)) -eq 0 ]; then ov_off=1; break; fi
+		sleep 0.25
+	done
+	st_out=$(wait_state_fields 6 inhibited 1 || true)
+	printf 'overview_exit_state: %s overview_cleared=%s\n' "$(printf '%s' "$st_out" | tr '\n' ' ')" "$ov_off" >> "$logf"
+	if [ "$ov_off" = 1 ] && [ "$(state_field "$st_out" inhibited)" = 1 ]; then
+		printf 'overview_exit_restores_inhibit: PASS\n' >> "$logf"
+	else
+		printf 'overview_exit_restores_inhibit: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	stop_app
+	st=$(wait_state_fields 8 inhibited 0 claimed 1 || true)
+	printf 'after_close_state: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	if [ "$(state_field "$st" inhibited)" = 0 ] && [ "$(state_field "$st" claimed)" = 1 ]; then
+		printf 'after_close_restore: PASS\n' >> "$logf"
+	else
+		printf 'after_close_restore: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	if [ "$ok" = 1 ]; then say "f5c=PASS"; return 0; fi
+	say "f5c=FAIL"
+	return 1
+}
+
+case_f5d() {
+	say "== F5d 锁屏 blank/亮屏（L1）=="
+	local logf="$OUT/f5d-lockscreen.log" ok=1 st ev lock_bits blank_bits t0 j_rel i sh blanked unblanked locked_now unlocked
+	: > "$logf"
+	if [ "$DRY" = 1 ]; then
+		ensure_mock_up; dc_ssh "$DEV_POWER --hold-ms 200"; dc_ssh "$DEV_POWER --hold-ms 200"; return 0
+	fi
+	ensure_mock_up || { say "f5d=FAIL reason=mock-up-failed"; return 1; }
+	[ -x "$UINPUT_POWER" ] || { say "f5d=FAIL reason=missing-uinput-power $UINPUT_POWER"; return 1; }
+	ev=$(enum_vals_get)
+	lock_bits=$(bitval "$ev" PHOSH_STATE_LOCKED)
+	blank_bits=$(bitval "$ev" PHOSH_STATE_BLANKED)
+	[ -n "$lock_bits" ] && [ -n "$blank_bits" ] || { say "f5d=FAIL reason=no-LOCKED/BLANKED-enum"; return 1; }
+	stop_app
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	dc_ssh "sh $DEV_STATE_CTL set-mode 2" >/dev/null 2>&1 || true
+	st=$(wait_state_fields 8 mode 2 claimed 1 inhibited 0)
+	printf 'baseline: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	mock_emit left-up >/dev/null 2>&1
+	st=$(wait_state_fields 5 orient left-up transform 1 || true)
+	printf 'pre_blank_suggestion: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	if [ "$(state_field "$st" orient)" = left-up ] && [ "$(state_field "$st" transform)" = 1 ]; then
+		printf 'pre_blank_suggestion: PASS\n' >> "$logf"
+	else
+		printf 'pre_blank_suggestion: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	sleep 0.5
+	t0=$(dc_ssh 'date +%s.%N' | tail -1 | tr -d '\r')
+	dc_ssh "$DEV_POWER --hold-ms 200" >/dev/null 2>&1 || true
+	blanked=0
+	for i in $(seq 1 32); do
+		st=$(gstate)
+		sh=$(state_field "$st" shell)
+		if [ -n "$sh" ] && [ $((sh & blank_bits)) -ne 0 ]; then blanked=1; break; fi
+		sleep 0.25
+	done
+	printf 'after_power_off: blanked=%s state=%s\n' "$blanked" "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	st=$(wait_state_fields 6 claimed 0 desired 0 orient "(null)" || true)
+	printf 'blanked_state: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	j_rel=$(wait_log_pattern "$t0" 'Claiming accelerometer: 0' 5 || true)
+	[ -n "$j_rel" ] || j_rel=$(wait_log_pattern "$t0" 'Released accelerometer' 5 || true)
+	printf 'blanked_log_release=%s\n' "${j_rel:+present}" >> "$logf"
+	if [ "$blanked" = 1 ] && [ "$(state_field "$st" claimed)" = 0 ] && [ "$(state_field "$st" desired)" = 0 ] \
+	   && [ "$(state_field "$st" orient)" = "(null)" ] && [ "$(state_field "$st" transform)" = 0 ] && [ -n "$j_rel" ]; then
+		printf 'blanked_hard: PASS\n' >> "$logf"
+	else
+		printf 'blanked_hard: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	mock_emit left-up >/dev/null 2>&1
+	sleep 1.2
+	st=$(gstate)
+	printf 'blanked_inject_record: state=%s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	if [ "$(state_field "$st" orient)" = "(null)" ] && [ "$(state_field "$st" transform)" = 0 ]; then
+		printf 'blanked_inject_no_suggestion: PASS\n' >> "$logf"
+	else
+		printf 'blanked_inject_no_suggestion: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "$DEV_POWER --hold-ms 200" >/dev/null 2>&1 || true
+	unblanked=0
+	for i in $(seq 1 32); do
+		st=$(gstate)
+		sh=$(state_field "$st" shell)
+		if [ -n "$sh" ] && [ $((sh & blank_bits)) -eq 0 ]; then unblanked=1; break; fi
+		sleep 0.25
+	done
+	printf 'after_power_on: unblanked=%s state=%s\n' "$unblanked" "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	st=$(wait_state_fields 8 claimed 1 || true)
+	sh=$(state_field "$st" shell)
+	locked_now=0
+	if [ -n "$sh" ] && [ $((sh & lock_bits)) -ne 0 ]; then locked_now=1; fi
+	printf 'after_wake_record: locked_bit=%s state=%s\n' "$locked_now" "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	sleep 0.4
+	mock_emit left-up >/dev/null 2>&1
+	sleep 1.2
+	st=$(gstate)
+	printf 'after_wake_suggestion_record: locked_bit=%s state=%s (only recorded; policy A/B/C undecided; locked_bit=0 means wake did not lock)\n' \
+		"$locked_now" "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	unlocked=0
+	for i in 1 2 3 4 5 6; do
+		dc_ssh "$WL_USER wtype -k space" >/dev/null 2>&1 || true
+		sleep 0.5
+		st=$(gstate)
+		sh=$(state_field "$st" shell)
+		if [ -n "$sh" ] && [ $((sh & lock_bits)) -eq 0 ]; then unlocked=1; break; fi
+	done
+	printf 'unlock_via_wtype=%s state=%s\n' "$unlocked" "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	st=$(wait_state_fields 8 claimed 1 || true)
+	if [ "$unlocked" = 1 ] && [ "$(state_field "$st" claimed)" = 1 ]; then
+		printf 'wake_unlock_restore: PASS\n' >> "$logf"
+	else
+		printf 'wake_unlock_restore: FAIL unlocked=%s claimed=%s\n' "$unlocked" "$(state_field "$st" claimed)" >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	if [ "$unblanked" != 1 ]; then ok=0; fi
+	dc_ssh "sh $DEV_STATE_CTL set-mode 2" >/dev/null 2>&1 || true
+	if [ "$ok" = 1 ]; then say "f5d=PASS"; return 0; fi
+	say "f5d=FAIL"
+	return 1
+}
+
+case_f5e() {
+	say "== F5e SENSOR 档（L1）=="
+	local logf="$OUT/f5e-sensor-mode.log" ok=1 st t0 tr j_acc j_sugg neg_st rot i
+	: > "$logf"
+	if [ "$DRY" = 1 ]; then
+		ensure_mock_up; dc_ssh "sh $DEV_STATE_CTL set-mode 1"; mock_emit left-up
+		dc_ssh "$WL_USER wlr-randr --output DSI-1"; dc_ssh "sh $DEV_STATE_CTL set-mode 2"; return 0
+	fi
+	ensure_mock_up || { say "f5e=FAIL reason=mock-up-failed"; return 1; }
+	stop_app
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	dc_ssh "sh $DEV_STATE_CTL set-mode 1" >/dev/null 2>&1 || true
+	st=$(wait_state_fields 8 mode 1 claimed 1 || true)
+	printf 'sensor_mode_baseline: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	sleep 0.6
+	t0=$(dc_ssh 'date +%s.%N' | tail -1 | tr -d '\r')
+	mock_emit left-up >/dev/null 2>&1
+	rot=0
+	for i in $(seq 1 24); do
+		tr=$(wlr_transform)
+		if printf '%s' "$tr" | grep -q 'Transform: 90'; then rot=1; break; fi
+		sleep 0.25
+	done
+	sleep 0.4
+	st=$(gstate)
+	j_acc=$(journal_since_unix "$t0" 'Rotation suggestion 1 accepted')
+	j_sugg=$(journal_since_unix "$t0" 'Rotation suggestion: left-up')
+	printf 'sensor_mode_action: rot90=%s transform=%s state=%s accepted=%s suggestion_line=%s\n' \
+		"$rot" "$tr" "$(printf '%s' "$st" | tr '\n' ' ')" "${j_acc:+present}" "${j_sugg:+present}" >> "$logf"
+	if [ "$rot" = 1 ] && [ "$(state_field "$st" orient)" = "(null)" ] && [ "$(state_field "$st" transform)" = 0 ] \
+	   && [ -z "$j_acc" ] && [ -z "$j_sugg" ]; then
+		printf 'sensor_mode_auto_rotate: PASS\n' >> "$logf"
+	else
+		printf 'sensor_mode_auto_rotate: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL set-mode 2" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	wait_state_fields 8 mode 2 claimed 1 inhibited 0 >/dev/null 2>&1 || true
+	sleep 0.5
+	mock_emit bottom-up >/dev/null 2>&1
+	neg_st=$(wait_state_fields 5 orient bottom-up transform 2 || true)
+	tr=$(wlr_transform)
+	printf 'suggest_mode_contrast: state=%s transform=%s\n' "$(printf '%s' "$neg_st" | tr '\n' ' ')" "$tr" >> "$logf"
+	if [ "$(state_field "$neg_st" orient)" = bottom-up ] && [ "$(state_field "$neg_st" transform)" = 2 ] \
+	   && printf '%s' "$tr" | grep -q 270; then
+		printf 'suggest_mode_contrast: PASS\n' >> "$logf"
+	else
+		printf 'suggest_mode_contrast: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "sh $DEV_STATE_CTL set-mode 2" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	if [ "$ok" = 1 ]; then say "f5e=PASS"; return 0; fi
+	say "f5e=FAIL"
+	return 1
+}
+
+case_f6() {
+	say "== F6 一帧抖动（L1 + 帧）=="
+	local logf="$OUT/f6-jitter.log" jsonf="$OUT/f6-jitter.json" ok=1 st t0 t1 tneg frames i neg_ev
+	: > "$logf"
+	mkdir -p "$OUT/f6-frames"
+	if [ "$DRY" = 1 ]; then
+		ensure_mock_up; app_start fullscreen; dc grab "$OUT/f6-frames/dry.png"; stop_app; return 0
+	fi
+	ensure_mock_up || { say "f6=FAIL reason=mock-up-failed"; return 1; }
+	stop_app
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	st=$(wait_state_fields 8 mode 2 claimed 1 inhibited 0)
+	mock_emit left-up >/dev/null 2>&1
+	st=$(wait_state_fields 5 orient left-up transform 1)
+	printf 'pre_toggle_state: %s\n' "$(printf '%s' "$st" | tr '\n' ' ')" >> "$logf"
+	t0=$(dc_ssh 'date +%s.%N' | tail -1 | tr -d '\r')
+	app_start fullscreen >> "$logf"
+	wait_state_fields 8 inhibited 1 claimed 0 orient "(null)" >/dev/null 2>&1 || true
+	wait_log_pattern "$t0" 'Rotation suggestion inhibited: 1 (landscape: 1)' 8 >/dev/null 2>&1 || true
+	frames=0
+	for i in 1 2 3; do
+		grab_frame "$OUT/f6-frames/inhibited-$i.png" && frames=$((frames + 1))
+	done
+	sleep 0.5
+	stop_app
+	wait_state_fields 8 inhibited 0 claimed 1 >/dev/null 2>&1 || true
+	wait_state_fields 5 orient left-up transform 1 >/dev/null 2>&1 || true
+	wait_log_pattern "$t0" 'Rotation suggestion inhibited: 0' 8 >/dev/null 2>&1 || true
+	sleep 0.8
+	for i in 1 2 3; do
+		grab_frame "$OUT/f6-frames/after-$i.png" && frames=$((frames + 1))
+	done
+	t1=$(dc_ssh 'date +%s.%N' | tail -1 | tr -d '\r')
+	journal_since_unix "$t0" > "$TMP/f6-events.txt" 2>/dev/null || true
+	python3 - "$TMP/f6-events.txt" "$t0" "$t1" "$jsonf" "$logf" <<'PY' || ok=0
+import json, re, sys
+path, t0, t1, jsonf, logf = sys.argv[1:6]
+t0, t1 = float(t0), float(t1)
+events = []
+for line in open(path, errors="replace"):
+    m = re.match(r"^([0-9]+\.[0-9]+)\s+.*phosh\[[0-9]+\]:\s+(.*)$", line)
+    if not m:
+        continue
+    ts = float(m.group(1)); msg = m.group(2)
+    if ts < t0 or ts > t1:
+        continue
+    mi = re.match(r"Rotation suggestion inhibited: ([01])", msg)
+    ms = re.match(r"Rotation suggestion: (none|[a-z-]+)$", msg)
+    if mi:
+        events.append((ts, "inhibit", int(mi.group(1))))
+    elif ms:
+        events.append((ts, "sugg", ms.group(1)))
+inh = [e for e in events if e[1] == "inhibit"]
+seq = [0] + [e[2] for e in inh]
+ons = sum(1 for a, b in zip(seq, seq[1:]) if a == 0 and b == 1)
+offs = sum(1 for a, b in zip(seq, seq[1:]) if a == 1 and b == 0)
+flaps = max(0, ons - 1) + max(0, offs - 1)
+inhib = 0
+nonzero_while_inhib = 0
+for ts, kind, val in events:
+    if kind == "inhibit":
+        inhib = val
+    elif kind == "sugg" and val != "none" and inhib:
+        nonzero_while_inhib += 1
+transient = 0
+cur = None
+for ts, kind, val in events:
+    if kind != "sugg":
+        continue
+    if val != "none":
+        if cur is None:
+            cur = ts
+    else:
+        if cur is not None and ts - cur < 1.0:
+            transient += 1
+        cur = None
+ok = (flaps <= 1 and nonzero_while_inhib == 0 and transient == 0 and ons >= 1 and offs >= 1)
+d = {
+    "inhibit_flaps": flaps,
+    "inhibit_on_events": ons,
+    "inhibit_off_events": offs,
+    "suggestion_nonzero_while_inhibited": nonzero_while_inhib,
+    "suggestion_transient_lt_1s": transient,
+    "events": [{"t": e[0], "kind": e[1], "value": e[2]} for e in events],
+    "pass": ok,
+}
+open(jsonf, "w").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+with open(logf, "a") as f:
+    f.write("toggle_events=%d inhibit_events=%d(on=%d off=%d) inhibit_flaps=%d nonzero_while_inhib=%d transient=%d toggle=%s\n" % (
+        len(events), len(inh), ons, offs, flaps, nonzero_while_inhib, transient, "PASS" if ok else "FAIL"))
+sys.exit(0 if ok else 1)
+PY
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	sleep 0.4
+	tneg=$(dc_ssh 'date +%s.%N' | tail -1 | tr -d '\r')
+	sleep 3
+	journal_since_unix "$tneg" > "$TMP/f6-neg.txt" 2>/dev/null || true
+	neg_ev=$(grep -E 'phosh\[[0-9]+\]: Rotation suggestion inhibited:' "$TMP/f6-neg.txt" | wc -l | tr -d ' ')
+	neg_ev=${neg_ev:-0}
+	printf 'neg_control_inhibit_events=%s neg_control_flaps=%s\n' "$neg_ev" "$neg_ev" >> "$logf"
+	if [ "$neg_ev" = 0 ]; then
+		printf 'neg_control: PASS (0 flaps)\n' >> "$logf"
+	else
+		printf 'neg_control: FAIL\n' >> "$logf"
+		ok=0
+	fi
+	printf 'frames=%s (expect 6)\n' "$frames" >> "$logf"
+	if [ "$frames" != 6 ]; then ok=0; fi
+	if [ -f "$jsonf" ]; then
+		python3 - "$jsonf" "$neg_ev" "$ok" <<'PY'
+import json, sys
+p, neg, ok = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+d = json.load(open(p))
+d["neg_control_flaps"] = neg
+d["all_pass"] = bool(ok and d.get("pass"))
+open(p, "w").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+PY
+	fi
+	dc_ssh "sh $DEV_STATE_CTL reset-sugg" >/dev/null 2>&1 || true
+	stop_app
+	dc_ssh "$WL_USER wlr-randr --output DSI-1 --transform 270" >/dev/null 2>&1 || true
+	if [ "$ok" = 1 ]; then say "f6=PASS"; return 0; fi
+	say "f6=FAIL"
 	return 1
 }
 
@@ -646,7 +1276,7 @@ case_f8() {
 	lock=$(orient_lock_get)
 	tr=$(wlr_transform)
 	scale=$(wlr_scale)
-	bad=$(dc_ssh "for f in $DEV_BIN $DEV_STATE_CTL $DEV_INSTALL_SH $DEV_HOME/.phoshdebug; do [ -e \"\$f\" ] && echo \$f; done; true" 2>/dev/null | tr -d '\r' | tr '\n' ' ' | xargs 2>/dev/null || true)
+	bad=$(dc_ssh "for f in $DEV_BIN $DEV_STATE_CTL $DEV_INSTALL_SH $DEV_APP $DEV_POWER $DEV_APP_LOG $DEV_HOME/.phoshdebug; do [ -e \"\$f\" ] && echo \$f; done; true" 2>/dev/null | tr -d '\r' | tr '\n' ' ' | xargs 2>/dev/null || true)
 	hasexists=$(dc_ssh 'pid=$(ps -eo pid=,comm= | awk "\$2==\"phosh\"{print \$1; exit}"); [ -n "$pid" ] && (tr "\0" "\n" < /proc/$pid/environ | grep -c "^G_MESSAGES_DEBUG=" || true) || echo none' 2>/dev/null | tail -1 | tr -d '\r')
 	active=$(dc_ssh 'systemctl is-active iio-sensor-proxy 2>/dev/null || true' | tail -1 | tr -d '\r')
 	accel=$(dc_ssh 'busctl --system get-property net.hadess.SensorProxy /net/hadess/SensorProxy net.hadess.SensorProxy HasAccelerometer 2>/dev/null || true' | tail -1 | tr -d '\r')
@@ -1045,6 +1675,12 @@ for c in $CASES; do
 		F2) case_f2 || ALLCASES_OK=0 ;;
 		F3) case_f3 || ALLCASES_OK=0 ;;
 		F4) case_f4 || ALLCASES_OK=0 ;;
+		F5a) case_f5a || ALLCASES_OK=0 ;;
+		F5b) case_f5b || ALLCASES_OK=0 ;;
+		F5c) case_f5c || ALLCASES_OK=0 ;;
+		F5d) case_f5d || ALLCASES_OK=0 ;;
+		F5e) case_f5e || ALLCASES_OK=0 ;;
+		F6) case_f6 || ALLCASES_OK=0 ;;
 		F7) case_f7 || ALLCASES_OK=0 ;;
 		F8) case_f8 || ALLCASES_OK=0 ;;
 	esac

@@ -29,9 +29,9 @@
 - 结果：**`RESULT=FAIL` rc=1**，符合草案 P0-6 判红要求；失败点落在 F2 三个方向均 `SUGG orient=(null)` / `BUTTON=0` / journal 无 suggestion，F1 基线仍 PASS（证明不是夹具链路断），F8 恢复 stock 9/9 PASS。
 - 证据：`phosh/reports/artifacts/phosh-2018-fixture-20261226T141112Z/`。
 
-## 边界（未做项的归类）
+## 边界（更新：2026-12-27 已补齐）
 
-- **缺前置备料（脚本用例未实现）**：F5a/F5b/F5c/F5d/F5e/F6——设备与注入工具可用（`uinput-power`、`jitter-capture`、`key 125`、P1 全屏 app 源码均在），但 `phosh-2018-fixture.sh` 尚未写这些 case（传入仍 rc=2）；其中 F5b 的 GTK4 maximize 变体 app 还需新增，F5d「锁屏亮屏」档的 PASS/FAIL 口径待维护者 A/B/C 策略裁决（属人工裁决，不阻塞屏灭硬口径）。
-- **非条件/备料缺失**：缺陷件 `d59c020d…` 判红对照已补跑完成（见上，原“本机无该二进制”判断有误，二进制即 `phosh-2018-rework-b92b97a5`）。
+- F5a/F5b/F5c/F5d/F5e/F6 已实现并全量设备轮 PASS（含 GTK4 maximize 变体 app），见 `phosh-2018-fixture-f5-f6-device-20261227.md` 与证据 `phosh-2018-fixture-20261227T014601Z/`；锁屏亮屏（LOCKED 位）策略 A/B/C 仍待维护者裁决，F5d 只记录不判该档。
+- 缺陷件 `d59c020d…` 判红对照已补跑并复跑（最终脚本版证据 `phosh-2018-fixture-20261227T015045Z/`）。
 - 设备写仅限 `phosh-install.sh` 部署被测件并已恢复 stock；未写分区/GPT/boot 槽/固件。
 - 中间两次 FAIL 实现迭代证据留在 `phosh/reports/artifacts/phosh-2018-fixture-20261226T134606Z/`、`…T135328Z/`；host 干跑计划在 `phosh-2018-fixture-host-20261226T134549Z/`。

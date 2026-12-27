@@ -1,0 +1,5 @@
+metric	value	unit	verdict
+appear_delay	300.4	ms	PASS
+expire_delay	5002.3	ms	PASS
+expire_state	SUGG=(null) BUTTON=0	-	PASS
+neg_no_inject	0	lines	PASS

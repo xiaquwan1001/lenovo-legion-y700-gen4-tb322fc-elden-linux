@@ -1,0 +1,1279 @@
+12月 27 09:37:40.008030 elden phosh[50100]: Notify compositor state: 1
+12月 27 09:37:40.009244 elden phosh[50100]: Wi-Fi device connected at 3
+12月 27 09:37:40.009915 elden phosh[50100]: Got toplevel 0xab8950a541f0
+12月 27 09:37:40.009925 elden phosh[50100]: 0xab89505d9990: Got title 'Bettbox'
+12月 27 09:37:40.009935 elden phosh[50100]: 0xab89505d9990: Got app_id 'com.appshub.bettbox'
+12月 27 09:37:40.009990 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:40.009995 elden phosh[50100]: Building activator for 'com.appshub.bettbox' (Bettbox)
+12月 27 09:37:40.009999 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:40.012173 elden phosh[50100]: Setting state to PHOSH_HOME_STATE_FOLDED
+12月 27 09:37:40.012213 elden phosh[50100]: Drag Handle: 15
+12月 27 09:37:40.012242 elden phosh[50100]: Couldn't find app info toplevel com.appshub.bettbox
+12月 27 09:37:40.012966 elden phosh[50100]: 2026-12-27T01:37:40.012944Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.PFRY03"
+12月 27 09:37:40.012966 elden phosh[50100]: 2026-12-27T01:37:40.012963Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.013267 elden phosh[50100]: 2026-12-27T01:37:40.013234Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.013315 elden phosh[50100]: 2026-12-27T01:37:40.013269Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.018266 elden phosh[50100]: 2026-12-27T01:37:40.017706Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.019205 elden phosh[50100]: 2026-12-27T01:37:40.019138Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 1.40678ms
+12月 27 09:37:40.020838 elden phosh[50100]: 2026-12-27T01:37:40.020821Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.ODLY03"
+12月 27 09:37:40.020838 elden phosh[50100]: 2026-12-27T01:37:40.020833Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.021055 elden phosh[50100]: 2026-12-27T01:37:40.021046Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.021055 elden phosh[50100]: 2026-12-27T01:37:40.021054Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.022956 elden phosh[50100]: 2026-12-27T01:37:40.022944Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.023832 elden phosh[50100]: 2026-12-27T01:37:40.023815Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 858.86µs
+12月 27 09:37:40.024797 elden phosh[50100]: 2026-12-27T01:37:40.024787Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.2UBY03"
+12月 27 09:37:40.024797 elden phosh[50100]: 2026-12-27T01:37:40.024795Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.024885 elden phosh[50100]: 2026-12-27T01:37:40.024875Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.024885 elden phosh[50100]: 2026-12-27T01:37:40.024884Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.027702 elden phosh[50100]: 2026-12-27T01:37:40.027695Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.OO9X03"
+12月 27 09:37:40.027702 elden phosh[50100]: 2026-12-27T01:37:40.027701Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.027924 elden phosh[50100]: 2026-12-27T01:37:40.027911Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.027933 elden phosh[50100]: 2026-12-27T01:37:40.027923Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.030658 elden phosh[50100]: 2026-12-27T01:37:40.030639Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.031125 elden phosh[50100]: 2026-12-27T01:37:40.031113Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 456.253µs
+12月 27 09:37:40.032187 elden phosh[50100]: 2026-12-27T01:37:40.032131Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.O3DY03"
+12月 27 09:37:40.032187 elden phosh[50100]: 2026-12-27T01:37:40.032134Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.032239 elden phosh[50100]: 2026-12-27T01:37:40.032217Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.032239 elden phosh[50100]: 2026-12-27T01:37:40.032225Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.035003 elden phosh[50100]: 2026-12-27T01:37:40.034995Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.036634 elden phosh[50100]: 2026-12-27T01:37:40.035454Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 451.253µs
+12月 27 09:37:40.035965 elden phosh[50100]: DragSurface 0xab894fe65cd0: state, 3
+12月 27 09:37:40.035983 elden phosh[50100]: Removing PHOSH_STATE_OVERVIEW from shells state. New state: PHOSH_STATE_LOCKED
+12月 27 09:37:40.036002 elden phosh[50100]: Emitting event notification-missed-generic for unknown, profile: (null)
+12月 27 09:37:40.036044 elden phosh[50100]: Shell state changed: 4
+12月 27 09:37:40.036078 elden phosh[50100]: Drag Handle: 15
+12月 27 09:37:40.040587 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:40.040637 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:40.055025 elden phosh[50100]: 2026-12-27T01:37:40.055008Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.H1AZ03"
+12月 27 09:37:40.055025 elden phosh[50100]: 2026-12-27T01:37:40.055022Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.055112 elden phosh[50100]: 2026-12-27T01:37:40.055103Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.055112 elden phosh[50100]: 2026-12-27T01:37:40.055110Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.075131 elden phosh[50100]: 2026-12-27T01:37:40.075109Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.SS3Z03"
+12月 27 09:37:40.075131 elden phosh[50100]: 2026-12-27T01:37:40.075127Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.075300 elden phosh[50100]: 2026-12-27T01:37:40.075247Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.075300 elden phosh[50100]: 2026-12-27T01:37:40.075254Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.142302 elden phosh[50100]: 2026-12-27T01:37:40.142249Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.LQF103"
+12月 27 09:37:40.142302 elden phosh[50100]: 2026-12-27T01:37:40.142296Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.142624 elden phosh[50100]: 2026-12-27T01:37:40.142608Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.142624 elden phosh[50100]: 2026-12-27T01:37:40.142623Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.144567 elden phosh[50100]: 2026-12-27T01:37:40.144539Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.144840 elden phosh[50100]: 2026-12-27T01:37:40.144822Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 254.533µs
+12月 27 09:37:40.145840 elden phosh[50100]: 2026-12-27T01:37:40.145830Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.V5I103"
+12月 27 09:37:40.145840 elden phosh[50100]: 2026-12-27T01:37:40.145837Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.146031 elden phosh[50100]: 2026-12-27T01:37:40.146022Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.146031 elden phosh[50100]: 2026-12-27T01:37:40.146030Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.146640 elden phosh[50100]: 2026-12-27T01:37:40.146626Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.146851 elden phosh[50100]: 2026-12-27T01:37:40.146837Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 200.938µs
+12月 27 09:37:40.147540 elden phosh[50100]: 2026-12-27T01:37:40.147530Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.JFJ103"
+12月 27 09:37:40.147540 elden phosh[50100]: 2026-12-27T01:37:40.147537Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.147734 elden phosh[50100]: 2026-12-27T01:37:40.147726Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.147734 elden phosh[50100]: 2026-12-27T01:37:40.147733Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.148518 elden phosh[50100]: 2026-12-27T01:37:40.148508Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.148753 elden phosh[50100]: 2026-12-27T01:37:40.148739Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 222.554µs
+12月 27 09:37:40.149970 elden phosh[50100]: 2026-12-27T01:37:40.149959Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.VJ9003"
+12月 27 09:37:40.149970 elden phosh[50100]: 2026-12-27T01:37:40.149967Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.150045 elden phosh[50100]: 2026-12-27T01:37:40.150036Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.150064 elden phosh[50100]: 2026-12-27T01:37:40.150044Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.151796 elden phosh[50100]: 2026-12-27T01:37:40.151782Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.152103 elden phosh[50100]: 2026-12-27T01:37:40.152093Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 301.304µs
+12月 27 09:37:40.152482 elden phosh[50100]: 2026-12-27T01:37:40.152471Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.IYD103"
+12月 27 09:37:40.152482 elden phosh[50100]: 2026-12-27T01:37:40.152478Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.152543 elden phosh[50100]: 2026-12-27T01:37:40.152534Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.152543 elden phosh[50100]: 2026-12-27T01:37:40.152541Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.153070 elden phosh[50100]: 2026-12-27T01:37:40.153061Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.153286 elden phosh[50100]: 2026-12-27T01:37:40.153267Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 199.689µs
+12月 27 09:37:40.153920 elden phosh[50100]: 2026-12-27T01:37:40.153910Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.1XC103"
+12月 27 09:37:40.153920 elden phosh[50100]: 2026-12-27T01:37:40.153916Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.154111 elden phosh[50100]: 2026-12-27T01:37:40.154103Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.154111 elden phosh[50100]: 2026-12-27T01:37:40.154109Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.154988 elden phosh[50100]: 2026-12-27T01:37:40.154879Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.155530 elden phosh[50100]: 2026-12-27T01:37:40.155510Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 510.785µs
+12月 27 09:37:40.164875 elden phosh[50100]: 2026-12-27T01:37:40.164842Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.ARC203"
+12月 27 09:37:40.164875 elden phosh[50100]: 2026-12-27T01:37:40.164869Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.165202 elden phosh[50100]: 2026-12-27T01:37:40.165184Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.165202 elden phosh[50100]: 2026-12-27T01:37:40.165197Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.173859 elden phosh[50100]: 2026-12-27T01:37:40.173834Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.174644 elden phosh[50100]: 2026-12-27T01:37:40.174627Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 774.068µs
+12月 27 09:37:40.175293 elden phosh[50100]: screencopy_handle_buffer: width 1244 height 848 stride 4976
+12月 27 09:37:40.214074 elden phosh[50100]: Drag Handle: 255
+12月 27 09:37:40.215331 elden phosh[50100]: 2026-12-27T01:37:40.215272Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.E5P203"
+12月 27 09:37:40.215331 elden phosh[50100]: 2026-12-27T01:37:40.215292Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.215605 elden phosh[50100]: 2026-12-27T01:37:40.215560Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.215605 elden phosh[50100]: 2026-12-27T01:37:40.215572Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.219770 elden phosh[50100]: 2026-12-27T01:37:40.219755Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.220433 elden phosh[50100]: 2026-12-27T01:37:40.220421Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 655.161µs
+12月 27 09:37:40.221950 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:40.276312 elden phosh[50100]: 2026-12-27T01:37:40.276286Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.GFE403"
+12月 27 09:37:40.276312 elden phosh[50100]: 2026-12-27T01:37:40.276309Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.276813 elden phosh[50100]: 2026-12-27T01:37:40.276498Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.276813 elden phosh[50100]: 2026-12-27T01:37:40.276514Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.281118 elden phosh[50100]: 2026-12-27T01:37:40.281103Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.282879 elden phosh[50100]: 2026-12-27T01:37:40.282825Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 1.696417ms
+12月 27 09:37:40.284932 elden phosh[50100]: 2026-12-27T01:37:40.284920Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.R05303"
+12月 27 09:37:40.284932 elden phosh[50100]: 2026-12-27T01:37:40.284928Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.285012 elden phosh[50100]: 2026-12-27T01:37:40.285000Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.285012 elden phosh[50100]: 2026-12-27T01:37:40.285007Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.287569 elden phosh[50100]: 2026-12-27T01:37:40.287557Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.288116 elden phosh[50100]: 2026-12-27T01:37:40.288103Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 535.211µs
+12月 27 09:37:40.312035 elden phosh[50100]: 2026-12-27T01:37:40.311975Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.0JT403"
+12月 27 09:37:40.312035 elden phosh[50100]: 2026-12-27T01:37:40.311994Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.312309 elden phosh[50100]: 2026-12-27T01:37:40.312261Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.312309 elden phosh[50100]: 2026-12-27T01:37:40.312270Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.315958 elden phosh[50100]: 2026-12-27T01:37:40.315887Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.317235 elden phosh[50100]: 2026-12-27T01:37:40.317223Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 1.315322ms
+12月 27 09:37:40.318362 elden phosh[50100]: 2026-12-27T01:37:40.318330Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.WWU403"
+12月 27 09:37:40.318362 elden phosh[50100]: 2026-12-27T01:37:40.318337Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.318523 elden phosh[50100]: 2026-12-27T01:37:40.318514Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.318523 elden phosh[50100]: 2026-12-27T01:37:40.318520Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.320559 elden phosh[50100]: 2026-12-27T01:37:40.320548Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.321194 elden phosh[50100]: 2026-12-27T01:37:40.321185Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 627.869µs
+12月 27 09:37:40.322474 elden phosh[50100]: DragSurface 0xab894fe65cd0: state, 0
+12月 27 09:37:40.322579 elden phosh[50100]: Drag Handle: 255
+12月 27 09:37:40.339725 elden phosh[50100]: 2026-12-27T01:37:40.339614Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.PAO503"
+12月 27 09:37:40.339725 elden phosh[50100]: 2026-12-27T01:37:40.339670Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.339974 elden phosh[50100]: 2026-12-27T01:37:40.339908Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.339974 elden phosh[50100]: 2026-12-27T01:37:40.339931Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.363897 elden phosh[50100]: 2026-12-27T01:37:40.363852Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.364617 elden phosh[50100]: 2026-12-27T01:37:40.364603Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 721.567µs
+12月 27 09:37:40.373918 elden phosh[50100]: 2026-12-27T01:37:40.373896Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.B6G603"
+12月 27 09:37:40.373918 elden phosh[50100]: 2026-12-27T01:37:40.373912Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.374198 elden phosh[50100]: 2026-12-27T01:37:40.374176Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.374198 elden phosh[50100]: 2026-12-27T01:37:40.374198Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.395499 elden phosh[50100]: 2026-12-27T01:37:40.395417Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.395994 elden phosh[50100]: 2026-12-27T01:37:40.395972Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 525.785µs
+12月 27 09:37:40.408347 elden phosh[50100]: 2026-12-27T01:37:40.408322Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.514603"
+12月 27 09:37:40.408347 elden phosh[50100]: 2026-12-27T01:37:40.408336Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.408544 elden phosh[50100]: 2026-12-27T01:37:40.408510Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.408570 elden phosh[50100]: 2026-12-27T01:37:40.408546Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.425812 elden phosh[50100]: 2026-12-27T01:37:40.425785Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.6AT603"
+12月 27 09:37:40.425812 elden phosh[50100]: 2026-12-27T01:37:40.425802Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.426040 elden phosh[50100]: 2026-12-27T01:37:40.426029Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.426060 elden phosh[50100]: 2026-12-27T01:37:40.426039Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.430389 elden phosh[50100]: 2026-12-27T01:37:40.430353Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.431264 elden phosh[50100]: 2026-12-27T01:37:40.431241Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 861.881µs
+12月 27 09:37:40.452305 elden phosh[50100]: 2026-12-27T01:37:40.452280Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.73G703"
+12月 27 09:37:40.452305 elden phosh[50100]: 2026-12-27T01:37:40.452301Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.453018 elden phosh[50100]: 2026-12-27T01:37:40.452522Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.453018 elden phosh[50100]: 2026-12-27T01:37:40.452544Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.459870 elden phosh[50100]: 2026-12-27T01:37:40.459840Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.467675 elden phosh[50100]: 2026-12-27T01:37:40.466705Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 6.834733ms
+12月 27 09:37:40.489854 elden phosh[50100]: 2026-12-27T01:37:40.489828Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.2U4703"
+12月 27 09:37:40.489854 elden phosh[50100]: 2026-12-27T01:37:40.489848Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.489969 elden phosh[50100]: 2026-12-27T01:37:40.489959Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.489969 elden phosh[50100]: 2026-12-27T01:37:40.489968Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.519942 elden phosh[50100]: 2026-12-27T01:37:40.519456Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.RFU803"
+12月 27 09:37:40.519942 elden phosh[50100]: 2026-12-27T01:37:40.519471Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.520108 elden phosh[50100]: 2026-12-27T01:37:40.520088Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.520131 elden phosh[50100]: 2026-12-27T01:37:40.520111Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.527370 elden phosh[50100]: 2026-12-27T01:37:40.524588Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.527370 elden phosh[50100]: 2026-12-27T01:37:40.525906Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 1.278342ms
+12月 27 09:37:40.548084 elden phosh[50100]: 2026-12-27T01:37:40.548006Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.QOR903"
+12月 27 09:37:40.548084 elden phosh[50100]: 2026-12-27T01:37:40.548060Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.548438 elden phosh[50100]: 2026-12-27T01:37:40.548411Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.548438 elden phosh[50100]: 2026-12-27T01:37:40.548439Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.553535 elden phosh[50100]: 2026-12-27T01:37:40.553513Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.556390 elden phosh[50100]: 2026-12-27T01:37:40.556375Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 2.843768ms
+12月 27 09:37:40.576095 elden phosh[50100]: 2026-12-27T01:37:40.576070Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.Y8DA13"
+12月 27 09:37:40.576095 elden phosh[50100]: 2026-12-27T01:37:40.576086Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.580407 elden phosh[50100]: 2026-12-27T01:37:40.580378Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.580407 elden phosh[50100]: 2026-12-27T01:37:40.580405Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.600305 elden phosh[50100]: 2026-12-27T01:37:40.600283Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.603111 elden phosh[50100]: 2026-12-27T01:37:40.603055Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 2.754706ms
+12月 27 09:37:40.617914 elden phosh[50100]: 2026-12-27T01:37:40.617884Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.01XA13"
+12月 27 09:37:40.617914 elden phosh[50100]: 2026-12-27T01:37:40.617901Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.618167 elden phosh[50100]: 2026-12-27T01:37:40.618149Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.618167 elden phosh[50100]: 2026-12-27T01:37:40.618166Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.639294 elden phosh[50100]: 2026-12-27T01:37:40.639258Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.4JUB13"
+12月 27 09:37:40.639294 elden phosh[50100]: 2026-12-27T01:37:40.639273Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.639389 elden phosh[50100]: 2026-12-27T01:37:40.639360Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.639389 elden phosh[50100]: 2026-12-27T01:37:40.639365Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.660066 elden phosh[50100]: 2026-12-27T01:37:40.659632Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.G3UC13"
+12月 27 09:37:40.660066 elden phosh[50100]: 2026-12-27T01:37:40.659649Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.660237 elden phosh[50100]: 2026-12-27T01:37:40.660225Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.660237 elden phosh[50100]: 2026-12-27T01:37:40.660236Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.664924 elden phosh[50100]: 2026-12-27T01:37:40.664906Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.665799 elden phosh[50100]: 2026-12-27T01:37:40.665781Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 859.016µs
+12月 27 09:37:40.684917 elden phosh[50100]: 2026-12-27T01:37:40.684895Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.4DGC13"
+12月 27 09:37:40.684917 elden phosh[50100]: 2026-12-27T01:37:40.684911Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.685771 elden phosh[50100]: 2026-12-27T01:37:40.685344Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.685771 elden phosh[50100]: 2026-12-27T01:37:40.685356Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.693913 elden phosh[50100]: 2026-12-27T01:37:40.693885Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.694529 elden phosh[50100]: 2026-12-27T01:37:40.694518Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 615.785µs
+12月 27 09:37:40.714491 elden phosh[50100]: 2026-12-27T01:37:40.714368Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.MH3C13"
+12月 27 09:37:40.714491 elden phosh[50100]: 2026-12-27T01:37:40.714470Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.714940 elden phosh[50100]: 2026-12-27T01:37:40.714903Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.714940 elden phosh[50100]: 2026-12-27T01:37:40.714914Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.723645 elden phosh[50100]: 2026-12-27T01:37:40.723608Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.724370 elden phosh[50100]: 2026-12-27T01:37:40.724356Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 725.265µs
+12月 27 09:37:40.740857 elden phosh[50100]: 2026-12-27T01:37:40.740814Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.VLXD13"
+12月 27 09:37:40.740857 elden phosh[50100]: 2026-12-27T01:37:40.740842Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.741145 elden phosh[50100]: 2026-12-27T01:37:40.741130Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.741145 elden phosh[50100]: 2026-12-27T01:37:40.741144Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.743294 elden phosh[50100]: 2026-12-27T01:37:40.743260Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from R16g16b16a16 to R8g8b8a8
+12月 27 09:37:40.744544 elden phosh[50100]: 2026-12-27T01:37:40.744532Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 1.246988ms
+12月 27 09:37:40.760287 elden phosh[50100]: 2026-12-27T01:37:40.760243Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.GU1E13"
+12月 27 09:37:40.760287 elden phosh[50100]: 2026-12-27T01:37:40.760271Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.760554 elden phosh[50100]: 2026-12-27T01:37:40.760426Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.760554 elden phosh[50100]: 2026-12-27T01:37:40.760437Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.778249 elden phosh[50100]: 2026-12-27T01:37:40.776881Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.XZOE13"
+12月 27 09:37:40.778249 elden phosh[50100]: 2026-12-27T01:37:40.776918Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.778249 elden phosh[50100]: 2026-12-27T01:37:40.777068Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.778249 elden phosh[50100]: 2026-12-27T01:37:40.777080Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.798193 elden phosh[50100]: 2026-12-27T01:37:40.795355Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.K8IF13"
+12月 27 09:37:40.798193 elden phosh[50100]: 2026-12-27T01:37:40.795396Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.798193 elden phosh[50100]: 2026-12-27T01:37:40.795740Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.798193 elden phosh[50100]: 2026-12-27T01:37:40.795758Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.803901 elden phosh[50100]: 2026-12-27T01:37:40.803876Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.804441 elden phosh[50100]: 2026-12-27T01:37:40.804421Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 526.097µs
+12月 27 09:37:40.820302 elden phosh[50100]: 2026-12-27T01:37:40.820267Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.OCEG13"
+12月 27 09:37:40.820302 elden phosh[50100]: 2026-12-27T01:37:40.820291Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.820462 elden phosh[50100]: 2026-12-27T01:37:40.820422Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.820462 elden phosh[50100]: 2026-12-27T01:37:40.820433Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.837625 elden phosh[50100]: 2026-12-27T01:37:40.837521Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.VQ2F13"
+12月 27 09:37:40.837625 elden phosh[50100]: 2026-12-27T01:37:40.837541Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.839445 elden phosh[50100]: 2026-12-27T01:37:40.839423Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.839445 elden phosh[50100]: 2026-12-27T01:37:40.839444Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.842260 elden phosh[50100]: 2026-12-27T01:37:40.842230Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.843246 elden phosh[50100]: 2026-12-27T01:37:40.843233Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 978.132µs
+12月 27 09:37:40.855209 elden phosh[50100]: 2026-12-27T01:37:40.855119Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.P51G13"
+12月 27 09:37:40.855209 elden phosh[50100]: 2026-12-27T01:37:40.855143Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.855777 elden phosh[50100]: 2026-12-27T01:37:40.855719Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.855777 elden phosh[50100]: 2026-12-27T01:37:40.855733Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.860241 elden phosh[50100]: 2026-12-27T01:37:40.860215Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.860767 elden phosh[50100]: 2026-12-27T01:37:40.860756Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 528.337µs
+12月 27 09:37:40.871295 elden phosh[50100]: 2026-12-27T01:37:40.871233Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.PKPG13"
+12月 27 09:37:40.871295 elden phosh[50100]: 2026-12-27T01:37:40.871245Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.871409 elden phosh[50100]: 2026-12-27T01:37:40.871385Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.871409 elden phosh[50100]: 2026-12-27T01:37:40.871393Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.880137 elden phosh[50100]: 2026-12-27T01:37:40.880117Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.880842 elden phosh[50100]: 2026-12-27T01:37:40.880832Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 703.963µs
+12月 27 09:37:40.895645 elden phosh[50100]: 2026-12-27T01:37:40.895616Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.GGLH13"
+12月 27 09:37:40.895645 elden phosh[50100]: 2026-12-27T01:37:40.895635Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.895884 elden phosh[50100]: 2026-12-27T01:37:40.895868Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.895884 elden phosh[50100]: 2026-12-27T01:37:40.895883Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.938276 elden phosh[50100]: 2026-12-27T01:37:40.938227Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.939079 elden phosh[50100]: 2026-12-27T01:37:40.939063Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 809.693µs
+12月 27 09:37:40.951528 elden phosh[50100]: 2026-12-27T01:37:40.951404Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.KH7I13"
+12月 27 09:37:40.951528 elden phosh[50100]: 2026-12-27T01:37:40.951418Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.951722 elden phosh[50100]: 2026-12-27T01:37:40.951671Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.951722 elden phosh[50100]: 2026-12-27T01:37:40.951682Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.958229 elden phosh[50100]: 2026-12-27T01:37:40.958203Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.958881 elden phosh[50100]: 2026-12-27T01:37:40.958870Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 649.9µs
+12月 27 09:37:40.970686 elden phosh[50100]: 2026-12-27T01:37:40.970658Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.73TI13"
+12月 27 09:37:40.970686 elden phosh[50100]: 2026-12-27T01:37:40.970676Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.970841 elden phosh[50100]: 2026-12-27T01:37:40.970820Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.970863 elden phosh[50100]: 2026-12-27T01:37:40.970841Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.987845 elden phosh[50100]: 2026-12-27T01:37:40.987816Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.99ZJ13"
+12月 27 09:37:40.987845 elden phosh[50100]: 2026-12-27T01:37:40.987836Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:40.988186 elden phosh[50100]: 2026-12-27T01:37:40.988163Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:40.988210 elden phosh[50100]: 2026-12-27T01:37:40.988186Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:40.991141 elden phosh[50100]: 2026-12-27T01:37:40.991126Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:40.991730 elden phosh[50100]: 2026-12-27T01:37:40.991719Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 582.973µs
+12月 27 09:37:41.002898 elden phosh[50100]: 2026-12-27T01:37:41.002857Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.YSSY03"
+12月 27 09:37:41.002898 elden phosh[50100]: 2026-12-27T01:37:41.002875Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:41.003096 elden phosh[50100]: 2026-12-27T01:37:41.003044Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:41.003096 elden phosh[50100]: 2026-12-27T01:37:41.003062Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:41.016705 elden phosh[50100]: 2026-12-27T01:37:41.016566Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.A9PY03"
+12月 27 09:37:41.016705 elden phosh[50100]: 2026-12-27T01:37:41.016604Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:41.017177 elden phosh[50100]: 2026-12-27T01:37:41.017149Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:41.017177 elden phosh[50100]: 2026-12-27T01:37:41.017176Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:42.808833 elden phosh[50100]: Signaling WakeUpScreen
+12月 27 09:37:42.910968 elden phosh[50100]: Updating client: index=183 name='Droidloom volume'
+12月 27 09:37:42.921913 elden phosh[50100]: Updating client: index=183 name='Droidloom volume'
+12月 27 09:37:43.212697 elden phosh[50100]: unwatch_fast: "/org/gnome/desktop/notifications/" (active: 3, establishing: 0)
+12月 27 09:37:43.232226 elden phosh[50100]: Removing PHOSH_STATE_LOCKED from shells state. New state: PHOSH_STATE_NONE
+12月 27 09:37:43.232237 elden phosh[50100]: Moving top-panel to top layer
+12月 27 09:37:43.236813 elden phosh[50100]: Shell state changed: 0
+12月 27 09:37:43.236873 elden phosh[50100]: Unarming lock delay timer on unlock
+12月 27 09:37:43.236917 elden phosh[50100]: unwatch_fast: "/mobi/phosh/shell/lockscreen/" (active: 1, establishing: 0)
+12月 27 09:37:43.242275 elden phosh[50100]: 2026-12-27T01:37:43.242255Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.GFO303"
+12月 27 09:37:43.242275 elden phosh[50100]: 2026-12-27T01:37:43.242268Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.242393 elden phosh[50100]: 2026-12-27T01:37:43.242378Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.242393 elden phosh[50100]: 2026-12-27T01:37:43.242392Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.243435 elden phosh[50100]: 2026-12-27T01:37:43.243422Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.243673 elden phosh[50100]: 2026-12-27T01:37:43.243657Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 226.303µs
+12月 27 09:37:43.244106 elden phosh[50100]: 2026-12-27T01:37:43.244098Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.6YM303"
+12月 27 09:37:43.244106 elden phosh[50100]: 2026-12-27T01:37:43.244103Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.244200 elden phosh[50100]: 2026-12-27T01:37:43.244187Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.244200 elden phosh[50100]: 2026-12-27T01:37:43.244198Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.244714 elden phosh[50100]: 2026-12-27T01:37:43.244706Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.244945 elden phosh[50100]: 2026-12-27T01:37:43.244886Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 171.563µs
+12月 27 09:37:43.245374 elden phosh[50100]: 2026-12-27T01:37:43.245366Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.YLN303"
+12月 27 09:37:43.245374 elden phosh[50100]: 2026-12-27T01:37:43.245371Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.245554 elden phosh[50100]: 2026-12-27T01:37:43.245545Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.245554 elden phosh[50100]: 2026-12-27T01:37:43.245552Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.246169 elden phosh[50100]: 2026-12-27T01:37:43.246160Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.246454 elden phosh[50100]: 2026-12-27T01:37:43.246443Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 275.002µs
+12月 27 09:37:43.246816 elden phosh[50100]: 2026-12-27T01:37:43.246808Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.QJE303"
+12月 27 09:37:43.246816 elden phosh[50100]: 2026-12-27T01:37:43.246813Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.246951 elden phosh[50100]: 2026-12-27T01:37:43.246943Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.246951 elden phosh[50100]: 2026-12-27T01:37:43.246950Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.247470 elden phosh[50100]: 2026-12-27T01:37:43.247461Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.247725 elden phosh[50100]: 2026-12-27T01:37:43.247706Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 238.075µs
+12月 27 09:37:43.247998 elden phosh[50100]: 2026-12-27T01:37:43.247991Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.2MD303"
+12月 27 09:37:43.247998 elden phosh[50100]: 2026-12-27T01:37:43.247995Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.248086 elden phosh[50100]: 2026-12-27T01:37:43.248078Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.248086 elden phosh[50100]: 2026-12-27T01:37:43.248085Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.248497 elden phosh[50100]: 2026-12-27T01:37:43.248489Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.248687 elden phosh[50100]: 2026-12-27T01:37:43.248667Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 172.97µs
+12月 27 09:37:43.249393 elden phosh[50100]: 2026-12-27T01:37:43.249360Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.W9D303"
+12月 27 09:37:43.249393 elden phosh[50100]: 2026-12-27T01:37:43.249369Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.249559 elden phosh[50100]: 2026-12-27T01:37:43.249551Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.249559 elden phosh[50100]: 2026-12-27T01:37:43.249557Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.250629 elden phosh[50100]: 2026-12-27T01:37:43.250621Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.250849 elden phosh[50100]: 2026-12-27T01:37:43.250836Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 208.804µs
+12月 27 09:37:43.251320 elden phosh[50100]: 0xab895012d2f0: Querying for request mode
+12月 27 09:37:43.251327 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:43.251331 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.251347 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:43.251349 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:43.253779 elden phosh[50100]: 0xab89501d39c0: Querying for request mode
+12月 27 09:37:43.253786 elden phosh[50100]: 0xab89501d39c0: Returning minimum width = 0, natural width = 0
+12月 27 09:37:43.253899 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 357
+12月 27 09:37:43.253905 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.253954 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:43.253958 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:43.254189 elden phosh[50100]: 0xab89501d39c0: Querying for height
+12月 27 09:37:43.254205 elden phosh[50100]: 0xab89501d39c0: Returning minimum height = 17, natural height = 17
+12月 27 09:37:43.254317 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 341
+12月 27 09:37:43.254320 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.254323 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:43.254326 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:43.254377 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:43.254380 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.254383 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:43.254385 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:43.257298 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:43.257304 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 113        y = 80        width = 341        height = 178
+12月 27 09:37:43.257308 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:43.257311 elden phosh[50100]: 0xab895012d2f0: cols = 2        rows = 4
+12月 27 09:37:43.257314 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 341        revealer height = 0        child width = 167        child height = 40
+12月 27 09:37:43.259223 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:43.259230 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 178, height = 258
+12月 27 09:37:43.259235 elden phosh[50100]: Drag Handle: 305
+12月 27 09:37:43.259298 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 497, y = 118, width = 444, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:43.259311 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 369 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 866
+12月 27 09:37:43.259313 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:43.259316 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 866, width = 0
+12月 27 09:37:43.259322 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 866, width = 0
+12月 27 09:37:43.259328 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 866, width = 16
+12月 27 09:37:43.259337 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 890, width = 0
+12月 27 09:37:43.259343 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 890, width = 0
+12月 27 09:37:43.259349 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 890, width = 51
+12月 27 09:37:43.259360 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:43.266384 elden phosh[50100]: 2026-12-27T01:37:43.266367Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.JEK403"
+12月 27 09:37:43.266384 elden phosh[50100]: 2026-12-27T01:37:43.266381Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.266483 elden phosh[50100]: 2026-12-27T01:37:43.266474Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.266483 elden phosh[50100]: 2026-12-27T01:37:43.266483Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.267294 elden phosh[50100]: 2026-12-27T01:37:43.267278Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.267576 elden phosh[50100]: 2026-12-27T01:37:43.267562Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 271.252µs
+12月 27 09:37:43.268574 elden phosh[50100]: 2026-12-27T01:37:43.268561Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.8NI403"
+12月 27 09:37:43.268574 elden phosh[50100]: 2026-12-27T01:37:43.268570Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.268657 elden phosh[50100]: 2026-12-27T01:37:43.268648Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.268657 elden phosh[50100]: 2026-12-27T01:37:43.268656Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.269219 elden phosh[50100]: 2026-12-27T01:37:43.269211Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.269442 elden phosh[50100]: 2026-12-27T01:37:43.269430Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 212.033µs
+12月 27 09:37:43.270126 elden phosh[50100]: 2026-12-27T01:37:43.270112Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.Y4I403"
+12月 27 09:37:43.270126 elden phosh[50100]: 2026-12-27T01:37:43.270120Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.270312 elden phosh[50100]: 2026-12-27T01:37:43.270304Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.270312 elden phosh[50100]: 2026-12-27T01:37:43.270310Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.271002 elden phosh[50100]: 2026-12-27T01:37:43.270993Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.271240 elden phosh[50100]: 2026-12-27T01:37:43.271230Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 229.793µs
+12月 27 09:37:43.275842 elden phosh[50100]: 2026-12-27T01:37:43.275801Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.NQE403"
+12月 27 09:37:43.275842 elden phosh[50100]: 2026-12-27T01:37:43.275810Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.276117 elden phosh[50100]: 2026-12-27T01:37:43.276046Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.276117 elden phosh[50100]: 2026-12-27T01:37:43.276057Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.276827 elden phosh[50100]: 2026-12-27T01:37:43.276812Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.277092 elden phosh[50100]: 2026-12-27T01:37:43.277070Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 247.345µs
+12月 27 09:37:43.277737 elden phosh[50100]: 2026-12-27T01:37:43.277728Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.H8C403"
+12月 27 09:37:43.277737 elden phosh[50100]: 2026-12-27T01:37:43.277735Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.277907 elden phosh[50100]: 2026-12-27T01:37:43.277900Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.277907 elden phosh[50100]: 2026-12-27T01:37:43.277906Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.278566 elden phosh[50100]: 2026-12-27T01:37:43.278554Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.278924 elden phosh[50100]: 2026-12-27T01:37:43.278871Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 306.668µs
+12月 27 09:37:43.279813 elden phosh[50100]: 2026-12-27T01:37:43.279796Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.9C5303"
+12月 27 09:37:43.279813 elden phosh[50100]: 2026-12-27T01:37:43.279807Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.280019 elden phosh[50100]: 2026-12-27T01:37:43.280004Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.280019 elden phosh[50100]: 2026-12-27T01:37:43.280015Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.280905 elden phosh[50100]: 2026-12-27T01:37:43.280890Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.281194 elden phosh[50100]: 2026-12-27T01:37:43.281176Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 277.189µs
+12月 27 09:37:43.283446 elden phosh[50100]: 2026-12-27T01:37:43.283376Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.186303"
+12月 27 09:37:43.283446 elden phosh[50100]: 2026-12-27T01:37:43.283385Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.283569 elden phosh[50100]: 2026-12-27T01:37:43.283461Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.283569 elden phosh[50100]: 2026-12-27T01:37:43.283468Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.284640 elden phosh[50100]: 2026-12-27T01:37:43.284596Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.284950 elden phosh[50100]: 2026-12-27T01:37:43.284938Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 329.065µs
+12月 27 09:37:43.285533 elden phosh[50100]: 2026-12-27T01:37:43.285522Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.5K5303"
+12月 27 09:37:43.285533 elden phosh[50100]: 2026-12-27T01:37:43.285531Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.286233 elden phosh[50100]: 2026-12-27T01:37:43.286222Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.286233 elden phosh[50100]: 2026-12-27T01:37:43.286232Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.287129 elden phosh[50100]: 2026-12-27T01:37:43.287116Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.287327 elden phosh[50100]: 2026-12-27T01:37:43.287313Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 188.126µs
+12月 27 09:37:43.288073 elden phosh[50100]: 2026-12-27T01:37:43.288057Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.9ZY303"
+12月 27 09:37:43.288073 elden phosh[50100]: 2026-12-27T01:37:43.288066Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.288289 elden phosh[50100]: 2026-12-27T01:37:43.288277Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.288289 elden phosh[50100]: 2026-12-27T01:37:43.288285Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.289000 elden phosh[50100]: 2026-12-27T01:37:43.288990Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.289267 elden phosh[50100]: 2026-12-27T01:37:43.289251Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 244.793µs
+12月 27 09:37:43.289989 elden phosh[50100]: 2026-12-27T01:37:43.289973Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.9EX303"
+12月 27 09:37:43.289989 elden phosh[50100]: 2026-12-27T01:37:43.289982Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.290056 elden phosh[50100]: 2026-12-27T01:37:43.290045Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.290056 elden phosh[50100]: 2026-12-27T01:37:43.290050Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.290543 elden phosh[50100]: 2026-12-27T01:37:43.290536Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.290746 elden phosh[50100]: 2026-12-27T01:37:43.290734Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 192.501µs
+12月 27 09:37:43.291227 elden phosh[50100]: 2026-12-27T01:37:43.291212Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.Y60303"
+12月 27 09:37:43.291227 elden phosh[50100]: 2026-12-27T01:37:43.291221Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.291313 elden phosh[50100]: 2026-12-27T01:37:43.291301Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.291313 elden phosh[50100]: 2026-12-27T01:37:43.291308Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.291808 elden phosh[50100]: 2026-12-27T01:37:43.291799Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.291987 elden phosh[50100]: 2026-12-27T01:37:43.291981Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 174.532µs
+12月 27 09:37:43.292669 elden phosh[50100]: 2026-12-27T01:37:43.292658Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.BQ1303"
+12月 27 09:37:43.292669 elden phosh[50100]: 2026-12-27T01:37:43.292666Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.292855 elden phosh[50100]: 2026-12-27T01:37:43.292846Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.292855 elden phosh[50100]: 2026-12-27T01:37:43.292853Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.293387 elden phosh[50100]: 2026-12-27T01:37:43.293378Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.293573 elden phosh[50100]: 2026-12-27T01:37:43.293564Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 178.439µs
+12月 27 09:37:43.294126 elden phosh[50100]: 2026-12-27T01:37:43.294115Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.3I0303"
+12月 27 09:37:43.294126 elden phosh[50100]: 2026-12-27T01:37:43.294123Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.294223 elden phosh[50100]: 2026-12-27T01:37:43.294215Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.294223 elden phosh[50100]: 2026-12-27T01:37:43.294222Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.294877 elden phosh[50100]: 2026-12-27T01:37:43.294778Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.295149 elden phosh[50100]: 2026-12-27T01:37:43.295040Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 254.377µs
+12月 27 09:37:43.295412 elden phosh[50100]: 2026-12-27T01:37:43.295402Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.U75403"
+12月 27 09:37:43.295412 elden phosh[50100]: 2026-12-27T01:37:43.295409Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.295481 elden phosh[50100]: 2026-12-27T01:37:43.295472Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.295481 elden phosh[50100]: 2026-12-27T01:37:43.295479Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.296104 elden phosh[50100]: 2026-12-27T01:37:43.296094Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.296347 elden phosh[50100]: 2026-12-27T01:37:43.296337Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 235.47µs
+12月 27 09:37:43.296962 elden phosh[50100]: 2026-12-27T01:37:43.296951Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.FO6403"
+12月 27 09:37:43.296962 elden phosh[50100]: 2026-12-27T01:37:43.296958Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.297150 elden phosh[50100]: 2026-12-27T01:37:43.297140Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.297150 elden phosh[50100]: 2026-12-27T01:37:43.297147Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.297919 elden phosh[50100]: 2026-12-27T01:37:43.297910Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.298135 elden phosh[50100]: 2026-12-27T01:37:43.298122Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 205.158µs
+12月 27 09:37:43.298687 elden phosh[50100]: 2026-12-27T01:37:43.298676Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.T84403"
+12月 27 09:37:43.298687 elden phosh[50100]: 2026-12-27T01:37:43.298684Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.298753 elden phosh[50100]: 2026-12-27T01:37:43.298744Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.298753 elden phosh[50100]: 2026-12-27T01:37:43.298751Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.299366 elden phosh[50100]: 2026-12-27T01:37:43.299317Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.299572 elden phosh[50100]: 2026-12-27T01:37:43.299546Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 222.033µs
+12月 27 09:37:43.299993 elden phosh[50100]: 2026-12-27T01:37:43.299956Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.D18403"
+12月 27 09:37:43.299993 elden phosh[50100]: 2026-12-27T01:37:43.299962Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.300046 elden phosh[50100]: 2026-12-27T01:37:43.300036Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.300046 elden phosh[50100]: 2026-12-27T01:37:43.300045Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.300551 elden phosh[50100]: 2026-12-27T01:37:43.300542Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.300754 elden phosh[50100]: 2026-12-27T01:37:43.300745Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 195.314µs
+12月 27 09:37:43.301441 elden phosh[50100]: 2026-12-27T01:37:43.301428Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.OY7403"
+12月 27 09:37:43.301441 elden phosh[50100]: 2026-12-27T01:37:43.301436Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.301629 elden phosh[50100]: 2026-12-27T01:37:43.301620Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.301629 elden phosh[50100]: 2026-12-27T01:37:43.301628Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.302593 elden phosh[50100]: 2026-12-27T01:37:43.302583Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.302833 elden phosh[50100]: 2026-12-27T01:37:43.302813Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 222.033µs
+12月 27 09:37:43.303514 elden phosh[50100]: 2026-12-27T01:37:43.303474Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.1ZZ403"
+12月 27 09:37:43.303514 elden phosh[50100]: 2026-12-27T01:37:43.303482Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.303554 elden phosh[50100]: 2026-12-27T01:37:43.303544Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.303554 elden phosh[50100]: 2026-12-27T01:37:43.303549Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.304289 elden phosh[50100]: 2026-12-27T01:37:43.304248Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.304481 elden phosh[50100]: 2026-12-27T01:37:43.304464Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 207.709µs
+12月 27 09:37:43.304850 elden phosh[50100]: 2026-12-27T01:37:43.304839Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.JI0403"
+12月 27 09:37:43.304850 elden phosh[50100]: 2026-12-27T01:37:43.304846Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.304910 elden phosh[50100]: 2026-12-27T01:37:43.304901Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.304910 elden phosh[50100]: 2026-12-27T01:37:43.304908Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.305337 elden phosh[50100]: 2026-12-27T01:37:43.305327Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.305524 elden phosh[50100]: 2026-12-27T01:37:43.305512Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 177.501µs
+12月 27 09:37:43.306114 elden phosh[50100]: 2026-12-27T01:37:43.306101Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.H1X403"
+12月 27 09:37:43.306114 elden phosh[50100]: 2026-12-27T01:37:43.306108Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.306285 elden phosh[50100]: 2026-12-27T01:37:43.306275Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.306285 elden phosh[50100]: 2026-12-27T01:37:43.306282Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.307009 elden phosh[50100]: 2026-12-27T01:37:43.306924Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.307213 elden phosh[50100]: 2026-12-27T01:37:43.307186Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 254.689µs
+12月 27 09:37:43.307779 elden phosh[50100]: Failed to send locked hint: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+12月 27 09:37:43.307839 elden phosh[50100]: toplevel_handle 0xab8950a541f0: has state 2
+12月 27 09:37:43.307925 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:43.311341 elden phosh[50100]: screencopy_handle_buffer: width 1244 height 848 stride 4976
+12月 27 09:37:43.439492 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:43.439500 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 178, height = 258
+12月 27 09:37:43.637099 elden phosh[50100]: change_notify: /org/gnome/settings-daemon/peripherals/touchscreen/orientation-lock
+12月 27 09:37:43.637362 elden phosh[50100]: Claiming accelerometer: 1
+12月 27 09:37:43.637413 elden phosh[50100]: Orientation locked: 0
+12月 27 09:37:43.637979 elden phosh[50100]: 0xab895012d2f0: Querying for request mode
+12月 27 09:37:43.637983 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:43.637989 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.638198 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:43.638202 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:43.638231 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 357
+12月 27 09:37:43.638235 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.638271 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:43.638275 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:43.639483 elden phosh[50100]: 2026-12-27T01:37:43.639415Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.JHUB13"
+12月 27 09:37:43.639483 elden phosh[50100]: 2026-12-27T01:37:43.639432Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.638352 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 341
+12月 27 09:37:43.638356 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.639608 elden phosh[50100]: 2026-12-27T01:37:43.639568Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.639608 elden phosh[50100]: 2026-12-27T01:37:43.639578Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.638360 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:43.638364 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:43.638402 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:43.638406 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.638410 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:43.638413 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:43.638420 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:43.638424 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 113        y = 80        width = 341        height = 178
+12月 27 09:37:43.638428 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:43.638432 elden phosh[50100]: 0xab895012d2f0: cols = 2        rows = 4
+12月 27 09:37:43.638435 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 341        revealer height = 0        child width = 167        child height = 40
+12月 27 09:37:43.638498 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:43.638502 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 178, height = 258
+12月 27 09:37:43.640934 elden phosh[50100]: 2026-12-27T01:37:43.640919Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.642263 elden phosh[50100]: 2026-12-27T01:37:43.641443Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 508.285µs
+12月 27 09:37:43.642263 elden phosh[50100]: 2026-12-27T01:37:43.642220Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.HWTB13"
+12月 27 09:37:43.642263 elden phosh[50100]: 2026-12-27T01:37:43.642226Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.642373 elden phosh[50100]: 2026-12-27T01:37:43.642313Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.642373 elden phosh[50100]: 2026-12-27T01:37:43.642319Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.643166 elden phosh[50100]: 2026-12-27T01:37:43.643132Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.643776 elden phosh[50100]: 2026-12-27T01:37:43.643759Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 595.109µs
+12月 27 09:37:43.645014 elden phosh[50100]: 2026-12-27T01:37:43.644992Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.VAYB13"
+12月 27 09:37:43.645014 elden phosh[50100]: 2026-12-27T01:37:43.645005Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.645237 elden phosh[50100]: 2026-12-27T01:37:43.645227Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.645237 elden phosh[50100]: 2026-12-27T01:37:43.645237Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.646120 elden phosh[50100]: 2026-12-27T01:37:43.646107Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.646358 elden phosh[50100]: 2026-12-27T01:37:43.646347Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 226.929µs
+12月 27 09:37:43.759073 elden phosh[50100]: Claimed accelerometer
+12月 27 09:37:43.759084 elden phosh[50100]: Orientation changed: normal
+12月 27 09:37:43.759089 elden phosh[50100]: Rotating DSI-1 to 0
+12月 27 09:37:43.759093 elden phosh[50100]: Output orientation of DSI-1 changed, adjusting layout: dx: -355, dy: 355
+12月 27 09:37:43.759102 elden phosh[50100]: Adding enabled head DSI-1 to configuration
+12月 27 09:37:43.764354 elden phosh[50100]: handle geometry output 0xab894f4f8450, position 0 0, size 118x190, subpixel layout 0, transform 0
+12月 27 09:37:43.764398 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (595x595)
+12月 27 09:37:43.764404 elden phosh[50100]: top-panel configured: 595x595
+12月 27 09:37:43.764494 elden phosh[50100]: Configured 'phosh home' (0xab894fe65cd0) (595x918)
+12月 27 09:37:43.765243 elden phosh[50100]: Configured 'phosh top-panel background' (0xab894fc20dd0) (595x950)
+12月 27 09:37:43.765266 elden phosh[50100]: Configured 'phosh background' (0xab89503604f0) (595x950)
+12月 27 09:37:43.765273 elden phosh[50100]: Updating Background 0xab89503604f0
+12月 27 09:37:43.765294 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg, fixed: 1
+12月 27 09:37:43.765329 elden phosh[50100]: Background cache miss for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg
+12月 27 09:37:43.765389 elden phosh[50100]: Configured 'phosh background' (0xab89506faab0) (595x950)
+12月 27 09:37:43.765395 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:43.765399 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg, fixed: 1
+12月 27 09:37:43.765409 elden phosh[50100]: Background cache miss for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg
+12月 27 09:37:43.765503 elden phosh[50100]: Head 0xab894f4cf440 has transform 0
+12月 27 09:37:43.765509 elden phosh[50100]: Got zwlr_output_manager serial 44
+12月 27 09:37:43.765582 elden phosh[50100]: Monitor 0xab894f4f8450: Logical pos: 0,0
+12月 27 09:37:43.765589 elden phosh[50100]: Monitor 0xab894f4f8450: Logical size: 595x950
+12月 27 09:37:43.765593 elden phosh[50100]: New output configuration 0xab89506bc5d0 applied
+12月 27 09:37:43.765605 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:43.765615 elden phosh[50100]: Monitor 0xab894f4f8450 (DSI-1) configured, scale 3.200000
+12月 27 09:37:43.765618 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:43.765621 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg, fixed: 1
+12月 27 09:37:43.765631 elden phosh[50100]: Background cache miss for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg
+12月 27 09:37:43.769099 elden phosh[50100]: 2026-12-27T01:37:43.767797Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.VPXE13"
+12月 27 09:37:43.769099 elden phosh[50100]: 2026-12-27T01:37:43.767820Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.769099 elden phosh[50100]: 2026-12-27T01:37:43.768174Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.PDXE13"
+12月 27 09:37:43.769099 elden phosh[50100]: 2026-12-27T01:37:43.768180Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.769099 elden phosh[50100]: 2026-12-27T01:37:43.768652Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.VGVE13"
+12月 27 09:37:43.769099 elden phosh[50100]: 2026-12-27T01:37:43.768659Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:43.770414 elden phosh[50100]: 2026-12-27T01:37:43.770402Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.770414 elden phosh[50100]: 2026-12-27T01:37:43.770412Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.770703 elden phosh[50100]: 2026-12-27T01:37:43.770691Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.770703 elden phosh[50100]: 2026-12-27T01:37:43.770699Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.770928 elden phosh[50100]: 2026-12-27T01:37:43.770918Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:43.770928 elden phosh[50100]: 2026-12-27T01:37:43.770924Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:43.774795 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 420
+12月 27 09:37:43.774805 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.774810 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:43.774811 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:43.788837 elden phosh[50100]: top-panel: 595x595 margin: -563
+12月 27 09:37:43.788845 elden phosh[50100]: Drag Handle: 305
+12月 27 09:37:43.788863 elden phosh[50100]: home: 595x918, margin: -903
+12月 27 09:37:43.788876 elden phosh[50100]: Drag Handle: 255
+12月 27 09:37:43.788992 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 534
+12月 27 09:37:43.788997 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:43.789000 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:43.789003 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:43.793108 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:43.793115 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 12        y = 80        width = 534        height = 132
+12月 27 09:37:43.793118 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:43.793121 elden phosh[50100]: 0xab895012d2f0: cols = 3        rows = 3
+12月 27 09:37:43.793123 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 534        revealer height = 0        child width = 174        child height = 40
+12月 27 09:37:43.794171 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:43.794177 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 132, height = 212
+12月 27 09:37:43.794182 elden phosh[50100]: Drag Handle: 351
+12月 27 09:37:43.794223 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 320, y = 59, width = 266, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:43.794227 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 191 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 511
+12月 27 09:37:43.794229 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:43.794231 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 511, width = 0
+12月 27 09:37:43.794234 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 511, width = 0
+12月 27 09:37:43.794239 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 511, width = 16
+12月 27 09:37:43.794244 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 535, width = 0
+12月 27 09:37:43.794248 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 535, width = 0
+12月 27 09:37:43.794252 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 535, width = 51
+12月 27 09:37:43.794257 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:43.813642 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:43.813698 elden phosh[50100]: Requesting a 1024x1556 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:43.838051 elden phosh[50100]: 2026-12-27T01:37:43.838015Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.853936 elden phosh[50100]: 2026-12-27T01:37:43.853906Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 15.852292ms
+12月 27 09:37:43.897699 elden phosh[50100]: 2026-12-27T01:37:43.897650Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.898953 elden phosh[50100]: 2026-12-27T01:37:43.898929Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:43.911807 elden phosh[50100]: 2026-12-27T01:37:43.911785Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 12.835762ms
+12月 27 09:37:43.912515 elden phosh[50100]: 2026-12-27T01:37:43.912489Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 14.814316ms
+12月 27 09:37:43.915631 elden phosh[50100]: Background load took 0.15s
+12月 27 09:37:43.916129 elden phosh[50100]: Background load took 0.15s
+12月 27 09:37:43.919706 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:43.958031 elden phosh[50100]: Scaling background 0xab89503604f0 to 595x950, scale 4
+12月 27 09:37:44.330706 elden phosh[50100]: Setting mode: 2
+12月 27 09:37:44.330722 elden phosh[50100]: Rotation manager mode: 2, has-builtin: 1
+12月 27 09:37:44.330726 elden phosh[50100]: Portrait: 1, width: 1904, height: 3040
+12月 27 09:37:44.354458 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:44.354467 elden phosh[50100]: Scaling background 0xab89506faab0 to 595x903, scale 4
+12月 27 09:37:44.477096 elden phosh[50100]: Failed to load background image: 操作被取消
+12月 27 09:37:44.477150 elden phosh[50100]: DBus call CloseNotification 1
+12月 27 09:37:44.477597 elden phosh[50100]: Notification list empty, ending feedback
+12月 27 09:37:44.478286 elden phosh[50100]: Notification list empty: 1
+12月 27 09:37:44.478484 elden phosh[50100]: Feedback profile set to: 'full', icon 'notification-full-symbolic'
+12月 27 09:37:44.478553 elden phosh[50100]: Emitting NotificationClosed: 1, 3
+12月 27 09:37:44.531944 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (595x950)
+12月 27 09:37:44.531950 elden phosh[50100]: top-panel configured: 595x950
+12月 27 09:37:44.531969 elden phosh[50100]: screencopy_handle_buffer: width 1024 height 697 stride 4096
+12月 27 09:37:44.532078 elden phosh[50100]: DragSurface 0xab894fe65cd0: state, 3
+12月 27 09:37:44.532201 elden phosh[50100]: Requesting a 1024x1556 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:44.532590 elden phosh[50100]: Drag Handle: 432
+12月 27 09:37:44.534456 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:44.571284 elden phosh[50100]: 0xab895012d2f0: Querying for request mode
+12月 27 09:37:44.571290 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:44.571295 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:44.571498 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:44.571504 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:44.571533 elden phosh[50100]: 0xab89501d39c0: Querying for request mode
+12月 27 09:37:44.571536 elden phosh[50100]: 0xab89501d39c0: Returning minimum width = 0, natural width = 0
+12月 27 09:37:44.571548 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 420
+12月 27 09:37:44.571551 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:44.571607 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:44.571613 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:44.571633 elden phosh[50100]: 0xab89501d39c0: Querying for height
+12月 27 09:37:44.571643 elden phosh[50100]: 0xab89501d39c0: Returning minimum height = 17, natural height = 17
+12月 27 09:37:44.620325 elden phosh[50100]: top-panel: 595x950 margin: -918
+12月 27 09:37:44.620339 elden phosh[50100]: Drag Handle: 706
+12月 27 09:37:44.620616 elden phosh[50100]: screencopy_handle_buffer: width 1024 height 697 stride 4096
+12月 27 09:37:44.620808 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 534
+12月 27 09:37:44.620817 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:44.620823 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:44.620826 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:44.620894 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:44.620899 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 12        y = 80        width = 534        height = 132
+12月 27 09:37:44.620905 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:44.620908 elden phosh[50100]: 0xab895012d2f0: cols = 3        rows = 3
+12月 27 09:37:44.620910 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 534        revealer height = 0        child width = 174        child height = 40
+12月 27 09:37:44.621137 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:44.621142 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 132, height = 212
+12月 27 09:37:44.621214 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 320, y = 264, width = 266, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:44.621237 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 191 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 511
+12月 27 09:37:44.621241 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:44.621243 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 511, width = 0
+12月 27 09:37:44.621250 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 511, width = 0
+12月 27 09:37:44.621258 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 511, width = 16
+12月 27 09:37:44.621269 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 535, width = 0
+12月 27 09:37:44.621276 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 535, width = 0
+12月 27 09:37:44.621283 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 535, width = 51
+12月 27 09:37:44.621295 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:44.647850 elden phosh[50100]: 2026-12-27T01:37:44.647769Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.U1NB13"
+12月 27 09:37:44.647850 elden phosh[50100]: 2026-12-27T01:37:44.647785Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.647963 elden phosh[50100]: 2026-12-27T01:37:44.647916Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.647963 elden phosh[50100]: 2026-12-27T01:37:44.647924Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.650160 elden phosh[50100]: 2026-12-27T01:37:44.649509Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.650913 elden phosh[50100]: 2026-12-27T01:37:44.650865Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 1.244227ms
+12月 27 09:37:44.651978 elden phosh[50100]: 2026-12-27T01:37:44.651956Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.P4QB13"
+12月 27 09:37:44.651978 elden phosh[50100]: 2026-12-27T01:37:44.651972Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.652082 elden phosh[50100]: 2026-12-27T01:37:44.652072Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.652082 elden phosh[50100]: 2026-12-27T01:37:44.652081Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.653197 elden phosh[50100]: 2026-12-27T01:37:44.653185Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.653478 elden phosh[50100]: 2026-12-27T01:37:44.653460Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 264.95µs
+12月 27 09:37:44.654425 elden phosh[50100]: 2026-12-27T01:37:44.654416Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.5BPB13"
+12月 27 09:37:44.654425 elden phosh[50100]: 2026-12-27T01:37:44.654423Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.654655 elden phosh[50100]: 2026-12-27T01:37:44.654645Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.654655 elden phosh[50100]: 2026-12-27T01:37:44.654653Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.655645 elden phosh[50100]: 2026-12-27T01:37:44.655626Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.655924 elden phosh[50100]: 2026-12-27T01:37:44.655910Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 270.054µs
+12月 27 09:37:44.656620 elden phosh[50100]: 2026-12-27T01:37:44.656610Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.5BXC13"
+12月 27 09:37:44.656620 elden phosh[50100]: 2026-12-27T01:37:44.656618Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.656684 elden phosh[50100]: 2026-12-27T01:37:44.656676Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.656684 elden phosh[50100]: 2026-12-27T01:37:44.656683Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.657156 elden phosh[50100]: 2026-12-27T01:37:44.657145Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.657395 elden phosh[50100]: 2026-12-27T01:37:44.657386Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 232.033µs
+12月 27 09:37:44.657743 elden phosh[50100]: 2026-12-27T01:37:44.657735Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.KWUC13"
+12月 27 09:37:44.657743 elden phosh[50100]: 2026-12-27T01:37:44.657741Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.657800 elden phosh[50100]: 2026-12-27T01:37:44.657793Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.657800 elden phosh[50100]: 2026-12-27T01:37:44.657799Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.658230 elden phosh[50100]: 2026-12-27T01:37:44.658217Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.658469 elden phosh[50100]: 2026-12-27T01:37:44.658439Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 210.782µs
+12月 27 09:37:44.659178 elden phosh[50100]: 2026-12-27T01:37:44.659161Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.6GVC13"
+12月 27 09:37:44.659178 elden phosh[50100]: 2026-12-27T01:37:44.659173Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.659425 elden phosh[50100]: 2026-12-27T01:37:44.659412Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.659425 elden phosh[50100]: 2026-12-27T01:37:44.659423Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.660227 elden phosh[50100]: 2026-12-27T01:37:44.660217Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.660460 elden phosh[50100]: 2026-12-27T01:37:44.660451Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 226.512µs
+12月 27 09:37:44.662948 elden phosh[50100]: 2026-12-27T01:37:44.662907Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.U0YC13"
+12月 27 09:37:44.662948 elden phosh[50100]: 2026-12-27T01:37:44.662945Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.663152 elden phosh[50100]: 2026-12-27T01:37:44.663144Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.663152 elden phosh[50100]: 2026-12-27T01:37:44.663151Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.664065 elden phosh[50100]: 2026-12-27T01:37:44.664042Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.664805 elden phosh[50100]: 2026-12-27T01:37:44.664789Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 726.255µs
+12月 27 09:37:44.665393 elden phosh[50100]: 2026-12-27T01:37:44.665385Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.8LQC13"
+12月 27 09:37:44.665393 elden phosh[50100]: 2026-12-27T01:37:44.665391Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.665633 elden phosh[50100]: 2026-12-27T01:37:44.665619Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.665633 elden phosh[50100]: 2026-12-27T01:37:44.665631Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.666166 elden phosh[50100]: 2026-12-27T01:37:44.666157Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.666449 elden phosh[50100]: 2026-12-27T01:37:44.666413Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 248.647µs
+12月 27 09:37:44.666963 elden phosh[50100]: 2026-12-27T01:37:44.666952Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.0FPC13"
+12月 27 09:37:44.666963 elden phosh[50100]: 2026-12-27T01:37:44.666958Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:44.667171 elden phosh[50100]: 2026-12-27T01:37:44.667162Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:44.667171 elden phosh[50100]: 2026-12-27T01:37:44.667169Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:44.667815 elden phosh[50100]: 2026-12-27T01:37:44.667804Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:44.668280 elden phosh[50100]: 2026-12-27T01:37:44.668271Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 457.503µs
+12月 27 09:37:44.681934 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:44.681941 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 132, height = 212
+12月 27 09:37:44.689572 elden phosh[50100]: DragSurface 0xab89500cf230: state, 3
+12月 27 09:37:44.689587 elden phosh[50100]: on_drag_state_changed: state: 0, visible: arrow
+12月 27 09:37:44.741331 elden phosh[50100]: DragSurface 0xab894fe65cd0: state, 0
+12月 27 09:37:44.741389 elden phosh[50100]: Drag Handle: 432
+12月 27 09:37:44.747467 elden phosh[50100]: 0xab89501d39c0: Querying for request mode
+12月 27 09:37:44.747475 elden phosh[50100]: 0xab89501d39c0: Returning minimum width = 0, natural width = 0
+12月 27 09:37:44.747520 elden phosh[50100]: 0xab89501d39c0: Querying for height
+12月 27 09:37:44.747555 elden phosh[50100]: 0xab89501d39c0: Returning minimum height = 17, natural height = 17
+12月 27 09:37:44.747735 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 320, y = 264, width = 266, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:44.747756 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 191 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 511
+12月 27 09:37:44.747759 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:44.747762 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 511, width = 0
+12月 27 09:37:44.747766 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 511, width = 0
+12月 27 09:37:44.747771 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 511, width = 16
+12月 27 09:37:44.747781 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 535, width = 0
+12月 27 09:37:44.747786 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 535, width = 0
+12月 27 09:37:44.747790 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 535, width = 51
+12月 27 09:37:44.747805 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:44.919299 elden phosh[50100]: DragSurface 0xab89500cf230: state, 0
+12月 27 09:37:44.919313 elden phosh[50100]: on_drag_state_changed: state: 0, visible: top-bar
+12月 27 09:37:44.921497 elden phosh[50100]: 0xab89501d39c0: Querying for request mode
+12月 27 09:37:44.921506 elden phosh[50100]: 0xab89501d39c0: Returning minimum width = 0, natural width = 0
+12月 27 09:37:44.921518 elden phosh[50100]: 0xab89501d39c0: Querying for height
+12月 27 09:37:44.921531 elden phosh[50100]: 0xab89501d39c0: Returning minimum height = 17, natural height = 17
+12月 27 09:37:44.921617 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 320, y = 264, width = 266, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:44.921628 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 215 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 535
+12月 27 09:37:44.921632 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:44.921635 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 535, width = 0
+12月 27 09:37:44.921644 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 535, width = 0
+12月 27 09:37:44.921650 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 535, width = 0
+12月 27 09:37:44.921657 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 535, width = 0
+12月 27 09:37:44.921660 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 535, width = 0
+12月 27 09:37:44.921664 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 535, width = 51
+12月 27 09:37:44.921667 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:45.509189 elden phosh[50100]: handle geometry output 0xab894f4f8450, position 0 0, size 118x190, subpixel layout 0, transform 3
+12月 27 09:37:45.509225 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (950x950)
+12月 27 09:37:45.509231 elden phosh[50100]: top-panel configured: 950x950
+12月 27 09:37:45.509254 elden phosh[50100]: Configured 'phosh home' (0xab894fe65cd0) (950x563)
+12月 27 09:37:45.509266 elden phosh[50100]: Configured 'phosh top-panel background' (0xab894fc20dd0) (950x595)
+12月 27 09:37:45.509275 elden phosh[50100]: Configured 'phosh background' (0xab89503604f0) (950x595)
+12月 27 09:37:45.509280 elden phosh[50100]: Updating Background 0xab89503604f0
+12月 27 09:37:45.509291 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg, fixed: 1
+12月 27 09:37:45.509308 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg
+12月 27 09:37:45.509321 elden phosh[50100]: Configured 'phosh background' (0xab89506faab0) (950x595)
+12月 27 09:37:45.509323 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:45.509327 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg, fixed: 1
+12月 27 09:37:45.509333 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg
+12月 27 09:37:45.509338 elden phosh[50100]: Head 0xab894f4cf440 has transform 3
+12月 27 09:37:45.509342 elden phosh[50100]: Got zwlr_output_manager serial 55
+12月 27 09:37:45.509382 elden phosh[50100]: Monitor 0xab894f4f8450: Logical pos: 0,0
+12月 27 09:37:45.509385 elden phosh[50100]: Monitor 0xab894f4f8450: Logical size: 950x595
+12月 27 09:37:45.509392 elden phosh[50100]: Rotation-manager transform 3
+12月 27 09:37:45.509398 elden phosh[50100]: Portrait: 0, width: 1904, height: 3040
+12月 27 09:37:45.509467 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:45.509476 elden phosh[50100]: Monitor 0xab894f4f8450 (DSI-1) configured, scale 3.200000
+12月 27 09:37:45.509479 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:45.509485 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg, fixed: 1
+12月 27 09:37:45.509492 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg
+12月 27 09:37:45.509565 elden phosh[50100]: Scaling background 0xab89503604f0 to 950x595, scale 4
+12月 27 09:37:45.620939 elden phosh[50100]: Failed to load background image: 操作被取消
+12月 27 09:37:45.620959 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:45.620963 elden phosh[50100]: Scaling background 0xab89506faab0 to 950x548, scale 4
+12月 27 09:37:45.669399 elden phosh[50100]: 0xab895012d2f0: Querying for request mode
+12月 27 09:37:45.669405 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:45.669408 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:45.669603 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:45.669605 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:45.669620 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 420
+12月 27 09:37:45.669622 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:45.669657 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:45.669659 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:45.674338 elden phosh[50100]: top-panel: 950x950 margin: -918
+12月 27 09:37:45.674344 elden phosh[50100]: Drag Handle: 706
+12月 27 09:37:45.674358 elden phosh[50100]: home: 950x563, margin: -548
+12月 27 09:37:45.674369 elden phosh[50100]: Drag Handle: 432
+12月 27 09:37:45.674461 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 687
+12月 27 09:37:45.674463 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:45.674466 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:45.674469 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:45.674547 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:45.674550 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 113        y = 80        width = 687        height = 132
+12月 27 09:37:45.674553 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:45.674555 elden phosh[50100]: 0xab895012d2f0: cols = 3        rows = 3
+12月 27 09:37:45.674557 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 687        revealer height = 0        child width = 225        child height = 40
+12月 27 09:37:45.674696 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:45.674699 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 132, height = 212
+12月 27 09:37:45.674714 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 497, y = 264, width = 444, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:45.674718 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 393 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 890
+12月 27 09:37:45.674721 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:45.674723 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 890, width = 0
+12月 27 09:37:45.674727 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 890, width = 0
+12月 27 09:37:45.674731 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 890, width = 0
+12月 27 09:37:45.674734 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 890, width = 0
+12月 27 09:37:45.674738 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 890, width = 0
+12月 27 09:37:45.674741 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 890, width = 51
+12月 27 09:37:45.674745 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:45.704955 elden phosh[50100]: 2026-12-27T01:37:45.704894Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.838C13"
+12月 27 09:37:45.704955 elden phosh[50100]: 2026-12-27T01:37:45.704912Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:45.705069 elden phosh[50100]: 2026-12-27T01:37:45.705014Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:45.705069 elden phosh[50100]: 2026-12-27T01:37:45.705022Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:45.706189 elden phosh[50100]: 2026-12-27T01:37:45.706172Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:45.706469 elden phosh[50100]: 2026-12-27T01:37:45.706450Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 266.043µs
+12月 27 09:37:45.707991 elden phosh[50100]: 2026-12-27T01:37:45.707940Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.TB8C13"
+12月 27 09:37:45.707991 elden phosh[50100]: 2026-12-27T01:37:45.707954Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:45.708108 elden phosh[50100]: 2026-12-27T01:37:45.708076Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:45.708108 elden phosh[50100]: 2026-12-27T01:37:45.708084Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:45.709382 elden phosh[50100]: 2026-12-27T01:37:45.709333Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:45.710257 elden phosh[50100]: 2026-12-27T01:37:45.710234Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 853.131µs
+12月 27 09:37:45.711053 elden phosh[50100]: 2026-12-27T01:37:45.710937Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.SVAD13"
+12月 27 09:37:45.711053 elden phosh[50100]: 2026-12-27T01:37:45.710960Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:45.711188 elden phosh[50100]: 2026-12-27T01:37:45.711182Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:45.711203 elden phosh[50100]: 2026-12-27T01:37:45.711191Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:45.712110 elden phosh[50100]: 2026-12-27T01:37:45.712101Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:45.712309 elden phosh[50100]: 2026-12-27T01:37:45.712299Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 190.054µs
+12月 27 09:37:45.716644 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:45.716699 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:45.840105 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:45.918155 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (950x595)
+12月 27 09:37:45.918163 elden phosh[50100]: top-panel configured: 950x595
+12月 27 09:37:45.918207 elden phosh[50100]: screencopy_handle_buffer: width 1244 height 848 stride 4976
+12月 27 09:37:45.923883 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 357
+12月 27 09:37:45.923889 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:45.923894 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:45.923897 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:45.925683 elden phosh[50100]: top-panel: 950x595 margin: -563
+12月 27 09:37:45.925697 elden phosh[50100]: Drag Handle: 351
+12月 27 09:37:45.925770 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 341
+12月 27 09:37:45.925776 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:45.925780 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:45.925783 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:45.925823 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:45.925826 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:45.925829 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:45.925832 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:45.928720 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:45.928729 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 113        y = 80        width = 341        height = 178
+12月 27 09:37:45.928735 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:45.928739 elden phosh[50100]: 0xab895012d2f0: cols = 2        rows = 4
+12月 27 09:37:45.928742 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 341        revealer height = 0        child width = 167        child height = 40
+12月 27 09:37:45.929323 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:45.929334 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 178, height = 258
+12月 27 09:37:45.929343 elden phosh[50100]: Drag Handle: 305
+12月 27 09:37:45.929417 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 497, y = 118, width = 444, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:45.929426 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 393 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 890
+12月 27 09:37:45.929429 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:45.929432 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 890, width = 0
+12月 27 09:37:45.929440 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 890, width = 0
+12月 27 09:37:45.929448 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 890, width = 0
+12月 27 09:37:45.929455 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 890, width = 0
+12月 27 09:37:45.929464 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 890, width = 0
+12月 27 09:37:45.929470 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 890, width = 51
+12月 27 09:37:45.929478 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:48.053011 elden phosh[50100]: Strength changed: 68
+12月 27 09:37:48.053023 elden phosh[50100]: NM Wi-Fi enabled: 1, present: 1
+12月 27 09:37:52.672067 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:52.672155 elden phosh[50100]: screencopy_handle_buffer: width 1244 height 848 stride 4976
+12月 27 09:37:52.994420 elden phosh[50100]: Got toplevel 0xab894f4cb5f0
+12月 27 09:37:52.994429 elden phosh[50100]: 0xffdbe802d450: Got title 'P1 fixture app (fullscreen)'
+12月 27 09:37:52.994435 elden phosh[50100]: 0xffdbe802d450: Got app_id 'io.elden.P1FullscreenTest'
+12月 27 09:37:52.994446 elden phosh[50100]: toplevel_handle 0xab894f4cb5f0: has state 2
+12月 27 09:37:52.994450 elden phosh[50100]: toplevel_handle 0xab894f4cb5f0: has state 2
+12月 27 09:37:52.994453 elden phosh[50100]: toplevel_handle 0xab894f4cb5f0: has state 3
+12月 27 09:37:52.994477 elden phosh[50100]: Could not find application for app-id 'io.elden.P1FullscreenTest'
+12月 27 09:37:52.994484 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:52.994486 elden phosh[50100]: Building activator for 'io.elden.P1FullscreenTest' (P1 fixture app (fullscreen))
+12月 27 09:37:52.994488 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:52.994985 elden phosh[50100]: Could not find application for app-id 'io.elden.P1FullscreenTest'
+12月 27 09:37:52.995603 elden phosh[50100]: Rotation suggestion inhibited: 1 (landscape: 1)
+12月 27 09:37:52.995611 elden phosh[50100]: Claiming accelerometer: 0
+12月 27 09:37:52.995666 elden phosh[50100]: Could not find application for app-id 'io.elden.P1FullscreenTest'
+12月 27 09:37:52.995680 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:52.996220 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:52.996249 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab894f4cb5f0 [P1 fixture app (fullscreen)]
+12月 27 09:37:53.003511 elden phosh[50100]: screencopy_handle_buffer: width 1244 height 848 stride 4976
+12月 27 09:37:53.003624 elden phosh[50100]: Released accelerometer
+12月 27 09:37:53.009125 elden phosh[50100]: screencopy_handle_buffer: width 950 height 595 stride 3800
+12月 27 09:37:53.028827 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:53.794912 elden phosh[50100]: 2026-12-27T01:37:53.794804Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.DLRF13"
+12月 27 09:37:53.794912 elden phosh[50100]: 2026-12-27T01:37:53.794859Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:53.795314 elden phosh[50100]: 2026-12-27T01:37:53.795028Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:53.795314 elden phosh[50100]: 2026-12-27T01:37:53.795045Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:53.797954 elden phosh[50100]: 2026-12-27T01:37:53.797930Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:53.799111 elden phosh[50100]: 2026-12-27T01:37:53.799068Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 1.120892ms
+12月 27 09:37:53.812683 elden phosh[50100]: 2026-12-27T01:37:53.812652Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.496E13"
+12月 27 09:37:53.812683 elden phosh[50100]: 2026-12-27T01:37:53.812673Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:53.812939 elden phosh[50100]: 2026-12-27T01:37:53.812882Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:53.812939 elden phosh[50100]: 2026-12-27T01:37:53.812903Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:53.813983 elden phosh[50100]: 2026-12-27T01:37:53.813939Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:53.814196 elden phosh[50100]: 2026-12-27T01:37:53.814184Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 236.408µs
+12月 27 09:37:53.814944 elden phosh[50100]: 2026-12-27T01:37:53.814926Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.EI5E13"
+12月 27 09:37:53.814944 elden phosh[50100]: 2026-12-27T01:37:53.814942Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:53.815043 elden phosh[50100]: 2026-12-27T01:37:53.815035Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:53.815070 elden phosh[50100]: 2026-12-27T01:37:53.815042Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:53.815960 elden phosh[50100]: 2026-12-27T01:37:53.815936Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:53.816346 elden phosh[50100]: 2026-12-27T01:37:53.816326Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 368.283µs
+12月 27 09:37:53.817333 elden phosh[50100]: 2026-12-27T01:37:53.817315Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.W49E13"
+12月 27 09:37:53.817333 elden phosh[50100]: 2026-12-27T01:37:53.817330Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:37:53.817511 elden phosh[50100]: 2026-12-27T01:37:53.817501Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:37:53.817511 elden phosh[50100]: 2026-12-27T01:37:53.817511Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:37:53.818254 elden phosh[50100]: 2026-12-27T01:37:53.818243Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:37:53.818487 elden phosh[50100]: 2026-12-27T01:37:53.818477Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 225.262µs
+12月 27 09:37:55.788071 elden phosh[50100]: handle geometry output 0xab894f4f8450, position 0 0, size 118x190, subpixel layout 0, transform 0
+12月 27 09:37:55.788107 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (595x595)
+12月 27 09:37:55.788112 elden phosh[50100]: top-panel configured: 595x595
+12月 27 09:37:55.788161 elden phosh[50100]: Configured 'phosh home' (0xab894fe65cd0) (595x918)
+12月 27 09:37:55.788171 elden phosh[50100]: Configured 'phosh top-panel background' (0xab894fc20dd0) (595x950)
+12月 27 09:37:55.788179 elden phosh[50100]: Configured 'phosh background' (0xab89503604f0) (595x950)
+12月 27 09:37:55.788183 elden phosh[50100]: Updating Background 0xab89503604f0
+12月 27 09:37:55.788193 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg, fixed: 1
+12月 27 09:37:55.788210 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg
+12月 27 09:37:55.788220 elden phosh[50100]: Configured 'phosh background' (0xab89506faab0) (595x950)
+12月 27 09:37:55.788222 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:55.788225 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg, fixed: 1
+12月 27 09:37:55.788231 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg
+12月 27 09:37:55.788236 elden phosh[50100]: Head 0xab894f4cf440 has transform 0
+12月 27 09:37:55.788239 elden phosh[50100]: Got zwlr_output_manager serial 71
+12月 27 09:37:55.788279 elden phosh[50100]: Monitor 0xab894f4f8450: Logical pos: 0,0
+12月 27 09:37:55.788282 elden phosh[50100]: Monitor 0xab894f4f8450: Logical size: 595x950
+12月 27 09:37:55.788287 elden phosh[50100]: Rotation-manager transform 0
+12月 27 09:37:55.788293 elden phosh[50100]: Portrait: 1, width: 1904, height: 3040
+12月 27 09:37:55.788335 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:55.788341 elden phosh[50100]: Rotation suggestion inhibited: 0 (landscape: 0)
+12月 27 09:37:55.788346 elden phosh[50100]: Claiming accelerometer: 1
+12月 27 09:37:55.788371 elden phosh[50100]: Monitor 0xab894f4f8450 (DSI-1) configured, scale 3.200000
+12月 27 09:37:55.788373 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:55.788376 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg, fixed: 1
+12月 27 09:37:55.788381 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x1024.svg
+12月 27 09:37:55.788461 elden phosh[50100]: Scaling background 0xab89503604f0 to 595x950, scale 4
+12月 27 09:37:55.891544 elden phosh[50100]: Failed to load background image: 操作被取消
+12月 27 09:37:55.891556 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:55.891559 elden phosh[50100]: Scaling background 0xab89506faab0 to 595x903, scale 4
+12月 27 09:37:55.982940 elden phosh[50100]: Claimed accelerometer
+12月 27 09:37:55.987131 elden phosh[50100]: 0xab895012d2f0: Querying for request mode
+12月 27 09:37:55.987136 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:55.987139 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:55.987261 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:55.987264 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:55.987277 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 420
+12月 27 09:37:55.987279 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:55.987303 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:55.987305 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:55.991063 elden phosh[50100]: top-panel: 595x595 margin: -563
+12月 27 09:37:55.991069 elden phosh[50100]: Drag Handle: 305
+12月 27 09:37:55.991085 elden phosh[50100]: home: 595x918, margin: -903
+12月 27 09:37:55.991094 elden phosh[50100]: Drag Handle: 255
+12月 27 09:37:55.991188 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 534
+12月 27 09:37:55.991192 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:55.991195 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:55.991197 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:55.993001 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:55.993005 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 12        y = 80        width = 534        height = 132
+12月 27 09:37:55.993008 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:55.993010 elden phosh[50100]: 0xab895012d2f0: cols = 3        rows = 3
+12月 27 09:37:55.993012 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 534        revealer height = 0        child width = 174        child height = 40
+12月 27 09:37:55.993374 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:55.993379 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 132, height = 212
+12月 27 09:37:55.993382 elden phosh[50100]: Drag Handle: 351
+12月 27 09:37:55.993415 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 320, y = 87, width = 266, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:55.993419 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 215 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 535
+12月 27 09:37:55.993420 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:55.993422 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 535, width = 0
+12月 27 09:37:55.993426 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 535, width = 0
+12月 27 09:37:55.993430 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 535, width = 0
+12月 27 09:37:55.993433 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 535, width = 0
+12月 27 09:37:55.993437 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 535, width = 0
+12月 27 09:37:55.993441 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 535, width = 51
+12月 27 09:37:55.993444 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:56.007582 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:56.007633 elden phosh[50100]: Requesting a 1024x1556 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:56.007664 elden phosh[50100]: Requesting a 1024x1556 thumbnail for toplevel 0xab894f4cb5f0 [P1 fixture app (fullscreen)]
+12月 27 09:37:56.103212 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:56.171991 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (595x950)
+12月 27 09:37:56.171999 elden phosh[50100]: top-panel configured: 595x950
+12月 27 09:37:56.172014 elden phosh[50100]: screencopy_handle_buffer: width 1024 height 697 stride 4096
+12月 27 09:37:56.172042 elden phosh[50100]: screencopy_handle_buffer: width 595 height 950 stride 2380
+12月 27 09:37:56.172060 elden phosh[50100]: DragSurface 0xab894fe65cd0: state, 3
+12月 27 09:37:56.172078 elden phosh[50100]: Requesting a 1024x1556 thumbnail for toplevel 0xab894f4cb5f0 [P1 fixture app (fullscreen)]
+12月 27 09:37:56.172169 elden phosh[50100]: Drag Handle: 432
+12月 27 09:37:56.173850 elden phosh[50100]: 0xab89501d39c0: Querying for request mode
+12月 27 09:37:56.173855 elden phosh[50100]: 0xab89501d39c0: Returning minimum width = 0, natural width = 0
+12月 27 09:37:56.173869 elden phosh[50100]: 0xab89501d39c0: Querying for height
+12月 27 09:37:56.173876 elden phosh[50100]: 0xab89501d39c0: Returning minimum height = 17, natural height = 17
+12月 27 09:37:56.181751 elden phosh[50100]: top-panel: 595x950 margin: -918
+12月 27 09:37:56.181761 elden phosh[50100]: Drag Handle: 706
+12月 27 09:37:56.181867 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:56.181872 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 132, height = 212
+12月 27 09:37:56.181911 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 320, y = 264, width = 266, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:56.181923 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 215 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 535
+12月 27 09:37:56.181925 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:56.181927 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 535, width = 0
+12月 27 09:37:56.181932 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 535, width = 0
+12月 27 09:37:56.181936 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 535, width = 0
+12月 27 09:37:56.181940 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 535, width = 0
+12月 27 09:37:56.181943 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 535, width = 0
+12月 27 09:37:56.181947 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 535, width = 51
+12月 27 09:37:56.181955 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:56.201130 elden phosh[50100]: screencopy_handle_buffer: width 595 height 950 stride 2380
+12月 27 09:37:56.201681 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 0
+12月 27 09:37:56.221179 elden phosh[50100]: DragSurface 0xab89500cf230: state, 3
+12月 27 09:37:56.221185 elden phosh[50100]: on_drag_state_changed: state: 0, visible: arrow
+12月 27 09:37:56.387720 elden phosh[50100]: DragSurface 0xab894fe65cd0: state, 0
+12月 27 09:37:56.387781 elden phosh[50100]: Drag Handle: 432
+12月 27 09:37:56.390337 elden phosh[50100]: 0xab89501d39c0: Querying for request mode
+12月 27 09:37:56.390342 elden phosh[50100]: 0xab89501d39c0: Returning minimum width = 0, natural width = 0
+12月 27 09:37:56.390356 elden phosh[50100]: 0xab89501d39c0: Querying for height
+12月 27 09:37:56.390363 elden phosh[50100]: 0xab89501d39c0: Returning minimum height = 17, natural height = 17
+12月 27 09:37:56.390409 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 320, y = 264, width = 266, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:56.390416 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 215 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 535
+12月 27 09:37:56.390418 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:56.390420 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 535, width = 0
+12月 27 09:37:56.390422 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 535, width = 0
+12月 27 09:37:56.390424 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 535, width = 0
+12月 27 09:37:56.390426 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 535, width = 0
+12月 27 09:37:56.390428 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 535, width = 0
+12月 27 09:37:56.390430 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 535, width = 51
+12月 27 09:37:56.390439 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:56.435885 elden phosh[50100]: DragSurface 0xab89500cf230: state, 0
+12月 27 09:37:56.435894 elden phosh[50100]: on_drag_state_changed: state: 0, visible: top-bar
+12月 27 09:37:58.418355 elden phosh[50100]: handle geometry output 0xab894f4f8450, position 0 0, size 118x190, subpixel layout 0, transform 3
+12月 27 09:37:58.418398 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (950x950)
+12月 27 09:37:58.418403 elden phosh[50100]: top-panel configured: 950x950
+12月 27 09:37:58.418426 elden phosh[50100]: Configured 'phosh home' (0xab894fe65cd0) (950x563)
+12月 27 09:37:58.418439 elden phosh[50100]: Configured 'phosh top-panel background' (0xab894fc20dd0) (950x595)
+12月 27 09:37:58.418450 elden phosh[50100]: Configured 'phosh background' (0xab89503604f0) (950x595)
+12月 27 09:37:58.418455 elden phosh[50100]: Updating Background 0xab89503604f0
+12月 27 09:37:58.418465 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg, fixed: 1
+12月 27 09:37:58.418484 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg
+12月 27 09:37:58.418496 elden phosh[50100]: Configured 'phosh background' (0xab89506faab0) (950x595)
+12月 27 09:37:58.418499 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:58.418502 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg, fixed: 1
+12月 27 09:37:58.418508 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg
+12月 27 09:37:58.418513 elden phosh[50100]: Head 0xab894f4cf440 has transform 3
+12月 27 09:37:58.418517 elden phosh[50100]: Got zwlr_output_manager serial 83
+12月 27 09:37:58.418560 elden phosh[50100]: Monitor 0xab894f4f8450: Logical pos: 0,0
+12月 27 09:37:58.418564 elden phosh[50100]: Monitor 0xab894f4f8450: Logical size: 950x595
+12月 27 09:37:58.418570 elden phosh[50100]: Rotation-manager transform 3
+12月 27 09:37:58.418576 elden phosh[50100]: Portrait: 0, width: 1904, height: 3040
+12月 27 09:37:58.418656 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:58.418667 elden phosh[50100]: Rotation suggestion inhibited: 1 (landscape: 1)
+12月 27 09:37:58.418673 elden phosh[50100]: Claiming accelerometer: 0
+12月 27 09:37:58.419310 elden phosh[50100]: Monitor 0xab894f4f8450 (DSI-1) configured, scale 3.200000
+12月 27 09:37:58.419313 elden phosh[50100]: Updating Background 0xab89506faab0
+12月 27 09:37:58.419318 elden phosh[50100]: Background file: /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg, fixed: 1
+12月 27 09:37:58.419327 elden phosh[50100]: Background cache hit for /usr/share/desktop-base/emerald-theme/wallpaper/contents/images/1280x800.svg
+12月 27 09:37:58.419397 elden phosh[50100]: Scaling background 0xab89503604f0 to 950x595, scale 4
+12月 27 09:37:58.525588 elden phosh[50100]: Failed to load background image: 操作被取消
+12月 27 09:37:58.525599 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:58.525603 elden phosh[50100]: Scaling background 0xab89506faab0 to 950x548, scale 4
+12月 27 09:37:58.611472 elden phosh[50100]: Released accelerometer
+12月 27 09:37:58.611675 elden phosh[50100]: 0xab895012d2f0: Querying for request mode
+12月 27 09:37:58.611680 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:58.611689 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:58.611886 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:58.611890 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:58.611913 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 420
+12月 27 09:37:58.611915 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:58.611955 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:58.611959 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:58.617017 elden phosh[50100]: top-panel: 950x950 margin: -918
+12月 27 09:37:58.617024 elden phosh[50100]: Drag Handle: 706
+12月 27 09:37:58.617041 elden phosh[50100]: home: 950x563, margin: -548
+12月 27 09:37:58.617053 elden phosh[50100]: Drag Handle: 432
+12月 27 09:37:58.617156 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 687
+12月 27 09:37:58.617159 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:58.617162 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 3        rows = 3
+12月 27 09:37:58.617164 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 132        natural = 132
+12月 27 09:37:58.617249 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:58.617253 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 113        y = 80        width = 687        height = 132
+12月 27 09:37:58.617256 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:58.617258 elden phosh[50100]: 0xab895012d2f0: cols = 3        rows = 3
+12月 27 09:37:58.617260 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 687        revealer height = 0        child width = 225        child height = 40
+12月 27 09:37:58.617416 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:58.617420 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 132, height = 212
+12月 27 09:37:58.617436 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 497, y = 264, width = 444, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:58.617441 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 393 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 890
+12月 27 09:37:58.617442 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:58.617444 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 890, width = 0
+12月 27 09:37:58.617448 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 890, width = 0
+12月 27 09:37:58.617453 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 890, width = 0
+12月 27 09:37:58.617457 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 890, width = 0
+12月 27 09:37:58.617461 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 890, width = 0
+12月 27 09:37:58.617465 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 890, width = 51
+12月 27 09:37:58.617469 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:59.038815 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:59.038872 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:59.038919 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab894f4cb5f0 [P1 fixture app (fullscreen)]
+12月 27 09:37:59.627605 elden phosh[50100]: Primary monitor 0xab894f4f8450 scale is 3.200000, mode: 1904x3040, transform is 3
+12月 27 09:37:59.762363 elden phosh[50100]: Configured 'phosh top-panel' (0xab89500cf230) (950x595)
+12月 27 09:37:59.762371 elden phosh[50100]: top-panel configured: 950x595
+12月 27 09:37:59.762425 elden phosh[50100]: screencopy_handle_buffer: width 1244 height 848 stride 4976
+12月 27 09:37:59.762485 elden phosh[50100]: screencopy_handle_buffer: width 950 height 595 stride 3800
+12月 27 09:37:59.770015 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 357
+12月 27 09:37:59.770021 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:59.770026 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:59.770031 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:59.772767 elden phosh[50100]: top-panel: 950x595 margin: -563
+12月 27 09:37:59.772779 elden phosh[50100]: Drag Handle: 351
+12月 27 09:37:59.772860 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 341
+12月 27 09:37:59.772865 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:59.772870 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:37:59.772873 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:37:59.772924 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:37:59.772928 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:37:59.772932 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:37:59.772935 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:37:59.776588 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:37:59.776595 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 113        y = 80        width = 341        height = 178
+12月 27 09:37:59.776601 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:37:59.776605 elden phosh[50100]: 0xab895012d2f0: cols = 2        rows = 4
+12月 27 09:37:59.776609 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 341        revealer height = 0        child width = 167        child height = 40
+12月 27 09:37:59.777323 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:37:59.777333 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 178, height = 258
+12月 27 09:37:59.777339 elden phosh[50100]: Drag Handle: 305
+12月 27 09:37:59.777394 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 497, y = 118, width = 444, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:37:59.777400 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 393 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 890
+12月 27 09:37:59.777404 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:37:59.777408 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 890, width = 0
+12月 27 09:37:59.777415 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 890, width = 0
+12月 27 09:37:59.777423 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 890, width = 0
+12月 27 09:37:59.777431 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 890, width = 0
+12月 27 09:37:59.777439 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 890, width = 0
+12月 27 09:37:59.777446 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 890, width = 51
+12月 27 09:37:59.777454 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:37:59.806224 elden phosh[50100]: Rotation suggestion inhibited: 0 (landscape: 1)
+12月 27 09:37:59.806233 elden phosh[50100]: Claiming accelerometer: 1
+12月 27 09:37:59.806862 elden phosh[50100]: toplevel_handle 0xab8950a541f0: has state 2
+12月 27 09:37:59.806924 elden phosh[50100]: Requesting a 1468x848 thumbnail for toplevel 0xab8950a541f0 [Bettbox]
+12月 27 09:37:59.807049 elden phosh[50100]: screencopy failed! 0xab8950a889d0
+12月 27 09:37:59.817439 elden phosh[50100]: screencopy_handle_buffer: width 1244 height 848 stride 4976
+12月 27 09:37:59.930491 elden phosh[50100]: Claimed accelerometer
+12月 27 09:38:00.000310 elden phosh[50100]: clock_format: 24h
+12月 27 09:38:00.000324 elden phosh[50100]: show_weekday: FALSE
+12月 27 09:38:00.000329 elden phosh[50100]: show_full_date: FALSE
+12月 27 09:38:00.000334 elden phosh[50100]: show_seconds: FALSE
+12月 27 09:38:00.000349 elden phosh[50100]: format_string: %R
+12月 27 09:38:00.000358 elden phosh[50100]: no_enspace: %R
+12月 27 09:38:00.000367 elden phosh[50100]: replaced_format: 09:38
+12月 27 09:38:00.000373 elden phosh[50100]: is_utf8: TRUE
+12月 27 09:38:00.000378 elden phosh[50100]: ret: 09:38
+12月 27 09:38:00.000482 elden phosh[50100]: clock_format: 24h
+12月 27 09:38:00.000487 elden phosh[50100]: show_weekday: FALSE
+12月 27 09:38:00.000492 elden phosh[50100]: show_full_date: FALSE
+12月 27 09:38:00.000497 elden phosh[50100]: show_seconds: FALSE
+12月 27 09:38:00.000506 elden phosh[50100]: format_string: %R
+12月 27 09:38:00.000512 elden phosh[50100]: no_enspace: %R
+12月 27 09:38:00.000519 elden phosh[50100]: replaced_format: 09:38
+12月 27 09:38:00.000524 elden phosh[50100]: is_utf8: TRUE
+12月 27 09:38:00.000529 elden phosh[50100]: ret: 09:38
+12月 27 09:38:02.748586 elden phosh[50100]: 0xab895012d2f0: Querying for request mode
+12月 27 09:38:02.748593 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:38:02.748599 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:38:02.748909 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:38:02.748919 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:38:02.748957 elden phosh[50100]: 0xab89501d39c0: Querying for request mode
+12月 27 09:38:02.748963 elden phosh[50100]: 0xab89501d39c0: Returning minimum width = 0, natural width = 0
+12月 27 09:38:02.748983 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 357
+12月 27 09:38:02.748987 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:38:02.749035 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:38:02.749039 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:38:02.749052 elden phosh[50100]: 0xab89501d39c0: Querying for height
+12月 27 09:38:02.749199 elden phosh[50100]: 0xab89501d39c0: Returning minimum height = 17, natural height = 17
+12月 27 09:38:02.749294 elden phosh[50100]: 0xab895012d2f0: Querying preferred height for width = 341
+12月 27 09:38:02.749300 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:38:02.749305 elden phosh[50100]: 0xab895012d2f0: Computed children values: width = 136        height = 40        cols = 2        rows = 4
+12月 27 09:38:02.749311 elden phosh[50100]: 0xab895012d2f0: Computed preferred height: minimum = 178        natural = 178
+12月 27 09:38:02.749370 elden phosh[50100]: 0xab895012d2f0: Querying for preferred width
+12月 27 09:38:02.749375 elden phosh[50100]: 0xab895012d2f0: Configuration: children = 8/9        columns = 3        spacing = 6
+12月 27 09:38:02.749379 elden phosh[50100]: 0xab895012d2f0: Computed child width = 136
+12月 27 09:38:02.749382 elden phosh[50100]: 0xab895012d2f0: Computed preferred width: minimum = 136        natural = 420
+12月 27 09:38:02.749392 elden phosh[50100]: 0xab895012d2f0: Doing size allocation
+12月 27 09:38:02.749396 elden phosh[50100]: 0xab895012d2f0: Allocation: x = 113        y = 80        width = 341        height = 178
+12月 27 09:38:02.749402 elden phosh[50100]: 0xab895012d2f0: Before: revealer width = 0        revealer height = 0        child width = 136        child height = 40
+12月 27 09:38:02.749407 elden phosh[50100]: 0xab895012d2f0: cols = 2        rows = 4
+12月 27 09:38:02.749412 elden phosh[50100]: 0xab895012d2f0: After:  revealer width = 341        revealer height = 0        child width = 167        child height = 40
+12月 27 09:38:02.749453 elden phosh[50100]: Calculating drag offset: on quick-settings
+12月 27 09:38:02.749459 elden phosh[50100]: Calculating drag offset: QS_y = 80, QS_height = 178, height = 258
+12月 27 09:38:02.749482 elden phosh[50100]: 0xab89501d39c0: Got allocation x = 497, y = 118, width = 444, height = 24, spacing = 8, RTL = 0, align = GTK_ALIGN_END
+12月 27 09:38:02.749495 elden phosh[50100]: 0xab89501d39c0: Adjusted available width: 393 as per RTL: 0 and align: GTK_ALIGN_END to get new x = 890
+12月 27 09:38:02.749499 elden phosh[50100]: 0xab89501d39c0: Starting allocation index = 0 as RTL = 0
+12月 27 09:38:02.749503 elden phosh[50100]: 0xab89501d39c0: Allocating child 0 with x = 890, width = 0
+12月 27 09:38:02.749507 elden phosh[50100]: 0xab89501d39c0: Allocating child 1 with x = 890, width = 0
+12月 27 09:38:02.749511 elden phosh[50100]: 0xab89501d39c0: Allocating child 2 with x = 890, width = 0
+12月 27 09:38:02.749515 elden phosh[50100]: 0xab89501d39c0: Allocating child 3 with x = 890, width = 0
+12月 27 09:38:02.749519 elden phosh[50100]: 0xab89501d39c0: Allocating child 4 with x = 890, width = 0
+12月 27 09:38:02.749522 elden phosh[50100]: 0xab89501d39c0: Allocating child 5 with x = 890, width = 51
+12月 27 09:38:02.749534 elden phosh[50100]: 0xab89501d39c0: Allocated space for 6 / 6 children
+12月 27 09:38:02.898955 elden phosh[50100]: Rotation suggestion: left-up
+12月 27 09:38:02.900349 elden phosh[50100]: 2026-12-27T01:38:02.900277Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.4OPH13"
+12月 27 09:38:02.900349 elden phosh[50100]: 2026-12-27T01:38:02.900304Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:38:02.900489 elden phosh[50100]: 2026-12-27T01:38:02.900451Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:38:02.900489 elden phosh[50100]: 2026-12-27T01:38:02.900461Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:38:02.901584 elden phosh[50100]: 2026-12-27T01:38:02.901568Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:38:02.901912 elden phosh[50100]: 2026-12-27T01:38:02.901899Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 316.565µs
+12月 27 09:38:02.902504 elden phosh[50100]: 2026-12-27T01:38:02.902492Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.3MHH13"
+12月 27 09:38:02.902504 elden phosh[50100]: 2026-12-27T01:38:02.902501Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:38:02.902625 elden phosh[50100]: 2026-12-27T01:38:02.902613Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:38:02.902643 elden phosh[50100]: 2026-12-27T01:38:02.902624Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:38:02.903747 elden phosh[50100]: 2026-12-27T01:38:02.903700Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:38:02.904662 elden phosh[50100]: 2026-12-27T01:38:02.904646Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 903.756µs
+12月 27 09:38:02.905266 elden phosh[50100]: 2026-12-27T01:38:02.905254Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.MJFH13"
+12月 27 09:38:02.905266 elden phosh[50100]: 2026-12-27T01:38:02.905264Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:38:02.905429 elden phosh[50100]: 2026-12-27T01:38:02.905420Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:38:02.905429 elden phosh[50100]: 2026-12-27T01:38:02.905428Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:38:02.905999 elden phosh[50100]: 2026-12-27T01:38:02.905993Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:38:02.906226 elden phosh[50100]: 2026-12-27T01:38:02.906212Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 211.459µs
+12月 27 09:38:02.906990 elden phosh[50100]: 2026-12-27T01:38:02.906981Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.7FKH13"
+12月 27 09:38:02.906990 elden phosh[50100]: 2026-12-27T01:38:02.906987Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:38:02.907052 elden phosh[50100]: 2026-12-27T01:38:02.907046Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:38:02.907052 elden phosh[50100]: 2026-12-27T01:38:02.907051Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:38:02.907540 elden phosh[50100]: 2026-12-27T01:38:02.907519Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:38:02.907960 elden phosh[50100]: 2026-12-27T01:38:02.907951Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 412.815µs
+12月 27 09:38:02.908226 elden phosh[50100]: 2026-12-27T01:38:02.908217Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.2WHH13"
+12月 27 09:38:02.908226 elden phosh[50100]: 2026-12-27T01:38:02.908222Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:38:02.908278 elden phosh[50100]: 2026-12-27T01:38:02.908272Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:38:02.908278 elden phosh[50100]: 2026-12-27T01:38:02.908277Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:38:02.908615 elden phosh[50100]: 2026-12-27T01:38:02.908609Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:38:02.908788 elden phosh[50100]: 2026-12-27T01:38:02.908778Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 163.751µs
+12月 27 09:38:02.909270 elden phosh[50100]: 2026-12-27T01:38:02.909261Z DEBUG glycin_core::api::loader: Loading image image="/tmp/gdk-pixbuf-glycin-tmp.PRIH13"
+12月 27 09:38:02.909270 elden phosh[50100]: 2026-12-27T01:38:02.909267Z DEBUG glycin_core::main_context: Using global glycin MainContext.
+12月 27 09:38:02.909412 elden phosh[50100]: 2026-12-27T01:38:02.909405Z DEBUG glycin_core::pool: Using existing loader from pool.
+12月 27 09:38:02.909412 elden phosh[50100]: 2026-12-27T01:38:02.909411Z DEBUG glycin_core::api::loader: Using external loader
+12月 27 09:38:02.909908 elden phosh[50100]: 2026-12-27T01:38:02.909895Z DEBUG glycin_utils::editing::change_memory_format: Starting to transform image format from B8g8r8a8Premultiplied to R8g8b8a8
+12月 27 09:38:02.910198 elden phosh[50100]: 2026-12-27T01:38:02.910187Z DEBUG glycin_utils::editing::change_memory_format: Transformation completed after 282.345µs
+12月 27 09:38:02.910753 elden phosh[50100]: Mapped 'phosh rotate button' (0xab894f601970)
+12月 27 09:38:02.910954 elden phosh[50100]: Configured 'phosh rotate button' (0xab894f601970) (48x48)
+12月 27 09:38:03.801573 elden phosh[50100]: Adding access point to existing network: eduroam
+12月 27 09:38:03.801752 elden phosh[50100]: Strength changed: 75
+12月 27 09:38:03.801758 elden phosh[50100]: NM Wi-Fi enabled: 1, present: 1
+12月 27 09:38:03.802098 elden phosh[50100]: Discarding access point due to no SSID
+12月 27 09:38:03.802240 elden phosh[50100]: Adding access point to existing network: eduroam
+12月 27 09:38:03.802347 elden phosh[50100]: Discarding access point due to no SSID
+12月 27 09:38:03.802440 elden phosh[50100]: Discarding access point due to no SSID
+12月 27 09:38:03.802533 elden phosh[50100]: Adding access point to existing network: eduroam
+12月 27 09:38:03.802629 elden phosh[50100]: Adding access point to existing network: ustcnet
+12月 27 09:38:03.802733 elden phosh[50100]: Adding access point to existing network: ustcnet
+12月 27 09:38:04.331352 elden phosh[50100]: Rotation suggestion: none
+12月 27 09:38:05.256216 elden phosh[50100]: Found no accelerometer
+12月 27 09:38:05.256220 elden phosh[50100]: Setting mode: 0
+12月 27 09:38:05.256226 elden phosh[50100]: Claiming accelerometer: 0
+12月 27 09:38:05.256268 elden phosh[50100]: Rotation manager mode: 0, has-builtin: 1
+12月 27 09:38:05.256270 elden phosh[50100]: Portrait: 0, width: 1904, height: 3040
+12月 27 09:38:05.256312 elden phosh[50100]: Found no proximity sensor
+12月 27 09:38:05.256613 elden phosh[50100]: Failed to release accelerometer cleanly: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+12月 27 09:38:05.806963 elden phosh[50100]: Found no accelerometer
+12月 27 09:38:05.807106 elden phosh[50100]: Found no proximity sensor
+12月 27 09:38:06.293641 elden phosh[50100]: change_notify: /org/gnome/settings-daemon/peripherals/touchscreen/orientation-lock
