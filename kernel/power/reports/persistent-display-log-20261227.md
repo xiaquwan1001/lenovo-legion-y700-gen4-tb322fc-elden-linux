@@ -225,3 +225,4 @@ MaxRetentionSec=2week
   新 boot_id `d7658960-3b5c-4985-b248-4c4c5b516419`，旧 13 行完好保留，新 `14:19:03` 行带新 boot_id
   与 `uptime_s=30.65` 追加；`elden-display-state.timer` 重启后仍 `enabled` + `active`。
 - 测试脚本 `/tmp/display-state-{transition,wake}-test.sh` 已删除（设备 `/tmp` 清理确认）。
+- **收尾屏态**（14:28 CST）：按统一验收口径置熄屏并读回 `drm_dpms=Off` / `bl_power=4`，30 s 后采样行 `14:27:51 … dpms=Off bl_power=4` 已落入 TSV；`verification.txt` 记 `teardown=… dpms_after=Off`。
