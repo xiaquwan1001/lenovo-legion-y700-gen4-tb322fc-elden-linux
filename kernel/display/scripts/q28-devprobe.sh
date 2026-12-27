@@ -15,6 +15,8 @@ for d in /sys/class/drm/card0-*; do
 done
 CONNECTED=$(echo "$CONN" | grep -c connected)
 echo "DSI_PLL_lockfail=$DSIPLL  device_link_fail=$DLFAIL  storm_sig=$STORM  card0=$HAS  connectors:$CONN"
+echo "screen_teardown=N/A"
+echo "screen_teardown_reason=device-side read-only probe: 只读 dmesg/sysfs，不改屏态"
 if [ "$HAS" -eq 0 ]; then
   echo "VERDICT=NOCARD  (显示驱动未绑/无 card0；DSI PLL lockfail=$DSIPLL devlinkfail=$DLFAIL)"
 elif [ "$STORM" -gt 0 ]; then

@@ -143,3 +143,6 @@ for k in $(seq 0 $((N - 1))); do
 	v=$(awk 'match($0,/VERDICT=[A-Z][A-Z-]*/){print substr($0,RSTART+8,RLENGTH-8); exit}' "$ROOT/kernel/display/reports/trials/"*"q28por-r$R/probe.txt" 2>/dev/null)
 	printf '  r%s  %-14s %s\n' "$R" "${v:-?}" "$(basename "$f")"
 done
+
+# 屏态终态：POR 冷起取证（人工断电上电），屏态由每次冷起系统决定，本夹具不改屏态/无 restore 阶段。
+echo "screen_teardown=N/A (POR 冷起取证：屏态由每次冷起系统决定，本夹具不改屏态/无 restore 阶段)"

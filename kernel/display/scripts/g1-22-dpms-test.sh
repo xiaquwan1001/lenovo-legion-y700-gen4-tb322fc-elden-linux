@@ -65,5 +65,25 @@ done
 echo "AFTER_VBLANK=$(cnt 'vblank timeout')"
 echo "AFTER_PPM=$(cnt 'PPM init failed')"
 echo "AFTER_DPU_WAIT=$(cnt 'wait for commit done returned -110')"
+# 收尾统一屏态终态：DPMS 实验后不得把面板留在亮屏（restore On→Off 基线并读回断言）
+FINAL_OFF_RC=1
+ss true; FINAL_OFF_RC=$?
+i=1
+while [ "$i" -le 20 ]; do
+	[ "$(dpms_now)" = Off ] && break
+	sleep 0.25 2>/dev/null || sleep 1
+	i=$((i + 1))
+done
+FINAL_DPMS=$(dpms_now)
+FINAL_BL_POWER=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1)
+[ -n "$FINAL_BL_POWER" ] || FINAL_BL_POWER=na
+echo "FINAL_OFF_RC=$FINAL_OFF_RC"
+echo "FINAL_DPMS=${FINAL_DPMS:-na}"
+echo "FINAL_BL_POWER=$FINAL_BL_POWER"
+if [ "${FINAL_DPMS:-}" = Off ] || [ "$FINAL_BL_POWER" = 4 ]; then
+	echo "SCREEN_TEARDOWN=PASS"
+else
+	echo "SCREEN_TEARDOWN=FAIL"
+fi
 echo "UPTIME_AFTER=$(cut -d' ' -f1 /proc/uptime)"
 echo "DONE"

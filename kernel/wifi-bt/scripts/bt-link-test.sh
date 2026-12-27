@@ -226,4 +226,5 @@ say "  * 同一链路分别跑 KEEPALIVE=0 / KEEPALIVE=1：若 1 的 RTT 塌回 
 say "    则控制器自身深睡（H4）成立，且需要一个「保持活跃」的缓解手段。"
 say ""
 say "原始件保留在 $TMPD/ （btmon.snoop / l2ping.txt / hci_*.txt / ibs_*.txt）"
+say "screen_teardown=N/A (BT link probe: 只读/不改屏态，无 restore 阶段)"
 exit 0

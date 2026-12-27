@@ -81,3 +81,5 @@ echo "default_sink=$($AS_USER pactl get-default-sink 2>&1 | tr '\n' ' ')"
 echo "=== DMESG (audio/jack tail) ==="
 dmesg 2>/dev/null | grep -iE 'Headset Jack|wcd939x|snd-soc|audioreach|q6apm|q6prm|aw88461|jack|underrun' | tail -n 40
 echo "PROBE_END"
+echo "screen_teardown=N/A"
+echo "screen_teardown_reason=device-side read-only audio probe: 只读采集，不改屏态（收尾由 audio-fixture.sh 统一做）"

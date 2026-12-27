@@ -36,6 +36,8 @@ SESSION=0
 [ "$PHOC" -gt 0 ] && SESSION=1
 [ "$PHOSH" -gt 0 ] && SESSION=1
 [ "$WL" -eq 1 ] && SESSION=1
+echo "screen_teardown=N/A"
+echo "screen_teardown_reason=device-side read-only probe: 只读 dmesg/sysfs，不改屏态"
 echo "DSI_PLL_lockfail=$DSIPLL device_link_fail=$DLFAIL card0=$HAS l1=$L1 l2=$L2 storm_sig=$((L1+L2)) session=$SESSION phoc=$PHOC phosh=$PHOSH wayland=$WL backlight=${BL:-none} connected=$CONNECTED"
 echo "connectors:$CONN"
 if [ "$HAS" -eq 0 ]; then

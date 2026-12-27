@@ -74,6 +74,8 @@ echo "--- adspslpi 保留内存 (传感器核与其共用) ---"
 grep -iE "adspslpi|slpi|sensor" /proc/iomem 2>/dev/null | head
 '
 
+echo "screen_teardown=N/A"
+echo "screen_teardown_reason=read-only camera/sensor probe: 只读采集，不改屏态"
 if [ "${1:-}" = "--local" ]; then
   sh -c "$PROBE_BODY"
 else

@@ -48,6 +48,8 @@ probe() { # 打印一行 TSV：时间 \t gpio29 电平 \t port0 data_role \t por
 
 emit() { local line=$1; printf '%s\n' "$line"; [ -n "$LOG" ] && printf '%s\n' "$line" >> "$LOG"; }
 
+emit "screen_teardown=N/A"
+emit "screen_teardown_reason=read-only USB mux probe: 只读 gpio/typec，不改屏态"
 if [ "$WATCH" = 0 ]; then
 	emit "$(probe)"
 	exit 0

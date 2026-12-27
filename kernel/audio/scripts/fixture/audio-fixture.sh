@@ -690,6 +690,7 @@ run_case() {
 	local rc=$RC_PASS
 	if [ "$device" = no ]; then
 		# host-only case（零设备窗口）
+		printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only case（零设备窗口，无 Linux 面板）\n' >>"$EV/summary.txt"
 		fx_body_c1 "$cdir"
 		rc=$?
 	else
@@ -729,6 +730,21 @@ run_case() {
 			else
 				printf 'restore_gate=PASS\n' | tee -a "$EV/summary.txt"
 			fi
+			# 收尾统一屏态终态：restore 之后熄屏 + 读回 drm_dpms=Off（防亮屏过夜）
+			local tdout tdrc=0
+			if [ -x "$ROOT/device/scripts/fixture-screen-teardown.sh" ]; then
+				tdout=$(bash "$ROOT/device/scripts/fixture-screen-teardown.sh" --out "$EV" 2>&1) || tdrc=$?
+				printf '%s\n' "$tdout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | tee -a "$EV/summary.txt" || true
+			else
+				printf 'screen_teardown=FAIL\nscreen_teardown_reason=missing-helper\n' >>"$EV/summary.txt"
+				tdrc=4
+			fi
+			if [ "$tdrc" != 0 ]; then
+				printf 'screen_teardown_gate=FAIL\n' | tee -a "$EV/summary.txt"
+				[ "$rc" = "$RC_PASS" ] && rc=$RC_FAIL
+			else
+				printf 'screen_teardown_gate=PASS\n' | tee -a "$EV/summary.txt"
+			fi
 		fi
 	fi
 	if [ "$CALIBRATE" = 1 ]; then fx_write_calibration device-run >/dev/null; fi
@@ -765,6 +781,21 @@ run_restore() { # --restore：设备现状读回 vs 证据目录里的起跑快�
 	local rc=$RC_PASS
 	[ "$grc" = 0 ] || rc=$RC_FAIL
 	printf 'restore_gate=%s\n' "$([ "$grc" = 0 ] && echo PASS || echo FAIL)" >>"$EV/summary.txt"
+	# 收尾统一屏态终态：restore 读回之后熄屏 + 读回 drm_dpms=Off
+	local tdout tdrc=0
+	if [ -x "$ROOT/device/scripts/fixture-screen-teardown.sh" ]; then
+		tdout=$(bash "$ROOT/device/scripts/fixture-screen-teardown.sh" --out "$EV" 2>&1) || tdrc=$?
+		printf '%s\n' "$tdout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | tee -a "$EV/summary.txt" || true
+	else
+		printf 'screen_teardown=FAIL\nscreen_teardown_reason=missing-helper\n' >>"$EV/summary.txt"
+		tdrc=4
+	fi
+	if [ "$tdrc" != 0 ]; then
+		printf 'screen_teardown_gate=FAIL\n' | tee -a "$EV/summary.txt"
+		[ "$rc" = "$RC_PASS" ] && rc=$RC_FAIL
+	else
+		printf 'screen_teardown_gate=PASS\n' | tee -a "$EV/summary.txt"
+	fi
 	fx_summary_final "$(verdict_name "$rc")" restore "$rc"
 	echo "restore_verdict=$(verdict_name "$rc") rc=$rc evidence=$EV"
 	return "$rc"

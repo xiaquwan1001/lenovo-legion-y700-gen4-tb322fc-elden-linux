@@ -101,4 +101,5 @@ FAKE_DMESG=$TMP/dmesg.txt FAKE_RFKILL=$TMP/rfkill.real FAKE_CALLS=$TMP/calls PAT
 
 echo
 [ "$FAIL" -ne 0 ] && { echo "⇒ 有用例失败"; exit 1; }
+echo "screen_teardown=N/A (host-only guard selftest: 无 Linux 面板)"
 echo "⇒ 全部用例通过"
