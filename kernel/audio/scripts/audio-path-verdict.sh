@@ -16,7 +16,10 @@
 #      且 `tone_mic.band_frac − floor_mic.band_frac ≥ BAND_DELTA`(0.4) 且 `tone_mic.clip_frac = 0`
 #      （增益门是「有声音」，纯度门是「这个声音就是我们放的那段」——两者叠加才不会被环境里的 1 kHz 成分骗过；
 #       本机实测空气耦合 SNR 只有 4.4–9.6 dB（sink 音量 0.30），所以增益门给到 3 dB，判别的重心放在纯度门上）
-#   ③ 阴性：`muted_mic − floor_mic ≤ MUT_DB`(2)
+#   ③ 阴性（静音生效）：`muted_mic.band_frac < MUT_BAND_MAX`(0.05) 且
+#      `tone_mic.band_dbfs − muted_mic.band_dbfs ≥ MUT_DROP_DB`(6 dB)
+#      （旧口径 `muted_mic − floor_mic ≤ MUT_DB`(2) 只看宽带 RMS、会被环境/瞬态噪声打红，
+#       见 kernel/audio/reports/mute-ctrl-ok-rootcause-20261226.md：保留为诊断 `muted_gain_db`，不再当门）
 #   另：前置门（下面「安全门」）+ 收尾门（音量/静音复原、无残留进程）。
 #
 # ★两个实测事实（2026-12-01，别当 bug 重查）
@@ -58,6 +61,8 @@ REC_MS=${APV_REC_MS:-2000}
 DIG_DB=${APV_DIG_DB:-30}
 AC_DB=${APV_AC_DB:-3}
 MUT_DB=${APV_MUT_DB:-2}
+MUT_BAND_MAX=${APV_MUT_BAND_MAX:-0.05}
+MUT_DROP_DB=${APV_MUT_DROP_DB:-6}
 BAND_MIN=${APV_BAND_MIN:-0.5}
 BAND_DELTA=${APV_BAND_DELTA:-0.4}
 GUARD_DBFS=${APV_GUARD_DBFS:--55}
@@ -113,6 +118,18 @@ apv_pure_ok() {
 	awk -v c="$cf" 'BEGIN { exit (c + 0 == 0) ? 0 : 1 }' || return 1
 	return 0
 }
+# apv_mute_ok <muted_band_frac> <muted_band_dbfs> <tone_band_dbfs> → 0 = 静音生效
+#   判 1 kHz 频带是否消失：muted band_frac < MUT_BAND_MAX 且 tone−muted band_dbfs ≥ MUT_DROP_DB
+#   非数字 ⇒ 2（调用方按「不是 0」处理 = 判红，缺失不许当通过）
+apv_mute_ok() {
+	local bf=${1:-} mb=${2:-} tb=${3:-}
+	awk -v bf="$bf" -v mb="$mb" -v tb="$tb" -v bmax="$MUT_BAND_MAX" -v drop="$MUT_DROP_DB" 'BEGIN {
+		num = "^-?[0-9]+(\\.[0-9]+)?$"
+		if (bf !~ num || mb !~ num || tb !~ num || bmax !~ num || drop !~ num) exit 2
+		if (!(bf + 0 < bmax + 0)) exit 1
+		if (!((tb + 0) - (mb + 0) >= drop + 0)) exit 1
+		exit 0 }'
+}
 # apv_verdict <dig_ok> <ac_ok> <mute_ok> <cleanup_ok> → 0 = PASS（四个都要 1）
 apv_verdict() {
 	local v
@@ -164,6 +181,25 @@ selftest() {
 	apv_pure_ok 0.99 "$BAND_MIN" ''
 	chk "clip_frac 缺失 ⇒ 判红（不许当 0）" 1 "$?"
 
+	# 静音判据（1 kHz 频带口径；数据 = 2026-12-26 三次真机运行的 *.metrics 实测值）
+	# 见 report mute-ctrl-ok-rootcause-20261226.md §2/§6.1
+	apv_mute_ok 0.001 -59.9 -28.2
+	chk "静音：vol55 新 tplg（band_frac 0.001，带差 31.7 dB ≥ 6）⇒ 生效" 0 "$?"
+	apv_mute_ok 0.013 -63.7 -26.1
+	chk "静音：vol55 stock tplg（band_frac 0.013，带差 37.6 dB ≥ 6）⇒ 生效" 0 "$?"
+	apv_mute_ok 0.014 -62.3 -56.0
+	chk "静音：vol 0.18 新 tplg（band_frac 0.014，带差 6.3 dB ≥ 6）⇒ 生效" 0 "$?"
+	apv_mute_ok 0.981 -38.4 -24.7
+	chk "静音反例：12-06 真失败（band_frac 0.981，纯音仍在）⇒ 判红" 1 "$?"
+	apv_mute_ok 0.001 -27.0 -28.2
+	chk "静音反例：band_frac 小但带能量没降（带差 −1.2 dB）⇒ 判红" 1 "$?"
+	apv_mute_ok 0.001 -34.2 -28.2
+	chk "静音反例：带差恰等于阈值 6.0 dB 的边界（6.0 ≥ 6）⇒ 通过" 0 "$?"
+	apv_mute_ok 0.05 -60 -28
+	chk "静音反例：band_frac 恰等于阈值 0.05（要求严格小于）⇒ 判红" 1 "$?"
+	apv_mute_ok '' -60 -28
+	chk "静音：band_frac 缺失 ⇒ 判红（rc=2，不是通过）" 2 "$?"
+
 	apv_verdict 1 1 1 1
 	chk "四段全 1 ⇒ PASS" 0 "$?"
 	apv_verdict 1 1 1 0
@@ -214,6 +250,40 @@ selftest() {
 		fail=$((fail + 1))
 		printf '[selftest] 变异（pure 去掉 band_frac 门）没改到东西 FAIL（锚点失配）\n'
 	fi
+	# ③ 去掉 apv_mute_ok 的 band_frac 门 ⇒ 12-06 真失败夹具（0.981）必须变绿
+	extract_fn apv_mute_ok >"$tf"
+	if sed -i -e 's/^\t\tif (!(bf + 0 < bmax + 0)) exit 1$/\t\t;/' "$tf" && ! diff -q <(extract_fn apv_mute_ok) "$tf" >/dev/null; then
+		if (
+			# shellcheck source=/dev/null
+			. "$tf" && apv_mute_ok 0.981 -38.4 -24.7
+		); then
+			ok_n=$((ok_n + 1))
+			printf '[selftest] 变异（mute 去掉 band_frac 门）⇒ 12-06 失败夹具被误判「静音生效」PASS\n'
+		else
+			fail=$((fail + 1))
+			printf '[selftest] 变异（mute 去掉 band_frac 门）⇒ 仍判红（夹具不敏感）FAIL\n'
+		fi
+	else
+		fail=$((fail + 1))
+		printf '[selftest] 变异（mute 去掉 band_frac 门）没改到东西 FAIL（锚点失配）\n'
+	fi
+	# ④ 去掉 apv_mute_ok 的带能量下降门 ⇒ 0.001/-27.0/-28.2 的夹具必须变绿（带差 −1.2 dB，本应红）
+	extract_fn apv_mute_ok >"$tf"
+	if sed -i -e 's/^\t\tif (!((tb + 0) - (mb + 0) >= drop + 0)) exit 1$/\t\t;/' "$tf" && ! diff -q <(extract_fn apv_mute_ok) "$tf" >/dev/null; then
+		if (
+			# shellcheck source=/dev/null
+			. "$tf" && apv_mute_ok 0.001 -27.0 -28.2
+		); then
+			ok_n=$((ok_n + 1))
+			printf '[selftest] 变异（mute 去掉带差门）⇒ 带能量没降的夹具被误判「静音生效」PASS\n'
+		else
+			fail=$((fail + 1))
+			printf '[selftest] 变异（mute 去掉带差门）⇒ 仍判红（夹具不敏感）FAIL\n'
+		fi
+	else
+		fail=$((fail + 1))
+		printf '[selftest] 变异（mute 去掉带差门）没改到东西 FAIL（锚点失配）\n'
+	fi
 	rm -f "$tf"
 	unset -f extract_fn
 
@@ -234,8 +304,8 @@ if [ "$DRY" = 1 ]; then
 	printf '[dry-run] 设备侧件：%s（成对录 mic+monitor，%s ms；可选放 %s ms 的 1 kHz 纯音）\n' "/tmp/elden-apv-rec.sh" "$REC_MS" "$TONE_MS"
 	printf '[dry-run] 三段：floor（不放音）/ tone（放纯音）/ muted（静音 sink 后放纯音）\n'
 	printf '[dry-run] 分析：宿主机 %s（设备上没有 numpy，见脚本头）\n' "$METRICS"
-	printf '[dry-run] 判据：数字 +%s dB 且 band_frac ≥ 0.9；声学 +%s dB 且 band_frac ≥ %s、Δband_frac ≥ %s、clip_frac=0；静音 ≤ %s dB；收尾复原\n' \
-		"$DIG_DB" "$AC_DB" "$BAND_MIN" "$BAND_DELTA" "$MUT_DB"
+	printf '[dry-run] 判据：数字 +%s dB 且 band_frac ≥ 0.9；声学 +%s dB 且 band_frac ≥ %s、Δband_frac ≥ %s、clip_frac=0；静音：muted band_frac < %s 且 tone−muted band_dbfs ≥ %s dB（旧宽带门 ≤ %s dB 仅诊断）；收尾复原\n' \
+		"$DIG_DB" "$AC_DB" "$BAND_MIN" "$BAND_DELTA" "$MUT_BAND_MAX" "$MUT_DROP_DB" "$MUT_DB"
 	exit 0
 fi
 
@@ -403,6 +473,9 @@ T_MON_BF=$(field "$LOGDIR/tone-mon.metrics" band_frac)
 T_MIC_CF=$(field "$LOGDIR/tone-mic.metrics" clip_frac)
 F_MIC_BF=$(field "$LOGDIR/floor-mic.metrics" band_frac)
 M_MIC=$(field "$LOGDIR/muted-mic.metrics" rms_dbfs)
+M_MIC_BF=$(field "$LOGDIR/muted-mic.metrics" band_frac)
+M_MIC_BAND=$(field "$LOGDIR/muted-mic.metrics" band_dbfs)
+T_MIC_BAND=$(field "$LOGDIR/tone-mic.metrics" band_dbfs)
 
 DIG_D=$(apv_delta "$T_MON" "$F_MON" 2>/dev/null || echo '')
 AC_D=$(apv_delta "$T_MIC" "$F_MIC" 2>/dev/null || echo '')
@@ -415,9 +488,11 @@ AC_OK=0
 apv_gain_ok "$T_MIC" "$F_MIC" "$AC_DB" &&
 	apv_pure_ok "$T_MIC_BF" "$BAND_MIN" "$T_MIC_CF" &&
 	apv_ge "$MIC_BF_D" "$BAND_DELTA" && AC_OK=1
-# 阴性：静音后**不该**比地板高 MUT_DB
+# 阴性（静音生效）：1 kHz 频带消失（band_frac < MUT_BAND_MAX 且带能量降 ≥ MUT_DROP_DB）
+# 旧口径（muted_mic − floor_mic ≤ MUT_DB 的宽带 RMS）只作诊断：muted 录音窗易撞到环境噪声。
 MUT_OK=0
-if ! apv_gain_ok "$M_MIC" "$F_MIC" "$MUT_DB"; then MUT_OK=1; fi
+apv_mute_ok "$M_MIC_BF" "$M_MIC_BAND" "$T_MIC_BAND" && MUT_OK=1
+MUT_BAND_D=$(apv_delta "$T_MIC_BAND" "$M_MIC_BAND" 2>/dev/null || echo '')
 
 echo "== 4) 收尾"
 RESTORED=0
@@ -434,11 +509,13 @@ diag "收尾：sink=$POST（起跑 $SAVE，muted=$PRE_MUTE/$POST_MUTE）残留 p
 
 printf 'floor_mic=%s\nfloor_mon=%s\ntone_mic=%s\ntone_mon=%s\nmuted_mic=%s\nfloor_mic_band=%s\ntone_mic_band=%s\ntone_mon_band=%s\ntone_mic_clip=%s\n' \
 	"$F_MIC" "$F_MON" "$T_MIC" "$T_MON" "$M_MIC" "$F_MIC_BF" "$T_MIC_BF" "$T_MON_BF" "$T_MIC_CF"
+printf 'muted_mic_band_frac=%s\nmuted_mic_band_dbfs=%s\ntone_mic_band_dbfs=%s\nmuted_band_drop_db=%s\n' \
+	"$M_MIC_BF" "$M_MIC_BAND" "$T_MIC_BAND" "${MUT_BAND_D:-}"
 printf 'digital_gain_db=%s\nacoustic_gain_db=%s\nacoustic_band_delta=%s\nmuted_gain_db=%s\ndigital_ok=%s\nacoustic_ok=%s\nmute_ctrl_ok=%s\ncleanup_ok=%s\n' \
 	"${DIG_D:-}" "${AC_D:-}" "${MIC_BF_D:-}" "${MUT_D:-}" "$DIG_OK" "$AC_OK" "$MUT_OK" "$CLEAN_OK"
 
 if apv_verdict "$DIG_OK" "$AC_OK" "$MUT_OK" "$CLEAN_OK"; then
-	echo "结论：PASS —— 纯音到达 sink（monitor ${T_MON} dBFS，带占比 ${T_MON_BF}）、被麦克风采到（${T_MIC} dBFS，比地板高 ${AC_D:-?} dB，带占比 ${T_MIC_BF}、削顶 ${T_MIC_CF}）、静音后回到地板（${M_MIC} dBFS，差 ${MUT_D:-?} dB）、收尾干净"
+	echo "结论：PASS —— 纯音到达 sink（monitor ${T_MON} dBFS，带占比 ${T_MON_BF}）、被麦克风采到（${T_MIC} dBFS，比地板高 ${AC_D:-?} dB，带占比 ${T_MIC_BF}、削顶 ${T_MIC_CF}）、静音生效（muted band_frac ${M_MIC_BF:-?}、1 kHz 带降 ${MUT_BAND_D:-?} dB；宽带 ${M_MIC} dBFS 仅诊断差 ${MUT_D:-?} dB）、收尾干净"
 	rc=0
 else
 	echo "结论：FAIL —— digital_ok=$DIG_OK acoustic_ok=$AC_OK mute_ctrl_ok=$MUT_OK cleanup_ok=$CLEAN_OK（floor mic/mon=${F_MIC:-?}/${F_MON:-?}、tone mic/mon=${T_MIC:-?}/${T_MON:-?}、muted mic=${M_MIC:-?}）；逐项看 $LOGDIR/"
