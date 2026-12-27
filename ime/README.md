@@ -54,3 +54,15 @@ fcitx5 / Rime / squeekboard / stevia（OSK）及 `phosh` 的 input-method 协议
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 投递上游前按 `upstream/etiquette` 自查。
+
+## 收尾屏态终态口径（2026-12-27 增补）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- 设备侧夹具/探针：`zh-ime/scripts/{ime-single-stack.sh,ime-candidates-check.sh,check-ime-candidates.sh}`
+  结束统一调 `device/scripts/fixture-screen-teardown.sh` 熄屏并读回 `drm_dpms=Off`；
+  非本机目标（`HOST`/`TARGET` 覆盖）与无设备时显式 `screen_teardown=N/A` + 原因（禁止对其它主机熄屏）。
+  设备侧 `phoc-ime-popup.../probe/probe-run.sh`（全屏 popup）在内联 ScreenSaver.SetActive(true) + dpms 读回，
+  未达 Off 时输出 `screen_teardown=FAIL`。
+- 纯离线自检（`stevia-formal-ime/scripts/*selftest.sh`、`drafts/zh-ime-pipe-selection-20261220/selftest.sh`）
+  输出 `screen_teardown=N/A` + 原因。
+- 状态：host 语法/离线 selftest 绿；设备重跑**未上机**。

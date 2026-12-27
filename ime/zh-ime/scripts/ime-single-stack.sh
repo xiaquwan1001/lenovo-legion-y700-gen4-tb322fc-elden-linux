@@ -98,6 +98,7 @@ if [ -z "${U:-}" ] || [ -z "${UID_N:-}" ]; then
 	echo "== ime-single-stack（$MODE）设备=$TAB 状态=UNKNOWN（无设备/无会话） =="
 	list_checks
 	echo "结果: SKIP（无设备/无会话；列出检查项，不误红）"
+	echo "screen_teardown=N/A (无设备/无会话: 无法熄屏)"
 	exit 0
 fi
 STATE=${IME_STATE:-auto}
@@ -119,6 +120,16 @@ as_user() {
 }
 # 纯计数/单值取用：**不要**靠 grep 的退出码判 0（`grep -cx` 命中 0 条时 rc=1）
 cnt() { S "$1; true" 15 2>/dev/null | tr -d '\r\n'; }
+# 收尾统一屏态终态：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+teardown_screen() {
+	local out tdout tdrc=0
+	out=${IME_TEARDOWN_OUT:-$ROOT/device/out/ime-single-stack-teardown-$(date -u +%Y%m%dT%H%M%SZ)}
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then echo "screen_teardown=FAIL reason=missing-helper"; return 4; fi
+	tdout=$(bash "$SCREEN_TEARDOWN_SH" --out "$out" 2>&1) || tdrc=$?
+	printf '%s\n' "$tdout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' || true
+	return "$tdrc"
+}
 
 echo "== ime-single-stack（$MODE）设备=$TAB 用户=$U($UID_N) 状态=$STATE =="
 
@@ -137,6 +148,7 @@ command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database $H
 echo rollback-done
 EOS
 	echo "回退完成：重登（或 systemctl --user start fcitx5）后老路生效。"
+	teardown_screen || true
 	exit 0
 fi
 
@@ -359,6 +371,10 @@ fi
 fi
 
 echo
+# 收尾统一屏态终态：设备侧探针/配置夹具结束后熄屏并读回 drm_dpms=Off（幂等；防亮屏过夜）
+TD_RC=0
+teardown_screen || TD_RC=$?
+if [ "$TD_RC" != 0 ]; then echo "screen_teardown=FAIL rc=$TD_RC"; fail=$((fail + 1)); fi
 if [ "$fail" -eq 0 ]; then
 	echo "结果: 单栈成立（FAIL=0 SKIP=$skipn；SKIP = 本机 schema 没有该键的 N/A 判据）"
 	# device/archive/20261219-reports-old/device-ctl-integration-20261130.md 候选 #12：判据强度不变（仍靠人看），只把文字拆成

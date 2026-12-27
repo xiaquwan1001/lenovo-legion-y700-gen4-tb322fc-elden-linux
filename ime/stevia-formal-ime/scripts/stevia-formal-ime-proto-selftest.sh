@@ -25,7 +25,7 @@
 # 退码：0 = 自检全过（--bad-injection 下表示“未抓住”，不应出现）；1 = 有 FAIL / 坏注入如期判红；
 #       2 = 用法错误。
 set -uo pipefail
-
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only offline selftest（不启 stevia、不连设备、无 Linux 面板）\n'
 exec python3 - "$@" <<'PY'
 import json
 import sys

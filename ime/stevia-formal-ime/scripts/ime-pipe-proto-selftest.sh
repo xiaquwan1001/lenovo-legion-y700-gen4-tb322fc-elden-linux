@@ -15,7 +15,7 @@
 #   bash scripts/ime-pipe-proto-selftest.sh --legacy     # 只跑旧协议对照；必须 FAIL（退码 1）
 # 退码：0 = 自检全过；1 = 有 FAIL（或 --legacy 按预期失败）；2 = 用法错误。
 set -uo pipefail
-
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only offline selftest（不启 stevia、不连设备、无 Linux 面板）\n'
 exec python3 - "$@" <<'PY'
 import sys
 

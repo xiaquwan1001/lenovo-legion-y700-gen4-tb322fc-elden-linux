@@ -109,6 +109,22 @@ out=$(fetch_remote) || {
 # 取一个 section 的正文。注意：不能用 `sed -n '/^### $1$/,/^### /p' | sed '1d;$d'`——
 # 当 section 是远程输出的最后一段时，范围延伸到 EOF，末尾的 `$d` 会把它的**最后一行**删掉
 # （2026-11-15 实测：im-module 段被吞掉 gtk-3.0 那行 → 误报 FAIL=1）。改用 awk 精确到 EOF。
+# 收尾统一屏态终态：本脚本默认只读体检（不拉起键盘/不改屏态），按统一口径仍收尾熄屏读回 dpms=Off。
+# HOST 被覆盖为非本机目标时禁止对其熄屏 → 显式 N/A + 原因。
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+teardown_screen() {
+  if [ -n "$HOST_SET" ] && [ "$HOST" != "$TAB" ]; then
+    echo "screen_teardown=N/A (HOST=$HOST 非本机目标，禁止对其熄屏)"
+    return 0
+  fi
+  local out tdout tdrc=0
+  out=${IME_TEARDOWN_OUT:-$ROOT/device/out/ime-candidates-teardown-$(date -u +%Y%m%dT%H%M%SZ)}
+  if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then echo "screen_teardown=FAIL reason=missing-helper"; return 4; fi
+  tdout=$(bash "$SCREEN_TEARDOWN_SH" --out "$out" 2>&1) || tdrc=$?
+  printf '%s\n' "$tdout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' || true
+  return "$tdrc"
+}
+
 sec() { printf '%s\n' "$out" | awk -v s="### $1" '$0==s{f=1;next} /^### /{f=0} f'; }
 
 STATE=${IME_STATE:-$(sec ime-state | head -1)}
@@ -195,4 +211,6 @@ echo "---"
 echo "汇总: PASS=$passes FAIL=$fails DEFER=$defers SKIP=$skips 状态=$STATE  （策略 OSK_FIRST=$OSK_FIRST；判据正文 = PITFALLS #618/#619/#653/#660）"
 [ "$defers" -gt 0 ] && echo "      DEFER = 2026-11-21 用户裁决「先要键盘能弹、中文组词延后」下暂不判的项；要旧口径用 OSK_FIRST=0 重跑"
 [ $QUIET -eq 0 ] && echo "profile mtime: $(sec profile-mtime)"
+TD_RC=0; teardown_screen || TD_RC=$?
+[ "$TD_RC" = 0 ] || [ "$fails" -gt 0 ] || { echo "screen_teardown=FAIL rc=$TD_RC"; exit 1; }
 [ "$fails" -eq 0 ] || exit 1

@@ -12,8 +12,23 @@ set -u
 TARGET=${TARGET:-${1:-root@192.168.7.1}}
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=8 $TARGET"
 E=${E:-/usr/local/bin/elden-pinyin-completer}
+ROOT=${ROOT:-$(cd "$(dirname "$0")/../../.." && pwd)}
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+# 收尾统一屏态终态：只读探针收尾仍按统一口径熄屏并读回 drm_dpms=Off；非本机目标禁止对其熄屏。
+teardown_screen() {
+  if [ "$TARGET" != "root@192.168.7.1" ]; then
+    echo "screen_teardown=N/A (TARGET=$TARGET 非本机目标，禁止对其熄屏)"
+    return 0
+  fi
+  if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then echo "screen_teardown=FAIL reason=missing-helper"; return 4; fi
+  _to="$ROOT/device/out/check-ime-teardown-$(date -u +%Y%m%dT%H%M%SZ)"
+  _tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$_to" 2>&1)
+  _trc=$?
+  printf '%s\n' "$_tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' || true
+  return "$_trc"
+}
 
-$SSH true 2>/dev/null || { echo "check-ime: 设备不可达：$TARGET" >&2; exit 2; }
+$SSH true 2>/dev/null || { echo "check-ime: 设备不可达：$TARGET" >&2; echo "screen_teardown=N/A (设备不可达)"; exit 2; }
 
 # 会话用户 = uid>=1000 且 home 在 /home 下的第一个账号（本机 = xuqianhui1001/1001）
 info=$($SSH "getent passwd | awk -F: '\$3>=1000 && \$3<65534 && \$6 ~ /^\\/home\\// {print \$3, \$6; exit}'")
@@ -24,6 +39,7 @@ echo "check-ime: [stock] user uid=$UIDN home=$UHOME target=$TARGET"
 # 引擎件与数据件在位（overlay：stock 官方四包无本地 helper ⇒ SKIP）
 if ! $SSH "[ -x $E ]"; then
   echo "check-ime: [overlay] SKIP 引擎不在位：$E（stock 0.59 官方四包无本地 pipe helper，不误红）"
+  teardown_screen || true
   exit 0
 fi
 naux=$($SSH "ls /usr/share/elden-pinyin/aux/*.json 2>/dev/null | wc -l")
@@ -86,5 +102,6 @@ echo "check-ime: [stock] gsettings default=$comp command=$cmd completion-mode=$m
 [ "$comp" = "'pipe'" ] || { echo "check-ime: [stock] FAIL Completers default 不是 'pipe'"; fail=1; }
 [ "$cmd" = "'$E'" ] || { echo "check-ime: [stock] FAIL Pipe command 不是 $E"; fail=1; }
 
-[ "$fail" = 0 ] && { echo "==== check-ime: [stock+overlay] FAIL=0 ===="; exit 0; }
+[ "$fail" = 0 ] && { teardown_screen || true; echo "==== check-ime: [stock+overlay] FAIL=0 ===="; exit 0; }
+teardown_screen || true
 echo "==== check-ime: FAIL=$fail ===="; exit 1
