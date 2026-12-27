@@ -2,7 +2,7 @@ A single global layout transaction couples unrelated outputs: a configure pendin
 
 Give each `PhocOutput` its own `PhocLayoutTransaction` and let `PhocLayerSurface` join/ack the transaction of the output it is on.
 
-This is a prep series for #438 (output transform transition animation); the freeze/transition patches will follow on top.
+This is a prep change for #438 (output transform transition animation); the freeze/transition patches will follow on top.
 
 Build-tested with embedded wlroots 0.20.2 on aarch64 (`-Dbuildtype=release -Dembed-wlroots=enabled -Dgtk_doc=false -Dman=false -Dwlroots:renderers=gles2 -Dtests=false -Dxwayland=disabled`).
 

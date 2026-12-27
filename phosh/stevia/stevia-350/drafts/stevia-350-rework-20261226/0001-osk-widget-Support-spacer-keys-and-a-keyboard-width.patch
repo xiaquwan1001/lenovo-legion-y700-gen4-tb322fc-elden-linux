@@ -1,4 +1,4 @@
-From e2b95db06c1fa9a2dc264e74b482255e511f4e17 Mon Sep 17 00:00:00 2001
+From a8336ec55fb32df7109deee4abeda864da96943e Mon Sep 17 00:00:00 2001
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Date: Sat, 26 Dec 2026 09:50:52 +0800
 Subject: [PATCH 1/2] osk-widget: Support spacer keys and a keyboard width
@@ -190,10 +190,10 @@ index 563d1d6..21c9a69 100644
          draw_key (self, key, cr);
      }
 diff --git a/tests/test-osk-widget.c b/tests/test-osk-widget.c
-index a585985..f2b6690 100644
+index b4471bb..a3b3a84 100644
 --- a/tests/test-osk-widget.c
 +++ b/tests/test-osk-widget.c
-@@ -148,6 +148,65 @@ test_switch_layer (void)
+@@ -324,6 +324,65 @@ test_char_popup_lift_on_key (SlideFixture *f, gconstpointer unused)
  }
  
  
@@ -259,10 +259,10 @@ index a585985..f2b6690 100644
  int
  main (int argc, char *argv[])
  {
-@@ -158,6 +217,7 @@ main (int argc, char *argv[])
-   pos_init ();
- 
-   g_test_add_func ("/pos/osk-widget/switch_layer", test_switch_layer);
+@@ -338,6 +397,7 @@ main (int argc, char *argv[])
+               slide_fixture_setup, test_char_popup_slide_select, slide_fixture_teardown);
+   g_test_add ("/pos/osk-widget/char_popup_lift_on_key", SlideFixture, NULL,
+               slide_fixture_setup, test_char_popup_lift_on_key, slide_fixture_teardown);
 +  g_test_add_func ("/pos/osk-widget/spacer_keys", test_spacer_keys);
  
    ret = g_test_run ();
