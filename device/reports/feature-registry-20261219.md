@@ -1,5 +1,7 @@
 # 功能注册表（feature-registry）落地与自证 — 第 141 轮 lane C（2026-12-19）
 
+> **历史归档（2026-12-25）**：文中引用的 `versions/feature-registry.{tsv,md}` 已迁至 `device/archive/2026-12-25-ledgers/`，`scripts/feature-registry.py` 已不在当前 `device/scripts/`。正文为当时记录，未改。
+
 > 写面：仅 `versions/feature-registry.tsv`、`versions/feature-registry.md`、`scripts/feature-registry.py`、`reports/feature-registry-20261219.md`。
 > 零外发、零 git commit、零设备动作。属主机侧实现 + 自证。
 
