@@ -1,0 +1,11 @@
+job	job_name	runner	setup	sha	memorytexture_result	memorytexture_duration_s	colorstate_s	image_s	mipmap_s	gltexture_s
+7592520	gnomeos-x86_64	hetzner-1 (i5-13500)	wayland	f9e07ddc patched	95.07	19.54	21.06	5.69	1.32
+7503483	gnomeos-x86_64	redhat-runner-02 (Xeon 6330)	wayland	640a0634 pre-patch	22.6	5.17	7.79	2.47	1.26
+7569342	gnomeos-x86_64	redhat-runner-01	wayland	9fae511e upstream base	16.12	1.78	6.75	1.51	0.31
+7569923	gnomeos-x86_64	hetzner-2	wayland	e7c7bc0026 upstream	30.15	7.3	9.53	5.02	1.83
+7583893	gnomeos-x86_64	hetzner-2	wayland	d007d5c62e upstream	18.93	4.73	6.0	1.61	0.94
+7592521	fedora-x86_64	hetzner-2 (i5-13500)	wayland_gl (GDK_DISABLE=gles-api)	f9e07ddc patched	14.74	1.5	5.4	1.14	0.35
+7592521	fedora-x86_64	hetzner-2 (i5-13500)	x11 (xvfb)	f9e07ddc patched	10.89	1.48	5.24	1.24	0.27
+7503484	fedora-x86_64	redhat-runner-02	wayland_gl (GDK_DISABLE=gles-api)	640a0634 pre-patch	8.92	1.78	6.7	1.55	0.27
+7503484	fedora-x86_64	redhat-runner-02	x11 (xvfb)	640a0634 pre-patch	20.59	2.49	8.77	2.68	0.64
+7593413	gnomeos-x86_64	redhat-runner-01 (Xeon 6330)	wayland	f9e07ddc patched (rerun of 7592520)	OK	11.10	1.79	6.23	1.52	0.32

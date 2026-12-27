@@ -1,0 +1,19 @@
+# 只读 API 扫描（GNOME/gtk 项目 665），用于判 memorytexture 超时是否在上游常见
+# 时间：2026-12-27T09:0xZ，只读 GET；无任何写操作
+#
+# 1) 上游最近 300 条 failed job（3 页 × 100，/projects/665/jobs?scope[]=failed）中的 gnomeos-x86_64：
+#    7550020 (2026-12-18, runner redhat-runner, Xeon 6330)   trace 无 memorytexture TIMEOUT
+#    7516157 (2026-12-11, runner i5-13500)                   trace 无 memorytexture TIMEOUT
+#    7507510 (2026-12-09, runner i5-13500)                   trace 无 memorytexture TIMEOUT
+#    7505356 (2026-12-09, runner Xeon 6330)                  trace 无 memorytexture TIMEOUT
+#    => 上游近 300 条失败里 0 例 memorytexture 超时（4 例 gnomeos 失败都发生在更早阶段/别的测试）
+#
+# 2) 上游 main 上 gnomeos-x86_64 成功疑似基线（artifact testlog-wayland.json 里 memorytexture 项）：
+#    7569342 sha 9fae511e77（= f9e07ddc 的父提交）  redhat-runner-01 OK 16.12s
+#    7569923 sha e7c7bc0026                          hetzner-2        OK 30.15s
+#    7583893 sha d007d5c62e                          hetzner-2        OK 18.93s
+# 3) fork 自身基线（同分支 pre-patch）：
+#    7503483 sha 640a0634a7  redhat-runner-02 OK 22.60s（pipeline 1162005 success）
+# 4) 同一 sha 的 fedora 对照：
+#    7592521 sha f9e07ddc  hetzner-2 wayland_gl OK 14.74s / x11 OK 10.89s
+#    7503484 sha 640a0634  redhat-runner-02 wayland_gl OK 8.92s / x11 OK 20.59s
