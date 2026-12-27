@@ -120,6 +120,10 @@ echo "root_mount=$(awk '$2=="/"{print $1" "$3" "$4}' /proc/mounts 2>/dev/null | 
 echo "sys_firmware_efi=$(ls -ld /sys/firmware/efi 2>&1 | head -1)"
 echo "slot_active=$(qbootctl -a 2>/dev/null | head -1 || echo '')"
 echo "qbootctl_status=$(qbootctl 2>/dev/null | tr '\n' ';' | cut -c1-400 || echo '')"
+# 屏态读回（恢复读回增 dpms/brightness；只读 sysfs，无值写 na）
+_v=$(cat /sys/class/drm/card*-DSI-*/dpms 2>/dev/null | head -1); echo "drm_dpms=${_v:-na}"
+_v=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1); echo "bl_power=${_v:-na}"
+_v=$(cat /sys/class/backlight/*/actual_brightness 2>/dev/null | head -1); echo "actual_brightness=${_v:-na}"
 
 echo "--- block partitions (read-only) ---"
 echo "misc_dev=$(dev_of misc)"

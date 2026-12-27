@@ -21,6 +21,7 @@
 #         reboot-no-linux  串口不得出现 `Linux version` / 任一 GRUB 令牌
 #
 # 输出：stdout 一行 `PASS|FAIL Q-n ...`；detail 写 <out.txt>。rc：0 过 / 1 不过 / 2 用法错。
+# 屏态终态：本件属 L2 QEMU 轨（无 Linux 面板）⇒ detail 里显式标 screen_teardown=N/A + 原因。
 set -uo pipefail
 
 TOKEN_RIGHT="elden_grub_token=20261225"
@@ -66,6 +67,7 @@ do_highlight() {
 		fi
 	fi
 	if [ "$ok" = 1 ]; then
+		printf 'screen_teardown=N/A (L2 QEMU: 无 Linux 面板)\n' > "$art/screen-teardown.txt"
 		echo "PASS Q-2 highlight: AE(00,01)=$ae01 AE(00,02)=$ae02 (limit=$limit) still=$still"
 		return 0
 	fi
@@ -99,6 +101,8 @@ do_serial() {
 		echo "serial_total_token_20261225=$total_right serial_total_token_wrong=$total_wrong"
 		echo "# 注：串口内核日志因 keep_bootcon/earlycon 有重复行 + 'Unknown kernel command line parameters' + init 环境转储，"
 		echo "#     令牌在整份串口里会出现多次；判据口径 = Kernel command line 行内恰 1 次（draft §2.3 Q-3）。"
+		echo "screen_teardown=N/A"
+		echo "screen_teardown_reason=L2 QEMU 轨（无 Linux 面板，不驱动物理屏幕）"
 	} > "$outf" 2>/dev/null || true
 
 	case "$arm" in

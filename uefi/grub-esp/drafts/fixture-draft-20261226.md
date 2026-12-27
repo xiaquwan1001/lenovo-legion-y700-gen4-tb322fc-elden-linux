@@ -397,3 +397,15 @@ bash uefi/grub-esp/scripts/hil-grub-menu.sh --dry-run
 - 槽闸/锁：`device/scripts/lib-fastboot.sh`（`fb_boot_guard`/`fb_boot_safe`）、`device/scripts/fb-boot.sh`、`device/scripts/device-lock.sh`、
   `device/scripts/device-ctl`、`device/scripts/slot-switch.sh`
 - 踩坑：`uefi/pitfalls/sessions/{186,191,195,276,295,304,939}*`、`uefi/pitfalls/sessions/577*`、`device/pitfalls/sessions/954*`
+
+---
+
+## 附：收尾屏态终态口径（2026-12-27 增补；device/fixtures 统一入口）
+
+- 根因：2026-12-26 夜夹具收尾后显示器留在亮屏（`idle-delay=0` 永不自动熄屏）⇒ 整夜 −0.75A、37 次低电 boot-loop。
+- 真机 HIL 轨（`hil-grub-menu.sh`）：`final-readback` 之后（回到 Linux b 槽）统一调
+  `device/scripts/fixture-screen-teardown.sh --out <artifacts>`（会话总线 `org.gnome.ScreenSaver.SetActive(true)`
+  → 读回 `drm_dpms=Off`/`bl_power=4`）；未达 Off ⇒ `fail_stop`（不得写 PASS）。`hil-device-readback.sh`
+  读回增 `drm_dpms` / `bl_power` / `actual_brightness`（无值写 na）。
+- QEMU 轨（`qemu-grub-menu-assert.sh`，L2 无 Linux 面板）：detail/证据显式写 `screen_teardown=N/A` + 原因。
+- 状态：**host 语法/selftest 绿；HIL 真机未上机**（依赖 HIL 件与设备窗口）。

@@ -176,6 +176,22 @@ write_summary() {
 		echo "reason=${REASON}"
 		echo "bcb_written=${BCB_WRITTEN}"
 	} > "$OUT/summary.txt"
+	if [ -s "$OUT/screen-teardown.log" ]; then
+		grep -E '^(drm_dpms|bl_power|actual_brightness|screen_off|screen_teardown|screen_teardown_reason)=' "$OUT/screen-teardown.log" >> "$OUT/summary.txt" || true
+	fi
+}
+
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+teardown_screen() {
+	local tdout tdrc=0
+	if [ -x "$ROOT/device/scripts/fixture-screen-teardown.sh" ]; then
+		tdout=$(bash "$ROOT/device/scripts/fixture-screen-teardown.sh" --out "$OUT" 2>&1) || tdrc=$?
+	else
+		tdrc=4
+		tdout="screen_teardown=FAIL reason=missing-helper $ROOT/device/scripts/fixture-screen-teardown.sh"
+	fi
+	printf '%s\n' "$tdout" > "$OUT/screen-teardown.log"
+	return "$tdrc"
 }
 
 dc() { S_TIMEOUT=${S_TIMEOUT:-180} "$DEVICE_CTL" "$@"; }
@@ -208,7 +224,7 @@ cleanup_bcb_best_effort() {
 	echo "[hil] 清 BCB 后 misc 头 4K sha=$got（期望 ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7）" >&2
 }
 
-fail_stop() { REASON="$1"; echo "[hil] STOP: $1" >&2; cleanup_bcb_best_effort || true; STATUS=FAIL; write_summary; exit 1; }
+fail_stop() { REASON="$1"; echo "[hil] STOP: $1" >&2; cleanup_bcb_best_effort || true; teardown_screen || true; STATUS=FAIL; write_summary; exit 1; }
 
 # 1) 基线只读
 dc who > "$OUT/baseline-who.txt" 2>&1 || fail_stop "device-ctl who 失败（设备不在 Linux/不可达）"
@@ -302,6 +318,10 @@ case "$fin_cmd" in *androidboot.slot_suffix=_b*) : ;; *) fail_stop "H-4：/proc/
 
 STATUS=PASS
 REASON="H-1/H-2/H-3/H-4 阳性判据全过；H-5 阴性臂/H-6 全量恢复读回仍需后续设备窗口"
+# 收尾统一屏态终态：回到 Linux b 槽后必须熄屏并读回 drm_dpms=Off（HIL 看屏/重启不得把屏留在亮态）
+if ! teardown_screen; then
+	fail_stop "收尾屏态终态失败：熄屏/读回 drm_dpms=Off 未达（看 $OUT/screen-teardown.log）"
+fi
 write_summary
 echo "== HIL-GRUB-MENU PASS（L3；H-5/H-6 全量项未含在本轮）"
 exit 0
