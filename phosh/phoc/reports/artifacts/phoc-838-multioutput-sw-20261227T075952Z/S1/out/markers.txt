@@ -1,0 +1,17 @@
+1798358430 setup mode=S1 tag=S1 run=/tmp/phoc-838-mo/run/S1 uid=1001
+1798358430 start_phoc role=a socket=mo-1 pid=199339
+1798358431 socket_ready mo-1
+1798358432 start_stall tag=s1-out1 display=mo-1 output=HEADLESS-1 delay=0 color=3366cc
+1798358432 start_stall tag=s1-out2 display=mo-1 output=HEADLESS-2 delay=0 color=3366cc
+1798358433 randr step=s1-initial display=mo-1
+1798358433 grim step=s1-initial-headless1 output=HEADLESS-1
+1798358433 grim step=s1-initial-headless2 output=HEADLESS-2
+1798358433 grim step=s1-initial-full output=--
+1798358433 logsplit block=s1-end role=a bytes=8223
+1798358433 snap tag=s1-before-kill
+1798358433 stop_stall tag=s1-out1
+1798358433 stop_stall tag=s1-out2
+1798358433 stop_role role=a
+1798358434 randr step=s1-after-kill display=mo-1
+1798358434 snap tag=s1-after-kill
+1798358434 done mode=S1

@@ -1,0 +1,13 @@
+1798358600 setup mode=S7 tag=S7 run=/tmp/phoc-838-mo/run/S7 uid=1001
+1798358600 start_phoc role=a socket=mo-1 pid=210460
+1798358600 socket_ready mo-1
+1798358600 randr step=s7-initial display=mo-1
+1798358601 randr step=s7-after-off1 display=mo-1
+1798358602 randr step=s7-after-off2 display=mo-1
+1798358602 snap tag=s7-zero-outputs
+1798358603 randr step=s7-after-on1 display=mo-1
+1798358604 randr step=s7-after-on2 display=mo-1
+1798358604 snap tag=s7-before-kill
+1798358604 stop_role role=a
+1798358605 snap tag=s7-after-kill
+1798358605 done mode=S7

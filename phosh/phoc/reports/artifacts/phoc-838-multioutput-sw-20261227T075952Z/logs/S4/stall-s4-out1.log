@@ -1,0 +1,13 @@
+OUTPUT name=HEADLESS-2 t=6112.343
+OUTPUT name=HEADLESS-1 t=6112.343
+OUTPUT_AVAILABLE index=0 name=HEADLESS-2 t=6112.343
+OUTPUT_AVAILABLE index=1 name=HEADLESS-1 t=6112.343
+MAPPED namespace=s4-out1 output=HEADLESS-1 ack_delay=0 color=yes t=6112.343
+CONFIGURE serial=3 width=1280 height=720 t=6112.343
+ACK serial=3 delay_ms=0 w=1280 h=720 t=6112.345
+OUTPUT_REMOVED global=56 name=HEADLESS-2 t=6114.413
+CONFIGURE serial=7 width=720 height=1280 t=6115.475
+ACK serial=7 delay_ms=0 w=720 h=1280 t=6115.477
+OUTPUT name=HEADLESS-2 t=6116.547
+CONFIGURE serial=12 width=1280 height=720 t=6118.663
+ACK serial=12 delay_ms=0 w=1280 h=720 t=6118.665

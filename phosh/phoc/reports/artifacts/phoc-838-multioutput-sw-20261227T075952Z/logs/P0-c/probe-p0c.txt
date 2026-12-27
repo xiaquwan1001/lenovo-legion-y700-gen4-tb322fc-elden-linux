@@ -1,0 +1,3 @@
+grim_o_png=yes
+grim_full_png=yes
+grim=/usr/bin/grim

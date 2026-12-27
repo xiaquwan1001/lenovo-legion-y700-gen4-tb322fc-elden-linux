@@ -1,0 +1,34 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2194787）
+UTC=2026-12-27T08:03:54Z
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+phoc_comm=1
+phosh_comm=1
+usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+divert=0
+hold=iio-sensor-proxy,libssc-bin,libssc2,
+greetd=active
+opt=absent
+outputs_gvdb_sha=be346ed8f5efd594e9e67ae6e3f31e177340343093780edc30840a17d1e8591a
+journal_phoc_boot=0
+dmesg_gpu=0
+core=0
+tmp_base=absent
+nested_phoc=0
+--- live wlr-randr
+DSI-1 "(null) (null) (DSI-1)"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px, 165.000000 Hz (preferred, current)
+    1904x3040 px, 144.000000 Hz
+    1904x3040 px, 120.000000 Hz
+    1904x3040 px, 90.000000 Hz
+    1904x3040 px, 60.000000 Hz
+    1904x3040 px, 40.000000 Hz
+    1904x3040 px, 30.000000 Hz
+    1904x3040 px, 24.000000 Hz
+  Position: 0,0
+  Transform: 270
+  Scale: 3.199219
+  Adaptive Sync: disabled

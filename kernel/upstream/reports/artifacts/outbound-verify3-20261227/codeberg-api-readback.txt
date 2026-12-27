@@ -1,0 +1,16 @@
+# Codeberg API readback (verify-20261227c, readonly)
+time: 2026-12-27T09:00–09:05 UTC (direct no-proxy, unauthenticated public API)
+== libssc PR #143
+state=open merged=False mergeable=True draft=False title=sensor: fail pending task on SSC firmware error event (message 130)
+head=fix-message-130@3b90734dfee3207632d0450d044b8e5aecd4a4c9 base=main@61d3f4676e2bc88f2b1465bba8c411abd96d6764 created=2026-12-27T05:12:53+01:00 updated=2026-12-27T08:09:43+01:00
+changed_files=9 +207/-2 comments=0 review_comments=0
+body_len=1118 body_sha256=4f3b5261d75a724fb6f8a94f0c95a41af11fc1969ed5f354a189e5e06ab34e13 draft_sha256=51fcf54e7f9287f184144d70685191ae72785537d92d38614b443b4acda24bc8 body_matches_draft_drop_title_exact=True strip_equal=True has_Assisted_by=True
+commits: 3b90734d mocking: add test for firmware error event SOB=True; f80b7e88 sensor: fail pending task on firmware error event SOB=True
+pr_comments=[] pr_reviews=[]
+issue141 state=open comments=4
+  30768032 adamw 2026-12-26T15:06:20+01:00 :: Why would you send a stream-type: on-change event  to  a sensor that only suppor
+  30773708 DylanVanAssche 2026-12-26T16:46:52+01:00 :: Feel free to send a pull request with a patch for this. I haven't seen message 1
+  30815876 xuqianhui 2026-12-27T05:14:59+01:00 :: @adamw wrote in https://codeberg.org/DylanVanAssche/libssc/issues/141#issuecomme
+  30815915 xuqianhui 2026-12-27T05:17:04+01:00 :: @DylanVanAssche wrote in https://codeberg.org/DylanVanAssche/libssc/issues/141#i
+upstream branches: main@61d3f467; pages@bf4a8be0
+fork xuqianhui/libssc branches: fix-message-130@3b90734d; main@61d3f467; pages@bf4a8be0

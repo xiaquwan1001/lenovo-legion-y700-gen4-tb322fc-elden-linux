@@ -1,0 +1,95 @@
+T3	270	osk-session	PASS	PASS	396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json	
+T3	270	popup-e-visible	PASS	bbox area>=2000 within screen	area=84245 bbox=(81.9, 264.1, 194.1, 384.2) edge=False	
+T3	270	popup-e-glyphs	PASS	symbols[1:]=èéêëē	èéêëē	
+T3	270	popup-e-select0	PASS	'è'	'è'	
+T3	270	popup-e-select1	PASS	'é'	'é'	
+T3	270	popup-e-closed	PASS	no residual popup	area=238	
+T3	270	popup-o-visible	PASS	bbox area>=2000 within screen	area=112507 bbox=(781.1, 264.1, 938.4, 384.2) edge=False	
+T3	270	popup-o-glyphs	PASS	symbols[1:]=ôöòóœøōõ	òóôõöøōœ	
+T3	270	popup-o-select1	PASS	'ö'	'ö'	
+T3	270	popup-a-visible	PASS	bbox area>=2000 within screen	area=166632 bbox=(11.9, 320.1, 167.2, 440.1) edge=False	
+T3	270	popup-a-glyphs	PASS	symbols[1:]=àáâäæãåā	àáâãäåæā	
+T3	270	popup-a-select1	PASS	'á'	'á'	
+T3	270	popup-n-visible	PASS	bbox area>=2000 within screen	area=25890 bbox=(758.9, 427.9, 803.3, 496.1) edge=False	
+T3	270	popup-n-glyphs	PASS	symbols[1:]=ñ	ñ	
+T3	270	popup-n-select0	PASS	'ñ'	'ñ'	
+T3	270	popup-.-visible	PASS	bbox area>=2000 within screen	area=172381 bbox=(731.1, 432.0, 888.3, 552.0) edge=False	
+T3	270	popup-.-glyphs	PASS	symbols[1:]=#!,?-:'@	!#',-:?@	
+T3	270	popup-.-select1	PASS	'!'	'!'	
+T3	270	negative-short-press-e	PASS	text='e' no popup	text='e' diff_area=0	
+T3	270	negative-longpress-spring	PASS	text='' no popup	text='' diff_area=0	
+T3	270	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T3	270	negative-wrong-orientation-longpress	PASS	text='' no OSK candidate popup	text='' atspi_rc=0 cand_buttons=[] W=180	
+T3	270	pid-stable	PASS	same MainPID	150065 -> 150065	
+T3	90	osk-session	PASS	PASS	 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json	
+T3	90	popup-e-visible	PASS	bbox area>=2000 within screen	area=84245 bbox=(81.9, 264.1, 194.1, 384.2) edge=False	
+T3	90	popup-e-glyphs	PASS	symbols[1:]=èéêëē	èéêëē	
+T3	90	popup-e-select0	PASS	'è'	'è'	
+T3	90	popup-e-select1	PASS	'é'	'é'	
+T3	90	popup-e-closed	PASS	no residual popup	area=0	
+T3	90	popup-o-visible	PASS	bbox area>=2000 within screen	area=112507 bbox=(781.1, 264.1, 938.4, 384.2) edge=False	
+T3	90	popup-o-glyphs	PASS	symbols[1:]=ôöòóœøōõ	òóôõöøōœ	
+T3	90	popup-o-select1	PASS	'ö'	'ö'	
+T3	90	popup-a-visible	PASS	bbox area>=2000 within screen	area=166632 bbox=(11.9, 320.1, 167.2, 440.1) edge=False	
+T3	90	popup-a-glyphs	PASS	symbols[1:]=àáâäæãåā	àáâãäåæā	
+T3	90	popup-a-select1	PASS	'á'	'á'	
+T3	90	popup-n-visible	PASS	bbox area>=2000 within screen	area=25890 bbox=(758.9, 427.9, 803.3, 496.1) edge=False	
+T3	90	popup-n-glyphs	PASS	symbols[1:]=ñ	ñ	
+T3	90	popup-n-select0	PASS	'ñ'	'ñ'	
+T3	90	popup-.-visible	PASS	bbox area>=2000 within screen	area=172381 bbox=(731.1, 432.0, 888.3, 552.0) edge=False	
+T3	90	popup-.-glyphs	PASS	symbols[1:]=#!,?-:'@	!#',-:?@	
+T3	90	popup-.-select1	PASS	'!'	'!'	
+T3	90	negative-short-press-e	PASS	text='e' no popup	text='e' diff_area=0	
+T3	90	negative-longpress-spring	PASS	text='' no popup	text='' diff_area=0	
+T3	90	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T3	90	negative-wrong-orientation-longpress	PASS	text='' no OSK candidate popup	text='' atspi_rc=0 cand_buttons=[] W=0	
+T3	90	pid-stable	PASS	same MainPID	150065 -> 150065	
+T3	0	osk-session	PASS	PASS	: 248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T0.json	
+T3	0	popup-e-visible	PASS	bbox area>=2000 within screen	area=123654 bbox=(30.9, 640.2, 143.2, 760.2) edge=False	
+T3	0	popup-e-glyphs	PASS	symbols[1:]=èéêëē	èéêëē	
+T3	0	popup-e-select0	PASS	'è'	'è'	
+T3	0	popup-e-select1	FAIL	'é'	'è'	
+T3	0	popup-e-closed	FAIL	no residual popup	area=2024	
+T3	0	popup-o-visible	PASS	bbox area>=2000 within screen	area=173010 bbox=(426.0, 640.5, 583.3, 760.2) edge=False	
+T3	0	popup-o-glyphs	PASS	symbols[1:]=ôöòóœøōõ	òóôõöøōœ	
+T3	0	popup-o-select1	PASS	'ö'	'ö'	
+T3	0	popup-a-visible	PASS	bbox area>=2000 within screen	area=171217 bbox=(11.9, 690.2, 167.2, 810.2) edge=False	
+T3	0	popup-a-glyphs	PASS	symbols[1:]=àáâäæãåā	àáâãäåæā	
+T3	0	popup-a-select1	PASS	'á'	'á'	
+T3	0	popup-n-visible	PASS	bbox area>=2000 within screen	area=25648 bbox=(467.0, 792.1, 511.4, 860.2) edge=False	
+T3	0	popup-n-glyphs	PASS	symbols[1:]=ñ	ñ	
+T3	0	popup-n-select0	PASS	'ñ'	'ñ'	
+T3	0	popup-.-visible	PASS	bbox area>=2000 within screen	area=171985 bbox=(426.0, 790.2, 583.3, 910.2) edge=False	
+T3	0	popup-.-glyphs	PASS	symbols[1:]=#!,?-:'@	!#',-:?@	
+T3	0	popup-.-select1	PASS	'!'	'!'	
+T3	0	negative-short-press-e	PASS	text='e' no popup	text='e' diff_area=986	
+T3	0	negative-longpress-spring	PASS	text='' no popup	text='' diff_area=230	
+T3	0	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T3	0	negative-wrong-orientation-longpress	PASS	out-of-bounds rejected	native=None W=270 text=''	
+T3	0	pid-stable	PASS	same MainPID	150065 -> 150065	
+T3	180	osk-session	PASS	PASS	248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T180.json	
+T3	180	popup-e-visible	PASS	bbox area>=2000 within screen	area=123680 bbox=(30.9, 640.2, 143.2, 760.2) edge=False	
+T3	180	popup-e-glyphs	PASS	symbols[1:]=èéêëē	èéêëē	
+T3	180	popup-e-select0	PASS	'è'	'è'	
+T3	180	popup-e-select1	PASS	'é'	'é'	
+T3	180	popup-e-closed	PASS	no residual popup	area=1077	
+T3	180	popup-o-visible	PASS	bbox area>=2000 within screen	area=173010 bbox=(426.0, 640.5, 583.3, 760.2) edge=False	
+T3	180	popup-o-glyphs	PASS	symbols[1:]=ôöòóœøōõ	òóôõöøōœ	
+T3	180	popup-o-select1	PASS	'ö'	'ö'	
+T3	180	popup-a-visible	PASS	bbox area>=2000 within screen	area=171217 bbox=(11.9, 690.2, 167.2, 810.2) edge=False	
+T3	180	popup-a-glyphs	PASS	symbols[1:]=àáâäæãåā	àáâãäåæā	
+T3	180	popup-a-select1	PASS	'á'	'á'	
+T3	180	popup-n-visible	PASS	bbox area>=2000 within screen	area=25649 bbox=(467.0, 792.1, 511.4, 860.2) edge=False	
+T3	180	popup-n-glyphs	PASS	symbols[1:]=ñ	ñ	
+T3	180	popup-n-select0	PASS	'ñ'	'ñ'	
+T3	180	popup-.-visible	PASS	bbox area>=2000 within screen	area=171986 bbox=(426.0, 790.2, 583.3, 910.2) edge=False	
+T3	180	popup-.-glyphs	PASS	symbols[1:]=#!,?-:'@	!#',-:?@	
+T3	180	popup-.-select1	PASS	'!'	'!'	
+T3	180	negative-short-press-e	PASS	text='e' no popup	text='e' diff_area=838	
+T3	180	negative-longpress-spring	PASS	text='' no popup	text='' diff_area=230	
+T3	180	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T3	180	negative-wrong-orientation-longpress	PASS	out-of-bounds rejected	native=None W=90 text=''	
+T3	180	pid-stable	PASS	same MainPID	150065 -> 150065	
+T3		journal-no-critical	PASS	0	critical=0 lines=1080	
+T3		journal-pos-osk-key-assertion-observation	SKIP	（观察项）长按 central spring 触发 5×POS_IS_OSK_KEY assertion，非 critical	pos_osk_key=20 other=20 a11y_probe=1060	
+T3		journal-a11y-probe-assertion-observation	SKIP	（夹具副作用）AT-SPI 树遍历触发 impl_GetActions/GetExtents 断言	a11y_probe=1060	

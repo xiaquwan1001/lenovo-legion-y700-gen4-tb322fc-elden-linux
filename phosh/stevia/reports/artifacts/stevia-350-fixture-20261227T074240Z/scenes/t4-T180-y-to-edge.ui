@@ -1,0 +1,11 @@
+down 0 506 609
+move 0 446 589
+move 0 387 569
+move 0 327 549
+move 0 268 529
+move 0 208 509
+move 0 148 489
+move 0 89 469
+move 0 29 449
+sleep 100
+up 0

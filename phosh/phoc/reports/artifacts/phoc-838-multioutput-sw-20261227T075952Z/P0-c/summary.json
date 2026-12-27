@@ -1,0 +1,130 @@
+{
+  "mode": "P0-c",
+  "build": "0002b",
+  "evidence": "/home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-c",
+  "env": {
+    "mode": "P0-c",
+    "tag": "P0-c",
+    "base": "/tmp/phoc-838-mo",
+    "run": "/tmp/phoc-838-mo/run/P0-c",
+    "uid": "1001",
+    "phoc_bin": "/tmp/phoc-838-mo/phoc",
+    "phoc_bin_sha": "bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d",
+    "phoc_lib_present": "yes",
+    "wlr_randr": "/usr/bin/wlr-randr",
+    "grim": "/usr/bin/grim",
+    "wlrctl": "/usr/bin/wlrctl",
+    "gdbus": "/usr/bin/gdbus",
+    "python3": "/usr/bin/python3",
+    "phoc_layer_stall": "/tmp/phoc-838-mo/bin/phoc-layer-stall",
+    "wlr_ftl_close": "missing",
+    "outputs": "2",
+    "parent_mode": "1904x1520",
+    "renderer": "",
+    "debug_domains": "phoc-layout-transaction phoc-layer-surface phoc-layer-shell"
+  },
+  "result": "PASS",
+  "counts": {
+    "PASS": 14,
+    "FAIL": 0,
+    "SKIP": 0,
+    "INFO": 0
+  },
+  "checks": [
+    {
+      "id": "snaps-present",
+      "status": "PASS",
+      "detail": "1 snapshots",
+      "values": {
+        "tags": [
+          "p0c"
+        ]
+      }
+    },
+    {
+      "id": "live-phosh-p0c",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-p0c",
+      "status": "PASS",
+      "detail": "phoc_comm=2 >= 1"
+    },
+    {
+      "id": "iso-dmesg_gpu-p0c",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-p0c",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-p0c",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-p0c",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-p0c",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-p0c",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-p0c",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "p0c-grim-o-png",
+      "status": "PASS",
+      "detail": "grim -o produced a PNG"
+    },
+    {
+      "id": "p0c-grim-o-flag",
+      "status": "PASS",
+      "detail": "grim --help lists -o"
+    },
+    {
+      "id": "png-p0c-headless2-nonblack",
+      "status": "PASS",
+      "detail": "1280x720 mean=204.0 nonblack=1.000",
+      "values": {
+        "width": 1280,
+        "height": 720,
+        "channels": 3,
+        "samples": 40070,
+        "mean": 204.0,
+        "nonblack_fraction": 1.0,
+        "black_fraction": 0.0,
+        "decoder": "stdlib"
+      }
+    },
+    {
+      "id": "png-p0c-full-nonblack",
+      "status": "PASS",
+      "detail": "2560x720 mean=102.0 nonblack=0.500",
+      "values": {
+        "width": 2560,
+        "height": 720,
+        "channels": 3,
+        "samples": 40070,
+        "mean": 102.01,
+        "nonblack_fraction": 0.5,
+        "black_fraction": 0.5,
+        "decoder": "stdlib"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# WAYLAND_DISPLAY=mo-c1
+WL-2 "Wayland output 2"
+  Enabled: yes
+  Modes:
+    1904x1520 px (current)
+  Position: 1904,0
+  Transform: normal
+  Scale: 1.000000
+  Adaptive Sync: enabled
+WL-1 "Wayland output 1"
+  Enabled: yes
+  Modes:
+    1904x1520 px (current)
+  Position: 0,0
+  Transform: normal
+  Scale: 1.000000
+  Adaptive Sync: enabled
+rc=0

@@ -1,0 +1,21 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[16:44:15] T3 start: 长按字符候选弹窗（AT-SPI 候选+像素 bbox+插入字符）四朝向
+[16:44:26] PASS osk-session T=270 expected='PASS' actual='396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json' 
+[16:44:31] T3 done: fails=0
+Traceback (most recent call last):
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 1028, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 1018, in main
+    {"t0": phase_t0, "t1": phase_t1, "t2": phase_t2,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "t3": phase_t3, "t4": phase_t4}[args.phase]()
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 736, in phase_t3
+    pb = popup_bbox(pre, pop)
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 428, in popup_bbox
+    best = largest_component_bbox(mask)
+  File "/home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/stevia-350/scripts/stevia-fixture-device.py", line 392, in largest_component_bbox
+    ys, xs = np.where(mask)
+             ^^
+NameError: name 'np' is not defined

@@ -1,0 +1,184 @@
+{
+  "mode": "S3b",
+  "build": "0002b",
+  "evidence": "/home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S3b",
+  "env": {
+    "mode": "S3b",
+    "tag": "S3b",
+    "base": "/tmp/phoc-838-mo",
+    "run": "/tmp/phoc-838-mo/run/S3b",
+    "uid": "1001",
+    "phoc_bin": "/tmp/phoc-838-mo/phoc",
+    "phoc_bin_sha": "bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d",
+    "phoc_lib_present": "yes",
+    "wlr_randr": "/usr/bin/wlr-randr",
+    "grim": "/usr/bin/grim",
+    "wlrctl": "/usr/bin/wlrctl",
+    "gdbus": "/usr/bin/gdbus",
+    "python3": "/usr/bin/python3",
+    "phoc_layer_stall": "/tmp/phoc-838-mo/bin/phoc-layer-stall",
+    "wlr_ftl_close": "missing",
+    "outputs": "2",
+    "parent_mode": "1904x1520",
+    "renderer": "",
+    "debug_domains": "phoc-layout-transaction phoc-layer-surface phoc-layer-shell"
+  },
+  "result": "PASS",
+  "counts": {
+    "PASS": 28,
+    "FAIL": 0,
+    "SKIP": 0,
+    "INFO": 0
+  },
+  "checks": [
+    {
+      "id": "snaps-present",
+      "status": "PASS",
+      "detail": "2 snapshots",
+      "values": {
+        "tags": [
+          "s3b-after-kill",
+          "s3b-before-kill"
+        ]
+      }
+    },
+    {
+      "id": "live-phosh-s3b-after-kill",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-s3b-after-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=1 >= 1"
+    },
+    {
+      "id": "nested-gone-s3b-after-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=1"
+    },
+    {
+      "id": "nested-procs-gone-s3b-after-kill",
+      "status": "PASS",
+      "detail": "nested_alive=0"
+    },
+    {
+      "id": "iso-dmesg_gpu-s3b-after-kill",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-s3b-after-kill",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-s3b-after-kill",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-s3b-after-kill",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-s3b-after-kill",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-s3b-after-kill",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-s3b-after-kill",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "live-phosh-s3b-before-kill",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-s3b-before-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=2 >= 1"
+    },
+    {
+      "id": "iso-dmesg_gpu-s3b-before-kill",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-s3b-before-kill",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-s3b-before-kill",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-s3b-before-kill",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-s3b-before-kill",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-s3b-before-kill",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-s3b-before-kill",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "s3b-critical",
+      "status": "PASS",
+      "detail": "critical=0"
+    },
+    {
+      "id": "s3b-uaf",
+      "status": "PASS",
+      "detail": "uaf=0"
+    },
+    {
+      "id": "s3b-timeout",
+      "status": "PASS",
+      "detail": "timeout x2 (two delayed-ack rotations)"
+    },
+    {
+      "id": "s3b-assertion-clean",
+      "status": "PASS",
+      "detail": "assertion=0 (0002b generation drops the stale ack)",
+      "values": {
+        "samples": []
+      }
+    },
+    {
+      "id": "s3b-block-s3b-rot1",
+      "status": "PASS",
+      "detail": "starts=1 finishes=0"
+    },
+    {
+      "id": "s3b-block-s3b-rot2",
+      "status": "PASS",
+      "detail": "starts=1 finishes=0"
+    },
+    {
+      "id": "s3b-transform-applied",
+      "status": "PASS",
+      "detail": "HEADLESS-1 transform=270"
+    }
+  ]
+}

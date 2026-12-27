@@ -1,0 +1,45 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+== mode=S3 build=0002b tag=S3 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2177064）
+[lock] acquired（1 pid=2177077）
+[lock] acquired（1 pid=2177139）
+[lock] acquired（1 pid=2177219）
+[lock] acquired（1 pid=2177284）
+[lock] acquired（1 pid=2177351）
+[lock] acquired（1 pid=2177420）
+dbus-daemon[189326]: [session uid=1001 pid=189326 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=189349 comm="/tmp/phoc-838-mo/phoc -v --socket mo-1 -C /tmp/pho")
+dbus-daemon[189326]: [session uid=1001 pid=189326 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S3 run=/tmp/phoc-838-mo/run/S3
+A connection to the bus can't be made
+[lock] acquired（1 pid=2177640）
+-rw-r--r-- 1 root root 61440 12月27日 15:57 /tmp/phoc-838-mo/out-S3.tar
+[lock] acquired（1 pid=2177657）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075715Z/S3
+PASS mode=S3 build=0002b PASS=34 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075715Z/S3/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2177986）
+base_absent
+== mode=S3b build=0002b tag=S3b base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2178005）
+[lock] acquired（1 pid=2178017）
+[lock] acquired（1 pid=2178079）
+[lock] acquired（1 pid=2178151）
+[lock] acquired（1 pid=2178220）
+[lock] acquired（1 pid=2178281）
+[lock] acquired（1 pid=2178341）
+dbus-daemon[190301]: [session uid=1001 pid=190301 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=190324 comm="/tmp/phoc-838-mo/phoc -v --socket mo-1 -C /tmp/pho")
+dbus-daemon[190301]: [session uid=1001 pid=190301 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S3b run=/tmp/phoc-838-mo/run/S3b
+A connection to the bus can't be made
+[lock] acquired（1 pid=2178617）
+-rw-r--r-- 1 root root 30720 12月27日 15:57 /tmp/phoc-838-mo/out-S3b.tar
+[lock] acquired（1 pid=2178634）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075715Z/S3b
+FAIL mode=S3b build=0002b PASS=26 FAIL=2 SKIP=0 INFO=0
+  FAIL s3b-timeout                        timeout x1 (expected 2) ['(phoc:190324): phoc-layout-transaction-WARNING **: 15:57:37.561: Timeout (3000ms) expired with 1 configures pending']
+  FAIL s3b-block-s3b-rot2                 starts=0 finishes=0 (expected starts>=1, finishes=0)
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075715Z/S3b/summary.json
+-- assert rc=1
+[lock] acquired（1 pid=2178674）
+base_absent

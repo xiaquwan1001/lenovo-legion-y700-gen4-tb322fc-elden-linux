@@ -1,0 +1,5 @@
+1798358418 setup mode=P0-f tag=P0-f run=/tmp/phoc-838-mo/run/P0-f uid=1001
+1798358418 start_phoc role=a socket=probe-1 pid=197994
+1798358418 socket_ready probe-1
+1798358420 snap tag=p0f
+1798358420 done mode=P0-f

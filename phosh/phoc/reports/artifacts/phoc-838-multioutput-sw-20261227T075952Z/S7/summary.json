@@ -1,0 +1,281 @@
+{
+  "mode": "S7",
+  "build": "0002b",
+  "evidence": "/home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T080317Z/S7",
+  "env": {
+    "mode": "S7",
+    "tag": "S7",
+    "base": "/tmp/phoc-838-mo",
+    "run": "/tmp/phoc-838-mo/run/S7",
+    "uid": "1001",
+    "phoc_bin": "/tmp/phoc-838-mo/phoc",
+    "phoc_bin_sha": "bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d",
+    "phoc_lib_present": "yes",
+    "wlr_randr": "/usr/bin/wlr-randr",
+    "grim": "/usr/bin/grim",
+    "wlrctl": "/usr/bin/wlrctl",
+    "gdbus": "/usr/bin/gdbus",
+    "python3": "/usr/bin/python3",
+    "phoc_layer_stall": "missing",
+    "wlr_ftl_close": "missing",
+    "outputs": "2",
+    "parent_mode": "1904x1520",
+    "renderer": "",
+    "debug_domains": "phoc-layout-transaction phoc-layer-surface phoc-layer-shell"
+  },
+  "result": "PASS",
+  "counts": {
+    "PASS": 30,
+    "FAIL": 0,
+    "SKIP": 0,
+    "INFO": 7
+  },
+  "checks": [
+    {
+      "id": "snaps-present",
+      "status": "PASS",
+      "detail": "3 snapshots",
+      "values": {
+        "tags": [
+          "s7-after-kill",
+          "s7-before-kill",
+          "s7-zero-outputs"
+        ]
+      }
+    },
+    {
+      "id": "live-phosh-s7-after-kill",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-s7-after-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=1 >= 1"
+    },
+    {
+      "id": "nested-gone-s7-after-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=1"
+    },
+    {
+      "id": "nested-procs-gone-s7-after-kill",
+      "status": "PASS",
+      "detail": "nested_alive=0"
+    },
+    {
+      "id": "iso-dmesg_gpu-s7-after-kill",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-s7-after-kill",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-s7-after-kill",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-s7-after-kill",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-s7-after-kill",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-s7-after-kill",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-s7-after-kill",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "live-phosh-s7-before-kill",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-s7-before-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=2 >= 1"
+    },
+    {
+      "id": "iso-dmesg_gpu-s7-before-kill",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-s7-before-kill",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-s7-before-kill",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-s7-before-kill",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-s7-before-kill",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-s7-before-kill",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-s7-before-kill",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "live-phosh-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "phoc_comm=2 >= 1"
+    },
+    {
+      "id": "iso-dmesg_gpu-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-s7-zero-outputs",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "s7-s7-initial",
+      "status": "INFO",
+      "detail": "outputs=['HEADLESS-1', 'HEADLESS-2'] enabled=['HEADLESS-1', 'HEADLESS-2']",
+      "values": {
+        "outputs": [
+          "HEADLESS-1",
+          "HEADLESS-2"
+        ],
+        "enabled": [
+          "HEADLESS-1",
+          "HEADLESS-2"
+        ]
+      }
+    },
+    {
+      "id": "s7-s7-after-off1",
+      "status": "INFO",
+      "detail": "outputs=['HEADLESS-1', 'HEADLESS-2'] enabled=['HEADLESS-2']",
+      "values": {
+        "outputs": [
+          "HEADLESS-1",
+          "HEADLESS-2"
+        ],
+        "enabled": [
+          "HEADLESS-2"
+        ]
+      }
+    },
+    {
+      "id": "s7-s7-after-off2",
+      "status": "INFO",
+      "detail": "outputs=['HEADLESS-1', 'HEADLESS-2'] enabled=[]",
+      "values": {
+        "outputs": [
+          "HEADLESS-1",
+          "HEADLESS-2"
+        ],
+        "enabled": []
+      }
+    },
+    {
+      "id": "s7-s7-after-on1",
+      "status": "INFO",
+      "detail": "outputs=['HEADLESS-1', 'HEADLESS-2'] enabled=['HEADLESS-1']",
+      "values": {
+        "outputs": [
+          "HEADLESS-1",
+          "HEADLESS-2"
+        ],
+        "enabled": [
+          "HEADLESS-1"
+        ]
+      }
+    },
+    {
+      "id": "s7-s7-after-on2",
+      "status": "INFO",
+      "detail": "outputs=['HEADLESS-1', 'HEADLESS-2'] enabled=['HEADLESS-1', 'HEADLESS-2']",
+      "values": {
+        "outputs": [
+          "HEADLESS-1",
+          "HEADLESS-2"
+        ],
+        "enabled": [
+          "HEADLESS-1",
+          "HEADLESS-2"
+        ]
+      }
+    },
+    {
+      "id": "s7-zero-output-facts",
+      "status": "INFO",
+      "detail": "phoc alive with 0 outputs: yes; alive after --on: yes",
+      "values": {
+        "alive_zero": "yes",
+        "alive_reon": "yes"
+      }
+    },
+    {
+      "id": "s7-log-facts",
+      "status": "INFO",
+      "detail": "assertion=0 critical=0 timeout=0 (facts only)",
+      "values": {
+        "assertion": 0,
+        "critical": 0,
+        "timeout": 0
+      }
+    }
+  ]
+}

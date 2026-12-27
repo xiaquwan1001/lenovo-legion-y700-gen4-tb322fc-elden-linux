@@ -1,0 +1,29 @@
+id	name	stage	status	allow_failure	failure_reason	duration
+7592517	container:fedora	prepare	success	False	None	10.294618
+7592518	container:android	prepare	success	False	None	10.077153
+7592519	style-check-diff	check	manual	True	None	None
+7592520	gnomeos-x86_64	build	failed	False	script_failure	1241.766215
+7592521	fedora-x86_64	build	success	False	None	1334.24661
+7592522	release-build	build	success	False	None	1193.637601
+7592523	fedora-clang	build	success	False	None	812.911073
+7592524	fedora-mingw64	build	success	False	None	78.469731
+7592525	msys2-ucrt64	build	manual	True	None	None
+7592526	msys2-clang64	build	success	False	None	567.506284
+7592527	macos-arm64	build	failed	False	script_failure	21.371403
+7592528	vs2019-x64	build	success	False	None	822.363678
+7592529	android: [aarch64]	build	success	False	None	384.806771
+7592530	android: [x86_64]	build	success	False	None	131.610986
+7592531	gobject-linter	analysis	success	False	None	56.098043
+7592532	gobject-linter-latest	analysis	success	True	None	127.360389
+7592533	static-scan	analysis	success	True	None	624.058694
+7592534	sanitizer-build	analysis	success	False	None	1296.909481
+7592535	reference	docs	success	False	None	129.884314
+7592536	android:demo	android	manual	True	None	None
+7592537	android:nodeeditor	android	manual	True	None	None
+7592538	android-signer	android	skipped	False	None	None
+7592539	flatpak:demo	flatpak	manual	True	None	None
+7592540	flatpak:demo:aarch64	flatpak	manual	True	None	None
+7592541	flatpak:widget-factory	flatpak	manual	True	None	None
+7592542	flatpak:widget-factory:aarch64	flatpak	manual	True	None	None
+7592543	flatpak:node-editor	flatpak	manual	True	None	None
+7592544	flatpak:node-editor:aarch64	flatpak	manual	True	None	None

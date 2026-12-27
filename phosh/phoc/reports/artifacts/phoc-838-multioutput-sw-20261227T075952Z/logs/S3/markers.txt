@@ -1,0 +1,22 @@
+1798358451 setup mode=S3 tag=S3 run=/tmp/phoc-838-mo/run/S3 uid=1001
+1798358451 start_phoc role=a socket=mo-1 pid=201111
+1798358451 socket_ready mo-1
+1798358451 start_stall tag=s3-a display=mo-1 output=HEADLESS-1 delay=never color=3366cc
+1798358451 start_stall tag=s3-b display=mo-1 output=HEADLESS-2 delay=0 color=ccb333
+1798358453 randr step=s3-initial display=mo-1
+1798358453 grim step=s3-initial-headless2 output=HEADLESS-2
+1798358453 logsplit block=s3-rot-a-start role=a bytes=8217
+1798358454 logsplit block=s3-rot-a-end role=a bytes=8533
+1798358454 logsplit block=s3-rot-b-start role=a bytes=8533
+1798358454 logsplit block=s3-rot-b-end role=a bytes=9123
+1798358455 grim step=s3-t1-headless2 output=HEADLESS-2
+1798358455 randr step=s3-t1 display=mo-1
+1798358456 grim step=s3-t2-headless2 output=HEADLESS-2
+1798358459 grim step=s3-t3-headless2 output=HEADLESS-2
+1798358459 randr step=s3-after display=mo-1
+1798358459 snap tag=s3-before-kill
+1798358459 stop_stall tag=s3-a
+1798358459 stop_stall tag=s3-b
+1798358459 stop_role role=a
+1798358460 snap tag=s3-after-kill
+1798358460 done mode=S3

@@ -1,0 +1,9 @@
+1798358412 setup mode=P0-d tag=P0-d run=/tmp/phoc-838-mo/run/P0-d uid=1001
+1798358412 start_phoc role=p socket=mo-parent pid=197343
+1798358412 socket_ready mo-parent
+1798358413 randr step=initial display=mo-parent
+1798358413 start_phoc role=c socket=mo-c pid=197429
+1798358413 socket_ready mo-c
+1798358414 randr step=child-initial display=mo-c
+1798358414 snap tag=p0d
+1798358414 done mode=P0-d

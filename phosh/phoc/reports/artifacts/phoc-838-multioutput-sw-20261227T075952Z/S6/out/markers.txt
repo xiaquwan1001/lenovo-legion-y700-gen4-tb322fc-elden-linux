@@ -1,0 +1,72 @@
+1798358508 setup mode=S6 tag=S6 run=/tmp/phoc-838-mo/run/S6 uid=1001
+1798358508 start_phoc role=p socket=mo-parent pid=205284
+1798358508 socket_ready mo-parent
+1798358510 randr step=initial display=mo-parent
+1798358510 start_phoc role=c1 socket=mo-c1 pid=205366
+1798358510 socket_ready mo-c1
+1798358511 randr step=s6-r1-initial display=mo-c1
+1798358511 start_stall tag=s6-wl1-1 display=mo-c1 output=WL-1 delay=0 color=33cc66
+1798358511 start_stall tag=s6-wl2-1 display=mo-c1 output=WL-2 delay=0 color=ff00ff
+1798358512 logsplit block=s6-r1-start role=c1 bytes=8383
+1798358514 logsplit block=s6-r1-end role=c1 bytes=8790
+1798358514 randr step=s6-r1-after display=mo-c1
+1798358514 grim step=s6-r1-after-wl1 output=WL-1
+1798358514 snap tag=s6-r1
+1798358514 stop_stall tag=s6-wl1-1
+1798358514 stop_stall tag=s6-wl2-1
+1798358514 stop_role role=c1
+1798358515 start_phoc role=c2 socket=mo-c2 pid=205592
+1798358515 socket_ready mo-c2
+1798358517 randr step=s6-r2-initial display=mo-c2
+1798358517 start_stall tag=s6-wl1-2 display=mo-c2 output=WL-1 delay=0 color=33cc66
+1798358517 start_stall tag=s6-wl2-2 display=mo-c2 output=WL-2 delay=0 color=ff00ff
+1798358518 logsplit block=s6-r2-start role=c2 bytes=8383
+1798358519 logsplit block=s6-r2-end role=c2 bytes=8790
+1798358519 randr step=s6-r2-after display=mo-c2
+1798358519 grim step=s6-r2-after-wl1 output=WL-1
+1798358519 snap tag=s6-r2
+1798358519 stop_stall tag=s6-wl1-2
+1798358519 stop_stall tag=s6-wl2-2
+1798358520 stop_role role=c2
+1798358521 start_phoc role=c3 socket=mo-c3 pid=205833
+1798358521 socket_ready mo-c3
+1798358522 randr step=s6-r3-initial display=mo-c3
+1798358522 start_stall tag=s6-wl1-3 display=mo-c3 output=WL-1 delay=0 color=33cc66
+1798358522 start_stall tag=s6-wl2-3 display=mo-c3 output=WL-2 delay=0 color=ff00ff
+1798358523 logsplit block=s6-r3-start role=c3 bytes=8383
+1798358525 logsplit block=s6-r3-end role=c3 bytes=8790
+1798358525 randr step=s6-r3-after display=mo-c3
+1798358525 grim step=s6-r3-after-wl1 output=WL-1
+1798358525 snap tag=s6-r3
+1798358525 stop_stall tag=s6-wl1-3
+1798358525 stop_stall tag=s6-wl2-3
+1798358525 stop_role role=c3
+1798358526 start_phoc role=c4 socket=mo-c4 pid=206117
+1798358526 socket_ready mo-c4
+1798358528 randr step=s6-r4-initial display=mo-c4
+1798358528 start_stall tag=s6-wl1-4 display=mo-c4 output=WL-1 delay=0 color=33cc66
+1798358528 start_stall tag=s6-wl2-4 display=mo-c4 output=WL-2 delay=0 color=ff00ff
+1798358529 logsplit block=s6-r4-start role=c4 bytes=8383
+1798358530 logsplit block=s6-r4-end role=c4 bytes=8790
+1798358530 randr step=s6-r4-after display=mo-c4
+1798358530 grim step=s6-r4-after-wl1 output=WL-1
+1798358530 snap tag=s6-r4
+1798358530 stop_stall tag=s6-wl1-4
+1798358530 stop_stall tag=s6-wl2-4
+1798358531 stop_role role=c4
+1798358532 start_phoc role=c5 socket=mo-c5 pid=206379
+1798358532 socket_ready mo-c5
+1798358533 randr step=s6-r5-initial display=mo-c5
+1798358533 start_stall tag=s6-wl1-5 display=mo-c5 output=WL-1 delay=0 color=33cc66
+1798358533 start_stall tag=s6-wl2-5 display=mo-c5 output=WL-2 delay=0 color=ff00ff
+1798358534 logsplit block=s6-r5-start role=c5 bytes=8383
+1798358536 logsplit block=s6-r5-end role=c5 bytes=8790
+1798358536 randr step=s6-r5-after display=mo-c5
+1798358536 grim step=s6-r5-after-wl1 output=WL-1
+1798358536 snap tag=s6-r5
+1798358536 stop_stall tag=s6-wl1-5
+1798358536 stop_stall tag=s6-wl2-5
+1798358536 stop_role role=c5
+1798358537 stop_role role=p
+1798358538 snap tag=s6-after-kill
+1798358538 done mode=S6

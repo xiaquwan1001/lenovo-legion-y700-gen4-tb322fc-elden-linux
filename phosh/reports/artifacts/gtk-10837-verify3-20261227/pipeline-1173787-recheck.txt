@@ -1,0 +1,8 @@
+# GTK !10837 pipeline 1173787 recheck (verify-20261227c, readonly)
+time: 2026-12-27T09:00 UTC (direct no-proxy)
+pipeline: id=1173787 status=failed sha=f9e07ddc updated_at=2026-12-27T07:33:28.709Z finished_at=2026-12-27T07:33:28.702Z
+jobs total=28 status_counts={'failed': 2, 'manual': 10, 'skipped': 1, 'success': 15}
+retried_jobs=[] changes_vs_verify2_tsv=[]
+failed_jobs=[(7592527, 'macos-arm64', 'script_failure'), (7592520, 'gnomeos-x86_64', 'script_failure')]
+result: pipeline not rerun; same 28 job ids and statuses as verify-20261227b; updated_at unchanged (2026-12-27T07:33:28.709Z).
+note: verify-20261227b report narrative miscounted statuses (said success 18/manual 6); actual evidence tsv and recheck both = success 15, manual 10, failed 2, skipped 1.

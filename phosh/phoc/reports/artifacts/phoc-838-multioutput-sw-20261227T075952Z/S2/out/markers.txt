@@ -1,0 +1,29 @@
+1798358439 setup mode=S2 tag=S2 run=/tmp/phoc-838-mo/run/S2 uid=1001
+1798358439 start_phoc role=a socket=mo-1 pid=200147
+1798358439 socket_ready mo-1
+1798358439 start_stall tag=s2-out1 display=mo-1 output=HEADLESS-1 delay=0 color=3366cc
+1798358439 start_stall tag=s2-out2 display=mo-1 output=HEADLESS-2 delay=0 color=ccb333
+1798358441 randr step=s2-initial display=mo-1
+1798358441 grim step=s2-initial-headless1 output=HEADLESS-1
+1798358441 grim step=s2-initial-headless2 output=HEADLESS-2
+1798358441 logsplit block=s2-rot1-start role=a bytes=8223
+1798358442 logsplit block=s2-rot1-end role=a bytes=8814
+1798358442 randr step=s2-after-rot1 display=mo-1
+1798358442 grim step=s2-after-rot1-headless1 output=HEADLESS-1
+1798358442 logsplit block=s2-rot2-start role=a bytes=8814
+1798358443 logsplit block=s2-rot2-end role=a bytes=9404
+1798358443 randr step=s2-after-rot2 display=mo-1
+1798358443 grim step=s2-after-rot2-headless1 output=HEADLESS-1
+1798358443 grim step=s2-after-rot2-headless2 output=HEADLESS-2
+1798358443 logsplit block=s2-restore1-start role=a bytes=9404
+1798358444 logsplit block=s2-restore1-end role=a bytes=9996
+1798358444 logsplit block=s2-restore2-start role=a bytes=9996
+1798358445 logsplit block=s2-restore2-end role=a bytes=10588
+1798358445 randr step=s2-restored display=mo-1
+1798358445 grim step=s2-restored-headless1 output=HEADLESS-1
+1798358445 snap tag=s2-before-kill
+1798358445 stop_stall tag=s2-out1
+1798358445 stop_stall tag=s2-out2
+1798358445 stop_role role=a
+1798358447 snap tag=s2-after-kill
+1798358447 done mode=S2

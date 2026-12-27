@@ -1,0 +1,6 @@
+TOPLEVEL index=0 app_id=wlroots title=wlroots - WL-1
+MATCH count=1
+REQUEST close index=0 app_id=wlroots title=wlroots - WL-1 t=6132.201
+EVENT closed app_id=wlroots title=wlroots - WL-1 t=6132.203
+RESULT matched=1 closed=1
+rc=0

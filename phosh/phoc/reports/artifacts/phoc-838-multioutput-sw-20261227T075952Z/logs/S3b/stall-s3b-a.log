@@ -1,0 +1,13 @@
+OUTPUT name=HEADLESS-2 t=6096.590
+OUTPUT name=HEADLESS-1 t=6096.590
+OUTPUT_AVAILABLE index=0 name=HEADLESS-2 t=6096.590
+OUTPUT_AVAILABLE index=1 name=HEADLESS-1 t=6096.590
+MAPPED namespace=s3b-a output=HEADLESS-1 ack_delay=delayed color=yes t=6096.590
+CONFIGURE serial=3 width=1280 height=720 t=6096.590
+ACK serial=3 delay_ms=0 w=1280 h=720 t=6096.592
+CONFIGURE serial=4 width=720 height=1280 t=6098.603
+QUEUED serial=4 delay_ms=3500 t=6098.603
+ACK serial=4 delay_ms=3500 w=720 h=1280 t=6102.109
+CONFIGURE serial=6 width=800 height=600 t=6102.612
+QUEUED serial=6 delay_ms=3500 t=6102.612
+ACK serial=6 delay_ms=3500 w=800 h=600 t=6106.114

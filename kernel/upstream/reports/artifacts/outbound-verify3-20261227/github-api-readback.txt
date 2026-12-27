@@ -1,0 +1,78 @@
+# GitHub API readback (verify-20261227c, readonly)
+time: 2026-12-27T08:57–09:05 UTC (direct no-proxy)
+
+== audioreach-99
+title: topology: qcom: add Lenovo Legion Y700 Gen4 topology
+state=open draft=False merged=False mergeable=True mergeable_state=blocked rebaseable=True
+head=8237a665c7ae24d515900b3ad4010b8d112223ab head_ref=sm8750-lenovo-y700-gen4 base=592149f12d1606ba905f4a70dfa4d436c3aac160 base_ref=main
+commits=1 changed_files=2 +74/-0 created=2026-12-11T03:57:09Z updated=2026-12-27T07:13:00Z
+body_len=2385 body_sha256=1ad5e59783412585d97e95ea9bb222fa437492c870e8b4aebadef851ad379581 draft=/home/xuqianhui/y700-elden-wt/verify-20261227c/kernel/audio/drafts/audioreach-topology-99-rework-20261226/PR-BODY.md draft_len=2385 match_exact=True match_strip=True
+commits_list: 8237a665 topology: qcom: add Lenovo Legion Y700 Gen4 topology
+files: CMakeLists.txt (modified +1/-0); sm8550/SM8750-Lenovo-Y700-Gen4.m4 (added +73/-0)
+issue_comments=1
+  8114595419 xiaquwan1001 2026-12-27T07:13:00Z :: Rebased onto current main and cleaned up the series:
+reviews=0 :: 
+review_comments=0 :: 
+check_runs: DCO=completed/success id=161013538731
+combined_status=pending statuses=[]
+actions_runs: 52073531338 Builds=completed/action_required sha=8237a665 event=pull_request
+graphql: reviewDecision=REVIEW_REQUIRED reviewThreads_total=0
+
+== hexagonrpc-31
+title: hexagonrpcd: serve the write side of the file service from a copy-up overlay
+state=open draft=False merged=False mergeable=True mergeable_state=unstable rebaseable=True
+head=fa08e49ba3dfc7d58cf3529b9279eb3ddb74cb47 head_ref=writable-overlay base=3702396f3ef64a9e56af3aabc4d926f7007dd7ea base_ref=main
+commits=7 changed_files=18 +4453/-177 created=2026-11-27T02:14:39Z updated=2026-12-27T07:14:21Z
+body_len=2900 body_sha256=5ed66ebd7895a74ccec322d4b166126b4403687fc4845c03b76d96eeb37724e1 draft=/home/xuqianhui/y700-elden-wt/verify-20261227c/kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-rework-20261226/PR-BODY.md draft_len=2900 match_exact=True match_strip=True
+commits_list: 5c0c96c4 hexagonrpcd: interface/apps_std: declare the file methods the sensors PD uses; 6820097f hexagonrpcd: listener: raise the encoded input buffer to 512 KiB; a5a4ed40 hexagonrpcd: listener: reply to invalid requests and keep serving; baa006e0 hexagonrpcd: host the writable overlay in the mapped file type; 5d962d8a hexagonrpcd: serve undeclared registry entries in the overlay directories; acf29fcd hexagonrpcd: keep both trees when an overlay path names a directory; fa08e49b tests: cover apps_std fclose_fd (method 35)
+files: README.md (modified +17/-0); hexagonrpcd/apps_std.c (modified +310/-26); hexagonrpcd/hexagonfs.c (modified +253/-1); hexagonrpcd/hexagonfs.h (modified +59/-1); hexagonrpcd/hexagonfs_mapped.c (modified +821/-24); hexagonrpcd/hexagonfs_virt_dir.c (modified +442/-13); hexagonrpcd/hexagonrpcd.1 (modified +27/-0); hexagonrpcd/interface/apps_std.c (modified +102/-0); hexagonrpcd/interface/apps_std.h (modified +18/-11); hexagonrpcd/listener.c (modified +143/-39); hexagonrpcd/rpcd.c (modified +10/-4); hexagonrpcd/rpcd_builder.c (modified +197/-57); hexagonrpcd/rpcd_builder.h (modified +2/-1); tests/meson.build (modified +35/-0); tests/test_apps_std.c (added +647/-0); tests/test_hexagonfs.c (modified +70/-0); tests/test_overlay.c (added +1024/-0); tests/test_rpcd_builder.c (added +276/-0)
+issue_comments=8
+  7876657311 beebono 2026-12-19T23:27:18Z :: A couple of minor fixes for this PR, noticed when testing on an Anbernic RG DDS 
+  7879353442 xiaquwan1001 2026-12-20T02:56:49Z :: Both bugs are confirmed and fixed in the series, with regression tests:
+  7896593575 gabin8 2026-12-20T23:21:07Z :: Tested on a Xiaomi Mi 9 SE (SDM712, stock ADSP firmware from MIUI V11.0.6.0), Al
+  7899769005 xiaquwan1001 2026-12-21T02:37:37Z :: Fixed on the branch: hexagonrpcd/hexagonfs.c:194 now rejects any ".." segment in
+  7902989428 xiaquwan1001 2026-12-21T05:49:51Z :: Hardware check on TB322FC (SM8750P, mainline 7.4.0-rc6) with the current branch:
+  8010205481 flamingradian 2026-12-23T21:51:07Z :: Are you satisfied with this change? This still integrates poorly with the existi
+  8026085275 xiaquwan1001 2026-12-24T08:10:05Z :: Reworked the series per the review: the writable overlay now lives in the mapped
+  8114618091 xiaquwan1001 2026-12-27T07:14:21Z :: Correction to my previous comment: the reworked series described there had not b
+reviews=2 :: 6099151896 flamingradian COMMENTED 2026-11-28T16:55:55Z; 6100713197 xiaquwan1001 COMMENTED 2026-11-29T00:26:47Z
+review_comments=2 :: 4728000684 flamingradian hexagonrpcd/hexagonfs.c 2026-11-28T16:55:55Z; 4729400857 xiaquwan1001 hexagonrpcd/hexagonfs.c 2026-11-29T00:26:47Z
+check_runs: DCO=completed/success id=161014007244
+combined_status=pending statuses=[]
+actions_runs: 52073675333 Build+test=completed/action_required sha=fa08e49b event=pull_request
+graphql: reviewDecision=None reviewThreads_total=1
+  thread PRRT_kwDOMoib2869GJZm resolved=True outdated=True path=hexagonrpcd/hexagonfs.c line=None
+    comment 4728000684 flamingradian 2026-11-28T16:55:55Z :: So... you want a new file type (`hexagonfs_overlay_ops`) which is so complex tha
+    comment 4729400857 xiaquwan1001 2026-11-29T00:26:47Z :: You're right, and thank you for pointing it out — I had built a whole new file t
+
+== hexagonrpc-35
+title: hexagonrpcd: listener: reject zero input buffers and a missing primitive output buffer
+state=open draft=False merged=False mergeable=True mergeable_state=unstable rebaseable=True
+head=54ff271303ee05548465a6e295b8caec6af84f3d head_ref=listener-bounds base=3702396f3ef64a9e56af3aabc4d926f7007dd7ea base_ref=main
+commits=2 changed_files=3 +377/-4 created=2026-12-27T07:15:18Z updated=2026-12-27T07:15:18Z
+body_len=2597 body_sha256=ae5001c0148258657451783f8da02d511eadf207d3e41210f286fc67a8e44e8e draft=/tmp/i33/PR-BODY.md draft_len=2597 match_exact=True match_strip=True
+commits_list: 2e5f3539 hexagonrpcd: listener: reject requests that announce zero input buffers; 54ff2713 hexagonrpcd: listener: account for the primitive output buffer
+files: hexagonrpcd/listener.c (modified +42/-4); tests/meson.build (modified +11/-0); tests/test_listener.c (added +324/-0)
+issue_comments=0
+reviews=0 :: 
+review_comments=0 :: 
+check_runs: DCO=completed/success id=161014415780
+combined_status=pending statuses=[]
+actions_runs: 52073801425 Build+test=completed/action_required sha=54ff2713 event=pull_request
+graphql: reviewDecision=None reviewThreads_total=0
+
+== hexagonrpc issue #33
+state=open title=hexagonrpcd: malformed listener RPC validation gaps (OOB read/write) comments=0 created=2026-12-24T10:03:17Z updated=2026-12-24T10:03:17Z body_len=1413
+timeline: cross-referenced 2026-12-27T07:14:13Z issue=31; cross-referenced 2026-12-27T07:15:19Z issue=35
+
+== fork-audioreach branches
+  main 592149f12d1606ba905f4a70dfa4d436c3aac160
+  sm8750-lenovo-y700-gen4 8237a665c7ae24d515900b3ad4010b8d112223ab
+== fork-hexagonrpc branches
+  listener-bounds 54ff271303ee05548465a6e295b8caec6af84f3d
+  main da7a3742ab8d5273a281b70ee11f16fb2cb6a690
+  rdacayan/big-api-change 598b591ae9da6a6cfe2ca5ea78998019ca6395ea
+  rdacayan/buf-word-mix 92237debf15f9d6fec20ea210fe6a2d279da8437
+  rdacayan/cdsp-hexagon-nn-bringup 2377fd46f0c121df0ed21f6530ebdda1ecb4339a
+  rdacayan/readme-paths-device 5620db43a79d5c622ef60f0850456d9f2a8efc08
+  writable-overlay fa08e49ba3dfc7d58cf3529b9279eb3ddb74cb47

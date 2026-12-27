@@ -1,0 +1,4 @@
+block=s3-rot-a-start role=a bytes=8217
+block=s3-rot-a-end role=a bytes=8533
+block=s3-rot-b-start role=a bytes=8533
+block=s3-rot-b-end role=a bytes=9123

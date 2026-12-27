@@ -1,0 +1,11 @@
+down 0 1229 807
+move 0 1251 712
+move 0 1274 617
+move 0 1296 522
+move 0 1318 426
+move 0 1341 331
+move 0 1363 236
+move 0 1386 141
+move 0 1408 46
+sleep 100
+up 0

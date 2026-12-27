@@ -1,0 +1,6 @@
+1798358395 setup mode=P0-a tag=P0-a run=/tmp/phoc-838-mo/run/P0-a uid=1001
+1798358395 start_phoc role=a socket=probe-1 pid=195334
+1798358395 socket_ready probe-1
+1798358398 randr step=p0a display=probe-1
+1798358398 snap tag=p0a
+1798358398 done mode=P0-a

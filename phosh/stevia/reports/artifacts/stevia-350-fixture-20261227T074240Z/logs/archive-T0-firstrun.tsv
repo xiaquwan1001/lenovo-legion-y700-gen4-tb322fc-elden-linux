@@ -1,0 +1,20 @@
+T0		touchpoints-on	PASS	b true	b true
+[lock] acquired（1 pid=2218314）	
+T0	270	calib-point0	PASS	<20px	res=3.8px blob=(316.5,319.5) want=(319.9,319.9) inject=(1584,320)	
+T0	270	calib-point1-blob	FAIL	60x60 blob	absent	
+T0	270	calib-point2	PASS	<20px	res=3.7px blob=(380.5,959.5) want=(383.9,959.8) inject=(944,384)	
+T0	270	calib-neg-wrong-orient	PASS	>1000px	res=2397.0px inject=(1584,2720) W=180	
+T0	90	calib-point0	PASS	<20px	res=3.8px blob=(319.5,316.5) want=(319.9,319.9) inject=(320,2720)	
+T0	90	calib-point1-blob	FAIL	60x60 blob	absent	
+T0	90	calib-point2	PASS	<20px	res=3.7px blob=(383.5,956.5) want=(383.9,959.8) inject=(960,2656)	
+T0	90	calib-neg-wrong-orient	PASS	>1000px	res=2403.0px inject=(320,320) W=0	
+T0	0	calib-point0	PASS	<20px	res=6.8px blob=(316.5,476.5) want=(319.9,479.9) inject=(320,480)	
+T0	0	calib-point1	PASS	<20px	res=6.6px blob=(956.5,796.5) want=(959.8,799.8) inject=(960,800)	
+T0	0	calib-point2	PASS	<20px	res=6.5px blob=(316.5,1916.5) want=(319.9,1919.5) inject=(320,1920)	
+T0	0	calib-neg-wrong-orient	PASS	>1000px	res=1264.0px inject=(1424,320) W=270	
+T0	180	calib-point0	PASS	<20px	res=0.8px blob=(319.5,479.5) want=(319.9,479.9) inject=(1584,2560)	
+T0	180	calib-point1	PASS	<20px	res=0.6px blob=(959.5,799.5) want=(959.8,799.8) inject=(944,2240)	
+T0	180	calib-point2	PASS	<20px	res=0.5px blob=(319.5,1919.5) want=(319.9,1919.5) inject=(1584,1120)	
+T0	180	calib-neg-wrong-orient	PASS	>1000px	res=1264.0px inject=(480,2720) W=90	
+T0		touchpoints-restore	PASS	b false	b false
+[lock] acquired（1 pid=2222503）	

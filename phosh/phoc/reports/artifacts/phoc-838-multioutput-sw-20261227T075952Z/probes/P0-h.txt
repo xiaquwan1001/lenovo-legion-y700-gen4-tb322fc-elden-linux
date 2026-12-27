@@ -1,0 +1,12 @@
+# P0-h host-only: identify the no-0001 main control binary (draft §5 P0-h)
+utc=2026-12-27T08:05:49Z
+path=/opt/elden/arm64-sid/build-phoc-src0591/build/src/phoc
+size=7443112
+sha256=8a2ab03785ce3e6f39f2d1123fcca43c53dba44efa4a85ea84774cda958dd3a5
+version_string=0.59.rc1
+has_phoc_layout_transaction_get_default=1
+has_phoc_output_get_layout_transaction=0
+has_phoc_layout_transaction_get_generation=0
+needed_libwlroots=0
+conclusion=global-transaction main control (no 0001 per-output transaction / no generation); usable for S3 negative control
+s3_main_control_run=PASS (B not finished quickly; see controls/S3-main/summary.json)

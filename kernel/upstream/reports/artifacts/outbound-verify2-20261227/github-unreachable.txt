@@ -1,0 +1,28 @@
+# GitHub API reachability probe (2026-12-27 UTC)
+2026年 12月 27日 星期日 08:08:18 UTC
+
+## DNS
+20.205.243.168  STREAM api.github.com
+20.205.243.168  DGRAM  
+20.205.243.168  RAW    
+
+## direct IPv4 TCP 443 to api.github.com resolved IP
+tcp443 fail/timeout
+
+## direct HTTPS (no proxy, --noproxy '*', connect-timeout 5)
+curl: (28) Connection timed out after 5002 milliseconds
+
+## local proxy http://127.0.0.1:7890 (curl -x) HTTPS probe
+curl: (28) Connection timed out after 5002 milliseconds
+
+## proxy HTTPS probe to gitlab.com for comparison
+curl: (28) Connection timed out after 5002 milliseconds
+
+## proxy liveness per ~/bin/lib-proxy.sh URL (gstatic generate_204)
+curl: (28) Connection timed out after 5002 milliseconds
+gstatic_probe_rc=28
+
+## direct HTTPS to gitlab.com (comparison)
+http_code=301
+
+## result: GitHub HTTPS API not reachable from this host at this time; no GitHub API state could be read back.

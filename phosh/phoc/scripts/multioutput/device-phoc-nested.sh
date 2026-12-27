@@ -61,15 +61,27 @@ RUN=
 # Private session bus + isolation from the live session environment. Re-exec
 # once inside dbus-run-session so every client/phoc in the scenario shares the
 # private bus (draft F12: DebugControl name lives on the session bus).
+unset DISPLAY WAYLAND_DISPLAY XDG_SESSION_TYPE
 if [ "${PHOC_MO_IN_DBUS:-0}" != 1 ]; then
 	export PHOC_MO_IN_DBUS=1
+	# The private session bus must be owned by RUN_UID: phoc and its clients
+	# run as RUN_UID and cannot connect to a root-owned dbus-run-session bus
+	# (P0-f: DebugControl name export needs a shared, accessible bus).
+	if [ "$(id -u)" = 0 ] && [ "$RUN_UID" != 0 ]; then
+		mkdir -p "$BASE/run"
+		chown "$RUN_UID:$RUN_UID" "$BASE/run" 2>/dev/null || true
+		export XDG_RUNTIME_DIR="$BASE/run"
+	fi
 	if command -v dbus-run-session >/dev/null 2>&1; then
+		if [ "$(id -u)" = 0 ] && [ "$RUN_UID" != 0 ] && command -v setpriv >/dev/null 2>&1; then
+			exec setpriv --reuid="$RUN_UID" --regid="$RUN_UID" --init-groups -- \
+				dbus-run-session -- sh "$0" "$@"
+		fi
 		exec dbus-run-session -- sh "$0" "$@"
 	fi
 	DBUS_SESSION_BUS_ADDRESS="unix:path=$BASE/nobus"
 	export DBUS_SESSION_BUS_ADDRESS
 fi
-unset DISPLAY WAYLAND_DISPLAY XDG_SESSION_TYPE
 umask 077
 
 say() { printf '%s\n' "$*"; }
@@ -255,7 +267,7 @@ start_stall() { # tag display output delay color
 		as_user_exec env WAYLAND_DISPLAY="$ss_disp" \
 			timeout -k 2 "$PHOC_LIFE" "$PROBE_BIN/phoc-layer-stall" \
 			--output "$ss_out" --ack-delay "$ss_delay" --color "$ss_color" \
-			--namespace "$ss_tag" --width 640 --height 480 \
+			--namespace "$ss_tag" --width 0 --height 0 \
 			> "$ss_log" 2>&1
 	) &
 	echo $! > "$RUN/out/stall-$ss_tag.pid"
@@ -399,7 +411,7 @@ mode_P0a() {
 	{
 		echo "socket_rc=$ws_rc"
 		echo "phoc_alive=$(alive_of "$RUN/out/phoc-a.pid")"
-		echo "renderer_errors=$(grep -cE 'Could not create renderer|Failed to create renderer|EGL|Failed to initialize' "$RUN/out/phoc-a.log" 2>/dev/null)"
+		echo "renderer_errors=$(grep -cE 'Could not create renderer|Failed to create renderer|Failed to initialize EGL|Failed to create EGL|Could not initialize EGL|eglInitialize failed' "$RUN/out/phoc-a.log" 2>/dev/null)"
 		echo "log_tail_begin"
 		tail -n 30 "$RUN/out/phoc-a.log" 2>/dev/null
 		echo "log_tail_end"
@@ -428,7 +440,7 @@ mode_P0c() {
 	fsleep 1
 	{
 		echo "grim_help_begin"
-		grim --help 2>&1 | sed -n '1,40p'
+		grim -h 2>&1 | sed -n '1,40p'
 		echo "grim_help_end"
 	} > "$RUN/out/probe-grim-help.txt"
 	grim_shot probe-1 p0c-headless2 HEADLESS-2
@@ -502,6 +514,7 @@ mode_P0g() {
 # transaction" / "Layout transaction finished after N ms").
 mode_S1() {
 	need_phoc
+	need_probe phoc-layer-stall
 	setup_run
 	start_headless a mo-1 "$N_OUT"
 	topology_a_ready mo-1 "$N_OUT"
@@ -644,7 +657,11 @@ mode_S3b() {
 	fsleep 4
 	mark_log s3b-rot1-end a
 	mark_log s3b-rot2-start a
-	wclient mo-1 10 wlr-randr --output HEADLESS-1 --transform 270 > "$RUN/out/s3b-rot2.txt" 2>&1
+	# A 90° -> 270° rotation keeps the same logical size (720x1280), so phoc's
+	# arrange_layer() would not send a new configure; pair the transform with a
+	# custom mode so the second delayed-ack configure (and 3 s timeout) happens.
+	wclient mo-1 10 wlr-randr --output HEADLESS-1 --transform 270 --custom-mode 600x800 \
+		> "$RUN/out/s3b-rot2.txt" 2>&1
 	echo "rc=$?" >> "$RUN/out/s3b-rot2.txt"
 	fsleep 4
 	mark_log s3b-rot2-end a
@@ -718,6 +735,7 @@ mode_S5() {
 	need_probe wlr-ftl-close
 	setup_run
 	start_topology_b mo-c
+	start_stall s5-wl1 mo-c WL-1 0 33cc66
 	start_stall s5-wl2 mo-c WL-2 0 ff00ff
 	fsleep 1
 
@@ -765,6 +783,7 @@ mode_S5() {
 	} > "$RUN/out/probe-s5-alive-0out.txt"
 	snap_state s5-after-last-close
 
+	stop_stall s5-wl1
 	stop_stall s5-wl2
 	stop_role c
 	stop_role p
@@ -799,6 +818,7 @@ mode_S6() {
 		wait_out_count "mo-c$sr" 2 || note "s6_round${sr}_outputs_lt_2"
 		fsleep 1.5
 		randr_dump "mo-c$sr" "s6-r$sr-initial"
+		start_stall "s6-wl1-$sr" "mo-c$sr" WL-1 0 33cc66
 		start_stall "s6-wl2-$sr" "mo-c$sr" WL-2 0 ff00ff
 		fsleep 1
 		mark_log "s6-r$sr-start" "c$sr"
@@ -817,6 +837,7 @@ mode_S6() {
 		randr_dump "mo-c$sr" "s6-r$sr-after"
 		grim_shot "mo-c$sr" "s6-r$sr-after-wl1" WL-1
 		snap_state "s6-r$sr"
+		stop_stall "s6-wl1-$sr"
 		stop_stall "s6-wl2-$sr"
 		stop_role "c$sr"
 		fsleep 1

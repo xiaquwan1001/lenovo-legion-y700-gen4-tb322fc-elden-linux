@@ -100,11 +100,51 @@ tl_closed(void *data, struct zwlr_foreign_toplevel_handle_v1 *handle)
 	fflush(stdout);
 }
 
+static void
+tl_output_enter(void *data, struct zwlr_foreign_toplevel_handle_v1 *handle,
+		struct wl_output *output)
+{
+	(void)data;
+	(void)handle;
+	(void)output;
+}
+
+static void
+tl_output_leave(void *data, struct zwlr_foreign_toplevel_handle_v1 *handle,
+		struct wl_output *output)
+{
+	(void)data;
+	(void)handle;
+	(void)output;
+}
+
+static void
+tl_state(void *data, struct zwlr_foreign_toplevel_handle_v1 *handle,
+	  struct wl_array *state)
+{
+	(void)data;
+	(void)handle;
+	(void)state;
+}
+
+static void
+tl_parent(void *data, struct zwlr_foreign_toplevel_handle_v1 *handle,
+	  struct zwlr_foreign_toplevel_handle_v1 *parent)
+{
+	(void)data;
+	(void)handle;
+	(void)parent;
+}
+
 static const struct zwlr_foreign_toplevel_handle_v1_listener tl_listener = {
 	.title = tl_title,
 	.app_id = tl_app_id,
+	.output_enter = tl_output_enter,
+	.output_leave = tl_output_leave,
+	.state = tl_state,
 	.done = tl_done,
 	.closed = tl_closed,
+	.parent = tl_parent,
 };
 
 static void
@@ -297,8 +337,11 @@ main(int argc, char **argv)
 			break;
 		if (wl_display_dispatch_pending(display) < 0)
 			break;
-		if (wl_display_prepare_read(display) != 0)
+		if (wl_display_prepare_read(display) != 0) {
+			wl_display_dispatch_pending(display);
 			continue;
+		}
+		wl_display_flush(display);
 		struct pollfd pfd = {
 			.fd = wl_display_get_fd(display),
 			.events = POLLIN,

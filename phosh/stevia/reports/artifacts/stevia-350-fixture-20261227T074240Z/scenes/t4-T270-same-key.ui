@@ -1,0 +1,11 @@
+down 0 675 86
+move 0 675 92
+move 0 675 98
+move 0 675 104
+move 0 675 110
+move 0 675 116
+move 0 675 122
+move 0 675 128
+move 0 675 134
+sleep 160
+up 0

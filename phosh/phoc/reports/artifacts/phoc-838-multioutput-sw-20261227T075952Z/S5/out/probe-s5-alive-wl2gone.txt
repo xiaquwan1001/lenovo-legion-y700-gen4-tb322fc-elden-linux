@@ -1,0 +1,3 @@
+child_alive=yes
+parent_alive=yes
+stall_wl2_alive=no

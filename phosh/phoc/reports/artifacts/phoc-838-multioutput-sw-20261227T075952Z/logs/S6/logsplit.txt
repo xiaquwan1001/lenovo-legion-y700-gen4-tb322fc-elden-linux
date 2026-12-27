@@ -1,0 +1,10 @@
+block=s6-r1-start role=c1 bytes=8383
+block=s6-r1-end role=c1 bytes=8790
+block=s6-r2-start role=c2 bytes=8383
+block=s6-r2-end role=c2 bytes=8790
+block=s6-r3-start role=c3 bytes=8383
+block=s6-r3-end role=c3 bytes=8790
+block=s6-r4-start role=c4 bytes=8383
+block=s6-r4-end role=c4 bytes=8790
+block=s6-r5-start role=c5 bytes=8383
+block=s6-r5-end role=c5 bytes=8790

@@ -1,0 +1,30 @@
+1798358480 setup mode=S4 tag=S4 run=/tmp/phoc-838-mo/run/S4 uid=1001
+1798358480 start_phoc role=a socket=mo-1 pid=203060
+1798358480 socket_ready mo-1
+1798358480 start_stall tag=s4-out1 display=mo-1 output=HEADLESS-1 delay=0 color=3366cc
+1798358480 start_stall tag=s4-out2 display=mo-1 output=HEADLESS-2 delay=0 color=ccb333
+1798358482 randr step=s4-initial display=mo-1
+1798358482 grim step=s4-initial-headless1 output=HEADLESS-1
+1798358482 logsplit block=s4-off-start role=a bytes=8223
+1798358483 logsplit block=s4-off-end role=a bytes=8223
+1798358483 randr step=s4-after-off display=mo-1
+1798358483 grim step=s4-after-off-headless1 output=HEADLESS-1
+1798358483 logsplit block=s4-rot1-start role=a bytes=8223
+1798358484 logsplit block=s4-rot1-end role=a bytes=8813
+1798358484 randr step=s4-after-off-rot display=mo-1
+1798358485 grim step=s4-after-off-rot-headless1 output=HEADLESS-1
+1798358485 logsplit block=s4-on-start role=a bytes=8813
+1798358486 logsplit block=s4-on-end role=a bytes=8813
+1798358486 randr step=s4-after-on display=mo-1
+1798358486 grim step=s4-after-on-headless2 output=HEADLESS-2
+1798358486 logsplit block=s4-rot2-start role=a bytes=8813
+1798358487 logsplit block=s4-rot2-end role=a bytes=9405
+1798358487 randr step=s4-after-on-rot display=mo-1
+1798358487 grim step=s4-after-on-rot-headless2 output=HEADLESS-2
+1798358488 randr step=s4-restored display=mo-1
+1798358488 snap tag=s4-before-kill
+1798358488 stop_stall tag=s4-out1
+1798358488 stop_stall tag=s4-out2
+1798358488 stop_role role=a
+1798358489 snap tag=s4-after-kill
+1798358489 done mode=S4

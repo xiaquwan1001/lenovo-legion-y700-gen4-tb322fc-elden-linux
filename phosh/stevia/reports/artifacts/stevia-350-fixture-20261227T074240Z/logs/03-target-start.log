@@ -1,0 +1,30 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2122432）
+put: /tmp/elden-osk-flow-target sha=19a6ce5ac98047adf52fbf72d905528c46396db7abcc08fb53ce23fcdabcff04 size=17966
+[lock] acquired（1 pid=2122485）
+MODE=entry
+PID=155442
+WINDOW_MAPPED=yes
+CLICKS=0
+WINDOW_CLICKS=0
+IM_PURPOSE=normal
+TEXT_BASE=
+TEXT=0	
+COMMIT_COUNT=0
+COMMITTED=0	
+COMPLETION_ACTIVE=no
+FOCUSED=no
+WINDOW_FOCUSED=yes
+FOCUS_DEBUG=can=True mapped=True realized=True focuswid=True active=True
+---
+com.appshub.bettbox: Bettbox
+python3: elden-osk-flow-target
+---
+
+(process:155442): GLib-GIO-CRITICAL **: 15:47:24.934: g_application_set_application_id: assertion 'application_id == NULL || g_application_id_is_valid (application_id)' failed
+/tmp/elden-osk-flow-target:192: DeprecationWarning: Gtk.Widget.get_style_context is deprecated
+  self.entry.get_style_context().add_provider(prov, 800)
+/tmp/elden-osk-flow-target:192: DeprecationWarning: Gtk.StyleContext.add_provider is deprecated
+  self.entry.get_style_context().add_provider(prov, 800)
+[lock] acquired（1 pid=2122403）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/01-target-t270.png (513896 bytes)

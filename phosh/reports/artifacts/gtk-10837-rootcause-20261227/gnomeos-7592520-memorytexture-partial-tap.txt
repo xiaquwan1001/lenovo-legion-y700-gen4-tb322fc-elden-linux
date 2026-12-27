@@ -1,0 +1,58 @@
+# job 7592520 (gnomeos-x86_64, hetzner-1) gdk - gtk:memorytexture, stdout from meson-logs/testlog-wayland.json
+# result=TIMEOUT duration=95.07s subtests_ok=2612 subtests_skip=284 slow_logged=18
+# --- first 20 lines ---
+TAP version 14
+# random seed: R02S239475ca9363b918eed4764c474d2311
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..11360
+# Start of memorytexture tests
+# Start of download_1x1 tests
+# Start of b8g8r8a8-premultiplied tests
+ok 1 /memorytexture/download_1x1/b8g8r8a8-premultiplied/local
+ok 2 /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl-native
+# slow test /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl-native executed in 0.99 secs
+ok 3 /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl
+ok 4 /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl-released
+ok 5 /memorytexture/download_1x1/b8g8r8a8-premultiplied/vulkan
+ok 6 /memorytexture/download_1x1/b8g8r8a8-premultiplied/png
+ok 7 /memorytexture/download_1x1/b8g8r8a8-premultiplied/png-pixbuf # SKIP the glypin-based pixbuf png loader mis-rounds (glycin#261)
+ok 8 /memorytexture/download_1x1/b8g8r8a8-premultiplied/tiff
+ok 9 /memorytexture/download_1x1/b8g8r8a8-premultiplied/tiff-pixbuf # SKIP the pixbuf tiff loader is broken (gdk-pixbuf#100)
+# End of b8g8r8a8-premultiplied tests
+# Start of a8r8g8b8-premultiplied tests
+ok 10 /memorytexture/download_1x1/a8r8g8b8-premultiplied/local
+# --- all "# slow test" lines ---
+# slow test /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl-native executed in 0.99 secs
+# slow test /memorytexture/download_1x1/r8g8b8a8/vulkan executed in 0.83 secs
+# slow test /memorytexture/download_1x1/a8b8g8r8/gl-native executed in 0.52 secs
+# slow test /memorytexture/download_1x1/a8b8g8r8/vulkan executed in 0.54 secs
+# slow test /memorytexture/download_1x1/b8g8r8/gl-native executed in 0.72 secs
+# slow test /memorytexture/download_1x1/r16g16b16/gl-native executed in 0.55 secs
+# slow test /memorytexture/download_1x1/r16g16b16a16-premultiplied/vulkan executed in 0.54 secs
+# slow test /memorytexture/download_1x1/r16g16b16a16/vulkan executed in 0.59 secs
+# slow test /memorytexture/download_1x1/r16g16b16a16-float/gl-native executed in 0.62 secs
+# slow test /memorytexture/download_1x1/a16-float/vulkan executed in 0.56 secs
+# slow test /memorytexture/download_1x1/x8r8g8b8/gl-native executed in 0.62 secs
+# slow test /memorytexture/download_1x1/x8r8g8b8/vulkan executed in 0.53 secs
+# slow test /memorytexture/download_1x1/g8-b8r8-420/gl-native executed in 0.65 secs
+# slow test /memorytexture/download_1x1/g8-b8r8-420/vulkan executed in 0.67 secs
+# slow test /memorytexture/download_1x1/g8-r8b8-420/vulkan executed in 0.61 secs
+# slow test /memorytexture/download_1x1/g8-b8-r8-410/gl-native executed in 0.51 secs
+# slow test /memorytexture/download_1x1/x6g10-x6b10-x6r10-420/gl-native executed in 0.67 secs
+# slow test /memorytexture/download_random/g8-b8-r8-410/gl-native executed in 0.53 secs
+# --- last 15 lines of captured TAP ---
+ok 2882 /memorytexture/conversion_1x1/from-g16a16/to-g16-b16r16-420
+ok 2883 /memorytexture/conversion_1x1/from-g16a16/to-g8-b8-r8-410
+ok 2884 /memorytexture/conversion_1x1/from-g16a16/to-g8-r8-b8-410
+ok 2885 /memorytexture/conversion_1x1/from-g16a16/to-g8-b8-r8-411
+ok 2886 /memorytexture/conversion_1x1/from-g16a16/to-g8-r8-b8-411
+ok 2887 /memorytexture/conversion_1x1/from-g16a16/to-g8-b8-r8-420
+ok 2888 /memorytexture/conversion_1x1/from-g16a16/to-g8-r8-b8-420
+ok 2889 /memorytexture/conversion_1x1/from-g16a16/to-g8-b8-r8-422
+ok 2890 /memorytexture/conversion_1x1/from-g16a16/to-g8-r8-b8-422
+ok 2891 /memorytexture/conversion_1x1/from-g16a16/to-g8-b8-r8-444
+ok 2892 /memorytexture/conversion_1x1/from-g16a16/to-g8-r8-b8-444
+ok 2893 /memorytexture/conversion_1x1/from-g16a16/to-g8b8g8r8-422
+ok 2894 /memorytexture/conversion_1x1/from-g16a16/to-g8r8g8b8-422
+ok 2895 /memorytexture/conversion_1x1/from-g16a16/to-r8g8b8g8-422
+ok 2896 /memorytexture/conversion_1x1/from-g16a16/to-b8g8r8g8-422

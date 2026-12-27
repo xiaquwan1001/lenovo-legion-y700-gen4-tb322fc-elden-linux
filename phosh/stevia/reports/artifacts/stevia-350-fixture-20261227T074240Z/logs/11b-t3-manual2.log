@@ -1,0 +1,12 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2196300）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/t3-manual-pre2-e-t270.png (727545 bytes)
+[lock] acquired（1 pid=2196347）
+[lock] acquired（1 pid=2196382）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/t3-manual-popup2-e-t270.png (715522 bytes)
+[lock] acquired（1 pid=2196299）
+TEXT_BASE=
+TEXT=0	
+FOCUSED=no
+WINDOW_FOCUSED=yes
+FOCUS_DEBUG=can=True mapped=True realized=True focuswid=True active=True

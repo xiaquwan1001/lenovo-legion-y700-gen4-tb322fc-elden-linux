@@ -1,0 +1,59 @@
+T4	270	osk-session	PASS	PASS	396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T270.json	
+T4	270	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] | [lock] acquired（1 pid=2352572）
+T4	270	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=2352789）	
+T4	270	drag-q-to-w	FAIL	'w'	rc=0 text='qw' [lock] acquired（1 pid=2352906）	
+T4	270	drag-h-to-j	FAIL	'j'	rc=0 text='hj' [lock] acquired（1 pid=2353012）	
+T4	270	drag-t-to-spring	PASS		rc=0 text='' [lock] acquired（1 pid=2353160）	
+T4	270	drag-y-to-edge-spacer	FAIL		rc=0 text='yuik' [lock] acquired（1 pid=2353270）	
+T4	270	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=2353387）	
+T4	270	keydrag-off	PASS	key-drag off	['key-indicator'] | [lock] acquired（1 pid=2353415）
+T4	270	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=2353501）	
+T4	270	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	270	negative-hold-spring	PASS		text=''	
+T4	270	negative-wrong-orientation-drag	PASS	not 'w'	W=180 text='' rc=0	
+T4	270	pid-stable	PASS	same MainPID	150065 -> 150065	
+T4	90	osk-session	PASS	PASS	 396.03} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T90.json	
+T4	90	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] | [lock] acquired（1 pid=2354383）
+T4	90	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=2354649）	
+T4	90	drag-q-to-w	FAIL	'w'	rc=0 text='qw' [lock] acquired（1 pid=2354742）	
+T4	90	drag-h-to-j	FAIL	'j'	rc=0 text='hj' [lock] acquired（1 pid=2354835）	
+T4	90	drag-t-to-spring	PASS		rc=0 text='' [lock] acquired（1 pid=2355058）	
+T4	90	drag-y-to-edge-spacer	FAIL		rc=0 text='yuik' [lock] acquired（1 pid=2355186）	
+T4	90	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=2355290）	
+T4	90	keydrag-off	PASS	key-drag off	['key-indicator'] | [lock] acquired（1 pid=2355315）
+T4	90	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=2355396）	
+T4	90	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	90	negative-hold-spring	PASS		text=''	
+T4	90	negative-wrong-orientation-drag	PASS	not 'w'	W=0 text='' rc=0	
+T4	90	pid-stable	PASS	same MainPID	150065 -> 150065	
+T4	0	osk-session	PASS	PASS	: 248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T0.json	
+T4	0	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] | [lock] acquired（1 pid=2356443）
+T4	0	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=2356646）	
+T4	0	drag-q-to-w	FAIL	'w'	rc=0 text='qw' [lock] acquired（1 pid=2356754）	
+T4	0	drag-h-to-j	FAIL	'j'	rc=0 text='hj' [lock] acquired（1 pid=2356915）	
+T4	0	drag-t-to-spring	PASS		rc=0 text='' [lock] acquired（1 pid=2357104）	
+T4	0	drag-y-to-edge-spacer	FAIL		rc=0 text='yuik' [lock] acquired（1 pid=2357236）	
+T4	0	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=2357726）	
+T4	0	keydrag-off	PASS	key-drag off	['key-indicator'] | [lock] acquired（1 pid=2357760）
+T4	0	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=2358129）	
+T4	0	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	0	negative-hold-spring	PASS		text=''	
+T4	0	negative-wrong-orientation-drag	PASS	not 'w' (out-of-bounds)	native=None W=270 text=''	
+T4	0	pid-stable	PASS	same MainPID	150065 -> 150065	
+T4	180	osk-session	PASS	PASS	248.81} /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps/keymap-T180.json	
+T4	180	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] | [lock] acquired（1 pid=2358571）
+T4	180	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=2358837）	
+T4	180	drag-q-to-w	FAIL	'w'	rc=0 text='qw' [lock] acquired（1 pid=2359020）	
+T4	180	drag-h-to-j	FAIL	'j'	rc=0 text='hj' [lock] acquired（1 pid=2359127）	
+T4	180	drag-t-to-spring	PASS		rc=0 text='' [lock] acquired（1 pid=2359221）	
+T4	180	drag-y-to-edge-spacer	FAIL		rc=0 text='yuik' [lock] acquired（1 pid=2359325）	
+T4	180	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=2359419）	
+T4	180	keydrag-off	PASS	key-drag off	['key-indicator'] | [lock] acquired（1 pid=2359448）
+T4	180	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=2359533）	
+T4	180	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	180	negative-hold-spring	PASS		text=''	
+T4	180	negative-wrong-orientation-drag	PASS	not 'w' (out-of-bounds)	native=None W=90 text=''	
+T4	180	pid-stable	PASS	same MainPID	150065 -> 150065	
+T4		keydrag-restore	PASS	baseline ['key-indicator']	['key-indicator'] | [lock] acquired（1 pid=2360345）
+T4		journal-no-critical	PASS	0	critical=0 lines=1	
+T4		journal-no-touch-assertion	PASS	0 (excl a11y probe)	assertion=0 a11y_probe=0	

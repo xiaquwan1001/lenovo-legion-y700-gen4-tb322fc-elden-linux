@@ -1,0 +1,14 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2198023）
+[lock] acquired（1 pid=2198042）
+[lock] acquired（1 pid=2198069）
+cell0 ->
+[lock] acquired（1 pid=2198092）
+TEXT=2	è
+[lock] acquired（1 pid=2198104）
+[lock] acquired（1 pid=2198120）
+short-tap ->
+[lock] acquired（1 pid=2198412）
+TEXT=1	e
+[lock] acquired（1 pid=2198022）
+grabbed: /home/xuqianhui/y700-elden-wt/device-stevia-fixture-20261227/phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/frames/t3-manual-after-short.png (728907 bytes)

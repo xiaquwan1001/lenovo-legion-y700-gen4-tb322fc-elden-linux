@@ -1,0 +1,11 @@
+down 0 86 1229
+move 0 108 1229
+move 0 130 1229
+move 0 152 1229
+move 0 174 1229
+move 0 196 1229
+move 0 218 1229
+move 0 240 1229
+move 0 262 1229
+sleep 100
+up 0
