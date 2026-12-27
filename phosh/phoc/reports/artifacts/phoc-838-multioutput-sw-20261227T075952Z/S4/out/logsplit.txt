@@ -1,0 +1,8 @@
+block=s4-off-start role=a bytes=8223
+block=s4-off-end role=a bytes=8223
+block=s4-rot1-start role=a bytes=8223
+block=s4-rot1-end role=a bytes=8813
+block=s4-on-start role=a bytes=8813
+block=s4-on-end role=a bytes=8813
+block=s4-rot2-start role=a bytes=8813
+block=s4-rot2-end role=a bytes=9405

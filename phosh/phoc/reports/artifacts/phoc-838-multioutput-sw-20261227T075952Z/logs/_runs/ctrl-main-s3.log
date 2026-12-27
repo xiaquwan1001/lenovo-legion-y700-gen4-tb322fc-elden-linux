@@ -1,0 +1,22 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+== mode=S3 build=main tag=S3 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2192075）
+[lock] acquired（1 pid=2192087）
+[lock] acquired（1 pid=2192153）
+[lock] acquired（1 pid=2192216）
+[lock] acquired（1 pid=2192270）
+[lock] acquired（1 pid=2192328）
+[lock] acquired（1 pid=2192381）
+dbus-daemon[207777]: [session uid=1001 pid=207777 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=207800 comm="/tmp/phoc-838-mo/phoc -v --socket mo-1 -C /tmp/pho")
+dbus-daemon[207777]: [session uid=1001 pid=207777 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S3 run=/tmp/phoc-838-mo/run/S3
+A connection to the bus can't be made
+[lock] acquired（1 pid=2192482）
+-rw-r--r-- 1 root root 61440 12月27日 16:02 /tmp/phoc-838-mo/out-S3.tar
+[lock] acquired（1 pid=2192499）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T080228Z/S3
+PASS mode=S3 build=main PASS=34 FAIL=0 SKIP=0 INFO=1
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T080228Z/S3/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2192542）
+base_absent

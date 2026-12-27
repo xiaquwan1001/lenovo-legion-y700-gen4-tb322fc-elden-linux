@@ -1,0 +1,8 @@
+OUTPUT name=WL-1 t=6143.099
+OUTPUT name=WL-2 t=6143.099
+OUTPUT_AVAILABLE index=0 name=WL-1 t=6143.099
+OUTPUT_AVAILABLE index=1 name=WL-2 t=6143.099
+MAPPED namespace=s6-wl1-1 output=WL-1 ack_delay=0 color=yes t=6143.099
+CONFIGURE serial=5 width=1904 height=1520 t=6143.099
+ACK serial=5 delay_ms=0 w=1904 h=1520 t=6143.109
+OUTPUT_REMOVED global=57 name=WL-2 t=6144.108

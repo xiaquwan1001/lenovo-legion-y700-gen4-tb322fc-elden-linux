@@ -1,0 +1,6 @@
+# WAYLAND_DISPLAY=mo-1
+HEADLESS-1 "Headless output 1"
+  Enabled: no
+HEADLESS-2 "Headless output 2"
+  Enabled: no
+rc=0

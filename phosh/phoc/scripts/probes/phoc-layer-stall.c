@@ -79,6 +79,7 @@ static const char *cfg_namespace = "phoc-layer-stall";
 static double cfg_hold_s;
 
 static bool closed_flag;
+static bool first_configure_done;
 static struct ack acks[MAX_ACKS];
 static int nacks;
 
@@ -181,6 +182,14 @@ ls_configure(void *data, struct zwlr_layer_surface_v1 *ls,
 	printf("CONFIGURE serial=%u width=%u height=%u t=%.3f\n",
 	       serial, w, h, now_mono());
 	fflush(stdout);
+	/* Map the surface first (ack the initial configure immediately) so phoc
+	 * treats it as mapped; --ack-delay/never then apply to later configures
+	 * (the ones caused by output transforms). */
+	if (!first_configure_done) {
+		first_configure_done = true;
+		do_ack(serial, w, h, 0);
+		return;
+	}
 	if (cfg_never) {
 		printf("STALL serial=%u never t=%.3f\n", serial, now_mono());
 		fflush(stdout);
@@ -223,6 +232,50 @@ static const struct zwlr_layer_surface_v1_listener ls_listener = {
 };
 
 static void
+out_geometry(void *data, struct wl_output *wl_output, int32_t x, int32_t y,
+	     int32_t pw, int32_t ph, int32_t subpixel, const char *make,
+	     const char *model, int32_t transform)
+{
+	(void)data;
+	(void)wl_output;
+	(void)x;
+	(void)y;
+	(void)pw;
+	(void)ph;
+	(void)subpixel;
+	(void)make;
+	(void)model;
+	(void)transform;
+}
+
+static void
+out_mode(void *data, struct wl_output *wl_output, uint32_t flags,
+	 int32_t w, int32_t h, int32_t refresh)
+{
+	(void)data;
+	(void)wl_output;
+	(void)flags;
+	(void)w;
+	(void)h;
+	(void)refresh;
+}
+
+static void
+out_done(void *data, struct wl_output *wl_output)
+{
+	(void)data;
+	(void)wl_output;
+}
+
+static void
+out_scale(void *data, struct wl_output *wl_output, int32_t factor)
+{
+	(void)data;
+	(void)wl_output;
+	(void)factor;
+}
+
+static void
 out_name(void *data, struct wl_output *wl_output, const char *name)
 {
 	struct output *out = data;
@@ -234,8 +287,21 @@ out_name(void *data, struct wl_output *wl_output, const char *name)
 	fflush(stdout);
 }
 
+static void
+out_description(void *data, struct wl_output *wl_output, const char *description)
+{
+	(void)data;
+	(void)wl_output;
+	(void)description;
+}
+
 static const struct wl_output_listener out_listener = {
+	.geometry = out_geometry,
+	.mode = out_mode,
+	.done = out_done,
+	.scale = out_scale,
 	.name = out_name,
+	.description = out_description,
 };
 
 static void
@@ -408,6 +474,17 @@ main(int argc, char **argv)
 		target ? target->wl_output : NULL,
 		cfg_layer, cfg_namespace);
 	zwlr_layer_surface_v1_add_listener(layer_surface, &ls_listener, NULL);
+	if (cfg_width == 0 && cfg_height == 0) {
+		/* 0x0 size only makes sense with all anchors: fill the output.
+		 * The surface geometry then tracks output transforms, so phoc's
+		 * arrange_layer() sends a new configure on --transform (which
+		 * starts the per-output layout transaction under test). */
+		zwlr_layer_surface_v1_set_anchor(layer_surface,
+			ZWLR_LAYER_SURFACE_V1_ANCHOR_LEFT |
+			ZWLR_LAYER_SURFACE_V1_ANCHOR_RIGHT |
+			ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP |
+			ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM);
+	}
 	zwlr_layer_surface_v1_set_size(layer_surface, cfg_width, cfg_height);
 	zwlr_layer_surface_v1_set_exclusive_zone(layer_surface, cfg_exclusive);
 	zwlr_layer_surface_v1_set_keyboard_interactivity(layer_surface, 0);
@@ -459,8 +536,14 @@ main(int argc, char **argv)
 
 		if (wl_display_dispatch_pending(display) < 0)
 			break;
-		if (wl_display_prepare_read(display) != 0)
+		if (wl_display_prepare_read(display) != 0) {
+			wl_display_dispatch_pending(display);
 			continue;
+		}
+		if (wl_display_flush(display) < 0 && errno != EAGAIN) {
+			wl_display_cancel_read(display);
+			break;
+		}
 		struct pollfd pfd = {
 			.fd = wl_display_get_fd(display),
 			.events = POLLIN,

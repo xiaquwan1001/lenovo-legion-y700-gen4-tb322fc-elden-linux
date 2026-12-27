@@ -1,0 +1,4 @@
+child_alive=yes
+parent_alive=yes
+phoc_comm=3
+after_kill_phoc_comm=1

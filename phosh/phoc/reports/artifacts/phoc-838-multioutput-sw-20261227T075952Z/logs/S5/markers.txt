@@ -1,0 +1,28 @@
+1798358494 setup mode=S5 tag=S5 run=/tmp/phoc-838-mo/run/S5 uid=1001
+1798358494 start_phoc role=p socket=mo-parent pid=204144
+1798358494 socket_ready mo-parent
+1798358495 randr step=initial display=mo-parent
+1798358495 start_phoc role=c socket=mo-c pid=204237
+1798358495 socket_ready mo-c
+1798358496 randr step=child-initial display=mo-c
+1798358496 start_stall tag=s5-wl1 display=mo-c output=WL-1 delay=0 color=33cc66
+1798358496 start_stall tag=s5-wl2 display=mo-c output=WL-2 delay=0 color=ff00ff
+1798358497 logsplit block=s5-close-wl2-start role=c bytes=8378
+1798358499 logsplit block=s5-close-wl2-end role=c bytes=8469
+1798358499 randr step=child-after-close-wl2 display=mo-c
+1798358499 grim step=s5-after-close-wl2-wl1 output=WL-1
+1798358499 logsplit block=s5-rot-wl1-start role=c bytes=8469
+1798358500 logsplit block=s5-rot-wl1-end role=c bytes=9060
+1798358500 randr step=child-after-rot-wl1 display=mo-c
+1798358500 grim step=s5-after-rot-wl1-wl1 output=WL-1
+1798358500 snap tag=s5-mid
+1798358500 logsplit block=s5-close-wl1-start role=c bytes=9060
+1798358502 logsplit block=s5-close-wl1-end role=c bytes=9151
+1798358502 randr step=child-after-close-wl1 display=mo-c
+1798358502 snap tag=s5-after-last-close
+1798358502 stop_stall tag=s5-wl1
+1798358502 stop_stall tag=s5-wl2
+1798358502 stop_role role=c
+1798358502 stop_role role=p
+1798358503 snap tag=s5-after-kill
+1798358503 done mode=S5

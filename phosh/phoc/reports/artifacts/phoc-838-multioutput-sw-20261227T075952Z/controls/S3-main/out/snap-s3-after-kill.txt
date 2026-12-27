@@ -1,0 +1,11 @@
+tag=s3-after-kill
+epoch=1798358561
+phoc_comm=1
+phosh_comm=1
+nested_alive=0
+dmesg_gpu=0
+core_files=0
+journal_phoc_boot=0
+usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882
+opt_elden_phoc_059=absent
+divert_count=0

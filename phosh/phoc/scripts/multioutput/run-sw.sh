@@ -92,7 +92,7 @@ expand_modes() { # args -> one mode per line
 
 needs_probes() { # mode -> probe names (one per line)
 	case $1 in
-	P0-c|P0-g|S2|S3|S3b|S4|S5|S6) say phoc-layer-stall ;;
+	P0-c|P0-g|S1|S2|S3|S3b|S4|S5|S6) say phoc-layer-stall ;;
 	esac
 	case $1 in
 	S5|S6) say wlr-ftl-close ;;
@@ -227,7 +227,7 @@ run_one() {
 	dssh "$SCENARIO_TIMEOUT" "$envs sh $BASE/device-phoc-nested.sh $mode"
 
 	local tar=$BASE/out-$tag.tar
-	dssh 60 "cd $BASE/run && tar cf $tar out && ls -l $tar"
+	dssh 60 "cd $BASE/run/$tag && tar cf $tar out && ls -l $tar"
 	if [ "$DRY" = 1 ]; then
 		printf '[dry-run] device-ctl get %s %s\n' "$tar" "$work/out.tar"
 		printf '[dry-run] tar xf %s -C %s\n' "$work/out.tar" "$evid"

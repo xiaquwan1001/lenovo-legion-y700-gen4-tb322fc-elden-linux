@@ -1,0 +1,7 @@
+1798358424 setup mode=P0-g tag=P0-g run=/tmp/phoc-838-mo/run/P0-g uid=1001
+1798358424 start_phoc role=a socket=probe-1 pid=198669
+1798358424 socket_ready probe-1
+1798358424 start_stall tag=p0g display=probe-1 output=HEADLESS-2 delay=0 color=3366cc
+1798358426 grim step=p0g-headless2 output=HEADLESS-2
+1798358426 snap tag=p0g
+1798358426 done mode=P0-g

@@ -1,0 +1,8 @@
+1798358407 setup mode=P0-c tag=P0-c run=/tmp/phoc-838-mo/run/P0-c uid=1001
+1798358407 start_phoc role=a socket=probe-1 pid=196618
+1798358407 socket_ready probe-1
+1798358407 start_stall tag=p0c display=probe-1 output=HEADLESS-2 delay=0 color=3366cc
+1798358408 grim step=p0c-headless2 output=HEADLESS-2
+1798358408 grim step=p0c-full output=--
+1798358408 snap tag=p0c
+1798358408 done mode=P0-c

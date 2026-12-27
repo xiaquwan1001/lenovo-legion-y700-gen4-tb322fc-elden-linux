@@ -1,0 +1,8 @@
+block=s2-rot1-start role=a bytes=8223
+block=s2-rot1-end role=a bytes=8814
+block=s2-rot2-start role=a bytes=8814
+block=s2-rot2-end role=a bytes=9404
+block=s2-restore1-start role=a bytes=9404
+block=s2-restore1-end role=a bytes=9996
+block=s2-restore2-start role=a bytes=9996
+block=s2-restore2-end role=a bytes=10588

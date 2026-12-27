@@ -1,0 +1,2 @@
+# WAYLAND_DISPLAY=mo-c
+rc=0

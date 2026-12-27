@@ -1,0 +1,12 @@
+OUTPUT name=WL-1 t=6148.622
+OUTPUT name=WL-2 t=6148.622
+OUTPUT_AVAILABLE index=0 name=WL-1 t=6148.622
+OUTPUT_AVAILABLE index=1 name=WL-2 t=6148.622
+MAPPED namespace=s6-wl2-2 output=WL-2 ack_delay=0 color=yes t=6148.622
+CONFIGURE serial=6 width=1904 height=1520 t=6148.622
+ACK serial=6 delay_ms=0 w=1904 h=1520 t=6148.629
+CONFIGURE serial=7 width=1520 height=1904 t=6149.628
+ACK serial=7 delay_ms=0 w=1520 h=1904 t=6149.635
+OUTPUT_REMOVED global=57 name=WL-2 t=6149.635
+CLOSED t=6149.635
+EXIT reason=closed t=6149.635

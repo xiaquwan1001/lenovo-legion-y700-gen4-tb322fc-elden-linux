@@ -1,0 +1,3 @@
+# WAYLAND_DISPLAY=mo-1
+failed to connect to display
+rc=1

@@ -1,0 +1,15 @@
+1798358574 setup mode=S3b tag=S3b run=/tmp/phoc-838-mo/run/S3b uid=1001
+1798358574 start_phoc role=a socket=mo-1 pid=209149
+1798358574 socket_ready mo-1
+1798358574 start_stall tag=s3b-a display=mo-1 output=HEADLESS-1 delay=3500 color=3366cc
+1798358576 randr step=s3b-initial display=mo-1
+1798358576 logsplit block=s3b-rot1-start role=a bytes=8309
+1798358580 logsplit block=s3b-rot1-end role=a bytes=9088
+1798358580 logsplit block=s3b-rot2-start role=a bytes=9088
+1798358584 logsplit block=s3b-rot2-end role=a bytes=9867
+1798358584 randr step=s3b-after display=mo-1
+1798358584 snap tag=s3b-before-kill
+1798358584 stop_stall tag=s3b-a
+1798358584 stop_role role=a
+1798358585 snap tag=s3b-after-kill
+1798358585 done mode=S3b

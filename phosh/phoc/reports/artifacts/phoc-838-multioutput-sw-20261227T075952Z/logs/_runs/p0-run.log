@@ -1,0 +1,115 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+== mode=P0-a build=0002b tag=P0-a base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2114340）
+[lock] acquired（1 pid=2114364）
+[lock] acquired（1 pid=2114418）
+[lock] acquired（1 pid=2114471）
+[lock] acquired（1 pid=2114539）
+[lock] acquired（1 pid=2114595）
+device-phoc-nested: done mode=P0-a run=/tmp/phoc-838-mo/run/P0-a
+[lock] acquired（1 pid=2114657）
+-rw-r--r-- 1 root root 30720 12月27日 15:43 /tmp/phoc-838-mo/out-P0-a.tar
+[lock] acquired（1 pid=2114683）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-a
+FAIL mode=P0-a build=0002b PASS=13 FAIL=1 SKIP=0 INFO=0
+  FAIL p0a-renderer                       renderer_errors=7 -> draft §5 P0-a degradation: rebuild with -Dwlroots:renderers=gles2,pixman
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-a/summary.json
+-- assert rc=1
+[lock] acquired（1 pid=2114716）
+base_absent
+== mode=P0-b build=0002b tag=P0-b base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2114736）
+[lock] acquired（1 pid=2114750）
+[lock] acquired（1 pid=2114803）
+[lock] acquired（1 pid=2114867）
+[lock] acquired（1 pid=2114931）
+[lock] acquired（1 pid=2114986）
+device-phoc-nested: done mode=P0-b run=/tmp/phoc-838-mo/run/P0-b
+[lock] acquired（1 pid=2115013）
+-rw-r--r-- 1 root root 20480 12月27日 15:43 /tmp/phoc-838-mo/out-P0-b.tar
+[lock] acquired（1 pid=2115026）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-b
+PASS mode=P0-b build=0002b PASS=13 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-b/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2115058）
+base_absent
+== mode=P0-c build=0002b tag=P0-c base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2115079）
+[lock] acquired（1 pid=2115091）
+[lock] acquired（1 pid=2115144）
+[lock] acquired（1 pid=2115205）
+[lock] acquired（1 pid=2115258）
+[lock] acquired（1 pid=2115316）
+[lock] acquired（1 pid=2115380）
+device-phoc-nested: done mode=P0-c run=/tmp/phoc-838-mo/run/P0-c
+[lock] acquired（1 pid=2115392）
+-rw-r--r-- 1 root root 40960 12月27日 15:43 /tmp/phoc-838-mo/out-P0-c.tar
+[lock] acquired（1 pid=2115405）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-c
+FAIL mode=P0-c build=0002b PASS=11 FAIL=3 SKIP=0 INFO=0
+  FAIL p0c-grim-o-flag                    grim --help has no -o flag (degrade to full-frame + bbox crop)
+  FAIL png-p0c-headless2-nonblack         1280x720 mean=0.0 nonblack=0.000 (< mean 20 or nonblack 0.05)
+  FAIL png-p0c-full-nonblack              2560x720 mean=0.0 nonblack=0.000 (< mean 20 or nonblack 0.05)
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-c/summary.json
+-- assert rc=1
+[lock] acquired（1 pid=2115450）
+base_absent
+== mode=P0-d build=0002b tag=P0-d base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2115469）
+[lock] acquired（1 pid=2115481）
+[lock] acquired（1 pid=2115534）
+[lock] acquired（1 pid=2115584）
+[lock] acquired（1 pid=2115647）
+[lock] acquired（1 pid=2115701）
+device-phoc-nested: done mode=P0-d run=/tmp/phoc-838-mo/run/P0-d
+[lock] acquired（1 pid=2115728）
+-rw-r--r-- 1 root root 30720 12月27日 15:43 /tmp/phoc-838-mo/out-P0-d.tar
+[lock] acquired（1 pid=2115742）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-d
+PASS mode=P0-d build=0002b PASS=13 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-d/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2115783）
+base_absent
+== mode=P0-f build=0002b tag=P0-f base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2115806）
+[lock] acquired（1 pid=2115818）
+[lock] acquired（1 pid=2115871）
+[lock] acquired（1 pid=2115920）
+[lock] acquired（1 pid=2115982）
+[lock] acquired（1 pid=2116036）
+device-phoc-nested: done mode=P0-f run=/tmp/phoc-838-mo/run/P0-f
+[lock] acquired（1 pid=2116066）
+-rw-r--r-- 1 root root 20480 12月27日 15:43 /tmp/phoc-838-mo/out-P0-f.tar
+[lock] acquired（1 pid=2116079）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-f
+FAIL mode=P0-f build=0002b PASS=10 FAIL=3 SKIP=0 INFO=0
+  FAIL p0f-set-rc                         Properties.Set rc=1; output='错误：GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name mobi.phosh.Phoc.DebugControl was not provided by any .service files\nset_rc=1\n错误：GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name mobi.phosh.Phoc.DebugControl was not provided by any .service files\nget_rc=1\n'
+  FAIL p0f-get-rc                         Properties.Get rc=1
+  FAIL p0f-get-domains                    LogDomains readback missing phoc-layout-transaction
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-f/summary.json
+-- assert rc=1
+[lock] acquired（1 pid=2116111）
+base_absent
+== mode=P0-g build=0002b tag=P0-g base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2116130）
+[lock] acquired（1 pid=2116149）
+[lock] acquired（1 pid=2116208）
+[lock] acquired（1 pid=2116257）
+[lock] acquired（1 pid=2116310）
+[lock] acquired（1 pid=2116373）
+[lock] acquired（1 pid=2116430）
+device-phoc-nested: done mode=P0-g run=/tmp/phoc-838-mo/run/P0-g
+[lock] acquired（1 pid=2116628）
+-rw-r--r-- 1 root root 30720 12月27日 15:44 /tmp/phoc-838-mo/out-P0-g.tar
+[lock] acquired（1 pid=2116641）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-g
+FAIL mode=P0-g build=0002b PASS=11 FAIL=3 SKIP=0 INFO=0
+  FAIL p0g-stall-alive                    stall client exited
+  FAIL p0g-configure                      no CONFIGURE in stall log (layer surface never configured)
+  FAIL p0g-ack                            no ACK in stall log (ack-delay 0)
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T074329Z/P0-g/summary.json
+-- assert rc=1
+[lock] acquired（1 pid=2116696）
+base_absent

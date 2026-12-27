@@ -1,0 +1,19 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2196777）
+[lock] acquired（1 pid=2196789）
+put: /tmp/phoc-838-mo/phoc sha=bd29f397ccc4943a186cee334eab4b7ea6d4b27ab2160f9147cfb780f74a103d size=773408
+[lock] acquired（1 pid=2196842）
+put: /tmp/phoc-838-mo/libwlroots-0.20.so sha=c2fecbd7eb2a44511d8bb860f42f36ca39f3201e1d59d43b2e91b64d21f1ff12 size=1516232
+[lock] acquired（1 pid=2196902）
+put: /tmp/phoc-838-mo/schemas/gschemas.compiled sha=4781666fb4637172d2c8038144cdebdf1b21ab6d9af96b397964c380a8d9b29a size=701
+[lock] acquired（1 pid=2196964）
+put: /tmp/phoc-838-mo/bin/wlr-ftl-close sha=3581ff4905644c7312309746c4c2f4bfcf4ed5dec0054c073e4a58328e72d384 size=73456
+[lock] acquired（1 pid=2197017）
+put: /tmp/phoc-838-mo/p0e.sh sha=0a2222d97793fec24ad58c29a7be19fe385df5be9c39bc9a2aa903fb19fea271 size=3196
+[lock] acquired（1 pid=2197071）
+p0e done
+[lock] acquired（1 pid=2197133）
+[lock] acquired（1 pid=2197145）
+get: device/out/phoc-838-mo-sw/p0e/p0e-out.tar sha=a71218410a2005d927b7dd778da0619abde81b0bc1d549a5b7b1efe011f2ce23 size=30720
+[lock] acquired（1 pid=2196776）
+base_absent

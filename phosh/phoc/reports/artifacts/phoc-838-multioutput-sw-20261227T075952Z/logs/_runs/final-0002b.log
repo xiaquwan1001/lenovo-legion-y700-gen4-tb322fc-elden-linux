@@ -1,0 +1,254 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+== mode=P0-a build=0002b tag=P0-a base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2183629）
+[lock] acquired（1 pid=2183651）
+[lock] acquired（1 pid=2183723）
+[lock] acquired（1 pid=2183790）
+[lock] acquired（1 pid=2183856）
+[lock] acquired（1 pid=2183921）
+device-phoc-nested: done mode=P0-a run=/tmp/phoc-838-mo/run/P0-a
+[lock] acquired（1 pid=2184042）
+-rw-r--r-- 1 root root 30720 12月27日 15:59 /tmp/phoc-838-mo/out-P0-a.tar
+[lock] acquired（1 pid=2184055）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-a
+PASS mode=P0-a build=0002b PASS=14 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-a/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2184094）
+base_absent
+== mode=P0-b build=0002b tag=P0-b base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2184114）
+[lock] acquired（1 pid=2184133）
+[lock] acquired（1 pid=2184193）
+[lock] acquired（1 pid=2184257）
+[lock] acquired（1 pid=2184324）
+[lock] acquired（1 pid=2184385）
+device-phoc-nested: done mode=P0-b run=/tmp/phoc-838-mo/run/P0-b
+[lock] acquired（1 pid=2184426）
+-rw-r--r-- 1 root root 20480 12月27日 16:00 /tmp/phoc-838-mo/out-P0-b.tar
+[lock] acquired（1 pid=2184446）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-b
+PASS mode=P0-b build=0002b PASS=13 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-b/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2184482）
+base_absent
+== mode=P0-c build=0002b tag=P0-c base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2184511）
+[lock] acquired（1 pid=2184523）
+[lock] acquired（1 pid=2184585）
+[lock] acquired（1 pid=2184641）
+[lock] acquired（1 pid=2184708）
+[lock] acquired（1 pid=2184769）
+[lock] acquired（1 pid=2184833）
+device-phoc-nested: done mode=P0-c run=/tmp/phoc-838-mo/run/P0-c
+[lock] acquired（1 pid=2185138）
+-rw-r--r-- 1 root root 40960 12月27日 16:00 /tmp/phoc-838-mo/out-P0-c.tar
+[lock] acquired（1 pid=2185158）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-c
+PASS mode=P0-c build=0002b PASS=14 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-c/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2185211）
+base_absent
+== mode=P0-d build=0002b tag=P0-d base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2185236）
+[lock] acquired（1 pid=2185248）
+[lock] acquired（1 pid=2185342）
+[lock] acquired（1 pid=2185406）
+[lock] acquired（1 pid=2185483）
+[lock] acquired（1 pid=2185544）
+dbus-daemon[197324]: [session uid=1001 pid=197324 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=197347 comm="/tmp/phoc-838-mo/phoc -v --socket mo-parent -C /tm")
+dbus-daemon[197324]: [session uid=1001 pid=197324 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=P0-d run=/tmp/phoc-838-mo/run/P0-d
+A connection to the bus can't be made
+[lock] acquired（1 pid=2185602）
+-rw-r--r-- 1 root root 30720 12月27日 16:00 /tmp/phoc-838-mo/out-P0-d.tar
+[lock] acquired（1 pid=2185622）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-d
+PASS mode=P0-d build=0002b PASS=13 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-d/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2185655）
+base_absent
+== mode=P0-f build=0002b tag=P0-f base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2185681）
+[lock] acquired（1 pid=2185693）
+[lock] acquired（1 pid=2185775）
+[lock] acquired（1 pid=2185839）
+[lock] acquired（1 pid=2185921）
+[lock] acquired（1 pid=2185990）
+device-phoc-nested: done mode=P0-f run=/tmp/phoc-838-mo/run/P0-f
+[lock] acquired（1 pid=2186107）
+-rw-r--r-- 1 root root 20480 12月27日 16:00 /tmp/phoc-838-mo/out-P0-f.tar
+[lock] acquired（1 pid=2186120）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-f
+PASS mode=P0-f build=0002b PASS=13 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-f/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2186159）
+base_absent
+== mode=P0-g build=0002b tag=P0-g base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2186178）
+[lock] acquired（1 pid=2186190）
+[lock] acquired（1 pid=2186261）
+[lock] acquired（1 pid=2186317）
+[lock] acquired（1 pid=2186377）
+[lock] acquired（1 pid=2186439）
+[lock] acquired（1 pid=2186499）
+device-phoc-nested: done mode=P0-g run=/tmp/phoc-838-mo/run/P0-g
+[lock] acquired（1 pid=2186550）
+-rw-r--r-- 1 root root 30720 12月27日 16:00 /tmp/phoc-838-mo/out-P0-g.tar
+[lock] acquired（1 pid=2186571）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-g
+PASS mode=P0-g build=0002b PASS=14 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/P0-g/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2186603）
+base_absent
+== mode=S1 build=0002b tag=S1 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2186629）
+[lock] acquired（1 pid=2186645）
+[lock] acquired（1 pid=2186701）
+[lock] acquired（1 pid=2186750）
+[lock] acquired（1 pid=2186858）
+[lock] acquired（1 pid=2186914）
+[lock] acquired（1 pid=2186976）
+device-phoc-nested: done mode=S1 run=/tmp/phoc-838-mo/run/S1
+[lock] acquired（1 pid=2187089）
+-rw-r--r-- 1 root root 51200 12月27日 16:00 /tmp/phoc-838-mo/out-S1.tar
+[lock] acquired（1 pid=2187102）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S1
+PASS mode=S1 build=0002b PASS=33 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S1/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2187148）
+base_absent
+== mode=S2 build=0002b tag=S2 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2187167）
+[lock] acquired（1 pid=2187179）
+[lock] acquired（1 pid=2187239）
+[lock] acquired（1 pid=2187297）
+[lock] acquired（1 pid=2187359）
+[lock] acquired（1 pid=2187413）
+[lock] acquired（1 pid=2187466）
+dbus-daemon[200128]: [session uid=1001 pid=200128 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=200151 comm="/tmp/phoc-838-mo/phoc -v --socket mo-1 -C /tmp/pho")
+dbus-daemon[200128]: [session uid=1001 pid=200128 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S2 run=/tmp/phoc-838-mo/run/S2
+A connection to the bus can't be made
+[lock] acquired（1 pid=2187851）
+-rw-r--r-- 1 root root 71680 12月27日 16:00 /tmp/phoc-838-mo/out-S2.tar
+[lock] acquired（1 pid=2187868）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S2
+PASS mode=S2 build=0002b PASS=40 FAIL=0 SKIP=0 INFO=9
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S2/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2187913）
+base_absent
+== mode=S3 build=0002b tag=S3 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2187932）
+[lock] acquired（1 pid=2187944）
+[lock] acquired（1 pid=2188003）
+[lock] acquired（1 pid=2188053）
+[lock] acquired（1 pid=2188115）
+[lock] acquired（1 pid=2188173）
+[lock] acquired（1 pid=2188226）
+dbus-daemon[201092]: [session uid=1001 pid=201092 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=201115 comm="/tmp/phoc-838-mo/phoc -v --socket mo-1 -C /tmp/pho")
+dbus-daemon[201092]: [session uid=1001 pid=201092 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S3 run=/tmp/phoc-838-mo/run/S3
+A connection to the bus can't be made
+[lock] acquired（1 pid=2188328）
+-rw-r--r-- 1 root root 61440 12月27日 16:01 /tmp/phoc-838-mo/out-S3.tar
+[lock] acquired（1 pid=2188349）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S3
+PASS mode=S3 build=0002b PASS=34 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S3/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2188406）
+base_absent
+== mode=S3b build=0002b tag=S3b base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2188425）
+[lock] acquired（1 pid=2188437）
+[lock] acquired（1 pid=2188534）
+[lock] acquired（1 pid=2188588）
+[lock] acquired（1 pid=2188641）
+[lock] acquired（1 pid=2188699）
+[lock] acquired（1 pid=2188754）
+dbus-daemon[202075]: [session uid=1001 pid=202075 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=202098 comm="/tmp/phoc-838-mo/phoc -v --socket mo-1 -C /tmp/pho")
+dbus-daemon[202075]: [session uid=1001 pid=202075 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S3b run=/tmp/phoc-838-mo/run/S3b
+A connection to the bus can't be made
+[lock] acquired（1 pid=2188809）
+-rw-r--r-- 1 root root 30720 12月27日 16:01 /tmp/phoc-838-mo/out-S3b.tar
+[lock] acquired（1 pid=2188823）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S3b
+PASS mode=S3b build=0002b PASS=28 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S3b/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2188884）
+base_absent
+== mode=S4 build=0002b tag=S4 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2189147）
+[lock] acquired（1 pid=2189159）
+[lock] acquired（1 pid=2189217）
+[lock] acquired（1 pid=2189268）
+[lock] acquired（1 pid=2189354）
+[lock] acquired（1 pid=2189408）
+[lock] acquired（1 pid=2189487）
+dbus-daemon[203041]: [session uid=1001 pid=203041 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=203064 comm="/tmp/phoc-838-mo/phoc -v --socket mo-1 -C /tmp/pho")
+dbus-daemon[203041]: [session uid=1001 pid=203041 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S4 run=/tmp/phoc-838-mo/run/S4
+A connection to the bus can't be made
+[lock] acquired（1 pid=2189540）
+-rw-r--r-- 1 root root 71680 12月27日 16:01 /tmp/phoc-838-mo/out-S4.tar
+[lock] acquired（1 pid=2189557）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S4
+PASS mode=S4 build=0002b PASS=37 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S4/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2189591）
+base_absent
+== mode=S5 build=0002b tag=S5 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2189610）
+[lock] acquired（1 pid=2189622）
+[lock] acquired（1 pid=2189701）
+[lock] acquired（1 pid=2189767）
+[lock] acquired（1 pid=2189825）
+[lock] acquired（1 pid=2189892）
+[lock] acquired（1 pid=2189945）
+[lock] acquired（1 pid=2190002）
+dbus-daemon[204119]: [session uid=1001 pid=204119 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=204148 comm="/tmp/phoc-838-mo/phoc -v --socket mo-parent -C /tm")
+dbus-daemon[204119]: [session uid=1001 pid=204119 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S5 run=/tmp/phoc-838-mo/run/S5
+A connection to the bus can't be made
+[lock] acquired（1 pid=2190192）
+-rw-r--r-- 1 root root 71680 12月27日 16:01 /tmp/phoc-838-mo/out-S5.tar
+[lock] acquired（1 pid=2190209）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S5
+PASS mode=S5 build=0002b PASS=44 FAIL=0 SKIP=0 INFO=2
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S5/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2190266）
+base_absent
+== mode=S6 build=0002b tag=S6 base=/tmp/phoc-838-mo
+[lock] acquired（1 pid=2190285）
+[lock] acquired（1 pid=2190297）
+[lock] acquired（1 pid=2190362）
+[lock] acquired（1 pid=2190416）
+[lock] acquired（1 pid=2190469）
+[lock] acquired（1 pid=2190800）
+[lock] acquired（1 pid=2190856）
+[lock] acquired（1 pid=2190915）
+dbus-daemon[205265]: [session uid=1001 pid=205265 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1001 pid=205288 comm="/tmp/phoc-838-mo/phoc -v --socket mo-parent -C /tm")
+dbus-daemon[205265]: [session uid=1001 pid=205265 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+device-phoc-nested: done mode=S6 run=/tmp/phoc-838-mo/run/S6
+A connection to the bus can't be made
+[lock] acquired（1 pid=2191378）
+-rw-r--r-- 1 root root 184320 12月27日 16:02 /tmp/phoc-838-mo/out-S6.tar
+[lock] acquired（1 pid=2191402）
+-- fetched evidence into /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S6
+PASS mode=S6 build=0002b PASS=93 FAIL=0 SKIP=0 INFO=0
+summary: /home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T075952Z/S6/summary.json
+-- assert rc=0
+[lock] acquired（1 pid=2191711）
+base_absent

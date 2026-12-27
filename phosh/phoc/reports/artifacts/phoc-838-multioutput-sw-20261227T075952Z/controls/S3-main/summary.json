@@ -1,0 +1,280 @@
+{
+  "mode": "S3",
+  "build": "main",
+  "evidence": "/home/xuqianhui/y700-elden-wt/device-phoc-multioutput-20261227/phosh/phoc/reports/artifacts/phoc-838-multioutput-sw-20261227T080228Z/S3",
+  "env": {
+    "mode": "S3",
+    "tag": "S3",
+    "base": "/tmp/phoc-838-mo",
+    "run": "/tmp/phoc-838-mo/run/S3",
+    "uid": "1001",
+    "phoc_bin": "/tmp/phoc-838-mo/phoc",
+    "phoc_bin_sha": "8a2ab03785ce3e6f39f2d1123fcca43c53dba44efa4a85ea84774cda958dd3a5",
+    "phoc_lib_present": "yes",
+    "wlr_randr": "/usr/bin/wlr-randr",
+    "grim": "/usr/bin/grim",
+    "wlrctl": "/usr/bin/wlrctl",
+    "gdbus": "/usr/bin/gdbus",
+    "python3": "/usr/bin/python3",
+    "phoc_layer_stall": "/tmp/phoc-838-mo/bin/phoc-layer-stall",
+    "wlr_ftl_close": "missing",
+    "outputs": "2",
+    "parent_mode": "1904x1520",
+    "renderer": "",
+    "debug_domains": "phoc-layout-transaction phoc-layer-surface phoc-layer-shell"
+  },
+  "result": "PASS",
+  "counts": {
+    "PASS": 34,
+    "FAIL": 0,
+    "SKIP": 0,
+    "INFO": 1
+  },
+  "checks": [
+    {
+      "id": "snaps-present",
+      "status": "PASS",
+      "detail": "2 snapshots",
+      "values": {
+        "tags": [
+          "s3-after-kill",
+          "s3-before-kill"
+        ]
+      }
+    },
+    {
+      "id": "live-phosh-s3-after-kill",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-s3-after-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=1 >= 1"
+    },
+    {
+      "id": "nested-gone-s3-after-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=1"
+    },
+    {
+      "id": "nested-procs-gone-s3-after-kill",
+      "status": "PASS",
+      "detail": "nested_alive=0"
+    },
+    {
+      "id": "iso-dmesg_gpu-s3-after-kill",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-s3-after-kill",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-s3-after-kill",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-s3-after-kill",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-s3-after-kill",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-s3-after-kill",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-s3-after-kill",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "live-phosh-s3-before-kill",
+      "status": "PASS",
+      "detail": "phosh_comm=1"
+    },
+    {
+      "id": "live-phoc-alive-s3-before-kill",
+      "status": "PASS",
+      "detail": "phoc_comm=2 >= 1"
+    },
+    {
+      "id": "iso-dmesg_gpu-s3-before-kill",
+      "status": "PASS",
+      "detail": "dmesg_gpu=0 (unchanged)"
+    },
+    {
+      "id": "iso-core_files-s3-before-kill",
+      "status": "PASS",
+      "detail": "core_files=0 (unchanged)"
+    },
+    {
+      "id": "iso-journal_phoc_boot-s3-before-kill",
+      "status": "PASS",
+      "detail": "journal_phoc_boot=0 (unchanged)"
+    },
+    {
+      "id": "iso-divert_count-s3-before-kill",
+      "status": "PASS",
+      "detail": "divert_count=0 (unchanged)"
+    },
+    {
+      "id": "iso-usr_bin_phoc_sha-s3-before-kill",
+      "status": "PASS",
+      "detail": "usr_bin_phoc_sha=0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882 (unchanged)"
+    },
+    {
+      "id": "iso-opt-elden-phoc-s3-before-kill",
+      "status": "PASS",
+      "detail": "no /opt/elden-phoc-059"
+    },
+    {
+      "id": "iso-usr-phoc-sha-s3-before-kill",
+      "status": "PASS",
+      "detail": "/usr/bin/phoc sha unchanged"
+    },
+    {
+      "id": "log-critical-a",
+      "status": "PASS",
+      "detail": "critical=0",
+      "values": {
+        "assertion": 0,
+        "critical": 0,
+        "timeout": 1,
+        "uaf": 0,
+        "renderer_err": 7,
+        "transaction_starts": 2,
+        "transaction_finishes": 1,
+        "finish_ms": [
+          5
+        ],
+        "outputs_added": [
+          "HEADLESS-2",
+          "HEADLESS-1"
+        ],
+        "samples": {
+          "assertion": [],
+          "critical": [],
+          "timeout": [
+            "(phoc:207800): phoc-layout-transaction-WARNING **: 16:02:37.289: Timeout (3000ms) expired with 1 configures pending"
+          ],
+          "uaf": [],
+          "renderer_err": [
+            "phoc-wlroots-Message: 16:02:32.159: [render/egl.c:205] Supported EGL client extensions: EGL_EXT_device_base EGL_EXT_device_enumeration EGL_EXT_device_query EGL_EXT_platform_base EGL_KHR_client_get_all_proc_addresses EGL_EXT_client_extensions EGL_KHR_debug EGL_EXT_platform_device EGL_EXT_explicit_device EGL_EXT_platform_wayland EGL_KHR_platform_wayland EGL_EXT_platform_x11 EGL_KHR_platform_x11 EGL_EXT_platform_xcb EGL_MESA_platform_gbm EGL_KHR_platform_gbm EGL_MESA_platform_surfaceless",
+            "phoc-wlroots-Message: 16:02:32.173: [render/egl.c:369] Using EGL 1.5",
+            "phoc-wlroots-Message: 16:02:32.173: [render/egl.c:370] Supported EGL display extensions: EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_create_context_robustness EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers EGL_EXT_query_reset_notification_strategy EGL_EXT_surface_compression EGL_IMG_context_priority EGL_KHR_cl_event2 EGL_KHR_config_attribs EGL_KHR_context_flush_control EGL_KHR_create_context EGL_KHR_create_context_no_error EGL_KHR_fence_sync EGL_KHR_get_all_proc_addresses EGL_KHR_gl_colorspace EGL_KHR_gl_renderbuffer_image EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_3D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_image_base EGL_KHR_no_config_context EGL_KHR_reusable_sync EGL_KHR_surfaceless_context EGL_EXT_pixel_format_float EGL_KHR_wait_sync EGL_MESA_configless_context EGL_MESA_gl_interop EGL_MESA_image_dma_buf_export EGL_MESA_query_driver EGL_MESA_x11_native_visual_id EGL_NV_context_priority_realtime ",
+            "phoc-wlroots-Message: 16:02:32.173: [render/egl.c:372] Supported EGL device extensions: EGL_EXT_device_drm EGL_EXT_device_drm_render_node EGL_EXT_device_query_name EGL_EXT_device_persistent_id EGL_EXT_device_type",
+            "phoc-wlroots-Message: 16:02:32.173: [render/egl.c:374] EGL vendor: Mesa Project"
+          ]
+        }
+      }
+    },
+    {
+      "id": "log-uaf-a",
+      "status": "PASS",
+      "detail": "uaf=0"
+    },
+    {
+      "id": "log-timeout-a",
+      "status": "PASS",
+      "detail": "timeout=1 (expected 1)"
+    },
+    {
+      "id": "log-assertion-a",
+      "status": "PASS",
+      "detail": "assertion=0 (expected 0)"
+    },
+    {
+      "id": "s3-a-timeout-expected",
+      "status": "PASS",
+      "detail": "Timeout(3000ms) x1 (expected: injected stalled configure)"
+    },
+    {
+      "id": "s3-s3-rot-a-rc",
+      "status": "PASS",
+      "detail": "wlr-randr rc=0"
+    },
+    {
+      "id": "s3-s3-rot-b-rc",
+      "status": "PASS",
+      "detail": "wlr-randr rc=0"
+    },
+    {
+      "id": "s3-a-transaction-stuck",
+      "status": "PASS",
+      "detail": "A: starts=1 finishes=0 (stalled by never-ack)"
+    },
+    {
+      "id": "s3-b-stalled-control",
+      "status": "PASS",
+      "detail": "main control: B not finished quickly (finish_ms=[])",
+      "values": {
+        "finish_ms": []
+      }
+    },
+    {
+      "id": "s3-control-note",
+      "status": "INFO",
+      "detail": "build=main: expected regression = B dragged by A"
+    },
+    {
+      "id": "s3-b-transform-applied",
+      "status": "PASS",
+      "detail": "HEADLESS-2 transform=90"
+    },
+    {
+      "id": "png-s3-t1-headless2-nonblack",
+      "status": "PASS",
+      "detail": "720x1280 mean=204.0 nonblack=1.000",
+      "values": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "samples": 40070,
+        "mean": 204.0,
+        "nonblack_fraction": 1.0,
+        "black_fraction": 0.0,
+        "decoder": "stdlib"
+      }
+    },
+    {
+      "id": "png-s3-t2-headless2-nonblack",
+      "status": "PASS",
+      "detail": "720x1280 mean=204.0 nonblack=1.000",
+      "values": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "samples": 40070,
+        "mean": 204.0,
+        "nonblack_fraction": 1.0,
+        "black_fraction": 0.0,
+        "decoder": "stdlib"
+      }
+    },
+    {
+      "id": "png-s3-t3-headless2-nonblack",
+      "status": "PASS",
+      "detail": "720x1280 mean=204.0 nonblack=1.000",
+      "values": {
+        "width": 720,
+        "height": 1280,
+        "channels": 3,
+        "samples": 40070,
+        "mean": 204.0,
+        "nonblack_fraction": 1.0,
+        "black_fraction": 0.0,
+        "decoder": "stdlib"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+OUTPUT name=HEADLESS-2 t=6063.507
+OUTPUT name=HEADLESS-1 t=6063.507
+OUTPUT_AVAILABLE index=0 name=HEADLESS-2 t=6063.507
+OUTPUT_AVAILABLE index=1 name=HEADLESS-1 t=6063.507
+MAPPED namespace=s1-out1 output=HEADLESS-1 ack_delay=0 color=yes t=6063.507
+CONFIGURE serial=3 width=1280 height=720 t=6063.508
+ACK serial=3 delay_ms=0 w=1280 h=720 t=6063.511
