@@ -1,0 +1,223 @@
+From 225408d4502bba2136a9025c1fd85f12e149d7e3 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 27 Dec 2026 09:53:20 +0800
+Subject: [PATCH 2/2] mocking: add test for firmware error event
+
+Let the mock SSC server return an error event for a sensor configured with enable_error, and verify that opening it fails with SSC_SENSOR_ERROR_FIRMWARE.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ mocking/ssc_server/data/meson.build           |  5 +-
+ .../data/sensor-firmware-error.json           | 16 +++++
+ mocking/ssc_server/ssc-server.in              | 13 ++++
+ mocking/ssc_server/ssc.py                     | 59 +++++++++++++++++++
+ tests/general.c                               | 41 +++++++++++++
+ 5 files changed, 132 insertions(+), 2 deletions(-)
+ create mode 100644 mocking/ssc_server/data/sensor-firmware-error.json
+
+diff --git a/mocking/ssc_server/data/meson.build b/mocking/ssc_server/data/meson.build
+index 9b18af1..cb71b28 100644
+--- a/mocking/ssc_server/data/meson.build
++++ b/mocking/ssc_server/data/meson.build
+@@ -10,13 +10,14 @@ mocking_config_sources = files(
+   'sensor-light.json',
+   'sensor-no-sample-rate.json',
+   'sensor-registry.json',
+-  'sensor-unavailable.json'
++  'sensor-unavailable.json',
++  'sensor-firmware-error.json'
+ )
+ 
+ custom_target(
+   'copy-mocking-configure',
+   input: mocking_config_sources,
+-  output: ['sensor-accelerometer.json', 'sensor-magnetometer.json', 'sensor-proximity.json', 'sensor-rotationvector.json', 'sensor-light.json', 'sensor-no-sample-rate.json', 'sensor-registry.json', 'sensor-unavailable.json'],
++  output: ['sensor-accelerometer.json', 'sensor-magnetometer.json', 'sensor-proximity.json', 'sensor-rotationvector.json', 'sensor-light.json', 'sensor-no-sample-rate.json', 'sensor-registry.json', 'sensor-unavailable.json', 'sensor-firmware-error.json'],
+   command: ['cp', '@INPUT@', '@OUTDIR@'],
+   build_by_default: true
+ )
+diff --git a/mocking/ssc_server/data/sensor-firmware-error.json b/mocking/ssc_server/data/sensor-firmware-error.json
+new file mode 100644
+index 0000000..a43b09f
+--- /dev/null
++++ b/mocking/ssc_server/data/sensor-firmware-error.json
+@@ -0,0 +1,16 @@
++{
++	"sensor": {
++		"data_type": "firmware-error",
++		"uid_high": "0x0000000000000009",
++		"uid_low": "0x0000000000000009"
++	},
++	"enable_error": 3,
++	"attributes": {
++		"name": { "id": 0, "value": "firmware-error-mock" },
++		"vendor": { "id": 1, "value": "libssc" },
++		"available": { "id": 3, "value": true },
++		"sample_rate": { "id": 6, "value": 5.0 },
++		"stream_type": { "id": 16, "value": 0 }
++	},
++	"measurements": []
++}
+diff --git a/mocking/ssc_server/ssc-server.in b/mocking/ssc_server/ssc-server.in
+index ec3779b..48311ba 100755
+--- a/mocking/ssc_server/ssc-server.in
++++ b/mocking/ssc_server/ssc-server.in
+@@ -221,6 +221,19 @@ class SSCMockingServer():
+                     print(f'⚠️  Sensor {uid_high},{uid_low} already enabled', file=sys.stderr)
+                     return
+ 
++                enable_error = SSC.get_sensor_enable_error(uid_high, uid_low)
++                if enable_error is not None:
++                    print(f'⚠️  Emulating firmware error {enable_error} for sensor {uid}')
++                    data = SSC.generate_protobuf_error_event(uid_high, uid_low, enable_error)
++                    buf = SSC.generate_report_large_indication(data, transaction_id)
++                    if self._qrtr.qrtr_sendto(self.sock, node, port, c_char_p(buf), len(buf)) != 0:
++                        print(f'❌ Failed to send Protobuf Error Event message to QRTR node', file=sys.stderr)
++                        sys.exit(ERROR_QRTR_SERVER_FAILURE)
++
++                    reply_msg = ' '.join(list(map(hex, buf)))
++                    self._debug(f'📤 Indication MSG ({SSC_SERVICE_ID}@[{node.value}:{port.value}] {len(buf)} bytes): {reply_msg}')
++                    return
++
+                 print(f'ℹ️  Enabling sensor {uid}')
+                 self.workers[uid] = mp.Process(target=self._sensor_measurement, args=(uid_high, uid_low, node, port, transaction_id))
+                 self.workers[uid].start()
+diff --git a/mocking/ssc_server/ssc.py b/mocking/ssc_server/ssc.py
+index fb7001c..78ee491 100644
+--- a/mocking/ssc_server/ssc.py
++++ b/mocking/ssc_server/ssc.py
+@@ -59,6 +59,7 @@ SSC_PROTOBUF_RESPONSE_GET_ATTRIBUTES_MSG_ID = 128
+ SSC_PROTOBUF_ENABLE_REPORT_MSG_ID = 514
+ SSC_PROTOBUF_DISABLE_REPORT_MSG_ID = 10
+ SSC_PROTOBUF_ENABLE_CONTINUOUS_MSG_ID = 513
++SSC_PROTOBUF_ERROR_EVENT_MSG_ID = 130
+ 
+ 
+ class ReportType(Enum):
+@@ -208,6 +209,64 @@ class SSC():
+         return data_type
+ 
+ 
++    @staticmethod
++    def get_sensor_enable_error(uid_high: int, uid_low: int):
++        """
++        Get the optional firmware error code configured for enabling a sensor.
++
++        Parameters
++        ----------
++        uid_high : int
++            UID 64 bits high.
++        uid_low : int
++            UID 64 bits low.
++
++        Returns
++        -------
++        error : int or None
++            Firmware error code to send instead of enabling the sensor, if any.
++        """
++        for entry in SSC._read_data():
++            sensor = entry['sensor']
++            if int(sensor['uid_high'], 16) == uid_high and int(sensor['uid_low'], 16) == uid_low:
++                return entry.get('enable_error')
++
++        return None
++
++    @staticmethod
++    def generate_protobuf_error_event(uid_high: int, uid_low: int, error: int) -> bytes:
++        """
++        Generate a Protobuf framework error event message.
++
++        Parameters
++        ----------
++        uid_high : int
++            UID 64 bits high.
++        uid_low : int
++            UID 64 bits low.
++        error : int
++            SSC framework error code.
++
++        Returns
++        -------
++        protobuf : bytes
++            Protobuf message in bytes.
++        """
++        error_event = SscCommon.SscErrorEvent()
++        error_event.error = error
++
++        client_response_body = SscCommon.SscClientResponseBody()
++        client_response_body.msg = error_event.SerializeToString()
++        client_response_body.msg_id = SSC_PROTOBUF_ERROR_EVENT_MSG_ID
++        client_response_body.timestamp = int(time.time())
++
++        client_response = SscCommon.SscClientResponse()
++        client_response.response.append(client_response_body)
++        client_response.uid.high = uid_high
++        client_response.uid.low = uid_low
++
++        return client_response.SerializeToString()
++
+     @staticmethod
+     def generate_message_control_output(transaction_id: int) -> bytes:
+         """
+diff --git a/tests/general.c b/tests/general.c
+index c8f1667..609e000 100644
+--- a/tests/general.c
++++ b/tests/general.c
+@@ -131,6 +131,46 @@ test_libssc_sensor_no_sample_rate (void)
+ 	g_main_loop_run (loop);
+ }
+ 
++static void
++sensor_firmware_error_open_ready (SSCSensor *self, GAsyncResult *result, gpointer user_data)
++{
++	GError *error = NULL;
++	GMainLoop *loop = user_data;
++	gboolean success = FALSE;
++
++	success = ssc_sensor_open_finish (self, result, &error);
++	g_assert_false (success);
++	g_assert_error (error, ssc_sensor_error_quark (), SSC_SENSOR_ERROR_FIRMWARE);
++	g_assert_cmpstr (error->message, ==, "Sensor firmware error: invalid type (3)");
++	g_clear_error (&error);
++
++	g_main_loop_quit (loop);
++}
++
++static void
++sensor_firmware_error_ready (SSCClient *self, GAsyncResult *result, gpointer user_data)
++{
++	GError *error = NULL;
++	SSCSensor *sensor = NULL;
++
++	sensor = ssc_sensor_new_finish (result, &error);
++	g_assert_no_error (error);
++	g_assert_nonnull (sensor);
++	ssc_sensor_open (sensor, NULL, (GAsyncReadyCallback) sensor_firmware_error_open_ready, user_data);
++}
++
++static void
++test_libssc_sensor_firmware_error (void)
++{
++	GMainLoop *loop = g_main_loop_new (NULL, FALSE);
++
++	g_test_summary ("Test `open fails with a firmware error event`");
++
++	ssc_sensor_new ("firmware-error", NULL, (GAsyncReadyCallback) sensor_firmware_error_ready, loop);
++
++	g_main_loop_run (loop);
++}
++
+ int main (int argc, char *argv[])
+ {
+ 	GLogLevelFlags mask;
+@@ -149,6 +189,7 @@ int main (int argc, char *argv[])
+ 	g_test_add_func("/libssc/sensor/unsupported", test_libssc_sensor_unsupported);
+ 	g_test_add_func("/libssc/sensor/unavailable", test_libssc_sensor_unavailable);
+ 	g_test_add_func("/libssc/sensor/no-sample-rate", test_libssc_sensor_no_sample_rate);
++	g_test_add_func("/libssc/sensor/firmware-error", test_libssc_sensor_firmware_error);
+ 
+ 	/* Execute tests */
+ 	return g_test_run();
+-- 
+2.53.0
+

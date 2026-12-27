@@ -1,0 +1,141 @@
+From 6a839a8cf1c617d7bfcf8343edd00a226fc1434c Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 27 Dec 2026 09:53:20 +0800
+Subject: [PATCH 1/2] sensor: fail pending task on firmware error event
+
+Handle SSC error event message 130 in report_received() so that a firmware-rejected request completes the pending task with a GError instead of leaving open_sync() waiting forever.
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ data/ssc-common.proto       |  8 ++++++
+ src/libssc-common-private.h | 10 +++++++
+ src/libssc-sensor.c         | 56 +++++++++++++++++++++++++++++++++++++
+ src/libssc-sensor.h         |  1 +
+ 4 files changed, 75 insertions(+)
+
+diff --git a/data/ssc-common.proto b/data/ssc-common.proto
+index 87c89a3..b739dd1 100644
+--- a/data/ssc-common.proto
++++ b/data/ssc-common.proto
+@@ -163,3 +163,11 @@ message SscConfigResponse {
+ 	optional float sample_rate = 1;
+ 	optional string mode = 5;
+ }
++
++/*
++ * Framework error event
++ * @error: error code from the SSC framework.
++ */
++message SscErrorEvent {
++	required uint32 error = 1;
++}
+diff --git a/src/libssc-common-private.h b/src/libssc-common-private.h
+index e427c11..2a4c69e 100644
+--- a/src/libssc-common-private.h
++++ b/src/libssc-common-private.h
+@@ -35,6 +35,16 @@
+ #define SSC_MSG_RESPONSE_GET_ATTRIBUTES			128
+ #define SSC_MSG_REPORT_MEASUREMENT_PROXIMITY		769
+ #define SSC_MSG_REPORT_MEASUREMENT			1025
++#define SSC_MSG_EVENT_ERROR				130
++
++#define SSC_ERROR_NO_ERROR				0
++#define SSC_ERROR_FAILED				1
++#define SSC_ERROR_NOT_SUPPORTED			2
++#define SSC_ERROR_INVALID_TYPE			3
++#define SSC_ERROR_INVALID_STATE			4
++#define SSC_ERROR_INVALID_VALUE			5
++#define SSC_ERROR_NOT_AVAILABLE			6
++#define SSC_ERROR_POLICY				7
+ 
+ #define SSC_ACCURACY_UNRELIABLE				0
+ #define SSC_ACCURACY_LOW				1
+diff --git a/src/libssc-sensor.c b/src/libssc-sensor.c
+index 5947dba..652f9b3 100644
+--- a/src/libssc-sensor.c
++++ b/src/libssc-sensor.c
+@@ -273,6 +273,33 @@ ssc_sensor_open (SSCSensor *self, GCancellable *cancellable, GAsyncReadyCallback
+ 
+ /*****************************************************************************/
+ 
++static const gchar *
++ssc_error_to_string (guint32 error)
++{
++	switch (error) {
++		case SSC_ERROR_NO_ERROR:
++			return "no error";
++		case SSC_ERROR_FAILED:
++			return "failed";
++		case SSC_ERROR_NOT_SUPPORTED:
++			return "not supported";
++		case SSC_ERROR_INVALID_TYPE:
++			return "invalid type";
++		case SSC_ERROR_INVALID_STATE:
++			return "invalid state";
++		case SSC_ERROR_INVALID_VALUE:
++			return "invalid value";
++		case SSC_ERROR_NOT_AVAILABLE:
++			return "not available";
++		case SSC_ERROR_POLICY:
++			return "policy";
++		default:
++			return "unknown error";
++	}
++}
++
++/*****************************************************************************/
++
+ static void
+ report_received (SSCClient *self, guint32 msg_id, guint64 uid_high, guint64 uid_low, GArray *buf, gpointer user_data)
+ {
+@@ -455,6 +482,35 @@ report_received (SSCClient *self, guint32 msg_id, guint64 uid_high, guint64 uid_
+ 		}
+ 
+ 		ssc_attr_response__free_unpacked (attr_msg, NULL);
++		return;
++	/* Framework error event, e.g. a rejected sensor request */
++	} else if (msg_id == SSC_MSG_EVENT_ERROR &&
++		   ((uid_high == priv->uid_high && uid_low == priv->uid_low) ||
++		    (uid_high == SSC_SENSOR_UID_SUID_HIGH && uid_low == SSC_SENSOR_UID_SUID_LOW) ||
++		    (priv->uid_high == 0 && priv->uid_low == 0))) {
++		SscErrorEvent *error_event = ssc_error_event__unpack (NULL, buf->len, (const uint8_t *) buf->data);
++		guint32 error_code = error_event ? error_event->error : SSC_ERROR_NO_ERROR;
++
++		if (error_event == NULL)
++			g_warning ("Failed to unpack SSC error event message");
++
++		g_warning ("SSC error event for '%s' sensor (%" G_GUINT64_FORMAT " %" G_GUINT64_FORMAT "): %u (%s)",
++			   priv->data_type, uid_high, uid_low, error_code, ssc_error_to_string (error_code));
++
++		if (error_event)
++			ssc_error_event__free_unpacked (error_event, NULL);
++
++		if (ctx->task) {
++			g_signal_handler_disconnect (self, priv->report_id);
++			priv->report_id = 0;
++
++			g_set_error (&error, ssc_sensor_error_quark(), SSC_SENSOR_ERROR_FIRMWARE,
++				     "Sensor firmware error: %s (%u)", ssc_error_to_string (error_code), error_code);
++			g_task_return_error (ctx->task, error);
++			g_clear_object (&ctx->task);
++			g_slice_free (ReportReceivedContext, ctx);
++		}
++
+ 		return;
+ 	/*
+ 	 * Sensor is enabled when a configuration update is received.
+diff --git a/src/libssc-sensor.h b/src/libssc-sensor.h
+index 698be9c..e1d8a07 100644
+--- a/src/libssc-sensor.h
++++ b/src/libssc-sensor.h
+@@ -35,6 +35,7 @@ typedef enum {
+ 	SSC_SENSOR_ERROR_UNAVAILABLE,
+ 	SSC_SENSOR_ERROR_SAMPLE_RATE_UNAVAILABLE,
+ 	SSC_SENSOR_ERROR_NO_SERVICE,
++	SSC_SENSOR_ERROR_FIRMWARE,
+ } SSCSensorError;
+ 
+ GQuark ssc_sensor_error_quark(void);
+-- 
+2.53.0
+

@@ -1,0 +1,14 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+2026-12-27T10:03:21+08:00
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+active
+active
+    759 hexagonrpcd-pat
+    941 ssccli
+    944 ssccli
+    945 ssccli
+    948 ssccli
+    949 ssccli
+ 161057 iio-sensor-prox
+c45bc140ff26598c7ce315cad81cec8fe711dc02d70dc7788abc009a9ec88ac9  /usr/lib/aarch64-linux-gnu/libssc.so.2
+07d2e24cfbcce2dda2c8298beaf1338b0648698f44e409b4614cf879f4425f3f  /usr/bin/ssccli

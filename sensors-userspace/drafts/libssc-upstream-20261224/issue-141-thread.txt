@@ -1,0 +1,8 @@
+adamw:
+Why would you send a stream-type: on-change event  to  a sensor that only supports stream-type: continuous?
+
+DylanVanAssche:
+Feel free to send a pull request with a patch for this. I haven't seen message 130 before.
+
+FYI: Pull request and issues should be written and tested by a human as Codeberg does not accept LLM projects which is why libssc is on this :) https://blog.codeberg.org/protecting-our-floss-commons-from-llms.html.
+

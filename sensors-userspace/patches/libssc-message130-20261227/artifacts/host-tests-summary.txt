@@ -1,0 +1,89 @@
+# host mock tests (cross-built aarch64 libssc, qemu-aarch64 + host ssc-server)
+
+=== tests-general ===
+1..4
+# Start of libssc tests
+# Start of sensor tests
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+# /libssc/sensor/firmware-error summary: Test `open fails with a firmware error event`
+ok 4 /libssc/sensor/firmware-error
+# End of sensor tests
+# End of libssc tests
+
+=== tests-proximity ===
+1..2
+# Start of libssc tests
+# Start of sensor tests
+# Start of proximity tests
+# /libssc/sensor/proximity/measurements summary: Test `proximity sensor operations`
+ok 1 /libssc/sensor/proximity/measurements
+# /libssc/sensor/proximity/probe-sync summary: Test `probing proximity sensor with open_sync and close_sync`
+ok 2 /libssc/sensor/proximity/probe-sync
+# End of proximity tests
+# End of sensor tests
+# End of libssc tests
+
+=== tests-light ===
+1..2
+# Start of libssc tests
+# Start of sensor tests
+# Start of light tests
+# /libssc/sensor/light/measurements summary: Test `light sensor operations`
+ok 1 /libssc/sensor/light/measurements
+# /libssc/sensor/light/probe-sync summary: Test `probing light sensor with open_sync and close_sync`
+ok 2 /libssc/sensor/light/probe-sync
+# End of light tests
+# End of sensor tests
+# End of libssc tests
+
+=== tests-accelerometer ===
+1..3
+# Start of libssc tests
+# Start of sensor tests
+# Start of accelerometer tests
+# /libssc/sensor/accelerometer/measurements summary: Test `accelerometer sensor operations`
+ok 1 /libssc/sensor/accelerometer/measurements
+# /libssc/sensor/accelerometer/probe-sync summary: Test `probing accelerometer sensor with open_sync and close_sync`
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# /libssc/sensor/accelerometer/mount-matrix summary: Test `accelerometer sensor operations with mount matrix`
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+# End of accelerometer tests
+# End of sensor tests
+# End of libssc tests
+
+=== tests-compass ===
+1..2
+# Start of libssc tests
+# Start of sensor tests
+# Start of compass tests
+# /libssc/sensor/compass/measurements summary: Test `compass sensor operations`
+ok 1 /libssc/sensor/compass/measurements
+# /libssc/sensor/compass/probe-sync summary: Test `probing compass sensor with open_sync and close_sync`
+ok 2 /libssc/sensor/compass/probe-sync
+# End of compass tests
+# End of sensor tests
+# End of libssc tests
+
+=== tests-magnetometer ===
+1..2
+# Start of libssc tests
+# Start of sensor tests
+# Start of magnetometer tests
+# /libssc/sensor/magnetometer/measurements summary: Test `magnetometer sensor operations`
+ok 1 /libssc/sensor/magnetometer/measurements
+# /libssc/sensor/magnetometer/probe-sync summary: Test `probing magnetometer sensor with open_sync and close_sync`
+ok 2 /libssc/sensor/magnetometer/probe-sync
+# End of magnetometer tests
+# End of sensor tests
+# End of libssc tests
+
+=== tests-no-service ===
+1..1
+# Start of libssc tests
+# Start of sensor tests
+# /libssc/sensor/no-service summary: Test `no SSC service available`
+ok 1 /libssc/sensor/no-service
+# End of sensor tests
+# End of libssc tests

@@ -1,0 +1,152 @@
+👋 SSC Mocking Server v0.4.4
+ℹ️  Using QRTR library from /tmp/hostqrtr/root/usr/lib/x86_64-linux-gnu/libqrtr.so.1
+ℹ️  Creating QRTR socket
+ℹ️  Starting QRTR server (service 400)
+TAP version 14
+# random seed: R02S1a26c14677838adab6362fa794c14eef
+1..4
+# Start of libssc tests
+# Start of sensor tests
+# Qrtr-DEBUG: [qrtr] socket lookup from 1:0
+# Qrtr-DEBUG: [qrtr] added server on 1:16385 -> service 400, version 1, instance 0
+# Qrtr-DEBUG: [qrtr] created new node 1
+# Qrtr-DEBUG: [qrtr] initial lookup finished
+# DEBUG: QRTR node discovered for SSC service
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+# DEBUG: QMI device ready
+# Qmi-DEBUG: [qrtr://1] opening device with flags 'auto, expect-indications'...
+# Qmi-DEBUG: [qrtr://1] selecting QMI mode for QRTR endpoint
+# Qmi-DEBUG: [qrtr://1] created endpoint
+# DEBUG: QMI device at 'qrtr://1' ready
+# Qmi-DEBUG: [qrtr://1] assuming service 'ssc' is supported...
+# Qmi-DEBUG: [qrtr://1] allocating new client ID...
+# Qmi-DEBUG: [qrtr://1] client version cannot be retrieved when using QRTR
+# Qmi-DEBUG: [qrtr://1] registered 'ssc' (version unknown) client with ID '1'
+# DEBUG: Connecting QMI SSC client signals
+# DEBUG: Checking sensor service availability
+# DEBUG: Polled 'registry' sensor for service availability
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: 'registry' sensor available, discovering sensor now
+# DEBUG: Discovering sensor UID for data type 'unsupported'
+# DEBUG: Sensor discovery request sent
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: No 'unsupported' sensor available
+# DEBUG: Releasing SSC QMI client
+# Qmi-DEBUG: [qrtr://1] releasing 'ssc' client with flags 'release-cid'...
+# Qmi-DEBUG: [qrtr://1] unregistered 'ssc' client with ID '1'
+# DEBUG: Closing SSC QMI client
+ok 1 /libssc/sensor/unsupported
+# Qrtr-DEBUG: [qrtr] socket lookup from 1:0
+# Qrtr-DEBUG: [qrtr] added server on 1:16385 -> service 400, version 1, instance 0
+# Qrtr-DEBUG: [qrtr] created new node 1
+# Qrtr-DEBUG: [qrtr] initial lookup finished
+# DEBUG: QRTR node discovered for SSC service
+# DEBUG: QMI device ready
+# Qmi-DEBUG: [qrtr://1] opening device with flags 'auto, expect-indications'...
+# Qmi-DEBUG: [qrtr://1] selecting QMI mode for QRTR endpoint
+# Qmi-DEBUG: [qrtr://1] created endpoint
+# DEBUG: QMI device at 'qrtr://1' ready
+# Qmi-DEBUG: [qrtr://1] assuming service 'ssc' is supported...
+# Qmi-DEBUG: [qrtr://1] allocating new client ID...
+# Qmi-DEBUG: [qrtr://1] client version cannot be retrieved when using QRTR
+# Qmi-DEBUG: [qrtr://1] registered 'ssc' (version unknown) client with ID '1'
+# DEBUG: Connecting QMI SSC client signals
+# DEBUG: Checking sensor service availability
+# DEBUG: Polled 'registry' sensor for service availability
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: 'registry' sensor available, discovering sensor now
+# DEBUG: Discovering sensor UID for data type 'unavailable'
+# DEBUG: Sensor discovery request sent
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: Discovered 'unavailable' sensor (6 6)
+# DEBUG: Sensor attribute request sent successfully
+# DEBUG: Message 128 for sensor 6 6
+# DEBUG: Attributes populated for 'unavailable' sensor (6 6)
+# DEBUG:   name: unavailable-mock
+# DEBUG:   vendor: libssc
+# DEBUG:   data-type: unavailable
+# DEBUG:   stream-type: on-change
+# DEBUG:   sample-rate: 5.000000 Hz
+# DEBUG:   available: no
+# DEBUG:   mount-matrix: undefined
+ok 2 /libssc/sensor/unavailable
+# Qrtr-DEBUG: [qrtr] socket lookup from 1:0
+# Qrtr-DEBUG: [qrtr] added server on 1:16385 -> service 400, version 1, instance 0
+# Qrtr-DEBUG: [qrtr] created new node 1
+# Qrtr-DEBUG: [qrtr] initial lookup finished
+# DEBUG: QRTR node discovered for SSC service
+# DEBUG: QMI device ready
+# Qmi-DEBUG: [qrtr://1] opening device with flags 'auto, expect-indications'...
+# Qmi-DEBUG: [qrtr://1] selecting QMI mode for QRTR endpoint
+# Qmi-DEBUG: [qrtr://1] created endpoint
+# DEBUG: QMI device at 'qrtr://1' ready
+# Qmi-DEBUG: [qrtr://1] assuming service 'ssc' is supported...
+# Qmi-DEBUG: [qrtr://1] allocating new client ID...
+# Qmi-DEBUG: [qrtr://1] client version cannot be retrieved when using QRTR
+# Qmi-DEBUG: [qrtr://1] registered 'ssc' (version unknown) client with ID '1'
+# DEBUG: Connecting QMI SSC client signals
+# DEBUG: Checking sensor service availability
+# DEBUG: Polled 'registry' sensor for service availability
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: 'registry' sensor available, discovering sensor now
+# DEBUG: Discovering sensor UID for data type 'no-sample-rate'
+# DEBUG: Sensor discovery request sent
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: Discovered 'no-sample-rate' sensor (7 7)
+# DEBUG: Sensor attribute request sent successfully
+# DEBUG: Message 128 for sensor 7 7
+# DEBUG: Attributes populated for 'no-sample-rate' sensor (7 7)
+# DEBUG:   name: no-sample-rate-mock
+# DEBUG:   vendor: libssc
+# DEBUG:   data-type: no-sample-rate
+# DEBUG:   stream-type: continuous
+# DEBUG:   sample-rate: 0.000000 Hz
+# DEBUG:   available: yes
+# DEBUG:   mount-matrix: undefined
+# INFO: Enabling sensor (7 7) in 'continuous' mode
+ok 3 /libssc/sensor/no-sample-rate
+# /libssc/sensor/firmware-error summary: Test `open fails with a firmware error event`
+# Qrtr-DEBUG: [qrtr] socket lookup from 1:0
+# Qrtr-DEBUG: [qrtr] added server on 1:16385 -> service 400, version 1, instance 0
+# Qrtr-DEBUG: [qrtr] created new node 1
+# Qrtr-DEBUG: [qrtr] initial lookup finished
+# DEBUG: QRTR node discovered for SSC service
+# DEBUG: QMI device ready
+# Qmi-DEBUG: [qrtr://1] opening device with flags 'auto, expect-indications'...
+# Qmi-DEBUG: [qrtr://1] selecting QMI mode for QRTR endpoint
+# Qmi-DEBUG: [qrtr://1] created endpoint
+# DEBUG: QMI device at 'qrtr://1' ready
+# Qmi-DEBUG: [qrtr://1] assuming service 'ssc' is supported...
+# Qmi-DEBUG: [qrtr://1] allocating new client ID...
+# Qmi-DEBUG: [qrtr://1] client version cannot be retrieved when using QRTR
+# Qmi-DEBUG: [qrtr://1] registered 'ssc' (version unknown) client with ID '1'
+# DEBUG: Connecting QMI SSC client signals
+# DEBUG: Checking sensor service availability
+# DEBUG: Polled 'registry' sensor for service availability
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: 'registry' sensor available, discovering sensor now
+# DEBUG: Discovering sensor UID for data type 'firmware-error'
+# DEBUG: Sensor discovery request sent
+# DEBUG: Message 768 for sensor 12370169555311111083 12370169555311111083
+# DEBUG: Discovered 'firmware-error' sensor (9 9)
+# DEBUG: Sensor attribute request sent successfully
+# DEBUG: Message 128 for sensor 9 9
+# DEBUG: Attributes populated for 'firmware-error' sensor (9 9)
+# DEBUG:   name: firmware-error-mock
+# DEBUG:   vendor: libssc
+# DEBUG:   data-type: firmware-error
+# DEBUG:   stream-type: continuous
+# DEBUG:   sample-rate: 5.000000 Hz
+# DEBUG:   available: yes
+# DEBUG:   mount-matrix: undefined
+# INFO: Enabling sensor (9 9) in 'continuous' mode
+# DEBUG: Sensor enable request sent successfully
+# DEBUG: Message 130 for sensor 9 9
+# WARNING: SSC error event for 'firmware-error' sensor (9 9): 3 (invalid type)
+ok 4 /libssc/sensor/firmware-error
+# End of sensor tests
+# End of libssc tests
+ℹ️  Stopping sensor measurement workers
+ℹ️  Shutting down QRTR server (service 400)
+ℹ️  Closing QRTR socket
+👋 Bye!
