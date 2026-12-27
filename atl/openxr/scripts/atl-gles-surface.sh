@@ -375,6 +375,7 @@ done
 [ -n "$ACTION" ] || { usage; exit 2; }
 command -v python3 >/dev/null || die_env "缺 python3（像素统计要用）"
 
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only ATL vscreen/headless display（不碰平板 Linux 面板）\n'
 case "$ACTION" in
   probe) require_profile; do_probe "${PROBE_MODE:-all}" ;;
   run) require_profile; require_apk_tools; mkdir -p "$OUT"

@@ -264,6 +264,7 @@ while [ $# -gt 0 ]; do
 		*) echo "[usage] 未知参数: $1（--help）" >&2; exit 2 ;;
 	esac
 done
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only ATL vscreen/headless display（不碰平板 Linux 面板）\n'
 case "${MODE:-}" in
 	help) usage; exit 0 ;;
 	run) do_run ;;

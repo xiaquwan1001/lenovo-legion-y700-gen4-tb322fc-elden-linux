@@ -670,6 +670,7 @@ derive_paths
 case "$BASE_PREFIX" in /*) ;; *) BASE_PREFIX="$PWD/$BASE_PREFIX" ;; esac
 case "$BASE_TREE" in /*) ;; *) BASE_TREE="$PWD/$BASE_TREE" ;; esac
 
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only ATL vscreen/headless display（不碰平板 Linux 面板）\n'
 if [ "$DO_SELF_TEST" = 1 ]; then self_test; exit $?; fi
 if [ "$DO_BUILD_PREFIX" = 0 ] && [ "$DO_BUILD" = 0 ] && [ "$DO_RUN" = 0 ]; then
   echo "[usage] 缺模式：--help / --build-prefix / --build / --run / --all / --self-test" >&2

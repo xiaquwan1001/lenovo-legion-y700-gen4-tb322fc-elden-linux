@@ -54,3 +54,13 @@ Android Translation Layer 上游 GitLab（MR/issue 台账见 `reports/atl-*` 与
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 投递上游前按 `upstream/etiquette` 自查；每条论断附可复现证据。
+
+## 收尾屏态终态口径（2026-12-27 增补）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- 本主题夹具（`atl-audio-probe.sh`、`atl-audio-matrix.sh`、`atl-pthread-probe.sh`、
+  `atl-gles-surface.sh`、`atl-vulkan-wsi.sh`、`atl-clipboard.sh`）均为 **host-only**：GUI 只走宿主
+  `vscreen exec <profile>`（headless 显示），无 ssh/device-ctl/adb 调用、不碰平板 Linux 面板
+  ⇒ 各脚本统一输出 `screen_teardown=N/A` + 原因（不适用熄屏断言）。
+- 若未来 ATL 夹具改为在设备上直跑（而非 vscreen 宿主），需按 `device/scripts/fixture-screen-teardown.sh`
+  统一收尾。状态：未上机（host-only）。

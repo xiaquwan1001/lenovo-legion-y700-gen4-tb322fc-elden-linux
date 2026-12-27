@@ -171,6 +171,7 @@ done
 
 [ -n "$ACTION" ] || { usage >&2; exit 2; }
 
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only ATL vscreen/headless display（不碰平板 Linux 面板）\n'
 case "$ACTION" in
 	probe) do_probe "${MODE:-all}" ;;
 	selftest) do_self_test ;;

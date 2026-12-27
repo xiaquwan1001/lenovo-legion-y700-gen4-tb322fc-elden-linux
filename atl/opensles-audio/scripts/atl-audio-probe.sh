@@ -309,6 +309,7 @@ if [ -n "${APK:-}" ]; then
 	case "$APK" in /*) ;; *) APK="$PWD/$APK" ;; esac
 fi
 
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only ATL vscreen/headless display（不碰平板 Linux 面板）\n'
 case "$MODE" in
   selftest) do_self_test ;;
   run) do_run ;;
