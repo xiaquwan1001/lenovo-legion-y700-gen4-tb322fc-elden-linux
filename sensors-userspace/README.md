@@ -16,19 +16,4 @@
 - `patches/`、`scripts/`、`pitfalls/`：预留落点。当前本地补丁仍在 `kernel/sensors/patches/{libssc-20261221,iio-sensor-proxy-20261128,iio-sensor-proxy-20261128-v2}/`，探针/部署脚本仍在 `kernel/sensors/scripts/` 与 `distro/packaging/elden-userland/`，踩坑仍在 `kernel/sensors/pitfalls/`、`device/pitfalls/sessions/`。
 - `archive/`：归档（默认检索跳过）。
 
-## 迁移来源（旧路径 → 新路径）
-
-| 旧路径 | 新路径 |
-|---|---|
-| `phosh/reports/iio-437-441-libssc-background-20261224.md` | `sensors-userspace/reports/iio-437-441-libssc-background-20261224.md` |
-| `phosh/reports/iio-claim-release-25s-20261224.md` | `sensors-userspace/reports/iio-claim-release-25s-20261224.md` |
-| `phosh/reports/iio-sensor-proxy-contract-20261224.md` | `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md` |
-| `phosh/reports/libssc-firmware-rate-device-test-20261224.md` | `sensors-userspace/reports/libssc-firmware-rate-device-test-20261224.md` |
-| `phosh/reports/libssc-firmware-sample-rate-research-20261224.md` | `sensors-userspace/reports/libssc-firmware-sample-rate-research-20261224.md` |
-| `phosh/reports/libssc-message130-research-20261224.md` | `sensors-userspace/reports/libssc-message130-research-20261224.md` |
-| `phosh/reports/libssc-sample-rate-research-20261224.md` | `sensors-userspace/reports/libssc-sample-rate-research-20261224.md` |
-| `device/drafts/freedesktop-upstream-20261221/iio-sensor-proxy/INDEX.md` | `sensors-userspace/drafts/iio-sensor-proxy/INDEX.md` |
-
-- `phosh/reports/sensorproxy-*.md`：迁移时不存在。
-- `device/reports/`、`distro/` 文档：迁移时未发现纯属传感器用户态/上游投递的独立 `.md` 报告（`device/reports/` 命中仅跨主题索引或附带提及；`distro/` 命中均为部署/打包说明，已在上述边界保留）。
 - 报告内的 `phosh/reports/artifacts/...` 取证路径仍指向原处（本次未移动 artifacts）；旧 `phosh/reports/` 报告引用已在文件内更新为新路径。
