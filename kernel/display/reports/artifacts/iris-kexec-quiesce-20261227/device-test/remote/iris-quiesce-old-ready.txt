@@ -1,0 +1,5 @@
+old_uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 uptime=93.92 bid=d8605ac3-b3f9-4d06-8f03-e76df6971e74
+iris_loaded=1
+driver=../../../../bus/platform/drivers/qcom-iris
+iris_video_node=/dev/video17
+old_open_rc=0

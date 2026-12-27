@@ -1,0 +1,8 @@
+uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 uptime=17.93
+before_mod=1 driver=../../../../bus/platform/drivers/qcom-iris
+phoc=0
+rmmod_rc=0 elapsed_s=0
+after_mod=0 driver=none
+d_state_procs=kworker/u35:0+hci0,
+re_modprobe_rc=0
+reopen_rc=0 dev=/dev/video17

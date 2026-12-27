@@ -1,0 +1,5 @@
+old_uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb bid=c220ee2c-42e1-4f52-a3ac-64e690bc7698
+iris_loaded=1
+driver=../../../../bus/platform/drivers/qcom-iris
+node=/dev/video17
+old_open_rc=0

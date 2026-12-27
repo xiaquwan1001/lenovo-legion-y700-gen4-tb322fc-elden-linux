@@ -1,0 +1,37 @@
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+elden login: [   27.205272][ T7659] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   24.306736][ T4777] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.688028][ T5095] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.682946][ T5294] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.943525][ T4982] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.721814][ T5379] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.672275][ T5325] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.551150][ T5126] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.429607][ T5458] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   20.952263][ T4701] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   23.156941][ T4821] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
+[   22.808600][ T5104] qcom-iris aa00000.video-codec: iris quiesced for shutdown
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026
+[    0.000000][    T0] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-g32c031c10b69 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Sun Dec 27 11:52:52 CST 2026
