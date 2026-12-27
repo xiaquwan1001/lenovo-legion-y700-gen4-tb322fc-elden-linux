@@ -18,3 +18,5 @@ timeout 60 $SSH 'XDG_RUNTIME_DIR=/run/user/0 nohup weston --backend=headless-bac
 echo
 
 timeout 90 $SSH 'export XDG_RUNTIME_DIR=/run/user/0 WAYLAND_DISPLAY=wayland-0; nohup dbus-run-session -- waydroid session start >/tmp/wd-session2.log 2>&1 & sleep 30; waydroid status 2>&1 | head -4; echo ---; tail -6 /tmp/wd-session2.log' || true
+# 屏态终态：本脚本只在 Q28 坏发（无 phoc/无物理面板）时用 headless weston ⇒ 不作 Linux 熄屏断言。
+echo "screen_teardown=N/A (headless weston 路径: 无物理面板/Q28 坏发；正常态用 waydroid-cam-restart.sh 统一收尾)"

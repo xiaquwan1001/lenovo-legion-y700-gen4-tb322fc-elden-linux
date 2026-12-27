@@ -31,6 +31,37 @@ container_eth0() {
   timeout 8 waydroid shell -- ip -br addr show eth0 2>/dev/null | head -1
 }
 
+# 收尾屏态终态（Linux 宿主侧）：容器启停/容器 app 操作后熄屏并读回 drm_dpms=Off。
+# 无桌面会话（headless weston / Q28 坏发）时显式 N/A + 原因；Android 容器面自身不单独熄屏。
+screen_teardown_device() {
+  _p=$(pidof phoc 2>/dev/null | awk '{print $1}')
+  if [ -z "${_p:-}" ]; then
+    echo "screen_teardown=N/A"
+    echo "screen_teardown_reason=device-side wd-ctl: 无 phoc 桌面会话（headless/Q28 坏发，无 Linux 面板）"
+    return 0
+  fi
+  _u=$(awk '/^Uid:/{print $2; exit}' "/proc/$_p/status" 2>/dev/null)
+  if [ -n "${_u:-}" ]; then
+    _h=$(getent passwd "$_u" 2>/dev/null | cut -d: -f6)
+    setpriv --reuid="$_u" --regid="$_u" --init-groups \
+      env HOME="${_h:-/run/user/$_u}" XDG_RUNTIME_DIR="/run/user/$_u" \
+      DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$_u/bus" \
+      timeout 8 gdbus call --session --dest org.gnome.ScreenSaver \
+      --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.SetActive true >/dev/null 2>&1 || true
+    sleep 1
+  fi
+  _d=$(cat /sys/class/drm/card*-DSI-*/dpms 2>/dev/null | head -1)
+  _b=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1)
+  echo "drm_dpms=${_d:-na}"
+  echo "bl_power=${_b:-na}"
+  if [ "${_d:-na}" = Off ] || [ "${_b:-na}" = 4 ]; then
+    echo "screen_teardown=PASS"
+    return 0
+  fi
+  echo "screen_teardown=FAIL"
+  return 1
+}
+
 case "${1:-state}" in
   state)
     echo "kernel : $(uname -r)"
@@ -41,18 +72,22 @@ case "${1:-state}" in
     echo "eth0   : $(container_eth0)"
     echo "lease  : $(cat /var/lib/misc/dnsmasq.waydroid0.leases 2>/dev/null | tr '\n' ' ' || echo none)"
     echo "logtail: $(tail -n 1 "$LOG" 2>/dev/null)"
+    echo "screen_teardown=N/A"
+    echo "screen_teardown_reason=read-only state query（不改屏态）"
     ;;
   start)
     ensure_pulse
     echo "[$(date +%T)] === start ===" >> "$LOG"
     setsid nohup waydroid container start >> "$LOG" 2>&1 < /dev/null &
     echo "started (pid=$!) log=$LOG"
+    screen_teardown_device || true
     ;;
   stop)
     echo "[$(date +%T)] === stop ===" >> "$LOG"
     pkill -9 -f 'waydroid container start' 2>/dev/null || true
     lxc-stop -P "$LXC_DIR" -n waydroid -k 2>/dev/null || true
     echo stopped
+    screen_teardown_device || true
     ;;
   session)
     # 会话必须以会话用户身份跑：root 连用户 system bus 会 D-Bus 跨 UID NoReply（本会话实测）。
@@ -110,4 +145,9 @@ case "${1:-state}" in
     ;;
   *)
     echo "usage: $0 {state|start|stop|session|net|route|egress|log [n]|elapsed}" >&2; exit 1;;
+esac
+# 收尾统一屏态终态（各写/容器操作分支）；state/log/elapsed 已在分支内标 N/A
+case "${1:-state}" in
+  state|log|elapsed) : ;;
+  *) screen_teardown_device || true ;;
 esac

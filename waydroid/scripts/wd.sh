@@ -16,8 +16,9 @@ TMO=${TMO:-25}
 remote() { timeout "$TMO" "${SSH[@]}" "$TAB" "$@"; }
 
 case "${1:-state}" in
-  raw) shift; remote "$*";;
+  raw) shift; remote "$*"; echo "screen_teardown=N/A (raw 透传: 收尾由被调命令负责)";;
   sync)
+    echo "screen_teardown=N/A (host-only repo sync 状态: 无 Linux 面板)"
     TREE="${TREE:-${AOSP_TREE:-/mnt/Samsung/waydroid-build}}"
     cd "$TREE" 2>/dev/null || exit 1
     a=$(du -sb .repo 2>/dev/null | cut -f1); sleep 5; b=$(du -sb .repo 2>/dev/null | cut -f1)

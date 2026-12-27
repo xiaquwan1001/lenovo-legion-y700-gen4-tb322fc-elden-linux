@@ -29,3 +29,18 @@ Waydroid 上游 + AOSP `hardware/interfaces` / `device/*/waydroid*`（详见各�
 ## 红线
 - 通用代码不写产品/机型特例（elden/TB322FC/Lenovo）。
 - 当前 G2 主路线已切 droidloom，本仓为冷备跟进，不阻塞主线。
+
+## 收尾屏态终态口径（2026-12-27 增补）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- 设备侧 `scripts/wd-ctl.sh`：容器启停/网络操作（start/stop/session/net/route/egress）结束后调
+  `screen_teardown_device`（按 phoc 属主降权发 `org.gnome.ScreenSaver.SetActive(true)`）并读回
+  `drm_dpms=Off`/`bl_power=4`；无 phoc 桌面会话（headless/Q28 坏发）与只读查询（state/log/elapsed）
+  显式 `screen_teardown=N/A` + 原因。
+- `scripts/waydroid-cam-restart.sh`（desktop 模式）收尾调 `device/scripts/fixture-screen-teardown.sh`；
+  `MODE=headless` 与 `T` 非本机目标显式 N/A + 原因；`waydroid-headless-start.sh`（headless weston
+  无物理面板）与 `wd.sh sync/raw` 同样 N/A。
+- `scripts/wd-audio-test/build.sh` 为 host-only dex 构建（容器内 app_process 音频测试无前台 UI）→
+  输出 `screen_teardown=N/A` + 原因，并在提示中给出 Linux 宿主侧收尾入口
+  `device/scripts/fixture-screen-teardown.sh --out <DIR>`。
+- 状态：syntax 校验绿；真机重跑**未上机**。

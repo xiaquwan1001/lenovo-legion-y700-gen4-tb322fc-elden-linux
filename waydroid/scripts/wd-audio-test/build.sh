@@ -34,4 +34,10 @@ Push & run inside the Android container (device host, root):
   scp $OUT/*.jar "$DEV":/tmp/
   ssh "$DEV" "cp /tmp/*.jar $WDDATA/"
   ssh "$DEV" 'waydroid shell -- sh -c "CLASSPATH=/data/local/tmp/ListCodecs.jar app_process /data/local/tmp ListCodecs"'
+
+收尾（Linux 宿主侧，测完清临时件后统一熄屏并读回 drm_dpms=Off）：
+  device/scripts/fixture-screen-teardown.sh --out device/out/waydroid-wd-audio-teardown-<UTC>
+  # 或：waydroid/scripts/wd-ctl.sh （device 侧各容器操作分支末尾自动 screen_teardown_device）
 EOF
+# 屏态终态：build.sh 只在宿主机编译 dex（不碰设备、不启容器 UI）→ 显式 N/A + 原因。
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only dex build（不碰设备/无 Linux 面板）；容器内 app_process 音频测试无前台 UI，收尾见上方指引\n'

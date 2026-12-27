@@ -103,3 +103,19 @@ for i in $(seq 1 40); do sleep 5; out=$(waydroid status 2>&1 | head -6)
 echo "$out"
 EOS
 fi
+
+# 收尾统一屏态终态：容器 session 起来后（Linux 宿主侧）熄屏并读回 drm_dpms=Off；
+# headless 模式（无物理面板）与非本机目标显式 N/A + 原因。
+WD_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+WSCREEN_SH=${SCREEN_TEARDOWN_SH:-$WD_ROOT/device/scripts/fixture-screen-teardown.sh}
+if [ "$MODE" = headless ]; then
+  echo "screen_teardown=N/A (headless weston: 无物理面板)"
+elif [ "$T" != "root@192.168.7.1" ]; then
+  echo "screen_teardown=N/A (T=$T 非本机目标，禁止对其熄屏)"
+elif [ -x "$WSCREEN_SH" ]; then
+  wdrc=0; wdout=$(bash "$WSCREEN_SH" --out "$WD_ROOT/device/out/waydroid-cam-restart-teardown-$(date -u +%Y%m%dT%H%M%SZ)" 2>&1) || wdrc=$?
+  printf '%s\n' "$wdout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' || true
+  [ "$wdrc" = 0 ] || echo "screen_teardown=FAIL rc=$wdrc"
+else
+  echo "screen_teardown=FAIL reason=missing-helper $WSCREEN_SH"
+fi
