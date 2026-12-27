@@ -15,6 +15,7 @@
   no_log        日志时间窗内不得命中正则；日志源缺失只 SKIP
   audio_metrics 裸 PCM -> audio-metrics.py 指标 + 场景阈值
   transform     显示变换/输出列表（读 readback 快照）
+  display_off   屏态终态读回（drm_dpms=Off / bl_power=4；可选 suspend_stats 增量）
   exit_restore  基线 vs 恢复后读回逐字段比对（不一致 RESTORE_FAIL）
   process       进程计数（只读快照里的 ps_<comm>=，禁用 pgrep -x 的来源）
   qmp_serial    串口日志令牌
@@ -39,7 +40,8 @@ ROOT = Path(__file__).resolve().parents[3]  # device/fixtures/asserts/assert_lib
 
 PRIMITIVES = (
     "screen_bbox", "screen_px", "a11y", "prop", "no_log", "audio_metrics",
-    "transform", "exit_restore", "process", "qmp_serial", "uia", "screen_has_text",
+    "transform", "display_off", "exit_restore", "process", "qmp_serial", "uia",
+    "screen_has_text",
 )
 
 HELP = """usage: assert_lib.py <primitive> [args...]
@@ -677,6 +679,98 @@ def prim_audio_metrics(ctx, argv):
 IGNORED_RESTORE_KEYS = {"timestamp", "utc", "at", "_at", "_note"}
 
 
+def prim_display_off(ctx, argv):
+    """屏态终态读回断言（夹具收尾）：drm_dpms=Off 或 bl_power=4（缺 dpms/bl 时退 fb_blank=4）。
+
+    --file PATH   读回快照（缺省取 restore/screen-teardown*.txt 最新）
+    --expect off|on  默认 off
+    --mode blank|suspend  suspend 分支断言 suspend_ok_after > suspend_ok_before
+    --tag neg     仅分段标注（runner 用）
+    """
+    explicit = None
+    expect = "off"
+    mode = "blank"
+    rest = list(argv)
+    try:
+        while rest:
+            a = rest[0]
+            if a == "--file":
+                explicit = rest[1]; rest = rest[2:]
+            elif a == "--expect":
+                expect = rest[1]; rest = rest[2:]
+            elif a == "--mode":
+                mode = rest[1]; rest = rest[2:]
+            elif a == "--tag":
+                rest = rest[2:]
+            else:
+                raise ValueError("display_off 未知参数 %r" % a)
+    except (IndexError, ValueError) as exc:
+        return 2, ["error=%s" % exc]
+    if expect not in ("off", "on"):
+        return 2, ["error=--expect 只支持 off|on"]
+    if explicit:
+        p = ctx.resolve(explicit)
+        if not p.is_file():
+            return 4, ["error=source_missing", "file=%s" % p, "verdict=FAIL"]
+    else:
+        p = find_latest(ctx, ["restore/screen-teardown*.txt", "effects/screen-status*.txt"])
+        if p is None:
+            return 4, ["error=source_missing", "source=screen-teardown", "verdict=FAIL"]
+    kv = parse_kv(p.read_text(errors="replace"))
+    dpms = kv.get("drm_dpms")
+    blp = kv.get("bl_power")
+    fbb = kv.get("fb_blank")
+    abri = kv.get("actual_brightness", "na")
+    lines = [
+        "source=%s" % p.name,
+        "drm_dpms=%s" % (dpms or "na"),
+        "bl_power=%s" % (blp or "na"),
+        "fb_blank=%s" % (fbb or "na"),
+        "actual_brightness=%s" % abri,
+        "expect=%s" % expect,
+        "mode=%s" % mode,
+    ]
+    if mode == "suspend":
+        before = kv.get("suspend_ok_before")
+        after = kv.get("suspend_ok_after")
+        if before is None or after is None:
+            lines += ["error=suspend_stats_missing", "verdict=FAIL"]
+            return 4, lines
+        try:
+            delta = int(after) - int(before)
+        except ValueError:
+            lines += ["error=suspend_stats_not_int", "verdict=FAIL"]
+            return 1, lines
+        ok = delta >= 1
+        lines += ["suspend_ok_before=%s" % before, "suspend_ok_after=%s" % after,
+                  "suspend_success_delta=%d" % delta,
+                  "criterion=suspend_success_delta>=1",
+                  "screen_off=%d" % (1 if ok else 0),
+                  "verdict=%s" % ("PASS" if ok else "FAIL")]
+        return (0 if ok else 1), lines
+    if dpms is None and blp is None and fbb is None:
+        lines += ["error=key_missing", "need=drm_dpms|bl_power|fb_blank", "verdict=FAIL"]
+        return 4, lines
+    fmt = lambda v: "na" if v in (None, "", "na", "<missing>") else v
+    dpms_v, blp_v, fbb_v = fmt(dpms), fmt(blp), fmt(fbb)
+    have_dpms = dpms_v != "na"
+    have_blp = blp_v != "na"
+    if expect == "off":
+        ok = (dpms_v == "Off") or (blp_v == "4")
+        crit = "drm_dpms=Off|bl_power=4"
+        if not ok and not have_dpms and not have_blp and fbb_v == "4":
+            # 兜底：dpms/bl 双双缺失（非本机 Linux 面板）时才退 fb_blank=4；
+            # 注意 fb_blank 恒 4 不能单独判屏灭（display-state 报告 §6.1）。
+            ok = True
+            crit = "fb_blank=4(fallback:no_dpms_no_bl)"
+    else:
+        ok = (dpms_v == "On") or (blp_v == "0")
+        crit = "drm_dpms=On|bl_power=0"
+    lines += ["criterion=%s" % crit, "screen_off=%d" % (1 if (ok and expect == "off") else 0),
+              "verdict=%s" % ("PASS" if ok else "FAIL")]
+    return (0 if ok else 1), lines
+
+
 def prim_exit_restore(ctx, argv):
     baseline = restore = None
     rest = list(argv)
@@ -903,6 +997,7 @@ DISPATCH = {
     "no_log": prim_no_log,
     "audio_metrics": prim_audio_metrics,
     "transform": prim_transform,
+    "display_off": prim_display_off,
     "exit_restore": prim_exit_restore,
     "process": prim_process,
     "qmp_serial": prim_qmp_serial,
@@ -1036,6 +1131,39 @@ def selftest():
         (out / "restore/restore-readback.txt").unlink()
         rc, lines = prim_exit_restore(ctx, [])
         chk("exit_restore 缺恢复读回 BLOCKED", rc == 4, lines[0])
+
+        # --- display_off（屏态终态：drm_dpms=Off / bl_power=4 / suspend 增量）---
+        (out / "restore/screen-teardown.txt").write_text(
+            "drm_dpms=Off\nbl_power=4\nfb_blank=4\nactual_brightness=1024\n")
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt"])
+        chk("display_off dpms=Off PASS", rc == 0 and any("drm_dpms=Off" in x for x in lines), lines[-1])
+        (out / "restore/screen-teardown.txt").write_text(
+            "drm_dpms=On\nbl_power=4\nfb_blank=4\nactual_brightness=1024\n")
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt"])
+        chk("display_off bl_power=4 PASS", rc == 0, lines[-1])
+        (out / "restore/screen-teardown.txt").write_text(
+            "drm_dpms=On\nbl_power=0\nfb_blank=4\nactual_brightness=1024\n")
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt"])
+        chk("display_off 屏亮必红（fb_blank=4 不得单独判屏灭）", rc == 1, lines[-1])
+        (out / "restore/screen-teardown.txt").write_text(
+            "drm_dpms=na\nbl_power=na\nfb_blank=4\n")
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt"])
+        chk("display_off 无 dpms/bl 时 fb_blank=4 兜底 PASS", rc == 0, lines[-1])
+        (out / "restore/screen-teardown.txt").write_text(
+            "drm_dpms=na\nbl_power=na\nfb_blank=0\n")
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt"])
+        chk("display_off 兜底也不成立必红", rc == 1, lines[-1])
+        (out / "restore/screen-teardown.txt").write_text(
+            "suspend_ok_before=0\nsuspend_ok_after=1\n")
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt", "--mode", "suspend"])
+        chk("display_off suspend 增量 PASS", rc == 0, lines[-1])
+        (out / "restore/screen-teardown.txt").write_text(
+            "suspend_ok_before=1\nsuspend_ok_after=1\n")
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt", "--mode", "suspend"])
+        chk("display_off suspend 无增量必红", rc == 1, lines[-1])
+        (out / "restore/screen-teardown.txt").unlink()
+        rc, lines = prim_display_off(ctx, ["--file", "restore/screen-teardown.txt"])
+        chk("display_off 缺证据 BLOCKED", rc == 4, lines[0])
 
         # --- process ---
         (out / "restore/restore-readback.txt").write_text("ps_phoc=1\nps_iio_sensor_prox=0\n")

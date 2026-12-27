@@ -36,6 +36,7 @@ device/fixtures/
   runner/fixture_runner.py          python3 标准库：DSL 解析/阶段机/退出码/摘要/五件套门/停手阈值
   asserts/assert_lib.py             断言原语 + --selftest（只读证据目录，不连设备）
   adapters/observe.sh               帧/日志窗/a11y/读回/截屏/录音薄封装（强制 phosh/ux 路径）
+  adapters/screen.sh                屏态终态统一适配器：熄屏/挂起 + 读回（收尾必用）
   adapters/touch.sh                 touch tap/swipe/arc（device-ctl 薄封装）
   adapters/key-input.sh             key（device-ctl key）；KEY_POWER/uhid 待 P1-1
   adapters/sensor.sh                SensorProxy 替身骨架（待 P0-4；当前真实执行 BLOCKED）
@@ -45,7 +46,10 @@ device/fixtures/
   adapters/_common.sh               适配器共用路径/证据落盘小工具
   device/screen-geom.sh             设备侧只读：wlr-randr 输出列表/几何/transform/scale（POSIX sh）
   device/log-window.sh              设备侧只读：最近 N 秒 journal/dmesg 时间窗（POSIX sh）
-  device/readback-restore.sh        设备侧只读：uname/几何/ps comm 计数/设备节点快照（POSIX sh）
+  device/readback-restore.sh        设备侧只读：uname/几何/ps comm 计数/设备节点 + 屏态字段
+                                    （drm_dpms/bl_power/actual_brightness/fb_blank/idle_delay/
+                                     lock_enabled/sleep_inactive_*_type；无值写 na，不含时间戳）
+  device/screen-teardown.sh         设备侧屏态终态：probe/blank/suspend/status（POSIX sh）
   scenes/*.scene                    样例场景（touch-smoke / rotate-4dir / inhibit-boundary）
   hw/hil-inventory.md               HIL 夹具清单与未执行标签
 ```
@@ -56,8 +60,8 @@ device/fixtures/
 
 ## 场景 DSL（行式；`#` 注释、空行忽略）
 
-阶段顺序固定：`setup → baseline → action → settle/capture → assert → negative-control → restore → assert exit_restore`。
-runner 校验阶段单调（乱序/未知动词/0 断言/缺 layer/缺 negative-control ⇒ rc=2，不执行）。
+阶段顺序固定：`setup → baseline → action → settle/capture → assert → negative-control → restore → assert exit_restore → screen-teardown`。
+runner 校验阶段单调（乱序/未知动词/0 断言/缺 layer/缺 negative-control/缺 screen-teardown ⇒ rc=2，不执行）。
 
 ```
 fixture <name>                       # 必填；身份
@@ -73,6 +77,9 @@ negative-control touch tap 5 5       # 阴性对照段；后续动作落 negativ
 assert  screen_bbox --base after --frame neg-after --diff-ratio<0.005 --tag neg
 restore restore-baseline             # 或 restore <adapter> teardown
 assert  exit_restore                 # 基线 vs 恢复读回；不一致 RESTORE_FAIL
+screen-teardown blank                # 收尾统一屏态终态（必填，在 restore 之后）：熄屏 + display_off 读回断言
+# 可选：screen-teardown suspend（挂起 + suspend_stats 成功增量断言）
+# 无 Linux 面板（host/QEMU/nested/Android）：screen-teardown na <原因> ⇒ summary screen_teardown=N/A
 ```
 
 说明：
@@ -82,6 +89,13 @@ assert  exit_restore                 # 基线 vs 恢复读回；不一致 RESTOR
   一旦进入 `assert` 就不再接受输入。
 - `capture readback NAME` 是 baseline `readback` 的对偶，供多步 `assert transform --file …` 读各自快照。
 - `baseline capture` 兼容写成 readback 口径。
+- **收尾屏态终态（`screen-teardown`）**：每个场景必须且只能写一次，位置限定在 `restore` 之后；
+  `blank`（默认，会话总线 `org.gnome.ScreenSaver.SetActive true`，失败 rc=4 不假装熄灭）会呼
+  `adapters/screen.sh blank` → 读回 `restore/screen-teardown.txt` → `assert display_off`；
+  `suspend` 为可选分支（要求 `suspend_ok_after > suspend_ok_before`）；`na <原因>` 仅用于无 Linux 面板
+  的场景（host/QEMU/nested/Android），summary 写 `screen_teardown=N/A` + `screen_teardown_reason=<原因>`。
+  `blank`/`suspend` 属写设备动作，同样受 `--allow-input` 门；assert 失败时仍会执行（不能把屏留在亮态）。
+  背景：2026-12-26 夜 fixture-run 收尾后亮屏过夜（idle-delay=0 永不自动熄屏）⇒ 掉电 boot-loop。
 
 ## 退出码 / 状态 / 标签
 
@@ -89,13 +103,14 @@ assert  exit_restore                 # 基线 vs 恢复读回；不一致 RESTOR
 |---|---|---|
 | 0 | 断言全过 + 五件套齐 + 恢复读回一致 + 阴性对照 PASS | `PASS` |
 | 1 | 断言红 / 动作失败 / 五件套缺件 / 恢复不一致 | `FAIL` |
-| 2 | 用法或 DSL 错误（未知动词、阶段乱序、0 断言、缺 layer、缺 negative-control） | 不写 summary（标签不足拒写） |
+| 2 | 用法或 DSL 错误（未知动词、阶段乱序、0 断言、缺 layer、缺 negative-control、缺 screen-teardown） | 不写 summary（标签不足拒写） |
 | 3 | 场景含输入/写设备动作但未给 `--allow-input`/`--yes`（零设备访问） | `BLOCKED` |
 | 4 | BLOCKED：setup 失败、设备不可达、缺依赖、锁等待超时 | `BLOCKED` |
 | 5 | SKIP：全部断言显式 SKIP（如 `no_log` 日志源缺失） | `SKIP` |
 
 `summary.txt` 必带标签（缺 layer 时 runner 拒写）：`layer=`、`layers_observed=`、
-`physical_residual=unverified|hil-not-executed|human-only`、`hil=not-executed`（本轮无 HIL 执行）。
+`physical_residual=unverified|hil-not-executed|human-only`、`hil=not-executed`（本轮无 HIL 执行）
+与 `screen_teardown=PASS|FAIL|BLOCKED|N/A|NOT_RUN`（N/A 时另带 `screen_teardown_reason=`）。
 L0–L2 只证明下游软件链路，**不得**写成物理通路已验证。
 
 ## 断言原语（`asserts/assert_lib.py`）
@@ -104,7 +119,10 @@ L0–L2 只证明下游软件链路，**不得**写成物理通路已验证。
 原语：`screen_bbox`（区域像素 diff，PIL 口径同 ux-capture changed/ratio/bbox）、`screen_px`、
 `a11y`（AT-SPI JSON/文本 grep/path）、`prop`（`wlr-randr.transform` 等别名 + Android prop）、
 `no_log`（时间窗正则；源缺失只 SKIP）、`audio_metrics`（调 `kernel/audio/scripts/audio-metrics.py`）、
-`transform`（`--eq/--contains/--count`）、`exit_restore`、`process`（`ps_<comm>=`，comm 截断 15 字符）、
+`transform`（`--eq/--contains/--count`）、
+`display_off`（屏态终态读回：`drm_dpms=Off` 或 `bl_power=4`；dpms/bl 双双缺失时才退 `fb_blank=4`，
+  因 `fb_blank` 恒 4 不能单独判屏灭；`--mode suspend` 要求 `suspend_ok_after > suspend_ok_before`）、
+`exit_restore`、`process`（`ps_<comm>=`，comm 截断 15 字符）、
 `qmp_serial`、`uia`（uiautomator XML）、`screen_has_text`（无 OCR 源时 SKIP）。
 
 ## 五件套门（缺任一件不得 PASS）
@@ -127,6 +145,8 @@ L0–L2 只证明下游软件链路，**不得**写成物理通路已验证。
 - **超时**：单动作 `FIXTURE_ACT_TIMEOUT=15s`、单断言 `FIXTURE_ASSERT_TIMEOUT=30s`、
   整场景 `FIXTURE_SCENE_TIMEOUT=300s`；超时等同 FAIL。
 - **恢复必做**：非 L4 场景缺 `assert exit_restore` 或读回不一致 ⇒ `FAIL(RESTORE_FAIL)` rc=1。
+  **屏态终态必做**：非 N/A 场景 `screen-teardown` 未达 PASS（或 adapter rc=4/未执行）⇒ 不得 PASS。
+  **亮屏即事故**：`screen-teardown` 不受 FAIL 停手阈值影响，断言失败/超时后仍会执行。
 - **锁等待**：`LOCK_WAIT` 默认 300s；等锁失败 rc=4 BLOCKED（写 BLOCKED summary），不重试不绕锁。
 - **dry-run**：不取锁、不建证据目录、不注入、不连设备；只打印命令，rc=0（不加 `--allow-input` 也可）。
 
@@ -152,6 +172,13 @@ L0–L2 只证明下游软件链路，**不得**写成物理通路已验证。
 ## 状态（P0 host-only；真机首轮见上）
 
 - 已实现可离线验收：runner/入口/断言库/适配器薄封装/设备侧只读脚本/3 条样例场景/自测。
+- **收尾屏态终态（2026-12-27，host-only 验收 + 单点设备可逆验证）**：
+  `readback-restore.sh` 增屏态字段（selftest PASS）；`screen-teardown.sh`（probe/blank/suspend/status，
+  selftest PASS；`blank` 在在线设备实测 dpms=Off/bl_power=4，可 SetActive false 唤醒）；
+  `adapters/screen.sh` + DSL `screen-teardown` + `assert display_off` + summary `screen_teardown=`；
+  touch-smoke/rotate-4dir/inhibit-boundary 三场景已加 `screen-teardown blank`。
+  **未上机**：suspend 分支未在设备实跑（只做 host selftest 断言逻辑）；三场景完整重跑未做。
+  `screen-teardown` 后仍为 L1 语义（不构成 HIL 已验证）。
 - 真实执行能力：`observe`（frame/log-window/a11y/readback）、`touch`（tap/swipe/arc）、
   `key-input`（key）走既有工具；`sensor`（P0-4）、`audio`（P1-3）、`qemu` QMP（P1-5）、
   `key-input` 的 power/combo（P1-1）、`android` 场景窗口（P1-4）为骨架，真实执行时诚实返回

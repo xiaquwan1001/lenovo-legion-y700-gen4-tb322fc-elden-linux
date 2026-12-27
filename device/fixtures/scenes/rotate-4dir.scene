@@ -31,3 +31,5 @@ assert no_log --win 30 --re 'CRITICAL|assertion|Timeout' --source journal --comm
 restore sensor teardown
 restore restore-baseline
 assert exit_restore
+# 收尾统一屏态终态：restore 之后熄屏并读回 drm_dpms=Off/bl_power=4（防亮屏过夜）
+screen-teardown blank

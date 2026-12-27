@@ -25,3 +25,5 @@ assert screen_bbox --base locked --frame neg-after --region 0,80,3040,1824 --dif
 restore device-ctl kill-by-name gnome-control-c --yes
 restore restore-baseline
 assert exit_restore
+# 收尾统一屏态终态：restore 之后熄屏并读回 drm_dpms=Off/bl_power=4（防亮屏过夜）
+screen-teardown blank

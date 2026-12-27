@@ -38,7 +38,8 @@ ADAPTERS = ("observe", "touch", "key", "key-input", "sensor", "audio", "android"
 ADAPTER_ALIASES = {"key": "key-input"}
 ASSERT_NAMES = (
     "screen_bbox", "screen_px", "a11y", "prop", "no_log", "audio_metrics",
-    "transform", "exit_restore", "process", "qmp_serial", "uia", "screen_has_text",
+    "transform", "display_off", "exit_restore", "process", "qmp_serial", "uia",
+    "screen_has_text",
 )
 INPUT_ADAPTERS = ("touch", "key", "key-input", "sensor", "audio", "android", "qemu")
 BASELINE_SUBS = ("frame", "a11y-dump", "readback", "capture")
@@ -60,7 +61,9 @@ options:
   --blocked-reason R  不执行，仅按 R 写 BLOCKED summary（entry 锁超时用）
 
 DSL 动词：fixture / layer / setup / baseline / action / settle / capture /
-          assert / negative-control / restore（阶段顺序固定，乱序 rc=2）
+          assert / negative-control / restore / screen-teardown
+          （screen-teardown blank|suspend|na <原因> 必填且在 restore 之后：统一屏态终态）
+          （阶段顺序固定，乱序 rc=2）
 环境：FIXTURE_ADAPTER_DIR、FIXTURE_DEVICE_CTL、FIXTURE_ACT_TIMEOUT(15)、
       FIXTURE_ASSERT_TIMEOUT(30)、FIXTURE_SCENE_TIMEOUT(300)、FIXTURE_MAX_FAIL(1)"""
 
@@ -90,6 +93,7 @@ class Scene:
         self.lines = []
         self.has_input = False
         self.neg_asserts = 0
+        self.screen_teardown = None
 
 
 def tokenize(line):
@@ -277,6 +281,26 @@ def parse_scene(path):
             restore_seen = True
             phase = 7
             neg_scope = False
+        elif verb == "screen-teardown":
+            # 收尾统一屏态终态（必须在 restore 之后）：
+            #   screen-teardown blank     息屏（会话总线 ScreenSaver.SetActive true）+ 读回断言
+            #   screen-teardown suspend   挂起 + suspend_stats 成功增量断言（可选分支）
+            #   screen-teardown na <原因> 无 Linux 面板（host/QEMU/nested/Android）→ summary=N/A
+            if not restore_seen:
+                raise DslError("第 %d 行：screen-teardown 必须在 restore 之后（阶段乱序）" % lineno)
+            if not args or args[0] not in ("blank", "auto", "suspend", "na"):
+                raise DslError("第 %d 行：screen-teardown 需要 blank|suspend|na <原因>" % lineno)
+            if args[0] == "na":
+                if len(args) < 2 or not " ".join(args[1:]).strip():
+                    raise DslError("第 %d 行：screen-teardown na 必须写清原因" % lineno)
+            else:
+                if len(args) != 1:
+                    raise DslError("第 %d 行：screen-teardown %s 不带多余参数" % (lineno, args[0]))
+                scene.has_input = True  # 熄屏/挂起是写设备动作，同样受 --allow-input 门
+            if scene.screen_teardown is not None:
+                raise DslError("第 %d 行：screen-teardown 只能写一次" % lineno)
+            scene.screen_teardown = args[0]
+            phase = 8
         else:
             raise DslError("第 %d 行：未知动词 %r" % (lineno, verb))
         scene.lines.append(ln)
@@ -293,6 +317,8 @@ def parse_scene(path):
             raise DslError("场景缺少 negative-control（非 L4 必填）")
         if scene.neg_asserts == 0:
             raise DslError("negative-control 之后缺少 assert（阴性对照断言）")
+    if scene.screen_teardown is None:
+        raise DslError("场景缺少 screen-teardown（收尾屏态终态：blank|suspend|na <原因>，必须在 restore 之后）")
     return scene
 
 
@@ -496,6 +522,8 @@ class RunState:
         self.restore_label = "NOT_RUN"
         self.exit_restore_ran = False
         self.exit_restore_failed = False
+        self.screen_teardown = "NOT_RUN"
+        self.screen_teardown_reason = ""
         self.baseline_readback_name = "readback"
         self.settle_seconds = 0.0
         self.t0 = time.monotonic()
@@ -670,6 +698,57 @@ def run_restore(state, line):
     return res
 
 
+def run_screen_teardown(state, line):
+    """收尾统一屏态终态（restore 之后）：blank/suspend 走 adapter + display_off 读回断言；
+    na 仅记录原因（无 Linux 面板：host/QEMU/nested/Android）。"""
+    s = state.settings
+    mode = line.args[0]
+    if mode == "na":
+        state.screen_teardown = "N/A"
+        state.screen_teardown_reason = " ".join(line.args[1:]).strip()
+        state.log("screen-teardown na reason=%s" % state.screen_teardown_reason)
+        return None
+    if mode in ("blank", "auto"):
+        sub = "blank"
+        assert_args = ["display_off", "--file", "restore/screen-teardown.txt"]
+    else:
+        sub = "suspend"
+        assert_args = ["display_off", "--file", "restore/screen-teardown.txt", "--mode", "suspend"]
+    cmd = [str(s.adapter("screen")), sub]
+    env = s.child_env(state.out, "restore", "restore", state.allow_input)
+    state.log("run: %s" % " ".join(shq(c) for c in cmd))
+    res = run_cmd(cmd, env, s.act_timeout, s.root)
+    state.log("rc=%s screen-teardown=%s" % (res.rc, sub))
+    state.log_seq += 1
+    state.write_evidence_capture(
+        "logs/screen-teardown-%d.log" % state.log_seq,
+        "$ %s\nrc=%d\n--stdout--\n%s\n--stderr--\n%s\n" % (
+            " ".join(cmd), res.rc, res.out, res.err))
+    if res.rc != 0:
+        if res.rc == 4:
+            state.screen_teardown = "BLOCKED"
+            state.screen_teardown_reason = "adapter_%s_rc4" % sub
+            if state.blocked_reason is None:
+                state.blocked_reason = "screen_teardown_rc4"
+            if state.stop_reason == "none":
+                state.stop_reason = "BLOCKED:screen_teardown"
+        else:
+            state.screen_teardown = "FAIL"
+            state.screen_teardown_reason = "adapter_%s_rc%d" % (sub, res.rc)
+            state.action_fail = "screen_teardown"
+            if state.stop_reason == "none":
+                state.stop_reason = "FAIL:screen_teardown_rc%d" % res.rc
+        state.aborted = True
+        return res
+    fake = Line(line.lineno, "assert", assert_args,
+                "screen-teardown -> assert " + " ".join(assert_args))
+    res2 = run_assert(state, fake)
+    state.screen_teardown = {0: "PASS", 1: "FAIL", 4: "BLOCKED", 5: "SKIP"}.get(res2.rc, "FAIL")
+    if res2.rc not in (0, 5):
+        state.screen_teardown_reason = "display_off_rc%d" % res2.rc
+    return res2
+
+
 def execute(scene, state):
     s = state.settings
     out = state.out
@@ -684,11 +763,12 @@ def execute(scene, state):
             continue
         if state.hard_blocked:
             break
-        # 失败停手：仍执行 restore 与 exit_restore
+        # 失败停手：仍执行 restore 与 exit_restore；screen-teardown 也必须跑（不能把屏留在亮态）
         is_post_restore_assert = (line.verb == "assert" and line.args and line.args[0] == "exit_restore")
-        if state.aborted and line.verb != "restore" and not is_post_restore_assert:
+        is_screen_teardown = (line.verb == "screen-teardown")
+        if state.aborted and line.verb != "restore" and not is_post_restore_assert and not is_screen_teardown:
             continue
-        if time.monotonic() > deadline:
+        if time.monotonic() > deadline and not is_screen_teardown:
             state.aborted = True
             state.action_fail = "scene_timeout"
             if state.stop_reason == "none":
@@ -751,6 +831,8 @@ def execute(scene, state):
             run_assert(state, line)
         elif line.verb == "restore":
             run_restore(state, line)
+        elif line.verb == "screen-teardown":
+            run_screen_teardown(state, line)
 
 
 def compute_five_pieces(state, neg_status):
@@ -831,6 +913,10 @@ def finalize(scene, state):
             st.exit_code = 0
             st.stop_reason = "none"
     neg_status = neg_control_status(st)
+    if st.status == "PASS" and st.screen_teardown not in ("PASS", "N/A"):
+        st.status = "FAIL"
+        st.exit_code = 1
+        st.stop_reason = "SCREEN_TEARDOWN_%s" % (st.screen_teardown or "NOT_RUN")
     pieces, all_ok = compute_five_pieces(st, neg_status)
     st.five_pieces = pieces
     if st.status == "PASS" and not all_ok:
@@ -893,6 +979,11 @@ def write_outputs(scene, state, tag, neg_status, force_status=None, force_rc=Non
         "negative_control=%s" % neg_status,
         "five_pieces=%s" % pieces_s,
         "restore=%s" % state.restore_label,
+        "screen_teardown=%s" % (state.screen_teardown or "NOT_RUN"),
+    ]
+    if state.screen_teardown_reason:
+        lines.append("screen_teardown_reason=%s" % state.screen_teardown_reason)
+    lines += [
         "settle_seconds=%.3f" % state.settle_seconds,
         "stop_reason=%s" % stop_reason,
         "evidence_dir=%s" % ev_dir,
@@ -960,6 +1051,18 @@ def dry_run_scene(scene, settings, tag, out):
         elif line.verb == "restore":
             cmd = build_restore(line, settings, "readback")
             print("[dry-run] restore => %s" % " ".join(shq(c) for c in cmd))
+        elif line.verb == "screen-teardown":
+            if line.args[0] == "na":
+                print("[dry-run] screen-teardown => na (%s)" % " ".join(line.args[1:]))
+            else:
+                sub = "blank" if line.args[0] in ("blank", "auto") else "suspend"
+                scmd = [str(settings.adapter("screen")), sub]
+                acmd = [sys.executable, str(settings.assert_lib), "display_off",
+                        "--file", "restore/screen-teardown.txt"]
+                if sub == "suspend":
+                    acmd += ["--mode", "suspend"]
+                print("[dry-run] screen-teardown => %s ; %s" % (
+                    " ".join(shq(c) for c in scmd), " ".join(shq(c) for c in acmd)))
     return 0
 
 
@@ -1150,6 +1253,33 @@ esac
 """)
         stub_touch.chmod(0o755)
 
+        stub_screen = stub_dir / "screen.sh"
+        stub_screen.write_text("""#!/bin/bash
+set -u
+[ -n "${STUB_SENTINEL:-}" ] && printf 'screen %s\\n' "$*" >> "$STUB_SENTINEL"
+sub=${1:-}; OUT=${FIXTURE_OUT:-}
+[ -z "$OUT" ] && { echo "stub screen: FIXTURE_OUT missing" >&2; exit 2; }
+mkdir -p "$OUT/restore" "$OUT/logs" "$OUT/effects"
+case "$sub" in
+  blank)
+    if [ "${STUB_SCREEN_RC:-0}" != 0 ]; then echo "stub screen: blocked" >&2; exit "${STUB_SCREEN_RC}"; fi
+    dpms=${STUB_SCREEN_DPMS:-Off}; blp=${STUB_SCREEN_BLP:-4}
+    printf 'drm_dpms=%s\\nbl_power=%s\\nfb_blank=4\\nactual_brightness=1024\\nblanked=%s\\nscreen_off=%s\\n' \\
+      "$dpms" "$blp" "$([ "$dpms" = Off ] && echo 1 || echo 0)" "$([ "$dpms" = Off ] && echo 1 || echo 0)" \\
+      > "$OUT/restore/screen-teardown.txt"
+    echo "screen_teardown=OFF"; exit 0;;
+  suspend)
+    printf 'suspend_ok_before=0\\nsuspend_ok_after=1\\nsuspend_success_delta=1\\ndrm_dpms=On\\nbl_power=0\\n' \\
+      > "$OUT/restore/screen-teardown.txt"
+    echo "screen_teardown=SUSPENDED"; exit 0;;
+  status) printf 'drm_dpms=On\\nbl_power=0\\nfb_blank=4\\n' > "$OUT/effects/screen-status.txt"; exit 0;;
+  probe) echo "probe=ok"; exit 0;;
+  teardown) exit 0;;
+  *) echo "stub screen: unknown $sub" >&2; exit 2;;
+esac
+""")
+        stub_screen.chmod(0o755)
+
         base_env = dict(os.environ)
         base_env.pop("DEVICE_LOCK_HELD", None)
         base_env.update({
@@ -1172,6 +1302,7 @@ negative-control touch tap 1 1
 assert prop --key transform --eq 0 --tag neg
 restore restore-baseline
 assert exit_restore
+screen-teardown blank
 """
 
         def write_scene(name, text):
@@ -1201,6 +1332,7 @@ assert exit_restore
             and "physical_residual=unverified" in summary and "hil=not-executed" in summary)
         chk("summary 五件套全 ok", "five_pieces=inputs:ok effects:ok negative:ok restore:ok evidence_dir:ok" in summary)
         chk("summary 含 ASSERT 明细/阴性对照 PASS", "negative_control=PASS" in summary and "\tPASS\t" in summary)
+        chk("summary screen_teardown=PASS", "screen_teardown=PASS" in summary)
         chk("SHA256SUMS/MANIFEST 存在", (out / "SHA256SUMS.txt").is_file() and (out / "MANIFEST.tsv").is_file())
 
         # 2) 断言失败 => rc1 FAIL，仍执行 restore
@@ -1237,6 +1369,7 @@ negative-control touch tap 1 1
 assert prop --key transform --eq 0 --tag neg
 restore restore-baseline
 assert exit_restore
+screen-teardown blank
 """)
         sent = tmp / "sentinel-setup"
         sent.write_text("")
@@ -1274,12 +1407,15 @@ assert exit_restore
 
         # 9) DSL 负例必红 rc=2
         dsl_cases = [
-            ("zero-assert", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nnegative-control touch tap 1 1\nrestore restore-baseline\n"),
+            ("zero-assert", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nnegative-control touch tap 1 1\nrestore restore-baseline\nscreen-teardown blank\n"),
             ("missing-layer", "fixture f\nsetup observe probe\nassert prop --key transform --eq 0\n"),
             ("unknown-verb", "fixture f\nlayer L1\nbogus x\nassert prop --key transform --eq 0\n"),
             ("out-of-order", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nbaseline readback\nassert prop --key transform --eq 0\n"),
-            ("missing-neg", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nassert prop --key transform --eq 0\nrestore restore-baseline\nassert exit_restore\n"),
-            ("neg-no-assert", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nnegative-control touch tap 1 1\nrestore restore-baseline\nassert exit_restore\n"),
+            ("missing-neg", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nassert prop --key transform --eq 0\nrestore restore-baseline\nscreen-teardown blank\nassert exit_restore\n"),
+            ("neg-no-assert", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nnegative-control touch tap 1 1\nrestore restore-baseline\nassert exit_restore\nscreen-teardown blank\n"),
+            ("missing-screen-teardown", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nassert prop --key transform --eq 0\nnegative-control touch tap 1 1\nassert prop --key transform --eq 0 --tag neg\nrestore restore-baseline\nassert exit_restore\n"),
+            ("screen-teardown-before-restore", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nassert prop --key transform --eq 0\nnegative-control touch tap 1 1\nassert prop --key transform --eq 0 --tag neg\nscreen-teardown blank\nrestore restore-baseline\nassert exit_restore\n"),
+            ("screen-teardown-na-no-reason", "fixture f\nlayer L1\nbaseline readback\naction touch tap 1 1\nassert prop --key transform --eq 0\nnegative-control touch tap 1 1\nassert prop --key transform --eq 0 --tag neg\nrestore restore-baseline\nassert exit_restore\nscreen-teardown na\n"),
         ]
         for nm, txt in dsl_cases:
             sp = write_scene(nm, txt)
@@ -1314,6 +1450,38 @@ assert exit_restore
         chk("入口+锁继承：运行中锁被外层持有",
             "outer_lock_busy=1" in lock_rep and "nested_rc=0" in lock_rep,
             lock_rep.replace("\n", " "))
+
+        # 12) screen-teardown：N/A 带原因（纯 host/QEMU）与 adapter 失败必红
+        p_na = write_scene("screen-na", """fixture stub-screen-na
+layer L0
+setup observe probe
+baseline readback
+action touch tap 1 1
+assert prop --key transform --eq 0
+negative-control touch tap 1 1
+assert prop --key transform --eq 0 --tag neg
+restore restore-baseline
+assert exit_restore
+screen-teardown na host-only QEMU（无 Linux 面板）
+""")
+        proc, out = run_case("screenna", p_na, ["--allow-input"])
+        summary = (out / "summary.txt").read_text() if (out / "summary.txt").is_file() else ""
+        chk("screen-teardown na ⇒ rc=0 且 summary=N/A+原因",
+            proc.returncode == 0 and "screen_teardown=N/A" in summary
+            and "screen_teardown_reason=host-only QEMU（无 Linux 面板）" in summary,
+            "rc=%d %s" % (proc.returncode, [x for x in summary.splitlines() if "screen_teardown" in x]))
+        proc, out = run_case("screenfail", p_good, ["--allow-input"],
+                             {"STUB_SCREEN_DPMS": "On", "STUB_SCREEN_BLP": "0"})
+        summary = (out / "summary.txt").read_text() if (out / "summary.txt").is_file() else ""
+        chk("screen-teardown 屏仍亮 ⇒ rc=1 screen_teardown=FAIL",
+            proc.returncode == 1 and "screen_teardown=FAIL" in summary,
+            "rc=%d %s" % (proc.returncode, [x for x in summary.splitlines() if "screen_teardown" in x]))
+        proc, out = run_case("screenblock", p_good, ["--allow-input"],
+                             {"STUB_SCREEN_RC": "4"})
+        summary = (out / "summary.txt").read_text() if (out / "summary.txt").is_file() else ""
+        chk("screen-teardown adapter rc=4 ⇒ BLOCKED",
+            proc.returncode == 4 and "status=BLOCKED" in summary and "screen_teardown=BLOCKED" in summary,
+            "rc=%d %s" % (proc.returncode, [x for x in summary.splitlines() if "screen_teardown" in x]))
 
     total = ok + bad
     print("== fixture-run selftest %d/%d PASS ==" % (ok, total))
