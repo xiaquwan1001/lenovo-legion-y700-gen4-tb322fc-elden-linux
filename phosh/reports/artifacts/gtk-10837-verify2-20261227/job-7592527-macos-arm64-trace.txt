@@ -1,0 +1,49 @@
+2026-12-27T07:10:45.489732Z 00O [0KRunning with gitlab-runner 18.8.0 (9ffb4aa0)[0;m
+2026-12-27T07:10:45.489852Z 00O [0K  on Gavin 1k8d7GVso, system ID: s_1872f234bd44[0;m
+2026-12-27T07:10:45.489970Z 00O [0K  feature flags: FF_USE_FASTZIP:true[0;m
+2026-12-27T07:10:45.490172Z 00O section_start:1798355445:prepare_executor
+2026-12-27T07:10:45.490177Z 00O+[0K[0K[36;1mPreparing the "custom" executor[0;m[0;m
+2026-12-27T07:10:45.547642Z 00O [0KUsing Custom executor with driver Orka v2.0.1-2-ge37cb1a...[0;m
+2026-12-27T07:10:45.598409Z 00O Authenticating with Orka...
+2026-12-27T07:10:45.913559Z 00O Authenticated.
+2026-12-27T07:10:45.929778Z 00O Deployment attempt 1 of 1
+2026-12-27T07:10:45.929851Z 00O Generating VM name...
+2026-12-27T07:10:45.935523Z 00O Generated VM name: 'gl-runner-dqfej'
+2026-12-27T07:10:45.936254Z 00O Deploying VM with name 'gl-runner-dqfej'...
+2026-12-27T07:10:49.581127Z 00O VM deployed successfully.
+2026-12-27T07:10:49.603128Z 00O Connecting to 'gl-runner-dqfej' (10.221.188.31:8822)
+2026-12-27T07:10:49.603143Z 00O Waiting for SSH access to be available...
+2026-12-27T07:10:57.270633Z 00O # Host [10.221.188.31]:8822 found: line 6467
+2026-12-27T07:10:57.270651Z 00O # Host [10.221.188.31]:8822 found: line 6468
+2026-12-27T07:10:57.270654Z 00O # Host [10.221.188.31]:8822 found: line 6469
+2026-12-27T07:10:57.270657Z 00O /home/gnome/.ssh/known_hosts updated.
+2026-12-27T07:10:57.270660Z 00O Original contents retained as /home/gnome/.ssh/known_hosts.old
+2026-12-27T07:10:57.518493Z 00O Deployment successful on attempt 1
+2026-12-27T07:11:00.303797Z 00O section_end:1798355460:prepare_executor
+2026-12-27T07:11:00.303808Z 00O+[0Ksection_start:1798355460:prepare_script
+2026-12-27T07:11:00.304342Z 00O+[0K[0K[36;1mPreparing environment[0;m[0;m
+2026-12-27T07:11:00.855363Z 01O Running on runner.local...
+2026-12-27T07:11:00.866694Z 00O section_end:1798355460:prepare_script
+2026-12-27T07:11:00.866707Z 00O+[0Ksection_start:1798355460:get_sources
+2026-12-27T07:11:00.869975Z 00O+[0K[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-12-27T07:11:03.056172Z 01O [32;1mGitaly correlation ID: 01MAV5CSBM9JK8E43DNZVAY9NT[0;m
+2026-12-27T07:11:03.094722Z 01O [32;1mFetching changes with git depth set to 10...[0;m
+2026-12-27T07:11:03.108822Z 01O Initialized empty Git repository in /Users/Shared/work/xuqianhui1001/gtk/.git/
+2026-12-27T07:11:03.118655Z 01O [32;1mCreated fresh repository.[0;m
+2026-12-27T07:11:03.197974Z 01E fatal: unable to access 'https://gitlab.gnome.org/xuqianhui1001/gtk.git/': The requested URL returned error: 406
+2026-12-27T07:11:03.203159Z 00O section_end:1798355463:get_sources
+2026-12-27T07:11:03.203169Z 00O+[0Ksection_start:1798355463:upload_artifacts_on_failure
+2026-12-27T07:11:03.204913Z 00O+[0K[0K[36;1mUploading artifacts for failed job[0;m[0;m
+2026-12-27T07:11:05.359957Z 01O [32;1mUploading artifacts...[0;m
+2026-12-27T07:11:05.413266Z 01E Runtime platform                                  [0;m  arch[0;m=arm64 os[0;m=darwin pid[0;m=464 revision[0;m=07e534ba version[0;m=18.9.0
+2026-12-27T07:11:05.413340Z 01E [0;33mWARNING: /Users/Shared/work/xuqianhui1001/gtk/_glib_build/meson-logs.no-introspection: no matching files. Ensure that the artifact path is relative to the working directory (/Users/Shared/work/xuqianhui1001/gtk)[0;m 
+2026-12-27T07:11:05.413353Z 01E [0;33mWARNING: /Users/Shared/work/xuqianhui1001/gtk/_glib_build/meson-logs: no matching files. Ensure that the artifact path is relative to the working directory (/Users/Shared/work/xuqianhui1001/gtk)[0;m 
+2026-12-27T07:11:05.413362Z 01E [0;33mWARNING: /Users/Shared/work/xuqianhui1001/gtk/_build/meson-logs: no matching files. Ensure that the artifact path is relative to the working directory (/Users/Shared/work/xuqianhui1001/gtk)[0;m 
+2026-12-27T07:11:05.413373Z 01E [0;33mWARNING: /Users/Shared/work/xuqianhui1001/gtk/_build/gtk/GdkMacos-4.0.gir: no matching files. Ensure that the artifact path is relative to the working directory (/Users/Shared/work/xuqianhui1001/gtk)[0;m 
+2026-12-27T07:11:05.413380Z 01E [31;1mERROR: No files to upload                         [0;m 
+2026-12-27T07:11:05.418722Z 00O section_end:1798355465:upload_artifacts_on_failure
+2026-12-27T07:11:05.418737Z 00O+[0Ksection_start:1798355465:cleanup_file_variables
+2026-12-27T07:11:05.419273Z 00O+[0K[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-12-27T07:11:06.021386Z 00O section_end:1798355466:cleanup_file_variables
+2026-12-27T07:11:06.021399Z 00O+[0K
+2026-12-27T07:11:06.302278Z 00O [31;1mERROR: Job failed: exit status 1[0;m

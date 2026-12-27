@@ -1,0 +1,49 @@
+# job 7592520 gnomeos-x86_64 failed script_failure allow_failure=false duration=1241.77s
+# pipeline 1173787 project 41979 (xuqianhui1001/gtk) sha f9e07ddc772ac492bc41133743e87d2445feaae3
+# --- excerpt around gdk:memorytexture timeout ---
+2026-12-27T07:15:02.681890Z 01O   180/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo blur-contents-outside-of-clip opaque                           SKIP             0.19s   0 subtests passed
+2026-12-27T07:15:04.817367Z 01O   191/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo blur-huge-contents-outside-of-clip opaque                      SKIP             0.54s   0 subtests passed
+2026-12-27T07:15:08.056339Z 01O   211/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo blur-separable opaque                                          SKIP             0.81s   0 subtests passed
+2026-12-27T07:15:09.466484Z 01O   220/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo border-bottom-right opaque                                     SKIP             0.74s   0 subtests passed
+2026-12-27T07:15:10.810073Z 01O   229/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo border-circle-with-non-pixel-aligned-center opaque             SKIP             0.77s   0 subtests passed
+2026-12-27T07:15:12.215884Z 01O   238/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo border-colorstates opaque                                      SKIP             0.75s   0 subtests passed
+2026-12-27T07:15:14.935355Z 01O   256/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo border-opacity opaque                                          SKIP             0.69s   0 subtests passed
+2026-12-27T07:15:16.122123Z 01O   265/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo border-zero-width-color opaque                                 SKIP             0.63s   0 subtests passed
+2026-12-27T07:15:17.229365Z 01O   274/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo borders-rotated opaque                                         SKIP             0.46s   0 subtests passed
+2026-12-27T07:15:18.310914Z 01O   283/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo borders-scaled opaque                                          SKIP             0.69s   0 subtests passed
+2026-12-27T07:15:21.464931Z 01O   309/10109 gsk+gsk-compare+gsk-cairo+gsk-compare-cairo+gsk-compare-opaque-cairo - gtk:compare cairo cairo-translations opaque                                      SKIP             0.60s   0 subtests passed
+2026-12-27T07:15:41.061257Z 01O gdk - gtk:memorytexture time out (After 90.0 seconds)
+2026-12-27T07:15:41.061271Z 01O   392/10109 gdk - gtk:memorytexture                                                                                                                                 TIMEOUT         95.07s   2612 subtests passed
+2026-12-27T07:15:41.061291Z 01O >>> GTK_CSD=1 GIO_USE_VFS=local UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 GDK_DEBUG=default-settings,no-portals GDK_BACKEND=wayland ASAN_SYMBOLIZER_PATH=/usr/bin/llvm-symbolizer ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 LSAN_OPTIONS=suppressions=/builds/xuqianhui1001/gtk/lsan.supp:print_suppressions=0:detect_leaks=0:allocator_may_return_null=1 G_TEST_SRCDIR=/builds/xuqianhui1001/gtk/testsuite/gdk MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 GTK_DEBUG=css GIO_USE_VOLUME_MONITOR=unix G_TEST_BUILDDIR=/builds/xuqianhui1001/gtk/_build/testsuite/gdk MALLOC_PERTURB_=6 MESON_TEST_ITERATION=1 LD_LIBRARY_PATH=/builds/xuqianhui1001/gtk/_build/subprojects/fontconfig:/builds/xuqianhui1001/gtk/_build/subprojects/pango/pango G_ENABLE_DIAGNOSTIC=0 TEST_OUTPUT_SUBDIR=wayland GSETTINGS_SCHEMA_DIR=/builds/xuqianhui1001/gtk/_build/gtk DBUS_SESSION_BUS_ADDRESS='' GSETTINGS_BACKEND=memory /builds/xuqianhui1001/gtk/_build/testsuite/gdk/memorytexture --tap -k
+2026-12-27T07:15:41.061296Z 01O ――――――――――――――――――――――――――――――――――――― ✀  ―――――――――――――――――――――――――――――――――――――
+2026-12-27T07:15:41.061330Z 01O stderr:
+2026-12-27T07:15:41.061331Z 01O MESA-EGL: warning: failed to get driver name for fd -1
+# --- summary/failure lines ---
+2026-12-27T07:10:49.479364Z 00O section_start:1798355449:prepare_executor
+2026-12-27T07:10:51.428961Z 00O+section_start:1798355451:prepare_script
+2026-12-27T07:10:51.723798Z 00O+section_start:1798355451:get_sources
+2026-12-27T07:10:55.054060Z 00O+section_start:1798355455:step_script
+2026-12-27T07:13:12.892987Z 01E MESA-EGL: warning: failed to get driver name for fd -1
+2026-12-27T07:13:12.897175Z 01E MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+2026-12-27T07:13:12.897184Z 01E MESA-EGL: warning: failed to get driver name for fd -1
+2026-12-27T07:13:12.984244Z 01E MESA: error: ZINK: failed to choose pdev
+2026-12-27T07:13:12.984454Z 01E MESA-EGL: warning: egl: failed to create dri2 screen
+2026-12-27T07:15:41.061257Z 01O gdk - gtk:memorytexture time out (After 90.0 seconds)
+2026-12-27T07:15:41.061271Z 01O   392/10109 gdk - gtk:memorytexture                                                                                                                                 TIMEOUT         95.07s   2612 subtests passed
+2026-12-27T07:15:41.061331Z 01O MESA-EGL: warning: failed to get driver name for fd -1
+2026-12-27T07:15:41.061332Z 01O MESA-EGL: warning: MESA-LOADER: failed to retrieve device information
+2026-12-27T07:15:41.061333Z 01O MESA-EGL: warning: failed to get driver name for fd -1
+2026-12-27T07:15:41.061334Z 01O MESA: error: ZINK: failed to choose pdev
+2026-12-27T07:15:41.061334Z 01O MESA-EGL: warning: egl: failed to create dri2 screen
+2026-12-27T07:15:41.061336Z 01O Test process could not be killed.TAP parsing error: Too few tests run (expected 11360, got 2896)
+2026-12-27T07:31:26.387689Z 01O Summary of Failures:
+2026-12-27T07:31:26.387691Z 01O   392/10109 gdk - gtk:memorytexture                                                                                                                                 TIMEOUT         95.07s   2612 subtests passed
+2026-12-27T07:31:26.387692Z 01O Ok:                9637
+2026-12-27T07:31:26.387693Z 01O Fail:              0   
+2026-12-27T07:31:26.387693Z 01O Skipped:           471 
+2026-12-27T07:31:26.387693Z 01O Timeout:           1   
+2026-12-27T07:31:26.456133Z 01E Mutter terminated with a failure: The command exited with a nonzero status: 256
+2026-12-27T07:31:26.516305Z 00O+section_start:1798356686:upload_artifacts_on_failure
+2026-12-27T07:31:26.516311Z 00O+[0K[36;1mUploading artifacts for failed job[0;m[0;m
+2026-12-27T07:31:29.309475Z 00O+section_start:1798356689:cleanup_file_variables
+2026-12-27T07:31:30.699445Z 00O [31;1mERROR: Job failed: exit code 1[0;m

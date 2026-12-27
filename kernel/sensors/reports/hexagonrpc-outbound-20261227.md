@@ -18,3 +18,10 @@
 
 - 两个 PR 的 `Build+test` 因 fork 审批门 `action_required`，维护者批准前 CI 结果未证实。
 - 设备验证沿用 2026-12-26 报告（TB322FC attach/restore、23/23 listener harness；issue #33 两处 OOB 仅离线 ASan + 曾观测设备 stub 行为），本轮未重新上机。
+
+## 复核 postscript（verify-20261227b，2026-12-27 07:40–08:10 UTC，只读）
+
+- 结论（数字）：3/3 目标（PR #31、PR #35、issue #33）本轮**未证实**——GitHub API 网络不可达，未取得任何新的 API 回读；`Build+test` 的 `action_required` 是否变化、新评论/评审线程、fork 分支 head 均未证实。
+- 网络证据：直连 `api.github.com:443` TCP 超时（`curl: (28) Connection timed out`）；本地代理 `127.0.0.1:7890` 同样超时（含 gstatic generate_204 探针 rc=28）；对照直连 `gitlab.com` 正常（301）。完整探针落盘：`kernel/upstream/reports/artifacts/outbound-verify2-20261227/github-unreachable.txt`。
+- 上次已知态（2026-12-27 07:33 UTC 上轮报告，仅供对照，不代表本轮现态）：PR #31 head `fa08e49b` / run `52073675333` action_required / thread `PRRT_kwDOMoib2869GJZm` 已 resolve；PR #35 head `54ff2713` / run `52073801425` action_required；issue #33 open、comments=0。
+- 状态词：PR #31/#35 CI 与评论 **未证实**；issue #33 现态 **未证实**；fork `xiaquwan1001/hexagonrpc` head **未证实**；设备验证本轮 **未上机**；未改远端、未绕过 fork 审批门。
