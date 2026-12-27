@@ -128,8 +128,9 @@ say "2b) GPT 护栏（18 项双轨布局：linux17 必须原地不动；表被�
 GPT_GUARD_OK=1
 for _spec in "linux17:0x3040000000" "userdata:0x402fe53000" "super:0x580000000" "pstoreblk:0x800000"; do
   _p=${_spec%%:*}; _want=${_spec##*:}
-  _got=$(timeout -k 3 8 $FB getvar partition-size:$_p 2>&1 | sed -n "s/^partition-size:$_p: *//p" | head -1 | tr -d '\r')
-  if [ "$_got" = "$_want" ]; then
+  _got=$(timeout -k 3 8 $FB getvar partition-size:$_p 2>&1 | sed -n "s/^partition-size:$_p: *//p" | head -1 | tr -d '\r' | tr 'A-F' 'a-f')
+  _want_l=$(printf '%s' "$_want" | tr 'A-F' 'a-f')
+  if [ "$_got" = "$_want_l" ]; then
     echo "   GPT-GUARD PASS  partition-size:$_p = $_got"
   else
     GPT_GUARD_OK=0
@@ -153,8 +154,10 @@ if [ "$MODE" != backup ] && [ "$APPLY" = 1 ]; then
   }
   _slot=$(_fb_val current-slot); _unl=$(_fb_val unlocked); _prod=$(_fb_val product)
   echo "   current-slot=${_slot:-<none>} unlocked=${_unl:-<none>} product=${_prod:-<none>}"
-  if [ "$_slot" != a ] || [ "$_unl" != yes ] || [ "$_prod" != TB322FC ]; then
-    echo "   !! 前置门失败：要求 current-slot=a / unlocked=yes / product=TB322FC" >&2
+  # product: ABL 返回型号代号 elden_prc_wifi（国行 TB322FC），两者都算本机平板
+  case "$_prod" in TB322FC|elden_prc_wifi) _prod_ok=1 ;; *) _prod_ok=0 ;; esac
+  if [ "$_slot" != a ] || [ "$_unl" != yes ] || [ "$_prod_ok" != 1 ]; then
+    echo "   !! 前置门失败：要求 current-slot=a / unlocked=yes / product=TB322FC|elden_prc_wifi（实得 '${_prod:-<none>}'）" >&2
     echo "      不要用 fastboot --set-active 去改槽；先回 Linux 用 qbootctl 处理/对账。" >&2
     exit 4
   fi

@@ -20,7 +20,9 @@ import sys
 
 FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 LINE_RE = re.compile(
-    r"^\s*(?P<task>\S+)-(?P<pid>\d+)\s+\[(?P<cpu>\d+)\]\s+\S+\s+"
+    # task names may contain spaces (e.g. kernel worker "BckgrndExec HP-2342"), so the
+    # task is non-greedy up to the last "-<pid>" token before the [cpu] column.
+    r"^\s*(?P<task>.+?)-(?P<pid>\d+)\s+\[(?P<cpu>\d+)\]\s+\S+\s+"
     r"(?P<ts>\d+\.\d+):\s+(?P<ev>\w+):\s*(?P<arg>.*)$"
 )
 FIELD_RE = re.compile(r'(path|key|rel)="([^"]*)"')
@@ -171,6 +173,16 @@ def selftest():
         with open(mal, "w", encoding="utf-8") as fh:
             fh.write("this is not an ftrace line\nanother bad line\n")
         expect_red("malformed-only trace must be RED", lambda: parse_trace(mal))
+        # task names with spaces (kernel worker "BckgrndExec HP-2342") must parse, not count as malformed
+        sp = os.path.join(td, "trace-task-space.txt")
+        with open(sp, "w", encoding="utf-8") as fh:
+            fh.write("  BckgrndExec HP-2342    [002] DNZff  1000.000000: rcap_pget: (0x1) key=\"a.b\"\n")
+            fh.write("  com.ProjectMoon.LimbusCompany-4321 [001] DNZff 1000.050000: rcap_pfind: (0x2) key=\"ro.build.x\"\n")
+        rows_sp, s_sp = parse_trace(sp)
+        check("task-with-space row parsed (malformed=0, 2 rows)",
+              s_sp["parsed_rows"] == 2 and s_sp["malformed_rows"] == 0 and s_sp["verdict"] == "OK", str(s_sp))
+        check("task-with-space task name kept intact",
+              any(r["task"] == "BckgrndExec HP" and r["pid"] == 2342 for r in rows_sp), str(rows_sp))
         # good rows plus one malformed -> RED (corrupt capture must not PASS)
         mix = os.path.join(td, "trace-mixed.txt")
         with open(good, encoding="utf-8") as src, open(mix, "w", encoding="utf-8") as dst:

@@ -140,6 +140,18 @@ spec_validate() {
   return 0
 }
 
+# probe_evpath <KPROBE|UPROBE line> -> events/<group>/<event> (tracefs id)
+probe_evpath() {
+  kind=${1%% *}
+  rest=${1#* }
+  tok=${rest%% *}
+  name=${tok#?:}
+  case "$kind" in
+    KPROBE) printf 'kprobes/%s\n' "$name" ;;
+    UPROBE) printf 'uprobes/%s\n' "$name" ;;
+  esac
+}
+
 cmd_plan() {
   spec=${1:-}
   [ -n "$spec" ] || die "plan needs SPEC"
@@ -156,8 +168,10 @@ cmd_plan() {
   printf "echo nop > %s/current_tracer\n" "$TRACE_ROOT"
   while IFS= read -r pl; do
     case "$pl" in
-      KPROBE\ *) printf "echo '%s' >> %s/kprobe_events\n" "${pl#KPROBE }" "$TRACE_ROOT";;
-      UPROBE\ *) printf "echo '%s' >> %s/uprobe_events\n" "${pl#UPROBE }" "$TRACE_ROOT";;
+      KPROBE\ *) printf "echo '%s' >> %s/kprobe_events\n" "${pl#KPROBE }" "$TRACE_ROOT"
+        printf "echo 1 > %s/events/%s/enable\n" "$TRACE_ROOT" "$(probe_evpath "$pl")";;
+      UPROBE\ *) printf "echo '%s' >> %s/uprobe_events\n" "${pl#UPROBE }" "$TRACE_ROOT"
+        printf "echo 1 > %s/events/%s/enable\n" "$TRACE_ROOT" "$(probe_evpath "$pl")";;
       ENABLE\ *) printf "echo 1 > %s/events/%s/enable\n" "$TRACE_ROOT" "${pl#ENABLE }";;
     esac
   done < "$tmp"
@@ -185,8 +199,12 @@ cmd_place() {
 
   while IFS= read -r pl; do
     case "$pl" in
-      KPROBE\ *) printf '%s\n' "${pl#KPROBE }" >> "$TRACE_ROOT/kprobe_events" || { rm -f "$tmp"; die "kprobe define failed: ${pl#KPROBE }"; };;
-      UPROBE\ *) printf '%s\n' "${pl#UPROBE }" >> "$TRACE_ROOT/uprobe_events" || { rm -f "$tmp"; die "uprobe define failed: ${pl#UPROBE }"; };;
+      KPROBE\ *) printf '%s\n' "${pl#KPROBE }" >> "$TRACE_ROOT/kprobe_events" || { rm -f "$tmp"; die "kprobe define failed: ${pl#KPROBE }"; }
+        # creating an event does not enable it (events/enable was reset to 0 by --cleanup):
+        # enable each probe event explicitly or the ring buffer stays empty (R3 12-25 defect #3)
+        w "$TRACE_ROOT/events/$(probe_evpath "$pl")/enable" 1;;
+      UPROBE\ *) printf '%s\n' "${pl#UPROBE }" >> "$TRACE_ROOT/uprobe_events" || { rm -f "$tmp"; die "uprobe define failed: ${pl#UPROBE }"; }
+        w "$TRACE_ROOT/events/$(probe_evpath "$pl")/enable" 1;;
       ENABLE\ *) w "$TRACE_ROOT/events/${pl#ENABLE }/enable" 1;;
     esac
   done < "$tmp"
@@ -304,6 +322,12 @@ cmd_selftest() {
     st_pass=$((st_pass + 1)); printf 'PASS plan offline output + no device write\n'
   else
     st_fail=$((st_fail + 1)); printf 'FAIL plan offline rc=%s exists=%s\n' "$rc" "$([ -e "$td/does-not-exist" ] && echo yes || echo no)"
+  fi
+  if grep -q "echo 1 > .*/events/kprobes/rcap_openat2/enable" "$td/plan.out" && \
+     grep -q "echo 1 > .*/events/uprobes/rcap_pfind/enable" "$td/plan.out"; then
+    st_pass=$((st_pass + 1)); printf 'PASS plan enables every created kprobe/uprobe event\n'
+  else
+    st_fail=$((st_fail + 1)); printf 'FAIL plan missing per-probe enable lines\n'
   fi
   BUF_KB=8192 /bin/sh "$0" --plan "$FIX/probes-good.spec" > "$td/plan-bad.out" 2>&1
   if [ $? -ne 0 ]; then

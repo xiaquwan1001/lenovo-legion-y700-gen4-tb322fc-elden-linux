@@ -5,10 +5,11 @@
 # verify every assumption the r109 kit + r121 spec make, WITHOUT writing anything:
 #   - root (uid 0), kernel 6.6.118 string
 #   - TRACE_ROOT=/sys/kernel/tracing present and kprobe/uprobe/trace control files writable
-#   - syscall tracepoint enables present (events/syscalls/sys_enter_{openat,statx,faccessat}/enable)
+#   - syscall tracepoint enables present (events/syscalls/sys_enter_{openat,statx,faccessat}/enable);
+#     on kernels without an events/syscalls group (stock 259) this is WARN (spec s: lines skipped), not FAIL
 #   - kprobe symbols do_sys_openat2 / do_faccessat / vfs_statx present in available_filter_functions
 #   - current ring buffer within the PITFALLS #843 safe envelope (buffer_size_kb <= 65536 KiB/CPU and
-#     buffer_total_size_kb <= 65536 KiB when that file exists)
+#     buffer_total_size_kb <= MAX_BUF_KB * NCPU when that file exists; NCPU from /proc/cpuinfo)
 #   - /apex/com.android.runtime/lib64/bionic/libc.so sha256 equals the stock 259 build the r121 uprobe
 #     offsets were computed from (mismatch => pull libc to host and rerun fetch-stock-libc-offsets.sh --from-libc)
 #   - .sealing_reports directory presence / file count (informational only; never writes it)
@@ -64,13 +65,17 @@ cmd_preflight() {
     fi
   done
 
-  for ev in $SYSCALL_EVENTS; do
-    if [ -e "$TRACE_ROOT/events/syscalls/$ev/enable" ]; then
-      pf_pass "event $ev present"
-    else
-      pf_failc "syscall event missing: $TRACE_ROOT/events/syscalls/$ev/enable (spec s: line will fail)"
-    fi
-  done
+  if [ ! -d "$TRACE_ROOT/events/syscalls" ]; then
+    pf_warnc "events/syscalls group absent on this kernel (stock 259): syscall tracepoints unavailable; spec s: lines will be skipped"
+  else
+    for ev in $SYSCALL_EVENTS; do
+      if [ -e "$TRACE_ROOT/events/syscalls/$ev/enable" ]; then
+        pf_pass "event $ev present"
+      else
+        pf_failc "syscall event missing: $TRACE_ROOT/events/syscalls/$ev/enable (spec s: line will fail)"
+      fi
+    done
+  fi
 
   aff="$TRACE_ROOT/available_filter_functions"
   if [ -r "$aff" ]; then
@@ -102,13 +107,22 @@ cmd_preflight() {
   esac
   if [ -r "$TRACE_ROOT/buffer_total_size_kb" ]; then
     btk=$(head -1 "$TRACE_ROOT/buffer_total_size_kb" 2>/dev/null | tr -d ' \r')
+    # total cap scales with CPU count: buffer_total_size_kb is the sum over per-CPU ring buffers
+    # (e.g. --cleanup restores 16387 KiB/CPU => 131096 KiB on 8 CPUs), so compare against MAX_BUF_KB * NCPU.
+    ncpu=0
+    if [ -r "$PROC_ROOT/cpuinfo" ]; then
+      ncpu=$(grep -c '^processor[[:space:]]*:' "$PROC_ROOT/cpuinfo" 2>/dev/null || echo 0)
+    fi
+    case "$ncpu" in ''|*[!0-9]*) ncpu=0 ;; esac
+    [ "$ncpu" -ge 1 ] 2>/dev/null || ncpu=${NCPU_OVERRIDE:-1}
+    max_total=${MAX_TOTAL_BUF_KB:-$((MAX_BUF_KB * ncpu))}
     case "$btk" in
       ''|*[!0-9]*) pf_warnc "buffer_total_size_kb unreadable: [$btk]" ;;
       *)
-        if num_gt "$btk" "$MAX_BUF_KB"; then
-          pf_failc "buffer_total_size_kb=$btk KiB exceeds safe cap $MAX_BUF_KB (PITFALLS #843)"
+        if num_gt "$btk" "$max_total"; then
+          pf_failc "buffer_total_size_kb=$btk KiB exceeds safe cap $max_total (MAX_BUF_KB=$MAX_BUF_KB x ${ncpu} CPUs; PITFALLS #843)"
         else
-          pf_pass "buffer_total_size_kb=$btk KiB within cap $MAX_BUF_KB"
+          pf_pass "buffer_total_size_kb=$btk KiB within cap $max_total (MAX_BUF_KB=$MAX_BUF_KB x ${ncpu} CPUs)"
         fi
         ;;
     esac
@@ -215,8 +229,27 @@ cmd_selftest() {
   printf 'do_sys_openat2\nvfs_statx\ndo_faccessat\n' > "$tr/available_filter_functions"
 
   rm -f "$tr/events/syscalls/sys_enter_statx/enable"
-  expect_rc "missing syscall event enable must be RED" 2 run_pf
+  expect_rc "missing syscall event enable (group present) must be RED" 2 run_pf
   : > "$tr/events/syscalls/sys_enter_statx/enable"
+
+  # kernel without events/syscalls group (stock 259): WARN only, must not turn the run RED
+  mv "$tr/events/syscalls" "$td/syscalls.aside"
+  out=$(run_pf 2>&1); rc=$?
+  if [ "$rc" -eq 0 ] && printf '%s\n' "$out" | grep -q 'WARN events/syscalls group absent'; then
+    pass "missing events/syscalls group is WARN only (rc=0)"
+  else
+    fail "missing events/syscalls group rc=$rc out=[$out]"
+  fi
+  mv "$td/syscalls.aside" "$tr/events/syscalls"
+
+  # 8-CPU total buffer: --cleanup restores 16387 KiB/CPU => 131096 KiB total must be OK
+  printf 'processor\t: 0\nprocessor\t: 1\nprocessor\t: 2\nprocessor\t: 3\nprocessor\t: 4\nprocessor\t: 5\nprocessor\t: 6\nprocessor\t: 7\n' > "$td/proc/cpuinfo"
+  printf '131096\n' > "$tr/buffer_total_size_kb"
+  expect_rc "8-CPU buffer_total_size_kb 131096 within 8x cap -> OK" 0 run_pf
+  printf '524289\n' > "$tr/buffer_total_size_kb"
+  expect_rc "8-CPU buffer_total_size_kb over 8x cap must be RED" 2 run_pf
+  printf '32768\n' > "$tr/buffer_total_size_kb"
+  rm -f "$td/proc/cpuinfo"
 
   # kernel version mismatch is only a WARN (must NOT turn the run RED)
   printf 'Linux version 7.0.0-mainline\n' > "$td/version"

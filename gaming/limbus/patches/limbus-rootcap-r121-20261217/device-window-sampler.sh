@@ -60,21 +60,33 @@ classify_elapsed() {
   }'
 }
 
-# app process comm is the package name truncated to 15 bytes by the kernel (TASK_COMM_LEN-1).
+# app process comm is the package name truncated to 15 bytes by the kernel (TASK_COMM_LEN-1); some
+# stock builds keep only the tail (seen on 259: "n.LimbusCompany" for com.ProjectMoon.LimbusCompany).
+# /proc/<pid>/cmdline carries the full package name, so match either comm form OR the cmdline token.
 find_pid() {
   short=$(printf '%s' "$PKG" | cut -c1-15)
+  tail15=$(printf '%s' "$PKG" | sed 's/^.*\(.\{15\}\)$/\1/')
   for c in "$PROC_ROOT"/[0-9]*/comm; do
     [ -r "$c" ] || continue
     name=""
     IFS= read -r name < "$c" 2>/dev/null || continue
+    pid=${c#"$PROC_ROOT"/}
+    pid=${pid%/comm}
     case "$name" in
-      "$short"|"$PKG")
-        pid=${c#"$PROC_ROOT"/}
-        pid=${pid%/comm}
+      "$short"|"$tail15"|"$PKG")
         printf '%s\n' "$pid"
         return 0
         ;;
     esac
+    if [ -r "$PROC_ROOT/$pid/cmdline" ]; then
+      cmd=$(tr '\0' '\n' < "$PROC_ROOT/$pid/cmdline" 2>/dev/null | head -1)
+      case "$cmd" in
+        "$PKG"|"$PKG "*)
+          printf '%s\n' "$pid"
+          return 0
+          ;;
+      esac
+    fi
   done
   return 1
 }
@@ -267,6 +279,17 @@ cmd_selftest() {
   if [ "$rc" -eq 0 ] && [ "$out" = "1234" ]; then pass "find_pid matches truncated comm com.ProjectMoon -> 1234"; else fail "find_pid got rc=$rc out=[$out]"; fi
   out=$(PROC_ROOT="$td/emptyproc" PKG=com.ProjectMoon.LimbusCompany /bin/sh "$0" --probe-pid 2>&1); rc=$?
   if [ "$rc" -eq 1 ]; then pass "find_pid no match -> rc=1"; else fail "find_pid no-match rc=$rc"; fi
+  # tail-15 comm seen on stock 259 (n.LimbusCompany) must match without PKG workaround
+  mkdir -p "$td/proc2/2468"
+  printf 'n.LimbusCompany\n' > "$td/proc2/2468/comm"
+  out=$(PROC_ROOT="$td/proc2" PKG=com.ProjectMoon.LimbusCompany /bin/sh "$0" --probe-pid 2>&1); rc=$?
+  if [ "$rc" -eq 0 ] && [ "$out" = "2468" ]; then pass "find_pid matches tail-15 comm n.LimbusCompany -> 2468"; else fail "find_pid tail-15 got rc=$rc out=[$out]"; fi
+  # cmdline fallback: unrecognised comm but cmdline carries full package
+  mkdir -p "$td/proc3/3579"
+  printf 'some-worker\n' > "$td/proc3/3579/comm"
+  printf 'com.ProjectMoon.LimbusCompany\0--flag\0' > "$td/proc3/3579/cmdline"
+  out=$(PROC_ROOT="$td/proc3" PKG=com.ProjectMoon.LimbusCompany /bin/sh "$0" --probe-pid 2>&1); rc=$?
+  if [ "$rc" -eq 0 ] && [ "$out" = "3579" ]; then pass "find_pid falls back to /proc/<pid>/cmdline -> 3579"; else fail "find_pid cmdline got rc=$rc out=[$out]"; fi
 
   # --- --family-tids on fake /proc ---
   out=$(PROC_ROOT="$td/proc" PKG=com.ProjectMoon.LimbusCompany WAIT_MAX=5 /bin/sh "$0" --family-tids "$td/family.txt" 2>&1); rc=$?

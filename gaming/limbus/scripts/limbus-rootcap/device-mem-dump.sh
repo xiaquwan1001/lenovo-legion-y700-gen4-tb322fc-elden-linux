@@ -24,6 +24,10 @@ SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 FIX="$SELF_DIR/fixtures"
 
 MAX_DUMP_BYTES=${MAX_DUMP_BYTES:-268435456}
+# MAPS_PATTERN: optional directed-mode regex on the maps path (e.g. 'libcovault-appsec\.so|base\.apk').
+# When set, only readable regions whose path matches the pattern are selected (no ^rw/[anon: blanket),
+# so a huge Unity heap can't blow the 256 MiB cap (R4 12-25 defect #7).
+MAPS_PATTERN=${MAPS_PATTERN:-}
 die() { printf 'RED %s\n' "$*" >&2; exit 2; }
 
 win_check() {
@@ -55,7 +59,7 @@ status_check() {
 maps_plan() {
   f=$1
   [ -r "$f" ] || { printf 'RED maps unreadable: %s\n' "$f" >&2; return 2; }
-  awk -v maxb="$MAX_DUMP_BYTES" '
+  awk -v maxb="$MAX_DUMP_BYTES" -v pat="$MAPS_PATTERN" '
     function hex2dec(h,   i,c,d,v,n) {
       h = tolower(h); n = length(h); v = 0
       for (i = 1; i <= n; i++) {
@@ -84,7 +88,10 @@ maps_plan() {
       s = hex2dec(r[1]); e = hex2dec(r[2])
       if (s < 0 || e < 0 || e <= s) { malformed++; printf "RED bad maps range: %s\n", addr > "/dev/stderr"; next }
       if (s % 4096 != 0 || (e - s) % 4096 != 0) { malformed++; printf "RED unaligned maps range: %s\n", addr > "/dev/stderr"; next }
-      sel = (substr(perms, 1, 1) == "r") && (path ~ /libcovault-appsec\.so|base\.apk|\[anon:|\[heap|memfd|dalvik/ || perms ~ /^rw/)
+      if (pat != "")
+        sel = (substr(perms, 1, 1) == "r") && (path ~ pat)
+      else
+        sel = (substr(perms, 1, 1) == "r") && (path ~ /libcovault-appsec\.so|base\.apk|\[anon:|\[heap|memfd|dalvik/ || perms ~ /^rw/)
       if (sel) {
         selected++; size = e - s; total += size
         printf "SELECT %.0f %.0f %.0f %.0f %.0f %s\n", s, e, s / 4096, size / 4096, size, path
@@ -218,6 +225,22 @@ cmd_selftest() {
   expect_red "malformed maps must be RED" maps_plan "$FIX/maps-bad-malformed.txt"
   expect_red "oversized maps (over 256 MiB cap) must be RED" maps_plan "$FIX/maps-bad-oversize.txt"
   expect_red "maps over tightened cap must be RED" env MAX_DUMP_BYTES=1024 /bin/sh "$0" --maps-plan "$FIX/maps-good.txt"
+  # directed pattern mode: oversized anon region is skipped when MAPS_PATTERN is set
+  printf '7000000000-9000100000 rw-p 00000000 00:00 0 [anon:too-big]\n7100000000-7101000000 r-xp 00000000 fd:02 42 /data/app/x/libcovault-appsec.so\n' > "$td/maps-big-plus-so.txt"
+  expect_red "big+so maps without MAPS_PATTERN still over cap -> RED" maps_plan "$td/maps-big-plus-so.txt"
+  MAPS_PATTERN='libcovault-appsec\.so|base\.apk' maps_plan "$td/maps-big-plus-so.txt" > "$td/plan-directed.txt" 2>/dev/null
+  rc=$?
+  if [ "$rc" -eq 0 ] && grep -q 'MAPS_SUMMARY selected=1 malformed=0 total_bytes=16777216' "$td/plan-directed.txt"; then
+    st_pass=$((st_pass + 1)); printf 'PASS directed MAPS_PATTERN selects only matching region (1 / 16 MiB)\n'
+  else
+    st_fail=$((st_fail + 1)); printf 'FAIL directed MAPS_PATTERN rc=%s out=[%s]\n' "$rc" "$(cat "$td/plan-directed.txt")"
+  fi
+  MAPS_PATTERN='nomatch-xyz' maps_plan "$td/maps-big-plus-so.txt" >/dev/null 2>&1
+  if [ $? -ne 0 ]; then
+    st_pass=$((st_pass + 1)); printf 'PASS directed MAPS_PATTERN with no match is RED (zero selected)\n'
+  else
+    st_fail=$((st_fail + 1)); printf 'FAIL directed MAPS_PATTERN no-match accepted\n'
+  fi
 
   # --- .sealing_reports 只读枚举 ---
   cp -R "$FIX/sealing-reports-fixture" "$td/sealing-src"
