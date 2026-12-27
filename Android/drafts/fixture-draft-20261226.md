@@ -341,3 +341,14 @@ ELDEN_SERIAL=HA2EXB0E device/scripts/fixture/fixture-run.sh android-firstboot po
 6. **`未证实` KSU root / vendor_a 3 个 debug 块回写 / GPT canonical 漂移 / §7.2 白名单两项噪声是否原厂既有**：沿用 `android-native-consolidated-20261225.md` §8 的未解清单，本夹具不覆盖也不改结论。
 7. **`未上机`**：本草案全部判据（含阴性对照的实机阈值）**未执行**；`summary.txt` 在首次真跑前不存在。
 8. **索引缺口**：`Android/README.md` 与 `Android/reports/README.md` 目前未登记 `Android/drafts/`（本轮禁改既有文件）⇒ 建议父代理另行决定是否加一行指针（本草案不改）。
+
+---
+
+## 附：收尾屏态终态口径（2026-12-27 增补；device/fixtures 统一入口）
+
+- 根因：2026-12-26 夜夹具收尾后显示器留在亮屏（`idle-delay=0` 永不自动熄屏）⇒ 整夜 −0.75A、37 次低电 boot-loop。
+- 已落地（`Android/scripts/fixture/android-firstboot.sh`）：
+  - `run` 相位（Android a 槽）结束时显式熄屏：读 `dumpsys power` 的 `mWakefulness/mScreenOn`，亮则 `input keyevent KEYCODE_POWER`（再试 `KEYCODE_SLEEP`）并复核；`dumpsys power` 不可用时 summary 记 `screen_teardown=N/A` + 原因，不假装已熄屏；
+  - `post` 相位（回到 Linux b 槽）在 `restore_post=PASS` 后调 `device/scripts/fixture-screen-teardown.sh --out <EV>` 熄屏并读回 `drm_dpms=Off`，失败 ⇒ `rc=1`；
+  - `pre/post` 快照读回增 `drm_dpms` / `bl_power` / `actual_brightness` / `idle_delay`，`drm_dpms`/`idle_delay` 非空时要求 pre==post。
+- 验证：`fixture-selftest.sh` 离线全绿（68/68，含 run/post 屏态断言）；**真机未上机**。

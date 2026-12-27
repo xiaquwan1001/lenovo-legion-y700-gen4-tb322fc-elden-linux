@@ -135,10 +135,18 @@ case "$cmd" in
 			"input keyevent "*)
 				case "$cmdstr" in
 					*KEYCODE_HOME*) printf '7\n' > "$STATE/screen" ;;
+					*KEYCODE_POWER*|*KEYCODE_SLEEP*) printf 'asleep\n' > "$STATE/power" ;;
 					*KEYCODE_BACK*)
 						if [ "$screen" = 9 ] || [ "$screen" = 11 ]; then printf '8\n' > "$STATE/screen"; fi
 						;;
 				esac
+				;;
+			*dumpsys\ power*)
+				if [ "$(cat "$STATE/power" 2>/dev/null || echo awake)" = asleep ]; then
+					echo "mWakefulness=Asleep"; echo "mScreenOn=false"
+				else
+					echo "mWakefulness=Awake"; echo "mScreenOn=true"
+				fi
 				;;
 			"wm size") echo "Physical size: 3040x1902" ;;
 			"getprop sys.boot_completed") sget boot_completed 1 ;;
@@ -384,6 +392,10 @@ qbootctl=Current slot: _b
 boot_b_sha=d7265948aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaae46b41
 misc_head4k_sha=ad7facb21234567890abcdef1234567890abcdef1234567890abcdef12345678
 linux17_head_sha=1111111111111111111111111111111111111111111111111111111111111111
+drm_dpms=On
+bl_power=0
+actual_brightness=1024
+idle_delay=uint32 0
 EOF
 	: >"$CDIR/adb.argv.log"
 }
@@ -403,9 +415,19 @@ run_fixture() { # <case-dir> <phase> [args...]
 		FAKE_KEEP_WINDOW_DUMP="${FAKE_KEEP_WINDOW_DUMP:-0}" \
 		FAKE_SLOW_CMD="${FAKE_SLOW_CMD:-}" \
 		DEVICE_LOCK="$cdir/device.lock" \
+		SCREEN_TEARDOWN_SH="$TMPROOT/fakebin/screen-teardown-stub" \
 		FIX_SETTLE=0.02 FIX_NEG_WAIT=0.05 FIX_S9_SETTLE=0.05 \
 		bash "$FIX" "$phase" --yes --evidence-dir "$cdir/ev" "$@"
 }
+
+# 屏态终态桩（selftest 不碰设备；真件是 device/scripts/fixture-screen-teardown.sh）
+cat >"$TMPROOT/fakebin/screen-teardown-stub" <<'FAKETD'
+#!/bin/sh
+echo "drm_dpms=Off"
+echo "screen_teardown=PASS"
+exit 0
+FAKETD
+chmod +x "$TMPROOT/fakebin/screen-teardown-stub"
 
 # ============ 单元：审计函数与白名单过滤 ============
 . "$LIB"
@@ -457,6 +479,7 @@ expect_grep "summary assert:no_crash=PASS" "$CASE_EV/summary.txt" '^assert:no_cr
 expect_grep "summary negative:N2=PASS" "$CASE_EV/summary.txt" '^negative:N2=PASS$'
 expect_grep "summary negative:N3=PASS" "$CASE_EV/summary.txt" '^negative:N3=PASS$'
 expect_grep "summary restore=ok" "$CASE_EV/summary.txt" '^restore=ok$'
+expect_grep "summary screen_teardown=PASS（Android run 相位熄屏）" "$CASE_EV/summary.txt" '^screen_teardown=PASS$'
 expect_grep "summary rc=0" "$CASE_EV/summary.txt" '^rc=0$'
 expect_grep "N3 summary 含 negative 行" "$CASE_EV/logs/step-N3.log" 'wait_no_input 0\.05s'
 if [ -s "$STATE/unknown.log" ]; then bad "fake adb 收到未知命令：$(cat "$STATE/unknown.log")"; else ok "无未知 fake 命令"; fi
@@ -573,10 +596,14 @@ who_linux
 run_fixture "$CDIR" pre >"$TMPROOT/pre.out" 2>&1
 expect_rc "pre rc" 0 $?
 expect_grep "pre restore-pre.txt 有 uname" "$CASE_EV/logs/restore-pre.txt" '^uname_r=6\.12\.0-vk212-g0c176e8fd5eb$'
+expect_grep "pre restore-pre.txt 含 drm_dpms" "$CASE_EV/logs/restore-pre.txt" '^drm_dpms=On$'
+expect_grep "pre restore-pre.txt 含 idle_delay" "$CASE_EV/logs/restore-pre.txt" '^idle_delay=uint32 0$'
 run_fixture "$CDIR" post >"$TMPROOT/post.out" 2>&1
 expect_rc "post rc" 0 $?
 expect_grep "post summary restore=ok" "$CASE_EV/summary.txt" '^restore=ok$'
 expect_grep "post summary assert:restore_post=PASS" "$CASE_EV/summary.txt" '^assert:restore_post=PASS$'
+expect_grep "post summary assert:screen_teardown=PASS" "$CASE_EV/summary.txt" '^assert:screen_teardown=PASS$'
+expect_grep "post summary screen_teardown=PASS" "$CASE_EV/summary.txt" '^screen_teardown=PASS$'
 
 setup_case postdiff
 who_linux

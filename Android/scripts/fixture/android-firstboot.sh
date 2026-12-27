@@ -48,6 +48,7 @@ SEQNO=0
 SCREENS_TOTAL=0
 SCREENS_PASSED=0
 EXTRA_LINES=()
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
 STOP_REASON=""
 RESTORE_STATUS="ok"
 CRASH_BASELINE=""
@@ -808,7 +809,7 @@ collect_pass() {
 snapshot_linux() { # <outfile>
 	local out=$1 remote rc=0
 	printf '# restore snapshot %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >"$out"
-	remote='echo "uname_r=$(uname -r)"; echo "qbootctl=$(qbootctl -a 2>/dev/null | head -1)"; echo "boot_b_sha=$(sha256sum /dev/disk/by-partlabel/boot_b 2>/dev/null | cut -c1-64)"; echo "misc_head4k_sha=$(dd if=/dev/disk/by-partlabel/misc bs=4096 count=1 2>/dev/null | sha256sum | cut -c1-64)"; echo "linux17_head_sha=$(dd if=/dev/disk/by-partlabel/linux17 bs=1M count=16 2>/dev/null | sha256sum | cut -c1-64)"'
+	remote='echo "uname_r=$(uname -r)"; echo "qbootctl=$(qbootctl -a 2>/dev/null | head -1)"; echo "boot_b_sha=$(sha256sum /dev/disk/by-partlabel/boot_b 2>/dev/null | cut -c1-64)"; echo "misc_head4k_sha=$(dd if=/dev/disk/by-partlabel/misc bs=4096 count=1 2>/dev/null | sha256sum | cut -c1-64)"; echo "linux17_head_sha=$(dd if=/dev/disk/by-partlabel/linux17 bs=1M count=16 2>/dev/null | sha256sum | cut -c1-64)"; echo "drm_dpms=$(cat /sys/class/drm/card*-DSI-*/dpms 2>/dev/null | head -1)"; echo "bl_power=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1)"; echo "actual_brightness=$(cat /sys/class/backlight/*/actual_brightness 2>/dev/null | head -1)"; U=1001; H=$(getent passwd $U 2>/dev/null | cut -d: -f6); echo "idle_delay=$(setpriv --reuid=$U --regid=$U --init-groups env HOME=${H:-/run/user/$U} XDG_RUNTIME_DIR=/run/user/$U DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/bus gsettings get org.gnome.desktop.session idle-delay 2>/dev/null | head -1)"'
 	fix_log "host device-ctl ssh <restore snapshot>"
 	if [ ! -x "$FIX_DEVICE_CTL" ]; then
 		printf 'device-ctl absent: %s\n' "$FIX_DEVICE_CTL" >>"$out"
@@ -868,7 +869,59 @@ compare_snapshot() { # <pre> <post>
 	if [ -n "$l_pre" ] && [ "$l_pre" = "$l_post" ]; then :; else printf 'mismatch: linux17_head_sha 与 pre 不等\n' >>"$post"; bad=1; fi
 	if [ "$b_pre" != "$b_post" ]; then printf 'mismatch: boot_b_sha 与 pre 不等（被写？）\n' >>"$post"; bad=1; fi
 	if [ "$m_pre" != "$m_post" ]; then printf 'mismatch: misc_head4k_sha 与 pre 不等\n' >>"$post"; bad=1; fi
+	# 屏态字段：pre/post 均读回，非空时必须一致（与 baseline/restore 一致口径）
+	local d_pre d_post i_pre i_post
+	d_pre=$(snap_get "$pre" drm_dpms); d_post=$(snap_get "$post" drm_dpms)
+	i_pre=$(snap_get "$pre" idle_delay); i_post=$(snap_get "$post" idle_delay)
+	printf 'compare drm_dpms pre=%s post=%s (expect equal)\n' "$d_pre" "$d_post" >>"$post"
+	printf 'compare idle_delay pre=%s post=%s (expect equal)\n' "$i_pre" "$i_post" >>"$post"
+	if [ -n "$d_pre" ] && [ -n "$d_post" ] && [ "$d_pre" != "$d_post" ]; then printf 'mismatch: drm_dpms pre=%s post=%s\n' "$d_pre" "$d_post" >>"$post"; bad=1; fi
+	if [ -n "$i_pre" ] && [ -n "$i_post" ] && [ "$i_pre" != "$i_post" ]; then printf 'mismatch: idle_delay pre=%s post=%s\n' "$i_pre" "$i_post" >>"$post"; bad=1; fi
 	return $bad
+}
+
+# ---------- 屏态终态（run：Android a 槽；post：Linux b 槽） ----------
+# run 相位：Android a 槽结束时显式熄屏（KEYCODE_POWER）或确认 mWakefulness=Asleep；
+# 环境不支持/字段缺失时记录 N/A + 原因（不假装已熄屏）。
+android_screen_off() {
+	local st wake
+	st=$(adbd shell 'dumpsys power 2>/dev/null | grep -E "mWakefulness=|mScreenOn=" | head -4' 2>/dev/null | tr -d '\r' || true)
+	printf 'android_power_before=%s\n' "$(printf '%s' "$st" | tr '\n' ';')" >>"$EV/logs/screen-off.log"
+	case "$st" in
+	*Asleep*|*mScreenOn=false*) android_screen_verdict PASS "already_off"; return 0 ;;
+	*Awake*|*mScreenOn=true*)
+		adbd shell 'input keyevent KEYCODE_POWER' >/dev/null 2>&1 || true
+		sleep 1.2
+		st=$(adbd shell 'dumpsys power 2>/dev/null | grep -E "mWakefulness=|mScreenOn=" | head -4' 2>/dev/null | tr -d '\r' || true)
+		case "$st" in
+		*Asleep*|*mScreenOn=false*) android_screen_verdict PASS "keyevent_power"; return 0 ;;
+		esac
+		adbd shell 'input keyevent KEYCODE_SLEEP' >/dev/null 2>&1 || true
+		sleep 1.0
+		st=$(adbd shell 'dumpsys power 2>/dev/null | grep -E "mWakefulness=|mScreenOn=" | head -4' 2>/dev/null | tr -d '\r' || true)
+		case "$st" in
+		*Asleep*|*mScreenOn=false*) android_screen_verdict PASS "keyevent_sleep"; return 0 ;;
+		esac
+		printf 'android_power_after=%s\n' "$(printf '%s' "$st" | tr '\n' ';')" >>"$EV/logs/screen-off.log"
+		android_screen_verdict FAIL "still_awake"; return 1 ;;
+		esac
+	android_screen_verdict NA "dumpsys_power_unavailable"; return 0
+}
+android_screen_verdict() { # <verdict> <reason>
+	printf 'screen_teardown=%s\nscreen_teardown_reason=%s\n' "$1" "$2" >>"$EV/logs/screen-off.log"
+	EXTRA_LINES+=("screen_teardown=$1" "screen_teardown_reason=$2")
+}
+# post 相位：回到 Linux b 槽后统一调 fixture-screen-teardown.sh 熄屏并读回 dpms=Off
+teardown_screen_linux() {
+	local tdout tdrc=0
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		EXTRA_LINES+=("screen_teardown=FAIL" "screen_teardown_reason=missing-helper")
+		return 4
+	fi
+	tdout=$(bash "$SCREEN_TEARDOWN_SH" --out "$EV" 2>&1) || tdrc=$?
+	printf '%s\n' "$tdout" > "$EV/logs/screen-teardown.log"
+	EXTRA_LINES+=("$(printf '%s\n' "$tdout" | grep -E '^screen_teardown=' | head -1)")
+	return "$tdrc"
 }
 
 # ---------- 相位入口 ----------
@@ -932,6 +985,14 @@ main_post() {
 	fi
 	RESTORE_STATUS="ok"
 	EXTRA_LINES+=("assert:restore_post=PASS")
+	# post 相位收尾：回到 Linux b 槽后熄屏并读回 drm_dpms=Off
+	if ! teardown_screen_linux; then
+		EXTRA_LINES+=("assert:screen_teardown=FAIL")
+		STOP_REASON="screen_teardown_failed"
+		write_summary 1
+		return 1
+	fi
+	EXTRA_LINES+=("assert:screen_teardown=PASS")
 	write_summary 0
 	return 0
 }
@@ -969,6 +1030,10 @@ main_run_or_collect() {
 	take_begin_snapshot
 	run_scene
 	rc=$?
+	# run 相位收尾：Android a 槽结束前显式熄屏（不把容器面留在亮屏）
+	if ! android_screen_off; then
+		[ "$rc" = 0 ] && rc=1
+	fi
 	write_summary "$rc"
 	return "$rc"
 }
