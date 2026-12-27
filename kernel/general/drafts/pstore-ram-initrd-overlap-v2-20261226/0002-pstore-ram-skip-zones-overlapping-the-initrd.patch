@@ -20,9 +20,6 @@ built-in driver probes at postcore_initcall(), well before the initramfs
 is unpacked, so the check covers the normal case; a module loaded later
 cannot see the initrd and gets no protection.
 
-Tested with a ramoops region over the initrd on arm64: the overlapping
-zones are skipped, the initrd unpacks, and the boot reaches userspace.
-
 Report the zone sizes from the effective context, not from the parsed
 data, so /sys/module/ramoops/parameters/ describes what was registered.
 
@@ -185,3 +182,4 @@ index aa056d039..3e3eb5ca8 100644
  
 -- 
 2.53.0
+

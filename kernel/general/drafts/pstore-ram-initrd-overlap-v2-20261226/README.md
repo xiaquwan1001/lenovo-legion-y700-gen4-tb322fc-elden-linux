@@ -1,12 +1,12 @@
 # pstore/ram: skip zones overlapping initrd — v2（struct range）
 
-状态（2026-12-26）：**代码 + QEMU + 真机测试 + 发信前机械门均已准备；卡在频率门同族间隔（等待用户裁决：等到 2026-12-27T05:11:31Z 或批准 override）；未生成 approval request / 未发送**。
+状态（2026-12-27）：**损坏文件已修复**（0000 恢复邮件头/短log/diffstat/3 段正文，0001/0002 恢复原 SHA 并补尾换行）；`msg-style-check` GREEN、`send-gate check` preflight **VERDICT: OK**（G10 绿）；未生成 approval request / 未发送。频率门：同族窗口 2026-12-27T05:11:31Z 后才开，且今日 dwc3 v18 已占 kernel.org/linux-arm-msm/linux-kernel 日键 ⇒ 最早下一 UTC 日再发。
 
 ## 交付物
 
 | 文件 | 说明 |
 |---|---|
-| `0000-cover-letter.patch` | `[PATCH v2 0/2]` cover，含 v2 变更、v1/review 链接（t.mbox.gz 均 200） |
+| `0000-cover-letter.patch` | `[PATCH v2 0/2]` cover，含 v2 变更、v1/review 链接（t.mbox.gz 均 200）；2026-12-27 修复：补回 From/Date/Subject、shortlog/diffstat/SoB/base-commit、`---` 后 AI 披露/Changes/Links |
 | `0001-init-initrd-add-initrd_phys_range.patch` | `[PATCH v2 1/2]` `struct range` 接口（闭区间 end） |
 | `0002-pstore-ram-skip-zones-overlapping-the-initrd.patch` | `[PATCH v2 2/2]` 用 `range_overlaps()`；注释一行 |
 | `SEND.conf` / `SEND.sh` | send-gate 规格（To Kees/Tony/Guilherme；Cc VFS + fsdevel + arm-msm + lkml；`PATCH_VERSION=2`） |
@@ -18,7 +18,7 @@
 
 ## 机械门读数
 
-- `msg-style-check.py <dir>`：**VERDICT: GREEN**（cover 3 段/35 行；0001 2 段；0002 3 段）→ `logs/22-msg-style.log`
+- `msg-style-check.py <dir>`（2026-12-27 修复后重跑）：**VERDICT: GREEN**（cover 3 段/26 行；0001 2 段/9 行；0002 3 段/17 行）→ `logs/22-msg-style.log`
 - `checkpatch --strict --no-tree`：**0 ERROR**；1 CHECK（头文件 `extern`）+ 1 WARNING（既有行 `LINUX_VERSION_CODE`）→ `logs/00-checkpatch.log`
 - `git mailinfo` 3/3 OK；commit message 纯 ASCII；两枚补丁各 1 个 SoB
 - `send/preflight.sh --series $PWD/$D --tree /tmp/linux-master-check --base 8e6c3adc3a61... --no-rcpt`：**PREFLIGHT_OK**，G1 累积 apply/am、G2 claim、G3、G5、G6、G10 全绿；G9 仅 warn（回退叙述项）、G11 warn（无维护者树映射）→ `logs/20-preflight.log`

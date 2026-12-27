@@ -1,4 +1,6 @@
-# dwc3 v18 正式邮件备料（2026-12-18）—— 状态：备料完成，**未外发**
+# dwc3 v18 正式邮件备料（2026-12-18）—— 状态：**已发送（2026-12-27T02:00:47Z，4/4 Result 250，详见 SENT.md）**
+
+> 发送前整理：重构后 0001 dt-binding 曾被拆到 `kernel/dwc3/dts/drafts/dwc3-v18-20261216/`，已复制回本系列目录以凑齐 4 件（2026-12-27）。
 
 - 回复对象：Thinh Nguyen 2026-12-16 后的回信（“Post v18 to the list, Cc the appropriate
   maintainers for the new driver and binding, and make sure it's tested in both host and

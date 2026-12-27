@@ -1,0 +1,146 @@
+/home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v18-20261216/v18-0000-cover-letter.patch
+/home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v18-20261216/v18-0001-dt-bindings-usb-add-USB-HS-connector-mux-binding.patch
+/home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v18-20261216/v18-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+/home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v18-20261216/v18-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<Thinh.Nguyen@synopsys.com>
+RCPT TO:<gregkh@linuxfoundation.org>
+RCPT TO:<linux-usb@vger.kernel.org>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+RCPT TO:<balbi@kernel.org>
+RCPT TO:<heikki.krogerus@linux.intel.com>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	balbi@kernel.org,
+	heikki.krogerus@linux.intel.com
+Subject: [PATCH v18 0/3] usb: roles: support two connectors sharing one HS data bus
+Date: Sun, 27 Dec 2026 10:00:46 +0800
+Message-ID: <20261227020049.678695-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<Thinh.Nguyen@synopsys.com>
+RCPT TO:<gregkh@linuxfoundation.org>
+RCPT TO:<linux-usb@vger.kernel.org>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+RCPT TO:<balbi@kernel.org>
+RCPT TO:<heikki.krogerus@linux.intel.com>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	balbi@kernel.org,
+	heikki.krogerus@linux.intel.com
+Subject: [PATCH v18 1/3] dt-bindings: usb: add USB HS connector mux binding
+Date: Sun, 27 Dec 2026 10:00:47 +0800
+Message-ID: <20261227020049.678695-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261227020049.678695-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261227020049.678695-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<Thinh.Nguyen@synopsys.com>
+RCPT TO:<gregkh@linuxfoundation.org>
+RCPT TO:<linux-usb@vger.kernel.org>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+RCPT TO:<balbi@kernel.org>
+RCPT TO:<heikki.krogerus@linux.intel.com>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	balbi@kernel.org,
+	heikki.krogerus@linux.intel.com
+Subject: [PATCH v18 2/3] usb: roles: look up role switches attached to a graph endpoint
+Date: Sun, 27 Dec 2026 10:00:48 +0800
+Message-ID: <20261227020049.678695-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261227020049.678695-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261227020049.678695-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<Thinh.Nguyen@synopsys.com>
+RCPT TO:<gregkh@linuxfoundation.org>
+RCPT TO:<linux-usb@vger.kernel.org>
+RCPT TO:<robh@kernel.org>
+RCPT TO:<krzk+dt@kernel.org>
+RCPT TO:<conor+dt@kernel.org>
+RCPT TO:<devicetree@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+RCPT TO:<balbi@kernel.org>
+RCPT TO:<heikki.krogerus@linux.intel.com>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	balbi@kernel.org,
+	heikki.krogerus@linux.intel.com
+Subject: [PATCH v18 3/3] usb: roles: add USB High Speed connector multiplexer driver
+Date: Sun, 27 Dec 2026 10:00:49 +0800
+Message-ID: <20261227020049.678695-4-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261227020049.678695-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261227020049.678695-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK

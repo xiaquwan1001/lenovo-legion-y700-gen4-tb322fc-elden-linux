@@ -2,15 +2,15 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-26T03:19:23Z",
+ "generated_at": "2026-12-27T02:31:46Z",
  "profile": "y700-kernel",
  "channel": "kernel-mail",
  "kind": "patch",
  "repo": "",
- "series": "/home/xuqianhui/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218",
- "series_sha256": "6d4063ef4164dfd4c43af81b500960d0f7e764f36b201af320fb015c863e94b2",
- "inputs_sha256": "6d4063ef4164dfd4c43af81b500960d0f7e764f36b201af320fb015c863e94b2",
- "ttl_until": "2026-12-27T03:19:23Z",
+ "series": "/home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226",
+ "series_sha256": "2d57fbdcfc3257c74c4edce9015d41c759984bdcf7cc6257e815c674bb1ee060",
+ "inputs_sha256": "2d57fbdcfc3257c74c4edce9015d41c759984bdcf7cc6257e815c674bb1ee060",
+ "ttl_until": "2026-12-28T02:31:46Z",
  "strict": false,
  "backends": {
   "msg_style": {
@@ -37,7 +37,7 @@
  "rc": 0,
  "exit_style": "cpg",
  "counts": {
-  "pass": 6,
+  "pass": 5,
   "warn": 1,
   "fail": 0,
   "skip": 0
@@ -46,22 +46,17 @@
   {
    "id": "K1",
    "level": "PASS",
-   "msg": "msg-style 绿 v9-0000-cover-letter.patch"
+   "msg": "msg-style 绿 0000-cover-letter.patch"
   },
   {
    "id": "K1",
    "level": "PASS",
-   "msg": "msg-style 绿 v9-0001-dt-bindings-display-msm-mdss-common-describe-addi.patch"
+   "msg": "msg-style 绿 0001-init-initrd-add-initrd_phys_range.patch"
   },
   {
    "id": "K1",
    "level": "PASS",
-   "msg": "msg-style 绿 v9-0002-drm-msm-mdss-reset-all-block-resets-described-in-.patch"
-  },
-  {
-   "id": "K1",
-   "level": "PASS",
-   "msg": "msg-style 绿 v9-0003-arm64-dts-qcom-sm8750-describe-the-second-MDSS-bl.patch"
+   "msg": "msg-style 绿 0002-pstore-ram-skip-zones-overlapping-the-initrd.patch"
   },
   {
    "id": "K2",
@@ -71,7 +66,7 @@
   {
    "id": "U23",
    "level": "PASS",
-   "msg": "多枚系列有 cover（4 枚）"
+   "msg": "多枚系列有 cover（3 枚）"
   },
   {
    "id": "U10",

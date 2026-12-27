@@ -9,11 +9,10 @@ the two from overlapping.  Add a helper that reports the physical range
 the initrd occupies, so that a driver owning such an area can refuse to
 use memory that currently holds it.
 
-The range is reported with an inclusive end, matching struct range and
-range_overlaps().  It is only reported while the initrd exists; after it
-is freed the helper returns false, which matches the fact that the memory
-is free to reuse at that point.  It must not be marked __init, since a
-modular caller may ask long after initmem has been discarded.
+The range is only reported while the initrd exists; after it is freed the
+helper returns false, which matches the fact that the memory is free to
+reuse at that point.  It must not be marked __init, since a modular
+caller may ask long after initmem has been discarded.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
@@ -80,3 +79,4 @@ index 11030cc1f..668602279 100644
  
 -- 
 2.53.0
+

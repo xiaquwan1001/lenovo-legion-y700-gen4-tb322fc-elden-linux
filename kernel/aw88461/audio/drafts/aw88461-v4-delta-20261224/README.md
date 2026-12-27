@@ -1,6 +1,7 @@
 # aw88461 v4 delta —— 在已合入 v3 之上的单枚增量（**只备料，未发送**）
 
 > 状态（2026-12-24）：**已发送**（2026-12-24T04:41:29Z，`Result: 250`，MID `<20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>`；lore t.mbox.gz HTTP 200；详见 `SENT.md`）。
+> **已合入（2026-12-24T15:06:16Z）**：Mark Brown `Applied to ... for-7.5`，上游 commit **`daa6b7e7c20dd0db467e25a150a6d910ac89d8d3`**；patchwork `15123653` state=`accepted`（2026-12-27 现查）；v3 11/11 + 本增量 1/1 全部收口。
 > 背景：aw88461 v3（cover+11）已于 2026-12-24T00:27:38Z 被 Mark Brown 合入
 > `broonie/sound.git` for-7.5（11/11 commits `9227a99cd9ba..b0a1c8a5ad04`，证据见
 > `../aw88461-v3-20261221/SENT.md`）。原 v4 整包 11 枚（`../aw88461-v4-20261223/`）已按用户 2026-12-24 指示删除；本目录为在已合入 v3 状态上只做的 1 枚增量。
