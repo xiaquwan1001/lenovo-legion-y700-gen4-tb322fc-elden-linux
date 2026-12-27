@@ -2,7 +2,7 @@
 
 - 工作树：`/home/xuqianhui/y700-elden-wt/fork-closeout-20261227b`（分支 `fork-closeout-20261227b`，基于 `outbound-20261227` `f6405553a4`）。
 - 边界：只读核对远端 fork/PR/MR 与定时投递基础设施；未改投递日期、未删除任何远端分支、未改主工作区文件；本地记录仅提交到本分支。
-- 凭据：`~/.config/pi-auto/tokens.env`（未打印）；GitLab 查询走 `--noproxy '*'`；本轮 GitHub/Codeberg API 复读遇 TLS EOF，PR 现态沿用 12-27 07:33 UTC 回读报告，fork 分支 head 仍成功列出并核对一致。
+- 凭据：`~/.config/pi-auto/tokens.env`（未打印）；GitLab 查询走 `--noproxy '*'`；本轮（08:10 UTC 前）GitHub/Codeberg API 复读遇 TLS EOF，当时 PR 现态沿用 12-27 07:33 UTC 回读报告，fork 分支 head 仍成功列出并核对一致；**通网后已于 2026-12-27T08:57–09:05 UTC 由 `verify-20261227c` 只读重新读回（见 §6），替代“不可达/沿用上轮”的过期表述**。
 
 ## 0. 数字结论
 
@@ -22,9 +22,9 @@
 | `t-20261226-3b066b` | new | **done** (gate pass) | phosh !2018：push `8218a967` + PUT 描述；pipeline `1173788` manual（draft）；物理加速度计 HIL 未证实。证据 `phosh/reports/outbound-20261227.md` |
 | `t-20261226-cd9e9b` | new | **done** (gate pass) | phoc !838：push `a3178084` + 描述 + 回复两线程；pipeline `1173790` success；0002b/`rework-838-behavior` `6883eff` 仅本地备料，未推送/未开 MR（未解后续）。证据同上 |
 | `t-20261226-f2b041` | new | **done** (gate pass) | wayland-protocols !561 Draft MR `71f7797d` + issue #343 note `3879020`；`can_be_merged`。证据同上 |
-| `t-20261226-286e85` | new | todo + note | pms !418 外发与构建已回读（`8375d8d1`，本地 389/389）；**未解**：Option B 未构建/未上机、guidog 三问未复、pipeline `1173796` 终态未证实 |
+| `t-20261226-286e85` | new | todo + note | pms !418 外发与构建已回读（`8375d8d1`，本地 389/389）；**未解**：Option B 未构建/未上机、guidog 三问未复；pipeline `1173796` 已由 verify-c 通网后复核为 `success`（原记录“终态未证实”已更正） |
 | `t-20261226-f5c106` | new | todo + note | stevia !350 外发已回读（`0079e037`，pipeline success）；**未解**：alpine `so:libxml2` 断链基线红未解；本轮未上机 |
-| `t-20261226-61f58f` | new | todo + note | GTK !10837 / #8610 外发已回读（`f9e07ddc` + note `2977080`）；**未解**：删附件权限 403 未解、pipeline `1173787` running 终态未证实、本轮未上机 |
+| `t-20261226-61f58f` | new | todo + note | GTK !10837 / #8610 外发已回读（`f9e07ddc` + note `2977080`）；**未解**：删附件权限 403 未解、本轮未上机；pipeline `1173787` 已由 verify-c 通网后复核为 `failed`（`gnomeos-x86_64` 真实失败、`macos-arm64` infra；原记录“running 终态未证实”已更正） |
 | `t-20261226-a4f30e` | new | todo + note | ATL 外发已回读（`atl/open-mrs-rework-20261226/SENT-20261227.md`：push 5/5、描述 3/3、回帖 3/3、resolve 3/3，CI 6/6 success）；**未解**：!383 转 ready 决策未做（保持 Draft）、commit message 待作者改、!374 拆两 MR/补 SOB 未裁、!368/!369 未动 |
 | `t-20261226-1f71d7` | new | todo + note | elden-dts-v14 定档 2026-12-28，timer 已就绪，dry-run 命中，approval approved；尚未到点未投递 |
 | `t-20261226-a660d9` | new | todo + note | 2026-12-29 两条（elden-dts-boot + reply-konrad），dry-run 命中，approval approved；尚未到点未投递 |
@@ -63,9 +63,9 @@ ATL 既有未动 MR 分支亦核对：`libandroid-input-accessors` `a8abcf5d`（
 
 | 项 | 报告回读 PR head | 分支 | fork head | 一致 |
 |---|---|---|---|---|
-| audioreach-topology PR #99 | `8237a665`（`kernel/audio/reports/audioreach-99-outbound-20261227.md`） | `sm8750-lenovo-y700-gen4` | `8237a665` | ✅（上游 PR API 本轮 TLS 复读失败，未重新读回） |
-| hexagonrpc PR #31 | `fa08e49b`（`kernel/sensors/reports/hexagonrpc-outbound-20261227.md`） | `writable-overlay` | `fa08e49b` | ✅（同上） |
-| hexagonrpc PR #35 | `54ff2713`（同上） | `listener-bounds` | `54ff2713` | ✅（同上） |
+| audioreach-topology PR #99 | `8237a665` | `sm8750-lenovo-y700-gen4` | `8237a665` | ✅（verify-c 通网后复核：PR head 与 fork head 均 `8237a665c7ae`；fork 仅 `main`+该分支） |
+| hexagonrpc PR #31 | `fa08e49b` | `writable-overlay` | `fa08e49b` | ✅（verify-c 通网后复核：PR head 与 fork head 均 `fa08e49ba3df`） |
+| hexagonrpc PR #35 | `54ff2713` | `listener-bounds` | `54ff2713` | ✅（verify-c 通网后复核：PR head 与 fork head 均 `54ff271303ee`） |
 
 ### 2.4 遗留临时/实验分支（只读列出，未删除）
 
@@ -97,20 +97,41 @@ ATL 既有未动 MR 分支亦核对：`libandroid-input-accessors` `a8abcf5d`（
 
 ## 4. 遗留未解项
 
-1. pms !418：Option B 未构建/未上机；guidog 三问未复；pipeline 终态未证实。
+1. pms !418：Option B 未构建/未上机；guidog 三问未复；pipeline `1173796` 已由 verify-c 通网后复核为 `success`（原“终态未证实”已更正）。
 2. stevia !350：alpine `so:libxml2` 断链基线红未解。
-3. GTK !10837 / #8610：issue 附件删除权限 403 未解；pipeline 终态未证实。
+3. GTK !10837 / #8610：issue 附件删除权限 403 未解；pipeline `1173787` 已由 verify-c 通网后复核为 `failed`（未重跑；`gnomeos-x86_64` 真实失败、`macos-arm64` infra；原“终态未证实”已更正）。
 4. ATL：!383 转 ready 决策未做（保持 Draft）；commit message 待作者逐字修改；!374 是否拆两 MR/补 Signed-off-by 未裁。
 5. phoc 0002b/`rework-838-behavior` 仅本地备料，未推送/未开 MR（待 !838 合入后处理）。
 6. phosh !2018 物理加速度计路径 HIL 未证实；phosh/phoc/pms/stevia/GTK/ATL 本轮未重新上机。
 7. 三条定时邮件尚未到投递日，SENT 回填未完成；12-28 09:08 CST 后需复核投递结果与 send-log。
-8. 本轮 GitHub/Codeberg API 复读遇 TLS EOF，未重新读回 PR #99/#31/#35 与 libssc #143 上游现态（fork head 已与 12-27 报告一致）；如需最新上游 CI/mergeable 状态需网络恢复后复读。
+8. 本轮（08:10 UTC 前）GitHub/Codeberg API 复读遇 TLS EOF 的阻塞已在通网后解除：verify-20261227c 于 08:57–09:05 UTC 只读重新读回 PR #99/#31/#35 与 libssc #143（现态见 §6）；不再沿用上轮结果。
 
 ## 5. 本轮验证命令（摘要）
 
 - `taskboard show` ×13；`taskboard done --force --gate pass` ×6；保留类 `promote→claim→note→release` ×7。
 - GitLab API：上游 MR 回读 ×14；fork 分支列表/检索 ×11（含 ATL 分支-MR 映射查询）。
-- GitHub API：fork 分支列表（audioreach/hexagonrpc）成功；PR/issue 端点本轮 TLS EOF 失败（3+ 次重试）。
+- GitHub API：fork 分支列表（audioreach/hexagonrpc）成功；PR/issue 端点本轮 TLS EOF 失败（3+ 次重试）；通网后 verify-c 补读全部成功（§6）。
 - `systemctl --user status mail-schedule.timer`；`systemctl --user list-timers --all`；timer/service `diff`。
 - `MAIL_SCHEDULE_DATE=2026-12-28/29/30 mail-schedule-run.sh --dry-run` ×3。
 - `send/approval.sh --status` ×4。
+
+## 6. 通网后复核 postscript（verify-20261227c，2026-12-27T08:57–09:05 UTC，只读直连无代理）
+
+- 网络：`env -u https_proxy ... curl --noproxy '*' https://api.github.com/rate_limit` = 200，`https://codeberg.org/api/v1/version` = 200；本轮全部 API 直连（Python urllib `ProxyHandler({})`），token 从 `~/.config/pi-auto/tokens.env` 读取未打印；未改任何远端。
+- 证据目录：`kernel/upstream/reports/artifacts/outbound-verify3-20261227/`（`github-api-readback.txt`、`codeberg-api-readback.txt`、`gitlab-mr-readback.tsv`、`raw/`）；GTK 重核 `phosh/reports/artifacts/gtk-10837-verify3-20261227/`。
+- 结论（数字）：GitHub 3/3 目标与 issue #33 全部读回且与本地草稿一致；Codeberg PR #143 读回一致；fork 分支 head 3/3 与 PR head 一致（audioreach fork 仅 `main`+`sm8750-lenovo-y700-gen4`，hexagonrpc fork 仅 `listener-bounds`/`writable-overlay`/`main` 与既有 `rdacayan/*` 4 条，无新增未关联临时分支）；GraphQL review threads 无新增（PR#31 旧线程仍 `isResolved=true`）；GitHub Actions `Builds`/`Build+test` 三枚仍 `action_required`、`DCO` 均 `success`；GNOME/fdo/GitLab.com 全量回读无新评论、无新 CI 变化；GTK pipeline `1173787` **未重跑**。
+
+| 目标 | 本轮 API 回读 | 一致性/备注 |
+|---|---|---|
+| linux-msm/audioreach-topology PR #99 | `open / draft=false / mergeable=true / mergeable_state=blocked / rebaseable=true`，head `8237a665c7ae`，1 commit / 2 files +74/-0，base `592149f1`，updated `07:13:00Z`；body 2385 B 与 `kernel/audio/drafts/audioreach-topology-99-rework-20261226/PR-BODY.md` 逐字节一致；comments=1（我方 `8114595419` 07:13Z）、reviews/threads=0、`reviewDecision=REVIEW_REQUIRED`；check-runs 仅 `DCO=success`；run `52073531338 Builds=action_required` | 一致；无新评论/CI 变化；fork 分支 `sm8750-lenovo-y700-gen4=8237a665` |
+| linux-msm/hexagonrpc PR #31 | `open / draft=false / mergeable=true / mergeable_state=unstable / rebaseable=true`，head `fa08e49ba3df`，7 commits / 18 files +4453/-177，base `3702396f`，updated `07:14:21Z`；body 2900 B 与 `kernel/hexagonrpc/sensors/drafts/hexagonrpc-pr31-rework-20261226/PR-BODY.md` 一致；comments=8（最新我方 `8114618091` 07:14Z）、reviews=2 / review-comments=2（11-28/29 旧）；GraphQL threads=1（`PRRT_kwDOMoib2869GJZm`，`isResolved=true/outdated=true`），无新线程/新 review；check-runs 仅 `DCO=success`；run `52073675333 Build+test=action_required` | 一致；无新评论/评审/CI 变化；fork `writable-overlay=fa08e49b` |
+| linux-msm/hexagonrpc PR #35 | `open / draft=false / mergeable=true / mergeable_state=unstable / rebaseable=true`，head `54ff271303ee`，2 commits / 3 files +377/-4，base `3702396f`，created=updated `07:15:18Z`；body 2597 B 与 `/tmp/i33/PR-BODY.md` 逐字节一致（含 `Fixes #33`）；comments/reviews/threads=0；check-runs 仅 `DCO=success`；run `52073801425 Build+test=action_required` | 一致；无新评论/CI 变化；fork `listener-bounds=54ff2713` |
+| linux-msm/hexagonrpc issue #33 | `open`，comments=0，updated `12-24T10:03:17Z`；timeline 仅两条 cross-referenced（PR #31 07:14:13Z、PR #35 07:15:19Z） | 一致；仍由 PR #35 `Fixes #33` 关联 |
+| Codeberg `DylanVanAssche/libssc` PR #143 | `open / merged=false / mergeable=true`，title `sensor: fail pending task on SSC firmware error event (message 130)`，head `fix-message-130@3b90734d`，base `main@61d3f467`，updated `2026-12-27T08:09:43+01:00`（=07:09:43Z），9 files +207/-2；正文 1118 B 与 `sensors-userspace/drafts/libssc-upstream-20261224/pr-141-description.md` 去首行标题后逐字节一致（含 `Assisted-by`）；2 commits 均带 SOB；PR comments=0 / reviews=0；上游 `main=61d3f467` 与 fork `fix-message-130=3b90734d` 一致 | 一致；无新维护者回复；issue #141 评论仍为 4 条（最新我方 `30815915`） |
+| GNOME/fdo/GitLab.com 全量（17 个 MR + 4 issue） | 逐项见 `gitlab-mr-readback.tsv` / `gitlab-issues-readback.txt`：phosh !2018 `pipeline 1173788/manual`；phoc !838 `1173790/success`；pms !418 `1173796/success`（`has_conflicts=false`，`detailed=draft_status`；`merge_status=cannot_be_merged_recheck` 为异步重算状态，base=`0407faf3`=main 现头）；stevia !350 `1173789/success`；GTK !10837 `1173787/failed`；wayland !561 `1831419/success`、#343 notes 最新仍为我方 `3879020`；droid-juicer !46 `3251683830/success`、`merge_status=unchecked`；iio #442 notes=0、!415 仍 2 未解决线程+`failed`；ATL 8 条 MR 仍 opened 且 pipeline success；phoc !829 无变化（6 未解决线程） | 各 MR 最新非系统 note 仍为我方或 12-24 之前记录，无新维护者回复；无新 CI 变化 |
+
+### GTK pipeline 1173787 重核（是否被重跑）
+
+- **未重跑**：`GET /projects/41979/pipelines/1173787` 仍 `failed`，`updated_at=2026-12-27T07:33:28.709Z`、`finished_at=07:33:28.702Z` 未变；28 个 job id/状态逐项与 verify-20261227b `pipeline-1173787-jobs.tsv` 相同，无 `retried` job；失败仍为 `7592520 gnomeos-x86_64`（真实失败）与 `7592527 macos-arm64`（infra 406）。
+- 更正 verify-20261227b 叙述计数：实际 job 状态 = success 15 / manual 10 / failed 2 / skipped 1（合计 28）；此前文字“success 18、manual 6”为误计，证据 tsv 与本次重核一致。证据：`phosh/reports/artifacts/gtk-10837-verify3-20261227/pipeline-1173787-jobs-recheck.tsv`、`pipeline-1173787-recheck.txt`。
+- 状态词：GTK CI 仍 **未证实** 绿（失败分类经回读确认）；删附件权限 403 仍 **未解**；pms Option B/guidog 三问仍 **未解**；所有设备/HIL 验证本轮 **未上机**、**未部署**。

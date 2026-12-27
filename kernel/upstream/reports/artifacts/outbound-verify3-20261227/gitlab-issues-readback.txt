@@ -1,0 +1,11 @@
+== wayland-343: state=opened notes=24 non_system=22 updated=2026-12-27T07:14:45.988Z
+  3879020 xuqianhui 2026-12-27T07:14:45.940Z :: The description still says per-toplevel and does not mention cross-surface availability; h
+  3869271 xuqianhui 2026-12-20T11:45:35.853Z :: Here is a minimal draft protocol patch for this discussion, attached (experimental/xx-navi
+  3867715 Quackdoc 2026-12-18T21:00:47.587Z :: I don't think this should necessarily be tied to touch or any specific control scheme but 
+== iio-442: state=opened notes=0 non_system=0 updated=2026-12-27T07:11:55.405Z
+== iio-437: state=opened notes=10 non_system=2 updated=2026-08-16T15:23:27.676Z
+  3617452 dylanvanassche 2026-08-16T15:23:27.642Z :: Thanks for the patch!
+  3611473 danieloneill 2026-08-12T12:17:55.680Z :: I don't have permissions to branch/MR here, but the patch is fairly trivial:
+== iio-441: state=opened notes=3 non_system=2 updated=2026-12-21T09:13:28.320Z
+  3870789 xuqianhui 2026-12-21T09:13:28.191Z :: Data point from TB322FC (SM8750P, Debian trixie, iio-sensor-proxy 3.9-1, libssc2 0.4.4-2.1
+  3858021 sicelo 2026-12-15T20:18:48.564Z :: Nice. There are quite a few solutions already proposed for this known issue.
