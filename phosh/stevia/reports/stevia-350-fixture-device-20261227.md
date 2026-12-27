@@ -28,7 +28,7 @@
 | T4 key-drag（四朝向） | **47 PASS / 12 FAIL** | 开启跨键 q→w 实测 `qw`（契约期望 `w`）；h→j `hj`；y→spacer `yuik`。关闭对照/同键/spring/阴性均 PASS |
 | 恢复读回 | **PASS** | 在役件 sha `13b74d18…`、旧 uinput-touch sha `f1f874e8…`、pids=1、geometry 270/3.199219/1904×3040、gsettings 原值、TouchPoints=false、临时件空、toplevels 仅 Bettbox、journal critical/assertion=0 |
 
-**未上机（L4 人工抽检，不参与机判）**：真手指压力/接触面积、手感、拇指舒适度、41.7% 中缝可达性、观感。
+**L4 已划出待办**（按用户 2026-12-27 指示）：真手指压力/接触面积、手感、拇指舒适度、41.7% 中缝可达性、观感与当前交付无关，不列为待办；除非后续有外部明确需求。
 
 ## 1. 执行与关键读数
 
@@ -115,12 +115,11 @@
 ## 4. 未解 / 未证实 / 未上机 / 未部署
 - 未解：T4 跨键 drag 草案期望 vs 实现语义（输出 `qw`/`hj`/`yuik` 而非仅落点键），需产品/夹具口径裁决。
 - 未解：长按 central spring 的 `POS_IS_OSK_KEY` assertion（20 条，非 critical）是否为需修代码路径。
-- 未证实：真手指下竖屏键高/键宽（u≈35 logical）可用性；长按候选在实际手指压力/时序下的手感。
-- 未上机（L4 人工抽检，不机判）：真手指压力、接触面积、手感、拇指舒适度、41.7% 中缝可达性、观感。
+- L4 人工项（真手指压力/接触面积/手感/拇指舒适度/41.7% 中缝可达性/观感）按用户 2026-12-27 指示已划出待办，不列为待办，除非后续外部明确需求。
 - 未部署：未改任何常驻配置/包原件；未做上游外发、MR 评论、CI；未提交任何设备侧持久配置。
 
 ## 5. 证据清单
-- `summary.txt`（数字结论 + T4 FAIL 说明 + L4 边界）
+- `summary.txt`（数字结论 + T4 FAIL 说明；L4 已划出待办）
 - `restore-verification.log`（基线 vs 恢复逐字段）
 - `logs/checks-T{0,1,2,3,4}.tsv`（逐项 PASS/FAIL/SKIP + T + expected/actual）
 - `logs/run-t{0..4}.out`、`logs/phase-t{0..4}.log`、`logs/01..15*.log`
