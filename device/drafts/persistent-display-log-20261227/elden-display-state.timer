@@ -1,0 +1,12 @@
+# elden-display-state.timer — draft timer（30 s 采样；与 elden-resource-sample.timer 同一模式）
+[Unit]
+Description=Periodic display/power state sample (30s)
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=30s
+AccuracySec=5s
+Unit=elden-display-state.service
+
+[Install]
+WantedBy=timers.target

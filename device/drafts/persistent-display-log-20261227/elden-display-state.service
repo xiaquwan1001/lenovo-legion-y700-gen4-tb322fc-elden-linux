@@ -1,0 +1,12 @@
+# elden-display-state.service — draft unit（拟落 distro/rootfs/debian/units-extra/）
+# 由来：2026-12-27 调查发现 journald 被 37 次 boot-loop 挤出，缺「整夜 DPMS=On」的直接日志。
+[Unit]
+Description=Sample display/power state to /var/lib/elden/display-state.tsv (overnight DPMS evidence)
+Documentation=file:///home/xuqianhui/y700-elden/device/drafts/persistent-display-log-20261227/README.md
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /usr/local/sbin/elden-display-state.sh tick
+TimeoutStartSec=30
+Nice=10
