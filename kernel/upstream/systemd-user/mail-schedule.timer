@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily approved kernel mail delivery check
+
+[Timer]
+OnCalendar=*-*-* 09:07:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

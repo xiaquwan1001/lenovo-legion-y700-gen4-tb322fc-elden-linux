@@ -1,0 +1,9 @@
+[Unit]
+Description=Send approved scheduled kernel mails for today (UTC)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=/bin/bash @REPO@/kernel/upstream/scripts/mail-schedule-run.sh
+TimeoutStartSec=1800
