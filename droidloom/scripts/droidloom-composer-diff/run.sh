@@ -14,3 +14,4 @@ for pr in "P:$P" "A:$A" "R:$R"; do k=${pr%%:*}; s=${pr#*:}
     "$(diff fdiff/n55-$k.s fdiff/n61-$k.s | grep -c '^[<>]')" \
     "$(diff <(sed -E 's/#(0x[0-9a-f]+|[0-9]+)/#N/g' fdiff/n55-$k.s) <(sed -E 's/#(0x[0-9a-f]+|[0-9]+)/#N/g' fdiff/n61-$k.s) | grep -c '^[<>]')"
 done
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only static disassembly diff（不碰设备/无 Linux 面板）\n'

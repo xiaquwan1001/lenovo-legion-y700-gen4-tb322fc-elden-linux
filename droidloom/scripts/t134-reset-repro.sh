@@ -256,6 +256,7 @@ run_cell() {
 		pipo=0; svpo=0
 	done
 	report_one "$OUTDIR" cell
+	teardown_screen || log "screen_teardown FAIL（屏态终态未达 Off）"
 }
 
 # ── touch 模式 ───────────────────────────────────────────────────────────────────
@@ -325,6 +326,7 @@ run_touch() {
 		[ "$i" -lt "$CYCLES" ] && [ "$SETTLE" -gt 0 ] && sleep "$SETTLE"
 	done
 	report_one "$OUTDIR" touch
+	teardown_screen || log "screen_teardown FAIL（屏态终态未达 Off）"
 }
 
 # ── fstrim 模式 ──────────────────────────────────────────────────────────────────
@@ -382,6 +384,7 @@ run_fstrim() {
 		[ "$i" -lt "$CYCLES" ] && [ "$SETTLE" -gt 0 ] && sleep "$SETTLE"
 	done
 	report_one "$OUTDIR" fstrim
+	teardown_screen || log "screen_teardown FAIL（屏态终态未达 Off）"
 }
 
 # ── idle 模式 ────────────────────────────────────────────────────────────────────
@@ -424,6 +427,27 @@ run_idle() {
 		nap "$POLL"
 	done
 	report_one "$OUTDIR" idle
+	teardown_screen || log "screen_teardown FAIL（屏态终态未达 Off）"
+}
+
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$REPO/device/scripts/fixture-screen-teardown.sh}
+teardown_screen() {
+	# 自定义 ssh（含 --selftest 假 ssh 夹具）不碰真实设备 → 显式记 N/A + 原因
+	if [ -n "${T134_SSH:-}" ]; then
+		[ -n "${OUTDIR:-}" ] && printf 'screen_teardown=N/A\nscreen_teardown_reason=T134_SSH 自定义 ssh/离线桩（无真实 Linux 面板）\n' > "$OUTDIR/screen-teardown.txt" 2>/dev/null
+		echo "screen_teardown=N/A (T134_SSH 自定义 ssh/离线桩)"
+		return 0
+	fi
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		echo "screen_teardown=FAIL reason=missing-helper"
+		return 4
+	fi
+	local tout tdrc=0
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "${OUTDIR:-.}" 2>&1) || tdrc=$?
+	[ -n "${OUTDIR:-}" ] && printf '%s\n' "$tout" > "$OUTDIR/screen-teardown.log" 2>/dev/null
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' || true
+	return "$tdrc"
 }
 
 # ── report ───────────────────────────────────────────────────────────────────────
@@ -633,6 +657,7 @@ case "$MODE" in
 	idle) run_idle ;;
 	report)
 		[ -n "$OUTDIR" ] || die "report 需要 --outdir"
+		echo "screen_teardown=N/A (report: host-only 读 TSV 出结论，不碰设备)"
 		report_one "$OUTDIR" cell; echo; report_one "$OUTDIR" touch; echo; report_one "$OUTDIR" fstrim; echo; report_one "$OUTDIR" idle
 		;;
 esac

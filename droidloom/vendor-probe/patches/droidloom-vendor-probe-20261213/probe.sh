@@ -327,4 +327,5 @@ rm -rf "$X"
 
 log "结论 $VERDICT  (added=$N_ADD removed=$N_REM changed=$N_CHG fsck_rc=$FSCK_RC)"
 log "产物目录 $OUT"
+printf 'screen_teardown=N/A\nscreen_teardown_reason=host-only offline image repack drill（零设备访问/无 Linux 面板）\n'
 exit $RC

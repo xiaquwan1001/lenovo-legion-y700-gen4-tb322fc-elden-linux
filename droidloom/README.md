@@ -31,3 +31,16 @@
 
 **2026-12-26 删除（重复/过时，不再搬运）**
 - `droidloom/reports/MOVED-TO-armlinux-droidloom.md`：迁移期纯指针文档（迁移事实见 `git log` 与 `MIGRATED.md`）。
+
+## 收尾屏态终态口径（2026-12-27 增补）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- 本主题里 **host-only 工具**（`vendor-probe/.../probe.sh` 离线镜像重打包演练、
+  `scripts/droidloom-rotation-check.sh` 读数判定、`scripts/droidloom-composer-diff/run.sh` 静态反汇编 diff）
+  不接触设备/无 Linux 面板 ⇒ 显式输出 `screen_teardown=N/A` + 原因。
+- `scripts/t134-reset-repro.sh`（cell/touch/fstrim/idle 设备循环）在真实设备跑完（`report_one` 之后）调
+  `device/scripts/fixture-screen-teardown.sh --out <outdir>` 熄屏并读回 `drm_dpms=Off`；
+  自定义 `T134_SSH`（含 `--selftest` 桩）时记 `screen_teardown=N/A` + 原因；`report` 模式为 host-only N/A。
+- 未在本次范围内：`droidloom-61/64/66/67-upgrade.sh`、`droidloom-cell-override.sh` 等 **droidloom cell 内**
+  升级/切换脚本（Android/容器面，无 Linux 面板）；若后续纳入统一收尾，需在 droidloom cell 内单独处理熄屏。
+- 状态：host selftest 全绿（t134 自测、rotation-check 自测）；真机未上机。

@@ -501,8 +501,8 @@ selftest() {
 # ---------- 入口 -------------------------------------------------------------
 case "${1:-}" in
 	--help|-h) usage; exit 0 ;;
-	--check)   [ $# -ge 2 ] || die_usage "--check 需要 <读数目录>"; check_dir "$2"; exit $? ;;
-	--selftest) selftest; exit $? ;;
+	--check)   [ $# -ge 2 ] || die_usage "--check 需要 <读数目录>"; echo "screen_teardown=N/A (host-only readout checker: 不连设备/无 Linux 面板)"; check_dir "$2"; exit $? ;;
+	--selftest) echo "screen_teardown=N/A (host-only selftest: 无 Linux 面板)"; selftest; exit $? ;;
 	--template) [ $# -ge 2 ] || die_usage "--template 需要 <目录>"; shift; write_template "$@"; exit $? ;;
 	*) die_usage "未知参数：${1:-<空>}" ;;
 esac
