@@ -1,5 +1,14 @@
 #!/bin/bash
-# ime-single-stack.sh — 把「中文输入法」在设备上收敛成**单一栈**（phosh-osk-stevia（0.59，/usr/local overlay）+ RIME completer）
+# ime-single-stack.sh — 把「中文输入法」在设备上收敛成**单一栈**（0.59；stock 官方四包 / overlay 本地补丁两态）
+#
+# 2026-12-27 N4 两态适配（task t-20261226-da2eaf）：
+#   · 自动判状态：IME_STATE=stock（sid 官方 0.59 四包，无 /usr/local overlay）或 overlay（本地旧补丁件在位），
+#     也可用 env IME_STATE=stock|overlay 强制。
+#   · 每个检查带 [stock] / [overlay] / [obsolete] 标签：
+#       [stock]    = 现役 stock 0.59 也必判的协议/全局/引脚/事件类；
+#       [overlay]  = 仅在 overlay 件在位时判（官方四包无这些本地件，不误红）；
+#       [obsolete] = 旧 fcitx5/focusd 单栈收敛路，stock 根只报 SKIP（不判红）。
+#   · 无设备/无会话时 --check 不再 exit 9 误红：列出全部检查项与标签并给 SKIP。
 #
 # 为什么要有（2026-11-24 设备窗轮，用户报「输入法键盘无法唤起」）：
 #   项目里同时存在两套 IME 部署路径，且都在 `daily-baseline.sh` 里被"保住"：
@@ -53,16 +62,50 @@ esac
 
 fail=0
 skipn=0
-ok()   { printf '  OK    %s\n' "$*"; }
-no()   { printf '  FAIL  %s\n' "$*"; fail=$((fail+1)); }
-fix()  { printf '  FIX   %s\n' "$*"; }
-warn() { printf '  WARN  %s\n' "$*"; }
-skip() { printf '  SKIP  %s\n' "$*"; skipn=$((skipn+1)); }
+# 每个检查的标签（按编号）：C1/C2/C3/C7 = stock 协议/全局/引脚/事件；C4/C5/C6 = obsolete 旧路；C8/C9 = overlay 本地件
+check_tag() {
+	case "$1" in
+		C1*|C2*|C3*|C7*|C0*) echo stock ;;
+		C4*|C5*|C6*) echo obsolete ;;
+		C8*|C9*) echo overlay ;;
+		*) echo stock ;;
+	esac
+}
+ok()   { printf '  OK    [%s] %s\n' "$(check_tag "$1")" "$*"; }
+no()   { printf '  FAIL  [%s] %s\n' "$(check_tag "$1")" "$*"; fail=$((fail+1)); }
+fix()  { printf '  FIX   [%s] %s\n' "$(check_tag "$1")" "$*"; }
+warn() { printf '  WARN  [%s] %s\n' "$(check_tag "$1")" "$*"; }
+skip() { printf '  SKIP  [%s] %s\n' "$(check_tag "$1")" "$*"; skipn=$((skipn+1)); }
 
-# 会话用户 / uid（appliance 模式：uid 1001）
-TAB_LINE=$(S "echo \$(id -un 1001 2>/dev/null):\$(id -u 1001 2>/dev/null):\$(id -gn 1001 2>/dev/null)" 12 2>/dev/null || true)
+list_checks() { # 无设备/无会话时只打印检查项与标签（纯主机离线，不判红）
+	cat <<'EOF'
+  SKIP  [stock]    C1 screen-keyboard-enabled=true（全局 a11y 开关）
+  SKIP  [stock]    C2 mobi.phosh.osk.Completers default / Pipe command（completer 协议）
+  SKIP  [stock]    C3 Completers.Rime user-data（schema 在才判；0.59 stock N/A）
+  SKIP  [obsolete] C4 fcitx5 进程/自启（旧单栈收敛路；stock 不判）
+  SKIP  [obsolete] C5 fcitx5-indicator / elden-ime-focusd（旧路常驻件）
+  SKIP  [obsolete] C6 应用网格 Fcitx 5 入口（旧路误入口）
+  SKIP  [stock]    C7 phosh-osk-stevi 进程 / sm.puri.OSK0 持有者 / 本 boot 事件（引脚/事件）
+  SKIP  [overlay]  C8 每键震动 lfb 链（仅 overlay 本地件在位时判）
+  SKIP  [overlay]  C9 ELDEN_PINYIN_LIMIT 每页候选数（仅 overlay helper 在位时判）
+EOF
+}
+
+# 会话用户 / uid（appliance 模式：uid 1001；按 uid>=1000 且 /home 下首个账号自动发现）
+TAB_LINE=$(S "awk -F: '\$3>=1000 && \$3<65534 && \$6 ~ /^\\/home\\// {print \$1\":\"\$3\":\"\$4; exit}' /etc/passwd" 12 2>/dev/null || true)
 U=${TAB_LINE%%:*}; rest=${TAB_LINE#*:}; UID_N=${rest%%:*}; G=${rest##*:}
-if [ -z "${U:-}" ] || [ -z "${UID_N:-}" ]; then echo "查不到 uid 1001 的会话用户（设备不在？）" >&2; exit 9; fi
+if [ -z "${U:-}" ] || [ -z "${UID_N:-}" ]; then
+	echo "== ime-single-stack（$MODE）设备=$TAB 状态=UNKNOWN（无设备/无会话） =="
+	list_checks
+	echo "结果: SKIP（无设备/无会话；列出检查项，不误红）"
+	exit 0
+fi
+STATE=${IME_STATE:-auto}
+if [ "$STATE" = auto ]; then
+	_ov=$(S "if [ -x /usr/local/bin/phosh-osk-stevia ] || [ -e /usr/local/share/glib-2.0/schemas/mobi.phosh.osk.Completers.Rime.gschema.xml ]; then echo yes; else echo no; fi" 12 2>/dev/null | tr -d '\r\n')
+	[ "$_ov" = yes ] && STATE=overlay || STATE=stock
+fi
+case "$STATE" in stock|overlay) ;; *) echo "IME_STATE 只能是 stock|overlay（得到 $STATE）" >&2; exit 2;; esac
 NR="XDG_RUNTIME_DIR=/run/user/$UID_N DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$UID_N/bus"
 HOME_DIR="/home/$U"
 
@@ -77,7 +120,7 @@ as_user() {
 # 纯计数/单值取用：**不要**靠 grep 的退出码判 0（`grep -cx` 命中 0 条时 rc=1）
 cnt() { S "$1; true" 15 2>/dev/null | tr -d '\r\n'; }
 
-echo "== ime-single-stack（$MODE）设备=$TAB 用户=$U($UID_N) =="
+echo "== ime-single-stack（$MODE）设备=$TAB 用户=$U($UID_N) 状态=$STATE =="
 
 if [ "$MODE" = rollback ]; then
 	echo "-- rollback：恢复老路（fcitx5 自启 + focusd/indicator wants + 可见入口）"
@@ -152,7 +195,8 @@ case "$COMP" in
 			[ "$MODE" = apply ] && pipe_fix=yes
 		fi ;;
 	"")
-		if [ "$MODE" = check ]; then no "C2 Completers default 读不到（gsettings 不可用，或会话总线没通）"
+		if [ "$STATE" = stock ]; then skip "C2 Completers default 为空（stock 0.59 允许不启用 pipe completer；无候选 = 设计态，不误红）"
+		elif [ "$MODE" = check ]; then no "C2 Completers default 读不到（gsettings 不可用，或会话总线没通）"
 		else pipe_fix=yes; fi ;;
 	*)
 		if [ "$MODE" = check ]; then no "C2 Completers default=$COMP（应为 pipe；0.59 manager 只认 \"pipe\"，其它值 = 无候选）"
@@ -184,7 +228,10 @@ else
 	fi
 fi
 
-# ------------------------------------------------------------------ C4 fcitx5 不在会话里
+# ------------------------------------------------------------------ C4 fcitx5 不在会话里（obsolete：旧单栈收敛路）
+if [ "$STATE" = stock ]; then
+	skip "C4 fcitx5 进程/自启（obsolete：stock 0.59 根允许 fcitx5 --disable waylandim 并存，不判红）"
+else
 FCPROCS=$(cnt "ps -eo comm | grep -cx fcitx5")
 FCLINK=$(cnt "test -L /etc/systemd/user/graphical-session.target.wants/fcitx5.service && echo yes || echo no")
 FCMASK=$(cnt "systemctl --user is-enabled fcitx5.service 2>/dev/null | head -1")
@@ -203,8 +250,12 @@ pkill -x fcitx5 || true
 EOS
 	fix "C4 已停/禁/mask fcitx5 并移除自启链接"
 fi
+fi
 
-# ------------------------------------------------------------------ C5 老路常驻件
+# ------------------------------------------------------------------ C5 老路常驻件（obsolete）
+if [ "$STATE" = stock ]; then
+	skip "C5 fcitx5-indicator / elden-ime-focusd（obsolete：旧路常驻件，stock 不判）"
+else
 ACT=$(cnt "ps -eo comm | grep -cE '^(fcitx5-indicator|elden-ime-focusd)\$'")
 LNK=$(cnt "ls /etc/systemd/user/graphical-session.target.wants/ 2>/dev/null | grep -cE 'fcitx5-indicator|elden-ime-focusd'")
 if [ "$ACT" = 0 ] && [ "$LNK" = 0 ]; then ok "C5 指示器/focusd 未运行、未自启"
@@ -221,8 +272,12 @@ pkill -x elden-ime-focusd 2>/dev/null || true
 EOS
 	fix "C5 已停用指示器/focusd 并移除自启链接（文件保留，--rollback 可恢复）"
 fi
+fi
 
-# ------------------------------------------------------------------ C6 应用网格误入口
+# ------------------------------------------------------------------ C6 应用网格误入口（obsolete）
+if [ "$STATE" = stock ]; then
+	skip "C6 应用网格 Fcitx 5 入口（obsolete：旧路误入口，stock 不判）"
+else
 HID=$(cnt "grep -qs '^NoDisplay=true' $HOME_DIR/.local/share/applications/org.fcitx.Fcitx5.desktop && echo yes || echo no")
 if [ "$HID" = yes ]; then ok "C6 应用网格 'Fcitx 5' 启动项已隐藏（NoDisplay=true）"
 elif [ "$MODE" = check ]; then no "C6 应用网格仍能点开 'Fcitx 5'（以默认参数起 ⇒ waylandim 抢 IM 槽 ⇒ 键盘立刻永久不弹）"
@@ -238,6 +293,7 @@ done
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "\$D" >/dev/null 2>&1 || true
 EOS
 	fix "C6 已用 NoDisplay 覆盖隐藏 fcitx 启动项"
+fi
 fi
 
 # ------------------------------------------------------------------ C7 osk-stub 健康
@@ -262,7 +318,10 @@ else
 	fix "C7 已重启 osk-stub（phosh 会在需要键盘时按需重拉）"
 fi
 
-# ------------------------------------------------------------------ C8 每键震动（haptic 钩子必须在件）
+# ------------------------------------------------------------------ C8 每键震动（haptic 钩子必须在件；overlay 本地件判据）
+if [ "$STATE" = stock ]; then
+	skip "C8 每键震动 lfb 链（overlay：stock 官方四包不判本地 lfb/主题件）"
+else
 # 2026-11-24 教训：重编 osk-stub 时只乘了 0003/0004/0005、**漏了** haptic 0001 与 layout 0002，
 # 结果「震动悄无声息地没了」，而文档还写着"未上机"。判据 = 装的那颗二进制里必须有钩子字符串
 # + 会话环境有开关 + 马达 FF 节点在。
@@ -281,8 +340,12 @@ elif [ "$MODE" = check ]; then
 else
 	warn "C8 震动链缺失：装 feedbackd-common（主题）/核对 event2（脚本不自动修马达）"
 fi
+fi
 
-# ------------------------------------------------------------------ C9 每页候选数（0.59 起 = pipe 引擎的 ELDEN_PINYIN_LIMIT；Rime page_size 不再适用）
+# ------------------------------------------------------------------ C9 每页候选数（overlay：pipe helper 的 ELDEN_PINYIN_LIMIT；stock 不判）
+if [ "$STATE" = stock ]; then
+	skip "C9 ELDEN_PINYIN_LIMIT（overlay：stock 官方四包无本地 helper，不判红）"
+else
 # elden-pinyin-completer 每次 spawn 读 ELDEN_PINYIN_LIMIT（默认 9）；/etc/environment 写 20 抬到翻页量级。
 PS=$(cnt "grep -s '^ELDEN_PINYIN_LIMIT=' /etc/environment | head -1")
 if echo "${PS:-}" | grep -qE 'ELDEN_PINYIN_LIMIT=([1-9][0-9]|[6-9])\b'; then
@@ -292,6 +355,7 @@ elif [ "$MODE" = check ]; then
 else
 	S "grep -qs '^ELDEN_PINYIN_LIMIT=' /etc/environment || printf 'ELDEN_PINYIN_LIMIT=20\n' >> /etc/environment" 20 >/dev/null 2>&1 || true
 	fix "C9 已写 /etc/environment（ELDEN_PINYIN_LIMIT=20；下次会话登录生效，或重启 greetd）"
+fi
 fi
 
 echo

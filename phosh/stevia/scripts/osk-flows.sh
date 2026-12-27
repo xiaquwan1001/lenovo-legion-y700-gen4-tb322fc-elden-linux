@@ -19,17 +19,17 @@
 #   phosh/stevia/scripts/osk-flows.sh --selftest                    # 纯离线自检（device-ctl / a11y 全换桩，绝不连设备）
 #
 # 四项判据（逐项细节、判红理由、假绿风险、需人清单 = phosh/archive/20261219-reports-old/osk-flows-20261201.md）：
-#   backspace T55   一次「删除动作」恰好删 1 个字符：靶子里 'abcde' → 'abcd'，第二次删除再 −1，
+#   [stock]    backspace T55   一次「删除动作」恰好删 1 个字符：靶子里 'abcde' → 'abcd'，第二次删除再 −1，
 #                   且正文里不得出现字面 'KEY_BACKSPACE'（stevia#127 那一面）。
 #                   ⚠ 判的是**删除语义**（OSK ⌫ 经 layout/0006 走的就是同一条 delete_surrounding_text）；
 #                   「手指落在 ⌫ 图标上」那一维仍需人（见报告 §T55 边界）。
-#   keypad    T49   数字面板 → 布局菜单 → 出现精确名 `Keypad` → DoAction 点它 → 又回到数字面板。
+#   [overlay]  keypad    T49   数字面板 → 布局菜单 → 出现精确名 `Keypad` → DoAction 点它 → 又回到数字面板（依赖本地 layout 0003/0004）。
 #                   判据 = Stevia 数字键 a11y 节点数 pre(≤基线) → mid(≥1，菜单开着) → post(≥1 且 == mid)。
 #                   注入触摸到不了 OSK ⇒ STEVIA_A11Y≠enabled 时 SKIP（不假装能判）。
-#   completion T58  completion 模式的输入框被**真实点击**（真指针 BTN_LEFT，非 `ydotool click`——
+#   [stock]    completion T58  completion 模式的输入框被**真实点击**（真指针 BTN_LEFT，非 `ydotool click`——
 #                   本机实测它是静默空操作）之后，文本能提交上屏：CLICKS 增加 且 提交文本非空。
 #                   ⚠ **不含真人口述**：那一段仍需人（或 --use-bridge 灌 fixture wav）。
-#   popup     T28   本机**判不了** ⇒ 固定 SKIP 并点名仍需人：可视层要在真会话里独占 IM 座位，
+#   [obsolete] popup     T28   本机**判不了** ⇒ 固定 SKIP 并点名仍需人（旧 phoc popup 路，stock 0.59 无消费方）：可视层要在真会话里独占 IM 座位，
 #                   而 phoc 恒把 IM 中继给 Stevia，停 OSK 会让 gnome-session 判必需组件失败
 #                   （ime/archive/20261219-reports-old/phoc-ime-popup-visible-20261129.md §2.3）。
 #
@@ -123,6 +123,15 @@ USE_BRIDGE=0
 FLOW=""
 
 FLOWS="backspace keypad completion popup"
+# N4 两态标签：stock=官方 0.59 也判的协议/事件；overlay=依赖本地补丁；obsolete=旧路固定 SKIP
+flow_tag() {
+	case "$1" in
+	backspace|completion) echo stock ;;
+	keypad) echo overlay ;;
+	popup) echo obsolete ;;
+	*) echo stock ;;
+	esac
+}
 
 usage() { sed -n '2,/^set -uo pipefail/p' "$SELF" | grep '^#' | sed 's/^# \{0,1\}//'; }
 
@@ -200,7 +209,7 @@ record() { # record <name> <status> <detail>
 	FAIL) NFAIL=$((NFAIL + 1)) ;;
 	SKIP) NSKIP=$((NSKIP + 1)) ;;
 	esac
-	[ "$JSON" = 1 ] || printf '[%s] %-11s %s\n' "$2" "$1" "$3"
+	[ "$JSON" = 1 ] || printf '[%s] %-11s %s [tag=%s]\n' "$2" "$1" "$3" "$(flow_tag "$1")"
 }
 
 json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\000-\037'; }
@@ -1096,7 +1105,7 @@ run_dry() {
 	for f in "$@"; do
 		echo "--- $f"
 		"flow_$f"
-		printf '[dry-run] %-8s %s\n' plan "$(plan_line "$f")"
+		printf '[dry-run] %-8s [%s] %s\n' plan "$(flow_tag "$f")" "$(plan_line "$f")"
 	done
 	echo "== dry-run：$# 项；真跑加 --go。退码 0=无 FAIL（允许 SKIP）/ 1=有 FAIL / 2=用法错 / 3=前置缺失 =="
 	return 0

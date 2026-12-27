@@ -2,6 +2,9 @@
 # ime-candidates-check.sh — 中文候选窗「可出候选」判据的只读体检（2026-11-15 立）
 #
 # 用途：一条命令现查「这一版设备到底满不满足出候选词的三件套」。
+# 2026-12-27 N4 两态：每个 check 带 [stock]/[overlay]/[obsolete] 标签；stock 0.59 根只判
+#   OSK 进程 / GTK_IM_MODULE 遮蔽等全局-引脚-事件项，旧 fcitx5/focusd/profile 项标 [obsolete] 给 SKIP（不误红）。
+#   IME_STATE=stock|overlay 可强制；默认按远端 /usr/local overlay 标记自动判。
 #      判据来源 = PITFALLS #618（GTK_IM_MODULE 遮蔽）/ #619（新 IC 取 Items/0 + 必须 CurrentUI=kimpanel）
 #                / #653（focusd State==0 闸门）/ #660（fcitx5 两条启动路径 / profile 写回）
 #      台账 = TASKS/sessions/2026-11-15-IME候选回归台账.md
@@ -84,6 +87,8 @@ echo "### osk"
 ps -eo comm,args | grep -E 'squeekboard|phosh-osk-stevia|phosh-osk-stub' | grep -v grep
 echo "### im-module"
 ls /usr/lib/*/gtk-3.0/*/immodules/im-fcitx5.so /usr/lib/*/gtk-4.0/*/immodules/libim-fcitx5.so 2>/dev/null
+echo "### ime-state"
+if [ -x /usr/local/bin/phosh-osk-stevia ] || [ -e /usr/local/share/glib-2.0/schemas/mobi.phosh.osk.Completers.Rime.gschema.xml ]; then echo overlay; else echo stock; fi
 EOF
 )
 
@@ -106,23 +111,39 @@ out=$(fetch_remote) || {
 # （2026-11-15 实测：im-module 段被吞掉 gtk-3.0 那行 → 误报 FAIL=1）。改用 awk 精确到 EOF。
 sec() { printf '%s\n' "$out" | awk -v s="### $1" '$0==s{f=1;next} /^### /{f=0} f'; }
 
-fails=0; passes=0; defers=0
+STATE=${IME_STATE:-$(sec ime-state | head -1)}
+case "$STATE" in overlay|stock) ;; *) STATE=stock ;; esac
+echo "状态: $STATE（stock=镜像官方 0.59 四包；overlay=本地 /usr/local 补丁件在位）"
+fails=0; passes=0; defers=0; skips=0
+tag_of() { case "$1" in
+  *fcitx5*|*focusd*|*kimpanel*|*profile*|*classicui*|*D-Bus*|*systemd*|*im-fcitx5*) echo obsolete ;;
+  *OSK*|*GTK_IM_MODULE*) echo stock ;;
+  *) echo stock ;;
+esac; }
 # 策略（2026-11-21 用户裁决）：`OSK_FIRST=1`（默认）= 优先「虚拟键盘自动弹」，
 # 把「候选窗/kimpanel/waylandim/focusd」这一路需要的项记为 DEFER（延后项），不再计 FAIL。
 # 想按旧口径（候选窗也要求）判就 `OSK_FIRST=0 ime/zh-ime/scripts/ime-candidates-check.sh`。
 OSK_FIRST=${OSK_FIRST:-1}
 chk_defer() { # 在 osk-first 策略下不判 FAIL 的项
-  local name="$1" want="$2" got="$3"
-  if [ "$OSK_FIRST" = 1 ]; then
-    defers=$((defers+1)); [ $QUIET -eq 0 ] && printf 'DEFER %-46s %s（osk-first 策略：中文候选路延后）\n' "$name" "${got:-<空>}"
+  local name="$1" want="$2" got="$3" tag
+  tag=$(tag_of "$name")
+  if [ "$STATE" = stock ] && [ "$tag" = obsolete ]; then
+    skips=$((skips+1)); [ $QUIET -eq 0 ] && printf 'SKIP  [%s] %-46s %s（stock 0.59 不判旧路）\n' "$tag" "$name" "${got:-<空>}"
+  elif [ "$OSK_FIRST" = 1 ]; then
+    defers=$((defers+1)); [ $QUIET -eq 0 ] && printf 'DEFER [%s] %-46s %s（osk-first 策略：中文候选路延后）\n' "$tag" "$name" "${got:-<空>}"
   else
     chk "$name" "$want" "$got"
   fi
 }
 chk() { # name expected actual -> PASS/FAIL
-  local name="$1" want="$2" got="$3"
-  if [ "$want" = "$got" ]; then passes=$((passes+1)); [ $QUIET -eq 0 ] && printf 'PASS  %-46s %s\n' "$name" "$got"
-  else fails=$((fails+1)); printf 'FAIL  %-46s want=%s got=%s\n' "$name" "$want" "${got:-<空>}"; fi
+  local name="$1" want="$2" got="$3" tag
+  tag=$(tag_of "$name")
+  if [ "$STATE" = stock ] && [ "$tag" = obsolete ]; then
+    skips=$((skips+1)); [ $QUIET -eq 0 ] && printf 'SKIP  [%s] %-46s %s（stock 0.59 不判旧路）\n' "$tag" "$name" "${got:-<空>}"
+    return
+  fi
+  if [ "$want" = "$got" ]; then passes=$((passes+1)); [ $QUIET -eq 0 ] && printf 'PASS  [%s] %-46s %s\n' "$tag" "$name" "$got"
+  else fails=$((fails+1)); printf 'FAIL  [%s] %-46s want=%s got=%s\n' "$tag" "$name" "$want" "${got:-<空>}"; fi
 }
 
 # 1. 只有一个 fcitx5 实例，且带 --disable waylandim（否则与 OSK 抢 input-method 槽位）
@@ -171,7 +192,7 @@ chk "im-fcitx5.so（GTK3/4 IM 模块）在位" "2" "$(sec im-module | grep -c 'i
 chk "OSK 进程在跑（phosh-osk-stub / stevia / squeekboard 任一）" "1" "$(sec osk | grep -cE 'phosh-osk-stub|phosh-osk-stevia|squeekboard')"
 
 echo "---"
-echo "汇总: PASS=$passes FAIL=$fails DEFER=$defers  （策略 OSK_FIRST=$OSK_FIRST；判据正文 = PITFALLS #618/#619/#653/#660）"
+echo "汇总: PASS=$passes FAIL=$fails DEFER=$defers SKIP=$skips 状态=$STATE  （策略 OSK_FIRST=$OSK_FIRST；判据正文 = PITFALLS #618/#619/#653/#660）"
 [ "$defers" -gt 0 ] && echo "      DEFER = 2026-11-21 用户裁决「先要键盘能弹、中文组词延后」下暂不判的项；要旧口径用 OSK_FIRST=0 重跑"
 [ $QUIET -eq 0 ] && echo "profile mtime: $(sec profile-mtime)"
 [ "$fails" -eq 0 ] || exit 1

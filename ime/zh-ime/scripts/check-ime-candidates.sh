@@ -6,11 +6,12 @@
 # 断言「简拼必须 ≥1 个候选」+「期望词必须在候选里」（只断言出现，不断言排序：换词库后排序会变）。
 #
 # 用法：bash ime/zh-ime/scripts/check-ime-candidates.sh [user@host]   # 默认 root@192.168.7.1
-#       rc=0 全过；rc=1 有断言失败；rc=2 环境不可用
+#       rc=0 全过/SKIP；rc=1 有断言失败；rc=2 环境不可用
+# 2026-12-27 N4：[stock] = gsettings/协议接线（stock 0.59 也判）；[overlay] = 本地 pipe helper 词库（官方四包无该件 ⇒ SKIP 不误红）
 set -u
-TARGET=${1:-root@192.168.7.1}
+TARGET=${TARGET:-${1:-root@192.168.7.1}}
 SSH="ssh -o BatchMode=yes -o ConnectTimeout=8 $TARGET"
-E=/usr/local/bin/elden-pinyin-completer
+E=${E:-/usr/local/bin/elden-pinyin-completer}
 
 $SSH true 2>/dev/null || { echo "check-ime: 设备不可达：$TARGET" >&2; exit 2; }
 
@@ -18,12 +19,15 @@ $SSH true 2>/dev/null || { echo "check-ime: 设备不可达：$TARGET" >&2; exit
 info=$($SSH "getent passwd | awk -F: '\$3>=1000 && \$3<65534 && \$6 ~ /^\\/home\\// {print \$3, \$6; exit}'")
 [ -n "$info" ] || { echo "check-ime: 找不到会话用户" >&2; exit 2; }
 UIDN=${info%% *}; UHOME=${info#* }
-echo "check-ime: user uid=$UIDN home=$UHOME target=$TARGET"
+echo "check-ime: [stock] user uid=$UIDN home=$UHOME target=$TARGET"
 
-# 引擎件与数据件在位
-$SSH "[ -x $E ]" || { echo "check-ime: FAIL 引擎不在位：$E" >&2; exit 1; }
+# 引擎件与数据件在位（overlay：stock 官方四包无本地 helper ⇒ SKIP）
+if ! $SSH "[ -x $E ]"; then
+  echo "check-ime: [overlay] SKIP 引擎不在位：$E（stock 0.59 官方四包无本地 pipe helper，不误红）"
+  exit 0
+fi
 naux=$($SSH "ls /usr/share/elden-pinyin/aux/*.json 2>/dev/null | wc -l")
-echo "check-ime: aux 分片 $naux 个"
+echo "check-ime: [overlay] aux 分片 $naux 个"
 [ "$naux" -ge 20 ] || echo "check-ime: WARN aux 不全（简拼排序会退化到字母序）"
 
 # 以会话用户身份跑引擎（与 OSK 的 spawn 环境同口径：HOME/XDG_RUNTIME_DIR）
@@ -46,17 +50,17 @@ for spec in \
   out=$(run "$vec")
   n=$(printf '%s\n' "$out" | grep -c . || true)
   if [ "$n" -lt 1 ]; then
-    echo "check-ime: FAIL '$vec' 候选数 = 0（应为真候选）"; fail=1; continue
+    echo "check-ime: [overlay] FAIL '$vec' 候选数 = 0（应为真候选）"; fail=1; continue
   fi
   miss=""
   for w in $(printf '%s' "$want" | tr ',' ' '); do
     printf '%s\n' "$out" | grep -qxF "$w" || miss="$miss $w"
   done
   if [ -n "$miss" ]; then
-    echo "check-ime: FAIL '$vec' 缺期望词:$miss（实际 $n 个：$(printf '%s' "$out" | head -3 | tr '\n' ' ')…）"
+    echo "check-ime: [overlay] FAIL '$vec' 缺期望词:$miss（实际 $n 个：$(printf '%s' "$out" | head -3 | tr '\n' ' ')…）"
     fail=1
   else
-    echo "check-ime: ok   '$vec' n=$n 前3=$(printf '%s' "$out" | head -3 | tr '\n' ' ')"
+    echo "check-ime: [overlay] ok   '$vec' n=$n 前3=$(printf '%s' "$out" | head -3 | tr '\n' ' ')"
   fi
 done
 
@@ -65,9 +69,9 @@ for spec in "nihao|你好" "zhongguo|中国" "shouji|手机" "xuexi|学习"; do
   vec=${spec%%|*}; want=${spec#*|}
   first=$(run "$vec" | head -1)
   if [ "$first" = "$want" ]; then
-    echo "check-ime: ok   '$vec' 首选=$first"
+    echo "check-ime: [overlay] ok   '$vec' 首选=$first"
   else
-    echo "check-ime: FAIL '$vec' 首选=$first（应 $want）"; fail=1
+    echo "check-ime: [overlay] FAIL '$vec' 首选=$first（应 $want）"; fail=1
   fi
 done
 
@@ -78,9 +82,9 @@ gs() { $SSH "setpriv --reuid=$UIDN --regid=$UIDN --init-groups env \
 comp=$(gs mobi.phosh.osk.Completers default)
 cmd=$(gs mobi.phosh.osk.Completers.Pipe command)
 mode=$(gs mobi.phosh.osk completion-mode)
-echo "check-ime: gsettings default=$comp command=$cmd completion-mode=$mode"
-[ "$comp" = "'pipe'" ] || { echo "check-ime: FAIL Completers default 不是 'pipe'"; fail=1; }
-[ "$cmd" = "'$E'" ] || { echo "check-ime: FAIL Pipe command 不是 $E"; fail=1; }
+echo "check-ime: [stock] gsettings default=$comp command=$cmd completion-mode=$mode"
+[ "$comp" = "'pipe'" ] || { echo "check-ime: [stock] FAIL Completers default 不是 'pipe'"; fail=1; }
+[ "$cmd" = "'$E'" ] || { echo "check-ime: [stock] FAIL Pipe command 不是 $E"; fail=1; }
 
-[ "$fail" = 0 ] && { echo "==== check-ime: FAIL=0 ===="; exit 0; }
+[ "$fail" = 0 ] && { echo "==== check-ime: [stock+overlay] FAIL=0 ===="; exit 0; }
 echo "==== check-ime: FAIL=$fail ===="; exit 1

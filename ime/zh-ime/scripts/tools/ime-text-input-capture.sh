@@ -3,7 +3,9 @@
 # zwp_input_method_v2 事件），供「foot 发了 enable/set_cursor_rectangle/disable，键盘侧到底收到什么」这类判定用。
 #
 # 为什么必须在**设备真会话**里跑（而不是本机 vscreen）：
-#   IME 链路 = phoc 0.46.0-1（自编，wlr_text_input_v3 + wlr_input_method_v2 中继）+ phosh + phosh-osk-stevia。
+#   IME 链路 = phoc（wlr_text_input_v3 + wlr_input_method_v2 中继；stock 0.59 官方包或旧 0.46 自编件）+ phosh + phosh-osk-stevia。
+#   2026-12-27 N4 两态：IME_STATE=stock（sid 官方 0.59 四包）/ overlay（/usr/local 本地补丁件在位）；
+#   每个前提检查带 [stock]/[overlay] 标签；会话用户/UID/HOME/OSK comm 不再硬编码个人名，均可 env 覆盖并按 /etc/passwd 自动发现。
 #   headless sway（vscreen）只能证明「客户端真的发、本脚本的正则真打得到行」，证明不了 phoc 有没有中继给键盘。
 #   vscreen 那一段的做法与原始输出见 reports/ime-text-input-capture-20261202.md §②。
 #
@@ -34,17 +36,27 @@
 
 set -u
 
-# ---------------------------------------------------------------- 会话常量（本机唯一真源，勿按设备改）
-S_UID=${S_UID:-1001}
-S_USER=${S_USER:-xuqianhui1001}
-S_HOME=${S_HOME:-/home/xuqianhui1001}
-S_RUNTIME=${S_RUNTIME:-/run/user/1001}
-S_DBUS=${S_DBUS:-unix:path=/run/user/1001/bus}
+# ---------------------------------------------------------------- 会话常量（env 可覆盖；默认自动发现首个 uid>=1000 的 /home 账号）
+_disc_uid=$(getent passwd 2>/dev/null | awk -F: '$3>=1000 && $3<65534 && $6 ~ /^\/home\// {print $3; exit}')
+S_UID=${S_UID:-${_disc_uid:-1001}}
+S_USER=${S_USER:-$(getent passwd "$S_UID" 2>/dev/null | cut -d: -f1)}
+S_HOME=${S_HOME:-$(getent passwd "$S_UID" 2>/dev/null | cut -d: -f6)}
+S_RUNTIME=${S_RUNTIME:-/run/user/$S_UID}
+S_DBUS=${S_DBUS:-unix:path=/run/user/$S_UID/bus}
 S_WAYLAND=${S_WAYLAND:-wayland-0}
 OSK_UNIT=${OSK_UNIT:-mobi.phosh.OSK.service}
 OSK_PAT='[p]hosh-osk-stevi'          # comm 截断到 15 字符 ⇒ 必须 -f 且用字符组防自匹配
+IME_STATE=${IME_STATE:-auto}
+if [ "$IME_STATE" = auto ]; then
+    if [ -x /usr/local/bin/phosh-osk-stevia ] || [ -e /usr/local/share/glib-2.0/schemas/mobi.phosh.osk.Completers.Rime.gschema.xml ]; then
+        IME_STATE=overlay
+    else
+        IME_STATE=stock
+    fi
+fi
 # journald 里**没有** SYSLOG_IDENTIFIER（实测 `journalctl -t phosh-osk-stevi` = No entries），
-# 唯一可用的稳定键是内核给的 `_COMM`，同样被截断到 15 字符 ⇒ 匹配串固定为 phosh-osk-stevi。
+# 唯一可用的稳定键是内核给的 `_COMM`（截断到 15 字符）；默认从当前运行进程名推导，仍可 env 覆盖。
+OSK_IDENT=${OSK_IDENT:-$(ps -eo comm 2>/dev/null | grep -m1 '^phosh-osk-st' || true)}
 OSK_IDENT=${OSK_IDENT:-phosh-osk-stevi}
 
 MODE=dry-run
@@ -141,80 +153,80 @@ check_env() {
     ENV_FAIL=0
     hr; say "① 前提检查（只读）"; hr
 
-    if [ "$(id -u)" = 0 ]; then say "  [ok]   root: 可 setpriv 到 uid $S_UID、可读 system journal"
-    else say "  [FAIL] 不是 root（setpriv/日志都要 root）"; ENV_FAIL=1; fi
+    if [ "$(id -u)" = 0 ]; then say "  [ok]   [stock] root: 可 setpriv 到 uid $S_UID、可读 system journal"
+    else say "  [FAIL] [stock] 不是 root（setpriv/日志都要 root）"; ENV_FAIL=1; fi
     if command -v setpriv >/dev/null 2>&1; then
-        say "  [ok]   setpriv: $(command -v setpriv)"
+        say "  [ok]   [stock] setpriv: $(command -v setpriv)"
     else
-        say "  [FAIL] 缺 setpriv（util-linux）"; ENV_FAIL=1
+        say "  [FAIL] [stock] 缺 setpriv（util-linux）"; ENV_FAIL=1
     fi
 
-    if [ -S "$S_RUNTIME/$S_WAYLAND" ]; then say "  [ok]   wayland socket: $S_RUNTIME/$S_WAYLAND"
-    else say "  [FAIL] 无 $S_RUNTIME/$S_WAYLAND（会话没跑？）"; ENV_FAIL=1; fi
-    if [ -S "$S_RUNTIME/bus" ]; then say "  [ok]   dbus socket: $S_RUNTIME/bus"
-    else say "  [FAIL] 无 $S_RUNTIME/bus"; ENV_FAIL=1; fi
+    if [ -S "$S_RUNTIME/$S_WAYLAND" ]; then say "  [ok]   [stock] wayland socket: $S_RUNTIME/$S_WAYLAND"
+    else say "  [FAIL] [stock] 无 $S_RUNTIME/$S_WAYLAND（会话没跑？）"; ENV_FAIL=1; fi
+    if [ -S "$S_RUNTIME/bus" ]; then say "  [ok]   [stock] dbus socket: $S_RUNTIME/bus"
+    else say "  [FAIL] [stock] 无 $S_RUNTIME/bus"; ENV_FAIL=1; fi
 
     # systemd --user 可达性 + 会话环境（WAYLAND_DISPLAY 是否真在 user manager 里）
     _env=$(asuser systemctl --user show-environment 2>/dev/null)
     if [ -n "$_env" ]; then
-        say "  [ok]   systemd --user 可达（uid $S_UID 的 manager）"
-        say "         WAYLAND_DISPLAY=$(printf '%s\n' "$_env" | sed -n 's/^WAYLAND_DISPLAY=//p')"
-        say "         WAYLAND_DEBUG（现值，必须为空）=「$(printf '%s\n' "$_env" | sed -n 's/^WAYLAND_DEBUG=//p')」"
+        say "  [ok]   [stock] systemd --user 可达（uid $S_UID 的 manager）"
+        say "         [stock] WAYLAND_DISPLAY=$(printf '%s\n' "$_env" | sed -n 's/^WAYLAND_DISPLAY=//p')"
+        say "         [stock] WAYLAND_DEBUG（现值，必须为空）=「$(printf '%s\n' "$_env" | sed -n 's/^WAYLAND_DEBUG=//p')」"
     else
-        say "  [FAIL] systemd --user 不可达（setpriv 环境不对？）"; ENV_FAIL=1
+        say "  [FAIL] [stock] systemd --user 不可达（setpriv 环境不对？）"; ENV_FAIL=1
     fi
 
     # foot（客户端侧主力）+ 关键构建项 +ime
     if asuser foot --version >/dev/null 2>&1; then
         _fv=$(asuser foot --version 2>&1 | head -n1)
-        say "  [ok]   foot: $_fv"
+        say "  [ok]   [stock] foot: $_fv"
         case "$_fv" in
-            *+ime*) say "         [ok] 含 +ime（否则注册表里根本不 bind zwp_text_input_manager_v3）" ;;
-            *) say "         [WARN] 构建里没有 +ime ⇒ 不会发 text-input 请求，本次取证无意义" ;;
+            *+ime*) say "         [stock] [ok] 含 +ime（否则注册表里根本不 bind zwp_text_input_manager_v3）" ;;
+            *) say "         [stock] [WARN] 构建里没有 +ime ⇒ 不会发 text-input 请求，本次取证无意义" ;;
         esac
     else
-        say "  [FAIL] foot 不可用（客户端侧取证无主体）"; ENV_FAIL=1
+        say "  [FAIL] [stock] foot 不可用（客户端侧取证无主体）"; ENV_FAIL=1
     fi
 
     # OSK 现态
     _p=$(osk_pids)
     if [ -n "$_p" ]; then
-        say "  [ok]   OSK 进程 pid=$_p（comm 被截断到 15 字符 ⇒ 必须 pgrep -f）"
-        say "         unit ActiveState=$(unit_prop ActiveState) MainPID=$(unit_prop MainPID)"
-        say "         unit 不是 MainPID 时 = 进程由 gnome-session 直启，restart 后变成 unit 托管（脚本收尾会说明）"
+        say "  [ok]   [stock] OSK 进程 pid=$_p（comm 被截断到 15 字符 ⇒ 必须 pgrep -f）"
+        say "         [stock] unit ActiveState=$(unit_prop ActiveState) MainPID=$(unit_prop MainPID)"
+        say "         [stock] unit 不是 MainPID 时 = 进程由 gnome-session 直启，restart 后变成 unit 托管（脚本收尾会说明）"
     else
-        say "  [WARN] 当前无 OSK 进程（--run 会把它拉起，收尾仍是拉起态，不还原成「无 OSK」）"
+        say "  [WARN] [stock] 当前无 OSK 进程（--run 会把它拉起，收尾仍是拉起态，不还原成「无 OSK」）"
     fi
 
     # journald 侧：本项目实测 `journalctl --user --machine=<u>@.host` 走不通（machine1 未提供），必须 setpriv
     if asuser journalctl --user -b -n0 --no-pager >/dev/null 2>&1; then
-        say "  [ok]   journalctl --user（setpriv 身份）可读"
+        say "  [ok]   [stock] journalctl --user（setpriv 身份）可读"
     else
-        say "  [FAIL] journalctl --user 不可读（OSK 侧日志取不到）"; ENV_FAIL=1
+        say "  [FAIL] [stock] journalctl --user 不可读（OSK 侧日志取不到）"; ENV_FAIL=1
     fi
 
     # phoc 侧：只读 journal；G_MESSAGES_DEBUG 是否已含文本输入相关域（不含 ⇒ 拿不到 g_debug 细节）
     _ph=$(phoc_pid)
     if [ -n "$_ph" ]; then
-        say "  [ok]   phoc pid=$_ph（只读；本脚本绝不重启它）"
+        say "  [ok]   [stock] phoc pid=$_ph（只读；本脚本绝不重启它）"
         _gmd=$(tr '\0' '\n' < "/proc/$_ph/environ" 2>/dev/null | sed -n 's/^G_MESSAGES_DEBUG=//p')
-        say "         phoc G_MESSAGES_DEBUG=「${_gmd}」（未含 phoc/text-input 域 ⇒ phoc 侧只能取已有日志 + global 行）"
+        say "         [stock] phoc G_MESSAGES_DEBUG=「${_gmd}」（未含 phoc/text-input 域 ⇒ phoc 侧只能取已有日志 + global 行）"
     else
-        say "  [WARN] 找不到 phoc 进程（按 uid $S_UID 过滤 comm=phoc）"
+        say "  [WARN] [stock] 找不到 phoc 进程（按 uid $S_UID 过滤 comm=phoc）"
     fi
 
     # 键盘显示策略（决定「OSK 会不会被 phosh 叫出来」）
     _ign=$(asuser gsettings get mobi.phosh.osk ignore-hw-keyboards 2>/dev/null)
     _act=$(asuser gsettings get mobi.phosh.osk ignore-activation 2>/dev/null)
     say "  gsettings mobi.phosh.osk（**以 uid $S_UID 读**，root 读会得到 schema 默认值）："
-    say "         ignore-hw-keyboards = ${_ign:-<读不到>}"
-    say "         ignore-activation  = ${_act:-<读不到>}"
+    say "         [stock] ignore-hw-keyboards = ${_ign:-<读不到>}"
+    say "         [stock] ignore-activation  = ${_act:-<读不到>}"
     _kbd=$(grep -il -e keyboard -e 键盘 /sys/class/input/event*/device/name 2>/dev/null | head -n5)
     if [ -n "$_kbd" ]; then
-        say "         [WARN] 检测到硬件键盘设备（ignore-hw-keyboards=true 时 phosh 不弹 OSK ⇒ OSK 侧可能只有 disable）："
-        for f in $_kbd; do say "                $(cat "$f" 2>/dev/null)"; done
+        say "         [stock] [WARN] 检测到硬件键盘设备（ignore-hw-keyboards=true 时 phosh 不弹 OSK ⇒ OSK 侧可能只有 disable）："
+        for f in $_kbd; do say "         [stock]        $(cat "$f" 2>/dev/null)"; done
     else
-        say "         未检测到硬件键盘设备（OSK 侧应能被叫出来）"
+        say "         [stock] 未检测到硬件键盘设备（OSK 侧应能被叫出来）"
     fi
 
     # GTK4 阳性对照候选
@@ -224,15 +236,15 @@ check_env() {
             if asuser sh -c "command -v $c" >/dev/null 2>&1; then GTK4_CMD=$c; break; fi
         done
         if [ -n "$GTK4_CMD" ]; then
-            say "  [ok]   GTK4 阳性对照候选: $GTK4_CMD"
+            say "  [ok]   [stock] GTK4 阳性对照候选: $GTK4_CMD"
             case "$GTK4_CMD" in
                 gnome-text-editor|nautilus|gcr-viewer-gtk4)
                     if pgrep -f "[g]nome-text-editor" >/dev/null 2>&1; then
-                        say "         [WARN] 该应用已在跑（单实例）⇒ 新调用不开新进程，WAYLAND_DEBUG 抓不到东西"
+                        say "         [stock] [WARN] 该应用已在跑（单实例）⇒ 新调用不开新进程，WAYLAND_DEBUG 抓不到东西"
                     fi ;;
             esac
         else
-            say "  [WARN] 未找到 GTK4 客户端（跳过阳性对照；foot 仍可自证）"
+            say "  [WARN] [stock] 未找到 GTK4 客户端（跳过阳性对照；foot 仍可自证）"
         fi
     else
         say "  --no-gtk4: 跳过 GTK4 阳性对照"
@@ -279,7 +291,7 @@ print_plan() {
     say "  自证: show-environment 里 WAYLAND_DEBUG 已消失 + OSK 新 pid 画得出来"
     say ""
     say "[阶段 5] 抽行 + SUMMARY：把 client 发的 set_cursor_rectangle 与 OSK 收到的 set_cursor_rectangle 按"
-    say "         同一时间轴并排对齐（客户端 t+ 用实测尺度归一，OSK 侧 = journald epoch），打到 stdout。"
+    say "         [stock] 同一时间轴并排对齐（客户端 t+ 用实测尺度归一，OSK 侧 = journald epoch），打到 stdout。"
     say ""
     hr
     say "③ --run 时用户要按的动作（窗口都在 :0，脚本会先提示）"
@@ -301,9 +313,9 @@ restore_osk() {
     hr; say "④ 恢复 OSK（unset WAYLAND_DEBUG + 按 unit 重启）"; hr
     asuser systemctl --user unset-environment WAYLAND_DEBUG 2>/dev/null
     if asuser systemctl --user show-environment 2>/dev/null | grep -q '^WAYLAND_DEBUG='; then
-        say "  [FAIL] WAYLAND_DEBUG 仍在 user manager 环境里 —— 手工：systemctl --user unset-environment WAYLAND_DEBUG"
+        say "  [FAIL] [stock] WAYLAND_DEBUG 仍在 user manager 环境里 —— 手工：systemctl --user unset-environment WAYLAND_DEBUG"
     else
-        say "  [ok]   WAYLAND_DEBUG 已从 user manager 环境移除"
+        say "  [ok]   [stock] WAYLAND_DEBUG 已从 user manager 环境移除"
     fi
     osk_stop_and_wait || true
     asuser systemctl --user start "$OSK_UNIT" >/dev/null 2>&1
@@ -314,11 +326,11 @@ restore_osk() {
     done
     _np=$(osk_pids)
     if [ -n "$_np" ]; then
-        say "  [ok]   OSK 已回原状（pid $_np；由 $OSK_UNIT 托管）"
-        say "         若键盘画不出/按不动（PITFALLS #595 那类），再跑一次:"
-        say "         setpriv --reuid=$S_UID --regid=$S_UID --init-groups env HOME=$S_HOME XDG_RUNTIME_DIR=$S_RUNTIME DBUS_SESSION_BUS_ADDRESS=$S_DBUS systemctl --user restart $OSK_UNIT"
+        say "  [ok]   [stock] OSK 已回原状（pid $_np；由 $OSK_UNIT 托管）"
+        say "         [stock] 若键盘画不出/按不动（PITFALLS #595 那类），再跑一次:"
+        say "         [stock] setpriv --reuid=$S_UID --regid=$S_UID --init-groups env HOME=$S_HOME XDG_RUNTIME_DIR=$S_RUNTIME DBUS_SESSION_BUS_ADDRESS=$S_DBUS systemctl --user restart $OSK_UNIT"
     else
-        say "  [FAIL] OSK 没起来 —— 手工救：systemctl --user restart $OSK_UNIT（见上完整命令）"
+        say "  [FAIL] [stock] OSK 没起来 —— 手工救：systemctl --user restart $OSK_UNIT（见上完整命令）"
     fi
     hr
 }
@@ -412,8 +424,8 @@ do_run() {
     OSK_SIDE=0
     if [ "$INSTRUMENT_OSK" != 1 ]; then
         say "  [skip] 默认不触碰 OSK：本机 OSK 由 gnome-session（sm.puri.OSK0）启动，systemd unit"
-        say "         是第二条路径，撞名会引发重启风暴并让整个会话重启（PITFALLS #818）。"
-        say "         要 OSK 侧日志：--instrument-osk（后果自负）。"
+        say "         [stock] 是第二条路径，撞名会引发重启风暴并让整个会话重启（PITFALLS #818）。"
+        say "         [stock] 要 OSK 侧日志：--instrument-osk（后果自负）。"
     else
     OSK_TOUCHED=1
     asuser systemctl --user set-environment WAYLAND_DEBUG=1 || die "set-environment 失败"
@@ -465,7 +477,7 @@ do_run() {
     asuser journalctl --user _COMM="$OSK_IDENT" --since "@$T_OSK" --output=short-unix --no-pager >"$OL" 2>&1
     say "  OSK journal: $(wc -l <"$OL") 行"
     if grep -qi suppressed "$OL"; then
-        say "  [WARN] journald 有 Suppressed 提示（限流丢行），OSK 侧可能缺行"
+        say "  [WARN] [stock] journald 有 Suppressed 提示（限流丢行），OSK 侧可能缺行"
     fi
     _ph=$(phoc_pid)
     {
@@ -535,7 +547,7 @@ write_summary() {
         echo "- 窗口: epoch $T0_WALL .. $(wall_now)（UTC $(date -u -d "@$T0_WALL" '+%F %T' 2>/dev/null || echo "$T0_WALL")）"
         echo "- 客户端: foot 1.21.0 +ime（\`foot --version\`）${GTK4_CMD:+；GTK4 对照 = $GTK4_CMD}"
         echo "- 合成器: phoc pid $(phoc_pid)（本脚本未重启它）"
-        echo "- 键盘: $OSK_UNIT / $(asuser sh -c 'command -v phosh-osk-stevia' 2>/dev/null || echo /usr/local/bin/phosh-osk-stevia)"
+        echo "- 键盘[$IME_STATE]: $OSK_UNIT / $(asuser sh -c 'command -v phosh-osk-stevia' 2>/dev/null || echo /usr/bin/phosh-osk-stevia)"
         echo
         echo '## 1. 计数（一眼判「发没发 / 收没收到」）'
         echo
