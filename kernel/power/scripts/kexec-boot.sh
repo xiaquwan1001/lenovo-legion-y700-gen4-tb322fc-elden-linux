@@ -25,7 +25,7 @@ SSH="timeout -k 2 120 ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o Connec
 -o ServerAliveInterval=5 -o ServerAliveCountMax=2 -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $TAB"
 
 # --- device lock (serialize across concurrent agents; see device/scripts/device-lock.sh) ---
-. "$(dirname "$0")/lib-device-lock.sh"
+. "$ROOT/device/scripts/lib-device-lock.sh"
 device_lock_acquire
 
 IMAGE=$KDIR/arch/arm64/boot/Image
@@ -103,7 +103,7 @@ timeout -k 2 30 $SSH "sync; kexec -e" || true
 echo "[kexec] waiting for the device to come back..."
 # 2026-11-05：lib-wait 的换代判据（boot_id 变）= 「新内核真的起来了」；旧实现只要 ssh 一答
 # 就退出，而 kexec -e 生效前那一瞬旧内核还在答（假成功）。180 s 预算与旧版相当。
-. "$(dirname "$0")/lib-wait.sh"
+. "$ROOT/device/scripts/lib-wait.sh"
 if wait_reboot wa_ssh_alive 180; then
 	timeout 8 ssh -o StrictHostKeyChecking=no -o ConnectTimeout=5 "$TAB" 'uname -r' 2>/dev/null || true
 	exit 0
