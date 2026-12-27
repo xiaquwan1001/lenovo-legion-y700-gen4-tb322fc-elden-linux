@@ -1,0 +1,17 @@
+$ QEMU_LD_PREFIX=/home/xuqianhui/y700-elden/device/out/sysroot-sid-arm64 G_DEBUG=gc-friendly,fatal-warnings ... qemu-aarch64 /tmp/svbuild/_f2/tests/test-osk-split-layout
+TAP version 14
+# random seed: R02S4ed5f071a3e0134dfc46cec64af98f62
+1..6
+# Start of pos tests
+# Start of osk-split-layout tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /pos/osk-split-layout/geometry
+ok 2 /pos/osk-split-layout/spring
+ok 3 /pos/osk-split-layout/spacer-not-pressable
+**
+pos-osk-widget:ERROR:../../stevia-followup-b/tests/test-osk-split-layout.c:234:test_split_layout_locate_key_out_of_bounds: 'pos_osk_widget_locate_key (widget, 0.5 * key_width, off_y - 1)' should be NULL
+not ok /pos/osk-split-layout/locate-key-out-of-bounds - pos-osk-widget:ERROR:../../stevia-followup-b/tests/test-osk-split-layout.c:234:test_split_layout_locate_key_out_of_bounds: 'pos_osk_widget_locate_key (widget, 0.5 * key_width, off_y - 1)' should be NULL
+Bail out!
+qemu: uncaught target signal 6 (Aborted) - core dumped
+Aborted (core dumped)
+rc=134

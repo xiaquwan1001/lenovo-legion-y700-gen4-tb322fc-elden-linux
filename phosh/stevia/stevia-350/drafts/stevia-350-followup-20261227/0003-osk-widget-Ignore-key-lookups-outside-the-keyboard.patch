@@ -1,0 +1,171 @@
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 27 Dec 2026 19:00:00 +0800
+Subject: [PATCH] osk-widget: Ignore key lookups outside the keyboard
+
+A pointer or touch sequence can move above or below the keyboard while
+grabbed. locate_key() then computed a negative or out of range row and
+either hit its assertion or, for points just above the keyboard, mapped
+to the first row because of the int truncation. Check y against the
+layer's vertical bounds and return NULL for anything outside. Also check
+the row against the layer's row count (not the layout's maximum) so
+layers with fewer rows don't index empty rows.
+
+button_release_event() asserted when the release landed on a spacer or
+outside the keyboard. Cancel the press instead of logging a critical and
+leaving the key in the pressed state.
+
+Make the existing spacer test set the key height it assumes and add tests
+for out of bounds lookups and a release on the spring.
+
+Assisted-by: pi coding agent (LLM)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+diff --git a/src/pos-osk-widget.c b/src/pos-osk-widget.c
+index f4dd8ad..43dc658 100644
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -963,8 +963,14 @@ pos_osk_widget_locate_key (PosOskWidget *self, double x, double y)
+ 
+   pos_x = x - layer->offset_x;
+ 
++  /* A finger or pointer can leave the keyboard while grabbed, ignore points
++     above or below the keyboard instead of looking up a bogus row */
++  if (y < off_y)
++    return NULL;
++
+   row_num = (int)((y - off_y) / layer->key_height);
+-  g_return_val_if_fail (row_num < self->layout.n_rows, NULL);
++  if (row_num >= (int) layer->n_rows)
++    return NULL;
+ 
+   row = pos_osk_widget_get_row (self, row_num);
+   pos_x -= row->offset_x * layer->key_width;
+@@ -1119,6 +1125,9 @@ pos_osk_widget_key_release_action (PosOskWidget *self, PosOskKey *key)
+ }
+ 
+ 
++static void pos_osk_widget_cancel_press (PosOskWidget *self);
++
++
+ static gboolean
+ pos_osk_widget_button_release_event (GtkWidget *widget, GdkEventButton *event)
+ {
+@@ -1139,7 +1148,11 @@ pos_osk_widget_button_release_event (GtkWidget *widget, GdkEventButton *event)
+     return GDK_EVENT_PROPAGATE;
+ 
+   key = pos_osk_widget_locate_key (self, event->x, event->y);
+-  g_return_val_if_fail (key != NULL, GDK_EVENT_PROPAGATE);
++  /* The release can land on a spacer or outside the keyboard: cancel the press */
++  if (key == NULL) {
++    pos_osk_widget_cancel_press (self);
++    return GDK_EVENT_PROPAGATE;
++  }
+ 
+   pos_osk_widget_key_release_action (self, key);
+ 
+diff --git a/tests/test-osk-split-layout.c b/tests/test-osk-split-layout.c
+index 5348e71..0760f8d 100644
+--- a/tests/test-osk-split-layout.c
++++ b/tests/test-osk-split-layout.c
+@@ -187,6 +187,7 @@ test_split_layout_spacer_not_pressable (void)
+   PosOskKey *key = NULL;
+ 
+   widget = create_widget_for_layout ("us-split", "us");
++  pos_osk_widget_set_key_height (widget, SURFACE_HEIGHT / 4);
+   allocate_osk (widget, SURFACE_WIDTH, SURFACE_HEIGHT);
+   pos_osk_widget_set_layer (widget, POS_OSK_WIDGET_LAYER_NORMAL);
+ 
+@@ -211,6 +212,82 @@ test_split_layout_spacer_not_pressable (void)
+ }
+ 
+ 
++static void
++test_split_layout_locate_key_out_of_bounds (void)
++{
++  g_autoptr (PosOskWidget) widget = NULL;
++  PosOskWidgetKeyboardLayer *layer;
++  PosOskKey *key = NULL;
++  double key_width = SURFACE_WIDTH / SPLIT_LAYOUT_WIDTH;
++  double key_height;
++  double off_y;
++
++  widget = create_widget_for_layout ("us-split", "us");
++  allocate_osk (widget, SURFACE_WIDTH, SURFACE_HEIGHT);
++  pos_osk_widget_set_layer (widget, POS_OSK_WIDGET_LAYER_NORMAL);
++
++  layer = pos_osk_widget_get_current_layer (widget);
++  key_height = layer->key_height;
++  off_y = SURFACE_HEIGHT - (layer->n_rows * layer->key_height);
++
++  /* A point just above the keyboard isn't a key either */
++  g_assert_null (pos_osk_widget_locate_key (widget, 0.5 * key_width, off_y - 1));
++
++  /* A point more than a key height above the keyboard yields a negative row */
++  g_assert_null (pos_osk_widget_locate_key (widget, 0.5 * key_width,
++                                            off_y - key_height - 1));
++
++  /* A point below the keyboard is out of bounds, not a critical */
++  g_assert_null (pos_osk_widget_locate_key (widget, 0.5 * key_width,
++                                            SURFACE_HEIGHT + 1));
++
++  /* Keys at the edge still locate */
++  key = pos_osk_widget_locate_key (widget, 0.5 * key_width, off_y + 0.5 * key_height);
++  g_assert_nonnull (key);
++  g_assert_cmpstr (pos_osk_key_get_symbol (key), ==, "q");
++
++  key = pos_osk_widget_locate_key (widget, 16.5 * key_width, off_y + 0.5 * key_height);
++  g_assert_nonnull (key);
++  g_assert_cmpstr (pos_osk_key_get_symbol (key), ==, "p");
++}
++
++
++static void
++test_split_layout_button_release_on_spacer (void)
++{
++  g_autoptr (PosOskWidget) widget = NULL;
++  PosOskWidgetKeyboardLayer *layer;
++  double key_width = SURFACE_WIDTH / SPLIT_LAYOUT_WIDTH;
++  double key_height;
++  double off_y;
++  GdkEventButton event = { 0 };
++
++  widget = create_widget_for_layout ("us-split", "us");
++  allocate_osk (widget, SURFACE_WIDTH, SURFACE_HEIGHT);
++  pos_osk_widget_set_layer (widget, POS_OSK_WIDGET_LAYER_NORMAL);
++
++  layer = pos_osk_widget_get_current_layer (widget);
++  key_height = layer->key_height;
++  off_y = SURFACE_HEIGHT - (layer->n_rows * layer->key_height);
++
++  /* Press a key ... */
++  event.type = GDK_BUTTON_PRESS;
++  event.button = 1;
++  event.x = 0.5 * key_width;
++  event.y = off_y + 0.5 * key_height;
++  g_assert_cmpint (pos_osk_widget_button_press_event (GTK_WIDGET (widget), &event),
++                   ==, GDK_EVENT_STOP);
++  g_assert_nonnull (widget->current);
++
++  /* ... and release on the spring without a motion event in between */
++  event.type = GDK_BUTTON_RELEASE;
++  event.x = 8.5 * key_width;
++  g_assert_cmpint (pos_osk_widget_button_release_event (GTK_WIDGET (widget), &event),
++                   ==, GDK_EVENT_PROPAGATE);
++  g_assert_null (widget->current);
++}
++
++
+ static GPtrArray *
+ collect_layer_symbols (PosOskWidget *widget, PosOskWidgetLayer layer)
+ {
+@@ -295,6 +372,10 @@ main (int argc, char *argv[])
+   g_test_add_func ("/pos/osk-split-layout/spring", test_split_layout_spring);
+   g_test_add_func ("/pos/osk-split-layout/spacer-not-pressable",
+                    test_split_layout_spacer_not_pressable);
++  g_test_add_func ("/pos/osk-split-layout/locate-key-out-of-bounds",
++                   test_split_layout_locate_key_out_of_bounds);
++  g_test_add_func ("/pos/osk-split-layout/button-release-on-spacer",
++                   test_split_layout_button_release_on_spacer);
+   g_test_add_func ("/pos/osk-split-layout/same-keys", test_split_layout_has_same_keys);
+ 
+   ret = g_test_run ();

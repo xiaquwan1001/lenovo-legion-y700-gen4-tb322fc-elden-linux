@@ -1,0 +1,18 @@
+$ QEMU_LD_PREFIX=/home/xuqianhui/y700-elden/device/out/sysroot-sid-arm64 G_DEBUG=gc-friendly,fatal-warnings ... qemu-aarch64 /tmp/svbuild/_f2/tests/test-osk-widget
+TAP version 14
+# random seed: R02S1c956f6dc8f67c99e5a343e5f5f1692d
+1..5
+# Start of pos tests
+# Start of osk-widget tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /pos/osk-widget/switch_layer
+WARNING: Glycin running without sandbox. Bubblewrap (bwrap) doesn't work in the environment.
+ok 2 /pos/osk-widget/char_popup_slide_select
+# slow test /pos/osk-widget/char_popup_slide_select executed in 1.08 secs
+ok 3 /pos/osk-widget/char_popup_lift_on_key
+# slow test /pos/osk-widget/char_popup_lift_on_key executed in 0.58 secs
+not ok /pos/osk-widget/long_press_spacer - pos-osk-key-FATAL-CRITICAL: pos_osk_key_get_label: assertion 'POS_IS_OSK_KEY (self)' failed
+Bail out!
+qemu: uncaught target signal 6 (Aborted) - core dumped
+Aborted (core dumped)
+rc=134

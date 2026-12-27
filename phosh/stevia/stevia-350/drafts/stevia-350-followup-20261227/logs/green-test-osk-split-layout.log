@@ -1,0 +1,16 @@
+$ QEMU_LD_PREFIX=/home/xuqianhui/y700-elden/device/out/sysroot-sid-arm64 G_DEBUG=gc-friendly,fatal-warnings ... qemu-aarch64 /tmp/svbuild/_f2/tests/test-osk-split-layout
+TAP version 14
+# random seed: R02S7f4c275a2915dd63265a14d16dc7be20
+1..6
+# Start of pos tests
+# Start of osk-split-layout tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+ok 1 /pos/osk-split-layout/geometry
+ok 2 /pos/osk-split-layout/spring
+ok 3 /pos/osk-split-layout/spacer-not-pressable
+ok 4 /pos/osk-split-layout/locate-key-out-of-bounds
+ok 5 /pos/osk-split-layout/button-release-on-spacer
+ok 6 /pos/osk-split-layout/same-keys
+# End of osk-split-layout tests
+# End of pos tests
+rc=0

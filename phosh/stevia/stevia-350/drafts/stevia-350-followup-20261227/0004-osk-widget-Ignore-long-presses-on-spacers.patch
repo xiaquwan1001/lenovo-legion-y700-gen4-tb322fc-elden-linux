@@ -1,0 +1,131 @@
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Sun, 27 Dec 2026 19:00:00 +0800
+Subject: [PATCH] osk-widget: Ignore long presses on spacers
+
+The long press gesture is attached to the widget, not to individual keys,
+so holding a (central) spacer still triggers on_long_pressed(). locate_key()
+returns NULL for spacers and the subsequent key getters each log a
+POS_IS_OSK_KEY critical assertion.
+
+Return early when no key is located. Add a host test that long presses
+the us-split spring and checks that a real key still opens its popup.
+
+Assisted-by: pi coding agent (LLM)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+diff --git a/src/pos-osk-widget.c b/src/pos-osk-widget.c
+index f4dd8ad..5e903db 100644
+--- a/src/pos-osk-widget.c
++++ b/src/pos-osk-widget.c
+@@ -1284,6 +1284,10 @@ on_long_pressed (GtkGestureLongPress *gesture, double x, double y, gpointer user
+   GStrv symbols = NULL;
+   GdkRectangle rect = { 0 };
+ 
++  /* Spacers (and anything else that isn't pressable) can't be long pressed */
++  if (key == NULL)
++    return;
++
+   g_debug ("Long press '%s'", pos_osk_key_get_label (key) ?: pos_osk_key_get_symbol (key));
+ 
+   if (g_strcmp0 (pos_osk_key_get_symbol (key), POS_OSK_SYMBOL_SPACE) == 0) {
+diff --git a/tests/test-osk-widget.c b/tests/test-osk-widget.c
+index a3b3a84..1c07a18 100644
+--- a/tests/test-osk-widget.c
++++ b/tests/test-osk-widget.c
+@@ -244,7 +244,8 @@ slide_open_popup (SlideFixture *f, const char *symbol, double *kx, double *ky)
+ 
+ 
+ static void
+-slide_fixture_setup (SlideFixture *f, gconstpointer unused)
++slide_fixture_init (SlideFixture *f, const char *name, const char *layout_id,
++                     const char *display_name, const char *layout)
+ {
+   g_autoptr (GError) err = NULL;
+ 
+@@ -254,7 +255,8 @@ slide_fixture_setup (SlideFixture *f, gconstpointer unused)
+   f->typed = g_string_new ("");
+   f->win = gtk_window_new (GTK_WINDOW_TOPLEVEL);
+   f->osk = pos_osk_widget_new (PHOSH_OSK_FEATURE_DEFAULT);
+-  g_assert_true (pos_osk_widget_set_layout (f->osk, "us", "us", "English (US)", "us", NULL, &err));
++  g_assert_true (pos_osk_widget_set_layout (f->osk, name, layout_id,
++                                            display_name, layout, NULL, &err));
+   g_assert_no_error (err);
+   pos_osk_widget_set_key_height (f->osk, 48);
+   gtk_widget_set_size_request (GTK_WIDGET (f->osk), 420, 272);
+@@ -266,6 +268,20 @@ slide_fixture_setup (SlideFixture *f, gconstpointer unused)
+ }
+ 
+ 
++static void
++slide_fixture_setup (SlideFixture *f, gconstpointer unused)
++{
++  slide_fixture_init (f, "us", "us", "English (US)", "us");
++}
++
++
++static void
++split_slide_fixture_setup (SlideFixture *f, gconstpointer unused)
++{
++  slide_fixture_init (f, "xkb:us-split", "us", "English (US) (Split)", "us-split");
++}
++
++
+ static void
+ slide_fixture_teardown (SlideFixture *f, gconstpointer unused)
+ {
+@@ -324,6 +340,46 @@ test_char_popup_lift_on_key (SlideFixture *f, gconstpointer unused)
+ }
+ 
+ 
++static void
++test_long_press_spacer (SlideFixture *f, gconstpointer unused)
++{
++  PosOskWidgetKeyboardLayer *layer = pos_osk_widget_get_current_layer (f->osk);
++  PosOskWidgetRow *row = pos_osk_widget_get_row (f->osk, 0);
++  PosOskKey *spring = NULL;
++  const GdkRectangle *box;
++  double kx, ky;
++
++  for (guint k = 0; k < pos_osk_widget_row_get_num_keys (row); k++) {
++    PosOskKey *key = pos_osk_widget_row_get_key (row, k);
++
++    if (pos_osk_key_get_use (key) == POS_OSK_KEY_USE_SPACER &&
++        pos_osk_key_get_expand (key)) {
++      spring = key;
++      break;
++    }
++  }
++  g_assert_nonnull (spring);
++  box = pos_osk_key_get_box (spring);
++  kx = layer->offset_x + box->x + box->width / 2.0;
++  ky = box->y + box->height / 2.0;
++
++  /* Long pressing the spring is a no-op and must not trip any assertions */
++  slide_send (f, GDK_TOUCH_BEGIN, kx, ky);
++  slide_wait (300);
++  slide_send (f, GDK_TOUCH_END, kx, ky);
++  slide_wait (20);
++
++  g_assert_null (f->osk->char_popup);
++  g_assert_cmpstr (f->typed->str, ==, "");
++  g_assert_cmpint (pos_osk_widget_get_mode (f->osk), ==, POS_OSK_WIDGET_MODE_KEYBOARD);
++
++  /* A pressable key can still be long pressed for its symbols */
++  slide_open_popup (f, "e", &kx, &ky);
++  g_assert_nonnull (f->osk->char_popup);
++  slide_send (f, GDK_TOUCH_END, kx, ky);
++}
++
++
+ static void
+ test_spacer_keys (void)
+ {
+@@ -397,6 +453,8 @@ main (int argc, char *argv[])
+               slide_fixture_setup, test_char_popup_slide_select, slide_fixture_teardown);
+   g_test_add ("/pos/osk-widget/char_popup_lift_on_key", SlideFixture, NULL,
+               slide_fixture_setup, test_char_popup_lift_on_key, slide_fixture_teardown);
++  g_test_add ("/pos/osk-widget/long_press_spacer", SlideFixture, NULL,
++              split_slide_fixture_setup, test_long_press_spacer, slide_fixture_teardown);
+   g_test_add_func ("/pos/osk-widget/spacer_keys", test_spacer_keys);
+ 
+   ret = g_test_run ();

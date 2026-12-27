@@ -1,0 +1,30 @@
+ninja: Entering directory `/tmp/svbuild/_f2'
+[1/10] Linking target tests/test-completer-base
+[2/10] Linking target tests/test-completers
+[3/10] Linking target tests/test-clipboard-manager
+[4/10] Linking target tests/test-completer
+[5/10] Linking target tests/test-size-manager
+[6/10] Linking target tests/test-emoji-db
+[7/10] Linking target tests/test-vk-driver
+[8/10] Linking target tests/test-completer-hunspell
+[9/10] Linking target tests/test-input-surface
+[10/10] Linking target tests/test-load-layouts
+ 1/14 phosh-osk-stevia:Validate schema file    OK              0.02s
+ 2/14 phosh-osk-stevia:Validate appstream file OK              0.02s
+ 3/14 phosh-osk-stevia:test-completer          OK              0.03s
+ 4/14 phosh-osk-stevia:test-clipboard-manager  OK              0.05s
+ 5/14 phosh-osk-stevia:test-size-manager       OK              0.04s
+ 6/14 phosh-osk-stevia:test-vk-driver          OK              0.09s
+ 7/14 phosh-osk-stevia:test-completers         OK              0.10s
+ 8/14 phosh-osk-stevia:test-completer-base     OK              0.11s
+ 9/14 phosh-osk-stevia:test-input-surface      OK              0.56s
+10/14 phosh-osk-stevia:test-emoji-db           OK              0.56s
+11/14 phosh-osk-stevia:test-completer-hunspell OK              0.57s
+12/14 phosh-osk-stevia:test-osk-split-layout   OK              0.67s
+13/14 phosh-osk-stevia:test-load-layouts       OK              0.96s
+14/14 phosh-osk-stevia:test-osk-widget         OK              3.83s
+
+Ok:                14  
+Fail:              0   
+
+Full log written to /tmp/svbuild/_f2/meson-logs/testlog.txt
