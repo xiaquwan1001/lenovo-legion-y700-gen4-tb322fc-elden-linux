@@ -183,8 +183,7 @@ MaxRetentionSec=2week
 1. ~~`Documentation=file:///home/...` 写死家目录~~ 已改仓库 URL。
 2. ~~drop-in 排序坑~~ 已改名为 `journal-persist-elden.conf`（排在 `journal-max-retention.conf` 之后）。
 3. ~~README §2.2/§3/§6 口径~~ 已按实测修正（不用 `fb_blank` 判屏态；`bat_temp_mc` 实为 0.1°C；journald 根因/现状按 §6.3）。
-4. 仍待做的设备闭环（上机观察，非部署阻塞）：`uinput-power`/ScreenSaver 熄屏→亮屏 30 s 内 TSV 出现 `Off` 与 `bl_power=4`、
-   以及 `reboot` 后 `boot_id` 变化且旧行保留。
+4. ~~设备闭环：熄屏→亮屏 30 s 内 TSV 出现 `Off`/`bl_power=4`，reboot 后 `boot_id` 变化且旧行保留~~ 已于 2026-12-27 14:17–14:20 CST 实测通过（见 §8）。
 
 ### 6.5 清理确认
 
@@ -212,3 +211,17 @@ MaxRetentionSec=2week
   （原 `/etc/systemd/journald.conf*` 未改动，仍可回拷 `device/backup/display-state-deploy-20261227/`）。
 - 仓内接线：`distro/rootfs/debian/stage.sh` 安装 journald drop-in；`distro/rootfs/debian/units-extra/` 自动装 units 并建
   `timers.target.wants`；`phosh/scripts/deploy-desktop-shell.sh` §28 做 check/fix 与 sha 对齐。
+
+
+## 8. 上机闭环验收（2026-12-27 14:17–14:20 CST，PASS）
+
+证据：`kernel/power/reports/artifacts/display-state-log-20261227/verification.txt`。
+
+- **熄屏**（ScreenSaver `SetActive(true)`）：实测 `drm_dpms=Off`、`bl_power=4`；下一 30 s 采样行
+  `14:17:48 … dpms=Off bl_power=4 brightness=1024` 正常落入 `/var/lib/elden/display-state.tsv`。
+- **亮屏**（`SetActive(false)`）：实测回到 `dpms=On`、`bl_power=0`；下一采样行
+  `14:18:20 … dpms=On bl_power=0` 正常落入；全程 0 条坏列（每行 17 字段）。
+- **reboot 跨重启保留**：重启前 boot_id `c06c5b5c-…`、TSV 13 行；reboot 后 40 s ssh 恢复，
+  新 boot_id `d7658960-3b5c-4985-b248-4c4c5b516419`，旧 13 行完好保留，新 `14:19:03` 行带新 boot_id
+  与 `uptime_s=30.65` 追加；`elden-display-state.timer` 重启后仍 `enabled` + `active`。
+- 测试脚本 `/tmp/display-state-{transition,wake}-test.sh` 已删除（设备 `/tmp` 清理确认）。
