@@ -188,6 +188,7 @@ usage() { sed -n '2,/^set -uo pipefail/p' "$0" | grep '^#' | sed 's/^# \{0,1\}//
 
 # ---------------------------------------------------------------- 离线自检
 self_test() {
+	echo "screen_teardown=N/A (host-only --self-test: 无 Linux 面板/不连设备)"
 	local rc=0 tmp
 	tmp=$(mktemp -d) || return 1
 	trap 'rm -rf "$tmp"' RETURN
@@ -264,6 +265,14 @@ run() {
 		else
 			dcall 60 ssh 'timeout -k 10 60 sh /tmp/mtu-lab.sh teardown' >>"$LOG" 2>&1
 			say "── teardown 完成（mtulab-* 已删）"
+		fi
+		# 收尾统一屏态终态：清 netns/tc/iptables 后（Linux 宿主侧）熄屏并读回 drm_dpms=Off
+		local _tdsh="$ROOT/device/scripts/fixture-screen-teardown.sh" _tdrc=0 _tdout
+		if [ -x "$_tdsh" ]; then
+			_tdout=$(bash "$_tdsh" --out "$OUT" 2>&1) || _tdrc=$?
+			printf '%s\n' "$_tdout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | tee -a "$LOG" >&3 || true
+		else
+			echo "screen_teardown=FAIL reason=missing-helper $_tdsh" | tee -a "$LOG" >&3
 		fi
 	}
 	trap cleanup EXIT

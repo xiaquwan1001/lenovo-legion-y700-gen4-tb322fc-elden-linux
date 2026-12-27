@@ -50,3 +50,13 @@
 `hostnet/scripts/`；`device/scripts/systemd/host-net-proxy.service` → `hostnet/scripts/systemd/`；
 `waydroid/net/waydroid-proxy/` → `hostnet/waydroid-proxy/`；
 `device/reports/time-baseline-captive-portal-investigation-20261219.md` → `hostnet/reports/`。
+
+## 收尾屏态终态口径（2026-12-27 增补）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- `scripts/net-mtu-blackhole-lab.sh`（设备上三 netns MTU 黑洞 A/B/C 臂）在 cleanup（清 netns/tc/iptables
+  之后）统一调 `device/scripts/fixture-screen-teardown.sh --out <OUT>` 熄屏并读回 `drm_dpms=Off`；
+  `--self-test`（host-only）显式输出 `screen_teardown=N/A` + 原因。
+- 其余 hostnet 脚本（主机 NAT/代理/时间同步；设备侧 `net-selfheal.sh` 不启 GUI/不改屏态）不属
+  屏态夹具收尾范围，未加熄屏；若将来纳入长时间设备网络测试，按同一 `fixture-screen-teardown.sh` 入口收尾。
+- 状态：`--self-test` 全绿（SELF-TEST PASS）；真机重跑**未上机**。
