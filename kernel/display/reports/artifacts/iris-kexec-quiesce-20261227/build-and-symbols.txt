@@ -1,0 +1,19 @@
+# build log summary
+1:[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+2:[build] targets: Image.gz modules
+1594:  OBJCOPY arch/arm64/boot/Image
+1595:  GZIP    arch/arm64/boot/Image.gz
+1597:-rw-rw-r-- 1 xuqianhui xuqianhui 21492523 Dec 27 10:28 /home/xuqianhui/y700-elden/kernel/cache/wt/lts-74/arch/arm64/boot/Image.gz
+1599:[build] symbol guard OK: gcc_sm8750 / DSI bonded（旧名或 B5 重构后名）/ rpmh present in /home/xuqianhui/y700-elden/kernel/cache/wt/lts-74/System.map
+
+# qcom-iris.ko sha256
+d2b26643385d1a073143c11993d4e194fd31f3a1ef6dc72bbfa02cae395534b0  kernel/cache/wt/lts-74/drivers/media/platform/qcom/iris/qcom-iris.ko
+
+# symbols
+0000000000001c68 T iris_core_deinit
+0000000000005ae8 T iris_hfi_isr_handler
+000000000000e050 t iris_shutdown
+
+# Image / Image.gz sha256
+bf088b712d6514b917226d6586411fc03b943f9caa45192582e7c11cb89f864b  kernel/cache/wt/lts-74/arch/arm64/boot/Image.gz
+b745bc35b320db8c6d9b3da1a73b90f892a4180c0a6715b1f81ce6257c68f70f  kernel/cache/wt/lts-74/arch/arm64/boot/Image

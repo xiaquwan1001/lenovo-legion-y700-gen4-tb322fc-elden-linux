@@ -1,0 +1,82 @@
+From 881681a1e2b12338c87d4d496d9dd0a9108d8cf2 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Sun, 27 Dec 2026 10:28:17 +0800
+Subject: [PATCH 4/4] media: qcom: iris: add .shutdown to quiesce PAS/VPU
+ before kexec
+
+On kexec (non-preserve_context), device_shutdown() calls each driver's
+.shutdown callback. qcom_iris has no .shutdown, so the VPU/PAS session
+is left running when the new kernel boots. The new kernel's iris probe
+then faults with a synchronous external abort when it memset()s the
+still-protected video_mem region (FB 0x9c300000).
+
+Add iris_shutdown(), mirroring the quiesce part of iris_remove() but
+skipping device unregistration/destruction, and call
+cancel_delayed_work_sync() + iris_core_deinit() so PAS is shut down and
+the VPU is powered off during device_shutdown().
+
+Also stop silently discarding the iris_fw_unload() return code in
+iris_core_deinit(): log it so a rejected or ENODEV PAS shutdown is
+visible before the new kernel crashes.
+
+Requires the preceding IRQ-synchronisation fixes (disable_irq_nosync +
+IRQF_ONESHOT), otherwise .shutdown deadlocks in __synchronize_irq().
+
+Local fork patch for TB322FC (elden); not yet tested on device.
+---
+ drivers/media/platform/qcom/iris/iris_core.c  |  5 ++++-
+ drivers/media/platform/qcom/iris/iris_probe.c | 13 +++++++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
+index d55847598..ad3038ae8 100644
+--- a/drivers/media/platform/qcom/iris/iris_core.c
++++ b/drivers/media/platform/qcom/iris/iris_core.c
+@@ -13,13 +13,16 @@
+ 
+ void iris_core_deinit(struct iris_core *core)
+ {
++	int fw_ret;
+ 	int ret;
+ 
+ 	ret = pm_runtime_resume_and_get(core->dev);
+ 
+ 	mutex_lock(&core->lock);
+ 	if (core->state != IRIS_CORE_DEINIT) {
+-		iris_fw_unload(core);
++		fw_ret = iris_fw_unload(core);
++		if (fw_ret)
++			dev_err(core->dev, "failed to shutdown PAS: %d\n", fw_ret);
+ 
+ 		if (!ret)
+ 			iris_vpu_power_off(core);
+diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+index cecd2282e..0764b79c8 100644
+--- a/drivers/media/platform/qcom/iris/iris_probe.c
++++ b/drivers/media/platform/qcom/iris/iris_probe.c
+@@ -459,9 +459,22 @@ static const struct of_device_id iris_dt_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, iris_dt_match);
+ 
++static void iris_shutdown(struct platform_device *pdev)
++{
++	struct iris_core *core = platform_get_drvdata(pdev);
++
++	if (!core)
++		return;
++
++	cancel_delayed_work_sync(&core->sys_error_handler);
++	iris_core_deinit(core);
++	dev_info(core->dev, "iris quiesced for shutdown\n");
++}
++
+ static struct platform_driver qcom_iris_driver = {
+ 	.probe = iris_probe,
+ 	.remove = iris_remove,
++	.shutdown = iris_shutdown,
+ 	.driver = {
+ 		.name = "qcom-iris",
+ 		.of_match_table = iris_dt_match,
+-- 
+2.53.0
+
