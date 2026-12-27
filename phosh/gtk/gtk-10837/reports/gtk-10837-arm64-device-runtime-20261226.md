@@ -299,3 +299,7 @@ SUMMARY n_items=11 samples=35 mapped_samples=29 changes=1 last=956x258
   （base 473 次 / patched 1 次，`minch=250`）一致。
 - 设备 stock 4.24.1、headless weston、WIP 项：未证实（§4）。
 - 变更面：仅本报告 1 个新文件；设备 0 系统改动（sha 前后一致）；仓内无 commit/push/外发。
+
+## 8. MR 描述同步（2026-12-27）
+
+`phosh/gtk/gtk-10837/drafts/gtk-10837-rework-20261226/MR-DESC.md` 的 `Verification scope` 已从旧口径（仅 x86_64 compile-check / no device testing）更新为本报告读数：x86_64 4.25.2 patched/base + arm64 chroot 构建 + live phoc 设备运行时对照，并保留未证实边界（stock GTK 4.24.1 不可比、headless weston 不 mapped、真实键盘输入未测）；未 push/外发。
