@@ -228,15 +228,38 @@ limbus_baseline() {
   cat "$out/result.txt"
 }
 
+# 收尾屏态终态：本工具是 adb-only Android 目标（无 Linux 面板）→ 显式 N/A + 原因；
+# 对会拉起 Android UI 的 pi / limbus-baseline 模式，退出后尽力 Android 熄屏（KEYCODE_POWER/SLEEP）并记录。
+teardown_android() {
+  local st
+  st=$($ADB shell 'dumpsys power 2>/dev/null | grep -E "mWakefulness=|mScreenOn=" | head -4' 2>/dev/null | tr -d '\r' || true)
+  case "$st" in
+    *Asleep*|*mScreenOn=false*) : ;;
+    *Awake*|*mScreenOn=true*)
+      $ADB shell input keyevent KEYCODE_POWER >/dev/null 2>&1 || true
+      sleep 1.2
+      st=$($ADB shell 'dumpsys power 2>/dev/null | grep -E "mWakefulness=|mScreenOn=" | head -4' 2>/dev/null | tr -d '\r' || true)
+      case "$st" in
+        *Asleep*|*mScreenOn=false*) : ;;
+        *) $ADB shell input keyevent KEYCODE_SLEEP >/dev/null 2>&1 || true; sleep 1.0
+           st=$($ADB shell 'dumpsys power 2>/dev/null | grep -E "mWakefulness=|mScreenOn=" | head -4' 2>/dev/null | tr -d '\r' || true) ;;
+      esac ;;
+  esac
+  printf 'android_screen=%s\n' "$(printf '%s' "$st" | tr '\n' ';')"
+  printf 'screen_teardown=N/A\n'
+  printf 'screen_teardown_reason=adb-only Android 目标（无 Linux 面板；已尽力 Android 熄屏 KEYCODE_POWER/SLEEP，Linux dpms 读回不适用）\n'
+}
+
 case "${1:-}" in
-  collect) shift; collect "${1:-}";;
-  pi) shift; pi "$@";;
-  limbus-baseline) shift; limbus_baseline "${1:-25}" "${2:-}";;
+  collect) shift; collect "${1:-}"; echo "screen_teardown=N/A"; echo "screen_teardown_reason=adb-only read-only collect（无 Linux 面板，不改屏态）";;
+  pi) shift; pi "$@"; teardown_android;;
+  limbus-baseline) shift; limbus_baseline "${1:-25}" "${2:-}"; teardown_android;;
   list) cat <<'EOF'
 collect          read-only risk-control surface snapshot (props/selinux/root/package/store/reports)
 pi [--install]   install+run SPIC, trigger Play Integrity request, capture verdict/error
 limbus-baseline  launch Limbus and record alive/Kill Process/.sealing_reports
 EOF
+  echo "screen_teardown=N/A (host-only list: 无 Linux 面板)"
   ;;
   *) sed -n '1,30p' "$0"; exit 2;;
 esac

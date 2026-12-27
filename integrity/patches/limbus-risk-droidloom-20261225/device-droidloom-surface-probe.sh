@@ -86,3 +86,5 @@ for f in /system/xbin /system/bin/su /data/adb; do
   if [ -d "$f" ]; then emit "ls.$f" INFO "$(ls -a "$f" 2>/dev/null | tr '\n' ' ' | cut -c1-200)"; else emit "ls.$f" INFO "$(exists "$f")"; fi
 done
 printf '%s\n' "$OUT" >/dev/null 2>&1
+# 屏态终态：Android/droidloom 只读探针（无 Linux 面板、不启 GUI）→ 显式 N/A + 原因
+emit screen_teardown INFO "N/A: Android/droidloom 只读探针（无 Linux 面板，不改屏态）"

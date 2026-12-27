@@ -60,3 +60,15 @@ python3 integrity/scripts/limbus-probe-analyze.py --self-test
 - 只读：不得因本目录脚本写分区/GPT/props/mounts，不删 `.sealing_reports`。
 - 设备动作走 `device/scripts/device-lock.sh` 持锁；序列号用 `SERIAL` 覆盖，禁用 vivo/P40。
 - 不把「去掉某条 root 路径」当唯一修补点（ZUXOS 实证：root 可见仍 `Kill Process=0`）。
+
+## 收尾屏态终态口径（2026-12-27 增补）
+
+- 根因：2026-12-26 夜夹具收尾后 Linux 显示器留在亮屏过夜 ⇒ 掉电 boot-loop。
+- `scripts/zuxos-risk-probe.sh` 仅走 adb 目标（Android a 槽，无 Linux 面板）：
+  - `collect` 只读 → 输出 `screen_teardown=N/A` + 原因（不改屏态）；
+  - `pi` / `limbus-baseline` 会拉起 Android UI → 退出后尽力 `input keyevent KEYCODE_POWER/SLEEP`
+    并记录 `android_screen=`，同时显式 `screen_teardown=N/A` + 原因（Linux dpms 不适用）；
+  - `list` host-only → N/A。
+- `patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh` 为只读 TSV 探针
+  → 末尾输出 `screen_teardown INFO N/A: ...` 行。
+- 状态：syntax/本地只读运行验证；真机未上机。
