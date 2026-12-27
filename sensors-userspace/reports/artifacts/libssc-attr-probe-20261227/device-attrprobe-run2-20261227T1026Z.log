@@ -1,0 +1,113 @@
+[lock] acquired（1 pid=2832318）
+=== date ===
+2026-12-27T18:26:43+08:00
+=== host identity ===
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+elden
+=== files ===
+bcaf70be9894e23b6f0238464dcd29333050845ee30bb7be9975c5b533c53e9e  /tmp/ssc-attr-probe-exp/libssc.so.2
+46916055880612332e5c16752fdccb9e36a28df8c97893d34b2397c78523d2ef  /tmp/ssc-attr-probe-exp/probe-attrs
+768999aa2e27d29d2cd23b33cc44c7be5ff7fe6e5a027aeb8514397221d5a462  /tmp/ssc-attr-probe-exp/run.sh
+=== services before ===
+active
+active
+=== attrs (GET_ATTRIBUTES only, no enable) ===
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] socket lookup from 1:0
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] created new node 1
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] created new node 5
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] created new node 7
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] created new node 10
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+(process:500240): Qrtr-DEBUG: 18:26:43.114: [qrtr] initial lookup finished
+** (process:500240): DEBUG: 18:26:43.114: QRTR node discovered for SSC service
+(process:500240): GLib-GIO-DEBUG: 18:26:43.123: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’
+** (process:500240): DEBUG: 18:26:43.124: QMI device ready
+(process:500240): Qmi-DEBUG: 18:26:43.124: [qrtr://5/] opening device with flags 'auto, expect-indications'...
+(process:500240): Qmi-DEBUG: 18:26:43.124: [qrtr://5/] selecting QMI mode for QRTR endpoint
+(process:500240): Qmi-DEBUG: 18:26:43.124: [qrtr://5/] created endpoint
+** (process:500240): DEBUG: 18:26:43.124: QMI device at 'qrtr://5/' ready
+(process:500240): Qmi-DEBUG: 18:26:43.124: [qrtr://5/] assuming service 'ssc' is supported...
+(process:500240): Qmi-DEBUG: 18:26:43.124: [qrtr://5/] allocating new client ID...
+(process:500240): Qmi-DEBUG: 18:26:43.124: [qrtr://5/] client version cannot be retrieved when using QRTR
+(process:500240): Qmi-DEBUG: 18:26:43.124: [qrtr://5/] registered 'ssc' (version unknown) client with ID '1'
+** (process:500240): DEBUG: 18:26:43.124: Connecting QMI SSC client signals
+** (process:500240): DEBUG: 18:26:43.124: Checking sensor service availability
+** (process:500240): DEBUG: 18:26:43.125: Polled 'registry' sensor for service availability
+** (process:500240): DEBUG: 18:26:43.125: Message 768 for sensor 12370169555311111083 12370169555311111083
+** (process:500240): DEBUG: 18:26:43.125: 'registry' sensor available, discovering sensor now
+** (process:500240): DEBUG: 18:26:43.125: Discovering sensor UID for data type 'accel'
+** (process:500240): DEBUG: 18:26:43.125: Sensor discovery request sent
+** (process:500240): DEBUG: 18:26:43.125: Message 768 for sensor 12370169555311111083 12370169555311111083
+** (process:500240): DEBUG: 18:26:43.125: Discovered 'accel' sensor (7037810611998542250 6360260105974108950)
+** (process:500240): DEBUG: 18:26:43.126: Sensor attribute request sent successfully
+** (process:500240): DEBUG: 18:26:43.126: Message 128 for sensor 7037810611998542250 6360260105974108950
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=16 n=1 i:0
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=9 n=3 i:50 i:240 i:240
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=12 n=3 s:LPM s:NORMAL s:HIGH_PERF
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=5 n=1 s:sns_accel.proto
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=0 n=1 s:icm4x6xa
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=1 n=1 s:TDK-Invensense
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=17 n=1 b:0
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=10 n=1 i:6
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=15 n=1 i:16
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=21 n=1 b:1
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=22 n=3 i:3 i:2 i:1
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=2 n=1 s:accel
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=4 n=1 i:514
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=13 n=1 b:1
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=14 n=1 b:0
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=18 n=1 i:0
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=19 n=1 i:0
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=11 n=5
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=7 n=5 f:0.000299275 f:0.00059855 f:0.0011971 f:0.0023942 f:0.0047884
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=24 n=1
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=23 n=1 f:0.0047884
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=6 n=5 f:25 f:50 f:100 f:200 f:400
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=25 n=1 f:800
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=8 n=1 i:100
+** (process:500240): DEBUG: 18:26:43.126: ATTRPROBE id=3 n=1 b:1
+** (process:500240): DEBUG: 18:26:43.126: Attributes populated for 'accel' sensor (7037810611998542250 6360260105974108950)
+** (process:500240): DEBUG: 18:26:43.126:   name: icm4x6xa
+** (process:500240): DEBUG: 18:26:43.126:   vendor: TDK-Invensense
+** (process:500240): DEBUG: 18:26:43.126:   data-type: accel
+** (process:500240): DEBUG: 18:26:43.126:   stream-type: continuous
+** (process:500240): DEBUG: 18:26:43.126:   sample-rate: 25.000000 Hz
+** (process:500240): DEBUG: 18:26:43.126:   available: yes
+** (process:500240): DEBUG: 18:26:43.126:   mount-matrix: undefined
+PROBE name=icm4x6xa vendor=TDK-Invensense data-type=accel stream-type=(null) sample-rate=(null) available=(null)
+** (process:500240): DEBUG: 18:26:43.126: Releasing SSC QMI client
+(process:500240): Qmi-DEBUG: 18:26:43.126: [qrtr://5/] releasing 'ssc' client with flags 'release-cid'...
+(process:500240): Qmi-DEBUG: 18:26:43.126: [qrtr://5/] unregistered 'ssc' client with ID '1'
+
+(process:500240): GLib-GObject-CRITICAL **: 18:26:43.126: g_value_set_uint: assertion 'G_VALUE_HOLDS_UINT (value)' failed
+
+(process:500240): GLib-GObject-CRITICAL **: 18:26:43.126: g_value_set_float: assertion 'G_VALUE_HOLDS_FLOAT (value)' failed
+
+(process:500240): GLib-GObject-CRITICAL **: 18:26:43.126: g_value_set_boolean: assertion 'G_VALUE_HOLDS_BOOLEAN (value)' failed
+** (process:500240): DEBUG: 18:26:43.137: Closing SSC QMI client
+PROBE_RC=0
+=== services after ===
+active
+active
+=== enable-marker count in this run (expect 0) ===
+checked below on host

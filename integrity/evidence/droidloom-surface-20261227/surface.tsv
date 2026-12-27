@@ -1,0 +1,33 @@
+root_paths	OK	0//data/adb/.boot_count /system/addon.d/99-magisk.sh /cache/magisk.log /cache/.disable_magisk /data/adb/magisk /data/adb/magisk.db /data/adb/magisk.img /sbin/magisk /sbin/magiskinit /sbin/su /system/bin/su /system/xbin/su /su /subin/su /data/local/su /data/local/bin/su /data/local/xbin/su /data/su /cache/su /dev/su /system/bin/.ext/su /system/bin/.ext/.su /system/usr/we-need-root/su /data/app/Superuser.apk /system/app/SuperUser.apk /system/app/Superuser.apk /data/.supersu /data/adb/ksud /data/adb/ksu /data/data/eu.chainfire.suhide /system/addon.d/51-addonsu.sh checked absent (except expected cell dirs)
+emulator_paths	OK	0 emulator/VM probe paths present
+prop.ro.build.fingerprint	RISK	Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+prop.ro.bootimage.build.fingerprint	INFO	<empty>
+prop.ro.build.version.incremental	INFO	15885347
+prop.ro.build.product	INFO	elden
+prop.ro.build.type	INFO	user
+prop.ro.build.tags	INFO	release-keys
+prop.ro.build.flavor	RISK	droidloom_elden-user
+prop.ro.product.name	RISK	droidloom_elden
+prop.ro.product.device	INFO	elden
+prop.ro.product.brand	INFO	Lenovo
+prop.ro.product.model	INFO	Lenovo Legion Y700 Gen4
+prop.ro.kernel.titan	INFO	<empty>
+prop.ro.package.name	INFO	<empty>
+prop.ro.boot.veritymode	INFO	enforcing
+prop.ro.boot.verifiedbootstate	INFO	green
+prop.ro.debuggable	INFO	0
+prop.ro.secure	INFO	1
+proc_modules	OK	no ksu/vbox/goldfish/qemu module names
+proc_modules_count	INFO	52
+proc_kallsyms	OK	no brand strings
+proc_mounts	INFO	sample:/dev/loop0 /apex erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0;/dev/loop0 /bootstrap-apex erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0;/dev/loop0 /config erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0;/dev/loop0 /data erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0;/dev/loop0 /data_mirror erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0;
+proc_mounts_lines	INFO	332
+proc_mountstats	INFO	device tmpfs mounted on / with fstype tmpfs;device /dev/loop0 mounted on /apex with fstype erofs;device /dev/loop0 mounted on /bootstrap-apex with fstype erofs;
+proc_environ	OK	no DROIDLOOM/LD_PRELOAD
+proc_tracerpid	INFO	TracerPid:	0
+hosts	INFO	2 lines; sha=425c3e713d5bae19
+packages_suspicious	RISK	package:org.droidloom.settings.overlay;package:org.droidloom.wifi.overlay;package:org.droidloom.framework.display.overlay;package:com.android.droidloom.home;package:com.android.droidloom.ime;
+packages_gms	INFO	gms/vending absent
+ls./system/xbin	INFO	. .. README 
+ls./system/bin/su	INFO	absent
+ls./data/adb	INFO	

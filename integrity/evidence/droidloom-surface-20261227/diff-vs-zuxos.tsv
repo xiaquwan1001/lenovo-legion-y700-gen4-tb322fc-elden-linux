@@ -1,0 +1,41 @@
+item	zuxos_baseline_value	droidloom_cell_value	relation	single_variable_candidate	note
+boot.verifiedbootstate	orange	green	diff	no	ZUXOS 为 orange 仍存活 ⇒ 降低为单变量候选
+boot.flash.locked	0	<empty>	diff-unobservable	no	cell 未导出该 prop（空）
+boot.vbmeta.device_state	unlocked	<empty>	diff-unobservable	no	cell 未导出该 prop（空）
+boot.veritymode	disabled	enforcing	diff	no	ZUXOS 为 disabled 仍存活
+build.fingerprint	Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys	Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys	diff	yes-props-group	droidloom_elden/elden 品牌/构建串差异（Android 17 vs 16）
+build.tags	release-keys	release-keys	same	no	
+build.type	user	user	same	no	
+ro.debuggable	0	0	same	no	
+ro.force.debuggable	0	0	same	no	
+ro.adb.secure	1	1	same	no	
+selinux	Enforcing	Disabled	diff	yes	cell 未挂 selinuxfs（/sys/fs/selinux 不存在），getenforce=Disabled
+settings.adb_enabled	1	1	same	no	
+settings.developer_options	1	null	diff	no	ZUXOS dev options=1 仍存活
+root.su_path	/system/bin/su present	absent	diff	no	droidloom 已无 su，历史 Root_Detection=1/20059 仍在 ⇒ 非唯一修补点
+root.kernel_module	kernelsu/ksu in /proc/modules (499 lines)	no ksu/vbox/goldfish/qemu names (52 lines)	diff	no	ZUXOS 暴露 kernelsu 仍存活
+root.sys_module_susfs	absent	absent	same	no	
+root.data_adb	ksud/ksu present	ls: /data/adb: Permission denied	unobservable	no	目录存在但 shell uid 不可读；root_paths 检查 0 命中
+root.manager_pkg	com.rifsxd.ksunext	absent	diff	no	ZUXOS 有 KSU Manager 仍存活
+root.modules_dir	entries=0	ls: /data/adb/modules: Permission denied	unobservable	no	
+proc.tracerpid	0	0	same	no	
+proc.seccomp	0	2	diff	yes	cell shell Seccomp filter mode=2；ZUXOS=0
+gms.installed	com.google.android.gms	present in cell? no (packages_gms=absent)	diff	no	cell 无 GMS/Vending（Limbus 依赖链与 PI 不可比）
+play_store.real	stub then real 55.1.15	absent	diff	no	
+play_integrity.checker	com.henrikherzig.playintegritychecker	absent	diff	no	
+pkg.suspicious	com.rifsxd.ksunext	org.droidloom.{settings,wifi,framework.display}.overlay;com.android.droidloom.{home,ime}	diff	no	命中项为 droidloom 自有品牌包名（探针 grep 含 'droidloom'），非 root/hook 包
+limbus.version	1.122.0 (code 514)	not installed	na	no	本任务只做只读对照；未安装/未运行 Limbus ⇒ 未上机
+limbus.sealing_reports	files=0	absent	na	no	
+emulator_paths	not collected (ftrace 见 76 条路径扫描)	0 probe paths present	na-yet	no	新增面：cell 无模拟器/VM 路径存在
+proc_modules_count	499	52	diff	no	共享宿主内核 vs ZUXOS GKI；无品牌模块串
+proc_kallsyms_brand	has [kernelsu] per 12-25 report	no kernelsu/susfs hits	diff	no	
+proc_mounts_lines	154	332	diff	no	cell 多 178 行（loop/apex/bind）；见 cell-mounts.txt
+proc_mounts_notable	/dev/block/dm-* ext4 seclabel	/dev/loop0 erofs + /dev/sda17 ext4 rw on /data	diff	yes	cell 可见宿主块设备 /dev/sda17 与 loop 设备名
+proc_mounts_selinux_label	seclabel present	no seclabel suffix	diff	yes	与 selinux Disabled 同源
+proc_environ	not collected	no DROIDLOOM/LD_PRELOAD	na-yet	no	
+hosts	not collected	2 lines (127.0.0.1 localhost; ::1 ip6-localhost)	na-yet	no	
+proc_tracerpid	0	0	same	no	
+ro.build.flavor	not in checks.tsv (ZUXOS 1.5.10.259)	droidloom_elden-user	diff	yes-props-group	探针判 RISK（*droidloom*）
+ro.product.name	not in checks.tsv	droidloom_elden	diff	yes-props-group	探针判 RISK（*droidloom*）
+ro.boot.verifiedbootstate	orange (dumpsys)	green	diff	no	
+ro.boot.veritymode	disabled	enforcing	diff	no	

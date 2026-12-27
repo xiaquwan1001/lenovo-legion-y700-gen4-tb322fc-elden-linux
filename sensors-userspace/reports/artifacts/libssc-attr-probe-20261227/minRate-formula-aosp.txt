@@ -1,0 +1,18 @@
+AOSP frameworks/native services/sensorservice/SensorList.cpp (dumpsys "Sensor List:" 输出口径)
+source: /tmp/aosp-native @ ae266dc (AOSP platform/frameworks/native, 26Q2-release)
+file: services/sensorservice/SensorList.cpp, lines 175-185
+
+            if (s.getMaxDelay() > 0) {
+                result.appendFormat("minRate=%.2fHz | ", 1e6f / s.getMaxDelay());
+            } else {
+                result.appendFormat("maxDelay=%" PRId32 "us | ", s.getMaxDelay());
+            }
+
+            if (s.getMinDelay() > 0) {
+                result.appendFormat("maxRate=%.2fHz | ", 1e6f / s.getMinDelay());
+            } else {
+                result.appendFormat("minDelay=%" PRId32 "us | ", s.getMinDelay());
+            }
+
+=> minRate = 1e6 / maxDelay(us)，maxRate = 1e6 / minDelay(us);
+   minRate 不是固件 rate 枚举，而是 HAL 声明的 sensor_t.maxDelay 换算值。

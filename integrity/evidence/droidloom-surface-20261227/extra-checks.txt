@@ -1,0 +1,63 @@
+# Supplementary read-only checks inside droidloom cell (adb -s 10.177.0.2:5555 shell sh), 2026-12-27
+### getenforce
+Disabled
+### settings
+1
+null
+### props
+ro.adb.secure=1
+ro.force.debuggable=0
+ro.boot.vbmeta.device_state=<empty>
+ro.boot.flash.locked=<empty>
+ro.boot.verifiedbootstate=green
+ro.boot.veritymode=enforcing
+### status
+TracerPid:	0
+Seccomp:	2
+### data_adb
+ls: /data/adb: Permission denied
+ls: /data/adb/modules: Permission denied
+### packages_filter
+package:com.android.droidloom.home
+package:com.android.droidloom.ime
+package:org.droidloom.framework.display.overlay
+package:org.droidloom.settings.overlay
+package:org.droidloom.wifi.overlay
+### hosts
+127.0.0.1       localhost
+::1             ip6-localhost
+### uname
+Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 Toybox
+### modules_count_and_grep
+52
+0
+### kallsyms_grep
+0
+### system_bin_su_listing
+ls: /system/bin/su: No such file or directory
+ls: /system/xbin/su: No such file or directory
+ls: /sbin/su: No such file or directory
+ls: /system/app/Superuser.apk: Invalid argument
+### rootfs_brand
+ro.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+ro.build.flavor=droidloom_elden-user
+ro.product.device=elden
+ro.product.brand=Lenovo
+ro.product.model=Lenovo Legion Y700 Gen4
+ro.build.version.release=17
+ro.build.version.sdk=37
+### mounts_summary
+332
+/dev/loop0 /data erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/loop0 /mnt erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/loop0 /product erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/loop0 /system erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/loop0 /vendor erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/loop2 /product erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/loop3 /vendor ext4 ro,nosuid,nodev,relatime 0 0
+/dev/sda17 /data ext4 rw,nosuid,nodev,noatime,stripe=128 0 0
+tmpfs /mnt tmpfs rw,nosuid,nodev,noexec,relatime,mode=755,gid=1000 0 0
+### selinux_fs
+ls: /sys/fs/selinux: No such file or directory
+cat: /sys/fs/selinux/enforce: No such file or directory
+getenforce: Disabled

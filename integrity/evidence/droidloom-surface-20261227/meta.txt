@@ -1,0 +1,35 @@
+droidloom cell surface probe — task t-20261226-223d8b
+- timestamp (UTC): 2026-12-27T10:31Z (CST 2026-12-27 18:31+08:00)
+- device: TB322FC/elden, Linux slot b, kernel 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+  (`device/scripts/device-ctl who`: 在线（Linux）active槽 _b)
+- cell: droidloom cell u1001 (droidloomctl status: "cell u1001 is running from /etc/droidloom/cell.json; Android is ready")
+  adb target 10.177.0.2:5555 (from tablet host), shell uid=2000
+- probe script: integrity/patches/limbus-risk-droidloom-20261225/device-droidloom-surface-probe.sh
+  sha256 84d6dc530bd56fd4e221b6c6e57810c6c037c2c877eeaf36c9a825fac7a9f259 (unchanged)
+
+commands (all under device-ctl ssh -> device lock; read-only in cell except push/pull of /data/local/tmp scripts):
+  1. device-ctl put <probe.sh> /tmp/droidloom-surface-probe.sh --mode 755
+  2. device-ctl ssh 'adb -s 10.177.0.2:5555 push /tmp/droidloom-surface-probe.sh /data/local/tmp/droidloom-surface-probe.sh
+                     adb -s 10.177.0.2:5555 shell sh /data/local/tmp/droidloom-surface-probe.sh'
+     -> surface.tsv
+  3. device-ctl put /tmp/droidloom-extra.sh /tmp/droidloom-extra.sh --mode 755
+  4. device-ctl ssh 'adb push /tmp/droidloom-extra.sh /data/local/tmp/...; adb shell sh .../droidloom-extra.sh'
+     -> extra-checks.txt
+  5. adb shell cat /proc/self/mounts -> cell-mounts.txt ; adb shell pm list packages | sort -> cell-packages.txt
+  6. adb shell ls -lZ /sys/fs/selinux ; cat /sys/fs/selinux/enforce ; getenforce -> extra-checks.txt selinux_fs
+  7. cleanup: device-ctl ssh 'adb shell rm -f /data/local/tmp/droidloom-surface-probe.sh /data/local/tmp/droidloom-extra.sh;
+     rm -f /tmp/{droidloom-surface-probe.sh,droidloom-extra.sh,cell-mounts.txt,cell-packages.txt}'
+
+files:
+  surface.tsv       ea2886a27a8912776034b3fa44af1f07b41c7446c9b0ef2a07235b88c3dd44f2  (33 rows, probe TSV)
+  extra-checks.txt  5d8e8287d8c92f4b9298dd82b0bd537c86b6b82273d9170c64e4259aeda2d574
+  cell-mounts.txt   9d18608efb8e2ce7bf220694927366cca3abb2319382245cdf43a1f85e90b415  (332 lines)
+  cell-packages.txt 0da05aa5d5ed23c130061122c4ed8f44e46d5315133a12e258b29b2723f267c2  (135 lines)
+  diff-vs-zuxos.tsv c2553fc25449b50da6703a15aca618ebfbbaa77698156a8846ef4d3c4f762f85
+
+readback after cleanup (same device-ctl ssh call):
+  cell: getprop ro.build.fingerprint unchanged (Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys);
+        droidloomctl status -> "cell u1001 is running ... Android is ready"
+  tablet: /tmp scripts absent; iio-sensor-proxy.service active, ssc-udp-relay.service active
+  no reboot / no slot switch / no package install/remove / no write outside /tmp & /data/local/tmp probe copies
+  device lock: every device-ctl call held lib-device-lock.sh fd 9 ([lock] acquired 1 pid=...) and released on exit
