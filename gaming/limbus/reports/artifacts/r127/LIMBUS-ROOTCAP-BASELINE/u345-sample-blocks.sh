@@ -4,19 +4,19 @@
 #
 # NOT EXECUTED by r127 (this lane does zero device actions). These are the exact
 # commands to run once the root Android target is online and while holding
-# `scripts/device-lock.sh -w 1800`.
+# `device/scripts/device-lock.sh -w 1800`.
 #
 # Usage (after exporting SERIAL, OUT, and holding the device lock):
-#   sh out/limbus-rootcap-r127-20261217/u345-sample-blocks.sh U4
-#   sh out/limbus-rootcap-r127-20261217/u345-sample-blocks.sh U3U5
-#   sh out/limbus-rootcap-r127-20261217/u345-sample-blocks.sh G0
+#   sh device/out/limbus-rootcap-r127-20261217/u345-sample-blocks.sh U4
+#   sh device/out/limbus-rootcap-r127-20261217/u345-sample-blocks.sh U3U5
+#   sh device/out/limbus-rootcap-r127-20261217/u345-sample-blocks.sh G0
 #
 # Boundaries: read-only commands only; never write/delete .sealing_reports;
 # no ptrace/gcore/Frida; every adb call is wrapped in `timeout -k 5 <sec>`.
 set -u
-ROOT=${ROOT:-/home/xuqianhui/y700-elden}
+ROOT=${ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
 PKG=${PKG:-com.ProjectMoon.LimbusCompany}
-CLASSIFY="$ROOT/patches-userland/limbus-rootcap-r127-20261217/host-u345-classify.py"
+CLASSIFY=${CLASSIFY:-$ROOT/gaming/limbus/patches/limbus-rootcap-r127-20261217/host-u345-classify.py}
 : "${SERIAL:?export SERIAL first (auto-claimed TB322FC only; never vivo/P40)}"
 : "${OUT:?export OUT first}"
 
