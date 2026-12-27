@@ -17,8 +17,9 @@
 #
 # 用法：
 #   uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh --check     # 只报告状态（不写盘）
-#   uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh             # 真做（备份 + 写 dtbo_a + 读回校验）
-#   SER=HA2EXB0E uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh   # 目标已锁定（推荐）
+#   uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh --yes-wipe-dtbo-a   # 真做（备份 + 写 dtbo_a + 读回校验）
+#   SER=HA2EXB0E uefi/slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh --yes-wipe-dtbo-a   # 目标已锁定（推荐）
+# 2026-12-27 硬化：无 --yes-wipe-dtbo-a 时拒绝写 dtbo_a（现盘 Android a 槽依赖真 dtbo_a）。
 #
 # 之后刷件仍按单条 fastboot 命令（**不要**用脚本代跑一次刷多件）：
 #   fastboot -s <SER> flash boot_a device/out/r21-sbstop-p69/uefi-preamble69-r1.img
@@ -28,13 +29,24 @@ set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 DTBO_SIZE=33554432      # 32 MiB（= a/b 两槽 dtbo 分区大小）
 BLANK_SHA=83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302   # 全 0 32 MiB
-SER=${SER:-}; MODE=do
-case "${1:-}" in
-	--check) MODE=check;;
-	-h|--help) sed -n '2,30p' "$0"; exit 0;;
-	'') ;;
-	*) echo "unknown arg: $1" >&2; exit 2;;
-esac
+SER=${SER:-}; MODE=do; YES_WIPE_DTBO_A=0
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--check) MODE=check; shift;;
+		--yes-wipe-dtbo-a) YES_WIPE_DTBO_A=1; shift;;
+		-h|--help) sed -n '2,32p' "$0"; exit 0;;
+		*) echo "unknown arg: $1" >&2; exit 2;;
+	esac
+done
+# 拒绝门必须在任何设备读写/加锁之前：现盘 dtbo_a 是 Android a 槽引导必需件。
+if [ "$MODE" != check ] && [ "$YES_WIPE_DTBO_A" != 1 ]; then
+	echo "拒绝写 dtbo_a：这会把 Android a 槽 dtbo 清零（现盘 a 槽依赖真 dtbo_a）；先 --check 只读确认，确需写盘则显式加 --yes-wipe-dtbo-a" >&2
+	exit 2
+fi
+if [ -z "$SER" ]; then
+	echo "需要显式 SER=<serial>（本机总线上可能有多台设备，禁止猜）" >&2
+	exit 2
+fi
 . "$ROOT/device/scripts/lib-device-lock.sh"
 . "$ROOT/device/scripts/lib-fastboot.sh"
 device_lock_acquire
@@ -57,9 +69,6 @@ sha_direct() {
 }
 
 BK=""   # 原厂 dtbo_a 备份路径（已是全 0 时不产生，回滚提示会显式说明）
-
-# ---- 目标锁定：优先用 SER；未给则从 ssh 侧那一台拿不到，明确要求 ----
-[ -n "$SER" ] || { say "需要显式 SER=<serial>（本机总线上可能有多台设备，禁止猜）"; exit 2; }
 
 # ---- 1) 读现状（必须设备在 Linux；fastboot 模式下读不到分区内容）----
 CUR=$(ssh -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \

@@ -21,7 +21,7 @@
 set -uo pipefail
 
 TAB=${TAB:-root@192.168.7.1}
-ESP_PART=${ESP_PART:-/dev/sda18}
+ESP_PART=${ESP_PART:-/dev/disk/by-partlabel/vendor_boot_b}
 ESP_MNT=${ESP_MNT:-/mnt/esp}
 ESP_LABEL=${ESP_LABEL:-ELDENESP}
 LOADER=
@@ -61,11 +61,24 @@ while [ $# -gt 0 ]; do
 	esac
 done
 
+# 2026-12-27 现盘守卫：/dev/sda18 = pstoreblk（内核 pstore 分区），绝不可当 ESP 写。
+case "$ESP_PART" in
+	/dev/sda18|/dev/disk/by-partlabel/pstoreblk|*/pstoreblk)
+		die "拒绝 ESP_PART=$ESP_PART（现盘 /dev/sda18/pstoreblk 是 pstore 分区，不是 ESP；默认应为 /dev/disk/by-partlabel/vendor_boot_b）";;
+esac
+if [ -e "$ESP_PART" ] && [ "$(readlink -f "$ESP_PART" 2>/dev/null)" = "/dev/sda18" ]; then
+	die "拒绝 ESP_PART=$ESP_PART → /dev/sda18（现盘 pstoreblk，不是 ESP）"
+fi
+
 SSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=8 $TAB"
-$SSH true 2>/dev/null || die "ssh 不通：$TAB（设备是否在 Linux？）"
 
 # ---- 只读模式：列内容 + sha ------------------------------------------------
 if [ "$MODE" = verify ]; then
+	if [ "$DRY" = 1 ]; then
+		say "dry-run：将检查 $TAB:$ESP_PART（挂载点 $ESP_MNT）内容与 sha（不 ssh/不写设备）"
+		exit 0
+	fi
+	$SSH true 2>/dev/null || die "ssh 不通：$TAB（设备是否在 Linux？）"
 	# 注意：脏 FAT 上 `mount -o ro` 会直接失败（"would change RO state"），
 	# 所以先 fsck -n 报状态，再用 rw 短暂挂载读取、随即 umount。
 	$SSH "
@@ -95,8 +108,10 @@ say "loader=$LOADER ($L_SZ B, ${L_SHA:0:16}…)${BOOTIMG:+ boot=$BOOTIMG ($B_SZ 
 
 if [ "$DRY" = 1 ]; then
 	say "干跑：将写入 $ESP_MNT/EFI/elden/Loader.efi${BOOTIMG:+ 与 $ESP_MNT/boot/boot.img}"
+	say "dry-run：目标 $TAB esp=$ESP_PART（不 ssh/不 scp/不写设备）"
 	exit 0
 fi
+$SSH true 2>/dev/null || die "ssh 不通：$TAB（设备是否在 Linux？）"
 
 # ---- 1. 前置：空间检查 + 清掉可能残留的挂载 ---------------------------------
 $SSH "

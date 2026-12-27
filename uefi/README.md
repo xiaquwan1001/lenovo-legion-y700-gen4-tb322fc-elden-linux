@@ -33,9 +33,9 @@
 
 ## 使用警告（过期/危险脚本，按前先读）
 
-- `grub-esp/scripts/esp-install-grub.sh` / `esp-apply.sh` / 旧文档默认指向 `/dev/sda18` 或 `--part eldenesp`：**现盘 `/dev/sda18` = `pstoreblk`，LUN0 没有 `eldenesp`**（2026-12-25 盘面），不可按默认参数运行。
+- `grub-esp/scripts/esp-install-grub.sh` / `esp-put-loader.sh` / `esp-apply.sh` 已于 **2026-12-27 适配现盘**：默认 ESP = `/dev/disk/by-partlabel/vendor_boot_b`（LUN4）、拒绝 `/dev/sda18`/`pstoreblk`/`--part eldenesp`、`esp-install-grub.sh`/`esp-put-loader.sh` 加 `--dry-run` 离线干跑；离线自检 `uefi/grub-esp/scripts/selftest-uefi-scripts.sh`。旧文档里仍写 `/dev/sda18`/`eldenesp` 的示例不可照抄。
 - `grub-esp/scripts/grubfat-build-uefi-bootimg.sh` 产出 **Android boot header v3**，本机 ABL「接受但不跳」（PITFALLS #387/#497）；写 `recovery_b` 用 p69/pc2 的 67 MB **header v2 / base 0 / text_offset=0 / flags=0xa** 件。
-- `slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh` 会把 `dtbo_a` 写 32 MiB 全 0（有备份但不可逆于原生 Android a 槽启动）；对现盘勿盲跑，先 `--check`。
+- `slot-gpt-bcb/scripts/uefi-a-slot-prepare.sh` 会把 `dtbo_a` 写 32 MiB 全 0（有备份但不可逆于原生 Android a 槽启动）；2026-12-27 起无 `--yes-wipe-dtbo-a` 直接拒绝，对现盘先 `--check`。
 - 写分区/GPT/槽/BCB 前先备份并读回；`fastboot --set-active` 单发 + 读回、禁连调/中断。
 
 ## 跨目录资产/证据指针

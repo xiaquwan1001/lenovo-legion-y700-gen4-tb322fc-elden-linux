@@ -2,7 +2,7 @@
 # grub-bootfiles.sh — 从 Android boot.img 取出「GRUB 直接启动」所需三件，并（可选）落到设备 /boot
 #
 # 背景（G1-29 后半）：UEFI 路线打通后，下一步 = 让 UEFI 侧的 bootloader（GRUB arm64-efi）
-#   从 ext4(linux17) 直接读 kernel/initrd，绕开 boot_b 的 96 MiB 槽限制。
+#   从 ext4(LABEL=linux) 直接读 kernel/initrd，绕开 boot_b 的 96 MiB 槽限制。
 #   boot.img 里的 kernel 是 **gzip 压缩**的，GRUB 不认 ⇒ 必须先解出来；dtb 在 v2 头里是独立段。
 #
 # 用法：
@@ -95,18 +95,18 @@ CMDLINE=$OUT/cmdline.txt
 set timeout=8
 set default=0
 
-menuentry "Elden Linux（GRUB 直启；内核/initrd 在 linux17）" {
-  search --no-floppy --label --set=root linux17
+menuentry "Elden Linux（GRUB 直启；内核/initrd 在 LABEL=linux）" {
+  search --no-floppy --label --set=root linux
   # 本板 Mu UEFI 是否经 EFI config table 传 DT 尚未验证 ⇒ 默认显式给 DTB（有 elden.dtb 才加这行）
   if [ -f ($root)/boot/elden.dtb ]; then devicetree ($root)/boot/elden.dtb; fi
-  linux ($root)/boot/Image CMDLINE_PLACEHOLDER root=LABEL=linux17 elden_bootmenu=grub
+  linux ($root)/boot/Image CMDLINE_PLACEHOLDER root=LABEL=linux elden_bootmenu=grub
   initrd ($root)/boot/initrd.img
 }
 
 menuentry "同内核 + initcall_debug（排障用）" {
-  search --no-floppy --label --set=root linux17
+  search --no-floppy --label --set=root linux
   if [ -f ($root)/boot/elden.dtb ]; then devicetree ($root)/boot/elden.dtb; fi
-  linux ($root)/boot/Image CMDLINE_PLACEHOLDER root=LABEL=linux17 elden_bootmenu=grub initcall_debug
+  linux ($root)/boot/Image CMDLINE_PLACEHOLDER root=LABEL=linux elden_bootmenu=grub initcall_debug
   initrd ($root)/boot/initrd.img
 }
 

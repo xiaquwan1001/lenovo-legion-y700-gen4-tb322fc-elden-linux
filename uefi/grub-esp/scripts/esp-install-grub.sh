@@ -9,14 +9,16 @@
 #   uefi/grub-esp/scripts/esp-install-grub.sh --activate            # 切成 BOOTAA64.EFI（先备份为 BOOTAA64.EFI.<tag>.bak）
 #   uefi/grub-esp/scripts/esp-install-grub.sh --rollback            # 用最近一次备份回滚 BOOTAA64.EFI
 # 选项：--efi FILE（默认 kernel/cache/build/grub-arm64/grubaa64.efi）、--tag NAME（默认取自 efi 的 sha 前 8 位）、
-#       --device root@IP（默认 root@192.168.7.1）、--esp-part /dev/sda18
+#       --device root@IP（默认 root@192.168.7.1）、--esp-part /dev/disk/by-partlabel/vendor_boot_b
+#       --dry-run 只打印计划（不 scp/不 ssh/不写设备；离线自检用）
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../.." && pwd)
 EFI=$ROOT/kernel/cache/build/grub-arm64/grubaa64.efi
 TAG=
 DEVICE=${DEVICE:-${TAB:-root@192.168.7.1}}
-ESP=/dev/sda18
+ESP=${ESP_PART:-/dev/disk/by-partlabel/vendor_boot_b}
 ACT=stage
+DRY=0
 SSHOPT=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes
          -o ConnectTimeout=8 -o ServerAliveInterval=15 -o ServerAliveCountMax=3)
 # 2026-11-18 审计 R4：设备侧 mount/cp/sha 都可能长时间不返回，一律套 timeout。
@@ -47,21 +49,46 @@ while [ $# -gt 0 ]; do
 		--esp-part) ESP=$2; shift 2;;
 		--activate) ACT=activate; shift;;
 		--rollback) ACT=rollback; shift;;
+		--dry-run) DRY=1; shift;;
 		-h|--help) sed -n '2,16p' "$0"; exit 0;;
 		*) echo "esp-install-grub: 未知参数 $1" >&2; exit 1;;
 	esac
 done
+
+# 2026-12-27 现盘守卫：/dev/sda18 = pstoreblk（8 MiB 内核 pstore 分区），绝不可当 ESP 写。
+guard_esp_part() {
+	local p=$1
+	case "$p" in
+		/dev/sda18|/dev/disk/by-partlabel/pstoreblk|*/pstoreblk)
+			echo "esp-install-grub: 拒绝 ESP=$p（现盘 /dev/sda18/pstoreblk 是 pstore 分区，不是 ESP；ESP 默认应为 /dev/disk/by-partlabel/vendor_boot_b）" >&2
+			exit 2;;
+	esac
+	if [ -e "$p" ] && [ "$(readlink -f "$p" 2>/dev/null)" = "/dev/sda18" ]; then
+		echo "esp-install-grub: 拒绝 ESP=$p → /dev/sda18（现盘 pstoreblk，不是 ESP）" >&2
+		exit 2
+	fi
+}
+guard_esp_part "$ESP"
 
 if [ "$ACT" != rollback ]; then
 	[ -r "$EFI" ] || { echo "读不到 $EFI" >&2; exit 1; }
 	sha=$(sha_direct "$EFI")
 	[ -n "$TAG" ] || TAG=${sha:0:8}
 	echo "[esp] 件 $EFI  sha256=$sha  tag=$TAG"
+fi
+if [ "$DRY" = 1 ]; then
+	echo "[esp] dry-run：device=$DEVICE esp=$ESP act=$ACT tag=${TAG:-auto}（不 scp/不 ssh/不写设备）"
+	if [ "$ACT" != rollback ]; then
+		echo "[esp] dry-run 将 scp $EFI → $DEVICE:/tmp/grub-$TAG.efi 并按 $ESP 挂载校验后执行 $ACT"
+	fi
+	exit 0
+fi
+if [ "$ACT" != rollback ]; then
 	timeout "$STMO" scp -q "${SSHOPT[@]}" "$EFI" "$DEVICE:/tmp/grub-$TAG.efi" || exit 1
 fi
 
 # 2026-11-18 审计 R4：写引导件前先核对 ESP 真的是那个 vfat 分区（GPT 重排后
-# /dev/sda18 可能已是别的分区），并留够 8 MiB；否则 cp 半途 ENOSPC 把
+# GPT 重排后分区路径可能已变），并留够 8 MiB；否则 cp 半途 ENOSPC 把
 # BOOTAA64.EFI 写残 —— ESP-first 路径同时失去旧件与完整新件 = 设备无引导。
 timeout "$STMO" ssh "${SSHOPT[@]}" "$DEVICE" "set -e
 [ -b $ESP ] || { echo '[esp] ERROR: $ESP 不是块设备（GPT 变了？）' >&2; exit 1; }

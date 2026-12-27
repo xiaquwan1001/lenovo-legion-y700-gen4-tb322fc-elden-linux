@@ -96,15 +96,15 @@ if [ -n "$CFG" ]; then
   say "嵌入外部菜单 $CFG（$(wc -c <"$EMBED") B）——设备上改不了，重建才生效"
 else
   cat >"$EMBED" <<'EOF'
-# ESP 上的 GRUB 桩：只负责找到 linux17（ext4）并把菜单交给 /boot/grub/grub.cfg
-# ⇒ 换内核/改启动项 = 改 linux17 上的文本文件，不必重打本 EFI。
+# ESP 上的 GRUB 桩：只负责找到 LABEL=linux（ext4）并把菜单交给 /boot/grub/grub.cfg
+# ⇒ 换内核/改启动项 = 改 LABEL=linux 上的文本文件，不必重打本 EFI。
 set timeout=30
-search --no-floppy --label --set=root linux17
+search --no-floppy --label --set=root linux
 if [ -n "$root" ] && [ -f ($root)/boot/grub/grub.cfg ]; then
   set prefix=($root)/boot/grub
   configfile $prefix/grub.cfg
 else
-  echo "GRUB: 找不到 linux17:/boot/grub/grub.cfg —— 落到应急 shell"
+  echo "GRUB: 找不到 LABEL=linux:/boot/grub/grub.cfg —— 落到应急 shell"
   set prefix=($root)/boot/grub
 fi
 EOF
@@ -143,7 +143,7 @@ if [ -z "$CFG" ]; then
 	python3 - "$OUT" <<'PY' || die "嵌入 cfg 不在产物里（memdisk 令牌未命中）"
 import sys
 blob = open(sys.argv[1], 'rb').read()
-need = [b'set timeout=30', b'linux17', b'/boot/grub/grub.cfg']
+need = [b'set timeout=30', b'search --no-floppy --label --set=root linux', b'/boot/grub/grub.cfg']
 miss = [t.decode() for t in need if t not in blob]
 if miss:
     print('GRUB-ARM64-MISS: ' + ','.join(miss), file=sys.stderr)

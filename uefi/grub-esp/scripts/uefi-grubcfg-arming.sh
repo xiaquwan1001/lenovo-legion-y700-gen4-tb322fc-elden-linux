@@ -91,29 +91,29 @@ insmod gfxmenu
 insmod ext2
 
 menuentry "A2' UEFI 复测：真 DTB + earlycon=efifb + panic=0（默认）" {
-  search --no-floppy --label --set=root linux17
+  search --no-floppy --label --set=root linux
   set elden_grub_log="21-A2p-selected"; save_env -f ($root)/boot/grub/grubenv elden_grub_log
   if devicetree ($root)/boot/elden.dtb; then set elden_grub_log="21-A2p-dtb-ok"; else set elden_grub_log="2A-A2p-dtb-FAIL"; fi
   save_env -f ($root)/boot/grub/grubenv elden_grub_log
-  if linux ($root)/boot/Image console=ttyGS0,115200 console=tty0 earlycon=efifb keep_bootcon loglevel=8 ignore_loglevel printk.devkmsg=on panic=0 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux17 androidboot.slot_suffix=_b elden_nocamera=1 root=LABEL=linux17 elden_bootmenu=grub-A2p; then set elden_grub_log="21-A2p-linux-ok"; else set elden_grub_log="2A-A2p-linux-FAIL"; fi
+  if linux ($root)/boot/Image console=ttyGS0,115200 console=tty0 earlycon=efifb keep_bootcon loglevel=8 ignore_loglevel printk.devkmsg=on panic=0 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b elden_nocamera=1 root=LABEL=linux elden_bootmenu=grub-A2p; then set elden_grub_log="21-A2p-linux-ok"; else set elden_grub_log="2A-A2p-linux-FAIL"; fi
   save_env -f ($root)/boot/grub/grubenv elden_grub_log
   if initrd ($root)/boot/initrd.img; then set elden_grub_log="21-A2p-initrd-ok-booting"; else set elden_grub_log="2A-A2p-initrd-FAIL"; fi
   save_env -f ($root)/boot/grub/grubenv elden_grub_log
 }
 
 menuentry "A2 panic=15 变体（对照：失败会自己重启回 b 槽）" {
-  search --no-floppy --label --set=root linux17
+  search --no-floppy --label --set=root linux
   set elden_grub_log="22-A2p15-selected"; save_env -f ($root)/boot/grub/grubenv elden_grub_log
   devicetree ($root)/boot/elden.dtb
-  linux ($root)/boot/Image console=ttyGS0,115200 console=tty0 earlycon=efifb keep_bootcon loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux17 androidboot.slot_suffix=_b elden_nocamera=1 root=LABEL=linux17 elden_bootmenu=grub-A2p15
+  linux ($root)/boot/Image console=ttyGS0,115200 console=tty0 earlycon=efifb keep_bootcon loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b elden_nocamera=1 root=LABEL=linux elden_bootmenu=grub-A2p15
   initrd ($root)/boot/initrd.img
 }
 
 menuentry "A 基线（无 earlycon，预期黑屏；留作单变量对照）" {
-  search --no-floppy --label --set=root linux17
+  search --no-floppy --label --set=root linux
   set elden_grub_log="23-Abase-selected"; save_env -f ($root)/boot/grub/grubenv elden_grub_log
   devicetree ($root)/boot/elden.dtb
-  linux ($root)/boot/Image console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux17 androidboot.slot_suffix=_b elden_nocamera=1 root=LABEL=linux17 elden_bootmenu=grub-Abase
+  linux ($root)/boot/Image console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b elden_nocamera=1 root=LABEL=linux elden_bootmenu=grub-Abase
   initrd ($root)/boot/initrd.img
 }
 

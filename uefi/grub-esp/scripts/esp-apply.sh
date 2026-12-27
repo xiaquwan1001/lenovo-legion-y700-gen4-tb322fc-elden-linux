@@ -1,5 +1,5 @@
 #!/bin/bash
-# esp-apply.sh — 把主机侧目录树「一条命令」组装成 FAT32 镜像并写进 eldenesp 分区（S5 自动化）。
+# esp-apply.sh — 把主机侧目录树「一条命令」组装成 FAT32 镜像并写进 ESP 分区（现盘 = LUN4 vendor_boot_b；S5 自动化）。
 #
 # 为什么需要它（device/docs/RUNBOOK-BRINGUP/LINUX-STATE-REPRO.md §8 第 2 条）：
 #   过去 S5 是「手搓 FAT32 + mcopy 逐个文件 + 手工算分区 LBA」三步，设备回线时最容易漏件。
@@ -14,10 +14,10 @@
 #
 # 选项：
 #   --esp-dir DIR     源目录（必填）；文件按相对路径落到镜像根
-#   --gpt FILE|DIR    LUN0 主表 dump：文件=24576 B 主表；目录=取 <目录>/gpt<LUN>-primary.bin
-#   --part NAME       目标分区名（默认 eldenesp）
-#   --lun N           LUN（默认 0）
-#   --img FILE        镜像落盘路径（默认 device/out/esp-apply-<时间戳>/eldenesp.img）
+#   --gpt FILE|DIR    GPT 主表 dump：文件=24576 B 主表；目录=取 <目录>/gpt<LUN>-primary.bin
+#   --part NAME       目标分区名（默认 vendor_boot_b；拒绝旧名 eldenesp/pstoreblk）
+#   --lun N           LUN（默认 4；现盘 ESP = LUN4 vendor_boot_b）
+#   --img FILE        镜像落盘路径（默认 device/out/esp-apply-<时间戳>/vendor_boot_b.img）
 #   --min-mib N       镜像下限 MiB（默认 64；内容更大时按内容 ×1.3 向上取整）
 #   --apply           真正写盘（默认 dry-run）
 #   --build-only      只组装镜像 + 自查，不写盘（离线自测用）
@@ -53,7 +53,7 @@ sha_direct() {
 	printf '%s\n' "$v"
 }
 
-ESP_DIR=""; GPT=""; PART=eldenesp; LUN=0; IMG=""; MIN_MIB=64
+ESP_DIR=""; GPT=""; PART=vendor_boot_b; LUN=4; IMG=""; MIN_MIB=64
 APPLY=0; ENTER_EDL=0; BUILD_ONLY=0; RESET_AFTER=0
 SN=${SN:-HA2EXB0E}
 # 主机工具落点 + 在线判据统一（PITFALLS #584 禁 `fastboot devices | grep -q`；#699 fastboot 不在 PATH）
@@ -81,12 +81,21 @@ while [ $# -gt 0 ]; do
 		--enter-edl) ENTER_EDL=1; shift ;;
 		--reset-after) RESET_AFTER=1; shift ;;
 		--mtools-dir) MTOOLS_DIR=$2; shift 2 ;;
-		-h|--help) sed -n '2,41p' "$0"; exit 0 ;;
+		-h|--help) sed -n '2,36p' "$0"; exit 0 ;;
 		*) echo "未知参数 $1（--help 看用法）" >&2; exit 2 ;;
 	esac
 done
+# 2026-12-27 现盘守卫：LUN0 已无 eldenesp；/dev/sda18/pstoreblk 是 pstore 分区，不可当 ESP 写。
+case "$PART" in
+	eldenesp)
+		echo "拒绝 --part eldenesp：现盘 LUN0 没有 eldenesp（2026-12-25 盘面）；ESP 在 LUN4 vendor_boot_b（默认值）" >&2
+		exit 2;;
+	pstoreblk)
+		echo "拒绝 --part pstoreblk：这是内核 pstore 分区，不是 ESP" >&2
+		exit 2;;
+esac
 [ -n "$ESP_DIR" ] && [ -d "$ESP_DIR" ] || { echo "缺 --esp-dir（或目录不存在）" >&2; exit 2; }
-[ -n "$GPT" ] || { echo "缺 --gpt（LUN0 主表 dump 文件或目录）" >&2; exit 2; }
+[ -n "$GPT" ] || { echo "缺 --gpt（GPT 主表 dump 文件或目录）" >&2; exit 2; }
 if [ -d "$GPT" ]; then
 	GPT=$(ls "$GPT"/gpt"$LUN"-primary.bin 2>/dev/null | head -1)
 	[ -n "$GPT" ] || { echo "目录里找不到 gpt${LUN}-primary.bin" >&2; exit 2; }
@@ -147,7 +156,7 @@ WANT_MIB=$(( (BYTES * 13 / 10 + 1048575) / 1048576 ))
 [ "$WANT_MIB" -lt "$MIN_MIB" ] && WANT_MIB=$MIN_MIB
 IMGSZ=$((WANT_MIB * 1048576))
 NSECT=$((IMGSZ / 4096))
-[ -n "$IMG" ] || { mkdir -p "$ROOT/device/out/esp-apply-$STAMP"; IMG=$ROOT/device/out/esp-apply-$STAMP/eldenesp.img; }
+[ -n "$IMG" ] || { mkdir -p "$ROOT/device/out/esp-apply-$STAMP"; IMG=$ROOT/device/out/esp-apply-$STAMP/vendor_boot_b.img; }
 
 echo "== 计划（LUN${LUN} 分区 ${PART}）=="
 echo "  分区区间   LBA ${P_START}..$((P_START + P_SECT - 1))  （${P_SECT} 扇区 = $((P_SECT * 4096 / 1048576)) MiB）"
@@ -221,7 +230,7 @@ mkdir -p "$READDIR"
 
 # ---- 写前门：现场读一次设备当前 GPT，核对「这个分区在设备上真的存在、起点一致、装得下」----
 # 为什么必须有这一步：P_START/P_SECT 来自**主机侧 dump**，若 dump 与设备现状不一致
-# （例：dump 里 eldenesp 在 LBA 123609088，设备上已没有这个分区 / 那段现在属 `linux`），
+# （例：dump 里旧 eldenesp 在 LBA 123609088，设备上已没有这个分区 / 那段现在属 `linux`），
 # 本脚本就会把 64 MiB 镜像写进另一个在用分区的中间（PITFALLS #675 同类事故）。
 # `-R` = --skip-reset ⇒ 两条 qdl 命令之间设备留在 9008（#674：不加就第二发必失败）。
 echo "[gate] 现场读 LUN${LUN} LBA0..5 核对分区位置"
