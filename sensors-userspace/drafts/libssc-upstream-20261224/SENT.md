@@ -19,3 +19,9 @@
 | PR `fix-message-130` #143 | https://codeberg.org/DylanVanAssche/libssc/pulls/143 | 2026-12-27T05:12:53 | API `state=open,title=fix-message-130` |
 | issue #141 回复 | https://codeberg.org/DylanVanAssche/libssc/issues/141#issuecomment-30815876 | 2026-12-27T05:14:59 | API comment by xuqianhui |
 | issue #141 追加回应 | https://codeberg.org/DylanVanAssche/libssc/issues/141#issuecomment-30815915 | 2026-12-27T05:17:04 | API comment by xuqianhui |
+
+## 2026-12-27 追加外发（PR 标题/正文修正，用户授权）
+
+- PR #143 `PATCH`：标题从分支名 `fix-message-130` 改为 `sensor: fail pending task on SSC firmware error event (message 130)`；正文补齐为 `pr-141-description.md` 去标题行后的全文（含 `Assisted-by` 披露行）。
+- API 回读：`state=open, mergeable=true, head=3b90734d, base=61d3f467`；正文与草稿逐字节一致；2 个 commit（`f80b7e88`、`3b90734d`）均含 `Signed-off-by`。未 force-push（提交树本就基于当前 main 且合并态）。
+- 维护者约束备注：Dylan 在 #141 要求 PR/issue 由人类撰写并测试，Codeberg 不接受 LLM projects；本轮按用户授权保留仓草稿 `Assisted-by` 披露行（最终措辞由用户裁定）。
