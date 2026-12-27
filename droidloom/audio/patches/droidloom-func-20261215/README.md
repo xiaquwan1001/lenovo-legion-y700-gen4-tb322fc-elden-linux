@@ -7,7 +7,7 @@
 
 | 级 | 判据 | 命令 | 本轮读数 |
 |---|---|---|---|
-| **P1（PCM 级，主判据）** | 宿主 sink monitor 录音 rms ≥ 100 LSB（≈ -50.3 dBFS） | `sh check-audio-output.sh --pcm <raw> [--min-rms 100]` | 全部臂 **FAIL**（rms 0.00）→ **未证实** |
+| **P1（PCM 级，主判据）** | 宿主 sink monitor 录音 rms ≥ 300 LSB（≈ -40.8 dBFS）；成对 A/B 时另要求 A ≥ 5×B | `sh check-audio-output.sh --pcm <raw> [--min-rms 300]` / `--pcm A --baseline B` | r106 全部臂 **FAIL**（rms 0.00）；2026-12-20 实测 B2/B3/B4 FAIL、A3/A2 PASS（§6 报告） |
 | **P2（图级旁证）** | `pw-dump` 中 `droidloom.playback.<gen>` 节点 + 2 条 link 接 `…HiFi__Speaker__sink` | 见 `reports/…r106…md` §4.2 的命令 | ✅ 成立（A 臂） |
 | **P3（日志级旁证）** | `journalctl -b _UID=1001 _SYSTEMD_USER_UNIT=droidloom-audio.service` 出现新 generation 的 `Playback 48000/2 PCM16, four shared buffers, generation <id>, burst_position=true` | `grep -c 'droidloom-audio: Playback'` | ✅ 每次起播 +1（generation 变更） |
 
@@ -16,12 +16,18 @@
 ## 本脚本（`check-audio-output.sh`）
 
 ```sh
-sh check-audio-output.sh --pcm <file.raw> [--min-rms 100]   # rc 0=PASS 1=FAIL 2=用法/缺文件
+sh check-audio-output.sh --pcm <file.raw> [--min-rms 300]   # rc 0=PASS 1=FAIL 2=用法/缺文件
+sh check-audio-output.sh --pcm <A.raw> --baseline <B.raw> [--min-rms 300] [--min-ratio 5]  # 成对 A/B 判据（推荐）
 sh check-audio-output.sh --gen {tone|zero} <out.raw> [secs] # 造样本（离线）
-sh check-audio-output.sh --selftest                         # 阴性对照：ok=5 bad=0
+sh check-audio-output.sh --selftest                         # 阴性对照：ok=8 bad=0
 ```
 
-`--selftest` 的 5 条（4 条必红 + 1 条正样本）：`tone→PASS`；`zero→FAIL(1)`；`empty→FAIL(1)`；`tone@min_rms=30000→FAIL`；缺文件→`rc=2`。
+`--selftest` 的 8 条：`tone→PASS`；`zero→FAIL(1)`；`empty→FAIL(1)`；`tone@min_rms=30000→FAIL`；缺文件→`rc=2`；
+B2-like 本底（rms≈113）在默认阈值 300 下→FAIL；成对 A3-like/B3-like→PASS；成对 B2-like/B3-like（ratio<5）→FAIL。
+
+2026-12-27 收紧口径：旧默认 100 与实测底噪（B2=113.52 / B3=77.70 / B4=86.13）贴近，B2 会误 PASS；
+默认阈值改为 **300**（B2/B3/B4 均 FAIL，A3=970.16 / A2=2416.42 / pcm1=574.59 仍 PASS），并加
+`--baseline/--min-ratio` 成对判据（A ≥ 5×B）；显式 `--min-rms 100` 仍可覆盖。
 
 ## 臂设计约束（本轮实测踩到的两条，别再踩）
 
