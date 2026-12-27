@@ -1,6 +1,6 @@
-# Codeberg / libssc 投递包（issue #141 回复 + PR）— 待用户润色发送
+# Codeberg / libssc 投递包（issue #141 回复 + PR）— 已发送
 
-状态：草稿/补丁/门禁已备；fork 分支 `xuqianhui:fix-message-130` 已 push（见 §1.1）；**尚未创建 PR、尚未发 issue 评论**。最终由用户改写润色、复跑确认并发送。
+状态（2026-12-27）：**PR [#143](https://codeberg.org/DylanVanAssche/libssc/pulls/143) 已创建（open）**；issue #141 回复已发（comment `30815876`，并追加 `30815915` 回应维护者 LLM 约束提醒）。fork 分支 `xuqianhui:fix-message-130`（`f80b7e8`/`3b90734`）为 PR 来源。以下草稿/门禁保留作存档。
 
 ## 1. Codeberg 本轮需要上报什么
 
@@ -24,7 +24,7 @@
 - 提交：`f80b7e8` sensor: fail pending task on firmware error event；`3b90734` mocking: add test for firmware error event
 - 创建 PR 页面：https://codeberg.org/DylanVanAssche/libssc/compare/main...xuqianhui:fix-message-130
 - 页面选择：合并到 `DylanVanAssche:main`，拉取自 `xuqianhui:fix-message-130`；标题/正文按 `pr-141-description.md` 润色后提交。
-- 状态：已 push，尚未创建 PR、尚未发 issue 回复。
+- 状态：已 push。PR 已创建：https://codeberg.org/DylanVanAssche/libssc/pulls/143（2026-12-27T05:12:53+01:00，open）；issue #141 回复已发（comment `30815876` / `30815915`）。
 
 ## 2. 补丁与证据
 

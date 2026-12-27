@@ -1636,6 +1636,42 @@ else
 	fi
 fi
 
+echo "== 28) 持久化显示/电源状态日志（elden-display-state timer + journald drop-in） =="
+# 2026-12-27 部署：30 s 采样 /var/lib/elden/display-state.tsv（17 列），journald 保留上限 2G/256 文件/2week。
+# 判据五件：脚本 sha 对齐 / service+timer 在 / timer enabled+active / TSV 存在且每行 17 列 / drop-in sha 对齐。
+DS_SCRIPT_SRC=$ROOT/kernel/power/scripts/elden-display-state.sh
+DS_SERVICE_SRC=$ROOT/distro/rootfs/debian/units-extra/elden-display-state.service
+DS_TIMER_SRC=$ROOT/distro/rootfs/debian/units-extra/elden-display-state.timer
+DS_CONF_SRC=$ROOT/distro/rootfs/debian/systemd/journald.conf.d/journal-persist-elden.conf
+DS_SHA_LOCAL=$(sha256sum "$DS_SCRIPT_SRC" 2>/dev/null | awk '{print $1}')
+DS_CONF_SHA=$(sha256sum "$DS_CONF_SRC" 2>/dev/null | awk '{print $1}')
+DS_SHA_DEV=$("${SSH[@]}" 'sha256sum /usr/local/sbin/elden-display-state.sh 2>/dev/null | awk "{print \$1}"' 2>/dev/null || true)
+DS_CONF_DEV=$("${SSH[@]}" 'sha256sum /etc/systemd/journald.conf.d/journal-persist-elden.conf 2>/dev/null | awk "{print \$1}"' 2>/dev/null || true)
+DS_STATE=$("${SSH[@]}" 'c=0
+[ -f /etc/systemd/system/elden-display-state.service ] || c=$((c+1))
+[ -f /etc/systemd/system/elden-display-state.timer ] || c=$((c+1))
+[ "$(systemctl is-enabled elden-display-state.timer 2>/dev/null)" = enabled ] || c=$((c+1))
+[ "$(systemctl is-active elden-display-state.timer 2>/dev/null)" = active ] || c=$((c+1))
+[ -s /var/lib/elden/display-state.tsv ] || c=$((c+1))
+[ -z "$(awk -F"\t" "NF!=17" /var/lib/elden/display-state.tsv 2>/dev/null)" ] || c=$((c+1))
+echo $c' 2>/dev/null || echo 9)
+if [ "${DS_STATE:-9}" = 0 ] && [ -n "$DS_SHA_LOCAL" ] && [ "$DS_SHA_DEV" = "$DS_SHA_LOCAL" ] && [ "$DS_CONF_DEV" = "$DS_CONF_SHA" ]; then
+	ok "display-state 采样器就绪（timer active，TSV 17 列，脚本/drop-in sha 与仓内一致）"
+elif [ "$MODE" = check ]; then
+	no "display-state 未就绪（缺件数=$DS_STATE，脚本 sha 设备=${DS_SHA_DEV:-无} 仓内=${DS_SHA_LOCAL:-无}，drop-in sha 设备=${DS_CONF_DEV:-无} 仓内=${DS_CONF_SHA:-无}）"
+else
+	put_file "$DS_SCRIPT_SRC" /usr/local/sbin/elden-display-state.sh 755 \
+	&& put_file "$DS_SERVICE_SRC" /etc/systemd/system/elden-display-state.service 644 \
+	&& put_file "$DS_TIMER_SRC" /etc/systemd/system/elden-display-state.timer 644 \
+	&& put_file "$DS_CONF_SRC" /etc/systemd/journald.conf.d/journal-persist-elden.conf 644 || no "display-state 落件失败"
+	"${SSH[@]}" 'set -e
+systemctl daemon-reload
+systemctl enable --now elden-display-state.timer >/dev/null 2>&1
+/bin/sh /usr/local/sbin/elden-display-state.sh tick
+systemctl restart systemd-journald' \
+		&& fix "display-state 已装（timer enabled+active，已采首行，journald 已重启）" || no "display-state 安装失败"
+fi
+
 echo
 if [ "$WARN" -gt 0 ]; then echo "提醒: $WARN 条 WARN（不影响达标判定与退出码；多为需人看的代理判据）"; fi
 if [ "$missing" -eq 0 ]; then echo "结果: 达标（MISS=0）"; exit 0; fi

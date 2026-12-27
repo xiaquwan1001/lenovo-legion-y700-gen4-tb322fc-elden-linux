@@ -3,10 +3,10 @@
 > 背景：2026-12-26 夜测试后平板亮屏过夜（电流 −0.75~−0.88A、电池 31°C、load 0.02–0.22），
 > 但「屏亮」结论只能由 `/var/lib/elden/suspend-resource.tsv` 反推——上一夜 boot 的 journal 已被清空，
 > 缺直接 `DPMS=On/Off` / 背光 / 锁屏状态日志。本草案给出一个**不依赖 journal 保留窗口**的持久化方法。
-> 性质：**设计 + 可运行原型（未部署）**；不改设备、不改既有服务、不提交 services.tsv。
-> 状态：**仍未部署**；2026-12-27 已在在线 Linux 设备（内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`）
-> 只读核实 sysfs 依赖，并在设备 dash 上跑过脚本 `selftest`/`probe`/`tick`/轮转（输出全在 `/tmp` 已清理）；
-> 未安装 timer、未改 `/etc`/`/usr`。实测结果与偏差见 §6。
+> 性质：**已部署**（脚本/units/journald drop-in 已落设备并 enable；2026-12-27）。
+> 状态：2026-12-27 14:13 CST 已上机部署并验收（timer enabled+active、TSV 17 列、drop-in 顺序生效）；
+> 落点：脚本 `kernel/power/scripts/elden-display-state.sh` → `/usr/local/sbin/`；units 在 `distro/rootfs/debian/units-extra/`；
+> journald drop-in 在 `distro/rootfs/debian/systemd/journald.conf.d/`。实测与偏差见 §6，部署记录见 §7。
 
 ## 0. 结论（数字先行）
 
@@ -35,10 +35,10 @@
 
 | 源（仓内，待落地） | 目标（设备） | 说明 |
 |---|---|---|
-| `device/drafts/persistent-display-log-20261227/elden-display-state.sh` | `/usr/local/sbin/elden-display-state.sh`（755） | 草案原型，可先 `selftest` |
-| 同上 `elden-display-state.service` | `/etc/systemd/system/elden-display-state.service` | oneshot；`ExecStart=/bin/sh /usr/local/sbin/elden-display-state.sh tick`（经 `/bin/sh` 走 D2 可解析，仿 T9） |
-| 同上 `elden-display-state.timer` | `/etc/systemd/system/elden-display-state.timer` | `OnBootSec=30s; OnUnitActiveSec=30s; AccuracySec=5s` |
-| 同上 `journal-persist-elden.conf` | `/etc/systemd/journald.conf.d/journal-persist-elden.conf` | journald 保留上限（见 §3） |
+| `kernel/power/scripts/elden-display-state.sh` | `/usr/local/sbin/elden-display-state.sh`（755） | 采样器源码，可先 `selftest` |
+| `distro/rootfs/debian/units-extra/elden-display-state.service` | `/etc/systemd/system/elden-display-state.service`（新根装 `/usr/lib/systemd/system/`） | oneshot；`ExecStart=/bin/sh /usr/local/sbin/elden-display-state.sh tick`（经 `/bin/sh` 走 D2 可解析，仿 T9） |
+| `distro/rootfs/debian/units-extra/elden-display-state.timer` | `/etc/systemd/system/elden-display-state.timer`（新根装 `/usr/lib/systemd/system/`） | `OnBootSec=30s; OnUnitActiveSec=30s; AccuracySec=5s` |
+| `distro/rootfs/debian/systemd/journald.conf.d/journal-persist-elden.conf` | `/etc/systemd/journald.conf.d/journal-persist-elden.conf` | journald 保留上限（见 §3） |
 
 > 落点遵循 T9 先例：脚本放仓内脚本源，units 放 `distro/rootfs/debian/units-extra/`（stage.sh 自动安装并建
 > `timers.target.wants` 软链），部署在 `phosh/scripts/deploy-desktop-shell.sh` 的 T9 段旁加一段 check/fix；
@@ -100,10 +100,10 @@ MaxRetentionSec=2week
   `journalctl --list-boots` 可跨多日，且 `journalctl -b -1` 在 boot-loop 后仍保留。
 - 边界：**不是**替代 display-state；journal 只保底，专用小日志提供无噪声、分钟级直接证据。
 
-## 4. 建议部署顺序（单独任务，未做）
+## 4. 部署顺序（已按此落地，见 §7）
 
-1. 把原型脚本落到 `distro/packaging/elden-userland/extra/usr/local/sbin/elden-display-state.sh`（或确认与 T9 同处），
-   units 落到 `distro/rootfs/debian/units-extra/`，并新增 `journal-persist-elden.conf` 到 stage overlay/部署脚本。
+1. 脚本落 `kernel/power/scripts/elden-display-state.sh`，units 落 `distro/rootfs/debian/units-extra/`，
+   journald drop-in 落 `distro/rootfs/debian/systemd/journald.conf.d/` 并由 `stage.sh` 安装到 `/etc/systemd/journald.conf.d/`。
 2. `phosh/scripts/deploy-desktop-shell.sh` 的 T9 段（§12）旁加新段：check 四件（脚本 sha、timer enabled+active、
    TSV ≥2 行、journald drop-in sha）→ fix 时 scp + `systemctl daemon-reload && systemctl enable --now
    elden-display-state.timer` + 立即 `tick` + `systemctl restart systemd-journald`。
@@ -123,7 +123,7 @@ MaxRetentionSec=2week
 - **不采集 `wakeup_count`**：其读取会阻塞（PITFALLS #651），已有采样器也套 timeout；本采样器只读普通小文件。
 - **不采集锁屏/blanked 语义**：phosh locked/blanked 状态需 D-Bus/gdb，成本高且版本相关；
   `drm_dpms` + `bl_power`/`actual_brightness` 已足以判「屏亮/屏灭」，会话锁屏态由夹具 `readback` 另行采集。
-- **未部署**：本目录只是可运行原型与设计（已做设备只读核实与 /tmp 脚本验证，见 §6）；实际落点/部署/验收全在后续任务。
+- **已部署**：2026-12-27 已在设备安装 timer + drop-in 并验收（见 §7）；后续只需观察跨夜数据。
 
 ## 6. 上机核实（2026-12-27，只读；未安装/未改 /etc /usr）
 
@@ -183,11 +183,32 @@ MaxRetentionSec=2week
 1. ~~`Documentation=file:///home/...` 写死家目录~~ 已改仓库 URL。
 2. ~~drop-in 排序坑~~ 已改名为 `journal-persist-elden.conf`（排在 `journal-max-retention.conf` 之后）。
 3. ~~README §2.2/§3/§6 口径~~ 已按实测修正（不用 `fb_blank` 判屏态；`bat_temp_mc` 实为 0.1°C；journald 根因/现状按 §6.3）。
-4. 部署前仍缺设备闭环（装上 timer 后）：`uinput-power`/ScreenSaver 熄屏→亮屏 30 s 内 TSV 出现 `Off` 与 `bl_power=4`、
-   以及 `reboot` 后 `boot_id` 变化且旧行保留（本次只读核实未做）。
+4. 仍待做的设备闭环（上机观察，非部署阻塞）：`uinput-power`/ScreenSaver 熄屏→亮屏 30 s 内 TSV 出现 `Off` 与 `bl_power=4`、
+   以及 `reboot` 后 `boot_id` 变化且旧行保留。
 
 ### 6.5 清理确认
 
 设备侧 `/tmp/elden-display-state-test.sh`、`/tmp/display-state-test.tsv`、`/tmp/display-rot.tsv*`、
 `/tmp/display-nodir` 已全部删除（`ls /tmp | grep display` 空）；`selftest` 自建临时目录由脚本自行删除；
 设备 `/var/lib`、`/etc`、`/usr`、systemd 单元均未写入。
+
+
+## 7. 部署记录（2026-12-27 14:13 CST，已完成）
+
+- 设备现态：`device-ctl who` 在线 Linux，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`，host=elden。
+- 备份（先备份后写）：`device/backup/display-state-deploy-20261227/` 存有 `/etc/systemd/journald.conf`（sha `995877ef…`）、
+  `/etc/systemd/journald.conf.d/journal-max-retention.conf`（sha `fad06ea3…`）与部署前 journal 状态（657.4M，保留 -2..0 boot）。
+- 落盘（全部经 `device-ctl put` 两侧 sha 对齐）：
+  - `/usr/local/sbin/elden-display-state.sh` 755，sha `fb440075…`
+  - `/etc/systemd/system/elden-display-state.service` 644，sha `fd5079e1…`
+  - `/etc/systemd/system/elden-display-state.timer` 644，sha `e10fa1a7…`
+  - `/etc/systemd/journald.conf.d/journal-persist-elden.conf` 644，sha `35cc3f24…`
+- 启用与验收：
+  - `systemctl daemon-reload && systemctl enable --now elden-display-state.timer` → `is-enabled=enabled`、`is-active=active`；
+  - 立即 `tick` → `/var/lib/elden/display-state.tsv` 表头 + 2 行，所有行 `awk -F'\t' '{print NF}'` = 17；
+  - `systemctl restart systemd-journald` 后 `systemd-analyze cat-config systemd/journald.conf` 显示
+    `journal-persist-elden.conf` 排在 `journal-max-retention.conf` 之后，生效 `SystemMaxUse=2G/SystemMaxFileSize=32M/SystemMaxFiles=256/MaxRetentionSec=2week`。
+- 回滚：`systemctl disable --now elden-display-state.timer && rm -f /etc/systemd/system/elden-display-state.{service,timer} /usr/local/sbin/elden-display-state.sh /etc/systemd/journald.conf.d/journal-persist-elden.conf /var/lib/elden/display-state.tsv && systemctl daemon-reload && systemctl restart systemd-journald`
+  （原 `/etc/systemd/journald.conf*` 未改动，仍可回拷 `device/backup/display-state-deploy-20261227/`）。
+- 仓内接线：`distro/rootfs/debian/stage.sh` 安装 journald drop-in；`distro/rootfs/debian/units-extra/` 自动装 units 并建
+  `timers.target.wants`；`phosh/scripts/deploy-desktop-shell.sh` §28 做 check/fix 与 sha 对齐。

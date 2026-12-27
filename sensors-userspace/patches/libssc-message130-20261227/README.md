@@ -1,6 +1,6 @@
 # libssc message 130 (firmware error event) — 补丁备料（2026-12-27）
 
-状态：**host 与上机证据已收齐；未提 PR；分支已 push 到 fork `xuqianhui:fix-message-130`（`f80b7e8`、`3b90734`）；最终回复/PR 正文与润色操作单已备在 `../../drafts/libssc-upstream-20261224/`（`issue-141-reply-draft.md`、`pr-141-description.md`、`POLISH.md`），待用户润色复跑发送**。
+状态：**已发送（2026-12-27）**：PR [#143](https://codeberg.org/DylanVanAssche/libssc/pulls/143) 已创建（open，来源分支 `xuqianhui:fix-message-130`，`f80b7e8`/`3b90734`）；issue #141 回复已发（comment `30815876` + `30815915`）。草稿/回执存 `../../drafts/libssc-upstream-20261224/`（`SENT.md`、`POLISH.md`）。
 基线：上游 `main` `61d3f46`（Codeberg `DylanVanAssche/libssc`，issue #141）。
 
 > 约束：维护者 Dylan 要求 PR 必须由人撰写并测试（Codeberg 不接受 LLM 项目）。

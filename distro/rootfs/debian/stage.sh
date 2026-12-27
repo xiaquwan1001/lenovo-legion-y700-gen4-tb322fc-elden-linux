@@ -224,6 +224,18 @@ if [ "$MODE" != check ]; then
 	EOF
 	ok "greetd 覆盖：phrog drop-in 失效 + EnvironmentFile 去 export"
 
+
+	# 4c/6b journald 保留上限 drop-in（2026-12-27）：默认 SystemMaxFiles=100 被 RTC 归零轮转触顶，
+	# 旧 boot journal 被清空 ⇒ 跨夜 DPMS 取证丢失。命名必须排在 journal-max-retention.conf 之后。
+	if [ -d "$HERE/systemd/journald.conf.d" ]; then
+		mkdir -p "$STAGE/etc/systemd/journald.conf.d"
+		for _j in "$HERE/systemd/journald.conf.d"/*.conf; do
+			[ -f "$_j" ] || continue
+			install -D -m 644 "$_j" "$STAGE/etc/systemd/journald.conf.d/$(basename "$_j")"
+		done
+		ok "journald drop-in: $(ls "$HERE/systemd/journald.conf.d"/*.conf 2>/dev/null | wc -l) 个 → /etc/systemd/journald.conf.d/"
+	fi
+
 	# usb0 lifeline 的 DHCP 配置。为什么值得放进 overlay（2026-10-26 实测）：
 	#   缺它 ⇒ /init 只能回落到 /run 里的内联配置（也能用），但更关键的是**主机侧拿不到地址**时
 	#   人会以为"USB 网卡坏了"。内容与 Alpine 侧一致：**不发默认网关**（发了宿主机就把上网
