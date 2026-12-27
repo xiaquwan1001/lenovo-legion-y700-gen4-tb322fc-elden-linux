@@ -197,7 +197,7 @@ selftest() {
 
 # ---------------------------------------------------------------- 主流程
 case "$MODE" in
-	--selftest) selftest; exit $? ;;
+	--selftest) echo "screen_teardown=N/A (host-only selftest，无 Linux 面板)"; selftest; exit $? ;;
 esac
 
 run_checks; rc=$?
@@ -228,6 +228,8 @@ if [ "$MODE" = "--tick" ]; then
 fi
 
 echo "== 汇总：PASS=$PASSES FAIL=$FAILS SKIP=$SKIPS =="
+# 屏态终态：本件是只读探针（不改屏态/无 restore 阶段/不起窗口），不适用熄屏断言。
+echo "screen_teardown=N/A (read-only probe: 不改屏态、无 restore 阶段; 不把屏留在亮态的责任在启屏夹具)"
 # 退出码语义（2026-12-10 定）：--tick = 留档器，恒 0（否则 systemd 每 6 h 记一次 failed，真红被噪声淹没）；
 # --check / 默认 = 判据退出码（0=无 FAIL，1=有 FAIL）。设备不可达（下面那条）永远 rc=2。
 if [ "$MODE" = "--tick" ]; then exit 0; fi

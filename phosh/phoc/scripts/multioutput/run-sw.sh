@@ -234,10 +234,15 @@ run_one() {
 		printf '[dry-run] python3 %s --evidence %s --mode %s --build %s --usr-phoc-sha %s --out %s/summary.json\n' \
 			"$ASSERT_PY" "$evid" "$mode" "$BUILD" "$USR_PHOC_SHA" "$evid"
 		printf '[dry-run] device-ctl ssh (S_TIMEOUT=60) rm -rf %s; check absent\n' "$BASE"
+		say "screen_teardown=N/A (nested/headless phoc fixture: 不驱动物理面板)"
 		return 0
 	fi
 
 	mkdir -p "$evid"
+	# 屏态终态：本夹具为 nested/headless phoc 隔离场景，不驱动物理面板 → 显式记 N/A + 原因
+	printf 'screen_teardown=N/A\nscreen_teardown_reason=host-side nested/headless phoc fixture（不驱动物理面板；live 会话屏态不受本夹具控制）\n' \
+		> "$evid/screen-teardown.txt"
+	say "screen_teardown=N/A (nested/headless phoc fixture: 不驱动物理面板)"
 	local arc=0
 	if ! dctl_get "$tar" "$work/out.tar"; then
 		echo "fetch: device-ctl get failed for $tar" >&2
@@ -320,6 +325,7 @@ selftest() {
 	else
 		say "run-sw.sh --selftest: FAIL"
 	fi
+	say "screen_teardown=N/A (host-only selftest: 无 Linux 面板)"
 	return $rc
 }
 

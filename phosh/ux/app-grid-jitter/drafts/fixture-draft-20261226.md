@@ -312,3 +312,17 @@ rounds/<arm>-r<n>/
 5. **`wl-screenrec` 是否存在**：本仓无证据（未证实）；不用它作依赖。
 6. **uinput-touch 尾偏**：现有代码无参数移除 120 ms 尾偏 / UI_DEV_DESTROY 延迟；是否要加 `--tail-ms`（改既有 C 文件）需用户/主管裁决，本草案只用 N3 长滑对照规避。
 7. **设备窗口冻结**：`human-device-batches-20261226.md` §0 用户裁决「本批人工设备批次暂不做」；P1/P2 执行要看是否解冻或另开窗。
+
+---
+
+## 附：收尾屏态终态口径（2026-12-27 增补；device/fixtures 统一入口）
+
+- 根因：2026-12-26 夜夹具收尾后显示器留在亮屏（`idle-delay=0` 永不自动熄屏）⇒ 整夜 −0.75A、37 次低电 boot-loop。
+- 统一口径（L1/L2 设备侧夹具）：`restore` 之后必须执行 `device/scripts/fixture-screen-teardown.sh --out <证据目录>`
+  （内部走 `device/fixtures/adapters/screen.sh` → 会话总线 `org.gnome.ScreenSaver.SetActive(true)` →
+  `readback-restore.sh` 读回 → `assert_lib.py display_off`），要求读回 `drm_dpms=Off` 或 `bl_power=4`；
+  失败/阻塞不得写 PASS。挂起分支（`--mode suspend`）要求 `suspend_ok_after > suspend_ok_before`（未上机）。
+- 无 Linux 面板的场景（host-only / QEMU / nested-headless / 只读探针）显式打印
+  `screen_teardown=N/A (<原因>)`；`screen-teardown` DSL 场景必须在 restore 之后写 `screen-teardown blank|suspend|na <原因>`。
+- 状态：**host 侧 selftest/validate-only 全绿；设备侧仅单点可逆验证（ScreenSaver.SetActive true → dpms=Off）**；
+  本草案涉及的各夹具完整上机重跑：**未上机**。

@@ -46,6 +46,19 @@ CLEANED=0
 dc() { LOCK_WAIT="${LOCK_WAIT:-120}" timeout -k 5 60 "$DCTL" "$@"; }
 dc_ssh() { LOCK_WAIT="${LOCK_WAIT:-120}" timeout -k 5 60 "$DCTL" ssh "$@"; }
 say() { printf '%s\n' "$*" | tee -a "$SUMMARY"; }
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+teardown_screen() {
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		say "screen_teardown=FAIL reason=missing-helper $SCREEN_TEARDOWN_SH"
+		return 4
+	fi
+	local tout rc=0
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$OUT" 2>&1) || rc=$?
+	printf '%s\n' "$tout" >> "$OUT/screen-teardown.log" 2>/dev/null || true
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | tee -a "$SUMMARY"
+	return "$rc"
+}
 
 write_ctl() {
 	cat > "$TMP/phosh2018-ctl.sh" <<'EOF'
@@ -101,6 +114,10 @@ cleanup() {
 	if [ -n "${ORIG_LOCK:-}" ]; then
 		dc_ssh "runuser -u xuqianhui1001 -- dbus-run-session -- gsettings set org.gnome.settings-daemon.peripherals.touchscreen orientation-lock $ORIG_LOCK >/dev/null 2>&1 || true" >/dev/null 2>&1 || true
 		say "orientation_lock_restored=$ORIG_LOCK"
+	fi
+	# 收尾统一屏态终态：restore 之后熄屏并读回 drm_dpms=Off（防亮屏过夜）
+	if ! teardown_screen; then
+		say "WARN=screen_teardown_not_off（请人工确认屏幕已灭）"
 	fi
 	if [ -f "$LOG" ]; then
 		{

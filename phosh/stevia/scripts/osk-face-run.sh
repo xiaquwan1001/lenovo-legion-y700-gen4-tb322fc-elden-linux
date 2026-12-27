@@ -33,6 +33,28 @@ ok()   { echo "  PASS  $*"; PASS=$((PASS+1)); }
 bad()  { echo "  FAIL  $*"; FAIL=$((FAIL+1)); }
 skip() { echo "  SKIP  $*"; SKIP=$((SKIP+1)); }
 
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+TEARDOWN_OUT=""
+TEARDOWN_DONE=0
+teardown_screen() {
+  [ "${DRY:-0}" = 1 ] && return 0
+  [ -n "${TEARDOWN_OUT:-}" ] || return 0
+  [ "$TEARDOWN_DONE" = 1 ] && return 0
+  TEARDOWN_DONE=1
+  local tout rc=0
+  if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+    echo "  FAIL  screen_teardown=FAIL reason=missing-helper $SCREEN_TEARDOWN_SH"
+    FAIL=$((FAIL+1))
+    return 4
+  fi
+  tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$TEARDOWN_OUT" 2>&1) || rc=$?
+  printf '%s\n' "$tout" > "$TEARDOWN_OUT/screen-teardown.log" 2>/dev/null || true
+  printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | sed 's/^/  /'
+  if [ "$rc" = 0 ]; then ok "screen_teardown=PASS (drm_dpms=Off)"; else bad "screen_teardown=FAIL rc=$rc"; fi
+  return "$rc"
+}
+
 U() { local b64; b64=$(printf '%s' "$1" | base64 -w0)
   S "su - $UNAME_ -c \"XDG_RUNTIME_DIR=/run/user/$UID_ DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$UID_/bus WAYLAND_DISPLAY=wayland-0 sh -c \\\"echo $b64 | base64 -d | sh\\\"\""; }
 
@@ -202,6 +224,8 @@ face_setup() {
 
 main() {
   OUT=$OUTROOT/$FACE; mkdir -p "$OUT/shots"
+  TEARDOWN_OUT=$OUT
+  [ "$DRY" = 1 ] || trap 'teardown_screen || true' EXIT
   # ★追加而非清空（2026-12-10 19:1x：早先版本每次 run 都 `: >` ⇒ 前一次场景的读数被抹掉，事后对不上账）
   mkdir -p "$OUT"
   echo "== face $FACE =="
@@ -246,6 +270,9 @@ EOS
     all)  SCEN_S1; SCEN_S1B; SCEN_S1C; SCEN_S1D ;;
   esac
   echo "== $FACE 汇总：PASS=$PASS FAIL=$FAIL SKIP=$SKIP =="
+  # 收尾统一屏态终态（restore 之后；EXIT trap 兼作提前退出兜底）
+  teardown_screen || true
+  echo "== $FACE 汇总（含屏态终态）：PASS=$PASS FAIL=$FAIL SKIP=$SKIP =="
   [ "$FAIL" -eq 0 ]
 }
 

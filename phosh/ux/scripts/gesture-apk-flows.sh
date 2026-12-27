@@ -1283,12 +1283,32 @@ run_dry() {
 }
 
 # --------------------------------------------------------------------------- 收尾（只清自己的东西）
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+TEARDOWN_ARMED=0
+TEARDOWN_DONE=0
+teardown_screen() {
+	[ "${TEARDOWN_ARMED:-0}" = 1 ] || return 0
+	[ "$TEARDOWN_DONE" = 1 ] && return 0
+	TEARDOWN_DONE=1
+	TEARDOWN_ARMED=0
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		echo "gesture-apk-flows: screen_teardown=FAIL reason=missing-helper $SCREEN_TEARDOWN_SH" >&2
+		return 4
+	fi
+	local tout rc=0
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$LOGDIR" 2>&1) || rc=$?
+	printf '%s\n' "$tout" >> "$LOGDIR/main.log" 2>/dev/null || true
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' >&2 || true
+	return "$rc"
+}
+
 cleanup() {
 	local id
 	for id in "${OWNED[@]:-}"; do
 		[ -n "$id" ] || continue
 		target_kill "$id"
 	done
+	teardown_screen || true
 }
 trap 'cleanup' EXIT INT TERM
 
@@ -1331,12 +1351,17 @@ out=$(dctl wait-ssh "$SSH_WAIT") || {
 	exit 3
 }
 printf '%s\n' "$out" >>"$LOG"
+# 设备已接触（后续会启 app/全屏/手势）：从此刻起无论正常还是提前退出都要熄屏并读回 dpms=Off
+TEARDOWN_ARMED=1
 dctl windows >>"$LOG" 2>&1 || true
 dctl lock-state >>"$LOG" 2>&1 || true
 printf 'geom=%s edge_x=%s edge_y=%s swipe_in=%s attach_ms=%s settle=%s target=%s\n' \
 	"$GEOM" "$EDGE_X" "$EDGE_Y" "$SWIPE_IN" "$ATTACH_MS" "$SETTLE" "$TARGET_KIND" >>"$LOG"
 rc=0
 run_all "${SEL[@]}" || rc=$?
+local_trc=0
+teardown_screen || local_trc=$?
+if [ "$local_trc" != 0 ] && [ "$rc" = 0 ]; then rc=1; fi
 if [ "$JSON" = 1 ]; then
 	print_json "$rc"
 else

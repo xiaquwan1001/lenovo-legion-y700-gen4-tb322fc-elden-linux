@@ -86,11 +86,13 @@ remove)
 run-now)
 	SC start "$UNIT.service"; rc=$?
 	echo "run-now: start $UNIT.service rc=$rc"
+	echo "screen_teardown=N/A (只读探针定时器：不改变屏态/无 restore 阶段)"
 	SC show "$UNIT.service" -p Result 2>/dev/null
 	ls -1t "$ROOT"/device/logs/ux-ticks/*.txt 2>/dev/null | head -1
 	;;
 status)
 	echo "== unit（$SCOPE）=="
+	echo "screen_teardown=N/A (unit 安装器/只读定时探针：不改变屏态)"
 	SC show "$UNIT.timer" -p ActiveState -p NextElapseUSecRealtime -p LastTriggerUSec 2>/dev/null || echo "（timer 未安装）"
 	echo "== 最近留档 =="
 	ls -1t "$ROOT"/device/logs/ux-ticks/*.txt 2>/dev/null | head -3 || echo "（无留档）"

@@ -33,7 +33,8 @@
 #      翻转前后各 3 帧落盘（f6-frames/）
 #   F7 进程/日志纪律：pids==1、journal CRITICAL/assertion/claim 失败计数==0、无 coredump
 #   F8 恢复读回：先 `restore_device`，再 9 项读回（stock sha/pids/greetd/divert/hold/
-#                orientation-lock/transform/residual/iio-sensor-proxy）
+#                orientation-lock/transform/residual/iio-sensor-proxy）+ dpms/actual_brightness/
+#                idle-delay；最后统一屏态终态（熄屏 + 读回 drm_dpms=Off）。
 #
 # 说明：F2/F3/F4/F5a/F5b/F5c/F5d/F5e/F6 需 SensorProxy 替身（L1）；F5d 另需 uinput-power（默认
 #       phosh/out/tools/uinput-power，可 UINPUT_POWER= 覆盖）；F5a/F5b/F5c/F5d/F5e/F6 需同轮 F1
@@ -180,7 +181,11 @@ CLEANED=0
 RESTORED=0
 RESULT=FAIL
 ORIG_LOCK=""
+ORIG_DPMS=""
+ORIG_BRIGHT=""
+ORIG_IDLE=""
 START_EPOCH=""
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
 
 AS_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$DEV_HOME XDG_RUNTIME_DIR=$RUN_DIR DBUS_SESSION_BUS_ADDRESS=$BUS_ADDR"
 WL_USER="setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=$DEV_HOME XDG_RUNTIME_DIR=$RUN_DIR WAYLAND_DISPLAY=$WAYLAND_DISP DBUS_SESSION_BUS_ADDRESS=$BUS_ADDR"
@@ -203,6 +208,31 @@ orient_lock_get() { dc_ssh "$AS_USER gsettings get $GLOBAL_SCHEMA orientation-lo
 orient_lock_set() { dc_ssh "$AS_USER gsettings set $GLOBAL_SCHEMA orientation-lock $1 >/dev/null 2>&1 || true" >/dev/null 2>&1 || true; }
 wlr_transform() { dc_ssh "$WL_USER wlr-randr --output DSI-1 2>/dev/null | grep -i 'Transform:'" 2>/dev/null | tail -1 | tr -d '\r'; }
 wlr_scale() { dc_ssh "$WL_USER wlr-randr --output DSI-1 2>/dev/null | grep -i 'Scale:'" 2>/dev/null | tail -1 | tr -d '\r'; }
+# 屏态读回（只读）：dpms / actual_brightness / idle-delay
+screen_read() {
+	case "$1" in
+	dpms) dc_ssh 'cat /sys/class/drm/card*-DSI-1/dpms 2>/dev/null' 2>/dev/null | tail -1 | tr -d '\r' ;;
+	brightness) dc_ssh 'cat /sys/class/backlight/*/actual_brightness 2>/dev/null' 2>/dev/null | tail -1 | tr -d '\r' ;;
+	idle_delay) dc_ssh "$AS_USER gsettings get org.gnome.desktop.session idle-delay 2>/dev/null" 2>/dev/null | tail -1 | tr -d '\r' ;;
+	esac
+}
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+teardown_screen() {
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] bash %s --out %s\n' "$SCREEN_TEARDOWN_SH" "$OUT"
+		return 0
+	fi
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		say "screen_teardown=FAIL reason=missing-helper $SCREEN_TEARDOWN_SH"
+		return 4
+	fi
+	local tout rc=0
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$OUT" 2>&1) || rc=$?
+	mkdir -p "$OUT/logs" 2>/dev/null || true
+	printf '%s\n' "$tout" >> "$OUT/logs/screen-teardown.log" 2>/dev/null || true
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | tee -a "$SUMMARY"
+	return "$rc"
+}
 journal_phosh() { dc_ssh "journalctl -b --since '@$1' --no-pager -o short-precise | grep -E 'phosh\\[[0-9]+\\]'" 2>/dev/null | tr -d '\r'; }
 wait_for_log() {
 	local pat="$1" timeout_s="${2:-10}" i
@@ -387,6 +417,9 @@ cleanup() {
 	echo
 	echo "== 恢复设备（撤件 + 还原）=="
 	restore_device
+	if ! teardown_screen; then
+		[ "$RESULT" = PASS ] && RESULT=FAIL
+	fi
 	printf 'RESULT=%s\n' "$RESULT" >> "$SUMMARY"
 	rm -rf "$TMP" 2>/dev/null || true
 	echo "证据目录：$OUT"
@@ -565,6 +598,9 @@ case_f0() {
 	divert=$(dc_ssh 'dpkg-divert --list 2>/dev/null | grep -c elden-phosh-override || true' | tail -1 | tr -d '\r')
 	holds=$(dc_ssh 'apt-mark showhold 2>/dev/null' | tr -d '\r')
 	ORIG_LOCK=$(orient_lock_get)
+	ORIG_DPMS=$(screen_read dpms)
+	ORIG_BRIGHT=$(screen_read brightness)
+	ORIG_IDLE=$(screen_read idle_delay)
 	tr=$(wlr_transform)
 	scale=$(wlr_scale)
 	START_EPOCH=$(dc_ssh 'date +%s' | tail -1 | tr -d '\r')
@@ -576,6 +612,9 @@ case_f0() {
 		echo "greetd=$greetd"
 		echo "divert_elden_phosh_override=$divert"
 		echo "orientation_lock=$ORIG_LOCK"
+		echo "drm_dpms=$ORIG_DPMS"
+		echo "actual_brightness=$ORIG_BRIGHT"
+		echo "idle_delay=$ORIG_IDLE"
 		echo "wlr_$tr"
 		echo "wlr_$scale"
 		echo "-- apt-mark showhold --"
@@ -1253,7 +1292,7 @@ case_f8() {
 	journal_phosh "$((START_EPOCH - 1))" > "$JOURNAL" 2>/dev/null || true
 
 	local r="$OUT/restore-verification.log" sha pids greetd divert holds lock tr scale badtmpenv hasexists
-	local active accel
+	local active accel dpms bright idle td_dpms
 	: > "$r"
 	# 1) stock sha（轮询 ≤60 s：greetd 重启后 phosh 才起来）
 	sha=""
@@ -1280,6 +1319,9 @@ case_f8() {
 	hasexists=$(dc_ssh 'pid=$(ps -eo pid=,comm= | awk "\$2==\"phosh\"{print \$1; exit}"); [ -n "$pid" ] && (tr "\0" "\n" < /proc/$pid/environ | grep -c "^G_MESSAGES_DEBUG=" || true) || echo none' 2>/dev/null | tail -1 | tr -d '\r')
 	active=$(dc_ssh 'systemctl is-active iio-sensor-proxy 2>/dev/null || true' | tail -1 | tr -d '\r')
 	accel=$(dc_ssh 'busctl --system get-property net.hadess.SensorProxy /net/hadess/SensorProxy net.hadess.SensorProxy HasAccelerometer 2>/dev/null || true' | tail -1 | tr -d '\r')
+	dpms=$(screen_read dpms)
+	bright=$(screen_read brightness)
+	idle=$(screen_read idle_delay)
 
 	local ok=0 fail_items=""
 	{
@@ -1298,6 +1340,9 @@ case_f8() {
 		echo "8_phosh_environ_G_MESSAGES_DEBUG=$hasexists (expect 0)"
 		echo "9_iio_sensor_proxy=$active (expect active)"
 		echo "9_has_accelerometer=$accel (expect b true)"
+		echo "10_drm_dpms=$dpms (expect ${ORIG_DPMS:-On})"
+		echo "11_actual_brightness=$bright (expect ${ORIG_BRIGHT:-<F0 原值>})"
+		echo "12_idle_delay=$idle (expect ${ORIG_IDLE:-<F0 原值>})"
 	} | tee "$r"
 	[ "$sha" = "$STOCK_SHA" ] || fail_items="$fail_items phosh_sha"
 	[ "$pids" = 1 ] || fail_items="$fail_items phosh_pids"
@@ -1314,9 +1359,19 @@ case_f8() {
 	[ "$hasexists" = 0 ] || fail_items="$fail_items phosh_env_debug"
 	[ "$active" = active ] || fail_items="$fail_items iio_sensor_proxy"
 	[ "$accel" = "b true" ] || fail_items="$fail_items has_accelerometer"
+	[ "$dpms" = "${ORIG_DPMS:-On}" ] || fail_items="$fail_items drm_dpms"
+	if [ -n "$ORIG_BRIGHT" ]; then [ "$bright" = "$ORIG_BRIGHT" ] || fail_items="$fail_items actual_brightness"; fi
+	if [ -n "$ORIG_IDLE" ]; then [ "$idle" = "$ORIG_IDLE" ] || fail_items="$fail_items idle_delay"; fi
+	# 统一屏态终态：restore 之后熄屏并读回 drm_dpms=Off
+	if ! teardown_screen; then
+		fail_items="$fail_items screen_teardown"
+	fi
+	td_dpms=$(screen_read dpms)
+	echo "13_screen_teardown_dpms=$td_dpms (expect Off)" >> "$r"
+	[ "$td_dpms" = Off ] || fail_items="$fail_items screen_teardown_dpms"
 	if [ -z "$fail_items" ]; then
 		ok=1
-		say "f8=PASS restore_verification=9/9"
+		say "f8=PASS restore_verification=12/12 screen_teardown=PASS(dpms=Off)"
 		return 0
 	fi
 	say "f8=FAIL failed_items=$fail_items"

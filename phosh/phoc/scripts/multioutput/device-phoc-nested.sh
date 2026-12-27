@@ -884,4 +884,8 @@ S7) mode_S7 ;;
 esac
 
 note "done mode=$MODE"
+# 屏态终态：本件在设备侧跑 nested/headless phoc 隔离场景，不驱动物理面板（无 restore 阶段）→ N/A。
+note "screen_teardown=N/A"
+note "screen_teardown_reason=device-side nested/headless phoc fixture（不驱动物理面板）"
+say "device-phoc-nested: screen_teardown=N/A (nested/headless phoc fixture: 不驱动物理面板)"
 say "device-phoc-nested: done mode=$MODE run=$RUN"

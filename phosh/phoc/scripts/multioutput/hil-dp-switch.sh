@@ -118,6 +118,17 @@ run_hil() {
 		r=$((r + 1))
 	done
 	echo "hil-dp-switch: done rc=$rc evidence=$EVID_BASE"
+	# 收尾统一屏态终态：最后一轮以 ON 结束 ⇒ 必须熄屏并读回 drm_dpms=Off（防亮屏过夜）
+	local td_out td_rc=0
+	if [ -x "$REPO/device/scripts/fixture-screen-teardown.sh" ]; then
+		td_out=$(bash "$REPO/device/scripts/fixture-screen-teardown.sh" --out "$EVID_BASE" 2>&1) || td_rc=$?
+		printf '%s\n' "$td_out" > "$EVID_BASE/screen-teardown.log" 2>/dev/null || true
+		printf '%s\n' "$td_out" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)='
+	else
+		echo "screen_teardown=FAIL reason=missing-helper"
+		td_rc=4
+	fi
+	[ "$td_rc" = 0 ] || rc=1
 	return $rc
 }
 
@@ -144,6 +155,7 @@ selftest() {
 	else
 		echo "hil-dp-switch.sh --selftest: FAIL"
 	fi
+	echo "screen_teardown=N/A (host-only selftest: 无 Linux 面板)"
 	return $rc
 }
 

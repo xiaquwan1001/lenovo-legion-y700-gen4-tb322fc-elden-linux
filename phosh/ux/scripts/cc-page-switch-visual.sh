@@ -333,6 +333,26 @@ dev_cap() { # dev_cap <region> <outdir> <prefix> <count> <panel|->  → stdout =
 	dsh "timeout -k 2 60 $AS_USER sh $DEV_CAP '$1' '$2' '$3' $4 '$5'"
 }
 
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+TD_ARMED=0
+TD_DONE=0
+teardown_screen() {
+	[ "${TD_ARMED:-0}" = 1 ] || return 0
+	[ "$TD_DONE" = 1 ] && return 0
+	TD_DONE=1
+	TD_ARMED=0
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		printf 'screen_teardown=FAIL reason=missing-helper %s\n' "$SCREEN_TEARDOWN_SH" >&2
+		return 4
+	fi
+	local tout rc=0
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$LOGDIR" 2>&1) || rc=$?
+	printf '%s\n' "$tout" >> "$LOGDIR/main.log" 2>/dev/null || true
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' >&2 || true
+	return "$rc"
+}
+
 # --------------------------------------------------------------------------- dry-run
 if [ "$DRY" = 1 ]; then
 	echo "# cc-page-switch-visual --dry-run（默认）：只打印将执行的调用，不连设备、不建日志目录"
@@ -360,6 +380,9 @@ diag() {
 	printf '%s\n' "$*" >>"$LOG"
 	printf '%s\n' "$*" >&2
 }
+# 设备已接触（后续会醒屏/起 cc 窗口）：无论正常还是提前退出都要熄屏并读回 dpms=Off
+TD_ARMED=1
+trap 'teardown_screen || true' EXIT INT TERM
 
 DEVHASH_DIR=/dev/shm/elden-vis
 
@@ -646,6 +669,9 @@ echo "== 8) 收尾 + 判定"
 cleanup_cc
 trap - EXIT INT TERM
 dsh "rm -rf $DEVHASH_DIR /dev/shm/sc.png /dev/shm/rs.png /tmp/elden-vis-cc.log 2>/dev/null; true" >>"$LOG" 2>&1
+TEARDOWN=PASS
+teardown_screen || TEARDOWN=FAIL
+trap - EXIT INT TERM
 POST_CC=$(cc_count)
 MINE=0
 [ -n "${pid:-}" ] && dsh "kill -0 $pid 2>/dev/null" >/dev/null 2>&1 && MINE=1
@@ -662,7 +688,7 @@ printf 'trials=%s\nfirst_ms_median=%s\nfirst_lo_ms_median=%s\nsettle_ms_median=%
 	"$ok_trials" "${F_MED:-}" "${FLO_MED:-}" "${S_MED:-}" "${S_MAX:-}" "${SMAP_MED:-}" "${CHANNEL:-}" "$NEG_CHANGES" "$CLEAN" "$REGION"
 diag "trial 成立 $ok_trials/$NTRIAL；first 中位 ${F_MED:-?} ms；settle 中位 ${S_MED:-?} ms（最大 ${S_MAX:-?}）；采样间隔 ${SMAP_MED:-?} ms；通道 ${CHANNEL:-?} ms；阴性 $NEG_CHANGES；收尾 $CLEAN（pre=$PRE_CC post=${POST_CC:-?} mine=$MINE）"
 
-if vsw_verdict "$ok_trials" "$NTRIAL" "${S_MED:-}" "$BOUND_MS" "$NEG_CHANGES" && [ "$CLEAN" = ok ]; then
+if vsw_verdict "$ok_trials" "$NTRIAL" "${S_MED:-}" "$BOUND_MS" "$NEG_CHANGES" && [ "$CLEAN" = ok ] && [ "$TEARDOWN" = PASS ]; then
 	echo "结论：PASS —— $ok_trials/$NTRIAL 次切页都测到「首变 → 落定」；settle 中位 ${S_MED} ms（最大 ${S_MAX} ms，上限 ${BOUND_MS} ms）；首变中位 ${F_MED} ms（真值在 ${FLO_MED}–${F_MED} ms）；采样间隔 ${SMAP_MED:-?} ms；阴性对照 ${NEG_CHANGES} 帧变化（应为 0）"
 	rc=0
 else

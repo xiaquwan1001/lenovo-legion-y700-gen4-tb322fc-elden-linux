@@ -483,3 +483,17 @@ bash device/scripts/fixture/fixture-run.sh --restore-only --tag restorep0
   `device/scripts/touch-calib.sh`、`phosh/ux/scripts/atspi-probe.{sh,py}`、`phosh/ux/scripts/ux-capture.sh`
 - 布局真源：`phosh/stevia/stevia-350/drafts/stevia-350-rework-20261226/0002-layouts-Add-a-split-two-thumb-layout-for-us.patch`
   （`src/layouts/us-split.json`，`width: 17`）
+
+---
+
+## 附：收尾屏态终态口径（2026-12-27 增补；device/fixtures 统一入口）
+
+- 根因：2026-12-26 夜夹具收尾后显示器留在亮屏（`idle-delay=0` 永不自动熄屏）⇒ 整夜 −0.75A、37 次低电 boot-loop。
+- 统一口径（L1/L2 设备侧夹具）：`restore` 之后必须执行 `device/scripts/fixture-screen-teardown.sh --out <证据目录>`
+  （内部走 `device/fixtures/adapters/screen.sh` → 会话总线 `org.gnome.ScreenSaver.SetActive(true)` →
+  `readback-restore.sh` 读回 → `assert_lib.py display_off`），要求读回 `drm_dpms=Off` 或 `bl_power=4`；
+  失败/阻塞不得写 PASS。挂起分支（`--mode suspend`）要求 `suspend_ok_after > suspend_ok_before`（未上机）。
+- 无 Linux 面板的场景（host-only / QEMU / nested-headless / 只读探针）显式打印
+  `screen_teardown=N/A (<原因>)`；`screen-teardown` DSL 场景必须在 restore 之后写 `screen-teardown blank|suspend|na <原因>`。
+- 状态：**host 侧 selftest/validate-only 全绿；设备侧仅单点可逆验证（ScreenSaver.SetActive true → dpms=Off）**；
+  本草案涉及的各夹具完整上机重跑：**未上机**。

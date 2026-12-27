@@ -238,6 +238,33 @@ dctl() { # dctl <device-ctl 子命令> [参数...] → stdout+stderr = 输出，
 	"$DC" "$@" 2>&1
 }
 
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+DEVICE_TEARDOWN_ARMED=0
+teardown_screen() {
+	[ "$DRY" = 1 ] && return 0
+	[ "$DEVICE_TEARDOWN_ARMED" = 1 ] || return 0
+	DEVICE_TEARDOWN_ARMED=0
+	local tout rc=0
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		printf 'screen_teardown=FAIL reason=missing-helper\n' >>"$LOG"
+		return 4
+	fi
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$LOGDIR" 2>&1) || rc=$?
+	printf '%s\n' "$tout" >>"$LOG" 2>/dev/null || true
+	if [ "${JSON:-0}" = 1 ]; then
+		printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' >>"$LOG" 2>/dev/null || true
+	else
+		printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' >&2 || true
+	fi
+	return "$rc"
+}
+arm_teardown() {
+	[ "$DRY" = 1 ] && return 0
+	DEVICE_TEARDOWN_ARMED=1
+	trap 'teardown_screen || true' EXIT
+}
+
 # dsh <POSIX sh 片段> —— 经 device-ctl ssh 在设备上跑（root 身份；要会话身份时片段自带 $AS_USER）
 dsh() { dctl ssh "$1"; }
 
@@ -1170,6 +1197,8 @@ out=$(dctl wait-ssh "${SSH_WAIT:-20}") || {
 	exit 3
 }
 printf '%s\n' "$out" >>"$LOG"
+# 设备已接触（后续可能醒屏/启 OSK/全屏 app）：从此刻起无论正常退出还是提前失败都要熄屏
+arm_teardown
 # 前置：把设备从锁屏/空闲里拉起来（幂等；2026-12-01 实测踩到 —— LockedHint 在 phosh 0.46 上恒 no，
 # 锁屏时它仍报 "already unlocked"，于是 `wtype`/`ydotool` 的注入全落到锁屏上，T55 判成「删了 0 字节」）。
 # 判据不看 LockedHint，看**有没有 toplevel**：锁屏/空闲态下 `wlrctl toplevel list` 为空。

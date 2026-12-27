@@ -43,6 +43,23 @@ bad()  { echo "  FAIL  $*"; FAIL=$((FAIL+1)); }
 skip() { echo "  SKIP  $*"; SKIP=$((SKIP+1)); }
 rc()   { [ "$FAIL" -eq 0 ]; }
 
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
+teardown_screen() {
+	local tout rc=0
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		echo "  FAIL  screen_teardown=FAIL reason=missing-helper $SCREEN_TEARDOWN_SH"
+		FAIL=$((FAIL+1))
+		return 4
+	fi
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$OUT" 2>&1) || rc=$?
+	mkdir -p "$OUT" 2>/dev/null || true
+	printf '%s\n' "$tout" > "$OUT/screen-teardown.log" 2>/dev/null || true
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | sed 's/^/  /'
+	if [ "$rc" = 0 ]; then ok "screen_teardown=PASS (drm_dpms=Off)"; else bad "screen_teardown=FAIL rc=$rc"; fi
+	return "$rc"
+}
+
 # 以登录用户身份在设备上跑。命令体 host 侧 base64 后送达：中间层（ssh→su 登录 shell）
 # 不会预先展开 $ 变量（直接嵌文本会被远层 shell 吃掉 $OSK_* —— 2026-12-10 实测踩过，与 t115 同解）
 U() {
@@ -569,6 +586,8 @@ run_matrix() {
 	check_readings "$OUT/readings.log"; local crc=$?
 	# 收尾：关客户端窗口 + 清设备临时件（helper 保留给下一场景/下一面，收尾清理统一由 --cleanup 做）
 	U "pkill -f oskr73-big.txt 2>/dev/null; pkill -x gnome-text-editor 2>/dev/null; pkill -x gtk4-demo 2>/dev/null" >/dev/null 2>&1
+	# 收尾统一屏态终态：熄屏 + 读回 drm_dpms=Off（防亮屏过夜）
+	teardown_screen || crc=1
 	echo "读数: $OUT/readings.log"
 	return $crc
 }
@@ -595,6 +614,10 @@ EOS
 	S "pgrep -x oskr73-virt; grep -l oskr73-touch /sys/class/input/input*/name 2>/dev/null; ps -eo args | grep -c '[e]xec 3>/tmp/oskr73-fifo'" \
 		| sed 's/^/  残留检查: /'
 	ok "设备临时件清理完成"
+	# 收尾统一屏态终态：--cleanup 是正式收尾入口，同样要熄屏并读回 dpms=Off
+	local trc=0
+	teardown_screen || trc=$?
+	return "$trc"
 }
 
 usage() { sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
@@ -603,8 +626,8 @@ while [ $# -gt 0 ]; do
 	case "$1" in
 		--face) FACE=$2; shift 2 ;;
 		--scenario) SCENARIO=$2; shift 2 ;;
-		--check) shift; check_readings "${1:?--check 需要读数文件}"; exit $? ;;
-		--selftest) selftest; exit $? ;;
+		--check) shift; echo "screen_teardown=N/A (host-only 读数判定，无 Linux 面板)"; check_readings "${1:?--check 需要读数文件}"; exit $? ;;
+		--selftest) echo "screen_teardown=N/A (host-only selftest，无 Linux 面板)"; selftest; exit $? ;;
 		--prepare) prepare_only; exit $? ;;
 		--cleanup) cleanup_device; exit $? ;;
 		--help|-h) usage ;;

@@ -291,4 +291,7 @@ if [ "$res_cap" -ne 0 ] || [ "$res_touch" -ne 0 ]; then
 fi
 [ -f "$OUT/capture-meta.tsv" ] || say "note: 无 capture-meta.tsv（未启用采集或采集器失败）"
 say "round done uptime=$T_ROUND_END rc=0"
+# 屏态终态：本件是设备侧单轮 worker（无 restore 阶段）；宿主 app-grid-jitter-fixture.sh 在全部轮次
+# 结束后统一调 device/scripts/fixture-screen-teardown.sh 熄屏并读回 drm_dpms=Off。
+say "screen_teardown=N/A（device-side per-round worker: 无 restore 阶段，由宿主 fixture 统一收尾）"
 exit 0

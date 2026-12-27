@@ -36,6 +36,7 @@ DEVICE_CTL=${DEVICE_CTL:-$ROOT/device/scripts/device-ctl}
 LOCK_SH=${LOCK_SH:-$ROOT/device/scripts/device-lock.sh}
 ANALYZE=${ANALYZE_PY:-$ROOT/phosh/ux/scripts/app-grid-jitter-analyze.py}
 ROUND_SH=${ROUND_SH:-$ROOT/phosh/ux/scripts/app-grid-jitter-round.sh}
+SCREEN_TEARDOWN_SH=${SCREEN_TEARDOWN_SH:-$ROOT/device/scripts/fixture-screen-teardown.sh}
 CAPTURE_LOCAL=${CAPTURE_LOCAL:-$ROOT/phosh/scripts/tools/jitter-capture}
 OUTROOT=${FIXTURE_OUTROOT:-$ROOT/phosh/reports/artifacts}
 DEV_UID=${DEV_UID:-1001}
@@ -340,6 +341,24 @@ EOS
 	note "[restore] 读回落 $out（§6 逐项人工核；有异常须停手）"
 }
 
+# 收尾统一屏态终态（restore 之后）：熄屏 + 读回 drm_dpms=Off（device/fixtures 统一入口）
+teardown_screen() {
+	if [ "$DRY" = 1 ]; then
+		printf '[dry-run] %s --out %s\n' "$SCREEN_TEARDOWN_SH" "$OUT"
+		return 0
+	fi
+	if [ ! -x "$SCREEN_TEARDOWN_SH" ]; then
+		note "[teardown] screen_teardown=FAIL reason=missing-helper $SCREEN_TEARDOWN_SH"
+		return 4
+	fi
+	local tout rc=0
+	tout=$(bash "$SCREEN_TEARDOWN_SH" --out "$OUT" 2>&1) || rc=$?
+	printf '%s\n' "$tout" > "$OUT/screen-teardown.log" 2>/dev/null || true
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_off|screen_teardown|screen_teardown_reason)=' | tee -a "$OUT/screen-teardown.log" >/dev/null 2>&1 || true
+	printf '%s\n' "$tout" | grep -E '^(drm_dpms|bl_power|screen_teardown)=' || true
+	return "$rc"
+}
+
 # ------------------------------------------------------------------ env.txt
 write_env() {
 	local f="$OUT/env.txt"
@@ -417,6 +436,8 @@ cmd_run() {
 	done
 
 	restore_readback
+	local trc=0
+	teardown_screen || trc=$?
 	[ "$DRY" = 1 ] || write_summary
 
 	if [ "$DRY" = 1 ]; then
@@ -427,6 +448,10 @@ cmd_run() {
 	ROUND_STATUS=$(for r in $(seq 1 "$ROUNDS"); do
 		grep -m1 '^VERDICT=' "$OUT/rounds/$ARM-r$r/analyze.out" 2>/dev/null | cut -d= -f2 || echo "NO-ANALYZE"
 	done | sort -u | tr '\n' ' ')
+	if [ "$trc" != 0 ]; then
+		note "[teardown] screen_teardown FAIL rc=$trc（屏态终态未达 dpms=Off）"
+		return 1
+	fi
 	case "$ROUND_STATUS" in
 	"PASS ") return 0 ;;
 	*) note "[summary] 逐轮 VERDICT: $ROUND_STATUS（详见 $OUT/summary.txt）"; return 4 ;;
@@ -438,6 +463,9 @@ selftest() {
 	local tmp pass=0 failn=0 chk real_ctl
 	real_ctl=$DEVICE_CTL      # 桩替换前先留真件（坐标换算接缝仍走它）
 	tmp=$(mktemp -d /tmp/app-grid-jitter-selftest.XXXXXX)
+	# 屏态终态桩（selftest 不碰设备；真件是 device/scripts/fixture-screen-teardown.sh）
+	printf '#!/bin/sh\necho drm_dpms=Off\necho screen_teardown=PASS\nexit 0\n' > "$tmp/teardown-stub.sh"
+	chmod +x "$tmp/teardown-stub.sh"
 	chk() { # chk <名字> <rc> [备注]
 		if [ "$2" = 0 ]; then pass=$((pass + 1)); echo "  PASS  $1";
 		else failn=$((failn + 1)); echo "  FAIL  $1${3:+  $3}"; fi
@@ -566,7 +594,7 @@ PYGEN
 
 	ENVBASE=(env DEVICE_CTL="$stub" TOUCH_NATIVE_CTL="$real_ctl" STUB_LOG="$log" STUB_DIR="$stubdir" \
 		ANALYZE_PY="$ANALYZE" FIXTURE_NAP=0 FIXTURE_OUTROOT="$tmp/out" CAPTURE_LOCAL="$fakecap" \
-		DEVICE_LOCK_HELD=1)
+		SCREEN_TEARDOWN_SH="$tmp/teardown-stub.sh" DEVICE_LOCK_HELD=1)
 
 	# --- 5) 注入类用例缺 --allow-input ⇒ rc=3，且不碰设备 ---
 	: >"$log"
@@ -631,7 +659,7 @@ PYGEN
 	else
 		local ENVREV=(env DEVICE_CTL="$stub" TOUCH_NATIVE_CTL="$real_ctl" STUB_LOG="$log" \
 			STUB_DIR="$revdir" ANALYZE_PY="$ANALYZE" FIXTURE_NAP=0 FIXTURE_OUTROOT="$tmp/out" \
-			CAPTURE_LOCAL="$fakecap" DEVICE_LOCK_HELD=1)
+			CAPTURE_LOCAL="$fakecap" SCREEN_TEARDOWN_SH="$tmp/teardown-stub.sh" DEVICE_LOCK_HELD=1)
 		: >"$log"
 		out=$("${ENVREV[@]}" bash "$SELF" run --arm stock --case C2 --rounds 1 --allow-input \
 			--out "$tmp/run_orig" 2>&1); rc=$?
