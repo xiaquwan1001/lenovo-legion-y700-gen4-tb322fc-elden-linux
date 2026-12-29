@@ -1,0 +1,704 @@
+{
+  "expect": "baseline",
+  "failures": 0,
+  "scenarios": {
+    "same_tick_pairs_1": {
+      "calls": [
+        {
+          "sender": ":1.1",
+          "method": "ClaimAccelerometer",
+          "serial": 2,
+          "ms": 153.19,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.1",
+          "method": "ReleaseAccelerometer",
+          "serial": 3,
+          "ms": 152.94,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.1",
+          "method": "ClaimAccelerometer",
+          "serial": 4,
+          "ms": 2.51,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.1",
+          "method": "ReleaseAccelerometer",
+          "serial": 5,
+          "ms": 1.14,
+          "result": "ok"
+        }
+      ],
+      "states": [
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          "a",
+          1,
+          1,
+          1,
+          0,
+          0,
+          2,
+          3,
+          3
+        ],
+        [
+          "A",
+          1,
+          0,
+          1,
+          1,
+          0,
+          2,
+          3,
+          3
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          4,
+          4
+        ]
+      ],
+      "depth_events": [],
+      "observed": {
+        "n": 1,
+        "max_depth": 2,
+        "poll_calls": 2,
+        "toggles": 2,
+        "depth": 0
+      },
+      "server_exit": 0,
+      "server_stderr": [
+        "REPLY :1.1 2 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.1 3 ok",
+        "REPLY :1.1 4 ok",
+        "REPLY :1.1 5 ok"
+      ],
+      "poll_events": [
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=2",
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=1"
+      ],
+      "status": "pass"
+    },
+    "same_tick_pairs": {
+      "calls": [
+        {
+          "sender": ":1.3",
+          "method": "ClaimAccelerometer",
+          "serial": 2,
+          "ms": 151.52,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.3",
+          "method": "ReleaseAccelerometer",
+          "serial": 3,
+          "ms": 151.61,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.3",
+          "method": "ClaimAccelerometer",
+          "serial": 4,
+          "ms": 151.5,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.3",
+          "method": "ReleaseAccelerometer",
+          "serial": 5,
+          "ms": 151.54,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.3",
+          "method": "ClaimAccelerometer",
+          "serial": 6,
+          "ms": 151.46,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.3",
+          "method": "ReleaseAccelerometer",
+          "serial": 7,
+          "ms": 151.46,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.3",
+          "method": "ClaimAccelerometer",
+          "serial": 8,
+          "ms": 2.32,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.3",
+          "method": "ReleaseAccelerometer",
+          "serial": 9,
+          "ms": 1.13,
+          "result": "ok"
+        }
+      ],
+      "states": [
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6
+        ],
+        [
+          "a",
+          1,
+          1,
+          1,
+          0,
+          0,
+          6,
+          7,
+          7
+        ],
+        [
+          "A",
+          1,
+          0,
+          1,
+          1,
+          0,
+          6,
+          7,
+          7
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          1,
+          0,
+          6,
+          8,
+          8
+        ]
+      ],
+      "depth_events": [],
+      "observed": {
+        "n": 3,
+        "max_depth": 6,
+        "poll_calls": 6,
+        "toggles": 6,
+        "depth": 0
+      },
+      "server_exit": 0,
+      "server_stderr": [
+        "REPLY :1.3 2 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.3 4 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.3 6 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.3 7 ok",
+        "REPLY :1.3 5 ok",
+        "REPLY :1.3 3 ok",
+        "REPLY :1.3 8 ok",
+        "REPLY :1.3 9 ok"
+      ],
+      "poll_events": [
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=2",
+        "POLL state=1 depth=3",
+        "POLL state=0 depth=4",
+        "POLL state=1 depth=5",
+        "POLL state=0 depth=6",
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=1"
+      ],
+      "status": "pass"
+    },
+    "same_tick_pairs_6": {
+      "calls": [
+        {
+          "sender": ":1.5",
+          "method": "ClaimAccelerometer",
+          "serial": 2,
+          "ms": 151.65,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ReleaseAccelerometer",
+          "serial": 3,
+          "ms": 151.82,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ClaimAccelerometer",
+          "serial": 4,
+          "ms": 151.62,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ReleaseAccelerometer",
+          "serial": 5,
+          "ms": 151.75,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ClaimAccelerometer",
+          "serial": 6,
+          "ms": 151.58,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ReleaseAccelerometer",
+          "serial": 7,
+          "ms": 151.68,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ClaimAccelerometer",
+          "serial": 8,
+          "ms": 151.55,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ReleaseAccelerometer",
+          "serial": 9,
+          "ms": 151.61,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ClaimAccelerometer",
+          "serial": 10,
+          "ms": 151.52,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ReleaseAccelerometer",
+          "serial": 11,
+          "ms": 151.54,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ClaimAccelerometer",
+          "serial": 12,
+          "ms": 151.48,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ReleaseAccelerometer",
+          "serial": 13,
+          "ms": 151.47,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ClaimAccelerometer",
+          "serial": 14,
+          "ms": 1.28,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.5",
+          "method": "ReleaseAccelerometer",
+          "serial": 15,
+          "ms": 1.13,
+          "result": "ok"
+        }
+      ],
+      "states": [
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          12,
+          12
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          12,
+          12
+        ],
+        [
+          "a",
+          1,
+          1,
+          1,
+          0,
+          0,
+          12,
+          13,
+          13
+        ],
+        [
+          "A",
+          1,
+          0,
+          1,
+          1,
+          0,
+          12,
+          13,
+          13
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          1,
+          0,
+          12,
+          14,
+          14
+        ]
+      ],
+      "depth_events": [],
+      "observed": {
+        "n": 6,
+        "max_depth": 12,
+        "poll_calls": 12,
+        "toggles": 12,
+        "depth": 0
+      },
+      "server_exit": 0,
+      "server_stderr": [
+        "REPLY :1.5 2 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.5 4 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.5 6 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.5 8 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.5 10 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.5 12 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.5 13 ok",
+        "REPLY :1.5 11 ok",
+        "REPLY :1.5 9 ok",
+        "REPLY :1.5 7 ok",
+        "REPLY :1.5 5 ok",
+        "REPLY :1.5 3 ok",
+        "REPLY :1.5 14 ok",
+        "REPLY :1.5 15 ok"
+      ],
+      "poll_events": [
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=2",
+        "POLL state=1 depth=3",
+        "POLL state=0 depth=4",
+        "POLL state=1 depth=5",
+        "POLL state=0 depth=6",
+        "POLL state=1 depth=7",
+        "POLL state=0 depth=8",
+        "POLL state=1 depth=9",
+        "POLL state=0 depth=10",
+        "POLL state=1 depth=11",
+        "POLL state=0 depth=12",
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=1"
+      ],
+      "status": "pass"
+    },
+    "nested_claim_on_close": {
+      "calls": [
+        {
+          "sender": ":1.7",
+          "method": "ClaimAccelerometer",
+          "serial": 2,
+          "ms": 2.45,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.7",
+          "method": "ReleaseAccelerometer",
+          "serial": 3,
+          "ms": 151.34,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.8",
+          "method": "ClaimAccelerometer",
+          "serial": 2,
+          "ms": 152.55,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.8",
+          "method": "ReleaseAccelerometer",
+          "serial": 3,
+          "ms": 1.14,
+          "result": "ok"
+        }
+      ],
+      "states": [
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "a",
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          "a",
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          "a",
+          1,
+          1,
+          1,
+          1,
+          0,
+          2,
+          3,
+          3
+        ],
+        [
+          "A",
+          1,
+          0,
+          1,
+          2,
+          0,
+          2,
+          3,
+          3
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          4,
+          4
+        ]
+      ],
+      "depth_events": [],
+      "observed": {
+        "max_depth": 2,
+        "poll_calls": 4,
+        "toggles": 4
+      },
+      "server_exit": 0,
+      "server_stderr": [
+        "REPLY :1.7 2 ok",
+        "REPLY :1.7 3 ok",
+        "REPLY :1.8 2 ok",
+        "REPLY :1.8 3 ok"
+      ],
+      "poll_events": [
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=1",
+        "POLL state=1 depth=2",
+        "POLL state=0 depth=1"
+      ],
+      "status": "pass"
+    },
+    "light_pairs": {
+      "calls": [
+        {
+          "sender": ":1.10",
+          "method": "ClaimLight",
+          "serial": 2,
+          "ms": 151.38,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.10",
+          "method": "ReleaseLight",
+          "serial": 3,
+          "ms": 151.42,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.10",
+          "method": "ClaimLight",
+          "serial": 4,
+          "ms": 151.37,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.10",
+          "method": "ReleaseLight",
+          "serial": 5,
+          "ms": 151.39,
+          "result": "ok"
+        },
+        {
+          "sender": ":1.10",
+          "method": "ClaimLight",
+          "serial": 6,
+          "ms": 151.36,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.10",
+          "method": "ReleaseLight",
+          "serial": 7,
+          "ms": 151.35,
+          "result": "ok"
+        }
+      ],
+      "states": [
+        [
+          "l",
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          6,
+          6
+        ],
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "depth_events": [],
+      "observed": {
+        "n": 3,
+        "max_depth": 6,
+        "poll_calls": 6,
+        "toggles": 6
+      },
+      "server_exit": 0,
+      "server_stderr": [
+        "REPLY :1.10 2 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.10 4 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.10 6 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.10 7 ok",
+        "REPLY :1.10 5 ok",
+        "REPLY :1.10 3 ok"
+      ],
+      "poll_events": [
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=2",
+        "POLL state=1 depth=3",
+        "POLL state=0 depth=4",
+        "POLL state=1 depth=5",
+        "POLL state=0 depth=6"
+      ],
+      "status": "pass"
+    }
+  }
+}

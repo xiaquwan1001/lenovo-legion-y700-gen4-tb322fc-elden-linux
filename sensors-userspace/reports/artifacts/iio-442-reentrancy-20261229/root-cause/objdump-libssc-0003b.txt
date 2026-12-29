@@ -1,0 +1,114 @@
+# libssc.so.2 0.4.4-2.1+0001-0003b (installed on device) sha256:
+2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0  /tmp/libssc2-0004b-20261229/work/prev-so/usr/lib/aarch64-linux-gnu/libssc.so.2
+# symbols (offsets match device crash stack):
+000000000000c890 T ssc_sensor_accelerometer_close_sync@@LIBSSC_0.4.0
+000000000000ca6c T ssc_sensor_accelerometer_open_sync@@LIBSSC_0.4.0
+0000000000009d20 T ssc_sensor_get_type@@LIBSSC_0.4.0
+
+## ssc_common_wait_sync_context: 0x7f80..0x7fd4 (frame #21 = 0x7fb4, after g_main_context_iteration(TRUE))
+0000000000007f80 <ssc_sensor_get_type@@LIBSSC_0.4.0-0x1da0>:
+    7f80:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+    7f84:	910003fd 	mov	x29, sp
+    7f88:	f9000bf3 	str	x19, [sp, #16]
+    7f8c:	aa0003f3 	mov	x19, x0
+    7f90:	97fff720 	bl	5c10 <g_mutex_lock@plt>
+    7f94:	b9402260 	ldr	w0, [x19, #32]
+    7f98:	35000160 	cbnz	w0, 7fc4 <qmi_device_open_finish@plt+0x2204>
+    7f9c:	d503201f 	nop
+    7fa0:	aa1303e0 	mov	x0, x19
+    7fa4:	97fff63b 	bl	5890 <g_mutex_unlock@plt>
+    7fa8:	97fff672 	bl	5970 <g_main_context_default@plt>
+    7fac:	52800021 	mov	w1, #0x1                   	// #1
+    7fb0:	97fff628 	bl	5850 <g_main_context_iteration@plt>
+    7fb4:	aa1303e0 	mov	x0, x19
+    7fb8:	97fff716 	bl	5c10 <g_mutex_lock@plt>
+    7fbc:	b9402260 	ldr	w0, [x19, #32]
+    7fc0:	34ffff00 	cbz	w0, 7fa0 <qmi_device_open_finish@plt+0x21e0>
+    7fc4:	aa1303e0 	mov	x0, x19
+    7fc8:	f9400bf3 	ldr	x19, [sp, #16]
+    7fcc:	a8c27bfd 	ldp	x29, x30, [sp], #32
+    7fd0:	17fff630 	b	5890 <g_mutex_unlock@plt>
+    7fd4:	d503201f 	nop
+
+## handle_report g_signal_emit: 0x8920..0x8960 (frames #9/#10 = 0x8950 / 0x8ab4)
+
+0000000000008928 <ssc_sensor_get_type@@LIBSSC_0.4.0-0x13f8>:
+    8928:	d2800000 	mov	x0, #0x0                   	// #0
+    892c:	97fff511 	bl	5d70 <g_log@plt>
+    8930:	f9400e80 	ldr	x0, [x20, #24]
+    8934:	aa1603e6 	mov	x6, x22
+    8938:	b9401a63 	ldr	w3, [x19, #24]
+    893c:	52800002 	mov	w2, #0x0                   	// #0
+    8940:	b94012e1 	ldr	w1, [x23, #16]
+    8944:	a9419005 	ldp	x5, x4, [x0, #24]
+    8948:	aa1903e0 	mov	x0, x25
+    894c:	97fff2f5 	bl	5520 <g_signal_emit@plt>
+    8950:	aa1603e0 	mov	x0, x22
+    8954:	52800021 	mov	w1, #0x1                   	// #1
+    8958:	97fff36a 	bl	5700 <g_array_free@plt>
+    895c:	f9401280 	ldr	x0, [x20, #32]
+
+## SSCSensor report_received (static, ssc_sensor_error_quark+0x150): 0x9ee0..0x9fa0
+## frame #0 = 0x9f44: 'ldr x0, [x7, #8]' = priv->uid_high at libssc-sensor.c:377
+## x7 = ssc_sensor_get_instance_private(ctx->sensor), ctx = GSignal user_data (libssc-sensor.c:294)
+0000000000009f00 <ssc_sensor_error_quark@@LIBSSC_0.4.0+0x170>:
+    9f00:	aa0003f4 	mov	x20, x0
+    9f04:	d0000120 	adrp	x0, 2f000 <ssc_sensor_gyroscope_new_sync@@LIBSSC_0.4.0+0x20778>
+    9f08:	f947a000 	ldr	x0, [x0, #3904]
+    9f0c:	f94004c9 	ldr	x9, [x6, #8]
+    9f10:	f9400005 	ldr	x5, [x0]
+    9f14:	f90047e5 	str	x5, [sp, #136]
+    9f18:	d2800005 	mov	x5, #0x0                   	// #0
+    9f1c:	d2957560 	mov	x0, #0xabab                	// #43947
+    9f20:	1a9f17e5 	cset	w5, eq	// eq = none
+    9f24:	f2b57560 	movk	x0, #0xabab, lsl #16
+    9f28:	710000bf 	cmp	w5, #0x0
+    9f2c:	aa008000 	orr	x0, x0, x0, lsl #32
+    9f30:	f90027ff 	str	xzr, [sp, #72]
+    9f34:	fa401060 	ccmp	x3, x0, #0x0, ne	// ne = any
+    9f38:	8b080127 	add	x7, x9, x8
+    9f3c:	fa400040 	ccmp	x2, x0, #0x0, eq	// eq = none
+    9f40:	540006e0 	b.eq	a01c <ssc_sensor_error_quark@@LIBSSC_0.4.0+0x28c>  // b.none
+    9f44:	f94004e0 	ldr	x0, [x7, #8]
+    9f48:	eb02001f 	cmp	x0, x2
+    9f4c:	54000180 	b.eq	9f7c <ssc_sensor_error_quark@@LIBSSC_0.4.0+0x1ec>  // b.none
+    9f50:	d0000120 	adrp	x0, 2f000 <ssc_sensor_gyroscope_new_sync@@LIBSSC_0.4.0+0x20778>
+    9f54:	f947a000 	ldr	x0, [x0, #3904]
+    9f58:	f94047e2 	ldr	x2, [sp, #136]
+    9f5c:	f9400001 	ldr	x1, [x0]
+    9f60:	eb010042 	subs	x2, x2, x1
+    9f64:	d2800001 	mov	x1, #0x0                   	// #0
+    9f68:	540059a1 	b.ne	aa9c <ssc_sensor_error_quark@@LIBSSC_0.4.0+0xd0c>  // b.any
+    9f6c:	a9497bfd 	ldp	x29, x30, [sp, #144]
+    9f70:	a94a53f3 	ldp	x19, x20, [sp, #160]
+    9f74:	910303ff 	add	sp, sp, #0xc0
+    9f78:	d65f03c0 	ret
+    9f7c:	f8686922 	ldr	x2, [x9, x8]
+    9f80:	eb02007f 	cmp	x3, x2
+    9f84:	1a9f17ea 	cset	w10, eq	// eq = none
+    9f88:	7102003f 	cmp	w1, #0x80
+    9f8c:	7a400944 	ccmp	w10, #0x0, #0x4, eq	// eq = none
+    9f90:	54002781 	b.ne	a480 <ssc_sensor_error_quark@@LIBSSC_0.4.0+0x6f0>  // b.any
+    9f94:	7100015f 	cmp	w10, #0x0
+    9f98:	7a4018a4 	ccmp	w5, #0x0, #0x4, ne	// ne = any
+    9f9c:	54001481 	b.ne	a22c <ssc_sensor_error_quark@@LIBSSC_0.4.0+0x49c>  // b.any
+
+## ssc_sensor_accelerometer_close_sync: 0xc890..0xc900 (frame #22 = 0xc8ec, return after wait at 0xc8e8)
+
+000000000000c8c0 <ssc_sensor_accelerometer_close_sync@@LIBSSC_0.4.0+0x30>:
+    c8c0:	d2800001 	mov	x1, #0x0                   	// #0
+    c8c4:	910063e0 	add	x0, sp, #0x18
+    c8c8:	97ffeda0 	bl	7f48 <qmi_device_open_finish@plt+0x2188>
+    c8cc:	f94007e1 	ldr	x1, [sp, #8]
+    c8d0:	910063e3 	add	x3, sp, #0x18
+    c8d4:	f0000102 	adrp	x2, 2f000 <ssc_sensor_gyroscope_new_sync@@LIBSSC_0.4.0+0x20778>
+    c8d8:	f947ec42 	ldr	x2, [x2, #4056]
+    c8dc:	aa1403e0 	mov	x0, x20
+    c8e0:	97ffe384 	bl	56f0 <ssc_sensor_accelerometer_close@plt>
+    c8e4:	910063e0 	add	x0, sp, #0x18
+    c8e8:	97ffeda6 	bl	7f80 <qmi_device_open_finish@plt+0x21c0>
+    c8ec:	f9401be1 	ldr	x1, [sp, #48]
+    c8f0:	aa1503e2 	mov	x2, x21
+    c8f4:	aa1403e0 	mov	x0, x20
+    c8f8:	97ffe50e 	bl	5d30 <ssc_sensor_accelerometer_close_finish@plt>
+    c8fc:	2a0003f4 	mov	w20, w0

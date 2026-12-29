@@ -1,0 +1,50 @@
+{
+  "expect": "patched",
+  "failures": 1,
+  "scenarios": {
+    "same_tick_pairs_1": {
+      "calls": [
+        {
+          "sender": ":1.1",
+          "method": "ClaimAccelerometer",
+          "serial": 2,
+          "ms": 153.17,
+          "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up",
+          "result": "org.freedesktop.DBus.Error.Failed"
+        },
+        {
+          "sender": ":1.1",
+          "method": "ReleaseAccelerometer",
+          "serial": 3,
+          "ms": 152.99,
+          "result": "ok"
+        }
+      ],
+      "states": [
+        [
+          "a",
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+        ]
+      ],
+      "depth_events": [],
+      "server_exit": 0,
+      "server_stderr": [
+        "REPLY :1.1 2 org.freedesktop.DBus.Error.Failed",
+        "REPLY :1.1 3 ok"
+      ],
+      "poll_events": [
+        "POLL state=1 depth=1",
+        "POLL state=0 depth=2"
+      ],
+      "status": "fail",
+      "error": "AssertionError('patched nesting grew: max_depth=2')"
+    }
+  }
+}

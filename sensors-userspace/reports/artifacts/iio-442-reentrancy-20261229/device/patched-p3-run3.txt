@@ -1,0 +1,37 @@
+[lock] acquired（1 pid=1135243）
+== PRE
+2026-12-29T10:44:05+08:00
+is_active=active
+ActiveState=active
+SubState=running
+MainPID=23754
+NRestarts=0
+ExecMainStatus=0
+pid=23754
+coredumps=4
+RELEASE release1 ok 3.22
+RELEASE release2 ok 4.31
+RELEASE release3 ok 5.38
+REJECT claim1 3.48 GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up
+REJECT claim2 4.32 GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up
+REJECT claim3 5.39 GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up
+FRESH ok 37.97
+RELEASE release_fresh ok 2.19
+SEQ_CLAIM 1 ok 38.09
+SEQ_RELEASE 1 ok 3.42
+SEQ_CLAIM 2 ok 36.03
+SEQ_RELEASE 2 ok 6.09
+IIO_PID start=23754 end=23754 cpu_delta_ticks=0
+RESULT=PASS
+same_tick_rc=0
+== POST
+2026-12-29T10:44:05+08:00
+is_active=active
+ActiveState=active
+SubState=running
+MainPID=23754
+NRestarts=0
+ExecMainStatus=0
+pid=23754
+coredumps=4
+run_tick_done rc=0

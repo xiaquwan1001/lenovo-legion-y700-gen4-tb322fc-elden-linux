@@ -1,0 +1,5 @@
+definitive new-runs (from logs/host-regression-20261229T023040Z.txt):
+run.5rUBUAlo run.FXuraHz6 run.jLV7DzfH
+preliminary identical passing run: run.fayrK5cS
+failed debugging run (first prototype without barrier; kept): run.LyAggcGs
+old #442 regression runs: old442/run.IF2S50K4 old442/run.OwfgVTgX old442/run.sXirnRl4

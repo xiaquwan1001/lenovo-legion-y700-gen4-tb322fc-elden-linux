@@ -1,0 +1,99 @@
+{
+  "expect": "patched",
+  "pairs": 1,
+  "calls": [
+    {
+      "tag": "claim1",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 2,
+      "ms": 18.68,
+      "result": "org.freedesktop.DBus.Error.Failed",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up"
+    },
+    {
+      "tag": "release1",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 3,
+      "ms": 18.49,
+      "result": "ok"
+    },
+    {
+      "tag": "fresh",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 4,
+      "ms": 19.48,
+      "result": "ok"
+    },
+    {
+      "tag": "release_fresh",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 5,
+      "ms": 2.19,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_claim1",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 6,
+      "ms": 37.81,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_release1",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 7,
+      "ms": 4.42,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_claim2",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 8,
+      "ms": 36.03,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_release2",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.139",
+      "timeout_ms": 5000,
+      "serial": 9,
+      "ms": 2.2,
+      "result": "ok"
+    }
+  ],
+  "events": [
+    {
+      "event": "fresh_ok_ms",
+      "ms": 19.48
+    },
+    {
+      "event": "seq_round1",
+      "claim_ms": 37.81,
+      "release_ms": 4.42
+    },
+    {
+      "event": "seq_round2",
+      "claim_ms": 36.03,
+      "release_ms": 2.2
+    }
+  ],
+  "failures": 0,
+  "iio_pid_start": 23754,
+  "iio_pid_end": 23754,
+  "cpu_ticks": 0
+}

@@ -1,0 +1,8 @@
+base_commit=0085ddf8ecb173a1c5fcf2344aa40e561125354f
+stack=5 plus_442=yes candidate=applied reverse_dry_run=PASS
+build-baseline=PASS
+build-patched=PASS
+test-baseline=PASS rc=0
+test-patched=PASS rc=0
+negative_control=PASS (both mismatched oracles failed as expected)
+REENTRANCY REGRESSION RESULT=PASS

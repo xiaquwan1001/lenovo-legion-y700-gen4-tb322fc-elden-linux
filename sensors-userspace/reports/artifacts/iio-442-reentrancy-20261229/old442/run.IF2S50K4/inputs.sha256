@@ -1,0 +1,5 @@
+581966cd35eade0c0a0c3c7491ec9bbd53cd8ae92b0a55a5bfd288d24f5fc980  kernel/sensors/patches/iio-sensor-proxy-20261128/0001-claim-race-defer-Claim-until-discovery-finished.patch
+a8723217ed0c2c182d88468c972780387b33a57d8e0311a52705ad636672fb84  kernel/sensors/patches/iio-sensor-proxy-20261128/0002-light-deadband-rate-limit-light-level-reports.patch
+65a353daf7280667f7c465c9647ebf9e12866b3b2426870c28829f035b213bdc  kernel/sensors/patches/iio-sensor-proxy-20261128/0003-light-smoothing-median-ema.patch
+2eabcc0a1a5487e40296a63019285f855e7fb01b0e197ef6f0a0b0ecee6a60fa  kernel/sensors/patches/iio-sensor-proxy-20261128-v2/0001-ssc-guard-null-error-message.patch
+8516810a03c673b799dea0a3536debd1cf8bf6bcffc584aa1b26f05457af97c2  kernel/sensors/patches/iio-sensor-proxy-20261128-v2/0002-main-claim-during-driver-open.patch

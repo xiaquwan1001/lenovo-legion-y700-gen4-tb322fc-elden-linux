@@ -1,0 +1,117 @@
+== new re-entrancy regression (3x) ==
+-- new run 1 --
+Artifacts: /home/xuqianhui/y700-elden/sensors-userspace/reports/artifacts/iio-442-reentrancy-20261229/run.jLV7DzfH
+== baseline ==
+PASS same_tick_pairs_1 {'n': 1, 'max_depth': 2, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs {'n': 3, 'max_depth': 6, 'poll_calls': 6, 'toggles': 6, 'depth': 0}
+PASS same_tick_pairs_6 {'n': 6, 'max_depth': 12, 'poll_calls': 12, 'toggles': 12, 'depth': 0}
+PASS nested_claim_on_close {'max_depth': 2, 'poll_calls': 4, 'toggles': 4}
+PASS light_pairs {'n': 3, 'max_depth': 6, 'poll_calls': 6, 'toggles': 6}
+== patched ==
+PASS same_tick_pairs_1 {'n': 1, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs {'n': 3, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs_6 {'n': 6, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS nested_claim_on_close {'max_depth': 1, 'poll_calls': 4, 'toggles': 4}
+PASS light_pairs {'n': 3, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2}
+REENTRANCY REGRESSION RESULT=PASS
+NEW_RUN_1 rc=0
+-- new run 2 --
+Artifacts: /home/xuqianhui/y700-elden/sensors-userspace/reports/artifacts/iio-442-reentrancy-20261229/run.FXuraHz6
+== baseline ==
+PASS same_tick_pairs_1 {'n': 1, 'max_depth': 2, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs {'n': 3, 'max_depth': 6, 'poll_calls': 6, 'toggles': 6, 'depth': 0}
+PASS same_tick_pairs_6 {'n': 6, 'max_depth': 12, 'poll_calls': 12, 'toggles': 12, 'depth': 0}
+PASS nested_claim_on_close {'max_depth': 2, 'poll_calls': 4, 'toggles': 4}
+PASS light_pairs {'n': 3, 'max_depth': 6, 'poll_calls': 6, 'toggles': 6}
+== patched ==
+PASS same_tick_pairs_1 {'n': 1, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs {'n': 3, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs_6 {'n': 6, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS nested_claim_on_close {'max_depth': 1, 'poll_calls': 4, 'toggles': 4}
+PASS light_pairs {'n': 3, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2}
+REENTRANCY REGRESSION RESULT=PASS
+NEW_RUN_2 rc=0
+-- new run 3 --
+Artifacts: /home/xuqianhui/y700-elden/sensors-userspace/reports/artifacts/iio-442-reentrancy-20261229/run.5rUBUAlo
+== baseline ==
+PASS same_tick_pairs_1 {'n': 1, 'max_depth': 2, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs {'n': 3, 'max_depth': 6, 'poll_calls': 6, 'toggles': 6, 'depth': 0}
+PASS same_tick_pairs_6 {'n': 6, 'max_depth': 12, 'poll_calls': 12, 'toggles': 12, 'depth': 0}
+PASS nested_claim_on_close {'max_depth': 2, 'poll_calls': 4, 'toggles': 4}
+PASS light_pairs {'n': 3, 'max_depth': 6, 'poll_calls': 6, 'toggles': 6}
+== patched ==
+PASS same_tick_pairs_1 {'n': 1, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs {'n': 3, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS same_tick_pairs_6 {'n': 6, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2, 'depth': 0}
+PASS nested_claim_on_close {'max_depth': 1, 'poll_calls': 4, 'toggles': 4}
+PASS light_pairs {'n': 3, 'max_depth': 1, 'poll_calls': 2, 'toggles': 2}
+REENTRANCY REGRESSION RESULT=PASS
+NEW_RUN_3 rc=0
+== existing #442 regression (3x, unmodified script) ==
+-- old #442 run 1 --
+Artifacts: /home/xuqianhui/y700-elden/sensors-userspace/reports/artifacts/iio-442-reentrancy-20261229/old442/run.IF2S50K4
+== baseline ==
+PASS normal
+PASS multi_sender
+PASS both_release
+PASS same_tick_x3
+PASS disconnect
+PASS independent_types
+PASS nested_stop
+PASS default_timeout
+== patched ==
+PASS normal
+PASS multi_sender
+PASS both_release
+PASS same_tick_x3
+PASS disconnect
+PASS independent_types
+PASS nested_stop
+PASS default_timeout
+REGRESSION RESULT=PASS
+OLD442_RUN_1 rc=0
+-- old #442 run 2 --
+Artifacts: /home/xuqianhui/y700-elden/sensors-userspace/reports/artifacts/iio-442-reentrancy-20261229/old442/run.sXirnRl4
+== baseline ==
+PASS normal
+PASS multi_sender
+PASS both_release
+PASS same_tick_x3
+PASS disconnect
+PASS independent_types
+PASS nested_stop
+PASS default_timeout
+== patched ==
+PASS normal
+PASS multi_sender
+PASS both_release
+PASS same_tick_x3
+PASS disconnect
+PASS independent_types
+PASS nested_stop
+PASS default_timeout
+REGRESSION RESULT=PASS
+OLD442_RUN_2 rc=0
+-- old #442 run 3 --
+Artifacts: /home/xuqianhui/y700-elden/sensors-userspace/reports/artifacts/iio-442-reentrancy-20261229/old442/run.OwfgVTgX
+== baseline ==
+PASS normal
+PASS multi_sender
+PASS both_release
+PASS same_tick_x3
+PASS disconnect
+PASS independent_types
+PASS nested_stop
+PASS default_timeout
+== patched ==
+PASS normal
+PASS multi_sender
+PASS both_release
+PASS same_tick_x3
+PASS disconnect
+PASS independent_types
+PASS nested_stop
+PASS default_timeout
+REGRESSION RESULT=PASS
+OLD442_RUN_3 rc=0
+ALL_HOST_REGRESSIONS=PASS new=3/3 old442=3/3

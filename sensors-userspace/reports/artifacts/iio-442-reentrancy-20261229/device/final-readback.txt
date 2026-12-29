@@ -1,0 +1,93 @@
+[lock] acquired（1 pid=1135444）
+== date/boot
+2026-12-29T10:44:14+08:00
+ 10:44:14 up 9 min,  2 users,  load average: 0.48, 0.51, 0.31
+boot_id=7849ba13-a943-4a80-a658-56c0d0b99b70
+== package
+iio-sensor-proxy 3.9-6elden
+libssc2 0.4.4-2.1+0001-0003b
+dpkg_V_rc=0
+apt_hold=iio-sensor-proxy libssc-bin libssc2 
+== binary
+b9e31334875d34077911546dbe7390a944c4b74b346bd987e6308ffa26e6a493  /usr/libexec/iio-sensor-proxy
+2f11960247e8b4f9e9cdc82d7982296014b880834dad300400d787711fb71eaa  /usr/bin/monitor-sensor
+== unit
+active
+ActiveState=active
+SubState=running
+MainPID=23754
+NRestarts=0
+proc_exe=/usr/libexec/iio-sensor-proxy
+proc_exe_sha=b9e31334875d34077911546dbe7390a944c4b74b346bd987e6308ffa26e6a493
+cpu_ticks_5s: before=9 after=9 delta=0
+== props
+a{sv} 8 "HasAccelerometer" b true "AccelerometerOrientation" s "undefined" "AccelerometerTilt" s "face-up" "HasAmbientLight" b true "LightLevelUnit" s "lux" "LightLevel" d 0 "HasProximity" b true "ProximityNear" b false
+== journal assertions since boot (all units, iio only)
+0
+== coredumps for iio-sensor-proxy (all boots)
+-rw-r-----  1 root root   370846 12月29日 10:06 core.iio-sensor-prox.0.5d4469aafcd14b059e6227fa5e35ca4a.33141.1798510007000000.zst
+-rw-r-----  1 root root   372079 12月29日 10:04 core.iio-sensor-prox.0.5d4469aafcd14b059e6227fa5e35ca4a.5581.1798509877000000.zst
+-rw-r-----  1 root root   366993 12月21日 13:57 core.iio-sensor-prox.0.ede3b53e1c2d424ab0dd888bc7a4f5cf.1110.1797832636000000.zst
+-rw-r-----  1 root root  1349557 12月21日 14:45 core.iio-sensor-prox.0.ede3b53e1c2d424ab0dd888bc7a4f5cf.157079.1797835508000000.zst
+== journal claim/release counters since boot (debug logging windows only)
+0
+0
+0
+== env G_MESSAGES_DEBUG in manager
+unset
+== failed units
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+== screen dpms
+On
+On
+On
+== ExecMainStatus
+ExecMainStatus=0
+ExecStart={ path=/usr/libexec/iio-sensor-proxy ; argv[]=/usr/libexec/iio-sensor-proxy ; ignore_errors=no ; start_time=[Tue 2026-12-29 10:43:15 CST] ; stop_time=[n/a] ; pid=23754 ; code=(null) ; status=0/0 }
+== journal since deploy
+12月 29 10:32:53 elden systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 29 10:32:53 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 29 10:32:54 elden iio-sensor-proxy[869]: No sensors or missing kernel drivers for the sensors. Exiting
+12月 29 10:32:54 elden systemd[1]: iio-sensor-proxy.service: Deactivated successfully.
+12月 29 10:33:02 elden systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 29 10:33:02 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 29 10:43:14 elden systemd[1]: Stopping iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 29 10:43:15 elden systemd[1]: iio-sensor-proxy.service: Deactivated successfully.
+12月 29 10:43:15 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 29 10:43:15 elden systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 29 10:43:15 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+== journal grep counts
+0
+== backup listing
+/root/iio-442-backup-20261229:
+总计 308
+-rw-r--r-- 1 root root   2167 2026年 3月 3日 80-iio-sensor-proxy.rules
+-rw-r--r-- 1 root root  47472 12月29日 10:04 iio-sensor-proxy_3.9-4elden_arm64.deb
+-rwxr-xr-x 1 root root 156664 12月21日 16:32 iio-sensor-proxy.bin
+-rw-r--r-- 1 root root    578 12月28日 17:13 iio-sensor-proxy.list
+-rw-r--r-- 1 root root    541 12月28日 17:13 iio-sensor-proxy.md5sums
+-rwxr-xr-x 1 root root    207 12月21日 16:32 iio-sensor-proxy.postinst
+-rw-r--r-- 1 root root    435 12月21日 16:32 iio-sensor-proxy.service
+-rwxr-xr-x 1 root root  72112 12月21日 16:32 monitor-sensor.bin
+-rw-r--r-- 1 root root   1261 12月21日 16:32 net.hadess.SensorProxy.conf
+-rw-r--r-- 1 root root    686 2026年 3月 3日 net.hadess.SensorProxy.policy
+-rw-r--r-- 1 root root    386 12月29日 10:04 state.txt
+
+/root/iio-442-backup-20261229-5elden:
+总计 308
+-rw-r--r-- 1 root root   2167 2026年 3月 3日 80-iio-sensor-proxy.rules
+-rw-r--r-- 1 root root  47742 12月29日 10:42 iio-sensor-proxy_3.9-5elden_arm64.deb
+-rwxr-xr-x 1 root root 156704 12月29日 10:03 iio-sensor-proxy.bin
+-rw-r--r-- 1 root root    578 12月29日 10:06 iio-sensor-proxy.list
+-rw-r--r-- 1 root root    541 12月29日 10:06 iio-sensor-proxy.md5sums
+-rwxr-xr-x 1 root root    207 12月29日 10:03 iio-sensor-proxy.postinst
+-rw-r--r-- 1 root root    435 12月29日 10:03 iio-sensor-proxy.service
+-rwxr-xr-x 1 root root  72112 12月29日 10:03 monitor-sensor.bin
+-rw-r--r-- 1 root root   1261 12月29日 10:03 net.hadess.SensorProxy.conf
+-rw-r--r-- 1 root root    686 2026年 3月 3日 net.hadess.SensorProxy.policy
+-rw-r--r-- 1 root root    386 12月29日 10:43 state.txt
+== tmp cleanup
+cleaned
+ls: 无法访问 '/tmp/iio-442-reentrancy-20261229': 没有那个文件或目录

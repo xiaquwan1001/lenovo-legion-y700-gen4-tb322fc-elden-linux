@@ -1,0 +1,2 @@
+FAIL same_tick_pairs_1 AssertionError('patched nesting grew: max_depth=2') ['REPLY :1.1 2 org.freedesktop.DBus.Error.Failed', 'REPLY :1.1 3 ok']
+FAIL same_tick_pairs_1 AssertionError('baseline expected max_depth=2, got 1') ['REPLY :1.1 2 org.freedesktop.DBus.Error.Failed', 'REPLY :1.1 3 ok']

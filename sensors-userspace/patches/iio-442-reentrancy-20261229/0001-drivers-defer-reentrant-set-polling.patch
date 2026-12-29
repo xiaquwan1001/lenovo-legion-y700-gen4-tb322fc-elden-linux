@@ -1,0 +1,50 @@
+--- a/src/drivers.h
++++ b/src/drivers.h
+@@ -71,6 +71,18 @@
+ 	/* Callback function and data as pass to driver_open() */
+ 	ReadingsUpdateFunc   callback_func;
+ 	gpointer             user_data;
++
++	/* Re-entrancy guard for driver->set_polling(): drivers such as SSC
++	 * pump the default main context while waiting synchronously for the
++	 * firmware. Another Claim()/Release() dispatched from inside that
++	 * pump re-enters driver_set_polling(); running the driver again from
++	 * there nests its sync waits and corrupts driver state. Record the
++	 * newest requested state and apply it once the outer call returns. */
++	gboolean             polling_in_progress;
++	gboolean             polling_pending;
++	gboolean             polling_pending_state;
++	gboolean             polling_has_state;
++	gboolean             polling_state;
+ };
+ 
+ static inline gboolean
+@@ -133,7 +145,28 @@
+ 	if (!driver->set_polling)
+ 		return;
+ 
++	if (sensor_device->polling_in_progress) {
++		sensor_device->polling_pending = TRUE;
++		sensor_device->polling_pending_state = state;
++		return;
++	}
++
++	sensor_device->polling_in_progress = TRUE;
+ 	driver->set_polling (sensor_device, state);
++	sensor_device->polling_has_state = TRUE;
++	sensor_device->polling_state = state;
++
++	while (sensor_device->polling_pending) {
++		gboolean next = sensor_device->polling_pending_state;
++
++		sensor_device->polling_pending = FALSE;
++		if (!sensor_device->polling_has_state || next != sensor_device->polling_state) {
++			driver->set_polling (sensor_device, next);
++			sensor_device->polling_state = next;
++			sensor_device->polling_has_state = TRUE;
++		}
++	}
++	sensor_device->polling_in_progress = FALSE;
+ }
+ 
+ static inline void

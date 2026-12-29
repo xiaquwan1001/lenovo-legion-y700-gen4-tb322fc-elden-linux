@@ -1,0 +1,137 @@
+{
+  "expect": "patched",
+  "pairs": 3,
+  "calls": [
+    {
+      "tag": "claim1",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 2,
+      "ms": 3.48,
+      "result": "org.freedesktop.DBus.Error.Failed",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up"
+    },
+    {
+      "tag": "release1",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 3,
+      "ms": 3.29,
+      "result": "ok"
+    },
+    {
+      "tag": "claim2",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 4,
+      "ms": 4.4,
+      "result": "org.freedesktop.DBus.Error.Failed",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up"
+    },
+    {
+      "tag": "release2",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 5,
+      "ms": 4.4,
+      "result": "ok"
+    },
+    {
+      "tag": "claim3",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 6,
+      "ms": 5.49,
+      "result": "org.freedesktop.DBus.Error.Failed",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up"
+    },
+    {
+      "tag": "release3",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 7,
+      "ms": 5.49,
+      "result": "ok"
+    },
+    {
+      "tag": "fresh",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 8,
+      "ms": 4.3,
+      "result": "ok"
+    },
+    {
+      "tag": "release_fresh",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 9,
+      "ms": 2.26,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_claim1",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 10,
+      "ms": 38.25,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_release1",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 11,
+      "ms": 2.2,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_claim2",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 12,
+      "ms": 37.99,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_release2",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.142",
+      "timeout_ms": 5000,
+      "serial": 13,
+      "ms": 8.21,
+      "result": "ok"
+    }
+  ],
+  "events": [
+    {
+      "event": "fresh_ok_ms",
+      "ms": 4.3
+    },
+    {
+      "event": "seq_round1",
+      "claim_ms": 38.25,
+      "release_ms": 2.2
+    },
+    {
+      "event": "seq_round2",
+      "claim_ms": 37.99,
+      "release_ms": 8.21
+    }
+  ],
+  "failures": 0,
+  "iio_pid_start": 23754,
+  "iio_pid_end": 23754,
+  "cpu_ticks": 0
+}

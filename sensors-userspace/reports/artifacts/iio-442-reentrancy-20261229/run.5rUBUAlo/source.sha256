@@ -1,0 +1,4 @@
+239eb6a206d1a9fd3ffa3f0d7fec3fa641e247daf22033cf16428d0af319cf46  baseline/src/drivers.h
+0dd6e5b6a70daad61ffb33a454a0b2e4e468bb65e659c027b482f33f1f362c34  patched/src/drivers.h
+695bc1c3e856e865bca1ce72d5de5fef3be57daa69cddd0ca507152feb98f74e  baseline/src/iio-sensor-proxy.c
+695bc1c3e856e865bca1ce72d5de5fef3be57daa69cddd0ca507152feb98f74e  patched/src/iio-sensor-proxy.c

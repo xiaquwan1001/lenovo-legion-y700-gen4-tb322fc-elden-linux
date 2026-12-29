@@ -1,0 +1,6 @@
+candidate patch: 0001-drivers-defer-reentrant-set-polling.patch
+9e1322b737d8c76278f93355744df54489a1f38298e69e031123ed197bce14e7  /home/xuqianhui/y700-elden/sensors-userspace/patches/iio-442-reentrancy-20261229/0001-drivers-defer-reentrant-set-polling.patch
+diffstat:
+added_lines=33 removed_lines=0
+new-side files touched:
++++ b/src/drivers.h
