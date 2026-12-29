@@ -1,0 +1,60 @@
+9-                                                 Module libblkid.so.1 from deb util-linux-2.42.4-1.arm64
+10-                                                 Module libmount.so.1 from deb util-linux-2.42.4-1.arm64
+11-                                                 Module libpolkit-gobject-1.so.0 from deb policykit-1-128-1.arm64
+12:                                                 Stack trace of thread 5581:
+13-                                                 #0  0x0000ff24004b9f44 n/a (libssc.so.2 + 0x9f44)
+14-                                                 #1  0x0000ff240012c064 n/a (libffi.so.8 + 0xc064)
+15-                                                 #2  0x0000ff2400129dc0 n/a (libffi.so.8 + 0x9dc0)
+16-                                                 #3  0x0000ff24007d93c8 g_cclosure_marshal_generic (libgobject-2.0.so.0 + 0x193c8)
+17-                                                 #4  0x0000ff24007d8a50 g_closure_invoke (libgobject-2.0.so.0 + 0x18a50)
+18-                                                 #5  0x0000ff24007ef3a0 n/a (libgobject-2.0.so.0 + 0x2f3a0)
+19-                                                 #6  0x0000ff24007f0958 n/a (libgobject-2.0.so.0 + 0x30958)
+20-                                                 #7  0x0000ff24007f5734 g_signal_emit_valist (libgobject-2.0.so.0 + 0x35734)
+21-                                                 #8  0x0000ff24007f57dc g_signal_emit (libgobject-2.0.so.0 + 0x357dc)
+22-                                                 #9  0x0000ff24004b8950 n/a (libssc.so.2 + 0x8950)
+23-                                                 #10 0x0000ff24004b8ab4 n/a (libssc.so.2 + 0x8ab4)
+24-                                                 #11 0x0000ff24007dc924 g_cclosure_marshal_VOID__BOXEDv (libgobject-2.0.so.0 + 0x1c924)
+25-                                                 #12 0x0000ff24007d8d28 n/a (libgobject-2.0.so.0 + 0x18d28)
+26-                                                 #13 0x0000ff24007f0ab4 n/a (libgobject-2.0.so.0 + 0x30ab4)
+27-                                                 #14 0x0000ff24007f5734 g_signal_emit_valist (libgobject-2.0.so.0 + 0x35734)
+28-                                                 #15 0x0000ff24007f57dc g_signal_emit (libgobject-2.0.so.0 + 0x357dc)
+29-                                                 #16 0x0000ff23ffc41338 n/a (libqmi-glib.so.5 + 0x271338)
+30-                                                 #17 0x0000ff23ffa93638 n/a (libqmi-glib.so.5 + 0xc3638)
+31-                                                 #18 0x0000ff240069be0c n/a (libglib-2.0.so.0 + 0x5be0c)
+32-                                                 #19 0x0000ff240069f4a4 n/a (libglib-2.0.so.0 + 0x5f4a4)
+33-                                                 #20 0x0000ff240069fe88 g_main_context_iteration (libglib-2.0.so.0 + 0x5fe88)
+34-                                                 #21 0x0000ff24004b7fb4 n/a (libssc.so.2 + 0x7fb4)
+35-                                                 #22 0x0000ff24004bc8ec ssc_sensor_accelerometer_close_sync (libssc.so.2 + 0xc8ec)
+36-                                                 #23 0x0000ab1ff5a9002c ssc_accelerometer_set_polling (iio-sensor-proxy + 0x1002c)
+37-                                                 #24 0x0000ab1ff5a89114 handle_generic_method_call.isra.0 (iio-sensor-proxy + 0x9114)
+38-                                                 #25 0x0000ab1ff5a893c8 handle_method_call (iio-sensor-proxy + 0x93c8)
+39-                                                 #26 0x0000ff2400984f80 n/a (libgio-2.0.so.0 + 0x134f80)
+40-                                                 #27 0x0000ff240069be0c n/a (libglib-2.0.so.0 + 0x5be0c)
+41-                                                 #28 0x0000ff240069f4a4 n/a (libglib-2.0.so.0 + 0x5f4a4)
+42-                                                 #29 0x0000ff240069fe88 g_main_context_iteration (libglib-2.0.so.0 + 0x5fe88)
+--
+75-                                                 #62 0x0000ff240069f4a4 n/a (libglib-2.0.so.0 + 0x5f4a4)
+76-                                                 #63 0x0000ff240069fe88 g_main_context_iteration (libglib-2.0.so.0 + 0x5fe88)
+77-                                                 
+78:                                                 Stack trace of thread 5594:
+79-                                                 #0  0x0000ff24003d36a4 syscall (libc.so.6 + 0xf36a4)
+80-                                                 #1  0x0000ff24006d10fc g_cond_wait (libglib-2.0.so.0 + 0x910fc)
+81-                                                 #2  0x0000ff240066568c n/a (libglib-2.0.so.0 + 0x2568c)
+82-                                                 #3  0x0000ff24006d1d7c n/a (libglib-2.0.so.0 + 0x91d7c)
+83-                                                 #4  0x0000ff24006d19b0 n/a (libglib-2.0.so.0 + 0x919b0)
+84-                                                 #5  0x0000ff240036a0e8 n/a (libc.so.6 + 0x8a0e8)
+85-                                                 #6  0x0000ff24003d5b1c n/a (libc.so.6 + 0xf5b1c)
+86-                                                 
+87:                                                 Stack trace of thread 5597:
+88-                                                 #0  0x0000ff24003735e8 n/a (libc.so.6 + 0x935e8)
+89-                                                 #1  0x0000ff24003c991c ppoll (libc.so.6 + 0xe991c)
+90-                                                 #2  0x0000ff240069f534 n/a (libglib-2.0.so.0 + 0x5f534)
+91-                                                 #3  0x0000ff24006a01cc g_main_loop_run (libglib-2.0.so.0 + 0x601cc)
+92-                                                 #4  0x0000ff24009985b4 n/a (libgio-2.0.so.0 + 0x1485b4)
+93-                                                 #5  0x0000ff24006d19b0 n/a (libglib-2.0.so.0 + 0x919b0)
+94-                                                 #6  0x0000ff240036a0e8 n/a (libc.so.6 + 0x8a0e8)
+95-                                                 #7  0x0000ff24003d5b1c n/a (libc.so.6 + 0xf5b1c)
+96-                                                 
+97:                                                 Stack trace of thread 5595:
+98-                                                 #0  0x0000ff24003735e8 n/a (libc.so.6 + 0x935e8)
+99-                                                 #1  0x0000ff24003c991c ppoll (libc.so.6 + 0xe991c)

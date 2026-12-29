@@ -1,0 +1,2 @@
+xml-stripblanks preprocessing requested, but XMLLINT is not set, and xmllint is not in PATH
+xml-stripblanks preprocessing requested, but XMLLINT is not set, and xmllint is not in PATH

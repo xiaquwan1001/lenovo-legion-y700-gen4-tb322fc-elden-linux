@@ -1,0 +1,12 @@
+总计 260
+-rw-r--r-- 1 root root   2167 2026年 3月 3日 80-iio-sensor-proxy.rules
+-rwxr-xr-x 1 root root 156664 12月21日 16:32 iio-sensor-proxy.bin
+-rw-r--r-- 1 root root    578 12月28日 17:13 iio-sensor-proxy.list
+-rw-r--r-- 1 root root    541 12月28日 17:13 iio-sensor-proxy.md5sums
+-rwxr-xr-x 1 root root    207 12月21日 16:32 iio-sensor-proxy.postinst
+-rw-r--r-- 1 root root    435 12月21日 16:32 iio-sensor-proxy.service
+-rwxr-xr-x 1 root root  72112 12月21日 16:32 monitor-sensor.bin
+-rw-r--r-- 1 root root   1261 12月21日 16:32 net.hadess.SensorProxy.conf
+-rw-r--r-- 1 root root    686 2026年 3月 3日 net.hadess.SensorProxy.policy
+-rw-r--r-- 1 root root    386 12月29日 10:04 state.txt
+backup_ok=/root/iio-442-backup-20261229

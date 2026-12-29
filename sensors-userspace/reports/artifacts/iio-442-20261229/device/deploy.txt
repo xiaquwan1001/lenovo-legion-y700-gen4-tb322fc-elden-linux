@@ -1,0 +1,32 @@
+[lock] acquired（1 pid=1021494）
+deb=/tmp/iio-442-20261229/iio-sensor-proxy_3.9-5elden_arm64.deb sha256=37cca227741325daa02cdd934f1684d436f6f787c45f770f28ca5771b094b50d expect=37cca227741325daa02cdd934f1684d436f6f787c45f770f28ca5771b094b50d
+deb pkg=iio-sensor-proxy version=3.9-5elden arch=arm64
+== pre-state
+version_pre=3.9-4elden
+bin_sha_pre=b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432
+dpkg_V_pre_rc=0
+MainPID=31867
+NRestarts=0
+== dpkg -i
+(正在读取数据库 ... 系统当前共安装有 112812 个文件和目录。)
+准备解压 .../iio-sensor-proxy_3.9-5elden_arm64.deb  ...
+正在解压 iio-sensor-proxy (3.9-5elden) 并覆盖 (3.9-4elden) ...
+正在设置 iio-sensor-proxy (3.9-5elden) ...
+正在处理用于 dbus (1.16.6-2) 的触发器 ...
+dpkg_i_rc=0
+iio-sensor-proxy 设置为保留。
+== restart
+restart_rc=0 restart_ms=419
+== post-state readback
+version_post=3.9-5elden
+bin_sha_post=375b23d8714bb32f8a6a147e4e041c70f3b3e6af8b66d1d9fb4e3c29d1b2a9ed
+bin_sha_expect=375b23d8714bb32f8a6a147e4e041c70f3b3e6af8b66d1d9fb4e3c29d1b2a9ed
+dpkg_V_post_rc=0
+active
+SubState=running
+MainPID=33141
+NRestarts=0
+proc_exe=/usr/libexec/iio-sensor-proxy
+proc_exe_sha=375b23d8714bb32f8a6a147e4e041c70f3b3e6af8b66d1d9fb4e3c29d1b2a9ed
+apt_hold=iio-sensor-proxy libssc-bin libssc2 
+boot_id=5d4469aa-fcd1-4b05-9e62-27fa5e35ca4a

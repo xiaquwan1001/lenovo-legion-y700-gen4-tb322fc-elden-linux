@@ -1,0 +1,105 @@
+{
+  "expect": "baseline",
+  "pairs": 1,
+  "calls": [
+    {
+      "tag": "claim1",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 2,
+      "ms": 1527.0,
+      "result": "ok"
+    },
+    {
+      "tag": "release1",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 3,
+      "ms": 3.9,
+      "result": "ok"
+    },
+    {
+      "tag": "fresh",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 4,
+      "ms": 21.43,
+      "result": "ok"
+    },
+    {
+      "tag": "release_fresh",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 5,
+      "ms": 3.39,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_claim1",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 6,
+      "ms": 36.87,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_release1",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 7,
+      "ms": 5.85,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_claim2",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 8,
+      "ms": 33.95,
+      "result": "ok"
+    },
+    {
+      "tag": "seq_release2",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.147",
+      "timeout_ms": 5000,
+      "serial": 9,
+      "ms": 2.26,
+      "result": "ok"
+    }
+  ],
+  "events": [
+    {
+      "event": "fresh_ok_ms",
+      "ms": 21.43
+    },
+    {
+      "event": "stale_late_ok",
+      "count": 1,
+      "ms": [
+        1527.0
+      ]
+    },
+    {
+      "event": "seq_round1",
+      "claim_ms": 36.87,
+      "release_ms": 5.85
+    },
+    {
+      "event": "seq_round2",
+      "claim_ms": 33.95,
+      "release_ms": 2.26
+    }
+  ],
+  "failures": 0,
+  "iio_pid_start": 31867,
+  "iio_pid_end": 31867,
+  "cpu_ticks": 0
+}

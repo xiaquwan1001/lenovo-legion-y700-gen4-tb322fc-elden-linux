@@ -1,0 +1,2 @@
+16e70427656287db7e32e9bb5c9a5dd18437c684e538307cf10639bd0c7d7d6a  baseline/src/iio-sensor-proxy.c
+695bc1c3e856e865bca1ce72d5de5fef3be57daa69cddd0ca507152feb98f74e  patched/src/iio-sensor-proxy.c

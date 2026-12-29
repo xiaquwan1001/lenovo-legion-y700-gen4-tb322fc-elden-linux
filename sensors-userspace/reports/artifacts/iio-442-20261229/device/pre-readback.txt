@@ -1,0 +1,42 @@
+== date/boot
+2026-12-29T10:04:30+08:00
+ 10:04:30 up 12 min,  2 users,  load average: 1.37, 0.86, 0.49
+boot_id=5d4469aa-fcd1-4b05-9e62-27fa5e35ca4a
+== package
+iio-sensor-proxy 3.9-4elden
+libssc2 0.4.4-2.1+0001-0003b
+dpkg_V_rc=0
+apt_hold=iio-sensor-proxy libssc-bin libssc2 
+== binary
+b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432  /usr/libexec/iio-sensor-proxy
+3fcecefe8385ad6fe3a7eaf7cefcfa664e589549573412fede9315c101947ae9  /usr/bin/monitor-sensor
+== unit
+active
+ActiveState=active
+SubState=running
+MainPID=5581
+NRestarts=0
+proc_exe=/usr/libexec/iio-sensor-proxy
+proc_exe_sha=b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432
+cpu_ticks_5s: before=10 after=10 delta=0
+== props
+a{sv} 8 "HasAccelerometer" b true "AccelerometerOrientation" s "undefined" "AccelerometerTilt" s "undefined" "HasAmbientLight" b true "LightLevelUnit" s "lux" "LightLevel" d 0 "HasProximity" b true "ProximityNear" b false
+== journal assertions since boot (all units, iio only)
+0
+== coredumps for iio-sensor-proxy (all boots)
+-rw-r-----  1 root root   366993 12月21日 13:57 core.iio-sensor-prox.0.ede3b53e1c2d424ab0dd888bc7a4f5cf.1110.1797832636000000.zst
+-rw-r-----  1 root root  1349557 12月21日 14:45 core.iio-sensor-prox.0.ede3b53e1c2d424ab0dd888bc7a4f5cf.157079.1797835508000000.zst
+== journal claim/release counters since boot (debug logging windows only)
+0
+0
+0
+== env G_MESSAGES_DEBUG in manager
+unset
+== failed units
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+== screen dpms
+On
+On
+On

@@ -1,0 +1,68 @@
+{
+  "expect": "baseline",
+  "calls": [
+    {
+      "tag": "claim1",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.137",
+      "timeout_ms": 5000,
+      "serial": 2,
+      "ms": 468.95,
+      "result": "org.freedesktop.DBus.Error.NoReply",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying"
+    },
+    {
+      "tag": "release1",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.137",
+      "timeout_ms": 5000,
+      "serial": 3,
+      "ms": 468.26,
+      "result": "org.freedesktop.DBus.Error.NoReply",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying"
+    },
+    {
+      "tag": "claim2",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.137",
+      "timeout_ms": 5000,
+      "serial": 4,
+      "ms": 468.22,
+      "result": "org.freedesktop.DBus.Error.NoReply",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying"
+    },
+    {
+      "tag": "release2",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.137",
+      "timeout_ms": 5000,
+      "serial": 5,
+      "ms": 468.19,
+      "result": "org.freedesktop.DBus.Error.NoReply",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying"
+    },
+    {
+      "tag": "claim3",
+      "method": "ClaimAccelerometer",
+      "sender": ":1.137",
+      "timeout_ms": 5000,
+      "serial": 6,
+      "ms": 468.15,
+      "result": "org.freedesktop.DBus.Error.NoReply",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying"
+    },
+    {
+      "tag": "release3",
+      "method": "ReleaseAccelerometer",
+      "sender": ":1.137",
+      "timeout_ms": 5000,
+      "serial": 7,
+      "ms": 467.54,
+      "result": "org.freedesktop.DBus.Error.NoReply",
+      "error": "GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying"
+    }
+  ],
+  "events": [],
+  "failures": 1,
+  "error": "release1: expected ok: {'tag': 'release1', 'method': 'ReleaseAccelerometer', 'sender': ':1.137', 'timeout_ms': 5000, 'serial': 3, 'ms': 468.26, 'result': 'org.freedesktop.DBus.Error.NoReply', 'error': 'GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying'}"
+}

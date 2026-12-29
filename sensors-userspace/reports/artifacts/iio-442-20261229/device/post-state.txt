@@ -1,0 +1,28 @@
+[lock] acquired（1 pid=1029512）
+ActiveState=active
+MainPID=34107
+NRestarts=0
+ExecMainStatus=0
+0
+总计 308
+-rw-r--r-- 1 root root   2167 2026年 3月 3日 80-iio-sensor-proxy.rules
+-rw-r--r-- 1 root root  47472 12月29日 10:04 iio-sensor-proxy_3.9-4elden_arm64.deb
+-rwxr-xr-x 1 root root 156664 12月21日 16:32 iio-sensor-proxy.bin
+-rw-r--r-- 1 root root    578 12月28日 17:13 iio-sensor-proxy.list
+-rw-r--r-- 1 root root    541 12月28日 17:13 iio-sensor-proxy.md5sums
+-rwxr-xr-x 1 root root    207 12月21日 16:32 iio-sensor-proxy.postinst
+-rw-r--r-- 1 root root    435 12月21日 16:32 iio-sensor-proxy.service
+-rwxr-xr-x 1 root root  72112 12月21日 16:32 monitor-sensor.bin
+-rw-r--r-- 1 root root   1261 12月21日 16:32 net.hadess.SensorProxy.conf
+-rw-r--r-- 1 root root    686 2026年 3月 3日 net.hadess.SensorProxy.policy
+-rw-r--r-- 1 root root    386 12月29日 10:04 state.txt
+date=2026-12-29T10:04:36+08:00
+boot_id=5d4469aa-fcd1-4b05-9e62-27fa5e35ca4a
+iio-sensor-proxy 3.9-4elden arm64
+dpkg_V_rc=0
+active
+MainPID=5581
+NRestarts=0
+apt_hold=iio-sensor-proxy libssc-bin libssc2 
+b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432  /usr/libexec/iio-sensor-proxy
+3fcecefe8385ad6fe3a7eaf7cefcfa664e589549573412fede9315c101947ae9  /usr/bin/monitor-sensor

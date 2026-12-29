@@ -1,0 +1,25 @@
+--- a/src/iio-sensor-proxy.c
++++ b/src/iio-sensor-proxy.c
+@@ -478,6 +478,22 @@ client_release (SensorData            *data,
+ 	if (driver_type_exists (data, driver_type) &&
+ 	    g_hash_table_size (ht) == 0) {
+ 		SensorDevice *sensor_device = DEVICE_FOR_TYPE(driver_type);
++		GPtrArray *delayed = data->sensor_startup_dbus_invocations_delayed[driver_type];
++
++		/* No client remains to keep the sensor running until its first
++		 * reading. Finish this batch before stopping the driver: a
++		 * synchronous stop may dispatch a new Claim(). */
++		if (delayed->len > 0) {
++			g_autofree gpointer *invocations = NULL;
++			gsize n_invocations, i;
++
++			invocations = g_ptr_array_steal (delayed, &n_invocations);
++			for (i = 0; i < n_invocations; i++)
++				g_dbus_method_invocation_return_error (invocations[i],
++								       G_DBUS_ERROR,
++								       G_DBUS_ERROR_FAILED,
++								       "Sensor released while waiting for it to start up");
++		}
+ 
+ 		/* The driver may still be opening during startup discovery;
+ 		 * there is nothing to stop yet. */

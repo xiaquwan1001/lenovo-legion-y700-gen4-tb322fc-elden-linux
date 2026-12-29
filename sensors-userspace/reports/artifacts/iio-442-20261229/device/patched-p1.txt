@@ -1,0 +1,13 @@
+[lock] acquired（1 pid=1021545）
+RELEASE release1 ok 19.87
+REJECT claim1 20.08 GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up
+FRESH ok 38.09
+RELEASE release_fresh ok 2.18
+SEQ_CLAIM 1 ok 37.19
+SEQ_RELEASE 1 ok 7.52
+SEQ_CLAIM 2 ok 32.98
+SEQ_RELEASE 2 ok 2.19
+IIO_PID start=33141 end=33141 cpu_delta_ticks=0
+RESULT=PASS
+rc=0
+active

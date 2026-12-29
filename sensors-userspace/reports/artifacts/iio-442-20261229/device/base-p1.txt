@@ -1,0 +1,14 @@
+[lock] acquired（1 pid=1020252）
+RELEASE release1 ok 3.9
+OBSERVE_1500MS stale=1 pending=1 ok
+FRESH ok 21.43
+LATE_OK claim1 1527.0 ok
+RELEASE release_fresh ok 3.39
+SEQ_CLAIM 1 ok 36.87
+SEQ_RELEASE 1 ok 5.85
+SEQ_CLAIM 2 ok 33.95
+SEQ_RELEASE 2 ok 2.26
+IIO_PID start=31867 end=31867 cpu_delta_ticks=0
+RESULT=PASS
+rc=0
+active

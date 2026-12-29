@@ -1,0 +1,2 @@
+patching file src/iio-sensor-proxy.c
+checking file src/iio-sensor-proxy.c
