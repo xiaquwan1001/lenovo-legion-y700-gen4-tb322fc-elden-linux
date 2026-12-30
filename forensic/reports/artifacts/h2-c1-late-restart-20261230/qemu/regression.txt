@@ -1,0 +1,24 @@
+Regression (existing four-round artifacts unchanged; no device access):
+$ bash kernel/usb/scripts/hs-mux-h2-live-test.sh
+PASS UUID change, scp failure, SHA mismatch, wrong file boot, failed sha command: no receipt or cleanup
+PASS old/new/offline identities, early and late sample + trace, receipts and history
+rc=0
+$ python3 kernel/usb/scripts/hs-mux-h2-c1-test.py
+Ran 10 tests ... OK
+rc=0
+$ python3 kernel/usb/scripts/hs-mux-h2-c1-check.py --trace-only kernel/usb/reports/artifacts/dwc3-v19-h2-c1-a1-causal-20261230/a1-f?-pulse?/pulse1
+pulse1 pulse 1fce81f3-747e-4349-bcdd-1b09e1e743e8 trace_only=True 1 6 1 -116
+pulse1 pulse 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 trace_only=True 1 6 1 -116
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=True 1 6 1 -116
+pulse1 pulse f9d8b18d-4e28-4091-a9ac-de03e1247ce3 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 4
+rc=0
+$ python3 kernel/usb/scripts/hs-mux-h2-c1-check.py kernel/usb/reports/artifacts/dwc3-v19-h2-c1-a1-causal-20261230/a1-f1-pulse?/pulse1
+shutdown trace: DCTL writes 1 last observer record: end_us=114658220 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=False 1 6 1 -116
+shutdown trace: DCTL writes 1 last observer record: end_us=95934599 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only f9d8b18d-4e28-4091-a9ac-de03e1247ce3
+pulse1 pulse f9d8b18d-4e28-4091-a9ac-de03e1247ce3 trace_only=False 1 6 1 -116
+PASS c1 fault and recovery 2
+rc=0

@@ -1,0 +1,10 @@
+normal-guest ignore-serial.serial.txt ignore-serial.trace.txt
+SIGTERM_end_us 9914594 print_us 10291687 gap_us 377093
+overlap-guest ignore-serial.events.txt ignore-serial.trace.txt
+SIGTERM_end_us 11284658 print_us 11677024 gap_us 392366
+cutoff-guest disconnected.events.txt disconnected.trace.txt
+no matching line through cutoff; NOT a negative proof
+a1-f0-pulse1 1fce81f3 trace_end_us 252448119 journal_minus_end_us n/a kernel-restart=not_observed
+a1-f0-pulse2 6e4f0080 trace_end_us 247223704 journal_minus_end_us n/a kernel-restart=not_observed
+a1-f1-pulse1 65dc59b5 trace_end_us 114658220 journal_minus_end_us 1099 kernel-restart=not_observed
+a1-f1-pulse2 f9d8b18d trace_end_us 95934599 journal_minus_end_us 1003 kernel-restart=not_observed

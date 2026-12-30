@@ -1,0 +1,3 @@
+H2-ARM 033ec8ed-cb01-4853-b2ba-6d0ea8c56e66 ca298877633347720107a53391dffc2b0dc7b0eabed7ed7948e8210e7b96f784 a2c135de7f9898fcd72c74d46522608eab5c618948fcb828f4a785b696c301ce console=tty0 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 rdinit=/late-init late_action=restart
+ok
+H2-GO 033ec8ed-cb01-4853-b2ba-6d0ea8c56e66

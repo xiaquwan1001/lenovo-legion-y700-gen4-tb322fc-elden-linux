@@ -1,0 +1,23 @@
+{
+  "case": "disconnected",
+  "challenge": "8ff74dfc-965a-49d3-9202-0f603b0f838a",
+  "image": "dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72",
+  "base": "9fbd6451ecf65a9c9d8fafc7067ec0baf40d50568286e4adb39dacba347b709a",
+  "module": "ca298877633347720107a53391dffc2b0dc7b0eabed7ed7948e8210e7b96f784",
+  "initrd": "6e2aa9adbb9d047908528126436bc947eb458c1f965614b30f14b2c82d40cd5c",
+  "limit": 144,
+  "cutoff": true,
+  "shutdown": [],
+  "qmp": [],
+  "line_ns": null,
+  "start_ns": 26965917794032,
+  "arm_ns": 26971244864120,
+  "boot": "ace5e678-fe6b-4fde-ac28-bc5b6e0cf6f5",
+  "fdt": "f1b7b2707e63728e7a312fbc6230688858c8fa6f97b23ad93ab031ad55861f2e",
+  "cmd_sha256": "7e38c8ced003aea351f37d04f66638fa88c4214374a6419782ee7582e1606b90",
+  "go_ns": 26971244865511,
+  "rc": -9,
+  "stop_ns": 27109936261114,
+  "slots_sha256": "db2669565f8dbfeef0e019c4843b85b4eb1557e98ae74aedef0ddbb6b8bc46bd",
+  "serial_sha256": "7d18a774bc2a52c3842b5185189267b5dd48568df04a8c5b54ba945202e620ff"
+}

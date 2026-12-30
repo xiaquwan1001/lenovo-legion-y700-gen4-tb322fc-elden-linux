@@ -1,0 +1,64 @@
+d369dafbe5e4a262f19df396cfe648a32e539383
+6b532b6b53a572afb412133ad58e095b8147c04bf0919af02429f6594cac72de  .config
+dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72  arch/arm64/boot/Image
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+12db5a73a56bcaccadef669666a807819e365d155a7c2cb05e95164cfd8c84e6  vmlinux
+reboot, printk, GENI tty and UFS core match HEAD; DTS tree has local changes, use packed DTB
+CONFIG_MODULES=y
+# CONFIG_NETCONSOLE is not set
+CONFIG_SERIAL_QCOM_GENI_CONSOLE=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_RAM=y
+# CONFIG_PSTORE_BLK is not set
+CONFIG_PRINTK_TIME=y
+CONFIG_PRINTK_CALLER=y
+system_state vmlinux EXPORT_SYMBOL
+kmsg_dump_register vmlinux EXPORT_SYMBOL_GPL
+kmsg_dump_get_line vmlinux EXPORT_SYMBOL_GPL
+kmsg_dump_get_buffer vmlinux EXPORT_SYMBOL_GPL
+kmsg_dump_rewind vmlinux EXPORT_SYMBOL_GPL
+kernel_restart (relative offsets in C1 vmlinux, normal path)
++0x30 blocking_notifier_call_chain
++0x44 __usermodehelper_disable
++0x48 device_shutdown
++0x58 blocking_notifier_call_chain
++0x5c migrate_to_reboot_cpu
++0x60 syscore_shutdown
++0x70 _printk
++0x7c kmsg_dump_desc
++0x84 machine_restart
+8:#define pr_fmt(fmt)	"reboot: " fmt
+304:		pr_emerg("Restarting system\n");
+306:		pr_emerg("Restarting system with command '%s'\n", cmd);
+307:	kmsg_dump(KMSG_DUMP_SHUTDOWN);
+308:	machine_restart(cmd);
+334:	kmsg_dump(KMSG_DUMP_SHUTDOWN);
+723:	kmsg_dump(KMSG_DUMP_SHUTDOWN);
+serial@898000 compatible = "qcom,geni-uart"; reg = <0x00 0x898000 0x00 0x4000>; pinctrl-0 = <0x44 0x45>; status = "okay"; compatible = "qcom,wcn7861-bt";
+serial@89c000 compatible = "qcom,geni-uart"; reg = <0x00 0x89c000 0x00 0x4000>; pinctrl-0 = <0x50>; status = "disabled";
+serial@a9c000 compatible = "qcom,geni-debug-uart"; reg = <0x00 0xa9c000 0x00 0x4000>; pinctrl-0 = <0x84>; status = "disabled";
+qup-uart7-default-state pins = "gpio62", "gpio63"; function = "qup1_se7"; phandle = <0x84>;
+ramoops@c2000000 compatible = "ramoops"; reg = <0x00 0xc2000000 0x00 0x400000>;
+reboot-reason@48 reg = <0x48 0x01>; bits = <0x01 0x07>; phandle = <0x1e0>;
+reboot-mode compatible = "nvmem-reboot-mode"; nvmem-cells = <0x1e0>; mode-recovery = <0x01>; mode-bootloader = <0x02>;
+a1-f0-pulse1
+boot_id=1fce81f3-747e-4349-bcdd-1b09e1e743e8
+[    0.120847] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.120874] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+14d2ea45fef771b86a2f534d63b014cb4bcd37b22bd76ceec193f917dee76cc1
+a1-f0-pulse2
+boot_id=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+[    0.118923] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.118951] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+c1b681dd37988eb33346a0ea61fd3f1294377f3d61457860eaa80a5c3fe01ef0
+a1-f1-pulse1
+boot_id=65dc59b5-dc98-4dff-8a53-1e3cfa9681fa
+[    0.116581] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.116608] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+26babd944c3f9ff03cb3135f443de47c41bdbde4dfe29428d50a2c833fb77153
+a1-f1-pulse2
+boot_id=f9d8b18d-4e28-4091-a9ac-de03e1247ce3
+[    0.134760] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.134787] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+3adcb5717677c57ae87aaea1b892608621343b6c9f2476d38270ea31fafb779c

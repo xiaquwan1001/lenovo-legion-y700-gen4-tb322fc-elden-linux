@@ -1,0 +1,19 @@
+Offline replay/mutation tests (Python unittest):
+$ python3 forensic/scripts/test-h2-late-qemu.py device/out/h2-late/final
+test_frame_bounds ... ok
+test_line_format_and_crc ... ok
+test_manifest ... ok
+test_negative_controls_do_not_get_a_line ... ok
+test_pair_and_no_console_lines ... ok
+test_truncated_duplicate_fault_and_meta ... ok
+test_window_nonce_and_identity ... ok
+Ran 7 tests ... OK
+
+Coverage: original 10-case manifest; valid frame/identity checks; wrong/duplicate/truncated serial
+truth; wrong facility/caller/command/timestamp/newline; bad CRC/code/commit/len; old nonce;
+stale/below-ARM window; oversized window; 5 ms budget; absent line; bad host ordering; QMP
+reason/disposition; negative controls without LINE; no-console missing LINE; frame bounds.
+No QEMU or device is invoked by these offline tests.
+
+$ python3 -m py_compile forensic/scripts/h2-late-qemu.py forensic/scripts/test-h2-late-qemu.py
+(rc=0)

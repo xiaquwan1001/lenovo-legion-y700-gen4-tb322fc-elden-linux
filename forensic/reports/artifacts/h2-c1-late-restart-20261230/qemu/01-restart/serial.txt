@@ -1,0 +1,313 @@
+<6>[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+<5>[    0.000000][    T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+<6>[    0.000000][    T0] KASLR enabled
+<5>[    0.000000][    T0] random: crng init done
+<6>[    0.000000][    T0] Machine model: linux,dummy-virt
+<6>[    0.000000][    T0] printk: debug: ignoring loglevel setting.
+<6>[    0.000000][    T0] efi: UEFI not found.
+<6>[    0.000000][    T0] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+<6>[    0.000000][    T0] NUMA: Faking a node at [mem 0x0000000040000000-0x000000009fffffff]
+<6>[    0.000000][    T0] NODE_DATA(0) allocated [mem 0x9fcec540-0x9fcef2ff]
+<6>[    0.000000][    T0] cma: Reserved 32 MiB at 0x000000009dc00000
+<6>[    0.000000][    T0] psci: probing for conduit method from DT.
+<6>[    0.000000][    T0] psci: PSCIv1.1 detected in firmware.
+<6>[    0.000000][    T0] psci: Using standard PSCI v0.2 function IDs
+<6>[    0.000000][    T0] psci: Trusted OS migration not required
+<6>[    0.000000][    T0] psci: SMC Calling Convention v1.0
+<6>[    0.000000][    T0] Zone ranges:
+<6>[    0.000000][    T0]   DMA      [mem 0x0000000040000000-0x000000009fffffff]
+<6>[    0.000000][    T0]   DMA32    empty
+<6>[    0.000000][    T0]   Normal   empty
+<6>[    0.000000][    T0] Movable zone start for each node
+<6>[    0.000000][    T0] Early memory node ranges
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000040000000-0x000000009fffffff]
+<6>[    0.000000][    T0] Initmem setup node 0 [mem 0x0000000040000000-0x000000009fffffff]
+<6>[    0.000000][    T0] percpu: Embedded 36 pages/cpu s107344 r8192 d31920 u147456
+<7>[    0.000000][    T0] pcpu-alloc: s107344 r8192 d31920 u147456 alloc=36*4096
+<7>[    0.000000][    T0] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+<6>[    0.000000][    T0] CPU features: detected: Spectre-v2
+<6>[    0.000000][    T0] CPU features: detected: Spectre-v3a
+<6>[    0.000000][    T0] CPU features: detected: Spectre-v4
+<6>[    0.000000][    T0] CPU features: detected: Spectre-BHB
+<6>[    0.000000][    T0] CPU features: kernel page table isolation forced ON by KASLR
+<6>[    0.000000][    T0] CPU features: detected: Kernel page table isolation (KPTI)
+<6>[    0.000000][    T0] CPU features: detected: ARM erratum 1742098
+<6>[    0.000000][    T0] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+<6>[    0.000000][    T0] alternatives: applying boot alternatives
+<5>[    0.000000][    T0] Kernel command line: console=ttyAMA0,115200 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 rdinit=/late-init late_action=restart
+<5>[    0.000000][    T0] Unknown kernel command line parameters "late_action=restart", will be passed to user space.
+<6>[    0.000000][    T0] printk: log buffer data + meta data: 8388608 + 29360128 = 37748736 bytes
+<6>[    0.000000][    T0] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+<6>[    0.000000][    T0] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+<6>[    0.000000][    T0] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+<6>[    0.000000][    T0] software IO TLB: area num 4.
+<6>[    0.000000][    T0] software IO TLB: mapped [mem 0x000000009bf00000-0x000000009c100000] (2MB)
+<6>[    0.000000][    T0] Fallback order for Node 0: 0 
+<6>[    0.000000][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 393216
+<6>[    0.000000][    T0] Policy zone: DMA
+<6>[    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+<6>[    0.000000][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+<6>[    0.000000][    T0] ftrace: allocating 83647 entries in 328 pages
+<6>[    0.000000][    T0] ftrace: allocated 328 pages with 3 groups
+<6>[    0.000000][    T0] Running RCU self tests
+<6>[    0.000000][    T0] Running RCU synchronous self tests
+<6>[    0.000000][    T0] rcu: Preemptible hierarchical RCU implementation.
+<6>[    0.000000][    T0] rcu: 	RCU event tracing is enabled.
+<6>[    0.000000][    T0] rcu: 	RCU lockdep checking is enabled.
+<6>[    0.000000][    T0] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=4.
+<6>[    0.000000][    T0] 	Trampoline variant of Tasks RCU enabled.
+<6>[    0.000000][    T0] 	Rude variant of Tasks RCU enabled.
+<6>[    0.000000][    T0] 	Tracing variant of Tasks RCU enabled.
+<6>[    0.000000][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+<6>[    0.000000][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+<6>[    0.000000][    T0] Running RCU synchronous self tests
+<6>[    0.000000][    T0] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+<6>[    0.000000][    T0] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+<6>[    0.000000][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+<6>[    0.000000][    T0] Root IRQ handler: gic_handle_irq
+<6>[    0.000000][    T0] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+<6>[    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+<6>[    0.000000][    T0] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+<6>[    0.000000][    T0] arch_timer: cp15 timer running at 62.50MHz (virt).
+<6>[    0.000000][    T0] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+<6>[    0.000079][    T0] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+<6>[    0.016188][    T0] Console: colour dummy device 80x25
+<6>[    0.017640][    T0] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+<6>[    0.017660][    T0] ... MAX_LOCKDEP_SUBCLASSES:  8
+<6>[    0.017676][    T0] ... MAX_LOCK_DEPTH:          48
+<6>[    0.017688][    T0] ... MAX_LOCKDEP_KEYS:        8192
+<6>[    0.017701][    T0] ... CLASSHASH_SIZE:          4096
+<6>[    0.017713][    T0] ... MAX_LOCKDEP_ENTRIES:     32768
+<6>[    0.017725][    T0] ... MAX_LOCKDEP_CHAINS:      65536
+<6>[    0.017737][    T0] ... CHAINHASH_SIZE:          32768
+<6>[    0.017749][    T0]  memory used by lock dependency info: 6429 kB
+<6>[    0.017761][    T0]  memory used for stack traces: 4224 kB
+<6>[    0.017773][    T0]  per task-struct memory footprint: 1920 bytes
+<6>[    0.020100][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+<6>[    0.020280][    T0] pid_max: default: 32768 minimum: 301
+<5>[    0.030102][    T0] VFS: Disk quotas dquot_6.6.0
+<6>[    0.030288][    T0] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+<6>[    0.031058][    T0] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+<6>[    0.031134][    T0] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+<6>[    0.043598][    T0] VFS: Finished mounting rootfs on nullfs
+<6>[    0.061643][    T0] Running RCU synchronous self tests
+<6>[    0.061805][    T0] Running RCU synchronous self tests
+<6>[    0.119519][    T1] rcu: Hierarchical SRCU implementation.
+<6>[    0.119570][    T1] rcu: 	Max phase no-delay instances is 1000.
+<6>[    0.130597][    T1] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+<6>[    0.155083][    T1] EFI services will not be available.
+<6>[    0.158838][    T1] smp: Bringing up secondary CPUs ...
+<6>[    0.173894][    T0] CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+<6>[    0.194958][    T0] CPU2: Booted secondary processor 0x0000000002 [0x410fd083]
+<6>[    0.198983][    T0] CPU3: Booted secondary processor 0x0000000003 [0x410fd083]
+<6>[    0.200852][    T1] smp: Brought up 1 node, 4 CPUs
+<6>[    0.200879][    T1] SMP: Total of 4 processors activated.
+<6>[    0.200900][    T1] CPU: All CPU(s) started at EL1
+<6>[    0.200958][    T1] CPU features: detected: 32-bit EL0 Support
+<6>[    0.201008][    T1] CPU features: detected: CRC32 instructions
+<6>[    0.201114][    T1] CPU features: detected: PMUv3
+<6>[    0.220995][    T1] alternatives: applying system-wide alternatives
+<6>[    0.261028][    T1] Memory: 1377048K/1572864K available (29824K kernel code, 36916K rwdata, 20264K rodata, 4800K init, 20715K bss, 155944K reserved, 32768K cma-reserved)
+<6>[    0.297223][    T1] devtmpfs: initialized
+<6>[    0.378445][    T1] Running RCU synchronous self tests
+<6>[    0.379519][    T1] Running RCU synchronous self tests
+<6>[    0.382286][    T1] Running RCU Tasks wait API self tests
+<6>[    0.384919][    T1] Running RCU Tasks Rude wait API self tests
+<6>[    0.384939][    T1] Running RCU Tasks Trace wait API self tests
+<6>[    0.390792][    T1] posixtimers hash table entries: 2048 (order: 6, 147456 bytes, linear)
+<6>[    0.393130][    T1] futex hash table entries: 1024 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+<6>[    0.399122][    T1] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+<6>[    0.399171][    T1] 0 pages in range for non-PLT usage
+<6>[    0.399205][    T1] 496096 pages in range for PLT usage
+<6>[    0.410217][   T12] Callback from call_rcu_tasks_trace() invoked.
+<6>[    0.432119][    T1] DMI: not present or invalid.
+<6>[    0.463826][    T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+<6>[    0.477551][    T1] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+<6>[    0.478030][    T1] audit: initializing netlink subsys (disabled)
+<5>[    0.480753][   T42] audit: type=2000 audit(0.424:1): state=initialized audit_enabled=0 res=1
+<6>[    0.493718][    T1] thermal_sys: Registered thermal governor 'step_wise'
+<6>[    0.493747][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+<6>[    0.494532][    T1] cpuidle: using governor menu
+<6>[    0.496466][    T1] NET: Registered PF_QIPCRTR protocol family
+<6>[    0.498282][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+<6>[    0.499236][    T1] ASID allocator initialised with 32768 entries
+<6>[    0.550509][    T1] Serial: AMBA PL011 UART driver
+<6>[    0.607540][   T40] Callback from call_rcu_tasks() invoked.
+<6>[    0.690981][    T1] 9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+<6>[    0.693017][    T1] printk: console [ttyAMA0] enabled
+<6>[    0.739100][    T1] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+<6>[    0.739240][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+<6>[    0.739274][    T1] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+<6>[    0.739288][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+<6>[    0.739302][    T1] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+<6>[    0.739313][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+<6>[    0.739326][    T1] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+<6>[    0.739337][    T1] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+<6>[    0.768379][    T1] raid6: using neon recovery algorithm
+<6>[    0.800539][    T1] iommu: Default domain type: Translated
+<6>[    0.800573][    T1] iommu: DMA domain TLB invalidation policy: strict mode
+<5>[    0.809244][    T1] SCSI subsystem initialized
+<7>[    0.810891][    T1] libata version 3.00 loaded.
+<6>[    0.813617][    T1] usbcore: registered new interface driver usbfs
+<6>[    0.814094][    T1] usbcore: registered new interface driver hub
+<6>[    0.814467][    T1] usbcore: registered new device driver usb
+<6>[    0.820935][    T1] pps_core: LinuxPPS API ver. 1 registered
+<6>[    0.820955][    T1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+<6>[    0.821057][    T1] PTP clock support registered
+<6>[    0.822357][    T1] EDAC MC: Ver: 3.0.0
+<6>[    0.829064][    T1] scmi_core: SCMI protocol bus registered
+<6>[    0.837378][    T1] FPGA manager framework
+<6>[    0.839398][    T1] Advanced Linux Sound Architecture Driver Initialized.
+<6>[    0.856894][    T1] Bluetooth: Core ver 2.22
+<6>[    0.857533][    T1] NET: Registered PF_BLUETOOTH protocol family
+<6>[    0.857558][    T1] Bluetooth: HCI device and connection manager initialized
+<6>[    0.857768][    T1] Bluetooth: HCI socket layer initialized
+<6>[    0.857850][    T1] Bluetooth: L2CAP socket layer initialized
+<6>[    0.858131][    T1] Bluetooth: SCO socket layer initialized
+<6>[    0.870234][    T1] vgaarb: loaded
+<6>[    0.902362][    T1] clocksource: Switched to clocksource arch_sys_counter
+<6>[    0.996622][    T1] NET: Registered PF_INET protocol family
+<6>[    0.997847][    T1] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+<6>[    1.004939][    T1] tcp_listen_portaddr_hash hash table entries: 1024 (order: 5, 73728 bytes, linear)
+<6>[    1.005219][    T1] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+<6>[    1.006708][    T1] TCP bind hash table entries: 16384 (order: 10, 2359296 bytes, linear)
+<6>[    1.012119][    T1] TCP: Hash tables configured (established 16384 bind 16384)
+<6>[    1.012938][    T1] UDP hash table entries: 1024 (order: 6, 262144 bytes, linear)
+<6>[    1.014799][    T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+<6>[    1.020449][    T1] RPC: Registered named UNIX socket transport module.
+<6>[    1.020495][    T1] RPC: Registered udp transport module.
+<6>[    1.020506][    T1] RPC: Registered tcp transport module.
+<6>[    1.020514][    T1] RPC: Registered tcp-with-tls transport module.
+<6>[    1.020522][    T1] RPC: Registered tcp NFSv4.1 backchannel transport module.
+<6>[    1.023003][    T1] PCI: CLS 0 bytes, default 64
+<6>[    1.023802][    T1] NET: Registered PF_INET6 protocol family
+<6>[    1.035873][    T1] Segment Routing with IPv6
+<6>[    1.036047][    T1] In-situ OAM (IOAM) with IPv6
+<6>[    1.044079][   T61] Unpacking initramfs...
+<5>[    1.054932][    T1] Initialise system trusted keyrings
+<6>[    1.057503][    T1] workingset: timestamp_bits=42 (anon: 37) max_order=19 bucket_order=0 (anon: 0)
+<6>[    1.060670][    T1] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+<5>[    1.062119][    T1] Key type nfs_keyring registered
+<5>[    1.064996][    T1] NFS: Registering the id_resolver key type
+<5>[    1.065200][    T1] Key type id_resolver registered
+<5>[    1.065228][    T1] Key type id_legacy registered
+<6>[    1.065789][    T1] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+<6>[    1.066077][    T1] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+<5>[    1.079488][    T1] Key type asymmetric registered
+<5>[    1.079618][    T1] Asymmetric key parser 'x509' registered
+<6>[    1.079897][    T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+<6>[    1.080090][    T1] io scheduler mq-deadline registered
+<6>[    1.080144][    T1] io scheduler kyber registered
+<6>[    1.080776][    T1] io scheduler bfq registered
+<6>[    1.081190][    T1] xor: measuring software checksum speed
+<6>[    1.084415][    T1]    neon            :  4114 MB/sec
+<6>[    1.085438][    T1]    32regs          : 13606 MB/sec
+<6>[    1.086349][    T1]    8regs           : 14610 MB/sec
+<6>[    1.086363][    T1] xor: using function: 8regs (14610 MB/sec)
+<6>[    1.094687][    T1] raid6: int64x1  gen()  3205 MB/s
+<6>[    1.101025][    T1] raid6: int64x2  gen()  4150 MB/s
+<6>[    1.106580][    T1] raid6: int64x4  gen()  4733 MB/s
+<6>[    1.115081][    T1] raid6: int64x8  gen()  3093 MB/s
+<6>[    1.128953][    T1] raid6: neonx1   gen()  1892 MB/s
+<6>[    1.137930][    T1] raid6: neonx2   gen()  2926 MB/s
+<6>[    1.144584][    T1] raid6: neonx4   gen()  3949 MB/s
+<6>[    1.152117][    T1] raid6: neonx8   gen()  3486 MB/s
+<6>[    1.152151][    T1] raid6: using algorithm int64x4 gen() 4733 MB/s
+<6>[    1.157072][    T1] raid6: .... xor() 2686 MB/s, rmw enabled
+<6>[    1.249091][    T1] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+<6>[    1.263719][    T1] ledtrig-cpu: registered to indicate activity on CPUs
+<6>[    1.275029][    T1] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+<6>[    1.275784][    T1] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+<6>[    1.276245][    T1] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+<6>[    1.276337][    T1] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+<4>[    1.276891][    T1] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+<6>[    1.277465][    T1] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+<6>[    1.279833][    T1] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+<6>[    1.280116][    T1] pci_bus 0000:00: root bus resource [bus 00-ff]
+<6>[    1.280176][    T1] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+<6>[    1.280213][    T1] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+<6>[    1.280227][    T1] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+<6>[    1.281429][    T1] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+<6>[    1.286459][    T1] pci 0000:00:01.0: [1af4:1110] type 00 class 0x050000 conventional PCI endpoint
+<6>[    1.286694][    T1] pci 0000:00:01.0: BAR 0 [mem 0x00000000-0x000000ff]
+<6>[    1.286751][    T1] pci 0000:00:01.0: BAR 2 [mem 0x00000000-0x000fffff 64bit pref]
+<6>[    1.290102][    T1] pci 0000:00:01.0: BAR 2 [mem 0x8000000000-0x80000fffff 64bit pref]: assigned
+<6>[    1.290323][    T1] pci 0000:00:01.0: BAR 0 [mem 0x10000000-0x100000ff]: assigned
+<6>[    1.290538][    T1] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+<6>[    1.290561][    T1] pci_bus 0000:00: resource 5 [mem 0x10000000-0x3efeffff]
+<6>[    1.290571][    T1] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff]
+<6>[    1.396388][   T61] Freeing initrd memory: 8612K
+<6>[    1.532061][    T1] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+<6>[    1.588606][    T1] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+<6>[    1.651711][    T1] msm_serial: driver initialized
+<6>[    1.659016][    T1] SuperH (H)SCI(F) driver initialized
+<6>[    1.660442][    T1] STM32 USART driver initialized
+<6>[    1.847675][    T1] loop: module loaded
+<6>[    1.861069][    T1] megasas: 07.734.00.00-rc1
+<5>[    1.882169][    T1] physmap-flash 0.flash: physmap platform flash device: [mem 0x00000000-0x03ffffff]
+<6>[    1.884793][    T1] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+<6>[    1.885300][    T1] Intel/Sharp Extended Query Table at 0x0031
+<6>[    1.886142][    T1] Using buffer write method
+<7>[    1.886503][    T1] erase region 0: offset=0x0,size=0x40000,blocks=256
+<5>[    1.886831][    T1] physmap-flash 0.flash: physmap platform flash device: [mem 0x04000000-0x07ffffff]
+<6>[    1.889209][    T1] 0.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+<6>[    1.889328][    T1] Intel/Sharp Extended Query Table at 0x0031
+<6>[    1.889781][    T1] Using buffer write method
+<7>[    1.889827][    T1] erase region 0: offset=0x0,size=0x40000,blocks=256
+<5>[    1.889942][    T1] Concatenating MTD devices:
+<5>[    1.889973][    T1] (0): "0.flash"
+<5>[    1.889992][    T1] (1): "0.flash"
+<5>[    1.890009][    T1] into device "0.flash"
+<6>[    2.066353][    T1] tun: Universal TUN/TAP device driver, 1.6
+<6>[    2.076187][    T1] VFIO - User Level meta-driver version: 0.3
+<6>[    2.104833][    T1] usbcore: registered new interface driver usb-storage
+<6>[    2.121197][    T1] mousedev: PS/2 mouse device common for all mice
+<6>[    2.170190][    T1] rtc-pl031 9010000.pl031: registered as rtc0
+<6>[    2.174637][    T1] rtc-pl031 9010000.pl031: setting system clock to 2026-12-30T05:28:39 UTC (1798608519)
+<6>[    2.190781][    T1] i2c_dev: i2c /dev entries driver
+<6>[    2.269376][    T1] Bluetooth: HCI UART driver ver 2.3
+<6>[    2.269553][    T1] Bluetooth: HCI UART protocol H4 registered
+<6>[    2.269741][    T1] Bluetooth: HCI UART protocol LL registered
+<6>[    2.270604][    T1] Bluetooth: HCI UART protocol Broadcom registered
+<6>[    2.270876][    T1] Bluetooth: HCI UART protocol QCA registered
+<6>[    2.271105][    T1] Bluetooth: HCI UART protocol Marvell registered
+<6>[    2.345890][    T1] hid: raw HID events driver (C) Jiri Kosina
+<6>[    2.348682][    T1] usbcore: registered new interface driver usbhid
+<6>[    2.348707][    T1] usbhid: USB HID core driver
+<6>[    2.382632][    T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+<6>[    2.384030][   T75] watchdog: NMI not fully supported
+<6>[    2.384053][   T75] watchdog: Hard watchdog permanently disabled
+<6>[    2.435680][    T1] Initializing XFRM netlink socket
+<6>[    2.437182][    T1] NET: Registered PF_PACKET protocol family
+<6>[    2.437213][    T1] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+<6>[    2.437266][    T1] Bluetooth: HIDP socket layer initialized
+<5>[    2.438260][    T1] Key type dns_resolver registered
+<6>[    2.795533][    T1] registered taskstats version 1
+<5>[    2.800995][    T1] Loading compiled-in X.509 certificates
+<6>[    3.019802][    T1] Demotion targets for Node 0: null
+<6>[    3.044266][    T1] Btrfs loaded, zoned=no, fsverity=no
+<6>[    3.060105][    T1] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+<5>[    3.070320][    T1] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+<5>[    3.100308][    T1] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+<5>[    3.101178][    T1] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+<6>[    3.106368][    T1] clk: Disabling unused clocks
+<6>[    3.106881][    T1] PM: genpd: Disabling unused power domains
+<6>[    3.109686][    T1] ALSA device list:
+<6>[    3.109918][    T1]   No soundcards found.
+<4>[    3.109974][   T75] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+<6>[    3.110654][   T75] cfg80211: failed to load regulatory.db
+<6>[    3.298835][    T1] Freeing unused kernel memory: 4800K
+<6>[    3.361573][    T1] Checked W+X mappings: passed, no W+X pages found
+<6>[    3.361983][    T1] Run /late-init as init process
+<7>[    3.362059][    T1]   with arguments:
+<7>[    3.362109][    T1]     /late-init
+<7>[    3.362136][    T1]   with environment:
+<7>[    3.362159][    T1]     HOME=/
+<7>[    3.362179][    T1]     TERM=linux
+<7>[    3.362188][    T1]     late_action=restart
+<4>[    3.762061][   T87] h2_late: loading out-of-tree module taints kernel.
+H2-ARM 1df10b7c-2524-4308-99e8-8c0277d28aed ca298877633347720107a53391dffc2b0dc7b0eabed7ed7948e8210e7b96f784 1ea146fd213b53041e18e165f3ba1737d04feb46f3fd25e4fa7659a1a4533896 console=ttyAMA0,115200 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 rdinit=/late-init late_action=restart
+ok
+H2-GO 1df10b7c-2524-4308-99e8-8c0277d28aed
+<8>[    3.980026][    T1] reboot: Restarting system
+<0>[    3.991159][    T1] reboot: Restarting system

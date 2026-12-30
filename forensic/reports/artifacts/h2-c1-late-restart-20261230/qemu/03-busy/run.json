@@ -1,0 +1,30 @@
+{
+  "case": "busy",
+  "challenge": "fe6b23de-c14f-4e77-b3ed-4fe8e52cc386",
+  "image": "dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72",
+  "base": "9fbd6451ecf65a9c9d8fafc7067ec0baf40d50568286e4adb39dacba347b709a",
+  "module": "ca298877633347720107a53391dffc2b0dc7b0eabed7ed7948e8210e7b96f784",
+  "initrd": "6e2aa9adbb9d047908528126436bc947eb458c1f965614b30f14b2c82d40cd5c",
+  "limit": 45,
+  "cutoff": false,
+  "shutdown": [
+    "guest-reset"
+  ],
+  "qmp": [
+    {
+      "guest": true,
+      "reason": "guest-reset"
+    }
+  ],
+  "line_ns": null,
+  "start_ns": 26919265337438,
+  "arm_ns": 26923357866053,
+  "boot": "f7534589-0428-4a53-a835-a81c40dd2cf9",
+  "fdt": "2e106890e104eaa8bdd5d2e5babe64798ac32c03ff2acda8b7446466850234bc",
+  "cmd_sha256": "b598d85f245f29d1139e7675825b2554bf86302580c64ca14b67ea5d8d1afa6d",
+  "go_ns": 26923357867231,
+  "rc": 0,
+  "stop_ns": 26923383279294,
+  "slots_sha256": "44966c8ed73ed685730fbbe575e1a6137e519f7970330a433141ade1e1741fbf",
+  "serial_sha256": "eb2cc167e4dc19b430ba6005c9c25e3bcfafcb23c793673580785d0fd97a0de7"
+}

@@ -1,0 +1,28 @@
+C1 boot facts used in the late-restart output audit (read-only excerpts)
+Source log: device/out/dwc3-h2-c1/a1-f1-pulse1/before-probe.log (prod-equivalent C1 RAM boot)
+Command line excerpt and boot observations; no device operation performed this round.
+
+efi / firmware:
+  [    0.000000] [      T0] efi: UEFI not found.
+
+ramoops:
+  [    0.115414] [      T1] printk: legacy console [ramoops-1] enabled
+  [    0.116581] [      T1] pstore: Registered ramoops as persistent store backend
+  [    0.116608] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+
+serial:
+  [    0.995893] [     T66] 898000.serial: ttyHS1 MMIO:0x0000000000898000 (irq = 211, base_baud = 0) is a MSM
+  [    0.996089] [     T66] serial serial0: tty port ttyHS1 registered
+  (C1 packed DTB: serial@898000 compatible "qcom,geni-uart" + "qcom,wcn7861-bt", status okay;
+   serial@a9c000 compatible "qcom,geni-debug-uart", status disabled;
+   qup-uart7-default-state pins gpio62/gpio63, function qup1_se7)
+
+boot command line:
+  [    0.000000] [      T0] Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused ...
+
+uname/build:
+  Image sha256 dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72
+  C1 tree HEAD d369dafbe5e4a262f19df396cfe648a32e539383
+  config has CONFIG_PSTORE_RAM=y, # CONFIG_PSTORE_BLK is not set, CONFIG_PRINTK_TIME=y,
+  CONFIG_PRINTK_CALLER=y, CONFIG_PREEMPT_RCU=y, CONFIG_EFI_VARS_PSTORE=y,
+  CONFIG_SERIAL_QCOM_GENI_CONSOLE=y, CONFIG_NVMEM_SPMI_SDAM=y, CONFIG_NETCONSOLE is not set.
