@@ -1,0 +1,25 @@
+{
+ "generated_at": "2026-12-21",
+ "oracles": [
+  {
+   "role": "oracle-upstream-gate",
+   "path": "oracle/upstream-gate.bak",
+   "sha256": "a1ab2bc0d420c4a952c188895d4973835b37972da78a69e92e5d572720a5a761"
+  },
+  {
+   "role": "y700-clean-check",
+   "path": "~/y700-elden/kernel/upstream/scripts/upstream-clean-check.py",
+   "sha256": "54bb4fca4826e7d1c992e9dc7c635915b22adc5ec09de5138ff810e1b41f0423"
+  },
+  {
+   "role": "y700-msg-style",
+   "path": "~/y700-elden/kernel/upstream/scripts/msg-style-check.py",
+   "sha256": "e14f6ed234b9805b991665521d5f1e919ef71cbdb6f5ee48bd5fe4fe829bad23"
+  },
+  {
+   "role": "y700-mail-audit",
+   "path": "~/y700-elden/kernel/upstream/scripts/mail-style-audit.py",
+   "sha256": "41101adf5e6450e6a70c42b1a718fe3d53ddd4402ce3710e6473140afe1dd9a4"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# cpg — 跨项目通用门禁入口（薄 wrapper）
+set -uo pipefail
+HERE=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+exec python3 "$HERE/cpg/cli.py" "$@"

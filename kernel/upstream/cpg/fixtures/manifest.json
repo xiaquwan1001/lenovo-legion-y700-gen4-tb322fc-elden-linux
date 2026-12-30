@@ -1,0 +1,12 @@
+{
+  "schema": "cpg/fixtures/1",
+  "note": "真实生产样本只读引用/脱敏快照；禁止真实邮箱/凭据/本机私货。original_path 仅用于本机取证，不入库逻辑依赖。",
+  "fixtures": [
+    {
+      "id": "y700-real-series",
+      "snapshot": null,
+      "original_path": "~/y700-elden/kernel/camss/camera/drafts/camss-20261209 + ~/y700-elden/kernel/aw88461/audio/drafts/aw88461-v2-20261220 + ~/y700-elden/kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218 + ~/y700-elden/kernel/power/archive/topics/patches-upstream/wl2868c-v5-20261102 (archive) + ~/y700-elden/kernel/power/drafts/wl2868c-v5-20261102 (stub)",
+      "role": "differential vs upstream-clean-check.py / msg-style-check.py (read-only local oracle; sha in oracle/ORACLE.lock.json)"
+    }
+  ]
+}

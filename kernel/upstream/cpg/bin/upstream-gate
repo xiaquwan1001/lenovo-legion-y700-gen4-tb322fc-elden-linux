@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# upstream-gate — 兼容旧 CLI 名（技能/规则/扩展引用）；默认 legacy 退出码 0/1/2。
+set -uo pipefail
+HERE=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+exec env CPG_EXIT_STYLE="${CPG_EXIT_STYLE:-legacy}" python3 "$HERE/cpg/upstream_gate.py" "$@"

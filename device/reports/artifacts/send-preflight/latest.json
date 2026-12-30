@@ -2,7 +2,7 @@
  "schema": "upstream-gate/receipt/1",
  "schema_rev": 2,
  "engine": "cpg",
- "generated_at": "2026-12-27T02:31:46Z",
+ "generated_at": "2026-12-30T01:07:03Z",
  "profile": "y700-kernel",
  "channel": "kernel-mail",
  "kind": "patch",
@@ -10,7 +10,7 @@
  "series": "/home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226",
  "series_sha256": "2d57fbdcfc3257c74c4edce9015d41c759984bdcf7cc6257e815c674bb1ee060",
  "inputs_sha256": "2d57fbdcfc3257c74c4edce9015d41c759984bdcf7cc6257e815c674bb1ee060",
- "ttl_until": "2026-12-28T02:31:46Z",
+ "ttl_until": "2026-12-31T01:07:03Z",
  "strict": false,
  "backends": {
   "msg_style": {

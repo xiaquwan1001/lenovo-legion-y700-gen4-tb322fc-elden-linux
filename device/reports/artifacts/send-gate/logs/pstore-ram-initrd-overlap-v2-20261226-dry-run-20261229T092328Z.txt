@@ -1,0 +1,97 @@
+/home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0000-cover-letter.patch
+/home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0001-init-initrd-add-initrd_phys_range.patch
+/home/xuqianhui/y700-elden/kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226/0002-pstore-ram-skip-zones-overlapping-the-initrd.patch
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<kees@kernel.org>
+RCPT TO:<tony.luck@intel.com>
+RCPT TO:<gpiccoli@igalia.com>
+RCPT TO:<viro@zeniv.linux.org.uk>
+RCPT TO:<brauner@kernel.org>
+RCPT TO:<jack@suse.cz>
+RCPT TO:<linux-fsdevel@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: kees@kernel.org,
+	tony.luck@intel.com,
+	gpiccoli@igalia.com
+Cc: viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	linux-fsdevel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] pstore/ram: refuse zones overlapping the initrd
+Date: Tue, 29 Dec 2026 17:23:26 +0800
+Message-ID: <20261229092328.2235683-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<kees@kernel.org>
+RCPT TO:<tony.luck@intel.com>
+RCPT TO:<gpiccoli@igalia.com>
+RCPT TO:<viro@zeniv.linux.org.uk>
+RCPT TO:<brauner@kernel.org>
+RCPT TO:<jack@suse.cz>
+RCPT TO:<linux-fsdevel@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: kees@kernel.org,
+	tony.luck@intel.com,
+	gpiccoli@igalia.com
+Cc: viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	linux-fsdevel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] init: initrd: add initrd_phys_range()
+Date: Tue, 29 Dec 2026 17:23:27 +0800
+Message-ID: <20261229092328.2235683-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229092328.2235683-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261229092328.2235683-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK
+Dry-OK. Log says:
+Server: smtp.ustc.edu.cn
+MAIL FROM:<xiaqinghuan@mail.ustc.edu.cn>
+RCPT TO:<kees@kernel.org>
+RCPT TO:<tony.luck@intel.com>
+RCPT TO:<gpiccoli@igalia.com>
+RCPT TO:<viro@zeniv.linux.org.uk>
+RCPT TO:<brauner@kernel.org>
+RCPT TO:<jack@suse.cz>
+RCPT TO:<linux-fsdevel@vger.kernel.org>
+RCPT TO:<linux-arm-msm@vger.kernel.org>
+RCPT TO:<linux-kernel@vger.kernel.org>
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: kees@kernel.org,
+	tony.luck@intel.com,
+	gpiccoli@igalia.com
+Cc: viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	linux-fsdevel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 2/2] pstore/ram: skip zones overlapping the initrd
+Date: Tue, 29 Dec 2026 17:23:28 +0800
+Message-ID: <20261229092328.2235683-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229092328.2235683-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261229092328.2235683-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Result: OK

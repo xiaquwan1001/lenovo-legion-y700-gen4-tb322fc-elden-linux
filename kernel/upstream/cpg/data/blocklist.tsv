@@ -1,0 +1,2 @@
+# repo	scope	status	date	reason	evidence
+denialwm/droidloom	pr	CHANNEL_CLOSED	2026-11-28	PR API 404（beta 期关闭外部 PR），只能提 issue + compare 链接	droidloom/pitfalls/sessions/596-droidloom上游关闭PR通道只能提issue.md

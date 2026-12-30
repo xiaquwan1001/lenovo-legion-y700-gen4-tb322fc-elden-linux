@@ -1,0 +1,54 @@
+{
+  "schema": "cpg-gates-v1",
+  "generated_at": "2026-12-19",
+  "source": "data/gates-survey-20261218.json + 2026-12-19 closure/collect 实测 + y700 安卓线五条 E 门草案登记（plan-only；2026-12-21 路径随 y700 分仓更新，退役 script-exec-warn 与 y700 hooks/check-doctor 已移出登记）",
+  "rules": "草案 docs/GATE-CRITERIA-DRAFT.md §3/§4；家族 E/A/O；mode ∈ production-wired|adapter|plan-only；production-wired 必须 wired_in 指向 config/projects.json 中已登记 wiring id",
+  "gates": [
+    {
+      "id": "y700-send-selftest",
+      "family": "A",
+      "project": "y700",
+      "entry": "~/y700-elden/kernel/upstream/scripts/send/selftest.sh",
+      "trigger": "发信脚本自测",
+      "mode": "adapter",
+      "escape": "无",
+      "owner": "y700",
+      "last_measured": {
+        "date": "2026-12-19",
+        "evidence": "2026-12-19 bash ~/y700-elden/kernel/upstream/scripts/send/selftest.sh => pass=20 fail=0",
+        "rc": 0
+      }
+    },
+    {
+      "id": "y700-preflight",
+      "family": "O",
+      "project": "y700",
+      "entry": "~/y700-elden/kernel/upstream/scripts/send/preflight.sh",
+      "trigger": "send 前 G1-G11 判据（含 G10 cpg、G11 dup-check）",
+      "mode": "production-wired",
+      "escape": "--no-cross-gate / ELDEN_NO_CROSS_GATE=1；--no-dup-check",
+      "owner": "y700",
+      "last_measured": {
+        "date": "2026-12-21",
+        "evidence": "2026-12-21 复跑：kernel/upstream/scripts/send/preflight.sh --self-test（y700 分仓整理后路径）"
+      },
+      "wired_in": "W-Y700-1"
+    },
+    {
+      "id": "y700-gate",
+      "family": "O",
+      "project": "y700",
+      "entry": "~/y700-elden/kernel/upstream/scripts/send/gate.sh",
+      "trigger": "send 硬序 + cross_gate receipt verify + rate/approval",
+      "mode": "production-wired",
+      "escape": "默认 dry-run；--yes 才真发；--no-cross-gate",
+      "owner": "y700",
+      "last_measured": {
+        "date": "2026-12-19",
+        "evidence": "2026-12-19 bash ~/y700-elden/kernel/upstream/scripts/send/selftest.sh => pass=20 fail=0（含 gate send 11 例）",
+        "rc": 0
+      },
+      "wired_in": "W-Y700-2"
+    }
+  ]
+}

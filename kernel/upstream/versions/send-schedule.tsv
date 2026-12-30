@@ -1,7 +1,8 @@
 # send-schedule.tsv — 已批准、待按 UTC 日自动投递的内核邮件（mail-schedule-run.sh 读）
-# 列：utc_day<TAB>kind(series|reply)<TAB>path<TAB>base<TAB>series_name
+# 列：utc_day<TAB>kind(series|reply)<TAB>path<TAB>base<TAB>series_name<TAB>tree<TAB>after_series（可选列空位用 -）
 # 2026-12-27 用户授权：顺延投递，允许后续投递；同日已实发 dwc3 v18 占日键，以下顺延。
 2026-12-28	series	kernel/dts/drafts/elden-dts-v14-20261221	ca0eb21c2777	elden-dts-v14-20261221
-2026-12-29	series	kernel/dts/drafts/elden-dts-boot-draft-20261216	ca0eb21c2777	elden-dts-boot-20261216
-2026-12-29	reply	device/out/mail-20261216/reply-konrad-elden-dts	-	reply-konrad-elden-dts
-2026-12-30	series	kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226	8e6c3adc3a61	pstore-ram-initrd-overlap-v2-20261226
+# 12-29 DTS 预检未过，DWC3 v19 已占日键；按用户要求重排。先 12-30 pstore，再 12-31 DTS，回信依赖当日 DTS 成功记账。
+2026-12-30	series	kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226	8e6c3adc3a617e5bc13163945af4cbece30ee0f3	pstore-ram-initrd-overlap-v2-20261226	kernel/cache/src/mail-schedule-linux	-
+2026-12-31	series	kernel/dts/drafts/elden-dts-boot-draft-20261216	ca0eb21c27772d08352fa34281a7991ab1aaa898	elden-dts-boot-20261216	kernel/cache/src/mail-schedule-dts	-
+2026-12-31	reply	device/out/mail-20261216/reply-konrad-elden-dts	-	reply-konrad-elden-dts	-	elden-dts-boot-20261216

@@ -1,0 +1,23 @@
+series: reply-konrad-elden-dts
+status: approved
+fingerprint: f30c29a999d48a91a4dfeab6e64b16a30d51b25245782dac916836c9cb442c60
+current: f30c29a999d48a91a4dfeab6e64b16a30d51b25245782dac916836c9cb442c60
+approved_utc: 20261227T071127Z
+artifacts: device/out/mail-20261216/reply-konrad-elden-dts/reply.txt
+cc3e8d53950e2b58fd8af0808b4299716ac4f4f351db6809d8e8ff311e4a1db3  device/out/mail-20261216/reply-konrad-elden-dts/reply.txt
+== device/out/mail-20261216/reply-konrad-elden-dts/reply.txt
+   自有正文 9 行 / 引用 6 行
+   OK
+VERDICT: GREEN
+== device/out/mail-20261216/reply-konrad-elden-dts/reply.txt
+   自有正文 9 行 / 锚点 强1 弱0 / 附和辞 0 / 感谢 0 / 过程表态 0
+   OK
+VERDICT: GREEN
+OK     device/out/mail-20261216/reply-konrad-elden-dts/reply.txt  (rfc822；RFC 10 收件人 / 发送器模型 10 / 正文 27 行)
+
+合计 1 份：FAIL 0 份
+  REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 0 封，上限 3
+send-rate: 判定日 2026-12-31（UTC）· 类别 reply · 上限 1 次/天 · 收件人 10 个 · 键 6 个
+In-Reply-To: <ca8e1fe0-b849-4301-8363-66d4b528f2c2@oss.qualcomm.com>
+收件人合计: 10 个
+[dry-run] 未发送。加 --send 才真发。

@@ -1,0 +1,158 @@
+# send-gate receipt — scripts/send/gate.sh check（唯一入口；契约 .pi/plans/2026-12-12-send-gate-unify/PLAN.md §1）
+# 判据 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>` + 全文（非注释行）无 VERDICT: FAIL + date_utc < 24 h
+series: dwc3-v19-20261229
+series_name: dwc3-v19-20261229
+series_dir: kernel/dwc3/usb/drafts/dwc3-v19-20261229
+date_utc: 20261229T013017Z
+fingerprint: eaae0087752691c277d2b15e839e9239608f3fa27e6ab59a8dc5a832569644bb
+patch_count: 4
+  v19-0000-cover-letter.patch
+  v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch
+  v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+  v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+send_conf: kernel/dwc3/usb/drafts/dwc3-v19-20261229/SEND.conf
+preflight_cmd: bash /home/xuqianhui/y700-elden/kernel/upstream/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229 --no-rcpt --tree /tmp/dwc3-v19-base --base 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+preflight_rc: 0
+rate_cmd: python3 /home/xuqianhui/y700-elden/kernel/upstream/scripts/send/rate.py --check --to <SEND.conf TO> --cc <SEND.conf CC> --series dwc3-v19-20261229
+rate_rc: 1
+
+---- preflight 输出（PREFLIGHT_* 行已剔除：本文件只认末尾那一行 verdict）----
+# send-preflight receipt
+series: dwc3-v19-20261229
+date_utc: 20261229T013017Z
+baseline_tag: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+tree: /tmp/dwc3-v19-base
+baseline_source: 显式 --tree /tmp/dwc3-v19-base @ 190437dbf86ed6ae20b8d57d45f9c559c49abfe9 (190437dbf86ed6ae20b8d57d45f9c559c49abfe9)
+patches: 4
+  v19-0000-cover-letter.patch
+  v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch
+  v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+  v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+
+--G1 mode: cumulative
+===== v19-0000-cover-letter.patch =====
+--G1 git apply --check
+[ok]   G1 跳过 cover letter（无 diff 体，不可 apply；不是缺陷）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0000-cover-letter.patch --tree /tmp/dwc3-v19-base
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+[ok]   G3 跳过 cover letter（checkpatch 对无 diff 的邮件必报『not a unified-diff patch』）
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0000-cover-letter.patch
+[ok]   G5 msg-style 绿
+
+===== v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch =====
+--G1 git apply --check
+$ git -C /tmp/dwc3-v19-base apply --check /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch   # 累积（已应用 0 枚）
+[ok]   G1 applies clean on 190437dbf86ed6ae20b8d57d45f9c559c49abfe9（累积第 1 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch --tree /tmp/dwc3-v19-base
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/dwc3-v19-base/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch
+[ok]   G5 msg-style 绿
+
+===== v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch =====
+--G1 git apply --check
+$ git -C /tmp/dwc3-v19-base apply --check /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch   # 累积（已应用 1 枚）
+[ok]   G1 applies clean on 190437dbf86ed6ae20b8d57d45f9c559c49abfe9（累积第 2 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch --tree /tmp/dwc3-v19-base
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/dwc3-v19-base/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+[ok]   G5 msg-style 绿
+
+===== v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch =====
+--G1 git apply --check
+$ git -C /tmp/dwc3-v19-base apply --check /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch   # 累积（已应用 2 枚）
+[ok]   G1 applies clean on 190437dbf86ed6ae20b8d57d45f9c559c49abfe9（累积第 3 枚）
+--G2 patch-claim-check
+$ scripts/patch-claim-check.sh --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch --tree /tmp/dwc3-v19-base
+[ok]   G2 claim check rc=0
+--G3 checkpatch.pl --no-tree --strict
+$ /tmp/dwc3-v19-base/scripts/checkpatch.pl --no-tree --strict - < /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+[ok]   G3 checkpatch 无 ERROR
+--G5 msg-style-check
+$ python3 scripts/msg-style-check.py /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+[ok]   G5 msg-style 绿
+
+[warn] G1 外部 tree 回退后仍有 2 项未回退（可能含系列新建的文件，见 git status）
+===== G6 mail-sub-check（列表订阅状态，#815）=====
+$ python3 scripts/mail-sub-check.py --preflight /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229
+[ok]   G6 列表订阅状态全 confirmed/not-needed
+
+===== G8 send-rate（每域/列表/系列族 每天 ≤1；目标列表 7 天 ≤2；同族间隔 ≥2 天）=====
+$ python3 scripts/send/rate.py --backfill   # dry-run：从 logs/sent-*.txt 补读数
+       backfill: 新事件 21，跳过 4，台账 /home/xuqianhui/y700-elden/kernel/upstream/versions/send-log.tsv（dry-run，--write 才落盘）
+         + 2026-12-06T14:04:40Z  elden-dts-v10-delta-20261205  keys=devicetree@vger.kernel.org,family:elden-dts,kernel.org,linux-arm-msm@vger.kernel.org,linux-kernel@vger.kernel.org  n_msg=2
+         + 2026-11-27T11:31:35Z  coresight-moduletable-20261127  keys=arm.com,family:coresight-moduletable,linaro.org,linux-arm-kernel@lists.infradead.org,linux-kernel@vger.kernel.org,linux.intel.com,lists.linaro.org  n_msg=3
+$ python3 scripts/send/rate.py --check --from-send-sh 
+       send-rate: 没有收件人可判（给 --to/--cc 或 --from-send-sh）
+[warn] G8 rc=2（无 SEND.sh/台账不可读）——未判定，不计入 verdict，人工复核
+
+===== G9 upstream-clean-check（干净上游补丁门）=====
+$ python3 scripts/upstream-clean-check.py --name dwc3-v19-20261229 --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+[warn] G9 upstream-clean-check 仅 warn（必填叙述项缺项；不判红，--clean-strict 可判红）；warn 项：
+       WARN: [narr-test-results] v19-0000-cover-letter.patch: 缺测试结果（命令+数字；缺 数字）
+       WARN: [narr-rollback] v19-0000-cover-letter.patch: 缺回退/降级策略
+       WARN: [narr-test-results] v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch: 缺测试结果（命令+数字；缺 数字+命令/过程）
+       WARN: [narr-rollback] v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch: 缺回退/降级策略
+       WARN: [narr-test-results] v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch: 缺测试结果（命令+数字；缺 数字+命令/过程）
+       WARN: [narr-rollback] v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch: 缺回退/降级策略
+
+===== G11 upstream-dup-check（维护者树 + lore 函数名查重）=====
+$ python3 scripts/upstream-dup-check.py --name dwc3-v19-20261229 --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0000-cover-letter.patch --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch --patch /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+[warn] G11 upstream-dup-check rc=2（无维护者树映射/网络不可达/无函数符号：未判定，不计入 verdict，人工复核）；未判定项：
+       WARN: no maintainer-tree mapping for touched paths (upstream/versions/dup-check-trees.tsv)
+
+===== G10 cross-project-gate（跨项目通用门禁）=====
+$ /home/xuqianhui/.pi/agent/bin/cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/dwc3-v19-20261229-crossgate-20261229T013017Z.json --series /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229
+       {
+        "schema": "upstream-gate/receipt/1",
+        "schema_rev": 2,
+        "engine": "cpg",
+        "generated_at": "2026-12-29T01:30:19Z",
+        "profile": "y700-kernel",
+        "channel": "kernel-mail",
+        "kind": "patch",
+        "repo": "",
+        "series": "/home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229",
+        "series_sha256": "b971537561e83ab0bf3567624257cbd108e0e9a7f9c9b3fb53ded1fe593986ea",
+        "inputs_sha256": "b971537561e83ab0bf3567624257cbd108e0e9a7f9c9b3fb53ded1fe593986ea",
+[ok]   G10 cross-project-gate 绿
+cross_gate: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/dwc3-v19-20261229-crossgate-20261229T013017Z.json 05354fae81187b8e4416c1981e6f7acbbec2547059445ce0d0053604f83dfadc
+
+===== verdict =====
+VERDICT: OK（全部门绿，可进入 SEND 流程）
+script_sha256: 7680d5b18406570aa9e0e762102bb2024e2150f945a4b19f0bb99d2c1976410f
+receipt: /home/xuqianhui/y700-elden/device/reports/artifacts/send-preflight/dwc3-v19-20261229-20261229T013017Z.txt
+
+---- send-rate ----
+  PACE  family:dwc3：同系列族 dwc3-v18-20261216 已发过（2026-12-27T02:00:47Z）⇒ 两版间隔 ≥2 天（Marco 口径：给人类时间）
+  PACE  广播列表不计频率（devicetree/dri-devel/linux-arm-kernel/linux-arm-msm/linux-kernel）：5 张。
+❌ 拒发：1 个频率键在 2026-12-29 已用满（family:dwc3）
+   节奏层（Marco 口径，INBOX 12052）：同一目标列表 7 天内 ≤2 次、同系列族间隔 ≥2 天。
+   要么等窗口滑过/间隔够了，要么 --override-reason 写明对方要求加快或急修。
+send-rate: 判定日 2026-12-29（UTC）· 类别 series · 上限 1 次/天 · 收件人 11 个 · 键 9 个
+           节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+  devicetree@vger.kernel.org                 clear          
+  family:dwc3                                PACE-BLOCKED   
+  kernel.org                                 clear          
+  linux-arm-msm@vger.kernel.org              clear          
+  linux-kernel@vger.kernel.org               clear          
+  linux-usb@vger.kernel.org                  窗口 1/2         2026-12-27T02:00:47Z(dwc3-v18-20261216)
+  linux.intel.com                            clear          
+  linuxfoundation.org                        clear          
+  synopsys.com                               clear          
+
+---- verdict ----
+VERDICT: FAIL（preflight_rc=0 rate_rc=1 ⇒ 拒发）
+PREFLIGHT_FAIL dwc3-v19-20261229 /home/xuqianhui/y700-elden/device/reports/artifacts/send-gate/dwc3-v19-20261229-20261229T013017Z.txt 20261229T013017Z

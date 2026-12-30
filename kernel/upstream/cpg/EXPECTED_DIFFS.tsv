@@ -1,0 +1,4 @@
+# case	rule	oracle	new	verdict	basis
+good-pr	U26	-	PASS	new-rule	U26（2026-12-20）新规则：无归因措辞时输出 PASS 行；旧 oracle 无此规则
+y700-wl-archive	clean-verdict	WARN	FAIL	new-right	新门聚合同系列 K1 msg-style RED（Y700 preflight --self-test 例3 已判该归档件 G5 RED）+ K2 clean WARN；旧 clean 后端只报自身 WARN
+y700-wl-stub	clean-verdict	ERROR_NO_VERDICT	FAIL	new-right	patches/upstream/wl2868c-v5-20261102 只有 README 无补丁：新门 K0 无补丁可检必红，避免旧后端 rc=2 无 VERDICT 被当 warn 放行

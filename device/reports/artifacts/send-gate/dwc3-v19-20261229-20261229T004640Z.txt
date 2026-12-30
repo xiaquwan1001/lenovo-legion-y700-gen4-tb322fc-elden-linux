@@ -1,0 +1,43 @@
+# send-gate receipt — scripts/send/gate.sh check（唯一入口；契约 .pi/plans/2026-12-12-send-gate-unify/PLAN.md §1）
+# 判据 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>` + 全文（非注释行）无 VERDICT: FAIL + date_utc < 24 h
+series: dwc3-v19-20261229
+series_name: dwc3-v19-20261229
+series_dir: kernel/dwc3/usb/drafts/dwc3-v19-20261229
+date_utc: 20261229T004640Z
+fingerprint: 6861475eef078275f31306e4a556c59149d024db0eb32c2f14b5148202af838a
+patch_count: 4
+  v19-0000-cover-letter.patch
+  v19-0001-dt-bindings-usb-add-usb-hs-connector-mux.patch
+  v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+  v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+send_conf: kernel/dwc3/usb/drafts/dwc3-v19-20261229/SEND.conf
+preflight_cmd: bash /home/xuqianhui/y700-elden/kernel/upstream/scripts/send/preflight.sh --series /home/xuqianhui/y700-elden/kernel/dwc3/usb/drafts/dwc3-v19-20261229 --no-rcpt --tree /tmp/dwc3-v19-base --base 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+preflight_rc: 2
+rate_cmd: python3 /home/xuqianhui/y700-elden/kernel/upstream/scripts/send/rate.py --check --to <SEND.conf TO> --cc <SEND.conf CC> --series dwc3-v19-20261229
+rate_rc: 1
+
+---- preflight 输出（PREFLIGHT_* 行已剔除：本文件只认末尾那一行 verdict）----
+external --tree is not clean (2 paths): /tmp/dwc3-v19-base
+  preflight 会在这里真 apply；脏树既会假红也会被写脏 ⇒ 先 git -C /tmp/dwc3-v19-base checkout -- . / stash 再跑
+
+---- send-rate ----
+  PACE  family:dwc3：同系列族 dwc3-v18-20261216 已发过（2026-12-27T02:00:47Z）⇒ 两版间隔 ≥2 天（Marco 口径：给人类时间）
+  PACE  广播列表不计频率（devicetree/dri-devel/linux-arm-kernel/linux-arm-msm/linux-kernel）：5 张。
+❌ 拒发：1 个频率键在 2026-12-29 已用满（family:dwc3）
+   节奏层（Marco 口径，INBOX 12052）：同一目标列表 7 天内 ≤2 次、同系列族间隔 ≥2 天。
+   要么等窗口滑过/间隔够了，要么 --override-reason 写明对方要求加快或急修。
+send-rate: 判定日 2026-12-29（UTC）· 类别 series · 上限 1 次/天 · 收件人 11 个 · 键 9 个
+           节奏层：7 天内同一目标列表 ≤2 次（广播列表不计）；同系列族两版间隔 ≥2 天
+  devicetree@vger.kernel.org                 clear          
+  family:dwc3                                PACE-BLOCKED   
+  kernel.org                                 clear          
+  linux-arm-msm@vger.kernel.org              clear          
+  linux-kernel@vger.kernel.org               clear          
+  linux-usb@vger.kernel.org                  窗口 1/2         2026-12-27T02:00:47Z(dwc3-v18-20261216)
+  linux.intel.com                            clear          
+  linuxfoundation.org                        clear          
+  synopsys.com                               clear          
+
+---- verdict ----
+VERDICT: FAIL（preflight_rc=2 rate_rc=1 ⇒ 拒发）
+PREFLIGHT_FAIL dwc3-v19-20261229 /home/xuqianhui/y700-elden/device/reports/artifacts/send-gate/dwc3-v19-20261229-20261229T004640Z.txt 20261229T004640Z

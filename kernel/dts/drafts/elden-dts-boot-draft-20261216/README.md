@@ -1,6 +1,6 @@
-# elden DTS — Konrad v10 review draft (2026-12-16 备料；2026-12-25 复核，**仍未发、未回信**)
+# elden DTS — Konrad v10 review：boot 补丁及回复
 
-> 本地草稿，**未发送**；2026-12-25 仅跑 `send-gate status/check`（计划日 12-29 PREFLIGHT_OK，投递日须重跑），未对补丁系列 request/approve、未改任何在飞系列目录或台账。
+> 2026-12-29：两项均未发送。原批准指纹复核一致，改排 **2026-12-31 UTC**，系列成功记账后才发回复。见[排期与预演记录](../../../upstream/reports/mail-schedule-recovery-20261229.md)。
 > 处理对象：Konrad 对 `[PATCH v10 2/2]` 的 3 条意见（无 USB/serial/framebuffer；
 > LDO 电压注释 superfluous；`gpio-reserved-ranges` 未知外设）。基线 =
 > `ca0eb21c27772`（qcom `for-next` 已合入的 129 行板 DTS）。
@@ -52,27 +52,8 @@
 | `CHECK_DTBS=1 W=1 qcom/sm8750-lenovo-elden.dtb`（criteria: 诊断增量） | RC=0；**base vs patched 诊断 diff 为空（新增 0）**；两轮共有既有诊断：`sm8750.dtsi` dsi 2 条 `avoid_unnecessary_addr_size`、`wl2868c` 缺 schema、`videocc` clocks 长度、`apss-wdt-sm8750` schema（均非本稿引入） |
 | 上机 | **未做**（草稿；数值取自已在机验证的 board DT 与上游前作两份一致来源） |
 
-## 5a. 投递状态（2026-12-25 复核）
+## 5a. 投递状态（2026-12-29 复核）
 
-- **仍未发**：无 `SENT.md`、`kernel/upstream/versions/send-log.tsv` 无本系列/reply 记录；`send-gate status` 判 `不可发`。
-- **补丁系列**：计划投递日 **2026-12-29**（`device/out/mail-20261209/CALENDAR.tsv` 该行日期列已改；12-26 m8-mdss-v9、12-27 dwc3-v18、12-28 elden-dts-v14 已占）。2026-12-25 复核：
-  `bash kernel/upstream/scripts/send-gate.sh check --series kernel/dts/drafts/elden-dts-boot-draft-20261216 --base ca0eb21c2777 --date 2026-12-29`
-  = **PREFLIGHT_OK**（receipt `device/reports/artifacts/send-gate/elden-dts-boot-draft-20261216-20261225T054612Z.txt`，指纹 `41def582…`，preflight+频率门 rc=0）；
-  该 receipt <24h 有效到 2026-12-26T05:46Z，**投递日必须当天重跑 check**。批准状态仍 `no-approval`（未 request/approve）；12-29 当天须走
-  `check` → `request` → 用户 `approve` → `send --yes`。
-- **回信**：正式件 `device/out/mail-20261216/reply-konrad-elden-dts/reply.txt` 已 approved（指纹
-  `f30c29a999d48a91a4dfeab6e64b16a30d51b25245782dac916836c9cb442c60`，台账 `kernel/upstream/versions/send-approvals.tsv`
-  20261220T051731Z 行；sha256 `cc3e8d53950e2b58fd8af0808b4299716ac4f4f351db6809d8e8ff311e4a1db3`）；
-  本目录 `reply.txt` 已于 2026-12-25 同步为同一文件（同 sha256）。**无发送记录**；按 12-29 同日先投补丁 1/2、后发本回信
-  （`~/.local/bin/send-mail-ustc.py device/out/mail-20261216/reply-konrad-elden-dts/reply.txt --send`）。旧 12-16 指纹 `b65126…` 已作废。
-- **旧 receipt**：12-16/12-20 三份已过期且 gate 只扫 `device/reports/artifacts/send-gate/`，已归档到
-  `kernel/dts/reports/artifacts/send-gate/archive/` 并加 STALE 说明。
-- **当日频率门**：12-25 `kernel.org` / `linux-arm-msm@vger.kernel.org` / `linux-kernel@vger.kernel.org`
-  被 pstore ping-08（05:11Z）与 battmgr ping-01（05:15Z）占满，`rate.py --date 2026-12-25` 判 BLOCKED；故 12-25 不宜投。
-- **门链路径**：`~/elden-cache` 软链已指向 `kernel/cache`，`git -C kernel/cache/src/geekidos-linux worktree prune` 已跑。
-
-## 6. 纪律
-
-- **零外发**：仍无 `SENT.md`、无发送记录；补丁系列未 request/approve（`approval status = no-approval`）；reply 已 approved（`f30c29a9…`）但未发送。
-- 未改 `TASKS/`、`PATCHES/` 既有件或任何在飞系列目录；2026-12-25 清理仅改本目录、`device/out/mail-20261209/CALENDAR.tsv`、时效性报告与旧 receipt 归档。
-- 临时 worktree/构建物在 `/tmp/elden-boot-draft`、`/tmp/elden-draft-obj`（可删，不属仓库）。
+- [原批准表](../../../upstream/versions/send-approvals.tsv)中的系列键是 `elden-dts-boot-draft-20261216`，频率与实发键是 `elden-dts-boot-20261216`。原指纹 `41def582…`，两枚投件与 `SEND.conf` 未改。12-29 默认树缺失，改用[排期](../../../upstream/versions/send-schedule.tsv)固定的独立 checkout；当日定时器必须再跑 `check`。
+- [回信](reply.txt)原样恢复到批准表所列目录，SHA-256 `cc3e8d53950e2b58fd8af0808b4299716ac4f4f351db6809d8e8ff311e4a1db3`，批准指纹 `f30c29a9…`。已对照 [Konrad 原信](https://lore.kernel.org/all/ca8e1fe0-b849-4301-8363-66d4b528f2c2@oss.qualcomm.com/)逐条复核。不要单独运行发送器。
+- 以上仅为预演；实际投递以[实发账](../../../upstream/versions/send-log.tsv)和 SMTP 日志为准。

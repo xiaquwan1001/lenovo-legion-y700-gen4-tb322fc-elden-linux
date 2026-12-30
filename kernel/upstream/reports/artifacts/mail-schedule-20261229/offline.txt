@@ -1,0 +1,15 @@
+test_ambiguous_reply_not_retried (__main__.Schedule.test_ambiguous_reply_not_retried) ... ok
+test_approval_rc_and_idempotence (__main__.Schedule.test_approval_rc_and_idempotence) ... ok
+test_changed_patch_set (__main__.Schedule.test_changed_patch_set) ... ok
+test_failed_send (__main__.Schedule.test_failed_send) ... ok
+test_missing_dependency_column (__main__.Schedule.test_missing_dependency_column) ... ok
+test_missing_tree_and_failed_check (__main__.Schedule.test_missing_tree_and_failed_check) ... ok
+test_no_series_ledger (__main__.Schedule.test_no_series_ledger) ... ok
+test_preview_and_date_override (__main__.Schedule.test_preview_and_date_override) ... ok
+test_prior_day_does_not_unlock_reply (__main__.Schedule.test_prior_day_does_not_unlock_reply) ... ok
+test_reply_rate_limit (__main__.Schedule.test_reply_rate_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.751s
+
+OK

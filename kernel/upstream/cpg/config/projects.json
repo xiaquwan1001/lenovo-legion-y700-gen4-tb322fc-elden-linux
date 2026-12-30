@@ -1,0 +1,139 @@
+{
+  "profiles": {
+    "y700-kernel": {
+      "mode": "adapter",
+      "rules_owner": "~/y700-elden/kernel/upstream/scripts/{msg-style-check.py,upstream-clean-check.py}",
+      "channel": "kernel-mail",
+      "kind": "patch",
+      "backend_required": true,
+      "ttl_hours": 24,
+      "backends": {
+        "msg_style": "~/y700-elden/kernel/upstream/scripts/msg-style-check.py",
+        "clean_check": "~/y700-elden/kernel/upstream/scripts/upstream-clean-check.py",
+        "mail_audit": "~/y700-elden/kernel/upstream/scripts/mail-style-audit.py"
+      },
+      "mandatory_rules": [
+        "K1",
+        "K2",
+        "U10",
+        "U23"
+      ],
+      "disabled_rules": {
+        "U1/U2/U4/U5/U6/U12/U16/U17/U18": "kernel series profile：这些声明式证据由 Y700 G1-G9/SEND.conf/SENT.md 提供，不在 series 级重复判"
+      }
+    }
+  },
+  "projects": {
+    "y700": {
+      "root": "~/y700-elden",
+      "mode": "production-wired",
+      "rules_owner": "kernel/upstream/scripts/send/preflight.sh + kernel/upstream/scripts/upstream-clean-check.py",
+      "wiring": [
+        {
+          "id": "W-Y700-1",
+          "file": "kernel/upstream/scripts/send/preflight.sh",
+          "call_regex": "timeout -k 5 120 \"\\$CG_BIN\"",
+          "must_be_before": "say \"PREFLIGHT_OK",
+          "fail_branch_regex": "\\[FAIL\\]\\s+G10",
+          "note": "G10 调用新门且不在 verdict 前吞掉 rc；调用点必须在 PREFLIGHT_OK 之前"
+        },
+        {
+          "id": "W-Y700-2",
+          "file": "kernel/upstream/scripts/send/gate.sh",
+          "call_regex": "cpg\\s+upstream\\s+verify\\s+--receipt",
+          "must_be_before": "cmd=\\(git send-email",
+          "fail_branch_regex": "gate_refuse|exit 1",
+          "note": "do_send 在 git send-email 之前校验 cross_gate receipt"
+        },
+        {
+          "id": "W-Y700-3",
+          "file": "kernel/upstream/scripts/send/gate.sh",
+          "call_regex": "pf_args\\+=\\(--no-cross-gate\\)",
+          "fail_branch_regex": "preflight",
+          "note": "回滚开关透传到 preflight"
+        }
+      ],
+      "adapters": [
+        [
+          "selftest-clean",
+          [
+            "python3",
+            "kernel/upstream/scripts/upstream-clean-check.py",
+            "--selftest"
+          ]
+        ],
+        [
+          "selftest-msg-style",
+          [
+            "python3",
+            "kernel/upstream/scripts/msg-style-check.py",
+            "--selftest"
+          ]
+        ],
+        [
+          "selftest-mail-audit",
+          [
+            "python3",
+            "kernel/upstream/scripts/mail-style-audit.py",
+            "--selftest"
+          ]
+        ],
+        [
+          "selftest-send-gate",
+          [
+            "bash",
+            "kernel/upstream/scripts/send-gate.sh",
+            "selftest"
+          ]
+        ],
+        [
+          "selftest-preflight",
+          [
+            "bash",
+            "kernel/upstream/scripts/send/preflight.sh",
+            "--self-test"
+          ]
+        ],
+        [
+          "clean-camss",
+          [
+            "python3",
+            "kernel/upstream/scripts/upstream-clean-check.py",
+            "--series",
+            "kernel/camss/camera/drafts/camss-20261209"
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "clean-aw88461",
+          [
+            "python3",
+            "kernel/upstream/scripts/upstream-clean-check.py",
+            "--series",
+            "kernel/aw88461/audio/drafts/aw88461-v2-20261220"
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          "clean-m8",
+          [
+            "python3",
+            "kernel/upstream/scripts/upstream-clean-check.py",
+            "--series",
+            "kernel/m8-mdss/display/drafts/m8-mdss-v9-20261218"
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ]
+    }
+  }
+}

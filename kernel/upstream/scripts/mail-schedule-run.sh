@@ -1,80 +1,148 @@
 #!/usr/bin/env bash
-# mail-schedule-run.sh — 按 kernel/upstream/versions/send-schedule.tsv 投递今日（UTC）已批准邮件。
-# 由 systemd user timer（kernel/upstream/systemd-user/mail-schedule.*）每日调用一次；也可手动：
-#   bash kernel/upstream/scripts/mail-schedule-run.sh --dry-run
-# 规则：
-#   - series：先现跑 send-gate check（--date 今日、--no-cross-gate；旧 upstream-gate/cpg 已退役），
-#     绿后 send --yes（send 自带 fresh receipt + approved 指纹 + 当日频率三道门 + Result 250 记账）。
-#   - reply ：approval --status 必须 approved；用 ~/.local/bin/send-mail-ustc.py --send 真发，成功后补记 send-log.tsv 的 manual 行。
-# 幂等：send-log.tsv 已有当日同 series_name 则 skip。
+# 定时器只处理当日（UTC）的已批准件。预演（同样跑门禁、落回执，不真发）：
+# MAIL_SCHEDULE_DATE=YYYY-MM-DD bash kernel/upstream/scripts/mail-schedule-run.sh --dry-run
 set -uo pipefail
 REPO=$(git rev-parse --show-toplevel) || exit 2
+cd "$REPO" || exit 2
 SCHED="$REPO/kernel/upstream/versions/send-schedule.tsv"
 GATE="$REPO/kernel/upstream/scripts/send-gate.sh"
 APP="$REPO/kernel/upstream/scripts/send/approval.sh"
 SENDMAIL="$HOME/.local/bin/send-mail-ustc.py"
 LEDGER="$REPO/kernel/upstream/versions/send-log.tsv"
 LOGDIR="$REPO/device/out/mail-schedule"
-mkdir -p "$LOGDIR"
+# systemd user 的 PATH 不一定包括交互式 cpg 入口。缺 cpg 由 G10 拒发。
+export PATH="$REPO/kernel/upstream/cpg/bin:$PATH"
+export SEND_LOG_LEDGER="$LEDGER" ELDEN_NO_CROSS_GATE=0
 
+TODAY=$(date -u +%F)
 DRY=0
-[ "${1:-}" = "--dry-run" ] && DRY=1
-TODAY="${MAIL_SCHEDULE_DATE:-$(date -u +%F)}"
-[ -f "$SCHED" ] || { echo "缺 $SCHED" >&2; exit 2; }
-rc=0
+if [[ $# == 1 && $1 == --dry-run ]]; then
+  DRY=1
+  TODAY=${MAIL_SCHEDULE_DATE:-$TODAY}
+elif [[ $# != 0 || -n ${MAIL_SCHEDULE_DATE:-} ]]; then
+  echo '用法：mail-schedule-run.sh [--dry-run]（仅预演可指定 MAIL_SCHEDULE_DATE）' >&2; exit 2
+fi
+[[ $TODAY =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && -r $SCHED && -r $LEDGER ]] || exit 2
+mkdir -p "$LOGDIR" || exit 2
+exec 9>"$LOGDIR/runner.lock" || exit 2
+flock -n 9 || { echo '排期执行中' >&2; exit 1; }
 
-while IFS=$'\t' read -r day kind path base name; do
-  case "${day:-}" in ''|\#*) continue ;; esac
-  [ "$day" = "$TODAY" ] || continue
-  if awk -F'\t' -v d="$TODAY" -v n="$name" 'index($1,d)==1 && $2==n {found=1} END{exit !found}' "$LEDGER"; then
-    echo "SKIP $name（send-log 已有 ${TODAY} 记录）"
-    continue
+# 每个排期名唯一。上一日已发的不能靠改期重发；依赖则必须是今日的投递记录。
+recorded() {
+  awk -F'\t' -v n="$1" '$2==n {found=1} END{exit !found}' "$LEDGER"
+}
+
+# 只认 send-gate 在所有 Result: 250 成功后记录的系列，不以 manual 行或仅有排期为依据。
+series_sent_today() {
+  [[ ! -e $LOGDIR/$1.inflight ]] &&
+    awk -F'\t' -v n="$1" -v day="$TODAY" '
+      $2==n && index($1,day)==1 && $5>0 && $6~/^<.*>$/ && $7~/[-]sent-.*\.txt$/ {found=1}
+      END{exit !found}' "$LEDGER"
+}
+
+run_series() {
+  local args=(--series "$path" --date "$TODAY" --cross-gate) send=(--yes) status fp
+  # --status 核对的是原台账路径；额外确认当前 glob 没有多出新件，且排期名就是记账名。
+  status=$(bash "$APP" --status --series "$path") || { printf '%s\n' "$status"; return 1; }
+  fp=$(bash "$APP" --fingerprint --series "$path") || return 1
+  if ! grep -Fxq "fingerprint: $fp" <<<"$status" || ! grep -Fq ", SERIES_NAME $name)" <<<"$status"; then
+    echo "FAIL approved set or series name mismatch: $name"; return 1
+  fi
+  if [[ -n $tree && $tree != - ]]; then
+    # --tree 模式在当前 checkout 真 apply；只解析到对象不代表 HEAD 正确。
+    [[ -d $tree && $(git -C "$tree" rev-parse --show-toplevel) == "$REPO/$tree" &&
+       $(git -C "$tree" rev-parse HEAD) == "$base" ]] || { echo "FAIL tree=$tree expected=$base"; return 1; }
+    args+=(--tree "$REPO/$tree")
+  fi
+  [[ -n $base && $base != - ]] && args+=(--base "$base")
+  bash "$GATE" check "${args[@]}" || return 1
+  if (( DRY )); then
+    send=(--dry-run --date "$TODAY")
+  else
+    [[ $(date -u +%F) == "$TODAY" ]] || return 1
+    touch "$pending" || return 1
+  fi
+  bash "$GATE" send --series "$path" --cross-gate "${send[@]}"
+}
+
+run_reply() {
+  local file="$path/reply.txt" status
+  # --status 用台账中记录的投出件重算指纹；必须就是本次要读的这个文件。
+  status=$(bash "$APP" --status --series "$path") || { printf '%s\n' "$status"; return 1; }
+  grep -Fxq 'status: approved' <<<"$status" && grep -Fxq "artifacts: $file" <<<"$status" || return 1
+  python3 kernel/upstream/scripts/mail-draft-check.py "$file" || return 1
+  python3 - "$file" "$LEDGER" "$name" "$TODAY" "$DRY" "$SENDMAIL" "$pending" <<'PY'
+import datetime, email.parser, email.utils, re, subprocess, sys
+from pathlib import Path
+from kernel.upstream.scripts.send import rate
+
+file, ledger, name, day, dry, sender, pending = sys.argv[1:]
+with open(file, 'rb') as f:
+    msg = email.parser.BytesHeaderParser().parse(f)
+headers = msg.get_all('To', []) + msg.get_all('Cc', [])
+rcpts = sorted({a.lower() for _, a in email.utils.getaddresses(headers) if a})
+if not rcpts or rate.event_kind(name) != 'reply':
+    sys.exit('invalid reply name or recipients')
+subprocess.run([sys.executable, rate.__file__, '--check', '--ledger', ledger,
+                '--series', name, '--date', day, '--to', ','.join(rcpts)], check=True)
+cmd = [sys.executable, sender, file]
+if dry == '1':
+    sys.exit(subprocess.call(cmd))  # send-mail-ustc.py 默认仅预演
+if dry != '0' or datetime.datetime.now(datetime.timezone.utc).date().isoformat() != day:
+    sys.exit('UTC date changed')
+Path(pending).touch(exist_ok=False)
+result = subprocess.run(cmd + ['--send'], stdout=subprocess.PIPE, text=True)
+print(result.stdout, flush=True)
+result.check_returncode()
+mid = re.search(r'^Message-ID: (\S+)$', result.stdout, re.M)
+if not mid:
+    sys.exit('missing reply Message-ID; inspect log before retry')
+row = dict(utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+           series=name, keys=sorted(rate.keys_for(rcpts, name)), addresses=rcpts,
+           n_msg='1', msgid_first=mid[1], source='manual')
+with open(ledger, 'a', encoding='utf-8') as f:
+    f.write(rate.fmt_row(row) + '\n')
+PY
+}
+
+run_item() {
+  case "$kind" in
+    series) run_series ;;
+    reply) run_reply ;;
+    *) echo "FAIL unknown kind=$kind for $name"; return 1 ;;
+  esac
+}
+
+rc=0
+declare -A preview=()
+while IFS=$'\t' read -r day kind path base name tree after; do
+  [[ $day == "$TODAY" ]] || continue
+  [[ $name =~ ^[a-zA-Z0-9._-]+$ ]] || exit 2
+  pending="$LOGDIR/$name.inflight"
+  if [[ -e $pending ]]; then
+    echo "FAIL $name（上次发送或记账未确认，先核对日志：$pending）"; rc=1; continue
+  fi
+  if recorded "$name"; then echo "SKIP $name（已有实发记录）"; continue; fi
+  if [[ $kind == reply && -z $after ]]; then
+    echo "FAIL $name（缺 after_series 列；独立回信须显式填 -）"; rc=1; continue
+  fi
+  if [[ -n $after && $after != - ]] && ! series_sent_today "$after" && [[ -z ${preview[$after]:-} ]]; then
+    echo "FAIL $name（前置系列 $after 没有当日成功记录）"; rc=1; continue
   fi
   log="$LOGDIR/${TODAY}-${name}.log"
-  if [ "$kind" = series ]; then
-    if [ "$DRY" = 1 ]; then echo "DRY series $name path=$path base=$base"; continue; fi
-    args=(--series "$path" --no-cross-gate --date "$TODAY")
-    [ -n "$base" ] && [ "$base" != "-" ] && args+=(--base "$base")
-    echo "== $name check $(date -u +%FT%TZ)" | tee -a "$log"
-    if ! bash "$GATE" check "${args[@]}" >>"$log" 2>&1; then
-      echo "FAIL check $name（日志 $log）" | tee -a "$log"; rc=1; continue
-    fi
-    echo "== $name send $(date -u +%FT%TZ)" | tee -a "$log"
-    if ! bash "$GATE" send --series "$path" --no-cross-gate --yes >>"$log" 2>&1; then
-      echo "FAIL send $name（日志 $log；勿盲目重试，先读日志）" | tee -a "$log"; rc=1; continue
-    fi
-    echo "SENT $name"
-  elif [ "$kind" = reply ]; then
-    dir="$REPO/$path"; file="$dir/reply.txt"
-    if [ "$DRY" = 1 ]; then echo "DRY reply $name file=$file"; continue; fi
-    if ! bash "$APP" --status --series "$dir" --send-sh "$dir/SEND-REPLY.sh" 2>&1 | grep -q '^status: approved'; then
-      echo "FAIL reply approval not approved: $name" | tee -a "$log"; rc=1; continue
-    fi
-    if ! out=$(python3 "$SENDMAIL" "$file" --send 2>&1); then
-      printf '%s\n' "$out" >>"$log"; echo "FAIL reply send $name（日志 $log）" | tee -a "$log"; rc=1; continue
-    fi
-    printf '%s\n' "$out" >>"$log"
-    mid=$(printf '%s\n' "$out" | sed -n 's/^Message-ID: //p' | head -1)
-    python3 - "$file" "$LEDGER" "$name" "$mid" <<'PY'
-import email, email.policy, sys, datetime, os
-f, ledger, name, mid = sys.argv[1:5]
-msg = email.parser.Parser(policy=email.policy.compat32).parsestr(open(f, encoding='utf-8').read().partition('\n\n')[0])
-def addrs(h):
-    return [a.strip() for a in (msg.get_all(h) or []) for a in ' '.join(map(str, msg.get_all(h) or [])).split(',') if a.strip()]
-to, cc = addrs('To'), addrs('Cc')
-def dom(a):
-    m = email.utils.parseaddr(a)[1]
-    return m.split('@', 1)[1].lower() if '@' in m else m
-doms = sorted({dom(a) for a in to + cc})
-rcpts = sorted({email.utils.parseaddr(a)[1] for a in to + cc if email.utils.parseaddr(a)[1]})
-ts = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-row = [ts, name, ','.join(doms), ','.join(rcpts), '1', mid or '-', 'manual']
-with open(ledger, 'a', encoding='utf-8') as lh:
-    lh.write('\t'.join(row) + '\n')
-PY
-    echo "SENT reply $name"
+  if (( DRY )); then log="$LOGDIR/${TODAY}-${name}-dry.log"; fi
+  echo "== $kind $name UTC=$TODAY tree=${tree:--} after=${after:--} log=$log"
+  if ! run_item </dev/null >>"$log" 2>&1; then
+    echo "FAIL $kind $name（先读日志，勿盲目重试）"; rc=1; continue
+  fi
+  if (( DRY )); then
+    if [[ $kind == series ]]; then preview[$name]=1; fi
+    echo "DRY $kind $name"
+  elif recorded "$name"; then
+    rm -f -- "$pending" || exit 1
+    echo "SENT $kind $name"
   else
-    echo "FAIL unknown kind=$kind for $name" | tee -a "$log"; rc=1
+    echo "FAIL $name（发送后无当日记录，勿重发）"; rc=1
   fi
 done < "$SCHED"
-exit $rc
+exit "$rc"
