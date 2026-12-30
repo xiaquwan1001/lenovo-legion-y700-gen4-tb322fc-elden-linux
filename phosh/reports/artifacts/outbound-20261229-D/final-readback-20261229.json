@@ -1,0 +1,160 @@
+{
+ "fetched_at": "2026-12-29T07:54:45Z",
+ "items": {
+  "phoc-838": {
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phoc/-/merge_requests/838",
+   "title": "Draft: layout-transaction: Track transactions per output",
+   "state": "opened",
+   "draft": true,
+   "sha": "1f0e751547bea9fc01701537c3ff74d09621e5bc",
+   "source_branch": "layout-transaction-per-output",
+   "target_branch": "main",
+   "updated_at": "2026-12-29T07:50:14.337Z",
+   "description_sha256": "aa177d84f8f16e8002e170079899a54da0b417a60a4b354989c121516bd02963",
+   "non_system_notes": [
+    [
+     2977091,
+     "xuqianhui1001",
+     "2026-12-27T07:17:46.174Z",
+     "Agreed, the MR is now only about making layout transactions per output. I moved the \"do not wait for configures that nev"
+    ],
+    [
+     2977090,
+     "xuqianhui1001",
+     "2026-12-27T07:17:44.991Z",
+     "Right, that was unintended. I dropped all unrelated formatting changes: the `handle_surface_commit()` brace change, the "
+    ],
+    [
+     2976365,
+     "guidog",
+     "2026-12-25T18:19:29.277Z",
+     ">  Draft: layout-transaction: Track transactions per output \n\n…but you also change behavior. I'd make the MR really abou"
+    ]
+   ],
+   "latest_system_notes": [
+    [
+     2978676,
+     "2026-12-29T07:50:14.383Z",
+     "changed the description"
+    ],
+    [
+     2977256,
+     "2026-12-27T13:01:56.635Z",
+     "added 1 commit\n\n<ul><li>1f0e751547bea9fc01701537c3ff74d09621e5bc - layout-transaction: Track layout transactions per output</li></ul>\n\n[Comp"
+    ],
+    [
+     2977253,
+     "2026-12-27T12:59:16.133Z",
+     "changed the description"
+    ]
+   ],
+   "pipelines": [
+    [
+     1174023,
+     "success",
+     "1f0e751547bea9fc01701537c3ff74d09621e5bc"
+    ],
+    [
+     1173790,
+     "success",
+     "a3178084c9685e92d8ec4487f3e41f8123d309da"
+    ],
+    [
+     1167227,
+     "success",
+     "9311df362f2aa61298d25b24a4d52d7f5fb8f109"
+    ]
+   ]
+  },
+  "stevia-350": {
+   "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/350",
+   "title": "Draft: osk-widget: Add split (two thumb) layouts",
+   "state": "opened",
+   "draft": true,
+   "sha": "0079e0375fa38e5cdf8f2ae330293088093a61d9",
+   "source_branch": "osk-split-layouts",
+   "target_branch": "main",
+   "updated_at": "2026-12-29T07:50:17.510Z",
+   "description_sha256": "464929d84abe42bd030214445fa3957a8704408298f526edd18e11474d5f046f",
+   "non_system_notes": [
+    [
+     2977075,
+     "xuqianhui1001",
+     "2026-12-27T07:09:46.289Z",
+     "Reworked the stevia osk-widget branch (MR #350) along the \"regular wide layout + spring\"\nlines, thanks for pushing back "
+    ],
+    [
+     2971982,
+     "xuqianhui1001",
+     "2026-12-20T10:49:59.229Z",
+     "1. Implementation: split layouts are regular wide layouts with a spring factor,\n   not a separate code path. A row is JS"
+    ],
+    [
+     2968136,
+     "xuqianhui1001",
+     "2026-12-16T11:41:11.863Z",
+     "Layout sets: agreed, not a parallel set for every layout. One file per base layout (`us-split.json`) for now, or generat"
+    ]
+   ],
+   "latest_system_notes": [
+    [
+     2978677,
+     "2026-12-29T07:50:17.557Z",
+     "changed the description"
+    ],
+    [
+     2977085,
+     "2026-12-27T07:16:47.893Z",
+     "added 1 commit\n\n<ul><li>0079e0375fa38e5cdf8f2ae330293088093a61d9 - layouts: Add a split (two thumb) layout for us</li></ul>\n\n[Compare with p"
+    ],
+    [
+     2977076,
+     "2026-12-27T07:09:53.424Z",
+     "resolved all threads"
+    ]
+   ],
+   "pipelines": [
+    [
+     1173789,
+     "success",
+     "0079e0375fa38e5cdf8f2ae330293088093a61d9"
+    ],
+    [
+     1173786,
+     "success",
+     "d4216207584efd5689223387094e27f514515418"
+    ],
+    [
+     1165969,
+     "success",
+     "d9e43aa63c94f8cf2a282e2030a08ea2b8d5e85c"
+    ]
+   ]
+  },
+  "stevia-353": {
+   "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/353",
+   "title": "Draft: layersurface: Commit surface state after acknowledging a configure",
+   "state": "opened",
+   "draft": true,
+   "sha": "f91a0df0063883fe1d0ccd9f719870d5aec75895",
+   "source_branch": "layersurface-ack-commit",
+   "target_branch": "main",
+   "updated_at": "2026-12-29T07:54:08.858Z",
+   "description_sha256": "603b01832f29143af529ada53450779500880e663adbd1fc9b2f1443e14209ad",
+   "non_system_notes": [],
+   "latest_system_notes": [],
+   "pipelines": [
+    [
+     1175463,
+     "running",
+     "f91a0df0063883fe1d0ccd9f719870d5aec75895"
+    ],
+    [
+     1175461,
+     "running",
+     "f91a0df0063883fe1d0ccd9f719870d5aec75895"
+    ]
+   ]
+  }
+ }
+}

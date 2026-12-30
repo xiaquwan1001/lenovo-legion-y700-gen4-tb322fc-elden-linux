@@ -1,0 +1,12 @@
+{
+ "schema": "upstream-gate/flood/1",
+ "generated_at": "2026-12-29T00:00:00Z",
+ "forge": "gitlab",
+ "repo": "World/Phosh/phoc",
+ "my_merged_total": 1,
+ "prs_24h": 0,
+ "comments_24h": 0,
+ "prs_7d": 0,
+ "comments_7d": 2,
+ "source": "GitLab API user 176517 events since 2026-12-22; merged authored MRs=1"
+}

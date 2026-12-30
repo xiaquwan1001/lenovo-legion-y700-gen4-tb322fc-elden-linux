@@ -1,0 +1,302 @@
+run	tx_id	step	ls	serial	size	configure_ts	raw_ack_ts	raw_ack_before_timeout	raw_ack_after_timeout	server_commit_ts	commit_candidates	commit_attr	late_commit_after_timeout	timeout_ts	finish_ms	assertion	outcome
+A-1050	A-1050#1	start	ls1	11	960x200	14:01:51.642876	14:01:51.704272	no	no	14:01:51.706000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	63	no	normal
+A-1050	A-1050#2	start	ls1	16	960x242	14:01:52.154456	14:01:52.165418	no	no	14:01:52.200000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	46	no	normal
+A-1050	A-1050#3	scale	ls1	18	914x242	14:01:55.793277	14:01:55.806450	no	no	14:01:56.951000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1158	no	normal
+A-1050	A-1050#4	back	ls1	21	960x242	14:01:59.348206	14:01:59.352965	no	no	14:01:59.483000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	135	no	normal
+A-1171	A-1171#1	start	ls1	11	393x200	14:02:06.743424	14:02:06.803446	no	no	14:02:06.805000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	62	no	normal
+A-1171	A-1171#2	start	ls1	16	393x266	14:02:07.305837	14:02:07.322600	no	no	14:02:07.395000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	89	no	normal
+A-1171	A-1171#3	scale	ls1	18	865x266	14:02:10.875007	14:02:10.883014	yes	no	-	-	not-observed (absence not proof)	no	14:02:13.876000	-	yes	timeout_assert
+A-1171	A-1171#3	scale	ls1	21	865x534	14:02:12.056903	14:02:12.069498	yes	no	-	-	not-observed (absence not proof)	no	14:02:13.876000	-	yes	timeout_assert
+A-1171	A-1171#3	back	ls1	23	393x534	14:02:14.434580	14:02:14.440166	no	yes	-	-	not-observed (absence not proof)	no	14:02:13.876000	-	yes	timeout_assert
+A-1171	A-1171#3	back	ls1	26	393x266	14:02:14.595165	14:02:14.608797	no	yes	14:02:14.716000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:02:13.876000	-	yes	timeout_assert
+A-cover2	A-cover2#1	start	ls1	14	952x200	14:04:40.200256	14:04:40.295182	no	no	14:04:40.297000	-	ambiguous-object-ids	no	-	97	no	normal
+A-cover2	A-cover2#2	start	ls1	19	952x242	14:04:40.710847	14:04:40.732878	no	no	14:04:40.764000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	53	no	normal
+A-cover2	A-cover2#3	front90	ls1	21	760x242	14:04:45.055372	14:04:45.076035	no	no	14:04:45.098000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	42	no	normal
+A-cover2	A-cover2#4	covered0	ls1	24	952x242	14:04:49.313459	14:04:49.315289	no	no	14:04:49.348000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	35	no	normal
+A-cover2	A-cover2#5	covered90	ls1	27	760x242	14:04:52.860013	14:04:52.861783	no	no	14:04:52.892000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	32	no	normal
+A-cover2	A-cover2#6	front0	ls1	30	952x242	14:05:00.669909	14:05:00.679231	no	no	14:05:00.708000	-	ambiguous-object-ids	no	-	38	no	normal
+A-cross	A-cross#1	start	ls1	14	952x200	14:02:44.264811	14:02:44.325315	no	no	14:02:44.327000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	62	no	normal
+A-cross	A-cross#2	start	ls1	19	952x242	14:02:44.789898	14:02:44.798848	yes	no	-	-	not-observed (absence not proof)	no	14:02:47.792000	-	no	timeout_only
+A-cross2	A-cross2#1	start	ls1	14	952x200	14:05:08.106821	14:05:08.169742	no	no	14:05:08.171000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	65	no	normal
+A-cross2	A-cross2#2	start	ls1	19	952x242	14:05:08.690123	14:05:08.698118	yes	no	-	-	not-observed (absence not proof)	no	14:05:11.693000	-	no	timeout_only
+A-keys	A-keys#1	start	ls1	11	595x200	14:04:15.067196	14:04:15.146041	no	no	14:04:15.146000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	79	no	normal
+A-keys	A-keys#2	start	ls1	14	595x242	14:04:15.634507	14:04:15.661314	no	no	14:04:15.709000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	74	no	normal
+A-life	A-life#1	start	ls1	11	595x200	14:02:21.846037	14:02:21.908682	no	no	14:02:21.910000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	64	no	normal
+A-life	A-life#2	start	ls1	16	595x242	14:02:22.392474	14:02:22.427213	no	no	14:02:22.479000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	86	no	normal
+A-life	A-life#3	remap	ls1	21	950x242	14:02:33.045026	14:02:33.047009	no	no	14:02:33.047000	wl_surface#54	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+A-life	A-life#4	remap	ls1	22	950x266	14:02:33.416874	14:02:33.417222	no	no	14:02:33.442000	wl_surface#54	unique-commit-object-in-ms (not client-attributed)	no	-	25	no	normal
+A-life	A-life#5	visible0	ls1	24	595x266	14:02:36.567210	14:02:36.568693	no	no	-	-	not-observed (absence not proof)	no	-	236	no	normal
+A-life	A-life#5	visible0	ls1	27	595x242	14:02:36.661329	14:02:36.689100	no	no	14:02:36.803000	wl_surface#54	unique-commit-object-in-ms (not client-attributed)	no	-	236	no	normal
+A-n1050	A-n1050#1	start	ls1	11	960x200	14:07:29.502635	14:07:29.561783	no	no	14:07:29.561000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	59	no	normal
+A-n1050	A-n1050#2	start	ls1	14	960x242	14:07:29.990425	14:07:30.000420	no	no	14:07:30.035000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	45	no	normal
+A-n1050	A-n1050#3	scale	ls1	18	914x242	14:07:33.634631	14:07:33.664945	no	no	14:07:34.724000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1090	no	normal
+A-n1050	A-n1050#4	back	ls1	21	960x242	14:07:37.185570	14:07:37.194936	no	no	14:07:37.322000	-	ambiguous-object-ids	no	-	136	no	normal
+A-n1171	A-n1171#1	start	ls1	11	393x200	14:07:44.828978	14:07:44.890538	no	no	14:07:44.890000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	61	no	normal
+A-n1171	A-n1171#2	start	ls1	14	393x266	14:07:45.357826	14:07:45.407488	no	no	14:07:45.464000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	106	no	normal
+A-n1171	A-n1171#3	scale	ls1	18	865x266	14:07:48.934689	14:07:48.944503	yes	no	-	-	not-observed (absence not proof)	no	14:07:51.935000	-	yes	timeout_assert
+A-n1171	A-n1171#3	scale	ls1	21	865x534	14:07:50.104234	14:07:50.119103	yes	no	-	-	not-observed (absence not proof)	no	14:07:51.935000	-	yes	timeout_assert
+A-n1171	A-n1171#3	back	ls1	23	393x534	14:07:52.488323	14:07:52.535249	no	yes	-	-	not-observed (absence not proof)	no	14:07:51.935000	-	yes	timeout_assert
+A-n1171	A-n1171#3	back	ls1	26	393x266	14:07:52.646810	14:07:52.661682	no	yes	14:07:52.772000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:07:51.935000	-	yes	timeout_assert
+A-nlife	A-nlife#1	start	ls1	11	595x200	14:08:00.062510	14:08:00.124398	no	no	14:08:00.126000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	63	no	normal
+A-nlife	A-nlife#2	start	ls1	16	595x242	14:08:00.608006	14:08:00.651256	no	no	14:08:00.726000	-	ambiguous-object-ids	no	-	118	no	normal
+A-nlife	A-nlife#3	remap	ls1	21	950x242	14:08:11.258872	14:08:11.261014	no	no	14:08:11.261000	wl_surface#56	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+A-nlife	A-nlife#4	remap	ls1	22	950x266	14:08:11.640339	14:08:11.640694	no	no	14:08:11.654000	wl_surface#56	unique-commit-object-in-ms (not client-attributed)	no	-	14	no	normal
+A-nlife	A-nlife#5	visible0	ls1	24	595x266	14:08:14.785978	14:08:14.815613	no	no	-	-	not-observed (absence not proof)	no	-	235	no	normal
+A-nlife	A-nlife#5	visible0	ls1	27	595x242	14:08:14.880086	14:08:14.910192	no	no	14:08:15.021000	wl_surface#56	unique-commit-object-in-ms (not client-attributed)	no	-	235	no	normal
+A-nresume	A-nresume#1	start	ls1	14	952x200	14:07:13.606151	14:07:13.702208	no	no	14:07:13.704000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	98	no	normal
+A-nresume	A-nresume#2	start	ls1	19	952x242	14:07:14.135311	14:07:14.143159	yes	no	14:07:17.853000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	yes	14:07:17.138000	-	yes	timeout_assert
+A-nresume	A-nresume#3	front90	ls1	21	760x242	14:07:21.963835	14:07:21.984499	no	no	14:07:22.005000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	41	no	normal
+A-nrot	A-nrot#1	start	ls1	11	595x200	14:08:22.421285	14:08:22.481753	no	no	14:08:22.483000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	62	no	normal
+A-nrot	A-nrot#2	start	ls1	16	595x242	14:08:22.941876	14:08:22.974702	no	no	14:08:23.027000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	85	no	normal
+A-nrot	A-nrot#3	0-90	ls1	18	950x242	14:08:26.552810	14:08:26.618138	yes	no	-	-	not-observed (absence not proof)	no	14:08:29.553000	-	yes	timeout_assert
+A-nrot	A-nrot#3	0-90	ls1	21	950x266	14:08:26.989903	14:08:27.107027	yes	no	-	-	not-observed (absence not proof)	no	14:08:29.553000	-	yes	timeout_assert
+A-nrot	A-nrot#3	2-normal	ls1	24	595x266	14:08:33.651359	14:08:33.681017	no	yes	-	-	not-observed (absence not proof)	no	14:08:29.553000	-	yes	timeout_assert
+A-nrot	A-nrot#3	2-normal	ls1	27	595x242	14:08:33.745280	14:08:33.776449	no	yes	14:08:33.888000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:08:29.553000	-	yes	timeout_assert
+A-nrot	A-nrot#4	3-90	ls1	29	950x242	14:08:37.198101	14:08:37.259176	yes	no	-	-	not-observed (absence not proof)	no	14:08:40.200000	-	yes	timeout_assert
+A-nrot	A-nrot#4	3-90	ls1	32	950x266	14:08:37.326500	14:08:37.328329	yes	no	-	-	not-observed (absence not proof)	no	14:08:40.200000	-	yes	timeout_assert
+A-nrot	A-nrot#4	4-normal	ls1	34	595x266	14:08:40.747393	14:08:40.775318	no	yes	-	-	not-observed (absence not proof)	no	14:08:40.200000	-	yes	timeout_assert
+A-nrot	A-nrot#4	4-normal	ls1	37	595x242	14:08:40.839408	14:08:40.868746	no	yes	14:08:40.982000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:08:40.200000	-	yes	timeout_assert
+A-nrot	A-nrot#5	7-270	ls1	41	950x242	14:08:51.398758	14:08:51.464023	yes	no	-	-	not-observed (absence not proof)	no	14:08:54.401000	-	yes	timeout_assert
+A-nrot	A-nrot#5	7-270	ls1	44	950x266	14:08:51.527195	14:08:51.529433	yes	no	-	-	not-observed (absence not proof)	no	14:08:54.401000	-	yes	timeout_assert
+A-nrot	A-nrot#5	9-180	ls1	47	595x266	14:08:58.492611	14:08:58.548799	no	yes	-	-	not-observed (absence not proof)	no	14:08:54.401000	-	yes	timeout_assert
+A-nrot	A-nrot#5	9-180	ls1	50	595x242	14:08:58.640483	14:08:58.643491	no	yes	14:08:58.837000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:08:54.401000	-	yes	timeout_assert
+A-reverse	A-reverse#1	start	ls1	11	595x200	14:01:22.675417	14:01:22.737448	no	no	14:01:22.737000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	62	no	normal
+A-reverse	A-reverse#2	start	ls1	14	595x242	14:01:23.225625	14:01:23.260808	no	no	14:01:23.314000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	88	no	normal
+A-reverse	A-reverse#3	1-90	ls1	19	950x242	14:01:28.360262	14:01:28.361890	yes	no	-	-	not-observed (absence not proof)	no	14:01:31.361000	-	yes	timeout_assert
+A-reverse	A-reverse#3	1-90	ls1	22	950x266	14:01:28.814009	14:01:28.924320	yes	no	-	-	not-observed (absence not proof)	no	14:01:31.361000	-	yes	timeout_assert
+A-reverse	A-reverse#3	3-normal	ls1	25	595x266	14:01:31.471402	14:01:31.472699	no	yes	-	-	not-observed (absence not proof)	no	14:01:31.361000	-	yes	timeout_assert
+A-reverse	A-reverse#3	3-normal	ls1	28	595x242	14:01:31.571000	14:01:31.619229	no	yes	14:01:31.763000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:01:31.361000	-	yes	timeout_assert
+A-reverse	A-reverse#4	6-90	ls1	32	950x242	14:01:36.145510	14:01:36.147271	no	no	-	-	not-observed (absence not proof)	no	-	1821	no	normal
+A-reverse	A-reverse#4	6-90	ls1	35	950x266	14:01:36.284368	14:01:36.409125	no	no	-	-	not-observed (absence not proof)	no	-	1821	no	normal
+A-reverse	A-reverse#4	7-normal	ls1	37	595x266	14:01:37.713022	14:01:37.714886	no	no	-	-	not-observed (absence not proof)	no	-	1821	no	normal
+A-reverse	A-reverse#4	7-normal	ls1	40	595x242	14:01:37.815150	14:01:37.842601	no	no	14:01:37.966000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1821	no	normal
+A-reverse	A-reverse#5	8-270	ls1	42	950x242	14:01:39.262126	14:01:39.264317	yes	no	-	-	not-observed (absence not proof)	no	14:01:42.263000	-	yes	timeout_assert
+A-reverse	A-reverse#5	8-270	ls1	45	950x266	14:01:39.389030	14:01:39.533524	yes	no	-	-	not-observed (absence not proof)	no	14:01:42.263000	-	yes	timeout_assert
+A-reverse	A-reverse#5	10-normal	ls1	48	595x266	14:01:42.364143	14:01:42.365800	no	yes	-	-	not-observed (absence not proof)	no	14:01:42.263000	-	yes	timeout_assert
+A-reverse	A-reverse#5	10-normal	ls1	51	595x242	14:01:42.455589	14:01:42.479882	no	yes	14:01:42.598000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:01:42.263000	-	yes	timeout_assert
+A-rot	A-rot#1	start	ls1	11	595x200	13:59:48.207857	13:59:48.267515	no	no	13:59:48.269000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	61	no	normal
+A-rot	A-rot#2	start	ls1	16	595x242	13:59:48.719525	13:59:48.753781	no	no	13:59:48.803000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	84	no	normal
+A-rot	A-rot#3	0-90	ls1	18	950x242	13:59:52.350910	13:59:52.364840	yes	no	-	-	not-observed (absence not proof)	no	13:59:55.353000	-	yes	timeout_assert
+A-rot	A-rot#3	0-90	ls1	21	950x266	13:59:52.773145	13:59:52.866916	yes	no	-	-	not-observed (absence not proof)	no	13:59:55.353000	-	yes	timeout_assert
+A-rot	A-rot#3	2-normal	ls1	24	595x266	13:59:59.488759	13:59:59.490579	no	yes	-	-	not-observed (absence not proof)	no	13:59:55.353000	-	yes	timeout_assert
+A-rot	A-rot#3	2-normal	ls1	27	595x242	13:59:59.588951	13:59:59.612919	no	yes	13:59:59.727000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	13:59:55.353000	-	yes	timeout_assert
+A-rot	A-rot#4	3-90	ls1	29	950x242	14:00:03.036906	14:00:03.038449	yes	no	-	-	not-observed (absence not proof)	no	14:00:06.039000	-	yes	timeout_assert
+A-rot	A-rot#4	3-90	ls1	32	950x266	14:00:03.147318	14:00:03.236643	yes	no	-	-	not-observed (absence not proof)	no	14:00:06.039000	-	yes	timeout_assert
+A-rot	A-rot#4	4-normal	ls1	34	595x266	14:00:06.592561	14:00:06.593915	no	yes	-	-	not-observed (absence not proof)	no	14:00:06.039000	-	yes	timeout_assert
+A-rot	A-rot#4	4-normal	ls1	37	595x242	14:00:06.686453	14:00:06.710426	no	yes	14:00:06.823000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:00:06.039000	-	yes	timeout_assert
+A-rot	A-rot#5	7-270	ls1	41	950x242	14:00:17.345035	14:00:17.346971	yes	no	-	-	not-observed (absence not proof)	no	14:00:20.347000	-	yes	timeout_assert
+A-rot	A-rot#5	7-270	ls1	44	950x266	14:00:17.462311	14:00:17.544544	yes	no	-	-	not-observed (absence not proof)	no	14:00:20.347000	-	yes	timeout_assert
+A-rot	A-rot#5	9-180	ls1	47	595x266	14:00:24.439858	14:00:24.441218	no	yes	-	-	not-observed (absence not proof)	no	14:00:20.347000	-	yes	timeout_assert
+A-rot	A-rot#5	9-180	ls1	50	595x242	14:00:24.538105	14:00:24.539807	no	yes	14:00:24.753000	-	ambiguous-object-ids	yes	14:00:20.347000	-	yes	timeout_assert
+A-rot2	A-rot2#1	start	ls1	11	595x200	14:00:35.323170	14:00:35.382643	no	no	14:00:35.384000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	61	no	normal
+A-rot2	A-rot2#2	start	ls1	16	595x242	14:00:35.835739	14:00:35.869566	no	no	14:00:35.950000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	115	no	normal
+A-rot2	A-rot2#3	0-90	ls1	18	950x242	14:00:39.462374	14:00:39.466371	yes	no	-	-	not-observed (absence not proof)	no	14:00:42.464000	-	yes	timeout_assert
+A-rot2	A-rot2#3	0-90	ls1	21	950x266	14:00:39.857658	14:00:39.965516	yes	no	-	-	not-observed (absence not proof)	no	14:00:42.464000	-	yes	timeout_assert
+A-rot2	A-rot2#3	2-normal	ls1	24	595x266	14:00:46.554147	14:00:46.555707	no	yes	-	-	not-observed (absence not proof)	no	14:00:42.464000	-	yes	timeout_assert
+A-rot2	A-rot2#3	2-normal	ls1	27	595x242	14:00:46.647889	14:00:46.680181	no	yes	14:00:46.793000	-	ambiguous-object-ids	yes	14:00:42.464000	-	yes	timeout_assert
+A-rot2	A-rot2#4	3-90	ls1	29	950x242	14:00:50.103194	14:00:50.104461	yes	no	-	-	not-observed (absence not proof)	no	14:00:53.105000	-	yes	timeout_assert
+A-rot2	A-rot2#4	3-90	ls1	32	950x266	14:00:50.211403	14:00:50.317941	yes	no	-	-	not-observed (absence not proof)	no	14:00:53.105000	-	yes	timeout_assert
+A-rot2	A-rot2#4	4-normal	ls1	34	595x266	14:00:53.650547	14:00:53.651848	no	yes	-	-	not-observed (absence not proof)	no	14:00:53.105000	-	yes	timeout_assert
+A-rot2	A-rot2#4	4-normal	ls1	37	595x242	14:00:53.742804	14:00:53.770503	no	yes	14:00:53.887000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:00:53.105000	-	yes	timeout_assert
+A-rot2	A-rot2#5	7-270	ls1	41	950x242	14:01:04.292958	14:01:04.294189	yes	no	-	-	not-observed (absence not proof)	no	14:01:07.294000	-	yes	timeout_assert
+A-rot2	A-rot2#5	7-270	ls1	44	950x266	14:01:04.399015	14:01:04.488017	yes	no	-	-	not-observed (absence not proof)	no	14:01:07.294000	-	yes	timeout_assert
+A-rot2	A-rot2#5	9-180	ls1	47	595x266	14:01:11.382678	14:01:11.383979	no	yes	-	-	not-observed (absence not proof)	no	14:01:07.294000	-	yes	timeout_assert
+A-rot2	A-rot2#5	9-180	ls1	50	595x242	14:01:11.484956	14:01:11.486779	no	yes	14:01:11.701000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	yes	14:01:07.294000	-	yes	timeout_assert
+B-1050	B-1050#1	start	ls1	11	960x200	14:01:51.652377	14:01:51.712720	no	no	14:01:51.712000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	60	no	normal
+B-1050	B-1050#2	start	ls1	16	960x242	14:01:52.164975	14:01:52.174575	no	no	14:01:52.174000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	9	no	normal
+B-1050	B-1050#3	scale	ls1	18	914x242	14:01:55.785325	14:01:55.797405	no	no	14:01:55.797000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	12	no	normal
+B-1050	B-1050#4	back	ls1	21	960x242	14:01:59.358412	14:01:59.366831	no	no	14:01:59.366000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	8	no	normal
+B-1171	B-1171#1	start	ls1	11	393x200	14:02:06.780594	14:02:06.843615	no	no	14:02:06.843000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	63	no	normal
+B-1171	B-1171#2	start	ls1	16	393x266	14:02:07.329326	14:02:07.364247	no	no	14:02:07.364000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	35	no	normal
+B-1171	B-1171#3	scale	ls1	18	865x266	14:02:10.921793	14:02:10.929306	no	no	14:02:10.929000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	7	no	normal
+B-1171	B-1171#4	scale	ls1	21	865x534	14:02:12.112758	14:02:12.132049	no	no	14:02:12.132000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	19	no	normal
+B-1171	B-1171#5	back	ls1	23	393x534	14:02:14.475656	14:02:14.481757	no	no	14:02:14.481000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	6	no	normal
+B-1171	B-1171#6	back	ls1	26	393x266	14:02:14.638185	14:02:14.652302	no	no	14:02:14.652000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	14	no	normal
+B-cross	B-cross#1	start	ls1	14	952x200	14:02:44.123510	14:02:44.187630	no	no	14:02:44.187000	wl_surface#48	ambiguous-object-ids	no	-	64	no	normal
+B-cross	B-cross#2	start	ls1	17	952x242	14:02:44.619157	14:02:44.627858	no	no	14:02:44.627000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	8	no	normal
+B-keys	B-keys#1	start	ls1	11	595x200	14:04:15.011247	14:04:15.095982	no	no	14:04:15.096000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	85	no	normal
+B-keys	B-keys#2	start	ls1	16	595x242	14:04:15.628603	14:04:15.662841	no	no	14:04:15.662000	wl_surface#3,wl_surface#44	ambiguous-object-ids	no	-	34	no	normal
+B-life	B-life#1	start	ls1	11	595x200	14:02:21.858929	14:02:21.924120	no	no	14:02:21.924000	wl_surface#44	ambiguous-object-ids	no	-	65	no	normal
+B-life	B-life#2	start	ls1	14	595x242	14:02:22.416405	14:02:22.443652	no	no	14:02:22.443000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	27	no	normal
+B-life	B-life#3	remap	ls1	21	950x242	14:02:33.038171	14:02:33.040086	no	no	14:02:33.040000	wl_surface#51	ambiguous-object-ids	no	-	2	no	normal
+B-life	B-life#4	remap	ls1	22	950x266	14:02:33.422487	14:02:33.422795	no	no	14:02:33.422000	wl_surface#51	ambiguous-object-ids	no	-	0	no	normal
+B-life	B-life#5	visible0	ls1	24	595x266	14:02:36.563196	14:02:36.564904	no	no	14:02:36.564000	wl_surface#51	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-life	B-life#6	visible0	ls1	27	595x242	14:02:36.655743	14:02:36.680016	no	no	14:02:36.680000	wl_surface#51	unique-commit-object-in-ms (not client-attributed)	no	-	24	no	normal
+B-n1050	B-n1050#1	start	ls1	11	960x200	14:07:29.488584	14:07:29.552373	no	no	14:07:29.552000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	64	no	normal
+B-n1050	B-n1050#2	start	ls1	16	960x242	14:07:29.995757	14:07:30.016691	no	no	14:07:30.016000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	21	no	normal
+B-n1050	B-n1050#3	scale	ls1	18	914x242	14:07:33.639466	14:07:33.669947	no	no	14:07:33.670000	wl_surface#3	unique-commit-object-in-ms (not client-attributed)	no	-	30	no	normal
+B-n1050	B-n1050#4	back	ls1	21	960x242	14:07:37.187090	14:07:37.200902	no	no	14:07:37.200000	wl_surface#3,wl_surface#44	ambiguous-object-ids	no	-	14	no	normal
+B-n1171	B-n1171#1	start	ls1	11	393x200	14:07:44.831378	14:07:44.892247	no	no	14:07:44.892000	wl_surface#44	ambiguous-object-ids	no	-	61	no	normal
+B-n1171	B-n1171#2	start	ls1	14	393x266	14:07:45.359248	14:07:45.392194	no	no	14:07:45.392000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	33	no	normal
+B-n1171	B-n1171#3	scale	ls1	18	865x266	14:07:48.933988	14:07:48.943701	no	no	14:07:48.943000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	9	no	normal
+B-n1171	B-n1171#4	scale	ls1	21	865x534	14:07:50.121559	14:07:50.136992	no	no	14:07:50.137000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	15	no	normal
+B-n1171	B-n1171#5	back	ls1	23	393x534	14:07:52.481150	14:07:52.527930	no	no	14:07:52.528000	wl_surface#3	unique-commit-object-in-ms (not client-attributed)	no	-	46	no	normal
+B-n1171	B-n1171#6	back	ls1	26	393x266	14:07:52.639957	14:07:52.654821	no	no	14:07:52.654000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	15	no	normal
+B-nlife	B-nlife#1	start	ls1	11	595x200	14:08:00.083174	14:08:00.145228	no	no	14:08:00.145000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	62	no	normal
+B-nlife	B-nlife#2	start	ls1	16	595x242	14:08:00.644273	14:08:00.704903	no	no	14:08:00.705000	-	ambiguous-object-ids	no	-	60	no	normal
+B-nlife	B-nlife#3	remap	ls1	21	950x242	14:08:11.261001	14:08:11.263048	no	no	14:08:11.263000	wl_surface#57	ambiguous-object-ids	no	-	2	no	normal
+B-nlife	B-nlife#4	remap	ls1	22	950x266	14:08:11.650001	14:08:11.650386	no	no	14:08:11.650000	wl_surface#57	unique-commit-object-in-ms (not client-attributed)	no	-	0	no	normal
+B-nlife	B-nlife#5	visible0	ls1	24	595x266	14:08:14.788843	14:08:14.820462	no	no	14:08:14.820000	wl_surface#3,wl_surface#57	ambiguous-object-ids	no	-	31	no	normal
+B-nlife	B-nlife#6	visible0	ls1	27	595x242	14:08:14.887319	14:08:14.918859	no	no	14:08:14.918000	wl_surface#57	unique-commit-object-in-ms (not client-attributed)	no	-	31	no	normal
+B-nresume	B-nresume#1	start	ls1	14	952x200	14:07:13.640895	14:07:13.703820	no	no	14:07:13.703000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	63	no	normal
+B-nresume	B-nresume#2	start	ls1	19	952x242	14:07:14.142373	14:07:14.151831	no	no	14:07:14.151000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	9	no	normal
+B-nresume	B-nresume#3	front90	ls1	21	760x242	14:07:21.973169	14:07:21.993667	no	no	14:07:21.993000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	20	no	normal
+B-nrot	B-nrot#1	start	ls1	11	595x200	14:08:22.426090	14:08:22.565368	no	no	14:08:22.565000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	139	no	normal
+B-nrot	B-nrot#2	start	ls1	16	595x242	14:08:23.030011	14:08:23.063528	no	no	14:08:23.063000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	33	no	normal
+B-nrot	B-nrot#3	0-90	ls1	18	950x242	14:08:26.648720	14:08:26.719871	no	no	14:08:26.719000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	71	no	normal
+B-nrot	B-nrot#4	0-90	ls1	21	950x266	14:08:27.044009	14:08:27.145932	no	no	14:08:27.146000	-	ambiguous-object-ids	no	-	102	no	normal
+B-nrot	B-nrot#5	2-normal	ls1	24	595x266	14:08:33.770665	14:08:33.800950	no	no	14:08:33.801000	wl_surface#3,wl_surface#44	ambiguous-object-ids	no	-	30	no	normal
+B-nrot	B-nrot#6	2-normal	ls1	27	595x242	14:08:33.868321	14:08:33.897222	no	no	14:08:33.897000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	29	no	normal
+B-nrot	B-nrot#7	3-90	ls1	29	950x242	14:08:37.321263	14:08:37.383562	no	no	14:08:37.383000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	62	no	normal
+B-nrot	B-nrot#8	3-90	ls1	32	950x266	14:08:37.451345	14:08:37.453104	no	no	14:08:37.453000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-nrot	B-nrot#9	4-normal	ls1	34	595x266	14:08:40.870853	14:08:40.900076	no	no	14:08:40.900000	wl_surface#3,wl_surface#44	ambiguous-object-ids	no	-	29	no	normal
+B-nrot	B-nrot#10	4-normal	ls1	37	595x242	14:08:40.963829	14:08:40.992444	no	no	14:08:40.992000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	28	no	normal
+B-nrot	B-nrot#11	7-270	ls1	41	950x242	14:08:51.499963	14:08:51.556684	no	no	14:08:51.556000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	56	no	normal
+B-nrot	B-nrot#12	7-270	ls1	44	950x266	14:08:51.618592	14:08:51.620016	no	no	14:08:51.620000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-nrot	B-nrot#13	9-180	ls1	47	595x266	14:08:58.621971	14:08:58.680889	no	no	14:08:58.680000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	59	no	normal
+B-nrot	B-nrot#14	9-180	ls1	50	595x242	14:08:58.770598	14:08:58.772561	no	no	14:08:58.772000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-reverse	B-reverse#1	start	ls1	11	595x200	14:01:22.748138	14:01:22.812145	no	no	14:01:22.812000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	64	no	normal
+B-reverse	B-reverse#2	start	ls1	16	595x242	14:01:23.319224	14:01:23.352382	no	no	14:01:23.352000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	33	no	normal
+B-reverse	B-reverse#3	1-90	ls1	19	950x242	14:01:28.422836	14:01:28.424825	no	no	14:01:28.424000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-reverse	B-reverse#4	1-90	ls1	22	950x266	14:01:28.910665	14:01:29.016303	no	no	14:01:29.016000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	105	no	normal
+B-reverse	B-reverse#5	3-normal	ls1	25	595x266	14:01:31.579941	14:01:31.581807	no	no	14:01:31.581000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-reverse	B-reverse#6	3-normal	ls1	28	595x242	14:01:31.690835	14:01:31.715410	no	no	14:01:31.715000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	24	no	normal
+B-reverse	B-reverse#7	6-90	ls1	32	950x242	14:01:36.258005	14:01:36.259957	no	no	14:01:36.260000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-reverse	B-reverse#8	6-90	ls1	35	950x266	14:01:36.442729	14:01:36.579361	no	no	14:01:36.579000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	136	no	normal
+B-reverse	B-reverse#9	7-normal	ls1	37	595x266	14:01:37.821166	14:01:37.823146	no	no	14:01:37.823000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-reverse	B-reverse#10	7-normal	ls1	40	595x242	14:01:37.931011	14:01:37.956814	no	no	14:01:37.956000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	25	no	normal
+B-reverse	B-reverse#11	8-270	ls1	42	950x242	14:01:39.383534	14:01:39.386336	no	no	14:01:39.386000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	3	no	normal
+B-reverse	B-reverse#12	8-270	ls1	45	950x266	14:01:39.587817	14:01:39.683419	no	no	14:01:39.683000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	95	no	normal
+B-reverse	B-reverse#13	10-normal	ls1	48	595x266	14:01:42.497849	14:01:42.500127	no	no	14:01:42.500000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-reverse	B-reverse#14	10-normal	ls1	51	595x242	14:01:42.599227	14:01:42.645193	no	no	14:01:42.645000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	46	no	normal
+B-rot	B-rot#1	start	ls1	11	595x200	13:59:48.214575	13:59:48.275331	no	no	13:59:48.275000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	61	no	normal
+B-rot	B-rot#2	start	ls1	16	595x242	13:59:48.738531	13:59:48.772520	no	no	13:59:48.772000	wl_surface#3,wl_surface#44	ambiguous-object-ids	no	-	34	no	normal
+B-rot	B-rot#3	0-90	ls1	18	950x242	13:59:52.354302	13:59:52.364832	no	no	13:59:52.364000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	10	no	normal
+B-rot	B-rot#4	0-90	ls1	21	950x266	13:59:52.754137	13:59:52.847065	no	no	13:59:52.847000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	93	no	normal
+B-rot	B-rot#5	2-normal	ls1	24	595x266	13:59:59.472222	13:59:59.473923	no	no	13:59:59.474000	-	ambiguous-object-ids	no	-	1	no	normal
+B-rot	B-rot#6	2-normal	ls1	27	595x242	13:59:59.566734	13:59:59.590738	no	no	13:59:59.590000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	24	no	normal
+B-rot	B-rot#7	3-90	ls1	29	950x242	14:00:03.015411	14:00:03.017201	no	no	14:00:03.017000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot	B-rot#8	3-90	ls1	32	950x266	14:00:03.126552	14:00:03.217104	no	no	14:00:03.217000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	90	no	normal
+B-rot	B-rot#9	4-normal	ls1	34	595x266	14:00:06.562032	14:00:06.563372	no	no	14:00:06.563000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot	B-rot#10	4-normal	ls1	37	595x242	14:00:06.656566	14:00:06.681125	no	no	14:00:06.681000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	24	no	normal
+B-rot	B-rot#11	7-270	ls1	41	950x242	14:00:17.215046	14:00:17.216410	no	no	14:00:17.216000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot	B-rot#12	7-270	ls1	44	950x266	14:00:17.322993	14:00:17.408494	no	no	14:00:17.408000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	85	no	normal
+B-rot	B-rot#13	9-180	ls1	47	595x266	14:00:24.304148	14:00:24.305746	no	no	14:00:24.305000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot	B-rot#14	9-180	ls1	50	595x242	14:00:24.403261	14:00:24.404991	no	no	14:00:24.405000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot2	B-rot2#1	start	ls1	11	595x200	14:00:35.342736	14:00:35.440703	no	no	14:00:35.440000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	98	no	normal
+B-rot2	B-rot2#2	start	ls1	14	595x242	14:00:35.906331	14:00:35.949919	no	no	14:00:35.950000	-	ambiguous-object-ids	no	-	43	no	normal
+B-rot2	B-rot2#3	0-90	ls1	18	950x242	14:00:39.499478	14:00:39.503498	no	no	14:00:39.503000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	4	no	normal
+B-rot2	B-rot2#4	0-90	ls1	21	950x266	14:00:39.893559	14:00:39.984888	no	no	14:00:39.984000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	91	no	normal
+B-rot2	B-rot2#5	2-normal	ls1	24	595x266	14:00:46.728505	14:00:46.729758	no	no	14:00:46.729000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot2	B-rot2#6	2-normal	ls1	27	595x242	14:00:46.819029	14:00:46.843381	no	no	14:00:46.843000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	24	no	normal
+B-rot2	B-rot2#7	3-90	ls1	29	950x242	14:00:50.284109	14:00:50.286189	no	no	14:00:50.286000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-rot2	B-rot2#8	3-90	ls1	32	950x266	14:00:50.399548	14:00:50.493617	no	no	14:00:50.493000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	94	no	normal
+B-rot2	B-rot2#9	4-normal	ls1	34	595x266	14:00:53.831824	14:00:53.833120	no	no	14:00:53.833000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot2	B-rot2#10	4-normal	ls1	37	595x242	14:00:53.921324	14:00:53.944910	no	no	14:00:53.944000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	23	no	normal
+B-rot2	B-rot2#11	7-270	ls1	41	950x242	14:01:04.495763	14:01:04.497077	no	no	14:01:04.497000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+B-rot2	B-rot2#12	7-270	ls1	44	950x266	14:01:04.603752	14:01:04.686522	no	no	14:01:04.686000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	82	no	normal
+B-rot2	B-rot2#13	9-180	ls1	47	595x266	14:01:11.594684	14:01:11.596950	no	no	14:01:11.597000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+B-rot2	B-rot2#14	9-180	ls1	50	595x242	14:01:11.694909	14:01:11.696397	no	no	14:01:11.696000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1	no	normal
+C-1050	C-1050#1	start	ls1	11	960x200	14:01:51.554078	14:01:51.622319	no	no	14:01:51.624000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	70	no	normal
+C-1050	C-1050#2	start	ls1	16	960x242	14:01:52.075321	14:01:52.091849	no	no	14:01:52.135000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	60	no	normal
+C-1050	C-1050#3	scale	ls1	18	914x242	14:01:55.683344	14:01:55.690809	no	no	14:01:56.838000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1154	no	normal
+C-1050	C-1050#4	back	ls1	21	960x242	14:01:59.233161	14:01:59.237818	no	no	14:01:59.370000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	137	no	normal
+C-1171	C-1171#1	start	ls1	11	393x200	14:02:06.743042	14:02:06.802051	no	no	14:02:06.802000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	59	no	normal
+C-1171	C-1171#2	start	ls1	14	393x266	14:02:07.293723	14:02:07.310749	no	no	14:02:07.382000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	88	no	normal
+C-1171	C-1171#3	scale	ls1	18	865x266	14:02:10.874802	14:02:10.882306	no	no	-	-	not-observed (absence not proof)	no	-	1329	no	normal
+C-1171	C-1171#3	scale	ls1	21	865x534	14:02:12.085741	14:02:12.102720	no	no	14:02:12.204000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1329	no	normal
+C-1171	C-1171#4	back	ls1	23	393x534	14:02:14.433994	14:02:14.438966	no	no	-	-	not-observed (absence not proof)	no	-	284	no	normal
+C-1171	C-1171#4	back	ls1	26	393x266	14:02:14.593667	14:02:14.607955	no	no	14:02:14.718000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	284	no	normal
+C-cover2	C-cover2#1	start	ls1	14	952x200	14:04:40.264581	14:04:40.324648	no	no	14:04:40.324000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	60	no	normal
+C-cover2	C-cover2#2	start	ls1	17	952x242	14:04:40.778903	14:04:40.788638	no	no	14:04:40.821000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	43	no	normal
+C-cover2	C-cover2#3	front90	ls1	21	760x242	14:04:45.101323	14:04:45.122116	no	no	14:04:45.142000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	41	no	normal
+C-cover2	C-cover2#4	covered0	ls1	24	952x242	14:04:49.355027	14:04:49.356849	no	no	14:04:49.387000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	32	no	normal
+C-cover2	C-cover2#5	covered90	ls1	27	760x242	14:04:52.902795	14:04:52.904579	no	no	14:04:52.936000	-	ambiguous-object-ids	no	-	33	no	normal
+C-cover2	C-cover2#6	front0	ls1	30	952x242	14:05:00.672013	14:05:00.681250	no	no	14:05:00.709000	-	ambiguous-object-ids	no	-	37	no	normal
+C-cross	C-cross#1	start	ls1	14	952x200	14:02:44.218382	14:02:44.277792	no	no	14:02:44.278000	-	ambiguous-object-ids	no	-	59	no	normal
+C-cross	C-cross#2	start	ls1	17	952x242	14:02:44.716467	14:02:44.725080	yes	no	-	-	not-observed (absence not proof)	no	14:02:47.719000	-	no	timeout_only
+C-cross2	C-cross2#1	start	ls1	14	952x200	14:05:08.154390	14:05:08.213289	no	no	14:05:08.215000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	60	no	normal
+C-cross2	C-cross2#2	start	ls1	19	952x242	14:05:08.711502	14:05:08.720461	yes	no	-	-	not-observed (absence not proof)	no	14:05:11.713000	-	no	timeout_only
+C-keys	C-keys#1	start	ls1	11	595x200	14:04:15.027345	14:04:15.091633	no	no	14:04:15.091000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	64	no	normal
+C-keys	C-keys#2	start	ls1	14	595x242	14:04:15.569569	14:04:15.622221	no	no	14:04:15.683000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	114	no	normal
+C-life	C-life#1	start	ls1	11	595x200	14:02:21.811809	14:02:21.872492	no	no	14:02:21.872000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	61	no	normal
+C-life	C-life#2	start	ls1	14	595x242	14:02:22.371636	14:02:22.405342	no	no	14:02:22.460000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	89	no	normal
+C-life	C-life#3	remap	ls1	21	950x242	14:02:32.994990	14:02:32.997042	no	no	14:02:32.997000	wl_surface#52	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+C-life	C-life#4	remap	ls1	22	950x266	14:02:33.361457	14:02:33.361824	no	no	14:02:33.391000	wl_surface#52	unique-commit-object-in-ms (not client-attributed)	no	-	30	no	normal
+C-life	C-life#5	visible0	ls1	24	595x266	14:02:36.519882	14:02:36.521349	no	no	-	-	not-observed (absence not proof)	no	-	227	no	normal
+C-life	C-life#5	visible0	ls1	27	595x242	14:02:36.611352	14:02:36.635448	no	no	14:02:36.747000	wl_surface#52	unique-commit-object-in-ms (not client-attributed)	no	-	227	no	normal
+C-n1050	C-n1050#1	start	ls1	11	960x200	14:07:29.502639	14:07:29.609276	no	no	14:07:29.609000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	107	no	normal
+C-n1050	C-n1050#2	start	ls1	14	960x242	14:07:30.060466	14:07:30.079657	no	no	14:07:30.113000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	53	no	normal
+C-n1050	C-n1050#3	scale	ls1	18	914x242	14:07:33.674362	14:07:33.704498	no	no	14:07:34.769000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1094	no	normal
+C-n1050	C-n1050#4	back	ls1	21	960x242	14:07:37.226568	14:07:37.235745	no	no	14:07:37.364000	-	ambiguous-object-ids	no	-	137	no	normal
+C-n1171	C-n1171#1	start	ls1	11	393x200	14:07:44.776789	14:07:44.836657	no	no	14:07:44.836000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	60	no	normal
+C-n1171	C-n1171#2	start	ls1	14	393x266	14:07:45.301129	14:07:45.320214	no	no	14:07:45.392000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	91	no	normal
+C-n1171	C-n1171#3	scale	ls1	18	865x266	14:07:48.879434	14:07:48.888834	no	no	-	-	not-observed (absence not proof)	no	-	1276	no	normal
+C-n1171	C-n1171#3	scale	ls1	21	865x534	14:07:50.021241	14:07:50.038813	no	no	14:07:50.155000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	1276	no	normal
+C-n1171	C-n1171#4	back	ls1	23	393x534	14:07:52.429474	14:07:52.475672	no	no	-	-	not-observed (absence not proof)	no	-	287	no	normal
+C-n1171	C-n1171#4	back	ls1	26	393x266	14:07:52.593016	14:07:52.607424	no	no	14:07:52.716000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	287	no	normal
+C-nlife	C-nlife#1	start	ls1	11	595x200	14:08:00.093007	14:08:00.155330	no	no	14:08:00.155000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	62	no	normal
+C-nlife	C-nlife#2	start	ls1	14	595x242	14:08:00.620110	14:08:00.647363	no	no	14:08:00.702000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	82	no	normal
+C-nlife	C-nlife#3	remap	ls1	21	950x242	14:08:11.258142	14:08:11.260292	no	no	14:08:11.260000	wl_surface#52	unique-commit-object-in-ms (not client-attributed)	no	-	2	no	normal
+C-nlife	C-nlife#4	remap	ls1	22	950x266	14:08:11.646643	14:08:11.647029	no	no	14:08:11.655000	wl_surface#52	unique-commit-object-in-ms (not client-attributed)	no	-	9	no	normal
+C-nlife	C-nlife#5	visible0	ls1	24	595x266	14:08:14.783890	14:08:14.812544	no	no	-	-	not-observed (absence not proof)	no	-	240	no	normal
+C-nlife	C-nlife#5	visible0	ls1	27	595x242	14:08:14.879800	14:08:14.911921	no	no	14:08:15.024000	wl_surface#52	unique-commit-object-in-ms (not client-attributed)	no	-	240	no	normal
+C-nresume	C-nresume#1	start	ls1	14	952x200	14:07:13.642312	14:07:13.739262	no	no	14:07:13.742000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	100	no	normal
+C-nresume	C-nresume#2	start	ls1	19	952x242	14:07:14.183933	14:07:14.192355	yes	no	14:07:17.910000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	yes	14:07:17.186000	-	yes	timeout_assert
+C-nresume	C-nresume#3	front90	ls1	21	760x242	14:07:22.024320	14:07:22.044799	no	no	14:07:22.065000	wl_surface#48	unique-commit-object-in-ms (not client-attributed)	no	-	41	no	normal
+C-nrot	C-nrot#1	start	ls1	11	595x200	14:08:22.412902	14:08:22.474094	no	no	14:08:22.477000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	64	no	normal
+C-nrot	C-nrot#2	start	ls1	16	595x242	14:08:22.940782	14:08:22.975037	no	no	14:08:23.030000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	89	no	normal
+C-nrot	C-nrot#3	0-90	ls1	18	950x242	14:08:26.559928	14:08:26.625944	no	no	-	-	not-observed (absence not proof)	no	-	670	no	normal
+C-nrot	C-nrot#3	0-90	ls1	21	950x266	14:08:26.979390	14:08:27.103473	no	no	14:08:27.229000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	670	no	normal
+C-nrot	C-nrot#4	2-normal	ls1	24	595x266	14:08:33.651428	14:08:33.680968	no	no	-	-	not-observed (absence not proof)	no	-	247	no	normal
+C-nrot	C-nrot#4	2-normal	ls1	27	595x242	14:08:33.755828	14:08:33.786360	no	no	14:08:33.899000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	247	no	normal
+C-nrot	C-nrot#5	3-90	ls1	29	950x242	14:08:37.202942	14:08:37.264985	no	no	-	-	not-observed (absence not proof)	no	-	352	no	normal
+C-nrot	C-nrot#5	3-90	ls1	32	950x266	14:08:37.333595	14:08:37.335633	no	no	14:08:37.555000	-	ambiguous-object-ids	no	-	352	no	normal
+C-nrot	C-nrot#6	4-normal	ls1	34	595x266	14:08:40.754455	14:08:40.782850	no	no	-	-	not-observed (absence not proof)	no	-	234	no	normal
+C-nrot	C-nrot#6	4-normal	ls1	37	595x242	14:08:40.845214	14:08:40.875489	no	no	14:08:40.988000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	234	no	normal
+C-nrot	C-nrot#7	7-270	ls1	41	950x242	14:08:51.413721	14:08:51.468748	no	no	-	-	not-observed (absence not proof)	no	-	332	no	normal
+C-nrot	C-nrot#7	7-270	ls1	44	950x266	14:08:51.532502	14:08:51.534668	no	no	14:08:51.745000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	332	no	normal
+C-nrot	C-nrot#8	9-180	ls1	47	595x266	14:08:58.503491	14:08:58.558148	no	no	-	-	not-observed (absence not proof)	no	-	343	no	normal
+C-nrot	C-nrot#8	9-180	ls1	50	595x242	14:08:58.648709	14:08:58.651283	no	no	14:08:58.847000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	343	no	normal
+C-reverse	C-reverse#1	start	ls1	11	595x200	14:01:22.756024	14:01:22.817631	no	no	14:01:22.819000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	63	no	normal
+C-reverse	C-reverse#2	start	ls1	16	595x242	14:01:23.310952	14:01:23.344242	no	no	14:01:23.399000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	88	no	normal
+C-reverse	C-reverse#3	1-90	ls1	19	950x242	14:01:28.470116	14:01:28.472694	no	no	-	-	not-observed (absence not proof)	no	-	745	no	normal
+C-reverse	C-reverse#3	1-90	ls1	22	950x266	14:01:29.000661	14:01:29.097872	no	no	14:01:29.215000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	745	no	normal
+C-reverse	C-reverse#4	3-normal	ls1	25	595x266	14:01:31.607991	14:01:31.609949	no	no	-	-	not-observed (absence not proof)	no	-	293	no	normal
+C-reverse	C-reverse#4	3-normal	ls1	28	595x242	14:01:31.726510	14:01:31.775671	no	no	14:01:31.901000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	293	no	normal
+C-reverse	C-reverse#5	6-90	ls1	32	950x242	14:01:36.288869	14:01:36.292807	no	no	-	-	not-observed (absence not proof)	no	-	464	no	normal
+C-reverse	C-reverse#5	6-90	ls1	35	950x266	14:01:36.468039	14:01:36.589858	no	no	14:01:36.752000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	464	no	normal
+C-reverse	C-reverse#6	7-normal	ls1	37	595x266	14:01:37.846825	14:01:37.849643	no	no	-	-	not-observed (absence not proof)	no	-	306	no	normal
+C-reverse	C-reverse#6	7-normal	ls1	40	595x242	14:01:38.002910	14:01:38.034520	no	no	14:01:38.152000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	306	no	normal
+C-reverse	C-reverse#7	8-270	ls1	42	950x242	14:01:39.407749	14:01:39.409787	no	no	-	-	not-observed (absence not proof)	no	-	454	no	normal
+C-reverse	C-reverse#7	8-270	ls1	45	950x266	14:01:39.537372	14:01:39.677352	no	no	14:01:39.861000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	454	no	normal
+C-reverse	C-reverse#8	10-normal	ls1	48	595x266	14:01:42.513091	14:01:42.514475	no	no	-	-	not-observed (absence not proof)	no	-	243	no	normal
+C-reverse	C-reverse#8	10-normal	ls1	51	595x242	14:01:42.610675	14:01:42.643033	no	no	14:01:42.756000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	243	no	normal
+C-rot	C-rot#1	start	ls1	11	595x200	13:59:48.233252	13:59:48.291877	no	no	13:59:48.293000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	60	no	normal
+C-rot	C-rot#2	start	ls1	16	595x242	13:59:48.735055	13:59:48.768268	no	no	13:59:48.822000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	87	no	normal
+C-rot	C-rot#3	0-90	ls1	18	950x242	13:59:52.364260	13:59:52.371447	no	no	-	-	not-observed (absence not proof)	no	-	612	no	normal
+C-rot	C-rot#3	0-90	ls1	21	950x266	13:59:52.771807	13:59:52.862973	no	no	13:59:52.976000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	612	no	normal
+C-rot	C-rot#4	2-normal	ls1	24	595x266	13:59:59.463573	13:59:59.465373	no	no	-	-	not-observed (absence not proof)	no	-	229	no	normal
+C-rot	C-rot#4	2-normal	ls1	27	595x242	13:59:59.557561	13:59:59.581425	no	no	13:59:59.692000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	229	no	normal
+C-rot	C-rot#5	3-90	ls1	29	950x242	14:00:03.014888	14:00:03.016419	no	no	-	-	not-observed (absence not proof)	no	-	314	no	normal
+C-rot	C-rot#5	3-90	ls1	32	950x266	14:00:03.124607	14:00:03.214884	no	no	14:00:03.329000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	314	no	normal
+C-rot	C-rot#6	4-normal	ls1	34	595x266	14:00:06.566844	14:00:06.568601	no	no	-	-	not-observed (absence not proof)	no	-	252	no	normal
+C-rot	C-rot#6	4-normal	ls1	37	595x242	14:00:06.676226	14:00:06.701905	no	no	14:00:06.819000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	252	no	normal
+C-rot	C-rot#7	7-270	ls1	41	950x242	14:00:17.203266	14:00:17.204480	no	no	-	-	not-observed (absence not proof)	no	-	307	no	normal
+C-rot	C-rot#7	7-270	ls1	44	950x266	14:00:17.311994	14:00:17.396966	no	no	14:00:17.510000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	307	no	normal
+C-rot	C-rot#8	9-180	ls1	47	595x266	14:00:24.295083	14:00:24.296300	no	no	-	-	not-observed (absence not proof)	no	-	314	no	normal
+C-rot	C-rot#8	9-180	ls1	50	595x242	14:00:24.394435	14:00:24.397207	no	no	14:00:24.609000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	314	no	normal
+C-rot2	C-rot2#1	start	ls1	11	595x200	14:00:35.416645	14:00:35.513582	no	no	14:00:35.513000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	97	no	normal
+C-rot2	C-rot2#2	start	ls1	16	595x242	14:00:35.988950	14:00:36.022776	no	no	14:00:36.074000	-	ambiguous-object-ids	no	-	85	no	normal
+C-rot2	C-rot2#3	0-90	ls1	18	950x242	14:00:39.561975	14:00:39.565793	no	no	-	-	not-observed (absence not proof)	no	-	622	no	normal
+C-rot2	C-rot2#3	0-90	ls1	21	950x266	14:00:39.974566	14:00:40.067527	no	no	14:00:40.183000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	622	no	normal
+C-rot2	C-rot2#4	2-normal	ls1	24	595x266	14:00:46.664651	14:00:46.665997	no	no	-	-	not-observed (absence not proof)	no	-	237	no	normal
+C-rot2	C-rot2#4	2-normal	ls1	27	595x242	14:00:46.763993	14:00:46.788089	no	no	14:00:46.901000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	237	no	normal
+C-rot2	C-rot2#5	3-90	ls1	29	950x242	14:00:50.219716	14:00:50.221527	no	no	-	-	not-observed (absence not proof)	no	-	324	no	normal
+C-rot2	C-rot2#5	3-90	ls1	32	950x266	14:00:50.332734	14:00:50.424679	no	no	14:00:50.544000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	324	no	normal
+C-rot2	C-rot2#6	4-normal	ls1	34	595x266	14:00:53.766453	14:00:53.767997	no	no	-	-	not-observed (absence not proof)	no	-	230	no	normal
+C-rot2	C-rot2#6	4-normal	ls1	37	595x242	14:00:53.858199	14:00:53.882258	no	no	14:00:53.997000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	230	no	normal
+C-rot2	C-rot2#7	7-270	ls1	41	950x242	14:01:04.409430	14:01:04.411004	no	no	-	-	not-observed (absence not proof)	no	-	311	no	normal
+C-rot2	C-rot2#7	7-270	ls1	44	950x266	14:01:04.520127	14:01:04.603430	no	no	14:01:04.720000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	311	no	normal
+C-rot2	C-rot2#8	9-180	ls1	47	595x266	14:01:11.510281	14:01:11.511516	no	no	-	-	not-observed (absence not proof)	no	-	326	no	normal
+C-rot2	C-rot2#8	9-180	ls1	50	595x242	14:01:11.610172	14:01:11.611904	no	no	14:01:11.836000	wl_surface#44	unique-commit-object-in-ms (not client-attributed)	no	-	326	no	normal

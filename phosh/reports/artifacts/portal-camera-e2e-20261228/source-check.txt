@@ -1,0 +1,34 @@
+https://github.com/flatpak/xdg-desktop-portal/tree/1.22.1/src
+https://github.com/flatpak/xdg-desktop-portal-gtk/tree/1.15.3
+5afeda953c3743efaa1160e73d62c5bfcac2ceca60e0e134e9b48ed651783625  xdp.tar.gz
+128a4fb4852f144b0840c1ac97f2a9a914775d01ceff77850db004cf71dae671  camera.c
+6b38de155c1e5ddb95ec85a0244fa9a3120712d11e0c8c726b83deca352b75ed  xdg-desktop-portal-1.22.1/src/xdp-types.h
+7040ee8e441e09dde43ec7b5900e28fa480463b35292bb6f6a817fe8ab73eca2  xdp-permissions.c
+177fe7eb670513311e342e00a841744711dcefeb8852dfba126443520face781  access.c
+35d5bd5b2d71bde930093643ea4bd337abd4c91128dda777fbeb6422a9788c8d  gtk-zh_CN.po
+64:#define CAMERA_PERMISSION_TABLE "devices"
+65:#define CAMERA_PERMISSION_DEVICE_CAMERA "camera"
+150:      allowed = response == 0;
+154:          xdp_set_permission_sync (app_info,
+293:  if (permission != XDP_PERMISSION_YES)
+58:  app_id = xdp_app_info_get_id (app_info);
+132:  if (!xdp_dbus_impl_permission_store_call_set_permission_sync (permission_store,
+136:                                                                xdp_app_info_get_id (app_info),
+143:                 xdp_app_info_get_id (app_info),
+128:    case GTK_RESPONSE_CANCEL:
+132:    case GTK_RESPONSE_OK:
+271:    deny_label = _("Deny Access");
+274:    grant_label = _("Grant Access");
+309:  gtk_dialog_add_button (GTK_DIALOG (dialog), deny_label, GTK_RESPONSE_CANCEL);
+310:  gtk_dialog_add_button (GTK_DIALOG (dialog), grant_label, GTK_RESPONSE_OK);
+msgid "Deny Access"
+msgstr "拒绝访问"
+--
+msgid "Grant Access"
+msgstr "授权访问"
+f1ccc37a5f79fd12cc02c89ec4bdf7411cfc2628df1c6f2157dc62545c3f6d8c  /tmp/droidloom-74-pristine/runtime/droidloom-devices/src/webcam.rs
+55:const PORTAL_WAIT: Duration = Duration::from_secs(4);
+68:const PRESENCE_EVERY: Duration = Duration::from_secs(3);
+182:        let options = HashMap::from([("handle_token", Value::from(token.as_str()))]);
+187:            "AccessCamera",
+212:                "OpenPipeWireRemote",

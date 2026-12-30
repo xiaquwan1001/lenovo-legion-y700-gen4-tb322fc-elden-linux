@@ -1,0 +1,7 @@
+[lock] acquired（1 pid=3320579）
+osk_unit=active
+osk_pid=2733992
+dropins=override.conf,
+env_wayland_debug=0
+env_pos_debug=1
+osk_exe_sha=1c22a5058161ee72770d5f89e6dd729a152539d95fd874a598dd3825a7d5a1bb

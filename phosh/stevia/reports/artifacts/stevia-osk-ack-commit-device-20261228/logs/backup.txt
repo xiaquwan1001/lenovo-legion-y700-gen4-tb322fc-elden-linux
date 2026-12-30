@@ -1,0 +1,5 @@
+[lock] acquired（1 pid=3297077）
+13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /root/bak-stevia-pre-osk-ack-20261228
+13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /usr/bin/phosh-osk-stevia
+23b83b5b4c47e5d8aeda6a0e056eb4a0719eafda0e798a51e0595a94bf732e73  /usr/local/src/phosh-osk-stevia.orig-0.59.0
+/root/bak-stevia-pre-osk-ack-20261228 992640 2026-12-27 17:27:52.875763765 +0800

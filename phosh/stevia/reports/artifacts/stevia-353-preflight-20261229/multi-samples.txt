@@ -1,0 +1,144 @@
+## A-cross2
+client: pos-app-DEBUG: 14:33:04.410: Wayland not yet ready, skipping input surface creation
+client: pos-app-DEBUG: 14:33:04.413: Creating new input surface
+client: [14:33:06.722656] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+client: [14:33:10.924853] {Default Queue} zwlr_layer_surface_v1#52.closed()
+client: phosh-layer-surface-DEBUG: 14:33:10.924: Destroying layer surface 'osk'
+client: [14:33:10.925550] {Default Queue}  -> wl_surface#48.destroy()
+client: pos-app-DEBUG: 14:33:10.968: Input surface gone, recreating
+client: pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+client: Bail out! pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+server: phoc-layout-transaction-WARNING **: 14:33:10.510: Timeout (3000ms) expired with 1 configures pending
+
+## A-early
+client: [14:31:57.487024] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:31:57.496494] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(17)
+client: OSK bytes after ack and before focus: 29479 -> 29479
+client: [14:31:58.033503] {Default Queue} wl_callback#58.done(59514986)
+client: [14:31:58.120503] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layer-surface-DEBUG: 14:31:58.121: layer-surface ack'ed serial 17
+
+## A-early2
+client: [14:33:07.500957] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:33:07.510225] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(19)
+client: OSK bytes after ack and before focus: 30164 -> 30164
+client: [14:33:08.058743] {Default Queue} wl_callback#58.done(59585016)
+client: [14:33:08.197100] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layer-surface-DEBUG: 14:33:08.197: layer-surface ack'ed serial 19
+
+## A-frontcross
+client: pos-app-DEBUG: 14:31:55.122: Wayland not yet ready, skipping input surface creation
+client: pos-app-DEBUG: 14:31:55.123: Creating new input surface
+client: [14:31:57.462477] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+client: [14:32:01.631231] {Default Queue} zwlr_layer_surface_v1#52.closed()
+client: phosh-layer-surface-DEBUG: 14:32:01.631: Destroying layer surface 'osk'
+client: [14:32:01.631961] {Default Queue}  -> wl_surface#48.destroy()
+client: pos-app-DEBUG: 14:32:01.676: Input surface gone, recreating
+client: pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+client: Bail out! pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+server: phoc-layer-surface-DEBUG: 14:31:58.161: layer-surface ack'ed serial 19
+
+## A-frontcross2
+client: pos-app-DEBUG: 14:33:05.094: Wayland not yet ready, skipping input surface creation
+client: pos-app-DEBUG: 14:33:05.097: Creating new input surface
+client: [14:33:07.669778] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+client: [14:33:11.846198] {Default Queue} zwlr_layer_surface_v1#52.closed()
+client: phosh-layer-surface-DEBUG: 14:33:11.846: Destroying layer surface 'osk'
+client: [14:33:11.847125] {Default Queue}  -> wl_surface#48.destroy()
+client: pos-app-DEBUG: 14:33:11.890: Input surface gone, recreating
+client: pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+client: Bail out! pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+server: phoc-layer-surface-DEBUG: 14:33:08.321: layer-surface ack'ed serial 19
+
+## A-late
+client: [14:31:57.177921] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:31:57.187949] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(17)
+client: OSK bytes after ack and before focus: 29479 -> 29479
+client: [14:32:00.734090] {Default Queue} wl_callback#58.done(59517692)
+client: [14:32:00.834063] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layout-transaction-WARNING **: 14:32:00.181: Timeout (3000ms) expired with 1 configures pending
+server: phoc-layer-surface-DEBUG: 14:32:00.834: layer-surface ack'ed serial 17
+server: phoc-layout-transaction-CRITICAL **: 14:32:00.834: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+
+## A-late2
+client: [14:33:07.150072] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:33:07.158729] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(19)
+client: OSK bytes after ack and before focus: 30164 -> 30164
+client: [14:33:10.710489] {Default Queue} wl_callback#58.done(59587668)
+client: [14:33:10.809352] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layout-transaction-WARNING **: 14:33:10.153: Timeout (3000ms) expired with 1 configures pending
+server: phoc-layer-surface-DEBUG: 14:33:10.809: layer-surface ack'ed serial 19
+server: phoc-layout-transaction-CRITICAL **: 14:33:10.810: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+
+## C-cross2
+client: pos-app-DEBUG: 14:33:04.337: Wayland not yet ready, skipping input surface creation
+client: pos-app-DEBUG: 14:33:04.338: Creating new input surface
+client: [14:33:06.487965] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+client: [14:33:10.693481] {Default Queue} zwlr_layer_surface_v1#52.closed()
+client: phosh-layer-surface-DEBUG: 14:33:10.693: Destroying layer surface 'osk'
+client: [14:33:10.694458] {Default Queue}  -> wl_surface#48.destroy()
+client: pos-app-DEBUG: 14:33:10.736: Input surface gone, recreating
+client: pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+client: Bail out! pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+server: phoc-layout-transaction-WARNING **: 14:33:10.173: Timeout (3000ms) expired with 1 configures pending
+
+## C-early
+client: [14:31:57.429551] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:31:57.438564] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(19)
+client: OSK bytes after ack and before focus: 29479 -> 29479
+client: [14:31:57.995640] {Default Queue} wl_callback#58.done(59514947)
+client: [14:31:58.080551] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layer-surface-DEBUG: 14:31:58.081: layer-surface ack'ed serial 19
+
+## C-early2
+client: [14:33:07.250454] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:33:07.259428] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(19)
+client: OSK bytes after ack and before focus: 30164 -> 30164
+client: [14:33:07.816589] {Default Queue} wl_callback#58.done(59584769)
+client: [14:33:07.886530] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layer-surface-DEBUG: 14:33:07.887: layer-surface ack'ed serial 19
+
+## C-frontcross
+client: pos-app-DEBUG: 14:31:55.055: Wayland not yet ready, skipping input surface creation
+client: pos-app-DEBUG: 14:31:55.056: Creating new input surface
+client: [14:31:57.469423] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+client: [14:32:01.624518] {Default Queue} zwlr_layer_surface_v1#52.closed()
+client: phosh-layer-surface-DEBUG: 14:32:01.624: Destroying layer surface 'osk'
+client: [14:32:01.625597] {Default Queue}  -> wl_surface#48.destroy()
+client: pos-app-DEBUG: 14:32:01.671: Input surface gone, recreating
+client: pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+client: Bail out! pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+server: phoc-layer-surface-DEBUG: 14:31:58.128: layer-surface ack'ed serial 19
+
+## C-frontcross2
+client: pos-app-DEBUG: 14:33:05.123: Wayland not yet ready, skipping input surface creation
+client: pos-app-DEBUG: 14:33:05.129: Creating new input surface
+client: [14:33:07.361203] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+client: [14:33:11.538129] {Default Queue} zwlr_layer_surface_v1#52.closed()
+client: phosh-layer-surface-DEBUG: 14:33:11.538: Destroying layer surface 'osk'
+client: [14:33:11.538809] {Default Queue}  -> wl_surface#48.destroy()
+client: pos-app-DEBUG: 14:33:11.582: Input surface gone, recreating
+client: pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+client: Bail out! pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+server: phoc-layer-surface-DEBUG: 14:33:08.065: layer-surface ack'ed serial 17
+
+## C-late
+client: [14:31:57.299778] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:31:57.310323] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(17)
+client: OSK bytes after ack and before focus: 29479 -> 29479
+client: [14:32:00.834999] {Default Queue} wl_callback#58.done(59517792)
+client: [14:32:00.936224] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layout-transaction-WARNING **: 14:32:00.304: Timeout (3000ms) expired with 1 configures pending
+server: phoc-layer-surface-DEBUG: 14:32:00.936: layer-surface ack'ed serial 17
+server: phoc-layout-transaction-CRITICAL **: 14:32:00.936: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+
+## C-late2
+client: [14:33:07.442845] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+client: [14:33:07.451767] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(19)
+client: OSK bytes after ack and before focus: 30164 -> 30164
+client: [14:33:10.998386] {Default Queue} wl_callback#58.done(59587956)
+client: [14:33:11.098865] {Default Queue}  -> wl_surface#48.commit()
+server: phoc-layout-transaction-WARNING **: 14:33:10.447: Timeout (3000ms) expired with 1 configures pending
+server: phoc-layer-surface-DEBUG: 14:33:11.099: layer-surface ack'ed serial 19
+server: phoc-layout-transaction-CRITICAL **: 14:33:11.099: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+

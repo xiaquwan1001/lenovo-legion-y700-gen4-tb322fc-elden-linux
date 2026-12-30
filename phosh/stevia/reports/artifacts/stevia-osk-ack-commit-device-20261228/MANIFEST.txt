@@ -1,0 +1,72 @@
+D · stevia state-only-commit OSK 补丁上机验证 — 证据清单（t-20261226-e5bb4c，2026-12-28）
+
+设备：TB322FC / root@192.168.7.1（device-ctl who：在线 Linux，active 槽 _b；kernel
+      7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb；boot_id d7658960-3b5c-4985-b248-4c4c5b516419）
+被测件：/usr/bin/phosh-osk-stevia <- phosh-osk-stevia.ack-commit-0079e03
+        sha256 1c22a5058161ee72770d5f89e6dd729a152539d95fd874a598dd3825a7d5a1bb（2 313 456 B）
+测前/测后在役件：sha256 13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909（992 640 B）
+设备备份路径：/root/bak-stevia-pre-osk-ack-20261228（sha 13b74d18…，测后保留）
+时间窗：2026-12-28 18:36:29 – 18:46:18 +08:00
+
+归档口径：本目录只放 .txt/.png/.sh（.gitignore:188-210）。完整原始件（未入库，均在 device/out/t-20261226-e5bb4c/）：
+  data/e2-trace/stevia-wayland-debug.log    75 375 B  sha256 108d12d73b7cc750e29300830b37c0e9452cbe718c96b4256a9651d98856c445
+  data/e3-trace11/stevia-wayland-debug.log 102 955 B  sha256 848cc9a73870b411e04f94eba6671f3d71259d391415f46b4d9e577d3599904c
+  backup/phosh-osk-stevia.pre-13b74d18       992 640 B  sha256 13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+
+---- 目录说明 ----
+logs/   状态快照（pre-state/pre2-awake/post-deploy/post-e1/post-e3/rollback/restore/final-state）、
+        backup/deploy/probe-on/probe-off、screen-teardown、boot-phoc-counters.txt（本 boot 全部 Timeout/assertion 行）
+data/   e0-insvc（测前在役件 11 转对照）、e1-patched（补丁件 11 转）、e2-trace（补丁件 7 转 + 追踪）、
+        e3-trace11（补丁件 11 转 + 追踪，6/6 二次 configure ack+commit）
+screens/ 00 as-found(唤醒后) / 01 pre-foot-normal / 02 patched-normal / 03 patched-270 / 04 patched-90 / 05 probe-on-normal
+scripts/ run.sh、ack-*.sh（设备侧 POSIX sh，整文件 put /tmp 再 sh）、analyze_ack.py.txt（归档改名）
+restore/screen-teardown.txt（fixture-screen-teardown.sh 输出，screen_teardown=PASS）
+
+---- 本目录文件 sha256 ----
+2040e277ba033ddd62fa67cc6b3cab094f6902cd262f01cfe35c6034b6204277  data/e0-insvc/journal.txt
+b8b33114b5e0388e2240461e03815d1e6e800ab1fc4fdc00affb7e98afd1e485  data/e0-insvc/seq.txt
+b2cbb6a1272a9f0a68cdb3f3209951d99c36734fbd80569ceeaf4ce0ce4dac86  data/e1-patched/journal.txt
+3f4e63c7b64398dda9d6544a415da8e2bd724a40dc9a8a24b13fa37930b42f7f  data/e1-patched/seq.txt
+67418c292035141324572d676f288caa7964a22d8ec0a3fba3aaa5c8f50448c9  data/e2-trace/attribution.txt
+cd8cf19aee38f52b8fd43286dfd838dbaad33a68f3df5c6635321233f947368f  data/e2-trace/journal.txt
+b218fbe586029bbbc92780db9f07058b87bf85808bc80c43845334b16772b36a  data/e2-trace/seq.txt
+f098daa70fee3aea9fb5857449731f83f0ef89183272f6b1d4801f14458c1c1e  data/e2-trace/wayland-trace-excerpt.txt
+0126895427216b1607bce0284b4b3af020a280ccadfc1830006ea935b2492299  data/e3-trace11/attribution.txt
+2e7685129e8d92e6e1551ab809fe5f10988685d001a4a854652e1ed0cb266a8a  data/e3-trace11/configured-osk.txt
+09407ed8b7d1cd05d179b02fc4c06c448dec51b6ddfc9bd0a61cf4b1d0ac7be6  data/e3-trace11/journal.txt
+c1f05914fb93ad8b16553d0731da9dc226528490086b214bacf0fc56790f60ce  data/e3-trace11/seq.txt
+4a418c076fb930ae056c98c80c0c526112bca2f06f84246fb7417d29d3fa566b  data/e3-trace11/wayland-trace-excerpt.txt
+97442ce52f1ff2066661280b7b4937686e9a81a19cb89fb21f76edb1d729b1fc  logs/backup.txt
+866c845b372c01650a78b8d84e4f375a937098e62b32f939e6c56beb2b41cb1c  logs/boot-phoc-counters.txt
+f17c394065c21b2e23d285ab78e114c53dbcdf8aa86f22e6b7e0e2f19a81fb08  logs/deploy.txt
+17bb4708c66ee347c4030adce3be45d050cab38029d12c6459c99c5524687c3e  logs/final-state.txt
+cf03ef0947f2917ede905ed25177a3a8cf76eb87c4818bcb25d1c62c947d6b5c  logs/post-deploy.txt
+25f49d7943577ad6e8521d19bd467f831925b1b451fbe949c9d93a7c88e4b286  logs/post-e1.txt
+7a6c6d0c54d01e0fefce04ea551f421d58dc9eb8145492225eda07579602b9a9  logs/post-e3.txt
+951674f477b9af1f2cb98464ccd3f6d9ecbffd59cb8cf2ade3e4f2b62fbe66b0  logs/pre-state.txt
+9a2d6aed3d35a8a04e15b4aca27f2b20d38023227a927febe4e7f5489b3caa0c  logs/pre2-awake.txt
+b38e604cfa8b937c96d52ca084c2af0dd6b4ea165d0a06cbfb7b8cd8a5d8b502  logs/probe-off.txt
+196cf760b72fc3d8b0af7b09360b20492dba04d8183a98d273b43a9d49f25941  logs/probe-on.txt
+bd95912eee968865747e97b918dee71c2b86b9c6df85a3aff82bd587eb2529cd  logs/restore.txt
+29b26657fe78522adefd5d9c9a4e9025fafa366164671df631691680ee75b691  logs/rollback.txt
+680fc06fbc87738a9421dea5cbb4bacb419665c4179f944a465320648abf6093  logs/run.log
+0f011d52bb6b24a7d14090c4cdfc5fda42eb877f4b48f39d0fa0430b95a962ea  logs/screen-teardown.txt
+59844260c3e9f7fcdff1ced98fac9aa0c1128b0522f121651beadf763cf355e1  logs/seq-e2-trace.txt
+1a71e4314be188095ce12019366f63ead50136a4aee21eac9ad91b69ad7ba381  logs/seq-e3-trace11.txt
+eefe4783bf90f02bf0e8f1b0ab6f2355736101e134e2d34d65b2fe5b41ba9eeb  restore/screen-teardown.txt
+780f2816ab12d7ef7fbae2b50d121c17298a37c4c4905e17ca80425b8fa2b1e9  screens/00-asfound-awake.png
+2ef1490b22c070e652970f0f05f10affa54a9f6bcd37e485a8f01a26f11356fd  screens/01-pre-foot-normal.png
+797d17b0a94d9ab8398cd60f9d414a746449f4e185d306088a27359ac3836741  screens/02-patched-normal-osk.png
+4a977948995aba979d187d74c4f8f071ef9f9a1f17cfadf8c056caa7334ba00c  screens/03-patched-270-osk.png
+dbb85f427010daa0757960603153bf7fb2df24bd30aaedd2c9c1716bbae147c7  screens/04-patched-90-osk.png
+7566aa39da14687cea5fad35eede98ca35c7edbaec26feb6f05689c5b9e432e5  screens/05-probe-on-normal.png
+2e1640b5c761fb4570f90c54b81fdef3223f35bbcedb1276676e70521546c07b  scripts/ack-deploy.sh
+3361f84eef5497326377ac9b21e38d292e87f8c1e0cee354a553de5e4d4ef32f  scripts/ack-foot-open.sh
+c7884f868f23be39831e8be1d666c7a2ffe332258c6b3b974185950d1ebab257  scripts/ack-probe-off.sh
+666b4e72cc85aabc1d389c0b756bae3ee3ce39fc370298584b0bf1b019a120b7  scripts/ack-probe-on.sh
+483e5248ec7c7e102e5d99b14d9c5de930b773b3cb491f254c3eb97dc4380ee8  scripts/ack-restore.sh
+def0edc2d1894a0b400aaa0ae19f8b40e14aa5542d97673dd5a612f24a193719  scripts/ack-rollback.sh
+a8fa431294467ebc716a1cb6d09fb453a6e04db5466747e3152d9ca962d26ba9  scripts/ack-seq.sh
+2105edbb15baf3cd40b96f691d100fd61cb8c7b47b1f3eca624fa5c421c8e2f3  scripts/ack-state.sh
+dff571f411ce57114ab5b0b9a18ad60be237b759828e42e8be0b87b15f37f7fb  scripts/analyze_ack.py.txt
+a876f771dc3bfbb5636ec5872f20275651e63346909a061df26a838c949755e4  scripts/run.sh

@@ -13,6 +13,7 @@
 #   phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh --row 声音 --route keyboard   # 键盘路线：↓ 到该行 + Enter
 #   phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh --row-y 771                   # 直接给 grim 像素行（指针路线兜底）
 #   phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh --list-rows                   # 只打印行名顺序（离线，不连设备）
+#   phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh --build-only --out DIR        # 仅主机交叉编译，不获取设备锁
 #
 # 输出：stdout = `KEY=VALUE` 行（page_switch=ok|fail / page_mae=… / bands=… / shots=…）；
 #       退出码 0 = 切页成功，1 = 失败，2 = 用法错，3 = 前置条件不满足或无法判定。
@@ -22,8 +23,8 @@
 #   * 合成器能出帧且**屏幕未 dim**（侧栏行底色 46,46,50 / 选中 67,67,71；dim 时 40/62，
 #     §wake 先注入输入叫醒再复核）。
 #
-# 副作用：会真的切 cc 的设置页（不改任何设置值）；在设备 /tmp 现编一个 uinput 指针小工具
-# （源码内嵌，用后即弃）；不动 gsettings / 服务 / 包。
+# 副作用：会真的切 cc 的设置页（不改任何设置值）。宿主用 aarch64-linux-musl 交叉编译指针工具，
+# 经 device-ctl put 校验并放到设备 /tmp 独立目录，用后清理；不动 gsettings / 服务 / 包。
 #
 # 行序口径：cc 48.4 + zh_CN 主视图侧栏从上到下的 ROWS（不含分隔线）。行**中心不做静态表**——
 # 脚本先点一行拿到列表键盘焦点、用 Up×30 把侧栏滚到顶，再把指针 20 px 一档扫过侧栏，
@@ -34,7 +35,6 @@ cd "$ROOT" || exit 2
 # shellcheck source=/dev/null
 . "$ROOT/device/scripts/lib-ssh.sh"
 
-TAB=${TAB:-root@192.168.7.1}
 DEV_TIMEOUT=${DEV_TIMEOUT:-400}
 LOCK_WAIT=${LOCK_WAIT:-900}
 OUT_ROOT=${OUT_ROOT:-$ROOT/device/out/gtk4-row-probe}
@@ -46,6 +46,7 @@ ROW_NAME=""
 ROW_Y=""
 REPEAT=1
 LIST_ROWS=0
+BUILD_ONLY=0
 OUTDIR=""
 
 # 行名顺序 = cc 48.4 + zh_CN 侧栏从上到下（键盘路线按这个顺序数 ↓ 次数）
@@ -60,6 +61,7 @@ while [ $# -gt 0 ]; do
 	--route) ROUTE=${2:?--route needs a value}; shift ;;
 	--repeat) REPEAT=${2:?--repeat needs a value}; shift ;;
 	--list-rows) LIST_ROWS=1 ;;
+	--build-only) BUILD_ONLY=1 ;;
 	--out) OUTDIR=${2:?--out needs a value}; shift ;;
 	-h | --help) usage; exit 0 ;;
 	*) echo "gtk4-row-probe: 未知参数 $1" >&2; exit 2 ;;
@@ -77,7 +79,7 @@ if [ "$LIST_ROWS" = 1 ]; then
 fi
 
 case "$ROUTE" in pointer | keyboard) ;; *) echo "gtk4-row-probe: --route 只支持 pointer|keyboard" >&2; exit 2 ;; esac
-case "$REPEAT" in '' | *[!0-9]*) echo "gtk4-row-probe: --repeat 必须是正整数" >&2; exit 2 ;; esac
+case "$REPEAT" in '' | 0* | *[!0-9]*) echo "gtk4-row-probe: --repeat 必须是正整数" >&2; exit 2 ;; esac
 
 ROW_INDEX=""
 if [ -n "$ROW_NAME" ]; then
@@ -98,7 +100,7 @@ if [ -z "$ROW_INDEX" ] && [ "$ROUTE" = keyboard ]; then
 	echo "gtk4-row-probe: 键盘路线必须给 --row NAME（要知道 ↓ 几次）" >&2
 	exit 2
 fi
-if [ -z "$ROW_INDEX" ] && [ -z "$ROW_Y" ]; then
+if [ "$BUILD_ONLY" = 0 ] && [ -z "$ROW_INDEX" ] && [ -z "$ROW_Y" ]; then
 	echo "gtk4-row-probe: 需要 --row NAME 或 --row-y PX" >&2
 	exit 2
 fi
@@ -120,16 +122,14 @@ if [ -z "${PRIME_INDEX+x}" ]; then
 	esac
 fi
 ROW_Y=${ROW_Y:--}
+[[ $DEV_UID =~ ^[1-9][0-9]*$ && $PRIME_INDEX =~ ^[0-9]*$ ]] || exit 2
 
 OUTDIR=${OUTDIR:-$OUT_ROOT/$(date +%Y%m%d-%H%M%S)}
 mkdir -p "$OUTDIR" || exit 2
 
-# --------------------------------------------------------------------------- device payload
-DEV_SH=/tmp/gtk4-row-probe-dev.sh
-DEV_C=/tmp/gtk4-row-uiclick.c
-DEV_BIN=/tmp/gtk4-row-uiclick
-
-cat >"$OUTDIR/uiclick.c" <<'EOC'
+# Build on the host before acquiring any lock. Never reuse a stale executable.
+MUSL_CC="$HOME/toolchains/aarch64-linux-musl-cross/bin/aarch64-linux-musl-gcc"
+cat >"$OUTDIR/uiclick.c" <<'EOC' || exit 6
 /* gtk4-row-uiclick: 最小 uinput 指针，只发一次 BTN_LEFT press/release。
  * 为什么不用 ydotool click：本机 ydotool 1.0.4 的 click 不发任何 POINTER_BUTTON 事件
  * （libinput debug-events 实测），rc 仍是 0 ⇒ 静默假阴性。 */
@@ -163,8 +163,15 @@ int main(void) {
 	return 0;
 }
 EOC
+"$MUSL_CC" -O2 -static -no-pie -Wall -Wextra -Werror -o "$OUTDIR/uiclick" "$OUTDIR/uiclick.c" || exit 6
+LC_ALL=C readelf -hW "$OUTDIR/uiclick" | grep -E 'Machine: +AArch64$' >/dev/null || exit 6
+headers=$(LC_ALL=C readelf -lW "$OUTDIR/uiclick") || exit 6
+[[ $headers != *INTERP* && $headers != *DYNAMIC* ]] || exit 6
+sha256sum "$OUTDIR/uiclick" >"$OUTDIR/uiclick.sha256" || exit 6
 
-cat >"$OUTDIR/dev.sh" <<'EOS'
+# The script and executable are root-owned; only the per-run shots directory
+# is writable by the graphical session.
+cat >"$OUTDIR/dev.sh" <<'EOS' || exit 6
 #!/bin/sh
 # 设备侧：gtk4-row-probe-dev.sh ROUTE ROW_INDEX ROW_Y TAG PREFIX
 # 打印 KEY=VALUE；0=执行完（切页与否由宿主按像素判）1=定位失败 3=前置条件不满足
@@ -174,7 +181,8 @@ AU="setpriv --reuid=@UID@ --regid=@UID@ --init-groups env HOME=/run/user/@UID@ \
 XDG_RUNTIME_DIR=/run/user/@UID@ WAYLAND_DISPLAY=wayland-0 \
 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/@UID@/bus \
 YDOTOOL_SOCKET=/run/user/@UID@/.ydotool_socket"
-BIN=@BIN@
+BIN="${0%/*}/uiclick"
+SHOTS="${0%/*}/shots"
 shot() { _t=0; while [ $_t -lt 10 ]; do if $AU grim "$1" 2>/dev/null && [ -s "$1" ]; then return 0; fi; $AU ydotool mousemove -- 6 6 2>/dev/null; _t=$((_t+1)); sleep 1; done; return 1; }
 keyonce() { timeout 6 $AU wtype -k "$1" 2>/dev/null; }
 col() { convert "$1" -format "%[pixel:p{600,$2}]" info: ; }
@@ -191,8 +199,8 @@ $AU wlrctl toplevel list 2>/dev/null | grep -q "org.gnome.Settings" || { echo "p
 w=0
 while [ $w -lt 6 ]; do
 	$AU ydotool mousemove -- 6 6 2>/dev/null; sleep 1.0
-	shot /tmp/gtk4-row-wake.png || { echo "preflight=fail:no_frame"; exit 3; }
-	c1=$(col /tmp/gtk4-row-wake.png 630); c2=$(col /tmp/gtk4-row-wake.png 1503)
+	shot "$SHOTS/wake.png" || { echo "preflight=fail:no_frame"; exit 3; }
+	c1=$(col "$SHOTS/wake.png" 630); c2=$(col "$SHOTS/wake.png" 1503)
 	if isbright "$c1" && isbright "$c2"; then break; fi
 	w=$((w+1))
 done
@@ -221,8 +229,8 @@ scan_rows() {
 	ROW_CENTERS=""; ROW_K=""; k=0
 	while [ $k -lt 34 ]; do
 		keep_awake
-		shot /tmp/gtk4-row-sv.png || return 1
-		hy=$(grid_hover_y /tmp/gtk4-row-sv.png)
+		shot "$SHOTS/sv.png" || return 1
+		hy=$(grid_hover_y "$SHOTS/sv.png")
 		if [ -n "$hy" ]; then
 			dup=0
 			for c in $ROW_CENTERS; do
@@ -277,10 +285,10 @@ keyboard)
 	nth_row 0 "$ROW_CENTERS" "$ROW_K" || { echo "focus=fail:no_row"; exit 3; }
 	goto_row "$TK_ROW"
 	keep_awake
-	shot /tmp/gtk4-row-sv.png || exit 3
-	[ -n "$(grid_hover_y /tmp/gtk4-row-sv.png)" ] || { echo "focus=fail:no_hover"; exit 3; }
+	shot "$SHOTS/sv.png" || exit 3
+	[ -n "$(grid_hover_y "$SHOTS/sv.png")" ] || { echo "focus=fail:no_hover"; exit 3; }
 	echo "focus_row_y=$TY_ROW focus_k=$TK_ROW"
-	$AU $BIN >/dev/null 2>&1
+	$AU "$BIN" >/dev/null 2>&1 || exit 1
 	sleep 1.2
 	i=0; while [ $i -lt 30 ]; do keyonce Up; i=$((i+1)); done
 	sleep 0.8
@@ -289,7 +297,7 @@ keyboard)
 	keep_awake
 	shot "$PRE-focus.png" || exit 1
 	echo "keyboard_index=$IDX servo_steps=0"
-	keyonce Return
+	keyonce Return || exit 1
 	;;
 pointer)
 	if [ "$TY" != "-" ]; then
@@ -304,8 +312,8 @@ pointer)
 	corr=0; hy=""
 	while [ $corr -lt 40 ]; do
 		keep_awake
-		shot /tmp/gtk4-row-sv.png || exit 1
-		hy=$(grid_hover_y /tmp/gtk4-row-sv.png)
+		shot "$SHOTS/sv.png" || exit 1
+		hy=$(grid_hover_y "$SHOTS/sv.png")
 		if [ -z "$hy" ]; then
 			$AU ydotool mousemove -- 0 40 2>/dev/null; sleep 0.2; corr=$((corr+1)); continue
 		fi
@@ -322,8 +330,8 @@ pointer)
 	[ -n "$hy" ] || { echo "target=fail:no_hover"; exit 1; }
 	err=$((TY_ROW - hy)); [ "$err" -lt 0 ] && err=$((-err))
 	[ "$err" -le 80 ] || { echo "target=fail:wrong_row:want=$TY_ROW got=$hy"; exit 1; }
-	cp -f /tmp/gtk4-row-sv.png "$PRE-focus.png"
-	$AU $BIN >/dev/null 2>&1
+	cp -f "$SHOTS/sv.png" "$PRE-focus.png" || exit 1
+	$AU "$BIN" >/dev/null 2>&1 || exit 1
 	;;
 esac
 sleep 2.0
@@ -332,35 +340,47 @@ shot "$PRE-after.png" || exit 1
 exit 0
 EOS
 
-sed -i "s|@UID@|$DEV_UID|g; s|@BIN@|$DEV_BIN|g" "$OUTDIR/dev.sh"
-
-export TAB OUTDIR DEV_SH DEV_C DEV_BIN ROUTE ROW_INDEX ROW_Y REPEAT SSH_OPTS LOCK_WAIT DEV_TIMEOUT PRIME_INDEX CROP
+sed -i "s|@UID@|$DEV_UID|g" "$OUTDIR/dev.sh" || exit 6
+sh -n "$OUTDIR/dev.sh" || exit 6
+if [ "$BUILD_ONLY" = 1 ]; then
+	printf 'host_build=ok arch=AArch64 static=yes out=%s\n' "$OUTDIR"
+	exit 0
+fi
+export TAB OUTDIR ROUTE ROW_INDEX ROW_Y REPEAT LOCK_WAIT DEV_TIMEOUT PRIME_INDEX CROP DEV_UID
 
 INNER=$(cat <<'EI'
 set -u
 {
 	printf 'route=%s row_index=%s row_y=%s\n' "$ROUTE" "$ROW_INDEX" "$ROW_Y"
-	timeout -k 5 30 ssh $SSH_OPTS -n "$TAB" 'rm -f /tmp/gtk4-row-t*-focus.png /tmp/gtk4-row-t*-after.png' || exit 7
-	scp -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-		-o ConnectTimeout=8 "$OUTDIR/uiclick.c" "$TAB:$DEV_C" || exit 5
-	scp -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-		-o ConnectTimeout=8 "$OUTDIR/dev.sh" "$TAB:$DEV_SH" || exit 5
-	timeout -k 5 90 ssh $SSH_OPTS -n "$TAB" "gcc -O2 -o $DEV_BIN $DEV_C" || exit 6
+	ctl=device/scripts/device-ctl
+	remote=$("$ctl" ssh 'mktemp -d /tmp/gtk4-row.XXXXXXXXXX') || exit 7
+	[[ $remote =~ ^/tmp/gtk4-row[.][[:alnum:]]{10}$ ]] || exit 7
+	cleanup() {
+		local rc=$?
+		"$ctl" ssh "rm -rf -- $remote" || { (( rc )) || rc=7; }
+		exit "$rc"
+	}
+	trap 'cleanup >>"$OUTDIR/device.log" 2>>"$OUTDIR/device.err"' EXIT
+	trap 'exit 143' TERM HUP INT
+	DEV_SH=$remote/dev.sh
+	"$ctl" put "$OUTDIR/uiclick" "$remote/uiclick" --mode 755 || exit 5
+	"$ctl" put "$OUTDIR/dev.sh" "$DEV_SH" --mode 600 || exit 5
+	"$ctl" ssh "chmod 711 $remote && install -d -m 700 -o $DEV_UID $remote/shots" || exit 7
 	# 预热：先切到另一个行，保证基线页 ≠ 目标页（父代理修正②）
 	if [ -n "${PRIME_INDEX:-}" ]; then
-		timeout -k 5 "$DEV_TIMEOUT" ssh $SSH_OPTS -n "$TAB" \
-			"sh $DEV_SH $ROUTE $PRIME_INDEX - prime /tmp/gtk4-row-prime" >/dev/null 2>&1 || true
+		S_TIMEOUT="$DEV_TIMEOUT" "$ctl" ssh \
+			"sh $DEV_SH $ROUTE $PRIME_INDEX - prime $remote/shots/prime" >/dev/null || exit 3
 		printf 'prime_index=%s\n' "$PRIME_INDEX"
 	fi
 	rc_all=0
 	i=1
 	while [ "$i" -le "$REPEAT" ]; do
-		timeout -k 5 "$DEV_TIMEOUT" ssh $SSH_OPTS -n "$TAB" \
-			"sh $DEV_SH $ROUTE $ROW_INDEX $ROW_Y t$i /tmp/gtk4-row-t$i"
+		S_TIMEOUT="$DEV_TIMEOUT" "$ctl" ssh \
+			"sh $DEV_SH $ROUTE $ROW_INDEX $ROW_Y t$i $remote/shots/t$i"
 		rc=$?
 		printf 'run=%s dev_rc=%s\n' "$i" "$rc"
 		for f in focus after; do
-			timeout -k 5 90 scp -q $SSH_OPTS "$TAB:/tmp/gtk4-row-t$i-$f.png" "$OUTDIR/t$i-$f.png" 2>/dev/null || true
+			timeout -k 5 90 "$ctl" get "$remote/shots/t$i-$f.png" "$OUTDIR/t$i-$f.png" || exit 7
 		done
 		[ "$rc" = 0 ] || rc_all=$rc
 		i=$((i + 1))
@@ -392,6 +412,10 @@ PY
 }
 
 verdict=ok
+if [ "$lock_rc" != 0 ] || [ "$dev_rc" != 0 ]; then
+	printf 'page_switch=fail lock_rc=%s dev_rc=%s\n' "$lock_rc" "$dev_rc" >&2
+	exit 1
+fi
 i=1
 while [ "$i" -le "$REPEAT" ]; do
 	a=$OUTDIR/t$i-focus.png

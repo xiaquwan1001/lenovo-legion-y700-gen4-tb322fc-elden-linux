@@ -1,0 +1,39 @@
+2026-12-30T00:01:13Z
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot=89588704-a674-40ca-8118-36107828986a
+session=c1 uid=1001 socket=wayland-0 phoc=1545 phosh=1771 foot=2826
+libgtk-3-0t64:arm64	3.24.52-3
+libwayland-client0:arm64	1.26.0-1
+phoc	0.59.0-1
+phosh-osk-stevia	0.59.0-1
+13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /usr/bin/phosh-osk-stevia
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /usr/bin/phoc
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /proc/1545/exe
+8f6dc44b86c049c91811f8f21f3b8cff7ef2ef3d05c64e9bdb610f95bbb6a69e  /proc/1771/exe
+f1f874e8c0e86523f7f13a2400f76c578e078b5d86e50a3ac322ecae7ebf3caa  /usr/local/bin/uinput-touch
+ActiveState=active
+FragmentPath=/usr/lib/systemd/user/mobi.phosh.OSK.service
+DropInPaths=/home/xuqianhui1001/.config/systemd/user/mobi.phosh.OSK.service.d/override.conf
+MainPID=69649
+NRestarts=0
+ExecStart={ path=/usr/bin/phosh-osk-stevia ; argv[]=/usr/bin/phosh-osk-stevia --allow-replacement ; ignore_errors=no ; start_time=[Wed 2026-12-30 08:01:09 CST] ; stop_time=[n/a] ; pid=69649 ; code=(null) ; status=0/0 }
+exe=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909 dbus=u 69649 count=1
+rotation=true sources=[('xkb', 'us')] visible=b false
+dpms=On
+bl_power=0
+DSI-1 "(null) (null) (DSI-1)"
+  Physical size: 118x190 mm
+  Enabled: yes
+  Modes:
+    1904x3040 px, 165.000000 Hz (preferred, current)
+    1904x3040 px, 144.000000 Hz
+    1904x3040 px, 120.000000 Hz
+    1904x3040 px, 90.000000 Hz
+    1904x3040 px, 60.000000 Hz
+    1904x3040 px, 40.000000 Hz
+    1904x3040 px, 30.000000 Hz
+    1904x3040 px, 24.000000 Hz
+  Position: 0,0
+  Transform: 270
+  Scale: 3.199219
+  Adaptive Sync: disabled

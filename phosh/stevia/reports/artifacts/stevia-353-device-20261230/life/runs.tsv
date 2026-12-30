@@ -1,0 +1,9 @@
+run	arm	kind	trace	steps	pid	effective	timeouts	assertions	cpu_ns	duration_s	client_only_rc	configs	ack_to_commit_ge_3s	maps	commits	invalid	protocol	fallback	attach	full	typed
+A-keys1	A	keys1	1	8	74205	595x244	0	0	124064000	9.72	0	2	0	1	61	0	0	0	16	0	8
+A-keys2	A	keys2	1	8	84842	595x244	0	0	152400000	9.73	0	2	0	1	60	0	0	0	16	0	8
+A-life1	A	life1	1	4	72531	595x244	0	0	338020000	14.07	0	6	0	2	60	0	0	0	3	3	0
+A-life2	A	life2	1	4	83118	595x244	0	0	310648000	14.07	0	6	0	2	60	0	0	0	3	3	0
+C-keys1	C	keys1	1	8	77681	595x244	0	0	123655000	9.75	0	2	0	1	60	0	0	0	16	0	8
+C-keys2	C	keys2	1	8	81257	595x244	0	0	162960000	9.72	0	2	0	1	60	0	0	0	16	0	8
+C-life1	C	life1	1	4	75985	595x244	0	0	325639000	14.05	0	6	0	2	61	0	0	0	4	4	0
+C-life2	C	life2	1	4	79575	595x244	0	0	287078000	14.06	0	6	0	2	63	0	0	0	4	4	0

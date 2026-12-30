@@ -1,0 +1,22 @@
+[lock] acquired（1 pid=3302951）
+put: /tmp/phosh-osk-stevia.ack-commit-0079e03 sha=1c22a5058161ee72770d5f89e6dd729a152539d95fd874a598dd3825a7d5a1bb size=2313456
+[lock] acquired（1 pid=3303026）
+== backup
+backup_exists_keep
+bak_sha=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+bak_size=992640
+== staged verify
+staged_sha=1c22a5058161ee72770d5f89e6dd729a152539d95fd874a598dd3825a7d5a1bb
+staged_size=2313456
+staged_missing_libs=0
+== install
+installed_sha=1c22a5058161ee72770d5f89e6dd729a152539d95fd874a598dd3825a7d5a1bb
+installed_size=2313456
+== restart OSK unit
+osk_unit=active
+osk_pid=2724705
+osk_exe_sha=1c22a5058161ee72770d5f89e6dd729a152539d95fd874a598dd3825a7d5a1bb
+proc_stevia=1
+proc_stevia_pids=2724705,
+failed=0
+== end

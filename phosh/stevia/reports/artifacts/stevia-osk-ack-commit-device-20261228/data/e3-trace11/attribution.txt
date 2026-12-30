@@ -1,0 +1,99 @@
+layer_surface=zwlr_layer_surface_v1#55 wl_surface=wl_surface#50 events=166
+== rotation table (stevia osk layer surface) ==
+rot#0 normal->90 rc=0 start_utc=38606.099
+   configure  8345 950x244  t=38606.111137
+   ack_configure  8345  t=38606.111151
+   wl_surface.commit  t=38606.111155
+   attach buffer 3800x1072  t=38606.138454
+   wl_surface.commit  t=38606.138563
+   configure  8351 950x268  t=38606.145753
+   ack_configure  8351  t=38606.145763
+   wl_surface.commit  t=38606.145766
+   [first configure 8345] ack+state_only_commit delta=0.000004s
+   [secondary configure 8351] ack+state_only_commit delta=0.000003s
+
+rot#1 90->270 rc=0 start_utc=38609.619
+   -> no layer configure (logical size unchanged)
+
+rot#2 270->normal rc=0 start_utc=38613.138
+   configure  8359 595x268  t=38613.153469
+   ack_configure  8359  t=38613.153480
+   wl_surface.commit  t=38613.153483
+   attach buffer 2380x1072  t=38613.172273
+   wl_surface.commit  t=38613.172318
+   configure  8365 595x244  t=38613.182220
+   ack_configure  8365  t=38613.182229
+   wl_surface.commit  t=38613.182235
+   attach buffer 2380x976  t=38613.243377
+   wl_surface.commit  t=38613.243415
+   [first configure 8359] ack+state_only_commit delta=0.000003s
+   [secondary configure 8365] ack+state_only_commit delta=0.000006s
+
+rot#3 normal->90 rc=0 start_utc=38616.662
+   configure  8372 950x244  t=38616.670625
+   ack_configure  8372  t=38616.670644
+   wl_surface.commit  t=38616.670647
+   attach buffer 3800x1072  t=38616.696291
+   wl_surface.commit  t=38616.696348
+   configure  8378 950x268  t=38616.703630
+   ack_configure  8378  t=38616.703640
+   wl_surface.commit  t=38616.703643
+   [first configure 8372] ack+state_only_commit delta=0.000003s
+   [secondary configure 8378] ack+state_only_commit delta=0.000003s
+
+rot#4 90->normal rc=0 start_utc=38620.179
+   configure  8385 595x268  t=38620.185512
+   ack_configure  8385  t=38620.185554
+   wl_surface.commit  t=38620.185559
+   attach buffer 2380x1072  t=38620.205745
+   wl_surface.commit  t=38620.205798
+   configure  8391 595x244  t=38620.211607
+   ack_configure  8391  t=38620.211616
+   wl_surface.commit  t=38620.211619
+   attach buffer 2380x976  t=38620.269026
+   wl_surface.commit  t=38620.269066
+   [first configure 8385] ack+state_only_commit delta=0.000005s
+   [secondary configure 8391] ack+state_only_commit delta=0.000003s
+
+rot#5 normal->180 rc=0 start_utc=38623.695
+   -> no layer configure (logical size unchanged)
+
+rot#6 180->normal rc=0 start_utc=38627.208
+   -> no layer configure (logical size unchanged)
+
+rot#7 normal->270 rc=0 start_utc=38630.730
+   configure  8400 950x244  t=38630.743879
+   ack_configure  8400  t=38630.743895
+   wl_surface.commit  t=38630.743899
+   attach buffer 3800x1072  t=38630.769766
+   wl_surface.commit  t=38630.769842
+   configure  8406 950x268  t=38630.776227
+   ack_configure  8406  t=38630.776242
+   wl_surface.commit  t=38630.776245
+   [first configure 8400] ack+state_only_commit delta=0.000004s
+   [secondary configure 8406] ack+state_only_commit delta=0.000003s
+
+rot#8 270->90 rc=0 start_utc=38634.253
+   -> no layer configure (logical size unchanged)
+
+rot#9 90->180 rc=0 start_utc=38637.774
+   configure  8414 595x268  t=38637.792290
+   ack_configure  8414  t=38637.792368
+   wl_surface.commit  t=38637.792377
+   attach buffer 2380x1072  t=38637.805902
+   wl_surface.commit  t=38637.805933
+   configure  8420 595x244  t=38637.810898
+   ack_configure  8420  t=38637.810910
+   wl_surface.commit  t=38637.810913
+   attach buffer 2380x976  t=38637.855007
+   wl_surface.commit  t=38637.855037
+   [first configure 8414] ack+state_only_commit delta=0.000009s
+   [secondary configure 8420] ack+state_only_commit delta=0.000003s
+
+rot#10 180->normal rc=0 start_utc=38641.300
+   -> no layer configure (logical size unchanged)
+
+== secondary configures: 6/6 ack+commit ==
+== phoc journal (this window) ==
+
+summary_secondary=6/6

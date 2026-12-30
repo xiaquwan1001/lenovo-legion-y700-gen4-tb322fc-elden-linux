@@ -91,3 +91,18 @@
 | stock phoc 0.59 同现象 | **未上机** | 代码同构，推断存在；需 §3-4 实测 |
 | §2-1 state-only commit 是否消除且无副作用 | **未上机** | 需实测 + 查 GTK3 是否因提前 commit 出现错尺寸 buffer（guidog note 2914799） |
 | 上游是否有同类 issue/修法 | **未证实（离线）** | 未联网查 phosh/stevia 上游；外发归用户放行 |
+
+### §4 后续更新（2026-12-28 上机；`t-20261226-e5bb4c`）
+
+上表各行原文保留（当日未上机口径）；上机结果见
+`phosh/stevia/reports/stevia-osk-ack-commit-device-20261228.md` 与
+`phosh/stevia/reports/artifacts/stevia-osk-ack-commit-device-20261228/`（设备 boot_id `d7658960-…`，
+在役 phoc 仍 stock 0.59.0-1 `0f2b6bd8…`）：
+
+| 项 | 2026-12-28 状态 | 读数 |
+|---|---|---|
+| stevia 实际 ack 了 61 还是根本没 ack | **已实证（D2 E2 已闭环：两次都 ack 了）** | 本轮 trace 复现：每转首/次 configure 均 `ack_configure`（`zwlr_layer_surface_v1#55`） |
+| GTK3 在 configure 55 后窗口已长到 `(W_new,H_new)` | **已实证（§3-2 探针：`Configured osk` 成对出现）** | 补丁件 6 对 12 行（`950x244→950x268`、`595x268→595x244`）；在役 `13b74d18…` 该 debug 行仍 0 |
+| stock phoc 0.59 同现象 | **已实证（D2 E1，2026-12-26）**；本轮同 boot 对照再复现 `Timeout +3 / assertion +3` | 在役 stevia `13b74d18…` 11 转对照 E0：Δ+3/+3（18:39:07/18/32） |
+| §2-1 state-only commit 是否消除且无副作用 | **已实证：消除（`Timeout Δ0`、6/6 二次 configure ack+state-only commit）；持久/可见错尺寸 buffer 未见** | 补丁件 `1c22a505…5a1bb` 11 转：`Timeout 0`/`assertion 0`、`to` 计数不变；截图 4 张几何与测前一致；仅「27–60 ms 旧 buffer 瞬时帧是否被缩放」**未证实**（未录屏逐帧）。补丁见 `phosh/stevia/patches/stevia-osk-ack-commit-20261228/` |
+| 上游是否有同类 issue/修法 | **未证实（离线，未变）** | 本轮零外发 |

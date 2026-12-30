@@ -1,0 +1,158 @@
+12月 28 18:39:04.473070 elden runuser[2722937]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:04.474505 elden runuser[2722937]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:04.477514 elden runuser[2722942]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:04.478848 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:04.478857 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:04.478864 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:04.484308 elden runuser[2722942]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:04.493897 elden unknown: Droidloom SurfaceFlinger bridge disconnected: 
+12月 28 18:39:04.493959 elden unknown: receive SurfaceFlinger request: peer closed the protocol connection
+12月 28 18:39:04.494009 elden unknown: 
+12月 28 18:39:07.401088 elden systemd[1]: Starting elden-display-state.service - Sample display/power state to /var/lib/elden/display-state.tsv (overnight DPMS evidence)...
+12月 28 18:39:07.458943 elden systemd[1]: elden-display-state.service: Deactivated successfully.
+12月 28 18:39:07.459201 elden systemd[1]: Finished elden-display-state.service - Sample display/power state to /var/lib/elden/display-state.tsv (overnight DPMS evidence).
+12月 28 18:39:07.459884 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 19445.
+12月 28 18:39:07.460706 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+12月 28 18:39:07.479800 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+12月 28 18:39:07.480747 elden phoc[1536]: Timeout (3000ms) expired with 1 configures pending
+12月 28 18:39:07.483668 elden (elden-hapticd)[2723211]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+12月 28 18:39:07.483682 elden (elden-hapticd)[2723211]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+12月 28 18:39:07.484136 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+12月 28 18:39:07.484237 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+12月 28 18:39:07.990106 elden runuser[2723221]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:07.992198 elden runuser[2723221]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:07.997571 elden runuser[2723225]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:07.999548 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:07.999557 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:07.999563 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:08.002526 elden runuser[2723225]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:11.508177 elden runuser[2723312]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:11.509990 elden runuser[2723312]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:11.513791 elden runuser[2723316]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:11.515367 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:11.515378 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:11.515386 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:11.522433 elden runuser[2723316]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:11.529825 elden unknown: Droidloom SurfaceFlinger bridge disconnected: 
+12月 28 18:39:11.529878 elden unknown: receive SurfaceFlinger request: peer closed the protocol connection
+12月 28 18:39:11.529887 elden unknown: 
+12月 28 18:39:11.864425 elden phoc[1536]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 28 18:39:12.647085 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 19446.
+12月 28 18:39:12.648279 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+12月 28 18:39:12.691490 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+12月 28 18:39:12.695532 elden (elden-hapticd)[2723361]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+12月 28 18:39:12.695547 elden (elden-hapticd)[2723361]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+12月 28 18:39:12.696028 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+12月 28 18:39:12.696142 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+12月 28 18:39:15.028720 elden runuser[2723409]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:15.030820 elden runuser[2723409]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:15.035414 elden runuser[2723413]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:15.037045 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:15.037055 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:15.037060 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:15.039296 elden runuser[2723413]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:15.049823 elden unknown: Droidloom SurfaceFlinger bridge disconnected: 
+12月 28 18:39:15.049887 elden unknown: receive SurfaceFlinger request: peer closed the protocol connection
+12月 28 18:39:15.049901 elden unknown: 
+12月 28 18:39:15.141926 elden healthd: battery l=96 v=4416 t=24.3 h=2 st=2 c=-374000 fc=7059000 cc=253 chg=u
+12月 28 18:39:16.885875 elden healthd: battery l=96 v=4416 t=24.5 h=2 st=2 c=-357000 fc=7059000 cc=253 chg=u
+12月 28 18:39:17.897701 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 19447.
+12月 28 18:39:17.902682 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+12月 28 18:39:17.928825 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+12月 28 18:39:17.934022 elden (elden-hapticd)[2723500]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+12月 28 18:39:17.934046 elden (elden-hapticd)[2723500]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+12月 28 18:39:17.934788 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+12月 28 18:39:17.934997 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+12月 28 18:39:18.038343 elden phoc[1536]: Timeout (3000ms) expired with 1 configures pending
+12月 28 18:39:18.545066 elden runuser[2723523]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:18.549007 elden runuser[2723523]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:18.552831 elden runuser[2723527]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:18.554323 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:18.554332 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:18.554338 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:18.560247 elden runuser[2723527]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:18.569830 elden unknown: Droidloom SurfaceFlinger bridge disconnected: 
+12月 28 18:39:18.569895 elden unknown: receive SurfaceFlinger request: peer closed the protocol connection
+12月 28 18:39:18.569911 elden unknown: 
+12月 28 18:39:18.959568 elden phoc[1536]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 28 18:39:22.066116 elden runuser[2723611]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:22.068021 elden runuser[2723611]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:22.072111 elden runuser[2723615]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:22.073725 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:22.073734 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:22.073739 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:22.075216 elden runuser[2723615]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:23.148720 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 19448.
+12月 28 18:39:23.151863 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+12月 28 18:39:23.183788 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+12月 28 18:39:23.189879 elden (elden-hapticd)[2723652]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+12月 28 18:39:23.189894 elden (elden-hapticd)[2723652]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+12月 28 18:39:23.190482 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+12月 28 18:39:23.190590 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+12月 28 18:39:25.581922 elden runuser[2723704]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:25.583921 elden runuser[2723704]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:25.588623 elden runuser[2723709]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:25.590542 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:25.590554 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:25.590562 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:25.602577 elden runuser[2723709]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:28.398274 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 19449.
+12月 28 18:39:28.401652 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+12月 28 18:39:28.440645 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+12月 28 18:39:28.446770 elden (elden-hapticd)[2723784]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+12月 28 18:39:28.446789 elden (elden-hapticd)[2723784]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+12月 28 18:39:28.447406 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+12月 28 18:39:28.447521 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+12月 28 18:39:29.107854 elden runuser[2723802]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:29.109747 elden runuser[2723802]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:29.114107 elden runuser[2723807]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:29.115701 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:29.115711 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:29.115719 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:29.123440 elden runuser[2723807]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:29.137861 elden unknown: Droidloom SurfaceFlinger bridge disconnected: 
+12月 28 18:39:29.137906 elden unknown: receive SurfaceFlinger request: peer closed the protocol connection
+12月 28 18:39:29.137928 elden unknown: 
+12月 28 18:39:32.117808 elden phoc[1536]: Timeout (3000ms) expired with 1 configures pending
+12月 28 18:39:32.630182 elden runuser[2723905]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:32.632099 elden runuser[2723905]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:32.636489 elden runuser[2723909]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:32.638356 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:32.638366 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:32.638372 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:32.645121 elden runuser[2723909]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:33.647135 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 19450.
+12月 28 18:39:33.648559 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+12月 28 18:39:33.684049 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+12月 28 18:39:33.688914 elden (elden-hapticd)[2723937]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+12月 28 18:39:33.688934 elden (elden-hapticd)[2723937]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+12月 28 18:39:33.689617 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+12月 28 18:39:33.689774 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+12月 28 18:39:36.150977 elden runuser[2723989]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:36.152752 elden runuser[2723989]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:36.156826 elden runuser[2723994]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:36.158393 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:36.158403 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:36.158411 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:36.166357 elden runuser[2723994]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:36.173826 elden unknown: Droidloom SurfaceFlinger bridge disconnected: 
+12月 28 18:39:36.173883 elden unknown: receive SurfaceFlinger request: peer closed the protocol connection
+12月 28 18:39:36.173896 elden unknown: 
+12月 28 18:39:36.478799 elden phoc[1536]: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+12月 28 18:39:38.401256 elden systemd[1]: Starting elden-display-state.service - Sample display/power state to /var/lib/elden/display-state.tsv (overnight DPMS evidence)...
+12月 28 18:39:38.477276 elden systemd[1]: elden-display-state.service: Deactivated successfully.
+12月 28 18:39:38.477546 elden systemd[1]: Finished elden-display-state.service - Sample display/power state to /var/lib/elden/display-state.tsv (overnight DPMS evidence).
+12月 28 18:39:38.897889 elden systemd[1]: elden-hapticd.service: Scheduled restart job, restart counter is at 19451.
+12月 28 18:39:38.900829 elden systemd[1]: Starting elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE)...
+12月 28 18:39:38.931995 elden systemd[1]: Started elden-hapticd.service - Waydroid vibrator bridge (aw86927 FF_RUMBLE).
+12月 28 18:39:38.935846 elden (elden-hapticd)[2724130]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+12月 28 18:39:38.935861 elden (elden-hapticd)[2724130]: elden-hapticd.service: Failed at step EXEC spawning /usr/local/bin/elden-hapticd: No such file or directory
+12月 28 18:39:38.936245 elden systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+12月 28 18:39:38.936341 elden systemd[1]: elden-hapticd.service: Failed with result 'exit-code'.
+12月 28 18:39:39.672228 elden runuser[2724145]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:39.673923 elden runuser[2724145]: pam_unix(runuser:session): session closed for user xuqianhui1001
+12月 28 18:39:39.678249 elden runuser[2724149]: pam_unix(runuser:session): session opened for user xuqianhui1001(uid=1001) by root(uid=0)
+12月 28 18:39:39.679835 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:39.679843 elden phoc[1536]: Adjusting output scale from 3.200000 to 3.200000
+12月 28 18:39:39.679849 elden phoc[1536]: [backend/drm/drm.c:980] connector DSI-1: Modesetting with 1904x3040 @ 165.000 Hz
+12月 28 18:39:39.681321 elden runuser[2724149]: pam_unix(runuser:session): session closed for user xuqianhui1001

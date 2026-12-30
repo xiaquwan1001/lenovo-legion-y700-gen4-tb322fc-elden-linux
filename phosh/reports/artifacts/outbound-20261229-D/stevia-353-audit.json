@@ -1,0 +1,23 @@
+{
+  "commits": [
+    {
+      "id": "f91a0df0063883fe1d0ccd9f719870d5aec75895",
+      "has_signoff": true
+    }
+  ],
+  "pipelines": [
+    {
+      "id": 1175463,
+      "sha": "f91a0df0063883fe1d0ccd9f719870d5aec75895",
+      "status": "success",
+      "web_url": "https://gitlab.gnome.org/xuqianhui1001/stevia/-/pipelines/1175463"
+    },
+    {
+      "id": 1175461,
+      "sha": "f91a0df0063883fe1d0ccd9f719870d5aec75895",
+      "status": "success",
+      "web_url": "https://gitlab.gnome.org/xuqianhui1001/stevia/-/pipelines/1175461"
+    }
+  ],
+  "fetched_at": "2026-12-29T09:25:18.426642+00:00"
+}

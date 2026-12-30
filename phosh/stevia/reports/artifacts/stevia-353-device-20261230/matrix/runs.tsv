@@ -1,0 +1,11 @@
+run	arm	kind	trace	steps	pid	effective	timeouts	assertions	cpu_ns	duration_s	client_only_rc	configs	ack_to_commit_ge_3s	maps	commits	invalid	protocol	fallback	attach	full	typed
+A-base1	A	base1	0	11	42777	595x244	3	3	544218000	38.65	-	-	-	-	-	-	-	-	-	-	-
+A-base2	A	base2	0	11	51227	595x244	3	3	551825000	38.65	-	-	-	-	-	-	-	-	-	-	-
+A-fast	A	fast	1	11	65235	595x244	2	2	518229000	16.69	1	14	0	1	44	0	0	0	9	9	0
+A-forward	A	forward	1	11	54012	595x244	3	3	549113000	38.66	1	14	0	1	44	0	0	0	9	9	0
+A-reverse	A	reverse	1	11	62350	595x244	3	3	514782000	38.65	1	14	0	1	44	0	0	0	9	9	0
+C-base1	C	base1	0	11	45566	595x244	0	0	560859000	38.68	-	-	-	-	-	-	-	-	-	-	-
+C-base2	C	base2	0	11	48437	595x244	0	0	553046000	38.65	-	-	-	-	-	-	-	-	-	-	-
+C-fast	C	fast	1	11	67421	595x244	0	0	528181000	16.65	0	14	0	1	48	0	0	0	12	12	0
+C-forward	C	forward	1	11	56782	595x244	0	0	573386000	38.63	0	14	0	1	47	0	0	0	12	12	0
+C-reverse	C	reverse	1	11	59549	595x244	0	0	586981000	38.65	0	14	0	1	48	0	0	0	12	12	0

@@ -1,0 +1,15 @@
+[lock] acquired（1 pid=3323742）
+== foot pids before: 2600,2722025,
+killing foot pid=2722025 cmd=foot --working-directory=/tmp 
+== foot pids after: 2600,
+== transform back to 270
+transform=270,
+toplevels=org.gnome.Console: xuqianhui1001@elden: ~|
+== cleanup device /tmp scratch
+tmp_leftover=
+== dropin dir
+总计 12
+drwxrwxr-x 2 xuqianhui1001 xuqianhui1001 4096 12月28日 18:44 .
+drwxr-xr-x 6 xuqianhui1001 xuqianhui1001 4096 12月25日 09:34 ..
+-rw-rw-r-- 1 xuqianhui1001 xuqianhui1001  251 12月25日 02:36 override.conf
+== end

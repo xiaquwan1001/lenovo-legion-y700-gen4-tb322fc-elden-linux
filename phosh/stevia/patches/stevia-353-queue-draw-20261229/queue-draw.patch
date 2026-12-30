@@ -1,0 +1,11 @@
+diff --git a/src/contrib/layersurface.c b/src/contrib/layersurface.c
+--- a/src/contrib/layersurface.c
++++ b/src/contrib/layersurface.c
+@@ -86,6 +86,7 @@ layer_surface_configure (void                         *data,
+   priv = phosh_layer_surface_get_instance_private (self);
+   gtk_window_resize (GTK_WINDOW (self), width, height);
+   zwlr_layer_surface_v1_ack_configure (surface, serial);
++  gtk_widget_queue_draw (GTK_WIDGET (self));
+ 
+   if (priv->configured_height != height) {
+     priv->configured_height = height;

@@ -1,0 +1,1418 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-29T07:47:41Z",
+ "forge": "gitlab",
+ "backend": "glab api issues+merge_requests state=all search",
+ "repo": "World/Phosh/phosh",
+ "keywords": [
+  "ack_configure",
+  "configure commit",
+  "layersurface",
+  "layer surface",
+  "transaction timeout",
+  "commit after ack",
+  "3000ms timeout"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 1155,
+   "title": "Startup notification not working with Calls",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-12-09T10:20:43.282Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1155",
+   "_kw": [
+    "configure commit",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1050,
+   "title": "Commits buffers that aren't divisible by the integer scale factor",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-10-15T14:49:56.973Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1050",
+   "_kw": [
+    "configure commit"
+   ]
+  },
+  {
+   "number": 244,
+   "title": "Screen won't turn on after 3hrs+ of blanked and idle charging while powered on",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-01-18T04:11:27.870Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/244",
+   "_kw": [
+    "configure commit"
+   ]
+  },
+  {
+   "number": 176,
+   "title": "GtkEntry on a LayerSurface doesn't activate input-method",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-09-10T08:14:33.147Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/176",
+   "_kw": [
+    "layersurface"
+   ]
+  },
+  {
+   "number": 151,
+   "title": "Layersurface issue with popovers and touch (probably compositor+gtk)",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-08-15T16:00:37.237Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/151",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 89,
+   "title": "Embed Favorites into the HomeBar LayerSurface instead of a popup",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-09-26T09:37:36.826Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/89",
+   "_kw": [
+    "layersurface"
+   ]
+  },
+  {
+   "number": 1908,
+   "title": "layersurface: Shorten property names",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2026-06-24T07:58:25.539Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1908",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1637,
+   "title": "layersurface: Split out private header",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-02-06T08:27:21.386Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1637",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1192,
+   "title": "layersurface: Make sure we destroy the layer surface before the wl_surface",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2023-01-29T09:34:42.578Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1192",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 813,
+   "title": "layersurface: avoid redundant assignment",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2021-05-13T09:48:02.049Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/813",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 542,
+   "title": "PhoshHome: Use PhoshLayerSurface signals and props to handle resizing",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2020-06-29T07:48:43.266Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/542",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 427,
+   "title": "Further notification refactor",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2020-02-25T17:32:22.556Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/427",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 362,
+   "title": "layersurface: remove phosh-wayland include",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2019-10-18T07:30:26.145Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/362",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 258,
+   "title": "PhoshLayerSurface: Destroy layer surface on unmap",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2019-07-29T08:38:41.959Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/258",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 254,
+   "title": "layersurface: Use phosh_wayland_get_default() everywhere",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2019-07-15T22:16:33.900Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/254",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 210,
+   "title": "PhoshLayerShell: Don't realize layer shell's right away",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2019-06-21T10:04:00.586Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/210",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 89,
+   "title": "Preface all LayerSurface namespaces with \"phosh\"",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2018-07-20T08:55:09.553Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/89",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 87,
+   "title": "Turn panel into a PhoshLayerSurface instead of open coding it",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2019-06-06T09:54:22.516Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/87",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 71,
+   "title": "Move backgound to PhoshLayerSurface",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2018-07-05T12:53:13.847Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/71",
+   "_kw": [
+    "layersurface",
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1256,
+   "title": "Phosh lock screen dismisses and freezes input randomly on startup",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2026-04-13T20:02:44.188Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1256",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1220,
+   "title": "crash with SIGSEGV, when taking screenshot",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-03-30T21:01:24.658Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1220",
+   "_kw": [
+    "layer surface",
+    "3000ms timeout"
+   ]
+  },
+  {
+   "number": 1214,
+   "title": "autorotation does not work reliably after resuming from suspend",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-03-25T09:25:13.260Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1214",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1207,
+   "title": "During an incomming call there is no callui on lockscreen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-02-27T10:33:31.440Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1207",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1203,
+   "title": "phosh does not remember scaling settings",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-02-18T07:37:58.416Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1203",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1195,
+   "title": "overview: Magnifier bubble not hidden on drag down",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2025-02-06T09:08:21.987Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1195",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1182,
+   "title": "network-auth-agent: Add support for old style VPN plugins (without supports-external-ui-mode)",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2025-01-20T22:52:32.311Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1182",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1177,
+   "title": "PinePhone: When switching to application switcher previous application is shown in the background shortly",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-02-07T21:13:02.346Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1177",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1171,
+   "title": "Crash when going from scale 2.75 to 1.25",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-01-14T09:14:25.732Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1171",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1161,
+   "title": "bb59fc9ce causes phoc assertions in `phoc_output_get_layer_surfaces_for_layer`",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-01-16T16:39:23.834Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1161",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1069,
+   "title": "Phosh crash when connecting to monitor over HDMI through docking bar",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-06-09T07:33:41.680Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1069",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1013,
+   "title": "Bluetooth Play/Pause wakes the device screen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-09-14T05:01:24.410Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1013",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 983,
+   "title": "Failure to acknowledge an 'Automatic suspend' notification should not trigger 'message-missed-notification'",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-09-02T20:24:45.477Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/983",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 977,
+   "title": "\"Dim Screen\" should be relative to current brightness",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-08-12T09:19:45.693Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/977",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 976,
+   "title": "\"Automatic Screen Lock\" preferences ignored",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-08-12T00:16:05.244Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/976",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 955,
+   "title": "Emergency contacts plugin config: Add Emergency Contact doesn't return to previous screen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-06-20T08:28:35.621Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/955",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 929,
+   "title": "phosh `0.26.0-2` crashing on mobian",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-05-10T12:42:58.024Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/929",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 924,
+   "title": "Sometimes swipe from the bottom doesn't work after rotation",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2025-03-08T23:28:40.830Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/924",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 923,
+   "title": "Unable to take window screenshot with gnome-screenshot",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2023-05-18T19:39:57.176Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/923",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 890,
+   "title": "Sometimes template call ui with 'Nameplaceholder' is shown on lockscreen without ongoing call",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-07-04T14:00:24.749Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/890",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 885,
+   "title": "Touch events are not handled correctly after tapping on ticket box on lockscreen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-06-15T06:32:34.705Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/885",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 879,
+   "title": "Plugins on lockscreen don't use extra available space if display scale factor is less that 200%",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-01-30T16:57:40.129Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/879",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 875,
+   "title": "Nightlight mode isn't working anymore on PinePhone",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-11-22T10:19:32.752Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/875",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 849,
+   "title": "No close button for dialogs/popup windows",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-10-01T15:18:09.399Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/849",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 838,
+   "title": "Unresponsive locking screen after successfull unlock",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-04-11T10:25:55.884Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/838",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 831,
+   "title": "Signal level and technology are shown for non-registered SIM",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2024-11-10T11:30:14.306Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/831",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 802,
+   "title": "Can't swipe up to close top menu in horizonal orientation, when there are some active notifications",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-02-27T17:55:43.145Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/802",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 796,
+   "title": "Lockscreen keypad occassionally not shown in 0.20.0~beta2-1",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-06-30T22:19:32.858Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/796",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 764,
+   "title": "top-bar: Lower top bar for fullscreen and system modal dialogs",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-06-14T08:05:36.227Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/764",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 706,
+   "title": "On-Screen Keyboard opens when toggling Volume Up or Volume Down buttons on Pinephone",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-01-24T10:00:05.052Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/706",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 601,
+   "title": "\"Open message\" option for SMS in notifications dropdown menu does not launch chats",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-08-23T07:06:28.739Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/601",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 597,
+   "title": "lockscreen: sometimes call reject button does not work",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-08-12T12:22:11.606Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/597",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 594,
+   "title": "lockscreen: Add swipe button for accepting/rejecting calls",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2024-05-09T09:12:13.439Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/594",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 588,
+   "title": "Buttons in notifications move bottom bar above keyboard",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-04-22T08:06:26.748Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/588",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 579,
+   "title": "Toggle adaptive apps filter setting not presistent on reboot",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-07-15T14:43:27.661Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/579",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 577,
+   "title": "gtk settings.ini file cannot change theme",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2021-06-17T14:39:28.660Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/577",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 502,
+   "title": "Disable volume adjustments while the screen is off",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-02-15T14:39:13.891Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/502",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 501,
+   "title": "Provide visual volume adjustment cues on the lock screen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-02-14T12:03:15.271Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/501",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 490,
+   "title": "Manjaro Install New to This",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-02-07T19:25:01.649Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/490",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 487,
+   "title": "Enter key should select app in app switcher view",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-10-13T13:35:06.726Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/487",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 483,
+   "title": "The \"scale\" option disappears in the display settings",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-01-29T08:50:07.091Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/483",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 482,
+   "title": "My software is messing with the Window Manager and triggers crash and/or freeze of GUI",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-02-11T13:55:50.746Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/482",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 474,
+   "title": "strange behavior when scalling the screen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-01-20T09:19:36.592Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/474",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 428,
+   "title": "Crash during texting",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-11-18T17:24:33.785Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/428",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 422,
+   "title": "phosh crashes with wlroots 0.12.0: error on 0 dimension without anchors",
+   "state": "opened",
+   "isPullRequest": false,
+   "updatedAt": "2021-12-15T20:14:45.352Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/422",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 375,
+   "title": "media-player: strange state when used with Shortwave",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-10-24T18:58:25.942Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/375",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 374,
+   "title": "Don't ask for SIM PIN when GSM modem is disabled",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-09-23T11:22:10.503Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/374",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 339,
+   "title": "Phosh Keyboard open from incoming chat notification on lockscreen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-10-23T08:24:14.012Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/339",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 299,
+   "title": "Enter wifi password screen is shown on lockscreen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2021-01-07T23:13:02.294Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/299",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 218,
+   "title": "App close 'x' button doesn't close, it focuses the app",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-01-02T22:49:26.280Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/218",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 216,
+   "title": "Phosh coredump",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-04-10T07:25:35.563Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/216",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 212,
+   "title": "Dropping to lock screen kills phosh (clock/arrow-up/keyboard/titlebar)",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-06-30T17:14:52.506Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/212",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 211,
+   "title": "Clock doesn't keep time across power-down and later power-up",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-12-08T00:30:53.984Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/211",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 210,
+   "title": "Screen blank, screen resume, first click shows clock drop-down menu",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-01-04T03:02:02.622Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/210",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 209,
+   "title": "Hard lock-up on lock-screen after power-on, no clock update after 1min",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-12-08T11:01:46.271Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/209",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 207,
+   "title": "Toggling settings on (sharing, mobile) fail to toggle on",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-12-01T17:21:35.937Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/207",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 202,
+   "title": "wifi icon state is not always consistant with wifi state",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-01-10T17:19:19.954Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/202",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 155,
+   "title": "Fold settings popup into top bar",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-09-24T10:37:19.473Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/155",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 152,
+   "title": "Support gtk popovers on layer shell surfaces",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-12-04T22:02:38.571Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/152",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 126,
+   "title": "split out layer surface code",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2025-06-26T12:28:37.900Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/126",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 116,
+   "title": "Squeekboard crashing phosh",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-07-04T10:32:32.454Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/116",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 115,
+   "title": "no-focus of previously focused application after timeout-lock and then unlock",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2022-09-26T09:37:41.427Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/115",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 114,
+   "title": "Keyboard on start of calls, unable to hide until calls dialpad keypress",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-07-02T05:43:10.830Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/114",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 111,
+   "title": "Phosh WiFi doesn't show on time-out lock-screen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-07-01T08:14:51.500Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/111",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 104,
+   "title": "opening the keyboard in running apps view results in overflow issues",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-08-07T00:06:36.414Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/104",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 102,
+   "title": "Favorites: launching app twice does not focus the existing window",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-10-29T14:38:43.876Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/102",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 87,
+   "title": "keyboard minimize first-push doesn't minimize keyboard",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-06-12T11:21:40.888Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/87",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 86,
+   "title": "Fling gesture for rapid scroll",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-06-06T06:55:43.461Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/86",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 84,
+   "title": "time on clock should be accurate to location",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-06-04T14:20:00.111Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/84",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 82,
+   "title": "Cellular HKS does not change the Cellular icon",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2020-11-06T08:35:14.315Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/82",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 80,
+   "title": "touch not working on lockscreen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-05-31T09:41:00.438Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/80",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 109,
+   "title": "Restarting phosh kills USB serial and ssh connections",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-07-01T13:07:17.127Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/109",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 71,
+   "title": "Restarting phosh kills USB serial and ssh connections",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2019-05-31T19:43:29.488Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/71",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Background positioning",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-02-05T14:50:04.285Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/6",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Add homescreen",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2024-02-05T14:50:02.510Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/4",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 2023,
+   "title": "drag-surface: Fix setting of unfolded margin",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-21T12:58:35.641Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2023",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1979,
+   "title": "Use DBL_EPSILON when comparing doubles",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2026-10-19T14:47:18.389Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1979",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1844,
+   "title": "layout-manager: Avoid gmobile deprecation",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-12-25T17:15:58.825Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1844",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1802,
+   "title": "background-manager: Avoid criticals when monitor goes away first",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-10-29T09:34:25.654Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1802",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1665,
+   "title": "Fix crash when unplugging primary display",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-03-22T21:57:56.012Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1665",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1604,
+   "title": "Fade in system modal dialogs",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-01-15T13:12:54.395Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1604",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1356,
+   "title": "background: Load images async",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2024-02-14T14:44:15.619Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1356",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1250,
+   "title": "Allow to set lockscreen wallpaper",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-08-11T09:10:13.304Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1250",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1116,
+   "title": "home: Focus app search on application-view action",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-08-05T10:00:59.027Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1116",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1101,
+   "title": "shell: Don't fold the top panel and keyboard on unfolding home screen",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-07-16T08:53:34.446Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1101",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1097,
+   "title": "overview: Raise toplevels on activity scrolling",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-07-11T13:05:20.594Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1097",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1031,
+   "title": "Improvements from !934",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-03-07T12:17:46.726Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1031",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1003,
+   "title": "Run more tests with ASAN",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-02-20T12:19:57.441Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1003",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 793,
+   "title": "Screenshot follow up",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2021-04-27T08:04:58.497Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/793",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 740,
+   "title": "Handle the shell's ShowOSD interface",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2021-03-02T10:33:23.917Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/740",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 726,
+   "title": "Introduce common base class for system modal dialogs",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2021-02-05T09:19:00.675Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/726",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 552,
+   "title": "background: Avoid updating the background twice",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2020-07-02T18:05:02.128Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/552",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 483,
+   "title": "Move settings menu into panel layer surface",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2020-04-10T12:06:24.353Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/483",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 368,
+   "title": "Layer size",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2019-10-22T14:31:50.443Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/368",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 367,
+   "title": "layer-surface: Emit signals on width/height changes",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2019-11-05T15:11:57.708Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/367",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 363,
+   "title": "WIP: Expose size in layer-surface",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2019-10-22T14:29:46.310Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/363",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 310,
+   "title": "Don't rely on specific ordering of layer-surfaces inside one layer",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2019-09-06T03:02:01.772Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/310",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 293,
+   "title": "Layer surface tests",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2020-06-28T09:57:03.035Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/293",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 285,
+   "title": "PhoshHome: (Un)folding animation",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2019-08-19T14:31:22.611Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/285",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 175,
+   "title": "WIP: Add support for wlr-output-management-unstable-v1",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2020-09-25T09:27:40.532Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/175",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 26,
+   "title": "Switch to layer surfaces",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2018-04-26T09:09:40.000Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/26",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 1011,
+   "title": "phosh 0.34 does not start via GDM",
+   "state": "closed",
+   "isPullRequest": false,
+   "updatedAt": "2023-12-10T14:35:59.714Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/work_items/1011",
+   "_kw": [
+    "transaction timeout"
+   ]
+  },
+  {
+   "number": 2013,
+   "title": "app-grid-button: Add \"Mark/Unmark as Mobile Friendly\" menu entries",
+   "state": "closed",
+   "isPullRequest": true,
+   "updatedAt": "2026-11-30T06:51:23.940Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/2013",
+   "_kw": [
+    "commit after ack"
+   ]
+  },
+  {
+   "number": 1942,
+   "title": "Zoom to overview - Part 1 (Phosh-only version)",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2026-08-08T16:43:04.891Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1942",
+   "_kw": [
+    "commit after ack"
+   ]
+  },
+  {
+   "number": 1622,
+   "title": "Add back the missing plugins schema compilation steps",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2025-01-29T08:06:19.509Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1622",
+   "_kw": [
+    "commit after ack"
+   ]
+  },
+  {
+   "number": 1160,
+   "title": "lockscreen: Allow GtkEntry to initially grab the focus too",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2022-11-04T16:13:33.420Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/phosh/-/merge_requests/1160",
+   "_kw": [
+    "commit after ack"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": []
+}

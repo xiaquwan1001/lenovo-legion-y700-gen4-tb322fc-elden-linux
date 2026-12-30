@@ -1,0 +1,20 @@
+[lock] acquired（1 pid=3317159）
+seq_done tag=e3-trace11
+start_epoch=1798454606.092628227
+start_date=2026-12-28 18:43:26.093248386
+rot=0 prev=normal to=90 rc=0 t=1798454606.098515596
+rot=1 prev=90 to=270 rc=0 t=1798454609.619407470
+rot=2 prev=270 to=normal rc=0 t=1798454613.137680063
+rot=3 prev=normal to=90 rc=0 t=1798454616.661873723
+rot=4 prev=90 to=normal rc=0 t=1798454620.179467250
+rot=5 prev=normal to=180 rc=0 t=1798454623.694627070
+rot=6 prev=180 to=normal rc=0 t=1798454627.207696567
+rot=7 prev=normal to=270 rc=0 t=1798454630.729678290
+rot=8 prev=270 to=90 rc=0 t=1798454634.253136843
+rot=9 prev=90 to=180 rc=0 t=1798454637.773899446
+rot=10 prev=180 to=normal rc=0 t=1798454641.300075094
+end_epoch=1798454644.810056818
+end_date=2026-12-28 18:44:04.811416667
+journal_lines=160
+phoc_timeouts=0
+phoc_assertions=0

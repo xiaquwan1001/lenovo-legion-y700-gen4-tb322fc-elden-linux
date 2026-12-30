@@ -1,0 +1,14 @@
+# date: 2026-12-28
+# cmd: bash phosh/shell/scripts/portal-access-unknownmethod-selftest.sh --source /opt/elden/arm64-sid/build-phosh-baseline/src
+# 源树 = phosh 0.59.0（Debian 源，meson.build version: '0.59.0'）；与设备 phosh 0.59.0-1+b1 同上游源
+PASS[source]: 100:  if (self->app_auth_prompt != NULL) { 101-    return FALSE; 102-  }
+PASS[source]: phosh-shell.portal = mobi.phosh.Shell.Portal + Access
+PASS[source]: phosh-portals.conf Access=phosh-shell;
+PASS[source]: 门户 XML 声明 AccessDialog
+NOTE[source]: portal-request.c 的 exported=TRUE 在 export 失败分支（成功时 exported 仍 FALSE ⇒ unexport/Close 不生效，请求对象残留）
+sha256: 4e9c4d6441938b23e7c5f9e233d4d0943591a51692fdacb6e4cac30ef5d0a28f src/portal-access-manager.c;
+        d10d195ef9332880dc0d3d0260cd8f1dea4a9864929caf4dda90870b7eab50db src/portal-request.c;
+        22ab77d59f10ef619e15d7639a9375e20a29602b257add46be8d5ba19e0e0b71 data/phosh-shell.portal;
+        cd500f85fd7e71de38974391255990b52950af54acb8b1cfa7f62debe8ca9d2e data/phosh-portals.conf;
+        7536c41949f07942ca73380b8fdb182fe2ff3995f864e4fec854a0335a8fbbbc src/dbus/org.freedesktop.impl.portal.xml;
+rc=0

@@ -1,0 +1,79 @@
+T4	270	osk-session	PASS	PASS	{0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden/phosh/stevia/reports/artifacts/stevia-350-t4a2-20261228T115219Z/keymaps/keymap-T270.json	
+T4	270	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] [lock] acquired（1 pid=3636532）	
+T4	270	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=3636665）	
+T4	270	drag-q-to-w	PASS	'qw'	rc=0 text='qw' [lock] acquired（1 pid=3636807） | 逐键提交：跨入 w 提交 q，释放提交 w	
+T4	270	drag-q-to-w-to-e	PASS	'qwe'	rc=0 text='qwe' [lock] acquired（1 pid=3637224） | 逐键提交跨两键：跨 w 提交 q、跨 e 提交 w，释放提交 e	
+T4	270	drag-h-to-j	PASS	'hj'	rc=0 text='hj' [lock] acquired（1 pid=3637360） | 右簇对称，同 q→w	
+T4	270	drag-t-to-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3637479） | 邻接进入中央 spring：取消 t，不提交	
+T4	270	drag-q-to-spring	PASS	'qwer'	rc=0 text='qwer' [lock] acquired（1 pid=3637610） | 多键后落入 spacer：q/w/e/r 已提交保留，进入 spacer 只取消 t	
+T4	270	drag-y-to-edge-spacer	PASS	'yuik'	rc=0 text='yuik' [lock] acquired（1 pid=3637742） | 长路径 y→u→i→k→l→右 0.5u spacer：进入 spacer 取消 l（期望由 --selftest 参考模型复算）	
+T4	270	drag-a-to-left-spacer	PASS	''	rc=0 text='' [lock] acquired（1 pid=3637861） | 邻接左 0.5u spacer（无中间键）：取消 a	
+T4	270	drag-v-to-spring-row2	PASS	''	rc=0 text='' [lock] acquired（1 pid=3637992） | row2 邻接中央 spacer：取消 v	
+T4	270	drag-t-to-y-across-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3638112） | 进入 spacer 即终止：余下 move 不再取得键	
+T4	270	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=3638217）	
+T4	270	keydrag-off	PASS	key-drag off	['key-indicator'] [lock] acquired（1 pid=3638241）	
+T4	270	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=3638336）	
+T4	270	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	270	negative-hold-spring	PASS		text=''	
+T4	270	negative-wrong-orientation-drag	PASS	not 'w'	W=180 text='' rc=0	
+T4	270	pid-stable	PASS	same MainPID	2843248 -> 2843248	
+T4	90	osk-session	PASS	PASS	={0: 396.03, 1: 396.03, 2: 396.03, 3: 396.03} /home/xuqianhui/y700-elden/phosh/stevia/reports/artifacts/stevia-350-t4a2-20261228T115219Z/keymaps/keymap-T90.json	
+T4	90	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] [lock] acquired（1 pid=3639087）	
+T4	90	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=3639230）	
+T4	90	drag-q-to-w	PASS	'qw'	rc=0 text='qw' [lock] acquired（1 pid=3639349） | 逐键提交：跨入 w 提交 q，释放提交 w	
+T4	90	drag-q-to-w-to-e	PASS	'qwe'	rc=0 text='qwe' [lock] acquired（1 pid=3639489） | 逐键提交跨两键：跨 w 提交 q、跨 e 提交 w，释放提交 e	
+T4	90	drag-h-to-j	PASS	'hj'	rc=0 text='hj' [lock] acquired（1 pid=3639618） | 右簇对称，同 q→w	
+T4	90	drag-t-to-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3639752） | 邻接进入中央 spring：取消 t，不提交	
+T4	90	drag-q-to-spring	PASS	'qwer'	rc=0 text='qwer' [lock] acquired（1 pid=3639899） | 多键后落入 spacer：q/w/e/r 已提交保留，进入 spacer 只取消 t	
+T4	90	drag-y-to-edge-spacer	PASS	'yuik'	rc=0 text='yuik' [lock] acquired（1 pid=3640057） | 长路径 y→u→i→k→l→右 0.5u spacer：进入 spacer 取消 l（期望由 --selftest 参考模型复算）	
+T4	90	drag-a-to-left-spacer	PASS	''	rc=0 text='' [lock] acquired（1 pid=3640188） | 邻接左 0.5u spacer（无中间键）：取消 a	
+T4	90	drag-v-to-spring-row2	PASS	''	rc=0 text='' [lock] acquired（1 pid=3640581） | row2 邻接中央 spacer：取消 v	
+T4	90	drag-t-to-y-across-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3640727） | 进入 spacer 即终止：余下 move 不再取得键	
+T4	90	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=3640832）	
+T4	90	keydrag-off	PASS	key-drag off	['key-indicator'] [lock] acquired（1 pid=3640860）	
+T4	90	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=3640937）	
+T4	90	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	90	negative-hold-spring	PASS		text=''	
+T4	90	negative-wrong-orientation-drag	PASS	not 'w'	W=0 text='' rc=0	
+T4	90	pid-stable	PASS	same MainPID	2843248 -> 2843248	
+T4	0	osk-session	PASS	PASS	g={0: 248.81, 1: 249.12, 2: 249.12, 3: 248.81} /home/xuqianhui/y700-elden/phosh/stevia/reports/artifacts/stevia-350-t4a2-20261228T115219Z/keymaps/keymap-T0.json	
+T4	0	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] [lock] acquired（1 pid=3641530）	
+T4	0	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=3641659）	
+T4	0	drag-q-to-w	PASS	'qw'	rc=0 text='qw' [lock] acquired（1 pid=3641793） | 逐键提交：跨入 w 提交 q，释放提交 w	
+T4	0	drag-q-to-w-to-e	PASS	'qwe'	rc=0 text='qwe' [lock] acquired（1 pid=3641913） | 逐键提交跨两键：跨 w 提交 q、跨 e 提交 w，释放提交 e	
+T4	0	drag-h-to-j	PASS	'hj'	rc=0 text='hj' [lock] acquired（1 pid=3642047） | 右簇对称，同 q→w	
+T4	0	drag-t-to-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3642471） | 邻接进入中央 spring：取消 t，不提交	
+T4	0	drag-q-to-spring	PASS	'qwer'	rc=0 text='qwer' [lock] acquired（1 pid=3642600） | 多键后落入 spacer：q/w/e/r 已提交保留，进入 spacer 只取消 t	
+T4	0	drag-y-to-edge-spacer	PASS	'yuik'	rc=0 text='yuik' [lock] acquired（1 pid=3642733） | 长路径 y→u→i→k→l→右 0.5u spacer：进入 spacer 取消 l（期望由 --selftest 参考模型复算）	
+T4	0	drag-a-to-left-spacer	PASS	''	rc=0 text='' [lock] acquired（1 pid=3642858） | 邻接左 0.5u spacer（无中间键）：取消 a	
+T4	0	drag-v-to-spring-row2	PASS	''	rc=0 text='' [lock] acquired（1 pid=3642989） | row2 邻接中央 spacer：取消 v	
+T4	0	drag-t-to-y-across-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3643138） | 进入 spacer 即终止：余下 move 不再取得键	
+T4	0	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=3643263）	
+T4	0	keydrag-off	PASS	key-drag off	['key-indicator'] [lock] acquired（1 pid=3643287）	
+T4	0	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=3643380）	
+T4	0	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	0	negative-hold-spring	PASS		text=''	
+T4	0	negative-wrong-orientation-drag	PASS	not 'w' (out-of-bounds)	native=None W=270 text=''	
+T4	0	pid-stable	PASS	same MainPID	2843248 -> 2843248	
+T4	180	osk-session	PASS	PASS	{0: 248.81, 1: 249.12, 2: 249.12, 3: 248.81} /home/xuqianhui/y700-elden/phosh/stevia/reports/artifacts/stevia-350-t4a2-20261228T115219Z/keymaps/keymap-T180.json	
+T4	180	keydrag-on	PASS	key-drag on	['key-indicator', 'key-drag'] [lock] acquired（1 pid=3644049）	
+T4	180	same-key-micro-move	PASS	'q'	rc=0 text='q' [lock] acquired（1 pid=3644186）	
+T4	180	drag-q-to-w	PASS	'qw'	rc=0 text='qw' [lock] acquired（1 pid=3644319） | 逐键提交：跨入 w 提交 q，释放提交 w	
+T4	180	drag-q-to-w-to-e	PASS	'qwe'	rc=0 text='qwe' [lock] acquired（1 pid=3644445） | 逐键提交跨两键：跨 w 提交 q、跨 e 提交 w，释放提交 e	
+T4	180	drag-h-to-j	PASS	'hj'	rc=0 text='hj' [lock] acquired（1 pid=3644576） | 右簇对称，同 q→w	
+T4	180	drag-t-to-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3644728） | 邻接进入中央 spring：取消 t，不提交	
+T4	180	drag-q-to-spring	PASS	'qwer'	rc=0 text='qwer' [lock] acquired（1 pid=3644852） | 多键后落入 spacer：q/w/e/r 已提交保留，进入 spacer 只取消 t	
+T4	180	drag-y-to-edge-spacer	PASS	'yuik'	rc=0 text='yuik' [lock] acquired（1 pid=3644983） | 长路径 y→u→i→k→l→右 0.5u spacer：进入 spacer 取消 l（期望由 --selftest 参考模型复算）	
+T4	180	drag-a-to-left-spacer	PASS	''	rc=0 text='' [lock] acquired（1 pid=3645105） | 邻接左 0.5u spacer（无中间键）：取消 a	
+T4	180	drag-v-to-spring-row2	PASS	''	rc=0 text='' [lock] acquired（1 pid=3645239） | row2 邻接中央 spacer：取消 v	
+T4	180	drag-t-to-y-across-spring	PASS	''	rc=0 text='' [lock] acquired（1 pid=3645380） | 进入 spacer 即终止：余下 move 不再取得键	
+T4	180	hold-v	PASS	'v'	rc=0 text='v' [lock] acquired（1 pid=3645760）	
+T4	180	keydrag-off	PASS	key-drag off	['key-indicator'] [lock] acquired（1 pid=3645800）	
+T4	180	keydrag-off-q-to-w-cancel	PASS		rc=0 text='' [lock] acquired（1 pid=3645877）	
+T4	180	negative-move-without-down	PASS	rc!=0 text=''	rc=2 text=''	
+T4	180	negative-hold-spring	PASS		text=''	
+T4	180	negative-wrong-orientation-drag	PASS	not 'w' (out-of-bounds)	native=None W=90 text=''	
+T4	180	pid-stable	PASS	same MainPID	2843248 -> 2843248	
+T4		keydrag-restore	PASS	baseline ['key-indicator']	['key-indicator'] [lock] acquired（1 pid=3646131）	
+T4		journal-no-critical	PASS	0	critical=0 lines=1	
+T4		journal-no-touch-assertion	PASS	0 (excl a11y probe)	assertion=0 a11y_probe=0	

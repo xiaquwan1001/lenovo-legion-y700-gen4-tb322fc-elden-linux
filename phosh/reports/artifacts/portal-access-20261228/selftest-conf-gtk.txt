@@ -1,0 +1,16 @@
+# date: 2026-12-28
+# cmd: bash phosh/shell/scripts/portal-access-unknownmethod-selftest.sh \
+#        --conf phosh/shell/drafts/portal-access-guard-20261228/phosh-portals.conf \
+#        --portals-dir /usr/share/xdg-desktop-portal/portals
+# 说明：host 的 portals 目录只作检查器自验（gtk.portal 与设备 1.15.3-2+b1 同版本 1.15.3）；
+#       候选 conf 由 phosh 0.59.0 自带 phosh-portals.conf 派生，仅 org.freedesktop.impl.portal.Access 改为 gtk。
+conf Access 后端列表 = 'gtk;'
+PASS[conf]: /usr/share/xdg-desktop-portal/portals/gtk.portal 声明 org.freedesktop.impl.portal.Access（首后端 = gtk）
+rc=0
+
+# host 实跑 xdg-desktop-portal-gtk 1.15.3（与设备 xdg-desktop-portal-gtk 1.15.3-2+b1 同上游版本）：
+#   dbus-run-session 里起 /usr/libexec/xdg-desktop-portal-gtk，busctl --user introspect
+#   org.freedesktop.impl.portal.desktop.gtk /org/freedesktop/portal/desktop 得到：
+#   org.freedesktop.impl.portal.Access   interface -               -
+#   .AccessDialog                        method    osssssa{sv}     ua{sv}
+# ⇒ gtk 后端确已实现 AccessDialog（签名与 phosh 的 Access XML 及 xdp 发出的调用参数一致）。

@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-29T07:53:06Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "World/Phosh/stevia",
+ "draft": "phosh/stevia/drafts/stevia-osk-ack-commit-20261228/final-mr-description-20261229.md",
+ "draft_sha256": "339426fd2016e02f0ab0f3d27fe0bcc1990d9abbcb638d92c4d8b5126befda95",
+ "inputs_sha256": "339426fd2016e02f0ab0f3d27fe0bcc1990d9abbcb638d92c4d8b5126befda95",
+ "ttl_until": "2026-12-29T11:53:06Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "cpg",
+ "counts": {
+  "pass": 19,
+  "warn": 2,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/stevia 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：stevia: layer surface configure ack path in src/contrib/layersurface.c"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：stop a 3 s phoc layout transaction timeout after an OSK rotation"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing phosh_layer_surface_wl_surface_commit() in layersurface.c (no buffer attach)"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 4 条，选择另起一线：new: full issue+MR history search found no duplicate; hits are unrelated layer-surface MR…（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（10 行 / 1025 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：test-count，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=1"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=1）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：stevia main cd4d168b; stock phoc 0.59.0-1; Y700 single DSI output; host tests aarch64 sys…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：11 OSK-open rotations on stock phoc 0.59.0-1 log 3 Timeout (3000ms); local Stevia build c…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：layersurface: add state-only surface commit after ack_configure (+5 lines, 1 file)"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

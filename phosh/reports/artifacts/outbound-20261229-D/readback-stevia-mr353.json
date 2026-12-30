@@ -1,0 +1,14 @@
+{
+ "fetched_at": "2026-12-29T07:54:09Z",
+ "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/353",
+ "iid": 353,
+ "state": "opened",
+ "draft": true,
+ "sha": "f91a0df0063883fe1d0ccd9f719870d5aec75895",
+ "source_branch": "layersurface-ack-commit",
+ "target_branch": "main",
+ "updated_at": "2026-12-29T07:54:08.858Z",
+ "description_sha256": "603b01832f29143af529ada53450779500880e663adbd1fc9b2f1443e14209ad",
+ "matches_draft": true,
+ "description": "When the OSK receives a second configure for the size it has already drawn, GTK may have nothing to redraw. Stevia sends ack_configure, but without a surface commit wlroots does not apply the serial and phoc can wait three seconds for the layout transaction.\n\nCall phosh_layer_surface_wl_surface_commit() after acknowledging the configure. This adds no buffer attachment; GTK can still draw the resized buffer later.\n\nOn current main 13 tests passed. On-device (single Y700 output, stock phoc), the installed OSK logged three timeouts and three assertions in eleven rotations. A local build with this change logged neither in two runs of the same sequence. All six second configures in the traced run had an ack and a commit.\n\nThe device-tested build also included the split-layout work; the earlier split build passed 14/14 host tests. Transient scaling before the next buffer arrives and multi-monitor behaviour were not checked.\n\nSigned-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>\nAssisted-by: pi coding agent (LLM)"
+}

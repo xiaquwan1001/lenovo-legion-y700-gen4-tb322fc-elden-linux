@@ -1,0 +1,36 @@
+### patch dry-run on pristine 0.59.0 source
+checking file src/portal-access-manager.c
+checking file src/portal-request.c
+dry_run_rc=0
+### applied tree
+dd33e752e3753ac741fbb2018a9507b12fb66745e43bc99500cdd95d40f1e77f  kernel/cache/build/phosh-059-portal-access/src/portal-access-manager.c
+0f14ddb37902ed839f7cbf6d7d7cc5774d39c6144cae97d9d227c1537089be78  kernel/cache/build/phosh-059-portal-access/src/portal-request.c
+--- /opt/elden/arm64-sid/build-phosh-baseline/src/src/portal-access-manager.c	2026-12-24 10:16:48.000000000 +0800
++++ kernel/cache/build/phosh-059-portal-access/src/portal-access-manager.c	2026-12-28 19:42:30.483941124 +0800
+@@ -98,7 +98,15 @@
+   request = phosh_portal_request_new (sender, arg_app_id, arg_handle);
+ 
+   if (self->app_auth_prompt != NULL) {
+-    return FALSE;
++    g_autoptr (GVariantDict) results = g_variant_dict_new (NULL);
++
++    /* A dialog is already up: answer "already open" (2) instead of
++     * returning FALSE, which the D-Bus skeleton turns into UnknownMethod */
++    phosh_dbus_impl_portal_access_complete_access_dialog (PHOSH_DBUS_IMPL_PORTAL_ACCESS (self),
++                                                          invocation,
++                                                          PORTAL_ACCESS_DIALOG_ALREADY_OPEN,
++                                                          g_variant_dict_end (results));
++    return TRUE;
+   }
+   if (icon_variant != NULL) {
+     const char *icon_name_str = g_variant_get_string (icon_variant, NULL);
+--- /opt/elden/arm64-sid/build-phosh-baseline/src/src/portal-request.c	2026-12-24 10:16:48.000000000 +0800
++++ kernel/cache/build/phosh-059-portal-access/src/portal-request.c	2026-12-28 19:42:30.484072497 +0800
+@@ -119,6 +119,7 @@
+                                          connection, self->id,
+                                          &error)) {
+     g_warning ("Error exporting request: %s", error->message);
++  } else {
+     self->exported = TRUE;
+   }
+ }

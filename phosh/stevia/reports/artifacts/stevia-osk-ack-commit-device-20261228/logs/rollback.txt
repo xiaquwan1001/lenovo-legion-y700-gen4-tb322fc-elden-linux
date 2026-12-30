@@ -1,0 +1,9 @@
+[lock] acquired（1 pid=3323501）
+bak_sha=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+restored_sha=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+restored_size=992640
+osk_unit=active
+osk_pid=2737178
+osk_exe_sha=13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909
+proc_stevia=1
+== end

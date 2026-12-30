@@ -4,6 +4,9 @@
 > 未 git commit/push。本文件只定义「将来要怎么写/怎么验」，不含任何新上机读数；所有“已具备”读数
 > 均引自既有报告（`stevia-350-rework-device-20261226.md`、`human-device-batches-20261226.md` 批次 2）。
 > **2026-12-27 用户指示**：T6/L4 真手指压力/手感/舒适度与当前交付无关，**不列为待办**；除非后续有外部明确需求。下文 T6/L4 仅为历史草案存档。
+> **2026-12-28 增补（用户裁决 A2，单 t-20261227-9896f4）**：§7 T4 与 §11 第 4 条改按**逐键提交**契约
+> （`q→w`=`qw`、`h→j`=`hj`、`q→w→e`=`qwe`、`q→spring`=`qwer`、`y→edge spacer`=`yuik` 等），
+> 裁决来源 `phosh/stevia/reports/stevia-350-adjudication-options-20261227.md` §2.0/§2.3；不改 DUT。
 
 > 状态词沿用仓库口径：**已具备 / 需补件 / 需设备窗口 / 仅 L4 人工**；凡未上机的结论不冒充已验证。
 
@@ -311,22 +314,39 @@ restore-check
 - 恢复：弹窗关闭（逃逸键或点外部）；target 清理；无残留 surface；参 §8。
 
 ### T4 key-drag（按住 + 多步 move；开启与基线关闭对照）
+- **契约口径（2026-12-27 用户裁决 A2；逐键提交）**：依据 `phosh/stevia/reports/stevia-350-adjudication-options-20261227.md`
+  §2.0/§2.3 与 `stevia-350-fixture-device-20261227.md` §1.6，T4 按 **DUT 现状 + 上游 `PHOSH_OSK_FEATURE_KEY_DRAG`
+  文档**的逐键提交契约判（不改 DUT）：
+  - `KEY_DRAG` 开：手指每跨过一个可按键边界，提交刚离开的键（`key-symbol`+`key-up`）并按新键（`key-down`）；
+    **释放时提交手指所在键**（不是“只提交落点键”）；
+  - 进入非按键区（spacer / 键盘外）：取消当前键（`key-cancelled`，不提交）**并结束本次手势**（本次触摸内不再取得新键）；
+    已提交的中间键不撤回（“进入 spacer 取消”只取消落在其上的那个键）；
+  - `KEY_DRAG` 关：跨键边界取消（与既有横屏报告一致）。
+  - 故 `q→w` 期望 `qw`、`q→w→e` 期望 `qwe`、`h→j` 期望 `hj`、`q→spring` 期望 `qwer`、`t→spring` 期望 ``、
+    `y→row1 右 0.5u spacer`（长路径 `y→u→i→k→l→spacer`）期望 `yuik`。若实测与契约不符 ⇒ 记 FAIL 并上报，
+    **不得在夹具里改判据去迁就实现**。
 - 前置：`gsettings get mobi.phosh.osk osk-features` 记原值（期望 `['key-indicator']`）；用**在线会话总线**
   `setpriv --reuid=1001 --regid=1001 --init-groups env HOME=/home/xuqianhui1001 XDG_RUNTIME_DIR=/run/user/1001 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus gsettings set mobi.phosh.osk osk-features "['key-indicator', 'key-drag']"`，读回确认。
-- 步骤（用 `uinput-touch script` 同一设备会话）：
-  1. **同键微动**：`down q` → 8 步小位移（dy=8 px，总时长 ~160 ms）→ `up` → 期望输出 `q`；
-  2. **跨键拖动 A→B**：`down q` → 多步 move（≥8 步、每步 20 ms）到 `w` 中心 → hold 100 ms → `up` → 期望输出 `w`
-     （契约：`accept = KEY_DRAG && key != NULL`，释放键 = 落点键；若实测与契约不符 ⇒ 记 FAIL 并上报，
-     **不得在夹具里改判据去迁就实现**）；
-  3. 右簇对称：`down h` → 多步 move 到 `j` → `up` → 期望 `j`；
-  4. **跨 spacer 取消**：`down t` → move 到中央 spring → `up` → 无输入；`down y` → 跨 row1 边缘 0.5u spacer → `up` → 无输入；
-  5. 按住不动基线：`down v` hold 200 ms → `up` → 输出 `v`；
-  6. **关闭对照**：恢复 `osk-features` 原值（不带 key-drag）→ 重放同一条 A→B 脚本 → 期望取消（无输入，与既有
+- 步骤（用 `uinput-touch script` 同一设备会话；drag = `down` + 8 步等分 move + hold 100 ms + `up`，坐标取 `keymap.json`）：
+  1. **同键微动**：`down q` → 8 步小位移（dy=6 px，总时长 ~160 ms）→ `up` → 期望输出 `q`；
+  2. **跨一键 q→w**：`down q` → 8 步到 `w` 中心 → `up` → 期望 `qw`（跨入 `w` 提交 `q`，释放提交 `w`）；
+  3. **跨两键 q→w→e**：`down q` → 8 步到 `e` 中心 → `up` → 期望 `qwe`（逐键提交直判）；
+  4. 右簇对称：`down h` → 8 步到 `j` 中心 → `up` → 期望 `hj`；
+  5. **邻接 spacer 取消（硬判，与语义变体无关）**：`down t` → 中央 spring 中心 → `up` → ``；
+     `down a` → row1 左 0.5u spacer（`0.25u`, row1 `cy`）→ `up` → ``；`down v` → row2 中央 spacer → `up` → ``；
+  6. **多键后落 spacer**：`down q` → 中央 spring 中心 → `up` → 期望 `qwer`
+     （进入 spacer 只取消 `t`，已提交的 `q/w/e/r` 保留）；
+  7. **长路径跨多键 + 落 spacer（期望由参考模型派生）**：`down y` → row1 右 0.5u spacer → `up` → 期望 `yuik`
+     （路径 `y→u→i→k→l→spacer`：进入 u 提交 y、i 提交 u、k 提交 i、l 提交 k、进入 spacer 取消 l）；
+     夹具 `--selftest` 用 keymap + `locate_key` 连续网格模型复算该序列，步数/几何变了期望随之复算；
+  8. **进入 spacer 后手势终止**：`down t` → `y` 中心（途中全在中央 spring 内）→ `up` → 期望 ``；
+  9. 按住不动基线：`down v` hold 200 ms → `up` → 期望 `v`；
+  10. **关闭对照**：恢复 `osk-features` 原值（不带 key-drag）→ 重放同一条 q→w 脚本 → 期望取消（无输入，与既有
      横屏报告一致），证明开关真的 gate 行为而非脚本自成就。
-- 阳性判据：①②③⑤ 输出与期望逐字一致；④ 零输入且 journal critical=0/assertion=0（spacer 路径静默返回）；
-  ⑥ 关闭时零输入；OSK PID 稳定。
+- 阳性判据：①②③④⑤⑥⑦⑧⑨ 输出与期望逐字一致；⑤⑧ 零输入且 journal critical=0/assertion=0（spacer 路径静默返回）；
+  ⑩ 关闭时零输入；OSK PID 稳定。
 - 阴性对照：**未按住拖动**（只 move 无 down）→ 零输入；**空白点**按住（spring 中心 hold）→ 零输入；
-  **错误朝向**坐标 drag → 不产生期望字符；拖动路径未经过中间键时也判落点键（不与 hand 轨迹混淆）。
+  **错误朝向**坐标 drag → 不产生期望字符。
 - 恢复：`osk-features` 回原值并读回；任何临时脚本/状态清理；参 §8。
 
 ### T5 多点/并发与边界碰撞（P1，可选但建议）
@@ -464,8 +484,11 @@ bash device/scripts/fixture/fixture-run.sh --restore-only --tag restorep0
    读新路径）；属实现选择，未在草案中改代码。
 3. **长按候选是否入 AT-SPI 树 / OCR 精度**：未探；T3 用「bbox（硬）+ 插入字符（硬）+ a11y/OCR（能跑则硬，
    否则记 SKIP 辅助）」分层，保证不因 OCR 误读把真缺陷判 PASS 或把好实现判 FAIL。
-4. **key-drag 语义细节**（跨 spacer 后再回键、多指同时键）依赖实现；T4 只硬判代码已明确的契约
-   （同键微动出字、A→B 落点键、spacer 释放取消、关闭时取消），未写死的（A→spacer→B）记观测项，不私自定需求。
+4. **key-drag 语义**（**已裁决，2026-12-27 A2**）：T4 按逐键提交契约硬判（`q→w`=`qw`、`q→w→e`=`qwe`、`h→j`=`hj`、
+   `q→spring`=`qwer`、`t→spring`=``、`a→左 spacer`=``、`v→row2 spacer`=``、`y→edge spacer`=`yuik`、
+   `t→y` 跨 spring=``、关闭时取消）；依据 `phosh/stevia/reports/stevia-350-adjudication-options-20261227.md`
+   §2.0/§2.3。仍属观测项（不硬判）：多指同时键、`GDK_TOUCH_CANCEL` 与 `TOUCH_END` 同路会提交当前键、
+   拖出键盘上下边界（A2 不改 DUT，见裁决 §2.1 第 17/19/20/21 行）。
 5. **竖屏键高/键宽**：只由实测几何断言（不假设 = u）；若竖屏键过小（u≈35 logical）导致“可见但不可用”，
    属 L4/设计问题，不在机判里冒充几何失败。
 6. **AT-SPI extents 坐标空间**（SCREEN vs wl logical、scale/朝向）未验证；与截图几何对账后再决定主源。

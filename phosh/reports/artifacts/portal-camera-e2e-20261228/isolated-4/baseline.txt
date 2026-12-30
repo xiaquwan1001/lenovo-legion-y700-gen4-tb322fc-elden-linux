@@ -1,0 +1,11 @@
+d7658960-3b5c-4985-b248-4c4c5b516419:1001
+absent=/home/xuqianhui1001/.config/xdg-desktop-portal/phosh-portals.conf
+absent=/home/xuqianhui1001/.config/droidloom/camera-v1.json
+cd500f85fd7e71de38974391255990b52950af54acb8b1cfa7f62debe8ca9d2e  /usr/share/xdg-desktop-portal/phosh-portals.conf
+726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+live.devices=as 1 "camera"
+live.devices/camera=a{sas}v 1 "" 1 "yes" y 0
+live.org.freedesktop.portal.Desktop=s ":1.73"
+live.org.freedesktop.impl.portal.desktop.gtk=s ":1.76"
+live.mobi.phosh.Shell.Portal=s ":1.23"
+live.org.freedesktop.impl.portal.PermissionStore=s ":1.74"

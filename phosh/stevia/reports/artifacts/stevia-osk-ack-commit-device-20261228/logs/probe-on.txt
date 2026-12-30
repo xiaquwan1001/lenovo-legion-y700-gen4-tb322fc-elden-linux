@@ -1,0 +1,7 @@
+[lock] acquired（1 pid=3311389）
+osk_unit=active
+osk_pid=2729566
+env_wayland_debug=1
+env_g_messages_debug=1
+log_bytes=56923
+dropins=override.conf,zz-ack-probe.conf,

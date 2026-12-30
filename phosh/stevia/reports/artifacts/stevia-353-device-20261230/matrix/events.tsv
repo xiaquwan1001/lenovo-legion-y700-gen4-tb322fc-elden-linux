@@ -1,0 +1,29 @@
+run	kind	monotonic	step	offset_s	message
+A-base1	timeout	985.170293	0-90	3.02	Timeout (3000ms) expired with 1 configures pending
+A-base1	assertion	989.606793	2-normal	0.437	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-base1	timeout	995.695741	3-90	3.016	Timeout (3000ms) expired with 1 configures pending
+A-base1	assertion	996.635161	4-normal	0.435	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-base1	timeout	1009.756502	7-270	3.017	Timeout (3000ms) expired with 1 configures pending
+A-base1	assertion	1014.195787	9-180	0.426	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-base2	timeout	1129.949909	0-90	3.02	Timeout (3000ms) expired with 1 configures pending
+A-base2	assertion	1134.433686	2-normal	0.474	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-base2	timeout	1140.493788	3-90	3.024	Timeout (3000ms) expired with 1 configures pending
+A-base2	assertion	1141.450862	4-normal	0.461	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-base2	timeout	1154.554479	7-270	3.024	Timeout (3000ms) expired with 1 configures pending
+A-base2	assertion	1158.931075	9-180	0.371	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-fast	timeout	1372.795732	2-270	1.506	Timeout (3000ms) expired with 1 configures pending
+A-fast	assertion	1373.287222	3-normal	0.477	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-fast	timeout	1383.398371	9-90	1.488	Timeout (3000ms) expired with 1 configures pending
+A-fast	assertion	1383.860544	10-normal	0.431	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-forward	timeout	1178.199477	0-90	3.019	Timeout (3000ms) expired with 1 configures pending
+A-forward	assertion	1182.531362	2-normal	0.311	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-forward	timeout	1188.751216	3-90	3.021	Timeout (3000ms) expired with 1 configures pending
+A-forward	assertion	1189.680681	4-normal	0.441	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-forward	timeout	1202.799756	7-270	3.02	Timeout (3000ms) expired with 1 configures pending
+A-forward	assertion	1207.253048	9-180	0.443	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-reverse	timeout	1326.521566	1-90	3.012	Timeout (3000ms) expired with 1 configures pending
+A-reverse	assertion	1330.997893	3-normal	0.468	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-reverse	timeout	1344.094246	6-90	3.024	Timeout (3000ms) expired with 1 configures pending
+A-reverse	assertion	1345.017986	7-normal	0.438	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+A-reverse	timeout	1351.109594	8-270	3.01	Timeout (3000ms) expired with 1 configures pending
+A-reverse	assertion	1355.595184	10-normal	0.475	phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed

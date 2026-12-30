@@ -1,0 +1,96 @@
+{
+  "e0-insvc": {
+    "journal": "device/out/t-20261226-e5bb4c/data/e0-insvc/journal.txt",
+    "present": true,
+    "lines": 158,
+    "first_ts": "18:39:04.473070",
+    "last_ts": "18:39:39.681321",
+    "phoc_lines": 39,
+    "phoc_pids": [
+      "1536"
+    ],
+    "phoc_default_log": true,
+    "layout_debug_lines": 0,
+    "layer_debug_lines": 0,
+    "wayland_trace": false,
+    "timeouts": {
+      "value": 3,
+      "status": "observed"
+    },
+    "assertions": {
+      "value": 3,
+      "status": "observed"
+    },
+    "pending_serial": {
+      "value": null,
+      "status": "unknown (phoc-layer-surface DEBUG absent)"
+    },
+    "ack_receipt": {
+      "value": null,
+      "status": "unknown (WAYLAND_DEBUG=server absent)"
+    },
+    "commit_receipt": {
+      "value": null,
+      "status": "unknown (WAYLAND_DEBUG=server absent)"
+    },
+    "transaction_finish_ms": {
+      "value": null,
+      "status": "unknown (phoc-layout-transaction DEBUG absent)"
+    },
+    "client_configured_osk_lines": {
+      "value": 0,
+      "status": "observed (stevia client-side only, not server evidence)"
+    },
+    "seq_log_reported": {
+      "phoc_timeouts": 3,
+      "phoc_assertions": 3
+    }
+  },
+  "e3-trace11": {
+    "journal": "device/out/t-20261226-e5bb4c/data/e3-trace11/journal.txt",
+    "present": true,
+    "lines": 160,
+    "first_ts": "18:43:26.096142",
+    "last_ts": "18:44:01.306873",
+    "phoc_lines": 33,
+    "phoc_pids": [
+      "1536"
+    ],
+    "phoc_default_log": true,
+    "layout_debug_lines": 0,
+    "layer_debug_lines": 0,
+    "wayland_trace": false,
+    "timeouts": {
+      "value": 0,
+      "status": "observed"
+    },
+    "assertions": {
+      "value": 0,
+      "status": "observed"
+    },
+    "pending_serial": {
+      "value": null,
+      "status": "unknown (phoc-layer-surface DEBUG absent)"
+    },
+    "ack_receipt": {
+      "value": null,
+      "status": "unknown (WAYLAND_DEBUG=server absent)"
+    },
+    "commit_receipt": {
+      "value": null,
+      "status": "unknown (WAYLAND_DEBUG=server absent)"
+    },
+    "transaction_finish_ms": {
+      "value": null,
+      "status": "unknown (phoc-layout-transaction DEBUG absent)"
+    },
+    "client_configured_osk_lines": {
+      "value": 12,
+      "status": "observed (stevia client-side only, not server evidence)"
+    },
+    "seq_log_reported": {
+      "phoc_timeouts": 0,
+      "phoc_assertions": 0
+    }
+  }
+}

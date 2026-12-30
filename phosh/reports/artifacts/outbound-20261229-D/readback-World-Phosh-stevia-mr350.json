@@ -1,0 +1,11 @@
+{
+ "fetched_at": "2026-12-29T07:50:18Z",
+ "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/350",
+ "state": "opened",
+ "draft": true,
+ "sha": "0079e0375fa38e5cdf8f2ae330293088093a61d9",
+ "updated_at": "2026-12-29T07:50:17.510Z",
+ "description_sha256": "464929d84abe42bd030214445fa3957a8704408298f526edd18e11474d5f046f",
+ "matches_draft": true,
+ "description": "stevia osk-widget: opt-in split (two thumb) layout for #72: left/right clusters, gap.\n\n`osk-widget` gained a \"spacer\" key use (units, not drawn); layouts can set a wider \"width\". `us-split.json` places keys left/right of an expandable spacer at all 4 levels; menu shows `English (US) (Split)`, picked there, not auto-selected. No `PosOskSplitWidget`, no JSON `null` markers, no NULL-symbol fix; non-xkb layouts load directly.\n\nOn device (4 orientations, injected touch): geometry 17/17, key hits 58/58, long-press 93 pass / 2 skipped, key-drag 79/79. Skips are observations, not zero assertions: central spring hold logged 20 POS_IS_OSK_KEY assertions across 4 orientations (still present); AT-SPI probe added separate assertions. Key drag on: crossing keys commits the key left (q to w types qw); entering a spacer cancels only the current key. Off: crossing cancels. Untested: real thumbs, multi-finger, touch cancel, vertical out-of-bounds drags, auto rotation. `meson test` 14/14.\n\nOpen: menu entry vs. auto wide layout; key sizing.\n\nCloses: https://gitlab.gnome.org/World/Phosh/stevia/-/issues/72\nSigned-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>\nAssisted-by: pi coding agent (LLM)"
+}

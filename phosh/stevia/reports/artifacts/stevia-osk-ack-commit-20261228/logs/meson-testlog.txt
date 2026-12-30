@@ -1,0 +1,355 @@
+Log of Meson test suite run on 2026-12-28T18:08:54.092479
+
+Inherited environment: PI_HUB_TRUST_FORWARDED_FOR=1 HTTPS_PROXY=http://127.0.0.1:7890 no_proxy=localhost,127.0.0.1,::1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,ustc.edu.cn,edu.cn,114.214.0.0/16,202.38.64.0/18,nexavlinks.com PI_HUB_PROXY_CIDRS=127.0.0.1/32 AI_AGENT=pi PI_SESSION_FILE=/home/xuqianhui/.pi/agent/sessions/--home-xuqianhui-y700-elden--/2026-12-28T08-44-20-031Z_fcc36c15-519e-4e11-af6a-eea3079fb9e1/392e49b2-6023-4174-879e-c5756050ab69/run-0/session.jsonl PI_PROVIDER=custom.ustc-pool USER=xuqianhui all_proxy=http://127.0.0.1:7890 XDG_SESSION_TYPE=wayland PI_HUB_UPLOAD_DIR=/home/xuqianhui/.cache/pi-hub/uploads SHLVL=1 HOME=/home/xuqianhui PI_SUBAGENT_CHILD=1 OLDPWD=/home/xuqianhui/y700-elden DESKTOP_SESSION=ubuntu NO_PROXY=localhost,127.0.0.1,::1,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,ustc.edu.cn,edu.cn,114.214.0.0/16,202.38.64.0/18,nexavlinks.com PI_CODING_AGENT=true PI_HUB_TOKEN=66a33751dd9bedf1998b491e10c2385ed4810f4d8b949390 PI_HUB_IDLE_MS=600000 IM_CONFIG_ENTRY=profile GTK_MODULES=gail:atk-bridge MANAGERPID=2134 PI_SUBAGENT_PARENT_SESSION=fcc36c15-519e-4e11-af6a-eea3079fb9e1 PI_SUBAGENT_RUNNER_PID=3147530 SYSTEMD_EXEC_PID=2952452 PI_SESSION_ID=01a2bc15-0232-7227-a4ef-0bf6fe4e3c86 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus PI_SUBAGENTS_PI_CODING_AGENT_PACKAGE_ROOT=/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-coding-agent DEBUGINFOD_URLS='https://debuginfod.ubuntu.com ' WAYLAND_DISPLAY=wayland-0 TMPDIR=/home/xuqianhui/.cache/pi-tmp https_proxy=http://127.0.0.1:7890 LOGNAME=xuqianhui ALL_PROXY=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 MANAGERPIDFDID=61528 JOURNAL_STREAM=10:15167580 _=/usr/bin/timeout MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/pi-hub.service/memory.pressure XDG_SESSION_CLASS=user PI_HUB_MAX_LIVE=5 USERNAME=xuqianhui GNOME_DESKTOP_SESSION_ID=this-is-deprecated PI_HUB_HOST=0.0.0.0 PI_AUTO_HANDOFF=manual PATH=/home/xuqianhui/.local/share/pi-node/current/bin:/home/xuqianhui/.local/share/pi-node/current/bin:/home/xuqianhui/.local/opt/adb-guard/bin:/home/xuqianhui/.pi/agent/bin:/home/xuqianhui/.local/opt/platform-tools:/home/xuqianhui/.local/bin:/home/xuqianhui/bin:/home/xuqianhui/.cargo/bin:/home/xuqianhui/go/bin:/home/xuqianhui/.local/share/fnm/aliases/default/bin:/home/xuqianhui/.local/share/fnm:/home/xuqianhui/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin INVOCATION_ID=2472de3f72f145afb3c8088c4a6cda4c XDG_MENU_PREFIX=gnome- PI_HUB_URL=http://127.0.0.1:6768 GNOME_SETUP_DISPLAY=unix:/tmp/.X11-unix/X1 XDG_RUNTIME_DIR=/run/user/1000 PI_SCRIPT_EXEC_WARN=off DISPLAY=:99 LANG=zh_CN.UTF-8 XDG_CURRENT_DESKTOP=ubuntu:GNOME DOTNET_BUNDLE_EXTRACT_BASE_DIR=/home/xuqianhui/.cache/dotnet_bundle_extract PI_REASONING_LEVEL=minimal XMODIFIERS=@im=ibus XDG_SESSION_DESKTOP=ubuntu XAUTHORITY=/home/xuqianhui/.cache/pi-tmp/xvfb-run.uNDrFo/Xauthority PI_MODEL=deepseek-flash SSH_AUTH_SOCK=/run/user/1000/gcr/ssh PI_HUB_PORT=6768 PI_ASYNC_NATIVE_RUNNER=1 SHELL=/bin/bash PI_HUB_ACCESS_LOG=1 QT_ACCESSIBILITY=1 PI_MANAGED_INSTALL_ROOT=/home/xuqianhui/.pi/agent/install GDMSESSION=ubuntu GPG_AGENT_INFO=/run/user/1000/gnupg/S.gpg-agent:0:1 QT_IM_MODULE=ibus PWD=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build XDG_CONFIG_DIRS=/etc/xdg/xdg-ubuntu:/etc/xdg JITI_ALIAS='{"@earendil-works/pi-coding-agent":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-coding-agent/dist/index.js","@earendil-works/pi-agent-core":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-agent-core/dist/index.js","@earendil-works/pi-tui":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-tui/dist/index.js","@earendil-works/pi-ai":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-ai/dist/compat.js","@earendil-works/pi-ai/compat":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-ai/dist/compat.js","@earendil-works/pi-ai/oauth":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-ai/dist/oauth.js","@earendil-works/pi-ai/providers/all":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-ai/dist/providers/all.js","typebox":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/typebox/build/index.mjs","typebox/compile":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/typebox/build/compile/index.mjs","typebox/value":"/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/typebox/build/value/index.mjs"}' XDG_DATA_DIRS=/usr/share/ubuntu:/usr/share/gnome:/home/xuqianhui/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/ XDG_SESSION_EXTRA_DEVICE_ACCESS=render:accel PI_HUB=1 HTTP_PROXY=http://127.0.0.1:7890 QT_IM_MODULES='wayland;ibus' PI_PACKAGE_DIR=/home/xuqianhui/.pi/agent/install/releases/1.12.0/node_modules/@earendil-works/pi-coding-agent MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA= 
+
+==================================== 1/14 ====================================
+test:         phosh-osk-stevia:Validate schema file
+start time:   10:08:54
+duration:     0.02s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=161 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 MESON_TEST_ITERATION=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/glib-compile-schemas --strict --dry-run /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data
+==============================================================================
+
+==================================== 2/14 ====================================
+test:         phosh-osk-stevia:Validate appstream file
+start time:   10:08:54
+duration:     0.02s
+result:       exit status 0
+command:      MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=241 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 MESON_TEST_ITERATION=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/appstreamcli validate --no-net data/mobi.phosh.Stevia.metainfo.xml
+----------------------------------- stdout -----------------------------------
+I: mobi.phosh.Stevia:12: description-first-para-too-short
+     The on screen keyboard has the following features:
+I: mobi.phosh.Stevia:~: developer-info-missing
+
+✔ 验证成功：信息：2, 细节：1
+==============================================================================
+
+==================================== 3/14 ====================================
+test:         phosh-osk-stevia:test-clipboard-manager
+start time:   10:08:54
+duration:     0.08s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' MALLOC_PERTURB_=42 NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-clipboard-manager
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sc10fc96ebe5ccf49ec8a461bf6b2bc86
+1..1
+# Start of pos tests
+# Start of clipboard-manager tests
+ok 1 /pos/clipboard-manager/new
+# End of clipboard-manager tests
+# End of pos tests
+==============================================================================
+
+==================================== 4/14 ====================================
+test:         phosh-osk-stevia:test-size-manager
+start time:   10:08:54
+duration:     0.11s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data MALLOC_PERTURB_=139 LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-size-manager
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sd519b27f2cb81c06a23abfe9d5643926
+1..10
+# Start of pos tests
+# Start of size-manager tests
+# Start of landscape tests
+# Start of display tests
+ok 1 /pos/size-manager/landscape/display/no_phys_height
+ok 2 /pos/size-manager/landscape/display/too_little_phys_height
+# End of display tests
+# Start of osk tests
+ok 3 /pos/size-manager/landscape/osk/too_little_logical_height
+# Start of scale_up tests
+ok 4 /pos/size-manager/landscape/osk/scale_up/l11@150
+ok 5 /pos/size-manager/landscape/osk/scale_up/transform
+ok 6 /pos/size-manager/landscape/osk/scale_up/fw13@150
+# End of scale_up tests
+# End of osk tests
+# End of landscape tests
+# Start of portrait tests
+# Start of osk tests
+ok 7 /pos/size-manager/portrait/osk/too_little_logical_height
+ok 8 /pos/size-manager/portrait/osk/too_little_physical_height
+# Start of scale_up tests
+ok 9 /pos/size-manager/portrait/osk/scale_up/op6t@250
+ok 10 /pos/size-manager/portrait/osk/scale_up/l5@200
+# End of scale_up tests
+# End of osk tests
+# End of portrait tests
+# End of size-manager tests
+# End of pos tests
+==============================================================================
+
+==================================== 5/14 ====================================
+test:         phosh-osk-stevia:test-completer
+start time:   10:08:54
+duration:     0.12s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' MALLOC_PERTURB_=125 NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-completer
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S0e1fa7e29667777cfae6639eae274821
+1..2
+# Start of pos tests
+# Start of completer tests
+ok 1 /pos/completer/grab_last_word
+ok 2 /pos/completer/find_prev_word_break
+# End of completer tests
+# End of pos tests
+==============================================================================
+
+==================================== 6/14 ====================================
+test:         phosh-osk-stevia:test-completers
+start time:   10:08:54
+duration:     0.14s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' MALLOC_PERTURB_=177 NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-completers
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S4802babeb0f6e4b11bfb955a7242128c
+1..3
+# Start of pos tests
+# Start of completer tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /pos/completer/pipe
+ok 2 /pos/completer/fzf
+ok 3 /pos/completer/varnam # SKIP Varnam completer not available
+# End of completer tests
+# End of pos tests
+==============================================================================
+
+==================================== 7/14 ====================================
+test:         phosh-osk-stevia:test-vk-driver
+start time:   10:08:54
+duration:     0.14s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data MALLOC_PERTURB_=84 LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-vk-driver
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S9b027541ec88a17bc31780d6b0bbbb9c
+1..1
+# Start of pos tests
+# Start of vk-driver tests
+# Start of overlay-keymap tests
+ok 1 /pos/vk-driver/overlay-keymap/keeps-reserved-keys
+# End of overlay-keymap tests
+# End of vk-driver tests
+# End of pos tests
+==============================================================================
+
+==================================== 8/14 ====================================
+test:         phosh-osk-stevia:test-completer-base
+start time:   10:08:54
+duration:     0.16s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 MALLOC_PERTURB_=10 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-completer-base
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S632410534463be9832104f812860534e
+1..1
+# Start of pos tests
+# Start of completer-base tests
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+ok 1 /pos/completer-base/test_punctuation
+# End of completer-base tests
+# End of pos tests
+==============================================================================
+
+==================================== 9/14 ====================================
+test:         phosh-osk-stevia:test-completer-hunspell
+start time:   10:08:54
+duration:     0.51s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' GSETTINGS_BACKEND=memory NO_AT_BRIDGE=1 MALLOC_CHECK_=2 MALLOC_PERTURB_=35 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-completer-hunspell
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S3a1fdcd84b58c110aa1a8ccd1b7e38cd
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..1
+# Start of pos tests
+# Start of completer tests
+# Start of hunspell tests
+ok 1 /pos/completer/hunspell/object # SKIP Hunspell data not found
+# End of hunspell tests
+# End of completer tests
+# End of pos tests
+==============================================================================
+
+=================================== 10/14 ====================================
+test:         phosh-osk-stevia:test-emoji-db
+start time:   10:08:54
+duration:     0.51s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data MALLOC_PERTURB_=193 LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-emoji-db
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S00e94fddda189deb8fd2547f5787b4e4
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..1
+# Start of pos tests
+# Start of emoji-db tests
+ok 1 /pos/emoji-db/match
+# End of emoji-db tests
+# End of pos tests
+==============================================================================
+
+=================================== 11/14 ====================================
+test:         phosh-osk-stevia:test-input-surface
+start time:   10:08:54
+duration:     0.53s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data MALLOC_PERTURB_=139 LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-input-surface
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S1b8f36c213f7ac5cef47f45d7a0d40ea
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..1
+# Start of pos tests
+# Start of osk-input-surface tests
+ok 1 /pos/osk-input-surface/build-layout-name
+# End of osk-input-surface tests
+# End of pos tests
+==============================================================================
+
+=================================== 12/14 ====================================
+test:         phosh-osk-stevia:test-osk-split-layout
+start time:   10:08:54
+duration:     0.57s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 MALLOC_PERTURB_=150 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-osk-split-layout
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S03864101cbb25bf31cd2e637ec04fcbb
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..4
+# Start of pos tests
+# Start of osk-split-layout tests
+ok 1 /pos/osk-split-layout/geometry
+ok 2 /pos/osk-split-layout/spring
+ok 3 /pos/osk-split-layout/spacer-not-pressable
+ok 4 /pos/osk-split-layout/same-keys
+# End of osk-split-layout tests
+# End of pos tests
+==============================================================================
+
+=================================== 13/14 ====================================
+test:         phosh-osk-stevia:test-load-layouts
+start time:   10:08:54
+duration:     0.90s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data MALLOC_PERTURB_=168 LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-load-layouts
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S987be279f2497c50a0010a4d7139cce4
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..1
+# Start of pos tests
+# Start of completer tests
+# Loading layout am
+# Loading layout ara
+# Loading layout be
+# Loading layout bg
+# Loading layout by
+# Loading layout ca
+# Loading layout ch+fr
+# Loading layout ch
+# Loading layout cz
+# Loading layout de
+# Loading layout dk
+# Loading layout ee
+# Loading layout epo
+# Loading layout es+cat
+# Loading layout es
+# Loading layout fi
+# Loading layout fr
+# Loading layout gb
+# Loading layout ge
+# Loading layout gr
+# Loading layout hr
+# Loading layout hu
+# Loading layout id
+# Loading layout il
+# Loading layout in+bolnagri
+# Loading layout in+mal
+# Loading layout ir
+# Loading layout is
+# Loading layout it
+# Loading layout ke
+# Loading layout kg
+# Loading layout kh
+# Loading layout la
+# Loading layout latam
+# Loading layout lt
+# Loading layout lv
+# Loading layout mk
+# Loading layout mn
+# Loading layout my
+# Loading layout nl
+# Loading layout no
+# Loading layout ph
+# Loading layout pl
+# Loading layout pt
+# Loading layout ro
+# Loading layout rs
+# Loading layout ru
+# Loading layout se
+# Loading layout si
+# Loading layout sk
+# Loading layout terminal
+# Loading layout th
+# Loading layout tr
+# Loading layout ua
+# Loading layout us+colemak
+# Loading layout us+dvorak
+# Loading layout us+workman
+# Loading layout us-split
+# Loading layout us
+# Loading layout vn
+# Loading layout za
+ok 1 /pos/completer/load_layouts
+# End of completer tests
+# End of pos tests
+==============================================================================
+
+=================================== 14/14 ====================================
+test:         phosh-osk-stevia:test-osk-widget
+start time:   10:08:54
+duration:     2.46s
+result:       exit status 0
+command:      GSETTINGS_SCHEMA_DIR=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/data LSAN_OPTIONS=suppressions=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=5 G_DEBUG=gc-friendly,fatal-warnings MESON_EXE_WRAPPER='qemu-aarch64 -L /opt/elden/arm64-sid' NO_AT_BRIDGE=1 MALLOC_CHECK_=2 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 ASAN_OPTIONS=fast_unwind_on_malloc=0 MESON_TEST_ITERATION=1 GSETTINGS_BACKEND=memory qemu-aarch64 -L /opt/elden/arm64-sid /home/xuqianhui/y700-elden/kernel/cache/build/stevia-osk-ack-20261228-build/_b/tests/test-osk-widget
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S42b6d6dcad18167f93a15138fbbfff2c
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation memory (GMemorySettingsBackend) for ‘gsettings-backend’
+# GLib-DEBUG: unsetenv() is not thread-safe and should not be used after threads are created
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..4
+# Start of pos tests
+# Start of osk-widget tests
+ok 1 /pos/osk-widget/switch_layer
+ok 2 /pos/osk-widget/char_popup_slide_select
+# slow test /pos/osk-widget/char_popup_slide_select executed in 1.22 secs
+ok 3 /pos/osk-widget/char_popup_lift_on_key
+# slow test /pos/osk-widget/char_popup_lift_on_key executed in 0.69 secs
+ok 4 /pos/osk-widget/spacer_keys
+# End of osk-widget tests
+# End of pos tests
+----------------------------------- stderr -----------------------------------
+WARNING: Glycin running without sandbox. Bubblewrap (bwrap) doesn't work in the environment.
+Gtk-Message: 10:08:55.208: Failed to load module "canberra-gtk-module"
+==============================================================================
+
+
+Ok:                14  
+Fail:              0   

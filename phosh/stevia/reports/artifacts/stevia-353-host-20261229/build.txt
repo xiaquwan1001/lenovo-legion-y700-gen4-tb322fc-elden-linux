@@ -1,0 +1,56 @@
+main=cd4d168b00187bdbc9cb702b6e3ee04ff9c53765 mr=f91a0df0063883fe1d0ccd9f719870d5aec75895
+1.10.1
+1.13.2
+aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+libgstreamer1.0-0:arm64	1.28.9-1
+libgtk-3-0t64:arm64	3.24.52-3
+libhunspell-1.7-0:arm64	1.7.6-3
+libwayland-client0:arm64	1.26.0-1
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  root/usr/bin/phoc
+f3f7eaca851478452216b18238b15aa615f536b71082b76011438a30c9b46c0a  root/usr/bin/wlr-randr
+ src/contrib/layersurface.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+A: warnings=0
+7941b544c6de061d0aa9d3a06728e62217d08c4812c9274c2984a19f88b297d9  A/src/contrib/layersurface.c
+9c260d4143aacf68bdd193c4fbdad7a3b2e2cd53e0e242a5427f6cfa63002412  build-A/src/phosh-osk-stevia
+   313b4:	97fffecb 	bl	30ee0 <phosh_layer_surface_get_type>
+   313d8:	97ff885a 	bl	13540 <g_type_check_instance_is_a@plt>
+   313f8:	97ff80d6 	bl	11750 <gtk_window_resize@plt>
+   31404:	97ff81f3 	bl	11bd0 <wl_proxy_get_version@plt>
+   31420:	97ff82cc 	bl	11f50 <wl_proxy_marshal_flags@plt>
+   31480:	97ff8394 	bl	122d0 <g_log_structured_standard@plt>
+   314ac:	97ff80a1 	bl	11730 <g_object_notify_by_pspec@plt>
+   314cc:	97ff8099 	bl	11730 <g_object_notify_by_pspec@plt>
+   31514:	97ff836f 	bl	122d0 <g_log_structured_standard@plt>
+B: warnings=0
+f8773fe1672742885da9d29f74f0f4d66f5b005f82f3d8b5132f7ab8c075b076  B/src/contrib/layersurface.c
+12b74bb716e582a3957b6074a6f59604563b482c3bba4591853d68dcb4ab7d94  build-B/src/phosh-osk-stevia
+   31e34:	97fffc2b 	bl	30ee0 <phosh_layer_surface_get_type>
+   31e58:	97ff85ba 	bl	13540 <g_type_check_instance_is_a@plt>
+   31e78:	97ff7e36 	bl	11750 <gtk_window_resize@plt>
+   31e80:	97ff7f54 	bl	11bd0 <wl_proxy_get_version@plt>
+   31ea0:	97ff802c 	bl	11f50 <wl_proxy_marshal_flags@plt>
+   31ea8:	97ffffae 	bl	31d60 <phosh_layer_surface_wl_surface_commit>
+   31f08:	97ff80f2 	bl	122d0 <g_log_structured_standard@plt>
+   31f34:	97ff7dff 	bl	11730 <g_object_notify_by_pspec@plt>
+   31f54:	97ff7df7 	bl	11730 <g_object_notify_by_pspec@plt>
+   31f9c:	97ff80cd 	bl	122d0 <g_log_structured_standard@plt>
+C: warnings=0
+e26f3273de7c69de79e4032815812b1c33c6564c5158124aa3a84e686ba21c92  C/src/contrib/layersurface.c
+cdacaa47782b1223e31b68b6adebc6a15711193e72a2ab0a0428e8a03badf86c  build-C/src/phosh-osk-stevia
+   313b4:	97fffecb 	bl	30ee0 <phosh_layer_surface_get_type>
+   313d8:	97ff885a 	bl	13540 <g_type_check_instance_is_a@plt>
+   313f8:	97ff80d6 	bl	11750 <gtk_window_resize@plt>
+   31400:	97ff81f4 	bl	11bd0 <wl_proxy_get_version@plt>
+   31420:	97ff82cc 	bl	11f50 <wl_proxy_marshal_flags@plt>
+   31428:	97ff88fa 	bl	13810 <gtk_widget_queue_draw@plt>
+   31488:	97ff8392 	bl	122d0 <g_log_structured_standard@plt>
+   314b4:	97ff809f 	bl	11730 <g_object_notify_by_pspec@plt>
+   314d4:	97ff8097 	bl	11730 <g_object_notify_by_pspec@plt>
+   3151c:	97ff836d 	bl	122d0 <g_log_structured_standard@plt>

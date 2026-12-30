@@ -519,11 +519,19 @@ def run_uinput_script(name, content, timeout=60):
     return rc, out
 
 
-def drag_lines(x0, y0, x1, y1, steps=8, hold_end=100):
-    lines = ["down 0 %d %d" % (x0, y0)]
+def drag_points(x0, y0, x1, y1, steps=8):
+    pts = [(int(x0), int(y0))]
     for i in range(1, steps + 1):
         x = int(round(x0 + (x1 - x0) * i / float(steps)))
         y = int(round(y0 + (y1 - y0) * i / float(steps)))
+        pts.append((x, y))
+    return pts
+
+
+def drag_lines(x0, y0, x1, y1, steps=8, hold_end=100):
+    pts = drag_points(x0, y0, x1, y1, steps)
+    lines = ["down 0 %d %d" % pts[0]]
+    for (x, y) in pts[1:]:
         lines.append("move 0 %d %d" % (x, y))
     if hold_end:
         lines.append("sleep %d" % hold_end)
@@ -927,10 +935,175 @@ def phase_t3():
 
 
 # --------------------------------------------------------------------------- T4
+# T4 key-drag 逐键提交契约（2026-12-27 用户裁决 A2；见
+#   phosh/stevia/reports/stevia-350-adjudication-options-20261226.md §2.0/§2.3）：
+#   KEY_DRAG 开时，手指每跨过一个可按键边界，提交刚离开的键（key-symbol+key-up）再按新键；
+#   释放时提交手指所在键；进入非按键区（spacer/键盘外）取消当前键并结束本次手势
+#   （已提交的中间键不撤回）；KEY_DRAG 关时跨边界取消。
+# t4_cases() 同时供 phase_t4()（设备）与 --selftest（host 参考模型）使用。
+
+def t4_cases(km):
+    """T4 逐键提交契约用例表：[(name, expected, (x0,y0), (x1,y1), steps, note)]（逻辑坐标）。"""
+    keys = km["keys"]
+    lw = float(km["logical_w"])
+    u = lw / float(km["layout_width"])
+    rows = km["rows"]
+
+    def kc(kid):
+        c = keys[kid]["logical_center"]
+        return (float(c["x"]), float(c["y"]))
+
+    def spring(row):
+        return (lw / 2.0, float(rows[row]["cy"]))
+
+    return [
+        ("drag-q-to-w", "qw", kc("q"), kc("w"), 8,
+         "逐键提交：跨入 w 提交 q，释放提交 w"),
+        ("drag-q-to-w-to-e", "qwe", kc("q"), kc("e"), 8,
+         "逐键提交跨两键：跨 w 提交 q、跨 e 提交 w，释放提交 e"),
+        ("drag-h-to-j", "hj", kc("h"), kc("j"), 8,
+         "右簇对称，同 q→w"),
+        ("drag-t-to-spring", "", kc("t"), spring(0), 8,
+         "邻接进入中央 spring：取消 t，不提交"),
+        ("drag-q-to-spring", "qwer", kc("q"), spring(0), 8,
+         "多键后落入 spacer：q/w/e/r 已提交保留，进入 spacer 只取消 t"),
+        ("drag-y-to-edge-spacer", "yuik", kc("y"),
+         (lw - 0.25 * u, float(rows[1]["cy"])), 8,
+         "长路径 y→u→i→k→l→右 0.5u spacer：进入 spacer 取消 l（期望由 --selftest 参考模型复算）"),
+        ("drag-a-to-left-spacer", "", kc("a"),
+         (0.25 * u, float(rows[1]["cy"])), 8,
+         "邻接左 0.5u spacer（无中间键）：取消 a"),
+        ("drag-v-to-spring-row2", "", kc("v"), spring(2), 8,
+         "row2 邻接中央 spacer：取消 v"),
+        ("drag-t-to-y-across-spring", "", kc("t"), kc("y"), 8,
+         "进入 spacer 即终止：余下 move 不再取得键"),
+    ]
+
+
+def native_to_logical(px, py, T):
+    """touch_native()（device/scripts/device-ctl）的反函数：面板原生坐标 → 逻辑坐标。"""
+    mw, mh = MODE
+    s = SCALE
+    if T == 0:
+        return (px / s, py / s)
+    if T == 90:
+        return ((mh - py) / s, px / s)
+    if T == 180:
+        return ((mw - px) / s, (mh - py) / s)
+    if T == 270:
+        return (py / s, (mw - px) / s)
+    raise ValueError("未标定朝向 %s" % T)
+
+
+def km_locate_model(km):
+    """host 参考模型：pos_osk_widget_locate_key()（DUT 0079e03 pos-osk-widget.c:955-986）的连续网格复算。
+
+    行 = keymap rows（首行 y0 为 off_y、行距为 key_height），列 = 各键 units 区间 + 间隙/行首尾的
+    spacer 格（us-split.json 的 use=spacer）；命中 spacer 格或出界返回 None（= DUT 返回 NULL）。
+    """
+    width = float(km["layout_width"])
+    u = float(km["logical_w"]) / width
+    rows = km["rows"]
+    key_height = float(rows[1]["y0"]) - float(rows[0]["y0"])
+    off_y = float(rows[0]["y0"])
+    cells = []
+    for r in rows:
+        row = []
+        prev = 0.0
+        for kid in r["keys"]:
+            u0 = float(km["keys"][kid]["units"][0])
+            u1 = float(km["keys"][kid]["units"][1])
+            if u0 > prev + 1e-9:
+                row.append((prev, u0, None))
+            row.append((u0, u1, kid))
+            prev = u1
+        if prev < width - 1e-9:
+            row.append((prev, width, None))
+        cells.append(row)
+    n_rows = len(rows)
+
+    def locate(x, y):
+        row_num = int((y - off_y) / key_height)  # C 截断（同 DUT）
+        if row_num < 0 or row_num >= n_rows:
+            return None
+        for (u0, u1, kid) in cells[row_num]:
+            if x <= u1 * u + 1e-9:
+                return kid
+        return None
+
+    return locate
+
+
+def simulate_t4(km, p0, p1, steps=8, keydrag=True, T=None):
+    """host 参考模型：KEY_DRAG 逐键提交状态机（DUT touch_event 1177-1214）复算一次 drag 的输出键序。"""
+    locate = km_locate_model(km)
+    keys = km["keys"]
+
+    def sym(kid):
+        s = keys[kid].get("symbols") or []
+        return s[0] if s else ""
+
+    if T is not None:
+        n0 = native(p0[0], p0[1], T)
+        n1 = native(p1[0], p1[1], T)
+        pts = [native_to_logical(x, y, T) for (x, y) in drag_points(n0[0], n0[1], n1[0], n1[1], steps)]
+    else:
+        pts = [p0] + [(p0[0] + (p1[0] - p0[0]) * i / float(steps),
+                       p0[1] + (p1[1] - p0[1]) * i / float(steps)) for i in range(1, steps + 1)]
+    cur = locate(pts[0][0], pts[0][1])
+    out = []
+    for (x, y) in pts[1:]:
+        if cur is None:
+            break                     # DUT: if (!self->current) return PROPAGATE
+        k = locate(x, y)
+        if k != cur:
+            if keydrag and k is not None:  # accept = KEY_DRAG && key != NULL
+                out.append(sym(cur))
+                cur = k
+            else:
+                cur = None            # cancel_press：不提交，手势终止
+    if cur is not None:               # TOUCH_END：提交当前键
+        out.append(sym(cur))
+    return "".join(out)
+
+
+def selftest(keymaps_dir):
+    """host-only selftest：用上机 keymap 复算 T4 逐键提交契约（不碰设备；需 device-ctl --dry-run 可用）。"""
+    d = Path(keymaps_dir)
+    total = 0
+    fails = 0
+    for T in ORIENTS:
+        p = d / ("keymap-T%d.json" % T)
+        if not p.exists():
+            print("[selftest] FAIL 缺 keymap: %s" % p)
+            return 1
+        km = json.loads(p.read_text(encoding="utf-8"))
+        for (name, expected, p0, p1, steps, note) in t4_cases(km):
+            got = simulate_t4(km, p0, p1, steps, True, T)
+            total += 1
+            if got != expected:
+                fails += 1
+                print("[selftest] FAIL T=%s %s model=%r expected=%r" % (T, name, got, expected))
+            else:
+                print("[selftest] PASS T=%s %s -> %r" % (T, name, got))
+        # 阴性：KEY_DRAG 关闭时 q→w 跨键取消（对应上机关闭对照）
+        q = km["keys"]["q"]["logical_center"]
+        w = km["keys"]["w"]["logical_center"]
+        got = simulate_t4(km, (q["x"], q["y"]), (w["x"], w["y"]), 8, False, T)
+        total += 1
+        if got != "":
+            fails += 1
+            print("[selftest] FAIL T=%s keydrag-off-q-to-w model=%r expected=''" % (T, got))
+        else:
+            print("[selftest] PASS T=%s keydrag-off-q-to-w -> ''" % T)
+    print("[selftest] %d/%d 符合期望（fails=%d）" % (total - fails, total, fails))
+    return 0 if fails == 0 else 1
+
+
 def phase_t4():
     global PHASE
     PHASE = "T4"
-    log("T4 start: key-drag（开启/关闭对照 + 阴性）四朝向")
+    log("T4 start: key-drag 逐键提交契约（A2；开启/关闭对照 + 阴性）四朝向")
     ep = journal_epoch()
     upload_scripts()
     for T in ORIENTS:
@@ -941,18 +1114,12 @@ def phase_t4():
             continue
         keys = km["keys"]
         lw = float(km["logical_w"])
-        u = lw / float(km["layout_width"])
         rows = km["rows"]
         rc, kd = keydrag_set("on")
         check("keydrag-on", rc == 0 and "key-drag" in kd, "key-drag on", kd, T=T)
         qn = native(keys["q"]["logical_center"]["x"], keys["q"]["logical_center"]["y"], T)
         wn = native(keys["w"]["logical_center"]["x"], keys["w"]["logical_center"]["y"], T)
-        hn = native(keys["h"]["logical_center"]["x"], keys["h"]["logical_center"]["y"], T)
-        jn = native(keys["j"]["logical_center"]["x"], keys["j"]["logical_center"]["y"], T)
-        tn = native(keys["t"]["logical_center"]["x"], keys["t"]["logical_center"]["y"], T)
         sn = native(lw / 2.0, rows[0]["cy"], T)
-        yn = native(keys["y"]["logical_center"]["x"], keys["y"]["logical_center"]["y"], T)
-        edge = native(lw - 0.25 * u, rows[1]["cy"], T)
         vn = native(keys["v"]["logical_center"]["x"], keys["v"]["logical_center"]["y"], T)
         # 1 同键微动（8 步 dy=6px）
         reset_target()
@@ -965,34 +1132,19 @@ def phase_t4():
         got = text_now()
         check("same-key-micro-move", rc1 == 0 and got == "q", repr("q"),
               "rc=%s text=%r %s" % (rc1, got, o1[:100]), T=T)
-        # 2 跨键 q->w
-        reset_target()
-        rc2, o2 = run_uinput_script("t4-T%d-q-to-w.ui" % T, drag_lines(qn[0], qn[1], wn[0], wn[1], 8, 100))
-        time.sleep(0.35)
-        got = text_now()
-        check("drag-q-to-w", rc2 == 0 and got == "w", repr("w"),
-              "rc=%s text=%r %s" % (rc2, got, o2[:100]), T=T)
-        # 3 右簇 h->j
-        reset_target()
-        rc3, o3 = run_uinput_script("t4-T%d-h-to-j.ui" % T, drag_lines(hn[0], hn[1], jn[0], jn[1], 8, 100))
-        time.sleep(0.35)
-        got = text_now()
-        check("drag-h-to-j", rc3 == 0 and got == "j", repr("j"),
-              "rc=%s text=%r %s" % (rc3, got, o3[:100]), T=T)
-        # 4 跨 spacer 取消: t->spring, y->row1 edge spacer
-        reset_target()
-        rc4, o4 = run_uinput_script("t4-T%d-t-to-spring.ui" % T, drag_lines(tn[0], tn[1], sn[0], sn[1], 8, 100))
-        time.sleep(0.35)
-        got = text_now()
-        check("drag-t-to-spring", rc4 == 0 and got == "", "",
-              "rc=%s text=%r %s" % (rc4, got, o4[:100]), T=T)
-        reset_target()
-        rc5, o5 = run_uinput_script("t4-T%d-y-to-edge.ui" % T, drag_lines(yn[0], yn[1], edge[0], edge[1], 8, 100))
-        time.sleep(0.35)
-        got = text_now()
-        check("drag-y-to-edge-spacer", rc5 == 0 and got == "", "",
-              "rc=%s text=%r %s" % (rc5, got, o5[:100]), T=T)
-        # 5 按住不动基线 v hold 200ms
+        # 2-8 逐键提交契约用例（t4_cases 与 --selftest 共用同一张表）
+        for (cname, expected, p0, p1, steps, note) in t4_cases(km):
+            n0 = native(p0[0], p0[1], T)
+            n1 = native(p1[0], p1[1], T)
+            reset_target()
+            rc, out = run_uinput_script(
+                "t4-T%d-%s.ui" % (T, cname),
+                drag_lines(n0[0], n0[1], n1[0], n1[1], steps, 100))
+            time.sleep(0.35)
+            got = text_now()
+            check(cname, rc == 0 and got == expected, repr(expected),
+                  "rc=%s text=%r %s | %s" % (rc, got, out[:90], note), T=T)
+        # 9 按住不动基线 v hold 200ms
         reset_target()
         rc6, o6 = run_uinput_script("t4-T%d-v-hold.ui" % T,
                                     "down 0 %d %d\nsleep 200\nup 0\n" % vn)
@@ -1063,9 +1215,18 @@ def write_checks():
 def main():
     global EV, LOG, PHASE
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ev", required=True)
-    ap.add_argument("--phase", required=True, choices=["t0", "t1", "t2", "t3", "t4"])
+    ap.add_argument("--ev")
+    ap.add_argument("--phase", choices=["t0", "t1", "t2", "t3", "t4"])
+    ap.add_argument("--selftest", action="store_true",
+                    help="host-only：用 keymap 复算 T4 逐键提交契约（不碰设备）")
+    ap.add_argument("--keymaps", default=str(
+        ROOT / "phosh/stevia/reports/artifacts/stevia-350-fixture-20261227T074240Z/keymaps"),
+        help="--selftest 用 keymap-T*.json 目录（默认 2026-12-27 上机 keymap）")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest(args.keymaps)
+    if not args.ev or not args.phase:
+        ap.error("--ev 与 --phase 必填（或 --selftest）")
     EV = Path(args.ev).resolve()
     (EV / "logs").mkdir(parents=True, exist_ok=True)
     LOG = (EV / "logs" / ("phase-%s.log" % args.phase)).open("a", encoding="utf-8")

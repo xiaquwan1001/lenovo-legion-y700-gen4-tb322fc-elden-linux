@@ -127,3 +127,16 @@ gnomeos 失败跑与 pre-patch 基线跑的唯一 env 差异是 runner 与镜像
   pre-patch 基线 1 绿，上游同时期 gnomeos 全绿）⇒ 不能宣称「以后不会重现」。
 - 可选后续（需用户/主 agent 决策，本轮未做）：在 fork 分支给 `.gitlab-ci.yml` 的 gnomeos 测试阶段加大 `MESON_TEST_TIMEOUT_MULTIPLIER` 或对 `memorytexture` 设
   `timeout:`/`parallel: false`；或向上游提 issue 说明 `memorytexture` 在无 GPU 容器的 90 s 预算过紧（仅建议，未发信、未改代码）。
+
+## 9 后续复核与 pipeline 当前唯一阻塞（2026-12-27 13:05 UTC）
+
+- `gnomeos-x86_64`：旧 job `7592520` 已由重跑 `7593413` success 取代，不再计入 pipeline 阻塞。
+- `macos-arm64`：非 allow_failure，仍失败，是当前唯一阻塞项。原 job `7592527`、复跑 `7593876`、再复跑 `7594333`（13:01:58Z 起，25 s 内失败）均同一错误：
+  `get_sources` 阶段 `fatal: unable to access 'https://gitlab.gnome.org/xuqianhui1001/gtk.git/': The requested URL returned error: 406`。
+  未进入编译/测试。完整 trace 已存 `phosh/reports/artifacts/gtk-10837-rootcause-20261227/job-7594333-macos-arm64-trace.log`。
+- 上游同基础设施故障：GNOME/gtk 项目近两日全部 `macos-arm64` job（`7587908` 等 9 个，2026-12-25 15:34Z 起）均同样 406 失败（最近成功的 `7569349` 是 12-22）；
+  且失败发生在 runner 从 `gitlab.gnome.org` HTTPS 拉源码阶段，与本分支 commit `f9e07ddc` 的 diff（仅 `gtk/deprecated/gtkentrycompletion.c`）无关。
+- `msys2-ucrt64`：`7592525` failed 但 `allow_failure=true`（原为 manual，12:20Z 被触发），失败点为上游代码 `gdk/win32/gdkcursor-win32.c` 的
+  `-Werror=maybe-uninitialized`（`maskbyte`/`mask_bit`），该文件本 MR 未改动；不阻塞 pipeline。
+- 当前 pipeline `1173787` 状态：success 16 / manual 9 / failed 2 / skipped 1；其中仅 `macos-arm64` 非 allow_failure。
+  结论：除等待 GNOME GitLab / MacStadium runner 的 406 基础设施恢复并重试 `macos-arm64` 外，本 MR 侧无可修复的代码或配置失败；不建议为绕过它往上游 MR 分支塞 `.gitlab-ci.yml` 改动。

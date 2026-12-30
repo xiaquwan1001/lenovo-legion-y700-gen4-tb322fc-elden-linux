@@ -1,0 +1,13 @@
+/opt/elden/arm64-sid/build-phosh-059-portal-access/build/src/phosh: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=7ea5711fcf540e4c609f6688feaa5e66db73de8b, for GNU/Linux 3.7.0, with debug_info, not stripped
+c38e850d1b46dbcb1a52d50a357be5d62b1b868e82855d4a7ec936cf1ea28177  /opt/elden/arm64-sid/build-phosh-059-portal-access/build/src/phosh
+size=10908280
+### meson test summary (from build log)
+=== 5/5 meson test: rotation-suggestion rotate-button-geometry
+ninja: Entering directory `/build-phosh-059-portal-access/build'
+ninja: no work to do.
+1/2 unit - phosh:rotate-button-geometry OK              0.04s
+2/2 unit - phosh:rotation-suggestion    OK              0.91s
+
+Ok:                2   
+Fail:              0   
+

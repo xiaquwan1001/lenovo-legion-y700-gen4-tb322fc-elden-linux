@@ -1,0 +1,159 @@
+# phosh 0.59.0 source excerpts (evidence snapshot, 2026-12-28)
+# tree: /opt/elden/arm64-sid/build-phosh-baseline/src  (meson.build version: '0.59.0'; Debian phosh 0.59.0 source)
+# sha256: 4e9c4d6441938b23e7c5f9e233d4d0943591a51692fdacb6e4cac30ef5d0a28f  src/portal-access-manager.c
+#         22ab77d59f10ef619e15d7639a9375e20a29602b257add46be8d5ba19e0e0b71  data/phosh-shell.portal
+#         cd500f85fd7e71de38974391255990b52950af54acb8b1cfa7f62debe8ca9d2e  data/phosh-portals.conf
+#         7536c41949f07942ca73380b8fdb182fe2ff3995f864e4fec854a0335a8fbbbc  src/dbus/org.freedesktop.impl.portal.xml
+#         d10d195ef9332880dc0d3d0260cd8f1dea4a9864929caf4dda90870b7eab50db  src/portal-request.c
+# 0.58.0 与 0.59.0 的 src/portal-access-manager.c 逐字节相同（diff 空；0.58.0 源在
+#   kernel/cache/build/phosh-src-0.58.0/phosh-0.58.0/src/portal-access-manager.c）。
+
+== src/portal-access-manager.c lines 77-145 ==
+    77	static gboolean
+    78	handle_access_dialog (PhoshDBusImplPortalAccess *object,
+    79	                      GDBusMethodInvocation     *invocation,
+    80	                      const char                *arg_handle,
+    81	                      const char                *arg_app_id,
+    82	                      const char                *arg_parent_window,
+    83	                      const char                *arg_title,
+    84	                      const char                *arg_subtitle,
+    85	                      const char                *arg_body,
+    86	                      GVariant                  *arg_options)
+    87	{
+    88	  const char *sender;
+    89	  const char *grant_label = NULL;
+    90	  const char *deny_label = NULL;
+    91	  g_autoptr (GIcon) icon = NULL;
+    92	  GVariant *choices = NULL;
+    93	  GVariant *icon_variant = g_variant_lookup_value (arg_options, "icon", G_VARIANT_TYPE_STRING);
+    94	  PhoshPortalAccessManager *self = PHOSH_PORTAL_ACCESS_MANAGER (object);
+    95	  g_autoptr (PhoshPortalRequest) request = NULL;
+    96	
+    97	  sender = g_dbus_method_invocation_get_sender (invocation);
+    98	  request = phosh_portal_request_new (sender, arg_app_id, arg_handle);
+    99	
+   100	  if (self->app_auth_prompt != NULL) {
+   101	    return FALSE;
+   102	  }
+   103	  if (icon_variant != NULL) {
+   104	    const char *icon_name_str = g_variant_get_string (icon_variant, NULL);
+   105	    icon = g_themed_icon_new (icon_name_str);
+   106	  }
+   107	  g_variant_lookup (arg_options, "grant_label", "&s", grant_label);
+   108	  g_variant_lookup (arg_options, "deny_label",  "&s", deny_label);
+   109	  choices = g_variant_lookup_value (arg_options, "choices",
+   110	                                    G_VARIANT_TYPE (PHOSH_APP_AUTH_PROMPT_CHOICES_FORMAT));
+   111	
+   112	  self->invocation = invocation;
+   113	  self->choices = choices;
+   114	  self->request = g_steal_pointer (&request);
+   115	  self->app_auth_prompt = PHOSH_APP_AUTH_PROMPT (
+   116	    phosh_app_auth_prompt_new (icon,
+   117	                               arg_title,
+   118	                               arg_subtitle,
+   119	                               arg_body,
+   120	                               grant_label,
+   121	                               deny_label,
+   122	                               FALSE,
+   123	                               choices));
+   124	
+   125	  g_signal_connect_object (self->app_auth_prompt,
+   126	                           "closed",
+   127	                           G_CALLBACK (on_access_dialog_closed),
+   128	                           self,
+   129	                           G_CONNECT_SWAPPED);
+   130	
+   131	  /* Show widget when not locked and keep that in sync */
+   132	  g_object_bind_property (phosh_shell_get_default (), "locked",
+   133	                          self->app_auth_prompt, "visible",
+   134	                          G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
+   135	
+   136	  phosh_portal_request_export (self->request, g_dbus_method_invocation_get_connection (invocation));
+   137	  return TRUE;
+   138	}
+   139	
+   140	static void
+   141	phosh_portal_access_manager_access_iface_init (PhoshDBusImplPortalAccessIface *iface)
+   142	{
+   143	  iface->handle_access_dialog = handle_access_dialog;
+   144	}
+   145	
+
+== src/portal-access-manager.c lines 40-48 (type wiring) and 20-22 (response codes) ==
+    20	#define PORTAL_ACCESS_DIALOG_GRANTED      0
+    21	#define PORTAL_ACCESS_DIALOG_DENIED       1
+    22	#define PORTAL_ACCESS_DIALOG_ALREADY_OPEN 2
+    31	typedef struct _PhoshPortalAccessManager {
+    32	  PhoshDBusImplPortalAccessSkeleton access_portal;
+    ...
+    43	G_DEFINE_TYPE_WITH_CODE (PhoshPortalAccessManager,
+    44	                         phosh_portal_access_manager,
+    45	                         PHOSH_DBUS_TYPE_IMPL_PORTAL_ACCESS_SKELETON,
+    46	                         G_IMPLEMENT_INTERFACE (
+    47	                           PHOSH_DBUS_TYPE_IMPL_PORTAL_ACCESS,
+    48	                           phosh_portal_access_manager_access_iface_init));
+
+== src/portal-request.c lines 110-124 ==
+   110	void
+   111	phosh_portal_request_export (PhoshPortalRequest *self, GDBusConnection *connection)
+   112	{
+   113	  g_autoptr (GError) error = NULL;
+   114	
+   115	  g_return_if_fail (PHOSH_IS_PORTAL_REQUEST (self));
+   116	  g_return_if_fail (G_IS_DBUS_CONNECTION (connection));
+   117	
+   118	  if (!g_dbus_interface_skeleton_export (G_DBUS_INTERFACE_SKELETON (self),
+   119	                                         connection, self->id,
+   120	                                         &error)) {
+   121	    g_warning ("Error exporting request: %s", error->message);
+   122	    self->exported = TRUE;
+   123	  }
+   124	}
+
+== data/phosh-shell.portal ==
+[portal]
+DBusName=mobi.phosh.Shell.Portal
+Interfaces=org.freedesktop.impl.portal.Access
+UseIn=phosh
+
+== data/phosh-portals.conf (0.59.0 原样) ==
+[preferred]
+default=phrosh;phosh;gtk;
+org.freedesktop.impl.portal.Access=phosh-shell;
+org.freedesktop.impl.portal.Background=none;
+org.freedesktop.impl.portal.Clipboard=none;
+org.freedesktop.impl.portal.GlobalShortcuts=none;
+org.freedesktop.impl.portal.InputCapture=none;
+org.freedesktop.impl.portal.RemoteDesktop=none;
+org.freedesktop.impl.portal.ScreenCast=wlr;
+org.freedesktop.impl.portal.Screenshot=gtk;wlr;
+org.freedesktop.impl.portal.Secret=gnome-keyring;
+org.freedesktop.impl.portal.Usb=none;
+
+== data/meson.build 130-137 (两个文件随 phosh 包安装) ==
+   130	install_data(
+   131	  'phosh-shell.portal',
+   132	  install_dir: datadir / 'xdg-desktop-portal' / 'portals',
+   133	)
+   134	install_data(
+   135	  'phosh-portals.conf',
+   136	  install_dir: datadir / 'xdg-desktop-portal',
+   137	)
+# debian/phosh.install 同列：/usr/share/xdg-desktop-portal/phosh-portals.conf
+#                           /usr/share/xdg-desktop-portal/portals/phosh-shell.portal
+# ⇒ 两个配置都由 phosh 二进制包（设备 0.59.0-1+b1）提供，非 xdg-desktop-portal-phosh。
+
+== src/dbus/org.freedesktop.impl.portal.xml ==
+<interface name="org.freedesktop.impl.portal.Access">
+  <method name="AccessDialog">
+    <arg type="o" name="handle" direction="in" />
+    <arg type="s" name="app_id" direction="in" />
+    <arg type="s" name="parent_window" direction="in" />
+    <arg type="s" name="title" direction="in" />
+    <arg type="s" name="subtitle" direction="in" />
+    <arg type="s" name="body" direction="in" />
+    <arg type="a{sv}" name="options" direction="in" />
+    <arg type="u" name="response" direction="out" />
+    <arg type="a{sv}" name="results" direction="out" />
+  </method>
+</interface>

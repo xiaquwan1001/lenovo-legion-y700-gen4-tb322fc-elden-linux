@@ -1,0 +1,15 @@
+# date: 2026-12-28
+# cmd: bash phosh/shell/scripts/portal-access-unknownmethod-selftest.sh --binary /opt/elden/arm64-sid/build-phosh-baseline/build/src/phosh
+# 二进制 = 本机 chroot 由 phosh 0.59.0 源编出的 /usr/libexec/phosh 对应件（aarch64 ELF, BuildID 5c47531218b6c21e61e73bd533afacbb16d02dbb）
+PASS[binary]: 命中 'Method %s is not implemented on interface %s'
+PASS[binary]: 命中 'AccessDialog'
+PASS[binary]: 命中 'mobi.phosh.Shell.Portal'
+PASS[binary]: 命中 'org.freedesktop.impl.portal.Access'
+PASS[binary]: 带 gdbus-codegen skeleton 的 UnknownMethod 文案（Access 门户走该 skeleton）
+rc=0
+
+# 旁证（host /usr/share/glib-2.0/codegen/codegen.py:3911，仓库外但为系统文件）：
+#   g_dbus_method_invocation_return_error (invocation, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD,
+#       "Method %s is not implemented on interface %s", method_name, interface_name);
+# 触发条件（codegen.py:3908-3911）：skeleton 的 _skeleton_handle_method_call 发 handle-<method>
+# 信号，g_value_get_boolean(return_value) 为 FALSE（无 handler 或 handler 返回 FALSE）时发该错误。

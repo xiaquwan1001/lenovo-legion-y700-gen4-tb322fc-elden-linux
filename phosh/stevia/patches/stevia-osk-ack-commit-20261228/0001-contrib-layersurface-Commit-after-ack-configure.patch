@@ -1,0 +1,16 @@
+diff --git a/src/contrib/layersurface.c b/src/contrib/layersurface.c
+index 9d58fb1..4bbe28c 100644
+--- a/src/contrib/layersurface.c
++++ b/src/contrib/layersurface.c
+@@ -86,6 +86,11 @@ layer_surface_configure (void                         *data,
+   priv = phosh_layer_surface_get_instance_private (self);
+   gtk_window_resize (GTK_WINDOW (self), width, height);
+   zwlr_layer_surface_v1_ack_configure (surface, serial);
++  /* The compositor only sees the ack once a wl_surface.commit carries it.
++   * GTK doesn't commit at all when the configure matches the size it already
++   * drew, so ack with a state-only commit. It doesn't attach a buffer, so an
++   * in-flight resize keeps its old buffer until GTK draws the new one. */
++  phosh_layer_surface_wl_surface_commit (self);
+ 
+   if (priv->configured_height != height) {
+     priv->configured_height = height;

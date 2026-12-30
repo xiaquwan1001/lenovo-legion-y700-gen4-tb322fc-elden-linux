@@ -1,0 +1,11 @@
+# job 7599620 gnomeos-x86_64 (pipeline 1174630, sha ee5a21397b) — key trace lines
+
+## test command line (trace line 3790)
+2026-12-28T11:54:31.821225Z 01E + dbus-run-session -- mutter --headless --wayland --no-x11 --virtual-monitor 1024x768 -- meson test -C _build --quiet --timeout-multiplier 15 --num-processes 8 --print-errorlogs --setup=wayland --suite=gtk --no-suite=failing --no-suite=failing --no-suite=wayland_failing --no-suite=flaky --no-suite=headless --no-suite=gsk-compare-broadway
+
+## test summary (trace lines 4288-4290)
+2026-12-28T12:02:33.109646Z 01O Ok:                9638
+2026-12-28T12:02:33.109646Z 01O Fail:              0   
+2026-12-28T12:02:33.109647Z 01O Skipped:           471 
+
+## no "Timeout:" / "Summary of Failures" lines in trace

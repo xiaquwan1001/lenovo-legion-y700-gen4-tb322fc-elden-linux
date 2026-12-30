@@ -1,0 +1,40 @@
+# gdk - gtk:memorytexture — extracted from job 7599620 artifacts _build/meson-logs/testlog-wayland.json
+# (streaming extraction; JSON is 148 MB uncompressed inside job-7599620-artifacts.zip)
+
+fields: {"result": "OK", "duration": 9.14819860458374, "returncode": 0, "starttime": 1798458877.8155394}
+slow_test_lines: 0
+tap_plan: 1..11360 listed in TAP; last line "ok 11360 /memorytexture/conversion_random/from-xbgr2101010/to-xbgr2101010"
+
+## TAP head (20 lines)
+TAP version 14
+# random seed: R02S9504d826ce85a8d2c240596ea1aea44a
+# GLib-GIO-DEBUG: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+1..11360
+# Start of memorytexture tests
+# Start of download_1x1 tests
+# Start of b8g8r8a8-premultiplied tests
+ok 1 /memorytexture/download_1x1/b8g8r8a8-premultiplied/local
+ok 2 /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl-native
+ok 3 /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl
+ok 4 /memorytexture/download_1x1/b8g8r8a8-premultiplied/gl-released
+ok 5 /memorytexture/download_1x1/b8g8r8a8-premultiplied/vulkan
+ok 6 /memorytexture/download_1x1/b8g8r8a8-premultiplied/png
+ok 7 /memorytexture/download_1x1/b8g8r8a8-premultiplied/png-pixbuf # SKIP the glypin-based pixbuf png loader mis-rounds (glycin#261)
+ok 8 /memorytexture/download_1x1/b8g8r8a8-premultiplied/tiff
+ok 9 /memorytexture/download_1x1/b8g8r8a8-premultiplied/tiff-pixbuf # SKIP the pixbuf tiff loader is broken (gdk-pixbuf#100)
+# End of b8g8r8a8-premultiplied tests
+# Start of a8r8g8b8-premultiplied tests
+ok 10 /memorytexture/download_1x1/a8r8g8b8-premultiplied/local
+ok 11 /memorytexture/download_1x1/a8r8g8b8-premultiplied/gl-native
+
+## TAP tail (10 lines)
+ok 11354 /memorytexture/conversion_random/from-xbgr2101010/to-g16-b16-r16-444
+ok 11355 /memorytexture/conversion_random/from-xbgr2101010/to-argb2101010-premultiplied
+ok 11356 /memorytexture/conversion_random/from-xbgr2101010/to-argb2101010
+ok 11357 /memorytexture/conversion_random/from-xbgr2101010/to-xrgb2101010
+ok 11358 /memorytexture/conversion_random/from-xbgr2101010/to-abgr2101010-premultiplied
+ok 11359 /memorytexture/conversion_random/from-xbgr2101010/to-abgr2101010
+ok 11360 /memorytexture/conversion_random/from-xbgr2101010/to-xbgr2101010
+# End of from-xbgr2101010 tests
+# End of conversion_random tests
+# End of memorytexture tests

@@ -1,0 +1,17 @@
+ 1/13 phosh-osk-stevia:Validate schema file    OK              0.02s
+ 2/13 phosh-osk-stevia:Validate appstream file OK              0.02s
+ 3/13 phosh-osk-stevia:test-clipboard-manager  OK              0.04s
+ 4/13 phosh-osk-stevia:test-completer          OK              0.05s
+ 5/13 phosh-osk-stevia:test-size-manager       OK              0.04s
+ 6/13 phosh-osk-stevia:test-completer-base     OK              0.06s
+ 7/13 phosh-osk-stevia:test-completers         OK              0.07s
+ 8/13 phosh-osk-stevia:test-vk-driver          OK              0.08s
+ 9/13 phosh-osk-stevia:test-completer-hunspell OK              0.47s
+10/13 phosh-osk-stevia:test-input-surface      OK              0.47s
+11/13 phosh-osk-stevia:test-emoji-db           OK              0.50s
+12/13 phosh-osk-stevia:test-load-layouts       OK              1.05s
+13/13 phosh-osk-stevia:test-osk-widget         OK              2.31s
+
+Ok:                13
+Fail:              0
+

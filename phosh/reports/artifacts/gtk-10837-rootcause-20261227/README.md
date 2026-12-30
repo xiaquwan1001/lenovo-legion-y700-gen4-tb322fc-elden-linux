@@ -46,3 +46,11 @@ for line in z.read('_build/meson-logs/testlog-wayland.json').decode().splitlines
         if 'memorytexture' in t['name']: print(t['result'], round(t['duration'],2))
 PY
 ```
+
+## 2026-12-27 13:05 UTC 追加：macos-arm64 406 证据
+
+- `job-7594333-macos-arm64-trace.log`：`GET /projects/41979/jobs/7594333/trace`（macos-arm64 复跑），`get_sources` 阶段
+  `fatal: unable to access 'https://gitlab.gnome.org/xuqianhui1001/gtk.git/': The requested URL returned error: 406`。
+- 复跑链：`7592527`（07:10Z）→ `7593876`（12:19Z）→ `7594333`（13:01Z），均 406 失败，runner 均为 `Gavin (sponsored by MacStadium)`。
+- 上游 665 最近 9 个 `macos-arm64` job（`7583570`…`7587908`，12-25 起）同错；最近成功 `7569349`（12-22）。
+- pipeline `1173787` 现在只剩 `macos-arm64` 一个非 allow_failure 失败项；`msys2-ucrt64` 失败为 allow_failure=true 且失败于未改动的上游 `gdk/win32/gdkcursor-win32.c`。

@@ -1,0 +1,7 @@
+byte-identical: runs.tsv
+byte-identical: serials.tsv
+byte-identical: samples.txt
+client-only matches: 43 runs, 301 configure rows; server fields unknown
+verified: superseded / no commit / delayed commit across steps / remap
+rejected: missing stop / beyond EOF / decreasing / partial line / duplicate tag
+B substituted for C: preflight exit 1 before kernel extraction

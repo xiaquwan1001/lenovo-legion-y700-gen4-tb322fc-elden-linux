@@ -1,0 +1,10 @@
+busy=TRUE  (patched: answer 2 ALREADY_OPEN) -> OK reply=(uint32 2, @a{sv} {})
+busy=FALSE (prompt free: answer 0) -> OK reply=(uint32 0, @a{sv} {})
+export_failure ok=0 exported=0
+export_success ok=1 exported=1
+PASS[busy=TRUE]: 已有 prompt ⇒ 回 (uint32 2, {})，不再是 UnknownMethod
+PASS[busy=FALSE]: prompt 空闲 ⇒ 正常回 (uint32 0, {})
+PASS[export-neg]: 导出失败时 exported 保持 FALSE（阴性对照，旧代码会误置 TRUE）
+PASS[export-pos]: 导出成功时 exported = TRUE
+PASS[guard-selftest]: busy=TRUE/FALSE + exported 阴性对照 全过
+model_rc=0

@@ -1,0 +1,29 @@
+--- a/src/portal-access-manager.c
++++ b/src/portal-access-manager.c
+@@ -98,7 +98,15 @@
+   request = phosh_portal_request_new (sender, arg_app_id, arg_handle);
+ 
+   if (self->app_auth_prompt != NULL) {
+-    return FALSE;
++    g_autoptr (GVariantDict) results = g_variant_dict_new (NULL);
++
++    /* A dialog is already up: answer "already open" (2) instead of
++     * returning FALSE, which the D-Bus skeleton turns into UnknownMethod */
++    phosh_dbus_impl_portal_access_complete_access_dialog (PHOSH_DBUS_IMPL_PORTAL_ACCESS (self),
++                                                          invocation,
++                                                          PORTAL_ACCESS_DIALOG_ALREADY_OPEN,
++                                                          g_variant_dict_end (results));
++    return TRUE;
+   }
+   if (icon_variant != NULL) {
+     const char *icon_name_str = g_variant_get_string (icon_variant, NULL);
+--- a/src/portal-request.c
++++ b/src/portal-request.c
+@@ -119,6 +119,7 @@
+                                          connection, self->id,
+                                          &error)) {
+     g_warning ("Error exporting request: %s", error->message);
++  } else {
+     self->exported = TRUE;
+   }
+ }

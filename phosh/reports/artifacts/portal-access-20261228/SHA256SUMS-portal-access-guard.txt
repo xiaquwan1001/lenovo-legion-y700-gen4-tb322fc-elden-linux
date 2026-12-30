@@ -1,0 +1,15 @@
+7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa  phosh/shell/patches/portal-access-guard-20261228/phosh-portals.conf
+f7d628c6f4b99a8f1a04d136623b5fa64daf92fb322e11783a0364df2d30aa78  phosh/shell/patches/portal-access-guard-20261228/0001-portal-access-answer-already-open.patch
+4f47d0e48e99fd2895a501ce474229a7e39f97c2248ae59500a39617186d1b65  phosh/shell/scripts/portal-access-conf-install.sh
+5371a19c288f6e8079609d44d32f8291c312671daf985187a2686f3b7f72a9ab  phosh/shell/scripts/portal-access-guard-selftest.sh
+dd33e752e3753ac741fbb2018a9507b12fb66745e43bc99500cdd95d40f1e77f  kernel/cache/build/phosh-059-portal-access/src/portal-access-manager.c
+0f14ddb37902ed839f7cbf6d7d7cc5774d39c6144cae97d9d227c1537089be78  kernel/cache/build/phosh-059-portal-access/src/portal-request.c
+c38e850d1b46dbcb1a52d50a357be5d62b1b868e82855d4a7ec936cf1ea28177  /opt/elden/arm64-sid/build-phosh-059-portal-access/build/src/phosh
+f8b4ae76f44b187494a96f874b7345d9e58e6edd29b6fdf3fe2b33bcaa642e45  phosh/reports/artifacts/portal-access-20261228/build-phosh-059-portal-access.log
+f268e58bebb20770e61cfbafebdc5436ff1574d36df41d5e8b7e430e83f8e3ad  phosh/reports/artifacts/portal-access-20261228/A-conf-validate.txt
+7586eae7dc10c1d1654f0f53ed63778c2ca680aaa9ac3702a47fb724a4ca5552  phosh/reports/artifacts/portal-access-20261228/A-install-rollback-drill.txt
+3cc7bcc939760545c14014e351529fac28df50be31c6801d8754b1aa23230e33  phosh/reports/artifacts/portal-access-20261228/B-patch-apply.txt
+f682d93ea061f756e9d0cae3f46bd68a4933f6767e8804c49586818aa0e97db5  phosh/reports/artifacts/portal-access-20261228/B-guard-selftest-model.txt
+b63119556c058b1356d687d8a9ffb02f3a25e4b95adeab596324c900f3cf9f6c  phosh/reports/artifacts/portal-access-20261228/B-guard-selftest-source.txt
+a3f3bfa17df90cb014037d56995b2a1850a30826624acf1a302ebe9549f1a0db  phosh/reports/artifacts/portal-access-20261228/B-build-binary.txt
+fdc2b7c58bb59e0125e4900952ffb285eeca84fee5203608aebd1ea77b7bcb5d  phosh/reports/portal-access-guard-landing-20261228.md

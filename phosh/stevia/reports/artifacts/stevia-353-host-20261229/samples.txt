@@ -1,0 +1,418 @@
+A-1050 readback: 2.000000 2.101562 2.000000
+A-1171 readback: 2.750000 1.250000 2.750000
+
+## A-cross close-WL-1
+[14:02:48.368517] {Default Queue}  -> wl_surface#48.set_buffer_scale(1)
+[14:02:48.368726] {Default Queue} zwlr_layer_surface_v1#52.closed()
+[14:02:48.369268] {Default Queue}  -> wl_surface#49.destroy()
+[14:02:48.369455] {Default Queue}  -> wl_surface#50.destroy()
+[14:02:48.369478] {Default Queue}  -> wl_surface#51.destroy()
+[14:02:48.369682] {Default Queue}  -> wl_surface#48.destroy()
+
+## A-cross other90
+A-cross cleanup -6 pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+
+## A-cross2 close-WL-1
+[14:05:12.238655] {Default Queue}  -> wl_surface#48.set_buffer_scale(1)
+[14:05:12.238797] {Default Queue} zwlr_layer_surface_v1#52.closed()
+[14:05:12.239137] {Default Queue}  -> wl_surface#49.destroy()
+[14:05:12.239251] {Default Queue}  -> wl_surface#50.destroy()
+[14:05:12.239263] {Default Queue}  -> wl_surface#51.destroy()
+[14:05:12.239392] {Default Queue}  -> wl_surface#48.destroy()
+
+## A-cross2 other90
+A-cross2 cleanup -6 pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+A-n1050 readback: 2.000000 2.101562 2.000000
+A-n1171 readback: 2.750000 1.250000 2.750000
+
+## A-rot 0-90
+[13:59:52.363570] {Default Queue} zwlr_layer_surface_v1#48.configure(18, 950, 242)
+[13:59:52.363696] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(18)
+[13:59:52.365038] {Default Queue}  -> wl_surface#44.set_buffer_scale(4)
+[13:59:52.374794] {Default Queue}  -> wl_shm_pool#52.create_buffer(new id wl_buffer#55, 0, 3800, 1064, 15200, 0)
+[13:59:52.771703] {Default Queue}  -> wl_surface#44.attach(wl_buffer#55, 0, 0)
+[13:59:52.771794] {Default Queue}  -> wl_surface#44.set_buffer_scale(4)
+[13:59:52.772150] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#53)
+[13:59:52.772180] {Default Queue}  -> wl_surface#44.commit()
+[13:59:52.866236] {Default Queue} zwlr_layer_surface_v1#48.configure(21, 950, 266)
+[13:59:52.866296] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(21)
+[13:59:52.866365] {Default Queue} wl_callback#53.done(57589824)
+(phoc:3290978): phoc-layer-surface-DEBUG: 13:59:52.350: Layersurface 0x73585ed71f70: current pending serial: 0, new pending serial 18
+(phoc:3290978): phoc-layer-surface-DEBUG: 13:59:52.773: Layersurface 0x73585ed71f70: current pending serial: 18, new pending serial 21
+(phoc:3290978): phoc-layout-transaction-WARNING **: 13:59:55.353: Timeout (3000ms) expired with 1 configures pending
+B-1050 readback: 2.000000 2.101562 2.000000
+B-1171 readback: 2.750000 1.250000 2.750000
+
+## B-cross close-WL-1
+[14:02:48.227880] {Default Queue}  -> wl_surface#48.set_buffer_scale(1)
+[14:02:48.228016] {Default Queue} zwlr_layer_surface_v1#52.closed()
+[14:02:48.228368] {Default Queue}  -> wl_surface#49.destroy()
+[14:02:48.228482] {Default Queue}  -> wl_surface#50.destroy()
+[14:02:48.228494] {Default Queue}  -> wl_surface#51.destroy()
+[14:02:48.228626] {Default Queue}  -> wl_surface#48.destroy()
+
+## B-cross other90
+B-cross cleanup -6 pos-app:ERROR:../B/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+B-n1050 readback: 2.000000 2.101562 2.000000
+B-n1171 readback: 2.750000 1.250000 2.750000
+
+## B-rot 0-90
+[13:59:52.363828] {Default Queue} zwlr_layer_surface_v1#48.configure(18, 950, 242)
+[13:59:52.363953] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(18)
+[13:59:52.363980] {Default Queue}  -> wl_surface#44.commit()
+[13:59:52.365575] {Default Queue}  -> wl_surface#44.set_buffer_scale(4)
+[13:59:52.373989] {Default Queue}  -> wl_shm_pool#52.create_buffer(new id wl_buffer#55, 0, 3800, 1064, 15200, 0)
+[13:59:52.753175] {Default Queue}  -> wl_surface#44.attach(wl_buffer#55, 0, 0)
+[13:59:52.753228] {Default Queue}  -> wl_surface#44.set_buffer_scale(4)
+[13:59:52.753460] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#53)
+[13:59:52.753474] {Default Queue}  -> wl_surface#44.commit()
+[13:59:52.846407] {Default Queue} zwlr_layer_surface_v1#48.configure(21, 950, 266)
+[13:59:52.846459] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(21)
+[13:59:52.846470] {Default Queue}  -> wl_surface#44.commit()
+[13:59:52.846532] {Default Queue} wl_callback#53.done(57589804)
+(phoc:3290965): phoc-layer-surface-DEBUG: 13:59:52.354: Layersurface 0x78843cbd1f70: current pending serial: 0, new pending serial 18
+(phoc:3290965): phoc-layer-surface-DEBUG: 13:59:52.364: layer-surface ack'ed serial 18
+(phoc:3290965): phoc-layout-transaction-DEBUG: 13:59:52.364: Layout transaction finished after 10ms
+(phoc:3290965): phoc-layer-surface-DEBUG: 13:59:52.754: Layersurface 0x78843cbd1f70: current pending serial: 0, new pending serial 21
+(phoc:3290965): phoc-layer-surface-DEBUG: 13:59:52.847: layer-surface ack'ed serial 21
+(phoc:3290965): phoc-layout-transaction-DEBUG: 13:59:52.847: Layout transaction finished after 93ms
+
+## C-1050 scale
+[14:01:55.686376] {Default Queue} zwlr_layer_surface_v1#48.configure(18, 914, 242)
+[14:01:55.686454] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(18)
+[14:01:55.686812] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:01:56.487543] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:01:56.489237] {Default Queue}  -> wl_shm_pool#56.create_buffer(new id wl_buffer#57, 0, 2742, 726, 10968, 0)
+[14:01:56.837348] {Default Queue}  -> wl_surface#44.attach(wl_buffer#57, 0, 0)
+[14:01:56.837396] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:01:56.837587] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#52)
+[14:01:56.837601] {Default Queue}  -> wl_surface#44.commit()
+[14:01:56.853829] {Default Queue} wl_callback#52.done(57713811)
+(phoc:3320884): phoc-layer-surface-DEBUG: 14:01:55.683: Layersurface 0x78cb1375f9a0: current pending serial: 0, new pending serial 18
+(phoc:3320884): phoc-layer-surface-DEBUG: 14:01:56.838: layer-surface ack'ed serial 18
+(phoc:3320884): phoc-layout-transaction-DEBUG: 14:01:56.838: Layout transaction finished after 1154ms
+
+## C-1050 back
+[14:01:59.233958] {Default Queue} zwlr_layer_surface_v1#48.configure(21, 960, 242)
+[14:01:59.234027] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(21)
+[14:01:59.234359] {Default Queue}  -> wl_surface#44.set_buffer_scale(2)
+[14:01:59.317829] {Default Queue}  -> wl_surface#44.set_buffer_scale(2)
+[14:01:59.319382] {Default Queue}  -> wl_shm_pool#49.create_buffer(new id wl_buffer#51, 0, 1920, 484, 7680, 0)
+[14:01:59.369791] {Default Queue}  -> wl_surface#44.attach(wl_buffer#51, 0, 0)
+[14:01:59.369841] {Default Queue}  -> wl_surface#44.set_buffer_scale(2)
+[14:01:59.370018] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#54)
+[14:01:59.370031] {Default Queue}  -> wl_surface#44.commit()
+[14:01:59.376915] {Default Queue} wl_callback#54.done(57716334)
+(phoc:3320884): phoc-layer-surface-DEBUG: 14:01:59.233: Layersurface 0x78cb1375f9a0: current pending serial: 0, new pending serial 21
+(phoc:3320884): phoc-layer-surface-DEBUG: 14:01:59.370: layer-surface ack'ed serial 21
+(phoc:3320884): phoc-layout-transaction-DEBUG: 14:01:59.370: Layout transaction finished after 137ms
+C-1050 readback: 2.000000 2.101562 2.000000
+
+## C-1171 scale
+[14:02:10.877879] {Default Queue} zwlr_layer_surface_v1#48.configure(18, 865, 266)
+[14:02:10.877966] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(18)
+[14:02:10.878480] {Default Queue}  -> wl_surface#44.set_buffer_scale(2)
+[14:02:11.713773] {Default Queue}  -> wl_surface#44.set_buffer_scale(2)
+[14:02:11.727451] {Default Queue}  -> wl_shm_pool#53.create_buffer(new id wl_buffer#54, 0, 1730, 1068, 6920, 0)
+[14:02:12.084510] {Default Queue}  -> wl_surface#44.attach(wl_buffer#54, 0, 0)
+[14:02:12.084584] {Default Queue}  -> wl_surface#44.set_buffer_scale(2)
+[14:02:12.084922] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#51)
+[14:02:12.084951] {Default Queue}  -> wl_surface#44.commit()
+[14:02:12.102235] {Default Queue} zwlr_layer_surface_v1#48.configure(21, 865, 534)
+[14:02:12.102289] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(21)
+[14:02:12.102386] {Default Queue} wl_callback#51.done(57729060)
+[14:02:12.171427] {Default Queue}  -> wl_shm_pool#51.create_buffer(new id wl_buffer#57, 0, 1730, 1068, 6920, 0)
+[14:02:12.203579] {Default Queue}  -> wl_surface#44.attach(wl_buffer#57, 0, 0)
+[14:02:12.203628] {Default Queue}  -> wl_surface#44.set_buffer_scale(2)
+[14:02:12.203769] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#49)
+[14:02:12.203784] {Default Queue}  -> wl_surface#44.commit()
+[14:02:12.215526] {Default Queue} wl_callback#49.done(57729173)
+(phoc:3330330): phoc-layer-surface-DEBUG: 14:02:10.874: Layersurface 0x73fad3b53110: current pending serial: 0, new pending serial 18
+(phoc:3330330): phoc-layer-surface-DEBUG: 14:02:12.085: Layersurface 0x73fad3b53110: current pending serial: 18, new pending serial 21
+(phoc:3330330): phoc-layer-surface-DEBUG: 14:02:12.204: layer-surface ack'ed serial 21
+(phoc:3330330): phoc-layout-transaction-DEBUG: 14:02:12.204: Layout transaction finished after 1329ms
+
+## C-1171 back
+[14:02:14.434829] {Default Queue} zwlr_layer_surface_v1#48.configure(23, 393, 534)
+[14:02:14.434906] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(23)
+[14:02:14.435400] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:02:14.520307] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:02:14.530947] {Default Queue}  -> wl_shm_pool#53.create_buffer(new id wl_buffer#54, 0, 1179, 1602, 4716, 0)
+[14:02:14.592947] {Default Queue}  -> wl_surface#44.attach(wl_buffer#54, 0, 0)
+[14:02:14.592999] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:02:14.593166] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#52)
+[14:02:14.593179] {Default Queue}  -> wl_surface#44.commit()
+[14:02:14.607180] {Default Queue} zwlr_layer_surface_v1#48.configure(26, 393, 266)
+[14:02:14.607262] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(26)
+[14:02:14.607404] {Default Queue} wl_callback#52.done(57731564)
+[14:02:14.681865] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:02:14.682999] {Default Queue}  -> wl_shm_pool#51.create_buffer(new id wl_buffer#57, 0, 1179, 798, 4716, 0)
+[14:02:14.717598] {Default Queue}  -> wl_surface#44.attach(wl_buffer#57, 0, 0)
+[14:02:14.717647] {Default Queue}  -> wl_surface#44.set_buffer_scale(3)
+[14:02:14.717829] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#49)
+[14:02:14.717842] {Default Queue}  -> wl_surface#44.commit()
+[14:02:14.730952] {Default Queue} wl_callback#49.done(57731688)
+(phoc:3330330): phoc-layer-surface-DEBUG: 14:02:14.434: Layersurface 0x73fad3b53110: current pending serial: 0, new pending serial 23
+(phoc:3330330): phoc-layer-surface-DEBUG: 14:02:14.593: Layersurface 0x73fad3b53110: current pending serial: 23, new pending serial 26
+(phoc:3330330): phoc-layer-surface-DEBUG: 14:02:14.718: layer-surface ack'ed serial 26
+(phoc:3330330): phoc-layout-transaction-DEBUG: 14:02:14.718: Layout transaction finished after 284ms
+C-1171 readback: 2.750000 1.250000 2.750000
+
+## C-cross start
+[14:02:41.966345] {Default Queue} wl_callback#3.done(10)
+[14:02:42.042671] {Default Queue} wl_callback#9.done(10)
+[14:02:42.044704] {Default Queue} wl_callback#24.done(10)
+[14:02:42.044839] {Default Queue} wl_callback#27.done(10)
+[14:02:42.044946] {Default Queue} wl_callback#34.done(10)
+[14:02:42.188116] {Default Queue} wl_callback#24.done(10)
+[14:02:44.171486] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:02:44.176351] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+[14:02:44.176483] {Default Queue}  -> zwlr_layer_surface_v1#52.set_margin(0, 0, -200, 0)
+[14:02:44.176540] {Default Queue}  -> wl_surface#48.commit()
+[14:02:44.219207] {Default Queue} zwlr_layer_surface_v1#52.configure(14, 952, 200)
+[14:02:44.219340] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(14)
+[14:02:44.219590] {Default Queue} wl_callback#53.done(14)
+(phosh-osk-stevia:3347401): pos-input-surface-WARNING **: 14:02:44.272: Animation did not finish in time: 0.000000
+[14:02:44.272284] {Default Queue}  -> zwlr_layer_surface_v1#52.set_margin(0, 0, 0, 0)
+[14:02:44.272415] {Default Queue}  -> wl_surface#48.commit()
+[14:02:44.300939] {Default Queue}  -> wl_surface#48.commit()
+[14:02:44.339995] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:02:44.345896] {Default Queue}  -> wl_shm_pool#53.create_buffer(new id wl_buffer#55, 0, 1904, 484, 7616, 0)
+[14:02:44.714109] {Default Queue}  -> wl_surface#48.attach(wl_buffer#55, 0, 0)
+[14:02:44.714182] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:02:44.715042] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+[14:02:44.715088] {Default Queue}  -> wl_surface#48.commit()
+[14:02:44.724889] {Default Queue} zwlr_layer_surface_v1#52.configure(17, 952, 242)
+[14:02:44.724908] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(17)
+(phoc:3346104): phoc-layer-surface-DEBUG: 14:02:44.218: Layersurface 0x764f171176d0: current pending serial: 0, new pending serial 14
+(phoc:3346104): phoc-layer-surface-DEBUG: 14:02:44.278: layer-surface ack'ed serial 14
+(phoc:3346104): phoc-layout-transaction-DEBUG: 14:02:44.278: Layout transaction finished after 59ms
+(phoc:3346104): phoc-layer-surface-DEBUG: 14:02:44.716: Layersurface 0x764f171176d0: current pending serial: 0, new pending serial 17
+(phoc:3346104): phoc-layout-transaction-WARNING **: 14:02:47.719: Timeout (3000ms) expired with 1 configures pending
+
+## C-cross close-WL-1
+[14:02:48.334332] {Default Queue}  -> wl_surface#48.set_buffer_scale(1)
+[14:02:48.334461] {Default Queue} zwlr_layer_surface_v1#52.closed()
+[14:02:48.334818] {Default Queue}  -> wl_surface#49.destroy()
+[14:02:48.334940] {Default Queue}  -> wl_surface#50.destroy()
+[14:02:48.334953] {Default Queue}  -> wl_surface#51.destroy()
+[14:02:48.335125] {Default Queue}  -> wl_surface#48.destroy()
+
+## C-cross other90
+C-cross cleanup -6 pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+
+## C-cross2 close-WL-1
+[14:05:12.288745] {Default Queue}  -> wl_surface#48.set_buffer_scale(1)
+[14:05:12.288880] {Default Queue} zwlr_layer_surface_v1#52.closed()
+[14:05:12.289214] {Default Queue}  -> wl_surface#49.destroy()
+[14:05:12.289326] {Default Queue}  -> wl_surface#50.destroy()
+[14:05:12.289338] {Default Queue}  -> wl_surface#51.destroy()
+[14:05:12.289466] {Default Queue}  -> wl_surface#48.destroy()
+
+## C-cross2 other90
+C-cross2 cleanup -6 pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+
+## C-life hide
+[14:02:25.931791] {Default Queue}  -> wl_surface#44.commit()
+[14:02:25.949044] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -45, 0)
+[14:02:25.949094] {Default Queue}  -> wl_surface#44.commit()
+[14:02:25.965274] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -84, 0)
+[14:02:25.965305] {Default Queue}  -> wl_surface#44.commit()
+[14:02:25.981492] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -118, 0)
+[14:02:25.981538] {Default Queue}  -> wl_surface#44.commit()
+[14:02:25.998794] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -146, 0)
+[14:02:25.998879] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.015119] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -170, 0)
+[14:02:26.015197] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.031418] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -189, 0)
+[14:02:26.031491] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.048684] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -205, 0)
+[14:02:26.048736] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.064895] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -217, 0)
+[14:02:26.064940] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.082126] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -226, 0)
+[14:02:26.082162] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.098334] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -233, 0)
+[14:02:26.098371] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.115518] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -237, 0)
+[14:02:26.115557] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.131701] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -240, 0)
+[14:02:26.131741] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.148951] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -241, 0)
+[14:02:26.149011] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.165291] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.181483] {Default Queue}  -> wl_surface#44.commit()
+[14:02:26.198666] {Default Queue}  -> zwlr_layer_surface_v1#48.set_margin(0, 0, -242, 0)
+[14:02:26.199029] {Default Queue}  -> wl_surface#45.destroy()
+[14:02:26.199157] {Default Queue}  -> wl_surface#46.destroy()
+[14:02:26.199171] {Default Queue}  -> wl_surface#47.destroy()
+[14:02:26.199274] {Default Queue}  -> wl_surface#44.destroy()
+
+## C-life hidden90
+
+## C-life remap
+[14:02:32.994412] {Default Queue}  -> zwlr_layer_shell_v1#34.get_layer_surface(new id zwlr_layer_surface_v1#55, wl_surface#52, nil, 2, "osk")
+[14:02:32.994507] {Default Queue}  -> zwlr_layer_surface_v1#55.set_margin(0, 0, -266, 0)
+[14:02:32.994547] {Default Queue}  -> wl_surface#52.commit()
+[14:02:32.995201] {Default Queue} zwlr_layer_surface_v1#55.configure(21, 950, 242)
+[14:02:32.995237] {Default Queue}  -> zwlr_layer_surface_v1#55.ack_configure(21)
+[14:02:32.995290] {Default Queue} wl_callback#44.done(21)
+[14:02:32.996800] {Default Queue}  -> wl_surface#52.commit()
+[14:02:32.997055] {Default Queue}  -> zwlr_layer_surface_v1#55.set_margin(0, 0, -242, 0)
+[14:02:32.997087] {Default Queue}  -> wl_surface#52.commit()
+[14:02:32.997287] {Default Queue}  -> zwlr_layer_surface_v1#55.set_margin(0, 0, -266, 0)
+[14:02:33.003166] {Default Queue}  -> wl_surface#52.set_buffer_scale(4)
+[14:02:33.008474] {Default Queue}  -> wl_shm_pool#44.create_buffer(new id wl_buffer#47, 0, 3800, 1064, 15200, 0)
+[14:02:33.360560] {Default Queue}  -> wl_surface#52.attach(wl_buffer#47, 0, 0)
+[14:02:33.360646] {Default Queue}  -> wl_surface#52.set_buffer_scale(4)
+[14:02:33.360864] {Default Queue}  -> wl_surface#52.frame(new id wl_callback#48)
+[14:02:33.360877] {Default Queue}  -> wl_surface#52.commit()
+[14:02:33.361665] {Default Queue} zwlr_layer_surface_v1#55.configure(22, 950, 266)
+[14:02:33.361718] {Default Queue}  -> zwlr_layer_surface_v1#55.ack_configure(22)
+(phosh-osk-stevia:3339602): pos-input-surface-WARNING **: 14:02:33.390: Animation did not finish in time: 0.000000
+[14:02:33.391065] {Default Queue}  -> zwlr_layer_surface_v1#55.set_margin(0, 0, 0, 0)
+[14:02:33.391158] {Default Queue}  -> wl_surface#52.commit()
+[14:02:33.493466] {Default Queue} wl_callback#48.done(57750451)
+[14:02:33.493724] {Default Queue}  -> wl_surface#52.commit()
+[14:02:33.562756] {Default Queue}  -> wl_shm_pool#48.create_buffer(new id wl_buffer#45, 0, 3800, 1064, 15200, 0)
+[14:02:33.609851] {Default Queue}  -> wl_surface#52.attach(wl_buffer#45, 0, 0)
+[14:02:33.609904] {Default Queue}  -> wl_surface#52.set_buffer_scale(4)
+[14:02:33.610043] {Default Queue}  -> wl_surface#52.frame(new id wl_callback#53)
+[14:02:33.610057] {Default Queue}  -> wl_surface#52.commit()
+[14:02:33.719698] {Default Queue} wl_callback#53.done(57750677)
+(phoc:3339534): phoc-layer-surface-DEBUG: 14:02:32.995: Layersurface 0x786cd3e82120: current pending serial: 0, new pending serial 21
+(phoc:3339534): phoc-layer-surface-DEBUG: 14:02:32.997: layer-surface ack'ed serial 21
+(phoc:3339534): phoc-layout-transaction-DEBUG: 14:02:32.997: Layout transaction finished after 2ms
+(phoc:3339534): phoc-layer-surface-DEBUG: 14:02:33.361: Layersurface 0x786cd3e82120: current pending serial: 0, new pending serial 22
+(phoc:3339534): phoc-layer-surface-DEBUG: 14:02:33.391: layer-surface ack'ed serial 22
+(phoc:3339534): phoc-layout-transaction-DEBUG: 14:02:33.391: Layout transaction finished after 30ms
+
+## C-life visible0
+[14:02:36.520808] {Default Queue} zwlr_layer_surface_v1#55.configure(24, 595, 266)
+[14:02:36.520882] {Default Queue}  -> zwlr_layer_surface_v1#55.ack_configure(24)
+[14:02:36.521737] {Default Queue}  -> wl_surface#52.set_buffer_scale(4)
+[14:02:36.532281] {Default Queue}  -> wl_shm_pool#53.create_buffer(new id wl_buffer#44, 0, 2380, 1064, 9520, 0)
+[14:02:36.610407] {Default Queue}  -> wl_surface#52.attach(wl_buffer#44, 0, 0)
+[14:02:36.610457] {Default Queue}  -> wl_surface#52.set_buffer_scale(4)
+[14:02:36.610776] {Default Queue}  -> wl_surface#52.frame(new id wl_callback#54)
+[14:02:36.610790] {Default Queue}  -> wl_surface#52.commit()
+[14:02:36.634277] {Default Queue} zwlr_layer_surface_v1#55.configure(27, 595, 242)
+[14:02:36.634329] {Default Queue}  -> zwlr_layer_surface_v1#55.ack_configure(27)
+[14:02:36.634411] {Default Queue} wl_callback#54.done(57753591)
+[14:02:36.704763] {Default Queue}  -> wl_surface#52.set_buffer_scale(4)
+[14:02:36.705905] {Default Queue}  -> wl_shm_pool#48.create_buffer(new id wl_buffer#45, 0, 2380, 968, 9520, 0)
+[14:02:36.746794] {Default Queue}  -> wl_surface#52.attach(wl_buffer#45, 0, 0)
+[14:02:36.746844] {Default Queue}  -> wl_surface#52.set_buffer_scale(4)
+[14:02:36.747018] {Default Queue}  -> wl_surface#52.frame(new id wl_callback#47)
+[14:02:36.747030] {Default Queue}  -> wl_surface#52.commit()
+[14:02:36.770018] {Default Queue} wl_callback#47.done(57753727)
+(phoc:3339534): phoc-layer-surface-DEBUG: 14:02:36.519: Layersurface 0x786cd3e82120: current pending serial: 0, new pending serial 24
+(phoc:3339534): phoc-layer-surface-DEBUG: 14:02:36.611: Layersurface 0x786cd3e82120: current pending serial: 24, new pending serial 27
+(phoc:3339534): phoc-layer-surface-DEBUG: 14:02:36.747: layer-surface ack'ed serial 27
+(phoc:3339534): phoc-layout-transaction-DEBUG: 14:02:36.747: Layout transaction finished after 227ms
+C-n1050 readback: 2.000000 2.101562 2.000000
+C-n1171 readback: 2.750000 1.250000 2.750000
+
+## C-nresume start
+[14:07:11.388102] {Default Queue} wl_callback#3.done(10)
+[14:07:11.460464] {Default Queue} wl_callback#9.done(10)
+[14:07:11.462277] {Default Queue} wl_callback#24.done(10)
+[14:07:11.462409] {Default Queue} wl_callback#27.done(10)
+[14:07:11.462515] {Default Queue} wl_callback#34.done(10)
+[14:07:11.603235] {Default Queue} wl_callback#24.done(10)
+[14:07:13.595757] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:13.600609] {Default Queue}  -> zwlr_layer_shell_v1#36.get_layer_surface(new id zwlr_layer_surface_v1#52, wl_surface#48, nil, 2, "osk")
+[14:07:13.600742] {Default Queue}  -> zwlr_layer_surface_v1#52.set_margin(0, 0, -200, 0)
+[14:07:13.600794] {Default Queue}  -> wl_surface#48.commit()
+[14:07:13.643625] {Default Queue} zwlr_layer_surface_v1#52.configure(14, 952, 200)
+[14:07:13.643851] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(14)
+[14:07:13.644276] {Default Queue} wl_callback#53.done(14)
+(phosh-osk-stevia:3372102): pos-input-surface-WARNING **: 14:07:13.733: Animation did not finish in time: 0.000000
+[14:07:13.733439] {Default Queue}  -> zwlr_layer_surface_v1#52.set_margin(0, 0, 0, 0)
+[14:07:13.733558] {Default Queue}  -> wl_surface#48.commit()
+[14:07:13.762822] {Default Queue}  -> wl_surface#48.commit()
+[14:07:13.800568] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:13.806235] {Default Queue}  -> wl_shm_pool#53.create_buffer(new id wl_buffer#55, 0, 1904, 484, 7616, 0)
+[14:07:14.181412] {Default Queue}  -> wl_surface#48.attach(wl_buffer#55, 0, 0)
+[14:07:14.181481] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:14.182315] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#58)
+[14:07:14.182356] {Default Queue}  -> wl_surface#48.commit()
+[14:07:14.192215] {Default Queue} zwlr_layer_surface_v1#52.configure(19, 952, 242)
+[14:07:14.192234] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(19)
+(phoc:3372047): phoc-layer-surface-DEBUG: 14:07:13.642: Layersurface 0x700d408c76d0: current pending serial: 0, new pending serial 14
+(phoc:3372047): phoc-layer-surface-DEBUG: 14:07:13.742: layer-surface ack'ed serial 14
+(phoc:3372047): phoc-layout-transaction-DEBUG: 14:07:13.742: Layout transaction finished after 100ms
+(phoc:3372047): phoc-layer-surface-DEBUG: 14:07:14.183: Layersurface 0x700d408c76d0: current pending serial: 0, new pending serial 19
+(phoc:3372047): phoc-layout-transaction-WARNING **: 14:07:17.186: Timeout (3000ms) expired with 1 configures pending
+
+## C-nresume uncover-WL-1
+[14:07:17.810449] {Default Queue} wl_callback#58.done(58034768)
+[14:07:17.880927] {Default Queue}  -> wl_shm_pool#58.create_buffer(new id wl_buffer#57, 0, 1904, 484, 7616, 0)
+[14:07:17.910110] {Default Queue}  -> wl_surface#48.attach(wl_buffer#57, 0, 0)
+[14:07:17.910159] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:17.910373] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#59)
+[14:07:17.910386] {Default Queue}  -> wl_surface#48.commit()
+[14:07:17.919590] {Default Queue} wl_callback#59.done(58034877)
+[14:07:17.920684] {Default Queue}  -> wl_shm_pool#59.create_buffer(new id wl_buffer#56, 0, 1904, 484, 7616, 0)
+[14:07:17.955881] {Default Queue}  -> wl_surface#48.attach(wl_buffer#56, 0, 0)
+[14:07:17.955931] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:17.956857] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#60)
+[14:07:17.956882] {Default Queue}  -> wl_surface#48.commit()
+[14:07:17.963428] {Default Queue} wl_callback#60.done(58034921)
+[14:07:17.964343] {Default Queue}  -> wl_shm_pool#60.create_buffer(new id wl_buffer#53, 0, 1904, 484, 7616, 0)
+[14:07:17.994716] {Default Queue}  -> wl_surface#48.attach(wl_buffer#53, 0, 0)
+[14:07:17.994765] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:17.995156] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#55)
+[14:07:17.995174] {Default Queue}  -> wl_surface#48.commit()
+[14:07:18.000701] {Default Queue} wl_callback#55.done(58034958)
+[14:07:18.001606] {Default Queue}  -> wl_shm_pool#55.create_buffer(new id wl_buffer#58, 0, 1904, 484, 7616, 0)
+[14:07:18.030284] {Default Queue}  -> wl_surface#48.attach(wl_buffer#58, 0, 0)
+[14:07:18.030332] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:18.030719] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#57)
+[14:07:18.030739] {Default Queue}  -> wl_surface#48.commit()
+[14:07:18.036277] {Default Queue} wl_callback#57.done(58034994)
+[14:07:18.037291] {Default Queue}  -> wl_shm_pool#57.create_buffer(new id wl_buffer#59, 0, 1904, 484, 7616, 0)
+[14:07:18.065756] {Default Queue}  -> wl_surface#48.attach(wl_buffer#59, 0, 0)
+[14:07:18.065806] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:18.066187] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#56)
+[14:07:18.066205] {Default Queue}  -> wl_surface#48.commit()
+[14:07:18.071539] {Default Queue} wl_callback#56.done(58035029)
+(phoc:3372047): phoc-layer-surface-DEBUG: 14:07:17.910: layer-surface ack'ed serial 19
+(phoc:3372047): phoc-layout-transaction-CRITICAL **: 14:07:17.910: phoc_layout_transaction_notify_layer_configured: assertion 'self->pending_layer_configures > 0' failed
+
+## C-nresume front90
+[14:07:22.027868] {Default Queue} zwlr_layer_surface_v1#52.configure(21, 760, 242)
+[14:07:22.028011] {Default Queue}  -> zwlr_layer_surface_v1#52.ack_configure(21)
+[14:07:22.028551] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:22.029721] {Default Queue}  -> wl_shm_pool#55.create_buffer(new id wl_buffer#58, 0, 1520, 484, 6080, 0)
+[14:07:22.059316] {Default Queue}  -> wl_surface#48.attach(wl_buffer#58, 0, 0)
+[14:07:22.059371] {Default Queue}  -> wl_surface#48.set_buffer_scale(2)
+[14:07:22.059546] {Default Queue}  -> wl_surface#48.frame(new id wl_callback#53)
+[14:07:22.059559] {Default Queue}  -> wl_surface#48.commit()
+[14:07:22.084717] {Default Queue} wl_callback#53.done(58039042)
+(phoc:3372047): phoc-layer-surface-DEBUG: 14:07:22.024: Layersurface 0x700d408c76d0: current pending serial: 0, new pending serial 21
+(phoc:3372047): phoc-layer-surface-DEBUG: 14:07:22.065: layer-surface ack'ed serial 21
+(phoc:3372047): phoc-layout-transaction-DEBUG: 14:07:22.065: Layout transaction finished after 41ms
+
+## C-rot 0-90
+[13:59:52.369728] {Default Queue} zwlr_layer_surface_v1#48.configure(18, 950, 242)
+[13:59:52.369910] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(18)
+[13:59:52.371669] {Default Queue}  -> wl_surface#44.set_buffer_scale(4)
+[13:59:52.383936] {Default Queue}  -> wl_shm_pool#52.create_buffer(new id wl_buffer#55, 0, 3800, 1064, 15200, 0)
+[13:59:52.770596] {Default Queue}  -> wl_surface#44.attach(wl_buffer#55, 0, 0)
+[13:59:52.770691] {Default Queue}  -> wl_surface#44.set_buffer_scale(4)
+[13:59:52.771066] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#53)
+[13:59:52.771095] {Default Queue}  -> wl_surface#44.commit()
+[13:59:52.862219] {Default Queue} zwlr_layer_surface_v1#48.configure(21, 950, 266)
+[13:59:52.862280] {Default Queue}  -> zwlr_layer_surface_v1#48.ack_configure(21)
+[13:59:52.862389] {Default Queue} wl_callback#53.done(57589820)
+[13:59:52.929516] {Default Queue}  -> wl_shm_pool#53.create_buffer(new id wl_buffer#51, 0, 3800, 1064, 15200, 0)
+[13:59:52.975976] {Default Queue}  -> wl_surface#44.attach(wl_buffer#51, 0, 0)
+[13:59:52.976028] {Default Queue}  -> wl_surface#44.set_buffer_scale(4)
+[13:59:52.976164] {Default Queue}  -> wl_surface#44.frame(new id wl_callback#54)
+[13:59:52.976181] {Default Queue}  -> wl_surface#44.commit()
+[13:59:53.064450] {Default Queue} wl_callback#54.done(57590022)
+(phoc:3290991): phoc-layer-surface-DEBUG: 13:59:52.364: Layersurface 0x73327d311e60: current pending serial: 0, new pending serial 18
+(phoc:3290991): phoc-layer-surface-DEBUG: 13:59:52.771: Layersurface 0x73327d311e60: current pending serial: 18, new pending serial 21
+(phoc:3290991): phoc-layer-surface-DEBUG: 13:59:52.976: layer-surface ack'ed serial 21
+(phoc:3290991): phoc-layout-transaction-DEBUG: 13:59:52.976: Layout transaction finished after 612ms

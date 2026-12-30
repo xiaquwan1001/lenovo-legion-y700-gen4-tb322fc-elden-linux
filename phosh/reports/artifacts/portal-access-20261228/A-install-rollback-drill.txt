@@ -1,0 +1,69 @@
+### host drill root=/tmp/portal-conf-drill.jkj4Wa
+PASS[parser]: GLib.KeyFile 解析成功 groups=['preferred']
+  default=phrosh;phosh;gtk;
+  org.freedesktop.impl.portal.Access=gtk;
+  org.freedesktop.impl.portal.Background=none;
+  org.freedesktop.impl.portal.Clipboard=none;
+  org.freedesktop.impl.portal.GlobalShortcuts=none;
+  org.freedesktop.impl.portal.InputCapture=none;
+  org.freedesktop.impl.portal.RemoteDesktop=none;
+  org.freedesktop.impl.portal.ScreenCast=wlr;
+  org.freedesktop.impl.portal.Screenshot=gtk;wlr;
+  org.freedesktop.impl.portal.Secret=gnome-keyring;
+  org.freedesktop.impl.portal.Usb=none;
+PASS[parser]: Access 首后端=gtk（值='gtk;'）
+PASS[target]: /usr/share/xdg-desktop-portal/portals/gtk.portal 存在且 Interfaces 声明 org.freedesktop.impl.portal.Access
+NOTE[target]: default 的后端 phrosh 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/phrosh.portal 不存在，设备侧可能有）
+NOTE[target]: default 的后端 phosh 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/phosh.portal 不存在，设备侧可能有）
+PASS[target]: default 后端 gtk -> /usr/share/xdg-desktop-portal/portals/gtk.portal 存在
+NOTE[target]: org.freedesktop.impl.portal.ScreenCast 的后端 wlr 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/wlr.portal 不存在，设备侧可能有）
+PASS[target]: org.freedesktop.impl.portal.Screenshot 后端 gtk -> /usr/share/xdg-desktop-portal/portals/gtk.portal 存在
+NOTE[target]: org.freedesktop.impl.portal.Screenshot 的后端 wlr 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/wlr.portal 不存在，设备侧可能有）
+PASS[target]: org.freedesktop.impl.portal.Secret 后端 gnome-keyring -> /usr/share/xdg-desktop-portal/portals/gnome-keyring.portal 存在
+PASS[conf]: 派生 phosh-portals.conf 解析 + Access=gtk 目标文件存在性检查通过
+PASS[install]: target=/tmp/portal-conf-drill.jkj4Wa/etc/xdg-desktop-portal/phosh-portals.conf
+sha256(conf)=7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa
+sha256(target)=7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa
+next: systemctl --user restart xdg-desktop-portal
+install_rc=0
+target_exists=YES
+7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa  /tmp/portal-conf-drill.jkj4Wa/etc/xdg-desktop-portal/phosh-portals.conf
+status: exists target=/tmp/portal-conf-drill.jkj4Wa/etc/xdg-desktop-portal/phosh-portals.conf sha256=7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa
+status: MATCH 派生件
+rollback: 删除派生件 /tmp/portal-conf-drill.jkj4Wa/etc/xdg-desktop-portal/phosh-portals.conf
+PASS[rollback]: target 已不存在（absent）
+next: systemctl --user restart xdg-desktop-portal
+rollback_rc=0
+target_absent_after_rollback=YES
+### user-scope drill
+PASS[parser]: GLib.KeyFile 解析成功 groups=['preferred']
+  default=phrosh;phosh;gtk;
+  org.freedesktop.impl.portal.Access=gtk;
+  org.freedesktop.impl.portal.Background=none;
+  org.freedesktop.impl.portal.Clipboard=none;
+  org.freedesktop.impl.portal.GlobalShortcuts=none;
+  org.freedesktop.impl.portal.InputCapture=none;
+  org.freedesktop.impl.portal.RemoteDesktop=none;
+  org.freedesktop.impl.portal.ScreenCast=wlr;
+  org.freedesktop.impl.portal.Screenshot=gtk;wlr;
+  org.freedesktop.impl.portal.Secret=gnome-keyring;
+  org.freedesktop.impl.portal.Usb=none;
+PASS[parser]: Access 首后端=gtk（值='gtk;'）
+PASS[target]: /usr/share/xdg-desktop-portal/portals/gtk.portal 存在且 Interfaces 声明 org.freedesktop.impl.portal.Access
+NOTE[target]: default 的后端 phrosh 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/phrosh.portal 不存在，设备侧可能有）
+NOTE[target]: default 的后端 phosh 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/phosh.portal 不存在，设备侧可能有）
+PASS[target]: default 后端 gtk -> /usr/share/xdg-desktop-portal/portals/gtk.portal 存在
+NOTE[target]: org.freedesktop.impl.portal.ScreenCast 的后端 wlr 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/wlr.portal 不存在，设备侧可能有）
+PASS[target]: org.freedesktop.impl.portal.Screenshot 后端 gtk -> /usr/share/xdg-desktop-portal/portals/gtk.portal 存在
+NOTE[target]: org.freedesktop.impl.portal.Screenshot 的后端 wlr 在 /usr/share/xdg-desktop-portal/portals 无对应 .portal（/usr/share/xdg-desktop-portal/portals/wlr.portal 不存在，设备侧可能有）
+PASS[target]: org.freedesktop.impl.portal.Secret 后端 gnome-keyring -> /usr/share/xdg-desktop-portal/portals/gnome-keyring.portal 存在
+PASS[conf]: 派生 phosh-portals.conf 解析 + Access=gtk 目标文件存在性检查通过
+PASS[install]: target=/tmp/fakehome-3609140/.config/xdg-desktop-portal/phosh-portals.conf
+sha256(conf)=7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa
+sha256(target)=7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa
+next: systemctl --user restart xdg-desktop-portal
+-rw-r--r-- 1 xuqianhui xuqianhui 690 Dec 28 19:47 /tmp/fakehome-3609140/.config/xdg-desktop-portal/phosh-portals.conf
+rollback: 删除派生件 /tmp/fakehome-3609140/.config/xdg-desktop-portal/phosh-portals.conf
+PASS[rollback]: target 已不存在（absent）
+next: systemctl --user restart xdg-desktop-portal
+user_target_absent_after_rollback=YES

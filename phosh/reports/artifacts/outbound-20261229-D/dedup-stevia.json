@@ -1,0 +1,71 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-29T07:47:02Z",
+ "forge": "gitlab",
+ "backend": "glab api issues+merge_requests state=all search",
+ "repo": "World/Phosh/stevia",
+ "keywords": [
+  "ack_configure",
+  "configure commit",
+  "layersurface",
+  "layer surface",
+  "transaction timeout",
+  "commit after ack",
+  "3000ms timeout"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 343,
+   "title": "Add Fcitx5 support",
+   "state": "opened",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-01T05:00:24.937Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/343",
+   "_kw": [
+    "configure commit"
+   ]
+  },
+  {
+   "number": 349,
+   "title": "input-surface: Prevent typing indicator redrawing the whole surface",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2026-12-11T14:05:38.057Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/349",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 57,
+   "title": "Make sure we sync dictionary and input purpose",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2023-01-29T11:18:28.782Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/57",
+   "_kw": [
+    "layer surface"
+   ]
+  },
+  {
+   "number": 53,
+   "title": "Update Layer surface from phosh",
+   "state": "merged",
+   "isPullRequest": true,
+   "updatedAt": "2023-01-26T11:00:41.987Z",
+   "web_url": "https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/53",
+   "_kw": [
+    "layer surface"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": []
+}

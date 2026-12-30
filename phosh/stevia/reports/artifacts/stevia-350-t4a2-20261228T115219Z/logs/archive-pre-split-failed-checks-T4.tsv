@@ -1,0 +1,7 @@
+T4	270	osk-session	FAIL	PASS	nseg': 0}, {'y0': 1146, 'y1': 1311, 'nseg': 10}, {'y0': 1325, 'y1': 1490, 'nseg': 9}, {'y0': 1504, 'y1': 1669, 'nseg': 9}, {'y0': 1683, 'y1': 1849, 'nseg': 6}]）	
+T4	90	osk-session	FAIL	PASS	nseg': 0}, {'y0': 1146, 'y1': 1311, 'nseg': 10}, {'y0': 1325, 'y1': 1490, 'nseg': 9}, {'y0': 1504, 'y1': 1669, 'nseg': 9}, {'y0': 1683, 'y1': 1849, 'nseg': 6}]）	
+T4	0	osk-session	FAIL	PASS	nseg': 0}, {'y0': 2358, 'y1': 2505, 'nseg': 10}, {'y0': 2518, 'y1': 2665, 'nseg': 9}, {'y0': 2678, 'y1': 2825, 'nseg': 9}, {'y0': 2838, 'y1': 2985, 'nseg': 6}]）	
+T4	180	osk-session	FAIL	PASS	nseg': 0}, {'y0': 2358, 'y1': 2505, 'nseg': 10}, {'y0': 2518, 'y1': 2665, 'nseg': 9}, {'y0': 2678, 'y1': 2825, 'nseg': 9}, {'y0': 2838, 'y1': 2985, 'nseg': 6}]）	
+T4		keydrag-restore	PASS	baseline ['key-indicator']	['key-indicator'] [lock] acquired（1 pid=3630021）	
+T4		journal-no-critical	PASS	0	critical=0 lines=1	
+T4		journal-no-touch-assertion	PASS	0 (excl a11y probe)	assertion=0 a11y_probe=0	

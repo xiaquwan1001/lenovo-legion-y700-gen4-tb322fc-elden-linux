@@ -1,0 +1,6 @@
+Host staging, isolated user/system roots; no --conf
+c84ef11d54fba176892fa724698e36602e84ccfd3954cca8a9a0f4389365c24f  phosh/shell/scripts/portal-camera-device.sh
+f04715dfb2d69869ac86048091b42bc5ad0c7e932cff4353dec071c5a7789053  phosh/shell/scripts/portal-camera-window.sh
+ffca96f36529b071bf638eb0db56a12cfa3fbc3118b51c14ea897e5c7ce0193b  phosh/shell/scripts/portal-access-conf-install.sh
+7c114d196622528d061a63ef16dfbd474885d8416ea0c1770ba949fb57ddabaa  phosh/shell/patches/portal-access-guard-20261228/phosh-portals.conf
+shellcheck and syntax PASS

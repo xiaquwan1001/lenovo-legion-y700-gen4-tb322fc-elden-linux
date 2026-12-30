@@ -1,0 +1,8 @@
+# date: 2026-12-28
+# cmd: bash phosh/shell/scripts/portal-access-unknownmethod-selftest.sh
+# host: x86_64, GLib 2.88.0, gdbus-codegen 2.88, dbus-run-session
+busy=TRUE  (phosh: app_auth_prompt != NULL) -> ERROR name=g-dbus-error-quark message=GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+busy=FALSE (prompt free) -> OK reply=(uint32 0, @a{sv} {})
+PASS[repro]: handler 返回 FALSE ⇒ 精确复现设备上的 UnknownMethod 串
+PASS[repro]: handler 返回 TRUE ⇒ 正常回 (response 0, results)
+rc=0

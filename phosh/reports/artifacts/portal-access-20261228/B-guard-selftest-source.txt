@@ -1,0 +1,3 @@
+PASS[source]: guard 分支回 PORTAL_ACCESS_DIALOG_ALREADY_OPEN(2) + return TRUE（无 return FALSE）
+PASS[source]: export 失败分支不含 exported=TRUE，else 分支置 exported=TRUE
+source_rc=0

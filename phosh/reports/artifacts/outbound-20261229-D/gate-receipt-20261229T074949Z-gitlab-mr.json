@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-29T07:49:49Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "World/Phosh/stevia",
+ "draft": "phosh/stevia/stevia-350/drafts/stevia-350-four-orientation-20261228/final-mr-350-description-20261229.md",
+ "draft_sha256": "a3d61e3cacaabc86afeb61a580a820235f9e3909c672b2f9e37831be6d29db0e",
+ "inputs_sha256": "a3d61e3cacaabc86afeb61a580a820235f9e3909c672b2f9e37831be6d29db0e",
+ "ttl_until": "2026-12-29T11:49:49Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "cpg",
+ "counts": {
+  "pass": 20,
+  "warn": 1,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "World/Phosh/stevia 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：stevia: osk-widget split layout data and spacer key"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：opt-in two-thumb split layout on wide screens without a separate split widget"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：existing osk-widget key use and layout JSON; no PosOskSplitWidget"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 4 条，选择贴入已有线：attach:https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/350 (update own MR de…"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（11 行 / 1194 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：test-count，url，real-device"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "含 Signed-off-by"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=2"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=0 comments_24h=0 merged_total=1）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：Y700 phosh logical 950x595, stevia build 42acc13b / 0079e037; injected touch fixture"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：four-orientation fixture run: T3 skips holding central spring; with key drag q to w produ…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：split layout spacer support and us-split.json; description updates test results only"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

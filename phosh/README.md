@@ -8,7 +8,7 @@
 - `phoc/`：**phoc 合成器**。主题内任务小节：`phoc-838/`（MR !838 layout-transaction 拆分/rework + upstream draft）、
   `edge-swipe/`（!829 edge swipe + 复现）、`rotation/`（旋转过渡动画 r113–r122）、`osk/`（输入法激活/弹出/键盘抓取/extkbd）；
   其余 output-power / syncobj / touch-swipe / pointer-drag 等留组件根。
-- `stevia/`：**stevia OSK**。主题内任务小节：`stevia-350/`（!350 split two-thumb 键盘 r111–r117 + rework）；
+- `stevia/`：**stevia OSK**。[!353 单屏上机清单与双屏对照](stevia/reports/stevia-353-device-plan-20261229.md) · [GTK3 主机实验](stevia/reports/stevia-353-host-20261229.md) · [GTK3 设备报告](stevia/reports/stevia-353-device-20261230.md)；`stevia-350/`（!350 split two-thumb 键盘 r111–r117 + rework）；
   formal IME 协议在 `ime/stevia-formal-ime/`（不属 phosh 组件）；其余 0.59/127/keypad/swipe 补丁留组件根。
 - `pms/`：**phosh-mobile-settings**。主题内任务小节：`pms-418/`（MR !418 rework/a11y 复核）、`pms-26/`（#26 applications 面板）；
   gcc-panels T138 等留组件根。
