@@ -1,0 +1,14 @@
+elden-sensorspd.service loaded failed failed hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors
+× elden-sensorspd.service - hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors
+     Loaded: loaded (/etc/systemd/system/elden-sensorspd.service; enabled; preset: enabled)
+    Process: 811 ExecStart=/usr/local/sbin/elden-sensorspd-start (code=exited, status=4)
+12月 30 19:35:18 elden systemd[1]: Started elden-sensorspd.service - hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors.
+12月 30 19:35:18 elden elden-sensorspd-start[811]: Could not open FastRPC node (/dev/fastrpc-adsp): Permission denied
+12月 30 19:35:18 elden elden-sensorspd-start[811]: Starting /usr/local/bin/hexagonrpcd-patched (INIT_ATTACH_SNS) on /dev/fastrpc-adsp
+12月 30 19:35:18 elden systemd[1]: elden-sensorspd.service: Main process exited, code=exited, status=4/NOPERMISSION
+12月 30 19:35:18 elden systemd[1]: elden-sensorspd.service: Failed with result 'exit-code'.
+12月 30 19:35:18 elden systemd[1]: Started elden-sensorspd.service - hexagonrpcd (patched: flat -R tree + write overlay) for elden SSC sensors.
+12月 30 19:35:18 elden elden-sensorspd-start[811]: Could not open FastRPC node (/dev/fastrpc-adsp): Permission denied
+12月 30 19:35:18 elden elden-sensorspd-start[811]: Starting /usr/local/bin/hexagonrpcd-patched (INIT_ATTACH_SNS) on /dev/fastrpc-adsp
+12月 30 19:35:18 elden systemd[1]: elden-sensorspd.service: Main process exited, code=exited, status=4/NOPERMISSION
+12月 30 19:35:18 elden systemd[1]: elden-sensorspd.service: Failed with result 'exit-code'.

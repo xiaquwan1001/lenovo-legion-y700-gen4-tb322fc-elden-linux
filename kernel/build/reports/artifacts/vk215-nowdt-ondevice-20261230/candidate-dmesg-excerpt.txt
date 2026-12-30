@@ -1,0 +1,23 @@
+[    0.188067] [      T1] Failed to register ath12k Wi-Fi 8 driver: -22
+[    0.188072] [      T1] Failed to register ath12k Wi-Fi 8 PCI driver: -22
+[    0.238274] [      T1] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238281] [      T1] cpu cpu0: failed to add opps to the device
+[    0.238320] [      T1] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238325] [      T1] cpu cpu1: failed to add opps to the device
+[    0.238362] [      T1] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238367] [      T1] cpu cpu2: failed to add opps to the device
+[    0.238403] [      T1] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238408] [      T1] cpu cpu3: failed to add opps to the device
+[    0.238443] [      T1] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238448] [      T1] cpu cpu4: failed to add opps to the device
+[    0.238484] [      T1] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238489] [      T1] cpu cpu5: failed to add opps to the device
+[    0.238526] [      T1] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.238531] [      T1] cpu cpu6: failed to add opps to the device
+[    0.238565] [      T1] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.238570] [      T1] cpu cpu7: failed to add opps to the device
+[    0.238657] [      T1] scmi-cpufreq scmi_dev.4: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    0.492117] [     T95] Bluetooth: hci0: setting up wcn7850 UART (wcn7861)
+[    0.848865] [      T1]   No soundcards found.
+[    7.426749] [    T903] pstore_blk: attached /dev/disk/by-partlabel/pstoreblk (8388608) (no dedicated panic_write!)
+[   24.144501] [     T95] Bluetooth: hci0: QCA setup on UART is completed

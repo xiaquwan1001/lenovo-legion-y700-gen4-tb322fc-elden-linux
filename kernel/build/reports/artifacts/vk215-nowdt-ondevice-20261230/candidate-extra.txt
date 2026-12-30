@@ -1,0 +1,77 @@
+flash-ntc-thermal 28575
+ALSA:
+ 0 [LenovoY700Gen4 ]: sm8750 - Lenovo-Y700-Gen4
+                      Lenovo-Y700-Gen4
+CODEC:
+      2 aw86937
+      2 aw88461
+      1 aw99706
+      1 dpu_dp_aux
+      2 fsa4480
+      1 gc08a8
+      4 Geni-I2C
+      1 gt9764
+      1 ptn3222
+      2 Qualcomm-CCI
+      1 s5kjns
+      1 wl2868c
+DRM:
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/backlight/aw99706-backlight/actual_brightness=1024
+WIFI:
+Connected to <peer-mac-redacted> (on wlan0)
+ SSID: <redacted>
+ freq: <redacted>
+BT:
+总计 0
+lrwxrwxrwx 1 root root 0 12月30日 19:50 hci0 -> ../../devices/platform/soc@0/8c0000.geniqup/898000.serial/898000.serial:0/898000.serial:0.0/serial0/serial0-0/bluetooth/hci0
+cat: /sys/class/bluetooth/hci0/address: 没有那个文件或目录
+No default controller available
+active
+CPUFREQ:
+cat: /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver: 没有那个文件或目录
+VIDEO:
+v4l-subdev0
+v4l-subdev1
+v4l-subdev10
+v4l-subdev11
+v4l-subdev12
+v4l-subdev13
+v4l-subdev14
+v4l-subdev15
+v4l-subdev16
+v4l-subdev17
+v4l-subdev18
+v4l-subdev19
+v4l-subdev2
+v4l-subdev20
+v4l-subdev21
+v4l-subdev22
+v4l-subdev23
+v4l-subdev24
+v4l-subdev25
+v4l-subdev26
+v4l-subdev27
+v4l-subdev28
+v4l-subdev29
+v4l-subdev3
+v4l-subdev30
+v4l-subdev31
+v4l-subdev4
+v4l-subdev5
+v4l-subdev6
+v4l-subdev7
+v4l-subdev8
+v4l-subdev9
+video0
+video1
+video10
+video11
+video12
+video13
+video14
+video15
+RENDER:
+crw-------  1 root    root    505,   1 1970年 1月 1日 /dev/binderfs/binder
+crw-rw----+ 1 root    render  226, 128 12月30日 19:50 /dev/dri/renderD128
+crw-rw----  1 fastrpc fastrpc  10, 264 12月30日 19:50 /dev/fastrpc-adsp

@@ -1,0 +1,5 @@
+dda35772-6c70-4930-b2bf-7624f6572377
+Active slot: _b
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  /dev/disk/by-partlabel/boot_b
+06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab  /boot/grub/grub.cfg
+0

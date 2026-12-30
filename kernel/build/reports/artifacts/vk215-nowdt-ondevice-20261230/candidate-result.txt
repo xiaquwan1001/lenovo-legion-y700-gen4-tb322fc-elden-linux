@@ -1,0 +1,19 @@
+start=2026-12-30T11:50:15Z
+pre_ok
+pre=2026-12-30T11:50:16Z
+fb_boot_rc=0 img_sha=6f544c07d8f95d1081074d3f977aa729c502416e14889d553206d39f33743ade
+observed_uts=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+observed_boot_id=9112e615-7862-486b-a9c9-82d5a2c59248
+outcome=candidate-nowdt
+settled_uptime=102
+probe_rc=0
+quick_rc=1
+probe_restore_rc=0
+restored=1 post_boot_id=dda35772-6c70-4930-b2bf-7624f6572377
+final_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+dda35772-6c70-4930-b2bf-7624f6572377
+Active slot: _b
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  /dev/disk/by-partlabel/boot_b
+06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab  /boot/grub/grub.cfg
+0
+safe_end=1

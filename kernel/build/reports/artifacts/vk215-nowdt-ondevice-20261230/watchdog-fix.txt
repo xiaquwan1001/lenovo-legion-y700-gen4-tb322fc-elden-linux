@@ -1,0 +1,11 @@
+Diagnostic modification used for functional testing (NOT a tracked B01 candidate)
+Source DTB: kernel/cache/trees/active/daily-elden-20261230T044140Z-B01/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+Source DTB SHA-256: f7dfc9c12dd76e86ecc3bb03f2c9909b4824ef05ae84a5ee42a0a81118ade33f
+Modified DTB SHA-256: a0e17ba56931b09ce309a917c8cf3845f0806766fe1c6451261096e53db4eae7
+Property change: /soc@0/watchdog@16410000 status = "disabled"
+Build: libfdt resize(+4096), libfdt setprop_str(status, "disabled"), dtc -I dtb -O dts validates; libfdt deleted-node variant also booted (diag log 71,063 B).
+Full boot image SHA-256: 6f544c07d8f95d1081074d3f977aa729c502416e14889d553206d39f33743ade
+Kernel Image.gz SHA-256: 412c36cbb134a54d5500d8b0636692d988e068ed915442e2ec32f28327d3962f (unchanged vk215)
+Ramdisk SHA-256: 3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e (unchanged production ramdisk)
+Modules: unchanged vk215 set already staged at device /lib/modules/7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (1522/1522 per D01 deploy).
+No boot partition writes; every diagnostic boot returned to production b slot and verified boot_b/GRUB hashes.

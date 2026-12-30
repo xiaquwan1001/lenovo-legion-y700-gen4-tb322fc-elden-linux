@@ -1,0 +1,13 @@
+[    0.330918] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.330928] [    T101] disp_cc_mdss_pclk1_clk_src: orphan reparent failed: -110
+[    0.336069] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.336077] [    T101] disp_cc_mdss_pclk0_clk_src: orphan reparent failed: -110
+[    0.341214] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.341222] [    T101] disp_cc_mdss_byte1_clk_src: orphan reparent failed: -110
+[    0.346360] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.346368] [    T101] disp_cc_mdss_byte0_clk_src: orphan reparent failed: -110
+[    3.974975] [      T1]   No soundcards found.
+[    8.732834] [    T414] gc08a8 12-0031: error -ETIMEDOUT: Failed to read sensor ID
+[    8.733205] [    T414] gc08a8 12-0031: probe with driver gc08a8 failed with error -110
+[    9.770722] [    T744] pstore_blk: attached /dev/disk/by-partlabel/pstoreblk (8388608) (no dedicated panic_write!)
+[   29.550392] [     T93] Bluetooth: hci0: QCA setup on UART is completed
