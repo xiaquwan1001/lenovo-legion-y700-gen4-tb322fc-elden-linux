@@ -21,13 +21,14 @@
 - **`fastboot boot` 必须走槽闸**：统一入口 `device-ctl fb-boot <img>` / `device/scripts/fb-boot.sh`。两系统共存下 active=a 时 `fastboot boot` 卡 Lenovo logo 可能因为dtbo合并；先 `slot-switch.sh b`。因果链见 #194/#600。
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`）；QEMU 判不了的面显式写"需上机"。
 - **能力缺口默认上游化**：默认查上游是否已有人在做 + 尝试提 PR/MR/issue 并登记。
-- **上游发信**：① 披露 AI 辅助；② 每条论断附可复现证据；③ 逐条回应 reviewer。机器检查 `kernel/upstream/scripts/msg-style-check.py`；真正发出前须经用户二次核对（`send-gate.sh`）。
+- **上游发信**：机器检查 `kernel/upstream/scripts/msg-style-check.py`；真正发出前须经用户二次核对（`send-gate.sh`）。
+- **内核线 DCO 签署**:父会话发布前核对提交和正文的署名来源，U10 只判存在；非内核上游仓（如 fdo MR）不要求签名
 - **脚本**：不写死个人家目录、用户名、单机序列号。
 
 ## 项目记忆（只留"违反即事故"的一行判据）
 
 - 版本账：更新身份表走 `kernel/build/scripts/vk-identity.py --update`（裸 `>` 会丢归档行）。
-- 内核构建只走 `kernel/build/scripts/build-kernel.sh`（裸 `make` 按宿主 x86 重写 `.config`）；RAM 起新核前先部署整套 `/lib/modules/<UTS>`。
+- 内核构建只走 `kernel/build/scripts/build-kernel.sh`（裸 `make` 会按宿主 x86 重写 `.config`）；RAM 起新核前先部署整套 `/lib/modules/<UTS>`。
 - 设备现态判据 = `device/scripts/device-ctl who`。
 - 设备侧脚本写先 POSIX sh、整文件 `scp` 到 /tmp 再 `sh`；查进程统一 `ps -eo comm | grep -cx`（`pgrep -x` 有假阴性）。
 - 本仓设备侧模式写字符组（`[t]tyACM`）+ `grep -vw $$`（`pkill -f`/`pgrep -f` 自匹配）。
@@ -41,7 +42,7 @@
 - 禁止无设备证据写"已修复/已解决"；间歇性故障单次样本无效。
 - 禁止在仓根对 `.` 跑 `grep -rn`/`find`/`grep -rln`（会扫进被忽略的 `kernel/cache/` 巨型树与 `device/out/`）⇒ 只查定向路径，或 `git grep ... -- ':!kernel/cache' ':!device/out'`；全树必须显式 `--exclude-dir={.git,out,cache,node_modules}`。
 - 禁止未备份就写分区/GPT/boot 槽/固件（先 dump 将覆盖分区 + GPT 双表 + 记回滚路径）；写后读回校验。
-- 禁止跨容量档复用 GPT 二进制 ⇒ 每单元现 dump 再手术。
+- 禁止跨容量档复用 GPT 二进制
 - 禁止用 `fastboot fetch` 备份（本机 ABL 不支持）⇒ 设备侧 `dd`/EDL 读回。
 - kexec 暖启若旧核加载过 `qcom_iris`（未 quiesce PAS/video_mem），新核首次写 `video@9c300000` 会 external abort；暖启取证前先 `rmmod qcom_iris`（或旧核启动 `blacklist qcom_iris`），修复走驱动 `.shutdown`/kexec quiesce。
 - 走 `device/scripts/lib-soft-bootloader.sh` 探测。

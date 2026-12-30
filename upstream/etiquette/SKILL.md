@@ -95,6 +95,7 @@ live in <Y> (e.g. p-m-s / gmobile / protocol layer)?  If yes, I'd put it in <具
 - `Assisted-by: pi coding agent (LLM)` —— commit 尾 + MR 描述末尾**各一行**；**不写**免责段落/AI 腔长文。
 - 证据只用真机产物（`grim` 截图、`coredumpctl` 栈、CI job），不用生成图。
 - 内核邮件列表用 `upstream-kernel-style` §7 的一句话版（同样只是此口径的收紧形态，不是另一套规则）。
+- DCO/`Signed-off-by` 仅内核线或该仓明确要求 DCO 时执行；fdo 等非内核上游 MR 不要求签名，也禁止代签。
 - 投前自查加一句：**「不看 AI 输出，我能口述每处改动的为什么吗？」** 不能 ⇒ 回去读懂再投。
 
 ### 5. 评审回复归档（每次回帖后 1 行）
