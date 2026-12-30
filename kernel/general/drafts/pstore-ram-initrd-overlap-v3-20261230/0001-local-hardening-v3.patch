@@ -1,0 +1,310 @@
+diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
+index aa056d039..e098e4479 100644
+--- a/fs/pstore/ram.c
++++ b/fs/pstore/ram.c
+@@ -21,6 +21,9 @@
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/mm.h>
++#include <linux/initrd.h>
++#include <linux/limits.h>
++#include <linux/range.h>
+ 
+ #include "internal.h"
+ #include "ram_internal.h"
+@@ -482,6 +485,40 @@ static void ramoops_free_przs(struct ramoops_context *cxt)
+ 	}
+ }
+ 
++static bool ramoops_range_in_context(const struct ramoops_context *cxt,
++					     phys_addr_t start, size_t size)
++{
++	if (start < cxt->phys_addr || size > cxt->size)
++		return false;
++
++	return start - cxt->phys_addr <= cxt->size - size;
++}
++
++static bool ramoops_overlaps_initrd(struct device *dev,
++				    const struct ramoops_context *cxt)
++{
++	struct range initrd;
++	struct range ramoops;
++	phys_addr_t end;
++
++	if (!initrd_phys_range(&initrd))
++		return false;
++
++	end = cxt->phys_addr + cxt->size - 1;
++	ramoops.start = round_down(cxt->phys_addr, PAGE_SIZE);
++	ramoops.end = end | (PAGE_SIZE - 1);
++	if (!range_overlaps(&ramoops, &initrd))
++		return false;
++
++	dev_err(dev,
++		"refusing ramoops 0x%llx-0x%llx: it overlaps initrd pages 0x%llx-0x%llx\n",
++		(unsigned long long)ramoops.start,
++		(unsigned long long)ramoops.end,
++		(unsigned long long)initrd.start,
++		(unsigned long long)initrd.end);
++	return true;
++}
++
+ static int ramoops_init_przs(const char *name,
+ 			     struct device *dev, struct ramoops_context *cxt,
+ 			     struct persistent_ram_zone ***przs,
+@@ -523,7 +560,7 @@ static int ramoops_init_przs(const char *name,
+ 		}
+ 	}
+ 
+-	if (*paddr + mem_sz - cxt->phys_addr > cxt->size) {
++	if (!ramoops_range_in_context(cxt, *paddr, mem_sz)) {
+ 		dev_err(dev, "no room for %s mem region (0x%zx@0x%llx) in (0x%lx@0x%llx)\n",
+ 			name,
+ 			mem_sz, (unsigned long long)*paddr,
+@@ -590,7 +627,7 @@ static int ramoops_init_prz(const char *name,
+ 	if (!sz)
+ 		return 0;
+ 
+-	if (*paddr + sz - cxt->phys_addr > cxt->size) {
++	if (!ramoops_range_in_context(cxt, *paddr, sz)) {
+ 		dev_err(dev, "no room for %s mem region (0x%zx@0x%llx) in (0x%lx@0x%llx)\n",
+ 			name, sz, (unsigned long long)*paddr,
+ 			cxt->size, (unsigned long long)cxt->phys_addr);
+@@ -784,6 +821,26 @@ static int ramoops_probe(struct platform_device *pdev)
+ 
+ 	paddr = cxt->phys_addr;
+ 
++	if (!cxt->size || cxt->size - 1 > PHYS_ADDR_MAX - cxt->phys_addr) {
++		dev_err(dev, "invalid ramoops region 0x%llx+0x%lx\n",
++			(unsigned long long)cxt->phys_addr, cxt->size);
++		err = -EINVAL;
++		goto fail_out;
++	}
++
++	if (ramoops_overlaps_initrd(dev, cxt)) {
++		err = -ENODEV;
++		goto fail_out;
++	}
++
++	if (cxt->console_size > cxt->size ||
++	    cxt->ftrace_size > cxt->size - cxt->console_size ||
++	    cxt->pmsg_size > cxt->size - cxt->console_size - cxt->ftrace_size) {
++		dev_err(dev, "zone sizes exceed ramoops region\n");
++		err = -EINVAL;
++		goto fail_out;
++	}
++
+ 	dump_mem_sz = cxt->size - cxt->console_size - cxt->ftrace_size
+ 			- cxt->pmsg_size;
+ 	err = ramoops_init_przs("dmesg", dev, cxt, &cxt->dprzs, &paddr,
+@@ -791,6 +848,8 @@ static int ramoops_probe(struct platform_device *pdev)
+ 				&cxt->max_dump_cnt, 0, 0);
+ 	if (err)
+ 		goto fail_init;
++	if (!cxt->max_dump_cnt)
++		cxt->record_size = 0;
+ 
+ 	err = ramoops_init_prz("console", dev, cxt, &cxt->cprz, &paddr,
+ 			       cxt->console_size, 0);
+@@ -813,6 +872,13 @@ static int ramoops_probe(struct platform_device *pdev)
+ 	if (err)
+ 		goto fail_init;
+ 
++	if (!cxt->max_dump_cnt && !cxt->console_size &&
++	    !cxt->pmsg_size && !cxt->max_ftrace_cnt) {
++		dev_err(dev, "ramoops has no usable zones\n");
++		err = -ENODEV;
++		goto fail_init;
++	}
++
+ 	cxt->pstore.data = cxt;
+ 	/*
+ 	 * Prepare frontend flags based on which areas are initialized.
+@@ -859,11 +925,11 @@ static int ramoops_probe(struct platform_device *pdev)
+ 	 */
+ 	mem_size = pdata->mem_size;
+ 	mem_address = pdata->mem_address;
+-	record_size = pdata->record_size;
++	record_size = cxt->record_size;
+ 	ramoops_max_reason = pdata->max_reason;
+-	ramoops_console_size = pdata->console_size;
+-	ramoops_pmsg_size = pdata->pmsg_size;
+-	ramoops_ftrace_size = pdata->ftrace_size;
++	ramoops_console_size = cxt->console_size;
++	ramoops_pmsg_size = cxt->pmsg_size;
++	ramoops_ftrace_size = cxt->ftrace_size;
+ 	mem_type = pdata->mem_type;
+ 	ramoops_ecc = pdata->ecc_info.ecc_size;
+ 
+diff --git a/include/linux/initrd.h b/include/linux/initrd.h
+index 3086a462d..f0b780da4 100644
+--- a/include/linux/initrd.h
++++ b/include/linux/initrd.h
+@@ -3,6 +3,8 @@
+ #ifndef __LINUX_INITRD_H
+ #define __LINUX_INITRD_H
+ 
++#include <linux/range.h>
++
+ /* starting block # of image */
+ extern int rd_image_start;
+ 
+@@ -21,9 +23,14 @@ extern void free_initrd_mem(unsigned long, unsigned long);
+ extern unsigned long initrd_mem_end;
+ extern void __init reserve_initrd_mem(void);
+ extern void wait_for_initramfs(void);
++extern bool initrd_phys_range(struct range *range);
+ #else
+ static inline void __init reserve_initrd_mem(void) {}
+ static inline void wait_for_initramfs(void) {}
++static inline bool initrd_phys_range(struct range *range)
++{
++	return false;
++}
+ #endif
+ 
+ extern phys_addr_t phys_initrd_start;
+diff --git a/init/initramfs.c b/init/initramfs.c
+index 11030cc1f..99f852394 100644
+--- a/init/initramfs.c
++++ b/init/initramfs.c
+@@ -10,6 +10,7 @@
+ #include <linux/hex.h>
+ #include <linux/init.h>
+ #include <linux/init_syscalls.h>
++#include <linux/initrd.h>
+ #include <linux/kstrtox.h>
+ #include <linux/memblock.h>
+ #include <linux/mm.h>
+@@ -17,6 +18,7 @@
+ #include <linux/overflow.h>
+ #include <linux/security.h>
+ #include <linux/slab.h>
++#include <linux/spinlock.h>
+ #include <linux/string.h>
+ #include <linux/syscalls.h>
+ #include <linux/types.h>
+@@ -582,7 +584,66 @@ char * __init unpack_to_rootfs(char *buf, unsigned long len)
+ }
+ 
+ static int __initdata do_retain_initrd;
+-unsigned long initrd_mem_end __initdata;
++unsigned long initrd_mem_end;
++
++static DEFINE_RAW_SPINLOCK(initrd_range_lock);
++static struct range initrd_range;
++static bool initrd_range_valid;
++
++static bool initrd_phys_range_locked(void)
++{
++	unsigned long start, end, mem_end;
++	phys_addr_t phys_start, phys_end;
++
++	if (initrd_range_valid)
++		return true;
++
++	start = READ_ONCE(initrd_start);
++	end = READ_ONCE(initrd_end);
++	if (!start || end <= start)
++		return false;
++
++	mem_end = READ_ONCE(initrd_mem_end);
++	if (mem_end > end)
++		end = mem_end;
++	if (end <= start)
++		return false;
++
++	phys_start = __pa(start);
++	phys_end = __pa(end - 1);
++	initrd_range.start = round_down(phys_start, PAGE_SIZE);
++	if (phys_end > PHYS_ADDR_MAX - (PAGE_SIZE - 1))
++		initrd_range.end = PHYS_ADDR_MAX;
++	else
++		initrd_range.end = phys_end | (PAGE_SIZE - 1);
++	initrd_range_valid = true;
++	return true;
++}
++
++/* Report the page footprint of the initrd for the lifetime of this boot. */
++bool initrd_phys_range(struct range *range)
++{
++	unsigned long flags;
++	bool valid;
++
++	raw_spin_lock_irqsave(&initrd_range_lock, flags);
++	valid = initrd_phys_range_locked();
++	if (valid)
++		*range = initrd_range;
++	raw_spin_unlock_irqrestore(&initrd_range_lock, flags);
++
++	return valid;
++}
++EXPORT_SYMBOL_GPL(initrd_phys_range);
++
++static void initrd_phys_range_save(void)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&initrd_range_lock, flags);
++	initrd_phys_range_locked();
++	raw_spin_unlock_irqrestore(&initrd_range_lock, flags);
++}
+ 
+ static int __init retain_initrd_param(char *str)
+ {
+@@ -611,7 +672,6 @@ __setup("initramfs_async=", initramfs_async_setup);
+ 
+ extern char __initramfs_start[];
+ extern unsigned long __initramfs_size;
+-#include <linux/initrd.h>
+ #include <linux/kexec.h>
+ 
+ static BIN_ATTR(initrd, 0440, sysfs_bin_attr_simple_read, NULL, 0);
+@@ -746,6 +806,9 @@ static void __init unpack_initramfs(async_cookie_t cookie)
+ 
+ static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
+ {
++	/* Snapshot the full range before unpacking or teardown can change it. */
++	initrd_phys_range_save();
++
+ 	scoped_with_init_fs() {
+ 		unpack_initramfs(cookie);
+ 		security_initramfs_populated();
+@@ -756,9 +819,16 @@ static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
+ 	 * it to free the memory used by the bootconfig too, unless the initrd
+ 	 * is retained (which must not expose the bootconfig).
+ 	 */
+-	if (!do_retain_initrd && initrd_start && initrd_end < initrd_mem_end)
+-		initrd_end = initrd_mem_end;
+-	initrd_mem_end = 0;
++	{
++		unsigned long flags;
++
++		raw_spin_lock_irqsave(&initrd_range_lock, flags);
++		if (!do_retain_initrd && initrd_start &&
++		    initrd_end < initrd_mem_end)
++			initrd_end = initrd_mem_end;
++		initrd_mem_end = 0;
++		raw_spin_unlock_irqrestore(&initrd_range_lock, flags);
++	}
+ 
+ 	/*
+ 	 * If the initrd region is overlapped with crashkernel reserved region,
+@@ -772,8 +842,14 @@ static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
+ 		if (sysfs_create_bin_file(firmware_kobj, &bin_attr_initrd))
+ 			pr_err("Failed to create initrd sysfs file");
+ 	}
+-	initrd_start = 0;
+-	initrd_end = 0;
++	{
++		unsigned long flags;
++
++		raw_spin_lock_irqsave(&initrd_range_lock, flags);
++		initrd_start = 0;
++		initrd_end = 0;
++		raw_spin_unlock_irqrestore(&initrd_range_lock, flags);
++	}
+ 
+ 	init_flush_fput();
+ }

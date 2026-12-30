@@ -1,6 +1,6 @@
 # pstore/ram: skip zones overlapping initrd — v2（struct range）
 
-状态（2026-12-27）：**损坏文件已修复**（0000 恢复邮件头/短log/diffstat/3 段正文，0001/0002 恢复原 SHA 并补尾换行）；`msg-style-check` GREEN、`send-gate check` preflight **VERDICT: OK**（G10 绿）；未生成 approval request / 未发送。频率门：同族窗口 2026-12-27T05:11:31Z 后才开，且今日 dwc3 v18 已占 kernel.org/linux-arm-msm/linux-kernel 日键 ⇒ 最早下一 UTC 日再发。
+状态（2026-12-29）：**未发送**。12-27 已批准的 3 件和 `SEND.conf` 指纹未变，排期 **2026-12-30 UTC**。独立基线预检和模拟投递见[排期记录](../../../upstream/reports/mail-schedule-recovery-20261229.md)。下方 12-27 机械读数是批准前的历史快照。
 
 ## 交付物
 
@@ -12,7 +12,7 @@
 | `SEND.conf` / `SEND.sh` | send-gate 规格（To Kees/Tony/Guilherme；Cc VFS + fsdevel + arm-msm + lkml；`PATCH_VERSION=2`） |
 | `BASELINE.tsv` | pre-image blob 基线（`torvalds@master` `8e6c3adc3a61`） |
 | `SHA256SUMS` | 投出件 + SEND.conf 摘要 |
-| `reply-to-guilherme.draft.txt` | 给 Guilherme 的回复草稿（单独回信，保留待审） |
+| `reply-to-guilherme.draft.txt` | 未见发送记录；不在投出件内，不建议单发 |
 | `logs/` | checkpatch / 构建 / boot 打包 / preflight / msg-style / clean-check |
 | 真机证据 | `device/reports/artifacts/pstore-guard-v2-20261226/` |
 
@@ -40,9 +40,10 @@
   - 证据：`device/reports/artifacts/pstore-guard-v2-20261226/arm-pstore-guard-v2.remote.txt`
   - 测试前 GPT 备份：`device/backup/HA2EXB0E-16+512/edl-20261226-v2-pre/`；切槽 `a -> b` 后测试，测试完已回生产 Linux `_b`（`qbootctl -a` = `_b`，无 `-dirty` 生产核 boot_id `ab11fe54-…`）
 
-## 发信前剩余动作（等用户）
+## 给 Guilherme 的答复（2026-12-29 核账）
 
-1. **裁决频率门**：等到 `2026-12-27T05:11:31Z` 后重跑 `send-gate check`，或批准 `--override-reason "pstore v2 按 Guilherme review 修订，距离 ping 不足 2 天"`。
-2. 重跑 `send-gate check`（新 receipt，覆盖当前 cover hash）后 `request`，呈 `device/out/mail-20261226/APPROVAL-REQUEST.md` 给用户。
-3. 用户 `approve` 后再 `send`（先 dry-run，最终 `--yes` 真发）；回信草稿是否随 v2 一并发送或单独回 Guilherme 待确认。
-4. 维护本目录 `SENT.md`（MID/Result/lore 复核）与 `kernel/upstream/versions/send-log.tsv`。
+[完整线程](https://lore.kernel.org/all/20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn/T/)共 7 封。12-25 [最后一次催询](https://lore.kernel.org/all/179817548819.2753143.2141894663996874486@mail.ustc.edu.cn/)早于他的两封审稿，线程没有其后我方的回信。Sent Items 近 7 天按 pstore/initrd 检索也只命中这次催询。
+
+- [1/2 评审](https://lore.kernel.org/all/3e4fd991-3342-a389-9d09-62b456f614a9@igalia.com/)建议 `struct range`；[v2 1/2](0001-init-initrd-add-initrd_phys_range.patch)改为输出闭区间，保留 bool 表示 initrd 是否仍有效。
+- [2/2 评审](https://lore.kernel.org/all/26a1f761-3885-214d-9e9f-0feaadaf659f@igalia.com/)建议简化注释并用 `range_overlaps()`；[v2 2/2](0002-pstore-ram-skip-zones-overlapping-the-initrd.patch)已采用。
+- [cover](0000-cover-letter.patch)点名并逐条说明两处变化，[收件设置](SEND.conf)直接 To Guilherme。另稿写着 “I've sent v2”，当前并不成立，也没有独立问题要追问，故不单发。定时器当天重跑门禁；实发后再核对 SMTP 回执、[实发账](../../../upstream/versions/send-log.tsv)和 lore。

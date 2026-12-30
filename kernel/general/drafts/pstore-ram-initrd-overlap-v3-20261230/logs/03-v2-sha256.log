@@ -1,0 +1,4 @@
+0000-cover-letter.patch: OK
+0001-init-initrd-add-initrd_phys_range.patch: OK
+0002-pstore-ram-skip-zones-overlapping-the-initrd.patch: OK
+SEND.conf: OK

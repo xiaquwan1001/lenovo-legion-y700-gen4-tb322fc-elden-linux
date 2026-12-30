@@ -1,0 +1,11 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: init/initramfs.o fs/pstore/ram.o
+make: 进入目录“/tmp/pstore-initrd-v3-work”
+  CC      init/initramfs.o
+make: 离开目录“/tmp/pstore-initrd-v3-work”
+Cacheable calls:   129875 / 186010 (69.82%)
+  Hits:             54408 / 129875 (41.89%)
+    Direct:         17813 /  54408 (32.74%)
+    Preprocessed:   36595 /  54408 (67.26%)
+  Misses:           75467 / 129875 (58.11%)
+Uncacheable calls:  56135 / 186010 (30.18%)

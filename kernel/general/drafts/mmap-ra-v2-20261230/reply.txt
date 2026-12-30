@@ -1,0 +1,26 @@
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
+In-Reply-To: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+ <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+ <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+
+> The measurements below are from the version before simplification.
+> This shorter version has not been run.
+
+On 8e6c3adc3a61 plus the shorter diff, an 8 MiB cold backwards walk
+with MADV_SEQUENTIAL took 95 major faults vs 2048 without it. Both
+read 8 MiB (arm64 QEMU, ext4, 4 KiB pages, read_ahead_kb=128, two
+boots x three runs). The VMA covered the last half of a 16 MiB file.
+
+> Another mapping can populate the page cache, and fault-around
+> can install PTEs during the fault itself.
+
+A negative control: start cold, use a separate open with
+POSIX_FADV_RANDOM to pread 128 KiB at 12 MiB, then touch only the
+page at 12 MiB - 4 KiB in a fresh MADV_SEQUENTIAL mapping. The upper
+window is cached but the reader has no history. With and without the
+shorter diff, /proc/self/io read_bytes rose by 4 KiB. On v7.4-rc2 it
+rose by 4 KiB without v2 and 128 KiB with v2. mincore() showed 31 new
+pages below the fault only with v2. All six repetitions agreed.
+
+Disclosure: an AI agent wrote and ran the tests and drafted this reply.

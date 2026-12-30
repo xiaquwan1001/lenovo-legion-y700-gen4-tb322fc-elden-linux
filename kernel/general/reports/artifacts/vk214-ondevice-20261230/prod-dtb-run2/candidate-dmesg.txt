@@ -1,0 +1,1723 @@
+[    0.000000] [      T0] Booting Linux on physical CPU 0x0000000000 [0x514f0014]
+[    0.000000] [      T0] Linux version 7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 11:29:06 CST 2026
+[    0.000000] [      T0] KASLR enabled
+[    0.000000] [      T0] random: crng init done
+[    0.000000] [      T0] Machine model: Lenovo Legion Y700 Gen4
+[    0.000000] [      T0] printk: debug: ignoring loglevel setting.
+[    0.000000] [      T0] efi: UEFI not found.
+[    0.000000] [      T0] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] [      T0] OF: reserved mem: 0x0000000080000000..0x0000000080dfffff (14336 KiB) nomap non-reusable gunyah-hyp@80000000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000080e00000..0x0000000080e3ffff (256 KiB) nomap non-reusable cpusys-vm-mem@80e00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081200000..0x00000000813fffff (2048 KiB) nomap non-reusable cpucp@81200000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081a00000..0x0000000081a3ffff (256 KiB) nomap non-reusable xbl-dtlog@81a00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081c00000..0x0000000081c5ffff (384 KiB) nomap non-reusable aop-image@81c00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081c60000..0x0000000081c7ffff (128 KiB) nomap non-reusable aop-cmd-db@81c60000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081c80000..0x0000000081cf3fff (464 KiB) nomap non-reusable aop-tme-uefi-merged@81c80000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081d00000..0x0000000081efffff (2048 KiB) nomap non-reusable smem@81d00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000081f00000..0x0000000081ffffff (1024 KiB) nomap non-reusable pdp-ns-shared@81f00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082000000..0x000000008237ffff (3584 KiB) nomap non-reusable cpucp-scandump@82000000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082380000..0x000000008239ffff (128 KiB) nomap non-reusable adsp-mhi@82380000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000823a0000..0x00000000823dffff (256 KiB) nomap non-reusable soccp-sdi@823a0000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000823e0000..0x000000008245ffff (512 KiB) nomap non-reusable pmic-minii-dump@823e0000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000824a0000..0x000000008259ffff (1024 KiB) nomap non-reusable pvmfw@824a0000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082600000..0x00000000826fffff (1024 KiB) nomap non-reusable global-sync@82600000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082700000..0x00000000827fffff (1024 KiB) nomap non-reusable tz-stat@82700000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000082800000..0x00000000847fffff (32768 KiB) nomap non-reusable qdss@82800000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000084a00000..0x00000000892fffff (74752 KiB) nomap non-reusable dsm-partition-1@84a00000
+[    0.000000] [      T0] OF: reserved mem: 0x0000000089300000..0x0000000089d7ffff (10752 KiB) nomap non-reusable dsm-partition-2@89300000
+[    0.000000] [      T0] OF: reserved mem: 0x000000008ba00000..0x000000009affffff (251904 KiB) nomap non-reusable mpss@8ba00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b000000..0x000000009b07ffff (512 KiB) nomap non-reusable q6-mpss-dtb@9b000000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b080000..0x000000009b08ffff (64 KiB) nomap non-reusable ipa-fw@9b080000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b090000..0x000000009b099fff (40 KiB) nomap non-reusable ipa-gsi@9b090000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b09a000..0x000000009b09bfff (8 KiB) nomap non-reusable gpu-micro-code@9b09a000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b0a0000..0x000000009b27ffff (1920 KiB) nomap non-reusable spss@9b0a0000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b280000..0x000000009b2bffff (256 KiB) nomap non-reusable spu-tz-shared@9b280000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b2c0000..0x000000009b2fffff (256 KiB) nomap non-reusable spu-modem-shared@9b2c0000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009b300000..0x000000009bafffff (8192 KiB) nomap non-reusable camera@9b300000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009bb00000..0x000000009c2fffff (8192 KiB) nomap non-reusable camera-2@9bb00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009c300000..0x000000009cafffff (8192 KiB) nomap non-reusable video@9c300000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009cb00000..0x000000009d1fffff (7168 KiB) nomap non-reusable cvp@9cb00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009d200000..0x000000009eafffff (25600 KiB) nomap non-reusable cdsp@9d200000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009eb00000..0x000000009eb7ffff (512 KiB) nomap non-reusable q6-cdsp-dtb@9eb00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009ec00000..0x000000009ed7ffff (1536 KiB) nomap non-reusable soccp@9ec00000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009ed80000..0x000000009edfffff (512 KiB) nomap non-reusable q6-adsp-dtb@9ed80000
+[    0.000000] [      T0] OF: reserved mem: 0x000000009ee00000..0x00000000a287ffff (59904 KiB) nomap non-reusable adspslpi@9ee00000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000b8000000..0x00000000b81bffff (1792 KiB) nomap non-reusable xbl-ramdump@b8000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000d4e23000..0x00000000d50fffff (2932 KiB) nomap non-reusable hwfence-shbuf@d4e23000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000d8000000..0x00000000d85fffff (6144 KiB) nomap non-reusable tz-merged@d8000000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f3800000..0x00000000f7bfffff (69632 KiB) nomap non-reusable trust-ui-vm@f3800000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f7c00000..0x00000000fc7fffff (77824 KiB) nomap non-reusable oem-vm@f7c00000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000ff800000..0x00000000ffffffff (8192 KiB) nomap non-reusable llcc-lpi@ff800000
+[    0.000000] [      T0] OF: reserved mem: 0x00000000fc800000..0x00000000ff2fffff (44032 KiB) nomap non-reusable splash_region
+[    0.000000] [      T0] Reserved memory: created DMA memory pool at 0x00000000f2c00000, size 12288 KiB
+[    0.000000] [      T0] OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+[    0.000000] [      T0] OF: reserved mem: 0x00000000f2c00000..0x00000000f37fffff (12288 KiB) nomap non-reusable adsp-rpc-remote-heap
+[    0.000000] [      T0] NUMA: Faking a node at [mem 0x0000000081960000-0x0000000bffffffff]
+[    0.000000] [      T0] NODE_DATA(0) allocated [mem 0xbfe0fc280-0xbfe0fea7f]
+[    0.000000] [      T0] cma: Reserved 32 MiB at 0x00000000f0c00000
+[    0.000000] [      T0] crashkernel low memory reserved: 0xe8c00000 - 0xf0c00000 (128 MB)
+[    0.000000] [      T0] crashkernel reserved: 0x0000000bd6000000 - 0x0000000bfe000000 (640 MB)
+[    0.000000] [      T0] psci: probing for conduit method from DT.
+[    0.000000] [      T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000] [      T0] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] [      T0] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] [      T0] psci: SMC Calling Convention v1.3
+[    0.000000] [      T0] psci: OSI mode supported.
+[    0.000000] [      T0] Zone ranges:
+[    0.000000] [      T0]   DMA      [mem 0x0000000081960000-0x00000000ffffffff]
+[    0.000000] [      T0]   DMA32    empty
+[    0.000000] [      T0]   Normal   [mem 0x0000000100000000-0x0000000bffffffff]
+[    0.000000] [      T0] Movable zone start for each node
+[    0.000000] [      T0] Early memory node ranges
+[    0.000000] [      T0]   node   0: [mem 0x0000000081960000-0x00000000819fffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000081a40000-0x0000000081bfffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000081cf4000-0x0000000081cfffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000082460000-0x000000008249ffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000084800000-0x00000000849fffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000089d80000-0x000000008b9fffff]
+[    0.000000] [      T0]   node   0: [mem 0x000000009b09c000-0x000000009b09ffff]
+[    0.000000] [      T0]   node   0: [mem 0x000000009eb80000-0x000000009ebfffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000a2880000-0x00000000b7ffffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000b81c0000-0x00000000d4e22fff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000d5100000-0x00000000d7ffffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000e3720000-0x00000000f2bfffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000f2c00000-0x00000000f37fffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000000ff300000-0x00000000ff7fffff]
+[    0.000000] [      T0]   node   0: [mem 0x0000000880000000-0x00000008af6fffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000008b0000000-0x00000008b54fffff]
+[    0.000000] [      T0]   node   0: [mem 0x00000008c0000000-0x0000000bffffffff]
+[    0.000000] [      T0] Initmem setup node 0 [mem 0x0000000081960000-0x0000000bffffffff]
+[    0.000000] [      T0] On node 0, zone DMA: 6496 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 64 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 244 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 1888 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 9056 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 21376 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 30364 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 15072 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 15488 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 448 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 733 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 14112 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone DMA: 47872 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone Normal: 2048 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone Normal: 2304 pages in unavailable ranges
+[    0.000000] [      T0] On node 0, zone Normal: 11008 pages in unavailable ranges
+[    0.000000] [      T0] percpu: Embedded 33 pages/cpu s96728 r8192 d30248 u135168
+[    0.000000] [      T0] pcpu-alloc: s96728 r8192 d30248 u135168 alloc=33*4096
+[    0.000000] [      T0] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] [      T0] CPU features: detected: Branch Target Identification
+[    0.000000] [      T0] CPU features: detected: Address authentication (architected QARMA5 algorithm)
+[    0.000000] [      T0] CPU features: detected: GICv3 CPU interface
+[    0.000000] [      T0] CPU features: detected: Spectre-v4
+[    0.000000] [      T0] CPU features: detected: Spectre-BHB
+[    0.000000] [      T0] CPU features: detected: Broken CNTVOFF_EL2
+[    0.000000] [      T0] alternatives: applying boot alternatives
+[    0.000000] [      T0] Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal
+[    0.000000] [      T0] Unknown kernel command line parameters "elden_root=LABEL=linux", will be passed to user space.
+[    0.000000] [      T0] printk: log buffer data + meta data: 1048576 + 3670016 = 4718592 bytes
+[    0.000000] [      T0] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000] [      T0] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] [      T0] software IO TLB: area num 8.
+[    0.000000] [      T0] software IO TLB: mapped [mem 0x00000000e4c00000-0x00000000e8c00000] (64MB)
+[    0.000000] [      T0] Fallback order for Node 0: 0 
+[    0.000000] [      T0] Built 1 zonelists, mobility grouping on.  Total pages: 3917427
+[    0.000000] [      T0] Policy zone: Normal
+[    0.000000] [      T0] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] [      T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] [      T0] ftrace: allocating 84194 entries in 330 pages
+[    0.000000] [      T0] ftrace: allocated 330 pages with 4 groups
+[    0.000000] [      T0] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] [      T0] rcu: 	RCU event tracing is enabled.
+[    0.000000] [      T0] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] [      T0] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000] [      T0] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] [      T0] 	Rude variant of Tasks RCU enabled.
+[    0.000000] [      T0] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] [      T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] [      T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] [      T0] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] [      T0] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] [      T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] [      T0] GICv3: 988 SPIs implemented
+[    0.000000] [      T0] GICv3: 1024 Extended SPIs implemented
+[    0.000000] [      T0] Root IRQ handler: gic_handle_irq
+[    0.000000] [      T0] GICv3: GICv3 features: 16 PPIs, DirectLPI
+[    0.000000] [      T0] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[    0.000000] [      T0] GICv3: Enabling SGIs without active state
+[    0.000000] [      T0] GICv3: CPU0: found redistributor 0 region 0:0x0000000016080000
+[    0.000000] [      T0] ITS [mem 0x16040000-0x1607ffff]
+[    0.000000] [      T0] ITS@0x0000000016040000: Devices Table too large, reduce ids 32->19
+[    0.000000] [      T0] ITS@0x0000000016040000: Devices too large, reduce ITS pages 1024->256
+[    0.000000] [      T0] ITS@0x0000000016040000: allocated 131072 Devices @880800000 (indirect, esz 8, psz 4K, shr 1)
+[    0.000000] [      T0] ITS@0x0000000016040000: allocated 4096 Interrupt Collections @880304000 (flat, esz 1, psz 4K, shr 1)
+[    0.000000] [      T0] GICv3: using LPI property table @0x0000000880320000
+[    0.000000] [      T0] GICv3: CPU0: using allocated LPI pending table @0x0000000880330000
+[    0.000000] [      T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] [      T0] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] [      T0] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] [      T0] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000] [      T0] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000078] [      T0] arm-pv: using stolen time PV
+[    0.000176] [      T0] Console: colour dummy device 80x25
+[    0.000180] [      T0] printk: legacy console [tty0] enabled
+[    0.000553] [      T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    0.000559] [      T0] pid_max: default: 32768 minimum: 301
+[    0.000676] [      T0] VFS: Disk quotas dquot_6.6.0
+[    0.000680] [      T0] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.000700] [      T0] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000712] [      T0] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000798] [      T0] VFS: Finished mounting rootfs on nullfs
+[    0.001299] [      T1] rcu: Hierarchical SRCU implementation.
+[    0.001302] [      T1] rcu: 	Max phase no-delay instances is 1000.
+[    0.001364] [      T1] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.003515] [      T1] EFI services will not be available.
+[    0.003589] [      T1] smp: Bringing up secondary CPUs ...
+[    0.003842] [      T0] GICv3: CPU1: found redistributor 100 region 0:0x00000000160c0000
+[    0.003914] [      T0] GICv3: CPU1: using allocated LPI pending table @0x0000000880340000
+[    0.004003] [      T0] CPU1: Booted secondary processor 0x0000000100 [0x514f0014]
+[    0.004655] [      T0] GICv3: CPU2: found redistributor 200 region 0:0x0000000016100000
+[    0.004725] [      T0] GICv3: CPU2: using allocated LPI pending table @0x0000000880350000
+[    0.004811] [      T0] CPU2: Booted secondary processor 0x0000000200 [0x514f0014]
+[    0.005430] [      T0] GICv3: CPU3: found redistributor 300 region 0:0x0000000016140000
+[    0.005500] [      T0] GICv3: CPU3: using allocated LPI pending table @0x0000000880360000
+[    0.005587] [      T0] CPU3: Booted secondary processor 0x0000000300 [0x514f0014]
+[    0.006239] [      T0] GICv3: CPU4: found redistributor 400 region 0:0x0000000016180000
+[    0.006308] [      T0] GICv3: CPU4: using allocated LPI pending table @0x0000000880370000
+[    0.006394] [      T0] CPU4: Booted secondary processor 0x0000000400 [0x514f0014]
+[    0.007017] [      T0] GICv3: CPU5: found redistributor 500 region 0:0x00000000161c0000
+[    0.007084] [      T0] GICv3: CPU5: using allocated LPI pending table @0x0000000880380000
+[    0.007170] [      T0] CPU5: Booted secondary processor 0x0000000500 [0x514f0014]
+[    0.009266] [      T0] GICv3: CPU6: found redistributor 10000 region 0:0x0000000016200000
+[    0.009384] [      T0] GICv3: CPU6: using allocated LPI pending table @0x0000000880390000
+[    0.009549] [      T0] CPU6: Booted secondary processor 0x0000010000 [0x513f0014]
+[    0.010887] [      T0] GICv3: CPU7: found redistributor 10100 region 0:0x0000000016240000
+[    0.010983] [      T0] GICv3: CPU7: using allocated LPI pending table @0x00000008803a0000
+[    0.011133] [      T0] CPU7: Booted secondary processor 0x0000010100 [0x513f0014]
+[    0.011209] [      T1] smp: Brought up 1 node, 8 CPUs
+[    0.011259] [      T1] SMP: Total of 8 processors activated.
+[    0.011262] [      T1] CPU: All CPU(s) started at EL1
+[    0.011265] [      T1] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.011269] [      T1] CPU features: detected: Instruction cache invalidation not required for I/D coherence
+[    0.011272] [      T1] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.011276] [      T1] CPU features: detected: Common not Private translations
+[    0.011279] [      T1] CPU features: detected: CRC32 instructions
+[    0.011281] [      T1] CPU features: detected: Data independent timing control (DIT)
+[    0.011284] [      T1] CPU features: detected: E0PD
+[    0.011287] [      T1] CPU features: detected: Enhanced Counter Virtualization
+[    0.011289] [      T1] CPU features: detected: Enhanced Counter Virtualization (CNTPOFF)
+[    0.011292] [      T1] CPU features: detected: Enhanced Privileged Access Never
+[    0.011295] [      T1] CPU features: detected: Enhanced Virtualization Traps
+[    0.011298] [      T1] CPU features: detected: Fine Grained Traps
+[    0.011301] [      T1] CPU features: detected: Generic authentication (architected QARMA5 algorithm)
+[    0.011305] [      T1] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.011308] [      T1] CPU features: detected: LSE atomic instructions
+[    0.011311] [      T1] CPU features: detected: Privileged Access Never
+[    0.011313] [      T1] CPU features: detected: PMUv3
+[    0.011316] [      T1] CPU features: detected: RAS Extension Support
+[    0.011319] [      T1] CPU features: detected: RASv1p1 Extension Support
+[    0.011321] [      T1] CPU features: detected: Random Number Generator
+[    0.011324] [      T1] CPU features: detected: Speculation barrier (SB)
+[    0.011326] [      T1] CPU features: detected: Stage-2 Force Write-Back
+[    0.011329] [      T1] CPU features: detected: TLB range maintenance instructions
+[    0.011332] [      T1] CPU features: detected: XNX
+[    0.011335] [      T1] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.011389] [      T1] alternatives: applying system-wide alternatives
+[    0.014652] [      T1] CPU features: detected: Activity Monitors Unit (AMU) on CPU0-7
+[    0.014658] [      T1] CPU features: detected: Hardware dirty bit management on CPU0-7
+[    0.015085] [      T1] Memory: 14313152K/15669708K available (28672K kernel code, 11176K rwdata, 20280K rodata, 3904K init, 2703K bss, 1308764K reserved, 32768K cma-reserved)
+[    0.015214] [      T1] devtmpfs: initialized
+[    0.020620] [      T1] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.020647] [      T1] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.020735] [      T1] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.020738] [      T1] 0 pages in range for non-PLT usage
+[    0.020739] [      T1] 507536 pages in range for PLT usage
+[    0.022272] [      T1] DMI: not present or invalid.
+[    0.023293] [      T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.023687] [      T1] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.023900] [      T1] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.023909] [      T1] audit: initializing netlink subsys (disabled)
+[    0.023938] [     T65] audit: type=2000 audit(0.020:1): state=initialized audit_enabled=0 res=1
+[    0.025411] [      T1] thermal_sys: Registered thermal governor 'step_wise'
+[    0.025412] [      T1] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.025433] [      T1] cpuidle: using governor menu
+[    0.025471] [      T1] NET: Registered PF_QIPCRTR protocol family
+[    0.025524] [      T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.025597] [      T1] ASID allocator initialised with 65536 entries
+[    0.026462] [      T1] Serial: AMBA PL011 UART driver
+[    0.027594] [      T1] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.033521] [      T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.033530] [      T1] /soc@0/display-subsystem@ae00000/phy@ae95000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033536] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.033547] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033557] [      T1] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033563] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033569] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.033580] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    0.033591] [      T1] /soc@0/display-subsystem@ae00000/phy@ae97000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033598] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+[    0.033608] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.033618] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033629] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033635] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+[    0.033656] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+[    0.033667] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+[    0.033686] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.033696] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033708] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033714] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.033722] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.033732] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.033743] [      T1] /soc@0/display-subsystem@ae00000/displayport-controller@af54000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.033749] [      T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+[    0.033757] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.033767] [      T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.033882] [      T1] /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7b000/i2c-bus@0/camera@56
+[    0.033893] [      T1] /soc@0/cci@ac7b000/i2c-bus@0/camera@56: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+[    0.033911] [      T1] /soc@0/isp@ad27000: Fixed dependency cycle(s) with /soc@0/cci@ac7c000/i2c-bus@0/camera@31
+[    0.033926] [      T1] /soc@0/cci@ac7c000/i2c-bus@0/camera@31: Fixed dependency cycle(s) with /soc@0/isp@ad27000
+[    0.034023] [      T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@af54000
+[    0.034032] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.034082] [      T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.034962] [      T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae95000
+[    0.035301] [      T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae97000
+[    0.035636] [      T1] /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+[    0.035641] [      T1] /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/ctcu@10001000
+[    0.035647] [      T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+[    0.035676] [      T1] /soc@0/tmc@1004f000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.035682] [      T1] /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+[    0.035688] [      T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/tmc@1004f000
+[    0.035715] [      T1] /soc@0/tmc@10048000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.035721] [      T1] /soc@0/ctcu@10001000: Fixed dependency cycle(s) with /soc@0/tmc@10048000
+[    0.035739] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/stm@10002000
+[    0.035760] [      T1] /soc@0/stm@10002000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035777] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+[    0.035797] [      T1] /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035802] [      T1] /soc@0/tpdm@1000f000: Fixed dependency cycle(s) with /soc@0/tpda@10004000
+[    0.035808] [      T1] /soc@0/tpda@10004000: Fixed dependency cycle(s) with /soc@0/tpdm@1000f000
+[    0.035849] [      T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035859] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.035866] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10041000
+[    0.035885] [      T1] /soc@0/funnel@10041000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.035897] [      T1] /soc@0/replicator@1004e000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+[    0.035903] [      T1] /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@1004e000
+[    0.035909] [      T1] /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/replicator@10046000
+[    0.035936] [      T1] /soc@0/replicator@10046000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+[    0.036099] [      T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/tpdm@10800000
+[    0.036105] [      T1] /soc@0/tpdm@10800000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.036136] [      T1] /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.036142] [      T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+[    0.036173] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10804000
+[    0.036181] [      T1] /soc@0/funnel@10804000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036210] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@1082c000
+[    0.036222] [      T1] /soc@0/tpdm@1082c000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036247] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@10841000
+[    0.036259] [      T1] /soc@0/tpdm@10841000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036292] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084e000
+[    0.036297] [      T1] /soc@0/tpdm@1084e000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.036329] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@1084f000
+[    0.036335] [      T1] /soc@0/tpdm@1084f000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.036366] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tpdm@10850000
+[    0.036373] [      T1] /soc@0/tpdm@10850000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.036403] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpda@10851000
+[    0.036409] [      T1] /soc@0/tpda@10851000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036445] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/tpdm@10980000
+[    0.036451] [      T1] /soc@0/tpdm@10980000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.036482] [      T1] /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.036488] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+[    0.036517] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/funnel@10987000
+[    0.036527] [      T1] /soc@0/funnel@10987000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036552] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a3000
+[    0.036568] [      T1] /soc@0/tpdm@109a3000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036590] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a4000
+[    0.036606] [      T1] /soc@0/tpdm@109a4000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036629] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a5000
+[    0.036643] [      T1] /soc@0/tpdm@109a5000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036666] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a6000
+[    0.036681] [      T1] /soc@0/tpdm@109a6000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036704] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a7000
+[    0.036719] [      T1] /soc@0/tpdm@109a7000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036739] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a8000
+[    0.036756] [      T1] /soc@0/tpdm@109a8000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036776] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109a9000
+[    0.036794] [      T1] /soc@0/tpdm@109a9000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036813] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109aa000
+[    0.036831] [      T1] /soc@0/tpdm@109aa000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036858] [      T1] /soc@0/tpdm@109d0000: Fixed dependency cycle(s) with /soc@0/tn@109ab000
+[    0.036863] [      T1] /soc@0/tn@109ab000: Fixed dependency cycle(s) with /soc@0/tpdm@109d0000
+[    0.036919] [      T1] /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.036925] [      T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+[    0.036947] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/funnel@10b04000
+[    0.036955] [      T1] /soc@0/funnel@10b04000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.036968] [      T1] /soc@0/replicator@10b06000: Fixed dependency cycle(s) with /soc@0/tmc@10b05000
+[    0.036974] [      T1] /soc@0/tmc@10b05000: Fixed dependency cycle(s) with /soc@0/replicator@10b06000
+[    0.037054] [      T1] /soc@0/tpdm@10b0d000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.037059] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0d000
+[    0.037065] [      T1] /soc@0/tpdm@10b0c000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.037070] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0c000
+[    0.037076] [      T1] /soc@0/tpdm@10b0b000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.037081] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0b000
+[    0.037086] [      T1] /soc@0/tpdm@10b0a000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.037092] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b0a000
+[    0.037097] [      T1] /soc@0/tpdm@10b09000: Fixed dependency cycle(s) with /soc@0/tpda@10b08000
+[    0.037103] [      T1] /soc@0/tpda@10b08000: Fixed dependency cycle(s) with /soc@0/tpdm@10b09000
+[    0.037251] [      T1] /soc@0/interrupt-controller@16000000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@16000000
+[    0.037281] [      T1] /soc@0/ufs@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d80000
+[    0.037288] [      T1] /soc@0/phy@1d80000: Fixed dependency cycle(s) with /soc@0/ufs@1d84000
+[    0.052895] [      T1] /tpdm-cdsp-llm: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.052901] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm
+[    0.053036] [      T1] /tpdm-cdsp-llm2: Fixed dependency cycle(s) with /soc@0/tpda@10986000
+[    0.053041] [      T1] /soc@0/tpda@10986000: Fixed dependency cycle(s) with /tpdm-cdsp-llm2
+[    0.053174] [      T1] /tpdm-modem1: Fixed dependency cycle(s) with /soc@0/tpda@10803000
+[    0.053179] [      T1] /soc@0/tpda@10803000: Fixed dependency cycle(s) with /tpdm-modem1
+[    0.053838] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053846] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43
+[    0.053918] [      T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053926] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.053937] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.054025] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.054039] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.054047] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42
+[    0.054054] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.054201] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.055774] [      T1] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.055791] [      T1] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.055796] [      T1] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.055802] [      T1] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.056507] [      T1] raid6: using neon recovery algorithm
+[    0.059603] [      T1] iommu: Default domain type: Translated
+[    0.059612] [      T1] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.063307] [      T1] SCSI subsystem initialized
+[    0.063354] [      T1] libata version 3.00 loaded.
+[    0.063525] [      T1] usbcore: registered new interface driver usbfs
+[    0.063541] [      T1] usbcore: registered new interface driver hub
+[    0.063562] [      T1] usbcore: registered new device driver usb
+[    0.064252] [      T1] pps_core: LinuxPPS API ver. 1 registered
+[    0.064257] [      T1] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.064266] [      T1] PTP clock support registered
+[    0.064353] [      T1] EDAC MC: Ver: 3.0.0
+[    0.065142] [      T1] scmi_core: SCMI protocol bus registered
+[    0.065897] [      T1] FPGA manager framework
+[    0.065926] [      T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.066193] [      T1] Bluetooth: Core ver 2.22
+[    0.066204] [      T1] NET: Registered PF_BLUETOOTH protocol family
+[    0.066208] [      T1] Bluetooth: HCI device and connection manager initialized
+[    0.066215] [      T1] Bluetooth: HCI socket layer initialized
+[    0.066220] [      T1] Bluetooth: L2CAP socket layer initialized
+[    0.066226] [      T1] Bluetooth: SCO socket layer initialized
+[    0.066492] [      T1] vgaarb: loaded
+[    0.066732] [      T1] clocksource: Switched to clocksource arch_sys_counter
+[    0.069770] [      T1] NET: Registered PF_INET protocol family
+[    0.069853] [      T1] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.072877] [      T1] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.072967] [      T1] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.073621] [      T1] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.074900] [      T1] TCP: Hash tables configured (established 131072 bind 65536)
+[    0.074923] [      T1] UDP hash table entries: 8192 (order: 7, 524288 bytes, linear)
+[    0.075327] [      T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.075685] [      T1] RPC: Registered named UNIX socket transport module.
+[    0.075691] [      T1] RPC: Registered udp transport module.
+[    0.075694] [      T1] RPC: Registered tcp transport module.
+[    0.075696] [      T1] RPC: Registered tcp-with-tls transport module.
+[    0.075699] [      T1] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.076116] [      T1] PCI: CLS 0 bytes, default 64
+[    0.076142] [      T1] NET: Registered PF_INET6 protocol family
+[    0.076420] [      T1] Segment Routing with IPv6
+[    0.076428] [      T1] In-situ OAM (IOAM) with IPv6
+[    0.076534] [     T59] Unpacking initramfs...
+[    0.083411] [      T1] Initialise system trusted keyrings
+[    0.083549] [      T1] workingset: timestamp_bits=42 (anon: 37) max_order=22 bucket_order=0 (anon: 0)
+[    0.083661] [      T1] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.083689] [      T1] Key type nfs_keyring registered
+[    0.083886] [      T1] NFS: Registering the id_resolver key type
+[    0.083893] [      T1] Key type id_resolver registered
+[    0.083896] [      T1] Key type id_legacy registered
+[    0.083906] [      T1] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.083910] [      T1] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.084479] [      T1] Key type asymmetric registered
+[    0.084484] [      T1] Asymmetric key parser 'x509' registered
+[    0.084494] [      T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.084500] [      T1] io scheduler mq-deadline registered
+[    0.084502] [      T1] io scheduler kyber registered
+[    0.084515] [      T1] io scheduler bfq registered
+[    0.084585] [      T1] xor: measuring software checksum speed
+[    0.084943] [      T1]    eor3            : 36965 MB/sec
+[    0.085542] [      T1]    32regs          : 22003 MB/sec
+[    0.086140] [      T1]    8regs           : 22005 MB/sec
+[    0.086143] [      T1] xor: using function: eor3 (36965 MB/sec)
+[    0.092898] [      T1] raid6: int64x1  gen()  3885 MB/s
+[    0.098130] [      T1] raid6: int64x2  gen()  5019 MB/s
+[    0.102614] [      T1] raid6: int64x4  gen()  5850 MB/s
+[    0.108493] [      T1] raid6: int64x8  gen()  4463 MB/s
+[    0.111269] [      T1] raid6: neonx1   gen()  9454 MB/s
+[    0.113679] [      T1] raid6: neonx2   gen() 10890 MB/s
+[    0.115966] [      T1] raid6: neonx4   gen() 11484 MB/s
+[    0.118281] [      T1] raid6: neonx8   gen() 11334 MB/s
+[    0.118283] [      T1] raid6: using algorithm neonx4 gen() 11484 MB/s
+[    0.119684] [      T1] raid6: .... xor() 9376 MB/s, rmw enabled
+[    0.130816] [      T1] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.150253] [      T1] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.151554] [      T1] msm_serial: driver initialized
+[    0.151809] [      T1] SuperH (H)SCI(F) driver initialized
+[    0.151947] [      T1] STM32 USART driver initialized
+[    0.156968] [      T1] loop: module loaded
+[    0.157367] [      T1] megasas: 07.734.00.00-rc1
+[    0.159443] [      T1] spmi_pmic_arb c400000.spmi: PMIC arbiter version v7 (0x70020000)
+[    0.178244] [      T1] tun: Universal TUN/TAP device driver, 1.6
+[    0.178370] [      T1] Failed to register ath12k Wi-Fi 8 driver: -22
+[    0.178373] [      T1] Failed to register ath12k Wi-Fi 8 PCI driver: -22
+[    0.178508] [      T1] VFIO - User Level meta-driver version: 0.3
+[    0.180579] [      T1] usbcore: registered new interface driver usb-storage
+[    0.190898] [      T1] mousedev: PS/2 mouse device common for all mice
+[    0.191893] [      T1] rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: registered as rtc0
+[    0.191928] [      T1] rtc-pm8xxx c400000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-14T19:56:49 UTC (1195009)
+[    0.192349] [      T1] i2c_dev: i2c /dev entries driver
+[    0.194589] [      T1] input: pmic_pwrkey as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:pwrkey/input/input0
+[    0.195295] [      T1] input: pmic_resin as /devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:resin/input/input1
+[    0.208806] [      T1] Bluetooth: HCI UART driver ver 2.3
+[    0.208811] [      T1] Bluetooth: HCI UART protocol H4 registered
+[    0.208817] [      T1] Bluetooth: HCI UART protocol LL registered
+[    0.208858] [      T1] Bluetooth: HCI UART protocol Broadcom registered
+[    0.208863] [      T1] Bluetooth: HCI UART protocol QCA registered
+[    0.208869] [      T1] Bluetooth: HCI UART protocol Marvell registered
+[    0.212639] [      T1] arm-scmi arm-scmi.1.auto: Using scmi_mailbox_transport
+[    0.212643] [      T1] arm-scmi arm-scmi.1.auto: SCMI max-rx-timeout: 30ms / max-msg-size: 104bytes / max-msg: 20
+[    0.212771] [      T1] arm-scmi arm-scmi.1.auto: SCMI Notifications - Core Enabled.
+[    0.213083] [      T1] arm-scmi arm-scmi.1.auto: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+[    0.213134] [      T1] arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_perf_level_get_fc_force]
+[    0.213207] [      T1] arm-scmi arm-scmi.1.auto: Enabling SCMI Quirk [quirk_clock_rates_triplet_out_of_spec]
+[    0.218764] [      T1] scmi-perf-domain scmi_dev.3: Initialized 2 performance domains
+[    0.219140] [      T1] cpu cpu0: EM: OPP:384000 is inefficient
+[    0.219215] [      T1] cpu cpu0: EM: created perf domain
+[    0.227071] [      T1] cpu cpu6: EM: created perf domain
+[    0.232455] [      T1] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.232897] [      T1] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.232901] [      T1] arch-timer-mmio 16800000.timer: mmio timer running at 19.20MHz (virt)
+[    0.232979] [      T1] hid: raw HID events driver (C) Jiri Kosina
+[    0.233045] [      T1] usbcore: registered new interface driver usbhid
+[    0.233046] [      T1] usbhid: USB HID core driver
+[    0.235273] [      T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 13 (0,80000fff) counters available
+[    0.235475] [    T108] watchdog: NMI not fully supported
+[    0.235476] [    T108] watchdog: Hard watchdog permanently disabled
+[    0.238349] [      T1] Initializing XFRM netlink socket
+[    0.238365] [      T1] NET: Registered PF_PACKET protocol family
+[    0.238367] [      T1] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    0.238371] [      T1] Bluetooth: HIDP socket layer initialized
+[    0.238387] [      T1] Key type dns_resolver registered
+[    0.242304] [      T1] registered taskstats version 1
+[    0.242355] [      T1] Loading compiled-in X.509 certificates
+[    0.243385] [      T1] Demotion targets for Node 0: null
+[    0.243535] [      T1] Btrfs loaded, zoned=no, fsverity=no
+[    0.249152] [     T94] /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob2
+[    0.249160] [     T94] /soc@0/rsc@16500000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-0/bob1
+[    0.249400] [     T94] /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+[    0.250095] [     T94] /soc@0/rsc@16500000/regulators-3: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-3/smps3
+[    0.250446] [     T94] /soc@0/rsc@16500000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+[    0.250450] [     T94] /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-1/smps1
+[    0.250455] [     T94] /soc@0/rsc@16500000/regulators-4: Fixed dependency cycle(s) with /soc@0/rsc@16500000/regulators-4/smps7
+[    0.251165] [    T126] vreg_s7i_1p2: Setting 1224000-1340000uV
+[    0.251378] [    T126] vreg_s8i_0p9: Setting 900000-972000uV
+[    0.251622] [    T126] vreg_l1i_1p2: Setting 1200000-1200000uV
+[    0.251817] [    T126] vreg_l2i_1p2: Setting 1200000-1200000uV
+[    0.269772] [    T128] vreg_s1d_0p97: Setting 880000-1100000uV
+[    0.270010] [    T128] vreg_s3d_1p2: Setting 1200000-1300000uV
+[    0.270136] [    T128] vreg_s4d_0p85: Setting 500000-1036000uV
+[    0.270421] [    T128] vreg_l3d_0p88: Setting 880000-920000uV
+[    0.270812] [     T94] qcom_scm: convention: smc arm 64
+[    0.270833] [     T66] vreg_s2j_1p1: Setting 1000000-1100000uV
+[    0.271041] [     T66] vreg_s3j_1p1: Setting 1000000-1100000uV
+[    0.273151] [     T94] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    0.273157] [     T94] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.274872] [     T94] qcom-ice 1d88000.crypto: Found QC Inline Crypto Engine (ICE) v4.0.3
+[    0.274875] [     T94] qcom-ice 1d88000.crypto: QC Hardware Key Manager (HWKM) version v2
+[    0.274927] [     T94] qcom-ice 1d88000.crypto: Not using HWKM. Supporting raw keys only.
+[    0.275401] [     T94] arm-smmu 3da0000.iommu: probing hardware configuration...
+[    0.275404] [     T94] arm-smmu 3da0000.iommu: SMMUv2 with:
+[    0.275434] [     T94] arm-smmu 3da0000.iommu: 	stage 1 translation
+[    0.275436] [     T94] arm-smmu 3da0000.iommu: 	coherent table walk
+[    0.275438] [     T94] arm-smmu 3da0000.iommu: 	stream matching with 24 register groups
+[    0.275463] [     T94] arm-smmu 3da0000.iommu: 	21 context banks (0 stage-2 only)
+[    0.275489] [     T94] arm-smmu 3da0000.iommu: 	Supported page sizes: 0x61311000
+[    0.275491] [     T94] arm-smmu 3da0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    0.275549] [     T94] arm-smmu 3da0000.iommu: 	preserved 0 boot mappings
+[    0.277498] [     T94] platform 3d00000.gpu: Adding to iommu group 0
+[    0.277580] [     T94] platform 3d6c000.gmu: Adding to iommu group 1
+[    0.279128] [     T94] arm-smmu 15000000.iommu: probing hardware configuration...
+[    0.279130] [     T94] arm-smmu 15000000.iommu: SMMUv2 with:
+[    0.279142] [     T94] arm-smmu 15000000.iommu: 	stage 1 translation
+[    0.279143] [     T94] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.279145] [     T94] arm-smmu 15000000.iommu: 	stream matching with 132 register groups
+[    0.279155] [     T94] arm-smmu 15000000.iommu: 	83 context banks (0 stage-2 only)
+[    0.279272] [     T94] arm-smmu 15000000.iommu: 	Limiting the stream matching groups to 128
+[    0.280282] [     T94] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    0.280284] [     T94] arm-smmu 15000000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    0.280311] [     T94] arm-smmu 15000000.iommu: 	preserved 0 boot mappings
+[    0.283169] [     T94] platform 800000.dma-controller: Adding to iommu group 2
+[    0.283211] [     T94] platform 8c0000.geniqup: Adding to iommu group 3
+[    0.283252] [     T94] platform a00000.dma-controller: Adding to iommu group 4
+[    0.283293] [     T94] platform ac0000.geniqup: Adding to iommu group 5
+[    0.283357] [     T94] platform 1dc4000.dma-controller: Adding to iommu group 6
+[    0.283406] [     T94] platform 1dfa000.crypto: Adding to iommu group 6
+[    0.283447] [     T94] platform 8804000.mmc: Adding to iommu group 7
+[    0.283482] [     T94] platform a600000.usb: Adding to iommu group 8
+[    0.283548] [     T94] platform aa00000.video-codec: Adding to iommu group 9
+[    0.283591] [     T94] platform ad27000.isp: Adding to iommu group 10
+[    0.283631] [     T94] platform 1d84000.ufs: Adding to iommu group 11
+[    0.285116] [     T94] amba 10048000.tmc: Adding to iommu group 12
+[    0.285158] [     T94] amba 1004f000.tmc: Adding to iommu group 13
+[    0.314908] [     T94] platform ae01000.display-controller: Adding to iommu group 14
+[    0.315554] [     T94] /soc@0/gpu@3d00000: Unknown GPU revision: 44050000
+[    0.321983] [     T94] DSI PLL(0) lock failed, status=0x00000000
+[    0.321987] [     T94] PLL(0) lock failed
+[    0.321989] [     T94] ------------[ cut here ]------------
+[    0.321990] [     T94] dsi0_phy_pll_out_dsiclk already disabled
+[    0.322000] [     T94] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#5: kworker/u33:2/94
+[    0.322007] [     T94] Modules linked in:
+[    0.322011] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Not tainted 7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.322014] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.322016] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.322022] [     T94] pstate: 614000c5 (nZCv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.322024] [     T94] pc : clk_core_disable+0x23c/0x250
+[    0.322027] [     T94] lr : clk_core_disable+0x23c/0x250
+[    0.322029] [     T94] sp : ffff800080a33530
+[    0.322031] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.322034] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.322037] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0ba00 x21: 0000000000000000
+[    0.322040] [     T94] x20: 0000000000000000 x19: ffff000804becc00 x18: 000000000000000a
+[    0.322043] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0764072007790764
+[    0.322046] [     T94] x14: 076107650772076c x13: 0764072007790764 x12: 076107650772076c
+[    0.322049] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.322052] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 000000000000023e
+[    0.322055] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.322058] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.322061] [     T94] Call trace:
+[    0.322063] [     T94]  clk_core_disable+0x23c/0x250 (P)
+[    0.322066] [     T94]  __clk_set_parent_after+0xb0/0x110
+[    0.322069] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.322072] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.322075] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.322078] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.322082] [     T94]  platform_probe+0x68/0xc0
+[    0.322084] [     T94]  really_probe+0xc8/0x3f0
+[    0.322087] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.322089] [     T94]  driver_probe_device+0x44/0x128
+[    0.322092] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.322094] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.322096] [     T94]  __device_attach+0xa4/0x1e0
+[    0.322099] [     T94]  device_initial_probe+0x60/0x88
+[    0.322101] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.322103] [     T94]  bus_probe_device+0x1c/0x30
+[    0.322105] [     T94]  device_add+0x60c/0x878
+[    0.322107] [     T94]  of_device_add+0x50/0x80
+[    0.322112] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.322114] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.322116] [     T94]  of_platform_populate+0x90/0x188
+[    0.322118] [     T94]  mdss_probe+0x210/0x3a0
+[    0.322122] [     T94]  platform_probe+0x68/0xc0
+[    0.322125] [     T94]  really_probe+0xc8/0x3f0
+[    0.322127] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.322130] [     T94]  driver_probe_device+0x44/0x128
+[    0.322132] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.322135] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.322137] [     T94]  __device_attach+0xa4/0x1e0
+[    0.322139] [     T94]  device_initial_probe+0x60/0x88
+[    0.322142] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.322144] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.322146] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.322149] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.322151] [     T94]  worker_thread+0x19c/0x320
+[    0.322153] [     T94]  kthread+0x12c/0x148
+[    0.322155] [     T94]  ret_from_fork+0x10/0x20
+[    0.322158] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.322160] [     T94] ------------[ cut here ]------------
+[    0.322161] [     T94] dsi0_phy_pll_out_dsiclk already unprepared
+[    0.322168] [     T94] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#5: kworker/u33:2/94
+[    0.322172] [     T94] Modules linked in:
+[    0.322174] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.322178] [     T94] Tainted: [W]=WARN
+[    0.322179] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.322180] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.322183] [     T94] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.322185] [     T94] pc : clk_core_unprepare+0x274/0x2a0
+[    0.322188] [     T94] lr : clk_core_unprepare+0x274/0x2a0
+[    0.322190] [     T94] sp : ffff800080a33530
+[    0.322192] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.322195] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.322198] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0ba00 x21: 0000000000000000
+[    0.322201] [     T94] x20: 0000000000000000 x19: ffff000805c0ba00 x18: 000000000000000a
+[    0.322204] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0775072007790764
+[    0.322207] [     T94] x14: 076107650772076c x13: 0775072007790764 x12: 076107650772076c
+[    0.322210] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.322213] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 000000000000027a
+[    0.322216] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.322219] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.322222] [     T94] Call trace:
+[    0.322223] [     T94]  clk_core_unprepare+0x274/0x2a0 (P)
+[    0.322226] [     T94]  __clk_set_parent_after+0xc4/0x110
+[    0.322228] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.322231] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.322234] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.322237] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.322240] [     T94]  platform_probe+0x68/0xc0
+[    0.322242] [     T94]  really_probe+0xc8/0x3f0
+[    0.322245] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.322247] [     T94]  driver_probe_device+0x44/0x128
+[    0.322250] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.322252] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.322254] [     T94]  __device_attach+0xa4/0x1e0
+[    0.322257] [     T94]  device_initial_probe+0x60/0x88
+[    0.322259] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.322261] [     T94]  bus_probe_device+0x1c/0x30
+[    0.322264] [     T94]  device_add+0x60c/0x878
+[    0.322266] [     T94]  of_device_add+0x50/0x80
+[    0.322268] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.322271] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.322273] [     T94]  of_platform_populate+0x90/0x188
+[    0.322275] [     T94]  mdss_probe+0x210/0x3a0
+[    0.322278] [     T94]  platform_probe+0x68/0xc0
+[    0.322280] [     T94]  really_probe+0xc8/0x3f0
+[    0.322283] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.322285] [     T94]  driver_probe_device+0x44/0x128
+[    0.322287] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.322290] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.322292] [     T94]  __device_attach+0xa4/0x1e0
+[    0.322295] [     T94]  device_initial_probe+0x60/0x88
+[    0.322297] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.322299] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.322301] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.322304] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.322306] [     T94]  worker_thread+0x19c/0x320
+[    0.322308] [     T94]  kthread+0x12c/0x148
+[    0.322310] [     T94]  ret_from_fork+0x10/0x20
+[    0.322312] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.327453] [     T94] DSI PLL(0) lock failed, status=0x00000000
+[    0.327455] [     T94] PLL(0) lock failed
+[    0.327457] [     T94] ------------[ cut here ]------------
+[    0.327458] [     T94] dsi0_phy_pll_out_dsiclk already disabled
+[    0.327464] [     T94] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#5: kworker/u33:2/94
+[    0.327468] [     T94] Modules linked in:
+[    0.327470] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.327473] [     T94] Tainted: [W]=WARN
+[    0.327474] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.327476] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.327479] [     T94] pstate: 614000c5 (nZCv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.327481] [     T94] pc : clk_core_disable+0x23c/0x250
+[    0.327483] [     T94] lr : clk_core_disable+0x23c/0x250
+[    0.327486] [     T94] sp : ffff800080a33530
+[    0.327487] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.327490] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.327493] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0ba00 x21: 0000000000000000
+[    0.327496] [     T94] x20: 0000000000000000 x19: ffff000804bed000 x18: 000000000000000a
+[    0.327499] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0764072007790764
+[    0.327502] [     T94] x14: 076107650772076c x13: 0764072007790764 x12: 076107650772076c
+[    0.327505] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.327508] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 00000000000002b9
+[    0.327511] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.327514] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.327517] [     T94] Call trace:
+[    0.327518] [     T94]  clk_core_disable+0x23c/0x250 (P)
+[    0.327521] [     T94]  __clk_set_parent_after+0xb0/0x110
+[    0.327523] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.327526] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.327529] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.327532] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.327535] [     T94]  platform_probe+0x68/0xc0
+[    0.327538] [     T94]  really_probe+0xc8/0x3f0
+[    0.327540] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.327542] [     T94]  driver_probe_device+0x44/0x128
+[    0.327545] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.327547] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.327549] [     T94]  __device_attach+0xa4/0x1e0
+[    0.327552] [     T94]  device_initial_probe+0x60/0x88
+[    0.327554] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.327556] [     T94]  bus_probe_device+0x1c/0x30
+[    0.327559] [     T94]  device_add+0x60c/0x878
+[    0.327560] [     T94]  of_device_add+0x50/0x80
+[    0.327563] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.327565] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.327567] [     T94]  of_platform_populate+0x90/0x188
+[    0.327570] [     T94]  mdss_probe+0x210/0x3a0
+[    0.327573] [     T94]  platform_probe+0x68/0xc0
+[    0.327575] [     T94]  really_probe+0xc8/0x3f0
+[    0.327578] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.327580] [     T94]  driver_probe_device+0x44/0x128
+[    0.327582] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.327585] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.327587] [     T94]  __device_attach+0xa4/0x1e0
+[    0.327589] [     T94]  device_initial_probe+0x60/0x88
+[    0.327592] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.327594] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.327596] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.327599] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.327601] [     T94]  worker_thread+0x19c/0x320
+[    0.327602] [     T94]  kthread+0x12c/0x148
+[    0.327605] [     T94]  ret_from_fork+0x10/0x20
+[    0.327607] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.327608] [     T94] ------------[ cut here ]------------
+[    0.327610] [     T94] dsi0_phy_pll_out_dsiclk already unprepared
+[    0.327615] [     T94] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#5: kworker/u33:2/94
+[    0.327619] [     T94] Modules linked in:
+[    0.327620] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.327623] [     T94] Tainted: [W]=WARN
+[    0.327624] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.327626] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.327628] [     T94] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.327630] [     T94] pc : clk_core_unprepare+0x274/0x2a0
+[    0.327633] [     T94] lr : clk_core_unprepare+0x274/0x2a0
+[    0.327635] [     T94] sp : ffff800080a33530
+[    0.327637] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.327640] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.327643] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0ba00 x21: 0000000000000000
+[    0.327646] [     T94] x20: 0000000000000000 x19: ffff000805c0ba00 x18: 000000000000000a
+[    0.327649] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0775072007790764
+[    0.327652] [     T94] x14: 076107650772076c x13: 0775072007790764 x12: 076107650772076c
+[    0.327655] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.327658] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 00000000000002f6
+[    0.327661] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.327664] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.327667] [     T94] Call trace:
+[    0.327668] [     T94]  clk_core_unprepare+0x274/0x2a0 (P)
+[    0.327670] [     T94]  __clk_set_parent_after+0xc4/0x110
+[    0.327673] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.327676] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.327679] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.327682] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.327685] [     T94]  platform_probe+0x68/0xc0
+[    0.327687] [     T94]  really_probe+0xc8/0x3f0
+[    0.327689] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.327692] [     T94]  driver_probe_device+0x44/0x128
+[    0.327694] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.327697] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.327699] [     T94]  __device_attach+0xa4/0x1e0
+[    0.327701] [     T94]  device_initial_probe+0x60/0x88
+[    0.327704] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.327706] [     T94]  bus_probe_device+0x1c/0x30
+[    0.327708] [     T94]  device_add+0x60c/0x878
+[    0.327710] [     T94]  of_device_add+0x50/0x80
+[    0.327712] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.327714] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.327716] [     T94]  of_platform_populate+0x90/0x188
+[    0.327719] [     T94]  mdss_probe+0x210/0x3a0
+[    0.327721] [     T94]  platform_probe+0x68/0xc0
+[    0.327724] [     T94]  really_probe+0xc8/0x3f0
+[    0.327726] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.327728] [     T94]  driver_probe_device+0x44/0x128
+[    0.327731] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.327733] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.327735] [     T94]  __device_attach+0xa4/0x1e0
+[    0.327738] [     T94]  device_initial_probe+0x60/0x88
+[    0.327740] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.327742] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.327745] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.327747] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.327749] [     T94]  worker_thread+0x19c/0x320
+[    0.327751] [     T94]  kthread+0x12c/0x148
+[    0.327753] [     T94]  ret_from_fork+0x10/0x20
+[    0.327755] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.332895] [     T94] DSI PLL(0) lock failed, status=0x00000000
+[    0.332897] [     T94] PLL(0) lock failed
+[    0.332899] [     T94] ------------[ cut here ]------------
+[    0.332900] [     T94] dsi0_phy_pll_out_byteclk already disabled
+[    0.332908] [     T94] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#5: kworker/u33:2/94
+[    0.332911] [     T94] Modules linked in:
+[    0.332913] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.332916] [     T94] Tainted: [W]=WARN
+[    0.332917] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.332918] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.332921] [     T94] pstate: 614000c5 (nZCv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.332924] [     T94] pc : clk_core_disable+0x23c/0x250
+[    0.332926] [     T94] lr : clk_core_disable+0x23c/0x250
+[    0.332928] [     T94] sp : ffff800080a33530
+[    0.332930] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.332933] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.332936] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0c000 x21: 0000000000000000
+[    0.332939] [     T94] x20: 0000000000000000 x19: ffff000804be6400 x18: 000000000000000a
+[    0.332942] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0720077907640761
+[    0.332945] [     T94] x14: 07650772076c0761 x13: 0720077907640761 x12: 07650772076c0761
+[    0.332948] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.332951] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000335
+[    0.332954] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.332957] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.332960] [     T94] Call trace:
+[    0.332961] [     T94]  clk_core_disable+0x23c/0x250 (P)
+[    0.332963] [     T94]  __clk_set_parent_after+0xb0/0x110
+[    0.332966] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.332969] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.332972] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.332975] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.332977] [     T94]  platform_probe+0x68/0xc0
+[    0.332980] [     T94]  really_probe+0xc8/0x3f0
+[    0.332982] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.332985] [     T94]  driver_probe_device+0x44/0x128
+[    0.332987] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.332990] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.332992] [     T94]  __device_attach+0xa4/0x1e0
+[    0.332994] [     T94]  device_initial_probe+0x60/0x88
+[    0.332996] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.332999] [     T94]  bus_probe_device+0x1c/0x30
+[    0.333001] [     T94]  device_add+0x60c/0x878
+[    0.333003] [     T94]  of_device_add+0x50/0x80
+[    0.333005] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.333008] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.333010] [     T94]  of_platform_populate+0x90/0x188
+[    0.333012] [     T94]  mdss_probe+0x210/0x3a0
+[    0.333015] [     T94]  platform_probe+0x68/0xc0
+[    0.333018] [     T94]  really_probe+0xc8/0x3f0
+[    0.333020] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.333022] [     T94]  driver_probe_device+0x44/0x128
+[    0.333025] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.333027] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.333029] [     T94]  __device_attach+0xa4/0x1e0
+[    0.333031] [     T94]  device_initial_probe+0x60/0x88
+[    0.333034] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.333036] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.333038] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.333041] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.333042] [     T94]  worker_thread+0x19c/0x320
+[    0.333044] [     T94]  kthread+0x12c/0x148
+[    0.333047] [     T94]  ret_from_fork+0x10/0x20
+[    0.333049] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.333050] [     T94] ------------[ cut here ]------------
+[    0.333051] [     T94] dsi0_phy_pll_out_byteclk already unprepared
+[    0.333057] [     T94] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#5: kworker/u33:2/94
+[    0.333060] [     T94] Modules linked in:
+[    0.333062] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.333065] [     T94] Tainted: [W]=WARN
+[    0.333066] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.333067] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.333070] [     T94] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.333072] [     T94] pc : clk_core_unprepare+0x274/0x2a0
+[    0.333074] [     T94] lr : clk_core_unprepare+0x274/0x2a0
+[    0.333077] [     T94] sp : ffff800080a33530
+[    0.333078] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.333081] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.333084] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0c000 x21: 0000000000000000
+[    0.333087] [     T94] x20: 0000000000000000 x19: ffff000805c0c000 x18: 000000000000000a
+[    0.333090] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0720077907640761
+[    0.333093] [     T94] x14: 07650772076c0761 x13: 0720077907640761 x12: 07650772076c0761
+[    0.333096] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.333099] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000372
+[    0.333102] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.333105] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.333108] [     T94] Call trace:
+[    0.333109] [     T94]  clk_core_unprepare+0x274/0x2a0 (P)
+[    0.333112] [     T94]  __clk_set_parent_after+0xc4/0x110
+[    0.333114] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.333117] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.333120] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.333123] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.333126] [     T94]  platform_probe+0x68/0xc0
+[    0.333128] [     T94]  really_probe+0xc8/0x3f0
+[    0.333131] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.333133] [     T94]  driver_probe_device+0x44/0x128
+[    0.333135] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.333138] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.333140] [     T94]  __device_attach+0xa4/0x1e0
+[    0.333142] [     T94]  device_initial_probe+0x60/0x88
+[    0.333145] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.333147] [     T94]  bus_probe_device+0x1c/0x30
+[    0.333149] [     T94]  device_add+0x60c/0x878
+[    0.333151] [     T94]  of_device_add+0x50/0x80
+[    0.333153] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.333155] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.333157] [     T94]  of_platform_populate+0x90/0x188
+[    0.333160] [     T94]  mdss_probe+0x210/0x3a0
+[    0.333162] [     T94]  platform_probe+0x68/0xc0
+[    0.333165] [     T94]  really_probe+0xc8/0x3f0
+[    0.333167] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.333170] [     T94]  driver_probe_device+0x44/0x128
+[    0.333172] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.333174] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.333176] [     T94]  __device_attach+0xa4/0x1e0
+[    0.333179] [     T94]  device_initial_probe+0x60/0x88
+[    0.333181] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.333183] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.333186] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.333188] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.333190] [     T94]  worker_thread+0x19c/0x320
+[    0.333192] [     T94]  kthread+0x12c/0x148
+[    0.333194] [     T94]  ret_from_fork+0x10/0x20
+[    0.333196] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.338335] [     T94] DSI PLL(0) lock failed, status=0x00000000
+[    0.338337] [     T94] PLL(0) lock failed
+[    0.338339] [     T94] ------------[ cut here ]------------
+[    0.338341] [     T94] dsi0_phy_pll_out_byteclk already disabled
+[    0.338348] [     T94] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#5: kworker/u33:2/94
+[    0.338352] [     T94] Modules linked in:
+[    0.338355] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.338358] [     T94] Tainted: [W]=WARN
+[    0.338360] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.338362] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.338365] [     T94] pstate: 614000c5 (nZCv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.338368] [     T94] pc : clk_core_disable+0x23c/0x250
+[    0.338371] [     T94] lr : clk_core_disable+0x23c/0x250
+[    0.338374] [     T94] sp : ffff800080a33530
+[    0.338376] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.338380] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.338383] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0c000 x21: 0000000000000000
+[    0.338387] [     T94] x20: 0000000000000000 x19: ffff000804be6c00 x18: 000000000000000a
+[    0.338391] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0720077907640761
+[    0.338395] [     T94] x14: 07650772076c0761 x13: 0720077907640761 x12: 07650772076c0761
+[    0.338399] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.338403] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 00000000000003b1
+[    0.338406] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.338410] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.338414] [     T94] Call trace:
+[    0.338416] [     T94]  clk_core_disable+0x23c/0x250 (P)
+[    0.338419] [     T94]  __clk_set_parent_after+0xb0/0x110
+[    0.338422] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.338426] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.338430] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.338433] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.338437] [     T94]  platform_probe+0x68/0xc0
+[    0.338440] [     T94]  really_probe+0xc8/0x3f0
+[    0.338443] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.338446] [     T94]  driver_probe_device+0x44/0x128
+[    0.338449] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.338452] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.338455] [     T94]  __device_attach+0xa4/0x1e0
+[    0.338458] [     T94]  device_initial_probe+0x60/0x88
+[    0.338461] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.338464] [     T94]  bus_probe_device+0x1c/0x30
+[    0.338467] [     T94]  device_add+0x60c/0x878
+[    0.338469] [     T94]  of_device_add+0x50/0x80
+[    0.338472] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.338475] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.338478] [     T94]  of_platform_populate+0x90/0x188
+[    0.338481] [     T94]  mdss_probe+0x210/0x3a0
+[    0.338484] [     T94]  platform_probe+0x68/0xc0
+[    0.338487] [     T94]  really_probe+0xc8/0x3f0
+[    0.338490] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.338493] [     T94]  driver_probe_device+0x44/0x128
+[    0.338496] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.338499] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.338502] [     T94]  __device_attach+0xa4/0x1e0
+[    0.338505] [     T94]  device_initial_probe+0x60/0x88
+[    0.338508] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.338511] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.338514] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.338517] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.338520] [     T94]  worker_thread+0x19c/0x320
+[    0.338522] [     T94]  kthread+0x12c/0x148
+[    0.338525] [     T94]  ret_from_fork+0x10/0x20
+[    0.338527] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.338529] [     T94] ------------[ cut here ]------------
+[    0.338531] [     T94] dsi0_phy_pll_out_byteclk already unprepared
+[    0.338537] [     T94] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#5: kworker/u33:2/94
+[    0.338542] [     T94] Modules linked in:
+[    0.338544] [     T94] CPU: 5 UID: 0 PID: 94 Comm: kworker/u33:2 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    0.338548] [     T94] Tainted: [W]=WARN
+[    0.338549] [     T94] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    0.338551] [     T94] Workqueue: events_unbound deferred_probe_work_func
+[    0.338555] [     T94] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    0.338557] [     T94] pc : clk_core_unprepare+0x274/0x2a0
+[    0.338560] [     T94] lr : clk_core_unprepare+0x274/0x2a0
+[    0.338564] [     T94] sp : ffff800080a33530
+[    0.338565] [     T94] x29: ffff800080a33530 x28: 0000000000000000 x27: 0000000000000000
+[    0.338569] [     T94] x26: 0000000000000000 x25: ffffcb62baec6fb0 x24: ffff000804b45980
+[    0.338573] [     T94] x23: ffffcb62b7eda868 x22: ffff000805c0c000 x21: 0000000000000000
+[    0.338577] [     T94] x20: 0000000000000000 x19: ffff000805c0c000 x18: 000000000000000a
+[    0.338580] [     T94] x17: 0000000000000000 x16: ffffcb62bafb77e0 x15: 0720077907640761
+[    0.338584] [     T94] x14: 07650772076c0761 x13: 0720077907640761 x12: 07650772076c0761
+[    0.338588] [     T94] x11: 0720072007200720 x10: 0720072007200720 x9 : ffffcb62b73a4514
+[    0.338592] [     T94] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 00000000000003ee
+[    0.338596] [     T94] x5 : ffffcb62ba931a00 x4 : 0000000000000000 x3 : ffffcb62ba671790
+[    0.338600] [     T94] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022a8000
+[    0.338603] [     T94] Call trace:
+[    0.338605] [     T94]  clk_core_unprepare+0x274/0x2a0 (P)
+[    0.338608] [     T94]  __clk_set_parent_after+0xc4/0x110
+[    0.338612] [     T94]  clk_core_reparent_orphans_nolock+0x90/0xe0
+[    0.338615] [     T94]  of_clk_add_hw_provider.part.0+0xa8/0x170
+[    0.338619] [     T94]  devm_of_clk_add_hw_provider+0x9c/0x120
+[    0.338622] [     T94]  dsi_phy_driver_probe+0x358/0x400
+[    0.338626] [     T94]  platform_probe+0x68/0xc0
+[    0.338630] [     T94]  really_probe+0xc8/0x3f0
+[    0.338633] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.338636] [     T94]  driver_probe_device+0x44/0x128
+[    0.338639] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.338642] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.338645] [     T94]  __device_attach+0xa4/0x1e0
+[    0.338647] [     T94]  device_initial_probe+0x60/0x88
+[    0.338651] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.338653] [     T94]  bus_probe_device+0x1c/0x30
+[    0.338656] [     T94]  device_add+0x60c/0x878
+[    0.338659] [     T94]  of_device_add+0x50/0x80
+[    0.338661] [     T94]  of_platform_device_create_pdata+0xa0/0x160
+[    0.338664] [     T94]  of_platform_bus_create+0x19c/0x550
+[    0.338667] [     T94]  of_platform_populate+0x90/0x188
+[    0.338670] [     T94]  mdss_probe+0x210/0x3a0
+[    0.338673] [     T94]  platform_probe+0x68/0xc0
+[    0.338677] [     T94]  really_probe+0xc8/0x3f0
+[    0.338680] [     T94]  __driver_probe_device+0x168/0x1d0
+[    0.338683] [     T94]  driver_probe_device+0x44/0x128
+[    0.338686] [     T94]  __device_attach_driver+0xc8/0x1b8
+[    0.338689] [     T94]  bus_for_each_drv+0x94/0x100
+[    0.338692] [     T94]  __device_attach+0xa4/0x1e0
+[    0.338695] [     T94]  device_initial_probe+0x60/0x88
+[    0.338698] [     T94]  __bus_probe_device+0x3c/0xa8
+[    0.338700] [     T94]  bus_probe_device_deferred+0x38/0x90
+[    0.338703] [     T94]  deferred_probe_work_func+0xc8/0x130
+[    0.338706] [     T94]  process_one_work+0x1ac/0x4a8
+[    0.338709] [     T94]  worker_thread+0x19c/0x320
+[    0.338711] [     T94]  kthread+0x12c/0x148
+[    0.338714] [     T94]  ret_from_fork+0x10/0x20
+[    0.338717] [     T94] ---[ end trace 0000000000000000 ]---
+[    0.342910] [     T94] remoteproc remoteproc0: adsp is available
+[    0.342922] [    T129] remoteproc remoteproc0: powering up adsp
+[    0.344341] [     T94] remoteproc remoteproc1: cdsp is available
+[    0.344348] [     T47] remoteproc remoteproc1: powering up cdsp
+[    0.348985] [    T128] vreg_s1g_0p5: Setting 300000-700000uV
+[    0.349183] [    T128] vreg_s3g_1p8: Setting 1856000-2000000uV
+[    0.349322] [    T128] vreg_s4g_0p75: Setting 300000-900000uV
+[    0.349448] [    T128] vreg_l1g_0p91: Setting 912000-936000uV
+[    0.349559] [    T128] vreg_l2g_1p8: Setting 1200000-1856000uV
+[    0.351321] [     T66] geni_i2c 884000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.351613] [    T128] geni_i2c 888000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.352013] [     T94] 898000.serial: ttyHS1 MMIO:0x0000000000898000 (irq = 211, base_baud = 0) is a MSM
+[    0.352050] [     T94] serial serial0: tty port ttyHS1 registered
+[    0.354095] [    T130] geni_i2c a94000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.354712] [    T126] geni_i2c a98000.i2c: Bus frequency not specified, default to 100kHz.
+[    0.354823] [    T130] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.354900] [    T130] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    0.356795] [     T94] /soc@0/gpu@3d00000: Unknown GPU revision: 44050000
+[    0.356931] [     T94] /soc@0/gpu@3d00000: Unknown GPU revision: 44050000
+[    0.362391] [    T126] vreg_bob1: Setting 3032000-3992000uV
+[    0.362695] [    T128] vreg_s5f_0p5: Setting 500000-1000000uV
+[    0.362844] [    T128] vreg_l1f_0p88: Setting 880000-920000uV
+[    0.362855] [     T94] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    0.362953] [    T128] vreg_l2f_1p2: Setting 1200000-1200000uV
+[    0.363080] [    T128] vreg_l3f_1p8: Setting 1800000-1800000uV
+[    0.363295] [    T126] vreg_bob2: Setting 3000000-3000000uV
+[    0.363957] [    T126] vreg_l1b_1p8: Setting 1800000-1800000uV
+[    0.364082] [    T126] vreg_l2b_3p0: Setting 3008000-3048000uV
+[    0.364322] [    T126] vreg_l6b_1p8: Setting 1800000-3008000uV
+[    0.364419] [    T126] vreg_l7b_1p8: Setting 1800000-3008000uV
+[    0.366135] [    T126] sdhci_msm 8804000.mmc: Got CD GPIO
+[    0.369836] [    T128] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.369843] [    T128] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.369849] [    T128] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.369852] [    T128] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.369863] [    T128] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.370647] [     T94] ufshcd-qcom 1d84000.ufs: freq-table-hz property not specified
+[    0.370650] [     T94] ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    0.370668] [     T94] ufshcd-qcom 1d84000.ufs: ufshcd_populate_vreg: Unable to find vccq2-supply regulator, assuming enabled
+[    0.379250] [     T94] ufshcd-qcom 1d84000.ufs: MCQ resource not found in device tree
+[    0.379255] [     T94] ufshcd-qcom 1d84000.ufs: MCQ mode is disabled, err=-19
+[    0.379258] [     T94] scsi host0: ufshcd
+[    0.412242] [    T143] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.412941] [    T143] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.413667] [    T143] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.414372] [    T143] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.415109] [    T143] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.415110] [    T128] sd 0:0:0:0: [sda] 123871232 4096-byte logical blocks: (507 GB/473 GiB)
+[    0.416168] [    T128] sd 0:0:0:0: [sda] Write Protect is off
+[    0.416174] [    T128] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    0.418229] [    T128] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.418262] [    T128] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    0.418266] [    T128] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    0.418738] [    T143] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.418756] [    T160] sd 0:0:0:1: [sdb] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[    0.419810] [    T160] sd 0:0:0:1: [sdb] Write Protect is off
+[    0.419815] [    T160] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    0.422892] [    T160] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.424002] [    T160] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    0.424008] [    T160] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    0.425351] [    T143] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.425366] [    T168] sd 0:0:0:2: [sdc] 5120 4096-byte logical blocks: (21.0 MB/20.0 MiB)
+[    0.426386] [    T168] sd 0:0:0:2: [sdc] Write Protect is off
+[    0.426388] [    T168] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    0.428428] [    T168] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.429459] [    T168] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    0.429463] [    T168] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    0.435046] [    T143] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.435223] [    T130] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    0.436276] [    T130] sd 0:0:0:3: [sdd] Write Protect is off
+[    0.436281] [    T130] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    0.438329] [    T130] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.438360] [    T130] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[    0.438363] [    T130] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    0.438716] [    T143] scsi 0:0:0:5: Direct-Access     SAMSUNG  KLUFG8RHKF-F0H1  2000 PQ: 0 ANSI: 6
+[    0.438771] [    T169] sd 0:0:0:4: [sde] 1048576 4096-byte logical blocks: (4.29 GB/4.00 GiB)
+[    0.439788] [    T169] sd 0:0:0:4: [sde] Write Protect is off
+[    0.439790] [    T169] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    0.441826] [    T169] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.442977] [     T94] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@1
+[    0.442980] [    T169] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    0.442987] [    T169] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    0.442992] [     T94] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier a600000.usb for /pmic-glink/connector@0
+[    0.444670] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.444702] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.444737] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.444757] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.444771] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.448519] [    T143] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    0.449548] [    T143] sd 0:0:0:5: [sdf] Write Protect is off
+[    0.449554] [    T143] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    0.451595] [    T143] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    0.451631] [    T143] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[    0.451637] [    T143] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[    0.455707] [    T168]  sdc: sdc1 sdc2 sdc3 sdc4 sdc5
+[    0.456110] [    T168] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    0.456293] [    T128]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18
+[    0.457000] [    T128] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.460927] [    T128] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.460946] [    T128] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.460962] [    T128] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.460971] [    T128] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.460985] [    T128] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.463539] [    T160]  sdb: sdb1 sdb2 sdb3 sdb4 sdb5
+[    0.463842] [    T160] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    0.473279] [     T94] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.473285] [     T94] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.473290] [     T94] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.473293] [     T94] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.473299] [     T94] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.473321] [      T1] input: gpio-keys as /devices/platform/gpio-keys/input/input2
+[    0.473764] [      T1] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.475620] [    T130]  sdd: sdd1 sdd2 sdd3
+[    0.475827] [    T130] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    0.476328] [    T169]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59 sde60 sde61 sde62 sde63 sde64 sde65 sde66 sde67 sde68 sde69 sde70 sde71 sde72 sde73 sde74 sde75 sde76 sde77 sde78
+[    0.478575] [    T169] sd 0:0:0:4: [sde] Attached SCSI disk
+[    0.483290] [    T143]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5
+[    0.483522] [    T143] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    0.489494] [    T143] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.489509] [    T143] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.489521] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.489529] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.489544] [    T143] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.563226] [     T59] Freeing initrd memory: 63080K
+[    0.563365] [    T129] remoteproc remoteproc0: Booting fw image qcom/sm8750/adsp.mdt, size 8364
+[    0.563538] [     T47] remoteproc remoteproc1: Booting fw image qcom/sm8750/cdsp.mdt, size 5084
+[    0.566514] [      T1] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.566610] [      T1] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.566642] [      T1] clk: Not disabling unused clocks
+[    0.566645] [      T1] PM: genpd: Not disabling unused power domains
+[    0.566663] [      T1] ALSA device list:
+[    0.566666] [      T1]   No soundcards found.
+[    0.566707] [    T108] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.566712] [    T108] cfg80211: failed to load regulatory.db
+[    0.595424] [    T126] mmc0: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+[    0.608316] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.608399] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.608465] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.608482] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.608516] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.647837] [      T1] Freeing unused kernel memory: 3904K
+[    0.650318] [     T66] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.650325] [     T66] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.650329] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.650333] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.650338] [     T66] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.676463] [    T108] mmc0: new high speed SDXC card at address b368
+[    0.676549] [    T108] mmcblk0: mmc0:b368 CBADS 58.6 GiB
+[    0.677366] [    T108]  mmcblk0: p1
+[    0.677802] [      T1] Checked W+X mappings: passed, no W+X pages found
+[    0.677808] [      T1] Run /init as init process
+[    0.677810] [      T1]   with arguments:
+[    0.677811] [      T1]     /init
+[    0.677813] [      T1]   with environment:
+[    0.677814] [      T1]     HOME=/
+[    0.677815] [      T1]     TERM=linux
+[    0.677817] [      T1]     elden_root=LABEL=linux
+[    0.681342] [     T66] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.681349] [     T66] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.681353] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.681357] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.681362] [     T66] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.704613] [      T1] [init] root fs type=tmpfs on_initramfs=1
+[    0.705627] [      T1] [init] sleep policy: mem_sleep=[s2idle] deep
+[    0.706126] [      T1] [init] disk root requested: LABEL=linux
+[    0.763612] [     T47] remoteproc remoteproc1: remote processor cdsp is now up
+[    0.767460] [     T66] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    0.767466] [     T66] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    0.767471] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    0.767474] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    0.767480] [     T66] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    0.937554] [      T1] [init] resolved LABEL=linux -> /dev/sda17
+[    0.938637] [      T1] [init] root fstype: ext4
+[    0.938659] [      T1] [init] DBG mount start: dev=/dev/sda17 fstype=ext4 target=/newroot cmdline_elden_root=LABEL=linux
+[    0.942795] [    T240] EXT4-fs (sda17): mounted filesystem f00ac2ea-259b-4021-9c22-973fd1f9de4b r/w with ordered data mode. Quota mode: none.
+[    0.946797] [      T1] [init] DBG mount ok: 13 mounts; newroot has 20 entries
+[    0.949037] [      T1] [init] trace fd opened on newroot/var/tmp/elden-init-trace.log
+[    0.949067] [      T1] [init] switching root to /dev/sda17 (/init)
+[    0.950652] [      T1] [init] DBG newinit: /init size=35482 sha=09357417fbd3 shebang=#!/bin/sh
+[    0.974913] [      T1] [init] root fs type=ext2/ext3 on_initramfs=0
+[    0.980539] [      T1] [init] sleep policy: mem_sleep=[s2idle] deep
+[    1.217358] [    T129] remoteproc remoteproc0: remote processor adsp is now up
+[    1.222060] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    1.222071] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    1.222079] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    1.222084] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    1.222095] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    1.260590] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    1.260597] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    1.260602] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    1.260605] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    1.260611] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    1.275475] [     T13] PDR: Indication received from msm/adsp/charger_pd, state: 0x1fffffff, trans-id: 1
+[    1.285054] [     T13] PDR: Indication received from msm/adsp/audio_pd, state: 0x1fffffff, trans-id: 1
+[    1.285074] [     T99] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:3
+[    1.315135] [    T309] [camera] loaded system_heap
+[    1.321750] [    T309] [camera] loaded camcc-sm8750
+[    1.324048] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    1.324069] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    1.324082] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    1.324090] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    1.324107] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    1.331561] [    T309] [camera] loaded cambistmclkcc-sm8750
+[    1.335964] [    T309] [camera] loaded i2c-qcom-cci
+[    1.337860] [    T143] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    1.337877] [    T143] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    1.337897] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    1.337906] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    1.337916] [    T143] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    1.338340] [    T357] wl2868c 10-002f: error -ENODEV: Failed to enable the control supply
+[    1.346422] [    T309] [camera] loaded wl2868c-regulator
+[    1.348954] [    T364] mc: Linux media interface: v0.10
+[    1.351053] [    T364] videodev: Linux video capture interface: v2.00
+[    1.354305] [    T309] [camera] loaded qcom-camss
+[    1.357387] [    T309] [camera] loaded leds-qcom-flash
+[    1.359581] [    T309] [camera] WARN: modprobe gt9764 failed
+[    1.362195] [    T309] [camera] WARN: modprobe s5kjns failed
+[    1.364339] [    T143] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    1.364360] [    T143] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    1.364375] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    1.364385] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    1.364406] [    T143] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    1.365541] [    T309] [camera] WARN: modprobe gc08a8 failed
+[    1.370700] [    T309] [camera] done: 0 media, 0 video nodes
+[    1.379321] [      T1] [init] Alpine rootfs up, kernel 7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752
+[    1.409518] [    T423] printk: legacy console [ttyGS0] enabled
+[    1.418872] [    T403] configfs-gadget.g1 gadget.0 usb0: HOST MAC 02:1e:5e:ed:e1:02
+[    1.418897] [    T403] configfs-gadget.g1 gadget.0 usb0: MAC 02:1e:5e:ed:e1:01
+[    1.446302] [    T403] [usb-gadget] bound to a600000.usb
+[    1.452607] [    T126] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    1.452620] [    T126] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    1.452628] [    T126] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    1.452633] [    T126] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    1.452643] [    T126] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    1.453583] [    T401] [init] usb0 up: 192.168.7.1, ssh root@192.168.7.1 (no password)
+[    1.460787] [      T1] [init] systemd mode: handing PID1 to /sbin/init
+[    1.486807] [      T1] systemd[1]: System time advanced to built-in epoch: Thu 2026-12-17 23:53:41 CST
+[    1.493858] [      T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[    1.493879] [      T1] systemd[1]: Detected architecture arm64.
+[    1.546906] [      T1] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    1.689201] [    T467] zram: Added device: zram0
+[    1.754198] [      T1] systemd[1]: Queued start job for default target graphical.target.
+[    1.784283] [      T1] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    1.784699] [      T1] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    1.785053] [      T1] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    1.785418] [      T1] systemd[1]: Created slice system-systemd\x2dzram\x2dsetup.slice - Slice /system/systemd-zram-setup.
+[    1.785687] [      T1] systemd[1]: Created slice user.slice - User and Session Slice.
+[    1.785757] [      T1] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    1.785815] [      T1] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    1.785880] [      T1] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[    1.785906] [      T1] systemd[1]: Expecting device dev-ttyGS0.device - /dev/ttyGS0...
+[    1.785936] [      T1] systemd[1]: Expecting device dev-zram0.device - /dev/zram0...
+[    1.785975] [      T1] systemd[1]: Reached target imports.target - Image Downloads.
+[    1.786016] [      T1] systemd[1]: Reached target network-pre.target - Preparation for Network.
+[    1.786054] [      T1] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    1.786084] [      T1] systemd[1]: Reached target slices.target - Slice Units.
+[    1.786937] [      T1] systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[    1.787934] [      T1] systemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.
+[    1.788606] [      T1] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    1.789471] [      T1] systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[    1.790160] [      T1] systemd[1]: Listening on systemd-firstboot.socket - First Boot Settings Service Socket.
+[    1.790256] [      T1] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[    1.790373] [      T1] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    1.790485] [      T1] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    1.791304] [      T1] systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[    1.791412] [      T1] systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[    1.791506] [      T1] systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[    1.792239] [      T1] systemd[1]: Listening on systemd-sysinstall.socket - System Install Tool.
+[    1.792334] [      T1] systemd[1]: Listening on systemd-timedated.socket - Time & Date Service Socket.
+[    1.792419] [      T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    1.792524] [      T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    1.792622] [      T1] systemd[1]: Listening on systemd-userdbd.socket - User Database Manager Socket.
+[    1.793686] [      T1] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    1.794175] [      T1] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    1.794658] [      T1] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    1.794816] [    T126] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    1.794828] [    T126] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    1.794841] [    T126] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    1.794847] [    T126] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    1.794866] [    T126] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    1.795252] [      T1] systemd[1]: Starting fake-hwclock-load.service - Restore the current clock...
+[    1.795730] [      T1] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[    1.796159] [      T1] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    1.796198] [      T1] systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    1.796218] [      T1] systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    1.796240] [      T1] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    1.796593] [      T1] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    1.796658] [      T1] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    1.798018] [      T1] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    1.798796] [      T1] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    1.799179] [      T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    1.799515] [      T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    1.805901] [      T1] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    1.805998] [      T1] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    1.806206] [      T1] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    1.806998] [    T477] fuse: init (API version 7.48)
+[    1.807385] [      T1] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    1.808362] [      T1] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    1.808474] [      T1] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    1.808666] [      T1] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    1.808780] [      T1] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[    1.808889] [      T1] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[    1.809097] [      T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    1.809764] [      T1] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    1.809810] [      T1] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[    1.810170] [      T1] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    1.810525] [      T1] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    1.810888] [      T1] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    1.813103] [    T479] systemd-journald[479]: Collecting audit messages is disabled.
+[    1.814614] [      T1] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    1.817701] [      T1] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    1.820652] [      T1] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    1.829580] [      T1] systemd[1]: Started systemd-journald.service - Journal Service.
+[    1.846768] [    T506] EXT4-fs (sda17): re-mounted f00ac2ea-259b-4021-9c22-973fd1f9de4b.
+[    1.894067] [    T479] systemd-journald[479]: Received client request to flush runtime journal.
+[    1.898239] [    T479] systemd-journald[479]: /var/log/journal/13733ab7d2534b818964b6fe383eb11c/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+[    1.898250] [    T479] systemd-journald[479]: Rotating system journal.
+[    2.238348] [    T600] zram0: detected capacity change from 0 to 8388608
+[    2.442324] [    T588]  cs_system_cfg: CoreSight Configuration manager initialised
+[    2.449000] [    T586] coresight stm0: STM32 initialized
+[    2.452940] [    T583] coresight cti_sys0: CTI initialized
+[    2.453627] [    T583] coresight cti_sys1: CTI initialized
+[    2.458669] [    T126] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    2.458683] [    T126] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    2.458693] [    T126] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    2.458700] [    T126] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    2.458713] [    T126] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    2.474597] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    2.474611] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    2.474620] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    2.474627] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    2.474639] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    2.486749] [    T582] qcomtee: QTEE version 5.2.0
+[    2.494268] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    2.494292] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    2.494309] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    2.494320] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    2.494335] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    2.532875] [     T60] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    2.532946] [     T60] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    2.532979] [     T60] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    2.532998] [     T60] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    2.533015] [     T60] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    2.571199] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 15
+[    2.609507] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 16
+[    2.609542] [    T593] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    2.610698] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 17
+[    2.616591] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 18
+[    2.632920] [    T679] Adding 4194300k swap on /dev/zram0.  Priority:100 extents:1 across:4194300k SSDsc
+[    2.638361] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 19
+[    2.638391] [    T593] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    2.638571] [    T171] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    2.638586] [    T171] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    2.638603] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    2.638615] [    T171] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    2.638633] [    T171] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    2.639484] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 20
+[    2.640526] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 21
+[    2.641454] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 22
+[    2.643135] [    T561] platform 32300000.remoteproc:glink-edge:fastrpc:compute-cb@13: Adding to iommu group 23
+[    2.647018] [    T561] qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: reserved memory is beyond device's set DMA address range
+[    2.647025] [    T561] qcom,fastrpc 6800000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+[    2.656317] [     T79] /soc@0/gpu@3d00000: Unknown GPU revision: 44050000
+[    2.656528] [    T561] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 24
+[    2.656572] [     T79] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    2.656585] [     T79] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[    2.657397] [    T561] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 25
+[    2.657804] [     T79] msm_dpu ae01000.display-controller: bound af54000.displayport-controller (ops msm_dp_display_comp_ops)
+[    2.657838] [     T79] msm_dpu ae01000.display-controller: [drm] Using Transparent Hugepage
+[    2.658215] [    T561] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 26
+[    2.658295] [     T79] [drm:dpu_kms_hw_init:1193] dpu hardware revision:0xc0000000
+[    2.659060] [    T561] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 27
+[    2.659671] [    T561] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 28
+[    2.660249] [    T561] platform 6800000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 29
+[    2.674109] [    T690] ath12k-retry: started (pid 690)
+[    2.678881] [     T79] [drm] Initialized msm-kms 1.13.0 for ae01000.display-controller on minor 0
+[    2.678901] [     T79] msm_dpu ae01000.display-controller: no GPU device was found
+[    2.695007] [     T79] dsi_link_clk_set_rate_6g: Failed to set rate pixel clk, -22
+[    2.695009] [     T79] msm_dsi_host_power_on: failed to enable link clocks. ret=-22
+[    2.695011] [     T79] dsi_mgr_bridge_power_on: power on host 0 failed, -22
+[    2.695071] [     T79] msm_dsi ae94000.dsi: Power on failed: -22
+[    2.723898] [     T79] mipi-dsi ae96000.dsi.0: sending dcs data ff 20 failed: -22
+[    2.723901] [     T79] mipi-dsi ae96000.dsi.0: Failed to initialize panel: -22
+[    2.770734] [      C2] [drm:dpu_encoder_frame_done_timeout:2732] [dpu error]enc35 frame done timeout
+[    2.778750] [     T79] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    2.778753] [     T79] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    2.778878] [     T79] Console: switching to colour frame buffer device 119x95
+[    2.834750] [     T79] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    2.834755] [     T79] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    2.882733] [      C2] [drm:dpu_encoder_frame_done_timeout:2732] [dpu error]enc35 frame done timeout
+[    2.890742] [     T79] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    2.890744] [     T79] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    3.902743] [     T98] ------------[ cut here ]------------
+[    3.902744] [     T98] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+[    3.902756] [     T98] WARNING: drivers/gpu/drm/drm_vblank.c:1327 at __drm_crtc_wait_one_vblank.isra.0+0x188/0x338, CPU#2: kworker/2:1/98
+[    3.902765] [     T98] Modules linked in: qcom_iris fsa4480 v4l2_mem2mem fastrpc rpmsg_ctrl icc_bwmon qce_core qcom_rng coresight_tnoc coresight_cti stm_p_basic coresight_stm coresight_replicator coresight_tmc qcomtee coresight_tpdm stm_core coresight_funnel coresight fuse zram zsmalloc leds_qcom_flash v4l2_flash_led_class led_class_flash qcom_camss v4l2_fwnode v4l2_async videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev videobuf2_common mc wl2868c_regulator i2c_qcom_cci cambistmclkcc_sm8750 camcc_sm8750 system_heap
+[    3.902798] [     T98] CPU: 2 UID: 0 PID: 98 Comm: kworker/2:1 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    3.902802] [     T98] Tainted: [W]=WARN
+[    3.902803] [     T98] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    3.902805] [     T98] Workqueue: events drm_fb_helper_damage_work
+[    3.902809] [     T98] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    3.902812] [     T98] pc : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    3.902815] [     T98] lr : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    3.902818] [     T98] sp : ffff800080a53c00
+[    3.902819] [     T98] x29: ffff800080a53c30 x28: ffff000807f08000 x27: ffff000807f08158
+[    3.902823] [     T98] x26: ffff00081972c888 x25: 0000000000000000 x24: ffff00081972c880
+[    3.902826] [     T98] x23: ffff800080a53c00 x22: 0000000000000001 x21: 0000000000000000
+[    3.902830] [     T98] x20: ffff000807f08000 x19: 0000000000000000 x18: 000000000000000a
+[    3.902833] [     T98] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[    3.902836] [     T98] x14: 0000000000000000 x13: 00000000ffff0a01 x12: 00000000ffffffff
+[    3.902839] [     T98] x11: fffffffffff197c0 x10: fffffffffff19768 x9 : ffffcb62b73a4514
+[    3.902842] [     T98] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000001
+[    3.902845] [     T98] x5 : ffffcb62ba6717c0 x4 : ffff34a88bf58000 x3 : ffff000807f3ba68
+[    3.902848] [     T98] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022ac200
+[    3.902851] [     T98] Call trace:
+[    3.902853] [     T98]  __drm_crtc_wait_one_vblank.isra.0+0x188/0x338 (P)
+[    3.902857] [     T98]  drm_crtc_wait_one_vblank_interruptible+0x28/0x40
+[    3.902861] [     T98]  drm_client_modeset_wait_for_vblank+0x8c/0xb0
+[    3.902865] [     T98]  drm_fb_helper_damage_work+0x180/0x3b8
+[    3.902868] [     T98]  process_one_work+0x1ac/0x4a8
+[    3.902871] [     T98]  worker_thread+0x19c/0x320
+[    3.902874] [     T98]  kthread+0x12c/0x148
+[    3.902877] [     T98]  ret_from_fork+0x10/0x20
+[    3.902881] [     T98] ---[ end trace 0000000000000000 ]---
+[    3.910882] [     T79] msm_dpu ae01000.display-controller: [drm] fb0: msm-kmsdrmfb frame buffer device
+[    3.913899] [    T143] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    3.913914] [    T143] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    3.913922] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    3.913929] [    T143] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    3.913947] [    T143] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    4.926785] [     T98] ------------[ cut here ]------------
+[    4.926789] [     T98] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+[    4.926800] [     T98] WARNING: drivers/gpu/drm/drm_vblank.c:1327 at __drm_crtc_wait_one_vblank.isra.0+0x188/0x338, CPU#2: kworker/2:1/98
+[    4.926808] [     T98] Modules linked in: qcom_iris fsa4480 v4l2_mem2mem fastrpc rpmsg_ctrl icc_bwmon qce_core qcom_rng coresight_tnoc coresight_cti stm_p_basic coresight_stm coresight_replicator coresight_tmc qcomtee coresight_tpdm stm_core coresight_funnel coresight fuse zram zsmalloc leds_qcom_flash v4l2_flash_led_class led_class_flash qcom_camss v4l2_fwnode v4l2_async videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev videobuf2_common mc wl2868c_regulator i2c_qcom_cci cambistmclkcc_sm8750 camcc_sm8750 system_heap
+[    4.926840] [     T98] CPU: 2 UID: 0 PID: 98 Comm: kworker/2:1 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    4.926843] [     T98] Tainted: [W]=WARN
+[    4.926844] [     T98] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    4.926845] [     T98] Workqueue: events drm_fb_helper_damage_work
+[    4.926849] [     T98] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    4.926851] [     T98] pc : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    4.926853] [     T98] lr : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    4.926855] [     T98] sp : ffff800080a53c00
+[    4.926856] [     T98] x29: ffff800080a53c30 x28: ffff000807f08000 x27: ffff000807f08158
+[    4.926859] [     T98] x26: ffff00081972c888 x25: 0000000000000000 x24: ffff00081972c880
+[    4.926861] [     T98] x23: ffff800080a53c00 x22: 0000000000000001 x21: 0000000000000000
+[    4.926863] [     T98] x20: ffff000807f08000 x19: 0000000000000000 x18: 000000000000000a
+[    4.926865] [     T98] x17: 0000000000000000 x16: ffffcb62b8e876c8 x15: 0000000000000000
+[    4.926868] [     T98] x14: 0000000000000000 x13: 00000000ffff0a01 x12: 00000000ffffffff
+[    4.926870] [     T98] x11: fffffffffff1a3d8 x10: fffffffffff1a380 x9 : ffffcb62b73a4514
+[    4.926872] [     T98] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000001
+[    4.926874] [     T98] x5 : ffffcb62ba6717c0 x4 : ffff34a88bf58000 x3 : ffff000807f3ba68
+[    4.926876] [     T98] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022ac200
+[    4.926879] [     T98] Call trace:
+[    4.926880] [     T98]  __drm_crtc_wait_one_vblank.isra.0+0x188/0x338 (P)
+[    4.926883] [     T98]  drm_crtc_wait_one_vblank_interruptible+0x28/0x40
+[    4.926886] [     T98]  drm_client_modeset_wait_for_vblank+0x8c/0xb0
+[    4.926889] [     T98]  drm_fb_helper_damage_work+0x180/0x3b8
+[    4.926891] [     T98]  process_one_work+0x1ac/0x4a8
+[    4.926894] [     T98]  worker_thread+0x19c/0x320
+[    4.926895] [     T98]  kthread+0x12c/0x148
+[    4.926898] [     T98]  ret_from_fork+0x10/0x20
+[    4.926901] [     T98] ---[ end trace 0000000000000000 ]---
+[    5.950800] [     T98] ------------[ cut here ]------------
+[    5.950805] [     T98] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+[    5.950819] [     T98] WARNING: drivers/gpu/drm/drm_vblank.c:1327 at __drm_crtc_wait_one_vblank.isra.0+0x188/0x338, CPU#2: kworker/2:1/98
+[    5.950828] [     T98] Modules linked in: qcom_iris fsa4480 v4l2_mem2mem fastrpc rpmsg_ctrl icc_bwmon qce_core qcom_rng coresight_tnoc coresight_cti stm_p_basic coresight_stm coresight_replicator coresight_tmc qcomtee coresight_tpdm stm_core coresight_funnel coresight fuse zram zsmalloc leds_qcom_flash v4l2_flash_led_class led_class_flash qcom_camss v4l2_fwnode v4l2_async videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev videobuf2_common mc wl2868c_regulator i2c_qcom_cci cambistmclkcc_sm8750 camcc_sm8750 system_heap
+[    5.950867] [     T98] CPU: 2 UID: 0 PID: 98 Comm: kworker/2:1 Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    5.950871] [     T98] Tainted: [W]=WARN
+[    5.950872] [     T98] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    5.950873] [     T98] Workqueue: events drm_fb_helper_damage_work
+[    5.950877] [     T98] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    5.950880] [     T98] pc : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    5.950883] [     T98] lr : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    5.950886] [     T98] sp : ffff800080a53c00
+[    5.950887] [     T98] x29: ffff800080a53c30 x28: ffff000807f08000 x27: ffff000807f08158
+[    5.950890] [     T98] x26: ffff00081972c888 x25: 0000000000000000 x24: ffff00081972c880
+[    5.950893] [     T98] x23: ffff800080a53c00 x22: 0000000000000001 x21: 0000000000000000
+[    5.950896] [     T98] x20: ffff000807f08000 x19: 0000000000000000 x18: 000000000000000a
+[    5.950898] [     T98] x17: 0000000000000000 x16: ffffcb62b8e876c8 x15: 0000000000000000
+[    5.950901] [     T98] x14: 0000000000000000 x13: 00000000ffff0a01 x12: 00000000ffffffff
+[    5.950903] [     T98] x11: fffffffffff1ade8 x10: fffffffffff1ad90 x9 : ffffcb62b73a4514
+[    5.950906] [     T98] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000001
+[    5.950909] [     T98] x5 : ffffcb62ba6717c0 x4 : ffff34a88bf58000 x3 : ffff000807f3ba68
+[    5.950912] [     T98] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0008022ac200
+[    5.950914] [     T98] Call trace:
+[    5.950916] [     T98]  __drm_crtc_wait_one_vblank.isra.0+0x188/0x338 (P)
+[    5.950919] [     T98]  drm_crtc_wait_one_vblank_interruptible+0x28/0x40
+[    5.950923] [     T98]  drm_client_modeset_wait_for_vblank+0x8c/0xb0
+[    5.950927] [     T98]  drm_fb_helper_damage_work+0x180/0x3b8
+[    5.950929] [     T98]  process_one_work+0x1ac/0x4a8
+[    5.950933] [     T98]  worker_thread+0x19c/0x320
+[    5.950934] [     T98]  kthread+0x12c/0x148
+[    5.950937] [     T98]  ret_from_fork+0x10/0x20
+[    5.950941] [     T98] ---[ end trace 0000000000000000 ]---
+[    6.010802] [    T630] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    6.010810] [    T630] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    6.058799] [      C6] [drm:dpu_encoder_frame_done_timeout:2732] [dpu error]enc35 frame done timeout
+[    6.066827] [    T630] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    6.066833] [    T630] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    6.124690] [    T772] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    6.124708] [    T772] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    6.170796] [      C6] [drm:dpu_encoder_frame_done_timeout:2732] [dpu error]enc35 frame done timeout
+[    6.182789] [    T772] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    6.182794] [    T772] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    6.370776] [     T99] qcom-apm gprsvc:service:2:3: CMD timeout for [1001021] opcode
+[    6.371786] [     T99] platform 6800000.remoteproc:glink-edge:gpr:service@3:dais: Adding to iommu group 30
+[    6.372381] [     T99] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:7
+[    6.373252] [     T13] qcom,apr 6800000.remoteproc:glink-edge.adsp_apps.-1.-1: GPR: Port(1) is not registered
+[    6.376714] [     T66] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    6.376719] [     T66] qcom-pcie 1c00000.pcie:       IO 0x0040200000..0x00402fffff -> 0x0000000000
+[    6.376724] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0040300000..0x0063ffffff -> 0x0040300000
+[    6.376726] [     T66] qcom-pcie 1c00000.pcie:      MEM 0x0400000000..0x06ffffffff -> 0x0400000000
+[    6.376734] [     T66] qcom-pcie 1c00000.pcie: Memory resource size exceeds max for 32 bits
+[    7.198746] [    T646] ------------[ cut here ]------------
+[    7.198750] [    T646] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+[    7.198763] [    T646] WARNING: drivers/gpu/drm/drm_vblank.c:1327 at __drm_crtc_wait_one_vblank.isra.0+0x188/0x338, CPU#3: kworker/3:11/646
+[    7.198773] [    T646] Modules linked in: qcom_iris fsa4480 v4l2_mem2mem fastrpc rpmsg_ctrl icc_bwmon qce_core qcom_rng coresight_tnoc coresight_cti stm_p_basic coresight_stm coresight_replicator coresight_tmc qcomtee coresight_tpdm stm_core coresight_funnel coresight fuse zram zsmalloc leds_qcom_flash v4l2_flash_led_class led_class_flash qcom_camss v4l2_fwnode v4l2_async videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev videobuf2_common mc wl2868c_regulator i2c_qcom_cci cambistmclkcc_sm8750 camcc_sm8750 system_heap
+[    7.198811] [    T646] CPU: 3 UID: 0 PID: 646 Comm: kworker/3:11 Kdump: loaded Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    7.198815] [    T646] Tainted: [W]=WARN
+[    7.198816] [    T646] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    7.198817] [    T646] Workqueue: events drm_fb_helper_damage_work
+[    7.198821] [    T646] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    7.198824] [    T646] pc : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    7.198827] [    T646] lr : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    7.198830] [    T646] sp : ffff800081af3c00
+[    7.198831] [    T646] x29: ffff800081af3c30 x28: ffff000807f08000 x27: ffff000807f08158
+[    7.198834] [    T646] x26: ffff00081972c888 x25: 0000000000000000 x24: ffff00081972c880
+[    7.198837] [    T646] x23: ffff800081af3c00 x22: 0000000000000001 x21: 0000000000000000
+[    7.198840] [    T646] x20: ffff000807f08000 x19: 0000000000000000 x18: 000000000000000a
+[    7.198842] [    T646] x17: 0000000000000000 x16: 00016571096fd778 x15: 0000000000000000
+[    7.198845] [    T646] x14: 0000000000000000 x13: 00000000ffff0a01 x12: 00000000ffffffff
+[    7.198848] [    T646] x11: fffffffffff1bef0 x10: fffffffffff1be98 x9 : ffffcb62b73a4514
+[    7.198851] [    T646] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000001
+[    7.198854] [    T646] x5 : ffffcb62ba6717c0 x4 : ffff34a88bf79000 x3 : ffff000807f3ba68
+[    7.198856] [    T646] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff00080ca26300
+[    7.198859] [    T646] Call trace:
+[    7.198861] [    T646]  __drm_crtc_wait_one_vblank.isra.0+0x188/0x338 (P)
+[    7.198865] [    T646]  drm_crtc_wait_one_vblank_interruptible+0x28/0x40
+[    7.198868] [    T646]  drm_client_modeset_wait_for_vblank+0x8c/0xb0
+[    7.198872] [    T646]  drm_fb_helper_damage_work+0x180/0x3b8
+[    7.198874] [    T646]  process_one_work+0x1ac/0x4a8
+[    7.198878] [    T646]  worker_thread+0x19c/0x320
+[    7.198880] [    T646]  kthread+0x12c/0x148
+[    7.198884] [    T646]  ret_from_fork+0x10/0x20
+[    7.198887] [    T646] ---[ end trace 0000000000000000 ]---
+[    8.226821] [    T646] ------------[ cut here ]------------
+[    8.226827] [    T646] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+[    8.226847] [    T646] WARNING: drivers/gpu/drm/drm_vblank.c:1327 at __drm_crtc_wait_one_vblank.isra.0+0x188/0x338, CPU#3: kworker/3:11/646
+[    8.226860] [    T646] Modules linked in: qcom_iris fsa4480 v4l2_mem2mem fastrpc rpmsg_ctrl icc_bwmon qce_core qcom_rng coresight_tnoc coresight_cti stm_p_basic coresight_stm coresight_replicator coresight_tmc qcomtee coresight_tpdm stm_core coresight_funnel coresight fuse zram zsmalloc leds_qcom_flash v4l2_flash_led_class led_class_flash qcom_camss v4l2_fwnode v4l2_async videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev videobuf2_common mc wl2868c_regulator i2c_qcom_cci cambistmclkcc_sm8750 camcc_sm8750 system_heap
+[    8.226912] [    T646] CPU: 3 UID: 0 PID: 646 Comm: kworker/3:11 Kdump: loaded Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    8.226918] [    T646] Tainted: [W]=WARN
+[    8.226919] [    T646] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    8.226921] [    T646] Workqueue: events drm_fb_helper_damage_work
+[    8.226927] [    T646] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    8.226931] [    T646] pc : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    8.226935] [    T646] lr : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    8.226940] [    T646] sp : ffff800081af3c00
+[    8.226941] [    T646] x29: ffff800081af3c30 x28: ffff000807f08000 x27: ffff000807f08158
+[    8.226946] [    T646] x26: ffff00081972c888 x25: 0000000000000000 x24: ffff00081972c880
+[    8.226950] [    T646] x23: ffff800081af3c00 x22: 0000000000000001 x21: 0000000000000000
+[    8.226955] [    T646] x20: ffff000807f08000 x19: 0000000000000000 x18: 000000000000000a
+[    8.226959] [    T646] x17: 0000000000000000 x16: ffffcb62b8e876c8 x15: 0000000000000000
+[    8.226963] [    T646] x14: 0000000000000000 x13: 00000000ffff0a01 x12: 00000000ffffffff
+[    8.226967] [    T646] x11: fffffffffff1c910 x10: fffffffffff1c8b8 x9 : ffffcb62b73a4514
+[    8.226971] [    T646] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000001
+[    8.226973] [    T646] x5 : ffffcb62ba6717c0 x4 : ffff34a88bf79000 x3 : ffff000807f3ba68
+[    8.226975] [    T646] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff00080ca26300
+[    8.226976] [    T646] Call trace:
+[    8.226977] [    T646]  __drm_crtc_wait_one_vblank.isra.0+0x188/0x338 (P)
+[    8.226979] [    T646]  drm_crtc_wait_one_vblank_interruptible+0x28/0x40
+[    8.226981] [    T646]  drm_client_modeset_wait_for_vblank+0x8c/0xb0
+[    8.226983] [    T646]  drm_fb_helper_damage_work+0x180/0x3b8
+[    8.226984] [    T646]  process_one_work+0x1ac/0x4a8
+[    8.226987] [    T646]  worker_thread+0x19c/0x320
+[    8.226988] [    T646]  kthread+0x12c/0x148
+[    8.226989] [    T646]  ret_from_fork+0x10/0x20
+[    8.226992] [    T646] ---[ end trace 0000000000000000 ]---
+[    8.282924] [    T974] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    8.282932] [    T974] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    8.334786] [      C3] [drm:dpu_encoder_frame_done_timeout:2732] [dpu error]enc35 frame done timeout
+[    8.338847] [    T974] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[    8.338854] [    T974] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[    8.429110] [   T1050] pstore_zone: registered pstore_blk as backend for kmsg(Oops) pmsg console
+[    8.429953] [   T1050] pstore: Using crash dump compression: deflate
+[    8.433969] [   T1050] printk: legacy console [pstore_blk-1] enabled
+[    8.435260] [   T1050] pstore: Registered pstore_blk as persistent store backend
+[    8.435261] [   T1050] pstore_blk: attached /dev/disk/by-partlabel/pstoreblk (8388608) (no dedicated panic_write!)
+[    8.628185] [    T479] systemd-journald[479]: /var/log/journal/13733ab7d2534b818964b6fe383eb11c/user-1001.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+[    9.096017] [   T1424] input: ydotoold virtual device as /devices/virtual/input/input3
+[    9.346735] [    T648] ------------[ cut here ]------------
+[    9.346738] [    T648] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+[    9.346747] [    T648] WARNING: drivers/gpu/drm/drm_vblank.c:1327 at __drm_crtc_wait_one_vblank.isra.0+0x188/0x338, CPU#3: kworker/3:13/648
+[    9.346753] [    T648] Modules linked in: uinput pstore_blk pstore_zone qcom_iris fsa4480 v4l2_mem2mem fastrpc rpmsg_ctrl icc_bwmon qce_core qcom_rng coresight_tnoc coresight_cti stm_p_basic coresight_stm coresight_replicator coresight_tmc qcomtee coresight_tpdm stm_core coresight_funnel coresight fuse zram zsmalloc leds_qcom_flash v4l2_flash_led_class led_class_flash qcom_camss v4l2_fwnode v4l2_async videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev videobuf2_common mc wl2868c_regulator i2c_qcom_cci cambistmclkcc_sm8750 camcc_sm8750 system_heap
+[    9.346774] [    T648] CPU: 3 UID: 0 PID: 648 Comm: kworker/3:13 Kdump: loaded Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[    9.346776] [    T648] Tainted: [W]=WARN
+[    9.346777] [    T648] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[    9.346777] [    T648] Workqueue: events drm_fb_helper_damage_work
+[    9.346780] [    T648] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[    9.346781] [    T648] pc : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    9.346783] [    T648] lr : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[    9.346784] [    T648] sp : ffff800082b1bc00
+[    9.346785] [    T648] x29: ffff800082b1bc30 x28: ffff000807f08000 x27: ffff000807f08158
+[    9.346786] [    T648] x26: ffff00081972c888 x25: 0000000000000000 x24: ffff00081972c880
+[    9.346788] [    T648] x23: ffff800082b1bc00 x22: 0000000000000001 x21: 0000000000000000
+[    9.346789] [    T648] x20: ffff000807f08000 x19: 0000000000000000 x18: 000000000000000a
+[    9.346791] [    T648] x17: ffff34a88bf79000 x16: 0000000000000000 x15: 0000000000000000
+[    9.346792] [    T648] x14: 0000000000000000 x13: 00000000ffff0a01 x12: 00000000ffffffff
+[    9.346793] [    T648] x11: fffffffffff1d7a8 x10: fffffffffff1d750 x9 : ffffcb62b73a4514
+[    9.346795] [    T648] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000001
+[    9.346796] [    T648] x5 : ffffcb62ba6717c0 x4 : ffff34a88bf79000 x3 : ffff000807f3ba68
+[    9.346797] [    T648] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff000805ecc200
+[    9.346799] [    T648] Call trace:
+[    9.346799] [    T648]  __drm_crtc_wait_one_vblank.isra.0+0x188/0x338 (P)
+[    9.346801] [    T648]  drm_crtc_wait_one_vblank_interruptible+0x28/0x40
+[    9.346803] [    T648]  drm_client_modeset_wait_for_vblank+0x8c/0xb0
+[    9.346805] [    T648]  drm_fb_helper_damage_work+0x180/0x3b8
+[    9.346806] [    T648]  process_one_work+0x1ac/0x4a8
+[    9.346808] [    T648]  worker_thread+0x19c/0x320
+[    9.346809] [    T648]  kthread+0x12c/0x148
+[    9.346811] [    T648]  ret_from_fork+0x10/0x20
+[    9.346813] [    T648] ---[ end trace 0000000000000000 ]---
+[   10.366926] [    T648] ------------[ cut here ]------------
+[   10.366933] [    T648] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+[   10.366969] [    T648] WARNING: drivers/gpu/drm/drm_vblank.c:1327 at __drm_crtc_wait_one_vblank.isra.0+0x188/0x338, CPU#3: kworker/3:13/648
+[   10.366991] [    T648] Modules linked in: uinput pstore_blk pstore_zone qcom_iris fsa4480 v4l2_mem2mem fastrpc rpmsg_ctrl icc_bwmon qce_core qcom_rng coresight_tnoc coresight_cti stm_p_basic coresight_stm coresight_replicator coresight_tmc qcomtee coresight_tpdm stm_core coresight_funnel coresight fuse zram zsmalloc leds_qcom_flash v4l2_flash_led_class led_class_flash qcom_camss v4l2_fwnode v4l2_async videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videodev videobuf2_common mc wl2868c_regulator i2c_qcom_cci cambistmclkcc_sm8750 camcc_sm8750 system_heap
+[   10.367079] [    T648] CPU: 3 UID: 0 PID: 648 Comm: kworker/3:13 Kdump: loaded Tainted: G        W            7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 PREEMPT 
+[   10.367090] [    T648] Tainted: [W]=WARN
+[   10.367092] [    T648] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[   10.367096] [    T648] Workqueue: events drm_fb_helper_damage_work
+[   10.367106] [    T648] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[   10.367113] [    T648] pc : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[   10.367123] [    T648] lr : __drm_crtc_wait_one_vblank.isra.0+0x188/0x338
+[   10.367132] [    T648] sp : ffff800082b1bc00
+[   10.367135] [    T648] x29: ffff800082b1bc30 x28: ffff000807f08000 x27: ffff000807f08158
+[   10.367145] [    T648] x26: ffff00081972c888 x25: 0000000000000000 x24: ffff00081972c880
+[   10.367154] [    T648] x23: ffff800082b1bc00 x22: 0000000000000001 x21: 0000000000000000
+[   10.367163] [    T648] x20: ffff000807f08000 x19: 0000000000000000 x18: 000000000000000a
+[   10.367172] [    T648] x17: 0000000000000000 x16: ffffcb62b8e876c8 x15: 0000000000000000
+[   10.367180] [    T648] x14: 0000000000000000 x13: 00000000ffff0a01 x12: 00000000ffffffff
+[   10.367189] [    T648] x11: fffffffffff1e1e0 x10: fffffffffff1e188 x9 : ffffcb62b73a4514
+[   10.367198] [    T648] x8 : 3fffffffffff7fff x7 : ffffcb62ba931a00 x6 : 0000000000000001
+[   10.367206] [    T648] x5 : ffffcb62ba6717c0 x4 : ffff34a88bf79000 x3 : ffff000807f3ba68
+[   10.367215] [    T648] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff000805ecc200
+[   10.367223] [    T648] Call trace:
+[   10.367226] [    T648]  __drm_crtc_wait_one_vblank.isra.0+0x188/0x338 (P)
+[   10.367237] [    T648]  drm_crtc_wait_one_vblank_interruptible+0x28/0x40
+[   10.367248] [    T648]  drm_client_modeset_wait_for_vblank+0x8c/0xb0
+[   10.367260] [    T648]  drm_fb_helper_damage_work+0x180/0x3b8
+[   10.367267] [    T648]  process_one_work+0x1ac/0x4a8
+[   10.367275] [    T648]  worker_thread+0x19c/0x320
+[   10.367281] [    T648]  kthread+0x12c/0x148
+[   10.367291] [    T648]  ret_from_fork+0x10/0x20
+[   10.367299] [    T648] ---[ end trace 0000000000000000 ]---
+[   10.422807] [     T42] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[   10.422814] [     T42] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[   10.470725] [      C4] [drm:dpu_encoder_frame_done_timeout:2732] [dpu error]enc35 frame done timeout
+[   10.478774] [     T42] [drm:dpu_encoder_phys_vid_wait_for_commit_done:545] [dpu error]vblank timeout: 804208c0
+[   10.478776] [     T42] [drm:dpu_kms_wait_for_commit_done:528] [dpu error]wait for commit done returned -110
+[   10.903186] [   T1655] input: ydotoold virtual device as /devices/virtual/input/input4

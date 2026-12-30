@@ -1,0 +1,54 @@
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+[    0.000000][    T0] Linux version 7.4.0-rc2-mmap-ra-dirty (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 09:31:28 CST 2026
+[    0.000000][    T0] KASLR enabled
+[    0.000000][    T0] random: crng init done
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.000000][    T0] earlycon: pl11 MMIO:0x0000000009000000 (options '')
+[    0.000000][    T0] printk: legacy bootconsole [pl11] enabled
+RA seq first kb=128 warm=0 bytes=131072 below=0 rest=32 major=1
+RA seq first kb=128 warm=31 bytes=131072 below=31 rest=1 major=1
+RA seq first kb=8192 warm=0 bytes=8388608 below=0 rest=2048 major=1
+RA seq first kb=8192 warm=2047 bytes=8388608 below=2047 rest=1 major=1
+RA huge first kb=8192 warm=0 bytes=4194304 below=0 rest=1024 major=1
+RA huge first kb=8192 warm=1 bytes=4194304 below=512 rest=512 major=1
+RA huge first kb=8192 warm=512 bytes=4194304 below=512 rest=512 major=1
+RA seq middle kb=128 warm=32 bytes=131072 below=31 rest=1 major=1
+RA seq walk kb=128 warm=0 bytes=8392704 below=1 rest=2048 major=65
+RA huge cutoff kb=128 warm=0 bytes=8388608 below=0 rest=2048 major=2048
+RA gate misses=99 child_pmd=0 reopen=0 bytes=4194304 pages=1024
+RA gate misses=100 child_pmd=0 reopen=0 bytes=4096 pages=1
+RA gate misses=100 child_pmd=1 reopen=0 bytes=4194304 pages=1024
+RA gate misses=100 child_pmd=1 reopen=1 bytes=4096 pages=1
+RA gate misses=101 child_pmd=1 reopen=0 bytes=4096 pages=1
+RA seq first kb=128 warm=0 bytes=131072 below=0 rest=32 major=1
+RA seq first kb=128 warm=31 bytes=131072 below=31 rest=1 major=1
+RA seq first kb=8192 warm=0 bytes=8388608 below=0 rest=2048 major=1
+RA seq first kb=8192 warm=2047 bytes=8388608 below=2047 rest=1 major=1
+RA huge first kb=8192 warm=0 bytes=4194304 below=0 rest=1024 major=1
+RA huge first kb=8192 warm=1 bytes=4194304 below=512 rest=512 major=1
+RA huge first kb=8192 warm=512 bytes=4194304 below=512 rest=512 major=1
+RA seq middle kb=128 warm=32 bytes=131072 below=31 rest=1 major=1
+RA seq walk kb=128 warm=0 bytes=8392704 below=1 rest=2048 major=65
+RA huge cutoff kb=128 warm=0 bytes=8388608 below=0 rest=2048 major=2048
+RA gate misses=99 child_pmd=0 reopen=0 bytes=4194304 pages=1024
+RA gate misses=100 child_pmd=0 reopen=0 bytes=4096 pages=1
+RA gate misses=100 child_pmd=1 reopen=0 bytes=4194304 pages=1024
+RA gate misses=100 child_pmd=1 reopen=1 bytes=4096 pages=1
+RA gate misses=101 child_pmd=1 reopen=0 bytes=4096 pages=1
+RA seq first kb=128 warm=0 bytes=131072 below=0 rest=32 major=1
+RA seq first kb=128 warm=31 bytes=131072 below=31 rest=1 major=1
+RA seq first kb=8192 warm=0 bytes=8388608 below=0 rest=2048 major=1
+RA seq first kb=8192 warm=2047 bytes=8388608 below=2047 rest=1 major=1
+RA huge first kb=8192 warm=0 bytes=4194304 below=0 rest=1024 major=1
+RA huge first kb=8192 warm=1 bytes=4194304 below=512 rest=512 major=1
+RA huge first kb=8192 warm=512 bytes=4194304 below=512 rest=512 major=1
+RA seq middle kb=128 warm=32 bytes=131072 below=31 rest=1 major=1
+RA seq walk kb=128 warm=0 bytes=8392704 below=1 rest=2048 major=65
+RA huge cutoff kb=128 warm=0 bytes=8388608 below=0 rest=2048 major=2048
+RA gate misses=99 child_pmd=0 reopen=0 bytes=4194304 pages=1024
+RA gate misses=100 child_pmd=0 reopen=0 bytes=4096 pages=1
+RA gate misses=100 child_pmd=1 reopen=0 bytes=4194304 pages=1024
+RA gate misses=100 child_pmd=1 reopen=1 bytes=4096 pages=1
+RA gate misses=101 child_pmd=1 reopen=0 bytes=4096 pages=1
+RA done
+[    7.549788][    T1] reboot: Power down

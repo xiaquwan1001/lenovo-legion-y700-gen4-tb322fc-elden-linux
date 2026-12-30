@@ -1,0 +1,16 @@
+mode=nonoverlap
+image=device/out/vk214-pstore-v3/boot-vk214-test-nonoverlap.img
+image_sha256=84916e66043a9954a0ce46a3d32733f2cbca840f074f4228ce8efb3865faea42
+modules_uts=7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752
+pre_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+pre_boot_id=c899ccef-2798-4b2d-80be-305d1086cc30
+pre_boot_b_sha=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+candidate_ssh_ok=1
+candidate_boot_id=b2d9f3c2-459e-4529-80bd-5fe73c8626bc
+restored=1
+post_uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+post_boot_id=36c70c37-acd9-4dd1-8c19-06dfc553f595
+post_boot_b_sha=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+candidate_refusal=no
+candidate_registered=yes
+candidate_unpack_or_panic=no

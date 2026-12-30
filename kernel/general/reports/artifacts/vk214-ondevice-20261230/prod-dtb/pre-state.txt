@@ -1,0 +1,13 @@
+CAPTURE_UTC=2026-12-30T03:36:11Z
+UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+BOOT_ID=33fd6cfa-52d0-4286-8e77-0ca9653f6978
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal silent_boot.mode=nonsilent
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  /dev/disk/by-partlabel/boot_b
+06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab  /boot/grub/grub.cfg
+总计 190852
+-rw-r--r-- 1 root root   153467 12月26日 17:28 elden.dtb
+drwxr-xr-x 2 root root     4096 12月26日 20:15 grub
+-rw-r--r-- 1 root root 65364480 12月26日 17:28 Image
+-rw-r--r-- 1 root root 65298944 12月26日 20:14 Image-vk213-guard
+-rw-r--r-- 1 root root 64595425 12月26日 17:28 initrd.img
+0

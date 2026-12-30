@@ -1,0 +1,10 @@
+UTC=2026-12-30T03:45:52Z
+Linux elden 7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752 #1 SMP PREEMPT Wed Dec 30 11:29:06 CST 2026 aarch64 GNU/Linux
+7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752
+b2d9f3c2-459e-4529-80bd-5fe73c8626bc
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal
+1
+42
+ls: 无法访问 '/sys/class/drm/renderD128': 没有那个文件或目录
+crw-rw---- 1 fastrpc fastrpc 10, 264 12月30日 11:38 /dev/fastrpc-adsp
+--- no soundcards ---

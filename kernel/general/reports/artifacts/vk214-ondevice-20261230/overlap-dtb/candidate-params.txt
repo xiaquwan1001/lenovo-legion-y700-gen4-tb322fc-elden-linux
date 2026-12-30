@@ -1,0 +1,26 @@
+-- chosen initrd --
+linux,initrd-start=00000000b4264000
+linux,initrd-end=00000000b7ffe5e1
+-- ramoops dt --
+NODE=/proc/device-tree/reserved-memory/ramoops@c2000000
+status=
+reg=00000000b30000000000000005000000
+record-size=00100000
+console-size=02000000
+pmsg-size=01000000
+-- ramoops params --
+console_size=4096
+dump_oops=-1
+ecc=0
+ftrace_size=4096
+max_reason=-1
+mem_address=0
+mem_name=(null)
+mem_size=0
+mem_type=0
+pmsg_size=4096
+record_size=4096
+-- fs pstore --
+总计 0
+drwxr-x---  2 root root 0 12月30日 11:37 .
+drwxr-xr-x 12 root root 0 1970年 1月15日 ..

@@ -1,0 +1,10 @@
+/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-v3-20261230/arch/arm64/boot/Image.gz	21911631	fb41c568ac9892b7b7bbb93269c3f25803d4efb54df8e88a5707fc6ef885838f
+/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-v3-20261230/arch/arm64/boot/Image	65708544	d90222aee1e9474df633e04f3bd65a08f69d0f6e1b09b28253c509013795ccc4
+device/out/vk214-pstore-v3/prod-elden.dtb	153467	0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+device/out/vk214-pstore-v3/test-elden-overlap.dtb	153443	fe6296abd65024ea7afe6e25676f302c95397ead2313beafa00876da312f050d
+device/out/vk214-pstore-v3/test-elden-nonoverlap.dtb	153443	d975acb6f99a12999f1fc9e47778a30691b4cf1d8e6023e67f7179d7609ece34
+device/out/ramdisk-vk181-working.cpio.gz	64595425	3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+device/out/boot-elden-vk214.img	86671360	76168b18d39b34eae3a8bfcbf255c971ecbe0059c0665b43fba410d1a6e4cf70
+device/out/vk214-pstore-v3/boot-vk214-test-overlap.img	86671360	185e37ad03e3fa1430663a5cba251d16ec984be6bd1b775e1318a96515d91ab0
+device/out/vk214-pstore-v3/boot-vk214-test-nonoverlap.img	86671360	84916e66043a9954a0ce46a3d32733f2cbca840f074f4228ce8efb3865faea42
+device/out/vk214-pstore-v3/module-stage/modules-7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752.tar.gz	20090494	fd0964f6cd02e129b01d64efa6a7ffa239824f1dc24e6a4174c55d2942da32c1
