@@ -1,0 +1,62 @@
+==== host selftest ====
+  ok: NEG-POS tone.raw → PASS
+  ok: NEG zero.raw → FAIL(rc=1)
+  ok: NEG empty.raw → FAIL(rc=1)
+  ok: NEG tone.raw@min_rms=30000 → FAIL
+  ok: NEG missing file → rc=2
+  ok: NEG weak.raw(B2-like rms~113)@default300 → FAIL(rc=1)
+  ok: POS paired A3-like/B3-like → PASS
+  ok: NEG paired B2-like/B3-like（ratio<5）→ FAIL(rc=1)
+== selftest: ok=8 bad=0 ==
+selftest_rc=0
+==== device audio-test.sh ====
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3217361）
+put: /tmp/droidloom-74-review/audio-test.sh sha=aa5fd968aa37db5c516d5992949dce3f3f2b43afad2f65a0a91e73d31ca84f0e size=4373
+[lock] acquired（1 pid=3217555）
+== G0 wake screen + pre-state
+()
+/sys/class/drm/card0-DSI-1/dpms=On
+/sys/class/backlight/aw99706-backlight/bl_power=0
+/sys/class/graphics/fb0/blank=4
+-- stop interference audio-share-client.service
+as_stop_rc=0
+as_client=inactive
+pw_cat_procs=0
+== G1 B3 arm (no cell playback, 8s)
+B3 size=2662400 sha256=6957c7c699b7920cb135394c6bbfa5fb180ed1a86385a5bebe3619137f8aedd3
+== G2 A3 arm (cell AudioPreview playback, 10s rec, play at +2s)
+media_id=170
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/... cmp=com.android.music/.AudioPreview }
+  mCurrentFocus=Window{1360b0d u0 com.android.music/com.android.music.AudioPreview}
+  AudioPlaybackConfiguration piid:804863 deviceIds:[2] type:android.media.MediaPlayer u/pid:10060/1540 state:started attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:804849 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-28 18:17:59:053 new player piid:804863 uid/pid:10060/1540 package:com.android.music type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:804849
+A3 size=3072000 sha256=08bb6b1d496944f4c0540350beb87fec1e6db6299bda87554c28b40713a0d17b
+-- cell logcat AudioTrack stop (frames delivered)
+12-28 18:18:12.981   221   221 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -t 150 2>/dev/null | grep -E "AudioTrack: stop" | tail -3'
+== G3 B4 arm (after force-stop, 8s)
+B4 size=2686976 sha256=d91876bc31680b124301e2acb1a88efea030561881d71bf29440b6c76dbab55a
+== G4 restore interference + final state
+as_start_rc=0
+as_client_restored=active
+pw_cat_procs_restored=1
+music_after_stop=0
+failed_units=0
+user_failed_units=0
+ctl=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+== DONE
+RC_AUDIO_TEST=0
+[lock] acquired（1 pid=3222069）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B3.raw sha=6957c7c699b7920cb135394c6bbfa5fb180ed1a86385a5bebe3619137f8aedd3 size=2662400
+[lock] acquired（1 pid=3222109）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/A3.raw sha=08bb6b1d496944f4c0540350beb87fec1e6db6299bda87554c28b40713a0d17b size=3072000
+[lock] acquired（1 pid=3222144）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B4.raw sha=d91876bc31680b124301e2acb1a88efea030561881d71bf29440b6c76dbab55a size=2686976
+[lock] acquired（1 pid=3222183）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-B3.json sha=31782547ffc918195e5c9bc0c4578bf120bed94be76b6deb48daa40ed43a9ac0 size=401530
+[lock] acquired（1 pid=3222220）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-A3.json sha=8a71bf38db8fbad4a7a3bd1532f86a77d6f9f0eb3a5f5512c64fe6677e4d1e53 size=446958
+[lock] acquired（1 pid=3222250）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-B4.json sha=fc7f0cd2413d4fc723ffbb84fdd461383d6250932e089a06b3e2d916d3f2460c size=422045
+RC_DRIVE_AUDIO=0

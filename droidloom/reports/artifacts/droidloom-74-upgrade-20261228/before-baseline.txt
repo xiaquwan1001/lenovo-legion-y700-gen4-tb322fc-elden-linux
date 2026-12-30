@@ -1,0 +1,195 @@
+baseline phase=before utc=2026-12-28T05:34:21Z
+
+### boot-id
+$ cat /proc/sys/kernel/random/boot_id
+[lock] acquired（1 pid=2272212）
+d7658960-3b5c-4985-b248-4c4c5b516419
+--- rc=0
+
+### ctl-status
+$ timeout -k 25 30 droidloomctl status
+[lock] acquired（1 pid=2272224）
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+--- rc=0
+
+### release
+$ grep -o '"release": [0-9]*' /usr/share/droidloom/package.json
+[lock] acquired（1 pid=2272236）
+"release": 67
+--- rc=0
+
+### failed-units
+$ systemctl --failed --no-legend
+[lock] acquired（1 pid=2272248）
+--- rc=0
+
+### failed-count
+$ systemctl --failed --no-legend | wc -l
+[lock] acquired（1 pid=2272260）
+0
+--- rc=0
+
+### usb-bin-count
+$ ls /usr/bin/droidloom* | wc -l
+[lock] acquired（1 pid=2272281）
+10
+--- rc=0
+
+### usb-bin-zero
+$ for f in /usr/bin/droidloom*; do s=$(stat -c%s "$f"); [ "$s" -gt 0 ] || echo "ZERO $f"; done; echo zero-check-done
+[lock] acquired（1 pid=2272293）
+zero-check-done
+--- rc=0
+
+### usb-bin-sizes
+$ for f in /usr/bin/droidloom*; do printf '%10s %s\n' "$(stat -c%s "$f")" "$f"; done
+[lock] acquired（1 pid=2272309）
+   4572552 /usr/bin/droidloom-applications
+   1248064 /usr/bin/droidloom-audio
+   1907824 /usr/bin/droidloomctl
+   6196800 /usr/bin/droidloomd
+   5195880 /usr/bin/droidloom-devices
+   1399952 /usr/bin/droidloom-doctor
+   1468936 /usr/bin/droidloom-gpu-server
+   1550408 /usr/bin/droidloom-package-helper
+   3207768 /usr/bin/droidloom-supervisor
+   9940424 /usr/bin/droidloom-wayland
+--- rc=0
+
+### bin-shas
+$ sha256sum /usr/bin/droidloomd /usr/bin/droidloom-wayland /usr/bin/droidloom-supervisor
+[lock] acquired（1 pid=2272321）
+0838a0f3cbd4cb85ea650c165e09b7dda4d7ee9b2c7cc2bfa0ce921fc21a0706  /usr/bin/droidloomd
+95bc2bc5e44c2c7507558b81f4e313555a802b8bf250656de3c05a529e940b10  /usr/bin/droidloom-wayland
+04da4fb787c9ee50e75d0e09d19e3b00c7ba0cad06ef4e97feee5800dce63fb7  /usr/bin/droidloom-supervisor
+--- rc=0
+
+### helper-sha
+$ sha256sum /usr/bin/droidloom-package-helper /usr/lib/droidloom/droidloom-package-helper 2>&1; strings /usr/lib/droidloom/droidloom-package-helper | grep -c /usr/sbin/runuser
+[lock] acquired（1 pid=2272333）
+40e1ccff86a1d88f9378b32b7c7ddff46de88a75712be62e313a8f728eb8e743  /usr/bin/droidloom-package-helper
+40e1ccff86a1d88f9378b32b7c7ddff46de88a75712be62e313a8f728eb8e743  /usr/lib/droidloom/droidloom-package-helper
+0
+--- rc=1
+
+### polkit-policy
+$ ls -l /usr/share/polkit-1/actions/org.droidloom.*.policy 2>&1
+[lock] acquired（1 pid=2272345）
+-rw-r--r-- 1 root root 766 12月17日 17:39 /usr/share/polkit-1/actions/org.droidloom.setup.policy
+--- rc=0
+
+### widget-provider
+$ ls -l /usr/share/denial/widget-providers/droidloom/provider.json 2>&1
+[lock] acquired（1 pid=2272357）
+ls: 无法访问 '/usr/share/denial/widget-providers/droidloom/provider.json': 没有那个文件或目录
+--- rc=2
+
+### vendor-size
+$ ls -l /usr/lib/droidloom/images/images/vendor.raw.img
+[lock] acquired（1 pid=2272369）
+-rw-r--r-- 1 root root 1073741824 12月21日 16:19 /usr/lib/droidloom/images/images/vendor.raw.img
+--- rc=0
+
+### runtime-size
+$ du -sh /usr/lib/droidloom/runtime 2>/dev/null | tail -1
+[lock] acquired（1 pid=2272381）
+121M	/usr/lib/droidloom/runtime
+--- rc=0
+
+### backup-and-df
+$ ls -d /root/droidloom-backup-* 2>/dev/null | tail -5; df -h /root | tail -1
+[lock] acquired（1 pid=2272393）
+/root/droidloom-backup-67-20261221-161901
+/root/droidloom-backup-d67-20261220-063423
+/root/droidloom-backup-d67-stage6-20261220-063601
+/root/droidloom-backup-pre-20261220-063352
+/dev/sda17      189G   30G  150G   17% /
+--- rc=0
+
+### android-ready
+$ journalctl -b | grep -c 'Android is ready'
+[lock] acquired（1 pid=2272567）
+0
+--- rc=1
+
+### adb-devices
+$ timeout -k 5 20 adb devices
+[lock] acquired（1 pid=2272884）
+List of devices attached
+10.177.0.2:5555	device
+
+--- rc=0
+
+### stub-unit
+$ systemctl is-active droidloom-braun-camera-stub.service; systemctl is-enabled droidloom-braun-camera-stub.service
+[lock] acquired（1 pid=2272904）
+active
+enabled
+--- rc=0
+
+### service-list
+$ adb -s 10.177.0.2:5555 shell service list | wc -l
+[lock] acquired（1 pid=2272916）
+275
+--- rc=0
+
+### am-start
+$ adb -s 10.177.0.2:5555 shell am start -W -n com.android.settings/.Settings
+[lock] acquired（1 pid=2272929）
+Starting: Intent { cmp=com.android.settings/.Settings }
+Status: ok
+LaunchState: WARM
+Activity: com.android.settings/.homepage.SettingsHomepageActivity
+TotalTime: 140
+WaitTime: 142
+Complete
+--- rc=0
+
+### camera
+$ adb -s 10.177.0.2:5555 shell dumpsys media.camera | grep "Number of camera devices"
+[lock] acquired（1 pid=2272941）
+Number of camera devices: 1
+--- rc=0
+
+### drm-features
+$ adb -s 10.177.0.2:5555 shell pm list features | grep -icE "widevine|drm"
+[lock] acquired（1 pid=2272953）
+0
+--- rc=1
+
+### drm-plugins
+$ adb -s 10.177.0.2:5555 shell ls -d /vendor/lib64/mediadrm /vendor/lib/mediadrm 2>&1
+[lock] acquired（1 pid=2272965）
+ls: /vendor/lib64/mediadrm: No such file or directory
+ls: /vendor/lib/mediadrm: No such file or directory
+--- rc=1
+
+### drm-services
+$ adb -s 10.177.0.2:5555 shell service list | grep -i drm; dumpsys media.drm 2>&1 | head -2
+[lock] acquired（1 pid=2272977）
+24	android.hardware.drm.IDrmFactory/clearkey: [android.hardware.drm.IDrmFactory]
+Can't find service: media.drm
+--- rc=0
+
+### sensors
+$ adb -s 10.177.0.2:5555 shell dumpsys sensorservice | head -3
+[lock] acquired（1 pid=2272989）
+No Sensors on the device
+devInitCheck : -19
+--- rc=0
+
+### boot-completed
+$ adb -s 10.177.0.2:5555 shell getprop sys.boot_completed
+[lock] acquired（1 pid=2273001）
+1
+--- rc=0
+
+### limbus-pkg
+$ adb -s 10.177.0.2:5555 shell pm list packages | grep -i limbus; for p in $(pm list packages | grep -i limbus | sed 's/package://'); do dumpsys package $p | grep -m1 versionName; done
+[lock] acquired（1 pid=2273013）
+package:com.ProjectMoon.LimbusCompany
+    versionName=1.122.0
+Failed to write while dumping service package: Broken pipe
+--- rc=0
+

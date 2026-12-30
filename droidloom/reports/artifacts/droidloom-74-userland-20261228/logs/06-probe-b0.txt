@@ -1,0 +1,39 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3186659）
+put: /tmp/droidloom-74-review/probe-b0.sh sha=2cef9d177a872f0ddb5db991acf6863cf14ba62a82085a1f4a6d2f288cd33019 size=678
+[lock] acquired（1 pid=3186752）
+== capture B0 2s ==
+B0 rc=124 size=1900544
+== media ids ==
+Row: 0 _id=5, _display_name=Alarm_Beep_01.ogg, duration=2112, is_music=0
+Row: 1 _id=6, _display_name=Alarm_Beep_02.ogg, duration=251, is_music=0
+Row: 2 _id=7, _display_name=Alarm_Beep_03.ogg, duration=2372, is_music=0
+Row: 3 _id=8, _display_name=Alarm_Buzzer.ogg, duration=1103, is_music=0
+Row: 4 _id=9, _display_name=Alarm_Classic.ogg, duration=2070, is_music=0
+Row: 5 _id=10, _display_name=Alarm_Rooster_02.ogg, duration=1673, is_music=0
+Row: 6 _id=11, _display_name=Argon.ogg, duration=7000, is_music=0
+Row: 7 _id=12, _display_name=Barium.ogg, duration=1951, is_music=0
+Row: 8 _id=13, _display_name=Carbon.ogg, duration=5950, is_music=0
+Row: 9 _id=14, _display_name=Helium.ogg, duration=8833, is_music=0
+Row: 10 _id=15, _display_name=Krypton.ogg, duration=4963, is_music=0
+Row: 11 _id=16, _display_name=Neon.ogg, duration=20400, is_music=0
+Row: 12 _id=17, _display_name=Neptunium.ogg, duration=5950, is_music=0
+Row: 13 _id=18, _display_name=Osmium.ogg, duration=2446, is_music=0
+Row: 14 _id=19, _display_name=Oxygen.ogg, duration=2070, is_music=0
+Row: 15 _id=20, _display_name=Platinum.ogg, duration=6714, is_music=0
+Row: 16 _id=21, _display_name=Promethium.ogg, duration=6714, is_music=0
+Row: 17 _id=22, _display_name=Scandium.ogg, duration=3938, is_music=0
+Row: 18 _id=24, _display_name=Adara.ogg, duration=600, is_music=0
+Row: 19 _id=25, _display_name=Aldebaran.ogg, duration=604, is_music=0
+Row: 20 _id=26, _display_name=Altair.ogg, duration=735, is_music=0
+Row: 21 _id=27, _display_name=Alya.ogg, duration=1000, is_music=0
+Row: 22 _id=28, _display_name=Antares.ogg, duration=908, is_music=0
+Row: 23 _id=29, _display_name=Antimony.ogg, duration=1689, is_music=0
+Row: 24 _id=30, _display_name=arcturus.ogg, duration=1000, is_music=0
+Row: 25 _id=31, _display_name=Argon.ogg, duration=1200, is_music=0
+Row: 26 _id=32, _display_name=Beat_Box_Android.ogg, duration=2013, is_music=0
+Row: 27 _id=33, _display_name=Bellatrix.ogg, duration=1200, is_music=0
+Row: 28 _id=34, _display_name=Beryllium.ogg, duration=1400, is_music=0
+Row: 29 _id=35, _display_name=Betelgeuse.ogg, duration=1067, is_music=0
+[lock] acquired（1 pid=3186658）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/B0-probe.raw sha=1c72faecdc9a8e5be2a028fe4d71b9d9843719126cdbad207280300ff69346f4 size=1900544

@@ -1,0 +1,21 @@
+===== cleanup + readback (2026-12-28T05:36:25Z) =====
+[lock] acquired（1 pid=2281615）
+cleanup-rc=0
+--- readback: /tmp leftovers ---
+[lock] acquired（1 pid=2281631）
+ls: 无法访问 '/tmp/droidloom-74': 没有那个文件或目录
+ls: 无法访问 '/tmp/fixture-*': 没有那个文件或目录
+/tmp/systemd-private-d76589603b5c4985b2484c4c5b516419-droidloom-braun-camera-stub.service-Eq0ssa
+tmp-readback-done
+--- readback: post-state ---
+[lock] acquired（1 pid=2281646）
+d7658960-3b5c-4985-b248-4c4c5b516419
+"release": 74
+0
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+-rw-r--r-- 1 root root 778 12月28日 13:35 /usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy
+/root/droidloom-backup-74-20261228-133503
+10
+/dev/sda17      189G   32G  149G   18% /

@@ -1,0 +1,80 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3223878）
+put: /tmp/droidloom-74-review/probe-audio-why.sh sha=3181a7df9afe8d672b6c54eaff02a3115e37568de1b2b28b9e06aae60061f29e size=1812
+[lock] acquired（1 pid=3223961）
+== media 170 ==
+Row: 0 _id=170, _display_name=Ring_Synth_04.ogg, duration=3683, is_music=0, _data=/product/media/audio/ringtones/Ring_Synth_04.ogg, _size=43965
+== media 11 ==
+Row: 0 _id=11, _display_name=Argon.ogg, duration=7000, _data=/product/media/audio/alarms/Argon.ogg, _size=117225
+== android stream volumes ==
+# Volume state
+
+Stream volumes (device: index)
+--
+   streamVolume:3
+   Current: 1000000 (bus): 3, 40000000 (default): 3
+   Devices: bus(1000000)
+   Volume Group: AUDIO_STREAM_VOICE_CALL
+
+
+--
+   streamVolume:5
+   Current: 1000000 (bus): 5, 40000000 (default): 5
+   Devices: bus(1000000)
+   Volume Group: AUDIO_STREAM_SYSTEM
+
+
+--
+   streamVolume:5
+   Current: 1000000 (bus): 5, 40000000 (default): 5
+   Devices: bus(1000000)
+   Volume Group: AUDIO_STREAM_RING
+
+
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+--
+   streamVolume:5
+   Current: 1000000 (bus): 5, 4000000 (usb_headset): 3, 40000000 (default): 5
+[V] will control stream=3 (STREAM_MUSIC)
+[V] will get volume
+[V] Connecting to AudioService
+[V] volume is 5 in range [0..15]
+== host sink volume ==
+Volume: 0.36
+== droidloom-audio journal (this boot, last 20) ==
+12月 28 13:35:14.080596 elden systemd[1347]: Started droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:52:33.838360 elden systemd[1347]: Stopping droidloom-audio.service - Droidloom host audio broker...
+12月 28 14:52:33.839963 elden systemd[1347]: Stopped droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:52:38.506533 elden systemd[1347]: Started droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:52:53.961910 elden systemd[1347]: Stopping droidloom-audio.service - Droidloom host audio broker...
+12月 28 14:52:53.966058 elden systemd[1347]: Stopped droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:52:58.603594 elden systemd[1347]: Started droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:53:14.350825 elden systemd[1347]: Stopping droidloom-audio.service - Droidloom host audio broker...
+12月 28 14:53:14.353232 elden systemd[1347]: Stopped droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:53:18.859224 elden systemd[1347]: Started droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:53:34.603132 elden systemd[1347]: Stopping droidloom-audio.service - Droidloom host audio broker...
+12月 28 14:53:34.605701 elden systemd[1347]: Stopped droidloom-audio.service - Droidloom host audio broker.
+12月 28 14:53:39.317720 elden systemd[1347]: Started droidloom-audio.service - Droidloom host audio broker.
+12月 28 18:12:37.020091 elden systemd[1347]: Stopping droidloom-audio.service - Droidloom host audio broker...
+12月 28 18:12:37.022606 elden systemd[1347]: Stopped droidloom-audio.service - Droidloom host audio broker.
+12月 28 18:12:40.490216 elden systemd[1347]: Started droidloom-audio.service - Droidloom host audio broker.
+12月 28 18:16:13.098090 elden systemd[1347]: Stopping droidloom-audio.service - Droidloom host audio broker...
+12月 28 18:16:13.100646 elden systemd[1347]: Stopped droidloom-audio.service - Droidloom host audio broker.
+12月 28 18:16:16.492827 elden systemd[1347]: Started droidloom-audio.service - Droidloom host audio broker.
+12月 28 18:17:59.075439 elden droidloom-audio[2679805]: droidloom-audio: Playback 48000/2 PCM16, four shared buffers, generation ee87edddd9a13de4, burst_position=true
+== cell AudioTrack/AudioFlinger log ==
+12-28 18:18:13.034   381  1315 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 6
+12-28 18:18:13.034   381  1316 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 6
+12-28 18:18:13.036   289  1153 D AudioTrack: stop(6): called with 0 frames delivered
+12-28 18:18:13.079   265   338 I APM_AudioPolicyManager: getNewOutputDevices io 13 recent device override {AUDIO_DEVICE_OUT_BUS, @:droidloom-host-output}
+12-28 18:19:22.245   221   221 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -t 400 2>/dev/null | grep -E "AudioTrack|APM_AudioPolicyManager|droidloom-host-output|Playback" | tail -15'
+== screen state ==
+/sys/class/drm/card0-DSI-1/dpms=On
+/sys/class/backlight/aw99706-backlight/bl_power=0
+/sys/class/backlight/aw99706-backlight/actual_brightness=1024
+/sys/class/graphics/fb0/blank=4
+== as-client active ==
+active
+RC_RUN_REMOTE=0

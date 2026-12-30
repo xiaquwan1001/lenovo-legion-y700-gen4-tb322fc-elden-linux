@@ -1,0 +1,72 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3205742）
+put: /tmp/droidloom-74-review/probe-access-traffic.sh sha=2e0e2703fab3d27c61ea03ccf749f7936ee9d63eda105f5e346677462f6f2b0b size=817
+[lock] acquired（1 pid=3205836）
+== dbus-monitor (AccessDialog) ==
+signal time=1798452906.864421 sender=org.freedesktop.DBus -> destination=:1.473 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.473"
+signal time=1798452906.864435 sender=org.freedesktop.DBus -> destination=:1.473 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.473"
+error time=1798452907.408700 sender=:1.74 -> destination=:1.73 error_name=org.freedesktop.portal.Error.NotFound reply_serial=1253
+   string "No entry for camera"
+error time=1798452907.409165 sender=org.freedesktop.DBus -> destination=:1.73 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=1255
+   string "The name mobi.phosh.Shell.Portal was not provided by any .service files"
+method call time=1798452907.409419 sender=:1.73 -> destination=:1.23 serial=1257 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.Access; member=AccessDialog
+   object path "/org/freedesktop/portal/desktop/request/1_474/droidloom28"
+   string ""
+   string ""
+   string "允许应用使用摄像头吗？"
+   string "有应用请求访问摄像头"
+   string "您可随时在隐私设置中修改该权限"
+   array [
+      dict entry(
+         string "icon"
+         variant             string "camera-web-symbolic"
+      )
+   ]
+error time=1798452907.409612 sender=:1.23 -> destination=:1.73 error_name=org.freedesktop.DBus.Error.UnknownMethod reply_serial=1257
+   string "Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access"
+error time=1798452909.872595 sender=:1.74 -> destination=:1.73 error_name=org.freedesktop.portal.Error.NotFound reply_serial=1263
+   string "No entry for camera"
+error time=1798452909.873027 sender=org.freedesktop.DBus -> destination=:1.73 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=1265
+   string "The name mobi.phosh.Shell.Portal was not provided by any .service files"
+method call time=1798452909.873200 sender=:1.73 -> destination=:1.23 serial=1267 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.Access; member=AccessDialog
+   object path "/org/freedesktop/portal/desktop/request/1_475/droidloom1"
+   string ""
+   string ""
+   string "允许应用使用摄像头吗？"
+   string "有应用请求访问摄像头"
+   string "您可随时在隐私设置中修改该权限"
+   array [
+      dict entry(
+         string "icon"
+         variant             string "camera-web-symbolic"
+      )
+   ]
+error time=1798452909.873377 sender=:1.23 -> destination=:1.73 error_name=org.freedesktop.DBus.Error.UnknownMethod reply_serial=1267
+   string "Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access"
+error time=1798452912.881422 sender=:1.74 -> destination=:1.73 error_name=org.freedesktop.portal.Error.NotFound reply_serial=1273
+   string "No entry for camera"
+error time=1798452912.881947 sender=org.freedesktop.DBus -> destination=:1.73 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=1275
+   string "The name mobi.phosh.Shell.Portal was not provided by any .service files"
+method call time=1798452912.882325 sender=:1.73 -> destination=:1.23 serial=1277 path=/org/freedesktop/portal/desktop; interface=org.freedesktop.impl.portal.Access; member=AccessDialog
+   object path "/org/freedesktop/portal/desktop/request/1_476/droidloom2"
+   string ""
+   string ""
+   string "允许应用使用摄像头吗？"
+   string "有应用请求访问摄像头"
+   string "您可随时在隐私设置中修改该权限"
+   array [
+      dict entry(
+         string "icon"
+         variant             string "camera-web-symbolic"
+      )
+   ]
+error time=1798452912.882638 sender=:1.23 -> destination=:1.73 error_name=org.freedesktop.DBus.Error.UnknownMethod reply_serial=1277
+   string "Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access"
+== droidloom-devices journal last 4 ==
+Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+droidloom-devices: no webcams yet: camera access was not granted
+RC_RUN_REMOTE=0

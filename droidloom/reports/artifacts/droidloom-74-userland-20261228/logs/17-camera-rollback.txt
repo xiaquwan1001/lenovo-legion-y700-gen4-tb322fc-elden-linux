@@ -1,0 +1,83 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+==== rollback-camera.sh ====
+[lock] acquired（1 pid=3209817）
+put: /tmp/droidloom-74-review/rollback-camera.sh sha=98de50dfb7be52a876b27d045e82643d8ddfb16cc6ee17f34b281efe57a12b1d size=543
+[lock] acquired（1 pid=3209956）
+== pre-rollback ==
+-rw-r--r-- 1 xuqianhui1001 xuqianhui1001 17 12月28日 18:11 /home/xuqianhui1001/.config/droidloom/camera-v1.json
+32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+== rollback: rm -f /home/xuqianhui1001/.config/droidloom/camera-v1.json ==
+rm_rc=0
+== read-back baseline (absent) ==
+ls: 无法访问 '/home/xuqianhui1001/.config/droidloom/camera-v1.json': 没有那个文件或目录
+ls_rc=2
+config_absent=yes
+== dir listing ==
+总计 8
+drwxrwxr-x  2 xuqianhui1001 xuqianhui1001 4096 12月28日 18:16 .
+drwxr-xr-x 31 xuqianhui1001 xuqianhui1001 4096 12月23日 23:54 ..
+==== restart-cell.sh (rollback/baseline state) ====
+[lock] acquired（1 pid=3209986）
+t0_utc=2026-12-28T10:16:13Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+pre_ctl=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+-- stop
+user_stop_rc=0
+sys_stop_rc=0
+adb_gone=yes after=0s
+-- start
+sys_start_rc=0
+user_start_rc=0
+-- wait double green (poll 5s, up to 240s)
+DOUBLE_GREEN at 10s
+final_primary=1 final_ctl=1 elapsed=10s
+ctl_status=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+adb_devices:
+10.177.0.2:5555	device
+
+boot_completed=1
+failed_units=0
+user_failed_units=0
+droidloomd_active=active
+user_droidloom_active=active
+boot_id_after=d7658960-3b5c-4985-b248-4c4c5b516419
+==== read-camera.sh (after rollback cycle) ====
+[lock] acquired（1 pid=3211033）
+utc=2026-12-28T10:16:24Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+== camera count ==
+Number of camera devices: 0
+== camera config ==
+ls: 无法访问 '/home/xuqianhui1001/.config/droidloom/camera-v1.json': 没有那个文件或目录
+cat: /home/xuqianhui1001/.config/droidloom/camera-v1.json: 没有那个文件或目录
+== droidloom-devices journal (last 12) ==
+Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+droidloom-devices: no webcams yet: camera access was not granted
+Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+droidloom-devices: no webcams yet: camera access was not granted
+Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+== portal IsCameraPresent ==
+method return time=1798452984.904368 sender=:1.73 -> destination=:1.507 serial=1478 reply_serial=2
+   variant       boolean true
+== portal Camera props ==
+Error org.freedesktop.DBus.Error.UnknownMethod: 没有“IsCameraPresent”这个方法
+== pw video sources count/sha ==
+2
+== service list count ==
+277
+== sensors ==
+No Sensors on the device
+devInitCheck : -19
+== failed units ==
+system_failed=0
+user_failed=0
+== ctl status ==
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+== camera stub ==
+active
+RC_DRIVE_ROLLBACK=0

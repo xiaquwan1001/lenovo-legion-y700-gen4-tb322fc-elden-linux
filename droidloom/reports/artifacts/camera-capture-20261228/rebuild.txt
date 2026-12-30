@@ -1,0 +1,8 @@
+stage=upstream raw_without_rate=0/4 info_callback=0 controls=9 PASS
+stage=location raw_without_rate=0/4 info_callback=1 controls=9 PASS
+stage=rate raw_without_rate=4/4 info_callback=0 controls=9 PASS
+stage=both raw_without_rate=4/4 info_callback=1 controls=9 PASS
+    Finished `release` profile [optimized] target(s) in 45.12s
+  droidloom-devices        6591784 B  max GLIBC_2.39
+      --camera-socket <CAMERA_SOCKET>
+4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  device/out/droidloom-camera-74/droidloom-devices

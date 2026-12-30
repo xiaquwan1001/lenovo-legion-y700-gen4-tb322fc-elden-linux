@@ -1,0 +1,53 @@
+===== droidloom-74-upgrade.sh 宿主预检 (2026-12-28T05:36:49Z) =====
+$ sh -n
+rc=0
+
+$ --selftest
+[droidloom-74] selftest [never_ready]: PASS
+[droidloom-74] selftest [helper_runuser]: PASS
+[droidloom-74] selftest [display_skip]: PASS
+[droidloom-74] selftest [display_pass]: PASS
+[droidloom-74] selftest [tristate]: PASS
+[droidloom-74] selftest [ctl_stale_ready]: PASS
+[droidloom-74] selftest [rollback_restores_celljson]: PASS
+[droidloom-74] selftest [timeout_external]: PASS
+[droidloom-74] selftest [journal_and_ctl_notready]: PASS
+[droidloom-74] selftest [ctl_waiting_journal_ready]: PASS
+[droidloom-74] selftest [primary_adb_boot]: PASS
+[droidloom-74] 合并 cell.json 覆盖项（recipe=/home/xuqianhui/.cache/pi-tmp/tmp.MU4onILjy5/cell-spec-arm64.json）
+[cell-override] 备份：/home/xuqianhui/.cache/pi-tmp/tmp.MU4onILjy5/droidloom-celljson-20261228T053702Z.json
+[cell-override] merge: MERGED 1 条（合并后共 1 条）；新增：
+    + /x/libgui.so -> /system/lib64/libgui.so
+[droidloom-74] cell.json 覆盖项已与 recipe 对齐（diff=0)
+[droidloom-74] WARNING: 缺 recipe（/home/xuqianhui/.cache/pi-tmp/tmp.MU4onILjy5/cell-spec-<arch>.json；从源码树 distro/packaging/ 拷）⇒ 跳过覆盖项合并
+[droidloom-74]          缺项会用「判据 1 cell 起不来 → 自动回滚」兜住，但这不是绿
+[droidloom-74] CELL_OVERRIDE=0 ⇒ 跳过 cell.json 覆盖项合并（A/B 测量）
+[droidloom-74] selftest [cell_override_merge]: PASS
+[droidloom-74] selftest [upgrade_lock]: PASS
+[droidloom-74] == selftest 13/13 PASS ==
+rc=0
+
+$ --check (host-side offline)
+[droidloom-74] WARNING: 缺 recipe（/home/xuqianhui/.cache/pi-tmp/tmp.1hfjcqRUoI/cell-spec-<arch>.json；从源码树 distro/packaging/ 拷）⇒ 跳过覆盖项合并
+[droidloom-74]          缺项会用「判据 1 cell 起不来 → 自动回滚」兜住，但这不是绿
+[droidloom-74] CELL_OVERRIDE=0 ⇒ 跳过 cell.json 覆盖项合并（A/B 测量）
+[droidloom-74] selftest [cell_override_merge]: PASS
+[droidloom-74] selftest [upgrade_lock]: PASS
+[droidloom-74] == selftest 13/13 PASS ==
+rc=0
+
+$ --bogus
+rc=2
+
+$ sha256sum 脚本与产物
+4b490cbfbff794ed103420690033f5f704f636dc8164ab2bfada32139b4422b0  droidloom/scripts/droidloom-74-upgrade.sh
+941151034af16df96fcd65699c49354d9806ea0a14d7f9044340958d6c76e407  device/out/droidloom-74/runtime-bins/ARCH.txt
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  device/out/droidloom-74/runtime-bins/droidloomd
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  device/out/droidloom-74/runtime-bins/droidloom-supervisor
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  device/out/droidloom-74/runtime-bins/droidloom-wayland
+f2478cdedc46a2c19e7817a2033153927ca06cbf31e83c115bf5fea97534751d  device/out/droidloom-74/runtime-bins/SHA256SUMS
+2d0c634a2c3a6f903838298b354c1f2fdecd7dfb32ffeddd44ed30b62d4d72c7  device/out/droidloom-74/cell-spec-arm64.json
+
+$ sha256sum 74 包（与 packages-74-assets.tsv 比对）
+86ffe60a89088e2bc72d98cb262ae0b1ea780ed703089603ac0ea366ecfa398d  device/out/droidloom-74/dl/droidloom-image-0.1.0-74-aarch64.pkg.tar.zst
+9614d2068ccdf0c51a72104e4502d62cca35d5f2a8788f9a7713e52a6eb00c06  device/out/droidloom-74/dl/droidloom-runtime-0.1.0-74-aarch64.pkg.tar.zst

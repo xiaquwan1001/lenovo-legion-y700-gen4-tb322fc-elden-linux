@@ -1,0 +1,106 @@
+--- a/runtime/droidloom-supervisor/src/development.rs
++++ b/runtime/droidloom-supervisor/src/development.rs
+@@ -922,39 +922,46 @@
+     arm_android_init_parent_death()?;
+     pivot_into_cell_root(&root)?;
+     let mut init = droidloom_cpu_placement::command("/init");
+-    // Do not inherit a host renderer override accidentally. The explicit
+-    // pairing applies to all Android children, including mapper clients.
+-    init.env_remove("MESA_LOADER_DRIVER_OVERRIDE")
+-        .env_remove("vendor.minigbm.allocator")
+-        .env_remove("vendor.minigbm.vram");
+-    if spec.graphics_backend != crate::GraphicsBackend::Drm {
++    configure_cell_init_environment(&mut init, spec.graphics_backend);
++    crate::filesystem_guard::install()
++        .map_err(|error| io_error("install shared-filesystem protection", error))?;
++    let error = std::os::unix::process::CommandExt::exec(init.arg("second_stage"));
++    Err(io_error("exec Android init", error))
++}
++
++// Android init passes its environment to every service, so the host service
++// manager's systemd and locale variables would otherwise reach every cell app.
++// Start from an empty environment; init.environ.rc and init.rc export the
++// Android variables, and only the explicit contract below is kept.
++fn configure_cell_init_environment(
++    init: &mut std::process::Command,
++    graphics_backend: crate::GraphicsBackend,
++) {
++    init.env_clear()
++        // Android's mount-namespace decision runs before ro.boot.* properties
++        // are guaranteed to exist. Give the package-owned init adaptation an
++        // unambiguous early-boot marker instead.
++        .env(DROIDLOOM_CELL_MARKER_ENV, "1")
++        .env("PATH", "/system/bin:/system/xbin:/vendor/bin:/vendor/xbin")
++        .env("ANDROID_ROOT", "/system")
++        .env("ANDROID_DATA", "/data")
++        .env("ANDROID_STORAGE", "/storage")
++        .env("ASEC_MOUNTPOINT", "/mnt/asec")
++        .env("LOOP_MOUNTPOINT", "/mnt/obb")
++        .env("LD_PRELOAD", ANDROID_SELINUX_COMPAT_PRELOAD);
++    // The explicit graphics pairing applies to all Android children, including
++    // mapper clients, and never inherits a host renderer override.
++    if graphics_backend != crate::GraphicsBackend::Drm {
+         init.env("vendor.minigbm.allocator", "dma_heap_images");
+     }
+     // The forwarded driver lists the host GPU's layouts the compositor
+     // imports; buffers nobody maps then lie in VRAM in one of them.
+-    if spec.graphics_backend == crate::GraphicsBackend::Forwarding {
++    if graphics_backend == crate::GraphicsBackend::Forwarding {
+         init.env("vendor.minigbm.vram", "vulkan");
+     }
+-    if spec.graphics_backend == crate::GraphicsBackend::KgslDmaHeap {
++    if graphics_backend == crate::GraphicsBackend::KgslDmaHeap {
+         init.env("MESA_LOADER_DRIVER_OVERRIDE", "zink");
+     }
+-    crate::filesystem_guard::install()
+-        .map_err(|error| io_error("install shared-filesystem protection", error))?;
+-    let error = std::os::unix::process::CommandExt::exec(
+-        init.arg("second_stage")
+-            // Android's mount-namespace decision runs before ro.boot.*
+-            // properties are guaranteed to exist. Give the package-owned
+-            // init adaptation an unambiguous early-boot marker instead.
+-            .env(DROIDLOOM_CELL_MARKER_ENV, "1")
+-            .env("PATH", "/system/bin:/system/xbin:/vendor/bin:/vendor/xbin")
+-            .env("ANDROID_ROOT", "/system")
+-            .env("ANDROID_DATA", "/data")
+-            .env("ANDROID_STORAGE", "/storage")
+-            .env("ASEC_MOUNTPOINT", "/mnt/asec")
+-            .env("LOOP_MOUNTPOINT", "/mnt/obb")
+-            .env("LD_PRELOAD", ANDROID_SELINUX_COMPAT_PRELOAD),
+-    );
+-    Err(io_error("exec Android init", error))
+ }
+ 
+ fn arm_android_init_parent_death() -> Result<(), DevelopmentError> {
+@@ -2918,6 +2925,31 @@
+     }
+ 
+     #[test]
++    fn cell_init_environment_does_not_inherit_host_environment() {
++        let mut command = std::process::Command::new("/usr/bin/env");
++        command
++            .env("LANG", "zh_CN.UTF-8")
++            .env("INVOCATION_ID", "host-systemd")
++            .env("DROIDLOOM_TEST_HOST_ONLY", "1");
++        configure_cell_init_environment(&mut command, crate::GraphicsBackend::Drm);
++        let output = command.output().unwrap();
++        assert!(output.status.success());
++        let environment = String::from_utf8(output.stdout).unwrap();
++        let names: Vec<&str> = environment
++            .lines()
++            .filter_map(|line| line.split_once('=').map(|(name, _)| name))
++            .collect();
++        assert!(!names.contains(&"LANG"));
++        assert!(!names.contains(&"INVOCATION_ID"));
++        assert!(!names.contains(&"DROIDLOOM_TEST_HOST_ONLY"));
++        assert!(!names.contains(&"MESA_LOADER_DRIVER_OVERRIDE"));
++        assert!(environment.contains("DROIDLOOM_CELL=1\n"));
++        assert!(environment.contains(&format!("LD_PRELOAD={ANDROID_SELINUX_COMPAT_PRELOAD}\n")));
++        assert!(environment.contains("PATH=/system/bin:/system/xbin:/vendor/bin:/vendor/xbin\n"));
++        assert!(names.contains(&"ANDROID_ROOT"));
++    }
++
++    #[test]
+     fn linux_device_numbers_decode_render_node() {
+         let encoded = ((DRM_DEVICE_MAJOR & 0x0fff) << 8)
+             | ((DRM_DEVICE_MAJOR & !0x0fff) << 32)

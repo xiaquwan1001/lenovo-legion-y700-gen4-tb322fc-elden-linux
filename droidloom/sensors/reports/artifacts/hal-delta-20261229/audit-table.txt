@@ -1,0 +1,9 @@
+# 只读离线审计输出（2026-12-29；命令：python3 droidloom/sensors/scripts/audit-20261229/audit-sensors-hal-delta.py）
+layer	verdict	evidence
+L1_registration	confirmed-absent-both-sides	droidloom/sensors/patches/droidloom-sensors-hal-20261213/payload/droidloom-sensors.rc
+L2_image	official-images-both(74 shrink not causal; injected 5 files unverified by content)	droidloom/reports/artifacts/droidloom-74-upgrade-20261228/before-baseline.txt
+L3_projection	confirmed-absent(cell.json==recipe; projection dropped)	droidloom/external/dl-droidloom-67/cell-spec-arm64.json
+L4_socket	contract-known/device-reading-unverified	droidloom/sensors/patches/droidloom-sensors-hal-20261213/host-stub/droidloom-sensors-stub.py
+L5_hoststub	unit-form-known/state-unverified-since-20261220	droidloom/sensors/patches/droidloom-sensors-hal-20261213/host-stub/droidloom-sensors-stub.service
+L6_samples	no-data-path(-19: service absent; real-vs-synth not distinguishable)	droidloom/sensors/patches/droidloom-sensors-hal-20261213/README.md
+# rc=0

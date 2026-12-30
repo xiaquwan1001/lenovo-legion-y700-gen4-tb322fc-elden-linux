@@ -1,0 +1,75 @@
+# aarch64 包面 67 → 74 增量（在 /tmp/droidloom-74-dl 解包比对；零设备；两份 67 包 sha 已核，见 upstream-verify.txt）
+# 原件：droidloom-{runtime,image}-0.1.0-{67,74}-aarch64.pkg.tar.zst + droidloom-gui-0.1.0-74-aarch64.pkg.tar.zst
+
+## 1) droidloom-runtime .PKGINFO（depends）
+67: depend = droidloom-image=0.1.0-67 glibc gcc-libs mesa libdrm wayland libxkbcommon libpipewire pipewire
+    systemd polkit util-linux e2fsprogs iproute2 nftables iptables android-tools vulkan-icd-loader tar zstd
+74: 同上 + **depend = droidloom-gui**（depend = droidloom-image=0.1.0-74；其余逐项相同）
+    size（安装后）= 36 578 209 → 38 392 141 B
+
+## 2) droidloom-runtime 文件清单 diff（67 → 74；tar --zstd -tf | sort | diff）
+新增（除 license 外只 2 个功能件）：
+  + usr/share/denial/widget-providers/droidloom/provider.json
+  + usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy      ← install-runtime required 列表新增
+  + usr/share/licenses/droidloom-runtime/rust/{jpeg-encoder-0.7.1,zune-core-0.5.5,zune-jpeg-0.5.17}/…（3 组 license）
+  + usr/share/licenses/droidloom-runtime/upstream/graphics/droidloom-wayland/protocol/denial-widget-v1.xml
+删除：无
+usr/bin 名单：67 = 74 = 9 件（droidloom-applications, -audio, -ctl, droidloomd, -devices, -doctor, -gpu-server, -supervisor, -wayland）
+  ⇒ r128 设备侧 `/usr/bin/droidloom*` 10 件（9 + droidloom-package-helper）；74 不装 gui 仍是 10 件。
+systemd 单元：67 = 74（无新增/删除/改名）；/usr/share/droidloom/package.json 只 `"release": 67 → 74`
+
+## 3) droidloom-image 文件清单 diff（67 → 74）
++ usr/share/licenses/droidloom-image/upstream/graphics/droidloom-wayland/protocol/denial-widget-v1.xml（仅此一条路径级新增）
+depend = droidloom-base=0.1.0-49（两侧相同 ⇒ base 不动，仍是 49）
+安装后 size：67 = 1 201 044 028 B → 74 = 205 047 783 B（**−996 MB**）
+  **vendor.raw.img：1 073 741 824 B（1 GiB）→ 76 345 344 B（73 MiB）**（08c64c6 resize2fs -M）
+  74 vendor.raw.img 检查：非 sparse（前 4 B = 00000000），ext4 superblock magic offset 1080 = 53ef，"vendor"，
+  Block count 18639 × Block size 4096 = 76 345 344 B（自洽，无空洞）
+  ⇒ 设备侧 `$LIB/images/images/vendor.raw.img` 换新后占盘 −~1.0 GB（ext4 上；备份体积同减）；supervisor 侧
+    mount_image("ext4", spec.vendor_image, …) 按路径挂载、不看固定尺寸 ⇒ 无尺寸硬编码（74 树 grep：仅
+    tools/droidloom-update 的 assemble.rs 提"1 GiB"，是构建侧）。
+
+## 4) image 包内 runtime 树 67 → 74 有变化的条目（按 tar 内大小逐项比，共 18 行）
+  bin/installd                 490 312 → 506 696
+  framework/oat/arm64/services.odex 4 383 520 → 4 383 592 ; services.vdex 415 028 → 415 144
+  framework/services.jar     34 354 763 → 34 374 131
+  ime/droidloom-framework.rc      3 329 → 3 853   （新增 hwui_renderer 属性段；OSK/credential 段未动）
+  lib64/libdroidloom_selinux_compat.so 35 440 → 35 408
+  lib64/libgui.so              1 947 480 → 1 964 240
+  lib64/libinputflinger.so     5 731 128 → 5 747 776
+  systemui/SystemUI.apk          119 007 → 1 428 183  （widgets UI）
+  （其余为同名同尺寸件；bin/surfaceflinger、droidloom-android-init 尺寸未变）
+
+## 5) 新包 droidloom-gui-0.1.0-74-aarch64（9 418 443 B）
+内容：usr/bin/droidloom-gui（26 059 336 B）、usr/share/applications/org.droidloom.Droidloom.desktop、
+      usr/share/droidloom-gui/SOURCE_LOCK.json、license。depend = glibc gcc-libs wayland libxkbcommon fontconfig vulkan-icd-loader
+**读数的硬阻塞：usr/bin/droidloom-gui 的 max GLIBC = GLIBC_2.43**（objdump -T；符号级：GLIBC_2.17…2.39 + **2.43**）
+  ⇒ 设备 glibc 2.41（r128 报告读数；本窗口零设备未复核）**装不了这个预编译件**。
+  上游 gui/Cargo.toml 属独立 workspace（依赖兄弟仓 ../../gpui、../../denial-apps/…；上游注释
+  "Droidloom's own build never reads this folder"），主 workspace 里**没有任何 runtime/graphics/android 代码拉起或引用
+  droidloom-gui**（74 树 grep `droidloom-gui`：只出现在 packaging/PKGBUILD.in、tools/droidloom-package、docs、gui/）。
+  ⇒ 74 的系统服务面不依赖 gui；`depend = droidloom-gui` 只是打包元数据（我们不走 pacman/install.sh）。
+
+## 6) 74 官方 aarch64 二进制 GLIBC 上限（设备 2.41，本文按 r128 读数）
+droidloom-applications 4 575 584  GLIBC_2.39
+droidloom-audio        1 248 064  GLIBC_2.38
+droidloomctl           1 982 664  GLIBC_2.39
+droidloomd             5 788 448  GLIBC_2.39
+droidloom-devices      5 981 720  GLIBC_2.39
+droidloom-doctor       1 400 240  GLIBC_2.34
+droidloom-gpu-server   1 468 936  GLIBC_2.34
+droidloom-supervisor   2 494 520  GLIBC_2.39
+droidloom-wayland      9 797 632  GLIBC_2.39
+（全部 ≤ 2.41；与 67 期口径一致）
+
+## 7) droidloom-package-helper（74 官方 runtime 自带，1 623 736 B）
+strings：'runuser' 1 命中、'/usr/sbin' 1 命中 ⇒ 67 脚本 check_helper_004 的**形态 B**命中（判据 8 不改）。
+
+## 8) 新必需件 org.droidloom.confirm-credential.policy（12 行 XML；action id org.droidloom.confirm-credential，auth_self）
+消费方 = runtime/droidloom-supervisor/src/credential_prompt.rs（无 Denial sheet 时由 root 走 polkit 问用户密码）。
+缺该文件 = 该功能 polkit 拒绝（fail-closed），**不是**启动硬阻塞（supervisor 侧读代码：不读该文件、只调 polkit）。
+
+## 9) cell-spec-arm64.json（发布 recipe）
+git diff v0.1.0-67 v0.1.0-74 -- packaging/cell-spec-arm64.json  -> 空（**逐字相同**）
+runtime/droidloom-contracts 只新增 keep_running.rs（`#[serde(default)] pub packages: BTreeSet<String>`）⇒ 67 设备上的
+cell.json 仍是 74 的合法输入（新字段可选默认）；cell-override 的 --merge-recipe 预期 diff=0。

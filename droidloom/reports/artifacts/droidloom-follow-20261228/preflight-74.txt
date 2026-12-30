@@ -1,0 +1,13 @@
+# 重打预检：我方 0002(held) + 0003(key_target) 对 v0.1.0-74 干净树
+# 树：out/droidloom-follow-20261228/preflight-74/src（git archive v0.1.0-74 解出）
+# 命令：git apply --check / git apply  droidloom/local-patches/patches/droidloom-67/000{2,3}-*.patch
+# 2026-12-28T02:4xZ
+
+0002-local-keep-the-host-text-input-enabled-while-Android.patch  check rc=0
+0003-local-route-keys-to-the-task-whose-surface-holds-the.patch   check rc=0
+apply both in order (0002 then 0003): rc=0 / rc=0
+
+git diff --stat after both:
+ graphics/droidloom-wayland/src/main.rs       | 14 ++++--
+ graphics/droidloom-wayland/src/text_input.rs | 65 +++++++++++++++++++++++++++-
+ 2 files changed, 74 insertions(+), 5 deletions(-)

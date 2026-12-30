@@ -1,0 +1,32 @@
+# 上游证据与 SHA 核验 — 2026-12-28T12:26Z–12:30Z（只读网络 + 本地裸镜像 out/droidloom-follow-20261228/upstream.git）
+# 凭据：GH_TOKEN 经 `set -a; source ~/.config/pi-auto/tokens.env; set +a` 现读（len=40），未打印/未落盘
+# 代理：https_proxy=http://127.0.0.1:7890（既有 env）
+
+## tag / commit
+gh api repos/denialwm/droidloom/git/refs/tags/v0.1.0-74 --jq '.object.sha+" "+.object.type'
+  -> 268b2283bc575a732fab3a76ed8c04ce3167b0fd commit        （lightweight tag，无 annotated tag 对象：/git/tags/<ref sha> = 404）
+gh api repos/denialwm/droidloom/commits/v0.1.0-74 --jq ...
+  -> 268b2283bc575a732fab3a76ed8c04ce3167b0fd 2026-12-25T18:45:59Z Package release 74
+gh api repos/denialwm/droidloom/releases/tags/v0.1.0-74
+  -> tag_name=v0.1.0-74  published_at=2026-12-25T19:17:08Z  target_commitish=268b2283bc575a732fab3a76ed8c04ce3167b0fd
+
+## release asset digest vs 本地下载 sha256（release = "packages"，filter 0.1.0-74）
+# 资产表原件：packages-74-assets.tsv（gh api …/releases/tags/packages --jq '…test("0\\.1\\.0-74")'）
+# 本地下载到 /tmp/droidloom-74-dl（未入仓；sha256sum 实跑）
+012e348f7c0e9ad880388c7b379015a6063f3c2527905c55307b411e3e50e701  droidloom-source-0.1.0-74.tar.gz          4725341 B  == API digest sha256:012e348f…e50e701
+9614d2068ccdf0c51a72104e4502d62cca35d5f2a8788f9a7713e52a6eb00c06  droidloom-runtime-0.1.0-74-aarch64.pkg.tar.zst  12727963 B == API digest sha256:9614d206…6eb00c06
+86ffe60a89088e2bc72d98cb262ae0b1ea780ed703089603ac0ea366ecfa398d  droidloom-image-0.1.0-74-aarch64.pkg.tar.zst    69845666 B == API digest sha256:86ffe60a…ecfa398d
+3c244074ce6b001684d3f4dbe841fa616c794b0dd25ea84c4b7bfaf9d1d54275  droidloom-gui-0.1.0-74-aarch64.pkg.tar.zst      9418443 B == API digest sha256:3c244074…d1d54275
+
+## 同法核 67（对照 r128 报告读数）
+92ffbc8b40ce49325ca662097b038c0c1c4a340a9867835eee7c18265f7f9559  droidloom-runtime-0.1.0-67-aarch64.pkg.tar.zst 12058391 B == r128 报告 92ffbc8b…
+f46a4769777d5cbc054943c967d529a130fa60838c87a4543e67b09aa7418a8b  droidloom-image-0.1.0-67-aarch64.pkg.tar.zst   69424686 B  == r128 报告 f46a4769…
+
+## 源包 == tag 树
+git -C out/droidloom-follow-20261228/upstream.git archive v0.1.0-74 | tar -x  -> out/droidloom-74-preflight/src
+tar -xzf droidloom-source-0.1.0-74.tar.gz --strip-components=1            -> out/droidloom-74-preflight/src-release
+diff -rq out/droidloom-74-preflight/src out/droidloom-74-preflight/src-release  -> rc=0（空输出，树逐文件相同）
+
+## 距离
+git log --oneline v0.1.0-67..v0.1.0-74 | wc -l  -> 61
+git diff --shortstat v0.1.0-67 v0.1.0-74      -> 184 files changed, 33547 insertions(+), 1431 deletions(-)

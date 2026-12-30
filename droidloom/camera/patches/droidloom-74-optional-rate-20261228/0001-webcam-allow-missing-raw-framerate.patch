@@ -1,0 +1,41 @@
+From 178b2d165bfdf06e68c5e4d0b365db644c60afdc Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 28 Dec 2026 23:07:35 +0800
+Subject: [PATCH 1/2] webcam: keep raw modes with no advertised frame rate
+
+PipeWire's libcamera source can advertise raw video with a size and
+pixel format but no framerate. Rejecting such modes in parse_format()
+left Android with no cameras even after the portal granted access.
+
+Use 30/1 for an absent raw rate. This lets choose() rank the mode and
+sets the preference and upper bound of the stream's 0..30 Hz range.
+It is not a measured rate. Keep parsing explicit rates as before and
+continue to require a rate for MJPEG.
+
+On a TB322FC, neither camera advertised a rate on any of its raw
+modes (192 rear, 172 front). With this change Android lists both.
+
+Assisted-by: pi coding agent (LLM)
+---
+ runtime/droidloom-devices/src/webcam/pipewire.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/runtime/droidloom-devices/src/webcam/pipewire.c b/runtime/droidloom-devices/src/webcam/pipewire.c
+index 51eabca..4a9efe5 100644
+--- a/runtime/droidloom-devices/src/webcam/pipewire.c
++++ b/runtime/droidloom-devices/src/webcam/pipewire.c
+@@ -175,8 +175,12 @@ static void parse_format(struct dlc_node *node, const struct spa_pod *param) {
+         else if (prop->key == SPA_FORMAT_VIDEO_framerate) rate_pod = &prop->value;
+         else if (prop->key == SPA_FORMAT_VIDEO_modifier) return; // DMA-BUF tiling: not read here
+     }
+-    if (size_pod == NULL || rate_pod == NULL) return;
+-    struct spa_fraction rate = fastest(rate_pod);
++    if (size_pod == NULL) return;
++    if (rate_pod == NULL && subtype != SPA_MEDIA_SUBTYPE_raw) return;
++    // libcamera can omit the rate. Prefer Android's ceiling in the
++    // 0..30 negotiation range; don't override an explicit (even bad) rate.
++    struct spa_fraction rate = rate_pod ? fastest(rate_pod)
++                                        : SPA_FRACTION(30, 1);
+     if (rate.num == 0) return;
+ 
+     uint32_t formats[64], n_formats = 0, n, kind;

@@ -1,0 +1,7 @@
+/tmp/droidloom-74-pristine/runtime/droidloom-devices/src/webcam/pipewire.c: OK
+stage=0 raw_without_rate=0/4 info_callback=0 controls=7 PASS
+patching file runtime/droidloom-devices/src/webcam/pipewire.c
+stage=1 raw_without_rate=4/4 info_callback=0 controls=7 PASS
+patching file runtime/droidloom-devices/src/webcam/pipewire.c
+stage=2 raw_without_rate=4/4 info_callback=1 controls=7 PASS
+/home/xuqianhui/y700-elden/device/out/droidloom-camera-74/work.rZWWMO0T/src/runtime/droidloom-devices/src/webcam/pipewire.c: OK

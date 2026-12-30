@@ -1,0 +1,54 @@
+==== device audio-test3.sh (cell STREAM_MUSIC via KEYCODE_VOLUME_UP, media 16, B7-A5-B8) ====
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3243662）
+put: /tmp/droidloom-74-review/audio-test3.sh sha=f71a811b1a752958e87cc9e6e103e47812a0e3dde5a557e78236a9d6e20d69bb size=4772
+[lock] acquired（1 pid=3243834）
+== I0 pre-state ==
+screen_dpms=On
+ss_active=(false,)
+music_vol_before=5
+sink_vol_before=Volume: 0.36
+as_stop_rc=0
+as_client=inactive
+pw_cat_procs=0
+== I1 B7 arm (no playback, 6s)
+B7 size=2277376 sha256=ba9af4fa9f72e680a9d92d704dd175e9032e6f373d37e21fb5af80e3047c21f0
+== I2 start media 16 (Neon.ogg 20400ms) + raise STREAM_MUSIC via KEYCODE_VOLUME_UP x10
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/... cmp=com.android.music/.AudioPreview }
+music_vol_after_up=15
+sink_vol_after_up=Volume: 1.00
+  mCurrentFocus=Window{4918b03 u0 com.android.music/com.android.music.AudioPreview}
+  AudioPlaybackConfiguration piid:804879 deviceIds:[2] type:android.media.MediaPlayer u/pid:10060/1959 state:started attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:804865 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-28 18:17:59:053 new player piid:804863 uid/pid:10060/1540 package:com.android.music type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:804849
+== I3 A5 arm (playback at raised volume, 10s rec)
+A5 size=2662400 sha256=c845b4a2ee4860675462f7f143f94569564cacbdd6dad3332ad0e67897f67972
+  AudioPlaybackConfiguration piid:804879 deviceIds:[2] type:android.media.MediaPlayer u/pid:10060/1959 state:started attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:804865 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x3, sampleRate=44100}
+12-28 18:17:59:053 new player piid:804863 uid/pid:10060/1540 package:com.android.music type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:804849
+== I4 B8 arm (after force-stop, volume still raised, 6s)
+B8 size=2301952 sha256=421f22db2e82b3b4cc71805bf83530b8d66edb27eaa71aa2af485890d6c1a991
+== I5 restore volume to 5 via KEYCODE_VOLUME_DOWN + restore audio-share-client
+vol_down_keys=10 music_vol_restored=5
+sink_vol_restored=Volume: 0.33
+as_start_rc=0
+as_client_restored=active
+pw_cat_procs_restored=1
+music_after_stop=0
+failed_units=0
+user_failed_units=0
+ctl=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+== DONE
+RC_AUDIO_TEST3=0
+[lock] acquired（1 pid=3248518）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B7.raw sha=ba9af4fa9f72e680a9d92d704dd175e9032e6f373d37e21fb5af80e3047c21f0 size=2277376
+[lock] acquired（1 pid=3248555）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/A5.raw sha=c845b4a2ee4860675462f7f143f94569564cacbdd6dad3332ad0e67897f67972 size=2662400
+[lock] acquired（1 pid=3248592）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B8.raw sha=421f22db2e82b3b4cc71805bf83530b8d66edb27eaa71aa2af485890d6c1a991 size=2301952
+[lock] acquired（1 pid=3248622）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-B7.json sha=e071f1fd9acd99e7b8ffaaed7155eb49f0ce4b6b08ac978b8347cc8c9e67f985 size=422045
+[lock] acquired（1 pid=3248663）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-A5.json sha=77d21930e371810a31747ceb3cef4944b72fca6923d342ed8bb5ffc5ecd2f84d size=446957
+[lock] acquired（1 pid=3248704）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-B8.json sha=7a9e5b4bc0508d783c8b2e2dfb1a722343166ba1084d991aecedff2bae4633d5 size=422044
+RC_DRIVE_AUDIO3=0

@@ -1,0 +1,287 @@
+# Live user / selected lines, local raw log line numbers.
+
+## enable-1
+
+# enable-1.log sha256=0312ced394ecc5b3fe9553b17ee16e94c9e8fc16ab6c454e6aa1d123b662aabc
+9: put: /tmp/elden-camera.OhaNHflP/run.sh sha=0fdefc27ee14e84173072ab97c63e29fd2afa42016df214984cc3927aacf853c size=11118
+85: action=enable readback=PASS policy_unchanged=yes
+93: drm_dpms=Off
+94: bl_power=4
+102: screen_teardown=PASS
+104: fixture_clean=yes
+106: tmp_clean=yes
+111: finish_rc=0 evidence=droidloom/reports/artifacts/camera-rate-20261228/enable-1
+
+# transaction.log sha256=9efd681a13b9a6cbadf9a67a9ce62147ea6cc5291c862054c91c503893eb87b9
+2: utc=2026-12-28T14:35:44Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+3: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+4: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+5: absent=/home/xuqianhui1001/.local/elden-camera-74/broker
+6: absent=/home/xuqianhui1001/.local/elden-camera-74/run
+7: absent=/home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+8: absent=/home/xuqianhui1001/.config/droidloom/camera-v1.json
+9: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+12: MainPID=3115690
+13: NRestarts=0
+14: broker=/usr/bin/droidloom-devices
+15: boot_completed=1
+18: system_failed=0 user_failed=0
+19: Number of camera devices: 0
+20: Number of public camera devices visible to API1: 0
+23: live_pending_requests=0
+24: android_home=yes active_camera_clients=0
+25: adb_gone=yes
+28: double_green=yes adb_boot=1 ctl=ready
+29: utc=2026-12-28T14:36:00Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+30: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+31: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+32: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui1001/.local/elden-camera-74/broker
+33: 848064009846d0348015d14b4742efce8e79f6f729a16d687552e89a51fbe500  /home/xuqianhui1001/.local/elden-camera-74/run
+34: 07c9a09ce7af2296684333505cbb5f7f33e084cbfc5b4d87e9b93f7142d3c7dd  /home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+35: 32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+36: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+39: MainPID=3139187
+40: NRestarts=0
+41: broker=/home/xuqianhui1001/.local/elden-camera-74/broker
+42: boot_completed=1
+45: system_failed=0 user_failed=0
+46: Number of camera devices: 2
+47: Number of public camera devices visible to API1: 2
+48:     Facing: Back
+49:     Facing: Front
+50: AccessCamera=1 OpenPipeWireRemote=1 AccessDialog=0
+51: live_pending_requests=0
+52: DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+53: portal_errors=0
+
+## enable-noop
+
+# enable-noop.log sha256=5dd9f8ddd80746fbb95728f8c9f982ec2210eabe6640d517b5d82ace9a688d49
+9: put: /tmp/elden-camera.ECQzo1Vi/run.sh sha=0fdefc27ee14e84173072ab97c63e29fd2afa42016df214984cc3927aacf853c size=11118
+56: already_enabled=yes
+59: tmp_clean=yes
+64: finish_rc=0 evidence=droidloom/reports/artifacts/camera-rate-20261228/enable-noop
+
+# transaction.log sha256=e3b0eda0263239a42e616178026b5c03926fcc29d512230fc39f4cf1a57c6d32
+2: utc=2026-12-28T14:36:33Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+3: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+4: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+5: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui1001/.local/elden-camera-74/broker
+6: 848064009846d0348015d14b4742efce8e79f6f729a16d687552e89a51fbe500  /home/xuqianhui1001/.local/elden-camera-74/run
+7: 07c9a09ce7af2296684333505cbb5f7f33e084cbfc5b4d87e9b93f7142d3c7dd  /home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+8: 32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+9: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+12: MainPID=3139187
+13: NRestarts=0
+14: broker=/home/xuqianhui1001/.local/elden-camera-74/broker
+15: boot_completed=1
+18: system_failed=0 user_failed=0
+19: Number of camera devices: 2
+20: Number of public camera devices visible to API1: 2
+21:     Facing: Back
+22:     Facing: Front
+
+## disable
+
+# disable.log sha256=28b490e84352a4fb9b42869468cc404ff97433ef7811a9e21b1eeef39bd3e095
+8: put: /tmp/elden-camera.yyMKaCIw/run.sh sha=0fdefc27ee14e84173072ab97c63e29fd2afa42016df214984cc3927aacf853c size=11118
+80: action=disable readback=PASS policy_unchanged=yes
+88: drm_dpms=Off
+89: bl_power=4
+97: screen_teardown=PASS
+99: fixture_clean=yes
+101: tmp_clean=yes
+106: finish_rc=0 evidence=droidloom/reports/artifacts/camera-rate-20261228/disable
+
+# transaction.log sha256=1f68e2d21da422bb58a51beb1f8f5d512cf9d249b4646cc673eb1c9f124f63ab
+2: utc=2026-12-28T14:36:36Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+3: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+4: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+5: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui1001/.local/elden-camera-74/broker
+6: 848064009846d0348015d14b4742efce8e79f6f729a16d687552e89a51fbe500  /home/xuqianhui1001/.local/elden-camera-74/run
+7: 07c9a09ce7af2296684333505cbb5f7f33e084cbfc5b4d87e9b93f7142d3c7dd  /home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+8: 32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+9: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+12: MainPID=3139187
+13: NRestarts=0
+14: broker=/home/xuqianhui1001/.local/elden-camera-74/broker
+15: boot_completed=1
+18: system_failed=0 user_failed=0
+19: Number of camera devices: 2
+20: Number of public camera devices visible to API1: 2
+21:     Facing: Back
+22:     Facing: Front
+25: live_pending_requests=0
+26: android_home=yes active_camera_clients=0
+27: adb_gone=yes
+30: double_green=yes adb_boot=1 ctl=ready
+31: utc=2026-12-28T14:36:51Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+32: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+33: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+34: absent=/home/xuqianhui1001/.local/elden-camera-74/broker
+35: absent=/home/xuqianhui1001/.local/elden-camera-74/run
+36: absent=/home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+37: absent=/home/xuqianhui1001/.config/droidloom/camera-v1.json
+38: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+41: MainPID=3144048
+42: NRestarts=0
+43: broker=/usr/bin/droidloom-devices
+44: boot_completed=1
+47: system_failed=0 user_failed=0
+48: Number of camera devices: 0
+49: Number of public camera devices visible to API1: 0
+
+## disable-noop
+
+# disable-noop.log sha256=78dcc11ce3b427320fe39b8e04e6c28946915fc8c47acdb1921ac0b7e9731c91
+8: put: /tmp/elden-camera.VML1Dydx/run.sh sha=0fdefc27ee14e84173072ab97c63e29fd2afa42016df214984cc3927aacf853c size=11118
+49: already_disabled=yes
+52: tmp_clean=yes
+57: finish_rc=0 evidence=droidloom/reports/artifacts/camera-rate-20261228/disable-noop
+
+# transaction.log sha256=0b4e961caed5ddbf34abf712dd31494ec7402bdc10f9637bd436032ca164b1b5
+2: utc=2026-12-28T14:36:56Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+3: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+4: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+5: absent=/home/xuqianhui1001/.local/elden-camera-74/broker
+6: absent=/home/xuqianhui1001/.local/elden-camera-74/run
+7: absent=/home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+8: absent=/home/xuqianhui1001/.config/droidloom/camera-v1.json
+9: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+12: MainPID=3144048
+13: NRestarts=0
+14: broker=/usr/bin/droidloom-devices
+15: boot_completed=1
+18: system_failed=0 user_failed=0
+19: Number of camera devices: 0
+20: Number of public camera devices visible to API1: 0
+
+## enable-2
+
+# enable-2.log sha256=4fc1fd96f1bc4462856eb0ab7e0ae223c940023a3bac08c1ca595b3624017ec6
+9: put: /tmp/elden-camera.NBmGhQTq/run.sh sha=44fa6e15de40d4cff9bac5c4abf0bf2cd925dde59095f88d7074f576c9984f68 size=11607
+85: action=enable readback=PASS policy_unchanged=yes
+93: drm_dpms=Off
+94: bl_power=4
+102: screen_teardown=PASS
+104: fixture_clean=yes
+106: tmp_clean=yes
+111: finish_rc=0 evidence=droidloom/reports/artifacts/camera-rate-20261228/enable-2
+
+# transaction.log sha256=26a146554c92cb484ede1625492653516adf8d5f9f8b7e2923eb9eebab4e772a
+2: utc=2026-12-28T14:38:56Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+3: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+4: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+5: absent=/home/xuqianhui1001/.local/elden-camera-74/broker
+6: absent=/home/xuqianhui1001/.local/elden-camera-74/run
+7: absent=/home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+8: absent=/home/xuqianhui1001/.config/droidloom/camera-v1.json
+9: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+12: MainPID=3144048
+13: NRestarts=0
+14: broker=/usr/bin/droidloom-devices
+15: boot_completed=1
+18: system_failed=0 user_failed=0
+19: Number of camera devices: 0
+20: Number of public camera devices visible to API1: 0
+23: live_pending_requests=0
+24: android_home=yes active_camera_clients=0
+25: adb_gone=yes
+28: double_green=yes adb_boot=1 ctl=ready
+29: utc=2026-12-28T14:39:13Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+30: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+31: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+32: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui1001/.local/elden-camera-74/broker
+33: 848064009846d0348015d14b4742efce8e79f6f729a16d687552e89a51fbe500  /home/xuqianhui1001/.local/elden-camera-74/run
+34: 07c9a09ce7af2296684333505cbb5f7f33e084cbfc5b4d87e9b93f7142d3c7dd  /home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+35: 32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+36: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+39: MainPID=3151186
+40: NRestarts=0
+41: broker=/home/xuqianhui1001/.local/elden-camera-74/broker
+42: boot_completed=1
+45: system_failed=0 user_failed=0
+46: Number of camera devices: 2
+47: Number of public camera devices visible to API1: 2
+48:     Facing: Back
+49:     Facing: Front
+50: AccessCamera=1 OpenPipeWireRemote=1 AccessDialog=0
+51: live_pending_requests=0
+52: DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+53: portal_errors=0
+
+## restart
+
+# restart.log sha256=87c176242dda966c89514efae4053aa4193143095fd380088f705bad8008e626
+8: put: /tmp/elden-camera.gYUzLHkO/run.sh sha=44fa6e15de40d4cff9bac5c4abf0bf2cd925dde59095f88d7074f576c9984f68 size=11607
+82: files_unchanged=yes
+87: action=verify-restart readback=PASS policy_unchanged=yes
+95: drm_dpms=Off
+96: bl_power=4
+104: screen_teardown=PASS
+106: fixture_clean=yes
+108: tmp_clean=yes
+113: finish_rc=0 evidence=droidloom/reports/artifacts/camera-rate-20261228/restart
+
+# transaction.log sha256=a86c57b33dee30ff4ad5138305f29c970b7def8e098dc13fa01781e11157b49e
+2: utc=2026-12-28T14:39:19Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+3: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+4: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+5: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui1001/.local/elden-camera-74/broker
+6: 848064009846d0348015d14b4742efce8e79f6f729a16d687552e89a51fbe500  /home/xuqianhui1001/.local/elden-camera-74/run
+7: 07c9a09ce7af2296684333505cbb5f7f33e084cbfc5b4d87e9b93f7142d3c7dd  /home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+8: 32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+9: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+12: MainPID=3151186
+13: NRestarts=0
+14: broker=/home/xuqianhui1001/.local/elden-camera-74/broker
+15: boot_completed=1
+18: system_failed=0 user_failed=0
+19: Number of camera devices: 2
+20: Number of public camera devices visible to API1: 2
+21:     Facing: Back
+22:     Facing: Front
+25: live_pending_requests=0
+26: android_home=yes active_camera_clients=0
+27: adb_gone=yes
+30: double_green=yes adb_boot=1 ctl=ready
+31: utc=2026-12-28T14:39:36Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+32: devices/camera=a{sas}v 1 "" 1 "yes" y 0
+33: 8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+34: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui1001/.local/elden-camera-74/broker
+35: 848064009846d0348015d14b4742efce8e79f6f729a16d687552e89a51fbe500  /home/xuqianhui1001/.local/elden-camera-74/run
+36: 07c9a09ce7af2296684333505cbb5f7f33e084cbfc5b4d87e9b93f7142d3c7dd  /home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+37: 32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+38: 726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+41: MainPID=3154740
+42: NRestarts=0
+43: broker=/home/xuqianhui1001/.local/elden-camera-74/broker
+44: boot_completed=1
+47: system_failed=0 user_failed=0
+48: Number of camera devices: 2
+49: Number of public camera devices visible to API1: 2
+50:     Facing: Back
+51:     Facing: Front
+53: AccessCamera=1 OpenPipeWireRemote=1 AccessDialog=0
+54: live_pending_requests=0
+55: DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus
+56: portal_errors=0
+
+## final
+
+# final.log sha256=21f1c4a2f8d1e3f3f6aa876412cb1b3e76a40bcd9f20e4d4ee95df37251b59e6
+7: put: /tmp/elden-camera.Ad8A6nMu/run.sh sha=44fa6e15de40d4cff9bac5c4abf0bf2cd925dde59095f88d7074f576c9984f68 size=11607
+31: tmp_clean=yes
+36: finish_rc=0 evidence=droidloom/reports/artifacts/camera-rate-20261228/final
+
+# rebuild.log sha256=2e6ea025cae47e71a6835988b1a06949d82eaa58cc496abfd71bc2620eef2c45
+1: /tmp/droidloom-74-pristine/runtime/droidloom-devices/src/webcam/pipewire.c: OK
+2: stage=0 raw_without_rate=0/4 info_callback=0 controls=7 PASS
+4: stage=1 raw_without_rate=4/4 info_callback=0 controls=7 PASS
+6: stage=2 raw_without_rate=4/4 info_callback=1 controls=7 PASS
+7: /home/xuqianhui/y700-elden/device/out/droidloom-camera-74/work.5yjpjbuf/src/runtime/droidloom-devices/src/webcam/pipewire.c: OK
+115:   droidloom-devices        6591784 B  max GLIBC_2.39
+117: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui/y700-elden/device/out/droidloom-camera-74/work.5yjpjbuf/src/target/aarch64-unknown-linux-gnu/release/droidloom-devices
+118: /home/xuqianhui/y700-elden/device/out/droidloom-camera-74/work.5yjpjbuf/src/target/aarch64-unknown-linux-gnu/release/droidloom-devices: OK
+119:       --camera-socket <CAMERA_SOCKET>
+120: 4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e  /home/xuqianhui/y700-elden/device/out/droidloom-camera-74/droidloom-devices

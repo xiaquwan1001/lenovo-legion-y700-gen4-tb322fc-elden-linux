@@ -1,0 +1,19 @@
+
+===== 3. 设备侧 dry-run (2026-12-28T05:34:50Z) =====
+[lock] acquired（1 pid=2275459）
+[droidloom-74] DRY-RUN：将执行以下步骤（未改动系统）：
+[droidloom-74]  1. systemctl --user stop droidloom.service
+[droidloom-74]  2. systemctl stop droidloomd.service
+[droidloom-74]  3. 备份 /usr/lib/droidloom/{runtime,images,droidloom-package-helper} /usr/share/droidloom/package.json + /usr/bin/droidloom* 全量 + /usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy//usr/share/denial/widget-providers/droidloom/provider.json（若在）-> /root/droidloom-backup-74-<ts>/
+[droidloom-74]  4. cp -a /tmp/droidloom-74/image/usr/lib/droidloom/runtime 树 + package.json 到位（KEEP_IMAGES=1 则树不动；KEEP_VENDOR=1 则 vendor.raw.img 不动）
+[droidloom-74]  5. install 74 官方 /usr/bin 全量 + 3 个带 local 提交的宿主件（/tmp/droidloom-74/host-bins/）+ helper 双路径
+[droidloom-74]  5b. 合并发布包 recipe 的 cell.json 覆盖项（#852；CELL_OVERRIDE=0 可关；recipe 缺件只 WARN）
+[droidloom-74]  5c. install 74 新增件：/usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy（必需，非空不变量）+ /usr/share/denial/widget-providers/droidloom/provider.json（可选，缺则 WARN）
+[droidloom-74]  6. start droidloomd.service + droidloom.service，轮询 ctl_ready（单次调用套 timeout 20s；连续 6 次非 ready 判失败；窗口 READY_TIMEOUT_S=180s / 间隔 READY_POLL_S=5s）
+[droidloom-74]  7. 八判据（ctl ready / adb 10.177.0.2 / journal 无 ABI+error / --failed 空 / release=74 / wayland 进程 / 显示拓扑 wlr-randr--json 或 wayland-info（不可用=SKIP；旧 grim 判据已弃） / helper runuser 在位）；三态 rc：0=PASS 3=SKIP 1=FAIL；rc=1 才自动回滚
+[droidloom-74] 物料检查：
+[droidloom-74]   /tmp/droidloom-74/runtime: OK
+[droidloom-74]   /tmp/droidloom-74/image: OK
+[droidloom-74]   /tmp/droidloom-74/host-bins: OK
+[droidloom-74]   helper（74 官方）: OK（runuser 形态命中）
+DRYRUN_RC=0

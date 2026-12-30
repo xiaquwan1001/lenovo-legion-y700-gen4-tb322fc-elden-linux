@@ -1,0 +1,12 @@
+syntax+shellcheck=PASS
+Refusing untested broker (SHA-256 mismatch)
+reject_rate_only_before_QEMU_and_SSH=PASS
+44fa6e15de40d4cff9bac5c4abf0bf2cd925dde59095f88d7074f576c9984f68  droidloom/scripts/droidloom-camera-device.sh
+64c7f57519ff83d006dd2cfb447c64f296e8496657112528c368a29b26709d03  droidloom/scripts/droidloom-camera.sh
+28bbcc5fcf4010d9fb64528217dce18b410be393cb908cefbaa7699fe5ada178  droidloom/camera/scripts/webcam-74.sh
+53e891f410fa4fc2203376d8d4b61235fb91bee18a0ecc395ca05f506218d101  droidloom/camera/scripts/webcam-74-test.c
+a7fb76442a246def2ae63613efec1742513301c0c704da4c8bebdf4ac451f87a  droidloom/camera/patches/droidloom-74-optional-rate-20261228/0001-webcam-allow-missing-raw-framerate.patch
+a692bda4d368dddf4f29718fbe2980dcf76e070186684f67dc0956e772b60ac6  droidloom/camera/patches/droidloom-74-optional-rate-20261228/0002-webcam-read-location-from-node-info.patch
+35cb34023695361a582929879d1e8ec1e730cb9c50f9b3a75004ea85f63e2bce  phosh/shell/scripts/portal-camera-device.sh
+93a5d4ff1fe2552300c5974cda98d2811dfc0dbe2076ef2b8387d94bd0fa6161  phosh/shell/scripts/portal-camera-window.sh
+b2cdbc5e98f0aa046a429020c5c3ccd091c3bd2e731f3e41ffd33215683594b9  sensors-userspace/scripts/libssc2-deb-20261228/ppoll-ab.sh

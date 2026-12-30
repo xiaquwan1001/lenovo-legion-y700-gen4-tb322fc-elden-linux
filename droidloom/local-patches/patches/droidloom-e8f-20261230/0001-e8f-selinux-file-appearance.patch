@@ -1,0 +1,103 @@
+--- a/runtime/droidloom-supervisor/src/development.rs
++++ b/runtime/droidloom-supervisor/src/development.rs
+@@ -11,7 +11,7 @@
+ use std::ffi::CString;
+ use std::ffi::{OsStr, OsString};
+ use std::fs::{self, File, OpenOptions};
+-use std::io::{self, Read, Seek, SeekFrom};
++use std::io::{self, Read, Seek, SeekFrom, Write};
+ use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+ use std::os::unix::ffi::OsStrExt;
+ use std::os::unix::fs::{FileTypeExt, MetadataExt, OpenOptionsExt, PermissionsExt, symlink};
+@@ -1445,6 +1445,7 @@
+     // sweep finds nothing to abort.
+     fs::create_dir_all(sys.join("fs/fuse/connections"))
+         .map_err(|source| io_error("create Android fusectl mount point", source))?;
++    provide_selinux_file_appearance(root)?;
+     project_loop_sysfs(&sys)?;
+     project_power_supply_sysfs(&sys)?;
+     project_cpu_sysfs(&sys)?;
+@@ -1453,6 +1454,52 @@
+     remount(&sys, "ro,nosuid,nodev,noexec")
+ }
+ 
++// AppSealing 1.122.0 checks SELinux with stat() on selinuxfs nodes. Its 20059
++// (rooting device) verdict is emitted when stat("/sys/fs/selinux/load") fails;
++// the clean exit requires both load and enforce to stat with st_atime_nsec ==
++// st_mtime_nsec and st_atime <= 2, which is what epoch-0 timestamps produce.
++// The cell has neither an Android policy nor selinuxfs, so provide a read-only
++// selinuxfs-shaped directory with empty load/enforce nodes whose timestamps are
++// UNIX_EPOCH. /selinux_version is deliberately NOT created: the stock ZUXOS
++// system image has no such file, so its ENOENT is the baseline this cell
++// already matches. The SELinux interposer's return values stay unchanged:
++// is_selinux_enabled() and security_getenforce() still report 0.
++fn provide_selinux_file_appearance(root: &Path) -> Result<(), DevelopmentError> {
++    let selinux = root.join("sys/fs/selinux");
++    fs::create_dir_all(&selinux)
++        .map_err(|source| io_error("create synthetic selinuxfs directory", source))?;
++    create_read_only_placeholder(&selinux.join("load"), b"")?;
++    create_read_only_placeholder(&selinux.join("enforce"), b"")?;
++    Ok(())
++}
++
++fn create_read_only_placeholder(path: &Path, contents: &[u8]) -> Result<(), DevelopmentError> {
++    match fs::symlink_metadata(path) {
++        Ok(_) => {
++            return Err(DevelopmentError::InvalidInput(format!(
++                "{} already exists; refusing to replace SELinux appearance placeholder",
++                path.display()
++            )));
++        }
++        Err(error) if error.kind() == io::ErrorKind::NotFound => {}
++        Err(source) => return Err(io_error("inspect SELinux appearance placeholder", source)),
++    }
++    let mut file = OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(path)
++        .map_err(|source| io_error("write SELinux appearance placeholder", source))?;
++    file.write_all(contents)
++        .map_err(|source| io_error("write SELinux appearance placeholder", source))?;
++    file.set_times(
++        std::fs::FileTimes::new()
++            .set_accessed(std::time::UNIX_EPOCH)
++            .set_modified(std::time::UNIX_EPOCH),
++    )
++    .map_err(|source| io_error("timestamp SELinux appearance placeholder", source))?;
++    set_mode(path, 0o444)
++}
++
+ // Bionic reads the CPU masks for get_nprocs()/sysconf; Unity also classifies
+ // workers using capacity and maximum frequency. Missing masks silently make
+ // Android report one CPU. Bind only these discovery attributes read-only:
+@@ -3108,6 +3155,30 @@
+     }
+ 
+     #[test]
++    fn selinux_file_appearance_creates_read_only_placeholders_once() {
++        let root = tempfile::tempdir().unwrap();
++        provide_selinux_file_appearance(root.path()).unwrap();
++        for name in ["load", "enforce"] {
++            let path = root.path().join("sys/fs/selinux").join(name);
++            let metadata = fs::symlink_metadata(&path).unwrap();
++            assert!(metadata.is_file());
++            assert_eq!(metadata.permissions().mode() & 0o777, 0o444);
++            assert_eq!(metadata.accessed().unwrap(), std::time::UNIX_EPOCH);
++            assert_eq!(metadata.modified().unwrap(), std::time::UNIX_EPOCH);
++        }
++        assert!(
++            fs::symlink_metadata(root.path().join("sys/fs/selinux"))
++                .unwrap()
++                .is_dir()
++        );
++        assert!(!root.path().join("selinux_version").exists());
++        assert!(matches!(
++            provide_selinux_file_appearance(root.path()),
++            Err(DevelopmentError::InvalidInput(_))
++        ));
++    }
++
++    #[test]
+     fn stop_namespace_owner_terminates_pid1_without_waiting_on_uncaught_sigterm() {
+         // Spawn a child as PID 1 of a private PID namespace that does not
+         // catch SIGTERM (matching Android `/init`), plus a grandchild inside

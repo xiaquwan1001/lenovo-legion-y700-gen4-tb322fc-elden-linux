@@ -1,0 +1,4 @@
+stage=upstream raw_without_rate=0/4 info_callback=0 controls=9 PASS
+stage=location raw_without_rate=0/4 info_callback=1 controls=9 PASS
+stage=rate raw_without_rate=4/4 info_callback=0 controls=9 PASS
+stage=both raw_without_rate=4/4 info_callback=1 controls=9 PASS

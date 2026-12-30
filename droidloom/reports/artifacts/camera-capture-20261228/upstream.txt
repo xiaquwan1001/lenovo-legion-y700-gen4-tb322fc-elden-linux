@@ -1,0 +1,25 @@
+2026-12-28T15:17:02Z
+{"default_branch":"main","full_name":"denialwm/droidloom","has_issues":true,"has_pull_requests":false}
+{"contributing":null,"issue_template":null}
+main=268b2283bc575a732fab3a76ed8c04ce3167b0fd
+latest=v0.1.0-74
+main=pristine74 0aeca1741a0278fb8b63ac5a32de5997b0b32e5500db423b33fe0c971d0cd9b6 runtime/droidloom-devices/src/webcam/pipewire.c
+main=pristine74 f1ccc37a5f79fd12cc02c89ec4bdf7411cfc2628df1c6f2157dc62545c3f6d8c runtime/droidloom-devices/src/webcam.rs
+GET /repos/denialwm/{droidloom,phonewave,denial}/issues?state=all&per_page=100 (all pages, titles + bodies, case insensitive)
+camera|webcam|pipewire|libcamera|framerate|frame rate|lens.facing|EnumFormat
+droidloom issues=203 pulls=0 matches=11
+phonewave issues=18 pulls=162 matches=51
+denial issues=464 pulls=86 matches=22
+droidloom#201 open Camera: frame conversion holds one core and limits Android apps to ~6 fps on a Pixel 5a (patch for 2-4x)
+droidloom#193 open support systemd-oomd
+droidloom#186 open Android audio stutters at a 256-frame PipeWire quantum on OnePlus 6T
+droidloom#179 open droidloom-wayland: add option to hide tablet tool cursor over Android windows
+droidloom#146 open Extend image_policy pruning to ARM64 VNDK APEXes and strip runtime-masked AOSP apps and overridden base OAT/APK payloads
+droidloom#142 closed perf(camera, timing, build): single-pass YUV420/NV12 conversion, inline relaxed-atomic timing guards, and workspace [profile.release] ThinLTO
+droidloom#121 open Sensors never reach the cell: no sensors HAL in the image, and no `sensors` endpoint in the device broker
+droidloom#119 closed [Feature Request] Support Host Camera Forwarding on Desktop Linux
+droidloom#110 closed Invisible ANR dialog steals input focus when its app has no host window
+droidloom#59 closed In-app volume and brightness controls never reach the host
+droidloom#46 closed Camera: JPEG BLOB photo capture silently fails due to 16,384-pixel width bound in BufferMetadata::validate
+https://github.com/denialwm/droidloom/issues/119#issuecomment-7918771603
+Release 68 brings host webcams to desktops. Without braun, Droidloom's device service asks the xdg-desktop-portal Camera portal for access and streams the webcam from PipeWire …

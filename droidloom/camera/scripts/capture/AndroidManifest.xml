@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.elden.webcamcheck">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <application android:allowBackup="false" android:testOnly="true" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".Check" android:permission="android.permission.DUMP"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density"
+            android:excludeFromRecents="true" android:exported="true" />
+    </application>
+</manifest>

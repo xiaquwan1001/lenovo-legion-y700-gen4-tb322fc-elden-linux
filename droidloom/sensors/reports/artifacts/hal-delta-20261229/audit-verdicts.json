@@ -1,0 +1,14 @@
+{
+  "generated": "2026-12-29",
+  "script": "droidloom/sensors/scripts/audit-20261229/audit-sensors-hal-delta.py",
+  "note": "verdicts only; full payload = python3 <script> --json (read-only, reproducible)",
+  "verdicts": [
+    {"L1_registration": "confirmed-absent-both-sides"},
+    {"L2_image": "official-images-both(74 shrink not causal; injected 5 files unverified by content)"},
+    {"L3_projection": "confirmed-absent(cell.json==recipe; projection dropped)"},
+    {"L4_socket": "contract-known/device-reading-unverified"},
+    {"L5_hoststub": "unit-form-known/state-unverified-since-20261220"},
+    {"L6_samples": "no-data-path(-19: service absent; real-vs-synth not distinguishable)"}
+  ],
+  "selftest": "ok=9 bad=0 rc=0"
+}

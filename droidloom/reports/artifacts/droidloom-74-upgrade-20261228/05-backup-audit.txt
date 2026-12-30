@@ -1,0 +1,135 @@
+[lock] acquired（1 pid=2280633）
+--- ls-backup ---
+总计 35880
+drwxr-xr-x  4 root root    4096 12月28日 13:35 .
+drwx------ 16 root root    4096 12月28日 13:35 ..
+-rw-r--r--  1 root root    8239 12月20日 14:34 cell.json
+-rwxr-xr-x  1 root root 4572552 12月21日 16:19 droidloom-applications
+-rwxr-xr-x  1 root root 1248064 12月21日 16:19 droidloom-audio
+-rwxr-xr-x  1 root root 1907824 12月21日 16:19 droidloomctl
+-rwxr-xr-x  1 root root 6196800 12月21日 16:19 droidloomd
+-rwxr-xr-x  1 root root 5195880 12月21日 16:19 droidloom-devices
+-rwxr-xr-x  1 root root 1399952 12月21日 16:19 droidloom-doctor
+-rwxr-xr-x  1 root root 1468936 12月21日 16:19 droidloom-gpu-server
+-rwxr-xr-x  1 root root 1550408 12月21日 16:19 droidloom-package-helper
+-rwxr-xr-x  1 root root 3207768 12月21日 16:19 droidloom-supervisor
+-rwxr-xr-x  1 root root 9940424 12月21日 16:19 droidloom-wayland
+drwxr-xr-x  3 root root    4096 11月20日 22:22 images
+-rw-r--r--  1 root root      70 12月17日 17:39 package.json
+drwxr-xr-x 12 root root    4096 12月17日 17:39 runtime
+-rw-r--r--  1 root root    1502 12月28日 13:35 SHA256SUMS
+--- count ---
+15
+--- sha256sum-check ---
+/root/droidloom-backup-74-20261228-133503/cell.json: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-applications: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-audio: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-devices: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-doctor: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-gpu-server: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-package-helper: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-supervisor: 成功
+/root/droidloom-backup-74-20261228-133503/droidloom-wayland: 成功
+/root/droidloom-backup-74-20261228-133503/droidloomctl: 成功
+/root/droidloom-backup-74-20261228-133503/droidloomd: 成功
+/root/droidloom-backup-74-20261228-133503/package.json: 成功
+--- old-bins-sha ---
+0838a0f3cbd4cb85ea650c165e09b7dda4d7ee9b2c7cc2bfa0ce921fc21a0706  /root/droidloom-backup-74-20261228-133503/droidloomd
+95bc2bc5e44c2c7507558b81f4e313555a802b8bf250656de3c05a529e940b10  /root/droidloom-backup-74-20261228-133503/droidloom-wayland
+04da4fb787c9ee50e75d0e09d19e3b00c7ba0cad06ef4e97feee5800dce63fb7  /root/droidloom-backup-74-20261228-133503/droidloom-supervisor
+--- backup-payload ---
+-rw-r--r--  1 root root    8239 12月20日 14:34 /root/droidloom-backup-74-20261228-133503/cell.json
+-rwxr-xr-x  1 root root 1550408 12月21日 16:19 /root/droidloom-backup-74-20261228-133503/droidloom-package-helper
+drwxr-xr-x  3 root root    4096 11月20日 22:22 /root/droidloom-backup-74-20261228-133503/images
+-rw-r--r--  1 root root      70 12月17日 17:39 /root/droidloom-backup-74-20261228-133503/package.json
+drwxr-xr-x 12 root root    4096 12月17日 17:39 /root/droidloom-backup-74-20261228-133503/runtime
+-rw-r--r-- 1 root root 1073741824 12月21日 16:19 /root/droidloom-backup-74-20261228-133503/images/images/vendor.raw.img
+"release": 67
+--- rollback-discovery ---
+/root/droidloom-backup-74-20261228-133503
+--- script-syntax ---
+syntax-ok
+--- phase-log ---
+2026-12-28T05:35:03Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:stop_all
+2026-12-28T05:35:03Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:backup
+2026-12-28T05:35:05Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:install
+2026-12-28T05:35:05Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:merge_overrides
+2026-12-28T05:35:05Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:start_all
+2026-12-28T05:35:20Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:check_all
+--- ready-logs ---
+-rw-r--r-- 1 root root 400 12月21日 16:19 /root/logs/ready-probe-20261221T081904Z.log
+-rw-r--r-- 1 root root 643 12月28日 13:35 /root/logs/ready-probe-20261228T053506Z.log
+--- tmp-listing ---
+-rw-r--r-- 1 root root     8264 12月28日 13:34 /tmp/droidloom-74/cell-spec-arm64.json
+-rwxr-xr-x 1 root root    54897 12月28日 13:34 /tmp/droidloom-74/droidloom-74-upgrade.sh
+-rwxr-xr-x 1 root root    23178 12月28日 13:34 /tmp/droidloom-74/droidloom-cell-override.sh
+-rw-r--r-- 1 root root 69845666 12月28日 13:34 /tmp/droidloom-74/droidloom-image-0.1.0-74-aarch64.pkg.tar.zst
+-rw-r--r-- 1 root root 12727963 12月28日 13:34 /tmp/droidloom-74/droidloom-runtime-0.1.0-74-aarch64.pkg.tar.zst
+
+/tmp/droidloom-74:
+总计 80736
+drwxr-xr-x  5 root root      200 12月28日 13:34 .
+drwxrwxrwt 23 root root      560 12月28日 13:35 ..
+-rw-r--r--  1 root root     8264 12月28日 13:34 cell-spec-arm64.json
+-rwxr-xr-x  1 root root    54897 12月28日 13:34 droidloom-74-upgrade.sh
+-rwxr-xr-x  1 root root    23178 12月28日 13:34 droidloom-cell-override.sh
+-rw-r--r--  1 root root 69845666 12月28日 13:34 droidloom-image-0.1.0-74-aarch64.pkg.tar.zst
+-rw-r--r--  1 root root 12727963 12月28日 13:34 droidloom-runtime-0.1.0-74-aarch64.pkg.tar.zst
+drwxr-xr-x  2 root root      120 12月28日 13:34 host-bins
+drwxr-xr-x  3 root root      120 12月28日 13:34 image
+drwxr-xr-x  4 root root      140 12月28日 13:34 runtime
+
+/tmp/droidloom-74/host-bins:
+总计 19720
+drwxr-xr-x 2 root root      120 12月28日 13:34 .
+drwxr-xr-x 5 root root      200 12月28日 13:34 ..
+-rwxr-xr-x 1 root root  6388856 12月28日 13:34 droidloomd
+-rwxr-xr-x 1 root root  3242400 12月28日 13:34 droidloom-supervisor
+-rwxr-xr-x 1 root root 10552888 12月28日 13:34 droidloom-wayland
+-rw-r--r-- 1 root root      248 12月28日 13:34 SHA256SUMS
+
+/tmp/droidloom-74/image:
+总计 32
+drwxr-xr-x 3 root root   120 12月28日 13:34 .
+drwxr-xr-x 5 root root   200 12月28日 13:34 ..
+-rw-r--r-- 1 root root  9641 12月26日 02:59 .BUILDINFO
+-rw-r--r-- 1 root root 14250 12月26日 02:59 .MTREE
+-rw-r--r-- 1 root root  1002 12月26日 02:59 .PKGINFO
+drwxr-xr-x 4 root root    80 12月26日 02:59 usr
+
+/tmp/droidloom-74/runtime:
+总计 32
+drwxr-xr-x 4 root root   140 12月28日 13:34 .
+--- device-side --check (read-only) ---
+[lock] acquired（1 pid=2280648）
+[droidloom-74] CHECK：只跑判据（未改动系统）
+[droidloom-74] 判据1 PASS: 主信号绿 + droidloomctl status ready（双绿）
+[droidloom-74] 判据2 PASS: adb 10.177.0.2 device（沉降 0s）
+[droidloom-74] 判据3 PASS: journal 干净
+[droidloom-74] 判据4 PASS: 无 failed unit
+[droidloom-74] 判据5 PASS: package.json release=74
+[droidloom-74] 判据6 PASS: droidloom-wayland 进程在
+[droidloom-74] 判据7 PASS: wlr-randr 显示拓扑（output 宽高非零）
+[droidloom-74] 判据8 PASS: helper 含 runuser 修（形态 A/B）
+CHECK_RC=${PIPESTATUS[0]}
+===== extra sensors / check rc (2026-12-28T05:36:09Z) =====
+[lock] acquired（1 pid=2281206）
+No Sensors on the device
+devInitCheck : -19
+---
+16	android.frameworks.sensorservice.ISensorManager/default: [android.frameworks.sensorservice.ISensorManager]
+216	sensor_privacy: [android.hardware.ISensorPrivacyManager]
+217	sensorservice: [android.gui.SensorServer]
+---
+--- device-side --check (read-only) ---
+[lock] acquired（1 pid=2281297）
+[droidloom-74] CHECK：只跑判据（未改动系统）
+[droidloom-74] 判据1 PASS: 主信号绿 + droidloomctl status ready（双绿）
+[droidloom-74] 判据2 PASS: adb 10.177.0.2 device（沉降 0s）
+[droidloom-74] 判据3 PASS: journal 干净
+[droidloom-74] 判据4 PASS: 无 failed unit
+[droidloom-74] 判据5 PASS: package.json release=74
+[droidloom-74] 判据6 PASS: droidloom-wayland 进程在
+[droidloom-74] 判据7 PASS: wlr-randr 显示拓扑（output 宽高非零）
+[droidloom-74] 判据8 PASS: helper 含 runuser 修（形态 A/B）
+CHECK_RC=0

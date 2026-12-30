@@ -1,0 +1,37 @@
+--- a/runtime/droidloom-supervisor/src/development.rs
++++ b/runtime/droidloom-supervisor/src/development.rs
+@@ -1450,6 +1450,7 @@
+     project_cpu_sysfs(&sys)?;
+     let render_metadata = read_render_node_sysfs_metadata(&spec.render_node)?;
+     publish_render_node_sysfs_metadata(&sys, &render_metadata)?;
++    expose_module_sysfs(&sys)?;
+     remount(&sys, "ro,nosuid,nodev,noexec")
+ }
+ 
+@@ -1777,6 +1778,26 @@
+     Ok(())
+ }
+ 
++// Android's first boot checks read kernel module metadata below /sys/module.
++// The synthetic sysfs has no module view, so bind the host's module directory
++// read-only. Only module metadata is exposed: class, bus, block and device
++// projections remain synthetic so ueventd cannot enumerate host hardware.
++fn expose_module_sysfs(sys: &Path) -> Result<(), DevelopmentError> {
++    let source = Path::new("/sys/module");
++    if !fs::metadata(source)
++        .map_err(|error| io_error("stat host module sysfs", error))?
++        .is_dir()
++    {
++        return Err(DevelopmentError::InvalidInput(
++            "host /sys/module is not a directory".to_owned(),
++        ));
++    }
++    let target = sys.join("module");
++    fs::create_dir_all(&target)
++        .map_err(|error| io_error("create synthetic module sysfs directory", error))?;
++    bind_mount(source, &target, true)
++}
++
+ const fn linux_device_numbers(device: u64) -> (u64, u64) {
+     let major = ((device >> 8) & 0x0fff) | ((device >> 32) & 0xffff_f000);
+     let minor = (device & 0x00ff) | ((device >> 12) & 0xffff_ff00);

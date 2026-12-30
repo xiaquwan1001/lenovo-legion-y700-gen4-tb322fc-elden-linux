@@ -1,0 +1,40 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.87s
+     Running unittests src/main.rs (target/debug/deps/droidloom_devices-9af858c54c280ac8)
+running 29 tests
+test brightness::tests::a_setting_change_ends_the_window_starting_point ... ok
+test brightness::tests::a_window_level_goes_back_when_released ... ok
+test brightness::tests::levels_map_to_codes_and_never_off ... ok
+test brightness::tests::the_host_level_is_told_once ... ok
+test brightness::tests::the_users_change_during_a_window_stays ... ok
+test location::tests::no_fix_before_the_first ... ok
+test fingerprint::tests::fprintd_statuses_become_scans ... ok
+test tests::sockets_are_told_apart_by_name ... ok
+test tests::braun_cameras_become_records ... ok
+test webcam::convert::tests::aspect_cuts_the_long_side ... ok
+test webcam::convert::tests::limited_range_yuv_reaches_black_white_and_red ... ok
+test location::tests::location1_changes_become_records ... ok
+test webcam::convert::tests::nv12_and_i420_in_one_buffer_agree ... ok
+test webcam::convert::tests::packed_rgb_formats_become_bgra ... ok
+test webcam::convert::tests::scale_averages ... ok
+test webcam::convert::tests::short_buffers_are_refused ... ok
+test webcam::convert::tests::zoom_crops_the_middle_on_even_pixels ... ok
+test webcam::convert::tests::yuy2_and_uyvy_agree ... ok
+test webcam::protocol::tests::replies_to_the_provider ... ok
+test webcam::protocol::tests::requests_from_the_provider ... ok
+test webcam::tests::a_usual_usb_webcam_streams_1080p_mjpeg ... ok
+test webcam::tests::a_slow_camera_still_streams ... ok
+test webcam::tests::frames_past_1080p_are_left_out ... ok
+test webcam::tests::nodes_become_external_cameras_unless_libcamera_knows ... ok
+test webcam::tests::raw_wins_over_mjpeg_at_the_same_size_and_rate ... ok
+test brightness::tests::the_panels_own_backlight_wins ... ok
+test webcam::tests::braun_is_found_by_its_package ... ok
+test webcam::tests::webcams_wait_for_the_users_switch ... ok
+test webcam::convert::tests::mjpeg_round_trips_through_bgra ... ok
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/webcam.rs (target/debug/deps/webcam-e74393856e2a5b14)
+running 4 tests
+test a_webcam_plugged_in_later_is_watched_and_unplugging_ends_its_session ... ignored, needs PipeWire, the Camera portal and GStreamer
+test a_yuy2_webcam_previews_zooms_and_takes_photos ... ignored, needs PipeWire, the Camera portal and GStreamer
+test an_nv12_webcam_previews_zooms_and_takes_photos ... ignored, needs PipeWire, the Camera portal and GStreamer
+test webcams_wait_for_the_switch_and_turning_it_off_ends_their_sessions ... ignored, needs PipeWire, the Camera portal and GStreamer
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s

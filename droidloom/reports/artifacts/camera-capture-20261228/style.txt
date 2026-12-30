@@ -1,0 +1,9 @@
+== droidloom/camera/patches/droidloom-74-optional-rate-20261228/0001-webcam-allow-missing-raw-framerate.patch
+   subject: webcam: keep raw modes with no advertised frame rate
+   长度: 正文 9 行(不含 2 行 trailer) / 最长行 69 列 / 3 段
+   OK
+== droidloom/camera/patches/droidloom-74-optional-rate-20261228/0002-webcam-read-location-from-node-info.patch
+   subject: webcam: read missing libcamera location from node info
+   长度: 正文 7 行(不含 2 行 trailer) / 最长行 68 列 / 2 段
+   OK
+VERDICT: GREEN

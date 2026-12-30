@@ -1,0 +1,9 @@
+# keep-surface checks at v0.1.0-74
+## git grep -n held -- graphics/droidloom-wayland/src/text_input.rs
+rc=1
+## git grep -n key_target v0.1.0-74
+rc=1
+## git ls-tree -r --name-only v0.1.0-74 -- packaging | grep -i debian
+rc=1
+## git log --oneline v0.1.0-67..v0.1.0-74 -- graphics/droidloom-wayland/src/text_input.rs
+rc=0

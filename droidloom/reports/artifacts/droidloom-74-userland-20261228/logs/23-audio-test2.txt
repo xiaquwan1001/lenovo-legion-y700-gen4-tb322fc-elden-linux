@@ -1,0 +1,57 @@
+==== device audio-test2.sh (cell STREAM_MUSIC 5->15 temporary, media 11, B5-A4-B6) ====
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3228617）
+put: /tmp/droidloom-74-review/audio-test2.sh sha=fdd93c4be94a8f80a65c0d783d6330253b98e988b678c7e6b50121ac4fc60551 size=4531
+[lock] acquired（1 pid=3228698）
+== H0 pre-state
+music_vol_before=volume is 5
+sink_vol_before=Volume: 0.36
+as_stop_rc=0
+as_client=inactive
+pw_cat_procs=0
+== H1 B5 arm (no playback, cell vol 5, 8s)
+B5 size=2662400 sha256=fa04932838b4b979f26f402392f210d9f3d2c7d83303b9826b0ce887ab3b3945
+== H2 set cell STREAM_MUSIC=15 (temporary) + readback
+[V] will control stream=3 (STREAM_MUSIC)
+[V] will set volume to index=15
+[V] Connecting to AudioService
+music_vol_now=volume is 5
+sink_vol_now=Volume: 0.36
+== H3 A4 arm (media 11, cell vol 15, 10s rec, play at +2s)
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/... cmp=com.android.music/.AudioPreview }
+  mCurrentFocus=Window{f400ed4 u0 com.android.music/com.android.music.AudioPreview}
+  AudioPlaybackConfiguration piid:804871 deviceIds:[2] type:android.media.MediaPlayer u/pid:10060/1769 state:started attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:804857 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=48000}
+12-28 18:17:59:053 new player piid:804863 uid/pid:10060/1540 package:com.android.music type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:804849
+12-28 18:20:57:324 new player piid:804871 uid/pid:10060/1769 package:com.android.music type:android.media.MediaPlayer attr:AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:804857
+A4 size=3072000 sha256=27e530cebc3a0244a1cb0291296a92de82f62f626414b2c7385e27e7416234bd
+== H4 B6 arm (after force-stop, cell vol 15, 8s)
+B6 size=2678784 sha256=5b83a9b2f88983a85933ecb4b4d4fab2ff04b897ac9c3434325e05a839fd631b
+== H5 restore cell vol=5 + audio-share-client + final state
+[V] will control stream=3 (STREAM_MUSIC)
+[V] will set volume to index=5
+[V] Connecting to AudioService
+music_vol_restored=volume is 5
+sink_vol_restored=Volume: 0.36
+as_start_rc=0
+as_client_restored=active
+pw_cat_procs_restored=1
+music_after_stop=0
+failed_units=0
+user_failed_units=0
+ctl=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+== DONE
+RC_AUDIO_TEST2=0
+[lock] acquired（1 pid=3231299）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B5.raw sha=fa04932838b4b979f26f402392f210d9f3d2c7d83303b9826b0ce887ab3b3945 size=2662400
+[lock] acquired（1 pid=3231351）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/A4.raw sha=27e530cebc3a0244a1cb0291296a92de82f62f626414b2c7385e27e7416234bd size=3072000
+[lock] acquired（1 pid=3231430）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B6.raw sha=5b83a9b2f88983a85933ecb4b4d4fab2ff04b897ac9c3434325e05a839fd631b size=2678784
+[lock] acquired（1 pid=3231469）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-B5.json sha=a5a3f81abdeb2263a8012610a0ef254414ad24915b755de184cfff12fbacc5a1 size=422045
+[lock] acquired（1 pid=3231513）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-A4.json sha=27a091f84b6541c68a7c384aa5c9817a536aab483b121c46afa71f208d7a0852 size=446960
+[lock] acquired（1 pid=3231631）
+get: droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/pwdump-B6.json sha=07b07f34f86bf9f1ba6c1748f4e12c3b8e15e21cc13532a0267fb9642c722d20 size=422045
+RC_DRIVE_AUDIO2=0

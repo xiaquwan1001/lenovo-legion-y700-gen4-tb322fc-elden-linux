@@ -1,0 +1,18 @@
+utc=2026-12-28T14:31:29Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 uid=1001
+devices/camera=a{sas}v 1 "" 1 "yes" y 0
+8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+absent=/home/xuqianhui1001/.local/elden-camera-74/broker
+absent=/home/xuqianhui1001/.local/elden-camera-74/run
+absent=/home/xuqianhui1001/.config/systemd/user/droidloom-devices.service.d/70-elden-camera.conf
+absent=/home/xuqianhui1001/.config/droidloom/camera-v1.json
+726bed23c36beebb1c04de6be97612c7343cb8bd90ea16e2678889a1221454dd  /home/xuqianhui1001/.local/share/flatpak/db/devices
+ActiveState=active
+DropInPaths=
+MainPID=3115690
+NRestarts=0
+broker=/usr/bin/droidloom-devices
+boot_completed=1
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+system_failed=0 user_failed=0
+Number of camera devices: 0
+Number of public camera devices visible to API1: 0

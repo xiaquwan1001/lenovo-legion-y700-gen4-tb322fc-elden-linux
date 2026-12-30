@@ -1,0 +1,83 @@
+==== final-snapshot.sh (pre-teardown) ====
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3253168）
+put: /tmp/droidloom-74-review/final-snapshot.sh sha=654dd00f451520a08732dc8f7b1fd3d32c646ea10b3b2f026686c3a155209825 size=2763
+[lock] acquired（1 pid=3253248）
+utc=2026-12-28T10:25:46Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+== release ==
+"release": 74
+== ctl status ==
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+== adb / boot_completed ==
+10.177.0.2:5555	device
+1
+== camera ==
+Number of camera devices: 0
+== camera config ==
+ls: 无法访问 '/home/xuqianhui1001/.config/droidloom/camera-v1.json': 没有那个文件或目录
+config_absent=yes
+== camera stub ==
+active
+enabled
+== sensorservice ==
+No Sensors on the device
+devInitCheck : -19
+== failed units ==
+system_failed=0
+user_failed=0
+== framework service list count ==
+275
+== audio state ==
+music_vol=5
+sink_vol=Volume: 0.33
+as_client=active
+pw_cat_procs=1
+music_procs=0
+== portal Camera ==
+   variant       boolean true
+== screen state ==
+/sys/class/drm/card0-DSI-1/dpms=On
+/sys/class/backlight/aw99706-backlight/bl_power=0
+/sys/class/backlight/aw99706-backlight/actual_brightness=1024
+/sys/class/graphics/fb0/blank=4
+== droid bins count ==
+10
+RC_SNAPSHOT=0
+==== fixture-screen-teardown.sh (self-locks device) ====
+[lock] acquired（1 pid=3253288）
+put: /tmp/fixture-screen-teardown.sh sha=a62be52e4163d988e7c3a843561b16258734c87db96d953d5749a7dadbddb068 size=10524
+[lock] acquired（1 pid=3253353）
+put: /tmp/fixture-readback-restore.sh sha=ccd2fb3b30d373e1a1e9a972acc888bc2d72a16631846fada8f5e8e2ed61bfbe size=8194
+screen_teardown=OFF
+screen_teardown_file=droidloom/reports/artifacts/droidloom-74-userland-20261228/restore/screen-teardown-droidloom-74-userland.txt
+source=screen-teardown-droidloom-74-userland.txt
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+actual_brightness=1024
+expect=off
+mode=blank
+criterion=drm_dpms=Off|bl_power=4
+screen_off=1
+verdict=PASS
+screen_teardown=PASS
+RC_TEARDOWN=0
+==== device /tmp cleanup ====
+[lock] acquired（1 pid=3253454）
+RC_CLEANUP=0
+==== post-cleanup readback ====
+[lock] acquired（1 pid=3253476）
+ls: 无法访问 '/tmp/droidloom-74-review': 没有那个文件或目录
+ls: 无法访问 '/tmp/fixture-screen-teardown.sh': 没有那个文件或目录
+ls: 无法访问 '/tmp/fixture-readback-restore.sh': 没有那个文件或目录
+cleanup_ls_rc=2
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+"release": 74
+dpms=Off
+bl_power=4
+fb_blank=4
+failed=0
+Number of camera devices: 0
+ls: 无法访问 '/home/xuqianhui1001/.config/droidloom/camera-v1.json': 没有那个文件或目录
+tmp_entries=20
+RC_READBACK=0

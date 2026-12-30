@@ -1,0 +1,95 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3208031）
+put: /tmp/droidloom-74-review/probe-access-who.sh sha=e8c7ea7417da67eda42cb216cd7bf591da1b15d5cd3e048663e6498ba6b1df9b size=1557
+[lock] acquired（1 pid=3208123）
+== busctl list portal entries ==
+:1.205                                        407607 phosh-osk-stevi xuqianhui1001 :1.205        user@1001.service  -       -
+:1.206                                        407607 phosh-osk-stevi xuqianhui1001 :1.206        user@1001.service  -       -
+:1.23                                           1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+:1.27                                           1734 phosh           xuqianhui1001 :1.27         user@1001.service  -       -
+:1.65                                           2362 phosh-antispam  xuqianhui1001 :1.65         user@1001.service  -       -
+mobi.phosh.MobileSettings                          - -               -             (activatable) -                  -       -
+mobi.phosh.Phoc.DebugControl                    1536 phoc            xuqianhui1001 :1.16         session-c1.scope   c1      -
+mobi.phosh.Shell.CalendarServer                    - -               -             (activatable) -                  -       -
+mobi.phosh.Shell.DebugControl                   1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+mobi.phosh.Shell.Portal                         1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+mobi.phosh.Shell.Search                            - -               -             (activatable) -                  -       -
+mobi.phosh.Thumbnailer                             - -               -             (activatable) -                  -       -
+org.freedesktop.Notifications                   1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.freedesktop.impl.portal.PermissionStore     2672 xdg-permission- xuqianhui1001 :1.74         user@1001.service  -       -
+org.freedesktop.impl.portal.Secret                 - -               -             (activatable) -                  -       -
+org.freedesktop.impl.portal.desktop.gtk         2764 xdg-desktop-por xuqianhui1001 :1.76         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.phosh       3626 xdg-desktop-por xuqianhui1001 :1.82         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.phrosh      3695 xdg-desktop-por xuqianhui1001 :1.84         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.wlr         3784 xdg-desktop-por xuqianhui1001 :1.86         user@1001.service  -       -
+org.freedesktop.portal.Desktop                  2601 xdg-desktop-por xuqianhui1001 :1.73         user@1001.service  -       -
+org.freedesktop.portal.Documents                2709 xdg-document-po xuqianhui1001 :1.75         user@1001.service  -       -
+org.freedesktop.portal.Fcitx                    1725 fcitx5          xuqianhui1001 :1.25         user@1001.service  -       -
+org.freedesktop.portal.Flatpak                     - -               -             (activatable) -                  -       -
+org.freedesktop.portal.IBus                     1725 fcitx5          xuqianhui1001 :1.28         user@1001.service  -       -
+org.gnome.Mutter.DisplayConfig                  1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.gnome.Mutter.IdleMonitor                    1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.gnome.ScreenSaver                           1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.gnome.Shell                                 1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.gnome.Shell.Brightness                      1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.gnome.Shell.Screenshot                      1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.gnome.keyring.SystemPrompter                1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.gtk.MountOperationHandler                   1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.kop316.antispam                             2362 phosh-antispam  xuqianhui1001 :1.65         user@1001.service  -       -
+sm.puri.OSK0                                  407607 phosh-osk-stevi xuqianhui1001 :1.205        user@1001.service  -       -
+== status :1.23 ==
+PID=1734
+PIDFD=yes
+PPID=1347
+TTY=n/a
+UID=1001
+EUID=1001
+SUID=1001
+FSUID=1001
+OwnerUID=1001
+GID=1001
+EGID=1001
+SGID=1001
+FSGID=1001
+SupplementaryGIDs=27 29 44 46 981 983 987 991 1001
+Comm=phosh
+Exe=/usr/libexec/phosh
+CommandLine=/usr/libexec/phosh
+CGroup=/user.slice/user-1001.slice/user@1001.service/session.slice/mobi.phosh.Shell.service
+Unit=user@1001.service
+Slice=user-1001.slice
+== introspect :1.23 /org/freedesktop/portal/desktop ==
+NAME                                TYPE      SIGNATURE   RESULT/VALUE FLAGS
+org.freedesktop.DBus.Introspectable interface -           -            -
+.Introspect                         method    -           s            -
+org.freedesktop.DBus.Peer           interface -           -            -
+.GetMachineId                       method    -           s            -
+.Ping                               method    -           -            -
+org.freedesktop.DBus.Properties     interface -           -            -
+.Get                                method    ss          v            -
+.GetAll                             method    s           a{sv}        -
+.Set                                method    ssv         -            -
+.PropertiesChanged                  signal    sa{sv}as    -            -
+org.freedesktop.impl.portal.Access  interface -           -            -
+.AccessDialog                       method    osssssa{sv} ua{sv}       -
+== pid 1734 cmdline ==
+/usr/libexec/phosh 
+== ps phosh ==
+   1536 xuqianh+ /usr/bin/phoc -v -S -C /usr/share/phosh/phoc.ini -E gnome-session --session=phosh
+   1677 xuqianh+ /usr/libexec/gnome-session-init-worker phosh
+   1721 xuqianh+ /usr/libexec/gnome-session-service --session=phosh
+   1734 xuqianh+ /usr/libexec/phosh
+   2362 xuqianh+ /usr/bin/phosh-antispam --daemon
+   3626 xuqianh+ /usr/libexec/xdg-desktop-portal-phosh
+ 407607 xuqianh+ /usr/bin/phosh-osk-stevia --allow-replacement
+== phosh binary AccessDialog strings ==
+== owner of mobi.phosh.Shell.Portal ==
+method return time=1798452942.457332 sender=org.freedesktop.DBus -> destination=:1.489 serial=3 reply_serial=2
+   string ":1.23"
+method return time=1798452942.462219 sender=org.freedesktop.DBus -> destination=:1.490 serial=3 reply_serial=2
+   boolean true
+== screen state ==
+/sys/class/drm/card0-DSI-1/dpms=Off
+/sys/class/backlight/aw99706-backlight/bl_power=4
+/sys/class/graphics/fb0/blank=4
+RC_RUN_REMOTE=0

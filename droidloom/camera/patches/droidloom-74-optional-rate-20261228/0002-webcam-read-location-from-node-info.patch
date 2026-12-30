@@ -1,0 +1,40 @@
+From cf30db13544ef0bb8cba672f07ae5c56eb3fd0d8 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 28 Dec 2026 23:07:35 +0800
+Subject: [PATCH 2/2] webcam: read missing libcamera location from node info
+
+A PipeWire registry global need not include api.libcamera.location
+even when the bound node exposes it. Without a location, the broker
+reports an external camera. On a TB322FC, dumpsys media.camera then
+shows both cameras as Front.
+
+Fill in the location from the node's info event if the registry did
+not supply it. Copy the string while the properties are valid and
+keep any existing value. Android now reports one Back and one Front.
+
+Assisted-by: pi coding agent (LLM)
+---
+ runtime/droidloom-devices/src/webcam/pipewire.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/runtime/droidloom-devices/src/webcam/pipewire.c b/runtime/droidloom-devices/src/webcam/pipewire.c
+index 4a9efe5..4257241 100644
+--- a/runtime/droidloom-devices/src/webcam/pipewire.c
++++ b/runtime/droidloom-devices/src/webcam/pipewire.c
+@@ -226,8 +226,16 @@ static void node_param(void *opaque, int seq, uint32_t id, uint32_t index, uint3
+     if (id == SPA_PARAM_EnumFormat && param != NULL) parse_format(node, param);
+ }
+ 
++static void node_info(void *opaque, const struct pw_node_info *info) {
++    struct dlc_node *node = opaque;
++    if (node->location || !info->props) return;
++    const char *location = spa_dict_lookup(info->props, "api.libcamera.location");
++    if (location) node->location = strdup(location);
++}
++
+ static const struct pw_node_events node_events = {
+     PW_VERSION_NODE_EVENTS,
++    .info = node_info,
+     .param = node_param,
+ };
+ 

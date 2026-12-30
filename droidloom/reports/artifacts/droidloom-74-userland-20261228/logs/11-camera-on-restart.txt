@@ -1,0 +1,70 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3197054）
+put: /tmp/droidloom-74-review/restart-cell.sh sha=61b7d6feaa4bfb64711d04e3d12e2e84a71554f65562abab888191abecfac15d size=2802
+[lock] acquired（1 pid=3197136）
+put: /tmp/droidloom-74-review/read-camera.sh sha=a6cf48c0024caf0528f2435f250ebcd88d6ccec4d91fa04388725dec6b0b2b60 size=2015
+==== restart-cell.sh (with camera-v1.json webcams=true) ====
+[lock] acquired（1 pid=3197217）
+t0_utc=2026-12-28T10:12:36Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+pre_ctl=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+-- stop
+user_stop_rc=0
+sys_stop_rc=0
+adb_gone=yes after=0s
+-- start
+sys_start_rc=0
+user_start_rc=0
+-- wait double green (poll 5s, up to 240s)
+DOUBLE_GREEN at 5s
+final_primary=1 final_ctl=1 elapsed=5s
+ctl_status=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+adb_devices:
+10.177.0.2:5555	device
+
+boot_completed=1
+failed_units=0
+user_failed_units=0
+droidloomd_active=active
+user_droidloom_active=active
+boot_id_after=d7658960-3b5c-4985-b248-4c4c5b516419
+RC_RESTART(cycle1)=0
+==== read-camera.sh (after cycle1) ====
+[lock] acquired（1 pid=3197053）
+utc=2026-12-28T10:12:43Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+== camera count ==
+Number of camera devices: 0
+== camera config ==
+-rw-r--r-- 1 xuqianhui1001 xuqianhui1001 17 12月28日 18:11 /home/xuqianhui1001/.config/droidloom/camera-v1.json
+{"webcams":true}
+== droidloom-devices journal (last 12) ==
+Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+droidloom-devices: no webcams yet: the Camera portal did not answer
+Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+droidloom-devices: no webcams: camera access was not granted
+droidloom-devices: no webcams yet: camera access was not granted
+droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+== portal IsCameraPresent ==
+method return time=1798452763.792301 sender=:1.73 -> destination=:1.409 serial=759 reply_serial=2
+   variant       boolean true
+== portal Camera props ==
+Error org.freedesktop.DBus.Error.UnknownMethod: 没有“IsCameraPresent”这个方法
+== pw video sources count/sha ==
+2
+== service list count ==
+278
+== sensors ==
+No Sensors on the device
+devInitCheck : -19
+== failed units ==
+system_failed=0
+user_failed=0
+== ctl status ==
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+== camera stub ==
+active

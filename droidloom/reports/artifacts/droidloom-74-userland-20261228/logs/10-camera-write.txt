@@ -1,0 +1,24 @@
+# 10-camera-write.txt — t-20261228-9c2fc8 camera-v1.json write (backup marker + put + read-back)
+# window held device-lock; local source: droidloom/reports/artifacts/droidloom-74-userland-20261228/camera-v1.json
+# sha256(local file)=32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16 size=17
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+## pre-state (read-only)
+[lock] acquired（1 pid=3194318）
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+ls: 无法访问 '/home/xuqianhui1001/.config/droidloom/camera-v1.json': 没有那个文件或目录
+config_absent_rc=2
+Number of camera devices: 0
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+## backup marker (baseline=absent) + write camera-v1.json
+[lock] acquired（1 pid=3194365）
+baseline=camera-v1.json
+state=absent
+probe=ls: 无法访问 '/home/xuqianhui1001/.config/droidloom/camera-v1.json': 没有那个文件或目录
+[lock] acquired（1 pid=3194377）
+put: /home/xuqianhui1001/.config/droidloom/camera-v1.json sha=32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16 size=17
+## read-back
+[lock] acquired（1 pid=3194317）
+-rw-r--r-- 1 xuqianhui1001 xuqianhui1001 17 12月28日 18:11 /home/xuqianhui1001/.config/droidloom/camera-v1.json
+32e4a7cec0334fb2a5dc35d72a3102a51d4e2fc259bf77160db9440f8db9cf16  /home/xuqianhui1001/.config/droidloom/camera-v1.json
+{"webcams":true}
+owner=xuqianhui1001:xuqianhui1001 mode=644 size=17

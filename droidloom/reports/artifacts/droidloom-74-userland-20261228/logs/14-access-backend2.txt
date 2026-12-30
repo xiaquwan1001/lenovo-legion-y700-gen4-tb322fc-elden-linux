@@ -1,0 +1,106 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3202238）
+put: /tmp/droidloom-74-review/probe-access-backend2.sh sha=fa48e7c3df514b8fb191e8f49e8d4455b4bac1f4fcc3d3f59d683aaf69a9ec30 size=2279
+[lock] acquired（1 pid=3202328）
+== phosh-shell portal /org/freedesktop/portal/desktop ==
+NAME                                TYPE      SIGNATURE   RESULT/VALUE FLAGS
+org.freedesktop.DBus.Introspectable interface -           -            -
+.Introspect                         method    -           s            -
+org.freedesktop.DBus.Peer           interface -           -            -
+.GetMachineId                       method    -           s            -
+.Ping                               method    -           -            -
+org.freedesktop.DBus.Properties     interface -           -            -
+.Get                                method    ss          v            -
+.GetAll                             method    s           a{sv}        -
+.Set                                method    ssv         -            -
+.PropertiesChanged                  signal    sa{sv}as    -            -
+org.freedesktop.impl.portal.Access  interface -           -            -
+.AccessDialog                       method    osssssa{sv} ua{sv}       -
+== phosh-shell pending request object ==
+NAME                                TYPE      SIGNATURE RESULT/VALUE FLAGS
+org.freedesktop.DBus.Introspectable interface -         -            -
+.Introspect                         method    -         s            -
+org.freedesktop.DBus.Peer           interface -         -            -
+.GetMachineId                       method    -         s            -
+.Ping                               method    -         -            -
+org.freedesktop.DBus.Properties     interface -         -            -
+.Get                                method    ss        v            -
+.GetAll                             method    s         a{sv}        -
+.Set                                method    ssv       -            -
+.PropertiesChanged                  signal    sa{sv}as  -            -
+org.freedesktop.impl.portal.Request interface -         -            -
+.Close                              method    -         -            -
+== phosh-shell binary has AccessDialog? ==
+AccessDialog
+org.freedesktop.impl.portal.Access
+== gtk backend tree ==
+└─ /org
+  └─ /org/freedesktop
+    └─ /org/freedesktop/portal
+      └─ /org/freedesktop/portal/desktop
+        └─ /org/freedesktop/portal/desktop/session
+          ├─ /org/freedesktop/portal/desktop/session/1_255
+          │ └─ /org/freedesktop/portal/desktop/session/1_255/gtk1558525059
+          ├─ /org/freedesktop/portal/desktop/session/1_65
+          │ └─ /org/freedesktop/portal/desktop/session/1_65/gtk1530539602
+          ├─ /org/freedesktop/portal/desktop/session/1_68
+          │ └─ /org/freedesktop/portal/desktop/session/1_68/gtk353622444
+          ├─ /org/freedesktop/portal/desktop/session/1_72
+          │ └─ /org/freedesktop/portal/desktop/session/1_72/gtk1727793908
+          └─ /org/freedesktop/portal/desktop/session/1_80
+            └─ /org/freedesktop/portal/desktop/session/1_80/gtk122913885
+== gtk backend Access introspect (correct object) ==
+    └─ /org/freedesktop/portal
+      └─ /org/freedesktop/portal/desktop
+        └─ /org/freedesktop/portal/desktop/session
+          ├─ /org/freedesktop/portal/desktop/session/1_255
+          │ └─ /org/freedesktop/portal/desktop/session/1_255/gtk1558525059
+          ├─ /org/freedesktop/portal/desktop/session/1_65
+          │ └─ /org/freedesktop/portal/desktop/session/1_65/gtk1530539602
+          ├─ /org/freedesktop/portal/desktop/session/1_68
+          │ └─ /org/freedesktop/portal/desktop/session/1_68/gtk353622444
+          ├─ /org/freedesktop/portal/desktop/session/1_72
+== xdg-desktop-portal binary has AccessDialog caller? ==
+AccessCamera
+AccessDialog
+AccessDialog call failed: %s
+== portal request objects (waiting) ==
+└─ /org
+  └─ /org/freedesktop
+    └─ /org/freedesktop/portal
+      └─ /org/freedesktop/portal/desktop
+        └─ /org/freedesktop/portal/desktop/session
+          ├─ /org/freedesktop/portal/desktop/session/1_255
+          │ └─ /org/freedesktop/portal/desktop/session/1_255/gtk1558525059
+          ├─ /org/freedesktop/portal/desktop/session/1_65
+          │ └─ /org/freedesktop/portal/desktop/session/1_65/gtk1530539602
+          ├─ /org/freedesktop/portal/desktop/session/1_68
+          │ └─ /org/freedesktop/portal/desktop/session/1_68/gtk353622444
+          ├─ /org/freedesktop/portal/desktop/session/1_72
+          │ └─ /org/freedesktop/portal/desktop/session/1_72/gtk1727793908
+          └─ /org/freedesktop/portal/desktop/session/1_80
+            └─ /org/freedesktop/portal/desktop/session/1_80/gtk122913885
+== portal frontend journal last 6 (with timestamps) ==
+12月 28 18:13:55.219580 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:13:58.227928 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:01.235838 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:04.244649 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:07.249471 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:10.257307 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+== phosh daemon journal Access/Dialog ==
+12月 28 18:13:42 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:13:46 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:13:49 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:13:52 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:13:55 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:13:58 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:01 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:04 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:07 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+12月 28 18:14:10 elden /usr/libexec/xdg-desktop-portal[2601]: A backend call failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method AccessDialog is not implemented on interface org.freedesktop.impl.portal.Access
+== screen state ==
+/sys/class/drm/card0-DSI-1/dpms=Off
+/sys/class/backlight/aw99706-backlight/bl_power=4
+/sys/class/graphics/fb0/blank=4
+(true,)
+RC_RUN_REMOTE=0

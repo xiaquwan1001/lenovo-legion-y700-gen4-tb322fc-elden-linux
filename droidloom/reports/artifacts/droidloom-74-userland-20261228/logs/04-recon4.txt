@@ -1,0 +1,73 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3175181）
+put: /tmp/droidloom-74-review/recon4.sh sha=d504c066a47afc3393ab7eded0bc288d4816b24d7e3de7a2af6ffa7db4d26fd8 size=2354
+[lock] acquired（1 pid=3175179）
+== dbus-send IsCameraPresent ==
+method return time=1798452363.476022 sender=:1.73 -> destination=:1.372 serial=542 reply_serial=2
+   variant       boolean true
+== busctl call IsCameraPresent (no env conflict) ==
+Failed to create bus message: Invalid argument
+== frontend binary camera strings ==
+org.freedesktop.portal.Camera
+Error setting property '%s' on interface org.freedesktop.portal.Camera: %s (%s, %d)
+[generated] _xdp_dbus_camera_emit_changed
+handle-access-camera
+IsCameraPresent
+is-camera-present
+XdpDbusCamera
+XdpDbusCameraProxy
+XdpDbusCameraSkeleton
+XDP_DBUS_IS_CAMERA (object)
+AccessCamera
+disable-camera
+Camera
+Camera access disabled
+camera-web-symbolic
+Allow %s to Use the Camera?
+%s wants to access the camera
+Allow Apps to Use the Camera?
+An app wants to access the camera
+Calling backend for device access to camera
+== backend gtk interfaces ==
+== backend phosh interfaces ==
+== backend phrosh interfaces ==
+== backend wlr interfaces ==
+== portal desktop ports conflict: dbus-send ListNames impl ==
+      string "org.freedesktop.portal.Desktop"
+      string "org.freedesktop.impl.portal.desktop.gtk"
+      string "org.freedesktop.impl.portal.desktop.phrosh"
+      string "org.freedesktop.portal.Documents"
+      string "org.freedesktop.impl.portal.desktop.wlr"
+      string "mobi.phosh.Shell.Portal"
+      string "org.freedesktop.portal.IBus"
+      string "org.freedesktop.impl.portal.PermissionStore"
+      string "org.freedesktop.portal.Fcitx"
+      string "org.freedesktop.impl.portal.desktop.phosh"
+== libcamera pw video sources ==
+        "node.name": "libcamera_input._base_soc_0_cci_ac7b000_i2c-bus_0_camera_56",
+        "media.class": "Video/Source",
+        "node.description": "内置前摄像头",
+        "node.name": "libcamera_input._base_soc_0_cci_ac7c000_i2c-bus_0_camera_31",
+        "node.name": "pw-cat",
+== pid 1803 ==
+    PID    PPID USER     COMMAND
+   1803    1347 xuqianh+ /usr/bin/as-client 192.168.7.9 65530
+    PID    PPID USER     COMMAND
+1610761    1803 xuqianh+ pw-cat --playback --raw --format f32 --rate 48000 --channels 2 -
+== systemd units involving pw-cat? ==
+  run-netns-droidloom\x2du1001.mount                                                                                                      loaded active mounted   /run/netns/droidloom-u1001
+  audio-share-client.service                                                                                                              loaded active running   Audio Share client (receive PC audio and play it on this machine)
+  droidloom-adb-server.service                                                                                                            loaded active running   [systemd-run] /usr/bin/env -i PATH=/usr/bin:/bin:/run/current-system/sw/bin "HOME=\${HOME}" "USER=\${USER}" "LOGNAME=\${LOGNAME}" adb start-server
+  droidloom-applications.service                                                                                                          loaded active running   Droidloom native application catalog and theme
+  droidloom-audio.service                                                                                                                 loaded active running   Droidloom host audio broker
+  droidloom-devices.service                                                                                                               loaded active running   Droidloom host haptics, camera, fingerprint, location and brightness broker
+  droidloom-recovery.service                                                                                                              loaded active running   Droidloom Android cell crash recovery
+  droidloom.service                                                                                                                       loaded active running   Droidloom Android application runtime
+  filter-chain.service                                                                                                                    loaded active running   PipeWire filter chain daemon
+  pipewire-pulse.service                                                                                                                  loaded active running   PipeWire PulseAudio
+  pipewire.service                                                                                                                        loaded active running   PipeWire Multimedia Service
+  droidloom-audio.socket                                                                                                                  loaded active running   Droidloom private Android audio and media volume endpoints
+  droidloom-devices.socket                                                                                                                loaded active running   Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints
+  droidloom-gpu.socket                                                                                                                    loaded active listening Droidloom GPU forwarding endpoint
+  pipewire-pulse.socket                                                                                                                   loaded active running   PipeWire PulseAudio
+  pipewire.socket                                                                                                                         loaded active running   PipeWire Multimedia System Sockets

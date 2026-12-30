@@ -1,0 +1,61 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3200832）
+put: /tmp/droidloom-74-review/probe-access-backend.sh sha=1344d6e4fff6fdbf2a854869e63fbc7754bbc36ef8971b0dc55ee5708db4cd4a size=2335
+[lock] acquired（1 pid=3200921）
+== etc xdg-desktop-portal config ==
+ls: 无法访问 '/etc/xdg-desktop-portal/': 没有那个文件或目录
+== mobi.phosh.Shell.Portal objects/interfaces ==
+├─ /mobi
+│ └─ /mobi/phosh
+│   └─ /mobi/phosh/Shell
+│     └─ /mobi/phosh/Shell/DebugControl
+└─ /org
+  ├─ /org/freedesktop
+  │ ├─ /org/freedesktop/Notifications
+  │ └─ /org/freedesktop/portal
+  │   └─ /org/freedesktop/portal/desktop
+  │     └─ /org/freedesktop/portal/desktop/request
+  │       └─ /org/freedesktop/portal/desktop/request/1_383
+  │         └─ /org/freedesktop/portal/desktop/request/1_383/droidloom1
+  ├─ /org/gnome
+  │ ├─ /org/gnome/Mutter
+  │ │ ├─ /org/gnome/Mutter/DisplayConfig
+  │ │ └─ /org/gnome/Mutter/IdleMonitor
+  │ │   └─ /org/gnome/Mutter/IdleMonitor/Core
+  │ ├─ /org/gnome/ScreenSaver
+  │ ├─ /org/gnome/SessionManager
+  │ │ └─ /org/gnome/SessionManager/EndSessionDialog
+NAME TYPE SIGNATURE RESULT/VALUE FLAGS
+== mobi.phosh.Shell.Portal Access at /org/freedesktop/impl/portal/Access? ==
+NAME TYPE SIGNATURE RESULT/VALUE FLAGS
+== gtk backend Access interface ==
+NAME TYPE SIGNATURE RESULT/VALUE FLAGS
+== phrosh backend Access? ==
+Failed to introspect object /org/freedesktop/impl/portal of service org.freedesktop.impl.portal.desktop.phrosh: Unknown object '/org/freedesktop/impl/portal'
+== portal frontend selected backend for Access (phosh-portals.conf) ==
+default=phrosh;phosh;gtk;
+org.freedesktop.impl.portal.Access=phosh-shell;
+== phosh version ==
+phoc	0.59.0-1
+phosh	0.59.0-1+b1
+== portal dbus daemon child names (well-known owners) ==
+PID=1734
+PIDFD=yes
+PPID=1347
+TTY=n/a
+UID=1001
+EUID=1001
+SUID=1001
+FSUID=1001
+OwnerUID=1001
+GID=1001
+== dbus-monitor during one AccessCamera attempt (restart droidloom-devices) ==
+sh: 1: cannot create /tmp/droidloom-74-review/dbus-monitor-access.txt: Permission denied
+head: 无法以读模式打开 '/tmp/droidloom-74-review/dbus-monitor-access.txt': 没有那个文件或目录
+== droidloom-devices journal last 5 after restart ==
+droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+droidloom-devices: no webcams yet: camera access was not granted
+RC_RUN_REMOTE=0

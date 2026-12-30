@@ -1,0 +1,55 @@
+
+===== 1. 建目录 + 下发包件 (2026-12-28T05:34:39Z) =====
+[lock] acquired（1 pid=2273578）
+[lock] acquired（1 pid=2273716）
+put: /tmp/droidloom-74/droidloom-runtime-0.1.0-74-aarch64.pkg.tar.zst sha=9614d2068ccdf0c51a72104e4502d62cca35d5f2a8788f9a7713e52a6eb00c06 size=12727963
+[lock] acquired（1 pid=2273891）
+put: /tmp/droidloom-74/droidloom-image-0.1.0-74-aarch64.pkg.tar.zst sha=86ffe60a89088e2bc72d98cb262ae0b1ea780ed703089603ac0ea366ecfa398d size=69845666
+[lock] acquired（1 pid=2274642）
+put: /tmp/droidloom-74/host-bins/droidloomd sha=e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c size=6388856
+[lock] acquired（1 pid=2274811）
+put: /tmp/droidloom-74/host-bins/droidloom-wayland sha=0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b size=10552888
+[lock] acquired（1 pid=2275042）
+put: /tmp/droidloom-74/host-bins/droidloom-supervisor sha=9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc size=3242400
+[lock] acquired（1 pid=2275202）
+put: /tmp/droidloom-74/host-bins/SHA256SUMS sha=f2478cdedc46a2c19e7817a2033153927ca06cbf31e83c115bf5fea97534751d size=248
+[lock] acquired（1 pid=2275281）
+put: /tmp/droidloom-74/cell-spec-arm64.json sha=2d0c634a2c3a6f903838298b354c1f2fdecd7dfb32ffeddd44ed30b62d4d72c7 size=8264
+[lock] acquired（1 pid=2275333）
+put: /tmp/droidloom-74/droidloom-74-upgrade.sh sha=4b490cbfbff794ed103420690033f5f704f636dc8164ab2bfada32139b4422b0 size=54897
+[lock] acquired（1 pid=2275384）
+put: /tmp/droidloom-74/droidloom-cell-override.sh sha=4112c0436f26ad50e298e0a6c0c268ecd266703a264bda8d28dc8656fa3bd654 size=23178
+
+===== 2. 设备侧解包 + 逐件核 sha (2026-12-28T05:34:49Z) =====
+[lock] acquired（1 pid=2275441）
+9614d2068ccdf0c51a72104e4502d62cca35d5f2a8788f9a7713e52a6eb00c06  droidloom-runtime-0.1.0-74-aarch64.pkg.tar.zst
+86ffe60a89088e2bc72d98cb262ae0b1ea780ed703089603ac0ea366ecfa398d  droidloom-image-0.1.0-74-aarch64.pkg.tar.zst
+--- unpacked ---
+"release": 74
+droidloom-applications
+droidloom-audio
+droidloomctl
+droidloomd
+droidloom-devices
+droidloom-doctor
+droidloom-gpu-server
+droidloom-supervisor
+droidloom-wayland
+-rw-r--r-- 1 root root 778 12月26日 02:59 /tmp/droidloom-74/runtime/usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy
+-rw-r--r-- 1 root root 152 12月26日 02:59 /tmp/droidloom-74/runtime/usr/share/denial/widget-providers/droidloom/provider.json
+总计 0
+drwxr-xr-x 2 root root 180 12月26日 02:59 bin
+drwxr-xr-x 6 root root 180 12月26日 02:59 compat
+drwxr-xr-x 2 root root 100 12月26日 02:59 egl
+drwxr-xr-x 3 root root  60 12月26日 02:59 etc
+-rw-r--r-- 1 root root 76345344 12月26日 02:59 /tmp/droidloom-74/image/usr/lib/droidloom/images/images/vendor.raw.img
+--- host-bins sha (device) ---
+droidloomd: 成功
+droidloom-supervisor: 成功
+droidloom-wayland: 成功
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  droidloom-wayland
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  droidloom-supervisor
+--- helper ---
+-rwxr-xr-x 1 root root 1623736 12月26日 02:59 /tmp/droidloom-74/runtime/usr/lib/droidloom/droidloom-package-helper
+0

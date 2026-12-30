@@ -1,0 +1,47 @@
+# 本地补丁 0002/0003 对 v0.1.0-74 的重放 + 构建 + 校验（隔离副本 /tmp，零设备）
+# 补丁原件（未改）：droidloom/local-patches/patches/droidloom-67/0002-*.patch、0003-*.patch
+# 树：/tmp/droidloom-74-build = 上游 release droidloom-source-0.1.0-74.tar.gz 解出（sha 见 upstream-verify.txt）
+
+## 1) 重放（在**非 git 仓**目录里 git apply；注意：若 cwd 在 y700-elden git 仓内（out/…），
+##     git apply 会打印「跳过补丁 …」并 rc=0 而**什么都不改**（本轮实测踩到；t-21374d 那条 preflight 树里带 .git 所以没踩）。
+##     ⇒ 派生 74 预检/脚本时，预检树要 `git init` 或放到仓外 /tmp。）
+cd /tmp/droidloom-74-build
+git apply --check droidloom/local-patches/patches/droidloom-67/0002-*.patch   -> rc=0
+git apply --check droidloom/local-patches/patches/droidloom-67/0003-*.patch   -> rc=0（hunk 偏移 88/139/139/139 行）
+git apply 0002-*.patch && git apply 0003-*.patch                               -> rc=0 / rc=0
+diff -rq /home/xuqianhui/y700-elden/out/droidloom-74-preflight/src /tmp/droidloom-74-build
+  -> 仅 graphics/droidloom-wayland/src/{main.rs,text_input.rs} 两件不同
+diff 与 t-21374d 那条 preflight 树（out/droidloom-follow-20261228/preflight-74/src）：
+  text_input.rs 逐字节相同；main.rs 逐字节相同（两轮独立重放结果一致）
+改动量（本轮 `diff -u | grep -c` 实测）：
+  graphics/droidloom-wayland/src/main.rs       +10 / −3（key_target() 1 函数 + 3 处 `self.focused` → `self.key_target()`）
+  graphics/droidloom-wayland/src/text_input.rs +62 / −2（held 字段 + break ①② + 0002 自带单测）
+  t-21374d 那条 preflight 的 `git diff --stat` 口径：main.rs 14 行、text_input.rs 65 行（含上下文合并计数，两者一致）
+
+## 2) 交叉构建（aarch64）
+工具链：/tmp/droidloom-74-build/rust-toolchain.toml 钉 1.93.0；本轮 `rustup target add aarch64-unknown-linux-gnu --toolchain 1.93.0`
+  （未装前直接 cargo build 会 E0463 can't find crate for `core`；RUSTUP_TOOLCHAIN=stable(1.100.1) 也能编过，本轮两份都跑过）
+env：ELDEN_AARCH64_SYSROOT=<repo>/device/out/sysroot-trixie-arm64、PKG_CONFIG_ALLOW_CROSS=1、
+     PKG_CONFIG_LIBDIR=$SYSROOT/usr/lib/aarch64-linux-gnu/pkgconfig:$SYSROOT/usr/share/pkgconfig、
+     CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=<repo>/kernel/cache/build/tools/aarch64-cc-sysroot.sh、
+     CC_aarch64_unknown_linux_gnu=同上、RUSTFLAGS="-L $SYSROOT/usr/lib/aarch64-linux-gnu"
+cmd：cargo build --release --locked --target aarch64-unknown-linux-gnu -p droidloom-supervisor -p droidloom-wayland
+rc=0，20.63 s（日志 build-74-aarch64.log）
+
+## 3) 产物（device/out/droidloom-74/runtime-bins/；SHA256SUMS + ARCH.txt 同目录）
+droidloomd            6 388 856 B  GLIBC_2.39  sha256 e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c
+droidloom-wayland    10 552 888 B  GLIBC_2.39  sha256 0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b
+droidloom-supervisor  3 242 400 B  GLIBC_2.39  sha256 9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc
+（未 strip；上游官方 74 件未 strip 也同形 —— 体积差来自工具链/sysroot 差异，不是功能差）
+
+## 4) 补丁在产物的 A/B 可指认（同一 1.93.0 + 同一 env，未打补丁的原始 v0.1.0-74 树）
+                   打补丁 74                                      原始 74
+TextInput::update  0x3e2e44  size 0xb98                          0x43a808  size 0xb74
+TextInput::disconnect 0x3dff98  size 0xf0                        0x437960  size 0xec
+key_target / press_key / repeat_key / release_key 内联，无独立符号（与 r128 同读数）
+⇒ 0002 进产物（update 0xb74→0xb98，与 67 打补丁件 0xb98 同）；0003 进产物（只改键盘 handler 的 3 个调用点）
+
+## 5) 单测（宿主 x86_64，`cargo test --locked -p droidloom-wayland --bin droidloom-wayland`，日志 test-74-wayland.log）
+text_input::tests：10 passed / 0 failed（含 0002 自带 t38_withholds_disable_while_entered_and_holds_state ... ok）
+全量 droidloom-wayland bin tests：136 passed / 0 failed / 2 ignored（ignored 属上游自带）
+未跑：cargo clippy；droidloom-supervisor 的 tests（避免触碰 mount/特权类用例）；任何设备侧命令

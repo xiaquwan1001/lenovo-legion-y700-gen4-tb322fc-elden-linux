@@ -1,0 +1,172 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3172188）
+put: /tmp/droidloom-74-review/recon3.sh sha=b51bc3429f6e7fadfb999385c1edb05e57381d14833e685df9a26180a2a4714a size=2118
+[lock] acquired（1 pid=3172187）
+== droidloomctl help ==
+Fail-closed Android cell lifecycle transaction
+
+Usage: droidloomctl [OPTIONS] <COMMAND>
+
+Commands:
+  install       Install a standalone APK, updating an existing app while retaining its data. Starts Droidloom first when it is stopped
+  backup        Write Android's whole storage to FILE, or to standard output for -. Android stops while it runs and starts again after
+  restore       Replace Android's storage with a backup from FILE, or from standard input for -. Needs root. The replaced storage stays on disk beside it
+  reset-data    Start Android over on new, empty storage. The current storage is renamed beside it, not deleted. Google apps come with the new storage when droidloom-gapps is installed. Asks for administrator rights
+  update        Update a source installation
+  start         Start Droidloom, including Android, native windows, and the app catalog
+  stop          Stop Droidloom and release its runtime resources
+  restart       Restart the complete Droidloom runtime
+  status        Report whether the cell is running
+  wait          Wait for Android boot, showing progress and a deadline without restarting it
+  logs          Show recent Android logs, optionally filtered by an installed app's UID
+  crashes       Show the global crash buffer and recorded exits for an optional package
+  launch        Launch one Android application, starting Droidloom first when it is stopped
+  applications  List Android applications exported to the native launcher
+  dpi           Persist Android's density per unit of output scale, for its display and every window, warming the runtime if needed
+  gpu           List the host's GPUs, or choose the one Android renders on. An NVIDIA GPU renders through GPU forwarding, AMD and Intel natively
+  renderer      Show or choose how Android apps draw. Automatic picks Vulkan where the GPU meets its requirements; apps take a choice when they next start
+  google-id     Print the ID to register this Android with Google by, when the Play Store says the device is not certified, and how to do it
+  window-mode   Persist how size-less initial Wayland configures are resolved
+  help          Print this message or the help of the given subcommand(s)
+
+Options:
+      --socket <SOCKET>  Droidloom lifecycle socket [default: /run/droidloom/control.sock]
+      --json             Emit the complete machine-readable response
+  -h, --help             Print help
+== droidloom-devices help ==
+Host user's broker for Android's haptics, cameras, fingerprints, location and brightness
+
+Usage: droidloom-devices [OPTIONS]
+
+Options:
+      --haptics-socket <HAPTICS_SOCKET>
+          Haptics socket, when not started by its socket unit
+      --camera-socket <CAMERA_SOCKET>
+          Camera socket, when not started by its socket unit
+      --fingerprint-socket <FINGERPRINT_SOCKET>
+          Fingerprint socket, when not started by its socket unit
+      --credential-socket <CREDENTIAL_SOCKET>
+          Credential prompt socket, when not started by its socket unit
+      --location-socket <LOCATION_SOCKET>
+          Location socket, when not started by its socket unit
+      --brightness-socket <BRIGHTNESS_SOCKET>
+          Brightness socket, when not started by its socket unit
+      --haptics-uid <HAPTICS_UID>
+          Host-mapped UID of Android's vibrator service (system) [default: 1000]
+      --camera-uid <CAMERA_UID>
+          Host-mapped UID of Android's camera provider (cameraserver) [default: 1047]
+      --fingerprint-uid <FINGERPRINT_UID>
+          Host-mapped UID of Droidloom's authentication service (root) [default: 0]
+      --credential-uid <CREDENTIAL_UID>
+          UID of Droidloom's supervisor (root) [default: 0]
+      --location-uid <LOCATION_UID>
+          Host-mapped UID of Android's GNSS service (gps) [default: 1021]
+      --brightness-uid <BRIGHTNESS_UID>
+          Host-mapped UID of system_server, which hands SystemUI the brightness socket [default: 1000]
+  -h, --help
+== portal Camera prop via --address ==
+Failed to create bus message: Invalid argument
+== portal desktop tree camera ==
+Failed to introspect object / of service org.freedesktop.portal.Desktop: Transport endpoint is not connected
+No objects discovered.
+== portal backend gtk introspect interface names ==
+Failed to introspect object / of service org.freedesktop.impl.portal.desktop.gtk: Transport endpoint is not connected
+No objects discovered.
+Failed to introspect object /org/freedesktop/impl/portal/Camera of service org.freedesktop.impl.portal.desktop.gtk: Transport endpoint is not connected
+== portal backend phosh tree ==
+Failed to introspect object / of service org.freedesktop.impl.portal.desktop.phosh: Transport endpoint is not connected
+No objects discovered.
+== portal backend wlr tree ==
+Failed to introspect object / of service org.freedesktop.impl.portal.desktop.wlr: Transport endpoint is not connected
+No objects discovered.
+== portal backend phrosh tree ==
+Failed to introspect object / of service org.freedesktop.impl.portal.desktop.phrosh: Transport endpoint is not connected
+No objects discovered.
+== portal user journal camera ==
+12月 27 14:18:46 elden systemd[1347]: Starting xdg-desktop-portal.service - Portal service...
+12月 27 14:18:46 elden systemd[1347]: Started xdg-desktop-portal.service - Portal service.
+== portal journal camera grep ==
+12月 27 17:17:58 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:17:58 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:18:06 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:18:06 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:18:14 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:18:14 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:18:50 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:18:50 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:19:05 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:19:05 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:19:29 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:19:29 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:19:56 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:19:56 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:20:04 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:20:04 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:20:13 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:20:13 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+12月 27 17:20:30 elden xdg-desktop-portal-gtk[2764]: impl_GetActions: assertion 'ATK_IS_ACTION (user_data)' failed
+12月 27 17:20:30 elden xdg-desktop-portal-gtk[2764]: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+== droidloom devices journal camera ==
+12月 28 13:35:12 elden droidloom-devices[2207257]: droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+12月 28 13:35:13 elden droidloom-devices[2207257]: droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+12月 28 14:52:33 elden systemd[1347]: Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+12月 28 14:52:33 elden systemd[1347]: Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:52:34 elden systemd[1347]: Closed droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:52:35 elden systemd[1347]: Listening on droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:52:37 elden systemd[1347]: Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:52:37 elden droidloom-devices[2340817]: droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+12月 28 14:52:38 elden droidloom-devices[2340817]: droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+12月 28 14:52:53 elden systemd[1347]: Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+12月 28 14:52:53 elden systemd[1347]: Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:52:54 elden systemd[1347]: Closed droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:52:55 elden systemd[1347]: Listening on droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:52:57 elden systemd[1347]: Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:52:57 elden droidloom-devices[2345221]: droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+12月 28 14:52:58 elden droidloom-devices[2345221]: droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+12月 28 14:53:14 elden systemd[1347]: Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+12月 28 14:53:14 elden systemd[1347]: Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:53:14 elden systemd[1347]: Closed droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:53:15 elden systemd[1347]: Listening on droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:53:17 elden systemd[1347]: Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:53:17 elden droidloom-devices[2349732]: droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+12月 28 14:53:18 elden droidloom-devices[2349732]: droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+12月 28 14:53:34 elden systemd[1347]: Stopping droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker...
+12月 28 14:53:34 elden systemd[1347]: Stopped droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:53:34 elden systemd[1347]: Closed droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:53:36 elden systemd[1347]: Listening on droidloom-devices.socket - Droidloom private Android haptics, camera, fingerprint, credential, location and brightness endpoints.
+12月 28 14:53:37 elden systemd[1347]: Started droidloom-devices.service - Droidloom host haptics, camera, fingerprint, location and brightness broker.
+12月 28 14:53:37 elden droidloom-devices[2354264]: droidloom-devices: no vibrator from hapticd: org.freedesktop.DBus.Error.ServiceUnknown: The name org.hapticd was not provided by any .service files
+12月 28 14:53:38 elden droidloom-devices[2354264]: droidloom-devices: no fingerprint reader from fprintd: org.freedesktop.DBus.Error.ServiceUnknown: The name net.reactivated.Fprint was not provided by any .service files
+== pw-cat proc detail ==
+1610761    1803 一 12月 28 07:15:32 2026 xuqianh+ pw-cat --playback --raw --format f32 --rate 48000 --channels 2 -
+== who is playing ==
+Sink Input #125
+	Driver: PipeWire
+	Owner Module: n/a
+	Client: 124
+	Sink: 51
+	Sample Specification: float32le 2ch 48000Hz
+	Channel Map: front-left,front-right
+	Format: pcm, format.sample_format = "\"float32le\""  format.rate = "48000"  format.channels = "2"  format.channel_map = "\"front-left,front-right\""
+	Corked: no
+	Mute: no
+	Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+	        balance 0.00
+	Buffer Latency: 0 usec
+	Sink Latency: 0 usec
+	Resample method: PipeWire
+	Properties:
+		application.name = "pw-cat"
+		node.name = "pw-cat"
+		node.rate = "1/48000"
+		node.latency = "4800/48000"
+		media.type = "Audio"
+		media.category = "Playback"
+		media.role = "music"
+		media.filename = "-"
+		media.name = "-"
+		stream.is-live = "true"
+		node.want-driver = "true"
+		node.autoconnect = "true"
+		node.loop.class = "main"
+		node.async = "true"

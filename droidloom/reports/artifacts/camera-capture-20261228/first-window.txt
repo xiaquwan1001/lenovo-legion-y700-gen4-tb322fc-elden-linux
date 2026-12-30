@@ -1,0 +1,12 @@
+/proc/3154740/exe: 成功
+utc=2026-12-28T15:05:30Z broker_sha=4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e api=37
+round=1 LzysmmXF_1_Back lens=Back updates=3 FAIL paused
+LzysmmXF_1_Back lens=Back updates=0 FAIL paused
+/proc/3154740/exe: 成功
+package_absent=yes android_home=yes active_clients=0 same_broker=yes dpms=Off
+temporary_files_removed=yes
+12-28 23:05:31.026   390   619 I wm_relaunch_resume_activity: [0,19652476,14,org.elden.webcamcheck/.Check,1180]
+12-28 23:05:31.057  2264  2264 I wm_on_paused_called: [19652476,org.elden.webcamcheck.Check,performPause,29]
+12-28 23:05:31.060  2264  2264 I wm_on_stop_called: [19652476,org.elden.webcamcheck.Check,handleRelaunchActivity,0]
+12-28 23:05:31.068  2264  2264 I wm_on_paused_called: [19652476,org.elden.webcamcheck.Check,performPause,0]
+12-28 23:05:31.078  2264  2264 I wm_on_stop_called: [19652476,org.elden.webcamcheck.Check,LIFECYCLER_STOP_ACTIVITY,0]

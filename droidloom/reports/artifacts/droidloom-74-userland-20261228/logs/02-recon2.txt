@@ -1,0 +1,272 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3167637）
+put: /tmp/droidloom-74-review/recon2.sh sha=0695829cb3db22d74b4d79bc69a1d7b4a5999dca56adc22120d2948b3f2e1538 size=3684
+[lock] acquired（1 pid=3167636）
+== droidloom bins camera strings ==
+-- /usr/bin/droidloom-devices (3)
+#droidloom-devices: no webcams yet: 
+droidloom-devices: no webcams: 
+jWe just created this registryassertion failed: dest.push(t).is_ok()tag already takenObjectDatafailed to spawn threadwebcamsXDG_CONFIG_HOMEdroidloom/camera-v1.json.config/usr/share/dbus-1/system-services/org.braun.servicewebcams are turned off in Droidloomanother app took the camerano camera is presentframe too largeno camera is openno file for the photowebcam-sessionStateSatellitesUsedSatellitesTrackedAccuraciesSatellitesrecord for another endpoint
+== droidloom bins portal Camera strings ==
+-- /usr/bin/droidloom-applications (1)
+org.freedesktop.portal.SettingsSettingChanged/org/freedesktop/portal/desktoporg.freedesktop.portal.DesktopReadOneorg.freedesktop.appearancecolor-schemeaccent-colorsession bus closedinternal error: entered unreachable codeno replyAddMatchProtocolmsg_typebody_lenNoMemoryNoServerTimedOut<locked>poisoned
+-- /usr/bin/droidloom-audio (2)
+_ZN4core3ptr77drop_in_place$LT$alloc..vec..Vec$LT$droidloom_device_protocol..Camera$GT$$GT$17hb8e56ebe2ccab04fE
+_ZN4core3ptr54drop_in_place$LT$droidloom_device_protocol..Camera$GT$17h0a3aad504a761cadE
+-- /usr/bin/droidloom-devices (13)
+the Camera portal refused: 
+no Camera portal: 
+^org.freedesktop.portal.Desktoporg.freedesktop.DBus.Properties/org/freedesktop/portal/desktopGetorg.freedesktop.portal.CameraIsCameraPresentorg.freedesktop.portal.Requesthandle_tokenAccessCamerathe Camera portal did not answerproperties cache not initializedWrong user_data value for objectPrint help for the subcommand(s)Formatting argument out of rangeProgressive DCT,Huffman Encodingassertion failed: new_cap >= lenassertion failed: idx < CAPACITYframe identifier space exhausted
+RefCell already mutably borrowedOpenPipeWireRemotecamera access was not grantedorg.dmail/org/dmailorg.dmail.Location1Startsystem bus connection endedStopNoneSomeWiredatacodetype
+Nf@y%mfuture polled after completionorg.freedesktop.login1org.freedesktop.DBus.Properties/org/freedesktop/login1/user/selfGetorg.freedesktop.login1.UserDisplayorg.freedesktop.login1.SessionbacklightSetBrightnessfacingidwidthheightorg.braunorg.braun.Camera1/org/braunConnectinvalid broker UID mapping/proc/self/uid_mapfailed to spawn threadno device socket to servedevices must run as the host useraccept thread panickedsocket needs a parentdevice socket parent must be user-owned and mode 0700
+record for the other endpointorg.hapticdorg.hapticd.Haptics1/org/hapticd/HapticsPlayPatternCancelListDevicesDefaultDeviceCamerasLISTEN_PIDLISTEN_FDSdevices needs one to six activation socketsactivation socket is not a device endpointa formatting trait implementation returned an error when the underlying stream did notdescription() is deprecated; use DisplaydestinationinterfaceAsyncsourceioIoInvalidPathNotSeqPacketInvalidInitSocketDescriptorLimitactualmaximumDescriptorMismatchTruncatedShortSendPeerClosedInvalidArgumentshaptics_socketcamera_socketfingerprint_socketcredential_socketlocation_socketbrightness_sockethaptics_uidcamera_uidfingerprint_uidcredential_uidlocation_uidbrightness_uidHAPTICS_SOCKETHaptics socket, when not started by its socket unithaptics-socketCAMERA_SOCKETCamera socket, when not started by its socket unitcamera-socketFINGERPRINT_SOCKETFingerprint socket, when not started by its socket unitfingerprint-socketCREDENTIAL_SOCKETCredential prompt socket, when not started by its socket unitcredential-socketLOCATION_SOCKETLocation socket, when not started by its socket unitlocation-socketBRIGHTNESS_SOCKETBrightness socket, when not started by its socket unitbrightness-socketHAPTICS_UIDHost-mapped UID of Android's vibrator service (system)haptics-uidCAMERA_UIDHost-mapped UID of Android's camera provider (cameraserver)camera-uidFINGERPRINT_UIDHost-mapped UID of Droidloom's authentication service (root)fingerprint-uidCREDENTIAL_UIDUID of Droidloom's supervisor (root)credential-uidLOCATION_UIDHost-mapped UID of Android's GNSS service (gps)location-uidBRIGHTNESS_UIDHost-mapped UID of system_server, which hands SystemUI the brightness socketbrightness-uidHost user's broker for Android's haptics, cameras, fingerprints, location and brightnessdroidloom-devicesthe following required argument was not provided: haptics_uidthe following required argument was not provided: camera_uidthe following required argument was not provided: fingerprint_uidthe following required argument was not provided: credential_uidthe following required argument was not provided: location_uidthe following required argument was not provided: brightness_uidlock poisonedPropertyStream with no corresponding property
+Camera
+_ZN4core3ptr105drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$droidloom_device_protocol..Camera$GT$$GT$$GT$17he3fd2821f1222b35E
+_ZN4core3ptr77drop_in_place$LT$alloc..vec..Vec$LT$droidloom_device_protocol..Camera$GT$$GT$17hb744aa7757da4620E
+_ZN4core3ptr77drop_in_place$LT$alloc..vec..Vec$LT$droidloom_device_protocol..Camera$GT$$GT$17hb8e56ebe2ccab04fE
+_ZN4core3ptr54drop_in_place$LT$droidloom_device_protocol..Camera$GT$17h0a3aad504a761cadE
+_ZN4core3ptr77drop_in_place$LT$alloc..vec..Vec$LT$droidloom_device_protocol..Camera$GT$$GT$17hb744aa7757da4620E.llvm.16408417791663688666
+-- /usr/bin/droidloom-wayland (2)
+tokenmessageidorg.unifiedpush.Distributor.phonewavehelloabinew_endpointregister_failedreasonpayload_hexunregisteredinternally tagged enum GuestFramepush endpoint is not a socketdroidloom-pushdroidloom-linknot a web addresslinks endpoint is not a socketdroidloom-linkshttpsorg.freedesktop.portal.Desktoporg.freedesktop.portal.OpenURI/org/freedesktop/portal/desktopOpenURI
+Qoverflow in Duration::newinternal error: entered unreachable codegsettingsgettitlebar-fontsans-serifassertion failed: edge.height == self.height - 1assertion failed: src.len() == dst.len()assertion failed: edge.height == self.node.height - 1dbus-send--reply-timeout=100--print-reply=literal--dest=org.freedesktop.portal.Desktop/org/freedesktop/portal/desktoporg.freedesktop.portal.Settings.Readstring:org.freedesktop.appearancestring:color-schemeXDG Settings Portal did not return response in time: timeout: 100ms, key: color-schemesctk_adwaita::configstring:org.gnome.desktop.wm.preferencesstring:button-layout
+-- /usr/bin/droidloomd (2)
+_ZN4core3ptr77drop_in_place$LT$alloc..vec..Vec$LT$droidloom_device_protocol..Camera$GT$$GT$17hb8e56ebe2ccab04fE
+_ZN4core3ptr54drop_in_place$LT$droidloom_device_protocol..Camera$GT$17h0a3aad504a761cadE
+== portal config files ==
+--- /usr/share/xdg-desktop-portal/portals/gnome-keyring.portal
+[portal]
+DBusName=org.freedesktop.secrets
+Interfaces=org.freedesktop.impl.portal.Secret
+UseIn=gnome
+--- /usr/share/xdg-desktop-portal/portals/gtk.portal
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.gtk
+Interfaces=org.freedesktop.impl.portal.FileChooser;org.freedesktop.impl.portal.AppChooser;org.freedesktop.impl.portal.Print;org.freedesktop.impl.portal.Notification;org.freedesktop.impl.portal.Inhibit;org.freedesktop.impl.portal.Access;org.freedesktop.impl.portal.Account;org.freedesktop.impl.portal.Email;org.freedesktop.impl.portal.DynamicLauncher;org.freedesktop.impl.portal.Lockdown;org.freedesktop.impl.portal.Settings;
+UseIn=gnome
+--- /usr/share/xdg-desktop-portal/portals/phosh-shell.portal
+[portal]
+DBusName=mobi.phosh.Shell.Portal
+Interfaces=org.freedesktop.impl.portal.Access
+UseIn=phosh
+--- /usr/share/xdg-desktop-portal/portals/phosh.portal
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.phosh
+Interfaces=org.freedesktop.impl.portal.Notification;org.freedesktop.impl.portal.Settings;
+UseIn=phosh
+--- /usr/share/xdg-desktop-portal/portals/phrosh.portal
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.phrosh
+Interfaces=org.freedesktop.impl.portal.Account;org.freedesktop.impl.portal.AppChooser;org.freedesktop.impl.portal.FileChooser;org.freedesktop.impl.portal.Wallpaper;
+UseIn=phosh
+--- /usr/share/xdg-desktop-portal/portals/wlr.portal
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.wlr
+Interfaces=org.freedesktop.impl.portal.Screenshot;org.freedesktop.impl.portal.ScreenCast;
+UseIn=wlroots;sway;Wayfire;river;phosh;Hyprland;
+--- /usr/share/xdg-desktop-portal/gnome-portals.conf
+[preferred]
+default=gnome;gtk;
+org.freedesktop.impl.portal.Secret=oo7-portal;gnome-keyring;
+--- /usr/share/xdg-desktop-portal/phosh-portals.conf
+[preferred]
+default=phrosh;phosh;gtk;
+org.freedesktop.impl.portal.Access=phosh-shell;
+org.freedesktop.impl.portal.Background=none;
+org.freedesktop.impl.portal.Clipboard=none;
+org.freedesktop.impl.portal.GlobalShortcuts=none;
+org.freedesktop.impl.portal.InputCapture=none;
+org.freedesktop.impl.portal.RemoteDesktop=none;
+org.freedesktop.impl.portal.ScreenCast=wlr;
+org.freedesktop.impl.portal.Screenshot=gtk;wlr;
+org.freedesktop.impl.portal.Secret=gnome-keyring;
+org.freedesktop.impl.portal.Usb=none;
+== dpkg -l portal ==
+ii  xdg-desktop-portal                         1.22.1+ds-1                           arm64    desktop integration portal for Flatpak and Snap
+un  xdg-desktop-portal-backend                 <无>                                  <无>     (无描述)
+un  xdg-desktop-portal-gnome                   <无>                                  <无>     (无描述)
+ii  xdg-desktop-portal-gtk                     1.15.3-2+b1                           arm64    GTK+/GNOME portal backend for xdg-desktop-portal
+ii  xdg-desktop-portal-phosh                   0.59.0-1                              arm64    Phosh portal backend for xdg-desktop-portal
+ii  xdg-desktop-portal-wlr                     0.9.0-1                               arm64    xdg-desktop-portal backend for wlroots
+== portal desktop bus names ==
+mobi.phosh.Shell.Portal                         1734 phosh           xuqianhui1001 :1.23         user@1001.service  -       -
+org.freedesktop.impl.portal.PermissionStore     2672 xdg-permission- xuqianhui1001 :1.74         user@1001.service  -       -
+org.freedesktop.impl.portal.Secret                 - -               -             (activatable) -                  -       -
+org.freedesktop.impl.portal.desktop.gtk         2764 xdg-desktop-por xuqianhui1001 :1.76         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.phosh       3626 xdg-desktop-por xuqianhui1001 :1.82         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.phrosh      3695 xdg-desktop-por xuqianhui1001 :1.84         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.wlr         3784 xdg-desktop-por xuqianhui1001 :1.86         user@1001.service  -       -
+org.freedesktop.portal.Desktop                  2601 xdg-desktop-por xuqianhui1001 :1.73         user@1001.service  -       -
+org.freedesktop.portal.Documents                2709 xdg-document-po xuqianhui1001 :1.75         user@1001.service  -       -
+org.freedesktop.portal.Fcitx                    1725 fcitx5          xuqianhui1001 :1.25         user@1001.service  -       -
+org.freedesktop.portal.Flatpak                     - -               -             (activatable) -                  -       -
+org.freedesktop.portal.IBus                     1725 fcitx5          xuqianhui1001 :1.28         user@1001.service  -       -
+== portal introspection Camera ==
+org.freedesktop.DBus.Introspectable        interface -                 -                                                                                                    -
+org.freedesktop.DBus.Peer                  interface -                 -                                                                                                    -
+org.freedesktop.DBus.Properties            interface -                 -                                                                                                    -
+org.freedesktop.host.portal.Registry       interface -                 -                                                                                                    -
+org.freedesktop.portal.Account             interface -                 -                                                                                                    -
+org.freedesktop.portal.Camera              interface -                 -                                                                                                    -
+.AccessCamera                              method    a{sv}             o                                                                                                    -
+.IsCameraPresent                           property  b                 true                                                                                                 emits-change
+org.freedesktop.portal.DynamicLauncher     interface -                 -                                                                                                    -
+org.freedesktop.portal.Email               interface -                 -                                                                                                    -
+org.freedesktop.portal.FileChooser         interface -                 -                                                                                                    -
+org.freedesktop.portal.GameMode            interface -                 -                                                                                                    -
+org.freedesktop.portal.Inhibit             interface -                 -                                                                                                    -
+org.freedesktop.portal.Location            interface -                 -                                                                                                    -
+org.freedesktop.portal.MemoryMonitor       interface -                 -                                                                                                    -
+org.freedesktop.portal.NetworkMonitor      interface -                 -                                                                                                    -
+org.freedesktop.portal.Notification        interface -                 -                                                                                                    -
+org.freedesktop.portal.OpenURI             interface -                 -                                                                                                    -
+org.freedesktop.portal.PowerProfileMonitor interface -                 -                                                                                                    -
+org.freedesktop.portal.Print               interface -                 -                                                                                                    -
+org.freedesktop.portal.ProxyResolver       interface -                 -                                                                                                    -
+org.freedesktop.portal.Realtime            interface -                 -                                                                                                    -
+org.freedesktop.portal.ScreenCast          interface -                 -                                                                                                    -
+org.freedesktop.portal.Screenshot          interface -                 -                                                                                                    -
+org.freedesktop.portal.Secret              interface -                 -                                                                                                    -
+org.freedesktop.portal.Settings            interface -                 -                                                                                                    -
+org.freedesktop.portal.Trash               interface -                 -                                                                                                    -
+org.freedesktop.portal.Wallpaper           interface -                 -                                                                                                    -
+== portal backend names ==
+org.freedesktop.impl.portal.PermissionStore     2672 xdg-permission- xuqianhui1001 :1.74         user@1001.service  -       -
+org.freedesktop.impl.portal.Secret                 - -               -             (activatable) -                  -       -
+org.freedesktop.impl.portal.desktop.gtk         2764 xdg-desktop-por xuqianhui1001 :1.76         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.phosh       3626 xdg-desktop-por xuqianhui1001 :1.82         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.phrosh      3695 xdg-desktop-por xuqianhui1001 :1.84         user@1001.service  -       -
+org.freedesktop.impl.portal.desktop.wlr         3784 xdg-desktop-por xuqianhui1001 :1.86         user@1001.service  -       -
+== portal-wlr Camera impl ==
+== portal systemd user units ==
+● xdg-desktop-portal.service - Portal service
+     Loaded: loaded (/usr/lib/systemd/user/xdg-desktop-portal.service; static)
+     Active: active (running) since Sun 2026-12-27 14:18:46 CST; 1 day 3h ago
+ Invocation: 244a580180ce4e3b8ed40f949d3cb2f9
+   Main PID: 2601 (xdg-desktop-por)
+      Tasks: 5 (limit: 16943)
+     Memory: 20.9M (peak: 22.1M)
+        CPU: 146ms
+     CGroup: /user.slice/user-1001.slice/user@1001.service/session.slice/xdg-desktop-portal.service
+             └─2601 /usr/libexec/xdg-desktop-portal
+
+12月 27 14:18:46 elden systemd[1347]: Starting xdg-desktop-portal.service - Portal service...
+12月 27 14:18:46 elden systemd[1347]: Started xdg-desktop-portal.service - Portal service.
+== camera stub service ==
+active
+enabled
+== org.braun dbus service paths ==
+ls: 无法访问 '/usr/share/dbus-1/system-services/org.braun.service': 没有那个文件或目录
+-rw-r--r-- 1 root root 1206 12月20日 14:35 /etc/dbus-1/system.d/org.braun.conf
+== v4l2 camera devices ==
+crw-rw----+ 1 root video 81,  0 12月27日 14:18 /dev/video0
+crw-rw----+ 1 root video 81,  1 12月27日 14:18 /dev/video1
+crw-rw----+ 1 root video 81, 10 12月27日 14:18 /dev/video10
+crw-rw----+ 1 root video 81, 11 12月27日 14:18 /dev/video11
+crw-rw----+ 1 root video 81, 12 12月27日 14:18 /dev/video12
+crw-rw----+ 1 root video 81, 13 12月27日 14:18 /dev/video13
+crw-rw----+ 1 root video 81, 14 12月27日 14:18 /dev/video14
+crw-rw----+ 1 root video 81, 15 12月27日 14:18 /dev/video15
+crw-rw----+ 1 root video 81, 16 12月27日 14:18 /dev/video16
+crw-rw----+ 1 root video 81, 49 12月27日 14:18 /dev/video17
+crw-rw----+ 1 root video 81, 50 12月27日 14:18 /dev/video18
+crw-rw----+ 1 root video 81,  2 12月27日 14:18 /dev/video2
+crw-rw----+ 1 root video 81,  3 12月27日 14:18 /dev/video3
+crw-rw----+ 1 root video 81,  4 12月27日 14:18 /dev/video4
+crw-rw----+ 1 root video 81,  5 12月27日 14:18 /dev/video5
+crw-rw----+ 1 root video 81,  6 12月27日 14:18 /dev/video6
+crw-rw----+ 1 root video 81,  7 12月27日 14:18 /dev/video7
+crw-rw----+ 1 root video 81,  8 12月27日 14:18 /dev/video8
+crw-rw----+ 1 root video 81,  9 12月27日 14:18 /dev/video9
+== portal desktop Camera property ==
+Failed to create bus message: Invalid argument
+== audio wpctl sink ids ==
+        77. CallAudio                           [1.6.12, xuqianhui1001@elden, pid:1793]
+        78. wpctl                               [1.6.12, xuqianhui1001@elden, pid:2654730]
+        84. Phone Shell 音量控制            [1.6.12, xuqianhui1001@elden, pid:1734]
+        89. phosh                               [1.6.12, xuqianhui1001@elden, pid:1734]
+        90. GNOME Volume Control Media Keys     [1.6.12, xuqianhui1001@elden, pid:2348]
+        91. xdg-desktop-portal                  [1.6.12, xuqianhui1001@elden, pid:2601]
+        92. xdg-desktop-portal-wlr              [1.6.12, xuqianhui1001@elden, pid:3784]
+        93. feedbackd                           [1.6.12, xuqianhui1001@elden, pid:1784]
+        94. Droidloom volume                    [1.6.12, xuqianhui1001@elden, pid:2354972]
+        95. libcanberra                         [1.6.12, xuqianhui1001@elden, pid:2350]
+        96. pw-cat                              [1.6.12, xuqianhui1001@elden, pid:1610761]
+
+Audio
+ ├─ Devices:
+ │      49. 内置音频                        [alsa]
+ │  
+ ├─ Sinks:
+ │  *   50. 内置音频 Speaker playback       [vol: 0.36]
+ │  
+ ├─ Sources:
+ │  *   51. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+       100. pw-cat                                                      
+             98. output_FR       > Speaker playback:playback_FR	[active]
+             99. output_FL       > Speaker playback:playback_FL	[active]
+
+Video
+== audio pw-record target lookup ==
+        "node.name": "Dummy-Driver",
+        "node.name": "Freewheel-Driver",
+        "media.class": "Audio/Device",
+        "media.class": "Audio/Sink",
+        "node.description": "内置音频 Speaker playback",
+        "node.name": "alsa_output.platform-sound.HiFi__Speaker__sink",
+        "media.class": "Audio/Source",
+        "node.description": "内置音频 Internal analog microphone (WCD939x AMIC1)",
+        "node.name": "alsa_input.platform-sound.HiFi__Mic__source",
+        "media.class": "Midi/Bridge",
+        "node.description": "BLE MIDI 1",
+        "node.name": "bluez_midi.server",
+        "node.id": 35,
+        "node.id": 35,
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "media.class": "Video/Device",
+        "node.id": 50,
+        "node.id": 50,
+        "node.id": 50,
+        "node.id": 50,
+        "node.id": 51,
+        "node.id": 51,
+        "media.class": "Video/Source",
+        "node.description": "内置后摄像头",
+        "node.name": "libcamera_input._base_soc_0_cci_ac7b000_i2c-bus_0_camera_56",
+        "node.id": 85,
+        "media.class": "Video/Source",
+        "node.description": "内置前摄像头",
+        "node.name": "libcamera_input._base_soc_0_cci_ac7c000_i2c-bus_0_camera_31",
+        "node.id": 87,
+        "media.class": "Stream/Output/Audio",
+        "node.name": "pw-cat",
+        "node.id": 100,
+        "node.id": 100,
+== audio current pw-cat pid 1610761 ==
+    PID USER     COMMAND
+1610761 xuqianh+ pw-cat --playback --raw --format f32 --rate 48000 --channels 2 -
+== audio vol state ==
+E 18:03:47.382050             mod.rt ../src/modules/module-rt.c:295:pw_rtkit_bus_get: Failed to connect to session bus: Failed to connect to socket /run/user/0/bus: 权限不够
+Volume: 0.36

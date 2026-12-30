@@ -1,0 +1,8 @@
+location back modes 192 keys ['colorMatrix', 'colorPrimaries', 'colorRange', 'format', 'mediaSubtype', 'mediaType', 'size', 'transferFunction']
+subtypes ['raw'] formats ['BGRA', 'BGRx', 'RGBA', 'RGBx']
+size 192 framerate 0 modifier 0
+example {'mediaType': 'video', 'mediaSubtype': 'raw', 'format': 'RGBA', 'size': {'width': 640, 'height': 480}, 'colorRange': '0-255', 'colorMatrix': 'rgb', 'transferFunction': 'srgb', 'colorPrimaries': 'bt709'}
+location front modes 172 keys ['colorMatrix', 'colorPrimaries', 'colorRange', 'format', 'mediaSubtype', 'mediaType', 'size', 'transferFunction']
+subtypes ['raw'] formats ['BGRA', 'BGRx', 'RGBA', 'RGBx']
+size 172 framerate 0 modifier 0
+example {'mediaType': 'video', 'mediaSubtype': 'raw', 'format': 'RGBA', 'size': {'width': 640, 'height': 480}, 'colorRange': '0-255', 'colorMatrix': 'rgb', 'transferFunction': 'srgb', 'colorPrimaries': 'bt709'}

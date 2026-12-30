@@ -1,0 +1,2 @@
+da666d35cd6643cdd9da52c15474d89d721d5dc26fd2ccf1d51edd87df6903b5  device/out/portal-camera-e2e-20261228/Image
+48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8  device/out/initramfs-slim.cpio.gz

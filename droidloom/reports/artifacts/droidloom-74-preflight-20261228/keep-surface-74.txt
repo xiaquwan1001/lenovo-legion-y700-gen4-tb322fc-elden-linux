@@ -1,0 +1,29 @@
+# keep 面四判据 @v0.1.0-74（本轮独立复跑，裸镜像 out/droidloom-follow-20261228/upstream.git；[实测]）
+
+## 1) 0002 的 keep 面：`held` 形态（issue #65 / T110 #8）
+git grep -n held v0.1.0-74 -- graphics/droidloom-wayland/src/text_input.rs   -> rc=1（0 命中）
+git log --oneline v0.1.0-67..v0.1.0-74 -- graphics/droidloom-wayland/src/text_input.rs -> 空（0 提交，rc=0）
+
+## 2) 0003 的 keep 面：`key_target` 键路由（issue #74 上游已拒 / T110 #9）
+git grep -n key_target v0.1.0-74                                            -> rc=1（0 命中）
+
+## 3) 0001/debian 打包判据（issue #106 / T110 #21）
+git ls-tree -r --name-only v0.1.0-74 -- packaging | grep -i debian           -> rc=1（0 命中）
+
+## 4) aarch64 base 仍 49（issue #112 by design）
+tar --zstd -xOf droidloom-image-0.1.0-74-aarch64.pkg.tar.zst .PKGINFO | grep -E 'pkgver|depend'
+  -> pkgver = 0.1.0-74
+  -> depend = droidloom-base=0.1.0-49      （67 同：depend = droidloom-base=0.1.0-49）
+
+## 5) 我方 0002/0003 的补丁面：67..74 中触及 main.rs 的 5 个提交（0003 hunk 偏移来源）
+f3dd861  widgets: implement :widgets host …            （main.rs +69/-1；非 keyboard 路由）
+c704e50  An app can keep running while its window …    （main.rs +70/-19；visibility 逻辑）
+7da5648  droidloom-wayland: say when a hidden window…  （main.rs +8/-1）
+a6fa730  Android windows appear on GNOME with NVIDIA…  （main.rs +35/-26；GNOME 无装饰窗）
+5cbda53  Pens reach Android as a stylus …              （main.rs +123/-16；tablet tool 事件）
+# 关键：`impl KeyboardHandler for App` 在 v0.1.0-74 仍只在 graphics/droidloom-wayland/src/main.rs 一处；
+#       67..74 没有任何提交在 keyboard handler 里新增/移动 `self.focused` 键路由（打补丁后全树 diff 只改 3 行 + 新增 key_target）。
+
+## 6) text_input.rs 的**文档契约**有改（旁注，不改变 keep 判词）
+docs/contracts/text-input-v1.md 67..74 有改（adbbd1e：framework 侧 onStartInput/onShowInputRequested 契约）
+# 落点是 Android 侧 headless IME（android/framework/droidloom-ime/…），不是 graphics/droidloom-wayland/src/text_input.rs

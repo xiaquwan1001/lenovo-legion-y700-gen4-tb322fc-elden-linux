@@ -1,0 +1,156 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
++ device/scripts/device-ctl ssh 'mkdir -p /tmp/droidloom-74-review'
+[lock] acquired（1 pid=3162186）
++ device/scripts/device-ctl put droidloom/reports/artifacts/droidloom-74-userland-20261228/device-scripts/recon.sh /tmp/droidloom-74-review/recon.sh --mode 755
+[lock] acquired（1 pid=3162225）
+put: /tmp/droidloom-74-review/recon.sh sha=80156a937bdd636e031546d9abb22f0a724e4c96620e7642577c47fd5c60305e size=2391
++ S_TIMEOUT=90
++ device/scripts/device-ctl ssh 'sh /tmp/droidloom-74-review/recon.sh'
+[lock] acquired（1 pid=3162185）
+== utc ==
+2026-12-28T10:02:03Z
+== boot_id ==
+d7658960-3b5c-4985-b248-4c4c5b516419
+== uname ==
+Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+== release ==
+"release": 74
+== failed-units ==
+== failed-count ==
+0
+== droidloomctl-status ==
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+== procs ==
+xuqianh+    1172 droidloom-braun
+xuqianh+    1536 phoc
+root     2353787 droidloomd
+xuqianh+ 2353796 droidloom-wayla
+xuqianh+ 2353873 droidloom-appli
+xuqianh+ 2353916 droidloomctl
+1069     2354103 droidloom-lmkd-
+root     2354253 droidloom-authe
+xuqianh+ 2354264 droidloom-devic
+10102    2354920 .droidloom.home
+xuqianh+ 2354972 droidloom-audio
+10103    2355122 d.droidloom.ime
+== getent 1001 ==
+xuqianhui1001:x:1001:1001::/home/xuqianhui1001:/bin/bash
+== run/user ==
+总计 0
+drwx------  8 root          root          240 12月28日 18:02 0
+drwx------ 18 xuqianhui1001 xuqianhui1001 620 12月27日 23:30 1001
+== home dirs ==
+总计 4
+drwx------ 30 xuqianhui1001 xuqianhui1001 4096 12月27日 09:53 xuqianhui1001
+== camera config root ==
+ls: 无法访问 '/root/.config/droidloom/': 没有那个文件或目录
+== camera config home ==
+-- /home/xuqianhui1001/.config/droidloom
+总计 8
+drwxrwxr-x  2 xuqianhui1001 xuqianhui1001 4096 12月20日 14:36 .
+drwxr-xr-x 31 xuqianhui1001 xuqianhui1001 4096 12月23日 23:54 ..
+== camera-v1.json search ==
+== camera count ==
+Number of camera devices: 0
+== sensors ==
+No Sensors on the device
+devInitCheck : -19
+== portal pkgs ==
+xdg-desktop-portal	1.22.1+ds-1
+xdg-desktop-portal-backend	
+xdg-desktop-portal-gnome	
+xdg-desktop-portal-gtk	1.15.3-2+b1
+xdg-desktop-portal-phosh	0.59.0-1
+xdg-desktop-portal-wlr	0.9.0-1
+== portal files ==
+总计 24
+-rw-r--r-- 1 root root 100  9月18日 04:41 gnome-keyring.portal
+-rw-r--r-- 1 root root 495 2026年 1月21日 gtk.portal
+-rw-r--r-- 1 root root 162 11月14日 23:41 phosh.portal
+-rw-r--r-- 1 root root 100 11月15日 19:12 phosh-shell.portal
+-rw-r--r-- 1 root root 238 11月14日 23:41 phrosh.portal
+-rw-r--r-- 1 root root 197 11月12日 19:42 wlr.portal
+-rwxr-xr-x 1 root root 1577896 2026年 6月18日 /usr/libexec/xdg-desktop-portal
+-rwxr-xr-x 1 root root  526896 2026年 1月21日 /usr/libexec/xdg-desktop-portal-gtk
+-rwxr-xr-x 1 root root  133744 11月14日 23:41 /usr/libexec/xdg-desktop-portal-phosh
+-rwxr-xr-x 1 root root 5448088 11月14日 23:41 /usr/libexec/xdg-desktop-portal-phrosh
+-rwxr-xr-x 1 root root   67880 2026年 6月18日 /usr/libexec/xdg-desktop-portal-rewrite-launchers
+-rwxr-xr-x 1 root root   68272 2026年 6月18日 /usr/libexec/xdg-desktop-portal-validate-icon
+-rwxr-xr-x 1 root root   68120 2026年 6月18日 /usr/libexec/xdg-desktop-portal-validate-sound
+-rwxr-xr-x 1 root root  133880 11月27日 00:36 /usr/libexec/xdg-desktop-portal-wlr
+ls: 无法访问 '/usr/lib/xdg-desktop-portal*': 没有那个文件或目录
+== portal procs ==
+xuqianh+    1499 /usr/bin/pipewire
+xuqianh+    1546 /usr/bin/pipewire -c filter-chain.conf
+xuqianh+    1548 /usr/bin/pipewire-pulse
+xuqianh+    2601 /usr/libexec/xdg-desktop-portal
+xuqianh+    2764 /usr/libexec/xdg-desktop-portal-gtk
+xuqianh+    3626 /usr/libexec/xdg-desktop-portal-phosh
+xuqianh+    3695 /usr/libexec/xdg-desktop-portal-phrosh
+xuqianh+    3784 /usr/libexec/xdg-desktop-portal-wlr
+== wayland strings camera ==
+== audio tools ==
+pw-record: /usr/bin/pw-record
+pw-play: /usr/bin/pw-play
+pactl: /usr/bin/pactl
+wpctl: /usr/bin/wpctl
+pipewire: /usr/bin/pipewire
+wireplumber: /usr/bin/wireplumber
+== audio sinks (1001) ==
+user=xuqianhui1001
+51	alsa_output.platform-sound.HiFi__Speaker__sink	PipeWire	s16le 2ch 48000Hz	RUNNING
+== audio sink details (1001) ==
+Sink #51
+	State: RUNNING
+	Name: alsa_output.platform-sound.HiFi__Speaker__sink
+	Description: 内置音频 Speaker playback
+	Mute: no
+	Volume: front-left: 23592 /  36% / -26.62 dB,   front-right: 23592 /  36% / -26.62 dB
+	Base Volume: 65536 / 100% / 0.00 dB
+== audio wpctl (1001) ==
+E 18:02:03.694705             mod.rt ../src/modules/module-rt.c:295:pw_rtkit_bus_get: Failed to connect to session bus: Failed to connect to socket /run/user/0/bus: 权限不够
+PipeWire 'pipewire-0' [1.6.12, xuqianhui1001@elden, cookie:1587896716]
+ └─ Clients:
+        33. WirePlumber                         [1.6.12, xuqianhui1001@elden, pid:1545]
+        34. pipewire                            [1.6.12, xuqianhui1001@elden, pid:1548]
+        48. WirePlumber [client]                [1.6.12, xuqianhui1001@elden, pid:1545]
+        77. CallAudio                           [1.6.12, xuqianhui1001@elden, pid:1793]
+        78. wpctl                               [1.6.12, xuqianhui1001@elden, pid:2651893]
+        84. Phone Shell 音量控制            [1.6.12, xuqianhui1001@elden, pid:1734]
+        89. phosh                               [1.6.12, xuqianhui1001@elden, pid:1734]
+        90. GNOME Volume Control Media Keys     [1.6.12, xuqianhui1001@elden, pid:2348]
+        91. xdg-desktop-portal                  [1.6.12, xuqianhui1001@elden, pid:2601]
+        92. xdg-desktop-portal-wlr              [1.6.12, xuqianhui1001@elden, pid:3784]
+        93. feedbackd                           [1.6.12, xuqianhui1001@elden, pid:1784]
+        94. Droidloom volume                    [1.6.12, xuqianhui1001@elden, pid:2354972]
+        95. libcanberra                         [1.6.12, xuqianhui1001@elden, pid:2350]
+        96. pw-cat                              [1.6.12, xuqianhui1001@elden, pid:1610761]
+
+Audio
+ ├─ Devices:
+ │      49. 内置音频                        [alsa]
+ │  
+ ├─ Sinks:
+ │  *   50. 内置音频 Speaker playback       [vol: 0.36]
+ │  
+ ├─ Sources:
+ │  *   51. 内置音频 Internal analog microphone (WCD939x AMIC1) [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+       100. pw-cat                                                      
+             98. output_FR       > Speaker playback:playback_FR	[active]
+             99. output_FL       > Speaker playback:playback_FL	[active]
+
+Video
+ ├─ Devices:
+ │      44. Iris Encoder                        [v4l2]
+ │      45. Iris Decoder                        [v4l2]
+ │      52. Qualcomm Camera Subsystem           [v4l2]
+== tmp existing ==
+ls: 无法访问 '/tmp/droidloom-74': 没有那个文件或目录
+drwxr-xr-x 2 root root 60 12月28日 18:02 /tmp/droidloom-74-review
+== tmp files count ==
+21

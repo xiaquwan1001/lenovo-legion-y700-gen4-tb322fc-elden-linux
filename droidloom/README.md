@@ -5,7 +5,8 @@
 
 ## 目录（主题内小板块）
 
-- `camera/`：**宿主相机枚举桩（issue #119）**
+- `camera/`：**宿主相机转发（issue #119）**
+  - 74：前后摄各 1 台，Camera2 预览及 JPEG 各 6 次。[上游 #206](https://github.com/denialwm/droidloom/issues/206) · [投递回读](camera/drafts/droidloom-74-optional-rate-20261228/SENT.md) · [补丁评论](https://github.com/denialwm/droidloom/issues/206#issuecomment-8155106451) · [一次启用、状态与撤销](scripts/droidloom-camera.sh)（复用现有桌面授权）· [真机与构建](reports/droidloom-74-camera-20261228.md) · [门户对照](../phosh/reports/portal-camera-e2e-20261228.md) · [兼容补丁](camera/patches/droidloom-74-optional-rate-20261228/)
   - `patches/droidloom-camera-stub-20261212/`（`org.braun.Camera1` 枚举 stub + install/smoke/uninstall）、`drafts/droidloom-camera-stub-20261212/`（SENT/UPSTREAM-NOTE）
 - `sensors/`：**传感器通道（issue #121 + sensors HAL 探针）**
   - `patches/droidloom-sensors-20261212/`（followup-121）、`patches/droidloom-sensors-hal-20261213/`（AIDL ISensors HAL + host-stub + 镜像注入/narrow 探针）、`drafts/droidloom-sensors-20261212/`
@@ -15,14 +16,14 @@
   - `patches/droidloom-single-key-{bootimage-20261206,build-flavor-20261205,fingerprint-brand-20261205,product-device-20261205,product-name-20261205}/`、`scripts/droidloom-supervisor-repro.sh`
 - `vendor-probe/`：**vendor.raw.img 离线重打包探针（T131 Step 0）**
   - `patches/droidloom-vendor-probe-20261213/`
-- `local-patches/`：**历代上游 release 上的本地补丁重打（58/64/66/67 + 历史实验）**
-  - `patches/droidloom-{58,64,66,67}/`、`patches/droidloom-local-{20261127,20261128,20261130}/`、`patches/droidloom-r1-mounts-20261130/`、`reports/droidloom-67-land-r128-20261217.md`
+- `local-patches/`：**历代上游 release 上的本地补丁重打（58/64/66/67/74 + 历史实验）**
+  - `patches/droidloom-{58,64,66,67}/`、`patches/droidloom-e1e2-20261228/`（74 E1/E2 单变量备料，未上机；报告 `integrity/reports/limbus-droidloom-e1-e2-host-prep-20261228.md`）、`patches/droidloom-local-{20261127,20261128,20261130}/`、`patches/droidloom-r1-mounts-20261130/`、`reports/droidloom-67-land-r128-20261217.md`
 - `denial-line/`：**Denial Mobile 装 droidloom / 根构建 / 输入法加固 / SSC 传感器验收（denial 路线）**
   - `scripts/denial-{droidloom-install,droidloom-stage,ime-harden,ime-harden-device,rootfs-build,sensors-verify}.sh`、`reports/trials/*denial-step2*.json`
 - 主题根（跨小节）：
-  - `scripts/`：`droidloom-{54..67}-upgrade.sh`、`droidloom-61-stage.sh`、`droidloom-cell-{net,override}.sh`、`cell-egress-proxy.sh`、`build-droidloom-userland-crates.sh`、`sysroot-add-droidloom-deps.sh`、`droidloom-rotation-check.sh`、`t134-reset-repro.sh`、`droidloom-composer-diff/`、`fake-pkg-droidloom-58/`、`systemd/`
+  - `scripts/`：`droidloom-{54..67}-upgrade.sh`、`droidloom-74-upgrade.sh`、`droidloom-e1e2-static-check.sh`、`droidloom-61-stage.sh`、`droidloom-cell-{net,override}.sh`、`cell-egress-proxy.sh`、`build-droidloom-userland-crates.sh`、`sysroot-add-droidloom-deps.sh`、`droidloom-rotation-check.sh`、`t134-reset-repro.sh`、`droidloom-composer-diff/`、`fake-pkg-droidloom-58/`、`systemd/`
   - `patches/fragment-droidloom-nftables.config`（跨节内核配置片段）
-  - `reports/`：`droidloom-{upstream-follow-r127,issues-followup-r106}-*.md` + `artifacts/`；`packaging/debian/`；`pitfalls/sessions/`；`archive/`
+  - `reports/`：`droidloom-{upstream-follow-r127,issues-followup-r106}-*.md`、`droidloom-upstream-follow-20261228.md`、`droidloom-74-upgrade-preflight-20261228.md`、`droidloom-74-upgrade-20261228.md`（74 在役：`release=74`）+ `artifacts/`；`packaging/debian/`；`pitfalls/sessions/`；`archive/`
 - `external/`（本地不入库，已加 `.gitignore`）：原 `~/` 下散落的 droidloom 资产收束处
   - `dl-droidloom-51/` `dl-droidloom-52/` `dl-droidloom-67/` `dl58/`：历代发行包/解包
   - `downloads/droidloom-image-0.1.0-59-aarch64.pkg.tar.zst`：原 `~/下载/`

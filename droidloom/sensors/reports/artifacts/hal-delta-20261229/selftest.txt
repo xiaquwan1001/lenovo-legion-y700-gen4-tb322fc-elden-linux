@@ -1,0 +1,4 @@
+# 自测输出（命令：python3 droidloom/sensors/scripts/audit-20261229/audit-sensors-hal-delta.py --selftest）
+selftest ok=9 bad=0
+# rc=0
+# 覆盖：6 层正例判定 + 3 个负例（service list 出现 ISensors ⇒ L1 翻转；recipe 含 sensors 投影 ⇒ L3=present；空树 ⇒ 全 unverified）

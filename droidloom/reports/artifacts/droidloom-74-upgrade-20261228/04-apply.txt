@@ -1,0 +1,53 @@
+
+===== 4. 设备侧 apply（判据 rc=1 会自动回滚） (2026-12-28T05:35:02Z) =====
+[lock] acquired（1 pid=2277420）
+[droidloom-74] PHASE apply:stop_all
+[droidloom-74] 停止 cell（usys stop droidloom.service）
+[droidloom-74] 停止 droidloomd（systemctl stop droidloomd.service）
+[droidloom-74] PHASE apply:backup
+[droidloom-74] 备份 runtime/images/package.json/宿主件 -> /root/droidloom-backup-74-20261228-133503
+[droidloom-74] 备份：/usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy 不存在（67 期无此件，回滚时删除）
+[droidloom-74] 备份：/usr/share/denial/widget-providers/droidloom/provider.json 不存在（67 期无此件，回滚时删除）
+[droidloom-74] PHASE apply:install
+[droidloom-74] 安装 74 runtime/images/package.json（来自 /tmp/droidloom-74）；KEEP_IMAGES=0 KEEP_VENDOR=0
+[droidloom-74] 安装 74 官方 runtime /usr/bin 全量
+[droidloom-74] 安装带补丁 74 宿主件（host-bins）
+[droidloom-74] 安装 74 polkit policy -> /usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy
+[droidloom-74] 安装 74 widget provider -> /usr/share/denial/widget-providers/droidloom/provider.json
+[droidloom-74] PHASE apply:merge_overrides
+[droidloom-74] 合并 cell.json 覆盖项（recipe=/tmp/droidloom-74/cell-spec-arm64.json）
+[cell-override] merge: 无漏项（cell.json 已与 recipe 一致）
+[droidloom-74] cell.json 覆盖项已与 recipe 对齐（diff=0)
+[droidloom-74] PHASE apply:start_all
+[droidloom-74] 启动 droidloomd
+[droidloom-74] 启动 cell（usys start droidloom.service）
+[droidloom-74] 等待 cell ready（轮询 ctl_ready，单次调用套 timeout 20s，窗口 180s / 间隔 5s）
+[droidloom-74] WARN: ctl 单绿（主信号未绿），按 #854 继续轮询（第 5 s）
+[droidloom-74] cell ready（journal 主信号，第 10 s）
+[droidloom-74] PHASE apply:check_all
+[droidloom-74] 判据1 PASS: 主信号绿 + droidloomctl status ready（双绿）
+[droidloom-74] 判据2 PASS: adb 10.177.0.2 device（沉降 0s）
+[droidloom-74] 判据3 PASS: journal 干净
+[droidloom-74] 判据4 PASS: 无 failed unit
+[droidloom-74] 判据5 PASS: package.json release=74
+[droidloom-74] 判据6 PASS: droidloom-wayland 进程在
+[droidloom-74] 判据7 PASS: wlr-randr 显示拓扑（output 宽高非零）
+[droidloom-74] 判据8 PASS: helper 含 runuser 修（形态 A/B）
+[droidloom-74] 升级成功；备份保留在 /root/droidloom-backup-74-20261228-133503
+APPLY_RC=0
+
+===== 5. apply 后即时读数（release / failed / 备份目录 / phase log） (2026-12-28T05:35:20Z) =====
+"release": 74
+0
+/root/droidloom-backup-74-20261228-133503
+2026-12-28T05:35:03Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:stop_all
+2026-12-28T05:35:03Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:backup
+2026-12-28T05:35:05Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:install
+2026-12-28T05:35:05Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:merge_overrides
+2026-12-28T05:35:05Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:start_all
+2026-12-28T05:35:20Z boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 phase=apply:check_all
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+-rw-r--r-- 1 root root 152 12月28日 13:35 /usr/share/denial/widget-providers/droidloom/provider.json
+-rw-r--r-- 1 root root 778 12月28日 13:35 /usr/share/polkit-1/actions/org.droidloom.confirm-credential.policy

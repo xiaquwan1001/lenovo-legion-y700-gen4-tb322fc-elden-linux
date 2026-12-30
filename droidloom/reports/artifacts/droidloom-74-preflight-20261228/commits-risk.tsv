@@ -1,0 +1,62 @@
+sha	date	+/-	files	tags	risk_class	note	subject
+08c64c6	2026-12-17	+12/-5	2	updater	DEPLOY+UPDATER	vendor.raw.img 1 GiB→73 MiB（resize2fs -M），上机看 vendor 挂载/备份体积	Shrink the vendor image to its contents
+95833d0	2026-12-17	+67/-5	2	supervisor	HOST-RUNTIME	备份跳过 app cache 目录（storage_backup.rs）	Backups leave out what apps keep in their cache folders
+1e8a211	2026-12-17	+62/-23	6	pkg	PKG	install.sh 加 pacman-key 签名（仅 Arch 安装器路径；本机不跑 install.sh）	Sign the pacman repository with the APT and DNF key
+189afe4	2026-12-18	+89/-1	3	pkg,android/aosp-patches,updater	X86-ONLY	Intel xe/dg2 minigbm 补丁 + NixOS env	Arc Alchemist GPUs on the xe driver, and env on NixOS
+ce5d8f1	2026-12-19	+450/-0	1	wayland,widgets	WAYLAND	新协议 XML denial-widget-v1	vendor denial-widget-v1 XML
+33c5f97	2026-12-19	+6/-6	1	wayland,widgets	WAYLAND	协议 XML 与 wayland-scanner 0.31 同步	wayland: sync denial-widget-v1.xml for Rust wayland-scanner compatibility
+c153062	2026-12-19	+719/-26	13	android,widgets	ANDROID+WAYLAND	surfaceflinger 补丁 0049 / framework 非唤醒闹钟 / surface-bridge lane	widgets: add AOSP frame lanes, non-wakeup alarms, and framework plumbing
+e59deb2	2026-12-19	+156/-60	5	android,widgets	ANDROID	widgets Phase 4 评审修	widgets: apply Phase 4 review fixes and verify AOSP build
+f3dd861	2026-12-19	+5378/-4	21	PATCH3-main.rs,pkg,android,widgets	KEEP-ADJ+WAYLAND+PKG+ANDROID	0003 补丁 hunk 偏移来源之一（main.rs +69，非 keyboard 路由）；widgets 落地	widgets: implement :widgets host, JNI lane bridge, Wayland client, and packaging
+1c7bfcd	2026-12-19	+53/-21	7	wayland,android,widgets	WAYLAND+ANDROID	widgets accent RPC 等修	widgets: fix accent RPC opcode, setup relaunch, trampoline owner, and previews
+2a22a4d	2026-12-21	+225/-46	6	host-runtime	HOST-RUNTIME+PKG-SUPPORT	droidloomctl reset-data（新子命令）	droidloomctl reset-data: start over on new storage; Google apps follow the package
+6e8fef7	2026-12-21	+795/-107	15	android,credential,pkg,supervisor	HOST-RUNTIME+ANDROID+POLKIT	新增必需件 packaging/org.droidloom.confirm-credential.policy（install-runtime required 列表）	credential: the host confirms Android's credential on every desktop (#171)
+c704e50	2026-12-21	+401/-25	8	PATCH3-main.rs,keep_running	KEEP-ADJ+HOST-RUNTIME	0003 hunk 偏移来源（main.rs visibility 逻辑，非 keyboard 路由）；keep-running 新面	An app can keep running while its window is hidden
+a7a64f1	2026-12-21	+8554/-0	15	gui	GUI	gui/ 新独立 workspace（依赖 gpui 兄弟仓；上游明言主构建不读该目录）	Droidloom's own window, an optional build on GPUI
+7a831bd	2026-12-21	+39/-1	4	wayland,android	WAYLAND+ANDROID	屏锁通知改 banner	notifications: the screen lock notice shows as a banner only
+691a552	2026-12-21	+838/-66	2	gui	GUI	gui 设置/重启/应用操作	gui: Droidloom's settings, Restart, and an app's storage and actions
+86fcef1	2026-12-21	+10/-2	2	gui	GUI	gui 状态行	boot time in Android's status line
+7d2d75e	2026-12-21	+9/-3	2	gui	GUI	gui README 截图	gui: a screenshot of the window in its README
+7da5648	2026-12-21	+8/-1	1	PATCH3-main.rs	KEEP-ADJ	0003 hunk 偏移来源（main.rs 8 行说明文案）	wayland: say when a hidden window keeps running
+e0514d0	2026-12-21	+4/-1	1	host-runtime	HOST-RUNTIME	binderfs 别名（development.rs）	Binder devices that binderfs links to another name (#174)
+9908cb6	2026-12-21	+16/-3	1	wayland	WAYLAND	标题栏在焦点变化时保留	title bar keeps its title and buttons through focus changes (#177)
+a6fa730	2026-12-21	+42/-26	2	PATCH3-main.rs	KEEP-ADJ+WAYLAND	0003 hunk 偏移来源（GNOME 无装饰窗/NVIDIA；非 keyboard 路由）	Android windows appear on GNOME with an NVIDIA GPU (#122)
+85fd459	2026-12-21	+5/-3	1	pkg	PKG	RPM/openSUSE libgcc	RPM packages take libgcc from openSUSE too (#131)
+741c5b8	2026-12-21	+30/-1	3	android,host-runtime	ANDROID+HOST-RUNTIME	包详情显示安装来源	Package details say which store installed the app (#170)
+16758eb	2026-12-21	+53/-0	2	android,updater	X86-ONLY	AMD RDNA2 YV12 布局	YV12 video keeps Android's layout on RDNA2 and newer AMD GPUs (#63)
+5c3d167	2026-12-21	+21/-0	2	android	ANDROID	WebView 包配置	WebView takes its updates from the Play Store (#124)
+24adfa0	2026-12-21	+24/-0	1	pkg	PKG-TEST	installer 自测	The installer test stubs pacman-key and checks the signed repository
+961f8ed	2026-12-21	+323/-0	3	host-runtime	HOST-RUNTIME	Android 跟随宿主时区（time_zone.rs）	Android follows the host's time zone (#125)
+a3f7978	2026-12-21	+356/-6	9	gui,android,host-runtime	HOST-RUNTIME+ANDROID+GUI	HWUI 渲染器选择（含 rc 新增 hwui_renderer 属性段）	Apps draw with Automatic, OpenGL or Vulkan, as chosen (#123,#172)
+db6b114	2026-12-21	+69/-20	6	android	X86-ONLY	x86_64 ANV Intel Vulkan	Intel GPUs get Vulkan: the x86_64 image carries ANV (#135)
+f3904f8	2026-12-21	+91/-18	6	android	ANDROID	forwarding command pool 回收	Forwarding: destroying a command pool frees its buffers' streams (#176)
+5cbda53	2026-12-21	+1722/-71	15	PATCH3-main.rs,input,android,updater	INPUT+ANDROID+KEEP-ADJ	stylus 全链（input.rs +118/-4、inputflinger 0007、input-protocol +266）；main.rs +123/-16 为 tablet tool 事件非 keyboard 路由	Pens reach Android as a stylus: hover, pressure, tilt, buttons, eraser (#66)
+ae0bf95	2026-12-21	+858/-691	12	android	ANDROID	Codec2 拆到 droidloom-c2	Codec2 shell, decoder interface and store move to droidloom-c2 (#173)
+9198984	2026-12-21	+5950/-2	21	android	X86-ONLY	x86_64 Vulkan Video	h264/h265/vp9 GPU decode on x86_64 (#173)
+88398f4	2026-12-21	+39/-5	3	x86	X86-ONLY	x86_64 Mesa RADV	Mesa builds without Android strict mode (x86_64)
+a9a8b4f	2026-12-21	+3858/-107	23	android,host-runtime,gui	ANDROID+HOST-RUNTIME+CAMERA	相机 portal（#119 收口）：braun_installed 判据=/usr/share/dbus-1/system-services/org.braun.service 存在；否则 portal webcams，且默认关（~/.config/droidloom/camera-v1.json "webcams":true）	Android apps use the host's webcams through the Camera portal (#119)
+a973af7	2026-12-21	+1/-1	1	pkg	PKG	version.json release=68	Package release 68
+118991f	2026-12-21	+106/-32	6	pkg,gui	PKG+GUI	发布 droidloom-gui 包（双侧架构）	Releases ship Droidloom's window, droidloom-gui, for both architectures (#47)
+d9cfa71	2026-12-21	+60/-27	8	pkg,gui	PKG+GUI	runtime depends droidloom-gui（仅打包元数据；系统服务不拉 gui）	Droidloom's window installs with Droidloom (#47)
+dcbf7c0	2026-12-21	+1/-1	1	pkg	PKG	version.json release=69	Package release 69
+88a5a77	2026-12-21	+10/-2	3	updater,host-runtime	HOST-RUNTIME+UPDATER	share_user_folders 跨更新保留	Updates keep share_user_folders (#178)
+b8bac00	2026-12-23	+29/-11	3	android	ANDROID	镜像 WebView 默认回归	The image's own WebView is the default again (#183)
+47f391a	2026-12-23	+8/-4	1	android	ANDROID-AARCH64	ARM64 硬解 <128x128 交软件（media_codecs_c2.xml）	ARM64 hardware decoders leave video under 128x128 to software (#180)
+0cae8cf	2026-12-23	+438/-14	7	input,android	INPUT+ANDROID	双栏/多 activity 点按分派（inputflinger 0008）	Clicks reach every pane of an app that shows two activities side by side (#175)
+00fef68	2026-12-23	+1/-1	1	pkg	PKG	version.json release=70	Package release 70
+bdd38ad	2026-12-23	+12/-2	2	android,widgets	ANDROID	systemui widgets 旧数据兼容	Widgets work on Android data from before SystemUI had a native library
+c70a94a	2026-12-23	+125/-1	6	host-runtime	HOST-RUNTIME	droidloomctl google-id / hwui_renderer.rs	droidloomctl google-id prints the ID to register Android with Google (#169)
+39a92f0	2026-12-23	+95/-26	7	pkg	PKG	openSUSE 打包	Droidloom installs on openSUSE (#131)
+cf334e6	2026-12-23	+74/-4	1	android	ANDROID	首启应用按窗口尺寸	An app opened for the first time starts at its window's size (#182)
+3ae0354	2026-12-23	+6/-2	2	audio	AUDIO	PipeWire quantum 256→512 (#186)	Android audio asks PipeWire for 512 frames instead of 256 (#186)
+b9e513b	2026-12-23	+102/-25	2	audio	AUDIO	音频延迟不再增长	The sound delay Android sees no longer grows
+d2ceea0	2026-12-23	+1/-1	1	pkg	PKG	version.json release=71	Package release 71
+9a1da47	2026-12-24	+781/-10	12	android,host-runtime	ANDROID+HOST-RUNTIME	损坏 app 列表不删数据（installd 0047 / app_list）	Android never deletes apps or their data over a damaged app list
+86592c4	2026-12-24	+77/-9	1	updater	BUILD	Android 构建找补丁新增源文件	Android builds find source files that patches add
+cfb6deb	2026-12-24	+1/-1	1	pkg	PKG	version.json release=72	Package release 72
+adbbd1e	2026-12-24	+297/-35	8	input,android	INPUT-IME-FRAMEWORK	OSK 自动开/multi-window/overlay 隐藏（framework 侧 HostInputMethod/EditorVisibility + docs/contracts/text-input-v1.md）；**未触** graphics/droidloom-wayland/src/text_input.rs	framework: fix OSK auto-open, multi-window reporting, and overlay hiding
+6b291ef	2026-12-24	+109/-8	1	wayland	WAYLAND	frame lanes 与 parked scenes	wayland: bind frame lanes against parked scenes
+45e5ecd	2026-12-24	+1/-79	5	android,host-runtime	ANDROID-AARCH64+HOST-RUNTIME	ARM64 用 Android 自己的 readlink（selinux_compat + development.rs）	ARM64 apps use Android's own readlink again (#64)
+e5746b5	2026-12-24	+1/-1	1	pkg	PKG	version.json release=73	Package release 73
+a2d060c	2026-12-25	+130/-29	3	android	ANDROID	external activity start 时显示/激活 host-hidden 任务（#136 同族）	framework: show and activate host-hidden tasks on external activity starts
+268b228	2026-12-25	+1/-1	1	pkg	PKG	version.json release=74	Package release 74

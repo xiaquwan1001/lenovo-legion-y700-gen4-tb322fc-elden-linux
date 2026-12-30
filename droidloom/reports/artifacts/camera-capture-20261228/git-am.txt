@@ -1,0 +1,12 @@
+base=268b2283bc575a732fab3a76ed8c04ce3167b0fd
+Applying: webcam: keep raw modes with no advertised frame rate
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+d87234ff3f49cf471a6f16776b3d4bfcbd0c2c6f9830dc5b8fe277e968810684  runtime/droidloom-devices/src/webcam/pipewire.c
+Applying: webcam: read missing libcamera location from node info
+ 1 file changed, 8 insertions(+)
+c13b59c10c5513c32bb404ed8ea6f2e02acfbb523323a1d462beaa060473967c  runtime/droidloom-devices/src/webcam/pipewire.c
+Applying: webcam: keep raw modes with no advertised frame rate
+Applying: webcam: read missing libcamera location from node info
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+1dfbfd940fd5dba3dc0211bdf0919a4216531b752cc1a874bf35f4dc014fb64d  runtime/droidloom-devices/src/webcam/pipewire.c
+PASS

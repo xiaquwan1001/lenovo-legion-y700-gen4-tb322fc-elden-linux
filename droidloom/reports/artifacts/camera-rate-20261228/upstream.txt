@@ -1,0 +1,6 @@
+2026-12-28T14:40:42Z
+https://api.github.com/repos/denialwm/droidloom/commits?path=runtime/droidloom-devices/src/webcam/pipewire.c
+a9a8b4f92998c5c10608310a64e0febbe7b3685e 2026-12-21T14:23:57Z Android apps use the host's webcams through the Camera portal (droidloom#119)
+https://api.github.com/search/issues?q=repo:denialwm/droidloom+libcamera
+total_count 1
+119 closed [Feature Request] Support Host Camera Forwarding on Desktop Linux

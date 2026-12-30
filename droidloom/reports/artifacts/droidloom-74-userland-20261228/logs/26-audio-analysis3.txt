@@ -1,0 +1,26 @@
+==== check-audio-output.sh: single-file (default min-rms=300) ====
+FAIL: file=droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B7.raw frames=569344 rms=112.48 (-49.3 dBFS) peak=1925 min_rms=300
+B7 single rc=1
+PASS: file=droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/A5.raw frames=665600 rms=1818.55 (-25.1 dBFS) peak=32767 min_rms=300
+A5 single rc=0
+FAIL: file=droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B8.raw frames=575488 rms=112.16 (-49.3 dBFS) peak=1025 min_rms=300
+B8 single rc=1
+==== check-audio-output.sh: paired A/B (default min-rms=300, min-ratio=5) ====
+PASS: file=droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/A5.raw frames=665600 rms=1818.55 (-25.1 dBFS) peak=32767 min_rms=300 baseline_rms=112.48 ratio=16.17x min_ratio=5.0 paired=PASS
+A5_vs_B7 rc=0
+PASS: file=droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/A5.raw frames=665600 rms=1818.55 (-25.1 dBFS) peak=32767 min_rms=300 baseline_rms=112.16 ratio=16.21x min_ratio=5.0 paired=PASS
+A5_vs_B8 rc=0
+FAIL: file=droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B7.raw frames=569344 rms=112.48 (-49.3 dBFS) peak=1925 min_rms=300 baseline_rms=112.16 ratio=1.00x min_ratio=5.0 paired=FAIL
+B7_vs_B8 rc=1
+==== per-second RMS/peak + pwdump node states ====
+B7 total frames=569344 rms=112.48 peak=1925 per-second(rms/peak)=89/529 131/1487 140/1723 134/1698 114/1387 124/1690 100/524 99/1925 105/1836 92/493 97/461 109/552
+A5 total frames=665600 rms=1818.55 peak=32767 per-second(rms/peak)=1116/9278 364/3258 751/6427 1099/7621 4445/32767 1471/10667 407/3147 1000/7860 2112/19429 3210/19378 2092/13121 355/2556 207/2468 603/5539
+B8 total frames=575488 rms=112.16 peak=1025 per-second(rms/peak)=117/1025 130/626 137/631 156/870 117/565 108/485 104/471 88/506 93/488 79/384 92/465 98/463
+-- pwdump node states (droidloom*/pw-cat) --
+B7: node 83 droidloom.playback.ee87edddd9a13de4 state=idle
+A5: node 83 droidloom.playback.ee87edddd9a13de4 state=running
+B8: node 83 droidloom.playback.ee87edddd9a13de4 state=idle
+==== raw sha256 ====
+ba9af4fa9f72e680a9d92d704dd175e9032e6f373d37e21fb5af80e3047c21f0  droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B7.raw
+c845b4a2ee4860675462f7f143f94569564cacbdd6dad3332ad0e67897f67972  droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/A5.raw
+421f22db2e82b3b4cc71805bf83530b8d66edb27eaa71aa2af485890d6c1a991  droidloom/reports/artifacts/droidloom-74-userland-20261228/raw/B8.raw

@@ -1,0 +1,19 @@
+package: org.elden.webcamcheck
+uses-permission: name='android.permission.CAMERA'
+/proc/3154740/exe: 成功
+utc=2026-12-28T15:13:10Z broker_sha=4676f1cbc2a8b49daedae102c47833b4765cc4a8d99eacbe54d6991c6b95523e api=37
+libcamera0.8:arm64	0.8.0-4
+libspa-0.2-libcamera:arm64	1.6.12-1+b1
+pipewire:arm64	1.6.12-1+b1
+xdg-desktop-portal	1.22.1+ds-1
+Number of camera devices: 2
+    Facing: Back
+    Facing: Front
+round=1 xpH26AlF_1_Back lens=Back updates=15 PASS preview=640x480 jpeg=640x480
+round=1 xpH26AlF_1_Front lens=Front updates=15 PASS preview=640x480 jpeg=640x480
+round=2 xpH26AlF_2_Back lens=Back updates=15 PASS preview=640x480 jpeg=640x480
+round=2 xpH26AlF_2_Front lens=Front updates=15 PASS preview=640x480 jpeg=640x480
+/proc/3154740/exe: 成功
+package_absent=yes android_home=yes active_clients=0 same_broker=yes dpms=Off
+result=PASS
+temporary_files_removed=yes
