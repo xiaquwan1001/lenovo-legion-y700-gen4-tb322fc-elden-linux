@@ -137,3 +137,9 @@
 - **E 档杂项：未执行**。3 个 `.bak/.orig` 文件均被引用（已还原）；91 个 0 字节文件多为 fixture/占位（如 `empty.kv.txt`、`trace-empty.txt`、`.gitkeep`）；273 个 manifest（0.61MB）为可复现指纹；均不建议删。
 - **F 档 `.git` gc：已执行**。`git reflog expire --expire=now --all && git gc --prune=now`：`.git` **2.8G → 1.6G**（松散对象 6,283→0；pack 对象 834,474→611,207；不可达历史已丢弃）。
 - **device/out root 属主残留**：按用户指示暂留忽略（`denial-rootfs` 141M + 2 个 phoc 目录 8M，均 <1G）。
+
+## 11. 保留决策（2026-12-30，用户）
+
+- `kernel/cache`（21G）：**保留** —— 近期在 kernel 频繁工作，需保留 trees/build 缓存。
+- `device/backup`（14G）：**本轮跳过**，下次可能删。
+- `*/archive/`（26.61MB）、重复件候选、root `reports/`（368K）：均维持现状。
