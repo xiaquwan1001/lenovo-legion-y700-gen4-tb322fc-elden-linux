@@ -99,3 +99,32 @@
 4. D 档确认是否移出工作树（≈27MB）。
 5. F 档 `.git` gc（≈1GB，需确认是否保留悬空历史）。
 6. `kernel/cache` 与 `device/backup` 另开一轮人工决策（保留策略/外部盘）。
+
+## 9. 执行记录（2026-12-30）
+
+> 用户指示：活跃线（会话 `8b683190`，`integrity/` AppSealing/ZUXOS 线）不动，其余先提交推送再清理。
+
+### 已提交并推送（github/main）
+
+- 非活跃线未提交内容按主题分批提交并推送：atl / sensors-userspace / phosh / droidloom / kernel-usb+dwc3 / kernel-build daily vk214-vk215 / kernel-general / forensic / kernel-upstream+cpg+send receipts / device scripts / gaming / upstream+AGENTS / 审计报告 / `.gitignore`（补 `/logs/`）。
+- 留在工作树未提交：`integrity/`（活跃线全部产物 + `integrity/README.md` 修改）、仓根 `reports/`（12-29 传感器旧误放证据，368K，报告明示不作结论依据）。
+
+### 已清理（A 档，未动 active-line 依赖）
+
+| 目标 | 释放 | 说明 |
+|---|---:|---|
+| `device/out/` | **57G → 1.9G** | 保留 273 个 tracked `*.manifest`；按活跃线 handoff brief 保留 `sysroot-trixie-arm64`(1.7G)、`droidloom-74-e8f`(9.3M)；剩 `denial-rootfs` 141M + 2 个 phoc 目录 8M 为 root 属主（rm 权限不足、本会话 sudo 不可用，留人工门） |
+| `out/`（仓根） | 1014M | 遗留 `atl-mech-20261228` + `x86-probe-x86_64` |
+| `pkgs-x86/` | 37M | 可重下包缓存 |
+| `device/wt/` `phosh/out/` `device/logs/` `device/runs/` `logs/` `.cache/` | ≈21M | 临时运行态；`.gitignore` 已补 `/logs/` |
+
+- 合计释放约 **56G**；当前 `device/` 17G（backup 14G + out 1.9G + 其余 1G）、`kernel/` 21G（cache 未动）、磁盘可用 287G。
+- **人工门（已实证）**：`device/out/denial-rootfs`（141M，`stage-merged` root:root 775）与 `device/out/phoc{,-046}-edge-swipe-arm64-20261128`（8M，root 属主）需人工 `sudo rm -rf`。
+
+### 尚未执行（待确认）
+
+- B 档旧 artifacts（108.38MB）逐目录核引用后 `git rm -r`。
+- C 档重复件去重（10.66MB / 1,298 副本，清单已落盘）。
+- D 档 `*/archive/`（26.61MB）是否移出工作树。
+- F 档 `.git` gc（≈1GB 松散不可达对象）。
+- `kernel/cache`（21G）与 `device/backup`（14G）保留策略、仓根 `reports/`（368K）去留。
