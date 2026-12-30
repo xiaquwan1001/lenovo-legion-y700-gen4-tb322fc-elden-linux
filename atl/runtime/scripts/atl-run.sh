@@ -137,9 +137,13 @@ attribute() {
   # ② `gdk_gl_context_make_current() failed` 只在**行首前缀带 `(android-translation-layer:N): Gdk-WARNING`**
   #    时才算 gl —— GSK 自己也会打这行（sdl2 实测 5 行全带该前缀，App 照常出窗跑通）；口径 =「谁打印的」：
   #    App 的 GL 失败行从不带 Gdk-/Gtk- 日志前缀，带前缀的按良性噪声不计。
-  # GSK 自打的 gdk_gl_context_make_current 行已按「谁打印」剥离（见上注），只在干净流上计数
+  # ③ 2026-12-28 第 137 轮（与 atl-sandbox.sh 同步）：ATL 自己打的 GLES1 回退提示行
+  #    `HACK: eglCreateContext failed for GLES1; …`（com_google_android_gles_jni_EGLImpl.c:72）是良性回退，
+  #    命中 `eglCreate[A-Za-z]* failed` 会把 Moonlight 误归 `3-native/gl`（r137 重基线首现）。只认行首 HACK 原文。
+  # GSK 自打的 gdk_gl_context_make_current 行 + ATL 良性回退行已按「谁打印」剥离（见上注），只在干净流上计数
   # （注意：cnt() 的第二参是文件名，过滤后的内容必须走管道，不能当参数传）
   ng="$(LC_ALL=C grep -avE 'Gdk-WARNING.*gdk_gl_context_make_current' "$log" 2>/dev/null \
+        | LC_ALL=C grep -avE '^HACK: eglCreateContext failed for GLES1' 2>/dev/null \
         | LC_ALL=C grep -aciE 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|mSurfaceIsBad: true|GLESv[23]|GLUtils|(^|[^A-Za-z_])glGetError' 2>/dev/null)"
   ng=$((ng + 0))
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"

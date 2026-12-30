@@ -19,6 +19,9 @@
 #     --patch atl/api-impl/patches/atl-r71-20261209/0001-fragment-lifecycle-dispatch-defer.patch \
 #     --patch atl/api-impl/patches/atl-r74-20261210/0001-windowinsets-inset-stub.patch \
 #     --patch atl/api-impl/patches/atl-r74-20261210/0002-resources-sdk-from-targetSdk.patch
+#   # r138 起：不给 --patch 时默认使用常驻链 atl/api-impl/patches/gap-chain.list
+#   # （r69/r71/r74×2/alertdialog），并在打包后校验各补丁的 dex 标记符号
+#   atl/api-impl/scripts/atl-api-impl-patch.sh --out-prefix <新前缀>
 #   选项：
 #     --base-prefix <前缀>   cp -a 的基线（默认 $HOME/.local/atl-20261204）
 #     --hax <jar>            上游 api-impl 类 jar（默认为构建树里的
@@ -39,6 +42,7 @@ ATL_TREE="${ATL_TREE:-$REPO_ROOT/device/out/atl-20261204/src/android_translation
 ATL_ART_OUT="${ATL_ART_OUT:-$REPO_ROOT/device/out/atl-20261204/src/art_standalone/out/host/linux-x86}"
 BASE_PREFIX="${ATL_PATCH_BASE_PREFIX:-$HOME/.local/atl-20261204}"
 HAX_JAR="$ATL_TREE/build/src/api-impl/hax.jar"
+DEFAULT_CHAIN="$REPO_ROOT/atl/api-impl/patches/gap-chain.list"
 WORK="$REPO_ROOT/device/out/atl-api-impl-patch-$UTC_DATE"
 OUT_PREFIX=""
 DRY_RUN=0
@@ -63,7 +67,16 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-[ "${#PATCHES[@]}" -gt 0 ] || die_env "至少给一个 --patch"
+# r138 起：未显式给 --patch 时使用常驻 gap 补丁链（gap-chain.list）
+if [ "${#PATCHES[@]}" -eq 0 ]; then
+  [ -f "$DEFAULT_CHAIN" ] || die_env "缺默认补丁链: $DEFAULT_CHAIN"
+  while IFS= read -r p; do
+    case "$p" in ''|\#*) continue ;; esac
+    PATCHES+=("$REPO_ROOT/$p")
+  done < "$DEFAULT_CHAIN"
+  log "未给 --patch：使用默认 gap 补丁链（${#PATCHES[@]} 枚，$DEFAULT_CHAIN）"
+fi
+[ "${#PATCHES[@]}" -gt 0 ] || die_env "至少给一个 --patch（或提供非空 gap-chain.list）"
 [ -n "$OUT_PREFIX" ] || die_env "缺 --out-prefix（新前缀路径）"
 [ -d "$ATL_TREE/src/api-impl" ] || die_env "找不到 ATL 源树: $ATL_TREE/src/api-impl"
 [ -f "$HAX_JAR" ] || die_env "找不到上游 hax.jar: $HAX_JAR"
@@ -163,6 +176,26 @@ cp "$WORK/api-impl.jar" "$DEST" || die "安装 api-impl.jar 失败"
 # 判据：dex 里确实带上了补丁引入的符号（共用类/方法名，来自补丁首行之外的上下文）
 dex_symbols="$(unzip -p "$DEST" classes.dex | strings | sort -u)"
 printf '%s\n' "$dex_symbols" > "$WORK/dex-symbols.txt"
+# r138 防回归：打了已知 gap 补丁的 jar 必须带对应 dex 标记符号（缺=打包/补丁未生效即失败）
+verify_dex_marker() { # <patch路径> -> 固定标记串（空=不查）
+  case "$(basename "$1")" in
+    0001-ViewGroup-setTransitionGroup-stub.patch) printf 'setTransitionGroup' ;;
+    0001-fragment-lifecycle-dispatch-defer.patch) printf 'ATL_LIFECYCLE_PROBE' ;;
+    0002-resources-sdk-from-targetSdk.patch) printf 'parseTargetSdkInt' ;;
+    0001-alertdialog-builder-setondismiss.patch) printf 'AlertDialog.Builder setOnDismissListener called' ;;
+    *) printf '' ;;
+  esac
+}
+missing_marker=0
+for p in "${PATCHES[@]}"; do
+  m="$(verify_dex_marker "$p")"
+  [ -n "$m" ] || continue
+  if ! grep -Fq -- "$m" <<< "$dex_symbols"; then
+    echo "[fail] dex 缺补丁标记符号（$m），来自 $p" >&2
+    missing_marker=1
+  fi
+done
+[ "$missing_marker" = 0 ] || die "api-impl.jar 缺 gap 补丁标记符号（构建/打包未生效）"
 log "class 数=$n_cls  dex 符号表=$(wc -l < "$WORK/dex-symbols.txt") 行"
 log "api-impl.jar sha256 = $(sha256sum "$DEST" | cut -d' ' -f1)"
 log "中间件：$WORK（src-tree/ device/out/ hax.jar api-impl.jar dex-symbols.txt）"

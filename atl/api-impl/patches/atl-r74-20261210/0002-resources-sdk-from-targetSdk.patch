@@ -1,6 +1,6 @@
 --- a/src/api-impl/android/os/Build.java
 +++ b/src/api-impl/android/os/Build.java
-@@ -121,6 +121,7 @@
+@@ -121,9 +121,11 @@
  			String SDK_INT_str = System.getProperty("Build.VERSION.SDK_INT");
  			String mainApkPath;
  			int SDK_INT_tmp = Build.VERSION_CODES.GINGERBREAD;
@@ -8,7 +8,11 @@
  			if (SDK_INT_str != null) {
  				// Always force SDK_INT to be at least 1 as 0 is used to detect early accesses.
  				SDK_INT_tmp = Integer.parseInt(SDK_INT_str);
-@@ -138,6 +139,11 @@
++				resourcesSdkTmp = SDK_INT_tmp;
+ 			} else if ((mainApkPath = System.getProperty("atl.app.class.path")) != null) {
+ 				// We need to set the SDK int to at least the minSdk as the
+ 				// Android Gradle plugin strips the SDK_INT check below anyway.
+@@ -138,6 +140,18 @@
  					SDK_INT_tmp = EarlyPackageParser.parseMinSdkInt(mainApk, SDK_INT_tmp);
  					// Always ensure the SDK int is at least gingerbread for older applications.
  					SDK_INT_tmp = Math.max(SDK_INT_tmp, Build.VERSION_CODES.GINGERBREAD);
@@ -16,11 +20,18 @@
 +					// matches on a device whose SDK is >= NN. The real device SDK is unknown here, so take
 +					// the highest level the app itself declares; using minSdk made every -vNN entry
 +					// unmatchable (e.g. drawable-v24 for an app with minSdk 21 => Resources$NotFoundException).
-+					resourcesSdkTmp = Math.max(SDK_INT_tmp, EarlyPackageParser.parseTargetSdkInt(mainApk, SDK_INT_tmp));
++					// Only emulate a newer device for apps that already require ICS+: pre-ICS apps keep the
++					// legacy resource set, because raising only RESOURCES_SDK_INT splits the emulated SDK
++					// identity (Build.java:150) and can select -v14 styles that dropped app-namespace attrs
++					// their layouts still reference (e.g. homeAsUpIndicator => TypedArray.TYPE_ATTRIBUTE abort).
++					if (SDK_INT_tmp >= Build.VERSION_CODES.ICE_CREAM_SANDWICH)
++						resourcesSdkTmp = Math.max(SDK_INT_tmp, EarlyPackageParser.parseTargetSdkInt(mainApk, SDK_INT_tmp));
++					else
++						resourcesSdkTmp = SDK_INT_tmp;
  				}
  			}
  
-@@ -145,7 +151,7 @@
+@@ -145,7 +159,7 @@
  			String RESOURCES_SDK_INT_str = System.getProperty("Build.VERSION.RESOURCES_SDK_INT");
  
  			SDK_INT = SDK_INT_tmp;

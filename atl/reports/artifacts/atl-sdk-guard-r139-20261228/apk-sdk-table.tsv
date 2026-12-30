@@ -1,0 +1,20 @@
+# 16 枚语料 APK 的 minSdk/targetSdk（aapt2 badging 只读现查，2026-12-28）
+# 列：apk	minSdk	targetSdk	guard_0002_branch
+# guard_0002_branch：pre14 = resourcesSdkTmp 取 SDK_INT_tmp；ge14 = max(minSdk, targetSdk)
+apk	minSdk	targetSdk	guard_0002_branch
+AdaptiveIconDemo.apk	26	33	ge14
+com.ashwin.example.accelerometerdemo.apk	21	26	ge14
+com.leocardz.multitouch.test_19.apk	7	20	pre14
+compose_demo_app.apk	21	34	ge14
+demo_app.apk	19	29	ge14
+gles3jni.apk	18	18	ge14
+glmark2.apk	(absent; def=9)	23	pre14(def=GINGERBREAD)
+ndk_sample_endless_tunnel.apk	14	28	ge14
+oculus_vr_gl2hittestOXR.apk	24	30	ge14
+oculus_vr_gl2tri3dOXR.apk	24	30	ge14
+org.happysanta.gd_29.apk	8	19	pre14
+sample_sdl2_app.apk	14	26	ge14
+sample_unity_app.apk	22	30	ge14
+views_widgets_samples_flower_finder.apk	21	30	ge14
+spic-v1.4.0.apk	26	33	ge14
+Moonlight.V+.12.14.18.apk	22	35	ge14

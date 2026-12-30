@@ -1,0 +1,17 @@
+apk	stage	attribution	window_hit	atl_rc	counters	strict_ran_ok	quality
+AdaptiveIconDemo.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+com.ashwin.example.accelerometerdemo.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=2 lifecycle=3 signal=0	1	ran_ok
+com.leocardz.multitouch.test_19.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+compose_demo_app.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+demo_app.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+gles3jni.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+glmark2.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+ndk_sample_endless_tunnel.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+oculus_vr_gl2hittestOXR.apk	3-native	native_symbol	1	134	java=0 native=6 gl=0 vulkan=0 webview=0 service=4 lifecycle=0 signal=1	0	non-ran_ok:native_symbol
+oculus_vr_gl2tri3dOXR.apk	3-native	native_symbol	1	134	java=0 native=6 gl=0 vulkan=0 webview=0 service=4 lifecycle=0 signal=1	0	non-ran_ok:native_symbol
+org.happysanta.gd_29.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+sample_sdl2_app.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=4 signal=0	1	ran_ok
+sample_unity_app.apk	3-native	vulkan	1	10	java=0 native=0 gl=0 vulkan=1 webview=0 service=0 lifecycle=3 signal=2	0	non-ran_ok:vulkan
+views_widgets_samples_flower_finder.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+spic-v1.4.0.apk	missing	missing	0	0		0	non-ran_ok:missing
+Moonlight.V+.12.14.18.apk	missing	missing	0	0		0	non-ran_ok:missing

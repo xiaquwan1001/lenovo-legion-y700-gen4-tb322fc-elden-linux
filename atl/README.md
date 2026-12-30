@@ -19,6 +19,14 @@
   - `patches/`：`atl-20261205`（input accessors）、`atl-alertdialog-dismiss-20261222`（!383）、`atl-gap-r69`、`atl-r25`、`atl-r71`、`atl-r74`
   - `drafts/`：`atl-upstream-20261206`（!368/!369）、`atl-upstream-20261214-queueinput-offset-size`（!373）、`atl-upstream-20261215-compose-stubs`（!374）、`02-api-impl-fragment-activity-created`（!376）
   - `scripts/{atl-api-impl-patch.sh,atl-func-mediacodec.sh}`、`probes/atl-mediacodec/`
+  - `reports/`：`atl-gap-reapply-20261228`；r74/0002×multitouch 取舍 triage（2026-12-28）见
+    `atl/reports/atl-r74-0002-triage-20261228.md`（证据 `atl/reports/artifacts/atl-r74-0002-triage-20261228/`，
+    原型 `atl/api-impl/drafts/atl-r74-0002-triage-20261228/`）；r139 方案 C 落地/复跑（2026-12-28 完成；
+    16 枚复跑 14/16 实测 + 2 枚 APK 输入缺失未证实，multitouch 回 ran_ok，strict 11/14 实测）：
+    `atl/reports/atl-sdk-guard-r139-20261228.md`（证据 `atl/reports/artifacts/atl-sdk-guard-r139-20261228/`；
+    `--sdk-int` 探针 `atl/api-impl/scripts/atl-sdk-int-probe.sh` + `atl/api-impl/probes/atl-sdk-int/`，
+    上游备料 `atl/api-impl/drafts/atl-upstream-20261228-r139-sdk-guard/`；收尾（两枚缺失 APK 不可取回、
+    未证实结论保持、#131 只读现查 opened/0 评论）见 `atl/reports/atl-r139-close-20261228.md`）
 - `runtime/`：**运行时/沙箱/自编链/资源 SDK（跨功能面工具链）**
   - `patches/{atl-20261205-r22,atl-gap-r86-20261212}`、`drafts/atl-resources-sdk-issue-20261220/`
   - `scripts/{atl-run.sh,atl-sandbox.sh,atl-sandbox-matrix.sh,atl-sandbox-tmpdir.sh,atl-p0-build.sh,atl-wrap-repro.sh,atl-pthread-probe.sh,atl-desktop.sh}`

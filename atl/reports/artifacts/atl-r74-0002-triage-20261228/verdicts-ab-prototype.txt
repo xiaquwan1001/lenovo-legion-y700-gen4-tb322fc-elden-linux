@@ -1,0 +1,37 @@
+# Verdict evidence for t-20261228-b949f1 (2026-12-28, host-only, vscreen headless lob-remake)
+# Verdict files are in device/out/ (gitignored); raw runs remain there:
+#   device/out/atl-coverage-r138-20261228/ab-multitouch/{gapfix,no0002}/com.leocardz.multitouch.test_19/verdict.txt
+#   device/out/atl-triage-20261228/runs-guard/<apex>/verdict.txt
+#   device/out/atl-triage-20261228/runs-sdkint-cumulative/com.leocardz.multitouch.test_19/verdict.txt
+#   device/out/atl-coverage-r138-20261228/matrix.tsv
+
+## 1) r138 A/B (existing evidence, re-read this round; same APK / profile / fixture, only api-impl.jar differs)
+[r138 ab-multitouch/gapfix  = prefix-gapfix: nits jar + r69 + r71 + r74/0001 + r74/0002]
+stage=4-framework  attribution=system_service  counters=java=0 native=0 gl=0 vulkan=0 webview=0 service=4 lifecycle=0 signal=1  atl_rc=134 inner_rc=134 window_hit=1
+[raw/atl.log:158] Caused by: java.lang.UnsupportedOperationException: Failed to resolve attribute at index 0: TypedValue{t=0x2/d=0x7f010021 a=-1}
+    at android.content.res.TypedArray.getDrawable(TypedArray.java:894)
+    at android.widget.ImageView.<init>(ImageView.java:43)  ... ActionBarView.<init>(ActionBarView.java:218)
+
+[r138 ab-multitouch/no0002 = prefix ab-no-r74-0002: nits jar + r69 + r71 + r74/0001, NO r74/0002]
+stage=5-window  attribution=ran_ok  counters=java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0  atl_rc=124 inner_rc=124 window_hit=1
+
+## 2) r138 corpus matrix (prefix-cumulative, includes r74/0002)
+com.leocardz.multitouch.test_19.apk	4-framework	system_service	1	134	java=0 native=0 gl=0 vulkan=0 webview=0 service=4 lifecycle=0 signal=1	0	non-ran_ok:system_service
+views_widgets_samples_flower_finder.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+
+## 3) Prototype guard prefix (option C): prefix-guard = prefix-cumulative + 0002-resources-sdk-guarded.patch
+#    classes.dex sha256: cumulative 3498eed57dab9518ae4ddabd7791da56988781960648af3adf6af881af32d860
+#                        guard      d6d5307d00ce31e0158a51c102dfc8bb156cd6480b63f0c5c2becf11310ba99a
+#    (jar whole-file sha varies with zip timestamps: 8f874b4a... / 395c9e74... for two guard builds)
+#    Run: ATL_PREFIX=device/out/atl-triage-20261228/prefix-guard ATL_P2_OUT=.../runs-guard \
+#         bash atl/runtime/scripts/atl-sandbox.sh --run <apk> -t 75
+[com.leocardz.multitouch.test_19]  stage=5-window attribution=ran_ok  java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0 atl_rc=124
+[views_widgets_samples_flower_finder] stage=5-window attribution=ran_ok java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0 atl_rc=124
+[demo_app]                              stage=5-window attribution=ran_ok java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0 atl_rc=124  (negative control)
+[org.happysanta.gd_29]                  stage=5-window attribution=ran_ok java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0 atl_rc=124  (minSdk 8 < 14 control)
+
+## 4) Split-identity probe: prefix-cumulative (original 0002) + `--sdk-int 20`
+#    Original 0002 leaves resourcesSdkTmp at GINGERBREAD (9) in the -DBuild.VERSION.SDK_INT branch,
+#    so SDK_INT=20 but RESOURCES_SDK_INT=9 => appcompat Java takes the API-20 ActionBar path:
+#    java.lang.NoSuchMethodError: No virtual method setHomeButtonEnabled(Z)V in class Landroid/app/ActionBar;
+[com.leocardz.multitouch.test_19]  stage=4-framework attribution=java_class java=4 native=0 gl=0 vulkan=0 webview=0 service=3 lifecycle=0 signal=1 atl_rc=134

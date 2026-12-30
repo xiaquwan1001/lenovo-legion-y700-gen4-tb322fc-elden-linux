@@ -1,0 +1,2 @@
+GET /api/v4/projects/android_translation_layer%2Fandroid_translation_layer/issues/131/notes?per_page=100&sort=asc -> HTTP 401 {"message":"401 Unauthorized"}
+GET .../issues/131/discussions -> HTTP 401 {"message":"401 Unauthorized"}

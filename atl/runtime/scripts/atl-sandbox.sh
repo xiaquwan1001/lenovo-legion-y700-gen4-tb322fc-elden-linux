@@ -174,8 +174,15 @@ attribute() {
   #    前缀超串，宽正则会把 Moonlight 的成功读回误归 gl（\b 也不行，e 是词字符）。
   # ② GSK 自打的 `gdk_gl_context_make_current() failed`（带 `(android-translation-layer:N): Gdk-WARNING`
   #    前缀，sdl2 实测 5 行）按「谁打印的」剥离，不计 gl；App 的 GL 失败行从不带 Gdk-/Gtk- 前缀。
-  # GSK 自打行按「谁打印的」剥离后在干净流上计数（cnt() 第二参是文件名，过滤内容必须走管道）
+  # ③ 2026-12-28 第 137 轮：ATL 自己打的 GLES1 回退提示行
+  #    `HACK: eglCreateContext failed for GLES1; Creating desktop GL compatibility context instead, …`
+  #    （`src/api-impl-jni/egl/com_google_android_gles_jni_EGLImpl.c:72`）是**良性回退**（随后建桌面 GL 兼容
+  #    上下文、App 照常出窗，Moonlight 实测 `window_hit=1`/`lifecycle=3`），却命中 `eglCreate[A-Za-z]* failed`
+  #    ⇒ 把 Moonlight 误归 `3-native/gl`（r51 前缀不打印该行所以没命中；r127 树打印 ⇒ r137 重基线首现）。
+  #    按「谁打印的」整行剥掉（只认行首的 HACK 原文，不放过真实的 eglCreate* failed 失败行）。
+  # GSK 自打行 / ATL 良性回退行按「谁打印的」剥离后在干净流上计数（cnt() 第二参是文件名，过滤内容必须走管道）
   ng="$(LC_ALL=C grep -avE 'Gdk-WARNING.*gdk_gl_context_make_current' "$log" 2>/dev/null \
+        | LC_ALL=C grep -avE '^HACK: eglCreateContext failed for GLES1' 2>/dev/null \
         | LC_ALL=C grep -aciE 'EGL_BAD_|eglCreate[A-Za-z]* failed|eglMakeCurrent failed|eglSwapBuffers failed|mSurfaceIsBad: true|GLESv[23]|GLUtils|(^|[^A-Za-z_])glGetError' 2>/dev/null)"
   ng=$((ng + 0))
   ns="$(cnt 'system_server|systemservice|Pending exception |JNI DETECTED ERROR IN APPLICATION|NotificationManager|AccountManager|TelephonyManager|/sys/bus/iio|PackageParser.*(Unable|Unknown element)' "$log")"
@@ -593,6 +600,18 @@ do_self_test() {
   if [ "$n13" = 0 ]; then st_ok "S13 NEG: eglGetError: 12288 不计 gl（gl=0）"; else st_fail "S13 失效：eglGetError: 12288 被计 gl（gl=$n13）"; fi
   if [ "$n14" = 0 ]; then st_ok "S14 NEG: GSK 自打 gdk_gl_context 行不计 gl（gl=0）"; else st_fail "S14 失效：GSK 自打行被计 gl（gl=$n14）"; fi
   if [ "$n15" -gt 0 ]; then st_ok "S15 POS: 真失败（eglMakeCurrent failed）仍计 gl（gl=$n15）"; else st_fail "S15 失效：真失败没被计 gl"; fi
+
+  # S18/S19（2026-12-28 第 137 轮）：ATL 自己的 GLES1 回退提示行不算 gl；真 eglCreateContext 失败仍算。
+  # NEG：`HACK: eglCreateContext failed for GLES1; …`（行首 HACK，历史前缀不打印 ⇒ r137 重基线首现）
+  # POS（控制）：去掉 HACK 前缀的真失败行（`eglCreateContext failed`）仍必须计 gl（防过滤面过宽）。
+  local f18="$tmp/gl-neg-gles1-hack.txt" f19="$tmp/gl-pos-eglcreate.txt"
+  printf 'HACK: eglCreateContext failed for GLES1; Creating desktop GL compatibility context instead, which should be mostly compatible. If possible switch to a GLES1 supporting driver. (eg. Mesa build with '\''-D gles1=enabled'\'')\n' > "$f18"
+  printf 'eglCreateContext failed for GLES1 (EGL_BAD_CONFIG)\n' > "$f19"
+  local n18 n19
+  n18="$(LC_ALL=C grep -avE '^HACK: eglCreateContext failed for GLES1' "$f18" 2>/dev/null | LC_ALL=C grep -aciE "$gl_pat" 2>/dev/null)"; n18=$((n18+0))
+  n19="$(LC_ALL=C grep -avE '^HACK: eglCreateContext failed for GLES1' "$f19" 2>/dev/null | LC_ALL=C grep -aciE "$gl_pat" 2>/dev/null)"; n19=$((n19+0))
+  if [ "$n18" = 0 ]; then st_ok "S18 NEG: ATL 良性 HACK eglCreateContext failed for GLES1 行不计 gl（gl=0）"; else st_fail "S18 失效：ATL 良性 GLES1 回退行被计 gl（gl=$n18）"; fi
+  if [ "$n19" -gt 0 ]; then st_ok "S19 POS: 真 eglCreateContext failed（无 HACK 前缀）仍计 gl（gl=$n19）"; else st_fail "S19 失效：真 eglCreateContext 失败没被计 gl"; fi
 
   # S16/S17（2026-12-15 第 104 轮）：沙箱内 TMPDIR 必须固定到 /tmp（= SB_TMP），不得继承宿主
   # TMPDIR（宿主 TMPDIR 可能指向未 bound 的目录 ⇒ GdkPixbuf 解码失败 ⇒ multitouch 掉到

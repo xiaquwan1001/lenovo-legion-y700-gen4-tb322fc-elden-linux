@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Build.VERSION 读数探针的最小 manifest（r139）。
+  无资源、无权限、无服务：整枚 APK = 本 manifest + 一枚 classes.dex。
+  minSdk=14 / targetSdk=29：无 sdk-int 覆盖时 guarded 0002 应得 SDK_INT=14、RESOURCES_SDK_INT=29。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.example.atlsdkintprobe">
+    <uses-sdk android:minSdkVersion="14" android:targetSdkVersion="29" />
+    <application android:label="atl-sdkint-probe">
+        <activity android:name=".SdkIntProbeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

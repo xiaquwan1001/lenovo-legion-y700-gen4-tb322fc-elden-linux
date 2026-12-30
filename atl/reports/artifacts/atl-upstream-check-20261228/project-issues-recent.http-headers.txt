@@ -1,0 +1,36 @@
+HTTP/1.1 200 Connection established
+
+HTTP/2 200 
+date: Mon, 28 Dec 2026 11:39:35 GMT
+content-type: application/json
+content-length: 212703
+cf-ray: a71049088d0158d6-KIX
+cf-cache-status: BYPASS
+accept-ranges: bytes
+cache-control: max-age=0, private, must-revalidate
+etag: W/"acdf9b5dabcee94368688ad73039ed8e"
+link: <https://gitlab.com/api/v4/projects/android_translation_layer%2Fandroid_translation_layer/issues?id=android_translation_layer%2Fandroid_translation_layer&order_by=updated_at&page=2&per_page=50&sort=desc&state=all&with_labels_details=false>; rel="next", <https://gitlab.com/api/v4/projects/android_translation_layer%2Fandroid_translation_layer/issues?id=android_translation_layer%2Fandroid_translation_layer&order_by=updated_at&page=1&per_page=50&sort=desc&state=all&with_labels_details=false>; rel="first", <https://gitlab.com/api/v4/projects/android_translation_layer%2Fandroid_translation_layer/issues?id=android_translation_layer%2Fandroid_translation_layer&order_by=updated_at&page=3&per_page=50&sort=desc&state=all&with_labels_details=false>; rel="last"
+server: cloudflare
+strict-transport-security: max-age=31536000
+vary: Origin
+content-security-policy: default-src 'none'
+gitlab-lb: haproxy-main-http-us-east1-c-6f5c7974db-wnx9h
+gitlab-sv: api-gke-us-east1-c
+nel: {"max_age": 0}
+ratelimit-limit: 500
+ratelimit-name: throttle_unauthenticated_api
+ratelimit-observed: 4
+ratelimit-remaining: 496
+ratelimit-reset: 1798458006
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-gitlab-meta: {"correlation_id":"a71049088d0158d6-KIX","version":"1"}
+x-next-page: 2
+x-page: 1
+x-per-page: 50
+x-prev-page: 
+x-request-id: a71049088d0158d6-KIX
+x-runtime: 0.443883
+x-total: 132
+x-total-pages: 3
+

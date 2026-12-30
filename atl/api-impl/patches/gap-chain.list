@@ -1,0 +1,8 @@
+# atl-api-impl-patch.sh 默认补丁链（Java-only；r138 常驻，r139 0002 为 guarded 形态）
+# 顺序固定：r69 setTransitionGroup → r71 fragment 派发 → r74 WindowInsets.inset → r74 resources-sdk(guarded r139) → alertdialog dismiss
+# 常驻防回归：任何从上游源码树重建 api-impl.jar 的路径都必须带上这条链（见 local-gap-manifest.tsv / atl-gap-audit.sh --gate）
+atl/api-impl/patches/atl-gap-r69-20261209/0001-ViewGroup-setTransitionGroup-stub.patch
+atl/api-impl/patches/atl-r71-20261209/0001-fragment-lifecycle-dispatch-defer.patch
+atl/api-impl/patches/atl-r74-20261210/0001-windowinsets-inset-stub.patch
+atl/api-impl/patches/atl-r74-20261210/0002-resources-sdk-from-targetSdk.patch
+atl/api-impl/patches/atl-alertdialog-dismiss-20261222/0001-alertdialog-builder-setondismiss.patch

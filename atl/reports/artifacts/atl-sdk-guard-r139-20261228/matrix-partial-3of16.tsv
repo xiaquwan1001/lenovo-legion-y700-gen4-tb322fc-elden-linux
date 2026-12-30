@@ -1,0 +1,17 @@
+apk	stage	attribution	window_hit	atl_rc	counters	strict_ran_ok	quality
+AdaptiveIconDemo.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+com.ashwin.example.accelerometerdemo.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=2 lifecycle=3 signal=0	1	ran_ok
+com.leocardz.multitouch.test_19.apk	5-window	ran_ok	1	124	java=0 native=0 gl=0 vulkan=0 webview=0 service=0 lifecycle=3 signal=0	1	ran_ok
+compose_demo_app.apk	missing	missing	0	0		0	non-ran_ok:missing
+demo_app.apk	missing	missing	0	0		0	non-ran_ok:missing
+gles3jni.apk	missing	missing	0	0		0	non-ran_ok:missing
+glmark2.apk	missing	missing	0	0		0	non-ran_ok:missing
+ndk_sample_endless_tunnel.apk	missing	missing	0	0		0	non-ran_ok:missing
+oculus_vr_gl2hittestOXR.apk	missing	missing	0	0		0	non-ran_ok:missing
+oculus_vr_gl2tri3dOXR.apk	missing	missing	0	0		0	non-ran_ok:missing
+org.happysanta.gd_29.apk	missing	missing	0	0		0	non-ran_ok:missing
+sample_sdl2_app.apk	missing	missing	0	0		0	non-ran_ok:missing
+sample_unity_app.apk	missing	missing	0	0		0	non-ran_ok:missing
+views_widgets_samples_flower_finder.apk	missing	missing	0	0		0	non-ran_ok:missing
+spic-v1.4.0.apk	missing	missing	0	0		0	non-ran_ok:missing
+Moonlight.V+.12.14.18.apk	missing	missing	0	0		0	non-ran_ok:missing

@@ -1,0 +1,26 @@
+HTTP/2 200 
+date: Mon, 28 Dec 2026 09:25:26 GMT
+content-type: application/json
+content-length: 3043
+cf-ray: a70f84885e15781d-HKG
+cf-cache-status: BYPASS
+cache-control: max-age=0, private, must-revalidate
+etag: W/"6a3feeba3dc6c3fedb05bb1da9339a2b"
+server: cloudflare
+strict-transport-security: max-age=31536000
+vary: Origin
+content-security-policy: default-src 'none'
+gitlab-lb: haproxy-main-http-us-east1-d-7879b8bc68-cs7gz
+gitlab-sv: api-gke-us-east1-d
+nel: {"max_age": 0}
+ratelimit-limit: 500
+ratelimit-name: throttle_unauthenticated_api
+ratelimit-observed: 1
+ratelimit-remaining: 499
+ratelimit-reset: 1798449987
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-gitlab-meta: {"correlation_id":"a70f84885e15781d-HKG","version":"1"}
+x-request-id: a70f84885e15781d-HKG
+x-runtime: 0.188349
+

@@ -1,0 +1,53 @@
+# ARSC resource evidence for the r74/0002 x multitouch triage (2026-12-28, read-only)
+# Reproduce: PYTHONPATH=/tmp/pylibs python3 probe_resources.py <apk> [theme ids...]
+# (androguard 4.1.4; installed read-only via `pip install --target /tmp/pylibs androguard`)
+
+$ PYTHONPATH=/tmp/pylibs python3 probe_resources.py \
+    device/out/atl-20261204/src/atl_test_apks/com.leocardz.multitouch.test_19.apk \
+    0x7f0b0003 0x7f0b0000 0x7f0b003e 0x7f0b0047 0x7f0b004a
+apk=device/out/atl-20261204/src/atl_test_apks/com.leocardz.multitouch.test_19.apk
+uses-sdk minSdkVersion=7 targetSdkVersion=20
+
+== styles containing attr 0x7f010021 (app homeAsUpIndicator) or 0x0101030b (framework)
+  App.ThemeMain                                 cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> key=0x7f010021 (homeAsUpIndicator) -> 0x7f020067
+  App.ThemeMain                                 cfg=<ARSCResTableConfig 'v14'=(0, 0, 0, 0, 0, 14, 0, 0, 0)> key=0x101030b (framework) -> 0x7f020067
+  App.ThemeMainWhite                            cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> key=0x7f010021 (homeAsUpIndicator) -> 0x7f020012
+  App.ThemeMainWhite                            cfg=<ARSCResTableConfig 'v14'=(0, 0, 0, 0, 0, 14, 0, 0, 0)> key=0x101030b (framework) -> 0x7f020012
+  Theme.Base.AppCompat                          cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> key=0x7f010021 (homeAsUpIndicator) -> 0x7f020012
+  Theme.Base.AppCompat.Light                    cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> key=0x7f010021 (homeAsUpIndicator) -> 0x7f020013
+  Theme.Base.AppCompat.Light.DarkActionBar      cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> key=0x7f010021 (homeAsUpIndicator) -> 0x7f020012
+
+== theme chain variants (activity theme = 0x7f0b0003 App.ThemeMainWhite)
+style 0x7f0b0003 App.ThemeMainWhite
+  cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> parent=0x7f0b0000 App.Theme
+      key=0x7f010021 -> 0x7f020012
+  cfg=<ARSCResTableConfig 'v14'=(0, 0, 0, 0, 0, 14, 0, 0, 0)> parent=0x7f0b0000 App.Theme
+      key=0x101030b -> 0x7f020012
+style 0x7f0b0000 App.Theme
+  cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> parent=0x7f0b003e Theme.AppCompat.Light
+  cfg=<ARSCResTableConfig 'v14'=(0, 0, 0, 0, 0, 14, 0, 0, 0)> parent=0x7f0b003e Theme.AppCompat.Light
+style 0x7f0b003e Theme.AppCompat.Light
+  cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> parent=0x7f0b0047 Theme.Base.AppCompat.Light
+style 0x7f0b0047 Theme.Base.AppCompat.Light
+  cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> parent=0x7f0b004a Theme.Base.Light
+      key=0x7f010021 -> 0x7f020013
+  cfg=<ARSCResTableConfig 'v14'=(0, 0, 0, 0, 0, 14, 0, 0, 0)> parent=0x103006e
+style 0x7f0b004a Theme.Base.Light
+  cfg=<ARSCResTableConfig ''=(0, 0, 0, 0, 0, 0, 0, 0, 0)> parent=0x103000c
+  cfg=<ARSCResTableConfig 'v11'=(0, 0, 0, 0, 0, 11, 0, 0, 0)> parent=0x103006e
+
+== res/layout/abc_action_bar_home.xml (app attr reference in android:src)
+  <view xmlns:android="http://schemas.android.com/apk/res/android" android:background="?7F010001" android:layout_width="-2" android:layout_height="-1" class="android.support.v7.internal.widget.ActionBarView$HomeView">
+  <ImageView android:layout_gravity="0x00000013" android:id="@7F080021" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:layout_marginRight="16777208.000000dip" android:src="?7F010021"/>
+  <ImageView android:layout_gravity="0x00000011" android:id="@7F080003" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@7F070001" android:layout_marginRight="8.000000dip" android:layout_marginBottom="@7F070001" android:scaleType="3" android:adjustViewBounds="true"/>
+
+$ PYTHONPATH=/tmp/pylibs python3 probe_resources.py \
+    device/out/atl-20261204/src/atl_test_apks/views_widgets_samples_flower_finder.apk
+apk=device/out/atl-20261204/src/atl_test_apks/views_widgets_samples_flower_finder.apk
+uses-sdk minSdkVersion=21 targetSdkVersion=30
+
+== styles containing attr 0x7f010021 (app homeAsUpIndicator) or 0x0101030b (framework)
+(no hits — flower_finder does not carry the old appcompat v14-override theme shape)
+
+== res/layout/abc_action_bar_home.xml (app attr reference in android:src)
+  (not present in this APK)

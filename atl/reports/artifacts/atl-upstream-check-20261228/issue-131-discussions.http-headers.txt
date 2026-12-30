@@ -1,0 +1,27 @@
+HTTP/1.1 200 Connection established
+
+HTTP/2 401 
+date: Mon, 28 Dec 2026 11:39:30 GMT
+content-type: application/json
+content-length: 30
+cf-ray: a71048e878638caf-KIX
+cf-cache-status: BYPASS
+cache-control: no-store, private, max-age=0
+server: cloudflare
+strict-transport-security: max-age=31536000
+vary: Origin
+content-security-policy: default-src 'none'
+gitlab-lb: haproxy-main-http-us-east1-d-7879b8bc68-zkc8j
+gitlab-sv: api-gke-us-east1-d
+nel: {"max_age": 0}
+ratelimit-limit: 500
+ratelimit-name: throttle_unauthenticated_api
+ratelimit-observed: 3
+ratelimit-remaining: 497
+ratelimit-reset: 1798458029
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-gitlab-meta: {"correlation_id":"a71048e878638caf-KIX","version":"1"}
+x-request-id: a71048e878638caf-KIX
+x-runtime: 0.029690
+
