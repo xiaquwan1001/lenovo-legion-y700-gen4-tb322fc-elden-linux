@@ -1,0 +1,14 @@
+[BOX64] Dynarec for ARM64, with extension: ASIMD AES CRC32 PMULL ATOMICS SHA1 SHA2 USCAT FLAGM LRCPC LRCPC2 FCMA
+[BOX64] Running on ARMv8 Processor rev 0 (v8l) with 28 cores, pagesize: 4096
+[BOX64] Will use hardware counter measured at 1.0 GHz emulating 2.0 GHz
+[BOX64] Detected 48bits at least of address space
+[BOX64] Warning, program break not found
+[BOX64] Counted 90 Env var
+[BOX64] Library search path: 
+[BOX64] Binary search path: ./:bin/:/home/xuqianhui/.local/share/pi-node/current/bin/:/home/xuqianhui/.local/share/pi-node/current/bin/:/home/xuqianhui/.local/opt/adb-guard/bin/:/home/xuqianhui/.pi/agent/bin/:/home/xuqianhui/.local/opt/platform-tools/:/home/xuqianhui/.local/bin/:/home/xuqianhui/bin/:/home/xuqianhui/.cargo/bin/:/home/xuqianhui/go/bin/:/home/xuqianhui/.local/share/fnm/aliases/default/bin/:/home/xuqianhui/.local/share/fnm/:/home/xuqianhui/.dotnet/tools/:/usr/local/sbin/:/usr/local/bin/:/usr/sbin/:/usr/bin/:/sbin/:/bin/
+[BOX64] Looking for /home/xuqianhui/y700-elden/out/glibc-rootfs/root/probe-x86_64
+[BOX64] BOX64ENV: Variables overridden:
+	BOX64_LOG=1
+	BOX64_NOBANNER=1
+[BOX64] Rename process to "probe-x86_64"
+[BOX64] Warning, box64 is not really compatible with staticaly linked binaries. Expect crash!

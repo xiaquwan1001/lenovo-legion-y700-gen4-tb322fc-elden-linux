@@ -1,0 +1,4 @@
+23b48c6e24890c102b23940f8afcc0dd17f4666809ed995cc3902b534c2308dd  /home/xuqianhui/y700-elden/pkgs-x86/box64-generic-arm_0.4.5+20261215T002520.4a7c358-1_arm64.deb
+58e26dabbff224b34abcdd55418386fe54584c11d5e85d8a65d3827c0176e059  /home/xuqianhui/y700-elden/out/glibc-rootfs/usr/local/bin/box64
+6e0854badc79827d5df1f26c5365daac4f2019700aa28b49d293a5535ce8422c  /home/xuqianhui/y700-elden/out/x86-probe-x86_64
+6e0854badc79827d5df1f26c5365daac4f2019700aa28b49d293a5535ce8422c  /home/xuqianhui/y700-elden/out/glibc-rootfs/root/probe-x86_64

@@ -1,11 +1,11 @@
 # gaming/ — x86 模拟 / Steam / Limbus（按两条路线分小节）
 
-> 2026-12-26 主题内细分：`limbus/`（反作弊/rootcap 捕获）与 `steam-x86/`（G3 Steam/Proton/x86）。
+> 2026-12-26 主题内细分：`limbus/`（Limbus 游戏存活 / AppSealing rootcap 捕获）与 `steam-x86/`（G3 Steam/Proton/x86）。
 > 归档 `archive/`、主题根通用脚本 `scripts/` 留主题根。不新增顶层、不动上游形状。
 
 ## 目录
 
-- `limbus/`：**Limbus/AppSealing rootcap 捕获与本机 root 路径**
+- `limbus/`：**Limbus 游戏存活（ARM Linux 上启动；AppSealing rootcap 捕获与本机 root 路径）**
   - `patches/limbus-rootcap-*/`：设备侧捕获套件（ftrace kprobe/uprobe + 内存 dump + `.sealing_reports` 只读）
   - `scripts/limbus-rootcap/`、`scripts/limbus-localversion-ab-arm.sh`：主机侧套件/selftest 夹具/身份 A/B 脚本
   - `reports/limbus-*`、`reports/route-plan-20261220-limbus-zuxos-prep.md`、`reports/artifacts/{limbus-*,r108,r109,r116,r121,r127,droidloom-deploy-20261126}/`
@@ -22,12 +22,12 @@
 
 ## 边界 / 上游 / 溯源（吸收自 armlinux-gaming，2026-12-22）
 
-通用 ARM Linux 游戏运行路线仓：**Limbus/AppSealing 反作弊研究** + **Steam/Proton 与 x86 兼容层路线**。
+通用 ARM Linux 游戏运行路线仓：**Limbus 游戏存活（在 ARM Linux 上启动，AppSealing 探测面取证）** + **Steam/Proton 与 x86 兼容层路线**。
 测试机为 Y700 平板，但设备 profile、内核/显示链补丁与真机镜像证据留设备主仓（来源用 `git log -3 -- gaming/MIGRATION.md` 复核）。
 
 ## 边界
 
-- **Limbus 反作弊（AppSealing）**
+- **Limbus 游戏存活（ARM Linux 上启动 + AppSealing 探测面）**
   - `limbus/patches/limbus-rootcap-*`：设备侧捕获套件（ftrace kprobe/uprobe + 内存 dump + `.sealing_reports` 只读）
   - `limbus/scripts/limbus-rootcap/*`、`limbus/scripts/limbus-localversion-ab-arm.sh`：主机侧套件与 selftest fixtures
   - `limbus/reports/limbus-*`、`limbus/reports/artifacts/limbus-*`：报告与证据

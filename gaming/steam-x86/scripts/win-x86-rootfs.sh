@@ -13,12 +13,18 @@
 #   gaming/steam-x86/scripts/win-x86-rootfs.sh deploy <host>      # scp 到 <host>:/root/glibc-rootfs 并挂载验证
 #   gaming/steam-x86/scripts/win-x86-rootfs.sh debootstrap        # debootstrap 交叉构建（需 root + qemu）
 #
+# 环境变量（不再写死个人家目录）：
+#   X86_OUT_DIR     默认 <repo>/out（.gitignore 排除）
+#   X86_ASSETS_DIR  默认 <repo>/pkgs-x86（.gitignore 排除）
+#   ROOTFS          默认 $X86_OUT_DIR/glibc-rootfs
+#   X86_PROXY/HTTP_PROXY  可选；不设则只直连（失败才需要代理）
+#
 # 本机既有教训：github/镜像直连/代理会反转且静默卡死 → 双路径 + precheck。
 set -eu
 HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
-DIR="$HERE/out"
-ASSETS="$HERE/pkgs-x86"
-PROXY="${HTTP_PROXY:-http://127.0.0.1:7897}"
+DIR="${X86_OUT_DIR:-$HERE/out}"
+ASSETS="${X86_ASSETS_DIR:-$HERE/pkgs-x86}"
+PROXY="${X86_PROXY:-${HTTP_PROXY:-${HTTPS_PROXY:-}}}"
 ROOTFS="${ROOTFS:-$DIR/glibc-rootfs}"
 UBUNTU_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
 UBUNTU_SHA="a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2"
@@ -29,7 +35,7 @@ fetch() { # fetch <url> <out> [sha256]
   [ -s "$o" ] && { echo "exists: $o"; }
   if [ ! -s "$o" ]; then
     curl -L --http1.1 --retry 2 --retry-delay 2 -C - --connect-timeout 12 --max-time 900 --noproxy '*' -o "$o" "$u" \
-      || curl -L --http1.1 --retry 2 --retry-delay 2 -C - --connect-timeout 12 --max-time 900 -x "$PROXY" -o "$o" "$u"
+      || { [ -n "$PROXY" ] && curl -L --http1.1 --retry 2 --retry-delay 2 -C - --connect-timeout 12 --max-time 900 -x "$PROXY" -o "$o" "$u"; }
   fi
   if [ -n "$s" ]; then echo "$s  $o" | sha256sum -c -; fi
 }
