@@ -1,3 +1,0 @@
-up 2 minutes
-7.3.1-debug-vk184-00003-gec74c4795a43
-androidboot.slot_suffix=_b

@@ -1,2 +1,0 @@
-com.android.droidloom.ime/.HostInputMethod
-org.fossify.keyboard/.services.SimpleKeyboardIME

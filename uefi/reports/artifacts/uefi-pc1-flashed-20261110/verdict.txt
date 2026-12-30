@@ -1,1 +1,0 @@
-VERDICT=RECOVERED T_total_s=37.0

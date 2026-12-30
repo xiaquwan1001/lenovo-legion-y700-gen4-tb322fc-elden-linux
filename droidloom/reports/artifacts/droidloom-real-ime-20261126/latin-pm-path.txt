@@ -1,1 +1,0 @@
-package:/product/app/LatinIME/LatinIME.apk

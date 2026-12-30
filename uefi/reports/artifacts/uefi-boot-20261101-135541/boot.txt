@@ -1,3 +1,0 @@
-Sending 'boot.img' (2384 KB)                       OKAY [  0.055s]
-Booting                                            FAILED (remote: 'Failed to load/authenticate boot image: Invalid Parameter')
-fastboot: error: Command failed

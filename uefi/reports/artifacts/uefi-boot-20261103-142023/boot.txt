@@ -1,3 +1,0 @@
-Sending 'boot.img' (82544 KB)                      OKAY [  1.873s]
-Booting                                            OKAY [ 10.106s]
-Finished. Total time: 12.025s
