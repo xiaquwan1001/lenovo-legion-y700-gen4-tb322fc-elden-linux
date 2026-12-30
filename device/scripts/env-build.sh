@@ -81,10 +81,21 @@ export KDIR
 kbuild() {
 	local jobs=${JOBS:-$(nproc)} granted rc=0
 	local owner=${BUILD_SLOT_OWNER:-y700-elden:kbuild-$(basename "${0%.sh}")}
-	local took=0
-	if [ "${ELDEN_NO_SLOT:-0}" != 1 ] && command -v build-slot >/dev/null 2>&1; then
-		if granted=$(build-slot take "$owner" --jobs "$jobs" --pid $$ --quiet 2>/dev/null) &&
-			[ -n "$granted" ] && [ "$granted" -ge 1 ] 2>/dev/null; then
+	local receipt slot_id='' took=0
+	if [ "${ELDEN_NO_SLOT:-0}" != 1 ]; then
+		# host-budget 的 --quiet 不输出授予值。取完整回执，只解析固定前缀；
+		# 兼容只返回数字的旧入口。拿到 ID 后只释放本次租约。
+		if command -v build-slot >/dev/null 2>&1 &&
+			receipt=$(build-slot take "$owner" --jobs "$jobs" --pid $$ 2>/dev/null); then
+			if [[ $receipt =~ ^TAKE[[:space:]]id=([a-zA-Z0-9._-]+)[[:space:]]-j([1-9][0-9]*)[[:space:]]owner= ]]; then
+				slot_id=${BASH_REMATCH[1]}
+				granted=${BASH_REMATCH[2]}
+			elif [[ $receipt =~ ^[1-9][0-9]*$ ]]; then
+				granted=$receipt
+			else
+				echo "[env] ERROR: build-slot take 成功但授予值不可核，停止构建（owner=$owner pid=$$）" >&2
+				return 1
+			fi
 			took=1
 			[ "$granted" != "$jobs" ] && echo "[env] build-slot: 申请 -j$jobs，实得 -j$granted（他人在用，口径见硬规则 17）" >&2
 			jobs=$granted
@@ -96,9 +107,10 @@ kbuild() {
 			echo "[env] WARNING: build-slot 未取到槽位，按 -j$jobs 直接编（未公示；建议先 build-slot avail）" >&2
 		fi
 	fi
-	make -C "$KDIR" -j"$jobs" ${LOCALVERSION:+LOCALVERSION=$LOCALVERSION} "$@"
-	rc=$?
-	if [ "$took" = 1 ]; then
+	make -C "$KDIR" -j"$jobs" ${LOCALVERSION:+LOCALVERSION=$LOCALVERSION} "$@" || rc=$?
+	if [ -n "$slot_id" ]; then
+		build-slot drop "$slot_id" >/dev/null 2>&1 || echo "[env] WARNING: build-slot drop $slot_id 失败" >&2
+	elif [ "$took" = 1 ]; then
 		build-slot drop --owner "$owner" >/dev/null 2>&1 || true
 	fi
 	return $rc

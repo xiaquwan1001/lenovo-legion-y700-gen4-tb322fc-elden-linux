@@ -9,11 +9,11 @@
 #   3) 串口有 `Run /init as init process`
 #   4) 串口有 `Console: switching to colour frame buffer device`（-device ramfb 下 fbcon 有后端）
 #
-# 用法（默认路径不动，向后兼容）：
+# 用法（默认全链模式）：
 #   bash device/scripts/qemu-full-chain-smoke.sh [--keep] [IMAGE] [INITRD]   （BOOT_WAIT=150 秒上限）
 #   IMAGE   默认 device/out/vk188-bootfiles/Image（vk188 sysfbfb）
 #   INITRD  默认 device/out/initramfs-slim.cpio.gz（thin initrd，QEMU 无 UDC/无 linux17，够判据）
-#   --keep  保留 /tmp/qfc 工作区与 qemu 进程（调试用）
+#   --keep  保留本次独立工作区；从输出的 serial.log 取证。QFC_TMPDIR 指定已存在的父目录（默认 /tmp）。
 #
 # GRUB 菜单 QMP 自动化模式（L2 预演轨，纯主机；见 uefi/grub-esp/drafts/fixture-draft-20261226.md §2/§5.2 P0-3）：
 #   bash device/scripts/qemu-full-chain-smoke.sh --menu-qmp [--artifacts DIR] [--menu-cfg FILE]
@@ -82,11 +82,11 @@ command -v mkfs.vfat >/dev/null || { echo "缺 mkfs.vfat（dosfstools）" >&2; e
 python3 -c 'import pyfatfs' 2>/dev/null || pip install --user --break-system-packages --quiet pyfatfs
 
 # ==========================================================================
-# 默认路径（--menu-qmp 未给）：行为/判据/工作区与 2026-11-27 版完全一致
+# 默认全链：每次新建目录，既不清除并发任务的产物，也不复用旧判据。
 # ==========================================================================
 if [ "$MENU_QMP" = 0 ]; then
-	W=/tmp/qfc
-	rm -rf "$W"; mkdir -p "$W"
+	W=$(mktemp -d -- "${QFC_TMPDIR:-/tmp}/qfc-XXXXXX") || exit 2
+	echo "[qemu] workdir=$W"
 	# 1) GRUB standalone（含 search_fs_file；菜单内嵌）
 	cat > "$W/menu.cfg" <<'EOF'
 set timeout=2
@@ -100,8 +100,8 @@ EOF
 	  CFG=$W/menu.cfg GRUB_FONT_SIZE=40 bash "$ROOT/uefi/grub-esp/scripts/grub-arm64-standalone.sh" >&2 || exit 3
 
 	# 2) 真 FAT32 ESP（≈100 MB 够 64 MiB Image + initrd；不使用 vvfat，见头注）
-	dd if=/dev/zero of=$W/esp.img bs=1M count=320 2>/dev/null
-	mkfs.vfat -n ELDENQEMU $W/esp.img >/dev/null
+	dd if=/dev/zero of="$W/esp.img" bs=1M count=320 2>/dev/null || exit 3
+	mkfs.vfat -n ELDENQEMU "$W/esp.img" >/dev/null || exit 3
 	python3 - "$W/esp.img" "$W/grub-build/grubaa64.efi" "$IMAGE" "$INITRD" <<'PY' || exit 3
 import sys
 from pyfatfs.PyFatFS import PyFatFS
@@ -121,18 +121,18 @@ PY
 
 	# 3) 跑 QEMU（ramfb + 串口文件；最多 180 s）
 	timeout 180 $QEMU -M virt,acpi=off -cpu cortex-a72 -m 2048 -smp 4 \
-	  -bios "$BIOS" -drive file=$W/esp.img,format=raw,if=virtio \
-	  -display none -device ramfb -serial file:$W/serial.log \
-	  -monitor unix:$W/mon.sock,server,nowait >/dev/null 2>&1 &
+	  -bios "$BIOS" -drive "file=$W/esp.img,format=raw,if=virtio" \
+	  -display none -device ramfb -serial "file:$W/serial.log" \
+	  -monitor "unix:$W/mon.sock,server,nowait" >/dev/null 2>&1 &
 	QPID=$!
 	# 等到「判据都出现」或超时再杀（★ 2026-11-27 修：原实现一看到 `Linux version` 就 kill，
 	# 而 J3/J4 发生在 20–40 s 之后 ⇒ 两条判据**结构上不可能 PASS**，基线同样 2/4（假红）。
 	# 现在的语义：轮询到 J3+J4 都出现（提前收工）或 BOOT_WAIT 秒到点；两种都只杀 QEMU，不改判据。）
 	_t0=$(date +%s)
 	for _ in $(seq 1 $((BOOT_WAIT / 3))); do
-		[ -e $W/serial.log ] || { sleep 3; continue; }
-		grep -aq "Run /init as init process" $W/serial.log 2>/dev/null && \
-		  grep -aq "Console: switching to colour" $W/serial.log 2>/dev/null && break
+		[ -e "$W/serial.log" ] || { sleep 3; continue; }
+		grep -aq "Run /init as init process" "$W/serial.log" 2>/dev/null && \
+		  grep -aq "Console: switching to colour" "$W/serial.log" 2>/dev/null && break
 		[ $(( $(date +%s) - _t0 )) -ge "$BOOT_WAIT" ] && break
 		sleep 3
 	done
@@ -141,13 +141,13 @@ PY
 
 	# 4) 判据
 	pass=0
-	chk() { if grep -aq "$1" $W/serial.log; then echo "PASS: $2"; pass=$((pass+1)); else echo "FAIL: $2"; fi; }
+	chk() { if grep -aq "$1" "$W/serial.log"; then echo "PASS: $2"; pass=$((pass+1)); else echo "FAIL: $2"; fi; }
 	chk "Linux version"                    "J1 Linux version（内核真跑起来）"
 	chk "efi: EFI v"                       "J2 EFI-stub 交接（非 -kernel 直装）"
 	chk "Run /init as init process"        "J3 initramfs 执行到 /init"
 	chk "Console: switching to colour"     "J4 ramfb fbcon 有后端（simpledrm）"
 	echo "---- serial.log: $W/serial.log"
-	[ "$KEEP" = 1 ] || rm -rf "$W"
+	[ "$KEEP" = 1 ] || rm -rf -- "$W"
 	[ "$pass" = 4 ] && { echo "== FULL-CHAIN PASS (4/4)"; exit 0; } || { echo "== FULL-CHAIN FAIL ($pass/4)"; exit 1; }
 fi
 

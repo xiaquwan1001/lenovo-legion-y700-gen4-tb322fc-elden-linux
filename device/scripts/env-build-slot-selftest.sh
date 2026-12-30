@@ -33,7 +33,11 @@ echo "$*" >>"${STUB_LOG:-/dev/null}"
 case "$1" in
 take)
 	[ "${STUB_TAKE_RC:-0}" != 0 ] && exit "${STUB_TAKE_RC}"
-	printf '%s' "${STUB_GRANT:-7}"
+	if [ "${STUB_RECEIPT:-}" = host ]; then
+		[[ " $* " == *' --quiet '* ]] || printf 'TAKE id=123-45-test -j3 owner=%s（预算 26，剩余 23）\n' "$2"
+	else
+		printf '%s' "${STUB_GRANT:-7}"
+	fi
 	exit 0 ;;
 drop) exit 0 ;;
 *) exit 0 ;;
@@ -50,7 +54,7 @@ run_kbuild() { # run_kbuild <extra env...> → 输出到 $TMP/out.<n>
 	# 注意顺序：默认值写在 "$@" 之前，后面的显式赋值才能覆盖（env 是后写生效）
 	STUB_LOG=$TMP/log.$n env PATH="$TMP/bin:$PATH" KDIR="$TMP/K" JOBS=9 \
 		BUILD_SLOT_OWNER=y700-elden:selftest "$@" \
-		bash -c "cd '$REPO' && . '$ENV_BUILD' && kbuild all" >"$TMP/out.$n" 2>&1
+		bash -ec "cd '$REPO' && . '$ENV_BUILD' && kbuild all" >"$TMP/out.$n" 2>&1
 	echo $? >"$TMP/rc.$n"
 }
 
@@ -80,6 +84,13 @@ chk "④ 严格档不编" '! grep -q "MAKEFLAGS=" "$TMP/out.4"'
 run_kbuild 5 ELDEN_NO_SLOT=1 JOBS=6
 chk "⑤ 跳过槽位（无 take 调用）" '[ ! -s "$TMP/log.5" ]'
 chk "⑤ 用请求值编" 'grep -q "MAKEFLAGS= -j6" "$TMP/out.5"'
+
+# host-budget 的 --quiet 成功时无输出；同 owner 可能有多个租约。
+run_kbuild host STUB_RECEIPT=host ELDEN_SLOT_STRICT=1
+chk "host-budget 用授予值" 'grep -q "MAKEFLAGS= -j3" "$TMP/out.host"'
+chk "host-budget 精确释放" 'grep -qx "drop 123-45-test" "$TMP/log.host"'
+run_kbuild bad STUB_GRANT='TAKE id=x -j0 owner=x' ELDEN_SLOT_STRICT=1
+chk "坏回执不启构建" '[ "$(cat "$TMP/rc.bad")" = 1 ] && ! grep -q "MAKEFLAGS=" "$TMP/out.bad"'
 
 # ⑥ make 失败仍 drop（槽位不泄漏）
 printf 'all:\n\t@echo "MAKEFLAGS=$(MAKEFLAGS)"\n\t@exit 1\n' >"$TMP/K/Makefile"

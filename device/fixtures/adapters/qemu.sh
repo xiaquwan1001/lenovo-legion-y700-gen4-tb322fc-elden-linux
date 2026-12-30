@@ -63,7 +63,7 @@ read)
 	echo "qemu: read $sub 待 P1-5（QMP client/serial 落盘改道未实现）" >&2
 	exit 4 ;;
 teardown)
-	if adapter_dry; then echo "[dry-run] qemu teardown: kill qemu; rm -rf /tmp/qfc（除非 --keep）"; exit 0; fi
+	if adapter_dry; then echo "[dry-run] qemu teardown: stop qemu; remove only this run's qfc-* workspace（除非 --keep）"; exit 0; fi
 	echo "teardown=ok adapter=qemu note=no qemu started by P0 skeleton"
 	exit 0 ;;
 *)
