@@ -1,0 +1,37 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: dtbs
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H08”
+  DTC     arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8750-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm8750-qrd.dtb
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H08”
+-rw-rw-r-- 1 xuqianhui xuqianhui 157121 Dec 30 15:31 kernel/cache/trees/active/daily-elden-20261230T044140Z-H08/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+Cacheable calls:   156319 / 220062 (71.03%)
+  Hits:             69713 / 156319 (44.60%)
+    Direct:         28538 /  69713 (40.94%)
+    Preprocessed:   41175 /  69713 (59.06%)
+  Misses:           86606 / 156319 (55.40%)
+Uncacheable calls:  63743 / 220062 (28.97%)
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: qcom/sm8750-lenovo-elden.dtb
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H08”
+  DTC [C] arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb: clock-controller@aaf0000 (qcom,sm8750-videocc): clocks: [[39], [137], [40]] is too long
+	from schema $id: http://devicetree.org/schemas/clock/qcom,sm8450-videocc.yaml
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H08”
+-rw-rw-r-- 1 xuqianhui xuqianhui 157121 Dec 30 15:31 kernel/cache/trees/active/daily-elden-20261230T044140Z-H08/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+Cacheable calls:   156323 / 220072 (71.03%)
+  Hits:             69717 / 156323 (44.60%)
+    Direct:         28542 /  69717 (40.94%)
+    Preprocessed:   41175 /  69717 (59.06%)
+  Misses:           86606 / 156323 (55.40%)
+Uncacheable calls:  63749 / 220072 (28.97%)
+cfd00d0e3e4b005b50da47f05ee43d59669832619c2b85380704fceb8d3cb1a6  kernel/cache/trees/active/daily-elden-20261230T044140Z-H08/arch/arm64/boot/dts/qcom/sm8750-mtp.dtb
+service@1
+service@2
+b230e44e7524bfbfdaa05fa4aa00a80ea011be48e1c1b805c6dc45d844ec8ea0  kernel/cache/trees/active/daily-elden-20261230T044140Z-H08/arch/arm64/boot/dts/qcom/sm8750-qrd.dtb
+service@1
+service@2
+f7dfc9c12dd76e86ecc3bb03f2c9909b4824ef05ae84a5ee42a0a81118ade33f  kernel/cache/trees/active/daily-elden-20261230T044140Z-H08/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+service@3
+service@7

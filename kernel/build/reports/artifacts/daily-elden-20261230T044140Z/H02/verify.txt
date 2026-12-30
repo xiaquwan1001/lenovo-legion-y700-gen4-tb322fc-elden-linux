@@ -1,0 +1,28 @@
+2026-12-30T05:03:36Z
+bash -n "$E/verify.sh" && bash "$E/verify.sh"
+H00 decisions 7/7; unique paths 6/6; patches 2/2 hashes; isolated replay 6/6 byte-identical; no staged changes in H02
+TSVs: 12 DT needs; 3 physical roles + 1 exclusion; headers and fields present
+compatible fragment ['awinic,aw86937', 'awinic,aw86927'] accepted= True expected= True
+compatible fragment ['awinic,aw86937'] accepted= False expected= False
+compatible fragment ['awinic,aw86927', 'awinic,aw86937'] accepted= False expected= False
+compatible fragment ['awinic,aw86927'] accepted= True expected= True
+compatible fragment ['awinic,aw86938', 'awinic,aw86927'] accepted= True expected= True
+compatible fragment ['novatek,nt36536-ts'] accepted= True expected= True
+compatible fragment ['novatek,nt36536'] accepted= False expected= False
+firmware conditional ['awinic,aw86937', 'awinic,aw86927'] present= False accepted= False expected= False
+firmware conditional ['awinic,aw86937', 'awinic,aw86927'] present= True accepted= True expected= True
+firmware conditional ['awinic,aw86927'] present= False accepted= True expected= True
+Synthetic schema fragment checks 10/10 (not dtbs_check)
+.config 76a4d9823a400e494e6a608c010b5233507edc8c28bbc4af87d50e74c7ba17eb 14/14 fragment + BTI/Rust Binder/GENI/GPI/panel=y
+include/config/auto.conf 07084aca6be614e20f3d458fc51bf629e7e6c3cf84f38b9a460b25fa13293467 14/14 fragment + BTI/Rust Binder/GENI/GPI/panel=y
+UTS (local object build only): 7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752-dirty
+config compiler diagnostics: 0
+objects compiler diagnostics: 0
+dirs compiler diagnostics: 0
+drivers/input/touchscreen/novatek-nvt36xxx-spi.o bytes= 23664 sha256= 591c668592d90c7fb9d26e45d9da6f2927f42e61ce6c49d1994bea293fe7f557 archive count=1
+  AArch64 REL / BTI, PAC / .initcall6.init / no -DMODULE / probe / IRQ / FW / input: novatek,nt36536-ts NVTCapacitiveTouchScreen devm_drm_panel_add_follower input_mt_init_slots
+drivers/input/misc/aw86927.o bytes= 25872 sha256= 6122c44b170fe70a4cddd61a6deb10ffab73cd0b48c55194c522b4dc54ca99c3 archive count=1
+  AArch64 REL / BTI, PAC / .initcall6.init / no -DMODULE / probe / IRQ / FW / input: awinic,aw86937 awinic,aw86927 aw86927-haptics regmap_noinc_read regmap_noinc_write input_ff_create_memless
+H02 build-slot owner leases=0; tree retained: daily-elden-20261230T044140Z-H02
+verify rc=0
+2026-12-30T05:03:37Z

@@ -1,0 +1,36 @@
+2026-12-30T05:13:54Z
+6e2c1cc1557ea14f1fcebf202532fc2f27b30ef5
+window.sh: OK
+cmp: identical
+bash -n window.sh rc=0
+bash -n run-mock.sh rc=0
+shellcheck wrappers rc=0
+Python compile both rc=0
+sh -n REMOTE rc=0
+shellcheck -s sh REMOTE rc= 1 [('info', 2009, 24), ('info', 2009, 61)]
+SC2009 recommends pgrep, not applied: AGENTS.md mandates ps -eo comm | grep -cx
+D01 shared UI blocker: static source only, do NOT run.
+f8c26d6476b14085a63a8f95d25af3a61e4e354e719a14aa328ed7345a165aeb  device/scripts/device-regression.sh
+0f5f1c75816bf3a576922b151836d7fc69f4d4b7185abb118ce05bdb182a5a26  phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh
+48:#   GTK4_ROW_PROBE=<path>       第 10 项的行探针（自检桩用）
+57:ROW_PROBE=${GTK4_ROW_PROBE:-$ROOT/phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh}
+377:	out=$(bash "$ROW_PROBE" --row "$UI_ROW" 2>&1) || rc=$?
+464:	--ui) WITH_UI=1 ;;
+348:	timeout -k 5 90 ssh $SSH_OPTS -n "$TAB" "gcc -O2 -o $DEV_BIN $DEV_C" || exit 6
+Mock runner command: bash "$E/run-mock.sh" rc=0; raw paths below relative to repository root.
+2026-12-30T05:11:40Z
+artifacts=device/out/daily-elden-20261230T044140Z/H09/isolated.D1KHqVpT
+start 2026-12-30T05:11:40.824037+00:00 n= 46
+sandbox: fresh proc, private work/home/board/dev, no bus or hardware clients, unshared network
+window.sha256 739b74d1574d9c0c41981871691df4740ba658a7cdc7c177b984189a431e6ac0
+end 2026-12-30T05:12:52.449986+00:00 failures= 0
+2026-12-30T05:12:52Z
+622aa5efe1873d770032cc0b6a3f9b0917ff9ef37ded079295a3a8559f07ff85  device/out/daily-elden-20261230T044140Z/H09/run.09gfmLtJ
+8d250b45a9a02fcac7edca9f190c134447a7f81232c9e30a6fa41445afd68b44  device/out/daily-elden-20261230T044140Z/H09/isolated.D1KHqVpT/argv.jsonl
+1875f6a411f45a99bf62cd764f3fa438557cc81e43f688cdc53d9860fe104cd7  device/out/daily-elden-20261230T044140Z/H09/isolated.D1KHqVpT/events.txt
+17a00f73b80509252b1fbd5b848b6152fcc72e0154ec7157ec8a23dfc4ea52bf  device/out/daily-elden-20261230T044140Z/H09/isolated.D1KHqVpT/mock.tsv
+069c3d756b11eef93c6306a185e2f0e8da262bc1d516f1165884fbcffb963f7f  device/out/daily-elden-20261230T044140Z/H09/run.22lHeFDx
+614a1e30eda49fc99575424f7a9efe794162378cdd984fe9dfe6a90f65f6c53f  device/out/daily-elden-20261230T044140Z/H09/isolated.vVpkvPSG/argv.jsonl
+c0f85a790e96798246cc57be39a58d4157322b8eed5bcce765956e6f7c6f22e3  device/out/daily-elden-20261230T044140Z/H09/isolated.vVpkvPSG/events.txt
+d7f5e2e591ef695be88d99081018c4861c1615a78d285744e579c579564d553a  device/out/daily-elden-20261230T044140Z/H09/isolated.vVpkvPSG/mock.tsv
+2026-12-30T05:13:54Z

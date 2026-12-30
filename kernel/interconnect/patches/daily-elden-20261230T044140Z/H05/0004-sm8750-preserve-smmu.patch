@@ -1,0 +1,268 @@
+diff --git a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+index e486d369c760f974156918ae4e3f6039255480ce..cae2ab2bb45af362f309a93193d69ff04126ea25 100644
+--- a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
++++ b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+@@ -19,6 +19,14 @@ description: |+
+   conditions.
+ 
+ properties:
++  qcom,preserve-boot-mappings:
++    type: boolean
++    description:
++      Firmware leaves active DMA streams using this SMMU. Import their stream
++      and context-bank assignments without resetting the SMMU or probing live
++      stream registers. Runtime power management remains disabled while
++      preserving these firmware-owned mappings.
++
+   $nodename:
+     pattern: "^iommu@[0-9a-f]*"
+   compatible:
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 583bd58fc7b5c37bdb881cb55e7187ba605b67c5..54a15aba5421684fe9761d4414ae7ce549cf0283 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -482,6 +482,56 @@ static int qcom_smmu_init_context(struct arm_smmu_domain *smmu_domain,
+ 	return 0;
+ }
+ 
++/* Do not probe the bypass quirk by overwriting a live firmware S2CR. */
++static int qcom_smmu_import_boot_mappings(struct arm_smmu_device *smmu)
++{
++	u32 cr0 = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_sCR0);
++	bool exid = cr0 & ARM_SMMU_sCR0_EXIDENABLE;
++	unsigned int i;
++
++	if (!smmu->smrs || (cr0 & ARM_SMMU_sCR0_CLIENTPD))
++		return dev_err_probe(smmu->dev, -EINVAL, "no active stream matching\n");
++
++	/* Match the firmware's current format, not just ID0's capabilities. */
++	if (!exid)
++		smmu->features &= ~ARM_SMMU_FEAT_EXIDS;
++	else if (!(smmu->features & ARM_SMMU_FEAT_EXIDS))
++		return -EINVAL;
++
++	/* Restrict access to the architected register groups, as below. */
++	if (smmu->num_mapping_groups > 128)
++		smmu->num_mapping_groups = 128;
++
++	for (i = 0; i < smmu->num_mapping_groups; i++) {
++		struct arm_smmu_s2cr *s2cr = &smmu->s2crs[i];
++		struct arm_smmu_smr *smr = &smmu->smrs[i];
++		u32 match = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
++		u32 route = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_S2CR(i));
++
++		if (exid ? !(route & ARM_SMMU_S2CR_EXIDVALID) : !(match & ARM_SMMU_SMR_VALID))
++			continue;
++		if (!exid)
++			match &= ~ARM_SMMU_SMR_VALID;
++
++		smr->id = FIELD_GET(ARM_SMMU_SMR_ID, match);
++		smr->mask = FIELD_GET(ARM_SMMU_SMR_MASK, match);
++		smr->valid = true;
++		smmu->smr_mask_mask |= smr->mask;
++		s2cr->type = FIELD_GET(ARM_SMMU_S2CR_TYPE, route);
++		s2cr->privcfg = FIELD_GET(ARM_SMMU_S2CR_PRIVCFG, route);
++		s2cr->cbndx = FIELD_GET(ARM_SMMU_S2CR_CBNDX, route);
++		s2cr->count = 1;
++		if (s2cr->type == S2CR_TYPE_TRANS) {
++			if (s2cr->cbndx >= smmu->num_context_banks)
++				return -EINVAL;
++			set_bit(s2cr->cbndx, smmu->context_map);
++		}
++	}
++
++	smmu->preserve_boot_mappings = true;
++	return 0;
++}
++
+ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ {
+ 	struct qcom_smmu *qsmmu = to_qcom_smmu(smmu);
+@@ -490,6 +540,10 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 	u32 smr;
+ 	int i;
+ 
++	if (of_device_is_compatible(smmu->dev->of_node, "qcom,sm8750-smmu-500") &&
++	    of_property_read_bool(smmu->dev->of_node, "qcom,preserve-boot-mappings"))
++		return qcom_smmu_import_boot_mappings(smmu);
++
+ 	/*
+ 	 * MSM8998 LPASS SMMU reports 13 context banks, but accessing
+ 	 * the last context bank crashes the system.
+@@ -612,6 +666,9 @@ static void qcom_smmu_write_s2cr(struct arm_smmu_device *smmu, int idx)
+ 	reg = FIELD_PREP(ARM_SMMU_S2CR_TYPE, type) |
+ 	      FIELD_PREP(ARM_SMMU_S2CR_CBNDX, cbndx) |
+ 	      FIELD_PREP(ARM_SMMU_S2CR_PRIVCFG, s2cr->privcfg);
++	if (smmu->preserve_boot_mappings && (smmu->features & ARM_SMMU_FEAT_EXIDS) &&
++	    smmu->smrs[idx].valid)
++		reg |= ARM_SMMU_S2CR_EXIDVALID;
+ 	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_S2CR(idx), reg);
+ }
+ 
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index d233781dfa227aafce77f131ab8f8a257d4eea56..fd6f450d6214407009f064d021490d334e881d17 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -1025,6 +1025,44 @@ static void arm_smmu_test_smr_masks(struct arm_smmu_device *smmu)
+ 	smmu->smr_mask_mask = FIELD_GET(ARM_SMMU_SMR_MASK, smr);
+ }
+ 
++/*
++ * With boot mappings preserved, arm_smmu_device_reset() never runs, so neither
++ * does arm_smmu_test_smr_masks(), and smr_mask_mask only holds the mask bits
++ * that the firmware SMRs happen to use.  Measure the implemented width on a
++ * group that no boot mapping occupies, and leave the group invalid:
++ * SMR.VALID is bit 31, which ARM_SMMU_SMR_MASK covers, so writing that macro
++ * would make the group match every stream on an enabled SMMU.
++ */
++static void arm_smmu_measure_smr_mask_width(struct arm_smmu_device *smmu)
++{
++	u32 mask_bits = GENMASK(30, 16);
++	u32 smr, val;
++	int i;
++
++	if (!smmu->smrs)
++		return;
++	/* EXID uses a different valid-bit location; trust imported masks only. */
++	if (arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_sCR0) & ARM_SMMU_sCR0_EXIDENABLE)
++		return;
++
++	for (i = 0; i < smmu->num_mapping_groups; i++)
++		if (!smmu->smrs[i].valid)
++			break;
++	if (i == smmu->num_mapping_groups)
++		return;
++
++	smr = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
++	if (smr & ARM_SMMU_SMR_VALID)
++		return;
++	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_SMR(i), mask_bits);
++	val = arm_smmu_gr0_read(smmu, ARM_SMMU_GR0_SMR(i));
++	arm_smmu_gr0_write(smmu, ARM_SMMU_GR0_SMR(i), smr);
++
++	smmu->smr_mask_mask |= (val & mask_bits) >> 16;
++	dev_notice(smmu->dev, "\tpreserved SMR mask width 0x%x\n",
++		   smmu->smr_mask_mask);
++}
++
+ static int arm_smmu_find_sme(struct arm_smmu_device *smmu, u16 id, u16 mask)
+ {
+ 	struct arm_smmu_smr *smrs = smmu->smrs;
+@@ -1162,6 +1200,63 @@ static void arm_smmu_master_install_s2crs(struct arm_smmu_master_cfg *cfg,
+ 	}
+ }
+ 
++static int arm_smmu_map_boot_framebuffer(struct iommu_domain *domain,
++					 struct device *dev)
++{
++	struct device_node *node;
++	struct resource res;
++	phys_addr_t base, translated, addr;
++	size_t size;
++	int ret;
++
++	/* The display is still fetching the MDSS reserved framebuffer. */
++	if (!of_device_is_compatible(dev->of_node, "qcom,sm8750-dpu"))
++		return 0;
++
++	node = of_parse_phandle(dev->parent->of_node, "memory-region", 0);
++	if (!node)
++		return 0;
++	ret = of_address_to_resource(node, 0, &res);
++	of_node_put(node);
++	if (ret)
++		return ret;
++	base = res.start;
++	size = resource_size(&res);
++	if (!size || res.end > DMA_BIT_MASK(32) ||
++	    !IS_ALIGNED(base, SZ_4K) || !IS_ALIGNED(size, SZ_4K))
++		return -EINVAL;
++
++	translated = iommu_iova_to_phys(domain, base);
++	if (translated == base) {
++		/* A pre-existing first page does not prove the whole range exists. */
++		for (addr = base; addr - base < size; addr += SZ_4K)
++			if (iommu_iova_to_phys(domain, addr) != addr)
++				return -EEXIST;
++		return 0;
++	}
++	if (translated)
++		return dev_err_probe(dev, -EEXIST,
++				     "boot framebuffer IOVA is already occupied\n");
++
++	ret = iommu_map(domain, base, base, size, IOMMU_READ, GFP_KERNEL);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to map boot framebuffer before SID switch\n");
++
++	translated = iommu_iova_to_phys(domain, base);
++	dev_info(dev,
++		 "boot framebuffer mapped before SID switch: iova=%pa size=%zx translated=%pa\n",
++		 &base, size, &translated);
++	if (translated != base) {
++		size_t unmapped = iommu_unmap(domain, base, size);
++
++		WARN_ON(unmapped != size);
++		return -EFAULT;
++	}
++
++	return 0;
++}
++
+ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev,
+ 			       struct iommu_domain *old)
+ {
+@@ -1202,6 +1297,12 @@ static int arm_smmu_attach_dev(struct iommu_domain *domain, struct device *dev,
+ 		goto rpm_put;
+ 	}
+ 
++	if (smmu->preserve_boot_mappings) {
++		ret = arm_smmu_map_boot_framebuffer(domain, dev);
++		if (ret)
++			goto rpm_put;
++	}
++
+ 	/* Looks ok, so add the device to the domain */
+ 	arm_smmu_master_install_s2crs(cfg, S2CR_TYPE_TRANS,
+ 				      smmu_domain->cfg.cbndx, fwspec);
+@@ -2229,11 +2330,14 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, smmu);
+ 
+-	/* Check for RMRs and install bypass SMRs if any */
+-	arm_smmu_rmr_install_bypass_smr(smmu);
+-
+-	arm_smmu_device_reset(smmu);
+-	arm_smmu_test_smr_masks(smmu);
++	if (!smmu->preserve_boot_mappings) {
++		/* The ACPI RMR path disables translation pending reset. */
++		arm_smmu_rmr_install_bypass_smr(smmu);
++		arm_smmu_device_reset(smmu);
++		arm_smmu_test_smr_masks(smmu);
++	} else {
++		arm_smmu_measure_smr_mask_width(smmu);
++	}
+ 
+ 	err = iommu_device_sysfs_add(&smmu->iommu, smmu->dev, NULL,
+ 				     "smmu.%pa", &smmu->ioaddr);
+@@ -2256,7 +2360,7 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 	 * can serve as an ideal proxy for that decision. So, conditionally
+ 	 * enable pm_runtime.
+ 	 */
+-	if (dev->pm_domain) {
++	if (dev->pm_domain && !smmu->preserve_boot_mappings) {
+ 		pm_runtime_set_active(dev);
+ 		pm_runtime_enable(dev);
+ 		arm_smmu_rpm_use_autosuspend(smmu);
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.h b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+index b9d0cbb94b6358dd4af6268cc5ad68adabe4631a..2c227f5f60dbc43e9bb8fa39a97c05ea0154fb9f 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.h
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.h
+@@ -287,6 +287,7 @@ struct arm_smmu_smr {
+ };
+ 
+ struct arm_smmu_device {
++	bool preserve_boot_mappings;
+ 	struct device			*dev;
+ 
+ 	void __iomem			*base;

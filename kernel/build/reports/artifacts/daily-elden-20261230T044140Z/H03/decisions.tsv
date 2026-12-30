@@ -1,0 +1,14 @@
+series	path	decision	anchor	reason
+0007	Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	用上游	L26,51,56-73,84-95; aw88461.c:326-342,583-627	已有单个 enum 项及条件；两路必须各给 channel/reset/firmware，无 sync-flag，无 dvdd；负例见 checks.txt。
+0007	Documentation/devicetree/bindings/sound/qcom,q6apm-dai.yaml	移植	L19-27,34-42; 0001:2807-2811	生产 DTB 为四个显式 SID（mask 0），maxItems 2→4；保留 minItems 1、memory-region 与 oneOf；五项负例仍拒绝。
+0007	Documentation/devicetree/bindings/sound/qcom,sm8250.yaml	移植	L39-40,71-91; sound/soc/qcom/common.c:284-301	已有 sm8750+sm8450 匹配及 audio-routing；补 widgets 非唯一字符串数组以允许两次 Speaker，保留 additionalProperties:false。
+0007	sound/soc/codecs/Kconfig	用上游	L63,677-692	仅一个 config SND_SOC_AW88461；I2C 依赖及 REGMAP_I2C、GPIOLIB、FW_LOADER、AW88395_LIB 选择已全，imply 不是第二个定义。
+0007	sound/soc/codecs/Makefile	用上游	L52-53,59,508,514	已有一个 aw88461.o 组合与一个 CONFIG_SND_SOC_AW88461 挂钩；共享 ACF 库不等于另注册一颗 codec。
+0007	sound/soc/codecs/aw88461.c	用上游	L124-163,326-401,475,543-562,583-654	旧 547 行与 BASE 657 行不是同件（+181/-71）；保留故障复位/衰减收尾、Music ACF 校验、单一 OF 和 I2C 注册、shutdown 取消工作，禁覆盖。
+0007	sound/soc/qcom/qdsp6/audioreach.c	已替代	L244-275,302-308,578-631,1287; q6apm.c:35-46	上游已有 PCM struct_size，保留通用分配器默认 IID=1，只注释静态发送前按实例覆盖；不存全局源端口，不改图动态端口。
+0007	sound/soc/qcom/qdsp6/audioreach.h	已替代	L43-46,230,1005-1015; q6apm.c:41-42	无跨实例 setter/getter 或导出 ABI；服务 ID 已随 gdev 传递，继续单独解析 domain_id，缺省 ADSP。
+0007	sound/soc/qcom/qdsp6/q6apm-dai.c	移植	L202-238,362-382,479-554,585-606,1080-1096	保留上游 stream lock 内 queue_ptr/in_flight 复位、边界重对齐与队列上限；PAUSE/RESUME 分支无实际恢复，不宣称两项能力；PCM 及压缩首包无时间戳的 flags=0，保留末包标志。
+0007	sound/soc/qcom/qdsp6/q6apm.c	移植	L31-102,134-173,893-951,963-987	控制包发前按 gdev->svc.id 赋值，不改目的；GRAPH_OPEN 失败先撤 IDR 再释放，查找和打开串行，遇终释不复活。状态负值不作 ready；保留 release/acquire 和卸载回包窗口，成功后才公布 readiness 实例。
+0007	sound/soc/qcom/qdsp6/q6apm.h	移植	L45-67; audioreach.h:230; q6apm.c:511,904	移除未定义有效语义的 0xff00 魔数（时间戳有效位为 bit31）；原未用 cmd_lock 改专用 graph_lock，避开命令等待复用 apm->lock 自锁。
+0019	Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	不适用	L67-73,90-95; aw88461.c:337-342,607-624	旧增量删除 reset/firmware 要求并放开 dvdd，和此 BASE 驱动强制取 GPIO/命名固件、无 dvdd 消费不符；本板两路也未声明 dvdd，保留较严约束。
+0019.1	Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	已替代	L63-73; 0019.1:22-33	恢复 sync-flag:false 的目标已在 BASE，未引入 0019 的删除；禁止再次添加条件。模拟 sync-flag 命中 false schema。

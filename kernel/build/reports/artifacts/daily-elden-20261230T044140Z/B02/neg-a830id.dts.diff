@@ -1,0 +1,11 @@
+--- device/out/daily-elden-20261230T044140Z/B02/neg/orig.dts	2026-12-30 16:22:32.045804305 +0800
++++ device/out/daily-elden-20261230T044140Z/B02/neg/a830id.dts	2026-12-30 16:22:32.053723688 +0800
+@@ -1919,7 +1919,7 @@
+ 		};
+ 
+ 		gpu@3d00000 {
+-			compatible = "qcom,adreno-44050001", "qcom,adreno";
++			compatible = "qcom,adreno-44050000", "qcom,adreno";
+ 			reg = <0x00 0x3d00000 0x00 0x6d000 0x00 0x3d9e000 0x00 0x2000>;
+ 			reg-names = "kgsl_3d0_reg_memory", "cx_mem";
+ 			interrupts = <0x00 0x12c 0x04>;

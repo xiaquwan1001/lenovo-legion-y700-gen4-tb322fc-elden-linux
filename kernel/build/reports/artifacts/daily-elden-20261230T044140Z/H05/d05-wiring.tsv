@@ -1,0 +1,10 @@
+step	cable_or_fixture	repeat_per_production_and_candidate	readback_and_limit	if_lost
+0	先长边 NCM；另用授权 WLAN 控制，现场人员可执行核准的物理救援	每次换线前	独立交互取同 boot_id，双端路由确认不走 USB；ttyGS0/ACM 与 NCM 共线不算独立。无带外或无观察者不拔线、不签	停测，由租约内执行器恢复。以下均同此规则
+1	长边 port0，数据线接主机，短边空	正反各 2 次	device，GPIO29 low，UDC configured，NCM 实传对哈希，记录方向与 power_role，禁止只看 SSH	WLAN 控制，回长边原线
+2	短边 port1，数据线接主机，长边空	正反各 2 次	device，GPIO29 high，UDC configured，NCM 实传对哈希	同上
+3	长边 OTG + 授权可只读 USB3 外设，短边空	正反各 2 次	host，GPIO29 low，xHCI、实读对哈希、速率同生产（参考 SS）	同上，先断外设
+4	短边 OTG + 同外设，长边空	正反各 2 次	host，GPIO29 high，实读对哈希、速率同生产（参考 HS）	同上，先断外设
+5	单伙伴先拔后插：两口 device↔device、host↔host、同口及跨口 device↔host	生产支持每组合、每向 2 次	逐事件时间戳、boot_id、角色、GPIO、partner、实际传输；无 UCSI 超时、卡角色或意外复位；不做双伙伴和实验注入，不写 sysfs role	同上，勿强制解绑 UDC
+6	生产支持 DP 的口（预期长边）接实际外屏再拔	2 次	记录 EDID/模式、现场确认实体出图及拔出后内屏；截图不能替代	断外屏，回原线
+7	正常 SOC，无 USB 电源；再单接合规充电器，稳定后采样	各 12×5 秒	各 ≥10/12 个方向与 status、净电量趋势一致；记录 online、V/I、charge_counter 或能量、限流、温区；达到阈值或附件不足不签，过热/欠压即停	WLAN 独立控制，安全断附件，终止测试
+8	恢复基线布线、状态，长边原 NCM 恢复后普通重启	每轮	按 H09 核模式、生产 UTS/新 boot_id、active=b、boot_b/GRUB 哈希、failed、熄屏及租约	独立 WLAN 也失联：停止并保留最后模式，报告 critical 隔离，现场人员依父会话明确授权救援；不盲重启、不切槽、不强解锁

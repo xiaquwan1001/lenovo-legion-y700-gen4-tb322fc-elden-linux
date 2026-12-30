@@ -1,0 +1,42 @@
+diff --git a/drivers/firmware/arm/psci/psci.c b/drivers/firmware/arm/psci/psci.c
+index 01b1ea6a1c655af4c8691f44652637509f550a88..9e6220dfe1c2db38d0c72957ffc7a2fbdec08a79 100644
+--- a/drivers/firmware/arm/psci/psci.c
++++ b/drivers/firmware/arm/psci/psci.c
+@@ -18,6 +18,7 @@
+ #include <linux/psci.h>
+ #include <linux/reboot.h>
+ #include <linux/slab.h>
++#include <linux/string.h>
+ #include <linux/suspend.h>
+ 
+ #include <uapi/linux/psci.h>
+@@ -78,6 +79,7 @@ struct psci_0_1_function_ids get_psci_0_1_function_ids(void)
+ 
+ static u32 psci_cpu_suspend_feature;
+ static bool psci_system_reset2_supported;
++static bool psci_elden_bootloader __ro_after_init;
+ static bool __maybe_unused psci_system_off2_hibernate_supported;
+ 
+ static inline bool psci_has_ext_power_state(void)
+@@ -309,6 +311,12 @@ static int get_set_conduit_method(const struct device_node *np)
+ static int psci_sys_reset(struct notifier_block *nb, unsigned long action,
+ 			  void *data)
+ {
++	/* Keep the normal reset path if firmware rejects the vendor call. */
++	if (psci_system_reset2_supported && psci_elden_bootloader && data &&
++	    !strcmp(data, "bootloader"))
++		invoke_psci_fn(PSCI_FN_NATIVE(1_1, SYSTEM_RESET2),
++			       0x80010001, 0x2, 0);
++
+ 	if ((reboot_mode == REBOOT_WARM || reboot_mode == REBOOT_SOFT) &&
+ 	    psci_system_reset2_supported) {
+ 		/*
+@@ -561,6 +569,8 @@ static void __init psci_init_system_reset2(void)
+ {
+ 	int ret;
+ 
++	/* This reset type and cookie are specific to Lenovo's elden firmware. */
++	psci_elden_bootloader = of_machine_is_compatible("lenovo,elden");
+ 	ret = psci_features(PSCI_FN_NATIVE(1_1, SYSTEM_RESET2));
+ 
+ 	if (ret != PSCI_RET_NOT_SUPPORTED)

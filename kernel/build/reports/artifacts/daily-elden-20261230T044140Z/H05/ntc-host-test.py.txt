@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Exercise the actual flash state transitions with host-side IIO/regmap stubs."""
+import argparse
+import hashlib
+from pathlib import Path
+import subprocess
+import tempfile
+
+STUBS = r'''
+#include <assert.h>
+#include <errno.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdint.h>
+typedef unsigned int u32;
+struct work_struct { bool queued; };
+struct delayed_work { struct work_struct work; };
+struct device { bool channels, names; };
+struct iio_channel { int value, err; } channel;
+enum iio_chan_type { IIO_TEMP, IIO_VOLTAGE } kind;
+struct qcom_flash_data {
+    struct iio_channel *ntc;
+    bool ntc_hot;
+    int lock;
+    u32 total_ua, strobe_current_ua;
+};
+struct qcom_flash_led {
+    struct qcom_flash_data *flash_data;
+    struct delayed_work ntc_work, timeout_work;
+    u32 chan_count, current_in_use_ua, flash_current_ua, flash_timeout_ms;
+    unsigned long strobe_deadline;
+    int mode;
+    bool enabled, timer_armed, ntc_stop;
+};
+static int acquire, reads, writes, off_error, otst_error, budget_error;
+#define HZ 100
+#define jiffies 10
+#define msecs_to_jiffies(x) ((x)/10)
+#define rounddown(x,y) ((x)/(y)*(y))
+#define guard(x) (void)
+#define mutex_lock(x) ((void)0)
+#define mutex_unlock(x) ((void)0)
+#define container_of(p, t, m) ((t *)((char *)(p) - offsetof(t, m)))
+#define to_delayed_work(p) container_of(p,struct delayed_work,work)
+#define mod_delayed_work(q,d,n) ((d)->work.queued = true)
+#define cancel_delayed_work(d) ((d)->work.queued = false)
+#define pr_warn_ratelimited(fmt,...) ((void)printf(fmt, __VA_ARGS__))
+#define dev_err(dev,fmt,...) ((void)printf(fmt, __VA_ARGS__))
+#define IS_REACHABLE(x) 1
+#define IS_ERR(p) ((intptr_t)(p)<0)
+#define PTR_ERR(p) ((intptr_t)(p))
+static bool device_property_present(struct device *d, const char *name) {
+    return !strcmp(name,"io-channels") ? d->channels : d->names;
+}
+static struct iio_channel *devm_iio_channel_get(struct device *d,const char *s) {
+    assert(d->channels && d->names && !strcmp(s,"flash-ntc"));
+    return acquire ? (void *)(intptr_t)acquire : &channel;
+}
+static int iio_get_channel_type(struct iio_channel *c, enum iio_chan_type *t) {
+    assert(c==&channel); *t=kind; return 0;
+}
+static int iio_read_channel_processed(struct iio_channel *c, int *v) {
+    assert(c==&channel); reads++; *v=c->value; return c->err;
+}
+#define get_allowed_flash_current(l,c) otst_error
+#define get_battery_flash_current(d,c) budget_error
+#define set_flash_current(l,c,m) (writes++, 0)
+#define set_flash_timeout(l,t) 0
+#define set_flash_module_en(l,e) 0
+#define set_flash_mitigation(d) 0
+static int set_flash_strobe(struct qcom_flash_led *l, int s, bool on) {
+    (void)s;
+    if (!on && l->enabled && off_error) return off_error;
+    l->enabled=on; return 0;
+}
+'''
+
+TEST = r'''
+static void tick(struct qcom_flash_led *l) {
+    assert(l->ntc_work.work.queued);
+    l->ntc_work.work.queued=false;
+    qcom_flash_ntc_work(&l->ntc_work.work);
+}
+int main(void) {
+    struct device dev={0};
+    struct qcom_flash_data data={0};
+    struct qcom_flash_led l={ .flash_data=&data, .chan_count=2,
+        .flash_current_ua=2000000, .flash_timeout_ms=1280 };
+    assert(!qcom_flash_get_ntc(&dev,&data));
+    assert(!qcom_flash_apply(&l,100000,TORCH_MODE,SW_STROBE,true));
+    assert(l.enabled && !reads && !l.ntc_work.work.queued);
+    assert(!qcom_flash_disable(&l));
+    dev.names=true; assert(qcom_flash_get_ntc(&dev,&data)==-EINVAL);
+    dev.names=false; dev.channels=true; assert(qcom_flash_get_ntc(&dev,&data)==-EINVAL);
+    dev.names=true; acquire=-517; assert(qcom_flash_get_ntc(&dev,&data)==-517);
+    acquire=0; kind=IIO_VOLTAGE; assert(qcom_flash_get_ntc(&dev,&data)==-EINVAL);
+    kind=IIO_TEMP; assert(!qcom_flash_get_ntc(&dev,&data));
+    puts("PASS absent, half-bindings x2, defer, voltage, temp");
+    for (int i=0;i<3;i++) {
+        const int mode=i==0 ? TORCH_MODE : FLASH_MODE;
+        const int strobe=i==2 ? HW_STROBE : SW_STROBE;
+        #define on() qcom_flash_apply(&l,100000,mode,strobe,true)
+        int old=writes;
+        channel.value=25000; otst_error=-EIO; assert(on()==-EIO); otst_error=0;
+        budget_error=-EAGAIN; assert(on()==-EAGAIN); budget_error=0;
+        channel.err=-ETIMEDOUT; assert(on()==-ETIMEDOUT); channel.err=0;
+        channel.value=0; assert(on()==-ERANGE);
+        channel.value=-40960; assert(on()==-ERANGE);
+        channel.value=125000; assert(on()==-EBUSY);
+        channel.value=124000; assert(on()==-EBUSY);
+        assert(!l.enabled && !data.total_ua && writes==old && !l.ntc_work.work.queued);
+        channel.value=123999; assert(!on() && l.enabled && data.total_ua);
+        assert(l.timer_armed==(i==1));
+        channel.value=124999; tick(&l); assert(l.enabled && l.ntc_work.work.queued);
+        channel.value=130048; tick(&l);
+        assert(!l.enabled && !data.total_ua && !data.strobe_current_ua && !l.timer_armed);
+        assert(!l.ntc_work.work.queued && !l.timeout_work.work.queued);
+        channel.value=25000; assert(!on());
+        channel.err=-EIO; tick(&l); assert(!l.enabled && !l.ntc_work.work.queued);
+        channel.err=0; assert(!on()); channel.value=125000; off_error=-EIO; tick(&l);
+        assert(l.enabled && l.ntc_stop && l.ntc_work.work.queued);
+        channel.value=25000; off_error=0; tick(&l);
+        assert(!l.enabled && !l.ntc_stop && !l.ntc_work.work.queued && !data.total_ua);
+        assert(!on()); channel.err=-EIO;
+        int before=reads;
+        assert(!qcom_flash_apply(&l,0,mode,strobe,false));
+        qcom_flash_ntc_work(&l.ntc_work.work);
+        assert(!l.enabled && !l.ntc_work.work.queued && reads==before);
+        channel.err=0;
+        printf("PASS path=%d pre-enable errors, trip, hysteresis, running, retry, off, stale work\n",i);
+    }
+    printf("paths=3 reads=%d writes=%d (host mocks only)\n",reads,writes);
+}
+'''
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('tree', type=Path)
+    args = parser.parse_args()
+    src = (args.tree / 'drivers/leds/flash/leds-qcom-flash.c').read_text()
+    print('driver', hashlib.sha256(src.encode()).hexdigest(), flush=True)
+    pieces = [STUBS]
+    for name in ['FLASH_IRES_UA', 'TORCH_IRES_UA']:
+        pieces.append(next(line for line in src.splitlines() if line.startswith('#define ' + name + '\t')))
+    for start in ['enum led_mode {', 'enum led_strobe {',
+                  'static int qcom_flash_get_ntc(', 'static int qcom_flash_check_ntc(',
+                  'static int qcom_flash_disable(', 'static void qcom_flash_ntc_work(',
+                  'static int qcom_flash_apply(']:
+        i = src.index(start)
+        pieces.append(src[i:src.index('\n}', i) + 2] + (';' if start.startswith('enum') else ''))
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = Path(tmp) / 'host-test'
+        subprocess.run(['cc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-x', 'c', '-', '-o', exe],
+                       input='\n'.join(pieces + [TEST]), text=True, check=True)
+        subprocess.run([exe], check=True)
+
+
+if __name__ == '__main__':
+    main()

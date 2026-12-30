@@ -1,0 +1,8 @@
+2026-12-30T06:36:48Z–06:38:02Z  parent, host only
+RUN=elden-20261230T044140Z TASK=H09 bash kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H09/run-mock.sh
+sha256sum -c SHA256SUMS.txt, bash -n window.sh, cmp with O/H09/window.sh, bwrap, cmp mock.tsv: all rc=0
+46/46, 0 failures; 1581 argv records. Namespace has no real device/network clients.
+739b74d1574d9c0c41981871691df4740ba658a7cdc7c177b984189a431e6ac0  window.sh
+17a00f73b80509252b1fbd5b848b6152fcc72e0154ec7157ec8a23dfc4ea52bf  device/out/daily-elden-20261230T044140Z/H09/isolated.XyzsXny0/mock.tsv
+8d250b45a9a02fcac7edca9f190c134447a7f81232c9e30a6fa41445afd68b44  device/out/daily-elden-20261230T044140Z/H09/isolated.XyzsXny0/argv.jsonl
+Read through window.sh: host readiness/signature, lease pin, serial, slot, module hashes, 60/180 sampling, probe, error precedence and guarded return; only accepting H09 offline. ui-blocked returned 65 before the first device call. No D authorization. Before D, re-review real GTK probe, real cmdline, target identity, actual modules and cleanup; simulations cannot confirm them.

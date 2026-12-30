@@ -1,0 +1,4 @@
+order	path	sha256
+1	kernel/display/patches/daily-elden-20261230T044140Z/H01/0001-sm8750-clk.patch	cce1a8f22976a54b10865d2d464e07c84ce6f61923a91bc9a85775d083566ae6
+2	kernel/display/patches/daily-elden-20261230T044140Z/H01/0002-mdss-bindings.patch	841cbd535dc82b78940727b75e480ae2571b47da35651e5bf5c5f523fd616a75
+3	kernel/display/patches/daily-elden-20261230T044140Z/H01/0003-msm-dsi-dpu-panel.patch	9c776a5dec17cc9e7ad8b271bf5a4524f2412ae3349a739d923682d92b2bdfbf

@@ -1,0 +1,8 @@
+node	properties	anchor	requirement
+&i2c10/pmic@2f	willsemi,wl2868c; reset-gpios TLMM126 ACTIVE_LOW; camera_pmic_default	0001:2234-2282;0019:263-267,293-297	启用 i2c10；按 0019 的 regulator-fixed always-on wl2868c_vsys 占位接 vsys/vin12/vin34/vin5/vin7-supply 五路，非真实上游轨识别；无 ldo6 不接 vin6。camera_ldo1/2/3/4/5/7 分别 1128000/1288000/2816000/2824000/2808000/1800000 uV。
+&camss	isp@ad27000 qcom,sm8750-camss okay	0001:3409-3590,2320-2356	保留 legacy 直连 sensor 的 19 reg、35 clocks、16 IRQ、4 ICC、ife0/1/2/top、apps_smmu 0x1c00 0 和 dma-coherent。6 个 vdd-csiphyN-1p2 全接 l3g；0p9 的 2/4 接 l3i，0/1/3/5 接 l1f；端口3/4 lanes=0,1,2,3。
+&cci0/&cci1	cci@ac7b000/cci@ac7c000; qcom,sm8750-cci + qcom,msm8996-cci; i2c-bus@0 400kHz	0001:3349-3408,2357-2439	启用两 CCI、default/sleep pinctrl、camcc/cambistmclkcc；两 sensor 均 19.2 MHz、TITAN_TOP_GDSC、4 lanes=1,2,3,4、双向 remote-endpoint。
+&cci0_i2c0/camera@56	samsung,s5kjns; MCLK3; TLMM11 ACTIVE_LOW; 672000000 Hz; orientation=1 rotation=270	0001:2377-2403	dovdd/dvdd/avdd→ldo7/1/4；port@3；lens-focus→rear_lens、flash-leds→rear_flash（H05 LED 联核）。
+&cci0_i2c0/lens@c	giantec,gt9764; giantec,aac-mode=0x40; giantec,aac-timing=0x7c; settling-time-us=7000	0001:2367-2375	vddio/vdd→ldo7/5；后摄 ancillary，不是图像链路。
+&cci1_i2c0/camera@31	galaxycore,gc08a8; MCLK4; TLMM7 ACTIVE_LOW; 336000000 Hz; orientation=0 rotation=90	0001:2415-2439	dovdd/dvdd/avdd→ldo7/2/3；port@4。
+&iris	video-codec@aa00000; qcom,sm8750-iris; status=okay; firmware-name=qcom/sm8750/LENOVO/elden/vpu35_4v.mbn	0019:324-328; sm8750.dtsi:3433; iris_firmware.c:81	保留 video_mem、时钟、PD、IOMMU 1940/1947；板级 signed HFI Gen2，不能依赖通用默认 qcom/vpu/vpu35_p4.mbn。读回路径并检查 PAS/IOMMU。

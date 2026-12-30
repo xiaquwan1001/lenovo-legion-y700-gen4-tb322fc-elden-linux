@@ -1,0 +1,24 @@
+series	path	decision	anchor	reason
+0008	Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml	移植	20:pci17cb,110e	加 Peach v2 PCI ID 并沿用原九路供电；旧 qcom,msi-iova 在基线驱动没有消费点，不声明也不依赖固定门铃。
+0008	drivers/net/wireless/ath/ath12k/core.c	移植	558:ath12k_core_fetch_bdf	Peach 单独直取 API1 board.bin、regdb.bin；避免旧 goto api1 在失败时引用未初始化 fallback_boardname，其他芯片保留 API2 搜索。
+0008	drivers/net/wireless/ath/ath12k/core.h	移植	162:ATH12K_HW_PEACH_HW20	review 1/7：在 QCN9575 尾部追加独立 rev，不重排已有枚举；wifi7/hal.c 用指定下标。
+0008	drivers/net/wireless/ath/ath12k/hw.h	移植	167:download_tme_lite	review 2/7：扩充 fw 的 TME-L/board_api1_only 位和 tmel.bin，保留新 MCSS、unified_fw_image 和 chunk 字段。
+0008	drivers/net/wireless/ath/ath12k/mhi.c	移植	17:MHI_TIMEOUT_PEACH_MS	ath12k_mhi_start 仅 Peach 设 3000 ms；其他 90000 ms。保留设备的挂起断电 keep_dev 路径。
+0008	drivers/net/wireless/ath/ath12k/pci.c	移植	1914:/PEACH/hw2.0/*	补 MODULE_FIRMWARE；通用 claim 不全局改 DMA。由 wifi7/pci.c 在分配 MSI/MHI 前仅为 Peach 校验 36 位一致性 DMA。
+0008	drivers/net/wireless/ath/ath12k/qmi.c	移植	4783:ath12k_qmi_event_load_bdf	review 3/7：0x22 OL-CPR→TME-L(0x5b)→REGDB/BDF→原 ext 或 M3/AUX→QDSS(0x44)；复用 fw_mem_load/free，Peach 缺载阻止 READY 清错；仅 TME-L 的 0x53 警告续行。
+0008	drivers/net/wireless/ath/ath12k/qmi.h	移植	177:struct ath12k_fw_mem_region tme_lite_mem	review 4/7：独立于 M3/AUX/ext union；保留扩展下载 TLV，复用 PMU 16×32 名字段上限，加入 FW_INIT_DONE 可选字段和目标 fw_caps。
+0008	drivers/net/wireless/ath/ath12k/wifi7/hal.c	移植	53:ATH12K_HW_PEACH_HW20	Peach 使用 QCC2072 RX 描述符/寄存器/hal_ops，WCN7850 环和 HAL 参数，与 hw.c 成对。
+0008	drivers/net/wireless/ath/ath12k/wifi7/hw.c	移植	901:peach hw2.0	review 5/7：按新 QCC2072 补 9 HTC、map event、SZ_512K；用 WCN7850 CE/MHI、外部睡眠时钟、CNSS 位 2/6；不启 unified 镜像。
+0008	drivers/net/wireless/ath/ath12k/wifi7/pci.c	移植	44:ath12k_peach_msi_config	review 6/7：17cb:110e 必须 major=2，窗口 0x3278；按新 ab->msi.config 指向 32 向量专表，不误用 IPCI；保留新 arch_init/deinit。
+0009	Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	移植	19:qcom,wcn7861-bt	合并 0009 + additional 0019（同一路径只计一次）；7861 后列 7850，要求 NVM/rampatch 两名和 max-speed 8000000；保留原 7850 单串。
+0009	drivers/bluetooth/btqca.c	移植	484:current_baud_download	保留 Peach HCI 速率、分段节拍、NVM 深睡位策略、板 ID、禁日志、RESET、build info 与地址检查；要求双固件，不猜 HMT 文件。
+0009	drivers/bluetooth/btqca.h	移植	168:qca_wcn7861_uses_current_baudrate	独立枚举、0x15 = 8 Mbaud、共享四组版本判断，避免 hci_qca 与 btqca 的不同分支漂移。
+0009	drivers/bluetooth/hci_qca.c	移植	2228:qca_peripheral_setup	review 7/7：7861 走新 pwrseq 引用，缺供应者保留 defer 而非伪降级；独立外围唤醒/仲裁/patch+NVM/TME/激活再下 HCI 固件；IBS 有限重发，不以 ROM 冒充启动。
+0009	drivers/power/sequencing/Kconfig	移植	20:QCOM_AOSS_QMP || QCOM_AOSS_QMP=n	避免内建 pwrseq 链接模块态 QMP；本板两者都必须内建，其他芯片可不依赖 QMP。
+0009	drivers/power/sequencing/pwrseq-qcom-wcn.c	移植	833:pwrseq_wcn7861_of_data	独立 OF 数据，7 路供电约束，发布两 target 前初始化 AOSS，按 PMU pin 聚合动态投票、串行化访问且核 provider 生命周期；共享 BT/WLAN GPIO 时序。
+0009	include/linux/pwrseq/qcom_wcn.h	移植	23:pwrseq_qcom_wcn_set_ol_cpr	新头：导出有界 PMU 参数和 IS_REACHABLE 桩；由 qmi.c 直接解码同结构，避免重复数组拷贝。
+0011	Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml	移植	65:vdda-supply	SM8750 RC 回退 SM8550，允许 0001 的模拟供电属性；不把 schema 通过等同供电有效。
+0011	Documentation/devicetree/bindings/regulator/qcom,qca6390-pmu.yaml	移植	30:qcom,wcn7861-pmu	仅 7861 要求 QMP、PDC 表、两张映射、七路电源和 BT/WLAN 两使能；映射和命令均有限长。
+0011	drivers/pci/controller/dwc/pcie-qcom.c	移植	2549:device_set_awake_path	新 qcom_pcie_suspend(dev,force) 中只标记 SM8750 非强制保链分支，保留原关断/带宽/休眠镜像处理。
+0011	drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c	移植	127:pci17cb,110e	引入 PCI pwrctrl OF 对应项，沿用 vddaon-supply 检查和 wlan target，非仅 WLAN pci_device_id。
+0011	drivers/phy/qualcomm/phy-qcom-qmp-pcie.c	移植	6543:qmp_pcie_suspend_noirq	仅 SM8750 Gen3x2 配置且 PHY power_count 非零时保留 awake path，配合 RC；域是否满足 active-wakeup 须实测。

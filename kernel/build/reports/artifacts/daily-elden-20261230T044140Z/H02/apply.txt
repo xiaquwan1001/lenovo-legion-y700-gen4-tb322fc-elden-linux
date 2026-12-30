@@ -1,0 +1,22 @@
+2026-12-30T04:48:31Z
+H02 owner coverage 6/6 unique; 0019 overlay 1/1 same owner
+git -C "$T" apply --check --include=Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml --include=drivers/input/touchscreen/Kconfig --include=drivers/input/touchscreen/Makefile --include=drivers/input/touchscreen/novatek-nvt36xxx-spi.c kernel/display/patches/replay-20261210-74/0005-elden-0006-13-nt36536.patch
+rc=0
+git -C "$T" apply --include=Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml --include=drivers/input/touchscreen/Kconfig --include=drivers/input/touchscreen/Makefile --include=drivers/input/touchscreen/novatek-nvt36xxx-spi.c kernel/display/patches/replay-20261210-74/0005-elden-0006-13-nt36536.patch
+rc=0
+git -C "$T" apply --check --include=Documentation/devicetree/bindings/input/awinic,aw86927.yaml --include=drivers/input/misc/aw86927.c kernel/haptics/patches/replay-20261210-74/0006-elden-0007-13-aw86927.patch
+rc=0
+git -C "$T" apply --include=Documentation/devicetree/bindings/input/awinic,aw86927.yaml --include=drivers/input/misc/aw86927.c kernel/haptics/patches/replay-20261210-74/0006-elden-0007-13-aw86927.patch
+rc=0
+git -C "$T" apply --check --include=Documentation/devicetree/bindings/input/awinic,aw86927.yaml kernel/dts/patches/local/dts-audit-20261222/0001-elden-0019-dts-bindings-close-hardware-DT-gaps-and-a.patch
+rc=0
+git -C "$T" apply --include=Documentation/devicetree/bindings/input/awinic,aw86927.yaml kernel/dts/patches/local/dts-audit-20261222/0001-elden-0019-dts-bindings-close-hardware-DT-gaps-and-a.patch
+rc=0
+status exact paths:
+Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml
+drivers/input/misc/aw86927.c
+drivers/input/touchscreen/Kconfig
+drivers/input/touchscreen/Makefile
+drivers/input/touchscreen/novatek-nvt36xxx-spi.c
+2026-12-30T04:48:32Z

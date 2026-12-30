@@ -1,0 +1,111 @@
+2026-12-30T04:44:20.888582+00:00
+$ git -C kernel/cache/trees/active/pstore-v3-20261230 rev-parse --path-format=absolute --git-common-dir
+kernel/cache/src/mail-schedule-linux/.git
+rc=0
+$ git -C kernel/cache/trees/active/pstore-v3-20261230 rev-parse HEAD
+38d060ca77529cafec597c5858bb937b4a774b27
+rc=0
+$ git -C kernel/cache/trees/active/pstore-v3-20261230 rev-parse 'HEAD^'
+8e6c3adc3a617e5bc13163945af4cbece30ee0f3
+rc=0
+$ git -C kernel/cache/src/mail-schedule-linux rev-parse '38d060ca77529cafec597c5858bb937b4a774b27^{commit}'
+38d060ca77529cafec597c5858bb937b4a774b27
+rc=0
+$ git -C kernel/cache/trees/active/pstore-v3-20261230 status --porcelain=v1 --untracked-files=all
+rc=0
+$ git -C kernel/cache/trees/active/pstore-v3-20261230 diff --name-only 'HEAD^' HEAD
+fs/pstore/ram.c
+include/linux/initrd.h
+init/initramfs.c
+rc=0
+$ git -C kernel/cache/trees/active/pstore-v3-20261230 apply --check -R kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch
+rc=0
+$ gzip -t device/out/initramfs-slim.cpio.gz
+rc=0
+$ gzip -t device/out/ramdisk-vk181-working.cpio.gz
+rc=0
+device/out/boot-elden-vk212.img broken symlink, NOT a rollback artifact
+$ python3 -B kernel/build/scripts/check-elden-daily-image.py device/out/boot-elden-vk213.img
+boot-elden-vk213.img: 0 static gap(s); runtime untested
+rc=0
+$ python3 -B kernel/build/scripts/check-elden-daily-image.py device/out/boot-elden-vk214.img
+FAIL: CONFIG_TOUCHSCREEN_NOVATEK_NVT36XXX_SPI != y
+FAIL: Image: no compatible string for qcom,wcn7861-pmu (including fallbacks)
+FAIL: Image: no compatible string for qcom,wcn7861-bt (including fallbacks)
+FAIL: Image: no compatible string for awinic,aw86937 (including fallbacks)
+FAIL: Image: no match for DT property qcom,battery-current-inverted
+FAIL: CONFIG_VIDEO_GC08A8 not enabled
+FAIL: CONFIG_VIDEO_GT9764 not enabled
+FAIL: CONFIG_VIDEO_S5KJNS not enabled
+FAIL: Image: no u32 for DT chip ID 0x44050000
+boot-elden-vk214.img: 9 static gap(s); runtime untested
+rc=1
+$ python3 -B device/scripts/bootimg-replace-kernel.py --verify device/out/boot-elden-vk214.img device/out/boot-elden-vk213.img
+only-kernel-differs (kernel 21494902 -> 21911631 B; ramdisk 64595425; dtb 153467; cmdline 逐字相同)
+rc=0
+$ df -h .
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  937G  723G  167G   82% /
+rc=0
+$ free -h
+total        used        free      shared  buff/cache   available
+内存：          30Gi        13Gi       8.1Gi       138Mi       9.4Gi        16Gi
+交换：          15Gi        10Gi       6.0Gi
+rc=0
+$ nproc
+28
+rc=0
+$ $HOME/agent-utility/local-scripts/host-budget/build-slot brief
+SLOTS used=0/26 free=26 auto-j1 未验证=0 | 无槽位 | 可开 26
+rc=0
+$ git -C kernel/cache/trees/active/pstore-v3-20261230 rev-parse 'HEAD^{tree}'
+de837e9bda3a30cf9d191f02313ff98fe48798c6
+rc=0
+$ aarch64-linux-gnu-gcc --version
+aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+rc=0
+$ aarch64-linux-gnu-ld --version
+GNU ld (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+这个程序是自由软件；您可以遵循GNU 通用公共授权版本 3 或
+(您自行选择的) 稍后版本以再次散布它。
+这个程序完全没有任何担保。
+rc=0
+$ ccache --version
+ccache version 4.12.3
+Features: avx2 file-storage http-storage redis+unix-storage redis-storage
+
+Copyright (C) 2002-2007 Andrew Tridgell
+Copyright (C) 2009-2026 Joel Rosdahl and other contributors
+
+See <https://ccache.dev/credits.html> for a complete list of contributors.
+
+This program is free software; you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation; either version 3 of the License, or (at your option) any later
+version.
+rc=0
+$ git --version
+git version 2.53.0
+rc=0
+$ python3 --version
+Python 3.14.4
+rc=0
+$ dtc --version
+Version: DTC 1.7.2
+rc=0
+$ fdtget --version
+Version: DTC 1.7.2
+rc=0
+$ qemu-system-aarch64 --version
+QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+rc=0
+git -C <T> apply --check [-R] --include=<path> <absolute patch> per path, individual rc in owners.tsv: Counter({'forward': 119, 'review': 30, 'reverse': 7})
+by owner Counter({'H06': 38, 'H05': 31, 'H01': 30, 'H04': 23, 'H08': 17, 'H03': 11, 'H02': 6})
+review Counter({'H06': 10, 'H04': 7, 'H01': 5, 'H03': 4, 'H08': 3, 'H05': 1})
+single writer across all sources: 164 paths; 24 extra entries
+2026-12-30T04:44:23.457526+00:00

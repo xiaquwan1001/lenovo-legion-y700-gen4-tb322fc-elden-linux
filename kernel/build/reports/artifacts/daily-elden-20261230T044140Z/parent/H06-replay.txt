@@ -1,0 +1,12 @@
+Parent: verify ordered series digest, git read-tree BASE + git apply --cached in a private index, compare every changed path and worktree, match config fragment before release. Duplicate paths in different patch numbers counted separately.
+# H06 10/10 38e81a5922534bc4b56d2ae13f94597cf9360496b9246ae8f0ae7dc5bac120ff
+series/path coverage 43 / 43 missing set()
+decisions 38 missing set() extra set() dup ['drivers/media/i2c/gc08a8.c', 'drivers/media/i2c/s5kjns.c', 'Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml']
+patches 4
+replay tree 2c388924fc9a9421a0a68847c0b809728da29c06 changed 33 out of scope set()
+worker tree vs replay: [] other untracked: []
+config 22 missing from tree: []
+build sha256 d4e85b67b9a6e6e02fd12247d3ab7de96b29fb3d6f64d43057ae23fbc1310d7b
+diagnostics: []
+RELEASED daily-elden-20261230T044140Z-H06
+2026-12-30T05:04:01Z

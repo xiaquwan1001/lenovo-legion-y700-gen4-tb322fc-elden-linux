@@ -1,0 +1,5 @@
+order	path	sha256
+0001	kernel/camera/patches/daily-elden-20261230T044140Z/H06/0001-i2c-sensors-lens.patch	25d9a6cca9f189e23afadc3bac67dabd15cdc62dcf245c5b4bb52563c753a86f
+0002	kernel/camera/patches/daily-elden-20261230T044140Z/H06/0002-media-ancillary.patch	1337acceabfcae90c32281820d320bc59c8f2aeb59e28c8d9197c9c4b1f424f8
+0003	kernel/camera/patches/daily-elden-20261230T044140Z/H06/0003-camss-sm8750.patch	9c26a2fd388a28f40eded50375caf043e851aad8df518c09e6dbf5661aeeddcf
+0004	kernel/camera/patches/daily-elden-20261230T044140Z/H06/0004-iris-drc.patch	17e0e35382c9dc04f118862aef41997ba954130650d850ebad046414e3c3470a

@@ -1,0 +1,31 @@
+source	mtime_utc	sha256	symptom	matches
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	旧 DT 5000 未识别	4
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	GMU 或 zap 未运行	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	PLL0 启动失败	4
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	孤儿迁移双减	16
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	像素时钟 -22	1
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	Host 无法启动	3
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	面板首包 ff 20 失败	2
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	命令 DMA 失败或缺 IRQ	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	映射丢失或 IOVA 冲突	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/prod-dtb-run2/candidate-dmesg.txt	2026-12-30T03:39:27.379057+00:00	28dd984ce5d62d28bdb02dc8922025d7ed3bdc58c5a56a42ce0d94e8ae3672d7	帧结束或 vblank 超时	42
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	旧 DT 5000 未识别	4
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	GMU 或 zap 未运行	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	PLL0 启动失败	4
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	孤儿迁移双减	16
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	像素时钟 -22	1
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	Host 无法启动	3
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	面板首包 ff 20 失败	2
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	命令 DMA 失败或缺 IRQ	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	映射丢失或 IOVA 冲突	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/overlap-dtb/candidate-dmesg.txt	2026-12-30T03:42:58.775524+00:00	3b734a282e0637e4b9af06b2b464702bffebf9bd037869e22eb021a1de15f0b4	帧结束或 vblank 超时	49
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	旧 DT 5000 未识别	4
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	GMU 或 zap 未运行	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	PLL0 启动失败	4
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	孤儿迁移双减	16
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	像素时钟 -22	1
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	Host 无法启动	3
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	面板首包 ff 20 失败	2
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	命令 DMA 失败或缺 IRQ	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	映射丢失或 IOVA 冲突	0
+kernel/general/reports/artifacts/vk214-ondevice-20261230/nonoverlap-dtb/candidate-dmesg.txt	2026-12-30T03:45:53.061199+00:00	8f0c1cc3dc6bc9e802a31779efc8d337ba7225e78bc84a62161a125f77bd6932	帧结束或 vblank 超时	58

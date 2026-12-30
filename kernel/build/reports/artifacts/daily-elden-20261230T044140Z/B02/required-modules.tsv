@@ -1,0 +1,11 @@
+label	path	found	name	vermagic_uts_ok	depends
+fastrpc	./kernel/drivers/misc/fastrpc.ko	YES	fastrpc	True	
+qcom-camss	./kernel/drivers/media/platform/qcom/camss/qcom-camss.ko	YES	qcom_camss	True	videobuf2-v4l2,videodev,mc,v4l2-async,videobuf2-dma-contig,videobuf2-common,v4l2-fwnode
+qcom-iris	./kernel/drivers/media/platform/qcom/iris/qcom-iris.ko	YES	qcom_iris	True	v4l2-mem2mem,videobuf2-v4l2,videodev,videobuf2-dma-contig,videobuf2-common
+gc08a8	./kernel/drivers/media/i2c/gc08a8.ko	YES	gc08a8	True	videodev,v4l2-fwnode,v4l2-cci,v4l2-async,mc
+gt9764	./kernel/drivers/media/i2c/gt9764.ko	YES	gt9764	True	videodev,mc,v4l2-async
+s5kjns	./kernel/drivers/media/i2c/s5kjns.ko	YES	s5kjns	True	videodev,v4l2-fwnode,v4l2-cci,v4l2-async,mc
+wl2868c-regulator	./kernel/drivers/regulator/wl2868c-regulator.ko	YES	wl2868c_regulator	True	
+venus-core	./kernel/drivers/media/platform/qcom/venus/venus-core.ko	YES	venus_core	True	videodev,v4l2-mem2mem,videobuf2-common
+venus-dec	./kernel/drivers/media/platform/qcom/venus/venus-dec.ko	YES	venus_dec	True	v4l2-mem2mem,videobuf2-v4l2,venus-core,videodev,videobuf2-dma-contig,videobuf2-common
+venus-enc	./kernel/drivers/media/platform/qcom/venus/venus-enc.ko	YES	venus_enc	True	v4l2-mem2mem,videobuf2-v4l2,venus-core,videodev,videobuf2-dma-contig,videobuf2-common

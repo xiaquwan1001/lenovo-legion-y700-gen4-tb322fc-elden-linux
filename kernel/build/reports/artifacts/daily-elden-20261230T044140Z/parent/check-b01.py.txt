@@ -1,0 +1,76 @@
+"""Run from repository root: python3 -B path/to/check-b01.py.txt"""
+from pathlib import Path as P
+import hashlib, re, gzip, subprocess as sp, tarfile, runpy, datetime
+assert __debug__
+A=P(__file__).resolve().parents[1]; RUN=A.name.removeprefix('daily-'); E=A/'B01'; R=A/'parent'; O=P('device/out')/A.name
+T=P('kernel/cache/trees/active')/(A.name+'-B01'); N=T.with_name(T.name+'-neg')
+def sha(p):
+    with P(p).open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+def run(*cmd,rc=0):
+    p=sp.run(cmd,stdout=sp.PIPE,stderr=sp.STDOUT,text=True)
+    assert p.returncode==rc,(cmd,p.stdout[:2000]);return p.stdout.strip()
+def git(t,*args):return run('git','-C',t,*args)
+def tab(p):return [r.split('\t') for r in p.read_text().splitlines()]
+print(datetime.datetime.now(datetime.timezone.utc).isoformat())
+D=dict(tab(E/'identity.tsv')); F='IMG IMAGE DT RD SLIM BUNDLE NEG'.split(); src={r[0]:r[1:] for r in tab(A/'H00/source.tsv')[1:]}
+assert len(D)==len(tab(E/'identity.tsv'))==21 and set(D)==set(F+[k+'_SHA256' for k in F]+'VK BASE HEAD TREE UTS CMDLINE MODULE_COUNT'.split())
+assert sha(E/'identity.tsv')=='565da0c6906350b12cd7d388aa53db46598e221d50a0bc7c0f5837896f595bbf' and sha(E/'identity.tsv') in (E/'result.md').read_text()
+for k in F:
+    p=P(D[k]);assert re.fullmatch(r'[A-Za-z0-9_+.-]+(?:/[A-Za-z0-9_+.-]+)*',D[k]) and p.resolve()==P.cwd()/p and p.is_file() and p.stat().st_size and sha(p)==D[k+'_SHA256']
+assert len({D[k+'_SHA256'] for k in F})==7 and all([D[k],D[k+'_SHA256']]==src[k] for k in ('SLIM','RD'))
+assert D['VK']=='vk215' and D['IMG']=='device/out/boot-elden-vk215.img' and P(D['BUNDLE'])==O/'B01/stage'/('modules-'+D['UTS']+'.tar.gz')
+assert re.fullmatch('[0-9][a-zA-Z0-9._+-]{1,63}',D['UTS']) and D['UTS'].endswith('-g'+D['HEAD'][:12])
+gz=P(D['IMAGE']+'.gz'); assets=[D[k] for k in F]+[str(gz),str(E/'.config')]
+rows=run('python3','-B','device/scripts/odirect-sha.py','--tsv','--require-odirect',*assets).splitlines()
+assert rows==[f'{p}\t{P(p).stat().st_size}\t{sha(p)}' for p in assets]
+assert tab(E/'assets.tsv')==[[str(P(p).resolve()),str(P(p).stat().st_size),sha(p)] for p in [D['IMG'],D['IMAGE'],gz,D['DT'],D['RD'],D['BUNDLE']]]
+print('identity=21, distinct=7, O_DIRECT=9/9 vs buffered, assets=6/6, SHA',sha(E/'identity.tsv'))
+assert D['BASE']==src['BASE'][0] and git(T,'rev-parse','HEAD^')==D['BASE'] and git(T,'rev-parse','HEAD^{tree}')==D['TREE']=='c8b0d3566ed471f67f32e4b0909d8889d2b6c4e7'
+assert git(T,'rev-parse','HEAD')==git(T,'rev-parse','refs/tags/'+D['VK'])==D['HEAD']==git(N,'rev-parse','HEAD^')
+assert git(T,'status','--porcelain')==git(N,'status','--porcelain')==''
+assert git(T,'rev-parse','--path-format=absolute','--git-common-dir')==git(N,'rev-parse','--path-format=absolute','--git-common-dir')==str(P(src['REPO'][0]).resolve()/'.git')
+assert sha(E/'series.tsv')==sha(A/'H08/integration.tsv')=='c538735f81fd0f7319dd7c9250190912e9c06b690ea3e11bb0f1ec9ea11af184'
+series=[r for r in tab(E/'series.tsv') if r[0].isdigit()]; assert len(series)==24
+applied=(E/'apply-candidate.log').read_text().splitlines()
+for i,(n,c,p,h,t) in enumerate(series):
+    assert str(i+1)==n and h==sha(p) and applied[2*i+1]==f'rc=0 tree_after_index={t} expected_tree_after={t}'
+assert series[-1][-1]==D['TREE']
+paths=['fs/pstore/ram.c','include/linux/initrd.h','init/initramfs.c']; assert git(N,'diff','--name-only','HEAD^','HEAD').splitlines()==paths
+assert git(N,'diff',src['PARENT'][0],'HEAD','--',*paths)=='' and git(T,'diff',D['BASE'],'HEAD','--',*paths)==''
+for t,k,log in [(T,'IMAGE','candidate'),(N,'NEG','neg')]:
+    release=(t/'include/config/kernel.release').read_text().strip();img=P(D[k]).read_bytes()
+    assert release.endswith('-g'+git(t,'rev-parse','HEAD')[:12]) and b'Linux version '+release.encode()+b' ' in img
+    assert (t/'arch/arm64/boot/Image').read_bytes()==img and sha(t/'.config')==sha(E/'.config')==sha(E/'final.config')
+    diag=[s for s in (E/('build-'+log+'.log')).read_text().splitlines() if re.search(r'(?i)\b(?:warning|fatal|error|failed)\b',s)]
+    assert all(re.fullmatch(r'\s+(?:CC|AS|LD) \[M\]\s+(?:net/9p|drivers/crypto/caam)/error(?:\.mod)?\.k?o',s) for s in diag),diag
+    assert (b'refusing ramoops ' in img)==(k=='IMAGE')
+    print(k,git(t,'rev-parse','HEAD'),release,sha(D[k]),'clean, diagnostics=0')
+assert (A/'H08/merged.config').read_bytes().replace(b'-debug-vk189-',b'-debug-vk215-')==(E/'.config').read_bytes()
+print('H08 series 24/24; NEG delta 3/3 exactly v3 vs BASE parent; .config SHA',sha(E/'.config'))
+read=runpy.run_path('device/scripts/mkbootimg.py')['read_image']; _,sec,head=read(D['IMG']); assert head['page']==4096 and head['header_version']==2
+for k in ('VK213','VK214'):
+    p,h=src[k];assert sha(p)==h; b=read(p)[2];assert D['CMDLINE']==b['cmdline']+b['extra_cmdline']==head['cmdline']+head['extra_cmdline']
+assert sec['kernel']==gz.read_bytes() and gzip.decompress(sec['kernel'])==P(D['IMAGE']).read_bytes() and sec['ramdisk']==P(D['RD']).read_bytes() and sec['dtb']==P(D['DT']).read_bytes()
+mf=P(D['IMG']).with_suffix('.manifest'); m=dict(s.split('=',1) for s in mf.read_text().splitlines() if not s.startswith('#'))
+assert m['kernel_git_state']=='clean' and m['kernel_git_head']==D['HEAD'] and m['kernel_release']==D['UTS'] and m['kernel_release_matches_image']=='yes' and m['cmdline']==D['CMDLINE'] and m['version']==D['VK'] and m['verification']=='NOT_TESTED_ON_DEVICE'
+for k,p in dict(kernel=gz,kernel_packed=gz,kernel_image=D['IMAGE'],kernel_payload=D['IMAGE'],dtb=D['DT'],dtb_packed=D['DT'],image=D['IMG'],ramdisk=D['RD'],config=E/'.config').items(): assert m[k+'_sha256']==sha(p)
+assert D['DT_SHA256']=='f7dfc9c12dd76e86ecc3bb03f2c9909b4824ef05ae84a5ee42a0a81118ade33f'
+print('cmdline vk213=214=215; boot components cmp=3/3; manifest SHA',sha(mf))
+expected={'kernel/'+p.removesuffix('.o')+'.ko' for p in (T/'modules.order').read_text().splitlines()}; seen=set(); size=0
+with tarfile.open(D['BUNDLE'],'r:gz') as tf:
+    for f in tf:
+        p=f.name.removeprefix('./');assert p in expected-seen and f.isfile();seen.add(p);data=tf.extractfile(f).read();size+=len(data)
+        assert (T/p.removeprefix('kernel/')).read_bytes()==data and data.count(b'\0vermagic='+D['UTS'].encode()+b' ')==1
+assert seen==expected and len(seen)==int(D['MODULE_COUNT']);print('all modules.order = tar = uncompressed tree bytes, UTS',len(seen),size)
+for line in (R/'B-before.sha256').read_text().splitlines():
+    h,p=line.split('  '); p=P(p)
+    if p.stem in ('vk-registry','vk-kernel-identity'):
+        content=p.read_bytes().splitlines(keepends=True); assert hashlib.sha256(b''.join(content[:-1])).hexdigest()==h and content[-1].startswith(b'vk215\t')
+        if p.stem=='vk-kernel-identity':
+            assert content[-1].endswith(b'\tclean\tok\n') and content[-1].split(b'\t')[4]==D['IMAGE_SHA256'][:12].encode() and sum(D['UTS'].encode() in l for l in content)==1
+    elif p.name!='vk-identity.py':assert sha(p)==h
+for opt,rc in [('gate',0),('check',1)]:
+    output=run('python3','-B','kernel/build/scripts/vk-identity.py','--'+opt,rc=rc)
+    assert output==(R/f'B01-{opt}.log').read_text().strip() and output+'\n'+opt+'_before_rc='+str(rc)==(E/f'identity-{opt}-before.log').read_text().strip() and D['VK'] not in output
+    print(opt,'rc',rc,'exactly historical, no vk215 delta; FAIL lines',sum(s.startswith('FAIL') for s in output.splitlines()))
+print('ledger prefix intact; bypass files unchanged; old boot unchanged; B01 PASS')

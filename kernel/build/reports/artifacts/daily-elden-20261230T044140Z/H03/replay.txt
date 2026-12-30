@@ -1,0 +1,19 @@
+2026-12-30T05:00:56Z
+0001-dt-bindings-sound-qcom-dais-and-widgets.patch
+total: 0 errors, 0 warnings, 0 checks, 18 lines checked
+
+Your patch has no obvious style problems and is ready for submission.
+reverse tree + forward replay dry/actual rc=0
+0002-ASoC-qcom-q6apm-use-local-service-and-handle-errors.patch
+total: 0 errors, 0 warnings, 0 checks, 210 lines checked
+
+Your patch has no obvious style problems and is ready for submission.
+reverse tree + forward replay dry/actual rc=0
+373afffb14686c5293d25b88bc91b6d3f7e7f660917880105bf8e40372679bb2  Documentation/devicetree/bindings/sound/qcom,q6apm-dai.yaml
+763838644b9c55891e2cccba2252ef7bdf82f54bbbd607c3d42b4ce4054ac557  Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+e30975ad19f417c2d0004a427c4d0db09f341b7171828c0596af174cbb87a78d  sound/soc/qcom/qdsp6/audioreach.c
+5c291f477be51222607cba8b5f7c1d5476baced49952589970fcdae19e6703c3  sound/soc/qcom/qdsp6/q6apm-dai.c
+ce8b06ba8c0f9ca095a25ffbc784e21e2e2a13096ec8d8eb8db8b93bd48963c2  sound/soc/qcom/qdsp6/q6apm.c
+70d4501d3300ed49b710fb71ca541ecdeee38887d9aa0e3ac41a41a0735897b8  sound/soc/qcom/qdsp6/q6apm.h
+cmp 6/6 rc=0
+2026-12-30T05:00:56Z

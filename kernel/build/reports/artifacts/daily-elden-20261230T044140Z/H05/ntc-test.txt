@@ -1,0 +1,18 @@
+driver c9f14c4440563bf1acd073dbf9d793e225be641619dcaf6d47bdbb19aad3b08c
+PASS absent, half-bindings x2, defer, voltage, temp
+qcom-flash: NTC stop: -16, disable: 0
+qcom-flash: NTC stop: -5, disable: 0
+qcom-flash: NTC stop: -16, disable: -5
+qcom-flash: NTC stop: -5, disable: 0
+PASS path=0 pre-enable errors, trip, hysteresis, running, retry, off, stale work
+qcom-flash: NTC stop: -16, disable: 0
+qcom-flash: NTC stop: -5, disable: 0
+qcom-flash: NTC stop: -16, disable: -5
+qcom-flash: NTC stop: -5, disable: 0
+PASS path=1 pre-enable errors, trip, hysteresis, running, retry, off, stale work
+qcom-flash: NTC stop: -16, disable: 0
+qcom-flash: NTC stop: -5, disable: 0
+qcom-flash: NTC stop: -16, disable: -5
+qcom-flash: NTC stop: -5, disable: 0
+PASS path=2 pre-enable errors, trip, hysteresis, running, retry, off, stale work
+paths=3 reads=39 writes=13 (host mocks only)

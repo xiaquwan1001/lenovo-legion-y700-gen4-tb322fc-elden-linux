@@ -1,0 +1,38 @@
+"""H03 source + old DT metadata: static port routing model, not a DSP execution."""
+import os, re, subprocess as sp, sys
+from pathlib import Path as P
+import libfdt
+sys.path.insert(0, 'device/scripts')
+from mkbootimg import read_image
+assert __debug__ and os.environ['TASK']=='H03'
+t=P('kernel/cache/trees/active')/('daily-'+os.environ['RUN']+'-H03')
+src='sound/soc/qcom/qdsp6/q6apm.c'
+old=sp.check_output(['git','-C',t,'show','HEAD:'+src],text=True)
+new=(t/src).read_text()
+def send(s): return s.split('int q6apm_send_cmd_sync(',1)[1].split('\n}',1)[0]
+assert 'src_port' not in send(old) and 'pkt->hdr.src_port = gdev->svc.id;' in send(new)
+assert all('pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);' in send(s) and 'dest_port' not in send(s) for s in [old,new])
+ar=(t/'sound/soc/qcom/qdsp6/audioreach.c').read_text()
+assert re.search(r'__audioreach_alloc_pkt\(pkt_size, opcode, token, GPR_APM_MODULE_IID,\s*APM_MODULE_INSTANCE_ID, true\)',ar)
+assert 'svc = idr_find(&gpr->svcs_idr, hdr->dest_port);' in (t/'drivers/soc/qcom/apr.c').read_text()
+headers=(t/'include/dt-bindings/soc/qcom,gpr.h').read_text()+(t/'sound/soc/qcom/qdsp6/audioreach.h').read_text()
+def const(n):return int(re.search(r'^#define\s+'+n+r'\s+(\w+)',headers,re.M)[1],0)
+apm,prm,remote,adsp=map(const,['GPR_APM_MODULE_IID','GPR_PRM_MODULE_IID','APM_MODULE_INSTANCE_ID','GPR_DOMAIN_ID_ADSP'])
+assert (apm,prm,remote,adsp)==(1,2,1,2)
+for name in ['sm8750','sm8650']:
+    s=(t/f'arch/arm64/boot/dts/qcom/{name}.dtsi').read_text()
+    for typ in ['apm','prm']:
+        assert re.search(r'q6'+typ+r': service@\d+\s*\{\s*compatible = "qcom,q6'+typ+r'";\s*reg = <GPR_'+typ.upper()+r'_MODULE_IID>;',s)
+dt=libfdt.Fdt(read_image(P('device/out/boot-elden-vk214.img'))[1]['dtb']); g='/soc@0/remoteproc@6800000/glink-edge/gpr'
+ports={}; off=dt.first_subnode(dt.path_offset(g))
+while off>=0:
+    key=dt.getprop(off,'compatible').as_str(); assert key not in ports
+    ports[key]=dt.getprop(off,'reg').as_uint32(); off=dt.next_subnode(off,quiet=(libfdt.NOTFOUND,))
+assert ports=={'qcom,q6apm':3,'qcom,q6prm':7} and dt.getprop(dt.path_offset(g),'qcom,domain').as_uint32()==adsp
+print('simulation: assume reply.dest_port = request.src_port; no observed DSP packets')
+for board,service in [('BASE sm8650/sm8750',apm),('vk214 elden DT',ports['qcom,q6apm'])]:
+    for mode,client in [('BASE',apm),('H03',service),('bad fixed',3)]:
+        match=client==service
+        assert match==((mode=='H03') or (service==1 and mode=='BASE') or (service==3 and mode=='bad fixed'))
+        print(board,'IDR',service,mode,'src',client,'dst domain',adsp,'remote IID',remote,'reply lookup',match)
+print('source+DT model: 6/6 expected, including two lookup misses; actual D03 pending')

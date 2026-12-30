@@ -30,8 +30,9 @@ registry 号、manifest 记录、内核仓 ref 状态四列对齐，输出 TSV�
   kernel/build/versions/vk-ledger-known-issues.tsv）。可用 VK_RULE_EPOCH 覆盖生效时刻。
 
 源树不在盘（2026-11-19 起，见下）时的第三种状态 —— **暂不可核 ≠ 核过没问题**：
-  `src_*` 类硬错的判定前提是「本机有源树 geekidos-linux/」。树被删/归档后，每一行都会
-  变成 src_missing —— 但那是**不可核**，不是**核对失败**。直接白名单跳过等于把
+  优先核对 geekidos-linux/。仅在主仓查不到提交时，完整的带号构建还可用
+  kernel/cache/src/ 下独立仓的同名 tag 实证（见 cached_source），不是归档豁免。
+  无实证的 src_missing 是**不可核**，不是**核对失败**。直接白名单跳过等于把
   「读不出」当成「没问题」。故：只有 `kernel/build/versions/kernel-src-archive.tsv` 里**逐行登记、
   且 build / image / src_sha 三列与现扫描逐字一致**的行才降级为 WARN；表外的新行、
   或 sha 对不上的行一律仍按 src_missing 判 FAIL（防静默白名单）。新鲜度门同步降级：
@@ -258,6 +259,49 @@ def points_at_map():
     return {k: sorted(set(v)) for k, v in m.items()}
 
 
+def cached_source(img, build, src, uts, kbin, mf):
+    """独立内核仓：同名 tag 唯一、可达，且与成品 UTS、manifest 全长提交一致。
+
+    不借用 manifest 中的路径，不跟随软链、不联网。查不到、重名或断链仍报 missing；
+    不能仅凭另一棵树碰巧含同一祖先提交，替旧镜像补写身份。
+    """
+    head = mf.get('kernel_git_head', '')
+    digest = mf.get('kernel_payload_sha256', '')
+    if not (re.fullmatch(r'vk[1-9]\d*', build) and mf.get('version') == build
+            and re.fullmatch('[0-9a-f]{40}', head) and len(src) >= 12 and head.startswith(src)
+            and mf.get('kernel_git_state') == 'clean' and mf.get('kernel_release') == uts
+            and ('-' + build + '-') in uts and '-dirty' not in uts
+            and re.fullmatch('[0-9a-f]{64}', digest) and digest[:12] == kbin):
+        return None
+
+    found = None
+    root = os.path.join(ROOT, 'kernel', 'cache', 'src')
+    for repo in sorted(glob.glob(os.path.join(glob.escape(root), '*'))):
+        db = os.path.join(repo, '.git')
+        if not os.path.isdir(db) or os.path.islink(repo) or os.path.islink(db):
+            continue
+        gitdir = ['git', '--no-lazy-fetch', '--no-replace-objects', '--git-dir=' + db]
+        tag = 'refs/tags/' + build
+        probe = subprocess.run(gitdir + ['show-ref', '--verify', '--quiet', tag], capture_output=True)
+        if probe.returncode == 1:
+            continue
+        if probe.returncode or found is not None:
+            return None
+        for rev in (tag, src):
+            obj = subprocess.run(gitdir + ['rev-parse', '--verify', rev + '^{commit}'],
+                                 capture_output=True, text=True)
+            if obj.returncode or obj.stdout.strip() != head:
+                return None
+        if subprocess.run(gitdir + ['fsck', '--connectivity-only', '--no-reflogs',
+                                    '--no-dangling', head], capture_output=True).returncode:
+            return None
+        found = 'cache/src/%s:%s' % (os.path.basename(repo), tag)
+    # 不把身份表的 12 位摘要/磁盘缓存当成新来源的充分证据。
+    if found and _payload_raw(img, full=True) == (uts, digest, 'ok'):
+        return found
+    return None
+
+
 _PAYLOAD_CACHE = {}
 
 # ---- 跨调用载荷缓存（2026-11-05 脚本审计）----
@@ -357,8 +401,8 @@ import atexit
 atexit.register(_disk_flush)
 
 
-def _payload_raw(path):
-    """boot.img 的内核载荷 → (uts|None, kbin_sha12, status)。
+def _payload_raw(path, *, full=False):
+    """boot.img 的内核载荷 → (uts|None, kbin_sha12（full 时完整 SHA256）, status)。
 
     status ∈ {'ok', 'absent', 'corrupt'}：
       ok      = 解出内核且含 UTS
@@ -372,6 +416,11 @@ def _payload_raw(path):
     """
     import struct
     import zlib
+
+    def digest(data):
+        sha = hashlib.sha256(data).hexdigest()
+        return sha if full else sha[:12]
+
     try:
         d = open(path, 'rb').read()
     except OSError:
@@ -389,7 +438,7 @@ def _payload_raw(path):
             m = re.search(rb'Linux version (\S+)', k)
             if m:
                 uts = m.group(1).decode('latin1').split(' ')[0]
-                return uts or None, hashlib.sha256(k).hexdigest()[:12], 'ok'
+                return uts or None, digest(k), 'ok'
             return None, '', 'corrupt'
 
     # 2) 兼容非 Android 头的裸载荷（如 dtbo）：退化为扫 magic，任一命中即可
@@ -406,7 +455,7 @@ def _payload_raw(path):
         m = re.search(rb'Linux version (\S+)', k)
         if m:
             uts = m.group(1).decode('latin1').split(' ')[0]
-            return uts or None, hashlib.sha256(k).hexdigest()[:12], 'ok'
+            return uts or None, digest(k), 'ok'
     return None, '', 'absent'
 
 
@@ -1066,7 +1115,50 @@ def _selftest():
     check('(f2) 复原后 --update ⇒ --check rc=0', rc == 0 and rc2 == 0)
 
 
+    # 独立仓的带号构建：测试真实 git refs 和成品载荷，不能让负例走归档降级。
+    repo = os.path.join(root, 'kernel', 'cache', 'src', 'fixture')
+    def fixture_git(*args):
+        return subprocess.check_output(['git', '-C', repo, '-c', 'user.name=fixture',
+                                        '-c', 'user.email=fixture@example.invalid', *args],
+                                       input=b'').decode().strip()
+
+    os.makedirs(repo)
+    fixture_git('init', '-q', '--object-format=sha1')
+    tree = fixture_git('mktree')
+    commit = fixture_git('commit-tree', tree, '-m', 'fixture')
+    other = fixture_git('commit-tree', tree, '-m', 'other')
+    uts = '9.9.9-vk900-g' + commit[:12]
+    blob = ('Linux version ' + uts + ' SMP\n').encode()
+    gz = gzip.compress(blob)
+    base = os.path.join(root, 'device', 'out', 'boot-elden-vk900')
+    open(base + '.img', 'wb').write(b'ANDROID!' + struct.pack('<I', len(gz)) + b'\0' * 4084 + gz)
+    meta = dict(version='vk900', kernel_release=uts, kernel_git_state='clean',
+                kernel_git_head=commit, kernel_payload_sha256=hashlib.sha256(blob).hexdigest())
+
+    def verify_source(label, expected, **changes):
+        with open(base + '.manifest', 'w') as f:
+            for k, v in (meta | changes).items():
+                print(k + '=' + v, file=f)
+        rc, scan, _ = run()
+        row = next(l.split('\t') for l in scan.splitlines() if l.startswith('vk900\t'))
+        rc2, gate, _ = run('--gate')
+        failed = any(l.startswith('FAIL\t') and 'vk900:' in l for l in gate.splitlines())
+        check('(g) ' + label, rc == rc2 == 0 and failed != expected and
+              ((row[6:8] == ['cache/src/fixture:refs/tags/vk900', 'vk900'] and row[10] == 'ok')
+               if expected else 'src_missing' in row[10]))
+
+    verify_source('仅对象、无 tag ⇒ FAIL', False)
+    fixture_git('update-ref', 'refs/tags/vk900', other)
+    verify_source('同名 tag 指错提交 ⇒ FAIL', False)
+    fixture_git('update-ref', 'refs/tags/vk900', commit)
+    verify_source('短号相同、manifest 完整提交错 ⇒ FAIL', False, kernel_git_head=commit[:12] + '0'*28)
+    verify_source('dirty ⇒ FAIL', False, kernel_git_state='dirty')
+    verify_source('载荷摘要前 12 位相同、全文错 ⇒ FAIL', False,
+                  kernel_payload_sha256=meta['kernel_payload_sha256'][:12] + '0'*52)
+    verify_source('独立仓 tag/提交/UTS/载荷一致 ⇒ OK', True)
     import shutil
+    shutil.copytree(repo, os.path.join(os.path.dirname(repo), 'ambiguous'))
+    verify_source('不同仓同名 tag ⇒ FAIL', False)
     shutil.rmtree(root, ignore_errors=True)
     print('selftest OK（沙箱 %s 已清理）' % root)
     return 0
@@ -1197,6 +1289,11 @@ def main():
             ref, full = resolve(src)
         tg = ','.join(sorted(tags.get(full, []))) if full else ''
         onref = ','.join(points.get(full, [])) if full else ''
+        if ref == 'missing' and not dirty and not any(build in names for names in tags.values()):
+            cached = cached_source(img, build, src, uts, kbin, mf)
+            if cached:
+                ref, full = cached, mf['kernel_git_head']
+                tg = onref = build
         tree_head = mf.get('kernel_git_head', '')[:12]
         tree_state = mf.get('kernel_git_state', '')
 

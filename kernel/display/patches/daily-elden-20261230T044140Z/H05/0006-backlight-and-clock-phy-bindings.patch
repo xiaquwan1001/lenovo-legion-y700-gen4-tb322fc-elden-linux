@@ -1,0 +1,64 @@
+diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml
+index 59da3eb2b07382b3006352bc1ad494b505d24eb6..f75b42ab7afcf953cddf4408c7d8bb64489118f1 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml
+@@ -35,8 +35,10 @@ properties:
+       - description: USB3 Phy wrapper pipe clock source
+ 
+   power-domains:
++    minItems: 1
+     items:
+       - description: CX power domain
++      - description: MX power domain
+ 
+ required:
+   - compatible
+diff --git a/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml b/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
+index f397ba3fa84acfc0571a07d0c508ffb0a9121cb8..2c1c97b5684e6ec39457b9e0984d3b44309072b5 100644
+--- a/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
++++ b/Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml
+@@ -61,6 +61,15 @@ properties:
+     enum: [ 10, 11 ]
+     default: 10
+ 
++  qcom,cphy-timing-ctrl:
++    $ref: /schemas/types.yaml#/definitions/uint8-array
++    minItems: 14
++    maxItems: 14
++    description:
++      Exact values for C-PHY common timing control registers 0 through 13.
++      This may be used when board-qualified panel timings differ from the
++      generic timing calculator.
++
+ required:
+   - compatible
+   - reg
+diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
+index 43f82c83f91a3a72f50eff3fb011a8055ec25bed..0e67394fdabe54f81ad4ebef3515c4f830574c72 100644
+--- a/drivers/video/backlight/aw99706.c
++++ b/drivers/video/backlight/aw99706.c
+@@ -389,6 +389,12 @@ static int aw99706_probe(struct i2c_client *client)
+ 		return dev_err_probe(dev, PTR_ERR(aw->regmap),
+ 				     "Failed to init regmap\n");
+ 
++	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_HIGH);
++	if (IS_ERR(aw->hwen_gpio))
++		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
++				     "Failed to get enable gpio\n");
++	usleep_range(1000, 2000);
++
+ 	ret = aw99706_chip_id_read(aw);
+ 	if (ret != AW99706_ID)
+ 		return dev_err_probe(dev, -ENODEV,
+@@ -396,11 +402,6 @@ static int aw99706_probe(struct i2c_client *client)
+ 
+ 	aw99706_dt_parse(aw, &props);
+ 
+-	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
+-	if (IS_ERR(aw->hwen_gpio))
+-		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
+-				     "Failed to get enable gpio\n");
+-
+ 	ret = aw99706_hw_init(aw);
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret,

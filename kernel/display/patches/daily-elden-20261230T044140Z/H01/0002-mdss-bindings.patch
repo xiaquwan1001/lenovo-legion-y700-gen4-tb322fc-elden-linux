@@ -1,0 +1,63 @@
+diff --git a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+index c6305a6e0..a10edbf19 100644
+--- a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
++++ b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+@@ -20,6 +20,29 @@ description:
+ select:
+   false
+ 
++# SM8750 may place the display SID on the DPU child instead of MDSS.
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sm8750-mdss
++      required:
++        - compatible
++    then:
++      oneOf:
++        - required:
++            - iommus
++        - properties:
++            display-controller@ae01000:
++              required:
++                - iommus
++          required:
++            - display-controller@ae01000
++    else:
++      required:
++        - iommus
++
+ properties:
+   $nodename:
+     pattern: "^display-subsystem@[0-9a-f]+$"
+@@ -100,7 +123,6 @@ required:
+   - clocks
+   - interrupts
+   - interrupt-controller
+-  - iommus
+   - ranges
+ 
+ additionalProperties: true
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
+index fc19bedfb..1bd9d0ade 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml
+@@ -62,6 +62,16 @@ required:
+   - clock-names
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sm8750-dpu
++    then:
++      properties:
++        iommus:
++          maxItems: 1
++
+   - if:
+       properties:
+         compatible:

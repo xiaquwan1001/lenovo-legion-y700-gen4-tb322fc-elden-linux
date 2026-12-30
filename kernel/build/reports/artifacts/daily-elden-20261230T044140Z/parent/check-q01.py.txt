@@ -1,0 +1,71 @@
+"""Read-only Q01 evidence audit. From repo root: python3 -B path/to/check-q01.py.txt"""
+from pathlib import Path as P
+import csv,datetime,hashlib,re,struct,subprocess as sp
+from pyfatfs.PyFatFS import PyFatFS
+assert __debug__
+A=P(__file__).resolve().parents[1]; B=A/'B01'; E=A/'Q01'; W=P('device/out')/A.name/'Q01'
+def sha(p):
+    with P(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def out(*cmd):return sp.check_output(cmd,text=True).strip()
+def config(p):return dict(line.split('\t',1) for line in p.read_text().splitlines())
+D=config(B/'identity.tsv');NEG=config(B/'neg.tsv'); assert sha(B/'identity.tsv')=='565da0c6906350b12cd7d388aa53db46598e221d50a0bc7c0f5837896f595bbf'
+assert all(k in (B/'.config').read_text().splitlines() for k in ('CONFIG_BOOT_CONFIG=y','CONFIG_ARM64_4K_PAGES=y','CONFIG_PSTORE_RAM=y','CONFIG_CRASH_DUMP=y'))
+keys=['IMAGE','NEG','SLIM']; dig=out('python3','-B','device/scripts/odirect-sha.py','--tsv','--require-odirect',*[D[k] for k in keys])
+assert dig.splitlines()==[f"{D[k]}\t{P(D[k]).stat().st_size}\t{D[k+'_SHA256']}" for k in keys]
+slim=P(D['SLIM']).read_bytes();assert slim[:3]==b'\x1f\x8b\x08';lo=0x50000000;end=lo+len(slim);page=(end+4095)&~4095;boundary=(end+0x80+255)&~255
+assert end<boundary<page
+bc=W/'bootconfig-initrd.cpio.gz';blob=bc.read_bytes();size,csum,magic=struct.unpack('<II12s',blob[-20:]); raw=blob[-20-size:-20]
+assert blob[:-20-size]==slim.ljust(page-lo,b'\0') and size==20 and magic==b'#BOOTCONFIG\n' and sum(raw)==csum and raw==b'test.k=1234567890\n\0\0'
+kd=W/'kdump-work/test-initrd.cpio.gz'
+print(datetime.datetime.now(datetime.timezone.utc).isoformat(),'3/3 O_DIRECT; byte end',hex(end),'same-page probe',hex(boundary),'bootconfig alone at',hex(page),'size',size+20,'csum',hex(csum))
+rows=list(csv.DictReader((E/'matrix.tsv').open(),delimiter='\t')); guards={'root','reserved','retain','boundary','bootconfig-tail'}; full='fullchain-grub-efi-stub';kdumps={'kdump-positive','kdump-negative'}
+assert len(rows)==10 and {r['arm'] for r in rows}==guards|{full,'negative','separate'}|kdumps
+assert len({r['serial_log_sha256'] for r in rows})==10
+patterns={'refusal':r'refusing ramoops .*overlaps initrd pages','using':r'ramoops.*using 0x[0-9a-f]+@0x','registered':'pstore: Registered ramoops as persistent store backend','run_init':'Run /init as init process','unpack_failed':'Initramfs unpacking failed','panic_oops':'Kernel panic|Oops|Unable to handle'}
+for r in rows:
+    arm=r['arm'];p=P(r['serial_log']);e=P(r['evidence_copy']);assert p.is_relative_to(W) and e.resolve().is_relative_to(E) and p.read_bytes()==e.read_bytes() and sha(p)==r['serial_log_sha256']
+    assert p.stat().st_size==int(r['serial_log_size']) and datetime.datetime.fromtimestamp(p.stat().st_mtime,datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')==r['serial_log_mtime_utc']
+    k='NEG' if arm=='negative' else 'IMAGE';init=bc if arm=='bootconfig-tail' else P(D['SLIM']);actual=kd if arm in kdumps else init
+    assert r['image']==D[k] and r['image_sha256']==D[k+'_SHA256'] and init==P(r['initrd_input']) and sha(init)==r['initrd_input_sha256'] and sha(actual)==r['qemu_initrd_sha256']
+    s=p.read_text(errors='replace'); uts=NEG['UTS'] if k=='NEG' else D['UTS'];cmd=r['kernel_cmdline'].strip()
+    boots=re.findall('Linux version (\\S+)',s);assert set(boots)=={uts} and r['uts_in_log']==uts
+    assert {x.strip() for x in re.findall('Kernel command line: (.*)',s)}=={cmd}
+    counts={key:sum(bool(re.search(pattern,l)) for l in s.splitlines()) for key,pattern in patterns.items()};assert all(counts[x]==int(r[x]) for x in counts),(arm,counts)
+    assert r['script_rc']=='0' and r['verdict']=='PASS'
+    if k!='NEG':assert len(boots)==1 and counts['run_init'] and not counts['unpack_failed'] and not counts['panic_oops']
+    if arm==full:
+        assert 'efi: EFI v2.7' in s and 'Console: switching to colour frame buffer device' in s and 'FULL-CHAIN PASS (4/4)' in (E/'full-chain-smoke.log').read_text()
+        with PyFatFS(str(p.parent/'esp.img'),read_only=True) as fs:
+            for file,src in [('boot/Image',D['IMAGE']),('boot/initrd.img',D['SLIM']),('EFI/BOOT/BOOTAA64.EFI',p.parent/'grub-build/grubaa64.efi')]:
+                with fs.openbin(file,'r') as f:assert f.read()==P(src).read_bytes()
+        print('ESP: EFI/Image/initrd identical, J1..4 PASS')
+    elif arm in kdumps:
+        pos=arm=='kdump-positive';total=671088640 if pos else 0;assert int(r['crash_size_bytes'])==total and ('crashkernel=640M' in cmd)==pos
+        assert f'QEMU-INIT=alive kernel={uts}' in s and f'QEMU-CRASHKERNEL={total}\n' in s and f'QEMU-IOMEM-CRASH-LINES={int(pos)}\n' in s and 'QEMU-RESULT=OK' in s
+        iom=re.findall(r'^QEMU-IOMEM-CRASH=([0-9a-f]+)-([0-9a-f]+) : Crash kernel',s,re.M);assert len(iom)==int(pos) and sum(int(b,16)-int(a,16)+1 for a,b in iom)==total
+        assert (E/'logs/kdump-stdout.log').read_text().count('qemu/timeout rc=0')==2
+        print('crash_size',total,'iomem',iom)
+    else:
+        addr={'boundary':boundary,'bootconfig-tail':page,'separate':0x4fc00000}.get(arm,0x4ff00000)
+        layout='reserved' if arm in {'reserved','separate'} else 'root';assert r['layout']==layout and int(r['ramoops_addr'],16)==addr and int(r['ramoops_size'],16)==0x200000
+        dtb,=(W/arm).glob('*ramoops*.dts.dtb');assert sha(dtb.with_suffix(''))==sha(E/'arms'/(arm+'.dts'))
+        node=('/reserved-memory' if layout=='reserved' else '')+f'/ramoops@{addr:x}'
+        assert out('fdtget','-t','x',dtb,node,'reg')==f'0 {addr:x} 0 200000'
+        assert out('fdtget','-t','x',dtb,node,'record-size')=='20000' and out('fdtget','-t','x',dtb,node,'console-size')=='100000'
+        assert ('no-map' in out('fdtget','-p',dtb,node).split())==(layout=='reserved')
+        assert f'initrd=0x50000000,{init.stat().st_size}' in cmd and ('retain_initrd' in cmd)==(arm=='retain') and ('bootconfig' in cmd)==(arm=='bootconfig-tail')
+        assert (E/'logs'/('run-'+arm+'.log')).read_text().strip().endswith('rc=0')
+        if arm in guards:
+            expected=f'refusing ramoops {addr&~4095:#x}-{(addr+0x200000-1)|4095:#x}: it overlaps initrd pages {lo:#x}-{(lo+init.stat().st_size-1)|4095:#x}'
+            assert expected in s and counts['refusal'] and not counts['using'] and not counts['registered']
+            if arm=='bootconfig-tail':assert 'Load bootconfig: 19 bytes 3 nodes' in s
+        else:
+            assert not counts['refusal'] and counts['registered'] and counts['using'] and f'ramoops: using 0x200000@{addr:#x}' in s
+            if k=='NEG':
+                bad='Initramfs unpacking failed: invalid magic at start of compressed archive';assert s.count(bad)==10 and len(boots)==5 and not counts['run_init']
+                assert s.index('console [ramoops-1] enabled')<s.index(bad)<s.index('Unable to handle')<s.index('Kernel panic')<s.index('terminating on signal')
+                assert 'pstore_console_write' in s and 'ramoops_pstore_write' in s and addr+0x100000==lo
+            else:assert addr+0x200000<lo
+        if k!='NEG':assert s.index('Run /init as init process')<s.index('terminating on signal')
+    print(arm,len(boots),'boot(s)',*(f'{k}={v}' for k,v in counts.items()),sha(p))
+print('Q01 10/10 serial logs, input hashes, UTS, command lines and counters checked')

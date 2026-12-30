@@ -1,0 +1,332 @@
+=== config.log ===
+2026-12-30T04:53:08Z
+targets: olddefconfig
+owner=elden:elden-20261230T044140Z-H04 strict=1 jobs=5
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+c72a9db09663af08da818afb8d9fd97e74b69cc6ed2a358c01ceca72dc5e6d6b  kernel/build/scripts/build-kernel.sh
+16cdc8886cc33f45ef218be5cd16afc74e5db2e4e4eb8a0f07548c9048b37f2c  ~/agent-utility/local-scripts/host-budget/build-slot
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: olddefconfig
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H04”
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H04”
+Cacheable calls:   155333 / 218106 (71.22%)
+  Hits:             69042 / 155333 (44.45%)
+    Direct:         27909 /  69042 (40.42%)
+    Preprocessed:   41133 /  69042 (59.58%)
+  Misses:           86291 / 155333 (55.55%)
+Uncacheable calls:  62773 / 218106 (28.78%)
+2026-12-30T04:53:10Z
+rc=0
+=== build-1.log ===
+2026-12-30T05:00:24Z
+targets: drivers/power/sequencing/pwrseq-qcom-wcn.o drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.o drivers/pci/controller/dwc/pcie-qcom.o drivers/phy/qualcomm/phy-qcom-qmp-pcie.o drivers/bluetooth/btqca.o drivers/bluetooth/hci_qca.o drivers/net/wireless/ath/ath12k/
+owner=elden:elden-20261230T044140Z-H04 strict=1 jobs=5
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+c72a9db09663af08da818afb8d9fd97e74b69cc6ed2a358c01ceca72dc5e6d6b  kernel/build/scripts/build-kernel.sh
+16cdc8886cc33f45ef218be5cd16afc74e5db2e4e4eb8a0f07548c9048b37f2c  ~/agent-utility/local-scripts/host-budget/build-slot
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: drivers/power/sequencing/pwrseq-qcom-wcn.o drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.o drivers/pci/controller/dwc/pcie-qcom.o drivers/phy/qualcomm/phy-qcom-qmp-pcie.o drivers/bluetooth/btqca.o drivers/bluetooth/hci_qca.o drivers/net/wireless/ath/ath12k/
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H04”
+  UPD     arch/arm64/include/generated/uapi/asm/kvm_para.h
+  UPD     arch/arm64/include/generated/uapi/asm/errno.h
+  UPD     arch/arm64/include/generated/uapi/asm/ioctl.h
+  UPD     include/generated/uapi/linux/version.h
+  UPD     arch/arm64/include/generated/uapi/asm/ioctls.h
+  UPD     arch/arm64/include/generated/uapi/asm/msgbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/ipcbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/poll.h
+  UPD     arch/arm64/include/generated/uapi/asm/resource.h
+  UPD     include/generated/compile.h
+  UPD     arch/arm64/include/generated/uapi/asm/sembuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/shmbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/siginfo.h
+  UPD     arch/arm64/include/generated/uapi/asm/socket.h
+  UPD     arch/arm64/include/generated/uapi/asm/sockios.h
+  UPD     arch/arm64/include/generated/uapi/asm/stat.h
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/dtc/flattree.o
+  UPD     arch/arm64/include/generated/uapi/asm/termbits.h
+  UPD     arch/arm64/include/generated/uapi/asm/swab.h
+  HOSTCC  scripts/dtc/fstree.o
+  UPD     arch/arm64/include/generated/uapi/asm/termios.h
+  UPD     arch/arm64/include/generated/uapi/asm/types.h
+  SYSHDR  arch/arm64/include/generated/uapi/asm/unistd_64.h
+  UPD     include/config/kernel.release
+  HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/dtc/livetree.o
+  UPD     include/generated/utsrelease.h
+  HOSTCC  scripts/dtc/treesource.o
+  UPD     arch/arm64/include/generated/asm/early_ioremap.h
+  UPD     arch/arm64/include/generated/asm/mcs_spinlock.h
+  UPD     arch/arm64/include/generated/asm/mmzone.h
+  UPD     arch/arm64/include/generated/asm/qrwlock.h
+  UPD     arch/arm64/include/generated/asm/qspinlock.h
+  UPD     arch/arm64/include/generated/asm/parport.h
+  UPD     arch/arm64/include/generated/asm/user.h
+  UPD     arch/arm64/include/generated/asm/cpu_device_id.h
+  UPD     arch/arm64/include/generated/asm/delay.h
+  UPD     arch/arm64/include/generated/asm/device.h
+  UPD     arch/arm64/include/generated/asm/div64.h
+  UPD     arch/arm64/include/generated/asm/dma-mapping.h
+  UPD     arch/arm64/include/generated/asm/dma.h
+  UPD     arch/arm64/include/generated/asm/emergency-restart.h
+  HOSTCC  scripts/dtc/srcpos.o
+  UPD     arch/arm64/include/generated/asm/hw_irq.h
+  UPD     arch/arm64/include/generated/asm/irq_regs.h
+  UPD     arch/arm64/include/generated/asm/kdebug.h
+  UPD     arch/arm64/include/generated/asm/kmap_size.h
+  UPD     arch/arm64/include/generated/asm/local.h
+  UPD     arch/arm64/include/generated/asm/local64.h
+  UPD     arch/arm64/include/generated/asm/mmiowb.h
+  UPD     arch/arm64/include/generated/asm/msi.h
+  UPD     arch/arm64/include/generated/asm/percpu_types.h
+  UPD     arch/arm64/include/generated/asm/serial.h
+  UPD     arch/arm64/include/generated/asm/softirq_stack.h
+  UPD     arch/arm64/include/generated/asm/switch_to.h
+  HOSTCC  scripts/dtc/checks.o
+  UPD     arch/arm64/include/generated/asm/trace_clock.h
+  UPD     arch/arm64/include/generated/asm/unwind_user.h
+  UPD     arch/arm64/include/generated/asm/vga.h
+  HOSTCC  scripts/dtc/util.o
+  UPD     arch/arm64/include/generated/asm/video.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_32.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_64.h
+  SYSHDR  arch/arm64/include/generated/asm/unistd_32.h
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  SYSHDR  arch/arm64/include/generated/asm/unistd_compat_32.h
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  HOSTLD  scripts/dtc/dtc
+  HOSTCC  scripts/gen_init_cpio
+  HOSTCC  scripts/kallsyms.o
+  HOSTCC  scripts/kallsyms-sysmap.o
+  HOSTCC  scripts/elf-parse.o
+  HOSTCC  scripts/sorttable.o
+  HOSTCC  scripts/asn1_compiler
+  HOSTCC  scripts/tracepoint-update.o
+  HOSTLD  scripts/sorttable
+  HOSTLD  scripts/kallsyms
+  HOSTLD  scripts/tracepoint-update
+  GEN     arch/arm64/include/generated/asm/cpucap-defs.h
+  GEN     arch/arm64/include/generated/asm/kernel-hwcap.h
+  GEN     arch/arm64/include/generated/asm/sysreg-defs.h
+  CC      kernel/bounds.s
+  UPD     include/generated/timeconst.h
+  UPD     include/generated/bounds.h
+  CC      arch/arm64/kernel/asm-offsets.s
+  UPD     include/generated/asm-offsets.h
+  CC      kernel/sched/rq-offsets.s
+  UPD     include/generated/rq-offsets.h
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  AS      arch/arm64/kernel/vdso/note.o
+  AS      arch/arm64/kernel/vdso/sigreturn.o
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  AS      arch/arm64/kernel/vdso/vgetrandom-chacha.o
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  RUSTC L rust/core.o
+  CC      rust/helpers/helpers.o
+  BINDGEN rust/bindings/bindings_generated.rs
+  BINDGEN rust/bindings/bindings_helpers_generated.rs
+  RUSTC PL rust/host/libproc_macro2.rlib
+  BINDGEN rust/uapi/uapi_generated.rs
+  RSCPP     rust/kernel/generated_arch_static_branch_asm.rs
+  RSCPP     rust/kernel/generated_arch_warn_asm.rs
+  RSCPP     rust/kernel/generated_arch_reachable_asm.rs
+  EXPORTS rust/exports_helpers_generated.h
+  RUSTC PL rust/host/libquote.rlib
+  RUSTC PL rust/host/libsyn.rlib
+  RUSTC P rust/libpin_init_internal.so
+  RUSTC P rust/libmacros.so
+  RUSTC P rust/libzerocopy_derive.so
+  EXPORTS rust/exports_core_generated.h
+  RUSTC L rust/compiler_builtins.o
+  RUSTC L rust/ffi.o
+  RUSTC L rust/pin_init.o
+  RUSTC L rust/zerocopy.o
+  RUSTC M rust/libconst_eval_select.rmeta
+  RUSTC L rust/const_eval_select.o
+  EXPORTS rust/exports_const_eval_select_generated.h
+  RUSTC L rust/bindings.o
+  RUSTC L rust/uapi.o
+  EXPORTS rust/exports_bindings_generated.h
+  RUSTC L rust/kernel.o
+  EXPORTS rust/exports_kernel_generated.h
+  CC      drivers/bluetooth/btqca.o
+  CC      drivers/power/sequencing/pwrseq-qcom-wcn.o
+  CC      drivers/phy/qualcomm/phy-qcom-qmp-pcie.o
+  CC      drivers/pci/controller/dwc/pcie-qcom.o
+  CC      drivers/net/wireless/ath/ath12k/core.o
+  CC      drivers/net/wireless/ath/ath12k/hal.o
+  CC      drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.o
+  CC      drivers/bluetooth/hci_qca.o
+  CC      drivers/net/wireless/ath/ath12k/wmi.o
+  CC      drivers/net/wireless/ath/ath12k/mac.o
+  CC      drivers/net/wireless/ath/ath12k/reg.o
+  CC      drivers/net/wireless/ath/ath12k/htc.o
+  CC      drivers/net/wireless/ath/ath12k/qmi.o
+  CC      drivers/net/wireless/ath/ath12k/dp.o
+  CC      drivers/net/wireless/ath/ath12k/dp_tx.o
+  CC      drivers/net/wireless/ath/ath12k/dp_rx.o
+  CC      drivers/net/wireless/ath/ath12k/dp_htt.o
+  CC      drivers/net/wireless/ath/ath12k/dp_peer.o
+  CC      drivers/net/wireless/ath/ath12k/debug.o
+  CC      drivers/net/wireless/ath/ath12k/ce.o
+  CC      drivers/net/wireless/ath/ath12k/peer.o
+  CC      drivers/net/wireless/ath/ath12k/dbring.o
+  CC      drivers/net/wireless/ath/ath12k/mhi.o
+  CC      drivers/net/wireless/ath/ath12k/pci.o
+  CC      drivers/net/wireless/ath/ath12k/dp_mon.o
+  CC      drivers/net/wireless/ath/ath12k/fw.o
+  CC      drivers/net/wireless/ath/ath12k/p2p.o
+  CC      drivers/net/wireless/ath/ath12k/wow.o
+  CC      drivers/net/wireless/ath/ath12k/coredump.o
+  CC      drivers/net/wireless/ath/ath12k/thermal.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/core.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/pci.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/wmi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/mhi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/ce.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/ce.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/core.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/hal.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hw.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_tx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_rx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_rx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/hw.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/mhi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/pci.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_tx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/wmi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_mon.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal.o
+  AR      drivers/net/wireless/ath/ath12k/wifi8/built-in.a
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_peer.o
+  AR      drivers/net/wireless/ath/ath12k/wifi7/built-in.a
+  AR      drivers/net/wireless/ath/ath12k/built-in.a
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H04”
+Cacheable calls:   156022 / 219446 (71.10%)
+  Hits:             69478 / 156022 (44.53%)
+    Direct:         28304 /  69478 (40.74%)
+    Preprocessed:   41174 /  69478 (59.26%)
+  Misses:           86544 / 156022 (55.47%)
+Uncacheable calls:  63424 / 219446 (28.90%)
+2026-12-30T05:00:47Z
+rc=0
+=== build-2.log ===
+2026-12-30T05:04:18Z
+targets: drivers/power/sequencing/pwrseq-qcom-wcn.o drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.o drivers/pci/controller/dwc/pcie-qcom.o drivers/phy/qualcomm/phy-qcom-qmp-pcie.o drivers/bluetooth/btqca.o drivers/bluetooth/hci_qca.o drivers/net/wireless/ath/ath12k/
+owner=elden:elden-20261230T044140Z-H04 strict=1 jobs=5
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+c72a9db09663af08da818afb8d9fd97e74b69cc6ed2a358c01ceca72dc5e6d6b  kernel/build/scripts/build-kernel.sh
+16cdc8886cc33f45ef218be5cd16afc74e5db2e4e4eb8a0f07548c9048b37f2c  ~/agent-utility/local-scripts/host-budget/build-slot
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: drivers/power/sequencing/pwrseq-qcom-wcn.o drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.o drivers/pci/controller/dwc/pcie-qcom.o drivers/phy/qualcomm/phy-qcom-qmp-pcie.o drivers/bluetooth/btqca.o drivers/bluetooth/hci_qca.o drivers/net/wireless/ath/ath12k/
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H04”
+  CC      drivers/bluetooth/hci_qca.o
+  CC      drivers/net/wireless/ath/ath12k/core.o
+  CC      drivers/net/wireless/ath/ath12k/hal.o
+  CC      drivers/net/wireless/ath/ath12k/wmi.o
+  CC      drivers/net/wireless/ath/ath12k/mac.o
+  CC      drivers/net/wireless/ath/ath12k/reg.o
+  CC      drivers/net/wireless/ath/ath12k/htc.o
+  CC      drivers/net/wireless/ath/ath12k/qmi.o
+  CC      drivers/net/wireless/ath/ath12k/dp.o
+  CC      drivers/net/wireless/ath/ath12k/dp_tx.o
+  CC      drivers/net/wireless/ath/ath12k/dp_rx.o
+  CC      drivers/net/wireless/ath/ath12k/dp_htt.o
+  CC      drivers/net/wireless/ath/ath12k/dp_peer.o
+  CC      drivers/net/wireless/ath/ath12k/debug.o
+  CC      drivers/net/wireless/ath/ath12k/ce.o
+  CC      drivers/net/wireless/ath/ath12k/peer.o
+  CC      drivers/net/wireless/ath/ath12k/dbring.o
+  CC      drivers/net/wireless/ath/ath12k/mhi.o
+  CC      drivers/net/wireless/ath/ath12k/pci.o
+  CC      drivers/net/wireless/ath/ath12k/dp_mon.o
+  CC      drivers/net/wireless/ath/ath12k/fw.o
+  CC      drivers/net/wireless/ath/ath12k/p2p.o
+  CC      drivers/net/wireless/ath/ath12k/wow.o
+  CC      drivers/net/wireless/ath/ath12k/coredump.o
+  CC      drivers/net/wireless/ath/ath12k/thermal.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/core.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/pci.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/wmi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/mhi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/ce.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/ce.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/core.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/hal.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hw.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_tx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_rx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_rx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/hw.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/mhi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/pci.o
+  CC      drivers/net/wireless/ath/ath12k/wifi8/wmi.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_tx.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_mon.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal.o
+  AR      drivers/net/wireless/ath/ath12k/wifi8/built-in.a
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.o
+  CC      drivers/net/wireless/ath/ath12k/wifi7/dp_peer.o
+  AR      drivers/net/wireless/ath/ath12k/wifi7/built-in.a
+  AR      drivers/net/wireless/ath/ath12k/built-in.a
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H04”
+Cacheable calls:   156228 / 219833 (71.07%)
+  Hits:             69628 / 156228 (44.57%)
+    Direct:         28454 /  69628 (40.87%)
+    Preprocessed:   41174 /  69628 (59.13%)
+  Misses:           86600 / 156228 (55.43%)
+Uncacheable calls:  63605 / 219833 (28.93%)
+2026-12-30T05:04:26Z
+rc=0
+=== dt-doc-1.log ===
+2026-12-30T05:00:56Z
+dt-doc-validate <4 changed YAML>
+Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
+Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
+Documentation/devicetree/bindings/regulator/qcom,qca6390-pmu.yaml
+rc=0
+2026-12-30T05:00:56Z

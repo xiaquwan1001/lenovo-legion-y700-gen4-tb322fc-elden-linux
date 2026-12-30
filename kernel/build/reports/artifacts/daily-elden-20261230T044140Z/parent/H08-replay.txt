@@ -1,0 +1,31 @@
+0001 reverse Documentation/devicetree/bindings/arm/qcom.yaml
+0001 forward arch/arm64/Kconfig
+0001 reverse arch/arm64/boot/dts/qcom/Makefile
+0001 review arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+0001 review arch/arm64/boot/dts/qcom/sm8750.dtsi
+0001 forward arch/arm64/configs/android-userdata.config
+0001 forward arch/arm64/configs/containers.config
+0001 review arch/arm64/configs/defconfig
+0001 forward arch/arm64/configs/f2fs-rootfs.config
+0001 forward arch/arm64/configs/ntsync.config
+0001 forward arch/arm64/configs/qcom-battery.config
+0001 forward arch/arm64/configs/qcom-bluetooth.config
+0001 forward arch/arm64/configs/qcom-camera.config
+0001 forward arch/arm64/configs/qcom-power.config
+0001 forward arch/arm64/configs/qcom-sensors.config
+0001 forward arch/arm64/configs/tablet-input.config
+0001 forward arch/arm64/kernel/setup.c
+fragments requested incl. repeated keys 197 series 24
+24/24 tree_after verified, worktree identical c8b0d3566ed471f67f32e4b0909d8889d2b6c4e7
+# summary: PASS=152 FAIL=0 total=152
+  [ok]   CONFIG_MODVERSIONS           __NOT_SET__
+[abi] ✅ ABI 敏感项与参考一致（27 项）
+flash-ntc
+
+NTC negative: only change io-channels SID on scratch copy
+N9	/soc@0/spmi@c400000/pmic@1/led-controller@ee00	flash io-channels same phandle+0x145	255 0x145	255 0x45	FAIL
+# summary: PASS=151 FAIL=1 total=152
+f7dfc9c12dd76e86ecc3bb03f2c9909b4824ef05ae84a5ee42a0a81118ade33f  kernel/cache/trees/active/daily-elden-20261230T044140Z-H08/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+93c72f6cf78991eab5cdd3109ba6efc336a6aedaa45d60976fa7743a73d837f1  kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H08/merged.config
+c538735f81fd0f7319dd7c9250190912e9c06b690ea3e11bb0f1ec9ea11af184  kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H08/integration.tsv
+28b8065af221a774766508e8895f9d958b0d46296364c51b59afdf4d9c22ea6f  kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H08/dt-readback.tsv

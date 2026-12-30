@@ -1,0 +1,153 @@
+R1	/	compatible contains lenovo,elden	lenovo,elden	['lenovo,elden', 'qcom,sm8750']	PASS
+R2	/	model	Lenovo Legion Y700 Gen4	Lenovo Legion Y700 Gen4	PASS
+G1	/soc@0/gpu@3d00000	gpu compatible	qcom,adreno-44050001	qcom,adreno-44050001	PASS
+G2	/soc@0/gpu@3d00000	gpu status	okay	okay	PASS
+G3	/soc@0/gpu@3d00000	qcom,gmu resolves to gmu@3d6c000	/gmu@3d6c000	/soc@0/gmu@3d6c000	PASS
+G4	/soc@0/gmu@3d6c000	gmu compatible	qcom,adreno-gmu-830.1	qcom,adreno-gmu-830.1	PASS
+G5	/soc@0/gmu@3d6c000	gmu status	okay	okay	PASS
+G6	/soc@0/gpu@3d00000/zap-shader	zap-shader firmware-name	qcom/sm8750/gen80000_zap.mbn	qcom/sm8750/gen80000_zap.mbn	PASS
+G7	/soc@0/gpu@3d00000/zap-shader	zap-shader memory-region present	True	True	PASS
+A1	/reserved-memory/adsp-rpc-remote-heap	adsp heap size	0xc00000	0xc00000	PASS
+A2	/reserved-memory/adsp-rpc-remote-heap	adsp heap no-map present	True	True	PASS
+A3	/reserved-memory/adsp-rpc-remote-heap	adsp heap has no reusable	False	False	PASS
+M1	/reserved-memory/ramoops@c2000000	ramoops compatible	ramoops	ramoops	PASS
+M2	/reserved-memory/ramoops@c2000000	ramoops reg	0x0 0xc2000000 0x0 0x400000	0x0 0xc2000000 0x0 0x400000	PASS
+M3	/reserved-memory/ramoops@c2000000	ramoops status disabled	disabled	disabled	PASS
+M4	/reserved-memory/ramoops@c2000000	ramoops record-size	0x100000	0x100000	PASS
+M5	/reserved-memory/ramoops@c2000000	ramoops console-size	0x200000	0x200000	PASS
+M6	/reserved-memory/ramoops@c2000000	ramoops pmsg-size	0x100000	0x100000	PASS
+M7	/reserved-memory/ramoops@c2000000	ramoops no-map present	True	True	PASS
+M8	/reserved-memory/ramoops@c2000000	ramoops ftrace-size absent	absent	absent	PASS
+P1	/soc@0/remoteproc@6800000/glink-edge/gpr	gpr children service@3/7	[('service@3', ['qcom,q6apm'], 3), ('service@7', ['qcom,q6prm'], 7)]	[('service@3', ['qcom,q6apm'], 3), ('service@7', ['qcom,q6prm'], 7)]	PASS
+P2	/soc@0/remoteproc@6800000/glink-edge/gpr	no service@1/@2	none	[]	PASS
+P3	/soc@0/remoteproc@6800000/glink-edge/gpr/service@3/dais	q6apmdai iommus	0x2c 0x1001 0x0 0x2c 0x1081 0x0 0x2c 0x1041 0x0 0x2c 0x1061 0x0	0x2c 0x1001 0x0 0x2c 0x1081 0x0 0x2c 0x1041 0x0 0x2c 0x1061 0x0	PASS
+P4	/soc@0/remoteproc@6800000/glink-edge/gpr/service@3/bedais/dai@12	q6apmbedai dai@12 reg SECONDARY_MI2S_RX=18	0x12	0x12	PASS
+P5	/soc@0/remoteproc@6800000/glink-edge/gpr/service@3/bedais/dai@12	q6apmbedai dai@12 clock-names	bclk	bclk	PASS
+P6	/soc@0/remoteproc@6800000/glink-edge/gpr/service@3/bedais	bedais #sound-dai-cells	1	1	PASS
+S1	/sound	sound compatible	['qcom,sm8750-sndcard', 'qcom,sm8450-sndcard']	['qcom,sm8750-sndcard', 'qcom,sm8450-sndcard']	PASS
+S2	/sound	sound model	Lenovo-Y700-Gen4	Lenovo-Y700-Gen4	PASS
+S3	/sound	sound widgets	['Speaker', 'Left Speaker', 'Speaker', 'Right Speaker']	['Speaker', 'Left Speaker', 'Speaker', 'Right Speaker']	PASS
+S4	/sound	routing Left/Right Speaker	Left Speaker<-Left OUT; Right Speaker<-Right OUT	Left Speaker; Left OUT; Right Speaker; Right OUT	PASS
+S5	/sound	routing AMIC1..5 + TX SWR_INPUT1	True	True	PASS
+S6	/sound	dai links	mi2s-dai-link,wcd-capture-dai-link	mi2s-dai-link,wcd-capture-dai-link	PASS
+S6b	/sound/mi2s-dai-link	mi2s link name	Secondary MI2S	Secondary MI2S	PASS
+S6c	/sound/wcd-capture-dai-link	wcd link name	WCD Capture	WCD Capture	PASS
+S7@34	/soc@0/geniqup@8c0000/i2c@884000/amplifier@34	amplifier compatible	awinic,aw88461	awinic,aw88461	PASS
+S8@34	/soc@0/geniqup@8c0000/i2c@884000/amplifier@34	audio-channel	0	0	PASS
+S9@34	/soc@0/geniqup@8c0000/i2c@884000/amplifier@34	sound-name-prefix	Left	Left	PASS
+S10@34	/soc@0/geniqup@8c0000/i2c@884000/amplifier@34	firmware-name	awinic/y700-gen4-speakers.bin	awinic/y700-gen4-speakers.bin	PASS
+S11@34	/soc@0/geniqup@8c0000/i2c@884000/amplifier@34	reset-gpios tlmm/120 ACTIVE_LOW	120 1	120 1	PASS
+S12@34	/soc@0/geniqup@8c0000/i2c@884000/amplifier@34	no sync-flag / dvdd-supply	absent	absent	PASS
+S7@37	/soc@0/geniqup@8c0000/i2c@884000/amplifier@37	amplifier compatible	awinic,aw88461	awinic,aw88461	PASS
+S8@37	/soc@0/geniqup@8c0000/i2c@884000/amplifier@37	audio-channel	1	1	PASS
+S9@37	/soc@0/geniqup@8c0000/i2c@884000/amplifier@37	sound-name-prefix	Right	Right	PASS
+S10@37	/soc@0/geniqup@8c0000/i2c@884000/amplifier@37	firmware-name	awinic/y700-gen4-speakers.bin	awinic/y700-gen4-speakers.bin	PASS
+S11@37	/soc@0/geniqup@8c0000/i2c@884000/amplifier@37	reset-gpios tlmm/128 ACTIVE_LOW	128 1	128 1	PASS
+S12@37	/soc@0/geniqup@8c0000/i2c@884000/amplifier@37	no sync-flag / dvdd-supply	absent	absent	PASS
+S13	/audio-codec	wcd compatible	['qcom,wcd9395-codec', 'qcom,wcd9390-codec']	['qcom,wcd9395-codec', 'qcom,wcd9390-codec']	PASS
+S14	/audio-codec	wcd micbias	2000000 2700000 1800000 2000000	2000000 2700000 1800000 2000000	PASS
+S15	/audio-codec	wcd reset gpio101/mbhc/supplies	True	True	PASS
+S16	/audio-codec	wcd #sound-dai-cells	1	1	PASS
+S17swr1	swr1	soundwire node @6ad0000 status okay	1	1	PASS
+S17swr2	swr2	soundwire node @7630000 status okay	1	1	PASS
+S18		swr rx codec@0,4 mapping	[0, 4] / [1,2,3,4,5,9]	[([0, 4], [1, 2, 3, 4, 5, 9])]	PASS
+S19		swr tx codec@0,3 mapping	[0, 3] / [2,2,3,4]	[([0, 3], [2, 2, 3, 4])]	PASS
+W1	/wcn7861-pmu	pmu compatible single wcn7861-pmu	qcom,wcn7861-pmu	qcom,wcn7861-pmu	PASS
+W2	/wcn7861-pmu	pdc-init-table 4 entries	4	4	PASS
+W3	/wcn7861-pmu	vreg-pdc-map 4 entries	4	4	PASS
+W4	/wcn7861-pmu	pmu-vreg-map 10 entries	10	10	PASS
+W5	/wcn7861-pmu	pmu supplies 7	7	7	PASS
+W6	/wcn7861-pmu	pmu wlan/bt enable gpios	16 / pm8550ve_f_gpios 3	16 / 3	PASS
+W7	/wcn7861-pmu/regulators	pmu ldo0..9 regulators	ldo0..ldo9	ldo0,ldo1,ldo2,ldo3,ldo4,ldo5,ldo6,ldo7,ldo8,ldo9	PASS
+W8	/soc@0/pcie@1c00000/pcie@0/wifi@0	wifi compatible	pci17cb,110e	pci17cb,110e	PASS
+W9	/soc@0/pcie@1c00000/pcie@0/wifi@0	wifi reg	0x10000 0x0 0x0 0x0 0x0	0x10000 0x0 0x0 0x0 0x0	PASS
+W10	/soc@0/pcie@1c00000/pcie@0/wifi@0	no qcom,msi-iova	False	False	PASS
+W11	/soc@0/pcie@1c00000/pcie@0/wifi@0	wifi 9 PMU supplies ldo0,1,2,3,5,6,7,8,9	[73, 74, 75, 76, 77, 78, 79, 351, 352]	[73, 74, 75, 76, 77, 78, 79, 351, 352]	PASS
+W12	/soc@0/pcie@1c00000/pcie@0	pcieport0 wake/reset gpios 104/102	104 1 / 102 1	104 1 / 102 1	PASS
+W13	pcie0	pcie0 + pcie0_phy present and okay	2	2	PASS
+B1	/soc@0/geniqup@8c0000/serial@898000/bluetooth	bluetooth compatible ordered	['qcom,wcn7861-bt', 'qcom,wcn7850-bt']	['qcom,wcn7861-bt', 'qcom,wcn7850-bt']	PASS
+B2	/soc@0/geniqup@8c0000/serial@898000/bluetooth	bluetooth firmware-name ordered	['brhbtnv20.bin', 'brhbtfw20.tlv']	['brhbtnv20.bin', 'brhbtfw20.tlv']	PASS
+B3	/soc@0/geniqup@8c0000/serial@898000/bluetooth	bluetooth max-speed	8000000	8000000	PASS
+B4	/soc@0/geniqup@8c0000/serial@898000/bluetooth	bluetooth 7 PMU supplies ldo0,1,2,3,5,6,7	[73, 74, 75, 76, 77, 78, 79]	[73, 74, 75, 76, 77, 78, 79]	PASS
+B5	/soc@0/geniqup@8c0000/serial@898000/bluetooth	no local-bd-address copied	False	False	PASS
+U1	/soc@0/usb@a600000	usb status/dr_mode	okay/otg	okay/otg	PASS
+U2	/soc@0/usb@a600000	usb role-switch/psy/max-speed	True	True	PASS
+U3	/soc@0/usb@a600000	port-select-gpios tlmm 29 HIGH	29 0	29 0	PASS
+U4	/soc@0/usb@a600000	usb port@0 mux-state 0, port@2 mux-state 1	{'port@0': 0, 'port@2': 1}	{'port@0': 0, 'port@1': None, 'port@2': 1}	PASS
+U5	/pmic-glink	pmic-glink compatible	['qcom,sm8750-pmic-glink', 'qcom,sm8550-pmic-glink', 'qcom,pmic-glink']	['qcom,sm8750-pmic-glink', 'qcom,sm8550-pmic-glink', 'qcom,pmic-glink']	PASS
+U6	/pmic-glink	pmic-glink orientation gpio 61 + battery-current-inverted	True	True	PASS
+U7	/pmic-glink/connector@0	connector@0 dual/dual with port@0/1/2	True	True	PASS
+U8	/pmic-glink/connector@1	connector@1 dual/dual with port@0/1	True	True	PASS
+U9	/soc@0/geniqup@ac0000/i2c@a94000/redriver@4f	ptn3222 reg/supplies/reset	True	True	PASS
+U10	/soc@0/geniqup@ac0000/i2c@a94000/redriver@4f	ptn3222 override seq-c1 4 pairs	0x40 0x6 0x22 0x7 0x65 0x8 0x3 0xa	0x40 0x6 0x22 0x7 0x65 0x8 0x3 0xa	PASS
+U11	usb_hsphy	usb_hsphy phys = eusb_repeater	1	1	PASS
+U12	usb_dp_qmpphy	usb_dp_qmpphy mode/orientation switch	True	True	PASS
+D1	/soc@0/iommu@15000000	apps_smmu preserve-boot-mappings	True	True	PASS
+D2	/soc@0/display-subsystem@ae00000	mdss memory-region/no iommus/okay	True	True	PASS
+D3	/soc@0/display-subsystem@ae00000/display-controller@ae01000	mdss_mdp iommus apps_smmu 0x800 0x2	44 0x800 0x2	44 0x800 0x2	PASS
+D4	/reserved-memory/splash_region	splash_region reg/no-map	0x0 0xfc800000 0x0 0x2b00000 / True	0x0 0xfc800000 0x0 0x2b00000 / True	PASS
+D5		two DSI controllers	2	2	PASS
+D6		exactly one master DSI	1	1	PASS
+D7		both DSI okay/dual/sync/vdda	True	True	PASS
+D8		two DSI PHYs okay + cphy timing	2	2	PASS
+D9		DSI PHY addresses ae95000/ae97000	2	2	PASS
+D10		dsi1 clocks 12 entries; #7/#8 = PHY0 PIXEL_PLL(1)/BYTE_PLL(0)	12 / 233 1 / 233 0	12 / 233 1 / 233 0	PASS
+D11		dsi0 clocks 12 entries	12	12	PASS
+D12	/soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0	panel compatible	['csot,pp8807hb1-1', 'novatek,nt36536']	['csot,pp8807hb1-1', 'novatek,nt36536']	PASS
+D13	/soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0	panel reg 0 reset gpio 98 ACTIVE_LOW	0 / 98 1	0 / 98 1	PASS
+D14	/soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0	panel backlight -> aw99706	244	244	PASS
+D15	/soc@0/geniqup@8c0000/i2c@888000/backlight@76	backlight gpio 88 HIGH 511/4095	True	True	PASS
+D16	/soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0	panel supplies vddio/vsp/vsn	True	True	PASS
+T1	/soc@0/geniqup@ac0000/spi@a90000/touchscreen@0	touch compatible	novatek,nt36536-ts	novatek,nt36536-ts	PASS
+T2	/soc@0/geniqup@ac0000/spi@a90000/touchscreen@0	touch reg/spi-max/firmware	0 / 10000000 / novatek_ts_csot_3k_fw.bin	0 / 10000000 / novatek_ts_csot_3k_fw.bin	PASS
+T3	/soc@0/geniqup@ac0000/spi@a90000/touchscreen@0	touch irq tlmm 162 EDGE_FALLING	162 2	162 2	PASS
+T4	/soc@0/geniqup@ac0000/spi@a90000/touchscreen@0	touch panel phandle = panel0	119	119	PASS
+T5	/soc@0/geniqup@ac0000/spi@a90000/touchscreen@0	touch size 19041/30401	19041 30401	19041 30401	PASS
+T5b	/soc@0/geniqup@ac0000/spi@a90000	spi4 status okay pinctrl default/sleep	True	True	PASS
+T6@5a	/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5a	haptic compatible ordered	['awinic,aw86937', 'awinic,aw86927']	['awinic,aw86937', 'awinic,aw86927']	PASS
+T7@5a	/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5a	haptic firmware/index	awinic/y700-gen4-haptic.bin / 4	awinic/y700-gen4-haptic.bin / 4	PASS
+T8@5a	/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5a	haptic irq/reset 99/127 ACTIVE_LOW	99 / 127 1	99 / 127 1	PASS
+T6@5b	/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5b	haptic compatible ordered	['awinic,aw86937', 'awinic,aw86927']	['awinic,aw86937', 'awinic,aw86927']	PASS
+T7@5b	/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5b	haptic firmware/index	awinic/y700-gen4-haptic.bin / 4	awinic/y700-gen4-haptic.bin / 4	PASS
+T8@5b	/soc@0/geniqup@ac0000/i2c@a98000/haptic-controller@5b	haptic irq/reset 95/119 ACTIVE_LOW	95 / 119 1	95 / 119 1	PASS
+C1	/soc@0/isp@ad27000	camss status okay	okay	okay	PASS
+C2	/soc@0/isp@ad27000	camss reg/clocks/interrupts counts	19/35/16	19/35/16	PASS
+C3	/soc@0/isp@ad27000	camss iommus 0x1c00 0 + dma-coherent	True	True	PASS
+C4	/soc@0/isp@ad27000	camss power-domain-names	['ife0', 'ife1', 'ife2', 'top']	['ife0', 'ife1', 'ife2', 'top']	PASS
+C5		two CCI enabled	2	2	PASS
+C6	/soc@0/cci@ac7b000/i2c-bus@0/camera@56	s5kjns reg/clock/orient/rot	0x56 / 19200000 / 1 / 270	0x56 / 19200000 / 1 / 270	PASS
+C7	/soc@0/cci@ac7b000/i2c-bus@0/camera@56	s5kjns supplies ldo7/1/4 + lens/flash	207/211/212	207/211/212	PASS
+C8	/soc@0/cci@ac7c000/i2c-bus@0/camera@31	gc08a8 reg/clock/orient/rot	0x31 / 19200000 / 0 / 90	0x31 / 19200000 / 0 / 90	PASS
+C8b	/soc@0/cci@ac7c000/i2c-bus@0/camera@31	gc08a8 supplies ldo7/2/3	207/219/220	207/219/220	PASS
+C9	/soc@0/cci@ac7b000/i2c-bus@0/lens@c	gt9764 reg/aac-mode/timing/settling	0xc / 0x40 / 0x7c / 7000	0xc / 0x40 / 0x7c / 7000	PASS
+C9b	/soc@0/cci@ac7b000/i2c-bus@0/lens@c	gt9764 supplies ldo7/5	207/208	207/208	PASS
+L1	/soc@0/geniqup@8c0000/i2c@888000/pmic@2f	wl2868c 5 supplies all -> /regulator-vsys	[58, 58, 58, 58, 58]	[58, 58, 58, 58, 58]	PASS
+L2	/soc@0/geniqup@8c0000/i2c@888000/pmic@2f	wl2868c reset gpio 126 + pinctrl	True	True	PASS
+L3	/soc@0/geniqup@8c0000/i2c@888000/pmic@2f/regulators	wl2868c ldo1..5,7 volts no ldo6	1128000 1288000 2816000 2824000 2808000 1800000	1128000 1288000 2816000 2824000 2808000 1800000	PASS
+I1	/soc@0/video-codec@aa00000	iris status okay	okay	okay	PASS
+I2	/soc@0/video-codec@aa00000	iris firmware-name	qcom/sm8750/LENOVO/elden/vpu35_4v.mbn	qcom/sm8750/LENOVO/elden/vpu35_4v.mbn	PASS
+I3	/soc@0/video-codec@aa00000	iris iommus 0x1940/0x1947	0x2c 0x1940 0x0 0x2c 0x1947 0x0	0x2c 0x1940 0x0 0x2c 0x1947 0x0	PASS
+N1	/soc@0/spmi@c400000/pmic@0/adc@9000/channel@145	vadc channel@145 reg 0x145	0x145	0x145	PASS
+N2	/soc@0/spmi@c400000/pmic@0/adc@9000/channel@145	channel label	pm8550_flash_led_ntc	pm8550_flash_led_ntc	PASS
+N3	/soc@0/spmi@c400000/pmic@0/adc@9000/channel@145	ratiometric/adc-tm/hw-settle 200/pre-scaling 1 1	True	True	PASS
+N4		flash-ntc-thermal zone present	1	1	PASS
+N5		zone thermal-sensors phandle+0x145 matches vadc	255 0x145	255 0x145	PASS
+N6		zone polling 0/0	0/0	0/0	PASS
+N7		zone passive trip 125000/1000	125000 1000 passive	125000 1000 passive	PASS
+N8		flash controller one node with flash-ntc	1	1	PASS
+N9	/soc@0/spmi@c400000/pmic@1/led-controller@ee00	flash io-channels same phandle+0x145	255 0x145	255 0x145	PASS
+N10	/soc@0/spmi@c400000/pmic@1/led-controller@ee00	flash io-channel-names flash-ntc	flash-ntc	flash-ntc	PASS
+N11	/soc@0/spmi@c400000/pmic@1/led-controller@ee00	flash status okay + limits + power-supplies	True	True	PASS
+N12		rear led-0 sources 1 4, 1A/2A/1280ms	True	True	PASS
+O1	/soc@0/spmi@c400000/pmic@0/pon@1300	pon reg hlos+pbs	0x1300 0x800	0x1300 0x800	PASS
+O2	/soc@0/spmi@c400000/pmic@0/pon@1300/pwrkey	pon_pwrkey okay KEY_POWER	okay 116	okay 116	PASS
+O3	/soc@0/spmi@c400000/pmic@0/pon@1300/resin	pon_resin okay KEY_VOLUMEDOWN	okay 114	okay 114	PASS
+O4	/reboot-mode	reboot-mode recovery 1 bootloader 2	1/2	1/2	PASS
+O5		reboot-reason@48 bits=<1 7>	1 7	1 7	PASS
+O6	/soc@0/spmi@c400000	spmi@c400000 enabled (no disabled status)	True	True	PASS
+O7	/soc@0/remoteproc@6800000/glink-edge/gpr/service@3	q6apm/q6prm protection-domain avs/audio+msm/adsp/audio_pd	True	True	PASS
+E1	/soc@0/clock-controller@100000	gcc power-domains CX+MX (2 entries)	2	2	PASS
+E2		8 gpu + cpu + flash-ntc thermal zones	True	True	PASS
+E3		passive trip temps 70/82/90/105 present	True	True	PASS
+E4		hot/critical trips preserved (120/125 C)	True	True	PASS
+# summary: PASS=152 FAIL=0 total=152

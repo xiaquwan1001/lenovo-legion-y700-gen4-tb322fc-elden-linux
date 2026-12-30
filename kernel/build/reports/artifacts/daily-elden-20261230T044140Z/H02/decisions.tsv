@@ -1,0 +1,8 @@
+series	path	decision	anchor	reason
+0005	Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml	移植	T:21-46; Documentation/devicetree/bindings/input/touchscreen/touchscreen.yaml:13-18	BASE 仅有 display/panel/novatek,nt36536.yaml，不描述 SPI 子节点；新增 nt36536-ts、单 IRQ、固件、≤10MHz 与尺寸约束，panel 引用来自通用触屏 schema。
+0005	drivers/input/touchscreen/Kconfig	移植	T:694-715 TOUCHSCREEN_NOVATEK_NVT_TS / TOUCHSCREEN_NOVATEK_NVT36XXX_SPI	原符号是 I2C NT11205，不能替代 SPI；独立符号依赖 SPI、DRM_PANEL，选择 FW_LOADER，不覆盖原 I2C 或 H01 面板。
+0005	drivers/input/touchscreen/Makefile	移植	T:71-72 obj-$(CONFIG_TOUCHSCREEN_NOVATEK_NVT36XXX_SPI)	单独链接 novatek-nvt36xxx-spi.o；保留原 novatek-nvt-ts.o 条目。实编后核 built-in.a 而非只看目标能单编。
+0005	drivers/input/touchscreen/novatek-nvt36xxx-spi.c	移植	T:91-117,189-257,285-405,541-634,647-790,833-923 nvt36xxx_probe/nvt36xxx_firmware_work	BASE 无该输入文件；单次全双工读、带内复位、无闪存分区载荷 size+1、级联与 PID 检查、10 槽 IRQ 按开端和 panel follower 门控；不导入另一套 SPI 栈。
+0006	Documentation/devicetree/bindings/input/awinic,aw86927.yaml	移植	T:13-31,48-56 firmware-name / awinic,ram-waveform-index	保留 upstream AW86927/AW86938，补 RAM 件名与索引 1..127（默认 1），AW86937 必须有固件。旧单值 AW86937 写法由同路径 0019 修正，一次导出。
+0006	drivers/input/misc/aw86927.c	移植	T:161-165,330-364,447-529,543-613,770-863,986-1018,1029-1215 aw86927_detect/aw86927_ram_load/aw86927_haptics_play_work	BASE 只认 9270/9380 和内置表。加 9370、外部 RAM 校验/回读、reset/IRQ、休眠停播；DT 声明 937 时拒绝错片，打印 SRAM 成功标记。仅 937 用 elden CONT/STOP 和 0x09 参考码；不把 0006 的板级配置套到 938，保留其 BASE RAM 播放和参考码。沿用 misc/Kconfig:129-138 和 misc/Makefile:26。
+0019	Documentation/devicetree/bindings/input/awinic,aw86927.yaml	移植	T:13-20,48-56 compatible.oneOf / contains; 0019:274-288	合并到第二枚补丁：AW86937 在前、AW86927 回落在后，拒绝单值 937，保留 contains 的固件必需约束。仅改绑定；H08 独占两处 DTS 节点。

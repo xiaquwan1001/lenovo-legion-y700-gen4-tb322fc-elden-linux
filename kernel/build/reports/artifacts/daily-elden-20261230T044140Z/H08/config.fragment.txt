@@ -1,0 +1,5 @@
+# H08: additions relative to kernel/build/patches/config-pstore-blk-20261214
+# after merging H01-H07 config.fragment; olddefconfig resolved .config
+CONFIG_ARM64_BTI_KERNEL=y
+CONFIG_BOOT_CONFIG=y
+CONFIG_QCOM_SPMI_ADC_TM5_GEN3=y

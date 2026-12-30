@@ -1,0 +1,33 @@
+series	path	decision	anchor	reason
+0010	Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml	移植	Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml:79 port-select-gpios:	保留旧 DT 的控制器双 HS 端点、选择 GPIO 和 usb-psy-name；不导入独立 usb-hs-mux 模型。
+0010	drivers/usb/dwc3/core.c	移植	drivers/usb/dwc3/core.c:167 static int dwc3_check_halted(	切数据口前先退 host/gadget，检查 HCHalted、未 CNR/RUN/RESET 或 DEVCTRLHLT；补 MMIO 边界。失败锁存，不强切。
+0010	drivers/usb/dwc3/core.h	移植	drivers/usb/dwc3/core.h:1020 struct dwc3_role_mux {	双输入共享 active/desired/error；pre_set_role 改 int 传播 QCOM 唤醒失败，三处 glue 适配。
+0010	drivers/usb/dwc3/debugfs.c	移植	drivers/usb/dwc3/debugfs.c:438 if (dwc->role_mux)	双口由连接器裁决，禁 debugfs 绕过；普通控制器仍走上游。
+0010	drivers/usb/dwc3/drd.c	移植	drivers/usb/dwc3/drd.c:508 static int dwc3_mux_role_set(	仅有 port-select GPIO 时实例化两个 endpoint provider；0 优先，空闲保留末口，序列化执行，注销防新请求。
+0010	drivers/usb/dwc3/dwc3-imx.c	移植	drivers/usb/dwc3/dwc3-imx.c:165 static int dwc3_imx_pre_set_role(	仅跟随共用回调签名返回 0，不改 i.MX autosuspend 策略，避免函数指针不兼容。
+0010	drivers/usb/dwc3/dwc3-imx8mp.c	移植	drivers/usb/dwc3/dwc3-imx8mp.c:161 static int dwc3_imx_pre_set_role(	IMX8MP 也实现同一回调；保留 autosuspend，仅适配返回值。
+0010	drivers/usb/dwc3/dwc3-qcom.c	移植	drivers/usb/dwc3/dwc3-qcom.c:559 static int dwc3_qcom_set_role_notifier(	按目标 DEVICE 而非缓存的上次角色设置 VBUS override，runtime PM 失败返回负值。
+0010	drivers/usb/dwc3/gadget.c	移植	drivers/usb/dwc3/gadget.c:5004 dwc->gadget = NULL;	释放 gadget 引用后清指针，换口重新注册时不沿用旧对象。
+0010	drivers/usb/host/xhci-ext-caps.h	移植	drivers/usb/host/xhci-ext-caps.h:75 #define XHCI_CMD_RESET	停机读回与 host 共用 CMD_RESET 位 1，拒绝复位中的换口。
+0010	drivers/usb/host/xhci.h	移植	drivers/usb/host/xhci.h:132 #define CMD_RESET XHCI_CMD_RESET	保持 host 位定义一致，无额外控制器写操作。
+0010	drivers/usb/roles/class.c	移植	drivers/usb/roles/class.c:166 usb_role_switch_at_endpoint(struct	控制器父级匹配无法区分双口；优先查远端 endpoint，未注册 defer，get/set/注销同一锁。
+0010	drivers/usb/typec/ucsi/ucsi.c	移植	drivers/usb/typec/ucsi/ucsi.c:1329 static bool ucsi_partner_has_usb(	启动和变更均核连接和 USB 数据能力（含 USB4 quirk）；失败注销清角色及引用。
+0011	Documentation/devicetree/bindings/phy/nxp,ptn3222.yaml	移植	Documentation/devicetree/bindings/phy/nxp,ptn3222.yaml:31 qcom,param-override-seq-c1:	定义板上 1–4 对 value/register，8 位、仅寄存器 6/7/8/10。
+0011	Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml	移植	Documentation/devicetree/bindings/phy/qcom,dsi-phy-7nm.yaml:64 qcom,cphy-timing-ctrl:	按 H00 绑定归 H05，配合 0002/H01 读取两路 C-PHY 精确 14 字节，驱动与板由他卡处理。
+0011	Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml	移植	Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml:62 qcom,battery-current-inverted:	描述板级固件充负放正，未标记平台不变；现有 SM8750 三段 compatible 不重复添加。
+0011	drivers/phy/phy-nxp-ptn3222.c	移植	drivers/phy/phy-nxp-ptn3222.c:79 static int ptn3222_parse_override_sequence(	校验长度、8 位及寄存器白名单；复位释放后等 1–2 ms，再 SMBus byte-data 写，失败复位断电；避免新增 REGMAP_I2C 硬依赖。
+0011	drivers/power/supply/qcom_battmgr.c	移植	drivers/power/supply/qcom_battmgr.c:571 if (battmgr->current_inverted)	只反转电池电流且拦截 INT_MIN；SM8750 以 mAh 协议报告，不暴露最大负载为 POWER_NOW，保留门限、限流申请和回执。
+0012	Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml	移植	Documentation/devicetree/bindings/clock/qcom,sm8750-gcc.yaml:41 - description: MX power domain	旧 DT GCC 为 CX+MX，允许第二项而不强制；单 CX 上游合法。H01/H08 核实两路供电。
+0012	Documentation/devicetree/bindings/iommu/arm,smmu.yaml	移植	Documentation/devicetree/bindings/iommu/arm,smmu.yaml:22 qcom,preserve-boot-mappings:	仅供已存在活动启动映射的 apps_smmu；不等于启用 bypass。
+0012	Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml	移植	Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml:46 qcom,battery-current-limit-microamp:	电池 provider 与电流/低压限制成组要求，限制 4.5 A 上限。
+0012	drivers/firmware/psci/psci.c	移植	drivers/firmware/arm/psci/psci.c:573 psci_elden_bootloader = of_machine_is_compatible	旧路径两向不符；移至 arm/psci，仅 elden + RESET2 + 精确 bootloader 用 0x80010001/2，返回时走原复位。去旧全平台钩子及非本卡 EDL。
+0012	drivers/hwtracing/coresight/coresight-ctcu-core.c	移植	drivers/hwtracing/coresight/coresight-ctcu-core.c:298 MODULE_DEVICE_TABLE(of, ctcu_match);	导出 OF 模块别名，沿用原 match/配置，不虚构兼容串。
+0012	drivers/hwtracing/coresight/coresight-tpda.c	移植	drivers/hwtracing/coresight/coresight-tpda.c:625 MODULE_DEVICE_TABLE(amba, tpda_ids);	导出已有 AMBA ID 的模块别名，不变更总线匹配规则。
+0012	drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c	移植	drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:486 static int qcom_smmu_import_boot_mappings(	仅 SM8750 SMMU-500 加属性走独立导入，限制架构 128 组，沿用有效 SMR/S2CR、保留 CB，绕开会覆盖启动流的探测写。
+0012	drivers/iommu/arm/arm-smmu/arm-smmu.c	移植	drivers/iommu/arm/arm-smmu/arm-smmu.c:1036 static void arm_smmu_measure_smr_mask_width(	只测空闲非 EXID 组 [30:16] 后还原；保留实际硬件 mask 校验、DPU 切 SID 前只读映射保留帧缓冲。
+0012	drivers/iommu/arm/arm-smmu/arm-smmu.h	移植	drivers/iommu/arm/arm-smmu/arm-smmu.h:290 bool preserve_boot_mappings;	记录已完成固件映射导入的实例，用于跳过破坏活动流的初始化复位；非全局选项。
+0012	drivers/leds/flash/Kconfig	移植	drivers/leds/flash/Kconfig:78 config LEDS_QCOM_FLASH	因新增电池预算依赖 POWER_SUPPLY，避免链接到不可达的 provider。
+0012	drivers/leds/flash/leds-qcom-flash.c	移植	drivers/leds/flash/leds-qcom-flash.c:369 static int get_allowed_flash_current(	保留 OTST 降流、阈值恢复、OCV/内阻/电流预算、LMH 及超时；OTST 不是板外 NTC 采样。
+0012	drivers/video/backlight/aw99706.c	移植	drivers/video/backlight/aw99706.c:392 aw->hwen_gpio = devm_gpiod_get(	读芯片 ID 前先拉高使能并等待 1–2 ms，保留初始化与错误返回。
+0012	tools/testing/selftests/drivers/ntsync/ntsync.c	不适用	tools/testing/selftests/drivers/ntsync/ntsync.c:1280 static unsigned int stress_counter;	旧改动只给用户态 ntsync stress 计数加 volatile，非板驱动且不能替代原子同步；保留整个上游测试，不删/跳用例。
+0013	drivers/leds/flash/leds-qcom-flash.c	用上游	drivers/leds/flash/leds-qcom-flash.c:1052 flash_data = devm_kzalloc_obj(dev, *flash_data);	0012 曾回退分配 API；最终两处使用本基线 devm_kzalloc_obj，未引入 0013 Adreno 部分。

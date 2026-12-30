@@ -1,0 +1,12 @@
+Parent: verify ordered series digest, git read-tree BASE + git apply --cached in a private index, compare every changed path and worktree, match config fragment before release. Duplicate paths in different patch numbers counted separately.
+# H02 4/4 7d27255be987b9f855a214dfe4a8161a702b473231562618cdcc8a921cd9a85f
+series/path coverage 7 / 7 missing set()
+decisions 6 missing set() extra set() dup ['Documentation/devicetree/bindings/input/awinic,aw86927.yaml']
+patches 2
+replay tree f4692e2534d8fdee1d9b52168aa1db83a75bc622 changed 6 out of scope set()
+worker tree vs replay: [] other untracked: []
+config 14 missing from tree: []
+build sha256 79b1031b297fc8824aed9245f2357e4a48f05137b90215d2e7f07d8156ac9c5a
+diagnostics: ['[env] ERROR: build-slot 未取到槽位（ELDEN_SLOT_STRICT=1 要求先释放/等待）']
+RELEASED daily-elden-20261230T044140Z-H02
+2026-12-30T05:07:51Z

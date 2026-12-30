@@ -1,0 +1,10 @@
+2026-12-30T08:15:30.997903+00:00
+identity=21, distinct=7, O_DIRECT=9/9 vs buffered, assets=6/6, SHA 565da0c6906350b12cd7d388aa53db46598e221d50a0bc7c0f5837896f595bbf
+IMAGE e0b91505a034323ef80dcf3b8a2622e1cb4c7503 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 4ceedeabd284fa6419366ee8e0d9e6a6fe8e160fe21dc2e89ba40497db11787e clean, diagnostics=0
+NEG edde0f152cd087ce19e1ea1cd1bcfbfe700584ce 7.4.0-debug-vk215-suspend-rustbinder-gedde0f152cd0 161bd78bae0379e98622f56b7724bb7bae9a9d118a1c00e0494fa55850842f2b clean, diagnostics=0
+H08 series 24/24; NEG delta 3/3 exactly v3 vs BASE parent; .config SHA 7e8b658ee4b337f7621ca63b30cefe7bf3a8dbf963b871e626644ba6ce8ca566
+cmdline vk213=214=215; boot components cmp=3/3; manifest SHA 0690e4ba7d4ab6bdf3abc702ef0b2fba038a77e4f277dd4bcf5985602abc3442
+all modules.order = tar = uncompressed tree bytes, UTS 1522 84594592
+gate rc 0 exactly historical, no vk215 delta; FAIL lines 6
+check rc 1 exactly historical, no vk215 delta; FAIL lines 0
+ledger prefix intact; bypass files unchanged; old boot unchanged; B01 PASS

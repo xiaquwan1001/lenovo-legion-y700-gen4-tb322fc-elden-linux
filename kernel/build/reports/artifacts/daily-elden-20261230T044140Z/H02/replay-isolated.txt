@@ -1,0 +1,42 @@
+2026-12-30T04:59:39Z
+Initial replay in parent project subdirectory silently skipped 6 paths; preserve original $W/replay and assertion failure. Retest in an isolated, uncommitted $W/replay-isolated repository.
+git show BASE:drivers/input/touchscreen/Kconfig 9606ddc56f259e319dfb3774c3cadac6e3b5dab72ece0dab160f24cc3c1f535c
+git show BASE:drivers/input/touchscreen/Makefile e08beb5db2f7d1ad2af1db54213ab5f027c76bef58620fb4644630e003e97b97
+git show BASE:Documentation/devicetree/bindings/input/awinic,aw86927.yaml 1ce2005e5387650d6ff3061d679474ac3dc129a986a2df58dba2cb5a91bb72dc
+git show BASE:drivers/input/misc/aw86927.c a6ac51582003a884da698ad0e93e0e022091b640dc34645c0e2704ab987fd5c4
+patch 1 kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch 1d0605e5993144d472130c5b3c40cffc563783617b5e4098de5175263bd4f748
+正在检查补丁 Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml...
+正在检查补丁 drivers/input/touchscreen/Kconfig...
+正在检查补丁 drivers/input/touchscreen/Makefile...
+正在检查补丁 drivers/input/touchscreen/novatek-nvt36xxx-spi.c...
+git -C "$W/replay-isolated" apply --verbose --check --whitespace=error-all "$PWD/kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch" rc=0
+正在检查补丁 Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml...
+正在检查补丁 drivers/input/touchscreen/Kconfig...
+正在检查补丁 drivers/input/touchscreen/Makefile...
+正在检查补丁 drivers/input/touchscreen/novatek-nvt36xxx-spi.c...
+成功应用补丁 Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml。
+成功应用补丁 drivers/input/touchscreen/Kconfig。
+成功应用补丁 drivers/input/touchscreen/Makefile。
+成功应用补丁 drivers/input/touchscreen/novatek-nvt36xxx-spi.c。
+git -C "$W/replay-isolated" apply --verbose --whitespace=error-all "$PWD/kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch" rc=0
+reverse check on T rc=0
+patch 2 kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch 61d173677b921def5b5f6180bb9b8fc2e0631e845f39140eb139bab431244932
+正在检查补丁 Documentation/devicetree/bindings/input/awinic,aw86927.yaml...
+正在检查补丁 drivers/input/misc/aw86927.c...
+git -C "$W/replay-isolated" apply --verbose --check --whitespace=error-all "$PWD/kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch" rc=0
+正在检查补丁 Documentation/devicetree/bindings/input/awinic,aw86927.yaml...
+正在检查补丁 drivers/input/misc/aw86927.c...
+成功应用补丁 Documentation/devicetree/bindings/input/awinic,aw86927.yaml。
+成功应用补丁 drivers/input/misc/aw86927.c。
+git -C "$W/replay-isolated" apply --verbose --whitespace=error-all "$PWD/kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch" rc=0
+reverse check on T rc=0
+replay == T d52710748eeed50d1f09ed173679427523418b7e016f5414a54fa8686054e36c Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml
+replay == T d3bfa8932296ef60f81230857ac7282c1d602b9e9eb839531b60034996cdf8a2 drivers/input/touchscreen/Kconfig
+replay == T 20a13297d36bffc755ef2ce76fcca62da4c9badbc57cf926d55f6ab1fad398df drivers/input/touchscreen/Makefile
+replay == T 67295bfd775d8eafdd09e07db9d70c690054dec72dcae0c922345944dd1b1a66 drivers/input/touchscreen/novatek-nvt36xxx-spi.c
+replay == T 2cedfbc2f8990f24614b676b9c0329450f2cc6d08ea873261b67fcf09dc46713 Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+replay == T 205ad81ee144e59a8c74a6578a2b749debc343649580fca4913edfd109940f21 drivers/input/misc/aw86927.c
+replay: 2/2 apply, 6/6 files exact (BASE file subset only)
+replay rc=0
+tree diff-check and no staged files rc=0
+2026-12-30T04:59:39Z

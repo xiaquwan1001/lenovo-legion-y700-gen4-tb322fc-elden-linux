@@ -1,0 +1,11 @@
+symptom	function	log_regex	status	next
+旧 DT 5000 未识别	a8xx_catalog.c:1406; adreno_gpu.h:adreno_is_a830	Unknown GPU revision: 44050000	上游两处均为 5001；需 H08 同号	D02 真 Adreno 830 EGL/Vulkan 各 >=60s，有 renderD128
+GMU 或 zap 未运行	adreno_is_a830; GPU/GMU firmware-name	(?i)(GMU.*(timeout|timed out)|gen80000_zap.*(fail|error)|GPU reset)	板级需 zap；未上机	D02 零超时/复位
+PLL0 启动失败	dsi_pll_7nm_vco_prepare; dsi_7nm_phy_enable	DSI PLL\(0\) lock failed	已有 SYSTEM_MUXES；补从 LDO、定时和失败退票	D01/D02 多轮冷启及 DPMS 均零
+孤儿迁移双减	clk_core_adopt_orphan; clk_core_reparent_orphans_nolock	(dsi0_phy_pll_out_.*already (disabled|unprepared)|WARNING: drivers/clk/clk.c|orphan reparent failed)	闲置 mux 仅认领，已准备时先核迁移引用	D01 零 WARNING，查 clk_summary
+像素时钟 -22	pll_7nm_register; dsi_link_clk_set_rate_6g_v2_9; clk_pixel_determine_rate	(Failed to set rate pixel clk|Failed to parent (pixel|byte)_src|Failed to set DSI PLL byte rate|stale link configuration)	pll_bit → PIX_DIV 2 → DISPCC 16/35；命令不重编 PLL	D02 查 0/1 同父同频，无错误
+Host 无法启动	msm_dsi_host_power_on; dsi_mgr_bridge_power_on	(failed to enable link clocks|power on host.*failed|msm_dsi.*Power on failed)	上游 PHY0 主；两路上电后才开 IRQ	D01 两口均绑定，零错误
+面板首包 ff 20 失败	novatek_prepare; msm_dsi_manager_cmd_xfer; dsi_mgr_bridge_enable	(sending dcs data .*failed|Failed to initialize panel|Failed to enable panel DSC|panel is not prepared)	DSI0 广播；PPS 成功后才切视频	D02 核实体和三档背光
+命令 DMA 失败或缺 IRQ	msm_dsi_host_bonded_cmd_xfer; dsi_host_irq; dsi_bonded_cmd_wait_master; dsi_bonded_cmd_poll_slave	(command DMA (timeout|completed without IRQ)|bonded command DMA failed)	先 arm 主，先触发从再主；主 200ms IRQ+状态复核，从 500×10us 轮询，失败隔离至重新上电	D02 零漏中断/超时
+映射丢失或 IOVA 冲突	msm_iommu_record_boot_framebuffer; msm_kms_init_vm	(continuous-splash|failed to reserve splash|Unhandled context fault|SMMU.*fault)	需 H05 先映射；正例 reserved boot framebuffer IOVA	D01 查 0xfc800000+0x2b00000 及无 fault
+帧结束或 vblank 超时	drm_mode_to_intf_timing_params; dsi_timing_setup; dpu_encoder_phys_vid_wait_for_commit_done	(frame done timeout|vblank timeout|vblank wait timed out|wait for commit done returned|WARNING: drivers/gpu/drm/)	双侧 ceil(952×8/30)=254 周期，旧此模式同值，不能据此断言根因	D02 20/20 实际亮灭，零新增，人工查半屏色带闪烁

@@ -1,0 +1,55 @@
+H01 olddefconfig 04:49:32 UTC rc=1: build-slot take --quiet granted but printed nothing; stale own lease removed by H01.
+04:51:15–18 UTC strict olddefconfig rc=0 using full TAKE receipt; host-budget SHA in H00/source.tsv.
+Host selftest: ENV_BUILD=HEAD:device/scripts/env-build.sh (negative), then current. Real build-slot test: isolated 1-job mini Makefile via kernel/build/scripts/build-kernel.sh, all => assert own grant=1, fail => exit 1; check zero leases for that owner after each.
+2026-12-30T04:52:44Z
+old kbuild / new selftest rc=1
+  FAIL host-budget 用授予值
+  FAIL host-budget 精确释放
+  FAIL ⑥ 失败后仍 drop
+== env-build slot selftest 16/19 PASS ==
+  ok   ① take 被调用
+  ok   ① 并行度用授予值 -j4
+  ok   ① 结束后 drop
+  ok   ② 打印「实得 -j3」
+  ok   ② 用授予值编
+  ok   ③ WARNING 未取到槽位
+  ok   ③ 仍按 -j5 编
+  ok   ③ 没拿到槽就不 drop
+  ok   ④ 严格档 rc=1
+  ok   ④ 严格档不编
+  ok   ⑤ 跳过槽位（无 take 调用）
+  ok   ⑤ 用请求值编
+  ok   host-budget 用授予值
+  ok   host-budget 精确释放
+  ok   坏回执不启构建
+  ok   ⑥ make 失败 rc≠0
+  ok   ⑥ 失败后仍 drop
+  ok   ⑦ kbuild 不用裸 -j$(nproc)
+  ok   ⑦ kbuild 用 $jobs 变量
+== env-build slot selftest 19/19 PASS ==
+shellcheck -S error rc=0
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+362d843fbf075cb55f4491ad685a97b86464b376ee61c18f090675771bb3d007  device/scripts/env-build-slot-selftest.sh
+3c6aaa06a4209430294bcd15949084971c75cc53c02c1c31ac6a70a27713a677  device/out/daily-elden-20261230T044140Z/H01/config.log
+75c103a243e86bbdc4a5e21926372d0070d39509040123bb36955177821953b3  device/out/daily-elden-20261230T044140Z/H01/config-new.log
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: all
+make: 进入目录“device/out/daily-elden-20261230T044140Z/parent/slot-test”
+MAKEFLAGS= -j1
+active-lease=1 grant=1
+make: 离开目录“device/out/daily-elden-20261230T044140Z/parent/slot-test”
+Cacheable calls:   155284 / 217979 (71.24%)
+  Hits:             68994 / 155284 (44.43%)
+    Direct:         27861 /  68994 (40.38%)
+    Preprocessed:   41133 /  68994 (59.62%)
+  Misses:           86290 / 155284 (55.57%)
+Uncacheable calls:  62695 / 217979 (28.76%)
+all rc=0
+our remaining leases=0
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: fail
+make: 进入目录“device/out/daily-elden-20261230T044140Z/parent/slot-test”
+make: *** [Makefile:5：fail] 错误 1
+make: 离开目录“device/out/daily-elden-20261230T044140Z/parent/slot-test”
+fail rc=2
+our remaining leases=0

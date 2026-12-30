@@ -1,0 +1,3065 @@
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+index 8108ef83e..22416c9d1 100644
+--- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
+@@ -4,7 +4,7 @@
+ $id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7850-bt.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Qualcomm WCN7850 Bluetooth
++title: Qualcomm WCN7850 and WCN7861 Bluetooth
+ 
+ maintainers:
+   - Bartosz Golaszewski <brgl@bgdev.pl>
+@@ -13,8 +13,14 @@ maintainers:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,wcn7850-bt
++    oneOf:
++      - items:
++          - enum:
++              - qcom,wcn7861-bt
++          - const: qcom,wcn7850-bt
++
++      - enum:
++          - qcom,wcn7850-bt
+ 
+   enable-gpios:
+     maxItems: 1
+@@ -73,6 +79,20 @@ allOf:
+   - $ref: bluetooth-controller.yaml#
+   - $ref: qcom,bluetooth-common.yaml
+   - $ref: /schemas/serial/serial-peripheral-props.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,wcn7861-bt
++    then:
++      properties:
++        firmware-name:
++          minItems: 2
++        max-speed:
++          const: 8000000
++      required:
++        - firmware-name
++        - max-speed
+ 
+ unevaluatedProperties: false
+ 
+@@ -80,9 +100,10 @@ examples:
+   - |
+     serial {
+         bluetooth {
+-            compatible = "qcom,wcn7850-bt";
++            compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
+ 
+-            max-speed = <3200000>;
++            firmware-name = "nvm.bin", "rampatch.bin";
++            max-speed = <8000000>;
+             vddaon-supply = <&vreg_pmu_aon_0p59>;
+             vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+             vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
+diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
+index cf3e1fd99..15a3a1fc4 100644
+--- a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
++++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
+@@ -17,6 +17,7 @@ properties:
+   compatible:
+     enum:
+       - pci17cb,1107  # WCN7850
++      - pci17cb,110e  # WCN7861 (Peach v2)
+ 
+   reg:
+     maxItems: 1
+diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml b/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
+index fb706b139..3e40f1cf9 100644
+--- a/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
++++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sm8550.yaml
+@@ -62,6 +62,9 @@ properties:
+     minItems: 8
+     maxItems: 9
+ 
++  vdda-supply:
++    description: Core analog power supply
++
+   interrupt-names:
+     minItems: 8
+     items:
+diff --git a/Documentation/devicetree/bindings/regulator/qcom,qca6390-pmu.yaml b/Documentation/devicetree/bindings/regulator/qcom,qca6390-pmu.yaml
+index 105174df7..4ab68e5e8 100644
+--- a/Documentation/devicetree/bindings/regulator/qcom,qca6390-pmu.yaml
++++ b/Documentation/devicetree/bindings/regulator/qcom,qca6390-pmu.yaml
+@@ -27,6 +27,39 @@ properties:
+           - qcom,wcn6750-pmu
+           - qcom,wcn6855-pmu
+           - qcom,wcn7850-pmu
++          - qcom,wcn7861-pmu
++
++  qcom,qmp:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Reference to the AOSS side-channel message RAM
++
++  qcom,pdc-init-table:
++    $ref: /schemas/types.yaml#/definitions/string-array
++    minItems: 1
++    maxItems: 16
++    description:
++      AOSS QMP commands that configure the WLAN power-domain controller.
++      The commands are sent in order before the PMU supplies are enabled.
++
++  qcom,vreg-pdc-map:
++    $ref: /schemas/types.yaml#/definitions/string-array
++    minItems: 1
++    maxItems: 16
++    items:
++      pattern: '^[a-z0-9]+:(rf|bb)$'
++    description:
++      Unique "regulator:subsystem" entries. Each regulator used by
++      qcom,pmu-vreg-map must have one rf or bb subsystem entry.
++
++  qcom,pmu-vreg-map:
++    $ref: /schemas/types.yaml#/definitions/string-array
++    minItems: 1
++    maxItems: 32
++    items:
++      pattern: '^[A-Z0-9_]+:[a-z0-9]+$'
++    description:
++      Unique "firmware-pin:platform-regulator" entries used to turn
++      target-capability OL-CPR requirements into AOSS PDC voltage votes.
+ 
+   vdd-supply:
+     description: VDD supply regulator handle
+@@ -182,6 +215,26 @@ allOf:
+         - vdddig-supply
+         - vddrfa1p2-supply
+         - vddrfa1p8-supply
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,wcn7861-pmu
++    then:
++      required:
++        - qcom,qmp
++        - qcom,pdc-init-table
++        - qcom,vreg-pdc-map
++        - qcom,pmu-vreg-map
++        - vdd-supply
++        - vddio-supply
++        - vddio1p2-supply
++        - vddaon-supply
++        - vdddig-supply
++        - vddrfa1p2-supply
++        - vddrfa1p8-supply
++        - wlan-enable-gpios
++        - bt-enable-gpios
+ 
+ additionalProperties: false
+ 
+diff --git a/drivers/bluetooth/btqca.c b/drivers/bluetooth/btqca.c
+index 2b186de8f..9340434c6 100644
+--- a/drivers/bluetooth/btqca.c
++++ b/drivers/bluetooth/btqca.c
+@@ -6,6 +6,7 @@
+  */
+ #include <linux/module.h>
+ #include <linux/firmware.h>
++#include <linux/sizes.h>
+ #include <linux/vmalloc.h>
+ 
+ #include <net/bluetooth/bluetooth.h>
+@@ -423,7 +424,9 @@ static int qca_tlv_check_data(struct hci_dev *hdev,
+ 				 * enabling software inband sleep
+ 				 * onto controller side.
+ 				 */
+-				tlv_nvm->data[0] |= 0x80;
++				/* elden: WCN7861 IBS handled via DEEP_SLEEP tag below */
++				if (soc_type != QCA_WCN7861)
++					tlv_nvm->data[0] |= 0x80;
+ 
+ 				/* UART Baud Rate */
+ 				if (soc_type == QCA_WCN3950 ||
+@@ -435,6 +438,23 @@ static int qca_tlv_check_data(struct hci_dev *hdev,
+ 				break;
+ 
+ 			case EDL_TAG_ID_DEEP_SLEEP:
++				/* WCN7861 stores the IBS enable bit in the second byte. */
++				if (soc_type == QCA_WCN7861) {
++					if (tag_len < 2)
++						return -EINVAL;
++					/*
++					 * elden: the QCA "Brahma v2" BT firmware auto-sleeps
++					 * (IBS) far too aggressively on this SoC: the controller
++					 * enters/exits sleep on every packet, giving ~50-190 ms
++					 * BR/EDR latency and dropping ACL links after ~20-50
++					 * packets (HCI 0x13 remote-terminated).  Keep the IBS
++					 * enable bit clear so the controller stays awake; cost is
++					 * higher idle power, win is a usable link.
++					 */
++					tlv_nvm->data[1] &= ~0x01;
++					break;
++				}
++
+ 				if (tag_len < 1)
+ 					return -EINVAL;
+ 
+@@ -460,7 +480,8 @@ static int qca_tlv_check_data(struct hci_dev *hdev,
+ 
+ static int qca_tlv_send_segment(struct hci_dev *hdev, int seg_size,
+ 				const u8 *data, enum qca_tlv_dnld_mode mode,
+-				enum qca_btsoc_type soc_type)
++				enum qca_btsoc_type soc_type,
++				bool current_baud_download)
+ {
+ 	struct sk_buff *skb;
+ 	struct edl_event_hdr *edl;
+@@ -475,9 +496,18 @@ static int qca_tlv_send_segment(struct hci_dev *hdev, int seg_size,
+ 	cmd[1] = seg_size;
+ 	memcpy(cmd + 2, data, seg_size);
+ 
+-	if (mode == QCA_SKIP_EVT_VSE_CC || mode == QCA_SKIP_EVT_VSE)
+-		return __hci_cmd_send(hdev, EDL_PATCH_CMD_OPCODE, seg_size + 2,
+-				      cmd);
++	if (mode == QCA_SKIP_EVT_VSE_CC || mode == QCA_SKIP_EVT_VSE) {
++		err = __hci_cmd_send(hdev, EDL_PATCH_CMD_OPCODE, seg_size + 2,
++				     cmd);
++		/*
++		 * Keep the known-good Peach pacing for unacknowledged segments.
++		 * The final synchronous command must not queue behind the rampatch.
++		 */
++		if (!err && current_baud_download)
++			usleep_range(24000, 25000);
++
++		return err;
++	}
+ 
+ 	/* Unlike other SoC's sending version command response as payload to
+ 	 * VSE event. WCN3991 sends version command response as a payload to
+@@ -584,6 +614,11 @@ static int qca_download_firmware(struct hci_dev *hdev,
+ 		}
+ 	}
+ 
++	if (soc_type == QCA_WCN7861 && (!fw->size || fw->size > SZ_1M)) {
++		release_firmware(fw);
++		return -EINVAL;
++	}
++
+ 	size = fw->size;
+ 	data = vmalloc(fw->size);
+ 	if (!data) {
+@@ -613,7 +648,8 @@ static int qca_download_firmware(struct hci_dev *hdev,
+ 			config->dnld_mode = QCA_SKIP_EVT_NONE;
+ 
+ 		ret = qca_tlv_send_segment(hdev, segsize, segment,
+-					   config->dnld_mode, soc_type);
++					   config->dnld_mode, soc_type,
++					   config->current_baud_download);
+ 		if (ret)
+ 			goto out;
+ 
+@@ -765,6 +801,12 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 	bt_dev_info(hdev, "QCA controller version 0x%08x", soc_ver);
+ 
+ 	config.user_baud_rate = baudrate;
++	if (soc_type == QCA_WCN7861) {
++		if (!firmware_name || !rampatch_name ||
++		    !qca_wcn7861_uses_current_baudrate(&ver))
++			return -EINVAL;
++		config.current_baud_download = true;
++	}
+ 
+ 	/* Firmware files to download are based on ROM version.
+ 	 * ROM version is derived from last two bytes of soc_ver.
+@@ -860,7 +902,8 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 	/* Give the controller some time to get ready to receive the NVM */
+ 	msleep(10);
+ 
+-	if (soc_type == QCA_QCA2066 || soc_type == QCA_WCN7850)
++	if (soc_type == QCA_QCA2066 || soc_type == QCA_WCN7850 ||
++	    soc_type == QCA_WCN7861)
+ 		qca_read_fw_board_id(hdev, &boardid);
+ 
+ 	/* Download NVM configuration */
+@@ -949,6 +992,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 	case QCA_WCN6750:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
++	case QCA_WCN7861:
+ 		err = qca_disable_soc_logging(hdev);
+ 		if (err < 0)
+ 			return err;
+@@ -987,6 +1031,7 @@ int qca_uart_setup(struct hci_dev *hdev, uint8_t baudrate,
+ 	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
++	case QCA_WCN7861:
+ 		/* get fw build info */
+ 		err = qca_read_fw_build_info(hdev);
+ 		if (err < 0)
+diff --git a/drivers/bluetooth/btqca.h b/drivers/bluetooth/btqca.h
+index 8f3c1b1c7..49524b292 100644
+--- a/drivers/bluetooth/btqca.h
++++ b/drivers/bluetooth/btqca.h
+@@ -74,6 +74,8 @@ enum qca_baudrate {
+ 	QCA_BAUDRATE_1600000,
+ 	QCA_BAUDRATE_3200000,
+ 	QCA_BAUDRATE_3500000,
++	/* Brahma v2 uses Qualcomm vendor baud code 0x15 for 8 Mbaud. */
++	QCA_BAUDRATE_8000000	= 0x15,
+ 	QCA_BAUDRATE_AUTO	= 0xFE,
+ 	QCA_BAUDRATE_RESERVED
+ };
+@@ -97,6 +99,7 @@ struct qca_fw_config {
+ 	uint8_t user_baud_rate;
+ 	enum qca_tlv_dnld_mode dnld_mode;
+ 	enum qca_tlv_dnld_mode dnld_type;
++	bool current_baud_download;
+ 	bdaddr_t bdaddr;
+ };
+ 
+@@ -158,8 +161,28 @@ enum qca_btsoc_type {
+ 	QCA_WCN6750,
+ 	QCA_WCN6855,
+ 	QCA_WCN7850,
++	QCA_WCN7861,
+ };
+ 
++static inline bool
++qca_wcn7861_uses_current_baudrate(const struct qca_btsoc_version *ver)
++{
++	u32 product_id = le32_to_cpu(ver->product_id);
++	u32 soc_id = le32_to_cpu(ver->soc_id);
++	u16 rom_ver = le16_to_cpu(ver->rom_ver);
++
++	/*
++	 * The Qualcomm Peach HAL deliberately skips SetBaudRateReq for these
++	 * four product/ROM tuples and starts the TLV download at the UART rate
++	 * which was used successfully for the version request.  Sending 0xfc48
++	 * here instead leaves the controller silent; the peripheral protocol
++	 * has already selected the operating rate before this request.
++	 */
++	return ((soc_id == 0x40210100 && rom_ver == 0x0100) ||
++		(soc_id == 0x40210200 && rom_ver == 0x0200)) &&
++	       (product_id == 0x1e || product_id == 0x21);
++}
++
+ #if IS_ENABLED(CONFIG_BT_QCA)
+ 
+ int qca_set_bdaddr_rome(struct hci_dev *hdev, const bdaddr_t *bdaddr);
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index d0220c556..0e04276b7 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -22,7 +22,11 @@
+ #include <linux/delay.h>
+ #include <linux/devcoredump.h>
+ #include <linux/device.h>
++#include <linux/elf.h>
++#include <linux/firmware.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/iopoll.h>
++#include <linux/sizes.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_graph.h>
+@@ -45,6 +49,33 @@
+ #define HCI_IBS_SLEEP_IND	0xFE
+ #define HCI_IBS_WAKE_IND	0xFD
+ #define HCI_IBS_WAKE_ACK	0xFC
++
++/* Peripheral-controller protocol used before WCN7861 Bluetooth setup. */
++#define QCA_PERI_COMMAND_PKT	0x31
++#define QCA_PERI_EVENT_PKT	0x34
++#define QCA_PERI_EDL_OPCODE	0xfff0
++#define QCA_PERI_GENERAL_OPCODE	0xfff1
++#define QCA_PERI_SEGMENT_SIZE	243
++#define QCA_PERI_PATCHED		0x17
++
++enum qca_peripheral_state {
++	QCA_PERI_IDLE,
++	QCA_PERI_WAKE,
++	QCA_PERI_COMMAND,
++};
++
++enum qca_peripheral_notification {
++	QCA_PERI_NOTIFY_NONE,
++	QCA_PERI_NOTIFY_PATCH,
++	QCA_PERI_NOTIFY_ACTIVATE,
++	QCA_PERI_NOTIFY_TME,
++};
++
++enum qca_peripheral_firmware {
++	QCA_PERI_FIRMWARE,
++	QCA_PERI_NVM,
++	QCA_PERI_TME,
++};
+ #define HCI_MAX_IBS_SIZE	10
+ 
+ #define IBS_WAKE_RETRANS_TIMEOUT_MS	100
+@@ -139,6 +170,17 @@ struct qca_dump_size {
+ } __packed;
+ 
+ struct qca_data {
++	spinlock_t peri_lock; /* peripheral TX state and RX completions */
++	struct completion peri_done;
++	u8 wake_retries;
++	enum qca_peripheral_state peri_state;
++	u16 peri_opcode;
++	u8 peri_subopcode;
++	u8 peri_status;
++	u8 peri_ssid;
++	bool peri_supported;
++	enum qca_peripheral_notification peri_notify;
++	struct completion peri_ready;
+ 	struct hci_uart *hu;
+ 	struct sk_buff *rx_skb;
+ 	struct sk_buff_head txq;
+@@ -522,13 +564,24 @@ static void hci_ibs_wake_retrans_timeout(struct timer_list *t)
+ 
+ 	switch (qca->tx_ibs_state) {
+ 	case HCI_IBS_TX_WAKING:
++		/* Do not keep a dead Peach controller on the wake timer forever. */
++		if (qca_soc_type(hu) == QCA_WCN7861 && qca->wake_retries++ >= 10) {
++			bt_dev_err(hu->hdev, "WCN7861 IBS wake timed out");
++			qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
++			skb_queue_purge(&qca->tx_wait_q);
++			queue_work(qca->workqueue, &qca->ws_tx_vote_off);
++			break;
++		}
++
+ 		/* No WAKE_ACK, retransmit WAKE */
+-		retransmit = true;
+ 		if (send_hci_ibs_cmd(HCI_IBS_WAKE_IND, hu) < 0) {
+ 			BT_ERR("Failed to acknowledge device wake up");
+-			break;
++			if (qca_soc_type(hu) != QCA_WCN7861)
++				break;
++		} else {
++			retransmit = true;
++			qca->ibs_sent_wakes++;
+ 		}
+-		qca->ibs_sent_wakes++;
+ 		retrans_delay = msecs_to_jiffies(qca->wake_retrans);
+ 		mod_timer(&qca->wake_retrans_timer, jiffies + retrans_delay);
+ 		break;
+@@ -606,6 +659,9 @@ static int qca_open(struct hci_uart *hu)
+ 
+ 	qca->hu = hu;
+ 	init_completion(&qca->drop_ev_comp);
++	spin_lock_init(&qca->peri_lock);
++	init_completion(&qca->peri_done);
++	init_completion(&qca->peri_ready);
+ 
+ 	/* Assume we start with both sides asleep -- extra wakes OK */
+ 	qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
+@@ -940,6 +996,7 @@ static int qca_enqueue(struct hci_uart *hu, struct sk_buff *skb)
+ 		/* Save packet for later */
+ 		skb_queue_tail(&qca->tx_wait_q, skb);
+ 
++		qca->wake_retries = 0;
+ 		qca->tx_ibs_state = HCI_IBS_TX_WAKING;
+ 		/* Schedule a work queue to wake up device */
+ 		queue_work(qca->workqueue, &qca->ws_awake_device);
+@@ -990,6 +1047,16 @@ static int qca_ibs_wake_ind(struct hci_dev *hdev, struct sk_buff *skb)
+ static int qca_ibs_wake_ack(struct hci_dev *hdev, struct sk_buff *skb)
+ {
+ 	struct hci_uart *hu = hci_get_drvdata(hdev);
++	struct qca_data *qca = hu->priv;
++
++	scoped_guard(spinlock_irqsave, &qca->peri_lock) {
++		if (qca->peri_state == QCA_PERI_WAKE) {
++			qca->peri_state = QCA_PERI_IDLE;
++			complete(&qca->peri_done);
++			kfree_skb(skb);
++			return 0;
++		}
++	}
+ 
+ 	BT_DBG("hu %p recv hci ibs cmd 0x%x", hu, HCI_IBS_WAKE_ACK);
+ 
+@@ -1274,7 +1341,64 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ 	.lsize = 0, \
+ 	.maxlen = HCI_MAX_IBS_SIZE
+ 
++static int qca_recv_peripheral(struct hci_dev *hdev, struct sk_buff *skb)
++{
++	struct hci_uart *hu = hci_get_drvdata(hdev);
++	struct qca_data *qca = hu->priv;
++	const u8 *data = skb->data;
++
++	guard(spinlock_irqsave)(&qca->peri_lock);
++
++	/* H4 has removed the packet type: host ID, event, length, vendor ID. */
++	if (skb->len < 7 || data[0] || data[1] != 0xff || data[3] != 0xf0)
++		goto free;
++
++	if ((qca->peri_notify == QCA_PERI_NOTIFY_PATCH &&
++	     data[4] == 3 && data[5] == 0 && data[6] == 0) ||
++	    (qca->peri_notify == QCA_PERI_NOTIFY_TME &&
++	     data[4] == 3 && data[5] == 0 && data[6] == 3) ||
++	    (qca->peri_notify == QCA_PERI_NOTIFY_ACTIVATE &&
++	     data[4] == 2 && data[5] == 1 && data[6] == 1))
++		complete(&qca->peri_ready);
++
++	if (qca->peri_state != QCA_PERI_COMMAND)
++		goto free;
++
++	/* Activate uses command status, followed by an async notification. */
++	if (qca->peri_opcode == QCA_PERI_GENERAL_OPCODE &&
++	    qca->peri_subopcode == 0 && skb->len >= 9 && data[4] == 0 &&
++	    get_unaligned_le16(data + 7) == QCA_PERI_GENERAL_OPCODE) {
++		qca->peri_status = data[5];
++		qca->peri_state = QCA_PERI_IDLE;
++		complete(&qca->peri_done);
++		goto free;
++	}
++
++	if (skb->len < 10 || data[4] != 1 ||
++	    get_unaligned_le16(data + 6) != qca->peri_opcode ||
++	    data[9] != qca->peri_subopcode)
++		goto free;
++
++	if (qca->peri_opcode == QCA_PERI_EDL_OPCODE) {
++		if (skb->len < 11 || data[10] != qca->peri_ssid)
++			goto free;
++		if (data[9] == 5)
++			qca->peri_supported = !data[8] && skb->len >= 24 &&
++				get_unaligned_le32(data + 11) == 0x21 &&
++				get_unaligned_le16(data + 17) == 0x200 &&
++				get_unaligned_le32(data + 19) == 0x40210200;
++	}
++	qca->peri_status = data[8];
++	qca->peri_state = QCA_PERI_IDLE;
++	complete(&qca->peri_done);
++free:
++	kfree_skb(skb);
++	return 0;
++}
++
+ static const struct h4_recv_pkt qca_recv_pkts[] = {
++	{ .type = QCA_PERI_EVENT_PKT, .hlen = 3, .loff = 2, .lsize = 1,
++	  .maxlen = 258, .recv = qca_recv_peripheral },
+ 	{ H4_RECV_ACL,             .recv = qca_recv_acl_data },
+ 	{ H4_RECV_SCO,             .recv = hci_recv_frame    },
+ 	{ H4_RECV_EVENT,           .recv = qca_recv_event    },
+@@ -1341,6 +1465,8 @@ static uint8_t qca_get_baudrate_value(int speed)
+ 		return QCA_BAUDRATE_3200000;
+ 	case 3500000:
+ 		return QCA_BAUDRATE_3500000;
++	case 8000000:
++		return QCA_BAUDRATE_8000000;
+ 	default:
+ 		return QCA_BAUDRATE_115200;
+ 	}
+@@ -1479,6 +1605,7 @@ static int qca_check_speeds(struct hci_uart *hu)
+ 	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
++	case QCA_WCN7861:
+ 		if (!qca_get_speed(hu, QCA_INIT_SPEED) &&
+ 		    !qca_get_speed(hu, QCA_OPER_SPEED))
+ 			return -EINVAL;
+@@ -1956,6 +2083,230 @@ static int qca_configure_hfp_offload(struct hci_dev *hdev)
+ 	return 0;
+ }
+ 
++static void qca_peripheral_arm(struct qca_data *qca,
++			       enum qca_peripheral_notification notify)
++{
++	guard(spinlock_irqsave)(&qca->peri_lock);
++	if (notify != QCA_PERI_NOTIFY_NONE)
++		reinit_completion(&qca->peri_ready);
++	qca->peri_notify = notify;
++}
++
++static int qca_peripheral_request(struct hci_uart *hu, const u8 *cmd,
++				  size_t len, unsigned int speed, bool wait)
++{
++	struct qca_data *qca = hu->priv;
++	struct sk_buff *skb;
++	int ret;
++
++	skb = bt_skb_alloc(len, GFP_KERNEL);
++	if (!skb)
++		return -ENOMEM;
++	skb_put_data(skb, cmd, len);
++	scoped_guard(spinlock_irqsave, &qca->peri_lock) {
++		reinit_completion(&qca->peri_done);
++		qca->peri_opcode = get_unaligned_le16(cmd + 2);
++		qca->peri_subopcode = cmd[5];
++		qca->peri_ssid = len > 6 ? cmd[6] : 0;
++		qca->peri_status = 0xff;
++		qca->peri_state = wait ? QCA_PERI_COMMAND : QCA_PERI_IDLE;
++	}
++	if (speed)
++		hci_uart_set_flow_control(hu, true);
++	skb_queue_tail(&qca->txq, skb);
++	hci_uart_tx_wakeup(hu);
++	if (speed) {
++		/* The serdev TX worker clears SENDING without wake_up_bit(). */
++		ret = poll_timeout_us((void)0,
++				      skb_queue_empty_lockless(&qca->txq) &&
++				      !test_bit(HCI_UART_SENDING, &hu->tx_state) &&
++				      !READ_ONCE(hu->tx_skb), 200, 100000, false);
++		if (ret) {
++			hci_uart_set_flow_control(hu, false);
++			return ret;
++		}
++		serdev_device_wait_until_sent(hu->serdev, msecs_to_jiffies(100));
++		msleep(20);
++		ret = serdev_device_set_baudrate(hu->serdev, speed);
++		hci_uart_set_flow_control(hu, false);
++		if (ret != speed)
++			return -EINVAL;
++	}
++	if (!wait)
++		return 0;
++	ret = wait_for_completion_timeout(&qca->peri_done, msecs_to_jiffies(3000));
++	guard(spinlock_irqsave)(&qca->peri_lock);
++	qca->peri_state = QCA_PERI_IDLE;
++	return ret ? qca->peri_status : -ETIMEDOUT;
++}
++
++static int qca_peripheral_download(struct hci_uart *hu, const char *name,
++				   enum qca_peripheral_firmware type)
++{
++	const struct firmware *fw;
++	u8 cmd[QCA_PERI_SEGMENT_SIZE + 8] = { QCA_PERI_COMMAND_PKT, 0, 0xf0, 0xff, 0, 6, 0, 0 };
++	u8 *data;
++	bool nvm = type == QCA_PERI_NVM, tme = type == QCA_PERI_TME;
++	size_t offset, len;
++	int ret;
++
++	ret = request_firmware(&fw, name, &hu->serdev->dev);
++	if (ret)
++		return ret;
++	if (fw->size < 24 || fw->size > SZ_64K ||
++	    (tme ? (memcmp(fw->data, ELFMAG, SELFMAG) ||
++		    fw->data[EI_CLASS] != ELFCLASS32 ||
++		    fw->data[EI_DATA] != ELFDATA2LSB) :
++	     (fw->data[0] != (nvm ? 2 : 1) ||
++	      (get_unaligned_le32(fw->data) >> 8) != fw->size - 4 ||
++	      (!nvm && (get_unaligned_le16(fw->data + 16) != 0x21 ||
++			get_unaligned_le16(fw->data + 18) != 0x200 || fw->data[14] != 3))))) {
++		ret = -EINVAL;
++		goto release;
++	}
++	cmd[6] = tme ? 3 : 0;
++	data = kmemdup(fw->data, fw->size, GFP_KERNEL);
++	if (!data) {
++		ret = -ENOMEM;
++		goto release;
++	}
++	if (nvm) {
++		for (offset = 4; offset < fw->size; offset += 12 + len) {
++			u16 tag;
++
++			if (fw->size - offset < 12) {
++				ret = -EINVAL;
++				goto free;
++			}
++			tag = get_unaligned_le16(data + offset);
++			len = get_unaligned_le16(data + offset + 2);
++			if (len > fw->size - offset - 12 ||
++			    ((tag == 17 || tag == 27) && len < 2)) {
++				ret = -EINVAL;
++				goto free;
++			}
++			if (tag == 17)
++				data[offset + 13] = QCA_BAUDRATE_8000000;
++			if (tag == 27)
++				data[offset + 13] |= 1;
++		}
++	}
++	for (offset = 0; offset < fw->size; offset += len) {
++		len = min_t(size_t, QCA_PERI_SEGMENT_SIZE, fw->size - offset);
++		cmd[4] = len + 3;
++		cmd[7] = len;
++		memcpy(cmd + 8, data + offset, len);
++		ret = qca_peripheral_request(hu, cmd, len + 8, 0,
++					     nvm || offset + len == fw->size);
++		if (ret)
++			break;
++	}
++free:
++	kfree(data);
++release:
++	release_firmware(fw);
++	return ret;
++}
++
++static int qca_peripheral_wake(struct hci_uart *hu)
++{
++	struct qca_data *qca = hu->priv;
++	int ret;
++
++	scoped_guard(spinlock_irqsave, &qca->peri_lock) {
++		reinit_completion(&qca->peri_done);
++		qca->peri_state = QCA_PERI_WAKE;
++	}
++	ret = send_hci_ibs_cmd(HCI_IBS_WAKE_IND, hu);
++	if (ret)
++		return ret;
++	hci_uart_tx_wakeup(hu);
++	return wait_for_completion_timeout(&qca->peri_done,
++					   msecs_to_jiffies(100)) ? 0 : -ETIMEDOUT;
++}
++
++static int qca_peripheral_setup(struct hci_uart *hu)
++{
++	static const u8 version[] = { 0x31, 0x00, 0xf0, 0xff, 0x02, 0x05, 0x00 };
++	static const u8 baud[] = { 0x31, 0x00, 0xf1, 0xff, 0x02, 0x02, 0x15 };
++	static const u8 tme_version[] = { 0x31, 0, 0xf0, 0xff, 2, 5, 3 };
++	static const u8 tme[] = { 0x31, 0, 0xf0, 0xff, 3, 8, 3, 0 };
++	static const u8 activate[] = { 0x31, 0, 0xf1, 0xff, 3, 0, 1, 1 };
++	static const u8 reset[] = { 0x31, 0, 0xf1, 0xff, 1, 3 };
++	static const u8 arbitrate[] = { 0x31, 0x00, 0xf0, 0xff, 0x03, 0x08, 0x00, 0x00 };
++	struct qca_data *qca = hu->priv;
++	int ret;
++
++	qca->peri_supported = false;
++	ret = qca_peripheral_wake(hu);
++	if (ret)
++		return ret;
++	ret = qca_peripheral_request(hu, version, sizeof(version), 0, true);
++	if (ret)
++		return ret;
++	if (!qca->peri_supported)
++		return -ENODEV;
++	ret = qca_peripheral_request(hu, baud, sizeof(baud), 8000000, true);
++	if (ret != 1)
++		return ret ? ret : -EIO;
++	ret = qca_peripheral_request(hu, arbitrate, sizeof(arbitrate), 0, true);
++	if (ret == QCA_PERI_PATCHED)
++		goto patched;
++	if (ret)
++		return ret;
++	ret = qca_peripheral_download(hu, "qca/brhperifw20.tlv", QCA_PERI_FIRMWARE);
++	if (ret)
++		return ret;
++	ret = qca_peripheral_download(hu, "qca/brhperinv20.bin", QCA_PERI_NVM);
++	if (ret)
++		return ret;
++	qca_peripheral_arm(qca, QCA_PERI_NOTIFY_PATCH);
++	ret = qca_peripheral_request(hu, reset, sizeof(reset), 0, true);
++	if (ret)
++		return ret;
++	ret = wait_for_completion_timeout(&qca->peri_ready, msecs_to_jiffies(3000));
++	qca_peripheral_arm(qca, QCA_PERI_NOTIFY_NONE);
++	if (!ret)
++		return -ETIMEDOUT;
++patched:
++	ret = qca_peripheral_wake(hu);
++	if (ret)
++		return ret;
++	ret = qca_peripheral_request(hu, tme, sizeof(tme), 0, true);
++	if (ret == 0 || ret == QCA_PERI_PATCHED) {
++		bool patched = ret == QCA_PERI_PATCHED;
++
++		qca->peri_supported = false;
++		ret = qca_peripheral_request(hu, tme_version, sizeof(tme_version), 0, true);
++		if (ret || !qca->peri_supported)
++			return ret < 0 ? ret : -ENODEV;
++		if (!patched) {
++			qca_peripheral_arm(qca, QCA_PERI_NOTIFY_TME);
++			ret = qca_peripheral_download(hu, "qca/tmel_peach_20.elf", QCA_PERI_TME);
++			if (ret)
++				return ret;
++			ret = wait_for_completion_timeout(&qca->peri_ready,
++							  msecs_to_jiffies(3000));
++			qca_peripheral_arm(qca, QCA_PERI_NOTIFY_NONE);
++			if (!ret)
++				return -ETIMEDOUT;
++		}
++	} else if (ret != 5 && ret != 6) {
++		return ret < 0 ? ret : -EOPNOTSUPP;
++	} else {
++		bt_dev_info(hu->hdev, "Peripheral TME arbitration status %d", ret);
++	}
++	qca_peripheral_arm(qca, QCA_PERI_NOTIFY_ACTIVATE);
++	ret = qca_peripheral_request(hu, activate, sizeof(activate), 0, true);
++	if (ret == QCA_PERI_PATCHED)
++		ret = 0;
++	else if (!ret)
++		ret = wait_for_completion_timeout(&qca->peri_ready,
++						  msecs_to_jiffies(3000)) ? 0 : -ETIMEDOUT;
++	qca_peripheral_arm(qca, QCA_PERI_NOTIFY_NONE);
++	return ret;
++}
++
+ static int qca_setup(struct hci_uart *hu)
+ {
+ 	struct hci_dev *hdev = hu->hdev;
+@@ -2011,6 +2362,11 @@ static int qca_setup(struct hci_uart *hu)
+ 		soc_name = "wcn7850";
+ 		break;
+ 
++
++	case QCA_WCN7861:
++		/* Preserve the setup marker used by the system-sleep guard. */
++		soc_name = "wcn7850 UART (wcn7861)";
++		break;
+ 	default:
+ 		soc_name = "ROME/QCA6390";
+ 	}
+@@ -2025,6 +2381,19 @@ static int qca_setup(struct hci_uart *hu)
+ 
+ 	clear_bit(QCA_SSR_TRIGGERED, &qca->flags);
+ 
++	if (soc_type == QCA_WCN7861) {
++		ret = qca_peripheral_setup(hu);
++		scoped_guard(spinlock_irqsave, &qca->peri_lock) {
++			qca->peri_state = QCA_PERI_IDLE;
++			qca->peri_notify = QCA_PERI_NOTIFY_NONE;
++		}
++		if (ret) {
++			bt_dev_err(hdev, "Peripheral setup failed: %d", ret);
++			qca_power_off(hu);
++			return ret < 0 ? ret : -EIO;
++		}
++	}
++
+ 	switch (soc_type) {
+ 	case QCA_WCN3950:
+ 	case QCA_WCN3988:
+@@ -2035,6 +2404,7 @@ static int qca_setup(struct hci_uart *hu)
+ 	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
++	case QCA_WCN7861:
+ 		if (qcadev && qcadev->bdaddr_property_broken)
+ 			hci_set_quirk(hdev, HCI_QUIRK_BDADDR_PROPERTY_BROKEN);
+ 
+@@ -2051,7 +2421,14 @@ static int qca_setup(struct hci_uart *hu)
+ 
+ 	/* Setup user speed if needed */
+ 	speed = qca_get_speed(hu, QCA_OPER_SPEED);
+-	if (speed) {
++	if (soc_type == QCA_WCN7861) {
++		/* The peripheral protocol already switched to 8 Mbaud. */
++		if (!qca_wcn7861_uses_current_baudrate(&ver)) {
++			ret = -ENODEV;
++			goto out;
++		}
++		qca_baudrate = QCA_BAUDRATE_8000000;
++	} else if (speed) {
+ 		ret = qca_set_speed(hu, QCA_OPER_SPEED);
+ 		if (ret)
+ 			goto out;
+@@ -2069,6 +2446,7 @@ static int qca_setup(struct hci_uart *hu)
+ 	case QCA_QCA2066:
+ 	case QCA_WCN6855:
+ 	case QCA_WCN7850:
++	case QCA_WCN7861:
+ 		break;
+ 
+ 	default:
+@@ -2082,7 +2460,7 @@ static int qca_setup(struct hci_uart *hu)
+ 	ret = qca_uart_setup(hdev, qca_baudrate, soc_type, ver,
+ 			firmware_name, rampatch_name);
+ 	if (!ret) {
+-		clear_bit(QCA_IBS_DISABLED, &qca->flags);
++		clear_and_wake_up_bit(QCA_IBS_DISABLED, &qca->flags);
+ 		qca_debugfs_init(hdev);
+ 		hu->hdev->hw_error = qca_hw_error;
+ 		hu->hdev->reset = qca_reset;
+@@ -2090,6 +2468,9 @@ static int qca_setup(struct hci_uart *hu)
+ 			if (device_can_wakeup(hu->serdev->ctrl->dev.parent))
+ 				hu->hdev->wakeup = qca_wakeup;
+ 		}
++	} else if (soc_type == QCA_WCN7861) {
++		/* Never pass off a failed Peach download as a usable ROM boot. */
++		goto out;
+ 	} else if (ret == -ENOENT) {
+ 		/* No patch/nvm-config found, run with original fw/config */
+ 		set_bit(QCA_ROM_FW, &qca->flags);
+@@ -2269,6 +2650,12 @@ static const struct qca_device_data qca_soc_data_wcn7850 __maybe_unused = {
+ 			QCA_CAP_HFP_HW_OFFLOAD,
+ };
+ 
++static const struct qca_device_data qca_soc_data_wcn7861 __maybe_unused = {
++	.soc_type = QCA_WCN7861,
++	.capabilities = QCA_CAP_WIDEBAND_SPEECH | QCA_CAP_VALID_LE_STATES |
++			QCA_CAP_HFP_HW_OFFLOAD,
++};
++
+ static void qca_power_off(struct hci_uart *hu)
+ {
+ 	struct qca_serdev *qcadev;
+@@ -2526,6 +2913,12 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 	else
+ 		qcadev->btsoc_type = QCA_ROME;
+ 
++	if (qcadev->btsoc_type == QCA_WCN7861 &&
++	    (!qcadev->firmware_name[0] || !qcadev->firmware_name[1] ||
++	     qcadev->oper_speed != 8000000))
++		return dev_err_probe(&serdev->dev, -EINVAL,
++				     "WCN7861 needs NVM, rampatch and 8 Mbaud\n");
++
+ 	err = qca_serdev_get_m2_pwrseq(qcadev);
+ 	if (err)
+ 		return err;
+@@ -2538,6 +2931,13 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 		goto power_ctrl_done;
+ 
+ 	switch (qcadev->btsoc_type) {
++	case QCA_WCN7861:
++		/* No legacy GPIO path: BT_EN and the rails are shared with WLAN. */
++		qcadev->pwrseq = devm_pwrseq_get(&serdev->dev, "bluetooth");
++		if (IS_ERR(qcadev->pwrseq))
++			return dev_err_probe(&serdev->dev, PTR_ERR(qcadev->pwrseq),
++					     "Failed to get WCN7861 power sequencer\n");
++		break;
+ 	case QCA_WCN3950:
+ 	case QCA_WCN3988:
+ 	case QCA_WCN3990:
+@@ -2901,6 +3301,7 @@ static const struct of_device_id qca_bluetooth_of_match[] = {
+ 	{ .compatible = "qcom,wcn6750-bt", .data = &qca_soc_data_wcn6750},
+ 	{ .compatible = "qcom,wcn6855-bt", .data = &qca_soc_data_wcn6855},
+ 	{ .compatible = "qcom,wcn7850-bt", .data = &qca_soc_data_wcn7850},
++	{ .compatible = "qcom,wcn7861-bt", .data = &qca_soc_data_wcn7861},
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, qca_bluetooth_of_match);
+@@ -2959,3 +3360,7 @@ int __exit qca_deinit(void)
+ 
+ 	return hci_uart_unregister_proto(&qca_proto);
+ }
++
++MODULE_FIRMWARE("qca/brhperifw20.tlv");
++MODULE_FIRMWARE("qca/brhperinv20.bin");
++MODULE_FIRMWARE("qca/tmel_peach_20.elf");
+diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+index 65cc8ba23..73a7ae34d 100644
+--- a/drivers/net/wireless/ath/ath12k/core.c
++++ b/drivers/net/wireless/ath/ath12k/core.c
+@@ -562,6 +562,10 @@ int ath12k_core_fetch_bdf(struct ath12k_base *ab, struct ath12k_board_data *bd)
+ 	int bd_api;
+ 	int ret;
+ 
++	/* Peach ships raw board.bin, not an API 2 board directory. */
++	if (ab->hw_params->fw.board_api1_only)
++		return ath12k_core_fetch_board_data_api_1(ab, bd, ATH12K_DEFAULT_BOARD_FILE);
++
+ 	filename = ATH12K_BOARD_API2_FILE;
+ 
+ 	ret = ath12k_core_create_board_name(ab, boardname, sizeof(boardname));
+@@ -618,6 +622,9 @@ int ath12k_core_fetch_regdb(struct ath12k_base *ab, struct ath12k_board_data *bd
+ 	char boardname[BOARD_NAME_SIZE], default_boardname[BOARD_NAME_SIZE];
+ 	int ret;
+ 
++	if (ab->hw_params->fw.board_api1_only)
++		return ath12k_core_fetch_board_data_api_1(ab, bd, ATH12K_REGDB_FILE_NAME);
++
+ 	ret = ath12k_core_create_board_name(ab, boardname, BOARD_NAME_SIZE);
+ 	if (ret) {
+ 		ath12k_dbg(ab, ATH12K_DBG_BOOT,
+diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
+index 172a02dd2..afd4bf17a 100644
+--- a/drivers/net/wireless/ath/ath12k/core.h
++++ b/drivers/net/wireless/ath/ath12k/core.h
+@@ -159,6 +159,7 @@ enum ath12k_hw_rev {
+ 	ATH12K_HW_IPQ5424_HW10,
+ 	ATH12K_HW_QCN6432_HW10,
+ 	ATH12K_HW_QCN9575_HW20,
++	ATH12K_HW_PEACH_HW20,
+ };
+ 
+ #define ATH12K_IRQ_NUM_MAX 57
+diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
+index ad6f074a1..57321803c 100644
+--- a/drivers/net/wireless/ath/ath12k/hw.h
++++ b/drivers/net/wireless/ath/ath12k/hw.h
+@@ -96,6 +96,7 @@
+ #define ATH12K_M3_FILE			"m3.bin"
+ #define ATH12K_AUX_UC_FILE		"aux_ucode.bin"
+ #define ATH12K_MCSS_UC_FILE		"mcss_ucode.bin"
++#define ATH12K_TME_LITE_FILE		"tmel.bin"
+ #define ATH12K_REGDB_FILE_NAME		"regdb.bin"
+ 
+ #define ATH12K_PCIE_MAX_PAYLOAD_SIZE	128
+@@ -163,6 +164,8 @@ struct ath12k_hw_params {
+ 		enum ath12k_m3_fw_loaders m3_loader;
+ 		bool download_aux_ucode:1;
+ 		bool unified_fw_image:1;
++		bool download_tme_lite:1;
++		bool board_api1_only:1;
+ 	} fw;
+ 
+ 	u8 max_radios;
+diff --git a/drivers/net/wireless/ath/ath12k/mhi.c b/drivers/net/wireless/ath/ath12k/mhi.c
+index 90b7774ae..dfda66560 100644
+--- a/drivers/net/wireless/ath/ath12k/mhi.c
++++ b/drivers/net/wireless/ath/ath12k/mhi.c
+@@ -14,6 +14,7 @@
+ #include "pci.h"
+ 
+ #define MHI_TIMEOUT_DEFAULT_MS	90000
++#define MHI_TIMEOUT_PEACH_MS	3000
+ #define OTP_INVALID_BOARD_ID	0xFFFF
+ #define OTP_VALID_DUALMAC_BOARD_ID_MASK		0x1000
+ #define MHI_CB_INVALID	0xff
+@@ -485,7 +486,9 @@ int ath12k_mhi_start(struct ath12k_pci *ab_pci)
+ {
+ 	int ret;
+ 
+-	ab_pci->mhi_ctrl->timeout_ms = MHI_TIMEOUT_DEFAULT_MS;
++	/* Fail a premature Peach probe promptly so userspace can bind it later. */
++	ab_pci->mhi_ctrl->timeout_ms = ab_pci->ab->hw_rev == ATH12K_HW_PEACH_HW20 ?
++		MHI_TIMEOUT_PEACH_MS : MHI_TIMEOUT_DEFAULT_MS;
+ 
+ 	ret = ath12k_mhi_set_state(ab_pci, ATH12K_MHI_INIT);
+ 	if (ret)
+diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
+index d238603f6..587b570ba 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.c
++++ b/drivers/net/wireless/ath/ath12k/pci.c
+@@ -1911,3 +1911,4 @@ EXPORT_SYMBOL(ath12k_pci_unregister_driver);
+ /* firmware files */
+ MODULE_FIRMWARE(ATH12K_FW_DIR "/QCN9274/hw2.0/*");
+ MODULE_FIRMWARE(ATH12K_FW_DIR "/WCN7850/hw2.0/*");
++MODULE_FIRMWARE(ATH12K_FW_DIR "/PEACH/hw2.0/*");
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
+index 3feaea07c..04d5aed8e 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.c
++++ b/drivers/net/wireless/ath/ath12k/qmi.c
+@@ -20,6 +20,9 @@
+ #define HOST_CSTATE_BIT			0x04
+ #define PLATFORM_CAP_PCIE_GLOBAL_RESET	0x08
+ 
++/* WLFW returns this service-specific code when the TME power-on fails. */
++#define QMI_ERR_HARDWARE_RESTRICTED_V01	0x0053
++
+ static const struct qmi_elem_info wlfw_host_mlo_chip_info_s_v01_ei[] = {
+ 	{
+ 		.data_type	= QMI_UNSIGNED_1_BYTE,
+@@ -1248,6 +1251,86 @@ static const struct qmi_elem_info qmi_wlanfw_fw_version_info_s_v01_ei[] = {
+ 	},
+ };
+ 
++static const struct qmi_elem_info qmi_wlanfw_pmu_param_v01_ei[] = {
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN,
++		.elem_size	= sizeof(u8),
++		.array_type	= STATIC_ARRAY,
++		.tlv_type	= 0,
++		.offset		= offsetof(struct pwrseq_qcom_wcn_pmu_param,
++					   pin_name),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0,
++		.offset		= offsetof(struct pwrseq_qcom_wcn_pmu_param,
++					   wake_volt_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0,
++		.offset		= offsetof(struct pwrseq_qcom_wcn_pmu_param,
++					   wake_volt),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0,
++		.offset		= offsetof(struct pwrseq_qcom_wcn_pmu_param,
++					   sleep_volt_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0,
++		.offset		= offsetof(struct pwrseq_qcom_wcn_pmu_param,
++					   sleep_volt),
++	},
++	{
++		.data_type	= QMI_EOTI,
++		.array_type	= NO_ARRAY,
++		.tlv_type	= QMI_COMMON_TLV_TYPE,
++	},
++};
++
++static const struct qmi_elem_info qmi_wlanfw_pmu_cfg_v01_ei[] = {
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0,
++		.offset		= offsetof(struct qmi_wlanfw_pmu_cfg_v01,
++					   pmu_param_len),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= PWRSEQ_QCOM_WCN_PMU_MAX_PARAMS,
++		.elem_size	= sizeof(struct pwrseq_qcom_wcn_pmu_param),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0,
++		.offset		= offsetof(struct qmi_wlanfw_pmu_cfg_v01,
++					   pmu_param),
++		.ei_array	= qmi_wlanfw_pmu_param_v01_ei,
++	},
++	{
++		.data_type	= QMI_EOTI,
++		.array_type	= NO_ARRAY,
++		.tlv_type	= QMI_COMMON_TLV_TYPE,
++	},
++};
++
+ static const struct qmi_elem_info qmi_wlanfw_cap_resp_msg_v01_ei[] = {
+ 	{
+ 		.data_type	= QMI_STRUCT,
+@@ -1495,6 +1578,25 @@ static const struct qmi_elem_info qmi_wlanfw_cap_resp_msg_v01_ei[] = {
+ 		.offset		= offsetof(struct qmi_wlanfw_cap_resp_msg_v01, dev_mem),
+ 		.ei_array	= qmi_wlanfw_dev_mem_info_s_v01_ei,
+ 	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x22,
++		.offset		= offsetof(struct qmi_wlanfw_cap_resp_msg_v01,
++					   ol_cpr_cfg_valid),
++	},
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct qmi_wlanfw_pmu_cfg_v01),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x22,
++		.offset		= offsetof(struct qmi_wlanfw_cap_resp_msg_v01,
++					   ol_cpr_cfg),
++		.ei_array	= qmi_wlanfw_pmu_cfg_v01_ei,
++	},
+ 	{
+ 		.data_type	= QMI_OPT_FLAG,
+ 		.elem_len	= 1,
+@@ -1691,6 +1793,113 @@ static const struct qmi_elem_info qmi_wlanfw_bdf_download_resp_msg_v01_ei[] = {
+ 	},
+ };
+ 
++static const struct qmi_elem_info qmi_wlanfw_qdss_trace_config_download_req_msg_v01_ei[] = {
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   total_size_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   total_size),
++	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x11,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   seg_id_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x11,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   seg_id),
++	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x12,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   data_valid),
++	},
++	{
++		.data_type	= QMI_DATA_LEN,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u16),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x12,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   data_len),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= QMI_WLANFW_MAX_DATA_SIZE_V01,
++		.elem_size	= sizeof(u8),
++		.array_type	= VAR_LEN_ARRAY,
++		.tlv_type	= 0x12,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   data),
++	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x13,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   end_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_1_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x13,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01,
++				   end),
++	},
++	{
++		.data_type	= QMI_EOTI,
++		.array_type	= NO_ARRAY,
++		.tlv_type	= QMI_COMMON_TLV_TYPE,
++	},
++};
++
++static const struct qmi_elem_info qmi_wlanfw_qdss_trace_config_download_resp_msg_v01_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct qmi_response_type_v01),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x02,
++		.offset		= offsetof(struct qmi_wlanfw_qdss_trace_config_download_resp_msg_v01,
++				   resp),
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{
++		.data_type	= QMI_EOTI,
++		.array_type	= NO_ARRAY,
++		.tlv_type	= QMI_COMMON_TLV_TYPE,
++	},
++};
++
+ static const struct qmi_elem_info qmi_wlanfw_m3_info_req_msg_v01_ei[] = {
+ 	{
+ 		.data_type	= QMI_UNSIGNED_8_BYTE,
+@@ -1874,6 +2083,59 @@ static const struct qmi_elem_info qmi_wlanfw_ext_fw_bin_download_resp_msg_v01_ei
+ 	},
+ };
+ 
++static const struct qmi_elem_info qmi_wlanfw_tme_lite_info_req_msg_v01_ei[] = {
++	{
++		.data_type	= QMI_SIGNED_4_BYTE_ENUM,
++		.elem_len	= 1,
++		.elem_size	= sizeof(enum qmi_wlanfw_tme_lite_file_type_v01),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x01,
++		.offset		= offsetof(struct qmi_wlanfw_tme_lite_info_req_msg_v01,
++					   tme_file),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_8_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u64),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x02,
++		.offset		= offsetof(struct qmi_wlanfw_tme_lite_info_req_msg_v01,
++					   addr),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x03,
++		.offset		= offsetof(struct qmi_wlanfw_tme_lite_info_req_msg_v01,
++					   size),
++	},
++	{
++		.data_type	= QMI_EOTI,
++		.array_type	= NO_ARRAY,
++		.tlv_type	= QMI_COMMON_TLV_TYPE,
++	},
++};
++
++static const struct qmi_elem_info qmi_wlanfw_tme_lite_info_resp_msg_v01_ei[] = {
++	{
++		.data_type	= QMI_STRUCT,
++		.elem_len	= 1,
++		.elem_size	= sizeof(struct qmi_response_type_v01),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x02,
++		.offset		= offsetof(struct qmi_wlanfw_tme_lite_info_resp_msg_v01,
++					   resp),
++		.ei_array	= qmi_response_type_v01_ei,
++	},
++	{
++		.data_type	= QMI_EOTI,
++		.array_type	= NO_ARRAY,
++		.tlv_type	= QMI_COMMON_TLV_TYPE,
++	},
++};
++
+ static const struct qmi_elem_info qmi_wlanfw_ce_tgt_pipe_cfg_s_v01_ei[] = {
+ 	{
+ 		.data_type	= QMI_UNSIGNED_4_BYTE,
+@@ -2276,7 +2538,61 @@ static const struct qmi_elem_info qmi_wlanfw_mem_ready_ind_msg_v01_ei[] = {
+ 	},
+ };
+ 
+-static const struct qmi_elem_info qmi_wlanfw_fw_ready_ind_msg_v01_ei[] = {
++static const struct qmi_elem_info qmi_wlanfw_fw_init_done_ind_msg_v01_ei[] = {
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct qmi_wlanfw_fw_init_done_ind_msg_v01,
++				   hang_data_addr_offset_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_4_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u32),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x10,
++		.offset		= offsetof(struct qmi_wlanfw_fw_init_done_ind_msg_v01,
++				   hang_data_addr_offset),
++	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x11,
++		.offset		= offsetof(struct qmi_wlanfw_fw_init_done_ind_msg_v01,
++				   hang_data_length_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_2_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u16),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x11,
++		.offset		= offsetof(struct qmi_wlanfw_fw_init_done_ind_msg_v01,
++				   hang_data_length),
++	},
++	{
++		.data_type	= QMI_OPT_FLAG,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u8),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x12,
++		.offset		= offsetof(struct qmi_wlanfw_fw_init_done_ind_msg_v01,
++				   soft_sku_features_valid),
++	},
++	{
++		.data_type	= QMI_UNSIGNED_8_BYTE,
++		.elem_len	= 1,
++		.elem_size	= sizeof(u64),
++		.array_type	= NO_ARRAY,
++		.tlv_type	= 0x12,
++		.offset		= offsetof(struct qmi_wlanfw_fw_init_done_ind_msg_v01,
++				   soft_sku_features),
++	},
+ 	{
+ 		.data_type	= QMI_EOTI,
+ 		.array_type	= NO_ARRAY,
+@@ -3277,6 +3593,8 @@ int ath12k_qmi_request_target_cap(struct ath12k_base *ab)
+ 		strscpy(ab->qmi.target.fw_build_id, resp.fw_build_id,
+ 			sizeof(ab->qmi.target.fw_build_id));
+ 
++	ab->qmi.target.fw_caps = resp.fw_caps_valid ? resp.fw_caps : 0;
++
+ 	if (resp.dev_mem_info_valid) {
+ 		for (i = 0; i < ATH12K_QMI_WLFW_MAX_DEV_MEM_NUM_V01; i++) {
+ 			ab->qmi.dev_mem[i].start =
+@@ -3316,6 +3634,21 @@ int ath12k_qmi_request_target_cap(struct ath12k_base *ab)
+ 		ath12k_dbg(ab, ATH12K_DBG_QMI, "qmi cal data supported from eeprom\n");
+ 	}
+ 
++	/* Peach needs the firmware's PDC votes before sending TME-L. */
++	if (ab->hw_params->fw.download_tme_lite) {
++		if (!resp.ol_cpr_cfg_valid) {
++			ath12k_warn(ab, "missing OL-CPR target capability\n");
++			return -ENODATA;
++		}
++		ret = pwrseq_qcom_wcn_set_ol_cpr(ab->dev, resp.ol_cpr_cfg.pmu_param,
++						 resp.ol_cpr_cfg.pmu_param_len);
++		if (ret) {
++			ath12k_warn(ab, "failed to apply OL-CPR dynamic PDC votes: %d\n", ret);
++			return ret;
++		}
++		ath12k_info(ab, "Peach PDC configured, fw_caps 0x%llx\n", ab->qmi.target.fw_caps);
++	}
++
+ 	ath12k_info(ab, "chip_id 0x%x chip_family 0x%x board_id 0x%x soc_id 0x%x\n",
+ 		    ab->qmi.target.chip_id, ab->qmi.target.chip_family,
+ 		    ab->qmi.target.board_id, ab->qmi.target.soc_id);
+@@ -3521,6 +3854,13 @@ int ath12k_qmi_load_bdf_qmi(struct ath12k_base *ab,
+ 
+ 	ath12k_dbg(ab, ATH12K_DBG_QMI, "qmi bdf_type %d\n", type);
+ 
++	if (ab->hw_params->fw.board_api1_only &&
++	    (!bd.len || bd.len > ab->hw_params->fw.board_size)) {
++		ath12k_err(ab, "invalid Peach BDF type %u size %zu\n", type, bd.len);
++		ret = -EINVAL;
++		goto out;
++	}
++
+ 	fw_size = min_t(u32, ab->hw_params->fw.board_size, bd.len);
+ 
+ 	ret = ath12k_qmi_load_file_target_mem(ab, bd.data, fw_size, type);
+@@ -3576,6 +3916,11 @@ static int ath12k_qmi_fw_mem_load(struct ath12k_base *ab,
+ 		len = fw->size;
+ 	}
+ 
++	if (!len || len > U32_MAX) {
++		ret = len ? -EFBIG : -EINVAL;
++		goto out;
++	}
++
+ 	/* In recovery/resume cases, buffer is not freed, try to reuse that */
+ 	if (mem_region->vaddr) {
+ 		if (mem_region->total_size >= len)
+@@ -3796,6 +4141,72 @@ int ath12k_qmi_wlanfw_m3_info_send(struct ath12k_base *ab)
+ 	return ret;
+ }
+ 
++static noinline_for_stack
++int ath12k_qmi_wlanfw_tme_lite_info_send(struct ath12k_base *ab)
++{
++	struct ath12k_fw_mem_region *tme_mem = &ab->qmi.tme_lite_mem;
++	struct qmi_wlanfw_tme_lite_info_req_msg_v01 req = {};
++	struct qmi_wlanfw_tme_lite_info_resp_msg_v01 resp = {};
++	struct qmi_txn txn;
++	int ret;
++
++	ret = ath12k_qmi_fw_mem_load(ab, tme_mem, NULL, 0, ATH12K_TME_LITE_FILE);
++	if (ret)
++		return ret;
++
++	req.tme_file = WLFW_TME_LITE_PATCH_FILE_V01;
++	req.addr = tme_mem->paddr;
++	req.size = tme_mem->size;
++
++	ret = qmi_txn_init(&ab->qmi.handle, &txn,
++			   qmi_wlanfw_tme_lite_info_resp_msg_v01_ei, &resp);
++	if (ret < 0)
++		return ret;
++
++	ret = qmi_send_request(&ab->qmi.handle, NULL, &txn,
++			       QMI_WLANFW_TME_LITE_INFO_REQ_V01,
++			       QMI_WLANFW_TME_LITE_INFO_REQ_MSG_V01_MAX_MSG_LEN,
++			       qmi_wlanfw_tme_lite_info_req_msg_v01_ei, &req);
++	if (ret < 0) {
++		qmi_txn_cancel(&txn);
++		ath12k_warn(ab,
++			    "qmi failed to send TME-L patch information request: %d\n",
++			    ret);
++		return ret;
++	}
++
++	ret = qmi_txn_wait(&txn,
++			   msecs_to_jiffies(ATH12K_QMI_WLANFW_TIMEOUT_MS));
++	if (ret < 0) {
++		ath12k_warn(ab,
++			    "qmi failed to wait for TME-L patch response: %d\n",
++			    ret);
++		return ret;
++	}
++
++	if (resp.resp.result != QMI_RESULT_SUCCESS_V01) {
++		if (resp.resp.error == QMI_ERR_HARDWARE_RESTRICTED_V01) {
++			/*
++			 * Stock elden CNSS receives the same TME Power On failure,
++			 * records it, and deliberately continues with REGDB/BDF/M3/AUX.
++			 * Keep the TME request mandatory, but match its non-fatal stock
++			 * result instead of aborting the complete WLAN boot chain.
++			 */
++			ath12k_warn(ab,
++				    "qmi TME-L power-on hardware-restricted (stock-compatible, continuing)\n");
++			return 0;
++		}
++
++		ath12k_warn(ab,
++			    "qmi TME-L patch request failed, result: %u, err: %u\n",
++			    resp.resp.result, resp.resp.error);
++		return -EINVAL;
++	}
++
++	ath12k_info(ab, "qmi TME-L patch request succeeded\n");
++	return 0;
++}
++
+ static void ath12k_qmi_aux_uc_free(struct ath12k_base *ab)
+ {
+ 	ath12k_qmi_free_mem_region(ab, &ab->qmi.aux_uc_mem);
+@@ -3858,6 +4269,96 @@ int ath12k_qmi_wlanfw_aux_uc_info_send(struct ath12k_base *ab)
+ 	return ret;
+ }
+ 
++static int ath12k_qmi_wlanfw_qdss_config_send(struct ath12k_base *ab)
++{
++	struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01 *req;
++	struct qmi_wlanfw_qdss_trace_config_download_resp_msg_v01 resp = {};
++	const struct firmware *fw;
++	const u8 *data;
++	u32 remaining;
++	u32 seg_id = 0;
++	struct qmi_txn txn;
++	int ret;
++
++	fw = ath12k_core_firmware_request(ab, ATH12K_QMI_QDSS_CFG_FILE);
++	if (IS_ERR(fw)) {
++		ret = PTR_ERR(fw);
++		ath12k_err(ab, "failed to load exact Peach QDSS config: %d\n", ret);
++		return ret;
++	}
++
++	if (!fw->size || fw->size > SZ_1M) {
++		ret = fw->size ? -EFBIG : -EINVAL;
++		goto out_release;
++	}
++
++	req = kzalloc_obj(*req);
++	if (!req) {
++		ret = -ENOMEM;
++		goto out_release;
++	}
++
++	data = fw->data;
++	remaining = fw->size;
++	while (remaining) {
++		memset(req, 0, sizeof(*req));
++		memset(&resp, 0, sizeof(resp));
++		req->total_size_valid = 1;
++		req->total_size = remaining;
++		req->seg_id_valid = 1;
++		req->seg_id = seg_id;
++		req->data_valid = 1;
++		req->data_len = min_t(u32, remaining,
++				      QMI_WLANFW_MAX_DATA_SIZE_V01);
++		req->end_valid = 1;
++		req->end = remaining == req->data_len;
++		memcpy(req->data, data, req->data_len);
++
++		ret = qmi_txn_init(&ab->qmi.handle, &txn,
++				   qmi_wlanfw_qdss_trace_config_download_resp_msg_v01_ei,
++				   &resp);
++		if (ret < 0)
++			goto out_free;
++
++		ret = qmi_send_request(&ab->qmi.handle, NULL, &txn,
++				       QMI_WLFW_QDSS_TRACE_CONFIG_DOWNLOAD_REQ_V01,
++				       QMI_WLFW_QDSS_TRACE_CONFIG_DOWNLOAD_REQ_MSG_V01_MAX_LEN,
++				       qmi_wlanfw_qdss_trace_config_download_req_msg_v01_ei,
++				       req);
++		if (ret < 0) {
++			qmi_txn_cancel(&txn);
++			goto out_free;
++		}
++
++		ret = qmi_txn_wait(&txn,
++				   msecs_to_jiffies(ATH12K_QMI_WLANFW_TIMEOUT_MS));
++		if (ret < 0)
++			goto out_free;
++
++		if (resp.resp.result != QMI_RESULT_SUCCESS_V01) {
++			ath12k_warn(ab,
++				    "qmi QDSS config segment %u failed, result: %u err: %u\n",
++				    req->seg_id, resp.resp.result, resp.resp.error);
++			ret = -EINVAL;
++			goto out_free;
++		}
++
++		remaining -= req->data_len;
++		data += req->data_len;
++		seg_id++;
++	}
++
++	ath12k_dbg(ab, ATH12K_DBG_QMI,
++		   "qmi QDSS config download succeeded (%zu bytes)\n", fw->size);
++	ret = 0;
++
++out_free:
++	kfree(req);
++out_release:
++	release_firmware(fw);
++	return ret;
++}
++
+ static int ath12k_qmi_wlanfw_mode_send(struct ath12k_base *ab,
+ 				       enum ath12k_qmi_firmware_mode mode)
+ {
+@@ -4291,17 +4792,29 @@ int ath12k_qmi_event_load_bdf(struct ath12k_qmi *qmi)
+ 		return ret;
+ 	}
+ 
++	if (hw_params->fw.download_tme_lite) {
++		ret = ath12k_qmi_wlanfw_tme_lite_info_send(ab);
++		if (ret < 0) {
++			ath12k_warn(ab,
++				    "qmi failed to send TME-L patch info req: %d\n",
++				    ret);
++			return ret;
++		}
++	}
++
+ 	ret = ath12k_qmi_load_bdf_qmi(ab, ATH12K_QMI_BDF_TYPE_REGDB);
+ 	if (ret < 0) {
+ 		ath12k_warn(ab, "qmi failed to load regdb file:%d\n", ret);
+ 		return ret;
+ 	}
++	ath12k_dbg(ab, ATH12K_DBG_QMI, "qmi REGDB download succeeded\n");
+ 
+ 	ret = ath12k_qmi_load_bdf_qmi(ab, ATH12K_QMI_BDF_TYPE_ELF);
+ 	if (ret < 0) {
+ 		ath12k_warn(ab, "qmi failed to load board data file:%d\n", ret);
+ 		return ret;
+ 	}
++	ath12k_dbg(ab, ATH12K_DBG_QMI, "qmi BDF download succeeded\n");
+ 
+ 	if (hw_params->download_calib) {
+ 		ret = ath12k_qmi_load_bdf_qmi(ab, ATH12K_QMI_BDF_TYPE_CALIBRATION);
+@@ -4323,16 +4836,26 @@ int ath12k_qmi_event_load_bdf(struct ath12k_qmi *qmi)
+ 			return ret;
+ 		}
+ 
+-		if (!hw_params->fw.download_aux_ucode)
+-			return ret;
+-
+-		ret = ath12k_qmi_wlanfw_aux_uc_info_send(ab);
+-		if (ret < 0) {
+-			ath12k_warn(ab, "qmi failed to send aux_uc info req: %d\n", ret);
+-			return ret;
++		if (hw_params->fw.download_aux_ucode &&
++		    (!hw_params->fw.download_tme_lite ||
++		     (qmi->target.fw_caps & QMI_WLANFW_AUX_UC_SUPPORT_V01))) {
++			ret = ath12k_qmi_wlanfw_aux_uc_info_send(ab);
++			if (ret < 0) {
++				ath12k_warn(ab, "qmi failed to send aux_uc info req: %d\n", ret);
++				return ret;
++			}
++			ath12k_dbg(ab, ATH12K_DBG_QMI, "qmi AUX_UC request succeeded\n");
++		} else if (hw_params->fw.download_tme_lite) {
++			ath12k_info(ab, "firmware does not advertise AUX_UC support\n");
+ 		}
+ 	}
+ 
++	if (hw_params->fw.download_tme_lite) {
++		ret = ath12k_qmi_wlanfw_qdss_config_send(ab);
++		if (ret < 0)
++			ath12k_warn(ab, "qmi failed to download QDSS config: %d\n", ret);
++	}
++
+ 	return ret;
+ }
+ 
+@@ -4398,10 +4921,17 @@ static void ath12k_qmi_msg_fw_ready_cb(struct qmi_handle *qmi_hdl,
+ 				       struct qmi_txn *txn,
+ 				       const void *decoded)
+ {
++	const struct qmi_wlanfw_fw_init_done_ind_msg_v01 *ind = decoded;
+ 	struct ath12k_qmi *qmi = container_of(qmi_hdl, struct ath12k_qmi, handle);
+ 	struct ath12k_base *ab = qmi->ab;
+ 
+-	ath12k_dbg(ab, ATH12K_DBG_QMI, "qmi firmware ready\n");
++	if (ab->hw_params->fw.download_tme_lite)
++		ath12k_info(ab, "qmi FW_INIT_DONE received\n");
++	ath12k_dbg(ab, ATH12K_DBG_QMI,
++		    "qmi FW_INIT_DONE received: hang_offset_valid=%u hang_offset=%u hang_length_valid=%u hang_length=%u soft_sku_valid=%u soft_sku=0x%llx\n",
++		    ind->hang_data_addr_offset_valid, ind->hang_data_addr_offset,
++		    ind->hang_data_length_valid, ind->hang_data_length,
++		    ind->soft_sku_features_valid, ind->soft_sku_features);
+ 	ath12k_qmi_driver_event_post(qmi, ATH12K_QMI_EVENT_FW_READY, NULL);
+ }
+ 
+@@ -4423,8 +4953,8 @@ static const struct qmi_msg_handler ath12k_qmi_msg_handlers[] = {
+ 	{
+ 		.type = QMI_INDICATION,
+ 		.msg_id = QMI_WLFW_FW_READY_IND_V01,
+-		.ei = qmi_wlanfw_fw_ready_ind_msg_v01_ei,
+-		.decoded_size = sizeof(struct qmi_wlanfw_fw_ready_ind_msg_v01),
++		.ei = qmi_wlanfw_fw_init_done_ind_msg_v01_ei,
++		.decoded_size = sizeof(struct qmi_wlanfw_fw_init_done_ind_msg_v01),
+ 		.fn = ath12k_qmi_msg_fw_ready_cb,
+ 	},
+ 
+@@ -4507,24 +5037,35 @@ static void ath12k_qmi_driver_event_work(struct work_struct *work)
+ 
+ 		switch (event->type) {
+ 		case ATH12K_QMI_EVENT_SERVER_ARRIVE:
++			qmi->peach_fw_loaded = false;
+ 			ret = ath12k_qmi_event_server_arrive(qmi);
+ 			if (ret < 0)
+ 				set_bit(ATH12K_FLAG_QMI_FAIL, &ab->dev_flags);
+ 			break;
+ 		case ATH12K_QMI_EVENT_SERVER_EXIT:
++			qmi->peach_fw_loaded = false;
+ 			set_bit(ATH12K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+ 			break;
+ 		case ATH12K_QMI_EVENT_REQUEST_MEM:
++			qmi->peach_fw_loaded = false;
+ 			ret = ath12k_qmi_event_mem_request(qmi);
+ 			if (ret < 0)
+ 				set_bit(ATH12K_FLAG_QMI_FAIL, &ab->dev_flags);
+ 			break;
+ 		case ATH12K_QMI_EVENT_FW_MEM_READY:
+ 			ret = ath12k_qmi_event_load_bdf(qmi);
++			if (ab->hw_params->fw.download_tme_lite)
++				qmi->peach_fw_loaded = !ret;
+ 			if (ret < 0)
+ 				set_bit(ATH12K_FLAG_QMI_FAIL, &ab->dev_flags);
+ 			break;
+ 		case ATH12K_QMI_EVENT_FW_READY:
++			/* A queued indication must not erase a failed Peach upload. */
++			if (ab->hw_params->fw.download_tme_lite && !qmi->peach_fw_loaded) {
++				ath12k_warn(ab, "Peach FW_READY before successful download\n");
++				set_bit(ATH12K_FLAG_QMI_FAIL, &ab->dev_flags);
++				break;
++			}
+ 			clear_bit(ATH12K_FLAG_QMI_FAIL, &ab->dev_flags);
+ 			if (test_bit(ATH12K_FLAG_QMI_FW_READY_COMPLETE, &ab->dev_flags)) {
+ 				if (ab->is_reset)
+@@ -4600,6 +5141,7 @@ int ath12k_qmi_init_service(struct ath12k_base *ab)
+ 
+ static void ath12k_qmi_free_fw_bin_mem(struct ath12k_base *ab)
+ {
++	ath12k_qmi_free_mem_region(ab, &ab->qmi.tme_lite_mem);
+ 	if (ab->qmi.ext_fw_bin_download_support) {
+ 		ath12k_qmi_ext_fw_bin_free_all(ab);
+ 	} else {
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.h b/drivers/net/wireless/ath/ath12k/qmi.h
+index 438ab9280..e22627ee1 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.h
++++ b/drivers/net/wireless/ath/ath12k/qmi.h
+@@ -8,6 +8,7 @@
+ #define ATH12K_QMI_H
+ 
+ #include <linux/mutex.h>
++#include <linux/pwrseq/qcom_wcn.h>
+ #include <linux/soc/qcom/qmi.h>
+ 
+ #define ATH12K_HOST_VERSION_STRING		"WIN"
+@@ -32,8 +33,11 @@
+ #define QMI_WLFW_REQUEST_MEM_IND_V01		0x0035
+ #define QMI_WLFW_FW_MEM_READY_IND_V01		0x0037
+ #define QMI_WLFW_FW_READY_IND_V01		0x0038
++#define QMI_WLFW_QDSS_TRACE_CONFIG_DOWNLOAD_REQ_V01	0x0044
++#define QMI_WLFW_QDSS_TRACE_CONFIG_DOWNLOAD_REQ_MSG_V01_MAX_LEN 6167
+ 
+ #define QMI_WLANFW_MAX_DATA_SIZE_V01		6144
++#define ATH12K_QMI_QDSS_CFG_FILE		"qdss_trace_config.bin"
+ 
+ #define ATH12K_BOARD_ID_DEFAULT	0xFF
+ 
+@@ -128,6 +132,7 @@ struct target_info {
+ 	u32 board_id;
+ 	u32 soc_id;
+ 	u32 fw_version;
++	u64 fw_caps;
+ 	u32 eeprom_caldata;
+ 	char fw_build_timestamp[ATH12K_QMI_WLANFW_MAX_TIMESTAMP_LEN_V01 + 1];
+ 	char fw_build_id[ATH12K_QMI_WLANFW_MAX_BUILD_ID_LEN_V01 + 1];
+@@ -168,6 +173,8 @@ struct ath12k_qmi {
+ 
+ 	u8 num_radios;
+ 	struct target_info target;
++	bool peach_fw_loaded; /* serialized by event_work */
++	struct ath12k_fw_mem_region tme_lite_mem;
+ 	union {
+ 		struct {
+ 			struct ath12k_fw_mem_region m3_mem;
+@@ -224,6 +231,7 @@ struct wlfw_host_mlo_chip_info_s_v01 {
+ 
+ enum ath12k_qmi_cnss_feature {
+ 	CNSS_FEATURE_MIN_ENUM_VAL_V01 = INT_MIN,
++	CNSS_WLAN_EN_SUPPORT_V01 = 2,
+ 	CNSS_QDSS_CFG_MISS_V01 = 3,
+ 	CNSS_PCIE_PERST_NO_PULL_V01 = 4,
+ 	CNSS_AUX_UC_SUPPORT_V01 = 6,
+@@ -402,8 +410,13 @@ struct qmi_wlanfw_fw_mem_ready_ind_msg_v01 {
+ 	char placeholder;
+ };
+ 
+-struct qmi_wlanfw_fw_ready_ind_msg_v01 {
+-	char placeholder;
++struct qmi_wlanfw_fw_init_done_ind_msg_v01 {
++	u8 hang_data_addr_offset_valid;
++	u32 hang_data_addr_offset;
++	u8 hang_data_length_valid;
++	u16 hang_data_length;
++	u8 soft_sku_features_valid;
++	u64 soft_sku_features;
+ };
+ 
+ #define QMI_WLANFW_CAP_REQ_MSG_V01_MAX_LEN	0
+@@ -468,6 +481,11 @@ struct qmi_wlanfw_dev_mem_info_s_v01 {
+ 	u64 size;
+ };
+ 
++struct qmi_wlanfw_pmu_cfg_v01 {
++	u32 pmu_param_len;
++	struct pwrseq_qcom_wcn_pmu_param pmu_param[PWRSEQ_QCOM_WCN_PMU_MAX_PARAMS];
++};
++
+ enum qmi_wlanfw_cal_temp_id_enum_v01 {
+ 	QMI_WLANFW_CAL_TEMP_IDX_0_V01 = 0,
+ 	QMI_WLANFW_CAL_TEMP_IDX_1_V01 = 1,
+@@ -485,6 +503,8 @@ enum qmi_wlanfw_rd_card_chain_cap_v01 {
+ 	WLFW_RD_CARD_CHAIN_CAP_MAX_VAL_V01 = INT_MAX,
+ };
+ 
++#define QMI_WLANFW_AUX_UC_SUPPORT_V01	BIT_ULL(2)
++
+ struct qmi_wlanfw_cap_resp_msg_v01 {
+ 	struct qmi_response_type_v01 resp;
+ 	u8 chip_info_valid;
+@@ -513,6 +533,8 @@ struct qmi_wlanfw_cap_resp_msg_v01 {
+ 	enum qmi_wlanfw_rd_card_chain_cap_v01 rd_card_chain_cap;
+ 	u8 dev_mem_info_valid;
+ 	struct qmi_wlanfw_dev_mem_info_s_v01 dev_mem[ATH12K_QMI_WLFW_MAX_DEV_MEM_NUM_V01];
++	u8 ol_cpr_cfg_valid;
++	struct qmi_wlanfw_pmu_cfg_v01 ol_cpr_cfg;
+ 	u8 ext_fw_bin_download_support_valid;
+ 	u8 ext_fw_bin_download_support;
+ 	u8 ext_fw_bin_download_bitmap_valid;
+@@ -550,6 +572,22 @@ struct qmi_wlanfw_bdf_download_resp_msg_v01 {
+ 	struct qmi_response_type_v01 resp;
+ };
+ 
++struct qmi_wlanfw_qdss_trace_config_download_req_msg_v01 {
++	u8 total_size_valid;
++	u32 total_size;
++	u8 seg_id_valid;
++	u32 seg_id;
++	u8 data_valid;
++	u32 data_len;
++	u8 data[QMI_WLANFW_MAX_DATA_SIZE_V01];
++	u8 end_valid;
++	u8 end;
++};
++
++struct qmi_wlanfw_qdss_trace_config_download_resp_msg_v01 {
++	struct qmi_response_type_v01 resp;
++};
++
+ #define QMI_WLANFW_M3_INFO_REQ_MSG_V01_MAX_MSG_LEN	18
+ #define QMI_WLANFW_M3_INFO_REQ_V01		0x003C
+ 
+@@ -574,6 +612,28 @@ struct qmi_wlanfw_aux_uc_info_resp_msg_v01 {
+ 	struct qmi_response_type_v01 resp;
+ };
+ 
++enum qmi_wlanfw_tme_lite_file_type_v01 {
++	WLFW_TME_LITE_FILE_TYPE_MIN_VAL_V01 = INT_MIN,
++	WLFW_TME_LITE_PATCH_FILE_V01 = 0,
++	WLFW_TME_LITE_OEM_FUSE_FILE_V01 = 1,
++	WLFW_TME_LITE_RPR_FILE_V01 = 2,
++	WLFW_TME_LITE_DPR_FILE_V01 = 3,
++	WLFW_TME_LITE_FILE_TYPE_MAX_VAL_V01 = INT_MAX,
++};
++
++#define QMI_WLANFW_TME_LITE_INFO_REQ_MSG_V01_MAX_MSG_LEN	25
++#define QMI_WLANFW_TME_LITE_INFO_REQ_V01			0x005B
++
++struct qmi_wlanfw_tme_lite_info_req_msg_v01 {
++	enum qmi_wlanfw_tme_lite_file_type_v01 tme_file;
++	u64 addr;
++	u32 size;
++};
++
++struct qmi_wlanfw_tme_lite_info_resp_msg_v01 {
++	struct qmi_response_type_v01 resp;
++};
++
+ #define QMI_WLANFW_WLAN_MODE_REQ_MSG_V01_MAX_LEN	11
+ #define QMI_WLANFW_WLAN_CFG_REQ_MSG_V01_MAX_LEN		1835
+ #define QMI_WLANFW_WLAN_MODE_REQ_V01			0x0022
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal.c b/drivers/net/wireless/ath/ath12k/wifi7/hal.c
+index 868b14d17..d86c1ab9f 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal.c
+@@ -50,6 +50,13 @@ static const struct ath12k_hw_version_map ath12k_wifi7_hw_ver_map[] = {
+ 		.hal_params = &ath12k_hw_hal_params_wcn7850,
+ 		.hw_regs = &qcc2072_regs,
+ 	},
++	[ATH12K_HW_PEACH_HW20] = {
++		.hal_ops = &hal_qcc2072_ops,
++		.hal_desc_sz = sizeof(struct hal_rx_desc_qcc2072),
++		.tcl_to_wbm_rbm_map = ath12k_hal_tcl_to_wbm_rbm_map_wcn7850,
++		.hal_params = &ath12k_hw_hal_params_wcn7850,
++		.hw_regs = &qcc2072_regs,
++	},
+ 	[ATH12K_HW_IPQ5424_HW10] = {
+ 		.hal_ops = &hal_qcn9274_ops,
+ 		.hal_desc_sz = sizeof(struct hal_rx_desc_qcn9274_compact),
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index 05cdb8e88..e3d0c8fc6 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -897,6 +897,105 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 
+ 		.support_hw_link_id = false,
+ 	},
++	{
++		.name = "peach hw2.0",
++		.hw_rev = ATH12K_HW_PEACH_HW20,
++
++		.fw = {
++			.dir = "PEACH/hw2.0",
++			.board_size = 256 * 1024,
++			.cal_offset = 256 * 1024,
++			.m3_loader = ath12k_m3_fw_loader_driver,
++			.download_aux_ucode = true,
++			.download_tme_lite = true,
++			.board_api1_only = true,
++		},
++
++		.max_radios = 1,
++		.max_htc_eps = 9,
++		.map_event_required = true,
++		.qmi_max_chunk_size = SZ_512K,
++		.single_pdev_only = true,
++		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_WCN7850,
++		.internal_sleep_clock = false,
++
++		/* Peach v2 uses the QCC2072 datapath with the WCN7850 CE layout. */
++		.hw_ops = &qcc2072_ops,
++		.ring_mask = &ath12k_wifi7_hw_ring_mask_wcn7850,
++
++		.host_ce_config = ath12k_wifi7_host_ce_config_wcn7850,
++		.ce_count = 9,
++		.target_ce_config = ath12k_wifi7_target_ce_config_wlan_wcn7850,
++		.target_ce_count = 9,
++		.svc_to_ce_map =
++			ath12k_wifi7_target_service_to_ce_map_wlan_wcn7850,
++		.svc_to_ce_map_len = 14,
++
++		.rxdma1_enable = false,
++		.num_rxdma_per_pdev = 2,
++		.num_rxdma_dst_ring = 1,
++		.rx_mac_buf_ring = true,
++		.vdev_start_delay = true,
++
++		.interface_modes = BIT(NL80211_IFTYPE_STATION) |
++				   BIT(NL80211_IFTYPE_AP) |
++				   BIT(NL80211_IFTYPE_P2P_DEVICE) |
++				   BIT(NL80211_IFTYPE_P2P_CLIENT) |
++				   BIT(NL80211_IFTYPE_P2P_GO),
++		.supports_monitor = true,
++
++		.idle_ps = true,
++		.download_calib = false,
++		.supports_suspend = true,
++		.tcl_ring_retry = false,
++		.reoq_lut_support = false,
++		.supports_shadow_regs = true,
++
++		.num_tcl_banks = 7,
++		.max_tx_ring = 3,
++
++		.mhi_config = &ath12k_wifi7_mhi_config_wcn7850,
++
++		.wmi_init = ath12k_wifi7_wmi_init_wcn7850,
++
++		.qmi_cnss_feature_bitmap = BIT(CNSS_WLAN_EN_SUPPORT_V01) |
++					   BIT(CNSS_AUX_UC_SUPPORT_V01),
++
++		.rfkill_pin = 0,
++		.rfkill_cfg = 0,
++		.rfkill_on_level = 0,
++
++		.rddm_size = 0x780000,
++
++		.def_num_link = 2,
++		.max_mlo_peer = 32,
++
++		.otp_board_id_register = 0,
++
++		.supports_sta_ps = true,
++
++		.acpi_guid = &wcn7850_uuid,
++		.supports_dynamic_smps_6ghz = false,
++
++		.iova_mask = 0,
++
++		.supports_aspm = true,
++
++		.ce_ie_addr = NULL,
++		.ce_remap = NULL,
++		.bdf_addr_offset = 0,
++
++		.current_cc_support = true,
++
++		.dp_primary_link_only = false,
++		.client = {
++			.max_client_single = ATH12K_MAX_CLIENTS,
++			.max_client_dbs = 128,
++			.max_client_dbs_sbs = 128,
++		},
++
++		.host_alloc_ml_id = false,
++	},
+ 	{
+ 		.name = "ipq5424 hw1.0",
+ 		.hw_rev = ATH12K_HW_IPQ5424_HW10,
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/pci.c b/drivers/net/wireless/ath/ath12k/wifi7/pci.c
+index 6dc674e04..cafb1196e 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/pci.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/pci.c
+@@ -4,6 +4,7 @@
+  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+  */
+ 
++#include <linux/dma-mapping.h>
+ #include <linux/pci.h>
+ 
+ #include "../pci.h"
+@@ -19,6 +20,7 @@
+ 
+ #define QCN9274_DEVICE_ID		0x1109
+ #define WCN7850_DEVICE_ID		0x1107
++#define PEACH_DEVICE_ID			0x110e
+ #define QCC2072_DEVICE_ID		0x1112
+ 
+ #define ATH12K_PCI_W7_SOC_HW_VERSION_1	1
+@@ -31,12 +33,25 @@
+ static const struct pci_device_id ath12k_wifi7_pci_id_table[] = {
+ 	{ PCI_VDEVICE(QCOM, QCN9274_DEVICE_ID) },
+ 	{ PCI_VDEVICE(QCOM, WCN7850_DEVICE_ID) },
++	{ PCI_VDEVICE(QCOM, PEACH_DEVICE_ID) },
+ 	{ PCI_VDEVICE(QCOM, QCC2072_DEVICE_ID) },
+ 	{}
+ };
+ 
+ MODULE_DEVICE_TABLE(pci, ath12k_wifi7_pci_id_table);
+ 
++/* Peach uses a different layout than the 32-vector integrated PCI table. */
++static const struct ath12k_msi_config ath12k_peach_msi_config = {
++	.total_vectors = 32,
++	.total_users = 4,
++	.users = (const struct ath12k_msi_user[]) {
++		{ .name = "MHI", .num_vectors = 3, .base_vector = 0 },
++		{ .name = "CE", .num_vectors = 10, .base_vector = 3 },
++		{ .name = "WAKE", .num_vectors = 1, .base_vector = 13 },
++		{ .name = "DP", .num_vectors = 18, .base_vector = 14 },
++	},
++};
++
+ static const struct ath12k_pci_ops ath12k_wifi7_pci_ops_qcn9274 = {
+ 	.wakeup = NULL,
+ 	.release = NULL,
+@@ -139,6 +154,32 @@ static int ath12k_wifi7_pci_probe(struct pci_dev *pdev,
+ 			return -EOPNOTSUPP;
+ 		}
+ 		break;
++	case PEACH_DEVICE_ID:
++		/* WCN7861 can address coherent memory across the full DMA window. */
++		ret = dma_set_mask_and_coherent(&pdev->dev, ab_pci->dma_mask);
++		if (ret)
++			return dev_err_probe(&pdev->dev, ret, "failed to set Peach DMA mask\n");
++
++		ab->id.bdf_search = ATH12K_BDF_SEARCH_BUS_AND_BOARD;
++		ab->msi.config = &ath12k_peach_msi_config;
++		ab->static_window_map = false;
++		ab_pci->pci_ops = &ath12k_wifi7_pci_ops_wcn7850;
++		/* Peach, like QCC2072, uses the 0x3278 remap register. */
++		ab_pci->window_reg_addr = WINDOW_REG_ADDRESS_QCC2072;
++		ath12k_wifi7_pci_read_hw_version(ab, &soc_hw_version_major,
++						 &soc_hw_version_minor);
++		ab->target_mem_mode = ATH12K_QMI_MEMORY_MODE_DEFAULT;
++		switch (soc_hw_version_major) {
++		case ATH12K_PCI_W7_SOC_HW_VERSION_2:
++			ab->hw_rev = ATH12K_HW_PEACH_HW20;
++			break;
++		default:
++			dev_err(&pdev->dev,
++				"Unknown hardware version found for Peach: 0x%x\n",
++				soc_hw_version_major);
++			return -EOPNOTSUPP;
++		}
++		break;
+ 	case QCC2072_DEVICE_ID:
+ 		ab->id.bdf_search = ATH12K_BDF_SEARCH_BUS_AND_BOARD;
+ 		ab->msi.config = &ath12k_msi_config[ATH12K_MSI_CONFIG_PCI];
+diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+index 656541d89..65884f1b3 100644
+--- a/drivers/pci/controller/dwc/pcie-qcom.c
++++ b/drivers/pci/controller/dwc/pcie-qcom.c
+@@ -28,6 +28,7 @@
+ #include <linux/pci-pwrctrl.h>
+ #include <linux/pm_opp.h>
+ #include <linux/pm_runtime.h>
++#include <linux/pm_wakeup.h>
+ #include <linux/platform_device.h>
+ #include <linux/phy/pcie.h>
+ #include <linux/phy/phy.h>
+@@ -2543,6 +2544,10 @@ static int qcom_pcie_suspend(struct device *dev, bool force)
+ 		if (pcie->use_pm_opp)
+ 			dev_pm_opp_set_opp(pcie->pci->dev, NULL);
+ 	} else {
++		/* The retained SM8750 link still needs its power domain. */
++		if (!force && of_device_is_compatible(dev->of_node, "qcom,pcie-sm8750"))
++			device_set_awake_path(dev);
++
+ 		/*
+ 		 * Set minimum bandwidth required to keep data path
+ 		 * functional during suspend.
+diff --git a/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c b/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c
+index f034fbcde..125e6a41d 100644
+--- a/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c
++++ b/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c
+@@ -122,6 +122,11 @@ static const struct of_device_id pwrseq_pwrctrl_of_match[] = {
+ 		.compatible = "pci17cb,1107",
+ 		.data = &pwrseq_pwrctrl_qcom_wcn_pdata,
+ 	},
++	{
++		/* ATH12K Peach v2 package used by Lenovo elden. */
++		.compatible = "pci17cb,110e",
++		.data = &pwrseq_pwrctrl_qcom_wcn_pdata,
++	},
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, pwrseq_pwrctrl_of_match);
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+index 85c04c506..a27a0d62a 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+@@ -17,6 +17,7 @@
+ #include <linux/phy/pcie.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_wakeup.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/reset.h>
+@@ -6325,6 +6326,7 @@ static int qmp_pcie_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	qmp->dev = dev;
++	dev_set_drvdata(dev, qmp);
+ 
+ 	qmp->cfg = of_device_get_match_data(dev);
+ 	if (!qmp->cfg)
+@@ -6538,11 +6540,27 @@ static const struct of_device_id qmp_pcie_of_match_table[] = {
+ };
+ MODULE_DEVICE_TABLE(of, qmp_pcie_of_match_table);
+ 
++static int qmp_pcie_suspend_noirq(struct device *dev)
++{
++	struct qmp_pcie *qmp = dev_get_drvdata(dev);
++
++	/* A retained link still needs its PHY power domain. */
++	if (qmp->cfg == &sm8750_qmp_gen3x2_pciephy_cfg && qmp->phy->power_count)
++		device_set_awake_path(dev);
++
++	return 0;
++}
++
++static const struct dev_pm_ops qmp_pcie_pm_ops = {
++	.suspend_noirq = qmp_pcie_suspend_noirq,
++};
++
+ static struct platform_driver qmp_pcie_driver = {
+ 	.probe		= qmp_pcie_probe,
+ 	.driver = {
+ 		.name	= "qcom-qmp-pcie-phy",
+ 		.of_match_table = qmp_pcie_of_match_table,
++		.pm = pm_ptr(&qmp_pcie_pm_ops),
+ 	},
+ };
+ 
+diff --git a/drivers/power/sequencing/Kconfig b/drivers/power/sequencing/Kconfig
+index b6a9f25fe..0258d7063 100644
+--- a/drivers/power/sequencing/Kconfig
++++ b/drivers/power/sequencing/Kconfig
+@@ -17,6 +17,7 @@ config POWER_SEQUENCING_QCOM_WCN
+ 	tristate "Qualcomm WCN family PMU driver"
+ 	default m if ARCH_QCOM
+ 	depends on OF || COMPILE_TEST
++	depends on QCOM_AOSS_QMP || QCOM_AOSS_QMP=n
+ 	help
+ 	  Say Y here to enable the power sequencing driver for Qualcomm
+ 	  WCN Bluetooth/WLAN chipsets.
+diff --git a/drivers/power/sequencing/pwrseq-qcom-wcn.c b/drivers/power/sequencing/pwrseq-qcom-wcn.c
+index e51b655ad..c6a07de7a 100644
+--- a/drivers/power/sequencing/pwrseq-qcom-wcn.c
++++ b/drivers/power/sequencing/pwrseq-qcom-wcn.c
+@@ -9,26 +9,49 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/jiffies.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
++#include <linux/of_platform.h>
++#include <linux/overflow.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/pwrseq/consumer.h>
+ #include <linux/pwrseq/provider.h>
++#include <linux/pwrseq/qcom_wcn.h>
++#include <linux/slab.h>
++#include <linux/soc/qcom/qcom_aoss.h>
+ #include <linux/string.h>
+ #include <linux/types.h>
+ 
++struct pwrseq_qcom_wcn_vreg_cfg {
++	unsigned int min_uV;
++	unsigned int max_uV;
++	unsigned int load_uA;
++};
++
+ struct pwrseq_qcom_wcn_pdata {
+ 	const char *const *vregs;
++	const struct pwrseq_qcom_wcn_vreg_cfg *vreg_cfgs;
+ 	size_t num_vregs;
+ 	unsigned int pwup_delay_ms;
+ 	unsigned int gpio_enable_delay_ms;
++	unsigned int bt_reset_delay_ms;
++	unsigned int bt_wlan_off_delay_ms;
++	unsigned int bt_power_off_delay_ms;
+ 	const struct pwrseq_target_data **targets;
+ 	bool has_vddio; /* separate VDD IO regulator */
+ 	int (*match)(struct pwrseq_device *pwrseq, struct device *dev);
+ };
+ 
++struct pwrseq_qcom_wcn_map {
++	const char *from;
++	const char *to;
++};
++
+ struct pwrseq_qcom_wcn_ctx {
+ 	struct pwrseq_device *pwrseq;
++	struct device *dev;
+ 	struct device_node *of_node;
+ 	const struct pwrseq_qcom_wcn_pdata *pdata;
+ 	struct regulator_bulk_data *regs;
+@@ -37,9 +60,202 @@ struct pwrseq_qcom_wcn_ctx {
+ 	struct gpio_desc *wlan_gpio;
+ 	struct gpio_desc *xo_clk_gpio;
+ 	struct clk *clk;
++	struct qmp *qmp;
++	/* Serializes shared WLAN/BT PDC register updates. */
++	struct mutex pdc_lock;
++	struct pwrseq_qcom_wcn_map *vreg_pdc_map;
++	size_t num_vreg_pdc_map;
++	struct pwrseq_qcom_wcn_map *pmu_vreg_map;
++	size_t num_pmu_vreg_map;
+ 	unsigned long last_gpio_enable_jf;
+ };
+ 
++#define PWRSEQ_QCOM_WCN_QMP_MSG_LEN	64
++
++static int
++pwrseq_qcom_wcn_parse_map(struct pwrseq_qcom_wcn_ctx *ctx,
++			  const char *property,
++			  struct pwrseq_qcom_wcn_map **map,
++			  size_t *num_map, unsigned int max_map)
++{
++	struct device_node *np = ctx->of_node;
++	const char *value;
++	char *entry;
++	char *sep;
++	int count;
++	int ret;
++	int i, j;
++
++	count = of_property_count_strings(np, property);
++	if (count < 1 || count > max_map)
++		return dev_err_probe(ctx->dev, count < 0 ? count : -EINVAL,
++				     "%s must contain from:to entries\n",
++				     property);
++
++	*num_map = count;
++	*map = devm_kcalloc(ctx->dev, *num_map, sizeof(**map), GFP_KERNEL);
++	if (!*map)
++		return -ENOMEM;
++
++	for (i = 0; i < *num_map; i++) {
++		ret = of_property_read_string_index(np, property, i, &value);
++		if (ret)
++			return ret;
++
++		entry = devm_kstrdup(ctx->dev, value, GFP_KERNEL);
++		if (!entry)
++			return -ENOMEM;
++
++		sep = strchr(entry, ':');
++		if (!sep || sep == entry || !sep[1] || strchr(sep + 1, ':'))
++			return dev_err_probe(ctx->dev, -EINVAL,
++					     "%s entry %s must be exactly from:to\n",
++					     property, value);
++
++		*sep = '\0';
++		(*map)[i].from = entry;
++		(*map)[i].to = sep + 1;
++
++		for (j = 0; j < i; j++) {
++			if (!strcmp((*map)[j].from, (*map)[i].from))
++				return dev_err_probe(ctx->dev, -EINVAL,
++						     "%s contains duplicate key %s\n",
++						     property, (*map)[i].from);
++		}
++	}
++
++	return 0;
++}
++
++static const char *
++pwrseq_qcom_wcn_map_find(const struct pwrseq_qcom_wcn_map *map,
++			 size_t num_map, const char *key)
++{
++	size_t i;
++
++	for (i = 0; i < num_map; i++) {
++		if (!strcmp(map[i].from, key))
++			return map[i].to;
++	}
++
++	return NULL;
++}
++
++static int pwrseq_qcom_wcn_validate_maps(struct pwrseq_qcom_wcn_ctx *ctx)
++{
++	char msg[PWRSEQ_QCOM_WCN_QMP_MSG_LEN];
++	const char *pdc;
++	int len;
++	size_t i;
++
++	for (i = 0; i < ctx->num_vreg_pdc_map; i++) {
++		pdc = ctx->vreg_pdc_map[i].to;
++		if (strcmp(pdc, "rf") && strcmp(pdc, "bb"))
++			return dev_err_probe(ctx->dev, -EINVAL,
++					     "Invalid PDC domain %s for rail %s\n",
++					     pdc, ctx->vreg_pdc_map[i].from);
++
++		len = snprintf(msg, sizeof(msg),
++			       "{class: wlan_pdc, ss: %s, res: %s.v, dwnval: %u}",
++			       pdc, ctx->vreg_pdc_map[i].from, U32_MAX);
++		if (len >= sizeof(msg))
++			return dev_err_probe(ctx->dev, -E2BIG,
++					     "PDC mapping for %s exceeds the AOSS message limit\n",
++					     ctx->vreg_pdc_map[i].from);
++	}
++
++	for (i = 0; i < ctx->num_pmu_vreg_map; i++) {
++		if (strnlen(ctx->pmu_vreg_map[i].from,
++			    PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN + 1) >
++		    PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN)
++			return dev_err_probe(ctx->dev, -E2BIG,
++					     "PMU pin name %s exceeds the QMI limit\n",
++					     ctx->pmu_vreg_map[i].from);
++
++		pdc = pwrseq_qcom_wcn_map_find(ctx->vreg_pdc_map,
++					       ctx->num_vreg_pdc_map,
++					       ctx->pmu_vreg_map[i].to);
++		if (!pdc)
++			return dev_err_probe(ctx->dev, -EINVAL,
++					     "PMU pin %s maps to unknown rail %s\n",
++					     ctx->pmu_vreg_map[i].from,
++					     ctx->pmu_vreg_map[i].to);
++	}
++
++	return 0;
++}
++
++static int
++pwrseq_qcom_wcn_qmp_send(struct pwrseq_qcom_wcn_ctx *ctx, const char *msg)
++{
++	int ret;
++
++	lockdep_assert_held(&ctx->pdc_lock);
++
++	dev_dbg(ctx->dev, "AOSS QMP tx: %s\n", msg);
++	ret = qmp_send(ctx->qmp, "%s", msg);
++	if (ret)
++		dev_err(ctx->dev, "AOSS QMP result=%d: %s\n", ret, msg);
++	else
++		dev_dbg(ctx->dev, "AOSS QMP result=0: %s\n", msg);
++
++	return ret;
++}
++
++static void pwrseq_qcom_wcn_qmp_put(void *data)
++{
++	struct pwrseq_qcom_wcn_ctx *ctx = data;
++
++	qmp_put(ctx->qmp);
++}
++
++static int pwrseq_qcom_wcn_pdc_init(struct pwrseq_qcom_wcn_ctx *ctx)
++{
++	struct device_node *np = ctx->of_node;
++	const char *msg;
++	int count;
++	int i, ret;
++
++	ctx->qmp = qmp_get(ctx->dev);
++	if (IS_ERR(ctx->qmp))
++		return dev_err_probe(ctx->dev, PTR_ERR(ctx->qmp),
++				     "Failed to acquire the AOSS QMP channel\n");
++
++	ret = devm_add_action_or_reset(ctx->dev, pwrseq_qcom_wcn_qmp_put, ctx);
++	if (ret)
++		return ret;
++
++	count = of_property_count_strings(np, "qcom,pdc-init-table");
++	if (count < 1 || count > 16)
++		return dev_err_probe(ctx->dev, -EINVAL,
++				     "Invalid WLAN PDC initialization table\n");
++
++	mutex_lock(&ctx->pdc_lock);
++	for (i = 0; i < count; i++) {
++		ret = of_property_read_string_index(np, "qcom,pdc-init-table",
++						    i, &msg);
++		if (ret)
++			break;
++
++		if (!str_has_prefix(msg, "{class: wlan_pdc,") ||
++		    strlen(msg) >= PWRSEQ_QCOM_WCN_QMP_MSG_LEN) {
++			ret = -EINVAL;
++			break;
++		}
++
++		ret = pwrseq_qcom_wcn_qmp_send(ctx, msg);
++		if (ret)
++			break;
++	}
++	mutex_unlock(&ctx->pdc_lock);
++	if (ret)
++		return ret;
++
++	dev_dbg(ctx->dev, "Configured WLAN PDC with %d AOSS messages\n", count);
++
++	return 0;
++}
++
+ static void pwrseq_qcom_wcn_ensure_gpio_delay(struct pwrseq_qcom_wcn_ctx *ctx)
+ {
+ 	unsigned long diff_jiffies;
+@@ -75,18 +291,127 @@ static const struct pwrseq_unit_data pwrseq_qcom_wcn_vddio_unit_data = {
+ 	.disable = pwrseq_qcom_wcn_vddio_disable,
+ };
+ 
++static int pwrseq_qcom_wcn_vregs_unvote(struct pwrseq_qcom_wcn_ctx *ctx,
++					size_t count)
++{
++	const struct pwrseq_qcom_wcn_vreg_cfg *cfg;
++	int first_err = 0;
++	int ret;
++
++	if (!ctx->pdata->vreg_cfgs)
++		return 0;
++
++	while (count--) {
++		cfg = &ctx->pdata->vreg_cfgs[count];
++
++		if (cfg->load_uA) {
++			ret = regulator_set_load(ctx->regs[count].consumer, 0);
++			if (ret < 0 && !first_err)
++				first_err = ret;
++		}
++
++		if (cfg->min_uV) {
++			ret = regulator_set_voltage(ctx->regs[count].consumer, 0,
++						    cfg->max_uV);
++			if (ret && !first_err)
++				first_err = ret;
++		}
++	}
++
++	return first_err;
++}
++
++static int pwrseq_qcom_wcn_vregs_configure(struct pwrseq_qcom_wcn_ctx *ctx)
++{
++	const struct pwrseq_qcom_wcn_vreg_cfg *cfg;
++	int voltage;
++	int ret;
++	int i;
++
++	if (!ctx->pdata->vreg_cfgs)
++		return 0;
++
++	for (i = 0; i < ctx->pdata->num_vregs; i++) {
++		cfg = &ctx->pdata->vreg_cfgs[i];
++
++		if (cfg->min_uV) {
++			ret = regulator_set_voltage(ctx->regs[i].consumer,
++						    cfg->min_uV, cfg->max_uV);
++			if (ret) {
++				dev_err(ctx->dev,
++					"Failed to set %s voltage to %u-%u uV: %d\n",
++					ctx->regs[i].supply, cfg->min_uV,
++					cfg->max_uV, ret);
++				goto err_unvote;
++			}
++		}
++
++		if (cfg->load_uA) {
++			ret = regulator_set_load(ctx->regs[i].consumer,
++						 cfg->load_uA);
++			if (ret < 0) {
++				dev_err(ctx->dev,
++					"Failed to set %s load to %u uA: %d\n",
++					ctx->regs[i].supply, cfg->load_uA, ret);
++				goto err_unvote;
++			}
++		}
++
++		voltage = regulator_get_voltage(ctx->regs[i].consumer);
++		dev_dbg(ctx->dev,
++			"Voted %s voltage=%d uV range=%u-%u uV load=%u uA\n",
++			 ctx->regs[i].supply, voltage, cfg->min_uV,
++			 cfg->max_uV, cfg->load_uA);
++	}
++
++	return 0;
++
++err_unvote:
++	pwrseq_qcom_wcn_vregs_unvote(ctx, i + 1);
++	return ret;
++}
++
+ static int pwrseq_qcom_wcn_vregs_enable(struct pwrseq_device *pwrseq)
+ {
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
++	int ret;
++	int i;
++
++	ret = pwrseq_qcom_wcn_vregs_configure(ctx);
++	if (ret)
++		return ret;
++
++	ret = regulator_bulk_enable(ctx->pdata->num_vregs, ctx->regs);
++	if (ret) {
++		pwrseq_qcom_wcn_vregs_unvote(ctx, ctx->pdata->num_vregs);
++		return ret;
++	}
+ 
+-	return regulator_bulk_enable(ctx->pdata->num_vregs, ctx->regs);
++	if (ctx->pdata->vreg_cfgs) {
++		for (i = 0; i < ctx->pdata->num_vregs; i++)
++			dev_dbg(ctx->dev, "Enabled %s at %d uV\n",
++				ctx->regs[i].supply,
++				 regulator_get_voltage(ctx->regs[i].consumer));
++	}
++
++	return 0;
+ }
+ 
+ static int pwrseq_qcom_wcn_vregs_disable(struct pwrseq_device *pwrseq)
+ {
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
++	int ret;
++
++	ret = regulator_bulk_disable(ctx->pdata->num_vregs, ctx->regs);
++	if (ret)
++		return ret;
+ 
+-	return regulator_bulk_disable(ctx->pdata->num_vregs, ctx->regs);
++	/* A failed unvote must not make pwrseq think the rails are still on. */
++	ret = pwrseq_qcom_wcn_vregs_unvote(ctx, ctx->pdata->num_vregs);
++	if (ret)
++		dev_warn(ctx->dev, "Failed to release WCN supply votes: %d\n", ret);
++
++	return 0;
+ }
+ 
+ static const struct pwrseq_unit_data pwrseq_qcom_wcn_vregs_unit_data = {
+@@ -166,9 +491,50 @@ static const struct pwrseq_unit_data *pwrseq_qcom_wcn6855_unit_deps[] = {
+ static int pwrseq_qcom_wcn_bt_enable(struct pwrseq_device *pwrseq)
+ {
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
++	int wlan_state;
++
++	/*
++	 * Some WCN platforms require a fresh reset interval after the shared
++	 * regulators have been voted.  This callback runs after its regulator
++	 * dependencies, so hold BT_EN low here rather than relying on the value
++	 * selected when the GPIO was first acquired at probe time.
++	 */
++	if (ctx->pdata->bt_reset_delay_ms) {
++		gpiod_set_value_cansleep(ctx->bt_gpio, 0);
++		dev_dbg(ctx->dev,
++			"Holding BT_EN low for %u ms after regulator enable\n",
++			 ctx->pdata->bt_reset_delay_ms);
++		msleep(ctx->pdata->bt_reset_delay_ms);
++	}
++
++	/*
++	 * When WLAN_EN is low, allow the shared AON output to fully discharge
++	 * before releasing BT_EN.  WLAN may already be owned by another consumer,
++	 * so observe its current level without changing it.
++	 */
++	if (ctx->pdata->bt_wlan_off_delay_ms && ctx->wlan_gpio) {
++		wlan_state = gpiod_get_value_cansleep(ctx->wlan_gpio);
++		if (wlan_state < 0) {
++			dev_warn(ctx->dev,
++				 "Failed to read WLAN_EN before BT_EN release: %d\n",
++				 wlan_state);
++		} else if (!wlan_state) {
++			dev_dbg(ctx->dev,
++				"Observed WLAN_EN=0 before BT_EN release\n");
++			dev_dbg(ctx->dev,
++				"Waiting %u ms for WLAN-off AON discharge\n",
++				 ctx->pdata->bt_wlan_off_delay_ms);
++			msleep(ctx->pdata->bt_wlan_off_delay_ms);
++		} else {
++			dev_dbg(ctx->dev,
++				"Observed WLAN_EN=1 before BT_EN release\n");
++		}
++	}
+ 
+ 	pwrseq_qcom_wcn_ensure_gpio_delay(ctx);
+ 	gpiod_set_value_cansleep(ctx->bt_gpio, 1);
++	if (ctx->pdata->bt_reset_delay_ms)
++		dev_dbg(ctx->dev, "Released BT_EN after reset sequence\n");
+ 	ctx->last_gpio_enable_jf = jiffies;
+ 
+ 	return 0;
+@@ -179,6 +545,12 @@ static int pwrseq_qcom_wcn_bt_disable(struct pwrseq_device *pwrseq)
+ 	struct pwrseq_qcom_wcn_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
+ 
+ 	gpiod_set_value_cansleep(ctx->bt_gpio, 0);
++	if (ctx->pdata->bt_power_off_delay_ms) {
++		dev_dbg(ctx->dev,
++			"Holding BT_EN low for %u ms before regulator disable\n",
++			 ctx->pdata->bt_power_off_delay_ms);
++		msleep(ctx->pdata->bt_power_off_delay_ms);
++	}
+ 
+ 	return 0;
+ }
+@@ -431,6 +803,45 @@ static const struct pwrseq_qcom_wcn_pdata pwrseq_wcn7850_of_data = {
+ 	.targets = pwrseq_qcom_wcn_targets,
+ };
+ 
++/*
++ * Lenovo's downstream Peach CNSS node votes these exact external PMIC
++ * ranges before WLAN_EN.  Merely enabling the variable RPMh regulators leaves
++ * S4D/S5F/S7I at their lowest constraints (500/500/1224 mV), which is below
++ * the WCN7861 AON, digital and RFA requirements.  These votes are independent
++ * of the firmware's stock-compatible, non-fatal TME result.
++ */
++static const struct pwrseq_qcom_wcn_vreg_cfg pwrseq_wcn7861_vreg_cfgs[] = {
++	/* vdd (same S5F rail as vdddig) */
++	{ 876000, 1000000, 0 },
++	/* vddio */
++	{ 1800000, 1800000, 30000 },
++	/* vddio1p2 */
++	{ 1200000, 1200000, 30000 },
++	/* vddaon (S4D) */
++	{ 876000, 1036000, 0 },
++	/* vdddig (S5F) */
++	{ 876000, 1000000, 0 },
++	/* vddrfa1p2 (S7I) */
++	{ 1312000, 1340000, 0 },
++	/* vddrfa1p8 (S3G) */
++	{ 1860000, 2000000, 0 },
++};
++
++static_assert(ARRAY_SIZE(pwrseq_wcn7861_vreg_cfgs) ==
++	      ARRAY_SIZE(pwrseq_wcn7850_vregs));
++
++static const struct pwrseq_qcom_wcn_pdata pwrseq_wcn7861_of_data = {
++	.vregs = pwrseq_wcn7850_vregs,
++	.vreg_cfgs = pwrseq_wcn7861_vreg_cfgs,
++	.num_vregs = ARRAY_SIZE(pwrseq_wcn7850_vregs),
++	/* Match the Peach btpower reset/AON sequence around BT_EN. */
++	.bt_reset_delay_ms = 50,
++	.bt_wlan_off_delay_ms = 100,
++	.bt_power_off_delay_ms = 100,
++	.pwup_delay_ms = 50,
++	.targets = pwrseq_qcom_wcn_targets,
++};
++
+ static int pwrseq_qcom_wcn_match_regulator(struct pwrseq_device *pwrseq,
+ 					   struct device *dev,
+ 					   const char *name)
+@@ -484,6 +895,265 @@ static int pwrseq_qcom_wcn3990_match(struct pwrseq_device *pwrseq,
+ 	return pwrseq_qcom_wcn_match_regulator(pwrseq, dev, "vdd-1.8-xo-supply");
+ }
+ 
++struct pwrseq_qcom_wcn_pdc_vote {
++	u32 wake_volt;
++	u32 sleep_volt;
++	bool wake_valid;
++	bool sleep_valid;
++};
++
++static struct platform_driver pwrseq_qcom_wcn_driver;
++
++static int pwrseq_qcom_wcn_adjust_voltage(u32 voltage, u32 ir_drop,
++					  u32 *adjusted)
++{
++	u32 rounded;
++
++	if (check_add_overflow(voltage, 3U, &rounded))
++		return -ERANGE;
++
++	rounded &= ~3U;
++	if (rounded < 16U)
++		return -ERANGE;
++
++	if (check_add_overflow(rounded - 16U, ir_drop, adjusted))
++		return -ERANGE;
++
++	return 0;
++}
++
++static int
++pwrseq_qcom_wcn_vote_index(struct pwrseq_qcom_wcn_ctx *ctx, const char *rail)
++{
++	size_t i;
++
++	for (i = 0; i < ctx->num_vreg_pdc_map; i++) {
++		if (!strcmp(ctx->vreg_pdc_map[i].from, rail))
++			return i;
++	}
++
++	return -ENOENT;
++}
++
++static int
++pwrseq_qcom_wcn_send_voltage(struct pwrseq_qcom_wcn_ctx *ctx,
++			     const char *rail, const char *pdc,
++			     const char *sequence, u32 voltage)
++{
++	char msg[PWRSEQ_QCOM_WCN_QMP_MSG_LEN];
++	int len;
++
++	len = snprintf(msg, sizeof(msg),
++		       "{class: wlan_pdc, ss: %s, res: %s.v, %s: %u}",
++		       pdc, rail, sequence, voltage);
++	if (len >= sizeof(msg))
++		return -E2BIG;
++
++	return pwrseq_qcom_wcn_qmp_send(ctx, msg);
++}
++
++static int
++pwrseq_qcom_wcn_apply_ol_cpr(struct pwrseq_qcom_wcn_ctx *ctx,
++			     const struct pwrseq_qcom_wcn_pmu_param *params,
++			     size_t num_params)
++{
++	struct pwrseq_qcom_wcn_pdc_vote *votes;
++	char pin[PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN + 1];
++	const char *rail;
++	const char *pdc;
++	u32 wake_volt;
++	u32 sleep_volt;
++	size_t valid = 0;
++	size_t mapped = 0;
++	size_t unknown = 0;
++	int index;
++	int ret;
++	size_t i;
++
++	votes = kcalloc(ctx->num_vreg_pdc_map, sizeof(*votes), GFP_KERNEL);
++	if (!votes)
++		return -ENOMEM;
++
++	for (i = 0; i < num_params; i++) {
++		memcpy(pin, params[i].pin_name,
++		       PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN);
++		pin[PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN] = '\0';
++
++		if (!pin[0]) {
++			dev_err(ctx->dev, "OL-CPR[%zu] has an empty PMU pin name\n", i);
++			ret = -EINVAL;
++			goto out_free;
++		}
++
++		if (!params[i].wake_volt_valid &&
++		    !params[i].sleep_volt_valid) {
++			dev_dbg(ctx->dev,
++				"OL-CPR[%zu] pin=%s has no valid voltage\n",
++				 i, pin);
++			continue;
++		}
++		valid++;
++
++		rail = pwrseq_qcom_wcn_map_find(ctx->pmu_vreg_map,
++						ctx->num_pmu_vreg_map, pin);
++		if (!rail) {
++			dev_warn(ctx->dev,
++				 "OL-CPR[%zu] pin=%s has no platform mapping (wake_valid=%u wake=%u sleep_valid=%u sleep=%u)\n",
++				 i, pin, params[i].wake_volt_valid,
++				 params[i].wake_volt, params[i].sleep_volt_valid,
++				 params[i].sleep_volt);
++			unknown++;
++			continue;
++		}
++
++		index = pwrseq_qcom_wcn_vote_index(ctx, rail);
++		if (index < 0) {
++			ret = index;
++			goto out_free;
++		}
++
++		pdc = ctx->vreg_pdc_map[index].to;
++		wake_volt = 0;
++		sleep_volt = 0;
++
++		if (params[i].wake_volt_valid) {
++			ret = pwrseq_qcom_wcn_adjust_voltage(params[i].wake_volt,
++							     30U, &wake_volt);
++			if (ret) {
++				dev_err(ctx->dev,
++					"OL-CPR[%zu] invalid wake voltage %u for %s: %d\n",
++					i, params[i].wake_volt, pin, ret);
++				goto out_free;
++			}
++
++			votes[index].wake_volt = max(votes[index].wake_volt,
++						     wake_volt);
++			votes[index].wake_valid = true;
++		}
++
++		if (params[i].sleep_volt_valid) {
++			ret = pwrseq_qcom_wcn_adjust_voltage(params[i].sleep_volt,
++							     10U, &sleep_volt);
++			if (ret) {
++				dev_err(ctx->dev,
++					"OL-CPR[%zu] invalid sleep voltage %u for %s: %d\n",
++					i, params[i].sleep_volt, pin, ret);
++				goto out_free;
++			}
++
++			votes[index].sleep_volt = max(votes[index].sleep_volt,
++						      sleep_volt);
++			votes[index].sleep_valid = true;
++		}
++
++		dev_dbg(ctx->dev,
++			"OL-CPR[%zu] pin=%s rail=%s ss=%s wake_valid=%u wake=%u upval=%u sleep_valid=%u sleep=%u dwnval=%u\n",
++			 i, pin, rail, pdc, params[i].wake_volt_valid,
++			 params[i].wake_volt, wake_volt,
++			 params[i].sleep_volt_valid, params[i].sleep_volt,
++			 sleep_volt);
++		mapped++;
++	}
++
++	if (!valid) {
++		dev_dbg(ctx->dev, "OL-CPR contains no requested voltage votes\n");
++		ret = 0;
++		goto out_free;
++	}
++
++	if (!mapped) {
++		ret = -ENODATA;
++		goto out_free;
++	}
++
++	for (i = 0; i < ctx->num_vreg_pdc_map; i++) {
++		rail = ctx->vreg_pdc_map[i].from;
++		pdc = ctx->vreg_pdc_map[i].to;
++
++		dev_dbg(ctx->dev,
++			"OL-CPR aggregate rail=%s ss=%s up_valid=%u upval=%u down_valid=%u dwnval=%u\n",
++			 rail, pdc, votes[i].wake_valid, votes[i].wake_volt,
++			 votes[i].sleep_valid, votes[i].sleep_volt);
++
++		if (votes[i].wake_valid && votes[i].wake_volt) {
++			ret = pwrseq_qcom_wcn_send_voltage(ctx, rail, pdc,
++							   "upval",
++							    votes[i].wake_volt);
++			if (ret)
++				goto out_free;
++		}
++
++		if (votes[i].sleep_valid && votes[i].sleep_volt) {
++			ret = pwrseq_qcom_wcn_send_voltage(ctx, rail, pdc,
++							   "dwnval",
++							    votes[i].sleep_volt);
++			if (ret)
++				goto out_free;
++		}
++	}
++
++	dev_dbg(ctx->dev,
++		"Applied OL-CPR votes from %zu mapped PMU entries (%zu unmapped)\n",
++		 mapped, unknown);
++	ret = 0;
++
++out_free:
++	kfree(votes);
++	return ret;
++}
++
++int pwrseq_qcom_wcn_set_ol_cpr(struct device *consumer,
++			       const struct pwrseq_qcom_wcn_pmu_param *params,
++			       size_t num_params)
++{
++	struct pwrseq_qcom_wcn_ctx *ctx;
++	struct pwrseq_desc *desc;
++	struct device *provider;
++	struct platform_device *pdev;
++	int ret;
++
++	if (!consumer || !params || !num_params ||
++	    num_params > PWRSEQ_QCOM_WCN_PMU_MAX_PARAMS)
++		return -EINVAL;
++
++	desc = pwrseq_get(consumer, "wlan");
++	if (IS_ERR(desc))
++		return PTR_ERR(desc);
++
++	provider = pwrseq_to_device(desc);
++	/* The descriptor pins the sequencer but not its parent's devres. */
++	pdev = of_find_device_by_node(provider->of_node);
++	if (!pdev) {
++		ret = -ENODEV;
++		goto out_put;
++	}
++
++	device_lock(&pdev->dev);
++	if (provider->parent != &pdev->dev || !device_is_registered(provider) ||
++	    pdev->dev.driver != &pwrseq_qcom_wcn_driver.driver) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
++	ctx = dev_get_drvdata(provider);
++	if (!ctx || ctx->pdata != &pwrseq_wcn7861_of_data || !ctx->qmp) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
++	mutex_lock(&ctx->pdc_lock);
++	ret = pwrseq_qcom_wcn_apply_ol_cpr(ctx, params, num_params);
++	mutex_unlock(&ctx->pdc_lock);
++
++out_unlock:
++	device_unlock(&pdev->dev);
++	put_device(&pdev->dev);
++out_put:
++	pwrseq_put(desc);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(pwrseq_qcom_wcn_set_ol_cpr);
++
+ static int pwrseq_qcom_wcn_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -495,7 +1165,9 @@ static int pwrseq_qcom_wcn_probe(struct platform_device *pdev)
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
++	ctx->dev = dev;
+ 	ctx->of_node = dev->of_node;
++	mutex_init(&ctx->pdc_lock);
+ 
+ 	ctx->pdata = device_get_match_data(dev);
+ 	if (!ctx->pdata)
+@@ -542,6 +1214,32 @@ static int pwrseq_qcom_wcn_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(ctx->clk),
+ 				     "Failed to get the reference clock\n");
+ 
++	if (ctx->pdata == &pwrseq_wcn7861_of_data) {
++		if (!ctx->bt_gpio || !ctx->wlan_gpio)
++			return dev_err_probe(dev, -EINVAL, "Missing WCN7861 enable GPIOs\n");
++
++		ret = pwrseq_qcom_wcn_parse_map(ctx, "qcom,vreg-pdc-map",
++					       &ctx->vreg_pdc_map,
++					       &ctx->num_vreg_pdc_map, 16);
++		if (ret)
++			return ret;
++
++		ret = pwrseq_qcom_wcn_parse_map(ctx, "qcom,pmu-vreg-map",
++					       &ctx->pmu_vreg_map,
++					       &ctx->num_pmu_vreg_map, 32);
++		if (ret)
++			return ret;
++
++		ret = pwrseq_qcom_wcn_validate_maps(ctx);
++		if (ret)
++			return ret;
++
++		/* Program PDC before publishing either power target. */
++		ret = pwrseq_qcom_wcn_pdc_init(ctx);
++		if (ret)
++			return ret;
++	}
++
+ 	memset(&config, 0, sizeof(config));
+ 
+ 	config.parent = dev;
+@@ -591,6 +1289,10 @@ static const struct of_device_id pwrseq_qcom_wcn_of_match[] = {
+ 		.compatible = "qcom,wcn7850-pmu",
+ 		.data = &pwrseq_wcn7850_of_data,
+ 	},
++	{
++		.compatible = "qcom,wcn7861-pmu",
++		.data = &pwrseq_wcn7861_of_data,
++	},
+ 	{
+ 		.compatible = "qcom,wcn6750-pmu",
+ 		.data = &pwrseq_wcn6750_of_data,
+diff --git a/include/linux/pwrseq/qcom_wcn.h b/include/linux/pwrseq/qcom_wcn.h
+new file mode 100644
+index 000000000..c3795d70e
+--- /dev/null
++++ b/include/linux/pwrseq/qcom_wcn.h
+@@ -0,0 +1,36 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __POWER_SEQUENCING_QCOM_WCN_H__
++#define __POWER_SEQUENCING_QCOM_WCN_H__
++
++#include <linux/errno.h>
++#include <linux/kconfig.h>
++#include <linux/types.h>
++
++struct device;
++
++#define PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN	32
++#define PWRSEQ_QCOM_WCN_PMU_MAX_PARAMS		16
++
++struct pwrseq_qcom_wcn_pmu_param {
++	u8 pin_name[PWRSEQ_QCOM_WCN_PMU_PIN_NAME_LEN];
++	u32 wake_volt_valid;
++	u32 wake_volt;
++	u32 sleep_volt_valid;
++	u32 sleep_volt;
++};
++
++#if IS_REACHABLE(CONFIG_POWER_SEQUENCING_QCOM_WCN)
++int pwrseq_qcom_wcn_set_ol_cpr(struct device *consumer,
++			       const struct pwrseq_qcom_wcn_pmu_param *params,
++			       size_t num_params);
++#else
++static inline int
++pwrseq_qcom_wcn_set_ol_cpr(struct device *consumer,
++			   const struct pwrseq_qcom_wcn_pmu_param *params,
++			   size_t num_params)
++{
++	return -EOPNOTSUPP;
++}
++#endif
++
++#endif /* __POWER_SEQUENCING_QCOM_WCN_H__ */

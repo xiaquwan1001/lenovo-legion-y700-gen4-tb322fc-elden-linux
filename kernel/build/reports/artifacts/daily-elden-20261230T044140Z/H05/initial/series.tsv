@@ -1,0 +1,9 @@
+order	path	sha256
+1	kernel/usb/patches/daily-elden-20261230T044140Z/H05/0001-dual-role-ucsi.patch	fb6c0b443d14151167bdc45f44263ad8ba79db583366914c21ec589c2867d2dd
+2	kernel/usb/patches/daily-elden-20261230T044140Z/H05/0002-ptn3222.patch	034fc2d3df8474fd0eb61a054b74c0709e1da29396c3d2d63c7f5c0951dd1c5c
+3	kernel/power/patches/daily-elden-20261230T044140Z/H05/0003-sm8750-battmgr.patch	d93319269e6549a4bbd9a8380de2d978f1fa8ce5e08bf85fb475c5de6f7e6bc0
+4	kernel/interconnect/patches/daily-elden-20261230T044140Z/H05/0004-sm8750-preserve-smmu.patch	f8210e475c7e9e2f89906429fad55c54bb7b938a617d169eea989e9a22e35f7d
+5	kernel/thermal/patches/daily-elden-20261230T044140Z/H05/0005-qcom-flash-limits.patch	bacb2720e1c87202751e5a7b39acc37b70124205dc7e9595e10e7e7cc7964ede
+6	kernel/display/patches/daily-elden-20261230T044140Z/H05/0006-backlight-and-clock-phy-bindings.patch	d67cdb5fb4da9a9bfb44668017641d8db29dc4062177f926fbb02d606ea0bbf6
+7	kernel/general/patches/daily-elden-20261230T044140Z/H05/0007-coresight-aliases.patch	036724f06d71af54869da0cd6902a2d04594c75e3be035b5b6c2d399bcbfe8bd
+8	kernel/power/patches/daily-elden-20261230T044140Z/H05/0008-elden-psci-bootloader.patch	a3d3f2c8d94f35f71504db71db1fd664e21ed80513332a2fd15df5d5c77c6044

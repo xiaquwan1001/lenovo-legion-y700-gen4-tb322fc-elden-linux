@@ -1,0 +1,6 @@
+series	path	decision	anchor	reason
+PON	drivers/input/misc/pm8941-pwrkey.c	移植	H07:pm8941_pon_reason_cache:369-405; pm8941_pon_reason_show:412-430; pm8941_pwrkey_probe:545-551,643-645; pm8941_pwrkey_remove:657-659	保留 vk212 的 GEN3 7 个原因寄存器及 RT_STS 快照、首错、两行日志及只读缓存；只对 lenovo,elden + pmk8350-pon + subtype 0x09 消费，避免旧补丁对无关平台读清。调试文件按成功探测的子设备计数，失败探测不持有，最后解绑才删除；与 reboot-mode 写路径分离。
+PSTORE_BLK	fs/pstore/blk.c	用上游	BASE:__best_effort_init:285-315; psblk_generic_blk_write:193-200; fs/pstore/platform.c:pstore_dump:297-374; fs/pstore/zone.c:221-223,257-259,813-820,876-889	保留普通 read/write 和模块参数；不重装旧 generic 写兼作 panic_write 的指针。panic 路径关中断返回 -EBUSY，普通同步 I/O 不满足 panic API；zone 的缓冲返回值和注册字符串不证明落盘。注册少 ,panic_write，风险交父会话，不作豁免。
+V3	fs/pstore/ram.c	已替代	BASE:ramoops_overlaps_initrd:497-520; ramoops_probe:824-845,875-880	BASE 原生含本地 v3，整段页交集提前 -ENODEV；有地址和分区算术检查。非 v2 的逐区跳过，不重放。
+V3	include/linux/initrd.h	已替代	BASE:initrd_phys_range:26-33	BASE v3 一份声明，未启用 BLK_DEV_INITRD 时内联返回 false；此头本身与 v2 共享接口，版本由完整三文件差量核实，不单看头文件。
+V3	init/initramfs.c	已替代	BASE:initrd_phys_range_locked:593-621; initrd_phys_range:624-637; do_populate_rootfs:807-852	BASE v3 一份 GPL 导出，锁内覆盖到 initrd_mem_end 并按页保存，解包前取样且不随 initrd 清零而失效；无 v2 的仅活跃字节区间实现。

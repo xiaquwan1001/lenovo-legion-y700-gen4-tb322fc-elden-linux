@@ -59,10 +59,17 @@ if [ -f "$SMAP" ]; then
 	# patches/local/b5-resoc-20261027）。只认旧名会把重构后的好内核判成死内核。
 	# 语义与旧版一致：普通符号仍是**子串**匹配（gcc_sm8750 实际符号是 gcc_sm8750_probe）；
 	# 只有 DSI 那一条是「或」，用 ERE 且两侧锁到空白，避免误命中更长的名字。
-	for s in gcc_sm8750 "msm_dsi_host_bonded_cmd_trigger|msm_dsi_host_bonded_cmd_xfer|dsi_bonded_cmd_trigger" qcom_rpmh; do
+	# 与 build-kernel.sh 的 guard_symbols() 同口径：pristine 上游树没有 B5 重构名，
+	# 但有上游 DSI 锚点（msm_dsi_host_init / msm_dsi_modeset_init / ...）。
+	DSI_B5='msm_dsi_host_bonded_cmd_trigger|msm_dsi_host_bonded_cmd_xfer|dsi_bonded_cmd_trigger'
+	DSI_UP='msm_dsi_host_init|msm_dsi_host_modeset_init|msm_dsi_modeset_init|msm_dsi_host_cmd_xfer_commit|dsi_dev_probe'
+	for s in gcc_sm8750 qcom_rpmh; do
 		grep -qF "$s" "$SMAP" || grep -qE "[[:space:]]($s)\$" "$SMAP" \
 			|| die "System.map 缺符号 '$s' → 无 QCOM 驱动的死内核（#162）"
 	done
+	if ! grep -qE "[[:space:]]($DSI_B5|$DSI_UP)\$" "$SMAP"; then
+		die "System.map 缺 DSI 锚点（B5: $DSI_B5；上游: $DSI_UP）→ 无 QCOM 驱动的死内核（#162）"
+	fi
 else
 	die "System.map 不存在 → 先跑 kernel/build/scripts/build-kernel.sh"
 fi

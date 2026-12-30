@@ -1,0 +1,8 @@
+2026-12-30T08:38:15.577298+00:00 vk215 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+O_DIRECT 5/5; unpack cmp 3/3; cmdline exact; IKCONFIG byte equal 186/186; ABI 27/27; DT 152/152
+a830id rc 1 1 exact failure strings reproduced c7f6272997af1f13c3bdde39970728c1c5fa617e6d73d91b79be74001ad1712e
+nozap rc 1 1 exact failure strings reproduced 4a5cd2ef5fcb19dcec1bb63a5fdacb95a37680b3530ba6fbc527b6931b53769e
+notouch rc 1 1 exact failure strings reproduced 53959badd930207856771fe13c8f7c9c152553915a548415b0586c9c7c8d627a
+vk214-control rc 1 9 exact failure strings reproduced 76168b18d39b34eae3a8bfcbf255c971ecbe0059c0665b43fba410d1a6e4cf70
+vk215-control rc 0 0 exact failure strings reproduced c0ed1c0d35cfe6d961f9093ca79bb1aefe2cc565b996365bdbbc28464c2bc8ed
+tar order unchanged; every modinfo matches ELF; unique 1522 with dependencies 614 edges 1033 distinct dependencies 277 missing=0 cycles=0 required=10/10

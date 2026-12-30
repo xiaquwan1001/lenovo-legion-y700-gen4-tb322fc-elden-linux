@@ -1,0 +1,243 @@
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index d439e2ba3ae0ab88199cdb9272a7f8b3a649d5a0..646e1e5a2fe602d95aba0dd80c1913d3f262ae20 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -301,6 +301,7 @@ EXPORT_SYMBOL_GPL(audioreach_alloc_cmd_pkt);
+ 
+ void *audioreach_alloc_apm_cmd_pkt(int pkt_size, uint32_t opcode, uint32_t token)
+ {
++	/* q6apm_send_cmd_sync() sets the actual client port for this service. */
+ 	return __audioreach_alloc_pkt(pkt_size, opcode, token, GPR_APM_MODULE_IID,
+ 				       APM_MODULE_INSTANCE_ID, true);
+ }
+diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
+index 3d667d7c612e261bca2bb4c051ab90774451f076..4a94329aa7f064d087c666747ba48ad64a417d6d 100644
+--- a/sound/soc/qcom/qdsp6/q6apm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
+@@ -202,7 +202,6 @@ static void q6apm_dai_reserved_mem_release(void *data)
+ static const struct snd_pcm_hardware q6apm_dai_hardware_capture = {
+ 	.info =                 (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_BLOCK_TRANSFER |
+ 				 SNDRV_PCM_INFO_MMAP_VALID | SNDRV_PCM_INFO_INTERLEAVED |
+-				 SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME |
+ 				 SNDRV_PCM_INFO_NO_REWINDS | SNDRV_PCM_INFO_SYNC_APPLPTR |
+ 				 SNDRV_PCM_INFO_BATCH),
+ 	.formats =              (SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE),
+@@ -222,7 +221,6 @@ static const struct snd_pcm_hardware q6apm_dai_hardware_capture = {
+ static const struct snd_pcm_hardware q6apm_dai_hardware_playback = {
+ 	.info =                 (SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_BLOCK_TRANSFER |
+ 				 SNDRV_PCM_INFO_MMAP_VALID | SNDRV_PCM_INFO_INTERLEAVED |
+-				 SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME |
+ 				 SNDRV_PCM_INFO_NO_REWINDS | SNDRV_PCM_INFO_SYNC_APPLPTR |
+ 				 SNDRV_PCM_INFO_BATCH),
+ 	.formats =              (SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S24_LE),
+@@ -525,7 +523,7 @@ static int q6apm_dai_queue_playback(struct snd_pcm_substream *substream)
+ 			      (snd_pcm_sframes_t)runtime->periods -
+ 			      (snd_pcm_sframes_t)prtd->in_flight);
+ 	for (i = 0; i < avail_periods; i++) {
+-		ret = q6apm_write_async(prtd->graph, prtd->pcm_count, 0, 0, NO_TIMESTAMP);
++		ret = q6apm_write_async(prtd->graph, prtd->pcm_count, 0, 0, 0);
+ 		if (ret < 0) {
+ 			dev_err(prtd->dev, "Error queuing playback buffer %d\n", ret);
+ 			/*
+@@ -1090,7 +1088,7 @@ static int q6apm_dai_compr_trigger(struct snd_soc_component *component,
+ 	case SNDRV_PCM_TRIGGER_START:
+ 	case SNDRV_PCM_TRIGGER_RESUME:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+-		ret = q6apm_write_async(prtd->graph, prtd->pcm_count, 0, 0, NO_TIMESTAMP);
++		ret = q6apm_write_async(prtd->graph, prtd->pcm_count, 0, 0, 0);
+ 		break;
+ 	case SNDRV_PCM_TRIGGER_STOP:
+ 		break;
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index bf95796aa5ee101a696fe0ab81bf026e99a04602..56f9a4c60ed980938bb89f04acf90abe9d200d7e 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -6,6 +6,7 @@
+ #include <linux/jiffies.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/of_platform.h>
+ #include <linux/sched.h>
+@@ -27,6 +28,8 @@ struct apm_graph_mgmt_cmd {
+ 
+ #define APM_GRAPH_MGMT_PSIZE(p, n) ALIGN(struct_size(p, sub_graph_id_list, n), 8)
+ 
++/* Serialize the PRM readiness query with removal of the APM service. */
++static DEFINE_MUTEX(g_apm_lock);
+ static struct q6apm *g_apm;
+ 
+ int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+@@ -34,6 +37,8 @@ int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+ {
+ 	gpr_device_t *gdev = apm->gdev;
+ 
++	/* Replies are routed to the local service, not the remote APM IID. */
++	pkt->hdr.src_port = gdev->svc.id;
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
+ 
+ 	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
+@@ -44,14 +49,14 @@ static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, ui
+ {
+ 	struct audioreach_graph_info *info;
+ 	struct audioreach_graph *graph;
+-	int id;
++	int ret;
+ 
+-	mutex_lock(&apm->lock);
++	/* Do not let a second user see a graph until GRAPH_OPEN succeeds. */
++	guard(mutex)(&apm->graph_lock);
+ 	graph = idr_find(&apm->graph_idr, graph_id);
+-	mutex_unlock(&apm->lock);
+-
+ 	if (graph) {
+-		kref_get(&graph->refcount);
++		if (!kref_get_unless_zero(&graph->refcount))
++			return ERR_PTR(-EBUSY);
+ 		return graph;
+ 	}
+ 
+@@ -76,22 +81,25 @@ static struct audioreach_graph *q6apm_get_audioreach_graph(struct q6apm *apm, ui
+ 		return ERR_CAST(err);
+ 	}
+ 
+-	mutex_lock(&apm->lock);
+-	id = idr_alloc(&apm->graph_idr, graph, graph_id, graph_id + 1, GFP_KERNEL);
+-	if (id < 0) {
++	ret = idr_alloc(&apm->graph_idr, graph, graph_id, graph_id + 1, GFP_KERNEL);
++	if (ret < 0) {
+ 		dev_err(apm->dev, "Unable to allocate graph id (%d)\n", graph_id);
+-		kfree(graph->graph);
+-		kfree(graph);
+-		mutex_unlock(&apm->lock);
+-		return ERR_PTR(id);
++		goto free_graph;
+ 	}
+-	mutex_unlock(&apm->lock);
+ 
+ 	kref_init(&graph->refcount);
+-
+-	q6apm_send_cmd_sync(apm, graph->graph, 0);
++	ret = q6apm_send_cmd_sync(apm, graph->graph, 0);
++	if (ret < 0) {
++		idr_remove(&apm->graph_idr, graph_id);
++		goto free_graph;
++	}
+ 
+ 	return graph;
++
++free_graph:
++	kfree(graph->graph);
++	kfree(graph);
++	return ERR_PTR(ret);
+ }
+ 
+ static int audioreach_graph_mgmt_cmd(struct audioreach_graph *graph, uint32_t opcode)
+@@ -133,9 +141,9 @@ static void q6apm_put_audioreach_graph(struct kref *ref)
+ 
+ 	audioreach_graph_mgmt_cmd(graph, APM_CMD_GRAPH_CLOSE);
+ 
+-	mutex_lock(&apm->lock);
+-	graph = idr_remove(&apm->graph_idr, graph->id);
+-	mutex_unlock(&apm->lock);
++	mutex_lock(&apm->graph_lock);
++	idr_remove(&apm->graph_idr, graph->id);
++	mutex_unlock(&apm->graph_lock);
+ 
+ 	kfree(graph->graph);
+ 	kfree(graph);
+@@ -144,22 +152,24 @@ static void q6apm_put_audioreach_graph(struct kref *ref)
+ 
+ static int q6apm_get_apm_state(struct q6apm *apm)
+ {
++	int ret;
++
+ 	struct gpr_pkt *pkt __free(kfree) = audioreach_alloc_apm_cmd_pkt(0,
+ 								APM_CMD_GET_SPF_STATE, 0);
+ 	if (IS_ERR(pkt))
+ 		return PTR_ERR(pkt);
+ 
+-	q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
++	ret = q6apm_send_cmd_sync(apm, pkt, APM_CMD_RSP_GET_SPF_STATE);
++	if (ret < 0)
++		return ret;
+ 
+ 	return apm->state;
+ }
+ 
+ bool q6apm_is_adsp_ready(void)
+ {
+-	if (g_apm)
+-		return q6apm_get_apm_state(g_apm);
+-
+-	return false;
++	guard(mutex)(&g_apm_lock);
++	return g_apm && q6apm_get_apm_state(g_apm) > 0;
+ }
+ EXPORT_SYMBOL_GPL(q6apm_is_adsp_ready);
+ 
+@@ -891,6 +901,7 @@ static int apm_probe(gpr_device_t *gdev)
+ 		return -ENOMEM;
+ 
+ 	mutex_init(&apm->lock);
++	mutex_init(&apm->graph_lock);
+ 	apm->dev = dev;
+ 	apm->gdev = gdev;
+ 	init_waitqueue_head(&apm->wait);
+@@ -909,7 +920,6 @@ static int apm_probe(gpr_device_t *gdev)
+ 	 * smp_load_acquire().
+ 	 */
+ 	smp_store_release(&dev->driver_data, apm);
+-	g_apm = apm;
+ 
+ 	q6apm_get_apm_state(apm);
+ 
+@@ -920,15 +930,23 @@ static int apm_probe(gpr_device_t *gdev)
+ 	}
+ 
+ 	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
+-	if (ret)
++	if (ret) {
++		of_platform_depopulate(dev);
+ 		snd_soc_unregister_component(dev);
++		return ret;
++	}
+ 
+-	return ret;
++	guard(mutex)(&g_apm_lock);
++	g_apm = apm;
++	return 0;
+ }
+ 
+ static void apm_remove(gpr_device_t *gdev)
+ {
+-	g_apm = NULL;
++	scoped_guard(mutex, &g_apm_lock) {
++		if (g_apm == dev_get_drvdata(&gdev->dev))
++			g_apm = NULL;
++	}
+ 	of_platform_depopulate(&gdev->dev);
+ 	snd_soc_unregister_component(&gdev->dev);
+ }
+diff --git a/sound/soc/qcom/qdsp6/q6apm.h b/sound/soc/qcom/qdsp6/q6apm.h
+index 9092359ccf909f20a440e1d73bd2b9c20344505a..730202b13246ea3f4423e21427ba6d0a7569b757 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.h
++++ b/sound/soc/qcom/qdsp6/q6apm.h
+@@ -48,7 +48,6 @@
+ 
+ #define APM_MAX_SESSIONS			8
+ #define APM_LAST_BUFFER_FLAG			BIT(30)
+-#define NO_TIMESTAMP				0xFF00
+ 
+ struct q6apm {
+ 	struct device *dev;
+@@ -58,7 +57,7 @@ struct q6apm {
+ 	wait_queue_head_t wait;
+ 	struct gpr_ibasic_rsp_result_t result;
+ 
+-	struct mutex cmd_lock;
++	struct mutex graph_lock; /* graph_idr lookup, open and removal */
+ 	struct mutex lock;
+ 	uint32_t state;
+ 

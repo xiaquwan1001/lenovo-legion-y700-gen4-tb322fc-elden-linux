@@ -1,0 +1,21 @@
+2026-12-30T06:48:47Z
+host_build=ok arch=AArch64 static=yes out=device/out/daily-elden-20261230T044140Z/parent/row-probe
+PASS build rc=0
+out/uiclick: OK
+PASS zero rc=2
+PASS no_compiler rc=6
+PASS ok rc=0
+PASS upload rc=1
+PASS prime rc=1
+PASS run rc=1
+PASS download rc=1
+PASS cleanup rc=1
+device/out/daily-elden-20261230T044140Z/parent/row-probe/uiclick: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, not stripped
+5a85b024fa3025ad853c81baf259235aa074e21322a9f5564b2497cbff363794  device/out/daily-elden-20261230T044140Z/parent/row-probe/uiclick
+107f84b4ba4c729ff193564db2ca9047b0249c1614c546e742a336f1565c4b46  device/out/daily-elden-20261230T044140Z/parent/row-probe/uiclick.c
+5b0e37c09f372ed49b5aa4fd1e9f5559bcf1770dabe1b36a99241cfb9c2222df  device/out/daily-elden-20261230T044140Z/parent/row-probe/dev.sh
+5e77ef4a6c48ff9459a96ec8a0917ef30eb763924bc9925d176c9ca273e06b69  phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh
+454524e086869a280677c691fe3c3d6b9ccc81135be42d031e25edda21fd9a43  phosh/gtk/gtk-10837/scripts/gtk4-row-probe-selftest.sh
+uiclick source identical to HEAD
+H09 first UI gate: UI.resolve() == UI and sha(UI) != '0f5f1c75816bf3a576922b151836d7fc69f4d4b7185abb118ce05bdb182a5a26' and (not re.search('(?<![-\\w])(?:gcc|cc|clang)\\s+-', UI.read_text()))
+H09 compiler pattern old=hit current=clear; no authorization or device gate run

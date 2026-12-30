@@ -1,0 +1,82 @@
+"""Host-only: H00-frozen boot image, properties relevant to H05 only."""
+import csv
+import hashlib
+import os
+from pathlib import Path
+import sys
+import libfdt
+sys.path.insert(0, 'device/scripts')
+from mkbootimg import read_image
+
+e = Path('kernel/build/reports/artifacts') / ('daily-' + os.environ['RUN']) / 'H05'
+with (e.parent / 'H00/source.tsv').open() as f:
+    saved = {r['key']: r for r in csv.DictReader(f, delimiter='\t')}
+sha = lambda data: hashlib.sha256(data).hexdigest()
+first = None
+for k in ['VK213', 'VK214']:
+    row = saved[k]
+    image = Path(row['value'])
+    assert sha(image.read_bytes()) == row['sha256']
+    _, parts, hdr = read_image(image)
+    assert hdr['header_version'] == 2
+    blob = parts['dtb']
+    if first is None:
+        first = blob
+    assert blob == first
+    print(k, image, 'sha256', row['sha256'], 'DTB', len(blob), sha(blob))
+
+dt = libfdt.Fdt(first)
+paths = {}
+phandles = {}
+def walk(node, path):
+    paths[path] = node
+    phandle = dt.get_phandle(node)
+    if phandle:
+        phandles[phandle] = path
+    child = dt.first_subnode(node, quiet=(libfdt.NOTFOUND,))
+    while child >= 0:
+        walk(child, path + '/' + dt.get_name(child))
+        child = dt.next_subnode(child, quiet=(libfdt.NOTFOUND,))
+walk(0, '')
+def prop(path, name):
+    return dt.getprop(paths[path], name)
+def cells(path, name):
+    return prop(path, name).as_uint32_list()
+def ref(path, name):
+    return phandles[cells(path, name)[0]]
+def ends(suffix):
+    matches = [p for p in paths if p.endswith(suffix)]
+    assert len(matches) == 1, matches
+    return matches[0]
+def show(path, strings=(), numbers=(), flags=()):
+    row = [path]
+    row += [k + '=' + ','.join(prop(path,k).as_stringlist()) for k in strings]
+    row += [k + '=' + ','.join(map(hex, cells(path,k))) for k in numbers]
+    row += [k + '=' + str(dt.hasprop(paths[path], k)) for k in flags]
+    print(*row)
+show('/psci', ['compatible','method'])
+show('/reboot-mode', ['compatible'], ['mode-bootloader','mode-recovery'])
+show(ref('/reboot-mode','nvmem-cells'), numbers=['reg','bits'])
+show('/pmic-glink', ['compatible'], ['orientation-gpios'], ['qcom,battery-current-inverted'])
+usb = ends('/usb@a600000')
+show(usb, ['status','dr_mode','usb-psy-name','maximum-speed'], ['port-select-gpios'], ['usb-role-switch'])
+for i, port in enumerate([0,2]):
+    con = '/pmic-glink/connector@' + str(i)
+    show(con, ['power-role','data-role'])
+    ep = usb + '/ports/port@' + str(port) + '/endpoint'
+    show(ep, numbers=['mux-state'], flags=['usb-role-switch'])
+    remote = ref(ep, 'remote-endpoint')
+    assert remote.startswith(con + '/') and ref(remote, 'remote-endpoint') == ep
+    print('peer:', remote)
+show(ends('/redriver@4f'), ['compatible'], ['qcom,param-override-seq-c1','reset-gpios'])
+show(ends('/iommu@15000000'), ['compatible'], flags=['qcom,preserve-boot-mappings'])
+show(ends('/clock-controller@100000'), numbers=['power-domains'])
+flash = next(p for p in paths if dt.hasprop(paths[p],'qcom,battery-current-limit-microamp'))
+show(flash, ['compatible','status'], ['qcom,battery-current-limit-microamp','qcom,battery-voltage-min-microvolt'])
+print('flash supply:', ref(flash, 'power-supplies'))
+show(flash + '/led-0', numbers=['led-sources','led-max-microamp','flash-max-microamp','flash-max-timeout-us'])
+print('ntc zone:', [p for p in paths if 'ntc' in p and '/thermal-zones/' in p])
+print('channel@145:', [p for p in paths if p.endswith('/channel@145')])
+for suffix in ['passive0','passive1','passive2','passive3']:
+    trips = [p for p in paths if p.startswith('/thermal-zones/') and p.endswith('/trips/' + suffix)]
+    print(suffix, len(trips), sorted(set((cells(p,'temperature')[0],cells(p,'hysteresis')[0]) for p in trips)))

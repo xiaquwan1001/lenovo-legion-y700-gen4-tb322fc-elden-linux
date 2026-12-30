@@ -1,0 +1,31 @@
+2026-12-30T04:46:41Z
+6e2c1cc1557ea14f1fcebf202532fc2f27b30ef5
+1b3ee7df9f581f390606aa951cf5ea61d72d267729f2a9c4f6ae40dca6079f6a  kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H00/source.tsv
+9f2357346b731f8cc71df145becfc4d3fa9fffea420acb272c07fad49bb6e465  kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H00/owners.tsv
+7a41d452c42e0d8f3d3ee3be2f9e7bb8c97183217949887c28228e34db120580  kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H00/additional.tsv
+ca598be9acd06a5c667f037306ffce1b1082f26261b4f80d2c93dcf8a3263fb6  kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H00/result.md
+kernel/dts/patches/replay-20261210-74/0001-elden-0001-13-arch-arm64-DTS-defconfig-compatible-bi.patch: OK
+kernel/display/patches/replay-20261210-74/0005-elden-0006-13-nt36536.patch: OK
+kernel/haptics/patches/replay-20261210-74/0006-elden-0007-13-aw86927.patch: OK
+kernel/dts/patches/local/dts-audit-20261222/0001-elden-0019-dts-bindings-close-hardware-DT-gaps-and-a.patch: OK
+kernel/build/patches/config-pstore-blk-20261214: OK
+kernel/build/drafts/vk214-daily-acceptance.md: OK
+kernel/build/reports/artifacts/vk214-daily-gap-20261230/replay.tsv: OK
+0005	forward	Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml	H02	0	1
+0005	forward	drivers/input/touchscreen/Kconfig	H02	0	1
+0005	forward	drivers/input/touchscreen/Makefile	H02	0	1
+0005	forward	drivers/input/touchscreen/novatek-nvt36xxx-spi.c	H02	0	1
+0006	forward	Documentation/devicetree/bindings/input/awinic,aw86927.yaml	H02	0	1
+0006	forward	drivers/input/misc/aw86927.c	H02	0	1
+0019	Documentation/devicetree/bindings/input/awinic,aw86927.yaml	H02	H08 复核，绑定文件仅此 owner 可改
+38d060ca77529cafec597c5858bb937b4a774b27
+8e6c3adc3a617e5bc13163945af4cbece30ee0f3
+de837e9bda3a30cf9d191f02313ff98fe48798c6
+16cdc8886cc33f45ef218be5cd16afc74e5db2e4e4eb8a0f07548c9048b37f2c  $HOME/agent-utility/local-scripts/host-budget/build-slot
+2026-12-30T04:46:58Z
+准备工作区（分离头指针 38d060ca7）
+正在更新文件: 100% (98302/98302), 完成.
+HEAD 现在位于 38d060ca7 pstore/ram: refuse ramoops overlapping initrd pages (vk214 candidate)
+TAKEN daily-elden-20261230T044140Z-H02 owner=elden:elden-20261230T044140Z-H02 ttl=604800 kernel/cache/trees/active/daily-elden-20261230T044140Z-H02
+0bb07a1d2ddfa0d1f27ac74e4b62de63b6675b12d193cd82a68daf376516aed6  kernel/cache/trees/active/daily-elden-20261230T044140Z-H02/.config
+2026-12-30T04:47:19Z

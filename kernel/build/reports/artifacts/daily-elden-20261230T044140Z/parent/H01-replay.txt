@@ -1,0 +1,12 @@
+Parent: verify ordered series digest, git read-tree BASE + git apply --cached in a private index, compare every changed path and worktree, match config fragment before release. Duplicate paths in different patch numbers counted separately.
+# H01 4/4 125d7f39c9ee3976e518322af73cc9f5e1b2f4a613cd2e0773095e44568266f4
+series/path coverage 32 / 32 missing set()
+decisions 30 missing set() extra set() dup []
+patches 3
+replay tree e82dfa661645eff2043497e6b8c3fbff0ec3994e changed 29 out of scope set()
+worker tree vs replay: [] other untracked: []
+config 25 missing from tree: []
+build sha256 28469438541eb958bf5b7ef91a38980d3118b5883c97ab74b7fa5b55025c1e7d
+diagnostics: ['[env] ERROR: build-slot 未取到槽位（ELDEN_SLOT_STRICT=1 要求先释放/等待）']
+RELEASED daily-elden-20261230T044140Z-H01
+2026-12-30T05:07:52Z

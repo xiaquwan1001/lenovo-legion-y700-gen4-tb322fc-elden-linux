@@ -1,0 +1,20 @@
+2026-12-30T04:51:09Z
+build-slot avail
+== 构建槽位（2026-12-30 12:51:09，预算 26；已预约 5，剩余 21）==
+预算 26 = 28 线程 - 2 交互保留
+  125058-2092577-elden_elden-20261230T044140Z-H02   5核 已占 11s   owner=elden:elden-20261230T044140Z-H02 pid=2092567 cwd=$HOME/y700-elden ← pid 2092567 已不在
+结论：可用 -j21（auto=4）；开构建前 build-slot take <项目>:<任务> --jobs N。
+avail rc=0
+command -v -a (script resolution before/after env-build PATH prefix)
+build-slot 是 $HOME/agent-utility/local-scripts/host-budget/build-slot
+build-slot 是 $HOME/agent-utility/local-scripts/host-budget/build-slot
+e8798ad9b515800e93f0da49d29ac4a26ceb2ed8b822d0ddb894cd2ec34bcede  device/out/daily-elden-20261230T044140Z/H02/build.raw.log
+0bb07a1d2ddfa0d1f27ac74e4b62de63b6675b12d193cd82a68daf376516aed6  kernel/cache/trees/active/daily-elden-20261230T044140Z-H02/.config
+2026-12-30T04:51:09Z
+2026-12-30T04:51:36Z
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+stale lease 125058-2092577-elden_elden-20261230T044140Z-H02 elden:elden-20261230T044140Z-H02 pid 2092567 amount 5
+pid not present, drop by exact id only
+DROP 125058-2092577-elden_elden-20261230T044140Z-H02
+H02 build-slot leases remaining=0
+2026-12-30T04:51:36Z

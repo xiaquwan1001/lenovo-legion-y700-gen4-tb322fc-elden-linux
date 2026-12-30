@@ -1,0 +1,3 @@
+order	path	sha256
+1	kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch	1d0605e5993144d472130c5b3c40cffc563783617b5e4098de5175263bd4f748
+2	kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch	61d173677b921def5b5f6180bb9b8fc2e0631e845f39140eb139bab431244932

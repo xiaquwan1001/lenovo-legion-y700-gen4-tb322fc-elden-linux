@@ -1,0 +1,183 @@
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index a441b9404b68eaf6d9fe0b52270a6dc7aa395b7b..d8bd7ff1e89b03f24aa43688e4a957200482a108 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -6,6 +6,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/devm-helpers.h>
++#include <linux/iio/consumer.h>
+ #include <linux/jiffies.h>
+ #include <linux/math64.h>
+ #include <linux/power_supply.h>
+@@ -178,6 +179,8 @@ static const struct reg_field mvflash_4ch_regs[REG_MAX_COUNT] = {
+ };
+ 
+ struct qcom_flash_data {
++	struct iio_channel	*ntc;
++	bool			ntc_hot;
+ 	struct power_supply	*battery;
+ 	u32			battery_current_limit_ua;
+ 	u32			battery_voltage_min_uv;
+@@ -198,6 +201,8 @@ struct qcom_flash_led {
+ 	struct qcom_flash_data		*flash_data;
+ 	struct led_classdev_flash	flash;
+ 	struct delayed_work		timeout_work;
++	struct delayed_work		ntc_work;
++	bool				ntc_stop;
+ 	unsigned long			strobe_deadline;
+ 	enum led_mode			mode;
+ 	bool				timer_armed;
+@@ -212,6 +217,55 @@ struct qcom_flash_led {
+ 	bool				enabled;
+ };
+ 
++/* The board thermistor is independent of the PMIC's OTST comparators. */
++static int qcom_flash_get_ntc(struct device *dev, struct qcom_flash_data *data)
++{
++	enum iio_chan_type type;
++	int ret;
++
++	if (!device_property_present(dev, "io-channels"))
++		return device_property_present(dev, "io-channel-names") ? -EINVAL : 0;
++	if (!device_property_present(dev, "io-channel-names"))
++		return -EINVAL;
++	if (!IS_REACHABLE(CONFIG_IIO))
++		return -EOPNOTSUPP;
++
++	data->ntc = devm_iio_channel_get(dev, "flash-ntc");
++	if (IS_ERR(data->ntc))
++		return PTR_ERR(data->ntc);
++	ret = iio_get_channel_type(data->ntc, &type);
++	if (ret)
++		return ret;
++
++	return type == IIO_TEMP ? 0 : -EINVAL;
++}
++
++/*
++ * The elden passive trip (125000) and hysteresis (1000) use the same
++ * units as the processed IIO temperature. This is a secondary cutoff,
++ * not a substitute for the hardware derating or strobe safety timer.
++ */
++static int qcom_flash_check_ntc(struct qcom_flash_data *data)
++{
++	int temp, ret;
++
++	if (!data->ntc)
++		return 0;
++	if (!IS_REACHABLE(CONFIG_IIO))
++		return -EOPNOTSUPP;
++	ret = iio_read_channel_processed(data->ntc, &temp);
++	if (ret)
++		return ret;
++	if (temp <= 0)
++		return -ERANGE;
++	if (temp >= 125000)
++		data->ntc_hot = true;
++	else if (temp < 124000)
++		data->ntc_hot = false;
++
++	return data->ntc_hot ? -EBUSY : 0;
++}
++
+ struct qcom_flash_supply_match {
+ 	struct fwnode_handle *fwnode;
+ 	struct power_supply *battery;
+@@ -579,9 +633,18 @@ static int qcom_flash_disable(struct qcom_flash_led *led)
+ 	led->timer_armed = false;
+ 	cancel_delayed_work(&led->timeout_work);
+ 	rc = set_flash_strobe(led, SW_STROBE, false);
+-	if (rc)
++	if (rc) {
++		if (flash_data->ntc && led->enabled) {
++			led->ntc_stop = true;
++			mod_delayed_work(system_dfl_wq, &led->ntc_work, HZ);
++		}
+ 		return rc;
++	}
+ 
++	if (flash_data->ntc) {
++		led->ntc_stop = false;
++		cancel_delayed_work(&led->ntc_work);
++	}
+ 	flash_data->total_ua -= led->current_in_use_ua;
+ 	if (led->mode == FLASH_MODE)
+ 		flash_data->strobe_current_ua -= led->current_in_use_ua;
+@@ -591,6 +654,27 @@ static int qcom_flash_disable(struct qcom_flash_led *led)
+ 	return rc ? rc : ret;
+ }
+ 
++/* Also cover continuous torch and externally armed strobes. */
++static void qcom_flash_ntc_work(struct work_struct *work)
++{
++	struct qcom_flash_led *led = container_of(to_delayed_work(work),
++						struct qcom_flash_led, ntc_work);
++	int ret;
++
++	guard(mutex)(&led->flash_data->lock);
++	if (!led->enabled)
++		return;
++	/* Retry a failed channel-off write even if the sensor has cooled. */
++	ret = led->ntc_stop ? -EIO : qcom_flash_check_ntc(led->flash_data);
++	if (ret) {
++		int off = qcom_flash_disable(led);
++
++		pr_warn_ratelimited("qcom-flash: NTC stop: %d, disable: %d\n", ret, off);
++		return;
++	}
++	mod_delayed_work(system_dfl_wq, &led->ntc_work, HZ);
++}
++
+ static void qcom_flash_timeout_work(struct work_struct *work)
+ {
+ 	struct qcom_flash_led *led = container_of(to_delayed_work(work),
+@@ -641,6 +725,10 @@ static int qcom_flash_apply(struct qcom_flash_led *led, u32 current_ua,
+ 		goto unlock;
+ 	}
+ 
++	rc = qcom_flash_check_ntc(flash_data);
++	if (rc)
++		goto unlock;
++
+ 	led->mode = mode;
+ 	led->current_in_use_ua = current_ua;
+ 	flash_data->total_ua += current_ua;
+@@ -663,6 +751,8 @@ static int qcom_flash_apply(struct qcom_flash_led *led, u32 current_ua,
+ 
+ 	rc = set_flash_strobe(led, strobe, true);
+ 	if (!rc) {
++		if (flash_data->ntc)
++			mod_delayed_work(system_dfl_wq, &led->ntc_work, HZ);
+ 		if (mode == FLASH_MODE && strobe == SW_STROBE) {
+ 			led->timer_armed = true;
+ 			led->strobe_deadline = jiffies + msecs_to_jiffies(led->flash_timeout_ms);
+@@ -1018,6 +1108,12 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		flash->ops = &qcom_flash_ops;
+ 	}
+ 
++	if (flash_data->ntc) {
++		rc = devm_delayed_work_autocancel(dev, &led->ntc_work, qcom_flash_ntc_work);
++		if (rc)
++			return rc;
++	}
++
+ 	rc = devm_delayed_work_autocancel(dev, &led->timeout_work, qcom_flash_timeout_work);
+ 	if (rc)
+ 		return rc;
+@@ -1147,6 +1243,10 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 			return rc;
+ 	}
+ 
++	rc = qcom_flash_get_ntc(dev, flash_data);
++	if (rc)
++		return dev_err_probe(dev, rc, "Failed to acquire flash NTC\n");
++
+ 	count = device_get_child_node_count(dev);
+ 	if (count == 0 || count > flash_data->max_channels) {
+ 		dev_err(dev, "No child or child count exceeds %d\n", flash_data->max_channels);
+@@ -1185,3 +1285,4 @@ module_platform_driver(qcom_flash_led_driver);
+ 
+ MODULE_DESCRIPTION("QCOM Flash LED driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");

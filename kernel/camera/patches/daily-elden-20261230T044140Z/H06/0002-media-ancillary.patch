@@ -1,0 +1,25 @@
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index 7938f785e2e3c76372a585426faa0482d78083ef..97613c6acd6c64e6250774e32abb2dd8ac7a4a52 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -1269,11 +1269,20 @@ EXPORT_SYMBOL_GPL(media_create_pad_links);
+ 
+ void __media_entity_remove_links(struct media_entity *entity)
+ {
++	struct media_device *mdev = entity->graph_obj.mdev;
+ 	struct media_link *link, *tmp;
+ 
+ 	list_for_each_entry_safe(link, tmp, &entity->links, list)
+ 		__media_entity_remove_link(entity, link);
+ 
++	/* Ancillary links have no backlink in the sink entity's list. */
++	list_for_each_entry_safe(link, tmp, &mdev->links, graph_obj.list) {
++		if ((link->flags & MEDIA_LNK_FL_LINK_TYPE) ==
++		    MEDIA_LNK_FL_ANCILLARY_LINK &&
++		    link->gobj1 == &entity->graph_obj)
++			__media_entity_remove_link(entity, link);
++	}
++
+ 	entity->num_links = 0;
+ 	entity->num_backlinks = 0;
+ }

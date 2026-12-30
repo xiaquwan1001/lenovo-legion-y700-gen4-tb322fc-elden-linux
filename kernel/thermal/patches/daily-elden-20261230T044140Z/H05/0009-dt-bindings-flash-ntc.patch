@@ -1,0 +1,27 @@
+diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+index a959806f0e4f0d43854dc2b75f94a0a3ccde8aae..e0aa0b738a33cb130104fbced2e0db62dbfff413 100644
+--- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
++++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+@@ -36,6 +36,13 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  io-channels:
++    description: External LED thermistor reporting processed temperature in millicelsius.
++    maxItems: 1
++
++  io-channel-names:
++    const: flash-ntc
++
+   power-supplies:
+     description:
+       Provider of the battery supplying the flash controller. If the provider
+@@ -62,6 +69,8 @@ allOf:
+         - qcom,battery-voltage-min-microvolt
+ 
+ dependentRequired:
++  io-channels: [io-channel-names]
++  io-channel-names: [io-channels]
+   qcom,battery-current-limit-microamp: [power-supplies]
+   qcom,battery-voltage-min-microvolt: [power-supplies]
+ 

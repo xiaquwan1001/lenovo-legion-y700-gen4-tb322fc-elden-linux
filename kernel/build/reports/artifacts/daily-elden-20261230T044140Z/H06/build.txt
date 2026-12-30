@@ -1,0 +1,261 @@
+2026-12-30T04:54:29Z
+KDIR="$T" BUILD_SLOT_OWNER="elden:$RUN-$TASK" flock -w 900 "$O/compile-0.lock" kernel/build/scripts/build-kernel.sh olddefconfig
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+c72a9db09663af08da818afb8d9fd97e74b69cc6ed2a358c01ceca72dc5e6d6b  kernel/build/scripts/build-kernel.sh
+0bb07a1d2ddfa0d1f27ac74e4b62de63b6675b12d193cd82a68daf376516aed6  kernel/cache/trees/active/daily-elden-20261230T044140Z-H06/.config
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: olddefconfig
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H06”
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H06”
+Cacheable calls:   155444 / 218390 (71.18%)
+  Hits:             69149 / 155444 (44.48%)
+    Direct:         28016 /  69149 (40.52%)
+    Preprocessed:   41133 /  69149 (59.48%)
+  Misses:           86295 / 155444 (55.52%)
+Uncacheable calls:  62946 / 218390 (28.82%)
+rc=0
+2026-12-30T04:54:32Z
+2026-12-30T04:55:47Z
+KDIR="$T" BUILD_SLOT_OWNER="elden:$RUN-$TASK" flock -w 900 "$O/compile-0.lock" kernel/build/scripts/build-kernel.sh drivers/media/platform/qcom/camss/ drivers/media/platform/qcom/iris/ drivers/media/i2c/gc08a8.o drivers/media/i2c/s5kjns.o drivers/media/i2c/gt9764.o drivers/regulator/wl2868c-regulator.o drivers/media/mc/mc-entity.o
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+c72a9db09663af08da818afb8d9fd97e74b69cc6ed2a358c01ceca72dc5e6d6b  kernel/build/scripts/build-kernel.sh
+f3236aa5fe715be92b13d63005af48d29c8238cdf46757629603e38f9e21b680  kernel/cache/trees/active/daily-elden-20261230T044140Z-H06/.config
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: drivers/media/platform/qcom/camss/ drivers/media/platform/qcom/iris/ drivers/media/i2c/gc08a8.o drivers/media/i2c/s5kjns.o drivers/media/i2c/gt9764.o drivers/regulator/wl2868c-regulator.o drivers/media/mc/mc-entity.o
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H06”
+  UPD     arch/arm64/include/generated/uapi/asm/kvm_para.h
+  UPD     arch/arm64/include/generated/uapi/asm/errno.h
+  UPD     arch/arm64/include/generated/uapi/asm/ioctl.h
+  UPD     include/generated/uapi/linux/version.h
+  UPD     arch/arm64/include/generated/uapi/asm/ioctls.h
+  UPD     arch/arm64/include/generated/uapi/asm/ipcbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/msgbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/poll.h
+  UPD     include/generated/compile.h
+  UPD     arch/arm64/include/generated/uapi/asm/resource.h
+  HOSTCC  scripts/dtc/dtc.o
+  UPD     arch/arm64/include/generated/uapi/asm/sembuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/shmbuf.h
+  HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/fstree.o
+  UPD     arch/arm64/include/generated/uapi/asm/siginfo.h
+  UPD     arch/arm64/include/generated/uapi/asm/socket.h
+  UPD     arch/arm64/include/generated/uapi/asm/sockios.h
+  UPD     arch/arm64/include/generated/uapi/asm/stat.h
+  UPD     include/config/kernel.release
+  UPD     arch/arm64/include/generated/uapi/asm/swab.h
+  UPD     arch/arm64/include/generated/uapi/asm/termbits.h
+  UPD     include/generated/utsrelease.h
+  UPD     arch/arm64/include/generated/uapi/asm/termios.h
+  HOSTCC  scripts/dtc/data.o
+  UPD     arch/arm64/include/generated/uapi/asm/types.h
+  SYSHDR  arch/arm64/include/generated/uapi/asm/unistd_64.h
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/treesource.o
+  UPD     arch/arm64/include/generated/asm/early_ioremap.h
+  UPD     arch/arm64/include/generated/asm/mcs_spinlock.h
+  UPD     arch/arm64/include/generated/asm/mmzone.h
+  UPD     arch/arm64/include/generated/asm/qrwlock.h
+  UPD     arch/arm64/include/generated/asm/qspinlock.h
+  UPD     arch/arm64/include/generated/asm/parport.h
+  UPD     arch/arm64/include/generated/asm/user.h
+  UPD     arch/arm64/include/generated/asm/cpu_device_id.h
+  UPD     arch/arm64/include/generated/asm/delay.h
+  UPD     arch/arm64/include/generated/asm/device.h
+  UPD     arch/arm64/include/generated/asm/div64.h
+  UPD     arch/arm64/include/generated/asm/dma-mapping.h
+  UPD     arch/arm64/include/generated/asm/dma.h
+  UPD     arch/arm64/include/generated/asm/emergency-restart.h
+  UPD     arch/arm64/include/generated/asm/hw_irq.h
+  UPD     arch/arm64/include/generated/asm/irq_regs.h
+  UPD     arch/arm64/include/generated/asm/kdebug.h
+  HOSTCC  scripts/dtc/srcpos.o
+  UPD     arch/arm64/include/generated/asm/kmap_size.h
+  UPD     arch/arm64/include/generated/asm/local.h
+  UPD     arch/arm64/include/generated/asm/local64.h
+  UPD     arch/arm64/include/generated/asm/mmiowb.h
+  HOSTCC  scripts/dtc/checks.o
+  UPD     arch/arm64/include/generated/asm/msi.h
+  UPD     arch/arm64/include/generated/asm/percpu_types.h
+  UPD     arch/arm64/include/generated/asm/serial.h
+  UPD     arch/arm64/include/generated/asm/softirq_stack.h
+  UPD     arch/arm64/include/generated/asm/switch_to.h
+  UPD     arch/arm64/include/generated/asm/trace_clock.h
+  UPD     arch/arm64/include/generated/asm/unwind_user.h
+  UPD     arch/arm64/include/generated/asm/vga.h
+  UPD     arch/arm64/include/generated/asm/video.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_32.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_64.h
+  HOSTCC  scripts/dtc/util.o
+  SYSHDR  arch/arm64/include/generated/asm/unistd_32.h
+  SYSHDR  arch/arm64/include/generated/asm/unistd_compat_32.h
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  HOSTLD  scripts/dtc/dtc
+  HOSTCC  scripts/gen_init_cpio
+  HOSTCC  scripts/kallsyms.o
+  HOSTCC  scripts/kallsyms-sysmap.o
+  HOSTCC  scripts/elf-parse.o
+  HOSTCC  scripts/sorttable.o
+  HOSTCC  scripts/asn1_compiler
+  HOSTCC  scripts/tracepoint-update.o
+  HOSTLD  scripts/kallsyms
+  HOSTLD  scripts/sorttable
+  HOSTLD  scripts/tracepoint-update
+  GEN     arch/arm64/include/generated/asm/cpucap-defs.h
+  GEN     arch/arm64/include/generated/asm/kernel-hwcap.h
+  GEN     arch/arm64/include/generated/asm/sysreg-defs.h
+  CC      kernel/bounds.s
+  UPD     include/generated/timeconst.h
+  UPD     include/generated/bounds.h
+  CC      arch/arm64/kernel/asm-offsets.s
+  UPD     include/generated/asm-offsets.h
+  CC      kernel/sched/rq-offsets.s
+  UPD     include/generated/rq-offsets.h
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  AS      arch/arm64/kernel/vdso/note.o
+  AS      arch/arm64/kernel/vdso/sigreturn.o
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  AS      arch/arm64/kernel/vdso/vgetrandom-chacha.o
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  RUSTC L rust/core.o
+  CC      rust/helpers/helpers.o
+  BINDGEN rust/bindings/bindings_generated.rs
+  BINDGEN rust/bindings/bindings_helpers_generated.rs
+  RUSTC PL rust/host/libproc_macro2.rlib
+  BINDGEN rust/uapi/uapi_generated.rs
+  RSCPP     rust/kernel/generated_arch_static_branch_asm.rs
+  RSCPP     rust/kernel/generated_arch_warn_asm.rs
+  RSCPP     rust/kernel/generated_arch_reachable_asm.rs
+  EXPORTS rust/exports_helpers_generated.h
+  RUSTC PL rust/host/libquote.rlib
+  RUSTC PL rust/host/libsyn.rlib
+  RUSTC P rust/libpin_init_internal.so
+  RUSTC P rust/libmacros.so
+  RUSTC P rust/libzerocopy_derive.so
+  EXPORTS rust/exports_core_generated.h
+  RUSTC L rust/compiler_builtins.o
+  RUSTC L rust/ffi.o
+  RUSTC L rust/pin_init.o
+  RUSTC L rust/zerocopy.o
+  RUSTC M rust/libconst_eval_select.rmeta
+  RUSTC L rust/const_eval_select.o
+  EXPORTS rust/exports_const_eval_select_generated.h
+  RUSTC L rust/bindings.o
+  RUSTC L rust/uapi.o
+  EXPORTS rust/exports_bindings_generated.h
+  RUSTC L rust/kernel.o
+  EXPORTS rust/exports_kernel_generated.h
+  CC [M]  drivers/regulator/wl2868c-regulator.o
+  CC [M]  drivers/media/i2c/gc08a8.o
+  CC [M]  drivers/media/mc/mc-entity.o
+  CC [M]  drivers/media/i2c/s5kjns.o
+  AR      drivers/media/platform/qcom/camss/built-in.a
+  CC [M]  drivers/media/platform/qcom/camss/camss.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-4-1.o
+  CC [M]  drivers/media/i2c/gt9764.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-4-7.o
+  AR      drivers/media/platform/qcom/iris/built-in.a
+  CC [M]  drivers/media/platform/qcom/iris/iris_buffer.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_common.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_core.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_ctrls.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-340.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-680.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-980.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-1080.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_firmware.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-gen2.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_common.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_gen1.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_gen1_command.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csid-gen3.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csiphy.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csiphy-2ph-1-0.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_gen1_response.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_gen2.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_gen2_command.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_gen2_packet.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-format.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_gen2_response.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-ispif.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_queue.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_platform_vpu2.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-tpg.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-tpg-gen1.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_platform_vpu3x.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-4-1.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_platform_vpu_ar50lt.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_power.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-4-7.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_probe.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_resources.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-4-8.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-17x.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_state.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-340.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-480.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_utils.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vidc.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-680.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vb2.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-1080.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-gen1.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vdec.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_venc.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-gen3.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-gen4.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vpu2.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-vfe-vbif.o
+  CC [M]  drivers/media/platform/qcom/camss/camss-video.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vpu3x.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vpu4x.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vpu_ar50lt.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vpu_buffer.o
+  LD [M]  drivers/media/platform/qcom/camss/qcom-camss.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vpu_common.o
+  LD [M]  drivers/media/platform/qcom/iris/qcom-iris.o
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H06”
+Cacheable calls:   155730 / 218929 (71.13%)
+  Hits:             69306 / 155730 (44.50%)
+    Direct:         28132 /  69306 (40.59%)
+    Preprocessed:   41174 /  69306 (59.41%)
+  Misses:           86424 / 155730 (55.50%)
+Uncacheable calls:  63199 / 218929 (28.87%)
+rc=0
+2026-12-30T04:56:09Z

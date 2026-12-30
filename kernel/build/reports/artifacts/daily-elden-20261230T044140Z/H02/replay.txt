@@ -1,0 +1,19 @@
+2026-12-30T04:59:01Z
+git -C "$T" diff --binary --full-index --no-ext-diff --no-textconv HEAD -- <owned tracked path> or --no-index -- /dev/null <owned new path>
+new --no-index rc=1 (diff expected) Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml
+tracked rc=0 drivers/input/touchscreen/Kconfig
+tracked rc=0 drivers/input/touchscreen/Makefile
+new --no-index rc=1 (diff expected) drivers/input/touchscreen/novatek-nvt36xxx-spi.c
+patch 1 kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch 1d0605e5993144d472130c5b3c40cffc563783617b5e4098de5175263bd4f748
+git -C "$W/replay" apply --check --whitespace=error-all kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch rc=0
+git -C "$W/replay" apply --whitespace=error-all kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch rc=0
+reverse check on T rc=0
+tracked rc=0 Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+tracked rc=0 drivers/input/misc/aw86927.c
+patch 2 kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch 61d173677b921def5b5f6180bb9b8fc2e0631e845f39140eb139bab431244932
+git -C "$W/replay" apply --check --whitespace=error-all kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch rc=0
+git -C "$W/replay" apply --whitespace=error-all kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch rc=0
+reverse check on T rc=0
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+AssertionError

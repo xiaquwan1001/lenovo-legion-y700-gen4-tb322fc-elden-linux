@@ -1,0 +1,33 @@
+series	path	decision	anchor	reason
+0002	Documentation/devicetree/bindings/display/msm/mdss-common.yaml	移植	display-controller@ae01000:37	保留缺省 MDSS iommus 必填；仅 SM8750 允许二选一，DPU 子项必须存在并含 iommus，避免旧 patternProperties 空匹配或双挂。
+0002	Documentation/devicetree/bindings/display/msm/qcom,sm8650-dpu.yaml	移植	qcom,sm8750-dpu:24	仅 SM8750 条件允许一个 DPU SID，不放宽共用 schema 的其他 SoC。
+0002	drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h	移植	sm8750_dsc:315	为 DSC_0..7 声明完整 ICH 精度能力，不改其他目录。
+0002	drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c	移植	dpu_sm8750_dsc_initial_lines:1991	保留通用延时；SM8750 DSI RGB 10bpc 使用 64 位输出和 48 位 mux 的管线/多切片延时，不替换 DP/旧 DPU 算法。
+0002	drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c	移植	drm_mode_to_intf_timing_params:44	DSI 用每行整字节向上取整而非忽略 chunk padding；dpu_sm8750_dsi_slave 仅跳过该 split 从口共用时序开关和清理；其他口留原路径。
+0002	drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c	用上游	sm8750_dspp_sblk:429	GC 已是 0x17c0、len 0x40；旧 hunk 只有易误读注释，不重放。
+0002	drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h	移植	DPU_DSC_FULL_ICH_PREC:146	显式特性位隔离有完整 ICH 的 DSC，不借用 native_42x 标志。
+0002	drivers/gpu/drm/msm/disp/dpu1/dpu_hw_dsc_1_2.c	移植	dpu_hw_dsc_config_1_2:87	仅特性命中且 bpc>8 才设 ENC_DF_CTRL bit12。
+0002	drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c	移植	dpu_kms_global_obj_fini:404	冲突：保留带 dpu_kms_global_state 名称的新 private_obj_init；初始化后置位，错误回滚/销毁只 fini 一次。
+0002	drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h	移植	global_state_initialized:81	跟随上条保存生命周期标志，不以 state 指针替代初始化完成。
+0002	drivers/gpu/drm/msm/dsi/dsi.h	移植	msm_dsi_host_bonded_cmd_xfer:69	只新增双路事务入口，细节收进 host；原 trigger 的 bool 契约不变。
+0002	drivers/gpu/drm/msm/dsi/dsi_host.c	移植	dsi_link_clk_set_rate_6g_v2_9:448	冲突：保留上游 tx_iova/dsi_dma_base_get_6g、双路先分半再取整、byte round；SM8750 先设 PLL byte 再换父；加双路 IRQ/轮询、DSC1.2 RGB 与 reset；不引入重复 IOVA、命令重调 PLL 或 mode_set 无条件失效。
+0002	drivers/gpu/drm/msm/dsi/dsi_manager.c	移植	msm_dsi_manager_cmd_xfer:617	只为 SM8750 bonded+sync 走互斥广播，读单发、无 ACK 写；atomic enable 等 panel prepare，disable 先停 video，post_disable 退票，不让失败永久跳过清理。
+0002	drivers/gpu/drm/msm/dsi/phy/dsi_phy.c	移植	dsi_phy_driver_probe:712	在新 AHB/runtime PM 流程内仅为 SM8750 C-PHY 读取可选精确 14 字节；错长报错，缺省继续计算。
+0002	drivers/gpu/drm/msm/dsi/phy/dsi_phy.h	移植	has_cphy_timing_ctrl:123	区分缺省与板级 14 字节，保留原 AHB 状态字段。
+0002	drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c	移植	pll_7nm_register:752	冲突：保留 dsi_7nm_phy_enable 已有 PLL_SYSTEM_MUXES 和 refcount；仅 SM8750 C-PHY 用 pll_bit、外部从口 44/42 LDO 和 DT 时序；等价分数不重编，锁失败对称撤 bias。
+0002	drivers/gpu/drm/msm/msm_gem.c	移植	msm_gem_sync_for_cpu:120	冲突：上游 get_pages/put_pages 用 drm_dev_dma_dev(obj->dev)，WC 传输前后同一设备和 DMA_BIDIRECTIONAL 同步，不二次 dma_map。
+0002	drivers/gpu/drm/msm/msm_gem.h	移植	reserved_node:110	仅首次创建的 managed KMS VM 占一段，另声明 WC 同步函数；不改用户 VM_BIND 策略。
+0002	drivers/gpu/drm/msm/msm_gem_vma.c	移植	msm_gem_vm_reserve:923	检查 managed 和重复占用，drm_mm_reserve_node；free 先移除再 takedown。
+0002	drivers/gpu/drm/msm/msm_iommu.c	移植	msm_iommu_record_boot_framebuffer:887	SM8750 DPU attach 后核对父 memory-region 首地址恒等映射，依赖 H05 预映射；保留通用 msm_iommu_new/ARM32 detach，异常 detach+destroy，结束撤映射。
+0002	drivers/gpu/drm/msm/msm_kms.c	移植	msm_kms_init_vm:180	冲突：保留优先 DPU 再 MDSS 及上游独立注册/注销 fault handler；在 VM 创建后预留 splash IOVA，失败先 detach 再释放。
+0002	drivers/gpu/drm/msm/msm_mdss.c	移植	mdss_prepopulate_dsi_phys:485	仅 SM8750 先创建 3nm 供应者，避免组件绑定早于 PHY1；跳过 OF_POPULATED，失败回收。
+0002	drivers/gpu/drm/msm/msm_mmu.h	移植	msm_iommu_disp_get_splash:80	KMS 从 MMU 查询已校验的 IOVA/长度，不再 attach 或写页表。
+0002	drivers/gpu/drm/msm/registers/display/dsi.xml	移植	BROADCAST_MASTER:191	生成广播主控、FIFO、排程、VBIF、DMA_CTRL1 位定义供 host 使用。
+0002	drivers/gpu/drm/panel/panel-novatek-nt36536.c	移植	novatek_prepare:86	CSOT 主 DSI0，先找背光再 attach；PPS/压缩失败掉电，prepare 失败不亮背光；保留旧日常 165 首选及 24/40 模式，不加 force_hz 或覆盖失败的盲重试。
+0012	drivers/clk/clk.c	移植	clk_core_adopt_orphan:3947	仅认领孤儿时无 set_parent 操作，不为闲置 mux 提前启动未编程 PLL；已 prepare 迁移前核返回、失败不改拓扑可重试，不永久封锁；真实重设父时仍按上游投票。
+0012	drivers/clk/qcom/dispcc-sm8750.c	移植	mdss_gdsc:1753	仅 mdss_gdsc 和 mdss_int2_gdsc 标 HW_CTRL_SKIP_DIS；保留 BYTE0/1、PCLK0/1 的 CLK_OPS_PARENT_ENABLE 与 clk_pixel_ops。
+0012	drivers/clk/qcom/gcc-sm8750.c	移植	gcc_pcie_0_gdsc:2883	保留 0012 的 PCIe0 控制器和 PHY 两域 GENPD_FLAG_ACTIVE_WAKEUP，交 H04/D04 验唤醒；非 GPU ID workaround。
+0012	drivers/clk/qcom/gdsc.c	移植	gdsc_toggle_logic:147	已由硬件控制时不强制 SW_COLLAPSE；disable 仅放 ICC/电源票，读错处理有回滚；未标域沿用旧路径。
+0012	drivers/clk/qcom/gdsc.h	移植	HW_CTRL_SKIP_DIS:73	bit10 为上述两域显式开关，既有 HW_CTRL 不自动启用。
+0013	drivers/gpu/drm/msm/adreno/a8xx_catalog.c	用上游	ADRENO_CHIP_IDS(0x44050001):1406	0013 迁就旧 Mesa 降到 5000 与当前基线不匹配，保留上游 5001。
+0013	drivers/gpu/drm/msm/adreno/adreno_gpu.h	用上游	adreno_is_a830:627	直接比较 0x44050001 和 catalog 一致，拒绝 0013 的 5000 降级。

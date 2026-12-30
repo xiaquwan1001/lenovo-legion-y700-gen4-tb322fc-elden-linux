@@ -1,0 +1,49 @@
+"""Export only reviewed files; run in project root, never edit the index."""
+import csv
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+
+run = os.environ['RUN']
+assert os.environ['TASK'] == 'H05'
+t = Path('kernel/cache/trees/active/daily-' + run + '-H05')
+e = Path('kernel/build/reports/artifacts/daily-' + run + '/H05')
+
+def git(*args):
+    return subprocess.check_output(['git','-C',str(t),*args])
+
+assert git('rev-parse', 'HEAD').strip() == b'38d060ca77529cafec597c5858bb937b4a774b27'
+assert not git('diff','--cached','--name-only')
+git('diff','--check')
+with (e.parent/'H00/owners.tsv').open() as f:
+    paths = [r['path'] for r in csv.DictReader(f,delimiter='\t') if r['owner'] == 'H05']
+assert len(set(paths)) == len(paths) == 31
+paths.remove('tools/testing/selftests/drivers/ntsync/ntsync.c')
+paths.remove('drivers/firmware/psci/psci.c')
+paths.append('drivers/firmware/arm/psci/psci.c')
+assert set(git('diff','--name-only').decode().splitlines()) == set(paths)
+series = [
+    ('usb', 'dual-role-ucsi', ['drivers/usb/', 'bindings/usb/']),
+    ('usb', 'ptn3222', ['ptn3222']),
+    ('power', 'sm8750-battmgr', ['qcom_battmgr.', 'pmic-glink.yaml']),
+    ('interconnect', 'sm8750-preserve-smmu', ['arm-smmu/', 'arm,smmu.yaml']),
+    ('thermal', 'qcom-flash-limits', ['leds/']),
+    ('display', 'backlight-and-clock-phy-bindings', ['backlight/', 'bindings/clock/', 'dsi-phy-']),
+    ('general', 'coresight-aliases', ['coresight/']),
+    ('power', 'elden-psci-bootloader', ['firmware/arm/psci/']),
+]
+rows = ['order\tpath\tsha256']
+for i,(topic,name,patterns) in enumerate(series,1):
+    selected = [p for p in paths if any(x in p for x in patterns)]
+    assert selected, name
+    paths = [p for p in paths if p not in selected]
+    out = Path('kernel', topic, 'patches', 'daily-' + run, 'H05', f'{i:04d}-{name}.patch')
+    out.parent.mkdir(parents=True,exist_ok=True)
+    diff = git('diff','--binary','--full-index','--',*selected)
+    assert diff.count(b'diff --git ') == len(selected) and b'Signed-off-by:' not in diff
+    out.write_bytes(diff)
+    rows.append(f'{i}\t{out}\t{hashlib.sha256(diff).hexdigest()}')
+assert not paths, paths
+(e/'series.tsv').write_text('\n'.join(rows) + '\n')
+print('exported',len(rows)-1,'patches; 30 files')

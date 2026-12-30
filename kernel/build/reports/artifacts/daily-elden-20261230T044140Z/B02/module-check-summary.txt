@@ -1,0 +1,6 @@
+ko_total 1522
+unique_names 1522 dups {}
+name_vs_basename_mismatch 0 []
+vermagic_prefix_bad 0
+vermagic_tails {'SMP preempt mod_unload aarch64': 1522}
+dep_unresolved 0 []

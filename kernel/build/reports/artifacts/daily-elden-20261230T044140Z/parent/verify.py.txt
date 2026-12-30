@@ -1,0 +1,57 @@
+"""Parent local cross-check for H01-H07. Never changes leases, sources, or accepted.tsv."""
+import csv, hashlib, os, re, subprocess, sys, tempfile
+from pathlib import Path as P
+from collections import Counter
+root=P.cwd(); here=P(__file__).resolve().parent; daily=here.parent.name
+A=root/'kernel/build/reports/artifacts'/daily
+
+def rows(path):
+    with path.open() as f: return list(csv.DictReader((l for l in f if l.strip() and not l.startswith('#')),delimiter='\t'))
+
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+source={r['key']:r['value'] for r in rows(A/'H00/source.tsv')}
+base=source['BASE']; repo=root/source['REPO']
+assert base=='38d060ca77529cafec597c5858bb937b4a774b27'
+owner=rows(A/'H00/owners.tsv'); extra=rows(A/'H00/additional.tsv')
+assert len({r['path'] for r in owner})==len(owner)==156
+assert len({(r['path'],r['owner']) for r in owner+extra})==len({r['path'] for r in owner+extra})
+
+def check(key,idx):
+    assert re.fullmatch('H0[1-7]',key)
+    T=root/'kernel/cache/trees/active'/(daily+'-'+key); E=A/key
+    def git(*args,cwd=repo):
+        return subprocess.check_output(['git','-C',cwd,*args],text=True,env=dict(os.environ,GIT_INDEX_FILE=str(idx))).strip()
+    report=(E/'result.md').read_text(); print(report.splitlines()[0],sha(E/'result.md'))
+    for f in ['dt-needs.tsv','series.tsv','decisions.tsv','config.fragment','build.log',{'H01':'display','H02':'input','H03':'audio','H04':'radio','H05':'platform','H06':'media','H07':'forensics'}[key]+'.tsv']:
+        assert (E/f).is_file() and (E/f).stat().st_size,f
+    wanted={r['path'] for r in owner if r['owner']==key}
+    scope=wanted|{r['path'] for r in extra if r['owner']==key}
+    if key=='H05': scope.add('drivers/firmware/arm/psci/psci.c')
+    d=rows(E/'decisions.tsv'); selected=Counter(r['path'] for r in d)
+    expected={(r['series'],r['path']) for r in owner+extra if r['owner']==key}
+    actual={(r['series'],r['path']) for r in d}
+    for r in d:
+        if 'additional 0019' in r['reason']: actual.add(('0019',r['path']))
+    print('series/path coverage',len(expected & actual),'/',len(expected),'missing',expected-actual)
+    print('decisions',len(wanted),'missing',wanted-selected.keys(),'extra',selected.keys()-scope,'dup',[k for k,v in selected.items() if v>1])
+    series=rows(E/'series.tsv'); print('patches',len(series))
+    git('read-tree',base)
+    for i,r in enumerate(series,1):
+        p=(root/r['path']).resolve(); rel=p.relative_to(root)
+        assert rel.parts[0]=='kernel' and rel.parts[2:5]==('patches',daily,key) and p.suffix=='.patch',p
+        assert sha(p)==r['sha256'] and int(r['order'])==i,p
+        assert not re.search('^Signed-off-by:',p.read_text(),flags=re.I|re.M),p
+        git('apply','--cached','--check',p); git('apply','--cached',p)
+    affected=set(git('diff','--cached','--name-only','--no-renames',base).splitlines())
+    print('replay tree',git('write-tree'),'changed',len(affected),'out of scope',affected-scope)
+    diff=git('diff','--name-only','--no-renames',cwd=T).splitlines()
+    others=git('ls-files','--others','--exclude-standard',cwd=T).splitlines()
+    print('worker tree vs replay:',diff,'other untracked:',others)
+    assert not (wanted-selected.keys() or affected-scope or diff or others)
+    c=(T/'.config').read_text().splitlines(); need=[l for l in (E/'config.fragment').read_text().splitlines() if l.startswith(('CONFIG_','# CONFIG_'))]
+    print('config',len(need),'missing from tree:',[l for l in need if l not in c])
+    print('build sha256',sha(E/'build.log'))
+    print('diagnostics:',[l[:180] for l in (E/'build.log').read_text(errors='replace').splitlines() if re.search(r'warning:|error:|警告：|错误：|undefined reference|[*]{3}',l,re.I)][:10])
+    assert all(l in c for l in need)
+for key in sys.argv[1:]:
+    with tempfile.TemporaryDirectory(dir=here) as tmp: check(key,P(tmp)/'private-index')

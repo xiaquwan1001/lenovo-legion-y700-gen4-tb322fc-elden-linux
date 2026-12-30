@@ -1,0 +1,264 @@
+2026-12-30T04:55:49Z
+16cdc8886cc33f45ef218be5cd16afc74e5db2e4e4eb8a0f07548c9048b37f2c  $HOME/agent-utility/local-scripts/host-budget/build-slot
+c72a9db09663af08da818afb8d9fd97e74b69cc6ed2a358c01ceca72dc5e6d6b  kernel/build/scripts/build-kernel.sh
+6d121209216e6141f941492f1b66f4748f5ac9d6f1f9bcafe6b7d8987ece0c9f  device/scripts/env-build.sh
+d0abcb4de198bc9e6ab1517a0f0fc83fe85b2a0951046112e2c43a01e899c6ca  kernel/cache/trees/active/daily-elden-20261230T044140Z-H07/.config
+af5984cee2dde7225b77a5e358e5a262d5156346f0c2902d7c951b8e8b4fc3a5  kernel/cache/trees/active/daily-elden-20261230T044140Z-H07/drivers/input/misc/pm8941-pwrkey.c
+2026-12-30T04:55:49Z
+ELDEN_SLOT_STRICT=1 JOBS=5 KDIR=kernel/cache/trees/active/daily-elden-20261230T044140Z-H07 BUILD_SLOT_OWNER=elden:elden-20261230T044140Z-H07 flock -w 900 device/out/daily-elden-20261230T044140Z/compile-1.lock kernel/build/scripts/build-kernel.sh olddefconfig
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: olddefconfig
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H07”
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H07”
+Cacheable calls:   155628 / 218796 (71.13%)
+  Hits:             69274 / 155628 (44.51%)
+    Direct:         28127 /  69274 (40.60%)
+    Preprocessed:   41147 /  69274 (59.40%)
+  Misses:           86354 / 155628 (55.49%)
+Uncacheable calls:  63168 / 218796 (28.87%)
+rc=0 end=2026-12-30T04:55:52Z
+12862581d47a0661820aad9ab87fce037beea2e10c47650b9f8c9aba8653ec9e  kernel/cache/trees/active/daily-elden-20261230T044140Z-H07/.config
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_BOOT_CONFIG=y
+CONFIG_ARM64_BTI_KERNEL=y
+CONFIG_DEBUG_FS=y
+CONFIG_MFD_SPMI_PMIC=y
+CONFIG_POWER_RESET_QCOM_PON=y
+CONFIG_INPUT_PM8941_PWRKEY=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_COMPRESS=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_PSTORE_RAM=y
+CONFIG_PSTORE_ZONE=m
+CONFIG_PSTORE_BLK=m
+CONFIG_PSTORE_BLK_BLKDEV="/dev/disk/by-partlabel/pstoreblk"
+CONFIG_PSTORE_BLK_KMSG_SIZE=256
+CONFIG_PSTORE_BLK_MAX_REASON=2
+CONFIG_PSTORE_BLK_PMSG_SIZE=1024
+CONFIG_PSTORE_BLK_CONSOLE_SIZE=2048
+CONFIG_KEXEC_FILE=y
+CONFIG_CRASH_DUMP=y
+[abi] 目标: kernel/cache/trees/active/daily-elden-20261230T044140Z-H07/.config
+[abi] 参考: kernel/build/patches/config-daily-c3-uinput-20261113
+[abi] ── ABI 敏感项比对 ──
+  [ok]   CONFIG_SUSPEND               y
+  [ok]   CONFIG_PM_SLEEP              y
+  [ok]   CONFIG_PM_SLEEP_SMP          y
+  [ok]   CONFIG_PM                    y
+  [ok]   CONFIG_PM_GENERIC_DOMAINS    y
+  [ok]   CONFIG_DEBUG_LOCK_ALLOC      __NOT_SET__
+  [ok]   CONFIG_LOCKDEP               __ABSENT__
+  [ok]   CONFIG_PROVE_LOCKING         __NOT_SET__
+  [ok]   CONFIG_NUMA                  y
+  [ok]   CONFIG_HOTPLUG_CPU           y
+  [ok]   CONFIG_CPUMASK_OFFSTACK      y
+  [ok]   CONFIG_NR_CPUS               512
+  [ok]   CONFIG_PREEMPT               y
+  [ok]   CONFIG_PREEMPT_COUNT         y
+  [ok]   CONFIG_PREEMPTION            y
+  [ok]   CONFIG_PREEMPT_RT            __ABSENT__
+  [ok]   CONFIG_ARM64_VA_BITS         52
+  [ok]   CONFIG_ARM64_VA_BITS_39      __NOT_SET__
+  [ok]   CONFIG_ARM64_VA_BITS_48      __NOT_SET__
+  [ok]   CONFIG_ARM64_VA_BITS_52      y
+  [ok]   CONFIG_ARM64_4K_PAGES        y
+  [ok]   CONFIG_ARM64_16K_PAGES       __NOT_SET__
+  [ok]   CONFIG_ARM64_64K_PAGES       __NOT_SET__
+  [ok]   CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE y
+  [ok]   CONFIG_CC_OPTIMIZE_FOR_SIZE  __NOT_SET__
+  [ok]   CONFIG_SMP                   y
+  [ok]   CONFIG_MODVERSIONS           __NOT_SET__
+[abi] ✅ ABI 敏感项与参考一致（27 项）
+abi rc=0
+2026-12-30T04:55:52Z
+ELDEN_SLOT_STRICT=1 JOBS=5 KDIR=kernel/cache/trees/active/daily-elden-20261230T044140Z-H07 BUILD_SLOT_OWNER=elden:elden-20261230T044140Z-H07 flock -w 900 device/out/daily-elden-20261230T044140Z/compile-1.lock kernel/build/scripts/build-kernel.sh drivers/input/misc/pm8941-pwrkey.o drivers/power/reset/qcom-pon.o drivers/mfd/qcom-spmi-pmic.o fs/pstore/ram.o fs/pstore/ram_core.o fs/pstore/blk.o fs/pstore/zone.o fs/pstore/platform.o fs/pstore/pmsg.o init/initramfs.o init/main.o lib/bootconfig.o kernel/crash_core.o kernel/crash_reserve.o kernel/kexec_file.o kernel/kexec_core.o kernel/panic.o arch/arm64/kernel/crash_dump.o arch/arm64/kernel/machine_kexec_file.o arch/arm64/kernel/kexec_image.o
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: drivers/input/misc/pm8941-pwrkey.o drivers/power/reset/qcom-pon.o drivers/mfd/qcom-spmi-pmic.o fs/pstore/ram.o fs/pstore/ram_core.o fs/pstore/blk.o fs/pstore/zone.o fs/pstore/platform.o fs/pstore/pmsg.o init/initramfs.o init/main.o lib/bootconfig.o kernel/crash_core.o kernel/crash_reserve.o kernel/kexec_file.o kernel/kexec_core.o kernel/panic.o arch/arm64/kernel/crash_dump.o arch/arm64/kernel/machine_kexec_file.o arch/arm64/kernel/kexec_image.o
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H07”
+  UPD     arch/arm64/include/generated/uapi/asm/ioctl.h
+  UPD     arch/arm64/include/generated/uapi/asm/kvm_para.h
+  UPD     arch/arm64/include/generated/uapi/asm/errno.h
+  UPD     include/generated/uapi/linux/version.h
+  UPD     arch/arm64/include/generated/uapi/asm/ioctls.h
+  UPD     arch/arm64/include/generated/uapi/asm/ipcbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/msgbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/poll.h
+  UPD     include/generated/compile.h
+  UPD     arch/arm64/include/generated/uapi/asm/resource.h
+  HOSTCC  scripts/dtc/dtc.o
+  UPD     arch/arm64/include/generated/uapi/asm/sembuf.h
+  HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/fstree.o
+  UPD     arch/arm64/include/generated/uapi/asm/shmbuf.h
+  UPD     arch/arm64/include/generated/uapi/asm/siginfo.h
+  UPD     arch/arm64/include/generated/uapi/asm/socket.h
+  UPD     arch/arm64/include/generated/uapi/asm/sockios.h
+  UPD     arch/arm64/include/generated/uapi/asm/stat.h
+  UPD     arch/arm64/include/generated/uapi/asm/swab.h
+  UPD     include/config/kernel.release
+  UPD     arch/arm64/include/generated/uapi/asm/termbits.h
+  UPD     arch/arm64/include/generated/uapi/asm/termios.h
+  UPD     include/generated/utsrelease.h
+  UPD     arch/arm64/include/generated/uapi/asm/types.h
+  SYSHDR  arch/arm64/include/generated/uapi/asm/unistd_64.h
+  HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/treesource.o
+  UPD     arch/arm64/include/generated/asm/early_ioremap.h
+  UPD     arch/arm64/include/generated/asm/mcs_spinlock.h
+  UPD     arch/arm64/include/generated/asm/mmzone.h
+  UPD     arch/arm64/include/generated/asm/qrwlock.h
+  UPD     arch/arm64/include/generated/asm/qspinlock.h
+  UPD     arch/arm64/include/generated/asm/parport.h
+  UPD     arch/arm64/include/generated/asm/user.h
+  UPD     arch/arm64/include/generated/asm/cpu_device_id.h
+  UPD     arch/arm64/include/generated/asm/delay.h
+  UPD     arch/arm64/include/generated/asm/device.h
+  UPD     arch/arm64/include/generated/asm/div64.h
+  UPD     arch/arm64/include/generated/asm/dma-mapping.h
+  UPD     arch/arm64/include/generated/asm/dma.h
+  UPD     arch/arm64/include/generated/asm/emergency-restart.h
+  UPD     arch/arm64/include/generated/asm/hw_irq.h
+  UPD     arch/arm64/include/generated/asm/irq_regs.h
+  UPD     arch/arm64/include/generated/asm/kdebug.h
+  HOSTCC  scripts/dtc/srcpos.o
+  UPD     arch/arm64/include/generated/asm/kmap_size.h
+  UPD     arch/arm64/include/generated/asm/local.h
+  UPD     arch/arm64/include/generated/asm/local64.h
+  UPD     arch/arm64/include/generated/asm/mmiowb.h
+  UPD     arch/arm64/include/generated/asm/msi.h
+  UPD     arch/arm64/include/generated/asm/percpu_types.h
+  UPD     arch/arm64/include/generated/asm/serial.h
+  UPD     arch/arm64/include/generated/asm/softirq_stack.h
+  UPD     arch/arm64/include/generated/asm/switch_to.h
+  UPD     arch/arm64/include/generated/asm/trace_clock.h
+  UPD     arch/arm64/include/generated/asm/unwind_user.h
+  UPD     arch/arm64/include/generated/asm/vga.h
+  UPD     arch/arm64/include/generated/asm/video.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_32.h
+  SYSTBL  arch/arm64/include/generated/asm/syscall_table_64.h
+  SYSHDR  arch/arm64/include/generated/asm/unistd_32.h
+  SYSHDR  arch/arm64/include/generated/asm/unistd_compat_32.h
+  HOSTCC  scripts/dtc/checks.o
+  HOSTCC  scripts/dtc/util.o
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/libfdt/fdt.o
+  HOSTCC  scripts/dtc/libfdt/fdt_ro.o
+  HOSTCC  scripts/dtc/libfdt/fdt_wip.o
+  HOSTCC  scripts/dtc/libfdt/fdt_sw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_rw.o
+  HOSTCC  scripts/dtc/libfdt/fdt_strerror.o
+  HOSTCC  scripts/dtc/libfdt/fdt_empty_tree.o
+  HOSTCC  scripts/dtc/libfdt/fdt_addresses.o
+  HOSTCC  scripts/dtc/libfdt/fdt_overlay.o
+  HOSTCC  scripts/dtc/fdtoverlay.o
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTLD  scripts/dtc/fdtoverlay
+  HOSTLD  scripts/dtc/dtc
+  HOSTCC  scripts/gen_init_cpio
+  HOSTCC  scripts/kallsyms.o
+  HOSTCC  scripts/kallsyms-sysmap.o
+  HOSTCC  scripts/elf-parse.o
+  HOSTCC  scripts/sorttable.o
+  HOSTCC  scripts/asn1_compiler
+  HOSTCC  scripts/tracepoint-update.o
+  HOSTLD  scripts/kallsyms
+  HOSTLD  scripts/sorttable
+  HOSTLD  scripts/tracepoint-update
+  GEN     arch/arm64/include/generated/asm/cpucap-defs.h
+  GEN     arch/arm64/include/generated/asm/kernel-hwcap.h
+  GEN     arch/arm64/include/generated/asm/sysreg-defs.h
+  CC      kernel/bounds.s
+  UPD     include/generated/timeconst.h
+  UPD     include/generated/bounds.h
+  CC      arch/arm64/kernel/asm-offsets.s
+  UPD     include/generated/asm-offsets.h
+  CC      kernel/sched/rq-offsets.s
+  UPD     include/generated/rq-offsets.h
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  AS      arch/arm64/kernel/vdso/note.o
+  AS      arch/arm64/kernel/vdso/sigreturn.o
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  AS      arch/arm64/kernel/vdso/vgetrandom-chacha.o
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  RUSTC L rust/core.o
+  CC      rust/helpers/helpers.o
+  BINDGEN rust/bindings/bindings_generated.rs
+  BINDGEN rust/bindings/bindings_helpers_generated.rs
+  RUSTC PL rust/host/libproc_macro2.rlib
+  BINDGEN rust/uapi/uapi_generated.rs
+  RSCPP     rust/kernel/generated_arch_static_branch_asm.rs
+  RSCPP     rust/kernel/generated_arch_warn_asm.rs
+  RSCPP     rust/kernel/generated_arch_reachable_asm.rs
+  EXPORTS rust/exports_helpers_generated.h
+  RUSTC PL rust/host/libquote.rlib
+  RUSTC PL rust/host/libsyn.rlib
+  RUSTC P rust/libpin_init_internal.so
+  RUSTC P rust/libmacros.so
+  RUSTC P rust/libzerocopy_derive.so
+  EXPORTS rust/exports_core_generated.h
+  RUSTC L rust/compiler_builtins.o
+  RUSTC L rust/ffi.o
+  RUSTC L rust/pin_init.o
+  RUSTC L rust/zerocopy.o
+  RUSTC M rust/libconst_eval_select.rmeta
+  RUSTC L rust/const_eval_select.o
+  EXPORTS rust/exports_const_eval_select_generated.h
+  RUSTC L rust/bindings.o
+  RUSTC L rust/uapi.o
+  EXPORTS rust/exports_bindings_generated.h
+  RUSTC L rust/kernel.o
+  EXPORTS rust/exports_kernel_generated.h
+  CC      init/initramfs.o
+  CC      arch/arm64/kernel/crash_dump.o
+  CC      kernel/crash_core.o
+  CC      fs/pstore/ram.o
+  CC      drivers/input/misc/pm8941-pwrkey.o
+  CC      arch/arm64/kernel/machine_kexec_file.o
+  CC      init/main.o
+  CC      kernel/crash_reserve.o
+  CC      fs/pstore/ram_core.o
+  CC      arch/arm64/kernel/kexec_image.o
+  CC      kernel/kexec_file.o
+  CC [M]  fs/pstore/blk.o
+  CC      drivers/mfd/qcom-spmi-pmic.o
+  CC      drivers/power/reset/qcom-pon.o
+  CC [M]  fs/pstore/zone.o
+  CC      fs/pstore/platform.o
+  CC      kernel/kexec_core.o
+  CC      kernel/panic.o
+  CC      lib/bootconfig.o
+  CC      fs/pstore/pmsg.o
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H07”
+Cacheable calls:   155720 / 218917 (71.13%)
+  Hits:             69306 / 155720 (44.51%)
+    Direct:         28132 /  69306 (40.59%)
+    Preprocessed:   41174 /  69306 (59.41%)
+  Misses:           86414 / 155720 (55.49%)
+Uncacheable calls:  63197 / 218917 (28.87%)
+rc=0 end=2026-12-30T04:56:08Z
+12862581d47a0661820aad9ab87fce037beea2e10c47650b9f8c9aba8653ec9e  kernel/cache/trees/active/daily-elden-20261230T044140Z-H07/.config
+object-tree kernel.release=7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752-dirty
+2026-12-30T04:56:08Z

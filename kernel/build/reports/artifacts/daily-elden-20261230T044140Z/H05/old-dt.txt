@@ -1,0 +1,25 @@
+VK213 device/out/boot-elden-vk213.img sha256 9c566a375c91b7e8624b1ffd0ebb92a896361d53afe88a05e4ba0983654769a3 DTB 153467 0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+VK214 device/out/boot-elden-vk214.img sha256 76168b18d39b34eae3a8bfcbf255c971ecbe0059c0665b43fba410d1a6e4cf70 DTB 153467 0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+/psci compatible=arm,psci-1.0 method=smc
+/reboot-mode compatible=nvmem-reboot-mode mode-bootloader=0x2 mode-recovery=0x1
+/soc@0/spmi@c400000/pmic@0/nvram@7100/reboot-reason@48 reg=0x48,0x1 bits=0x1,0x7
+/pmic-glink compatible=qcom,sm8750-pmic-glink,qcom,sm8550-pmic-glink,qcom,pmic-glink orientation-gpios=0x33,0x3d,0x0 qcom,battery-current-inverted=True
+/soc@0/usb@a600000 status=okay dr_mode=otg usb-psy-name=qcom-battmgr-usb maximum-speed=super-speed-plus-gen2x1 port-select-gpios=0x33,0x1d,0x0 usb-role-switch=True
+/pmic-glink/connector@0 power-role=dual data-role=dual
+/soc@0/usb@a600000/ports/port@0/endpoint mux-state=0x0 usb-role-switch=True
+peer: /pmic-glink/connector@0/ports/port@0/endpoint
+/pmic-glink/connector@1 power-role=dual data-role=dual
+/soc@0/usb@a600000/ports/port@2/endpoint mux-state=0x1 usb-role-switch=True
+peer: /pmic-glink/connector@1/ports/port@0/endpoint
+/soc@0/geniqup@ac0000/i2c@a94000/redriver@4f compatible=nxp,ptn3222 qcom,param-override-seq-c1=0x40,0x6,0x22,0x7,0x65,0x8,0x3,0xa reset-gpios=0x7b,0x6,0x1
+/soc@0/iommu@15000000 compatible=qcom,sm8750-smmu-500,qcom,smmu-500,arm,mmu-500 qcom,preserve-boot-mappings=True
+/soc@0/clock-controller@100000 power-domains=0x24,0x0,0x24,0x8
+/soc@0/spmi@c400000/pmic@1/led-controller@ee00 compatible=qcom,pm8550-flash-led,qcom,spmi-flash-led status=okay qcom,battery-current-limit-microamp=0x44aa20 qcom,battery-voltage-min-microvolt=0x2b7cd0
+flash supply: /pmic-glink
+/soc@0/spmi@c400000/pmic@1/led-controller@ee00/led-0 led-sources=0x1,0x4 led-max-microamp=0xf4240 flash-max-microamp=0x1e8480 flash-max-timeout-us=0x138800
+ntc zone: []
+channel@145: []
+passive0 24 [(70000, 3000)]
+passive1 24 [(82000, 3000)]
+passive2 24 [(90000, 3000)]
+passive3 24 [(105000, 5000)]

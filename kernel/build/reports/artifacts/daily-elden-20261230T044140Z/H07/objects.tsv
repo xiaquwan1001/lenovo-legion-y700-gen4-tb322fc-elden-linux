@@ -1,0 +1,21 @@
+target	mode	bytes	mtime_utc	sha256	elf	symbol
+drivers/input/misc/pm8941-pwrkey.o	y	25848	2026-12-30T04:56:07.849358+00:00	671032b253a0a56ee2428d9265c9a430de75a572b4835eb1d15a1f0b1f5c62e6	AArch64 REL BTI PAC	pm8941_pwrkey_probe
+drivers/power/reset/qcom-pon.o	y	7568	2026-12-30T04:56:08.169355+00:00	4a3322bc3ee9a219a8e8aedecaf07a403692d8746f24850ab42145b9f6e6a106	AArch64 REL BTI PAC	qcom_pon_probe
+drivers/mfd/qcom-spmi-pmic.o	y	16344	2026-12-30T04:56:08.071356+00:00	67f7cd0d87837582b011be27aa169880ae34bd1fcec55a8e08200bbb9adb1b3a	AArch64 REL BTI PAC	pmic_spmi_probe
+fs/pstore/ram.o	y	29536	2026-12-30T04:56:07.600360+00:00	cadd6622775e18eaa2d48b51833f0d0565c9da0dfa59c374e853884afbe11476	AArch64 REL BTI PAC	ramoops_probe
+fs/pstore/ram_core.o	y	17912	2026-12-30T04:56:07.831358+00:00	6bcb4369c7d55682ea391d24d0daafe61f39b344277d4f511e8ed9245ecfa6bb	AArch64 REL BTI PAC	persistent_ram_new
+fs/pstore/blk.o	m	16072	2026-12-30T04:56:08.005356+00:00	33985fd65d51e504769d55b80bf9001a4aae2f7aaea228707d9ff2e27c24ac7b	AArch64 REL BTI PAC	psblk_generic_blk_write
+fs/pstore/zone.o	m	36144	2026-12-30T04:56:08.204355+00:00	46f27454b9b36d8b57a8430bfae3256e13d0afda1c33d847c994f5673796879c	AArch64 REL BTI PAC	psz_pstore_write
+fs/pstore/platform.o	y	25280	2026-12-30T04:56:08.227355+00:00	adfd9b5f474fc7b32497b4e90a387dc4b0ed5f37c8cbba287e5d1fc934389b03	AArch64 REL BTI PAC	pstore_dump
+fs/pstore/pmsg.o	y	5456	2026-12-30T04:56:08.363353+00:00	3ee40aa191a5147631245ff68448b4f7a550b593cee4cacd8898276391d8352c	AArch64 REL BTI PAC	pstore_register_pmsg
+init/initramfs.o	y	30824	2026-12-30T04:56:07.560360+00:00	ba221fd66eda509475320352e62ee362e07965c1d2e008de1a9989987a1bbf65	AArch64 REL BTI PAC	initrd_phys_range
+init/main.o	y	77416	2026-12-30T04:56:08.412353+00:00	ffa98b1f0a03a76074d2dc0fb8dd5e8243e1a296b772b86e0a79dba08f36ca3c	AArch64 REL BTI PAC	start_kernel
+lib/bootconfig.o	y	18552	2026-12-30T04:56:08.700351+00:00	334a2c01b6fc9a6629152bd097781163e9d0d11660e764012c14daeaf07239d5	AArch64 REL BTI PAC	xbc_init
+kernel/crash_core.o	y	17952	2026-12-30T04:56:07.574360+00:00	020fa8c61155fd15cd2a460697d3c041028abc4addfd5f5a891b64766e4a9a9b	AArch64 REL BTI PAC	__crash_kexec
+kernel/crash_reserve.o	y	13016	2026-12-30T04:56:07.795358+00:00	c03dbe18bdbd6dcdba12da03df49da5d53676b36d2f2a4dd2fa9351839218757	AArch64 REL BTI PAC	reserve_crashkernel_generic
+kernel/kexec_file.o	y	17376	2026-12-30T04:56:08.091356+00:00	78e5207d52377587923aa169f74d420448245d4537337ec6a4d9f2913de9d6c1	AArch64 REL BTI PAC	__arm64_sys_kexec_file_load
+kernel/kexec_core.o	y	26256	2026-12-30T04:56:08.396353+00:00	e9900ef67596b370d591cdd8e11c265f0119c7593026db8ddf66e69535e28fec	AArch64 REL BTI PAC	kimage_load_segment
+kernel/panic.o	y	46888	2026-12-30T04:56:08.357353+00:00	3489092ec81944534c47e7f67f0d06250f194c1b50d6771781608948b5796b06	AArch64 REL BTI PAC	vpanic
+arch/arm64/kernel/crash_dump.o	y	2760	2026-12-30T04:56:07.548360+00:00	dbb3fa01caff1b3afd59c4ebd46a93fc0e355a5278a9e6923e8d3ec7d4562a67	AArch64 REL BTI PAC	copy_oldmem_page
+arch/arm64/kernel/machine_kexec_file.o	y	6056	2026-12-30T04:56:07.726359+00:00	88f15dc630e701691e00354020958b1f8c3aa683bf4bf7dacfb4039e23b71ccc	AArch64 REL BTI PAC	load_other_segments
+arch/arm64/kernel/kexec_image.o	y	3800	2026-12-30T04:56:07.934357+00:00	c1b7851bedfadbd788fe4d7790431dcf94d2d8c6751692a1a6f4af22a0f56557	AArch64 REL BTI PAC	image_load

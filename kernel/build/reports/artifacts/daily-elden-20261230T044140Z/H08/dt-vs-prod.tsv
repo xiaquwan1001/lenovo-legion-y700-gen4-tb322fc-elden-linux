@@ -1,0 +1,17 @@
+class	node_or_path	property	prod_value	new_value	conclusion
+removed	/soc@0/geniqup@8c0000/serial@898000/bluetooth	local-bd-address	present	absent	Deliberate: per-unit public BT address is not copied from historical patch (H04: address source separately verified / not in tree). D04 must confirm BT address policy.
+removed	/soc@0/pcie@1c00000/pcie@0/wifi@0	qcom,msi-iova	0x18000000	absent	H04 requirement: baseline has no consumer, binding rejects; PCI/MSI/IOMMU allocate normally.
+moved	/soc@0/pmu@240b7400	nonposted-mmio	present	absent	BASE sm8750.dtsi upstream moved the property to pmu@240b3400 cpu-bwmon (present there in new DTB); not board change.
+changed	/soc@0/gpu@3d00000	compatible	qcom,adreno-44050000	qcom,adreno-44050001	H01/0017: board follows upstream A830 5001; a8xx_catalog.c/adreno_is_a830 already 0x44050001.
+changed	.../serial@898000/bluetooth	compatible	qcom,wcn7861-bt	qcom,wcn7861-bt,qcom,wcn7850-bt	H04/0019: dedicated 7861 first, 7850 fallback second; schema now passes.
+changed	.../i2c@a98000/haptic-controller@5a,@5b	compatible	awinic,aw86937	awinic,aw86937,awinic,aw86927	H02/0019: ordered fallback; schema now passes; FF still continuous mode per H02.
+added	/soc@0/spmi@c400000/pmic@0/adc@9000/channel@145	all	absent	reg 0x145 label pm8550_flash_led_ntc ratiometric hw-settle 200 pre-scaling 1 1 qcom,adc-tm	H05 NTC-required independent flash thermistor channel; readback N1-N3.
+added	/thermal-zones/flash-ntc-thermal	all	absent	thermal-sensors <&pmk8550_vadc 0x145> polling 0/0 passive 125000/1000	H05 NTC-required thermal zone; readback N4-N7.
+added	/soc@0/spmi@c400000/pmic@1/led-controller@ee00	io-channels/io-channel-names	absent	<&pmk8550_vadc 0x145> / flash-ntc	H05 NTC-required consumer; same provider phandle; readback N8-N12.
+added	/regulator-vsys + .../i2c@888000/pmic@2f	vin12/34/5/7-supply, vsys-supply	absent	all 5 -> /regulator-vsys	0019/H06: WL2868C five input rails; schema now passes; readback L1-L3.
+added	/soc@0/video-codec@aa00000	firmware-name	absent	qcom/sm8750/LENOVO/elden/vpu35_4v.mbn	0019/H06: board-specific signed HFI Gen2 firmware override; readback I1-I3.
+retained	/soc@0/remoteproc@6800000/glink-edge/gpr/service@3,@7	all	service@3/@7	service@3 reg3 q6apm / service@7 reg7 q6prm	Old packed DT also 3/7 (H03); BASE uses 1/2. Board-only override, mtp/qrd retain 1/2.
+added	/soc@0/isp@ad27000, cci@ac7b000, cci@ac7c000	all	absent	nodes from 0001 dtsi (19 reg/35 clk/16 irq/4 ICC, 4 iommus)	H06: CAMSS+CCI SoC nodes restored in dtsi from 0001 (no old GPU block); readback C1-C9.
+added	/cpus/cpu@*, /opp-table-cpu0,/opp-table-cpu6, /soc@0/watchdog@16410000	all	absent	upstream BASE dtsi additions	cpu OPP/interconnect and APSS watchdog nodes come from newer BASE sm8750.dtsi, not H08 edits.
+changed	/soc@0/clock-controller@ade0000	interconnects	absent	present	BASE sm8750.dtsi camcc upstream property (H06 did not edit dtsi); harmless.
+changed	/soc@0/usb@a600000	snps,resume-hs-terminations	absent	present	BASE sm8750.dtsi xHCI/PHY upstream property; board role/ports unchanged; readback U1-U12.

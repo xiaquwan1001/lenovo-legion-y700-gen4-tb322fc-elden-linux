@@ -1,0 +1,12 @@
+Parent: verify ordered series digest, git read-tree BASE + git apply --cached in a private index, compare every changed path and worktree, match config fragment before release. Duplicate paths in different patch numbers counted separately.
+# H07 5/5 938cdfc50bab62e278e0f0483dec446d81c541f8d5b8a418cd1958e09b5a4b19
+series/path coverage 5 / 5 missing set()
+decisions 0 missing set() extra set() dup []
+patches 1
+replay tree 130b8b933c5d92f1b5390c0fb802ea9490a1e0ed changed 1 out of scope set()
+worker tree vs replay: [] other untracked: []
+config 21 missing from tree: []
+build sha256 e381ef6327a15636f8b257369f87afea14ff5464e1ce58c589a73e05df22ed7e
+diagnostics: []
+RELEASED daily-elden-20261230T044140Z-H07
+2026-12-30T05:07:51Z

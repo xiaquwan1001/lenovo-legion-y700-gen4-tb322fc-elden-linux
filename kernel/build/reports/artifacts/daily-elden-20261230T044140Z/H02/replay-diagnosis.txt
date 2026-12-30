@@ -1,0 +1,15 @@
+2026-12-30T04:59:11Z
+device/out/daily-elden-20261230T044140Z/H02/replay/
+drivers/input/touchscreen/Kconfig
+drivers/input/touchscreen/Makefile
+drivers/input/misc/aw86927.c
+Documentation/devicetree/bindings/input/awinic,aw86927.yaml
+跳过补丁 'Documentation/devicetree/bindings/input/touchscreen/novatek,nt36536-ts.yaml'。
+跳过补丁 'drivers/input/touchscreen/Kconfig'。
+跳过补丁 'drivers/input/touchscreen/Makefile'。
+跳过补丁 'drivers/input/touchscreen/novatek-nvt36xxx-spi.c'。
+跳过补丁 'Documentation/devicetree/bindings/input/awinic,aw86927.yaml'。
+跳过补丁 'drivers/input/misc/aw86927.c'。
+?? kernel/display/patches/daily-elden-20261230T044140Z/H02/0001-input-nt36536-spi.patch
+?? kernel/haptics/patches/daily-elden-20261230T044140Z/H02/0002-input-aw86937-haptics.patch
+2026-12-30T04:59:11Z

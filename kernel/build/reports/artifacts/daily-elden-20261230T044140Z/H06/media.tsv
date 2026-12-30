@@ -1,0 +1,7 @@
+module	dt	entity_or_chain_expected	firmware	check
+i2c-qcom-cci + camcc-sm8750 + cambistmclkcc-sm8750	cci0/1 i2c-bus@0; camcc; cambistmclkcc	CCI 400kHz, MCLK3/4 19.2MHz	-	先核两路总线和实际编号，不预设 11/12
+wl2868c-regulator	i2c10/pmic@2f	wl2868c_vsys → camera_ldo1..5,7	-	核 5 个 supply；Failed to enable the control supply 非通过
+s5kjns + qcom-camss	cci0_i2c0/camera@56 ↔ camss port@3	s5kjns N-0056:0 → msm_csiphy3:0/1 → msm_csid0:0/1 → msm_vfe0_rdi0:0/1 → msm_vfe0_video0:0	-	后摄 SGRBG10_1X10 4080x3072 pgAA；16 B 行对齐 5104 B；设备号动态
+gc08a8 + qcom-camss	cci1_i2c0/camera@31 ↔ camss port@4	gc08a8 M-0031:0 → msm_csiphy4:0/1 → msm_csid1:0/1 → msm_vfe1_rdi0:0/1 → msm_vfe1_video0:0	-	前摄 SRGGB10_1X10 3264x2448 pRAA；行 4080 B；设备号动态
+gt9764	cci0_i2c0/lens@c	gt9764 N-000c ← s5kjns lens-focus (ancillary)	-	V4L2_CID_FOCUS_ABSOLUTE，非像素 pad
+qcom-iris	&iris video-codec@aa00000	qcom-iris-decoder (M2M；非 encoder)	qcom/sm8750/LENOVO/elden/vpu35_4v.mbn	H264/HEVC 各24帧按顺序比对同格式 framemd5；不得 fallback 或报 PAS/IOMMU 异常

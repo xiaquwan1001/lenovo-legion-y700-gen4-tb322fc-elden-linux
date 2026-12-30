@@ -1,0 +1,7 @@
+--- /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/B01/precheck/vk-kernel-identity.before.tsv	2026-12-30 15:45:31.988093913 +0800
++++ kernel/build/versions/vk-kernel-identity.tsv	2026-12-30 15:53:34.370865077 +0800
+@@ -175,3 +175,4 @@
+ pstore-guard-v2-20261226	boot-elden-pstore-guard-v2-20261226.img	-	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb-dirty	c7a2a9e0636b	0c176e8fd5eb-dirty	missing		0c176e8fd5eb	dirty	src_missing|kbin_shared2|uts_dup4
+ vk213	boot-elden-vk213.img	vk213	7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff	da666d35cd66	b0e1bc378bff	missing		b0e1bc378bff	clean	src_missing
+ vk214	boot-elden-vk214.img	vk214	7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752	d90222aee1e9	38d060ca7752	missing		38d060ca7752	clean	src_missing
++vk215	boot-elden-vk215.img	vk215	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	4ceedeabd284	e0b91505a034	missing		e0b91505a034	clean	src_missing

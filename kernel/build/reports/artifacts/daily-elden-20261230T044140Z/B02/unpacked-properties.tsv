@@ -1,0 +1,9 @@
+component	reference	reference_sha256	unpacked_sha256	size	match
+kernel.gz	kernel.gz	412c36cbb134a54d5500d8b0636692d988e068ed915442e2ec32f28327d3962f	412c36cbb134a54d5500d8b0636692d988e068ed915442e2ec32f28327d3962f	21945935	True
+Image(gzip -dc kernel)	Image(gzip -dc kernel)	4ceedeabd284fa6419366ee8e0d9e6a6fe8e160fe21dc2e89ba40497db11787e	4ceedeabd284fa6419366ee8e0d9e6a6fe8e160fe21dc2e89ba40497db11787e	65774080	True
+dtb	dtb	f7dfc9c12dd76e86ecc3bb03f2c9909b4824ef05ae84a5ee42a0a81118ade33f	f7dfc9c12dd76e86ecc3bb03f2c9909b4824ef05ae84a5ee42a0a81118ade33f	157121	True
+ramdisk	ramdisk	3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e	3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e	64595425	True
+cmdline_full	identity.CMDLINE	console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M	console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M		True
+cmdline_required_tokens	B01	elden_root=LABEL=linux|androidboot.slot_suffix=_b|crashkernel=640M	present		True
+Image_UTS	identity.UTS	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	count=8		True
+header_version	boot v2	2	2		True

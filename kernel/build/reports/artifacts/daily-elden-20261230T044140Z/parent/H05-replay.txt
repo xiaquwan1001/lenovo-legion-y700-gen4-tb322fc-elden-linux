@@ -1,0 +1,9 @@
+# H05 6/6 0dacd1fe04e4d6756a29724bf0de4276d60c31b3d87f6e20c6407c40d8466d6e
+series/path coverage 32 / 32 missing set()
+decisions 31 missing set() extra set() dup ['drivers/leds/flash/leds-qcom-flash.c']
+patches 10
+replay tree 16f0af48d72a36adcfdfb889776118f16ca7ca86 changed 30 out of scope set()
+worker tree vs replay: [] other untracked: []
+config 53 missing from tree: []
+build sha256 5eb10850bb4fb627543c328fbd0a8b4f93c38bb650dec33d2391b0bbc0b0faf4
+diagnostics: ['drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:541:13: warning: unused variable ‘i’ [-Wunused-variable]', 'drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:540:13: warning: unused variable ‘smr’ [-Wunused-variable]', 'drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:606:9: error: expected identifier or ‘(’ before ‘for’', 'drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:606:23: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘<’ token', 'drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:606:52: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘++’ token', 'drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:622:9: error: expected identifier or ‘(’ before ‘return’', 'drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:623:1: error: expected identifier or ‘(’ before ‘}’ token', 'drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:604:9: error: control reaches end of non-void function [-Werror=return-type]', 'make[6]: *** [scripts/Makefile.build:303：drivers/iommu/arm/arm-smmu/arm-smmu-qcom.o] 错误 1', 'make[6]: *** 正在等待未完成的任务....']

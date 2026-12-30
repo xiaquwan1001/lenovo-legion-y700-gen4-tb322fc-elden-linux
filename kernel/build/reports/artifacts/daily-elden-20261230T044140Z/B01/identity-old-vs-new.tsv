@@ -1,0 +1,14 @@
+scope	item	status	detail
+history	identity_table_before_sha256	recorded	7b1ef3677a81a69e99ca536930d4fe2dae94f3e9a58cabe385a5daa7198c0d18
+history	identity_table_after_sha256	recorded	38c7b3601a578beed8c257b6954e287a84b67b7aa7ab5db67cde902978832c13
+history	old_lines	preserved	177/177 old non-empty lines unchanged; diff before->after is +1 line only
+history	gate_before	recorded	identity-gate-before.log (same historical FAIL/WARN as after)
+history	check_before	recorded	identity-check-before.log rc=1: table-only 22 / scan-only 0 (pre-existing missing image rows)
+history	gate_after_historical_fails	unchanged	4 new-build hard FAIL uts_dup4 dated 20261224; 17 archived source-unavailable WARN; 9 known-issues WARN; 22 missing-image FAIL; 109 cloud-archive WARN; 10 retired OK; 6 historical names in unregistered-source line (battmgr-base/battmgr-v4/pstore-guard/pstore-guard-v2/vk213/vk214)
+history	registry_before_sha256	recorded	f4fe256bdc64fb5b5c8c9fa443f1e2ba509932179d9990d33fc5bfa66f2bb955
+history	registry_after_sha256	recorded	21a15b4e216ba5e8dc6c0ec4b9e0e973615268228705898a8b485c0152a14949
+history	registry_old_rows	preserved	vk212 and all earlier rows unchanged; single append vk215
+new	vk215_row	added	vk215 boot-elden-vk215.img vk215 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 4ceedeabd284 e0b91505a034 missing (empty) e0b91505a034 clean src_missing
+new	vk215_flags	handoff	src_missing only; exact cause: tracked kernel/geekidos-linux -> cache/src/geekidos-linux absent so vk-identity.py cannot resolve source commit refs; no duplicate UTS, tree_state=clean, manifest/payload hashes match (kernel_payload_sha256=4ceedeabd284...)
+new	check_after	recorded	identity-check.log rc=1: table-only 22 / scan-only 0; only pre-existing 22 missing-image rows, vk215 row in sync
+new	gate_after_new_hard	handoff	vk215(e0b91505a034) added to FAIL "源树缺失且未在 kernel-src-archive.tsv 逐行登记"; no exemption row written; parent to decide

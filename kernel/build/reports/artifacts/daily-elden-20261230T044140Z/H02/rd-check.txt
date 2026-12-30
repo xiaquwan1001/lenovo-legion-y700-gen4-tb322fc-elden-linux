@@ -1,0 +1,32 @@
+2026-12-30T04:48:53Z
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  device/out/ramdisk-vk181-working.cpio.gz
+gzip -dc device/out/ramdisk-vk181-working.cpio.gz | cpio -it --quiet | awk (name match; no extraction)
+lib/firmware/awinic/y700-gen4-haptic.bin
+lib/firmware/novatek_ts_csot_3k_fw.bin
+H02 firmware names in cpio listing: 2
+pipeline_rc=0
+2026-12-30T04:48:53Z
+2026-12-30T04:57:23Z
+gzip -dc "$RD" | cpio -itv --quiet (filter only the two lib/firmware names)
+-rw-r--r-- 5881 lib/firmware/awinic/y700-gen4-haptic.bin
+-rw-r--r-- 253952 lib/firmware/novatek_ts_csot_3k_fw.bin
+size_listing_rc=0
+gzip -dc "$RD" | cpio -i --quiet --to-stdout "$path" | sha256sum (stream only)
+rc=0 413216d0e8738078414fa681262439ab6d1c181f02974215e0394f102fcc08dc lib/firmware/novatek_ts_csot_3k_fw.bin
+rc=0 6413c0c0eed1edf406c7b5988ed60216a49745ef5d0248a9205027af6212cff3 lib/firmware/awinic/y700-gen4-haptic.bin
+2026-12-30T04:57:24Z
+2026-12-30T04:58:23Z
+device/versions/firmware-manifest.tsv columns 1-3 (reference only, not live)
+10 awinic/y700-gen4-haptic.bin 7f81d4b16e5b5a0c473b8c6abbd6fef6fb463f614b5b311796f81211a3f74440 429
+12 novatek_ts_csot_3k_fw.bin 413216d0e8738078414fa681262439ab6d1c181f02974215e0394f102fcc08dc 253952
+1a353cf5f7689b1fbea8eab87d25c84772c0922419c19f705ae34eb78e5f61d0  device/versions/firmware-manifest.tsv
+bash -n "$E/firmware-check.sh" && bash "$E/firmware-check.sh"
+device/out/ramdisk-vk181-working.cpio.gz: OK
+novatek_ts_csot_3k_fw.bin bytes=253952 NVT_tail=ok version_pair=ok header_end=0x250 limit=0x100 cascade=1 partitions=4
+  file_offset=592 sram=0x0 payload_bytes=130092 chunks15360=9
+  file_offset=139264 sram=0x100000 payload_bytes=88256 chunks15360=6
+  file_offset=0 sram=0x1158c0 payload_bytes=256 chunks15360=1
+  file_offset=256 sram=0x1159c0 payload_bytes=256 chunks15360=1
+awinic/y700-gen4-haptic.bin bytes=5881 sum16=0x2147 base=0x800 first=0x839 count=14 index=4 span=0xba1..0xfd2 sram_end_exclusive=0x1ef5 max=0x2000 chunks16=368
+firmware-check rc=0
+2026-12-30T04:58:25Z

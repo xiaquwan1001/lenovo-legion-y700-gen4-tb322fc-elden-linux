@@ -1,0 +1,28 @@
+diff --git a/Documentation/devicetree/bindings/sound/qcom,q6apm-dai.yaml b/Documentation/devicetree/bindings/sound/qcom,q6apm-dai.yaml
+index c1f9fc9eab645e9c871069af4ac0c030a8032ef0..7285e0857a2e769f25fd27dd5f6362133b47d274 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,q6apm-dai.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,q6apm-dai.yaml
+@@ -18,7 +18,7 @@ properties:
+ 
+   iommus:
+     minItems: 1
+-    maxItems: 2
++    maxItems: 4
+ 
+   memory-region:
+     minItems: 1
+diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+index 2b8ee6220d232526fbdb8a0abd9a3fb3f4654b5f..3be772a37a5a8cf0c0ca7aaf29a284cb082197a5 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+@@ -86,6 +86,10 @@ properties:
+     $ref: /schemas/types.yaml#/definitions/string
+     description: User visible long sound card name
+ 
++  widgets:
++    description: Pairs of widget types and names used in audio-routing.
++    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
++
+ patternProperties:
+   ".*-dai-link$":
+     description:

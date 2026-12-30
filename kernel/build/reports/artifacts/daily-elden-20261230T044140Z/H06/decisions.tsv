@@ -1,0 +1,44 @@
+series	path	decision	anchor	reason
+0003	drivers/media/platform/qcom/iris/iris_buffer.c	移植	755: iris_alloc_and_queue_additional_output_int_bufs	DRC 暂停期保留固件占用的内部缓冲，只按新容量补缺；完成路径共用 LAST/EOS 去重，保留 ERROR 返回。
+0003	drivers/media/platform/qcom/iris/iris_buffer.h	移植	120: iris_alloc_and_queue_additional_output_int_bufs	导出上述分配入口给 vdec 的 DRC 重配，而非暂停 CAPTURE 时强制回收。
+0003	drivers/media/platform/qcom/iris/iris_common.c	移植	86: A seek does not complete	OUTPUT seek 不清正在处理的 DRC；CAPTURE streamon 成功清 m2m 停止状态。
+0003	drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c	移植	159: iris_vdec_update_min_capture_bufs	Gen1 非本板默认；已有控件及 min_reqbufs 两处更新合并到同一函数，维持旧代行为。
+0003	drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c	移植	203: resolution = width << 16	解码按输入或固件回报尺寸打包，不二次 codec 对齐；编码端仍调用原对齐函数。
+0003	drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c	移植	353: unsignalled_psc_last	按缓冲属性核索引/地址/偏移；区分早启 CAPTURE、seek、真正变更与 drain，非通知 PSC 空帧重排队，有载荷取消伪 LAST。
+0003	drivers/media/platform/qcom/iris/iris_instance.h	移植	104: bool vp9_seek_psc	按实例保存早启、无通知 DRC、原地恢复、VP9 seek 与停止窗口，不共享状态。
+0003	drivers/media/platform/qcom/iris/iris_vb2.c	移植	184: inst->sequence_out = 0	两个队列各自 STREAMON 重置序号；避免预排队触发假 LAST，STREAMOFF 同步未报 DRC。
+0003	drivers/media/platform/qcom/iris/iris_vb2.h	移植	18: iris_vb2_signal_eos	声明共享 EOS 入口，正常、错误及补发 LAST 共用一次性事件门。
+0003	drivers/media/platform/qcom/iris/iris_vdec.c	移植	70: iris_vdec_update_min_capture_bufs	保留现有 UBWC/非 UBWC 格式数组；修正 0003 旧顺序，S_FMT 两支重算 min_count 后再发布；保留可见 crop、默认 Rec.709 和重配路径。
+0003	drivers/media/platform/qcom/iris/iris_vdec.h	移植	18: iris_vdec_src_change_after_seek	声明 seek 比对、早启/完成和最小队列更新接口，供 Gen1/Gen2 及 vdec 共用。
+0003	drivers/media/platform/qcom/iris/iris_vidc.c	移植	604: No source change or drain	无 DRC/drain 的 START 幂等；ERROR 仍走原命令校验，不绕过失败。
+0004	Documentation/devicetree/bindings/media/i2c/galaxycore,gc08a8.yaml	移植	23: const: galaxycore,gc08a8	上游只有不同型号；声明本板前摄复位、三供电、四 lane 及链路频率约束。
+0004	Documentation/devicetree/bindings/media/i2c/giantec,gt9764.yaml	移植	18: const: giantec,gt9764	对应后摄对焦器双电源、AAC 模式/时序与稳定时间，非像素源。
+0004	Documentation/devicetree/bindings/media/i2c/samsung,s5kjns.yaml	移植	22: const: samsung,s5kjns	后摄独立匹配串，约束三供电、端点；允许 lens-focus 和 flash-leds。
+0004	Documentation/devicetree/bindings/media/qcom,sm8750-camss.yaml	移植	17: const: qcom,sm8750-camss	匹配 0001 直连 sensor 的 legacy PHY 资源形状；不是 Kaanapali 外接 PHY/TPG 拓扑。
+0004	drivers/media/i2c/Kconfig	移植	103: config VIDEO_GC08A8	两 sensor 在 VIDEO_CAMERA_SENSOR 菜单（已有 I2C/VIDEO_DEV/FWNODE），需 PM/GPIOLIB 与 CCI_I2C；lens 在 VIDEO_CAMERA_LENS 下需 PM。
+0004	drivers/media/i2c/Makefile	移植	44: CONFIG_VIDEO_GC08A8	新增 gc08a8.o、s5kjns.o、gt9764.o 独立模块，不覆盖 GC08A3、JN1/JN5。
+0004	drivers/media/i2c/gc08a8.c	移植	488: gc08a8_power_on	前摄 0x08a8、3264×2448 RGGB10；逐路上电失败逆序回滚并返回原错；MCLK 19.2 MHz。
+0004	drivers/media/i2c/gt9764.c	移植	59: gt9764_power_on	后摄 VCM vddio→vdd；第二路失败回退第一路，写初始化失败断电并返回原错。
+0004	drivers/media/i2c/s5kjns.c	移植	387: s5kjns_power_on	后摄 0x38ee、4080×3072 GRBG10；复位/时钟顺序区别前摄，失败关已开的电源并返回原错。
+0004	drivers/media/platform/qcom/camss/Makefile	移植	11: camss-csid-980.o	review 1/10：在 680/1080 并存列表加入 980，gen3 后加 gen4；保留原 1080、TPG、VBIF。
+0004	drivers/media/platform/qcom/camss/camss-csid-980.c	移植	385: csid_sof_event(csid, i)	980 Full 独立 RUP/AUP + SET，Lite 合寄存器；首对地址由 CSID 配好后更新；用 csid_index 配对 VFE、SOF 上游 API 及四 pad 上限，同 IRQ 用时间戳区分前帧完成。
+0004	drivers/media/platform/qcom/camss/camss-csid.c	已替代	741: err_parent_put:	review 2/10：上游 csid_set_power 已按 IRQ/时钟→供电→PM→parent 逆序回滚，按 csid_index put 且保留 ret；不回退旧 id。
+0004	drivers/media/platform/qcom/camss/camss-csid.h	移植	232: extern const struct csid_hw_ops csid_ops_980	review 3/10：仅补 ops 声明；原生 reg_update/addr_update 已分存 RUP/AUP，不加旧 union，不覆盖 1080。
+0004	drivers/media/platform/qcom/camss/camss-csiphy-3ph-1-0.c	移植	809: lane_regs_2_4_0	使用 0004 的 2.4.0 lane 表、0x1000 和状态偏移 0x138；对应 0001 legacy PHY 直连，保留别代路径。
+0004	drivers/media/platform/qcom/camss/camss-vfe-gen4.c	移植	149: vfe_prepare_buffer	Full/Lite 基址分别 0x800/0x200，与 1080 不同；首批两缓冲，DMA 地址与帧增量按 256 B 单位校验。
+0004	drivers/media/platform/qcom/camss/camss-vfe.c	移植	463: ready_buf->vb.sequence = atomic_read	review 4/10：沿用上游 CSID sof_seq，先加锁验证 WM 映射；980 首 SOF 前报错，延后初始更新，RDI 行对齐 16；不重做 VFE 事件源。
+0004	drivers/media/platform/qcom/camss/camss-vfe.h	移植	140: bool reg_update_after_csid_config	review 5/10：加推迟首次地址更新标志与 gen4 ops；保留既有 addr_update 和 sof_seq，不加 frame_start/重复序号。
+0004	drivers/media/platform/qcom/camss/camss-video.c	移植	190: video->ops->prepare_buffer	review 6/10：上游 dma_contig 已替 SG，stop_subdevs 已回滚已启动的子设备；补 Gen4 对齐钩子，停流出错记录后仍停 pipeline 并 flush。
+0004	drivers/media/platform/qcom/camss/camss-video.h	移植	31: (*prepare_buffer)	可选 prepare 钩子传递 -EINVAL，仅 Gen4 注册，不强制物理连续。
+0004	drivers/media/platform/qcom/camss/camss.c	移植	4662: csid_res_8750[]	review 7/10：上游非 ISPIF 已同索引配对；加 6 PHY/5 CSID/5 VFE 和 ICC，显式 ID 0..4 与 frame_sync_en，notifier 防重复建链。
+0004	drivers/media/platform/qcom/camss/camss.h	移植	99: CAMSS_8750	review 8/10：加版本枚举，不移除 KAANAPALI/X1P42100；用既有 csid_sof_event，不引旧 camss_frame_start。
+0011	Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml	用上游	71: anyOf:	review 9/10：旧新增文件缺控制电源条件；现 binding 要求 vin7 或 vsys，保留 reset 与七路输出约束。
+0011	drivers/regulator/Kconfig	用上游	1905: config REGULATOR_WL2868C	已有单一 tristate，依赖 I2C、选择 REGMAP_I2C，配置回读 m。
+0011	drivers/regulator/Makefile	用上游	220: CONFIG_REGULATOR_WL2868C	已唯一链接 wl2868c-regulator.o；对象实编，未重复注册。
+0011	drivers/regulator/wl2868c-regulator.c	用上游	175: wl2868c_enable_control_supply	review 10/10：vsys 仅 -ENODEV 退 vin7；其他错含延迟探测原返，先上电后放复位、核 0x82、清序列、写成功才更新 LDO 跟踪，不用缺控制供电的旧版。
+0012	drivers/media/mc/mc-entity.c	移植	1278: Ancillary links have no backlink	media_create_ancillary_link 仅加入 primary->links；拆 lens/flash 时遍历 mdev->links 只删指向该实体的 ancillary，保留 data/interface 原路径。
+0015	drivers/media/i2c/gc08a8.c	移植	612: const struct v4l2_subdev_client_info *ci	set_fmt 和 get_selection 均在 sd 后传只读 ci，符合 include/media/v4l2-subdev.h:859–866。
+0015	drivers/media/i2c/s5kjns.c	移植	527: const struct v4l2_subdev_client_info *ci	set_fmt 和 get_selection 均在 sd 后传只读 ci；enum 和 get_fmt 仍按上游接口。
+0016	drivers/media/i2c/gc08a8.c	移植	642: return gc08a8_set_fmt(sd, NULL, state, &format)	init_state 是内核自调用，无用户 client，传 NULL，TRY 初始化不解引用 ci。
+0016	drivers/media/i2c/s5kjns.c	移植	557: return s5kjns_set_fmt(sd, NULL, state, &format)	init_state 自调用补 NULL 保留 state 和 TRY format，避免参数错位。
+0019	Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml	已替代	51: vsys-supply:	基线 blob 972813fbd 与 0019 目标一致，反向校验；绑定无需再贴，五个板级输入留 H08。

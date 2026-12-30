@@ -1,0 +1,24 @@
+diff --git a/drivers/hwtracing/coresight/coresight-ctcu-core.c b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+index a2709bdeab2b0d14df97f5d93dd4f119ea4acf14..5152fc317742f04b6b99bf22ce75e61c2ca85b66 100644
+--- a/drivers/hwtracing/coresight/coresight-ctcu-core.c
++++ b/drivers/hwtracing/coresight/coresight-ctcu-core.c
+@@ -295,6 +295,7 @@ static const struct of_device_id ctcu_match[] = {
+ 	{.compatible = "qcom,sa8775p-ctcu", .data = &sa8775p_cfgs},
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, ctcu_match);
+ 
+ static struct platform_driver ctcu_driver = {
+ 	.probe          = ctcu_platform_probe,
+diff --git a/drivers/hwtracing/coresight/coresight-tpda.c b/drivers/hwtracing/coresight/coresight-tpda.c
+index 9f1502fdfffe8b2c213f2b0deb8ddfafaad44865..5dfbbe68caaab35e93228bfaf362419bb0d04c9c 100644
+--- a/drivers/hwtracing/coresight/coresight-tpda.c
++++ b/drivers/hwtracing/coresight/coresight-tpda.c
+@@ -622,6 +622,7 @@ static const struct amba_id tpda_ids[] = {
+ 	},
+ 	{ 0, 0, NULL },
+ };
++MODULE_DEVICE_TABLE(amba, tpda_ids);
+ 
+ static struct amba_driver tpda_driver = {
+ 	.drv = {

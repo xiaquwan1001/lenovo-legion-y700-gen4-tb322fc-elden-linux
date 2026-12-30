@@ -1,0 +1,14 @@
+IMG=device/out/boot-elden-vk215.img
+IMAGE=kernel/cache/trees/active/daily-elden-20261230T044140Z-B01/arch/arm64/boot/Image
+DT=kernel/cache/trees/active/daily-elden-20261230T044140Z-B01/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+RD=device/out/ramdisk-vk181-working.cpio.gz
+SLIM=device/out/initramfs-slim.cpio.gz
+BUNDLE=device/out/daily-elden-20261230T044140Z/B01/stage/modules-7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034.tar.gz
+NEG=device/out/daily-elden-20261230T044140Z/B01/neg/Image
+UTS=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+CMDLINE=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M
+MODULE_COUNT=1522
+VK=vk215
+HEAD=e0b91505a034323ef80dcf3b8a2622e1cb4c7503
+BASE=38d060ca77529cafec597c5858bb937b4a774b27
+TREE=c8b0d3566ed471f67f32e4b0909d8889d2b6c4e7

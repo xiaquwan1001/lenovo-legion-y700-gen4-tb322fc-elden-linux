@@ -1,0 +1,3 @@
+M	fs/pstore/ram.c
+M	include/linux/initrd.h
+M	init/initramfs.c

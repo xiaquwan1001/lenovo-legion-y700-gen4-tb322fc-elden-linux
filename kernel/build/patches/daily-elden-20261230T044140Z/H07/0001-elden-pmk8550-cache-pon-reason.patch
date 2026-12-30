@@ -1,0 +1,307 @@
+diff --git a/drivers/input/misc/pm8941-pwrkey.c b/drivers/input/misc/pm8941-pwrkey.c
+index 34b4afbb1984bda37f83764d3460a8cb3e09c281..15c79007847255269c120f82425c3f15e931a483 100644
+--- a/drivers/input/misc/pm8941-pwrkey.c
++++ b/drivers/input/misc/pm8941-pwrkey.c
+@@ -4,6 +4,7 @@
+  * Copyright (c) 2014, Sony Mobile Communications Inc.
+  */
+ 
++#include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/errno.h>
+ #include <linux/input.h>
+@@ -12,11 +13,13 @@
+ #include <linux/ktime.h>
+ #include <linux/log2.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/platform_device.h>
+ #include <linux/reboot.h>
+ #include <linux/regmap.h>
++#include <linux/seq_file.h>
+ 
+ #define PON_REV2			0x01
+ 
+@@ -54,6 +57,22 @@
+ #define  PON_DBC_SHIFT_GEN1		6
+ #define  PON_DBC_SHIFT_GEN2		14
+ 
++/*
++ * Local elden snapshot. Keep the downstream qpnp-power-on.c offsets and
++ * treat the latched reasons as read-to-clear, not as live key state.
++ */
++#define PON_GEN23_REASON1		0xc0
++#define PON_GEN23_WARM_RESET1		0xc2
++#define PON_GEN23_POFF_REASON1		0xc5
++#define PON_GEN23_OFF_REASON		0xc7
++#define PON_GEN23_FAULT1		0xc8
++#define PON_GEN23_FAULT2		0xc9
++#define PON_GEN23_S3_RESET		0xca
++
++/* PON_OFF_REASON: which reason family this boot has to be decoded against */
++#define  PON_OFF_REASON_S3_SEQ		BIT(5)
++#define  PON_OFF_REASON_FAULT_SEQ	BIT(6)
++
+ struct pm8941_data {
+ 	unsigned int	pull_up_bit;
+ 	unsigned int	status_bit;
+@@ -81,9 +100,26 @@ struct pm8941_pwrkey {
+ 	u32 sw_debounce_time_us;
+ 	ktime_t sw_debounce_end_time;
+ 	bool last_status;
++	bool export_reason;
+ 	const struct pm8941_data *data;
+ };
+ 
++/* PON reason snapshot, filled once in probe() and then read-only (see above). */
++struct pm8941_pon_reason {
++	bool		cached;
++	bool		valid;		/* read attempt succeeded */
++	u32		base;
++	unsigned int	reason1;	/* PON_REASON1: cold power-on source */
++	unsigned int	poff_reason1;	/* POFF_REASON1: power-off reason bits */
++	unsigned int	off_reason;	/* PON_OFF_REASON: sequence selector */
++	unsigned int	warm_reset1;	/* WARM_RESET_REASON1 */
++	unsigned int	fault1;		/* FAULT_REASON1 */
++	unsigned int	fault2;		/* FAULT_REASON2 (fault vector high byte) */
++	unsigned int	s3_reset;	/* S3_RESET_REASON */
++	unsigned int	rt_sts;		/* PON_RT_STS: key state *now* */
++	char		verdict[160];	/* one-token-per-set-bit attribution */
++};
++
+ static int pm8941_reboot_notify(struct notifier_block *nb,
+ 				unsigned long code, void *unused)
+ {
+@@ -243,6 +279,193 @@ static int pm8941_pwrkey_resume(struct device *dev)
+ static DEFINE_SIMPLE_DEV_PM_OPS(pm8941_pwr_key_pm_ops,
+ 				pm8941_pwrkey_suspend, pm8941_pwrkey_resume);
+ 
++/*
++ * One snapshot per boot, shared by every PON child (the pwrkey and the resin
++ * child both probe): the registers are clear-on-read, so the second prober must
++ * reuse the cache instead of wiping the evidence.
++ */
++static struct pm8941_pon_reason pon_reason;
++static DEFINE_MUTEX(pon_reason_lock);
++
++static const char * const pm8941_poff_reason_names[] = {
++	"soft", "ps-hold", "pmic-wd", "gp1", "gp2", "kpd-and-resin", "resin",
++	"kpd-long",
++};
++
++/* FAULT_REASON1/2 is a 16-bit vector; downstream indexes it from 16 */
++static const char * const pm8941_fault_reason_names[] = {
++	"gp-fault0", "gp-fault1", "gp-fault2", "gp-fault3", "mbg-fault", "ovlo",
++	"uvlo", "avdd-rb", NULL, NULL, NULL, "fault-n", "pbs-wd", "pbs-nack",
++	"restart-pon", "otst3",
++};
++
++static const char * const pm8941_s3_reset_names[] = {
++	NULL, NULL, NULL, NULL, "s3-fault-n", "s3-pbs-wd", "s3-pbs-nack",
++	"s3-kpd-or-resin",
++};
++
++static void pm8941_pon_verdict_add(char *buf, size_t size, size_t *len,
++				   const char *name)
++{
++	if (*len >= size - 1)
++		return;
++	*len += scnprintf(buf + *len, size - *len, "%s%s", *len ? "+" : "",
++			   name);
++}
++
++static void pm8941_pon_verdict_bits(char *buf, size_t size, size_t *len,
++				    unsigned int val,
++				    const char * const *names,
++				    unsigned int nbits)
++{
++	unsigned int i;
++
++	for (i = 0; i < nbits; i++) {
++		if ((val & BIT(i)) && names[i])
++			pm8941_pon_verdict_add(buf, size, len, names[i]);
++	}
++}
++
++/* Turn the raw bits into one stable, machine-parsable token list. */
++static void pm8941_pon_build_verdict(struct pm8941_pon_reason *pr)
++{
++	char bits[144] = "";
++	size_t len = 0;
++	const char *seq = "poff";
++
++	if (!pr->valid) {
++		scnprintf(pr->verdict, sizeof(pr->verdict), "unreadable");
++		return;
++	}
++
++	if (pr->off_reason & PON_OFF_REASON_FAULT_SEQ) {
++		seq = "fault";
++		pm8941_pon_verdict_bits(bits, sizeof(bits), &len,
++					pr->fault1 | (pr->fault2 << 8),
++					pm8941_fault_reason_names, 16);
++	} else if (pr->off_reason & PON_OFF_REASON_S3_SEQ) {
++		seq = "s3";
++		pm8941_pon_verdict_bits(bits, sizeof(bits), &len, pr->s3_reset,
++					pm8941_s3_reset_names, 8);
++	} else {
++		pm8941_pon_verdict_bits(bits, sizeof(bits), &len, pr->poff_reason1,
++					pm8941_poff_reason_names, 8);
++	}
++
++	scnprintf(pr->verdict, sizeof(pr->verdict), "%s:%s", seq,
++		  len ? bits : "unknown");
++}
++
++/* Record the first error but do not retry a read-to-clear register. */
++static void pm8941_pon_read(struct pm8941_pwrkey *pwrkey, unsigned int off,
++			    unsigned int *value, int *err)
++{
++	int ret = regmap_read(pwrkey->regmap, pwrkey->baseaddr + off, value);
++
++	if (ret && !*err)
++		*err = ret;
++}
++
++static void pm8941_pon_reason_cache(struct device *dev,
++				    struct pm8941_pwrkey *pwrkey)
++{
++	struct pm8941_pon_reason *pr = &pon_reason;
++	int err = 0;
++
++	mutex_lock(&pon_reason_lock);
++	if (pr->cached)
++		goto out;
++
++	pm8941_pon_read(pwrkey, PON_GEN23_REASON1, &pr->reason1, &err);
++	pm8941_pon_read(pwrkey, PON_GEN23_WARM_RESET1, &pr->warm_reset1, &err);
++	pm8941_pon_read(pwrkey, PON_GEN23_POFF_REASON1, &pr->poff_reason1, &err);
++	pm8941_pon_read(pwrkey, PON_GEN23_OFF_REASON, &pr->off_reason, &err);
++	pm8941_pon_read(pwrkey, PON_GEN23_FAULT1, &pr->fault1, &err);
++	pm8941_pon_read(pwrkey, PON_GEN23_FAULT2, &pr->fault2, &err);
++	pm8941_pon_read(pwrkey, PON_GEN23_S3_RESET, &pr->s3_reset, &err);
++	pm8941_pon_read(pwrkey, PON_RT_STS, &pr->rt_sts, &err);
++
++	pr->base = pwrkey->baseaddr;
++	pr->valid = !err;
++	pm8941_pon_build_verdict(pr);
++	pr->cached = true;
++
++	/* reason1/2/3 = PON_REASON1 / POFF_REASON1 / PON_OFF_REASON (downstream
++	 * names), i.e. power-on source / power-off reason / sequence selector.
++	 */
++	dev_info(dev,
++		 "elden: pon reason1=%#x reason2=%#x reason3=%#x warm_reset=%#x fault1=%#x fault2=%#x pmic=%s\n",
++		 pr->reason1, pr->poff_reason1, pr->off_reason,
++		 pr->warm_reset1, pr->fault1, pr->fault2, pr->verdict);
++	dev_info(dev,
++		 "elden: pon regs base=%#x subtype=%#x layout=gen23 s3_reset=%#x rt_sts=%#x err=%d\n",
++		 pr->base, pwrkey->subtype, pr->s3_reset, pr->rt_sts, err);
++out:
++	mutex_unlock(&pon_reason_lock);
++}
++
++#ifdef CONFIG_DEBUG_FS
++static struct dentry *pm8941_pon_dir;
++static unsigned int pm8941_pon_users;
++
++/* Cached values only: reading this file must never touch the PMIC again. */
++static int pm8941_pon_reason_show(struct seq_file *s, void *unused)
++{
++	struct pm8941_pon_reason *pr = &pon_reason;
++
++	seq_printf(s, "reason1=%#x\n", pr->reason1);
++	seq_printf(s, "reason2=%#x\n", pr->poff_reason1);
++	seq_printf(s, "reason3=%#x\n", pr->off_reason);
++	seq_printf(s, "warm_reset=%#x\n", pr->warm_reset1);
++	seq_printf(s, "fault1=%#x\n", pr->fault1);
++	seq_printf(s, "fault2=%#x\n", pr->fault2);
++	seq_printf(s, "s3_reset=%#x\n", pr->s3_reset);
++	seq_printf(s, "rt_sts=%#x\n", pr->rt_sts);
++	seq_printf(s, "pmic=%s\n", pr->verdict);
++	seq_printf(s, "cached=%u\n", pr->cached);
++	seq_puts(s, "read_to_clear=cached-in-probe\n");
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(pm8941_pon_reason);
++
++static void pm8941_pon_reason_debugfs(void)
++{
++	struct dentry *file;
++
++	mutex_lock(&pon_reason_lock);
++	pm8941_pon_users++;
++	if (pm8941_pon_dir)
++		goto out;
++	pm8941_pon_dir = debugfs_create_dir("qcom_pon", NULL);
++	if (IS_ERR_OR_NULL(pm8941_pon_dir)) {
++		pm8941_pon_dir = NULL;
++		goto out;
++	}
++	file = debugfs_create_file("reason", 0444, pm8941_pon_dir, NULL,
++				   &pm8941_pon_reason_fops);
++	if (IS_ERR_OR_NULL(file)) {
++		debugfs_remove_recursive(pm8941_pon_dir);
++		pm8941_pon_dir = NULL;
++	}
++out:
++	mutex_unlock(&pon_reason_lock);
++}
++
++static void pm8941_pon_reason_debugfs_remove(void)
++{
++	mutex_lock(&pon_reason_lock);
++	if (!--pm8941_pon_users) {
++		debugfs_remove_recursive(pm8941_pon_dir);
++		pm8941_pon_dir = NULL;
++	}
++	mutex_unlock(&pon_reason_lock);
++}
++#else
++static void pm8941_pon_reason_debugfs(void) { }
++static void pm8941_pon_reason_debugfs_remove(void) { }
++#endif /* CONFIG_DEBUG_FS */
++
+ static int pm8941_pwrkey_probe(struct platform_device *pdev)
+ {
+ 	struct pm8941_pwrkey *pwrkey;
+@@ -319,6 +542,14 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
+ 		return error;
+ 	}
+ 
++	/* Never consume latched reasons on unrelated boards or PMIC layouts. */
++	if (of_machine_is_compatible("lenovo,elden") &&
++	    pwrkey->subtype == PON_SUBTYPE_GEN3_HLOS &&
++	    of_device_is_compatible(parent->of_node, "qcom,pmk8350-pon")) {
++		pm8941_pon_reason_cache(&pdev->dev, pwrkey);
++		pwrkey->export_reason = true;
++	}
++
+ 	error = of_property_read_u32(pdev->dev.of_node, "linux,code",
+ 				     &pwrkey->code);
+ 	if (error) {
+@@ -409,6 +640,10 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, pwrkey);
+ 	device_init_wakeup(&pdev->dev, wakeup);
+ 
++	/* Count only successful probes; failed probes never run remove(). */
++	if (pwrkey->export_reason)
++		pm8941_pon_reason_debugfs();
++
+ 	return 0;
+ }
+ 
+@@ -418,6 +653,10 @@ static void pm8941_pwrkey_remove(struct platform_device *pdev)
+ 
+ 	if (pwrkey->data->supports_ps_hold_poff_config)
+ 		unregister_reboot_notifier(&pwrkey->reboot_notifier);
++
++	/* Keep the cached values across unbind, even for the last child. */
++	if (pwrkey->export_reason)
++		pm8941_pon_reason_debugfs_remove();
+ }
+ 
+ static const struct pm8941_data pwrkey_data = {

@@ -1,0 +1,32 @@
+0000000000001ed8 <q6apm_send_cmd_sync>:
+    1ed8:	d503245f 	bti	c
+    1edc:	d503201f 	nop
+    1ee0:	d503201f 	nop
+    1ee4:	d503233f 	paciasp
+    1ee8:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+    1eec:	aa0103e6 	mov	x6, x1
+    1ef0:	910003fd 	mov	x29, sp
+    1ef4:	f9400801 	ldr	x1, [x0, #16]
+    1ef8:	b9436423 	ldr	w3, [x1, #868]
+    1efc:	b90008c3 	str	w3, [x6, #8]
+    1f00:	b4000221 	cbz	x1, 1f44 <q6apm_send_cmd_sync+0x6c>
+    1f04:	79463424 	ldrh	w4, [x1, #794]
+    1f08:	12001c83 	and	w3, w4, #0xff
+    1f0c:	7100009f 	cmp	w4, #0x0
+    1f10:	52800044 	mov	w4, #0x2                   	// #2
+    1f14:	1a841063 	csel	w3, w3, w4, ne	// ne = any
+    1f18:	390010c3 	strb	w3, [x6, #4]
+    1f1c:	2a0203e7 	mov	w7, w2
+    1f20:	91006005 	add	x5, x0, #0x18
+    1f24:	91014003 	add	x3, x0, #0x50
+    1f28:	9100c002 	add	x2, x0, #0x30
+    1f2c:	d2800004 	mov	x4, #0x0                   	// #0
+    1f30:	aa0103e0 	mov	x0, x1
+    1f34:	94000000 	bl	0 <audioreach_send_cmd_sync>
+			1f34: R_AARCH64_CALL26	audioreach_send_cmd_sync
+    1f38:	a8c17bfd 	ldp	x29, x30, [sp], #16
+    1f3c:	d50323bf 	autiasp
+    1f40:	d65f03c0 	ret
+    1f44:	52800043 	mov	w3, #0x2                   	// #2
+    1f48:	17fffff4 	b	1f18 <q6apm_send_cmd_sync+0x40>
+

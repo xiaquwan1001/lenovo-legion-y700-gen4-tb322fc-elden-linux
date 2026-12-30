@@ -1,0 +1,23 @@
+item	decision	evidence
+BASE	38d060ca77529cafec597c5858bb937b4a774b27 (H00 source.tsv, tree-lease take)	lease.log
+H01-H07 patches	23 patches applied in card order H01..H07 with git apply; all --check and apply rc=0; 0 conflicts	apply-H01-H07.log
+H08 patch	24th patch: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts + sm8750.dtsi only	series.tsv, integration.tsv
+0001 board DTS	took 0001 3178-line board DTS as starting point (no old SoC GPU block exists in it), fixed one comment path, applied 0019 board hunks (5 supplies, haptic/BT fallback, iris firmware-name)	sm8750-lenovo-elden.dts in H08 patch
+0001/0014 dtsi	skipped old GPU/GMU/GPUCC/GXCLKCTL block; kept upstream gpu 44050001 and gmu@3d6c000; ported gcc power-domains CX+MX, GPR 3/7 in board only, cci0/cci1/camss nodes, tnoc arm,primecell-periphid; nonposted-mmio and adreno_smmu and fastrpc non-secure already in BASE	sm8750.dtsi diff
+0017/0018 GPU 5001 + zap	upstream 5001 in dtsi; board &gpu/&gmu okay; added &gpu_zap_shader firmware-name=qcom/sm8750/gen80000_zap.mbn	dt-readback G1-G7
+0019 binding coresight-tnoc	already in BASE (allOf primecell + unevaluatedProperties); no change needed; binding re-validated in processed-schema	dtbs-check.log
+0019.1 awinic,aw88395 sync-flag	owned by H03; already in H03/BASE; board has no sync-flag (S12 checks)	dt-readback S12
+H07 ramoops	4 MiB reg, status disabled, record/console/pmsg=1/2/1 MiB, no ftrace, no-map	dt-readback M1-M8
+H07 ADSP heap	BASE sm8750.dtsi 12 MiB no-map, no reusable; unchanged	dt-readback A1-A3
+H07 PON	pmk8550.dtsi included; pon@1300 reg 1300/800; pwrkey/resin okay, KEY_POWER/KEY_VOLUMEDOWN; reboot-mode recovery 1 bootloader 2	dt-readback O1-O4
+H05 NTC-required	added vadc channel@145 (0x145, label, ratiometric, hw-settle 200, pre-scaling 1 1, qcom,adc-tm), flash-ntc-thermal zone (0/0 polling, passive 125000/1000), pm8550_flash io-channels + io-channel-names; same provider phandle on both references	dt-readback N1-N12, dt-validate clean for these nodes
+H05 USB/PTN/battmgr/SMMU/flash	board already had dual-role endpoints mux-state 0/1, ptn3222 colors, pmic-glink inverted, smmu preserve-boot-mappings, flash limits; verified readback	dt-readback U1-U12, D1-D4, N11-N12
+H04 wifi/bt	removed qcom,msi-iova; kept 9/7 PMU supplies; BT two-string compat + two firmware names; removed local-bd-address	dt-readback W1-W13, B1-B5
+H03 q6apm	GPR service 3/7 on elden only, mtp/qrd 1/2; dai iommus 4 exact SIDs; bedai dai@12; sound widgets/routing/dai links; two aw88461; wcd939x; swr1/swr2	dt-readback P1-P6, S1-S19
+H02 touch/haptics	spi4 touch novatek-ts panel0 ref, irq 162, size 19041/30401; two haptics with compat fallback; i2c6 alias	dt-readback T1-T8
+H01 display	dual DSI master only on 0, dsi1 clocks #7/#8 -> dsi0 PHY PLL (1/0), PHYs CPHY timing 14B, panel0/reset gpio98, backlight aw99706 gpio88, mdss/dpu iommus, splash_mem	dt-readback D1-D16
+H06 camera/Iris	camss+cci nodes, 3 sensors, wl2868c 5 rails, iris firmware-name	dt-readback C1-C9, L1-L3, I1-I3
+config merge	0 conflicting keys across BASE + H01-H07 fragments; only 3 keys needed adding (BTI_KERNEL, BOOT_CONFIG, QCOM_SPMI_ADC_TM5_GEN3); olddefconfig rc=0; 27/27 ABI; RUST=y, ANDROID_BINDER_IPC_RUST=y kept	config-merge.tsv, merged.config
+dtbs build	build-kernel.sh dtbs rc=0, 0 dtc warnings/errors for elden; new dtb 157121 B sha f7dfc9c1...	dtbs-build.log
+dtc readback warnings	identical 18 pre-existing warnings to prod-elden.dtb; 0 new	dtc warnings diff
+schema check	CHECK_DTBS=1 rc=0; only pre-existing videocc clocks too-long (same in BASE dtb); prod-dtb schema errors (wl2868c/BT/haptics/msi-iova) all gone	dtbs-check.log

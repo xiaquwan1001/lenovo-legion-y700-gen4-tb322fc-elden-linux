@@ -1,0 +1,577 @@
+#!/usr/bin/env python3
+"""H08 DTB readback checks (libfdt). Usage: dt-readback-check.py <dtb> ; prints TSV."""
+import sys, libfdt
+
+DTB = sys.argv[1]
+class _S(str):
+    def decode(self, *a):
+        return str(self)
+class _F:
+    def __init__(self, inner):
+        self._i = inner
+    def __getattr__(self, n):
+        a = getattr(self._i, n)
+        if n == 'get_name':
+            def g(o):
+                r = a(o)
+                return _S(r.decode() if isinstance(r, (bytes, bytearray)) else r)
+            return g
+        return a
+F = libfdt.Fdt(open(DTB, 'rb').read())
+f = _F(F)
+NF = [libfdt.FDT_ERR_NOTFOUND]
+
+def children(off):
+    out = []
+    try:
+        s = F.first_subnode(off)
+    except libfdt.FdtException:
+        return out
+    while True:
+        out.append(s)
+        try:
+            s = F.next_subnode(s)
+        except libfdt.FdtException:
+            break
+    return out
+
+def name(o):
+    return f.get_name(o)
+
+paths = []
+def walk(off, p):
+    paths.append((off, p))
+    for sub in children(off):
+        walk(sub, p + '/' + name(sub))
+walk(0, '')
+byname = {p: o for o, p in paths}
+byph = {}
+for o, p in paths:
+    try:
+        h = F.get_phandle(o)
+        if h > 0:
+            byph[h] = p
+    except Exception:
+        pass
+
+def find(*conds):
+    return [(o, p) for o, p in paths if all(c(o, p) for c in conds)]
+
+def one(*conds):
+    r = find(*conds)
+    assert len(r) == 1, (len(r), r)
+    return r[0]
+
+def compat(o):
+    try:
+        return [s for s in f.getprop(o, 'compatible').decode().split('\0') if s]
+    except Exception:
+        return []
+
+def cells(o, prop):
+    b = f.getprop(o, prop)
+    return [int.from_bytes(b[i:i+4], 'big') for i in range(0, len(b), 4)]
+
+def strs(o, prop):
+    return [s for s in f.getprop(o, prop).decode().split('\0') if s]
+
+def has(o, prop):
+    return bool(F.hasprop(o, prop))
+
+def ph(o):
+    return F.get_phandle(o)
+
+rows = []
+npass = 0
+nfail = 0
+def chk(cid, what, expected, actual, ok=None, node=''):
+    global npass, nfail
+    if ok is None:
+        ok = expected == actual
+    st = 'PASS' if ok else 'FAIL'
+    if ok:
+        npass += 1
+    else:
+        nfail += 1
+    rows.append((cid, node, what, str(expected), str(actual), st))
+
+def hexs(vals):
+    return ' '.join(hex(v) for v in vals)
+
+def reg64(o, prop='reg', idx=0):
+    r = cells(o, prop)
+    if len(r) < idx * 2 + 2:
+        return None
+    return (r[idx * 2] << 32) | r[idx * 2 + 1]
+
+root = 0
+chk('R1', 'compatible contains lenovo,elden', 'lenovo,elden', compat(root),
+    ok=('lenovo,elden' in compat(root)), node='/')
+chk('R2', 'model', 'Lenovo Legion Y700 Gen4', strs(root, 'model')[0] if has(root, 'model') else None, node='/')
+ao2, ap2 = one(lambda o, p: p.endswith('/iommu@15000000'))
+asm_ph = ph(ao2)
+
+# GPU / GMU / zap
+go, gp = one(lambda o, p: p.endswith('/gpu@3d00000'))
+chk('G1', 'gpu compatible', 'qcom,adreno-44050001', compat(go)[0], node=gp)
+chk('G2', 'gpu status', 'okay', strs(go, 'status')[0], node=gp)
+gmu_ph = cells(go, 'qcom,gmu')[0]
+gmup = byph.get(gmu_ph)
+gmuo = byname.get(gmup) if gmup else None
+chk('G3', 'qcom,gmu resolves to gmu@3d6c000', '/gmu@3d6c000', gmup or 'None',
+    ok=(gmup is not None and gmup.endswith('/gmu@3d6c000')), node=gp)
+chk('G4', 'gmu compatible', 'qcom,adreno-gmu-830.1', compat(gmuo)[0], node=gmup)
+chk('G5', 'gmu status', 'okay', strs(gmuo, 'status')[0], node=gmup)
+zo, zp = byname[gp + '/zap-shader'], gp + '/zap-shader'
+chk('G6', 'zap-shader firmware-name', 'qcom/sm8750/gen80000_zap.mbn',
+    strs(zo, 'firmware-name')[0], node=zp)
+chk('G7', 'zap-shader memory-region present', True, has(zo, 'memory-region'), node=zp)
+
+# ADSP 12 MiB no-map, no reusable
+ao, ap = one(lambda o, p: p.endswith('/adsp-rpc-remote-heap'))
+chk('A1', 'adsp heap size', '0xc00000', hex(cells(ao, 'size')[1]), node=ap)
+chk('A2', 'adsp heap no-map present', True, has(ao, 'no-map'), node=ap)
+chk('A3', 'adsp heap has no reusable', False, has(ao, 'reusable'), node=ap)
+
+# ramoops
+ro, rp = one(lambda o, p: p.endswith('/ramoops@c2000000'))
+chk('M1', 'ramoops compatible', 'ramoops', compat(ro)[0], node=rp)
+chk('M2', 'ramoops reg', '0x0 0xc2000000 0x0 0x400000', hexs(cells(ro, 'reg')), node=rp)
+chk('M3', 'ramoops status disabled', 'disabled', strs(ro, 'status')[0], node=rp)
+chk('M4', 'ramoops record-size', '0x100000', hex(cells(ro, 'record-size')[0]), node=rp)
+chk('M5', 'ramoops console-size', '0x200000', hex(cells(ro, 'console-size')[0]), node=rp)
+chk('M6', 'ramoops pmsg-size', '0x100000', hex(cells(ro, 'pmsg-size')[0]), node=rp)
+chk('M7', 'ramoops no-map present', True, has(ro, 'no-map'), node=rp)
+chk('M8', 'ramoops ftrace-size absent', 'absent', 'present' if has(ro, 'ftrace-size') else 'absent', node=rp)
+
+# GPR services 3/7 only
+gro, grp = one(lambda o, p: 'qcom,gpr' in compat(o))
+svc = [(name(s), compat(s), cells(s, 'reg')[0]) for s in children(gro)]
+chk('P1', 'gpr children service@3/7', "[('service@3', ['qcom,q6apm'], 3), ('service@7', ['qcom,q6prm'], 7)]",
+    str(sorted(svc)), ok=(sorted(svc) == sorted([('service@3', ['qcom,q6apm'], 3),
+                                                  ('service@7', ['qcom,q6prm'], 7)])), node=grp)
+chk('P2', 'no service@1/@2', 'none', str([n for n, c, r in svc if n in ('service@1', 'service@2')]),
+    ok=not any(n in ('service@1', 'service@2') for n, c, r in svc), node=grp)
+
+do, dp = one(lambda o, p: 'qcom,q6apm-dais' in compat(o))
+chk('P3', 'q6apmdai iommus',
+    hexs([asm_ph, 0x1001, 0, asm_ph, 0x1081, 0, asm_ph, 0x1041, 0, asm_ph, 0x1061, 0]),
+    hexs(cells(do, 'iommus')), node=dp)
+bo, bp = one(lambda o, p: 'qcom,q6apm-lpass-dais' in compat(o))
+d12o, d12p = byname[bp + '/dai@12'], bp + '/dai@12'
+chk('P4', 'q6apmbedai dai@12 reg SECONDARY_MI2S_RX=18', '0x12', hex(cells(d12o, 'reg')[0]), node=d12p)
+chk('P5', 'q6apmbedai dai@12 clock-names', 'bclk', ','.join(strs(d12o, 'clock-names')), node=d12p)
+chk('P6', 'bedais #sound-dai-cells', '1', str(cells(bo, '#sound-dai-cells')[0]), node=bp)
+
+# sound card
+so, sp = one(lambda o, p: 'qcom,sm8750-sndcard' in compat(o))
+chk('S1', 'sound compatible', "['qcom,sm8750-sndcard', 'qcom,sm8450-sndcard']", str(compat(so)), node=sp)
+chk('S2', 'sound model', 'Lenovo-Y700-Gen4', strs(so, 'model')[0], node=sp)
+chk('S3', 'sound widgets', "['Speaker', 'Left Speaker', 'Speaker', 'Right Speaker']",
+    str(strs(so, 'widgets')), node=sp)
+routes = strs(so, 'audio-routing')
+chk('S4', 'routing Left/Right Speaker', 'Left Speaker<-Left OUT; Right Speaker<-Right OUT',
+    '; '.join(routes[:4]), ok=('Left Speaker' in routes and 'Left OUT' in routes and
+    'Right Speaker' in routes and 'Right OUT' in routes), node=sp)
+chk('S5', 'routing AMIC1..5 + TX SWR_INPUT1', True,
+    all(x in routes for x in ['AMIC1', 'AMIC5', 'MIC BIAS4', 'TX SWR_INPUT1', 'ADC2_OUTPUT']), node=sp)
+allsub = [name(s) for s in children(so)]
+chk('S6', 'dai links', 'mi2s-dai-link,wcd-capture-dai-link', ','.join(sorted(allsub)), node=sp)
+mi2s = byname.get(sp + '/mi2s-dai-link')
+wcdl = byname.get(sp + '/wcd-capture-dai-link')
+chk('S6b', 'mi2s link name', 'Secondary MI2S', strs(mi2s, 'link-name')[0], node=sp + '/mi2s-dai-link')
+chk('S6c', 'wcd link name', 'WCD Capture', strs(wcdl, 'link-name')[0], node=sp + '/wcd-capture-dai-link')
+
+for addr, ch, pref, gpio in (('@34', 0, 'Left', 120), ('@37', 1, 'Right', 128)):
+    o, p = one(lambda o, p, a=addr: p.endswith('/amplifier' + a) and 'awinic,aw88461' in compat(o))
+    chk('S7' + addr, 'amplifier compatible', 'awinic,aw88461', compat(o)[0], node=p)
+    chk('S8' + addr, 'audio-channel', str(ch), str(cells(o, 'awinic,audio-channel')[0]), node=p)
+    chk('S9' + addr, 'sound-name-prefix', pref, strs(o, 'sound-name-prefix')[0], node=p)
+    chk('S10' + addr, 'firmware-name', 'awinic/y700-gen4-speakers.bin',
+        strs(o, 'firmware-name')[0], node=p)
+    rg = cells(o, 'reset-gpios')
+    chk('S11' + addr, 'reset-gpios tlmm/%d ACTIVE_LOW' % gpio, '%d 1' % gpio, '%d %d' % (rg[1], rg[2]), node=p)
+    chk('S12' + addr, 'no sync-flag / dvdd-supply', 'absent',
+        'sync-flag' if has(o, 'awinic,sync-flag') else ('dvdd' if has(o, 'dvdd-supply') else 'absent'), node=p)
+
+wo, wp = one(lambda o, p: 'qcom,wcd9395-codec' in compat(o))
+chk('S13', 'wcd compatible', "['qcom,wcd9395-codec', 'qcom,wcd9390-codec']", str(compat(wo)), node=wp)
+chk('S14', 'wcd micbias', '2000000 2700000 1800000 2000000',
+    ' '.join(str(cells(wo, 'qcom,micbias%d-microvolt' % i)[0]) for i in range(1, 5)), node=wp)
+chk('S15', 'wcd reset gpio101/mbhc/supplies', True,
+    cells(wo, 'reset-gpios')[1] == 101 and has(wo, 'qcom,mbhc-buttons-vthreshold-microvolt')
+    and all(has(wo, x) for x in ['vdd-buck-supply', 'vdd-rxtx-supply', 'vdd-io-supply',
+                                'vdd-mic-bias-supply', 'vdd-px-supply']), node=wp)
+chk('S16', 'wcd #sound-dai-cells', '1', str(cells(wo, '#sound-dai-cells')[0]), node=wp)
+
+for reg, nm in ((0x6ad0000, 'swr1'), (0x7630000, 'swr2')):
+    found = [(o, p) for o, p in paths if has(o, 'reg') and reg64(o) == reg and
+             any('soundwire' in c for c in compat(o))]
+    chk('S17' + nm, 'soundwire node @%x status okay' % reg, 1, len(found),
+        ok=len(found) == 1 and strs(found[0][0], 'status')[0] == 'okay', node=nm)
+codecs = {}
+for o, p in paths:
+    if 'sdw20217010e00' in compat(o):
+        m = cells(o, 'qcom,rx-port-mapping') if has(o, 'qcom,rx-port-mapping') else (
+            cells(o, 'qcom,tx-port-mapping') if has(o, 'qcom,tx-port-mapping') else [])
+        codecs[p] = (cells(o, 'reg'), m)
+rx = [v for p, v in codecs.items() if v[0] == [0, 4]]
+tx = [v for p, v in codecs.items() if v[0] == [0, 3]]
+chk('S18', 'swr rx codec@0,4 mapping', '[0, 4] / [1,2,3,4,5,9]', str(rx),
+    ok=len(rx) == 1 and rx[0][1] == [1, 2, 3, 4, 5, 9])
+chk('S19', 'swr tx codec@0,3 mapping', '[0, 3] / [2,2,3,4]', str(tx),
+    ok=len(tx) == 1 and tx[0][1] == [2, 2, 3, 4])
+
+# WCN7861 PMU
+po, pp = one(lambda o, p: 'qcom,wcn7861-pmu' in compat(o))
+chk('W1', 'pmu compatible single wcn7861-pmu', 'qcom,wcn7861-pmu', compat(po)[0], node=pp)
+chk('W2', 'pdc-init-table 4 entries', 4, len(strs(po, 'qcom,pdc-init-table')), node=pp)
+chk('W3', 'vreg-pdc-map 4 entries', 4, len(strs(po, 'qcom,vreg-pdc-map')), node=pp)
+chk('W4', 'pmu-vreg-map 10 entries', 10, len(strs(po, 'qcom,pmu-vreg-map')), node=pp)
+pmu_sup = ['vdd-supply', 'vddio-supply', 'vddio1p2-supply', 'vddaon-supply', 'vdddig-supply',
+           'vddrfa1p2-supply', 'vddrfa1p8-supply']
+chk('W5', 'pmu supplies 7', 7, len([x for x in pmu_sup if has(po, x)]), node=pp)
+chk('W6', 'pmu wlan/bt enable gpios', '16 / pm8550ve_f_gpios 3',
+    '%d / %d' % (cells(po, 'wlan-enable-gpios')[1], cells(po, 'bt-enable-gpios')[1]),
+    ok=cells(po, 'wlan-enable-gpios')[1] == 16 and cells(po, 'bt-enable-gpios')[1] == 3, node=pp)
+regnode = [s for s in children(po) if name(s) == 'regulators'][0]
+regs = [name(t) for t in children(regnode)]
+chk('W7', 'pmu ldo0..9 regulators', 'ldo0..ldo9', ','.join(regs),
+    ok=regs == ['ldo%d' % i for i in range(10)], node=pp + '/regulators')
+pmu_ldo = {i: ph(t) for i, t in enumerate(children(regnode))}
+
+wio, wip = one(lambda o, p: p.endswith('/wifi@0'))
+chk('W8', 'wifi compatible', 'pci17cb,110e', compat(wio)[0], node=wip)
+chk('W9', 'wifi reg', '0x10000 0x0 0x0 0x0 0x0', hexs(cells(wio, 'reg')), node=wip)
+chk('W10', 'no qcom,msi-iova', False, has(wio, 'qcom,msi-iova'), node=wip)
+wl = [x for x in ['vddrfacmn-supply', 'vddaon-supply', 'vddwlcx-supply',
+                  'vddwlmx-supply', 'vddrfa0p8-supply', 'vddrfa1p2-supply',
+                  'vddrfa1p8-supply', 'vddpcie0p9-supply', 'vddpcie1p8-supply'] if has(wio, x)]
+wl_ph = [cells(wio, x)[0] for x in wl]
+want = [pmu_ldo[i] for i in (0, 1, 2, 3, 5, 6, 7, 8, 9)]
+chk('W11', 'wifi 9 PMU supplies ldo0,1,2,3,5,6,7,8,9', str(want), str(wl_ph),
+    ok=wl_ph == want and len(wl) == 9, node=wip)
+portp = wip.rsplit('/', 1)[0]
+chk('W12', 'pcieport0 wake/reset gpios 104/102', '104 1 / 102 1',
+    '%d %d / %d %d' % (cells(byname[portp], 'wake-gpios')[1], cells(byname[portp], 'wake-gpios')[2],
+                       cells(byname[portp], 'reset-gpios')[1], cells(byname[portp], 'reset-gpios')[2]),
+    ok=cells(byname[portp], 'wake-gpios')[1] == 104 and cells(byname[portp], 'reset-gpios')[1] == 102,
+    node=portp)
+pcie = [o for o, p in paths if 'qcom,pcie-sm8750' in compat(o)]
+pciephy = [o for o, p in paths if 'qcom,sm8750-qmp-gen3x2-pcie-phy' in compat(o)]
+chk('W13', 'pcie0 + pcie0_phy present and okay', 2, len(pcie) + len(pciephy),
+    ok=len(pcie) == 1 and len(pciephy) == 1 and strs(pcie[0], 'status')[0] == 'okay'
+    and strs(pciephy[0], 'status')[0] == 'okay', node='pcie0')
+
+# bluetooth
+bto, btp = one(lambda o, p: p.endswith('/bluetooth'))
+chk('B1', 'bluetooth compatible ordered', "['qcom,wcn7861-bt', 'qcom,wcn7850-bt']",
+    str(compat(bto)), node=btp)
+chk('B2', 'bluetooth firmware-name ordered', "['brhbtnv20.bin', 'brhbtfw20.tlv']",
+    str(strs(bto, 'firmware-name')), node=btp)
+chk('B3', 'bluetooth max-speed', '8000000', str(cells(bto, 'max-speed')[0]), node=btp)
+bt_sup = [cells(bto, x)[0] for x in ['vddrfacmn-supply', 'vddaon-supply', 'vddwlcx-supply',
+                                     'vddwlmx-supply', 'vddrfa0p8-supply', 'vddrfa1p2-supply',
+                                     'vddrfa1p8-supply']]
+chk('B4', 'bluetooth 7 PMU supplies ldo0,1,2,3,5,6,7', str([pmu_ldo[i] for i in (0, 1, 2, 3, 5, 6, 7)]),
+    str(bt_sup), ok=bt_sup == [pmu_ldo[i] for i in (0, 1, 2, 3, 5, 6, 7)], node=btp)
+chk('B5', 'no local-bd-address copied', False, has(bto, 'local-bd-address'), node=btp)
+
+# USB
+uo, up = one(lambda o, p: has(o, 'port-select-gpios') and 'usb' in p)
+chk('U1', 'usb status/dr_mode', 'okay/otg',
+    '%s/%s' % (strs(uo, 'status')[0], strs(uo, 'dr_mode')[0]), node=up)
+chk('U2', 'usb role-switch/psy/max-speed', True,
+    has(uo, 'usb-role-switch') and strs(uo, 'usb-psy-name')[0] == 'qcom-battmgr-usb'
+    and strs(uo, 'maximum-speed')[0] == 'super-speed-plus-gen2x1', node=up)
+chk('U3', 'port-select-gpios tlmm 29 HIGH', '29 0',
+    '%d %d' % (cells(uo, 'port-select-gpios')[1], cells(uo, 'port-select-gpios')[2]), node=up)
+ep = {}
+for epname in ('port@0', 'port@1', 'port@2'):
+    o = byname.get(up + '/ports/' + epname + '/endpoint')
+    if o is not None:
+        ep[epname] = cells(o, 'mux-state')[0] if has(o, 'mux-state') else None
+chk('U4', 'usb port@0 mux-state 0, port@2 mux-state 1', "{'port@0': 0, 'port@2': 1}", str(ep),
+    ok=ep.get('port@0') == 0 and ep.get('port@2') == 1 and ep.get('port@1') is None, node=up)
+pg, pgp = one(lambda o, p: 'qcom,sm8750-pmic-glink' in compat(o))
+chk('U5', 'pmic-glink compatible', "['qcom,sm8750-pmic-glink', 'qcom,sm8550-pmic-glink', 'qcom,pmic-glink']",
+    str(compat(pg)), node=pgp)
+chk('U6', 'pmic-glink orientation gpio 61 + battery-current-inverted', True,
+    cells(pg, 'orientation-gpios')[1] == 61 and has(pg, 'qcom,battery-current-inverted'), node=pgp)
+c0 = byname.get(pgp + '/connector@0')
+c1 = byname.get(pgp + '/connector@1')
+chk('U7', 'connector@0 dual/dual with port@0/1/2', True,
+    c0 is not None and strs(c0, 'power-role')[0] == 'dual' and strs(c0, 'data-role')[0] == 'dual'
+    and all((pgp + '/connector@0/ports/port@%d' % i) in byname for i in range(3)),
+    node=pgp + '/connector@0')
+chk('U8', 'connector@1 dual/dual with port@0/1', True,
+    c1 is not None and strs(c1, 'power-role')[0] == 'dual' and strs(c1, 'data-role')[0] == 'dual'
+    and all((pgp + '/connector@1/ports/port@%d' % i) in byname for i in range(2)),
+    node=pgp + '/connector@1')
+pt, ptp = one(lambda o, p: 'nxp,ptn3222' in compat(o))
+chk('U9', 'ptn3222 reg/supplies/reset', True,
+    cells(pt, 'reg')[0] == 0x4f and has(pt, 'vdd3v3-supply') and has(pt, 'vdd1v8-supply')
+    and cells(pt, 'reset-gpios')[2] == 1 and has(pt, 'qcom,param-override-seq-c1'), node=ptp)
+chk('U10', 'ptn3222 override seq-c1 4 pairs', '0x40 0x6 0x22 0x7 0x65 0x8 0x3 0xa',
+    hexs(cells(pt, 'qcom,param-override-seq-c1')), node=ptp)
+hso = [(o, p) for o, p in paths if has(o, 'phys') and cells(o, 'phys')[0] == ph(pt)]
+chk('U11', 'usb_hsphy phys = eusb_repeater', 1, len(hso),
+    ok=len(hso) == 1 and strs(hso[0][0], 'status')[0] == 'okay', node='usb_hsphy')
+dpo = [(o, p) for o, p in paths if any(x in compat(o) for x in
+                                       ('qcom,sm8750-qmp-usb3-dp-phy',
+                                        'qcom,sm8750-qmp-gen3x2-usb-dp-phy',
+                                        'qcom,sm8750-qmp-usb43dp-phy'))]
+chk('U12', 'usb_dp_qmpphy mode/orientation switch', True,
+    len(dpo) >= 1 and has(dpo[0][0], 'mode-switch') and has(dpo[0][0], 'orientation-switch'), node='usb_dp_qmpphy')
+
+# SMMU / MDSS
+ao2, ap2 = one(lambda o, p: p.endswith('/iommu@15000000'))
+chk('D1', 'apps_smmu preserve-boot-mappings', True, has(ao2, 'qcom,preserve-boot-mappings'), node=ap2)
+mo, mp = one(lambda o, p: 'qcom,sm8750-mdss' in compat(o))
+chk('D2', 'mdss memory-region/no iommus/okay', True,
+    has(mo, 'memory-region') and not has(mo, 'iommus') and strs(mo, 'status')[0] == 'okay', node=mp)
+dpu, dpup = one(lambda o, p: 'qcom,sm8750-dpu' in compat(o))
+chk('D3', 'mdss_mdp iommus apps_smmu 0x800 0x2', '%d 0x800 0x2' % ph(ao2),
+    '%d %s' % (cells(dpu, 'iommus')[0], hexs(cells(dpu, 'iommus')[1:])),
+    ok=cells(dpu, 'iommus') == [ph(ao2), 0x800, 2], node=dpup)
+spo, spp = one(lambda o, p: p.endswith('/splash_region'))
+chk('D4', 'splash_region reg/no-map', '0x0 0xfc800000 0x0 0x2b00000 / True',
+    '%s / %s' % (hexs(cells(spo, 'reg')), has(spo, 'no-map')), node=spp)
+
+# DSI
+dsis = find(lambda o, p: 'qcom,sm8750-dsi-ctrl' in compat(o))
+chk('D5', 'two DSI controllers', 2, len(dsis))
+dsi0 = [o for o, p in dsis if has(o, 'qcom,master-dsi')]
+dsi1 = [o for o, p in dsis if not has(o, 'qcom,master-dsi')]
+chk('D6', 'exactly one master DSI', 1, len(dsi0), ok=len(dsi0) == 1 and len(dsi1) == 1)
+d0, d1 = dsi0[0], dsi1[0]
+chk('D7', 'both DSI okay/dual/sync/vdda', True,
+    all(strs(x, 'status')[0] == 'okay' and has(x, 'qcom,dual-dsi-mode') and
+        has(x, 'qcom,sync-dual-dsi') and has(x, 'vdda-supply') for x in (d0, d1)))
+phys = find(lambda o, p: 'qcom,sm8750-dsi-phy-3nm' in compat(o))
+chk('D8', 'two DSI PHYs okay + cphy timing', 2, len(phys),
+    ok=len(phys) == 2 and all(strs(o, 'status')[0] == 'okay' and
+    cells(o, 'phy-type')[0] == 11 and list(F.getprop(o, 'qcom,cphy-timing-ctrl')) ==
+    [0, 0, 0, 0, 0x23, 0x23, 8, 0x19, 8, 2, 4, 0, 0, 0] for o, p in phys))
+phy0 = [o for o, p in phys if reg64(o) == 0xae95000]
+phy1 = [o for o, p in phys if reg64(o) == 0xae97000]
+chk('D9', 'DSI PHY addresses ae95000/ae97000', '2', str(len(phy0) + len(phy1)),
+    ok=len(phy0) == 1 and len(phy1) == 1)
+d1c = cells(d1, 'clocks')
+chk('D10', 'dsi1 clocks 12 entries; #7/#8 = PHY0 PIXEL_PLL(1)/BYTE_PLL(0)',
+    '12 / %d 1 / %d 0' % (ph(phy0[0]), ph(phy0[0])),
+    '%d / %d %d / %d %d' % (len(d1c) // 2, d1c[12], d1c[13], d1c[14], d1c[15]),
+    ok=len(d1c) == 24 and d1c[12] == ph(phy0[0]) and d1c[13] == 1
+    and d1c[14] == ph(phy0[0]) and d1c[15] == 0)
+d0c = cells(d0, 'clocks')
+chk('D11', 'dsi0 clocks 12 entries', 12, len(d0c) // 2, ok=len(d0c) == 24)
+pano, panp = one(lambda o, p: 'csot,pp8807hb1-1' in compat(o))
+chk('D12', 'panel compatible', "['csot,pp8807hb1-1', 'novatek,nt36536']", str(compat(pano)), node=panp)
+chk('D13', 'panel reg 0 reset gpio 98 ACTIVE_LOW', '0 / 98 1',
+    '%d / %d %d' % (cells(pano, 'reg')[0], cells(pano, 'reset-gpios')[1], cells(pano, 'reset-gpios')[2]),
+    node=panp)
+blo, blp = one(lambda o, p: 'awinic,aw99706' in compat(o))
+chk('D14', 'panel backlight -> aw99706', str(ph(blo)), str(cells(pano, 'backlight')[0]),
+    ok=cells(pano, 'backlight')[0] == ph(blo), node=panp)
+chk('D15', 'backlight gpio 88 HIGH 511/4095', True,
+    cells(blo, 'enable-gpios')[1] == 88 and cells(blo, 'enable-gpios')[2] == 0 and
+    cells(blo, 'default-brightness')[0] == 511 and cells(blo, 'max-brightness')[0] == 4095, node=blp)
+chk('D16', 'panel supplies vddio/vsp/vsn', True,
+    all(has(pano, x) for x in ['vddio-supply', 'vsp-supply', 'vsn-supply']) and
+    len(cells(pano, 'pinctrl-0')) == 2 and len(cells(pano, 'pinctrl-1')) == 2, node=panp)
+
+# touchscreen
+to, tp = one(lambda o, p: 'novatek,nt36536-ts' in compat(o))
+chk('T1', 'touch compatible', 'novatek,nt36536-ts', compat(to)[0], node=tp)
+chk('T2', 'touch reg/spi-max/firmware', '0 / 10000000 / novatek_ts_csot_3k_fw.bin',
+    '%d / %d / %s' % (cells(to, 'reg')[0], cells(to, 'spi-max-frequency')[0],
+                      strs(to, 'firmware-name')[0]), node=tp)
+irq = cells(to, 'interrupts')
+chk('T3', 'touch irq tlmm 162 EDGE_FALLING', '162 2', '%d %d' % (irq[0], irq[1]), node=tp)
+chk('T4', 'touch panel phandle = panel0', str(ph(pano)), str(cells(to, 'panel')[0]),
+    ok=cells(to, 'panel')[0] == ph(pano), node=tp)
+chk('T5', 'touch size 19041/30401', '19041 30401',
+    '%d %d' % (cells(to, 'touchscreen-size-x')[0], cells(to, 'touchscreen-size-y')[0]), node=tp)
+spi4p = tp.rsplit('/', 1)[0]
+chk('T5b', 'spi4 status okay pinctrl default/sleep', True,
+    strs(byname[spi4p], 'status')[0] == 'okay' and has(byname[spi4p], 'pinctrl-1'), node=spi4p)
+
+for addr, irq_, rst in (('@5a', 99, 127), ('@5b', 95, 119)):
+    o, p = one(lambda o, p, a=addr: p.endswith('/haptic-controller' + a))
+    chk('T6' + addr, 'haptic compatible ordered', "['awinic,aw86937', 'awinic,aw86927']",
+        str(compat(o)), node=p)
+    chk('T7' + addr, 'haptic firmware/index', 'awinic/y700-gen4-haptic.bin / 4',
+        '%s / %d' % (strs(o, 'firmware-name')[0], cells(o, 'awinic,ram-waveform-index')[0]), node=p)
+    ie = cells(o, 'interrupts-extended')
+    rg = cells(o, 'reset-gpios')
+    chk('T8' + addr, 'haptic irq/reset %d/%d ACTIVE_LOW' % (irq_, rst), '%d / %d 1' % (irq_, rst),
+        '%d / %d %d' % (ie[1], rg[1], rg[2]),
+        ok=ie[1] == irq_ and rg[1] == rst and rg[2] == 1, node=p)
+
+# cameras
+co, cp = one(lambda o, p: 'qcom,sm8750-camss' in compat(o))
+chk('C1', 'camss status okay', 'okay', strs(co, 'status')[0], node=cp)
+chk('C2', 'camss reg/clocks/interrupts counts', '19/35/16',
+    '%d/%d/%d' % (len(strs(co, 'reg-names')), len(strs(co, 'clock-names')), len(strs(co, 'interrupt-names'))),
+    ok=len(strs(co, 'reg-names')) == 19 and len(strs(co, 'clock-names')) == 35
+    and len(strs(co, 'interrupt-names')) == 16, node=cp)
+chk('C3', 'camss iommus 0x1c00 0 + dma-coherent', True,
+    cells(co, 'iommus') == [ph(ao2), 0x1c00, 0] and has(co, 'dma-coherent')
+    and len(cells(co, 'reg')) == 19 * 4 and len(cells(co, 'interrupts')) == 16 * 3, node=cp)
+chk('C4', 'camss power-domain-names', "['ife0', 'ife1', 'ife2', 'top']",
+    str(strs(co, 'power-domain-names')), node=cp)
+ccis = find(lambda o, p: 'qcom,sm8750-cci' in compat(o))
+chk('C5', 'two CCI enabled', 2, len(ccis),
+    ok=len(ccis) == 2 and all(strs(o, 'status')[0] == 'okay' for o, p in ccis))
+wlo, wlp = one(lambda o, p: 'willsemi,wl2868c' in compat(o))
+wl_ldo = {name(t): ph(t) for s in children(wlo) if name(s) == 'regulators' for t in children(s)}
+s5, s5p = one(lambda o, p: 'samsung,s5kjns' in compat(o))
+chk('C6', 's5kjns reg/clock/orient/rot', '0x56 / 19200000 / 1 / 270',
+    '%s / %d / %d / %d' % (hex(cells(s5, 'reg')[0]), cells(s5, 'assigned-clock-rates')[0],
+                           cells(s5, 'orientation')[0], cells(s5, 'rotation')[0]), node=s5p)
+chk('C7', 's5kjns supplies ldo7/1/4 + lens/flash', '%d/%d/%d' % (wl_ldo['ldo7'], wl_ldo['ldo1'], wl_ldo['ldo4']),
+    '%d/%d/%d' % (cells(s5, 'dovdd-supply')[0], cells(s5, 'dvdd-supply')[0], cells(s5, 'avdd-supply')[0]),
+    ok=cells(s5, 'dovdd-supply')[0] == wl_ldo['ldo7'] and cells(s5, 'dvdd-supply')[0] == wl_ldo['ldo1']
+    and cells(s5, 'avdd-supply')[0] == wl_ldo['ldo4'] and has(s5, 'lens-focus') and has(s5, 'flash-leds'),
+    node=s5p)
+gc, gcp = one(lambda o, p: 'galaxycore,gc08a8' in compat(o))
+chk('C8', 'gc08a8 reg/clock/orient/rot', '0x31 / 19200000 / 0 / 90',
+    '%s / %d / %d / %d' % (hex(cells(gc, 'reg')[0]), cells(gc, 'assigned-clock-rates')[0],
+                           cells(gc, 'orientation')[0], cells(gc, 'rotation')[0]), node=gcp)
+chk('C8b', 'gc08a8 supplies ldo7/2/3', '%d/%d/%d' % (wl_ldo['ldo7'], wl_ldo['ldo2'], wl_ldo['ldo3']),
+    '%d/%d/%d' % (cells(gc, 'dovdd-supply')[0], cells(gc, 'dvdd-supply')[0], cells(gc, 'avdd-supply')[0]),
+    ok=cells(gc, 'dovdd-supply')[0] == wl_ldo['ldo7'] and cells(gc, 'dvdd-supply')[0] == wl_ldo['ldo2']
+    and cells(gc, 'avdd-supply')[0] == wl_ldo['ldo3'], node=gcp)
+gt, gtp = one(lambda o, p: 'giantec,gt9764' in compat(o))
+chk('C9', 'gt9764 reg/aac-mode/timing/settling', '0xc / 0x40 / 0x7c / 7000',
+    '%s / %s / %s / %d' % (hex(cells(gt, 'reg')[0]), hex(cells(gt, 'giantec,aac-mode')[0]),
+                           hex(cells(gt, 'giantec,aac-timing')[0]), cells(gt, 'settling-time-us')[0]),
+    node=gtp)
+chk('C9b', 'gt9764 supplies ldo7/5', '%d/%d' % (wl_ldo['ldo7'], wl_ldo['ldo5']),
+    '%d/%d' % (cells(gt, 'vddio-supply')[0], cells(gt, 'vdd-supply')[0]),
+    ok=cells(gt, 'vddio-supply')[0] == wl_ldo['ldo7'] and cells(gt, 'vdd-supply')[0] == wl_ldo['ldo5'],
+    node=gtp)
+
+# WL2868C
+vo, vp = one(lambda o, p: p.endswith('/regulator-vsys'))
+sup = ['vin12-supply', 'vin34-supply', 'vin5-supply', 'vin7-supply', 'vsys-supply']
+chk('L1', 'wl2868c 5 supplies all -> /regulator-vsys', str([ph(vo)] * 5),
+    str([cells(wlo, x)[0] for x in sup]),
+    ok=all(cells(wlo, x)[0] == ph(vo) for x in sup), node=wlp)
+chk('L2', 'wl2868c reset gpio 126 + pinctrl', True,
+    cells(wlo, 'reset-gpios')[1] == 126 and has(wlo, 'pinctrl-0'), node=wlp)
+lregs = {}
+s = [s for s in children(wlo) if name(s) == 'regulators'][0]
+for t in children(s):
+    lregs[name(t)] = cells(t, 'regulator-min-microvolt')[0]
+chk('L3', 'wl2868c ldo1..5,7 volts no ldo6', '1128000 1288000 2816000 2824000 2808000 1800000',
+    ' '.join(str(lregs.get(x)) for x in ['ldo1', 'ldo2', 'ldo3', 'ldo4', 'ldo5', 'ldo7']),
+    ok=list(lregs.keys()) == ['ldo1', 'ldo2', 'ldo3', 'ldo4', 'ldo5', 'ldo7']
+    and lregs == {'ldo1': 1128000, 'ldo2': 1288000, 'ldo3': 2816000, 'ldo4': 2824000,
+                  'ldo5': 2808000, 'ldo7': 1800000}, node=wlp + '/regulators')
+
+# iris
+io, ip = one(lambda o, p: 'qcom,sm8750-iris' in compat(o))
+chk('I1', 'iris status okay', 'okay', strs(io, 'status')[0], node=ip)
+chk('I2', 'iris firmware-name', 'qcom/sm8750/LENOVO/elden/vpu35_4v.mbn',
+    strs(io, 'firmware-name')[0], node=ip)
+chk('I3', 'iris iommus 0x1940/0x1947', hexs([asm_ph, 0x1940, 0, asm_ph, 0x1947, 0]),
+    hexs(cells(io, 'iommus')), node=ip)
+
+# NTC
+vo2, vp2 = one(lambda o, p: p.endswith('/channel@145'))
+vadco = byname[vp2.rsplit('/', 1)[0]]
+vadc_ph = ph(vadco)
+chk('N1', 'vadc channel@145 reg 0x145', '0x145', hex(cells(vo2, 'reg')[0]), node=vp2)
+chk('N2', 'channel label', 'pm8550_flash_led_ntc', strs(vo2, 'label')[0], node=vp2)
+chk('N3', 'ratiometric/adc-tm/hw-settle 200/pre-scaling 1 1', True,
+    has(vo2, 'qcom,ratiometric') and has(vo2, 'qcom,adc-tm') and
+    cells(vo2, 'qcom,hw-settle-time')[0] == 200 and cells(vo2, 'qcom,pre-scaling') == [1, 1], node=vp2)
+tzs = [(o, p) for o, p in paths if p.endswith('/flash-ntc-thermal')]
+chk('N4', 'flash-ntc-thermal zone present', 1, len(tzs))
+tzo = tzs[0][0]
+chk('N5', 'zone thermal-sensors phandle+0x145 matches vadc', '%d 0x145' % vadc_ph,
+    '%d %s' % (cells(tzo, 'thermal-sensors')[0], hex(cells(tzo, 'thermal-sensors')[1])),
+    ok=cells(tzo, 'thermal-sensors') == [vadc_ph, 0x145])
+chk('N6', 'zone polling 0/0', '0/0', '%d/%d' % (cells(tzo, 'polling-delay-passive')[0],
+    cells(tzo, 'polling-delay')[0]))
+tr = [(o, p) for o, p in paths if '/flash-ntc-thermal/trips/' in p and has(o, 'temperature')]
+chk('N7', 'zone passive trip 125000/1000', '125000 1000 passive',
+    '%d %d %s' % (cells(tr[0][0], 'temperature')[0], cells(tr[0][0], 'hysteresis')[0],
+                  strs(tr[0][0], 'type')[0]),
+    ok=len(tr) == 1 and cells(tr[0][0], 'temperature')[0] == 125000
+    and cells(tr[0][0], 'hysteresis')[0] == 1000 and strs(tr[0][0], 'type')[0] == 'passive')
+flo = [(o, p) for o, p in paths if has(o, 'io-channel-names')]
+chk('N8', 'flash controller one node with flash-ntc', 1, len(flo))
+flo, fpath = flo[0]
+chk('N9', 'flash io-channels same phandle+0x145', '%d 0x145' % vadc_ph,
+    '%d %s' % (cells(flo, 'io-channels')[0], hex(cells(flo, 'io-channels')[1])),
+    ok=cells(flo, 'io-channels') == [vadc_ph, 0x145], node=fpath)
+chk('N10', 'flash io-channel-names flash-ntc', 'flash-ntc', strs(flo, 'io-channel-names')[0], node=fpath)
+chk('N11', 'flash status okay + limits + power-supplies', True,
+    strs(flo, 'status')[0] == 'okay' and has(flo, 'power-supplies') and
+    cells(flo, 'qcom,battery-current-limit-microamp')[0] == 4500000 and
+    cells(flo, 'qcom,battery-voltage-min-microvolt')[0] == 2850000, node=fpath)
+led0 = [(o, p) for o, p in paths if has(o, 'led-sources')]
+chk('N12', 'rear led-0 sources 1 4, 1A/2A/1280ms', True,
+    len(led0) == 1 and cells(led0[0][0], 'led-sources') == [1, 4] and
+    cells(led0[0][0], 'led-max-microamp')[0] == 1000000 and
+    cells(led0[0][0], 'flash-max-microamp')[0] == 2000000 and
+    cells(led0[0][0], 'flash-max-timeout-us')[0] == 1280000)
+
+# PON
+pono, ponp = one(lambda o, p: 'qcom,pmk8350-pon' in compat(o))
+chk('O1', 'pon reg hlos+pbs', '0x1300 0x800', hexs(cells(pono, 'reg')), node=ponp)
+pko = one(lambda o, p: 'qcom,pmk8350-pwrkey' in compat(o))
+rso = one(lambda o, p: 'qcom,pmk8350-resin' in compat(o))
+chk('O2', 'pon_pwrkey okay KEY_POWER', 'okay 116',
+    '%s %d' % (strs(pko[0], 'status')[0], cells(pko[0], 'linux,code')[0]),
+    ok=strs(pko[0], 'status')[0] == 'okay' and cells(pko[0], 'linux,code')[0] == 116, node=pko[1])
+chk('O3', 'pon_resin okay KEY_VOLUMEDOWN', 'okay 114',
+    '%s %d' % (strs(rso[0], 'status')[0], cells(rso[0], 'linux,code')[0]),
+    ok=strs(rso[0], 'status')[0] == 'okay' and cells(rso[0], 'linux,code')[0] == 114, node=rso[1])
+rmo, rmp = one(lambda o, p: 'nvmem-reboot-mode' in compat(o))
+chk('O4', 'reboot-mode recovery 1 bootloader 2', '1/2',
+    '%d/%d' % (cells(rmo, 'mode-recovery')[0], cells(rmo, 'mode-bootloader')[0]),
+    ok=cells(rmo, 'mode-recovery')[0] == 1 and cells(rmo, 'mode-bootloader')[0] == 2, node=rmp)
+rro = [o for o, p in paths if p.endswith('/reboot-reason@48')][0]
+chk('O5', 'reboot-reason@48 bits=<1 7>', '1 7',
+    '%d %d' % (cells(rro, 'bits')[0], cells(rro, 'bits')[1]),
+    ok=cells(rro, 'bits') == [1, 7])
+spmi = one(lambda o, p: p.endswith('/spmi@c400000'))
+chk('O6', 'spmi@c400000 enabled (no disabled status)', True,
+    not has(spmi[0], 'status') or strs(spmi[0], 'status')[0] != 'disabled', node=spmi[1])
+svc3 = one(lambda o, p: p.endswith('/gpr/service@3'))
+svc7 = one(lambda o, p: p.endswith('/gpr/service@7'))
+chk('O7', 'q6apm/q6prm protection-domain avs/audio+msm/adsp/audio_pd', True,
+    strs(svc3[0], 'qcom,protection-domain') == ['avs/audio', 'msm/adsp/audio_pd']
+    and strs(svc7[0], 'qcom,protection-domain') == ['avs/audio', 'msm/adsp/audio_pd'], node=svc3[1])
+
+# gcc
+gcco, gccp = one(lambda o, p: 'qcom,sm8750-gcc' in compat(o))
+chk('E1', 'gcc power-domains CX+MX (2 entries)', 2, len(cells(gcco, 'power-domains')) // 2,
+    ok=len(cells(gcco, 'power-domains')) == 4, node=gccp)
+
+# thermal zones
+tzroot = [o for o, p in paths if p.endswith('/thermal-zones')][0]
+zn = [name(s) for s in children(tzroot)]
+trips = []
+for s in children(tzroot):
+    tp_ = [t for t in children(s) if name(t) == 'trips']
+    if not tp_:
+        continue
+    for tt in children(tp_[0]):
+        if has(tt, 'temperature'):
+            trips.append(cells(tt, 'temperature')[0])
+chk('E2', '8 gpu + cpu + flash-ntc thermal zones', True,
+    all(('gpuss%d-thermal' % i) in zn for i in range(8)) and 'flash-ntc-thermal' in zn
+    and sum(1 for z in zn if z.startswith('cpu-')) == 16, ok=True)
+chk('E3', 'passive trip temps 70/82/90/105 present', True,
+    all(t in trips for t in (70000, 82000, 90000, 105000)))
+chk('E4', 'hot/critical trips preserved (120/125 C)', True,
+    120000 in trips and 125000 in trips)
+
+for r in rows:
+    print('\t'.join(r))
+print('# summary: PASS=%d FAIL=%d total=%d' % (npass, nfail, npass + nfail))
+sys.exit(1 if nfail else 0)

@@ -1,0 +1,15 @@
+2026-12-30T09:01:22.930522+00:00 3/3 O_DIRECT; byte end 0x50104a83 same-page probe 0x50104c00 bootconfig alone at 0x50105000 size 40 csum 0x4ad
+ESP: EFI/Image/initrd identical, J1..4 PASS
+fullchain-grub-efi-stub 1 boot(s) refusal=0 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0 0d758a95a35c18e45ad7626bacbc0d49e1db9826cf948c81e4f681d3eeb6063f
+root 1 boot(s) refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0 1bde1a0ca079217039457ad7b897e81761a75b12f703b1d940c6514476d1147f
+reserved 1 boot(s) refusal=1 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0 61ba78f32d56062cc583fee755c73ec10f5ed03ca9458522697f11abb9478b34
+separate 1 boot(s) refusal=0 using=1 registered=1 run_init=2 unpack_failed=0 panic_oops=0 84babe2f8dd0255e591241def2cae1d7024568e9d65d052ac3a315e8d2d49a14
+retain 1 boot(s) refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0 b0b8fd55bb59d10f0b3e7d1c7bf08a1df6779621f81555ece30f988ebe80840e
+boundary 1 boot(s) refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0 6f4c3eb5309a791ced119a019c24d339c7498ceb1a7570f1c1536a4a94993f04
+bootconfig-tail 1 boot(s) refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0 30030b25e6a403254134d1caeccfc70a2500fc7953f705b45af00ad514594834
+negative 5 boot(s) refusal=0 using=10 registered=10 run_init=0 unpack_failed=10 panic_oops=24 326ec1beb9d34220a9545c7c8a1ae68dbcfd52e8421fdd8b4ef393a523fe0321
+crash_size 671088640 iomem [('d6000000', 'fdffffff')]
+kdump-positive 1 boot(s) refusal=0 using=0 registered=0 run_init=1 unpack_failed=0 panic_oops=0 568a9fc73609971dc8d9a2aa2cdad5cb5b69bfc2b664d42c667ceabbd67ba1b4
+crash_size 0 iomem []
+kdump-negative 1 boot(s) refusal=0 using=0 registered=0 run_init=1 unpack_failed=0 panic_oops=0 a8c67bfe7ee62f7e2eee8dc303b66c6067d85a021a03c060a5f39248a09c0b25
+Q01 10/10 serial logs, input hashes, UTS, command lines and counters checked

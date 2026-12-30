@@ -1,0 +1,42 @@
+2026-12-30T05:09:25Z
+0001 kernel/dts/patches/replay-20261210-74/0001-elden-0001-13-arch-arm64-DTS-defconfig-compatible-bi.patch 670396aec98488b50aa571b2302ff3c5818739e5d25b1f84c81b65e6cd2def49
+0007 kernel/audio/patches/replay-20261210-74/0007-elden-0008-13-q6apm-qdsp6-aw88461-codec.patch ff3ec3e6131a30ac5cf016de96f4580da9edcd3415deef5db604b56de34dad4c
+0019 kernel/dts/patches/local/dts-audit-20261222/0001-elden-0019-dts-bindings-close-hardware-DT-gaps-and-a.patch 741355911cdafc124ecaa39676960d937174ca6edc940e41d4052bdf02bdc41a
+0019.1 kernel/dts/patches/local/dts-audit-20261222/0002-elden-0019.1-dts-bindings-restore-AW88461-sync-flag.patch 1f87121463dd9cfbe1b4fb77cad6dc2890a468474ab3c901142211acfc5118c4
+REPLAY kernel/build/reports/artifacts/vk214-daily-gap-20261230/replay.tsv 7f17f6ccd53b03dfec2b1da822c54de9a28273ba09d1f7dc48c24ff66d1dda6a
+CONFIG kernel/build/patches/config-pstore-blk-20261214 0bb07a1d2ddfa0d1f27ac74e4b62de63b6675b12d193cd82a68daf376516aed6
+RD device/out/ramdisk-vk181-working.cpio.gz 3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+VK214 device/out/boot-elden-vk214.img 76168b18d39b34eae3a8bfcbf255c971ecbe0059c0665b43fba410d1a6e4cf70
+BASE 38d060ca77529cafec597c5858bb937b4a774b27 owned=11+2/13 changed=6 duplicate patch paths=0
+C warnings/errors=0; schema generation messages: ['kernel/cache/trees/active/daily-elden-20261230T044140Z-H03/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml: ignoring, error parsing file']
+config 829f51e4c260284f7eb5a29b066d137c436156d2ac74b95a910144f9dc751773 matched=30/30 + ARCH_QCOM, ARM64_BTI_KERNEL=y #define UTS_RELEASE "7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752-dirty"
+CC + nonempty + AArch64 REL + sha256 = 22/22
+nm unique: apr_device_remove, apm_probe/callback/remove, prm_probe, sc8280xp_platform_probe, aw88461_probe
+AW88461 BASE equal; OF, i2c_driver, Kconfig, Makefile=1 each; sha256 7a079c26b22d39d7f5888e50af00823650a9d611b6c284a26589193177aeb8a1
+static call sites: q6apm.c 5 audioreach.c 13 PRM=3 graph read/write=2; flags=0 x2
+object: local service load +868 -> header +8, dest_domain byte +4; see port-code.txt (GCC 15.2, H03 config only)
+old vk214 prod-dtb-run2 APM3/PRM7/Port1/timeout/no card [1, 1, 1, 1, 1]
+old vk214 overlap-dtb APM3/PRM7/Port1/timeout/no card [1, 1, 2, 2, 1]
+old vk214 nonoverlap-dtb APM3/PRM7/Port1/timeout/no card [1, 1, 3, 2, 1]
+old DTB 153467 0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+ADSP=2 APM=3 PRM=7 masks=0 SIDs ['0x1001', '0x1081', '0x1041', '0x1061']
+BE Secondary MI2S 18 platform /soc@0/remoteproc@6800000/glink-edge/gpr/service@3
+BE WCD Capture 120 platform /soc@0/remoteproc@6800000/glink-edge/gpr/service@3
+/soc@0/geniqup@8c0000/i2c@884000/amplifier@34 channel 0 reset [120, 1]
+/soc@0/geniqup@8c0000/i2c@884000/amplifier@37 channel 1 reset [128, 1]
+capture [('/audio-codec', 1), ('/soc@0/soundwire@7630000', 0), ('/soc@0/codec@6ae0000', 0)]
+rx /soc@0/soundwire@6ad0000/codec@0,4 sdw20217010e00 [1, 2, 3, 4, 5, 9]
+tx /soc@0/soundwire@7630000/codec@0,3 sdw20217010e00 [2, 2, 3, 4]
+routing ['Left Speaker', 'Left OUT', 'Right Speaker', 'Right OUT', 'AMIC1', 'MIC BIAS1', 'AMIC2', 'MIC BIAS2', 'AMIC3', 'MIC BIAS3', 'AMIC4', 'MIC BIAS4', 'AMIC5', 'MIC BIAS4', 'TX SWR_INPUT1', 'ADC2_OUTPUT']
+dt-validate rc=0 old bytes diagnostics 0 0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+dt-validate rc=0 negative bytes diagnostics 1334 e45518aa6bab9b2d67f841d85fc1c90ba293b729fcadcf79676b68cea39c6379
+synthetic diagnostic set: ["amplifier@34 (awinic,aw88461): 'firmware-name' is a required property", "amplifier@34 (awinic,aw88461): 'reset-gpios' is a required property", 'amplifier@34 (awinic,aw88461): False schema does not allow True', 'dais (qcom,q6apm-dais): iommus: [[41, 4097, 0], [41, 4225, 0], [41, 4161, 0], [41, 4193, 0], [41, 4097, 0]] is too long', 'service@3 (qcom,q6apm): dais:iommus: [[41, 4097, 0], [41, 4225, 0], [41, 4161, 0], [41, 4193, 0], [41, 4097, 0]] is too long', "sound (qcom,sm8750-sndcard): widgets: True is not of type 'array'"]
+adsp.mdt 8364 383300e05673e661838774e3e8f1acca118abc5b0452cccdc41612c7360eaa25 PT_LOAD non-hash, filesz>0 split sizes match 53
+adsp_dtb.mdt 4044 51e1996d83ae8e1eed07d5feeca20151cd5a5d495f924a16e1d9d5f40b6f2d60 PT_LOAD non-hash, filesz>0 split sizes match 1
+production RD y700-gen4-speakers.bin 1792 9f2a14b4148c7dc4bc54f3a38d859a4939101e0e32387a626d62237b88074bb4
+production RD Lenovo-Y700-Gen4-tplg.bin 15380 53cc16fc6a9ff6d13c831e345bb9a81e5e92425116a2134381baf28ea4a248fc
+alsatplg -d rc=0 device/out/daily-elden-20261230T044140Z/H03/audit-rd-tplg.bin 15380 53cc16fc6a9ff6d13c831e345bb9a81e5e92425116a2134381baf28ea4a248fc PCM 0/1/2 + SD1 + BE18/120; extra RX_CODEC_DMA_RX_0: False
+alsatplg -d rc=0 kernel/audio/scripts/audio-tplg/out/Lenovo-Y700-Gen4-tplg.bin 18236 c6fffdbc86fbc063d609ecbd8adddc232d07d246cbc00d15cfb466166b73eb42 PCM 0/1/2 + SD1 + BE18/120; extra RX_CODEC_DMA_RX_0: True
+host checks only; D03 not run
+audit_rc=0
+2026-12-30T05:09:27Z

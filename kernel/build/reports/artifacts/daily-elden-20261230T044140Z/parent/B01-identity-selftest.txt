@@ -1,0 +1,26 @@
+PASS baseline: C=0 且 §5d 无 FAIL
+PASS (a) 删件+登记 retired ⇒ C=0 无 FAIL
+PASS (a) §5d 报退役清单含 basename
+PASS (b) 删件不登记 ⇒ C=1
+PASS (b) §5d FAIL 点名缺失件
+PASS (c) 篡改内核一字节 ⇒ C=1（身份表未重生成）
+PASS (d) 普通退役行 ⇒ OK 且点名 b
+PASS (d) offsite 登记行 ⇒ WARN 且给出云端恢复位置与台账
+PASS (d) offsite 件未被混进「已退役（真删）」的 OK 文案
+PASS (d) 未登记件仍 FAIL 并点名（判别力保留）
+PASS (d) 三态同时成立（OK/WARN/FAIL 各至少一条）
+PASS (d) 台账查不到该键 ⇒ 写「未登记」而非编造恢复位置
+PASS (e) 基线：四件齐全 ⇒ --check rc=0
+PASS (e) 只改行序 ⇒ --check 仍 rc=0（判定与行序无关）
+PASS (f) --update 保留扫描面外的行（不静默清空）
+PASS (f) --update 报「保留」计数
+PASS (f) 未登记丢件仍被判过期（保留行 ⇒ §5d 仍能点名，不是假绿）
+PASS (f2) 复原后 --update ⇒ --check rc=0
+PASS (g) 仅对象、无 tag ⇒ FAIL
+PASS (g) 同名 tag 指错提交 ⇒ FAIL
+PASS (g) 短号相同、manifest 完整提交错 ⇒ FAIL
+PASS (g) dirty ⇒ FAIL
+PASS (g) 载荷摘要前 12 位相同、全文错 ⇒ FAIL
+PASS (g) 独立仓 tag/提交/UTS/载荷一致 ⇒ OK
+PASS (g) 不同仓同名 tag ⇒ FAIL
+selftest OK（沙箱 /home/xuqianhui/.cache/pi-tmp/vkid-selftest-o3_braxc 已清理）

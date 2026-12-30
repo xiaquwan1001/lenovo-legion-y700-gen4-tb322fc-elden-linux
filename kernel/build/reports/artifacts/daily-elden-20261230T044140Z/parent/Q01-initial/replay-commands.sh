@@ -1,0 +1,69 @@
+#!/bin/bash
+# Q01 复核命令（主机 QEMU；不接触真机/设备锁/SSH/fastboot/部署/签署/发信/推送）
+# 用法：在仓根 RUN=elden-20261230T044140Z TASK=Q01 bash <本文件>
+set -uo pipefail
+: "${RUN:?}" "${TASK:?}"
+A="$PWD/kernel/build/reports/artifacts/daily-$RUN"; E="$A/$TASK"
+O="$PWD/device/out/daily-$RUN"; Q01W="$O/$TASK"
+ID="$A/B01/identity.tsv"
+test "$(sha256sum "$ID" | cut -d' ' -f1)" = 565da0c6906350b12cd7d388aa53db46598e221d50a0bc7c0f5837896f595bbf || exit 2
+IMAGE_REL=$(awk -F'\t' '$1=="IMAGE"{print $2}' "$ID"); IMAGE="$PWD/$IMAGE_REL"
+NEG_REL=$(awk -F'\t' '$1=="NEG"{print $2}' "$ID");     NEG="$PWD/$NEG_REL"
+SLIM_REL=$(awk -F'\t' '$1=="SLIM"{print $2}' "$ID");   SLIM="$PWD/$SLIM_REL"
+python3 -B device/scripts/odirect-sha.py --tsv --require-odirect "$IMAGE" "$NEG" "$SLIM" || exit 2
+
+Q=kernel/general/scripts/pstore-ram-initrd-v3/qemu-ab.sh
+# 0) 输入与地址（动态计算）
+ISIZE=$(stat -c %s "$SLIM"); BYTE_END=$((0x50000000 + ISIZE))
+BOUNDARY_START=$(python3 -c "e=$BYTE_END; s=((e+0x80+0xff)&~0xff); assert e < s < ((e&~0xfff)+0x1000), (hex(e),hex(s)); print(hex(s))")
+echo "ISIZE=$ISIZE BYTE_END=$(printf '0x%x' "$BYTE_END") BOUNDARY_START=$BOUNDARY_START"
+python3 - "$SLIM" "$Q01W/bootconfig-initrd.cpio.gz" <<'PY'
+import struct, sys, pathlib
+slim = pathlib.Path(sys.argv[1]).read_bytes(); out = pathlib.Path(sys.argv[2])
+raw = b"test.k=1234567890\n\0"; raw += b"\0" * ((-len(raw)) % 4)
+assert len(raw) == 20
+footer = struct.pack("<II", len(raw), sum(raw) & 0xffffffff) + b"#BOOTCONFIG\n"
+out.write_bytes(slim + b"\0" * ((-len(slim)) % 4096) + raw + footer)
+print("bootconfig initrd bytes", len(out.read_bytes()), "tail_start", hex(0x50000000 + len(slim) + ((-len(slim)) % 4096)))
+PY
+BCINITRD="$Q01W/bootconfig-initrd.cpio.gz"; BC_SIZE=$(stat -c %s "$BCINITRD")
+GZIP_PAGE_END=$(python3 -c "print(hex(0x50000000 + ((($ISIZE+4095)//4096)*4096)))")
+TAIL_START=$GZIP_PAGE_END  # 0x50105000
+echo "TAIL_START=$TAIL_START BC_SIZE=$BC_SIZE"
+
+# 1) 全链 smoke（全新 qfc-* 工作区，保留）
+QFC_TMPDIR="$Q01W" BOOT_WAIT=150 bash device/scripts/qemu-full-chain-smoke.sh --keep "$IMAGE" "$SLIM"
+
+# 2) 5 个 guard + nonoverlap + NEG
+bash "$Q" guard "$IMAGE" "$SLIM" "$Q01W/root"
+bash "$Q" guard "$IMAGE" "$SLIM" "$Q01W/reserved" 0x4ff00000 reserved
+bash "$Q" nonoverlap "$IMAGE" "$SLIM" "$Q01W/separate" 0x4fc00000 reserved
+EXTRA_CMDLINE=retain_initrd bash "$Q" guard "$IMAGE" "$SLIM" "$Q01W/retain"
+bash "$Q" guard "$IMAGE" "$SLIM" "$Q01W/boundary" "$BOUNDARY_START" root
+EXTRA_CMDLINE=bootconfig bash "$Q" guard "$IMAGE" "$BCINITRD" "$Q01W/bootconfig-tail" "$TAIL_START" root
+bash "$Q" expect-fail "$NEG" "$SLIM" "$Q01W/negative"
+
+# 3) kdump：W 必须独立子目录（脚本会 rm -rf "$W/root"）；先存绝对路径
+KDW="$Q01W/kdump-work"; KDOUT="$Q01W/kdump"
+env IMAGE="$IMAGE" SRC_INITRD="$SLIM" CRASH_ARG=crashkernel=640M CRASH_SIZE_BYTES=671088640 \
+    W="$KDW" OUT="$KDOUT" TIMEOUT=120 \
+    bash kernel/power/scripts/qemu-kdump-crashkernel.sh
+
+# 4) 逐臂复核（不以脚本退出码代替）：UTS、计数、注册、bootconfig、panic/oops
+for f in "$Q01W"/root/*.log "$Q01W"/reserved/*.log "$Q01W"/separate/*.log "$Q01W"/retain/*.log \
+         "$Q01W"/boundary/*.log "$Q01W"/bootconfig-tail/*.log "$Q01W"/negative/*.log; do
+  echo "== $f"
+  printf 'uts=%s\n' "$(grep -am1 -o 'Linux version [^ ]*' "$f" | cut -d' ' -f3)"
+  printf 'refusal=%s using=%s registered=%s run_init=%s unpack_failed=%s panic_oops=%s\n' \
+    "$(grep -ac 'refusing ramoops .*overlaps initrd pages' "$f")" \
+    "$(grep -acE 'ramoops.*:? using 0x[0-9a-f]+@0x' "$f")" \
+    "$(grep -ac 'pstore: Registered ramoops as persistent store backend' "$f")" \
+    "$(grep -ac 'Run /init as init process' "$f")" \
+    "$(grep -ac 'Initramfs unpacking failed' "$f")" \
+    "$(grep -acE 'Kernel panic|Oops|Unable to handle' "$f")"
+  grep -am1 'Load bootconfig:' "$f" || true
+done
+for f in "$KDOUT"/serial-*.log; do
+  echo "== $f"
+  grep -aE 'Linux version|QEMU-INIT=|QEMU-CRASHKERNEL=|QEMU-IOMEM-CRASH|QEMU-RESULT=' "$f"
+done

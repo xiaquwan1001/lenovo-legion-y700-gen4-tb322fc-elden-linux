@@ -1,0 +1,3 @@
+order	path	sha256
+1	kernel/audio/patches/daily-elden-20261230T044140Z/H03/0001-dt-bindings-sound-qcom-dais-and-widgets.patch	4f40d030946e7146eb1f4fe745d346566aff50f15a70ce70bbc0fc0c80e1d0a1
+2	kernel/audio/patches/daily-elden-20261230T044140Z/H03/0002-ASoC-qcom-q6apm-use-local-service-and-handle-errors.patch	309059ea22bd851cae08884ea7589bd21a06c154d8e98e0602f0a57a693c7978

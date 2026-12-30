@@ -1,0 +1,140 @@
+"""H03 offline checks after build.log targets. Run from repo root, Python -B (not -O)."""
+import csv, gzip, hashlib, os, re, struct, subprocess as sp, sys
+from pathlib import Path as P
+import libfdt
+sys.path.insert(0, 'device/scripts')
+from mkbootimg import read_image
+
+run=os.environ['RUN']
+assert __debug__ and os.environ['TASK']=='H03'
+A=P('kernel/build/reports/artifacts')/('daily-'+run); E=A/'H03'
+T=P('kernel/cache/trees/active')/('daily-'+run+'-H03'); W=P('device/out')/('daily-'+run)/'H03'
+Q=T/'sound/soc/qcom/qdsp6'; C=T/'sound/soc/codecs'; B=T/'Documentation/devicetree/bindings'
+base='38d060ca77529cafec597c5858bb937b4a774b27'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+cmd=lambda *args:sp.check_output(args,stderr=sp.STDOUT,text=True,env={**os.environ,'LC_ALL':'C'})
+git=lambda *args:cmd('git','-C',T,*args)
+rows=lambda p:list(csv.DictReader(p.read_text().splitlines(),delimiter='\t'))
+assert git('rev-parse','HEAD').strip()==base and not git('diff','--cached','--name-only')
+assert not git('diff','--check')
+source={r['key']:r for r in rows(A/'H00/source.tsv')}
+for key in ['0001','0007','0019','0019.1','REPLAY','CONFIG','RD','VK214']:
+    p=P(source[key]['value']); h=sha(p.read_bytes()); assert h==source[key]['sha256']; print(key,p,h)
+owned=[(r['series'],r['path']) for f in ['owners','additional'] for r in rows(A/('H00/'+f+'.tsv')) if r['owner']=='H03']
+dec=rows(E/'decisions.tsv'); assert owned==[(r['series'],r['path']) for r in dec]
+assert all(r['anchor'] and r['reason'] and r['decision'] in ('用上游','移植','已替代','不适用') for r in dec)
+assert owned[:11]==[(r['series'],r['path']) for r in rows(P(source['REPLAY']['value'])) if r['series']=='0007']
+changes=set(git('diff','--name-only').splitlines()); assert len(changes)==6 and changes<={p for _,p in owned}
+paths=[]
+for r in rows(E/'series.tsv'):
+    p=P(r['path']); assert sha(p.read_bytes())==r['sha256'] and b'Signed-off-by:' not in p.read_bytes()
+    paths+=re.findall('^diff --git a/(.*?) b/',p.read_text(),re.M)
+assert sorted(paths)==sorted(changes)
+print('BASE',base,'owned=11+2/13 changed=6 duplicate patch paths=0')
+log=(E/'build.log').read_text(); assert re.findall('H03 stage=(\\w+) rc=(\\d+)',log)==[(s,'0') for s in ('config','base','objects','bindings')]
+assert not re.search(r'warning:|error:|警告：|错误：',log,re.I)
+print('C warnings/errors=0; schema generation messages:',[s for s in log.splitlines() if 'ignoring, error' in s])
+conf=(T/'.config').read_text().splitlines(); required=[s for s in (E/'config.fragment').read_text().splitlines() if s.startswith('CONFIG_')]
+assert len(required)==len(set(required))==30 and all(s in conf for s in required)
+assert {'CONFIG_ARCH_QCOM=y','CONFIG_ARM64_BTI_KERNEL=y'}<=set(conf)
+print('config',sha((T/'.config').read_bytes()),'matched=30/30 + ARCH_QCOM, ARM64_BTI_KERNEL=y',(T/'include/generated/utsrelease.h').read_text().strip())
+objs=rows(E/'objects.tsv'); assert len(objs)==22
+for r in objs:
+    o=T/r['target']; assert o.stat().st_size==int(r['bytes'])>0 and sha(o.read_bytes())==r['sha256']
+    hdr=cmd('aarch64-linux-gnu-readelf','-h',o); assert 'REL (Relocatable file)' in hdr and 'AArch64' in hdr
+    assert log.split('H03 stage=objects JOBS=')[1].split('H03 stage=objects rc=')[0].count('  CC      '+r['target']+'\n')==1
+print('CC + nonempty + AArch64 REL + sha256 = 22/22')
+for o,s in [('apr','apr_device_remove'),('q6apm','apm_probe'),('q6apm','apm_callback'),('q6apm','apm_remove'),('q6prm','prm_probe'),('sc8280xp','sc8280xp_platform_probe'),('aw88461','aw88461_probe')]:
+    obj=next(T/r['target'] for r in objs if P(r['target']).stem==o)
+    assert cmd('aarch64-linux-gnu-nm','--defined-only',obj).count(' t '+s+'\n')==1
+print('nm unique: apr_device_remove, apm_probe/callback/remove, prm_probe, sc8280xp_platform_probe, aw88461_probe')
+aw=(C/'aw88461.c').read_text(); q=(Q/'q6apm.c').read_text(); ar=(Q/'audioreach.c').read_text(); dai=(Q/'q6apm-dai.c').read_text()
+assert not git('diff','--name-only','HEAD','--','sound/soc/codecs','Documentation/devicetree/bindings/sound/awinic,aw88395.yaml')
+assert aw.count('module_i2c_driver(')==aw.count('.compatible = "awinic,aw88461"')==(C/'Kconfig').read_text().count('config SND_SOC_AW88461\n')==(C/'Makefile').read_text().count('$(CONFIG_SND_SOC_AW88461)')==1
+print('AW88461 BASE equal; OF, i2c_driver, Kconfig, Makefile=1 each; sha256',sha(aw.encode()))
+assert q.count('module_gpr_driver(')==1 and 'audioreach_set_apm_src_port' not in ar+q
+assert 'header->payload_size = struct_size(cfg, channel_mapping, num_channels)' in ar
+assert 'q6apm_get_apm_state(g_apm) > 0' in q and 'kref_get_unless_zero' in q
+assert q.index('smp_store_release') < q.index('q6apm_get_apm_state(apm);') < q.index('g_apm = apm;')
+assert 'NO_TIMESTAMP' not in dai+(Q/'q6apm.h').read_text() and dai.count('prtd->pcm_count, 0, 0, 0);')==2
+assert all('SNDRV_PCM_INFO_'+x not in dai for x in ['PAUSE','RESUME'])
+assert 'prtd->queue_ptr = 0;' in dai and 'prtd->in_flight = 0;' in dai
+assert re.search(r'pkt->hdr.src_port = gdev->svc.id;\s+pkt->hdr.dest_domain = audioreach_gpr_dest_domain\(gdev\);',q)
+assert (Q/'q6prm.c').read_text().count('gdev->svc.id, GPR_PRM_MODULE_IID')==3
+assert q.count('graph->port->id, graph->shm_iid')==2
+print('static call sites: q6apm.c',q.count('q6apm_send_cmd_sync(')-1,'audioreach.c',len(re.findall(r'(?:return |rc = )q6apm_send_cmd_sync\(',ar)),'PRM=3 graph read/write=2; flags=0 x2')
+a=cmd('aarch64-linux-gnu-objdump','-dr','--disassemble=q6apm_send_cmd_sync',Q/'q6apm.o')
+assert re.search(r'ldr\s+w3, \[x1, #868\].*str\s+w3, \[x6, #8\].*strb\s+w3, \[x6, #4\].*R_AARCH64_CALL26\s+audioreach_send_cmd_sync',a,re.S)
+print('object: local service load +868 -> header +8, dest_domain byte +4; see port-code.txt (GCC 15.2, H03 config only)')
+for mode in ['prod-dtb-run2','overlap-dtb','nonoverlap-dtb']:
+    folder=P('kernel/general/reports/artifacts/vk214-ondevice-20261230')/mode
+    log=(folder/'candidate-dmesg.txt').read_text(); state=(folder/'candidate-state.txt').read_text()
+    counts=[log.count(x) for x in ['Adding APR/GPR dev: gprsvc:service:2:3','Adding APR/GPR dev: gprsvc:service:2:7','GPR: Port(1) is not registered','CMD timeout for [1001021]']]+[state.count('--- no soundcards ---')]
+    print('old vk214',mode,'APM3/PRM7/Port1/timeout/no card',counts); assert min(counts)>0
+# Read the frozen Android v2 boot *on this host only*. No kernel/device execution.
+_,parts,h=read_image(P(source['VK214']['value'])); assert h['header_version']==2
+assert sha(parts['ramdisk'])==source['RD']['sha256']; dt=libfdt.Fdt(parts['dtb']); print('old DTB',len(parts['dtb']),sha(parts['dtb']))
+prop=lambda n,k:dt.getprop(dt.path_offset(n),k)
+ints=lambda n,k:[x[0] for x in struct.iter_unpack('>I',prop(n,k))]
+ref=lambda n,k='sound-dai':[dt.get_path(dt.node_offset_by_phandle(x)) for x in ints(n,k)]
+gpr='/soc@0/remoteproc@6800000/glink-edge/gpr'; apm=gpr+'/service@3'; prm=gpr+'/service@7'
+assert [ints(n,k)[0] for n,k in [(gpr,'qcom,domain'),(apm,'reg'),(prm,'reg')]]==[2,3,7]
+assert prop(apm,'compatible').as_str()=='qcom,q6apm' and prop(prm,'compatible').as_str()=='qcom,q6prm'
+ids=ints(apm+'/dais','iommus'); assert ids[1::3]==[0x1001,0x1081,0x1041,0x1061] and ids[2::3]==[0]*4
+print('ADSP=2 APM=3 PRM=7 masks=0 SIDs',list(map(hex,ids[1::3])))
+links=['/sound/'+s+'-dai-link' for s in ('mi2s','wcd-capture')]
+assert prop('/sound','model').as_str()=='Lenovo-Y700-Gen4'
+for link,i in zip(links,[18,120]):
+    cpu=ints(link+'/cpu','sound-dai'); assert dt.get_path(dt.node_offset_by_phandle(cpu[0]))==apm+'/bedais' and cpu[1]==i and ref(link+'/platform')==[apm]
+    print('BE',prop(link,'link-name').as_str(),i,'platform',apm)
+amps=ref(links[0]+'/codec'); assert len(amps)==2
+for i,n in enumerate(amps):
+    assert prop(n,'compatible').as_str()=='awinic,aw88461' and ints(n,'reg')==[[52],[55]][i] and ints(n,'awinic,audio-channel')==[i]
+    assert prop(n,'sound-name-prefix').as_str()==['Left','Right'][i] and ints(n,'reset-gpios')[1:]==[[120,1],[128,1]][i]
+    assert prop(n,'firmware-name').as_str()=='awinic/y700-gen4-speakers.bin'
+    print(n,'channel',i,'reset',ints(n,'reset-gpios')[1:])
+codecs=ints(links[1]+'/codec','sound-dai'); assert codecs[1::2]==[1,0,0]
+print('capture',[(dt.get_path(dt.node_offset_by_phandle(p)),i) for p,i in zip(codecs[::2],codecs[1::2])])
+for role,ports in [('rx',[1,2,3,4,5,9]),('tx',[2,2,3,4])]:
+    n=ref('/audio-codec','qcom,'+role+'-device')[0]; assert ints(n,'qcom,'+role+'-port-mapping')==ports
+    print(role,n,prop(n,'compatible').as_str(),ports)
+print('routing',prop('/sound','audio-routing').as_stringlist())
+schema=B/'processed-schema.json'; limit='sound/awinic,aw88395:sound/qcom,q6apm:sound/qcom,sm8250:sound/qcom,q6prm:sound/qcom,wcd939x:soc/qcom/qcom,apr'
+for name in ['old','negative']:
+    if name=='negative':
+        dt.resize(dt.totalsize()+512); d=dt.path_offset(amps[0]); dt.delprop(d,'reset-gpios'); dt.delprop(d,'firmware-name'); dt.setprop(d,'awinic,sync-flag',b'')
+        d=dt.path_offset(apm+'/dais'); data=bytes(dt.getprop(d,'iommus')); dt.setprop(d,'iommus',data+data[:12]); dt.setprop(dt.path_offset('/sound'),'widgets',b''); dt.pack()
+    p=W/('audit-'+name+'.dtb'); p.write_bytes(dt.as_bytearray()); out=cmd('dt-validate','-s',schema,'-l',limit,p)
+    print('dt-validate rc=0',name,'bytes diagnostics',len(out),sha(p.read_bytes()))
+    if name=='old': assert not out,out
+    else:
+        for msg in ["False schema does not allow True", "'reset-gpios' is a required property", "'firmware-name' is a required property", 'iommus:', 'is too long', 'widgets: True is not of type']:
+            assert msg in out,out
+        print('synthetic diagnostic set:',sorted(set(s.split(': ',1)[1] for s in out.splitlines() if ': ' in s and 'from schema' not in s)))
+# Parse only selected initrd members. Never unpack arbitrary paths.
+files={}
+with gzip.open(source['RD']['value']) as f:
+    while True:
+        h=f.read(110); assert h[:6] in (b'070701',b'070702'); size=int(h[54:62],16); n=int(h[94:102],16)
+        name=f.read(n).rstrip(b'\0').decode(); f.read(-(n+110)%4)
+        if name=='TRAILER!!!': break
+        data=f.read(size); f.read(-size%4)
+        if name.startswith(('lib/firmware/qcom/sm8750/adsp','lib/firmware/qcom/sm8750/Lenovo-Y700-Gen4-tplg','lib/firmware/awinic/y700-gen4-speakers')):
+            assert P(name).name not in files; files[P(name).name]=data
+for stem in ('adsp','adsp_dtb'):
+    d=files[stem+'.mdt']; assert d[:6]==b'\x7fELF\x01\x01'; off=struct.unpack_from('<I',d,28)[0]; ents,num=struct.unpack_from('<HH',d,42); assert ents==32
+    count=0
+    for i in range(num):
+        typ,_,_,_,fs,ms,flags,_=struct.unpack_from('<8I',d,off+i*ents)
+        if typ==1 and flags&(7<<24)!=2<<24 and ms and fs:
+            assert len(files[stem+f'.b{i:02d}'])==fs; count+=1
+    print(stem+'.mdt',len(d),sha(d),'PT_LOAD non-hash, filesz>0 split sizes match',count)
+for name in ['y700-gen4-speakers.bin','Lenovo-Y700-Gen4-tplg.bin']:
+    print('production RD',name,len(files[name]),sha(files[name]))
+rd=W/'audit-rd-tplg.bin'; rd.write_bytes(files[name]); repo=P('kernel/audio/scripts/audio-tplg/out')/name
+for tplg in (rd,repo):
+    decoded=W/('audit-'+tplg.name+'.conf'); assert not cmd('alsatplg','-d',tplg,'-o',decoded); text=decoded.read_text()
+    assert all(f"dai.'{s}'.id {i}" in text for i,s in enumerate(['MultiMedia1 Playback','MultiMedia2 Playback','MultiMedia3 Capture']))
+    assert all(s in text for s in ['Secondary MI2S Playback, , device18.i2s_rx1','token256 2','MultiMedia3 Mixer, TX_CODEC_DMA_TX_3, device120.logger1','SECONDARY_MI2S_RX Audio Mixer, MultiMedia1, stream0.logger1'])
+    print('alsatplg -d rc=0',tplg,len(tplg.read_bytes()),sha(tplg.read_bytes()),'PCM 0/1/2 + SD1 + BE18/120; extra RX_CODEC_DMA_RX_0:', 'RX_CODEC_DMA_RX_0 Playback' in text)
+print('host checks only; D03 not run')

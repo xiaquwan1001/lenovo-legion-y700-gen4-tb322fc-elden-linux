@@ -1,0 +1,14 @@
+node	requirement	anchor	check
+&gpu	status=okay; compatible="qcom,adreno-44050001", "qcom,adreno"; qcom,gmu=<&gmu>	sm8750.dtsi:2386; a8xx_catalog.c:1406; adreno_gpu.h:629	沿用上游 5001/OPP/IOMMU，不覆盖为 5000；检查最终 DTB，不按 Mesa 能列出设备签收。
+&gmu, &gpucc, GX	使能 GMU@3d6c000，保留上游 qcom,adreno-gmu-830.1、GPUCC、GXCLKCTL、adreno_smmu 和时钟/电源域	sm8750.dtsi:2557,2567,2616	不要重建 0001 旧 GMU@3d37000 或重贴 0014，核 renderD128 与 GMU timeout。
+&gpu_zap_shader	firmware-name="qcom/sm8750/gen80000_zap.mbn"; memory-region=<&gpu_micro_code_mem>	sm8750.dtsi:661,2412; H00 additional 0018	板级补 firmware-name；检查固件可达、zap 装载。
+&mdss	status=okay; memory-region=<&splash_mem>; /delete-property/ iommus	0001:2449; msm_iommu_record_boot_framebuffer	父子 SID 只能选一；本路线由 DPU 子节点承接，避免双绑。
+/reserved-memory/splash_region	splash_mem: splash_region { reg=<0 0xfc800000 0 0x2b00000>; no-map; };	0001:1572; msm_kms_init_vm	保留 ABL 使用的下划线节点名，核与别段不重叠，IOVA [0xfc800000,0xff300000)。
+&mdss_mdp, &apps_smmu	iommus=<&apps_smmu 0x800 0x2> 仅在 qcom,sm8750-dpu 上；apps_smmu 加 qcom,preserve-boot-mappings	0001:2456,3232; 0012:arm_smmu_map_boot_framebuffer (H05)	H05 须在 SID 切换前保整段只读恒等映射；H01 attach 后校验和 VM 预留，不能单用 H01 + DT；查 SMMU 错误、reserved boot framebuffer IOVA。
+&mdss_dsi0, &mdss_dsi1	均 status=okay; vdda-supply=<&vreg_l3g_1p2>; qcom,dual-dsi-mode; qcom,sync-dual-dsi; 仅 0 有 qcom,master-dsi	0001:2471,2533; dsi_mgr_setup_components	双路同开；0 是唯一面板命令主，1 先触发，读不广播；两路保持 qcom,sm8750-dsi-ctrl 和 mdss-dsi-ctrl fallback。
+&mdss_dsi1 clocks	保留 12 项及顺序；将第 7、8 项改为 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>, <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>；phys 仍为 PHY1；0 维持原 PHY0	sm8750.dtsi:3678,3787; 0001:2533; dsi_link_clk_set_rate_6g_v2_9	BYTE1/PCLK1/INTF/ESC/SRC 用 DISPCC 自身 1 通道，禁止 assigned-clock-parents 提前启 PLL；SM8750 DISPCC 的两条 DSI PLL 输入本身不改。
+&mdss_dsi0_phy, &mdss_dsi1_phy	均 status=okay; vdds-supply=<&vreg_l3i_0p88>; phy-type=<PHY_TYPE_CPHY>; qcom,cphy-timing-ctrl=[00 00 00 00 23 23 08 19 08 02 04 00 00 00]	0001:2524,2561; sm8750.dtsi:3767,3852; dsi_phy_driver_probe	qcom,sm8750-dsi-phy-3nm 双 PHY 地址 ae95000/ae97000；H05 负责 0011 PHY 绑定，检查两个 14-byte 属性。
+&mdss_dsi0/panel@0	panel0: compatible="csot,pp8807hb1-1", "novatek,nt36536"; reg=<0>; reset-gpios=<&tlmm 98 GPIO_ACTIVE_LOW>; backlight=<&backlight>	0001:2480; novatek_probe; H02 触摸引用 panel0	vddio/vsp/vsn 分别接 vreg_1v8_vddio/vreg_6v1_vsp/vreg_5v8_vsn；default/sleep 按 0001 reset、vsync pinctrl，不重复创建第二个 panel。
+&mdss_dsi[01]_out	data-lanes=<0 1 2>; 分别双向接 panel0 port@0/port@1；保留 DPU intf1/intf2 输入	0001:2496-2522,2556; csot_pp8807hb1_1_desc	每口三 trio；1904x3040 RGB101010，DSC1.2 8bpp，476x20 每口两片。
+&i2c10/backlight@76	awinic,aw99706; reg=<0x76>; enable-gpios=<&tlmm 88 GPIO_ACTIVE_HIGH>; default-brightness=<511>; max-brightness=<4095>	0001:2234,2299; H05 负责 0012 aw99706.c	保留 0001 aw99706_bl_active 和限流/保护参数；D02 三档读回与外观，各自独立。
+&mdss_dp0	若恢复 DP 外屏，status=okay 且 mdss_dp0_out 双向接 usb_dp_qmpphy_dp_in；与 H05 的 OTG、UCSI 一同核对	0001:2460-2470	防止 DP 未解析影响 msm_drm_bind；外接 DP 不作内屏替代。

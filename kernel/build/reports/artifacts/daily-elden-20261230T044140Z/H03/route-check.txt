@@ -1,0 +1,11 @@
+2026-12-30T05:11:52Z
+simulation: assume reply.dest_port = request.src_port; no observed DSP packets
+BASE sm8650/sm8750 IDR 1 BASE src 1 dst domain 2 remote IID 1 reply lookup True
+BASE sm8650/sm8750 IDR 1 H03 src 1 dst domain 2 remote IID 1 reply lookup True
+BASE sm8650/sm8750 IDR 1 bad fixed src 3 dst domain 2 remote IID 1 reply lookup False
+vk214 elden DT IDR 3 BASE src 1 dst domain 2 remote IID 1 reply lookup False
+vk214 elden DT IDR 3 H03 src 3 dst domain 2 remote IID 1 reply lookup True
+vk214 elden DT IDR 3 bad fixed src 3 dst domain 2 remote IID 1 reply lookup True
+source+DT model: 6/6 expected, including two lookup misses; actual D03 pending
+rc=0
+2026-12-30T05:11:52Z

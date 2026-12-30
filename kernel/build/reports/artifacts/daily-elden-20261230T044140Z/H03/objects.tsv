@@ -1,0 +1,23 @@
+target	bytes	sha256	elf_type	cc_rc
+drivers/soc/qcom/apr.o	23496	50cb6301c43e06d90d7cc414f39bd7392a1c67739c2856179d99a5fe35df3a99	AArch64 REL	0
+sound/soc/qcom/qdsp6/audioreach.o	19016	a65d92d9d687e28e956c13433cfe34d7e0eb0ad1b54b1ad72bdc80666b833689	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6apm.o	34280	8805fd367980ca8dfea0d02b5c616d0937dbd5c9cf6665e6d821e091197c3eaa	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6apm-dai.o	34792	412304f6b48e9062066b365012d3edf3d0578f688366b9f1a1f2086461124b7a	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6apm-lpass-dais.o	20016	5ee25d0baaefa4bf7052ab801caf996b1036e4f2d9e72dbc5288099a610d301a	AArch64 REL	0
+sound/soc/qcom/qdsp6/topology.o	21168	9d928f877a47c79aaccbcf1c2293b20149a2433d66668853c47f0e4ac4f9e704	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6prm.o	8704	9f8752053c533eb5ad03cb0773c593d4e03c13e2f00a1f0f07ef7bee8d37ac77	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6prm-clocks.o	11008	3eb0816a6115a0863b4c287122e96a05350f1eea5dbe85e4718836b17021a691	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6dsp-common.o	3456	426aee86f7afb33d70db554ae5b4b265642e4d26e610014f03c4041023841303	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6dsp-lpass-ports.o	64824	417becf5f0e7aa7267faa9a6a046e06847e9833a256be2be925b3da4258a7674	AArch64 REL	0
+sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.o	6848	b181111a80bb8aad32b46e9eecfcce61af2027744a4d91ccd6498ae8a704a72f	AArch64 REL	0
+sound/soc/qcom/sc8280xp.o	32880	fefe7ea4eec97970d9f07422e0566be04187269b3a563fd788ee13f31bfceaab	AArch64 REL	0
+sound/soc/qcom/common.o	21216	73b3019cceb7fc995867f2878ad0a58b61b8d14e0c49813af463f3101fbb8d62	AArch64 REL	0
+sound/soc/qcom/sdw.o	7248	bc7704273dfb7af3cce2a434821fee12a37d1dcf4c0fff32fc6b8f85b814185a	AArch64 REL	0
+sound/soc/codecs/aw88461.o	23056	2c106a9b634d272b835b85221af36a0179334d14905c02ac1a8ed2b16edc2315	AArch64 REL	0
+sound/soc/codecs/aw88395/aw88395_lib.o	28424	a4318b001fdf082902d5ca28e99d7b14a50ac821d9c14255f2b61b736f7fe897	AArch64 REL	0
+sound/soc/codecs/aw88395/aw88395_device.o	56040	392957728ff21c27adcdb6556b6d6c21493f1580133802c7f6eb242a5180fa84	AArch64 REL	0
+sound/soc/codecs/wcd939x.o	147832	5f53082a106670109209eff47ad93e1917bcc15590ca1b8f818b1603c4118041	AArch64 REL	0
+sound/soc/codecs/wcd939x-sdw.o	19288	24c515b4375ceff0bdcccd29b541395c62301441d9e058715d00f4a47b490cc6	AArch64 REL	0
+sound/soc/codecs/lpass-rx-macro.o	165152	25e9b98fa555041092c15eed58e8bd131086f9077e9ca0a84fe4c1c8aca07eea	AArch64 REL	0
+sound/soc/codecs/lpass-tx-macro.o	204128	101970e55c86a806fbcd943ca6af43c70e6970c76d06e79f5d25300dc0a6234f	AArch64 REL	0
+sound/soc/codecs/lpass-va-macro.o	91832	8fdebcca1bf89b9e67a905116f95da715194e80cb2f0dff8aa8b66b8f8fd171a	AArch64 REL	0

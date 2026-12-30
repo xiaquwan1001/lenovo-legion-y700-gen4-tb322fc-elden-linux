@@ -1,0 +1,18 @@
+key	value
+VK	vk215
+BASE	38d060ca77529cafec597c5858bb937b4a774b27
+HEAD	edde0f152cd087ce19e1ea1cd1bcfbfe700584ce
+TREE	5f286b5d6626299c956498b49f17a9e5ebcd34b9
+TREE_PATH	kernel/cache/trees/active/daily-elden-20261230T044140Z-B01-neg
+UTS	7.4.0-debug-vk215-suspend-rustbinder-gedde0f152cd0
+IMAGE	device/out/daily-elden-20261230T044140Z/B01/neg/Image
+IMAGE_SHA256	161bd78bae0379e98622f56b7724bb7bae9a9d118a1c00e0494fa55850842f2b
+IMAGE_SIZE	65774080
+CONFIG_SHA256	7e8b658ee4b337f7621ca63b30cefe7bf3a8dbf963b871e626644ba6ce8ca566
+CONFIG_EQUAL_TO_CANDIDATE	yes
+CANDIDATE_TO_NEG_DIFF_FILES	fs/pstore/ram.c,include/linux/initrd.h,init/initramfs.c
+V3_REVERTED	yes (three files equal BASE parent 8e6c3adc3a617e5bc13163945af4cbece30ee0f3)
+BUILD_ENTRY	kernel/build/scripts/build-kernel.sh Image
+BUILD_LOG	build-neg.log
+DEPLOY	never (QEMU only; used by Q01)
+TREE_STATE	clean

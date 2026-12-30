@@ -1,0 +1,25 @@
+2026-12-30T06:37:11Z
+6e9555256e7fb9ec2b8f6bb3508076e6fa57ea19bc20b6c6602d1da90ea0ffc5  kernel/cache/trees/active/daily-elden-20261230T044140Z-H05/.config
+c9f14c4440563bf1acd073dbf9d793e225be641619dcaf6d47bdbb19aad3b08c  kernel/cache/trees/active/daily-elden-20261230T044140Z-H05/drivers/leds/flash/leds-qcom-flash.c
+89ec2712e0e98af81d83fac4025859e1be8dd886de247035612390e01e23e046  kernel/cache/trees/active/daily-elden-20261230T044140Z-H05/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: W=1 drivers/leds/flash/leds-qcom-flash.o drivers/iio/adc/qcom-spmi-adc5-gen3.o drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.o
+make: 进入目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H05”
+  CC [M]  drivers/leds/flash/leds-qcom-flash.o
+make: 离开目录“kernel/cache/trees/active/daily-elden-20261230T044140Z-H05”
+Cacheable calls:   156250 / 219885 (71.06%)
+  Hits:             69645 / 156250 (44.57%)
+    Direct:         28470 /  69645 (40.88%)
+    Preprocessed:   41175 /  69645 (59.12%)
+  Misses:           86605 / 156250 (55.43%)
+Uncacheable calls:  63635 / 219885 (28.94%)
+6b016f82eb4ea70f898a8cbf7d16546ffd22ad2ac8eaf1f6b3ccafadd43e5e11  kernel/cache/trees/active/daily-elden-20261230T044140Z-H05/drivers/leds/flash/leds-qcom-flash.o
+                 U devm_iio_channel_get
+                 U iio_get_channel_type
+                 U iio_read_channel_processed
+0000000000000c88 t qcom_flash_apply
+0000000000000498 t qcom_flash_check_ntc
+0000000000000b88 t qcom_flash_ntc_work
+0000000000000ab8 t qcom_flash_timeout_work
+  [     0]  import_ns=IIO_CONSUMER
+2026-12-30T06:37:12Z

@@ -1,0 +1,56 @@
+"""Run from repo root, python3 -B."""
+import datetime, gzip, hashlib, re, runpy, subprocess as sp, tarfile, zlib
+from pathlib import Path as P
+from graphlib import TopologicalSorter
+assert __debug__
+A=P(__file__).resolve().parents[1]; E=A/'B02'; B=A/'B01'; O=P('device/out')/A.name; W=O/'B02'; U=W/'unpacked'; N=W/'neg'
+def run(*args,rc=0):
+    p=sp.run(args,capture_output=True,text=True); assert p.returncode==rc,(args,p.returncode,p.stderr[:300]); return p.stdout
+def sha(p):return hashlib.sha256(P(p).read_bytes()).hexdigest()
+def table(p):return [r.split('\t') for r in p.read_text().splitlines() if r and not r.startswith('#')]
+D=dict(table(B/'identity.tsv')); print(datetime.datetime.now(datetime.timezone.utc).isoformat(),D['VK'],D['UTS'])
+assert sha(B/'identity.tsv')=='565da0c6906350b12cd7d388aa53db46598e221d50a0bc7c0f5837896f595bbf'
+files=[D[k] for k in 'IMG IMAGE DT RD BUNDLE'.split()]
+assert run('python3','-B','device/scripts/odirect-sha.py','--tsv','--require-odirect',*files)==(E/'assets-odirect.tsv').read_text()
+for key,row in zip('IMG IMAGE DT RD BUNDLE'.split(),table(E/'assets-odirect.tsv'),strict=True):assert D[key+'_SHA256']==row[2]
+read=runpy.run_path('device/scripts/mkbootimg.py')['read_image']; _,body,hdr=read(D['IMG']);assert hdr['cmdline']+hdr['extra_cmdline']==D['CMDLINE']
+for k in ('kernel','ramdisk','dtb'): assert body[k]==(U/k).read_bytes()
+img=gzip.decompress(body['kernel']);assert img==P(D['IMAGE']).read_bytes() and body['dtb']==P(D['DT']).read_bytes() and body['ramdisk']==P(D['RD']).read_bytes()
+assert img.count(b'IKCFG_ST\x1f\x8b')==1;z=zlib.decompressobj(31);config=z.decompress(img[img.index(b'IKCFG_ST\x1f\x8b')+8:])
+assert z.eof and z.unused_data.startswith(b'IKCFG_ED') and config==(B/'.config').read_bytes()==(E/'config-embedded').read_bytes()
+cfg=dict(re.findall('^CONFIG_(\\w+)=(.*)$',config.decode(),re.M));rows=table(E/'config-diff.tsv')[1:];assert len(rows)==len({x[0] for x in rows})==186
+for k,w,src,actual,s in rows: assert cfg[k].strip('"')==w==actual and s=='MATCH',(k,w,actual)
+assert {r[0][7:] for r in table(A/'H08/config-merge.tsv')[1:] if r[4]=='ok'}<={r[0] for r in rows}
+assert run('python3','-B',A/'H08/dt-readback-check.py',U/'dtb')==(E/'dt-readback.tsv').read_text()
+assert 'PASS=152 FAIL=0' in (E/'dt-readback.tsv').read_text()
+abi=run('kernel/build/scripts/check-abi-config.sh',B/'.config');assert abi.count('[ok]')==27
+print('O_DIRECT 5/5; unpack cmp 3/3; cmdline exact; IKCONFIG byte equal 186/186; ABI 27/27; DT 152/152')
+check='kernel/build/scripts/check-elden-daily-image.py';assert sha(check)==next(r[2] for r in table(A/'H00/source.tsv') if r[0]=='CHECK')
+assert sha(N/'repro.img')==D['IMG_SHA256']
+expected={'a830id':'Image: no u32 for DT chip ID 0x44050000','nozap':'DTB: missing GPU zap-shader firmware-name','notouch':'DTB: no enabled novatek,nt36536-ts'}
+def dts(p):return run('dtc','-q','-q','-q','-I','dtb','-O','dts',p)
+orig=dts(U/'dtb');assert orig==(N/'orig.dts').read_text(); cases=table(E/'negative.tsv')[1:]; assert len(cases)==5
+for name,mut,digest,code,why,hits,errors in cases:
+    if name in expected:
+        p=N/(name+'.img'); _,parts,h=read(p);dt=N/(name+'.dtb');assert h==hdr and parts==dict(body,dtb=dt.read_bytes())
+        diff=run('diff','-u',N/'orig.dts',N/(name+'.dts'),rc=1)
+        assert dts(dt)==(N/(name+'.dts')).read_text() and diff.splitlines()[2:]==(E/('neg-'+name+'.dts.diff')).read_text().splitlines()[2:]
+        assert diff.count('@@ -')==1 and 'FAIL: '+expected[name]==errors and hits=='1' and code=='1'
+    else:
+        assert name in ('vk214-control','vk215-control');p=P('device/out/boot-elden-'+name.split('-')[0]+'.img')
+        assert (code,hits)==(('1','9') if '214' in name else ('0','0'))
+    out=run('python3','-B',check,p,rc=int(code)); lines=[l for l in out.splitlines() if l.startswith('FAIL: ')]
+    assert sha(p)==digest and len(lines)==int(hits) and (';'.join(lines) or '(none)')==errors
+    print(name,'rc',code,hits,'exact failure strings reproduced',digest)
+assert run('tar','-tzf',D['BUNDLE'])==(E/'modules.txt').read_text()
+stage=O/'B01/stage/lib/modules'/D['UTS']; audit=table(E/'module-audit.tsv')[1:]; mods={};vm=D['UTS']+' SMP preempt mod_unload aarch64'
+with tarfile.open(D['BUNDLE'],'r:gz') as tf:
+    for f,(path,n,b,sz,v,deps) in zip(tf,audit,strict=True):
+        assert path==f.name and f.isfile() and int(sz)==f.size and P(path).name==b and P(path).stem.replace('-','_')==n and n not in mods
+        file=stage/path;assert file.read_bytes()==tf.extractfile(f).read();info=run('modinfo',file)
+        get=lambda key:re.findall('^'+key+r':[ \t]*(.*)$',info,re.M)
+        assert get('name')==[n] and get('vermagic')==[v]==[vm] and get('depends')==[deps],(n,get('depends'),deps)
+        mods[n]=[x.replace('-','_') for x in deps.split(',') if x]
+assert len(mods)==int(D['MODULE_COUNT']) and set(TopologicalSorter(mods).static_order())==set(mods)
+assert set('fastrpc qcom_camss qcom_iris gc08a8 gt9764 s5kjns wl2868c_regulator venus_core venus_dec venus_enc'.split())<=mods.keys()
+print('tar order unchanged; every modinfo matches ELF; unique',len(mods),'with dependencies',sum(bool(v) for v in mods.values()),'edges',sum(map(len,mods.values())),'distinct dependencies',len(set(sum(mods.values(),[]))),'missing=0 cycles=0 required=10/10')

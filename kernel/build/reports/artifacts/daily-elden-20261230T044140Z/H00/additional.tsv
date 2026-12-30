@@ -1,0 +1,25 @@
+series	path	owner	scope
+0013	drivers/gpu/drm/msm/adreno/a8xx_catalog.c	H01	禁止旧 5000 回退；LED 分开评估
+0013	drivers/gpu/drm/msm/adreno/adreno_gpu.h	H01	禁止旧 5000 回退；LED 分开评估
+0013	drivers/leds/flash/leds-qcom-flash.c	H05	禁止旧 5000 回退；LED 分开评估
+0014	arch/arm64/boot/dts/qcom/sm8750.dtsi	H08	不重复上游节点
+0015	drivers/media/i2c/gc08a8.c	H06	核对增量
+0015	drivers/media/i2c/s5kjns.c	H06	核对增量
+0016	drivers/media/i2c/gc08a8.c	H06	核对增量
+0016	drivers/media/i2c/s5kjns.c	H06	核对增量
+0017	arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	H08	板级 5001，和 H01 核对；无独立补丁
+0018	arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	H08	板级 gen80000_zap.mbn；无独立补丁
+0019	Documentation/devicetree/bindings/arm/qcom,coresight-tnoc.yaml	H08	H08 复核，绑定文件仅此 owner 可改
+0019	Documentation/devicetree/bindings/input/awinic,aw86927.yaml	H02	H08 复核，绑定文件仅此 owner 可改
+0019	Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml	H04	H08 复核，绑定文件仅此 owner 可改
+0019	Documentation/devicetree/bindings/regulator/willsemi,wl2868c.yaml	H06	H08 复核，绑定文件仅此 owner 可改
+0019	Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	H03	H08 复核，绑定文件仅此 owner 可改
+0019	arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	H08	H08 复核，绑定文件仅此 owner 可改
+0019.1	Documentation/devicetree/bindings/sound/awinic,aw88395.yaml	H03	H08 复核，绑定文件仅此 owner 可改
+PON	drivers/input/misc/pm8941-pwrkey.c	H07	核对增量
+PSTORE_BLK	fs/pstore/blk.c	H07	核对增量
+NO_MAP	arch/arm64/boot/dts/qcom/sm8750.dtsi	H08	ADSP 12 MiB no-map 无 reusable
+V3	fs/pstore/ram.c	H07	仅核对，BASE 已含，禁重放
+V3	include/linux/initrd.h	H07	仅核对，BASE 已含，禁重放
+V3	init/initramfs.c	H07	仅核对，BASE 已含，禁重放
+RAMOOPS	arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts	H08	4 MiB disabled; record/console/pmsg=1/2/1 MiB

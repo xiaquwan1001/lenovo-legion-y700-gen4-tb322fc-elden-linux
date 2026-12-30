@@ -1,0 +1,190 @@
+case	event
+no-lease	H09: missing critical bridge
+bad-owner	H09: lease identity/TTL
+short-ttl	H09: lease identity/TTL
+no-review	H09: FileNotFoundError
+missing-q01	H09: task not ready
+changed-b02	H09: host gate failed
+unbound-identity	H09: B01 unbound artifact
+dup-identity	H09: unknown/duplicate key
+extra-key	H09: unknown/duplicate key
+wrong-sha	H09: IMG path/SHA
+ui-blocked	H09: D01 blocked: tablet compiler in --ui
+active-a	H09: critical: inspect round events and lease status
+active-a	2026-12-30T05:11:43+00:00 error 65 not Linux active=b
+active-a	2026-12-30T05:11:43+00:00 exit 65 restore 0 last-mode unknown
+wrong-device	H09: critical: inspect round events and lease status
+wrong-device	2026-12-30T05:11:43+00:00 error 65 target/cmdline mismatch
+wrong-device	2026-12-30T05:11:43+00:00 exit 65 restore 0 last-mode unknown
+pre-sha	H09: critical: inspect round events and lease status
+pre-sha	2026-12-30T05:11:44+00:00 error 65 boot_b or root drift
+pre-sha	2026-12-30T05:11:44+00:00 exit 65 restore 0 last-mode production
+low-power	H09: critical: inspect round events and lease status
+low-power	2026-12-30T05:11:44+00:00 error 65 power or idle gate
+low-power	2026-12-30T05:11:44+00:00 exit 65 restore 0 last-mode production
+D00-ok	2026-12-30T05:11:44+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D00-ok	2026-12-30T05:11:45+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D00-ok	2026-12-30T05:11:45+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D00-ok	2026-12-30T05:11:45+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000002 b
+D00-ok	2026-12-30T05:11:45+00:00 exit 0 restore 0 last-mode production
+D01-ok	2026-12-30T05:11:46+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D01-ok	2026-12-30T05:11:46+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D01-ok	2026-12-30T05:11:46+00:00 modules 2 2 2
+D01-ok	2026-12-30T05:11:46+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D01-ok	2026-12-30T05:11:46+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D01-ok	2026-12-30T05:11:47+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D01-ok	2026-12-30T05:11:47+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D01-ok	2026-12-30T05:11:47+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D01-ok	2026-12-30T05:11:48+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000003 b
+D01-ok	2026-12-30T05:11:48+00:00 exit 0 restore 0 last-mode production
+D01-ok	2026-12-30T05:11:48+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000003 b
+D01-ok	2026-12-30T05:11:48+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000003 b
+D01-ok	2026-12-30T05:11:49+00:00 modules 2 2 2
+D01-ok	2026-12-30T05:11:49+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000003 b
+D01-ok	2026-12-30T05:11:49+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000004 b
+D01-ok	2026-12-30T05:11:50+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000004 b
+D01-ok	2026-12-30T05:11:50+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000004 b
+D01-ok	2026-12-30T05:11:50+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000004 b
+D01-ok	2026-12-30T05:11:50+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000005 b
+D01-ok	2026-12-30T05:11:50+00:00 exit 0 restore 0 last-mode production
+D01-ok	2026-12-30T05:11:50+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000005 b
+D01-ok	2026-12-30T05:11:51+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000005 b
+D01-ok	2026-12-30T05:11:51+00:00 modules 2 2 2
+D01-ok	2026-12-30T05:11:51+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000005 b
+D01-ok	2026-12-30T05:11:51+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000006 b
+D01-ok	2026-12-30T05:11:52+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000006 b
+D01-ok	2026-12-30T05:11:52+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000006 b
+D01-ok	2026-12-30T05:11:52+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000006 b
+D01-ok	2026-12-30T05:11:53+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000007 b
+D01-ok	2026-12-30T05:11:53+00:00 exit 0 restore 0 last-mode production
+D09-ok	2026-12-30T05:11:53+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D09-ok	2026-12-30T05:11:54+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D09-ok	2026-12-30T05:11:54+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D09-ok	2026-12-30T05:11:54+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D09-ok	2026-12-30T05:11:54+00:00 modules 2 2 2
+D09-ok	2026-12-30T05:11:54+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000001 b
+D09-ok	2026-12-30T05:11:55+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D09-ok	2026-12-30T05:11:55+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D09-ok	2026-12-30T05:11:55+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D09-ok	2026-12-30T05:11:56+00:00 candidate 7.4.0-fixture-candidate 00000000-0000-4000-8000-000000000002 b
+D09-ok	2026-12-30T05:11:56+00:00 production 7.4.0-fixture-g0c176e8fd5eb 00000000-0000-4000-8000-000000000003 b
+D09-ok	2026-12-30T05:11:56+00:00 exit 0 restore 0 last-mode production
+D07-ok	2026-12-30T05:11:58+00:00 modules 2 2 2
+D07-ok	2026-12-30T05:12:00+00:00 exit 0 restore 0 last-mode production
+missing-module	H09: critical: inspect round events and lease status
+missing-module	2026-12-30T05:12:01+00:00 modules 1 2 2
+missing-module	2026-12-30T05:12:01+00:00 error 65 module hashes/vermagic/dependencies
+missing-module	2026-12-30T05:12:01+00:00 exit 65 restore 0 last-mode production
+wrong-vermagic	H09: critical: inspect round events and lease status
+wrong-vermagic	2026-12-30T05:12:02+00:00 modules 2 2 2
+wrong-vermagic	2026-12-30T05:12:02+00:00 error 65 module hashes/vermagic/dependencies
+wrong-vermagic	2026-12-30T05:12:02+00:00 exit 65 restore 0 last-mode production
+module-corrupt	H09: critical: inspect round events and lease status
+module-corrupt	2026-12-30T05:12:02+00:00 modules 2 2 2
+module-corrupt	2026-12-30T05:12:03+00:00 error 65 module hashes/vermagic/dependencies
+module-corrupt	2026-12-30T05:12:03+00:00 exit 65 restore 0 last-mode production
+missing-dep	H09: critical: inspect round events and lease status
+missing-dep	2026-12-30T05:12:03+00:00 modules 2 1 2
+missing-dep	2026-12-30T05:12:03+00:00 error 65 module hashes/vermagic/dependencies
+missing-dep	2026-12-30T05:12:04+00:00 exit 65 restore 0 last-mode production
+bl-slot	H09: critical: inspect round events and lease status
+bl-slot	2026-12-30T05:12:04+00:00 modules 2 2 2
+bl-slot	2026-12-30T05:12:05+00:00 error 1 020-slot failed
+bl-slot	2026-12-30T05:12:05+00:00 restore-error 1 021-recover-who failed
+bl-slot	2026-12-30T05:12:05+00:00 exit 1 restore 1 last-mode unknown
+wrong-uts	H09: critical: inspect round events and lease status
+wrong-uts	2026-12-30T05:12:05+00:00 modules 2 2 2
+wrong-uts	2026-12-30T05:12:06+00:00 error 65 UTS/boot_id drift
+wrong-uts	2026-12-30T05:12:06+00:00 restore-error 65 UTS/boot_id drift
+wrong-uts	2026-12-30T05:12:06+00:00 exit 65 restore 65 last-mode Linux-b-unconfirmed
+old-boot	H09: critical: inspect round events and lease status
+old-boot	2026-12-30T05:12:06+00:00 modules 2 2 2
+old-boot	2026-12-30T05:12:07+00:00 error 65 reused boot_id
+old-boot	2026-12-30T05:12:07+00:00 restore-error 65 ambiguous candidate identity
+old-boot	2026-12-30T05:12:07+00:00 exit 65 restore 65 last-mode candidate
+repeat-boot	H09: critical: inspect round events and lease status
+repeat-boot	2026-12-30T05:12:08+00:00 modules 2 2 2
+repeat-boot	2026-12-30T05:12:09+00:00 exit 0 restore 0 last-mode production
+repeat-boot	2026-12-30T05:12:10+00:00 modules 2 2 2
+repeat-boot	2026-12-30T05:12:10+00:00 error 65 reused boot_id
+repeat-boot	2026-12-30T05:12:10+00:00 restore-error 65 ambiguous candidate identity
+repeat-boot	2026-12-30T05:12:10+00:00 exit 65 restore 65 last-mode candidate
+ssh-timeout	H09: critical: inspect round events and lease status
+ssh-timeout	2026-12-30T05:12:11+00:00 modules 2 2 2
+ssh-timeout	2026-12-30T05:12:11+00:00 error 124 022-candidate-ssh failed
+ssh-timeout	2026-12-30T05:12:11+00:00 restore-error 1 023-recover-who failed
+ssh-timeout	2026-12-30T05:12:11+00:00 exit 124 restore 1 last-mode unknown
+probe-timeout	H09: critical: inspect round events and lease status
+probe-timeout	2026-12-30T05:12:12+00:00 modules 2 2 2
+probe-timeout	2026-12-30T05:12:15+00:00 error 124 043-candidate-run failed
+probe-timeout	2026-12-30T05:12:15+00:00 exit 124 restore 0 last-mode production
+probe-error	H09: critical: inspect round events and lease status
+probe-error	2026-12-30T05:12:16+00:00 modules 2 2 2
+probe-error	2026-12-30T05:12:17+00:00 error 37 043-candidate-run failed
+probe-error	2026-12-30T05:12:18+00:00 exit 37 restore 0 last-mode production
+probe-signal	H09: critical: inspect round events and lease status
+probe-signal	2026-12-30T05:12:19+00:00 modules 2 2 2
+probe-signal	2026-12-30T05:12:21+00:00 error 143 043-candidate-run failed
+probe-signal	2026-12-30T05:12:21+00:00 exit 143 restore 0 last-mode production
+cleanup-error	H09: critical: inspect round events and lease status
+cleanup-error	2026-12-30T05:12:22+00:00 modules 2 2 2
+cleanup-error	2026-12-30T05:12:23+00:00 recovery-error 046-candidate-restore failed
+cleanup-error	2026-12-30T05:12:24+00:00 restore-error 23 046-candidate-restore failed
+cleanup-error	2026-12-30T05:12:24+00:00 exit 0 restore 23 last-mode production
+double-fault	H09: critical: inspect round events and lease status
+double-fault	2026-12-30T05:12:24+00:00 modules 2 2 2
+double-fault	2026-12-30T05:12:25+00:00 error 37 043-candidate-run failed
+double-fault	2026-12-30T05:12:26+00:00 restore-error 65 boot_b or root drift
+double-fault	2026-12-30T05:12:26+00:00 exit 37 restore 65 last-mode production
+lost-mode	H09: critical: inspect round events and lease status
+lost-mode	2026-12-30T05:12:27+00:00 modules 2 2 2
+lost-mode	2026-12-30T05:12:27+00:00 error 39 043-candidate-run failed
+lost-mode	2026-12-30T05:12:27+00:00 restore-error 1 044-guard-who failed
+lost-mode	2026-12-30T05:12:27+00:00 exit 39 restore 1 last-mode unknown
+restore-sha	H09: critical: inspect round events and lease status
+restore-sha	2026-12-30T05:12:28+00:00 modules 2 2 2
+restore-sha	2026-12-30T05:12:30+00:00 restore-error 65 boot_b or root drift
+restore-sha	2026-12-30T05:12:30+00:00 exit 0 restore 65 last-mode production
+restore-grub	H09: critical: inspect round events and lease status
+restore-grub	2026-12-30T05:12:31+00:00 modules 2 2 2
+restore-grub	2026-12-30T05:12:32+00:00 restore-error 65 production drift or new failed units
+restore-grub	2026-12-30T05:12:32+00:00 exit 0 restore 65 last-mode production
+failed-unit	H09: critical: inspect round events and lease status
+failed-unit	2026-12-30T05:12:33+00:00 modules 2 2 2
+failed-unit	2026-12-30T05:12:34+00:00 error 65 unhealthy at 180s
+failed-unit	2026-12-30T05:12:35+00:00 restore-error 65 production drift or new failed units
+failed-unit	2026-12-30T05:12:35+00:00 exit 65 restore 65 last-mode production
+blank-error	H09: critical: inspect round events and lease status
+blank-error	2026-12-30T05:12:35+00:00 modules 2 2 2
+blank-error	2026-12-30T05:12:37+00:00 recovery-error 062-blank failed
+blank-error	2026-12-30T05:12:37+00:00 restore-error 4 062-blank failed
+blank-error	2026-12-30T05:12:37+00:00 exit 0 restore 4 last-mode production
+blank-lie	H09: critical: inspect round events and lease status
+blank-lie	2026-12-30T05:12:38+00:00 modules 2 2 2
+blank-lie	2026-12-30T05:12:39+00:00 recovery-error no off readback
+blank-lie	2026-12-30T05:12:39+00:00 restore-error 65 no off readback
+blank-lie	2026-12-30T05:12:39+00:00 exit 0 restore 65 last-mode production
+wrong-cmdline	H09: critical: inspect round events and lease status
+wrong-cmdline	2026-12-30T05:12:40+00:00 modules 2 2 2
+wrong-cmdline	2026-12-30T05:12:40+00:00 error 65 cmdline drift
+wrong-cmdline	2026-12-30T05:12:41+00:00 exit 65 restore 0 last-mode production
+live-dt	H09: critical: inspect round events and lease status
+live-dt	2026-12-30T05:12:42+00:00 modules 2 2 2
+live-dt	2026-12-30T05:12:42+00:00 error 73 027-dt failed
+live-dt	2026-12-30T05:12:43+00:00 exit 73 restore 0 last-mode production
+warning	H09: critical: inspect round events and lease status
+warning	2026-12-30T05:12:44+00:00 modules 2 2 2
+warning	2026-12-30T05:12:45+00:00 error 65 boot log fault or missing /init
+warning	2026-12-30T05:12:45+00:00 exit 65 restore 0 last-mode production
+nodes-not-ready	H09: critical: inspect round events and lease status
+nodes-not-ready	2026-12-30T05:12:46+00:00 modules 2 2 2
+nodes-not-ready	2026-12-30T05:12:47+00:00 error 65 unhealthy at 180s
+nodes-not-ready	2026-12-30T05:12:47+00:00 exit 65 restore 0 last-mode production
+core-skip	H09: critical: inspect round events and lease status
+core-skip	2026-12-30T05:12:48+00:00 modules 2 2 2
+core-skip	2026-12-30T05:12:50+00:00 error 65 required check skipped
+core-skip	2026-12-30T05:12:51+00:00 exit 65 restore 0 last-mode production
+baseline-reboot	H09: critical: inspect round events and lease status
+baseline-reboot	2026-12-30T05:12:52+00:00 error 65 A rebooted
+baseline-reboot	2026-12-30T05:12:52+00:00 restore-error 65 UTS/boot_id drift
+baseline-reboot	2026-12-30T05:12:52+00:00 exit 65 restore 65 last-mode Linux-b-unconfirmed
