@@ -154,6 +154,8 @@ dev-lease run "elden:$RUN-$TASK" -s "$SER" --mode critical --ttl "$TTL" -- \
 
 **执行**：唯一板级写者。聚合 H01–H07 的 series 和需求清单，应用到独立树，核冲突；负责 0001、0014、0017/18 语义和 0019/0019.1 板级变更。保留上游已有节点，禁止复制旧 SoC GPU 块。合并 config fragments，检查同键冲突及生效值；同树 `dtbs`，用 `fdtget`/`dtc` 回读编译结果，跟旧生产 DT 做属性级对照。只导出本卡独有增量。
 
+**vk215 复核**：板级禁用 [APSS watchdog](../reports/vk215-apss-wdt-boot-20261230.md)；复核 [CPU 的 OPP/ICC 与 SCMI](../reports/vk215-cpufreq-regression-20261230.md)，不得以“上游新增”代替兼容性判断。与 H04 落定[本机 BT 地址来源](../reports/vk215-bt-regression-20261230.md)，共享 DTS、补丁及报告不写个人地址。
+
 **通过**：`lenovo,elden`、A830 5001 + GMU enabled、`qcom/sm8750/gen80000_zap.mbn`、双 DSI/触控、两功放/两马达、q6apm、WCN、双 USB、相机和 WL2868C 五路供电、Iris 板级固件均可逐项定位；ADSP 12 MiB `no-map` 无 `reusable`；`ramoops@c2000000` 4 MiB `disabled`，record/console/pmsg=1/2/1 MiB；无重复节点或新增未解释的 dtc 诊断。旧 DT 差异与配置冲突全部有结论。
 
 **交付**：`dt-readback.tsv`、`merged.config`、`integration.tsv`（含 H01–H08 全部补丁顺序、哈希、预期内核 tree hash，引用 BASE 一次），B01 可从空树复建。
@@ -207,7 +209,7 @@ kernel/build/scripts/check-abi-config.sh "$A/B01/.config"
 tar -tzf "$BUNDLE" > "$E/modules.txt"
 ```
 
-**通过**：成品 0 项，原 vk214 仍 9 项；在临时副本分别改 A830 ID、去 zap、禁用触屏，三次必须命中各自检查，不依赖只数失败数。用 `IKCFG_ST` 解压核对成品配置：`ARM64_BTI_KERNEL`、Rust Binder、PSTORE/CRASH_DUMP 及 H08 必需项；核 `cmdline` 全文、DT 属性和全部 `.ko` 的模块名、UTS/vermagic、必要依赖、相机/解码/FastRPC 等必需模块。模块数以新配置为准，不用 1519/1520 判绿。
+**通过**：成品 0 项，原 vk214 仍 9 项；在临时副本分别改 A830 ID、去 zap、禁用触屏，三次必须命中各自检查，不依赖只数失败数。另用 vk215 原件作 APSS watchdog 负例，须命中该项；禁止启动负例。用 `IKCFG_ST` 解压核对成品配置：`ARM64_BTI_KERNEL`、Rust Binder、PSTORE/CRASH_DUMP 及 H08 必需项；核 `cmdline` 全文、DT 属性和全部 `.ko` 的模块名、UTS/vermagic、必要依赖、相机/解码/FastRPC 等必需模块。模块数以新配置为准，不用 1519/1520 判绿。
 
 **交付**：`image-check.log`、`negative.tsv`、`modules.txt`、`config-diff.tsv` 和反解件属性对照表。若检查器误判，给最小反例，禁止修改脚本放行本批。
 
@@ -236,7 +238,7 @@ IMAGE="$IMAGE" SRC_INITRD="$SLIM" CRASH_ARG=crashkernel=640M CRASH_SIZE_BYTES=67
 ### D00 生产基线与恢复预演
 域：真机 · 预算：45 min · 前置：H09,Q01
 
-**执行**：先审 H09 的 `interface.md`，本卡只在生产 vk212 上运行，不进 bootloader、不部署模块。记录启动身份、`/proc/cmdline`、`/proc/sys/kernel/random/boot_id`、`/dev/disk/by-partlabel/boot_b` 与 `/boot/grub/grub.cfg` SHA、slot、根挂载、内核日志、失败单元、firmware/Mesa/Phosh 版本、SOC/温度、模块和可用空间。用以下 quick 及 D02–D08 的只读清点建立同机对照；需物理附件的对照在对应卡候选启动前补做。
+**执行**：先审 H09 的 `interface.md`，本卡只在生产 vk212 上运行，不进 bootloader、不部署模块。记录启动身份、`/proc/cmdline`、`/proc/sys/kernel/random/boot_id`、`/dev/disk/by-partlabel/boot_b` 与 `/boot/grub/grub.cfg` SHA、slot、根挂载、内核日志、失败单元、firmware/Mesa/Phosh 版本、SOC/温度、模块和可用空间。用以下 quick、[变频与蓝牙只读检查](../scripts/check-elden-daily-runtime.sh)及 D02–D08 的只读清点建立同机对照；需物理附件的对照在对应卡候选启动前补做。
 
 ```bash
 export ATSPI_PROBE="$PWD/phosh/ux/scripts/atspi-probe.sh"
@@ -250,9 +252,9 @@ DEVICE_REGRESSION_OUT="$W/quick" bash device/scripts/device-regression.sh --quic
 ### D01 预部署、三轮独立 RAM 启动与恢复
 域：真机 · 预算：75 min · 前置：D00
 
-**执行**：唯一允许预部署的卡。生产核内确认 `UTS` 是新的、非运行及非生产，`TAB` 对准租约设备且空间够。首次运行 `DEPLOY_ANY_UTS=1 kernel/build/scripts/deploy-modules.sh --bundle "$BUNDLE" --uts "$UTS" --target "$TAB" --lock`。独立核对远端全目录与 B02 的 `.ko` 集合和逐文件哈希、`modules.dep` 与 vermagic；失败不启。三轮均从生产经槽闸起同一镜像，分别回生产。每轮按 D00 跑 quick；第 3 轮另跑 `--ui --json`，按轮换输出目录。
+**执行**：唯一允许预部署的卡。生产核内确认 `UTS` 是新的、非运行及非生产，`TAB` 对准租约设备且空间够。首次运行 `DEPLOY_ANY_UTS=1 kernel/build/scripts/deploy-modules.sh --bundle "$BUNDLE" --uts "$UTS" --target "$TAB" --lock`。独立核对远端全目录与 B02 的 `.ko` 集合和逐文件哈希、`modules.dep` 与 vermagic；失败不启。三轮均从生产经槽闸起同一镜像，分别回生产。每轮按 D00 跑 quick；D00 及每轮候选在 180 秒采样时，按真机共约运行[变频与蓝牙只读检查](../scripts/check-elden-daily-runtime.sh)，保存输出及退出码。第 3 轮另跑 `--ui --json`，按轮换输出目录。
 
-**通过**：3/3 候选不同 boot_id、每轮 180 秒内到 SSH、`Run /init`、无解包错、无新增 panic/Oops/WARNING、clk/DSI/vblank/SMMU fault、固件崩溃或模块拒载；候选 `systemctl --failed` 为空，`phoc/phosh/phosh-osk-stevia` 各 1、render、ALSA、FastRPC 就绪。quick 无 FAIL，`session/failed-units/screenshot/a11y/audio` 不跳过，UI 行激活通过，其他 SKIP 逐条给原因和替代证据；3/3 恢复读回。失败即止，不拿补跑冲抵。这是 ABL 临时启动，不宣称断电冷启或 GRUB 已验。
+**通过**：3/3 候选不同 boot_id、每轮 180 秒内到 SSH、`Run /init`、无解包错、无新增 panic/Oops/WARNING、clk/DSI/vblank/SMMU fault、固件崩溃或模块拒载；候选 `systemctl --failed` 为空，`phoc/phosh/phosh-osk-stevia` 各 1、render、ALSA、FastRPC 就绪。两簇均为 SCMI（0–5、6–7），无新增 OPP/变频注册失败，BlueZ 有上电控制器，三轮只读检查均 rc=0；不能用 UART 完成行或 hci0 目录代替。quick 无 FAIL，`session/failed-units/screenshot/a11y/audio` 不跳过，UI 行激活通过，其他 SKIP 逐条给原因和替代证据；3/3 恢复读回。失败即止，不拿补跑冲抵。这是 ABL 临时启动，不宣称断电冷启或 GRUB 已验。
 
 **交付**：`deploy.tsv`、`rounds.tsv`、3 组 pre/candidate/post、各自 JSON、故障词计数及原句。后续卡沿用该模块目录且每次重验。
 

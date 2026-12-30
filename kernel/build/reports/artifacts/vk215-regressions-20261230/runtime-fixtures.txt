@@ -1,0 +1,6 @@
+production-like rc 0 missing-public-address False
+missing-address rc 1 missing-public-address True
+powered-off rc 1 missing-public-address False
+lost-cpu7 rc 1 missing-public-address False
+non-scmi rc 1 missing-public-address False
+missing-policy-driver rc 1 missing-public-address False

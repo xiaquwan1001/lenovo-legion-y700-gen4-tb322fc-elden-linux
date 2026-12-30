@@ -1,0 +1,58 @@
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -2372,6 +2372,54 @@
+ 	};
+ };
+ 
++/*
++ * Keep SCMI DVFS as on the working elden DT. With the new bandwidth
++ * tables, both perf domains fail at the first dynamic OPP. Drop the
++ * CPU votes locally until the SCMI/ICC interaction is understood.
++ */
++&cpu0 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++&cpu1 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++&cpu2 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++&cpu3 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++&cpu4 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++&cpu5 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++&cpu6 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++&cpu7 {
++	/delete-property/ interconnects;
++	/delete-property/ operating-points-v2;
++};
++
++/delete-node/ &cpu0_opp_table;
++/delete-node/ &cpu6_opp_table;
++
+ &gpu {
+ 	status = "okay";
+ };

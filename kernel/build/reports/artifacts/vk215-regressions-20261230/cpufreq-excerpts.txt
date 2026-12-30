@@ -1,0 +1,52 @@
+K215/production DT
+DIAG_KERNEL_BOOT_BEGIN
+[    0.218425][    T1] scmi-perf-domain scmi_dev.3: Initialized 2 performance domains
+[    0.218868][    T1] cpu cpu0: EM: created perf domain
+[    0.225736][    T1] cpu cpu6: EM: created perf domain
+[    1.067455][    T1] Run /init as init process
+DIAG_KERNEL_BOOT_END
+K215/deleted WDT
+DIAG_KERNEL_BOOT_BEGIN
+[    0.217115][    T1] scmi-perf-domain scmi_dev.3: Initialized 2 performance domains
+[    0.217247][    T1] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217278][    T1] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217305][    T1] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217331][    T1] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217357][    T1] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217412][    T1] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217439][    T1] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.217465][    T1] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.217554][    T1] scmi-cpufreq scmi_dev.4: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    0.334037][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334053][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334066][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334080][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334092][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334105][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334117][   T76] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.334130][   T76] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.334217][   T76] cpufreq-dt cpufreq-dt: failed register driver: -19
+[    1.075628][    T1] Run /init as init process
+DIAG_KERNEL_BOOT_END
+K215/disabled WDT boot 9112e615
+[    0.238112] [      T1] scmi-perf-domain scmi_dev.3: Initialized 2 performance domains
+[    0.238274] [      T1] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238320] [      T1] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238362] [      T1] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238403] [      T1] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238443] [      T1] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238484] [      T1] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238526] [      T1] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.238565] [      T1] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.238657] [      T1] scmi-cpufreq scmi_dev.4: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    0.388248] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388277] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388298] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388318] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388339] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388360] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388382] [    T103] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.388403] [    T103] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.388474] [    T103] cpufreq-dt cpufreq-dt: failed register driver: -19
+[    4.399214] [      T1] Run /init as init process
+[   24.144501] [     T95] Bluetooth: hci0: QCA setup on UART is completed

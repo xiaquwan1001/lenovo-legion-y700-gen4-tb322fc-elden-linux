@@ -1,0 +1,18 @@
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -3258,6 +3258,14 @@
+ 	status = "okay";
+ };
+ 
++/*
++ * With this watchdog enabled, neither tested kernel leaves an initramfs
++ * trace on elden. Keep it off until the early boot failure is understood.
++ */
++&{/soc@0/watchdog@16410000} {
++	status = "disabled";
++};
++
+ &pmk8550_vadc {
+ 	/* PM8550 AMUX2 100K pull-up thermistor next to the flash LED. */
+ 	channel@145 {

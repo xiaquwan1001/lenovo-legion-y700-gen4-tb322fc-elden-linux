@@ -1,0 +1,14 @@
+total: 0 errors, 0 warnings, 0 checks, 14 lines checked
+total: 0 errors, 0 warnings, 0 checks, 54 lines checked
+orig: dtc stderr 0 lines; f7dfc9c12dd76e86ecc3bb03f2c9909b4824ef05ae84a5ee42a0a81118ade33f  orig.dtb
+wdt: dtc stderr 0 lines; e47db6355e2a2974020422a053ed57f0f219021a2eb8242a63557c738248b686  wdt.dtb
+cpu: dtc stderr 0 lines; b400128a39fd3c886fd87e6700b716b83b12532d35c6ff0725748ecdb9efa03e  cpu.dtb
+both: dtc stderr 0 lines; 7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f  both.dtb
+orig disabled False cpu_opp_icc True SCMI 6+2, cooling, BT no shared address OK; static gaps 1
+wdt disabled True cpu_opp_icc True SCMI 6+2, cooling, BT no shared address OK; static gaps 0
+cpu disabled False cpu_opp_icc False SCMI 6+2, cooling, BT no shared address OK; static gaps 1
+both disabled True cpu_opp_icc False SCMI 6+2, cooling, BT no shared address OK; static gaps 0
+boot-elden-vk213.img: 0 static gap(s); runtime untested
+boot-elden-vk214.img: 9 static gap(s); runtime untested
+boot-elden-vk215.img: 1 static gap(s); runtime untested
+boot-vk215-nowdt.img: 0 static gap(s); runtime untested

@@ -1,0 +1,30 @@
+diag: dir, sha256(current), kernel, rd, dtb, header_fields_repr, log_bytes, current_eq_event, CONFIG_QCOM_WDT=y
+prod 39a4dd9b8000 39f7c4846082 7c3d77f3b841 0a4452acfc4e a10714437f9a 69882 True True
+k215d212 943e6fc62912 412c36cbb134 62420fd96875 0a4452acfc4e a10714437f9a 69165 True True
+k212d215 3f7f65da3108 39f7c4846082 7c3d77f3b841 f7dfc9c12dd7 a10714437f9a 0 False True
+in_memory_earlier_rd 03b22b76c1e3cddc24c241a114250deed53744a6c24a00045e0ce0adba64fcc1 True
+. 947bc7f0a561 412c36cbb134 7c3d77f3b841 f7dfc9c12dd7 a10714437f9a 0 True True
+nowdt bff8f52ec7b1 412c36cbb134 7c3d77f3b841 ade5944c0e7e a10714437f9a 71063 True True
+removed_node_equal True
+full c0ed1c0d35cf 412c36cbb134 3282ae6c0c4d f7dfc9c12dd7 a10714437f9a
+disabled_equal a0e17ba56931
+full 6f544c07d8f9 412c36cbb134 3282ae6c0c4d a0e17ba56931 a10714437f9a
+packed_equal True
+prod-elden.dtb
+0 ['psci', 'perf'] protocol@13 0 False False False
+100 ['psci', 'perf'] protocol@13 0 False False False
+200 ['psci', 'perf'] protocol@13 0 False False False
+300 ['psci', 'perf'] protocol@13 0 False False False
+400 ['psci', 'perf'] protocol@13 0 False False False
+500 ['psci', 'perf'] protocol@13 0 False False False
+10000 ['psci', 'perf'] protocol@13 1 False False False
+10100 ['psci', 'perf'] protocol@13 1 False False False
+nowdt/dt-no-wdt.dtb
+0 ['psci', 'perf'] protocol@13 0 True True False
+100 ['psci', 'perf'] protocol@13 0 True True False
+200 ['psci', 'perf'] protocol@13 0 True True False
+300 ['psci', 'perf'] protocol@13 0 True True False
+400 ['psci', 'perf'] protocol@13 0 True True False
+500 ['psci', 'perf'] protocol@13 0 True True False
+10000 ['psci', 'perf'] protocol@13 1 True True False
+10100 ['psci', 'perf'] protocol@13 1 True True False

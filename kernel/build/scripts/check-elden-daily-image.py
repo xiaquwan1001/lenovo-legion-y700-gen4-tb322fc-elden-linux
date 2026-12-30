@@ -53,6 +53,11 @@ def gaps(image, dt):
     nodes = dict(enabled(dt))
     if 'lenovo,elden' not in nodes.get(0, ()):
         raise ValueError('not an elden DTB')
+    # vk215: changing just this node made the difference between no
+    # initramfs trace and a bootable image. Do not rely on a driver blacklist.
+    wdt = dt.path_offset('/soc@0/watchdog@16410000', quiet=OPTIONAL)
+    if wdt in nodes or any('qcom,apss-wdt-sm8750' in group for group in nodes.values()):
+        yield 'DTB: enabled elden APSS watchdog (vk215 early boot regression)'
     for symbol in ('DRM_MSM_DSI', 'ATH12K', 'BATTERY_QCOM_BATTMGR'):
         if cfg.get(symbol) != 'y':
             yield f'CONFIG_{symbol} != y'

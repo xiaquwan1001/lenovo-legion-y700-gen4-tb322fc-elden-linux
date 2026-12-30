@@ -1,0 +1,10 @@
+2026-12-30T23:00:22+08:00
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+Active slot: _b
+/sys/devices/system/cpu/cpufreq/policy0/related_cpus:0 1 2 3 4 5
+/sys/devices/system/cpu/cpufreq/policy6/related_cpus:6 7
+/sys/devices/system/cpu/cpufreq/policy0/scaling_driver:scmi
+/sys/devices/system/cpu/cpufreq/policy6/scaling_driver:scmi
+sysfs_address=no
+controller True powered True property_bytes 6 prod_DTB_eq_live True controller_eq_live_LE True
+NVM_BD_ADDR_tag_bytes 6 NVM_tag_eq_live_DT False NVM_tag_nonzero True

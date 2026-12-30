@@ -1,0 +1,5 @@
+boot_id	uts_suffix	perf_domains_2	opp0_384M	opp0_1017.6M	scmi_reg_-19	clk_-2	dt_reg_-19	QCA_UART_setup	Unable_to_get_path
+679aaa129dc04f52a039de9451a02fe6	ge0b91505a034	1	6	2	1	8	1	1	0
+307cd3660a42401e91637f483ffeb784	ge0b91505a034	1	6	2	1	8	1	1	0
+9112e6157862486ba9c982d5a2c59248	ge0b91505a034	1	6	2	1	8	1	1	0
+81d3291f0258457fabc8f9e2255c8a03	g0c176e8fd5eb	1	0	0	0	0	0	1	0
