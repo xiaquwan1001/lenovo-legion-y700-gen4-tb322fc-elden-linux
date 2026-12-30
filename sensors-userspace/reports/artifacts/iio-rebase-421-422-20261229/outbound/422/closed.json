@@ -1,0 +1,12 @@
+{
+  "iid": 422,
+  "state": "closed",
+  "closed_at": "2026-12-29T23:52:15.097Z",
+  "closed_by": "xuqianhui",
+  "sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+  "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/422",
+  "source_branch": "ci-run-installed-ssc-server",
+  "source_branch_readback": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+  "comment": 3882610,
+  "read_at": "2026-12-29T23:52:19.169073+00:00"
+}

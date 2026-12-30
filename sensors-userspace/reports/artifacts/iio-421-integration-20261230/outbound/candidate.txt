@@ -1,0 +1,11 @@
+only local candidate
+HEAD=39fe90be4e4a1826c3e4df81bb24bf3fc600fcea
+TREE=92317c8fa56e233e76c82111bab31dbf75fae70e
+PARENT=1db55653c105a186bc34a1e9eab96783f527811d
+31	2	tests/integration-test.py
+matched tested tree, exact archived diff and commit message; clean worktree
+== git format-patch -1 --stdout (candidate)
+   subject: tests: cover Release before the first reading
+   长度: 正文 6 行(不含 1 行 trailer) / 最长行 72 列 / 2 段
+   OK
+VERDICT: GREEN

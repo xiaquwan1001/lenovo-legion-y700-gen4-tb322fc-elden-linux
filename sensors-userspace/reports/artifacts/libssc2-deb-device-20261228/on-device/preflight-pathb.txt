@@ -1,0 +1,12 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+put: /tmp/libssc2-pathb-20261228/preflight-pathb.sh sha=e7863c20e4991468e65a41901f84b65474be0a6c8d7ddb6db3f5045b1abfeacf size=1470
+=== preflight-pathb 2026-12-28T21:04:07+08:00 ===
+deb_sha=e5f6f791ccf7a524617124a00f725a4dd56d221817cd9bac6670799113398b63
+usr/lib/aarch64-linux-gnu/libssc.so.2: 成功
+usr/share/doc/libssc2/changelog.Debian.gz: 成功
+usr/share/doc/libssc2/changelog.gz: 成功
+usr/share/doc/libssc2/copyright: 成功
+preflight_md5sums_rc=0
+payload_so_sha=2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+RPATH_RUNPATH=absent
+PREFLIGHT_GATE=PASS

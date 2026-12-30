@@ -1,0 +1,72 @@
+2026-12-29T23:27:27.523578+00:00
+!421 opened draft=True 2fa11b7f818beb6817822e6ffe7038e7889bb24c conflicts=False https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1832823 failed
+2026-12-29T17:13:14.403Z dylanvanassche https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/421#note_3882174 discussion=33c726c3ab4c2de4e04b35b4baf2cef1b81ce6ef resolvable=True resolved=False
+Can you rebase upon master? There have been some CI fixes applied.
+!422 opened draft=True 427c5ded9b626f28e3f5a228d8fe03e097c11daa conflicts=True https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1832873 failed
+2026-12-29T17:12:26.711Z dylanvanassche https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/422#note_3882172 discussion=5cb73c3487cf7d0efc300b315ffb9bd7bb01eb58 resolvable=False resolved=None
+Can you rebase on master, some CI fixes are applied :) Thanks!
+!423 merged draft=False fad7113f5bee29868436b677c04ea3e2f05aac63 conflicts=False https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/pipelines/1833033 success
+merged 2026-12-29T17:11:48.356Z
+
+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/jobs/120424392 build-debian-forky 1833066 success
+24: 2026-12-29T17:27:20.908787Z 01O Checking out 6715cb6c as detached HEAD (ref is master)...
+2843: 2026-12-29T17:28:08.367870Z 01O $ meson dist -C _build
+2980: 2026-12-29T17:28:15.083802Z 01O Ok:                22
+2981: 2026-12-29T17:28:15.083803Z 01O Fail:              0
+2995: 2026-12-29T17:28:15.794479Z 01O $ meson test --verbose -C _build
+3950: 2026-12-29T17:28:20.908859Z 01O Ok:                22
+3951: 2026-12-29T17:28:20.908860Z 01O Fail:              0
+
+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/jobs/120424393 build-debian-forky-libssc 1833066 success
+24: 2026-12-29T17:27:22.039158Z 01O Checking out 6715cb6c as detached HEAD (ref is master)...
+3171: 2026-12-29T17:28:34.306034Z 01O $ ./libssc/_build/mocking/ssc_server/ssc-server &
+3173: 2026-12-29T17:28:34.429376Z 01O ❌ QIPCRTR protocol not supported by the kernel, check modules
+3303: 2026-12-29T17:28:38.018095Z 01O $ meson dist -C _build
+3422: 2026-12-29T17:28:41.805953Z 01O  3/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.42s
+3423: 2026-12-29T17:28:41.976322Z 01O  4/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.59s
+3424: 2026-12-29T17:28:42.106493Z 01O  5/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.70s
+3429: 2026-12-29T17:28:42.651259Z 01O 10/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              1.27s
+3447: 2026-12-29T17:28:46.242064Z 01O Ok:                26
+3448: 2026-12-29T17:28:46.242065Z 01O Fail:              0
+3462: 2026-12-29T17:28:47.376315Z 01O $ meson test --verbose -C _build
+3586: 2026-12-29T17:28:48.748775Z 01O 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.81s
+3591: 2026-12-29T17:28:48.748791Z 01O Ran 0 tests in 0.000s
+3593: 2026-12-29T17:28:48.748792Z 01O OK (skipped=1)
+3762: 2026-12-29T17:28:49.107795Z 01O 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              1.19s
+3767: 2026-12-29T17:28:49.107811Z 01O Ran 0 tests in 0.000s
+3769: 2026-12-29T17:28:49.107813Z 01O OK (skipped=1)
+3772: 2026-12-29T17:28:49.348925Z 01O 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              1.45s
+3777: 2026-12-29T17:28:49.348940Z 01O Ran 0 tests in 0.000s
+3779: 2026-12-29T17:28:49.348941Z 01O OK (skipped=1)
+3800: 2026-12-29T17:28:49.407113Z 01O 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              1.45s
+3805: 2026-12-29T17:28:49.407128Z 01O Ran 0 tests in 0.000s
+3807: 2026-12-29T17:28:49.407129Z 01O OK (skipped=1)
+4481: 2026-12-29T17:28:52.959827Z 01O Ok:                26
+4482: 2026-12-29T17:28:52.959828Z 01O Fail:              0
+
+https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/jobs/120426359 build-debian-forky-libssc 1833084 success
+24: 2026-12-29T17:53:26.934172Z 01O Checking out 53545617 as detached HEAD (ref is refs/merge-requests/415/head)...
+3171: 2026-12-29T17:54:18.764526Z 01O $ ./libssc/_build/mocking/ssc_server/ssc-server &
+3173: 2026-12-29T17:54:18.853527Z 01O ❌ QIPCRTR protocol not supported by the kernel, check modules
+3299: 2026-12-29T17:54:21.014735Z 01O $ meson dist -C _build
+3414: 2026-12-29T17:54:23.779297Z 01O  3/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.58s
+3415: 2026-12-29T17:54:23.786487Z 01O  4/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.63s
+3416: 2026-12-29T17:54:23.838544Z 01O  5/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.67s
+3417: 2026-12-29T17:54:23.856030Z 01O  6/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.67s
+3439: 2026-12-29T17:54:27.970092Z 01O Ok:                26
+3440: 2026-12-29T17:54:27.970094Z 01O Fail:              0
+3454: 2026-12-29T17:54:28.669380Z 01O $ meson test --verbose -C _build
+3560: 2026-12-29T17:54:29.668374Z 01O 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.68s
+3565: 2026-12-29T17:54:29.668388Z 01O Ran 0 tests in 0.000s
+3567: 2026-12-29T17:54:29.668390Z 01O OK (skipped=1)
+3570: 2026-12-29T17:54:29.672853Z 01O 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.67s
+3575: 2026-12-29T17:54:29.672879Z 01O Ran 0 tests in 0.000s
+3577: 2026-12-29T17:54:29.672880Z 01O OK (skipped=1)
+3580: 2026-12-29T17:54:29.678941Z 01O 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.67s
+3585: 2026-12-29T17:54:29.678950Z 01O Ran 0 tests in 0.000s
+3587: 2026-12-29T17:54:29.678950Z 01O OK (skipped=1)
+3590: 2026-12-29T17:54:29.681856Z 01O 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.66s
+3595: 2026-12-29T17:54:29.681864Z 01O Ran 0 tests in 0.000s
+3597: 2026-12-29T17:54:29.681866Z 01O OK (skipped=1)
+4469: 2026-12-29T17:54:33.829628Z 01O Ok:                26
+4470: 2026-12-29T17:54:33.829629Z 01O Fail:              0

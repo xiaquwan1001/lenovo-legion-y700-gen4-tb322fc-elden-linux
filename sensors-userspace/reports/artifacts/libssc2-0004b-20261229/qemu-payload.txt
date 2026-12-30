@@ -1,0 +1,9 @@
+# deb payload QEMU run (0004b)
+deb-so tests-no-service rc=0 ok=1 notok=0
+deb-so tests-general rc=0 ok=3 notok=0
+/tmp/libssc2-0004b-20261229/work/reclose-0004b: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=203c804117a4dc6b5916daeddc2bcdb58ef5e5ba, for GNU/Linux 3.7.0, not stripped
+reclose ours sensor=light mode=default rc=0 closes=3 ok_returns=3 quiet_ends=2 critical_or_warning=0
+reclose ours sensor=light mode=strict rc=0 closes=3 ok_returns=3 quiet_ends=2 critical_or_warning=0
+reclose ours sensor=accelerometer mode=default rc=0 closes=3 ok_returns=3 quiet_ends=2 critical_or_warning=0
+reclose ours sensor=accelerometer mode=strict rc=0 closes=3 ok_returns=3 quiet_ends=2 critical_or_warning=0
+reclose prev-0003b sensor=light rc=0 stale_handler_critical=1 (expect 1)

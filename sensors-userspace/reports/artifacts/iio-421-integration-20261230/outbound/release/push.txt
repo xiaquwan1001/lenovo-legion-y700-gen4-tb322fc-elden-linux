@@ -1,0 +1,8 @@
+[PASS] U22 receipt 校验通过
+remote:
+remote: View merge request for fix-442-client-release:
+remote:   https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/421
+remote:
+To https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy.git
+ 	c688766e3ed739d242fc04e7abc1ae3a633a612f:refs/heads/fix-442-client-release	1db5565..c688766
+Done

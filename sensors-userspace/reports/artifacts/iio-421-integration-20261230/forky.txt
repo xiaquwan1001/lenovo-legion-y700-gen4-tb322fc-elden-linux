@@ -1,0 +1,137 @@
+Forky, Meson 1.12.1, Python 3.14.11. test421: !421 + regression test; skip: master + skip prototype; skipfail: prototype with self.fail after light sample. Log line numbers start at 1.
+
+[test421-none-plain] exit=0
+5: bb099c690b8033321ccecab3a140653044716739
+6: 92317c8fa56e233e76c82111bab31dbf75fae70e
+136: + meson dist -C _build
+262: 13/23 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.52s
+274: Ok:                23
+275: Fail:              0
+289: + meson test --verbose -C _build
+404: 20/23 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.42s
+1311: Ok:                23
+1312: Fail:              0
+
+[test421-none-ssc] exit=0
+5: bb099c690b8033321ccecab3a140653044716739
+6: 92317c8fa56e233e76c82111bab31dbf75fae70e
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+255: ❌ QIPCRTR protocol not supported by the kernel, check modules
+385: + meson dist -C _build
+504:  3/27 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.35s
+505:  4/27 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.36s
+506:  5/27 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.39s
+507:  6/27 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.43s
+517: 16/27 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.65s
+530: Ok:                27
+531: Fail:              0
+545: + meson test --verbose -C _build
+654: 24/27 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.24s
+659: Ran 0 tests in 0.000s
+661: OK (skipped=1)
+664: 25/27 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.24s
+669: Ran 0 tests in 0.000s
+671: OK (skipped=1)
+674: 27/27 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.25s
+679: Ran 0 tests in 0.000s
+681: OK (skipped=1)
+684: 26/27 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.26s
+689: Ran 0 tests in 0.000s
+691: OK (skipped=1)
+748: 20/27 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.45s
+1547: Ok:                27
+1548: Fail:              0
+
+[test421-host-ssc] exit=0
+5: bb099c690b8033321ccecab3a140653044716739
+6: 92317c8fa56e233e76c82111bab31dbf75fae70e
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+384: + meson dist -C _build
+503:  3/27 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.30s
+505:  4/27 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.36s
+509: ℹ️  Starting QRTR server (service 400)
+538: 15/27 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.69s
+547: 16/27 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.71s
+548: 17/27 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.73s
+560: Ok:                27
+561: Fail:              0
+575: + meson test --verbose -C _build
+684: 24/27 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.26s
+694: OK (skipped=1)
+697: 27/27 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.30s
+707: OK (skipped=1)
+921: 25/27 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.52s
+939: 20/27 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.54s
+1025: 26/27 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.62s
+1718: Ok:                27
+1719: Fail:              0
+
+[skip-none-ssc] exit=0
+5: 1508039bd8fbc7f220d53c52ffe2650bb7db19de
+6: fea619e2f5a7451c4c7df82b318ad9dde594d720
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+255: ❌ QIPCRTR protocol not supported by the kernel, check modules
+385: + meson dist -C _build
+504:  3/26 iio-sensor-proxy:Tests.test_ssc_accel                          SKIP            0.23s   exit status 77
+505:  4/26 iio-sensor-proxy:Tests.test_ssc_compass                        SKIP            0.24s   exit status 77
+506:  5/26 iio-sensor-proxy:Tests.test_ssc_proximity                      SKIP            0.24s   exit status 77
+507:  6/26 iio-sensor-proxy:Tests.test_ssc_light                          SKIP            0.25s   exit status 77
+529: Ok:                22
+530: Fail:              0
+531: Skipped:           4
+545: + meson test --verbose -C _build
+651: 25/26 iio-sensor-proxy:Tests.test_ssc_light                          SKIP            0.19s   exit status 77
+656: Ran 0 tests in 0.000s
+658: OK (skipped=1)
+661: 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          SKIP            0.21s   exit status 77
+666: Ran 0 tests in 0.000s
+668: OK (skipped=1)
+671: 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        SKIP            0.24s   exit status 77
+676: Ran 0 tests in 0.000s
+678: OK (skipped=1)
+681: 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      SKIP            0.28s   exit status 77
+686: Ran 0 tests in 0.000s
+688: OK (skipped=1)
+1588: Ok:                22
+1589: Fail:              0
+1590: Skipped:           4
+
+[skip-host-ssc] exit=0
+5: 1508039bd8fbc7f220d53c52ffe2650bb7db19de
+6: fea619e2f5a7451c4c7df82b318ad9dde594d720
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+384: + meson dist -C _build
+503:  3/26 iio-sensor-proxy:Tests.test_ssc_accel                          SKIP            0.31s   exit status 77
+504:  4/26 iio-sensor-proxy:Tests.test_ssc_proximity                      SKIP            0.34s   exit status 77
+519: ℹ️  Starting QRTR server (service 400)
+551: 15/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.58s
+553: 17/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.70s
+572: Ok:                24
+573: Fail:              0
+574: Skipped:           2
+588: + meson test --verbose -C _build
+694: 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      SKIP            0.24s   exit status 77
+704: OK (skipped=1)
+707: 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          SKIP            0.29s   exit status 77
+717: OK (skipped=1)
+865: 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.47s
+995: 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.63s
+1664: Ok:                24
+1665: Fail:              0
+1666: Skipped:           2
+
+[skipfail-host-ssc] exit=1
+5: 5a477eccaa33c34e22e522f8989a40d7ce713e7c
+6: dd432a918750a5a6959222eb8a65419f8e400ff3
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+384: + meson dist -C _build
+503:  3/26 iio-sensor-proxy:Tests.test_ssc_proximity                      SKIP            0.26s   exit status 77
+504:  4/26 iio-sensor-proxy:Tests.test_ssc_accel                          SKIP            0.29s   exit status 77
+514: ℹ️  Starting QRTR server (service 400)
+550: 14/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.50s
+553: 17/26 iio-sensor-proxy:Tests.test_ssc_light                          FAIL            0.63s   exit status 1
+650: AssertionError: intentional failure after a valid light sample
+679: 17/26 iio-sensor-proxy:Tests.test_ssc_light                          FAIL            0.63s   exit status 1
+681: Ok:                23
+682: Fail:              1
+683: Skipped:           2

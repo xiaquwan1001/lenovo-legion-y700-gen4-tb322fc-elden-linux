@@ -1,0 +1,373 @@
+BASE tree=f8e89df64c486545214fae8f081d0e65019cda0b
+PATCHED tree=27384e1ae9d934116c249bb1c8ab3f48f898f819
+BUILD b0
+Run-time dependency glib-2.0 found: YES 2.88.0
+Run-time dependency qmi-glib found: YES 1.38.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+5131bd0fc328301b34a22228222fe4ee5bfee5823ca836b937dce840cfa7e9cb  b0/src/libssc.so.2
+BUILD n
+Run-time dependency glib-2.0 found: YES 2.88.0
+Run-time dependency qmi-glib found: YES 1.38.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+    werror: true
+276f02e9b9d455b737933e5f9f5a4413acdf4f5e4c906a23716a2f29b8176d22  n/src/libssc.so.2
+BUILD san
+Run-time dependency glib-2.0 found: YES 2.88.0
+Run-time dependency qmi-glib found: YES 1.38.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+    b_sanitize  : address,undefined
+a037ff0a9dbae6c38a1ecb5f64bfca7383a4f09ae9032040ce082bdc00df8f36  san/src/libssc.so.2
+exports match b0 n: 69 entries
+BUILD a
+Run-time dependency glib-2.0 found: YES 2.84.4
+Run-time dependency qmi-glib found: YES 1.36.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+    werror     : true
+6bafa1a15f164c43701e968b339b00263a83d17fcf6ce509fd83e17acc343448  a/src/libssc.so.2
+BUILD b0arm
+Run-time dependency glib-2.0 found: YES 2.84.4
+Run-time dependency qmi-glib found: YES 1.36.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+e019df84038c123fc5cfe52b2ead988b3940299d7e54dea142d7ff8796eb0629  b0arm/src/libssc.so.2
+exports match b0arm a: 69 entries
+Linux (none) 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x86_64 GNU/Linux
+negative round 1
+=== NEGATIVE ===
+5131bd0fc328301b34a22228222fe4ee5bfee5823ca836b937dce840cfa7e9cb  n/src/libssc.so.2
+b2f6684f43c036e3b0595961d1180be8da6c1d19c805182c20d15dcb9dab34f0  n/tests/tests-disable-response
+1/4 service - libssc:tests-disable-response-absent OK              0.09s
+2/4 service - libssc:tests-disable-response-0      OK              0.09s
+3/4 service - libssc:tests-disable-response-1      FAIL            0.09s   (exit status 250 or 0xfa)
+
+4/4 service - libssc:tests-disable-response-7      FAIL            0.09s   (exit status 250 or 0xfa)
+
+
+Ok:                2   
+Fail:              2   
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+rc=1 TAP_OK=2 TAP_FAIL=2
+negative round 2
+=== NEGATIVE ===
+5131bd0fc328301b34a22228222fe4ee5bfee5823ca836b937dce840cfa7e9cb  n/src/libssc.so.2
+b2f6684f43c036e3b0595961d1180be8da6c1d19c805182c20d15dcb9dab34f0  n/tests/tests-disable-response
+1/4 service - libssc:tests-disable-response-absent OK              0.13s
+2/4 service - libssc:tests-disable-response-0      OK              0.10s
+3/4 service - libssc:tests-disable-response-1      FAIL            0.09s   (exit status 250 or 0xfa)
+
+4/4 service - libssc:tests-disable-response-7      FAIL            0.10s   (exit status 250 or 0xfa)
+
+
+Ok:                2   
+Fail:              2   
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+rc=1 TAP_OK=2 TAP_FAIL=2
+negative round 3
+=== NEGATIVE ===
+5131bd0fc328301b34a22228222fe4ee5bfee5823ca836b937dce840cfa7e9cb  n/src/libssc.so.2
+b2f6684f43c036e3b0595961d1180be8da6c1d19c805182c20d15dcb9dab34f0  n/tests/tests-disable-response
+1/4 service - libssc:tests-disable-response-absent OK              0.09s
+2/4 service - libssc:tests-disable-response-0      OK              0.10s
+3/4 service - libssc:tests-disable-response-1      FAIL            0.11s   (exit status 250 or 0xfa)
+
+4/4 service - libssc:tests-disable-response-7      FAIL            0.10s   (exit status 250 or 0xfa)
+
+
+Ok:                2   
+Fail:              2   
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+rc=1 TAP_OK=2 TAP_FAIL=2
+=== FIX ===
+276f02e9b9d455b737933e5f9f5a4413acdf4f5e4c906a23716a2f29b8176d22  n/src/libssc.so.2
+b2f6684f43c036e3b0595961d1180be8da6c1d19c805182c20d15dcb9dab34f0  n/tests/tests-disable-response
+ 1/12 service - libssc:tests-disable-response-absent OK              0.10s
+ 2/12 service - libssc:tests-disable-response-0      OK              0.09s
+ 3/12 service - libssc:tests-disable-response-1      OK              0.09s
+ 4/12 service - libssc:tests-disable-response-7      OK              0.09s
+ 5/12 service - libssc:tests-disable-response-absent OK              0.09s
+ 6/12 service - libssc:tests-disable-response-0      OK              0.10s
+ 7/12 service - libssc:tests-disable-response-1      OK              0.09s
+ 8/12 service - libssc:tests-disable-response-7      OK              0.09s
+ 9/12 service - libssc:tests-disable-response-absent OK              0.10s
+10/12 service - libssc:tests-disable-response-0      OK              0.10s
+11/12 service - libssc:tests-disable-response-1      OK              0.10s
+12/12 service - libssc:tests-disable-response-7      OK              0.09s
+
+Ok:                12  
+Fail:              0   
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+rc=0 TAP_OK=12 TAP_FAIL=0
+=== SANITIZED ===
+a037ff0a9dbae6c38a1ecb5f64bfca7383a4f09ae9032040ce082bdc00df8f36  san/src/libssc.so.2
+8f9874fbef490ed4cd4070b89306d0fda0326d0433e8ba09e2a0b5c135b0ae75  san/tests/tests-disable-response
+ 1/12 service - libssc:tests-disable-response-absent OK              0.10s
+ 2/12 service - libssc:tests-disable-response-0      OK              0.10s
+ 3/12 service - libssc:tests-disable-response-1      OK              0.10s
+ 4/12 service - libssc:tests-disable-response-7      OK              0.10s
+ 5/12 service - libssc:tests-disable-response-absent OK              0.10s
+ 6/12 service - libssc:tests-disable-response-0      OK              0.10s
+ 7/12 service - libssc:tests-disable-response-1      OK              0.10s
+ 8/12 service - libssc:tests-disable-response-7      OK              0.10s
+ 9/12 service - libssc:tests-disable-response-absent OK              0.11s
+10/12 service - libssc:tests-disable-response-0      OK              0.10s
+11/12 service - libssc:tests-disable-response-1      OK              0.11s
+12/12 service - libssc:tests-disable-response-7      OK              0.10s
+
+Ok:                12  
+Fail:              0   
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+rc=0 TAP_OK=12 TAP_FAIL=0
+=== BASE ===
+5131bd0fc328301b34a22228222fe4ee5bfee5823ca836b937dce840cfa7e9cb  b0/src/libssc.so.2
+1/7 service - libssc:tests-general       OK              0.13s
+2/7 service - libssc:tests-proximity     OK              2.65s
+3/7 service - libssc:tests-light         OK              2.01s
+4/7 service - libssc:tests-accelerometer OK              4.00s
+5/7 service - libssc:tests-compass       OK              2.00s
+6/7 service - libssc:tests-magnetometer  OK              1.99s
+7/7 no-service - libssc:tests-no-service OK              0.07s
+
+Ok:                7   
+Fail:              0   
+
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+# DEBUG: Message 130 for sensor 9 9
+ok 4 /libssc/sensor/firmware-error
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+ok 1 /libssc/sensor/no-service
+rc=0 TAP_OK=16 TAP_FAIL=0
+=== MAIN ===
+276f02e9b9d455b737933e5f9f5a4413acdf4f5e4c906a23716a2f29b8176d22  n/src/libssc.so.2
+b2f6684f43c036e3b0595961d1180be8da6c1d19c805182c20d15dcb9dab34f0  n/tests/tests-disable-response
+ 1/11 service - libssc:tests-general                 OK              0.13s
+ 2/11 service - libssc:tests-proximity               OK              2.63s
+ 3/11 service - libssc:tests-light                   OK              2.00s
+ 4/11 service - libssc:tests-accelerometer           OK              4.01s
+ 5/11 service - libssc:tests-compass                 OK              1.98s
+ 6/11 service - libssc:tests-magnetometer            OK              2.01s
+ 7/11 service - libssc:tests-disable-response-absent OK              0.10s
+ 8/11 service - libssc:tests-disable-response-0      OK              0.10s
+ 9/11 service - libssc:tests-disable-response-1      OK              0.09s
+10/11 service - libssc:tests-disable-response-7      OK              0.09s
+11/11 no-service - libssc:tests-no-service           OK              0.07s
+
+Ok:                11  
+Fail:              0   
+
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+# DEBUG: Message 130 for sensor 9 9
+ok 4 /libssc/sensor/firmware-error
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+ok 1 /libssc/sensor/no-service
+rc=0 TAP_OK=20 TAP_FAIL=0
+6bafa1a15f164c43701e968b339b00263a83d17fcf6ce509fd83e17acc343448  a/src/libssc.so.2
+97f241d8e18865dd194e7ce9d5fdce9226ec7092a570ccc4dae93684bfe102e7  a/tests/tests-disable-response
+TEST a general default rc=0
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+ok 4 /libssc/sensor/firmware-error
+TEST a disable-response absent rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+TEST a disable-response 0 rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+TEST a disable-response 1 rc=0
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+TEST a disable-response 7 rc=0
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+TEST a light default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+TEST a proximity default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+TEST a compass default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+TEST a magnetometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+TEST a accelerometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+TEST a no-service default rc=0
+ok 1 /libssc/sensor/no-service
+e019df84038c123fc5cfe52b2ead988b3940299d7e54dea142d7ff8796eb0629  b0arm/src/libssc.so.2
+TEST b0arm general default rc=0
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+ok 4 /libssc/sensor/firmware-error
+TEST b0arm light default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+TEST b0arm proximity default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+TEST b0arm compass default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+TEST b0arm magnetometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+TEST b0arm accelerometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+TEST b0arm no-service default rc=0
+ok 1 /libssc/sensor/no-service
+
+JOB_RC=0
+[   58.211756] reboot: Power down

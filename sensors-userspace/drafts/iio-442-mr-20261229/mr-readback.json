@@ -1,0 +1,27 @@
+{
+  "iid": 421,
+  "title": "Draft: iio-sensor-proxy: fail delayed claims when the last client releases",
+  "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/421",
+  "created_at": "2026-12-29T10:39:25.300Z",
+  "draft": true,
+  "state": "opened",
+  "sha": "2fa11b7f818beb6817822e6ffe7038e7889bb24c",
+  "source_branch": "fix-442-client-release",
+  "target_branch": "master",
+  "source_project_id": 29553,
+  "target_project_id": 5287,
+  "user_notes_count": 0,
+  "description_matches": true,
+  "description_sha256_stripped": "bd1360a054651cdfd016a8a6935d17c3aa5d92c4b80fc3f0a27e3ad31041f4cf",
+  "commits": [
+    "2fa11b7f818beb6817822e6ffe7038e7889bb24c"
+  ],
+  "files": [
+    "src/iio-sensor-proxy.c"
+  ],
+  "pipeline": {
+    "id": null,
+    "status": null,
+    "web_url": null
+  }
+}

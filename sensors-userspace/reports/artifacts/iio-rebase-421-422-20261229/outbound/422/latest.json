@@ -1,0 +1,135 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-29T23:51:48Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "reply",
+ "repo": "hadess/iio-sensor-proxy",
+ "draft": "sensors-userspace/drafts/iio-rebase-421-422-20261229/reply-422.md",
+ "draft_sha256": "6a5843cf4681d763754b10c143dc0806f942a8ea205fe5bfc2e13066d6b42d30",
+ "inputs_sha256": "6a5843cf4681d763754b10c143dc0806f942a8ea205fe5bfc2e13066d6b42d30",
+ "ttl_until": "2026-12-30T03:51:48Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 19,
+  "warn": 2,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "hadess/iio-sensor-proxy 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：CI: .gitlab-ci.yml libssc job, superseded by !423"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Explain the rebase conflict and why foreground execution would prevent tests on a runner without QR…"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：Existing !422 review, no new MR"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 4 条，选择贴入已有线：attach:https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/422"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（5 行 / 604 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：url"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "正文无 Signed-off-by；非内核不默认要求，项目明确要求时用 --dco，勿代签"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=2 comments_24h=1 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "mail-style-audit.py 绿"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "回帖不要求环境段（引用原线程环境即可）"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "feature/回帖不强制最小复现"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U21",
+   "level": "PASS",
+   "msg": "回帖文本 lint 通过"
+  },
+  {
+   "id": "U22",
+   "level": "PASS",
+   "msg": "posted body 与草稿一致且无本地路径"
+  }
+ ]
+}

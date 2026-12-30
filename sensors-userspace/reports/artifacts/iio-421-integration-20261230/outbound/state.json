@@ -1,0 +1,32 @@
+{
+ "observed_at": "2026-12-30T00:31:19Z",
+ "merge_requests": {
+  "421": {
+   "title": "Draft: iio-sensor-proxy: fail delayed claims when the last client releases",
+   "state": "opened",
+   "sha": "1db55653c105a186bc34a1e9eab96783f527811d",
+   "draft": true,
+   "source_branch": "fix-442-client-release",
+   "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/421",
+   "user_notes_count": 3
+  },
+  "422": {
+   "title": "Draft: CI: run the libssc tests with the installed ssc-server",
+   "state": "closed",
+   "sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+   "draft": true,
+   "source_branch": "ci-run-installed-ssc-server",
+   "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/422",
+   "user_notes_count": 2
+  },
+  "423": {
+   "title": "ci: Skip qrtr tests that can't run",
+   "state": "merged",
+   "sha": "fad7113f5bee29868436b677c04ea3e2f05aac63",
+   "draft": false,
+   "source_branch": "forky",
+   "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/423",
+   "user_notes_count": 0
+  }
+ }
+}

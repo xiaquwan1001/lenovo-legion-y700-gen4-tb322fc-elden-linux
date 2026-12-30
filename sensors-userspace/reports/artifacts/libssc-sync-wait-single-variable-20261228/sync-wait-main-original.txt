@@ -1,0 +1,10 @@
+patching file src/libssc-common.c
+source=61d3f4676e2bc88f2b1465bba8c411abd96d6764 host=x86_64 gio=2.88.0 delay_ms=250
+00655cbc8e2f2a91bf64a655845b00e8b991e65c7156c68e485a1d84434a828c  /home/xuqianhui/y700-elden/kernel/sensors/patches/libssc-20261221/0003-common-block-in-main-context-while-waiting.patch
+314cc84c528b5f025ec08ca161dfc7d66dbe174b47fa51efcbee18df5ed207c0  /home/xuqianhui/y700-elden/sensors-userspace/scripts/libssc2-deb-20261228/sync-wait-probe.c
+A common_sha256=0a7882c7b71b7c7cfc2995bdf2f6ec21c91fe26d654ba38e39ddc7835b399477
+B common_sha256=7b78e12789bc27ac4b8336669272ca64e1f2251bf9c632e66bd9742e71b00479
+arm=A wall_us=250009 thread_cpu_us=249986 glib_polls=840277 timeout_zero=840277 reply=ok
+arm=B wall_us=250324 thread_cpu_us=69 glib_polls=1 timeout_zero=0 reply=ok
+arm=B wall_us=250314 thread_cpu_us=60 glib_polls=1 timeout_zero=0 reply=ok
+arm=A wall_us=250010 thread_cpu_us=249980 glib_polls=834984 timeout_zero=834984 reply=ok

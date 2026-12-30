@@ -1,0 +1,16 @@
+[fixture] simulated=true kind=synthetic_proximity note=attributes available=no, local precheck error before enable send
+** INFO: 12:00:07.100: libssc 0.4.4 starting
+** (ssccli:4208): DEBUG: 12:00:07.101: QRTR node discovered for SSC service
+** (ssccli:4208): DEBUG: 12:00:07.102: QMI device at 'qrtr://5/' ready
+** (ssccli:4208): DEBUG: 12:00:07.103: Checking sensor service availability
+** (ssccli:4208): DEBUG: 12:00:07.104: 'registry' sensor available, discovering sensor now
+** (ssccli:4208): DEBUG: 12:00:07.104: Discovering sensor UID for data type 'proximity'
+** (ssccli:4208): DEBUG: 12:00:07.104: Sensor discovery request sent
+** (ssccli:4208): DEBUG: 12:00:07.105: Discovered 'proximity' sensor (7000000000000000001 6000000000000000001)
+** (ssccli:4208): DEBUG: 12:00:07.105: Attributes populated for 'proximity' sensor (7000000000000000001 6000000000000000001)
+** (ssccli:4208): DEBUG: 12:00:07.105:   data-type: proximity
+** (ssccli:4208): DEBUG: 12:00:07.105:   stream-type: on-change
+** (ssccli:4208): DEBUG: 12:00:07.105:   sample-rate: 5.000000 Hz
+** (ssccli:4208): DEBUG: 12:00:07.105:   available: no
+Unable to open proximity sensor: Cannot open sensor, unavailable
+[hard-timeout-runner] WINDOW_COMPLETE rc=0 elapsed_ms=100

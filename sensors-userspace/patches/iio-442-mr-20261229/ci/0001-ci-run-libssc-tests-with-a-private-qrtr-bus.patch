@@ -1,0 +1,36 @@
+diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+index c628331..47f2a89 100644
+--- a/.gitlab-ci.yml
++++ b/.gitlab-ci.yml
+@@ -47,21 +47,26 @@ build-debian-trixie-libssc:
+     - apt-get -y install eatmydata
+     - eatmydata apt-get -y install $DEPENDENCIES
+     - eatmydata apt-get -y install python3 python-is-python3 python3-dev qrtr-tools libprotobuf-c-dev libprotobuf-dev protobuf-c-compiler protobuf-compiler python3-gi libmbim-glib-dev libqmi-glib-dev python3-protobuf libqrtr1 valac
++    - eatmydata apt-get -y install --no-install-recommends virtme-ng qemu-system-x86 busybox-static linux-image-amd64
+     - git clone "https://codeberg.org/DylanVanAssche/libssc.git"
+     - cd libssc
+     - mkdir _build
+     - meson setup _build
+     - meson compile --verbose -C _build
+     - meson install --no-rebuild -C _build
+-    - cd mocking
+-    - ./ssc-server &
+-    - cd ../..
++    - cd ..
+   script:
+     - meson -Dssc-support=enabled -Dtests=true -Dgtk_doc=true -Dgtk-tests=true _build
+     - meson compile --verbose -C _build
+     - meson install -C _build
+-    - meson dist -C _build
+-    - meson test --verbose -C _build
++    # QRTR sockets are restricted to the initial network namespace. Give
++    # the mock and both test runs their own kernel, not the runner's bus.
++    - >-
++      virtme-run --kimg /boot/vmlinuz-* --mods use --disable-kvm --force-9p
++      --cpus 3 --memory 2G --pwd --overlay-rwdir "$PWD" --overlay-rwdir /tmp
++      --script-sh 'modprobe qrtr && MESON_TESTTHREADS=2
++      /usr/local/libexec/installed-tests/libssc/ssc-server
++      "meson dist -C _build && meson test --verbose -C _build"' </dev/null
+ 
+ pages:
+   needs:

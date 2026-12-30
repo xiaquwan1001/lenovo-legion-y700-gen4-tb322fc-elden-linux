@@ -1,0 +1,24 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3035185）
+put: /tmp/iio-3.9-4elden/rollback.sh sha=eceb52569bfdf8573483c566ddc3ebbfcaa6c76617c4ea27038d4fec04917506 size=1390
+[lock] acquired（1 pid=3035184）
+a72d111ca58c22dd7f2b71ed20001425fc180a5581df8c07c0420aaaeba61415  /root/iio-3.9-1-backup-20261228/iio-sensor-proxy_3.9-1_arm64.deb
+== dpkg -i (rollback to 3.9-1)
+dpkg: 警告: downgrading iio-sensor-proxy (3.9-4elden) to (3.9-1)
+(正在读取数据库 ... 系统当前共安装有 112811 个文件和目录。)
+准备解压 .../iio-sensor-proxy_3.9-1_arm64.deb  ...
+正在解压 iio-sensor-proxy (3.9-1) 并覆盖 (3.9-4elden) ...
+正在设置 iio-sensor-proxy (3.9-1) ...
+正在处理用于 dbus (1.16.6-2) 的触发器 ...
+dpkg_i_rc=0
+restart_rc=0 restart_ms=357
+== rollback readback
+version=3.9-1
+bin_sha=dbe9ee038ce5811417fc4f5c1f302c4961c279da26cafb92fee607572ecc69e6 expect=dbe9ee038ce5811417fc4f5c1f302c4961c279da26cafb92fee607572ecc69e6
+bin_sha_match=YES
+dpkg_V_rc=0
+active=active
+pid=2575504 proc_sha=dbe9ee038ce5811417fc4f5c1f302c4961c279da26cafb92fee607572ecc69e6
+SubState=running
+NRestarts=0
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419

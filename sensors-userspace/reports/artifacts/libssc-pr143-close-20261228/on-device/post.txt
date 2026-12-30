@@ -1,0 +1,19 @@
+elden
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+libglib2.0-0t64:arm64	2.90.2-1
+libprotobuf-c1:arm64	1.5.1-1+b2
+libqmi-glib5:arm64	1.38.0-1+b1
+c45bc140ff26598c7ce315cad81cec8fe711dc02d70dc7788abc009a9ec88ac9  /usr/lib/aarch64-linux-gnu/libssc.so.2
+07d2e24cfbcce2dda2c8298beaf1338b0648698f44e409b4614cf879f4425f3f  /usr/bin/ssccli
+Id=iio-sensor-proxy.service
+ActiveState=active
+MainPID=1004
+NRestarts=0
+
+Id=ssc-udp-relay.service
+ActiveState=active
+MainPID=1050
+NRestarts=0
+ssccli=5
+probe=0
+Off

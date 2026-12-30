@@ -1,0 +1,149 @@
+{
+  "generated_at": "2026-12-29T12:20:34Z",
+  "forge": "codeberg",
+  "repo": "DylanVanAssche/libssc",
+  "keywords": [
+    "ssc-server",
+    "ssc_server",
+    "mocking server",
+    "SSC mock",
+    "installed-tests",
+    "libssc CI",
+    "CI: add libssc",
+    "test_ssc_",
+    "QRTR bus",
+    "AF_QIPCRTR",
+    "QRTR server",
+    "ssc-support",
+    "build-debian-trixie-libssc",
+    "libssc tests",
+    "ci: fix",
+    "fix ci",
+    "ci failure",
+    "pipeline fail"
+  ],
+  "state": "all",
+  "all_time": true,
+  "issue_endpoint_rows": 117,
+  "issues_scanned": 59,
+  "pulls_scanned": 58,
+  "branch_count": 2,
+  "hits": [
+    {
+      "number": 131,
+      "title": "Installed tests fail to run",
+      "state": "closed",
+      "isPullRequest": false,
+      "_kw": [
+        "ssc-server",
+        "ssc_server",
+        "installed-tests"
+      ]
+    },
+    {
+      "number": 124,
+      "title": "Tests crashes on s390x within Alpine",
+      "state": "closed",
+      "isPullRequest": false,
+      "_kw": [
+        "ssc-server",
+        "ssc_server"
+      ]
+    },
+    {
+      "number": 118,
+      "title": "Mocks should not be installed",
+      "state": "closed",
+      "isPullRequest": false,
+      "_kw": [
+        "ssc-server"
+      ]
+    },
+    {
+      "number": 117,
+      "title": "New Testfailures on 0.4.2",
+      "state": "closed",
+      "isPullRequest": false,
+      "_kw": [
+        "ssc-server"
+      ]
+    },
+    {
+      "number": 116,
+      "title": "failing tests with python 3.14 on Alpine Linux",
+      "state": "closed",
+      "isPullRequest": false,
+      "_kw": [
+        "ssc-server",
+        "mocking server",
+        "SSC mock",
+        "QRTR server"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "iio-sensor-proxy crash with libssc-client",
+      "state": "closed",
+      "isPullRequest": false,
+      "_kw": [
+        "AF_QIPCRTR"
+      ]
+    },
+    {
+      "number": 134,
+      "title": "mocking: ssc_server: import Protobuf Python classes toplevel",
+      "state": "closed",
+      "isPullRequest": true,
+      "_kw": [
+        "ssc_server"
+      ]
+    },
+    {
+      "number": 119,
+      "title": "Do not install mocks and inject build path for Python Protobuf files",
+      "state": "closed",
+      "isPullRequest": true,
+      "_kw": [
+        "ssc-server"
+      ]
+    },
+    {
+      "number": 108,
+      "title": "mocking: ssc-server: skip tests if Q_IPCRTR is unavailable",
+      "state": "closed",
+      "isPullRequest": true,
+      "_kw": [
+        "ssc-server"
+      ]
+    },
+    {
+      "number": 65,
+      "title": "ssc-server: Respect multiarch when loading libqrtr",
+      "state": "closed",
+      "isPullRequest": true,
+      "_kw": [
+        "ssc-server"
+      ]
+    },
+    {
+      "number": 49,
+      "title": "CI/CD testing",
+      "state": "closed",
+      "isPullRequest": true,
+      "_kw": [
+        "QRTR server"
+      ]
+    },
+    {
+      "number": 30,
+      "title": "libssc-client: only free QMI client after it is allocated.",
+      "state": "closed",
+      "isPullRequest": true,
+      "_kw": [
+        "QRTR bus",
+        "AF_QIPCRTR"
+      ]
+    }
+  ],
+  "branch_hits": []
+}

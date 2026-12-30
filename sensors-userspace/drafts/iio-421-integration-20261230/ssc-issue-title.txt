@@ -1,0 +1,1 @@
+Should Meson report skipped SSC tests as SKIP?

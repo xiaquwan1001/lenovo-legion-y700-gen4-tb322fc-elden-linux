@@ -1,0 +1,36 @@
+2026-12-30 UTC; Forky, meson 1.12.1, Python 3.14.11; --network=none; same tests/integration-test.py on both trees
+
+testbase-target-3.txt: meson test -C _build --print-errorlogs --repeat=3 --num-processes=3 Tests.test_release_before_first_reading
+1: 1/3 iio-sensor-proxy:Tests.test_release_before_first_reading FAIL            5.47s   exit status 1
+78: ** (iio-sensor-proxy:323): DEBUG: 00:07:13.508: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+84: ** (iio-sensor-proxy:323): DEBUG: 00:07:13.509: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+99: AssertionError: Claim still pending after Release
+107: 2/3 iio-sensor-proxy:Tests.test_release_before_first_reading FAIL            5.48s   exit status 1
+184: ** (iio-sensor-proxy:328): DEBUG: 00:07:13.512: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+190: ** (iio-sensor-proxy:328): DEBUG: 00:07:13.513: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+205: AssertionError: Claim still pending after Release
+213: 3/3 iio-sensor-proxy:Tests.test_release_before_first_reading FAIL            5.49s   exit status 1
+290: ** (iio-sensor-proxy:333): DEBUG: 00:07:13.525: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+296: ** (iio-sensor-proxy:333): DEBUG: 00:07:13.526: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+311: AssertionError: Claim still pending after Release
+322: 1/3 iio-sensor-proxy:Tests.test_release_before_first_reading FAIL            5.47s   exit status 1
+323: 2/3 iio-sensor-proxy:Tests.test_release_before_first_reading FAIL            5.48s   exit status 1
+324: 3/3 iio-sensor-proxy:Tests.test_release_before_first_reading FAIL            5.49s   exit status 1
+326: Ok:                0
+327: Fail:              3
+
+test421-target-12.txt: meson test -C _build --print-errorlogs --repeat=12 --num-processes=3 Tests.test_release_before_first_reading
+1:  1/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.37s
+2:  2/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.38s
+3:  3/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.39s
+4:  4/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.37s
+5:  5/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.36s
+6:  6/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.37s
+7:  7/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.37s
+8:  8/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.38s
+9:  9/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.40s
+10: 10/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.37s
+11: 11/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.39s
+12: 12/12 iio-sensor-proxy:Tests.test_release_before_first_reading OK              0.37s
+14: Ok:                12
+15: Fail:              0

@@ -1,0 +1,19 @@
+[fixture] simulated=true kind=synthetic_proximity note=130 payload 0802 NOT_SUPPORTED after enable
+** INFO: 12:00:03.100: libssc 0.4.4 starting
+** (ssccli:4204): DEBUG: 12:00:03.101: QRTR node discovered for SSC service
+** (ssccli:4204): DEBUG: 12:00:03.102: QMI device at 'qrtr://5/' ready
+** (ssccli:4204): DEBUG: 12:00:03.103: Checking sensor service availability
+** (ssccli:4204): DEBUG: 12:00:03.104: 'registry' sensor available, discovering sensor now
+** (ssccli:4204): DEBUG: 12:00:03.104: Discovering sensor UID for data type 'proximity'
+** (ssccli:4204): DEBUG: 12:00:03.104: Sensor discovery request sent
+** (ssccli:4204): DEBUG: 12:00:03.105: Discovered 'proximity' sensor (7000000000000000001 6000000000000000001)
+** (ssccli:4204): DEBUG: 12:00:03.105: Attributes populated for 'proximity' sensor (7000000000000000001 6000000000000000001)
+** (ssccli:4204): DEBUG: 12:00:03.105:   data-type: proximity
+** (ssccli:4204): DEBUG: 12:00:03.105:   stream-type: on-change
+** (ssccli:4204): DEBUG: 12:00:03.105:   sample-rate: 5.000000 Hz
+** (ssccli:4204): DEBUG: 12:00:03.105:   available: yes
+** INFO: 12:00:03.105: Enabling sensor (7000000000000000001 6000000000000000001) in 'on-change' mode
+** (ssccli:4204): DEBUG: 12:00:03.106: Sensor enable request sent successfully
+** (ssccli:4204): DEBUG: 12:00:03.106: Message 130 for sensor 7000000000000000001 6000000000000000001
+** (ssccli:4204): DEBUG: 12:00:03.106: Message 130 payload (2 bytes): 0802
+[hard-timeout-runner] WINDOW_COMPLETE rc=0 elapsed_ms=3000

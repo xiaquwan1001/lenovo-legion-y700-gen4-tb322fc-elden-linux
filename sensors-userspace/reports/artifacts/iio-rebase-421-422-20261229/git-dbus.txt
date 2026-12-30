@@ -1,0 +1,28 @@
+1:  2fa11b7 = 1:  1db5565 iio-sensor-proxy: fail delayed claims when the last client releases
+18	0	src/iio-sensor-proxy.c
+f8f1f7cdd46028de1f461c2068f8177eb14fe394 0000000000000000000000000000000000000000
+f8f1f7cdd46028de1f461c2068f8177eb14fe394 0000000000000000000000000000000000000000
+be86e423197807a2ff1404ff1ef4d432b2b8c0d2
+100644 c628331e955aca366f6e0f26d7d232947d327fa2 1	.gitlab-ci.yml
+100644 c93e37a4d3f974d45a3a4761413884bf82fe7e00 2	.gitlab-ci.yml
+100644 4c431631edf4d0e3252c1274a7b2fe3e393cb1ea 3	.gitlab-ci.yml
+
+自动合并 .gitlab-ci.yml
+冲突（内容）：合并冲突于 .gitlab-ci.yml
+fa2defb8a23ba3e3f064242e20bedf7fb5b85321833b51eabd0022041ac41896  baseline/src/iio-sensor-proxy.c
+ef8c5d76664da80b05850e16f80b97ac8889d3d154d0539c034349a9d4854cef  patched/src/iio-sensor-proxy.c
+base_commit=6715cb6c931d1d832a0194aaf9b37803207719ae
+stack=0 candidate=applied reverse_dry_run=PASS
+build-baseline=PASS
+build-patched=PASS
+test-baseline=PASS rc=0
+test-patched=PASS rc=0
+REGRESSION RESULT=PASS
+2026-12-29T23:23:50Z
+x86_64
+15.2.0
+Python 3.14.4
+2.88.0
+238
+{"expect":"baseline","failures":0,"passed":8,"default_timeout":{"sender":":1.20","method":"ClaimAccelerometer","serial":2,"ms":25000.31,"error":"Timeout was reached","result":"client-timeout"}}
+{"expect":"patched","failures":0,"passed":8,"default_timeout":{"sender":":1.20","method":"ClaimAccelerometer","serial":2,"ms":1.14,"error":"GDBus.Error:org.freedesktop.DBus.Error.Failed: Sensor released while waiting for it to start up","result":"org.freedesktop.DBus.Error.Failed"}}

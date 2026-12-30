@@ -1,0 +1,17 @@
+# uefi-grub-qemu fixture summary（L2 QEMU 预演轨；纯主机，零设备）
+layer=L2
+mode=qemu-menu-qmp
+utc=2026-12-28T23:22:31Z
+arm=positive
+artifacts=/tmp/ssc-reclose.6yl6Ph2Q/qmp
+image=/tmp/ssc-reclose.6yl6Ph2Q/Image
+initrd=device/out/initramfs-slim.cpio.gz
+hil=未执行（需设备窗口 + HIL 件；L2 通过不得写成设备/双系统已验证）
+qemu_system_aarch64_residual_procs=0
+PASS Q-1 menu-ready: 菜单就绪 ratio=0.0579 size=7662 dim=800x600
+PASS Q-2 highlight: AE(00,01)=24778 AE(00,02)=1004 (limit=6194) still=0
+PASS Q-3 positive: J1-J4 全绿；Kernel command line 含 elden_bootmenu=grub + token=20261225×1
+SKIP Q-4 wrong-entry（--arm 未选 wrong-entry）
+SKIP Q-5 timeout（--arm 未选 timeout）
+SKIP Q-6 reboot-no-linux（--arm 未选 reboot-no-linux）
+result=PASS

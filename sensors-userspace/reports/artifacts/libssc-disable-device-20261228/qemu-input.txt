@@ -1,0 +1,4 @@
+image 86253568 f8d71111400543497a2dc70d728b35864e0e960850e302a5d599748ddeb4c5d8 MATCH device/out/boot-elden-pstore-guard-v2-20261226.manifest
+kernel_packed 21493335 3cf6a87ab3bd07dcedf0bb52b316bdf238b222f10cfab2c35a8fab4dc2c4b679 MATCH device/out/boot-elden-pstore-guard-v2-20261226.manifest
+kernel_payload 65298944 c7a2a9e0636bd8b76b42432b22fd2419cfd38da35c30e8996510575bd2910db3 MATCH device/out/boot-elden-pstore-guard-v2-20261226.manifest
+48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8  device/out/initramfs-slim.cpio.gz

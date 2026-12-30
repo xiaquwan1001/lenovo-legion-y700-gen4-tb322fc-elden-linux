@@ -1,0 +1,144 @@
+From 33a0061e41d16bd41ce974b914cdb6e692ea29ce Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 28 Dec 2026 22:17:43 +0800
+Subject: [PATCH 2/2] mocking: test the SSC response to disable requests
+
+Allow the mock to include an SSC status in the disable reply while
+keeping the QMI result successful. Check close_sync() with the field
+absent, zero and nonzero after a successful accelerometer open.
+
+Assisted-by: pi coding agent (LLM)
+---
+ mocking/ssc_server/ssc-server.in |  7 +++---
+ mocking/ssc_server/ssc.py        |  9 +++++--
+ tests/disable-response.c         | 40 ++++++++++++++++++++++++++++++++
+ tests/meson.build                | 14 +++++++++++
+ 4 files changed, 65 insertions(+), 5 deletions(-)
+ create mode 100644 tests/disable-response.c
+
+diff --git a/mocking/ssc_server/ssc-server.in b/mocking/ssc_server/ssc-server.in
+index ec3779b..acc2c7e 100755
+--- a/mocking/ssc_server/ssc-server.in
++++ b/mocking/ssc_server/ssc-server.in
+@@ -180,7 +180,11 @@ class SSCMockingServer():
+         if incoming_msg[0] == QMI_REQUEST:
+             # Send QMI Success reply
+             report_type, data, transaction_id = SSC.parse_message_control_input(incoming_msg)
++            message_id, uid_high, uid_low = SSC.parse_protobuf_client_request(data)
+             buf = SSC.generate_message_control_output(transaction_id)
++            status = os.getenv('SSC_MOCK_DISABLE_RESPONSE', 'absent')
++            if message_id == SSC_PROTOBUF_DISABLE_REPORT_MSG_ID and status != 'absent':
++                buf = SSC.add_control_response(buf, int(status))
+             if self._qrtr.qrtr_sendto(self.sock, node, port, c_char_p(buf), len(buf)) != 0:
+                 print(f'❌ Failed to send QMI Success message to QRTR node', file=sys.stderr)
+                 sys.exit(ERROR_QRTR_SERVER_FAILURE)
+@@ -188,9 +192,6 @@ class SSCMockingServer():
+             reply_msg = ' '.join(list(map(hex, buf)))
+             self._debug(f'📤 Outgoing MSG ({SSC_SERVICE_ID}@[{node.value}:{port.value}] {len(buf)} bytes): {reply_msg}')
+ 
+-            # Send QMI indication with actual data
+-            message_id, uid_high, uid_low = SSC.parse_protobuf_client_request(data)
+-
+             # SUID sensor discovery message
+             if message_id == SSC_PROTOBUF_DISCOVER_MSG_ID and uid_high == SSC_SUID_SENSOR_UID_HIGH and uid_low == SSC_SUID_SENSOR_UID_LOW:
+                 sensor = SSC.parse_protobuf_discovery_request(data)
+diff --git a/mocking/ssc_server/ssc.py b/mocking/ssc_server/ssc.py
+index fb7001c..fde5581 100644
+--- a/mocking/ssc_server/ssc.py
++++ b/mocking/ssc_server/ssc.py
+@@ -40,6 +40,7 @@ SSC_CONTROL_MSG_ID = 0x0020
+ SSC_CONTROL_MSG_SUCCESS_ID = 0x2
+ SSC_CONTROL_MSG_REPORT_TYPE_ID = 0x10
+ SSC_CONTROL_MSG_CLIENT_ID = 0x10
++SSC_CONTROL_MSG_RESPONSE_ID = 0x11
+ SSC_CONTROL_MSG_DATA_ID = 0x1
+ 
+ SSC_REPORT_SMALL_MSG_ID = 0x0021
+@@ -238,10 +239,14 @@ class SSC():
+         value += int(SSC_CLIENT_ID).to_bytes(4, byteorder='little')
+         message = QMI.generate_tlv(message, SSC_CONTROL_MSG_CLIENT_ID, value, ValueType.INT)
+ 
+-        # SSC Response (TODO): not used by libssc
+-
+         return message
+ 
++    @staticmethod
++    def add_control_response(message: bytes, status: int) -> bytes:
++        """Append the optional SSC response status to a Control reply."""
++        value = status.to_bytes(4, byteorder='little')
++        return QMI.generate_tlv(message, SSC_CONTROL_MSG_RESPONSE_ID, value, ValueType.INT)
++
+     @staticmethod
+     def generate_protobuf_discovery_response(data_type: str) -> bytes:
+         """
+diff --git a/tests/disable-response.c b/tests/disable-response.c
+new file mode 100644
+index 0000000..9bc8ffc
+--- /dev/null
++++ b/tests/disable-response.c
+@@ -0,0 +1,40 @@
++/* SPDX-License-Identifier: GPL-3.0-or-later */
++
++#include <glib.h>
++#include "libssc-client-private.h"
++#include "libssc-sensor-accelerometer.h"
++
++static void
++test_disable_response (void)
++{
++	g_autoptr (GError) error = NULL;
++	g_autoptr (SSCSensorAccelerometer) sensor = NULL;
++	const gchar *status = g_getenv ("SSC_MOCK_DISABLE_RESPONSE");
++	gboolean success;
++
++	g_assert_nonnull (status);
++	sensor = ssc_sensor_accelerometer_new_sync (NULL, &error);
++	g_assert_no_error (error);
++	g_assert_nonnull (sensor);
++	g_assert_true (ssc_sensor_accelerometer_open_sync (sensor, NULL, &error));
++	g_assert_no_error (error);
++
++	success = ssc_sensor_accelerometer_close_sync (sensor, NULL, &error);
++	if (g_str_equal (status, "absent") || g_str_equal (status, "0")) {
++		g_assert_no_error (error);
++		g_assert_true (success);
++	} else {
++		g_autofree gchar *expected = g_strdup_printf ("SSC disable request failed: response %s", status);
++
++		g_assert_false (success);
++		g_assert_error (error, g_quark_from_static_string ("ssc-client"), SSC_CLIENT_ERROR_DISABLE_RESPONSE);
++		g_assert_cmpstr (error->message, ==, expected);
++	}
++}
++
++int main (int argc, char *argv[])
++{
++	g_test_init (&argc, &argv, NULL);
++	g_test_add_func ("/libssc/sensor/disable-response", test_disable_response);
++	return g_test_run ();
++}
+diff --git a/tests/meson.build b/tests/meson.build
+index 79c1dc6..773a417 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -80,6 +80,20 @@ if not (family == 'arm' and cpu != 'arm64')
+     is_parallel: false,
+   )
+   
++  disable_response = executable(
++    'tests-disable-response', 'disable-response.c',
++    link_with: libssc, dependencies: deps,
++  )
++  foreach status : ['absent', '0', '1', '7']
++    test(
++      'tests-disable-response-' + status,
++      disable_response,
++      env: ['SSC_MOCK_DISABLE_RESPONSE=' + status],
++      suite: 'service',
++      is_parallel: false,
++    )
++  endforeach
++
+   test(
+     'tests-no-service',
+     executable('tests-no-service', 'no-service.c', link_with: libssc, dependencies: deps),

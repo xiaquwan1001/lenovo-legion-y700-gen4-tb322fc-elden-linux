@@ -1,0 +1,29 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3037873）
+总计 764
+drwxrwxrwt 22 root          root             580 12月28日 17:13 .
+drwxr-xr-x 18 root          root            4096 12月19日 19:08 ..
+-rw-r-----  1 xuqianhui1001 xuqianhui1001 739303 12月28日 17:13 adb.1001.log
+srwxrwxr-x  1 xuqianhui1001 xuqianhui1001      0 12月27日 14:18 Bettbox_4d599b6.sock
+-rwxr-xr-x  1 root          root            8194 12月28日 17:13 fixture-readback-restore.sh
+-rwxr-xr-x  1 root          root           10524 12月28日 17:13 fixture-screen-teardown.sh
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .font-unix
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .ICE-unix
+drwxrwxr-x  2 xuqianhui1001 xuqianhui1001   2240 12月27日 23:31 jiti
+drwxrwxr-x  3 xuqianhui1001 xuqianhui1001     60 12月27日 14:18 node-compile-cache
+-rw-rw-r--  1 xuqianhui1001 xuqianhui1001    451 12月28日 17:10 pi-config-sync.origin.err
+-rw-rw-r--  1 xuqianhui1001 xuqianhui1001    443 12月28日 17:10 pi-config-sync.ustc.err
+-r--r--r--  1 xuqianhui1001 xuqianhui1001     11 12月27日 14:18 .X0-lock
+drwxrwxrwt  2 root          root              60 12月27日 14:18 .X11-unix
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .XIM-unix
+---
+fixture-readback-restore.sh
+fixture-screen-teardown.sh
+systemd-private-d76589603b5c4985b2484c4c5b516419-iio-sensor-proxy.service-jJjTuh
+[lock] acquired（1 pid=3037872）
+iio=3.9-4elden
+b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432  /usr/libexec/iio-sensor-proxy
+active
+1
+d7658960-3b5c-4985-b248-4c4c5b516419
+Off

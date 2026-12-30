@@ -1,0 +1,53 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+put: /tmp/libssc2-pathb-20261228/deploy-pathb.sh sha=05e7f989cc54199e103972439122369b19edd506fb3699b23b07bcee1a650667 size=3927
+=== deploy-pathb 2026-12-28T21:00:59+08:00 ===
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+PASS deb_sha
+PASS deb_package
+PASS deb_arch
+PASS deb_version
+== establish diversion before package write
+正在添加 通过 elden-libssc2-pathb 从 /usr/lib/aarch64-linux-gnu/libssc.so.2 到 /usr/lib/aarch64-linux-gnu/libssc.so.2.dpkg-dist 的转移
+dpkg_divert_rc=0
+PASS diverted_backup_stock_sha
+== dpkg -i Path B
+(正在读取数据库 ... 系统当前共安装有 112812 个文件和目录。)
+准备解压 .../libssc2_0.4.4-2.1+0001-0003b_arm64.deb  ...
+正在解压 libssc2:arm64 (0.4.4-2.1+0001-0003b) 并覆盖 (0.4.4-2.1) ...
+正在设置 libssc2:arm64 (0.4.4-2.1+0001-0003b) ...
+正在处理用于 libc-bin (2.44-6) 的触发器 ...
+dpkg_i_rc=0
+PASS version_after_dpkg
+PASS diverted_payload_sha
+PASS active_payload_sha
+== package checks before restart
+dpkg_V_rc=0
+usr/lib/aarch64-linux-gnu/libssc.so.2: 打开或读取失败
+usr/share/doc/libssc2/changelog.Debian.gz: 打开或读取失败
+usr/share/doc/libssc2/changelog.gz: 打开或读取失败
+usr/share/doc/libssc2/copyright: 打开或读取失败
+md5sums_rc=1
+RUNPATH_RPATH=absent
+nm_defined_symbol_lines=69
+ldd_libssc=	libssc.so.2 => /usr/lib/aarch64-linux-gnu/libssc.so.2 (0x0000ffc7eb6b0000)
+dpkg_audit_begin
+dpkg_audit_rc=0
+== restart iio-sensor-proxy
+restart_rc=0 restart_ms=376
+== post-deploy readback
+version=0.4.4-2.1+0001-0003b
+active_sha=2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+divert_sha=2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+dpkg_V_begin
+dpkg_V_post_rc=0
+active
+iio_active_rc=0
+ActiveState=active
+SubState=running
+MainPID=2962979
+NRestarts=0
+iio_pid=2962979
+iio_proc_sha=b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432
+apt_hold=iio-sensor-proxy libssc-bin libssc2 
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+DEPLOY_GATE=PASS

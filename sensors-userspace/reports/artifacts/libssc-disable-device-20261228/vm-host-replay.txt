@@ -1,0 +1,137 @@
+Linux (none) 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x86_64 GNU/Linux
+ssc-ab: OK
+ssc-local: OK
+base/libssc.so.2: OK
+fixed/libssc.so.2: OK
+tablet.sh: OK
+9fc4c2d77538f093ab10f3178d0145bc8b9ec56a81b5d35876f54cd896bedb9c  sums
+CASE base accelerometer once mock=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/base/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=5 last=1075187 errors=0
+RETURN us=1173923 ok=1 domain=- code=0 error=none
+END us=1674387 inflight=0 post=0 errors=0
+CASE base light once mock=0
+START sensor=light mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/base/libssc.so.2
+TARGET type=ambient_light h=4 l=4
+LIVE samples=5 last=2264707 errors=0
+RETURN us=2363690 ok=1 domain=- code=0 error=none
+END us=2864245 inflight=0 post=0 errors=0
+CASE base magnetometer once mock=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/base/libssc.so.2
+TARGET type=mag h=3 l=3
+LIVE samples=5 last=3441733 errors=0
+RETURN us=3540814 ok=1 domain=- code=0 error=none
+END us=4041428 inflight=1 post=0 errors=0
+CASE base compass once mock=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/base/libssc.so.2
+TARGET type=rotv h=5 l=5
+LIVE samples=5 last=4620286 errors=0
+RETURN us=4719572 ok=1 domain=- code=0 error=none
+END us=5220089 inflight=1 post=0 errors=0
+CASE base accelerometer cycles mock=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.gh7cW7Cx/bundle/base/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=5 last=5812234 errors=0
+RETURN us=5911421 ok=1 domain=- code=0 error=none
+END us=6411915 inflight=1 post=0 errors=0
+LIVE samples=5 last=6818068 errors=0
+RETURN us=6915728 ok=1 domain=- code=0 error=none
+END us=7416553 inflight=0 post=0 errors=0
+LIVE samples=5 last=7823144 errors=0
+RETURN us=7920744 ok=1 domain=- code=0 error=none
+END us=8421668 inflight=0 post=0 errors=0
+CASE base accelerometer hold mock=absent
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.gh7cW7Cx/bundle/base/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=22 last=10717454 errors=0
+RETURN us=10807025 ok=1 domain=- code=0 error=none
+END us=11307529 inflight=0 post=0 errors=0
+CASE base accelerometer once mock=7
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/base/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=5 last=11895045 errors=0
+RETURN us=11994104 ok=1 domain=- code=0 error=none
+END us=12494563 inflight=1 post=0 errors=0
+CASE fixed accelerometer once mock=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/fixed/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=5 last=13076545 errors=0
+RETURN us=13176436 ok=1 domain=- code=0 error=none
+END us=13677467 inflight=1 post=0 errors=0
+CASE fixed light once mock=0
+START sensor=light mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/fixed/libssc.so.2
+TARGET type=ambient_light h=4 l=4
+LIVE samples=5 last=14260953 errors=0
+RETURN us=14359816 ok=1 domain=- code=0 error=none
+END us=14860605 inflight=0 post=0 errors=0
+CASE fixed magnetometer once mock=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/fixed/libssc.so.2
+TARGET type=mag h=3 l=3
+LIVE samples=5 last=15457081 errors=0
+RETURN us=15556411 ok=1 domain=- code=0 error=none
+END us=16056625 inflight=1 post=0 errors=0
+CASE fixed compass once mock=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/fixed/libssc.so.2
+TARGET type=rotv h=5 l=5
+LIVE samples=5 last=16641446 errors=0
+RETURN us=16740593 ok=1 domain=- code=0 error=none
+END us=17241387 inflight=1 post=0 errors=0
+CASE fixed accelerometer cycles mock=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.gh7cW7Cx/bundle/fixed/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=5 last=17820489 errors=0
+RETURN us=17919776 ok=1 domain=- code=0 error=none
+END us=18420508 inflight=1 post=0 errors=0
+LIVE samples=5 last=18827060 errors=0
+RETURN us=18924855 ok=1 domain=- code=0 error=none
+END us=19425775 inflight=0 post=0 errors=0
+LIVE samples=5 last=19832534 errors=0
+RETURN us=19930798 ok=1 domain=- code=0 error=none
+END us=20431193 inflight=0 post=0 errors=0
+CASE fixed accelerometer hold mock=absent
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.gh7cW7Cx/bundle/fixed/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=22 last=22729306 errors=0
+RETURN us=22819597 ok=1 domain=- code=0 error=none
+END us=23320668 inflight=0 post=0 errors=0
+CASE fixed accelerometer once mock=7
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.gh7cW7Cx/bundle/fixed/libssc.so.2
+TARGET type=accel h=2 l=2
+LIVE samples=5 last=23907845 errors=0
+RETURN us=24007435 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 7
+END us=24507794 inflight=1 post=0 errors=0
+CASE fault accelerometer cycles mock=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.gh7cW7Cx/bundle/ssc-local
+TARGET type=accel h=2 l=2
+LIVE samples=5 last=25090393 errors=0
+LOCAL raw=0 substitute=1
+RETURN us=25190631 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=25691224 inflight=1 post=0 errors=0
+LIVE samples=5 last=26099521 errors=0
+LOCAL raw=0 substitute=7
+RETURN us=26196843 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 7
+END us=26697562 inflight=0 post=0 errors=0
+LIVE samples=5 last=27104682 errors=0
+LOCAL raw=0 substitute=1
+RETURN us=27202854 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=27702959 inflight=0 post=0 errors=0
+CASE fault light cycles mock=0
+START sensor=light mode=cycles lib=/tmp/ssc-ab.gh7cW7Cx/bundle/ssc-local
+TARGET type=ambient_light h=4 l=4
+LIVE samples=5 last=28287255 errors=0
+LOCAL raw=0 substitute=1
+RETURN us=28385843 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=28886793 inflight=0 post=0 errors=0
+LIVE samples=5 last=29292971 errors=0
+LOCAL raw=0 substitute=7
+RETURN us=29390976 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 7
+END us=29891658 inflight=0 post=0 errors=0
+LIVE samples=5 last=30298460 errors=0
+LOCAL raw=0 substitute=1
+RETURN us=30396205 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=30896779 inflight=0 post=0 errors=0
+MATRIX_PASS=16
+
+JOB_RC=0
+[   30.933132] reboot: Power down

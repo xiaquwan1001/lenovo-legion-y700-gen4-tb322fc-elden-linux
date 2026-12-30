@@ -1,0 +1,1 @@
+iio-sensor-proxy: fail delayed claims when the last client releases

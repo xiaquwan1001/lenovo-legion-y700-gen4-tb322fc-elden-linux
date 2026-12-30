@@ -1,0 +1,23 @@
+diff --git a/mocking/ssc_server/ssc-server.in b/mocking/ssc_server/ssc-server.in
+index acc2c7e..0232c9e 100755
+--- a/mocking/ssc_server/ssc-server.in
++++ b/mocking/ssc_server/ssc-server.in
+@@ -185,6 +185,8 @@ class SSCMockingServer():
+             status = os.getenv('SSC_MOCK_DISABLE_RESPONSE', 'absent')
+             if message_id == SSC_PROTOBUF_DISABLE_REPORT_MSG_ID and status != 'absent':
+                 buf = SSC.add_control_response(buf, int(status))
++                os.environ['SSC_MOCK_DISABLE_RESPONSE'] = '0'
++                print(f'MOCK disable tx={transaction_id} status={status}', flush=True)
+             if self._qrtr.qrtr_sendto(self.sock, node, port, c_char_p(buf), len(buf)) != 0:
+                 print(f'❌ Failed to send QMI Success message to QRTR node', file=sys.stderr)
+                 sys.exit(ERROR_QRTR_SERVER_FAILURE)
+@@ -227,6 +229,9 @@ class SSCMockingServer():
+                 self.workers[uid].start()
+             # Sensor disabled, stop sending data
+             elif message_id == SSC_PROTOBUF_DISABLE_REPORT_MSG_ID:
++                # Synthetic refusal: keep sending until the client retries.
++                if status == '7':
++                    return
+                 uid = f'{uid_high},{uid_low}'
+                 if uid not in self.workers:
+                     print(f'⚠️  Sensor {uid_high},{uid_low} not enabled yet', file=sys.stderr)

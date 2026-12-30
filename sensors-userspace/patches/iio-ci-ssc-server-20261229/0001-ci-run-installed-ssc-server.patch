@@ -1,0 +1,41 @@
+From c72607e8ab6e2e5913e3039e1c12f075c4da5b95 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 29 Dec 2026 20:08:16 +0800
+Subject: [PATCH] CI: run the libssc tests with the installed ssc-server
+
+libssc now generates ssc-server from a template. Starting the old
+source path in the background fails without stopping the job.
+
+Use the installed mock as a wrapper for both Meson runs so the job
+also reports failures to start the server or run the tests.
+
+Assisted-by: pi coding agent (LLM)
+---
+ .gitlab-ci.yml | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+index c628331..4c43163 100644
+--- a/.gitlab-ci.yml
++++ b/.gitlab-ci.yml
+@@ -53,15 +53,12 @@ build-debian-trixie-libssc:
+     - meson setup _build
+     - meson compile --verbose -C _build
+     - meson install --no-rebuild -C _build
+-    - cd mocking
+-    - ./ssc-server &
+-    - cd ../..
++    - cd ..
+   script:
+     - meson -Dssc-support=enabled -Dtests=true -Dgtk_doc=true -Dgtk-tests=true _build
+     - meson compile --verbose -C _build
+     - meson install -C _build
+-    - meson dist -C _build
+-    - meson test --verbose -C _build
++    - /usr/local/libexec/installed-tests/libssc/ssc-server 'meson dist -C _build && meson test --verbose -C _build'
+ 
+ pages:
+   needs:
+-- 
+2.53.0
+

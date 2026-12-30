@@ -1,0 +1,9 @@
+CI: run the libssc tests with the installed ssc-server
+
+libssc now generates ssc-server from a template. Starting the old
+source path in the background fails without stopping the job.
+
+Use the installed mock as a wrapper for both Meson runs so the job
+also reports failures to start the server or run the tests.
+
+Assisted-by: pi coding agent (LLM)

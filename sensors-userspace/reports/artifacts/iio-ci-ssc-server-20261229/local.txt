@@ -1,0 +1,76 @@
+2026-12-29 UTC | trixie amd64 / Meson 1.7.0 / Linux 7.0.0-56-generic / empty QRTR host before and after each positive run
+master=ca0d5b08bd647afc5f8ead3ce00a44018fbc633f
+CI (before personal sign-off)=c72607e8ab6e2e5913e3039e1c12f075c4da5b95
+libssc=cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+!415=a0d7a3568140ec418c89de2ea01090d114b8edd6
+YAML: only build-debian-trixie-libssc changed; +2 -5 .gitlab-ci.yml
+Executed script after dependency install and pinned libssc archive:
+set -ex
+cd libssc
+mkdir _build
+meson setup _build
+meson compile --verbose -C _build
+meson install --no-rebuild -C _build
+cd ..
+meson -Dssc-support=enabled -Dtests=true -Dgtk_doc=true -Dgtk-tests=true _build
+meson compile --verbose -C _build
+meson install -C _build
+/usr/local/libexec/installed-tests/libssc/ssc-server 'meson dist -C _build && meson test --verbose -C _build'
+
+[iio] rc=0
+tree=ba068e14a40b4a916377a42d3bc1949da41b709c src=ff185ddc881173554a1acd73d6b04a013b6993b3 tests=c3d21141843643d35f22d2c2ee36d2ec3d69a1b1
+225: Installing /builds/group/iio/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc
+270: Run-time dependency libssc found: YES 0.4.4
+373: ℹ️  Starting QRTR server (service 400)
+403: Run-time dependency libssc found: YES 0.4.4
+531: 14/25 Tests.test_ssc_compass                        OK              0.47s
+537: 16/25 Tests.test_ssc_light                          OK              0.53s
+552: Ok:                 25
+554: Fail:               0
+556: Skipped:            0
+557: Timeout:            0
+569: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+683: OK (skipped=1)
+696: OK (skipped=1)
+876: 23/25 Tests.test_ssc_compass                        OK              0.54s
+929: 24/25 Tests.test_ssc_light                          OK              0.73s
+1094: Ok:                 25
+1096: Fail:               0
+1098: Skipped:            0
+1099: Timeout:            0
+1103: ℹ️  Shutting down QRTR server (service 400)
+1106:   Service Version Instance Node  Port
+
+[with415] rc=0
+tree=37e9c25720bd4df5269ada5d1355d890c91738f5 src=50432f90312a5f229d5f616741f9b7627b142a4b tests=c3d21141843643d35f22d2c2ee36d2ec3d69a1b1
+225: Installing /builds/group/iio/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc
+270: Run-time dependency libssc found: YES 0.4.4
+369: ℹ️  Starting QRTR server (service 400)
+399: Run-time dependency libssc found: YES 0.4.4
+523: 14/25 Tests.test_ssc_compass                        OK              0.49s
+529: 16/25 Tests.test_ssc_light                          OK              0.55s
+544: Ok:                 25
+546: Fail:               0
+548: Skipped:            0
+549: Timeout:            0
+561: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+675: OK (skipped=1)
+688: OK (skipped=1)
+875: 23/25 Tests.test_ssc_compass                        OK              0.51s
+917: 24/25 Tests.test_ssc_light                          OK              0.53s
+1082: Ok:                 25
+1084: Fail:               0
+1086: Skipped:            0
+1087: Timeout:            0
+1091: ℹ️  Shutting down QRTR server (service 400)
+1094:   Service Version Instance Node  Port
+
+[probe-none] rc=77
+43: Installing /builds/group/iio/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc
+57: ❌ QIPCRTR protocol not supported by the kernel, check modules
+
+[probe-host] rc=23
+43: Installing /builds/group/iio/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc
+60: ℹ️  Starting QRTR server (service 400)
+61: ❌ Test exit 23 finished with exit code 23
+63: ℹ️  Shutting down QRTR server (service 400)

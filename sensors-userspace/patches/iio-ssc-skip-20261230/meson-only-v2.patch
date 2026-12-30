@@ -1,0 +1,21 @@
+diff --git a/tests/ssc-test.py b/tests/ssc-test.py
+index 16196ff..9216f8e 100755
+--- a/tests/ssc-test.py
++++ b/tests/ssc-test.py
+@@ -379,4 +379,15 @@ if __name__ == '__main__':
+     if 'umockdev' not in os.environ.get('LD_PRELOAD', ''):
+         os.execvp('umockdev-wrapper', ['umockdev-wrapper'] + sys.argv)
+ 
+-    unittest.main()
++    class MesonTestRunner(unittest.TextTestRunner):
++        def run(self, test):
++            # Meson launches one method at a time. setUpClass can skip it
++            # before unittest increments testsRun.
++            single_test = test.countTestCases() == 1
++            result = super().run(test)
++            if single_test and result.wasSuccessful() and result.skipped:
++                sys.exit(77)
++            return result
++
++    runner = MesonTestRunner if 'MESON_TEST_ITERATION' in os.environ else None
++    unittest.main(testRunner=runner)

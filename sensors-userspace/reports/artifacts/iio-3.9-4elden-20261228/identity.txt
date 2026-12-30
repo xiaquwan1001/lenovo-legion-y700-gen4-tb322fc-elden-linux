@@ -1,0 +1,11 @@
+# iio-sensor-proxy 3.9-4elden deployment identity (pre-deploy)
+host_date=2026-12-28T17:09:56+08:00
+device_who:
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+# host artifact sha256
+8e201755de38299b2c4d78057192f9b948f3aa268fcf80c8ee1e844852dbb8b2  kernel/sensors/patches/iio-sensor-proxy-20261128-v2/artifacts/iio-sensor-proxy_3.9-4elden_arm64.deb
+# expected installed binary sha256 (from deb payload ./usr/libexec/iio-sensor-proxy)
+b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432  /usr/libexec/iio-sensor-proxy
+# note: artifacts/iio-sensor-proxy-3.9-4elden-arm64.bin sha256=45d42e5c275bfe2b0cdcec7daf1705536b03daef965c71d8fde3f553bd813ffc (same build-id fb318b90...; differs only in embedded DT_RUNPATH build-sysroot string which the deb binary drops)

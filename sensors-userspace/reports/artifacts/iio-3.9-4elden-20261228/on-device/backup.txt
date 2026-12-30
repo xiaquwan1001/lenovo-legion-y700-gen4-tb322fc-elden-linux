@@ -1,0 +1,57 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3006180）
+put: /tmp/iio-3.9-4elden/phase2.sh sha=a00aafaf1031608ebd20eca2c2c0797dbc97fc731e51bd5b240032d46d093e98 size=1849
+[lock] acquired（1 pid=3006179）
+== sha256sums
+dbe9ee038ce5811417fc4f5c1f302c4961c279da26cafb92fee607572ecc69e6  /root/iio-3.9-1-backup-20261228/iio-sensor-proxy.3.9-1.bin
+6b01ed827813829ee26ef7119e991340c54d483e5b6ea50f6e2ac08a1e47b09e  /root/iio-3.9-1-backup-20261228/monitor-sensor.3.9-1.bin
+a72d111ca58c22dd7f2b71ed20001425fc180a5581df8c07c0420aaaeba61415  /root/iio-3.9-1-backup-20261228/iio-sensor-proxy_3.9-1_arm64.deb
+== cached 3.9-1 deb info
+ 新格式的 Debian 软件包，格式版本 2.0。
+ 大小 36952 字节：主控包=2072 字节。
+    1092 bytes,    32 lines      control
+     701 bytes,     9 lines      md5sums
+    1721 字节，   57 行   *  postinst             #!/bin/sh
+     394 字节，   10 行   *  postrm               #!/bin/sh
+     197 字节，    5 行   *  preinst              #!/bin/sh
+     435 字节，   10 行   *  prerm                #!/bin/sh
+ Package: iio-sensor-proxy
+ Version: 3.9-1
+ Architecture: arm64
+ Maintainer: Ritesh Raj Sarraf <rrs@debian.org>
+ Installed-Size: 236
+ Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.68.0), libgudev-1.0-0 (>= 234), libpolkit-gobject-1-0 (>= 0.99), libssc2 (>= 0.4.2)
+ Suggests: systemd
+ Section: utils
+ Priority: optional
+ Homepage: https://gitlab.freedesktop.org/hadess/iio-sensor-proxy
+ Description: IIO sensors to D-Bus proxy
+  Industrial I/O subsystem is intended to provide support for devices
+== cached 3.9-1 deb contained binary sha256
+dbe9ee038ce5811417fc4f5c1f302c4961c279da26cafb92fee607572ecc69e6  -
+== dpkg -V iio-sensor-proxy (pre-deploy)
+dpkg_V_rc=0
+== rollback simulation (apt-get install --reinstall -s iio-sensor-proxy=3.9-1)
+正在读取软件包列表...
+正在分析软件包的依赖关系树...
+正在读取状态信息...
+正在解析依赖...
+升级了 0 个软件包，新安装了 0 个软件包，重新安装了 1 个软件包，要卸载 0 个软件包，有 59 个软件包未被升级。
+Inst iio-sensor-proxy [3.9-1] (3.9-1 Debian:unstable [arm64])
+Conf iio-sensor-proxy (3.9-1 Debian:unstable [arm64])
+rollback_sim_rc=0
+== ls backup
+总计 2224
+-rw-r--r-- 1 root root    2167 2026年 3月 3日 80-iio-sensor-proxy.rules
+-rw-r--r-- 1 root root    1520 12月28日 17:04 backup-report.txt
+-rw-r--r-- 1 root root  240607 12月28日 17:04 dpkg-l.txt
+-rw-r--r-- 1 root root 1757122 12月27日 09:53 dpkg-status.txt
+-rw-r--r-- 1 root root   36952 2026年 3月22日 iio-sensor-proxy_3.9-1_arm64.deb
+-rwxr-xr-x 1 root root  134464 2026年 3月22日 iio-sensor-proxy.3.9-1.bin
+-rw-r--r-- 1 root root     719 12月19日 19:02 iio-sensor-proxy.list
+-rw-r--r-- 1 root root     701 2026年 3月22日 iio-sensor-proxy.md5sums
+-rw-r--r-- 1 root root     435 2026年 3月22日 iio-sensor-proxy.service
+-rwxr-xr-x 1 root root   67880 2026年 3月22日 monitor-sensor.3.9-1.bin
+-rw-r--r-- 1 root root    1261 2026年 3月22日 net.hadess.SensorProxy.conf
+-rw-r--r-- 1 root root     686 2026年 3月 3日 net.hadess.SensorProxy.policy
+-rw-r--r-- 1 root root      41 12月28日 17:04 versions.txt

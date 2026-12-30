@@ -1,0 +1,12 @@
+{
+ "schema": "upstream-gate/flood/1",
+ "repo": "hadess/iio-sensor-proxy",
+ "generated_at": "2026-12-29T08:00:00Z",
+ "backend": "manual read-only GitLab API scan (glab flood backend not wired)",
+ "prs_24h": 0,
+ "prs_7d": 0,
+ "comments_24h": 0,
+ "comments_7d": 0,
+ "my_merged_total": 0,
+ "note": "No prior MRs by xuqianhui in this project; issue #442 opened 2026-12-27 and prior issues/notes older than 7 days."
+}

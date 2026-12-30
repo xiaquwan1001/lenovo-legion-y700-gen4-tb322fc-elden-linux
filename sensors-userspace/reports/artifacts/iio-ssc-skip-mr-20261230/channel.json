@@ -1,0 +1,14 @@
+{
+ "schema": "upstream-gate/channel/1",
+ "forge": "gitlab",
+ "repo": "hadess/iio-sensor-proxy",
+ "archived": false,
+ "issues_enabled": true,
+ "pulls_enabled": true,
+ "fork": "xuqianhui/iio-sensor-proxy",
+ "target": "master",
+ "target_sha": "6715cb6c931d1d832a0194aaf9b37803207719ae",
+ "source_branch": "ssc-skip-counting",
+ "source_branch_exists": false,
+ "generated_at": "2026-12-30T08:37:55Z"
+}

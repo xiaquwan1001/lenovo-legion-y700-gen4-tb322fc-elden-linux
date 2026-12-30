@@ -1,0 +1,14 @@
+# path A vs path B (.so)
+path A .so sha256: c152dc27bbd5b5db9bd6dbbaa972cb689b5ae5ae967d673a0828225ff0ec4525
+path B .so sha256: 2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+path A deb sha256: bcce4139c2e86d53703afa2b41d763c6541e64001382237ac2d30ee1351a57cf
+bl g_task_return_error: pathA=27 pathB=28
+discovery-timeout strings pathA: 1 pathB: 5
+strings only in pathB (vs pathA):
+'registry' sensor unavailable after %ds, is hexagonrpcd running?
+Sensor service discovery timed out
+priv->discovery_timeout_id
+sensor_service_discovery_timeout
+RUNPATH pathA:  0x000000000000001d (RUNPATH)            Library runpath: [/tmp/libssc-deb-20261228/sysroot/usr/lib/aarch64-linux-gnu]
+RUNPATH pathB: none
+RUNPATH ref:   none

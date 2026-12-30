@@ -1,0 +1,29 @@
+=== tests-general
+tests-rc=tests-general rc=0 ok=3 notok=0
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+=== tests-proximity
+tests-rc=tests-proximity rc=0 ok=2 notok=0
+ok 1 /libssc/sensor/proximity/measurements
+ok 2 /libssc/sensor/proximity/probe-sync
+=== tests-light
+tests-rc=tests-light rc=0 ok=2 notok=0
+ok 1 /libssc/sensor/light/measurements
+ok 2 /libssc/sensor/light/probe-sync
+=== tests-accelerometer
+tests-rc=tests-accelerometer rc=0 ok=3 notok=0
+ok 1 /libssc/sensor/accelerometer/measurements
+ok 2 /libssc/sensor/accelerometer/probe-sync
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+=== tests-compass
+tests-rc=tests-compass rc=0 ok=2 notok=0
+ok 1 /libssc/sensor/compass/measurements
+ok 2 /libssc/sensor/compass/probe-sync
+=== tests-magnetometer
+tests-rc=tests-magnetometer rc=0 ok=2 notok=0
+ok 1 /libssc/sensor/magnetometer/measurements
+ok 2 /libssc/sensor/magnetometer/probe-sync
+=== tests-no-service
+tests-rc=tests-no-service rc=0 ok=1 notok=0
+ok 1 /libssc/sensor/no-service

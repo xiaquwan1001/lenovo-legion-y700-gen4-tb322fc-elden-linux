@@ -1,0 +1,26 @@
+Host-only upstream mock regression replay
+Date: 2026-12-28T21:00 CST
+Build: /tmp/libssc-disable-build
+QEMU_LD_PREFIX: /tmp/libssc-deb-20261228/sysroot
+Command per binary:
+  env QEMU_LD_PREFIX=/tmp/libssc-deb-20261228/sysroot LD_LIBRARY_PATH=/tmp/libssc-disable-build/src \
+    /tmp/libssc-disable-build/mocking/ssc_server/ssc-server \
+    "env QEMU_LD_PREFIX=/tmp/libssc-deb-20261228/sysroot LD_LIBRARY_PATH=/tmp/libssc-disable-build/src \
+    qemu-aarch64 /tmp/libssc-disable-build/tests/<binary>"
+
+=== tests-general
+rc=0 ok=4 notok=0
+=== tests-accelerometer
+rc=0 ok=3 notok=0
+=== tests-proximity
+rc=0 ok=2 notok=0
+=== tests-light
+rc=0 ok=2 notok=0
+=== tests-compass
+rc=0 ok=2 notok=0
+=== tests-magnetometer
+rc=0 ok=2 notok=0
+=== tests-no-service
+rc=0 ok=1 notok=0
+
+TOTAL: 16/16 ok across 7 binaries; all rc=0.

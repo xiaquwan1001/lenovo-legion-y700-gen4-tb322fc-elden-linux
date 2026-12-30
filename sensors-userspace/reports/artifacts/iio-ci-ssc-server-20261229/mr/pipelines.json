@@ -1,0 +1,115 @@
+{
+  "mr": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/422",
+  "sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+  "head_pipeline_id": 1832873,
+  "fork_pipeline_ids": [
+    1832873,
+    1832872
+  ],
+  "mr_api_pipeline_ids": [
+    1832873,
+    1832872
+  ],
+  "pipelines": [
+    {
+      "id": 1832872,
+      "project_id": 29553,
+      "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1832872",
+      "source": "push",
+      "status": "failed",
+      "sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+      "created_at": "2026-12-29T12:24:42.592Z",
+      "finished_at": "2026-12-29T12:24:50.130Z",
+      "jobs": [
+        {
+          "id": 120408321,
+          "name": "build-debian-trixie",
+          "status": "failed",
+          "allow_failure": false,
+          "failure_reason": "script_failure",
+          "created_at": "2026-12-29T12:24:43.008Z",
+          "finished_at": "2026-12-29T12:24:47.401Z",
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120408321",
+          "trace_excerpt": [
+            "$ /host/bin/curl -s -L --cacert /host/ca-certificates.crt --retry 4 -f --retry-delay 60 https://gitlab.freedesktop.org/freedesktop/helm-gitlab-infra/-/raw/main/runner-gating/runner-gating.sh | sh -s -- pre_get_sources_script",
+            "curl: (22) The requested URL returned error: 404",
+            "Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540",
+            "ERROR: Job failed: exit code 1"
+          ]
+        },
+        {
+          "id": 120408322,
+          "name": "build-debian-trixie-libssc",
+          "status": "failed",
+          "allow_failure": false,
+          "failure_reason": "script_failure",
+          "created_at": "2026-12-29T12:24:43.008Z",
+          "finished_at": "2026-12-29T12:24:48.768Z",
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120408322",
+          "trace_excerpt": [
+            "$ /host/bin/curl -s -L --cacert /host/ca-certificates.crt --retry 4 -f --retry-delay 60 https://gitlab.freedesktop.org/freedesktop/helm-gitlab-infra/-/raw/main/runner-gating/runner-gating.sh | sh -s -- pre_get_sources_script",
+            "curl: (22) The requested URL returned error: 404",
+            "Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540",
+            "ERROR: Job failed: exit code 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1832873,
+      "project_id": 29553,
+      "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1832873",
+      "source": "merge_request_event",
+      "status": "failed",
+      "sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+      "created_at": "2026-12-29T12:24:59.791Z",
+      "finished_at": "2026-12-29T12:26:05.184Z",
+      "jobs": [
+        {
+          "id": 120408323,
+          "name": "build-debian-trixie",
+          "status": "success",
+          "allow_failure": false,
+          "created_at": "2026-12-29T12:24:59.818Z",
+          "finished_at": "2026-12-29T12:26:03.947Z",
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120408323",
+          "trace_excerpt": [
+            "$ /host/bin/curl -s -L --cacert /host/ca-certificates.crt --retry 4 -f --retry-delay 60 https://gitlab.freedesktop.org/freedesktop/helm-gitlab-infra/-/raw/main/runner-gating/runner-gating.sh | sh -s -- pre_get_sources_script",
+            "Checking out 427c5ded as detached HEAD (ref is ci-run-installed-ssc-server)...",
+            "$ meson dist -C _build",
+            "Ok:                 21",
+            "Fail:               0",
+            "Skipped:            0",
+            "$ meson test --verbose -C _build",
+            "Ok:                 21",
+            "Fail:               0",
+            "Skipped:            0",
+            "Job succeeded"
+          ]
+        },
+        {
+          "id": 120408324,
+          "name": "build-debian-trixie-libssc",
+          "status": "failed",
+          "allow_failure": false,
+          "failure_reason": "script_failure",
+          "created_at": "2026-12-29T12:24:59.818Z",
+          "finished_at": "2026-12-29T12:26:01.221Z",
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120408324",
+          "trace_excerpt": [
+            "$ /host/bin/curl -s -L --cacert /host/ca-certificates.crt --retry 4 -f --retry-delay 60 https://gitlab.freedesktop.org/freedesktop/helm-gitlab-infra/-/raw/main/runner-gating/runner-gating.sh | sh -s -- pre_get_sources_script",
+            "Checking out 427c5ded as detached HEAD (ref is ci-run-installed-ssc-server)...",
+            "Installing /builds/xuqianhui/iio-sensor-proxy/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc",
+            "$ /usr/local/libexec/installed-tests/libssc/ssc-server 'meson dist -C _build && meson test --verbose -C _build'",
+            "❌ QIPCRTR protocol not supported by the kernel, check modules",
+            "ERROR: Job failed: exit code 77"
+          ],
+          "old_path_error_seen": false,
+          "daemon_start_timeout_seen": false,
+          "qrtr_service_start_seen": false
+        }
+      ]
+    }
+  ],
+  "checked_utc": "2026-12-29T12:27:27Z"
+}

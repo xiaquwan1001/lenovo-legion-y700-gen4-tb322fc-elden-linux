@@ -1,0 +1,20 @@
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+54fd19a8a2bfbebe11992d33d95153564bf3e94920a9716e47fa4eb1fe073282  /proc/sys/kernel/random/boot_id
+2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0  /usr/lib/aarch64-linux-gnu/libssc.so.2
+07d2e24cfbcce2dda2c8298beaf1338b0648698f44e409b4614cf879f4425f3f  /usr/bin/ssccli
+libglib2.0-0t64:arm64	2.90.2-1
+libprotobuf-c1:arm64	1.5.1-1+b2
+libqmi-glib5:arm64	1.38.0-1+b1
+libssc2:arm64	0.4.4-2.1+0001-0003b
+Id=iio-sensor-proxy.service
+ActiveState=active
+MainPID=2970851
+NRestarts=0
+
+Id=ssc-udp-relay.service
+ActiveState=active
+MainPID=1050
+NRestarts=0
+ssccli=5
+reclose=0
+Off

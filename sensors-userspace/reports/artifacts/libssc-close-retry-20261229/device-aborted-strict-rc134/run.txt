@@ -1,0 +1,329 @@
+reclose: 成功
+tablet.sh: 成功
+main-base/libssc.so.2: 成功
+main-clear/libssc.so.2: 成功
+svc-base/libssc.so.2: 成功
+svc-clear/libssc.so.2: 成功
+CASE 1-main-base-accelerometer rc=0
+START sensor=accelerometer lib=/tmp/ssc-reclose.MUr7mp0F/main-base/libssc.so.2 glib=2.90.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=148983518326
+OPEN us=148983519196
+LIVE raw=15 public=15
+CLOSE n=1 us=148984119637
+RETURN us=148984120119 ok=1 error=none
+CLOSE n=2 us=148984120122
+RETURN us=148984120581 ok=1 error=none
+DRAIN us=148984271789
+END us=148984622499 raw=0 public=0 events=0
+BEGIN cycle=2 us=148984622523
+OPEN us=148984624216
+LIVE raw=15 public=15
+CLOSE n=1 us=148985225283
+RETURN us=148985226133 ok=1 error=none
+DRAIN us=148985376874
+END us=148985727594 raw=0 public=0 events=0
+(process:3925690): GLib-GObject-CRITICAL **: 07:42:32.637: ../../../gobject/gsignal.c:2723: instance '0xab68db8df8d0' has no handler with id '32'
+CASE 1-main-clear-accelerometer rc=0
+START sensor=accelerometer lib=/tmp/ssc-reclose.MUr7mp0F/main-clear/libssc.so.2 glib=2.90.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=148985824563
+OPEN us=148985825273
+LIVE raw=15 public=15
+CLOSE n=1 us=148986426201
+RETURN us=148986426988 ok=1 error=none
+CLOSE n=2 us=148986426994
+RETURN us=148986427639 ok=1 error=none
+DRAIN us=148986578713
+END us=148986929675 raw=0 public=0 events=0
+BEGIN cycle=2 us=148986929697
+OPEN us=148986931398
+LIVE raw=15 public=15
+CLOSE n=1 us=148987531830
+RETURN us=148987532550 ok=1 error=none
+DRAIN us=148987683678
+END us=148988034060 raw=0 public=0 events=0
+CASE 1-svc-base-accelerometer rc=0
+START sensor=accelerometer lib=/tmp/ssc-reclose.MUr7mp0F/svc-base/libssc.so.2 glib=2.90.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=148988116918
+OPEN us=148988117764
+LIVE raw=15 public=15
+CLOSE n=1 us=148988718742
+RETURN us=148988719706 ok=1 error=none
+CLOSE n=2 us=148988719712
+RETURN us=148988720641 ok=1 error=none
+DRAIN us=148988871445
+END us=148989222410 raw=0 public=0 events=0
+BEGIN cycle=2 us=148989222432
+OPEN us=148989224194
+LIVE raw=14 public=14
+CLOSE n=1 us=148989825399
+RETURN us=148989826383 ok=1 error=none
+DRAIN us=148989977022
+END us=148990327143 raw=0 public=0 events=0
+(process:3925854): GLib-GObject-CRITICAL **: 07:42:37.237: ../../../gobject/gsignal.c:2723: instance '0xab6c846428d0' has no handler with id '31'
+CASE 1-svc-clear-accelerometer rc=0
+START sensor=accelerometer lib=/tmp/ssc-reclose.MUr7mp0F/svc-clear/libssc.so.2 glib=2.90.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=148990384590
+OPEN us=148990385414
+LIVE raw=14 public=14
+CLOSE n=1 us=148990986319
+RETURN us=148990987295 ok=1 error=none
+CLOSE n=2 us=148990987301
+RETURN us=148990987909 ok=1 error=none
+DRAIN us=148991138992
+END us=148991489699 raw=0 public=0 events=0
+BEGIN cycle=2 us=148991489704
+OPEN us=148991490751
+LIVE raw=15 public=15
+CLOSE n=1 us=148992091084
+RETURN us=148992091985 ok=1 error=none
+DRAIN us=148992242811
+END us=148992593643 raw=0 public=0 events=0
+CASE 1-main-base-light rc=0
+START sensor=light lib=/tmp/ssc-reclose.MUr7mp0F/main-base/libssc.so.2 glib=2.90.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=148992648359
+OPEN us=148992849737
+LIVE raw=2 public=3
+CLOSE n=1 us=148993449849
+RETURN us=148993450703 ok=1 error=none
+CLOSE n=2 us=148993450710
+RETURN us=148993451298 ok=1 error=none
+DRAIN us=148993601535
+END us=148993952356 raw=0 public=0 events=0
+BEGIN cycle=2 us=148993952378
+OPEN us=148994154034
+LIVE raw=2 public=3
+CLOSE n=1 us=148994754686
+RETURN us=148994755402 ok=1 error=none
+DRAIN us=148994906160
+END us=148995256841 raw=0 public=0 events=0
+(process:3925999): GLib-GObject-CRITICAL **: 07:42:41.968: ../../../gobject/gsignal.c:2723: instance '0xaace433578d0' has no handler with id '31'
+CASE 1-main-clear-light rc=0
+START sensor=light lib=/tmp/ssc-reclose.MUr7mp0F/main-clear/libssc.so.2 glib=2.90.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=148995334128
+OPEN us=148995535451
+LIVE raw=2 public=3
+CLOSE n=1 us=148996136364
+RETURN us=148996137162 ok=1 error=none
+CLOSE n=2 us=148996137168
+RETURN us=148996137716 ok=1 error=none
+DRAIN us=148996287898
+END us=148996639019 raw=0 public=0 events=0
+BEGIN cycle=2 us=148996639035
+OPEN us=148996840572
+LIVE raw=2 public=3
+CLOSE n=1 us=148997440924
+RETURN us=148997441631 ok=1 error=none
+DRAIN us=148997592219
+END us=148997942573 raw=0 public=0 events=0
+CASE 1-svc-base-light rc=0
+START sensor=light lib=/tmp/ssc-reclose.MUr7mp0F/svc-base/libssc.so.2 glib=2.90.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=148998009950
+OPEN us=148998211574
+LIVE raw=2 public=3
+CLOSE n=1 us=148998812956
+RETURN us=148998813967 ok=1 error=none
+CLOSE n=2 us=148998813974
+RETURN us=148998814811 ok=1 error=none
+DRAIN us=148998964886
+END us=148999315786 raw=0 public=0 events=0
+BEGIN cycle=2 us=148999315808
+OPEN us=148999517807
+LIVE raw=2 public=3
+CLOSE n=1 us=149000118995
+RETURN us=149000119839 ok=1 error=none
+DRAIN us=149000270865
+END us=149000621829 raw=0 public=0 events=0
+(process:3926219): GLib-GObject-CRITICAL **: 07:42:47.331: ../../../gobject/gsignal.c:2723: instance '0xaab004bb68d0' has no handler with id '31'
+CASE 1-svc-clear-light rc=0
+START sensor=light lib=/tmp/ssc-reclose.MUr7mp0F/svc-clear/libssc.so.2 glib=2.90.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=149000683855
+OPEN us=149000885334
+LIVE raw=2 public=3
+CLOSE n=1 us=149001486065
+RETURN us=149001486592 ok=1 error=none
+CLOSE n=2 us=149001486594
+RETURN us=149001487016 ok=1 error=none
+DRAIN us=149001637172
+END us=149001988139 raw=0 public=0 events=0
+BEGIN cycle=2 us=149001988159
+OPEN us=149002192894
+LIVE raw=3 public=3
+CLOSE n=1 us=149002793278
+RETURN us=149002794292 ok=1 error=none
+DRAIN us=149002945268
+END us=149003296110 raw=0 public=0 events=0
+CASE 1-main-base-magnetometer rc=0
+START sensor=magnetometer lib=/tmp/ssc-reclose.MUr7mp0F/main-base/libssc.so.2 glib=2.90.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=149003385300
+OPEN us=149003385917
+LIVE raw=6 public=6
+CLOSE n=1 us=149003986769
+RETURN us=149003987615 ok=1 error=none
+CLOSE n=2 us=149003987621
+RETURN us=149003988200 ok=1 error=none
+DRAIN us=149004138479
+END us=149004489271 raw=0 public=0 events=0
+BEGIN cycle=2 us=149004489293
+OPEN us=149004490849
+LIVE raw=6 public=6
+CLOSE n=1 us=149005091704
+RETURN us=149005092185 ok=1 error=none
+DRAIN us=149005242695
+END us=149005593182 raw=0 public=0 events=0
+(process:3926389): GLib-GObject-CRITICAL **: 07:42:52.505: ../../../gobject/gsignal.c:2723: instance '0xab78e7c1e8d0' has no handler with id '31'
+CASE 1-main-clear-magnetometer rc=0
+START sensor=magnetometer lib=/tmp/ssc-reclose.MUr7mp0F/main-clear/libssc.so.2 glib=2.90.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=149005666787
+OPEN us=149005667406
+LIVE raw=6 public=6
+CLOSE n=1 us=149006268161
+RETURN us=149006268963 ok=1 error=none
+CLOSE n=2 us=149006268969
+RETURN us=149006269538 ok=1 error=none
+DRAIN us=149006420191
+END us=149006770540 raw=0 public=0 events=0
+BEGIN cycle=2 us=149006770551
+OPEN us=149006771746
+LIVE raw=6 public=6
+CLOSE n=1 us=149007372036
+RETURN us=149007372626 ok=1 error=none
+DRAIN us=149007522652
+END us=149007873720 raw=0 public=0 events=0
+CASE 1-svc-base-magnetometer rc=0
+START sensor=magnetometer lib=/tmp/ssc-reclose.MUr7mp0F/svc-base/libssc.so.2 glib=2.90.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=149007952283
+OPEN us=149007952874
+LIVE raw=6 public=6
+CLOSE n=1 us=149008553674
+RETURN us=149008554722 ok=1 error=none
+CLOSE n=2 us=149008554730
+RETURN us=149008555629 ok=1 error=none
+DRAIN us=149008705663
+END us=149009056115 raw=0 public=0 events=0
+BEGIN cycle=2 us=149009056139
+OPEN us=149009057873
+LIVE raw=6 public=6
+CLOSE n=1 us=149009658508
+RETURN us=149009659600 ok=1 error=none
+DRAIN us=149009810464
+END us=149010161636 raw=0 public=0 events=0
+(process:3926573): GLib-GObject-CRITICAL **: 07:42:57.072: ../../../gobject/gsignal.c:2723: instance '0xab4c11a838d0' has no handler with id '32'
+CASE 1-svc-clear-magnetometer rc=0
+START sensor=magnetometer lib=/tmp/ssc-reclose.MUr7mp0F/svc-clear/libssc.so.2 glib=2.90.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=149010231860
+OPEN us=149010232557
+LIVE raw=6 public=6
+CLOSE n=1 us=149010833750
+RETURN us=149010834735 ok=1 error=none
+CLOSE n=2 us=149010834741
+RETURN us=149010835561 ok=1 error=none
+DRAIN us=149010986402
+END us=149011337253 raw=0 public=0 events=0
+BEGIN cycle=2 us=149011337273
+OPEN us=149011339038
+LIVE raw=6 public=6
+CLOSE n=1 us=149011939884
+RETURN us=149011941018 ok=1 error=none
+DRAIN us=149012091438
+END us=149012441889 raw=0 public=0 events=0
+CASE 1-main-base-compass rc=0
+START sensor=compass lib=/tmp/ssc-reclose.MUr7mp0F/main-base/libssc.so.2 glib=2.90.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=149012532202
+OPEN us=149012863643
+LIVE raw=2 public=3
+CLOSE n=1 us=149013463811
+RETURN us=149013465024 ok=1 error=none
+CLOSE n=2 us=149013465030
+RETURN us=149013465784 ok=1 error=none
+DRAIN us=149013616299
+END us=149013967275 raw=0 public=0 events=0
+BEGIN cycle=2 us=149013967284
+OPEN us=149014363647
+LIVE raw=2 public=3
+CLOSE n=1 us=149014964544
+RETURN us=149014965417 ok=1 error=none
+DRAIN us=149015116040
+END us=149015467039 raw=0 public=0 events=0
+(process:3926729): GLib-GObject-CRITICAL **: 07:43:01.982: ../../../gobject/gsignal.c:2723: instance '0xab07998408d0' has no handler with id '32'
+CASE 1-main-clear-compass rc=0
+START sensor=compass lib=/tmp/ssc-reclose.MUr7mp0F/main-clear/libssc.so.2 glib=2.90.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=149015549148
+OPEN us=149015863670
+LIVE raw=2 public=3
+CLOSE n=1 us=149016464072
+RETURN us=149016465735 ok=1 error=none
+CLOSE n=2 us=149016465741
+RETURN us=149016466356 ok=1 error=none
+DRAIN us=149016617486
+END us=149016968479 raw=0 public=0 events=0
+BEGIN cycle=2 us=149016968499
+OPEN us=149017363647
+LIVE raw=2 public=3
+CLOSE n=1 us=149017964115
+RETURN us=149017965660 ok=1 error=none
+DRAIN us=149018116765
+END us=149018467778 raw=0 public=0 events=0
+CASE 1-svc-base-compass rc=0
+START sensor=compass lib=/tmp/ssc-reclose.MUr7mp0F/svc-base/libssc.so.2 glib=2.90.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=149018556033
+OPEN us=149018863840
+LIVE raw=2 public=3
+CLOSE n=1 us=149019464899
+RETURN us=149019466419 ok=1 error=none
+CLOSE n=2 us=149019466423
+RETURN us=149019467084 ok=1 error=none
+DRAIN us=149019618036
+END us=149019968267 raw=0 public=0 events=0
+BEGIN cycle=2 us=149019968292
+OPEN us=149020363809
+LIVE raw=2 public=3
+CLOSE n=1 us=149020964264
+RETURN us=149020965180 ok=1 error=none
+DRAIN us=149021115218
+END us=149021466343 raw=0 public=0 events=0
+(process:3926916): GLib-GObject-CRITICAL **: 07:43:07.984: ../../../gobject/gsignal.c:2723: instance '0xaba42c2918d0' has no handler with id '32'
+CASE 1-svc-clear-compass rc=0
+START sensor=compass lib=/tmp/ssc-reclose.MUr7mp0F/svc-clear/libssc.so.2 glib=2.90.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=149021541176
+OPEN us=149021865929
+LIVE raw=3 public=3
+CLOSE n=1 us=149022467131
+RETURN us=149022468178 ok=1 error=none
+CLOSE n=2 us=149022468184
+RETURN us=149022469265 ok=1 error=none
+DRAIN us=149022620331
+END us=149022970788 raw=0 public=0 events=0
+BEGIN cycle=2 us=149022970810
+OPEN us=149023364207
+LIVE raw=2 public=3
+CLOSE n=1 us=149023964687
+RETURN us=149023966429 ok=1 error=none
+DRAIN us=149024117009
+END us=149024467890 raw=0 public=0 events=0
+CASE 1-strict-main-base-accelerometer rc=134
+START sensor=accelerometer lib=/tmp/ssc-reclose.MUr7mp0F/main-base/libssc.so.2 glib=2.90.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=149024530990
+OPEN us=149024531676
+LIVE raw=15 public=15
+CLOSE n=1 us=149025132688
+RETURN us=149025133374 ok=1 error=none
+CLOSE n=2 us=149025133381
+(process:3927153): GLib-GObject-CRITICAL **: 07:43:13.651: ../../../gobject/gsignal.c:2723: instance '0xaba1a79c38d0' has no handler with id '32'
+run_rc=13

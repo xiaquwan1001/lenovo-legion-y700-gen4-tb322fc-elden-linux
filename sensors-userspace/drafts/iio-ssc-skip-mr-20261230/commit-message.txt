@@ -1,0 +1,13 @@
+tests: report skipped SSC tests as SKIP in Meson
+
+Meson runs each test method in its own process when MESON_TEST_ITERATION
+is set and treats exit status 77 as a skipped test. tests/ssc-test.py
+skips the SSC tests in setUpClass() and exits 0, so Meson reports them
+as passed after running 0 tests.
+
+Return 77 when Meson launched a single selected test, no test failed,
+and at least one was skipped. Plain unittest invocations keep their
+existing exit codes.
+
+Closes: https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/443
+Assisted-by: pi coding agent (LLM)

@@ -1,0 +1,15 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+put: /tmp/libssc2-pathb-20261228/compare-final-pathb.sh sha=fa9e9eb3f1c7db08a3bdeca768fef78db09cb2fdef5a0874ee4436321d14ddde size=1264
+=== compare-final-pathb 2026-12-28T21:06:42+08:00 ===
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+baseline_pkg=0.4.4-2.1
+baseline_so_sha=c45bc140ff26598c7ce315cad81cec8fe711dc02d70dc7788abc009a9ec88ac9
+final_pkg=0.4.4-2.1+0001-0003b
+final_so_sha=2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+binary_delta=DIFFERENT_EXPECTED
+baseline_symbols=69
+final_symbols=69
+baseline_discovery_strings=priv->discovery_timeout_id;'registry' sensor unavailable after %ds, is hexagonrpcd running?;'registry' sensor unavailable, is hexagonrpcd running?;Sensor service discovery timed out;sensor_service_discovery_timeout;
+final_discovery_strings=priv->discovery_timeout_id;'registry' sensor unavailable after %ds, is hexagonrpcd running?;'registry' sensor unavailable, is hexagonrpcd running?;Sensor service discovery timed out;sensor_service_discovery_timeout;
+final_rpath=absent
+comparison_gate=PASS

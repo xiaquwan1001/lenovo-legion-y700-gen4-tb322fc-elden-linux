@@ -1,0 +1,23 @@
+# source / build (0004b: Debian 0.4.4-2.1 + 0001-0003 + clear-report-id)
+debian dsc sha256: 2cfe354bdf711552ae75f3b9c2d5c5c557a7c636caa452ac9abb86014f9409c3
+debian orig tar sha256: 716d6bd6b34d2d753060c6b54c9a87e34fae75b724c763bf9ef487efa3621587
+debian debian tar sha256: 8c1c4623366a25c62e1fbdcef3242504b56751746feaafb48160feb1eca343c8
+debian/patches applied at unpack: sensor-Remove-trailing-whitespace.patch sensor-Use-g_clear_signal_handler.patch sensor-Give-up-when-server-never-becomes-available.patch 
+elden patch 0001-sensor-fix-use-after-free-on-failed-enable-disable.patch sha256: 8abf049a326b94dbd08caf2b6aa993ca81da34e2e76172e5a855726813f0f679
+elden patch 0002-sensor-propagate-GError-from-open-close-ready.patch sha256: 9de5175fcd1fdc95bfa6168c7568c63172c644682c4e276cc6f8ed66d8eb8eee
+elden patch 0003-common-block-in-main-context-while-waiting.patch sha256: 00655cbc8e2f2a91bf64a655845b00e8b991e65c7156c68e485a1d84434a828c
+elden patch clear-report-id.patch sha256: 78b43c0f86aca39e7a86416df2f888d63163b24423c71e9eb3e7e60fd4c16332
+patch order: debian/patches then 0001 0002 0003 clear-report-id.patch
+cross gcc: aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+meson: 1.10.1  ninja: 1.13.2
+CFLAGS: -O2 -g -fstack-protector-strong -ffile-prefix-map=<src>=/build/libssc-0.4.4
+LDFLAGS: -Wl,-z,relro -Wl,-z,now  (buildtype=plain, prefix=/usr, libdir=lib/aarch64-linux-gnu)
+sysroot base: /opt/elden/arm64-trixie  overlay debs: libqmi-glib5_1.36.0-1_arm64.deb libqmi-glib-dev_1.36.0-1_arm64.deb libqrtr-glib0_1.2.2-1+b2_arm64.deb libqrtr-glib-dev_1.2.2-1+b2_arm64.deb libprotobuf-c1_1.5.1-1_arm64.deb libprotobuf-c-dev_1.5.1-1_arm64.deb libmbim-glib4_1.32.0-1_arm64.deb libmbim-glib-dev_1.32.0-1_arm64.deb libgudev-1.0-0_238-6_arm64.deb libgudev-1.0-dev_238-6_arm64.deb
+
+# artifacts
+build src/libssc.so.2 sha256: 3cc5f47a8fc6f947c9f908759272b392fc096ea06ad35fac2b150f17b5a6ec39
+staged libssc.so.2 pre-strip sha256: 1a442afbe419323f1f5b383d710fef5ef6918e54e8e275321253d771922e98d1
+packaged libssc.so.2 sha256: d3b48294d3250088f395c82652280eb32277bc42896a24d962fccb34f92c69ca  (stripped)
+debian-only control libssc.so.2 sha256: ea19f0e65165d85fce4c33ddb2ed0c269154a28a0af6e5f12e056ff8a72786af
+libssc2 deb sha256: 7eed26185944ed59eea81ee950319de9559021073c4ce71c2b8ee4636f9944ed  size: 36800
+libssc-dev deb sha256: 0f6e68c2c83f95f24c6522a46385128a0fda54613a1e9d23a0c3f6d23688509b  size: 22640

@@ -1,0 +1,8 @@
+CASE arm=base sensor=accelerometer first=0 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:92): GLib-GObject-CRITICAL **: 15:12:07.949: ../../../gobject/gsignal.c:2699: instance '0x7248ded6e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+❌ Test qemu-aarch64 -L /tmp/ssc-ab.SCTuJc1b/armrun -E LD_LIBRARY_PATH=/tmp/ssc-ab.SCTuJc1b/bundle/base -E G_DEBUG=fatal-criticals /tmp/ssc-ab.SCTuJc1b/retry-probe accelerometer accept finished with exit code -5
+JOB_RC=1

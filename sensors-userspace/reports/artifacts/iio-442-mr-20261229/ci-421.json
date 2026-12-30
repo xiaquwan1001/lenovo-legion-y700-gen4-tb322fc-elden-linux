@@ -1,0 +1,98 @@
+{
+  "read_at": "2026-12-29T10:41:30.336614+00:00",
+  "pipelines": [
+    {
+      "id": 1832823,
+      "sha": "2fa11b7f818beb6817822e6ffe7038e7889bb24c",
+      "source": "merge_request_event",
+      "status": "failed",
+      "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1832823",
+      "yaml_errors": null,
+      "jobs": [
+        {
+          "id": 120405005,
+          "name": "build-debian-trixie-libssc",
+          "status": "failed",
+          "failure_reason": "script_failure",
+          "allow_failure": false,
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120405005",
+          "errors": [
+            "2026-12-29T10:40:34.048157Z 01O AssertionError: daemon did not start in 10 seconds",
+            "2026-12-29T10:40:34.048161Z 01O FAILED (failures=1)",
+            "2026-12-29T10:40:34.051497Z 01O Expected Fail:      0   ",
+            "2026-12-29T10:40:34.051497Z 01O Fail:               2   ",
+            "2026-12-29T10:40:34.051498Z 01O Unexpected Pass:    0   ",
+            "2026-12-29T10:40:34.082511Z 01O FAILED: meson-internal__test ",
+            "2026-12-29T10:40:34.082522Z 01O ninja: build stopped: subcommand failed.",
+            "2026-12-29T10:40:34.083319Z 01O Running unit tests on the distribution package failed",
+            "2026-12-29T10:40:35.763344Z 00O ERROR: Job failed: exit code 1"
+          ],
+          "diagnostics": [
+            "2026-12-29T10:40:19.370988Z 01E /usr/bin/bash: line 222: ./ssc-server: No such file or directory",
+            "2026-12-29T10:40:34.009664Z 01O 24/25 Tests.test_ssc_compass                        FAIL           10.74s   exit status 1",
+            "2026-12-29T10:40:34.010082Z 01O ** (iio-sensor-proxy:10498): WARNING **: 10:40:23.850: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.",
+            "2026-12-29T10:40:34.010090Z 01O FAIL: test_ssc_compass (__main__.Tests.test_ssc_compass)",
+            "2026-12-29T10:40:34.010097Z 01O     self.fail('daemon did not start in 10 seconds')",
+            "2026-12-29T10:40:34.010099Z 01O AssertionError: daemon did not start in 10 seconds",
+            "2026-12-29T10:40:34.047582Z 01O 25/25 Tests.test_ssc_light                          FAIL           10.76s   exit status 1",
+            "2026-12-29T10:40:34.048131Z 01O ** (iio-sensor-proxy:10522): WARNING **: 10:40:23.905: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.",
+            "2026-12-29T10:40:34.048142Z 01O FAIL: test_ssc_light (__main__.Tests.test_ssc_light)",
+            "2026-12-29T10:40:34.048155Z 01O     self.fail('daemon did not start in 10 seconds')",
+            "2026-12-29T10:40:34.048157Z 01O AssertionError: daemon did not start in 10 seconds",
+            "2026-12-29T10:40:34.051493Z 01O 24/25 Tests.test_ssc_compass                        FAIL           10.74s   exit status 1",
+            "2026-12-29T10:40:34.051494Z 01O 25/25 Tests.test_ssc_light                          FAIL           10.76s   exit status 1",
+            "2026-12-29T10:40:34.051497Z 01O Expected Fail:      0",
+            "2026-12-29T10:40:34.051497Z 01O Fail:               2"
+          ]
+        },
+        {
+          "id": 120405004,
+          "name": "build-debian-trixie",
+          "status": "success",
+          "failure_reason": null,
+          "allow_failure": false,
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120405004"
+        }
+      ]
+    },
+    {
+      "id": 1832822,
+      "sha": "2fa11b7f818beb6817822e6ffe7038e7889bb24c",
+      "source": "push",
+      "status": "failed",
+      "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1832822",
+      "yaml_errors": null,
+      "jobs": [
+        {
+          "id": 120405003,
+          "name": "build-debian-trixie-libssc",
+          "status": "failed",
+          "failure_reason": "script_failure",
+          "allow_failure": false,
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120405003",
+          "errors": [
+            "2026-12-29T10:39:28.771791Z 01E curl: (22) The requested URL returned error: 404",
+            "2026-12-29T10:39:29.359128Z 00O ERROR: Job failed: exit code 1"
+          ]
+        },
+        {
+          "id": 120405002,
+          "name": "build-debian-trixie",
+          "status": "failed",
+          "failure_reason": "script_failure",
+          "allow_failure": false,
+          "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120405002",
+          "errors": [
+            "2026-12-29T10:39:28.614978Z 01E curl: (22) The requested URL returned error: 404",
+            "2026-12-29T10:39:28.630046Z 00O+Uploading artifacts for failed job",
+            "2026-12-29T10:39:29.674521Z 00O ERROR: Job failed: exit code 1"
+          ],
+          "diagnostics": [
+            "2026-12-29T10:39:28.614978Z 01E curl: (22) The requested URL returned error: 404",
+            "2026-12-29T10:39:28.998447Z 01E /bin/bash: line 175: cd: /builds/xuqianhui/iio-sensor-proxy: No such file or directory"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+iio !415 / base: 535456177409a97d920f6004ff8abff9ea02b71d
+6715cb6c931d1d832a0194aaf9b37803207719ae
+libssc v044: 0cf77b93b55752da34dca2dcecc06fca8665184b
+libssc current: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+Podman Forky image: 8d475ab4666d0e7c6d505d715931f193fb59e81afa21bcd27db23f482f568c63
+9a9203651ba708bab3db515da7fd959c4bf2071adb15a0b926e4239c161c9e3e  b-iio-current/src/iio-sensor-proxy
+668a62294864177d3c958a9b232363419aba533b4b489f7634f4b6e6d295dd8e  b-iio-v044/src/iio-sensor-proxy
+6ccd2030330ef61a81f30872b5a23111f84b62ed38b7b49d0a486ab6280aba46  b-base-current/src/iio-sensor-proxy
+8d6c570aa03e1e7cf14c395844596a0e9b8a73865281f2b5d19bf41d2056c8b6  pkg-current/lib/libssc.so.2
+70c30328a66e67da77fe4533f2d35ae22279d105cd33d64393479624b1b1a815  pkg-v044/lib/libssc.so.2
+DefaultTimeoutStartUSec=1min 30s
+
+Unmodified mock process, ready/empty fixtures (last row rejected)
+2026年 12月 29日 星期二 23:55:48 UTC
+b-iio-v044/src/iio-sensor-proxy registry=ready owner_s=0.021 accel=True light=True retries=0 exhausted=0 timed_out=0
+2026年 12月 29日 星期二 23:55:49 UTC
+b-iio-v044/src/iio-sensor-proxy registry=empty owner_s=198.163 accel=True light=False retries=198 exhausted=2 timed_out=0
+2026年 12月 29日 星期二 23:59:08 UTC
+b-iio-current/src/iio-sensor-proxy registry=ready owner_s=0.021 accel=True light=True retries=0 exhausted=0 timed_out=0
+2026年 12月 29日 星期二 23:59:09 UTC
+b-iio-current/src/iio-sensor-proxy registry=empty owner_s=31.043 accel=True light=False retries=31 exhausted=0 timed_out=1
+(iio-sensor-proxy:24): Qmi-DEBUG: 23:59:40.867: [qrtr://1] error allocating CID: Service not supported
+RuntimeError: unexpected sensors or registry failure count
+❌ Failed to send Protobuf Discovery message to QRTR node
+
+Current mock retry: keep the server running on failed discovery indication, do not modify libssc or daemon
+2026年 12月 30日 星期三 00:00:58 UTC
+b-iio-current/src/iio-sensor-proxy registry=ready owner_s=0.021 accel=True light=True retries=0 exhausted=0 timed_out=0
+2026年 12月 30日 星期三 00:00:59 UTC
+b-iio-current/src/iio-sensor-proxy registry=empty owner_s=60.073 accel=True light=False retries=60 exhausted=0 timed_out=2
+2026年 12月 30日 星期三 00:02:00 UTC
+ERROR libqrtr: sendto(): No such device
+Late discovery indication not delivered; keep mock alive for next client
+
+Second CLI instance, network=none
+/run415/b-base-current/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->5.2 second_found_accel=False
+/run415/b-iio-current/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->12 second_found_accel=True
+/run415/b-base-current/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->5.2 second_found_accel=False
+/run415/b-iio-current/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->12 second_found_accel=True
+/run415/b-base-current/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->5.2 second_found_accel=False
+/run415/b-iio-current/src/iio-sensor-proxy second_exit=0 same_owner=True frequency_hz=5.2->12 second_found_accel=True

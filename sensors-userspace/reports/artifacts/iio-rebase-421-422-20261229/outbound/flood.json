@@ -1,0 +1,21 @@
+{
+  "schema": "upstream-gate/flood/1",
+  "generated_at": "2026-12-29T23:48:43Z",
+  "repo": "hadess/iio-sensor-proxy",
+  "backend": "GitLab events and author MRs",
+  "prs_24h": 2,
+  "prs_7d": 2,
+  "comments_24h": 1,
+  "comments_7d": 4,
+  "my_merged_total": 0,
+  "note_ids": [
+    3881798,
+    3876521,
+    3876321,
+    3876319
+  ],
+  "mr_iids": [
+    422,
+    421
+  ]
+}

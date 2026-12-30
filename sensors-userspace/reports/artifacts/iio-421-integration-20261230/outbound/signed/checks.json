@@ -1,0 +1,52 @@
+{
+ "checked": "2026-12-30T00:38:11Z",
+ "remote_head": "1db55653c105a186bc34a1e9eab96783f527811d",
+ "fork_head": "1db55653c105a186bc34a1e9eab96783f527811d",
+ "master": "6715cb6c931d1d832a0194aaf9b37803207719ae",
+ "draft": true,
+ "notes": [
+  3882614,
+  3882174,
+  3881798
+ ],
+ "mr422": "closed",
+ "latest_issues": [
+  442,
+  378,
+  441,
+  432,
+  435
+ ],
+ "comments_24h": [
+  {
+   "id": 3882614,
+   "created_at": "2026-12-29T23:52:28.601Z"
+  },
+  {
+   "id": 3882610,
+   "created_at": "2026-12-29T23:51:46.533Z"
+  },
+  {
+   "id": 3881798,
+   "created_at": "2026-12-29T12:12:09.706Z"
+  }
+ ],
+ "local_commit": "c688766e3ed739d242fc04e7abc1ae3a633a612f",
+ "local_parent": "1db55653c105a186bc34a1e9eab96783f527811d",
+ "local_tree": "92317c8fa56e233e76c82111bab31dbf75fae70e",
+ "local_unsigned": "39fe90be4e4a1826c3e4df81bb24bf3fc600fcea",
+ "same_tree_as_test": true,
+ "same_diff_as_archive": true,
+ "only_message_delta": "One existing Signed-off-by, author and committer match. User confirmed personal signing.",
+ "approval": "User approved the separate SSC issue as shown. No SSC MR, !422 stays closed.",
+ "hashes_and_style": [
+  "subject: tests: cover Release before the first reading",
+  "长度: 正文 6 行(不含 2 行 trailer) / 最长行 72 列 / 2 段",
+  "OK",
+  "VERDICT: GREEN",
+  "f89c0addda91e05921d73568d360f803c611c6e41196d28d6a71713493c9b8e9  sensors-userspace/drafts/iio-421-integration-20261230/ssc-issue.md",
+  "2290e261cfd6140c177cfc1f2fc6720e19b189d42b888aca0c083e38fd4dee08  sensors-userspace/drafts/iio-421-integration-20261230/ssc-issue-title.txt",
+  "d1106b1b65b9769c645ea70e182c00c42bc276fb259c1287dbd0dabf36d644d8  sensors-userspace/drafts/iio-421-integration-20261230/commit-421.txt",
+  "d7a2409a2c18385f205d6c6f2bc9e7af87b753643b78ab4560f1c0608068fd04  sensors-userspace/patches/iio-421-integration-20261230/0001-tests-release-before-first-reading.patch"
+ ]
+}

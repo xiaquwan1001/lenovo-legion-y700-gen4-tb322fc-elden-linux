@@ -1,0 +1,63 @@
+12月 27 14:18:43 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:10:12 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:10:12 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:10:33 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:10:33 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (5230347032368999062 3046173514946712695)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (11591090518199008144 16650227176490521676)
+12月 28 17:10:34 elden iio-sensor-proxy[2571009]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:11:22 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:11:22 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Claim from ':1.2921' for accelerometer device arrived before discovery finished, deferring
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946712695)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (11591090518199008144 16650227176490521676)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Turning deferred claim from ':1.2921' for accelerometer device into a real claim
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Enabling sensor (7037810611998542250 6360260105974108950) in 'continuous' mode
+12月 28 17:11:23 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:11:23 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:38 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+12月 28 17:11:38 elden iio-sensor-proxy[2572441]: Enabling sensor (7037810611998542250 6360260105974108950) in 'continuous' mode
+12月 28 17:11:38 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:11:38 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:39 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+12月 28 17:11:39 elden iio-sensor-proxy[2572441]: Enabling sensor (7037810611998542250 6360260105974108950) in 'continuous' mode
+12月 28 17:11:39 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:11:39 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:40 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+12月 28 17:11:40 elden iio-sensor-proxy[2572441]: Enabling sensor (7037810611998542250 6360260105974108950) in 'continuous' mode
+12月 28 17:11:40 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:11:40 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Enabling sensor (7037810611998542250 6360260105974108950) in 'continuous' mode
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Emitted light changed: from 0.000000 to 1008.000000 (first reading)
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:12:25 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:12:25 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:12:57 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:12:57 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:12:58 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:12:58 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:13:03 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:13:03 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.

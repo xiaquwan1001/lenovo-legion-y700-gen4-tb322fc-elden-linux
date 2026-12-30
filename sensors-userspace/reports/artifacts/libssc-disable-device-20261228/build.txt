@@ -1,0 +1,8 @@
+base tree=fdda1e9e8599a72e7f38442d02272a917f29a1aa
+Run-time dependency glib-2.0 found: YES 2.84.4
+Run-time dependency qmi-glib found: YES 1.36.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+fixed tree=c95ed9c3fc04b5db09d7eff7e83d4682cd16b9c5
+Run-time dependency glib-2.0 found: YES 2.84.4
+Run-time dependency qmi-glib found: YES 1.36.0
+Run-time dependency libprotobuf-c found: YES 1.5.1

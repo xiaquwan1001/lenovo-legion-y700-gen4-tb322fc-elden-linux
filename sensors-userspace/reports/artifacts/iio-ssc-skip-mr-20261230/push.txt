@@ -1,0 +1,6 @@
+remote: 
+remote: To create a merge request for ssc-skip-counting, visit:        
+remote:   https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/merge_requests/new?merge_request%5Bsource_branch%5D=ssc-skip-counting        
+remote: 
+To https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy.git
+ * [new branch]      HEAD -> ssc-skip-counting

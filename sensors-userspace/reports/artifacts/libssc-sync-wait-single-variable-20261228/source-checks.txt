@@ -1,0 +1,4 @@
+61d3f4676e2bc88f2b1465bba8c411abd96d6764  upstream main commit
+00655cbc8e2f2a91bf64a655845b00e8b991e65c7156c68e485a1d84434a828c  kernel/sensors/patches/libssc-20261221/0003-common-block-in-main-context-while-waiting.patch
+4fd1abab772c55c443649c49e412b786233d5ea4cc72bfd429fb0401e335e350  sensors-userspace/scripts/libssc2-deb-20261228/sync-wait-ab.sh
+314cc84c528b5f025ec08ca161dfc7d66dbe174b47fa51efcbee18df5ed207c0  sensors-userspace/scripts/libssc2-deb-20261228/sync-wait-probe.c

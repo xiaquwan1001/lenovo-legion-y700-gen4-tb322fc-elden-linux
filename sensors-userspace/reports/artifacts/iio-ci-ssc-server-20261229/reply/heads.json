@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-29T12:12:33Z",
+  "mrs": [
+    {
+      "state": "opened",
+      "draft": true,
+      "iid": 421,
+      "sha": "2fa11b7f818beb6817822e6ffe7038e7889bb24c",
+      "user_notes_count": 1,
+      "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/421"
+    },
+    {
+      "state": "opened",
+      "draft": false,
+      "iid": 415,
+      "sha": "a0d7a3568140ec418c89de2ea01090d114b8edd6",
+      "user_notes_count": 21,
+      "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/415"
+    }
+  ]
+}

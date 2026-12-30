@@ -1,0 +1,191 @@
+2026-12-29 UTC | Podman / amd64 / Debian Forky / Meson 1.12.1 / Python 3.14.11
+base=master; rebased=master + !421; wrapper=master + !422 foreground semantics (negative control)
+none/host=--network; plain/ssc=build-debian-forky[-libssc]. Log lines numbered from 1.
+
+[base-host-ssc.log] exit=0
+5: 6715cb6c931d1d832a0194aaf9b37803207719ae
+6: 3aa586a999247f5aca1bb05165243bf4cfdbc526
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+254: + ./libssc/_build/mocking/ssc_server/ssc-server
+384: + meson dist -C _build
+503:  3/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.20s
+504:  4/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.24s
+513: ℹ️  Starting QRTR server (service 400)
+546: 12/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.50s
+551: 17/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.61s
+570: Ok:                26
+571: Fail:              0
+583: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+585: + meson test --verbose -C _build
+691: 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.29s
+699: Ran 1 test in 0.009s
+701: OK (skipped=1)
+704: 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.28s
+712: Ran 1 test in 0.009s
+714: OK (skipped=1)
+936: 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.51s
+949: Ran 1 test in 0.276s
+951: OK
+994: 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.66s
+1017: Ran 1 test in 0.379s
+1019: OK
+1711: Ok:                26
+1712: Fail:              0
+
+[base-none-plain.log] exit=0
+5: 6715cb6c931d1d832a0194aaf9b37803207719ae
+6: 3aa586a999247f5aca1bb05165243bf4cfdbc526
+136: + meson dist -C _build
+273: Ok:                22
+274: Fail:              0
+286: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+288: + meson test --verbose -C _build
+1247: Ok:                22
+1248: Fail:              0
+
+[base-none-ssc.log] exit=0
+5: 6715cb6c931d1d832a0194aaf9b37803207719ae
+6: 3aa586a999247f5aca1bb05165243bf4cfdbc526
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+254: + ./libssc/_build/mocking/ssc_server/ssc-server
+255: ❌ QIPCRTR protocol not supported by the kernel, check modules
+385: + meson dist -C _build
+504:  3/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.27s
+505:  4/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.28s
+506:  5/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.31s
+507:  6/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.30s
+529: Ok:                26
+530: Fail:              0
+542: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+544: + meson test --verbose -C _build
+650: 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.26s
+655: Ran 0 tests in 0.000s
+657: OK (skipped=1)
+660: 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.27s
+665: Ran 0 tests in 0.000s
+667: OK (skipped=1)
+670: 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.27s
+675: Ran 0 tests in 0.000s
+677: OK (skipped=1)
+680: 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.30s
+685: Ran 0 tests in 0.000s
+687: OK (skipped=1)
+1519: Ok:                26
+1520: Fail:              0
+
+[rebased-host-ssc.log] exit=0
+5: 1db55653c105a186bc34a1e9eab96783f527811d
+6: 4088824ede3dd0989eec99575348c1ce9bfb0eff
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+254: + ./libssc/_build/mocking/ssc_server/ssc-server
+384: + meson dist -C _build
+503:  3/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.27s
+504:  4/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.31s
+514: ℹ️  Starting QRTR server (service 400)
+548: 15/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.56s
+550: 17/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.64s
+569: Ok:                26
+570: Fail:              0
+582: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+584: + meson test --verbose -C _build
+690: 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.26s
+698: Ran 1 test in 0.006s
+700: OK (skipped=1)
+703: 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.26s
+711: Ran 1 test in 0.007s
+713: OK (skipped=1)
+932: 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.51s
+945: Ran 1 test in 0.271s
+947: OK
+990: 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.58s
+1013: Ran 1 test in 0.383s
+1015: OK
+1667: Ok:                26
+1668: Fail:              0
+
+[rebased-none-plain.log] exit=0
+5: 1db55653c105a186bc34a1e9eab96783f527811d
+6: 4088824ede3dd0989eec99575348c1ce9bfb0eff
+136: + meson dist -C _build
+273: Ok:                22
+274: Fail:              0
+286: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+288: + meson test --verbose -C _build
+1275: Ok:                22
+1276: Fail:              0
+
+[rebased-none-ssc.log] exit=0
+5: 1db55653c105a186bc34a1e9eab96783f527811d
+6: 4088824ede3dd0989eec99575348c1ce9bfb0eff
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+254: + ./libssc/_build/mocking/ssc_server/ssc-server
+255: ❌ QIPCRTR protocol not supported by the kernel, check modules
+385: + meson dist -C _build
+504:  3/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.21s
+505:  4/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.23s
+506:  5/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.24s
+507:  6/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.27s
+529: Ok:                26
+530: Fail:              0
+542: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+544: + meson test --verbose -C _build
+650: 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.19s
+655: Ran 0 tests in 0.000s
+657: OK (skipped=1)
+660: 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.20s
+665: Ran 0 tests in 0.000s
+667: OK (skipped=1)
+670: 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.23s
+675: Ran 0 tests in 0.000s
+677: OK (skipped=1)
+680: 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.24s
+685: Ran 0 tests in 0.000s
+687: OK (skipped=1)
+1535: Ok:                26
+1536: Fail:              0
+
+[wrapper-host-ssc.log] exit=0
+5: 23e613663bdcc5154a47e5b14e09e09adeca4a6f
+6: c2975b90ba9d90e8f1e694539f2615419fc06e46
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+383: + /usr/local/libexec/installed-tests/libssc/ssc-server meson dist -C _build && meson test --verbose -C _build
+387: ℹ️  Starting QRTR server (service 400)
+506:  3/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.24s
+507:  4/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.25s
+544:  9/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.45s
+552: 17/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.58s
+571: Ok:                26
+572: Fail:              0
+584: Distribution package /builds/group/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+691: 26/26 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.20s
+699: Ran 1 test in 0.007s
+701: OK (skipped=1)
+704: 23/26 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.28s
+712: Ran 1 test in 0.008s
+714: OK (skipped=1)
+930: 24/26 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.51s
+943: Ran 1 test in 0.281s
+945: OK
+988: 25/26 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.57s
+1011: Ran 1 test in 0.385s
+1013: OK
+1629: Ok:                26
+1630: Fail:              0
+1634: ℹ️  Shutting down QRTR server (service 400)
+
+[wrapper-none-ssc.log] exit=77
+5: 23e613663bdcc5154a47e5b14e09e09adeca4a6f
+6: c2975b90ba9d90e8f1e694539f2615419fc06e46
+11: cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+383: + /usr/local/libexec/installed-tests/libssc/ssc-server meson dist -C _build && meson test --verbose -C _build
+384: ❌ QIPCRTR protocol not supported by the kernel, check modules
+
+[cmp and direct invocation with argument "echo entered", --network=none]
+cbc717593c6f7b8c3c1c8cf7530803e750ed3e65
+0ebc160efebef82355a2bf52b62124b110548159a7bd57b81369ebc85a18f4b1  ./libssc/_build/mocking/ssc_server/ssc-server
+0ebc160efebef82355a2bf52b62124b110548159a7bd57b81369ebc85a18f4b1  /usr/local/libexec/installed-tests/libssc/ssc-server
+byte-identical
+❌ QIPCRTR protocol not supported by the kernel, check modules
+./libssc/_build/mocking/ssc_server/ssc-server rc=77
+❌ QIPCRTR protocol not supported by the kernel, check modules
+/usr/local/libexec/installed-tests/libssc/ssc-server rc=77

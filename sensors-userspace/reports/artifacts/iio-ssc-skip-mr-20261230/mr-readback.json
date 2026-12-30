@@ -1,0 +1,15 @@
+{
+ "iid": 424,
+ "title": "tests: report skipped SSC tests as SKIP in Meson",
+ "state": "opened",
+ "draft": false,
+ "source_branch": "ssc-skip-counting",
+ "target_branch": "master",
+ "source_project_id": 29553,
+ "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/424",
+ "sha": "cd923d1aac3d181f9100985ea6f7c659e9355c51",
+ "description_match": true,
+ "title_match": true,
+ "author": "xuqianhui",
+ "created_at": "2026-12-30T08:46:14.612Z"
+}

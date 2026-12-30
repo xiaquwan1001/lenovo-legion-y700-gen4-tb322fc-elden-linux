@@ -1,0 +1,15 @@
+[fixture] simulated=true kind=synthetic_proximity note=log truncated right after Enabling; no control response, no end marker, no error
+** INFO: 12:00:04.100: libssc 0.4.4 starting
+** (ssccli:4205): DEBUG: 12:00:04.101: QRTR node discovered for SSC service
+** (ssccli:4205): DEBUG: 12:00:04.102: QMI device at 'qrtr://5/' ready
+** (ssccli:4205): DEBUG: 12:00:04.103: Checking sensor service availability
+** (ssccli:4205): DEBUG: 12:00:04.104: 'registry' sensor available, discovering sensor now
+** (ssccli:4205): DEBUG: 12:00:04.104: Discovering sensor UID for data type 'proximity'
+** (ssccli:4205): DEBUG: 12:00:04.104: Sensor discovery request sent
+** (ssccli:4205): DEBUG: 12:00:04.105: Discovered 'proximity' sensor (7000000000000000001 6000000000000000001)
+** (ssccli:4205): DEBUG: 12:00:04.105: Attributes populated for 'proximity' sensor (7000000000000000001 6000000000000000001)
+** (ssccli:4205): DEBUG: 12:00:04.105:   data-type: proximity
+** (ssccli:4205): DEBUG: 12:00:04.105:   stream-type: on-change
+** (ssccli:4205): DEBUG: 12:00:04.105:   sample-rate: 5.000000 Hz
+** (ssccli:4205): DEBUG: 12:00:04.105:   available: yes
+** INFO: 12:00:04.105: Enabling sensor (7000000000000000001 6000000000000000001) in 'on-change' mode

@@ -1,6 +1,10 @@
 # iio-sensor-proxy（`hadess/iio-sensor-proxy`）
 
-## 现状（2026-12-21 只读现查）
+## 2026-12-30 复核
+
+[!415 的新评审与主机对照](../../reports/iio-415-20261230.md)：Guido rebase 后 diff 不变，CI 转绿，3 条新评论。保留不投重复补丁的决定。
+
+## 历史快照（2026-12-21）
 
 - 上游：<https://gitlab.freedesktop.org/hadess/iio-sensor-proxy>（project id `5287`，默认分支 `master`）。
 - `master` HEAD：`ca0d5b08bd64`（2026-10-18，CI 更新）。
@@ -41,5 +45,5 @@
 
 ## 待办
 
-- [ ] 等 #441 线程/维护者方向；`!415` 状态变化时复核。
+- [ ] 继续跟踪 [!415](https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/415) 的启动超时与第二实例讨论。
 - [ ] 用户裁定：`v2/0001` 是否单独投（建议：若要投，先在 iio 开 MR，说明触发条件来自 libssc 0.4.4 丢 GError，上游 master 亦未防；不要混入 ALS 策略）。

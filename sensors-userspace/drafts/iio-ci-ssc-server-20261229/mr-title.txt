@@ -1,0 +1,1 @@
+Draft: CI: run the libssc tests with the installed ssc-server

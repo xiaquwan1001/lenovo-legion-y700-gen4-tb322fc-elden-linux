@@ -1,0 +1,47 @@
+# ABBA, 3 s process deadline, selected raw log lines.
+
+# window.log sha256=93f2801aa1fd8ae5d7d18dcd52eaa8f8d391d517f78d77b2ae79580c42bac546
+9: put: /tmp/ssc-ppoll.FqWr0WML/ppoll-ab.sh sha=b2cdbc5e98f0aa046a429020c5c3ccd091c3bd2e731f3e41ffd33215683594b9 size=2563
+13: /root/libssc2-pathb-backup-20261228/libssc.so.2.orig: 成功
+14: /usr/lib/aarch64-linux-gnu/libssc.so.2: 成功
+15: iio_pid_before=2970851 relay_pid_before=1050 boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+16: resident_client=2994992 parent=1050
+17: resident_client=2994995 parent=1050
+18: resident_client=2994996 parent=1050
+19: resident_client=2994997 parent=1050
+20: resident_client=2995009 parent=1050
+21: === arm=stock utc=2026-12-28T14:03:26Z
+22: 	libssc.so.2 => /tmp/ssc-ppoll.FqWr0WML/stock/libssc.so.2 (0x0000ffe278f00000)
+23: cli_rc=124 lines=0
+28: ppoll_calls=94028
+29: === arm=pathb utc=2026-12-28T14:03:30Z
+30: 	libssc.so.2 => /tmp/ssc-ppoll.FqWr0WML/pathb/libssc.so.2 (0x0000ffbe84270000)
+31: cli_rc=124 lines=0
+36: ppoll_calls=157
+37: === arm=pathb utc=2026-12-28T14:03:34Z
+38: 	libssc.so.2 => /tmp/ssc-ppoll.FqWr0WML/pathb/libssc.so.2 (0x0000ffe6bc400000)
+39: cli_rc=124 lines=0
+44: ppoll_calls=155
+45: === arm=stock utc=2026-12-28T14:03:38Z
+46: 	libssc.so.2 => /tmp/ssc-ppoll.FqWr0WML/stock/libssc.so.2 (0x0000ff497c8e0000)
+47: cli_rc=124 lines=0
+52: ppoll_calls=93024
+53: ActiveState=active
+54: MainPID=2970851
+55: NRestarts=0
+57: ActiveState=active
+58: MainPID=1050
+59: NRestarts=0
+60: client_clean=yes resident_clients_unchanged=5
+62: tmp_clean=yes
+79: screen_teardown=PASS
+81: fixture_clean=yes
+82: ActiveState=active
+83: MainPID=2970851
+84: NRestarts=0
+86: ActiveState=active
+87: MainPID=1050
+88: NRestarts=0
+89: boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+95: finish_rc=0
+stock_mean=93526.0 pathb_mean=156.0 ratio=599.53 decrease_pct=99.833

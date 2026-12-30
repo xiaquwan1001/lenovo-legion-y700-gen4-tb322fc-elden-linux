@@ -1,0 +1,8 @@
+018f4e9f32bfae8238915f8ec859c048fb70eae7d631af77d3af5cd838dccc44  sensors-userspace/patches/libssc-disable-main-20261228/0001-client-report-nonzero-SSC-status-on-disable.patch
+7e95d637b9304cae36b43b37c168f25c58750324413000443984b6aac795c79e  sensors-userspace/patches/libssc-disable-main-20261228/0002-mocking-test-the-SSC-response-to-disable-requests.patch
+8094e9f7a08e5ebb015a9318e550ce71bb55c1c0b9eea07525703da36926a603  sensors-userspace/scripts/libssc-disable-main-20261228/arm.sh
+026d6c25661c2a9514ba7708da38ea0ded3f7a846eda0d8513243141f7c76edb  sensors-userspace/scripts/libssc-disable-main-20261228/init.sh
+bc2a5016aa2cc45085d2288b9956e757bdeb9a22baa1de17493ce46d89f3879c  sensors-userspace/scripts/libssc-disable-main-20261228/native.sh
+18ac2ef1dbf296c84a938b93f3b6c969c30832bce6a66402f051086d64bfd0f5  sensors-userspace/scripts/libssc-disable-main-20261228/replay.sh
+98e6edf9ac61119190b2c8e3f9c98834fb589fc7175e837446ca67b2c27229f4  sensors-userspace/reports/artifacts/libssc-disable-main-20261228/verification.txt
+060271f77fb298246df03ea20d7ece03c81b651ed4df1c185548821c3eed99bf  sensors-userspace/reports/artifacts/libssc-disable-main-20261228/replay.txt

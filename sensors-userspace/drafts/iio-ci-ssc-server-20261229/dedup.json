@@ -1,0 +1,2187 @@
+{
+  "schema": "upstream-gate/dedup/1",
+  "generated_at": "2026-12-29T12:20:39Z",
+  "forge": "gitlab",
+  "repo": "hadess/iio-sensor-proxy",
+  "backend": "GitLab API v4 incl. all open/new/updated diffs; unchanged closed/merged file lists reused from 2026-12-29T07:52:53Z iio-442-mr-20261229/dedup.json",
+  "keywords": [
+    "ssc-server",
+    "ssc_server",
+    "mocking server",
+    "SSC mock",
+    "installed-tests",
+    "libssc CI",
+    "CI: add libssc",
+    "test_ssc_",
+    "QRTR bus",
+    "AF_QIPCRTR",
+    "QRTR server",
+    "ssc-support",
+    "build-debian-trixie-libssc",
+    "libssc tests",
+    "ci: fix",
+    "fix ci",
+    "ci failure",
+    "pipeline fail"
+  ],
+  "state": "all",
+  "all_time": true,
+  "scope": [
+    "issues",
+    "pulls",
+    "branches"
+  ],
+  "issues_scanned": 379,
+  "pulls_scanned": 185,
+  "branches_scanned": true,
+  "branch_count": 8,
+  "files_fetched": true,
+  "pulls": [
+    {
+      "number": 2,
+      "state": "closed",
+      "head_ref": "github/fork/immanetize/master",
+      "files": [
+        "iio-sensor-proxy.service"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 13,
+      "state": "closed",
+      "head_ref": "github/fork/elad661/master",
+      "files": [
+        "src/Makefile.am",
+        "src/drivers.h",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-light.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 14,
+      "state": "merged",
+      "head_ref": "github/fork/elad661/update-readme",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 15,
+      "state": "closed",
+      "head_ref": "github/fork/elad661/compass",
+      "files": [
+        "src/Makefile.am",
+        "src/drivers.h",
+        "src/drv-iio-buffer-compass.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 24,
+      "state": "closed",
+      "head_ref": "github/fork/crrodriguez/master",
+      "files": [
+        "data/40-iio-sensor-proxy.rules"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 27,
+      "state": "merged",
+      "head_ref": "github/fork/mvaello/patch-2",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 35,
+      "state": "closed",
+      "head_ref": "github/fork/volkov0aa/fix-light-intensity-units",
+      "files": [
+        "src/drv-iio-buffer-light.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 38,
+      "state": "closed",
+      "head_ref": "github/fork/soda0289/fix_compass_detection",
+      "files": [
+        "src/drv-iio-buffer-compass.c",
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 47,
+      "state": "closed",
+      "head_ref": "github/fork/cheako/bufferutilsgfree",
+      "files": [
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 48,
+      "state": "closed",
+      "head_ref": "github/fork/cheako/processtwobyteschannels",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 49,
+      "state": "closed",
+      "head_ref": "github/fork/cheako/endianess",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 50,
+      "state": "merged",
+      "head_ref": "github/fork/djdeath/master",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 59,
+      "state": "closed",
+      "head_ref": "github/fork/sassmann/i2c-SMO850000",
+      "files": [
+        "src/drv-iio-poll-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 60,
+      "state": "merged",
+      "head_ref": "github/fork/vinilox/master",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 61,
+      "state": "closed",
+      "head_ref": "github/fork/AOSC-Dev/master",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 67,
+      "state": "merged",
+      "head_ref": "github/fork/bricewge/patch-1",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 86,
+      "state": "merged",
+      "head_ref": "github/fork/bgaff/master",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 87,
+      "state": "closed",
+      "head_ref": "github/fork/andreacampanella/master",
+      "files": [
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 94,
+      "state": "closed",
+      "head_ref": "github/fork/jjardon/jjardon/autotools",
+      "files": [
+        "autogen.sh",
+        "configure.ac",
+        "src/drv-iio-buffer-compass.c",
+        "src/fake-input-accelerometer.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 96,
+      "state": "merged",
+      "head_ref": "github/fork/Tofee/master",
+      "files": [
+        "README.md",
+        "src/drv-iio-poll-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 99,
+      "state": "closed",
+      "head_ref": "github/fork/spandruvada/master",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 103,
+      "state": "merged",
+      "head_ref": "github/fork/dos1/patch-2",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 111,
+      "state": "closed",
+      "head_ref": "github/fork/phomes/quirk_lis3lv02d",
+      "files": [
+        "src/drv-input-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 114,
+      "state": "closed",
+      "head_ref": "github/fork/spandruvada/master",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 128,
+      "state": "closed",
+      "head_ref": "github/fork/yingted/hp-pavilion-x360",
+      "files": [
+        "data/80-iio-sensor-proxy.rules"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 137,
+      "state": "closed",
+      "head_ref": "github/fork/M0Rf30/master",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 138,
+      "state": "merged",
+      "head_ref": "github/fork/M0Rf30/master",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 144,
+      "state": "closed",
+      "head_ref": "github/fork/smcv/destination",
+      "files": [
+        "data/net.hadess.SensorProxy.conf"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 148,
+      "state": "closed",
+      "head_ref": "github/fork/jjjb03/patch-1",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 162,
+      "state": "closed",
+      "head_ref": "github/fork/jwrdegoede/master",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 185,
+      "state": "merged",
+      "head_ref": "github/fork/fcrozat/master",
+      "files": [
+        ".gitignore",
+        "configure.ac",
+        "data/Makefile.am",
+        "data/net.hadess.SensorProxy.conf",
+        "data/net.hadess.SensorProxy.conf.in"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 193,
+      "state": "closed",
+      "head_ref": "github/fork/janbrummer/master",
+      "files": [
+        "src/drivers.h",
+        "src/drv-iio-buffer-accel.c",
+        "src/iio-sensor-proxy.c",
+        "src/monitor-sensor.c",
+        "src/net.hadess.SensorProxy.xml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 206,
+      "state": "merged",
+      "head_ref": "github/fork/Gottox/patch-1",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 207,
+      "state": "closed",
+      "head_ref": "github/fork/mybrainsshit/patch-1",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 217,
+      "state": "merged",
+      "head_ref": "github/fork/RussianNeuroMancer/patch-1",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 222,
+      "state": "merged",
+      "head_ref": "github/fork/jwrdegoede/master",
+      "files": [
+        "src/drv-fake-compass.c",
+        "src/drv-fake-light.c",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 234,
+      "state": "merged",
+      "head_ref": "github/fork/aymanbagabas/master",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 239,
+      "state": "merged",
+      "head_ref": "wip/hadess/always-set-scale",
+      "files": [
+        "src/drv-iio-buffer-light.c",
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 242,
+      "state": "closed",
+      "head_ref": "github/fork/Decatf/systemd-build-flag",
+      "files": [
+        "configure.ac"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 243,
+      "state": "merged",
+      "head_ref": "github/fork/victortoso/playing-with-iio",
+      "files": [
+        "src/monitor-sensor.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 246,
+      "state": "closed",
+      "head_ref": "github/fork/starnight/I245",
+      "files": [
+        "src/drv-iio-poll-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 255,
+      "state": "merged",
+      "head_ref": "github/fork/dsd/master",
+      "files": [
+        "src/accel-mount-matrix.c",
+        "src/accel-mount-matrix.h",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-input-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 260,
+      "state": "closed",
+      "head_ref": "github/fork/Icenowy/in_accel_mount_matrix",
+      "files": [
+        "src/accel-mount-matrix.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 262,
+      "state": "merged",
+      "head_ref": "github/fork/ljmf00/accel-location-patch",
+      "files": [
+        "src/Makefile.am",
+        "src/accel-location.c",
+        "src/accel-location.h",
+        "src/drivers.h",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-input-accel.c",
+        "src/test-accel-location.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 263,
+      "state": "closed",
+      "head_ref": "github/fork/ljmf00/tested-on-teclast-f6-pro",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 269,
+      "state": "merged",
+      "head_ref": "wip/hadess/iio-cleanups",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 271,
+      "state": "closed",
+      "head_ref": "github/fork/bdutro/master",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 272,
+      "state": "merged",
+      "head_ref": "wip/hadess/fix-mask-calculation",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 278,
+      "state": "closed",
+      "head_ref": "github/fork/chrometux/master",
+      "files": [
+        "src/accel-location.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 279,
+      "state": "closed",
+      "head_ref": "github/fork/FooBarrior/master",
+      "files": [
+        "src/orientation.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 282,
+      "state": "merged",
+      "head_ref": "wip/hadess/add-tests",
+      "files": [
+        "Makefile.decl",
+        "src/Makefile.am",
+        "src/test-orientation.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 283,
+      "state": "merged",
+      "head_ref": "wip/hadess/orientation-threshold",
+      "files": [
+        "src/orientation.c",
+        "src/test-orientation-gtk.c",
+        "src/test-orientation.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 284,
+      "state": "merged",
+      "head_ref": "github/fork/danielstuart14/tohadess",
+      "files": [
+        "src/Makefile.am",
+        "src/accel-attributes.c",
+        "src/accel-attributes.h",
+        "src/accel-location.c",
+        "src/accel-location.h",
+        "src/drivers.h",
+        "src/drv-iio-poll-accel.c",
+        "src/test-accel-location.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 291,
+      "state": "closed",
+      "head_ref": "github/fork/agx/proximity",
+      "files": [
+        "README.md",
+        "data/80-iio-sensor-proxy.rules",
+        "data/net.hadess.SensorProxy.conf.in",
+        "src/Makefile.am",
+        "src/drivers.h",
+        "src/drv-iio-poll-proximity.c",
+        "src/iio-sensor-proxy.c",
+        "src/monitor-sensor.c",
+        "src/net.hadess.SensorProxy.xml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 292,
+      "state": "merged",
+      "head_ref": "github/fork/agx/ambient-raw",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drv-iio-poll-light.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 293,
+      "state": "merged",
+      "head_ref": "github/fork/agx/fortify-source-2",
+      "files": [
+        ".gitlab-ci.yml",
+        "src/fake-input-accelerometer.c",
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 295,
+      "state": "merged",
+      "head_ref": "wip/hadess/illuminance0",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drv-iio-poll-light.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 296,
+      "state": "merged",
+      "head_ref": "wip/hadess/add-ci",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 297,
+      "state": "merged",
+      "head_ref": "wip/hadess/add-ci",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 298,
+      "state": "merged",
+      "head_ref": "proximity",
+      "files": [
+        "README.md",
+        "configure.ac",
+        "data/80-iio-sensor-proxy.rules",
+        "src/Makefile.am",
+        "src/drivers.h",
+        "src/drv-iio-poll-proximity.c",
+        "src/iio-sensor-proxy.c",
+        "src/monitor-sensor.c",
+        "src/net.hadess.SensorProxy.xml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 299,
+      "state": "merged",
+      "head_ref": "iio-mount-matrix",
+      "files": [
+        "src/accel-mount-matrix.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 300,
+      "state": "merged",
+      "head_ref": "multi-channel",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/Makefile.am",
+        "src/drivers.c",
+        "src/drivers.h",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/drv-iio-poll-proximity.c",
+        "src/drv-input-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 301,
+      "state": "merged",
+      "head_ref": "wip/hadess/enable-gpgcheck",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 302,
+      "state": "merged",
+      "head_ref": "gerror",
+      "files": [
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-poll-light.c",
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 303,
+      "state": "merged",
+      "head_ref": "wip/hadess/add-dt-notes",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 304,
+      "state": "merged",
+      "head_ref": "wip/hadess/3.0",
+      "files": [
+        "NEWS",
+        "configure.ac",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 305,
+      "state": "merged",
+      "head_ref": "near-level",
+      "files": [
+        "src/drv-iio-poll-proximity.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 306,
+      "state": "merged",
+      "head_ref": "wip/hadess/per-axis-scale",
+      "files": [
+        "src/Makefile.am",
+        "src/accel-attributes.c",
+        "src/accel-attributes.h",
+        "src/accel-scale.c",
+        "src/accel-scale.h",
+        "src/drivers.h",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-input-accel.c",
+        "src/iio-sensor-proxy.c",
+        "src/orientation.c",
+        "src/orientation.h",
+        "src/test-orientation-gtk.c",
+        "src/test-orientation.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 307,
+      "state": "closed",
+      "head_ref": "wip/hadess/features",
+      "files": [
+        "src/drv-input-accel.c",
+        "src/orientation.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 308,
+      "state": "merged",
+      "head_ref": "wip/hadess/meson",
+      "files": [
+        ".gitlab-ci.yml",
+        "COPYING",
+        "ChangeLog",
+        "Makefile.am",
+        "Makefile.decl",
+        "README",
+        "autogen.sh",
+        "configure.ac",
+        "data/Makefile.am",
+        "data/meson.build",
+        "docs/Makefile.am",
+        "docs/meson.build",
+        "meson.build",
+        "meson_options.txt",
+        "src/Makefile.am",
+        "src/fake-input-accelerometer.c",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 309,
+      "state": "merged",
+      "head_ref": "wip/hadess/more-meson",
+      "files": [
+        "README.md",
+        "data/iio-sensor-proxy.service.in",
+        "data/meson.build",
+        "meson.build",
+        "src/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 310,
+      "state": "merged",
+      "head_ref": "wip/hadess/mount-matrix-doc",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 311,
+      "state": "merged",
+      "head_ref": "wip/hadess/remove-authors",
+      "files": [
+        "AUTHORS"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 312,
+      "state": "merged",
+      "head_ref": "wip/hadess/update-license",
+      "files": [
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 313,
+      "state": "merged",
+      "head_ref": "wip/hadess/update-binary-path",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 314,
+      "state": "merged",
+      "head_ref": "wip/hadess/better-list-in-docs",
+      "files": [
+        "src/net.hadess.SensorProxy.xml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 315,
+      "state": "merged",
+      "head_ref": "wip/hadess/libexecdir-abs-path",
+      "files": [
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 316,
+      "state": "closed",
+      "head_ref": "uncalibrated_compass",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drivers.h",
+        "src/drv-iio-poll-compass-uncalibrated.c",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 317,
+      "state": "merged",
+      "head_ref": "wip/hadess/add-editorconfig",
+      "files": [
+        ".editorconfig"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 318,
+      "state": "merged",
+      "head_ref": "wip/hadess/new-gudev-api",
+      "files": [
+        "meson.build",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-proximity.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 319,
+      "state": "merged",
+      "head_ref": "master",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drv-iio-poll-light.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 320,
+      "state": "merged",
+      "head_ref": "wip/hadess/allow-replacement",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 321,
+      "state": "merged",
+      "head_ref": "wip/hadess/remove-unused-types",
+      "files": [
+        "src/drivers.h",
+        "src/drv-fake-compass.c",
+        "src/drv-fake-light.c",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/drv-iio-poll-proximity.c",
+        "src/drv-input-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 322,
+      "state": "merged",
+      "head_ref": "wip/hadess/test-suite",
+      "files": [
+        ".gitlab-ci.yml",
+        "meson.build",
+        "src/iio-sensor-proxy.c",
+        "tests/integration-test",
+        "tests/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 323,
+      "state": "merged",
+      "head_ref": "wip/hadess/simplify-close",
+      "files": [
+        "src/drivers.h",
+        "src/drv-fake-compass.c",
+        "src/drv-fake-light.c",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/drv-iio-poll-proximity.c",
+        "src/drv-input-accel.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 324,
+      "state": "merged",
+      "head_ref": "wip/hadess/simplify-debug",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 325,
+      "state": "merged",
+      "head_ref": "wip/hadess/objectify",
+      "files": [
+        "src/drivers.h",
+        "src/drv-fake-compass.c",
+        "src/drv-fake-light.c",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/drv-iio-poll-proximity.c",
+        "src/drv-input-accel.c",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 326,
+      "state": "merged",
+      "head_ref": "wip/hadess/more-tests",
+      "files": [
+        ".gitlab-ci.yml",
+        "tests/integration-test"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 327,
+      "state": "merged",
+      "head_ref": "wip/hadess/pass-device",
+      "files": [
+        "src/drivers.h",
+        "src/drv-fake-compass.c",
+        "src/drv-fake-light.c",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/drv-iio-poll-proximity.c",
+        "src/drv-input-accel.c",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 328,
+      "state": "merged",
+      "head_ref": "wip/hadess/name",
+      "files": [
+        "src/drivers.h",
+        "src/drv-fake-compass.c",
+        "src/drv-fake-light.c",
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/drv-iio-poll-proximity.c",
+        "src/drv-input-accel.c",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 329,
+      "state": "merged",
+      "head_ref": "wip/hadess/input-test",
+      "files": [
+        "tests/input-accel-capture.ioctl",
+        "tests/input-accel-device",
+        "tests/integration-test"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 330,
+      "state": "merged",
+      "head_ref": "wip/hadess/driver-test",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 331,
+      "state": "merged",
+      "head_ref": "wip/hadess/iio-trigger-test",
+      "files": [
+        "src/drv-hwmon-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/meson.build",
+        "src/utils.c",
+        "src/utils.h",
+        "tests/iio-buffer-accel-data/orientation-left-up.bin",
+        "tests/iio-buffer-accel-data/orientation-normal.bin",
+        "tests/integration-test"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 332,
+      "state": "merged",
+      "head_ref": "wip/hadess/autoclose-fd",
+      "files": [
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-input-accel.c",
+        "src/fake-input-accelerometer.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h",
+        "src/utils.c",
+        "src/utils.h"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 333,
+      "state": "merged",
+      "head_ref": "wip/hadess/property-leak",
+      "files": [
+        ".gitlab-ci.yml",
+        "src/iio-sensor-proxy.c",
+        "src/monitor-sensor.c",
+        "tests/integration-test"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 334,
+      "state": "merged",
+      "head_ref": "wip/hadess/unused-decls",
+      "files": [
+        "src/drivers.h"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 335,
+      "state": "merged",
+      "head_ref": "wip/hadess/label-accel-location",
+      "files": [
+        "src/accel-attributes.c",
+        "src/accel-attributes.h",
+        "src/test-accel-location.c",
+        "tests/integration-test"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 336,
+      "state": "merged",
+      "head_ref": "wip/hadess/3.1",
+      "files": [
+        ".gitlab-ci.yml",
+        "NEWS",
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 337,
+      "state": "merged",
+      "head_ref": "wip/hadess/new-python-dbusmock",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 338,
+      "state": "open",
+      "head_ref": "hinge-sensor",
+      "files": [
+        "src/accel-attributes.c",
+        "src/accel-attributes.h",
+        "src/drivers.h",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-input-accel.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-sensor-proxy.c",
+        "src/monitor-sensor.c",
+        "src/net.hadess.SensorProxy.xml",
+        "src/sensor-attributes.h"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 339,
+      "state": "merged",
+      "head_ref": "wip/hadess/stringop-overflow",
+      "files": [
+        "src/accel-mount-matrix.c",
+        "src/accel-mount-matrix.h"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 340,
+      "state": "closed",
+      "head_ref": "pacemdei-master-patch-55766",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 341,
+      "state": "merged",
+      "head_ref": "wip/hadess/locale",
+      "files": [
+        ".gitlab-ci.yml",
+        "meson.build",
+        "src/accel-mount-matrix.c",
+        "src/iio-buffer-utils.c",
+        "src/test-accel-location.c",
+        "src/test-mount-matrix.c",
+        "src/test-orientation-gtk.c",
+        "src/test-orientation.c",
+        "tests/integration-test"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 342,
+      "state": "merged",
+      "head_ref": "wip/hadess/remove-ci-hacks",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 343,
+      "state": "merged",
+      "head_ref": "wip/hadess/3.2",
+      "files": [
+        "NEWS",
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 344,
+      "state": "merged",
+      "head_ref": "wip/hadess/0.0-offset",
+      "files": [
+        "src/iio-buffer-utils.c",
+        "tests/integration-test"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 345,
+      "state": "merged",
+      "head_ref": "wip/hadess/3.3",
+      "files": [
+        "NEWS",
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 346,
+      "state": "merged",
+      "head_ref": "wip/hadess/print-version-on-startup",
+      "files": [
+        ".gitlab-ci.yml",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 347,
+      "state": "closed",
+      "head_ref": "feature-angle-sensor",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/accel-attributes.c",
+        "src/angle-attributes.c",
+        "src/angle-attributes.h",
+        "src/drivers.h",
+        "src/drv-iio-buffer-angle.c",
+        "src/drv-iio-poll-angle.c",
+        "src/iio-attributes.c",
+        "src/iio-attributes.h",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 348,
+      "state": "closed",
+      "head_ref": "increase-tests-timeout",
+      "files": [
+        "tests/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 349,
+      "state": "merged",
+      "head_ref": "wip/hadess/split-tests",
+      "files": [
+        "tests/integration-test",
+        "tests/integration-test.py",
+        "tests/meson.build",
+        "tests/unittest_inspector.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 350,
+      "state": "merged",
+      "head_ref": "wip/hadess/polkit",
+      "files": [
+        ".gitlab-ci.yml",
+        "README.md",
+        "data/meson.build",
+        "data/net.hadess.SensorProxy.policy",
+        "meson.build",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 351,
+      "state": "closed",
+      "head_ref": "zeenix-master-patch-90136",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 352,
+      "state": "closed",
+      "head_ref": "workaround-dell-models",
+      "files": [
+        "data/80-iio-sensor-proxy.rules"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 353,
+      "state": "merged",
+      "head_ref": "near-level-docs",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 354,
+      "state": "merged",
+      "head_ref": "wip/hadess/accel-location-debug",
+      "files": [
+        "src/accel-attributes.c",
+        "src/accel-attributes.h",
+        "src/drivers.h"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 355,
+      "state": "merged",
+      "head_ref": "wip/hadess/prefer-buffer-als-driver",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 356,
+      "state": "merged",
+      "head_ref": "wip/hadess/coverity",
+      "files": [
+        "src/accel-mount-matrix.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-sensor-proxy.c",
+        "tests/integration-test.py",
+        "tests/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 357,
+      "state": "merged",
+      "head_ref": "wip/hadess/fix-verify",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 358,
+      "state": "merged",
+      "head_ref": "wip/hadess/test-checks",
+      "files": [
+        ".gitlab-ci.yml",
+        "README.md",
+        "meson.build",
+        "meson_options.txt",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 359,
+      "state": "merged",
+      "head_ref": "wip/hadess/python-3.11",
+      "files": [
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 360,
+      "state": "merged",
+      "head_ref": "wip/hadess/fake-accel",
+      "files": [
+        "README.md",
+        "src/fake-input-accelerometer.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 361,
+      "state": "merged",
+      "head_ref": "wip/hadess/3.4",
+      "files": [
+        "NEWS",
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 362,
+      "state": "merged",
+      "head_ref": "master",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 363,
+      "state": "open",
+      "head_ref": "drv-iio-buffer-proximity",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drivers.h",
+        "src/drv-iio-buffer-proximity.c",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 364,
+      "state": "open",
+      "head_ref": "drv-iio-poll-proximity",
+      "files": [
+        "src/drv-iio-poll-proximity.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 365,
+      "state": "merged",
+      "head_ref": "wip/hadess/detached-pipelines",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 366,
+      "state": "merged",
+      "head_ref": "sampling-frequency-fix",
+      "files": [
+        "src/iio-buffer-utils.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 367,
+      "state": "merged",
+      "head_ref": "wip/hadess/add-new-tests",
+      "files": [
+        "src/meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 368,
+      "state": "merged",
+      "head_ref": "triggerless-buffer",
+      "files": [
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-poll-accel.c",
+        "src/iio-buffer-utils.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 369,
+      "state": "merged",
+      "head_ref": "install-dbus-policy-in-usr",
+      "files": [
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 370,
+      "state": "merged",
+      "head_ref": "wip/hadess/3.5",
+      "files": [
+        "NEWS",
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 371,
+      "state": "merged",
+      "head_ref": "docs",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 372,
+      "state": "merged",
+      "head_ref": "illuminance_clear",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drv-iio-poll-light.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 373,
+      "state": "merged",
+      "head_ref": "master",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drv-iio-poll-proximity.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 374,
+      "state": "merged",
+      "head_ref": "fix/ci-dnf",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 375,
+      "state": "merged",
+      "head_ref": "sw-prox",
+      "files": [
+        "src/drivers.h",
+        "src/drv-input-proximity.c",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build",
+        "tests/input-proximity-data/device",
+        "tests/input-proximity-data/ioctl",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 376,
+      "state": "merged",
+      "head_ref": "fix-path",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 377,
+      "state": "merged",
+      "head_ref": "graceful-shutdown",
+      "files": [
+        "src/iio-buffer-utils.c",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 378,
+      "state": "open",
+      "head_ref": "multiple-devices-for-upstream",
+      "files": [
+        ".gitlab-ci.yml",
+        "src/drivers.h",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-input-accel.c",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 379,
+      "state": "merged",
+      "head_ref": "skip-test-fr",
+      "files": [
+        "src/test-mount-matrix.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 380,
+      "state": "merged",
+      "head_ref": "doc-url",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 381,
+      "state": "merged",
+      "head_ref": "ssc",
+      "files": [
+        ".gitlab-ci.yml",
+        "data/80-iio-sensor-proxy.rules",
+        "data/iio-sensor-proxy.service.in",
+        "data/meson.build",
+        "meson.build",
+        "meson_options.txt",
+        "src/drivers.h",
+        "src/drv-ssc-accel.c",
+        "src/drv-ssc-compass.c",
+        "src/drv-ssc-light.c",
+        "src/drv-ssc-proximity.c",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build",
+        "tests/integration-test.py",
+        "tests/meson.build",
+        "tests/ssc-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 382,
+      "state": "merged",
+      "head_ref": "read-once",
+      "files": [
+        "src/drv-fake-compass.c",
+        "src/drv-fake-light.c",
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/drv-iio-poll-accel.c",
+        "src/drv-iio-poll-light.c",
+        "src/drv-iio-poll-proximity.c",
+        "src/drv-input-accel.c",
+        "src/drv-input-proximity.c",
+        "src/iio-sensor-proxy.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 383,
+      "state": "open",
+      "head_ref": "async-io",
+      "files": [
+        "src/drv-iio-buffer-light.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 384,
+      "state": "closed",
+      "head_ref": "horizontal",
+      "files": [
+        "src/orientation.c",
+        "src/orientation.h",
+        "src/test-orientation.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 385,
+      "state": "merged",
+      "head_ref": "musl-fix-tests",
+      "files": [
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 386,
+      "state": "merged",
+      "head_ref": "ci",
+      "files": [
+        ".gitlab-ci.yml"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 387,
+      "state": "merged",
+      "head_ref": "faceup2",
+      "files": [
+        "src/iio-sensor-proxy.c",
+        "src/monitor-sensor.c",
+        "src/net.hadess.SensorProxy.xml",
+        "src/orientation.c",
+        "src/orientation.h",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 388,
+      "state": "merged",
+      "head_ref": "allow-compass",
+      "files": [
+        "data/net.hadess.SensorProxy.conf.in",
+        "src/monitor-sensor.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 389,
+      "state": "merged",
+      "head_ref": "release-3.6RC1",
+      "files": [
+        "NEWS",
+        "README.md",
+        "RELEASE.md",
+        "data/net.hadess.SensorProxy.conf.in",
+        "meson.build",
+        "src/monitor-sensor.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 390,
+      "state": "merged",
+      "head_ref": "pollfix",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 391,
+      "state": "merged",
+      "head_ref": "pollfix_test",
+      "files": [
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 392,
+      "state": "merged",
+      "head_ref": "geoclue-not-required",
+      "files": [
+        "README.md"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 393,
+      "state": "merged",
+      "head_ref": "claim-compass-policy",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 394,
+      "state": "merged",
+      "head_ref": "fixes/rebuffer",
+      "files": [
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h",
+        "src/iio-sensor-proxy.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 395,
+      "state": "merged",
+      "head_ref": "fixes/buffer-optimizations",
+      "files": [
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 396,
+      "state": "merged",
+      "head_ref": "fixes/input-prox",
+      "files": [
+        "src/drv-input-proximity.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 397,
+      "state": "open",
+      "head_ref": "master",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 398,
+      "state": "closed",
+      "head_ref": "buffer-ignore",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 399,
+      "state": "closed",
+      "head_ref": "cros-ec-accel-ignore",
+      "files": [
+        "src/iio-buffer-utils.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 400,
+      "state": "merged",
+      "head_ref": "bufffix",
+      "files": [
+        "src/drv-iio-buffer-accel.c",
+        "src/drv-iio-buffer-compass.c",
+        "src/drv-iio-buffer-light.c",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 401,
+      "state": "merged",
+      "head_ref": "gio-dep",
+      "files": [
+        "meson.build"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 402,
+      "state": "merged",
+      "head_ref": "verbosity",
+      "files": [
+        "src/drv-input-proximity.c",
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 403,
+      "state": "closed",
+      "head_ref": "fixes/udev-handling",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 405,
+      "state": "open",
+      "head_ref": "nit",
+      "files": [
+        "src/drv-iio-poll-proximity.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 406,
+      "state": "closed",
+      "head_ref": "hwdb",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drivers.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 407,
+      "state": "merged",
+      "head_ref": "ssc-names",
+      "files": [
+        "src/drv-ssc-accel.c",
+        "src/drv-ssc-light.c",
+        "src/drv-ssc-proximity.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 408,
+      "state": "merged",
+      "head_ref": "client-hashtable-race-condition",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 409,
+      "state": "open",
+      "head_ref": "upstream-udev",
+      "files": [
+        "data/80-iio-sensor-proxy.rules"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 410,
+      "state": "open",
+      "head_ref": "double-quit-mainloop",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 411,
+      "state": "open",
+      "head_ref": "sysfs-error",
+      "files": [
+        "src/drv-iio-poll-accel.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 412,
+      "state": "open",
+      "head_ref": "wip/Jehan/issue-23-raw-accelerator-vector",
+      "files": [
+        "src/iio-sensor-proxy.c",
+        "src/net.hadess.SensorProxy.xml",
+        "src/orientation.c",
+        "src/orientation.h"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 413,
+      "state": "open",
+      "head_ref": "color-temperature-sensor",
+      "files": [
+        "README.md",
+        "data/80-iio-sensor-proxy.rules",
+        "src/drivers.h",
+        "src/drv-iio-poll-color-temperature.c",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build",
+        "src/monitor-sensor.c",
+        "src/net.hadess.SensorProxy.xml",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 414,
+      "state": "open",
+      "head_ref": "broadcast-sensor-capabilities",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 415,
+      "state": "open",
+      "head_ref": "fix-startup-race",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 416,
+      "state": "open",
+      "head_ref": "master",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drivers.h",
+        "src/drv-iio-poll-angle.c",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build",
+        "src/monitor-sensor.c",
+        "src/net.hadess.SensorProxy.xml",
+        "src/orientation.c",
+        "src/orientation.h",
+        "src/test-fold.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 417,
+      "state": "open",
+      "head_ref": "up-is-down",
+      "files": [
+        "src/orientation.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 418,
+      "state": "open",
+      "head_ref": "sensor-availability-draft",
+      "files": [
+        "src/iio-sensor-proxy.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 419,
+      "state": "open",
+      "head_ref": "fix-proximity-open-leak",
+      "files": [
+        "src/drv-iio-poll-proximity.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 420,
+      "state": "open",
+      "head_ref": "hinge-support-gitlab",
+      "files": [
+        "data/80-iio-sensor-proxy.rules",
+        "src/drivers.h",
+        "src/drv-iio-buffer-hinge.c",
+        "src/hinge-mode.c",
+        "src/hinge-mode.h",
+        "src/iio-buffer-utils.c",
+        "src/iio-buffer-utils.h",
+        "src/iio-sensor-proxy.c",
+        "src/meson.build",
+        "src/net.hadess.SensorProxy.xml",
+        "src/test-hinge-mode.c",
+        "tests/integration-test.py"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    },
+    {
+      "number": 421,
+      "state": "open",
+      "head_ref": "fix-442-client-release",
+      "files": [
+        "src/iio-sensor-proxy.c"
+      ],
+      "merge_commit_sha": null,
+      "gitlab_state": "opened"
+    }
+  ],
+  "refreshed_diffs": [
+    32,
+    286,
+    338,
+    363,
+    364,
+    378,
+    383,
+    397,
+    404,
+    405,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421
+  ],
+  "hits": [
+    {
+      "number": 441,
+      "title": "SSC backend: Claim() during startup discovery crashes/hangs daemon (NULL delayed array / device)",
+      "state": "opened",
+      "isPullRequest": false,
+      "_kw": [
+        "ssc-support"
+      ]
+    },
+    {
+      "number": 297,
+      "title": "ci: Fix CI",
+      "state": "merged",
+      "isPullRequest": true,
+      "_kw": [
+        "ci: fix",
+        "fix ci"
+      ]
+    },
+    {
+      "number": 374,
+      "title": "CI: fix dnf",
+      "state": "merged",
+      "isPullRequest": true,
+      "_kw": [
+        "ci: fix"
+      ]
+    },
+    {
+      "number": 376,
+      "title": "ci: Fix destination path",
+      "state": "merged",
+      "isPullRequest": true,
+      "_kw": [
+        "ci: fix"
+      ]
+    }
+  ],
+  "branch_hits": [],
+  "pulls_empty_diff": [
+    {
+      "number": 32,
+      "state": "closed",
+      "head_ref": "github/fork/volkov0aa/master",
+      "files": [],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 286,
+      "state": "closed",
+      "head_ref": "github/fork/nodeg/master",
+      "files": [],
+      "merge_commit_sha": null
+    },
+    {
+      "number": 404,
+      "state": "closed",
+      "head_ref": "hpd_modification",
+      "files": [],
+      "merge_commit_sha": null
+    }
+  ],
+  "pulls_with_changes": 182
+}

@@ -1,0 +1,130 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-30T00:38:40Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "issue",
+ "repo": "hadess/iio-sensor-proxy",
+ "draft": "sensors-userspace/drafts/iio-421-integration-20261230/ssc-issue.md",
+ "draft_sha256": "f89c0addda91e05921d73568d360f803c611c6e41196d28d6a71713493c9b8e9",
+ "inputs_sha256": "f89c0addda91e05921d73568d360f803c611c6e41196d28d6a71713493c9b8e9",
+ "ttl_until": "2026-12-30T04:38:40Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 1,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 14,
+  "warn": 5,
+  "fail": 1,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "hadess/iio-sensor-proxy 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "WARN",
+   "msg": "落点组件名 'tests/ssc-test.py' 未出现在草稿正文（确认读者能看出放哪）"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Distinguish skipped tests from executed tests in the Meson summary"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：tests/meson.build:20 per-method test processes and unittest skips added by !423"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 37 条，选择另起一线：new:No matching issue for SSC skip reporting. !423 addressed QRTR availability; !422 was …（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（5 行 / 428 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：test-count，url"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "正文无 Signed-off-by；非内核不默认要求，项目明确要求时用 --dco，勿代签"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U12",
+   "level": "WARN",
+   "msg": "comments_7d=6 ≥ 软线 6"
+  },
+  {
+   "id": "U12",
+   "level": "FAIL",
+   "msg": "comments_24h=3 ≥ 硬线 3（无历史合并档：冷/敌意通道批量刷屏）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：master 6715cb6c Debian Forky amd64 libssc CI job 120424393"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：Run meson test --verbose -C _build without QRTR: 26 OK, 4 Python SSC skips"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

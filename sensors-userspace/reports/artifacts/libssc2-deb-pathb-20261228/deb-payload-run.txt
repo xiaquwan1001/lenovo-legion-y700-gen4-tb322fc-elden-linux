@@ -1,0 +1,10 @@
+# deb payload .so real run (qemu-aarch64, path B deb-extracted .so via LD_LIBRARY_PATH)
+payload .so: /tmp/libssc-pathb-20261228/work/deb-x/2/usr/lib/aarch64-linux-gnu/libssc.so.2 sha256 2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+=== tests-no-service
+ok 1 /libssc/sensor/no-service
+rc=0
+=== tests-general
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+rc=0

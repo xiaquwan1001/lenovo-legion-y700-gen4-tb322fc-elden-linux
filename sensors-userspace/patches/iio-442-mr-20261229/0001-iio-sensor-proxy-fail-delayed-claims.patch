@@ -1,0 +1,50 @@
+From c299252c046ba03518c81e00af8cc48e5de1d075 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 29 Dec 2026 15:57:47 +0800
+Subject: [PATCH] iio-sensor-proxy: fail delayed claims when the last client
+ releases
+
+When the last client releases a sensor before its first measurement,
+the pending Claim() invocation stays in
+sensor_startup_dbus_invocations_delayed[] until another Claim() or the
+D-Bus timeout. Drain and reject that batch in client_release() before
+stopping the driver.
+
+Fixes: https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/442
+Assisted-by: pi coding agent (LLM)
+---
+ src/iio-sensor-proxy.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/src/iio-sensor-proxy.c b/src/iio-sensor-proxy.c
+index 9c7e8cd..4926549 100644
+--- a/src/iio-sensor-proxy.c
++++ b/src/iio-sensor-proxy.c
+@@ -426,6 +426,24 @@ client_release (SensorData            *data,
+ 	if (driver_type_exists (data, driver_type) &&
+ 	    g_hash_table_size (ht) == 0) {
+ 		SensorDevice *sensor_device = DEVICE_FOR_TYPE(driver_type);
++		GPtrArray *delayed = data->sensor_startup_dbus_invocations_delayed[driver_type];
++
++		/* No client remains to keep the sensor running until its first
++		 * measurement. Finish this batch before stopping the driver, as a
++		 * synchronous stop may dispatch a new Claim(). */
++		if (delayed->len > 0) {
++			g_autofree GDBusMethodInvocation **invocations = NULL;
++			size_t n_invocations, i;
++
++			invocations = (GDBusMethodInvocation **) g_ptr_array_steal (delayed, &n_invocations);
++			for (i = 0; i < n_invocations; i++) {
++				g_dbus_method_invocation_return_error (invocations[i],
++								       G_DBUS_ERROR,
++								       G_DBUS_ERROR_FAILED,
++								       "Sensor released while waiting for it to start up");
++			}
++		}
++
+ 		driver_set_polling (sensor_device, FALSE);
+ 	}
+ }
+-- 
+2.53.0
+

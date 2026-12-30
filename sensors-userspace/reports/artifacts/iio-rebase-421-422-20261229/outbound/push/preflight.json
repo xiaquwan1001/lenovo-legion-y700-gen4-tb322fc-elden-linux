@@ -1,0 +1,145 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-29T23:49:08Z",
+ "profile": "",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "hadess/iio-sensor-proxy",
+ "draft": "sensors-userspace/drafts/iio-442-mr-20261229/mr-description.md",
+ "draft_sha256": "b3db38cf9404e5d31c52be12b804502be922860d2354d55fb8223051ee280320",
+ "inputs_sha256": "b3db38cf9404e5d31c52be12b804502be922860d2354d55fb8223051ee280320",
+ "ttl_until": "2026-12-30T03:49:08Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 21,
+  "warn": 2,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "hadess/iio-sensor-proxy 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：iio-sensor-proxy: client_release() stops polling for the last client"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：avoid a 25 s Claim timeout when the last client releases before the first reading"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：src/iio-sensor-proxy.c:426 sensor_startup_dbus_invocations_delayed and g_ptr_array_steal()"
+  },
+  {
+   "id": "U4",
+   "level": "PASS",
+   "msg": "查重命中 32 条，选择贴入已有线：attach:https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/421"
+  },
+  {
+   "id": "U20",
+   "level": "PASS",
+   "msg": "文件级撞车 11 处，已给决策：attach:https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/…"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（10 行 / 1061 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：file:line"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "正文无 Signed-off-by；非内核不默认要求，项目明确要求时用 --dco，勿代签"
+  },
+  {
+   "id": "U10",
+   "level": "PASS",
+   "msg": "已关联 issue #442"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=1"
+  },
+  {
+   "id": "U12",
+   "level": "PASS",
+   "msg": "近期频率正常（prs_24h=2 comments_24h=1 merged_total=0）"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：Forky amd64, master 6715cb6c, private D-Bus regression harness, QRTR with libssc main"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：Claim then release before the first measurement: baseline 25000.31 ms timeout, patched 1.…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：Rebase original !421 only; identical diff in src/iio-sensor-proxy.c +18 lines, no change …"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  }
+ ]
+}

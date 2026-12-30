@@ -1,0 +1,76 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3030661）
+put: /tmp/iio-3.9-4elden/race_test.sh sha=0f28d455ad592d903cedf90c519859fe10391bb79f0e9ebae0534d35114a4492 size=1677
+[lock] acquired（1 pid=3030769）
+put: /tmp/iio-3.9-4elden/race_claim.py sha=3f0b043d17829384bf31937d8c000c482efb31b46094038cb355d6e50fee61cc size=4439
+[lock] acquired（1 pid=3030660）
+== stop unit
+is-active_after_stop=inactive
+== race_claim.py (Accelerometer)
+[race] sensor=Accelerometer deadline_s=15.0 iio_pid_at_start=None prop_at_start=ERR g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 1 t=0.00s] ClaimAccelerometer retry at +0.2ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 2 t=0.02s] ClaimAccelerometer retry at +21.0ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 3 t=0.04s] ClaimAccelerometer retry at +41.4ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 4 t=0.06s] ClaimAccelerometer retry at +62.0ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 5 t=0.08s] ClaimAccelerometer retry at +82.5ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 6 t=0.10s] ClaimAccelerometer retry at +103.3ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 7 t=0.12s] ClaimAccelerometer retry at +124.2ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 8 t=0.14s] ClaimAccelerometer retry at +144.7ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 9 t=0.16s] ClaimAccelerometer retry at +165.3ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 10 t=0.19s] ClaimAccelerometer retry at +186.1ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 11 t=0.21s] ClaimAccelerometer retry at +207.2ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 12 t=0.23s] ClaimAccelerometer retry at +228.6ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 13 t=0.25s] ClaimAccelerometer retry at +249.2ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 14 t=0.27s] ClaimAccelerometer retry at +269.7ms err=g-dbus-error-quark 2: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name net.hadess.SensorProxy was not provided by any .service files
+[attempt 15 t=0.29s] ClaimAccelerometer reply OK at +344.3ms
+[post-claim] AccelerometerOrientation=undefined iio_pid=2572441
+[post-claim+1s] AccelerometerOrientation=undefined iio_pid=2572441
+[release] ReleaseAccelerometer OK
+[done] iio_pid=2572441
+RESULT=PASS
+start_rc=0 start_ms=45
+race_python_rc=0
+== service state
+active
+SubState=running
+MainPID=2572441
+NRestarts=0
+== journal window since 2026-12-28T17:11:21+08:00 (filtered: claim/discovery/assert/unit)
+12月 28 17:11:21 elden systemd[1]: Stopping iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 28 17:11:22 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:11:22 elden systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 28 17:11:22 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/platform/gpio-keys/input/input5/event5 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4/event4 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4/mouse0 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005a/input/input2/event2 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005b/input/input3/event3 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:pwrkey/input/input0/event0 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:resin/input/input1/event1 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/virtual/input/input7/event7 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/virtual/input/input7/mouse1 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/virtual/input/input816/event8 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: /sys/devices/virtual/input/input816/mouse2 is not a valid switch
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimAccelerometer' for accelerometer device
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Claim from ':1.2921' for accelerometer device arrived before discovery finished, deferring
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'proximity' sensor (5230347032368999062 3046173514946712695)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946712695)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type proximity at SSC proximity sensor
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'ambient_light' sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type ambient light sensor at SSC light sensor
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'accel' sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type accelerometer at SSC accelerometer sensor
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'rotv' sensor (11591090518199008144 16650227176490521676)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Disabling sensor (11591090518199008144 16650227176490521676)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type compass at SSC compass sensor
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'accel' sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'ambient_light' sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'rotv' sensor (11591090518199008144 16650227176490521676)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Discovered 'proximity' sensor (5230347032368999062 3046173514946712695)
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Turning deferred claim from ':1.2921' for accelerometer device into a real claim
+12月 28 17:11:22 elden iio-sensor-proxy[2572441]: Enabling sensor (7037810611998542250 6360260105974108950) in 'continuous' mode
+12月 28 17:11:23 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+== journal assertion counts since boot
+0

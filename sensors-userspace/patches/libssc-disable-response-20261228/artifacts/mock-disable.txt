@@ -1,0 +1,94 @@
+f51eeb4371527cdbfeb375f37c0cf952133c41969d0380c9ebb8908e14f50021  /tmp/libssc-disable-build/src/libssc.so.2
+run 1 (new)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=948 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1033 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1167 error=SSC disable request failed: response 1
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1176 error=SSC disable request failed: response 7
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1522 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1577 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101382 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1032 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=101486 error=SSC disable request failed: response 1
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1230 error=SSC disable request failed: response 1 -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1416 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1445 error=SSC disable request failed: response 1
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=870 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=968 error=none
+run 2 (new)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=921 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1060 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1521 error=SSC disable request failed: response 1
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1214 error=SSC disable request failed: response 7
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=2725 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1673 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101487 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1058 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=101742 error=SSC disable request failed: response 1
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1259 error=SSC disable request failed: response 1 -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1245 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1468 error=SSC disable request failed: response 1
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=1050 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=996 error=none
+run 3 (new)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=958 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1000 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1276 error=SSC disable request failed: response 1
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1219 error=SSC disable request failed: response 7
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1737 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1523 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101373 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=972 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=101451 error=SSC disable request failed: response 1
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1205 error=SSC disable request failed: response 1 -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1189 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1465 error=SSC disable request failed: response 1
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=1115 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=982 error=none
+PASS mode=new cases=14 repeats=3
+647aa7fdb61a2db53729703f3e9a1e373721bcb042365bd920d6e1b41a28ddab  /tmp/libssc-disable-base-build/src/libssc.so.2
+run 1 (old)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=898 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1025 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1011 error=none
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=1 domain=none code=0 elapsed_us=1001 error=none
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1465 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1574 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101359 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1002 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=101381 error=none
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=956 error=none -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1304 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1305 error=none
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=875 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=923 error=none
+run 2 (old)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=1208 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1043 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1134 error=none
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=1 domain=none code=0 elapsed_us=1040 error=none
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1543 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1680 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101560 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1277 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=101161 error=none
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=954 error=none -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1123 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1246 error=none
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=835 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=841 error=none
+run 3 (old)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=1176 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=957 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1012 error=none
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=1 domain=none code=0 elapsed_us=977 error=none
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1478 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1554 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101522 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1134 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=101342 error=none
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=984 error=none -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1145 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1348 error=none
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=874 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=902 error=none
+PASS mode=old cases=14 repeats=3

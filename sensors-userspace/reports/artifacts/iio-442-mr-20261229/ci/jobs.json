@@ -1,0 +1,176 @@
+{
+  "date_utc": "2026-12-29",
+  "selection": "GitLab job trace excerpts; ANSI, runner hook URL and unrelated lines omitted.",
+  "traces": [
+    {
+      "project": 5287,
+      "pipeline": 1769403,
+      "job": 113110603,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/5287/jobs/113110603/trace",
+      "lines": [
+        "2026-10-18T01:35:39.598889Z 00O+Getting source from Git repository",
+        "2026-10-18T01:35:40.113649Z 01O [runner hook] pre_get_sources_script",
+        "2026-10-18T01:35:40.397433Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-10-18T01:35:40.614054Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-10-18T01:35:40.665166Z 01E curl: (22) The requested URL returned error: 404",
+        "2026-10-18T01:35:40.675740Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-10-18T01:35:40.675932Z 01O Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540",
+        "2026-10-18T01:35:42.025539Z 00O ERROR: Job failed: exit code 1"
+      ]
+    },
+    {
+      "project": 5287,
+      "pipeline": 1769403,
+      "job": 113110604,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/5287/jobs/113110604/trace",
+      "lines": [
+        "2026-10-18T01:35:41.830126Z 00O+Getting source from Git repository",
+        "2026-10-18T01:35:42.186816Z 01O [runner hook] pre_get_sources_script",
+        "2026-10-18T01:35:42.529053Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-10-18T01:35:42.742949Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-10-18T01:35:42.790474Z 01E curl: (22) The requested URL returned error: 404",
+        "2026-10-18T01:35:42.800688Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-10-18T01:35:42.800695Z 01O Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540",
+        "2026-10-18T01:35:47.179579Z 00O ERROR: Job failed: exit code 1"
+      ]
+    },
+    {
+      "project": 27965,
+      "pipeline": 1769787,
+      "job": 113146744,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/27965/jobs/113146744/trace",
+      "lines": [
+        "2026-10-18T19:06:52.414722Z 00O+Getting source from Git repository",
+        "2026-10-18T19:06:52.789906Z 01O [runner hook] pre_get_sources_script",
+        "2026-10-18T19:06:53.105261Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-10-18T19:06:53.241794Z 01O Fetching changes with git depth set to 50...",
+        "2026-10-18T19:06:53.584659Z 01O Checking out a0d7a356 as detached HEAD (ref is fix-startup-race)...",
+        "2026-10-18T19:06:54.143253Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-10-18T19:07:41.853263Z 01O Project version: 0.4.4",
+        "2026-10-18T19:07:41.853276Z 01O Configuring ssc-server using configuration",
+        "2026-10-18T19:07:43.281686Z 01O Installing /builds/janbrummer/iio-sensor-proxy/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc",
+        "2026-10-18T19:07:43.301868Z 01O $ ./ssc-server &",
+        "2026-10-18T19:07:43.302352Z 01E /usr/bin/bash: line 222: ./ssc-server: No such file or directory",
+        "2026-10-18T19:07:44.024595Z 01O Project version: 3.9",
+        "2026-10-18T19:07:45.313391Z 01O $ meson dist -C _build",
+        "2026-10-18T19:07:46.262263Z 01O Project version: 3.9",
+        "2026-10-18T19:07:57.832451Z 01O 24/25 Tests.test_ssc_light                          FAIL           10.71s   exit status 1",
+        "2026-10-18T19:07:57.832876Z 01O ** (iio-sensor-proxy:10689): WARNING **: 19:07:47.671: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.",
+        "2026-10-18T19:07:57.832903Z 01O AssertionError: daemon did not start in 10 seconds",
+        "2026-10-18T19:07:57.982648Z 01O 25/25 Tests.test_ssc_compass                        FAIL           10.88s   exit status 1",
+        "2026-10-18T19:07:57.982951Z 01O ** (iio-sensor-proxy:10740): WARNING **: 19:07:47.824: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.",
+        "2026-10-18T19:07:57.982967Z 01O AssertionError: daemon did not start in 10 seconds",
+        "2026-10-18T19:07:57.986374Z 01O 24/25 Tests.test_ssc_light                          FAIL           10.71s   exit status 1",
+        "2026-10-18T19:07:57.986375Z 01O 25/25 Tests.test_ssc_compass                        FAIL           10.88s   exit status 1",
+        "2026-10-18T19:07:58.029033Z 01O Running unit tests on the distribution package failed",
+        "2026-10-18T19:07:59.592358Z 00O ERROR: Job failed: exit code 1"
+      ]
+    },
+    {
+      "project": 29553,
+      "pipeline": 1832822,
+      "job": 120405002,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/29553/jobs/120405002/trace",
+      "lines": [
+        "2026-12-29T10:39:27.450136Z 00O+Getting source from Git repository",
+        "2026-12-29T10:39:28.014589Z 01O [runner hook] pre_get_sources_script",
+        "2026-12-29T10:39:28.330920Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-12-29T10:39:28.563183Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-12-29T10:39:28.614978Z 01E curl: (22) The requested URL returned error: 404",
+        "2026-12-29T10:39:28.625288Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-12-29T10:39:28.625330Z 01O Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540",
+        "2026-12-29T10:39:29.674521Z 00O ERROR: Job failed: exit code 1"
+      ]
+    },
+    {
+      "project": 29553,
+      "pipeline": 1832822,
+      "job": 120405003,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/29553/jobs/120405003/trace",
+      "lines": [
+        "2026-12-29T10:39:27.612391Z 00O+Getting source from Git repository",
+        "2026-12-29T10:39:28.172888Z 01O [runner hook] pre_get_sources_script",
+        "2026-12-29T10:39:28.467448Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-12-29T10:39:28.720577Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-12-29T10:39:28.771791Z 01E curl: (22) The requested URL returned error: 404",
+        "2026-12-29T10:39:28.782228Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-12-29T10:39:28.782237Z 01O Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540",
+        "2026-12-29T10:39:29.359128Z 00O ERROR: Job failed: exit code 1"
+      ]
+    },
+    {
+      "project": 29553,
+      "pipeline": 1832823,
+      "job": 120405004,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/29553/jobs/120405004/trace",
+      "lines": [
+        "2026-12-29T10:39:28.739215Z 00O+Getting source from Git repository",
+        "2026-12-29T10:39:29.566088Z 01O [runner hook] pre_get_sources_script",
+        "2026-12-29T10:39:29.847085Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-12-29T10:39:30.065953Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-12-29T10:39:30.263763Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-12-29T10:39:30.290631Z 01O Fetching changes with git depth set to 50...",
+        "2026-12-29T10:39:31.085208Z 01O Checking out 2fa11b7f as detached HEAD (ref is fix-442-client-release)...",
+        "2026-12-29T10:39:31.686676Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-12-29T10:39:31.961884Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-12-29T10:39:32.152084Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-12-29T10:40:12.711470Z 01O Project version: 3.9",
+        "2026-12-29T10:40:13.950104Z 01O $ meson dist -C _build",
+        "2026-12-29T10:40:14.866670Z 01O Project version: 3.9",
+        "2026-12-29T10:40:20.657367Z 01O $ meson test --verbose -C _build",
+        "2026-12-29T10:40:28.407733Z 00O Job succeeded"
+      ]
+    },
+    {
+      "project": 29553,
+      "pipeline": 1832823,
+      "job": 120405005,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/29553/jobs/120405005/trace",
+      "lines": [
+        "2026-12-29T10:39:30.381115Z 00O+Getting source from Git repository",
+        "2026-12-29T10:39:30.913877Z 01O [runner hook] pre_get_sources_script",
+        "2026-12-29T10:39:31.194864Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-12-29T10:39:31.377835Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-12-29T10:39:31.502813Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-12-29T10:39:31.531282Z 01O Fetching changes with git depth set to 50...",
+        "2026-12-29T10:39:32.137939Z 01O Checking out 2fa11b7f as detached HEAD (ref is fix-442-client-release)...",
+        "2026-12-29T10:39:32.703516Z 01O Checking if the user of the pipeline is allowed...",
+        "2026-12-29T10:39:32.944456Z 01O Checking if the job's project is part of a well-known group...",
+        "2026-12-29T10:39:33.074201Z 01O Checking if the job is part of an official MR pipeline...",
+        "2026-12-29T10:40:17.927188Z 01O Project version: 0.4.4",
+        "2026-12-29T10:40:17.927201Z 01O Configuring ssc-server using configuration",
+        "2026-12-29T10:40:19.350100Z 01O Installing /builds/xuqianhui/iio-sensor-proxy/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc",
+        "2026-12-29T10:40:19.370581Z 01O $ ./ssc-server &",
+        "2026-12-29T10:40:19.370988Z 01E /usr/bin/bash: line 222: ./ssc-server: No such file or directory",
+        "2026-12-29T10:40:20.140010Z 01O Project version: 3.9",
+        "2026-12-29T10:40:21.427219Z 01O $ meson dist -C _build",
+        "2026-12-29T10:40:22.419574Z 01O Project version: 3.9",
+        "2026-12-29T10:40:34.009664Z 01O 24/25 Tests.test_ssc_compass                        FAIL           10.74s   exit status 1",
+        "2026-12-29T10:40:34.010082Z 01O ** (iio-sensor-proxy:10498): WARNING **: 10:40:23.850: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.",
+        "2026-12-29T10:40:34.010099Z 01O AssertionError: daemon did not start in 10 seconds",
+        "2026-12-29T10:40:34.047582Z 01O 25/25 Tests.test_ssc_light                          FAIL           10.76s   exit status 1",
+        "2026-12-29T10:40:34.048131Z 01O ** (iio-sensor-proxy:10522): WARNING **: 10:40:23.905: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.",
+        "2026-12-29T10:40:34.048157Z 01O AssertionError: daemon did not start in 10 seconds",
+        "2026-12-29T10:40:34.051493Z 01O 24/25 Tests.test_ssc_compass                        FAIL           10.74s   exit status 1",
+        "2026-12-29T10:40:34.051494Z 01O 25/25 Tests.test_ssc_light                          FAIL           10.76s   exit status 1",
+        "2026-12-29T10:40:34.083319Z 01O Running unit tests on the distribution package failed",
+        "2026-12-29T10:40:35.763344Z 00O ERROR: Job failed: exit code 1"
+      ]
+    },
+    {
+      "project": 5287,
+      "pipeline": 1615926,
+      "job": 94342546,
+      "trace": "https://gitlab.freedesktop.org/api/v4/projects/5287/jobs/94342546/trace",
+      "lines": [
+        "Installing /builds/hadess/iio-sensor-proxy/libssc/mocking/ssc-server to /usr/local/bin",
+        "ℹ️  Starting QRTR server (service 400)",
+        "15/25 Tests.test_ssc_compass                        OK              0.79s",
+        "16/25 Tests.test_ssc_light                          OK              0.92s",
+        "23/25 Tests.test_ssc_compass                        OK              0.65s",
+        "24/25 Tests.test_ssc_light                          OK              0.74s",
+        "Job succeeded"
+      ]
+    }
+  ]
+}

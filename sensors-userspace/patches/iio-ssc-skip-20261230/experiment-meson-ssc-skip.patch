@@ -1,0 +1,17 @@
+diff --git a/tests/ssc-test.py b/tests/ssc-test.py
+index 16196ff..8da80a4 100755
+--- a/tests/ssc-test.py
++++ b/tests/ssc-test.py
+@@ -379,4 +379,11 @@ if __name__ == '__main__':
+     if 'umockdev' not in os.environ.get('LD_PRELOAD', ''):
+         os.execvp('umockdev-wrapper', ['umockdev-wrapper'] + sys.argv)
+ 
+-    unittest.main()
++    result = unittest.main(exit=False).result
++    if not result.wasSuccessful():
++        sys.exit(1)
++    # Meson runs one test per process. A class-level skip runs no tests.
++    if result.skipped and result.testsRun in (0, len(result.skipped)):
++        sys.exit(77)
++    if not result.testsRun:
++        sys.exit(5)

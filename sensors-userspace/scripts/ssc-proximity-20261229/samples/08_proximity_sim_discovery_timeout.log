@@ -1,0 +1,12 @@
+[fixture] simulated=true kind=synthetic_proximity note=discovery request sent, only registry 768 arrives, hard timeout before UID discovery
+** INFO: 12:00:06.100: libssc 0.4.4 starting
+** (ssccli:4207): DEBUG: 12:00:06.101: QRTR node discovered for SSC service
+** (ssccli:4207): DEBUG: 12:00:06.102: QMI device at 'qrtr://5/' ready
+** (ssccli:4207): DEBUG: 12:00:06.103: Checking sensor service availability
+** (ssccli:4207): DEBUG: 12:00:06.103: Polled 'registry' sensor for service availability
+** (ssccli:4207): DEBUG: 12:00:06.104: Message 768 for sensor 12370169555311111083 12370169555311111083
+** (ssccli:4207): DEBUG: 12:00:06.104: 'registry' sensor available, discovering sensor now
+** (ssccli:4207): DEBUG: 12:00:06.104: Discovering sensor UID for data type 'proximity'
+** (ssccli:4207): DEBUG: 12:00:06.104: Sensor discovery request sent
+** (ssccli:4207): DEBUG: 12:00:06.105: Message 768 for sensor 12370169555311111083 12370169555311111083
+[hard-timeout-runner] HARD_TIMEOUT rc=124 elapsed_ms=8000

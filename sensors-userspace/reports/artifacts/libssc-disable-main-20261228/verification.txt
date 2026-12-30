@@ -1,0 +1,45 @@
+2026-12-28T14:24:33Z
+33a0061e41d16bd41ce974b914cdb6e692ea29ce mocking: test the SSC response to disable requests
+878b5ff7e26be1fe9670a6278c7e69b3c6efc962 client: report nonzero SSC status on disable
+61d3f4676e2bc88f2b1465bba8c411abd96d6764 CHANGELOG: document changes
+PR143 3b90734dfee3207632d0450d044b8e5aecd4a4c9 mocking: add test for firmware error event
+merged tree: 27384e1ae9d934116c249bb1c8ab3f48f898f819
+ mocking/ssc_server/ssc-server.in |  7 ++++---
+ mocking/ssc_server/ssc.py        |  9 +++++++--
+ src/libssc-client-private.h      |  1 +
+ src/libssc-client.c              | 13 ++++++++++++-
+ src/libssc-sensor.c              |  2 +-
+ tests/disable-response.c         | 40 ++++++++++++++++++++++++++++++++++++++++
+ tests/meson.build                | 14 ++++++++++++++
+ 7 files changed, 79 insertions(+), 7 deletions(-)
+diff --check OK
+== sensors-userspace/patches/libssc-disable-main-20261228/0001-client-report-nonzero-SSC-status-on-disable.patch
+   subject: client: report nonzero SSC status on disable
+   长度: 正文 5 行(不含 2 行 trailer) / 最长行 70 列 / 2 段
+   OK
+== sensors-userspace/patches/libssc-disable-main-20261228/0002-mocking-test-the-SSC-response-to-disable-requests.patch
+   subject: mocking: test the SSC response to disable requests
+   长度: 正文 3 行(不含 2 行 trailer) / 最长行 68 列 / 1 段
+   OK
+VERDICT: GREEN
+shellcheck OK
+c89836afe48a6c969e045b90374916c90a063ee043a1b7d76b483d67bdcda477  debs/libmbim-glib-dev_1.32.0-2ubuntu1_amd64.deb
+dc83fbc788b57c443d381aa63e7fbc0327a968d700b56d1d9b4992d574f39bbe  debs/libprotobuf-c-dev_1.5.1-1ubuntu2_amd64.deb
+3e8f83aa4fe619d2c6c1645a84f6935e70eb70437a658419cc75f659fac1be53  debs/libqmi-glib-dev_1.38.0-1_amd64.deb
+fbbba03cd42aea766884ef05a67791eb242f00aab75e6967a47c8ba1cb9f9cb3  debs/libqrtr-glib-dev_1.2.2-2ubuntu1_amd64.deb
+94467a767d836126cf8ba699c20f41b358ee019cb0c19f0f9ebdee37ac0bc1b5  debs/libqrtr1_1.1-2ubuntu2_amd64.deb
+664e93efc6ce147e36e3709f180914926ae85de998de9698c8f46cc1bcfe7dfe  debs/protobuf-c-compiler_1.5.1-1ubuntu2_amd64.deb
+8151b2f53785fdd46b228b1765ab64bc4ba43e6f5b700e83357f5844a3bbfdba  /var/cache/apt/archives/linux-image-7.0.0-56-generic_7.0.0-56.56_amd64.deb
+QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+1.10.1
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+libprotoc 3.21.12
+Python 3.14.4
+git am main tree=c95ed9c3fc04b5db09d7eff7e83d4682cd16b9c5 OK
+git am review-143 tree=27384e1ae9d934116c249bb1c8ab3f48f898f819 OK
+2026-12-28T14:30:05Z
+init host guard rc=125
+native host guard rc=125
+arm host guard rc=125

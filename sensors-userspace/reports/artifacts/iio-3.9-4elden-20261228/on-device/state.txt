@@ -1,0 +1,104 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3002125）
+put: /tmp/iio-3.9-4elden/phase1b.sh sha=d7066f0551d78f9e0038e55504ca89ed0945a19dd296225776aa823a4d3c73a9 size=1304
+[lock] acquired（1 pid=3002124）
+== uptime
+ 17:01:26 up 1 day,  2:41,  2 users,  load average: 0.08, 0.16, 0.17
+== journal lines for unit since boot
+2
+== journal all lines since boot
+308094
+== journal unit raw
+12月 27 14:18:43 elden systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 27 14:18:43 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+== unit file
+# /usr/lib/systemd/system/iio-sensor-proxy.service
+[Unit]
+Description=IIO Sensor Proxy service
+
+[Service]
+Type=dbus
+BusName=net.hadess.SensorProxy
+ExecStart=/usr/libexec/iio-sensor-proxy
+#Uncomment this to enable debug
+#Environment="G_MESSAGES_DEBUG=all"
+
+# Lockdown
+ProtectSystem=strict
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelModules=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX AF_LOCAL AF_NETLINK AF_QIPCRTR
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+== dropins
+总计 0
+cat: '/etc/systemd/system/iio-sensor-proxy.service.d/*.conf': 没有那个文件或目录
+== b34 armed
+总计 36
+-rw-r--r--  1 root root   534 12月21日 12:55 ARMED.txt
+drwxr-xr-x 17 root root  4096 12月21日 14:45 events
+-rw-r--r--  1 root root 17670 12月21日 16:15 monitor.log
+-rw-r--r--  1 root root   120 12月21日 16:15 state
+# iio-b34 armed 20261221-125452
+host=xuqianhui
+orig_core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I
+orig_limit_core=infinity
+dropin_limitcore=0
+pkg_dir=apt
+rollback_disarm=scripts/iio-b34.sh disarm --yes
+rollback_dropin=rm -f /etc/systemd/system/iio-sensor-proxy.service.d/10-b34-core.conf && systemctl daemon-reload
+rollback_core_pattern=sysctl -w 'kernel.core_pattern=|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I'
+state_dir=/var/lib/iio-b34 (evidence; do not delete before collect)
+== monitor timer
+inactive
+inactive
+== core_pattern/limits
+|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I
+d7658960-3b5c-4985-b248-4c4c5b516419
+== timers
+NEXT                          LEFT LAST                              PASSED UNIT                         ACTIVATES
+Mon 2026-12-28 17:01:33 CST     4s Mon 2026-12-28 17:01:03 CST      25s ago elden-display-state.timer    elden-display-state.service
+Mon 2026-12-28 17:30:09 CST  28min Mon 2026-12-28 17:00:09 CST 1min 19s ago elden-resource-sample.timer  elden-resource-sample.service
+Mon 2026-12-28 17:38:22 CST  36min Mon 2026-12-28 16:08:07 CST    53min ago fwupd-refresh.timer          fwupd-refresh.service
+Mon 2026-12-28 18:00:00 CST  58min Mon 2026-12-28 17:00:00 CST 1min 28s ago fake-hwclock-save.timer      fake-hwclock-save.service
+Tue 2026-12-29 00:00:00 CST     6h Mon 2026-12-28 00:00:03 CST      17h ago dpkg-db-backup.timer         dpkg-db-backup.service
+Tue 2026-12-29 04:15:31 CST    11h Mon 2026-12-28 16:49:37 CST    11min ago apt-daily.timer              apt-daily.service
+Tue 2026-12-29 06:17:27 CST    13h Mon 2026-12-28 06:42:45 CST      10h ago apt-daily-upgrade.timer      apt-daily-upgrade.service
+Tue 2026-12-29 10:58:15 CST    17h Mon 2026-12-28 02:26:43 CST      14h ago man-db.timer                 man-db.service
+Tue 2026-12-29 14:34:33 CST    21h Mon 2026-12-28 14:34:33 CST 2h 26min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2027-01-03 03:10:50 CST 5 days Sun 2026-12-27 03:10:36 CST            - e2scrub_all.timer            e2scrub_all.service
+Mon 2027-01-04 00:30:14 CST 6 days Mon 2026-12-28 00:46:30 CST      16h ago fstrim.timer                 fstrim.service
+== failed units
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+== phosh/iio env of pid 1004
+LANG=zh_CN.UTF-8
+LANGUAGE=zh_CN:zh
+LC_ADDRESS=zh_CN.UTF-8
+LC_IDENTIFICATION=zh_CN.UTF-8
+LC_MEASUREMENT=zh_CN.UTF-8
+LC_MONETARY=zh_CN.UTF-8
+LC_NAME=zh_CN.UTF-8
+LC_NUMERIC=zh_CN.UTF-8
+LC_PAPER=zh_CN.UTF-8
+LC_TELEPHONE=zh_CN.UTF-8
+LC_TIME=zh_CN.UTF-8
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+XDG_DATA_DIRS=/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/
+USER=root
+INVOCATION_ID=606d5a1bb79541f3a4135e2edf02e607
+JOURNAL_STREAM=12:28874
+MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/system.slice/iio-sensor-proxy.service/memory.pressure
+MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
+SYSTEMD_EXEC_PID=1004
+== coredump dir
+-rw-r-----+ 1 root root    18034 12月24日 16:09 core.wlrctl.1001.cd0469bb1bbb42ac84c8dfe41d6d4c79.497149.1798099745000000.zst
+-rw-r-----+ 1 root root    18181 12月24日 16:09 core.wlrctl.1001.cd0469bb1bbb42ac84c8dfe41d6d4c79.497227.1798099746000000.zst
+-rw-r-----+ 1 root root    18078 12月24日 16:09 core.wlrctl.1001.cd0469bb1bbb42ac84c8dfe41d6d4c79.497305.1798099747000000.zst
+-rw-r-----+ 1 root root    18397 12月27日 15:49 core.wlr-ftl-close.1001.d76589603b5c4985b2484c4c5b516419.162889.1798357779000000.zst
+-rw-r-----+ 1 root root    18427 12月27日 15:49 core.wlr-ftl-close.1001.d76589603b5c4985b2484c4c5b516419.162951.1798357779000000.zst
+== gdbus introspect props
+a{sv} 8 "HasAccelerometer" b true "AccelerometerOrientation" s "undefined" "AccelerometerTilt" s "undefined" "HasAmbientLight" b true "LightLevelUnit" s "lux" "LightLevel" d 0 "HasProximity" b true "ProximityNear" b false

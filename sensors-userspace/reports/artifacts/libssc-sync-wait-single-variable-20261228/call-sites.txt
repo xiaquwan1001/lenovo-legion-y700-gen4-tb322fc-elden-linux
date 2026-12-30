@@ -1,0 +1,26 @@
+# command: git -C /tmp/libssc-fork grep -n 'ssc_common_wait_sync_context' 61d3f4676e2bc88f2b1465bba8c411abd96d6764 -- 'src/*.c' 'src/*.h'
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-client.c:428:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-client.c:444:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-common-private.h:93:ssc_common_wait_sync_context (SyncContext *ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-common.c:52:ssc_common_wait_sync_context (SyncContext *ctx) {
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-accelerometer.c:165:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-accelerometer.c:229:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-accelerometer.c:293:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-compass.c:192:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-compass.c:256:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-compass.c:320:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-gyroscope.c:160:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-gyroscope.c:224:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-gyroscope.c:288:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-light.c:155:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-light.c:221:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-light.c:285:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-magnetometer.c:160:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-magnetometer.c:224:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-magnetometer.c:288:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-proximity.c:205:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-proximity.c:270:\tssc_common_wait_sync_context (&ctx);
+61d3f4676e2bc88f2b1465bba8c411abd96d6764:src/libssc-sensor-proximity.c:340:\tssc_common_wait_sync_context (&ctx);
+
+# definition_or_declaration_matches=2
+# sync_call_sites=20

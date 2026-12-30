@@ -1,0 +1,10 @@
+tests: cover Release before the first reading
+
+Use the existing buffered accelerometer fixture. Keep the sample for
+sensor discovery, then remove it so the first Claim stays pending.
+Once the buffer is enabled, release the last client and check that
+the buffer stops and the pending Claim gets a D-Bus error. Restore the
+sample and claim again to check that the orientation is reported.
+
+See: https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/issues/442
+Assisted-by: pi coding agent (LLM)

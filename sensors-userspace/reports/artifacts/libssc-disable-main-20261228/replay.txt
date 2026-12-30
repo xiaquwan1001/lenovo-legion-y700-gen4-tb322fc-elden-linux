@@ -1,0 +1,544 @@
+BASE tree=fdda1e9e8599a72e7f38442d02272a917f29a1aa
+MAIN tree=c95ed9c3fc04b5db09d7eff7e83d4682cd16b9c5
+PR143 tree=f8e89df64c486545214fae8f081d0e65019cda0b
+COMBINED tree=27384e1ae9d934116c249bb1c8ab3f48f898f819
+BUILD b0
+Run-time dependency glib-2.0 found: YES 2.88.0
+Run-time dependency qmi-glib found: YES 1.38.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+3276351fab41d774c799f96effffd8f0247ace68c9758922a4d01e1f9d076413  b0/src/libssc.so.2
+BUILD n
+Run-time dependency glib-2.0 found: YES 2.88.0
+Run-time dependency qmi-glib found: YES 1.38.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+    werror: true
+11ac1d2c5c9ddf88fd1ed230eb4506ba369b91472b58933993cae8b25cd37d00  n/src/libssc.so.2
+BUILD both143
+Run-time dependency glib-2.0 found: YES 2.88.0
+Run-time dependency qmi-glib found: YES 1.38.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+1d985bd8b817b56c28e0fb797777de13af7b505e854302a92f8a8a300c499dba  both143/src/libssc.so.2
+BUILD san
+Run-time dependency glib-2.0 found: YES 2.88.0
+Run-time dependency qmi-glib found: YES 1.38.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+    b_sanitize  : address,undefined
+3df8f0f1a6efcb7f299bb1f0c36b5355b7d445b5920407d8a362e9089b9b05a3  san/src/libssc.so.2
+exports match b0 n: 69 entries
+BUILD a
+Run-time dependency glib-2.0 found: YES 2.84.4
+Run-time dependency qmi-glib found: YES 1.36.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+    werror     : true
+a2f9b6c4cd722b4d17696a189ce20ed205f9cce381205a5be2ac78671f0d592a  a/src/libssc.so.2
+BUILD b0arm
+Run-time dependency glib-2.0 found: YES 2.84.4
+Run-time dependency qmi-glib found: YES 1.36.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+e5a043c9f99b50b162aa94d6f32e2b353862d68db20f24bdf4c17b032163248b  b0arm/src/libssc.so.2
+BUILD comboarm
+Run-time dependency glib-2.0 found: YES 2.84.4
+Run-time dependency qmi-glib found: YES 1.36.0
+Run-time dependency libprotobuf-c found: YES 1.5.1
+2bc82891433f539f733022d570a146013c6f86e3663b6ba9b2bbaaa910952e3a  comboarm/src/libssc.so.2
+exports match b0arm a: 69 entries
+Linux (none) 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x86_64 GNU/Linux
+negative round 1
+=== NEGATIVE ===
+3276351fab41d774c799f96effffd8f0247ace68c9758922a4d01e1f9d076413  n/src/libssc.so.2
+414417f6bcd0af427cd623551fe0c2b4e159ad6fb1d174985a0f1eb53bfcf4f8  n/tests/tests-disable-response
+1/4 service - libssc:tests-disable-response-absent OK              0.10s
+2/4 service - libssc:tests-disable-response-0      OK              0.09s
+3/4 service - libssc:tests-disable-response-1      FAIL            0.10s   (exit status 250 or 0xfa)
+
+4/4 service - libssc:tests-disable-response-7      FAIL            0.09s   (exit status 250 or 0xfa)
+
+
+Ok:                2
+Fail:              2
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+rc=1 TAP_OK=2 TAP_FAIL=2
+negative round 2
+=== NEGATIVE ===
+3276351fab41d774c799f96effffd8f0247ace68c9758922a4d01e1f9d076413  n/src/libssc.so.2
+414417f6bcd0af427cd623551fe0c2b4e159ad6fb1d174985a0f1eb53bfcf4f8  n/tests/tests-disable-response
+1/4 service - libssc:tests-disable-response-absent OK              0.09s
+2/4 service - libssc:tests-disable-response-0      OK              0.09s
+3/4 service - libssc:tests-disable-response-1      FAIL            0.09s   (exit status 250 or 0xfa)
+
+4/4 service - libssc:tests-disable-response-7      FAIL            0.09s   (exit status 250 or 0xfa)
+
+
+Ok:                2
+Fail:              2
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+rc=1 TAP_OK=2 TAP_FAIL=2
+negative round 3
+=== NEGATIVE ===
+3276351fab41d774c799f96effffd8f0247ace68c9758922a4d01e1f9d076413  n/src/libssc.so.2
+414417f6bcd0af427cd623551fe0c2b4e159ad6fb1d174985a0f1eb53bfcf4f8  n/tests/tests-disable-response
+1/4 service - libssc:tests-disable-response-absent OK              0.09s
+2/4 service - libssc:tests-disable-response-0      OK              0.09s
+3/4 service - libssc:tests-disable-response-1      FAIL            0.10s   (exit status 250 or 0xfa)
+
+4/4 service - libssc:tests-disable-response-7      FAIL            0.10s   (exit status 250 or 0xfa)
+
+
+Ok:                2
+Fail:              2
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+# DEBUG: Sensor disable request sent successfully
+not ok /libssc/sensor/disable-response - ERROR:../fixed/tests/disable-response.c:29:test_disable_response: 'success' should be FALSE
+rc=1 TAP_OK=2 TAP_FAIL=2
+=== FIX ===
+11ac1d2c5c9ddf88fd1ed230eb4506ba369b91472b58933993cae8b25cd37d00  n/src/libssc.so.2
+414417f6bcd0af427cd623551fe0c2b4e159ad6fb1d174985a0f1eb53bfcf4f8  n/tests/tests-disable-response
+ 1/12 service - libssc:tests-disable-response-absent OK              0.09s
+ 2/12 service - libssc:tests-disable-response-0      OK              0.09s
+ 3/12 service - libssc:tests-disable-response-1      OK              0.09s
+ 4/12 service - libssc:tests-disable-response-7      OK              0.09s
+ 5/12 service - libssc:tests-disable-response-absent OK              0.09s
+ 6/12 service - libssc:tests-disable-response-0      OK              0.10s
+ 7/12 service - libssc:tests-disable-response-1      OK              0.09s
+ 8/12 service - libssc:tests-disable-response-7      OK              0.09s
+ 9/12 service - libssc:tests-disable-response-absent OK              0.09s
+10/12 service - libssc:tests-disable-response-0      OK              0.09s
+11/12 service - libssc:tests-disable-response-1      OK              0.09s
+12/12 service - libssc:tests-disable-response-7      OK              0.09s
+
+Ok:                12
+Fail:              0
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+rc=0 TAP_OK=12 TAP_FAIL=0
+=== SANITIZED ===
+3df8f0f1a6efcb7f299bb1f0c36b5355b7d445b5920407d8a362e9089b9b05a3  san/src/libssc.so.2
+7730693dbdd21c3ed1cc3cde11425f378af21274d9544f19a8c16b245cec6ab5  san/tests/tests-disable-response
+ 1/12 service - libssc:tests-disable-response-absent OK              0.10s
+ 2/12 service - libssc:tests-disable-response-0      OK              0.10s
+ 3/12 service - libssc:tests-disable-response-1      OK              0.10s
+ 4/12 service - libssc:tests-disable-response-7      OK              0.10s
+ 5/12 service - libssc:tests-disable-response-absent OK              0.10s
+ 6/12 service - libssc:tests-disable-response-0      OK              0.09s
+ 7/12 service - libssc:tests-disable-response-1      OK              0.10s
+ 8/12 service - libssc:tests-disable-response-7      OK              0.10s
+ 9/12 service - libssc:tests-disable-response-absent OK              0.10s
+10/12 service - libssc:tests-disable-response-0      OK              0.10s
+11/12 service - libssc:tests-disable-response-1      OK              0.09s
+12/12 service - libssc:tests-disable-response-7      OK              0.12s
+
+Ok:                12
+Fail:              0
+
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+rc=0 TAP_OK=12 TAP_FAIL=0
+=== BASE ===
+3276351fab41d774c799f96effffd8f0247ace68c9758922a4d01e1f9d076413  b0/src/libssc.so.2
+1/7 service - libssc:tests-general       OK              0.11s
+2/7 service - libssc:tests-proximity     OK              2.02s
+3/7 service - libssc:tests-light         OK              1.99s
+4/7 service - libssc:tests-accelerometer OK              4.00s
+5/7 service - libssc:tests-compass       OK              1.99s
+6/7 service - libssc:tests-magnetometer  OK              2.01s
+7/7 no-service - libssc:tests-no-service OK              0.07s
+
+Ok:                7
+Fail:              0
+
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+ok 1 /libssc/sensor/no-service
+rc=0 TAP_OK=15 TAP_FAIL=0
+=== MAIN ===
+11ac1d2c5c9ddf88fd1ed230eb4506ba369b91472b58933993cae8b25cd37d00  n/src/libssc.so.2
+414417f6bcd0af427cd623551fe0c2b4e159ad6fb1d174985a0f1eb53bfcf4f8  n/tests/tests-disable-response
+ 1/11 service - libssc:tests-general                 OK              0.11s
+ 2/11 service - libssc:tests-proximity               OK              2.65s
+ 3/11 service - libssc:tests-light                   OK              2.00s
+ 4/11 service - libssc:tests-accelerometer           OK              4.00s
+ 5/11 service - libssc:tests-compass                 OK              1.99s
+ 6/11 service - libssc:tests-magnetometer            OK              2.00s
+ 7/11 service - libssc:tests-disable-response-absent OK              0.09s
+ 8/11 service - libssc:tests-disable-response-0      OK              0.09s
+ 9/11 service - libssc:tests-disable-response-1      OK              0.09s
+10/11 service - libssc:tests-disable-response-7      OK              0.09s
+11/11 no-service - libssc:tests-no-service           OK              0.07s
+
+Ok:                11
+Fail:              0
+
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+ok 1 /libssc/sensor/no-service
+rc=0 TAP_OK=19 TAP_FAIL=0
+=== COMBINED ===
+1d985bd8b817b56c28e0fb797777de13af7b505e854302a92f8a8a300c499dba  both143/src/libssc.so.2
+7e494ddf572835d71683490442664b8aae7c0d5399da1a12973d923274ee2963  both143/tests/tests-disable-response
+ 1/11 service - libssc:tests-general                 OK              0.13s
+ 2/11 service - libssc:tests-proximity               OK              2.29s
+ 3/11 service - libssc:tests-light                   OK              1.99s
+ 4/11 service - libssc:tests-accelerometer           OK              4.00s
+ 5/11 service - libssc:tests-compass                 OK              2.00s
+ 6/11 service - libssc:tests-magnetometer            OK              2.00s
+ 7/11 service - libssc:tests-disable-response-absent OK              0.09s
+ 8/11 service - libssc:tests-disable-response-0      OK              0.09s
+ 9/11 service - libssc:tests-disable-response-1      OK              0.09s
+10/11 service - libssc:tests-disable-response-7      OK              0.09s
+11/11 no-service - libssc:tests-no-service           OK              0.07s
+
+Ok:                11
+Fail:              0
+
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+# DEBUG: Message 130 for sensor 9 9
+ok 4 /libssc/sensor/firmware-error
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+ok 1 /libssc/sensor/no-service
+rc=0 TAP_OK=20 TAP_FAIL=0
+a2f9b6c4cd722b4d17696a189ce20ed205f9cce381205a5be2ac78671f0d592a  a/src/libssc.so.2
+84e1ae199d0afe48dc34bde8bd4acf661bf6bd95e63e7a9347edd68c7045eee4  a/tests/tests-disable-response
+TEST a general default rc=0
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+TEST a disable-response absent rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+TEST a disable-response 0 rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+TEST a disable-response 1 rc=0
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+TEST a disable-response 7 rc=0
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+TEST a light default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+TEST a proximity default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+TEST a compass default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+TEST a magnetometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+TEST a accelerometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+TEST a no-service default rc=0
+ok 1 /libssc/sensor/no-service
+2bc82891433f539f733022d570a146013c6f86e3663b6ba9b2bbaaa910952e3a  comboarm/src/libssc.so.2
+33bfed06d11932a31a57041c3fcaeef036370acbe0a063c8f453550848c228c0  comboarm/tests/tests-disable-response
+TEST comboarm general default rc=0
+ok 1 /libssc/sensor/unsupported
+ok 2 /libssc/sensor/unavailable
+ok 3 /libssc/sensor/no-sample-rate
+ok 4 /libssc/sensor/firmware-error
+TEST comboarm disable-response absent rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+TEST comboarm disable-response 0 rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/disable-response
+TEST comboarm disable-response 1 rc=0
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 1
+ok 1 /libssc/sensor/disable-response
+TEST comboarm disable-response 7 rc=0
+# DEBUG: Sensor disable request failed: SSC disable request failed: response 7
+ok 1 /libssc/sensor/disable-response
+TEST comboarm light default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/light/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/light/probe-sync
+TEST comboarm proximity default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/proximity/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/proximity/probe-sync
+TEST comboarm compass default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/compass/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/compass/probe-sync
+TEST comboarm magnetometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/magnetometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/magnetometer/probe-sync
+TEST comboarm accelerometer default rc=0
+# DEBUG: Sensor disable request sent successfully
+ok 1 /libssc/sensor/accelerometer/measurements
+# DEBUG: Sensor disable request sent successfully
+ok 2 /libssc/sensor/accelerometer/probe-sync
+# DEBUG: Sensor disable request sent successfully
+ok 3 /libssc/sensor/accelerometer/mount-matrix
+TEST comboarm no-service default rc=0
+ok 1 /libssc/sensor/no-service
+02f70999bd0d548b3f439b018df746cbfc268d1d0236b1d15a0f0fc9ffdcaded  close-probe
+0044f45cfe60f5ac9dc5f03d1ebd45162704e02877e25170a83046692d7281e3  mock-disable.py
+a2f9b6c4cd722b4d17696a189ce20ed205f9cce381205a5be2ac78671f0d592a  matrix/src/libssc.so.2
+run 1 (new)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=972 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1063 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1270 error=SSC disable request failed: response 1
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1291 error=SSC disable request failed: response 7
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1515 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1607 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101403 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1064 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=101655 error=SSC disable request failed: response 1
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1254 error=SSC disable request failed: response 1 -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1267 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1513 error=SSC disable request failed: response 1
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=980 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=985 error=none
+run 2 (new)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=943 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1059 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1295 error=SSC disable request failed: response 1
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1273 error=SSC disable request failed: response 7
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1502 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1571 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101298 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1051 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=101529 error=SSC disable request failed: response 1
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1265 error=SSC disable request failed: response 1 -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1277 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1528 error=SSC disable request failed: response 1
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=945 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=950 error=none
+run 3 (new)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=967 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1052 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=2528 error=SSC disable request failed: response 1
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1264 error=SSC disable request failed: response 7
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1484 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1562 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101311 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1056 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=101561 error=SSC disable request failed: response 1
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1285 error=SSC disable request failed: response 1 -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1314 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=0 domain=ssc-client code=2 elapsed_us=1556 error=SSC disable request failed: response 1
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=989 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=974 error=none
+PASS mode=new cases=14 repeats=3
+e5a043c9f99b50b162aa94d6f32e2b353862d68db20f24bdf4c17b032163248b  matrix/src/libssc.so.2
+run 1 (old)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=942 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1016 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1054 error=none
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=1 domain=none code=0 elapsed_us=1043 error=none
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1516 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1632 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101356 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1064 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=101388 error=none
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1027 error=none -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1268 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1284 error=none
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=953 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=918 error=none
+run 2 (old)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=957 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1071 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1032 error=none
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=1 domain=none code=0 elapsed_us=1021 error=none
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1514 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1562 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101288 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1055 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=101176 error=none
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1054 error=none -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1304 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1236 error=none
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=1261 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=1206 error=none
+run 3 (old)
+absent: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=909 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1015 error=none
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1020 error=none
+ssc-failure-7: Result=SUCCESS -> Response=7 -> RETURN ok=1 domain=none code=0 elapsed_us=1349 error=none
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1473 error=QMI protocol error (3): 'Internal'
+qmi-failure-response: Result=FAILURE: Internal -> Response=1 -> RETURN ok=0 domain=qmi_protocol_error_quark code=3 elapsed_us=1783 error=QMI protocol error (3): 'Internal'
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=101536 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1361 error=none -> 130
+early-130-failure: 130 -> Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=101375 error=none
+late-130-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 domain=none code=0 elapsed_us=1282 error=none -> 130
+duplicate-reply: Result=SUCCESS -> Response=0 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1265 error=none
+duplicate-reply-failure: Result=SUCCESS -> Response=1 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 domain=none code=0 elapsed_us=1302 error=none
+discovery-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=918 error=none
+enable-response-nonzero: Result=SUCCESS -> RETURN ok=1 domain=none code=0 elapsed_us=897 error=none
+PASS mode=old cases=14 repeats=3
+
+JOB_RC=0
+[  111.754667] reboot: Power down

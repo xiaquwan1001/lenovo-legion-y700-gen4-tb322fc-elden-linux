@@ -1,0 +1,3 @@
+[PASS] U22 receipt 校验通过
+POST issue status 201
+{"iid": 443, "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/443", "state": "opened", "created_at": "2026-12-30T00:44:43.455Z", "title": "Should Meson report skipped SSC tests as SKIP?"}

@@ -1,0 +1,14 @@
+# Debian source package (path B)
+dsc: https://deb.debian.org/debian/pool/main/libs/libssc/libssc_0.4.4-2.1.dsc  sha256: 2cfe354bdf711552ae75f3b9c2d5c5c557a7c636caa452ac9abb86014f9409c3
+orig tar: libssc_0.4.4.orig.tar.gz  sha256: 716d6bd6b34d2d753060c6b54c9a87e34fae75b724c763bf9ef487efa3621587  size: 155242
+debian tar: libssc_0.4.4-2.1.debian.tar.xz  sha256: 8c1c4623366a25c62e1fbdcef3242504b56751746feaafb48160feb1eca343c8  size: 17012
+unpack: dpkg-source -x libssc_0.4.4-2.1.dsc (applies debian/patches/series)
+fetched_at_utc: 2026-12-28T11:43:30Z..11:43:32Z
+fetcher: curl -fsSL --retry 3 --max-time 120  (host xuqianhui, no proxy auth printed)
+urls:
+  https://deb.debian.org/debian/pool/main/libs/libssc/libssc_0.4.4-2.1.dsc
+  https://deb.debian.org/debian/pool/main/libs/libssc/libssc_0.4.4.orig.tar.gz
+  https://deb.debian.org/debian/pool/main/libs/libssc/libssc_0.4.4-2.1.debian.tar.xz
+dsc checksum cross-check: orig sha256 716d6bd6... and debian tar sha256 8c1c4623... match Checksums-Sha256 in dsc
+Version: 0.4.4-2.1
+Maintainer: Guido Günther <agx@sigxcpu.org>

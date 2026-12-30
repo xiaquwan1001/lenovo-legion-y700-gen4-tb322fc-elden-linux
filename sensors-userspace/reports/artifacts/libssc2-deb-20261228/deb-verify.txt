@@ -1,0 +1,176 @@
+# deb payload verification
+deb libssc.so.2 sha256: c152dc27bbd5b5db9bd6dbbaa972cb689b5ae5ae967d673a0828225ff0ec4525
+staged libssc.so.2 sha256: c152dc27bbd5b5db9bd6dbbaa972cb689b5ae5ae967d673a0828225ff0ec4525
+deb .so == packaged artifact: YES
+
+# dpkg -V equivalent on host (md5sums from DEBIAN/control vs extracted tree)
+usr/lib/aarch64-linux-gnu/libssc.so.2: OK
+usr/share/doc/libssc2/changelog.Debian.gz: OK
+usr/share/doc/libssc2/changelog.gz: OK
+usr/share/doc/libssc2/copyright: OK
+usr/include/libssc/libssc-sensor-accelerometer.h: OK
+usr/include/libssc/libssc-sensor-compass.h: OK
+usr/include/libssc/libssc-sensor-gyroscope.h: OK
+usr/include/libssc/libssc-sensor-light.h: OK
+usr/include/libssc/libssc-sensor-magnetometer.h: OK
+usr/include/libssc/libssc-sensor-proximity.h: OK
+usr/include/libssc/libssc-sensor.h: OK
+usr/include/libssc/libssc-version-private.h: OK
+usr/include/libssc/libssc.h: OK
+usr/include/libssc/ssc-common.pb-c.h: OK
+usr/include/libssc/ssc-sensor-accelerometer.pb-c.h: OK
+usr/include/libssc/ssc-sensor-gyroscope.pb-c.h: OK
+usr/include/libssc/ssc-sensor-light.pb-c.h: OK
+usr/include/libssc/ssc-sensor-magnetometer.pb-c.h: OK
+usr/include/libssc/ssc-sensor-proximity.pb-c.h: OK
+usr/include/libssc/ssc-sensor-rotationvector.pb-c.h: OK
+usr/include/libssc/ssc-sensor-suid.pb-c.h: OK
+usr/lib/aarch64-linux-gnu/pkgconfig/libssc.pc: OK
+usr/share/doc/libssc-dev/changelog.Debian.gz: OK
+usr/share/doc/libssc-dev/changelog.gz: OK
+usr/share/doc/libssc-dev/copyright: OK
+md5sums check: OK (all files match control md5sums)
+
+# deb control
+ 新格式的 Debian 软件包，格式版本 2.0。
+ 大小 36340 字节：主控包=1240 字节。
+     654 bytes,    16 lines      control
+     283 bytes,     4 lines      md5sums
+      28 bytes,     1 lines      shlibs
+    3392 bytes,    70 lines      symbols
+      65 bytes,     2 lines      triggers
+ Package: libssc2
+ Source: libssc
+ Version: 0.4.4-2.1+0001-0003
+ Architecture: arm64
+ Maintainer: Guido Günther <agx@sigxcpu.org>
+ Installed-Size: 172
+ Depends: libc6 (>= 2.17), libglib2.0-0t64 (>= 2.80.0), libprotobuf-c1 (>= 1.0.1), libqmi-glib5 (>= 1.34.0), libqmi-proxy, libqrtr-glib0 (>= 1.0.0)
+ Section: libs
+ Priority: optional
+ Multi-Arch: same
+ Homepage: https://codeberg.org/DylanVanAssche/libssc.git
+ Description: Qualcomm sensor core library - shared library
+  libssc is a library to expose the sensors managed by the Qualcomm Sensor Core
+  found in many Qualcomm System-on-Chips (SoCs) from 2018 and onwards.
+  .
+  This package contains the shared library.
+ 新格式的 Debian 软件包，格式版本 2.0。
+ 大小 22560 字节：主控包=1308 字节。
+     697 bytes,    17 lines      control
+    1625 bytes,    21 lines      md5sums
+ Package: libssc-dev
+ Source: libssc
+ Version: 0.4.4-2.1+0001-0003
+ Architecture: arm64
+ Maintainer: Guido Günther <agx@sigxcpu.org>
+ Installed-Size: 184
+ Depends: gir1.2-ssc-2 (>= 0.4.4-2.1), libglib2.0-dev, libprotobuf-c-dev, libqmi-glib-dev, libssc2 (= 0.4.4-2.1+0001-0003)
+ Provides: gir1.2-ssc-2-dev (= 0.4.4-2.1+0001-0003)
+ Section: libdevel
+ Priority: optional
+ Multi-Arch: same
+ Homepage: https://codeberg.org/DylanVanAssche/libssc.git
+ Description: Qualcomm sensor core library - development headers
+  libssc is a library to expose the sensors managed by the Qualcomm Sensor Core
+  found in many Qualcomm System-on-Chips (SoCs) from 2018 and onwards.
+  .
+  This package contains the development headers.
+# contents
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/lib/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/lib/aarch64-linux-gnu/
+-rw-r--r-- root/root    133144 2026-12-28 17:19 ./usr/lib/aarch64-linux-gnu/libssc.so.2
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/share/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/share/doc/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/share/doc/libssc2/
+-rw-r--r-- root/root       278 2026-12-28 17:19 ./usr/share/doc/libssc2/changelog.Debian.gz
+-rw-r--r-- root/root      2349 2026-12-28 17:19 ./usr/share/doc/libssc2/changelog.gz
+-rw-r--r-- root/root     36807 2026-12-28 17:19 ./usr/share/doc/libssc2/copyright
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/include/
+drwxr-xr-x root/root         0 2026-12-28 17:19 ./usr/include/libssc/
+-rw-r--r-- root/root      2353 2026-06-28 01:26 ./usr/include/libssc/libssc-sensor-accelerometer.h
+-rw-r--r-- root/root      2192 2026-06-28 01:26 ./usr/include/libssc/libssc-sensor-compass.h
+-rw-r--r-- root/root      2276 2026-06-28 01:26 ./usr/include/libssc/libssc-sensor-gyroscope.h
+-rw-r--r-- root/root      2108 2026-06-28 01:26 ./usr/include/libssc/libssc-sensor-light.h
+-rw-r--r-- root/root      2332 2026-06-28 01:26 ./usr/include/libssc/libssc-sensor-magnetometer.h
+-rw-r--r-- root/root      2219 2026-06-28 01:26 ./usr/include/libssc/libssc-sensor-proximity.h
+-rw-r--r-- root/root      2740 2026-06-28 01:26 ./usr/include/libssc/libssc-sensor.h
+-rw-r--r-- root/root      2011 2026-12-28 17:19 ./usr/include/libssc/libssc-version-private.h
+-rw-r--r-- root/root      1034 2026-06-28 01:26 ./usr/include/libssc/libssc.h
+-rw-r--r-- root/root     21790 2026-12-28 17:19 ./usr/include/libssc/ssc-common.pb-c.h
+-rw-r--r-- root/root      2728 2026-12-28 17:19 ./usr/include/libssc/ssc-sensor-accelerometer.pb-c.h
+-rw-r--r-- root/root      2606 2026-12-28 17:19 ./usr/include/libssc/ssc-sensor-gyroscope.pb-c.h
+-rw-r--r-- root/root      2489 2026-12-28 17:19 ./usr/include/libssc/ssc-sensor-light.pb-c.h
+-rw-r--r-- root/root      2708 2026-12-28 17:19 ./usr/include/libssc/ssc-sensor-magnetometer.pb-c.h
+-rw-r--r-- root/root      4471 2026-12-28 17:19 ./usr/include/libssc/ssc-sensor-proximity.pb-c.h
+-rw-r--r-- root/root      2764 2026-12-28 17:19 ./usr/include/libssc/ssc-sensor-rotationvector.pb-c.h
+-rw-r--r-- root/root      4261 2026-12-28 17:19 ./usr/include/libssc/ssc-sensor-suid.pb-c.h
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/lib/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/lib/aarch64-linux-gnu/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/lib/aarch64-linux-gnu/pkgconfig/
+-rw-r--r-- root/root       278 2026-12-28 17:19 ./usr/lib/aarch64-linux-gnu/pkgconfig/libssc.pc
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/share/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/share/doc/
+drwxrwxr-x root/root         0 2026-12-28 17:19 ./usr/share/doc/libssc-dev/
+-rw-r--r-- root/root       278 2026-12-28 17:19 ./usr/share/doc/libssc-dev/changelog.Debian.gz
+-rw-r--r-- root/root      2349 2026-12-28 17:19 ./usr/share/doc/libssc-dev/changelog.gz
+-rw-r--r-- root/root     36807 2026-12-28 17:19 ./usr/share/doc/libssc-dev/copyright
+lrwxrwxrwx root/root         0 2026-12-28 17:19 ./usr/lib/aarch64-linux-gnu/libssc.so -> libssc.so.2
+# control field set diff vs in-machine 0.4.4-2.1 (libssc2)
+same field set
+
+# delta vs in-machine 0.4.4-2.1 .so (reference is stripped, built by Debian)
+reference .so sha256: c45bc140ff26598c7ce315cad81cec8fe711dc02d70dc7788abc009a9ec88ac9
+ours .so sha256:      c152dc27bbd5b5db9bd6dbbaa972cb689b5ae5ae967d673a0828225ff0ec4525
+bl g_task_return_error: ref=16 ours=27 pristine=15
+strings only in in-machine reference (libssc-sensor.c discovery-timeout backport):
+'registry' sensor unavailable after %ds, is hexagonrpcd running?
+Sensor service discovery timed out
+priv->discovery_timeout_id
+sensor_service_discovery_timeout
+reference ELF FLAGS/sections:
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW
+  [26] .gnu_debuglink    PROGBITS         0000000000000000  0002002c
+ours ELF FLAGS/sections:
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            标志： NOW
+
+# dependency check
+our NEEDED: libglib-2.0.so.0 libgio-2.0.so.0 libgobject-2.0.so.0 libqmi-glib.so.5 libqrtr-glib.so.0 libprotobuf-c.so.1 libm.so.6 libc.so.6 ld-linux-aarch64.so.1 
+our .gnu.version_r:   000000: Version: 1  文件：libm.so.6  计数：1   0x0020: Version: 1  文件：libc.so.6  计数：1   0x0040: Version: 1  文件：ld-linux-aarch64.so.1  计数：1   0x0060: Version: 1  文件：libprotobuf-c.so.1  计数：1 
+link-time pkg-config: glib-2.0 2.84.4, qmi-glib 1.36.0, qrtr-glib 1.2.2, libprotobuf-c 1.5.1
+libqmi threshold: meson.build floor libqmi_version='1.33.4' (upstream v0.4.4); control Depends keeps libqmi-glib5 (>= 1.34.0) as in-machine; linked against 1.36.0; no versioned libqmi symbols in .gnu.version_r.
+  libqmi-glib.so.5 -> /tmp/libssc-deb-20261228/sysroot/usr/lib/aarch64-linux-gnu/libqmi-glib.so.5.11.0
+  libqrtr-glib.so.0 -> /tmp/libssc-deb-20261228/sysroot/usr/lib/aarch64-linux-gnu/libqrtr-glib.so.0.0.0
+  libprotobuf-c.so.1 -> /tmp/libssc-deb-20261228/sysroot/usr/lib/aarch64-linux-gnu/libprotobuf-c.so.1.0.0
+  libmbim-glib.so.4 -> /tmp/libssc-deb-20261228/sysroot/usr/lib/aarch64-linux-gnu/libmbim-glib.so.4.9.0
+  libglib-2.0.so.0 -> /opt/elden/arm64-trixie/usr/lib/aarch64-linux-gnu/libglib-2.0.so.0.8400.4
+  libgio-2.0.so.0 -> /opt/elden/arm64-trixie/usr/lib/aarch64-linux-gnu/libgio-2.0.so.0.8400.4
+  libgobject-2.0.so.0 -> /opt/elden/arm64-trixie/usr/lib/aarch64-linux-gnu/libgobject-2.0.so.0.8400.4
+
+# dynamic symbol set (nm -D --defined-only --with-symbol-versions)
+symbols ours=69 ref=69
+symbol set identical to in-machine 0.4.4-2.1: YES
+
+# binary checks for the three patches
+-- /tmp/libssc-deb-20261228/build-pristine/src/libssc.so.2
+   bl g_task_return_error: 15
+-- /tmp/libssc-deb-20261228/deb-x/2/usr/lib/aarch64-linux-gnu/libssc.so.2
+   bl g_task_return_error: 27
+-- 0003 wait loop (must be mov w1,#0x1 in ours, #0x0 in pristine):
+   pristine: mov	w1, #0x0                   	// #0
+   ours:     mov	w1, #0x1                   	// #1
+-- 0001 order in sensor_close_ready / sensor_open_ready (ours; g_log must precede g_task_return_error):
+0000000000009040 <sensor_close_ready>:
+    9088:	97fff2e2 	bl	5c10 <g_log@plt>
+    90e4:	97fff2cb 	bl	5c10 <g_log@plt>
+    90f0:	97fff208 	bl	5910 <g_task_return_error@plt>
+0000000000009100 <sensor_open_ready>:
+    9148:	97fff2b2 	bl	5c10 <g_log@plt>
+    9190:	97fff2a0 	bl	5c10 <g_log@plt>
+    919c:	97fff1dd 	bl	5910 <g_task_return_error@plt>

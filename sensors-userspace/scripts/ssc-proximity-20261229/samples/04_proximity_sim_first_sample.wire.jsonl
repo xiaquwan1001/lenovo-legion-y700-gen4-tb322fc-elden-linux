@@ -1,0 +1,4 @@
+{"dir":"req","tx":3,"msg_id":514,"uid_high":7000000000000000001,"uid_low":6000000000000000001}
+{"dir":"resp","tx":3,"qmi_result":0,"ssc_response":0}
+{"dir":"ind","msg_id":768,"uid_high":7000000000000000001,"uid_low":6000000000000000001}
+{"dir":"ind","msg_id":769,"uid_high":7000000000000000001,"uid_low":6000000000000000001,"payload_hex":"0801"}

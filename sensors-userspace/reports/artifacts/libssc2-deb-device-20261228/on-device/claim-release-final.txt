@@ -1,0 +1,18 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[state] iio_pid=2970851 sensors=Accelerometer,Light rounds_per_sensor=2 timeout_ms=5000 total_roundtrips=4
+[pre] Accelerometer AccelerometerOrientation='undefined'
+[round 1] sensor=Accelerometer claim=ok latency_ms=36.5 AccelerometerOrientation_after_claim='undefined'
+[round 1] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 1] sensor=Accelerometer release=ok latency_ms=9.3 cpu_ticks_delta=1 pid_before=2970851 pid_after=2970851
+[round 2] sensor=Accelerometer claim=ok latency_ms=11.9 AccelerometerOrientation_after_claim='undefined'
+[round 2] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 2] sensor=Accelerometer release=ok latency_ms=9.4 cpu_ticks_delta=0 pid_before=2970851 pid_after=2970851
+[pre] Light LightLevel=0.0
+[round 1] sensor=Light claim=ok latency_ms=206.6 LightLevel_after_claim=0.0
+[round 1] sensor=Light LightLevel_after_wait=0.0
+[round 1] sensor=Light release=ok latency_ms=2.6 cpu_ticks_delta=0 pid_before=2970851 pid_after=2970851
+[round 2] sensor=Light claim=ok latency_ms=210.9 LightLevel_after_claim=0.0
+[round 2] sensor=Light LightLevel_after_wait=0.0
+[round 2] sensor=Light release=ok latency_ms=8.6 cpu_ticks_delta=1 pid_before=2970851 pid_after=2970851
+[summary] roundtrips=4 failures=0 max_call_ms=210.9 iio_pid_start=2970851 iio_pid_end=2970851 cpu_ticks_total=2
+RESULT=PASS

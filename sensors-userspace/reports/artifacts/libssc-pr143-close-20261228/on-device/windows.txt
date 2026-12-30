@@ -1,0 +1,207 @@
+CASE 1-control
+EXIT 0
+OBS us=25391 phase=init result=success response=0
+OBS us=26022 phase=init result=success response=0
+OBS us=26529 phase=init result=success response=0
+BEGIN open us=26804
+OBS us=27169 phase=open result=success response=0
+WINDOW us=528473 phase=open samples=13 errors=0
+BEGIN control us=528493
+WINDOW us=3528915 phase=control samples=75 errors=0
+BEGIN close us=3528923
+OBS us=3529465 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=564
+WINDOW us=5029916 phase=close samples=0 errors=0
+BEGIN repeat us=5029928
+OBS us=5030459 phase=repeat result=success response=0
+SEND phase=repeat ok=1 error=none
+WINDOW us=6530879 phase=repeat samples=0 errors=0
+CASE 1-idle
+EXIT 0
+OBS us=3896 phase=init result=success response=0
+OBS us=4477 phase=init result=success response=0
+OBS us=5024 phase=init result=success response=0
+BEGIN close us=5255
+OBS us=5510 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=262
+WINDOW us=1505835 phase=close samples=0 errors=0
+BEGIN unknown-uid us=1505845
+OBS us=1506410 phase=unknown-uid result=success response=0
+SEND phase=unknown-uid ok=1 error=none
+WINDOW us=3006424 phase=unknown-uid samples=0 errors=0
+CASE 1-extra514
+EXIT 0
+OBS us=3986 phase=init result=success response=0
+OBS us=4594 phase=init result=success response=0
+OBS us=5091 phase=init result=success response=0
+BEGIN open us=5366
+OBS us=5708 phase=open result=success response=0
+WINDOW us=506872 phase=open samples=13 errors=0
+BEGIN extra514 us=506892
+OBS us=507645 phase=extra514 result=success response=0
+SEND phase=extra514 ok=1 error=none
+EVENT us=510265 phase=extra514 id=130 target=1 samples=0 bytes=0803
+EVENT us=529269 phase=extra514 id=130 target=1 samples=0 bytes=0802
+WINDOW us=3508192 phase=extra514 samples=0 errors=2
+BEGIN close us=3508217
+OBS us=3509071 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=912
+WINDOW us=5009728 phase=close samples=0 errors=0
+CASE 1-payload
+EXIT 0
+OBS us=4408 phase=init result=success response=0
+OBS us=4981 phase=init result=success response=0
+OBS us=5497 phase=init result=success response=0
+BEGIN open us=5782
+OBS us=6141 phase=open result=success response=0
+WINDOW us=507557 phase=open samples=12 errors=0
+BEGIN payload us=507578
+OBS us=508416 phase=payload result=success response=0
+SEND phase=payload ok=1 error=none
+WINDOW us=2009287 phase=payload samples=0 errors=0
+BEGIN close us=2009309
+OBS us=2009993 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=728
+WINDOW us=3510052 phase=close samples=0 errors=0
+CASE 2-control
+EXIT 0
+OBS us=4080 phase=init result=success response=0
+OBS us=4710 phase=init result=success response=0
+OBS us=5229 phase=init result=success response=0
+BEGIN open us=5580
+OBS us=5927 phase=open result=success response=0
+WINDOW us=506670 phase=open samples=12 errors=0
+BEGIN control us=506676
+WINDOW us=3507373 phase=control samples=75 errors=0
+BEGIN close us=3507384
+OBS us=3508007 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=658
+WINDOW us=5008675 phase=close samples=0 errors=0
+BEGIN repeat us=5008683
+OBS us=5009662 phase=repeat result=success response=0
+SEND phase=repeat ok=1 error=none
+WINDOW us=6510198 phase=repeat samples=0 errors=0
+CASE 2-idle
+EXIT 0
+OBS us=4312 phase=init result=success response=0
+OBS us=4961 phase=init result=success response=0
+OBS us=5507 phase=init result=success response=0
+BEGIN close us=5833
+OBS us=6106 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=283
+WINDOW us=1506390 phase=close samples=0 errors=0
+BEGIN unknown-uid us=1506416
+OBS us=1507404 phase=unknown-uid result=success response=0
+SEND phase=unknown-uid ok=1 error=none
+WINDOW us=3008219 phase=unknown-uid samples=0 errors=0
+CASE 2-extra514
+EXIT 0
+OBS us=3387 phase=init result=success response=0
+OBS us=3986 phase=init result=success response=0
+OBS us=4499 phase=init result=success response=0
+BEGIN open us=4803
+OBS us=5141 phase=open result=success response=0
+WINDOW us=505926 phase=open samples=13 errors=0
+BEGIN extra514 us=505946
+OBS us=507086 phase=extra514 result=success response=0
+SEND phase=extra514 ok=1 error=none
+EVENT us=507164 phase=extra514 id=130 target=1 samples=0 bytes=0803
+EVENT us=528504 phase=extra514 id=130 target=1 samples=0 bytes=0802
+WINDOW us=3507331 phase=extra514 samples=0 errors=2
+BEGIN close us=3507356
+OBS us=3508226 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=928
+WINDOW us=5009236 phase=close samples=0 errors=0
+CASE 2-payload
+EXIT 0
+OBS us=4913 phase=init result=success response=0
+OBS us=5563 phase=init result=success response=0
+OBS us=6107 phase=init result=success response=0
+BEGIN open us=6484
+OBS us=6842 phase=open result=success response=0
+WINDOW us=507648 phase=open samples=13 errors=0
+BEGIN payload us=507665
+OBS us=508483 phase=payload result=success response=0
+SEND phase=payload ok=1 error=none
+WINDOW us=2008545 phase=payload samples=0 errors=0
+BEGIN close us=2008561
+OBS us=2009105 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=573
+WINDOW us=3509310 phase=close samples=0 errors=0
+CASE 3-control
+EXIT 0
+OBS us=4848 phase=init result=success response=0
+OBS us=5480 phase=init result=success response=0
+OBS us=6036 phase=init result=success response=0
+BEGIN open us=6374
+OBS us=6754 phase=open result=success response=0
+WINDOW us=507396 phase=open samples=12 errors=0
+BEGIN control us=507417
+WINDOW us=3507574 phase=control samples=75 errors=0
+BEGIN close us=3507594
+OBS us=3508437 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=916
+WINDOW us=5008724 phase=close samples=0 errors=0
+BEGIN repeat us=5008750
+OBS us=5009733 phase=repeat result=success response=0
+SEND phase=repeat ok=1 error=none
+WINDOW us=6510692 phase=repeat samples=0 errors=0
+CASE 3-idle
+EXIT 0
+OBS us=4183 phase=init result=success response=0
+OBS us=4804 phase=init result=success response=0
+OBS us=5314 phase=init result=success response=0
+BEGIN close us=6823
+OBS us=7105 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=288
+WINDOW us=1508223 phase=close samples=0 errors=0
+BEGIN unknown-uid us=1508247
+OBS us=1509205 phase=unknown-uid result=success response=0
+SEND phase=unknown-uid ok=1 error=none
+WINDOW us=3010339 phase=unknown-uid samples=0 errors=0
+CASE 3-extra514
+EXIT 0
+OBS us=4362 phase=init result=success response=0
+OBS us=4919 phase=init result=success response=0
+OBS us=5436 phase=init result=success response=0
+BEGIN open us=10553
+OBS us=10918 phase=open result=success response=0
+WINDOW us=511646 phase=open samples=13 errors=0
+BEGIN extra514 us=511666
+OBS us=512739 phase=extra514 result=success response=0
+SEND phase=extra514 ok=1 error=none
+EVENT us=512821 phase=extra514 id=130 target=1 samples=0 bytes=0803
+EVENT us=546026 phase=extra514 id=130 target=1 samples=0 bytes=0802
+WINDOW us=3513781 phase=extra514 samples=0 errors=2
+BEGIN close us=3513808
+OBS us=3514671 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=918
+WINDOW us=5014918 phase=close samples=0 errors=0
+CASE 3-payload
+EXIT 0
+OBS us=4968 phase=init result=success response=0
+OBS us=5646 phase=init result=success response=0
+OBS us=6210 phase=init result=success response=0
+BEGIN open us=6597
+OBS us=6959 phase=open result=success response=0
+WINDOW us=507911 phase=open samples=12 errors=0
+BEGIN payload us=507916
+OBS us=508294 phase=payload result=success response=0
+SEND phase=payload ok=1 error=none
+WINDOW us=2009383 phase=payload samples=1 errors=0
+BEGIN close us=2009401
+OBS us=2010014 phase=close result=success response=0
+RETURN ok=1 error=none
+DURATION close_us=644
+WINDOW us=3510751 phase=close samples=0 errors=0

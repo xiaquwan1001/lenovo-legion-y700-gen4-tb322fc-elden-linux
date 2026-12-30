@@ -1,0 +1,26 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3036738）
+63 /tmp/iio-3.9-4elden/journal-claims.txt
+[lock] acquired（1 pid=3036762）
+get: sensors-userspace/reports/artifacts/iio-3.9-4elden-20261228/on-device/journal-claims.txt sha=8f0345410d96671303b0e98579e4e77e4c3bc673035248d1e26a90538b58300d size=7408
+[lock] acquired（1 pid=3036737）
+TMP_CHECK
+systemd-private-d76589603b5c4985b2484c4c5b516419-iio-sensor-proxy.service-jJjTuh
+BACKUP
+80-iio-sensor-proxy.rules
+backup-report.txt
+dpkg-l.txt
+dpkg-status.txt
+iio-sensor-proxy_3.9-1_arm64.deb
+iio-sensor-proxy.3.9-1.bin
+iio-sensor-proxy.list
+iio-sensor-proxy.md5sums
+iio-sensor-proxy.service
+monitor-sensor.3.9-1.bin
+net.hadess.SensorProxy.conf
+net.hadess.SensorProxy.policy
+versions.txt
+PROCS
+1
+0
+0

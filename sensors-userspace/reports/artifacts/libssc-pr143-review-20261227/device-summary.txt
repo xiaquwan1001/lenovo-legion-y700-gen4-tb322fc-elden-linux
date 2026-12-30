@@ -1,0 +1,26 @@
+libssc PR #143 review: on-device tests (2026-12-27 21:17 CST)
+device: TB322FC/elden, kernel 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+
+temp libssc.so.2 sha256 ceb3c726eec1da003757f3e12efcc93ee62e5503dc0702be7bc20a8a125e525a
+(temp build = PR HEAD 3b90734 + device-test-only hooks SSC_TEST_STREAM_TYPE / SSC_TEST_AFTER_OPEN_514 / SSC_TEST_DOUBLE_DISABLE)
+system libssc unchanged: c45bc140ff26598c7ce315cad81cec8fe711dc02d70dc7788abc009a9ec88ac9
+system ssccli unchanged: 07d2e24cfbcce2dda2c8298beaf1338b0648698f44e409b4614cf879f4425f3f
+
+s1 forced on-change open:
+  Message 130 (payload 0803, invalid type 3) at 21:17:50.858; open fails immediately;
+  "Unable to open accelerometer sensor: Sensor firmware error: invalid type (3)"; rc=253. No hang.
+s2 continuous open, then send 514 (on-change) while operating at 21:17:51.407:
+  two Message 130 events:
+    21:17:51.408 payload 0803 (INVALID_TYPE 3)
+    21:17:51.414 payload 0802 (NOT_SUPPORTED 2)
+  Correction (2026-12-28): all 12 samples preceded the extra 514; no new 1025 until close.
+  libssc logged only debug "Message 130"; NO warning/error; ssccli rc=0.
+s3 forced on-change open fails (130 0803), then close (disable) + second disable (hook):
+  OPEN_OK=0 ERR=Sensor firmware error: invalid type (3); CLOSE_OK=1 ERR=(none);
+  no Message 130 for either disable request on this firmware.
+s4 continuous open + close + second disable (hook):
+  OPEN_OK=1; CLOSE_OK=1; no Message 130 for either disable request.
+
+cleanup: /tmp/ssc-pr143-review-exp removed; services iio-sensor-proxy + ssc-udp-relay active;
+ssccli comm count 5 (normal relay children), device-review 0, iio-sensor-prox 1.
+full logs: device-s1.log device-s2.log device-s3.log device-s4.log device-cleanup.log

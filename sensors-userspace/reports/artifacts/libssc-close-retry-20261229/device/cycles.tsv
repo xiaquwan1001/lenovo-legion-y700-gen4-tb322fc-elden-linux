@@ -1,0 +1,73 @@
+case	round	strict	arm	sensor	glib	rc	critical	enable_msg	close1	close2	close3	live1_raw	live1_public	live2_raw	live2_public	strict_trap
+1-main-base-accelerometer	1	0	main-base	accelerometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+1-main-base-compass	1	0	main-base	compass	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-main-base-light	1	0	main-base	light	2.90.2	0	1	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-main-base-magnetometer	1	0	main-base	magnetometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+1-main-clear-accelerometer	1	0	main-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+1-main-clear-compass	1	0	main-clear	compass	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-main-clear-light	1	0	main-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-main-clear-magnetometer	1	0	main-clear	magnetometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+1-strict-main-base-accelerometer	1	1	main-base	accelerometer	2.90.2	134	1	513	tx=5 msg=10 res=0 resp=0	-	-	15	15	-	-	1
+1-strict-main-base-light	1	1	main-base	light	2.90.2	134	1	514	tx=5 msg=10 res=0 resp=0	-	-	2	3	-	-	1
+1-strict-main-clear-accelerometer	1	1	main-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+1-strict-main-clear-light	1	1	main-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-strict-svc-base-accelerometer	1	1	svc-base	accelerometer	2.90.2	134	1	513	tx=5 msg=10 res=0 resp=0	-	-	15	15	-	-	1
+1-strict-svc-base-light	1	1	svc-base	light	2.90.2	134	1	514	tx=5 msg=10 res=0 resp=0	-	-	2	3	-	-	1
+1-strict-svc-clear-accelerometer	1	1	svc-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+1-strict-svc-clear-light	1	1	svc-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-svc-base-accelerometer	1	0	svc-base	accelerometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+1-svc-base-compass	1	0	svc-base	compass	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-svc-base-light	1	0	svc-base	light	2.90.2	0	1	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	3	3	0
+1-svc-base-magnetometer	1	0	svc-base	magnetometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+1-svc-clear-accelerometer	1	0	svc-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+1-svc-clear-compass	1	0	svc-clear	compass	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+1-svc-clear-light	1	0	svc-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	3	3	0
+1-svc-clear-magnetometer	1	0	svc-clear	magnetometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	5	5	0
+2-main-base-accelerometer	2	0	main-base	accelerometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+2-main-base-compass	2	0	main-base	compass	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-main-base-light	2	0	main-base	light	2.90.2	0	1	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-main-base-magnetometer	2	0	main-base	magnetometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	5	5	0
+2-main-clear-accelerometer	2	0	main-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+2-main-clear-compass	2	0	main-clear	compass	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-main-clear-light	2	0	main-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-main-clear-magnetometer	2	0	main-clear	magnetometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+2-strict-main-base-accelerometer	2	1	main-base	accelerometer	2.90.2	134	1	513	tx=5 msg=10 res=0 resp=0	-	-	15	15	-	-	1
+2-strict-main-base-light	2	1	main-base	light	2.90.2	134	1	514	tx=5 msg=10 res=0 resp=0	-	-	2	3	-	-	1
+2-strict-main-clear-accelerometer	2	1	main-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+2-strict-main-clear-light	2	1	main-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-strict-svc-base-accelerometer	2	1	svc-base	accelerometer	2.90.2	134	1	513	tx=5 msg=10 res=0 resp=0	-	-	15	15	-	-	1
+2-strict-svc-base-light	2	1	svc-base	light	2.90.2	134	1	514	tx=5 msg=10 res=0 resp=0	-	-	2	3	-	-	1
+2-strict-svc-clear-accelerometer	2	1	svc-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+2-strict-svc-clear-light	2	1	svc-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-svc-base-accelerometer	2	0	svc-base	accelerometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+2-svc-base-compass	2	0	svc-base	compass	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-svc-base-light	2	0	svc-base	light	2.90.2	0	1	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-svc-base-magnetometer	2	0	svc-base	magnetometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+2-svc-clear-accelerometer	2	0	svc-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+2-svc-clear-compass	2	0	svc-clear	compass	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-svc-clear-light	2	0	svc-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+2-svc-clear-magnetometer	2	0	svc-clear	magnetometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+3-main-base-accelerometer	3	0	main-base	accelerometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	14	14	0
+3-main-base-compass	3	0	main-base	compass	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-main-base-light	3	0	main-base	light	2.90.2	0	1	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-main-base-magnetometer	3	0	main-base	magnetometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+3-main-clear-accelerometer	3	0	main-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+3-main-clear-compass	3	0	main-clear	compass	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-main-clear-light	3	0	main-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-main-clear-magnetometer	3	0	main-clear	magnetometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+3-strict-main-base-accelerometer	3	1	main-base	accelerometer	2.90.2	134	1	513	tx=5 msg=10 res=0 resp=0	-	-	15	15	-	-	1
+3-strict-main-base-light	3	1	main-base	light	2.90.2	134	1	514	tx=5 msg=10 res=0 resp=0	-	-	2	3	-	-	1
+3-strict-main-clear-accelerometer	3	1	main-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+3-strict-main-clear-light	3	1	main-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-strict-svc-base-accelerometer	3	1	svc-base	accelerometer	2.90.2	134	1	513	tx=5 msg=10 res=0 resp=0	-	-	15	15	-	-	1
+3-strict-svc-base-light	3	1	svc-base	light	2.90.2	134	1	514	tx=5 msg=10 res=0 resp=0	-	-	2	3	-	-	1
+3-strict-svc-clear-accelerometer	3	1	svc-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+3-strict-svc-clear-light	3	1	svc-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	3	3	2	3	0
+3-svc-base-accelerometer	3	0	svc-base	accelerometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+3-svc-base-compass	3	0	svc-base	compass	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-svc-base-light	3	0	svc-base	light	2.90.2	0	1	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-svc-base-magnetometer	3	0	svc-base	magnetometer	2.90.2	0	1	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0
+3-svc-clear-accelerometer	3	0	svc-clear	accelerometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	15	15	15	15	0
+3-svc-clear-compass	3	0	svc-clear	compass	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-svc-clear-light	3	0	svc-clear	light	2.90.2	0	0	514	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	2	3	2	3	0
+3-svc-clear-magnetometer	3	0	svc-clear	magnetometer	2.90.2	0	0	513	tx=5 msg=10 res=0 resp=0	tx=6 msg=10 res=0 resp=0	tx=8 msg=10 res=0 resp=0	6	6	6	6	0

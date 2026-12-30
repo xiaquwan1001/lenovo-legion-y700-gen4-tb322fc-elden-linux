@@ -1,0 +1,12 @@
+{
+ "profiles": {
+  "iio-sensor-proxy": {
+   "repo": "hadess/iio-sensor-proxy",
+   "channel": "gitlab",
+   "advisory_rules": [
+    "U12"
+   ],
+   "reason": "Scope confirmed by user: rate limits apply to kernel or upstreams with explicit frequency feedback. No such feedback found in project preferences, escalation records, or maintainer replies on !421 and !422. Keep raw event counts. Re-evaluate if feedback changes."
+  }
+ }
+}

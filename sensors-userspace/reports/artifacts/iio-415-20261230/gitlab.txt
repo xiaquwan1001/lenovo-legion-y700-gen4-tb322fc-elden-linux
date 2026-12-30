@@ -1,0 +1,21 @@
+version 5973200 a0d7a3568140ec418c89de2ea01090d114b8edd6 2026-10-18T19:06:47.713Z 1
+src/iio-sensor-proxy.c 3720 5f60cfc3ccafdbf057c8e5bf61fcb25b6a5f01d554f33043bf7c9e8143fb772d
+version 6289319 535456177409a97d920f6004ff8abff9ea02b71d 2026-12-29T17:53:20.769Z 1
+src/iio-sensor-proxy.c 3720 5f60cfc3ccafdbf057c8e5bf61fcb25b6a5f01d554f33043bf7c9e8143fb772d
+2026-09-28T16:39:07.609Z dylanvanassche 3685005 a14a2986417e8142d9377abbb0a13027cd1c8876 None approved this merge request
+2026-10-18T05:27:09.945Z dylanvanassche 3719544 69880b050147020cda84dbf63a6f5c0ce3819cb5 None Discussed this MR with other maintainers:
+
+- It would be cleaner of the DBus name advertisement is delayed until the sensors are discovered. This way, a Claim will only happen once iio-sensor-peoxy is truly ready.
+- Normally, running find_sensors() before initializing DBus should handle this race condition cleanly.
+
+Could you adjust the patch to reflect this? Thanks for working on this!
+2026-12-29T10:39:27.105Z xuqianhui 3881700 37ad6419cdf39fc7679b13cb22cb8da7dd249a76 None mentioned in merge request !421
+2026-12-29T12:25:00.632Z xuqianhui 3881805 ab0463790f1cbef7ef49e8e327d98fcba894fcd7 None mentioned in merge request !422
+2026-12-29T17:53:21.816Z agx 3882232 14da7e16b672bc74017a878966180303c1564e65 None added 7 commits
+2026-12-29T17:56:01.237Z agx 3882244 03d3cbcc9eec2edb89352748bc0b32550d3b754c 1176 Does that need to move?
+2026-12-29T17:56:01.414Z agx 3882245 27e28595ad8ae9dbf163dee1660b37deda135f7d None The approach looks good to me. Two things to note:
+
+- libssc can retry up to 100s (if I read that right), with `DefaultTimeoutStartSec=90s` and our type `dbus` systemd might thing we're dead now. Should we bump `TimeoutStartSec` to 120s then?
+
+- since we take the bus name late starting services on the command line will now not be blocked early and can trip us up due to parallel initialization. I think we can ignore this here for now but should open a follow up.
+2026-12-29T17:56:01.584Z agx 3882246 93d7f1c9165351b5c2dad74de65cc12fff6514a2 792 `data->ret` is now never assigned so I think we can drop it (or we find a place to assign an error)

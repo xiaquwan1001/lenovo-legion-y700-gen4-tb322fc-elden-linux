@@ -1,0 +1,75 @@
+TB322FC / elden — selected lines from libssc-pr143-review-20261227 (no new device run)
+SHA256 of local raw files:
+07012209f57562a11e1200fea6c6d67fc54768d980fdbc29c793676b2f38dce6  device-s1.log
+da4ee14475abb810f082586c0fc4a08e1480857616286557ea610146930b49b4  device-s2.log
+f6609886d6f55eb0a1a33242cd72068b2b7bea5a324da6bcc53b2eac9ce26c17  device-s3.log
+716a2e0d8d7ed7b20385911b1455101bac4b7b47ca71c6772ec87ac39696eb00  device-s4.log
+cc42743350a2b6ba7959b7b7b4c3e8e7eedc9bc4504aeb321d6801dcb704a452  device-debug-d1.log
+f3db50f145934a993c48f4dc6786467e567a6b45a6500134ece4fc40ec241c47  device-debug-d2.log
+
+device-s2.log: all Message 1025 and Message 130 lines, plus selected request/response fields
+500:** (ssccli:765030): DEBUG: 21:17:50.930: Message 1025 for sensor 7037810611998542250 6360260105974108950
+528:** (ssccli:765030): DEBUG: 21:17:50.971: Message 1025 for sensor 7037810611998542250 6360260105974108950
+556:** (ssccli:765030): DEBUG: 21:17:51.013: Message 1025 for sensor 7037810611998542250 6360260105974108950
+584:** (ssccli:765030): DEBUG: 21:17:51.051: Message 1025 for sensor 7037810611998542250 6360260105974108950
+612:** (ssccli:765030): DEBUG: 21:17:51.091: Message 1025 for sensor 7037810611998542250 6360260105974108950
+640:** (ssccli:765030): DEBUG: 21:17:51.131: Message 1025 for sensor 7037810611998542250 6360260105974108950
+668:** (ssccli:765030): DEBUG: 21:17:51.171: Message 1025 for sensor 7037810611998542250 6360260105974108950
+696:** (ssccli:765030): DEBUG: 21:17:51.211: Message 1025 for sensor 7037810611998542250 6360260105974108950
+724:** (ssccli:765030): DEBUG: 21:17:51.251: Message 1025 for sensor 7037810611998542250 6360260105974108950
+752:** (ssccli:765030): DEBUG: 21:17:51.291: Message 1025 for sensor 7037810611998542250 6360260105974108950
+780:** (ssccli:765030): DEBUG: 21:17:51.332: Message 1025 for sensor 7037810611998542250 6360260105974108950
+808:** (ssccli:765030): DEBUG: 21:17:51.371: Message 1025 for sensor 7037810611998542250 6360260105974108950
+809:Accelerometer sensor measurement: X=0.100556 Y=-0.234632 Z=-9.548077 m/s²
+810:** Message: 21:17:51.407: SSC_TEST sending 514 on-change request while operating (7037810611998542250 6360260105974108950)
+823:<<<<<<   transaction = 5
+834:<<<<<<   value      = 21:00:0A:12:09:16:D3:AC:47:DE:2E:44:58:11:AA:C9:A5:B4:76:53:AB:61:15:02:02:00:00:1A:04:08:01:10:00:22:00
+849:<<<<<<   transaction = 5
+851:<<<<<<   message     = "Control" (0x0020)
+853:<<<<<<   type       = "Result" (0x02)
+856:<<<<<<   translated = SUCCESS
+863:<<<<<<   type       = "Response" (0x11)
+866:<<<<<<   translated = 0
+880:<<<<<<   transaction = 18
+882:<<<<<<   message     = "Report Large" (0x0022)
+891:<<<<<<   value      = 28:00:0A:12:09:16:D3:AC:47:DE:2E:44:58:11:AA:C9:A5:B4:76:53:AB:61:12:12:0D:82:00:00:00:11:3D:D5:68:47:70:00:00:00:1A:02:08:03
+894:** (ssccli:765030): DEBUG: 21:17:51.408: Message 130 for sensor 7037810611998542250 6360260105974108950
+907:<<<<<<   transaction = 19
+909:<<<<<<   message     = "Report Large" (0x0022)
+918:<<<<<<   value      = 28:00:0A:12:09:16:D3:AC:47:DE:2E:44:58:11:AA:C9:A5:B4:76:53:AB:61:12:12:0D:82:00:00:00:11:FF:D6:68:47:70:00:00:00:1A:02:08:02
+921:** (ssccli:765030): DEBUG: 21:17:51.414: Message 130 for sensor 7037810611998542250 6360260105974108950
+922:** INFO: 21:17:54.237: Disabling sensor (7037810611998542250 6360260105974108950)
+935:<<<<<<   transaction = 6
+946:<<<<<<   value      = 21:00:0A:12:09:16:D3:AC:47:DE:2E:44:58:11:AA:C9:A5:B4:76:53:AB:61:15:0A:00:00:00:1A:04:08:01:10:00:22:00
+961:<<<<<<   transaction = 6
+963:<<<<<<   message     = "Control" (0x0020)
+965:<<<<<<   type       = "Result" (0x02)
+968:<<<<<<   translated = SUCCESS
+975:<<<<<<   type       = "Response" (0x11)
+978:<<<<<<   translated = 0
+980:** (ssccli:765030): DEBUG: 21:17:54.238: Sensor disable request sent successfully
+
+Disable controls: selected lines (s3's 130 precedes disable)
+device-debug-d2.log:64:OPEN_OK=1 ERR=(none)
+device-debug-d2.log:115:** INFO: 21:33:54.813: Disabling sensor (7037810611998542250 6360260105974108950)
+device-debug-d2.log:118:** Message: 21:33:55.215: SSC_TEST probing disable requests: same=7037810611998542250, bogus=0xdeadbeef, suid, bad-payload
+device-debug-d2.log:119:** Message: 21:33:55.221: SSC_TEST disable-same-idle transport send succeeded
+device-debug-d2.log:120:** Message: 21:33:55.221: SSC_TEST disable-bogus-uid transport send succeeded
+device-debug-d2.log:121:** Message: 21:33:55.221: SSC_TEST disable-suid transport send succeeded
+device-debug-d2.log:122:** Message: 21:33:55.221: SSC_TEST disable-bad-payload transport send succeeded
+device-debug-d2.log:123:CLOSE_OK=1 ERR=(none)
+device-debug-d1.log:64:OPEN_OK=1 ERR=(none)
+device-debug-d1.log:79:** Message: 21:33:45.522: SSC_TEST sending disable with non-empty payload while operating
+device-debug-d1.log:80:** Message: 21:33:45.527: SSC_TEST disable-bad-payload-active transport send succeeded
+device-debug-d1.log:81:** INFO: 21:33:47.020: Disabling sensor (7037810611998542250 6360260105974108950)
+device-debug-d1.log:83:CLOSE_OK=1 ERR=(none)
+device-s4.log:64:OPEN_OK=1 ERR=(none)
+device-s4.log:116:** INFO: 21:17:59.157: Disabling sensor (7037810611998542250 6360260105974108950)
+device-s4.log:118:** Message: 21:17:59.461: SSC_TEST sending second disable request (7037810611998542250 6360260105974108950)
+device-s4.log:119:CLOSE_OK=1 ERR=(none)
+device-s3.log:58:** Message: 21:17:54.302: SSC_TEST override stream_type=1 (was 0)
+device-s3.log:61:** (process:765111): DEBUG: 21:17:54.303: Message 130 for sensor 7037810611998542250 6360260105974108950
+device-s3.log:64:OPEN_OK=0 ERR=Sensor firmware error: invalid type (3)
+device-s3.log:65:** INFO: 21:17:55.108: Disabling sensor (7037810611998542250 6360260105974108950)
+device-s3.log:67:** Message: 21:17:55.413: SSC_TEST sending second disable request (7037810611998542250 6360260105974108950)
+device-s3.log:68:CLOSE_OK=1 ERR=(none)

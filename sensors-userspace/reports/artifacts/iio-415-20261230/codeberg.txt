@@ -1,0 +1,17 @@
+https://codeberg.org/DylanVanAssche/libssc/pulls/143 sensor: fail pending task on SSC firmware error event (message 130)
+author xuqianhui merged_by DylanVanAssche merged_at 2026-12-28T15:55:38+01:00 sha 3b90734dfee3207632d0450d044b8e5aecd4a4c9
+review 2499116 DylanVanAssche REQUEST_CHANGES
+review 2502320 DylanVanAssche APPROVED
+https://codeberg.org/DylanVanAssche/libssc/pulls/144 client: report nonzero SSC status on disable
+author xuqianhui merged_by DylanVanAssche merged_at 2026-12-29T12:55:08+01:00 sha 8a8be3032842cf66dbd7d30c78f1f5757729bdfd
+review 2504761 DylanVanAssche APPROVED
+https://codeberg.org/DylanVanAssche/libssc/pulls/133 sensor:End processing when we never get a message
+author agx merged_by DylanVanAssche merged_at 2026-09-09T19:43:52+02:00 sha 54dd13e36d65c21263cf5b0f4a70c230a77b26bc
+https://codeberg.org/DylanVanAssche/libssc/pulls/119 Do not install mocks and inject build path for Python Protobuf files
+author DylanVanAssche merged_by DylanVanAssche merged_at 2026-05-30T19:51:16+02:00 sha 79d1c40dec7b2c93f2a6c130d58371bc538ca858
+2026-12-28T13:49:43+01:00 30889577 DylanVanAssche > close() ignores a nonzero SSC response status. Would you prefer a separate patch for that?
+
+Given we start handling errors for opening now, maybe we should fix this as well? Would you mind to spin up a patch as well for this given you know in depth the root cause of this?
+
+If so, will this be in this PR or a separate one?
+2026-12-28T15:54:47+01:00 30896198 xuqianhui Yes, happy to. I’ll send a separate PR with a regression test. The status comes back in the disable reply itself, so this doesn’t need the message 130 handling in #143.

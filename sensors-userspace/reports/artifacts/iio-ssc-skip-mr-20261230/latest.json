@@ -1,0 +1,152 @@
+{
+ "schema": "upstream-gate/receipt/1",
+ "schema_rev": 2,
+ "engine": "cpg",
+ "generated_at": "2026-12-30T08:47:02Z",
+ "profile": "iio-sensor-proxy",
+ "channel": "gitlab",
+ "kind": "mr",
+ "repo": "hadess/iio-sensor-proxy",
+ "draft": "sensors-userspace/drafts/iio-ssc-skip-mr-20261230/mr-description.md",
+ "draft_sha256": "b0d5933ee61eed916ea5e09e84b44424f75c46d6bacf9b6f6bd95509a29f86c3",
+ "inputs_sha256": "b0d5933ee61eed916ea5e09e84b44424f75c46d6bacf9b6f6bd95509a29f86c3",
+ "ttl_until": "2026-12-30T12:47:02Z",
+ "strict": false,
+ "disabled_rules": {},
+ "advisory_rules": [
+  "U12"
+ ],
+ "backends": {},
+ "escalations": [],
+ "peer_review": null,
+ "rc": 0,
+ "exit_style": "legacy",
+ "counts": {
+  "pass": 19,
+  "warn": 5,
+  "fail": 0,
+  "skip": 0
+ },
+ "results": [
+  {
+   "id": "U14",
+   "level": "PASS",
+   "msg": "hadess/iio-sensor-proxy 不在拒绝名单"
+  },
+  {
+   "id": "U1",
+   "level": "PASS",
+   "msg": "落点已声明：tests/ssc-test.py: Meson test exit protocol for the SSC unit tests"
+  },
+  {
+   "id": "U2",
+   "level": "PASS",
+   "msg": "动机已声明：Distinguish skipped SSC tests from executed tests in the Meson summary"
+  },
+  {
+   "id": "U3",
+   "level": "PASS",
+   "msg": "复用了：tests/meson.build:20 per-method test processes and unittest skips from !423"
+  },
+  {
+   "id": "U4",
+   "level": "WARN",
+   "msg": "查重命中 5 条，选择另起一线：new:no existing MR reports Meson SKIP for skipped SSC tests; #443 is the issue accepting …（确认已说明为何不能贴入）"
+  },
+  {
+   "id": "U20",
+   "level": "PASS",
+   "msg": "文件级查重无重叠（查 184 个 PR / 本草稿 1 文件）"
+  },
+  {
+   "id": "U5",
+   "level": "PASS",
+   "msg": "非新功能，不要求先问"
+  },
+  {
+   "id": "U6",
+   "level": "PASS",
+   "msg": "通道可用（非归档、对应入口开启）"
+  },
+  {
+   "id": "U7",
+   "level": "PASS",
+   "msg": "长度/噪声通过（11 行 / 777 字符）"
+  },
+  {
+   "id": "U8",
+   "level": "PASS",
+   "msg": "证据锚点：test-count"
+  },
+  {
+   "id": "U9",
+   "level": "PASS",
+   "msg": "已含披露（Assisted-by 或仓允许的披露形态）"
+  },
+  {
+   "id": "U10",
+   "level": "WARN",
+   "msg": "正文无 Signed-off-by；非内核不默认要求，项目明确要求时用 --dco，勿代签"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "单主题"
+  },
+  {
+   "id": "U11",
+   "level": "PASS",
+   "msg": "files-changed=1"
+  },
+  {
+   "id": "U12",
+   "level": "WARN",
+   "msg": "[advisory] comments_24h=3 ≥ 硬线 3（无历史合并档：冷/敌意通道批量刷屏）"
+  },
+  {
+   "id": "U12",
+   "level": "WARN",
+   "msg": "comments_7d=6 ≥ 软线 6"
+  },
+  {
+   "id": "U13",
+   "level": "PASS",
+   "msg": "该 kind 不需要回帖风格后端"
+  },
+  {
+   "id": "U15",
+   "level": "WARN",
+   "msg": "未给 --reviewed-by（确认：不看 AI 输出，你能口述每处改动为什么吗？）"
+  },
+  {
+   "id": "U16",
+   "level": "PASS",
+   "msg": "环境已声明：master 6715cb6c; Debian Trixie (Python 3.13.5, Meson 1.7.0) and Forky (Python 3.14.11, Me…"
+  },
+  {
+   "id": "U17",
+   "level": "PASS",
+   "msg": "最小复现已声明：Run meson test -C _build without QRTR: 26 OK, four SSC tests print Ran 0 tests; with this…"
+  },
+  {
+   "id": "U26",
+   "level": "PASS",
+   "msg": "无因果归因措辞"
+  },
+  {
+   "id": "U18",
+   "level": "PASS",
+   "msg": "改动面已声明：tests/ssc-test.py: exit 77 when Meson runs one selected test and unittest skipped it with…"
+  },
+  {
+   "id": "U19",
+   "level": "PASS",
+   "msg": "该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）"
+  },
+  {
+   "id": "U22",
+   "level": "PASS",
+   "msg": "posted body 与草稿一致且无本地路径"
+  }
+ ]
+}

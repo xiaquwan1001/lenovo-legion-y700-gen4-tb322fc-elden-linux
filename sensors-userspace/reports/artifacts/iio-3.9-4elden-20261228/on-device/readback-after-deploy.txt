@@ -1,0 +1,37 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3027581）
+== date/boot
+2026-12-28T17:10:18+08:00
+ 17:10:18 up 1 day,  2:50,  2 users,  load average: 0.15, 0.18, 0.18
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+== package
+iio-sensor-proxy 3.9-4elden
+libssc2 0.4.4-2.1
+dpkg_V_rc=0
+apt_hold=iio-sensor-proxy libssc-bin libssc2 
+== binary
+b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432  /usr/libexec/iio-sensor-proxy
+3fcecefe8385ad6fe3a7eaf7cefcfa664e589549573412fede9315c101947ae9  /usr/bin/monitor-sensor
+== unit
+active
+ActiveState=active
+SubState=running
+MainPID=2570331
+NRestarts=0
+proc_exe=/usr/libexec/iio-sensor-proxy
+proc_exe_sha=b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432
+cpu_ticks_5s: before=6 after=6 delta=0
+== props
+a{sv} 8 "HasAccelerometer" b true "AccelerometerOrientation" s "undefined" "AccelerometerTilt" s "undefined" "HasAmbientLight" b true "LightLevelUnit" s "lux" "LightLevel" d 0 "HasProximity" b true "ProximityNear" b false
+== journal assertions since boot (all units, iio only)
+0
+== coredumps for iio-sensor-proxy in this boot
+2
+== failed units
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+== screen dpms
+On
+Off
+On

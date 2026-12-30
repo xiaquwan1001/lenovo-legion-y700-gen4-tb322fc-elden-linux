@@ -1,0 +1,504 @@
+ssc-ab: 成功
+ssc-local: 成功
+base/libssc.so.2: 成功
+fixed/libssc.so.2: 成功
+tablet.sh: 成功
+CASE 1-base-accelerometer rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117750939323
+OPEN us=117750940310
+LIVE samples=12 last=117751410260 errors=0
+CLOSE us=117751440832
+RETURN us=117751441496 ok=1 domain=- code=0 error=none
+END us=117751941619 inflight=0 post=0 errors=0
+CASE 1-fixed-accelerometer rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117752003636
+OPEN us=117752004406
+LIVE samples=13 last=117752491697 errors=0
+CLOSE us=117752504804
+RETURN us=117752505666 ok=1 domain=- code=0 error=none
+END us=117753006327 inflight=0 post=0 errors=0
+CASE 1-base-light rc=0
+START sensor=light mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=117753058452
+OPEN us=117753259813
+LIVE samples=3 last=117753662346 errors=0
+CLOSE us=117753760299
+RETURN us=117753761132 ok=1 domain=- code=0 error=none
+END us=117754261257 inflight=0 post=0 errors=0
+CASE 1-fixed-light rc=0
+START sensor=light mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=117754334091
+OPEN us=117754535407
+LIVE samples=3 last=117754937505 errors=0
+CLOSE us=117755036268
+RETURN us=117755036914 ok=1 domain=- code=0 error=none
+END us=117755537215 inflight=0 post=0 errors=0
+CASE 1-base-magnetometer rc=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=117755590201
+OPEN us=117755590923
+LIVE samples=5 last=117756066365 errors=0
+CLOSE us=117756092134
+RETURN us=117756092901 ok=1 domain=- code=0 error=none
+END us=117756594038 inflight=0 post=0 errors=0
+CASE 1-fixed-magnetometer rc=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=117756645013
+OPEN us=117756645595
+LIVE samples=5 last=117757066313 errors=0
+CLOSE us=117757146585
+RETURN us=117757147107 ok=1 domain=- code=0 error=none
+END us=117757647874 inflight=0 post=0 errors=0
+CASE 1-base-compass rc=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=117757697902
+OPEN us=117758064203
+LIVE samples=3 last=117758466432 errors=0
+CLOSE us=117758564769
+RETURN us=117758566117 ok=1 domain=- code=0 error=none
+END us=117759066699 inflight=0 post=0 errors=0
+CASE 1-fixed-compass rc=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=117759141038
+OPEN us=117759464205
+LIVE samples=3 last=117759866085 errors=0
+CLOSE us=117759964573
+RETURN us=117759966365 ok=1 domain=- code=0 error=none
+END us=117760466600 inflight=0 post=0 errors=0
+CASE 1-base-cycles rc=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117760520338
+OPEN us=117760521189
+LIVE samples=12 last=117760984262 errors=0
+CLOSE us=117761021233
+RETURN us=117761022154 ok=1 domain=- code=0 error=none
+END us=117761522253 inflight=0 post=0 errors=0
+BEGIN cycle=2 us=117761522276
+OPEN us=117761523889
+LIVE samples=12 last=117761984665 errors=0
+CLOSE us=117762024029
+RETURN us=117762024554 ok=1 domain=- code=0 error=none
+END us=117762525445 inflight=1 post=0 errors=0
+BEGIN cycle=3 us=117762525470
+OPEN us=117762527213
+LIVE samples=13 last=117763026761 errors=0
+CLOSE us=117763027975
+RETURN us=117763028735 ok=1 domain=- code=0 error=none
+END us=117763529606 inflight=0 post=0 errors=0
+CASE 1-fixed-cycles rc=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117763596241
+OPEN us=117763597030
+LIVE samples=12 last=117764068098 errors=0
+CLOSE us=117764097581
+RETURN us=117764098382 ok=1 domain=- code=0 error=none
+END us=117764599411 inflight=0 post=0 errors=0
+BEGIN cycle=2 us=117764599436
+OPEN us=117764601237
+LIVE samples=12 last=117765069410 errors=0
+CLOSE us=117765101592
+RETURN us=117765102155 ok=1 domain=- code=0 error=none
+END us=117765602758 inflight=0 post=0 errors=0
+BEGIN cycle=3 us=117765602780
+OPEN us=117765604455
+LIVE samples=12 last=117766070938 errors=0
+CLOSE us=117766105177
+RETURN us=117766105955 ok=1 domain=- code=0 error=none
+END us=117766606369 inflight=0 post=0 errors=0
+CASE 1-fixed-short rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117766878030
+OPEN us=117766878720
+LIVE samples=12 last=117767353439 errors=0
+CLOSE us=117767379180
+RETURN us=117767379856 ok=1 domain=- code=0 error=none
+END us=117767880801 inflight=0 post=0 errors=0
+CASE 1-base-hold rc=0
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117766673551
+OPEN us=117766674353
+LIVE samples=54 last=117768835891 errors=0
+CLOSE us=117768874647
+RETURN us=117768875485 ok=1 domain=- code=0 error=none
+END us=117769375597 inflight=1 post=0 errors=0
+CASE 1-base-short rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117769657921
+OPEN us=117769658740
+LIVE samples=13 last=117770157196 errors=0
+CLOSE us=117770159391
+RETURN us=117770159779 ok=1 domain=- code=0 error=none
+END us=117770660026 inflight=0 post=0 errors=0
+CASE 1-fixed-hold rc=0
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117769453911
+OPEN us=117769454682
+LIVE samples=55 last=117771639412 errors=0
+CLOSE us=117771655677
+RETURN us=117771656542 ok=1 domain=- code=0 error=none
+END us=117772157368 inflight=0 post=0 errors=0
+CASE 2-fixed-accelerometer rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117772225248
+OPEN us=117772225961
+LIVE samples=13 last=117772720591 errors=0
+CLOSE us=117772726344
+RETURN us=117772727067 ok=1 domain=- code=0 error=none
+END us=117773227958 inflight=0 post=0 errors=0
+CASE 2-base-accelerometer rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117773292393
+OPEN us=117773293186
+LIVE samples=12 last=117773762250 errors=0
+CLOSE us=117773793845
+RETURN us=117773794628 ok=1 domain=- code=0 error=none
+END us=117774294810 inflight=0 post=0 errors=0
+CASE 2-fixed-light rc=0
+START sensor=light mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=117774373828
+OPEN us=117774575160
+LIVE samples=3 last=117774977314 errors=0
+CLOSE us=117775075717
+RETURN us=117775076537 ok=1 domain=- code=0 error=none
+END us=117775577276 inflight=0 post=0 errors=0
+CASE 2-base-light rc=0
+START sensor=light mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=117775638735
+OPEN us=117775840078
+LIVE samples=3 last=117776241835 errors=0
+CLOSE us=117776341186
+RETURN us=117776341628 ok=1 domain=- code=0 error=none
+END us=117776841960 inflight=0 post=0 errors=0
+CASE 2-fixed-magnetometer rc=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=117776900379
+OPEN us=117776901000
+LIVE samples=5 last=117777365808 errors=0
+CLOSE us=117777401755
+RETURN us=117777402175 ok=1 domain=- code=0 error=none
+END us=117777902731 inflight=0 post=0 errors=0
+CASE 2-base-magnetometer rc=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=117777976312
+OPEN us=117777976928
+LIVE samples=5 last=117778466068 errors=0
+CLOSE us=117778478006
+RETURN us=117778478439 ok=1 domain=- code=0 error=none
+END us=117778979026 inflight=0 post=0 errors=0
+CASE 2-fixed-compass rc=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=117779036286
+OPEN us=117779364153
+LIVE samples=3 last=117779766329 errors=0
+CLOSE us=117779864790
+RETURN us=117779866115 ok=1 domain=- code=0 error=none
+END us=117780366863 inflight=0 post=0 errors=0
+CASE 2-base-compass rc=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=117780432369
+OPEN us=117780764157
+LIVE samples=3 last=117781165749 errors=0
+CLOSE us=117781264605
+RETURN us=117781265694 ok=1 domain=- code=0 error=none
+END us=117781765998 inflight=0 post=0 errors=0
+CASE 2-fixed-cycles rc=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117781817630
+OPEN us=117781818194
+LIVE samples=12 last=117782294694 errors=0
+CLOSE us=117782319366
+RETURN us=117782320150 ok=1 domain=- code=0 error=none
+END us=117782820915 inflight=0 post=0 errors=0
+BEGIN cycle=2 us=117782820940
+OPEN us=117782822389
+LIVE samples=12 last=117783296259 errors=0
+CLOSE us=117783323246
+RETURN us=117783323999 ok=1 domain=- code=0 error=none
+END us=117783824436 inflight=0 post=0 errors=0
+BEGIN cycle=3 us=117783824458
+OPEN us=117783825973
+LIVE samples=12 last=117784297424 errors=0
+CLOSE us=117784326574
+RETURN us=117784327213 ok=1 domain=- code=0 error=none
+END us=117784827648 inflight=0 post=0 errors=0
+CASE 2-base-cycles rc=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117784878826
+OPEN us=117784879392
+LIVE samples=12 last=117785339261 errors=0
+CLOSE us=117785379467
+RETURN us=117785380237 ok=1 domain=- code=0 error=none
+END us=117785880528 inflight=1 post=0 errors=0
+BEGIN cycle=2 us=117785880551
+OPEN us=117785881983
+LIVE samples=13 last=117786381053 errors=0
+CLOSE us=117786382125
+RETURN us=117786382486 ok=1 domain=- code=0 error=none
+END us=117786883389 inflight=0 post=0 errors=0
+BEGIN cycle=3 us=117786883411
+OPEN us=117786884891
+LIVE samples=13 last=117787382217 errors=0
+CLOSE us=117787385692
+RETURN us=117787386388 ok=1 domain=- code=0 error=none
+END us=117787887542 inflight=0 post=0 errors=0
+CASE 2-base-short rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117788159023
+OPEN us=117788159557
+LIVE samples=12 last=117788624290 errors=0
+CLOSE us=117788659630
+RETURN us=117788660396 ok=1 domain=- code=0 error=none
+END us=117789161318 inflight=0 post=0 errors=0
+CASE 2-fixed-hold rc=0
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117787953916
+OPEN us=117787954505
+LIVE samples=55 last=117790146546 errors=0
+CLOSE us=117790154691
+RETURN us=117790155421 ok=1 domain=- code=0 error=none
+END us=117790656145 inflight=0 post=0 errors=0
+CASE 2-fixed-short rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117790934753
+OPEN us=117790935433
+LIVE samples=13 last=117791428108 errors=0
+CLOSE us=117791436345
+RETURN us=117791437056 ok=1 domain=- code=0 error=none
+END us=117791937619 inflight=0 post=0 errors=0
+CASE 2-base-hold rc=0
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117790728633
+OPEN us=117790729224
+LIVE samples=55 last=117792909969 errors=0
+CLOSE us=117792929872
+RETURN us=117792930661 ok=1 domain=- code=0 error=none
+END us=117793431342 inflight=0 post=0 errors=0
+CASE 3-base-accelerometer rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117793508951
+OPEN us=117793509483
+LIVE samples=12 last=117793991621 errors=0
+CLOSE us=117794009943
+RETURN us=117794010350 ok=1 domain=- code=0 error=none
+END us=117794510449 inflight=0 post=0 errors=0
+CASE 3-fixed-accelerometer rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117794565289
+OPEN us=117794565822
+LIVE samples=12 last=117795033074 errors=0
+CLOSE us=117795065996
+RETURN us=117795066707 ok=1 domain=- code=0 error=none
+END us=117795567633 inflight=0 post=0 errors=0
+CASE 3-base-light rc=0
+START sensor=light mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=117795659175
+OPEN us=117795860319
+LIVE samples=3 last=117796261851 errors=0
+CLOSE us=117796361521
+RETURN us=117796362245 ok=1 domain=- code=0 error=none
+END us=117796863013 inflight=0 post=0 errors=0
+CASE 3-fixed-light rc=0
+START sensor=light mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=117796936612
+OPEN us=117797137747
+LIVE samples=3 last=117797540098 errors=0
+CLOSE us=117797638870
+RETURN us=117797639611 ok=1 domain=- code=0 error=none
+END us=117798140073 inflight=0 post=0 errors=0
+CASE 3-base-magnetometer rc=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=117798198066
+OPEN us=117798198557
+LIVE samples=5 last=117798666556 errors=0
+CLOSE us=117798699047
+RETURN us=117798699778 ok=1 domain=- code=0 error=none
+END us=117799200748 inflight=0 post=0 errors=0
+CASE 3-fixed-magnetometer rc=0
+START sensor=magnetometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=mag h=17197831577311578755 l=7800927900598070162
+BEGIN cycle=1 us=117799264733
+OPEN us=117799265231
+LIVE samples=4 last=117799666364 errors=0
+CLOSE us=117799765641
+RETURN us=117799766032 ok=1 domain=- code=0 error=none
+END us=117800266749 inflight=1 post=0 errors=0
+CASE 3-base-compass rc=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=117800325514
+OPEN us=117800664206
+LIVE samples=3 last=117801066361 errors=0
+CLOSE us=117801164227
+RETURN us=117801165317 ok=1 domain=- code=0 error=none
+END us=117801666411 inflight=0 post=0 errors=0
+CASE 3-fixed-compass rc=0
+START sensor=compass mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=rotv h=11591090518199008144 l=16650227176490521676
+BEGIN cycle=1 us=117801736796
+OPEN us=117802064200
+LIVE samples=3 last=117802466420 errors=0
+CLOSE us=117802564901
+RETURN us=117802565565 ok=1 domain=- code=0 error=none
+END us=117803066087 inflight=0 post=0 errors=0
+CASE 3-base-cycles rc=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117803129767
+OPEN us=117803130381
+LIVE samples=12 last=117803605715 errors=0
+CLOSE us=117803631352
+RETURN us=117803632191 ok=1 domain=- code=0 error=none
+END us=117804133108 inflight=0 post=0 errors=0
+BEGIN cycle=2 us=117804133117
+OPEN us=117804134025
+LIVE samples=12 last=117804607102 errors=0
+CLOSE us=117804634076
+RETURN us=117804634865 ok=1 domain=- code=0 error=none
+END us=117805135213 inflight=0 post=0 errors=0
+BEGIN cycle=3 us=117805135235
+OPEN us=117805136756
+LIVE samples=12 last=117805608270 errors=0
+CLOSE us=117805637214
+RETURN us=117805637665 ok=1 domain=- code=0 error=none
+END us=117806138228 inflight=0 post=0 errors=0
+CASE 3-fixed-cycles rc=0
+START sensor=accelerometer mode=cycles lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117806211955
+OPEN us=117806212535
+LIVE samples=12 last=117806690828 errors=0
+CLOSE us=117806713213
+RETURN us=117806713960 ok=1 domain=- code=0 error=none
+END us=117807214451 inflight=0 post=0 errors=0
+BEGIN cycle=2 us=117807214474
+OPEN us=117807215953
+LIVE samples=12 last=117807691610 errors=0
+CLOSE us=117807716062
+RETURN us=117807716454 ok=1 domain=- code=0 error=none
+END us=117808217633 inflight=0 post=0 errors=0
+BEGIN cycle=3 us=117808217656
+OPEN us=117808219231
+LIVE samples=12 last=117808692767 errors=0
+CLOSE us=117808719261
+RETURN us=117808719978 ok=1 domain=- code=0 error=none
+END us=117809220784 inflight=0 post=0 errors=0
+CASE 3-fixed-short rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117809487724
+OPEN us=117809488394
+LIVE samples=13 last=117809974703 errors=0
+CLOSE us=117809988793
+RETURN us=117809989515 ok=1 domain=- code=0 error=none
+END us=117810489592 inflight=0 post=0 errors=0
+CASE 3-base-hold rc=0
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117809282031
+OPEN us=117809282586
+LIVE samples=55 last=117811456570 errors=0
+CLOSE us=117811483593
+RETURN us=117811484287 ok=1 domain=- code=0 error=none
+END us=117811985018 inflight=0 post=0 errors=0
+CASE 3-base-short rc=0
+START sensor=accelerometer mode=once lib=/tmp/ssc-ab.lzai2qHv/base/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117812279868
+OPEN us=117812280510
+LIVE samples=13 last=117812779150 errors=0
+CLOSE us=117812781466
+RETURN us=117812782168 ok=1 domain=- code=0 error=none
+END us=117813282785 inflight=0 post=0 errors=0
+CASE 3-fixed-hold rc=0
+START sensor=accelerometer mode=hold lib=/tmp/ssc-ab.lzai2qHv/fixed/libssc.so.2
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117812074347
+OPEN us=117812074853
+LIVE samples=55 last=117814260973 errors=0
+CLOSE us=117814275183
+RETURN us=117814275916 ok=1 domain=- code=0 error=none
+END us=117814776259 inflight=0 post=0 errors=0
+CASE local-accelerometer rc=0
+START sensor=accelerometer mode=cycles lib=./ssc-local
+TARGET type=accel h=7037810611998542250 l=6360260105974108950
+BEGIN cycle=1 us=117814859364
+OPEN us=117814859965
+LIVE samples=13 last=117815341790 errors=0
+CLOSE us=117815360492
+LOCAL raw=0 substitute=1
+RETURN us=117815360945 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=117815861877 inflight=0 post=0 errors=0
+BEGIN cycle=2 us=117815861902
+OPEN us=117815863419
+LIVE samples=12 last=117816344166 errors=0
+CLOSE us=117816363782
+LOCAL raw=0 substitute=7
+RETURN us=117816364486 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 7
+END us=117816864701 inflight=0 post=0 errors=0
+BEGIN cycle=3 us=117816864711
+OPEN us=117816865534
+LIVE samples=12 last=117817345195 errors=0
+CLOSE us=117817366294
+LOCAL raw=0 substitute=1
+RETURN us=117817367011 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=117817868147 inflight=0 post=0 errors=0
+CASE local-light rc=0
+START sensor=light mode=cycles lib=./ssc-local
+TARGET type=ambient_light h=5230347032368999062 l=3046173514946711665
+BEGIN cycle=1 us=117817921225
+OPEN us=117818122342
+LIVE samples=3 last=117818524762 errors=0
+CLOSE us=117818623405
+LOCAL raw=0 substitute=1
+RETURN us=117818624201 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=117819124488 inflight=0 post=0 errors=0
+BEGIN cycle=2 us=117819124517
+OPEN us=117819326022
+LIVE samples=3 last=117819728429 errors=0
+CLOSE us=117819826453
+LOCAL raw=0 substitute=7
+RETURN us=117819827256 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 7
+END us=117820328238 inflight=0 post=0 errors=0
+BEGIN cycle=3 us=117820328252
+OPEN us=117820529626
+LIVE samples=3 last=117820931677 errors=0
+CLOSE us=117821030081
+LOCAL raw=0 substitute=1
+RETURN us=117821030817 ok=0 domain=ssc-client code=2 error=SSC disable request failed: response 1
+END us=117821530847 inflight=0 post=0 errors=0
+run_rc=0

@@ -1,0 +1,10 @@
+iio-sensor-proxy: fail delayed claims when the last client releases
+
+When the last client releases a sensor before its first measurement,
+the pending Claim() invocation stays in
+sensor_startup_dbus_invocations_delayed[] until another Claim() or the
+D-Bus timeout. Drain and reject that batch in client_release() before
+stopping the driver.
+
+Fixes: https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/work_items/442
+Assisted-by: pi coding agent (LLM)

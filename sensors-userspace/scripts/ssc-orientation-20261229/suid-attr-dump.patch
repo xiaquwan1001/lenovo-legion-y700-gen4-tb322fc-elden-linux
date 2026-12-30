@@ -1,0 +1,61 @@
+--- a/src/libssc-sensor.c
++++ b/src/libssc-sensor.c
+@@ -325,6 +325,21 @@
+ 			return;
+ 		}
+ 
++		/* SSC_SUID_PROBE (2026-12-29, read-only): dump every SUID response entry.
++		 * format: SUIDRESP data_type=<dt> n_uid=<n> uids=<high>:<low>,... */
++		{
++			GString *ud = g_string_new (NULL);
++			for (gsize i = 0; i < suid_msg->n_uid; i++)
++				g_string_append_printf (ud, "%s%016" G_GINT64_MODIFIER "x:%016" G_GINT64_MODIFIER "x",
++					i ? "," : "",
++					(guint64) suid_msg->uid[i]->high,
++					(guint64) suid_msg->uid[i]->low);
++			g_debug ("SUIDRESP data_type=%s n_uid=%zu uids=%s",
++				 suid_msg->data_type ? suid_msg->data_type : "",
++				 (size_t) suid_msg->n_uid, suid_msg->n_uid ? ud->str : "-");
++			g_string_free (ud, TRUE);
++		}
++
+ 		/* Intercept requests for service discovery first */
+ 		if (suid_msg != NULL && suid_msg->n_uid > 0 && g_strcmp0 (suid_msg->data_type, "registry") == 0) {
+ 			/* 'registry' sensor found, service available */
+@@ -338,6 +353,13 @@
+ 			return;
+ 		}
+ 
++		/* SSC_SUID_PROBE (2026-12-29): empty data_type asks the registry for all sensors;
++		 * keep printing SUIDRESP lines and let an external timeout terminate the probe. */
++		if (priv->data_type != NULL && priv->data_type[0] == '\0') {
++			ssc_suid_response__free_unpacked (suid_msg, NULL);
++			return;
++		}
++
+ 		if (!priv->service_available) {
+ 			priv->service_retries++;
+ 			ssc_suid_response__free_unpacked (suid_msg, NULL);
+@@ -403,6 +425,22 @@
+ 			return;
+ 		}
+ 
++		/* SSC_ATTR_PROBE (2026-12-27, read-only): dump every attribute value.
++		 * format: ATTRPROBE id=<id> n=<count> f:/i:/s:/b:<values...> */
++		for (gsize i = 0; i < attr_msg->n_attr; i++) {
++			GString *dump = g_string_new (NULL);
++			for (gsize j = 0; j < attr_msg->attr[i]->value_array->n_v; j++) {
++				SscAttrValue *v = attr_msg->attr[i]->value_array->v[j];
++				if (v->has_f) g_string_append_printf (dump, " f:%g", (double) v->f);
++				if (v->has_i) g_string_append_printf (dump, " i:%" G_GUINT64_FORMAT, (guint64) v->i);
++				if (v->has_b) g_string_append_printf (dump, " b:%d", v->b ? 1 : 0);
++				if (v->s) g_string_append_printf (dump, " s:%s", v->s);
++			}
++			g_debug ("ATTRPROBE id=%d n=%zu%s", attr_msg->attr[i]->id,
++				 (size_t) attr_msg->attr[i]->value_array->n_v, dump->str);
++			g_string_free (dump, TRUE);
++		}
++
+ 		for (gsize i = 0; i < attr_msg->n_attr; i++) {
+ 			switch (attr_msg->attr[i]->id) {
+ 		       		case SSC_ATTRIBUTE_NAME:

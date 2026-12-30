@@ -1,0 +1,50 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+put: /tmp/libssc2-pathb-20261228/base-and-backup.sh sha=fbd76f150176fb7fe61643ff0367ca33adff313a4dad0c44ada6c955e1bba964 size=3145
+put: /tmp/libssc2-pathb-20261228/libssc2_0.4.4-2.1+0001-0003b_arm64.deb sha=e5f6f791ccf7a524617124a00f725a4dd56d221817cd9bac6670799113398b63 size=36704
+put: /tmp/libssc2-pathb-20261228/libssc2_0.4.4-2.1_arm64.deb sha=a05d3fb33323183b847e9264f57485b278fbc42f9854119edfdcd20db1b589d0 size=37720
+=== base-and-backup 2026-12-28T20:59:14+08:00 ===
+hostname=elden
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+arch=aarch64
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+root_fstype=ext4
+tmp_fstype=tmpfs
+=== package baseline ===
+dpkg-query: 没有找到与 libssc-dev 相匹配的软件包
+dpkg-query: 没有找到与 gir1.2-ssc-2 相匹配的软件包
+iio-sensor-proxy 3.9-4elden hold ok installed
+libssc-bin 0.4.4-2.1 hold ok installed
+libssc2 0.4.4-2.1 hold ok installed
+libssc_so_sha=c45bc140ff26598c7ce315cad81cec8fe711dc02d70dc7788abc009a9ec88ac9
+libssc_so_size=133248
+dpkg_V_libssc2_begin
+dpkg_V_libssc2_rc=0
+apt_hold=iio-sensor-proxy libssc-bin libssc2 
+=== diversion baseline ===
+no_libssc2_diversion
+=== dependency baseline ===
+libglib2.0-0t64 2.90.2-1
+libprotobuf-c1 1.5.1-1+b2
+libqmi-glib5 1.38.0-1+b1
+libqmi-proxy 1.38.0-1+b1
+libqrtr-glib0 1.4.0-1+b1
+=== iio baseline ===
+active
+ActiveState=active
+SubState=running
+MainPID=2575872
+NRestarts=0
+iio_proc_sha=b4a8cc5de3d5ec886495144b3388787c3a8cff0c8974d8d1e171a8775949b432
+=== source deb hashes on device ===
+a05d3fb33323183b847e9264f57485b278fbc42f9854119edfdcd20db1b589d0  /tmp/libssc2-pathb-20261228/libssc2_0.4.4-2.1_arm64.deb
+e5f6f791ccf7a524617124a00f725a4dd56d221817cd9bac6670799113398b63  /tmp/libssc2-pathb-20261228/libssc2_0.4.4-2.1+0001-0003b_arm64.deb
+Package: libssc2
+Version: 0.4.4-2.1
+Architecture: arm64
+Package: libssc2
+Version: 0.4.4-2.1+0001-0003b
+Architecture: arm64
+backup_dir=/root/libssc2-pathb-backup-20261228
+backup_sha=c45bc140ff26598c7ce315cad81cec8fe711dc02d70dc7788abc009a9ec88ac9  /root/libssc2-pathb-backup-20261228/libssc.so.2.orig
+a05d3fb33323183b847e9264f57485b278fbc42f9854119edfdcd20db1b589d0  /root/libssc2-pathb-backup-20261228/libssc2_0.4.4-2.1_arm64.deb
+BACKUP_GATE=PASS

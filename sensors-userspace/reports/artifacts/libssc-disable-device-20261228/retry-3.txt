@@ -1,0 +1,271 @@
+Linux (none) 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x86_64 GNU/Linux
+df754a298b1e63936f0bd986ba40c9f1394fa601bea19ec3f982afd2448e0481  retry-probe
+7cf0e6c360e7b93f7d5f7d1d6e317ebd94e6e61d8a99a7f17677eb6c4b7f50f2  bundle/base/libssc.so.2
+336157ceb8a7b2b044c67967b4d73d79309e1dcb21f6b671523510b0d3a876bf  bundle/fixed/libssc.so.2
+96c5bfeeeb363b1f3971cdc51ecb8694af33fd5ccf566ce42301a1e255aa5d6c  bundle/retry/libssc.so.2
+9d94f3a458ad2c07aafdddac6a4a6424b536cdd94484263d6bc866688aede649  bundle/standalone/libssc.so.2
+e35473d97e03b3f7e6c2f6711dd858b26b6273a7127e444d2b9d6d0c9e6dcb3a  b-fixed/mocking/ssc_server/ssc-server
+CASE arm=base sensor=accelerometer first=0 G_DEBUG=
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:92): GLib-GObject-CRITICAL **: 15:15:24.917: ../../../gobject/gsignal.c:2699: instance '0x7b0d3b5fe590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=base sensor=accelerometer first=0 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:110): GLib-GObject-CRITICAL **: 15:15:27.203: ../../../gobject/gsignal.c:2699: instance '0x7ad699dde590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=base sensor=light first=0 G_DEBUG=
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:125): GLib-GObject-CRITICAL **: 15:15:28.431: ../../../gobject/gsignal.c:2699: instance '0x7d0d56b6e550' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=base sensor=light first=0 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:143): GLib-GObject-CRITICAL **: 15:15:30.745: ../../../gobject/gsignal.c:2699: instance '0x76be09fae590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=base sensor=magnetometer first=0 G_DEBUG=
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:158): GLib-GObject-CRITICAL **: 15:15:31.979: ../../../gobject/gsignal.c:2699: instance '0x7413f823e590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=base sensor=magnetometer first=0 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:176): GLib-GObject-CRITICAL **: 15:15:34.272: ../../../gobject/gsignal.c:2699: instance '0x74fff7c2e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=base sensor=compass first=0 G_DEBUG=
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:192): GLib-GObject-CRITICAL **: 15:15:35.497: ../../../gobject/gsignal.c:2699: instance '0x70e47a5ee590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=base sensor=compass first=0 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:210): GLib-GObject-CRITICAL **: 15:15:37.779: ../../../gobject/gsignal.c:2699: instance '0x71137915e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=base sensor=proximity first=0 G_DEBUG=
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:225): GLib-GObject-CRITICAL **: 15:15:39.007: ../../../gobject/gsignal.c:2699: instance '0x740e0210e590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=3 close=1
+WRAPPER_RC=0
+CASE arm=base sensor=proximity first=0 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+(process:243): GLib-GObject-CRITICAL **: 15:15:41.311: ../../../gobject/gsignal.c:2699: instance '0x75603a84e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=standalone sensor=accelerometer first=0 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=standalone sensor=light first=0 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=standalone sensor=magnetometer first=0 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=standalone sensor=compass first=0 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=standalone sensor=proximity first=0 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=0
+FIRST ok=1 error=none
+BETWEEN raw=0 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=3 close=1
+WRAPPER_RC=0
+CASE arm=fixed sensor=accelerometer first=7 G_DEBUG=
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:348): GLib-GObject-CRITICAL **: 15:15:54.309: ../../../gobject/gsignal.c:2699: instance '0x70049bf0e590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=fixed sensor=accelerometer first=7 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=4 public=0
+(process:366): GLib-GObject-CRITICAL **: 15:15:56.681: ../../../gobject/gsignal.c:2699: instance '0x7e9e569fe590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=fixed sensor=light first=7 G_DEBUG=
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:381): GLib-GObject-CRITICAL **: 15:15:58.005: ../../../gobject/gsignal.c:2699: instance '0x729da5bfe550' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=fixed sensor=light first=7 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:399): GLib-GObject-CRITICAL **: 15:16:00.453: ../../../gobject/gsignal.c:2699: instance '0x797fb4b3e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=fixed sensor=magnetometer first=7 G_DEBUG=
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:414): GLib-GObject-CRITICAL **: 15:16:01.806: ../../../gobject/gsignal.c:2699: instance '0x70a97e6be590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=fixed sensor=magnetometer first=7 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:432): GLib-GObject-CRITICAL **: 15:16:04.247: ../../../gobject/gsignal.c:2699: instance '0x7215ef89e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=fixed sensor=compass first=7 G_DEBUG=
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:447): GLib-GObject-CRITICAL **: 15:16:05.546: ../../../gobject/gsignal.c:2699: instance '0x77be7e08e590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=fixed sensor=compass first=7 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:465): GLib-GObject-CRITICAL **: 15:16:07.900: ../../../gobject/gsignal.c:2699: instance '0x7e9190c7e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=fixed sensor=proximity first=7 G_DEBUG=
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:480): GLib-GObject-CRITICAL **: 15:16:09.241: ../../../gobject/gsignal.c:2699: instance '0x74fe63e1e590' has no handler with id '12'
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=3 close=1
+WRAPPER_RC=0
+CASE arm=fixed sensor=proximity first=7 G_DEBUG=fatal-criticals
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+(process:498): GLib-GObject-CRITICAL **: 15:16:11.584: ../../../gobject/gsignal.c:2699: instance '0x7bfd2198e590' has no handler with id '12'
+qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped
+WRAPPER_RC=251
+CASE arm=retry sensor=accelerometer first=7 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=retry sensor=light first=7 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=retry sensor=magnetometer first=7 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=retry sensor=compass first=7 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=4 close=1
+WRAPPER_RC=0
+CASE arm=retry sensor=proximity first=7 G_DEBUG=fatal-warnings
+MOCK disable tx=5 status=7
+FIRST ok=0 error=SSC disable request failed: response 7
+BETWEEN raw=3 public=0
+MOCK disable tx=6 status=0
+SECOND ok=1
+MOCK disable tx=8 status=0
+REOPEN raw=4 public=3 close=1
+WRAPPER_RC=0
+RETRY_PASS=30
+
+JOB_RC=0
+[   60.159032] reboot: Power down

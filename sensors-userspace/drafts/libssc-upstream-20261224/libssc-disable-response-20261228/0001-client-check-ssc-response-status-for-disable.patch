@@ -1,0 +1,99 @@
+From 1462ad88f0a35625f319327990b591aa5a197194 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Mon, 28 Dec 2026 12:31:11 +0800
+Subject: [PATCH] client: check SSC response status for disable requests
+
+The SSC Control output can carry an optional Response TLV (0x11). For a
+disable request, a present non-zero status means the firmware rejected
+the request, but libssc only checked the QMI result and returned success.
+
+Check the optional Response TLV only for disable requests: keep the
+existing QMI error propagation, treat a missing TLV as success for older
+firmware, accept status 0, and return a GError including the numeric
+status for non-zero values. Other requests keep their existing event and
+response handling. Bump the libqmi minimum to 1.34 for
+qmi_message_ssc_control_output_get_response().
+
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Assisted-by: pi coding agent (LLM)
+---
+ meson.build                 |  2 +-
+ src/libssc-client-private.h |  1 +
+ src/libssc-client.c         | 22 ++++++++++++++++++++++
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/meson.build b/meson.build
+index cd186ad..323e1fd 100644
+--- a/meson.build
++++ b/meson.build
+@@ -62,7 +62,7 @@ cc_flags = cc.get_supported_arguments([
+ add_project_arguments(cc_flags, language: 'c')
+ 
+ glib_version = '2.56'
+-libqmi_version = '1.33.4'
++libqmi_version = '1.34'
+ 
+ c_flags = [
+   '-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_' + glib_version.underscorify(),
+diff --git a/src/libssc-client-private.h b/src/libssc-client-private.h
+index e1a6671..e995a37 100644
+--- a/src/libssc-client-private.h
++++ b/src/libssc-client-private.h
+@@ -43,6 +43,7 @@ G_DECLARE_FINAL_TYPE (SSCClient, ssc_client, SSC, CLIENT, GObject);
+ typedef enum {
+ 	SSC_CLIENT_ERROR_PROTOBUF,
+ 	SSC_CLIENT_ERROR_LOOKUP,
++	SSC_CLIENT_ERROR_DISABLE_RESPONSE,
+ } SSCClientError;
+ 
+ #define SSC_PROCESSOR_APSS		1
+diff --git a/src/libssc-client.c b/src/libssc-client.c
+index 1448312..ded3395 100644
+--- a/src/libssc-client.c
++++ b/src/libssc-client.c
+@@ -134,6 +134,8 @@ request_ready (QmiClientSsc *self, GAsyncResult *res, gpointer user_data)
+ 	GError *error = NULL;
+ 	GTask *task = G_TASK (user_data);
+ 	QmiMessageSscControlOutput *output = NULL;
++	guint32 message_id = GPOINTER_TO_UINT (g_task_get_task_data (task));
++	guint32 response = 0;
+ 
+ 	output = qmi_client_ssc_control_finish (self, res, &error);
+ 	if (!output) {
+@@ -150,6 +152,25 @@ request_ready (QmiClientSsc *self, GAsyncResult *res, gpointer user_data)
+ 		return;
+ 	}
+ 
++	/*
++	 * Only a disable request has a completion status in the optional
++	 * SSC Response TLV (0x11). Older firmware may omit it; treat that
++	 * as success. A present non-zero value is a failed disable.
++	 * Other requests keep their existing event/indication handling.
++	 */
++	if (message_id == SSC_MSG_REQUEST_DISABLE_REPORT &&
++	    qmi_message_ssc_control_output_get_response (output, &response, NULL) &&
++	    response != 0) {
++		g_set_error (&error, ssc_client_error_quark (),
++			     SSC_CLIENT_ERROR_DISABLE_RESPONSE,
++			     "SSC disable request failed: response %" G_GUINT32_FORMAT,
++			     response);
++		qmi_message_ssc_control_output_unref (output);
++		g_task_return_error (task, error);
++		g_clear_object (&task);
++		return;
++	}
++
+ 	qmi_message_ssc_control_output_unref (output);
+ 	g_task_return_boolean (task, TRUE);
+ 	g_clear_object (&task);
+@@ -175,6 +196,7 @@ ssc_client_send (SSCClient *self, guint64 uid_high, guint64 uid_low, guint32 mes
+ 	SscUid uid_msg;
+ 
+ 	task = g_task_new (self, cancellable, callback, user_data);
++	g_task_set_task_data (task, GUINT_TO_POINTER (message_id), NULL);
+ 	buf = g_array_new (FALSE, FALSE, 1);
+ 	priv = ssc_client_get_instance_private (self);
+ 
+-- 
+2.53.0
+

@@ -1,0 +1,7 @@
+base_commit=ca0d5b08bd647afc5f8ead3ce00a44018fbc633f
+stack=0 candidate=applied reverse_dry_run=PASS
+build-baseline=PASS
+build-patched=PASS
+test-baseline=PASS rc=0
+test-patched=PASS rc=0
+REGRESSION RESULT=PASS

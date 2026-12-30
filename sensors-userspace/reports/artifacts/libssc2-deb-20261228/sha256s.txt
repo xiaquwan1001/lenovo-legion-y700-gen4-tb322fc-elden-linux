@@ -1,0 +1,18 @@
+# source / build
+upstream tag: v0.4.4 commit: 0cf77b93b55752da34dca2dcecc06fca8665184b
+source archive sha256: b362f6260c3c8e839db374d1d51cb5787b71ef1c7bf5e12f288786939a2e93df  (/tmp/libssc-deb-20261228/libssc-0.4.4.tar)
+patch 0001-sensor-fix-use-after-free-on-failed-enable-disable.patch sha256: 8abf049a326b94dbd08caf2b6aa993ca81da34e2e76172e5a855726813f0f679
+patch 0002-sensor-propagate-GError-from-open-close-ready.patch sha256: 9de5175fcd1fdc95bfa6168c7568c63172c644682c4e276cc6f8ed66d8eb8eee
+patch 0003-common-block-in-main-context-while-waiting.patch sha256: 00655cbc8e2f2a91bf64a655845b00e8b991e65c7156c68e485a1d84434a828c
+cross gcc: aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+meson: 1.10.1  ninja: 1.13.2
+CFLAGS: -O2 -g -fstack-protector-strong -ffile-prefix-map=<src>=/build/libssc-0.4.4
+LDFLAGS: -Wl,-z,relro -Wl,-z,now  (buildtype=plain, prefix=/usr, libdir=lib/aarch64-linux-gnu)
+sysroot base: /opt/elden/arm64-trixie  overlay debs: libqmi-glib5_1.36.0-1_arm64.deb libqmi-glib-dev_1.36.0-1_arm64.deb libqrtr-glib0_1.2.2-1+b2_arm64.deb libqrtr-glib-dev_1.2.2-1+b2_arm64.deb libprotobuf-c1_1.5.1-1_arm64.deb libprotobuf-c-dev_1.5.1-1_arm64.deb libmbim-glib4_1.32.0-1_arm64.deb libmbim-glib-dev_1.32.0-1_arm64.deb libgudev-1.0-0_238-6_arm64.deb libgudev-1.0-dev_238-6_arm64.deb
+
+# artifacts
+build src/libssc.so.2 sha256: 16e594d44dccfdc6457024c4c1172c80fcbbfd72bfc153ac75a2c47ce7c3ecfe
+packaged libssc.so.2 sha256: c152dc27bbd5b5db9bd6dbbaa972cb689b5ae5ae967d673a0828225ff0ec4525  (stripped)
+pristine libssc.so.2 sha256: a9e7bb04a65cf857c64d85f1e943116289e91a829a71b45d73cf1d77e1b93b07
+libssc2 deb sha256: bcce4139c2e86d53703afa2b41d763c6541e64001382237ac2d30ee1351a57cf  size: 36340
+libssc-dev deb sha256: 216a31be16363df24642973dbb96044b660d7fe25368a8b4852367ad85d6c2da  size: 22560

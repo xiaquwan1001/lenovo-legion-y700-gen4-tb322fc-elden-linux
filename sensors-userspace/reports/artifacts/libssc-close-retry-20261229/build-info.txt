@@ -1,0 +1,18 @@
+# libssc close-retry device A/B bundle 2026-12-28T23:44:21Z
+main commit: 61d3f4676e2bc88f2b1465bba8c411abd96d6764
+clear-report-id patch sha256: 78b43c0f86aca39e7a86416df2f888d63163b24423c71e9eb3e7e60fd4c16332
+in-service deployed .so sha256: 2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+path B tree: /tmp/libssc-pathb-20261228/work/src (Debian 0.4.4-2.1 + elden 0001-0003, not rebuildable in place)
+sysroot: /tmp/libssc-pathb-20261228/work/sysroot
+probe source sha256: f28a93d287ba39264f2f9e838297e19f098563e5a8ac21009f5d084ba06e9b68
+tablet.sh sha256: 2bce6d817c572b8678e6877532830dfa0acb8ee577c89897dc75c58454a42f5a
+svc-base fresh build sha256: 8becaa3796ce12c3f4818a6aa8cfa14ad30f7ba84d7a926e3260be5cb5622433
+svc-base deployed copy sha256: 2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+bundle sums file sha256: 4f59ac8e7ea2604b3e022f5e1ac142055fa62ac83cce6e8531c4440740b90fa7
+arms:
+462231a77c04d42ff817727e29812e89474491c73bf153003ebad3d21d4234d8  reclose
+2bce6d817c572b8678e6877532830dfa0acb8ee577c89897dc75c58454a42f5a  tablet.sh
+a1a9bdf9377b3df96755f3d0988ead053047dc783adc6b5e87f59e0a13fd6a81  main-base/libssc.so.2
+ecd01a14db7f68faba97bbf8b55933675619a874cd9fa52ead0c7f3b61b5f9ba  main-clear/libssc.so.2
+2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0  svc-base/libssc.so.2
+0784a4931e41cd41dd342549f1b3ace3e4783cfdc2153e0727108a68956feac0  svc-clear/libssc.so.2

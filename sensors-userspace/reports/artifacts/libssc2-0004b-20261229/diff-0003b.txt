@@ -1,0 +1,6 @@
+# 0003b vs 0004b .so delta
+0003b .so sha256: 2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0
+0004b .so sha256: d3b48294d3250088f395c82652280eb32277bc42896a24d962fccb34f92c69ca
+symbols identical: YES
+reset-before-disconnect: 0003b=5 0004b=11
+bl g_signal_handler_disconnect: 0003b=12 0004b=12

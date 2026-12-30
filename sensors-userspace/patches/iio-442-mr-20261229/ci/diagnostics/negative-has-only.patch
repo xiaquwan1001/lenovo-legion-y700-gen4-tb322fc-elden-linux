@@ -1,0 +1,28 @@
+diff --git a/tests/ssc-test.py b/tests/ssc-test.py
+index 74e5ba0..b21f039 100755
+--- a/tests/ssc-test.py
++++ b/tests/ssc-test.py
+@@ -321,7 +321,9 @@ class Tests(dbusmock.DBusTestCase):
+              'IIO_SENSOR_PROXY_TYPE', 'ssc-light']
+         )
+         self.start_daemon()
+-        self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
++        # The D-Bus name can appear before SSC discovery completes.
++        self.assertEventually(lambda: self.get_dbus_property('HasAmbientLight'),
++                              'SSC light sensor not discovered')
+         self.assertEqual(self.get_dbus_property('HasAccelerometer'), False)
+         self.assertEqual(self.get_dbus_property('HasProximity'), False)
+         self.assertEqual(self.get_compass_dbus_property('HasCompass'), False)
+@@ -345,10 +347,11 @@ class Tests(dbusmock.DBusTestCase):
+              'IIO_SENSOR_PROXY_TYPE', 'ssc-compass']
+         )
+         self.start_daemon()
++        self.assertEventually(lambda: self.get_compass_dbus_property('HasCompass'),
++                              'SSC compass not discovered')
+         self.assertEqual(self.get_dbus_property('HasAmbientLight'), False)
+         self.assertEqual(self.get_dbus_property('HasAccelerometer'), False)
+         self.assertEqual(self.get_dbus_property('HasProximity'), False)
+-        self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+         self.assertEqual(int(self.get_compass_dbus_property('CompassHeading')), 0)
+ 
+         self.stop_daemon()

@@ -1,0 +1,42 @@
+{
+  "checked_utc": "2026-12-29T12:25:20Z",
+  "web_url": "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/merge_requests/422",
+  "iid": 422,
+  "state": "opened",
+  "draft": true,
+  "title": "Draft: CI: run the libssc tests with the installed ssc-server",
+  "created_at": "2026-12-29T12:24:58.064Z",
+  "sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+  "diff_refs": {
+    "base_sha": "ca0d5b08bd647afc5f8ead3ce00a44018fbc633f",
+    "head_sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+    "start_sha": "ca0d5b08bd647afc5f8ead3ce00a44018fbc633f"
+  },
+  "source_branch": "ci-run-installed-ssc-server",
+  "target_branch": "master",
+  "target_project_id": 5287,
+  "source_project_id": 29553,
+  "fork_branch_sha": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+  "description_matches_stripped_draft": true,
+  "description_sha256": "cbbbb5e9ca1dc73578375e6263113e88d7816adac45f0a915df27c19cc640cd0",
+  "commits": [
+    {
+      "id": "427c5ded9b626f28e3f5a228d8fe03e097c11daa",
+      "parent_ids": [
+        "ca0d5b08bd647afc5f8ead3ce00a44018fbc633f"
+      ],
+      "tree_local": "ba068e14a40b4a916377a42d3bc1949da41b709c",
+      "message_matches_local": true,
+      "existing_signed_off_by_matches_author_and_committer": true,
+      "assisted_by_in_commit_and_description": true
+    }
+  ],
+  "changes": [
+    {
+      "path": ".gitlab-ci.yml",
+      "additions": 2,
+      "deletions": 5,
+      "hunks_match_local": true
+    }
+  ]
+}

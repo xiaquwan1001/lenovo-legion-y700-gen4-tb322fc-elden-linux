@@ -1,0 +1,19 @@
+diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+index c93e37a..d4f6e8b 100644
+--- a/.gitlab-ci.yml
++++ b/.gitlab-ci.yml
+@@ -54,13 +54,11 @@ build-debian-forky-libssc:
+     - meson compile --verbose -C _build
+     - meson install --no-rebuild -C _build
+     - cd ..
+-    - ./libssc/_build/mocking/ssc_server/ssc-server &
+   script:
+     - meson -Dssc-support=enabled -Dtests=true -Dgtk_doc=true -Dgtk-tests=true _build
+     - meson compile --verbose -C _build
+     - meson install -C _build
+-    - meson dist -C _build
+-    - meson test --verbose -C _build
++    - /usr/local/libexec/installed-tests/libssc/ssc-server 'meson dist -C _build && meson test --verbose -C _build'
+ 
+ pages:
+   needs:

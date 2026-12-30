@@ -1,0 +1,358 @@
+2026-12-29 UTC / trixie amd64 / selected local log fragments (line numbers refer to disposable raw logs).
+base = master; iio = !421; ci-only = base + !415 source + CI; ci-full, replay-stack = !421 + !415 source + CI; replay-mr = !421 + CI.
+libssc 3b90734dfee3207632d0450d044b8e5aecd4a4c9; Meson 1.7.0; libqrtr1 1.1-2+b1; libqrtr-glib0 1.2.2-1+b2; libqmi-glib5 1.36.0-1
+Host kernel 7.0.0-56-generic; VM 6.12.122+deb13-amd64, virtme-ng 1.35-1, qemu-system-x86 1:10.0.13+ds-0+deb13u1.
+base tree=95231694a287e54419bfe07f466fa9267a8a8f24 src=ff185ddc881173554a1acd73d6b04a013b6993b3 tests=c3d21141843643d35f22d2c2ee36d2ec3d69a1b1 ci=c628331e955aca366f6e0f26d7d232947d327fa2
+iio tree=7a9c82a09bbc2c1e5f9f0b297da62d2568437422 src=700c10561d1af92df1d49ade5995c31d970bd57c tests=c3d21141843643d35f22d2c2ee36d2ec3d69a1b1 ci=c628331e955aca366f6e0f26d7d232947d327fa2
+ci-only tree=45154bd203904e5146d3c098ec3210586544f0ec src=50432f90312a5f229d5f616741f9b7627b142a4b tests=c3d21141843643d35f22d2c2ee36d2ec3d69a1b1 ci=47f2a89330bc9709dbea147cded225deeee400b3
+ci-full tree=f3a804bdecca1d876de58357ccb9f575e4b87094 src=278ca0af6c6d2eecfa33468ebdb87f91da4a1697 tests=c3d21141843643d35f22d2c2ee36d2ec3d69a1b1 ci=47f2a89330bc9709dbea147cded225deeee400b3
+sha256 5c18c0b72efb13e33178f3127fd08ddbea7845d18e4bd3c0c9521986e78d6542 sensors-userspace/patches/iio-442-mr-20261229/ci/0001-ci-run-libssc-tests-with-a-private-qrtr-bus.patch
+sha256 97d861e5c659313077ed7cc5be4fb95606cf60c541d9341414c20d8b9c63b59b sensors-userspace/patches/iio-442-mr-20261229/ci/diagnostics/negative-has-only.patch
+
+[original-base.log]
+   1: bash: line 1: ./ssc-server: No such file or directory
+ 266: 24/25 Tests.test_ssc_compass                        FAIL           10.47s
+ 345: ** (iio-sensor-proxy:10393): DEBUG: 11:07:49.623: Service SSC not found
+ 364: AssertionError: daemon did not start in 10 seconds
+ 372: 25/25 Tests.test_ssc_light                          FAIL           10.49s
+ 449: ** (iio-sensor-proxy:10408): DEBUG: 11:07:49.662: Service SSC not found
+ 470: AssertionError: daemon did not start in 10 seconds
+ 481: 24/25 Tests.test_ssc_compass                        FAIL           10.47s
+ 482: 25/25 Tests.test_ssc_light                          FAIL           10.49s
+ 484: Ok:                 23
+ 486: Fail:               2
+ 488: Skipped:            0
+ 489: Timeout:            0
+ 496: Running unit tests on the distribution package failed
+
+[original-iio.log]
+   1: bash: line 1: ./ssc-server: No such file or directory
+ 266: 24/25 Tests.test_ssc_compass                        FAIL           10.45s
+ 345: ** (iio-sensor-proxy:11341): DEBUG: 11:08:03.988: Service SSC not found
+ 364: AssertionError: daemon did not start in 10 seconds
+ 372: 25/25 Tests.test_ssc_light                          FAIL           10.44s
+ 449: ** (iio-sensor-proxy:11350): DEBUG: 11:08:03.996: Service SSC not found
+ 470: AssertionError: daemon did not start in 10 seconds
+ 481: 24/25 Tests.test_ssc_compass                        FAIL           10.45s
+ 482: 25/25 Tests.test_ssc_light                          FAIL           10.44s
+ 484: Ok:                 23
+ 486: Fail:               2
+ 488: Skipped:            0
+ 489: Timeout:            0
+ 496: Running unit tests on the distribution package failed
+
+[installed-base.log]
+   4: ℹ️  Starting QRTR server (service 400)
+ 164: 13/25 Tests.test_ssc_compass                        OK              0.48s
+ 171: 16/25 Tests.test_ssc_light                          OK              0.62s
+ 186: Ok:                 25
+ 188: Fail:               0
+ 190: Skipped:            0
+ 191: Timeout:            0
+ 203: Distribution package /ci/base/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+ 334: OK (skipped=1)
+ 347: OK (skipped=1)
+ 447: 23/25 Tests.test_ssc_compass                        OK              0.48s
+ 560: 24/25 Tests.test_ssc_light                          OK              0.71s
+ 725: Ok:                 25
+ 727: Fail:               0
+ 729: Skipped:            0
+ 730: Timeout:            0
+
+[installed-iio.log]
+   4: ℹ️  Starting QRTR server (service 400)
+ 163: 12/25 Tests.test_ssc_compass                        OK              0.46s
+ 171: 16/25 Tests.test_ssc_light                          OK              0.58s
+ 186: Ok:                 25
+ 188: Fail:               0
+ 190: Skipped:            0
+ 191: Timeout:            0
+ 203: Distribution package /ci/iio/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+ 317: OK (skipped=1)
+ 330: OK (skipped=1)
+ 541: 23/25 Tests.test_ssc_compass                        OK              0.56s
+ 557: 24/25 Tests.test_ssc_light                          OK              0.62s
+ 722: Ok:                 25
+ 724: Fail:               0
+ 726: Skipped:            0
+ 727: Timeout:            0
+
+[netns-base.log]
+   8: OSError: [Errno 97] Address family not supported by protocol
+  10: server_rc=77
+  11: 1/2 Tests.test_ssc_compass FAIL           10.36s
+  90: ** (iio-sensor-proxy:22): WARNING **: 11:24:52.842: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.
+ 109: AssertionError: daemon did not start in 10 seconds
+ 117: 2/2 Tests.test_ssc_light   FAIL           10.38s
+ 194: ** (iio-sensor-proxy:27): WARNING **: 11:24:52.862: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.
+ 215: AssertionError: daemon did not start in 10 seconds
+ 226: 1/2 Tests.test_ssc_compass FAIL           10.36s
+ 227: 2/2 Tests.test_ssc_light   FAIL           10.38s
+ 229: Ok:                 0
+ 231: Fail:               2
+ 233: Skipped:            0
+ 234: Timeout:            0
+
+[netns-iio.log]
+   8: OSError: [Errno 97] Address family not supported by protocol
+  10: server_rc=77
+  11: 1/2 Tests.test_ssc_light   FAIL           10.33s
+  88: ** (iio-sensor-proxy:22): WARNING **: 11:26:14.136: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.
+ 109: AssertionError: daemon did not start in 10 seconds
+ 117: 2/2 Tests.test_ssc_compass FAIL           10.39s
+ 196: ** (iio-sensor-proxy:27): WARNING **: 11:26:14.193: QRTR bus unavailable. Make sure access to AF_QIPCRTR address family is granted.
+ 215: AssertionError: daemon did not start in 10 seconds
+ 226: 1/2 Tests.test_ssc_light   FAIL           10.33s
+ 227: 2/2 Tests.test_ssc_compass FAIL           10.39s
+ 229: Ok:                 0
+ 231: Fail:               2
+ 233: Skipped:            0
+ 234: Timeout:            0
+
+[vm-smoke.log]
+   2: 6.12.122+deb13-amd64
+  12: ℹ️  Starting QRTR server (service 400)
+  14:       400       1        0    1 16384 Snapdragon Sensor Core service
+
+[vm-full.log]
+   2: 6.12.122+deb13-amd64
+   8: ℹ️  Starting QRTR server (service 400)
+  75: Can't open temp file
+  86: ❌ Test meson dist -C _build && meson test --verbose -C _build finished with exit code 1
+
+[vm-tmp.log]
+   2: 6.12.122+deb13-amd64
+  12: ℹ️  Starting QRTR server (service 400)
+ 155: 23/25 Tests.test_ssc_compass                        FAIL           11.35s
+ 251:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 253: AssertionError: False != True
+ 261: 24/25 Tests.test_ssc_light                          FAIL           10.50s
+ 357:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 359: AssertionError: False != True
+ 371: 23/25 Tests.test_ssc_compass                        FAIL           11.35s
+ 372: 24/25 Tests.test_ssc_light                          FAIL           10.50s
+ 374: Ok:                 23
+ 376: Fail:               2
+ 378: Skipped:            0
+ 379: Timeout:            0
+ 386: Running unit tests on the distribution package failed
+ 388: ❌ Test meson dist -C _build && meson test --verbose -C _build finished with exit code 1
+
+[vm-base.log]
+   4: ℹ️  Starting QRTR server (service 400)
+  10: 1/2 Tests.test_ssc_light   FAIL            7.56s
+ 106:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 108: AssertionError: False != True
+ 116: 2/2 Tests.test_ssc_compass FAIL            7.67s
+ 212:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 214: AssertionError: False != True
+ 225: 1/2 Tests.test_ssc_light   FAIL            7.56s
+ 226: 2/2 Tests.test_ssc_compass FAIL            7.67s
+ 228: Ok:                 0
+ 230: Fail:               2
+ 232: Skipped:            0
+ 233: Timeout:            0
+ 236: ❌ Test meson test --no-rebuild -C _build Tests.test_ssc_light Tests.test_ssc_compass --print-errorlogs finished with exit code 2
+ 241: test_rc=2
+ 245: ℹ️  Starting QRTR server (service 400)
+ 251: 1/2 Tests.test_ssc_light   FAIL            9.24s
+ 347:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 349: AssertionError: False != True
+ 357: 2/2 Tests.test_ssc_compass FAIL            9.37s
+ 453:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 455: AssertionError: False != True
+ 466: 1/2 Tests.test_ssc_light   FAIL            9.24s
+ 467: 2/2 Tests.test_ssc_compass FAIL            9.37s
+ 469: Ok:                 0
+ 471: Fail:               2
+ 473: Skipped:            0
+ 474: Timeout:            0
+ 477: ❌ Test meson test --no-rebuild -C _build Tests.test_ssc_light Tests.test_ssc_compass --print-errorlogs finished with exit code 2
+ 482: test_rc=2
+ 486: ℹ️  Starting QRTR server (service 400)
+ 492: 1/2 Tests.test_ssc_light   FAIL            7.91s
+ 588:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 590: AssertionError: False != True
+ 598: 2/2 Tests.test_ssc_compass FAIL            7.96s
+ 694:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 696: AssertionError: False != True
+ 707: 1/2 Tests.test_ssc_light   FAIL            7.91s
+ 708: 2/2 Tests.test_ssc_compass FAIL            7.96s
+ 710: Ok:                 0
+ 712: Fail:               2
+ 714: Skipped:            0
+ 715: Timeout:            0
+ 718: ❌ Test meson test --no-rebuild -C _build Tests.test_ssc_light Tests.test_ssc_compass --print-errorlogs finished with exit code 2
+ 723: test_rc=2
+
+[vm-iio.log]
+   4: ℹ️  Starting QRTR server (service 400)
+  10: 1/2 Tests.test_ssc_light   FAIL            7.66s
+ 106:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 108: AssertionError: False != True
+ 116: 2/2 Tests.test_ssc_compass FAIL            7.72s
+ 212:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 214: AssertionError: False != True
+ 225: 1/2 Tests.test_ssc_light   FAIL            7.66s
+ 226: 2/2 Tests.test_ssc_compass FAIL            7.72s
+ 228: Ok:                 0
+ 230: Fail:               2
+ 232: Skipped:            0
+ 233: Timeout:            0
+ 236: ❌ Test meson test --no-rebuild -C _build Tests.test_ssc_light Tests.test_ssc_compass --print-errorlogs finished with exit code 2
+ 241: test_rc=2
+ 245: ℹ️  Starting QRTR server (service 400)
+ 251: 1/2 Tests.test_ssc_light   FAIL            7.36s
+ 347:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 349: AssertionError: False != True
+ 357: 2/2 Tests.test_ssc_compass FAIL            7.47s
+ 453:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 455: AssertionError: False != True
+ 466: 1/2 Tests.test_ssc_light   FAIL            7.36s
+ 467: 2/2 Tests.test_ssc_compass FAIL            7.47s
+ 469: Ok:                 0
+ 471: Fail:               2
+ 473: Skipped:            0
+ 474: Timeout:            0
+ 477: ❌ Test meson test --no-rebuild -C _build Tests.test_ssc_light Tests.test_ssc_compass --print-errorlogs finished with exit code 2
+ 482: test_rc=2
+ 486: ℹ️  Starting QRTR server (service 400)
+ 494: 1/2 Tests.test_ssc_light   FAIL            8.12s
+ 590:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 592: AssertionError: False != True
+ 600: 2/2 Tests.test_ssc_compass FAIL            8.16s
+ 696:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 698: AssertionError: False != True
+ 709: 1/2 Tests.test_ssc_light   FAIL            8.12s
+ 710: 2/2 Tests.test_ssc_compass FAIL            8.16s
+ 712: Ok:                 0
+ 714: Fail:               2
+ 716: Skipped:            0
+ 717: Timeout:            0
+ 720: ❌ Test meson test --no-rebuild -C _build Tests.test_ssc_light Tests.test_ssc_compass --print-errorlogs finished with exit code 2
+ 725: test_rc=2
+
+[vm-wait.log]
+ 128: 6.12.122+deb13-amd64
+ 136: ℹ️  Starting QRTR server (service 400)
+ 159: 1/2 Tests.test_ssc_compass OK             12.09s
+ 160: 2/2 Tests.test_ssc_light   FAIL           12.14s
+ 193: ** (iio-sensor-proxy:305): DEBUG: 11:21:15.084: Found device /sys/devices/ssc-light of type ambient light sensor at SSC light sensor
+ 239: ** (iio-sensor-proxy:305): DEBUG: 11:21:15.508: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+ 242: ** (iio-sensor-proxy:305): CRITICAL **: 11:21:15.511: driver_set_polling: assertion 'sensor_device' failed
+ 258: gi.repository.GLib.GError: g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying (4)
+ 269: 2/2 Tests.test_ssc_light   FAIL           12.14s
+ 271: Ok:                 1
+ 273: Fail:               1
+ 275: Skipped:            0
+ 276: Timeout:            0
+ 279: ❌ Test meson test --no-rebuild -C _build Tests.test_ssc_light Tests.test_ssc_compass --print-errorlogs finished with exit code 1
+
+[vm-415.log]
+ 124: 6.12.122+deb13-amd64
+ 133: ℹ️  Starting QRTR server (service 400)
+ 167: 1/2 Tests.test_ssc_compass OK              7.41s
+ 172: 2/2 Tests.test_ssc_light   OK              7.79s
+ 174: Ok:                 2
+ 176: Fail:               0
+ 178: Skipped:            0
+ 179: Timeout:            0
+ 191: ℹ️  Starting QRTR server (service 400)
+ 227: 1/2 Tests.test_ssc_compass OK              7.92s
+ 232: 2/2 Tests.test_ssc_light   OK              8.19s
+ 234: Ok:                 2
+ 236: Fail:               0
+ 238: Skipped:            0
+ 239: Timeout:            0
+ 251: ℹ️  Starting QRTR server (service 400)
+ 285: 1/2 Tests.test_ssc_compass OK              7.73s
+ 292: 2/2 Tests.test_ssc_light   OK              8.02s
+ 294: Ok:                 2
+ 296: Fail:               0
+ 298: Skipped:            0
+ 299: Timeout:            0
+
+[ci-only.log] exit=0
+ 201: Installing /builds/group/iio-sensor-proxy/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc
+ 345: ℹ️  Starting QRTR server (service 400)
+ 492: 23/25 Tests.test_ssc_compass                        OK              4.57s
+ 521: 24/25 Tests.test_ssc_light                          OK              4.49s
+ 524: Ok:                 25
+ 526: Fail:               0
+ 528: Skipped:            0
+ 529: Timeout:            0
+ 541: Distribution package /builds/group/iio-sensor-proxy/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+ 934: OK (skipped=1)
+ 985: 23/25 Tests.test_ssc_compass                        OK              4.66s
+1032: 24/25 Tests.test_ssc_light                          OK              4.74s
+1058: OK (skipped=1)
+1062: Ok:                 25
+1064: Fail:               0
+1066: Skipped:            0
+1067: Timeout:            0
+
+[ci-full.log] exit=0
+ 130: ℹ️  Starting QRTR server (service 400)
+ 277: 23/25 Tests.test_ssc_compass                        OK              7.29s
+ 308: 24/25 Tests.test_ssc_light                          OK              7.55s
+ 311: Ok:                 25
+ 313: Fail:               0
+ 315: Skipped:            0
+ 316: Timeout:            0
+ 328: Distribution package /ci/ci-full/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+ 721: OK (skipped=1)
+ 767: 23/25 Tests.test_ssc_compass                        OK              7.85s
+ 814: 24/25 Tests.test_ssc_light                          OK              7.92s
+ 840: OK (skipped=1)
+ 844: Ok:                 25
+ 846: Fail:               0
+ 848: Skipped:            0
+ 849: Timeout:            0
+
+[fail-closed.log] exit=1
+   5: ModuleNotFoundError: No module named 'ssc_server'
+
+[exit23.log] exit=23
+   5: ℹ️  Starting QRTR server (service 400)
+   6: ❌ Test exit 23 finished with exit code 23
+
+[replay-stack.log] exit=0
+   1: iio: 2fa11b7f818beb6817822e6ffe7038e7889bb24c startup: a0d7a3568140ec418c89de2ea01090d114b8edd6 libssc: 3b90734dfee3207632d0450d044b8e5aecd4a4c9
+   2: tree: f3a804bdecca1d876de58357ccb9f575e4b87094
+ 203: Installing /builds/group/iio-sensor-proxy/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc
+ 347: ℹ️  Starting QRTR server (service 400)
+ 494: 23/25 Tests.test_ssc_compass                        OK              4.52s
+ 523: 24/25 Tests.test_ssc_light                          OK              4.58s
+ 526: Ok:                 25
+ 528: Fail:               0
+ 530: Skipped:            0
+ 531: Timeout:            0
+ 543: Distribution package /builds/group/iio-sensor-proxy/_build/meson-dist/iio-sensor-proxy-3.9.tar.xz tested
+ 936: OK (skipped=1)
+ 987: 23/25 Tests.test_ssc_compass                        OK              4.75s
+1034: 24/25 Tests.test_ssc_light                          OK              5.00s
+1060: OK (skipped=1)
+1064: Ok:                 25
+1066: Fail:               0
+1068: Skipped:            0
+1069: Timeout:            0
+
+[replay-mr.log] exit=1
+   1: iio: 2fa11b7f818beb6817822e6ffe7038e7889bb24c startup: - libssc: 3b90734dfee3207632d0450d044b8e5aecd4a4c9
+   2: tree: 0f06237f67c732cbe1c1166fbc22f522ef65b3d9
+ 203: Installing /builds/group/iio-sensor-proxy/libssc/_build/mocking/ssc_server/ssc-server to /usr/local/libexec/installed-tests/libssc
+ 351: ℹ️  Starting QRTR server (service 400)
+ 498: 23/25 Tests.test_ssc_compass                        FAIL            4.45s
+ 594:     self.assertEqual(self.get_compass_dbus_property('HasCompass'), True)
+ 596: AssertionError: False != True
+ 604: 24/25 Tests.test_ssc_light                          FAIL            4.18s
+ 700:     self.assertEqual(self.get_dbus_property('HasAmbientLight'), True)
+ 702: AssertionError: False != True
+ 714: 23/25 Tests.test_ssc_compass                        FAIL            4.45s
+ 715: 24/25 Tests.test_ssc_light                          FAIL            4.18s
+ 717: Ok:                 23
+ 719: Fail:               2
+ 721: Skipped:            0
+ 722: Timeout:            0
+ 729: Running unit tests on the distribution package failed
+ 731: ❌ Test meson dist -C _build && meson test --verbose -C _build finished with exit code 1

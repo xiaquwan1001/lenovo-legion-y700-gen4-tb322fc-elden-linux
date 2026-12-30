@@ -1,0 +1,6 @@
+absent: Result=SUCCESS -> RETURN ok=1 error=none
+success: Result=SUCCESS -> Response=0 -> RETURN ok=1 error=none
+qmi-failure: Result=FAILURE: Internal -> RETURN ok=0 error=QMI protocol error (3): 'Internal'
+ssc-failure: Result=SUCCESS -> Response=1 -> RETURN ok=1 error=none
+early-130: 130 -> Result=SUCCESS -> Response=0 -> RETURN ok=1 error=none
+late-130: Result=SUCCESS -> Response=0 -> RETURN ok=1 error=none -> 130

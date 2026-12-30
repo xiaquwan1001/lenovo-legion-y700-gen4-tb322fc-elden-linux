@@ -1,0 +1,100 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=2997988）
+[lock] acquired（1 pid=2998008）
+put: /tmp/iio-3.9-4elden/phase1.sh sha=6ddf1cd1847e420ef6b7fbf4b018bdadb691cf7ca9007677641716d207ab3bbd size=2437
+[lock] acquired（1 pid=2997987）
+== date/host/kernel
+2026-12-28T17:00:24+08:00
+elden
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+aarch64
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+debian_version=forky/sid
+nproc=8
+== package versions
+iio-sensor-proxy 3.9-1
+libglib2.0-0t64 2.90.2-1
+libgudev-1.0-0 238-7+b2
+libpolkit-gobject-1-0 128-1
+libssc2 0.4.4-2.1
+== dpkg -l iio
++-- Desired=Unknown/Install/Remove/Purge/Hold
+|+- Status=Inst/Not-inst/Confs/Unpack/halF-conf/Half-inst/trig-aWait/Trig-pend
+||+ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||| 名称                                       版本                                  体系结构 描述
++++-==========================================-=====================================-========-===============================================================================================
+hi  iio-sensor-proxy                           3.9-1                                 arm64    IIO sensors to D-Bus proxy
+== apt-mark showhold
+iio-sensor-proxy
+libssc-bin
+libssc2
+== apt-cache policy
+iio-sensor-proxy:
+  已安装：3.9-1
+  候选： 3.9-1
+  版本列表：
+ *** 3.9-1 1001
+        500 http://mirrors.ustc.edu.cn/debian sid/main arm64 Packages
+        100 /var/lib/dpkg/status
+libssc2:
+  已安装：0.4.4-2.1
+  候选： 0.4.4-2.1
+  版本列表：
+ *** 0.4.4-2.1 500
+        500 http://mirrors.ustc.edu.cn/debian sid/main arm64 Packages
+        100 /var/lib/dpkg/status
+== binary sha256 (pre)
+dbe9ee038ce5811417fc4f5c1f302c4961c279da26cafb92fee607572ecc69e6  /usr/libexec/iio-sensor-proxy
+6b01ed827813829ee26ef7119e991340c54d483e5b6ea50f6e2ac08a1e47b09e  /usr/bin/monitor-sensor
+-rwxr-xr-x 1 root root  67880 2026年 3月22日 /usr/bin/monitor-sensor
+-rwxr-xr-x 1 root root 134464 2026年 3月22日 /usr/libexec/iio-sensor-proxy
+== dpkg -V iio-sensor-proxy (pre)
+dpkg_V_rc=0
+== unit state
+active
+static
+ActiveState=active
+SubState=running
+MainPID=1004
+NRestarts=0
+ExecMainStartTimestamp=Sun 2026-12-27 14:18:43 CST
+LimitCORE=infinity
+== processes
+    999       1 hexagonrpcd-pat
+   1004       1 iio-sensor-prox
+   1734    1347 phosh
+   2350    1347 gsd-power
+   2362    1347 phosh-antispam
+ 407607    1347 phosh-osk-stevi
+2491712    1050 ssccli
+2491713    1050 ssccli
+2491714    1050 ssccli
+2491715    1050 ssccli
+2491724    1050 ssccli
+== /proc/<pid>/stat cpu ticks (sample)
+utime=363 stime=135
+/usr/libexec/iio-sensor-proxy
+dbe9ee038ce5811417fc4f5c1f302c4961c279da26cafb92fee607572ecc69e6  /proc/1004/exe
+== busctl properties
+b true
+b true
+b true
+s "undefined"
+d 0
+== journal tail (last 30 lines)
+12月 27 14:18:43 elden systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 27 14:18:43 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+== journal counts since boot
+0
+== screen state
+Off
+== apt archives
+-rw-r--r-- 1 root root     36952 2026年 3月22日 iio-sensor-proxy_3.9-1_arm64.deb
+== apt lists present
+auxfiles
+lock
+mirrors.ustc.edu.cn_debian_dists_sid_InRelease
+mirrors.ustc.edu.cn_debian_dists_sid_main_binary-arm64_Packages
+mirrors.ustc.edu.cn_debian_dists_sid_main_Contents-all.lz4
+== net (quick)
+2a04:4e42:8c::644 debian.map.fastlydns.net deb.debian.org

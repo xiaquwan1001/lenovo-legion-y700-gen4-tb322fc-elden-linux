@@ -1,0 +1,507 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3028587）
+G_MESSAGES_DEBUG=all
+[lock] acquired（1 pid=3028586）
+== race_claim.py (Accelerometer)
+[race] sensor=Accelerometer deadline_s=15.0 iio_pid_at_start=2570331 prop_at_start=undefined
+[attempt 1 t=0.00s] ClaimAccelerometer reply OK at +41.7ms
+[post-claim] AccelerometerOrientation=undefined iio_pid=2570331
+[post-claim+1s] AccelerometerOrientation=undefined iio_pid=2571009
+[release] ReleaseAccelerometer OK
+[done] iio_pid=2571009
+RESULT=PASS
+restart_rc=0 restart_ms=370
+race_python_rc=0
+== service state
+active
+SubState=running
+MainPID=2571009
+NRestarts=0
+== journal since 2026-12-28T17:10:33+08:00 (iio-sensor-proxy)
+12月 28 17:10:33 elden systemd[1]: Stopping iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 28 17:10:33 elden systemd[1]: iio-sensor-proxy.service: Deactivated successfully.
+12月 28 17:10:33 elden systemd[1]: Stopped iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:10:33 elden systemd[1]: Starting iio-sensor-proxy.service - IIO Sensor Proxy service...
+12月 28 17:10:33 elden systemd[1]: Started iio-sensor-proxy.service - IIO Sensor Proxy service.
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/platform/gpio-keys/input/input5/event5 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4/event4 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4/mouse0 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005a/input/input2/event2 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/platform/soc@0/ac0000.geniqup/a98000.i2c/i2c-6/6-005b/input/input3/event3 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:pwrkey/input/input0/event0 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/platform/soc@0/c400000.spmi/spmi-0/0-00/c400000.spmi:pmic@0:pon@1300/c400000.spmi:pmic@0:pon@1300:resin/input/input1/event1 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/virtual/input/input7/event7 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/virtual/input/input7/mouse1 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/virtual/input/input815/event8 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: /sys/devices/virtual/input/input815/mouse2 is not a valid switch
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: _g_io_module_get_default: Found default implementation local (GLocalVfs) for ‘gio-vfs’
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'proximity'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'proximity' sensor (5230347032368999062 3046173514946712695)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 5230347032368999062 3046173514946712695
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'proximity' sensor (5230347032368999062 3046173514946712695)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: mn
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: eminent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: proximity
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: on-change
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 0.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (5230347032368999062 3046173514946712695)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor disable request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found SSC proximity at /sys/devices/virtual/misc/fastrpc-adsp
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type proximity at SSC proximity sensor
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'ambient_light'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'ambient_light' sensor (5230347032368999062 3046173514946711665)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'ambient_light' sensor (5230347032368999062 3046173514946711665)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: mn
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: eminent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: ambient_light
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: on-change
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 5.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor disable request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found SSC light at /sys/devices/virtual/misc/fastrpc-adsp
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type ambient light sensor at SSC light sensor
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'accel'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'accel' sensor (7037810611998542250 6360260105974108950)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'accel' sensor (7037810611998542250 6360260105974108950)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: icm4x6xa
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: TDK-Invensense
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: accel
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: continuous
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 25.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor disable request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found SSC accelerometer at /sys/devices/virtual/misc/fastrpc-adsp
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: No auto-detected location, falling back to display location
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type accelerometer at SSC accelerometer sensor
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'rotv'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'rotv' sensor (11591090518199008144 16650227176490521676)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 11591090518199008144 16650227176490521676
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'rotv' sensor (11591090518199008144 16650227176490521676)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: Rotation Vector
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: QTI
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: rotv
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: continuous
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 5.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Disabling sensor (11591090518199008144 16650227176490521676)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor disable request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found SSC compass at /sys/devices/virtual/misc/fastrpc-adsp
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Found device /sys/devices/virtual/misc/fastrpc-adsp of type compass at SSC compass sensor
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'accel'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'accel' sensor (7037810611998542250 6360260105974108950)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'accel' sensor (7037810611998542250 6360260105974108950)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: icm4x6xa
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: TDK-Invensense
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: accel
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: continuous
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 25.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: No auto-detected location, falling back to display location
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'ambient_light'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'ambient_light' sensor (5230347032368999062 3046173514946711665)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'ambient_light' sensor (5230347032368999062 3046173514946711665)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: mn
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: eminent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: ambient_light
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: on-change
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 5.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'rotv'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'rotv' sensor (11591090518199008144 16650227176490521676)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 11591090518199008144 16650227176490521676
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'rotv' sensor (11591090518199008144 16650227176490521676)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: Rotation Vector
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: QTI
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: rotv
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: continuous
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 5.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] socket lookup from 1:0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 1:16387 -> service 64, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:1 -> service 15, version 1, instance 32
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:2 -> service 66, version 1, instance 74
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:5 -> service 43, version 2, instance 20
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:8 -> service 51, version 1, instance 5
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:10 -> service 15, version 1, instance 35
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:11 -> service 15, version 1, instance 36
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:14 -> service 15, version 1, instance 33
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:16 -> service 51, version 1, instance 9
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:17 -> service 769, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:18 -> service 15, version 1, instance 34
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:20 -> service 51, version 1, instance 12
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:21 -> service 400, version 1, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 5:22 -> service 5017, version 10, instance 0
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 7:1 -> service 69, version 1, instance 1
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 7
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:1 -> service 15, version 1, instance 64
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] created new node 10
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:2 -> service 66, version 1, instance 76
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:5 -> service 43, version 2, instance 23
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:8 -> service 51, version 1, instance 13
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:10 -> service 24, version 1, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] added server on 10:11 -> service 23, version 2, instance 67
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr] initial lookup finished
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QRTR node discovered for SSC service
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] opening device with flags 'auto, expect-indications'...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] selecting QMI mode for QRTR endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] created endpoint
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: QMI device at 'qrtr://5' ready
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] assuming service 'ssc' is supported...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] allocating new client ID...
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] client version cannot be retrieved when using QRTR
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: [qrtr://5] registered 'ssc' (version unknown) client with ID '1'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Connecting QMI SSC client signals
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Checking sensor service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Polled 'registry' sensor for service availability
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: 'registry' sensor available, discovering sensor now
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovering sensor UID for data type 'proximity'
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor discovery request sent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 768 for sensor 12370169555311111083 12370169555311111083
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Discovered 'proximity' sensor (5230347032368999062 3046173514946712695)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Sensor attribute request sent successfully
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Message 128 for sensor 5230347032368999062 3046173514946712695
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]: Attributes populated for 'proximity' sensor (5230347032368999062 3046173514946712695)
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   name: mn
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   vendor: eminent
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   data-type: proximity
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   stream-type: on-change
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   sample-rate: 0.000000 Hz
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   available: yes
+12月 28 17:10:33 elden iio-sensor-proxy[2571009]:   mount-matrix: undefined
+12月 28 17:10:34 elden iio-sensor-proxy[2571009]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:10:34 elden iio-sensor-proxy[2571009]: Sender ':1.2916' already released device, no-op
+== journal assertion counts since boot
+0

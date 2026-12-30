@@ -1,0 +1,8 @@
+# Debian source package (0004b base: path B)
+dsc: https://deb.debian.org/debian/pool/main/libs/libssc/libssc_0.4.4-2.1.dsc  sha256: 2cfe354bdf711552ae75f3b9c2d5c5c557a7c636caa452ac9abb86014f9409c3
+orig tar: libssc_0.4.4.orig.tar.gz  sha256: 716d6bd6b34d2d753060c6b54c9a87e34fae75b724c763bf9ef487efa3621587  size: 155242
+debian tar: libssc_0.4.4-2.1.debian.tar.xz  sha256: 8c1c4623366a25c62e1fbdcef3242504b56751746feaafb48160feb1eca343c8  size: 17012
+unpack: dpkg-source -x libssc_0.4.4-2.1.dsc (applies debian/patches/series)
+expected deb version: 0.4.4-2.1+0001-0004b
+Version: 0.4.4-2.1
+Maintainer: Guido Günther <agx@sigxcpu.org>

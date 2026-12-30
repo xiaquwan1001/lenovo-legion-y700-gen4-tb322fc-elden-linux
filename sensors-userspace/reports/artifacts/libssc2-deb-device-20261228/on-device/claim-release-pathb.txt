@@ -1,0 +1,31 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+put: /tmp/libssc2-pathb-20261228/claim_roundtrip.py sha=b5bfdefb05736a0b00a0b8c382af1412c5a4fcea3ee56d33731be7b8fb722ce8 size=6047
+[state] iio_pid=2962979 sensors=Accelerometer,Light rounds_per_sensor=4 timeout_ms=5000 total_roundtrips=8
+[pre] Accelerometer AccelerometerOrientation='undefined'
+[round 1] sensor=Accelerometer claim=ok latency_ms=34.5 AccelerometerOrientation_after_claim='undefined'
+[round 1] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 1] sensor=Accelerometer release=ok latency_ms=8.2 cpu_ticks_delta=0 pid_before=2962979 pid_after=2962979
+[round 2] sensor=Accelerometer claim=ok latency_ms=22.6 AccelerometerOrientation_after_claim='undefined'
+[round 2] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 2] sensor=Accelerometer release=ok latency_ms=9.7 cpu_ticks_delta=0 pid_before=2962979 pid_after=2962979
+[round 3] sensor=Accelerometer claim=ok latency_ms=22.2 AccelerometerOrientation_after_claim='undefined'
+[round 3] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 3] sensor=Accelerometer release=ok latency_ms=9.1 cpu_ticks_delta=2 pid_before=2962979 pid_after=2962979
+[round 4] sensor=Accelerometer claim=ok latency_ms=28.8 AccelerometerOrientation_after_claim='undefined'
+[round 4] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 4] sensor=Accelerometer release=ok latency_ms=8.8 cpu_ticks_delta=0 pid_before=2962979 pid_after=2962979
+[pre] Light LightLevel=0.0
+[round 1] sensor=Light claim=ok latency_ms=211.7 LightLevel_after_claim=0.0
+[round 1] sensor=Light LightLevel_after_wait=0.0
+[round 1] sensor=Light release=ok latency_ms=9.4 cpu_ticks_delta=1 pid_before=2962979 pid_after=2962979
+[round 2] sensor=Light claim=ok latency_ms=208.5 LightLevel_after_claim=0.0
+[round 2] sensor=Light LightLevel_after_wait=0.0
+[round 2] sensor=Light release=ok latency_ms=6.9 cpu_ticks_delta=0 pid_before=2962979 pid_after=2962979
+[round 3] sensor=Light claim=ok latency_ms=211.7 LightLevel_after_claim=0.0
+[round 3] sensor=Light LightLevel_after_wait=0.0
+[round 3] sensor=Light release=ok latency_ms=9.4 cpu_ticks_delta=1 pid_before=2962979 pid_after=2962979
+[round 4] sensor=Light claim=ok latency_ms=204.8 LightLevel_after_claim=0.0
+[round 4] sensor=Light LightLevel_after_wait=0.0
+[round 4] sensor=Light release=ok latency_ms=2.8 cpu_ticks_delta=0 pid_before=2962979 pid_after=2962979
+[summary] roundtrips=8 failures=0 max_call_ms=211.7 iio_pid_start=2962979 iio_pid_end=2962979 cpu_ticks_total=4
+RESULT=PASS

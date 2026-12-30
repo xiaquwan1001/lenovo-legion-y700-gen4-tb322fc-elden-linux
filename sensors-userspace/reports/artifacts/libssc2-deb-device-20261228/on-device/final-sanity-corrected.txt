@@ -1,0 +1,10 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+TMP_CLEAN=PASS
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+final_package=libssc2 0.4.4-2.1+0001-0003b
+2a010d56810131c64fc61cba5f0760cb368b42f5d0dc7f6caa84dc962839e8d0  /usr/lib/aarch64-linux-gnu/libssc.so.2
+active
+SubState=running
+MainPID=2970851
+NRestarts=0
+通过 elden-libssc2-pathb 从 /usr/lib/aarch64-linux-gnu/libssc.so.2 到 /usr/lib/aarch64-linux-gnu/libssc.so.2.dpkg-dist 的转移

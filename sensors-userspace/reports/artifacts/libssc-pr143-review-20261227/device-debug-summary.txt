@@ -1,0 +1,19 @@
+libssc PR #143 disable-130 debug-build on-device tests (2026-12-27 21:33 CST)
+device TB322FC/elden, kernel 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+
+debug build: meson -Dbuildtype=debug (-O0 -g), PR HEAD 3b90734 + device-test-only hooks
+  libssc.so.2 sha256 43e777b3429a9f6ab437ce3ee917486931777b4c724d9c68dc7ed2fead5041d8
+  device-review sha256 b5553a59b432302ea31c40f2359d1dda71fe3b6281515cd6094ae50ccad9d8bb
+
+d1 active malformed disable:
+  continuous accel open OK; at 21:33:45.522 send DISABLE_REPORT(10) with non-empty payload (1 byte 0x7b);
+  Correction (2026-12-28): callback ok at .527; last 1025 at .517, before disable.
+  No 130 or further 1025 observed before close. Close OK.
+d2 post-close disable probes:
+  normal open/close OK; at 21:33:55.215 send 4 disable requests:
+    same UID again, bogus UID 0xdeadbeef, SUID 0xabab..., same UID with 1-byte payload
+  all 4 transport sends succeeded at .221; NO Message 130 / warning; close OK.
+
+conclusion: debug build (-O0 -g) + explicit send/callback logs confirms all disable probes were actually transmitted;
+no 130 observed in these windows. Optional SSC Response was not checked in this run.
+system files unchanged; temp /tmp/ssc-pr143-debug-exp removed.

@@ -1,0 +1,121 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=3031499）
+== iio pid before: 2572441
+[state] iio_pid=2572441 sensors=Accelerometer,Light rounds_per_sensor=4 timeout_ms=5000 total_roundtrips=8
+[pre] Accelerometer AccelerometerOrientation='undefined'
+[round 1] sensor=Accelerometer claim=ok latency_ms=10.6 AccelerometerOrientation_after_claim='undefined'
+[round 1] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 1] sensor=Accelerometer release=ok latency_ms=8.6 cpu_ticks_delta=1 pid_before=2572441 pid_after=2572441
+[round 2] sensor=Accelerometer claim=ok latency_ms=19.8 AccelerometerOrientation_after_claim='undefined'
+[round 2] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 2] sensor=Accelerometer release=ok latency_ms=9.5 cpu_ticks_delta=0 pid_before=2572441 pid_after=2572441
+[round 3] sensor=Accelerometer claim=ok latency_ms=25.5 AccelerometerOrientation_after_claim='undefined'
+[round 3] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 3] sensor=Accelerometer release=ok latency_ms=9.2 cpu_ticks_delta=1 pid_before=2572441 pid_after=2572441
+[round 4] sensor=Accelerometer claim=ok latency_ms=27.8 AccelerometerOrientation_after_claim='undefined'
+[round 4] sensor=Accelerometer AccelerometerOrientation_after_wait='undefined'
+[round 4] sensor=Accelerometer release=ok latency_ms=7.0 cpu_ticks_delta=1 pid_before=2572441 pid_after=2572441
+[pre] Light LightLevel=0.0
+[round 1] sensor=Light claim=ok latency_ms=206.0 LightLevel_after_claim=1008.0
+[round 1] sensor=Light LightLevel_after_wait=1008.0
+[round 1] sensor=Light release=ok latency_ms=8.4 cpu_ticks_delta=20 pid_before=2572441 pid_after=2572441
+[round 2] sensor=Light claim=ok latency_ms=204.4 LightLevel_after_claim=1008.0
+[round 2] sensor=Light LightLevel_after_wait=1008.0
+[round 2] sensor=Light release=ok latency_ms=7.6 cpu_ticks_delta=21 pid_before=2572441 pid_after=2572441
+[round 3] sensor=Light claim=ok latency_ms=209.5 LightLevel_after_claim=1008.0
+[round 3] sensor=Light LightLevel_after_wait=1008.0
+[round 3] sensor=Light release=ok latency_ms=9.2 cpu_ticks_delta=20 pid_before=2572441 pid_after=2572441
+[round 4] sensor=Light claim=ok latency_ms=209.4 LightLevel_after_claim=1008.0
+[round 4] sensor=Light LightLevel_after_wait=1008.0
+[round 4] sensor=Light release=ok latency_ms=9.0 cpu_ticks_delta=21 pid_before=2572441 pid_after=2572441
+[summary] roundtrips=8 failures=0 max_call_ms=209.5 iio_pid_start=2572441 iio_pid_end=2572441 cpu_ticks_total=86
+RESULT=PASS
+claim_roundtrip_rc=0
+== journal since 2026-12-28T17:11:38+08:00
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]:   sample-rate: 25.000000 Hz
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1022 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 7037810611998542250 6360260105974108950
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Accel sent by driver (quirk applied): 0, 1, 9 (scale: 1.000000,1.000000,1.000000)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseAccelerometer' for accelerometer device
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Disabling sensor (7037810611998542250 6360260105974108950)
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Sensor disable request sent successfully
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:41 elden iio-sensor-proxy[2572441]: Sensor enable request sent successfully
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Measurement received for 'ambient_light' sensor (5230347032368999062 3046173514946711665), assuming enabled
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Emitted light changed: from 0.000000 to 1008.000000 (first reading)
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Sensor disable request sent successfully
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:42 elden iio-sensor-proxy[2572441]: Sensor enable request sent successfully
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Measurement received for 'ambient_light' sensor (5230347032368999062 3046173514946711665), assuming enabled
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Sensor disable request sent successfully
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:43 elden iio-sensor-proxy[2572441]: Sensor enable request sent successfully
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Measurement received for 'ambient_light' sensor (5230347032368999062 3046173514946711665), assuming enabled
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:44 elden iio-sensor-proxy[2572441]: Sensor disable request sent successfully
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ClaimLight' for ambient light sensor device
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Enabling sensor (5230347032368999062 3046173514946711665) in 'on-change' mode
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Sensor enable request sent successfully
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Measurement received for 'ambient_light' sensor (5230347032368999062 3046173514946711665), assuming enabled
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Message 1025 for sensor 5230347032368999062 3046173514946711665
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Light level sent by driver (quirk applied): 1008.000000 (unit: lux)
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Handling driver refcounting method 'ReleaseLight' for ambient light sensor device
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Disabling sensor (5230347032368999062 3046173514946711665)
+12月 28 17:11:45 elden iio-sensor-proxy[2572441]: Sensor disable request sent successfully
+== journal assertion counts since boot
+0
+== unit state
+active
+SubState=running
+MainPID=2572441
+NRestarts=0

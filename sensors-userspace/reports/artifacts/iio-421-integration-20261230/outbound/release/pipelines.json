@@ -1,0 +1,239 @@
+{
+ "checked_at": "2026-12-30T00:46:52.469472+00:00",
+ "pipelines": [
+  {
+   "id": 1833322,
+   "source": "merge_request_event",
+   "status": "success",
+   "sha": "c688766e3ed739d242fc04e7abc1ae3a633a612f",
+   "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1833322",
+   "jobs": [
+    {
+     "id": 120453726,
+     "name": "build-debian-forky-libssc",
+     "status": "success",
+     "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120453726",
+     "started_at": "2026-12-30T00:44:50.632Z",
+     "finished_at": "2026-12-30T00:46:00.629Z",
+     "failure_reason": null,
+     "allow_failure": false,
+     "line_count": 4872,
+     "extract": [
+      [
+       31,
+       "2026-12-30T00:44:54.006384Z 01O Checking out c688766e as detached HEAD (ref is fix-442-client-release)..."
+      ],
+      [
+       3520,
+       "2026-12-30T00:45:43.491045Z 01O ❌ QIPCRTR protocol not supported by the kernel, check modules"
+      ],
+      [
+       3650,
+       "2026-12-30T00:45:45.595489Z 01O $ meson dist -C _build"
+      ],
+      [
+       3769,
+       "2026-12-30T00:45:48.271970Z 01O  3/27 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.37s"
+      ],
+      [
+       3771,
+       "2026-12-30T00:45:48.434827Z 01O  5/27 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.58s"
+      ],
+      [
+       3774,
+       "2026-12-30T00:45:48.604838Z 01O  8/27 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.76s"
+      ],
+      [
+       3776,
+       "2026-12-30T00:45:48.673166Z 01O 10/27 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.80s"
+      ],
+      [
+       3780,
+       "2026-12-30T00:45:48.798019Z 01O 14/27 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.99s"
+      ],
+      [
+       3795,
+       "2026-12-30T00:45:52.875623Z 01O Ok:                27"
+      ],
+      [
+       3796,
+       "2026-12-30T00:45:52.875624Z 01O Fail:              0"
+      ],
+      [
+       3810,
+       "2026-12-30T00:45:53.580007Z 01O $ meson test --verbose -C _build"
+      ],
+      [
+       3919,
+       "2026-12-30T00:45:54.383471Z 01O 25/27 iio-sensor-proxy:Tests.test_ssc_compass                        OK              0.44s"
+      ],
+      [
+       3924,
+       "2026-12-30T00:45:54.383494Z 01O Ran 0 tests in 0.000s"
+      ],
+      [
+       3926,
+       "2026-12-30T00:45:54.383495Z 01O OK (skipped=1)"
+      ],
+      [
+       3929,
+       "2026-12-30T00:45:54.412417Z 01O 24/27 iio-sensor-proxy:Tests.test_ssc_accel                          OK              0.48s"
+      ],
+      [
+       3934,
+       "2026-12-30T00:45:54.412431Z 01O Ran 0 tests in 0.000s"
+      ],
+      [
+       3936,
+       "2026-12-30T00:45:54.412433Z 01O OK (skipped=1)"
+      ],
+      [
+       3957,
+       "2026-12-30T00:45:54.635999Z 01O 26/27 iio-sensor-proxy:Tests.test_ssc_light                          OK              0.69s"
+      ],
+      [
+       3962,
+       "2026-12-30T00:45:54.636025Z 01O Ran 0 tests in 0.000s"
+      ],
+      [
+       3964,
+       "2026-12-30T00:45:54.636027Z 01O OK (skipped=1)"
+      ],
+      [
+       4039,
+       "2026-12-30T00:45:54.727851Z 01O 27/27 iio-sensor-proxy:Tests.test_ssc_proximity                      OK              0.78s"
+      ],
+      [
+       4044,
+       "2026-12-30T00:45:54.727875Z 01O Ran 0 tests in 0.000s"
+      ],
+      [
+       4046,
+       "2026-12-30T00:45:54.727876Z 01O OK (skipped=1)"
+      ],
+      [
+       4107,
+       "2026-12-30T00:45:54.811841Z 01O 20/27 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              0.89s"
+      ],
+      [
+       4860,
+       "2026-12-30T00:45:58.889682Z 01O Ok:                27"
+      ],
+      [
+       4861,
+       "2026-12-30T00:45:58.889684Z 01O Fail:              0"
+      ],
+      [
+       4872,
+       "2026-12-30T00:46:00.391268Z 00O Job succeeded"
+      ]
+     ]
+    },
+    {
+     "id": 120453725,
+     "name": "build-debian-forky",
+     "status": "success",
+     "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120453725",
+     "started_at": "2026-12-30T00:44:50.064Z",
+     "finished_at": "2026-12-30T00:46:18.100Z",
+     "failure_reason": null,
+     "allow_failure": false,
+     "line_count": 4293,
+     "extract": [
+      [
+       31,
+       "2026-12-30T00:44:53.454313Z 01O Checking out c688766e as detached HEAD (ref is fix-442-client-release)..."
+      ],
+      [
+       3169,
+       "2026-12-30T00:45:56.869476Z 01O $ meson dist -C _build"
+      ],
+      [
+       3294,
+       "2026-12-30T00:46:00.919713Z 01O 12/23 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              1.31s"
+      ],
+      [
+       3307,
+       "2026-12-30T00:46:04.808443Z 01O Ok:                23"
+      ],
+      [
+       3308,
+       "2026-12-30T00:46:04.808445Z 01O Fail:              0"
+      ],
+      [
+       3322,
+       "2026-12-30T00:46:05.825704Z 01O $ meson test --verbose -C _build"
+      ],
+      [
+       3455,
+       "2026-12-30T00:46:07.262335Z 01O 20/23 iio-sensor-proxy:Tests.test_release_before_first_reading       OK              1.01s"
+      ],
+      [
+       4272,
+       "2026-12-30T00:46:11.550149Z 01O Ok:                23"
+      ],
+      [
+       4273,
+       "2026-12-30T00:46:11.550150Z 01O Fail:              0"
+      ],
+      [
+       4293,
+       "2026-12-30T00:46:17.898040Z 00O Job succeeded"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1833321,
+   "source": "push",
+   "status": "failed",
+   "sha": "c688766e3ed739d242fc04e7abc1ae3a633a612f",
+   "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/pipelines/1833321",
+   "jobs": [
+    {
+     "id": 120453724,
+     "name": "build-debian-forky-libssc",
+     "status": "failed",
+     "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120453724",
+     "started_at": "2026-12-30T00:44:49.817Z",
+     "finished_at": "2026-12-30T00:44:52.733Z",
+     "failure_reason": "script_failure",
+     "allow_failure": false,
+     "line_count": 39,
+     "extract": [
+      [
+       29,
+       "2026-12-30T00:44:51.884241Z 01O Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540"
+      ],
+      [
+       39,
+       "2026-12-30T00:44:52.562118Z 00O ERROR: Job failed: exit code 1"
+      ]
+     ]
+    },
+    {
+     "id": 120453723,
+     "name": "build-debian-forky",
+     "status": "failed",
+     "web_url": "https://gitlab.freedesktop.org/xuqianhui/iio-sensor-proxy/-/jobs/120453723",
+     "started_at": "2026-12-30T00:44:46.137Z",
+     "finished_at": "2026-12-30T00:44:49.180Z",
+     "failure_reason": "script_failure",
+     "allow_failure": false,
+     "line_count": 46,
+     "extract": [
+      [
+       29,
+       "2026-12-30T00:44:48.152418Z 01O Looks like you don't have enough privileges, please see https://gitlab.freedesktop.org/freedesktop/freedesktop/-/issues/540"
+      ],
+      [
+       46,
+       "2026-12-30T00:44:48.898746Z 00O ERROR: Job failed: exit code 1"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
