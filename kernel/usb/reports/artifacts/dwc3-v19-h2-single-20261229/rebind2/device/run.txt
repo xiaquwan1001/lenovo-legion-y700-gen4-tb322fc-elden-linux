@@ -1,0 +1,67 @@
+2026-12-29T19:22:31,212779508+08:00 mode=rebind group=h2_YHhgfR88
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+/sys/class/typec:
+port0
+port0-partner
+port1
+
+/sys/class/udc:
+a600000.usb
+
+/sys/class/usb_role:
+a600000.usb-port0-role-switch
+a600000.usb-port1-role-switch
+
+/sys/kernel/config/usb_gadget/g1/functions:
+acm.GS0
+acm.GS1
+ncm.usb0
+/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0/typec/port0
+/sys/bus/platform/drivers/dwc3-qcom
+/sys/class/typec/port0/data_role:host [device]
+/sys/class/typec/port1/data_role:host [device]
+/sys/class/typec/port0/power_role:source [sink]
+/sys/class/typec/port1/power_role:source [sink]
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+/sys/bus/platform/devices/a600000.usb/power/runtime_enabled:forbidden
+ttyGS0               -W- (E   p  )  508:0
+CONFIG_USB_DWC3_QCOM=y
+CONFIG_KPROBE_EVENTS=y
+CONFIG_STRICT_DEVMEM=y
+# CONFIG_FAULT_INJECTION is not set
+pin 29 (GPIO_29): device a600000.usb function gpio group gpio29
+ 00 00 00 00 0a 60 00 00 00 00 00 00 00 0f c1 00
+0a60c100-0a6f8800 : a600000.usb usb@a600000
+2026-12-29T19:22:31,236076109+08:00 kmsg_after=19852.847913]
+2026-12-29T19:22:31,345303616+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00822a70 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=configured speed=high-speed bind=a600000.usb usage=43
+DEVTEN 0x00000e57
+DALEPENA 0x00002aff
+Running timer as unit: h2-rescue-h2_YHhgfR88.timer
+Will run service as unit: h2-rescue-h2_YHhgfR88.service
+active
+2026-12-29T19:22:31,354003963+08:00 rescue armed
+2026-12-29T19:22:31,356681265+08:00 BEGIN disconnect
+2026-12-29T19:22:31,368930427+08:00 END disconnect
+2026-12-29T19:22:31,377096396+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d2004c RS=0 HLT=1 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+DEVTEN 0x00000000
+DALEPENA 0x00000000
+2026-12-29T19:22:32,388058551+08:00 SNAP dwell DCTL=0x00f00000 DSTS=0x00d2005c RS=0 HLT=1 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+DEVTEN 0x00000000
+DALEPENA 0x00000000
+2026-12-29T19:22:32,390944552+08:00 BEGIN unbind
+2026-12-29T19:22:32,391619555+08:00 END unbind
+2026-12-29T19:22:33,405676983+08:00 SNAP unbound DCTL=0x00f00000 DSTS=0x00d2006c RS=0 HLT=1 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind= usage=1
+DEVTEN 0x00000000
+DALEPENA 0x00000000
+2026-12-29T19:22:33,409989499+08:00 BEGIN bind
+2026-12-29T19:22:33,441324777+08:00 END bind
+2026-12-29T19:22:33,453516387+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+DEVTEN 0x00000e57
+DALEPENA 0x00000003
+2026-12-29T19:22:34,977989808+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003b628 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=configured speed=high-speed bind=a600000.usb usage=56
+DEVTEN 0x00000e57
+DALEPENA 0x00002aff
+2026-12-29T19:22:34,987820419+08:00 rescue disarmed
+2026-12-29T19:22:35,900830579+08:00 exit=0

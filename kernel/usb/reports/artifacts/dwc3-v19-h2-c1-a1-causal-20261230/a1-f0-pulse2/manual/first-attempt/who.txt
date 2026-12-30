@@ -1,0 +1,5 @@
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : **SSH 不通**（可能在 BL/fastboot，或宿主 NCM 未起）
+  fastboot : 在线 SN=[redacted] current-slot=b
+  槽位风险 : ✓ active=b（dtbo_b 假件）—— fastboot boot 安全

@@ -1,0 +1,62 @@
+d369dafbe5e4a262f19df396cfe648a32e539383
+ arch/arm64/boot/dts/qcom/Makefile                |    1 +
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 3208 ++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm8750.dtsi             |  275 +-
+ drivers/net/wireless/ath/ath12k/core.c           |   23 +-
+ drivers/net/wireless/ath/ath12k/core.h           |    1 +
+ drivers/net/wireless/ath/ath12k/hw.h             |    3 +
+ drivers/net/wireless/ath/ath12k/mhi.c            |   11 +-
+ drivers/net/wireless/ath/ath12k/pci.c            |    8 +-
+ drivers/net/wireless/ath/ath12k/qmi.c            |  644 ++++-
+ drivers/net/wireless/ath/ath12k/qmi.h            |   73 +-
+ drivers/net/wireless/ath/ath12k/wifi7/hal.c      |    7 +
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c       |   96 +
+ drivers/net/wireless/ath/ath12k/wifi7/pci.c      |   34 +
+ drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c         |    5 +
+ drivers/power/sequencing/Kconfig                 |    1 +
+ drivers/power/sequencing/pwrseq-qcom-wcn.c       |  699 ++++-
+ drivers/usb/dwc3/Kconfig                         |    9 +
+ drivers/usb/dwc3/core.c                          |   39 +-
+ drivers/usb/dwc3/core.h                          |   53 +-
+ drivers/usb/dwc3/debugfs.c                       |   78 +-
+ drivers/usb/dwc3/drd.c                           |    3 +-
+ drivers/usb/dwc3/ep0.c                           |    4 +
+ drivers/usb/dwc3/gadget.c                        |  272 +-
+ drivers/usb/dwc3/io.h                            |    6 +
+ drivers/usb/gadget/udc/core.c                    |  166 +-
+ include/linux/pwrseq/qcom_wcn.h                  |   36 +
+ include/linux/usb/gadget.h                       |    5 +
+ 27 files changed, 5718 insertions(+), 42 deletions(-)
+ DEBUG_ATOMIC_SLEEP n -> y
+ DEBUG_LOCK_ALLOC n -> y
+ DEBUG_MUTEXES n -> y
+ DEBUG_RT_MUTEXES n -> y
+ DEBUG_RWSEMS n -> y
+ DEBUG_SPINLOCK n -> y
+ DEBUG_WW_MUTEX_SLOWPATH n -> y
+ LOCALVERSION "-h2-held-b-1229" -> "-h2-c1-1229"
+ LOG_BUF_SHIFT 20 -> 23
+ PROVE_LOCKING n -> y
++DEBUG_LOCKDEP n
++LOCKDEP y
++LOCKDEP_BITS 15
++LOCKDEP_CHAINS_BITS 16
++LOCKDEP_CIRCULAR_QUEUE_BITS 12
++LOCKDEP_STACK_TRACE_BITS 19
++LOCKDEP_STACK_TRACE_HASH_BITS 14
++PREEMPTIRQ_TRACEPOINTS y
++PROVE_RAW_LOCK_NESTING y
++PROVE_RCU y
++TRACE_IRQFLAGS y
++TRACE_IRQFLAGS_NMI y
+6b532b6b53a572afb412133ad58e095b8147c04bf0919af02429f6594cac72de  .config
+0c53d264879bc4bae8028db171a6b3c85f4d4d597d8cb3755792a6e9606f5b97  arch/arm64/boot/dts/qcom/Makefile
+b4b798d4ced2ebc49c3bceeb0e7ec337f26a64740f6919979a998103967a3ed0  arch/arm64/boot/dts/qcom/sm8750.dtsi
+592f8d73b2e7b9ce8ebe61777e77169af05fce0e0160921171b239b17b464ad8  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+CONFIG_PROVE_LOCKING=y
+CONFIG_LOCKDEP=y
+CONFIG_DEBUG_ATOMIC_SLEEP=y

@@ -1,0 +1,30 @@
+p:h2_YymJxwrz/dwc3_gadget_run_stop dwc3_gadget_run_stop arg2=%x1:u32
+p:h2_YymJxwrz/dwc3_gadget_pullup dwc3_gadget_pullup arg2=%x1:u32
+p:h2_YymJxwrz/dwc3_qcom_run_stop_notifier dwc3_qcom_run_stop_notifier arg2=%x1:u32
+p:h2_YymJxwrz/dwc3_qcom_set_role_notifier dwc3_qcom_set_role_notifier arg2=%x1:u32
+p:h2_YymJxwrz/dwc3_gadget_soft_disconnect dwc3_gadget_soft_disconnect
+p:h2_YymJxwrz/dwc3_gadget_suspend dwc3_gadget_suspend
+p:h2_YymJxwrz/dwc3_gadget_resume dwc3_gadget_resume
+p:h2_YymJxwrz/dwc3_runtime_suspend dwc3_runtime_suspend
+p:h2_YymJxwrz/dwc3_runtime_resume dwc3_runtime_resume
+p:h2_YymJxwrz/dwc3_core_soft_reset dwc3_core_soft_reset
+p:h2_YymJxwrz/dwc3_gadget_start dwc3_gadget_start
+p:h2_YymJxwrz/dwc3_gadget_stop dwc3_gadget_stop
+p:h2_YymJxwrz/soft_connect_store soft_connect_store
+p:h2_YymJxwrz/gadget_bind_driver gadget_bind_driver
+p:h2_YymJxwrz/gadget_unbind_driver gadget_unbind_driver
+p:h2_YymJxwrz/dwc3_err_recovery_work dwc3_err_recovery_work
+p:h2_YymJxwrz/__dwc3_set_mode __dwc3_set_mode
+p:h2_YymJxwrz/vbus_event_work vbus_event_work
+r16:h2_YymJxwrz/dwc3_gadget_run_stop_ret dwc3_gadget_run_stop ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_gadget_pullup_ret dwc3_gadget_pullup ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_gadget_soft_disconnect_ret dwc3_gadget_soft_disconnect ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_gadget_suspend_ret dwc3_gadget_suspend ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_gadget_resume_ret dwc3_gadget_resume ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_runtime_suspend_ret dwc3_runtime_suspend ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_runtime_resume_ret dwc3_runtime_resume ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_core_soft_reset_ret dwc3_core_soft_reset ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_gadget_start_ret dwc3_gadget_start ret=$retval:s32
+r16:h2_YymJxwrz/dwc3_gadget_stop_ret dwc3_gadget_stop ret=$retval:s32
+r16:h2_YymJxwrz/soft_connect_store_ret soft_connect_store ret=$retval:s32
+r16:h2_YymJxwrz/gadget_bind_driver_ret gadget_bind_driver ret=$retval:s32

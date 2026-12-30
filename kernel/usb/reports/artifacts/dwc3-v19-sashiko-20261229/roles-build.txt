@@ -1,0 +1,48 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: W=1 drivers/usb/roles/
+make: 进入目录“/tmp/dwc3-v19-sashiko”
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/arm64/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  AS      arch/arm64/kernel/vdso/note.o
+  AS      arch/arm64/kernel/vdso/sigreturn.o
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  AS      arch/arm64/kernel/vdso/vgetrandom-chacha.o
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  BINDGEN rust/bindings/bindings_generated.rs
+  BINDGEN rust/bindings/bindings_helpers_generated.rs
+  BINDGEN rust/uapi/uapi_generated.rs
+  RSCPP     rust/kernel/generated_arch_static_branch_asm.rs
+  RSCPP     rust/kernel/generated_arch_warn_asm.rs
+  RSCPP     rust/kernel/generated_arch_reachable_asm.rs
+  RUSTC L rust/uapi.o
+  RUSTC L rust/bindings.o
+  EXPORTS rust/exports_bindings_generated.h
+  RUSTC L rust/kernel.o
+  EXPORTS rust/exports_kernel_generated.h
+  CC      drivers/usb/roles/class.o
+  CC      drivers/usb/roles/usb-hs-mux.o
+  AR      drivers/usb/roles/built-in.a
+make: 离开目录“/tmp/dwc3-v19-sashiko”
+-rw-rw-r-- 1 xuqianhui xuqianhui 21464827 Dec 29 12:38 /tmp/dwc3-v19-sashiko/arch/arm64/boot/Image.gz
+-rw-rw-r-- 1 xuqianhui xuqianhui   153725 Dec 29 12:26 /tmp/dwc3-v19-sashiko/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /tmp/dwc3-v19-sashiko/System.map（pristine 上游树，无 B5 重构）
+Cacheable calls:   84688 / 123082 (68.81%)
+  Hits:            32610 /  84688 (38.51%)
+    Direct:        17066 /  32610 (52.33%)
+    Preprocessed:  15544 /  32610 (47.67%)
+  Misses:          52078 /  84688 (61.49%)
+Uncacheable calls: 38394 / 123082 (31.19%)

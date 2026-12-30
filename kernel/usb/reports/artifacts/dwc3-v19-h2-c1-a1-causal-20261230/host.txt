@@ -1,0 +1,47 @@
+PASS bash/dash syntax + ShellCheck
+test_manual_return_not_automatic (__main__.Replay.test_manual_return_not_automatic) ... ok
+test_real_fault_remains_incomplete (__main__.Replay.test_real_fault_remains_incomplete) ... ok
+test_shutdown_observer_integrity (__main__.Replay.test_shutdown_observer_integrity) ... ok
+test_synthetic_bad_restore (__main__.Replay.test_synthetic_bad_restore) ... ok
+test_synthetic_bad_trace (__main__.Replay.test_synthetic_bad_trace) ... ok
+test_synthetic_observe_disappeared (__main__.Replay.test_synthetic_observe_disappeared) ... ok
+test_synthetic_series_and_no_mixed_boot (__main__.Replay.test_synthetic_series_and_no_mixed_boot) ... ok
+test_synthetic_timeout_short (__main__.Replay.test_synthetic_timeout_short) ... ok
+test_synthetic_wlan_control (__main__.Replay.test_synthetic_wlan_control) ... ok
+test_trace_pipe_parser (__main__.Replay.test_trace_pipe_parser) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.392s
+
+OK
+PASS UUID change, scp failure, SHA mismatch, wrong file boot, failed sha command: no receipt or cleanup
+PASS old/new/offline identities, early and late sample + trace, receipts and history
+PASS native state/wchan/stack/write-fd/flags/missing-stack/minimization/identity/exclusive-create
+PASS arm64 state/wchan/stack/write-fd/flags/missing-stack/minimization/identity/exclusive-create
+PASS no observer outside critical control
+PASS boot gap, marker present/absent, exact milestones, no raw messages, missing journal
+PASS unexpected order, empty journal, missing boot list and powerlog
+PASS too few, malformed, multiline and duplicate UUIDs: rc=2, no output
+observe 0 2 47 continuous
+normal1 1 1394 47->48 108 163 153 72 1 -108 dwc3_gadget_giveback
+high1 2 1469 48->49 115 169 158 77 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM 877c5990-18f7-40bc-89b8-03ff1160099a restored 33fd6cfa-52d0-4286-8e77-0ca9653f6978
+observe 0 2 42 continuous
+normal1 1 1421 42->43 110 168 157 75 1 -108 dwc3_gadget_giveback
+high1 2 1651 43->44 134 197 176 91 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM 870045d4-78c0-4398-b2c5-c7993dbe092a restored 6e12249d-d460-4cbc-9b2e-0ee90305fa04
+observe 0 2 47 continuous
+normal1 1 1394 47->48 108 163 153 72 1 -108 dwc3_gadget_giveback
+high1 2 1469 48->49 115 169 158 77 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM 877c5990-18f7-40bc-89b8-03ff1160099a restored 33fd6cfa-52d0-4286-8e77-0ca9653f6978
+PASS guest matrix 12/12 (includes expected stalls) dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72 initrd= 5954d97bb7becbefc0318cf60a7a5cbc94756aa60fa83793fce97ccfa45c12ac
+verify PASS (device/out/dwc3-h2-c1/boot-h2-ignore-serial.img, 87453696 B, page=4096, kernel=22694345 ramdisk=64595425 dtb=153725)
+PASS archive vs capture 42/42
+1 samples 1275 symbolic 1146 post-final symbolic 12 D:console_lock 523 last_us 74122221
+plymouthd samples 848 symbolic 777 post-final symbolic 14 D:console_lock 416 last_us 74122628
+plymouth samples 3 symbolic 3 post-final symbolic 0 D:console_lock 0 last_us 69562872
+PASS observer 877c5990-18f7-40bc-89b8-03ff1160099a final_us 74042926 read back on 33fd6cfa-52d0-4286-8e77-0ca9653f6978
+PASS C1 boot cmdline original sha256=23cbf666b2bf4b63ee2ffe36ccb9c7f1e323d5639de70ec3bc40f7bc07346506
+PASS mismatched cmdline rejected
+PASS C1 boot cmdline ignore-serial sha256=adb16780b52c1491bc520c2a865aa7d94ff5948acbf79d027182a7b11df031fa
+PASS mismatched cmdline rejected

@@ -1,0 +1,22 @@
+[    2.964000][    T1] systemd[1]: Failed to initialize kmod context: Operation not supported
+[    2.997281][    T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[    2.997870][    T1] systemd[1]: Detected virtualization qemu.
+[    2.998620][    T1] systemd[1]: Detected architecture arm64.
+[    3.012091][    T1] systemd[1]: Initializing machine ID from random generator.
+[    3.016428][    T1] systemd[1]: Hostname set to <a1-guest>.
+[    3.218762][    T1] systemd[1]: Neither libbpf.so.1 nor libbpf.so.0 are installed, cgroup BPF features disabled.
+[    3.325807][    T1] systemd[1]: Queued start job for default target fixture.service.
+[    3.434243][    T1] systemd[1]: Started fixture.service.
+[    3.445572][    T1] systemd[1]: Startup finished in 2.828s (kernel) + 588ms (userspace) = 3.417s.
+[    3.453226][    T1] systemd[1]: System is tainted: unmerged-bin
+[    4.152270][    T1] systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[    4.179754][    T1] systemd[1]: Starting parallel.service...
+[    4.211100][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+[    4.265863][  T111] (plymouthd)[111]: plymouth-reboot.service: Failed to connect stdout to the journal socket, ignoring: No such file or directory
+[    4.332069][    T1] systemd[1]: Received SIGRTMIN+20 from PID 114 (plymouthd).
+[    4.413262][  T115] (plymouth)[115]: plymouth-reboot.service: Failed to connect stdout to the journal socket, ignoring: No such file or directory
+[    4.460330][    T1] systemd[1]: Received SIGRTMIN+20 from PID 114 (plymouthd).
+[    6.297887][    T1] systemd[1]: parallel.service: Deactivated successfully.
+[    6.312661][    T1] systemd[1]: Finished parallel.service.
+[    6.318275][    T1] systemd[1]: Reached target shutdown.target - System Shutdown.
+[    6.319149][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.

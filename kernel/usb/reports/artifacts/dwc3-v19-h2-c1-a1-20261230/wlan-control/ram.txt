@@ -1,0 +1,40 @@
+uts=7.4.0-rc7-h2-c1-1229+
+boot_id=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+uptime=39.75 285.23
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=61
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=38
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+state=idle owner=0 gen=0 error=0 role_lost=0
+ gpio29  : out low  func0 2mA pull down
+CONFIG_PROVE_LOCKING=y
+CONFIG_LOCKDEP=y
+CONFIG_DEBUG_ATOMIC_SLEEP=y
+CONFIG_USB_DWC3_H2_LAB=y
+ debug_locks:                             1
+devfreq_state=masked-runtime devfreq_proc=0
+gpu-devfreq-tune.service masked; unrelated runtime lockdep trigger isolated
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+PASS ram

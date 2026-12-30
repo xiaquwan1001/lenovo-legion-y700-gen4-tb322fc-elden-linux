@@ -1,0 +1,1503 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 1491/1491   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+          <idle>-0       [000] d.h1.   416.564258: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   416.564262: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   416.564263: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   416.564270: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   416.564270: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   416.564271: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E181:D172) buf - size 7744 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   416.564279: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R1 length 8640/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   416.564286: dwc3_ep_queue: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   416.564288: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E182:D172) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   416.564291: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-37775   [002] ...1.   416.568687: tracing_mark_write: SNAP before DCTL=0x80f00000 DSTS=0x00824ed8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=48 error=0 role_lost=0 usage=43 udc=configured
+              sh-37775   [002] ...1.   416.577269: tracing_mark_write: rollback armed
+              sh-37775   [001] ...1.   416.583237: tracing_mark_write: BEGIN prepare 37775 48
+              sh-37775   [001] d....   416.583253: dwc3_h2_command: (dwc3_h2_command+0x0/0x2c0)
+              sh-37775   [001] d..1.   416.583260: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+              sh-37775   [001] d..1.   416.583261: dwc3_readl: 0x000000000a600000: offset c70c value 00025320
+              sh-37775   [001] d..1.   416.583262: dwc3_h2_arm_ret: (usb_gadget_h2_hold+0x7c/0x100 <- dwc3_h2_arm) ret=0
+              sh-37775   [001] d....   416.583265: dwc3_gadget_pullup: (dwc3_gadget_pullup+0x0/0x198) arg2=0
+              sh-37775   [001] d..1.   416.584284: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R2 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584293: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R3 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584298: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R4 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584305: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R5 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584311: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R6 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584317: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R7 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584323: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R8 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584329: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R9 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584336: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R10 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.584342: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -108
+              sh-37775   [001] d..1.   416.586358: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R11 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586365: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R12 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586368: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R13 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586371: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R14 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586373: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R15 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586376: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R16 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586379: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R17 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586382: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R18 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586385: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R19 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586388: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R20 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586391: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R21 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586394: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R22 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586397: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R23 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586400: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R24 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586403: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R25 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.586405: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R26 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588418: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R27 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588422: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R28 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588424: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R29 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588428: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R30 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588430: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R31 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588434: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R32 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588437: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R33 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588439: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R34 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588442: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R35 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588445: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R36 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588447: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R37 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588450: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R38 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588453: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R39 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588456: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R40 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588458: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R41 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.1.   416.588461: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R42 length 0/512 zsI ==> -108
+              sh-37775   [001] d....   416.592560: dwc3_gadget_run_stop: (dwc3_gadget_run_stop+0x0/0x818) arg2=0
+              sh-37775   [001] .....   416.592564: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+              sh-37775   [001] d....   416.592566: dwc3_qcom_run_stop_notifier: (dwc3_qcom_run_stop_notifier+0x0/0x60) arg2=0
+              sh-37775   [001] .....   416.592568: dwc3_writel: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [001] .....   416.594577: dwc3_readl: 0x000000000a600000: offset c70c value 00d2003c
+              sh-37775   [001] d..1.   416.594579: dwc3_gadget_run_stop_ret: (dwc3_gadget_soft_disconnect+0xa8/0x250 <- dwc3_gadget_run_stop) ret=0
+              sh-37775   [001] d..1.   416.594580: dwc3_writel: 0x000000000a600000: offset c708 value 00000000
+              sh-37775   [001] d..1.   416.594581: dwc3_gadget_ep_disable: 0x000000000a600000: ep0out: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swBp:>
+              sh-37775   [001] d..1.   416.594583: dwc3_readl: 0x000000000a600000: offset c720 value 00002aff
+              sh-37775   [001] d..1.   416.594583: dwc3_writel: 0x000000000a600000: offset c720 value 00002afe
+              sh-37775   [001] d..1.   416.594584: dwc3_gadget_ep_disable: 0x000000000a600000: ep0in: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swbp:<
+              sh-37775   [001] d..1.   416.594585: dwc3_readl: 0x000000000a600000: offset c720 value 00002afe
+              sh-37775   [001] d..1.   416.594585: dwc3_writel: 0x000000000a600000: offset c720 value 00002afc
+              sh-37775   [001] .....   416.594598: usb_gadget_set_state: speed 3/6 state 0 250mA [sg:bus-powered:activated:connected] --> 0
+              sh-37775   [001] d..1.   416.594599: dwc3_gadget_pullup_ret: (usb_gadget_disconnect_locked+0x64/0x1a8 <- dwc3_gadget_pullup) ret=0
+              sh-37775   [001] dN.3.   416.594606: dwc3_gadget_ep_disable: 0x000000000a600000: ep1in: mps 512/1024 streams 16 burst 0 ring 27/27 flags E:swbp:<
+              sh-37775   [001] dN.3.   416.594608: dwc3_readl: 0x000000000a600000: offset c720 value 00002afc
+              sh-37775   [001] dN.3.   416.594608: dwc3_writel: 0x000000000a600000: offset c720 value 00002af4
+              sh-37775   [001] dN.2.   416.594610: dwc3_free_request: 0x000000000a600000: ep1in: req R43 length 100/100 ZsI ==> 0
+              sh-37775   [001] dN.2.   416.594610: dwc3_free_request: 0x000000000a600000: ep1in: req R44 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594611: dwc3_free_request: 0x000000000a600000: ep1in: req R45 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594612: dwc3_free_request: 0x000000000a600000: ep1in: req R46 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594613: dwc3_free_request: 0x000000000a600000: ep1in: req R47 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594614: dwc3_free_request: 0x000000000a600000: ep1in: req R48 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594614: dwc3_free_request: 0x000000000a600000: ep1in: req R49 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594615: dwc3_free_request: 0x000000000a600000: ep1in: req R50 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594616: dwc3_free_request: 0x000000000a600000: ep1in: req R51 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.2.   416.594616: dwc3_free_request: 0x000000000a600000: ep1in: req R52 length 0/0 zsI ==> 0
+              sh-37775   [001] dN.3.   416.594617: dwc3_gadget_ep_disable: 0x000000000a600000: ep1out: mps 512/2085 streams 16 burst 0 ring 182/172 flags E:swbp:>
+              sh-37775   [001] dN.3.   416.594618: dwc3_readl: 0x000000000a600000: offset c720 value 00002af4
+              sh-37775   [001] dN.3.   416.594618: dwc3_writel: 0x000000000a600000: offset c720 value 00002af0
+              sh-37775   [001] dN.2.   416.594619: dwc3_free_request: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594620: dwc3_free_request: 0x000000000a600000: ep1out: req R10 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594620: dwc3_free_request: 0x000000000a600000: ep1out: req R9 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594620: dwc3_free_request: 0x000000000a600000: ep1out: req R8 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594621: dwc3_free_request: 0x000000000a600000: ep1out: req R7 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594621: dwc3_free_request: 0x000000000a600000: ep1out: req R6 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594622: dwc3_free_request: 0x000000000a600000: ep1out: req R5 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594622: dwc3_free_request: 0x000000000a600000: ep1out: req R4 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594623: dwc3_free_request: 0x000000000a600000: ep1out: req R3 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.2.   416.594623: dwc3_free_request: 0x000000000a600000: ep1out: req R2 length 0/16384 zsI ==> -108
+              sh-37775   [001] dN.3.   416.594623: dwc3_gadget_ep_disable: 0x000000000a600000: ep2in: mps 16/1024 streams 16 burst 0 ring 3/3 flags E:swbp:<
+              sh-37775   [001] dN.3.   416.594625: dwc3_readl: 0x000000000a600000: offset c720 value 00002af0
+              sh-37775   [001] dN.3.   416.594625: dwc3_writel: 0x000000000a600000: offset c720 value 00002ad0
+              sh-37775   [001] dN.4.   416.594628: gs_console_disconnect: (gs_console_disconnect+0x0/0xa0)
+              sh-37775   [001] dN.4.   416.594630: dwc3_ep_dequeue: 0x000000000a600000: ep3in: req R53 length 210/0 zsI ==> 0
+              sh-37775   [001] dN.4.   416.596116: usb_ep_dequeue: ep3in: req R53 length 210/0 sgs 0/0 stream 0 zsI status 0 --> -22
+              sh-37775   [001] dN.5.   416.596117: usb_ep_dequeue_ret: (gs_console_disconnect+0x60/0xa0 <- usb_ep_dequeue) ret=-22
+              sh-37775   [001] dN.4.   416.596118: dwc3_free_request: 0x000000000a600000: ep3in: req R53 length 210/0 zsI ==> 0
+              sh-37775   [001] dN.3.   416.596119: dwc3_gadget_ep_disable: 0x000000000a600000: ep2out: mps 512/2085 streams 16 burst 0 ring 55/39 flags E:swbp:>
+              sh-37775   [001] dN.3.   416.596120: dwc3_readl: 0x000000000a600000: offset c720 value 00002ad0
+              sh-37775   [001] dN.3.   416.596121: dwc3_writel: 0x000000000a600000: offset c720 value 00002ac0
+              sh-37775   [001] dN.3.   416.596122: dwc3_gadget_ep_disable: 0x000000000a600000: ep3in: mps 512/1024 streams 16 burst 0 ring 75/75 flags E:swbp:<
+              sh-37775   [001] dN.3.   416.596123: dwc3_readl: 0x000000000a600000: offset c720 value 00002ac0
+              sh-37775   [001] dN.3.   416.596124: dwc3_writel: 0x000000000a600000: offset c720 value 00002a40
+              sh-37775   [001] dN.3.   416.596125: dwc3_free_request: 0x000000000a600000: ep2out: req R26 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596126: dwc3_free_request: 0x000000000a600000: ep2out: req R25 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596126: dwc3_free_request: 0x000000000a600000: ep2out: req R24 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596127: dwc3_free_request: 0x000000000a600000: ep2out: req R23 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596127: dwc3_free_request: 0x000000000a600000: ep2out: req R22 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596128: dwc3_free_request: 0x000000000a600000: ep2out: req R21 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596129: dwc3_free_request: 0x000000000a600000: ep2out: req R20 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596129: dwc3_free_request: 0x000000000a600000: ep2out: req R19 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596130: dwc3_free_request: 0x000000000a600000: ep2out: req R18 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596131: dwc3_free_request: 0x000000000a600000: ep2out: req R17 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596131: dwc3_free_request: 0x000000000a600000: ep2out: req R16 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596132: dwc3_free_request: 0x000000000a600000: ep2out: req R15 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596132: dwc3_free_request: 0x000000000a600000: ep2out: req R14 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596132: dwc3_free_request: 0x000000000a600000: ep2out: req R13 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596133: dwc3_free_request: 0x000000000a600000: ep2out: req R12 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596134: dwc3_free_request: 0x000000000a600000: ep2out: req R11 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596135: dwc3_free_request: 0x000000000a600000: ep3in: req R54 length 10/10 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596135: dwc3_free_request: 0x000000000a600000: ep3in: req R55 length 1/1 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596136: dwc3_free_request: 0x000000000a600000: ep3in: req R56 length 1/1 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596137: dwc3_free_request: 0x000000000a600000: ep3in: req R57 length 1/1 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596137: dwc3_free_request: 0x000000000a600000: ep3in: req R58 length 1/1 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596138: dwc3_free_request: 0x000000000a600000: ep3in: req R59 length 1/1 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596139: dwc3_free_request: 0x000000000a600000: ep3in: req R60 length 1/1 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596139: dwc3_free_request: 0x000000000a600000: ep3in: req R61 length 1/1 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596140: dwc3_free_request: 0x000000000a600000: ep3in: req R62 length 17/17 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596141: dwc3_free_request: 0x000000000a600000: ep3in: req R63 length 292/292 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596141: dwc3_free_request: 0x000000000a600000: ep3in: req R64 length 0/512 zsI ==> 0
+              sh-37775   [001] dN.3.   416.596142: dwc3_free_request: 0x000000000a600000: ep3in: req R65 length 0/512 zsI ==> 0
+              sh-37775   [001] dN.3.   416.596143: dwc3_free_request: 0x000000000a600000: ep3in: req R66 length 0/512 zsI ==> 0
+              sh-37775   [001] dN.3.   416.596144: dwc3_free_request: 0x000000000a600000: ep3in: req R67 length 0/512 zsI ==> 0
+              sh-37775   [001] dN.3.   416.596144: dwc3_free_request: 0x000000000a600000: ep3in: req R68 length 0/512 zsI ==> 0
+              sh-37775   [001] dN.3.   416.596145: dwc3_free_request: 0x000000000a600000: ep3in: req R69 length 0/512 zsI ==> 0
+              sh-37775   [001] dN.3.   416.596146: dwc3_gadget_ep_disable: 0x000000000a600000: ep4in: mps 10/1024 streams 16 burst 0 ring 3/3 flags E:swbp:<
+              sh-37775   [001] dN.3.   416.596147: dwc3_readl: 0x000000000a600000: offset c720 value 00002a40
+              sh-37775   [001] dN.3.   416.596148: dwc3_writel: 0x000000000a600000: offset c720 value 00002840
+              sh-37775   [001] dN.4.   416.596149: gs_console_disconnect: (gs_console_disconnect+0x0/0xa0)
+              sh-37775   [001] dN.3.   416.596150: dwc3_gadget_ep_disable: 0x000000000a600000: ep3out: mps 512/2085 streams 16 burst 0 ring 34/18 flags E:swbp:>
+              sh-37775   [001] dN.3.   416.596151: dwc3_readl: 0x000000000a600000: offset c720 value 00002840
+              sh-37775   [001] dN.3.   416.596151: dwc3_writel: 0x000000000a600000: offset c720 value 00002800
+              sh-37775   [001] dN.3.   416.596152: dwc3_gadget_ep_disable: 0x000000000a600000: ep5in: mps 512/1024 streams 16 burst 0 ring 28/28 flags E:swbp:<
+              sh-37775   [001] dN.3.   416.596153: dwc3_readl: 0x000000000a600000: offset c720 value 00002800
+              sh-37775   [001] dN.3.   416.596153: dwc3_writel: 0x000000000a600000: offset c720 value 00002000
+              sh-37775   [001] dN.3.   416.596154: dwc3_free_request: 0x000000000a600000: ep3out: req R42 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596155: dwc3_free_request: 0x000000000a600000: ep3out: req R41 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596155: dwc3_free_request: 0x000000000a600000: ep3out: req R40 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596156: dwc3_free_request: 0x000000000a600000: ep3out: req R39 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596156: dwc3_free_request: 0x000000000a600000: ep3out: req R38 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596157: dwc3_free_request: 0x000000000a600000: ep3out: req R37 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596158: dwc3_free_request: 0x000000000a600000: ep3out: req R36 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596158: dwc3_free_request: 0x000000000a600000: ep3out: req R35 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596159: dwc3_free_request: 0x000000000a600000: ep3out: req R34 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596159: dwc3_free_request: 0x000000000a600000: ep3out: req R33 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596159: dwc3_free_request: 0x000000000a600000: ep3out: req R32 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596160: dwc3_free_request: 0x000000000a600000: ep3out: req R31 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596160: dwc3_free_request: 0x000000000a600000: ep3out: req R30 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596161: dwc3_free_request: 0x000000000a600000: ep3out: req R29 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596161: dwc3_free_request: 0x000000000a600000: ep3out: req R28 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596161: dwc3_free_request: 0x000000000a600000: ep3out: req R27 length 0/512 zsI ==> -108
+              sh-37775   [001] dN.3.   416.596162: dwc3_free_request: 0x000000000a600000: ep5in: req R70 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596163: dwc3_free_request: 0x000000000a600000: ep5in: req R71 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596164: dwc3_free_request: 0x000000000a600000: ep5in: req R72 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596165: dwc3_free_request: 0x000000000a600000: ep5in: req R73 length 3/3 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596165: dwc3_free_request: 0x000000000a600000: ep5in: req R74 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596166: dwc3_free_request: 0x000000000a600000: ep5in: req R75 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596166: dwc3_free_request: 0x000000000a600000: ep5in: req R76 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596167: dwc3_free_request: 0x000000000a600000: ep5in: req R77 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596167: dwc3_free_request: 0x000000000a600000: ep5in: req R78 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596168: dwc3_free_request: 0x000000000a600000: ep5in: req R79 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596169: dwc3_free_request: 0x000000000a600000: ep5in: req R80 length 5/5 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596169: dwc3_free_request: 0x000000000a600000: ep5in: req R81 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596170: dwc3_free_request: 0x000000000a600000: ep5in: req R82 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596171: dwc3_free_request: 0x000000000a600000: ep5in: req R83 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596171: dwc3_free_request: 0x000000000a600000: ep5in: req R84 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596172: dwc3_free_request: 0x000000000a600000: ep5in: req R85 length 2/2 ZsI ==> 0
+              sh-37775   [001] dN.3.   416.596172: dwc3_gadget_ep_disable: 0x000000000a600000: ep6in: mps 10/1024 streams 16 burst 0 ring 1/1 flags E:swbp:<
+              sh-37775   [001] dN.3.   416.596173: dwc3_readl: 0x000000000a600000: offset c720 value 00002000
+              sh-37775   [001] dN.3.   416.596174: dwc3_writel: 0x000000000a600000: offset c720 value 00000000
+              sh-37775   [001] .....   416.596238: usb_gadget_disconnect: speed 3/6 state 0 0mA [sg:bus-powered:activated:disconnected] --> 0
+              sh-37775   [001] d..1.   416.596239: usb_gadget_h2_hold_ret: (dwc3_h2_command+0x10c/0x2c0 <- usb_gadget_h2_hold) ret=0
+              sh-37775   [001] d....   416.596241: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x350)
+              sh-37775   [001] d..1.   416.596245: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [001] d..1.   416.596246: dwc3_readl: 0x000000000a600000: offset c70c value 00d2003c
+              sh-37775   [001] d..1.   416.596247: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-37775   [001] d..1.   416.596249: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-37775   [001] d..1.   416.596251: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-37775   [001] d..1.   416.596253: dwc3_h2_quiet_ret: (dwc3_h2_command+0x1dc/0x2c0 <- dwc3_h2_quiet) ret=0
+              sh-37775   [001] d..1.   416.596254: dwc3_h2_command_ret: (dwc3_h2_write+0x138/0x1d8 <- dwc3_h2_command) ret=0
+              sh-37775   [007] ...1.   416.598834: tracing_mark_write: END prepare 37775 48
+              sh-37775   [000] ...1.   416.604594: tracing_mark_write: SNAP stopped DCTL=0x00f00000 DSTS=0x00d2003c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=37775 gen=49 error=0 role_lost=0 usage=2 udc=not attached
+              sh-37775   [002] ...1.   418.608100: tracing_mark_write: WLAN confirmed
+              sh-37775   [000] ...1.   418.611184: tracing_mark_write: BEGIN check 37775 49
+              sh-37775   [000] d....   418.611200: dwc3_h2_command: (dwc3_h2_command+0x0/0x2c0)
+              sh-37775   [000] d....   418.611203: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x350)
+              sh-37775   [000] d..1.   418.611209: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [000] d..1.   418.611210: dwc3_readl: 0x000000000a600000: offset c70c value 00d2005c
+              sh-37775   [000] d..1.   418.611211: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-37775   [000] d..1.   418.611212: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-37775   [000] d..1.   418.611213: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-37775   [000] d..1.   418.611215: dwc3_h2_quiet_ret: (dwc3_h2_command+0x1a0/0x2c0 <- dwc3_h2_quiet) ret=0
+              sh-37775   [000] d..1.   418.611216: dwc3_h2_command_ret: (dwc3_h2_write+0x138/0x1d8 <- dwc3_h2_command) ret=0
+              sh-37775   [000] ...1.   418.611669: tracing_mark_write: END check 37775 49
+              sh-37775   [002] ...1.   418.612950: tracing_mark_write: TEST normal
+              sh-37775   [002] ...1.   418.613471: tracing_mark_write: DONE normal
+              sh-37775   [000] ...1.   418.616745: tracing_mark_write: BEGIN check 37775 49
+              sh-37775   [000] d....   418.616756: dwc3_h2_command: (dwc3_h2_command+0x0/0x2c0)
+              sh-37775   [000] d....   418.616757: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x350)
+              sh-37775   [000] d..1.   418.616761: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [000] d..1.   418.616762: dwc3_readl: 0x000000000a600000: offset c70c value 00d2005c
+              sh-37775   [000] d..1.   418.616762: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-37775   [000] d..1.   418.616763: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-37775   [000] d..1.   418.616764: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-37775   [000] d..1.   418.616765: dwc3_h2_quiet_ret: (dwc3_h2_command+0x1a0/0x2c0 <- dwc3_h2_quiet) ret=0
+              sh-37775   [000] d..1.   418.616766: dwc3_h2_command_ret: (dwc3_h2_write+0x138/0x1d8 <- dwc3_h2_command) ret=0
+              sh-37775   [000] ...1.   418.617327: tracing_mark_write: END check 37775 49
+              sh-37775   [002] ...1.   418.623597: tracing_mark_write: SNAP quiet DCTL=0x00f00000 DSTS=0x00d2005c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=37775 gen=49 error=0 role_lost=0 usage=2 udc=not attached
+              sh-37775   [000] ...1.   418.627172: tracing_mark_write: BEGIN release 37775 49
+              sh-37775   [000] d....   418.627184: dwc3_h2_command: (dwc3_h2_command+0x0/0x2c0)
+              sh-37775   [000] d....   418.627185: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x350)
+              sh-37775   [000] d..1.   418.627189: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [000] d..1.   418.627190: dwc3_readl: 0x000000000a600000: offset c70c value 00d2005c
+              sh-37775   [000] d..1.   418.627191: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-37775   [000] d..1.   418.627192: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-37775   [000] d..1.   418.627193: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-37775   [000] d..1.   418.627194: dwc3_h2_quiet_ret: (dwc3_h2_command+0x1a0/0x2c0 <- dwc3_h2_quiet) ret=0
+              sh-37775   [000] d....   418.627198: dwc3_gadget_pullup: (dwc3_gadget_pullup+0x0/0x198) arg2=1
+              sh-37775   [000] .....   418.627200: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [000] .....   418.627200: dwc3_writel: 0x000000000a600000: offset c704 value 40f00000
+              sh-37775   [000] .....   418.627201: dwc3_readl: 0x000000000a600000: offset c704 value 40f00000
+              sh-37775   [000] .....   418.648066: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [000] .....   418.648071: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-37775   [000] .....   418.648071: dwc3_writel: 0x000000000a600000: offset c40c value 00000000
+              sh-37775   [000] .....   418.648073: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-37775   [000] .....   418.648690: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-37775   [000] .....   418.648690: dwc3_writel: 0x000000000a600000: offset c720 value 00000001
+              sh-37775   [000] .....   418.648691: dwc3_gadget_ep_enable: 0x000000000a600000: ep0out: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swbp:>
+              sh-37775   [000] .....   418.649300: dwc3_readl: 0x000000000a600000: offset c720 value 00000001
+              sh-37775   [000] .....   418.649300: dwc3_writel: 0x000000000a600000: offset c720 value 00000003
+              sh-37775   [000] .....   418.649301: dwc3_gadget_ep_enable: 0x000000000a600000: ep0in: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swbp:<
+              sh-37775   [000] .....   418.649302: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+              sh-37775   [000] .....   418.649308: dwc3_writel: 0x000000000a600000: offset c708 value 00000e57
+              sh-37775   [000] d....   418.649314: dwc3_gadget_run_stop: (dwc3_gadget_run_stop+0x0/0x818) arg2=1
+              sh-37775   [000] .....   418.649316: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-37775   [000] d....   418.649319: dwc3_qcom_run_stop_notifier: (dwc3_qcom_run_stop_notifier+0x0/0x60) arg2=1
+              sh-37775   [000] d..1.   418.649323: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+              sh-37775   [000] .....   418.651365: dwc3_readl: 0x000000000a600000: offset c70c value 00960004
+              sh-37775   [000] .....   418.651366: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+              sh-37775   [000] d..1.   418.651368: dwc3_gadget_run_stop_ret: (dwc3_gadget_soft_connect+0x2c8/0x760 <- dwc3_gadget_run_stop) ret=0
+              sh-37775   [000] d..1.   418.651369: dwc3_gadget_pullup_ret: (usb_gadget_connect_locked+0x58/0x160 <- dwc3_gadget_pullup) ret=0
+              sh-37775   [000] .....   418.651371: usb_gadget_connect: speed 3/6 state 0 0mA [sg:bus-powered:activated:connected] --> 0
+              sh-37775   [000] d..1.   418.651373: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+              sh-37775   [000] d..1.   418.651374: dwc3_readl: 0x000000000a600000: offset c70c value 00960004
+              sh-37775   [000] d..1.   418.651375: dwc3_h2_finish_ret: (usb_gadget_h2_release+0xec/0x540 <- dwc3_h2_finish) ret=0
+              sh-37775   [000] d..1.   418.651376: usb_gadget_h2_release_ret: (dwc3_h2_command+0x25c/0x2c0 <- usb_gadget_h2_release) ret=0
+              sh-37775   [000] d..1.   418.651377: dwc3_h2_command_ret: (dwc3_h2_write+0x138/0x1d8 <- dwc3_h2_command) ret=0
+              sh-37775   [000] ...1.   418.651910: tracing_mark_write: END release 37775 49
+              sh-37775   [000] ...1.   418.657318: tracing_mark_write: SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=49 error=0 role_lost=0 usage=1 udc=not attached
+          <idle>-0       [000] d.h1.   418.762468: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   418.762471: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   418.762472: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   418.762477: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   418.762478: dwc3_event: 0x000000000a600000: event (00030601): Suspend [U3]
+    irq/233-dwc3-35267   [000] D..1.   418.762482: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   418.859748: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   418.859754: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   418.859757: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   418.859781: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   418.859783: dwc3_event: 0x000000000a600000: event (00000101): Reset [U0]
+    irq/233-dwc3-35267   [000] D....   418.859792: usb_gadget_set_state: speed 3/6 state 5 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/233-dwc3-35267   [000] D..1.   418.859797: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   418.859798: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   418.859800: dwc3_readl: 0x000000000a600000: offset c708 value 00000e57
+    irq/233-dwc3-35267   [000] D..1.   418.859801: dwc3_writel: 0x000000000a600000: offset c708 value 00000e57
+    irq/233-dwc3-35267   [000] D..1.   418.859805: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   418.914358: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   418.914362: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   418.914363: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   418.914376: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   418.914377: dwc3_event: 0x000000000a600000: event (00000201): Connection Done [U0]
+    irq/233-dwc3-35267   [000] D..1.   418.914378: dwc3_readl: 0x000000000a600000: offset c70c value 00820000
+    irq/233-dwc3-35267   [000] D..1.   418.914381: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   418.914382: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   418.914389: dwc3_gadget_ep_enable: 0x000000000a600000: ep0out: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swBp:>
+    irq/233-dwc3-35267   [000] D..1.   418.914397: dwc3_gadget_ep_enable: 0x000000000a600000: ep0in: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..1.   418.914398: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   418.971628: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   418.971630: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   418.971631: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   418.971636: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   418.971636: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   418.971643: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 18 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   418.971649: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   418.971650: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   418.971671: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   418.971672: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   418.971673: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   418.971675: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   418.971675: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   418.971675: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   418.971680: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 18/18 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   418.971680: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   418.971680: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   418.971687: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   418.971694: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   418.971695: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   418.971696: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   418.971697: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   418.971698: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   418.971698: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   418.971698: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   418.971705: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+            phoc-37958   [000] d.h..   418.975276: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+            phoc-37958   [000] d.h..   418.975280: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+            phoc-37958   [000] d.h..   418.975281: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   418.975287: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   418.975288: dwc3_event: 0x000000000a600000: event (00000101): Reset [U0]
+    irq/233-dwc3-35267   [000] D....   418.975289: usb_gadget_set_state: speed 3/6 state 5 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/233-dwc3-35267   [000] D..1.   418.975291: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   418.975291: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   418.975293: dwc3_readl: 0x000000000a600000: offset c708 value 00000e57
+    irq/233-dwc3-35267   [000] D..1.   418.975293: dwc3_writel: 0x000000000a600000: offset c708 value 00000e57
+    irq/233-dwc3-35267   [000] D..1.   418.975296: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+            phoc-37958   [000] d.h..   419.026384: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+            phoc-37958   [000] d.h..   419.026388: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+            phoc-37958   [000] d.h..   419.026389: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.026399: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.026399: dwc3_event: 0x000000000a600000: event (00000201): Connection Done [U0]
+    irq/233-dwc3-35267   [000] D..1.   419.026400: dwc3_readl: 0x000000000a600000: offset c70c value 0082a920
+    irq/233-dwc3-35267   [000] D..1.   419.026403: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   419.026403: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   419.026410: dwc3_gadget_ep_enable: 0x000000000a600000: ep0out: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swBp:>
+    irq/233-dwc3-35267   [000] D..1.   419.026416: dwc3_gadget_ep_enable: 0x000000000a600000: ep0in: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..1.   419.026417: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.083558: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.083561: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.083562: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.083566: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.083566: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.083570: usb_gadget_set_state: speed 3/6 state 6 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/233-dwc3-35267   [000] D..1.   419.083570: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.083571: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.083577: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.083595: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.083596: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.083597: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.083599: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.083599: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.083599: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.083599: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.083606: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094571: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094574: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094575: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094582: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094582: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.094587: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 18 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094593: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094594: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094637: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094638: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094639: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094642: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094643: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094643: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094649: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 18/18 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.094649: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094649: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094656: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094674: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094676: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.094677: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.094679: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094679: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094679: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094680: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.094687: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094692: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094694: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094695: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094697: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094697: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.094699: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 5 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094705: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094706: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094715: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094716: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094717: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094720: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094721: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094721: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094724: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 5/5 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.094725: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094725: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094732: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094739: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094740: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.094741: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.094743: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094743: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094743: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094744: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.094751: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094755: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094756: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094757: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094759: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094760: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.094760: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 35 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094767: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094767: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094778: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094780: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094780: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094782: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094783: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094783: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094786: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 35/35 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.094786: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094786: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094793: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094801: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094803: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.094804: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.094806: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094806: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094806: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094807: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.094814: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094818: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094820: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094821: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094824: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094824: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.094827: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 9 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094832: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094833: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094840: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094841: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094842: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094843: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094843: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094843: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094846: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 9/9 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.094846: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094846: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094853: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094864: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094865: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.094866: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.094868: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094869: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094869: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094869: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.094876: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] d.h..   419.094879: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] d.h..   419.094880: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+    irq/233-dwc3-35267   [000] d.h..   419.094881: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094882: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094883: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.094884: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 226 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094890: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094891: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094910: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094911: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094912: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094915: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094915: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094915: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094918: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 226/226 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.094918: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094918: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094925: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094933: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094934: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.094935: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.094937: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094938: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094938: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094938: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.094945: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094951: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094952: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094953: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094956: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094956: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.094958: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 4 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094965: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094966: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094973: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094974: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.094976: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.094977: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.094977: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094978: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.094980: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 4/4 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.094981: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.094981: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.094988: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.094996: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.094997: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.094998: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.095001: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095001: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095001: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.095002: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.095009: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095022: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095023: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.095023: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.095025: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095025: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.095026: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 34 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.095032: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095033: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095046: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095047: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.095048: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.095050: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095050: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095050: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.095053: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 34/34 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.095053: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095054: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.095060: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095068: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095069: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.095070: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.095073: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095074: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095074: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.095075: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.095081: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095219: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095221: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.095222: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.095225: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095225: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.095226: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 14 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.095232: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095233: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095241: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095242: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.095243: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.095245: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095245: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095245: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.095248: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 14/14 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.095249: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095249: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.095256: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095264: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095266: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.095267: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.095269: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095269: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095269: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.095270: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.095277: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095290: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095291: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.095292: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.095294: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095295: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.095296: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 18 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.095303: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095305: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095313: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095314: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.095315: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.095317: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095317: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095318: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.095321: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 18/18 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.095321: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095322: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.095331: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.095338: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.095339: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.095340: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.095344: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.095344: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.095344: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.095345: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.095354: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.098088: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.098090: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.098091: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.098095: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098095: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.098122: usb_gadget_set_state: speed 3/6 state 7 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/233-dwc3-35267   [000] D..3.   419.098136: dwc3_readl: 0x000000000a600000: offset c720 value 00000003
+    irq/233-dwc3-35267   [000] D..3.   419.098137: dwc3_writel: 0x000000000a600000: offset c720 value 00000023
+    irq/233-dwc3-35267   [000] D..3.   419.098138: dwc3_gadget_ep_enable: 0x000000000a600000: ep2in: mps 16/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.098151: dwc3_readl: 0x000000000a600000: offset c720 value 00000023
+    irq/233-dwc3-35267   [000] D..3.   419.098151: dwc3_writel: 0x000000000a600000: offset c720 value 00000223
+    irq/233-dwc3-35267   [000] D..3.   419.098153: dwc3_gadget_ep_enable: 0x000000000a600000: ep4in: mps 10/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.098166: dwc3_readl: 0x000000000a600000: offset c720 value 00000223
+    irq/233-dwc3-35267   [000] D..3.   419.098166: dwc3_writel: 0x000000000a600000: offset c720 value 000002a3
+    irq/233-dwc3-35267   [000] D..3.   419.098167: dwc3_gadget_ep_enable: 0x000000000a600000: ep3in: mps 512/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.098178: dwc3_readl: 0x000000000a600000: offset c720 value 000002a3
+    irq/233-dwc3-35267   [000] D..3.   419.098178: dwc3_writel: 0x000000000a600000: offset c720 value 000002b3
+    irq/233-dwc3-35267   [000] D..3.   419.098179: dwc3_gadget_ep_enable: 0x000000000a600000: ep2out: mps 512/2085 streams 16 burst 0 ring 0/0 flags E:swbp:>
+    irq/233-dwc3-35267   [000] D..3.   419.098188: dwc3_ep_queue: 0x000000000a600000: ep2out: req R87 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098189: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E1:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098195: dwc3_ep_queue: 0x000000000a600000: ep2out: req R88 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098195: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E2:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098197: dwc3_ep_queue: 0x000000000a600000: ep2out: req R89 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098197: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E3:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098199: dwc3_ep_queue: 0x000000000a600000: ep2out: req R90 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098199: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E4:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098201: dwc3_ep_queue: 0x000000000a600000: ep2out: req R91 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098201: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E5:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098203: dwc3_ep_queue: 0x000000000a600000: ep2out: req R92 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098203: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E6:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098205: dwc3_ep_queue: 0x000000000a600000: ep2out: req R93 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098205: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E7:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098207: dwc3_ep_queue: 0x000000000a600000: ep2out: req R94 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098207: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E8:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098209: dwc3_ep_queue: 0x000000000a600000: ep2out: req R95 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098209: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E9:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098210: dwc3_ep_queue: 0x000000000a600000: ep2out: req R96 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098211: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E10:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098212: dwc3_ep_queue: 0x000000000a600000: ep2out: req R97 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098213: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E11:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098214: dwc3_ep_queue: 0x000000000a600000: ep2out: req R98 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098215: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E12:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098216: dwc3_ep_queue: 0x000000000a600000: ep2out: req R99 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098216: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E13:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098218: dwc3_ep_queue: 0x000000000a600000: ep2out: req R100 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098218: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E14:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098220: dwc3_ep_queue: 0x000000000a600000: ep2out: req R101 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098220: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E15:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098222: dwc3_ep_queue: 0x000000000a600000: ep2out: req R102 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098222: dwc3_prepare_trb: 0x000000000a600000: ep2out: trb - (E16:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..4.   419.098226: dwc3_ep_queue: 0x000000000a600000: ep4in: req R103 length 0/10 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..4.   419.098226: dwc3_prepare_trb: 0x000000000a600000: ep4in: trb - (E1:D0) buf - size 1x 10 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098245: dwc3_readl: 0x000000000a600000: offset c720 value 000002b3
+    irq/233-dwc3-35267   [000] D..3.   419.098245: dwc3_writel: 0x000000000a600000: offset c720 value 000022b3
+    irq/233-dwc3-35267   [000] D..3.   419.098247: dwc3_gadget_ep_enable: 0x000000000a600000: ep6in: mps 10/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.098258: dwc3_readl: 0x000000000a600000: offset c720 value 000022b3
+    irq/233-dwc3-35267   [000] D..3.   419.098259: dwc3_writel: 0x000000000a600000: offset c720 value 00002ab3
+    irq/233-dwc3-35267   [000] D..3.   419.098260: dwc3_gadget_ep_enable: 0x000000000a600000: ep5in: mps 512/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.098270: dwc3_readl: 0x000000000a600000: offset c720 value 00002ab3
+    irq/233-dwc3-35267   [000] D..3.   419.098270: dwc3_writel: 0x000000000a600000: offset c720 value 00002af3
+    irq/233-dwc3-35267   [000] D..3.   419.098271: dwc3_gadget_ep_enable: 0x000000000a600000: ep3out: mps 512/2085 streams 16 burst 0 ring 0/0 flags E:swbp:>
+        (agetty)-37921   [005] d..1.   419.098272: dwc3_ep_queue: 0x000000000a600000: ep3in: req R104 length 0/292 ZsI ==> -115
+        (agetty)-37921   [005] d..1.   419.098274: dwc3_prepare_trb: 0x000000000a600000: ep3in: trb - (E1:D0) buf - size 292 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098280: dwc3_ep_queue: 0x000000000a600000: ep3out: req R105 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098280: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E1:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098286: dwc3_ep_queue: 0x000000000a600000: ep3out: req R106 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098286: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E2:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098287: dwc3_ep_queue: 0x000000000a600000: ep3out: req R107 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098288: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E3:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098289: dwc3_ep_queue: 0x000000000a600000: ep3out: req R108 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098290: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E4:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098291: dwc3_ep_queue: 0x000000000a600000: ep3out: req R109 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098291: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E5:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098293: dwc3_ep_queue: 0x000000000a600000: ep3out: req R110 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098294: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E6:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098295: dwc3_ep_queue: 0x000000000a600000: ep3out: req R111 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098295: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E7:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098297: dwc3_ep_queue: 0x000000000a600000: ep3out: req R112 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098297: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E8:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098300: dwc3_ep_queue: 0x000000000a600000: ep3out: req R113 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098300: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E9:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098302: dwc3_ep_queue: 0x000000000a600000: ep3out: req R114 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098302: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E10:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098303: dwc3_ep_queue: 0x000000000a600000: ep3out: req R115 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098304: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E11:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098305: dwc3_ep_queue: 0x000000000a600000: ep3out: req R116 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098306: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E12:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098307: dwc3_ep_queue: 0x000000000a600000: ep3out: req R117 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098308: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E13:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098309: dwc3_ep_queue: 0x000000000a600000: ep3out: req R118 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098310: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E14:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098311: dwc3_ep_queue: 0x000000000a600000: ep3out: req R119 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098312: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E15:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098313: dwc3_ep_queue: 0x000000000a600000: ep3out: req R120 length 0/512 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098314: dwc3_prepare_trb: 0x000000000a600000: ep3out: trb - (E16:D0) buf - size 512 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..4.   419.098317: dwc3_ep_queue: 0x000000000a600000: ep6in: req R121 length 0/10 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..4.   419.098317: dwc3_prepare_trb: 0x000000000a600000: ep6in: trb - (E1:D0) buf - size 1x 10 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.098324: usb_gadget_set_state: speed 3/6 state 7 250mA [sg:bus-powered:activated:connected] --> 0
+    irq/233-dwc3-35267   [000] D..1.   419.098324: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   419.098325: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/233-dwc3-35267   [000] D..1.   419.098325: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098325: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.098332: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-38009   [002] d..1.   419.098334: dwc3_ep_queue: 0x000000000a600000: ep5in: req R122 length 0/1 ZsI ==> -115
+              sh-38009   [002] d..1.   419.098336: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E1:D0) buf - size 1 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+     kworker/0:0-30437   [000] d..1.   419.098342: dwc3_ep_queue: 0x000000000a600000: ep3in: req R123 length 0/512 zsI ==> -115
+     kworker/0:0-30437   [000] d..1.   419.098343: dwc3_prepare_trb: 0x000000000a600000: ep3in: trb - (E2:D0) buf - size 512 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+              sh-38009   [002] d..1.   419.098345: dwc3_ep_queue: 0x000000000a600000: ep5in: req R124 length 0/2 ZsI ==> -115
+     kworker/0:0-30437   [000] d.h1.   419.098345: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+              sh-38009   [002] d..1.   419.098345: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E2:D0) buf - size 2 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+     kworker/0:0-30437   [000] d.h1.   419.098346: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+     kworker/0:0-30437   [000] d.h1.   419.098347: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.098349: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098350: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098350: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.098350: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.098351: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.098357: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-38009   [002] d..1.   419.098359: dwc3_ep_queue: 0x000000000a600000: ep5in: req R13 length 0/39 ZsI ==> -115
+    irq/233-dwc3-35267   [000] D.h1.   419.098359: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+              sh-38009   [002] d..1.   419.098360: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E3:D0) buf - size 39 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D.h1.   419.098360: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+    irq/233-dwc3-35267   [000] D.h1.   419.098362: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+              sh-38009   [002] d..1.   419.098362: dwc3_ep_queue: 0x000000000a600000: ep5in: req R14 length 0/2 ZsI ==> -115
+    irq/233-dwc3-35267   [000] d....   419.098363: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+              sh-38009   [002] d..1.   419.098363: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E4:D0) buf - size 2 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.098364: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.098365: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 20 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+              sh-38009   [002] d..1.   419.098371: dwc3_ep_queue: 0x000000000a600000: ep5in: req R15 length 0/2 ZsI ==> -115
+              sh-38009   [002] d..1.   419.098372: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E5:D0) buf - size 2 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.098374: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098375: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] D.h1.   419.098377: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] D.h1.   419.098378: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+    irq/233-dwc3-35267   [000] D.h1.   419.098379: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+              sh-38009   [002] d..1.   419.098380: dwc3_ep_queue: 0x000000000a600000: ep5in: req R16 length 0/1 ZsI ==> -115
+    irq/233-dwc3-35267   [000] d....   419.098380: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+              sh-38009   [002] d..1.   419.098380: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E6:D0) buf - size 1 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.098382: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098382: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.098385: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 20/20 ZsI ==> 0
+              sh-38009   [002] d..1.   419.098385: dwc3_ep_queue: 0x000000000a600000: ep5in: req R17 length 0/2 ZsI ==> -115
+              sh-38009   [002] d..1.   419.098385: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E7:D0) buf - size 2 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.098387: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098387: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.098394: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+     kworker/0:0-30437   [000] d.h1.   419.098400: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+     kworker/0:0-30437   [000] d.h1.   419.098401: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+     kworker/0:0-30437   [000] d.h1.   419.098402: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.098405: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098405: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098405: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.098405: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.098412: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.098496: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.098498: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.098499: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.098501: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098501: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.098502: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E1:D0) buf - size 64 ctrl 00000455 sofn 00000000 (HlCs:Sc:data)
+    irq/233-dwc3-35267   [000] D..2.   419.098502: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E1:D0) buf - size 0 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.098508: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098508: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.098520: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.098521: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.098522: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.098524: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098524: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098525: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000454 sofn 00000000 (hlCs:Sc:data)
+    irq/233-dwc3-35267   [000] D..1.   419.098525: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.098527: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 64/64 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.098528: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098528: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.098534: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.098544: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.098545: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.098545: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.098547: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098547: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098547: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.098548: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.098554: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+        (agetty)-37921   [005] d..1.   419.098685: dwc3_ep_queue: 0x000000000a600000: ep3in: req R125 length 0/17 ZsI ==> -115
+        (agetty)-37921   [005] d..1.   419.098686: dwc3_prepare_trb: 0x000000000a600000: ep3in: trb - (E3:D0) buf - size 17 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+              sh-38009   [002] d..1.   419.098710: dwc3_ep_queue: 0x000000000a600000: ep5in: req R18 length 0/2 ZsI ==> -115
+              sh-38009   [002] d..1.   419.098712: dwc3_prepare_trb: 0x000000000a600000: ep5in: trb - (E8:D0) buf - size 2 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+         systemd-1299    [000] d.h..   419.098850: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+         systemd-1299    [000] d.h..   419.098852: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+         systemd-1299    [000] d.h..   419.098852: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.098858: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098858: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..3.   419.098870: dwc3_readl: 0x000000000a600000: offset c720 value 00002af3
+    irq/233-dwc3-35267   [000] D..3.   419.098870: dwc3_writel: 0x000000000a600000: offset c720 value 00002afb
+    irq/233-dwc3-35267   [000] D..3.   419.098871: dwc3_gadget_ep_enable: 0x000000000a600000: ep1in: mps 512/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.098882: dwc3_readl: 0x000000000a600000: offset c720 value 00002afb
+    irq/233-dwc3-35267   [000] D..3.   419.098882: dwc3_writel: 0x000000000a600000: offset c720 value 00002aff
+    irq/233-dwc3-35267   [000] D..3.   419.098883: dwc3_gadget_ep_enable: 0x000000000a600000: ep1out: mps 512/2085 streams 16 burst 0 ring 0/0 flags E:swbp:>
+    irq/233-dwc3-35267   [000] D..4.   419.098888: dwc3_ep_queue: 0x000000000a600000: ep2in: req R126 length 0/16 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..4.   419.098889: dwc3_prepare_trb: 0x000000000a600000: ep2in: trb - (E1:D0) buf - size 1x 16 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098900: dwc3_ep_queue: 0x000000000a600000: ep1out: req R43 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098903: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E1:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098910: dwc3_ep_queue: 0x000000000a600000: ep1out: req R44 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098910: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E2:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098912: dwc3_ep_queue: 0x000000000a600000: ep1out: req R45 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098912: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E3:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098915: dwc3_ep_queue: 0x000000000a600000: ep1out: req R46 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098915: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E4:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098917: dwc3_ep_queue: 0x000000000a600000: ep1out: req R47 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098918: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E5:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098920: dwc3_ep_queue: 0x000000000a600000: ep1out: req R48 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098920: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E6:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098922: dwc3_ep_queue: 0x000000000a600000: ep1out: req R49 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098923: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E7:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098926: dwc3_ep_queue: 0x000000000a600000: ep1out: req R50 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098926: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E8:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098930: dwc3_ep_queue: 0x000000000a600000: ep1out: req R51 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098930: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E9:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.098932: dwc3_ep_queue: 0x000000000a600000: ep1out: req R52 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.098932: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E10:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.098934: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098935: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.098941: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+         systemd-1299    [000] d.h..   419.098962: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+         systemd-1299    [000] d.h..   419.098963: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+         systemd-1299    [000] d.h..   419.098964: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.098966: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.098967: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.098967: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.098967: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.098967: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.098974: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.099849: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.099852: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.099852: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.099856: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.099856: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..3.   419.099858: dwc3_gadget_ep_disable: 0x000000000a600000: ep1in: mps 512/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.099859: dwc3_readl: 0x000000000a600000: offset c720 value 00002aff
+    irq/233-dwc3-35267   [000] D..3.   419.099859: dwc3_writel: 0x000000000a600000: offset c720 value 00002af7
+    irq/233-dwc3-35267   [000] D..2.   419.099860: dwc3_free_request: 0x000000000a600000: ep1in: req R1 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099861: dwc3_free_request: 0x000000000a600000: ep1in: req R10 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099861: dwc3_free_request: 0x000000000a600000: ep1in: req R9 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099861: dwc3_free_request: 0x000000000a600000: ep1in: req R8 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099862: dwc3_free_request: 0x000000000a600000: ep1in: req R7 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099862: dwc3_free_request: 0x000000000a600000: ep1in: req R6 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099862: dwc3_free_request: 0x000000000a600000: ep1in: req R5 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099863: dwc3_free_request: 0x000000000a600000: ep1in: req R4 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099863: dwc3_free_request: 0x000000000a600000: ep1in: req R3 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..2.   419.099864: dwc3_free_request: 0x000000000a600000: ep1in: req R2 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..3.   419.099864: dwc3_gadget_ep_disable: 0x000000000a600000: ep1out: mps 512/2085 streams 16 burst 0 ring 10/0 flags E:swBp:>
+    irq/233-dwc3-35267   [000] D..3.   419.099865: dwc3_readl: 0x000000000a600000: offset c720 value 00002af7
+    irq/233-dwc3-35267   [000] D..3.   419.099865: dwc3_writel: 0x000000000a600000: offset c720 value 00002af3
+    irq/233-dwc3-35267   [000] D..3.   419.100879: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R43 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100884: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R44 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100889: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R45 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100894: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R46 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100899: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R47 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100904: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R48 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100909: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R49 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100914: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R50 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100919: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R51 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..3.   419.100924: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R52 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100924: dwc3_free_request: 0x000000000a600000: ep1out: req R52 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100924: dwc3_free_request: 0x000000000a600000: ep1out: req R51 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100924: dwc3_free_request: 0x000000000a600000: ep1out: req R50 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100924: dwc3_free_request: 0x000000000a600000: ep1out: req R49 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100925: dwc3_free_request: 0x000000000a600000: ep1out: req R48 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100925: dwc3_free_request: 0x000000000a600000: ep1out: req R47 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100925: dwc3_free_request: 0x000000000a600000: ep1out: req R46 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100925: dwc3_free_request: 0x000000000a600000: ep1out: req R45 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100926: dwc3_free_request: 0x000000000a600000: ep1out: req R44 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..2.   419.100926: dwc3_free_request: 0x000000000a600000: ep1out: req R43 length 0/16384 zsI ==> -108
+    irq/233-dwc3-35267   [000] D..1.   419.100926: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.100926: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.100933: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] D.h1.   419.100935: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] D.h1.   419.100936: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+    irq/233-dwc3-35267   [000] D.h1.   419.100937: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.100950: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.100950: dwc3_event: 0x000000000a600000: event (080a01c4): ep1out: Endpoint Command Complete
+    irq/233-dwc3-35267   [000] D..1.   419.100952: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] D.h1.   419.100954: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] D.h1.   419.100955: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+    irq/233-dwc3-35267   [000] D.h1.   419.100955: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.100956: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.100956: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.100957: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.100957: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.100957: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.100963: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] d.h..   419.100966: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] d.h..   419.100966: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+    irq/233-dwc3-35267   [000] d.h..   419.100967: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.100968: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.100968: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.100970: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 28 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.100975: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.100976: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+     kworker/0:0-30437   [000] d.h..   419.100986: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+     kworker/0:0-30437   [000] d.h..   419.100987: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+     kworker/0:0-30437   [000] d.h..   419.100987: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.100989: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.100990: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.100990: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.100992: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 28/28 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.100992: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.100993: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.100999: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.101010: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.101011: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.101012: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.101014: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.101014: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.101015: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.101015: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.101021: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] D.h1.   419.101024: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] D.h1.   419.101025: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+    irq/233-dwc3-35267   [000] D.h1.   419.101026: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.101027: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.101027: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.101028: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.101028: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.101035: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.101046: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.101047: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.101048: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.101050: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.101051: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.101051: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.101051: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.101051: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.101058: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] D.h1.   419.101060: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] D.h1.   419.101062: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+    irq/233-dwc3-35267   [000] D.h1.   419.101063: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.101064: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.101064: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.101065: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.101065: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.101071: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.101087: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.101088: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.101089: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.101091: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.101091: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.101091: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.101092: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.101092: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.101098: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.120902: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.120905: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.120906: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.120918: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.120918: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..3.   419.120928: dwc3_readl: 0x000000000a600000: offset c720 value 00002af3
+    irq/233-dwc3-35267   [000] D..3.   419.120928: dwc3_writel: 0x000000000a600000: offset c720 value 00002afb
+    irq/233-dwc3-35267   [000] D..3.   419.120929: dwc3_gadget_ep_enable: 0x000000000a600000: ep1in: mps 512/1024 streams 16 burst 0 ring 0/0 flags E:swbp:<
+    irq/233-dwc3-35267   [000] D..3.   419.120936: dwc3_readl: 0x000000000a600000: offset c720 value 00002afb
+    irq/233-dwc3-35267   [000] D..3.   419.120936: dwc3_writel: 0x000000000a600000: offset c720 value 00002aff
+    irq/233-dwc3-35267   [000] D..3.   419.120938: dwc3_gadget_ep_enable: 0x000000000a600000: ep1out: mps 512/2085 streams 16 burst 0 ring 0/0 flags E:swbp:>
+    irq/233-dwc3-35267   [000] D..3.   419.120946: dwc3_ep_queue: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120949: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E1:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120957: dwc3_ep_queue: 0x000000000a600000: ep1out: req R10 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120958: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E2:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120961: dwc3_ep_queue: 0x000000000a600000: ep1out: req R9 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120961: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E3:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120964: dwc3_ep_queue: 0x000000000a600000: ep1out: req R8 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120965: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E4:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120968: dwc3_ep_queue: 0x000000000a600000: ep1out: req R7 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120969: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E5:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120972: dwc3_ep_queue: 0x000000000a600000: ep1out: req R6 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120973: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E6:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120976: dwc3_ep_queue: 0x000000000a600000: ep1out: req R5 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120977: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E7:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120980: dwc3_ep_queue: 0x000000000a600000: ep1out: req R4 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120981: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E8:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120983: dwc3_ep_queue: 0x000000000a600000: ep1out: req R3 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120984: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E9:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..3.   419.120987: dwc3_ep_queue: 0x000000000a600000: ep1out: req R2 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..3.   419.120988: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E10:D0) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.120991: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.120991: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.120999: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] d.H4.   419.121007: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] d.H4.   419.121008: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+    irq/233-dwc3-35267   [000] d.H4.   419.121010: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.121015: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.121015: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.121016: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.121016: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.121016: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.121023: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.s2.   419.121312: dwc3_ep_queue: 0x000000000a600000: ep1in: req R52 length 0/220 ZsI ==> -115
+          <idle>-0       [000] d.s2.   419.121314: dwc3_prepare_trb: 0x000000000a600000: ep1in: trb - (E1:D0) buf - size 220 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+          <idle>-0       [000] d.h1.   419.121672: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.121676: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.121677: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.121687: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.121688: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.121693: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 26 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.121702: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.121704: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.121728: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.121730: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.121731: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.121735: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.121736: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.121736: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.121741: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 26/26 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.121742: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.121742: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.121750: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.121770: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.121772: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.121773: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.121776: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.121776: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.121778: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.121779: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.121786: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122135: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122138: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122140: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122151: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122151: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.122156: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 34 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122163: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122164: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122174: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122175: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122176: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122180: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122180: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122181: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122185: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 34/34 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.122186: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122186: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122194: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122218: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122220: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.122221: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122224: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122225: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122225: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122226: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.122234: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122298: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122301: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122302: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122306: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122307: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.122309: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 66 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122316: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122317: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122323: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122325: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122326: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122329: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122329: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122330: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122334: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 66/66 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.122335: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122335: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122342: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122347: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122349: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.122350: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122353: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122354: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122354: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122355: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.122362: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122441: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122444: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122445: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122449: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122450: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.122452: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 7 ctrl 00000455 sofn 00000000 (HlCs:Sc:data)
+    irq/233-dwc3-35267   [000] D..2.   419.122453: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 57 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122460: dwc3_event: 0x000000000a600000: event (000010c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122461: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] D.h1.   419.122464: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] D.h1.   419.122465: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+    irq/233-dwc3-35267   [000] D.h1.   419.122467: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122468: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122469: dwc3_event: 0x000000000a600000: event (000010c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122470: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122485: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122486: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122487: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122488: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122488: dwc3_event: 0x000000000a600000: event (00002040): ep0out: Transfer Complete (Sil) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122488: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 0 ctrl 00000454 sofn 00000000 (hlCs:Sc:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122489: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 57 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122491: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 7/7 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.122492: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122492: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122499: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122508: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122510: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.122511: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122514: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122514: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122515: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122516: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.122523: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122628: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122630: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122631: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122635: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122636: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.122638: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 26 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122644: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122646: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122650: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122651: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122653: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122655: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122656: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122658: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122661: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 26/26 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.122661: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122662: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122669: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122674: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122675: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.122676: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122679: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122680: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122680: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122681: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.122689: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122771: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122773: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122774: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122778: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122779: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.122781: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 66 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122787: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122789: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+    irq/233-dwc3-35267   [000] D.h1.   419.122792: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+    irq/233-dwc3-35267   [000] D.h1.   419.122793: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+    irq/233-dwc3-35267   [000] D.h1.   419.122795: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122796: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122797: dwc3_event: 0x000000000a600000: event (000090c2): ep0in: Transfer Not Ready [00000000] (Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122798: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122815: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122817: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122818: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122821: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122821: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122822: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122825: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 66/66 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.122826: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122826: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122833: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122839: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122841: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.122842: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122844: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122845: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122846: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122846: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.122854: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122926: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122928: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122929: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122933: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122934: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.122935: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 7 ctrl 00000455 sofn 00000000 (HlCs:Sc:data)
+    irq/233-dwc3-35267   [000] D..2.   419.122936: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 57 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122942: dwc3_event: 0x000000000a600000: event (000010c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122943: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122949: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122951: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.122952: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.122955: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122955: dwc3_event: 0x000000000a600000: event (00002040): ep0out: Transfer Complete (Sil) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122956: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 0 ctrl 00000454 sofn 00000000 (hlCs:Sc:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122956: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E1:D0) buf - size 57 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.122959: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 7/7 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.122960: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122960: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122967: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.122970: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.122971: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.122972: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.122973: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.122973: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.122973: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.122974: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.122980: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.123067: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.123068: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.123069: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.123073: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.123074: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..2.   419.123076: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 26 ctrl 00000c53 sofn 00000000 (HLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.123082: dwc3_event: 0x000000000a600000: event (000010c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.123084: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.123106: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.123108: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.123109: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.123112: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.123113: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Data Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.123113: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c52 sofn 00000000 (hLcs:SC:data)
+    irq/233-dwc3-35267   [000] D..1.   419.123116: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 26/26 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.123117: dwc3_event: 0x000000000a600000: event (000020c0): ep0out: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.123117: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c43 sofn 00000000 (HLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.123125: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.123133: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.123135: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.123136: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.123139: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.123139: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.123140: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c42 sofn 00000000 (hLcs:SC:status3)
+    irq/233-dwc3-35267   [000] D..1.   419.123140: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.123148: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.133133: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.133137: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.133138: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.133148: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.133149: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.133151: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.133152: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.133159: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.133173: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.133174: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.133176: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.133179: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.133179: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.133180: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.133180: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.133181: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.133189: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.162781: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.162786: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.162788: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.162805: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.162806: dwc3_event: 0x000000000a600000: event (0000408a): ep2in: Transfer In Progress [00000000] (sIm)
+    irq/233-dwc3-35267   [000] D..1.   419.162808: dwc3_complete_trb: 0x000000000a600000: ep2in: trb - (E1:D1) buf - size 1x 0 ctrl 00000810 sofn 00000000 (hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.162816: dwc3_gadget_giveback: 0x000000000a600000: ep2in: req R126 length 16/16 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.162818: dwc3_ep_queue: 0x000000000a600000: ep2in: req R126 length 0/16 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.162821: dwc3_prepare_trb: 0x000000000a600000: ep2in: trb - (E2:D1) buf - size 1x 16 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.162825: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.194760: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.194764: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.194766: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.194777: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.194777: dwc3_event: 0x000000000a600000: event (0000408a): ep2in: Transfer In Progress [00000000] (sIm)
+    irq/233-dwc3-35267   [000] D..1.   419.194778: dwc3_complete_trb: 0x000000000a600000: ep2in: trb - (E2:D2) buf - size 1x 0 ctrl 00000810 sofn 00000000 (hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.194785: dwc3_gadget_giveback: 0x000000000a600000: ep2in: req R126 length 16/16 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.194786: dwc3_ep_queue: 0x000000000a600000: ep2in: req R126 length 0/8 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.194789: dwc3_prepare_trb: 0x000000000a600000: ep2in: trb - (E3:D2) buf - size 1x 8 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.194792: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.226800: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.226806: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.226809: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.226831: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.226832: dwc3_event: 0x000000000a600000: event (0000408a): ep2in: Transfer In Progress [00000000] (sIm)
+    irq/233-dwc3-35267   [000] D..1.   419.226833: dwc3_complete_trb: 0x000000000a600000: ep2in: trb - (E3:D3) buf - size 1x 0 ctrl 00000810 sofn 00000000 (hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.226843: dwc3_gadget_giveback: 0x000000000a600000: ep2in: req R126 length 8/8 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.226844: dwc3_event: 0x000000000a600000: event (00004086): ep1in: Transfer In Progress [00000000] (sIm)
+    irq/233-dwc3-35267   [000] D..1.   419.226846: dwc3_complete_trb: 0x000000000a600000: ep1in: trb - (E1:D1) buf - size 0 ctrl 00000810 sofn 00000000 (hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.226851: dwc3_gadget_giveback: 0x000000000a600000: ep1in: req R52 length 220/220 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.226855: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.228248: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.228254: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.228257: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.228275: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.228276: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.228281: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.228282: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.228293: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.228305: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.228307: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.228309: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.228315: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.228317: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.228318: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.228319: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.228320: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.228331: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.228634: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.228641: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.228644: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.228663: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.228665: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.228669: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.228670: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.228681: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.228728: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.228732: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.228734: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.228741: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.228742: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.228743: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.228745: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.228746: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.228756: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.229705: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.229711: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.229714: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.229733: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.229735: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.229736: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E10:D1) buf - size 15863 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.229748: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R1 length 521/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.229760: dwc3_ep_queue: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.229766: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E11:D1) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.229771: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.232797: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.232803: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.232806: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.232821: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.232823: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.232825: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E11:D2) buf - size 16088 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.232838: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R10 length 296/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.232847: dwc3_ep_queue: 0x000000000a600000: ep1out: req R10 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.232852: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E12:D2) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.232857: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [002] d.s2.   419.264585: dwc3_ep_queue: 0x000000000a600000: ep1in: req R52 length 0/372 ZsI ==> -115
+          <idle>-0       [002] d.s2.   419.264592: dwc3_prepare_trb: 0x000000000a600000: ep1in: trb - (E2:D1) buf - size 372 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+          <idle>-0       [000] d.h1.   419.264705: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.264711: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.264714: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.264734: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.264735: dwc3_event: 0x000000000a600000: event (00004086): ep1in: Transfer In Progress [00000000] (sIm)
+    irq/233-dwc3-35267   [000] D..1.   419.264737: dwc3_complete_trb: 0x000000000a600000: ep1in: trb - (E2:D2) buf - size 0 ctrl 00000810 sofn 00000000 (hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.264747: dwc3_gadget_giveback: 0x000000000a600000: ep1in: req R52 length 372/372 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.264750: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.279853: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.279859: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.279862: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.279880: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.279882: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.279883: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E12:D3) buf - size 16156 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.279895: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R9 length 228/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.279905: dwc3_ep_queue: 0x000000000a600000: ep1out: req R9 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.279910: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E13:D3) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.279916: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.288905: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.288912: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.288915: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.288935: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.288936: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.288940: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.288941: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.288953: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.288965: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.288967: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.288969: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.288976: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.288978: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.288979: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.288981: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.288982: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.288993: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.291051: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.291057: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          <idle>-0       [000] d.h1.   419.291060: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.291081: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.291082: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.291086: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.291088: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.291098: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.291112: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.291115: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.291116: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.291124: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.291125: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.291126: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.291127: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.291128: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.291139: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.294839: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.294845: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.294848: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.294868: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.294870: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.294871: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E13:D4) buf - size 16068 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.294884: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R8 length 316/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.294893: dwc3_ep_queue: 0x000000000a600000: ep1out: req R8 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.294898: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E14:D4) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.294904: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.339008: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.339013: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.339016: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.339039: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.339040: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.339042: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E14:D5) buf - size 16156 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.339054: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R7 length 228/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.339064: dwc3_ep_queue: 0x000000000a600000: ep1out: req R7 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.339069: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E15:D5) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.339074: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.380136: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.380140: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.380141: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.380149: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.380150: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.380151: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E15:D6) buf - size 16156 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.380160: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R6 length 228/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.380165: dwc3_ep_queue: 0x000000000a600000: ep1out: req R6 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.380168: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E16:D6) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.380171: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [001] d.s2.   419.383141: dwc3_ep_queue: 0x000000000a600000: ep1in: req R52 length 0/188 ZsI ==> -115
+          <idle>-0       [001] d.s2.   419.383147: dwc3_prepare_trb: 0x000000000a600000: ep1in: trb - (E3:D2) buf - size 188 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+          <idle>-0       [000] d.h1.   419.383227: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.383231: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.383232: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.383244: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.383244: dwc3_event: 0x000000000a600000: event (00004086): ep1in: Transfer In Progress [00000000] (sIm)
+    irq/233-dwc3-35267   [000] D..1.   419.383245: dwc3_complete_trb: 0x000000000a600000: ep1in: trb - (E3:D3) buf - size 0 ctrl 00000810 sofn 00000000 (hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.383254: dwc3_gadget_giveback: 0x000000000a600000: ep1in: req R52 length 188/188 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.383256: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          wayvnc-38192   [000] d.h..   419.438858: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          wayvnc-38192   [000] d.h..   419.438862: dwc3_readl: 0x000000000a600000: offset c40c value 80000008
+          wayvnc-38192   [000] d.h..   419.438863: dwc3_writel: 0x000000000a600000: offset c40c value 00000008
+    irq/233-dwc3-35267   [000] d....   419.438871: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.438871: dwc3_event: 0x000000000a600000: event (0000c040): ep0out: Transfer Complete (sIL) [Setup Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.438874: dwc3_event: 0x000000000a600000: event (000020c2): ep0in: Transfer Not Ready [00000000] (Not Active) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.438875: dwc3_prepare_trb: 0x000000000a600000: ep0in: trb - (E0:D0) buf - size 0 ctrl 00000c33 sofn 00000000 (HLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.438882: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          wayvnc-38192   [000] d.h..   419.438898: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          wayvnc-38192   [000] d.h..   419.438900: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          wayvnc-38192   [000] d.h..   419.438901: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.438903: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.438903: dwc3_event: 0x000000000a600000: event (0000c042): ep0in: Transfer Complete (sIL) [Status Phase]
+    irq/233-dwc3-35267   [000] D..1.   419.438904: dwc3_complete_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 0 ctrl 00000c32 sofn 00000000 (hLcs:SC:status2)
+    irq/233-dwc3-35267   [000] D..1.   419.438905: dwc3_gadget_giveback: 0x000000000a600000: ep0out: req R86 length 0/0 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.438905: dwc3_prepare_trb: 0x000000000a600000: ep0out: trb - (E0:D0) buf - size 8 ctrl 00000c23 sofn 00000000 (HLcs:SC:setup)
+    irq/233-dwc3-35267   [000] D..1.   419.438913: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          wayvnc-38192   [000] d.h..   419.442740: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          wayvnc-38192   [000] d.h..   419.442742: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          wayvnc-38192   [000] d.h..   419.442743: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.442747: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.442747: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.442748: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E16:D7) buf - size 16136 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.442759: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R5 length 248/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.442764: dwc3_ep_queue: 0x000000000a600000: ep1out: req R5 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.442769: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E17:D7) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.442772: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          wayvnc-38192   [000] d.h..   419.443982: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          wayvnc-38192   [000] d.h..   419.443984: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          wayvnc-38192   [000] d.h..   419.443985: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.443987: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.443987: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.443988: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E17:D8) buf - size 16156 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.443994: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R4 length 228/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.443996: dwc3_ep_queue: 0x000000000a600000: ep1out: req R4 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.443996: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E18:D8) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.443999: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          wayvnc-38192   [000] d.s1.   419.444324: dwc3_ep_queue: 0x000000000a600000: ep1in: req R52 length 0/72 ZsI ==> -115
+          wayvnc-38192   [000] d.s1.   419.444325: dwc3_prepare_trb: 0x000000000a600000: ep1in: trb - (E4:D3) buf - size 72 ctrl 00000811 sofn 00000000 (Hlcs:sC:normal)
+          wayvnc-38192   [000] d.h..   419.444356: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          wayvnc-38192   [000] d.h..   419.444358: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          wayvnc-38192   [000] d.h..   419.444358: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.444362: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.444362: dwc3_event: 0x000000000a600000: event (00004086): ep1in: Transfer In Progress [00000000] (sIm)
+    irq/233-dwc3-35267   [000] D..1.   419.444363: dwc3_complete_trb: 0x000000000a600000: ep1in: trb - (E4:D4) buf - size 0 ctrl 00000810 sofn 00000000 (hlcs:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.444366: dwc3_gadget_giveback: 0x000000000a600000: ep1in: req R52 length 72/72 ZsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.444367: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          wayvnc-38192   [000] d.h..   419.445818: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          wayvnc-38192   [000] d.h..   419.445820: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          wayvnc-38192   [000] d.h..   419.445821: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.445824: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.445824: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.445824: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E18:D9) buf - size 7744 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.445830: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R3 length 8640/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.445836: dwc3_ep_queue: 0x000000000a600000: ep1out: req R3 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.445836: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E19:D9) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.445839: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.465500: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.465504: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.465505: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.465513: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.465513: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.465515: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E19:D10) buf - size 7700 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.465525: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R2 length 8684/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.465534: dwc3_ep_queue: 0x000000000a600000: ep1out: req R2 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.465537: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E20:D10) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.465541: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+          <idle>-0       [000] d.h1.   419.486919: dwc3_interrupt: (dwc3_interrupt+0x0/0x368)
+          <idle>-0       [000] d.h1.   419.486921: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   419.486922: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/233-dwc3-35267   [000] d....   419.486929: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xd68)
+    irq/233-dwc3-35267   [000] D..1.   419.486930: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/233-dwc3-35267   [000] D..1.   419.486930: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E20:D11) buf - size 7744 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.486939: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R1 length 8640/16384 zsI ==> 0
+    irq/233-dwc3-35267   [000] D..1.   419.486945: dwc3_ep_queue: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -115
+    irq/233-dwc3-35267   [000] D..1.   419.486948: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E21:D11) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/233-dwc3-35267   [000] D..1.   419.486951: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-37775   [001] ...1.   419.490254: tracing_mark_write: SNAP final DCTL=0x80f00000 DSTS=0x00032938 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=49 error=0 role_lost=0 usage=56 udc=configured

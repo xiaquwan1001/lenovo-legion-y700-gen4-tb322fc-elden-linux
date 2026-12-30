@@ -1,0 +1,97 @@
+--- a/hs-mux-h2-device.sh
++++ b/hs-mux-h2-device.sh
+@@ -76,10 +76,7 @@
+ zgrep -E '^(CONFIG_(KPROBE_EVENTS|STRICT_DEVMEM|USB_DWC3_QCOM)=|# CONFIG_FAULT_INJECTION )' /proc/config.gz
+ grep -E '^pin 29 ' /sys/kernel/debug/pinctrl/f100000.pinctrl/pinmux-pins
+ od -An -tx1 "$d/of_node/reg"; grep '^0a60c100-' /proc/iomem
+-# printk timestamps may lag uptime/mono. Delimit in the printk clock itself.
+-start=$(dmesg | awk 'sub(/^\[[ ]*/, "") {last=$1} END {print last}')
+-[ -n "$start" ] || fail kmsg-clock
+-log "kmsg_after=$start"
++start=$(cut -d. -f1 /proc/uptime)
+ cleanup() {
+     rc=$?
+     trap - EXIT HUP INT TERM
+@@ -87,7 +84,7 @@
+     if [ -e armed ]; then
+         if [ "$rc" != 0 ]; then sh "$PWD/probe.sh" rescue; fi
+         if [ "$(read1 "$u/state")" = configured ] && active && [ "$(read1 "$b")" = "$name" ]; then
+-            rm -f armed rebinding
++            rm -f armed
+             systemctl stop "$unit.timer"
+             log 'rescue disarmed'
+         else
+@@ -99,13 +96,11 @@
+     awk -v names="$events " 'NF && index(names, " " $1 " ")' "$tr/kprobe_profile" >profile.txt
+     grep -H -E 'entries:|overrun:|dropped events:' "$i"/per_cpu/cpu*/stats >stats.txt
+     # Redact hashed pointers; retain the controller base, offsets, timestamps and values.
+-    sed -E 's/addr [0-9a-f]+ offset/offset/g; s/req [0-9a-f]+ length/req <redacted> length/g' "$i/trace" >trace.txt
++    sed -E 's/addr [0-9a-f]+ offset/offset/g' "$i/trace" >trace.txt
+     rmdir "$i" || rc=1
+     for ev in $events; do printf '%s\n' "-:$group/$ev" >>"$tr/kprobe_events" || rc=1; done
+     if grep -F "$group/" "$tr/kprobe_events"; then rc=1; fi
+-    dmesg | awk -v start="$start" 'sub(/^\[[ ]*/,"") && $1+0 > start+0 && /dwc3|a600000|UDC |usb0|ttyGS|WARNING:|BUG:|Oops|panic|timed out|[Ss][Ee]rror/ {
+-        sub(/request [0-9a-f]+ was/, "request <redacted> was"); print
+-    }' >kernel.txt
++    dmesg | awk -v start="$start" 'sub(/^\[[ ]*/,"") && $1+0 >= start && /dwc3|a600000|UDC |usb0|ttyGS|WARNING:|BUG:|Oops|panic|timed out|[Ss][Ee]rror/' >kernel.txt
+     log "exit=$rc"; exit "$rc"
+ }
+ events=''
+@@ -119,7 +114,7 @@
+     echo 'offset == 0xc704 || offset == 0xc70c' >"$i/events/dwc3/$ev/filter"
+     echo 1 >"$i/events/dwc3/$ev/enable"
+ done
+-for ev in usb_ep_dequeue usb_gadget_connect usb_gadget_disconnect usb_gadget_set_state usb_gadget_activate usb_gadget_deactivate usb_gadget_vbus_connect usb_gadget_vbus_disconnect; do
++for ev in usb_gadget_connect usb_gadget_disconnect usb_gadget_set_state usb_gadget_activate usb_gadget_deactivate usb_gadget_vbus_connect usb_gadget_vbus_disconnect; do
+     echo 1 >"$i/events/gadget/$ev/enable"
+ done
+ echo 'name == "a600000.usb"' >"$i/events/rpm/rpm_status/filter"
+@@ -131,10 +126,10 @@
+ for fn in dwc3_gadget_run_stop dwc3_gadget_pullup dwc3_qcom_run_stop_notifier dwc3_qcom_set_role_notifier; do
+     probe p "$fn" "$fn" 'arg2=%x1:u32'
+ done
+-for fn in dwc3_gadget_soft_disconnect dwc3_gadget_suspend dwc3_gadget_resume dwc3_runtime_suspend dwc3_runtime_resume dwc3_core_soft_reset dwc3_gadget_start dwc3_gadget_stop soft_connect_store gadget_bind_driver gadget_unbind_driver dwc3_err_recovery_work __dwc3_set_mode vbus_event_work acm_disable gserial_disconnect gs_console_disconnect; do
++for fn in dwc3_gadget_soft_disconnect dwc3_gadget_suspend dwc3_gadget_resume dwc3_runtime_suspend dwc3_runtime_resume dwc3_core_soft_reset dwc3_gadget_start dwc3_gadget_stop soft_connect_store gadget_bind_driver gadget_unbind_driver dwc3_err_recovery_work __dwc3_set_mode vbus_event_work; do
+     probe p "$fn" "$fn"
+ done
+-for fn in dwc3_gadget_run_stop dwc3_gadget_pullup dwc3_gadget_soft_disconnect dwc3_gadget_suspend dwc3_gadget_resume dwc3_runtime_suspend dwc3_runtime_resume dwc3_core_soft_reset dwc3_gadget_start dwc3_gadget_stop soft_connect_store gadget_bind_driver usb_ep_dequeue; do
++for fn in dwc3_gadget_run_stop dwc3_gadget_pullup dwc3_gadget_soft_disconnect dwc3_gadget_suspend dwc3_gadget_resume dwc3_runtime_suspend dwc3_runtime_resume dwc3_core_soft_reset dwc3_gadget_start dwc3_gadget_stop soft_connect_store gadget_bind_driver; do
+     probe r "${fn}_ret" "$fn" "ret=\$retval:s32"
+ done
+ grep -F "$group/" "$tr/kprobe_events" >probes.txt
+@@ -221,6 +216,3 @@
+ sleep 1
+ snapshot final 10
+ [ "$state" = configured ] && [ "$(read1 "$u/current_speed")" = high-speed ] || fail final
+-case $mode in
+-    pm|pmconnect) [ "$status" = suspended ] || fail no-runtime-suspend ;;
+-esac
+--- a/hs-mux-h2-single.sh
++++ b/hs-mux-h2-single.sh
+@@ -70,11 +70,7 @@
+ fi
+ scp -q "${opts[@]}" -r "$peer:$remote" "$out/device"
+ sha256sum "$here/hs-mux-h2-device.sh" | cut -d' ' -f1
+-if cmp "$here/hs-mux-h2-device.sh" "$out/device/probe.sh"; then
+-    rm "$out/device/probe.sh"
+-else
+-    echo 'probe copy differs'; rc=1
+-fi
++cmp "$here/hs-mux-h2-device.sh" "$out/device/probe.sh" && rm "$out/device/probe.sh"
+ for f in run rescue; do
+     if [[ -f $out/device/$f.log ]]; then mv "$out/device/$f.log" "$out/device/$f.txt"; fi
+ done
+@@ -82,12 +78,7 @@
+ for ((n=0; n<15; n++)); do
+     if [[ $(iface "${TAB#*@}") = "$net" && $(usb 'head -1 /proc/sys/kernel/random/boot_id' 2>/dev/null || :) = "$boot" ]]; then
+         echo "$(date -Ins) NCM SSH boot_match=yes"
+-        post=$(usb 'grep . /sys/class/udc/*/state /sys/class/udc/*/current_speed /sys/kernel/config/usb_gadget/g1/UDC /sys/bus/platform/devices/a600000.usb/power/control /sys/bus/platform/devices/a600000.usb/power/runtime_status; ls /sys/class/typec; ls /sys/fs/pstore | wc -l; ls /sys/kernel/tracing/instances; grep -c "h2_" /sys/kernel/tracing/kprobe_events || :')
+-        echo "$post"
+-        for expect in state:configured current_speed:high-speed UDC:a600000.usb control:on runtime_status:active; do
+-            grep -Fq "/$expect" <<<"$post" || rc=1
+-        done
+-        [[ $(readlink -f "/sys/class/net/$net/device/..") = "$port" && $(head -1 "$port/speed") = 480 ]] || rc=1
++        usb 'grep . /sys/class/udc/*/state /sys/class/udc/*/current_speed /sys/kernel/config/usb_gadget/g1/UDC /sys/bus/platform/devices/a600000.usb/power/control /sys/bus/platform/devices/a600000.usb/power/runtime_status; ls /sys/class/typec; ls /sys/fs/pstore | wc -l; ls /sys/kernel/tracing/instances; grep -c "h2_" /sys/kernel/tracing/kprobe_events || :'
+         exit "$rc"
+     fi
+     sleep 1

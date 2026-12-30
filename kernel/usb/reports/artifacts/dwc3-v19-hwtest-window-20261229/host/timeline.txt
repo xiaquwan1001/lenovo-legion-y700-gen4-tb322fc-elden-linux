@@ -1,0 +1,134 @@
+[boot_id] 唯一值 1: ['f4166eca-fa37-4c85-bf93-d9ed3c600493']
+[watch] 行数=520 首=2026-12-29T10:24:45+08:00 末=2026-12-29T10:29:17+08:00 覆盖=272s
+
+[C3] gpio29 变化序列:
+   2026-12-29T10:24:45+08:00  out low
+   2026-12-29T10:27:05+08:00  out high
+   2026-12-29T10:27:18+08:00  out low
+   2026-12-29T10:27:28+08:00  out high
+   2026-12-29T10:27:41+08:00  out low
+   2026-12-29T10:27:56+08:00  out high
+   2026-12-29T10:28:11+08:00  out low
+
+[states] 状态变化点:
+   2026-12-29T10:24:45+08:00  gpio=out low  p0=[host [device]]/p=1  p1=[host [device]]/p=0  udc=configured/g1/high-speed  usb=na
+   2026-12-29T10:26:28+08:00  gpio=out low  p0=[host [device]]/p=0  p1=[host [device]]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:26:55+08:00  gpio=out low  p0=[[host] device]/p=1  p1=[host [device]]/p=0  udc=na/na/na  usb=1-0:1.0,2-0:1.0,usb1,usb2
+   2026-12-29T10:27:02+08:00  gpio=out low  p0=[[host] device]/p=0  p1=[host [device]]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:27:05+08:00  gpio=out high  p0=[[host] device]/p=0  p1=[[host] device]/p=1  udc=na/na/na  usb=1-0:1.0,2-0:1.0,usb1,usb2
+   2026-12-29T10:27:17+08:00  gpio=out high  p0=[[host] device]/p=0  p1=[[host] device]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:27:18+08:00  gpio=out low  p0=[[host] device]/p=1  p1=[[host] device]/p=0  udc=na/na/na  usb=1-0:1.0,2-0:1.0,usb1,usb2
+   2026-12-29T10:27:26+08:00  gpio=out low  p0=[[host] device]/p=0  p1=[[host] device]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:27:28+08:00  gpio=out high  p0=[[host] device]/p=0  p1=[[host] device]/p=1  udc=na/na/na  usb=1-0:1.0,2-0:1.0,usb1,usb2
+   2026-12-29T10:27:33+08:00  gpio=out high  p0=[[host] device]/p=0  p1=[[host] device]/p=0  udc=na/na/na  usb=1-0:1.0,usb1
+   2026-12-29T10:27:34+08:00  gpio=out high  p0=[[host] device]/p=0  p1=[[host] device]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:27:41+08:00  gpio=out low  p0=[host [device]]/p=1  p1=[[host] device]/p=0  udc=default/g1/high-speed  usb=na
+   2026-12-29T10:27:41+08:00  gpio=out low  p0=[host [device]]/p=1  p1=[[host] device]/p=0  udc=configured/g1/high-speed  usb=na
+   2026-12-29T10:27:50+08:00  gpio=out low  p0=[host [device]]/p=0  p1=[[host] device]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:27:56+08:00  gpio=out low  p0=[host [device]]/p=0  p1=[[host] device]/p=1  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:27:56+08:00  gpio=out high  p0=[host [device]]/p=0  p1=[host [device]]/p=1  udc=default/g1/high-speed  usb=na
+   2026-12-29T10:27:57+08:00  gpio=out high  p0=[host [device]]/p=0  p1=[host [device]]/p=1  udc=configured/g1/high-speed  usb=na
+   2026-12-29T10:28:09+08:00  gpio=out high  p0=[host [device]]/p=0  p1=[host [device]]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:28:11+08:00  gpio=out low  p0=[host [device]]/p=1  p1=[host [device]]/p=0  udc=not attached/g1/UNKNOWN  usb=na
+   2026-12-29T10:28:11+08:00  gpio=out low  p0=[host [device]]/p=1  p1=[host [device]]/p=0  udc=configured/g1/high-speed  usb=na
+
+[C2] host 角色段（端口, 起止, 结束原因）:
+   2026-12-29T10:26:55+08:00 -> 2026-12-29T10:27:02+08:00  port0  (end)
+   2026-12-29T10:27:05+08:00 -> 2026-12-29T10:27:17+08:00  port1  (end)
+   2026-12-29T10:27:18+08:00 -> 2026-12-29T10:27:26+08:00  port0  (end)
+   2026-12-29T10:27:28+08:00 -> 2026-12-29T10:27:33+08:00  port1  (end)
+   2026-12-29T10:27:56+08:00 -> 2026-12-29T10:27:56+08:00  port1  (end)
+
+[C2] dmesg 枚举/控制器事件:
+   up=    0.000  Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 
+   up=    0.055  /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@1
+   up=    0.055  /pmic-glink/connector@1: Fixed dependency cycle(s) with /usb-hs-mux
+   up=    0.055  /usb-hs-mux: Fixed dependency cycle(s) with /soc@0/usb@a600000
+   up=    0.055  /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@0
+   up=    0.055  /pmic-glink/connector@0: Fixed dependency cycle(s) with /usb-hs-mux
+   up=    0.055  /soc@0/usb@a600000: Fixed dependency cycle(s) with /usb-hs-mux
+   up=    6.245  qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/conn
+   up=    6.249  qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/conn
+   up=  230.958  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  230.960  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+   up=  230.964  xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+   up=  230.964  xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+   up=  230.965  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  230.966  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+   up=  230.967  xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+   up=  233.388  usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+   up=  237.942  xhci-hcd xhci-hcd.3.auto: remove, state 1
+   up=  238.003  xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+   up=  238.003  xhci-hcd xhci-hcd.3.auto: remove, state 4
+   up=  238.006  xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered
+   up=  241.779  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  241.779  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+   up=  241.782  xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+   up=  241.782  xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+   up=  241.782  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  241.782  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+   up=  241.782  xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+   up=  244.410  usb 1-1: new high-speed USB device number 2 using xhci-hcd
+   up=  248.176  usb 1-1: new high-speed USB device number 3 using xhci-hcd
+   up=  248.680  usb 1-1: new high-speed USB device number 4 using xhci-hcd
+   up=  253.016  xhci-hcd xhci-hcd.3.auto: remove, state 4
+   up=  253.021  xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+   up=  253.021  xhci-hcd xhci-hcd.3.auto: remove, state 1
+   up=  253.101  xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered
+   up=  254.835  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  254.835  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+   up=  254.838  xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+   up=  254.838  xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+   up=  254.838  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  254.838  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+   up=  254.838  xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+   up=  257.280  usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+   up=  262.210  xhci-hcd xhci-hcd.3.auto: remove, state 1
+   up=  262.310  xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+   up=  262.310  xhci-hcd xhci-hcd.3.auto: remove, state 4
+   up=  262.314  xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered
+   up=  264.845  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  264.845  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+   up=  264.848  xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+   up=  264.848  xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+   up=  264.848  xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+   up=  264.848  xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+   up=  264.848  xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+   up=  267.468  usb 1-1: new high-speed USB device number 2 using xhci-hcd
+   up=  269.730  xhci-hcd xhci-hcd.3.auto: remove, state 4
+   up=  269.735  xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+   up=  269.735  xhci-hcd xhci-hcd.3.auto: remove, state 1
+   up=  270.048  xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered
+
+[kprobe] 事件组:
+   #01 up=  204.721-  204.721  仅 mux/role-detach(无 reinit)  reinit=[]  mux=['usb_hs_mux_set_role']
+   #02 up=  230.954-  230.958  REINIT(role 切换)  reinit=['dwc3_gadget_exit', 'dwc3_host_init', 'dwc3_set_prtcap']  mux=['usb_hs_mux_set_role']
+   #03 up=  237.942-  238.030  REINIT(role 切换)  reinit=['dwc3_core_soft_reset', 'dwc3_gadget_init', 'dwc3_host_exit', 'dwc3_set_prtcap']  mux=['usb_hs_mux_set_role']
+   #04 up=  241.776-  241.779  REINIT(role 切换)  reinit=['dwc3_gadget_exit', 'dwc3_host_init', 'dwc3_set_prtcap']  mux=['mux_control_deselect', 'mux_control_select_delay', 'usb_hs_mux_set_role']
+   #05 up=  253.016-  253.125  REINIT(role 切换)  reinit=['dwc3_core_soft_reset', 'dwc3_gadget_init', 'dwc3_host_exit', 'dwc3_set_prtcap']  mux=['usb_hs_mux_set_role']
+   #06 up=  254.830-  254.835  REINIT(role 切换)  reinit=['dwc3_gadget_exit', 'dwc3_host_init', 'dwc3_set_prtcap']  mux=['mux_control_deselect', 'mux_control_select_delay', 'usb_hs_mux_set_role']
+   #07 up=  262.209-  262.337  REINIT(role 切换)  reinit=['dwc3_core_soft_reset', 'dwc3_gadget_init', 'dwc3_host_exit', 'dwc3_set_prtcap']  mux=['usb_hs_mux_set_role']
+   #08 up=  264.840-  264.845  REINIT(role 切换)  reinit=['dwc3_gadget_exit', 'dwc3_host_init', 'dwc3_set_prtcap']  mux=['mux_control_deselect', 'mux_control_select_delay', 'usb_hs_mux_set_role']
+   #09 up=  269.730-  270.077  REINIT(role 切换)  reinit=['dwc3_core_soft_reset', 'dwc3_gadget_init', 'dwc3_host_exit', 'dwc3_set_prtcap']  mux=['usb_hs_mux_set_role']
+   #10 up=  277.130-  277.402  仅 mux/role-detach(无 reinit)  reinit=[]  mux=['mux_control_deselect', 'mux_control_select_delay', 'usb_hs_mux_set_role']
+   #11 up=  286.257-  286.257  仅 mux/role-detach(无 reinit)  reinit=[]  mux=['usb_hs_mux_set_role']
+   #12 up=  292.028-  292.541  仅 mux/role-detach(无 reinit)  reinit=[]  mux=['mux_control_deselect', 'mux_control_select_delay', 'usb_hs_mux_set_role']
+   #13 up=  305.477-  305.477  仅 mux/role-detach(无 reinit)  reinit=[]  mux=['usb_hs_mux_set_role']
+   #14 up=  307.108-  307.434  仅 mux/role-detach(无 reinit)  reinit=[]  mux=['mux_control_deselect', 'mux_control_select_delay', 'usb_hs_mux_set_role']
+
+[kprobe] 计数:
+   usb_hs_mux_set_role              21
+   usb_role_switch_set_role         35
+   dwc3_set_role                    14
+   __dwc3_set_mode                  14
+   dwc3_gadget_exit                 4
+   dwc3_gadget_init                 4
+   dwc3_host_exit                   4
+   dwc3_host_init                   4
+   dwc3_set_prtcap                  8
+   dwc3_core_soft_reset             8
+   dwc3_qcom_set_role_notifier      14
+   mux_control_deselect             6
+   mux_control_select_delay         6
+
+[C7] 纯 mux 事件组（无 reinit）数量=6: up=204.72, up=277.13, up=286.26, up=292.03, up=305.48, up=307.11

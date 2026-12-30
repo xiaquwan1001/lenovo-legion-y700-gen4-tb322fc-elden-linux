@@ -1,0 +1,523 @@
+A1 consoles=ttyAMA0 ttyGS0 tty0
+A1 udc_count=0
+tty0                 -WU (EC  p  )    4:1
+ttyGS0               -W- (E   p  )  507:0
+ttyAMA0              -W- (E  Np a)  204:64
+Before=systemd-reboot.service
+TimeoutStartUSec=1min 30s
+TimeoutStopUSec=15s
+A1 snapshot
+4292329 4293707 1 0 systemd R 0 running - - ?
+4299323 4301992 1 0 systemd R 0 running - - ?
+4311522 4315216 1 0 systemd R 0 running - - __wake_up_sync_key,sock_def_readable,unix_stream_sendmsg,____sys_sendmsg,___sys_sendmsg,__sys_sendmsg,__arm64_sys_sendmsg,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+4321126 4323568 1 0 systemd R 0 epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+5319805 5323100 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+5327687 5329370 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+5329919 5334675 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+5334720 5337698 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+6347924 6350700 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6355090 6356628 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6357133 6361282 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6361348 6364237 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+7362199 7364962 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+7369347 7370715 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+7371214 7375249 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+7375290 7378068 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+8388569 8391249 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+8395745 8397297 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+8397810 8401987 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+8402029 8404864 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+9410138 9413328 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+9417785 9419540 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+9420282 9427112 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+9427186 9432682 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+10446244 10449066 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+10453583 10455003 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+10455517 10459703 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+10459748 10462708 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+11475365 11478333 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+11482793 11484497 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+11485027 11489314 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+11489358 11492265 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+12495956 12498840 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+12503263 12504906 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+12505422 12509657 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+12509702 12513816 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+13518369 13521158 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+13525677 13527018 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+13527707 13531884 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+13531926 13535077 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+14551452 14554346 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+14558875 14560501 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+14561027 14565400 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+14565443 14568312 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+15571801 15574654 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+15579236 15580965 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+15581517 15585909 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+15585953 15588878 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+16606623 16609543 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+16614118 16615617 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+16616331 16620473 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+16620515 16623155 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+17647443 17650495 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+17654982 17656605 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+17657122 17661330 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+17661375 17664212 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+18673027 18675788 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+18680266 18681712 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+18682227 18686513 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+18686556 18689456 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+19705799 19708772 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+19713161 19714578 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+19715132 19719357 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+19719401 19723945 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+20736549 20739245 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+20743641 20745293 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+20745831 20750041 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+20750082 20753007 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+21758878 21761793 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+21766262 21767716 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+21768636 21772934 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+21772979 21775745 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+22782875 22785839 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+22790272 22791668 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+22792374 22796506 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+22796549 22799235 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+23834361 23837394 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+23841876 23843381 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+23843924 23848711 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+23848755 23851484 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+24465870 24468827 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+24719584 24721418 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+24721948 24726409 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+24726455 24729249 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+25512512 25515164 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+25765883 25768413 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+25768955 25773125 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+25773168 25775852 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+26554030 26557101 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+26807709 26809480 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+26810021 26814198 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+26814240 26817155 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+27602732 27605474 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+27856244 27857765 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+27858330 27862422 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+27862465 27865194 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+28645315 28647950 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+28898654 28900412 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+28900969 28905218 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+28905262 28907975 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+29684864 29687504 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+29938052 29939542 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+29940300 29944429 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+29944476 29947227 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+30724524 30727187 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+30977903 30980526 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+30981359 30986481 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+30986523 30989315 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+31771139 31774054 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+32024722 32026243 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+32026788 32031070 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+32031114 32033995 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+32827811 32833013 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+33083767 33085640 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+33086182 33090406 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+33090456 33093367 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+33870551 33873305 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+34124300 34126426 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+34126962 34131074 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+34131115 34133880 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+34910458 34913321 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+35164229 35165756 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+35166281 35170642 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+35170684 35173541 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+35950338 35953105 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+36203883 36205697 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+36206242 36210516 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+36210572 36213463 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+36731025 36733972 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+36984596 36986110 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+36986641 36990919 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+36990962 36993823 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+37771089 37773914 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+38024564 38026085 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+38026617 38030884 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+38030929 38034223 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+38811772 38814626 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+39065355 39066958 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+39067518 39071973 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+39072241 39074959 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+39857924 39860892 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+40111539 40113338 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+40113871 40118103 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+40118148 40121247 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+40903294 40906229 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+41156925 41159098 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+41159945 41167240 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+41167308 41171914 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+41949938 41952769 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+42203430 42205205 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+42205793 42209947 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+42209987 42212806 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+42990801 42993609 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+43244166 43246422 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+43247124 43253416 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+43253497 43256930 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+44034405 44037246 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+44287792 44289479 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+44289997 44294134 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+44294176 44297003 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+45075527 45078474 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+45328974 45330438 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+45330956 45335043 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+45335082 45337885 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+46114917 46117864 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+46368463 46369931 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+46370484 46374879 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+46374920 46377696 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+47158967 47161901 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+47412581 47414159 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+47414721 47419216 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+47419257 47422132 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+48202619 48205416 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+48456306 48458390 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+48458936 48463168 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+48463210 48466086 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+49248508 49252813 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+49503486 49505405 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+49505953 49510102 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+49510144 49512976 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+50290550 50293405 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+50544385 50546814 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+50547385 50551634 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+50551676 50554521 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+51331837 51334757 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+51585367 51586934 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+51587487 51591780 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+51591823 51595032 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+52376702 52379396 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+52630009 52631541 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+52632319 52636506 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+52636556 52639186 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+53415988 53418856 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+53669386 53670883 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+53671418 53675620 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+53675662 53678492 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+54458539 54461347 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+54711855 54713603 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+54714151 54718379 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+54718421 54721326 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+55238489 55241319 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+55491843 55493566 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+55494095 55498326 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+55498369 55501469 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+56281245 56283893 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+56534540 56536277 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+56536845 56541069 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+56541110 56543830 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+57320457 57323085 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+57573726 57576290 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+57577124 57582285 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+57582328 57585308 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+58361492 58364444 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+58614954 58616637 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+58617153 58621502 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+58621543 58624224 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+59400551 59403161 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+59653774 59656432 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+59657038 59661219 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+59661261 59663869 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+60441795 60444699 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+60695203 60696924 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+60697443 60701623 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+60701662 60704397 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+61482699 61485616 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+61736195 61737713 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+61738231 61742515 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+61742559 61745383 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+62523819 62526597 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+62777019 62778535 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+62779046 62783237 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+62783279 62786068 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+63564227 63566897 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+63817370 63818882 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+63819406 63823792 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+63823834 63826641 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+64603677 64606579 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+64857144 64859565 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+64860765 64865058 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+64865102 64867756 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+65649895 65654374 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+65905333 65907745 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+65909004 65915185 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+65915232 65918129 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+66695034 66698041 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+66948694 66950244 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+66950794 66955132 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+66955176 66958074 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+67741217 67744204 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+67994860 67996752 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+67997294 68001599 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+68001644 68004539 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+68792503 68795369 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+69046153 69049124 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+69050007 69057136 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+69057203 69062005 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+69851031 69854296 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+70104958 70106498 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+70107037 70111300 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+70111344 70114490 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+70895867 70898730 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+71149468 71151836 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+71153008 71159753 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+71159823 71163848 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+71941564 71944671 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+72195153 72196869 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+72197399 72201960 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+72202003 72204906 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+72726189 72729080 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+72979812 72982501 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+72983355 72990582 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+72990649 72994655 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+73774296 73777221 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+74027898 74029613 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+74030127 74034208 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+74034250 74037016 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+74817650 74820467 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+75071050 75072845 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+75073361 75077414 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+75077457 75080214 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+75861619 75864516 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+76115123 76116926 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+76117478 76121700 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+76121742 76124612 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+76905089 76907735 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+77158445 77160304 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+77160840 77164931 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+77164972 77167604 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+77954008 77956996 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+78207679 78209416 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+78209945 78214046 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+78214089 78216916 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+79002273 79005136 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+79255865 79257601 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+79258118 79262273 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+79262316 79265422 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+80061235 80065892 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+80316826 80318695 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+80319230 80325221 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+80325263 80328719 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+81119049 81123760 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+81374793 81377959 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+81378962 81386360 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+81386429 81391269 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+82179230 82182319 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+82433021 82434660 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+82435195 82441666 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+82441751 82446874 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+83247992 83253035 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+83504404 83506860 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+83507745 83514068 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+83514115 83517192 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+84309538 84312410 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+84563266 84566091 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+84566950 84574246 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+84574319 84579173 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+85374619 85377701 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+85628423 85629997 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+85630546 85634988 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+85635036 85641610 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+86172002 86177370 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+86428314 86430041 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+86430579 86435232 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+86435276 86438341 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+87233213 87236287 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+87487162 87489005 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+87489535 87493761 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+87493806 87497086 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+88286388 88289264 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+88540506 88542950 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+88543839 88549158 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+88549204 88552013 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+89339674 89342685 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+89593588 89595138 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+89595690 89599998 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+89600560 89603291 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+90383083 90385913 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+90636711 90638201 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+90638733 90643012 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+90643051 90645818 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+91422327 91425032 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+91675650 91677340 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+91677854 91681932 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+91681974 91684892 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+92461193 92463999 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+92714890 92716727 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+92717260 92721884 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+92721927 92724856 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+93502238 93504929 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+93755721 93757518 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+93758040 93762226 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+93762268 93765033 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+94537748 94541761 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+94541802 94544600 114 1 plymouth S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+94795609 94798367 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+94799194 94806211 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+95571844 95573586 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+95574097 95578091 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+95828589 95830042 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+95830552 95834710 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+96599659 96601401 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+96601918 96606015 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+96856522 96857955 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+96858456 96862606 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+97626270 97627884 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+97628633 97632656 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+97883142 97885008 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+97885502 97889517 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+98653273 98654914 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+98655419 98659478 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+98910017 98911446 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+98911947 98916011 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+99680580 99682053 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+99682573 99686728 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+99937286 99938738 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+99939256 99943819 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+100708137 100709615 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+100710125 100714304 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+100965056 100966539 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+100967056 100971305 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+101735728 101737530 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+101738047 101742269 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+101992843 101994289 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+101994786 101998876 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+102763390 102765077 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+102765587 102769677 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+103020328 103021798 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+103022308 103026416 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+103792963 103794811 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+103795310 103799583 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+104050115 104051601 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+104052391 104056899 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+104821759 104823209 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+104823714 104827814 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+105078691 105080458 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+105081006 105085027 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+105849077 105850527 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+105851017 105855073 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+106105807 106107576 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+106108339 106112323 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+106876165 106877571 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+106878071 106882300 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+107133019 107134754 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+107135248 107139270 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+107903894 107905556 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+107906055 107910172 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+108160729 108162374 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+108162878 108167056 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+108931445 108933707 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+108934208 108938354 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+109189005 109190669 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+109191181 109195439 113 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync

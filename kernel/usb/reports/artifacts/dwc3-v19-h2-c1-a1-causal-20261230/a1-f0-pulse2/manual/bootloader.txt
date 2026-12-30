@@ -1,0 +1,8 @@
+2026-12-30T12:41:47+08:00
+who_rc=1 SSH=offline fastboot=online serial_match=yes current-slot=b
+manual bootloader ram=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 port=1-7 serial_match=yes active=b channel=ok lock=9 mode=recover
+2026-12-30T12:41:52,253504773+08:00 fbx reboot
+Rebooting                                          OKAY [  0.001s]
+Finished. Total time: 0.051s
+fbx_rc=0
+2026-12-30T12:42:19,273000992+08:00 manual NCM port=1-7 driver=cdc_ncm production=cf3d63cd-371b-47f1-abb7-2af636c68095 wait_s=27

@@ -1,0 +1,49 @@
+[    2.998336][    T1] systemd[1]: Failed to initialize kmod context: Operation not supported
+[    3.035885][    T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[    3.036489][    T1] systemd[1]: Detected virtualization qemu.
+[    3.037280][    T1] systemd[1]: Detected architecture arm64.
+[    3.056452][    T1] systemd[1]: Initializing machine ID from random generator.
+[    3.061120][    T1] systemd[1]: Hostname set to <a1-guest>.
+[    3.252220][    T1] systemd[1]: Neither libbpf.so.1 nor libbpf.so.0 are installed, cgroup BPF features disabled.
+[    3.372090][    T1] systemd[1]: Queued start job for default target fixture.service.
+[    3.483081][    T1] systemd[1]: Started fixture.service.
+[    3.491305][    T1] systemd[1]: Startup finished in 2.845s (kernel) + 610ms (userspace) = 3.455s.
+[    3.496831][    T1] systemd[1]: System is tainted: unmerged-bin
+[    4.264744][    T1] systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[    4.292521][    T1] systemd[1]: Starting parallel.service...
+[    4.320885][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+[    4.414342][  T110] (plymouthd)[110]: plymouth-reboot.service: Failed to connect stdout to the journal socket, ignoring: No such file or directory
+[    4.510241][    T1] systemd[1]: Received SIGRTMIN+20 from PID 113 (plymouthd).
+[    4.644533][  T114] (plymouth)[114]: plymouth-reboot.service: Failed to connect stdout to the journal socket, ignoring: No such file or directory
+[    4.698075][    T1] systemd[1]: Received SIGRTMIN+20 from PID 113 (plymouthd).
+[    6.412935][    T1] systemd[1]: parallel.service: Deactivated successfully.
+[    6.426421][    T1] systemd[1]: Finished parallel.service.
+[    6.431696][    T1] systemd[1]: Reached target shutdown.target - System Shutdown.
+[    6.432715][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[   94.637278][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+[  109.887133][    T1] systemd[1]: plymouth-reboot.service: State 'stop-sigterm' timed out. Killing.
+[  109.888182][    T1] systemd[1]: plymouth-reboot.service: Killing process 113 (plymouthd) with signal SIGKILL.
+[  109.897061][    T1] systemd[1]: plymouth-reboot.service: Main process exited, code=killed, status=9/KILL
+[  109.901602][    T1] systemd[1]: plymouth-reboot.service: Failed with result 'timeout'.
+[  109.911055][    T1] systemd[1]: Failed to start plymouth-reboot.service - Show Plymouth Reboot Screen.
+[  109.917483][    T1] systemd[1]: systemd-reboot.service: Deactivated successfully.
+[  109.918161][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+[  109.921174][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+[  109.922935][    T1] systemd[1]: Shutting down.
+[  110.040654][    T1] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  110.050682][    T1] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  110.131988][    T1] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[  110.207046][    T1] systemd-shutdown[1]: Unmounting file systems.
+[  110.240858][    T1] systemd-shutdown[1]: All filesystems unmounted.
+[  110.241084][    T1] systemd-shutdown[1]: Deactivating swaps.
+[  110.241951][    T1] systemd-shutdown[1]: All swaps deactivated.
+[  110.242150][    T1] systemd-shutdown[1]: Detaching loop devices.
+[  110.305776][    T1] systemd-shutdown[1]: All loop devices detached.
+[  110.305999][    T1] systemd-shutdown[1]: Stopping MD devices.
+[  110.310284][    T1] systemd-shutdown[1]: All MD devices stopped.
+[  110.310667][    T1] systemd-shutdown[1]: Detaching DM devices.
+[  110.314157][    T1] systemd-shutdown[1]: All DM devices detached.
+[  110.314373][    T1] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[  110.319120][    T1] systemd-shutdown[1]: Syncing filesystems and block devices.
+[  110.332682][    T1] systemd-shutdown[1]: Rebooting.
+[  110.339128][    T1] reboot: Restarting system

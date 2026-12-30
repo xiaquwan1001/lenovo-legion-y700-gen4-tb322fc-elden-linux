@@ -1,0 +1,37 @@
+mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 group=h2b_Lwmd3LIm
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=58 error=0 role_lost=0
+2026-12-29T21:54:44,784310359+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00839e08 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=58 error=0 role_lost=0 usage=43 udc=configured
+Running timer as unit: h2b-rollback-h2b_Lwmd3LIm.timer
+Will run service as unit: h2b-rollback-h2b_Lwmd3LIm.service
+active
+2026-12-29T21:54:44,791610190+08:00 rollback armed
+2026-12-29T21:54:44,797879807+08:00 BEGIN prepare 44714 58
+2026-12-29T21:54:44,809872006+08:00 END prepare 44714 58
+2026-12-29T21:54:44,815491255+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d2003c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=44714 gen=59 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:54:46,819516745+08:00 WLAN confirmed
+2026-12-29T21:54:46,821573474+08:00 BEGIN check 44714 59
+2026-12-29T21:54:46,822035196+08:00 END check 44714 59
+2026-12-29T21:54:46,825058597+08:00 TEST race
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+/tmp/h2b.Lwmd3LIm/probe.sh: 173: printf: printf: I/O error
+2026-12-29T21:54:46,828469709+08:00 DONE race
+2026-12-29T21:54:46,831827696+08:00 BEGIN check 44714 59
+2026-12-29T21:54:46,832435251+08:00 END check 44714 59
+2026-12-29T21:54:46,838784348+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d2005c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=44714 gen=59 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:54:46,841113735+08:00 BEGIN release 44714 59
+2026-12-29T21:54:46,867730127+08:00 END release 44714 59
+2026-12-29T21:54:46,873391720+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=59 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:47,706768929+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00027880 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=59 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=59 error=0 role_lost=0
+rollback disarmed
+exit=0

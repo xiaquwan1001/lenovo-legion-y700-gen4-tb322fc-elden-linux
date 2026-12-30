@@ -1,0 +1,200 @@
+2026-12-30T09:19:24+08:00
+lock=exclusive fd=9
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+before:
+current=b52a9e61-20fb-4ee4-ad76-511f23a959bd
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+udc=configured
+pstore_entries=0
+h2_hold=absent
+script_sha256=59e6175702e26297e0378a355df6c7067ff1751bec09a6ab4e86cf0ef0503108
+listed boot=a1794435a846445aa47ae630f5bd6cb4 index=-13
+listed boot=912a28e5ae504969a55df82d2081ebec index=-11 intervening_listed=1
+listed boot=f2b47aa5b4cb4d948d67a77210d664b9 index=-9 intervening_listed=1
+listed boot=0e569b987e164b22857c587152c084b6 index=-7 intervening_listed=1
+listed boot=900273cb36b649b79164a0b5d968d075 index=-5 intervening_listed=1
+listed boot=a912cbd174624b9a93f19f5adab10d04 index=-3 intervening_listed=1
+listed boot=89588704a67440ca811836107828986a index=-2 intervening_listed=0
+listed boot=fc1c8da597c34d688eee6b51b02f47d1 index=-1 intervening_listed=0
+listed boot=b52a9e6120fb4ee4ad76511f23a959bd index=0 intervening_listed=0
+boot=a1794435-a846-445a-a47a-e630f5bd6cb4
+clean_stop uptime=50
+clean_stop_matches=1
+46.871918 gadget-getty-stopped
+47.250593 plymouth-starting
+47.294972 plymouth-signal
+47.308255 plymouth-signal
+49.903073 plymouth-started
+50.280465 powerlog-unit
+50.328872 powerlog-unit
+50.332620 umount-target
+50.374991 shutdown-target
+50.375034 final-target
+50.375113 reboot-service-finished
+50.375208 reboot-target
+50.375247 pid1-shutting-down
+50.456107 systemd-shutdown
+50.485434 systemd-shutdown
+50.485897 journal-stopped
+after_final_s=0.110863 kernel=0 other=9 vblank=0 damage_work=0
+reader_rc=0 lines=5319 last_monotonic=50.485897
+boot=912a28e5-ae50-4969-a55d-f82d2081ebec
+clean_stop uptime=52
+clean_stop_matches=1
+48.455887 gadget-getty-stopped
+48.948437 plymouth-starting
+48.981434 plymouth-signal
+49.014239 plymouth-signal
+49.014782 plymouth-started
+52.529164 powerlog-unit
+52.574821 powerlog-unit
+52.589343 umount-target
+52.655693 shutdown-target
+52.659244 final-target
+52.659430 reboot-service-finished
+52.661828 reboot-target
+52.665298 pid1-shutting-down
+52.720151 systemd-shutdown
+52.749629 systemd-shutdown
+52.750166 journal-stopped
+after_final_s=0.090922 kernel=0 other=9 vblank=0 damage_work=0
+reader_rc=0 lines=5718 last_monotonic=52.750166
+boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9
+clean_stop uptime=57
+clean_stop_matches=1
+53.378203 gadget-getty-stopped
+53.739221 plymouth-starting
+53.785460 plymouth-signal
+53.797508 plymouth-signal
+56.184170 plymouth-started
+57.527055 powerlog-unit
+57.561696 powerlog-unit
+57.579620 umount-target
+57.639094 shutdown-target
+57.639144 final-target
+57.640651 reboot-service-finished
+57.641782 reboot-target
+57.643221 pid1-shutting-down
+57.688060 systemd-shutdown
+57.692098 systemd-shutdown
+57.705199 journal-stopped
+after_final_s=0.066055 kernel=0 other=8 vblank=0 damage_work=0
+reader_rc=0 lines=6062 last_monotonic=57.705199
+boot=0e569b98-7e16-4b22-857c-587152c084b6
+clean_stop uptime=43
+clean_stop_matches=1
+39.619296 gadget-getty-stopped
+40.049971 plymouth-starting
+40.086475 plymouth-signal
+41.793487 plymouth-started
+41.795163 plymouth-signal
+43.231785 powerlog-unit
+43.281084 powerlog-unit
+43.302219 umount-target
+43.378879 shutdown-target
+43.378943 final-target
+43.379090 reboot-service-finished
+43.379247 reboot-target
+43.379313 pid1-shutting-down
+43.440123 systemd-shutdown
+43.469403 systemd-shutdown
+43.469747 journal-stopped
+after_final_s=0.090804 kernel=0 other=9 vblank=0 damage_work=0
+reader_rc=0 lines=4807 last_monotonic=43.469747
+boot=900273cb-36b6-49b7-9164-a0b5d968d075
+clean_stop uptime=71
+clean_stop_matches=1
+69.620819 gadget-getty-stopped
+70.033260 plymouth-starting
+70.082444 plymouth-signal
+70.094010 plymouth-signal
+70.095530 plymouth-started
+71.016675 powerlog-unit
+71.058481 powerlog-unit
+71.080254 umount-target
+71.150833 shutdown-target
+71.150895 final-target
+71.151100 reboot-service-finished
+71.151312 reboot-target
+71.151382 pid1-shutting-down
+71.196117 systemd-shutdown
+71.221688 systemd-shutdown
+71.221899 journal-stopped
+after_final_s=0.071004 kernel=0 other=8 vblank=0 damage_work=0
+reader_rc=0 lines=6528 last_monotonic=71.221899
+boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04
+clean_stop uptime=86
+clean_stop_matches=1
+83.548749 gadget-getty-stopped
+84.293034 plymouth-starting
+84.354278 plymouth-signal
+84.366706 plymouth-signal
+86.448541 powerlog-unit
+86.489751 powerlog-unit
+86.521365 umount-target
+86.609663 shutdown-target
+86.609732 final-target
+494.072055 usb-role-failed
+after_final_s=485.500398 kernel=16561 other=0 vblank=460 damage_work=460
+reader_rc=0 lines=24015 last_monotonic=572.110130
+boot=89588704-a674-40ca-8118-36107828986a
+clean_stop uptime=5816
+clean_stop_matches=1
+5795.829331 gadget-getty-stopped
+5811.178937 stop-timeout
+5816.386163 plymouth-starting
+5816.416472 plymouth-signal
+5816.447813 powerlog-unit
+5816.450741 plymouth-started
+5816.450937 plymouth-signal
+5816.474271 powerlog-unit
+5816.501737 umount-target
+5816.532755 shutdown-target
+5816.532792 final-target
+5816.532844 reboot-service-finished
+5816.532895 reboot-target
+5816.532920 pid1-shutting-down
+5816.568063 systemd-shutdown
+5816.580350 systemd-shutdown
+5816.580554 journal-stopped
+after_final_s=0.047762 kernel=0 other=9 vblank=0 damage_work=0
+reader_rc=0 lines=25850 last_monotonic=5816.580554
+boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+clean_stop uptime=72
+clean_stop_matches=1
+67.109489 gadget-getty-stopped
+67.558687 plymouth-starting
+67.636878 plymouth-signal
+67.650180 plymouth-signal
+70.684216 plymouth-started
+72.134944 powerlog-unit
+72.183745 powerlog-unit
+72.191552 umount-target
+72.234598 shutdown-target
+72.234706 final-target
+72.236050 reboot-service-finished
+72.236205 reboot-target
+72.238111 pid1-shutting-down
+72.300086 systemd-shutdown
+72.330953 systemd-shutdown
+72.331298 journal-stopped
+after_final_s=0.096592 kernel=0 other=9 vblank=0 damage_work=0
+reader_rc=0 lines=6775 last_monotonic=72.331298
+boot=b52a9e61-20fb-4ee4-ad76-511f23a959bd
+clean_stop_matches=0
+reader_rc=0 lines=4650 last_monotonic=162.601154
+temp_cleanup=ok
+Active slot: _b
+/sys/class/backlight/aw99706-backlight/bl_power: 4
+/sys/class/drm/card0-DSI-1/dpms: Off
+enabled
+watchdog=no
+h2_timers=absent
+after:
+current=b52a9e61-20fb-4ee4-ad76-511f23a959bd
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+udc=configured
+pstore_entries=0
+h2_hold=absent
+2026-12-30T09:19:28+08:00

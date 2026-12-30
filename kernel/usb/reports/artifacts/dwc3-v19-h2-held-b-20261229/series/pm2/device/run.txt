@@ -1,0 +1,37 @@
+mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 group=h2b_hwK0qq5U
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=9 error=0 role_lost=0
+2026-12-29T21:47:26,314722529+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0082bd90 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=9 error=0 role_lost=0 usage=27 udc=configured
+Running timer as unit: h2b-rollback-h2b_hwK0qq5U.timer
+Will run service as unit: h2b-rollback-h2b_hwK0qq5U.service
+active
+2026-12-29T21:47:26,322122568+08:00 rollback armed
+2026-12-29T21:47:26,327696400+08:00 BEGIN prepare 10802 9
+2026-12-29T21:47:26,338580155+08:00 END prepare 10802 9
+2026-12-29T21:47:26,343787423+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d20034 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=10802 gen=10 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:47:28,346674364+08:00 WLAN confirmed
+2026-12-29T21:47:28,348889949+08:00 BEGIN check 10802 10
+2026-12-29T21:47:28,349289691+08:00 END check 10802 10
+2026-12-29T21:47:28,349923288+08:00 TEST pm
+2026-12-29T21:47:29,352681323+08:00 AUTO 1 status=active usage=1
+2026-12-29T21:47:30,356309050+08:00 AUTO 2 status=active usage=1
+2026-12-29T21:47:31,360110997+08:00 AUTO 3 status=active usage=1
+2026-12-29T21:47:32,363327212+08:00 AUTO 4 status=active usage=1
+2026-12-29T21:47:33,369037554+08:00 AUTO 5 status=active usage=1
+2026-12-29T21:47:34,372122674+08:00 AUTO 6 status=active usage=1
+2026-12-29T21:47:35,374622843+08:00 AUTO 7 status=active usage=1
+2026-12-29T21:47:36,377794162+08:00 AUTO 8 status=active usage=1
+2026-12-29T21:47:36,378344686+08:00 DONE pm
+2026-12-29T21:47:36,381366837+08:00 BEGIN check 10802 10
+2026-12-29T21:47:36,381852673+08:00 END check 10802 10
+2026-12-29T21:47:36,387491140+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d200dc DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=10802 gen=10 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:47:36,391207671+08:00 BEGIN release 10802 10
+2026-12-29T21:47:36,419672249+08:00 END release 10802 10
+2026-12-29T21:47:36,426721922+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=10 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:37,264075328+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00036ea0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=10 error=0 role_lost=0 usage=55 udc=configured
+state=idle owner=0 gen=10 error=0 role_lost=0
+rollback disarmed
+exit=0

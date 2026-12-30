@@ -1,0 +1,156 @@
+diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
+index 3f7b96d04..54f13d3fd 100644
+--- a/drivers/usb/gadget/udc/core.c
++++ b/drivers/usb/gadget/udc/core.c
+@@ -43,6 +43,9 @@ static const struct bus_type gadget_bus_type;
+  * unbound.
+  * @h2_held: lab-only gate for connection requests
+  * @h2_reconnect: originally connected and not subsequently disconnected
++ * @h2_vbus_lock: serializes lab VBUS sampling with IRQ notifications
++ * @h2_vbus_lost: observed VBUS low since the last hold admission
++ * @h2_skip_vbus: suppress old work until a notification after drop
+  * @vbus_work: work routine to handle VBUS status change notifications.
+  * @connect_lock: protects udc->started, gadget->connect,
+  * gadget->allow_connect and gadget->deactivate. The routines
+@@ -67,6 +70,10 @@ struct usb_udc {
+ #ifdef CONFIG_USB_DWC3_H2_LAB
+ 	bool				h2_held;
+ 	bool				h2_reconnect;
++	/* Protect VBUS level and the lab flags across IRQ/task contexts. */
++	spinlock_t			h2_vbus_lock;
++	bool				h2_vbus_lost;
++	bool				h2_skip_vbus;
+ #endif
+ };
+ 
+@@ -849,6 +856,32 @@ int usb_gadget_disconnect(struct usb_gadget *gadget)
+ EXPORT_SYMBOL_GPL(usb_gadget_disconnect);
+ 
+ #ifdef CONFIG_USB_DWC3_H2_LAB
++/* A queued work item sees only the last level. Remember even a low which
++ * is followed by a high before the worker can acquire connect_lock.
++ * Only a fresh admission may discard history, never a repeated prepare.
++ */
++enum h2_vbus_op {
++	H2_VBUS_BEGIN,
++	H2_VBUS_CHECK,
++	H2_VBUS_DROP,
++};
++
++static bool usb_udc_h2_vbus(struct usb_udc *udc, enum h2_vbus_op op)
++{
++	unsigned long flags;
++	bool valid;
++
++	spin_lock_irqsave(&udc->h2_vbus_lock, flags);
++	if (op == H2_VBUS_BEGIN)
++		udc->h2_vbus_lost = false;
++	valid = udc->vbus && !udc->h2_vbus_lost;
++	/* Do not overwrite a new IRQ notification after dropping the lock. */
++	if (valid && op == H2_VBUS_DROP)
++		udc->h2_skip_vbus = true;
++	spin_unlock_irqrestore(&udc->h2_vbus_lock, flags);
++	return valid;
++}
++
+ /* Caller pins the controller and holds the gadget device lock. Keep the
+  * driver and IRQ registered; disconnect the function before checking drain.
+  */
+@@ -859,8 +892,8 @@ int usb_gadget_h2_hold(struct usb_gadget *gadget, int (*arm)(struct usb_gadget *
+ 
+ 	mutex_lock(&udc->connect_lock);
+ 	if (udc->h2_held || !udc->driver || !udc->allow_connect ||
+-	    !udc->started || !udc->vbus || !gadget->connected ||
+-	    gadget->deactivated || gadget->state != USB_STATE_CONFIGURED)
++	    !udc->started || !gadget->connected || gadget->deactivated ||
++	    gadget->state != USB_STATE_CONFIGURED || !usb_udc_h2_vbus(udc, H2_VBUS_BEGIN))
+ 		goto out;
+ 
+ 	ret = arm(gadget);
+@@ -883,17 +916,20 @@ int usb_gadget_h2_release(struct usb_gadget *gadget, bool reconnect,
+ 	int ret = -ESTALE;
+ 
+ 	mutex_lock(&udc->connect_lock);
+-	if (!udc->h2_held)
++	/* A pending high-level worker could reconnect after a stale drop. */
++	if (!udc->h2_held || !usb_udc_h2_vbus(udc, H2_VBUS_CHECK))
+ 		goto out;
+ 	if (reconnect && (!udc->h2_reconnect || !udc->driver || !udc->started ||
+-			  !udc->allow_connect || !udc->vbus || gadget->deactivated ||
+-			  gadget->connected))
++			  !udc->allow_connect || gadget->deactivated || gadget->connected))
+ 		goto out;
+ 
+ 	udc->h2_held = false;
+ 	ret = reconnect ? usb_gadget_connect_locked(gadget) : 0;
+ 	if (!ret) {
+-		ret = finish(gadget, reconnect);
++		if (!usb_udc_h2_vbus(udc, reconnect ? H2_VBUS_CHECK : H2_VBUS_DROP))
++			ret = -ESTALE;
++		else
++			ret = finish(gadget, reconnect);
+ 		if (ret && reconnect)
+ 			usb_gadget_disconnect_locked(gadget);
+ 	}
+@@ -1241,7 +1277,7 @@ EXPORT_SYMBOL_GPL(usb_gadget_set_state);
+ /* Acquire connect_lock before calling this function. */
+ static int usb_udc_connect_control_locked(struct usb_udc *udc) __must_hold(&udc->connect_lock)
+ {
+-	if (udc->vbus)
++	if (READ_ONCE(udc->vbus))
+ 		return usb_gadget_connect_locked(udc->gadget);
+ 	else
+ 		return usb_gadget_disconnect_locked(udc->gadget);
+@@ -1250,8 +1286,22 @@ static int usb_udc_connect_control_locked(struct usb_udc *udc) __must_hold(&udc-
+ static void vbus_event_work(struct work_struct *work)
+ {
+ 	struct usb_udc *udc = container_of(work, struct usb_udc, vbus_work);
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	unsigned long flags;
++	bool skip;
++#endif
+ 
+ 	mutex_lock(&udc->connect_lock);
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	/* A queued high is not a new request to start after drop. */
++	spin_lock_irqsave(&udc->h2_vbus_lock, flags);
++	skip = udc->h2_skip_vbus;
++	spin_unlock_irqrestore(&udc->h2_vbus_lock, flags);
++	if (skip) {
++		mutex_unlock(&udc->connect_lock);
++		return;
++	}
++#endif
+ 	usb_udc_connect_control_locked(udc);
+ 	mutex_unlock(&udc->connect_lock);
+ }
+@@ -1278,7 +1328,18 @@ void usb_udc_vbus_handler(struct usb_gadget *gadget, bool status)
+ 	struct usb_udc *udc = gadget->udc;
+ 
+ 	if (udc) {
+-		udc->vbus = status;
++#ifdef CONFIG_USB_DWC3_H2_LAB
++		unsigned long flags;
++
++		spin_lock_irqsave(&udc->h2_vbus_lock, flags);
++		if (!status)
++			udc->h2_vbus_lost = true;
++		WRITE_ONCE(udc->vbus, status);
++		udc->h2_skip_vbus = false;
++		spin_unlock_irqrestore(&udc->h2_vbus_lock, flags);
++#else
++		WRITE_ONCE(udc->vbus, status);
++#endif
+ 		schedule_work(&udc->vbus_work);
+ 	}
+ }
+@@ -1527,6 +1588,9 @@ int usb_add_gadget(struct usb_gadget *gadget)
+ 		goto err_put_udc;
+ 
+ 	udc->gadget = gadget;
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	spin_lock_init(&udc->h2_vbus_lock);
++#endif
+ 	gadget->udc = udc;
+ 	mutex_init(&udc->connect_lock);
+ 

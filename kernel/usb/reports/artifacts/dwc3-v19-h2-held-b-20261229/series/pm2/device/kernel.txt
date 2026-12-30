@@ -1,0 +1,19 @@
+125.238588] [  T10802] dwc3-qcom a600000.usb: request <redacted> was not queued to ep3in
+126.623893] [    T685] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+126.623907] [    T685] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#5: kworker/5:7/685
+127.648111] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+127.648186] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677
+128.672132] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+128.672211] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677
+129.695877] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+129.695897] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677
+130.725707] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+130.728957] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677
+131.841436] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+131.842946] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677
+132.897049] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+132.898262] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677
+133.951865] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+133.951880] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677
+134.975962] [    T677] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+134.975984] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677

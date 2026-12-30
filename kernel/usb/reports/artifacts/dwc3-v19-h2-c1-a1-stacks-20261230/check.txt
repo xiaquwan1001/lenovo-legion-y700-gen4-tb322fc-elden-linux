@@ -1,0 +1,26 @@
+8b9f6c17414ae803c2ef20f061d1c0668a54b14d132cf1a9b5d4f413747b2d9b  kernel/usb/scripts/hs-mux-h2-a1-check.py
+ba2319798d3e221ec871a773d70083c667c79aea121d8b214dab81d6641d0554  kernel/usb/scripts/hs-mux-h2-c1-userspace.sh
+5cf26edc578143d9dcc8fb2bb534dad18e667ce7ffab6d2749a8ac733991f521  kernel/usb/scripts/hs-mux-h2-qemu.py
+1 samples 911 symbolic 790 post-final symbolic 10 D:console_lock 183 last_us 72023251
+plymouthd samples 490 symbolic 430 post-final symbolic 14 D:console_lock 179 last_us 72023568
+plymouth samples 181 symbolic 180 post-final symbolic 0 D:console_lock 0 last_us 70377795
+PASS observer 870045d4-78c0-4398-b2c5-c7993dbe092a final_us 71947771 read back on 6e12249d-d460-4cbc-9b2e-0ee90305fa04
+PASS 12/12 userspace hashes
+disconnected-1 GS_us 5741630..132450384/124 PID1_us 95180525..132447731/37 start_post_timeout False restart False
+disconnected-2 GS_us 5556740..133012936/163 PID1_us 97965084..133010262/70 start_post_timeout True restart False
+disconnected-3 GS_us 4914963..140373687/133 PID1_us 94287184..140371128/46 start_post_timeout False restart False
+disconnected-4 GS_us 5233031..139651695/132 PID1_us 94504525..139649376/45 start_post_timeout False restart False
+nolog-1 GS_us 5329919..109191181/117 PID1_us - start_post_timeout True restart True
+nolog-2 GS_us 5464618..109288869/117 PID1_us - start_post_timeout True restart True
+ignore-serial-1 GS_us - PID1_us - start_post_timeout False restart True
+ignore-serial-2 GS_us - PID1_us - start_post_timeout False restart True
+no-gs-1 GS_us - PID1_us - start_post_timeout False restart True
+no-gs-2 GS_us - PID1_us - start_post_timeout False restart True
+nosplash-1 GS_us - PID1_us - start_post_timeout False restart True
+nosplash-2 GS_us - PID1_us - start_post_timeout False restart True
+PASS guest matrix 12/12 (includes expected stalls) dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72 initrd= 5954d97bb7becbefc0318cf60a7a5cbc94756aa60fa83793fce97ccfa45c12ac
+observe 0 2 42 continuous
+normal1 1 1421 42->43 110 168 157 75 1 -108 dwc3_gadget_giveback
+high1 2 1651 43->44 134 197 176 91 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM 870045d4-78c0-4398-b2c5-c7993dbe092a restored 6e12249d-d460-4cbc-9b2e-0ee90305fa04
+lease=free

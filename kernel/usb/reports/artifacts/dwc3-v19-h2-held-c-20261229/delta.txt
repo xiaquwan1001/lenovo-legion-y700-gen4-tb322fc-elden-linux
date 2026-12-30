@@ -1,0 +1,18 @@
+SOURCE commit=d369dafbe5e4a262f19df396cfe648a32e539383 patch_sha256=978cc0cbc56ebd243b904862f5a0cb4413733fd263fa5c416fd29c23c2d8b775
+FOLLOWUP sha256=aac8a551c937c27d036a3682af642c338222b3bb4b23ec3a11b7fc2f52b6a044
+COMPILED functions_extracted=53
+CYCLES 1000 release=500 drop=500 RS_writes=1000 disconnect=1000 pins=1000 get=2000 put=3000 failures=0
+FAULT stop-late-halt ret=-110 state=4 retries=100 RS_writes=0 PM_delta=1
+FAULT start-timeout ret=-110 state=4 retries=100 RS_writes=1 PM_delta=1
+FAULT resume-error ret=-5 state=4 retries=100 RS_writes=0 PM_delta=1
+FAULT recovery-work ret=-16 state=4 retries=100 RS_writes=0 PM_delta=1
+FAULT role-lost-at-start ret=-5 state=4 retries=100 RS_writes=1 PM_delta=1
+CONTROLS admission-low fresh-session high-only drop failures=0
+PULSE while-held ret=-116 state=4 RS_writes=0
+PULSE disconnect-callback ret=-116 state=4 RS_writes=0
+PULSE during-pullup ret=-116 state=4 RS_writes=1 final_RS=0
+PULSE pending-drop ret=-116 state=4 RS_writes=0
+HIGH deferred-before-drop state=0 RS_writes=0
+STRESS failures=0
+exit=0
+cc/clang ASan+UBSan: identical stdout and status

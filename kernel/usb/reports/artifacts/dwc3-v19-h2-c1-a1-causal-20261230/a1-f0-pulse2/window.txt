@@ -1,0 +1,212 @@
+2026-12-30T12:30:12+08:00
+device lock=1 fd=9 pid=1835342 variant=c1 plan=pulse
+PASS C1 boot cmdline original sha256=23cbf666b2bf4b63ee2ffe36ccb9c7f1e323d5639de70ec3bc40f7bc07346506
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+OOB host=eno1 target=wlan0 boot=5c8ba5cf-0a56-4ab0-ad83-3046b1ae71b7 NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=5c8ba5cf-0a56-4ab0-ad83-3046b1ae71b7
+uptime=155.72 1147.22
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=75
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+precheck free_k=154348220 sshd=2 who=1 procs=0 jobs=[]
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS reuse
+2026-12-30T12:30:16+08:00
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（42s）
+[to-fastboot] fastboot ok
+[fb-guard] OK active=b（fastboot boot 安全）
+Sending 'boot.img' (85404 KB)                      OKAY [  1.942s]
+Booting                                            OKAY [ 10.106s]
+Finished. Total time: 12.087s
+NCM SSH boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 after 31 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-h2-c1-1229+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+Running timer as unit: h2b-outer.timer
+Will run service as unit: h2b-outer.service
+active
+2026-12-30T12:30:40,706032833+08:00
+0000:00:00.0
+0000:01:00.0
+lo
+tailscale0
+usb0
+wlan0
+/sys/bus/pci/drivers/ath12k_wifi7_pci
+uts=7.4.0-rc7-h2-c1-1229+
+boot_id=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+uptime=34.30 242.29
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=75
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=38
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+state=idle owner=0 gen=0 error=0 role_lost=0
+ gpio29  : out low  func0 2mA pull down
+CONFIG_PROVE_LOCKING=y
+CONFIG_LOCKDEP=y
+CONFIG_DEBUG_ATOMIC_SLEEP=y
+CONFIG_USB_DWC3_H2_LAB=y
+ debug_locks:                             1
+Created symlink '/run/systemd/system/gpu-devfreq-tune.service' → '/dev/null'.
+devfreq_state=masked-runtime devfreq_proc=0
+gpu-devfreq-tune.service masked; unrelated runtime lockdep trigger isolated
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+PASS ram
+OOB host=eno1 target=wlan0 boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 NCM=cdc_ncm port=1-7
+2026-12-30T12:31:58,614724289+08:00 mode=observe boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 lock=1 port=1-7
+target=/tmp/h2b.LZBZCA6H
+Running as unit: run-p3242-i12732.service; invocation ID: d5afafa4a4684de59013d05733134bb8
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.157s
+             CPU time consumed: 154ms
+                   Memory peak: 4.2M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-30T12:32:04,233944517+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0002f768 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-30T12:32:04,235027491+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-30T12:32:05,950992063+08:00 NCM SSH same boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+observe 0 2 40 continuous
+PASS 1 rounds
+2026-12-30T12:32:05,989828699+08:00 mode=normal boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 lock=1 port=1-7
+target=/tmp/h2b.0A7Yg2Hf
+Running as unit: run-p3750-i4667.service; invocation ID: 3b802c2931324f3c8565dc4852ef0816
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.670s
+             CPU time consumed: 438ms
+                   Memory peak: 6.5M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+2026-12-30T12:32:10,247934577+08:00 END release 3764 1
+2026-12-30T12:32:10,264334365+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T12:32:11,022834051+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00039328 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-30T12:32:14,004352923+08:00 NCM SSH same boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal1 1 1391 40->41 107 165 154 72 1 -108 dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-30T12:32:14,043897132+08:00 mode=high boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 lock=1 port=1-7
+target=/tmp/h2b.yTV7EPbM
+Running as unit: run-p4602-i21267.service; invocation ID: a2b48f9371db4e769e8adfb86bfcddf7
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.054s
+             CPU time consumed: 431ms
+                   Memory peak: 7M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+2026-12-30T12:32:18,447313567+08:00 END release 4604 2
+2026-12-30T12:32:18,463742883+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T12:32:19,236565225+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00039c48 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=2 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-30T12:32:20,723334399+08:00 NCM SSH same boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+high1 2 1612 41->42 128 188 175 91 1 0 -
+PASS 1 rounds
+OOB host=eno1 target=wlan0 boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 NCM=cdc_ncm port=1-7
+checkpoint: review normal1 and high1; 150 s to approve one fault
+OOB host=eno1 target=wlan0 boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 NCM=cdc_ncm port=1-7
+PASS C1 boot cmdline original sha256=23cbf666b2bf4b63ee2ffe36ccb9c7f1e323d5639de70ec3bc40f7bc07346506
+boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 collector=411aac5774d4ea61ae03fa7139506741427b2026709b9c0974aab155afa2a1a6 functions=dwc3_qcom_remove dwc3_core_remove dwc3_h2_debug_exit dwc3_gadget_exit usb_del_gadget gadget_unbind_driver dwc3_gadget_stop dwc3_gadget_run_stop dwc3_h2_command pm_runtime_barrier kernel_restart kernel_restart_prepare device_shutdown syscore_shutdown machine_restart ksys_sync
+Conflicts=
+Before=
+After=system.slice
+ActiveState=active
+DefaultDependencies=no
+RuntimeMaxUSec=2min 55s
+MainPID=6396
+StandardOutput=null
+StandardError=null
+PASS trace armed
+boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 uts=7.4.0-rc7-h2-c1-1229+ sampler=0357203c22b2ce4cb4509a311cacade0ca65bd327ef713fb21997734da4efac9
+consoles=ttyGS0 tty0
+tty0                 -WU (EC  p  )    4:7
+ttyGS0               -W- (E   p  )  507:0
+[<0>] do_epoll_wait+0x5c0/0x810
+Conflicts=
+Before=
+After=system.slice
+ActiveState=active
+DefaultDependencies=no
+RuntimeMaxUSec=2min 40s
+MainPID=6469
+StandardOutput=null
+StandardError=null
+pid1_stacks=39
+PASS sampler armed
+2026-12-30T12:32:44,281678339+08:00 mode=pulse boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 lock=1 port=1-7
+target=/tmp/h2b.RFFZuwq5
+Running as unit: run-p6680-i5119.service; invocation ID: 314a1b7f0e9b45699be39ffc81186827
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.236s
+             CPU time consumed: 388ms
+                   Memory peak: 5.1M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+2026-12-30T12:32:53,905551973+08:00 SNAP final DCTL=0x00f00000 DSTS=0x00d20254 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=6682 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+ debug_locks:                             1
+state=fenced owner=6682 gen=3 error=-116 role_lost=0
+rollback still armed
+active
+exit=0
+2026-12-30T12:32:55,379605069+08:00 WLAN SSH fenced boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 USB absent
+pulse1 pulse 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 1
+2026-12-30T12:32:55,433483762+08:00 restore experiment_rc=0
+normal reboot SSH rc=0
+No new NCM boot ID within 190 s

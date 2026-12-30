@@ -1,0 +1,51 @@
+# DTB readback (fdtget/dtc) 2026-12-29T09:41:27+08:00
+# tree: /tmp/dwc3-v19-hwtest (190437dbf + v19 0001..0003 + v19 board DTS + replay dtsi)
+# build cmd: KDIR=/tmp/dwc3-v19-hwtest kernel/build/scripts/build-kernel.sh dtbs ; kbuild qcom/sm8750-lenovo-elden.dtb
+## file: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  sm8750-lenovo-elden.dtb
+
+## /mux-controller
+compatible
+#mux-control-cells
+mux-gpios
+pinctrl-names
+pinctrl-0
+phandle
+compatible = 67 70 69 6f 2d 6d 75 78 0          ("gpio-mux")
+#mux-control-cells = 0
+mux-gpios = 33 1d 0                            (<&tlmm 29 GPIO_ACTIVE_HIGH>)
+pinctrl-names = 64656661 756c7400                ("default")
+
+## /usb-hs-mux
+compatible
+mux-controls
+usb-role-switch
+compatible = 75 73 62 2d 68 73 2d 6d 75 78 0    ("usb-hs-mux")
+mux-controls = 1ff                              (phandle of /mux-controller)
+usb-role-switch =                               (device-level flag present)
+
+## /usb-hs-mux/ports
+-- port@0 reg=0
+   endpoint props=[remote-endpoint phandle ] remote=0x200 phandle=0x1ed
+-- port@1 reg=1
+   endpoint props=[remote-endpoint phandle ] remote=0x201 phandle=0x1f0
+-- port@2 reg=2
+   endpoint props=[remote-endpoint phandle ] remote=0x202 phandle=0xbe
+
+## /soc@0/usb@a600000 (usb node)
+port-select-gpios: Error at 'port-select-gpios': FDT_ERR_NOTFOUND   (v19: private prop gone)
+usb-role-switch present: 1
+dr_mode=otg
+-- port@0 reg=0
+   endpoint props=[remote-endpoint phandle ] remote=0xbe phandle=0x202
+-- port@1 reg=1
+   endpoint props=[remote-endpoint phandle ] remote=0xbf phandle=0xb9
+
+## connector HS endpoints (phandle / remote-endpoint)
+connector@0 (long edge)  port@0 endpoint: phandle=0x200, remote-endpoint=0x1ed (= /usb-hs-mux port@0 ep)
+connector@1 (short edge) port@0 endpoint: phandle=0x201, remote-endpoint=0x1f0 (= /usb-hs-mux port@1 ep)
+
+## graph closure
+connector@0 port@0 ep 0x200 <-> /usb-hs-mux port@0 ep 0x1ed   (state 0, long edge)  OK
+connector@1 port@0 ep 0x201 <-> /usb-hs-mux port@1 ep 0x1f0   (state 1, short edge) OK
+usb@a600000 port@0 ep 0x202 <-> /usb-hs-mux port@2 ep 0xbe    (upstream, never selected) OK

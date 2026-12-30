@@ -1,0 +1,13 @@
+254747526286421b70049f2e6daa5274550bf1a8846ef36b1da39d9cb1afb3f7  ram-dmesg.log
+2856 ram-dmesg.log
+warnings=45 clk=8 drm=37 vblank_timeout=37 fatal=0 ep3in=1
+[    0.349027] [    T102] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#6: kworker/u34:1/102
+[    0.831183] [    T159] pci 0000:01:00.0: [17cb:110e] type 00 class 0x028000 PCIe Endpoint
+[    1.857248] [     T83] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:1/83
+[    6.308463] [    T427] [usb-gadget] bound to a600000.usb
+[    7.431561] [    T640] ath12k-retry: started (pid 640)
+[   19.432432] [    T640] ath12k-retry: awake, starting re-probe loop
+[   19.432525] [    T640] ath12k-retry: binding unbound device (try 1)
+[   19.988236] [    T640] ath12k-retry: bind write ok (try 1)
+[   20.004608] [    T203] ath12k_wifi7_pci 0000:01:00.0: chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40210200
+[   24.992918] [    T640] ath12k-retry: phy0 up (try 2)

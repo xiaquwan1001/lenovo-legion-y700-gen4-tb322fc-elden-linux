@@ -1,0 +1,11 @@
+[    0.000000][    T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+[    0.000000][    T0] Kernel command line: console=ttyAMA0,115200 console=ttyGS0,115200 plymouth.ignore-serial-consoles console=tty0 loglevel=8 ignore_loglevel panic=-1 a1_guest
+[    7.338100][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+[    7.621608][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+[    9.431639][    T1] systemd[1]: Reached target shutdown.target - System Shutdown.
+[    9.432542][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[    9.435315][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+[    9.440135][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+[    9.639585][    T1] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[   10.284198][    T1] systemd-shutdown[1]: Rebooting.
+[   10.291687][    T1] reboot: Restarting system

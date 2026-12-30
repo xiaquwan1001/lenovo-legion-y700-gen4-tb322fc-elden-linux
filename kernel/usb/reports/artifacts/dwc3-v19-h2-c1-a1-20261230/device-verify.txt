@@ -1,0 +1,72 @@
+== C1 WLAN control: source and archived copy (one RAM boot, two replays); journal assertions on seven C1 RAM boots
+observe 0 2 37 continuous
+normal1 1 1503 37->38 119 175 164 82 1 -108 dwc3_gadget_giveback
+high1 2 1518 38->39 119 177 165 81 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 restored b52a9e61-20fb-4ee4-ad76-511f23a959bd
+observe 0 2 37 continuous
+normal1 1 1503 37->38 119 175 164 82 1 -108 dwc3_gadget_giveback
+high1 2 1518 38->39 119 177 165 81 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 restored b52a9e61-20fb-4ee4-ad76-511f23a959bd
+device/out/dwc3-h2-c1/a1-control1/window.txt: OK
+device/out/dwc3-h2-c1/a1-control1/ram.txt: OK
+device/out/dwc3-h2-c1/a1-control1/restored.txt: OK
+device/out/dwc3-h2-c1/a1-control1/reuse.txt: OK
+device/out/dwc3-h2-c1/a1-control1/observe/device/trace.txt: OK
+device/out/dwc3-h2-c1/a1-control1/normal1/device/trace.txt: OK
+device/out/dwc3-h2-c1/a1-control1/high1/device/trace.txt: OK
+device/out/dwc3-h2-c1/a1-control1/restore/screen-teardown-h2.txt: OK
+a1794435 control: Plymouth 2.652480s; final to reboot service 0.000079s; final to journal stop 0.110863s
+912a28e5 control: Plymouth 0.066345s; final to reboot service 0.000186s; final to journal stop 0.090922s
+f2b47aa5 control: Plymouth 2.444949s; final to reboot service 0.001507s; final to journal stop 0.066055s
+0e569b98 control: Plymouth 1.743516s; final to reboot service 0.000147s; final to journal stop 0.090804s
+900273cb control: Plymouth 0.062270s; final to reboot service 0.000205s; final to journal stop 0.071004s
+a912cbd1 pulse only: 485.500398 s kernel records after final; 0 later nonkernel records
+fc1c8da5 control: Plymouth 3.125529s; final to reboot service 0.001344s; final to journal stop 0.096592s
+715819e522e7b3299740d7e4d1d29a8de7c8980d0c2785a87b0c967bfc4833bb  kernel/usb/scripts/hs-mux-h2-lab.sh
+e0e8f5028fafd4e25ec07eae2ac8377b024c0cadb0e20fb55d09c2bc5218d352  kernel/usb/scripts/hs-mux-h2-c1-check.py
+c68b0c9a50bf770fdbd72e87d7a7939f81402fc340d17e10706e04f8faf1c96b  kernel/usb/scripts/hs-mux-h2-c1-test.py
+59e6175702e26297e0378a355df6c7067ff1751bec09a6ab4e86cf0ef0503108  forensic/scripts/boot-shutdown-history.sh
+66166efeb574e8a19d414745e8ea60d6125c5a61d7a2d4bb7fd0c363630dab1e  forensic/scripts/test-boot-shutdown-history.sh
+86ff11fad35bca4aad77cd31e03d6422532c4811f28b816169cb409222d2ac7e  kernel/usb/reports/artifacts/dwc3-v19-h2-c1-a1-20261230/history-final.txt
+DEV <elden> free
+
+== bash -n and shellcheck -x host; offline C1 tests, B series, real pulse replay and refusal; .txt-only sentinel replay
+test_manual_return_not_automatic (__main__.Replay.test_manual_return_not_automatic) ... ok
+test_real_fault_remains_incomplete (__main__.Replay.test_real_fault_remains_incomplete) ... ok
+test_synthetic_bad_restore (__main__.Replay.test_synthetic_bad_restore) ... ok
+test_synthetic_bad_trace (__main__.Replay.test_synthetic_bad_trace) ... ok
+test_synthetic_observe_disappeared (__main__.Replay.test_synthetic_observe_disappeared) ... ok
+test_synthetic_series_and_no_mixed_boot (__main__.Replay.test_synthetic_series_and_no_mixed_boot) ... ok
+test_synthetic_timeout_short (__main__.Replay.test_synthetic_timeout_short) ... ok
+test_synthetic_wlan_control (__main__.Replay.test_synthetic_wlan_control) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.096s
+
+OK
+PASS 60 rounds
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+observe 0 2 29 continuous
+normal1 1 1499 29->30 119 173 163 82 1 -108 dwc3_gadget_giveback
+high1 2 1493 30->31 116 172 162 81 1 0 -
+PASS 3 rounds
+pulse1 pulse a912cbd1-7462-4b9a-93f1-9f5adab10d04 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 1
+rc=1 FAIL: [Errno 2] No such file or directory: 'kernel/usb/reports/artifacts/dwc3-v19-h2-c1-20261229/run-pulse10/restored.txt'
+pulse1 pulse a912cbd1-7462-4b9a-93f1-9f5adab10d04 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 1
+
+== Shutdown collector offline
+PASS dash -n + shellcheck -s sh: boot-shutdown-history.sh
+PASS dash -n + shellcheck -s sh: test-boot-shutdown-history.sh
+Offline synthetic input only (sh test-boot-shutdown-history.sh)
+PASS boot gap, marker present/absent, exact milestones, no raw messages, missing journal
+PASS unexpected order, empty journal, missing boot list and powerlog
+PASS too few, malformed, multiline and duplicate UUIDs: rc=2, no output
+59e6175702e26297e0378a355df6c7067ff1751bec09a6ab4e86cf0ef0503108  boot-shutdown-history.sh
+66166efeb574e8a19d414745e8ea60d6125c5a61d7a2d4bb7fd0c363630dab1e  test-boot-shutdown-history.sh
+
+== Writer test (host only; no live device)
+test rc=0
+test rc=1
+PASS host-only EXIT trap: successful/failed run preserves rc, waits for window writer

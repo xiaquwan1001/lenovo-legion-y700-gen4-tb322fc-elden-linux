@@ -1,0 +1,16 @@
+2026-12-29T20:41:55,433552840+08:00 mode=observe boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.WPPoJA03
+Running as unit: run-p3294-i453.service; invocation ID: dce962c0786e4d11a155c2d27ef84a1c
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1.029s
+             CPU time consumed: 63ms
+                   Memory peak: 5.2M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-29T20:36:07,464745171+08:00 SNAP before DCTL=0x80f00000 DSTS=0x000399e0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-29T20:36:07,465082360+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-29T20:41:57,724233985+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff

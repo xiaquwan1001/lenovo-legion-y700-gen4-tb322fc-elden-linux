@@ -1,0 +1,19 @@
+2026-12-29T20:42:31,438846244+08:00 mode=pm boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.WA5xKIES
+Running as unit: run-p6488-i21446.service; invocation ID: 5abac799daad46e1aaf81c70ac8135dd
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12.096s
+             CPU time consumed: 208ms
+                   Memory peak: 7.4M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:36:53,527106456+08:00 END release 6490 4
+2026-12-29T20:36:53,533877993+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:36:54,361685017+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00036628 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=4 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:47,975118763+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm1 4 1641 63->64 131 185 191 89 1 0 -
+PASS 1 rounds

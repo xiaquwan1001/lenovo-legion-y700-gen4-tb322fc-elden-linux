@@ -1,0 +1,15 @@
+arm64 guest ELF files: 28 busybox: c295c2377ba3fca9fd64def93744b07fa11b17a64ca9f38cc5e5557d111ee502
+arm= ignore-serial image= dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72 initrd= 9fbd6451ecf65a9c9d8fafc7067ec0baf40d50568286e4adb39dacba347b709a args= console=ttyAMA0,115200 console=ttyGS0,115200 plymouth.ignore-serial-consoles console=tty0 loglevel=8 ignore_loglevel panic=-1 a1_guest
+qemu_rc= 0 (check serial; not by itself a reboot verdict)
+debugfs 1.47.2 (1-Jan-2025)
+PASS C1 probes=34 ksys_sync=entry+return probes_left=0 tracer=h2_shutdown function sync before+after probe removal
+PASS guest shutdown observer: end_us=11284658 reason=signal signal=15 invalid=0 partial=0 serial restart=yes
+arm= disconnected image= dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72 initrd= 9fbd6451ecf65a9c9d8fafc7067ec0baf40d50568286e4adb39dacba347b709a args= console=ttyAMA0,115200 console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel panic=-1 a1_guest
+qemu_timeout_s= 144 (inspect stacks; not by itself a stall verdict)
+debugfs 1.47.2 (1-Jan-2025)
+e2fsck 1.47.2 (1-Jan-2025)
+/home/xuqianhui/y700-elden/device/out/dwc3-h2-c1/trace-overlap.904OrWG2/disconnected/tmpzxarpp77/copy.ext4: 正在恢复日志
+debugfs 1.47.2 (1-Jan-2025)
+host cutoff: replayed journal on a copy, source sha256= 06c65dfe28ce4bb31bbb2c985e2dedf050552ba6d7b653ef3897a79edc1e0706
+PASS C1 probes=34 ksys_sync=entry+return probes_left=0 tracer=h2_shutdown function sync before+after probe removal
+PASS guest disconnected: host cutoff, no collector end record; last_alive_us= 141582426 GS_us= (9521227, 141982940) PID1_us= (103025298, 141980695)

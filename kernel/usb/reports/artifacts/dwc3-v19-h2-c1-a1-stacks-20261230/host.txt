@@ -1,0 +1,38 @@
+2026-12-30T09:34:15+08:00
+PASS shellcheck
+PASS native state/wchan/stack/write-fd/flags/missing-stack/minimization/identity/exclusive-create
+PASS arm64 state/wchan/stack/write-fd/flags/missing-stack/minimization/identity/exclusive-create
+PASS no observer outside critical control
+PASS boot gap, marker present/absent, exact milestones, no raw messages, missing journal
+PASS unexpected order, empty journal, missing boot list and powerlog
+PASS too few, malformed, multiline and duplicate UUIDs: rc=2, no output
+test_manual_return_not_automatic (__main__.Replay.test_manual_return_not_automatic) ... ok
+test_real_fault_remains_incomplete (__main__.Replay.test_real_fault_remains_incomplete) ... ok
+test_synthetic_bad_restore (__main__.Replay.test_synthetic_bad_restore) ... ok
+test_synthetic_bad_trace (__main__.Replay.test_synthetic_bad_trace) ... ok
+test_synthetic_observe_disappeared (__main__.Replay.test_synthetic_observe_disappeared) ... ok
+test_synthetic_series_and_no_mixed_boot (__main__.Replay.test_synthetic_series_and_no_mixed_boot) ... ok
+test_synthetic_timeout_short (__main__.Replay.test_synthetic_timeout_short) ... ok
+test_synthetic_wlan_control (__main__.Replay.test_synthetic_wlan_control) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.104s
+
+OK
+usb_gadget_h2_release_ret 60
+usb_gadget_set_state 360
+PASS 60 rounds
+20eec1196cdbfd1203b9475a1497fe537ce0560356a00978dea6341800387d07  forensic/scripts/test-shutdown-sample.sh
+2e9cbac6c41789fdc3b61499bf7bf0795b20e0e8b2610dbce824f30d2101e159  forensic/scripts/shutdown-sample.sh
+c7d82b9f980a1e9439dc7183f6003b01fc528e642680bd7faf20ae1a91374ba3  forensic/scripts/shutdown-sample.c
+59e6175702e26297e0378a355df6c7067ff1751bec09a6ab4e86cf0ef0503108  forensic/scripts/boot-shutdown-history.sh
+9f4169702e577933daf645e526d682e38f97a649297f3b2997637ef0570faaf5  kernel/usb/scripts/hs-mux-h2-lab.sh
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab  kernel/usb/scripts/hs-mux-h2-lab-device.sh
+83e8edd58f86e887b88147ad6d2df4dc10612f854647c0fcea2ec33b42ab77f8  kernel/usb/scripts/hs-mux-h2-lab-gate.sh
+e0e8f5028fafd4e25ec07eae2ac8377b024c0cadb0e20fb55d09c2bc5218d352  kernel/usb/scripts/hs-mux-h2-c1-check.py
+99922ae8b228fb184e532cc77fd950ea6d2a5ee00869f426943cfb70b90751dc  kernel/usb/scripts/hs-mux-h2-lab-check.py
+2026-12-30T09:34:37+08:00
+PASS shellcheck after /run staging + show --all
+c7d82b9f980a1e9439dc7183f6003b01fc528e642680bd7faf20ae1a91374ba3  forensic/scripts/shutdown-sample.c
+c8ee190ba80fde128f03b8796734f928bbc44a8e96b8e487a3aefbc7d3dc107f  forensic/scripts/shutdown-sample.sh
+9f4169702e577933daf645e526d682e38f97a649297f3b2997637ef0570faaf5  kernel/usb/scripts/hs-mux-h2-lab.sh

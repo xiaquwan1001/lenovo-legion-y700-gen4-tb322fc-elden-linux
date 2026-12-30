@@ -1,0 +1,17 @@
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+uptime=13.89 89.50
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=87
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=49

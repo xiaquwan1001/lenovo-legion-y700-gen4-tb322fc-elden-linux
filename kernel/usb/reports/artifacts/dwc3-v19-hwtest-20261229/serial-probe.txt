@@ -1,0 +1,14 @@
+# serial out-of-band probe on test kernel (host /dev/ttyACM0, 115200) 2026-12-29
+# cmd: bash device/scripts/serial-probe.sh 5 (raw tail filtered to test-kernel lines)
+[probe] 结束现有读者（避免分食同一条流）
+[probe] 独占 /dev/ttyACM0，抓 5s，并送一个换行触发回声 → /tmp/serial-probe-095118.log
+[probe] 20389 字节
+----- 内容（原始） -----
+[  249.733257][  T188] CPU: 1 UID: 0 PID: 188 Comm: kworker/1:4 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[  249.733260][  T188] Tainted: [W]=WARN
+[  249.733261][  T188] Hardware name: Lenovo Legion Y700 Gen4 (DT)
+[  249.733261][  T188] Workqueue: events drm_fb_helper_damage_work
+[  249.733265][  T188] pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+[  249.733267][  T188] pc : drm_crtc_wait_one_vblank+0x1b0/0x240
+[  249.733270][  T188] lr : drm_crtc_wait_one_vblank+0x1b0/0x240
+[  249.733272][  T188] sp : ffff800081ffbc20

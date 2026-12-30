@@ -1,0 +1,33 @@
+d369dafbe5e4a262f19df396cfe648a32e539383
+6b532b6b53a572afb412133ad58e095b8147c04bf0919af02429f6594cac72de  .config
+dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72  arch/arm64/boot/Image
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+12db5a73a56bcaccadef669666a807819e365d155a7c2cb05e95164cfd8c84e6  vmlinux
+# CONFIG_NETCONSOLE is not set
+CONFIG_USB_DWC3_DUAL_ROLE=y
+CONFIG_USB_DWC3_H2_LAB=y
+CONFIG_USB_DWC3_QCOM=y
+CONFIG_U_SERIAL_CONSOLE=y
+CONFIG_USB_CONFIGFS_ACM=y
+CONFIG_USB_CONFIGFS_NCM=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_CONSOLE=y
+# CONFIG_PSTORE_FTRACE is not set
+CONFIG_PSTORE_RAM=y
+# CONFIG_PSTORE_BLK is not set
+# CONFIG_DETECT_HUNG_TASK is not set
+CONFIG_PROVE_LOCKING=y
+CONFIG_LOCKDEP=y
+3154:		usb: usb@a600000 {
+3155:			compatible = "qcom,sm8750-dwc3", "qcom,snps-dwc3";
+1460:		ramoops@c2000000 {
+1463:			console-size = <0x200000>;
+3065:	dr_mode = "otg";
+3067:	usb-role-switch;
+3177:		usb-role-switch;
+fa4bda8dc9c9d7ecb11a1e761ef5e1c952be5211b8fd4748eb35f5d927250d0b  drivers/usb/dwc3/core.c
+e2b331f2fda112f25c32f7387895f5eed2e84e2cb5646390e8dd033a0fc82540  drivers/usb/dwc3/drd.c
+472b1a45324b9be8e541294d0833d229408265a9c7ae22f8b0864166ce92083b  drivers/usb/dwc3/gadget.c
+b5a70db009bff9de73035ba9d4e3dcc3bbad770a51266241ebdbfd48f3a5bd70  drivers/usb/dwc3/dwc3-qcom.c
+d95000cf8fb9164ce14211c30d915bc2050b899e03e08598280618979666318b  drivers/usb/dwc3/debugfs.c
+7b482837c4c4d587c72720af0c892da4be966089a0c0fc9fb7ccc8e6c325bc57  drivers/usb/gadget/udc/core.c

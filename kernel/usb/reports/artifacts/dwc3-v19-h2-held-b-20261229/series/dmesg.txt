@@ -1,0 +1,7 @@
+062b4a47ae602dac62093105568a854a1b0d4fb8d9e1c202cb867ed77d2cb101  before-probe.log
+2850 before-probe.log
+warnings=45 clk=8 drm=37 vblank_timeout=37 fatal=0 ep3in=0
+7f4b34ee990915add178b1500e6960133c06717fbb4b3ef69694cd7a2dae4433  ram-dmesg.log
+12520 ram-dmesg.log
+warnings=330 clk=0 drm=330 vblank_timeout=330 fatal=0 ep3in=50
+[  130.728957] [    T677] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:8/677

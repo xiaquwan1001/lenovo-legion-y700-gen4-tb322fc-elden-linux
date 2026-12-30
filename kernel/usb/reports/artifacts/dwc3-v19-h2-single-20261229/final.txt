@@ -1,0 +1,26 @@
+host_time=2026-12-29T19:31:34,275850136+08:00
+$ device/scripts/device-ctl who (tablet only)
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+
+$ device/scripts/device-lock.sh -w 3 ssh (NCM, read-only)
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+/proc/sys/kernel/random/boot_id:a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+/sys/class/udc/a600000.usb/state:configured
+/sys/class/udc/a600000.usb/current_speed:high-speed
+/sys/kernel/config/usb_gadget/g1/UDC:a600000.usb
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+port0
+port0-partner
+port1
+pstore_entries=0
+trace_instances=0
+kprobe_events_h2_=0
+h2-rescue_units=0
+
+$ device/scripts/device-lock.sh --status
+free (/tmp/elden-device-root_192_168_7_1.lock)

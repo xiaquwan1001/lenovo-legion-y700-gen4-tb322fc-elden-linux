@@ -1,0 +1,8 @@
+103.814295] [   T8309] dwc3-qcom a600000.usb: request <redacted> was not queued to ep3in
+104.288118] [    T134] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+104.288138] [    T134] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:5/134
+105.850958] [   T8309] udc a600000.usb: UDC had already started
+106.207982] [    T207] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+106.207991] [    T207] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:3/207
+107.232194] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+107.232270] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135

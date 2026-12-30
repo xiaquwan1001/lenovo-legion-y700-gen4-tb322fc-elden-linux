@@ -1,0 +1,19 @@
+2026-12-30T12:31:58,614724289+08:00 mode=observe boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 lock=1 port=1-7
+target=/tmp/h2b.LZBZCA6H
+Running as unit: run-p3242-i12732.service; invocation ID: d5afafa4a4684de59013d05733134bb8
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.157s
+             CPU time consumed: 154ms
+                   Memory peak: 4.2M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-30T12:32:04,233944517+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0002f768 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-30T12:32:04,235027491+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-30T12:32:05,950992063+08:00 NCM SSH same boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+observe 0 2 40 continuous
+PASS 1 rounds

@@ -1,0 +1,12 @@
+b2f0a6c760578ca61dd7a348c35d04e8e87d851a2fac3d813736e76ba0b5b154  kernel/usb/scripts/hs-mux-h2-c1-check.py
+ea39c0cd2b753e84eb54cd9cd14ada0441c2e4da1a1aec30d5e6138e19292ce2  kernel/usb/scripts/hs-mux-h2-c1-series.py
+3268985cddcad5d3521bb99417e48a888ecea978642f2592befa0a6e35c0df02  kernel/usb/scripts/hs-mux-h2-dd-interface.c
+4cc63e875136142d1fa2ccc9bffb5f9281608cb8006a159019ae97fa820b3c19  kernel/usb/scripts/hs-mux-h2-dd-interface.py
+746edd05943ef56e22df45209d834be5bb341795996f692851cfc15ebdf1fa42  kernel/usb/scripts/hs-mux-h2-held.c
+0395b2a4e76ea8b4060e0d4167a7c99fba9d1571c749462f42b2fd134c435fec  kernel/usb/scripts/hs-mux-h2-held.py
+e522496c6a5c7b602ce6e581c711ea23608f1e561dc37e23d6897f97b3794678  kernel/usb/scripts/hs-mux-h2-lab-check.py
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab  kernel/usb/scripts/hs-mux-h2-lab-device.sh
+83e8edd58f86e887b88147ad6d2df4dc10612f854647c0fcea2ec33b42ab77f8  kernel/usb/scripts/hs-mux-h2-lab-gate.sh
+f9104d3efee6318946be4b55c7f71d226909d841cb8e4f8b7d6f7a2bb7f37f0f  kernel/usb/scripts/hs-mux-h2-lab.sh
+01e1e5f4b422d87f436427ff53087e1b3bf8ecfcbcd34da6c8f02fcf177b19e8  kernel/usb/scripts/hs-mux-h2-series.py
+39912c639d0143e4e5986587d01e7cd3708443313b1f74a5cb76d9410acbaf28  kernel/usb/scripts/hs-mux-h2-stress.c

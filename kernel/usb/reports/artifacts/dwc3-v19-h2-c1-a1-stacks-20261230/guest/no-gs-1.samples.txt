@@ -1,0 +1,22 @@
+A1 consoles=ttyAMA0 tty0
+A1 udc_count=0
+tty0                 -WU (EC  p  )    4:1
+ttyAMA0              -W- (E  Np a)  204:64
+Before=systemd-reboot.service
+TimeoutStartUSec=1min 30s
+TimeoutStopUSec=15s
+A1 snapshot
+5159488 5162026 1 0 systemd R 0 running - - ?
+5166967 5169308 1 0 systemd R 0 running - - ?
+5173997 5175747 1 0 systemd R 0 running - - ?
+5180556 5182077 1 0 systemd R 0 running - - __lock_acquire
+A1 snapshot
+6194625 6196379 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6196925 6201276 113 1 plymouthd S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6205795 6207349 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6207928 6212624 113 1 plymouthd S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+7221552 7223219 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+7223819 7227806 113 1 plymouthd S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+7232403 7233985 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+7234565 7238576 113 1 plymouthd S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync

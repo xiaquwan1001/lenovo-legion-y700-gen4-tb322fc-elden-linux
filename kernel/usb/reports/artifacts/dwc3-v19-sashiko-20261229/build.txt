@@ -1,0 +1,43 @@
+745140bcc0e9b9f3f8967a7833a2d569c67c5283e9c85717ba9fcba3a68e9e4e  .config
+f87b48147ff7f94af4802e4690c196e08378fbe709f890645d8a499d49970313  arch/arm64/boot/Image
+d4bb10a64f1f80c79d5535d95056fcdc151e57ad955850b9c95c2067a353017c  arch/arm64/boot/Image.gz
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+592f8d73b2e7b9ce8ebe61777e77169af05fce0e0160921171b239b17b464ad8  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+b4b798d4ced2ebc49c3bceeb0e7ec337f26a64740f6919979a998103967a3ed0  arch/arm64/boot/dts/qcom/sm8750.dtsi
+0c53d264879bc4bae8028db171a6b3c85f4d4d597d8cb3755792a6e9606f5b97  arch/arm64/boot/dts/qcom/Makefile
+ffff8000812ed0e8 t fsa4480_probe
+ffff8000812edcf8 T usb_role_switch_register_group
+ffff8000812ee088 t usb_role_switch_at_endpoint
+ffff8000812ee438 t usb_hs_mux_set_role
+ffff8000812ee648 t usb_hs_mux_probe
+ffff8000815a6e48 t mux_gpio_probe
+CONFIG_LOCALVERSION="-hs-mux-s1-1229"
+CONFIG_USB_DWC3=y
+CONFIG_USB_DWC3_QCOM=y
+CONFIG_USB_GADGET=y
+CONFIG_USB_CONFIGFS_ACM=y
+CONFIG_USB_CONFIGFS_NCM=y
+CONFIG_TYPEC_MUX_FSA4480=y
+CONFIG_USB_ROLE_SWITCH=y
+CONFIG_USB_HS_MUX=y
+CONFIG_MULTIPLEXER=y
+CONFIG_MUX_GPIO=y
+kernel/drivers/usb/typec/mux/fsa4480.ko
+kernel/drivers/usb/roles/usb-hs-mux.ko
+kernel/drivers/mux/mux-gpio.ko
+1513 modules.order
+722bbbbd4b7c292bf286bc727f897b7facd241852e94cebc6460663b69c2a6e1  boot-s1.img
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  readback/dtb
+d4bb10a64f1f80c79d5535d95056fcdc151e57ad955850b9c95c2067a353017c  readback/kernel
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  readback/ramdisk
+77e5a078bc08f8abbcaf1b826992d12948f8b480393e0399819b7f5daebb0da6  modules-s1.tar.gz
+e26668073432ed312233373ec0ae895a19f78696e97384732a82edd08306fb48  s1.sha256
+1516 s1.sha256
+dt-final.log:[build] targets: dt_binding_check DT_SCHEMA_FILES=usb/usb-hs-mux.yaml
+dt-final.log:[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /tmp/dwc3-v19-sashiko/System.map（pristine 上游树，无 B5 重构）
+build-final.log:[build] targets: Image.gz modules qcom/sm8750-lenovo-elden.dtb
+build-final.log:  GZIP    arch/arm64/boot/Image.gz
+build-final.log:[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /tmp/dwc3-v19-sashiko/System.map（pristine 上游树，无 B5 重构）
+install.log:[build] targets: INSTALL_MOD_PATH=device/out/dwc3-v19-sashiko/stage modules_install
+install.log:  DEPMOD  device/out/dwc3-v19-sashiko/stage/lib/modules/7.4.0-rc7-hs-mux-s1-1229+
+install.log:[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /tmp/dwc3-v19-sashiko/System.map（pristine 上游树，无 B5 重构）

@@ -1,0 +1,9 @@
+uname_r=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=5c8ba5cf-0a56-4ab0-ad83-3046b1ae71b7
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+screen_off=1

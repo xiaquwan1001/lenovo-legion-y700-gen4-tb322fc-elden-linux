@@ -1,0 +1,4 @@
+2026-12-29T19:23:10,335872076+08:00
+a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+/sys/class/udc/a600000.usb/state:not attached
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active

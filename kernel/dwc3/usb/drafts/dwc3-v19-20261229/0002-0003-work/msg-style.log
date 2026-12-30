@@ -1,0 +1,21 @@
+# v19 msg-style log (re-run 2026-12-29 after P1-1 + P2 fixes)
+# Command: python3 kernel/upstream/scripts/msg-style-check.py kernel/dwc3/usb/drafts/dwc3-v19-20261229/
+# rc=0
+
+== kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0000-cover-letter.patch
+   subject: usb: roles: support two connectors sharing one HS data bus
+   长度: 正文 16 行(不含 1 行 trailer) / 最长行 74 列 / 3 段
+   OK
+== kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch
+   subject: dt-bindings: usb: add USB HS connector mux
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 70 列 / 2 段
+   OK
+== kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+   subject: usb: roles: look up role switches attached to a graph
+   长度: 正文 14 行(不含 2 行 trailer) / 最长行 75 列 / 3 段
+   OK
+== kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+   subject: usb: roles: add USB High Speed connector multiplexer
+   长度: 正文 10 行(不含 2 行 trailer) / 最长行 75 列 / 3 段
+   OK
+VERDICT: GREEN

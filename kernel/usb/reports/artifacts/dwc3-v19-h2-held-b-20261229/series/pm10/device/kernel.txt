@@ -1,0 +1,21 @@
+477.239939] [  T43771] dwc3-qcom a600000.usb: request <redacted> was not queued to ep3in
+478.083966] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+478.083990] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135
+479.108144] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+479.108222] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135
+480.233436] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+480.234903] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135
+481.285188] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+481.286366] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135
+482.341275] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+482.342461] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135
+483.396030] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+483.396057] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135
+484.421814] [    T135] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+484.421833] [    T135] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#3: kworker/3:6/135
+486.339903] [     T31] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+486.339914] [     T31] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#2: kworker/2:0/31
+487.364056] [     T31] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+487.364131] [     T31] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#2: kworker/2:0/31
+488.388016] [     T31] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+488.388091] [     T31] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#2: kworker/2:0/31

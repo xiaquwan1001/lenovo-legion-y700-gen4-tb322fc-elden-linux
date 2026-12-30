@@ -1,0 +1,302 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 290/290   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+     migration/0-19      [000] d.h1.   103.335893: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+     migration/0-19      [000] d.h1.   103.335895: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/227-dwc3-442     [000] D..1.   103.336830: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/227-dwc3-442     [000] D..1.   103.336830: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E217:D208) buf - size 7744 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/227-dwc3-442     [000] Dn.1.   103.336840: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R1 length 8640/16384 zsI ==> 0
+    irq/227-dwc3-442     [000] Dn.1.   103.336849: dwc3_ep_queue: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -115
+    irq/227-dwc3-442     [000] Dn.1.   103.336851: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E218:D208) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/227-dwc3-442     [000] Dn.1.   103.336855: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-7275    [002] ...1.   103.356295: tracing_mark_write: SNAP before DCTL=0x80f00000 DSTS=0x00025c18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=44 udc=configured
+          <idle>-0       [000] d.h1.   103.359789: dwc3_interrupt: (dwc3_interrupt+0x0/0x1d0)
+          <idle>-0       [000] d.h1.   103.359793: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+          <idle>-0       [000] d.h1.   103.359795: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/227-dwc3-442     [000] d....   103.359805: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xc80)
+    irq/227-dwc3-442     [000] D..1.   103.359806: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/227-dwc3-442     [000] D..1.   103.359807: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E218:D209) buf - size 7744 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/227-dwc3-442     [000] D..1.   103.359817: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R2 length 8640/16384 zsI ==> 0
+    irq/227-dwc3-442     [000] D..1.   103.359829: dwc3_ep_queue: 0x000000000a600000: ep1out: req R2 length 0/16384 zsI ==> -115
+    irq/227-dwc3-442     [000] D..1.   103.359832: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E219:D209) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/227-dwc3-442     [000] D..1.   103.359836: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-7275    [003] ...1.   103.371864: tracing_mark_write: rollback armed
+            head-7358    [000] d.h1.   103.378561: dwc3_interrupt: (dwc3_interrupt+0x0/0x1d0)
+            head-7358    [000] d.h1.   103.378565: dwc3_readl: 0x000000000a600000: offset c40c value 80000004
+            head-7358    [000] d.h1.   103.378567: dwc3_writel: 0x000000000a600000: offset c40c value 00000004
+    irq/227-dwc3-442     [000] d....   103.378581: dwc3_thread_interrupt: (dwc3_thread_interrupt+0x0/0xc80)
+    irq/227-dwc3-442     [000] D..1.   103.378582: dwc3_event: 0x000000000a600000: event (00006084): ep1out: Transfer In Progress [00000000] (SIm)
+    irq/227-dwc3-442     [000] D..1.   103.378583: dwc3_complete_trb: 0x000000000a600000: ep1out: trb - (E219:D210) buf - size 7744 ctrl 00000818 sofn 00000000 (hlcS:sC:normal)
+    irq/227-dwc3-442     [000] D..1.   103.378593: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R3 length 8640/16384 zsI ==> 0
+    irq/227-dwc3-442     [000] D..1.   103.378606: dwc3_ep_queue: 0x000000000a600000: ep1out: req R3 length 0/16384 zsI ==> -115
+    irq/227-dwc3-442     [000] D..1.   103.378609: dwc3_prepare_trb: 0x000000000a600000: ep1out: trb - (E220:D210) buf - size 16384 ctrl 00000819 sofn 00000000 (HlcS:sC:normal)
+    irq/227-dwc3-442     [000] D..1.   103.378613: dwc3_writel: 0x000000000a600000: offset c40c value 80000000
+              sh-7275    [002] ...1.   103.390320: tracing_mark_write: BEGIN prepare 7275 2
+              sh-7275    [002] d....   103.390365: dwc3_h2_command: (dwc3_h2_command+0x0/0x3b0)
+              sh-7275    [002] d..1.   103.390384: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+              sh-7275    [002] d..1.   103.390386: dwc3_readl: 0x000000000a600000: offset c70c value 00026668
+              sh-7275    [002] d..1.   103.390387: dwc3_h2_arm_ret: (usb_gadget_h2_hold+0x9c/0x110 <- dwc3_h2_arm) ret=0
+              sh-7275    [002] d....   103.390390: dwc3_gadget_pullup: (dwc3_gadget_pullup+0x0/0x198) arg2=0
+              sh-7275    [002] d..1.   103.391412: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R4 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391425: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R5 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391432: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R6 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391438: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R7 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391445: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R8 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391452: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R9 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391459: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R10 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391466: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391472: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R2 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.391479: dwc3_gadget_giveback: 0x000000000a600000: ep1out: req R3 length 0/16384 zsI ==> -108
+              sh-7275    [002] d..1.   103.393499: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R11 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393512: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R12 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393517: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R13 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393521: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R14 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393524: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R15 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393529: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R16 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393533: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R17 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393537: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R18 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393541: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R19 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393545: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R20 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393549: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R21 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393554: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R22 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393558: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R23 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393562: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R24 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393565: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R25 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.393570: dwc3_gadget_giveback: 0x000000000a600000: ep2out: req R26 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395585: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R27 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395591: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R28 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395595: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R29 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395599: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R30 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395604: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R31 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395608: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R32 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395612: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R33 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395616: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R34 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395620: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R35 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395624: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R36 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395628: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R37 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395632: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R38 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395636: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R39 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395640: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R40 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395643: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R41 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.395647: dwc3_gadget_giveback: 0x000000000a600000: ep3out: req R42 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.1.   103.396657: dwc3_gadget_giveback: 0x000000000a600000: ep3in: req R43 length 0/512 zsI ==> -108
+              sh-7275    [002] dN...   103.396660: gs_console_complete_out: (gs_console_complete_out+0x0/0xa8)
+              sh-7275    [002] d....   103.399773: dwc3_gadget_run_stop: (dwc3_gadget_run_stop+0x0/0x570) arg2=0
+              sh-7275    [002] .....   103.399782: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+              sh-7275    [002] d....   103.399783: dwc3_qcom_run_stop_notifier: (dwc3_qcom_run_stop_notifier+0x0/0x60) arg2=0
+              sh-7275    [002] .....   103.399785: dwc3_writel: 0x000000000a600000: offset c704 value 00f00000
+              sh-7275    [002] .....   103.401797: dwc3_readl: 0x000000000a600000: offset c70c value 00d202d4
+              sh-7275    [002] d..1.   103.401798: dwc3_gadget_run_stop_ret: (dwc3_gadget_soft_disconnect+0xb4/0x1b0 <- dwc3_gadget_run_stop) ret=0
+              sh-7275    [002] d..1.   103.401799: dwc3_writel: 0x000000000a600000: offset c708 value 00000000
+              sh-7275    [002] d..1.   103.401801: dwc3_gadget_ep_disable: 0x000000000a600000: ep0out: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swBp:>
+              sh-7275    [002] d..1.   103.401802: dwc3_readl: 0x000000000a600000: offset c720 value 00002aff
+              sh-7275    [002] d..1.   103.401802: dwc3_writel: 0x000000000a600000: offset c720 value 00002afe
+              sh-7275    [002] d..1.   103.401803: dwc3_gadget_ep_disable: 0x000000000a600000: ep0in: mps 64/512 streams 0 burst 1 ring 0/0 flags E:swbp:<
+              sh-7275    [002] d..1.   103.401804: dwc3_readl: 0x000000000a600000: offset c720 value 00002afe
+              sh-7275    [002] d..1.   103.401804: dwc3_writel: 0x000000000a600000: offset c720 value 00002afc
+              sh-7275    [002] .....   103.401833: usb_gadget_set_state: speed 3/6 state 0 250mA [sg:bus-powered:activated:connected] --> 0
+              sh-7275    [002] d..1.   103.401835: dwc3_gadget_pullup_ret: (usb_gadget_disconnect_locked+0x64/0x240 <- dwc3_gadget_pullup) ret=0
+              sh-7275    [002] dN.3.   103.402209: dwc3_gadget_ep_disable: 0x000000000a600000: ep1in: mps 512/1024 streams 16 burst 0 ring 130/130 flags E:swbp:<
+              sh-7275    [002] dN.3.   103.402210: dwc3_readl: 0x000000000a600000: offset c720 value 00002afc
+              sh-7275    [002] dN.3.   103.402212: dwc3_writel: 0x000000000a600000: offset c720 value 00002af4
+              sh-7275    [002] dN.2.   103.402214: dwc3_free_request: 0x000000000a600000: ep1in: req R44 length 100/100 ZsI ==> 0
+              sh-7275    [002] dN.2.   103.402215: dwc3_free_request: 0x000000000a600000: ep1in: req R45 length 104/104 ZsI ==> 0
+              sh-7275    [002] dN.2.   103.402215: dwc3_free_request: 0x000000000a600000: ep1in: req R46 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.2.   103.402216: dwc3_free_request: 0x000000000a600000: ep1in: req R47 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.2.   103.402216: dwc3_free_request: 0x000000000a600000: ep1in: req R48 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.2.   103.402217: dwc3_free_request: 0x000000000a600000: ep1in: req R49 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.2.   103.402218: dwc3_free_request: 0x000000000a600000: ep1in: req R50 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.2.   103.402218: dwc3_free_request: 0x000000000a600000: ep1in: req R51 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.2.   103.402218: dwc3_free_request: 0x000000000a600000: ep1in: req R52 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.2.   103.402219: dwc3_free_request: 0x000000000a600000: ep1in: req R53 length 0/0 zsI ==> 0
+              sh-7275    [002] dN.3.   103.402220: dwc3_gadget_ep_disable: 0x000000000a600000: ep1out: mps 512/2085 streams 16 burst 0 ring 220/210 flags E:swbp:>
+              sh-7275    [002] dN.3.   103.402221: dwc3_readl: 0x000000000a600000: offset c720 value 00002af4
+              sh-7275    [002] dN.3.   103.402221: dwc3_writel: 0x000000000a600000: offset c720 value 00002af0
+              sh-7275    [002] dN.2.   103.402222: dwc3_free_request: 0x000000000a600000: ep1out: req R3 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402223: dwc3_free_request: 0x000000000a600000: ep1out: req R2 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402224: dwc3_free_request: 0x000000000a600000: ep1out: req R1 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402224: dwc3_free_request: 0x000000000a600000: ep1out: req R10 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402225: dwc3_free_request: 0x000000000a600000: ep1out: req R9 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402225: dwc3_free_request: 0x000000000a600000: ep1out: req R8 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402226: dwc3_free_request: 0x000000000a600000: ep1out: req R7 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402226: dwc3_free_request: 0x000000000a600000: ep1out: req R6 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402227: dwc3_free_request: 0x000000000a600000: ep1out: req R5 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.2.   103.402227: dwc3_free_request: 0x000000000a600000: ep1out: req R4 length 0/16384 zsI ==> -108
+              sh-7275    [002] dN.3.   103.402228: dwc3_gadget_ep_disable: 0x000000000a600000: ep2in: mps 16/1024 streams 16 burst 0 ring 3/3 flags E:swbp:<
+              sh-7275    [002] dN.3.   103.402229: dwc3_readl: 0x000000000a600000: offset c720 value 00002af0
+              sh-7275    [002] dN.3.   103.402229: dwc3_writel: 0x000000000a600000: offset c720 value 00002ad0
+              sh-7275    [002] dN.4.   103.402232: gs_console_disconnect: (gs_console_disconnect+0x0/0xa0)
+              sh-7275    [002] dN.4.   103.402235: dwc3_ep_dequeue: 0x000000000a600000: ep3in: req R43 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.4.   103.403475: usb_ep_dequeue: ep3in: req R43 length 0/512 sgs 0/0 stream 0 zsI status -108 --> -22
+              sh-7275    [002] dN.5.   103.403476: usb_ep_dequeue_ret: (gs_console_disconnect+0x60/0xa0 <- usb_ep_dequeue) ret=-22
+              sh-7275    [002] dN.4.   103.403477: dwc3_free_request: 0x000000000a600000: ep3in: req R43 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403480: dwc3_gadget_ep_disable: 0x000000000a600000: ep2out: mps 512/2085 streams 16 burst 0 ring 34/18 flags E:swbp:>
+              sh-7275    [002] dN.3.   103.403482: dwc3_readl: 0x000000000a600000: offset c720 value 00002ad0
+              sh-7275    [002] dN.3.   103.403482: dwc3_writel: 0x000000000a600000: offset c720 value 00002ac0
+              sh-7275    [002] dN.3.   103.403483: dwc3_gadget_ep_disable: 0x000000000a600000: ep3in: mps 512/1024 streams 16 burst 0 ring 88/87 flags E:swbp:<
+              sh-7275    [002] dN.3.   103.403484: dwc3_readl: 0x000000000a600000: offset c720 value 00002ac0
+              sh-7275    [002] dN.3.   103.403484: dwc3_writel: 0x000000000a600000: offset c720 value 00002a40
+              sh-7275    [002] dN.3.   103.403486: dwc3_free_request: 0x000000000a600000: ep2out: req R26 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403487: dwc3_free_request: 0x000000000a600000: ep2out: req R25 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403488: dwc3_free_request: 0x000000000a600000: ep2out: req R24 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403489: dwc3_free_request: 0x000000000a600000: ep2out: req R23 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403489: dwc3_free_request: 0x000000000a600000: ep2out: req R22 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403490: dwc3_free_request: 0x000000000a600000: ep2out: req R21 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403491: dwc3_free_request: 0x000000000a600000: ep2out: req R20 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403492: dwc3_free_request: 0x000000000a600000: ep2out: req R19 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403492: dwc3_free_request: 0x000000000a600000: ep2out: req R18 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403493: dwc3_free_request: 0x000000000a600000: ep2out: req R17 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403493: dwc3_free_request: 0x000000000a600000: ep2out: req R16 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403494: dwc3_free_request: 0x000000000a600000: ep2out: req R15 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403495: dwc3_free_request: 0x000000000a600000: ep2out: req R14 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403495: dwc3_free_request: 0x000000000a600000: ep2out: req R13 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403496: dwc3_free_request: 0x000000000a600000: ep2out: req R12 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403497: dwc3_free_request: 0x000000000a600000: ep2out: req R11 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403498: dwc3_free_request: 0x000000000a600000: ep3in: req R54 length 13/13 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403499: dwc3_free_request: 0x000000000a600000: ep3in: req R55 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403500: dwc3_free_request: 0x000000000a600000: ep3in: req R56 length 15/15 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403501: dwc3_free_request: 0x000000000a600000: ep3in: req R57 length 15/15 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403502: dwc3_free_request: 0x000000000a600000: ep3in: req R58 length 39/39 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403503: dwc3_free_request: 0x000000000a600000: ep3in: req R59 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403503: dwc3_free_request: 0x000000000a600000: ep3in: req R60 length 1/1 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403504: dwc3_free_request: 0x000000000a600000: ep3in: req R61 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403505: dwc3_free_request: 0x000000000a600000: ep3in: req R62 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403505: dwc3_free_request: 0x000000000a600000: ep3in: req R63 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403506: dwc3_free_request: 0x000000000a600000: ep3in: req R64 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403507: dwc3_free_request: 0x000000000a600000: ep3in: req R65 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403508: dwc3_free_request: 0x000000000a600000: ep3in: req R66 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403509: dwc3_free_request: 0x000000000a600000: ep3in: req R67 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403509: dwc3_free_request: 0x000000000a600000: ep3in: req R68 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403510: dwc3_free_request: 0x000000000a600000: ep3in: req R69 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403511: dwc3_gadget_ep_disable: 0x000000000a600000: ep4in: mps 10/1024 streams 16 burst 0 ring 6/6 flags E:swbp:<
+              sh-7275    [002] dN.3.   103.403512: dwc3_readl: 0x000000000a600000: offset c720 value 00002a40
+              sh-7275    [002] dN.3.   103.403513: dwc3_writel: 0x000000000a600000: offset c720 value 00002840
+              sh-7275    [002] dN.4.   103.403514: gs_console_disconnect: (gs_console_disconnect+0x0/0xa0)
+              sh-7275    [002] dN.3.   103.403516: dwc3_gadget_ep_disable: 0x000000000a600000: ep3out: mps 512/2085 streams 16 burst 0 ring 50/34 flags E:swbp:>
+              sh-7275    [002] dN.3.   103.403517: dwc3_readl: 0x000000000a600000: offset c720 value 00002840
+              sh-7275    [002] dN.3.   103.403517: dwc3_writel: 0x000000000a600000: offset c720 value 00002800
+              sh-7275    [002] dN.3.   103.403519: dwc3_gadget_ep_disable: 0x000000000a600000: ep5in: mps 512/1024 streams 16 burst 0 ring 67/67 flags E:swbp:<
+              sh-7275    [002] dN.3.   103.403520: dwc3_readl: 0x000000000a600000: offset c720 value 00002800
+              sh-7275    [002] dN.3.   103.403520: dwc3_writel: 0x000000000a600000: offset c720 value 00002000
+              sh-7275    [002] dN.3.   103.403522: dwc3_free_request: 0x000000000a600000: ep3out: req R42 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403523: dwc3_free_request: 0x000000000a600000: ep3out: req R41 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403525: dwc3_free_request: 0x000000000a600000: ep3out: req R40 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403525: dwc3_free_request: 0x000000000a600000: ep3out: req R39 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403526: dwc3_free_request: 0x000000000a600000: ep3out: req R38 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403527: dwc3_free_request: 0x000000000a600000: ep3out: req R37 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403527: dwc3_free_request: 0x000000000a600000: ep3out: req R36 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403528: dwc3_free_request: 0x000000000a600000: ep3out: req R35 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403528: dwc3_free_request: 0x000000000a600000: ep3out: req R34 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403529: dwc3_free_request: 0x000000000a600000: ep3out: req R33 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403529: dwc3_free_request: 0x000000000a600000: ep3out: req R32 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403530: dwc3_free_request: 0x000000000a600000: ep3out: req R31 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403530: dwc3_free_request: 0x000000000a600000: ep3out: req R30 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403531: dwc3_free_request: 0x000000000a600000: ep3out: req R29 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403532: dwc3_free_request: 0x000000000a600000: ep3out: req R28 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403533: dwc3_free_request: 0x000000000a600000: ep3out: req R27 length 0/512 zsI ==> -108
+              sh-7275    [002] dN.3.   103.403533: dwc3_free_request: 0x000000000a600000: ep5in: req R70 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403534: dwc3_free_request: 0x000000000a600000: ep5in: req R71 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403535: dwc3_free_request: 0x000000000a600000: ep5in: req R72 length 13/13 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403535: dwc3_free_request: 0x000000000a600000: ep5in: req R73 length 13/13 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403536: dwc3_free_request: 0x000000000a600000: ep5in: req R74 length 1/1 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403536: dwc3_free_request: 0x000000000a600000: ep5in: req R75 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403537: dwc3_free_request: 0x000000000a600000: ep5in: req R76 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403538: dwc3_free_request: 0x000000000a600000: ep5in: req R77 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403538: dwc3_free_request: 0x000000000a600000: ep5in: req R78 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403539: dwc3_free_request: 0x000000000a600000: ep5in: req R79 length 2/2 ZsI ==> 0
+              sh-7275    [002] dN.3.   103.403540: dwc3_free_request: 0x000000000a600000: ep5in: req R80 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403540: dwc3_free_request: 0x000000000a600000: ep5in: req R81 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403541: dwc3_free_request: 0x000000000a600000: ep5in: req R82 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403541: dwc3_free_request: 0x000000000a600000: ep5in: req R83 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403542: dwc3_free_request: 0x000000000a600000: ep5in: req R84 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403542: dwc3_free_request: 0x000000000a600000: ep5in: req R85 length 0/512 zsI ==> 0
+              sh-7275    [002] dN.3.   103.403543: dwc3_gadget_ep_disable: 0x000000000a600000: ep6in: mps 10/1024 streams 16 burst 0 ring 1/1 flags E:swbp:<
+              sh-7275    [002] dN.3.   103.403545: dwc3_readl: 0x000000000a600000: offset c720 value 00002000
+              sh-7275    [002] dN.3.   103.403545: dwc3_writel: 0x000000000a600000: offset c720 value 00000000
+              sh-7275    [004] .....   103.404196: usb_gadget_disconnect: speed 3/6 state 0 0mA [sg:bus-powered:activated:disconnected] --> 0
+              sh-7275    [004] d..1.   103.404199: usb_gadget_h2_hold_ret: (dwc3_h2_command+0x110/0x3b0 <- usb_gadget_h2_hold) ret=0
+              sh-7275    [004] d....   103.404204: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x1b8)
+              sh-7275    [004] d..1.   103.404210: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-7275    [004] d..1.   103.404211: dwc3_readl: 0x000000000a600000: offset c70c value 00d202d4
+              sh-7275    [004] d..1.   103.404212: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-7275    [004] d..1.   103.404213: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-7275    [004] d..1.   103.404214: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-7275    [004] d..1.   103.404217: dwc3_h2_quiet_ret: (dwc3_h2_command+0x20c/0x3b0 <- dwc3_h2_quiet) ret=0
+              sh-7275    [004] d..1.   103.404219: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+              sh-7275    [000] ...1.   103.405409: tracing_mark_write: END prepare 7275 2
+              sh-7275    [001] ...1.   103.418807: tracing_mark_write: SNAP stopped DCTL=0x00f00000 DSTS=0x00d202d4 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=7275 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+              sh-7275    [004] ...1.   105.425907: tracing_mark_write: WLAN confirmed
+              sh-7275    [004] ...1.   105.432929: tracing_mark_write: BEGIN check 7275 3
+              sh-7275    [004] d....   105.432974: dwc3_h2_command: (dwc3_h2_command+0x0/0x3b0)
+              sh-7275    [004] d....   105.432986: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x1b8)
+              sh-7275    [004] d..1.   105.432993: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-7275    [004] d..1.   105.432994: dwc3_readl: 0x000000000a600000: offset c70c value 00d202f4
+              sh-7275    [004] d..1.   105.432995: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-7275    [004] d..1.   105.432997: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-7275    [004] d..1.   105.432998: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-7275    [004] d..1.   105.433001: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+              sh-7275    [004] d..1.   105.433002: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+              sh-7275    [004] ...1.   105.434363: tracing_mark_write: END check 7275 3
+              sh-7275    [001] ...1.   105.437191: tracing_mark_write: TEST pulse
+              sh-7275    [001] ...1.   105.444310: tracing_mark_write: BEGIN test-pulse 7275 3
+              sh-7275    [001] d....   105.444347: dwc3_h2_command: (dwc3_h2_command+0x0/0x3b0)
+              sh-7275    [001] d....   105.444357: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x1b8)
+              sh-7275    [001] d..1.   105.444362: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-7275    [001] d..1.   105.444363: dwc3_readl: 0x000000000a600000: offset c70c value 00d202f4
+              sh-7275    [001] d..1.   105.444364: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-7275    [001] d..1.   105.444365: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-7275    [001] d..1.   105.444367: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-7275    [001] d..1.   105.444368: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+              sh-7275    [001] d....   105.444371: usb_gadget_h2_notify: (usb_gadget_h2_notify+0x0/0x110) pulse=1
+              sh-7275    [001] d..1.   105.444380: usb_gadget_h2_notify_ret: (dwc3_h2_command+0x398/0x3b0 <- usb_gadget_h2_notify) ret=0
+              sh-7275    [001] d..1.   105.444381: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+     kworker/1:0-26      [001] d....   105.444591: vbus_event_work: (vbus_event_work+0x0/0xb8)
+     kworker/1:0-26      [001] .....   105.444594: usb_gadget_connect: speed 3/6 state 0 0mA [sg:bus-powered:activated:disconnected] --> -16
+     kworker/1:0-26      [001] d..1.   105.444595: vbus_event_work_ret: (process_one_work+0x274/0x820 <- vbus_event_work)
+              sh-7275    [001] ...1.   105.445702: tracing_mark_write: END test-pulse 7275 3
+              sh-7275    [001] ...1.   106.450699: tracing_mark_write: DONE pulse
+              sh-7275    [004] ...1.   106.459016: tracing_mark_write: BEGIN check 7275 3
+              sh-7275    [004] d....   106.459063: dwc3_h2_command: (dwc3_h2_command+0x0/0x3b0)
+              sh-7275    [004] d....   106.459258: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x1b8)
+              sh-7275    [004] d..1.   106.459265: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-7275    [004] d..1.   106.459266: dwc3_readl: 0x000000000a600000: offset c70c value 00d20304
+              sh-7275    [004] d..1.   106.459267: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-7275    [004] d..1.   106.459268: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-7275    [004] d..1.   106.459269: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-7275    [004] d..1.   106.459272: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+              sh-7275    [004] d..1.   106.459274: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+              sh-7275    [004] ...1.   106.460534: tracing_mark_write: END check 7275 3
+              sh-7275    [005] ...1.   106.474477: tracing_mark_write: SNAP quiet DCTL=0x00f00000 DSTS=0x00d20304 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=7275 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+              sh-7275    [003] ...1.   106.478076: tracing_mark_write: BEGIN release 7275 3
+              sh-7275    [003] d....   106.478115: dwc3_h2_command: (dwc3_h2_command+0x0/0x3b0)
+              sh-7275    [003] d....   106.478126: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x1b8)
+              sh-7275    [003] d..1.   106.478131: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-7275    [003] d..1.   106.478132: dwc3_readl: 0x000000000a600000: offset c70c value 00d20304
+              sh-7275    [003] d..1.   106.478134: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-7275    [003] d..1.   106.478135: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-7275    [003] d..1.   106.478137: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-7275    [003] d..1.   106.478139: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+              sh-7275    [003] d..1.   106.478143: usb_gadget_h2_release_ret: (dwc3_h2_command+0x2f0/0x3b0 <- usb_gadget_h2_release) ret=-116
+              sh-7275    [003] d..1.   106.478144: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=-116
+              sh-7275    [005] ...1.   106.480631: tracing_mark_write: END release 7275 3
+              sh-7275    [003] ...1.   106.483085: tracing_mark_write: BEGIN sticky-check
+              sh-7275    [003] d....   106.483121: dwc3_h2_command: (dwc3_h2_command+0x0/0x3b0)
+              sh-7275    [003] d....   106.483129: dwc3_h2_quiet: (dwc3_h2_quiet+0x0/0x1b8)
+              sh-7275    [003] d..1.   106.483133: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-7275    [003] d..1.   106.483134: dwc3_readl: 0x000000000a600000: offset c70c value 00d20304
+              sh-7275    [003] d..1.   106.483135: dwc3_readl: 0x000000000a600000: offset c708 value 00000000
+              sh-7275    [003] d..1.   106.483136: dwc3_readl: 0x000000000a600000: offset c720 value 00000000
+              sh-7275    [003] d..1.   106.483138: dwc3_readl: 0x000000000a600000: offset c40c value 00000000
+              sh-7275    [003] d..1.   106.483139: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+              sh-7275    [003] d..1.   106.483140: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=-116
+              sh-7275    [003] ...1.   106.496458: tracing_mark_write: SNAP fenced DCTL=0x00f00000 DSTS=0x00d20304 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=7275 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+              sh-7275    [005] ...1.   108.518125: tracing_mark_write: SNAP final DCTL=0x00f00000 DSTS=0x00d20324 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=7275 gen=3 error=-116 role_lost=0 usage=2 udc=not attached

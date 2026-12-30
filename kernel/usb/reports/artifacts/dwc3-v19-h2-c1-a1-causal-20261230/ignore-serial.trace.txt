@@ -1,0 +1,10 @@
+boot=7933219d-b3f4-4ae7-a477-f77d0dd4aea2 clock=mono format=1
+alive_us=6618506 invalid=0
+6.861818 H2-armed
+6.893588 H2-reboot
+6.900788 ksys_sync
+7.217654 ksys_sync
+alive_us=7642577 invalid=0
+alive_us=8674216 invalid=0
+9.581980 ksys_sync
+end_us=9914594 reason=signal signal=15 invalid=0 partial=0

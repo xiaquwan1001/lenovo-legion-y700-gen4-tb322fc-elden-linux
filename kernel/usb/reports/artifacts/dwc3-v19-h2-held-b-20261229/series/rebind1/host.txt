@@ -1,0 +1,19 @@
+2026-12-29T21:47:46,000623458+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.S3yBQCrd
+Running as unit: run-p5987-i17369.service; invocation ID: d88168fdd15841f0b1107033050aa228
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.065s
+             CPU time consumed: 216ms
+                   Memory peak: 7.3M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:46:39,709547092+08:00 END restore
+2026-12-29T21:46:39,715814678+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:46:40,550394424+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00020c30 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=3 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:47:55,037000041+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind1 3 1520 78->79 119 174 165 84 1 0 -
+PASS 1 rounds

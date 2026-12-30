@@ -1,0 +1,11 @@
+commit d369dafbe5e4a262f19df396cfe648a32e539383 + h2-held A/C (0001/0002) + lab injection 0003 + QRTR prerequisite 0004 + ath12k/WCN patches
+UTS: 7.4.0-rc7-h2-c1-1229+
+Image.gz sha256: 573f42f394e8544164f23e0998b4d8900daad9d41bb9f0b98279751ae5bf3748
+Image (uncompressed) sha256: dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72
+DTB sha256: ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924
+.config sha256: 6b532b6b53a572afb412133ad58e095b8147c04bf0919af02429f6594cac72de
+modules.order: 1513 entries; staged module manifest: 1516 entries
+config enabled: CONFIG_USB_DWC3_H2_LAB=y CONFIG_PROVE_LOCKING=y CONFIG_LOCKDEP=y CONFIG_DEBUG_ATOMIC_SLEEP=y CONFIG_ATH12K=y CONFIG_POWER_SEQUENCING_QCOM_WCN=y CONFIG_PCI_PWRCTRL_PWRSEQ=y
+W=1 logs: drivers/usb/dwc3 + udc/core.o (w1.log 184 lines), net/qrtr (w1-qrtr.log 45 lines): 0 warnings/errors
+Checkpatch 0003 and 0004 strict --no-tree --no-signoff: 0 errors / 0 warnings / 0 checks
+DTB topology: reciprocal_links=7 mux_GPIOs=1 SS_bypasses_HS_mux=yes electrical_safety=unproven

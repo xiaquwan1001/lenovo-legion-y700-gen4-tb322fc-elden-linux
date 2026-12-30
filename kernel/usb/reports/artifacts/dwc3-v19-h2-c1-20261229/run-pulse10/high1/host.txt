@@ -1,0 +1,19 @@
+2026-12-30T07:26:55,786687458+08:00 mode=high boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 lock=1 port=1-7
+target=/tmp/h2b.akrS23vJ
+Running as unit: run-p4904-i670.service; invocation ID: 67433f93578c40b7a551473eca04d395
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.924s
+             CPU time consumed: 468ms
+                   Memory peak: 8M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+2026-12-30T07:27:04,208127859+08:00 END release 4906 2
+2026-12-30T07:27:04,220415685+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T07:27:04,994003172+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00027658 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=2 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-30T07:27:06,715193796+08:00 NCM SSH same boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+high1 2 1493 30->31 116 172 162 81 1 0 -
+PASS 1 rounds

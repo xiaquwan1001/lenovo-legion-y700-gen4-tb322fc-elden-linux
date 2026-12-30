@@ -1,0 +1,131 @@
+diff --git a/Documentation/devicetree/bindings/phy/nxp,ptn3222.yaml b/Documentation/devicetree/bindings/phy/nxp,ptn3222.yaml
+index acec5bb2391d72cdd84480207aed1c90c2c1b5f9..620dc947cba77737ee4a34f377d9abdb4ba0c397 100644
+--- a/Documentation/devicetree/bindings/phy/nxp,ptn3222.yaml
++++ b/Documentation/devicetree/bindings/phy/nxp,ptn3222.yaml
+@@ -28,6 +28,19 @@ properties:
+ 
+   reset-gpios: true
+ 
++  qcom,param-override-seq-c1:
++    $ref: /schemas/types.yaml#/definitions/uint32-matrix
++    description: |
++      Electrical tuning inherited from Qualcomm boot firmware for the C1
++      USB path. Each pair contains an 8-bit value followed by the PTN3222
++      tuning register address, applied after releasing reset.
++    minItems: 1
++    maxItems: 4
++    items:
++      items:
++        - maximum: 255
++        - enum: [6, 7, 8, 10]
++
+ required:
+   - compatible
+   - reg
+diff --git a/drivers/phy/phy-nxp-ptn3222.c b/drivers/phy/phy-nxp-ptn3222.c
+index b4ed99d957e87b5e650700cdec29881767306c18..35cececdfadf0b0d5794ee6b6b5ee04aca529a3c 100644
+--- a/drivers/phy/phy-nxp-ptn3222.c
++++ b/drivers/phy/phy-nxp-ptn3222.c
+@@ -3,12 +3,13 @@
+  * Copyright (c) 2024, Linaro Limited
+  */
+ 
++#include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/phy/phy.h>
+-#include <linux/regmap.h>
++#include <linux/property.h>
+ #include <linux/regulator/consumer.h>
+ 
+ #define NUM_SUPPLIES 2
+@@ -18,11 +19,14 @@ struct ptn3222 {
+ 	struct phy *phy;
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data *supplies;
++	u32 override_sequence[8];
++	unsigned int override_sequence_count;
+ };
+ 
+ static int ptn3222_init(struct phy *phy)
+ {
+ 	struct ptn3222 *ptn3222 = phy_get_drvdata(phy);
++	unsigned int i;
+ 	int ret;
+ 
+ 	ret = regulator_bulk_enable(NUM_SUPPLIES, ptn3222->supplies);
+@@ -30,6 +34,19 @@ static int ptn3222_init(struct phy *phy)
+ 		return ret;
+ 
+ 	gpiod_set_value_cansleep(ptn3222->reset_gpio, 0);
++	if (ptn3222->override_sequence_count)
++		usleep_range(1000, 2000);
++
++	for (i = 0; i < ptn3222->override_sequence_count; i += 2) {
++		ret = i2c_smbus_write_byte_data(ptn3222->client,
++						ptn3222->override_sequence[i + 1],
++						ptn3222->override_sequence[i]);
++		if (ret) {
++			gpiod_set_value_cansleep(ptn3222->reset_gpio, 1);
++			regulator_bulk_disable(NUM_SUPPLIES, ptn3222->supplies);
++			return ret;
++		}
++	}
+ 
+ 	return 0;
+ }
+@@ -59,6 +76,41 @@ static const struct regulator_bulk_data ptn3222_supplies[NUM_SUPPLIES] = {
+ 	}
+ };
+ 
++static int ptn3222_parse_override_sequence(struct device *dev,
++					   struct ptn3222 *ptn3222)
++{
++	const char *property = "qcom,param-override-seq-c1";
++	u32 *values = ptn3222->override_sequence;
++	int count, ret, i;
++
++	if (!device_property_present(dev, property))
++		return 0;
++
++	count = device_property_count_u32(dev, property);
++	if (count < 0)
++		return dev_err_probe(dev, count,
++				     "failed to count override sequence\n");
++	if (!count || count % 2 || count > ARRAY_SIZE(ptn3222->override_sequence))
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid override sequence length %d\n", count);
++
++	ret = device_property_read_u32_array(dev, property, values, count);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to read override sequence\n");
++
++	/* Qualcomm's downstream property stores value/register pairs. */
++	for (i = 0; i < count; i += 2) {
++		u32 reg = values[i + 1];
++
++		if (values[i] > U8_MAX || (reg != 6 && reg != 7 && reg != 8 && reg != 10))
++			return dev_err_probe(dev, -EINVAL, "invalid tuning pair %d\n", i / 2);
++	}
++	ptn3222->override_sequence_count = count;
++
++	return 0;
++}
++
+ static int ptn3222_probe(struct i2c_client *client)
+ {
+ 	struct device *dev = &client->dev;
+@@ -72,6 +124,10 @@ static int ptn3222_probe(struct i2c_client *client)
+ 
+ 	ptn3222->client = client;
+ 
++	ret = ptn3222_parse_override_sequence(dev, ptn3222);
++	if (ret)
++		return ret;
++
+ 	ptn3222->reset_gpio = devm_gpiod_get_optional(dev, "reset",
+ 						      GPIOD_OUT_HIGH);
+ 	if (IS_ERR(ptn3222->reset_gpio))

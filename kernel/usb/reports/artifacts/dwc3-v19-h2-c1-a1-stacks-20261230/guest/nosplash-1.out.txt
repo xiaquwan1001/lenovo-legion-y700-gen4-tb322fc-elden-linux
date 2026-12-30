@@ -1,0 +1,2 @@
+arm= nosplash image= dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72 initrd= 5954d97bb7becbefc0318cf60a7a5cbc94756aa60fa83793fce97ccfa45c12ac args= console=ttyAMA0,115200 console=ttyGS0,115200 nosplash console=tty0 loglevel=8 ignore_loglevel panic=-1 a1_guest
+qemu_rc= 0 (check serial; not by itself a reboot verdict)

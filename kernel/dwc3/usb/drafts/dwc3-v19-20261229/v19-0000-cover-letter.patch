@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 29 Dec 2026 10:00:00 +0800
+Subject: [PATCH v19 0/3] usb: roles: support two connectors sharing one HS data bus
+
+On an SM8750 board, GPIO 29 selects which of two Type-C connectors
+uses the DWC3 D+/D- pair. The mux driver gives each connector a role
+switch but forwards only the selected connector's role to DWC3.
+
+The NCM gadget enumerated at high speed on both ports. During three
+port changes in device mode, kprobes showed no gadget reinitialization
+or DWC3 soft reset. In host mode, the same flash drive enumerated at
+SuperSpeed on port 0 and high speed on port 1.
+
+Qianhui Xu (3):
+  dt-bindings: usb: add USB HS connector mux
+  usb: roles: look up role switches attached to a graph port
+  usb: roles: add USB High Speed connector multiplexer driver
+
+ .../devicetree/bindings/usb/usb-hs-mux.yaml        | 141 ++++++++
+ MAINTAINERS                                        |   7 +
+ drivers/usb/roles/Kconfig                          |   9 +
+ drivers/usb/roles/Makefile                         |   1 +
+ drivers/usb/roles/class.c                          |  37 ++
+ drivers/usb/roles/usb-hs-mux.c                     | 371 +++++++++++++++++++++
+ 6 files changed, 566 insertions(+)
+
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+
+---
+Changes in v19:
+- Replace usb-controller with a graph port. Use the connector port's
+  reg as the mux state, as in video-mux, instead of an endpoint
+  mux-state or a separate mux-states property (Rob Herring).
+- Share one port schema and use usb-drd.yaml for usb-role-switch on
+  the mux node (Rob Herring).
+- Fall back to connection lookup if the port has no registered switch.
+- Read the controller role at probe. Abort probe if the initial mux
+  selection fails.
+- Fix rollback, cleanup and fwnode leaks, reject disabled controllers
+  and select MULTIPLEXER (Sashiko).
+- Link: https://lore.kernel.org/linux-usb/20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn/
+
+An AI coding assistant helped draft the patches and this cover letter.
+
+--
+2.53.0

@@ -1,0 +1,32 @@
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu0/stats:entries: 1260
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu0/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu0/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu0/stats:dropped events: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu1/stats:entries: 16
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu1/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu1/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu1/stats:dropped events: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu2/stats:entries: 253
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu2/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu2/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu2/stats:dropped events: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu3/stats:entries: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu3/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu3/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu3/stats:dropped events: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu4/stats:entries: 25
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu4/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu4/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu4/stats:dropped events: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu5/stats:entries: 2
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu5/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu5/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu5/stats:dropped events: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu6/stats:entries: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu6/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu6/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu6/stats:dropped events: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu7/stats:entries: 1
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu7/stats:overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu7/stats:commit overrun: 0
+/sys/kernel/tracing/instances/h2b_Cde7kYik/per_cpu/cpu7/stats:dropped events: 0

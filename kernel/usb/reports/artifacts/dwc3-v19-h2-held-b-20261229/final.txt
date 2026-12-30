@@ -1,0 +1,32 @@
+2026-12-29T22:16:33+08:00
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+8e9150d3-4bd9-4aaa-93e0-ce6e508eb046
+Active slot: _b
+configured
+high-speed
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+pstore=0 instances=0 kprobes=0 rescue=0
+lab_control=absent
+[lock] acquired（1 pid=3422016）
+put: /tmp/fixture-screen-teardown.sh sha=a62be52e4163d988e7c3a843561b16258734c87db96d953d5749a7dadbddb068 size=10524
+[lock] acquired（1 pid=3422207）
+put: /tmp/fixture-readback-restore.sh sha=ccd2fb3b30d373e1a1e9a972acc888bc2d72a16631846fada8f5e8e2ed61bfbe size=8194
+screen_teardown=OFF
+screen_teardown_file=device/out/dwc3-h2-held-b-1229/final/restore/screen-teardown-h2b.txt
+source=screen-teardown-h2b.txt
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+actual_brightness=1024
+expect=off
+mode=blank
+criterion=drm_dpms=Off|bl_power=4
+screen_off=1
+verdict=PASS
+screen_teardown=PASS
+free (/tmp/elden-device-root_192_168_7_1.lock)

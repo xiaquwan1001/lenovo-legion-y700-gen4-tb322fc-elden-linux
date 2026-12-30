@@ -1,0 +1,225 @@
+--- a/kernel/usb/scripts/hs-mux-h2-lab-device.sh
++++ b/kernel/usb/scripts/hs-mux-h2-lab-device.sh
+@@ -27,19 +27,6 @@
+ identity || exit 2
+ case $mode in
+     rollback) [ -f armed ] || exit 0; sync; systemctl reboot; exit ;;
+-    witness)
+-        [ -f armed ] && [ ! -e witnessed ] || exit 3
+-        # Invoked by a separate WLAN SSH only after host USB disappearance.
+-        route=$(ip -4 route get "${SSH_CONNECTION%% *}" | awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}')
+-        [ "$route" = wlan0 ]
+-        date -Ins; echo "$boot"
+-        status=$(read1 "$h"); echo "$status"
+-        state=$(read1 "$u/state"); echo "$state"
+-        case $status in 'state=held owner='*' error=0 role_lost=0') ;; *) exit 4 ;; esac
+-        [ "$state" = 'not attached' ]
+-        printf '%s\n' "$status" >witness.tmp
+-        mv witness.tmp witnessed
+-        exit ;;
+     observe|normal|connect|race|pm|rebind|stale) ;;
+     *) exit 2 ;;
+ esac
+@@ -79,11 +66,6 @@
+     rc=$?
+     trap - EXIT HUP INT TERM
+     set +e
+-    # kprobe_profile counts hits even when the ring buffer is stopped.
+-    # Keep the recording interval outside the whole probe-enable interval.
+-    if [ -d "$i/events/$group" ]; then
+-        echo 0 >"$i/events/$group/enable" || rc=1
+-    fi
+     echo 0 >"$i/tracing_on" || rc=1
+     grep -H -E 'entries:|overrun:|dropped events:' "$i"/per_cpu/cpu*/stats >stats.txt || rc=1
+     awk -v names="$events " 'NF && index(names," " $1 " ")' "$tr/kprobe_profile" >profile.txt
+@@ -143,8 +125,8 @@
+     probe r "${fn}_ret" "$fn" "ret=\$retval:s32"
+ done
+ grep -F "$group/" "$tr/kprobe_events" >probes.txt
+-echo 1 >"$i/tracing_on"
+ echo 1 >"$i/events/$group/enable"
++echo 1 >"$i/tracing_on"
+ snapshot() {
+     single || fail link
+     # Parse by name, not by the order in the regset.
+@@ -184,13 +166,6 @@
+ held
+ snapshot stopped 01
+ sleep 2
+-n=0
+-while [ ! -f witnessed ]; do
+-    [ "$n" -lt 80 ] || fail witness-timeout
+-    sleep 0.1; n=$((n+1))
+-done
+-[ "$(read1 witnessed)" = "$(read1 "$h")" ] || fail witness-token
+-mark 'WLAN confirmed'
+ command_h2 check "$owner" "$gen"
+ held
+ mark "TEST $mode"
+--- a/kernel/usb/scripts/hs-mux-h2-lab-gate.sh
++++ b/kernel/usb/scripts/hs-mux-h2-lab-gate.sh
+@@ -1,6 +1,7 @@
+ #!/bin/sh
+ # Gates for a single elden RAM boot. Invoked from a private directory via sh.
+ # pgrep on the target can miss exact process names.
++# shellcheck disable=SC2009
+ set -eu
+ cd "$(dirname "$0")"
+ mode=$1
+@@ -34,7 +35,7 @@
+ grep . "$p/control" "$p/runtime_status" "$p/autosuspend_delay_ms"
+ [ "$(head -1 "$p/control")" = on ] && [ "$(head -1 "$p/runtime_status")" = active ] || exit 4
+ case $mode in
+-    pre|post|reuse)
++    pre|post)
+         [ "$uts" != "$target" ]
+         [ "$(df -Pk /lib/modules | awk 'NR==2{print $4}')" -ge 1048576 ]
+         # shellcheck disable=SC2009
+--- a/kernel/usb/scripts/hs-mux-h2-lab.sh
++++ b/kernel/usb/scripts/hs-mux-h2-lab.sh
+@@ -39,7 +39,7 @@
+     newdir "$TAB"
+     put "$here/hs-mux-h2-lab-gate.sh" "$TAB" "$remote/gate.sh"
+     put "$here/hs-mux-snapshot.sh" "$TAB" "$remote/snapshot.sh"
+-    if [[ $1 = post || $1 = reuse ]]; then put "$bundle/h2.sha256" "$TAB" "$remote/h2.sha256"; fi
++    if [[ $1 = post ]]; then put "$bundle/h2.sha256" "$TAB" "$remote/h2.sha256"; fi
+     usb sh "$remote/gate.sh" "$@" | tee "$out/$1.txt"
+ }
+ iface() { ip -4 route get "$1" | awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'; }
+@@ -77,7 +77,7 @@
+         if [[ $cur != "$last" ]]; then echo "$(date -Ins) $cur"; last=$cur; fi
+         if [[ $cur = absent && $check = 0 ]]; then
+             check=1
+-            (oob sh "$remote/probe.sh" witness "$ram" || echo 'OOB failed') >"$dir/wifi.txt" 2>&1 &
++            (oob 'date -Ins; head -1 /proc/sys/kernel/random/boot_id; head -1 /sys/kernel/debug/usb/a600000.usb/h2_hold; head -1 /sys/class/udc/a600000.usb/state' || echo 'OOB failed') >"$dir/wifi.txt" 2>&1 &
+         fi
+         sleep 0.04
+     done
+@@ -88,18 +88,9 @@
+     mkdir "$dir"
+     exec > >(tee "$dir/host.txt") 2>&1
+     echo "$(date -Ins) mode=$mode boot=$ram lock=$DEVICE_LOCK_HELD port=${port##*/}"
+-    # NCM and the last SSH child may still be settling. Only retry these
+-    # read-only gates; never retry prepare, a failed test or a restore.
+-    for ((n=0;n<8;n++)); do
+-        [[ $(oob "$idcmd") = "$ram" ]] || { echo 'boot mismatch'; exit 1; }
+-        sessions=$(oob 'ss -Hnt state established sport = :22')
+-        if [[ -n $sessions && $(wc -l <<<"$sessions") = 1 && $sessions != *"${TAB#*@}:22"* &&
+-              $(iface "${TAB#*@}" 2>/dev/null || :) = "$net" &&
+-              $(readlink -f "/sys/class/net/$net/device/..") = "$port" ]]; then break; fi
+-        echo "waiting for exclusive link attempt=$n sessions=$(wc -l <<<"$sessions")"
+-        sleep 0.4
+-    done
+-    (( n < 8 )) || { echo 'link busy'; exit 1; }
++    [[ $(oob "$idcmd") = "$ram" && $(iface "${TAB#*@}") = "$net" ]]
++    sessions=$(oob 'ss -Hnt state established sport = :22')
++    [[ $(wc -l <<<"$sessions") = 1 && $sessions != *"${TAB#*@}:22"* ]]
+     newdir "$peer"
+     echo "target=$remote"
+     put "$here/hs-mux-h2-lab-device.sh" "$peer" "$remote/probe.sh"
+@@ -111,7 +102,6 @@
+     cmp "$here/hs-mux-h2-lab-device.sh" "$dir/device/probe.sh"
+     sha256sum "$here/hs-mux-h2-lab-device.sh" | cut -d' ' -f1
+     rm "$dir/device/probe.sh"
+-    if [[ -f $dir/device/witnessed ]]; then mv "$dir/device/witnessed" "$dir/device/witnessed.txt"; fi
+     tail -6 "$dir/device/run.txt"
+     [[ $rc = 0 && ! -e $dir/device/armed ]] || exit 1
+     for ((n=0;n<15;n++)); do
+@@ -151,31 +141,13 @@
+ old=$(usb "$idcmd"); [[ $old =~ ^[a-f0-9-]{36}$ ]]
+ SER=$(usb 'grep -oE "androidboot.serialno=[[:alnum:]]+" /proc/cmdline | cut -d= -f2')
+ [[ $SER =~ ^[[:alnum:]]{8}$ ]]; export SER
+-link "$old"
+-if [[ ${H2_REUSE_VERIFIED:-0} = 1 ]]; then
+-    gate reuse "$prod" "$old"
+-else
+-    gate pre "$prod" "$old"
+-fi
++link "$old"; gate pre "$prod" "$old"
+ if [[ $plan = preflight ]]; then exit 0; fi
+ list=$(timeout -k 2 8 "$FB" devices); [[ -z $list ]]
+-if [[ ${H2_REUSE_VERIFIED:-0} != 1 ]]; then
+-    DEPLOY_ANY_UTS=1 kernel/build/scripts/deploy-modules.sh --bundle "$bundle/modules-h2.tar.gz" --uts "$uts" --target "$TAB"
+-    gate post "$prod" "$old"
+-fi
++DEPLOY_ANY_UTS=1 kernel/build/scripts/deploy-modules.sh --bundle "$bundle/modules-h2.tar.gz" --uts "$uts" --target "$TAB"
++gate post "$prod" "$old"
+ [[ $(fborphans) = 0 ]]
+-date -Is
+-# A shutdown can close SSH (255) before the wrapper sees its exit status.
+-# Never resend reboot, never infer success from SSH loss. Require the same
+-# serial at the same port and run the normal slot/channel guards regardless.
+-if ! device/scripts/to-fastboot.sh; then
+-    echo 'checking for a late bootloader on the original port'
+-    for ((n=0;n<60;n++)); do
+-        if [[ -r $port/serial && $(head -1 "$port/serial") = "$SER" ]] && fbdevices "$SER"; then break; fi
+-        sleep 2
+-    done
+-fi
+-[[ $(head -1 "$port/serial") = "$SER" && $(fborphans) = 0 ]]
++date -Is; device/scripts/to-fastboot.sh
+ device/scripts/fb-boot.sh --check
+ device/scripts/fb-boot.sh "$bundle/boot-h2.img"
+ wait_new "$old"
+@@ -195,8 +167,6 @@
+ usb 'date -Ins; ls /sys/bus/pci/devices; ls /sys/class/net; readlink -f /sys/class/net/wlan0/device/driver; grep -E "pcie|wcn" /sys/kernel/debug/devices_deferred || :'
+ gate ram "$uts" "$ram"
+ link "$ram"
+-usb 'dmesg' >"$out/before-probe.log"
+-if grep -E 'WARNING:|BUG:|Oops:|Kernel panic|timed out|SError:' "$out/before-probe.log" | grep -vE 'WARNING: drivers/(clk/clk.c:.* at clk_core_(unprepare|disable)|gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank)|msm_dpu ae01000.display-controller: .*vblank wait timed out on crtc 0$'; then exit 1; fi
+ round observe ''
+ round normal 1
+ if [[ $plan = series ]]; then
+--- a/kernel/usb/scripts/hs-mux-h2-lab-check.py
++++ b/kernel/usb/scripts/hs-mux-h2-lab-check.py
+@@ -24,11 +24,7 @@
+     mode, boot = re.search(r'^mode=(\w+) boot=([a-f0-9-]{36}) ', log, re.M).groups()
+     require(re.fullmatch(mode + r'\d+', root.name), 'directory/mode')
+     require('rollback disarmed\nexit=0\n' in log and not (root / 'device/armed').exists(), 'target exit')
+-    # Only the two exact vblank signatures already present before prepare
+-    # are classified separately. Other warnings and timeouts remain fatal.
+-    for line in klog.splitlines():
+-        if re.search(r'WARNING:|BUG:|Oops|panic|timed out|SError', line):
+-            require(re.search(r'\] (?:msm_dpu ae01000\.display-controller: \[drm\] vblank wait timed out on crtc 0$|WARNING: drivers/gpu/drm/drm_vblank\.c:1329 at drm_crtc_wait_one_vblank\+0x1b0/0x240, CPU#\d+: kworker/\S+$)', line), 'kernel fault: ' + line)
++    require(not re.search(r'WARNING:|BUG:|Oops|panic|timed out|SError', klog), 'kernel fault')
+     require(f'NCM SSH same boot={boot}' in host and 'lock=1' in host, 'NCM return')
+     require(len(port) >= 3 and sum(x.endswith(' absent') for x in port) == 1, 'host disappearance')
+     nums = [re.search(r'devnum=(\d+) speed=480 carrier=1$', line)[1] for line in (port[0], port[-1])]
+@@ -64,14 +60,14 @@
+     gen = int(old) + 1
+     token = f'{owner} {gen}'
+     held = f'state=held owner={owner} gen={gen} error=0 role_lost=0'
+-    require(f'{boot}\n{held}\nnot attached\n' in wifi and read('device/witnessed.txt').strip() == held, 'independent WLAN witness')
++    require(f'{boot}\n{held}\nnot attached\n' in wifi, 'independent WLAN witness')
+     stopped, quiet = mark('SNAP stopped '), mark('SNAP quiet ')
+     drop = mode in ('stale', 'rebind')
+     op = 'drop' if drop else 'release'
+     end = mark(f'BEGIN {op} {token}')
+     done = mark(f'END {op} {token}')
+     allow = mark('BEGIN restore') if drop else end
+-    require(prep < mark('END prepare ') < stopped < mark('WLAN confirmed') < mark('TEST ' + mode) < mark('DONE ' + mode) < quiet < end < done, 'order')
++    require(prep < mark('END prepare ') < stopped < mark('TEST ' + mode) < mark('DONE ' + mode) < quiet < end < done, 'order')
+     if drop:
+         require(done < mark('SNAP dropped ') < allow, 'drop order')
+     for label in ['before', 'stopped', 'quiet', 'restart', 'final'] + (['dropped'] if drop else []):
+@@ -89,10 +85,7 @@
+     writes = [(i, int(s.split('value ')[-1], 16)) for i, (e, s) in enumerate(events) if e == 'dwc3_writel' and 'offset c704 ' in s]
+     down = [i for i, val in writes if prep < i < stopped and not val & 0xc0000000]
+     up = [i for i, val in writes if i > prep and val & 0x80000000]
+-    # Bus reset and enumeration IRQs can preserve RS in later DCTL RMWs.
+-    # No RS=1 write is permitted before authorization, even if later undone.
+-    require(len(down) == 1 and up and allow < up[0] < mark('SNAP restart '), 'early/missing RS write')
+-    require(all(val & 0x80000000 for i, val in writes if i >= up[0]), 'unexpected stop after restart')
++    require(len(down) == len(up) == 1 and allow < up[0] < mark('SNAP restart '), 'early/extra RS write')
+     require(not any(down[0] < i < allow for i, _ in writes), 'DCTL changed while stopped')
+     for i, hlt in [(down[0], 1), (up[0], 0)]:
+         sample = next(s for e, s in events[i+1:] if e == 'dwc3_readl' and 'offset c70c ' in s)
+@@ -113,7 +106,7 @@
+         i, detail = ep[0]
+         req, status = re.search(r'req (R\d+) .*status (-?\d+) -->', detail).groups()
+         require('gs_console_disconnect' in events[i+1][1] and events[i+1][0] == 'usb_ep_dequeue_ret', 'console caller')
+-        prior = ','.join(e for e, s in events[:i] if e != 'dwc3_ep_dequeue' and 'ep3in:' in s and f'req {req} ' in s) or '-'
++        prior = ','.join(e for e, s in events[:i] if 'ep3in:' in s and f'req {req} ' in s) or '-'
+     print(root.name, gen, len(lines), '->'.join(nums), counts['dwc3_interrupt'], counts['dwc3_event'], counts['dwc3_prepare_trb'], counts['dwc3_complete_trb'], len(ep), status, prior)
+     return boot, gen
+ 

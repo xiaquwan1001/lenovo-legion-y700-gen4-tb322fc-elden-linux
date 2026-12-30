@@ -1,0 +1,39 @@
+2026-12-29T19:15:37,788703463+08:00 observe lock=1 NCM=cdc_ncm port=1-7 boot=a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+OOB host_dev=eno1 target_dev=wlan0 host_key_alias=192.168.7.1 boot_match=yes
+cdc_ncm
+cdc_ncm
+cdc_acm
+cdc_acm
+cdc_acm
+cdc_acm
+target=/tmp/h2.rTtFG6n6
+Running as unit: run-p510185-i511351.service; invocation ID: 30cdc73749c2449891fd3fb868842ff6
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 824ms
+             CPU time consumed: 72ms
+                   Memory peak: 6.4M (swap: 0B)
+1e48eb860ca084bddd590c39a61a591f0260f6ada4abc98df33855c41f5492d2
+CONFIG_USB_DWC3_QCOM=y
+CONFIG_KPROBE_EVENTS=y
+CONFIG_STRICT_DEVMEM=y
+# CONFIG_FAULT_INJECTION is not set
+pin 29 (GPIO_29): device a600000.usb function gpio group gpio29
+ 00 00 00 00 0a 60 00 00 00 00 00 00 00 0f c1 00
+0a60c100-0a6f8800 : a600000.usb usb@a600000
+2026-12-29T19:15:39,511894750+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0003fb98 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=configured speed=high-speed bind=a600000.usb usage=61
+DEVTEN 0x00000e57
+DALEPENA 0x00002aff
+2026-12-29T19:15:39,512765534+08:00 observe only
+2026-12-29T19:15:40,220264545+08:00 exit=0
+2026-12-29T19:15:41,148211958+08:00 NCM SSH boot_match=yes
+/sys/class/udc/a600000.usb/state:configured
+/sys/class/udc/a600000.usb/current_speed:high-speed
+/sys/kernel/config/usb_gadget/g1/UDC:a600000.usb
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+port0
+port0-partner
+port1
+0
+0

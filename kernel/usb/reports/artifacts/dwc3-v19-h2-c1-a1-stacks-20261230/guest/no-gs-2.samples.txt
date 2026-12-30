@@ -1,0 +1,22 @@
+A1 consoles=ttyAMA0 tty0
+A1 udc_count=0
+tty0                 -WU (EC  p  )    4:1
+ttyAMA0              -W- (E  Np a)  204:64
+Before=systemd-reboot.service
+TimeoutStartUSec=1min 30s
+TimeoutStopUSec=15s
+A1 snapshot
+5225960 5229310 1 0 systemd R 0 running - - ?
+5236472 5239036 1 0 systemd R 0 running - - ?
+5245582 5248524 1 0 systemd R 0 running - - ?
+5255101 5258237 1 0 systemd R 0 running - - irqentry_exit_cond_resched,arm64_exit_to_kernel_mode_preempt,el1_interrupt,el1h_64_irq_handler,el1h_64_irq,el0_da,el0t_64_sync_handler,el0t_64_sync
+A1 snapshot
+6282220 6283838 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6284638 6289110 115 1 plymouthd S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6293526 6295052 1 0 systemd S do_epoll_wait epoll_pwait - - do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+6295594 6299796 115 1 plymouthd S 0 running - absent ?
+A1 snapshot
+7294073 7295507 1 0 systemd R 0 running - - ?
+7296260 7299715 115 1 plymouthd R 0 running - absent cur_default
+7304365 7306806 1 0 systemd R 0 running - - ?
+7307789 7314709 115 1 plymouthd S do_epoll_wait epoll_pwait - absent do_epoll_wait,do_compat_epoll_pwait.part.0,__arm64_sys_epoll_pwait,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync

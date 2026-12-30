@@ -1,0 +1,19 @@
+2026-12-29T20:38:24,931641630+08:00 mode=connect boot=3d123f7b-ac6c-402f-90ca-3df5527eb1f5 lock=1 port=1-7
+target=/tmp/h2b.5IQzhXAz
+Running as unit: run-p5360-i29466.service; invocation ID: ea5e353b8603488ea261f0ecbff1b623
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.916s
+             CPU time consumed: 173ms
+                   Memory peak: 7M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:34:16,729573245+08:00 END release 5366 2
+2026-12-29T20:34:16,735574050+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:34:17,570657717+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00035970 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=2 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:38:30,724517624+08:00 NCM SSH same boot=3d123f7b-ac6c-402f-90ca-3df5527eb1f5
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect1 2 1511 50->51 120 174 163 82 1 -108 dwc3_gadget_giveback
+PASS 1 rounds

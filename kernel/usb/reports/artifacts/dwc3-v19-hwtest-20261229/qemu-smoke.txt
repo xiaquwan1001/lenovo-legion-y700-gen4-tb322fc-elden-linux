@@ -1,0 +1,25 @@
+# QEMU full-chain smoke — device/scripts/qemu-full-chain-smoke.sh (2026-12-29)
+# command:
+#   zcat /tmp/dwc3-v19-hwtest/arch/arm64/boot/Image.gz > /tmp/v19-Image
+#   BOOT_WAIT=120 bash device/scripts/qemu-full-chain-smoke.sh --keep /tmp/v19-Image device/out/initramfs-slim.cpio.gz
+# image (uncompressed): /tmp/v19-Image sha256 b6dad7d4eb95211b9f041cd5482ea3d8c3b95dbb786e59c014e60e4e14301940
+# initrd: device/out/initramfs-slim.cpio.gz
+# serial.log: /tmp/qfc/serial.log (39 572 B)
+
+[qemu] 用时 12 s（上限 120s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)
+
+# key serial lines:
+[    0.000000][    T0] efi: EFI v2.7 by Ubuntu distribution of EDK II
+[    0.000000][    T0] Linux version 7.4.0-rc7-dwc3v19-hwtest-20261229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Tue Dec 29 09:41:17 CST 2026
+[    0.699529][    T1] Console: switching to colour frame buffer device 100x37
+[    0.921197][    T1] Run /init as init process
+
+# What QEMU (-M virt, acpi=off) CANNOT judge -> "needs the device":
+# - no qcom TLMM / GPIO29, no a600000.usb / dwc3-qcom, no pmic_glink/UCSI, no typec port0/1,
+#   no fsa4480, no board DTB in boot chain, no gpio-mux / usb-hs-mux nodes, no UDC, no role switch.
+# => criteria C1..C7 of the hwtest plan are device-only.

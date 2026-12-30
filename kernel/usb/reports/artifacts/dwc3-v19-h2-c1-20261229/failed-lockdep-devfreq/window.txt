@@ -1,0 +1,194 @@
+2026-12-30T07:13:58+08:00
+device lock=1 fd=9 pid=165490 variant=c1 plan=pulse
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+boot-h2.img: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+OOB host=eno1 target=wlan0 boot=8a7b6bd1-b199-419a-810d-b7a8c948139e NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=8a7b6bd1-b199-419a-810d-b7a8c948139e
+uptime=57.24 376.47
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=48
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+precheck free_k=154663412 sshd=2 who=1 procs=0 jobs=[]
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS reuse
+2026-12-30T07:14:02+08:00
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（36s）
+[to-fastboot] fastboot ok
+[fb-guard] OK active=b（fastboot boot 安全）
+Sending 'boot.img' (85404 KB)                      OKAY [  1.946s]
+Booting                                            OKAY [ 10.109s]
+Finished. Total time: 12.088s
+NCM SSH boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9 after 33 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-h2-c1-1229+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+Running timer as unit: h2b-outer.timer
+Will run service as unit: h2b-outer.service
+active
+2026-12-30T07:13:55,115329443+08:00
+0000:00:00.0
+0000:01:00.0
+lo
+tailscale0
+usb0
+wlan0
+/sys/bus/pci/drivers/ath12k_wifi7_pci
+uts=7.4.0-rc7-h2-c1-1229+
+boot_id=f2b47aa5-b4cb-4d94-8d67-a77210d664b9
+uptime=36.21 255.90
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=47
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=39
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+state=idle owner=0 gen=0 error=0 role_lost=0
+ gpio29  : out low  func0 2mA pull down
+CONFIG_PROVE_LOCKING=y
+CONFIG_LOCKDEP=y
+CONFIG_DEBUG_ATOMIC_SLEEP=y
+CONFIG_USB_DWC3_H2_LAB=y
+ debug_locks:                             1
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+PASS ram
+OOB host=eno1 target=wlan0 boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9 NCM=cdc_ncm port=1-7
+2026-12-30T07:15:39,531384525+08:00 mode=observe boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9 lock=1 port=1-7
+target=/tmp/h2b.e3a1TLHY
+Running as unit: run-p3104-i4497.service; invocation ID: 9bc7d578436c4b99a73cf67cd2be9abc
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1.365s
+             CPU time consumed: 154ms
+                   Memory peak: 7.8M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-30T07:13:59,138031048+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00036418 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-30T07:13:59,139134022+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-30T07:15:43,997265282+08:00 NCM SSH same boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9
+2026-12-30T07:15:44,017824746+08:00 mode=normal boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9 lock=1 port=1-7
+target=/tmp/h2b.cjMkzeKH
+Running as unit: run-p3530-i12779.service; invocation ID: 5981ac02ab174373a922764d2f63d1c4
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.866s
+             CPU time consumed: 459ms
+                   Memory peak: 7M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+2026-12-30T07:14:07,444003522+08:00 END release 3532 1
+2026-12-30T07:14:07,458664382+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T07:14:08,228167785+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00024430 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-30T07:15:52,842325600+08:00 NCM SSH same boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal1 1 1401 17->18 110 164 152 71 1 -108 dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-30T07:15:52,906002226+08:00 mode=high boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9 lock=1 port=1-7
+target=/tmp/h2b.8JRsH5ts
+Running as unit: run-p4383-i737.service; invocation ID: ffbfbc230bf74bfb9bbd88a5bbd8b271
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 22ms
+             CPU time consumed: 19ms
+                   Memory peak: 3.2M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+mode=high boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9 group=h2b_8JRsH5ts
+7.4.0-rc7-h2-c1-1229+
+FAIL lockdep-before
+2026-12-30T07:15:54,959971113+08:00 restore experiment_rc=1
+normal reboot SSH rc=0
+NCM SSH boot=2d25831c-3aaa-4e79-8552-dd6286ec1135 after 35 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=2d25831c-3aaa-4e79-8552-dd6286ec1135
+uptime=13.90 90.03
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=47
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=49
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+PASS restored
+[lock] acquired（1 pid=174820）
+put: /tmp/fixture-screen-teardown.sh sha=a62be52e4163d988e7c3a843561b16258734c87db96d953d5749a7dadbddb068 size=10524
+[lock] acquired（1 pid=174877）
+put: /tmp/fixture-readback-restore.sh sha=ccd2fb3b30d373e1a1e9a972acc888bc2d72a16631846fada8f5e8e2ed61bfbe size=8194
+screen_teardown=OFF
+screen_teardown_file=/home/xuqianhui/y700-elden/device/out/dwc3-h2-c1/run-pulse6/restore/screen-teardown-h2.txt
+source=screen-teardown-h2.txt
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+actual_brightness=1024
+expect=off
+mode=blank
+criterion=drm_dpms=Off|bl_power=4
+screen_off=1
+verdict=PASS
+screen_teardown=PASS
+2026-12-30T07:16:34+08:00
+PASS restored production _b experiment_rc=1

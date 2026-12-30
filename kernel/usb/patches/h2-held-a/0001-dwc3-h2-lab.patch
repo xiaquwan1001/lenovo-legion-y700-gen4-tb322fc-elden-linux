@@ -1,0 +1,938 @@
+diff --git a/drivers/usb/dwc3/Kconfig b/drivers/usb/dwc3/Kconfig
+index c86c1ac29..7dc70818b 100644
+--- a/drivers/usb/dwc3/Kconfig
++++ b/drivers/usb/dwc3/Kconfig
+@@ -51,6 +51,15 @@ config USB_DWC3_DUAL_ROLE
+ 
+ endchoice
+ 
++config USB_DWC3_H2_LAB
++	bool "DWC3 single-device halt/hold experiment (DANGEROUS)"
++	depends on USB_DWC3=y && USB_DWC3_DUAL_ROLE && DEBUG_FS && PM
++	help
++	  Local test only. Allow a privileged operator to pin an active
++	  device controller, disconnect its gadget and block restarts.
++	  An inconclusive stop may require rebooting using another link.
++	  No route selection or electrical isolation. Say N in production.
++
+ comment "Platform Glue Driver Support"
+ 
+ config USB_DWC3_OMAP
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 46d793d20..9cbe5a54e 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -200,6 +200,10 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 	int i;
+ 
+ 	mutex_lock(&dwc->mutex);
++	if (dwc3_h2_blocked(dwc)) {
++		mutex_unlock(&dwc->mutex);
++		return;
++	}
+ 	spin_lock_irqsave(&dwc->lock, flags);
+ 	desired_dr_role = dwc->desired_dr_role;
+ 	requested_role = dwc->requested_role;
+@@ -321,15 +325,23 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 	mutex_unlock(&dwc->mutex);
+ }
+ 
+-static void __dwc3_queue_mode(struct dwc3 *dwc, u32 mode, enum usb_role role,
+-			      bool notify_glue)
++static int __dwc3_queue_mode(struct dwc3 *dwc, u32 mode, enum usb_role role,
++			     bool notify_glue)
+ {
+ 	unsigned long flags;
+ 
+ 	if (dwc->dr_mode != USB_DR_MODE_OTG)
+-		return;
++		return 0;
+ 
+ 	spin_lock_irqsave(&dwc->lock, flags);
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	if (dwc3_h2_blocked(dwc)) {
++		/* Don't replay an outdated role, or allow the old session back. */
++		WRITE_ONCE(dwc->h2_role_lost, true);
++		spin_unlock_irqrestore(&dwc->lock, flags);
++		return -EBUSY;
++	}
++#endif
+ 	dwc->desired_dr_role = mode;
+ 	if (notify_glue) {
+ 		dwc->requested_role = role;
+@@ -338,16 +350,17 @@ static void __dwc3_queue_mode(struct dwc3 *dwc, u32 mode, enum usb_role role,
+ 	spin_unlock_irqrestore(&dwc->lock, flags);
+ 
+ 	queue_work(system_freezable_wq, &dwc->drd_work);
++	return 0;
+ }
+ 
+-void dwc3_set_mode(struct dwc3 *dwc, u32 mode)
++int dwc3_set_mode(struct dwc3 *dwc, u32 mode)
+ {
+-	__dwc3_queue_mode(dwc, mode, USB_ROLE_NONE, false);
++	return __dwc3_queue_mode(dwc, mode, USB_ROLE_NONE, false);
+ }
+ 
+-void dwc3_set_role(struct dwc3 *dwc, u32 mode, enum usb_role role)
++int dwc3_set_role(struct dwc3 *dwc, u32 mode, enum usb_role role)
+ {
+-	__dwc3_queue_mode(dwc, mode, role, true);
++	return __dwc3_queue_mode(dwc, mode, role, true);
+ }
+ 
+ u32 dwc3_core_fifo_space(struct dwc3_ep *dep, u8 type)
+@@ -2471,6 +2484,10 @@ int dwc3_core_probe(const struct dwc3_probe_data *data)
+ 			goto err_exit_debugfs;
+ 	}
+ 
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	if (!data->skip_core_init_mode && dwc->role_sw)
++		dwc3_h2_debug_init(dwc);
++#endif
+ 	pm_runtime_put(dev);
+ 
+ 	dma_set_max_seg_size(dev, UINT_MAX);
+@@ -2549,6 +2566,9 @@ void dwc3_core_remove(struct dwc3 *dwc)
+ {
+ 	pm_runtime_get_sync(dwc->dev);
+ 
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	dwc3_h2_debug_exit(dwc);
++#endif
+ 	dwc3_core_exit_mode(dwc);
+ 	dwc3_debugfs_exit(dwc);
+ 
+@@ -2616,6 +2636,9 @@ static int dwc3_suspend_common(struct dwc3 *dwc, pm_message_t msg)
+ 	int i;
+ 	int ret;
+ 
++	if (dwc3_h2_blocked(dwc))
++		return -EBUSY;
++
+ 	if (!pm_runtime_suspended(dwc->dev) && !PMSG_IS_AUTO(msg)) {
+ 		dwc->susphy_state = (dwc3_readl(dwc, DWC3_GUSB2PHYCFG(0)) &
+ 				    DWC3_GUSB2PHYCFG_SUSPHY) ||
+@@ -2699,6 +2722,8 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
+ 
+ 	switch (dwc->current_dr_role) {
+ 	case DWC3_GCTL_PRTCAP_DEVICE:
++		if (dwc3_h2_blocked(dwc))
++			return -EBUSY;
+ 		ret = dwc3_core_init_for_resume(dwc);
+ 		if (ret)
+ 			return ret;
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index d552d86d4..c0bea0add 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -1012,6 +1012,14 @@ struct dwc3_glue_ops {
+ 	int	(*post_phy_registration)(struct dwc3 *dwc);
+ };
+ 
++enum dwc3_h2_state {
++	DWC3_H2_IDLE,
++	DWC3_H2_PREPARING,
++	DWC3_H2_HELD,
++	DWC3_H2_RELEASING,
++	DWC3_H2_FENCED,
++};
++
+ /**
+  * struct dwc3 - representation of our controller
+  * @drd_work: workqueue used for role swapping
+@@ -1026,6 +1034,13 @@ struct dwc3_glue_ops {
+  * @lock: for synchronizing
+  * @mutex: for mode switching
+  * @connect_mutex: for the pull-up and err_recovery_work
++ * @h2_state: single-port lab transaction phase
++ * @h2_generation: allocated once per admitted experiment
++ * @h2_owner: caller cookie, not an authorization mechanism
++ * @h2_starter: only this task may restart during release
++ * @h2_file: lab control file, removed before mode teardown
++ * @h2_role_lost: a role change invalidated the original session
++ * @h2_error: sticky transaction error
+  * @dev: pointer to our struct device
+  * @sysdev: pointer to the DMA-capable device
+  * @xhci: pointer to our xHCI child
+@@ -1226,6 +1241,16 @@ struct dwc3 {
+ 
+ 	/* serializes pull-up run/stop vs error recovery */
+ 	struct mutex		connect_mutex;
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	/* Commands serialize on mutex. Publish the fence under lock. */
++	enum dwc3_h2_state	h2_state;
++	u64			h2_generation;
++	u64			h2_owner;
++	struct task_struct	*h2_starter;
++	struct dentry		*h2_file;
++	bool			h2_role_lost;
++	int			h2_error;
++#endif
+ 
+ 	struct device		*dev;
+ 	struct device		*sysdev;
+@@ -1629,8 +1654,32 @@ struct dwc3_gadget_ep_cmd_params {
+ 
+ /* prototypes */
+ void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy);
+-void dwc3_set_mode(struct dwc3 *dwc, u32 mode);
+-void dwc3_set_role(struct dwc3 *dwc, u32 mode, enum usb_role role);
++static inline bool dwc3_h2_blocked(struct dwc3 *dwc)
++{
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	return READ_ONCE(dwc->h2_state) != DWC3_H2_IDLE;
++#else
++	return false;
++#endif
++}
++
++static inline bool dwc3_h2_no_start(struct dwc3 *dwc)
++{
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	return dwc3_h2_blocked(dwc) &&
++	       (!in_task() || READ_ONCE(dwc->h2_starter) != current);
++#else
++	return false;
++#endif
++}
++
++#ifdef CONFIG_USB_DWC3_H2_LAB
++int dwc3_h2_command(struct dwc3 *dwc, const char *cmd, u64 owner, u64 gen);
++void dwc3_h2_debug_init(struct dwc3 *dwc);
++void dwc3_h2_debug_exit(struct dwc3 *dwc);
++#endif
++int dwc3_set_mode(struct dwc3 *dwc, u32 mode);
++int dwc3_set_role(struct dwc3 *dwc, u32 mode, enum usb_role role);
+ u32 dwc3_core_fifo_space(struct dwc3_ep *dep, u8 type);
+ 
+ #define DWC3_IP_IS(_ip)							\
+diff --git a/drivers/usb/dwc3/debugfs.c b/drivers/usb/dwc3/debugfs.c
+index 01ebd7319..a467248b9 100644
+--- a/drivers/usb/dwc3/debugfs.c
++++ b/drivers/usb/dwc3/debugfs.c
+@@ -449,7 +449,8 @@ static ssize_t dwc3_mode_write(struct file *file,
+ 	if (!strncmp(buf, "otg", 3))
+ 		mode = DWC3_GCTL_PRTCAP_OTG;
+ 
+-	dwc3_set_mode(dwc, mode);
++	if (dwc3_set_mode(dwc, mode))
++		return -EBUSY;
+ 
+ 	return count;
+ }
+@@ -995,6 +996,81 @@ void dwc3_debugfs_remove_endpoint_dir(struct dwc3_ep *dep)
+ 	debugfs_lookup_and_remove(dep->name, dep->dwc->debug_root);
+ }
+ 
++#ifdef CONFIG_USB_DWC3_H2_LAB
++static int dwc3_h2_show(struct seq_file *s, void *unused)
++{
++	static const char * const states[] = {
++		"idle", "preparing", "held", "releasing", "fenced",
++	};
++	struct dwc3 *dwc = s->private;
++
++	mutex_lock(&dwc->mutex);
++	seq_printf(s, "state=%s owner=%llu gen=%llu error=%d role_lost=%d\n",
++		   states[dwc->h2_state], dwc->h2_owner, dwc->h2_generation,
++		   dwc->h2_error, READ_ONCE(dwc->h2_role_lost));
++	mutex_unlock(&dwc->mutex);
++	return 0;
++}
++
++static int dwc3_h2_open(struct inode *inode, struct file *file)
++{
++	return single_open(file, dwc3_h2_show, inode->i_private);
++}
++
++static ssize_t dwc3_h2_write(struct file *file, const char __user *ubuf,
++			     size_t count, loff_t *ppos)
++{
++	struct seq_file *s = file->private_data;
++	struct dwc3 *dwc = s->private;
++	char buf[64], *cmd, *arg, *rest;
++	u64 owner, gen;
++	int ret;
++
++	if (!count || count >= sizeof(buf))
++		return -EINVAL;
++	if (copy_from_user(buf, ubuf, count))
++		return -EFAULT;
++	if (memchr(buf, 0, count))
++		return -EINVAL;
++	buf[count] = 0;
++	rest = strim(buf);
++	cmd = strsep(&rest, " ");
++	arg = strsep(&rest, " ");
++	if (!arg || !rest || kstrtou64(arg, 10, &owner) || kstrtou64(rest, 10, &gen))
++		return -EINVAL;
++	/* Removal and system sleep take this lock; never wait in debugfs. */
++	if (!device_trylock(dwc->dev))
++		return -EBUSY;
++	ret = dwc3_h2_command(dwc, cmd, owner, gen);
++	device_unlock(dwc->dev);
++	return ret ? ret : (ssize_t)count;
++}
++
++static const struct file_operations dwc3_h2_fops = {
++	.owner = THIS_MODULE,
++	.open = dwc3_h2_open,
++	.read = seq_read,
++	.write = dwc3_h2_write,
++	.llseek = seq_lseek,
++	.release = single_release,
++};
++
++void dwc3_h2_debug_init(struct dwc3 *dwc)
++{
++	if (!IS_ERR_OR_NULL(dwc->debug_root))
++		dwc->h2_file = debugfs_create_file("h2_hold", 0600, dwc->debug_root,
++						   dwc, &dwc3_h2_fops);
++}
++
++void dwc3_h2_debug_exit(struct dwc3 *dwc)
++{
++	/* Drain control operations before tearing down the gadget. */
++	debugfs_remove(dwc->h2_file);
++	if (dwc3_h2_blocked(dwc))
++		pm_runtime_put_noidle(dwc->dev);
++}
++#endif
++
+ void dwc3_debugfs_init(struct dwc3 *dwc)
+ {
+ 	struct dentry		*root;
+diff --git a/drivers/usb/dwc3/drd.c b/drivers/usb/dwc3/drd.c
+index 55036466e..d00dc075d 100644
+--- a/drivers/usb/dwc3/drd.c
++++ b/drivers/usb/dwc3/drd.c
+@@ -467,8 +467,7 @@ static int dwc3_usb_role_switch_set(struct usb_role_switch *sw,
+ 		break;
+ 	}
+ 
+-	dwc3_set_role(dwc, mode, role);
+-	return 0;
++	return dwc3_set_role(dwc, mode, role);
+ }
+ 
+ static enum usb_role dwc3_usb_role_switch_get(struct usb_role_switch *sw)
+diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
+index cf5a47b71..f0fda9820 100644
+--- a/drivers/usb/dwc3/ep0.c
++++ b/drivers/usb/dwc3/ep0.c
+@@ -205,6 +205,10 @@ int dwc3_gadget_ep0_queue(struct usb_ep *ep, struct usb_request *request,
+ 		goto out;
+ 	}
+ 
++	if (dwc3_h2_no_start(dwc)) {
++		ret = -ESHUTDOWN;
++		goto out;
++	}
+ 	if (!dep->endpoint.desc || !dwc->pullups_connected || !dwc->connected) {
+ 		dev_err(dwc->dev, "%s: can't queue to disabled endpoint\n",
+ 				dep->name);
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index 9164698ff..faf3778dc 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -1174,7 +1174,7 @@ static int dwc3_gadget_ep_enable(struct usb_ep *ep,
+ 		return 0;
+ 
+ 	spin_lock_irqsave(&dwc->lock, flags);
+-	if (dwc->err_state != DWC3_ERR_NONE) {
++	if (dwc3_h2_no_start(dwc) || dwc->err_state != DWC3_ERR_NONE) {
+ 		spin_unlock_irqrestore(&dwc->lock, flags);
+ 		return -ESHUTDOWN;
+ 	}
+@@ -2095,7 +2095,7 @@ static int dwc3_gadget_ep_queue(struct usb_ep *ep, struct usb_request *request,
+ 	int				ret;
+ 
+ 	spin_lock_irqsave(&dwc->lock, flags);
+-	if (dwc->err_state != DWC3_ERR_NONE) {
++	if (dwc3_h2_no_start(dwc) || dwc->err_state != DWC3_ERR_NONE) {
+ 		spin_unlock_irqrestore(&dwc->lock, flags);
+ 		return -ESHUTDOWN;
+ 	}
+@@ -2681,8 +2681,10 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on)
+ 	u32			timeout = 2000;
+ 	u32			saved_config = 0;
+ 
++	if (is_on && dwc3_h2_no_start(dwc))
++		return -EBUSY;
+ 	if (pm_runtime_suspended(dwc->dev))
+-		return 0;
++		return dwc3_h2_blocked(dwc) ? -EHOSTDOWN : 0;
+ 
+ 	/*
+ 	 * When operating in USB 2.0 speeds (HS/FS), ensure that
+@@ -2723,7 +2725,8 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on)
+ 		reg |= DWC3_DCTL_RUN_STOP;
+ 
+ 		__dwc3_gadget_set_speed(dwc);
+-		dwc->pullups_connected = true;
++		if (!dwc3_h2_blocked(dwc))
++			dwc->pullups_connected = true;
+ 	} else {
+ 		reg &= ~DWC3_DCTL_RUN_STOP;
+ 
+@@ -2731,7 +2734,28 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on)
+ 	}
+ 
+ 	dwc3_pre_run_stop(dwc, is_on);
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	if (is_on && dwc3_h2_blocked(dwc)) {
++		unsigned long flags;
++
++		/* Order the restart write against a concurrent role request. */
++		spin_lock_irqsave(&dwc->lock, flags);
++		if (dwc->h2_role_lost || dwc->err_state != DWC3_ERR_NONE) {
++			spin_unlock_irqrestore(&dwc->lock, flags);
++			if (saved_config) {
++				reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(0));
++				dwc3_writel(dwc, DWC3_GUSB2PHYCFG(0), reg | saved_config);
++			}
++			return -ESTALE;
++		}
++		dwc3_gadget_dctl_write_safe(dwc, reg);
++		spin_unlock_irqrestore(&dwc->lock, flags);
++	} else {
++		dwc3_gadget_dctl_write_safe(dwc, reg);
++	}
++#else
+ 	dwc3_gadget_dctl_write_safe(dwc, reg);
++#endif
+ 
+ 	do {
+ 		usleep_range(1000, 2000);
+@@ -2747,6 +2771,11 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on)
+ 
+ 	if (!timeout)
+ 		return -ETIMEDOUT;
++	if (is_on && dwc3_h2_blocked(dwc)) {
++		if (!(dwc3_readl(dwc, DWC3_DCTL) & DWC3_DCTL_RUN_STOP))
++			return -EIO;
++		dwc->pullups_connected = true;
++	}
+ 
+ 	return 0;
+ }
+@@ -2798,6 +2827,10 @@ static int dwc3_gadget_soft_disconnect(struct dwc3 *dwc)
+ 		ret = wait_for_completion_timeout(&dwc->ep0_in_setup,
+ 				msecs_to_jiffies(DWC3_PULL_UP_TIMEOUT));
+ 		if (ret == 0) {
++#ifdef CONFIG_USB_DWC3_H2_LAB
++			if (dwc3_h2_blocked(dwc))
++				dwc->h2_error = -ETIMEDOUT;
++#endif
+ 			dev_warn(dwc->dev, "wait for SETUP phase timed out\n");
+ 			spin_lock_irqsave(&dwc->lock, flags);
+ 			dwc3_ep0_reset_state(dwc);
+@@ -2833,6 +2866,9 @@ static int dwc3_gadget_soft_connect(struct dwc3 *dwc)
+ {
+ 	int ret;
+ 
++	if (dwc3_h2_no_start(dwc))
++		return -EBUSY;
++
+ 	/*
+ 	 * In the Synopsys DWC_usb31 1.90a programming guide section
+ 	 * 4.1.9, it specifies that for a reconnect after a
+@@ -2843,9 +2879,24 @@ static int dwc3_gadget_soft_connect(struct dwc3 *dwc)
+ 	if (ret)
+ 		return ret;
+ 
+-	dwc3_event_buffers_setup(dwc);
+-	__dwc3_gadget_start(dwc);
+-	return dwc3_gadget_run_stop(dwc, true);
++	ret = dwc3_event_buffers_setup(dwc);
++	if (ret && dwc3_h2_blocked(dwc))
++		return ret;
++	ret = __dwc3_gadget_start(dwc);
++	if (ret && dwc3_h2_blocked(dwc))
++		return ret;
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	if (dwc3_h2_blocked(dwc) &&
++	    (READ_ONCE(dwc->h2_role_lost) || READ_ONCE(dwc->err_state) != DWC3_ERR_NONE))
++		return -ESTALE;
++#endif
++	ret = dwc3_gadget_run_stop(dwc, true);
++	if (ret && dwc3_h2_blocked(dwc)) {
++		/* RS may already be set. Do not claim a successful rollback. */
++		dwc3_gadget_run_stop(dwc, false);
++		dwc->pullups_connected = false;
++	}
++	return ret;
+ }
+ 
+ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
+@@ -2854,6 +2905,8 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
+ 	int			ret;
+ 
+ 	is_on = !!is_on;
++	if (is_on && dwc3_h2_no_start(dwc))
++		return -EBUSY;
+ 
+ 	dwc->softconnect = is_on;
+ 
+@@ -2876,6 +2929,8 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
+ 	ret = pm_runtime_get_sync(dwc->dev);
+ 	if (!ret || ret < 0) {
+ 		pm_runtime_put(dwc->dev);
++		if (dwc3_h2_blocked(dwc))
++			return ret ?: -EHOSTDOWN;
+ 		if (ret < 0)
+ 			pm_runtime_set_suspended(dwc->dev);
+ 		return ret;
+@@ -2883,7 +2938,7 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
+ 
+ 	if (dwc->pullups_connected == is_on) {
+ 		pm_runtime_put(dwc->dev);
+-		return 0;
++		return dwc3_h2_blocked(dwc) ? -EIO : 0;
+ 	}
+ 
+ 	synchronize_irq(dwc->irq_gadget);
+@@ -2901,6 +2956,193 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
+ 	return ret;
+ }
+ 
++#ifdef CONFIG_USB_DWC3_H2_LAB
++/*
++ * Single-device lab transaction. Never called under a port/role switch
++ * lock. Order: mode mutex -> gadget device -> UDC connect_lock ->
++ * connect_mutex -> spinlock. Do not wait for work or IRQs under spinlock.
++ * Runtime suspend is excluded for the entire transaction, including errors.
++ */
++static int dwc3_h2_arm(struct usb_gadget *gadget)
++{
++	struct dwc3 *dwc = gadget_to_dwc(gadget);
++	unsigned long flags;
++	int ret = -EBUSY;
++
++	if (!mutex_trylock(&dwc->connect_mutex))
++		return -EBUSY;
++	spin_lock_irqsave(&dwc->lock, flags);
++	if (dwc->current_dr_role != DWC3_GCTL_PRTCAP_DEVICE ||
++	    dwc->desired_dr_role != DWC3_GCTL_PRTCAP_DEVICE ||
++	    dwc->requested_role_pending || dwc->requested_role != USB_ROLE_DEVICE ||
++	    dwc->err_state != DWC3_ERR_NONE || !dwc->gadget_driver ||
++	    !dwc->ev_buf || !dwc->pullups_connected || !dwc->softconnect ||
++	    !dwc->connected || !dwc->num_eps ||
++	    !(dwc3_readl(dwc, DWC3_DCTL) & DWC3_DCTL_RUN_STOP) ||
++	    (dwc3_readl(dwc, DWC3_DSTS) & DWC3_DSTS_DEVCTRLHLT))
++		goto out;
++
++	dwc->h2_error = 0;
++	dwc->h2_role_lost = false;
++	WRITE_ONCE(dwc->h2_state, DWC3_H2_PREPARING);
++	ret = 0;
++out:
++	spin_unlock_irqrestore(&dwc->lock, flags);
++	mutex_unlock(&dwc->connect_mutex);
++	return ret;
++}
++
++static int dwc3_h2_quiet(struct dwc3 *dwc)
++{
++	struct dwc3_event_buffer *evt = dwc->ev_buf;
++	unsigned long flags;
++	int i, ret = -EBUSY;
++	u32 ctl, sts;
++
++	if (pm_runtime_suspended(dwc->dev))
++		return -EHOSTDOWN;
++	synchronize_irq(dwc->irq_gadget);
++	spin_lock_irqsave(&dwc->lock, flags);
++	ctl = dwc3_readl(dwc, DWC3_DCTL);
++	sts = dwc3_readl(dwc, DWC3_DSTS);
++	if (dwc->h2_role_lost || dwc->err_state != DWC3_ERR_NONE ||
++	    dwc->pullups_connected || dwc->connected || dwc->pending_events ||
++	    (ctl & (DWC3_DCTL_RUN_STOP | DWC3_DCTL_CSFTRST)) ||
++	    !(sts & DWC3_DSTS_DEVCTRLHLT) ||
++	    dwc3_readl(dwc, DWC3_DEVTEN) || dwc3_readl(dwc, DWC3_DALEPENA) ||
++	    (dwc3_readl(dwc, DWC3_GEVNTCOUNT(0)) & DWC3_GEVNTCOUNT_MASK) ||
++	    !evt || READ_ONCE(evt->count) || (READ_ONCE(evt->flags) & DWC3_EVENT_PENDING))
++		goto out;
++
++	for (i = 0; i < dwc->num_eps; i++) {
++		struct dwc3_ep *dep = dwc->eps[i];
++
++		if (!dep || !list_empty(&dep->pending_list) ||
++		    !list_empty(&dep->started_list) || !list_empty(&dep->cancelled_list) ||
++		    (dep->flags & (DWC3_EP_ENABLED | DWC3_EP_TRANSFER_STARTED |
++				   DWC3_EP_DELAY_STOP | DWC3_EP_END_TRANSFER_PENDING)))
++			goto out;
++	}
++	ret = 0;
++out:
++	spin_unlock_irqrestore(&dwc->lock, flags);
++	return ret;
++}
++
++/* Called while UDC connect_lock still excludes other connect requests. */
++static int dwc3_h2_finish(struct usb_gadget *gadget, bool reconnect)
++{
++	struct dwc3 *dwc = gadget_to_dwc(gadget);
++	unsigned long flags;
++	int ret = -EIO;
++
++	spin_lock_irqsave(&dwc->lock, flags);
++	if (dwc->h2_role_lost || dwc->err_state != DWC3_ERR_NONE ||
++	    !!(dwc3_readl(dwc, DWC3_DCTL) & DWC3_DCTL_RUN_STOP) != reconnect ||
++	    !!(dwc3_readl(dwc, DWC3_DSTS) & DWC3_DSTS_DEVCTRLHLT) == reconnect)
++		goto out;
++
++	dwc->h2_owner = 0;
++	dwc->h2_error = 0;
++	WRITE_ONCE(dwc->h2_state, DWC3_H2_IDLE);
++	ret = 0;
++out:
++	spin_unlock_irqrestore(&dwc->lock, flags);
++	return ret;
++}
++
++static int dwc3_h2_prepare(struct dwc3 *dwc, u64 owner)
++{
++	static atomic64_t sequence = ATOMIC64_INIT(0);
++	int ret;
++
++	if (dwc3_h2_blocked(dwc))
++		return -EBUSY;
++	ret = pm_runtime_get_if_active(dwc->dev);
++	if (ret <= 0)
++		return ret ?: -EHOSTDOWN;
++	ret = usb_gadget_h2_hold(dwc->gadget, dwc3_h2_arm);
++	if (!dwc3_h2_blocked(dwc)) {
++		pm_runtime_put(dwc->dev);
++		return ret;
++	}
++
++	dwc->h2_generation = atomic64_inc_return(&sequence);
++	dwc->h2_owner = owner;
++	ret = ret ?: dwc->h2_error;
++	ret = ret ?: dwc3_h2_quiet(dwc);
++	if (ret) {
++		dwc->h2_error = ret;
++		WRITE_ONCE(dwc->h2_state, DWC3_H2_FENCED);
++	} else {
++		WRITE_ONCE(dwc->h2_state, DWC3_H2_HELD);
++	}
++	return ret;
++}
++
++static int dwc3_h2_end(struct dwc3 *dwc, bool reconnect)
++{
++	int ret;
++
++	if (dwc->h2_state != DWC3_H2_HELD)
++		return -EPERM;
++	WRITE_ONCE(dwc->h2_state, DWC3_H2_RELEASING);
++	if (reconnect)
++		WRITE_ONCE(dwc->h2_starter, current);
++	ret = usb_gadget_h2_release(dwc->gadget, reconnect, dwc3_h2_finish);
++	WRITE_ONCE(dwc->h2_starter, NULL);
++	if (ret) {
++		dwc->softconnect = false;
++		dwc->h2_error = ret;
++		WRITE_ONCE(dwc->h2_state, DWC3_H2_FENCED);
++	} else {
++		pm_runtime_put(dwc->dev);
++	}
++	return ret;
++}
++
++int dwc3_h2_command(struct dwc3 *dwc, const char *cmd, u64 owner, u64 gen)
++{
++	struct usb_gadget *gadget;
++	int ret = -ESTALE;
++
++	if (!owner)
++		return -EINVAL;
++	if (!mutex_trylock(&dwc->mutex))
++		return -EBUSY;
++	gadget = dwc->gadget;
++	if (dwc->current_dr_role != DWC3_GCTL_PRTCAP_DEVICE || !gadget ||
++	    !dwc->role_sw || dwc->h2_generation != gen)
++		goto out;
++	if (!device_trylock(&gadget->dev)) {
++		ret = -EBUSY;
++		goto out;
++	}
++	if (!strcmp(cmd, "prepare")) {
++		ret = dwc3_h2_prepare(dwc, owner);
++	} else if (dwc3_h2_blocked(dwc) && dwc->h2_owner == owner) {
++		/* Even a retry on a failed stop must sample hardware again.
++		 * A clean sample alone can never forgive a previous failure.
++		 */
++		ret = dwc3_h2_quiet(dwc);
++		if (ret) {
++			dwc->h2_error = ret;
++			WRITE_ONCE(dwc->h2_state, DWC3_H2_FENCED);
++		} else if (!strcmp(cmd, "check")) {
++			ret = dwc->h2_error;
++		} else if (!strcmp(cmd, "release") || !strcmp(cmd, "drop")) {
++			ret = dwc3_h2_end(dwc, !strcmp(cmd, "release"));
++		} else {
++			ret = -EINVAL;
++		}
++	}
++	device_unlock(&gadget->dev);
++out:
++	mutex_unlock(&dwc->mutex);
++	return ret;
++}
++#endif
++
+ static void dwc3_gadget_enable_irq(struct dwc3 *dwc)
+ {
+ 	u32			reg;
+@@ -3088,6 +3330,8 @@ static int dwc3_gadget_start(struct usb_gadget *g,
+ 	int			ret;
+ 	int			irq;
+ 
++	if (dwc3_h2_blocked(dwc))
++		return -EBUSY;
+ 	irq = dwc->irq_gadget;
+ 	ret = request_threaded_irq(irq, dwc3_interrupt, dwc3_thread_interrupt,
+ 			IRQF_SHARED, "dwc3", dwc->ev_buf);
+@@ -4837,6 +5081,10 @@ static void dwc3_err_recovery_work(struct work_struct *work)
+ 
+ 	/* serializes against dwc3_gadget_pullup() */
+ 	mutex_lock(&dwc->connect_mutex);
++	if (dwc3_h2_blocked(dwc)) {
++		mutex_unlock(&dwc->connect_mutex);
++		return;
++	}
+ 
+ 	ret = dwc3_gadget_soft_disconnect(dwc);
+ 
+@@ -5021,6 +5269,9 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ 	usb_del_gadget(dwc->gadget);
+ 	dwc3_gadget_free_endpoints(dwc);
+ 	usb_put_gadget(dwc->gadget);
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	dwc->gadget = NULL;
++#endif
+ 	dma_free_coherent(dwc->sysdev, DWC3_BOUNCE_SIZE, dwc->bounce,
+ 			  dwc->bounce_addr);
+ 	kfree(dwc->setup_buf);
+@@ -5033,6 +5284,9 @@ int dwc3_gadget_suspend(struct dwc3 *dwc)
+ {
+ 	int ret;
+ 
++	if (dwc3_h2_blocked(dwc))
++		return -EBUSY;
++
+ 	ret = dwc3_gadget_soft_disconnect(dwc);
+ 	/*
+ 	 * Attempt to reset the controller's state. Likely no
+@@ -5051,6 +5305,8 @@ int dwc3_gadget_suspend(struct dwc3 *dwc)
+ 
+ int dwc3_gadget_resume(struct dwc3 *dwc)
+ {
++	if (dwc3_h2_blocked(dwc))
++		return -EBUSY;
+ 	if (!dwc->gadget_driver || !dwc->softconnect)
+ 		return 0;
+ 
+diff --git a/drivers/usb/dwc3/io.h b/drivers/usb/dwc3/io.h
+index cad9a2ae1..7a5ce12b7 100644
+--- a/drivers/usb/dwc3/io.h
++++ b/drivers/usb/dwc3/io.h
+@@ -47,6 +47,12 @@ static inline void dwc3_writel(struct dwc3 *dwc, u32 offset, u32 value)
+ 	 * space, see dwc3_probe in core.c.
+ 	 * However, the offsets are given starting from xHCI address space.
+ 	 */
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	/* Don't let a stale DCTL RMW from another path restore RUN_STOP. */
++	if (offset == DWC3_DCTL && (value & DWC3_DCTL_RUN_STOP) &&
++	    dwc3_h2_no_start(dwc))
++		return;
++#endif
+ 	writel(value, base + offset - DWC3_GLOBALS_REGS_START);
+ 
+ 	/*
+diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
+index e6bf83604..3f7b96d04 100644
+--- a/drivers/usb/gadget/udc/core.c
++++ b/drivers/usb/gadget/udc/core.c
+@@ -41,6 +41,8 @@ static const struct bus_type gadget_bus_type;
+  * @allow_connect: Indicates whether UDC is allowed to be pulled up.
+  * Set/cleared by gadget_(un)bind_driver() after gadget driver is bound or
+  * unbound.
++ * @h2_held: lab-only gate for connection requests
++ * @h2_reconnect: originally connected and not subsequently disconnected
+  * @vbus_work: work routine to handle VBUS status change notifications.
+  * @connect_lock: protects udc->started, gadget->connect,
+  * gadget->allow_connect and gadget->deactivate. The routines
+@@ -62,8 +64,21 @@ struct usb_udc {
+ 	bool				allow_connect;
+ 	struct work_struct		vbus_work;
+ 	struct mutex			connect_lock;
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	bool				h2_held;
++	bool				h2_reconnect;
++#endif
+ };
+ 
++static inline bool usb_udc_h2_blocked(struct usb_udc *udc)
++{
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	return udc->h2_held;
++#else
++	return false;
++#endif
++}
++
+ static const struct class udc_class;
+ static LIST_HEAD(udc_list);
+ 
+@@ -716,6 +731,11 @@ static int usb_gadget_connect_locked(struct usb_gadget *gadget)
+ 		goto out;
+ 	}
+ 
++	if (usb_udc_h2_blocked(gadget->udc)) {
++		ret = -EBUSY;
++		goto out;
++	}
++
+ 	if (gadget->connected)
+ 		goto out;
+ 
+@@ -772,6 +792,10 @@ static int usb_gadget_disconnect_locked(struct usb_gadget *gadget)
+ 		goto out;
+ 	}
+ 
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	if (gadget->udc->h2_held)
++		gadget->udc->h2_reconnect = false;
++#endif
+ 	if (!gadget->connected)
+ 		goto out;
+ 
+@@ -824,6 +848,64 @@ int usb_gadget_disconnect(struct usb_gadget *gadget)
+ }
+ EXPORT_SYMBOL_GPL(usb_gadget_disconnect);
+ 
++#ifdef CONFIG_USB_DWC3_H2_LAB
++/* Caller pins the controller and holds the gadget device lock. Keep the
++ * driver and IRQ registered; disconnect the function before checking drain.
++ */
++int usb_gadget_h2_hold(struct usb_gadget *gadget, int (*arm)(struct usb_gadget *))
++{
++	struct usb_udc *udc = gadget->udc;
++	int ret = -EBUSY;
++
++	mutex_lock(&udc->connect_lock);
++	if (udc->h2_held || !udc->driver || !udc->allow_connect ||
++	    !udc->started || !udc->vbus || !gadget->connected ||
++	    gadget->deactivated || gadget->state != USB_STATE_CONFIGURED)
++		goto out;
++
++	ret = arm(gadget);
++	if (ret)
++		goto out;
++	ret = usb_gadget_disconnect_locked(gadget);
++	udc->h2_held = true;
++	udc->h2_reconnect = !ret;
++	/* A failed disconnect must not turn into a cached connect success. */
++	gadget->connected = false;
++out:
++	mutex_unlock(&udc->connect_lock);
++	return ret;
++}
++
++int usb_gadget_h2_release(struct usb_gadget *gadget, bool reconnect,
++			  int (*finish)(struct usb_gadget *, bool))
++{
++	struct usb_udc *udc = gadget->udc;
++	int ret = -ESTALE;
++
++	mutex_lock(&udc->connect_lock);
++	if (!udc->h2_held)
++		goto out;
++	if (reconnect && (!udc->h2_reconnect || !udc->driver || !udc->started ||
++			  !udc->allow_connect || !udc->vbus || gadget->deactivated ||
++			  gadget->connected))
++		goto out;
++
++	udc->h2_held = false;
++	ret = reconnect ? usb_gadget_connect_locked(gadget) : 0;
++	if (!ret) {
++		ret = finish(gadget, reconnect);
++		if (ret && reconnect)
++			usb_gadget_disconnect_locked(gadget);
++	}
++	udc->h2_reconnect = false;
++	if (ret)
++		udc->h2_held = true;
++out:
++	mutex_unlock(&udc->connect_lock);
++	return ret;
++}
++#endif
++
+ /**
+  * usb_gadget_deactivate - deactivate function which is not ready to work
+  * @gadget: the peripheral being deactivated
+@@ -843,6 +925,10 @@ int usb_gadget_deactivate(struct usb_gadget *gadget)
+ 	int ret = 0;
+ 
+ 	mutex_lock(&gadget->udc->connect_lock);
++#ifdef CONFIG_USB_DWC3_H2_LAB
++	if (gadget->udc->h2_held)
++		gadget->udc->h2_reconnect = false;
++#endif
+ 	if (gadget->deactivated)
+ 		goto unlock;
+ 
+@@ -883,6 +969,10 @@ int usb_gadget_activate(struct usb_gadget *gadget)
+ 	int ret = 0;
+ 
+ 	mutex_lock(&gadget->udc->connect_lock);
++	if (usb_udc_h2_blocked(gadget->udc)) {
++		ret = -EBUSY;
++		goto unlock;
++	}
+ 	if (!gadget->deactivated)
+ 		goto unlock;
+ 
+@@ -1656,6 +1746,10 @@ static int gadget_bind_driver(struct device *dev)
+ 			struct usb_gadget_driver, driver);
+ 	int ret = 0;
+ 
++	/* Serialized with the lab commands by the gadget device lock. */
++	if (usb_udc_h2_blocked(udc))
++		return -EBUSY;
++
+ 	mutex_lock(&udc_lock);
+ 	if (driver->is_bound) {
+ 		mutex_unlock(&udc_lock);
+@@ -1817,6 +1911,10 @@ static ssize_t soft_connect_store(struct device *dev,
+ 	ssize_t			ret;
+ 
+ 	device_lock(&udc->gadget->dev);
++	if (usb_udc_h2_blocked(udc)) {
++		ret = -EBUSY;
++		goto out;
++	}
+ 	if (!udc->driver) {
+ 		dev_err(dev, "soft-connect without a gadget driver\n");
+ 		ret = -EOPNOTSUPP;
+diff --git a/include/linux/usb/gadget.h b/include/linux/usb/gadget.h
+index 8285b19a2..08cecd79c 100644
+--- a/include/linux/usb/gadget.h
++++ b/include/linux/usb/gadget.h
+@@ -647,6 +647,11 @@ int usb_gadget_vbus_draw(struct usb_gadget *gadget, unsigned mA);
+ int usb_gadget_vbus_disconnect(struct usb_gadget *gadget);
+ int usb_gadget_connect(struct usb_gadget *gadget);
+ int usb_gadget_disconnect(struct usb_gadget *gadget);
++#ifdef CONFIG_USB_DWC3_H2_LAB
++int usb_gadget_h2_hold(struct usb_gadget *gadget, int (*arm)(struct usb_gadget *));
++int usb_gadget_h2_release(struct usb_gadget *gadget, bool reconnect,
++			  int (*finish)(struct usb_gadget *, bool));
++#endif
+ int usb_gadget_deactivate(struct usb_gadget *gadget);
+ int usb_gadget_activate(struct usb_gadget *gadget);
+ int usb_gadget_check_config(struct usb_gadget *gadget);

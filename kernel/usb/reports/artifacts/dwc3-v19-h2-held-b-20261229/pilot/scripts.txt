@@ -1,0 +1,4 @@
+f2d8553ee68235a0c2a0f390e4e392fcfcb080f798a149b68fdd4d438658375e  kernel/usb/scripts/hs-mux-h2-lab-check.py
+71be111029fe68f4aa39232888751ab557fb65a184c57a12cb85b5f85174a85d  kernel/usb/scripts/hs-mux-h2-lab-device.sh
+9b180e5e846777b3671e7ccf296778e37073aa109a51f1da1fd583395c9670b2  kernel/usb/scripts/hs-mux-h2-lab-gate.sh
+8c02596dc76e0e37381ccefb8ef8f92443d91c52ddd630ecc4aae1dc82e5d4fb  kernel/usb/scripts/hs-mux-h2-lab.sh

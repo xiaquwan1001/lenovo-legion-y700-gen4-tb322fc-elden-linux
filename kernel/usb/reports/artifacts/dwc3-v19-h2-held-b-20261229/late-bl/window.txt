@@ -1,0 +1,41 @@
+2026-12-29T20:34:54+08:00
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+boot-h2.img: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+OOB host=eno1 target=wlan0 boot=5e4c190a-d890-4552-ad50-a98fbdfc0983 NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=5e4c190a-d890-4552-ad50-a98fbdfc0983
+uptime=148.51 955.75
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=98
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS reuse
+2026-12-29T20:34:57+08:00
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ❌ ssh 复位失败 rc=255（设备不可达/未授权？先探活再判，别猜内核）
+[to-fastboot] ❌ 软路径未进 fastboot
+[soft-bl] 手动作业：长按电源 10 s 关机 → 按住【音量下 + 电源】至 fastboot 屏。
+[soft-bl] 软路径判据 = PITFALLS #712；本次失败按上机实测记账，不要据此改回「只能物理键」结论。

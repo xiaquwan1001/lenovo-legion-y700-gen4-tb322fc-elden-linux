@@ -1,0 +1,17 @@
+sh -n, bash -n, shellcheck: pass
+12c99ea04a77b07e5ce54ea3300e6ef77d45df17d8dfba20be5786d84ae52a34  kernel/usb/scripts/hs-mux-h2-single.sh
+9d4a3ea972e4cdb2e8cd15ee67b172722e744b930057311a050ecdca7282e8a8  kernel/usb/scripts/hs-mux-h2-device.sh
+3154358a2e683f4ceb3ba8879509235346411478c9699021f4d145a9c15b3431  kernel/usb/scripts/hs-mux-h2-check.py
+patching file hs-mux-h2-device.sh
+patching file hs-mux-h2-single.sh
+round1: cmp both
+ec2ef83b5386f1625134ec9abc646fdd61aa61d4ec0457587d40102f51d9377d  hs-mux-h2-device.sh
+de8ab6bfda570e6ff6db5f845af509986633693bef2bb32d4887915d5e7d1a9a  hs-mux-h2-single.sh
+patching file hs-mux-h2-device.sh
+observe: cmp target
+1e48eb860ca084bddd590c39a61a591f0260f6ada4abc98df33855c41f5492d2  hs-mux-h2-device.sh
+12 trace replays with python3 and python3 -O: cmp summary.txt
+rejected modified copy: soft3: first HLT read
+rejected modified copy: rebind3: no new enumeration
+rejected modified copy: pm3: trace incomplete
+rejected modified copy: pmconnect3: resume caller

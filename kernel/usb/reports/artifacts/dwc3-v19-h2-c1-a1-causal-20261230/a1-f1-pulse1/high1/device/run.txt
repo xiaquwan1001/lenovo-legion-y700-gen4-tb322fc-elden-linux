@@ -1,0 +1,32 @@
+mode=high boot=65dc59b5-dc98-4dff-8a53-1e3cfa9681fa group=h2b_1yQQonq0
+7.4.0-rc7-h2-c1-1229+
+ debug_locks:                             1
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=1 error=0 role_lost=0
+2026-12-30T12:07:23,545582673+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00836ea0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=43 udc=configured
+Running timer as unit: h2b-rollback-h2b_1yQQonq0.timer
+Will run service as unit: h2b-rollback-h2b_1yQQonq0.service
+active
+2026-12-30T12:07:23,561354002+08:00 rollback armed
+2026-12-30T12:07:23,580580453+08:00 BEGIN prepare 4768 1
+2026-12-30T12:07:23,595051047+08:00 END prepare 4768 1
+2026-12-30T12:07:23,610902221+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d20064 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=4768 gen=2 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-30T12:07:25,616984674+08:00 WLAN confirmed
+2026-12-30T12:07:25,622048866+08:00 BEGIN check 4768 2
+2026-12-30T12:07:25,623007985+08:00 END check 4768 2
+2026-12-30T12:07:25,624978725+08:00 TEST high
+2026-12-30T12:07:25,630643180+08:00 BEGIN test-high 4768 2
+2026-12-30T12:07:25,632365533+08:00 END test-high 4768 2
+2026-12-30T12:07:26,635780381+08:00 DONE high
+2026-12-30T12:07:26,645968140+08:00 BEGIN check 4768 2
+2026-12-30T12:07:26,646878405+08:00 END check 4768 2
+2026-12-30T12:07:26,657389552+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d2009c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=4768 gen=2 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-30T12:07:26,664053544+08:00 BEGIN release 4768 2
+2026-12-30T12:07:26,692749001+08:00 END release 4768 2
+2026-12-30T12:07:26,706955271+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T12:07:27,475977375+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000344e8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=2 error=0 role_lost=0
+rollback disarmed
+exit=0

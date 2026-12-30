@@ -1,0 +1,59 @@
+lookup=fwnode
+FAIL earlier parent before later mux
+FAIL earlier defer before later mux
+PASS disabled parent skipped
+PASS unmarked parent skipped
+PASS direct parent with bare port
+PASS same endpoint port first
+PASS non-graph reference
+PASS no match
+PASS usb-b parent
+lookup=device
+FAIL earlier parent before later mux
+FAIL earlier defer before later mux
+PASS disabled parent skipped
+PASS unmarked parent skipped
+PASS direct parent with bare port
+PASS same endpoint port first
+PASS non-graph reference
+PASS no match
+PASS usb-b parent
+FAIL failed second registration: no direct/graph/USB-B early lookup
+PASS no cleanup of inherited role
+FAIL long device name
+FAIL HS mux probe does not request a route
+FAIL first matching device forwarded
+FAIL active repeat after external change
+PASS in-place role swap
+PASS idle peer cannot reset owner
+PASS cleanup resets claimed role
+FAIL first matching host on port1
+FAIL initial NONE forwarded
+PASS select failure propagates
+FAIL NONE independent of broken mux
+PASS recover after select error
+FAIL failed NONE never revives owner
+FAIL failed NONE fences a fresh move
+FAIL fresh request after NONE retry
+FAIL same-role busy
+FAIL detach does not select waiting peer
+FAIL repeated stale report still blocked
+PASS fresh attach after peer detach
+FAIL opposite-role busy
+FAIL detach does not select waiting peer
+FAIL repeated stale report still blocked
+PASS fresh attach after peer detach
+FAIL broken mux cannot revive disconnected port
+FAIL one-shot disconnect not lost
+core: 22/45 passed
+PASS failed set does not claim success
+FAIL reserve route on partial set
+PASS same connector may retry
+FAIL reverse overlap rejected
+FAIL reverse detach without automatic handoff
+FAIL reverse stale retry rejected
+PASS reverse fresh report
+FAIL deselect error reported before controller set
+PASS deselect failure does not block NONE
+PASS reselect after failed deselect
+retry/reverse: 5/10 passed

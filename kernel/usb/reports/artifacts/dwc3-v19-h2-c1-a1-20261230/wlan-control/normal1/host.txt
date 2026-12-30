@@ -1,0 +1,19 @@
+2026-12-30T09:16:00,504038339+08:00 mode=normal boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 lock=1 port=1-7
+target=/tmp/h2b.bhjx8S1i
+Running as unit: run-p3876-i29196.service; invocation ID: d3584ac20c3e4ffd9eae5e421e5e6e2f
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.033s
+             CPU time consumed: 384ms
+                   Memory peak: 5.9M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+2026-12-30T09:16:03,746128145+08:00 END release 3878 1
+2026-12-30T09:16:03,762935259+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T09:16:04,524040227+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002c548 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-30T09:16:08,710118468+08:00 NCM SSH same boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal1 1 1503 37->38 119 175 164 82 1 -108 dwc3_gadget_giveback
+PASS 1 rounds

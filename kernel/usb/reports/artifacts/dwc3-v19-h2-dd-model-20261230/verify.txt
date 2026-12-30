@@ -1,0 +1,102 @@
+H2 DD prepare admission, 2026-12-30, synthetic host-only
+
+[2026-12-29 parent receipts, UTC+8, selected lines; not a complete run log]
+Parent c5aa2e83-10be-408c-9386-e2ca5c1cdf97
+18:09:27 c48c272c: model exit 1
+FAIL reject-no-owner: phase=ACTIVE events=4
+FAIL reject-owner-without-active-port: phase=ACTIVE events=4
+FAIL reject-active-host-role: phase=ACTIVE events=4
+SUMMARY passed=17 failed=3 total=20
+CHECKER event 1 seed: seed is not an owned Device role
+CHECKER event 1 seed: seed is not an owned Device role
+CHECKER event 1 seed: seed is not an owned Device role
+18:11:14 924052eb: both command groups exit 0
+SUMMARY passed=39 failed=0 total=39
+SUMMARY passed=39 failed=0 total=39
+cc H2 same
+clang H2 same
+core: 45/45 passed
+retry/reverse: 10/10 passed
+18:12:14 b6fdebb5
+SUMMARY passed=39 failed=0 total=39
+SUMMARY passed=39 failed=0 total=39
+SUMMARY passed=39 failed=0 total=39
+core: 45/45 passed
+retry/reverse: 10/10 passed
+report commands, cmp, H2 x2, links, unique case IDs and whitespace: OK
+
+[2026-12-30 before edit: compare with 20261229 archive, mutate prepare details in memory]
+Python / -O stdout and case logs match. Case log matches 20261229.
+829c2baeb0365e7ff17c7159db3f86140bd3f5b6723438138daaea0a6f5e1e39  kernel/usb/scripts/hs-mux-h2-dd-model.py
+1dcca27e3c974ecd7bc7b9121b3e0718e2da61832d15fec377f0ed3192202d2e  kernel/usb/reports/artifacts/dwc3-v19-h2-dd-model-20261229/cases.txt
+SUMMARY passed=39 failed=0 total=39
+reject-without-dd-capability wrong: reason=target_is_active_port verify_trace: (True, [])
+reject-non-device-to-device wrong: reason=target_is_active_port verify_trace: (True, [])
+reject-same-port-repeat wrong: reason=no_active_owner verify_trace: (True, [])
+reject-no-owner wrong: reason=target_is_active_port verify_trace: (True, [])
+reject-owner-without-active-port wrong: reason=target_is_active_port verify_trace: (True, [])
+reject-active-host-role wrong: reason=target_is_active_port verify_trace: (True, [])
+wrong no_request + replay ok verify_trace: (True, [])
+
+[2026-12-30 after edit: Python / -O stdout and case logs match; new case log matches 20261230]
+SUMMARY passed=58 failed=0 total=58
+archive: 39/39 case names, outcomes, event streams identical except explicit dd_capable; new: 19
+24 malformed cases
+phase ACTIVE: 96 combinations accepted; 578 wrong denials caught at event 3; 96 repeat prepares validated
+38c53cbd7afb12cad869b4237930c5c2b8fdb633510ace1ea525517d813f3d0c  kernel/usb/scripts/hs-mux-h2-dd-model.py
+6725c533018da74e8e588fd2753a5f4ff24de23b4960e92775310df3733b79c5  kernel/usb/reports/artifacts/dwc3-v19-h2-dd-model-20261230/cases.txt
+1dcca27e3c974ecd7bc7b9121b3e0718e2da61832d15fec377f0ed3192202d2e  kernel/usb/reports/artifacts/dwc3-v19-h2-dd-model-20261229/cases.txt
+S1 d369dafbe5e4a262f19df396cfe648a32e539383
+core: 45/45 passed
+retry/reverse: 10/10 passed
+cc H2 same
+clang H2 same
+
+[Reproduce the two extra comparisons from repository root, bash, read-only]
+set -eu
+s=kernel/usb/scripts/hs-mux-h2-dd-model.py
+python3 - kernel/usb/reports/artifacts/dwc3-v19-h2-dd-model-20261229/cases.txt kernel/usb/reports/artifacts/dwc3-v19-h2-dd-model-20261230/cases.txt <<'PY'
+from pathlib import Path
+import sys, re
+
+def cases(path):
+    out={}
+    for row in Path(path).read_text().split('\n\nCASE ')[1:]:
+        title, *lines = row.splitlines()
+        if not title.endswith(' PASS') or title in out: raise ValueError(title)
+        events = [re.sub(r' dd_capable=(yes|no)$','', l) for l in lines if not l.startswith('CHECKER')]
+        out[title] = events
+    return out
+old, new = map(cases,sys.argv[1:])
+if len(old)!=39 or any(new.get(k)!=v for k,v in old.items()): raise SystemExit('baseline mismatch')
+print(f'archive: {len(old)}/{len(old)} case names, outcomes, event streams identical except explicit dd_capable; new: {len(new)-len(old)}')
+print(f"{len([i for i in new if 'checker-rejects-' in i])} malformed cases")
+PY
+
+python3 - "$s" <<'PY'
+from dataclasses import replace
+from itertools import product
+import runpy, sys
+m = runpy.run_path(sys.argv[1])
+reasons = ('no_active_owner','not_device_to_device','target_is_active_port','dd_capability_unproven','no_request','not_active','unrecognized')
+valid = bad = retry = 0
+for p,owner,active,q,role,cap in product((0,1,None),(True,False),'DH',(0,1),'DH',(True,False)):
+    v = m['HandoverModel'](p,owner=owner,active_role=active)
+    v.request(q,role)
+    v.prepare(m['Evidence'](dd_capable=cap))
+    check = m['verify_trace']
+    if check(v.events)!=(True,[]): raise ValueError(v.events)
+    valid += 1
+    e = v.events[-1]
+    for reason in reasons:
+        detail = f"reason={reason} dd_capable={'yes' if cap else 'no'}"
+        if detail == e.detail: continue
+        spoof = replace(e, status='reject',generation=0,phase_after='ACTIVE',detail=detail)
+        ok, errors = check(v.events[:2]+[spoof])
+        if ok or len(errors)!=1 or not errors[0].startswith('event 3 prepare: expected '): raise ValueError((v.events,spoof,errors))
+        bad+=1
+    v.prepare(m['Evidence']())
+    if check(v.events)!=(True,[]): raise ValueError(v.events)
+    retry+=1
+print(f'phase ACTIVE: {valid} combinations accepted; {bad} wrong denials caught at event 3; {retry} repeat prepares validated')
+PY

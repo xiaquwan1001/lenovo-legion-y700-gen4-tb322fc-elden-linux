@@ -1,0 +1,39 @@
+2026-12-29T19:18:07,753930474+08:00 pm lock=1 NCM=cdc_ncm port=1-7 boot=a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+OOB host_dev=eno1 target_dev=wlan0 host_key_alias=192.168.7.1 boot_match=yes
+cdc_ncm
+cdc_ncm
+cdc_acm
+cdc_acm
+cdc_acm
+cdc_acm
+target=/tmp/h2.eukYvX4j
+Running as unit: run-p514818-i514281.service; invocation ID: e0f2f30a72fd4b489d8d39abb0c194e6
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 10.860s
+             CPU time consumed: 270ms
+                   Memory peak: 6.3M (swap: 0B)
+ec2ef83b5386f1625134ec9abc646fdd61aa61d4ec0457587d40102f51d9377d
+DEVTEN 0x00000000
+DALEPENA 0x00000000
+2026-12-29T19:18:17,051587521+08:00 BEGIN connect
+2026-12-29T19:18:17,080657317+08:00 END connect
+2026-12-29T19:18:17,090698084+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+DEVTEN 0x00000e57
+DALEPENA 0x00000003
+2026-12-29T19:18:18,612765413+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00035a98 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=configured speed=high-speed bind=a600000.usb usage=56
+DEVTEN 0x00000e57
+DALEPENA 0x00002aff
+2026-12-29T19:18:18,625063897+08:00 rescue disarmed
+2026-12-29T19:18:19,332952648+08:00 exit=0
+2026-12-29T19:18:20,065421931+08:00 NCM SSH boot_match=yes
+/sys/class/udc/a600000.usb/state:configured
+/sys/class/udc/a600000.usb/current_speed:high-speed
+/sys/kernel/config/usb_gadget/g1/UDC:a600000.usb
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+port0
+port0-partner
+port1
+0
+0

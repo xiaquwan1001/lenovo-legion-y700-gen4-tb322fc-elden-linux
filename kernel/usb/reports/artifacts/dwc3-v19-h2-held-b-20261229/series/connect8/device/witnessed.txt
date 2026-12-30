@@ -1,0 +1,1 @@
+state=held owner=34325 gen=44 error=0 role_lost=0

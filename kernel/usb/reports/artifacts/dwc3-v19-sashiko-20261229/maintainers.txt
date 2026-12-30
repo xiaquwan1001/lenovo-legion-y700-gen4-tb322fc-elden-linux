@@ -1,0 +1,8 @@
+Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn> (maintainer:USB HIGH SPEED CONNECTOR MULTIPLEXER,in file,blamed_fixes:1/1=100%)
+Greg Kroah-Hartman <gregkh@linuxfoundation.org> (maintainer:USB SUBSYSTEM)
+Rob Herring <robh@kernel.org> (maintainer:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
+Krzysztof Kozlowski <krzk+dt@kernel.org> (maintainer:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
+Conor Dooley <conor+dt@kernel.org> (maintainer:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
+linux-usb@vger.kernel.org (open list:USB HIGH SPEED CONNECTOR MULTIPLEXER)
+devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
+linux-kernel@vger.kernel.org (open list)

@@ -1,0 +1,10 @@
+设备 READY。设备正在运行 v19 测试内核（用 `fastboot boot` 以零写盘方式启动，`boot_id=f4166eca-fa37-4c85-bf93-d9ed3c600493`，UTS=`7.4.0-rc7-dwc3v19-hwtest-20261229+`）；watcher、kprobe、防挂起和串口采集都在线，未回生产槽、未刷写。
+
+- watcher 是 `sh /tmp/window-watch.sh`，pid 1628，ppid=1 已脱离；采样间隔 0.5 s，写入 `/var/tmp/v19-hwtest-window/watch.tsv`（交付时超过 340 行）；日志目录为 `/var/tmp/v19-hwtest-window/{watch.tsv,events.log,kprobe.log,dmesg-filter.log,baseline.txt}`。
+- kprobe：13 个探针全部注册成功（`tracing_on=1`、`enable=1`）；用于读取 trace_pipe 的 `cat` 进程 pid 1758；已开始命中：`mux_control_select_delay`、`usb_role_switch_set_role`、`dwc3_set_role`、`__dwc3_set_mode`、`dwc3_qcom_set_role_notifier`（未见 gadget/host reinit 类命中）。
+- 防挂起：`systemd-inhibit` pid 1633 保护 `handle-power-key:sleep:idle`；`systemctl mask --runtime suspend.target` 的结果为 `masked-runtime`。
+- 串口采集（宿主侧）：`serial-tap-keep.sh` pid 1081575，循环重开 `/dev/ttyACM0` 并追加写入 `serial.log`（超过 230 KB，含测试内核启动和 vblank WARN）。我把首条命令 `timeout 700 cat` 换成该循环，因为 ttyGS0 断连会让单条 `cat` 提前退出（本轮已出现约 25 s 空窗）。
+- 基线（`host/baseline.txt`、`watch-initial.tsv`）：gpio29 `out low`；port0 `host [device]` 有 partner，port1 无 partner；UDC `configured/g1/high-speed`；`/sys/class/usb_role` 三个 role-switch 的 wfs=0；结论是 panic 0、BUG 0，106 条 WARN 和 106 行 Call trace 全是显示栈 `drm_crtc_wait_one_vblank`（R2 预期）；`usb_devices` 列在 device role 下读作 `na`（该目录为空，host 枚举时会自动出现 `usbN/N-1`）。
+- 证据归档：`kernel/usb/reports/artifacts/dwc3-v19-hwtest-window-20261229/`（`window-watch.sh`、`window-boot-and-arm.sh`、`serial-tap-keep.sh`、`serial.log`、`ready.md`、`host/*`）。
+- **预期窗口截止**：watcher 和 inhibit 约 **10:36:25** 自然结束（`DUR=700`，提前停止用 `touch /tmp/stop-v19watch`）；串口采集覆盖到 **10:38:42**。
+- 风险/注意：显示栈持续刷 WARN，屏黑是预期，**不要按电源键**；wlan0 未起（带外只有 usb0 和串口）；交付时（10:27:18 起）已观察到物理交叉口动作（port0/port1 出现 `[host]`、`xhci-hcd` 注册、`usb 1-1: new high-speed USB device`、gpio29 翻转），我只做只读观察，未干预；10:28 有一次 usb0 ssh 超时并在 10 s 内自愈。

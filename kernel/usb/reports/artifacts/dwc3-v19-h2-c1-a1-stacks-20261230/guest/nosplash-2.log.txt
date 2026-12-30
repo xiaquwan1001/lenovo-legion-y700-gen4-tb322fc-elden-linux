@@ -1,0 +1,39 @@
+[    3.494024][    T1] systemd[1]: Failed to initialize kmod context: Operation not supported
+[    3.553963][    T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[    3.554841][    T1] systemd[1]: Detected virtualization qemu.
+[    3.556137][    T1] systemd[1]: Detected architecture arm64.
+[    3.579822][    T1] systemd[1]: Initializing machine ID from random generator.
+[    3.586327][    T1] systemd[1]: Hostname set to <a1-guest>.
+[    3.750917][    T1] systemd[1]: Neither libbpf.so.1 nor libbpf.so.0 are installed, cgroup BPF features disabled.
+[    3.871046][    T1] systemd[1]: Queued start job for default target fixture.service.
+[    3.989238][    T1] systemd[1]: Started fixture.service.
+[    4.004210][    T1] systemd[1]: Startup finished in 3.249s (kernel) + 687ms (userspace) = 3.937s.
+[    4.015806][    T1] systemd[1]: System is tainted: unmerged-bin
+[    4.859382][    T1] systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[    4.894065][    T1] systemd[1]: Starting parallel.service...
+[    4.896933][    T1] systemd[1]: plymouth-reboot.service - Show Plymouth Reboot Screen skipped, unmet condition check ConditionKernelCommandLine=!nosplash
+[    7.064324][    T1] systemd[1]: parallel.service: Deactivated successfully.
+[    7.078835][    T1] systemd[1]: Finished parallel.service.
+[    7.084769][    T1] systemd[1]: Reached target shutdown.target - System Shutdown.
+[    7.086741][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[    7.088791][    T1] systemd[1]: systemd-reboot.service: Deactivated successfully.
+[    7.089511][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+[    7.092950][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+[    7.094753][    T1] systemd[1]: Shutting down.
+[    7.203077][    T1] systemd-shutdown[1]: Syncing filesystems and block devices.
+[    7.215523][    T1] systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[    7.330155][    T1] systemd-shutdown[1]: Sending SIGKILL to remaining processes...
+[    7.415927][    T1] systemd-shutdown[1]: Unmounting file systems.
+[    7.461013][    T1] systemd-shutdown[1]: All filesystems unmounted.
+[    7.461363][    T1] systemd-shutdown[1]: Deactivating swaps.
+[    7.462668][    T1] systemd-shutdown[1]: All swaps deactivated.
+[    7.462889][    T1] systemd-shutdown[1]: Detaching loop devices.
+[    7.552149][    T1] systemd-shutdown[1]: All loop devices detached.
+[    7.552410][    T1] systemd-shutdown[1]: Stopping MD devices.
+[    7.556550][    T1] systemd-shutdown[1]: All MD devices stopped.
+[    7.556794][    T1] systemd-shutdown[1]: Detaching DM devices.
+[    7.563507][    T1] systemd-shutdown[1]: All DM devices detached.
+[    7.563929][    T1] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached.
+[    7.573003][    T1] systemd-shutdown[1]: Syncing filesystems and block devices.
+[    7.598511][    T1] systemd-shutdown[1]: Rebooting.
+[    7.608358][    T1] reboot: Restarting system

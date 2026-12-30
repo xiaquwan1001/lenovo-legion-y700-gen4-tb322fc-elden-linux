@@ -1,0 +1,65 @@
+d369dafbe5e4a262f19df396cfe648a32e539383
+978cc0cbc56ebd243b904862f5a0cb4413733fd263fa5c416fd29c23c2d8b775  kernel/usb/patches/h2-held-a/0001-dwc3-h2-lab.patch
+4cb04bf49a35d4cf24dec86b758046bacbffbad39826e05e6df6f8209b7323db  kernel/wifi-bt/patches/replay-20261210-74/0008-elden-0009-13-ath12k-WCN-workaround.patch
+b95fe5b628d12d45f927ec6f57318979e37cb3b8d5086d55aacf7b08ac848072  kernel/wifi-bt/patches/replay-20261210-74/0009-elden-0010-13-WCN7861-pwrseq-Bluetooth.patch
+ecbeb478bf35d4d636f3fd2b7318fd476c160b4b9300b5d336d1dc988ebfd2a0  kernel/audio/patches/replay-20261210-74/0011-elden-0012-13-PMIC-PHY-PCIe.patch
+ M drivers/net/wireless/ath/ath12k/core.c
+ M drivers/net/wireless/ath/ath12k/core.h
+ M drivers/net/wireless/ath/ath12k/hw.h
+ M drivers/net/wireless/ath/ath12k/mhi.c
+ M drivers/net/wireless/ath/ath12k/pci.c
+ M drivers/net/wireless/ath/ath12k/qmi.c
+ M drivers/net/wireless/ath/ath12k/qmi.h
+ M drivers/net/wireless/ath/ath12k/wifi7/hal.c
+ M drivers/net/wireless/ath/ath12k/wifi7/hw.c
+ M drivers/net/wireless/ath/ath12k/wifi7/pci.c
+ M drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c
+ M drivers/power/sequencing/Kconfig
+ M drivers/power/sequencing/pwrseq-qcom-wcn.c
+ M drivers/usb/dwc3/Kconfig
+ M drivers/usb/dwc3/core.c
+ M drivers/usb/dwc3/core.h
+ M drivers/usb/dwc3/debugfs.c
+ M drivers/usb/dwc3/drd.c
+ M drivers/usb/dwc3/ep0.c
+ M drivers/usb/dwc3/gadget.c
+ M drivers/usb/dwc3/io.h
+ M drivers/usb/gadget/udc/core.c
+ M include/linux/usb/gadget.h
+?? include/linux/pwrseq/qcom_wcn.h
+ LOCALVERSION "-h2-held-a-1229" -> "-h2-held-b-1229"
+bdb378b3d1ce1dfddb850c42c80c45fe20ad32a92216814f54a7341441aa1e98  .config
+0c53d264879bc4bae8028db171a6b3c85f4d4d597d8cb3755792a6e9606f5b97  arch/arm64/boot/dts/qcom/Makefile
+b4b798d4ced2ebc49c3bceeb0e7ec337f26a64740f6919979a998103967a3ed0  arch/arm64/boot/dts/qcom/sm8750.dtsi
+592f8d73b2e7b9ce8ebe61777e77169af05fce0e0160921171b239b17b464ad8  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+make: Leaving directory '/tmp/dwc3-h2-held-b'
+-rw-rw-r-- 1 xuqianhui xuqianhui 21474219 Dec 29 20:23 /tmp/dwc3-h2-held-b/arch/arm64/boot/Image.gz
+-rw-rw-r-- 1 xuqianhui xuqianhui   153725 Dec 29 20:21 /tmp/dwc3-h2-held-b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /tmp/dwc3-h2-held-b/System.map（pristine 上游树，无 B5 重构）
+Cacheable calls:   105925 / 152420 (69.50%)
+  Hits:             53634 / 105925 (50.63%)
+    Direct:         17276 /  53634 (32.21%)
+    Preprocessed:   36358 /  53634 (67.79%)
+  Misses:           52291 / 105925 (49.37%)
+Uncacheable calls:  46495 / 152420 (30.50%)
+7.4.0-rc7-h2-held-b-1229+
+1513 modules.order
+ac5ae87f9e06fe3adb59198860fdcb27ecdf7cf741926717b8d4912fd8c4148c  arch/arm64/boot/Image
+12de71871d171ee3225fedaf81e51866d6292925f700fa62efbd37d320fb05e2  arch/arm64/boot/Image.gz
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+ffff80008117c468 t ath12k_wifi7_pci_probe
+ffff8000811dfd48 T dwc3_h2_command
+ffff8000812b02e8 T usb_gadget_h2_hold
+ffff8000812b03e8 T usb_gadget_h2_release
+ffff800081378c50 t pwrseq_qcom_wcn_probe
+PASS

@@ -1,0 +1,67 @@
+--- a/kernel/usb/scripts/hs-mux-h2-lab-device.sh
++++ b/kernel/usb/scripts/hs-mux-h2-lab-device.sh
+@@ -79,11 +79,6 @@
+     rc=$?
+     trap - EXIT HUP INT TERM
+     set +e
+-    # kprobe_profile counts hits even when the ring buffer is stopped.
+-    # Keep the recording interval outside the whole probe-enable interval.
+-    if [ -d "$i/events/$group" ]; then
+-        echo 0 >"$i/events/$group/enable" || rc=1
+-    fi
+     echo 0 >"$i/tracing_on" || rc=1
+     grep -H -E 'entries:|overrun:|dropped events:' "$i"/per_cpu/cpu*/stats >stats.txt || rc=1
+     awk -v names="$events " 'NF && index(names," " $1 " ")' "$tr/kprobe_profile" >profile.txt
+@@ -143,8 +138,8 @@
+     probe r "${fn}_ret" "$fn" "ret=\$retval:s32"
+ done
+ grep -F "$group/" "$tr/kprobe_events" >probes.txt
+-echo 1 >"$i/tracing_on"
+ echo 1 >"$i/events/$group/enable"
++echo 1 >"$i/tracing_on"
+ snapshot() {
+     single || fail link
+     # Parse by name, not by the order in the regset.
+--- a/kernel/usb/scripts/hs-mux-h2-lab.sh
++++ b/kernel/usb/scripts/hs-mux-h2-lab.sh
+@@ -88,18 +88,9 @@
+     mkdir "$dir"
+     exec > >(tee "$dir/host.txt") 2>&1
+     echo "$(date -Ins) mode=$mode boot=$ram lock=$DEVICE_LOCK_HELD port=${port##*/}"
+-    # NCM and the last SSH child may still be settling. Only retry these
+-    # read-only gates; never retry prepare, a failed test or a restore.
+-    for ((n=0;n<8;n++)); do
+-        [[ $(oob "$idcmd") = "$ram" ]] || { echo 'boot mismatch'; exit 1; }
+-        sessions=$(oob 'ss -Hnt state established sport = :22')
+-        if [[ -n $sessions && $(wc -l <<<"$sessions") = 1 && $sessions != *"${TAB#*@}:22"* &&
+-              $(iface "${TAB#*@}" 2>/dev/null || :) = "$net" &&
+-              $(readlink -f "/sys/class/net/$net/device/..") = "$port" ]]; then break; fi
+-        echo "waiting for exclusive link attempt=$n sessions=$(wc -l <<<"$sessions")"
+-        sleep 0.4
+-    done
+-    (( n < 8 )) || { echo 'link busy'; exit 1; }
++    [[ $(oob "$idcmd") = "$ram" && $(iface "${TAB#*@}") = "$net" ]]
++    sessions=$(oob 'ss -Hnt state established sport = :22')
++    [[ $(wc -l <<<"$sessions") = 1 && $sessions != *"${TAB#*@}:22"* ]]
+     newdir "$peer"
+     echo "target=$remote"
+     put "$here/hs-mux-h2-lab-device.sh" "$peer" "$remote/probe.sh"
+@@ -111,7 +102,6 @@
+     cmp "$here/hs-mux-h2-lab-device.sh" "$dir/device/probe.sh"
+     sha256sum "$here/hs-mux-h2-lab-device.sh" | cut -d' ' -f1
+     rm "$dir/device/probe.sh"
+-    if [[ -f $dir/device/witnessed ]]; then mv "$dir/device/witnessed" "$dir/device/witnessed.txt"; fi
+     tail -6 "$dir/device/run.txt"
+     [[ $rc = 0 && ! -e $dir/device/armed ]] || exit 1
+     for ((n=0;n<15;n++)); do
+--- a/kernel/usb/scripts/hs-mux-h2-lab-check.py
++++ b/kernel/usb/scripts/hs-mux-h2-lab-check.py
+@@ -64,7 +64,7 @@
+     gen = int(old) + 1
+     token = f'{owner} {gen}'
+     held = f'state=held owner={owner} gen={gen} error=0 role_lost=0'
+-    require(f'{boot}\n{held}\nnot attached\n' in wifi and read('device/witnessed.txt').strip() == held, 'independent WLAN witness')
++    require(f'{boot}\n{held}\nnot attached\n' in wifi and read('device/witnessed').strip() == held, 'independent WLAN witness')
+     stopped, quiet = mark('SNAP stopped '), mark('SNAP quiet ')
+     drop = mode in ('stale', 'rebind')
+     op = 'drop' if drop else 'release'

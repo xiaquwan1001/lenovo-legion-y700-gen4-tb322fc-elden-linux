@@ -1,0 +1,11 @@
+boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 collector=411aac5774d4ea61ae03fa7139506741427b2026709b9c0974aab155afa2a1a6 functions=dwc3_qcom_remove dwc3_core_remove dwc3_h2_debug_exit dwc3_gadget_exit usb_del_gadget gadget_unbind_driver dwc3_gadget_stop dwc3_gadget_run_stop dwc3_h2_command pm_runtime_barrier kernel_restart kernel_restart_prepare device_shutdown syscore_shutdown machine_restart ksys_sync
+Conflicts=
+Before=
+After=system.slice
+ActiveState=active
+DefaultDependencies=no
+RuntimeMaxUSec=2min 55s
+MainPID=6396
+StandardOutput=null
+StandardError=null
+PASS trace armed

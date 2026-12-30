@@ -1,0 +1,49 @@
+dev-lease: HA2EXB0E -> elden:a1-comp (exclusive)
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+boot=6e12249d-d460-4cbc-9b2e-0ee90305fa04 uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+libplymouth5 26.134.222-3 arm64
+libsystemd-shared 263-1 arm64
+plymouth 26.134.222-3 arm64
+systemd 263-1 arm64
+a4c651778417724f1c9d06190697f071be6d423fdd7e08974f2acc9af36ab669  sbin/plymouthd
+8f0bf9b3bbbbd99c4514d0ef92b01da995120465f039dfa5dc235f9ed2521885  bin/plymouth
+5e56b38e78fbb981cb9e34131785724337b5fbbe3ea9c9ca5a5bb2f98313dc96  lib/aarch64-linux-gnu/plymouth/details.so
+522a26d77c3264325ec0c960ab539cc90d56f8e45f4dd66ff615f6257f1ec25d  lib/aarch64-linux-gnu/libply-splash-core.so.5
+c0d34cb933b92347ff2d2d398a1d19ff8af03204de5417590aa17a85c75d74cc  lib/aarch64-linux-gnu/libply.so.5
+4edcbf1fb863922e8cad51cdcc719161e16ae576d48e64c5bff1740e463a2a97  lib/systemd/systemd
+c602fafccaf842753d8d53c11410010bf4f5f199ce44a06ff9b1f817107d500e  lib/systemd/systemd-executor
+dc7182390df032e1ee9bb7f70849b02781778ab77f1750ad3956bc1764115962  lib/aarch64-linux-gnu/systemd/libsystemd-core-263.so
+ae9122388b287990678173852356ad36e2b80025bd77f588326b1101b9ae96a3  lib/aarch64-linux-gnu/systemd/libsystemd-shared-263.so
+704710c4523a57264492550ad35f0aa0dbc6ffe823f9ac0df7ef8720263e4647  lib/systemd/system/plymouth-reboot.service
+c7ba107db4bd819ea7cfb30293dd7bbe595669d1eaa25238471a55b6845c8bf8  lib/systemd/system/systemd-reboot.service
+edbc6ff413f050085eb271d63731cce7f26283e501cdf22cbd1f6bc7880fe5b5  lib/systemd/system/reboot.target
+Before=systemd-reboot.service
+DropInPaths=
+TimeoutStartUSec=1min 30s
+TimeoutStopUSec=15s
+history=a912cbd1-7462-4b9a-93f1-9f5adab10d04
+starting=84.293034
+signal=84.354278
+signal=84.366706
+final=86.609732
+signals=2 after_signal2_before_final=103 bytes=6649 job_prefix=62 job_bytes=4351 pid1_after_final=0
+history=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+starting=67.558687
+signal=67.636878
+signal=67.650180
+started=70.684216
+final=72.234706
+signals=2 after_signal2_before_final=103 bytes=6709 job_prefix=62 job_bytes=4343 pid1_after_final=4
+history=870045d4-78c0-4398-b2c5-c7993dbe092a
+starting=69.143208
+signal=69.195581
+signal=69.211674
+started=70.389958
+final=71.947771
+signals=2 after_signal2_before_final=105 bytes=6828 job_prefix=63 job_bytes=4413 pid1_after_final=4
+configured
+4
+6e12249d-d460-4cbc-9b2e-0ee90305fa04

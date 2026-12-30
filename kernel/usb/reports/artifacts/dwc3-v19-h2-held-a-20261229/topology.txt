@@ -1,0 +1,18 @@
+S1 DTB cmp: identical
+dtb_sha256=ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924
+SELECT /mux-controller /soc@0/pinctrl@f100000 gpio=29 active-high states=2
+SHARED_PINCTRL /soc@0/usb@a600000 /mux-controller /soc@0/pinctrl@f100000/eusb-mux-state bias-pull-down=True
+/mux-controller not-described=idle-state,enable-gpios,oe-gpios
+/usb-hs-mux not-described=enable-gpios,oe-gpios,vbus-supply
+/pmic-glink/connector@0 not-described=vbus-supply
+LINK /pmic-glink/connector@0/ports/port@0/endpoint <-> /usb-hs-mux/ports/port@0/endpoint
+LINK /pmic-glink/connector@0/ports/port@2/endpoint <-> /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43/port/endpoint
+/pmic-glink/connector@1 not-described=vbus-supply
+LINK /pmic-glink/connector@1/ports/port@0/endpoint <-> /usb-hs-mux/ports/port@1/endpoint
+LINK /pmic-glink/connector@1/ports/port@1/endpoint <-> /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42/port/endpoint
+LINK /usb-hs-mux/ports/port@2/endpoint <-> /soc@0/usb@a600000/ports/port@0/endpoint
+HS_PHY /soc@0/phy@88e3000 repeater=/soc@0/geniqup@ac0000/i2c@a94000/redriver@4f reset-provider=/soc@0/spmi@c400000/pmic@8/gpio@8800 reset-cells=(6, 1)
+LINK /soc@0/usb@a600000/ports/port@1/endpoint <-> /soc@0/phy@88e8000/ports/port@1/endpoint
+LINK /soc@0/phy@88e8000/ports/port@0/endpoint <-> /pmic-glink/connector@0/ports/port@1/endpoint
+SUMMARY reciprocal_links=7 mux_GPIOs=1 SS_bypasses_HS_mux=yes electrical_safety=unproven
+PASS normal/-O

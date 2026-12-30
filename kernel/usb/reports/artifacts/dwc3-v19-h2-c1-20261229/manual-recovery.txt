@@ -1,0 +1,14 @@
+2026-12-30T07:37:09+08:00 host
+fastboot: HA2EXB0E current-slot=b, active _b
+USB before reboot: device absent, NCM SSH down, Tailscale offline last seen >3m
+fastboot reboot: OKAY (0.051s)
+NCM SSH boot=89588704-a674-40ca-8118-36107828986a after 12 s
+uname -r: 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+Active slot: _b
+pstore: (empty)
+h2_hold: absent
+udc a600000.usb state: configured
+battery capacity: 46
+gpu-devfreq-tune.service on production: enabled
+screen teardown: PASS (drm_dpms=Off bl_power=4 fb_blank=4) at 2026-12-30T07:38:04+08:00
+lock: free after teardown

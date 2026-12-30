@@ -1,0 +1,18 @@
+2026-12-30T12:09:22,501921235+08:00 mode=pulse boot=65dc59b5-dc98-4dff-8a53-1e3cfa9681fa lock=1 port=1-7
+target=/tmp/h2b.4xrSKiqW
+Running as unit: run-p7273-i21441.service; invocation ID: dd1adf12c8d04a13afe59e4406f5d7ef
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.340s
+             CPU time consumed: 442ms
+                   Memory peak: 5.9M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+2026-12-30T12:08:14,713595161+08:00 SNAP final DCTL=0x00f00000 DSTS=0x00d20324 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=7275 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+ debug_locks:                             1
+state=fenced owner=7275 gen=3 error=-116 role_lost=0
+rollback still armed
+active
+exit=0
+2026-12-30T12:09:30,426708269+08:00 WLAN SSH fenced boot=65dc59b5-dc98-4dff-8a53-1e3cfa9681fa USB absent
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 1

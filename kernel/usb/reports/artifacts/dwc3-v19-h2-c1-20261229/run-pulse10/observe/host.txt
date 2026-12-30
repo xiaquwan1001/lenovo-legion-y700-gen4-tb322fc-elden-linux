@@ -1,0 +1,16 @@
+2026-12-30T07:26:47,189432289+08:00 mode=observe boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 lock=1 port=1-7
+target=/tmp/h2b.NTqfbLq6
+Running as unit: run-p3595-i12897.service; invocation ID: 3743b116bff842c8bb1b0953f9817aef
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1.209s
+             CPU time consumed: 165ms
+                   Memory peak: 7.2M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-30T07:25:38,335414253+08:00 SNAP before DCTL=0x80f00000 DSTS=0x000214c8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-30T07:25:38,336468009+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-30T07:26:49,713183376+08:00 NCM SSH same boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04

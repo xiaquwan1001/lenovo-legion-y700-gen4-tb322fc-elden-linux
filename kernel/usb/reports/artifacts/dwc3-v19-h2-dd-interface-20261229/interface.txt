@@ -1,0 +1,62 @@
+SOURCE commit=d369dafbe5e4a262f19df396cfe648a32e539383
+BLOB drivers/usb/dwc3/gadget.c 9164698fffd8aef62f76cc24ba44c1b919aa9070
+BLOB drivers/usb/dwc3/core.c 46d793d20576cf932d89874dc52c498b5ddf44ba
+BLOB drivers/usb/dwc3/core.h d552d86d4e2e68aedbb3f340292811c003346fb4
+BLOB drivers/usb/dwc3/gadget.h 45f113b3c146c5e208003fd3a3f0dcb47d3b4ead
+BLOB drivers/usb/dwc3/dwc3-qcom.c d9f7bfcdc0cd3bbd58d027b0006144d0646bff71
+BLOB drivers/usb/gadget/udc/core.c e6bf83604e7f12c031b8c16ff182d4d36a9a3683
+COMPILED functions_extracted=38
+H2 DEVICE->DEVICE LIFECYCLE FIXTURE (S1 verbatim functions)
+stubs=register-HLT/CSFRST,PM,IRQ,workqueue,lock,callbacks,QCOM scratch; no concurrency/wire
+CASE A1 run-stopped ret=0 runstop=0 hlt=1 pullups=0 sleep_calls=1
+CASE A2 run-started ret=0 runstop=1 hlt=0 pullups=1 speed_calls=1 sleep_calls=1
+CASE A3 udc-disconnect ret=0 connected=0 driver_disconnect=1 runstop=0 hlt=1 pullups=0
+CASE A4 hlt-timeout ret=-ETIMEDOUT connected=1 driver_disconnect=1 state=NOTATTACHED pullups=0 runstop=0 hlt=0
+CASE A5 hlt-timeout-retry ret=0 connected=0 driver_disconnect=1 dctl_writes=0 hlt_polls=0 hlt=0
+CASE A6 start-hlt-timeout ret=-ETIMEDOUT connected=0 pullups=1 runstop=1 hlt=1 hlt_polls=2000
+CASE A7 start-hlt-timeout-retry ret=0 connected=1 dctl_writes=0 hlt_polls=0 event_setup=0 start_config=0 hlt=1
+CASE A8 start-config-fail ret=0 connected=1 start_config=1 ep0_enables=0 runstop=1 hlt=0
+CASE A9a direct-start-config-fail ret=-EIO ep0_enables=0 ep_disable=0
+CASE A9b direct-start-ep0-fail ret=-ENOMEM ep0_enables=1 ep1_enables=0 ep_disable=0
+CASE A9c direct-start-ep1-fail ret=-EIO ep0_enables=1 ep1_enables=1 ep_disable=1
+CASE A10 pm-suspended-disconnect ret=0 connected=0 driver_disconnect=1 dctl_writes=0 runstop=1 pullups=1 state=7
+CASE A11 pm-get-error ret=-EIO connected=1 driver_disconnect=1 dctl_writes=0 runstop=1 pullups=1 pm_put=1 set_susp=1
+CASE A12 pm-get-zero-disconnect ret=0 connected=0 driver_disconnect=1 dctl_writes=0 runstop=1 pullups=1 state=7 pm_put=1
+CASE A13 ep0-timeout-then-hlt ret=0 wait=1 1 reset=1/1 ep0state=0 runstop=0 hlt=1 state=0
+CASE B1 core-soft-reset ret=0 csfrtst=0 runstop=0 dctl_writes=1 polls=2 udelay=0
+CASE B2 core-soft-reset-timeout ret=-ETIMEDOUT csfrtst=1 runstop=0 udelay=1000 warn=1
+CASE B3 core-soft-reset-host-mode ret=0 dctl_writes=0 runstop=1
+CASE B4 setmode-d-to-d-with-requested-N current=D glue=0 scratch=0/0 role_exits=0+0 reinit=0+0 dctl_writes=0 running=1
+CASE B5 setmode-D-to-H-host-init-fail current=H gadget_exit=1 host_init=1 msleep100=1
+CASE B6 setmode-H-to-D-reset+init-fail current=D host_exit=1 event_setup=1 gadget_init=1 csfrtst=1 udelay=1000 warn=1
+CASE B7 auto-suspend-resume ret=0 suspend_softconnect=1 suspend_runstop=0 resume_runstop=1 resume_hlt=0 event_setup=1 core_exit=1 core_init_resume=1 sync_irq=1
+CASE B8 gadget-suspend-stop-timeout ret=-EAGAIN runstop=1 hlt=0 pullups=1 softconnect=1 disconnect_sleepable=0 event_setup=1
+CASE B9 gadget-suspend-stop-timeout+reconnect-reset-timeout ret=-EAGAIN runstop=0 hlt=0 pullups=0 csfrtst=1 event_setup=0 warn=1 udelay=1000
+CASE B10 resume-common-connect-fail ret=0 core_init_resume=1 event_setup=0 csfrtst=1 pullups=0 warn=1 udelay=1000
+CASE B11 err-recovery-from-halted count=1 state=0 runstop=1 hlt=0 pullups=1 softconnect=1 event_setup=1 disconnect_sleepable=1 sync_irq=1
+CASE B12 err-recovery-over-cap count=4 state=2 runstop=0 hlt=1 event_setup=0 disconnect_sleepable=1
+CASE B13 err-recovery-softconnect-false state=0 runstop=0 hlt=1 event_setup=0 disconnect_sleepable=1
+CASE B14 resume-after-normal-disconnect ret=0 runstop=0 hlt=1 softconnect=0 event_setup=0
+CASE C1 deactivate-activate deactivate_runstop=0 activate_runstop=1 activate_hlt=0 driver_disconnect=1 event_setup=1
+CASE C2 deferred-connect-then-activate deferred_dctl_writes=1 activate_runstop=1 activate_hlt=0 event_setup=1
+CASE C3 vbus-event-reconnect scheduled=1 runstop=1 hlt=0 connected=1 event_setup=1
+CASE C4 bind-autoconnect ret=0 started=1 allow=1 runstop=1 hlt=0 connected=1 bind_cb=1 irq_req=1 event_setup=1 uevent=1
+CASE C5 bind-start-timeout ret=-ETIMEDOUT started=0 driver=0 bind=1 unbind=1 irq_req=1 free_irq=1 pullups=1 runstop=1 hlt=1 uevent=0
+CASE C6 rebind-after-timeout ret=0 connected=1 dctl_writes=0 hlt_polls=0 event_setup=0 runstop=1 hlt=1 bind=1 unbind=0 uevent=1
+CASE C7 unbind-normal started=0 allow=0 driver=0 disconnect_cb=1 unbind_cb=1 free_irq=1 runstop=0 hlt=1 pullups=0
+CASE C8 unbind-disconnect-timeout started=0 driver=0 disconnect_cb=1 unbind_cb=1 runstop=0 hlt=0 connected_bit=1
+CASE C9 sysfs-disconnect-connect disconnect_ret=10 connect_ret=8 started=1 driver_kept=1 irq_req=1 event_setup=1 runstop=1 hlt=0
+CASE C10 sysfs-connect-start-failure ret=8 started=0 connected_bit=1 irq_req=1 runstop=0 hlt=1 dctl_writes=0
+CASE C11 sysfs-disconnect-timeout ret=10 started=0 driver=0 driver_disconnect=1 runstop=0 hlt=0 connected_bit=1
+CASE D1 qcom-runstop-false writes=0 hs=10100000 ss=1000000 pm_get=0
+CASE D2 qcom-runstop-true writes=2 hs=10100000 ss=1000000 role=2 mark_busy=1
+CASE D3 runstop-start-timeout-with-glue ret=-ETIMEDOUT hs=10100000 ss=1000000 pullups=1 hlt=1
+CASE D4.0 qcom-role 2->0 hs=0 ss=0 role=0 pm_get=1
+CASE D4.1 qcom-role 2->1 hs=0 ss=0 role=1 pm_get=1
+CASE D4.2 qcom-role 1->0 hs=10100000 ss=1000000 role=0 pm_get=1
+CASE D4.3 qcom-role 0->2 hs=10100000 ss=1000000 role=2 pm_get=1
+CASE D4.4 qcom-role 0->1 hs=10100000 ss=1000000 role=1 pm_get=1
+CASE D4.5 qcom-role 1->1 hs=0 ss=0 role=1 pm_get=0
+CASE D4.6 qcom-role 2->2 hs=10100000 ss=1000000 role=2 pm_get=0
+CASE D5 qcom-role-pm-fail hs=10100000 ss=1000000 role=2 pm_get=1 pm_put=0
+SUMMARY failures=0

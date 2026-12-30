@@ -1,0 +1,73 @@
+# dt-binding check log — dwc3 v19 0001 (Documentation/devicetree/bindings/usb/usb-hs-mux.yaml)
+# date:   2026-12-29
+# tree:   /tmp/dwc3-v18-base-20261227 (scratch copy of the v18 base; repo tree untouched)
+# file:   copied from kernel/dwc3/usb/drafts/dwc3-v19-20261229/0001-work/usb-hs-mux.yaml
+#         sha256 8485b31883457f80a779f105b8801f82cdd16898458f5f2bbf2ad56acb1fd258
+#         (source copy and scratch-tree copy verified identical)
+# tools:  dt-doc-validate 2026.9, dt-validate 2026.9 (dtschema 2026.9), yamllint present
+
+$ cp usb-hs-mux.yaml Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+$ rm -f Documentation/devicetree/bindings/processed-schema.json \
+        Documentation/devicetree/bindings/.dt-binding.checked \
+        Documentation/devicetree/bindings/.dt-style.checked \
+        Documentation/devicetree/bindings/.yamllint.checked \
+        Documentation/devicetree/bindings/usb/usb-hs-mux.example.dtb \
+        Documentation/devicetree/bindings/usb/usb-hs-mux.example.dts \
+        Documentation/devicetree/bindings/usb/.*usb-hs-mux*.cmd
+$ make ARCH=arm64 CHECK_DTBS=y DT_SCHEMA_FILES=usb/usb-hs-mux.yaml dt_binding_check
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   ./Documentation/devicetree/bindings
+  LINT    ./Documentation/devicetree/bindings
+  STYLE   ./Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/usb/usb-hs-mux.example.dts
+  DTC [C] Documentation/devicetree/bindings/usb/usb-hs-mux.example.dtb
+rc=0
+# note: CHECK_DTBS=y is required for the example dtb to be run through dt-validate;
+#       scripts/Makefile.dtbs cmd_dtb_check is a no-op when CHECK_DTBS is empty.
+#       No dt-validate output = pass.
+
+$ make ARCH=arm64 dt_binding_check DT_SCHEMA_FILES=usb/usb-hs-mux.yaml
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  DTEX    Documentation/devicetree/bindings/usb/usb-hs-mux.example.dts
+  DTC [C] Documentation/devicetree/bindings/usb/usb-hs-mux.example.dtb
+rc=0
+
+# individual validators on the binding file (silent output = pass)
+$ dt-doc-validate -u Documentation/devicetree/bindings Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+rc=0
+$ python3 scripts/dtc/dt-check-style Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+rc=0
+$ yamllint -f parsable -c Documentation/devicetree/bindings/.yamllint Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+rc=0
+$ dt-validate -l usb/usb-hs-mux.yaml -u Documentation/devicetree/bindings \
+        -p Documentation/devicetree/bindings/processed-schema.json \
+        Documentation/devicetree/bindings/usb/usb-hs-mux.example.dtb
+rc=0
+
+# negative controls (temporary copies in the scratch tree, restored afterwards; proves the
+# checks above are live and that the schema rejects what it is supposed to reject)
+$ # (1) add 'bogus-prop;' to the usb-hs-mux node in the example
+Documentation/devicetree/bindings/usb/usb-hs-mux.example.dtb: usb-hs-mux (usb-hs-mux): 'bogus-prop' does not match any of the regexes: '^pinctrl-[0-9]+$'
+        from schema $id: http://devicetree.org/schemas/usb/usb-hs-mux.yaml
+$ # (2) delete port@1 from the example (on top of (1))
+Documentation/devicetree/bindings/usb/usb-hs-mux.example.dtb: usb-hs-mux (usb-hs-mux): 'bogus-prop' does not match any of the regexes: '^pinctrl-[0-9]+$'
+        from schema $id: http://devicetree.org/schemas/usb/usb-hs-mux.yaml
+Documentation/devicetree/bindings/usb/usb-hs-mux.example.dtb: usb-hs-mux (usb-hs-mux): ports: 'port@1' is a required property
+        from schema $id: http://devicetree.org/schemas/usb/usb-hs-mux.yaml
+# then restored the delivered yaml: rerun clean, rc=0 (see the make run at the top).
+
+# patch sanity (in a throwaway dir holding the base MAINTAINERS)
+$ patch -p1 --dry-run < kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-usb-hs-connector-mux.patch
+checking file Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+checking file MAINTAINERS
+rc=0
+
+# commit message style gate (repo script)
+$ python3 kernel/upstream/scripts/msg-style-check.py \
+        kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-usb-hs-connector-mux.patch
+== kernel/dwc3/usb/drafts/dwc3-v19-20261229/v19-0001-dt-bindings-usb-add-usb-hs-connector-mux.patch
+   subject: dt-bindings: usb: add USB HS connector mux
+   长度: 正文 8 行(不含 2 行 trailer) / 最长行 70 列 / 2 段
+   OK
+VERDICT: GREEN
+rc=0

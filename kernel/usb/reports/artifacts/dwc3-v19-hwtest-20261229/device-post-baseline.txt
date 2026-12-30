@@ -1,0 +1,54 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+===uname===
+7.4.0-rc7-dwc3v19-hwtest-20261229+
+9906c7e0-a4ca-4c5e-a822-6269f0936bf3
+205.76 1606.58
+===v19-core-dmesg===
+[    0.054369] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.054380] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43
+[    0.054490] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.054500] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42
+[    0.055514] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.055598] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.055690] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.055698] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.055705] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.055800] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.299311] [    T102] gpio-mux mux-controller: 2-way mux-controller registered
+[    4.133887] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@1
+[    4.137310] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@0
+[    4.223959] [    T126] ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: PPM init succeeded after 11 attempts
+===dwc3-dmesg===
+[    0.000000] [      T0] Linux version 7.4.0-rc7-dwc3v19-hwtest-20261229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Tue Dec 29 09:41:17 CST 2026
+[    4.683262] [    T349] [camera] no modules for 7.4.0-rc7-dwc3v19-hwtest-20261229+ (nothing under /usr/lib/modules/7.4.0-rc7-dwc3v19-hwtest-20261229+)
+[    4.693066] [      T1] [init] Alpine rootfs up, kernel 7.4.0-rc7-dwc3v19-hwtest-20261229+
+[    5.172560] [      T1] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/7.4.0-rc7-dwc3v19-hwtest-20261229+/modules.devname
+===warn-by-func===
+    187 drm_crtc_wait_one_vblank
+      4 clk_core_unprepare
+      4 clk_core_disable
+===oops-bug===
+Oops/Internal/BUG lines: 0
+Call trace lines: 195
+panic lines: 0
+tainted: 512
+===devlink===
+Failed to create device link: 7
+[    0.392397] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.392436] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    0.403170] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    0.456975] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.462285] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    4.133887] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@1
+[    4.137310] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@0
+Fixed dependency cycle: 143
+===role/mux/typec/udc/gpio===
+muxchip0
+0 0 0 
+ctrl role=device
+host [device]
+host [device]
+ gpio29  : out low  func0 2mA pull down
+configured
+g1
+high-speed

@@ -1,0 +1,22 @@
+SOURCE commit=d369dafbe5e4a262f19df396cfe648a32e539383 patch_sha256=978cc0cbc56ebd243b904862f5a0cb4413733fd263fa5c416fd29c23c2d8b775
+COMPILED functions_extracted=52
+CYCLES 1000 release=500 drop=500 RS_writes=1000 disconnect=1000 pins=1000 get=2000 put=3000 failures=0
+FAULT stop-late-halt ret=-110 state=4 retries=100 RS_writes=0 PM_delta=1
+FAULT start-timeout ret=-110 state=4 retries=100 RS_writes=1 PM_delta=1
+FAULT resume-error ret=-5 state=4 retries=100 RS_writes=0 PM_delta=1
+FAULT recovery-work ret=-16 state=4 retries=100 RS_writes=0 PM_delta=1
+FAULT role-lost-at-start ret=-5 state=4 retries=100 RS_writes=1 PM_delta=1
+CONTROLS admission-low fresh-session high-only drop failures=0
+PULSE while-held ret=0 state=0 RS_writes=1
+FAIL line 97: low-high must revoke old intent
+PULSE disconnect-callback ret=0 state=0 RS_writes=1
+FAIL line 97: low-high must revoke old intent
+PULSE during-pullup ret=0 state=0 RS_writes=1 final_RS=1
+FAIL line 124: pulse after authorized start must not publish success
+PULSE pending-drop ret=0 state=0 RS_writes=1
+FAIL line 153: pending work after stale drop
+HIGH deferred-before-drop state=0 RS_writes=1
+FAIL line 164: old high replayed after drop
+STRESS failures=5
+exit=1
+cc/clang ASan+UBSan: identical stdout and status

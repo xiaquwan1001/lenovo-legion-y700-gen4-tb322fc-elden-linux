@@ -1,0 +1,142 @@
+51
+SUMMARY failures=0
+PASS dd-0-to-1-success: phase=ENUMERATED events=16
+PASS dd-1-to-0-success: phase=ENUMERATED events=16
+PASS reject-without-dd-capability: phase=ACTIVE events=5
+PASS reject-non-device-to-device: phase=ACTIVE events=5
+PASS reject-same-port-repeat: phase=ACTIVE events=5
+PASS reject-no-owner: phase=ACTIVE events=5
+PASS reject-owner-without-active-port: phase=ACTIVE events=5
+PASS reject-active-host-role: phase=ACTIVE events=5
+PASS duplicate-request-does-not-replace-target: phase=PREPARING events=4
+PASS stop-failure-function_disconnect: phase=FENCED events=8
+PASS stop-failure-transfers_drained: phase=FENCED events=9
+PASS stop-failure-irq_quiet: phase=FENCED events=10
+PASS stop-failure-udc_halted: phase=FENCED events=11
+PASS stop-failure-restart_fenced: phase=FENCED events=12
+PASS stop-failure-pm_fenced: phase=FENCED events=13
+PASS out-of-order-stop: phase=FENCED events=8
+PASS premature-held: phase=FENCED events=8
+PASS extra-stop: phase=FENCED events=14
+PASS external-write-invalidates-generation: phase=FENCED events=15
+PASS pre-select-missing-isolated: phase=FENCED events=15
+PASS pre-select-missing-vbus_safe: phase=FENCED events=15
+PASS pre-select-missing-ss_safe: phase=FENCED events=15
+PASS pre-select-missing-target_present: phase=FENCED events=15
+PASS pre-select-missing-fresh_role: phase=FENCED events=15
+PASS post-select-missing-isolated: phase=FENCED events=16
+PASS post-select-missing-vbus_safe: phase=FENCED events=16
+PASS post-select-missing-ss_safe: phase=FENCED events=16
+PASS post-select-missing-target_present: phase=FENCED events=16
+PASS post-select-missing-fresh_role: phase=FENCED events=16
+PASS post-select-missing-stable: phase=FENCED events=16
+PASS abort-after-held: phase=ABORTED events=15
+PASS local-start-needs-new-bus-reset: phase=STARTED events=15
+PASS checker-rejects-prepare-no-owner: checker_accepts=False
+PASS checker-rejects-prepare-no-active-port: checker_accepts=False
+PASS checker-rejects-prepare-active-host: checker_accepts=False
+PASS checker-rejects-start-before-held: checker_accepts=False
+PASS checker-rejects-stale-generation: checker_accepts=False
+PASS checker-rejects-completion-after-invalidation: checker_accepts=False
+PASS checker-rejects-extra-stop: checker_accepts=False
+SUMMARY passed=39 failed=0 total=39
+PASS dd-0-to-1-success: phase=ENUMERATED events=16
+PASS dd-1-to-0-success: phase=ENUMERATED events=16
+PASS reject-without-dd-capability: phase=ACTIVE events=5
+PASS reject-non-device-to-device: phase=ACTIVE events=5
+PASS reject-same-port-repeat: phase=ACTIVE events=5
+PASS reject-no-owner: phase=ACTIVE events=5
+PASS reject-owner-without-active-port: phase=ACTIVE events=5
+PASS reject-active-host-role: phase=ACTIVE events=5
+PASS duplicate-request-does-not-replace-target: phase=PREPARING events=4
+PASS stop-failure-function_disconnect: phase=FENCED events=8
+PASS stop-failure-transfers_drained: phase=FENCED events=9
+PASS stop-failure-irq_quiet: phase=FENCED events=10
+PASS stop-failure-udc_halted: phase=FENCED events=11
+PASS stop-failure-restart_fenced: phase=FENCED events=12
+PASS stop-failure-pm_fenced: phase=FENCED events=13
+PASS out-of-order-stop: phase=FENCED events=8
+PASS premature-held: phase=FENCED events=8
+PASS extra-stop: phase=FENCED events=14
+PASS external-write-invalidates-generation: phase=FENCED events=15
+PASS pre-select-missing-isolated: phase=FENCED events=15
+PASS pre-select-missing-vbus_safe: phase=FENCED events=15
+PASS pre-select-missing-ss_safe: phase=FENCED events=15
+PASS pre-select-missing-target_present: phase=FENCED events=15
+PASS pre-select-missing-fresh_role: phase=FENCED events=15
+PASS post-select-missing-isolated: phase=FENCED events=16
+PASS post-select-missing-vbus_safe: phase=FENCED events=16
+PASS post-select-missing-ss_safe: phase=FENCED events=16
+PASS post-select-missing-target_present: phase=FENCED events=16
+PASS post-select-missing-fresh_role: phase=FENCED events=16
+PASS post-select-missing-stable: phase=FENCED events=16
+PASS abort-after-held: phase=ABORTED events=15
+PASS local-start-needs-new-bus-reset: phase=STARTED events=15
+PASS checker-rejects-prepare-no-owner: checker_accepts=False
+PASS checker-rejects-prepare-no-active-port: checker_accepts=False
+PASS checker-rejects-prepare-active-host: checker_accepts=False
+PASS checker-rejects-start-before-held: checker_accepts=False
+PASS checker-rejects-stale-generation: checker_accepts=False
+PASS checker-rejects-completion-after-invalidation: checker_accepts=False
+PASS checker-rejects-extra-stop: checker_accepts=False
+SUMMARY passed=39 failed=0 total=39
+lookup=fwnode
+PASS earlier parent before later mux
+PASS earlier defer before later mux
+PASS disabled parent skipped
+PASS unmarked parent skipped
+PASS direct parent with bare port
+PASS same endpoint port first
+PASS non-graph reference
+PASS no match
+PASS usb-b parent
+lookup=device
+PASS earlier parent before later mux
+PASS earlier defer before later mux
+PASS disabled parent skipped
+PASS unmarked parent skipped
+PASS direct parent with bare port
+PASS same endpoint port first
+PASS non-graph reference
+PASS no match
+PASS usb-b parent
+PASS failed second registration: no direct/graph/USB-B early lookup
+PASS no cleanup of inherited role
+PASS long device name
+PASS HS mux probe does not request a route
+PASS first matching device forwarded
+PASS active repeat after external change
+PASS in-place role swap
+PASS idle peer cannot reset owner
+PASS cleanup resets claimed role
+PASS first matching host on port1
+PASS initial NONE forwarded
+PASS select failure propagates
+PASS NONE independent of broken mux
+PASS recover after select error
+PASS failed NONE never revives owner
+PASS failed NONE fences a fresh move
+PASS fresh request after NONE retry
+PASS same-role busy
+PASS detach does not select waiting peer
+PASS repeated stale report still blocked
+PASS fresh attach after peer detach
+PASS opposite-role busy
+PASS detach does not select waiting peer
+PASS repeated stale report still blocked
+PASS fresh attach after peer detach
+PASS broken mux cannot revive disconnected port
+PASS one-shot disconnect not lost
+core: 45/45 passed
+PASS failed set does not claim success
+PASS reserve route on partial set
+PASS same connector may retry
+PASS reverse overlap rejected
+PASS reverse detach without automatic handoff
+PASS reverse stale retry rejected
+PASS reverse fresh report
+PASS deselect error reported before controller set
+PASS deselect failure does not block NONE
+PASS reselect after failed deselect
+retry/reverse: 10/10 passed
+PASS cc/clang baseline and archive, model/-O/archive, S1, cc/clang H2 witnesses against archive

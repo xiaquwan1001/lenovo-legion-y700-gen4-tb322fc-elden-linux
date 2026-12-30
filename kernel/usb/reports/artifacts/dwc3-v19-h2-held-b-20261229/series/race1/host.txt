@@ -1,0 +1,19 @@
+2026-12-29T21:48:11,632815145+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.WFYdOEk4
+Running as unit: run-p7691-i1201.service; invocation ID: 9c36ca969135423881779e505ffa3d54
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.923s
+             CPU time consumed: 204ms
+                   Memory peak: 6.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:01,651622870+08:00 END release 7693 5
+2026-12-29T21:47:01,658619678+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:02,495938970+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00037aa0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=5 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:16,906758165+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race1 5 1503 80->81 118 172 162 81 1 0 -
+PASS 1 rounds

@@ -1,0 +1,186 @@
+2026-12-29T20:30:11+08:00
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+boot-h2.img: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+OOB host=eno1 target=wlan0 boot=a8c1aba0-77fa-4e9a-b542-1daa9124f64b NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+uptime=23922.21 181971.49
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=100
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+PASS pre
+[deploy-modules] from= uts=7.4.0-rc7-h2-held-b-1229+ target=root@192.168.7.1
+[deploy-modules] bundle=device/out/dwc3-h2-held-b-1229/modules-h2.tar.gz uts=7.4.0-rc7-h2-held-b-1229+ ko=1513
+backup=none
+[deploy-modules] WARN 设备在跑 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，部署的是 7.4.0-rc7-h2-held-b-1229+（DEPLOY_ANY_UTS=1 放行）
+[deploy-modules] vermagic=7.4.0-rc7-h2-held-b-1229+ SMP preempt mod_unload aarch64
+[deploy-modules] installed (atomic swap)
+[deploy-modules] verify: local=1513 device=1513 sample_sha_ok=1
+[deploy-modules] DONE uts=7.4.0-rc7-h2-held-b-1229+
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+uptime=23926.36 182001.95
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=100
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS post
+2026-12-29T20:30:18+08:00
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（42s）
+[to-fastboot] fastboot ok
+[fb-guard] OK active=b（fastboot boot 安全）
+Sending 'boot.img' (84212 KB)                      OKAY [  1.917s]
+Booting                                            OKAY [ 10.106s]
+Finished. Total time: 12.059s
+NCM SSH boot=eac917af-edf8-456e-bfaa-bca6fdc766e8 after 26 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-h2-held-b-1229+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+Running timer as unit: h2b-outer.timer
+Will run service as unit: h2b-outer.service
+active
+2026-12-29T20:30:41,811804458+08:00
+0000:00:00.0
+0000:01:00.0
+lo
+tailscale0
+usb0
+wlan0
+/sys/bus/pci/drivers/ath12k_wifi7_pci
+uts=7.4.0-rc7-h2-held-b-1229+
+boot_id=eac917af-edf8-456e-bfaa-bca6fdc766e8
+uptime=31.11 230.18
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=100
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=38
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+state=idle owner=0 gen=0 error=0 role_lost=0
+ gpio29  : out low  func0 2mA pull down
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+PASS ram
+OOB host=eno1 target=wlan0 boot=eac917af-edf8-456e-bfaa-bca6fdc766e8 NCM=cdc_ncm port=1-7
+2026-12-29T20:31:55,503361184+08:00 mode=observe boot=eac917af-edf8-456e-bfaa-bca6fdc766e8 lock=1 port=1-7
+target=/tmp/h2b.nLdMJH40
+Running as unit: run-p2977-i4412.service; invocation ID: bc60a3b723d14fb5aeb0da8ddd11282f
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1.038s
+             CPU time consumed: 67ms
+                   Memory peak: 6M (swap: 0B)
+71be111029fe68f4aa39232888751ab557fb65a184c57a12cb85b5f85174a85d
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-29T20:30:45,637853004+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0002b350 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-29T20:30:45,638244412+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-29T20:31:59,121641226+08:00 NCM SSH same boot=eac917af-edf8-456e-bfaa-bca6fdc766e8
+2026-12-29T20:31:59,144837912+08:00 mode=normal boot=eac917af-edf8-456e-bfaa-bca6fdc766e8 lock=1 port=1-7
+target=/tmp/h2b.cGuzF4zP
+Running as unit: run-p3459-i12808.service; invocation ID: 239bd5252ef84fd6b0081d741b683065
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.848s
+             CPU time consumed: 169ms
+                   Memory peak: 5.9M (swap: 0B)
+71be111029fe68f4aa39232888751ab557fb65a184c57a12cb85b5f85174a85d
+2026-12-29T20:30:51,294487498+08:00 END release 3461 1
+2026-12-29T20:30:51,301059660+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:30:52,133310868+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00030b18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:32:05,567684488+08:00 NCM SSH same boot=eac917af-edf8-456e-bfaa-bca6fdc766e8
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+device/out/dwc3-h2-held-b-1229/window1/normal1: FAIL: kernel fault
+2026-12-29T20:32:05,633413255+08:00 restore experiment_rc=1
+normal reboot SSH rc=0
+NCM SSH boot=5e4c190a-d890-4552-ad50-a98fbdfc0983 after 35 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=5e4c190a-d890-4552-ad50-a98fbdfc0983
+uptime=14.34 89.55
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=99
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=49
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+PASS restored
+2026-12-29T20:32:43+08:00
+PASS restored production _b experiment_rc=1

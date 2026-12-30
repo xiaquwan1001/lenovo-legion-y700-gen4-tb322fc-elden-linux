@@ -1,0 +1,2 @@
+34.561854] [    T517] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+34.562668] [    T517] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#5: kworker/5:2/517

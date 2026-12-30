@@ -1,0 +1,636 @@
+# usb-hs-mux D->D prepare/held/commit model
+
+# host-only synthetic lifecycle; no hardware or kernel execution
+
+SUMMARY passed=58 failed=0 total=58
+
+CASE dd-0-to-1-success PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   ok       SELECTED->STABLE     route=1       target=1
+013 g=1 commit   ok         STABLE->AUTHORIZED route=1       start_authorized=yes
+014 g=1 start    ok     AUTHORIZED->STARTED    route=1       target=1 local_session=new
+015 g=1 reset    ok        STARTED->STARTED    route=1       usb_bus_session=new
+016 g=1 configured ok        STARTED->ENUMERATED route=1       enumeration=new_session
+
+CASE dd-1-to-0-success PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=1       port=1 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=1       target=0 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=1       target=0 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=1       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=1       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=1       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=1       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=1       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=1       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=1       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=0       target=0
+012 g=1 stable   ok       SELECTED->STABLE     route=0       target=0
+013 g=1 commit   ok         STABLE->AUTHORIZED route=0       start_authorized=yes
+014 g=1 start    ok     AUTHORIZED->STARTED    route=0       target=0 local_session=new
+015 g=1 reset    ok        STARTED->STARTED    route=0       usb_bus_session=new
+016 g=1 configured ok        STARTED->ENUMERATED route=0       enumeration=new_session
+
+CASE reject-without-dd-capability PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=dd_capability_unproven dd_capable=no
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+
+CASE reject-non-device-to-device PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=H
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=not_device_to_device dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+
+CASE reject-same-port-repeat PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=0 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=target_is_active_port dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+
+CASE reject-no-owner PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=no
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_active_owner dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+
+CASE reject-owner-without-active-port PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=-       port=- role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=-       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=-       reason=no_active_owner dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=-       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=-       reason=commit_not_authorized
+
+CASE reject-active-host-role PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=H owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=not_device_to_device dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+
+CASE duplicate-request-does-not-replace-target PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 request  reject     ACTIVE->ACTIVE     route=0       reason=request_already_pending
+004 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+
+CASE stop-failure-function_disconnect PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     fail    PREPARING->FENCED     route=0       name=function_disconnect reason=negative_completion
+005 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+006 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+007 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+008 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE stop-failure-transfers_drained PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     fail    PREPARING->FENCED     route=0       name=transfers_drained reason=negative_completion
+006 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+007 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+008 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+009 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE stop-failure-irq_quiet PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     fail    PREPARING->FENCED     route=0       name=irq_quiet reason=negative_completion
+007 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+008 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+009 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+010 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE stop-failure-udc_halted PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     fail    PREPARING->FENCED     route=0       name=udc_halted reason=negative_completion
+008 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+009 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+010 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+011 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE stop-failure-restart_fenced PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     fail    PREPARING->FENCED     route=0       name=restart_fenced reason=negative_completion
+009 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+010 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+011 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+012 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE stop-failure-pm_fenced PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     fail    PREPARING->FENCED     route=0       name=pm_fenced reason=negative_completion
+010 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+011 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+012 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+013 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE out-of-order-stop PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     fail    PREPARING->FENCED     route=0       name=transfers_drained reason=out_of_order expected=function_disconnect
+005 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+006 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+007 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+008 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE premature-held PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 held     fail    PREPARING->FENCED     route=0       reason=stop_evidence_incomplete
+005 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+006 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+007 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+008 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE extra-stop PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 stop     fail    PREPARING->FENCED     route=0       name=pm_fenced reason=extra_completion
+011 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+012 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+013 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+014 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE external-write-invalidates-generation PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=2 external fail         HELD->FENCED     route=0       kind=controller_role_write old_generation=1 new_generation=2 reason=generation_invalidated
+012 g=2 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+013 g=2 select   reject     FENCED->FENCED     route=0       reason=not_held
+014 g=2 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+015 g=2 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE pre-select-missing-isolated PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   fail         HELD->FENCED     route=0       reason=selection_evidence_missing missing=isolated
+012 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+013 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+014 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+015 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE pre-select-missing-vbus_safe PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   fail         HELD->FENCED     route=0       reason=selection_evidence_missing missing=vbus_safe
+012 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+013 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+014 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+015 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE pre-select-missing-ss_safe PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   fail         HELD->FENCED     route=0       reason=selection_evidence_missing missing=ss_safe
+012 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+013 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+014 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+015 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE pre-select-missing-target_present PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   fail         HELD->FENCED     route=0       reason=selection_evidence_missing missing=target_present
+012 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+013 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+014 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+015 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE pre-select-missing-fresh_role PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   fail         HELD->FENCED     route=0       reason=selection_evidence_missing missing=fresh_role
+012 g=1 held     reject     FENCED->FENCED     route=0       reason=not_preparing
+013 g=1 select   reject     FENCED->FENCED     route=0       reason=not_held
+014 g=1 commit   reject     FENCED->FENCED     route=0       reason=not_stable
+015 g=1 start    reject     FENCED->FENCED     route=0       reason=commit_not_authorized
+
+CASE post-select-missing-isolated PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   fail     SELECTED->FENCED     route=unknown reason=target_reread_missing missing=isolated
+013 g=1 held     reject     FENCED->FENCED     route=unknown reason=not_preparing
+014 g=1 select   reject     FENCED->FENCED     route=unknown reason=not_held
+015 g=1 commit   reject     FENCED->FENCED     route=unknown reason=not_stable
+016 g=1 start    reject     FENCED->FENCED     route=unknown reason=commit_not_authorized
+
+CASE post-select-missing-vbus_safe PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   fail     SELECTED->FENCED     route=unknown reason=target_reread_missing missing=vbus_safe
+013 g=1 held     reject     FENCED->FENCED     route=unknown reason=not_preparing
+014 g=1 select   reject     FENCED->FENCED     route=unknown reason=not_held
+015 g=1 commit   reject     FENCED->FENCED     route=unknown reason=not_stable
+016 g=1 start    reject     FENCED->FENCED     route=unknown reason=commit_not_authorized
+
+CASE post-select-missing-ss_safe PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   fail     SELECTED->FENCED     route=unknown reason=target_reread_missing missing=ss_safe
+013 g=1 held     reject     FENCED->FENCED     route=unknown reason=not_preparing
+014 g=1 select   reject     FENCED->FENCED     route=unknown reason=not_held
+015 g=1 commit   reject     FENCED->FENCED     route=unknown reason=not_stable
+016 g=1 start    reject     FENCED->FENCED     route=unknown reason=commit_not_authorized
+
+CASE post-select-missing-target_present PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   fail     SELECTED->FENCED     route=unknown reason=target_reread_missing missing=target_present
+013 g=1 held     reject     FENCED->FENCED     route=unknown reason=not_preparing
+014 g=1 select   reject     FENCED->FENCED     route=unknown reason=not_held
+015 g=1 commit   reject     FENCED->FENCED     route=unknown reason=not_stable
+016 g=1 start    reject     FENCED->FENCED     route=unknown reason=commit_not_authorized
+
+CASE post-select-missing-fresh_role PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   fail     SELECTED->FENCED     route=unknown reason=target_reread_missing missing=fresh_role
+013 g=1 held     reject     FENCED->FENCED     route=unknown reason=not_preparing
+014 g=1 select   reject     FENCED->FENCED     route=unknown reason=not_held
+015 g=1 commit   reject     FENCED->FENCED     route=unknown reason=not_stable
+016 g=1 start    reject     FENCED->FENCED     route=unknown reason=commit_not_authorized
+
+CASE post-select-missing-stable PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   fail     SELECTED->FENCED     route=unknown reason=target_reread_missing missing=stable
+013 g=1 held     reject     FENCED->FENCED     route=unknown reason=not_preparing
+014 g=1 select   reject     FENCED->FENCED     route=unknown reason=not_held
+015 g=1 commit   reject     FENCED->FENCED     route=unknown reason=not_stable
+016 g=1 start    reject     FENCED->FENCED     route=unknown reason=commit_not_authorized
+
+CASE abort-after-held PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 abort    ok           HELD->ABORTED    route=0       reason=target_withdrawn
+012 g=1 held     reject    ABORTED->ABORTED    route=0       reason=not_preparing
+013 g=1 select   reject    ABORTED->ABORTED    route=0       reason=not_held
+014 g=1 commit   reject    ABORTED->ABORTED    route=0       reason=not_stable
+015 g=1 start    reject    ABORTED->ABORTED    route=0       reason=commit_not_authorized
+
+CASE local-start-needs-new-bus-reset PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 select   ok           HELD->SELECTED   route=1       target=1
+012 g=1 stable   ok       SELECTED->STABLE     route=1       target=1
+013 g=1 commit   ok         STABLE->AUTHORIZED route=1       start_authorized=yes
+014 g=1 start    ok     AUTHORIZED->STARTED    route=1       target=1 local_session=new
+015 g=1 configured reject    STARTED->STARTED    route=1       reason=new_bus_reset_missing
+
+CASE fresh-request-after-denial PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=dd_capability_unproven dd_capable=no
+004 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+005 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+
+CASE inflight-prepare-keeps-target PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 held     ok      PREPARING->HELD       route=0       controller=quiet_and_restart_fenced
+011 g=1 prepare  reject       HELD->HELD       route=0       reason=not_active dd_capable=yes
+012 g=1 select   ok           HELD->SELECTED   route=1       target=1
+
+CASE checker-rejects-prepare-no-owner PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=no
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+CHECKER event 3 prepare: expected reject reason=no_active_owner
+
+CASE checker-rejects-prepare-no-active-port PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=-       port=- role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=-       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=-       target=1 role=D stop=required dd_capable=yes
+CHECKER event 3 prepare: expected reject reason=no_active_owner
+
+CASE checker-rejects-prepare-active-host PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=H owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+CHECKER event 3 prepare: expected reject reason=not_device_to_device
+
+CASE checker-rejects-start-before-held PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 start    ok      PREPARING->STARTED    route=0       target=1 local_session=new
+CHECKER event 4 start: start before commit authorization
+
+CASE checker-rejects-stale-generation PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=0 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+CHECKER event 4 stop: stale generation 0, expected 1
+
+CASE checker-rejects-completion-after-invalidation PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=2 external fail    PREPARING->FENCED     route=0       kind=role_write old_generation=1 new_generation=2 reason=generation_invalidated
+005 g=1 stop     ok         FENCED->FENCED     route=0       name=function_disconnect
+CHECKER event 5 stop: stale generation 1, expected 2 | event 5 stop: successful operation after terminal fence
+
+CASE checker-rejects-extra-stop PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 stop     ok      PREPARING->PREPARING  route=0       name=function_disconnect
+005 g=1 stop     ok      PREPARING->PREPARING  route=0       name=transfers_drained
+006 g=1 stop     ok      PREPARING->PREPARING  route=0       name=irq_quiet
+007 g=1 stop     ok      PREPARING->PREPARING  route=0       name=udc_halted
+008 g=1 stop     ok      PREPARING->PREPARING  route=0       name=restart_fenced
+009 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+010 g=1 stop     ok      PREPARING->PREPARING  route=0       name=pm_fenced
+CHECKER event 10 stop: stop completion is out of order
+
+CASE checker-rejects-wrong-reason-without-dd-capability PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=target_is_active_port dd_capable=no
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+CHECKER event 3 prepare: expected reject reason=dd_capability_unproven
+
+CASE checker-rejects-wrong-reason-non-device-to-device PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=H
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=target_is_active_port dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+CHECKER event 3 prepare: expected reject reason=not_device_to_device
+
+CASE checker-rejects-wrong-reason-same-port-repeat PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=0 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_active_owner dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+CHECKER event 3 prepare: expected reject reason=target_is_active_port
+
+CASE checker-rejects-wrong-reason-no-owner PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=no
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=target_is_active_port dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+CHECKER event 3 prepare: expected reject reason=no_active_owner
+
+CASE checker-rejects-wrong-reason-owner-without-active-port PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=-       port=- role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=-       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=-       reason=target_is_active_port dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=-       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=-       reason=commit_not_authorized
+CHECKER event 3 prepare: expected reject reason=no_active_owner
+
+CASE checker-rejects-wrong-reason-active-host-role PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=H owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=target_is_active_port dd_capable=yes
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=yes
+005 g=0 start    reject     ACTIVE->ACTIVE     route=0       reason=commit_not_authorized
+CHECKER event 3 prepare: expected reject reason=not_device_to_device
+
+CASE checker-rejects-reused-request PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=dd_capability_unproven dd_capable=no
+004 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+CHECKER event 4 prepare: expected reject reason=no_request
+
+CASE checker-rejects-fake-no-request-and-replay PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request dd_capable=no
+004 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+CHECKER event 3 prepare: expected reject reason=dd_capability_unproven | event 4 prepare: expected reject reason=no_request
+
+CASE checker-rejects-denial-despite-capability PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=dd_capability_unproven dd_capable=yes
+CHECKER event 3 prepare: expected ok without a reason
+
+CASE checker-rejects-denial-without-evidence PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=dd_capability_unproven
+CHECKER event 3 prepare: missing or invalid dd_capable
+
+CASE checker-rejects-duplicate-reason PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=no_request reason=dd_capability_unproven dd_capable=no
+CHECKER event 3 prepare: duplicate or malformed admission field
+
+CASE checker-rejects-absent-capability PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required
+CHECKER event 3 prepare: missing or invalid dd_capable
+
+CASE checker-rejects-invalid-capability PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=unknown
+CHECKER event 3 prepare: missing or invalid dd_capable
+
+CASE checker-rejects-duplicate-capability PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=no dd_capable=yes
+CHECKER event 3 prepare: duplicate or malformed admission field
+
+CASE checker-rejects-negative-capability PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=no
+CHECKER event 3 prepare: expected reject reason=dd_capability_unproven
+
+CASE checker-rejects-wrong-reason-after-denial PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=dd_capability_unproven dd_capable=no
+004 g=0 prepare  reject     ACTIVE->ACTIVE     route=0       reason=not_active dd_capable=yes
+CHECKER event 4 prepare: expected reject reason=no_request
+
+CASE checker-rejects-wrong-reason-in-flight PASS
+001 g=0 seed     ok           INIT->ACTIVE     route=0       port=0 role=D owner=yes
+002 g=0 request  ok         ACTIVE->ACTIVE     route=0       target=1 role=D
+003 g=1 prepare  ok         ACTIVE->PREPARING  route=0       target=1 role=D stop=required dd_capable=yes
+004 g=1 prepare  reject  PREPARING->PREPARING  route=0       reason=no_request dd_capable=yes
+CHECKER event 4 prepare: expected reject reason=not_active

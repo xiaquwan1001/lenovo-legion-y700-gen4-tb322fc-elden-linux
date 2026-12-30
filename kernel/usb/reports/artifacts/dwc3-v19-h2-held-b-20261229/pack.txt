@@ -1,0 +1,15 @@
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  device/out/ramdisk-vk181-working.cpio.gz
+1516
+PASS module path set and SHA list
+wrote device/out/dwc3-h2-held-b-1229/boot-h2.img (86233088 bytes)
+kernel	device/out/dwc3-h2-held-b-1229/readback/kernel	21474219 bytes
+ramdisk	device/out/dwc3-h2-held-b-1229/readback/ramdisk	64595425 bytes
+dtb	device/out/dwc3-h2-held-b-1229/readback/dtb	153725 bytes
+cmdline	console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b
+PASS kernel/ramdisk/dtb roundtrip
+12de71871d171ee3225fedaf81e51866d6292925f700fa62efbd37d320fb05e2  readback/kernel
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  readback/ramdisk
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  readback/dtb
+0af85190e1a93bc88aa6ce9d330836b105f02583ac71cd184a4536268cbfcc79  boot-h2.img
+6240b35a8059c17d1bd316ec4344eb3600d32616e609862e25b1c5f8d5b3e526  modules-h2.tar.gz
+14a36a8c148e905c03a3667f9ef8005107ba5b943c30f37d49ee3afe7928a799  h2.sha256

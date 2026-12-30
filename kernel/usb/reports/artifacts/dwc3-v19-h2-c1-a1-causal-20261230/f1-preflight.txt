@@ -1,0 +1,48 @@
+2026-12-30T12:01:39+08:00
+device lock=1 fd=9 pid=1578997 variant=c1 plan=preflight
+PASS C1 boot cmdline ignore-serial sha256=adb16780b52c1491bc520c2a865aa7d94ff5948acbf79d027182a7b11df031fa
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+OOB host=eno1 target=wlan0 boot=36c70c37-acd9-4dd1-8c19-06dfc553f595 NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=36c70c37-acd9-4dd1-8c19-06dfc553f595
+uptime=877.23 6758.35
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=75
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+precheck free_k=154403652 sshd=2 who=1 procs=0 jobs=[]
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS reuse
+/sys/class/drm/card0-DSI-1/dpms:On
+/sys/class/backlight/aw99706-backlight/bl_power:0
+RuntimeWatchdogUSec=0
+/ ext4
+boot_id=36c70c37-acd9-4dd1-8c19-06dfc553f595
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+screen_off=1

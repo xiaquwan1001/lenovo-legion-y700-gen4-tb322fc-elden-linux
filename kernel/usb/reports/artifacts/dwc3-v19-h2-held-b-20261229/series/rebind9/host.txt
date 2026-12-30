@@ -1,0 +1,19 @@
+2026-12-29T21:53:40,601977992+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.9Buh6Cnf
+Running as unit: run-p39060-i35300.service; invocation ID: dd6411a73dab41708b5f525c44cc1a21
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.836s
+             CPU time consumed: 279ms
+                   Memory peak: 10M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:43,720537919+08:00 END restore
+2026-12-29T21:53:43,726826844+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=51 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:44,560830201+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002ce00 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=51 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=51 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:45,749508920+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind9 51 1635 10->11 129 184 189 88 1 0 -
+PASS 1 rounds

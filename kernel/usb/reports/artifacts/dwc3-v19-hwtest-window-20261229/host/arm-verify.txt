@@ -1,0 +1,50 @@
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+pidfile=1628
+-- ps --
+   1628       1 sh              sh /tmp/window-watch.sh
+   1633    1628 systemd-inhibit systemd-inhibit --what=handle-power-key:sleep:idle --mode=block --who=v19-hwtest --why=swap sleep 700
+   1758    1628 cat             cat /sys/kernel/debug/tracing/trace_pipe
+-- kprobe_events --
+p:kprobes/usb_hs_mux_set_role usb_hs_mux_set_role
+p:kprobes/usb_role_switch_set_role usb_role_switch_set_role
+p:kprobes/dwc3_set_role dwc3_set_role
+p:kprobes/__dwc3_set_mode __dwc3_set_mode
+p:kprobes/dwc3_gadget_exit dwc3_gadget_exit
+p:kprobes/dwc3_gadget_init dwc3_gadget_init
+p:kprobes/dwc3_host_exit dwc3_host_exit
+p:kprobes/dwc3_host_init dwc3_host_init
+p:kprobes/dwc3_set_prtcap dwc3_set_prtcap
+p:kprobes/dwc3_core_soft_reset dwc3_core_soft_reset
+p:kprobes/dwc3_qcom_set_role_notifier dwc3_qcom_set_role_notifier
+p:kprobes/mux_control_deselect mux_control_deselect
+p:kprobes/mux_control_select_delay mux_control_select_delay
+-- kprobes enable=1 tracing_on=1 --
+-- suspend.target: masked-runtime --
+-- watch.tsv wc=9 --
+1798511088	2026-12-29T10:24:48+08:00	out low	host [device] 	1	host [device] 	0	configured	g1	high-speed	na	a600000.usb-role-switch:w0/rdevice;usb-hs-mux-port0-role-switch:w0/rnone;usb-hs-mux-port1-role-switch:w0/rnone;	f4166eca-fa37-4c85-bf93-d9ed3c600493
+1798511088	2026-12-29T10:24:48+08:00	out low	host [device] 	1	host [device] 	0	configured	g1	high-speed	na	a600000.usb-role-switch:w0/rdevice;usb-hs-mux-port0-role-switch:w0/rnone;usb-hs-mux-port1-role-switch:w0/rnone;	f4166eca-fa37-4c85-bf93-d9ed3c600493
+1798511089	2026-12-29T10:24:49+08:00	out low	host [device] 	1	host [device] 	0	configured	g1	high-speed	na	a600000.usb-role-switch:w0/rdevice;usb-hs-mux-port0-role-switch:w0/rnone;usb-hs-mux-port1-role-switch:w0/rnone;	f4166eca-fa37-4c85-bf93-d9ed3c600493
+-- events.log --
+[2026-12-29T10:24:45+08:00] watcher start pid=1628 DUR=700 OUT=/var/tmp/v19-hwtest-window tracefs=/sys/kernel/debug/tracing
+[2026-12-29T10:24:45+08:00] systemd-inhibit started pid=1633
+[2026-12-29T10:24:45+08:00] systemctl mask --runtime suspend.target -> Created symlink '/run/systemd/system/suspend.target' → '/dev/null'. 
+[2026-12-29T10:24:45+08:00] suspend.target state: masked-runtime 
+[2026-12-29T10:24:45+08:00] kprobe usb_hs_mux_set_role: add OK
+[2026-12-29T10:24:45+08:00] kprobe usb_role_switch_set_role: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_set_role: add OK
+[2026-12-29T10:24:45+08:00] kprobe __dwc3_set_mode: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_gadget_exit: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_gadget_init: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_host_exit: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_host_init: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_set_prtcap: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_core_soft_reset: add OK
+[2026-12-29T10:24:45+08:00] kprobe dwc3_qcom_set_role_notifier: add OK
+[2026-12-29T10:24:45+08:00] kprobe mux_control_deselect: add OK
+[2026-12-29T10:24:45+08:00] kprobe mux_control_select_delay: add OK
+[2026-12-29T10:24:45+08:00] kprobe_events lines=13
+[2026-12-29T10:24:45+08:00] tracing_on=1 kprobes_enable=1
+[2026-12-29T10:24:45+08:00] trace_pipe reader pid=1758
+[2026-12-29T10:24:45+08:00] boot_id=f4166eca-fa37-4c85-bf93-d9ed3c600493 uname_r=7.4.0-rc7-dwc3v19-hwtest-20261229+
+[2026-12-29T10:24:45+08:00] STATE-CHANGE gpio29=out low p0=[host [device] ]/partner=1 p1=[host [device] ]/partner=0 udc=configured/g1/high-speed usb=na roles=a600000.usb-role-switch:w0/rdevice;usb-hs-mux-port0-role-switch:w0/rnone;usb-hs-mux-port1-role-switch:w0/rnone; boot=f4166eca-fa37-4c85-bf93-d9ed3c600493
+[2026-12-29T10:24:45+08:00] dmesg matched lines 0 -> 9

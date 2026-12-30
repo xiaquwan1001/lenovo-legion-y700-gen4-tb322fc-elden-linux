@@ -1,0 +1,38 @@
+# v19 0002/0003 build log (re-run 2026-12-29 after P1-1 + P2 fixes)
+# Tree: /tmp/dwc3-v19-fix-build (worktree of /tmp/dwc3-v19-usb-testing HEAD 190437dbf86ed6ae20b8d57d45f9c559c49abfe9)
+# Applied in order (working tree, no commit): v19-0001, v19-0002, v19-0003 -> 6 files changed, 566 insertions(+)
+# .config: copied from the previous /tmp/dwc3-v19-build (arm64 defconfig + scripts/config);
+#   CONFIG_USB_ROLE_SWITCH=y, CONFIG_USB_HS_MUX=y, CONFIG_MULTIPLEXER=y (CONFIG_MUX_CORE not set;
+#   drivers/mux/Makefile builds mux-core.o on CONFIG_MULTIPLEXER) -> `make olddefconfig` + `make prepare` rc=0
+# Command: cd /home/xuqianhui/y700-elden && source device/scripts/env-build.sh && KDIR=/tmp/dwc3-v19-fix-build kbuild W=1 drivers/usb/roles/
+
+kbuild rc=0
+make: 进入目录“/tmp/dwc3-v19-fix-build”
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/arm64/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    scripts/checksyscalls.sh 
+  LDS     arch/arm64/kernel/vdso/vdso.lds
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  AS      arch/arm64/kernel/vdso/note.o
+  AS      arch/arm64/kernel/vdso/sigreturn.o
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  AS      arch/arm64/kernel/vdso/vgetrandom-chacha.o
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  CC      drivers/usb/roles/class.o
+  CC      drivers/usb/roles/usb-hs-mux.o
+  AR      drivers/usb/roles/built-in.a
+make: 离开目录“/tmp/dwc3-v19-fix-build”
+
+warnings/errors grep: (none)   # grep -Ein "warning|error" on the full build output -> rc=1 (no match)
+# class.c P1-1 fix + usb-hs-mux.c P2-2/3/6/7 fixes compiled clean at W=1 (CC class.o, CC usb-hs-mux.o, AR built-in.a).

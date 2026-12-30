@@ -1,0 +1,291 @@
+2026-12-29T20:40:12+08:00
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+boot-h2.img: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+OOB host=eno1 target=wlan0 boot=076408e0-3970-41b9-8712-bbcecc96e97d NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=076408e0-3970-41b9-8712-bbcecc96e97d
+uptime=47.99 293.76
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=97
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS reuse
+2026-12-29T20:40:16+08:00
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（36s）
+[to-fastboot] fastboot ok
+[fb-guard] OK active=b（fastboot boot 安全）
+Sending 'boot.img' (84212 KB)                      OKAY [  1.916s]
+Booting                                            OKAY [ 10.107s]
+Finished. Total time: 12.059s
+NCM SSH boot=e636aafe-078d-4faa-a419-f5b6fb4845ff after 28 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-h2-held-b-1229+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+Running timer as unit: h2b-outer.timer
+Will run service as unit: h2b-outer.service
+active
+2026-12-29T20:36:05,001933715+08:00
+0000:00:00.0
+0000:01:00.0
+lo
+tailscale0
+usb0
+wlan0
+/sys/bus/pci/drivers/ath12k_wifi7_pci
+uts=7.4.0-rc7-h2-held-b-1229+
+boot_id=e636aafe-078d-4faa-a419-f5b6fb4845ff
+uptime=39.30 296.18
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=97
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=38
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+state=idle owner=0 gen=0 error=0 role_lost=0
+ gpio29  : out low  func0 2mA pull down
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+PASS ram
+OOB host=eno1 target=wlan0 boot=e636aafe-078d-4faa-a419-f5b6fb4845ff NCM=cdc_ncm port=1-7
+2026-12-29T20:41:55,433552840+08:00 mode=observe boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.WPPoJA03
+Running as unit: run-p3294-i453.service; invocation ID: dce962c0786e4d11a155c2d27ef84a1c
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1.029s
+             CPU time consumed: 63ms
+                   Memory peak: 5.2M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-29T20:36:07,464745171+08:00 SNAP before DCTL=0x80f00000 DSTS=0x000399e0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-29T20:36:07,465082360+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-29T20:41:57,724233985+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+2026-12-29T20:41:57,766419166+08:00 mode=normal boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.7TqpzyAe
+Running as unit: run-p3556-i505.service; invocation ID: a2665d498ec14c06860d5c03a79ae421
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.426s
+             CPU time consumed: 151ms
+                   Memory peak: 7.2M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:36:11,766452712+08:00 END release 3558 1
+2026-12-29T20:36:11,771130699+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:36:12,595099947+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00029c70 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:04,747097479+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal1 1 1417 60->61 111 167 156 73 1 -108 dwc3_gadget_giveback
+PASS 1 rounds
+checkpoint: review normal1; 240 s to approve, else return to production
+2026-12-29T20:42:18,831601350+08:00 mode=connect boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.tROXEdnv
+Running as unit: run-p5156-i21281.service; invocation ID: cde45091327e4457a31753b5dc8b5188
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.417s
+             CPU time consumed: 185ms
+                   Memory peak: 6M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:36:33,346554712+08:00 END release 5158 2
+2026-12-29T20:36:33,352533434+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:36:34,187215902+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003b250 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=2 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:26,012807568+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect1 2 1526 61->62 123 180 166 82 1 0 -
+PASS 1 rounds
+2026-12-29T20:42:26,064081419+08:00 mode=rebind boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.5E20XOxL
+Running as unit: run-p5845-i13044.service; invocation ID: f8698d918351476aa373ab40f13a5ab3
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.981s
+             CPU time consumed: 207ms
+                   Memory peak: 6.6M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:36:40,248800824+08:00 END restore
+2026-12-29T20:36:40,254414753+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:36:41,088723730+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00026fa8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=3 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:31,395450172+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind1 3 1568 62->63 121 176 184 84 1 0 -
+PASS 1 rounds
+2026-12-29T20:42:31,438846244+08:00 mode=pm boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.WA5xKIES
+Running as unit: run-p6488-i21446.service; invocation ID: 5abac799daad46e1aaf81c70ac8135dd
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12.096s
+             CPU time consumed: 208ms
+                   Memory peak: 7.4M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:36:53,527106456+08:00 END release 6490 4
+2026-12-29T20:36:53,533877993+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:36:54,361685017+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00036628 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=4 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:47,975118763+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm1 4 1641 63->64 131 185 191 89 1 0 -
+PASS 1 rounds
+2026-12-29T20:42:48,018388803+08:00 mode=race boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.D70PGyDJ
+Running as unit: run-p7551-i9550.service; invocation ID: 7bc084d39a3d44bba32657b8a41d5708
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.762s
+             CPU time consumed: 201ms
+                   Memory peak: 7M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:37:02,330820675+08:00 END release 7553 5
+2026-12-29T20:37:02,336773355+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:37:03,174975732+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00020150 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=5 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:53,377375486+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race1 5 1555 64->65 124 182 168 84 1 0 -
+PASS 1 rounds
+2026-12-29T20:42:53,424944724+08:00 mode=stale boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.vuc09f3h
+Running as unit: run-p8178-i9643.service; invocation ID: 6145e9ed0d9d464e89cb79cb25e98929
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.065s
+             CPU time consumed: 203ms
+                   Memory peak: 7.8M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:37:07,583114846+08:00 END restore
+2026-12-29T20:37:07,590543939+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=6 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:37:08,423955412+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000321b8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=6 error=0 role_lost=0 usage=54 udc=configured
+state=idle owner=0 gen=6 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:59,844349203+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale1 6 1574 65->66 128 187 188 88 1 0 -
+PASS 1 rounds
+2026-12-29T20:42:59,887110180+08:00 mode=normal boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.6CKJdNJi
+Running as unit: run-p8793-i17825.service; invocation ID: 6631083061d6497ab2ea5cacfcbc8d33
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.152s
+             CPU time consumed: 211ms
+                   Memory peak: 6.9M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:37:14,359144306+08:00 END release 8795 7
+2026-12-29T20:37:14,366231521+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=7 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:37:15,199043148+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003bf78 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=7 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=7 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:43:05,693272753+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal2 7 1516 66->67 123 180 164 80 1 0 -
+PASS 1 rounds
+2026-12-29T20:43:05,736888220+08:00 mode=connect boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.CZCuiA6n
+Running as unit: run-p9426-i5536.service; invocation ID: c3a883105a0f443da1f5eb8026b594a3
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.774s
+             CPU time consumed: 193ms
+                   Memory peak: 9.2M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:37:19,787047776+08:00 END release 9428 8
+2026-12-29T20:37:19,793972960+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=8 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:37:20,628653240+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00030ce8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=8 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=8 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:43:10,764195290+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+device/out/dwc3-h2-held-b-1229/window3/connect2: FAIL: profile dwc3_interrupt
+2026-12-29T20:43:10,806505002+08:00 restore experiment_rc=1
+normal reboot SSH rc=0
+NCM SSH boot=1bb68240-d743-4c24-8ea5-3a9eeae698f7 after 33 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=1bb68240-d743-4c24-8ea5-3a9eeae698f7
+uptime=12.51 85.44
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=96
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=48
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+PASS restored
+2026-12-29T20:43:45+08:00
+PASS restored production _b experiment_rc=1

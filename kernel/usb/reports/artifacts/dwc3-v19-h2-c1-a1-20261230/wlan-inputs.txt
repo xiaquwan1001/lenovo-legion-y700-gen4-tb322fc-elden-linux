@@ -1,0 +1,15 @@
+Hashes at control run (before subsequent host logging / archival changes) and lease state after independent recover check:
+b919822d84e0c729335a535ecfe18214eb158a0f5d43153a4db835cf631e8af3  kernel/usb/scripts/hs-mux-h2-lab.sh
+4f8e842197d88c22d28ed1ff72731326652e68bc53bfb5496d32a6265efd6b40  kernel/usb/scripts/hs-mux-h2-c1-check.py
+c68b0c9a50bf770fdbd72e87d7a7939f81402fc340d17e10706e04f8faf1c96b  kernel/usb/scripts/hs-mux-h2-c1-test.py
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab  kernel/usb/scripts/hs-mux-h2-lab-device.sh
+83e8edd58f86e887b88147ad6d2df4dc10612f854647c0fcea2ec33b42ab77f8  kernel/usb/scripts/hs-mux-h2-lab-gate.sh
+a16de6c554dc36897910f44f56999bdc5b6f2e7e6513ae15d85c7b3067c41ddf  device/out/dwc3-h2-c1/a1-control1/window.txt
+ebc4ee38c900fd8f0d91e3f9bcd3f7d78f9f8221df92f9a2d529e1eeee0a2f3b  device/out/dwc3-h2-c1/a1-control1/ram.txt
+929669c4ba4f367785a6cd43b393b8b78dfdbc60d845fc1596b50936a9d94100  device/out/dwc3-h2-c1/a1-control1/restored.txt
+7b01ef70818ed199dd5dc9d78b0ea031957007bf24359cc41eff34195a9d275a  device/out/dwc3-h2-c1/a1-control1/reuse.txt
+cb598c7f9c0f75c6cda0543b3a89feb6eca68b19dc955e7c1efe81d907958124  device/out/dwc3-h2-c1/a1-control1/observe/device/trace.txt
+37bd29fb20b871fc6edcc9e1172a94e2f2a43665b33660d5b67ed7df8afb74d4  device/out/dwc3-h2-c1/a1-control1/normal1/device/trace.txt
+b5a230d7d82183a452cea86485ac80ebb4573552a00a6dd17618f0b26a31baa5  device/out/dwc3-h2-c1/a1-control1/high1/device/trace.txt
+c3fa7a969b206444ecef208197e4354394515086d0a3b8bde62dda2040971f2e  device/out/dwc3-h2-c1/a1-control1/restore/screen-teardown-h2.txt
+DEV <elden> free

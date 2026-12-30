@@ -1,0 +1,70 @@
+# Excerpts: PID 1 history by boot, then systemctl show on production 89588704.
+# unpaired is an awk observation on Starting/Started pairings, not a PID 1 diagnostic.
+boot=900273cb36b649b79164a0b5d968d075
+60.686359 Started serial-getty@ttyGS0.service
+65.891588 Stopped target usb-gadget.target
+65.960755 Stopping serial-getty@ttyGS0.service
+65.963166 Stopping usb0-host-route.service
+69.581113 Stopped usb0-host-route.service
+69.620819 Stopped serial-getty@ttyGS0.service
+70.033260 Starting plymouth-reboot.service
+70.095530 Started plymouth-reboot.service
+71.016675 Starting elden-powerlog.service
+71.018898 Starting elden-reap-session-worker.service
+71.042055 Finished elden-reap-session-worker.service
+71.058481 Finished elden-powerlog.service
+71.080254 Reached target umount.target
+71.150833 Reached target shutdown.target
+71.150895 Reached target final.target
+71.151100 Finished systemd-reboot.service
+71.151312 Reached target reboot.target
+boot=a912cbd174624b9a93f19f5adab10d04
+61.554457 Started serial-getty@ttyGS0.service
+76.508159 Started serial-getty@ttyGS0.service
+83.333001 Stopped target usb-gadget.target
+83.482072 Stopping serial-getty@ttyGS0.service
+83.487382 Stopping usb0-host-route.service
+83.521525 Stopped usb0-host-route.service
+83.548749 Stopped serial-getty@ttyGS0.service
+84.293034 Starting plymouth-reboot.service
+86.448541 Starting elden-powerlog.service
+86.450652 Starting elden-reap-session-worker.service
+86.471787 Finished elden-reap-session-worker.service
+86.489751 Finished elden-powerlog.service
+86.521365 Reached target umount.target
+86.609663 Reached target shutdown.target
+86.609732 Reached target final.target
+unpaired 84.293034 Starting plymouth-reboot.service
+unit=systemd-reboot.service
+Requires=umount.target shutdown.target system.slice final.target
+Wants=
+Before=
+After=umount.target systemd-journald.socket shutdown.target system.slice final.target
+DefaultDependencies=no
+JobTimeoutUSec=infinity
+JobTimeoutAction=none
+SuccessAction=reboot-force
+Type=oneshot
+TimeoutStartUSec=infinity
+TimeoutStopUSec=15s
+unit=reboot.target
+Requires=systemd-reboot.service
+Wants=plymouth-switch-root-initramfs.service elden-powerlog.service elden-reap-session-worker.service plymouth-reboot.service
+Before=
+After=systemd-reboot.service
+DefaultDependencies=no
+JobTimeoutUSec=30min
+JobTimeoutAction=reboot-force
+SuccessAction=none
+unit=plymouth-reboot.service
+Requires=system.slice
+Wants=
+Before=systemd-reboot.service
+After=plymouth-start.service systemd-journald.socket getty@tty1.service greetd.service system.slice
+DefaultDependencies=no
+JobTimeoutUSec=infinity
+JobTimeoutAction=none
+SuccessAction=none
+Type=forking
+TimeoutStartUSec=1min 30s
+TimeoutStopUSec=15s

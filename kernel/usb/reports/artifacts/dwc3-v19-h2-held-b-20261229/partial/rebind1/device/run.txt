@@ -1,0 +1,33 @@
+mode=rebind boot=3d123f7b-ac6c-402f-90ca-3df5527eb1f5 group=h2b_2Y6Cspgr
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=2 error=0 role_lost=0
+2026-12-29T20:34:20,012703412+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0083bbd8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=27 udc=configured
+Running timer as unit: h2b-rollback-h2b_2Y6Cspgr.timer
+Will run service as unit: h2b-rollback-h2b_2Y6Cspgr.service
+active
+2026-12-29T20:34:20,020622819+08:00 rollback armed
+2026-12-29T20:34:20,026374978+08:00 BEGIN prepare 5989 2
+2026-12-29T20:34:20,039289092+08:00 END prepare 5989 2
+2026-12-29T20:34:20,044723645+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d2003c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=5989 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T20:34:22,048386433+08:00 WLAN confirmed
+2026-12-29T20:34:22,051502540+08:00 BEGIN check 5989 3
+2026-12-29T20:34:22,052081709+08:00 END check 5989 3
+2026-12-29T20:34:22,053170307+08:00 TEST rebind
+/tmp/h2b.2Y6Cspgr/probe.sh: 168: printf: printf: I/O error
+2026-12-29T20:34:22,056323184+08:00 DONE rebind
+2026-12-29T20:34:22,059742729+08:00 BEGIN check 5989 3
+2026-12-29T20:34:22,060230648+08:00 END check 5989 3
+2026-12-29T20:34:22,066165203+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d2005c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=5989 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T20:34:22,069444955+08:00 BEGIN drop 5989 3
+2026-12-29T20:34:22,069922874+08:00 END drop 5989 3
+2026-12-29T20:34:22,075750085+08:00 SNAP dropped DCTL=0x00f00000 DSTS=0x00d2005c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=idle owner=0 gen=3 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:34:22,077023736+08:00 BEGIN restore
+2026-12-29T20:34:22,106406041+08:00 END restore
+2026-12-29T20:34:22,113762269+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:34:22,943377685+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000298b0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=3 error=0 role_lost=0
+rollback disarmed
+exit=0

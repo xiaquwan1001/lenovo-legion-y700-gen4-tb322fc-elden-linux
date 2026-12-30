@@ -1,0 +1,113 @@
+round gen held_us restart_to_final_us events ep3in_last:status:length
+normal1 1 2017405 857553 1414 giveback:-108:len=512
+connect1 2 2019719 866835 1643 giveback:0:len=0
+rebind1 3 2030574 871738 1520 not-seen:0:len=0
+pm1 4 10046661 870073 1406 not-seen:0:len=0
+race1 5 2023243 875407 1503 not-seen:0:len=0
+stale1 6 2022652 865897 1500 not-seen:0:len=0
+normal2 7 2022834 865764 1552 not-seen:0:len=0
+connect2 8 2022632 866851 1556 not-seen:0:len=0
+rebind2 9 2024312 867616 1578 not-seen:0:len=0
+pm2 10 10047430 872910 1573 not-seen:0:len=0
+race2 11 2019205 870999 1511 not-seen:0:len=0
+stale2 12 2021174 871362 1511 not-seen:0:len=0
+normal3 13 2020968 867895 1432 not-seen:0:len=0
+connect3 14 2021848 871603 1489 not-seen:0:len=0
+rebind3 15 2023450 874332 1515 not-seen:0:len=0
+pm3 16 10055718 872837 1392 not-seen:0:len=0
+race3 17 2025197 870091 1558 not-seen:0:len=0
+stale3 18 2024328 868640 1623 giveback:0:len=0
+normal4 19 2026206 871474 1521 not-seen:0:len=0
+connect4 20 2024215 865822 1534 not-seen:0:len=0
+rebind4 21 2028797 870066 1497 not-seen:0:len=0
+pm4 22 10049862 867736 1488 giveback:0:len=0
+race4 23 2024830 868731 1535 not-seen:0:len=0
+stale4 24 2023986 873503 1452 giveback:0:len=0
+normal5 25 2019316 867909 1554 not-seen:0:len=0
+connect5 26 2020218 864751 1523 not-seen:0:len=0
+rebind5 27 2027065 867141 1575 not-seen:0:len=0
+pm5 28 10048700 871930 1534 not-seen:0:len=0
+race5 29 2021123 864388 1545 not-seen:0:len=0
+stale5 30 2019215 865954 1556 giveback:0:len=0
+normal6 31 2023819 867676 1555 not-seen:0:len=0
+connect6 32 2016868 871857 1621 giveback:0:len=0
+rebind6 33 2022661 868475 1647 not-seen:0:len=0
+pm6 34 12170264 874800 1576 giveback:0:len=0
+race6 35 2020886 870229 1636 not-seen:0:len=0
+stale6 36 4136847 870105 1509 not-seen:0:len=0
+normal7 37 2019982 1077016 1624 not-seen:0:len=0
+connect7 38 2018649 1082133 1586 not-seen:0:len=0
+rebind7 39 2021966 865512 1611 giveback:0:len=0
+pm7 40 10051508 876260 1517 not-seen:0:len=0
+race7 41 2017855 866694 1560 not-seen:0:len=0
+stale7 42 2023598 868867 1568 not-seen:0:len=0
+normal8 43 2023519 868495 1562 not-seen:0:len=0
+connect8 44 2018580 873671 1549 not-seen:0:len=0
+rebind8 45 2020087 867874 1525 not-seen:0:len=0
+pm8 46 10049890 867098 1501 not-seen:0:len=0
+race8 47 2021792 866012 1617 not-seen:0:len=0
+stale8 48 2022264 875267 1548 not-seen:0:len=0
+normal9 49 2022578 863060 1491 not-seen:0:len=0
+connect9 50 2026103 1076208 1513 not-seen:0:len=0
+rebind9 51 2027978 870084 1635 not-seen:0:len=0
+pm9 52 10053013 878462 1500 not-seen:0:len=0
+race9 53 2019809 865950 1566 not-seen:0:len=0
+stale9 54 3640047 873076 1616 giveback:0:len=0
+normal10 55 2016975 869126 1639 not-seen:0:len=0
+connect10 56 2020432 872432 1564 not-seen:0:len=0
+rebind10 57 2024082 867234 1561 not-seen:0:len=0
+pm10 58 10041627 863325 1472 not-seen:0:len=0
+race10 59 2025610 865669 1526 not-seen:0:len=0
+stale10 60 2019194 865604 1549 not-seen:0:len=0
+boot 6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+normal 10 held_us 2016975 2026206
+connect 10 held_us 2016868 2026103
+rebind 10 held_us 2020087 2030574
+pm 10 held_us 10041627 12170264
+race 10 held_us 2017855 2025610
+stale 10 held_us 2019194 4136847
+restart_to_final_us 857553 1082133
+ep3in {'giveback:-108': 1, 'giveback:0': 9, 'not-seen:0': 50}
+events 92534
+dwc3_complete_trb 4991
+dwc3_ep_dequeue 60
+dwc3_ep_queue 5050
+dwc3_event 10657
+dwc3_free_request 5956
+dwc3_gadget_ep_disable 780
+dwc3_gadget_ep_enable 1020
+dwc3_gadget_giveback 6420
+dwc3_gadget_pullup 120
+dwc3_gadget_pullup_ret 120
+dwc3_gadget_run_stop 120
+dwc3_gadget_run_stop_ret 120
+dwc3_gadget_start 10
+dwc3_gadget_stop 10
+dwc3_h2_arm_ret 60
+dwc3_h2_command 270
+dwc3_h2_command_ret 270
+dwc3_h2_finish_ret 60
+dwc3_h2_quiet 240
+dwc3_h2_quiet_ret 240
+dwc3_interrupt 7280
+dwc3_prepare_trb 10646
+dwc3_qcom_run_stop_notifier 120
+dwc3_readl 11354
+dwc3_thread_interrupt 7280
+dwc3_writel 16989
+gadget_bind_driver 20
+gadget_bind_driver_ret 20
+gadget_unbind_driver 10
+gs_console_complete_out 31
+gs_console_disconnect 120
+soft_connect_store 100
+soft_connect_store_ret 100
+tracing_mark_write 1160
+usb_ep_dequeue 60
+usb_ep_dequeue_ret 60
+usb_gadget_connect 60
+usb_gadget_disconnect 70
+usb_gadget_h2_hold_ret 60
+usb_gadget_h2_release_ret 60
+usb_gadget_set_state 360
+PASS 60 rounds

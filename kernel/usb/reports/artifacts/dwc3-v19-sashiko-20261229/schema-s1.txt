@@ -1,0 +1,8 @@
+PASS example: rc=0 no diagnostics
+PASS board: rc=0 no diagnostics
+PASS extra port: rc=0 case.dtb: usb-hs-mux (usb-hs-mux): ports: 'port@3' does not match any of the regexes: '^pinctrl-[0-9]+$'
+PASS wrong reg: rc=0 case.dtb: usb-hs-mux (usb-hs-mux): ports:port@1:reg:0:0: 1 was expected
+PASS missing endpoint: rc=0 case.dtb: usb-hs-mux (usb-hs-mux): ports:port@2: 'endpoint' is a required property
+PASS missing flag: rc=0 case.dtb: usb-hs-mux (usb-hs-mux): 'usb-role-switch' is a required property
+PASS u32 flag: rc=0 usb-role-switch: size (4) error for type flag
+PASS string flag: rc=0 usb-role-switch: size (4) error for type flag

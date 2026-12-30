@@ -1,0 +1,4 @@
+elapsed=0 boot=1fce81f3-747e-4349-bcdd-1b09e1e743e8
+elapsed=6 WLAN unavailable count=1
+elapsed=12 WLAN unavailable count=2
+elapsed=18 WLAN unavailable count=3

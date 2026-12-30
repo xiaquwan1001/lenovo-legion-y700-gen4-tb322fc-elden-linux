@@ -1,0 +1,9 @@
+# recovery to production slot (2026-12-29 09:51:31 +0800)
+# cmd: ssh root@192.168.7.1 'sync; systemctl reboot' (under device-lock)
+back after ~31s: uname -r=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=5d4469aa-fcd1-4b05-9e62-27fa5e35ca4a  (test-kernel boot_id was 9906c7e0-a4ca-4c5e-a822-6269f0936bf3 -> changed)
+pstore entries=0
+cmdline slot: androidboot.slot_suffix=_b
+uptime=13.51
+device-ctl who: 在线（Linux） 内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  active槽=_b
+device-lock: free (/tmp/elden-device-root_192_168_7_1.lock)

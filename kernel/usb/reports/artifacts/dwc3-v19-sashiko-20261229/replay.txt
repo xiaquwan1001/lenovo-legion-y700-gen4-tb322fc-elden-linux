@@ -1,0 +1,8 @@
+PASS v19-0001-dt-bindings-usb-add-USB-HS-connector-mux.patch
+PASS v19-0002-usb-roles-look-up-role-switches-attached-to-a-gr.patch
+PASS v19-0003-usb-roles-add-USB-High-Speed-connector-multiplex.patch
+PASS 0001-dt-bindings-usb-constrain-USB-HS-mux-port-numbers-an.patch
+PASS 0002-usb-roles-preserve-graph-order-when-looking-up-port-.patch
+PASS 0003-usb-roles-defer-lookup-of-a-group-until-registration.patch
+PASS 0004-usb-roles-separate-HS-mux-ownership-from-the-selecte.patch
+commit=d369dafbe5e4a262f19df396cfe648a32e539383 replay=15c87900286d524f301a4e8a1f1391d69fd20f6d head=15c87900286d524f301a4e8a1f1391d69fd20f6d

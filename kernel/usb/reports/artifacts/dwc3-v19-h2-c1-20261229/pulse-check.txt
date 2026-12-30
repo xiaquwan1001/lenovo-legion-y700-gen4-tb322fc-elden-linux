@@ -1,0 +1,2 @@
+pulse1 pulse a912cbd1-7462-4b9a-93f1-9f5adab10d04 trace_only=True 1 6 1 -116
+PASS c1 fault checks 1 trace_only=True

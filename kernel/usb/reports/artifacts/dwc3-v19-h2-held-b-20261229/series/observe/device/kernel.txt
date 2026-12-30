@@ -1,0 +1,2 @@
+44.837100] [    T101] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+44.837892] [    T101] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#2: kworker/2:3/101

@@ -1,0 +1,104 @@
+== failed-boot1
+8682cb994eda4072463d171b2da3c8c8fcf562d34326eee0570bc97d5c0676f0  window.txt
+44d7b8fb7b5d1ff70e825f3cb120a1f6a2fa9ade15c013769ab21bf59b7c8a7b  ram-dmesg.log
+[    0.000000] [      T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Tue Dec 29 23:06:54 CST 2026
+vblank wait timed out on crtc 0: 39
+Timeout waiting for GMU OOB set GPU_SET:: 67
+was not queued to ep3in: 0
+6:boot-h2.img: OK
+74:NCM SSH boot=a1794435-a846-445a-a47a-e630f5bd6cb4 after 33 s
+122:2026-12-29T23:24:41,533295641+08:00 restore experiment_rc=1
+123:normal reboot SSH rc=0
+124:NCM SSH boot=81810cb8-8809-4c6f-bd8a-1aee64fa91e2 after 45 s
+168:PASS restored production _b experiment_rc=1
+== failed-checker-normal
+c6e5839a352fc214f4b6c7de1196d9c8cab511ddb6cfd95c4538bbcf02a4b91d  window.txt
+458055e2ca9b61c22716d9008111449cba5b85c897e0e37d5ca2ca379a651f5b  ram-dmesg.log
+[    0.000000] [      T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+vblank wait timed out on crtc 0: 40
+Timeout waiting for GMU OOB set GPU_SET:: 89
+was not queued to ep3in: 1
+6:boot-h2.img: OK
+45:NCM SSH boot=912a28e5-ae50-4969-a55d-f82d2081ebec after 31 s
+127:2026-12-30T07:12:39,207752632+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002fa38 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+132:FAIL: 'dict' object has no attribute 'capture'
+133:2026-12-30T07:12:41,151847364+08:00 restore experiment_rc=1
+134:normal reboot SSH rc=0
+135:NCM SSH boot=8a7b6bd1-b199-419a-810d-b7a8c948139e after 34 s
+179:PASS restored production _b experiment_rc=1
+== failed-lockdep-devfreq
+717ce20686c6f22a36996355edcc7fce2329c9503b5ca8236f4c86bcd6946602  window.txt
+5830e1e8d5ac2d244a929bf14a0f2e7ba104f894bc67bbd158efeff73f69149a  ram-dmesg.log
+[    0.000000] [      T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+vblank wait timed out on crtc 0: 46
+Timeout waiting for GMU OOB set GPU_SET:: 67
+was not queued to ep3in: 1
+6:boot-h2.img: OK
+46:NCM SSH boot=f2b47aa5-b4cb-4d94-8d67-a77210d664b9 after 33 s
+128:2026-12-30T07:14:08,228167785+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00024430 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+147:FAIL lockdep-before
+148:2026-12-30T07:15:54,959971113+08:00 restore experiment_rc=1
+149:normal reboot SSH rc=0
+150:NCM SSH boot=2d25831c-3aaa-4e79-8552-dd6286ec1135 after 35 s
+194:PASS restored production _b experiment_rc=1
+== failed-mask-check
+9da7ade237d5242a0cf1f4404939e480f8145f0531c17e42b9d01c9fc6c0182c  window.txt
+cdf5a0e5dc7ae15d49f5520e37532d5e5442429fccc5f0e4f6a38f2b9902b718  ram-dmesg.log
+[    0.000000] [      T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+systemd.mask=gpu-devfreq-tune.service
+vblank wait timed out on crtc 0: 33
+Timeout waiting for GMU OOB set GPU_SET:: 45
+was not queued to ep3in: 0
+6:boot-h2.img: OK
+46:NCM SSH boot=0e569b98-7e16-4b22-857c-587152c084b6 after 37 s
+95:FAIL gate rc=1
+96:2026-12-30T07:19:27,476920938+08:00 restore experiment_rc=1
+97:normal reboot SSH rc=0
+98:NCM SSH boot=10d12fd3-42b2-4e95-a5e3-c74c00369944 after 47 s
+142:PASS restored production _b experiment_rc=1
+== failed-high-checker
+dd2877032c85eb6ea147bdb2fe4a2e7a52a61223c428bdf00bdf1bba4a201634  window.txt
+6ab7c7ef09be731c5f58268266bf29e574ba184e4632a56604fc51b987132e02  ram-dmesg.log
+[    0.000000] [      T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+systemd.mask=gpu-devfreq-tune.service
+vblank wait timed out on crtc 0: 56
+Timeout waiting for GMU OOB set GPU_SET:: 90
+was not queued to ep3in: 2
+6:boot-h2.img: OK
+46:NCM SSH boot=900273cb-36b6-49b7-9164-a0b5d968d075 after 37 s
+96:devfreq_state=masked-runtime devfreq_proc=0
+131:2026-12-30T07:22:05,984876882+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002c7e0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+150:2026-12-30T07:22:16,053105487+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00029ca8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+156:high1: FAIL: run/quiet
+157:2026-12-30T07:23:35,552958269+08:00 restore experiment_rc=1
+158:normal reboot SSH rc=0
+159:NCM SSH boot=004cd807-c235-442a-99ce-afaabc682a49 after 39 s
+203:PASS restored production _b experiment_rc=1
+== run-pulse10
+aca31eca3eccf59c61d777cd986423175125a01f2185766a61767accb755a3ab  window.txt
+f8beba6183407c67f49b89c7862a4fda816b85b242251e1089b05463dab6bded  ram-dmesg.log
+[    0.000000] [      T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+systemd.mask=gpu-devfreq-tune.service
+vblank wait timed out on crtc 0: 72
+Timeout waiting for GMU OOB set GPU_SET:: 133
+was not queued to ep3in: 3
+6:boot-h2.img: OK
+46:NCM SSH boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 after 33 s
+96:devfreq_state=masked-runtime devfreq_proc=0
+131:2026-12-30T07:26:53,818016429+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00038bd8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+150:2026-12-30T07:27:04,994003172+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00027658 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+168:2026-12-30T07:27:21,150476585+08:00 SNAP final DCTL=0x00f00000 DSTS=0x00d2011c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=5858 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+174:2026-12-30T07:27:22,627932060+08:00 WLAN SSH fenced boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 USB absent
+175:FAIL: 'dict' object has no attribute 'one'
+176:2026-12-30T07:27:22,685856402+08:00 restore experiment_rc=1
+177:normal reboot SSH rc=0
+178:No new NCM boot ID within 190 s
+== new verifier replay (controls without terminal fault)
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+observe 0 2 24 continuous
+normal1 1 1406 24->25 110 165 154 72 1 -108 dwc3_gadget_giveback
+high1 2 1438 25->26 110 168 157 75 1 0 -
+PASS 3 rounds
+cc9a2d53af5e50b039f54d0a6b40e11537369f816a45b3ac8914dcc29abb7578  ../../device/out/dwc3-h2-c1/failed-high-checker/observe/device/trace.txt
+706e87e5ba73035664e92deeefd19e995f768a7a7210cc4339fa27bae85ef04d  ../../device/out/dwc3-h2-c1/failed-high-checker/normal1/device/trace.txt
+d98af2ec8ca5c1ed353b8b9860d7d3dfa402cbd44c8161f6a551289f59bf26c2  ../../device/out/dwc3-h2-c1/failed-high-checker/high1/device/trace.txt

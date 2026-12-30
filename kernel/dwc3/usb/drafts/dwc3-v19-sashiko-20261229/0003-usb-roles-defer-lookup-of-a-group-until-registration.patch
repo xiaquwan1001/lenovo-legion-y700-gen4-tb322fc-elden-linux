@@ -1,0 +1,220 @@
+From 8691f277d4285d3f578277a3874371e00054a852 Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Tue, 29 Dec 2026 12:34:20 +0800
+Subject: [PATCH 3/4] usb: roles: defer lookup of a group until registration
+ succeeds
+
+A consumer can retain the first switch while registration of the next
+port fails. The callback mutex cannot prevent this lookup. Add a private
+registration helper for the HS mux and filter pending switches in all
+three lookup paths. Publish each switch only after no registration can
+fail. This does not promise simultaneous sysfs visibility.
+
+Sashiko identified the probe window. AI assistance: code and tests.
+
+Fixes: 5de9bd696e7a ("usb: roles: add USB High Speed connector multiplexer driver")
+Link: https://lore.kernel.org/all/sashiko-outbox-291133@kernel.org/
+---
+ MAINTAINERS                    |  2 +-
+ drivers/usb/roles/class.c      | 97 +++++++++++++++++++++++++++-------
+ drivers/usb/roles/usb-hs-mux.h | 12 +++++
+ 3 files changed, 90 insertions(+), 21 deletions(-)
+ create mode 100644 drivers/usb/roles/usb-hs-mux.h
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 476220ad3..ce3a0c4d9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29006,7 +29006,7 @@ M:	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+ L:	linux-usb@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+-F:	drivers/usb/roles/usb-hs-mux.c
++F:	drivers/usb/roles/usb-hs-mux.[ch]
+ 
+ USB INTEL XHCI ROLE MUX DRIVER
+ M:	Hans de Goede <hansg@kernel.org>
+diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+index 6cadd5009..406fbab76 100644
+--- a/drivers/usb/roles/class.c
++++ b/drivers/usb/roles/class.c
+@@ -16,6 +16,8 @@
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
+ 
++#include "usb-hs-mux.h"
++
+ static const struct class role_class = {
+ 	.name = "usb_role",
+ };
+@@ -27,6 +29,7 @@ struct usb_role_switch {
+ 	struct module *module; /* the module this device depends on */
+ 	enum usb_role role;
+ 	bool registered;
++	bool pending; /* Not yet available to role switch consumers */
+ 
+ 	/* From descriptor */
+ 	struct device *usb2_port;
+@@ -130,6 +133,19 @@ enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
+ }
+ EXPORT_SYMBOL_GPL(usb_role_switch_get_role);
+ 
++static struct device *usb_role_switch_lookup(const struct fwnode_handle *fwnode)
++{
++	struct device *dev = class_find_device_by_fwnode(&role_class, fwnode);
++
++	/* Pairs with publication after the last successful registration. */
++	if (dev && smp_load_acquire(&to_role_switch(dev)->pending)) {
++		put_device(dev);
++		return NULL;
++	}
++
++	return dev;
++}
++
+ static void *usb_role_switch_match(const struct fwnode_handle *fwnode, const char *id,
+ 				   void *data)
+ {
+@@ -138,7 +154,7 @@ static void *usb_role_switch_match(const struct fwnode_handle *fwnode, const cha
+ 	if (id && !fwnode_property_present(fwnode, id))
+ 		return NULL;
+ 
+-	dev = class_find_device_by_fwnode(&role_class, fwnode);
++	dev = usb_role_switch_lookup(fwnode);
+ 
+ 	return dev ? to_role_switch(dev) : ERR_PTR(-EPROBE_DEFER);
+ }
+@@ -159,7 +175,7 @@ usb_role_switch_is_parent(struct fwnode_handle *fwnode)
+ 		return NULL;
+ 	}
+ 
+-	dev = class_find_device_by_fwnode(&role_class, parent);
++	dev = usb_role_switch_lookup(parent);
+ 	fwnode_handle_put(parent);
+ 	return dev ? to_role_switch(dev) : ERR_PTR(-EPROBE_DEFER);
+ }
+@@ -272,7 +288,7 @@ usb_role_switch_find_by_fwnode(const struct fwnode_handle *fwnode)
+ 	if (!fwnode)
+ 		return NULL;
+ 
+-	dev = class_find_device_by_fwnode(&role_class, fwnode);
++	dev = usb_role_switch_lookup(fwnode);
+ 	if (dev) {
+ 		sw = to_role_switch(dev);
+ 		WARN_ON(!try_module_get(sw->module));
+@@ -384,23 +400,9 @@ static const struct device_type usb_role_dev_type = {
+ 	.release = usb_role_switch_release,
+ };
+ 
+-/**
+- * usb_role_switch_register - Register USB Role Switch
+- * @parent: Parent device for the switch
+- * @desc: Description of the switch
+- *
+- * USB Role Switch is a device capable or choosing the role for USB connector.
+- * On platforms where the USB controller is dual-role capable, the controller
+- * driver will need to register the switch. On platforms where the USB host and
+- * USB device controllers behind the connector are separate, there will be a
+- * mux, and the driver for that mux will need to register the switch.
+- *
+- * Returns handle to a new role switch or ERR_PTR. The content of @desc is
+- * copied.
+- */
+-struct usb_role_switch *
+-usb_role_switch_register(struct device *parent,
+-			 const struct usb_role_switch_desc *desc)
++static struct usb_role_switch *
++__usb_role_switch_register(struct device *parent,
++			   const struct usb_role_switch_desc *desc, bool pending)
+ {
+ 	struct usb_role_switch *sw;
+ 	int ret;
+@@ -431,6 +433,7 @@ usb_role_switch_register(struct device *parent,
+ 	dev_set_name(&sw->dev, "%s-role-switch",
+ 		     desc->name ? desc->name : dev_name(parent));
+ 
++	sw->pending = pending;
+ 	sw->registered = true;
+ 
+ 	ret = device_register(&sw->dev);
+@@ -450,8 +453,62 @@ usb_role_switch_register(struct device *parent,
+ 
+ 	return sw;
+ }
++
++/**
++ * usb_role_switch_register - Register USB Role Switch
++ * @parent: Parent device for the switch
++ * @desc: Description of the switch
++ *
++ * USB Role Switch is a device capable or choosing the role for USB connector.
++ * On platforms where the USB controller is dual-role capable, the controller
++ * driver will need to register the switch. On platforms where the USB host and
++ * USB device controllers behind the connector are separate, there will be a
++ * mux, and the driver for that mux will need to register the switch.
++ *
++ * Returns handle to a new role switch or ERR_PTR. The content of @desc is
++ * copied.
++ */
++struct usb_role_switch *
++usb_role_switch_register(struct device *parent,
++			 const struct usb_role_switch_desc *desc)
++{
++	return __usb_role_switch_register(parent, desc, false);
++}
+ EXPORT_SYMBOL_GPL(usb_role_switch_register);
+ 
++/* Keep all ports out of role switch lookups until the last one succeeds. */
++int usb_role_switch_register_group(struct device *parent,
++				   const struct usb_role_switch_desc *desc,
++				   struct usb_role_switch **switches,
++				   unsigned int count)
++{
++	struct usb_role_switch *sw;
++	unsigned int i;
++
++	for (i = 0; i < count; i++) {
++		sw = __usb_role_switch_register(parent, &desc[i], true);
++		if (IS_ERR(sw))
++			goto unregister;
++		switches[i] = sw;
++	}
++
++	for (i = 0; i < count; i++) {
++		/* Publish all group state before lookup can return this switch. */
++		smp_store_release(&switches[i]->pending, false);
++	}
++
++	return 0;
++
++unregister:
++	while (i) {
++		i--;
++		usb_role_switch_unregister(switches[i]);
++		switches[i] = NULL;
++	}
++	return PTR_ERR(sw);
++}
++EXPORT_SYMBOL_FOR_MODULES(usb_role_switch_register_group, "usb-hs-mux");
++
+ /**
+  * usb_role_switch_unregister - Unregister USB Role Switch
+  * @sw: USB Role Switch
+diff --git a/drivers/usb/roles/usb-hs-mux.h b/drivers/usb/roles/usb-hs-mux.h
+new file mode 100644
+index 000000000..0ccfe4867
+--- /dev/null
++++ b/drivers/usb/roles/usb-hs-mux.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __USB_HS_MUX_H
++#define __USB_HS_MUX_H
++
++#include <linux/usb/role.h>
++
++int usb_role_switch_register_group(struct device *parent,
++				   const struct usb_role_switch_desc *desc,
++				   struct usb_role_switch **switches,
++				   unsigned int count);
++
++#endif

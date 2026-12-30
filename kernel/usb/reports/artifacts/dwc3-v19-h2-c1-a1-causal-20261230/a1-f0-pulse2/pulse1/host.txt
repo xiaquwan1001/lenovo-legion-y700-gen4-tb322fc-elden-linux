@@ -1,0 +1,18 @@
+2026-12-30T12:32:44,281678339+08:00 mode=pulse boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 lock=1 port=1-7
+target=/tmp/h2b.RFFZuwq5
+Running as unit: run-p6680-i5119.service; invocation ID: 314a1b7f0e9b45699be39ffc81186827
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.236s
+             CPU time consumed: 388ms
+                   Memory peak: 5.1M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+2026-12-30T12:32:53,905551973+08:00 SNAP final DCTL=0x00f00000 DSTS=0x00d20254 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=6682 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+ debug_locks:                             1
+state=fenced owner=6682 gen=3 error=-116 role_lost=0
+rollback still armed
+active
+exit=0
+2026-12-30T12:32:55,379605069+08:00 WLAN SSH fenced boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 USB absent
+pulse1 pulse 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 1

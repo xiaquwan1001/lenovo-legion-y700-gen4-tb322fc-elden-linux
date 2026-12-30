@@ -1,0 +1,104 @@
+ram-dmesg.log sha256=3403bd8be6ea6ee2086941ef33328991b70dfe8a9e2e6d45fc4a240cd4161f26 lines=2546
+[    0.000000] [      T0] Booting Linux on physical CPU 0x0000000000 [0x514f0014]
+[   33.550832] [    T676] ---[ end trace 0000000000000000 ]---
+\bKernel panic = 0
+\bOops: = 0
+\bBUG: = 0
+\bWARNING: = 37
+Call trace: = 37
+Failed to create device link = 7
+Fixed dependency cycle = 143
+failed to set usb role = 0
+deferred probe pending = 12
+clk_core_disable = 4
+clk_core_unprepare = 4
+drm_crtc_wait_one_vblank = 29
+clk_core_* warnings with dsi_phy_driver_probe in next 45 lines = 8
+
+Filtered lines (boot through second sample, not added to the first):
+[    0.000000] [      T0] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.070216] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.070227] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@43
+[    0.070342] [      T1] /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.070352] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a94000/typec-mux@42
+[    0.071350] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.071434] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.071525] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.071533] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.071540] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.071634] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.318981] [    T104] gpio-mux mux-controller: 2-way mux-controller registered
+[    0.335186] [    T104] platform a600000.usb: Adding to iommu group 8
+[    0.369285] [    T104] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#7: kworker/u34:1/104
+[    0.369410] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.369577] [    T104] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#7: kworker/u34:1/104
+[    0.369694] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.374997] [    T104] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#7: kworker/u34:1/104
+[    0.375112] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.375267] [    T104] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#7: kworker/u34:1/104
+[    0.375382] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.380685] [    T104] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#7: kworker/u34:1/104
+[    0.380794] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.380948] [    T104] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#7: kworker/u34:1/104
+[    0.381057] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.386347] [    T104] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#7: kworker/u34:1/104
+[    0.386452] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.386594] [    T104] WARNING: drivers/clk/clk.c:1118 at clk_core_unprepare+0x274/0x2a0, CPU#7: kworker/u34:1/104
+[    0.386697] [    T104]  dsi_phy_driver_probe+0x2f4/0x348
+[    0.404725] [    T104] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.404757] [    T104] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    0.414464] [    T104] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    0.467668] [    T104] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0042 for /pmic-glink/connector@1
+[    0.472971] [    T104] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 5-0043 for /pmic-glink/connector@0
+[    0.719765] [    T104] mipi-dsi ae96000.dsi.0: Failed to initialize panel: -22
+[    1.920950] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[    2.944911] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[    3.968894] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[    5.088815] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[    6.112803] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[    6.277231] [    T104] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@1
+[    6.278890] [    T104] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@0
+[    6.292966] [    T100] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    6.293945] [    T100] cfg80211: failed to load regulatory.db
+[    6.413357] [     T58] ucsi_glink.pmic_glink_ucsi pmic_glink.ucsi.0: PPM init succeeded after 25 attempts
+[    7.143154] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[    7.238235] [    T342] [camera] WARN: modprobe wl2868c-regulator failed
+[    7.263957] [    T342] [camera] WARN: modprobe gt9764 failed
+[    7.266898] [    T342] [camera] WARN: modprobe s5kjns failed
+[    7.270410] [    T342] [camera] WARN: modprobe gc08a8 failed
+[    7.320046] [    T429] [usb-gadget] bound to a600000.usb
+[    8.232011] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[    9.316177] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[   10.340178] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[   11.491092] [    T646] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#6: kworker/6:4/646
+[   12.512858] [    T646] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#6: kworker/6:4/646
+[   13.796880] [     T84] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#5: kworker/5:1/84
+[   14.820399] [     T84] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#5: kworker/5:1/84
+[   15.972876] [     T84] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#5: kworker/5:1/84
+[   16.994552] [     T84] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#5: kworker/5:1/84
+[   18.112770] [     T31] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#2: kworker/2:0/31
+[   19.136899] [     T31] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#2: kworker/2:0/31
+[   20.292892] [     T41] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:0/41
+[   21.312905] [     T41] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#4: kworker/4:0/41
+[   23.424857] [     T11] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:1/11
+[   23.778733] [    T224] platform 6aa0000.codec: deferred probe pending: platform: supplier 7660000.codec not ready
+[   23.778739] [    T224] platform 6b00000.codec: deferred probe pending: platform: supplier 7660000.codec not ready
+[   23.778742] [    T224] platform 7660000.codec: deferred probe pending: platform: wait for supplier /soc@0/pinctrl@7760000/dmic23-default-state
+[   23.778745] [    T224] platform 6ac0000.codec: deferred probe pending: platform: supplier 7660000.codec not ready
+[   23.778748] [    T224] platform 6ae0000.codec: deferred probe pending: platform: supplier 7660000.codec not ready
+[   23.778751] [    T224] platform sound: deferred probe pending: snd-sc8280xp: Secondary MI2S: error getting cpu dai name
+[   23.778754] [    T224] platform 7760000.pinctrl: deferred probe pending: (reason unknown)
+[   23.778757] [    T224] platform 6800000.remoteproc:glink-edge:gpr:service@3:bedais: deferred probe pending: q6apm-lpass-dais: unable to get mi2s bclk
+[   23.778760] [    T224] platform 6ad0000.soundwire: deferred probe pending: platform: wait for supplier /soc@0/pinctrl@7760000/rx-swr-active-state
+[   23.778763] [    T224] platform 7630000.soundwire: deferred probe pending: platform: wait for supplier /soc@0/pinctrl@7760000/tx-swr-active-state
+[   23.778767] [    T224] platform 1c00000.pcie: deferred probe pending: qcom-pcie: cannot initialize host
+[   23.778769] [    T224] aprbus gprsvc:service:2:7: deferred probe pending: (reason unknown)
+[   24.450509] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[   25.472846] [    T142] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:3/142
+[   26.499126] [    T676] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:8/676
+[   27.520863] [    T676] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:8/676
+[   29.440749] [    T377] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#5: kworker/5:2/377
+[   30.467287] [    T676] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:8/676
+[   31.490675] [    T676] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:8/676
+[   32.513508] [    T676] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:8/676
+[   33.540707] [    T676] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#0: kworker/0:8/676

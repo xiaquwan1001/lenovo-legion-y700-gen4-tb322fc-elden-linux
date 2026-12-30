@@ -1,0 +1,13 @@
+kernel/usb/scripts/hs-mux-h2-lab-check.py: OK
+kernel/usb/scripts/hs-mux-h2-lab-device.sh: OK
+kernel/usb/scripts/hs-mux-h2-lab-gate.sh: OK
+kernel/usb/scripts/hs-mux-h2-lab.sh: OK
+PASS 60 normal/-O
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+kernel/usb/reports/artifacts/dwc3-v19-h2-held-b-20261229/profile/connect2: FAIL: profile dwc3_interrupt
+SUMMARY cases=57 failures=0
+SUMMARY cases=57 failures=0
+SUMMARY cases=57 failures=0
+SUMMARY cases=57 failures=0
+aac8a551c937c27d036a3682af642c338222b3bb4b23ec3a11b7fc2f52b6a044  kernel/usb/patches/h2-held-c/0002-udc-latch-vbus-loss.patch
+free (/tmp/elden-device-root_192_168_7_1.lock)

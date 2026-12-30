@@ -1,0 +1,10 @@
+A1 udc_count=0
+boot=14e796e4-4100-4b2c-8eed-3508a05ce176 collector=411aac5774d4ea61ae03fa7139506741427b2026709b9c0974aab155afa2a1a6 functions=dwc3_qcom_remove dwc3_core_remove dwc3_h2_debug_exit dwc3_gadget_exit usb_del_gadget gadget_unbind_driver dwc3_gadget_stop dwc3_gadget_run_stop dwc3_h2_command pm_runtime_barrier kernel_restart kernel_restart_prepare device_shutdown syscore_shutdown machine_restart ksys_sync
+PASS trace armed
+ debug_locks:                             1
+PASS C1 probes=34 ksys_sync=entry+return probes_left=0 tracer=h2_shutdown
+[    9.238011][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+[   11.053761][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[   11.057929][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+[   11.060778][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+[   11.677024][    T1] reboot: Restarting system

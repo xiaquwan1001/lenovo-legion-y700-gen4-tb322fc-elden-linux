@@ -1,0 +1,26 @@
+listed boot=65dc59b5dc984dff8a531e3cfa9681fa index=-1
+listed boot=828a386746ed4486be5150c7b40f74c9 index=0 intervening_listed=0
+boot=65dc59b5-dc98-4dff-8a53-1e3cfa9681fa
+clean_stop uptime=114
+clean_stop_matches=1
+111.157739 gadget-getty-stopped
+111.894787 plymouth-starting
+111.945908 plymouth-signal
+111.958204 plymouth-signal
+114.209789 plymouth-started
+114.427995 powerlog-unit
+114.473588 powerlog-unit
+114.488352 umount-target
+114.545618 shutdown-target
+114.545733 final-target
+114.547509 reboot-service-finished
+114.550167 reboot-target
+114.553606 pid1-shutting-down
+114.624114 systemd-shutdown
+114.632143 systemd-shutdown
+114.659319 journal-stopped
+after_final_s=0.113586 kernel=0 other=8 vblank=0 damage_work=0
+reader_rc=0 lines=9140 last_monotonic=114.659319
+boot=828a3867-46ed-4486-be51-50c7b40f74c9
+clean_stop_matches=0
+reader_rc=0 lines=3757 last_monotonic=19.156240

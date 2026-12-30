@@ -1,0 +1,43 @@
+host_boot_id	monotonic_us	host_utc	message
+2bff1150a1034a939a3e2d86ee46c70c	4692253426	2026-12-29T23:18:20.294714+00:00	usb 1-7: USB disconnect, device number 19
+2bff1150a1034a939a3e2d86ee46c70c	4696482034	2026-12-29T23:18:24.523321+00:00	usb 1-7: new high-speed USB device number 20 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	4696608007	2026-12-29T23:18:24.649295+00:00	usb 1-7: New USB device found, idVendor=18d1, idProduct=d00d, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	4720333015	2026-12-29T23:18:48.374303+00:00	usb 1-7: USB disconnect, device number 20
+2bff1150a1034a939a3e2d86ee46c70c	4733649023	2026-12-29T23:19:01.690311+00:00	usb 1-7: new high-speed USB device number 21 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	4733772008	2026-12-29T23:19:01.813296+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	4779552033	2026-12-29T23:19:47.593321+00:00	usb 1-7: USB disconnect, device number 21
+2bff1150a1034a939a3e2d86ee46c70c	4803638026	2026-12-29T23:20:11.679314+00:00	usb 1-7: new high-speed USB device number 22 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	4803763010	2026-12-29T23:20:11.804298+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	4913911070	2026-12-29T23:22:01.952358+00:00	usb 1-7: USB disconnect, device number 22
+2bff1150a1034a939a3e2d86ee46c70c	4918146027	2026-12-29T23:22:06.187314+00:00	usb 1-7: new high-speed USB device number 23 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	4918269026	2026-12-29T23:22:06.310314+00:00	usb 1-7: New USB device found, idVendor=18d1, idProduct=d00d, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	4941860028	2026-12-29T23:22:29.901316+00:00	usb 1-7: USB disconnect, device number 23
+2bff1150a1034a939a3e2d86ee46c70c	4954675036	2026-12-29T23:22:42.716324+00:00	usb 1-7: new high-speed USB device number 24 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	4954799016	2026-12-29T23:22:42.840304+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	4993141028	2026-12-29T23:23:21.182316+00:00	usb 1-7: USB disconnect, device number 24
+2bff1150a1034a939a3e2d86ee46c70c	4995550029	2026-12-29T23:23:23.591316+00:00	usb 1-7: new high-speed USB device number 25 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	4995673024	2026-12-29T23:23:23.714311+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5002274021	2026-12-29T23:23:30.315309+00:00	usb 1-7: USB disconnect, device number 25
+2bff1150a1034a939a3e2d86ee46c70c	5005698084	2026-12-29T23:23:33.739372+00:00	usb 1-7: new high-speed USB device number 26 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5005823022	2026-12-29T23:23:33.864309+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5016616087	2026-12-29T23:23:44.657375+00:00	usb 1-7: USB disconnect, device number 26
+2bff1150a1034a939a3e2d86ee46c70c	5041291009	2026-12-29T23:24:09.332296+00:00	usb 1-7: new high-speed USB device number 27 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5041414026	2026-12-29T23:24:09.455314+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5123747009	2026-12-29T23:25:31.788297+00:00	usb 1-7: USB disconnect, device number 27
+2bff1150a1034a939a3e2d86ee46c70c	5127985006	2026-12-29T23:25:36.026294+00:00	usb 1-7: new high-speed USB device number 28 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5128109069	2026-12-29T23:25:36.150357+00:00	usb 1-7: New USB device found, idVendor=18d1, idProduct=d00d, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5151752021	2026-12-29T23:25:59.793309+00:00	usb 1-7: USB disconnect, device number 28
+2bff1150a1034a939a3e2d86ee46c70c	5161438020	2026-12-29T23:26:09.479308+00:00	usb 1-7: new high-speed USB device number 29 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5161562014	2026-12-29T23:26:09.603302+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5202911122	2026-12-29T23:26:50.952410+00:00	usb 1-7: USB disconnect, device number 29
+2bff1150a1034a939a3e2d86ee46c70c	5205324010	2026-12-29T23:26:53.365298+00:00	usb 1-7: new high-speed USB device number 30 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5205449085	2026-12-29T23:26:53.490373+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5213046020	2026-12-29T23:27:01.087308+00:00	usb 1-7: USB disconnect, device number 30
+2bff1150a1034a939a3e2d86ee46c70c	5216488019	2026-12-29T23:27:04.529306+00:00	usb 1-7: new high-speed USB device number 31 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5216612009	2026-12-29T23:27:04.653296+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5227999193	2026-12-29T23:27:16.040481+00:00	usb 1-7: USB disconnect, device number 31
+2bff1150a1034a939a3e2d86ee46c70c	5765324065	2026-12-29T23:36:13.365353+00:00	usb 1-7: new high-speed USB device number 32 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5765447021	2026-12-29T23:36:13.488309+00:00	usb 1-7: New USB device found, idVendor=18d1, idProduct=d00d, bcdDevice= 1.00
+2bff1150a1034a939a3e2d86ee46c70c	5830181026	2026-12-29T23:37:18.222313+00:00	usb 1-7: USB disconnect, device number 32
+2bff1150a1034a939a3e2d86ee46c70c	5853720020	2026-12-29T23:37:41.761308+00:00	usb 1-7: new high-speed USB device number 33 using xhci_hcd
+2bff1150a1034a939a3e2d86ee46c70c	5853847027	2026-12-29T23:37:41.888315+00:00	usb 1-7: New USB device found, idVendor=1d6b, idProduct=0104, bcdDevice= 1.00

@@ -1,0 +1,29 @@
+mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 group=h2b_cd3NJ325
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=6 error=0 role_lost=0
+2026-12-29T21:47:10,356636299+08:00 SNAP before DCTL=0x80f00000 DSTS=0x008327e0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=6 error=0 role_lost=0 usage=43 udc=configured
+Running timer as unit: h2b-rollback-h2b_cd3NJ325.timer
+Will run service as unit: h2b-rollback-h2b_cd3NJ325.service
+active
+2026-12-29T21:47:10,364459362+08:00 rollback armed
+2026-12-29T21:47:10,369579181+08:00 BEGIN prepare 8894 6
+2026-12-29T21:47:10,381511744+08:00 END prepare 8894 6
+2026-12-29T21:47:10,387101826+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d2003c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=8894 gen=7 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:47:12,391181795+08:00 WLAN confirmed
+2026-12-29T21:47:12,394690771+08:00 BEGIN check 8894 7
+2026-12-29T21:47:12,395209368+08:00 END check 8894 7
+2026-12-29T21:47:12,396462760+08:00 TEST normal
+2026-12-29T21:47:12,397048544+08:00 DONE normal
+2026-12-29T21:47:12,400117154+08:00 BEGIN check 8894 7
+2026-12-29T21:47:12,400644709+08:00 END check 8894 7
+2026-12-29T21:47:12,406676721+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d2005c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=8894 gen=7 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:47:12,409925540+08:00 BEGIN release 8894 7
+2026-12-29T21:47:12,435486613+08:00 END release 8894 7
+2026-12-29T21:47:12,442778839+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=7 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:13,275677378+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000201c8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=7 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=7 error=0 role_lost=0
+rollback disarmed
+exit=0

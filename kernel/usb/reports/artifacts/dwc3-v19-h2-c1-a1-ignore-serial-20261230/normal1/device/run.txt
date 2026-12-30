@@ -1,0 +1,30 @@
+mode=normal boot=877c5990-18f7-40bc-89b8-03ff1160099a group=h2b_3jNRgZom
+7.4.0-rc7-h2-c1-1229+
+ debug_locks:                             1
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-30T10:10:22,608144402+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00036058 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+Running timer as unit: h2b-rollback-h2b_3jNRgZom.timer
+Will run service as unit: h2b-rollback-h2b_3jNRgZom.service
+active
+2026-12-30T10:10:22,617445531+08:00 rollback armed
+2026-12-30T10:10:22,632104129+08:00 BEGIN prepare 3898 0
+2026-12-30T10:10:22,648164971+08:00 END prepare 3898 0
+2026-12-30T10:10:22,659511577+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d202a4 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=3898 gen=1 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-30T10:10:24,666822270+08:00 WLAN confirmed
+2026-12-30T10:10:24,674275111+08:00 BEGIN check 3898 1
+2026-12-30T10:10:24,675721887+08:00 END check 3898 1
+2026-12-30T10:10:24,678737211+08:00 TEST normal
+2026-12-30T10:10:24,680210290+08:00 DONE normal
+2026-12-30T10:10:24,688954594+08:00 BEGIN check 3898 1
+2026-12-30T10:10:24,690400225+08:00 END check 3898 1
+2026-12-30T10:10:24,705877315+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d202c4 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=3898 gen=1 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-30T10:10:24,715719801+08:00 BEGIN release 3898 1
+2026-12-30T10:10:24,742976519+08:00 END release 3898 1
+2026-12-30T10:10:24,756474956+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T10:10:25,525354509+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00023908 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0

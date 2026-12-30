@@ -1,0 +1,31 @@
+# fixture readback snapshot (read-only)
+uname_r=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+hostname=elden
+boot_id=6e12249d-d460-4cbc-9b2e-0ee90305fa04
+outputs=DSI-1
+output_count=1
+geom=unknown
+transform=unknown
+scale=unknown
+drm_dpms=Off
+bl_power=4
+actual_brightness=1024
+fb_blank=4
+idle_delay=0
+lock_enabled=false
+sleep_inactive_ac_type=nothing
+sleep_inactive_battery_type=nothing
+ps_phoc=1
+ps_phosh=1
+ps_iio_sensor_prox=1
+ps_pipewire=2
+ps_wireplumber=1
+dev_uinput=1
+dev_uhid=1
+# screen-teardown
+blanked=1
+method=screensaver
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+screen_off=1

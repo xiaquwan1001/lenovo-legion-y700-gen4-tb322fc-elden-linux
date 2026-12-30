@@ -1,0 +1,29 @@
+mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 group=h2b_ZzMlx202
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=42 error=0 role_lost=0
+2026-12-29T21:52:46,516742868+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00821ec8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=42 error=0 role_lost=0 usage=43 udc=configured
+Running timer as unit: h2b-rollback-h2b_ZzMlx202.timer
+Will run service as unit: h2b-rollback-h2b_ZzMlx202.service
+active
+2026-12-29T21:52:46,525129090+08:00 rollback armed
+2026-12-29T21:52:46,530825201+08:00 BEGIN prepare 33722 42
+2026-12-29T21:52:46,544185136+08:00 END prepare 33722 42
+2026-12-29T21:52:46,550184685+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d2003c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=33722 gen=43 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:52:48,555992244+08:00 WLAN confirmed
+2026-12-29T21:52:48,559005170+08:00 BEGIN check 33722 43
+2026-12-29T21:52:48,559475692+08:00 END check 33722 43
+2026-12-29T21:52:48,560463976+08:00 TEST normal
+2026-12-29T21:52:48,561046426+08:00 DONE normal
+2026-12-29T21:52:48,563795497+08:00 BEGIN check 33722 43
+2026-12-29T21:52:48,564241019+08:00 END check 33722 43
+2026-12-29T21:52:48,570312912+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d2005c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=33722 gen=43 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:52:48,573711672+08:00 BEGIN release 33722 43
+2026-12-29T21:52:48,604079887+08:00 END release 33722 43
+2026-12-29T21:52:48,608964276+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=43 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:49,442226746+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002fa18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=43 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=43 error=0 role_lost=0
+rollback disarmed
+exit=0

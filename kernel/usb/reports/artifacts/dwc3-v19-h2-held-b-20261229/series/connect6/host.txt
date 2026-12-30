@@ -1,0 +1,19 @@
+2026-12-29T21:51:22,098395960+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.gjPnhcUf
+Running as unit: run-p26063-i37099.service; invocation ID: c40c1c579830418293028f5af52a32fa
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.984s
+             CPU time consumed: 260ms
+                   Memory peak: 9.2M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:25,248328731+08:00 END release 26065 32
+2026-12-29T21:51:25,254880016+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=32 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:26,088786998+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000193a8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=32 error=0 role_lost=0 usage=57 udc=configured
+state=idle owner=0 gen=32 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:27,430139741+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect6 32 1621 107->108 126 184 191 90 1 0 dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds

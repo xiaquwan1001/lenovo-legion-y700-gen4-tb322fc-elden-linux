@@ -1,0 +1,4 @@
+2026-12-29T20:30:52,929558597+08:00
+eac917af-edf8-456e-bfaa-bca6fdc766e8
+state=idle owner=0 gen=1 error=0 role_lost=0
+configured

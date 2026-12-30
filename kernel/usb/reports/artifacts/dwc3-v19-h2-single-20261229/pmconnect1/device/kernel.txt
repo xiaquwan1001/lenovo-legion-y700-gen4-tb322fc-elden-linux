@@ -1,0 +1,1 @@
+19658.588823] [ T500918] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2

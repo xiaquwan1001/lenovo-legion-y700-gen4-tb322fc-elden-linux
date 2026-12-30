@@ -1,0 +1,17 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: Image.gz modules qcom/sm8750-lenovo-elden.dtb
+  SYSMAP  System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /tmp/dwc3-h2-held-a/System.map（pristine 上游树，无 B5 重构）
+7.4.0-rc7-h2-held-a-1229+
+1513 modules.order
+ffff8000811e0268 T dwc3_h2_command
+ffff8000812b1808 T usb_gadget_h2_hold
+ffff8000812b1908 T usb_gadget_h2_release
+75c827ba96da8079c615aa1b4f87468ecac2e74502d12915d49da3f7fe9b6f0c  arch/arm64/boot/Image
+05d9da7b80920b0d0a13140babb1519d222dae7e8817d92c0114e4c0c043204f  arch/arm64/boot/Image.gz
+ef23db0dce49a2ab4bcb93b52b27ff8e688be6c6ac225fd8d32355e394304924  arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+c4fcb2afdd66a4a6dba45bb7a6c8ad4787bf76a1fff6121231e4cafefa4d893a  modules.order
+PASS Image.gz round trip

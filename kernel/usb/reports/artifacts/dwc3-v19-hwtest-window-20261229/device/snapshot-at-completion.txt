@@ -1,0 +1,81 @@
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+总计 188
+-rw-r--r-- 1 root root  14809 12月29日 10:24 baseline.txt
+-rw-r--r-- 1 root root   5643 12月29日 10:27 dmesg-filter.log
+-rw-r--r-- 1 root root  10867 12月29日 10:28 events.log
+-rw-r--r-- 1 root root  14889 12月29日 10:28 kprobe.log
+-rw-r--r-- 1 root root 131113 12月29日 10:29 watch.tsv
+-- kprobe counts --
+usb_hs_mux_set_role 21
+usb_role_switch_set_role 35
+dwc3_set_role 14
+__dwc3_set_mode 14
+dwc3_gadget_exit 4
+dwc3_gadget_init 4
+dwc3_host_exit 4
+dwc3_host_init 4
+dwc3_set_prtcap 8
+dwc3_core_soft_reset 8
+dwc3_qcom_set_role_notifier 14
+mux_control_deselect 6
+mux_control_select_delay 6
+-- dmesg-filter --
+[    0.000000] [      T0] Kernel command line: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal
+[    0.055033] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@1
+[    0.055117] [      T1] /pmic-glink/connector@1: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.055208] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    0.055216] [      T1] /usb-hs-mux: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    0.055223] [      T1] /pmic-glink/connector@0: Fixed dependency cycle(s) with /usb-hs-mux
+[    0.055317] [      T1] /soc@0/usb@a600000: Fixed dependency cycle(s) with /usb-hs-mux
+[    6.245466] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@1
+[    6.248608] [    T102] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-hs-mux for /pmic-glink/connector@0
+[  230.957900] [    T174] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  230.959530] [    T174] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+[  230.963762] [    T174] xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+[  230.964471] [    T174] xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+[  230.965213] [    T174] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  230.965897] [    T174] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+[  230.966581] [    T174] xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  233.387687] [    T174] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[  237.942033] [    T172] xhci-hcd xhci-hcd.3.auto: remove, state 1
+[  238.002771] [    T172] xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+[  238.002853] [    T172] xhci-hcd xhci-hcd.3.auto: remove, state 4
+[  238.006381] [    T172] xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered
+[  241.779224] [    T172] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  241.779240] [    T172] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+[  241.781763] [    T172] xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+[  241.781789] [    T172] xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+[  241.781847] [    T172] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  241.781853] [    T172] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+[  241.781860] [    T172] xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  244.410026] [    T172] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[  248.175527] [    T172] usb 1-1: new high-speed USB device number 3 using xhci-hcd
+[  248.679627] [    T172] usb 1-1: new high-speed USB device number 4 using xhci-hcd
+[  253.016083] [    T174] xhci-hcd xhci-hcd.3.auto: remove, state 4
+[  253.021352] [    T174] xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+[  253.021372] [    T174] xhci-hcd xhci-hcd.3.auto: remove, state 1
+[  253.101163] [    T174] xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered
+[  254.835308] [    T174] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  254.835327] [    T174] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+[  254.837880] [    T174] xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+[  254.837927] [    T174] xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+[  254.838037] [    T174] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  254.838045] [    T174] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+[  254.838052] [    T174] xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  257.279535] [    T173] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[  262.209539] [    T172] xhci-hcd xhci-hcd.3.auto: remove, state 1
+[  262.310290] [    T172] xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+[  262.310346] [    T172] xhci-hcd xhci-hcd.3.auto: remove, state 4
+[  262.313920] [    T172] xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered
+[  264.845168] [    T174] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  264.845185] [    T174] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 1
+[  264.847734] [    T174] xhci-hcd xhci-hcd.3.auto: hcc params 0x0118ffc5 hci version 0x120 quirks 0x000080a020000810
+[  264.847780] [    T174] xhci-hcd xhci-hcd.3.auto: irq 231, io mem 0x0a600000
+[  264.847886] [    T174] xhci-hcd xhci-hcd.3.auto: xHCI Host Controller
+[  264.847894] [    T174] xhci-hcd xhci-hcd.3.auto: new USB bus registered, assigned bus number 2
+[  264.847902] [    T174] xhci-hcd xhci-hcd.3.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  267.467563] [    T172] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[  269.729976] [  T11615] xhci-hcd xhci-hcd.3.auto: remove, state 4
+[  269.734552] [  T11615] xhci-hcd xhci-hcd.3.auto: USB bus 2 deregistered
+[  269.734612] [  T11615] xhci-hcd xhci-hcd.3.auto: remove, state 1
+[  270.047633] [  T11615] xhci-hcd xhci-hcd.3.auto: USB bus 1 deregistered

@@ -1,0 +1,37 @@
+dev-lease: HA2EXB0E -> elden:a1-stack-check (exclusive)
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+b52a9e61-20fb-4ee4-ad76-511f23a959bd
+TARGET FSTYPE
+/      ext4
+TARGET FSTYPE
+/tmp   tmpfs
+文件系统        1024的块     已用      可用 容量 挂载点
+/dev/sda17     198089128 33368216 154585772  18% /
+cgroup2fs
+Conflicts=
+Before=systemd-reboot.service
+After=systemd-journald.socket getty@tty1.service plymouth-start.service system.slice greetd.service
+FragmentPath=/usr/lib/systemd/system/plymouth-reboot.service
+DefaultDependencies=no
+Slice=system.slice
+ControlGroup=
+0::/init.scope
+do_epoll_wait
+[<0>] do_epoll_wait+0x464/0x5d8
+[<0>] do_compat_epoll_pwait.part.0+0x18/0xc0
+[<0>] __arm64_sys_epoll_pwait+0x84/0x138
+[<0>] invoke_syscall.constprop.0+0x48/0x110
+[<0>] el0_svc_common.constprop.0+0x40/0xf0
+[<0>] do_el0_svc+0x24/0x40
+[<0>] el0_svc+0x38/0x1d0
+[<0>] el0t_64_sync_handler+0xa0/0xe8
+[<0>] el0t_64_sync+0x198/0x1a0
+systemd 263 (263-1)
+/usr/bin/systemd-run
+62
+configured
+No jobs running.
+b52a9e61-20fb-4ee4-ad76-511f23a959bd

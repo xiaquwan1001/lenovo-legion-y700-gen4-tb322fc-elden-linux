@@ -1,0 +1,5 @@
+elapsed=0 boot=6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+ssh: connect to host [WLAN] port 22: Connection refused
+elapsed=2 WLAN unavailable count=1
+elapsed=8 WLAN unavailable count=2
+elapsed=14 WLAN unavailable count=3

@@ -1,0 +1,8 @@
+arm= disconnected image= dec4385db8001ab118db026ae9bde0b0b609035f6cb2b2ccc671ec4e28b37b72 initrd= 99f3399a631644c7e0c13644b0f8fca1b16a4fd3ae9a4fcc5066ef44790e284d args= console=ttyAMA0,115200 console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel panic=-1 a1_guest
+qemu_timeout_s= 144 (inspect stacks; not by itself a stall verdict)
+ValueError: missing simultaneous collector and dual stack observations
+trace-before-replay.txt
+alive_us=102257233 invalid=0
+trace.txt
+alive_us=141500701 invalid=0
+b19fab1cf03574cc57e001e7145d5ba16a8965d0564e2d10eb2e4d3846fab042  device/out/dwc3-h2-c1/trace-disconnected.dKs8x4kv/trace.ext4

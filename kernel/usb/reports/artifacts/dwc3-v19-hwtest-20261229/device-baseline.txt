@@ -1,0 +1,188 @@
+### tag=baseline ts=2026-12-29T09:48:02+08:00
+== uname ==
+Linux elden 7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 SMP PREEMPT Tue Dec 29 09:41:17 CST 2026 aarch64 GNU/Linux
+uname_r=7.4.0-rc7-dwc3v19-hwtest-20261229+
+== boot_id ==
+9906c7e0-a4ca-4c5e-a822-6269f0936bf3
+== uptime ==
+98.30 770.74
+== cmdline ==
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal
+== root ==
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=7555516k,nr_inodes=1888879,mode=755 0 0
+devpts /dev/pts devpts rw,relatime,gid=5,mode=620,ptmxmode=000 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev,relatime 0 0
+== net ==
+1: lo inet 127.0.0.1/8 scope host lo\ valid_lft forever preferred_lft forever
+2: usb0 inet 192.168.7.1/24 scope global usb0\ valid_lft forever preferred_lft forever
+lo tailscale0 usb0 
+== class/mux ==
+总计 0
+lrwxrwxrwx 1 root root 0 12月29日 09:46 muxchip0 -> ../../devices/platform/mux-controller/mux/muxchip0
+ls: 无法访问 '/sys/kernel/debug/mux': 没有那个文件或目录
+== debug/mux (muxchip props) ==
+-- /sys/class/mux/muxchip0
+device
+of_node
+power
+subsystem
+uevent
+== usb_role ==
+总计 0
+lrwxrwxrwx 1 root root 0 12月29日 09:46 a600000.usb-role-switch -> ../../devices/platform/soc@0/a600000.usb/usb_role/a600000.usb-role-switch
+lrwxrwxrwx 1 root root 0 12月29日 09:46 usb-hs-mux-port0-role-switch -> ../../devices/platform/usb-hs-mux/usb_role/usb-hs-mux-port0-role-switch
+lrwxrwxrwx 1 root root 0 12月29日 09:46 usb-hs-mux-port1-role-switch -> ../../devices/platform/usb-hs-mux/usb_role/usb-hs-mux-port1-role-switch
+-- /sys/class/usb_role/a600000.usb-role-switch
+device power role subsystem uevent waiting_for_supplier 
+   waiting_for_supplier=0 role=device
+-- /sys/class/usb_role/usb-hs-mux-port0-role-switch
+device power subsystem uevent waiting_for_supplier 
+   waiting_for_supplier=0 role=cat: /sys/class/usb_role/usb-hs-mux-port0-role-switch/role: 没有那个文件或目录
+-- /sys/class/usb_role/usb-hs-mux-port1-role-switch
+device power subsystem uevent waiting_for_supplier 
+   waiting_for_supplier=0 role=cat: /sys/class/usb_role/usb-hs-mux-port1-role-switch/role: 没有那个文件或目录
+== typec ==
+port0 port0-partner port1 
+port0/data_role=host [device]
+port0/power_role=source [sink]
+port0/orientation=normal
+port0-partner present: 1  waiting_for_supplier=0
+port1/data_role=host [device]
+port1/power_role=source [sink]
+port1/orientation=cat: /sys/class/typec/port1/orientation: 没有那个文件或目录
+port1-partner present: 0  waiting_for_supplier=0
+== gpio29 ==
+ gpio29  : out low  func0 2mA pull down
+== udc ==
+a600000.usb 
+-- /sys/class/udc/a600000.usb state=configured function=g1 speed=high-speed
+== gadget configfs ==
+g1 
+-- /sys/kernel/config/usb_gadget/g1 UDC=a600000.usb functions=acm.GS0 acm.GS1 ncm.usb0 
+== dmesg counts ==
+devlink_fail=7
+dep_cycle=143
+warning=100
+panic=0
+oops=100
+bug=0
+usb_hs_mux_lines=8
+muxchip_lines=1
+typec_lines=5
+== dmesg filter (usb-hs-mux|mux|typec|fsa4480|ucsi|role-switch|dwc3) ==
+[   36.009783] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   37.065163] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   38.121143] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   39.177078] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   40.230884] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   41.286916] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   42.345191] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   43.398160] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   44.457263] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   45.510814] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   46.569174] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   47.624668] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   48.681163] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   49.734803] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   50.793085] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   51.849083] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   52.905085] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   53.961175] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   55.017177] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   56.073138] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   57.130796] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   58.180855] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   59.209949] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   60.265273] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   61.321143] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   62.377081] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   63.434775] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   64.489168] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   65.545200] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   66.601610] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   67.657179] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   68.713288] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   69.769281] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   70.825296] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   71.881290] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   72.936645] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   73.993279] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   75.050800] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   76.105136] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   77.161280] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   78.217230] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   79.268684] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   80.329198] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   81.385142] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   82.440538] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   83.494936] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   84.553299] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   85.606909] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   86.665312] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   87.721238] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   88.777149] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   89.833287] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   90.889196] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   91.944743] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   93.002799] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   94.057214] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   95.113203] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   96.160937] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   97.185053] [     T31] CPU: 2 UID: 0 PID: 31 Comm: kworker/2:0 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+[   98.340889] [     T84] CPU: 5 UID: 0 PID: 84 Comm: kworker/5:1 Tainted: G        W           7.4.0-rc7-dwc3v19-hwtest-20261229+ #1 PREEMPT 
+== dmesg errors (panic|oops|BUG|Call trace) ==
+[    0.000000] [      T0] printk: debug: ignoring loglevel setting.
+[    0.000000] [      T0] OF: reserved mem: 0x00000000c2000000..0x00000000c23fffff (4096 KiB) nomap non-reusable ramoops@c2000000
+[    0.027060] [      T1] printk: legacy console [ramoops-1] enabled
+[    0.027708] [      T1] pstore: Registered ramoops as persistent store backend
+[    0.027713] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+[    0.353907] [    T102] Call trace:
+[    0.354291] [    T102] Call trace:
+[    0.359801] [    T102] Call trace:
+[    0.360137] [    T102] Call trace:
+[    0.365615] [    T102] Call trace:
+[    0.365934] [    T102] Call trace:
+[    0.371392] [    T102] Call trace:
+[    0.371690] [    T102] Call trace:
+[    1.857057] [     T51] Call trace:
+[    2.881080] [     T51] Call trace:
+[    3.905032] [     T51] Call trace:
+[    5.067165] [    T129] Call trace:
+[    6.081016] [    T129] Call trace:
+[    7.105042] [    T129] Call trace:
+[    8.229094] [    T188] Call trace:
+== pstore ==
+总计 0
+drwxr-x---  2 root root 0 12月17日 23:53 .
+drwxr-xr-x 11 root root 0 1970年 1月14日 ..
+== kprobe/tracing ==
+tracing_dir: /sys/kernel/tracing
+kprobe_events: -rw-r----- 1 root root 0 1970年 1月 1日 /sys/kernel/tracing/kprobe_events
+debug_tracing: /sys/kernel/debug/tracing
+tracefs_mounted: 1
+available_filter_functions: 79639
+== usb_hs_mux symbols in kallsyms ==
+ffffa7cff756d0e8 t fsa4480_probe
+ffffa7cff756dee8 t usb_role_switch_at_endpoint
+ffffa7cff756e348 t usb_hs_mux_set_role
+ffffa7cff756e6c8 t usb_hs_mux_probe
+ffffa7cff7826f48 t mux_gpio_probe
+== drivers bound ==
+-- usb-hs-mux: 总计 0 --w------- 1 root root 4096 12月29日 09:48 bind lrwxrwxrwx 1 root root    0 12月29日 09:48 module -> ../../../../module/usb_hs_mux --w------- 1 root root 4096 12月29日 09:46 uevent --w------- 1 root root 4096 12月29日 09:48 unbind lrwxrwxrwx 1 root root    0 12月29日 09:48 usb-hs-mux -> ../../../../devices/platform/usb-hs-mux 
+-- gpio-mux: 总计 0 --w------- 1 root root 4096 12月29日 09:48 bind lrwxrwxrwx 1 root root    0 12月29日 09:48 module -> ../../../../module/mux_gpio lrwxrwxrwx 1 root root    0 12月29日 09:48 mux-controller -> ../../../../devices/platform/mux-controller --w------- 1 root root 4096 12月29日 09:46 uevent --w------- 1 root root 4096 12月29日 09:48 unbind 
+== of_node usb-hs-mux ==
+-- /proc/device-tree/usb-hs-mux: /proc/device-tree/usb-hs-mux
+-- /proc/device-tree/mux-controller: /proc/device-tree/mux-controller
+== processes ==
+4
+    994 droidloom-braun
+   1087 waydroid-ipv6
+   1115 sshd
+   1147 (agetty)
+   1148 (agetty)
+   1160 droidloomd
+   1513 sshd-session
+   1524 sshd-session
+== end ==

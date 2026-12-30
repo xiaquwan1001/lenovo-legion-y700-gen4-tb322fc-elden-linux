@@ -1,0 +1,41 @@
+To: Rob Herring <robh@kernel.org>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, linux-usb@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, balbi@kernel.org, heikki.krogerus@linux.intel.com
+Subject: Re: [PATCH v18 1/3] dt-bindings: usb: add USB HS connector mux binding
+In-Reply-To: <20261228160900.GA437253-robh@kernel.org>
+References: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn> <20261227020050.679134-2-xiaqinghuan@mail.ustc.edu.cn> <20261228160900.GA437253-robh@kernel.org>
+
+> What h/w is there that's a mux and not part of some other device or 
+> doesn't have power supplies? Please point to specific h/w.
+
+Lenovo Legion Y700 Gen 4 (SM8750): two Type-C receptacles share the DWC3
+controller's HS D+/D- pair; TLMM GPIO 29 drives a board-level 2:1 switch
+between them (node binds the mux + connector role-switch driver, no supply
+control).  GPIO 29 follows the receptacle; both enumerated in host role.
+
+> This should be a port instead. If there's no mux, you would have a graph 
+> connection from the HC to the connector. The HC and connector nodes 
+> should be no different here, but you insert a mux in the middle.
+
+The rework drops `usb-controller`: the controller's HS endpoint connects to
+the mux's upstream port and the two connectors to its downstream ports, so
+the controller and connector nodes look the same as without the mux.
+
+> Don't define a new property similar to existing one (mux-states). And it 
+> is strongly preferred to not put properties in endpoint nodes (other 
+> than properties of the link).
+
+`mux-state` is dropped in favour of the existing `mux-states` from
+mux/mux-consumer.yaml; the endpoint keeps only the graph link properties.
+
+> Already has a type.
+
+`usb-role-switch` moves out of the endpoint and uses the existing
+definition in usb/usb-drd.yaml instead of a local `$ref`.
+
+> You've duplicated everything from 'port@0'.
+
+Both ports will share one port schema definition.
+
+---
+Prepared with an LLM writing assistant; the hardware facts and the binding
+decisions are mine.

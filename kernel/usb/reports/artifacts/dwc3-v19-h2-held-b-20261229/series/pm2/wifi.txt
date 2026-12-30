@@ -1,0 +1,4 @@
+2026-12-29T21:47:27,743767620+08:00
+6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+state=held owner=10802 gen=10 error=0 role_lost=0
+not attached

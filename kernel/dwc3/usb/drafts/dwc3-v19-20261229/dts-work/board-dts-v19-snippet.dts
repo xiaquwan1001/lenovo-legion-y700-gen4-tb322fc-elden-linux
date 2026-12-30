@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * dwc3 v19 board DTS snippet for Lenovo Legion Y700 Gen4 (SM8750).
+ *
+ * Target binding: Documentation/devicetree/bindings/usb/usb-hs-mux.yaml
+ * (dwc3-v19-20261229/0001-work/usb-hs-mux.yaml, shape in SCHEMA-CONTRACT.md).
+ *
+ * Baseline: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts from
+ * kernel/dts/patches/replay-20261210/0001-arch-arm64-board-dts-and-configs.patch
+ * (the v4/"port-select-gpios" shape, connectors under &pmic_glink).
+ *
+ * Hardware facts (kernel/usb/reports/dwc3-v18-hwtest-plan-20261216.md §1.5):
+ *   - select line: TLMM GPIO 29, <&tlmm 29 GPIO_ACTIVE_HIGH>
+ *   - state 0 = long edge  connector@0 (usb_con_main)   -> mux port@0
+ *   - state 1 = short edge connector@1 (usb_con_second) -> mux port@1
+ *   - both receptacles are usb-c-connector nodes (already in &pmic_glink)
+ *
+ * This is not a standalone .dts: it is the set of nodes/overrides to apply
+ * to sm8750-lenovo-elden.dts.  See README.md for the exact diff map.
+ */
+
+/* ------------------------------------------------------------------------- */
+/* 1. New root-level nodes (place inside the board file's top-level "/ { }"  */
+/*    next to pmic_glink, as siblings of the connectors and &usb).           */
+/* ------------------------------------------------------------------------- */
+
+/ {
+	/*
+	 * 2:1 analog mux controller that selects which receptacle drives the
+	 * shared High Speed D+/D- pair.  Old name was "usb_hs_mux: mux-controller";
+	 * renamed to usb_hs_mux_ctrl so "usb-hs-mux" is the consumer node below.
+	 *
+	 * idle-state is deliberately omitted (MUX_IDLE_AS_IS): gpio-mux deselect
+	 * must not drive an intermediate level between two selects.
+	 * The eusb_mux pinctrl state already exists in the board DTS (&tlmm).
+	 */
+	usb_hs_mux_ctrl: mux-controller {
+		compatible = "gpio-mux";
+		#mux-control-cells = <0>;
+
+		mux-gpios = <&tlmm 29 GPIO_ACTIVE_HIGH>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&eusb_mux>;
+	};
+
+	/*
+	 * USB HS connector mux.  It sits in the middle of the OF graph link:
+	 * port@0 -> long edge connector@0 (mux state 0),
+	 * port@1 -> short edge connector@1 (mux state 1),
+	 * port@2 -> USB controller HS endpoint (upstream, never selected).
+	 * usb-role-switch is a device-level flag on this node (required by the
+	 * binding), not on the ports/endpoints.
+	 */
+	usb_hs_conn_mux: usb-hs-mux {
+		compatible = "usb-hs-mux";
+		mux-controls = <&usb_hs_mux_ctrl>;
+		usb-role-switch;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			/* state 0: long-edge connector@0 HS endpoint */
+			port@0 {
+				reg = <0>;
+
+				usb_hs_mux_conn0: endpoint {
+					remote-endpoint = <&pmic_glink_hs_in>;
+				};
+			};
+
+			/* state 1: short-edge connector@1 HS endpoint */
+			port@1 {
+				reg = <1>;
+
+				usb_hs_mux_conn1: endpoint {
+					remote-endpoint = <&pmic_glink_hs_c2_in>;
+				};
+			};
+
+			/* upstream: dwc3 HS port endpoint */
+			port@2 {
+				reg = <2>;
+
+				usb_hs_mux_ctrl_hs: endpoint {
+					remote-endpoint = <&usb_dwc3_hs>;
+				};
+			};
+		};
+	};
+};
+
+/* ------------------------------------------------------------------------- */
+/* 2. Replace the board file's existing "&usb { }" block with this one.      */
+/*    Deltas vs replay-20261210 board DTS:                                   */
+/*      - drop port-select-gpios (private property, gone in v19);            */
+/*      - the HS endpoint now links to the mux upstream port@2;              */
+/*      - delete the old ports/port@2 (usb_dwc3_hs2) node entirely;          */
+/*      - endpoints lose usb-role-switch and mux-state (link-only).          */
+/*    ports/port@1 (usb_dwc3_ss) stays inherited from sm8750.dtsi unchanged. */
+/* ------------------------------------------------------------------------- */
+
+&usb {
+	dr_mode = "otg";
+	usb-psy-name = "qcom-battmgr-usb";
+	/* Controller still registers its own role switch (dwc3), keeping this. */
+	usb-role-switch;
+	pinctrl-0 = <&eusb_mux>;
+	pinctrl-names = "default";
+	maximum-speed = "super-speed-plus-gen2x1";
+
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			usb_dwc3_hs: endpoint {
+				remote-endpoint = <&usb_hs_mux_ctrl_hs>;
+			};
+		};
+
+		/* port@1 (SS, usb_dwc3_ss) comes from sm8750.dtsi; do not list. */
+	};
+};
+
+/* ------------------------------------------------------------------------- */
+/* 3. Connector-side HS endpoints (inside &pmic_glink connector@0 /          */
+/*    connector@1, ports/port@0/endpoint).  Both connector nodes stay        */
+/*    usb-c-connector with their existing port@0/port@1(/port@2) layout.     */
+/*    Old: remote-endpoint = <&usb_dwc3_hs>   / <&usb_dwc3_hs2>.             */
+/*    New: point at the mux connector ports.                                 */
+/* ------------------------------------------------------------------------- */
+
+&pmic_glink_hs_in {
+	remote-endpoint = <&usb_hs_mux_conn0>;
+};
+
+&pmic_glink_hs_c2_in {
+	remote-endpoint = <&usb_hs_mux_conn1>;
+};
+
+/* ------------------------------------------------------------------------- */
+/* 4. Not changed (kept as-is from replay-20261210 board DTS):               */
+/*    - &tlmm { eusb_mux: eusb-mux-state { pins = "gpio29"; ... }; };        */
+/*    - i2c@a94000 typec-mux@42/43 (fsa4480) and redriver@4f: these are      */
+/*      orientation/mode switches, NOT the HS port select;                   */
+/*    - &usb_dp_qmpphy and the SS graph link usb_dp_qmpphy_out <->           */
+/*      pmic_glink_ss_in;                                                    */
+/*    - fsa4480 SBU endpoint links.                                          */
+/* ------------------------------------------------------------------------- */

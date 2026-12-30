@@ -1,0 +1,13 @@
+p:kprobes/usb_hs_mux_set_role usb_hs_mux_set_role
+p:kprobes/usb_role_switch_set_role usb_role_switch_set_role
+p:kprobes/dwc3_set_role dwc3_set_role
+p:kprobes/__dwc3_set_mode __dwc3_set_mode
+p:kprobes/dwc3_gadget_exit dwc3_gadget_exit
+p:kprobes/dwc3_gadget_init dwc3_gadget_init
+p:kprobes/dwc3_host_exit dwc3_host_exit
+p:kprobes/dwc3_host_init dwc3_host_init
+p:kprobes/dwc3_set_prtcap dwc3_set_prtcap
+p:kprobes/dwc3_core_soft_reset dwc3_core_soft_reset
+p:kprobes/dwc3_qcom_set_role_notifier dwc3_qcom_set_role_notifier
+p:kprobes/mux_control_deselect mux_control_deselect
+p:kprobes/mux_control_select_delay mux_control_select_delay

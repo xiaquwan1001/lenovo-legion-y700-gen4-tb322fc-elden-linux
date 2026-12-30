@@ -1,0 +1,61 @@
+# Selected host window lines, original SHA256 in ../wlan-inputs.txt
+device lock=1 fd=9 pid=538415 variant=c1 plan=control
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+boot-h2.img: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+OOB host=eno1 target=wlan0 boot=89588704-a674-40ca-8118-36107828986a NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=89588704-a674-40ca-8118-36107828986a
+Active slot: _b
+pstore=0
+udc=a600000.usb state=configured speed=high-speed function=g1
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS reuse
+[fb-guard] OK active=b（fastboot boot 安全）
+NCM SSH boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 after 31 s
+uts=7.4.0-rc7-h2-c1-1229+
+boot_id=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+Active slot: _b
+pstore=0
+udc=a600000.usb state=configured speed=high-speed function=g1
+ debug_locks:                             1
+devfreq_state=masked-runtime devfreq_proc=0
+PASS ram
+OOB host=eno1 target=wlan0 boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 NCM=cdc_ncm port=1-7
+2026-12-30T09:15:57,992727398+08:00 mode=observe boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 lock=1 port=1-7
+2026-12-30T09:16:00,438677706+08:00 NCM SSH same boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+observe 0 2 37 continuous
+PASS 1 rounds
+2026-12-30T09:16:00,504038339+08:00 mode=normal boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 lock=1 port=1-7
+2026-12-30T09:16:04,524040227+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002c548 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+2026-12-30T09:16:08,710118468+08:00 NCM SSH same boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+normal1 1 1503 37->38 119 175 164 82 1 -108 dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-30T09:16:08,753108890+08:00 mode=high boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 lock=1 port=1-7
+2026-12-30T09:16:14,911887296+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002eac0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+2026-12-30T09:16:16,880692168+08:00 NCM SSH same boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1
+high1 2 1518 38->39 119 177 165 81 1 0 -
+PASS 1 rounds
+OOB host=eno1 target=wlan0 boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 NCM=cdc_ncm port=1-7
+2026-12-30T09:16:18,846914158+08:00 restore experiment_rc=0
+control NCM online boot=fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 reboot_via=wlan0
+normal reboot SSH rc=0
+NCM SSH boot=b52a9e61-20fb-4ee4-ad76-511f23a959bd after 40 s
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=b52a9e61-20fb-4ee4-ad76-511f23a959bd
+Active slot: _b
+pstore=0
+udc=a600000.usb state=configured speed=high-speed function=g1
+PASS restored
+screen_teardown=OFF
+drm_dpms=Off
+bl_power=4
+screen_teardown=PASS
+observe 0 2 37 continuous
+normal1 1 1503 37->38 119 175 164 82 1 -108 dwc3_gadget_giveback
+high1 2 1518 38->39 119 177 165 81 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM fc1c8da5-97c3-4d68-8eee-6b51b02f47d1 restored b52a9e61-20fb-4ee4-ad76-511f23a959bd
+PASS restored production _b experiment_rc=0

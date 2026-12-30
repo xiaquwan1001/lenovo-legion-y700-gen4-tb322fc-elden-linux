@@ -1,0 +1,17 @@
+2026-12-30T07:27:14,810071575+08:00 mode=pulse boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 lock=1 port=1-7
+target=/tmp/h2b.LLBLVpMf
+Running as unit: run-p5851-i21425.service; invocation ID: 627421eaf74c4106aba98104c8e53042
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.229s
+             CPU time consumed: 330ms
+                   Memory peak: 6.5M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+2026-12-30T07:27:21,150476585+08:00 SNAP final DCTL=0x00f00000 DSTS=0x00d2011c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=5858 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+ debug_locks:                             1
+state=fenced owner=5858 gen=3 error=-116 role_lost=0
+rollback still armed
+active
+exit=0
+2026-12-30T07:27:22,627932060+08:00 WLAN SSH fenced boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 USB absent
+FAIL: 'dict' object has no attribute 'one'

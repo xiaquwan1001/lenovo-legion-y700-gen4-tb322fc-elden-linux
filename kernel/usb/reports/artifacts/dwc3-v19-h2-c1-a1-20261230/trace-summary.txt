@@ -1,0 +1,59 @@
+f8beba6183407c67f49b89c7862a4fda816b85b242251e1089b05463dab6bded  ram-dmesg.log
+2:[    0.000000] [      T0] Linux version 7.4.0-rc7-h2-c1-1229+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Wed Dec 30 07:08:41 CST 2026
+272:[    0.118171] [      T1] pstore: Registered ramoops as persistent store backend
+273:[    0.118198] [      T1] ramoops: using 0x400000@0xc2000000, ecc: 0
+1643:[    8.899804] [    T460] printk: legacy console [ttyGS0] enabled
+1757:[    9.940555] [    T532] systemd-journald[532]: /var/log/journal/<id>/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+2137:[   20.373163] [    T532] systemd-journald[532]: /var/log/journal/<id>/user-1001.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+3326:[   50.742731] [   T3901] dwc3-qcom a600000.usb: request <redacted> was not queued to ep3in
+3715:[   60.879068] [   T4906] dwc3-qcom a600000.usb: request <redacted> was not queued to ep3in
+4286:[   75.830562] [   T5858] dwc3-qcom a600000.usb: request <redacted> was not queued to ep3in
+[   82.939473] [    T145] ---[ end trace 0000000000000000 ]---
+23:              sh-5858    [005] ...1.    75.791241: tracing_mark_write: SNAP before DCTL=0x80f00000 DSTS=0x00833800 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=43 udc=configured
+35:              sh-5858    [005] ...1.    75.813603: tracing_mark_write: BEGIN prepare 5858 2
+86:              sh-5858    [005] .....    75.822959: dwc3_writel: 0x000000000a600000: offset c704 value 00f00000
+88:              sh-5858    [005] d..1.    75.824018: dwc3_gadget_run_stop_ret: (dwc3_gadget_soft_disconnect+0xb4/0x1b0 <- dwc3_gadget_run_stop) ret=0
+127:              sh-5858    [005] dN.4.    75.824078: gs_console_disconnect: (gs_console_disconnect+0x0/0xa0)
+130:              sh-5858    [005] dN.5.    75.824094: usb_ep_dequeue_ret: (gs_console_disconnect+0x60/0xa0 <- usb_ep_dequeue) ret=-22
+131:              sh-5858    [005] dN.4.    75.824095: dwc3_free_request: 0x000000000a600000: ep3in: req R53 length 121/0 zsI ==> 0
+173:              sh-5858    [005] dN.4.    75.824122: gs_console_disconnect: (gs_console_disconnect+0x0/0xa0)
+215:              sh-5858    [002] .....    75.824627: usb_gadget_disconnect: speed 3/6 state 0 0mA [sg:bus-powered:activated:disconnected] --> 0
+223:              sh-5858    [002] d..1.    75.824645: dwc3_h2_quiet_ret: (dwc3_h2_command+0x20c/0x3b0 <- dwc3_h2_quiet) ret=0
+224:              sh-5858    [002] d..1.    75.824647: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+226:              sh-5858    [003] ...1.    75.837857: tracing_mark_write: SNAP stopped DCTL=0x00f00000 DSTS=0x00d200c4 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=5858 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+227:              sh-5858    [002] ...1.    77.845647: tracing_mark_write: WLAN confirmed
+228:              sh-5858    [003] ...1.    77.851496: tracing_mark_write: BEGIN check 5858 3
+236:              sh-5858    [003] d..1.    77.851549: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+237:              sh-5858    [003] d..1.    77.851551: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+240:              sh-5858    [003] ...1.    77.862285: tracing_mark_write: BEGIN test-pulse 5858 3
+248:              sh-5858    [003] d..1.    77.862335: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+251:              sh-5858    [003] d..1.    77.862349: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+252:     kworker/3:3-685     [003] d....    77.862570: vbus_event_work: (vbus_event_work+0x0/0xb8)
+253:     kworker/3:3-685     [003] .....    77.862573: usb_gadget_connect: speed 3/6 state 0 0mA [sg:bus-powered:activated:disconnected] --> -16
+254:     kworker/3:3-685     [003] d..1.    77.862574: vbus_event_work_ret: (process_one_work+0x274/0x820 <- vbus_event_work)
+257:              sh-5858    [003] ...1.    78.878162: tracing_mark_write: BEGIN check 5858 3
+265:              sh-5858    [003] d..1.    78.878224: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+266:              sh-5858    [003] d..1.    78.878226: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=0
+268:              sh-5858    [002] ...1.    78.894552: tracing_mark_write: SNAP quiet DCTL=0x00f00000 DSTS=0x00d200fc DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=5858 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+269:              sh-5858    [002] ...1.    78.898439: tracing_mark_write: BEGIN release 5858 3
+277:              sh-5858    [002] d..1.    78.898491: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+278:              sh-5858    [002] d..1.    78.898496: usb_gadget_h2_release_ret: (dwc3_h2_command+0x2f0/0x3b0 <- usb_gadget_h2_release) ret=-116
+279:              sh-5858    [002] d..1.    78.898497: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=-116
+281:              sh-5858    [003] ...1.    78.903718: tracing_mark_write: BEGIN sticky-check
+289:              sh-5858    [003] d..1.    78.903763: dwc3_h2_quiet_ret: (dwc3_h2_command+0x22c/0x3b0 <- dwc3_h2_quiet) ret=0
+290:              sh-5858    [003] d..1.    78.903764: dwc3_h2_command_ret: (dwc3_h2_write+0x14c/0x1f0 <- dwc3_h2_command) ret=-116
+291:              sh-5858    [002] ...1.    78.920526: tracing_mark_write: SNAP fenced DCTL=0x00f00000 DSTS=0x00d200fc DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=5858 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+292:              sh-5858    [005] ...1.    80.935084: tracing_mark_write: SNAP final DCTL=0x00f00000 DSTS=0x00d2011c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=5858 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+  dwc3_gadget_resume                                         0               0
+  dwc3_gadget_stop                                           0               0
+  gadget_unbind_driver                                       0               0
+  dwc3_err_recovery_work                                     0               0
+  __dwc3_set_mode                                            0               0
+  vbus_event_work                                            1               0
+  vbus_event_work_ret                                        1               0
+174:2026-12-30T07:27:22,627932060+08:00 WLAN SSH fenced boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 USB absent
+175:FAIL: 'dict' object has no attribute 'one'
+176:2026-12-30T07:27:22,685856402+08:00 restore experiment_rc=1
+177:normal reboot SSH rc=0
+178:No new NCM boot ID within 190 s
+ssh: connect to host <NCM> port 22: Connection timed out

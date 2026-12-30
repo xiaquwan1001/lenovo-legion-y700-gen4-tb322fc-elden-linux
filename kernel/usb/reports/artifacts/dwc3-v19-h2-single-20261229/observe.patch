@@ -1,0 +1,12 @@
+--- a/hs-mux-h2-device.sh
++++ b/hs-mux-h2-device.sh
+@@ -92,8 +92,7 @@
+         fi
+     fi
+     echo 0 >"$i/tracing_on"
+-    # kprobe_profile lists event names without their group.
+-    awk -v names="$events " 'NF && index(names, " " $1 " ")' "$tr/kprobe_profile" >profile.txt
++    grep -F "$group/" "$tr/kprobe_profile" >profile.txt
+     grep -H -E 'entries:|overrun:|dropped events:' "$i"/per_cpu/cpu*/stats >stats.txt
+     # Redact hashed pointers; retain the controller base, offsets, timestamps and values.
+     sed -E 's/addr [0-9a-f]+ offset/offset/g' "$i/trace" >trace.txt

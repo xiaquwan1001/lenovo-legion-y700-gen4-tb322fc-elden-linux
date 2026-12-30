@@ -1,0 +1,37 @@
+mode=pulse boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04 group=h2b_LLBLVpMf
+7.4.0-rc7-h2-c1-1229+
+ debug_locks:                             1
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=2 error=0 role_lost=0
+2026-12-30T07:27:16,006619748+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00833800 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=43 udc=configured
+Running timer as unit: h2b-rollback-h2b_LLBLVpMf.timer
+Will run service as unit: h2b-rollback-h2b_LLBLVpMf.service
+active
+2026-12-30T07:27:16,016499958+08:00 rollback armed
+2026-12-30T07:27:16,029001639+08:00 BEGIN prepare 5858 2
+2026-12-30T07:27:16,041264622+08:00 END prepare 5858 2
+2026-12-30T07:27:16,053248332+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d200c4 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=5858 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-30T07:27:18,060894476+08:00 WLAN confirmed
+2026-12-30T07:27:18,066900029+08:00 BEGIN check 5858 3
+2026-12-30T07:27:18,067926909+08:00 END check 5858 3
+2026-12-30T07:27:18,070809112+08:00 TEST pulse
+2026-12-30T07:27:18,077661962+08:00 BEGIN test-pulse 5858 3
+2026-12-30T07:27:18,078740718+08:00 END test-pulse 5858 3
+2026-12-30T07:27:19,083711322+08:00 DONE pulse
+2026-12-30T07:27:19,093504447+08:00 BEGIN check 5858 3
+2026-12-30T07:27:19,094764662+08:00 END check 5858 3
+2026-12-30T07:27:19,109880785+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d200fc DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=5858 gen=3 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-30T07:27:19,113798515+08:00 BEGIN release 5858 3
+/tmp/h2b.LLBLVpMf/probe.sh: 201: printf: printf: I/O error
+2026-12-30T07:27:19,116280038+08:00 END release 5858 3
+2026-12-30T07:27:19,119074272+08:00 BEGIN sticky-check
+/tmp/h2b.LLBLVpMf/probe.sh: 201: printf: printf: I/O error
+2026-12-30T07:27:19,135797383+08:00 SNAP fenced DCTL=0x00f00000 DSTS=0x00d200fc DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=5858 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+2026-12-30T07:27:21,150476585+08:00 SNAP final DCTL=0x00f00000 DSTS=0x00d2011c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=fenced owner=5858 gen=3 error=-116 role_lost=0 usage=2 udc=not attached
+ debug_locks:                             1
+state=fenced owner=5858 gen=3 error=-116 role_lost=0
+rollback still armed
+active
+exit=0

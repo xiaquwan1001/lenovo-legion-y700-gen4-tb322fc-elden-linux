@@ -1,0 +1,19 @@
+2026-12-29T20:38:49,172498849+08:00 mode=race boot=3d123f7b-ac6c-402f-90ca-3df5527eb1f5 lock=1 port=1-7
+target=/tmp/h2b.q5UQg2YG
+Running as unit: run-p7594-i9355.service; invocation ID: 36539b5738144fb4a99f4437d48df979
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.872s
+             CPU time consumed: 203ms
+                   Memory peak: 6.7M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:34:40,425920257+08:00 END release 7596 5
+2026-12-29T20:34:40,432759868+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:34:41,274915907+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00027f70 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=5 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:38:54,305070354+08:00 NCM SSH same boot=3d123f7b-ac6c-402f-90ca-3df5527eb1f5
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race1 5 1534 53->54 121 176 165 84 1 0 -
+PASS 1 rounds

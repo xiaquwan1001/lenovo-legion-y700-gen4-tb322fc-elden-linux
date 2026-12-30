@@ -1,0 +1,59 @@
+2026-12-30T08:48:15+08:00
+lock=exclusive fd=9
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+before:
+current=89588704-a674-40ca-8118-36107828986a
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+udc=configured
+pstore_entries=0
+h2_hold=absent
+systemd 263 (263-1)
+powerlog_unit=enabled
+kernel_pstore_backend=pstore_blk
+script_sha256=90d423d7309670261ad35c4391df9e1bb79152c20c0240c7827a4096796d1698
+listed boot=900273cb36b649b79164a0b5d968d075 index=-3
+listed boot=004cd807c235442a99ceafaabc682a49 index=-2 intervening_listed=0
+listed boot=a912cbd174624b9a93f19f5adab10d04 index=-1 intervening_listed=0
+listed boot=89588704a67440ca811836107828986a index=0 intervening_listed=0
+boot=900273cb-36b6-49b7-9164-a0b5d968d075
+clean_stop uptime=71
+clean_stop_matches=1
+71.016675 powerlog-unit
+71.058481 powerlog-unit
+71.150833 shutdown-target
+71.151312 reboot-target
+71.196117 systemd-shutdown
+71.221688 systemd-shutdown
+71.221899 journal-stopped
+reader_rc=0 lines=6528 last_monotonic=71.221899
+boot=004cd807-c235-442a-99ce-afaabc682a49
+clean_stop uptime=76
+clean_stop_matches=1
+75.341132 stop-timeout
+76.136243 powerlog-unit
+76.192389 powerlog-unit
+76.273376 shutdown-target
+76.273503 reboot-target
+76.308054 systemd-shutdown
+76.324997 systemd-shutdown
+76.325188 journal-stopped
+reader_rc=0 lines=5336 last_monotonic=76.325188
+boot=a912cbd1-7462-4b9a-93f1-9f5adab10d04
+clean_stop uptime=86
+clean_stop_matches=1
+86.448541 powerlog-unit
+86.489751 powerlog-unit
+86.609663 shutdown-target
+reader_rc=0 lines=24015 last_monotonic=572.110130
+boot=89588704-a674-40ca-8118-36107828986a
+clean_stop_matches=0
+reader_rc=0 lines=20816 last_monotonic=4245.278627
+temp_cleanup=ok
+after:
+current=89588704-a674-40ca-8118-36107828986a
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+udc=configured
+pstore_entries=0
+h2_hold=absent
+2026-12-30T08:48:19+08:00

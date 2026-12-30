@@ -1,0 +1,12 @@
+total: 0 errors, 0 warnings, 0 checks, 143 lines checked
+kernel/usb/patches/h2-held-c/0002-udc-latch-vbus-loss.patch has no obvious style problems and is ready for submission.
+make: Leaving directory '/tmp/dwc3-h2-held-c'
+CONFIG_USB_DWC3_H2_LAB=y
+[build] targets: W=1 drivers/usb/gadget/udc/core.o drivers/usb/dwc3/
+  CC      drivers/usb/gadget/udc/core.o
+make: Leaving directory '/tmp/dwc3-h2-held-c'
+86c72ea0b89c63297a3e8e304e8cb404b9ac848b31b7564c4c35e64b42c8f0ea  .config
+76c92994fdf6e8c2558edaf8d1d83bbe1d417456aa15d94113bfb5c4c7488c19  drivers/usb/gadget/udc/core.o
+00000000000039d8 T usb_gadget_h2_hold
+0000000000003ae8 T usb_gadget_h2_release
+0000000000000db8 T usb_udc_vbus_handler

@@ -1,0 +1,140 @@
+2026-12-30T09:10:26+08:00
+lock=exclusive fd=9
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+before:
+current=89588704-a674-40ca-8118-36107828986a
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+udc=configured
+pstore_entries=0
+h2_hold=absent
+# /usr/lib/systemd/system/plymouth-reboot.service
+After=getty@tty1.service display-manager.service plymouth-start.service
+Before=systemd-reboot.service
+DefaultDependencies=no
+ConditionKernelCommandLine=!plymouth.enable=0
+ConditionKernelCommandLine=!nosplash
+ConditionVirtualization=!container
+ExecStart=/usr/sbin/plymouthd --mode=reboot --attach-to-session
+ExecStartPost=-/usr/bin/plymouth show-splash
+Type=forking
+RemainAfterExit=yes
+# /usr/lib/systemd/system/systemd-reboot.service
+DefaultDependencies=no
+Requires=shutdown.target umount.target final.target
+After=shutdown.target umount.target final.target
+SuccessAction=reboot-force
+# /usr/lib/systemd/system/reboot.target
+DefaultDependencies=no
+Requires=systemd-reboot.service
+After=systemd-reboot.service
+JobTimeoutSec=30min
+JobTimeoutAction=reboot-force
+plymouth	26.134.222-3
+systemd	263-1
+ttyGS0 tty0
+boot=a1794435a846445aa47ae630f5bd6cb4
+console args: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel
+9.700330 kernel: printk: legacy console [tty0] enabled
+9.769008 kernel: printk: legacy console [ttyGS0] enabled
+23.023569 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+46.799091 systemd[1]: Stopping serial-getty@ttyGS0.service - Serial Getty on ttyGS0...
+46.871918 systemd[1]: Stopped serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+47.250593 systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+49.903073 systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+50.374991 systemd[1]: Reached target shutdown.target - System Shutdown.
+50.375034 systemd[1]: Reached target final.target - Late Shutdown Services.
+50.375113 systemd[1]: Finished systemd-reboot.service - System Reboot.
+50.375208 systemd[1]: Reached target reboot.target - System Reboot.
+50.375247 systemd[1]: Shutting down.
+50.485897 journal-stopped
+vblank_pre=40 vblank_during=3 vblank_post_final=0 final_inclusive=10 last=50.485897
+boot=912a28e5ae504969a55df82d2081ebec
+console args: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel
+9.127461 kernel: printk: legacy console [tty0] enabled
+9.209353 kernel: printk: legacy console [ttyGS0] enabled
+19.517096 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+43.501118 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+48.387390 systemd[1]: Stopping serial-getty@ttyGS0.service - Serial Getty on ttyGS0...
+48.455887 systemd[1]: Stopped serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+48.948437 systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+49.014782 systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+52.655693 systemd[1]: Reached target shutdown.target - System Shutdown.
+52.659244 systemd[1]: Reached target final.target - Late Shutdown Services.
+52.659430 systemd[1]: Finished systemd-reboot.service - System Reboot.
+52.661828 systemd[1]: Reached target reboot.target - System Reboot.
+52.665298 systemd[1]: Shutting down.
+52.750166 journal-stopped
+vblank_pre=41 vblank_during=3 vblank_post_final=0 final_inclusive=10 last=52.750166
+boot=f2b47aa5b4cb4d948d67a77210d664b9
+console args: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel
+9.523223 kernel: printk: legacy console [tty0] enabled
+9.596390 kernel: printk: legacy console [ttyGS0] enabled
+22.080216 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+47.729711 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+53.345442 systemd[1]: Stopping serial-getty@ttyGS0.service - Serial Getty on ttyGS0...
+53.378203 systemd[1]: Stopped serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+53.739221 systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+56.184170 systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+57.639094 systemd[1]: Reached target shutdown.target - System Shutdown.
+57.639144 systemd[1]: Reached target final.target - Late Shutdown Services.
+57.640651 systemd[1]: Finished systemd-reboot.service - System Reboot.
+57.641782 systemd[1]: Reached target reboot.target - System Reboot.
+57.643221 systemd[1]: Shutting down.
+57.705199 journal-stopped
+vblank_pre=46 vblank_during=4 vblank_post_final=0 final_inclusive=9 last=57.705199
+boot=0e569b987e164b22857c587152c084b6
+console args: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel
+13.349846 kernel: printk: legacy console [tty0] enabled
+13.436202 kernel: printk: legacy console [ttyGS0] enabled
+26.215261 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+39.431275 systemd[1]: Stopping serial-getty@ttyGS0.service - Serial Getty on ttyGS0...
+39.619296 systemd[1]: Stopped serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+40.049971 systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+41.793487 systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+43.378879 systemd[1]: Reached target shutdown.target - System Shutdown.
+43.378943 systemd[1]: Reached target final.target - Late Shutdown Services.
+43.379090 systemd[1]: Finished systemd-reboot.service - System Reboot.
+43.379247 systemd[1]: Reached target reboot.target - System Reboot.
+43.379313 systemd[1]: Shutting down.
+43.469747 journal-stopped
+vblank_pre=34 vblank_during=3 vblank_post_final=0 final_inclusive=10 last=43.469747
+boot=900273cb36b649b79164a0b5d968d075
+console args: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel
+12.882224 kernel: printk: legacy console [tty0] enabled
+12.958061 kernel: printk: legacy console [ttyGS0] enabled
+25.654859 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+51.538159 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+60.686359 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+65.960755 systemd[1]: Stopping serial-getty@ttyGS0.service - Serial Getty on ttyGS0...
+69.620819 systemd[1]: Stopped serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+70.033260 systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+70.095530 systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+71.150833 systemd[1]: Reached target shutdown.target - System Shutdown.
+71.150895 systemd[1]: Reached target final.target - Late Shutdown Services.
+71.151100 systemd[1]: Finished systemd-reboot.service - System Reboot.
+71.151312 systemd[1]: Reached target reboot.target - System Reboot.
+71.151382 systemd[1]: Shutting down.
+71.221899 journal-stopped
+vblank_pre=60 vblank_during=1 vblank_post_final=0 final_inclusive=9 last=71.221899
+boot=a912cbd174624b9a93f19f5adab10d04
+console args: console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel
+9.724875 kernel: printk: legacy console [tty0] enabled
+9.793902 kernel: printk: legacy console [ttyGS0] enabled
+21.957932 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+51.427893 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+61.554457 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+76.508159 systemd[1]: Started serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+83.482072 systemd[1]: Stopping serial-getty@ttyGS0.service - Serial Getty on ttyGS0...
+83.548749 systemd[1]: Stopped serial-getty@ttyGS0.service - Serial Getty on ttyGS0.
+84.293034 systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+86.609663 systemd[1]: Reached target shutdown.target - System Shutdown.
+86.609732 systemd[1]: Reached target final.target - Late Shutdown Services.
+vblank_pre=73 vblank_during=2 vblank_post_final=460 final_inclusive=16562 last=572.110130
+after:
+current=89588704-a674-40ca-8118-36107828986a
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+udc=configured
+pstore_entries=0
+h2_hold=absent
+2026-12-30T09:10:28+08:00

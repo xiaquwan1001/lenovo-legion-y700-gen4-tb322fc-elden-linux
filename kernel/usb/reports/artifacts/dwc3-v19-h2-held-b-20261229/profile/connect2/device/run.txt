@@ -1,0 +1,30 @@
+mode=connect boot=e636aafe-078d-4faa-a419-f5b6fb4845ff group=h2b_CZCuiA6n
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=7 error=0 role_lost=0
+2026-12-29T20:37:17,708806615+08:00 SNAP before DCTL=0x80f00000 DSTS=0x008232e0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=7 error=0 role_lost=0 usage=27 udc=configured
+Running timer as unit: h2b-rollback-h2b_CZCuiA6n.timer
+Will run service as unit: h2b-rollback-h2b_CZCuiA6n.service
+active
+2026-12-29T20:37:17,714985130+08:00 rollback armed
+2026-12-29T20:37:17,719434523+08:00 BEGIN prepare 9428 7
+2026-12-29T20:37:17,730492848+08:00 END prepare 9428 7
+2026-12-29T20:37:17,736117194+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d2003c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=9428 gen=8 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T20:37:19,739268834+08:00 WLAN confirmed
+2026-12-29T20:37:19,742267596+08:00 BEGIN check 9428 8
+2026-12-29T20:37:19,742804630+08:00 END check 9428 8
+2026-12-29T20:37:19,744006614+08:00 TEST connect
+/tmp/h2b.CZCuiA6n/probe.sh: 168: printf: printf: I/O error
+2026-12-29T20:37:19,744593231+08:00 DONE connect
+2026-12-29T20:37:19,747383554+08:00 BEGIN check 9428 8
+2026-12-29T20:37:19,747843244+08:00 END check 9428 8
+2026-12-29T20:37:19,753728580+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d2005c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=9428 gen=8 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T20:37:19,757301355+08:00 BEGIN release 9428 8
+2026-12-29T20:37:19,787047776+08:00 END release 9428 8
+2026-12-29T20:37:19,793972960+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=8 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:37:20,628653240+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00030ce8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=8 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=8 error=0 role_lost=0
+rollback disarmed
+exit=0

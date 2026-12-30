@@ -1,0 +1,121 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+2026-12-29T13:48:58+08:00
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=7849ba13-a943-4a80-a658-56c0d0b99b70
+uptime=11675.05 88800.90
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=87
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+PASS pre: slot=b, partner=0 only, UDC configured, battery>=40, pstore empty, no conflicting job or target module tree
+[deploy-modules] from= uts=7.4.0-rc7-hs-mux-s1-1229+ target=root@192.168.7.1
+[deploy-modules] bundle=<out>/modules-s1.tar.gz uts=7.4.0-rc7-hs-mux-s1-1229+ ko=1513
+backup=none
+[deploy-modules] WARN 设备在跑 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，部署的是 7.4.0-rc7-hs-mux-s1-1229+（DEPLOY_ANY_UTS=1 放行）
+[deploy-modules] vermagic=7.4.0-rc7-hs-mux-s1-1229+ SMP preempt mod_unload aarch64
+[deploy-modules] installed (atomic swap)
+[deploy-modules] verify: local=1513 device=1513 sample_sha_ok=1
+[deploy-modules] DONE uts=7.4.0-rc7-hs-mux-s1-1229+
+PASS full SHA-256 readback 1516/1516: 1513 modules + modules.order + modules.builtin + modules.builtin.modinfo; depmod indexes nonempty
+2026-12-29T13:49:03+08:00
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（42s）
+[to-fastboot] fastboot ok
+[fb-guard] OK active=b（fastboot boot 安全）
+Sending 'boot.img' (84204 KB)                      OKAY [  1.915s]
+Booting                                            OKAY [ 10.111s]
+Finished. Total time: 12.059s
+SSH boot_id=4815e294-a521-4edc-8dce-2f588026a5f9 after 28 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-hs-mux-s1-1229+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+uts=7.4.0-rc7-hs-mux-s1-1229+
+boot_id=4815e294-a521-4edc-8dce-2f588026a5f9
+uptime=20.59 151.65
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=87
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=38
+uts=7.4.0-rc7-hs-mux-s1-1229+
+boot_id=4815e294-a521-4edc-8dce-2f588026a5f9
+uptime=33.47 251.58
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=87
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=38
+2026-12-29T13:50:42+08:00
+RAM test -> normal reboot
+normal reboot SSH rc=0
+SSH boot_id=a8c1aba0-77fa-4e9a-b542-1daa9124f64b after 63 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+uptime=13.89 89.50
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=87
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=49
+2026-12-29T13:51:46+08:00
+PASS restored production, active=_b; capture_rc=0
+free (/tmp/elden-device-root_192_168_7_1.lock)

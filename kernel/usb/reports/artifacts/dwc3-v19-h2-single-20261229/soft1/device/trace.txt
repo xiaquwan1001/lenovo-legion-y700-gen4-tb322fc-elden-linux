@@ -1,0 +1,81 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 69/69   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+              sh-513492  [005] ...1. 19566.978715: tracing_mark_write: SNAP before DCTL=0x80f00000 DSTS=0x00026250 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=configured speed=high-speed bind=a600000.usb usage=61
+              sh-513492  [005] ...1. 19566.989436: tracing_mark_write: rescue armed
+              sh-513492  [001] ...1. 19566.992399: tracing_mark_write: BEGIN disconnect
+              sh-513492  [001] d.... 19566.992421: soft_connect_store: (soft_connect_store+0x0/0x188)
+              sh-513492  [001] d.... 19566.992425: dwc3_gadget_pullup: (dwc3_gadget_pullup+0x0/0x148) arg2=0
+              sh-513492  [001] d.... 19566.992432: dwc3_gadget_soft_disconnect: (dwc3_gadget_soft_disconnect+0x0/0x240)
+              sh-513492  [001] d.... 19567.001731: dwc3_gadget_run_stop: (dwc3_gadget_run_stop+0x0/0x700) arg2=0
+              sh-513492  [001] ..... 19567.001735: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+              sh-513492  [001] d.... 19567.001737: dwc3_qcom_run_stop_notifier: (dwc3_qcom_run_stop_notifier+0x0/0xd8) arg2=0
+              sh-513492  [001] ..... 19567.001738: dwc3_writel: 0x000000000a600000: offset c704 value 00f00000
+              sh-513492  [001] ..... 19567.003748: dwc3_readl: 0x000000000a600000: offset c70c value 00d3018c
+              sh-513492  [001] d..1. 19567.003750: dwc3_gadget_run_stop_ret: (dwc3_gadget_soft_disconnect+0xa4/0x240 <- dwc3_gadget_run_stop) ret=0
+              sh-513492  [001] ..... 19567.003762: usb_gadget_set_state: speed 3/6 state 0 250mA [sg:bus-powered:activated:connected] --> 0
+              sh-513492  [001] d..1. 19567.003763: dwc3_gadget_soft_disconnect_ret: (dwc3_gadget_pullup+0x94/0x148 <- dwc3_gadget_soft_disconnect) ret=0
+              sh-513492  [001] d..1. 19567.003764: dwc3_gadget_pullup_ret: (usb_gadget_disconnect_locked+0x4c/0x180 <- dwc3_gadget_pullup) ret=0
+              sh-513492  [001] ..... 19567.003850: usb_gadget_disconnect: speed 3/6 state 0 0mA [sg:bus-powered:activated:disconnected] --> 0
+              sh-513492  [001] d.... 19567.003851: dwc3_gadget_stop: (dwc3_gadget_stop+0x0/0x78)
+              sh-513492  [001] d..1. 19567.003920: dwc3_gadget_stop_ret: (soft_connect_store+0x110/0x188 <- dwc3_gadget_stop) ret=0
+              sh-513492  [001] d..1. 19567.003921: soft_connect_store_ret: (dev_attr_store+0x20/0x40 <- soft_connect_store) ret=10
+              sh-513492  [006] ...1. 19567.004847: tracing_mark_write: END disconnect
+              sh-513492  [001] ...1. 19567.014748: tracing_mark_write: SNAP stopped DCTL=0x00f00000 DSTS=0x00d3018c RS=0 HLT=1 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+              sh-513492  [002] ...1. 19568.027332: tracing_mark_write: SNAP dwell DCTL=0x00f00000 DSTS=0x00d301a4 RS=0 HLT=1 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+              sh-513492  [001] ...1. 19568.030990: tracing_mark_write: BEGIN disconnect
+              sh-513492  [001] d.... 19568.031008: soft_connect_store: (soft_connect_store+0x0/0x188)
+              sh-513492  [001] ..... 19568.031010: usb_gadget_disconnect: speed 3/6 state 0 0mA [sg:bus-powered:activated:disconnected] --> 0
+              sh-513492  [001] d..1. 19568.031024: soft_connect_store_ret: (dev_attr_store+0x20/0x40 <- soft_connect_store) ret=10
+              sh-513492  [001] ...1. 19568.031331: tracing_mark_write: END disconnect
+              sh-513492  [002] ...1. 19568.040247: tracing_mark_write: SNAP retry DCTL=0x00f00000 DSTS=0x00d301a4 RS=0 HLT=1 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+              sh-513492  [002] ...1. 19569.053149: tracing_mark_write: SNAP quiet DCTL=0x00f00000 DSTS=0x00d301b4 RS=0 HLT=1 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+              sh-513492  [002] ...1. 19569.056139: tracing_mark_write: BEGIN connect
+              sh-513492  [002] d.... 19569.056158: soft_connect_store: (soft_connect_store+0x0/0x188)
+              sh-513492  [002] d.... 19569.056162: dwc3_gadget_start: (dwc3_gadget_start+0x0/0xd8)
+              sh-513492  [002] d..1. 19569.058039: dwc3_gadget_start_ret: (soft_connect_store+0x7c/0x188 <- dwc3_gadget_start) ret=0
+              sh-513492  [002] d.... 19569.058042: dwc3_gadget_pullup: (dwc3_gadget_pullup+0x0/0x148) arg2=1
+              sh-513492  [002] d.... 19569.058047: dwc3_core_soft_reset: (dwc3_core_soft_reset+0x0/0x390)
+              sh-513492  [002] ..... 19569.058049: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-513492  [002] ..... 19569.058050: dwc3_writel: 0x000000000a600000: offset c704 value 40f00000
+              sh-513492  [002] ..... 19569.058052: dwc3_readl: 0x000000000a600000: offset c704 value 40f00000
+              sh-513492  [000] ..... 19569.080267: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-513492  [000] d..1. 19569.080269: dwc3_core_soft_reset_ret: (dwc3_gadget_pullup+0xc8/0x148 <- dwc3_core_soft_reset) ret=0
+              sh-513492  [000] d.... 19569.081514: dwc3_gadget_run_stop: (dwc3_gadget_run_stop+0x0/0x700) arg2=1
+              sh-513492  [000] ..... 19569.081518: dwc3_readl: 0x000000000a600000: offset c704 value 00f00000
+              sh-513492  [000] d.... 19569.081523: dwc3_qcom_run_stop_notifier: (dwc3_qcom_run_stop_notifier+0x0/0xd8) arg2=1
+              sh-513492  [000] ..... 19569.081529: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+              sh-513492  [000] ..... 19569.083649: dwc3_readl: 0x000000000a600000: offset c70c value 00960004
+              sh-513492  [000] d..1. 19569.083655: dwc3_gadget_run_stop_ret: (dwc3_gadget_pullup+0xec/0x148 <- dwc3_gadget_run_stop) ret=0
+              sh-513492  [000] d..1. 19569.083660: dwc3_gadget_pullup_ret: (usb_gadget_connect_locked+0x50/0x150 <- dwc3_gadget_pullup) ret=0
+              sh-513492  [000] ..... 19569.083664: usb_gadget_connect: speed 3/6 state 0 0mA [sg:bus-powered:activated:connected] --> 0
+              sh-513492  [000] d..1. 19569.083667: soft_connect_store_ret: (dev_attr_store+0x20/0x40 <- soft_connect_store) ret=7
+              sh-513492  [000] ...1. 19569.084663: tracing_mark_write: END connect
+              sh-513492  [001] ...1. 19569.095236: tracing_mark_write: SNAP restart DCTL=0x80f00000 DSTS=0x00960004 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=not attached speed=high-speed bind=a600000.usb usage=1
+    irq/231-dwc3-513782  [000] D.... 19569.347572: usb_gadget_set_state: speed 3/6 state 5 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/231-dwc3-513782  [000] D..1. 19569.347576: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.347577: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.402278: dwc3_readl: 0x000000000a600000: offset c70c value 00820000
+    irq/231-dwc3-513782  [000] D..1. 19569.402280: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.402280: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D.... 19569.462919: usb_gadget_set_state: speed 3/6 state 5 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/231-dwc3-513782  [000] D..1. 19569.462922: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.462923: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.514167: dwc3_readl: 0x000000000a600000: offset c70c value 0082d108
+    irq/231-dwc3-513782  [000] D..1. 19569.514170: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.514170: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.571123: usb_gadget_set_state: speed 3/6 state 6 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/231-dwc3-513782  [000] D..2. 19569.588471: usb_gadget_set_state: speed 3/6 state 7 100mA [sg:bus-powered:activated:connected] --> 0
+    irq/231-dwc3-513782  [000] D..1. 19569.588710: usb_gadget_set_state: speed 3/6 state 7 250mA [sg:bus-powered:activated:connected] --> 0
+    irq/231-dwc3-513782  [000] D..1. 19569.588712: dwc3_readl: 0x000000000a600000: offset c704 value 80f00000
+    irq/231-dwc3-513782  [000] D..1. 19569.588712: dwc3_writel: 0x000000000a600000: offset c704 value 80f00000
+              sh-513492  [003] ...1. 19570.618553: tracing_mark_write: SNAP final DCTL=0x80f00000 DSTS=0x0003f030 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=configured speed=high-speed bind=a600000.usb usage=56

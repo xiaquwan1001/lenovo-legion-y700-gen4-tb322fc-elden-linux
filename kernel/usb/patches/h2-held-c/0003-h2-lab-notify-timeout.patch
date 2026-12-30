@@ -1,0 +1,104 @@
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index c0bea0add..d704cd32b 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -1041,6 +1041,7 @@ enum dwc3_h2_state {
+  * @h2_file: lab control file, removed before mode teardown
+  * @h2_role_lost: a role change invalidated the original session
+  * @h2_error: sticky transaction error
++ * @h2_mask_halt: task masking HLT in its stop poll only
+  * @dev: pointer to our struct device
+  * @sysdev: pointer to the DMA-capable device
+  * @xhci: pointer to our xHCI child
+@@ -1250,6 +1251,7 @@ struct dwc3 {
+ 	struct dentry		*h2_file;
+ 	bool			h2_role_lost;
+ 	int			h2_error;
++	struct task_struct	*h2_mask_halt;
+ #endif
+ 
+ 	struct device		*dev;
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index faf3778dc..47ee6f221 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -2761,6 +2761,12 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on)
+ 		usleep_range(1000, 2000);
+ 		reg = dwc3_readl(dwc, DWC3_DSTS);
+ 		reg &= DWC3_DSTS_DEVCTRLHLT;
++#ifdef CONFIG_USB_DWC3_H2_LAB
++		/* Leave the real read and all later quiet checks intact. */
++		if (!is_on && READ_ONCE(dwc->h2_mask_halt) == current &&
++		    READ_ONCE(dwc->h2_state) == DWC3_H2_PREPARING)
++			reg = 0;
++#endif
+ 	} while (--timeout && !(!is_on ^ !reg));
+ 
+ 	if (saved_config) {
+@@ -3118,8 +3124,11 @@ int dwc3_h2_command(struct dwc3 *dwc, const char *cmd, u64 owner, u64 gen)
+ 		ret = -EBUSY;
+ 		goto out;
+ 	}
+-	if (!strcmp(cmd, "prepare")) {
++	if (!strcmp(cmd, "prepare") || !strcmp(cmd, "test-timeout")) {
++		if (!strcmp(cmd, "test-timeout"))
++			WRITE_ONCE(dwc->h2_mask_halt, current);
+ 		ret = dwc3_h2_prepare(dwc, owner);
++		WRITE_ONCE(dwc->h2_mask_halt, NULL);
+ 	} else if (dwc3_h2_blocked(dwc) && dwc->h2_owner == owner) {
+ 		/* Even a retry on a failed stop must sample hardware again.
+ 		 * A clean sample alone can never forgive a previous failure.
+@@ -3130,6 +3139,9 @@ int dwc3_h2_command(struct dwc3 *dwc, const char *cmd, u64 owner, u64 gen)
+ 			WRITE_ONCE(dwc->h2_state, DWC3_H2_FENCED);
+ 		} else if (!strcmp(cmd, "check")) {
+ 			ret = dwc->h2_error;
++		} else if (dwc->h2_state == DWC3_H2_HELD &&
++			   (!strcmp(cmd, "test-pulse") || !strcmp(cmd, "test-high"))) {
++			ret = usb_gadget_h2_notify(gadget, !strcmp(cmd, "test-pulse"));
+ 		} else if (!strcmp(cmd, "release") || !strcmp(cmd, "drop")) {
+ 			ret = dwc3_h2_end(dwc, !strcmp(cmd, "release"));
+ 		} else {
+diff --git a/drivers/usb/gadget/udc/core.c b/drivers/usb/gadget/udc/core.c
+index 54f13d3fd..bb6312cf6 100644
+--- a/drivers/usb/gadget/udc/core.c
++++ b/drivers/usb/gadget/udc/core.c
+@@ -882,6 +882,27 @@ static bool usb_udc_h2_vbus(struct usb_udc *udc, enum h2_vbus_op op)
+ 	return valid;
+ }
+ 
++/*
++ * Lab only. Queue a high or a low/high pair under connect_lock so the
++ * worker cannot act on the intermediate level. No physical VBUS control.
++ */
++int usb_gadget_h2_notify(struct usb_gadget *gadget, bool pulse)
++{
++	struct usb_udc *udc = gadget->udc;
++	int ret = -EBUSY;
++
++	mutex_lock(&udc->connect_lock);
++	if (udc->h2_held && udc->h2_reconnect && udc->driver &&
++	    usb_udc_h2_vbus(udc, H2_VBUS_CHECK)) {
++		if (pulse)
++			usb_udc_vbus_handler(gadget, false);
++		usb_udc_vbus_handler(gadget, true);
++		ret = 0;
++	}
++	mutex_unlock(&udc->connect_lock);
++	return ret;
++}
++
+ /* Caller pins the controller and holds the gadget device lock. Keep the
+  * driver and IRQ registered; disconnect the function before checking drain.
+  */
+diff --git a/include/linux/usb/gadget.h b/include/linux/usb/gadget.h
+index 08cecd79c..a92448dce 100644
+--- a/include/linux/usb/gadget.h
++++ b/include/linux/usb/gadget.h
+@@ -648,6 +648,7 @@ int usb_gadget_vbus_disconnect(struct usb_gadget *gadget);
+ int usb_gadget_connect(struct usb_gadget *gadget);
+ int usb_gadget_disconnect(struct usb_gadget *gadget);
+ #ifdef CONFIG_USB_DWC3_H2_LAB
++int usb_gadget_h2_notify(struct usb_gadget *gadget, bool pulse);
+ int usb_gadget_h2_hold(struct usb_gadget *gadget, int (*arm)(struct usb_gadget *));
+ int usb_gadget_h2_release(struct usb_gadget *gadget, bool reconnect,
+ 			  int (*finish)(struct usb_gadget *, bool));

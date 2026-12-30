@@ -1,0 +1,187 @@
+PASS shell syntax + shellcheck -x lab/manual-readback
+PASS UUID change, scp failure, SHA mismatch, wrong file boot, failed sha command: no receipt or cleanup
+PASS old/new/offline identities, early and late sample + trace, receipts and history
+test_manual_return_not_automatic (__main__.Replay.test_manual_return_not_automatic) ... ok
+test_real_fault_remains_incomplete (__main__.Replay.test_real_fault_remains_incomplete) ... ok
+test_shutdown_observer_integrity (__main__.Replay.test_shutdown_observer_integrity) ... ok
+test_synthetic_bad_restore (__main__.Replay.test_synthetic_bad_restore) ... ok
+test_synthetic_bad_trace (__main__.Replay.test_synthetic_bad_trace) ... ok
+test_synthetic_observe_disappeared (__main__.Replay.test_synthetic_observe_disappeared) ... ok
+test_synthetic_series_and_no_mixed_boot (__main__.Replay.test_synthetic_series_and_no_mixed_boot) ... ok
+test_synthetic_timeout_short (__main__.Replay.test_synthetic_timeout_short) ... ok
+test_synthetic_wlan_control (__main__.Replay.test_synthetic_wlan_control) ... ok
+test_trace_pipe_parser (__main__.Replay.test_trace_pipe_parser) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.235s
+
+OK
+observe 0 2 42 continuous
+normal1 1 1421 42->43 110 168 157 75 1 -108 dwc3_gadget_giveback
+high1 2 1651 43->44 134 197 176 91 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM 870045d4-78c0-4398-b2c5-c7993dbe092a restored 6e12249d-d460-4cbc-9b2e-0ee90305fa04
+observe 0 2 47 continuous
+normal1 1 1394 47->48 108 163 153 72 1 -108 dwc3_gadget_giveback
+high1 2 1469 48->49 115 169 158 77 1 0 -
+PASS C1 WLAN control: no terminal fault; RAM 877c5990-18f7-40bc-89b8-03ff1160099a restored 33fd6cfa-52d0-4286-8e77-0ca9653f6978
+capture_root=device/out/dwc3-h2-c1
+pulse1 pulse 1fce81f3-747e-4349-bcdd-1b09e1e743e8 trace_only=True 1 6 1 -116
+pulse1 pulse 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 trace_only=True 1 6 1 -116
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=True 1 6 1 -116
+pulse1 pulse f9d8b18d-4e28-4091-a9ac-de03e1247ce3 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 4
+shutdown trace: DCTL writes 1 last observer record: end_us=114658220 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=False 1 6 1 -116
+shutdown trace: DCTL writes 1 last observer record: end_us=95934599 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only f9d8b18d-4e28-4091-a9ac-de03e1247ce3
+pulse1 pulse f9d8b18d-4e28-4091-a9ac-de03e1247ce3 trace_only=False 1 6 1 -116
+PASS c1 fault and recovery 2
+capture_root=kernel/usb/reports/artifacts/dwc3-v19-h2-c1-a1-causal-20261230
+pulse1 pulse 1fce81f3-747e-4349-bcdd-1b09e1e743e8 trace_only=True 1 6 1 -116
+pulse1 pulse 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 trace_only=True 1 6 1 -116
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=True 1 6 1 -116
+pulse1 pulse f9d8b18d-4e28-4091-a9ac-de03e1247ce3 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 4
+shutdown trace: DCTL writes 1 last observer record: end_us=114658220 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=False 1 6 1 -116
+shutdown trace: DCTL writes 1 last observer record: end_us=95934599 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only f9d8b18d-4e28-4091-a9ac-de03e1247ce3
+pulse1 pulse f9d8b18d-4e28-4091-a9ac-de03e1247ce3 trace_only=False 1 6 1 -116
+PASS c1 fault and recovery 2
+=== a1-f1-pulse1
+chain 36c70c37-acd9-4dd1-8c19-06dfc553f595 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa 828a3867-46ed-4486-be51-50c7b40f74c9 auto
+observe 0 72 24 continuous
+normal1 1 1435 24->25 114 166 155 74 1 -108 dwc3_gadget_giveback
+high1 2 1501 25->26 117 175 162 81 1 0 -
+shutdown trace: DCTL writes 1 last observer record: end_us=114658220 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa
+pulse1 pulse 65dc59b5-dc98-4dff-8a53-1e3cfa9681fa trace_only=False 1 6 1 -116
+PASS C1 boot cmdline ignore-serial sha256=adb16780b52c1491bc520c2a865aa7d94ff5948acbf79d027182a7b11df031fa
+effective_sha256=b679cace99af5e748022810c799d5df49ca8e0fabdb547f9983ec75436bd8f6f
+clean_stop uptime=114
+clean_stop_matches=1
+111.157739 gadget-getty-stopped
+111.894787 plymouth-starting
+111.945908 plymouth-signal
+111.958204 plymouth-signal
+114.209789 plymouth-started
+114.427995 powerlog-unit
+114.473588 powerlog-unit
+114.488352 umount-target
+114.545618 shutdown-target
+114.545733 final-target
+114.547509 reboot-service-finished
+114.550167 reboot-target
+114.553606 pid1-shutting-down
+114.624114 systemd-shutdown
+114.632143 systemd-shutdown
+114.659319 journal-stopped
+after_final_s=0.113586 kernel=0 other=8 vblank=0 damage_work=0
+reader_rc=0 lines=9140 last_monotonic=114.659319
+samples 3454 pid1 2674 GS 0 [] [] PID1_console 0 [] []
+matched milestones: ['plymouth-started', 'reboot-service-finished', 'reboot-target', 'journal-stopped']
+post_final_samples [('PID1', 18, 13), ('daemon', 18, 14)] (total,symbolic)
+NCM verdict: NCM SSH boot=828a3867-46ed-4486-be51-50c7b40f74c9 after 37 s
+shutdown_trace_events 101.604307 H2-armed, 103.390367 dwc3_h2_command, 103.390392 pm_runtime_barrier, 103.399774 dwc3_gadget_run_stop, 103.399784 DCTL=00f00000 RS=0, 105.432976 dwc3_h2_command, 105.444349 dwc3_h2_command, 106.459066 dwc3_h2_command, 106.478117 dwc3_h2_command, 106.483122 dwc3_h2_command, 110.886158 H2-reboot, 110.886878 ksys_sync, 110.920990 ksys_sync, 114.456819 ksys_sync, 114.622423 ksys_sync
+=== a1-f0-pulse1
+chain 828a3867-46ed-4486-be51-50c7b40f74c9 1fce81f3-747e-4349-bcdd-1b09e1e743e8 ac4675fa-655e-4964-a5b2-6709b6459d56 manual
+observe 0 2 30 continuous
+normal1 1 1484 30->31 116 174 162 78 1 -108 dwc3_gadget_giveback
+high1 2 1675 31->32 135 192 178 97 1 0 -
+pulse1 pulse 1fce81f3-747e-4349-bcdd-1b09e1e743e8 trace_only=True 1 6 1 -116
+shutdown trace: DCTL writes 1 last observer record: end_us=252448119 reason=timeout signal=0 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only 1fce81f3-747e-4349-bcdd-1b09e1e743e8
+PASS C1 boot cmdline original sha256=23cbf666b2bf4b63ee2ffe36ccb9c7f1e323d5639de70ec3bc40f7bc07346506
+effective_sha256=0554c907ce41e7030ff2ad28996a0cfd6a0b1923bbcadbe7d10033c37feb923c
+clean_stop uptime=105
+clean_stop_matches=1
+99.727610 gadget-getty-stopped
+100.452811 plymouth-starting
+100.514052 plymouth-signal
+103.552566 plymouth-signal
+105.008742 powerlog-unit
+105.055862 powerlog-unit
+105.069006 umount-target
+105.125547 shutdown-target
+105.125614 final-target
+after_final_s=545.577982 kernel=18612 other=0 vblank=517 damage_work=517
+reader_rc=0 lines=27307 last_monotonic=650.703596
+samples 8189 pid1 4649 GS 1760 [100550501] [237833598] PID1_console 280 [165425545] [237833221]
+overlap_us 165425545 237833221 72407676 GS 279 / 279 PID1 280 / 280
+example 165426395 165427584 7693 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+example 165425545 165426191 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+matched milestones: []
+post_final_samples [('PID1', 960, 958), ('daemon', 960, 960)] (total,symbolic)
+NCM verdict: No new NCM boot ID within 190 s
+shutdown_trace_events 87.306119 H2-armed, 89.168503 dwc3_h2_command, 89.169021 pm_runtime_barrier, 89.178478 dwc3_gadget_run_stop, 89.178490 DCTL=00f00000 RS=0, 91.211058 dwc3_h2_command, 91.222716 dwc3_h2_command, 92.235297 dwc3_h2_command, 92.250862 dwc3_h2_command, 92.255457 dwc3_h2_command, 99.451626 H2-reboot, 99.452315 ksys_sync, 99.481649 ksys_sync, 105.029820 ksys_sync
+=== a1-f1-pulse2
+chain ac4675fa-655e-4964-a5b2-6709b6459d56 f9d8b18d-4e28-4091-a9ac-de03e1247ce3 5c8ba5cf-0a56-4ab0-ad83-3046b1ae71b7 auto
+observe 0 2 35 continuous
+normal1 1 1376 35->36 107 162 150 69 1 -108 dwc3_gadget_giveback
+high1 2 1557 36->37 125 183 167 83 1 0 -
+shutdown trace: DCTL writes 1 last observer record: end_us=95934599 reason=signal signal=15 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only f9d8b18d-4e28-4091-a9ac-de03e1247ce3
+pulse1 pulse f9d8b18d-4e28-4091-a9ac-de03e1247ce3 trace_only=False 1 6 1 -116
+PASS C1 boot cmdline ignore-serial sha256=adb16780b52c1491bc520c2a865aa7d94ff5948acbf79d027182a7b11df031fa
+effective_sha256=b679cace99af5e748022810c799d5df49ca8e0fabdb547f9983ec75436bd8f6f
+clean_stop uptime=95
+clean_stop_matches=1
+91.115794 gadget-getty-stopped
+91.839321 plymouth-starting
+91.879873 plymouth-signal
+94.207382 plymouth-started
+94.210576 plymouth-signal
+95.716888 powerlog-unit
+95.762646 powerlog-unit
+95.797737 umount-target
+95.827510 shutdown-target
+95.827636 final-target
+95.829653 reboot-service-finished
+95.831655 reboot-target
+95.833463 pid1-shutting-down
+95.898859 systemd-shutdown
+95.934907 systemd-shutdown
+95.935602 journal-stopped
+after_final_s=0.107966 kernel=0 other=9 vblank=0 damage_work=0
+reader_rc=0 lines=8152 last_monotonic=95.935602
+samples 3913 pid1 2909 GS 0 [] [] PID1_console 0 [] []
+matched milestones: ['plymouth-started', 'reboot-service-finished', 'reboot-target', 'journal-stopped']
+post_final_samples [('PID1', 18, 12), ('daemon', 19, 17)] (total,symbolic)
+NCM verdict: NCM SSH boot=5c8ba5cf-0a56-4ab0-ad83-3046b1ae71b7 after 37 s
+shutdown_trace_events 81.532535 H2-armed, 83.452646 dwc3_h2_command, 83.452666 pm_runtime_barrier, 83.462059 dwc3_gadget_run_stop, 83.462068 DCTL=00f00000 RS=0, 85.501410 dwc3_h2_command, 85.511854 dwc3_h2_command, 86.526213 dwc3_h2_command, 86.547382 dwc3_h2_command, 86.552997 dwc3_h2_command, 90.836459 H2-reboot, 90.838131 ksys_sync, 90.865226 ksys_sync, 95.745954 ksys_sync, 95.897882 ksys_sync
+=== a1-f0-pulse2
+chain 5c8ba5cf-0a56-4ab0-ad83-3046b1ae71b7 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 cf3d63cd-371b-47f1-abb7-2af636c68095 manual
+observe 0 2 40 continuous
+normal1 1 1391 40->41 107 165 154 72 1 -108 dwc3_gadget_giveback
+high1 2 1612 41->42 128 188 175 91 1 0 -
+pulse1 pulse 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1 trace_only=True 1 6 1 -116
+shutdown trace: DCTL writes 1 last observer record: end_us=247223704 reason=timeout signal=0 invalid=0 partial=0 (later kernel execution unknown)
+PASS fault observer file integrity only 6e4f0080-8fc2-4cd6-83c9-b96979b82fd1
+PASS C1 boot cmdline original sha256=23cbf666b2bf4b63ee2ffe36ccb9c7f1e323d5639de70ec3bc40f7bc07346506
+effective_sha256=0554c907ce41e7030ff2ad28996a0cfd6a0b1923bbcadbe7d10033c37feb923c
+clean_stop uptime=100
+clean_stop_matches=1
+97.418967 gadget-getty-stopped
+98.162803 plymouth-starting
+98.218090 plymouth-signal
+98.230261 plymouth-signal
+100.650255 powerlog-unit
+100.690046 powerlog-unit
+100.697862 umount-target
+100.759244 shutdown-target
+100.759312 final-target
+after_final_s=395.830052 kernel=13500 other=0 vblank=375 damage_work=375
+reader_rc=0 lines=21927 last_monotonic=496.589364
+samples 6814 pid1 4579 GS 1111 [98233878] [232512559] PID1_console 276 [159930727] [232512170]
+overlap_us 159930727 232512170 72581443 GS 275 / 275 PID1 276 / 276
+example 159931146 159931643 7554 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+example 159930727 159931048 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+matched milestones: []
+post_final_samples [('PID1', 739, 738), ('daemon', 739, 739)] (total,symbolic)
+NCM verdict: No new NCM boot ID within 190 s
+shutdown_trace_events 82.232281 H2-armed, 87.160338 dwc3_h2_command, 87.160359 pm_runtime_barrier, 87.169652 dwc3_gadget_run_stop, 87.169661 DCTL=00f00000 RS=0, 89.202514 dwc3_h2_command, 89.214204 dwc3_h2_command, 90.232251 dwc3_h2_command, 90.250697 dwc3_h2_command, 90.254647 dwc3_h2_command, 94.687438 H2-reboot, 94.688162 ksys_sync, 94.713097 ksys_sync, 100.671263 ksys_sync
+PASS UUID chain; gate, readback, raw hashes, sampler+drain identical, cmdline sole token delta plymouth.ignore-serial-consoles
+2026-12-30T12:44:18+08:00
+y700 lease: free

@@ -1,0 +1,30 @@
+mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 group=h2b_1wZHcNDj
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=43 error=0 role_lost=0
+2026-12-29T21:52:53,294025036+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0082bd28 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=43 error=0 role_lost=0 usage=43 udc=configured
+Running timer as unit: h2b-rollback-h2b_1wZHcNDj.timer
+Will run service as unit: h2b-rollback-h2b_1wZHcNDj.service
+active
+2026-12-29T21:52:53,301713809+08:00 rollback armed
+2026-12-29T21:52:53,307019866+08:00 BEGIN prepare 34325 43
+2026-12-29T21:52:53,320817928+08:00 END prepare 34325 43
+2026-12-29T21:52:53,325949975+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d2004c DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=34325 gen=44 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:52:55,328914504+08:00 WLAN confirmed
+2026-12-29T21:52:55,331616492+08:00 BEGIN check 34325 44
+2026-12-29T21:52:55,332134462+08:00 END check 34325 44
+2026-12-29T21:52:55,333289986+08:00 TEST connect
+/tmp/h2b.1wZHcNDj/probe.sh: 173: printf: printf: I/O error
+2026-12-29T21:52:55,333873842+08:00 DONE connect
+2026-12-29T21:52:55,336249370+08:00 BEGIN check 34325 44
+2026-12-29T21:52:55,336624683+08:00 END check 34325 44
+2026-12-29T21:52:55,341796730+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d20074 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=34325 gen=44 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T21:52:55,344523769+08:00 BEGIN release 34325 44
+2026-12-29T21:52:55,376475895+08:00 END release 34325 44
+2026-12-29T21:52:55,383389353+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=44 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:56,218204275+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00039838 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=44 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=44 error=0 role_lost=0
+rollback disarmed
+exit=0

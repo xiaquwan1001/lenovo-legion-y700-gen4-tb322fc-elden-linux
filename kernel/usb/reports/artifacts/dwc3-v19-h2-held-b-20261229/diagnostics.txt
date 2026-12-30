@@ -1,0 +1,21 @@
+before-probe.log (excerpts)
+[    0.324581] [     T66] WARNING: drivers/clk/clk.c:1259 at clk_core_disable+0x23c/0x250, CPU#3: kworker/u33:1/66
+[    0.755094] [     T58] pci 0000:01:00.0: [17cb:110e] type 00 class 0x028000 PCIe Endpoint
+[    2.016584] [    T128] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b0/0x240, CPU#1: kworker/1:2/128
+[    7.424020] [    T435] [usb-gadget] bound to a600000.usb
+[   29.825558] [   T2180] ath12k_wifi7_pci 0000:01:00.0: chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40210200
+[   34.807742] [    T842] ath12k-retry: phy0 up (try 2)
+ram-dmesg.log (ring retained range)
+[ 129.696035]
+[ 501.826528]
+per-round kernel.txt including observe (not summed with ring)
+warning=271 drm=271 vblank_timeout=271 ep3in=60 already_started=10 fatal=0 HS-PHY=0
+RAM kernel instrumentation
+CONFIG_USB_DWC3_H2_LAB=y
+# CONFIG_DEBUG_KMEMLEAK is not set
+# CONFIG_KASAN is not set
+# CONFIG_KFENCE is not set
+# CONFIG_PROVE_LOCKING is not set
+CONFIG_DEBUG_LIST=y
+# CONFIG_FUNCTION_ERROR_INJECTION is not set
+# CONFIG_FAULT_INJECTION is not set

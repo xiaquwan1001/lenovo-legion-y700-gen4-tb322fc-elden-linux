@@ -1,0 +1,19 @@
+2026-12-29T20:42:53,424944724+08:00 mode=stale boot=e636aafe-078d-4faa-a419-f5b6fb4845ff lock=1 port=1-7
+target=/tmp/h2b.vuc09f3h
+Running as unit: run-p8178-i9643.service; invocation ID: 6145e9ed0d9d464e89cb79cb25e98929
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.065s
+             CPU time consumed: 203ms
+                   Memory peak: 7.8M (swap: 0B)
+b18cd343cdfa12d383b173450039009ccede415417ff2a29b1da79cc92525ba9
+2026-12-29T20:37:07,583114846+08:00 END restore
+2026-12-29T20:37:07,590543939+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=6 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:37:08,423955412+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000321b8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=6 error=0 role_lost=0 usage=54 udc=configured
+state=idle owner=0 gen=6 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:42:59,844349203+08:00 NCM SSH same boot=e636aafe-078d-4faa-a419-f5b6fb4845ff
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale1 6 1574 65->66 128 187 188 88 1 0 -
+PASS 1 rounds

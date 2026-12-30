@@ -1,0 +1,2 @@
+46.851687] [     T82] msm_dpu ae01000.display-controller: [drm] vblank wait timed out on crtc 0
+46.852516] [     T82] WARNING: drivers/gpu/drm/drm_vblank.c:1329 at drm_crtc_wait_one_vblank+0x1b8/0x248, CPU#3: kworker/3:1/82

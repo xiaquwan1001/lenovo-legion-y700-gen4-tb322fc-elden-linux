@@ -1,0 +1,19 @@
+2026-12-30T12:08:25,947265817+08:00 mode=observe boot=65dc59b5-dc98-4dff-8a53-1e3cfa9681fa lock=1 port=1-7
+target=/tmp/h2b.yDgaa9eU
+Running as unit: run-p3493-i12830.service; invocation ID: 8e699ff9525b41f9951817aeb8773a64
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1.073s
+             CPU time consumed: 149ms
+                   Memory peak: 7.6M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-30T12:07:12,808669033+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0002f2d0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-30T12:07:12,809714038+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-30T12:08:28,423644531+08:00 NCM SSH same boot=65dc59b5-dc98-4dff-8a53-1e3cfa9681fa
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+observe 0 72 24 continuous
+PASS 1 rounds

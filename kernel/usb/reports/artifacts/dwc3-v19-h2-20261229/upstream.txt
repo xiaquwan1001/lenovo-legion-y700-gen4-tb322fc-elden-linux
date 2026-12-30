@@ -1,0 +1,32 @@
+Public tree/source snapshot (UTC; git object IDs, not SHA-256 file sums)
+2026-12-29T06:12:32Z
+https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git
+190437dbf86ed6ae20b8d57d45f9c559c49abfe9	refs/heads/usb-testing
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7	refs/heads/master
+Downloaded https://raw.githubusercontent.com/torvalds/linux/ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7/<path>
+46d793d20576cf932d89874dc52c498b5ddf44ba  drivers/usb/dwc3/core.c  identical
+55036466ec7aa4cbe976f36216f170297576e21a  drivers/usb/dwc3/drd.c  identical
+9164698fffd8aef62f76cc24ba44c1b919aa9070  drivers/usb/dwc3/gadget.c  identical
+d9f7bfcdc0cd3bbd58d027b0006144d0646bff71  drivers/usb/dwc3/dwc3-qcom.c  identical
+8c38b1119198cf17f9e09af3aa96066c983fb93f  drivers/usb/dwc3/host.c  identical
+31b30539eefbc9dd2c4d41dac15670d4bba49089  drivers/usb/roles/class.c  identical
+ef9b1c9ce73f1d9d7fd937863487c5a06466d76b  drivers/usb/typec/ucsi/ucsi.c  identical
+64c5e671515c449d632a49f8f4366e9dd4d0910c  drivers/usb/core/hub.c  identical
+79ff2f135a97dcec796f71935f617fa94d553f1f  drivers/usb/host/xhci-hub.c  identical
+e6bf83604e7f12c031b8c16ff182d4d36a9a3683  drivers/usb/gadget/udc/core.c  identical
+b5deafd91f67bb58f04c4c9189bf37b1fcfe28f1  include/linux/usb/role.h  identical
+5083e3d19606b66256526cd98bd6aa36cac04b78  drivers/mux/core.c  identical
+f9c7863e51b82fb76ed03cf17308fae74716cf6d  drivers/mux/gpio.c  identical
+USB-IF archives, SHA-256 (text extraction only):
+5fe9c53c04033818af396e8852b3acbca5c3a76ba92fab549fd81cd0ea7b3692  usb_20_20250603.zip
+603c2cb0ea356d367fea61f8747a21981f0da9abae4d8ec15556e0063edb81b5  USB%20Type-C%202.5%20Release%20202603.zip
+linux-usb Atom subject queries (first response only; count = entries including replies)
+== https://lore.kernel.org/linux-usb/?q=s%3Arole-switch%20AND%20%28s%3Aquiesce%20OR%20s%3Asynchronous%20OR%20s%3Aasync%20OR%20s%3Acompletion%29&x=A ==
+1
+== https://lore.kernel.org/linux-usb/?q=s%3Adwc3%20AND%20%28s%3Aquiesce%20OR%20s%3Apre_set_role%20OR%20s%3Arole%29%20AND%20d%3A20261101..20261229&x=A ==
+46
+== https://lore.kernel.org/linux-usb/?q=s%3Amux%20AND%20%28s%3Aconnector%20OR%20s%3Areceptacle%20OR%20s%3Asharing%29%20AND%20d%3A20260901..20261229&x=A ==
+16
+== https://lore.kernel.org/linux-usb/?q=s%3Aucsi%20AND%20%28s%3APARTNER_FLAG_USB%20OR%20s%3Arole%20OR%20s%3AUSB4%29%20AND%20d%3A20260901..20261229&x=A ==
+12

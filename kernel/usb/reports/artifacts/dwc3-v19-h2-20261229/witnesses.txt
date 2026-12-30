@@ -1,0 +1,36 @@
+watch.tsv 535 0/0=95 0/1=56 1/0=384 1/1=0
+kprobe.log: dwc3_host_exit -> dwc3_set_prtcap (not line-level timing)
+  L24-25 237.941947 -> 238.006546  64.599 ms
+  L48-49 253.015942 -> 253.101616  85.674 ms
+  L72-73 262.209414 -> 262.314054  104.640 ms
+  L96-97 269.729857 -> 270.051497  321.640 ms
+  >100 ms: 2/4
+dmesg-full.txt: remove, state -> USB bus 1 deregistered (not line-level timing)
+  L4299-4305 237.942033 -> 238.006381  64.348 ms
+  L4895-4910 253.016083 -> 253.101163  85.080 ms
+  L5217-5223 262.209539 -> 262.313920  104.381 ms
+  L5501-5538 269.729976 -> 270.047633  317.657 ms
+  >100 ms: 2/4
+C litmus: d369dafbe5e4a262f19df396cfe648a32e539383
+route roles NONE_dispatch mode_at_select NONE_at_select NONE_total exits starts final_mode
+0->1 H->H deferred H 0 0 0 0 H
+0->1 H->H before-select D 1 1 2 2 H
+0->1 H->D deferred H 0 0 1 1 D
+0->1 H->D before-select D 1 1 1 1 D
+0->1 D->H deferred D 0 0 1 1 H
+0->1 D->H before-select D 1 1 1 1 H
+0->1 D->D deferred D 0 0 0 0 D
+0->1 D->D before-select D 1 1 0 0 D
+1->0 H->H deferred H 0 0 0 0 H
+1->0 H->H before-select D 1 1 2 2 H
+1->0 H->D deferred H 0 0 1 1 D
+1->0 H->D before-select D 1 1 1 1 D
+1->0 D->H deferred D 0 0 1 1 H
+1->0 D->H before-select D 1 1 1 1 H
+1->0 D->D deferred D 0 0 0 0 D
+1->0 D->D before-select D 1 1 0 0 D
+schedule witnesses: 16
+overlap: EBUSY, A:N, EBUSY, B:N, B:H -> route B, zero NONE notifications to glue
+D->N drained: get=D, override off; injected pre_run_stop(true): override on, glue=N
+injected glue PM failure: set(N)=0, glue=D, reset_failed=false
+injected host init failure: get=H; repeated H does not retry host_init

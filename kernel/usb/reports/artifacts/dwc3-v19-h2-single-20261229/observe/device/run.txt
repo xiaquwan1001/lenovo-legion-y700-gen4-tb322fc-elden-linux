@@ -1,0 +1,41 @@
+2026-12-29T19:15:39,406552636+08:00 mode=observe group=h2_rTtFG6n6
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+a8c1aba0-77fa-4e9a-b542-1daa9124f64b
+/sys/class/typec:
+port0
+port0-partner
+port1
+
+/sys/class/udc:
+a600000.usb
+
+/sys/class/usb_role:
+a600000.usb-port0-role-switch
+a600000.usb-port1-role-switch
+
+/sys/kernel/config/usb_gadget/g1/functions:
+acm.GS0
+acm.GS1
+ncm.usb0
+/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0/typec/port0
+/sys/bus/platform/drivers/dwc3-qcom
+/sys/class/typec/port0/data_role:host [device]
+/sys/class/typec/port1/data_role:host [device]
+/sys/class/typec/port0/power_role:source [sink]
+/sys/class/typec/port1/power_role:source [sink]
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+/sys/bus/platform/devices/a600000.usb/power/runtime_enabled:forbidden
+ttyGS0               -W- (E   p  )  508:0
+CONFIG_USB_DWC3_QCOM=y
+CONFIG_KPROBE_EVENTS=y
+CONFIG_STRICT_DEVMEM=y
+# CONFIG_FAULT_INJECTION is not set
+pin 29 (GPIO_29): device a600000.usb function gpio group gpio29
+ 00 00 00 00 0a 60 00 00 00 00 00 00 00 0f c1 00
+0a60c100-0a6f8800 : a600000.usb usb@a600000
+2026-12-29T19:15:39,511894750+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0003fb98 RS=1 HLT=0 HS=0x10100000 SS=0x01000000 state=configured speed=high-speed bind=a600000.usb usage=61
+DEVTEN 0x00000e57
+DALEPENA 0x00002aff
+2026-12-29T19:15:39,512765534+08:00 observe only
+2026-12-29T19:15:40,220264545+08:00 exit=0

@@ -1,0 +1,2 @@
+19903.457874] [ T528896] dwc3-qcom a600000.usb: request <redacted> was not queued to ep3in
+19910.732163] [ T519599] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2

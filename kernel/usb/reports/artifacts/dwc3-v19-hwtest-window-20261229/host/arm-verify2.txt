@@ -1,0 +1,10 @@
+Warning: Permanently added '192.168.7.1' (ED25519) to the list of known hosts.
+   1628       1 sh              sh /tmp/window-watch.sh
+   1633    1628 systemd-inhibit systemd-inhibit --what=handle-power-key:sleep:idle --mode=block --who=v19-hwtest --why=swap sleep 700
+   1639    1633 sleep           sleep 700
+   1758    1628 cat             cat /sys/kernel/debug/tracing/trace_pipe
+watch_lines=196
+kprobe_lines=13 kprobe_log_bytes=0
+dmesg_filter_lines=9
+boot_id=f4166eca-fa37-4c85-bf93-d9ed3c600493 uname=7.4.0-rc7-dwc3v19-hwtest-20261229+
+suspend=masked-runtime

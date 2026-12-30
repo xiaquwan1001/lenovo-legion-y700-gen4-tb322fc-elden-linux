@@ -1,0 +1,1 @@
+2026-12-29T20:39:04,947543276+08:00 mode=connect boot=3d123f7b-ac6c-402f-90ca-3df5527eb1f5 lock=1 port=1-7

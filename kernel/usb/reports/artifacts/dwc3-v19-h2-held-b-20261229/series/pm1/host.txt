@@ -1,0 +1,19 @@
+2026-12-29T21:47:55,098437031+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.47ZfOqFQ
+Running as unit: run-p6603-i17494.service; invocation ID: 440aec46c2064484867623d906bc275e
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 15.104s
+             CPU time consumed: 225ms
+                   Memory peak: 6.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:46:53,219607088+08:00 END release 6605 4
+2026-12-29T21:46:53,226260718+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:46:54,062639848+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00033e30 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=4 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:11,568954789+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm1 4 1406 79->80 111 166 171 72 1 0 -
+PASS 1 rounds

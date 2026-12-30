@@ -1,0 +1,28 @@
+mode=normal boot=eac917af-edf8-456e-bfaa-bca6fdc766e8 group=h2b_cGuzF4zP
+7.4.0-rc7-h2-held-b-1229+
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-29T20:30:49,213592264+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00023138 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+Running timer as unit: h2b-rollback-h2b_cGuzF4zP.timer
+Will run service as unit: h2b-rollback-h2b_cGuzF4zP.service
+active
+2026-12-29T20:30:49,220600000+08:00 rollback armed
+2026-12-29T20:30:49,226385336+08:00 BEGIN prepare 3461 0
+2026-12-29T20:30:49,238422572+08:00 END prepare 3461 0
+2026-12-29T20:30:49,244222856+08:00 SNAP stopped DCTL=0x00f00000 DSTS=0x00d20214 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=3461 gen=1 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T20:30:51,248135385+08:00 BEGIN check 3461 1
+2026-12-29T20:30:51,248662106+08:00 END check 3461 1
+2026-12-29T20:30:51,249493984+08:00 TEST normal
+2026-12-29T20:30:51,249870392+08:00 DONE normal
+2026-12-29T20:30:51,253252957+08:00 BEGIN check 3461 1
+2026-12-29T20:30:51,253792282+08:00 END check 3461 1
+2026-12-29T20:30:51,260130589+08:00 SNAP quiet DCTL=0x00f00000 DSTS=0x00d20234 DEVTEN=0x00000000 DALEPENA=0x00000000 COUNT=0x00000000 RS=0 HLT=1 state=held owner=3461 gen=1 error=0 role_lost=0 usage=2 udc=not attached
+2026-12-29T20:30:51,263435186+08:00 BEGIN release 3461 1
+2026-12-29T20:30:51,294487498+08:00 END release 3461 1
+2026-12-29T20:30:51,301059660+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:30:52,133310868+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00030b18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0

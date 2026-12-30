@@ -1,0 +1,19 @@
+2026-12-30T10:11:35,952582762+08:00 mode=normal boot=877c5990-18f7-40bc-89b8-03ff1160099a lock=1 port=1-7
+target=/tmp/h2b.3jNRgZom
+Running as unit: run-p3892-i21036.service; invocation ID: 0dd713b3a97a4c2790b816e42a5d4cba
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.560s
+             CPU time consumed: 391ms
+                   Memory peak: 6.6M (swap: 0B)
+267d06c957e01de11ae7576a3a99c07aaf1bcff865a0961fdb2324d1f0a053ab
+2026-12-30T10:10:24,742976519+08:00 END release 3898 1
+2026-12-30T10:10:24,756474956+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-30T10:10:25,525354509+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00023908 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-30T10:11:42,708715941+08:00 NCM SSH same boot=877c5990-18f7-40bc-89b8-03ff1160099a
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal1 1 1394 47->48 108 163 153 72 1 -108 dwc3_gadget_giveback
+PASS 1 rounds

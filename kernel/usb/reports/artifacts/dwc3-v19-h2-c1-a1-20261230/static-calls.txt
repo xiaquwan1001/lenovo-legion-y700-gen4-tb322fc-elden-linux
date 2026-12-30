@@ -1,0 +1,40 @@
+12db5a73a56bcaccadef669666a807819e365d155a7c2cb05e95164cfd8c84e6  vmlinux
+Selected direct call sites only; offsets sorted by address, not execution order. No dynamic traces.
+ffff8000812f7dd0 <dwc3_core_remove>:
+   ffff8000812f7df4: <__pm_runtime_resume>
+   ffff8000812f7dfc: <dwc3_h2_debug_exit>
+   ffff8000812f7e20: <dwc3_host_exit>
+   ffff8000812f7e38: <dwc3_debugfs_exit>
+   ffff8000812f7e50: <dwc3_phy_exit>
+   ffff8000812f7e68: <pm_runtime_allow>
+   ffff8000812f7e74: <__pm_runtime_disable>
+   ffff8000812f7efc: <cancel_work_sync>
+   ffff8000812f7f1c: <dwc3_drd_exit>
+   ffff8000812f7f4c: <dwc3_gadget_exit>
+ffff8000812fc058 <dwc3_gadget_stop>:
+   ffff8000812fc098: <free_irq>
+ffff8000812fc4d0 <dwc3_gadget_exit>:
+   ffff8000812fc4f8: <cancel_work_sync>
+   ffff8000812fc50c: <usb_del_gadget>
+ffff800081307608 <dwc3_drd_exit>:
+   ffff80008130762c: <usb_role_switch_unregister>
+   ffff800081307648: <cancel_work_sync>
+   ffff80008130766c: <dwc3_host_exit>
+   ffff80008130768c: <dwc3_otg_exit>
+   ffff8000813076dc: <free_irq>
+   ffff8000813076f4: <dwc3_gadget_exit>
+ffff800081309d58 <dwc3_h2_debug_exit>:
+   ffff800081309d78: <debugfs_remove>
+ffff80008130d9b8 <dwc3_qcom_remove>:
+   ffff80008130d9e4: <__pm_runtime_resume>
+   ffff80008130d9f0: <dwc3_core_remove>
+ffff80008130efb0 <dwc3_qcom_remove>:
+   ffff80008130f05c: <pm_runtime_allow>
+   ffff80008130f068: <__pm_runtime_disable>
+ffff8000813cecd0 <usb_del_gadget>:
+   ffff8000813ced60: <device_del>
+   ffff8000813ceda0: <cancel_work_sync>
+ffff8000813d21a8 <gadget_unbind_driver>:
+   ffff8000813d21e8: <cancel_work_sync>
+   ffff8000813d21fc: <usb_gadget_disconnect_locked>
+   ffff8000813d22e8: <synchronize_irq>

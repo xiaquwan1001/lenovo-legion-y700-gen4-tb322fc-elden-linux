@@ -1,0 +1,23 @@
+trial1
+[    2.588940][    T1] systemd[1]: Failed to mangle mount options mode=01777: Operation not supported
+[    2.591889][    T1] systemd[1]: Failed to mangle mount options nsdelegate,memory_recursiveprot,memory_hugetlb_accounting: Operation not supported
+[    2.601169][    T1] systemd[1]: Freezing execution.
+trial2
+[    3.601825][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+10769467 10773504 112 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+long1
+[    3.636697][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[   93.987954][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+147444397 147448777 112 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+147441560 147443517 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+pilot-connected-vt
+[    3.716660][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[    4.030449][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+[    4.574934][    T1] reboot: Restarting system
+pilot-ignore-serial
+[    3.926709][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[    4.264247][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+[    4.734501][    T1] reboot: Restarting system
+pilot-nosplash
+[    3.774784][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+[    4.246164][    T1] reboot: Restarting system

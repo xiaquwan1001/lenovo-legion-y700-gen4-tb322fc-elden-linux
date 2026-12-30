@@ -1,0 +1,17 @@
+cc cases: SUMMARY cases=57 failures=0
+cc stress: CYCLES 1000 release=500 drop=500 RS_writes=1000 disconnect=1000 pins=1000 get=2000 put=3000 failures=0;PULSE while-held ret=-116 state=4 RS_writes=0;PULSE disconnect-callback ret=-116 state=4 RS_writes=0;PULSE during-pullup ret=-116 state=4 RS_writes=1 final_RS=0;PULSE pending-drop ret=-116 state=4 RS_writes=0;FAULT test-pulse ret=-116 state=4 retries=100 RS_writes=0 PM_delta=1;FAULT test-timeout ret=-110 state=4 retries=100 RS_writes=0 PM_delta=1;STRESS failures=0;
+clang cases: SUMMARY cases=57 failures=0
+clang stress: CYCLES 1000 release=500 drop=500 RS_writes=1000 disconnect=1000 pins=1000 get=2000 put=3000 failures=0;PULSE while-held ret=-116 state=4 RS_writes=0;PULSE disconnect-callback ret=-116 state=4 RS_writes=0;PULSE during-pullup ret=-116 state=4 RS_writes=1 final_RS=0;PULSE pending-drop ret=-116 state=4 RS_writes=0;FAULT test-pulse ret=-116 state=4 retries=100 RS_writes=0 PM_delta=1;FAULT test-timeout ret=-110 state=4 retries=100 RS_writes=0 PM_delta=1;STRESS failures=0;
+PASS cc/clang ASan+UBSan identical
+978cc0cbc56ebd243b904862f5a0cb4413733fd263fa5c416fd29c23c2d8b775  kernel/usb/patches/h2-held-a/0001-dwc3-h2-lab.patch
+aac8a551c937c27d036a3682af642c338222b3bb4b23ec3a11b7fc2f52b6a044  kernel/usb/patches/h2-held-c/0002-udc-latch-vbus-loss.patch
+cb6956bf92aab617d4a1e7d671d35ba2ad823c85a4af26e36a96937a59d2dfce  kernel/usb/patches/h2-held-c/0003-h2-lab-notify-timeout.patch
+88afb87b08b0bd03cd6fee379b578e1be83ae3f0b80c1f98aa5406148517b5a4  kernel/usb/patches/h2-held-c/0004-qrtr-irqsave-prereq.patch
+total: 0 errors, 0 warnings, 0 checks, 143 lines checked
+
+kernel/usb/patches/h2-held-c/0002-udc-latch-vbus-loss.patch has no obvious style problems and is ready for submission.
+total: 0 errors, 0 warnings, 0 checks, 81 lines checked
+
+kernel/usb/patches/h2-held-c/0003-h2-lab-notify-timeout.patch has no obvious style problems and is ready for submission.
+pulse1 pulse a912cbd1-7462-4b9a-93f1-9f5adab10d04 trace_only=True 1 6 1 -116
+PASS c1 fault checks 1 trace_only=True

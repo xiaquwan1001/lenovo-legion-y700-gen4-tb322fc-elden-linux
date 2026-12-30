@@ -1,0 +1,64 @@
+# v19 hwtest — non-physical checks on the booted test kernel (2026-12-29 ~09:49-09:52 +0800)
+# device: root@192.168.7.1 (usb0 NCM), UTS 7.4.0-rc7-dwc3v19-hwtest-20261229+,
+#          boot_id 9906c7e0-a4ca-4c5e-a822-6269f0936bf3 (unchanged across whole session)
+
+## kprobe registration availability (/sys/kernel/tracing, tracefs mounted=1, available_filter_functions=79639)
+add usb_hs_mux_set_role OK
+add usb_role_switch_set_role OK
+add dwc3_set_role OK
+add __dwc3_set_mode OK
+add dwc3_gadget_exit OK
+add dwc3_gadget_init OK
+add dwc3_host_exit OK
+add dwc3_host_init OK
+add dwc3_set_prtcap OK
+add dwc3_core_soft_reset OK
+add dwc3_qcom_set_role_notifier OK
+add mux_control_deselect OK
+add mux_control_select_delay OK
+--- kprobe_events after registration ---
+p:kprobes/usb_hs_mux_set_role usb_hs_mux_set_role
+p:kprobes/usb_role_switch_set_role usb_role_switch_set_role
+p:kprobes/dwc3_set_role dwc3_set_role
+p:kprobes/__dwc3_set_mode __dwc3_set_mode
+p:kprobes/dwc3_gadget_exit dwc3_gadget_exit
+p:kprobes/dwc3_gadget_init dwc3_gadget_init
+p:kprobes/dwc3_host_exit dwc3_host_exit
+p:kprobes/dwc3_host_init dwc3_host_init
+p:kprobes/dwc3_set_prtcap dwc3_set_prtcap
+p:kprobes/dwc3_core_soft_reset dwc3_core_soft_reset
+p:kprobes/dwc3_qcom_set_role_notifier dwc3_qcom_set_role_notifier
+p:kprobes/mux_control_deselect mux_control_deselect
+p:kprobes/mux_control_select_delay mux_control_select_delay
+echo 1 > events/kprobes/enable -> rc=0
+cleaned (kprobe_events size 0 after removal)
+NOTE: probes only registered/enabled/cleared; no role request was triggered (no physical attach/detach this session;
+      trace hits must be sampled in the user-action window).
+
+## userspace role-write surface (why "same-role switch" cannot be triggered without physical plug)
+/sys/class/usb_role/usb-hs-mux-port0-role-switch/ -> device power subsystem uevent waiting_for_supplier
+/sys/class/usb_role/usb-hs-mux-port1-role-switch/ -> device power subsystem uevent waiting_for_supplier
+port0 role file: ls: cannot access '.../role': No such file or directory   (allow_userspace_control not set by v19 driver — by design)
+ctrl role value: device   (a600000.usb-role-switch has role attr and reads "device")
+=> NOT writing typec/portX/data_role nor any role override (R5/R6: would drop usb0; and role attr absent anyway).
+
+## mux observability
+/sys/class/mux/muxchip0 -> device of_node power subsystem uevent   (no state attribute; /sys/kernel/debug/mux absent)
+mux state proxy = GPIO29 level: " gpio29  : out low  func0 2mA pull down"  (state 0 = long edge selected)
+gpioinfo not installed on device.
+
+## dmesg classification at ~206 s uptime
+WARNING: by function: 187 drm_crtc_wait_one_vblank, 4 clk_core_unprepare, 4 clk_core_disable  (all display stack, R2 expected)
+Oops/Internal error/BUG: 0 ; Kernel panic: 0 ; Call trace lines: 195 (= the WARN storms) ; tainted=512 (WARN bit)
+Failed to create device link: 7 (2 of them usb-hs-mux supplier for connector@0/1; total == vk189 baseline 7)
+Fixed dependency cycle: 143 (vk189 baseline 141; +2 from /usb-hs-mux graph cycles — allowed, same class as v18)
+gpio-mux mux-controller: 2-way mux-controller registered
+ucsi_glink ... PPM init succeeded after 11 attempts
+/sys/class/usb_role: a600000.usb-role-switch (role=device), usb-hs-mux-port0-role-switch, usb-hs-mux-port1-role-switch (all waiting_for_supplier=0)
+/sys/class/typec/port0 data_role=host [device] (partner present), port1 data_role=host [device] (no partner)
+/sys/class/udc/a600000.usb state=configured function=g1 current_speed=high-speed
+gadget g1 UDC=a600000.usb functions=acm.GS0 acm.GS1 ncm.usb0
+drivers bound: /sys/bus/platform/drivers/usb-hs-mux/usb-hs-mux, /sys/bus/platform/drivers/gpio-mux/mux-controller
+/proc/device-tree/usb-hs-mux and /proc/device-tree/mux-controller present
+kallsyms: usb_hs_mux_probe, usb_hs_mux_set_role, usb_role_switch_at_endpoint, mux_gpio_probe, fsa4480_probe all present
+/sys/fs/pstore: empty

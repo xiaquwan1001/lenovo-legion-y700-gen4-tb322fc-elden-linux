@@ -1,0 +1,23 @@
+# v19 hwtest Phase B 窗口收尾：回生产槽复核（2026-12-29）
+
+采集时刻：2026-12-29T02:34Z（10:34 +0800）
+操作：device-lock 内 `ssh root@192.168.7.1 'sync; systemctl reboot'`（零写盘：测试件是 `fastboot boot` RAM 镜像，
+未写任何分区；boot_b 未动）。reboot 后 36 s usb0 ssh 回来。
+
+| 项 | 实测值 | 期望 | 判 |
+|---|---|---|---|
+| 内核 | `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb` | 生产槽 vk189 | ✅ |
+| boot_id | `7849ba13-a943-4a80-a658-56c0d0b99b70` | ≠ 测试核 `f4166eca-fa37-4c85-bf93-d9ed3c600493` | ✅ |
+| slot | `androidboot.slot_suffix=_b` / `device-ctl who` active 槽 `_b ✓ Linux 槽（dtbo_b 假件）` | `_b` | ✅ |
+| verifiedbootstate | `orange` | 同基线 | ✅ |
+| /sys/fs/pstore | `pstore: 0 files` | 空 | ✅ |
+| device-lock | `free (/tmp/elden-device-root_192_168_7_1.lock)` | free | ✅ |
+| device-ctl who | `在线（Linux） 内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb host=elden` | 在线 | ✅ |
+| 主机 NCM | `enx021e5eede102 UP 192.168.7.9/24`（usb0 ssh 可用） | 可用 | ✅ |
+
+设备测试核（本窗口）：`7.4.0-rc7-dwc3v19-hwtest-20261229+`，boot_id `f4166eca-fa37-4c85-bf93-d9ed3c600493`
+（Phase A 那次启动的 boot_id 是 `9906c7e0-…`；每次 `fastboot boot` 会重新生成 boot_id，故 Phase B 以实取为准）。
+
+旁证（reboot 前设备侧清零项）：watcher 已停（`touch /tmp/stop-v19watch`，`watcher exit after 535 iterations`），
+`systemctl unmask --runtime suspend.target` → `Removed '/run/systemd/system/suspend.target'`，
+`suspend.target: static`（runtime mask 已撤）。

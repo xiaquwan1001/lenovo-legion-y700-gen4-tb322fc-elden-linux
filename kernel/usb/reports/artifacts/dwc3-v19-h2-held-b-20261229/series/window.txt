@@ -1,0 +1,1280 @@
+2026-12-29T21:45:25+08:00
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+readback/kernel: OK
+readback/ramdisk: OK
+readback/dtb: OK
+boot-h2.img: OK
+modules-h2.tar.gz: OK
+h2.sha256: OK
+OOB host=eno1 target=wlan0 boot=1bb68240-d743-4c24-8ea5-3a9eeae698f7 NCM=cdc_ncm port=1-7
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=1bb68240-d743-4c24-8ea5-3a9eeae698f7
+uptime=3715.84 28307.44
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=91
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=52
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+SHA-256 1516/1516: 1513 modules + order + builtin + builtin.modinfo
+PASS reuse
+2026-12-29T21:45:29+08:00
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（42s）
+[to-fastboot] fastboot ok
+[fb-guard] OK active=b（fastboot boot 安全）
+Sending 'boot.img' (84212 KB)                      OKAY [  1.920s]
+Booting                                            OKAY [ 10.106s]
+Finished. Total time: 12.061s
+NCM SSH boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 after 28 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-h2-held-b-1229+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+Running timer as unit: h2b-outer.timer
+Will run service as unit: h2b-outer.service
+active
+2026-12-29T21:46:03,050285323+08:00
+0000:00:00.0
+0000:01:00.0
+lo
+tailscale0
+usb0
+wlan0
+/sys/bus/pci/drivers/ath12k_wifi7_pci
+uts=7.4.0-rc7-h2-held-b-1229+
+boot_id=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+uptime=42.52 321.22
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=91
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-role-switch waiting_for_supplier=0 role=device
+switch=usb-hs-mux-port0-role-switch waiting_for_supplier=0 role=absent
+switch=usb-hs-mux-port1-role-switch waiting_for_supplier=0 role=absent
+chip=muxchip0
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=fsa4480_probe
+symbol=usb_role_switch_register_group
+symbol=usb_role_switch_at_endpoint
+symbol=usb_hs_mux_set_role
+symbol=usb_hs_mux_probe
+symbol=mux_gpio_probe
+loaded_modules=38
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+state=idle owner=0 gen=0 error=0 role_lost=0
+ gpio29  : out low  func0 2mA pull down
+CONFIG_PCI_PWRCTRL_PWRSEQ=y
+CONFIG_ATH12K=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_USB_DWC3_H2_LAB=y
+PASS ram
+OOB host=eno1 target=wlan0 boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 NCM=cdc_ncm port=1-7
+2026-12-29T21:47:17,505296100+08:00 mode=observe boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.JHp7JMBL
+Running as unit: run-p3428-i541.service; invocation ID: aff08e24460c45a493de40972ec56646
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 978ms
+             CPU time consumed: 66ms
+                   Memory peak: 8M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-29T21:46:05,315653607+08:00 SNAP before DCTL=0x80f00000 DSTS=0x0003a398 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-29T21:46:05,316147204+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0
+2026-12-29T21:47:19,626852620+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+2026-12-29T21:47:19,666319127+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.7xQLsgsX
+Running as unit: run-p3752-i16967.service; invocation ID: ec02ecb34df048239f1e862992a9ae38
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.526s
+             CPU time consumed: 170ms
+                   Memory peak: 7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:46:09,727244542+08:00 END release 3758 1
+2026-12-29T21:46:09,732695821+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:46:10,559070055+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002c260 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:47:27,998982172+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal1 1 1414 76->77 111 164 154 73 1 -108 dwc3_gadget_giveback
+PASS 1 rounds
+checkpoint: review normal1; 240 s to approve, else return to production
+2026-12-29T21:47:40,076150728+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.7UuyUEIG
+Running as unit: run-p5252-i25326.service; invocation ID: 4f574adf06824a06b9b09daa93803f82
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.093s
+             CPU time consumed: 198ms
+                   Memory peak: 6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:46:30,575282893+08:00 END release 5254 2
+2026-12-29T21:46:30,581371207+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:46:31,417843202+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00032110 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=2 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:47:45,950700605+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect1 2 1643 77->78 134 188 174 93 1 0 dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:47:46,000623458+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.S3yBQCrd
+Running as unit: run-p5987-i17369.service; invocation ID: d88168fdd15841f0b1107033050aa228
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.065s
+             CPU time consumed: 216ms
+                   Memory peak: 7.3M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:46:39,709547092+08:00 END restore
+2026-12-29T21:46:39,715814678+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:46:40,550394424+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00020c30 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=3 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=3 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:47:55,037000041+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind1 3 1520 78->79 119 174 165 84 1 0 -
+PASS 1 rounds
+2026-12-29T21:47:55,098437031+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.47ZfOqFQ
+Running as unit: run-p6603-i17494.service; invocation ID: 440aec46c2064484867623d906bc275e
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 15.104s
+             CPU time consumed: 225ms
+                   Memory peak: 6.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:46:53,219607088+08:00 END release 6605 4
+2026-12-29T21:46:53,226260718+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:46:54,062639848+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00033e30 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=4 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=4 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:11,568954789+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm1 4 1406 79->80 111 166 171 72 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:11,632815145+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.WFYdOEk4
+Running as unit: run-p7691-i1201.service; invocation ID: 9c36ca969135423881779e505ffa3d54
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.923s
+             CPU time consumed: 204ms
+                   Memory peak: 6.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:01,651622870+08:00 END release 7693 5
+2026-12-29T21:47:01,658619678+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:02,495938970+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00037aa0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=5 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=5 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:16,906758165+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race1 5 1503 80->81 118 172 162 81 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:16,957204884+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.PtGsB5OK
+Running as unit: run-p8307-i17784.service; invocation ID: 205da4c5628d4591b6a1c66721c4c39f
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.984s
+             CPU time consumed: 206ms
+                   Memory peak: 7.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:06,975591255+08:00 END restore
+2026-12-29T21:47:06,982019519+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=6 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:07,816083272+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002acb0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=6 error=0 role_lost=0 usage=58 udc=configured
+state=idle owner=0 gen=6 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:22,261085742+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale1 6 1500 81->82 119 174 183 82 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:22,334093635+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.cd3NJ325
+Running as unit: run-p8892-i9461.service; invocation ID: 22024b693903428d9271111d9111c5f1
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.736s
+             CPU time consumed: 202ms
+                   Memory peak: 6.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:12,435486613+08:00 END release 8894 7
+2026-12-29T21:47:12,442778839+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=7 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:13,275677378+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000201c8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=7 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=7 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:27,571530635+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal2 7 1552 82->83 124 183 169 87 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:27,599676696+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.OSretWly
+Running as unit: run-p9521-i9607.service; invocation ID: f2ba15a9f5fb43b0a796ace65602d190
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.966s
+             CPU time consumed: 204ms
+                   Memory peak: 6.2M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:17,603555421+08:00 END release 9523 8
+2026-12-29T21:47:17,610842959+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=8 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:18,444654993+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00030de8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=8 error=0 role_lost=0 usage=54 udc=configured
+state=idle owner=0 gen=8 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:32,925485306+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect2 8 1556 83->84 128 185 185 86 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:32,967848759+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.pRk6cDL9
+Running as unit: run-p10119-i5754.service; invocation ID: 589ed0cb31244a1cb10bdce0f6e6f716
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.929s
+             CPU time consumed: 214ms
+                   Memory peak: 8.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:23,101284781+08:00 END restore
+2026-12-29T21:47:23,106931478+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=9 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:23,941963622+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00026c28 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=9 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=9 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:38,290077535+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind2 9 1578 84->85 126 181 169 88 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:38,335980106+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.hwK0qq5U
+Running as unit: run-p10795-i1683.service; invocation ID: 5c041efb884c435b87d072925c611faa
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 13.935s
+             CPU time consumed: 232ms
+                   Memory peak: 6.3M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:36,419672249+08:00 END release 10802 10
+2026-12-29T21:47:36,426721922+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=10 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:37,264075328+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00036ea0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=10 error=0 role_lost=0 usage=55 udc=configured
+state=idle owner=0 gen=10 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:53,600974742+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm2 10 1573 85->86 128 186 189 88 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:53,630994706+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.vcAj3Fqt
+Running as unit: run-p11748-i14402.service; invocation ID: 8a4f47da1d4a430d8d860903ba9c7b2a
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.061s
+             CPU time consumed: 215ms
+                   Memory peak: 6.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:43,619370130+08:00 END release 11754 11
+2026-12-29T21:47:43,625753549+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=11 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:44,463977221+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000276a0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=11 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=11 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:48:59,010757565+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race2 11 1511 86->87 120 174 161 80 1 0 -
+PASS 1 rounds
+2026-12-29T21:48:59,039960106+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.jVcVFZRw
+Running as unit: run-p12367-i26425.service; invocation ID: 0ac52d59d7684e38937209acd1538437
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.575s
+             CPU time consumed: 225ms
+                   Memory peak: 8.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:49,115385627+08:00 END restore
+2026-12-29T21:47:49,121965871+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=12 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:49,960447252+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003d4d0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=12 error=0 role_lost=0 usage=54 udc=configured
+state=idle owner=0 gen=12 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:04,958112555+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale2 12 1511 87->88 121 175 181 84 1 0 -
+PASS 1 rounds
+2026-12-29T21:49:05,004475812+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.z8bDxzhG
+Running as unit: run-p12987-i18601.service; invocation ID: fa71c67c920e4745aee2cb6b64a2c23e
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.063s
+             CPU time consumed: 213ms
+                   Memory peak: 6.7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:47:55,091641228+08:00 END release 12999 13
+2026-12-29T21:47:55,098523452+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=13 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:47:55,933577367+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003aa18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=13 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=13 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:10,447420658+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal3 13 1432 88->89 112 167 157 76 1 0 -
+PASS 1 rounds
+2026-12-29T21:49:10,518126042+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.gj6Xgkgc
+Running as unit: run-p13647-i14786.service; invocation ID: 79b60d093d4f4b398c970b066c2beaa9
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.424s
+             CPU time consumed: 222ms
+                   Memory peak: 8M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:48:00,623152487+08:00 END release 13651 14
+2026-12-29T21:48:00,629130019+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=14 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:48:01,465913370+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00031120 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=14 error=0 role_lost=0 usage=54 udc=configured
+state=idle owner=0 gen=14 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:16,289502464+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect3 14 1489 89->90 119 179 182 82 1 0 -
+PASS 1 rounds
+2026-12-29T21:49:16,344238313+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.9bC2ugRB
+Running as unit: run-p14242-i2146.service; invocation ID: faffc39e4af345b591f8a04a138673f7
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.779s
+             CPU time consumed: 233ms
+                   Memory peak: 7.8M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:48:06,347628573+08:00 END restore
+2026-12-29T21:48:06,353840429+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=15 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:48:07,194964533+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002a958 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=15 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=15 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:21,435440653+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind3 15 1515 90->91 119 173 164 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:49:21,502392718+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.kakzHJXG
+Running as unit: run-p14894-i6585.service; invocation ID: 8ca107a1dd3b4c33957890ddfbf756d1
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 11.950s
+             CPU time consumed: 238ms
+                   Memory peak: 5.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:49:31,563202802+08:00 END release 14896 16
+2026-12-29T21:49:31,571116594+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=16 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:49:32,408389822+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002f660 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=16 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=16 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:34,156409903+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm3 16 1392 91->92 108 163 172 73 1 0 -
+PASS 1 rounds
+2026-12-29T21:49:34,193954338+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.tfqa2fqK
+Running as unit: run-p15929-i6711.service; invocation ID: bee3bd5bc2f44abaaa51fb13a6bde1d0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.860s
+             CPU time consumed: 232ms
+                   Memory peak: 6.2M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:49:40,396479138+08:00 END release 15931 17
+2026-12-29T21:49:40,403955832+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=17 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:49:41,240278722+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00032fa0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=17 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=17 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:42,552566078+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race3 17 1558 92->93 125 180 166 84 1 0 -
+PASS 1 rounds
+2026-12-29T21:49:42,625041097+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.Hm1LZgbl
+Running as unit: run-p16499-i6779.service; invocation ID: ffa5d50d999247a0b113da17e650672d
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.233s
+             CPU time consumed: 240ms
+                   Memory peak: 8.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:49:45,864192516+08:00 END restore
+2026-12-29T21:49:45,870497133+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=18 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:49:46,707426162+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00028680 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=18 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=18 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:50,309617378+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale3 18 1623 93->94 125 192 196 94 1 0 dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:49:50,368928524+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.hC1GLeIE
+Running as unit: run-p17194-i10679.service; invocation ID: ccab6e4cd1f0427798418faa8a2466b1
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.146s
+             CPU time consumed: 240ms
+                   Memory peak: 5.7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:49:53,470214585+08:00 END release 17196 19
+2026-12-29T21:49:53,477449311+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=19 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:49:54,312215464+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003f3c0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=19 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=19 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:49:55,838830617+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal4 19 1521 94->95 122 178 165 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:49:55,867055653+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.fl4RDUG8
+Running as unit: run-p17815-i7003.service; invocation ID: d3ca41360ac04b279288e9fe52119acf
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.960s
+             CPU time consumed: 231ms
+                   Memory peak: 6.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:49:58,904417618+08:00 END release 17817 20
+2026-12-29T21:49:58,911711407+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=20 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:49:59,744732498+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00034200 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=20 error=0 role_lost=0 usage=58 udc=configured
+state=idle owner=0 gen=20 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:01,106602014+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect4 20 1534 95->96 124 179 187 85 1 0 -
+PASS 1 rounds
+2026-12-29T21:50:01,149426019+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.qlr1YSrT
+Running as unit: run-p18403-i28966.service; invocation ID: f415268ded0c4d8488c89b6a303c7b47
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.021s
+             CPU time consumed: 251ms
+                   Memory peak: 7.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:50:04,233943949+08:00 END restore
+2026-12-29T21:50:04,239355124+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=21 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:50:05,076355976+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00027698 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=21 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=21 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:06,491495735+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind4 21 1497 96->97 117 173 162 81 1 0 -
+PASS 1 rounds
+2026-12-29T21:50:06,543778087+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.mRsmfNUQ
+Running as unit: run-p19039-i15814.service; invocation ID: 95597e66cf644fad9183f026c01a8d14
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 11.820s
+             CPU time consumed: 251ms
+                   Memory peak: 5.7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:50:17,560417915+08:00 END release 19041 22
+2026-12-29T21:50:17,567142795+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=22 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:50:18,403294945+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00037a60 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=22 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=22 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:23,216523761+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm4 22 1488 97->98 117 174 182 82 1 0 dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:50:23,288823884+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.g4nVpHzX
+Running as unit: run-p20117-i16021.service; invocation ID: 79c9fdaeba8d4df79f504690803cd3f9
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.843s
+             CPU time consumed: 250ms
+                   Memory peak: 6.4M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:50:27,175935451+08:00 END release 20119 23
+2026-12-29T21:50:27,182230641+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=23 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:50:28,017682839+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002de28 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=23 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=23 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:29,225841543+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race4 23 1535 98->99 121 181 166 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:50:29,251582316+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.yCGPvVIf
+Running as unit: run-p20731-i20759.service; invocation ID: afd10ba72b00490199fc0680303a0047
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.832s
+             CPU time consumed: 241ms
+                   Memory peak: 7.7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:50:32,308361903+08:00 END restore
+2026-12-29T21:50:32,315601505+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=24 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:50:33,151767482+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003e1a8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=24 error=0 role_lost=0 usage=14 udc=configured
+state=idle owner=0 gen=24 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:34,391278815+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale4 24 1452 99->100 121 179 145 87 1 0 dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:50:34,447823397+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.eW2VeHTV
+Running as unit: run-p21330-i11270.service; invocation ID: dd4872dd06994999821c23302ac3d3e1
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.070s
+             CPU time consumed: 236ms
+                   Memory peak: 6.4M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:50:37,716447759+08:00 END release 21332 25
+2026-12-29T21:50:37,723326301+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=25 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:50:38,555468992+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000328c0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=25 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=25 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:39,992517224+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal5 25 1554 100->101 124 181 170 88 1 0 -
+PASS 1 rounds
+2026-12-29T21:50:40,060984154+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.Z74a4iEt
+Running as unit: run-p22002-i3575.service; invocation ID: ae6040f7560f4b8c8086722ce99f99e5
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.805s
+             CPU time consumed: 242ms
+                   Memory peak: 7.2M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:50:43,120295110+08:00 END release 22004 26
+2026-12-29T21:50:43,128442625+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=26 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:50:43,960583962+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00026ff8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=26 error=0 role_lost=0 usage=57 udc=configured
+state=idle owner=0 gen=26 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:45,216838089+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect5 26 1523 101->102 124 178 184 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:50:45,292910891+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.Jqo1w81t
+Running as unit: run-p22582-i28107.service; invocation ID: 46fe9b86226a455bbc34334a909b4524
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.093s
+             CPU time consumed: 261ms
+                   Memory peak: 9M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:50:48,376270927+08:00 END restore
+2026-12-29T21:50:48,381947009+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=27 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:50:49,215236636+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00039168 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=27 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=27 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:50:50,658528792+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind5 27 1575 102->103 126 182 169 87 1 0 -
+PASS 1 rounds
+2026-12-29T21:50:50,694808579+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.pmscegYR
+Running as unit: run-p23289-i20140.service; invocation ID: 95ad08b947cb4acf976cde92ea491270
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 11.844s
+             CPU time consumed: 260ms
+                   Memory peak: 7.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:04,140391874+08:00 END release 23291 28
+2026-12-29T21:51:04,146686531+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=28 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:04,986229509+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002f810 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=28 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=28 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:06,210547874+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm5 28 1534 103->104 119 173 179 81 1 0 -
+PASS 1 rounds
+2026-12-29T21:51:06,244271553+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.Dy82UwKZ
+Running as unit: run-p24172-i8131.service; invocation ID: 7dcda0528abf4f5c8a3d1be3083b06c0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.744s
+             CPU time consumed: 254ms
+                   Memory peak: 6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:09,316467155+08:00 END release 24174 29
+2026-12-29T21:51:09,324053807+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=29 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:10,155967520+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00020490 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=29 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=29 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:11,366427853+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race5 29 1545 104->105 122 179 166 84 1 0 -
+PASS 1 rounds
+2026-12-29T21:51:11,434405398+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.N2w7XrM1
+Running as unit: run-p24842-i28494.service; invocation ID: ed414169c5a94acea7c44388414a74f4
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.007s
+             CPU time consumed: 243ms
+                   Memory peak: 6.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:14,504341295+08:00 END restore
+2026-12-29T21:51:14,510774559+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=30 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:15,342948302+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00031530 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=30 error=0 role_lost=0 usage=30 udc=configured
+state=idle owner=0 gen=30 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:16,778994354+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale5 30 1556 105->106 127 184 160 85 1 0 dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:51:16,841577833+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.RGfFvPUi
+Running as unit: run-p25458-i41058.service; invocation ID: cbe60a0f4eba4ca998b92c503fa05c01
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.876s
+             CPU time consumed: 251ms
+                   Memory peak: 6.2M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:19,915934937+08:00 END release 25460 31
+2026-12-29T21:51:19,921741843+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=31 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:20,755853566+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00025e60 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=31 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=31 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:22,036624656+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal6 31 1555 106->107 122 176 182 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:51:22,098395960+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.gjPnhcUf
+Running as unit: run-p26063-i37099.service; invocation ID: c40c1c579830418293028f5af52a32fa
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.984s
+             CPU time consumed: 260ms
+                   Memory peak: 9.2M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:25,248328731+08:00 END release 26065 32
+2026-12-29T21:51:25,254880016+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=32 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:26,088786998+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000193a8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=32 error=0 role_lost=0 usage=57 udc=configured
+state=idle owner=0 gen=32 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:27,430139741+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect6 32 1621 107->108 126 184 191 90 1 0 dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:51:27,494763153+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.GeQkE5Gf
+Running as unit: run-p26638-i41221.service; invocation ID: acd3c9078f8c48698953a892b3f08b98
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.947s
+             CPU time consumed: 258ms
+                   Memory peak: 8.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:30,644410676+08:00 END restore
+2026-12-29T21:51:30,650216332+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=33 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:31,483556853+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002d890 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=33 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=33 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:32,807490240+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind6 33 1647 108->109 129 187 193 91 1 0 -
+PASS 1 rounds
+2026-12-29T21:51:32,862699075+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.Sa7K1vLu
+Running as unit: run-p27282-i49343.service; invocation ID: a4e4eb7b7b35462cb988a1d55c76201b
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 13.990s
+             CPU time consumed: 287ms
+                   Memory peak: 8.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:46,172272901+08:00 END release 27284 34
+2026-12-29T21:51:46,178647407+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=34 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:47,019282727+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00020440 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=34 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=34 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:48,237043087+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm6 34 1576 109->110 122 180 186 85 1 0 dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:51:48,297202507+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.hXGrueE1
+Running as unit: run-p28277-i12260.service; invocation ID: 8bafef21f45442e6b46015ac00c263cb
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.161s
+             CPU time consumed: 280ms
+                   Memory peak: 6.8M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:51,484352626+08:00 END release 28279 35
+2026-12-29T21:51:51,490989323+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=35 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:52,326296817+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00033308 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=35 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=35 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:51:53,808387730+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race6 35 1636 110->111 130 189 188 86 1 0 -
+PASS 1 rounds
+2026-12-29T21:51:53,858054961+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.71FdQYDG
+Running as unit: run-p28905-i53387.service; invocation ID: 04bc22f25f40429c9b8b185d694b655b
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 6.016s
+             CPU time consumed: 277ms
+                   Memory peak: 7.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:51:59,040245749+08:00 END restore
+2026-12-29T21:51:59,046529264+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=36 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:51:59,878138222+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00029318 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=36 error=0 role_lost=0 usage=57 udc=configured
+state=idle owner=0 gen=36 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:01,245041435+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale6 36 1509 111->112 117 175 178 75 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:01,291796615+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.aIyDsivG
+Running as unit: run-p29561-i53480.service; invocation ID: b95c040f579c4e559cdec1c3c8667c06
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.286s
+             CPU time consumed: 278ms
+                   Memory peak: 6.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:04,524371983+08:00 END release 29563 37
+2026-12-29T21:52:04,530999409+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=37 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:05,571461061+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00022260 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=37 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=37 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:07,038555090+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal7 37 1624 112->114 128 183 191 91 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:07,103247887+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.yuEmezoo
+Running as unit: run-p30208-i49773.service; invocation ID: 4ebb9963bf0e494d8438c200f6e6b3b2
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.320s
+             CPU time consumed: 282ms
+                   Memory peak: 6.9M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:10,298532438+08:00 END release 30210 38
+2026-12-29T21:52:10,306410557+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=38 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:11,350501316+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003c710 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=38 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=38 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:13,450074076+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect7 38 1586 114->115 124 183 188 86 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:13,506433491+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.Lx8rM7jJ
+Running as unit: run-p30949-i53780.service; invocation ID: c60fd2052712448ca98305bfaa950310
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.954s
+             CPU time consumed: 271ms
+                   Memory peak: 8.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:17,644499832+08:00 END restore
+2026-12-29T21:52:17,650887255+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=39 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:18,481004372+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002bdf0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=39 error=0 role_lost=0 usage=58 udc=configured
+state=idle owner=0 gen=39 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:20,160022873+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind7 39 1611 115->117 125 180 188 87 1 0 dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:52:20,221389268+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.SvPNZZ7e
+Running as unit: run-p31565-i50071.service; invocation ID: 6380358de6354e6aa6239ec7dcd97a21
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 11.828s
+             CPU time consumed: 314ms
+                   Memory peak: 7.9M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:32,076363427+08:00 END release 31571 40
+2026-12-29T21:52:32,084009928+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=40 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:32,924864209+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002d898 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=40 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=40 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:34,037422793+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm7 40 1517 117->119 117 171 178 79 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:34,085562935+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.rnsxqlcE
+Running as unit: run-p32440-i46194.service; invocation ID: 3ee70bab3b154802859c04445fd20ba8
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.769s
+             CPU time consumed: 261ms
+                   Memory peak: 7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:37,108341241+08:00 END release 32442 41
+2026-12-29T21:52:37,114763665+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=41 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:37,948816924+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003c0d0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=41 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=41 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:39,161449590+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race7 41 1560 119->120 121 178 183 81 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:39,198028578+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.MLKopSy9
+Running as unit: run-p33108-i38374.service; invocation ID: 935be38e57024a4184c935e832cc7697
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.772s
+             CPU time consumed: 279ms
+                   Memory peak: 6.9M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:43,060347728+08:00 END restore
+2026-12-29T21:52:43,067691500+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=42 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:43,902185119+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00039108 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=42 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=42 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:45,325935980+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale7 42 1568 120->122 122 179 184 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:45,386579185+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.ZzMlx202
+Running as unit: run-p33720-i54194.service; invocation ID: 2aaa46d3c1094a80b6a0929219c02254
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.861s
+             CPU time consumed: 269ms
+                   Memory peak: 7.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:48,604079887+08:00 END release 33722 43
+2026-12-29T21:52:48,608964276+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=43 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:49,442226746+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002fa18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=43 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=43 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:50,633421111+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal8 43 1562 122->123 123 178 183 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:50,667083818+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.1wZHcNDj
+Running as unit: run-p34323-i54280.service; invocation ID: 29ae2a622639451dad15320914529b3e
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.375s
+             CPU time consumed: 267ms
+                   Memory peak: 6.7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:52:55,376475895+08:00 END release 34325 44
+2026-12-29T21:52:55,383389353+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=44 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:52:56,218204275+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00039838 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=44 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=44 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:52:57,376746220+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect8 44 1549 123->124 120 174 183 84 1 0 -
+PASS 1 rounds
+2026-12-29T21:52:57,428049073+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.SqyTRBLz
+Running as unit: run-p34940-i38644.service; invocation ID: 32597ccb8bba45a18bd1f86af9fabbe7
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.907s
+             CPU time consumed: 282ms
+                   Memory peak: 7.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:00,637989718+08:00 END restore
+2026-12-29T21:53:00,644926197+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=45 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:01,477887311+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002bb10 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=45 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=45 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:03,020210424+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind8 45 1525 124->125 116 174 181 80 1 0 -
+PASS 1 rounds
+2026-12-29T21:53:03,048716429+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.zZRwfSYc
+Running as unit: run-p35632-i46643.service; invocation ID: 4a0c36873cf445e0bb7f1463af4cc6c2
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12.099s
+             CPU time consumed: 311ms
+                   Memory peak: 7.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:15,304390579+08:00 END release 35634 46
+2026-12-29T21:53:15,311351225+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=46 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:16,144332808+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00030de0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=46 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=46 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:17,798985923+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm8 46 1501 125->126 115 169 177 78 1 0 -
+PASS 1 rounds
+2026-12-29T21:53:17,872499343+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.0UmBzNz8
+Running as unit: run-p36573-i50955.service; invocation ID: c7b450ed386e45079c270d0ece86b9b2
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.964s
+             CPU time consumed: 250ms
+                   Memory peak: 8.8M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:20,980400786+08:00 END release 36580 47
+2026-12-29T21:53:20,986966535+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=47 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:21,820941871+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000298f8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=47 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=47 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:23,160536989+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race8 47 1617 126->127 127 185 188 86 1 0 -
+PASS 1 rounds
+2026-12-29T21:53:23,190880486+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.8Zpp04SJ
+Running as unit: run-p37196-i46838.service; invocation ID: 886f1ee1660343e190a5fb7f060f9512
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.061s
+             CPU time consumed: 284ms
+                   Memory peak: 8.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:26,320358591+08:00 END restore
+2026-12-29T21:53:26,327364706+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=48 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:27,164395936+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003d0b8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=48 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=48 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:28,582787961+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale8 48 1548 127->2 121 176 180 80 1 0 -
+PASS 1 rounds
+2026-12-29T21:53:28,623337765+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.yTw6FaJS
+Running as unit: run-p37773-i35148.service; invocation ID: 0c9dc4b341114fb49c5841c7ca45eb6e
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.012s
+             CPU time consumed: 284ms
+                   Memory peak: 7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:31,799855612+08:00 END release 37775 49
+2026-12-29T21:53:31,805269690+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=49 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:32,638198877+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00032938 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=49 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=49 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:33,997351524+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal9 49 1491 2->4 115 171 177 77 1 0 -
+PASS 1 rounds
+2026-12-29T21:53:34,042652471+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.AbpfzSXV
+Running as unit: run-p38391-i39209.service; invocation ID: 4223168d47914f04920901a17b9f8011
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.198s
+             CPU time consumed: 271ms
+                   Memory peak: 5.9M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:38,299957219+08:00 END release 38393 50
+2026-12-29T21:53:38,306099164+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=50 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:39,351515179+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0003b788 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=50 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=50 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:40,565913862+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect9 50 1513 4->10 117 173 179 79 1 0 -
+PASS 1 rounds
+2026-12-29T21:53:40,601977992+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.9Buh6Cnf
+Running as unit: run-p39060-i35300.service; invocation ID: dd6411a73dab41708b5f525c44cc1a21
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.836s
+             CPU time consumed: 279ms
+                   Memory peak: 10M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:43,720537919+08:00 END restore
+2026-12-29T21:53:43,726826844+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=51 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:44,560830201+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002ce00 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=51 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=51 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:53:45,749508920+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind9 51 1635 10->11 129 184 189 88 1 0 -
+PASS 1 rounds
+2026-12-29T21:53:45,786094836+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.BXzm6TIU
+Running as unit: run-p39692-i55380.service; invocation ID: b087ccd0df434e40a7272e3255f93024
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 13.640s
+             CPU time consumed: 290ms
+                   Memory peak: 6.3M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:53:58,664406503+08:00 END release 39694 52
+2026-12-29T21:53:58,671482114+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=52 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:53:59,511618630+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00036778 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=52 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=52 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:00,690345107+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm9 52 1500 11->13 114 169 178 79 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:00,761544946+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.4H0avTEF
+Running as unit: run-p40613-i39629.service; invocation ID: 03d4b431d0b742eca984849e9ca16868
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.131s
+             CPU time consumed: 254ms
+                   Memory peak: 6.7M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:03,892094097+08:00 END release 40615 53
+2026-12-29T21:54:03,897960691+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=53 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:04,732312697+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000280c8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=53 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=53 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:06,241776778+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race9 53 1566 13->14 122 179 182 81 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:06,318024610+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.ehaVVbwI
+Running as unit: run-p41232-i43629.service; invocation ID: bc9f55e13bd942f5bb1e23da81ec113e
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.398s
+             CPU time consumed: 277ms
+                   Memory peak: 6.8M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:11,052346331+08:00 END restore
+2026-12-29T21:54:11,058884335+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=54 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:11,893357123+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00037f18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=54 error=0 role_lost=0 usage=57 udc=configured
+state=idle owner=0 gen=54 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:13,034327152+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale9 54 1616 14->16 126 184 190 87 1 0 dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback,dwc3_ep_queue,dwc3_gadget_giveback
+PASS 1 rounds
+2026-12-29T21:54:13,073557520+08:00 mode=normal boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.4WHx8WbB
+Running as unit: run-p41923-i43790.service; invocation ID: e96fa50a9c714f86965a19c6ac8e83c6
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.816s
+             CPU time consumed: 258ms
+                   Memory peak: 7.1M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:16,155988419+08:00 END release 41929 55
+2026-12-29T21:54:16,162163036+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=55 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:16,995639204+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00027aa8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=55 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=55 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:18,184650861+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+normal10 55 1639 16->17 130 188 193 91 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:18,244310164+08:00 mode=connect boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.oWCQ5ghc
+Running as unit: run-p42535-i55740.service; invocation ID: 7a10cac2d3194e8b929623733aefa9c4
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.671s
+             CPU time consumed: 273ms
+                   Memory peak: 9.5M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:22,272482321+08:00 END release 42537 56
+2026-12-29T21:54:22,279255951+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=56 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:23,116014480+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000274a8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=56 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=56 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:24,315492133+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+connect10 56 1564 17->18 122 179 184 84 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:24,360100449+08:00 mode=rebind boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.iHoQTdHM
+Running as unit: run-p43124-i40068.service; invocation ID: 15932535664b434483f01bccc0b9f2b4
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.020s
+             CPU time consumed: 273ms
+                   Memory peak: 7.2M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:27,508641262+08:00 END restore
+2026-12-29T21:54:27,514841295+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=57 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:28,346352766+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00039080 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=57 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=57 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:29,768963284+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+rebind10 57 1561 18->19 121 177 182 82 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:29,828001216+08:00 mode=pm boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.60RD3dbd
+Running as unit: run-p43769-i36176.service; invocation ID: 1ebb5e193ec2412cbbaf75f4a05b19e5
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 12.480s
+             CPU time consumed: 270ms
+                   Memory peak: 5.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:41,444187633+08:00 END release 43771 58
+2026-12-29T21:54:41,450705897+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=58 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:42,282974402+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00032ca8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=58 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=58 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:43,708493190+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+pm10 58 1472 19->20 112 168 174 74 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:43,750555317+08:00 mode=race boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.Lwmd3LIm
+Running as unit: run-p44712-i52241.service; invocation ID: 45ce15e1b16442c2ae88168f9bd3c4a0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 4.065s
+             CPU time consumed: 277ms
+                   Memory peak: 6.9M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:46,867730127+08:00 END release 44714 59
+2026-12-29T21:54:46,873391720+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=59 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:47,706768929+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00027880 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=59 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=59 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:49,118187096+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+race10 59 1526 20->21 117 172 178 79 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:49,161806503+08:00 mode=stale boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7 lock=1 port=1-7
+target=/tmp/h2b.QJf2PryC
+Running as unit: run-p45321-i56110.service; invocation ID: 81297e826c0c48d793f6bfb554924eee
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.508s
+             CPU time consumed: 276ms
+                   Memory peak: 8.6M (swap: 0B)
+8c2eea906c33a2d0766f344dbe01679f04c3be1e48ca9afeb3b94a00248d3d3a
+2026-12-29T21:54:54,032365103+08:00 END restore
+2026-12-29T21:54:54,038693811+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=60 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T21:54:54,871889064+08:00 SNAP final DCTL=0x80f00000 DSTS=0x000377d8 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=60 error=0 role_lost=0 usage=56 udc=configured
+state=idle owner=0 gen=60 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T21:54:56,078028190+08:00 NCM SSH same boot=6532ec3b-88eb-4420-9e0b-3bc8089b30c7
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+stale10 60 1549 21->22 119 175 183 83 1 0 -
+PASS 1 rounds
+2026-12-29T21:54:56,115312234+08:00 restore experiment_rc=0
+normal reboot SSH rc=0
+NCM SSH boot=8e9150d3-4bd9-4aaa-93e0-ce6e508eb046 after 36 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_id=8e9150d3-4bd9-4aaa-93e0-ce6e508eb046
+uptime=14.47 90.46
+Active slot: _b
+androidboot.slot_suffix=_b
+pstore=0
+battery=90
+port0 partner=1 data=host [device] power=source [sink]
+port1 partner=0 data=host [device] power=source [sink]
+switch=a600000.usb-port0-role-switch waiting_for_supplier=0 role=absent
+switch=a600000.usb-port1-role-switch waiting_for_supplier=0 role=absent
+udc=a600000.usb state=configured speed=high-speed function=g1
+g1=a600000.usb
+ gpio29  : out low  func0 2mA pull down
+symbol=usb_role_switch_at_endpoint
+symbol=fsa4480_probe
+loaded_modules=49
+/sys/bus/platform/devices/a600000.usb/power/control:on
+/sys/bus/platform/devices/a600000.usb/power/runtime_status:active
+/sys/bus/platform/devices/a600000.usb/power/autosuspend_delay_ms:5000
+PASS restored
+2026-12-29T21:55:33+08:00
+PASS restored production _b experiment_rc=0

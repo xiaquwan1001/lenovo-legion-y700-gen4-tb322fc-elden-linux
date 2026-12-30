@@ -1,0 +1,34 @@
+bash -n, shellcheck OK (host only)
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+observe 0 2 29 continuous
+normal1 1 1499 29->30 119 173 163 82 1 -108 dwc3_gadget_giveback
+high1 2 1493 30->31 116 172 162 81 1 0 -
+PASS 3 rounds
+pulse1 pulse a912cbd1-7462-4b9a-93f1-9f5adab10d04 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 1
+FAIL: [Errno 2] No such file or directory: 'reports/artifacts/dwc3-v19-h2-c1-20261229/run-pulse10/restored.txt'
+expected refusal: no automated restore in original run
+test_manual_return_not_automatic (__main__.Replay.test_manual_return_not_automatic) ... ok
+test_real_fault_remains_incomplete (__main__.Replay.test_real_fault_remains_incomplete) ... ok
+test_synthetic_bad_restore (__main__.Replay.test_synthetic_bad_restore) ... ok
+test_synthetic_bad_trace (__main__.Replay.test_synthetic_bad_trace) ... ok
+test_synthetic_observe_disappeared (__main__.Replay.test_synthetic_observe_disappeared) ... ok
+test_synthetic_series_and_no_mixed_boot (__main__.Replay.test_synthetic_series_and_no_mixed_boot) ... ok
+test_synthetic_timeout_short (__main__.Replay.test_synthetic_timeout_short) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.076s
+
+OK
+PASS 60 rounds
+aca31eca3eccf59c61d777cd986423175125a01f2185766a61767accb755a3ab  reports/artifacts/dwc3-v19-h2-c1-20261229/run-pulse10/window.txt
+fc5358a623745a60b6a94d7d1299dee5cfc398c9d538a1afc4ec8cc46c752dbd  reports/artifacts/dwc3-v19-h2-c1-20261229/run-pulse10/pulse1/device/trace.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  reports/artifacts/dwc3-v19-h2-c1-20261229/run-pulse10/pulse1/device/armed.txt
+dcc77c3b7db02d979c79ddc41a750ede00f6137759f8b85608e0de63424630ab  scripts/hs-mux-h2-c1-check.py
+fb4f356658aef9423ccc022f67b9039139ab20bde51336568948ff86bc285f46  scripts/hs-mux-h2-c1-series.py
+62d75f744be6bf7487dedc4be3a9ed961c4a08c238f81153ea22aeb744db7fc6  scripts/hs-mux-h2-c1-test.py
+9654f3472f5a3feb469d8cc4e8ef8fad8bc63abe7513b6dd7579c7a6cd962d8e  scripts/hs-mux-h2-lab.sh
+99922ae8b228fb184e532cc77fd950ea6d2a5ee00869f426943cfb70b90751dc  scripts/hs-mux-h2-lab-check.py
+21d50f33a63ee2f5fe1fbdb5722001d7285d71d82ffce5a1508cd3fcd9303b7b  scripts/hs-mux-h2-held.py
+e949bdf6881bac98104f7d8decac7682df40df8636caa4114a189d920b166e9d  scripts/hs-mux-h2-stress.c
+d1dada9a1bf58be928583ff6cadfeea92e646c240ee5ee455407a733e9bc67d9  scripts/hs-mux-h2-dd-interface.c

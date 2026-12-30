@@ -1,0 +1,4 @@
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb  kernel/usb/scripts/hs-mux-h2-lab-device.sh
+5f4e24bd7a888a397132dac1f818ab7e3d9ef74dae0674f46adc4ac8010dabca  kernel/usb/scripts/hs-mux-h2-shutdown-trace.sh
+d9c56fce1c50746886c40e5f9194136e560d526e485e44abc83bdca857810aa3  kernel/usb/scripts/hs-mux-h2-shutdown-trace.c
+1d138017eeec6cbfc49c149a7408b85dc203bf65d6c30836e2f509f4e05bb6a2  kernel/usb/scripts/hs-mux-h2-qemu.py

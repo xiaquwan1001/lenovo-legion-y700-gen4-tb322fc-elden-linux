@@ -1,0 +1,18 @@
+2026-12-29T20:31:59,144837912+08:00 mode=normal boot=eac917af-edf8-456e-bfaa-bca6fdc766e8 lock=1 port=1-7
+target=/tmp/h2b.cGuzF4zP
+Running as unit: run-p3459-i12808.service; invocation ID: 239bd5252ef84fd6b0081d741b683065
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 3.848s
+             CPU time consumed: 169ms
+                   Memory peak: 5.9M (swap: 0B)
+71be111029fe68f4aa39232888751ab557fb65a184c57a12cb85b5f85174a85d
+2026-12-29T20:30:51,294487498+08:00 END release 3461 1
+2026-12-29T20:30:51,301059660+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-29T20:30:52,133310868+08:00 SNAP final DCTL=0x80f00000 DSTS=0x00030b18 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=1 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=1 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-29T20:32:05,567684488+08:00 NCM SSH same boot=eac917af-edf8-456e-bfaa-bca6fdc766e8
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+/home/xuqianhui/y700-elden/device/out/dwc3-h2-held-b-1229/window1/normal1: FAIL: kernel fault
