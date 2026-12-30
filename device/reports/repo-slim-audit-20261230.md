@@ -128,3 +128,12 @@
 - D 档 `*/archive/`（26.61MB）是否移出工作树。
 - F 档 `.git` gc（≈1GB 松散不可达对象）。
 - `kernel/cache`（21G）与 `device/backup`（14G）保留策略、仓根 `reports/`（368K）去留。
+
+## 10. 第二批执行记录（2026-12-30，用户已允许）
+
+- **B 档旧 artifacts：已执行**。按引用重分类：删除 **216 个目录 / 1,033 文件 / 55.97MB**（仅被 `archive/` 文档引用或全仓零引用）；保留 **142 个目录 / 52.41MB**（被当前 docs/pitfalls/scripts 引用）。提交 `71323978b9`。
+- **C 档重复件：未执行**。复核发现多数「重复」是同一 run 的逐帧截图（`pre-1/pre-2/pre-3.png`）或逐版本补丁快照（`kernel-history/<ver>/0001-*.patch`），按 glob/版本目录被消费，删副本会破坏证据集完整性；仅 10.66MB 收益，不值得。清单 `candidates-duplicates.tsv` 保留供人工挑拣。
+- **D 档 `*/archive/`：未执行**。全仓 1,708 个文本文件引用 `archive/` 路径（文档/台账/脚本），移出工作树会造成大量悬空引用；26.61MB 保留。
+- **E 档杂项：未执行**。3 个 `.bak/.orig` 文件均被引用（已还原）；91 个 0 字节文件多为 fixture/占位（如 `empty.kv.txt`、`trace-empty.txt`、`.gitkeep`）；273 个 manifest（0.61MB）为可复现指纹；均不建议删。
+- **F 档 `.git` gc：已执行**。`git reflog expire --expire=now --all && git gc --prune=now`：`.git` **2.8G → 1.6G**（松散对象 6,283→0；pack 对象 834,474→611,207；不可达历史已丢弃）。
+- **device/out root 属主残留**：按用户指示暂留忽略（`denial-rootfs` 141M + 2 个 phoc 目录 8M，均 <1G）。
