@@ -1,0 +1,28 @@
+{
+  "case": "poweroff",
+  "challenge": "99d6902e-6671-4284-9b4d-f3170c01d407",
+  "image": "2bfa6a63203cbcef6270100ea48c2d80b3c03185cdb57a4bbe5989a62d433525",
+  "module": "8d2414bd668efc8a2fd462b9bbd2e2cffc3dfad413f0cc49205b30c4f207a563",
+  "initrd": "ed32f6d2ca82954e1e562452f3db92a741f04c9ee90fb8e9fff148119a82e8e0",
+  "limit": 45,
+  "shutdown": [
+    "guest-shutdown"
+  ],
+  "qmp": [
+    {
+      "guest": true,
+      "reason": "guest-shutdown"
+    }
+  ],
+  "line_ns": null,
+  "start_ns": 56599664481616,
+  "boot": "9f960417-f19a-4513-a0e0-48917b5198d2",
+  "fdt": "e3772bd4a4f5fa3091b6006c6e9ccb37c66142d4c6d7af3b6c2ff05b46f2b458",
+  "arm_ns": 56604239623065,
+  "arm_end": 305,
+  "go_ns": 56604239629032,
+  "rc": 0,
+  "stop_ns": 56604275298041,
+  "serial_sha256": "5c84f9834ebce5e2e8994e007dcb1810a8a43a49cc5d22b83b1b45a8db05b462",
+  "line": null
+}

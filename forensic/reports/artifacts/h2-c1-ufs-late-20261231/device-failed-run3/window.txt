@@ -1,0 +1,47 @@
+PASS local bundle hashes
+boot image=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/boot-h2-ufs1.img sha256=42f0bc4ab3ff40a19af8a48258258d2e4286c65ab6c2c4aaf47f3818cb378424
+2026-12-31T21:07:04+08:00
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+OOB host=eno1 target=wlan0 boot=120303c0-a862-42a5-9064-cbadefb48b9f NCM=cdc_ncm port=1-1
+PASS pre
+BACKUP pstoredump bytes=125829120 blocks=120 sha256=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
+[deploy-modules] from= uts=7.4.0-rc7-h2-c1-ufs1+ target=root@192.168.7.1
+[deploy-modules] bundle=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/modules-h2-ufs1.tar.gz uts=7.4.0-rc7-h2-c1-ufs1+ ko=1513
+backup=/var/tmp/modules-backup-7.4.0-rc7-h2-c1-ufs1+-20261231T130036Z.tar.gz
+[deploy-modules] WARN 设备在跑 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，部署的是 7.4.0-rc7-h2-c1-ufs1+（DEPLOY_ANY_UTS=1 放行）
+[deploy-modules] vermagic=7.4.0-rc7-h2-c1-ufs1+ SMP preempt mod_unload aarch64
+[deploy-modules] installed (atomic swap)
+[deploy-modules] verify: local=1513 device=1513 sample_sha_ok=1
+[deploy-modules] DONE uts=7.4.0-rc7-h2-c1-ufs1+
+PASS variant modules 1516/1516
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（39s）
+[to-fastboot] fastboot ok
+[fb-guard] OK active=b（fastboot boot 安全）
+Sending 'boot.img' (85404 KB)                      OKAY [  1.943s]
+Booting                                            OKAY [ 10.106s]
+Finished. Total time: 12.095s
+NCM SSH boot=d5de38e1-4d0e-4c40-8117-6ea78c66c60c after 31 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-h2-c1-ufs1+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+OOB host=eno1 target=wlan0 boot=d5de38e1-4d0e-4c40-8117-6ea78c66c60c NCM=cdc_ncm port=1-1
+Created symlink '/run/systemd/system/gpu-devfreq-tune.service' → '/dev/null'.
+devfreq_state=masked-runtime devfreq_proc=0
+PASS ram
+h2_blk_late            16384  0
+PASS ARM boot=d5de38e1-4d0e-4c40-8117-6ea78c66c60c next_seq=3180
+OOB host=eno1 target=wlan0 boot=d5de38e1-4d0e-4c40-8117-6ea78c66c60c NCM=cdc_ncm port=1-1
+normal reboot SSH rc=0
+NCM SSH boot=4b1c8c0e-5e16-489d-972d-b4005b416d77 after 48 s
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+PASS restored
+Device "wlan0" does not exist.

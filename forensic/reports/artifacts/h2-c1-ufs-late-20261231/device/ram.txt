@@ -1,0 +1,2 @@
+devfreq_state=masked-runtime devfreq_proc=0
+PASS ram

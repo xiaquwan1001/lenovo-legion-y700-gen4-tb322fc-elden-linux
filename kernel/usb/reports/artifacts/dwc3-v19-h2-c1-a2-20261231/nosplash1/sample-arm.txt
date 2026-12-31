@@ -1,0 +1,16 @@
+boot=fb58b77a-b667-4f88-83d6-ab4546606873 uts=7.4.0-rc7-h2-c1-1229+ sampler=0357203c22b2ce4cb4509a311cacade0ca65bd327ef713fb21997734da4efac9
+consoles=ttyGS0 tty0
+tty0                 -WU (EC  p  )    4:7
+ttyGS0               -W- (E   p  )  507:0
+[<0>] do_epoll_wait+0x5c0/0x810
+Conflicts=
+Before=
+After=system.slice
+ActiveState=active
+DefaultDependencies=no
+RuntimeMaxUSec=2min 40s
+MainPID=5818
+StandardOutput=null
+StandardError=null
+pid1_stacks=38
+PASS sampler armed

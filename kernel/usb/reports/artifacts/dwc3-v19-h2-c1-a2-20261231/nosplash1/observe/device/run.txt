@@ -1,0 +1,11 @@
+mode=observe boot=fb58b77a-b667-4f88-83d6-ab4546606873 group=h2b_h5IDnXyg
+7.4.0-rc7-h2-c1-1229+
+ debug_locks:                             1
+ttyGS0               -W- (E   p  )  507:0
+CONFIG_USB_DWC3_H2_LAB=y
+ gpio29  : out low  func0 2mA pull down
+state=idle owner=0 gen=0 error=0 role_lost=0
+2026-12-31T21:40:04,638342407+08:00 SNAP before DCTL=0x80f00000 DSTS=0x00035a08 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=0 error=0 role_lost=0 usage=44 udc=configured
+2026-12-31T21:40:04,639433820+08:00 observe
+state=idle owner=0 gen=0 error=0 role_lost=0
+exit=0

@@ -1,0 +1,96 @@
+From: H2-C1 A2 experiment <h2-c1@elden.local>
+Subject: [EXPERIMENT ONLY] H2-C1 UFS-defer late block witness hooks
+
+Disposable C1 variant for the 2026-12-31 route-2 QEMU/device normal-reboot
+control.  Adds h2_defer_ufs_shutdown to defer the ufs_device_wlun shutdown
+(and QEMU virtio bus shutdown as the storage stand-in) and h2_late_commit
+called after kmsg_dump(KMSG_DUMP_SHUTDOWN) in kernel_restart().  Not for
+upstream or production deployment.
+
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d..108d92c51 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -4874,6 +4874,8 @@ int device_change_owner(struct device *dev, kuid_t kuid, kgid_t kgid)
+ /**
+  * device_shutdown - call ->shutdown() on each device to shutdown.
+  */
++extern bool h2_defer_ufs_shutdown;
++
+ void device_shutdown(void)
+ {
+ 	struct device *dev, *parent;
+@@ -4912,23 +4914,30 @@ void device_shutdown(void)
+ 			device_lock(parent);
+ 		device_lock(dev);
+ 
+-		/* Don't allow any more runtime suspends */
+-		pm_runtime_get_noresume(dev);
+-		pm_runtime_barrier(dev);
+-
+-		if (dev->class && dev->class->shutdown_pre) {
+-			if (initcall_debug)
+-				dev_info(dev, "shutdown_pre\n");
+-			dev->class->shutdown_pre(dev);
+-		}
+-		if (dev->bus && dev->bus->shutdown) {
+-			if (initcall_debug)
+-				dev_info(dev, "shutdown\n");
+-			dev->bus->shutdown(dev);
+-		} else if (dev->driver && dev->driver->shutdown) {
+-			if (initcall_debug)
+-				dev_info(dev, "shutdown\n");
+-			dev->driver->shutdown(dev);
++		/* H2-C1 experimental variant: keep the UFS/block transport alive
++		 * across the late log commit by deferring its shutdown callback.
++		 * QEMU uses virtio-blk as the storage stand-in. */
++		if (!(h2_defer_ufs_shutdown &&
++		      ((dev->driver && !strcmp(dev->driver->name, "ufs_device_wlun")) ||
++		       (dev->bus && !strcmp(dev->bus->name, "virtio"))))) {
++			/* Don't allow any more runtime suspends */
++			pm_runtime_get_noresume(dev);
++			pm_runtime_barrier(dev);
++
++			if (dev->class && dev->class->shutdown_pre) {
++				if (initcall_debug)
++					dev_info(dev, "shutdown_pre\n");
++				dev->class->shutdown_pre(dev);
++			}
++			if (dev->bus && dev->bus->shutdown) {
++				if (initcall_debug)
++					dev_info(dev, "shutdown\n");
++				dev->bus->shutdown(dev);
++			} else if (dev->driver && dev->driver->shutdown) {
++				if (initcall_debug)
++					dev_info(dev, "shutdown\n");
++				dev->driver->shutdown(dev);
++			}
+ 		}
+ 
+ 		device_unlock(dev);
+diff --git a/kernel/reboot.c b/kernel/reboot.c
+index 9a84401ad..ff9d3f4cf 100644
+--- a/kernel/reboot.c
++++ b/kernel/reboot.c
+@@ -83,6 +83,12 @@ void __weak (*pm_power_off)(void);
+  */
+ static BLOCKING_NOTIFIER_HEAD(reboot_notifier_list);
+ 
++/* H2-C1 experimental variant late block witness hooks. */
++void (*h2_late_commit)(void);
++EXPORT_SYMBOL_GPL(h2_late_commit);
++bool h2_defer_ufs_shutdown;
++EXPORT_SYMBOL_GPL(h2_defer_ufs_shutdown);
++
+ /**
+  *	emergency_restart - reboot the system
+  *
+@@ -305,6 +311,8 @@ void kernel_restart(char *cmd)
+ 	else
+ 		pr_emerg("Restarting system with command '%s'\n", cmd);
+ 	kmsg_dump(KMSG_DUMP_SHUTDOWN);
++	if (h2_late_commit)
++		h2_late_commit();
+ 	machine_restart(cmd);
+ }
+ EXPORT_SYMBOL_GPL(kernel_restart);

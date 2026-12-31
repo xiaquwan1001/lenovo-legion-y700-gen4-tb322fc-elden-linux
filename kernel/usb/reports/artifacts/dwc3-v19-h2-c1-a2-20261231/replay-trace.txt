@@ -1,0 +1,2 @@
+pulse1 pulse fb58b77a-b667-4f88-83d6-ab4546606873 trace_only=True 1 6 1 -116
+PASS c1 trace only; recovery NOT checked 1

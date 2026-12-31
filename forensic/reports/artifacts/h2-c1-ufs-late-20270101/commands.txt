@@ -1,0 +1,8 @@
+python3 -B forensic/scripts/h2-ufs-late-qemu.py device/out/h2-ufs-late/k/arch/arm64/boot/Image device/out/h2-ufs-late/bundle/h2_blk_late.ko <temporary-output> restart restart command poweroff no-time
+QFC_TMPDIR=<temporary-parent> BOOT_WAIT=120 bash device/scripts/qemu-full-chain-smoke.sh device/out/h2-ufs-late/k/arch/arm64/boot/Image device/out/initramfs-slim.cpio.gz
+bash -n kernel/usb/scripts/hs-mux-h2-ufs-late.sh
+shellcheck -e SC1091 kernel/usb/scripts/hs-mux-h2-ufs-late.sh
+python3 -B kernel/usb/scripts/h2-ufs-late-verify-test.py
+python3 -B kernel/usb/scripts/hs-mux-h2-a4-preflight-test.py
+python3 -B kernel/usb/scripts/hs-mux-h2-ufs-late-test.py
+python3 -B kernel/usb/scripts/hs-mux-h2-a4-preflight.py

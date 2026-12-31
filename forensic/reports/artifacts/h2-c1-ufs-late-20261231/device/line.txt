@@ -1,0 +1,2 @@
+PASS LINE boot=b018e2f9-1918-4684-9de1-923e0669e8ff floor=3725 seq=3725 end=3726 scan_ns=6094 len=52
+line=<0>[   58.368093][    T1] reboot: Restarting system

@@ -1,0 +1,28 @@
+{
+  "case": "no-time",
+  "challenge": "fab84a69-22d9-4f2a-9bbb-0be155ecea8c",
+  "image": "2bfa6a63203cbcef6270100ea48c2d80b3c03185cdb57a4bbe5989a62d433525",
+  "module": "8d2414bd668efc8a2fd462b9bbd2e2cffc3dfad413f0cc49205b30c4f207a563",
+  "initrd": "ed32f6d2ca82954e1e562452f3db92a741f04c9ee90fb8e9fff148119a82e8e0",
+  "limit": 45,
+  "shutdown": [
+    "guest-reset"
+  ],
+  "qmp": [
+    {
+      "guest": true,
+      "reason": "guest-reset"
+    }
+  ],
+  "line_ns": null,
+  "start_ns": 56604320589517,
+  "boot": "49b74884-1c5e-4338-a415-7f311f2be0cf",
+  "fdt": "1e17810467612e3c77c669b11957580e40192a9f2b990edd89049cd11bd0d96d",
+  "arm_ns": 56608860321931,
+  "arm_end": 305,
+  "go_ns": 56608860327938,
+  "rc": 0,
+  "stop_ns": 56608895968013,
+  "serial_sha256": "670da19f08d8551e560fd7add9e4011d2325e7085025a1035b5d694d10d7551c",
+  "line": null
+}

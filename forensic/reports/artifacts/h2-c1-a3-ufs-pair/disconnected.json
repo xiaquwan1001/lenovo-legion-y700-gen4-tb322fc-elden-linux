@@ -1,0 +1,66 @@
+{
+  "case": "disconnected",
+  "challenge": "93efaf0e-b22c-4cee-9593-84c06327a17e",
+  "guest": "0e38cae29644ce383c92199edcc11385736fb5a65391079f9f16add0bc7ebb92",
+  "image": "2bfa6a63203cbcef6270100ea48c2d80b3c03185cdb57a4bbe5989a62d433525",
+  "limit": 144,
+  "cutoff": true,
+  "qmp": [],
+  "start_ns": 58006062174702,
+  "boot": "373e23de-d8db-4414-9d6b-52c0fbe7732f",
+  "fdt": "9ce37f4e5df4bd2961573833d7f489b78841fde28451443477c3666f3699a0b0",
+  "arm_end": 318,
+  "arm_ns": 58011657422401,
+  "ack_ns": 58011657531982,
+  "rc": -9,
+  "stop_ns": 58150112048201,
+  "sha256": {
+    "pl011.log": "894a062a05cb652137f0af532321cd51dc9daaa43d082e8bf6ce68ce91f2f0d0",
+    "hvc0.log": "9b6d2f68d6d116056cdf227dd53e1b235c9326e2d4cfe9d2f37fa3cb5b151ef6",
+    "blk.raw": "0e048674bb66a9dc79d377562832a4dc714ec84d038e3f8c5f12bf906089227b"
+  },
+  "pl011": [
+    "<30>[    3.147311][    T1] systemd[1]: systemd 263-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)\n",
+    "H2-ARM 373e23de-d8db-4414-9d6b-52c0fbe7732f 8d2414bd668efc8a2fd462b9bbd2e2cffc3dfad413f0cc49205b30c4f207a563 9ce37f4e5df4bd2961573833d7f489b78841fde28451443477c3666f3699a0b0 console=ttyAMA0,115200 console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 a1_guest h2challenge=93efaf0e-b22c-4cee-9593-84c06327a17e\n",
+    "H2-GO 373e23de-d8db-4414-9d6b-52c0fbe7732f\n",
+    "<30>[    4.500770][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...\n",
+    "<30>[    6.616649][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.\n",
+    "<28>[   94.628720][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.\n"
+  ],
+  "hvc0": {
+    "header": [
+      "A1 consoles=ttyAMA0 ttyGS0 tty0",
+      "A1 udc_count=0",
+      "tty0                 -WU (EC  p  )    4:1",
+      "ttyGS0               -W- (E   p  )  507:0",
+      "ttyAMA0              -W- (E  Np a)  204:64",
+      "Before=systemd-reboot.service",
+      "TimeoutStartUSec=1min 30s",
+      "TimeoutStopUSec=15s",
+      "boot=373e23de-d8db-4414-9d6b-52c0fbe7732f clock=MONOTONIC_us format=1"
+    ],
+    "first_pid1": "4485847 4487174 1 0 systemd R 0 running - - ?",
+    "last_pid1": "142122104 142123875 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync",
+    "gs": {
+      "first": "5517684 5521812 123 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync",
+      "last": "142124703 142129378 123 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync",
+      "unique": 181,
+      "span_us": [
+        5517684,
+        142124703
+      ]
+    },
+    "pid1": {
+      "first": "96793514 96795582 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync",
+      "last": "142122104 142123875 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync",
+      "unique": 89,
+      "span_us": [
+        96793514,
+        142122104
+      ]
+    }
+  },
+  "arm": "01010000373e23ded8db44149d6b52c0fbe7732f93efaf0eb22c4cee959384c06327a17e3e010000000000003e010000000000003e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e52b43300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "final": "01010000373e23ded8db44149d6b52c0fbe7732f93efaf0eb22c4cee959384c06327a17e3e010000000000003e010000000000003e010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e52b43300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "result": "ARM unchanged"
+}

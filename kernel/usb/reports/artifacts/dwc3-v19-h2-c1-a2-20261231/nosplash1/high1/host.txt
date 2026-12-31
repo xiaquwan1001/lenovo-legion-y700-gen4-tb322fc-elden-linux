@@ -1,0 +1,19 @@
+2026-12-31T21:41:31,261615792+08:00 mode=high boot=fb58b77a-b667-4f88-83d6-ab4546606873 lock=1 port=1-1
+target=/tmp/h2b.2leuHj9W
+Running as unit: run-p4558-i741.service; invocation ID: 3316534553eb484bab8088a3260554b0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 5.014s
+             CPU time consumed: 438ms
+                   Memory peak: 6.5M (swap: 0B)
+448e1ba3c3b4a71f8a9b018fd9f1401c14c0ac7ca7520c5b7773e2ef5c51aaeb
+2026-12-31T21:40:21,618276853+08:00 END release 4560 2
+2026-12-31T21:40:21,633412473+08:00 SNAP restart DCTL=0x80f00000 DSTS=0x00960004 DEVTEN=0x00000e57 DALEPENA=0x00000003 COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=1 udc=not attached
+2026-12-31T21:40:22,403523748+08:00 SNAP final DCTL=0x80f00000 DSTS=0x0002b2e0 DEVTEN=0x00000e57 DALEPENA=0x00002aff COUNT=0x00000000 RS=1 HLT=0 state=idle owner=0 gen=2 error=0 role_lost=0 usage=38 udc=configured
+state=idle owner=0 gen=2 error=0 role_lost=0
+rollback disarmed
+exit=0
+2026-12-31T21:41:37,922214886+08:00 NCM SSH same boot=fb58b77a-b667-4f88-83d6-ab4546606873
+round gen events host_devnum irq dwc_events trb_prep trb_done ep3in_EINVAL status same_req_prior
+high1 2 1676 51->52 137 194 179 95 1 0 -
+PASS 1 rounds

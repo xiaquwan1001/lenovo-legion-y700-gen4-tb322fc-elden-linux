@@ -1,0 +1,1 @@
+PASS C1 boot cmdline ignore-serial sha256=2559695e1001d663e6af7421a14bf35fc772b8c84d404f5e7e1ef68a8d44e10a

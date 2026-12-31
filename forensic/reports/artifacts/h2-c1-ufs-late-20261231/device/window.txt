@@ -1,0 +1,720 @@
++ window_writer=1895539
++ BOOT=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/boot-h2-ufs1.img
++ MODULE=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/h2_blk_late.ko
++ UTS=7.4.0-rc7-h2-c1-ufs1+
++ PROD=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
++ VARIANT_KO=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/modules-h2-ufs1.tar.gz
+++ cat /proc/sys/kernel/random/uuid
++ CHALLENGE=1457dec7-8c9c-42c4-b537-7ce5f1c48dc7
++ BLKPART=pstoredump
++ opts=(-o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o "HostKeyAlias=${TAB#*@}")
++ idcmd='head -1 /proc/sys/kernel/random/boot_id'
++ cd /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle
++ sha256sum -c --quiet SHA256SUMS
++ echo 'PASS local bundle hashes'
+PASS local bundle hashes
+++ sha256sum /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/boot-h2-ufs1.img
+++ cut '-d ' -f1
++ echo 'boot image=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/boot-h2-ufs1.img sha256=42f0bc4ab3ff40a19af8a48258258d2e4286c65ab6c2c4aaf47f3818cb378424'
+boot image=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/boot-h2-ufs1.img sha256=42f0bc4ab3ff40a19af8a48258258d2e4286c65ab6c2c4aaf47f3818cb378424
++ date -Is
+2026-12-31T21:19:01+08:00
+++ usb 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ old=564016c4-9ac2-45e6-a78b-1bf1ca55698b
++ [[ 564016c4-9ac2-45e6-a78b-1bf1ca55698b =~ ^[a-f0-9-]{36}$ ]]
+++ usb uname -r
+++ run root@192.168.7.1 uname -r
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 uname -r
++ [[ 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb = 7\.4\.0\-rc6\-debug\-vk189\-suspend\-rustbinder\-g0c176e8fd5eb ]]
+++ usb 'grep -oE "androidboot.serialno=[[:alnum:]]+" /proc/cmdline | cut -d= -f2'
+++ run root@192.168.7.1 'grep -oE "androidboot.serialno=[[:alnum:]]+" /proc/cmdline | cut -d= -f2'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'grep -oE "androidboot.serialno=[[:alnum:]]+" /proc/cmdline | cut -d= -f2'
++ SER=HA2EXB0E
++ [[ HA2EXB0E =~ ^[[:alnum:]]{8}$ ]]
++ [[ HA2EXB0E = HA2EXB0E ]]
++ export SER
++ state
++ device/scripts/device-ctl who
++ awk '/adb 侧/{stop=1} !stop'
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+++ fborphans
+++ local out=0 pid p cmd
++++ pgrep -f '(^|/)fastboot([[:space:]]|$)'
++++ true
+++ printf %s 0
++ [[ 0 = 0 ]]
++ wait_wlan
++ local n
++ (( n=0 ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 1 = 1 ]]
++ return 0
++ link 564016c4-9ac2-45e6-a78b-1bf1ca55698b
++ local ip4 route nic
+++ iface 192.168.7.1
+++ ip -4 route get 192.168.7.1
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ net=enx021e5eede102
++++ readlink -f /sys/class/net/enx021e5eede102/device/driver
+++ basename /sys/bus/usb/drivers/cdc_ncm
++ [[ cdc_ncm = cdc_ncm ]]
+++ readlink -f /sys/class/net/enx021e5eede102/device/..
++ port=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-1
+++ head -1 /sys/devices/pci0000:00/0000:00:14.0/usb1/1-1/speed
++ [[ 480 = 480 ]]
+++ head -1 /sys/class/net/enx021e5eede102/carrier
++ [[ 1 = 1 ]]
+++ usb 'ip -4 -o addr show dev wlan0 scope global'
+++ run root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
+++ awk 'NR==1 {split($4,a,"/");print a[1]}'
++ ip4=114.214.185.185
++ [[ 114.214.185.185 =~ ^[0-9]+(\.[0-9]+){3}$ ]]
+++ iface 114.214.185.185
+++ ip -4 route get 114.214.185.185
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ nic=eno1
++ [[ -n eno1 ]]
++ [[ eno1 != enx021e5eede102 ]]
++ peer=root@114.214.185.185
+++ oob 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ run root@114.214.185.185 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ awk 'NR==1 {for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.185.185 'ip -4 route get "${SSH_CONNECTION%% *}"'
++ route=wlan0
++ [[ wlan0 = wlan0 ]]
+++ oob 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@114.214.185.185 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.185.185 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ 564016c4-9ac2-45e6-a78b-1bf1ca55698b = 564016c4\-9ac2\-45e6\-a78b\-1bf1ca55698b ]]
+++ usb 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ 564016c4-9ac2-45e6-a78b-1bf1ca55698b = 564016c4\-9ac2\-45e6\-a78b\-1bf1ca55698b ]]
++ echo 'OOB host=eno1 target=wlan0 boot=564016c4-9ac2-45e6-a78b-1bf1ca55698b NCM=cdc_ncm port=1-1'
+OOB host=eno1 target=wlan0 boot=564016c4-9ac2-45e6-a78b-1bf1ca55698b NCM=cdc_ncm port=1-1
++ prod_gate 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb 564016c4-9ac2-45e6-a78b-1bf1ca55698b pre
++ local uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb boot=564016c4-9ac2-45e6-a78b-1bf1ca55698b label=pre
++ usb $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'564016c4-9ac2-45e6-a78b-1bf1ca55698b\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ ! -e /sys/kernel/debug/usb/a600000.usb/h2_hold ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\necho PASS pre'
++ tee /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/pre.txt
++ run root@192.168.7.1 $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'564016c4-9ac2-45e6-a78b-1bf1ca55698b\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ ! -e /sys/kernel/debug/usb/a600000.usb/h2_hold ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\necho PASS pre'
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'564016c4-9ac2-45e6-a78b-1bf1ca55698b\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ ! -e /sys/kernel/debug/usb/a600000.usb/h2_hold ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\necho PASS pre'
+PASS pre
+++ usb 'blockdev --getsize64 /dev/disk/by-partlabel/pstoredump'
+++ run root@192.168.7.1 'blockdev --getsize64 /dev/disk/by-partlabel/pstoredump'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'blockdev --getsize64 /dev/disk/by-partlabel/pstoredump'
++ part_bytes=125829120
++ [[ 125829120 =~ ^[0-9]+$ ]]
++ [[ 0 = 0 ]]
++ [[ 125829120 -ge 1048576 ]]
++ blocks=120
++ usb 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none'
++ run root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none'
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none'
+++ sha256sum /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/part.backup.img
+++ awk '{print $1}'
++ lsha=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
+++ usb 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
+++ awk '{print $1}'
+++ run root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
++ rsha=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
++ [[ 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 = 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 ]]
+++ stat -c %s /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/part.backup.img
++ [[ 125829120 = 125829120 ]]
++ echo 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
++ echo 'BACKUP pstoredump bytes=125829120 blocks=120 sha256=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585'
+BACKUP pstoredump bytes=125829120 blocks=120 sha256=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
+++ usb 'df -Pk /lib/modules | awk "NR==2{print \$4}"'
+++ run root@192.168.7.1 'df -Pk /lib/modules | awk "NR==2{print \$4}"'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'df -Pk /lib/modules | awk "NR==2{print \$4}"'
++ free_k=154206088
++ ((  free_k >= 1048576  ))
++ DEPLOY_ANY_UTS=1
++ kernel/build/scripts/deploy-modules.sh --bundle /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/modules-h2-ufs1.tar.gz --uts 7.4.0-rc7-h2-c1-ufs1+ --target root@192.168.7.1
++ tee /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/deploy.txt
+[deploy-modules] from= uts=7.4.0-rc7-h2-c1-ufs1+ target=root@192.168.7.1
+[deploy-modules] bundle=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/modules-h2-ufs1.tar.gz uts=7.4.0-rc7-h2-c1-ufs1+ ko=1513
+backup=/var/tmp/modules-backup-7.4.0-rc7-h2-c1-ufs1+-20261231T131922Z.tar.gz
+[deploy-modules] WARN 设备在跑 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，部署的是 7.4.0-rc7-h2-c1-ufs1+（DEPLOY_ANY_UTS=1 放行）
+[deploy-modules] vermagic=7.4.0-rc7-h2-c1-ufs1+ SMP preempt mod_unload aarch64
+[deploy-modules] installed (atomic swap)
+[deploy-modules] verify: local=1513 device=1513 sample_sha_ok=1
+[deploy-modules] DONE uts=7.4.0-rc7-h2-c1-ufs1+
++ put /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/h2.sha256 root@192.168.7.1 /lib/modules/7.4.0-rc7-h2-c1-ufs1+/h2.sha256
++ timeout -k 2 20 scp -q -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/h2.sha256 root@192.168.7.1:/lib/modules/7.4.0-rc7-h2-c1-ufs1+/h2.sha256
++ usb 'cd /lib/modules/7.4.0-rc7-h2-c1-ufs1+ && [ $(wc -l <h2.sha256) -eq 1516 ] && sha256sum -c --quiet h2.sha256 && echo '\''PASS variant modules 1516/1516'\'''
++ run root@192.168.7.1 'cd /lib/modules/7.4.0-rc7-h2-c1-ufs1+ && [ $(wc -l <h2.sha256) -eq 1516 ] && sha256sum -c --quiet h2.sha256 && echo '\''PASS variant modules 1516/1516'\'''
++ tee -a /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/deploy.txt
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'cd /lib/modules/7.4.0-rc7-h2-c1-ufs1+ && [ $(wc -l <h2.sha256) -eq 1516 ] && sha256sum -c --quiet h2.sha256 && echo '\''PASS variant modules 1516/1516'\'''
+PASS variant modules 1516/1516
+++ timeout -k 2 8 /home/xuqianhui/.local/opt/platform-tools/fastboot devices
++ list=
++ [[ -z '' ]]
++ device/scripts/to-fastboot.sh
+[to-fastboot] device -> fastboot ...
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（36s）
+[to-fastboot] fastboot ok
+++ head -1 /sys/devices/pci0000:00/0000:00:14.0/usb1/1-1/serial
++ [[ HA2EXB0E = HA2EXB0E ]]
+++ fborphans
+++ local out=0 pid p cmd
++++ pgrep -f '(^|/)fastboot([[:space:]]|$)'
++++ true
+++ printf %s 0
++ [[ 0 = 0 ]]
++ device/scripts/fb-boot.sh --check
+[fb-guard] OK active=b（fastboot boot 安全）
++ device/scripts/fb-boot.sh /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/boot-h2-ufs1.img
+Sending 'boot.img' (85404 KB)                      OKAY [  1.935s]
+Booting                                            OKAY [ 10.108s]
+Finished. Total time: 12.087s
++ wait_new 564016c4-9ac2-45e6-a78b-1bf1ca55698b
++ local start=79 id budget
++ (( SECONDS-start < 190 ))
++ budget=190
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=184
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=178
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=172
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=170
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=168
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=166
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=164
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=162
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=b018e2f9-1918-4684-9de1-923e0669e8ff
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff =~ ^[a-f0-9-]{36}$ ]]
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff != 564016c4\-9ac2\-45e6\-a78b\-1bf1ca55698b ]]
++ (( SECONDS-start <= 190 ))
++ echo 'NCM SSH boot=b018e2f9-1918-4684-9de1-923e0669e8ff after 30 s'
+NCM SSH boot=b018e2f9-1918-4684-9de1-923e0669e8ff after 30 s
++ now=b018e2f9-1918-4684-9de1-923e0669e8ff
++ return 0
++ ram=b018e2f9-1918-4684-9de1-923e0669e8ff
+++ usb uname -r
+++ run root@192.168.7.1 uname -r
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 uname -r
++ [[ 7.4.0-rc7-h2-c1-ufs1+ = 7\.4\.0\-rc7\-h2\-c1\-ufs1+ ]]
++ state
++ device/scripts/device-ctl who
++ awk '/adb 侧/{stop=1} !stop'
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc7-h2-c1-ufs1+  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
++ wait_wlan
++ local n
++ (( n=0 ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 1 = 1 ]]
++ return 0
++ link b018e2f9-1918-4684-9de1-923e0669e8ff
++ local ip4 route nic
+++ iface 192.168.7.1
+++ ip -4 route get 192.168.7.1
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ net=enx021e5eede102
++++ readlink -f /sys/class/net/enx021e5eede102/device/driver
+++ basename /sys/bus/usb/drivers/cdc_ncm
++ [[ cdc_ncm = cdc_ncm ]]
+++ readlink -f /sys/class/net/enx021e5eede102/device/..
++ port=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-1
+++ head -1 /sys/devices/pci0000:00/0000:00:14.0/usb1/1-1/speed
++ [[ 480 = 480 ]]
+++ head -1 /sys/class/net/enx021e5eede102/carrier
++ [[ 1 = 1 ]]
+++ usb 'ip -4 -o addr show dev wlan0 scope global'
+++ run root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
+++ awk 'NR==1 {split($4,a,"/");print a[1]}'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
++ ip4=114.214.188.179
++ [[ 114.214.188.179 =~ ^[0-9]+(\.[0-9]+){3}$ ]]
+++ iface 114.214.188.179
+++ ip -4 route get 114.214.188.179
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ nic=eno1
++ [[ -n eno1 ]]
++ [[ eno1 != enx021e5eede102 ]]
++ peer=root@114.214.188.179
+++ oob 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ run root@114.214.188.179 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.188.179 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ awk 'NR==1 {for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ route=wlan0
++ [[ wlan0 = wlan0 ]]
+++ oob 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@114.214.188.179 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.188.179 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff = b018e2f9\-1918\-4684\-9de1\-923e0669e8ff ]]
+++ usb 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff = b018e2f9\-1918\-4684\-9de1\-923e0669e8ff ]]
++ echo 'OOB host=eno1 target=wlan0 boot=b018e2f9-1918-4684-9de1-923e0669e8ff NCM=cdc_ncm port=1-1'
+OOB host=eno1 target=wlan0 boot=b018e2f9-1918-4684-9de1-923e0669e8ff NCM=cdc_ncm port=1-1
++ ram_gate 7.4.0-rc7-h2-c1-ufs1+ b018e2f9-1918-4684-9de1-923e0669e8ff
++ local uts=7.4.0-rc7-h2-c1-ufs1+ boot=b018e2f9-1918-4684-9de1-923e0669e8ff
++ tee /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/ram.txt
++ usb $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc7-h2-c1-ufs1+\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'b018e2f9-1918-4684-9de1-923e0669e8ff\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ -z "$(ls -A /sys/kernel/tracing/instances)" ]\n[ -z "$(head -1 /sys/kernel/tracing/kprobe_events)" ]\n[ -z "$(lsmod | grep \'^h2_blk_late \' || :)" ]\nzgrep -Eq \'^CONFIG_(USB_DWC3_H2_LAB|PROVE_LOCKING|LOCKDEP|DEBUG_ATOMIC_SLEEP)=y\' /proc/config.gz\ngrep -Eq \'debug_locks: +1$\' /proc/lockdep_stats\nsystemctl mask --runtime gpu-devfreq-tune.service >/dev/null\nsystemctl stop gpu-devfreq-tune.service 2>/dev/null || :\ndf_state=$(systemctl is-enabled gpu-devfreq-tune.service 2>/dev/null || :)\ndf_proc=$(ps -eo comm | grep -cx gpu-devfreq-tun || :)\necho "devfreq_state=$df_state devfreq_proc=$df_proc"\necho PASS ram'
++ run root@192.168.7.1 $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc7-h2-c1-ufs1+\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'b018e2f9-1918-4684-9de1-923e0669e8ff\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ -z "$(ls -A /sys/kernel/tracing/instances)" ]\n[ -z "$(head -1 /sys/kernel/tracing/kprobe_events)" ]\n[ -z "$(lsmod | grep \'^h2_blk_late \' || :)" ]\nzgrep -Eq \'^CONFIG_(USB_DWC3_H2_LAB|PROVE_LOCKING|LOCKDEP|DEBUG_ATOMIC_SLEEP)=y\' /proc/config.gz\ngrep -Eq \'debug_locks: +1$\' /proc/lockdep_stats\nsystemctl mask --runtime gpu-devfreq-tune.service >/dev/null\nsystemctl stop gpu-devfreq-tune.service 2>/dev/null || :\ndf_state=$(systemctl is-enabled gpu-devfreq-tune.service 2>/dev/null || :)\ndf_proc=$(ps -eo comm | grep -cx gpu-devfreq-tun || :)\necho "devfreq_state=$df_state devfreq_proc=$df_proc"\necho PASS ram'
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc7-h2-c1-ufs1+\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'b018e2f9-1918-4684-9de1-923e0669e8ff\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ -z "$(ls -A /sys/kernel/tracing/instances)" ]\n[ -z "$(head -1 /sys/kernel/tracing/kprobe_events)" ]\n[ -z "$(lsmod | grep \'^h2_blk_late \' || :)" ]\nzgrep -Eq \'^CONFIG_(USB_DWC3_H2_LAB|PROVE_LOCKING|LOCKDEP|DEBUG_ATOMIC_SLEEP)=y\' /proc/config.gz\ngrep -Eq \'debug_locks: +1$\' /proc/lockdep_stats\nsystemctl mask --runtime gpu-devfreq-tune.service >/dev/null\nsystemctl stop gpu-devfreq-tune.service 2>/dev/null || :\ndf_state=$(systemctl is-enabled gpu-devfreq-tune.service 2>/dev/null || :)\ndf_proc=$(ps -eo comm | grep -cx gpu-devfreq-tun || :)\necho "devfreq_state=$df_state devfreq_proc=$df_proc"\necho PASS ram'
+Created symlink '/run/systemd/system/gpu-devfreq-tune.service' → '/dev/null'.
+devfreq_state=masked-runtime devfreq_proc=0
+PASS ram
+++ usb 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
+++ run root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
+++ awk '{print $1}'
++ [[ 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 = 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 ]]
++ mkdir -p /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/modstage
++ put /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/h2_blk_late.ko root@192.168.7.1 /tmp/h2_blk_late.ko
++ timeout -k 2 20 scp -q -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 /home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/h2_blk_late.ko root@192.168.7.1:/tmp/h2_blk_late.ko
++ usb 'insmod /tmp/h2_blk_late.ko boot_id='\''b018e2f9-1918-4684-9de1-923e0669e8ff'\'' challenge='\''1457dec7-8c9c-42c4-b537-7ce5f1c48dc7'\'' blkdev=/dev/disk/by-partlabel/pstoredump offset=0 debug=1; rm -f /tmp/h2_blk_late.ko; lsmod | grep '\''^h2_blk_late '\'''
++ run root@192.168.7.1 'insmod /tmp/h2_blk_late.ko boot_id='\''b018e2f9-1918-4684-9de1-923e0669e8ff'\'' challenge='\''1457dec7-8c9c-42c4-b537-7ce5f1c48dc7'\'' blkdev=/dev/disk/by-partlabel/pstoredump offset=0 debug=1; rm -f /tmp/h2_blk_late.ko; lsmod | grep '\''^h2_blk_late '\'''
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'insmod /tmp/h2_blk_late.ko boot_id='\''b018e2f9-1918-4684-9de1-923e0669e8ff'\'' challenge='\''1457dec7-8c9c-42c4-b537-7ce5f1c48dc7'\'' blkdev=/dev/disk/by-partlabel/pstoredump offset=0 debug=1; rm -f /tmp/h2_blk_late.ko; lsmod | grep '\''^h2_blk_late '\'''
+h2_blk_late            16384  0
++ usb 'dd if=/dev/disk/by-partlabel/pstoredump bs=512 count=1 status=none'
++ run root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=512 count=1 status=none'
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=512 count=1 status=none'
++ python3 /home/xuqianhui/y700-elden/kernel/usb/scripts/h2-ufs-late-verify.py --frame /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/arm.bin --kind arm --boot b018e2f9-1918-4684-9de1-923e0669e8ff --challenge 1457dec7-8c9c-42c4-b537-7ce5f1c48dc7
++ tee /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/arm.txt
+PASS ARM boot=b018e2f9-1918-4684-9de1-923e0669e8ff next_seq=2722
++ link b018e2f9-1918-4684-9de1-923e0669e8ff
++ local ip4 route nic
+++ iface 192.168.7.1
+++ ip -4 route get 192.168.7.1
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ net=enx021e5eede102
++++ readlink -f /sys/class/net/enx021e5eede102/device/driver
+++ basename /sys/bus/usb/drivers/cdc_ncm
++ [[ cdc_ncm = cdc_ncm ]]
+++ readlink -f /sys/class/net/enx021e5eede102/device/..
++ port=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-1
+++ head -1 /sys/devices/pci0000:00/0000:00:14.0/usb1/1-1/speed
++ [[ 480 = 480 ]]
+++ head -1 /sys/class/net/enx021e5eede102/carrier
++ [[ 1 = 1 ]]
+++ usb 'ip -4 -o addr show dev wlan0 scope global'
+++ run root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
+++ awk 'NR==1 {split($4,a,"/");print a[1]}'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
++ ip4=114.214.188.179
++ [[ 114.214.188.179 =~ ^[0-9]+(\.[0-9]+){3}$ ]]
+++ iface 114.214.188.179
+++ ip -4 route get 114.214.188.179
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ nic=eno1
++ [[ -n eno1 ]]
++ [[ eno1 != enx021e5eede102 ]]
++ peer=root@114.214.188.179
+++ oob 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ run root@114.214.188.179 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ awk 'NR==1 {for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.188.179 'ip -4 route get "${SSH_CONNECTION%% *}"'
++ route=wlan0
++ [[ wlan0 = wlan0 ]]
+++ oob 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@114.214.188.179 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.188.179 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff = b018e2f9\-1918\-4684\-9de1\-923e0669e8ff ]]
+++ usb 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff = b018e2f9\-1918\-4684\-9de1\-923e0669e8ff ]]
++ echo 'OOB host=eno1 target=wlan0 boot=b018e2f9-1918-4684-9de1-923e0669e8ff NCM=cdc_ncm port=1-1'
+OOB host=eno1 target=wlan0 boot=b018e2f9-1918-4684-9de1-923e0669e8ff NCM=cdc_ncm port=1-1
+++ date -Ins
++ printf 'request=%s boot=%s via=wlan0 challenge=%s\n' 2026-12-31T21:21:04,174323369+08:00 b018e2f9-1918-4684-9de1-923e0669e8ff 1457dec7-8c9c-42c4-b537-7ce5f1c48dc7
++ rc=0
++ run root@114.214.188.179 'sync; systemctl reboot'
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.188.179 'sync; systemctl reboot'
++ echo 'normal reboot SSH rc=0'
+normal reboot SSH rc=0
++ wait_new b018e2f9-1918-4684-9de1-923e0669e8ff
++ local start=124 id budget
++ (( SECONDS-start < 190 ))
++ budget=190
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=b018e2f9-1918-4684-9de1-923e0669e8ff
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff =~ ^[a-f0-9-]{36}$ ]]
++ [[ b018e2f9-1918-4684-9de1-923e0669e8ff != b018e2f9\-1918\-4684\-9de1\-923e0669e8ff ]]
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=184
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=182
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=180
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=178
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=176
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=174
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=172
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=170
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=168
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=162
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=156
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=150
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=144
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=
++ (( SECONDS-start < 189 ))
++ sleep 2
++ (( SECONDS-start < 190 ))
++ budget=142
++ (( budget > 0 ))
+++ timeout 6 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ id=0225db2a-c549-4e5e-8999-c69822a9eba4
++ [[ 0225db2a-c549-4e5e-8999-c69822a9eba4 =~ ^[a-f0-9-]{36}$ ]]
++ [[ 0225db2a-c549-4e5e-8999-c69822a9eba4 != b018e2f9\-1918\-4684\-9de1\-923e0669e8ff ]]
++ (( SECONDS-start <= 190 ))
++ echo 'NCM SSH boot=0225db2a-c549-4e5e-8999-c69822a9eba4 after 49 s'
+NCM SSH boot=0225db2a-c549-4e5e-8999-c69822a9eba4 after 49 s
++ now=0225db2a-c549-4e5e-8999-c69822a9eba4
++ return 0
++ prod=0225db2a-c549-4e5e-8999-c69822a9eba4
++ [[ 0225db2a-c549-4e5e-8999-c69822a9eba4 != 564016c4\-9ac2\-45e6\-a78b\-1bf1ca55698b ]]
++ [[ 0225db2a-c549-4e5e-8999-c69822a9eba4 != b018e2f9\-1918\-4684\-9de1\-923e0669e8ff ]]
+++ usb uname -r
+++ run root@192.168.7.1 uname -r
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 uname -r
++ [[ 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb = 7\.4\.0\-rc6\-debug\-vk189\-suspend\-rustbinder\-g0c176e8fd5eb ]]
++ state
++ device/scripts/device-ctl who
++ awk '/adb 侧/{stop=1} !stop'
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
++ prod_gate 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb 0225db2a-c549-4e5e-8999-c69822a9eba4 restored
++ local uts=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb boot=0225db2a-c549-4e5e-8999-c69822a9eba4 label=restored
++ usb $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'0225db2a-c549-4e5e-8999-c69822a9eba4\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ ! -e /sys/kernel/debug/usb/a600000.usb/h2_hold ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\necho PASS restored'
++ run root@192.168.7.1 $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'0225db2a-c549-4e5e-8999-c69822a9eba4\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ ! -e /sys/kernel/debug/usb/a600000.usb/h2_hold ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\necho PASS restored'
++ tee /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/restored.txt
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 $'set -eu\n[ "$(uname -r)" = \'7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb\' ]\n[ "$(head -1 /proc/sys/kernel/random/boot_id)" = \'0225db2a-c549-4e5e-8999-c69822a9eba4\' ]\n[ "$(qbootctl -a | head -1)" = \'Active slot: _b\' ]\n[ "$(tr \'\\000\' \' \' </proc/device-tree/compatible)" = \'lenovo,elden qcom,sm8750 \' ]\n[ -z "$(ls -A /sys/fs/pstore)" ]\n[ ! -e /sys/kernel/debug/usb/a600000.usb/h2_hold ]\n[ -e /sys/class/typec/port0-partner ] && [ ! -e /sys/class/typec/port1-partner ]\ngrep -Fq \'[device]\' /sys/class/typec/port0/data_role\ngrep -Fq \'[sink]\' /sys/class/typec/port0/power_role\nu=/sys/class/udc/a600000.usb\n[ "$(head -1 "$u/state")" = configured ]\n[ "$(head -1 "$u/current_speed")" = high-speed ]\n[ "$(head -1 /sys/class/power_supply/qcom-battmgr-bat/capacity)" -ge 40 ]\necho PASS restored'
+PASS restored
++ usb 'dd if=/dev/disk/by-partlabel/pstoredump bs=512 count=1 status=none'
++ run root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=512 count=1 status=none'
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=512 count=1 status=none'
++ tee /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/line.txt
++ python3 /home/xuqianhui/y700-elden/kernel/usb/scripts/h2-ufs-late-verify.py --frame /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/line.bin --kind line --boot b018e2f9-1918-4684-9de1-923e0669e8ff --challenge 1457dec7-8c9c-42c4-b537-7ce5f1c48dc7
+PASS LINE boot=b018e2f9-1918-4684-9de1-923e0669e8ff floor=3725 seq=3725 end=3726 scan_ns=6094 len=52
+line=<0>[   58.368093][    T1] reboot: Restarting system
++ restore_part 0225db2a-c549-4e5e-8999-c69822a9eba4 120
++ local prod=0225db2a-c549-4e5e-8999-c69822a9eba4 blocks=120
++ put /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/part.backup.img root@192.168.7.1 /tmp/part-restore.img
++ timeout -k 2 20 scp -q -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/part.backup.img root@192.168.7.1:/tmp/part-restore.img
++ usb 'dd if=/tmp/part-restore.img of=/dev/disk/by-partlabel/pstoredump bs=1M conv=fsync status=none; rm -f /tmp/part-restore.img'
++ run root@192.168.7.1 'dd if=/tmp/part-restore.img of=/dev/disk/by-partlabel/pstoredump bs=1M conv=fsync status=none; rm -f /tmp/part-restore.img'
++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'dd if=/tmp/part-restore.img of=/dev/disk/by-partlabel/pstoredump bs=1M conv=fsync status=none; rm -f /tmp/part-restore.img'
++ local rsha lsha
+++ sha256sum /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/part.backup.img
+++ awk '{print $1}'
++ lsha=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
+++ usb 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
+++ awk '{print $1}'
+++ run root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'dd if=/dev/disk/by-partlabel/pstoredump bs=1M count=120 status=none | sha256sum'
++ rsha=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
++ echo 'RESTORE pstoredump local=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 remote=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 prod=0225db2a-c549-4e5e-8999-c69822a9eba4'
+RESTORE pstoredump local=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 remote=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 prod=0225db2a-c549-4e5e-8999-c69822a9eba4
++ [[ 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 = 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 ]]
+++ cat /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/part.orig.sha256
++ [[ 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 = 094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585 ]]
++ echo 'PASS pstoredump restored sha256=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585'
+PASS pstoredump restored sha256=094ca267c4c0216e4dd94ec1541f7606f12234dd07c4fabce5a250d6051ac585
++ wait_wlan
++ local n
++ (( n=0 ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 0 = 1 ]]
++ sleep 2
++ (( n++ ))
++ (( n<90 ))
+++ usb 'ip -4 -o addr show dev wlan0 scope global 2>/dev/null | wc -l'
++ [[ 1 = 1 ]]
++ return 0
++ link 0225db2a-c549-4e5e-8999-c69822a9eba4
++ local ip4 route nic
+++ iface 192.168.7.1
+++ ip -4 route get 192.168.7.1
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ net=enx021e5eede102
++++ readlink -f /sys/class/net/enx021e5eede102/device/driver
+++ basename /sys/bus/usb/drivers/cdc_ncm
++ [[ cdc_ncm = cdc_ncm ]]
+++ readlink -f /sys/class/net/enx021e5eede102/device/..
++ port=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-1
+++ head -1 /sys/devices/pci0000:00/0000:00:14.0/usb1/1-1/speed
++ [[ 480 = 480 ]]
+++ head -1 /sys/class/net/enx021e5eede102/carrier
++ [[ 1 = 1 ]]
+++ usb 'ip -4 -o addr show dev wlan0 scope global'
+++ awk 'NR==1 {split($4,a,"/");print a[1]}'
+++ run root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'ip -4 -o addr show dev wlan0 scope global'
++ ip4=114.214.184.148
++ [[ 114.214.184.148 =~ ^[0-9]+(\.[0-9]+){3}$ ]]
+++ iface 114.214.184.148
+++ ip -4 route get 114.214.184.148
+++ awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ nic=eno1
++ [[ -n eno1 ]]
++ [[ eno1 != enx021e5eede102 ]]
++ peer=root@114.214.184.148
+++ oob 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ run root@114.214.184.148 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.184.148 'ip -4 route get "${SSH_CONNECTION%% *}"'
+++ awk 'NR==1 {for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}'
++ route=wlan0
++ [[ wlan0 = wlan0 ]]
+++ oob 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@114.214.184.148 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@114.214.184.148 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ 0225db2a-c549-4e5e-8999-c69822a9eba4 = 0225db2a\-c549\-4e5e\-8999\-c69822a9eba4 ]]
+++ usb 'head -1 /proc/sys/kernel/random/boot_id'
+++ run root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
+++ timeout -k 2 42 ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ControlPath=none -o ConnectTimeout=4 -o ServerAliveInterval=3 -o ServerAliveCountMax=3 -o HostKeyAlias=192.168.7.1 root@192.168.7.1 'head -1 /proc/sys/kernel/random/boot_id'
++ [[ 0225db2a-c549-4e5e-8999-c69822a9eba4 = 0225db2a\-c549\-4e5e\-8999\-c69822a9eba4 ]]
++ echo 'OOB host=eno1 target=wlan0 boot=0225db2a-c549-4e5e-8999-c69822a9eba4 NCM=cdc_ncm port=1-1'
+OOB host=eno1 target=wlan0 boot=0225db2a-c549-4e5e-8999-c69822a9eba4 NCM=cdc_ncm port=1-1
++ device/scripts/fixture-screen-teardown.sh --out /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7 --name h2ufs
++ tee /home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/screen.txt
+[lock] acquired（1 pid=1940648）
+put: /tmp/fixture-screen-teardown.sh sha=a62be52e4163d988e7c3a843561b16258734c87db96d953d5749a7dadbddb068 size=10524
+[lock] acquired（1 pid=1940740）
+put: /tmp/fixture-readback-restore.sh sha=ccd2fb3b30d373e1a1e9a972acc888bc2d72a16631846fada8f5e8e2ed61bfbe size=8194
+screen_teardown=OFF
+screen_teardown_file=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/device-run-7/restore/screen-teardown-h2ufs.txt
+source=screen-teardown-h2ufs.txt
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+actual_brightness=1024
+expect=off
+mode=blank
+criterion=drm_dpms=Off|bl_power=4
+screen_off=1
+verdict=PASS
+screen_teardown=PASS
++ state
++ device/scripts/device-ctl who
++ awk '/adb 侧/{stop=1} !stop'
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
++ echo 'PASS UFS-defer normal reboot control old=564016c4-9ac2-45e6-a78b-1bf1ca55698b ram=b018e2f9-1918-4684-9de1-923e0669e8ff prod=0225db2a-c549-4e5e-8999-c69822a9eba4'
+PASS UFS-defer normal reboot control old=564016c4-9ac2-45e6-a78b-1bf1ca55698b ram=b018e2f9-1918-4684-9de1-923e0669e8ff prod=0225db2a-c549-4e5e-8999-c69822a9eba4
++ finish_window
++ exec

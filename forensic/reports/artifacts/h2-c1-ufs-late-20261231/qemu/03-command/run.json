@@ -1,0 +1,28 @@
+{
+  "case": "command",
+  "challenge": "bfed24b9-2f5a-4868-a9fb-468814ae6d1b",
+  "image": "2bfa6a63203cbcef6270100ea48c2d80b3c03185cdb57a4bbe5989a62d433525",
+  "module": "8d2414bd668efc8a2fd462b9bbd2e2cffc3dfad413f0cc49205b30c4f207a563",
+  "initrd": "ed32f6d2ca82954e1e562452f3db92a741f04c9ee90fb8e9fff148119a82e8e0",
+  "limit": 45,
+  "shutdown": [
+    "guest-reset"
+  ],
+  "qmp": [
+    {
+      "guest": true,
+      "reason": "guest-reset"
+    }
+  ],
+  "line_ns": null,
+  "start_ns": 56595337143858,
+  "boot": "b0f71312-0e45-45a0-89e0-8a8397ca4434",
+  "fdt": "5833465d662135758d45fbe0a209117869f2ae700a264a59ad84c6ea967e7dfa",
+  "arm_ns": 56599589798121,
+  "arm_end": 305,
+  "go_ns": 56599589803825,
+  "rc": 0,
+  "stop_ns": 56599620549415,
+  "serial_sha256": "7c13d391bc2cc034dea11a627ca0b814c7a4e01af4629e9eaee1a4d035cc1456",
+  "line": null
+}

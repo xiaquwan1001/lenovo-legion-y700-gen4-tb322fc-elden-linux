@@ -1,23 +1,13 @@
 diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
-index 45cb8e8c3..c260a76fd 100644
+index 45cb8e8c36ca..c260a76fdad0 100644
 --- a/net/qrtr/af_qrtr.c
 +++ b/net/qrtr/af_qrtr.c
-@@ -234,14 +234,16 @@ static void qrtr_tx_resume(struct qrtr_node *node, struct sk_buff *skb)
- 	u32 remote_port = le32_to_cpu(pkt->client.port);
- 	struct qrtr_tx_flow *flow;
- 	unsigned long key;
+@@ -236,0 +237 @@ static void qrtr_tx_resume(struct qrtr_node *node, struct sk_buff *skb)
 +	unsigned long flags;
- 
- 	key = remote_node << 32 | remote_port;
- 
- 	flow = xa_load(&node->qrtr_tx_flow, key);
- 	if (flow) {
+@@ -242 +243,2 @@ static void qrtr_tx_resume(struct qrtr_node *node, struct sk_buff *skb)
 -		spin_lock(&flow->resume_tx.lock);
 +		/* May run from hardirq or tasklet; match the IRQ-safe waiters. */
 +		spin_lock_irqsave(&flow->resume_tx.lock, flags);
- 		flow->pending = 0;
+@@ -244 +246 @@ static void qrtr_tx_resume(struct qrtr_node *node, struct sk_buff *skb)
 -		spin_unlock(&flow->resume_tx.lock);
 +		spin_unlock_irqrestore(&flow->resume_tx.lock, flags);
- 		wake_up_interruptible_all(&flow->resume_tx);
- 	}
- 

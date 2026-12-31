@@ -1,0 +1,6 @@
+elapsed=0 boot=fb58b77a-b667-4f88-83d6-ab4546606873
+ssh: connect to host 114.214.184.142 port 22: Connection refused
+elapsed=2 WLAN unavailable count=1
+ssh: connect to host 114.214.184.142 port 22: Connection refused
+elapsed=4 WLAN unavailable count=2
+elapsed=10 WLAN unavailable count=3

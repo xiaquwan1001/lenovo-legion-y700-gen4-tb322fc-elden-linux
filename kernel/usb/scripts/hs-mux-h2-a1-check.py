@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Replay one A1 device control and the guest matrix. A timeout alone fails."""
 import hashlib
+import os
 from pathlib import Path
 import re
 import runpy
@@ -13,31 +14,57 @@ def need(condition, why):
         raise ValueError(why)
 
 
+ROOT = Path(__file__).resolve().parents[3]
+ART = ROOT / 'kernel/usb/reports/artifacts'
+BASE_PACK = ART / 'dwc3-v19-h2-c1-20261229/pack.txt'
+A2_PACK = ART / 'dwc3-v19-h2-c1-a2-20261231/pack.txt'
+ARMS = {'plymouth.ignore-serial-consoles': 'ignore-serial', 'nosplash': 'nosplash'}
+
+
+def c1_pack():
+    """An external pack can select a known bundle, never supply its own hashes."""
+    requested = os.environ.get('H2_PACK')
+    if not requested:
+        return BASE_PACK
+    data = Path(requested).read_bytes()
+    for trusted in (BASE_PACK, A2_PACK):
+        if data == trusted.read_bytes():
+            return trusted
+    raise ValueError('unknown or mixed C1 pack')
+
+
 def ram_image(reference, candidate, actual=None):
     """Pinned v2 C1 boot: allow one exact header edit, not arbitrary user-supplied hashes."""
-    root = Path(__file__).resolve().parents[3]
-    pack = root / 'kernel/usb/reports/artifacts/dwc3-v19-h2-c1-20261229/pack.txt'
-    expected, = [s.split()[0] for s in pack.read_text().splitlines() if s.endswith('  boot-h2.img')]
-    parse = runpy.run_path(str(root / 'device/scripts/boot-img-cmdline.py'))['parse']
+    expected, = [s.split()[0] for s in BASE_PACK.read_text().splitlines() if s.endswith('  boot-h2.img')]
+    parse = runpy.run_path(str(ROOT / 'device/scripts/boot-img-cmdline.py'))['parse']
     baseline = parse(reference)
     need(hashlib.sha256(baseline['raw']).hexdigest() == expected and baseline['header_version'] == 2,
          'wrong C1 baseline')
-    token = 'plymouth.ignore-serial-consoles'
+    check_cmdline(baseline, candidate.read_bytes(), actual)
+
+
+def check_cmdline(baseline, data, actual):
+    token = os.environ.get('H2_CMD_TOKEN', 'plymouth.ignore-serial-consoles')
+    need(token in ARMS, 'unknown C1 cmdline arm')
     start, size = baseline['cmdline_off'], baseline['cmdline_len']
-    data = candidate.read_bytes()
     need(data[:start] == baseline['raw'][:start] and data[start + size:] == baseline['raw'][start + size:],
          'modified non-cmdline bytes')
     cmdline = baseline['cmdline']
     variant = data != baseline['raw']
     if variant:
         cmdline += ' ' + token
+    else:
+        need('H2_CMD_TOKEN' not in os.environ, 'requested arm missing from C1 boot')
     need(data[start:start + size] == cmdline.encode().ljust(size, b'\0'), 'unexpected C1 cmdline delta')
     if actual is not None:
         line, = actual.read_text().splitlines()
-        need(line.split()[:len(cmdline.split())] == cmdline.split() and
-             [s for s in line.split() if s.split('=')[0] == token] == ([token] if variant else []),
-             'unexpected effective RAM cmdline')
-    print('PASS C1 boot cmdline', 'ignore-serial' if variant else 'original', 'sha256=' + hashlib.sha256(data).hexdigest())
+        words, prefix = line.split(), cmdline.split()
+        # ABL appends platform metadata, never a second console or Plymouth option.
+        need(words[:len(prefix)] == prefix and
+             all(s.startswith(('androidboot.', 'msm_drm.', 'hqsysfs.', 'ufsffu.')) and '=' in s
+                 for s in words[len(prefix):]), 'unexpected effective RAM cmdline')
+    arm = ARMS[token] if variant else 'original'
+    print('PASS C1 boot cmdline', arm, 'sha256=' + hashlib.sha256(data).hexdigest())
 
 
 def rows(file):
@@ -164,7 +191,9 @@ def matrix(root):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--ram-image':
+    if sys.argv[1:] == ['--c1-pack']:
+        print(c1_pack())
+    elif sys.argv[1] == '--ram-image':
         ram_image(*map(Path, sys.argv[2:]))
     elif sys.argv[1] == '--fault-live':
         d = Path(sys.argv[2])

@@ -1,0 +1,35 @@
+boot=fb58b77a-b667-4f88-83d6-ab4546606873 clock=mono format=1
+alive_us=64366409 invalid=0
+64.414103 H2-armed
+alive_us=65419362 invalid=0
+alive_us=66425600 invalid=0
+alive_us=67433435 invalid=0
+alive_us=68439309 invalid=0
+69.426748 dwc3_h2_command
+69.426766 pm_runtime_barrier
+69.436342 dwc3_gadget_run_stop
+69.436353 DCTL=00f00000 RS=0
+alive_us=69636721 invalid=0
+alive_us=70645393 invalid=0
+71.471804 dwc3_h2_command
+71.483371 dwc3_h2_command
+alive_us=71683899 invalid=0
+72.499199 dwc3_h2_command
+72.521910 dwc3_h2_command
+72.527835 dwc3_h2_command
+alive_us=72728666 invalid=0
+alive_us=73736593 invalid=0
+alive_us=74748134 invalid=0
+alive_us=75793789 invalid=0
+alive_us=76807158 invalid=0
+77.105870 H2-reboot
+77.106702 ksys_sync
+77.147091 ksys_sync
+alive_us=77948668 invalid=0
+alive_us=78989257 invalid=0
+alive_us=80002785 invalid=0
+alive_us=81013609 invalid=0
+alive_us=82024712 invalid=0
+82.585437 ksys_sync
+82.843016 ksys_sync
+end_us=82873403 reason=signal signal=15 invalid=0 partial=0

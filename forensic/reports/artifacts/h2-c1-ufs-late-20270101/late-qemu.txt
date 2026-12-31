@@ -1,0 +1,5 @@
+PASS restart 655e9e1d-07fa-4e68-a61f-57ea7940b360 ['guest-reset'] <0>[    2.681895][    T1] reboot: Restarting system
+PASS restart 830a5d23-edd9-4a02-812d-f27ce30eda6c ['guest-reset'] <0>[    2.969021][    T1] reboot: Restarting system
+PASS command 195da006-bae5-492d-8b86-ad5c78c4a7b9 ['guest-reset'] None
+PASS poweroff 9b718420-52a6-48fa-ad67-a2c52bff328c ['guest-shutdown'] None
+PASS no-time 2bc90911-0e28-437e-a55d-7fdb5e8122e2 ['guest-reset'] None

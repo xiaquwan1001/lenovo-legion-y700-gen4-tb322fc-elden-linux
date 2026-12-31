@@ -296,7 +296,12 @@ restore() {
 }
 # Compare the unpacked RAM payload to the exact Image that passed QEMU.
 grep -Fxq '== FULL-CHAIN PASS (4/4)' "$art/qemu.txt"
-pack_expected=$(awk '$2 == "boot-h2.img" {print $1}' "$art/pack.txt")
+packfile=$art/pack.txt
+if [[ $variant = c1 ]]; then
+    packfile=$(python3 "$here/hs-mux-h2-a1-check.py" --c1-pack)
+    printf 'C1 pack=%s\n' "$(basename "$(dirname "$packfile")")"
+fi
+pack_expected=$(awk '$2 == "boot-h2.img" {print $1}' "$packfile")
 [[ $pack_expected =~ ^[[:xdigit:]]{64}$ ]]
 expected_boot=${H2_BOOT_SHA256:-$pack_expected}
 [[ $(sha256sum "$boot_image" | cut -d' ' -f1) = "$expected_boot" ]] || {
@@ -306,7 +311,7 @@ if [[ $variant = c1 ]]; then
     python3 "$here/hs-mux-h2-a1-check.py" --ram-image "$bundle/boot-h2.img" "$boot_image"
 fi
 printf 'boot image=%s sha256=%s\n' "$boot_image" "$expected_boot"
-(cd "$bundle"; sha256sum -c <(grep -E '^[[:xdigit:]]{64}  (readback/|modules-h2|h2.sha256)' "$art/pack.txt"))
+(cd "$bundle"; sha256sum -c <(grep -E '^[[:xdigit:]]{64}  (readback/|modules-h2|h2.sha256)' "$packfile"))
 [[ $(gzip -dc "$bundle/readback/kernel" | sha256sum | cut -d' ' -f1) = "$(awk '/\/boot\/Image$/ {print $1}' "$art/qemu.txt")" ]]
 state
 [[ $(fborphans) = 0 ]]

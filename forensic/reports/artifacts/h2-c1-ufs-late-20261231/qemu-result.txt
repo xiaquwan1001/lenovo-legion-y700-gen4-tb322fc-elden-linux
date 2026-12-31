@@ -1,0 +1,5 @@
+PASS restart boot=0a126812-03c6-41b1-9904-f6518ae05807 qmp=['guest-reset'] line='<0>[    3.175356][    T1] reboot: Restarting system\n'
+PASS restart boot=7becf82b-c516-43a9-aced-32727feeb4b4 qmp=['guest-reset'] line='<0>[    2.988895][    T1] reboot: Restarting system\n'
+PASS command boot=b0f71312-0e45-45a0-89e0-8a8397ca4434 qmp=['guest-reset'] line=None
+PASS poweroff boot=9f960417-f19a-4513-a0e0-48917b5198d2 qmp=['guest-shutdown'] line=None
+PASS no-time boot=49b74884-1c5e-4338-a415-7f311f2be0cf qmp=['guest-reset'] line=None

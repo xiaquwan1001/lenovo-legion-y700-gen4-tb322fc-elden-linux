@@ -1,0 +1,9 @@
+[deploy-modules] from= uts=7.4.0-rc7-h2-c1-ufs1+ target=root@192.168.7.1
+[deploy-modules] bundle=/home/xuqianhui/y700-elden/device/out/h2-ufs-late/bundle/modules-h2-ufs1.tar.gz uts=7.4.0-rc7-h2-c1-ufs1+ ko=1513
+backup=/var/tmp/modules-backup-7.4.0-rc7-h2-c1-ufs1+-20261231T131922Z.tar.gz
+[deploy-modules] WARN 设备在跑 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb，部署的是 7.4.0-rc7-h2-c1-ufs1+（DEPLOY_ANY_UTS=1 放行）
+[deploy-modules] vermagic=7.4.0-rc7-h2-c1-ufs1+ SMP preempt mod_unload aarch64
+[deploy-modules] installed (atomic swap)
+[deploy-modules] verify: local=1513 device=1513 sample_sha_ok=1
+[deploy-modules] DONE uts=7.4.0-rc7-h2-c1-ufs1+
+PASS variant modules 1516/1516

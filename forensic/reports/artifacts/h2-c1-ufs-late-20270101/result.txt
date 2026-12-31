@@ -1,0 +1,4 @@
+timestamp=2027-01-01T04:03:00+08:00
+late_qemu=PASS 5/5 (2 restart, command, poweroff, no-time)
+fullchain=PASS 4/4
+workdir=ephemeral; no raw disk/ESP retained

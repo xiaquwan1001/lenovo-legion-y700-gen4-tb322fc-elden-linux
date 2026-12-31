@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""QEMU-only validation of the C1 UFS-defer variant + h2_blk_late block witness.
+
+Uses a disposable initramfs, a fresh raw virtio-blk file, and normal reboot controls.
+"""
+import argparse
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess as sp
+import sys
+import tempfile
+import time
+import uuid
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'kernel/usb/scripts'))
+from h2_ufs_late_frame import ARM, LINE, SLOT_BYTES, decode
+
+MUSL = os.environ.get('MUSL_CC', str(Path.home() / 'toolchains/aarch64-linux-musl-cross/bin/aarch64-linux-musl-gcc'))
+# PL011 is an independent witness, never synthesized from the frame or run.json.
+PLAIN = rb'\[( {0,4}[1-9][0-9]{0,4})\.([0-9]{6})\]\[    T1\] reboot: Restarting system\n'
+IDENTITY = rb'^H2-ARM ([0-9a-f-]{36}) ([0-9a-f]{64}) ([0-9a-f]{64}) (.+)\r?\n'
+
+
+def sha(path):
+    with Path(path).open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def require(cond, why):
+    if not cond:
+        raise ValueError(why)
+
+
+def cmdline(case, challenge):
+    action = case if case in ('poweroff', 'command') else 'restart'
+    return (f'console=ttyAMA0,115200 loglevel=8 ignore_loglevel console_msg_format=syslog '
+            f'panic=-1 rdinit=/init h2_action={action} h2challenge={challenge}'
+            + (' printk.time=0' if case == 'no-time' else ''))
+
+
+INIT = '''#!/bin/busybox sh
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+exec 3<>/dev/ttyAMA0
+exec </dev/null >&3 2>&1
+boot=$(cat /proc/sys/kernel/random/boot_id)
+challenge=$(tr ' ' '\\n' </proc/cmdline | sed -n 's/^h2challenge=//p')
+action=$(tr ' ' '\\n' </proc/cmdline | sed -n 's/^h2_action=//p')
+insmod /h2_blk_late.ko boot_id="$boot" challenge="$challenge" blkdev=/dev/vda offset=0
+printf 'H2-ARM %s %s %s %s\\n' "$boot" "$(sha256sum /h2_blk_late.ko | cut -d' ' -f1)" "$(sha256sum /sys/firmware/fdt | cut -d' ' -f1)" "$(cat /proc/cmdline)"
+read -r -t 8 ack <&3
+[ "$ack" = ok ]
+printf 'H2-GO %s\\n' "$boot" >&3
+exec /late-pid1 "$action"
+'''
+
+
+def build(work, module, out):
+    bb = work / 'busybox'
+    if not bb.exists():
+        data = gzip.decompress((ROOT / 'device/out/initramfs-slim.cpio.gz').read_bytes())
+        r = sp.run(['cpio', '--quiet', '-i', '--to-stdout', 'bin/busybox'], input=data,
+                   check=True, stdout=sp.PIPE)
+        bb.write_bytes(r.stdout)
+        bb.chmod(0o755)
+    with tempfile.TemporaryDirectory(dir=out) as tmp:
+        root = Path(tmp)
+        (root / 'bin').mkdir()
+        (root / 'dev').mkdir()
+        (root / 'proc').mkdir()
+        (root / 'sys').mkdir()
+        shutil.copy(bb, root / 'bin/busybox')
+        (root / 'bin/busybox').chmod(0o755)
+        shutil.copy(module, root / 'h2_blk_late.ko')
+        (root / 'init').write_text(INIT)
+        (root / 'init').chmod(0o755)
+        sp.run([MUSL, '-static', '-O2', '-Wall', '-Wextra', '-Werror', '-o', root / 'late-pid1',
+                Path(__file__).with_name('h2-ufs-late-pid1.c')], check=True)
+        for p in root.iterdir():
+            if p.is_file() and p.name != 'bin/busybox':
+                os.utime(p, (0, 0))
+        files = ['bin', 'bin/busybox', 'h2_blk_late.ko', 'init', 'late-pid1', 'dev', 'proc', 'sys']
+        overlay = sp.run(['cpio', '--quiet', '-o', '--format=newc', '--owner=0:0', '--reproducible'],
+                         cwd=root, input=('\n'.join(files) + '\n').encode(), check=True,
+                         stdout=sp.PIPE).stdout
+    initrd = out / 'guest.cpio.gz'
+    initrd.write_bytes(gzip.compress(overlay, mtime=0))
+    return initrd
+
+
+def verify_result(meta, raw, slot):
+    """Check a completed run without starting QEMU or trusting saved LINE text."""
+    case, boot, challenge = meta['case'], meta['boot'], meta['challenge']
+    require(case in ('restart', 'command', 'poweroff', 'no-time'), 'unknown case')
+    require(type(meta['arm_end']) is int and 0 <= meta['arm_end'] < 2**64, 'ARM sequence')
+    require(meta['start_ns'] < meta['arm_ns'] < meta['go_ns'] < meta['stop_ns'],
+            'host order')
+    reason = 'guest-shutdown' if case == 'poweroff' else 'guest-reset'
+    require(meta['shutdown'] == [reason] and meta['rc'] == 0 and
+            meta['qmp'] == [{'guest': True, 'reason': reason}], 'QMP disposition')
+    require(not re.search(rb'Kernel panic|BUG:|WARNING:|Oops:|turning off the locking', raw), 'guest fault')
+    normal = raw.replace(b'\r\n', b'\n')
+    go = b'H2-GO ' + boot.encode() + b'\n'
+    before, marker, after = normal.partition(go)
+    require(marker and before.endswith(b'\n') and normal.count(b'H2-GO ') == 1, 'GO boundary')
+    identity = (boot, meta['module'], meta['fdt'], cmdline(case, challenge))
+    require(re.findall(IDENTITY, before, re.M) == [tuple(s.encode() for s in identity)]
+            and not re.search(IDENTITY, after, re.M), 'identity/cmdline')
+    after_lines = after.splitlines(True)
+    truth = [s for s in normal.splitlines(True) if re.fullmatch(b'<0>' + PLAIN, s)]
+    expect_line = case == 'restart'
+    require(len(truth) == int(expect_line) and (not truth or truth[0] in after_lines),
+            'PL011 true-line count/order')
+    # The user-facility imitation must be visible, but must never count as truth.
+    fake = rb'<8>' + (PLAIN if case != 'no-time' else rb'\[    T1\] reboot: Restarting system\n')
+    require(sum(bool(re.fullmatch(fake, s)) for s in after_lines) == 1, 'PID1 imitation')
+    if expect_line:
+        return decode(slot, LINE, boot, challenge, truth[0], arm_end=meta['arm_end'])
+    suffix = {'command': b"reboot: Restarting system with command 'h2-test'\n",
+              'poweroff': b'reboot: Power down\n',
+              'no-time': b'<0>[    T1] reboot: Restarting system\n'}
+    require(sum(s.startswith(b'<0>') and s.endswith(suffix[case])
+                for s in after_lines) == 1, 'PL011 negative control')
+    return decode(slot, ARM, boot, challenge, arm_end=meta['arm_end'])
+
+
+def run(image, initrd, module, dest, case, challenge):
+    dest.mkdir()
+    meta = dict(case=case, challenge=str(challenge), image=sha(image), module=sha(module),
+                initrd=sha(initrd), limit=45, shutdown=[], qmp=[], line_ns=None)
+    blk = dest / 'blk.raw'
+    with blk.open('xb') as f:
+        f.write(b'QEMU-H2-UFS-SENTINEL'.ljust(SLOT_BYTES, b'\0'))
+        f.truncate(1 << 20)
+    args = ['qemu-system-aarch64', '-M', 'virt,acpi=off', '-cpu', 'cortex-a72', '-m', '1536', '-smp', '4',
+            '-kernel', str(image), '-initrd', str(initrd), '-no-reboot', '-nic', 'none',
+            '-display', 'none', '-monitor', 'none', '-serial', 'stdio',
+            '-qmp', 'unix:qmp,server=on,wait=off',
+            '-drive', f'file={blk},format=raw,if=none,id=blk',
+            '-device', 'virtio-blk-device,drive=blk', '-device', 'virtio-rng-device',
+            '-append', cmdline(case, challenge)]
+    serial = dest / 'serial.log'
+    with serial.open('xb') as log, (dest / 'stderr').open('xb') as err, socket.socket(socket.AF_UNIX) as qmp:
+        meta['start_ns'] = time.monotonic_ns()
+        deadline = time.monotonic() + 45
+        proc = sp.Popen(args, cwd=dest, stdin=sp.PIPE, stdout=log, stderr=err)
+        try:
+            while not (dest / 'qmp').exists() and time.monotonic() < deadline and proc.poll() is None:
+                time.sleep(.01)
+            require(proc.poll() is None and (dest / 'qmp').exists(), 'QEMU did not start QMP')
+            qmp.settimeout(3)
+            qmp.connect(f'/proc/{proc.pid}/cwd/qmp')
+            qmp.sendall(b'{"execute":"qmp_capabilities"}\n')
+            sent = False
+            while proc.poll() is None:
+                if time.monotonic() >= deadline:
+                    proc.kill()
+                    require(False, 'timeout')
+                raw = serial.read_bytes()
+                if not sent and re.search(IDENTITY, raw, re.M):
+                    found = re.findall(IDENTITY, raw, re.M)
+                    require(len(found) == 1, 'unique identity')
+                    boot, mod, fdt, cmd = (v.decode() for v in found[0])
+                    cmd = cmd.rstrip('\r')
+                    require(sha(module) == mod and cmd == cmdline(case, challenge), 'identity/cmdline')
+                    arm = decode(blk.read_bytes()[:SLOT_BYTES], ARM, boot, str(challenge))
+                    meta.update(boot=boot, fdt=fdt, arm_ns=time.monotonic_ns(), arm_end=arm.end)
+                    proc.stdin.write(b'ok\n')
+                    proc.stdin.flush()
+                    meta['go_ns'] = time.monotonic_ns()
+                    sent = True
+                time.sleep(.005)
+            require(sent, 'no ARM handshake')
+            meta['rc'] = proc.wait(timeout=4)
+            with qmp.makefile('rb') as events:
+                for msg in events:
+                    obj = json.loads(msg)
+                    if obj.get('event') == 'SHUTDOWN':
+                        meta['qmp'].append(obj['data'])
+                        meta['shutdown'].append(obj['data']['reason'])
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait(timeout=4)
+            proc.stdin.close()
+            meta['stop_ns'] = time.monotonic_ns()
+    raw = serial.read_bytes()
+    meta['serial_sha256'] = hashlib.sha256(raw).hexdigest()
+    frame = verify_result(meta, raw, blk.read_bytes()[:SLOT_BYTES])
+    meta['line'] = frame.line.decode() if frame.line else None
+    if frame.line:
+        meta['window'] = [frame.floor, frame.seq, frame.end]
+    (dest / 'run.json').write_text(json.dumps(meta, indent=2) + '\n')
+    print('PASS', case, meta['boot'], meta['shutdown'], meta.get('line'), flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('image', type=Path)
+    p.add_argument('module', type=Path)
+    p.add_argument('out', type=Path)
+    p.add_argument('cases', nargs='+', choices=('restart', 'command', 'poweroff', 'no-time'))
+    a = p.parse_args()
+    a.out.mkdir(parents=True)
+    work = a.out / 'work'
+    work.mkdir()
+    guest = build(work, a.module.resolve(), a.out.resolve())
+    for i, case in enumerate(a.cases, 1):
+        run(a.image.resolve(), guest, a.module.resolve(), a.out.resolve() / f'{i:02d}-{case}', case, uuid.uuid4())
+
+
+if __name__ == '__main__':
+    main()

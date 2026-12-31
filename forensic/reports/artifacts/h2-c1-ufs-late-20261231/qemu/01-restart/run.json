@@ -1,0 +1,33 @@
+{
+  "case": "restart",
+  "challenge": "5837fc71-e91a-4b80-b0ba-f8ec72b9a96e",
+  "image": "2bfa6a63203cbcef6270100ea48c2d80b3c03185cdb57a4bbe5989a62d433525",
+  "module": "8d2414bd668efc8a2fd462b9bbd2e2cffc3dfad413f0cc49205b30c4f207a563",
+  "initrd": "ed32f6d2ca82954e1e562452f3db92a741f04c9ee90fb8e9fff148119a82e8e0",
+  "limit": 45,
+  "shutdown": [
+    "guest-reset"
+  ],
+  "qmp": [
+    {
+      "guest": true,
+      "reason": "guest-reset"
+    }
+  ],
+  "line_ns": null,
+  "start_ns": 56586112654885,
+  "boot": "0a126812-03c6-41b1-9904-f6518ae05807",
+  "fdt": "fdfcd0bf2e5ff5c8bf008ab6ebf3a65760f6705a4b0bf3fd633a68ae713d29e2",
+  "arm_ns": 56590797715223,
+  "arm_end": 305,
+  "go_ns": 56590797725460,
+  "rc": 0,
+  "stop_ns": 56590843574343,
+  "serial_sha256": "9de012816c4a882d32f326352cfbbd421ff595288c6a9e80c24a0a8d7c9ed057",
+  "line": "<0>[    3.175356][    T1] reboot: Restarting system\n",
+  "window": [
+    306,
+    306,
+    307
+  ]
+}
