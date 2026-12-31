@@ -16,7 +16,7 @@
   export-kb [--out FILE]   导出统一 kb schema 的 entries JSONL（repo=y700-elden）
   check                    机器校验：文件/索引对账 + 编号唯一 + 断链 + 时效字段完整；0=绿 1=红
 
-排除目录：.git / out / cache（即 device/out、kernel/cache 不参与遍历）。
+扫描跳过构建缓存、额外工作树和外部仓库，避免将同一篇正文的副本当成重复编号。
 """
 import argparse
 import datetime as _dt
@@ -36,7 +36,7 @@ DB = ROOT / "device/pitfalls/pitfalls.db"
 INDEX = ROOT / "device/pitfalls/PITFALLS-INDEX.md"
 SESSIONS_DIR = ROOT / "device/pitfalls/sessions"
 KBBIN = Path.home() / ".pi/agent/bin/kb"
-PRUNE = {".git", "out", "cache", "node_modules"}
+PRUNE = {".git", "out", "cache", "node_modules", "wt", "external"}
 HEAD_RE = re.compile(r"(?m)^#{1,6}\s*(?:PITFALLS\s*)?#(\d+)\b[ \t]*(.*)$")
 DATE_RE = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -62,7 +62,7 @@ def corpus_files():
 
 
 def all_md_basenames():
-    """链接解析用：仓内所有 md 的 basename -> [相对路径]（同样排除 out/cache/.git）。"""
+    """链接解析用：仓内所有 md 的 basename -> [相对路径]，与正文扫描共用排除规则。"""
     m = {}
     for root, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in PRUNE]
