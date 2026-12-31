@@ -62,16 +62,21 @@ set -uo pipefail
 
 SELF="$(readlink -f "$0")"
 ROOT="$(cd "$(dirname "$SELF")/../../.." && pwd)"
-# 分仓后上游系列散在各主题 drafts/ 下（18 个根）⇒ 系列根是多根的；`SERIES_ROOTS`
-# （空格/冒号分隔）可覆盖默认发现。
+# 分仓后上游系列散在各主题 drafts/ 下；除旧的顶层与 kernel/<主题>/drafts 根外，
+# 还收 kernel/<主题>/<子主题>/drafts（如 dwc3/usb、daily-next/audio-haptics）。
+# 归档不是草稿来源，含 archive 路径段的根一律不纳入。`SERIES_ROOTS`（空格/冒号分隔）
+# 仍可整体覆盖默认发现。
 series_roots() {
 	if [ -n "${SERIES_ROOTS:-}" ]; then
 		printf '%s\n' "$SERIES_ROOTS" | tr ':' ' ' | tr ' ' '\n' | sed '/^$/d'
 		return 0
 	fi
-	local d
-	for d in "$ROOT"/*/drafts "$ROOT"/kernel/*/drafts; do
-		[ -d "$d" ] && printf '%s\n' "$d"
+	local d rel
+	for d in "$ROOT"/*/drafts "$ROOT"/kernel/*/drafts "$ROOT"/kernel/*/*/drafts; do
+		[ -d "$d" ] || continue
+		rel="${d#"$ROOT"/}"
+		case "$rel" in archive/*|*/archive/*) continue ;; esac
+		printf '%s\n' "$d"
 	done
 }
 

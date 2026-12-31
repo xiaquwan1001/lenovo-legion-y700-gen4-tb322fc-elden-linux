@@ -103,6 +103,7 @@ ADDR_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 RCPT_RE = re.compile(r"^RCPT TO:<([^>]+)>", re.M)
 MSGID_RE = re.compile(r"^Message-ID:\s*(<[^>]+>)", re.M)
 DATE_RE = re.compile(r"^Date:\s*(.+)$", re.M)
+RESULT250_RE = re.compile(r"^Result: 250(?:\s|$)", re.M)
 VOLATILE = re.compile(r"-(v\d+|sent|r\d+|prep)(-[\w.]+)?$")
 # 散件（`out/mail-<日期>/` 里的回信/ping）不参与「系列族」维度：一天里给不同人回不同信是正常的，
 # 那种情况只靠「收件人域 / 列表」两维卡频率。
@@ -263,7 +264,8 @@ def events_from_log(logfile, series_hint=None):
     text = Path(logfile).read_text(encoding="utf-8", errors="replace")
     rcpts = [m.group(1).strip() for m in RCPT_RE.finditer(text)]
     msgids = MSGID_RE.findall(text)
-    if not rcpts or "Result: 250" not in text:
+    n_msg = len(RESULT250_RE.findall(text))
+    if not rcpts or n_msg == 0:
         return None
     when = None
     m = DATE_RE.search(text)
@@ -277,9 +279,8 @@ def events_from_log(logfile, series_hint=None):
         if not m2:
             return None
         when = datetime.strptime(m2.group(1) + m2.group(2), "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
-    series = series_hint or Path(logfile).resolve().parent.parent.name
+    series = series_hint or infer_series(logfile)
     addrs = sorted({a.lower() for a in rcpts})
-    n_msg = text.count("Result: 250")
     return {
         "utc": when.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "series": series,
@@ -288,19 +289,38 @@ def events_from_log(logfile, series_hint=None):
         "n_msg": str(n_msg),
         "msgid_first": msgids[0] if msgids else "-",
         "source": str(Path(logfile)),
-        "_id": event_id(series, msgids or [str(logfile)]),
+        # 账表只存首个 Message-ID；事件 ID 也只用首 ID，日志改名/移动后仍能幂等去重。
+        "_id": event_id(series, [msgids[0]] if msgids else [Path(logfile).name]),
     }
+
+
+def infer_series(logfile):
+    """日志所属系列：gate 目录的 `<系列>-sent-<UTC>.txt` 取前缀，其余取系列目录名。"""
+    p = Path(logfile)
+    if p.parent.name == "logs" and p.parent.parent.name == "send-gate":
+        m = re.match(r"^(.+)-sent-.+\.txt$", p.name)
+        if m:
+            return m.group(1)
+    return p.resolve().parent.parent.name
 
 
 def discover_logs(repo):
     pats = ["*/drafts/*/logs/sent-*.txt", "*/drafts/*/*/logs/sent-*.txt",
             "kernel/*/drafts/*/logs/sent-*.txt", "kernel/*/drafts/*/*/logs/sent-*.txt",
+            "kernel/*/*/drafts/*/logs/sent-*.txt", "kernel/*/*/drafts/*/*/logs/sent-*.txt",
             "*/archive/topics/patches-upstream/*/logs/sent-*.txt",
             "kernel/*/archive/topics/patches-upstream/*/logs/sent-*.txt",
-            "device/out/mail-*/logs/sent-*.txt", "device/out/mail-*/sent-*.txt"]
+            "device/out/mail-*/logs/sent-*.txt", "device/out/mail-*/sent-*.txt",
+            "device/reports/artifacts/send-gate/logs/*-sent-*.txt",
+            "kernel/*/reports/artifacts/send-gate/logs/*-sent-*.txt",
+            "kernel/*/*/reports/artifacts/send-gate/logs/*-sent-*.txt"]
     seen, out = set(), []
     for p in pats:
         for f in sorted(Path(repo).glob(p)):
+            rel = f.relative_to(repo).as_posix()
+            if ("/archive/" in rel or rel.startswith("archive/")) \
+               and "/archive/topics/patches-upstream/" not in rel:
+                continue
             rp = f.resolve()
             if rp in seen:
                 continue

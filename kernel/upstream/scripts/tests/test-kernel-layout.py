@@ -2,8 +2,8 @@
 """kernel 布局迁移的离线消费者夹具；只在临时目录写入，不改仓、不访问网络。
 
 运行: python3 -B kernel/upstream/scripts/tests/test-kernel-layout.py
-当前默认发现规则刻意保持旧布局。对 -next / 深层目录的断言记录这个缺口，
-切换消费者时应连同正反例一起改，而不是把 UNSEEN 静默当成支持。
+本分支把默认发现规则切到含 -next/深层目录的候选集；旧规则下新增正例与负例
+必须变红，作为切换前后的离线对照。
 """
 import importlib.util
 import os
@@ -25,17 +25,27 @@ def touch(path, text=""):
 
 
 class DriftDiscovery(unittest.TestCase):
-    def test_roots_depths_and_unseen_gaps(self):
+    def test_roots_depths_and_layout_exclusions(self):
         with tempfile.TemporaryDirectory(prefix="layout-drift-") as t:
             root = Path(t)
+            # 旧正例：顶层、kernel/<主题> 深度 1/2。
             touch(root / "other/drafts/dup/0001.patch")
             touch(root / "kernel/audio/drafts/dup/a.patch")
             touch(root / "kernel/audio/drafts/upstream/nested/BASELINE.tsv")
-            (root / "kernel/audio/drafts/empty").mkdir()
+            # 旧负例：空壳与系列根下深度 3。
+            (root / "kernel/audio/drafts/empty").mkdir(parents=True)
             touch(root / "kernel/audio/drafts/x/deep/further/0001.patch")
+            # 新正例：kernel/<主题>/<子主题>/drafts 与 -next 叶。
             touch(root / "kernel/audio/display/drafts/legacy-baseline/BASELINE.tsv")
-            touch(root / "kernel/daily-next/audio-haptics/drafts/new-layout/BASELINE.tsv")
             touch(root / "kernel/audio/display/drafts/legacy-baseline/0001.patch")
+            touch(root / "kernel/daily-next/audio-haptics/drafts/new-layout/BASELINE.tsv")
+            touch(root / "kernel/reliability-next/pstore/drafts/pstore-b1/0001.patch")
+            touch(root / "kernel/dwc3/usb/drafts/dwc3-v19/BASELINE.tsv")
+            # 新负例：深层根下深度 3、归档假 drafts、跨主题同名各保留独立标签。
+            touch(root / "kernel/dwc3/usb/drafts/dwc3-v19/nested/deeper/0001.patch")
+            touch(root / "kernel/audio/archive/drafts/archived/0001.patch")
+            touch(root / "kernel/dts/drafts/dispcc-reset-v2-20261113/a.patch")
+            touch(root / "kernel/display/drafts/dispcc-reset-v2-20261113/a.patch")
             defs = subprocess.check_output(
                 ["awk", r'/^\[ "\$#" -gt 0 /{exit} 1', str(DRIFT)], text=True)
             script = defs + r'''
@@ -50,12 +60,24 @@ for s in "${SERIES_LIST[@]}"; do series_label "$s"; done
                 ["bash", "-ec", script, str(DRIFT), str(root)],
                 text=True, env=env).splitlines()
             self.assertEqual(sorted(got), sorted([
+                "other/drafts/dup",
                 "kernel/audio/drafts/dup",
                 "kernel/audio/drafts/upstream/nested",
-                "other/drafts/dup",
+                "kernel/audio/display/drafts/legacy-baseline",
+                "kernel/daily-next/audio-haptics/drafts/new-layout",
+                "kernel/reliability-next/pstore/drafts/pstore-b1",
+                "kernel/dwc3/usb/drafts/dwc3-v19",
+                "kernel/dts/drafts/dispcc-reset-v2-20261113",
+                "kernel/display/drafts/dispcc-reset-v2-20261113",
             ]))
-            # -next 与 kernel/<topic>/<subtopic>/drafts 仍不可见；不能误报为已迁移消费者。
-            self.assertFalse(any("-next/" in p or "deep" in p or "legacy-baseline" in p for p in got))
+            self.assertEqual(len(got), len(set(got)))
+            self.assertFalse(any("empty" in p for p in got))
+            self.assertFalse(any("further" in p or "deeper" in p for p in got))
+            self.assertFalse(any("archive" in p for p in got))
+            self.assertEqual(
+                set(p for p in got if p.endswith("dispcc-reset-v2-20261113")),
+                {"kernel/dts/drafts/dispcc-reset-v2-20261113",
+                 "kernel/display/drafts/dispcc-reset-v2-20261113"})
             env["SERIES_ROOTS"] = str(root / "other/drafts")
             only = subprocess.check_output(
                 ["bash", "-ec", script, str(DRIFT), str(root)],
@@ -64,7 +86,7 @@ for s in "${SERIES_LIST[@]}"; do series_label "$s"; done
 
 
 class InitHooks(unittest.TestCase):
-    def test_device_shallow_found_deep_next_not_found(self):
+    def test_device_priority_deep_next_and_missing(self):
         with tempfile.TemporaryDirectory(prefix="layout-init-") as t:
             root = Path(t)
             hooks = [
@@ -72,6 +94,8 @@ class InitHooks(unittest.TestCase):
                 "shallow.sh",
                 "deep-next.sh",
                 "topics-next.sh",
+                "archived.sh",
+                "missing.sh",
             ]
             init = "".join(f"/usr/local/sbin/{h}\n" for h in hooks)
             touch(root / "distro/initramfs/init", init)
@@ -79,9 +103,11 @@ class InitHooks(unittest.TestCase):
             touch(root / "distro/initramfs/busybox-applets.txt",
                   "\n".join("sh mount umount switch_root mkdir cat sleep grep findfs".split()) + "\n")
             touch(root / "device/scripts/device-only.sh", "#!/bin/sh\n")
+            touch(root / "kernel/usb/scripts/device-only.sh", "#!/bin/sh\n")
             touch(root / "kernel/usb/scripts/shallow.sh", "#!/bin/sh\n")
             touch(root / "kernel/daily-next/audio-haptics/scripts/deep-next.sh", "#!/bin/sh\n")
             touch(root / "kernel/reliability-next/board-power/scripts/topics-next.sh", "#!/bin/sh\n")
+            touch(root / "kernel/audio/archive/scripts/archived.sh", "#!/bin/sh\n")
             copy = root / "distro/scripts/check-init.sh"
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(CHECK_INIT, copy)
@@ -89,10 +115,12 @@ class InitHooks(unittest.TestCase):
             res = subprocess.run(["bash", str(copy)], text=True, capture_output=True, env=env)
             self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
             self.assertIn("[ok]   /usr/local/sbin/device-only.sh  <- device/scripts/device-only.sh", res.stdout)
+            self.assertNotIn("kernel/usb/scripts/device-only.sh", res.stdout)
             self.assertIn("[ok]   /usr/local/sbin/shallow.sh  <- kernel/usb/scripts/shallow.sh", res.stdout)
-            # 当前按 kernel/*/scripts 一级查找；迁入 -next 后会被判缺，切换前先补反例。
-            self.assertIn("[warn] /usr/local/sbin/deep-next.sh 无对应 scripts 实现件", res.stdout)
-            self.assertIn("[warn] /usr/local/sbin/topics-next.sh 无对应 scripts 实现件", res.stdout)
+            self.assertIn("[ok]   /usr/local/sbin/deep-next.sh  <- kernel/daily-next/audio-haptics/scripts/deep-next.sh", res.stdout)
+            self.assertIn("[ok]   /usr/local/sbin/topics-next.sh  <- kernel/reliability-next/board-power/scripts/topics-next.sh", res.stdout)
+            self.assertIn("[warn] /usr/local/sbin/archived.sh 无对应 scripts 实现件", res.stdout)
+            self.assertIn("[warn] /usr/local/sbin/missing.sh 无对应 scripts 实现件", res.stdout)
 
 
 def load_rate():
@@ -117,7 +145,7 @@ class RateDiscovery(unittest.TestCase):
     def setUpClass(cls):
         cls.rate = load_rate()
 
-    def test_old_roots_dedup_and_unseen_layout(self):
+    def test_old_next_deep_roots_dedup_and_exclusions(self):
         with tempfile.TemporaryDirectory(prefix="layout-rate-") as t:
             root = Path(t)
             visible = [
@@ -126,15 +154,33 @@ class RateDiscovery(unittest.TestCase):
                 "kernel/usb/archive/topics/patches-upstream/s3/logs/sent-20261231T000002Z.txt",
                 "device/out/mail-x/logs/sent-20261231T000003Z.txt",
                 "device/out/mail-x/sent-20261231T000004Z.txt",
+                "kernel/daily-next/audio-haptics/drafts/new-layout/logs/sent-20261231T000005Z.txt",
+                "kernel/dwc3/usb/drafts/deep/logs/sent-20261231T000006Z.txt",
+                "kernel/audio/display/drafts/upstream/s4/logs/sent-20261231T000007Z.txt",
+                "device/reports/artifacts/send-gate/logs/demo-series-sent-20261231T000008Z.txt",
+                "kernel/audio/reports/artifacts/send-gate/logs/aw88461-v2-sent-20261231T000009Z.txt",
             ]
             for rel in visible:
                 touch(root / rel, sent_log())
-            touch(root / "kernel/audio/drafts/s1/logs/non-sent.txt", sent_log())
-            touch(root / "kernel/daily-next/audio-haptics/drafts/new/logs/sent-20261231T000005Z.txt", sent_log())
-            touch(root / "kernel/dwc3/usb/drafts/deep/logs/sent-20261231T000006Z.txt", sent_log())
+            negatives = [
+                "kernel/audio/drafts/s1/logs/non-sent.txt",
+                "kernel/audio/drafts/a/b/c/logs/sent-20261231T000010Z.txt",
+                "kernel/audio/archive/drafts/archived/logs/sent-20261231T000011Z.txt",
+            ]
+            for rel in negatives:
+                touch(root / rel, sent_log())
+            # 同一份日志被旧模式与新模式同时命中时只保留一次。
+            alias = root / "kernel/audio/drafts/alias/logs/sent-alias.txt"
+            alias.parent.mkdir(parents=True, exist_ok=True)
+            alias.symlink_to(root / visible[5])
             got = {str(p.relative_to(root.resolve())) for p in self.rate.discover_logs(root)}
-            self.assertEqual(got, set(visible))
-            self.assertFalse(any("-next/" in p or "dwc3/usb" in p for p in got))
+            self.assertEqual(got, {str((root / rel).resolve().relative_to(root.resolve()))
+                                   for rel in visible})
+            self.assertTrue(all(rel in got for rel in visible))
+            self.assertFalse(any("non-sent" in p for p in got))
+            self.assertFalse(any("/a/b/c/" in p for p in got))
+            self.assertFalse(any("archive/drafts" in p for p in got))
+            self.assertEqual(len(self.rate.discover_logs(root)), len(visible))
 
     def test_events_and_backfill_read_only(self):
         with tempfile.TemporaryDirectory(prefix="layout-rate-") as t:
@@ -169,6 +215,42 @@ class RateDiscovery(unittest.TestCase):
             rows = self.rate.read_ledger(ledger)
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["series"], "s1")
+
+    def test_multievent_path_move_and_gate_prefix(self):
+        with tempfile.TemporaryDirectory(prefix="layout-rate-") as t:
+            root = Path(t)
+            gate_rel = "device/reports/artifacts/send-gate/logs/demo-series-sent-20261231T000008Z.txt"
+            touch(root / gate_rel, sent_log())
+            gate_log = (root / gate_rel).resolve()
+            self.assertIn(gate_log, self.rate.discover_logs(root))
+            gate_ev = self.rate.events_from_log(gate_log)
+            self.assertIsNotNone(gate_ev)
+            self.assertEqual((gate_ev["series"], gate_ev["n_msg"]), ("demo-series", "2"))
+
+            old_rel = "kernel/audio/drafts/multi-s/logs/sent-20261231T000000Z.txt"
+            new_rel = "kernel/daily-next/audio-haptics/drafts/multi-s/logs/sent-20261231T000000Z.txt"
+            touch(root / old_rel, sent_log())
+            old_ev = self.rate.events_from_log(root / old_rel)
+            ledger = root / "kernel/upstream/versions/send-log.tsv"
+            self.rate.write_ledger(
+                ledger, [{k: v for k, v in old_ev.items() if not k.startswith("_")}])
+            (root / new_rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(root / old_rel), str(root / new_rel))
+            added, _, _ = self.rate.backfill(root, write=False)
+            series_added = {e["series"] for e in added}
+            self.assertNotIn("multi-s", series_added)
+            self.assertIn("demo-series", series_added)
+
+    def test_non250_and_gate_like_name_boundary(self):
+        with tempfile.TemporaryDirectory(prefix="layout-rate-") as t:
+            root = Path(t)
+            for i, body in enumerate([
+                sent_log().replace("Result: 250", "Result: 550"),
+                sent_log().replace("Result: 250", "Result: 2500"),
+            ]):
+                log = root / f"kernel/audio/drafts/bad{i}/logs/sent-20261231T00001{i}Z.txt"
+                touch(log, body)
+                self.assertIsNone(self.rate.events_from_log(log))
 
 
 if __name__ == "__main__":

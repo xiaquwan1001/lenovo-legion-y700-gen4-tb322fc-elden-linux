@@ -102,7 +102,19 @@ echo "== 4. init 引用的 /usr/local/sbin 挂钩 =="
 missing_hook=0
 for h in $(grep -oE '/usr/local/sbin/[A-Za-z0-9._-]+\.sh' "$INIT" | sort -u); do
 	base=$(basename "$h")
-	hit=$(compgen -G "device/scripts/$base" || compgen -G "kernel/*/scripts/$base" || true)
+	hit=""
+	if [ -n "$(compgen -G "device/scripts/$base" || true)" ]; then
+		# device 侧实现优先；命中后不再列 kernel 侧同名件。
+		hit=$(compgen -G "device/scripts/$base")
+	else
+		for pat in "kernel/*/scripts/$base" "kernel/*/*/scripts/$base"; do
+			while IFS= read -r cand; do
+				[ -n "$cand" ] || continue
+				case "$cand" in archive/*|*/archive/*) continue ;; esac
+				if [ -z "$hit" ]; then hit="$cand"; else hit="$hit $cand"; fi
+			done < <(compgen -G "$pat" || true)
+		done
+	fi
 	if [ -n "$hit" ]; then
 		ok "$h  <- $hit"
 	else
