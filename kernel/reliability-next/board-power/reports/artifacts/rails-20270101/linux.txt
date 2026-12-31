@@ -1,0 +1,5 @@
+sent rpmh=39+S4G-missing pmic=missing hs=disabled ufs=ldob17,ldod1,ldoj1,ldog3 cells=0x114,0x115,0x10f,0x110
+delta rpmh=39+S4G-missing pmic=ldob15,ldob5 hs=disabled ufs=ldob17,ldod1,ldoj1,ldog3 cells=0x116,0x117,0x111,0x112
+vdd3=L15B control: repeater schema=0 board=rejected
+dtc: unchanged warnings: 2 repeater schema: sent=0 delta=0 negative=missing-phy-cells
+vk218 rpmh=39+S4G-missing pmic=ldob15,ldob5 hs=ptn3222+ldod2,ldog3 ufs=ldob17,ldod1,ldoj1,ldog3 cells=0x164,0x165,0x160,0xb7

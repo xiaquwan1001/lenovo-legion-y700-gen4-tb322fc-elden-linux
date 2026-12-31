@@ -1,0 +1,22 @@
+Subject: [PATCH LOCAL] arm64: dts: qcom: sm8750-lenovo-elden: supply PMIH0108 repeater
+
+Including pmih0108.dtsi adds an available eUSB2 repeater. Its driver
+requests both regulators at probe, before any PHY consumer calls init.
+Describe the L15B and L5B inputs used for this node in the board's
+vendor device tree. The external NXP repeater shares the two rails;
+this does not select the PMIC repeater as the USB PHY's peer.
+---
+Local test only, on top of both board power and UFS patches.
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 188c18655158bc324561466086e29b296f9cd50f..e722a193683db21efbf6995b5f4af90cd837bf38 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -596,2 +596,7 @@
+
++&pmih0108_eusb2_repeater {
++	vdd18-supply = <&vreg_l15b_1p8>;
++	vdd3-supply = <&vreg_l5b_3p1>;
++};
++
+ &ufs_mem_phy {

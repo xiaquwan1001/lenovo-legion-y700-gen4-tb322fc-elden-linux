@@ -1,0 +1,11 @@
+consumer	rail	parent	root	enable_count
+88e3000.phy-vdd	vreg_l2d_0p88	vreg_s1d_0p97	vph_pwr	1
+88e3000.phy-vdda12	vreg_l3g_1p2	vreg_s7i_1p2	vph_pwr	1
+5-004f-vdd1v8	vreg_l15b_1p8	vreg_s3g_1p8	vph_pwr	1
+5-004f-vdd3v3	vreg_l5b_3p1	vreg_bob1	vph_pwr	1
+c400000.spmi:pmic@7:phy@fd00-vdd18	vreg_l15b_1p8	vreg_s3g_1p8	vph_pwr	0
+c400000.spmi:pmic@7:phy@fd00-vdd3	vreg_l5b_3p1	vreg_bob1	vph_pwr	0
+1d84000.ufs-vcc	vreg_l17b_2p5	vreg_bob2	vph_pwr	1
+1d84000.ufs-vccq	vreg_l1d_1p2	vreg_s7i_1p2	vph_pwr	1
+1d80000.phy-vdda-phy	vreg_l1j_0p91	vreg_s1d_0p97	vph_pwr	1
+1d80000.phy-vdda-pll	vreg_l3g_1p2	vreg_s7i_1p2	vph_pwr	1
