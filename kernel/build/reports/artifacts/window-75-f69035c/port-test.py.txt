@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Host-only branch checks for the two conflict resolutions; no USB or power I/O."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+
+def extract(path, name):
+    text = (Path(sys.argv[1]) / 'drivers' / path).read_text()
+    start = text.index('static int ' + name + '(')
+    return text[start:text.index('\n}', start) + 2] + '\n'
+
+
+stubs = r'''
+#include <assert.h>
+#include <errno.h>
+#include <stdbool.h>
+#include <stdio.h>
+#define mutex_lock(x) assert(++*(x) == 1)
+#define mutex_unlock(x) assert(--*(x) == 0)
+enum usb_role { USB_ROLE_NONE, USB_ROLE_HOST, USB_ROLE_DEVICE };
+struct dwc3_qcom { int resume, overrides, busy, put; bool enabled; };
+struct dwc3 { struct dwc3_qcom *parent; };
+#define to_dwc3_qcom(d) ((d)->parent)
+#define pm_runtime_resume_and_get(dev) (qcom->resume)
+#define pm_runtime_mark_last_busy(dev) (qcom->busy++)
+#define pm_runtime_put_sync(dev) (qcom->put++)
+static void dwc3_qcom_vbus_override_enable(struct dwc3_qcom *p, bool enable) {
+    p->overrides++;
+    p->enabled = enable;
+}
+
+enum power_supply_property { POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT, OTHER };
+union power_supply_propval { int intval; };
+enum { QCOM_BATTMGR_SM8750, QCOM_BATTMGR_SM8350 };
+enum { BATTMGR_USB_PROPERTY_GET, BATTMGR_USB_PROPERTY_SET, USB_ADAP_TYPE, USB_INPUT_CURR_LIMIT };
+enum { POWER_SUPPLY_USB_TYPE_SDP, POWER_SUPPLY_USB_TYPE_CDP, POWER_SUPPLY_USB_TYPE_PD, DCP };
+struct qcom_battmgr {
+    int variant, lock, reads, writes, get_rc, set_rc;
+    bool service_up;
+    struct { int usb_type, requested_current_limit; bool current_limit_set; } usb;
+};
+struct power_supply { struct qcom_battmgr *mgr; };
+#define power_supply_get_drvdata(p) ((p)->mgr)
+static int qcom_battmgr_request_property(struct qcom_battmgr *m, int op, int prop, int val) {
+    assert(m->lock == 1);
+    if (op == BATTMGR_USB_PROPERTY_GET) {
+        assert(prop == USB_ADAP_TYPE && !val);
+        m->reads++;
+        return m->get_rc;
+    }
+    assert(op == BATTMGR_USB_PROPERTY_SET && prop == USB_INPUT_CURR_LIMIT && val == 123);
+    m->writes++;
+    return m->set_rc;
+}
+'''
+
+checks = r'''
+int main(void) {
+    struct dwc3_qcom q = { .resume = -EIO };
+    struct dwc3 d = { &q };
+    assert(dwc3_qcom_set_role_notifier(&d, USB_ROLE_DEVICE) == -EIO);
+    assert(!q.overrides && !q.busy && !q.put);
+    q.resume = 1;
+    assert(!dwc3_qcom_set_role_notifier(&d, USB_ROLE_DEVICE) && q.enabled);
+    q.resume = 0;
+    assert(!dwc3_qcom_set_role_notifier(&d, USB_ROLE_NONE) && !q.enabled);
+    assert(!dwc3_qcom_set_role_notifier(&d, USB_ROLE_HOST) && !q.enabled);
+    assert(q.overrides == 3 && q.busy == 3 && q.put == 3);
+    puts("DWC3 glue: PM failure, positive resume, device/none/host, balanced puts OK");
+
+    struct qcom_battmgr b = { .variant = QCOM_BATTMGR_SM8750 };
+    struct power_supply p = { &b };
+    union power_supply_propval v = { .intval = -1 };
+    #define set() qcom_battmgr_usb_set_property(&p, POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT, &v)
+    assert(set() == -EAGAIN);
+    b.service_up = true;
+    assert(set() == -EINVAL);
+    v.intval = 123;
+    assert(qcom_battmgr_usb_set_property(&p, OTHER, &v) == -EINVAL);
+    assert(!b.reads && !b.writes);
+    b.get_rc = 1;
+    assert(set() == -EREMOTEIO);
+    b.get_rc = 0;
+    b.usb.usb_type = DCP;
+    assert(set() == -EINVAL && b.reads == 2 && !b.writes);
+    b.usb.usb_type = POWER_SUPPLY_USB_TYPE_PD;
+    b.set_rc = -ETIMEDOUT;
+    assert(set() == -ETIMEDOUT && !b.usb.current_limit_set && !b.lock);
+    b.set_rc = 0;
+    for (int i = POWER_SUPPLY_USB_TYPE_SDP; i <= POWER_SUPPLY_USB_TYPE_PD; i++) {
+        b.usb.usb_type = i;
+        b.usb.current_limit_set = false;
+        assert(!set() && b.usb.current_limit_set && b.usb.requested_current_limit == 123);
+    }
+    assert(b.reads == 6 && b.writes == 4 && !b.lock);
+    b = (struct qcom_battmgr){ .variant = QCOM_BATTMGR_SM8350, .service_up = true };
+    assert(!set() && !b.reads && b.writes == 1 && !b.usb.current_limit_set && !b.lock);
+    puts("battmgr: validation, GET/SET errors, DCP refusal, SDP/CDP/PD cache, generic setter OK");
+}
+'''
+
+source = stubs + extract('usb/dwc3/dwc3-qcom.c', 'dwc3_qcom_set_role_notifier')
+for symbol in ('qcom_battmgr_set_usb_current_limit', 'qcom_battmgr_usb_set_property'):
+    source += extract('power/supply/qcom_battmgr.c', symbol)
+with tempfile.TemporaryDirectory() as tmp:
+    exe = Path(tmp) / 'check'
+    subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-x', 'c', '-', '-o', exe],
+                   input=source + checks, text=True, check=True)
+    subprocess.run([exe], check=True)

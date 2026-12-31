@@ -1,0 +1,108 @@
+Window replay: original parent, upstream target, v7.4 negative control
+base=8e6c3adc3a617e5bc13163945af4cbece30ee0f3
+00 direct 0001-local-hardening-v3.patch
+tree=69e5f40251b022c0060cef410361104953c17bb1
+series_direct=26
+base=f69035c81d74357401522b7e4275fa6d7f482a85
+00 direct 0001-local-hardening-v3.patch
+09 port 0009-dual-role-ucsi.patch
+11 port 0011-sm8750-battmgr.patch
+15 upstream 0007-coresight-aliases.patch
+tree=4f8a1addca9ea51435575daea93e4567894b89ed
+series_direct=23
+base=87b69755cfd30f028f8f8822a7f1ea88036f7d88
+00 direct 0001-local-hardening-v3.patch
+01 direct 0001-sm8750-clk.patch
+02 review required: 0002-mdss-bindings.patch
+
+Line retention (no allow entries):
+[gate] 两侧都改过的文件 = 17
+  [ok] Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml（我方 0 / 上游 0 缺行=0）
+  [ok] drivers/clk/clk.c（我方 0 / 上游 0 缺行=0）
+  [ok] drivers/clk/qcom/gcc-sm8750.c（我方 0 / 上游 0 缺行=0）
+  [ok] drivers/hwtracing/coresight/coresight-ctcu-core.c（我方 0 / 上游 0 缺行=0）
+  [ok] drivers/hwtracing/coresight/coresight-tpda.c（我方 0 / 上游 0 缺行=0）
+  [ok] drivers/input/misc/pm8941-pwrkey.c（我方 0 / 上游 0 缺行=0）
+  [FAIL] drivers/power/supply/qcom_battmgr.c —— 缺我方 11 行，例: '\t\t\t\t\t const union power_supply_propval *val)'; 缺上游 2 行，例: '\tret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,'
+  [FAIL] drivers/usb/dwc3/core.c —— 缺上游 2 行，例: '\tif (notify_glue)'
+  [FAIL] drivers/usb/dwc3/core.h —— 缺我方 1 行，例: ' * @pre_set_role: Prepare a role transition; return zero or a negative error'
+  [FAIL] drivers/usb/dwc3/drd.c —— 缺我方 1 行，例: '\tret = dwc3_pre_set_role(dwc, role);'
+  [ok] drivers/usb/dwc3/dwc3-imx.c（我方 0 / 上游 0 缺行=0）
+  [FAIL] drivers/usb/dwc3/dwc3-qcom.c —— 缺上游 1 行，例: '\t/* Role changes are serialized by dwc->mutex in drd_work */'
+  [ok] drivers/usb/dwc3/gadget.c（我方 0 / 上游 0 缺行=0）
+  [ok] drivers/usb/host/xhci-ext-caps.h（我方 0 / 上游 0 缺行=0）
+  [ok] drivers/usb/host/xhci.h（我方 0 / 上游 0 缺行=0）
+  [FAIL] drivers/usb/roles/class.c —— 缺我方 3 行，例: '\t\tmutex_unlock(&sw->lock);'
+  [ok] drivers/usb/typec/ucsi/ucsi.c（我方 0 / 上游 0 缺行=0）
+== 6 个文件缺行 ==
+
+Build
+pos=9766fd32f9030364d00c436628d95874263870c5 tree=4f8a1addca9ea51435575daea93e4567894b89ed
+neg=52ca02d0c7760dacc6b38ff84fffffc4048f8fcd tree=92f28ff6ac00187eea1a055793e9b34938310e16
+fs/pstore/ram.c
+include/linux/initrd.h
+init/initramfs.c
+aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+rustc 1.100.1 (20ddd0171 2026-11-25)
+QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+build.log warnings/errors=0
+build-neg.log warnings/errors=0
+clk-recheck.log warnings/errors=0
+  CC      drivers/usb/dwc3/core.o
+  CC      drivers/clk/qcom/gcc-sm8750.o
+  CC      drivers/usb/dwc3/drd.o
+  CC      drivers/usb/dwc3/dwc3-qcom.o
+  CC      drivers/power/supply/qcom_battmgr.o
+  CC      drivers/usb/roles/class.o
+  CC [M]  drivers/clk/qcom/camcc-sm8750.o
+[build] symbol guard OK: gcc_sm8750 / DSI bonded
+2bf67e34e67b24124095ee90a4f01115f8ff4ff0f3e4bc287a7e4d85e2887fd9  kernel/cache/out/upstream-75-f69035c/build.log
+45616631038712fdb7e005133baa4396142aa49b3a053fbcca8f2acf83b709bf  kernel/cache/out/upstream-75-f69035c/build-neg.log
+9b65431578cdd018b90eaa295415900997e662269bc33d3463c90f31da8a3362  kernel/cache/out/upstream-75-f69035c/clk-recheck.log
+2ec497ac05cfe7f8c23322d33f42c61139c1fdf0b617ce4919a01d959b09195b  kernel/cache/out/upstream-75-f69035c/upstream-only.dtb
+7390cf0733abc7ea2a4295c2fd792acb9905dd65405fdc5e666e9c5918cc288e  kernel/cache/out/upstream-75-f69035c/qemu/bootconfig-initrd.cpio.gz
+89db1bb96ef9640688f63f9be3120e0dff216904c2203ccf9deb0308e28165a2  kernel/cache/trees/active/upstream-75-f69035c-stock/arch/arm64/boot/Image
+48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8  device/out/initramfs-slim.cpio.gz
+
+vk216 + two upstream clock changes only (separate object build)
+5a99026c1782ff4df8807f634a4fa5a27ea90338
+
+ drivers/clk/qcom/camcc-sm8750.c | 6 ++++++
+ drivers/clk/qcom/gcc-sm8750.c   | 4 ++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+08df83627bc310de7f7f8293dd3722f8edffe336757328b52e5165fa0844faaf  kernel/cache/trees/active/upstream-75-f69035c-stock/drivers/clk/qcom/gcc-sm8750.o
+28449609432611c0b1409d7600ce3428343d271f5a480f9638e4948b392f9f59  kernel/cache/trees/active/upstream-75-f69035c-stock/drivers/clk/qcom/camcc-sm8750.o
+7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f  kernel/cache/trees/active/upstream-75-f69035c-stock/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+ LOCALVERSION "-debug-vk216-suspend-rustbinder" -> "-elden-clkprobe"
+
+Host-only v2 image, O_DIRECT sha256, module verification
+[assert] ✅ ABI 敏感项一致（27 项）
+wrote kernel/cache/out/upstream-75-f69035c/host-only.img (86835200 bytes)
+host-only.img: 0 static gap(s); runtime untested
+STAGE_UTS=7.4.0-elden-w75probe-g9766fd32f903
+STAGE_KO=1530
+kernel/cache/out/upstream-75-f69035c/host-only.img	86835200	76769e2558853bcfad5e29a252215d25b299355efb41eccb047ae53aacddd199
+kernel/cache/trees/active/upstream-75-f69035c/arch/arm64/boot/Image	66449920	9a11e4d96ee19d73a917936d76b168b9b611e4aef20cfd8f66e5d5b00cb72103
+kernel/cache/trees/active/upstream-75-f69035c/arch/arm64/boot/Image.gz	22077191	694b29a4e99cad1f73c6027702c384b2f5558ced89e3c9fe3287e90fd3746427
+kernel/cache/trees/active/upstream-75-f69035c/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb	154438	7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f
+kernel/cache/out/upstream-75-f69035c/stage/modules-7.4.0-elden-w75probe-g9766fd32f903.tar.gz	20168098	c56d55cba4c3cdbf424886b36e0ee02fc83b58eb3dac733ffa93b79b3ab112ea
+kernel/cache/trees/active/upstream-75-f69035c/.config	335428	634535130b1884cd3c74b2b185cadfda135bda355c0aae91a9f8230c1827085e
+# summary: PASS=152 FAIL=0 total=152
+Negative DT control holds the kernel image fixed; only the compiled DTB differs.
+v2 payload=exact cmdline=exact IKCONFIG=exact critical=186/186 7.4.0-elden-w75probe-g9766fd32f903
+upstream-only.dtb
+10
+DTB: enabled elden APSS watchdog (vk215 early boot regression)
+DTB: no enabled csot,pp8807hb1-1
+DTB: no enabled novatek,nt36536-ts
+DTB: no enabled qcom,wcn7861-pmu
+DTB: no enabled qcom,wcn7861-bt
+DTB: no enabled awinic,aw86937
+DTB: no enabled awinic,aw88461
+DTB: no enabled qcom,q6apm
+DTB: no enabled qcom,sm8750-sndcard
+need built-in DRM_MSM and enabled A830 DT node
+sm8750-lenovo-elden.dtb
+0
+modules 1530 edges 1021 missing=0 cycles=0 required=10/10
+added ['kernel/drivers/clk/qcom/av1ecc-glymur.ko', 'kernel/drivers/clk/qcom/camcc-sm8350.ko', 'kernel/drivers/clk/qcom/dprxcc0-nord.ko', 'kernel/drivers/clk/qcom/dprxcc1-nord.ko', 'kernel/drivers/clk/qcom/gpucc-sm7250.ko', 'kernel/drivers/clk/qcom/lpass-va-csr.ko', 'kernel/drivers/clk/qcom/lpasscc-glymur.ko', 'kernel/drivers/clk/qcom/nsscc-ipq5210.ko', 'kernel/drivers/clk/qcom/tcsrcc-seca.ko', 'kernel/drivers/usb/dwc3/dwc3-rockchip.ko'] removed ['kernel/drivers/iio/buffer/industrialio-triggered-buffer.ko', 'kernel/drivers/iio/buffer/kfifo_buf.ko']

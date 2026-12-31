@@ -1,0 +1,1013 @@
+From faa5754c4b7ba2958b98adc2fdb9a4301b6cb74c Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 31 Dec 2026 08:25:24 +0800
+Subject: [PATCH] usb: elden: adapt the two-connector DWC3 series to queued
+ role changes
+
+Keep the upstream drd_work notification for regular role switches. Snapshot the port together with the mode for the local mux, and notify glue only once, after checking the old controller halted on a handover. Preserve eUSB2 wake handling and the upstream role registration lock.
+---
+ .../bindings/usb/snps,dwc3-common.yaml        |  64 ++++++-
+ drivers/usb/dwc3/core.c                       | 158 +++++++++++++---
+ drivers/usb/dwc3/core.h                       |  30 ++-
+ drivers/usb/dwc3/debugfs.c                    |   4 +
+ drivers/usb/dwc3/drd.c                        | 177 +++++++++++++++++-
+ drivers/usb/dwc3/dwc3-imx.c                   |   4 +-
+ drivers/usb/dwc3/dwc3-imx8mp.c                |   4 +-
+ drivers/usb/dwc3/dwc3-qcom.c                  |  35 +---
+ drivers/usb/dwc3/gadget.c                     |   1 +
+ drivers/usb/host/xhci-ext-caps.h              |   1 +
+ drivers/usb/host/xhci.h                       |   2 +-
+ drivers/usb/roles/class.c                     |  30 +++
+ drivers/usb/typec/ucsi/ucsi.c                 |  53 ++++--
+ 13 files changed, 486 insertions(+), 77 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml b/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
+index 6c0b8b6538246adf746fe7ccd6df936131c61444..5e7ec094c708e37c85dd8775d815c724205d8be5 100644
+--- a/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
++++ b/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
+@@ -13,6 +13,28 @@ description:
+   Defines the properties of the DWC3 core as being embedded in either an
+   vendor-specific implementation or as a standalone component.
+ 
++$defs:
++  hs-port:
++    $ref: /schemas/graph.yaml#/$defs/port-base
++    unevaluatedProperties: false
++    properties:
++      endpoint:
++        $ref: /schemas/graph.yaml#/$defs/endpoint-base
++        unevaluatedProperties: false
++        properties:
++          usb-role-switch:
++            type: boolean
++            description: Separate role-switch input for this connector.
++          mux-state:
++            $ref: /schemas/types.yaml#/definitions/uint32
++            enum: [0, 1]
++            description:
++              Logical port-select GPIO level for this data path. State 0
++              takes precedence when both connectors request USB data.
++        dependentRequired:
++          usb-role-switch: [mux-state]
++          mux-state: [usb-role-switch]
++
+ allOf:
+   - $ref: usb-drd.yaml#
+   - if:
+@@ -26,8 +48,43 @@ allOf:
+       $ref: usb.yaml#
+     else:
+       $ref: usb-xhci.yaml#
++  - if:
++      required: [port-select-gpios]
++    then:
++      required: [usb-role-switch, ports, dr_mode]
++      properties:
++        dr_mode:
++          const: otg
++        ports:
++          required: [port@0, port@2]
++          properties:
++            port@0:
++              required: [endpoint]
++              properties:
++                endpoint:
++                  required: [usb-role-switch, mux-state]
++            port@2:
++              required: [endpoint]
++              properties:
++                endpoint:
++                  required: [usb-role-switch, mux-state]
+ 
+ properties:
++  usb-psy-name:
++    $ref: /schemas/types.yaml#/definitions/string
++    description:
++      Name of the USB power supply accepting the input current limit requested
++      by the gadget after USB configuration and during bus suspend or resume.
++
++  port-select-gpios:
++    maxItems: 1
++    description:
++      Selects between two external connectors sharing the controller's HS
++      data bus. The port@0 and port@2 endpoints specify distinct mux-state
++      values and provide independent role-switch inputs. The controller
++      stops the previous role before changing the data path. With neither
++      connector requesting data, the last selection is retained.
++
+   extcon:
+     maxItems: 1
+     deprecated: true
+@@ -411,13 +468,17 @@ properties:
+ 
+     properties:
+       port@0:
+-        $ref: /schemas/graph.yaml#/properties/port
++        $ref: '#/$defs/hs-port'
+         description: High Speed (HS) data bus.
+ 
+       port@1:
+         $ref: /schemas/graph.yaml#/properties/port
+         description: Super Speed (SS) data bus.
+ 
++      port@2:
++        $ref: '#/$defs/hs-port'
++        description: Alternate connector on the multiplexed HS data bus.
++
+   wakeup-source:
+     $ref: /schemas/types.yaml#/definitions/flag
+     description:
+@@ -429,4 +490,3 @@ required:
+ 
+ additionalProperties: true
+ ...
+-
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 46d793d20576cf932d89874dc52c498b5ddf44ba..5adebbd3f956c0615239a2c09e96c5d3b9263316 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -11,6 +11,7 @@
+ #include <linux/clk.h>
+ #include <linux/version.h>
+ #include <linux/module.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+@@ -188,11 +189,55 @@ void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy)
+ }
+ EXPORT_SYMBOL_GPL(dwc3_set_prtcap);
+ 
++/* Removal callbacks cannot report halt errors. Do not reroute a running core. */
++static int dwc3_check_halted(struct dwc3 *dwc)
++{
++	struct resource *res = &dwc->xhci_resources[0];
++	void __iomem *base;
++	u32 reg, offset, command;
++
++	switch (dwc->current_dr_role) {
++	case DWC3_GCTL_PRTCAP_HOST:
++		if (res->flags & IORESOURCE_MEM_NONPOSTED)
++			base = ioremap_np(res->start, resource_size(res));
++		else
++			base = ioremap(res->start, resource_size(res));
++		if (!base)
++			return -ENOMEM;
++		reg = readl(base);
++		offset = XHCI_HC_LENGTH(reg);
++		if (reg == U32_MAX || !offset || !IS_ALIGNED(offset, sizeof(u32)) ||
++		    offset + XHCI_STS_OFFSET + sizeof(u32) > resource_size(res)) {
++			iounmap(base);
++			return -EIO;
++		}
++		reg = readl(base + offset + XHCI_STS_OFFSET);
++		command = readl(base + offset + XHCI_CMD_OFFSET);
++		iounmap(base);
++		if (reg == U32_MAX || command == U32_MAX)
++			return -EIO;
++		if (!(reg & XHCI_STS_HALT) || (reg & XHCI_STS_CNR) ||
++		    (command & (XHCI_CMD_RUN | XHCI_CMD_RESET)))
++			return -EBUSY;
++		return 0;
++	case DWC3_GCTL_PRTCAP_DEVICE:
++		reg = dwc3_readl(dwc, DWC3_DSTS);
++		if (reg == U32_MAX)
++			return -EIO;
++		return reg & DWC3_DSTS_DEVCTRLHLT ? 0 : -EBUSY;
++	default:
++		return 0;
++	}
++}
++
+ static void __dwc3_set_mode(struct work_struct *work)
+ {
+ 	struct dwc3 *dwc = work_to_dwc(work);
+ 	unsigned long flags;
+-	int ret;
++	struct dwc3_role_mux *mux = dwc->role_mux;
++	enum usb_role mux_role = USB_ROLE_NONE;
++	int mux_port = 0;
++	int ret = 0;
+ 	u32 reg;
+ 	u32 desired_dr_role;
+ 	enum usb_role requested_role;
+@@ -205,12 +250,26 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 	requested_role = dwc->requested_role;
+ 	notify_glue = dwc->requested_role_pending;
+ 	dwc->requested_role_pending = false;
++	if (mux) {
++		mux_port = mux->desired_port;
++		mux_role = mux->desired_role;
++	}
+ 	spin_unlock_irqrestore(&dwc->lock, flags);
+ 
+-	pm_runtime_get_sync(dwc->dev);
++	if (mux && READ_ONCE(mux->error))
++		goto unlock;
++
++	ret = pm_runtime_resume_and_get(dwc->dev);
++	if (ret < 0)
++		goto record_error;
+ 
+-	if (notify_glue)
+-		dwc3_pre_set_role(dwc, requested_role);
++	if (notify_glue && !mux) {
++		ret = dwc3_pre_set_role(dwc, requested_role);
++		if (ret) {
++			dev_err(dwc->dev, "role notification failed: %d\n", ret);
++			goto out;
++		}
++	}
+ 
+ 	if (dwc->current_dr_role == DWC3_GCTL_PRTCAP_OTG)
+ 		dwc3_otg_update(dwc, 0);
+@@ -218,8 +277,12 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 	if (!desired_dr_role)
+ 		goto out;
+ 
+-	if (desired_dr_role == dwc->current_dr_role)
++	if (desired_dr_role == dwc->current_dr_role &&
++	    (!mux || mux_port == mux->active_port)) {
++		if (mux)
++			ret = dwc3_pre_set_role(dwc, mux_role);
+ 		goto out;
++	}
+ 
+ 	if (desired_dr_role == DWC3_GCTL_PRTCAP_OTG && dwc->edev)
+ 		goto out;
+@@ -243,6 +306,15 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 		break;
+ 	}
+ 
++	if (mux) {
++		ret = dwc3_check_halted(dwc);
++		if (ret)
++			goto mode_failed;
++		ret = dwc3_pre_set_role(dwc, mux_role);
++		if (ret)
++			goto mode_failed;
++	}
++
+ 	/*
+ 	 * When current_dr_role is not set, there's no role switching.
+ 	 * Only perform GCTL.CoreSoftReset when there's DRD role switching.
+@@ -267,6 +339,16 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 		dwc3_writel(dwc, DWC3_GCTL, reg);
+ 	}
+ 
++	/* The old host/gadget has been removed before changing the data path. */
++	if (mux && mux_port != mux->active_port) {
++		ret = gpiod_direction_output(mux->select, mux_port);
++		if (ret)
++			goto mode_failed;
++		spin_lock_irqsave(&dwc->lock, flags);
++		mux->active_port = mux_port;
++		spin_unlock_irqrestore(&dwc->lock, flags);
++	}
++
+ 	spin_lock_irqsave(&dwc->lock, flags);
+ 
+ 	dwc3_set_prtcap(dwc, desired_dr_role, false);
+@@ -275,38 +357,52 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 
+ 	switch (desired_dr_role) {
+ 	case DWC3_GCTL_PRTCAP_HOST:
++		for (i = 0; i < dwc->num_usb2_ports; i++) {
++			ret = phy_set_mode(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST);
++			if (ret)
++				goto mode_failed;
++		}
++		for (i = 0; i < dwc->num_usb3_ports; i++) {
++			ret = phy_set_mode(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST);
++			if (ret)
++				goto mode_failed;
++		}
++
+ 		ret = dwc3_host_init(dwc);
+ 		if (ret) {
+ 			dev_err(dwc->dev, "failed to initialize host\n");
+-		} else {
+-			if (dwc->usb2_phy)
+-				otg_set_vbus(dwc->usb2_phy->otg, true);
+-
+-			for (i = 0; i < dwc->num_usb2_ports; i++)
+-				phy_set_mode(dwc->usb2_generic_phy[i], PHY_MODE_USB_HOST);
+-			for (i = 0; i < dwc->num_usb3_ports; i++)
+-				phy_set_mode(dwc->usb3_generic_phy[i], PHY_MODE_USB_HOST);
+-
+-			if (dwc->dis_split_quirk) {
+-				reg = dwc3_readl(dwc, DWC3_GUCTL3);
+-				reg |= DWC3_GUCTL3_SPLITDISABLE;
+-				dwc3_writel(dwc, DWC3_GUCTL3, reg);
+-			}
++			goto mode_failed;
++		}
++		if (dwc->usb2_phy)
++			otg_set_vbus(dwc->usb2_phy->otg, true);
++
++		if (dwc->dis_split_quirk) {
++			reg = dwc3_readl(dwc, DWC3_GUCTL3);
++			reg |= DWC3_GUCTL3_SPLITDISABLE;
++			dwc3_writel(dwc, DWC3_GUCTL3, reg);
+ 		}
+ 		break;
+ 	case DWC3_GCTL_PRTCAP_DEVICE:
+-		dwc3_core_soft_reset(dwc);
+-
+-		dwc3_event_buffers_setup(dwc);
++		ret = dwc3_core_soft_reset(dwc);
++		if (ret)
++			goto mode_failed;
+ 
+ 		if (dwc->usb2_phy)
+ 			otg_set_vbus(dwc->usb2_phy->otg, false);
+-		phy_set_mode(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE);
+-		phy_set_mode(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE);
++		ret = phy_set_mode(dwc->usb2_generic_phy[0], PHY_MODE_USB_DEVICE);
++		if (ret)
++			goto mode_failed;
++		ret = phy_set_mode(dwc->usb3_generic_phy[0], PHY_MODE_USB_DEVICE);
++		if (ret)
++			goto mode_failed;
+ 
++		dwc3_event_buffers_setup(dwc);
+ 		ret = dwc3_gadget_init(dwc);
+-		if (ret)
++		if (ret) {
+ 			dev_err(dwc->dev, "failed to initialize peripheral\n");
++			dwc3_event_buffers_cleanup(dwc);
++			goto mode_failed;
++		}
+ 		break;
+ 	case DWC3_GCTL_PRTCAP_OTG:
+ 		dwc3_otg_init(dwc);
+@@ -316,8 +412,20 @@ static void __dwc3_set_mode(struct work_struct *work)
+ 		break;
+ 	}
+ 
++	goto out;
++
++mode_failed:
++	spin_lock_irqsave(&dwc->lock, flags);
++	dwc->current_dr_role = 0;
++	spin_unlock_irqrestore(&dwc->lock, flags);
+ out:
+ 	pm_runtime_put_autosuspend(dwc->dev);
++record_error:
++	if (mux && ret) {
++		WRITE_ONCE(mux->error, ret);
++		dev_err(dwc->dev, "connector handover failed: %d\n", ret);
++	}
++unlock:
+ 	mutex_unlock(&dwc->mutex);
+ }
+ 
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index d552d86d4e2e68aedbb3f340292811c003346fb4..46017e740398c2c70ffcd100d90933d766a408db 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -1003,15 +1003,36 @@ struct dwc3_scratchpad_array {
+  *				need to be passed on to glue layer
+  * @pre_set_role: Notify glue of role switch notifications, called from
+  *		  drd_work so that it does not run during system sleep
++ *		  Return zero on success or a negative error on failure.
+  * @pre_run_stop: Notify run stop enable/disable information to glue
+  * @post_phy_registration: Called directly after PHY got registered
+  */
+ struct dwc3_glue_ops {
+-	void	(*pre_set_role)(struct dwc3 *dwc, enum usb_role role);
++	int	(*pre_set_role)(struct dwc3 *dwc, enum usb_role role);
+ 	void	(*pre_run_stop)(struct dwc3 *dwc, bool is_on);
+ 	int	(*post_phy_registration)(struct dwc3 *dwc);
+ };
+ 
++struct dwc3_role_port {
++	struct dwc3 *dwc;
++	struct usb_role_switch *sw;
++	struct fwnode_handle *fwnode;
++	enum usb_role role;
++	int state;
++};
++
++struct dwc3_role_mux {
++	struct gpio_desc *select;
++	/* Serialize requests from the two connector role switches. */
++	struct mutex lock;
++	struct dwc3_role_port ports[2];
++	enum usb_role desired_role;
++	int desired_port;
++	int active_port;
++	int error;
++	bool stopping;
++};
++
+ /**
+  * struct dwc3 - representation of our controller
+  * @drd_work: workqueue used for role swapping
+@@ -1065,6 +1086,7 @@ struct dwc3_glue_ops {
+  *		- USBPHY_INTERFACE_MODE_UTMI
+  *		- USBPHY_INTERFACE_MODE_UTMIW
+  * @role_sw: usb_role_switch handle
++ * @role_mux: optional shared data-port mux and per-connector role switches
+  * @role_switch_default_mode: default operation mode of controller while
+  *			usb role is USB_ROLE_NONE.
+  * @usb_psy: pointer to power supply interface.
+@@ -1274,6 +1296,7 @@ struct dwc3 {
+ 	struct notifier_block	edev_nb;
+ 	enum usb_phy_interface	hsphy_mode;
+ 	struct usb_role_switch	*role_sw;
++	struct dwc3_role_mux	*role_mux;
+ 	enum usb_dr_mode	role_switch_default_mode;
+ 
+ 	struct power_supply	*usb_psy;
+@@ -1679,10 +1702,11 @@ void dwc3_event_buffers_cleanup(struct dwc3 *dwc);
+ int dwc3_core_soft_reset(struct dwc3 *dwc);
+ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable);
+ 
+-static inline void dwc3_pre_set_role(struct dwc3 *dwc, enum usb_role role)
++static inline int dwc3_pre_set_role(struct dwc3 *dwc, enum usb_role role)
+ {
+ 	if (dwc->glue_ops && dwc->glue_ops->pre_set_role)
+-		dwc->glue_ops->pre_set_role(dwc, role);
++		return dwc->glue_ops->pre_set_role(dwc, role);
++	return 0;
+ }
+ 
+ static inline void dwc3_pre_run_stop(struct dwc3 *dwc, bool is_on)
+diff --git a/drivers/usb/dwc3/debugfs.c b/drivers/usb/dwc3/debugfs.c
+index 01ebd73198e03770b66ea948a9beb932470b6911..b09b5dff4af474908198b06e04587667fe581556 100644
+--- a/drivers/usb/dwc3/debugfs.c
++++ b/drivers/usb/dwc3/debugfs.c
+@@ -434,6 +434,10 @@ static ssize_t dwc3_mode_write(struct file *file,
+ 	u32			mode = 0;
+ 	char			buf[32];
+ 
++	/* The connector providers own both role and data-path selection. */
++	if (dwc->role_mux)
++		return -EBUSY;
++
+ 	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
+ 		return -EFAULT;
+ 
+diff --git a/drivers/usb/dwc3/drd.c b/drivers/usb/dwc3/drd.c
+index 55036466ec7aa4cbe976f36216f170297576e21a..6531abf858a8e34b933e1eb03a161dd4f7764812 100644
+--- a/drivers/usb/dwc3/drd.c
++++ b/drivers/usb/dwc3/drd.c
+@@ -8,6 +8,7 @@
+  */
+ 
+ #include <linux/extcon.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -499,10 +500,178 @@ static enum usb_role dwc3_usb_role_switch_get(struct usb_role_switch *sw)
+ 	return role;
+ }
+ 
++static int dwc3_mux_role_set(struct usb_role_switch *sw, enum usb_role role)
++{
++	struct dwc3_role_port *port = usb_role_switch_get_drvdata(sw);
++	struct dwc3 *dwc = port->dwc;
++	struct dwc3_role_mux *mux = dwc->role_mux;
++	enum usb_role selected_role;
++	unsigned long flags;
++	int selected, ret;
++	u32 mode;
++
++	if (role < USB_ROLE_NONE || role > USB_ROLE_DEVICE)
++		return -EINVAL;
++
++	mutex_lock(&mux->lock);
++	if (mux->stopping) {
++		ret = -ESHUTDOWN;
++		goto out;
++	}
++	if (READ_ONCE(mux->error)) {
++		ret = READ_ONCE(mux->error);
++		goto out;
++	}
++
++	port->role = role;
++	if (mux->ports[0].role != USB_ROLE_NONE)
++		selected = 0;
++	else if (mux->ports[1].role != USB_ROLE_NONE)
++		selected = 1;
++	else
++		selected = mux->desired_port;
++	selected_role = mux->ports[selected].role;
++	if (selected == mux->desired_port && selected_role == mux->desired_role) {
++		ret = 0;
++		goto out;
++	}
++
++	if (selected_role == USB_ROLE_HOST ||
++	    (selected_role == USB_ROLE_NONE &&
++	     dwc->role_switch_default_mode == USB_DR_MODE_HOST))
++		mode = DWC3_GCTL_PRTCAP_HOST;
++	else
++		mode = DWC3_GCTL_PRTCAP_DEVICE;
++
++	spin_lock_irqsave(&dwc->lock, flags);
++	mux->desired_port = selected;
++	mux->desired_role = selected_role;
++	dwc->desired_dr_role = mode;
++	spin_unlock_irqrestore(&dwc->lock, flags);
++	queue_work(system_freezable_wq, &dwc->drd_work);
++	flush_work(&dwc->drd_work);
++	ret = READ_ONCE(mux->error);
++out:
++	mutex_unlock(&mux->lock);
++	return ret;
++}
++
++static enum usb_role dwc3_mux_role_get(struct usb_role_switch *sw)
++{
++	struct dwc3_role_port *port = usb_role_switch_get_drvdata(sw);
++	struct dwc3_role_mux *mux = port->dwc->role_mux;
++	unsigned long flags;
++	enum usb_role role = USB_ROLE_NONE;
++
++	mutex_lock(&mux->lock);
++	spin_lock_irqsave(&port->dwc->lock, flags);
++	if (!READ_ONCE(mux->error) && mux->active_port == port->state)
++		role = port->role;
++	spin_unlock_irqrestore(&port->dwc->lock, flags);
++	mutex_unlock(&mux->lock);
++	return role;
++}
++
++static void dwc3_role_mux_unregister(struct dwc3 *dwc)
++{
++	struct dwc3_role_mux *mux = dwc->role_mux;
++	unsigned int i;
++
++	if (!mux)
++		return;
++
++	mutex_lock(&mux->lock);
++	mux->stopping = true;
++	mutex_unlock(&mux->lock);
++	for (i = 0; i < ARRAY_SIZE(mux->ports); i++) {
++		usb_role_switch_unregister(mux->ports[i].sw);
++		mux->ports[i].sw = NULL;
++		fwnode_handle_put(mux->ports[i].fwnode);
++		mux->ports[i].fwnode = NULL;
++	}
++}
++
++/* Returns one when the optional two-connector mux is configured. */
++static int dwc3_setup_role_mux(struct dwc3 *dwc, u32 mode)
++{
++	struct usb_role_switch_desc desc = {};
++	struct fwnode_handle *ep;
++	struct dwc3_role_mux *mux;
++	struct gpio_desc *select;
++	char name[64];
++	u32 state;
++	int ret, i;
++
++	select = devm_gpiod_get_optional(dwc->dev, "port-select", GPIOD_ASIS);
++	if (IS_ERR(select))
++		return PTR_ERR(select);
++	if (!select)
++		return 0;
++	ret = gpiod_get_value_cansleep(select);
++	if (ret < 0)
++		return ret;
++
++	mux = devm_kzalloc(dwc->dev, sizeof(*mux), GFP_KERNEL);
++	if (!mux)
++		return -ENOMEM;
++	mux->select = select;
++	mux->desired_port = ret;
++	mux->active_port = -1;
++	mutex_init(&mux->lock);
++	dwc->role_mux = mux;
++
++	fwnode_graph_for_each_endpoint(dev_fwnode(dwc->dev), ep) {
++		if (!fwnode_property_present(ep, "usb-role-switch"))
++			continue;
++		ret = fwnode_property_read_u32(ep, "mux-state", &state);
++		if (ret || state >= ARRAY_SIZE(mux->ports)) {
++			ret = -EINVAL;
++			goto put_ep;
++		}
++		if (mux->ports[state].fwnode) {
++			ret = -EINVAL;
++			goto put_ep;
++		}
++		mux->ports[state].fwnode = fwnode_handle_get(ep);
++		mux->ports[state].state = state;
++		mux->ports[state].dwc = dwc;
++	}
++	for (i = 0; i < ARRAY_SIZE(mux->ports); i++) {
++		if (!mux->ports[i].fwnode) {
++			ret = -EINVAL;
++			goto err;
++		}
++	}
++
++	/* All state is initialized before either role provider becomes visible. */
++	dwc3_set_mode(dwc, mode);
++	for (i = 0; i < ARRAY_SIZE(mux->ports); i++) {
++		snprintf(name, sizeof(name), "%s-port%d", dev_name(dwc->dev), i);
++		desc.name = name;
++		desc.fwnode = mux->ports[i].fwnode;
++		desc.set = dwc3_mux_role_set;
++		desc.get = dwc3_mux_role_get;
++		desc.driver_data = &mux->ports[i];
++		mux->ports[i].sw = usb_role_switch_register(dwc->dev, &desc);
++		if (IS_ERR(mux->ports[i].sw)) {
++			ret = PTR_ERR(mux->ports[i].sw);
++			goto err;
++		}
++	}
++	return 1;
++
++put_ep:
++	fwnode_handle_put(ep);
++err:
++	dwc3_drd_exit(dwc);
++	return ret;
++}
++
+ static int dwc3_setup_role_switch(struct dwc3 *dwc)
+ {
+ 	struct usb_role_switch_desc dwc3_role_switch = {NULL};
+ 	u32 mode;
++	int ret;
+ 
+ 	dwc->role_switch_default_mode = usb_get_role_switch_default_mode(dwc->dev);
+ 	if (dwc->role_switch_default_mode == USB_DR_MODE_HOST) {
+@@ -511,6 +680,10 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
+ 		dwc->role_switch_default_mode = USB_DR_MODE_PERIPHERAL;
+ 		mode = DWC3_GCTL_PRTCAP_DEVICE;
+ 	}
++	ret = dwc3_setup_role_mux(dwc, mode);
++	if (ret)
++		return ret < 0 ? ret : 0;
++
+ 	dwc3_set_mode(dwc, mode);
+ 
+ 	dwc3_role_switch.fwnode = dev_fwnode(dwc->dev);
+@@ -524,7 +697,7 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
+ 
+ 	if (dwc->dev->of_node) {
+ 		/* populate connector entry */
+-		int ret = devm_of_platform_populate(dwc->dev);
++		ret = devm_of_platform_populate(dwc->dev);
+ 
+ 		if (ret) {
+ 			usb_role_switch_unregister(dwc->role_sw);
+@@ -539,6 +712,7 @@ static int dwc3_setup_role_switch(struct dwc3 *dwc)
+ #else
+ #define ROLE_SWITCH 0
+ #define dwc3_setup_role_switch(x) 0
++static inline void dwc3_role_mux_unregister(struct dwc3 *dwc) {}
+ #endif
+ 
+ int dwc3_drd_init(struct dwc3 *dwc)
+@@ -595,6 +769,7 @@ void dwc3_drd_exit(struct dwc3 *dwc)
+ {
+ 	unsigned long flags;
+ 
++	dwc3_role_mux_unregister(dwc);
+ 	if (dwc->role_sw)
+ 		usb_role_switch_unregister(dwc->role_sw);
+ 
+diff --git a/drivers/usb/dwc3/dwc3-imx.c b/drivers/usb/dwc3/dwc3-imx.c
+index 396d76311120eb7bbb3b90e66369b79e4e3ed74f..68a1ec34c32a42773d5f377381d0720cadc1a72f 100644
+--- a/drivers/usb/dwc3/dwc3-imx.c
++++ b/drivers/usb/dwc3/dwc3-imx.c
+@@ -163,7 +163,7 @@ static irqreturn_t dwc3_imx_interrupt(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static void dwc3_imx_pre_set_role(struct dwc3 *dwc, enum usb_role role)
++static int dwc3_imx_pre_set_role(struct dwc3 *dwc, enum usb_role role)
+ {
+ 	if (role == USB_ROLE_HOST)
+ 		/*
+@@ -176,6 +176,8 @@ static void dwc3_imx_pre_set_role(struct dwc3 *dwc, enum usb_role role)
+ 		pm_runtime_dont_use_autosuspend(dwc->dev);
+ 	else
+ 		pm_runtime_use_autosuspend(dwc->dev);
++
++	return 0;
+ }
+ 
+ static struct dwc3_glue_ops dwc3_imx_glue_ops = {
+diff --git a/drivers/usb/dwc3/dwc3-imx8mp.c b/drivers/usb/dwc3/dwc3-imx8mp.c
+index ad1d6442bbf985c0164ba582fe6a96206b1ddbb5..a71283976b68aec8676c0706f5e7215218bbca76 100644
+--- a/drivers/usb/dwc3/dwc3-imx8mp.c
++++ b/drivers/usb/dwc3/dwc3-imx8mp.c
+@@ -158,7 +158,7 @@ static irqreturn_t dwc3_imx8mp_interrupt(int irq, void *_dwc3_imx)
+ 	return IRQ_HANDLED;
+ }
+ 
+-static void dwc3_imx_pre_set_role(struct dwc3 *dwc, enum usb_role role)
++static int dwc3_imx_pre_set_role(struct dwc3 *dwc, enum usb_role role)
+ {
+ 	if (role == USB_ROLE_HOST)
+ 		/*
+@@ -171,6 +171,8 @@ static void dwc3_imx_pre_set_role(struct dwc3 *dwc, enum usb_role role)
+ 		pm_runtime_dont_use_autosuspend(dwc->dev);
+ 	else
+ 		pm_runtime_use_autosuspend(dwc->dev);
++
++	return 0;
+ }
+ 
+ struct dwc3_glue_ops dwc3_imx_glue_ops = {
+diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+index d9f7bfcdc0cd3bbd58d027b0006144d0646bff71..8338f2914f5ae412f869216106e3fa3010e26c02 100644
+--- a/drivers/usb/dwc3/dwc3-qcom.c
++++ b/drivers/usb/dwc3/dwc3-qcom.c
+@@ -86,7 +86,6 @@ struct dwc3_qcom {
+ 	struct icc_path		*icc_path_ddr;
+ 	struct icc_path		*icc_path_apps;
+ 
+-	enum usb_role		current_role;
+ 	bool			has_eusb2_phy;
+ };
+ 
+@@ -641,28 +640,21 @@ static int dwc3_qcom_setup_irq(struct dwc3_qcom *qcom, struct platform_device *p
+ 	return devm_add_action_or_reset(qcom->dev, dwc3_qcom_restore_wake_irq_types, qcom);
+ }
+ 
+-static void dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_role)
++static int dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_role)
+ {
+ 	struct dwc3_qcom *qcom = to_dwc3_qcom(dwc);
++	int ret;
+ 
+-	if (qcom->current_role == next_role)
+-		return;
+-
+-	if (pm_runtime_resume_and_get(qcom->dev)) {
+-		dev_dbg(qcom->dev, "Failed to resume device\n");
+-		return;
+-	}
++	ret = pm_runtime_resume_and_get(qcom->dev);
++	if (ret < 0)
++		return ret;
+ 
+-	if (qcom->current_role == USB_ROLE_DEVICE)
+-		dwc3_qcom_vbus_override_enable(qcom, false);
+-	else if (qcom->current_role != USB_ROLE_DEVICE)
+-		dwc3_qcom_vbus_override_enable(qcom, true);
++	dwc3_qcom_vbus_override_enable(qcom, next_role == USB_ROLE_DEVICE);
+ 
+ 	pm_runtime_mark_last_busy(qcom->dev);
+ 	pm_runtime_put_sync(qcom->dev);
+ 
+-	/* Role changes are serialized by dwc->mutex in drd_work */
+-	qcom->current_role = next_role;
++	return 0;
+ }
+ 
+ static void dwc3_qcom_run_stop_notifier(struct dwc3 *dwc, bool is_on)
+@@ -783,18 +775,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+ 
+ 	qcom->mode = usb_get_dr_mode(dev);
+ 
+-	if (qcom->mode == USB_DR_MODE_HOST) {
+-		qcom->current_role = USB_ROLE_HOST;
+-	} else if (qcom->mode == USB_DR_MODE_PERIPHERAL) {
+-		qcom->current_role = USB_ROLE_DEVICE;
+-		dwc3_qcom_vbus_override_enable(qcom, true);
+-	} else {
+-		if ((device_property_read_bool(dev, "usb-role-switch")) &&
+-		    (usb_get_role_switch_default_mode(dev) == USB_DR_MODE_HOST))
+-			qcom->current_role = USB_ROLE_HOST;
+-		else
+-			qcom->current_role = USB_ROLE_DEVICE;
+-	}
++	dwc3_qcom_vbus_override_enable(qcom, qcom->mode == USB_DR_MODE_PERIPHERAL);
+ 
+ 	qcom->dwc.glue_ops = &dwc3_qcom_glue_ops;
+ 
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index 9164698fffd8aef62f76cc24ba44c1b919aa9070..93fcec4464447a26684c0b8dd460c69716eef699 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -5021,6 +5021,7 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ 	usb_del_gadget(dwc->gadget);
+ 	dwc3_gadget_free_endpoints(dwc);
+ 	usb_put_gadget(dwc->gadget);
++	dwc->gadget = NULL;
+ 	dma_free_coherent(dwc->sysdev, DWC3_BOUNCE_SIZE, dwc->bounce,
+ 			  dwc->bounce_addr);
+ 	kfree(dwc->setup_buf);
+diff --git a/drivers/usb/host/xhci-ext-caps.h b/drivers/usb/host/xhci-ext-caps.h
+index 5c302c7060cf03e59b666b182024fc98bbd7a2d9..f6db883c4267d3729d228d1ad2325c16b044ed2a 100644
+--- a/drivers/usb/host/xhci-ext-caps.h
++++ b/drivers/usb/host/xhci-ext-caps.h
+@@ -76,6 +76,7 @@
+ /* command register values to disable interrupts and halt the HC */
+ /* start/stop HC execution - do not write unless HC is halted*/
+ #define XHCI_CMD_RUN		(1 << 0)
++#define XHCI_CMD_RESET		BIT(1)
+ /* Event Interrupt Enable - get irq when EINT bit is set in USBSTS register */
+ #define XHCI_CMD_EIE		(1 << 2)
+ /* Host System Error Interrupt Enable - get irq when HSEIE bit set in USBSTS */
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 09fb48780cd503472bdc75bf29a78c9392fe1161..defef2161984f36dc2cccf0c41f3575d3df7f237 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -129,7 +129,7 @@ struct xhci_op_regs {
+  * PCI config regs).  HC does NOT drive a USB reset on the downstream ports.
+  * The xHCI driver must reinitialize the xHC after setting this bit.
+  */
+-#define CMD_RESET	BIT(1)
++#define CMD_RESET	XHCI_CMD_RESET
+ /* Event Interrupt Enable - a '1' allows interrupts from the host controller */
+ #define CMD_EIE		XHCI_CMD_EIE
+ /* Host System Error Interrupt Enable - get out-of-band signal for HC errors */
+diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+index 31b30539eefbc9dd2c4d41dac15670d4bba49089..c549382c392117bf99ece88f27600b5dfd432159 100644
+--- a/drivers/usb/roles/class.c
++++ b/drivers/usb/roles/class.c
+@@ -164,6 +164,32 @@ usb_role_switch_is_parent(struct fwnode_handle *fwnode)
+ 	return dev ? to_role_switch(dev) : ERR_PTR(-EPROBE_DEFER);
+ }
+ 
++static struct usb_role_switch *
++usb_role_switch_at_endpoint(struct fwnode_handle *fwnode)
++{
++	struct fwnode_handle *ep, *remote, *parent;
++	struct usb_role_switch *sw;
++	bool available;
++
++	fwnode_graph_for_each_endpoint(fwnode, ep) {
++		parent = fwnode_graph_get_remote_port_parent(ep);
++		available = fwnode_device_is_available(parent);
++		fwnode_handle_put(parent);
++		if (!available)
++			continue;
++
++		remote = fwnode_graph_get_remote_endpoint(ep);
++		sw = usb_role_switch_match(remote, "usb-role-switch", NULL);
++		fwnode_handle_put(remote);
++		if (sw) {
++			fwnode_handle_put(ep);
++			return sw;
++		}
++	}
++
++	return NULL;
++}
++
+ /**
+  * usb_role_switch_get - Find USB role switch linked with the caller
+  * @dev: The caller device
+@@ -176,6 +202,8 @@ struct usb_role_switch *usb_role_switch_get(struct device *dev)
+ 	struct usb_role_switch *sw;
+ 
+ 	sw = usb_role_switch_is_parent(dev_fwnode(dev));
++	if (!sw)
++		sw = usb_role_switch_at_endpoint(dev_fwnode(dev));
+ 	if (!sw)
+ 		sw = device_connection_find_match(dev, "usb-role-switch", NULL,
+ 						  usb_role_switch_match);
+@@ -199,6 +227,8 @@ struct usb_role_switch *fwnode_usb_role_switch_get(struct fwnode_handle *fwnode)
+ 	struct usb_role_switch *sw;
+ 
+ 	sw = usb_role_switch_is_parent(fwnode);
++	if (!sw)
++		sw = usb_role_switch_at_endpoint(fwnode);
+ 	if (!sw)
+ 		sw = fwnode_connection_find_match(fwnode, "usb-role-switch",
+ 						  NULL, usb_role_switch_match);
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index ef9b1c9ce73f1d9d7fd937863487c5a06466d76b..24d3b193dcdc481edac22edfa539f0f2549cad65 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1347,6 +1347,19 @@ static void ucsi_unregister_partner(struct ucsi_connector *con)
+ 	con->partner = NULL;
+ }
+ 
++static bool ucsi_partner_has_usb(struct ucsi_connector *con)
++{
++	if (!UCSI_CONSTAT(con, CONNECTED))
++		return false;
++
++	if (UCSI_CONSTAT(con, PARTNER_FLAG_USB))
++		return true;
++
++	return (con->ucsi->quirks & UCSI_USB4_IMPLIES_USB) &&
++		(UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN3) ||
++		 UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN4));
++}
++
+ static void ucsi_partner_change(struct ucsi_connector *con)
+ {
+ 	enum usb_role u_role = USB_ROLE_NONE;
+@@ -1389,10 +1402,7 @@ static void ucsi_partner_change(struct ucsi_connector *con)
+ 			typec_partner_set_usb_mode(con->partner, USB_MODE_USB4);
+ 	}
+ 
+-	if ((!UCSI_CONSTAT(con, PARTNER_FLAG_USB)) &&
+-	    ((con->ucsi->quirks & UCSI_USB4_IMPLIES_USB) &&
+-	     (!(UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN3) ||
+-		UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN4)))))
++	if (!ucsi_partner_has_usb(con))
+ 		u_role = USB_ROLE_NONE;
+ 
+ 	ret = usb_role_switch_set_role(con->usb_role_sw, u_role);
+@@ -1842,6 +1852,8 @@ static struct fwnode_handle *ucsi_find_fwnode(struct ucsi_connector *con)
+ 	return NULL;
+ }
+ 
++static void ucsi_unregister_port(struct ucsi_connector *con);
++
+ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ {
+ 	struct typec_capability *cap = &con->typec_cap;
+@@ -1869,9 +1881,12 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 
+ 	cap->fwnode = ucsi_find_fwnode(con);
+ 	con->usb_role_sw = fwnode_usb_role_switch_get(cap->fwnode);
+-	if (IS_ERR(con->usb_role_sw))
+-		return dev_err_probe(ucsi->dev, PTR_ERR(con->usb_role_sw),
+-			"con%d: failed to get usb role switch\n", con->num);
++	if (IS_ERR(con->usb_role_sw)) {
++		ret = dev_err_probe(ucsi->dev, PTR_ERR(con->usb_role_sw),
++				    "con%d: failed to get usb role switch\n", con->num);
++		con->usb_role_sw = NULL;
++		goto out_put;
++	}
+ 
+ 	/* Delay other interactions with the con until registration is complete */
+ 	mutex_lock(&con->lock);
+@@ -1881,7 +1896,7 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	command |= UCSI_CONNECTOR_NUMBER(con->num);
+ 	ret = ucsi_send_command(ucsi, command, &con->cap, sizeof(con->cap));
+ 	if (ret < 0)
+-		goto out_unlock;
++		goto out;
+ 
+ 	if (UCSI_CONCAP(con, OPMODE_DRP)) {
+ 		cap->data = TYPEC_PORT_DRD;
+@@ -1993,7 +2008,7 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	}
+ 
+ 	/* Only notify USB controller if partner supports USB data */
+-	if (!(UCSI_CONSTAT(con, PARTNER_FLAG_USB)))
++	if (!ucsi_partner_has_usb(con))
+ 		u_role = USB_ROLE_NONE;
+ 
+ 	ret = usb_role_switch_set_role(con->usb_role_sw, u_role);
+@@ -2013,14 +2028,11 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	trace_ucsi_register_port(con->num, con);
+ 
+ out:
+-	fwnode_handle_put(cap->fwnode);
+-out_unlock:
+ 	mutex_unlock(&con->lock);
+-
+-	if (ret && con->wq) {
+-		destroy_workqueue(con->wq);
+-		con->wq = NULL;
+-	}
++out_put:
++	fwnode_handle_put(cap->fwnode);
++	if (ret)
++		ucsi_unregister_port(con);
+ 
+ 	return ret;
+ }
+@@ -2028,6 +2040,7 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ static void ucsi_unregister_port(struct ucsi_connector *con)
+ {
+ 	struct ucsi_work *uwork;
++	int ret;
+ 
+ 	if (con->wq) {
+ 		mutex_lock(&con->lock);
+@@ -2049,6 +2062,13 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
+ 		ucsi_unregister_partner(con);
+ 	}
+ 
++	ret = usb_role_switch_set_role(con->usb_role_sw, USB_ROLE_NONE);
++	if (ret)
++		dev_warn(con->ucsi->dev, "con%d: failed to clear USB role: %d\n",
++			 con->num, ret);
++	usb_role_switch_put(con->usb_role_sw);
++	con->usb_role_sw = NULL;
++
+ 	ucsi_unregister_altmodes(con, UCSI_RECIPIENT_CON);
+ 	ucsi_unregister_port_psy(con);
+ 
+@@ -2487,6 +2507,7 @@ void ucsi_unregister(struct ucsi *ucsi)
+ 	}
+ 
+ 	kfree(ucsi->connector);
++	ucsi->connector = NULL;
+ }
+ EXPORT_SYMBOL_GPL(ucsi_unregister);
+ 
+-- 
+2.53.0
+

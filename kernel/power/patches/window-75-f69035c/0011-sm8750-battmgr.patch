@@ -1,0 +1,251 @@
+From 5fb48597d1a6fc62b17bfec957c74fff6af6277d Mon Sep 17 00:00:00 2001
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Date: Thu, 31 Dec 2026 08:26:37 +0800
+Subject: [PATCH] power: supply: qcom_battmgr: reconcile SM8750 with upstream
+ USB limits
+
+Use one setter. Keep firmware-specific limit checks, reply validation and replay on SM8750 without restricting the other variants. Keep the Taoyao property mapping, temperature and client teardown changes.
+---
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml    |   6 ++
+ drivers/power/supply/qcom_battmgr.c           | 100 ++++++++++++++++--
+ 2 files changed, 97 insertions(+), 9 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+index 8ca057c4e3e613e09c35c95e359e2af6ac8bcb9b..03022e090e73ad2b913bca0d4185c1463f5cc18f 100644
+--- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
++++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
+@@ -60,6 +60,12 @@ properties:
+   '#size-cells':
+     const: 0
+ 
++  qcom,battery-current-inverted:
++    type: boolean
++    description:
++      The firmware reports negative battery current while charging and positive
++      current while discharging, opposite to the power supply interface convention.
++
+   orientation-gpios:
+     description: Array of input gpios for the Type-C connector orientation indication.
+       The GPIO indication is used to detect the orientation of the Type-C connector.
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 9015e735941de74702c219aa0bddfc384946ad02..4cc55b0e4544ae8a4031856fa1fa66eef2f4d95f 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -23,6 +23,7 @@ enum qcom_battmgr_variant {
+ 	QCOM_BATTMGR_SC8280XP,
+ 	QCOM_BATTMGR_SM8350,
+ 	QCOM_BATTMGR_SM8550,
++	QCOM_BATTMGR_SM8750,
+ 	QCOM_BATTMGR_TAOYAO,
+ 	QCOM_BATTMGR_X1E80100,
+ };
+@@ -300,6 +301,8 @@ struct qcom_battmgr_usb {
+ 	unsigned int current_limit;
+ 	unsigned int usb_type;
+ 	int temperature;
++	int requested_current_limit;
++	bool current_limit_set;
+ };
+ 
+ struct qcom_battmgr_wireless {
+@@ -327,6 +330,7 @@ struct qcom_battmgr {
+ 	struct completion ack;
+ 
+ 	bool service_up;
++	bool current_inverted;
+ 
+ 	struct qcom_battmgr_info info;
+ 	struct qcom_battmgr_status status;
+@@ -534,6 +538,9 @@ static int qcom_battmgr_bat_sm8350_update(struct qcom_battmgr *battmgr,
+ 	unsigned int prop;
+ 	int ret;
+ 
++	if (battmgr->variant == QCOM_BATTMGR_SM8750 && psp == POWER_SUPPLY_PROP_POWER_NOW)
++		return -ENODATA;
++
+ 	if (battmgr->variant == QCOM_BATTMGR_TAOYAO) {
+ 		if (psp >= ARRAY_SIZE(taoyao_bat_prop_map))
+ 			return -EINVAL;
+@@ -606,8 +613,8 @@ static int qcom_battmgr_bat_get_property(struct power_supply *psy,
+ 		ret = qcom_battmgr_bat_sc8280xp_update(battmgr, psp);
+ 	else
+ 		ret = qcom_battmgr_bat_sm8350_update(battmgr, psp);
+-	if (ret < 0)
+-		return ret;
++	if (ret)
++		return ret < 0 ? ret : -EREMOTEIO;
+ 
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_STATUS:
+@@ -642,6 +649,11 @@ static int qcom_battmgr_bat_get_property(struct power_supply *psy,
+ 		break;
+ 	case POWER_SUPPLY_PROP_CURRENT_NOW:
+ 		val->intval = battmgr->status.current_now;
++		if (battmgr->current_inverted) {
++			if (val->intval == INT_MIN)
++				return -ERANGE;
++			val->intval = -val->intval;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_POWER_NOW:
+ 		val->intval = battmgr->status.power_now;
+@@ -998,9 +1010,10 @@ static const enum power_supply_property sm8550_bat_props[] = {
+ 	POWER_SUPPLY_PROP_TIME_TO_EMPTY_AVG,
+ 	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
+ 	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
+-	POWER_SUPPLY_PROP_POWER_NOW,
+ 	POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD,
+ 	POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD,
++	/* Keep last: SM8750 reports maximum load instead of present power. */
++	POWER_SUPPLY_PROP_POWER_NOW,
+ };
+ 
+ static const struct power_supply_desc sm8550_bat_psy_desc = {
+@@ -1013,6 +1026,16 @@ static const struct power_supply_desc sm8550_bat_psy_desc = {
+ 	.property_is_writeable = qcom_battmgr_bat_is_writeable,
+ };
+ 
++static const struct power_supply_desc sm8750_bat_psy_desc = {
++	.name = "qcom-battmgr-bat",
++	.type = POWER_SUPPLY_TYPE_BATTERY,
++	.properties = sm8550_bat_props,
++	.num_properties = ARRAY_SIZE(sm8550_bat_props) - 1,
++	.get_property = qcom_battmgr_bat_get_property,
++	.set_property = qcom_battmgr_bat_set_property,
++	.property_is_writeable = qcom_battmgr_bat_is_writeable,
++};
++
+ static int qcom_battmgr_ac_get_property(struct power_supply *psy,
+ 					enum power_supply_property psp,
+ 					union power_supply_propval *val)
+@@ -1129,6 +1152,30 @@ static int qcom_battmgr_usb_get_property(struct power_supply *psy,
+ 	return 0;
+ }
+ 
++/* Called with battmgr->lock held, like every other property transaction. */
++static int qcom_battmgr_set_usb_current_limit(struct qcom_battmgr *battmgr, int ua)
++{
++	int ret;
++
++	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_GET,
++					    USB_ADAP_TYPE, 0);
++	if (ret)
++		return ret < 0 ? ret : -EREMOTEIO;
++
++	/* Other charger types negotiate their input limit in firmware. */
++	switch (battmgr->usb.usb_type) {
++	case POWER_SUPPLY_USB_TYPE_SDP:
++	case POWER_SUPPLY_USB_TYPE_CDP:
++	case POWER_SUPPLY_USB_TYPE_PD:
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
++					    USB_INPUT_CURR_LIMIT, ua);
++}
++
+ static const enum power_supply_property sc8280xp_usb_props[] = {
+ 	POWER_SUPPLY_PROP_ONLINE,
+ };
+@@ -1165,8 +1212,16 @@ static int qcom_battmgr_usb_set_property(struct power_supply *psy,
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&battmgr->lock);
+-	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+-					    USB_INPUT_CURR_LIMIT, pval->intval);
++	if (battmgr->variant == QCOM_BATTMGR_SM8750) {
++		ret = qcom_battmgr_set_usb_current_limit(battmgr, pval->intval);
++		if (!ret) {
++			battmgr->usb.requested_current_limit = pval->intval;
++			battmgr->usb.current_limit_set = true;
++		}
++	} else {
++		ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
++						    USB_INPUT_CURR_LIMIT, pval->intval);
++	}
+ 	mutex_unlock(&battmgr->lock);
+ 
+ 	return ret;
+@@ -1630,6 +1685,18 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 			break;
+ 		}
+ 		break;
++	case BATTMGR_USB_PROPERTY_SET:
++		if (battmgr->variant != QCOM_BATTMGR_SM8750) {
++			battmgr->error = 0;
++			break;
++		}
++		if (payload_len != sizeof(resp->intval) ||
++		    le32_to_cpu(resp->intval.property) != USB_INPUT_CURR_LIMIT) {
++			battmgr->error = -EPROTO;
++			break;
++		}
++		battmgr->error = le32_to_cpu(resp->intval.result) ? -EREMOTEIO : 0;
++		break;
+ 	case BATTMGR_USB_PROPERTY_GET:
+ 		property = le32_to_cpu(resp->intval.property);
+ 		if (payload_len != sizeof(resp->intval)) {
+@@ -1712,7 +1779,6 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 		break;
+ 	case BATTMGR_REQUEST_NOTIFICATION:
+ 	case BATTMGR_CHG_CTRL_LIMIT_EN:
+-	case BATTMGR_USB_PROPERTY_SET:
+ 		battmgr->error = 0;
+ 		break;
+ 	default:
+@@ -1751,9 +1817,19 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ 
+ 	mutex_lock(&battmgr->lock);
+ 	ret = qcom_battmgr_request(battmgr, &req, sizeof(req));
+-	mutex_unlock(&battmgr->lock);
+-	if (ret)
++	if (ret) {
+ 		dev_err(battmgr->dev, "failed to request power notifications\n");
++		goto out;
++	}
++
++	if (battmgr->usb.current_limit_set) {
++		ret = qcom_battmgr_set_usb_current_limit(battmgr,
++							 battmgr->usb.requested_current_limit);
++		if (ret)
++			dev_warn(battmgr->dev, "failed to restore USB current limit: %d\n", ret);
++	}
++out:
++	mutex_unlock(&battmgr->lock);
+ }
+ 
+ static void qcom_battmgr_release_client(void *data)
+@@ -1785,6 +1861,7 @@ static const struct of_device_id qcom_battmgr_of_variants[] = {
+ 	{ .compatible = "qcom,sc8180x-pmic-glink", .data = (void *)QCOM_BATTMGR_SC8280XP },
+ 	{ .compatible = "qcom,sc8280xp-pmic-glink", .data = (void *)QCOM_BATTMGR_SC8280XP },
+ 	{ .compatible = "qcom,sm8550-pmic-glink", .data = (void *)QCOM_BATTMGR_SM8550 },
++	{ .compatible = "qcom,sm8750-pmic-glink", .data = (void *)QCOM_BATTMGR_SM8750 },
+ 	{ .compatible = "qcom,x1e80100-pmic-glink", .data = (void *)QCOM_BATTMGR_X1E80100 },
+ 	{ .compatible = "xiaomi,taoyao-pmic-glink", .data = (void *)QCOM_BATTMGR_TAOYAO },
+ 	/* Unmatched devices falls back to QCOM_BATTMGR_SM8350 */
+@@ -1809,6 +1886,8 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 		return -ENOMEM;
+ 
+ 	battmgr->dev = dev;
++	battmgr->current_inverted = device_property_read_bool(dev->parent,
++							      "qcom,battery-current-inverted");
+ 
+ 	psy_cfg.drv_data = battmgr;
+ 	psy_cfg.fwnode = dev_fwnode(&adev->dev);
+@@ -1860,7 +1939,10 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 			return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
+ 					     "failed to register wireless charing power supply\n");
+ 	} else {
+-		if (battmgr->variant == QCOM_BATTMGR_SM8550)
++		if (battmgr->variant == QCOM_BATTMGR_SM8750) {
++			battmgr->unit = QCOM_BATTMGR_UNIT_mAh;
++			psy_desc = &sm8750_bat_psy_desc;
++		} else if (battmgr->variant == QCOM_BATTMGR_SM8550)
+ 			psy_desc = &sm8550_bat_psy_desc;
+ 		else
+ 			psy_desc = &sm8350_bat_psy_desc;
+-- 
+2.53.0
+

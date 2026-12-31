@@ -1,0 +1,11 @@
+case	UTS	refusal	registered	run_init	unpack_fail	panic_or_oops	check	serial_sha256
+full-chain	7.4.0-elden-w75probe-g9766fd32f903	0	0	2	0	0	EFI+fbcon	0230bdd8b2b22f721b34b8ae9f56e74189105fb113d212ddf42027e3a1cd7d8d
+guard	7.4.0-elden-w75probe-g9766fd32f903	2	0	2	0	0	overlap refused	b6a671f3f3131f30a6ba1a4e2cdbb011092812030af2fd9e1d2d3ec026f367e5
+reserved	7.4.0-elden-w75probe-g9766fd32f903	1	0	2	0	0	overlap refused	006b4ace78085e5386482dcb5d66fa7aa874965c6110ce84886d274bd60f9529
+retain	7.4.0-elden-w75probe-g9766fd32f903	2	0	2	0	0	overlap refused	8528194072b181a3ecf8f5d5728ce2edfbb583989b6fb503c7812abc03e9ccd1
+boundary	7.4.0-elden-w75probe-g9766fd32f903	2	0	2	0	0	overlap refused	2da3c6db583c47e0d446ebf8ae6bcb997dd0c7d07cb48d1bbd6e4ec2f65b5b28
+bootconfig-tail	7.4.0-elden-w75probe-g9766fd32f903	2	0	2	0	0	overlap refused (19 bytes 3 nodes)	c0b734fe5b79ea263d0ea8f0f0efed5114b24921a03ca7eaa1d9021976f000ba
+separate	7.4.0-elden-w75probe-g9766fd32f903	0	1	2	0	0	nonoverlap registered	a322cfa702a092873a916af4cb66db86da57cf83516e59058385a74ed5cf4a7b
+negative	7.4.0-elden-w75probe-g52ca02d0c776	0	16	0	16	42	v3 removed; invalid magic then Oops	7e684858dc8fa774c6e3baa77dc41c095b45a4b79a870c8b7b6d4296e788507a
+with	7.4.0-elden-w75probe-g9766fd32f903	0	0	1	0	0	QEMU-CRASHKERNEL=671088640	6e22230fae0351c9f51669d7edc33058f231a53eb1f10980df69b4a7560216b2
+without	7.4.0-elden-w75probe-g9766fd32f903	0	0	1	0	0	QEMU-CRASHKERNEL=0	5ce6b05982460fcfec8b9e2fd5b5067fa17947cc795427c04abe6bafcc33116d
