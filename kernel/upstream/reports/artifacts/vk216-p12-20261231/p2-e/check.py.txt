@@ -1,0 +1,58 @@
+"""Run with Python 3 from repository root; read-only git show, no checkout or network."""
+from pathlib import Path
+import re
+from subprocess import check_output
+
+D, T, W = '69c52fc03802', 'f69035c81d74', '9766fd32f903'
+soc = 'arch/arm64/boot/dts/qcom/sm8750'
+files = Path('kernel/build/reports/artifacts/daily-elden-20261230T044140Z/H04/decisions.tsv')
+paths = [row.split('\t')[1] for row in files.read_text().splitlines()[1:] if row]
+
+def src(rev, path):
+    return check_output(['git', '-C', 'kernel/cache/src/elden-75-window', 'show', rev+':'+path], text=True)
+
+def node(tree, name):
+    start = tree.index(name + ' {') + len(name) + 1
+    depth = 0
+    for pos in range(start, len(tree)):
+        depth += (tree[pos] == '{') - (tree[pos] == '}')
+        if depth == 0:
+            return tree[start:pos+1]
+    raise ValueError(name)
+
+def supplies(block):
+    return dict(re.findall(r'([\w-]+)-supply = <&(\w+)>;', block))
+
+assert len(set(paths)) == len(paths) == 23
+assert all(src(D, p) == src(W, p) for p in paths)
+print('D=W H04: 23/23')
+assert not re.search(r'^\s*(wifi@|bluetooth\s*\{)', src(T, soc+'.dtsi'), re.M)
+for rev, board, chip, dev in [(T,'mtp','7850','1107'), (D,'lenovo-elden','7861','110e'), (W,'lenovo-elden','7861','110e')]:
+    dt = src(rev, soc+'-'+board+'.dts')
+    parents = src(rev, soc+'.dtsi')
+    assert all(k+':' in parents for k in ('uart14','pcieport0'))
+    pmu = node(dt, 'wcn'+chip+'-pmu')
+    bt = node(node(dt, '&uart14'), 'bluetooth')
+    wifi = node(node(dt, '&pcieport0'), 'wifi@0')
+    assert 'pci17cb,'+dev in wifi and 'qcom,wcn'+chip+'-bt' in bt
+    b, w = supplies(bt), supplies(wifi)
+    ldos = set(re.findall(r'(\w+): ldo\d+ \{', node(pmu,'regulators')))
+    assert len(b)==7 and len(w)==9 and b.items() <= w.items() and set(w.values()) <= ldos
+    assert b['vddaon']+': ldo1 {' in pmu
+    print(rev, board, dev, 'BT/WLAN', len(b), len(w), 'AON', b['vddaon'])
+
+# Narrow predicates for D's selected OF paths. Not DT validation or a live probe.
+def matches(tree):
+    return tuple(token in src(tree, path) for token, path in [
+        ('qcom,wcn7861-pmu','drivers/power/sequencing/pwrseq-qcom-wcn.c'),
+        ('pci17cb,110e','drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.c'),
+        ('0x110e','drivers/net/wireless/ath/ath12k/wifi7/pci.c'),
+        ('qcom,wcn7861-bt','drivers/bluetooth/hci_qca.c'),
+        ('qcom,wcn7850-bt','drivers/bluetooth/hci_qca.c')])
+assert matches(T) == (False,False,False,False,True)
+assert matches(D) == (True,)*5
+print('7861 PMU / 110e pwrctrl / PCI / BT exact / BT fallback: T 00001 D 11111')
+assert 'qcadev->oper_speed != 8000000' in src(D, 'drivers/bluetooth/hci_qca.c')
+assert 'max-speed = <8000000>' in bt
+assert 'firmware-name' in bt
+print('D BT speed predicate (two names):', [(speed, speed==8000000) for speed in (3200000,8000000)])

@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Cross-check the same elden DTB against upstream, posted, and local bindings.
+
+Usage: python3 -B schema.py.txt /path/to/T.dtb /path/to/W.dtb
+Requires Git, dtc/fdtget/fdtput and dtschema 2026.9. No checkout or network.
+"""
+from collections import Counter
+import csv
+import hashlib
+import json
+from pathlib import Path
+import subprocess as sp
+import sys
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+KERNEL = HERE.parents[3]
+LINUX = KERNEL / 'cache/src/elden-75-window'
+BINDINGS = 'Documentation/devicetree/bindings'
+PATCHES = {
+    '15045554': 'nt36536/dts/drafts/nt36536-ts-20261201-v5-20261202/0004*.patch',
+    '15045556': 'nt36536/dts/drafts/nt36536-ts-20261201-v5-20261202/0006*.patch',
+    '15045557': 'nt36536/display/drafts/nt36536-ts-20261201-v5-20261202/0007*.patch',
+    '15065049': 'aw86927/dts/drafts/aw86927-v5-prep-20261207/v5-0003*.patch',
+    '15100587': 'dts/drafts/wcn7861-bt-v6-20261215/0001*.patch',
+    '15132016': 'dwc3/usb/drafts/dwc3-v19-20261229/v19-0001*.patch',
+    '15126719': 'm8-mdss/display/drafts/m8-mdss-v9-20261218/v9-0001*.patch',
+}
+SHA = {
+    'T': '2ec497ac05cfe7f8c23322d33f42c61139c1fdf0b617ce4919a01d959b09195b',
+    'W': '7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f',
+    'V': 'd0245ca0a5425bd563edd8cf2730225f948be6cee0bd40ddb47b18c55a6e31e7',
+}
+
+
+def command(*args, **kwargs):
+    return sp.run(args, check=True, **kwargs)
+
+
+def schema(root, label, rev):
+    tree = root / label
+    tree.mkdir()
+    archive = root / 'bindings.tar'
+    command('git', '-C', LINUX, 'archive', '-o', archive, rev, BINDINGS)
+    command('tar', '-xf', archive, '-C', tree)
+    if label == 'C':
+        with (HERE.parent / 'vk216-align-20261231/manifest.tsv').open() as f:
+            hashes = {x['PW']: x['sha256_utf8_diff'] for x in csv.DictReader(f, delimiter='\t')}
+        for pw, pattern in PATCHES.items():
+            mail, = KERNEL.glob(pattern)
+            raw = mail.read_bytes()
+            raw = raw[raw.index(b'diff --git '):].split(b'\n-- \n')[0]
+            diff, = (b for b in (raw, raw + b'\n') if hashlib.sha256(b).hexdigest() == hashes[pw])
+            command('git', '-C', tree, 'apply', '--whitespace=error', '--include=' + BINDINGS + '/**', input=diff)
+    command('dt-mk-schema', '-j', '-o', label + '.json', tree / BINDINGS, cwd=root)
+
+
+def validate(root, case):
+    binding, board = case
+    output = root / (case + '.json')
+    command('dt-validate', '-s', binding + '.json', '-m', '--json-output', output,
+            board + '.dtb', cwd=root, stdout=sp.DEVNULL, stderr=sp.DEVNULL)
+    diagnostics = json.loads(output.read_text())
+    counts = Counter((d['node'], d['type'], d.get('schema', '').split('/schemas/')[-1] or '-')
+                     for d in diagnostics)
+    print(case, Counter(d['type'] for d in diagnostics), len({d['node'] for d in diagnostics}), 'nodes')
+    return counts
+
+
+def audit(root, upstream, port):
+    for key, original in [('T', upstream), ('W', port)]:
+        data = Path(original).read_bytes()
+        if hashlib.sha256(data).hexdigest() != SHA[key]:
+            raise ValueError('wrong DTB: ' + key)
+        (root / (key + '.dtb')).write_bytes(data)
+    v = root / 'V.dtb'
+    v.write_bytes((root / 'W.dtb').read_bytes())
+    mdss = '/soc@0/display-subsystem@ae00000'
+    dispcc, zero = sp.check_output(['fdtget', '-t', 'x', v, mdss, 'resets'], text=True).split()
+    command('fdtput', '-t', 'x', v, mdss, 'resets', dispcc, zero, dispcc, '1')
+    if hashlib.sha256(v.read_bytes()).hexdigest() != SHA['V']:
+        raise ValueError('second-reset DTB differs from the v9 build')
+    for label, ref in [('T', 'f69035c81d74'), ('W', '9766fd32f903'), ('C', 'f69035c81d74')]:
+        schema(root, label, ref)
+    results = {case: validate(root, case) for case in ['TT', 'WW', 'TW', 'CW', 'CV']}
+    if results['TT'] or results['WW']:
+        raise ValueError('unexpected native baseline diagnostic')
+    with (HERE / 'schema.tsv').open() as f:
+        rows = list(csv.reader(f, delimiter='\t'))[1:]
+    for i, case in enumerate(['TW', 'CW', 'CV'], 3):
+        expected = {tuple(r[:3]): int(r[i]) for r in rows if int(r[i])}
+        if results[case] != expected:
+            raise ValueError('check diagnostics: ' + case)
+    print('schema.tsv OK')
+
+
+if __name__ == '__main__':
+    with TemporaryDirectory() as tmp:
+        audit(Path(tmp), *sys.argv[1:])

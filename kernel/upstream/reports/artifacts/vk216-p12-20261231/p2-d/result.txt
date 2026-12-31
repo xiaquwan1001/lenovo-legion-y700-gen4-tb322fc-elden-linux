@@ -1,0 +1,9 @@
+gc08a8 0x03f0 0x08a8 != gc08a3 0x08a3
+s5kjns 0x0000 0x38ee != s5kjn1 0x38e1
+s5kjns 0x0000 0x38ee != s5kjn5 0x38e5
+OF candidates: ['gt9764'] => ['gt9764', 'dw9768']
+rear 3 [0, 1, 2, 3] [1, 2, 3, 4] [True, False, True]
+front 4 [0, 1, 2, 3] [1, 2, 3, 4] [True, False, True]
+LAST stopped/drc False True W vs v2#17 EOS: True False
+LAST stopped/drc False False W vs v2#17 EOS: True True
+LAST stopped/drc True True W vs v2#17 EOS: False False

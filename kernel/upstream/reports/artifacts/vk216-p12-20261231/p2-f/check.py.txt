@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Run from repo root: python3 .../check.py.txt. Read-only, fixed D/T/W."""
+from subprocess import check_output
+import re
+
+D, T, W = '69c52fc03802', 'f69035c81d74', '9766fd32f903'
+DT = 'arch/arm64/boot/dts/qcom/'
+F = 'drivers/leds/flash/leds-qcom-flash.c'
+A = 'drivers/iio/adc/'
+
+def show(ref, path):
+    return check_output(['git', '-C', 'kernel/cache/src/elden-75-window',
+                         'show', ref + ':' + path], text=True)
+
+def number(src, key):
+    return int(re.search(r'#define\s+' + key + r'\s+(\d+)', src)[1])
+
+flash = show(D, F)
+main = show(T, F)
+board = DT + 'sm8750-lenovo-elden.dts'
+dts = show(D, board)
+assert flash == show(W, F) and dts == show(W, board)
+node = dts.split('&pm8550_flash {')[1].split('};')[0]
+assert 'status = "okay"' in node and 'led-sources = <1 4>' in node
+assert 'power-supplies = <&pmic_glink>' in node and 'qcom,battery-current-inverted;' in dts
+assert 'io-channels = <&pmk8550_vadc 0x145>' in node
+assert 'ADC5_GEN3_AMUX2_THM_100K_PU(1)' in dts
+assert 'thermal-sensors = <&pmk8550_vadc 0x145>' in dts
+for ref in (D, W):
+    assert re.search(r'AMUX2_THM_100K_PU\(sid\)\s+VIRT_CHAN\(sid, 0x45\)',
+                     show(ref, DT + 'qcom-adc5-gen3.h'))
+    assert re.search(r'AMUX2_THM_100K_PU\]\s*=\s*ADC5_CHAN_TEMP\(0,\s*'
+                     r'SCALE_HW_CALIB_THERM_100K_PU_PM7', show(ref, A + 'qcom-spmi-adc5-gen3.c'))
+    table = show(ref, A + 'qcom-vadc-common.c').split('adcmap7_100k[] = {')[1].split('};')[0]
+    pts = [(int(x), int(y)) for x, y in re.findall(r'{\s*(\d+),\s*(-?\d+)', table)]
+    assert (100000, 25600) in pts and (5412, 102400) in pts
+    assert all(y % 1024 == 0 for x,y in pts)
+    # Descending R: positive interpolation increment; C truncation matches // here.
+    def temp(code):
+        r = code * 100000 // (16384 - code)
+        if r >= pts[0][0]:
+            return pts[0][1]
+        for (h, a), (l, b) in zip(pts, pts[1:]):
+            if r >= l:
+                return a + (b-a)*(h-r)//(h-l)
+        return pts[-1][1]
+    trip = next(i for i in range(16384) if temp(i) < 125000)
+    cool = next(i for i in range(16384) if temp(i) < 124000)
+    print(ref, 'entries', len(pts), 'code:value', [(i,temp(i)) for i in (trip-1,trip,cool-1,cool,8192)])
+
+# 4-channel non-binding electrical budget: OTST1 only / OTST2 only / both.
+assert 'if (sts & FLASH_STS_4CH_OTST2)' in main and 'if (sts & FLASH_STS_4CH_OTST1)' in flash
+old1, new1 = number(main, 'OTST1_MAX_CURRENT_MA'), number(flash, 'OTST1_4CH_MAX_CURRENT_MA')
+second = number(main, 'OTST2_MAX_CURRENT_MA')
+assert second == number(flash, 'OTST2_MAX_CURRENT_MA')
+print('OTST mA T vs D/W', [old1, second, second], [new1, second, new1])
+
+def prop(name):
+    return int(re.search(re.escape(name) + r' = <(\d+)>', node)[1])
+
+step = 2 * number(flash, 'FLASH_IRES_UA')
+limit = prop('qcom,battery-current-limit-microamp')
+floor = prop('qcom,battery-voltage-min-microvolt')
+cap = prop('flash-max-microamp')
+
+def budget(i, r=200000, ocv=3500000):
+    safe = min(limit, max(0, (ocv-floor)*1000000//r))
+    extra = max(0, safe-max(0,-i))
+    power = (ocv-safe*r//1000000)*extra//1000000
+    avail = min(cap, power*number(flash,'FLASH_CONVERTER_EFFICIENCY')//number(flash,'FLASH_LED_VOLTAGE_MV'))
+    return avail//step*step
+
+runs = [budget(-2000000), budget(2000000), budget(-2000000,200), budget(-3250000), budget(0,ocv=floor)]
+assert runs == [800000, 2000000, 2000000, 0, 0]
+print('flash uA: discharge, sign reversed, R/1000, exhausted, floor', runs)
+# Python 3 standard library + Git, local commit objects. No hardware or network.

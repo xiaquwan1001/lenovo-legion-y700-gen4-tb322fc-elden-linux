@@ -1,0 +1,6 @@
+manifest matches: 25
+D=W: touch, haptic, manager, panel
+source guards: OK; payload model W / v5 (before input core)
+19040 valid (19040, 30400, 1) (19040, 30400, 1)
+19041 valid skip (19041, 30400, 1)
+19040 corrupt checksum checksum

@@ -1,0 +1,55 @@
+"""Run with Python 3 from the repository root. Read git objects only."""
+import re
+import subprocess
+
+T, W, D = 'f69035c81d74', '9766fd32f903', '69c52fc03802'
+M, P = 'drivers/media/i2c/', 'drivers/media/platform/qcom/'
+
+def git(*args):
+    return subprocess.check_output(['git', '-C', 'kernel/cache/src/elden-75-window', *args], text=True)
+
+def src(v, path):
+    return git('show', v + ':' + path)
+
+assert not git('diff', '--name-only', D, W, '--', M, P+'iris')
+board = src(W, 'arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts')
+for local, peers in [('gc08a8', ['gc08a3']), ('s5kjns', ['s5kjn1','s5kjn5'])]:
+    s = src(W, M+local+'.c')
+    ident = re.search(r'id != (0x\w+)', s)[1]
+    reg = re.search(r'cci_read.*CCI_REG16\((0x\w+)\)', s)[1]
+    for peer in peers:
+        t = src(T, M+peer+'.c')
+        other = re.search(r'_CHIP_ID\s+(0x\w+)', t)[1]
+        assert 'CCI_REG16('+reg+')' in t and ident != other and ','+local+'"' not in t
+        print(local, reg, ident, '!=', peer, other)
+
+lens = re.search(r'rear_lens: lens@c \{(.*?)\};', board, re.S)[1]
+orig = re.findall(r'compatible = "([^"]+)"', lens)
+def matches(names):
+    return [f for f,v in [('gt9764',W),('dw9768',T)] if set(names) & set(
+        re.findall(r'\.compatible = "([^"]+)"', src(v, M+f+'.c')))]
+assert matches(orig) == ['gt9764'] and matches(orig+['giantec,gt9769']) == ['gt9764','dw9768']
+print('OF candidates:', matches(orig), '=>', matches(orig+['giantec,gt9769']))
+
+cam = src(T, P+'camss/camss.c')
+assert 'camss->legacy_phy ? 0 : 1' in cam and 'lane < lane_base' in cam
+limit = int(re.search(r'MSM_CSIPHY_MAX_DATA_LANE\s+(\d+)', src(T,P+'camss/camss-csiphy.h'))[1])
+def accept(lanes, base):
+    return all(0 <= n-base < limit for n in lanes)
+for role, port in [('rear',3),('front',4)]:
+    rx = re.search(r'port@%d\s*\{\s*reg = <%d>;\s*camss_%s: endpoint \{(.*?)\};' % (port,port,role), board, re.S)[1]
+    tx = re.search(role+r'_camera_out: endpoint \{(.*?)\};', board, re.S)[1]
+    assert '&'+role+'_camera_out' in rx and '&camss_'+role in tx
+    old,new = [list(map(int,re.search(r'data-lanes = <(.*?)>', ep)[1].split())) for ep in (rx,tx)]
+    result = [accept(old,0),accept(old,1),accept(new,1)]
+    assert result == [True,False,True]
+    print(role,port,old,new,result)
+
+vb = src(W,P+'iris/iris_vb2.c')
+helper = vb.split('void iris_vb2_signal_eos(',1)[1].split('\n}',1)[0]
+assert 'has_stopped' in helper and 'DRC_LAST' not in helper and 'V4L2_EVENT_EOS' in helper
+assert vb.count('iris_vb2_signal_eos(inst);') == 1
+assert src(W,P+'iris/iris_buffer.c').count('iris_vb2_signal_eos(inst);') == 2
+# Predicate only, not a simulation of firmware or vb2 scheduling.
+for stopped,drc in [(False,True),(False,False),(True,True)]:
+    print('LAST stopped/drc',stopped,drc,'W vs v2#17 EOS:',not stopped,not stopped and not drc)
