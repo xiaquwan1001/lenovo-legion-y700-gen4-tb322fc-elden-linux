@@ -1,0 +1,153 @@
+idle boot=beff2be8
+829151126 msm_atomic_flush_commit crtc_mask=1
+829151158 dsc_set idx=1
+829151181 dsc_set idx=2
+829151190 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0xa04208c0
+829151193 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1444 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0xa04208c0
+829151225 dpu_crtc_vblank_cb id=106
+829151260 dpu_kms_wait_for_commit_done id=106
+829151268 vid_wait ret=0
+829151272 vid_wait ret=0
+829182754 msm_atomic_flush_commit crtc_mask=1
+829182777 dsc_set idx=1
+829182796 dsc_set idx=2
+829182800 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+829182802 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1446 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+829182804 dpu_kms_wait_for_commit_done id=106
+egl boot=beff2be8
+866961523 msm_atomic_flush_commit crtc_mask=1
+866961553 dsc_set idx=1
+866961575 dsc_set idx=2
+866961582 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0xa04208c0
+866961585 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1447 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0xa04208c0
+866961605 dpu_kms_wait_for_commit_done id=106
+866961612 vid_wait ret=0
+866961614 vid_wait ret=0
+866961706 dpu_crtc_vblank_cb id=106
+884060607 msm_atomic_flush_commit crtc_mask=1
+884060632 dsc_set idx=1
+884060651 dsc_set idx=2
+884060655 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+884060657 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1570 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+884060659 dpu_kms_wait_for_commit_done id=106
+burst boot=beff2be8
+1071400312 msm_atomic_flush_commit crtc_mask=1
+1071400344 dsc_set idx=1
+1071400366 dsc_set idx=2
+1071400375 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0xa04208c0
+1071400378 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1571 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0xa04208c0
+1071400399 dpu_kms_wait_for_commit_done id=106
+1071400407 vid_wait ret=0
+1071400411 vid_wait ret=0
+1071400498 dpu_crtc_vblank_cb id=106
+1097972614 msm_atomic_flush_commit crtc_mask=1
+1097972635 dsc_set idx=1
+1097972654 dsc_set idx=2
+1097972658 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+1097972660 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=4334 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+1097972662 dpu_kms_wait_for_commit_done id=106
+boot1 boot=d8573db2
+10566954 msm_atomic_flush_commit crtc_mask=7
+10566980 dsc_set idx=1
+10567001 dsc_set idx=2
+10567006 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10567009 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10567025 dpu_kms_wait_for_commit_done id=106
+10567030 vid_wait ret=0
+10567033 vid_wait ret=0
+10567039 dpu_crtc_vblank_cb id=106
+37145358 msm_atomic_flush_commit crtc_mask=1
+37145366 dpu_enc_phys_vid_irq_enable id=35, intf_idx=1 refcnt=35
+37145369 dpu_enc_phys_vid_irq_enable id=35, intf_idx=2 refcnt=35
+37145391 dsc_set idx=1
+37145411 dsc_set idx=2
+37145416 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+37145417 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1442 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+37145421 dpu_kms_wait_for_commit_done id=106
+boot2 boot=c2af0560
+10309149 msm_atomic_flush_commit crtc_mask=7
+10309187 dsc_set idx=1
+10309209 dsc_set idx=2
+10309216 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10309219 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10309244 dpu_crtc_vblank_cb id=106
+10309278 dpu_kms_wait_for_commit_done id=106
+10309283 vid_wait ret=0
+10309286 vid_wait ret=0
+57891908 msm_atomic_flush_commit crtc_mask=1
+57891915 dpu_enc_phys_vid_irq_enable id=35, intf_idx=1 refcnt=35
+57891917 dpu_enc_phys_vid_irq_enable id=35, intf_idx=2 refcnt=35
+57891940 dsc_set idx=1
+57891960 dsc_set idx=2
+57891965 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+57891966 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1567 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+57891970 dpu_kms_wait_for_commit_done id=106
+boot3 boot=4803fc1c
+10425022 msm_atomic_flush_commit crtc_mask=7
+10425049 dsc_set idx=1
+10425078 dsc_set idx=2
+10425084 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10425086 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10425111 dpu_crtc_vblank_cb id=106
+10425143 dpu_kms_wait_for_commit_done id=106
+10425147 vid_wait ret=0
+10425150 vid_wait ret=0
+33130310 msm_atomic_flush_commit crtc_mask=1
+33130332 dsc_set idx=1
+33130350 dsc_set idx=2
+33130354 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+33130356 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1383 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+33130358 dpu_kms_wait_for_commit_done id=106
+boot4 boot=4777e60a
+11426546 msm_atomic_flush_commit crtc_mask=1
+11426550 dpu_enc_phys_vid_irq_enable id=35, intf_idx=1 refcnt=35
+11426554 dpu_enc_phys_vid_irq_enable id=35, intf_idx=2 refcnt=35
+11426575 dsc_set idx=1
+11426594 dsc_set idx=2
+11426598 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+11426600 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=6 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+11426602 dpu_kms_wait_for_commit_done id=106
+37353416 msm_atomic_flush_commit crtc_mask=1
+37353420 dpu_enc_phys_vid_irq_enable id=35, intf_idx=1 refcnt=35
+37353425 dpu_enc_phys_vid_irq_enable id=35, intf_idx=2 refcnt=35
+37353447 dsc_set idx=1
+37353466 dsc_set idx=2
+37353470 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+37353472 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1436 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+37353474 dpu_kms_wait_for_commit_done id=106
+boot5 boot=9234107f
+10489004 msm_atomic_flush_commit crtc_mask=7
+10489042 dsc_set idx=1
+10489073 dsc_set idx=2
+10489079 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10489080 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10489107 dpu_crtc_vblank_cb id=106
+10489143 dpu_kms_wait_for_commit_done id=106
+10489149 vid_wait ret=0
+10489152 vid_wait ret=0
+37021387 msm_atomic_flush_commit crtc_mask=1
+37021391 dpu_enc_phys_vid_irq_enable id=35, intf_idx=1 refcnt=35
+37021395 dpu_enc_phys_vid_irq_enable id=35, intf_idx=2 refcnt=35
+37021417 dsc_set idx=1
+37021436 dsc_set idx=2
+37021440 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+37021442 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1565 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+37021444 dpu_kms_wait_for_commit_done id=106
+boot6 boot=75022ab5
+10569059 msm_atomic_flush_commit crtc_mask=7
+10569083 dsc_set idx=1
+10569103 dsc_set idx=2
+10569108 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10569110 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x804208c0
+10569128 dpu_kms_wait_for_commit_done id=106
+10569131 vid_wait ret=0
+10569133 vid_wait ret=0
+10569139 dpu_crtc_vblank_cb id=106
+54691139 msm_atomic_flush_commit crtc_mask=1
+54691144 dpu_enc_phys_vid_irq_enable id=35, intf_idx=1 refcnt=35
+54691146 dpu_enc_phys_vid_irq_enable id=35, intf_idx=2 refcnt=35
+54691168 dsc_set idx=1
+54691187 dsc_set idx=2
+54691191 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=2, wb_idx=-1, pending_kickoff_cnt=1 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+54691193 dpu_enc_trigger_flush id=35, intf_mode=INTF_MODE_VIDEO, intf_idx=3, wb_idx=-1, pending_kickoff_cnt=1414 ctl_idx=1 extra_flush_bits=0x0 pending_flush_ret=0x4208c0
+54691195 dpu_kms_wait_for_commit_done id=106

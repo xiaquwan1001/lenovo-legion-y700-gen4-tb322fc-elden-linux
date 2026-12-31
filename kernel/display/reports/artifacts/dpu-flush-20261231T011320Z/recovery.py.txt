@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Audit original host windows and produce a compact, non-identifying recovery table."""
+import sys
+import re
+from pathlib import Path
+
+root = Path(sys.argv[1])
+pre = (root/'probe/pre').read_text().splitlines()
+assert len(pre) == 7 and pre[2] == 'Active slot: _b' and pre[-2:] == ['Off', '4']
+print('uts', pre[0])
+print('boot_b', pre[3].split()[0])
+print('grub', pre[4].split()[0])
+print('arm pre post identity slot cleanup failed jobs immediate_dpms bl soc temp_dC pll panel_journal_s phoc_s')
+seen = {pre[1]}
+for name in ['probe', 'probe2', 'idle', 'egl', 'burst', *(f'boot{n}' for n in range(1,7))]:
+    folder = root/name
+    def lines(f):
+        return (folder/f).read_text().splitlines()
+    a, b = lines('pre'), lines('post')
+    assert a[1] == pre[1] and a[0] == pre[0] == b[0] and a[2:5] == pre[2:5] == b[2:5]
+    assert len(a) == len(b)
+    soc = temp = pll = panel = phoc = '-'
+    if name.startswith('boot'):
+        assert len(b) == 5 and b == lines('return') and b[1] not in seen
+        seen.add(b[1])
+        log = (root/(name+'-critical.log')).read_text().splitlines()
+        assert all(x in log for x in ('staged', 'removed', 'verified', '# lost=0'))
+        assert 'Result=success' in lines('unit-critical') and 'ExecMainStatus=0' in lines('unit-critical')
+        state = lines('post.state')
+        assert state[-3:] == ['traces=0','failed=0','jobs=0']
+        soc, temp = state[1], state[4]
+        diag = lines('diag')
+        pll = sum('DSI PLL' in x for x in diag)
+        panel, phoc = [next(re.search(r'([0-9]+\.[0-9]+)\]', x)[1] for x in diag if k in x)
+                       for k in ('panel prepared:', 'Modesetting with')]
+        cleanup = 'removed'
+    else:
+        assert a == pre and a == b
+        cleanup = 'no_instance'
+    dpms = 'Off'
+    if not name.startswith('probe'):
+        assert all(x in lines('blank') for x in ('screen_teardown=PASS', 'bl_power=4'))
+        dpms, = [x.split('=')[1] for x in lines('blank') if x.startswith('drm_dpms=')]
+        if dpms != 'Off':
+            # Preserve the adapter's immediate reading separately. The later
+            # boot-window ready check requires BOTH Off and 4 before failed=0.
+            assert dpms == 'On' and name.startswith('boot') and 'verified' in log
+    print(name,a[1][:8],b[1][:8],'same','b',cleanup,0,0,dpms,4,soc,temp,pll,panel,phoc)
+    pre[1] = b[1]

@@ -1,0 +1,52 @@
+#!/bin/sh
+# POSIX sh; temporary boot arm. Run from a private device-ctl put directory.
+set -eu
+export LC_ALL=C
+cd "$(dirname "$0")"
+base=/etc/elden-dpu-trace
+unit=/etc/systemd/system/elden-dpu-trace.service
+link=/etc/systemd/system/multi-user.target.wants/elden-dpu-trace.service
+run=/run/elden-dpu-trace
+absent() { [ ! -e "$1" ] && [ ! -L "$1" ]; }
+match() { [ ! -L "$1" ] && [ -f "$1" ] && cmp -s "$2" "$1"; }
+case $1 in
+stage)
+    for x in "$base" "$unit" "$link" "$run"; do absent "$x" || exit 70; done
+    [ "$(systemctl show -p LoadState --value elden-dpu-trace.service)" = not-found ]
+    [ "$(stat -c '%u:%a' .)" = 0:700 ]
+    mkdir -m700 "$base"
+    install -m600 seal "$base/seal"
+    install -m600 trace.sh "$base/trace.sh"
+    install -m644 elden-dpu-trace.service "$base/unit"
+    ln -T "$base/unit" "$unit"
+    systemd-analyze verify --man=no "$unit"
+    ln -sT ../elden-dpu-trace.service "$link"
+    match "$unit" elden-dpu-trace.service
+    match "$base/trace.sh" trace.sh
+    match "$base/seal" seal
+    touch "$base/armed"
+    echo staged ;;
+drop)
+    if ! absent "$base"; then
+        [ -d "$base" ] && [ ! -L "$base" ] && match "$base/seal" seal || exit 71
+        if ! absent "$link"; then [ "$(readlink "$link")" = ../elden-dpu-trace.service ]; fi
+        if ! absent "$unit"; then
+            match "$unit" elden-dpu-trace.service
+            [ "$unit" -ef "$base/unit" ]
+        fi
+        if ! absent "$base/unit"; then match "$base/unit" elden-dpu-trace.service; fi
+        if ! absent "$base/trace.sh"; then match "$base/trace.sh" trace.sh; fi
+        if ! absent "$run"; then
+            [ -d "$run" ] && [ ! -L "$run" ] && match "$run/seal" seal || exit 72
+            rm -f "$run/trace" "$run/seal"
+            rmdir "$run"
+        fi
+        rm -f "$link" "$unit" "$base/armed" "$base/trace.sh" "$base/unit"
+        rm "$base/seal"
+        rmdir "$base"
+        systemctl daemon-reload
+    fi
+    for x in "$base" "$link" "$unit" "$run"; do absent "$x" || exit 73; done
+    echo removed ;;
+*) exit 2 ;;
+esac

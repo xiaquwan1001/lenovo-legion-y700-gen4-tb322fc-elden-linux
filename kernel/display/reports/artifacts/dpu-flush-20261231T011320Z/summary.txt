@@ -1,0 +1,13 @@
+inventory 97 selected 59
+prod covers60 0 boots 10 affected 1 timeouts 2 wait110 2
+prod covers60 1 boots 47 affected 4 timeouts 10 wait110 10
+vk216 covers60 0 boots 0 affected 0 timeouts 0 wait110 0
+vk216 covers60 1 boots 2 affected 1 timeouts 2 wait110 2
+atomic 11696
+pairs 11693
+vsync 21864
+waits 46757
+errors 0
+nonzero_ctl 0
+underruns 8
+before_blank 0

@@ -1,0 +1,15 @@
+[Unit]
+Description=One passive DPU trace (boot window only)
+ConditionPathExists=/etc/elden-dpu-trace/armed
+ConditionKernelVersion=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+After=sys-kernel-tracing.mount
+
+[Service]
+Type=simple
+UMask=0077
+ExecStartPre=/usr/bin/rm /etc/elden-dpu-trace/armed
+ExecStartPre=/usr/bin/mkdir -m700 /run/elden-dpu-trace
+ExecStartPre=/usr/bin/cp /etc/elden-dpu-trace/seal /run/elden-dpu-trace/seal
+ExecStart=/bin/sh -c 'exec /bin/sh /etc/elden-dpu-trace/trace.sh boot > /run/elden-dpu-trace/trace'
+RuntimeMaxSec=85
+TimeoutStopSec=15
