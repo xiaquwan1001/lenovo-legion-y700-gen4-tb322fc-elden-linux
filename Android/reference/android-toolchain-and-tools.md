@@ -50,7 +50,7 @@
 | 工具 | 用途与要点 |
 |---|---|
 | `device/scripts/slot-attr.py` | 读/写 `boot_a/boot_b` GPT 属性 byte6（`retry/succ/unbootable/active`）；需带 `partlun.py` 部署到设备 `/tmp`；`--allow-wrong-lun`；**#695：`qbootctl` 看不见 retry/unbootable，a 槽起不来先查属性**（`device/pitfalls/sessions/327-*`）；#828 两处静默失效见 `828-*` |
-| `device/scripts/slot-switch.sh` | A/B 槽一键往返（`status/a/b/a --reboot/b --reboot`）；fastboot 单条；回 Linux 自动 `fix-ab-mark-successful.sh`（防 retry 扣光卡 fastboot） |
+| `device/scripts/slot-switch.sh` | A/B 槽一键往返（`status/a/b/a --reboot/b --reboot`）；fastboot 单条；回 Linux 用 `qbootctl -a/-n` 复核，明确未置位才单发 `-m` 后复读 |
 | `device/scripts/lib-fastboot.sh` | fastboot/ssh 安全封装（`fbx`/`fbdevices`/`sshc`；`SER` 必填、`timeout -k`、输出不进管道、加载 `lib-hosttools.sh`） |
 | `device/scripts/lib-soft-bootloader.sh` | Linux→bootloader 唯一软路径（`soft_to_bootloader [wait_s]`，默认 180 s；`systemctl reboot --reboot-argument=bootloader` 探测） |
 | `device/scripts/lib-hosttools.sh` | 主机 fastboot/adb 落点解析（`PATH` → `~/.local/opt/platform-tools` → `/usr/lib/android-sdk/platform-tools`），导出 `FB_BIN/ADB_BIN` |

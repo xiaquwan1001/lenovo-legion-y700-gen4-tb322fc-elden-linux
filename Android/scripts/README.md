@@ -49,7 +49,7 @@ GPT / EDL / fastboot）操作有关的脚本从 `device/scripts/` 与 `device/re
 
 | 脚本名 | 用途 | 来源路径 | 分类 |
 |---|---|---|---|
-| `slot-switch.sh` | A/B 槽位一键往返：`status`/`a`/`b`（+`--reboot`）；fastboot 命令已拆单条，回 b 槽自动置 boot_successful | `device/scripts/slot-switch.sh` | 推荐入口 |
+| `slot-switch.sh` | A/B 槽位一键往返：`status`/`a`/`b`（+`--reboot`）；fastboot 命令已拆单条，回 b 槽读回成功位，必要时置位再复核 | `device/scripts/slot-switch.sh` | 推荐入口 |
 | `slot-attr.py` | 读/改 TB322FC LUN4 GPT 条目的 A/B 属性字节（ACTIVE/SUCCESSFUL/UNBOOTABLE/tries），带 CRC 重算 | `device/scripts/slot-attr.py` | 推荐入口（读/写，谨慎） |
 | `partlun.py` | TB322FC 分区名 → UFS LUN 静态表 + 同名歧义拒绝；`resolve`/`verify-dev`/`check-label` 作为写前闸门 | `device/scripts/partlun.py` | 推荐入口（写前闸门） |
 | `extract-avbpubkey.py` | 从带 AVB vbmeta header 的镜像提取 public key blob（`.avbpubkey`） | `Android/scripts/extract-avbpubkey.py` | 工具/只读 |
@@ -111,7 +111,7 @@ GPT / EDL / fastboot）操作有关的脚本从 `device/scripts/` 与 `device/re
 ## 3. 推荐入口速查（现行流程）
 
 - 看当前在哪个系统/槽：`slot-switch.sh status`
-- 切 Android a 槽 / 回 Linux b 槽：`slot-switch.sh a --reboot` / `slot-switch.sh b --reboot`（内部已保证 `--set-active` 单发 + `fix-ab-mark-successful.sh`）
+- 切 Android a 槽 / 回 Linux b 槽：`slot-switch.sh a --reboot` / `slot-switch.sh b --reboot`（内部已保证 `--set-active` 单发 + 槽位读回，回 Linux 用 `qbootctl -a/-n` 核对）
 - 写分区/GPT 前：`linux-gpt-dump.sh`（EDL 只读 dump）→ `gpt-preflight.py check`（离线复验）→ `partlun.py check-label`（LUN 闸门）→ `linux-gpt-apply.sh --apply`（写后逐字节读回）
 - 写 GPT 前另跑：`elden-gpt-guard.py check --edl`（LUN0 canonical 护栏）
 - 写超级包（EDL）前：`rawprogram-preflight.py <rawprogram*.xml>`
