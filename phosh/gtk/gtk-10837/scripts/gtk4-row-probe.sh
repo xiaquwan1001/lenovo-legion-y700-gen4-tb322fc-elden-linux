@@ -27,7 +27,7 @@
 # 经 device-ctl put 校验并放到设备 /tmp 独立目录，用后清理；不动 gsettings / 服务 / 包。
 #
 # 行序口径：cc 48.4 + zh_CN 主视图侧栏从上到下的 ROWS（不含分隔线）。指针路线要求侧栏已在顶部。
-# 从左上角按 +40 相对位移扫描，按 hover 栅格记录每个可见行及其步号，不假设相对位移增益恒定。
+# 从左上角按 +40 相对位移扫描，在目标行实测 hover 处停下并复采；row_centers 只含停下前已见的行。
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
 cd "$ROOT" || exit 2
@@ -251,59 +251,45 @@ grid_hover_y() { # $1=frame -> 打印被 hover 的栅格点 y（可能空）
 	return 0  # 空栅格不是取色失败
 }
 
-# 按 y、k 排序后取每行第一次命中的步号。不能只排序 y，否则回放会走错步数。
+# $1=从 0 起的可见行序号。相对位移受指针加速影响，回到原点重放同一 K 档
+# 可能落到下一行。只在当前 hover 正是目标行时停下，随后独立复采再决定是否点击。
 scan_rows() {
 	home_ptr
-	hits=""; k=0
-	while [ $k -lt 34 ]; do
+	hits=""; ROW_CENTERS=""; TY_ROW=""; TK_ROW=""; k=0
+	while [ "$k" -lt 34 ]; do
 		keep_awake
 		shot "$SHOTS/sv.png" || return 1
 		hy=$(grid_hover_y "$SHOTS/sv.png") || return 1
 		echo "scan=$TAG k=$k hovered_y=${hy:-none}"
-		[ -z "$hy" ] || hits="$hits $hy:$k"
-		move_ptr 0 40; sleep 0.18
+		if [ -n "$hy" ]; then
+			# GRID 已按 y 升序，间距 130；按栅格枚举已见点，重复、乱序均不多计。
+			hits="$hits $hy"
+			ROW_CENTERS=""; i=0
+			for y in $GRID; do
+				case "$hits " in *" $y "*) ;; *) continue ;; esac
+				ROW_CENTERS="$ROW_CENTERS $y"
+				[ "$i" != "$1" ] || TY_ROW=$y
+				i=$((i+1))
+			done
+			if [ "$hy" = "$TY_ROW" ]; then
+				TK_ROW=$k
+				echo "scan_stop=idx=$1 k=$k"
+				break
+			fi
+		fi
 		k=$((k+1))
-	done
-	ROW_PAIRS=""; ROW_CENTERS=""; last=-100
-	for pair in $(printf '%s\n' "$hits" | tr ' ' '\n' | sort -t: -k1,1n -k2,2n); do
-		y=${pair%:*}
-		[ $((y - last)) -ge 80 ] || continue
-		ROW_PAIRS="$ROW_PAIRS $pair"
-		ROW_CENTERS="$ROW_CENTERS $y"
-		last=$y
+		[ "$k" -lt 34 ] || break
+		move_ptr 0 40; sleep 0.18
 	done
 	echo "row_centers=$ROW_CENTERS"
-}
-
-nth_row() { # $1=从 0 起的可见行序号
-	i=0
-	for pair in $ROW_PAIRS; do
-		if [ "$i" = "$1" ]; then
-			TY_ROW=${pair%:*}
-			TK_ROW=${pair#*:}
-			return 0
-		fi
-		i=$((i+1))
-	done
-	return 1
-}
-
-# 从左上角重放 K 档，实际落点由随后采样确认。
-goto_row() {
-	home_ptr
-	j=0
-	while [ $j -lt "$1" ]; do
-		move_ptr 0 40; sleep 0.18; j=$((j+1))
-	done
 }
 
 # --- 目标动作。注意：**点击之后再挪指针在本机不可靠**（点击工具销毁 uinput 设备后实测指针不动），
 #     所以指针路线必须「先扫行、再定位、最后才点」；键盘路线把唯一的点击放在最前只为拿列表焦点。
 case "$ROUTE" in
 keyboard)
-	scan_rows || { echo "focus=fail:scan"; exit 3; }
-	nth_row 0 || { echo "focus=fail:no_row"; exit 3; }
-	goto_row "$TK_ROW"
+	scan_rows 0 || { echo "focus=fail:scan"; exit 3; }
+	[ -n "$TK_ROW" ] || { echo "focus=fail:no_row"; exit 3; }
 	keep_awake
 	shot "$SHOTS/sv.png" || exit 3
 	hy=$(grid_hover_y "$SHOTS/sv.png") || { echo "focus=fail:sample"; exit 3; }
@@ -324,9 +310,9 @@ pointer)
 	if [ "$TY" != "-" ]; then
 		TY_ROW=$TY
 	else
-		scan_rows || { echo "target=fail:scan"; exit 1; }
-		nth_row "$IDX" || { echo "target=fail:row_index_out_of_range:idx=$IDX rows=[$ROW_CENTERS]"; exit 1; }
-		goto_row "$TK_ROW"
+		scan_rows "$IDX" || { echo "target=fail:scan"; exit 1; }
+		[ -n "$TY_ROW" ] || { echo "target=fail:row_index_out_of_range:idx=$IDX rows=[$ROW_CENTERS]"; exit 1; }
+		[ -n "$TK_ROW" ] || { echo "target=fail:not_reacquired:want=$TY_ROW"; exit 1; }
 	fi
 	# 行间空白沿上次纠偏方向走。若一律向下，向上跨空白会在下方行和空白间往返。
 	# 最多移动 40 次，每次移动后都要重新取样，含最后一步。

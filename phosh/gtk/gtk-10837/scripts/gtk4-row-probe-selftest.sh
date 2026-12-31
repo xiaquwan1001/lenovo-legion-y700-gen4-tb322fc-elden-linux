@@ -81,6 +81,8 @@ run() {
 			! grep -q '^get ' "$TRACE" || exit 1
 			if [[ $CASE == run ]]; then
 				grep -qx 'page_switch=fail lock_rc=1 dev_rc=1 prime_rc=0' err
+			else
+				grep -qx 'page_switch=fail lock_rc=3 dev_rc=missing prime_rc=3' err
 			fi ;;
 		download) grep -qx 'page_switch=fail lock_rc=7 dev_rc=0 prime_rc=0' err ;;
 		esac ;;
@@ -94,14 +96,17 @@ sha256sum -c out/uiclick.sha256
 mkdir -p out/shots
 cat >out/servo-fixture.sh <<'EOF'
 set -u
-homes=0; pos=0
+homes=0; pos=0; at_six=0
 sleep() { :; }
 timeout() { case "$*" in *' wtype '*) [ "$CASE" != wake ] ;; *) exit 90 ;; esac; }
 setpriv() {
 	while [ "$#" -gt 0 ]; do
 		case "$1" in
 		wlrctl) echo org.gnome.Settings; return ;;
-		grim) echo "$homes:$pos" >"$2"; return ;;
+		grim)
+			# The second frame at k=6 is the independent pre-click sample.
+			if [ "$homes:$pos" = 1:6 ]; then at_six=$((at_six+1)); fi
+			echo "$homes:$pos" >"$2"; return ;;
 		ydotool)
 			[ "$2" != key ] || return 1
 			[ "$2 $3" = 'mousemove --' ] || exit 91
@@ -109,7 +114,7 @@ setpriv() {
 			-8000:-8000) homes=$((homes+1)); pos=0 ;;
 			20:0) : ;;
 			0:40|0:-40)
-				if [ "$CASE:$homes:$pos" = move:2:6 ]; then return 1; fi
+				[ "$CASE:$at_six" != move:2 ] || return 1
 				pos=$((pos + $5/40)) ;;
 			*) exit 92 ;;
 			esac
@@ -121,8 +126,6 @@ setpriv() {
 	exit 93
 }
 convert() {
-	# Scan: k=3/4/6/8 hits 250/380/510/770. No hover between 510 and 770.
-	# Replay overshoots by two: 770 -> gap -> 510 if we keep moving up.
 	if [ "$CASE" = dim ] || [ "$CASE" = space ]; then
 		case "$2" in
 		-colorspace) if [ "$CASE" = dim ]; then echo 0.15; else echo 0.007; fi ;;
@@ -130,19 +133,30 @@ convert() {
 		esac
 		return
 	fi
+	# Scan: k=3/4/6/8 hits 250/380/510/770. Replaying k=6 lands on 770.
 	sample=none
 	case "$homes:$pos" in
 	1:3) sample=250 ;; 1:4) sample=380 ;; 1:6) sample=510 ;; 1:8) sample=770 ;;
 	2:6) sample=770 ;; 2:4) sample=510 ;;
 	esac
-	case "$CASE:$homes" in
-	miss:2) sample=none ;;
-	sample:2) return 1 ;;
-	last:2) sample=none; [ "$pos" != 46 ] || sample=510 ;;
-	down:2) sample=380; [ "$pos" != 7 ] || sample=510 ;;
-	wrong:2) sample=380 ;;
-	reorder:1|reorder:2) [ "$pos" != 2 ] || sample=510 ;;
+	case "$CASE:$pos" in
+	reorder:2|lost:2) sample=510 ;;
+	lost:6) sample=none ;;
+	short:*) [ "$pos" -lt 6 ] || sample=none ;;
+	shifted:5) sample=380 ;; shifted:6) sample=640 ;;
 	esac
+	# Drift/failure starts only on resampling, not during the scan itself.
+	if [ "$at_six" -ge 2 ]; then
+		case "$CASE" in
+		gap|move)
+			case "$pos" in 6) sample=770 ;; 5) sample=none ;; 4) sample=510 ;; esac ;;
+		miss) sample=none ;;
+		sample) return 1 ;;
+		last) sample=none; [ "$pos" != 46 ] || sample=510 ;;
+		down) sample=380; [ "$pos" != 7 ] || sample=510 ;;
+		wrong) sample=380 ;;
+		esac
+	fi
 	if [ "$3" = "%[pixel:p{600,$sample}]" ]; then echo 'srgb(61,61,64)'; else echo 'srgb(46,46,50)'; fi
 }
 . "${0%/*}/dev.sh"
@@ -156,19 +170,31 @@ servo() {
 	[[ $rc == "$want" ]]
 	if [[ $want == 0 ]]; then
 		[[ $(wc -l <"$TRACE") == 1 ]]
-		grep -qx "click=2:$3" "$TRACE"
-		grep -qx "servo_steps=$4 target_y=510 hovered_y=510 corrections=$5" servo.log
+		grep -qx "click=$3" "$TRACE"
+		local y=${6:-510}
+		grep -qx "servo_steps=$4 target_y=$y hovered_y=$y corrections=$5" servo.log
 	else
 		[[ ! -s $TRACE ]]
 		grep -Eq "^(target|pointer|preflight)=fail:$3" servo.log
 	fi
 	echo "PASS servo-$CASE rc=$rc"
 }
-servo gap 0 4 6 2
+servo stop 0 1:6 6 0
+grep -qx 'scan=t1 k=6 hovered_y=510' servo.log
+grep -qx 'scan_stop=idx=2 k=6' servo.log
+grep -qx 'row_centers= 250 380 510' servo.log
+grep -qx 'servo=t1 step=0 target_y=510 hovered_y=510 move_y=0' servo.log
+[[ $(grep -c '^scan=' servo.log) == 7 ]]
+servo reorder 0 1:6 6 0
+grep -qx 'scan=t1 k=2 hovered_y=510' servo.log
+grep -qx 'scan_stop=idx=2 k=6' servo.log
+servo shifted 0 1:6 6 0 640
+servo lost 1 not_reacquired
+servo short 1 row_index_out_of_range
+servo gap 0 1:4 6 2
 grep -qx 'servo=t1 step=1 target_y=510 hovered_y=none move_y=-40' servo.log
-servo reorder 0 2 2 0
-servo down 0 7 6 1
-servo last 0 46 6 40
+servo down 0 1:7 6 1
+servo last 0 1:46 6 40
 servo move 1 move
 servo sample 1 sample
 servo miss 1 no_hover
@@ -176,6 +202,13 @@ servo wrong 1 wrong_row
 servo wake 3 wtype
 servo space 3 space
 servo dim 3 locked_or_dim
+export CASE=keyboard
+: >"$TRACE"
+sh -c '. out/servo-fixture.sh' out/dev.sh keyboard 2 - t1 out/shots/t1 >servo.log
+grep -qx 'scan_stop=idx=0 k=3' servo.log
+grep -qx 'focus_row_y=250 focus_k=3' servo.log
+[[ $(<"$TRACE") == click=1:3 ]]
+echo 'PASS keyboard rc=0'
 run zero 2 --row 蓝牙 --repeat 0
 HOME="$tmp/no-compiler" run no_compiler 6 --row 蓝牙
 run ok 0 --row 蓝牙
