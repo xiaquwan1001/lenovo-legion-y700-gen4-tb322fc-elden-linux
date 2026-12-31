@@ -25,14 +25,14 @@
 
 ## 本机与候选不能混用
 
-16:02 UTC，[只读样本](artifacts/flash-stop-20261231/vk189.tsv)为 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`，不是仅凭 vk 短号匹配的历史镜像。先核 [B01](../../../build/reports/artifacts/daily-elden-20261231T090126Z/B01/identity.tsv) 原 Image、slim 与 DTB 摘要，[QEMU 全链](../../../../device/scripts/qemu-full-chain-smoke.sh) 12 秒 4/4，仅验证原 Image 启动，不含新对象。持 elden 独占租约和桥锁，`device-ctl who` 前后 Linux `_b`；`put` 校验[采集脚本](../scripts/read-flash.sh)后在独立临时目录用 sh 运行，删除脚本和目录并核不存在。采样前后同 boot、pstore 空、brightness 和 flash_strobe 均 0，最后租约 free。没有写 sysfs、点灯、重启或改槽。
+16:02 UTC，[只读样本](artifacts/flash-stop-20261231/vk189.tsv)为 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`，按[版本账](../../../build/versions/vk-registry.tsv#L322)对应 vk212。原始文件名取自 LOCALVERSION，不作为构建号。先核 [B01](../../../build/reports/artifacts/daily-elden-20261231T090126Z/B01/identity.tsv) 原 Image、slim 与 DTB 摘要，[QEMU 全链](../../../../device/scripts/qemu-full-chain-smoke.sh) 12 秒 4/4，仅验证原 Image 启动，不含新对象。持 elden 独占租约和桥锁，`device-ctl who` 前后 Linux `_b`；`put` 校验[采集脚本](../scripts/read-flash.sh)后在独立临时目录用 sh 运行，删除脚本和目录并核不存在。采样前后同 boot、pstore 空、brightness 和 flash_strobe 均 0，最后租约 free。没有写 sysfs、点灯、重启或改槽。
 
-| 核对 | vk189 在机 | vk218 原 DTB |
+| 核对 | vk212 在机 | vk218 原 DTB |
 |---|---|---|
 | 源与上限 | `white:flash` 绑定 `leds-qcom-flash`；源 1、4；DT 持续/闪光 1/2 A，最长 1280 ms | 相同 DT 数值，非实测电流 |
 | 外置 NTC | 控制器无 `io-channels` 和 `io-channel-names`，ADC 节点存在但只有 channel@0、@1、@3；无对应热区 | ADC phandle `0xfd`，`channel@145/reg=325`，灯控 `flash-ntc` 与热区 `thermal-sensors` 同指 `(253, 325)` |
 
-[绑定检查](../scripts/check-ntc.py)只判本板预期连接，vk189 样本应返回 1。用临时副本验证：禁用 ADC、错通道、错热区引用、多名称、缺属性、错灯源 6/6 拒绝；合成正样本 1/1、忙灯或字段错配等负样本 9/9 拒绝。**不能用 vk189 的灯设备存在证明外置保护生效，也不能从 DT 缺项推断板上没装热敏电阻。** 同通道两消费者不互证标定。
+[绑定检查](../scripts/check-ntc.py)只判本板预期连接，vk212 样本应返回 1。用临时副本验证：禁用 ADC、错通道、错热区引用、多名称、缺属性、错灯源 6/6 拒绝；合成正样本 1/1、忙灯或字段错配等负样本 9/9 拒绝。**不能用 vk212 的灯设备存在证明外置保护生效，也不能从 DT 缺项推断板上没装热敏电阻。** 同通道两消费者不互证标定。
 
 ## 复跑与边界
 

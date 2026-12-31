@@ -1,10 +1,10 @@
 # GPU 冷却档：生产核绑定与候选跨 bin 对照（2026-12-31）
 
-**生产 vk189：8/8 热区、32/32 个绑定可见，14 个频点，max_state 13。候选 vk218：32/32 个 DT 映射与生产表相同，按 OPP 数计算有 2/5 个 bin 的最后一级超界。** 本机没有观察到丢绑定；未在 vk218 上采集，本次不调温、不改表。其他 bin 的硬件表现、能量模型（EM）实际参与情况和负载响应未证实。
+**生产 vk212：8/8 热区、32/32 个绑定可见，14 个频点，max_state 13。候选 vk218：32/32 个 DT 映射与生产表相同，按 OPP 数计算有 2/5 个 bin 的最后一级超界。** 本机没有观察到丢绑定；未在 vk218 上采集，本次不调温、不改表。其他 bin 的硬件表现、能量模型（EM）实际参与情况和负载响应未证实。
 
 ## 实机怎么区分
 
-[只读样本](artifacts/gpu-bindings-20261231/vk189.tsv) SHA-256 `9a07b1d593409c9e46c26a9bdd520aafc97182bed8a7d8ed692707bec1eb5fed`。使用 elden 独占租约、桥锁与 `device-ctl who` 核 vk189 / Linux _b，经 `device-ctl put` 整文件传[采集脚本](../scripts/read-gpu-thermal.sh)到独立 /tmp 目录，sh 执行；同一 boot，pstore 空，临时文件和目录删除并检查，终态 _b、锁 free。没有切槽、改配置、写 sysfs、压测或读取整个熔丝区。最初探查把 DT 的非目录 name 当成 trip，返回非零；采集脚本仅接受带 phandle 的目标，缺映射由宿主拒绝。
+[只读样本](artifacts/gpu-bindings-20261231/vk189.tsv) SHA-256 `9a07b1d593409c9e46c26a9bdd520aafc97182bed8a7d8ed692707bec1eb5fed`。文件名沿用 LOCALVERSION；完整 UTS `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb` 对应[版本账 vk212](../../../build/versions/vk-registry.tsv#L322)。使用 elden 独占租约、桥锁与 `device-ctl who` 核对生产核与 Linux _b，经 `device-ctl put` 整文件传[采集脚本](../scripts/read-gpu-thermal.sh)到独立 /tmp 目录，sh 执行；同一 boot，pstore 空，临时文件和目录删除并检查，终态 _b、锁 free。没有切槽、改配置、写 sysfs、压测或读取整个熔丝区。最初探查把 DT 的非目录 name 当成 trip，返回非零；采集脚本仅接受带 phandle 的目标，缺映射由宿主拒绝。
 
 - 指定 GPU speed-bin cell 为 e8 00（小端 232）。生产 compatible 为 `qcom,adreno-44050000`，候选为 `qcom,adreno-44050001`，**没有把两版驱动视为同一份**。生产实际 160–1100 MHz 频点序列在本表唯一命中 bit 2；bit 1 也有 14 档但最高 1150 MHz。候选 [A830 表](https://github.com/torvalds/linux/blob/f69035c81d74357401522b7e4275fa6d7f482a85/drivers/gpu/drm/msm/adreno/a8xx_catalog.c#L1442-L1449)同样把 232 对应到 2，另以本地 5cedc06ef711 源码核对。
 - 生产 gpuss0–7 均 enabled / step_wise，采样 34.4–36.3 °C，32 条 sysfs 链接指向 devfreq-3d00000.gpu，trip index 2/3/4/5 对应 70/82/90/105 °C。DT 通过 phandle 单独解析出固定档 5/8/10/13。**105 °C 还有一个未绑定的旧 passive alert0（index 0）**，不能只按温度配对。sysfs 证明的是绑定而非已实际降到的频率。两条 900 MHz OPP 的掩码互斥，先按 bit 筛选再查重。

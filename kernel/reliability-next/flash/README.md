@@ -4,7 +4,7 @@
 
 ## 先核关断，再比保护
 
-- **关断重试**：[首次开启与回滚双失败](reports/flash-stop-decision-20261231.md)主机注入，原件 0/24 自主重试，[候选补丁](patches/0001-qcom-flash-retry-stop.patch) 24/24。按本灯掩码读回清零再退账；候选未上机、未部署。[vk189 实机样本](reports/artifacts/flash-stop-20261231/vk189.tsv)有灯控但无外置 NTC 引用，不能替 vk218 签收。
+- **关断重试**：[首次开启与回滚双失败](reports/flash-stop-decision-20261231.md)主机注入，原件 0/24 自主重试，[候选补丁](patches/0001-qcom-flash-retry-stop.patch) 24/24。按本灯掩码读回清零再退账；候选未上机、未部署。[vk212 实机样本](reports/artifacts/flash-stop-20261231/vk189.tsv)有灯控但无外置 NTC 引用，不能替 vk218 签收。
 - **四路 OTST**：最大闪光、仅 STATUS2 bit5 置位、无其他负载或更低上限时，模型给出 T **1000 mA**、D/W **200 mA**。不是实测电流，也不能据此判定哪一档适配硅片。
 - **外置 NTC**：thermal 与灯控 IIO 共用 `0x145`，不能互证标定。PM7 表每档递增 1024，`125000` 不能直接认作 125 °C；实温、断短路响应和降温复归未证实。片内 OTST 不能替代外置探头。
 
