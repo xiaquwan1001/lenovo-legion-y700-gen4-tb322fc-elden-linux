@@ -195,16 +195,26 @@ isbright() { case "$1" in *"(46,46,50"*|*"(67,67,71"*|*"(61,61,64"*|*"(73,73,77"
 
 $AU wlrctl toplevel list 2>/dev/null | grep -q "org.gnome.Settings" || { echo "preflight=fail:no_cc_window"; exit 3; }
 
-# --- wake：屏幕 dim（行底色 40/62）时先注入输入叫醒，再复核两处行底色
-w=0
+# --- wake：先叫醒屏幕（wtype shift 会重置 phosh idle，ydotool 相对移动不会），
+# 若仍是锁屏（画面无亮色侧栏），注入 Space 解锁（本机会话无密码）后再复核两处行底色
+w=0; awake=0
 while [ $w -lt 6 ]; do
-	$AU ydotool mousemove -- 6 6 2>/dev/null; sleep 1.0
+	keep_awake; sleep 0.8
 	shot "$SHOTS/wake.png" || { echo "preflight=fail:no_frame"; exit 3; }
 	c1=$(col "$SHOTS/wake.png" 630); c2=$(col "$SHOTS/wake.png" 1503)
-	if isbright "$c1" && isbright "$c2"; then break; fi
+	if isbright "$c1" && isbright "$c2"; then awake=1; break; fi
+	# 只在锁屏（白字黑底，实测灰度均值≈0.007）时按 Space；已解锁但暗屏的侧栏还有 40/62 基色，
+	# 避免在已解锁画面把 Space 注进设置搜索框。
+	m=$(convert "$SHOTS/wake.png" -colorspace Gray -format "%[fx:mean]" info: 2>/dev/null)
+	if [ -n "$m" ] && awk -v m="$m" 'BEGIN{exit !(m < 0.03)}'; then
+		$AU ydotool key 57:1 57:0 2>/dev/null; sleep 1.2
+		shot "$SHOTS/wake.png" || { echo "preflight=fail:no_frame"; exit 3; }
+		c1=$(col "$SHOTS/wake.png" 630); c2=$(col "$SHOTS/wake.png" 1503)
+		if isbright "$c1" && isbright "$c2"; then awake=1; break; fi
+	fi
 	w=$((w+1))
 done
-[ $w -ge 6 ] && { echo "preflight=fail:screen_dim"; exit 3; }
+[ $awake = 1 ] || { echo "preflight=fail:locked_or_dim"; exit 3; }
 
 home_ptr() {
 	$AU ydotool mousemove -- -8000 -8000 2>/dev/null; sleep 0.45
@@ -367,10 +377,13 @@ set -u
 	"$ctl" put "$OUTDIR/dev.sh" "$DEV_SH" --mode 600 || exit 5
 	"$ctl" ssh "chmod 711 $remote && install -d -m 700 -o $DEV_UID $remote/shots" || exit 7
 	# 预热：先切到另一个行，保证基线页 ≠ 目标页（父代理修正②）
+	# 保留预热输出与真实退出码，失败原因（preflight=fail:*）不再被丢弃。
 	if [ -n "${PRIME_INDEX:-}" ]; then
+		prime_rc=0
 		S_TIMEOUT="$DEV_TIMEOUT" "$ctl" ssh \
-			"sh $DEV_SH $ROUTE $PRIME_INDEX - prime $remote/shots/prime" >/dev/null || exit 3
-		printf 'prime_index=%s\n' "$PRIME_INDEX"
+			"sh $DEV_SH $ROUTE $PRIME_INDEX - prime $remote/shots/prime" || prime_rc=$?
+		printf 'prime_index=%s prime_rc=%s\n' "$PRIME_INDEX" "$prime_rc"
+		[ "$prime_rc" = 0 ] || exit "$prime_rc"
 	fi
 	rc_all=0
 	i=1
@@ -393,7 +406,7 @@ EI
 timeout -k 5 "$LOCK_WAIT" bash device/scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
 lock_rc=$?
 dev_rc=$(grep -o 'dev_rc=[0-9]*' "$OUTDIR/device.log" 2>/dev/null | tail -1 | cut -d= -f2)
-dev_rc=${dev_rc:-$lock_rc}
+prime_rc=$(grep -o 'prime_rc=[0-9]*' "$OUTDIR/device.log" 2>/dev/null | tail -1 | cut -d= -f2)
 
 # 判据：内容区（CROP，默认 grim px x=1550..3000, y=120..1850）平均绝对差 > MAE_THRESHOLD（归一化 0..1）。
 #   2026-11-30 修正：原标题带 y=200..400 不含标题 ⇒ 真切换被判 fail（假阴性）；见文件头用法。
@@ -412,8 +425,8 @@ PY
 }
 
 verdict=ok
-if [ "$lock_rc" != 0 ] || [ "$dev_rc" != 0 ]; then
-	printf 'page_switch=fail lock_rc=%s dev_rc=%s\n' "$lock_rc" "$dev_rc" >&2
+if [ "$lock_rc" != 0 ] || [ "$dev_rc" != 0 ] || [ "${prime_rc:-0}" != 0 ]; then
+	printf 'page_switch=fail lock_rc=%s dev_rc=%s prime_rc=%s\n' "$lock_rc" "${dev_rc:-missing}" "${prime_rc:-none}" >&2
 	exit 1
 fi
 i=1
@@ -439,7 +452,7 @@ done
 grep -vE '^shot_fail|^key_fail' "$OUTDIR/device.log" 2>/dev/null | sed 's/^/dev: /'
 printf 'route=%s row=%s repeat=%s page_switch=%s\n' "$ROUTE" "${ROW_NAME:-y=$ROW_Y}" "$REPEAT" "$verdict"
 printf 'shots=%s\n' "$OUTDIR"
-echo "[gtk4-row-probe] out=$OUTDIR dev_rc=$dev_rc verdict=$verdict" >&2
+echo "[gtk4-row-probe] out=$OUTDIR lock_rc=$lock_rc dev_rc=${dev_rc:-missing} prime_rc=${prime_rc:-none} verdict=$verdict" >&2
 case "$verdict" in
 ok) exit 0 ;;
 unknown) exit 3 ;;
