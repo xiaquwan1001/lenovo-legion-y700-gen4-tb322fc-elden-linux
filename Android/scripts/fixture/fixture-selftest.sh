@@ -364,7 +364,7 @@ who_linux() {
 	cat >"$STATE/who.txt" <<'EOF'
 本机平板（TB322FC/elden）
   ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
-  状态     : 在线（Linux）  内核=6.12.0-vk212-g0c176e8fd5eb  host=elden
+  状态     : 在线（Linux）  内核=6.12.0-vk189-g0c176e8fd5eb  host=elden
   active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
 adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
   无设备（正常：本机平板在 Linux 时不走 adb）
@@ -387,11 +387,12 @@ setup_case() { # <name>
 	: >"$STATE/events.log"
 	who_device device ""
 	cat >"$STATE/ssh.txt" <<'EOF'
-uname_r=6.12.0-vk212-g0c176e8fd5eb
+uname_r=6.12.0-vk189-g0c176e8fd5eb
 qbootctl=Current slot: _b
 boot_b_sha=d7265948aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaae46b41
-misc_head4k_sha=ad7facb21234567890abcdef1234567890abcdef1234567890abcdef12345678
+misc_head4k_sha=8ac9baa0ce2f52dda6debef8f8ffb4fcd8e85d44bf05882dbcb552dd06b46881
 linux17_head_sha=1111111111111111111111111111111111111111111111111111111111111111
+linux17_fs_id=f00ac2ea-259b-4021-9c22-973fd1f9de4b:203000000000
 drm_dpms=On
 bl_power=0
 actual_brightness=1024
@@ -595,7 +596,7 @@ setup_case prepost
 who_linux
 run_fixture "$CDIR" pre >"$TMPROOT/pre.out" 2>&1
 expect_rc "pre rc" 0 $?
-expect_grep "pre restore-pre.txt 有 uname" "$CASE_EV/logs/restore-pre.txt" '^uname_r=6\.12\.0-vk212-g0c176e8fd5eb$'
+expect_grep "pre restore-pre.txt 有 uname" "$CASE_EV/logs/restore-pre.txt" '^uname_r=6\.12\.0-vk189-g0c176e8fd5eb$'
 expect_grep "pre restore-pre.txt 含 drm_dpms" "$CASE_EV/logs/restore-pre.txt" '^drm_dpms=On$'
 expect_grep "pre restore-pre.txt 含 idle_delay" "$CASE_EV/logs/restore-pre.txt" '^idle_delay=uint32 0$'
 run_fixture "$CDIR" post >"$TMPROOT/post.out" 2>&1

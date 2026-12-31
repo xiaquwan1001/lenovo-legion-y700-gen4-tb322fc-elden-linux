@@ -7,7 +7,7 @@
 #       fastboot 在线 ⇒ rc=6（不发 adb）；
 #       Linux 在线 ⇒ run/collect 拒绝（rc=6）；pre/post 要求 Linux 在线且 active=_b；
 #       目标串号 recovery/unauthorized/offline/sideload ⇒ 立即 STOP（rc=7，不发 input）；
-#       多机白名单（MDX5T20730009849 P40pro / emulator-*）只打印不触碰；未知串号 ⇒ rc=5。
+#       多机白名单（MDX5T20730009849 P40pro / 10AF5J0FHQ0039G vivo / emulator-*）只打印不触碰；未知串号 ⇒ rc=5。
 #   · 离线自证入口：FIX_DRY=1（只打印不执行）、FIX_CMD_LOG=<file>（审计面）、
 #     FIX_ADB_BIN / FIX_DEVICE_CTL 可换桩（selftest 用 fake adb / fake who；默认真路径）。
 #
@@ -18,7 +18,8 @@
 : "${FIX_CMD_LOG:=/dev/null}"
 : "${FIX_DRY:=0}"
 : "${FIX_ADB_TIMEOUT:=30}"
-: "${FIX_OTHER_SERIALS:=MDX5T20730009849}"
+# 已登记他机白名单（只打印不触碰）：P40pro MDX5T20730009849 / vivo V2454A 10AF5J0FHQ0039G
+: "${FIX_OTHER_SERIALS:=MDX5T20730009849 10AF5J0FHQ0039G}"
 
 fix_set_serial() {
 	S=${1:-}

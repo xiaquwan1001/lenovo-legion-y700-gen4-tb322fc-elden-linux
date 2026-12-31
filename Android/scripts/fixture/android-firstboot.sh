@@ -809,7 +809,7 @@ collect_pass() {
 snapshot_linux() { # <outfile>
 	local out=$1 remote rc=0
 	printf '# restore snapshot %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >"$out"
-	remote='echo "uname_r=$(uname -r)"; echo "qbootctl=$(qbootctl -a 2>/dev/null | head -1)"; echo "boot_b_sha=$(sha256sum /dev/disk/by-partlabel/boot_b 2>/dev/null | cut -c1-64)"; echo "misc_head4k_sha=$(dd if=/dev/disk/by-partlabel/misc bs=4096 count=1 2>/dev/null | sha256sum | cut -c1-64)"; echo "linux17_head_sha=$(dd if=/dev/disk/by-partlabel/linux17 bs=1M count=16 2>/dev/null | sha256sum | cut -c1-64)"; echo "drm_dpms=$(cat /sys/class/drm/card*-DSI-*/dpms 2>/dev/null | head -1)"; echo "bl_power=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1)"; echo "actual_brightness=$(cat /sys/class/backlight/*/actual_brightness 2>/dev/null | head -1)"; U=1001; H=$(getent passwd $U 2>/dev/null | cut -d: -f6); echo "idle_delay=$(setpriv --reuid=$U --regid=$U --init-groups env HOME=${H:-/run/user/$U} XDG_RUNTIME_DIR=/run/user/$U DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/bus gsettings get org.gnome.desktop.session idle-delay 2>/dev/null | head -1)"'
+	remote='echo "uname_r=$(uname -r)"; echo "qbootctl=$(qbootctl -a 2>/dev/null | head -1)"; echo "boot_b_sha=$(sha256sum /dev/disk/by-partlabel/boot_b 2>/dev/null | cut -c1-64)"; echo "misc_head4k_sha=$(dd if=/dev/disk/by-partlabel/misc bs=4096 count=1 2>/dev/null | sha256sum | cut -c1-64)"; echo "linux17_head_sha=$(dd if=/dev/disk/by-partlabel/linux17 bs=1M count=16 2>/dev/null | sha256sum | cut -c1-64)"; echo "linux17_fs_id=$(blkid -s UUID -o value /dev/disk/by-partlabel/linux17 2>/dev/null):$(blockdev --getsize64 /dev/disk/by-partlabel/linux17 2>/dev/null)"; echo "drm_dpms=$(cat /sys/class/drm/card*-DSI-*/dpms 2>/dev/null | head -1)"; echo "bl_power=$(cat /sys/class/backlight/*/bl_power 2>/dev/null | head -1)"; echo "actual_brightness=$(cat /sys/class/backlight/*/actual_brightness 2>/dev/null | head -1)"; U=1001; H=$(getent passwd $U 2>/dev/null | cut -d: -f6); echo "idle_delay=$(setpriv --reuid=$U --regid=$U --init-groups env HOME=${H:-/run/user/$U} XDG_RUNTIME_DIR=/run/user/$U DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/bus gsettings get org.gnome.desktop.session idle-delay 2>/dev/null | head -1)"'
 	fix_log "host device-ctl ssh <restore snapshot>"
 	if [ ! -x "$FIX_DEVICE_CTL" ]; then
 		printf 'device-ctl absent: %s\n' "$FIX_DEVICE_CTL" >>"$out"
@@ -836,15 +836,16 @@ snap_get() { # <file> <key>
 
 compare_snapshot() { # <pre> <post>
 	local pre=$1 post=$2 bad=0 params
-	local u_post qb_pre qb_post b_pre b_post m_pre m_post l_pre l_post
+	local u_pre u_post qb_pre qb_post b_pre b_post m_pre m_post l_pre l_post f_pre f_post
 	local uname_re1 uname_re2 qb_re b_prefix b_suffix m_prefix
 	params=$(awk -F'\t' '$1 == "R2" && $3 == "post" { print $13 }' "$SCENE")
-	uname_re1=$(param_get "$params" uname_re vk212)
+	uname_re1=$(param_get "$params" uname_re vk189)
 	uname_re2=$(param_get "$params" uname_re2 g0c176e8fd5eb)
 	qb_re=$(param_get "$params" qbootctl_re _b)
 	b_prefix=$(param_get "$params" boot_b_sha_prefix d7265948)
 	b_suffix=$(param_get "$params" boot_b_sha_suffix e46b41)
-	m_prefix=$(param_get "$params" misc_head4k_sha_prefix ad7facb2)
+	m_prefix=$(param_get "$params" misc_head4k_sha_prefix 8ac9baa0)
+	u_pre=$(snap_get "$pre" uname_r)
 	u_post=$(snap_get "$post" uname_r)
 	qb_pre=$(snap_get "$pre" qbootctl)
 	qb_post=$(snap_get "$post" qbootctl)
@@ -854,28 +855,31 @@ compare_snapshot() { # <pre> <post>
 	m_post=$(snap_get "$post" misc_head4k_sha)
 	l_pre=$(snap_get "$pre" linux17_head_sha)
 	l_post=$(snap_get "$post" linux17_head_sha)
+	f_pre=$(snap_get "$pre" linux17_fs_id)
+	f_post=$(snap_get "$post" linux17_fs_id)
 	{
-		printf 'compare uname_post=%s (expect *%s* & *%s*)\n' "$u_post" "$uname_re1" "$uname_re2"
+		printf 'compare uname pre=%s post=%s (expect equal; *%s* & *%s*)\n' "$u_pre" "$u_post" "$uname_re1" "$uname_re2"
 		printf 'compare qbootctl pre=%s post=%s (expect *%s*)\n' "$qb_pre" "$qb_post" "$qb_re"
 		printf 'compare boot_b_sha pre=%s post=%s (expect %s*...*%s)\n' "$b_pre" "$b_post" "$b_prefix" "$b_suffix"
 		printf 'compare misc_head4k_sha pre=%s post=%s (expect %s*)\n' "$m_pre" "$m_post" "$m_prefix"
-		printf 'compare linux17_head_sha pre=%s post=%s (expect equal)\n' "$l_pre" "$l_post"
+		printf 'compare linux17_fs_id pre=%s post=%s (expect equal)\n' "$f_pre" "$f_post"
+		printf 'compare linux17_head_sha pre=%s post=%s (info only: ext4 rw root 每 boot 变化)\n' "$l_pre" "$l_post"
 	} >>"$post"
+	if [ -z "$u_pre" ] || [ "$u_pre" != "$u_post" ]; then printf 'mismatch: uname_r 与 pre 不等\n' >>"$post"; bad=1; fi
 	case "$u_post" in *"$uname_re1"*) : ;; *) printf 'mismatch: uname_r 缺 %s\n' "$uname_re1" >>"$post"; bad=1 ;; esac
 	case "$u_post" in *"$uname_re2"*) : ;; *) printf 'mismatch: uname_r 缺 %s\n' "$uname_re2" >>"$post"; bad=1 ;; esac
 	case "$qb_post" in *"$qb_re"*) : ;; *) printf 'mismatch: qbootctl 非 %s\n' "$qb_re" >>"$post"; bad=1 ;; esac
 	case "$b_post" in "$b_prefix"*"$b_suffix") : ;; *) printf 'mismatch: boot_b_sha 非基线 %s...%s\n' "$b_prefix" "$b_suffix" >>"$post"; bad=1 ;; esac
 	case "$m_post" in "$m_prefix"*) : ;; *) printf 'mismatch: misc_head4k_sha 非基线 %s*\n' "$m_prefix" >>"$post"; bad=1 ;; esac
-	if [ -n "$l_pre" ] && [ "$l_pre" = "$l_post" ]; then :; else printf 'mismatch: linux17_head_sha 与 pre 不等\n' >>"$post"; bad=1; fi
+	if [ -z "$f_pre" ] || [ "$f_pre" != "$f_post" ] || [ "$f_pre" = ":" ]; then printf 'mismatch: linux17_fs_id 与 pre 不等/缺失（分区被格式化或身份变化）\n' >>"$post"; bad=1; fi
 	if [ "$b_pre" != "$b_post" ]; then printf 'mismatch: boot_b_sha 与 pre 不等（被写？）\n' >>"$post"; bad=1; fi
 	if [ "$m_pre" != "$m_post" ]; then printf 'mismatch: misc_head4k_sha 与 pre 不等\n' >>"$post"; bad=1; fi
 	# 屏态字段：pre/post 均读回，非空时必须一致（与 baseline/restore 一致口径）
 	local d_pre d_post i_pre i_post
 	d_pre=$(snap_get "$pre" drm_dpms); d_post=$(snap_get "$post" drm_dpms)
 	i_pre=$(snap_get "$pre" idle_delay); i_post=$(snap_get "$post" idle_delay)
-	printf 'compare drm_dpms pre=%s post=%s (expect equal)\n' "$d_pre" "$d_post" >>"$post"
+	printf 'compare drm_dpms pre=%s post=%s (info only: post 熄屏在比对后单独断言)\n' "$d_pre" "$d_post" >>"$post"
 	printf 'compare idle_delay pre=%s post=%s (expect equal)\n' "$i_pre" "$i_post" >>"$post"
-	if [ -n "$d_pre" ] && [ -n "$d_post" ] && [ "$d_pre" != "$d_post" ]; then printf 'mismatch: drm_dpms pre=%s post=%s\n' "$d_pre" "$d_post" >>"$post"; bad=1; fi
 	if [ -n "$i_pre" ] && [ -n "$i_post" ] && [ "$i_pre" != "$i_post" ]; then printf 'mismatch: idle_delay pre=%s post=%s\n' "$i_pre" "$i_post" >>"$post"; bad=1; fi
 	return $bad
 }
