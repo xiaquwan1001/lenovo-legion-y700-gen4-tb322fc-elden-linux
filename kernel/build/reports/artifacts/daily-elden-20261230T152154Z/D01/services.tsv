@@ -1,0 +1,9 @@
+sample_s	service	load	active	sub
+60	bluetooth.service	loaded	active	running
+60	elden-hapticd.service	loaded	activating	auto-restart
+60	elden-sensorspd.service	loaded	active	running
+60	elden-vk216-bt.service	loaded	failed	failed
+180	bluetooth.service	loaded	active	running
+180	elden-hapticd.service	loaded	activating	auto-restart
+180	elden-sensorspd.service	loaded	active	running
+180	elden-vk216-bt.service	loaded	failed	failed

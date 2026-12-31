@@ -1,0 +1,21 @@
+policy0	scmi	0 1 2 3 4 5
+policy6	scmi	6 7
+bt	controller-powered
+runtime_rc	0
+unit=elden-sensorspd
+ActiveState=active
+Result=success
+NRestarts=0
+ExecMainStatus=0
+sensorspd: ADSP access ready after 0s
+unit=elden-vk216-bt.service
+ActiveState=failed
+Result=exit-code
+NRestarts=0
+ExecMainStatus=68
+bt-provision: missing public-address; no configured controller
+listener_count	1
+denied	0
+sensor_node	660:fastrpc:fastrpc
+configuration_missing=none
+address_match=1

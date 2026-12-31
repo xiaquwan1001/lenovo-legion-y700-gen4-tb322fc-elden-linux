@@ -1,0 +1,4 @@
+policy0	scmi	0 1 2 3 4 5
+policy6	scmi	6 7
+bt	controller-powered
+unstage: absent; original unit, listener and production runtime read back

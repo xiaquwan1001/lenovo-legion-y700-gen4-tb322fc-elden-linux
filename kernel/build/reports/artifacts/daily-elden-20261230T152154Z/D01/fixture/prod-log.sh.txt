@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+d=$(dirname "$0")
+export DEVICE_CTL_OUT=$d/prod-ctl
+ctl=device/scripts/device-ctl
+"$ctl" who >"$d/prod-who"
+grep -q '状态 *: *在线（Linux）' "$d/prod-who" && grep -q 'active槽 *: *_b' "$d/prod-who" && grep -q 'g0c176e8fd5eb ' "$d/prod-who" || exit 65
+ref=kernel/build/reports/artifacts/daily-${RUN:?}/D01/round-1
+bid=$(awk '$1=="BOOT_ID"{print $2}' "$ref/post.tsv")
+[[ $("$ctl" ssh 'cat /proc/sys/kernel/random/boot_id') == "$bid" ]]
+prev=$(awk '$1=="BOOT_ID"{print $2}' "$ref/pre.tsv")
+[[ $prev =~ ^[0-9a-f-]{36}$ ]]
+"$ctl" ssh "journalctl -q -b ${prev//-/} --no-pager -o short-monotonic -u elden-hapticd.service -u bluetooth.service" >"$d/production-pre.log"
+"$ctl" ssh 'systemctl show elden-hapticd -p FragmentPath -p ActiveState -p SubState -p ExecMainStatus -p NRestarts; if test -e /usr/local/bin/elden-hapticd;then echo exists; elif test -L /usr/local/bin/elden-hapticd; then echo dangling;else echo absent;fi; systemctl --failed --no-legend --no-pager --plain | wc -l; for f in /sys/class/drm/card*-DSI-*/dpms /sys/class/backlight/*/bl_power; do test ! -f "$f" || cat "$f"; done' >"$d/production-post.log"

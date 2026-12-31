@@ -1,0 +1,9 @@
+ActiveState=activating
+SubState=auto-restart
+FragmentPath=/usr/lib/systemd/system/elden-hapticd.service
+NRestarts=30
+ExecMainStatus=203
+absent
+0
+Off
+4

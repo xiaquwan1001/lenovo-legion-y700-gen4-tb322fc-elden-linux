@@ -459,7 +459,7 @@ elif [ -n "$LOCAL_ROOT" ] || ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARG
     [ -n "$p" ] || continue
     checked=$((checked + 1))
     if why=$(f_waived "$p"); then
-      info "豁免 $p：$why"; skipped=$((skipped + 1)); continue
+      skip "豁免 $p：$why"; skipped=$((skipped + 1)); continue
     fi
     got=${GOT[$p]:-}
     if [ -z "$got" ] && [ "${p#/etc/systemd/system/}" != "$p" ]; then
@@ -484,7 +484,9 @@ elif [ -n "$LOCAL_ROOT" ] || ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARG
   # F3. Xwayland 基线（2026-11-30，PITFALLS #787 / T72）：二进制在位 +
   #     拉起一个 X 客户端（xdpyinfo）后 socket 可达；lazy 模式下无客户端时 socket 可能刚消失，
   #     故不判「X0 一定在」而判 xdpyinfo 通。
-  if xwpath=$(ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARGET" "command -v Xwayland 2>/dev/null"); [ -n "$xwpath" ]; then
+  if [ -n "$LOCAL_ROOT" ]; then
+    skip "LOCAL_ROOT：不连接设备检查 Xwayland 会话"
+  elif xwpath=$(ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARGET" "command -v Xwayland 2>/dev/null"); [ -n "$xwpath" ]; then
     ok "F3 Xwayland 二进制在位：$xwpath"
     if ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARGET" \
        "sudo -u xuqianhui1001 DISPLAY=:0 xdpyinfo >/dev/null 2>&1 || su -s /bin/sh xuqianhui1001 -c 'DISPLAY=:0 xdpyinfo >/dev/null 2>&1'"; then
@@ -496,12 +498,20 @@ elif [ -n "$LOCAL_ROOT" ] || ssh -o BatchMode=yes -o ConnectTimeout=6 "$SSH_TARG
     fail "F3 设备上无 Xwayland 二进制（apt install xwayland；PITFALLS #787）"
   fi
 
-  # ELF 漂移只提示（重编会改 sha，不代表功能漂移）
-  awk -F'\t' 'NR>1 && $2=="elf"{print $1"\t"$3}' "$HERE/MANIFEST.tsv" | while IFS=$'\t' read -r d h; do
+  # Enabled services can be stuck in auto-restart (203/EXEC) without being
+  # listed in systemctl --failed. Do not let a pipeline subshell eat fail().
+  while IFS=$'\t' read -r d h service; do
     got=$(printf '%s\n' "$d" | fetch_shas | cut -f1)
-    [ -z "$got" ] && continue
+    if [ -z "$got" ]; then
+      if [ -n "$service" ]; then
+        fail "$service: 启用服务的 ELF 缺失或不可读：$d"
+      fi
+      continue
+    fi
+    # A rebuilt binary may legitimately differ from the reference hash.
     [ "$got" = "$h" ] || echo "  DIFF  $d: 设备 ${got:0:16} ≠ 清单 ${h:0:16}（重编？）"
-  done
+  done < <(awk -F'\t' 'NR==FNR {if ($2=="ours" && $14==1) enabled[$5]=$1; next}
+                       $2=="elf" {print $1"\t"$3"\t"enabled[$1]}' "$HERE/services.tsv" "$HERE/MANIFEST.tsv")
 else
   warn "设备不可达（$SSH_TARGET 或 LOCAL_ROOT），跳过 F"
 fi

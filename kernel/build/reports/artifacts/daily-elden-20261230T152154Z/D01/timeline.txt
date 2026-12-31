@@ -1,0 +1,23 @@
+039-dmesg.out	[    0.230313] [      T1] cpu cpu0: EM: created perf domain
+039-dmesg.out	[    0.237688] [      T1] cpu cpu6: EM: created perf domain
+039-dmesg.out	[    0.406682] [     T95] Bluetooth: hci0: setting up wcn7850 UART (wcn7861)
+039-dmesg.out	[    0.890685] [     T95] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+039-dmesg.out	[    4.142257] [      T1] Run /init as init process
+units.log	[    6.717455] (elden-hapticd)[1084]: elden-hapticd.service: Unable to locate executable '/usr/local/bin/elden-hapticd': No such file or directory
+units.log	[    6.734842] systemd[1]: elden-hapticd.service: Main process exited, code=exited, status=203/EXEC
+units.log	[    6.754250] elden-sensorspd-ready[838]: sensorspd: ADSP access ready after 0s
+units.log	[    6.775314] bluetoothd[801]: profiles/network/bnep.c:bnep_init() kernel lacks bnep-protocol support
+units.log	[    6.782303] systemd[1]: Starting elden-vk216-bt.service - Transient elden address validation...
+039-dmesg.out	[   23.617690] [     T95] Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+039-dmesg.out	[   23.955509] [     T95] Bluetooth: hci0: QCA setup on UART is completed
+units.log	[   24.964985] sh[1195]: bt-provision: missing public-address; no configured controller
+039-dmesg.out	[   24.971316] [     T95] Bluetooth: hci0: setting up wcn7850 UART (wcn7861)
+039-dmesg.out	[   25.337678] [     T95] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+units.log	[   44.059393] systemd[1]: elden-vk216-bt.service: Main process exited, code=exited, status=68/NOHOST
+units.log	[   44.059513] systemd[1]: elden-vk216-bt.service: Failed with result 'exit-code'.
+units.log	[   44.059806] systemd[1]: Failed to start elden-vk216-bt.service - Transient elden address validation.
+039-dmesg.out	[   48.063768] [     T95] Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+039-dmesg.out	[   48.406202] [     T95] Bluetooth: hci0: QCA setup on UART is completed
+units.log	[   48.444641] bluetoothd[801]: Battery Provider Manager created
+units.log	[   48.454395] bluetoothd[801]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free Voice gateway: socket(STREAM, RFCOMM): Protocol not supported (93)
+units.log	[   48.455288] bluetoothd[801]: src/profile.c:ext_start_servers() RFCOMM server failed for Hands-Free unit: socket(STREAM, RFCOMM): Protocol not supported (93)

@@ -36,15 +36,29 @@ while :; do
     i=$((i+1)); [ "$i" -lt 60 ] || exit 66
     sleep 1
 done
-[ ! -e /sys/class/bluetooth/hci1 ] || exit 65
-if timeout 5 bluetoothctl list 2>/dev/null | grep -q '^Controller '; then exit 65; fi
+set -- /sys/class/bluetooth/hci[0-9]*
+[ "$#" = 1 ] && [ "$1" = /sys/class/bluetooth/hci0 ] || exit 65
+controllers=$(timeout 5 bluetoothctl list 2>/dev/null) || exit 65
+[ -z "$controllers" ] || exit 65
+# Recheck after the BlueZ query. Never infer "unconfigured" from a failed query.
+[ "$(readlink -f "$1/device/of_node")" = "$node" ] || exit 65
+conf=$(config) || exit 65
+printf '%s\n' "$conf" | grep -Eq 'missing options:[[:space:]]+public-address[[:space:]]*$' || exit 65
 echo 'bt-provision: missing public-address; no configured controller'
 # MGMT Set Public Address also enforces !hdev_is_powered(). Do not power an adapter down.
 timeout 8 btmgmt --index 0 public-addr "$address" >/dev/null 2>&1 || exit 67
-i=0
+# Set Public Address queues power_on. WCN7861 repeats its ~23 s UART
+# firmware download before BlueZ can publish the configured index. Never
+# reissue public-addr while waiting; measure elapsed time, not query count.
+seconds() { cut -d. -f1 /proc/uptime; }
+start=$(seconds)
 while :; do
     if current=$(show) && match "$current"; then break; fi
-    i=$((i+1)); [ "$i" -lt 20 ] || exit 68
+    now=$(seconds)
+    if [ "$((now - start))" -ge 45 ]; then
+        echo 'bt-provision: no matching controller within 45s of address configuration' >&2
+        exit 68
+    fi
     sleep 1
 done
 if ! powered "$current"; then timeout 10 bluetoothctl power on >/dev/null 2>&1 || exit 69; fi

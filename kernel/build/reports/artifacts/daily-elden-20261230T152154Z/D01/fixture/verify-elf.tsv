@@ -1,0 +1,3 @@
+case	rc	missing_enabled_elf	ssh_calls
+missing	1	1	0
+present	0	0	0
