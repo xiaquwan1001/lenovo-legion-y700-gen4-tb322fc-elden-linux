@@ -1,0 +1,147 @@
+PW	state	sha256_utf8_diff	subject
+14875459	rfc	7bc90522cbd6bf9b7b7168a39b1a5af984ab9ea2f8b9044855b96c3d5d052767	[RFC,3/4] ASoC: qcom: q6apm: synchronize readiness query and provider lifetime
+14884828	new	90fe77b82b32dfe0a126468b9a1284fafbcefb87cd8187d3d68ee009ed071695	[v3] dt-bindings: media: i2c: dongwoon,dw9768: add Giantec GT9764
+14942723	mainlined	7c2213c0fb5e7896c32a8b94a443250c8ab7f43c610e93f13470c3854af34c54	ASoC: qcom: q6apm-dai: close the graph when compress open fails
+14962871	mainlined	92423be2d70a9b4f4fe1b90446bc247afeb6967f0f2275ae5aacb1c875177cc7	firmware: qcom: scm: Detect Gunyah by Qualcomm's hypervisor UID too
+14970417	mainlined	a5ca318bebb8f4c83ce89eb79b48b5c018fd3587ab2243a5ea022a5425e50049	clk: qcom: gcc-sm8750: Use retention for USB power domains
+14995780	mainlined	fb9b38e960163c4f6635f73525c44b4610990d750bedb1909a651022f245566c	[1/4] dt-bindings: arm: coresight-tnoc: Allow arm,primecell-periphid
+14995782	new	bfec98176f48034e4808ec4a29b269fb172d0c860907f0f1ec5e59bdd9069a89	[3/4] arm64: dts: qcom: sm8750: add periphid for traceNoC
+14999142	handled-elsewhere	ffc6de9dc9da3c803bf6c95fe81deb025b331f2e4ac3f826a6658af1ed49f34b	[1/3] power: supply: qcom_battmgr: set mAh unit for SM8350 and SM8550
+15010744	handled-elsewhere	b88fbc654f07ae6c81aea0124758d4f195754d6ac52abf30281419c93e09f9c5	[v2,1/2] power: supply: qcom_battmgr: Apply a USB input current limit set early
+15010745	handled-elsewhere	da1e2cd05dc366e91e48539a28af9b733f9615c7b106136cd27286e953c1b94d	[v2,2/2] power: supply: qcom_battmgr: Don't limit the input current of chargers
+15022070	new	f38958ee3d28968efc32aff85f0449659a49e18fff4a8808aaaa4ce2529f7601	[01/11] media: iris: vdec: accept V4L2_DEC_CMD_START on a running decoder
+15022071	new	801b80138c6500c0cf3a6b068d97e9623a536a3d69a3aad896fa86d8b07c8dda	[02/11] media: iris: restart the buffer sequence numbers at each STREAMON
+15022072	new	cea368a5f5c9d02524968bfb25512b0c0516810ef41170570291353c3d711eaf	[03/11] media: iris: vdec: update the minimum CAPTURE buffer count on S_FMT
+15022073	new	8376dca8e88a05eb2f3d15d3aab4a7aa861730834e8a82222b16ea8d3de61229	[04/11] media: iris: vdec: reconfigure the decoder on START after a source change
+15022074	new	367fd1aab2333857da0e1b03f8bd2fc6ab93edadf59ae955954e724298936acf	[05/11] media: iris: clear the stopped state when the decoder resumes
+15022075	new	62d1f743f8710c57c9b961ea8c3aa205f54732f72877797898164ca791017eba	[08/11] media: iris: gen2: don't align the decoder input resolution
+15022076	new	e983e0c2ad299118c9c2a38dee593df338f69a5ba5c8df8506d492de16ec6565	[07/11] media: iris: vdec: keep the visible rectangle on S_FMT(CAPTURE)
+15022077	new	a383f719daa5a961320cbf6654b38a3bc51b0986a22aa5766fadfe58a4b402d2	[10/11] media: iris: vdec: complete an unchanged first settings change for FFmpeg
+15022078	new	562367a70d3da75bd232f7166a9b716bffbdff1e2d60024da6ec3b46d18e7c80	[09/11] media: iris: vdec: resume an unchanged VP9 settings change after a seek
+15022079	new	d877cfaaa152a4c0cc152c0f62b425f5675de3ac91b5d73e5821de9e8892662a	[11/11] media: iris: record the LAST buffer returned with an error
+15022080	new	0201ddf08f7900b56923c3ebb3864be7142f5597bc96c78259dc19a64c6f2e65	[06/11] media: iris: don't return a spurious LAST buffer
+15026471	new	41c9d90b1b902be249f7cf6e5a6417d85090b0c7c2e0f300b4aacbcf0b8ea969	arm64: dts: qcom: sm8750: Mark the watchdog as reserved
+15029445	new	3ae11383a75b4fd7328ea16b030e6f6c5864624c0f2001423e4ea35ee0dcd107	[2/2] arm64: dts: qcom: sm8750: describe the TNOC AMBA periphid
+15032048	handled-elsewhere	60a9b26f35921c713d592fb54e5b0fbd280f1c57f745fcb70a6989a06fe7df9d	[v3] media: iris: fill in a default colorspace for decoded formats
+15036524	handled-elsewhere	e769e50d0d44aeeb973a1245787bc1310e714affce6f5bb711212ece116ad5be	[v2,1/3] ASoC: qcom: q6apm: Wait for SPF to be ready before registering
+15036525	handled-elsewhere	d69587635ac261f1d88493bf5bdac10ffdbd96b8d97681b22f84bdcab23e4c46	[v2,2/3] ASoC: qcom: q6dsp-lpass-clocks: Restore clocks after a DSP restart
+15036526	handled-elsewhere	1275cee12827534d785dcc5ed6c114e5faa097fb10ef8966352bdc8eaeb1e2af	[v2,3/3] ASoC: qcom: q6prm: Keep the clock controller across DSP restarts
+15036531	new	e769e50d0d44aeeb973a1245787bc1310e714affce6f5bb711212ece116ad5be	[v2,1/3] ASoC: qcom: q6apm: Wait for SPF to be ready before registering
+15045551	new	edac94e85f87b5d236f83173a0311bc68adce433e8c054f7139f9a3d17c9d82d	[v5,2/7] Input: novatek-nvt-ts - split bus independent core out
+15045552	new	fa3c4d60dc2a602a07fcbbf87ce8ce54fa5ff21777f72d583da1270ab54c504f	[v5,1/7] Input: novatek-nvt-ts - add transport ops abstraction
+15045553	new	4dda65547eacd76fea2de22639cba4421b6c1a63283ac5efb09055b5d17cc96c	[v5,3/7] Input: novatek-nvt-ts - add SPI bus support
+15045554	new	dc0cc1d6f4d01ebb5d8776dfd1265cc22a857f86f885003a465db89dd467162d	[v5,4/7] dt-bindings: input: novatek,nvt-ts - allow SPI wiring
+15045555	new	aab16c976f6454d46c80263b5160c87400ccc2ef6dff0f9081da03a5442f9cbc	[v5,5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
+15045556	new	95fccf8f714588b4ebd3ad30fbf3457a5dbe3eae34a987ae44a4ead44a9d14cf	[v5,6/7] dt-bindings: input: novatek,nvt-ts - add the NT36536 compatible
+15045557	new	8787587b176de78cf42319ecdca57444936887a0723b0f17f211a0642a8cae30	[v5,7/7] Input: novatek-nvt-ts - add no-flash firmware download
+15045561	new	ad242e949285ced54e8e0dfaf65afd18f971e13b810042194ed6ae532db842bc	[v3,1/4] drm/panel: novatek-nt36536: add 40Hz and 24Hz modes for CSOT PP8807HB1-1
+15045562	new	75d956175fdb6ebbe6f00d5d0b9397ed9a9a38f5acfe3a93fabbbf067d8c92f2	[v3,2/4] drm/panel: novatek-nt36536: finish setup before attaching DSI devices
+15045563	new	e3842ebcecd2507419a54cdd063c44db8176fb3b7f767dbbc3993c2c0436de69	[v3,3/4] drm/panel: novatek-nt36536: power off on any prepare failure
+15045564	new	534a7530e0007861d5f758d58771f0a3585d65db15d5a8a6055be0b7b8839d97	[v3,4/4] drm/panel: novatek-nt36536: reject enable when prepare failed
+15045961	new	9e260e3f7dd0b0debffee26c92c7068271d136b01c65f21ea8859ab543b1c0ba	[v8,01/23] dt-bindings: phy: qcom,x1e80100-csi2-phy: Add SM8750 CSI2 PHY
+15045962	new	0717d50bd02cc59d83f51209db70b051bda5e63782b07fed9ca73cfcfcca5695	[v8,02/23] dt-bindings: phy: qcom,x1e80100-csi2-phy: Add Eliza CSI2 PHY
+15045964	new	d087688be8a5b0417c4ac5e3c78d7d9b85b3cbec51db5f4518385b19d1fce364	[v8,05/23] dt-bindings: i2c: qcom-cci: Document Eliza compatible
+15045965	new	b15dabced7b7bdba433288486185bed3199f6b6386d6d7f164c955fedf92eb3e	[v8,06/23] media: qcom: camss: Add SM8750 compatible
+15045966	new	8fe583fcb902f7514dde4d87d13dc406746b72ef31806adad7de23af7b77b38c	[v8,07/23] media: qcom: camss: Add PM clock definitions for SM8750
+15045967	new	6812532d3ae9a53d40de917877499a758ec8c4abb78e93e1712285979839362b	[v8,08/23] media: qcom: camss: csid: Scale the clocks with the CSI-2 link rate
+15045968	new	7c64a19c45425a8959ac20910fb1cc5effb1ecbf24fbe283d4630a7c4f2468eb	[v8,09/23] media: qcom: camss: csid: Add support for CSID 980
+15045969	new	40113572a926f1d7161ad5aa77a8e3a86b2ad6eac05560049eb0930811b9aa2f	[v8,10/23] media: qcom: camss: vfe: Add support for VFE 980
+15045970	new	7e9335ea83744a3a920c1fafcbc7a7c16b074c44f6537873e5523f31c766a161	[v8,11/23] media: qcom: camss: Add TPG support for SM8750
+15045971	new	deb582036450a83737d4fae12b855848a15416d76d9ab9afd089afc4b685b806	[v8,12/23] media: qcom: camss: Add Eliza compatible
+15045972	new	3930ad15933251045d6d4ebd37d5682f347464ac6a746e0b78d0b59b098c47f8	[v8,13/23] arm64: dts: qcom: sm8750: Add CAMSS and CSIPHY block definitions
+15045973	new	fe603ceccadec7ae349ab247afa3d18532053f1d9896240d62481355e85dce07	[v8,14/23] arm64: dts: qcom: sm8750: Add CCI definitions
+15045974	new	99953ac3ab35c530b837bdbabda359ae270406c14471bdd1bc5e7a2d04f34e3b	[v8,15/23] arm64: dts: qcom: sm8750: Add camera MCLK pinctrl
+15045995	new	9f6433daecd25ca298560adf76d6a1d1cfedde1e8338785dd7d64284ef55dd97	[v8,03/23] dt-bindings: media: qcom,sm8750-camss: Add SM8750 CAMSS
+15045996	new	e3a7d73bbfefc796e9f32cd4c2a9d881bc3d5923551de7c19c7fea63e3d8e041	[v8,04/23] dt-bindings: media: qcom,eliza-camss: Add Eliza CAMSS
+15049337	new	396d703b5c5cc5b8f61df8ccd843dcf9b7d489f76418652692ea3715e3f910b2	"[v4,1/3] Revert ""media: qcom: iris: use disable_irq() during power-off"""
+15049338	new	46be8843cd175fe6d5ea9bf28d77d4480b9e8106a882ce094f3f0ac9e3181874	[v4,2/3] media: qcom: iris: Fix IRQ disable depth imbalance on watchdog interrupt
+15049339	new	0bd3d1a413b407cc54543ead87a102a82a565a9a63524ecdd370d095a8e948a9	[v4,3/3] media: qcom: iris: Skip register access in IRQ handler after power-off
+15049574	mainlined	d0d15e0c435f44404c6973b7758fc56fd8612339f0d8585b9aeff36ecbc53ff7	[v2,1/4] clk: qcom: camcc-sm8750: Declare icc path dependency for TITAN_TOP_GDSC
+15057435	new	62b0e43c50d65b5b6fd853b5a060f32ec0f3404aecdaffa7b3b835a1b68c00af	clk: qcom: dispcc-sm8750: Stop disp_cc_mdss_mdp_clk_src from getting parked
+15057510	new	69a6d5c300f1c76758ebd672716e35bf1c01632be7adb92d734efe1a1a0eb952	backlight: aw99706: Fix initial backlight state
+15058937	new	e311607e3bb1d72b4b70d74b3a9e9f66c2d3ceed503a960de75f2c5c9844f288	[1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe camera PMIC inputs
+15059358	handled-elsewhere	d79b91056af360bed9b6e744744cc7e49fc37e02e30abbf71a57b0f28edfc1a3	[2/2] media: qcom: iris: Do not queue V4L2_EVENT_EOS during DRC drain
+15060545	new	2a945e394919217439f8e2edb2f0b78203c5e47361d57d200c5beb1560a03d64	ASoC: qdsp6: q6apm-dai: Close graph and free prtd on compr open error
+15065044	new	f2ee92c26788b47302d3ba24e2e74c162f0f36b45450c0d0a5e1fcc8bc9e6cdd	[v5,4/6] Input: aw86927 - add support for Awinic AW86937
+15065045	new	beb38b7c9e9ce48c84fab7668c4d61d65038e088bfc005583e35db7dc5a96e6f	[v5,6/6] Input: aw86927 - stop playback over suspend, close and shutdown
+15065046	new	60b9a4c486dfe5ffe8a4271205dc87ec41a874fd74d447e02cbd5c4aa7c5d0d8	[v5,1/6] Input: aw86927 - fix the 7 V boost reference for AW86938
+15065047	new	8ed78ce9ce01b6183f4af9a0dd6ee4e9ee3663b5116db629b49a158f31d722da	[v5,2/6] Input: aw86927 - widen the AW86938 boost mode mask
+15065048	new	8d7350eb1aa782501a7cae805b2f16d87d84920c765169f44172b5dd1a2cf5e2	[v5,5/6] Input: aw86927 - handle the AW8693X play and boost register layout
+15065049	new	167f29084398b2379439a3cabc1086c5d622e26d5a0b9505cdc33dbef920a64f	[v5,3/6] dt-bindings: input: awinic,aw86927: document the AW86937 variant
+15065323	new	108bc578cf6ae64090fe106408db759161b535b0fa38541fdae91e2f7074e079	[v3] drm/msm/dsi: phy 7nm: derive the lane config from data-lanes
+15067642	new	7f86f7a0147d084f1e0aa6f68fb88a07be967ab46532949746204e168a6f1252	[v2,3/6] backlight: aw99706: Enable the chip before reading its ID
+15068363	new	555ee526d916e9053bf1b908a0a99fbdb89b4f281402247cfb4758427887e04b	[3/7] media: iris: do not wait for the interrupt thread with core->lock held
+15068364	new	6b8e26d16b6bd9e35768cd90211e20f5620a25e1399c9fc14e0f18b29ccc6f07	[4/7] media: iris: do not wait for the interrupt thread with core->lock held in runtime suspend
+15068365	new	f22ea7d36762aa1c58f20947f490b598060f9763982739e624a68c0eb40c1da4	[5/7] media: iris: complete a source change when CAPTURE is restarted without LAST
+15068366	new	bca0ce2f1821fe46f06f738578710c96d110276868ea902208578fdbaf57d97c	[6/7] media: iris: abort a pending source change or drain when OUTPUT is restarted
+15068373	handled-elsewhere	e16b2ce138c81091050e9f7c137bbf7fb5a08d8ecf9077abc8624ec7c305d0c1	[1/7] media: iris: return pre-queued buffers as QUEUED when the instance is in error
+15068374	handled-elsewhere	163e889074b70afef6d058ad08115194b8f214eac6387b5dcd470bec9257f47d	[2/7] media: iris: send V4L2_EVENT_EOS only at the end of a drain
+15068375	handled-elsewhere	555ee526d916e9053bf1b908a0a99fbdb89b4f281402247cfb4758427887e04b	[3/7] media: iris: do not wait for the interrupt thread with core->lock held
+15068376	handled-elsewhere	6b8e26d16b6bd9e35768cd90211e20f5620a25e1399c9fc14e0f18b29ccc6f07	[4/7] media: iris: do not wait for the interrupt thread with core->lock held in runtime suspend
+15068377	handled-elsewhere	f22ea7d36762aa1c58f20947f490b598060f9763982739e624a68c0eb40c1da4	[5/7] media: iris: complete a source change when CAPTURE is restarted without LAST
+15068378	handled-elsewhere	bca0ce2f1821fe46f06f738578710c96d110276868ea902208578fdbaf57d97c	[6/7] media: iris: abort a pending source change or drain when OUTPUT is restarted
+15068379	handled-elsewhere	2ce71c60a61497f19e2494f00eeb2e9d25f6b85a05358fe1e90d7ba81ee5f2a5	[7/7] media: iris: do not lose a CAPTURE buffer that carries a stale LAST flag
+15072902	mainlined	2375022fda986fd225853fa6a5957f1da80841e0e59eb2600125296d517cdd5e	[v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR and LLCC bandwidths
+15085879	mainlined	ddb6e1fcd7c04dcc235321faf3ae3ad2721200b156769060c647d07ef6fa9b8a	[1/2] soc: qcom: apr: Install GPR callback before client probe
+15086968	mainlined	04d9113445b3fb17ab9c477cf877bcc0458baddf9e412445b1e5cabec12553fa	ASoC: qcom: q6apm/q6prm: publish driver data with release semantics
+15087175	new	29212e03e415fb69cc858ae54072cf4341f184a396a54926fad6a36d1d10c38e	[v5,1/2] soc: qcom: apr: add a helper to publish the service callback
+15087176	handled-elsewhere	ec502de82aa3ffd1e08dbab38cc2e37794affbdd1393ce60d71b5772546a8d30	[v5,2/2] ASoC: qcom: q6apm: install the callback once the driver data is ready
+15096881	handled-elsewhere	625135bcd5b09994c7682b413c397fd0253e9e3c34ef3b325ace808c1083cb1e	[3/6] drm/panel: novatek-nt36536: Send the PPS from the init sequence
+15100587	new	de478624d2121acb76c667617b6c97892c310147bd463cf5e23de66bd0d788da	[v6] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
+15102172	new	f4bc6cfb6d6b6648bcbc21242ee489ef79f914db44a3e421b863d641696f1349	[v2] arm64: dts: qcom: sm8750: Add UFS MCQ and MSI support
+15107063	handled-elsewhere	3df858a12c9185c434423b2a2973042eb64550edf10853d986d28cf400851829	[v2,02/26] media: iris: defer Gen2 decoder capture set-up until the first sequence change
+15107064	handled-elsewhere	49fc50290db866a162360fa58c0c8dee73742c9a82ee19feebe014b04579188f	[v2,03/26] media: iris: keep returned Gen2 DPBs until the next keyframe
+15107065	handled-elsewhere	1bbd06a4e2143ff235431ff5617a5b5287eba9945cbd1c29f3ead793d92cd336	[v2,01/26] media: iris: defer Gen1 decoder capture set-up until the first sequence change
+15107066	handled-elsewhere	0317c70b989a1a99ad90e5ed60a32f1a71ce7e972027d5d0760b66b261eb6a59	[v2,04/26] media: iris: don't free the m2m context while the session is still live
+15107067	handled-elsewhere	de0635ef1a7729576717985361b0f297d1efeccdeb0e4224a78c2d4e6a571ed4	[v2,06/26] media: iris: don't wait for the interrupt thread with the core lock held
+15107068	handled-elsewhere	ce03bb81290eb753317466c50f85d6b88a6acc5cdbb92c011f15a18a1cb1f700	[v2,07/26] media: iris: recover from a watchdog interrupt on Gen1 firmware
+15107069	handled-elsewhere	7479900338fd917aaa48450e3456d94115949ded8827abea0c528efaee887833	[v2,05/26] media: iris: don't send commands for sessions lost in a firmware crash
+15107070	handled-elsewhere	3fbba8122d4d227efc20285c8f6000e8d06fb7f0bb558afada1560cfa3ccc3ec	[v2,08/26] media: iris: restart firmware that stops answering session commands
+15107071	handled-elsewhere	da56e18d9538c4a7b8d880c9d984f7e8eaa796c54f65b51b18750198ee0206ed	[v2,09/26] media: iris: flush the Gen1 decoder before stopping the session
+15107072	handled-elsewhere	ac13d6613d2b4bdf396678b9056921da5a01b6ae43cd8b12589c5fc6713deb4d	[v2,10/26] media: iris: send a single CONTINUE when resuming a Gen1 decoder
+15107073	handled-elsewhere	b7149fd8c9b490d89f0bf583e158d6ae71457bb5842b13db0b40567d36d345a2	[v2,11/26] media: iris: requeue the DPBs when V4L2_DEC_CMD_START ends a resolution change
+15107074	handled-elsewhere	98a795dd584744ac0ffa0ea013aa740892b268f3de758f0793afae681ffefe0e	[v2,12/26] media: iris: keep the DPBs over a resolution change that fits them
+15107075	handled-elsewhere	5b83bae32307dc498d2bbdf12460c34b84851a95fefce16c6625c377b39679b5	[v2,13/26] media: iris: refuse decoder and encoder commands after a session error
+15107076	handled-elsewhere	80d89679c408b5663b138772bae3d30e4cf0b614c4cf6c5211cd0933ced5d1d9	[v2,14/26] media: iris: free the DPBs the Gen1 firmware returns after a resolution change
+15107077	handled-elsewhere	9da38ad21b03e13631e0b585231ed5574248a1fb99a78f332ab3ea10b03ec5f2	[v2,15/26] media: iris: fail the queues on content the decoder can't handle
+15107078	handled-elsewhere	12c5abf3133a2e76719b8660b4537fbe40e29bb3758e30a78a755ddbeb8a5055	[v2,16/26] media: iris: don't complete buffers queued before streaming starts
+15107079	handled-elsewhere	7ef57bfd58dcee3256c276b70761db6cd7e4c85caacc33394fddb2c58c3b64e7	[v2,17/26] media: iris: don't signal end of stream on a resolution change LAST buffer
+15107080	handled-elsewhere	9014b2da43cfb1c68d03d790f1831afb1495cfaa57516e2d14b297458b8ace1f	[v2,18/26] media: iris: don't return a LAST buffer while the capture queue starts
+15107081	handled-elsewhere	1f9716cf9c39bc8065400e3ae4ce74bc891e253156e70ea1f3cf1ccf5d0accce	[v2,19/26] media: iris: hold back a Gen2 resolution change until the old sequence ends
+15107082	handled-elsewhere	aa618cc456442265e582323762e72fd2109f3bccf40531811f75ba85fc1d2588	[v2,20/26] media: iris: return empty Gen2 capture buffers to the firmware
+15107083	handled-elsewhere	58da2ab2c6abbe2541db9405257c86415dbc1305de4bb0fd23a400b0005dbe5f	[v2,21/26] media: iris: return dropped Gen1 capture buffers to the firmware
+15107084	handled-elsewhere	6554093f6a04286475e7a8f6681bb2bba9f4b7dd4f8d912dff6bfa3861500c04	[v2,22/26] media: iris: allow level 5.0 H.264 and HEVC streams on Agatti with Gen2 firmware
+15107085	handled-elsewhere	d913514b54fba28057632f144bf7e5db63d37f7b3570b57b64f026eac0a35dcb	[v2,23/26] media: iris: release internal buffers before ending a Gen1 session
+15107086	handled-elsewhere	b73c9e606539ac854034eeb73d8a22f725f8dee7a18a3cd860a509b834a6e940	[v2,24/26] media: iris: don't reprogram codec power collapse on resume
+15107087	handled-elsewhere	c427bea7948e9218746d7fb516e7648facb4728aa4ec604e875329bcfc169b72	[v2,25/26] media: iris: ignore Gen1 flush returns that carry no buffer
+15107088	handled-elsewhere	22d426c8d083d6f99a1a94e8f4a72c4ba5901da5f72e6f71d0301277e8cf0ba1	[v2,26/26] media: iris: decode streams down to 96x96 on AR50LT
+15107095	new	de0635ef1a7729576717985361b0f297d1efeccdeb0e4224a78c2d4e6a571ed4	[v2,06/26] media: iris: don't wait for the interrupt thread with the core lock held
+15107109	new	1f9716cf9c39bc8065400e3ae4ce74bc891e253156e70ea1f3cf1ccf5d0accce	[v2,19/26] media: iris: hold back a Gen2 resolution change until the old sequence ends
+15113563	new	a6f359a9e373b0c05311f8ea68c1fce8577f103a12d6ee376b58c9c7051f9d4c	power: supply: qcom_battmgr: Report charge capacity on SM8350 and SM8550
+15122580	handled-elsewhere	b93de5ad49f8e134b37376cba0dfb38c1f9fb43db8260b97b9cc81d9e6a22415	drm/msm/dsi: Fix the link clock of 10 bpc DSC command mode panels
+15126719	handled-elsewhere	90bc06c98d4be051c47f15a1932d5b9dd4d4d7794454a32fe14df7c3f376c7d6	[v9,1/3] dt-bindings: display: msm: mdss-common: describe additional block resets
+15126720	handled-elsewhere	c1933f2eeb86907c6564236a4b63c62459ada921ed2c87562848876cd7d09bdc	[v9,2/3] drm/msm/mdss: reset all block resets described in DT
+15126721	new	fc56659cf6d5a062b025184ceb705458980bd2ee71ee1d43c157966f5e47ba6a	[v9,3/3] arm64: dts: qcom: sm8750: describe the second MDSS block reset
+15129269	new	a288fe414e6b61299361638ffa95e54ba1f9855979616698c742984cbaa6bb4e	[v2] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
+15129757	new	65462705913c42103999f7cee9c07b533a405217ed0d33ea557eed914733f1d1	[10/13] drm/msm/dpu: delete timeout timer when encoder is not busy
+15129758	new	956407140a5b8651ce0e8f3fdf79b9f57d1bb8029745fd900959bab9f216e9f6	[8/13] drm/msm/dsi: configure C-PHY mode before enabling DSI controller
+15129759	new	e730e8b6fd58d215ec1edecdc63d1f2c3a52eaf92742d323a4fe3212a3878dd0	[1/13] drm/msm/dsi: phy 7nm: program the lane config for C-PHY and start the PLL
+15129760	new	bcd6d3f3df0c1222242e9b518563618dd2c51e4c8e44cdbafafc33e57a591b09	[6/13] drm/msm/dpu: start only the master INTF timing engine for C-PHY dual-DSI
+15129762	new	f6cf8730e98253b3b6c94303c5fa2f4653c4d37579a9c2e417efbe477ad12022	[2/13] drm/msm/dsi: do not gate the command DMA on a TE signal nobody provides
+15129765	new	e66e06a8667272d1af291c9f9c01e21fb59d056403f173c1b30b3e99f5ac0adb	[5/13] drm/msm/dsi: keep the video engine down across a controller reset
+15129766	new	f9883f98f80ab2e722f9d4b03a89b22893c9d2c90fa10b36012f9ae4649ca6ae	[11/13] drm/msm/dpu: count the pending frame before kicking it off
+15129767	new	8504c229aa31a0a35e5bd32f346d1dc44a171be42cd5e4e28ac1786a750f2bf6	[13/13] drm/atomic-helper: hold modeset locks while resetting modes during resume
+15129769	new	e5b7bef0b75d773ccb0f81d5337a61b7059ba8758bfb0ab3de0e4b1f86db1f4d	[3/13] drm/msm/dsi: trigger read commands on the link that issued them
+15129770	new	82ecb207de7e7b832ed262a18d3c2b20ce9d648a1a62534327f80add525b6ecb	[7/13] drm/msm/dsi/phy: 7nm: configure slave PHY clock dividers before PLL start
+15129777	new	c9aa86c2dc362139632ffb1bce2453d0106572cba3627d47dd886155353ecfd6	[4/13] drm/msm/dsi: start video mode after the panel has been initialised
+15129778	new	72b400afc6225020ec8f4027c5654be2cce336223c9f6d8586541f59c119fd33	[12/13] drm/msm/dsi: fix AHB clock staying enabled across suspend
+15129781	new	c5e5b1ac44448806654e6f884f744ca5d24f3061bb825e038c72d3f1f051d155	[9/13] drm/msm/dsi: toggle 7nm PHY resync FIFO before panel init
+15129953	new	9dcc59ab53dc0ffbe4a975d9edcc3c25d9f5a547e1e63fa0e4fc41159b7a3945	usb: dwc3: Program eUSB2 UTMI opmode in host mode
+15132014	new	86b8897717527bc4cce6f7dd6880dc15aaff3a5a8580f226ed12110d70a2d16e	[v19,2/3] usb: roles: look up role switches attached to a graph port
+15132015	new	60cf0d25d01b0e70bd589104e9e0e31b0053f7620917812b92528f68e569bcb1	[v19,3/3] usb: roles: add USB High Speed connector multiplexer driver
+15132016	new	e051d3e096c7338d9a7bf59b29eedfc9801813fe216bfb7ec331cecbf3590d05	[v19,1/3] dt-bindings: usb: add USB HS connector mux
+15135947	new	850e87c917fbcbc95f1608c312151b98e04fb4b15087fd134f181e87aee37546	drm/msm/dsi: balance the PHY interface clock across runtime PM
+15136382	new	9653a446316ea33978139305d03e5fdd01c83992ecc7d53b0226d22962a6792c	ASoC: codecs: lpass-va-macro: add SM8750 compatible
+15136477	new	87c6d27f7195bbe99db918e7bda1632abda74a5b49476b5480f716beddfd50da	[v3,10/15] drm/msm/dpu: program DP DSC compressed interface timing
+15137115	new	96e7aff7089e98c65b33342b0d4501629dc6d10f82a1475f1eb94af26f4743d8	[1/2] arm64: dts: qcom: sm8750-lenovo-elden: add board power and UFS
+15137116	new	2de015d5601e20b212bc61b1316fd003ea02c7a0d0bfa475daafc1a5481ea039	[2/2] arm64: dts: qcom: sm8750-lenovo-elden: fix two DTS comments
