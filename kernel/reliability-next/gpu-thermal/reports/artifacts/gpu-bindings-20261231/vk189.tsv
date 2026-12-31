@@ -1,0 +1,92 @@
+board	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb	_b	qcom,adreno-44050000	232
+available	160000000 222000000 342000000 389000000 443000000 525000000 607000000 660000000 734000000 832000000 900000000 967000000 1050000000 1100000000
+opp	1050000000	15
+opp	1100000000	5
+opp	1150000000	2
+opp	1200000000	1
+opp	160000000	31
+opp	222000000	31
+opp	342000000	31
+opp	389000000	31
+opp	443000000	31
+opp	525000000	31
+opp	607000000	31
+opp	660000000	31
+opp	734000000	31
+opp	832000000	31
+opp	900000000	15
+opp	900000000	16
+opp	967000000	15
+zone	gpuss0-thermal	step_wise	34800
+map	gpuss0-thermal	passive0	70000	5	5
+map	gpuss0-thermal	passive1	82000	8	8
+map	gpuss0-thermal	passive2	90000	10	10
+map	gpuss0-thermal	passive3	105000	13	13
+bind	gpuss0-thermal	2	70000	cooling_device2	13
+bind	gpuss0-thermal	3	82000	cooling_device2	13
+bind	gpuss0-thermal	4	90000	cooling_device2	13
+bind	gpuss0-thermal	5	105000	cooling_device2	13
+zone	gpuss1-thermal	step_wise	35200
+map	gpuss1-thermal	passive0	70000	5	5
+map	gpuss1-thermal	passive1	82000	8	8
+map	gpuss1-thermal	passive2	90000	10	10
+map	gpuss1-thermal	passive3	105000	13	13
+bind	gpuss1-thermal	2	70000	cooling_device2	13
+bind	gpuss1-thermal	3	82000	cooling_device2	13
+bind	gpuss1-thermal	4	90000	cooling_device2	13
+bind	gpuss1-thermal	5	105000	cooling_device2	13
+zone	gpuss2-thermal	step_wise	35200
+map	gpuss2-thermal	passive0	70000	5	5
+map	gpuss2-thermal	passive1	82000	8	8
+map	gpuss2-thermal	passive2	90000	10	10
+map	gpuss2-thermal	passive3	105000	13	13
+bind	gpuss2-thermal	2	70000	cooling_device2	13
+bind	gpuss2-thermal	3	82000	cooling_device2	13
+bind	gpuss2-thermal	4	90000	cooling_device2	13
+bind	gpuss2-thermal	5	105000	cooling_device2	13
+zone	gpuss3-thermal	step_wise	34400
+map	gpuss3-thermal	passive0	70000	5	5
+map	gpuss3-thermal	passive1	82000	8	8
+map	gpuss3-thermal	passive2	90000	10	10
+map	gpuss3-thermal	passive3	105000	13	13
+bind	gpuss3-thermal	2	70000	cooling_device2	13
+bind	gpuss3-thermal	3	82000	cooling_device2	13
+bind	gpuss3-thermal	4	90000	cooling_device2	13
+bind	gpuss3-thermal	5	105000	cooling_device2	13
+zone	gpuss4-thermal	step_wise	36000
+map	gpuss4-thermal	passive0	70000	5	5
+map	gpuss4-thermal	passive1	82000	8	8
+map	gpuss4-thermal	passive2	90000	10	10
+map	gpuss4-thermal	passive3	105000	13	13
+bind	gpuss4-thermal	2	70000	cooling_device2	13
+bind	gpuss4-thermal	3	82000	cooling_device2	13
+bind	gpuss4-thermal	4	90000	cooling_device2	13
+bind	gpuss4-thermal	5	105000	cooling_device2	13
+zone	gpuss5-thermal	step_wise	36300
+map	gpuss5-thermal	passive0	70000	5	5
+map	gpuss5-thermal	passive1	82000	8	8
+map	gpuss5-thermal	passive2	90000	10	10
+map	gpuss5-thermal	passive3	105000	13	13
+bind	gpuss5-thermal	2	70000	cooling_device2	13
+bind	gpuss5-thermal	3	82000	cooling_device2	13
+bind	gpuss5-thermal	4	90000	cooling_device2	13
+bind	gpuss5-thermal	5	105000	cooling_device2	13
+zone	gpuss6-thermal	step_wise	34800
+map	gpuss6-thermal	passive0	70000	5	5
+map	gpuss6-thermal	passive1	82000	8	8
+map	gpuss6-thermal	passive2	90000	10	10
+map	gpuss6-thermal	passive3	105000	13	13
+bind	gpuss6-thermal	2	70000	cooling_device2	13
+bind	gpuss6-thermal	3	82000	cooling_device2	13
+bind	gpuss6-thermal	4	90000	cooling_device2	13
+bind	gpuss6-thermal	5	105000	cooling_device2	13
+zone	gpuss7-thermal	step_wise	35200
+map	gpuss7-thermal	passive0	70000	5	5
+map	gpuss7-thermal	passive1	82000	8	8
+map	gpuss7-thermal	passive2	90000	10	10
+map	gpuss7-thermal	passive3	105000	13	13
+bind	gpuss7-thermal	2	70000	cooling_device2	13
+bind	gpuss7-thermal	3	82000	cooling_device2	13
+bind	gpuss7-thermal	4	90000	cooling_device2	13
+bind	gpuss7-thermal	5	105000	cooling_device2	13
+end	same-boot	pstore-empty

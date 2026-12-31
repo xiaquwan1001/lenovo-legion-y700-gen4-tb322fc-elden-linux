@@ -1,0 +1,13 @@
+Subject: Re: [PATCH v2 3/6] backlight: aw99706: Enable the chip before reading its ID
+In-Reply-To: <20261205005118.884885-4-lukapanio@gmail.com>
+
+> +	ret = aw99706_chip_id_read(aw);
+> +	if (ret != AW99706_ID) {
+
+Could we check for ret < 0 first and jump to err_power_off with
+that error? aw99706_chip_id_read() returns the regmap error as well
+as valid IDs. With a stubbed regmap_read() returning -EIO, probe
+turns it into -ENODEV and reports an unknown chip ID of 0xfffffffb.
+
+This predates the patch. The new cleanup path lets us keep HWEN
+low on either failure and reserve -ENODEV for an ID mismatch.
