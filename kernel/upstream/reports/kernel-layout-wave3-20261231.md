@@ -51,7 +51,7 @@ python3 -B kernel/upstream/scripts/tests/test-kernel-layout.py
 git diff --find-renames=20% --stat 0c5eff7c34d16c039775b4b12b4650ced8d85fb8 HEAD
 ```
 
-结果为 `git diff --check` 无输出、布局夹具 `4/4 OK`（84 ms 级）、10 个报告移动识别为改名且正文无差异；受影响与迁移 Markdown 的本地链接解析无新增断链（5 篇入链文档 + 5 篇新 README 全部可解析；冻结 M1 快照的旧路径不计为活动断链）。
+结果为 `git diff --check` 无输出、布局夹具通过（本批提交时为 `4/4 OK`，合入 M4 消费者候选用例后为 `6/6 OK`）、10 个报告移动识别为改名且正文无差异；受影响与迁移 Markdown 的本地链接解析无新增断链（5 篇入链文档 + 5 篇新 README 全部可解析；冻结 M1 快照的旧路径不计为活动断链）。
 
 逐步回滚：
 
