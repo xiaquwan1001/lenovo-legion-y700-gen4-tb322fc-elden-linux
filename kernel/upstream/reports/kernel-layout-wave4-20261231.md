@@ -93,7 +93,7 @@ python3 -B kernel/upstream/scripts/tests/test-kernel-layout.py
 git diff --find-renames=20% --stat a551c90b46978f7abaa04931fcc1642aee4e7d18 HEAD
 ```
 
-结果为 `git diff --check` 无输出、布局夹具 `6/6 OK`、2 篇报告识别为改名且正文无差异；受影响文档与迁移 Markdown 的本地相对链接对照基线无新增断链（`vk216-downstream-review-20261231.md:58` 已改到新目标，迁移件自身无 Markdown 链接；冻结 M1 快照旧路径不计为活动断链）。
+结果为 `git diff --check` 无输出、布局夹具 `6/6 OK`（合入 M4-B 边界回归后为 `9/9 OK`）、2 篇报告识别为改名且正文无差异；受影响文档与迁移 Markdown 的本地相对链接对照基线无新增断链（`vk216-downstream-review-20261231.md:58` 已改到新目标，迁移件自身无 Markdown 链接；冻结 M1 快照旧路径不计为活动断链）。
 
 逐步回滚：
 
