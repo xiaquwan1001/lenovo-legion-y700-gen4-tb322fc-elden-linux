@@ -1,0 +1,7 @@
+---- OCR 文本 ----
+GRUB Elden Linux
+NEG: wrong menu entry
+
+reboot
+------------------
+PASS: hil-grub-menu OCR 管线自测（合成图命中 Elden|GRUB|Linux）

@@ -23,6 +23,7 @@
 
 ## 按问题找入口
 
+- **GRUB 菜单夹具机检验收（2026-12-31，QEMU/QMP 阳性+阴性臂 PASS，真机 HIL 未执行）** → `reports/uefi-grub-menu-fixture-20261231.md`
 - **UEFI 双系统引导可行性与部署路线（最新）** → `reports/uefi-dual-boot-survey-20261225.md`（结论、当前盘面基线、分步 P0–P4、回滚与读回判据）
 - **p69/pc1 定版件与补丁栈现状** → `mu-silicium/patches/README.md`（p69 = `38202e12…`，67 194 880 B；pc1 = `40d43397…`）
 - **ESP/GRUB/双系统菜单 Android 侧摘要** → `Android/reference/uefi-bslot/README.md`（只留摘要指针，原件在本目录）

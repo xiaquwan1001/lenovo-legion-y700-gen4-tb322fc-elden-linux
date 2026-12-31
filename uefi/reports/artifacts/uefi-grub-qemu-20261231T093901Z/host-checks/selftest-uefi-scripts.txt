@@ -1,0 +1,36 @@
+PASS  esp-install-grub dry-run 默认参数（rc=0）
+PASS  esp-install-grub 默认 ESP=vendor_boot_b
+PASS  esp-install-grub dry-run 标记
+PASS  esp-install-grub 拒绝 /dev/sda18（rc=2）
+PASS  拒绝原因含 pstore
+PASS  esp-install-grub 拒绝 by-partlabel/pstoreblk（rc=2）
+PASS  esp-install-grub dry-run 未调用 ssh/scp
+PASS  esp-put-loader dry-run 默认参数（rc=0）
+PASS  esp-put-loader 默认 ESP_PART=vendor_boot_b
+PASS  esp-put-loader dry-run 标记
+PASS  esp-put-loader 拒绝 /dev/sda18（rc=1）
+PASS  esp-put-loader 拒绝 pstoreblk（rc=1）
+PASS  esp-put-loader dry-run 未调用 ssh/scp
+PASS  esp-apply dry-run（默认 LUN4+part）（rc=0）
+PASS  esp-apply 计划 LUN4 分区 vendor_boot_b
+PASS  esp-apply dry-run 未写盘
+PASS  esp-apply 拒绝 --part eldenesp（rc=2）
+PASS  esp-apply 拒绝 --part pstoreblk（rc=2）
+PASS  grub-bootfiles 离线解包+生成 grub.cfg（rc=0）
+PASS  grub-bootfiles search LABEL=linux
+PASS  grub-bootfiles root=LABEL=linux
+PASS  grub-bootfiles 无 linux17 label
+PASS  standalone 嵌入 search LABEL=linux
+PASS  standalone 无 label linux17
+PASS  standalone 自校验 need 串用完整 search linux
+PASS  standalone 实际打包+自校验（临时 WORK）（rc=0）
+PASS  arming search LABEL=linux
+PASS  arming root=LABEL=linux
+PASS  arming elden_root=LABEL=linux
+PASS  arming 无 LABEL=linux17
+PASS  arming 无 label linux17
+PASS  a-slot-prepare 无 --yes-wipe-dtbo-a 拒绝（rc=2）
+PASS  a-slot-prepare 拒绝提示含 --yes-wipe-dtbo-a
+PASS  a-slot-prepare 缺 SER 拒绝（不触设备）（rc=2）
+PASS  a-slot-prepare 提示显式 SER
+==== selftest: pass=35 fail=0 ====

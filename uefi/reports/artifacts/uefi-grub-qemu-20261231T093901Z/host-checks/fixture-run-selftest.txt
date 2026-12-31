@@ -1,0 +1,34 @@
+== fixture_runner --selftest（桩适配器 + 合成证据，纯离线，不碰设备）==
+PASS  桩场景 PASS rc=0                                  rc=0 
+PASS  summary 含 status=PASS 与标签                      
+PASS  summary 五件套全 ok                                
+PASS  summary 含 ASSERT 明细/阴性对照 PASS                  
+PASS  summary screen_teardown=PASS                   
+PASS  SHA256SUMS/MANIFEST 存在                         
+PASS  断言失败 rc=1 且 status=FAIL                        rc=1
+PASS  失败后仍执行 restore 读回                              restore-readback=True
+PASS  恢复不一致 rc=1 RESTORE_FAIL                        rc=1
+PASS  五件套缺 negative 必红                               rc=1
+PASS  setup 失败 BLOCKED rc=4                          rc=4
+PASS  setup 失败零输入注入                                  touch probe 
+PASS  action 失败 rc=1                                 rc=1
+PASS  缺 --allow-input rc=3                           rc=3
+PASS  rc=3 零设备访问（哨兵为空）                               sentinel=''
+PASS  --dry-run rc=0 且打印计划                           rc=0
+PASS  --dry-run 不建证据目录不执行                            
+PASS  DSL 负例 zero-assert rc=2                        INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 missing-layer rc=2                      INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 unknown-verb rc=2                       INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 out-of-order rc=2                       INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 missing-neg rc=2                        INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 neg-no-assert rc=2                      INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 missing-screen-teardown rc=2            INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 screen-teardown-before-restore rc=2     INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  DSL 负例 screen-teardown-na-no-reason rc=2       INVALID /home/xuqianhui/.cache/pi-tmp/fixture-runner-selftest.l5mtw2uy
+PASS  validate-only 正例 rc=0                          
+PASS  入口+锁继承：子进程见 DEVICE_LOCK_HELD=1                 rc=0 held_env=1 outer_lock_busy=1 nested_rc=0 
+PASS  入口+锁继承：运行中锁被外层持有                               held_env=1 outer_lock_busy=1 nested_rc=0 
+PASS  screen-teardown na ⇒ rc=0 且 summary=N/A+原因     rc=0 ['screen_teardown=N/A', 'screen_teardown_reason=host-only QEMU（无 Linux 面板）']
+PASS  screen-teardown 屏仍亮 ⇒ rc=1 screen_teardown=FAIL rc=1 ['screen_teardown=FAIL', 'screen_teardown_reason=display_off_rc1']
+PASS  screen-teardown adapter rc=4 ⇒ BLOCKED         rc=4 ['screen_teardown=BLOCKED', 'screen_teardown_reason=adapter_blank_rc4', 'stop_reason=BLOCKED:screen_teardown']
+== fixture-run selftest 32/32 PASS ==
