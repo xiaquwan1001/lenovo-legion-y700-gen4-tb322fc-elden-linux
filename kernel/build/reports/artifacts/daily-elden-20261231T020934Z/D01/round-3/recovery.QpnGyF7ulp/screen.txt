@@ -1,0 +1,2 @@
+drm_dpms=Off
+bl_power=4

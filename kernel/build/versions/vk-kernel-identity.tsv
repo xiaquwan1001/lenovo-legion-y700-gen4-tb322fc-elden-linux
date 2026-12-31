@@ -177,3 +177,4 @@ vk213	boot-elden-vk213.img	vk213	7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1b
 vk214	boot-elden-vk214.img	vk214	7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752	d90222aee1e9	38d060ca7752	missing		38d060ca7752	clean	src_missing
 vk215	boot-elden-vk215.img	vk215	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	4ceedeabd284	e0b91505a034	cache/src/mail-schedule-linux:refs/tags/vk215	vk215	e0b91505a034	clean	ok
 vk216	boot-elden-vk216.img	vk216	7.4.0-debug-vk216-suspend-rustbinder-g69c52fc03802	1cc14b24e823	69c52fc03802	cache/src/mail-schedule-linux:refs/tags/vk216	vk216	69c52fc03802	clean	ok
+vk217	boot-elden-vk217.img	vk217	7.4.0-debug-vk217-suspend-rustbinder-g304cfe78173c	d07138b62d47	304cfe78173c	cache/src/mail-schedule-linux:refs/tags/vk217	vk217	304cfe78173c	clean	ok

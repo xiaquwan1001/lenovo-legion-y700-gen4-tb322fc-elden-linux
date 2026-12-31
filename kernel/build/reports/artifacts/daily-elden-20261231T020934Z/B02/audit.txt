@@ -1,0 +1,11 @@
+identity 4168a16a0264a3c59d820bd133299c452a34a937e00ca6ca32b60db20e719ed5
+vk216 control: identical CMDLINE DT SLIM RD; only dpu_encoder.c modified
+O_DIRECT=9/9 cmdline+payload+config matched config=186/186 ABI=27/27 DT=152/152
+vk213 gaps 0 9c566a375c91b7e8624b1ffd0ebb92a896361d53afe88a05e4ba0983654769a3
+vk214 gaps 9 76168b18d39b34eae3a8bfcbf255c971ecbe0059c0665b43fba410d1a6e4cf70
+vk215 gaps 1 c0ed1c0d35cfe6d961f9093ca79bb1aefe2cc565b996365bdbbc28464c2bc8ed
+vk217 gaps 0 361f0e7845b537a0d5ffeee8081620fbb23c5dd51654ad2d15f49fccda789725
+chip 57615396341910341cacbff80456e27e8221729dd6ca527fced40355794526bc FAIL: Image: no u32 for DT chip ID 0x44050000
+zap 79a43c93d019728f7c5cfb8cbc0e8f427736dd3f397cc263d882ffd05c0d2f90 FAIL: DTB: missing GPU zap-shader firmware-name
+touch 02d8020fcfcf0c1c480ac744c308decb6f6e26cfc8169680305e86b503976b78 FAIL: DTB: no enabled novatek,nt36536-ts
+modules 1522 name/vermagic/tree bytes match; edges 1033 missing=0 cycles=0 required=10/10
