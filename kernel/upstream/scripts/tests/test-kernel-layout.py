@@ -24,6 +24,24 @@ def touch(path, text=""):
     path.write_text(text, encoding="utf-8")
 
 
+def drift_discovery(root, series_roots=None):
+    defs = subprocess.check_output(
+        ["awk", r'/^\[ "\$#" -gt 0 /{exit} 1', str(DRIFT)], text=True)
+    script = defs + r'''
+FIX=$1
+ROOT=$FIX
+collect_series
+for s in "${SERIES_LIST[@]}"; do series_label "$s"; done
+'''
+    env = {k: v for k, v in os.environ.items() if k != "SERIES_ROOTS"}
+    env["LC_ALL"] = "C"
+    if series_roots is not None:
+        env["SERIES_ROOTS"] = series_roots
+    return subprocess.check_output(
+        ["bash", "-ec", script, str(DRIFT), str(root)],
+        text=True, env=env).splitlines()
+
+
 class DriftDiscovery(unittest.TestCase):
     def test_roots_depths_and_layout_exclusions(self):
         with tempfile.TemporaryDirectory(prefix="layout-drift-") as t:
@@ -84,6 +102,36 @@ for s in "${SERIES_LIST[@]}"; do series_label "$s"; done
                 text=True, env=env).splitlines()
             self.assertEqual(only, ["other/drafts/dup"])
 
+    def test_colon_duplicate_and_symlink_roots_with_archive_boundary(self):
+        with tempfile.TemporaryDirectory(prefix="layout-roots-") as t:
+            root = Path(t)
+            touch(root / "kernel/a/drafts/s1/0001.patch")
+            touch(root / "kernel/a/b/drafts/s2/0001.patch")
+            touch(root / "other/drafts/s3/0001.patch")
+            touch(root / "archive/drafts/top-arch/0001.patch")
+            touch(root / "kernel/audio/archive/drafts/deep-arch/0001.patch")
+            got = drift_discovery(root)
+            self.assertEqual(sorted(got), [
+                "kernel/a/b/drafts/s2",
+                "kernel/a/drafts/s1",
+                "other/drafts/s3",
+            ])
+            self.assertFalse(any("archive" in p for p in got))
+            r1 = str(root / "kernel/a/drafts")
+            r2 = str(root / "kernel/a/b/drafts")
+            only = drift_discovery(root, r2)
+            self.assertEqual(only, ["kernel/a/b/drafts/s2"])
+            dup = drift_discovery(root, f"{r1}:{r2}:{r1}:{r1}/:")
+            self.assertEqual(sorted(dup), [
+                "kernel/a/b/drafts/s2",
+                "kernel/a/drafts/s1",
+            ])
+            self.assertEqual(len(dup), len(set(dup)))
+            link = root / "link-drafts"
+            link.symlink_to(root / "kernel/a/drafts", target_is_directory=True)
+            self.assertEqual(drift_discovery(root, str(link)),
+                             ["kernel/a/drafts/s1"])
+
 
 class InitHooks(unittest.TestCase):
     def test_device_priority_deep_next_and_missing(self):
@@ -94,6 +142,7 @@ class InitHooks(unittest.TestCase):
                 "shallow.sh",
                 "deep-next.sh",
                 "topics-next.sh",
+                "dual.sh",
                 "archived.sh",
                 "missing.sh",
             ]
@@ -107,6 +156,9 @@ class InitHooks(unittest.TestCase):
             touch(root / "kernel/usb/scripts/shallow.sh", "#!/bin/sh\n")
             touch(root / "kernel/daily-next/audio-haptics/scripts/deep-next.sh", "#!/bin/sh\n")
             touch(root / "kernel/reliability-next/board-power/scripts/topics-next.sh", "#!/bin/sh\n")
+            # 同名件同时存在于浅层与深层：两处都列出（只有 device 侧才短路 kernel）。
+            touch(root / "kernel/usb/scripts/dual.sh", "#!/bin/sh\n")
+            touch(root / "kernel/daily-next/audio-haptics/scripts/dual.sh", "#!/bin/sh\n")
             touch(root / "kernel/audio/archive/scripts/archived.sh", "#!/bin/sh\n")
             copy = root / "distro/scripts/check-init.sh"
             copy.parent.mkdir(parents=True, exist_ok=True)
@@ -119,6 +171,7 @@ class InitHooks(unittest.TestCase):
             self.assertIn("[ok]   /usr/local/sbin/shallow.sh  <- kernel/usb/scripts/shallow.sh", res.stdout)
             self.assertIn("[ok]   /usr/local/sbin/deep-next.sh  <- kernel/daily-next/audio-haptics/scripts/deep-next.sh", res.stdout)
             self.assertIn("[ok]   /usr/local/sbin/topics-next.sh  <- kernel/reliability-next/board-power/scripts/topics-next.sh", res.stdout)
+            self.assertIn("[ok]   /usr/local/sbin/dual.sh  <- kernel/usb/scripts/dual.sh kernel/daily-next/audio-haptics/scripts/dual.sh", res.stdout)
             self.assertIn("[warn] /usr/local/sbin/archived.sh 无对应 scripts 实现件", res.stdout)
             self.assertIn("[warn] /usr/local/sbin/missing.sh 无对应 scripts 实现件", res.stdout)
 
@@ -251,6 +304,38 @@ class RateDiscovery(unittest.TestCase):
                 log = root / f"kernel/audio/drafts/bad{i}/logs/sent-20261231T00001{i}Z.txt"
                 touch(log, body)
                 self.assertIsNone(self.rate.events_from_log(log))
+
+    def test_flat_mail_series_no_date_and_read_ledger_read_only(self):
+        with tempfile.TemporaryDirectory(prefix="layout-rate-") as t:
+            root = Path(t)
+            flat = root / "device/out/mail-20260101/sent-20260101T000000Z.txt"
+            touch(flat, sent_log(date=False))
+            ev = self.rate.events_from_log(flat)
+            self.assertIsNotNone(ev)
+            self.assertEqual(ev["series"], "mail-20260101")
+            self.assertEqual(ev["utc"], "2026-01-01T00:00:00Z")
+            bad = root / "kernel/audio/drafts/s/logs/sent-nodate.txt"
+            touch(bad, sent_log(date=False))
+            self.assertIsNone(self.rate.events_from_log(bad))
+            ledger = root / "kernel/upstream/versions/send-log.tsv"
+            self.assertEqual(self.rate.read_ledger(ledger), [])
+            self.assertFalse(ledger.exists())
+
+    def test_hardlink_alias_and_kernel_deep_gate_prefix(self):
+        with tempfile.TemporaryDirectory(prefix="layout-rate-") as t:
+            root = Path(t)
+            target = root / "kernel/audio/reports/artifacts/send-gate/logs/deep-sent-20261231T000000Z.txt"
+            touch(target, sent_log())
+            alias = root / "kernel/audio/drafts/alias/logs/sent-20261231T000000Z.txt"
+            alias.parent.mkdir(parents=True, exist_ok=True)
+            os.link(target, alias)
+            deep = root / "kernel/daily-next/audio-haptics/reports/artifacts/send-gate/logs/new-deep-sent-20261231T000001Z.txt"
+            touch(deep, sent_log())
+            got = self.rate.discover_logs(root)
+            self.assertEqual(len(got), 2)
+            deep_ev = self.rate.events_from_log(deep)
+            self.assertIsNotNone(deep_ev)
+            self.assertEqual(deep_ev["series"], "new-deep")
 
 
 if __name__ == "__main__":

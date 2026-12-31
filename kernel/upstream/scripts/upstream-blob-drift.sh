@@ -450,7 +450,12 @@ collect_series() {
 	# 只扫 depth=1 会把它整批漏掉。只收「真有 *.patch 或 BASELINE.tsv」的目录：空壳不算系列。
 	while IFS= read -r r; do
 		[ -n "$r" ] || continue
+		# 显式根可能带尾斜杠、重复或经符号链接；先规范化再找系列，避免同一物理目录
+		# 以不同路径形态进入 SERIES_LIST（重复系列/双斜杠标签）。
+		if [ -d "$r" ]; then r="$(readlink -f "$r")"; fi
 		while IFS= read -r d; do
+			[ -n "$d" ] || continue
+			if [ -d "$d" ]; then d="$(readlink -f "$d")"; fi
 			case "$seen" in *" $d "*) continue ;; esac
 			seen="$seen$d "
 			if [ -n "$(find "$d" -maxdepth 1 \( -name '*.patch' -o -name 'BASELINE.tsv' \) -print -quit)" ]; then

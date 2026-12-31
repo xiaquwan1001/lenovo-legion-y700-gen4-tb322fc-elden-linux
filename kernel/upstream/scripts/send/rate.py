@@ -297,10 +297,15 @@ def events_from_log(logfile, series_hint=None):
 def infer_series(logfile):
     """日志所属系列：gate 目录的 `<系列>-sent-<UTC>.txt` 取前缀，其余取系列目录名。"""
     p = Path(logfile)
-    if p.parent.name == "logs" and p.parent.parent.name == "send-gate":
-        m = re.match(r"^(.+)-sent-.+\.txt$", p.name)
-        if m:
-            return m.group(1)
+    if p.parent.name == "logs":
+        if p.parent.parent.name == "send-gate":
+            m = re.match(r"^(.+)-sent-.+\.txt$", p.name)
+            if m:
+                return m.group(1)
+        return p.resolve().parent.parent.name
+    # device/out/mail-<日期>/sent-*.txt 是平铺目录（没有 logs/ 子层）：系列名是 mail-* 本身。
+    if p.parent.name.startswith("mail-"):
+        return p.parent.name
     return p.resolve().parent.parent.name
 
 
@@ -322,9 +327,14 @@ def discover_logs(repo):
                and "/archive/topics/patches-upstream/" not in rel:
                 continue
             rp = f.resolve()
-            if rp in seen:
+            try:
+                st = f.stat()
+                key = (st.st_dev, st.st_ino)
+            except OSError:
+                key = ("path", str(rp))
+            if key in seen:
                 continue
-            seen.add(rp)
+            seen.add(key)
             out.append(rp)
     return out
 
