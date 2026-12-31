@@ -1,6 +1,6 @@
 # elden DTS — Konrad v10 review：boot 补丁及回复
 
-> 2026-12-29：两项均未发送。原批准指纹复核一致，改排 **2026-12-31 UTC**，系列成功记账后才发回复。见[排期与预演记录](../../../upstream/reports/mail-schedule-recovery-20261229.md)。
+> 2026-12-31：两项均已发送。系列 01:07:13Z（2/2 Result: 250），回复 10:41:17Z；见 [SENT.md](SENT.md) 与[排期与预演记录](../../../upstream/reports/mail-schedule-recovery-20261229.md)。
 > 处理对象：Konrad 对 `[PATCH v10 2/2]` 的 3 条意见（无 USB/serial/framebuffer；
 > LDO 电压注释 superfluous；`gpio-reserved-ranges` 未知外设）。基线 =
 > `ca0eb21c27772`（qcom `for-next` 已合入的 129 行板 DTS）。
@@ -52,8 +52,8 @@
 | `CHECK_DTBS=1 W=1 qcom/sm8750-lenovo-elden.dtb`（criteria: 诊断增量） | RC=0；**base vs patched 诊断 diff 为空（新增 0）**；两轮共有既有诊断：`sm8750.dtsi` dsi 2 条 `avoid_unnecessary_addr_size`、`wl2868c` 缺 schema、`videocc` clocks 长度、`apss-wdt-sm8750` schema（均非本稿引入） |
 | 上机 | **未做**（草稿；数值取自已在机验证的 board DT 与上游前作两份一致来源） |
 
-## 5a. 投递状态（2026-12-29 复核）
+## 5a. 投递状态（2026-12-31 已发）
 
-- [原批准表](../../../upstream/versions/send-approvals.tsv)中的系列键是 `elden-dts-boot-draft-20261216`，频率与实发键是 `elden-dts-boot-20261216`。原指纹 `41def582…`，两枚投件与 `SEND.conf` 未改。12-29 默认树缺失，改用[排期](../../../upstream/versions/send-schedule.tsv)固定的独立 checkout；当日定时器必须再跑 `check`。
-- [回信](reply.txt)原样恢复到批准表所列目录，SHA-256 `cc3e8d53950e2b58fd8af0808b4299716ac4f4f351db6809d8e8ff311e4a1db3`，批准指纹 `f30c29a9…`。已对照 [Konrad 原信](https://lore.kernel.org/all/ca8e1fe0-b849-4301-8363-66d4b528f2c2@oss.qualcomm.com/)逐条复核。不要单独运行发送器。
-- 以上仅为预演；实际投递以[实发账](../../../upstream/versions/send-log.tsv)和 SMTP 日志为准。
+- [批准表](../../../upstream/versions/send-approvals.tsv)中的系列键是 `elden-dts-boot-draft-20261216`，频率与实发键是 `elden-dts-boot-20261216`，指纹 `41def582…`。2026-12-31T01:07:13Z 由 `mail-schedule.timer` 实发 2/2 `Result: 250`，receipt `device/reports/artifacts/send-gate/elden-dts-boot-draft-20261216-20261231T010712Z.txt`。
+- [回信](reply.txt)按批准表路径恢复后核对 SHA-256 `cc3e8d53950e2b58fd8af0808b4299716ac4f4f351db6809d8e8ff311e4a1db3`，批准指纹 `f30c29a9…`；同日前置系列记账后于 10:41:17Z 实发，MID `<179871367738.772228.1697581001889823260@mail.ustc.edu.cn>`。
+- 回执与实发账见 [SENT.md](SENT.md)、[实发账](../../../upstream/versions/send-log.tsv) 及 `device/out/mail-schedule/` 当日日志。
