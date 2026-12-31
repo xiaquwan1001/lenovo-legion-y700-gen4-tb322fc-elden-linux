@@ -1,0 +1,26 @@
+Subject: Re: [PATCH v2 2/2] pstore/ram: skip zones overlapping the initrd
+In-Reply-To: <sashiko-outbox-292225@kernel.org>
+References: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261230010704.522760-3-xiaqinghuan@mail.ustc.edu.cn>
+ <sashiko-outbox-292225@kernel.org>
+
+> Can skipping only the overlapping zone cause ramoops_probe() to map
+> unreserved buddy-allocator RAM for no-map DT reserved-memory nodes?
+
+Yes. In QEMU the reservation failed for the whole 2 MiB node. The draft
+returns -ENODEV before mapping any zone if even one page is shared.
+That costs us all logs from that region, including disjoint zones.
+
+> Does relying on the transient initrd_phys_range() allow post-rootfs
+> probes to corrupt live RAM?
+
+Yes. postcore_initcall registers the driver; arch_initcall_sync creates
+the reserved-memory DT device. Patch 1 locks the snapshot against
+teardown and keeps the bounds after free or retention. It translates
+__pa(end - 1) including an appended tail but misses a bootconfig-only
+image. A first probe by a late module is still untested.
+
+Dropping the skip path also avoids advancing by dump_mem_sz when the
+record size is zero or alignment leaves a remainder. The draft checks
+the physical end, remaining space and zone offsets. If max_dump_cnt is
+zero, it reports record_size as zero and does not count dmesg.

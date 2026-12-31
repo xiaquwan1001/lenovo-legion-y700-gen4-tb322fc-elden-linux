@@ -1,0 +1,80 @@
+Subject: [PATCH] backlight: aw99706: Assert HWEN before reading the chip ID
+
+Probe reads the chip ID before requesting the enable GPIO. If firmware
+leaves HWEN inactive, the chip may not respond. The driver then reports
+an unknown chip ID even when the I2C transfer failed.
+
+Request the GPIO as is, then assert HWEN before the first read. This
+avoids disabling a chip left on by firmware and only drives the line
+once the descriptor is managed. Propagate read errors and return
+-ENODEV on an ID mismatch.
+
+Releasing a GPIO descriptor does not guarantee that HWEN goes inactive.
+Deassert it with a managed action on probe failure and on detach. Keep
+the existing shutdown delay before deasserting HWEN on detach.
+
+---
+ drivers/video/backlight/aw99706.c |   29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/video/backlight/aw99706.c b/drivers/video/backlight/aw99706.c
+index 43f82c83f91a3a72f50eff3fb011a8055ec25bed..0923bb388b2839792cfae8557faec7f2cbe4eb36 100644
+--- a/drivers/video/backlight/aw99706.c
++++ b/drivers/video/backlight/aw99706.c
+@@ -368,6 +368,13 @@ static int aw99706_chip_id_read(struct aw99706_device *aw)
+ 	return val;
+ }
+ 
++static void aw99706_disable(void *data)
++{
++	struct aw99706_device *aw = data;
++
++	gpiod_set_value_cansleep(aw->hwen_gpio, 0);
++}
++
+ static int aw99706_probe(struct i2c_client *client)
+ {
+ 	struct device *dev = &client->dev;
+@@ -389,18 +396,28 @@ static int aw99706_probe(struct i2c_client *client)
+ 		return dev_err_probe(dev, PTR_ERR(aw->regmap),
+ 				     "Failed to init regmap\n");
+ 
++	aw->hwen_gpio = devm_gpiod_get(dev, "enable", GPIOD_ASIS);
++	if (IS_ERR(aw->hwen_gpio))
++		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
++				     "Failed to get enable gpio\n");
++
++	ret = gpiod_direction_output(aw->hwen_gpio, 1);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to assert HWEN\n");
++
++	ret = devm_add_action_or_reset(dev, aw99706_disable, aw);
++	if (ret)
++		return ret;
++
+ 	ret = aw99706_chip_id_read(aw);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "Failed to read chip ID\n");
+ 	if (ret != AW99706_ID)
+ 		return dev_err_probe(dev, -ENODEV,
+ 				     "Unknown chip id 0x%02x\n", ret);
+ 
+ 	aw99706_dt_parse(aw, &props);
+ 
+-	aw->hwen_gpio = devm_gpiod_get(aw->dev, "enable", GPIOD_OUT_LOW);
+-	if (IS_ERR(aw->hwen_gpio))
+-		return dev_err_probe(dev, PTR_ERR(aw->hwen_gpio),
+-				     "Failed to get enable gpio\n");
+-
+ 	ret = aw99706_hw_init(aw);
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret,
+@@ -427,8 +444,6 @@ static void aw99706_remove(struct i2c_client *client)
+ 	aw99706_update_brightness(aw, 0);
+ 
+ 	msleep(50);
+-
+-	gpiod_set_value_cansleep(aw->hwen_gpio, 0);
+ }
+ 
+ static int aw99706_suspend(struct device *dev)

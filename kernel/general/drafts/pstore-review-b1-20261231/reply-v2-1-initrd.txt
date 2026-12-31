@@ -1,0 +1,26 @@
+Subject: Re: [PATCH v2 1/2] init: initrd: add initrd_phys_range()
+In-Reply-To: <sashiko-outbox-292224@kernel.org>
+References: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261230010704.522760-2-xiaqinghuan@mail.ustc.edu.cn>
+ <sashiko-outbox-292224@kernel.org>
+
+> Will initrd_phys_range() falsely return false when the initrd is
+> retained?
+
+Yes. do_populate_rootfs() clears both pointers even when retain_initrd
+or keepinitrd keeps the sysfs buffer. The draft saves the page range
+on first use or before unpacking, whichever comes first. A raw spinlock
+serializes it with teardown. The bounds survive free without pinning RAM.
+
+> Does this omit the bootconfig tail when bootconfig is appended to the
+> initrd?
+
+Yes. With a payload the draft takes the larger of initrd_end and
+initrd_mem_end, translates the last byte with __pa(end - 1) and rounds
+both bounds out to whole pages. You also spotted a case it still misses:
+if trimming leaves no payload, the helper returns before reading the
+saved end. It needs to check for an empty range after selecting the end.
+
+QEMU covered an appended tail with CONFIG_BOOT_CONFIG=n and an early
+probe with retain_initrd, not a bootconfig-only image or a module
+first probing after rootfs setup.

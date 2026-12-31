@@ -1,0 +1,24 @@
+Subject: [PATCH v3 0/2] pstore/ram: reject regions sharing initrd pages
+
+Changes since v2 (review draft):
+- 1/2: Cache the initrd page range on first use or before unpacking.
+  Lock against teardown. Keep the range after free or retention for
+  late probes. For a nonempty payload include the bootconfig tail,
+  translate the last byte with __pa(end - 1) and round out to pages.
+- 2/2: Refuse the entire region before mapping any zone. Even a partial
+  conflict can defeat the whole no-map reservation. This costs us the
+  disjoint zones too. Drop manual advances, check physical bounds and
+  remaining space, and use actual zone counts or single-zone sizes.
+  Report record_size as zero when max_dump_cnt is zero.
+
+On Linux 7.4, QEMU reproduced an unpack failure without the guard. The
+candidate reached /init on overlap and registered a disjoint region.
+It refused ramoops on a shared tail page, on the 40-byte bootconfig
+tail (CONFIG_BOOT_CONFIG=n) and at early probe with retain_initrd.
+On arm64 hardware all three DT variants reached userspace: disabled,
+overlapping (refused) and disjoint (registered).
+
+Open: a bootconfig-only image can make initrd_end equal initrd_start
+before the helper considers initrd_mem_end. The draft misses that case.
+No late module, full bootconfig parser or overflow tests yet. The split
+on the new base has only been checked offline.

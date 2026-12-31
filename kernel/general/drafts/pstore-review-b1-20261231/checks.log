@@ -1,0 +1,120 @@
+## Identity + input
+f69035c81d74357401522b7e4275fa6d7f482a85
+69c52fc0380212b626d5ee5d3fe4b1ee96a75790
+0000-cover-letter.patch: OK
+0001-init-initrd-add-initrd_phys_range.patch: OK
+0002-pstore-ram-skip-zones-overlapping-the-initrd.patch: OK
+SEND.conf: OK
+22b182c1191aa832d9721d24c35ed76ae5ed97debdd51d597c4508adb97b02a9  kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch
+ba5f2710af593e6e379ae885b94caffd030b2ac64b59803588b6afd3883f36e7  0001-initrd-save-page-range.patch
+dae46499461cf6dc1e9362724eb3ce9d19bbd50613f02e29aed5023c43836dcf  0002-ramoops-refuse-overlap.patch
+f0a9813750b0f920cd4f06eaacd09f351468924714f08d1bd62bcc60a79b4ae2  reply-v2-1-initrd.txt
+01982a208fcdc1bac187b4a4c4355edc07b6ec96c832c2c501b18d12afa35819  reply-v2-2-ramoops.txt
+75715e327f2c9cd289bc84064043d66bea011e1ff951943d32592587b832905c  v3-changes.txt
+
+## Apply + diff + cmp
+Checking patch fs/pstore/ram.c...
+Checking patch include/linux/initrd.h...
+Checking patch init/initramfs.c...
+mono diff --check OK
+Checking patch include/linux/initrd.h...
+Checking patch init/initramfs.c...
+0001-initrd-save-page-range.patch applied, diff --check OK
+Checking patch fs/pstore/ram.c...
+0002-ramoops-refuse-overlap.patch applied, diff --check OK
+ fs/pstore/ram.c        | 78 +++++++++++++++++++++++++++++++++++++++----
+ include/linux/initrd.h |  7 ++++
+ init/initramfs.c       | 90 ++++++++++++++++++++++++++++++++++++++++++++++----
+ 3 files changed, 162 insertions(+), 13 deletions(-)
+include/linux/initrd.h: mono=split=daily
+init/initramfs.c: mono=split=daily
+fs/pstore/ram.c: mono=split=daily
+af65618054b0f899fbc4b475ae673878760f26cc1084b79ebebe20a6162fe44b  include/linux/initrd.h
+3923c092fc5a699c4e3adc473503ec5cab4ebc0aa983105f62a1269b510d9e8d  init/initramfs.c
+3be892fb23fe046cd2954e4f68c71bbc9302730c0051f515066c570406e066e9  fs/pstore/ram.c
+
+## checkpatch
+== 0001-local-hardening-v3.patch
+total: 0 errors, 0 warnings, 281 lines checked
+
+kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch has no obvious style problems and is ready for submission.
+rc=0
+== 0001-initrd-save-page-range.patch
+ERROR: Missing Signed-off-by: line(s)
+
+total: 1 errors, 0 warnings, 154 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+kernel/general/drafts/pstore-review-b1-20261231/0001-initrd-save-page-range.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+rc=1
+== 0002-ramoops-refuse-overlap.patch
+ERROR: Missing Signed-off-by: line(s)
+
+total: 1 errors, 0 warnings, 127 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+kernel/general/drafts/pstore-review-b1-20261231/0002-ramoops-refuse-overlap.patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
+rc=1
+== 0001-initrd-save-page-range.patch
+total: 0 errors, 0 warnings, 154 lines checked
+
+kernel/general/drafts/pstore-review-b1-20261231/0001-initrd-save-page-range.patch has no obvious style problems and is ready for submission.
+rc-no-signoff=0
+== 0002-ramoops-refuse-overlap.patch
+total: 0 errors, 0 warnings, 127 lines checked
+
+kernel/general/drafts/pstore-review-b1-20261231/0002-ramoops-refuse-overlap.patch has no obvious style problems and is ready for submission.
+rc-no-signoff=0
+
+## Messages (msg-style-check.py; default + --reply)
+== kernel/general/drafts/pstore-review-b1-20261231/0001-initrd-save-page-range.patch
+   subject: init: initrd: remember the pages used at boot
+   长度: 正文 11 行(不含 0 行 trailer) / 最长行 68 列 / 3 段
+   OK
+== kernel/general/drafts/pstore-review-b1-20261231/0002-ramoops-refuse-overlap.patch
+   subject: pstore/ram: refuse regions sharing initrd pages
+   长度: 正文 12 行(不含 0 行 trailer) / 最长行 68 列 / 3 段
+   OK
+== kernel/general/drafts/pstore-review-b1-20261231/v3-changes.txt
+   subject: pstore/ram: reject regions sharing initrd pages
+   长度: 正文 20 行(不含 0 行 trailer) / 最长行 71 列 / 3 段
+   OK
+VERDICT: GREEN
+msg=0
+== kernel/general/drafts/pstore-review-b1-20261231/reply-v2-1-initrd.txt
+   自有正文 12 行 / 引用 4 行
+   OK
+== kernel/general/drafts/pstore-review-b1-20261231/reply-v2-2-ramoops.txt
+   自有正文 12 行 / 引用 4 行
+   OK
+VERDICT: GREEN
+reply=0
+
+## Archived headers and questions (whitespace folded)
+reply-v2-1-initrd.txt subject, parent, references and both quoted questions match archive
+reply-v2-2-ramoops.txt subject, parent, references and both quoted questions match archive
+
+## Historical QEMU excerpts (not new runs; SHA256, paths relative to kernel/general/reports/artifacts/pstore-initrd-v3-qemu-20261230, first matches with line numbers)
+69a34275e7d2a37429db90781b8fb0eb9ef483d32332004469914f521214cdcd  base-overlap-root/Image.expect-fail.root.0x4ff00000.log
+117:[    0.436254][    T1] pstore: Registered ramoops as persistent store backend
+209:[    0.569059][   T43] Unpacking initramfs...
+211:[    0.569317][   T43] Initramfs unpacking failed: invalid magic at start of compressed archive
+2064312ce4c81a789666d9c963676a8384c6d59ff03ee6e691e48907a6000589  overlap-reserved-nomap/Image.guard.reserved.0x4ff00000.log
+11:[    0.000000][    T0] OF: reserved mem: Reserved memory: failed to reserve memory for node 'ramoops@4ff00000': base 0x000000004ff00000, size 2 MiB
+113:[    0.374199][    T1] ramoops 4ff00000.ramoops: refusing ramoops 0x4ff00000-0x500fffff: it overlaps initrd pages 0x50000000-0x50104fff
+207:[    0.554952][   T62] Unpacking initramfs...
+443:[    1.134872][    T1] Run /init as init process
+c23a138b84d8f10c75e8f103dcc0c03f7b026d18759b129fe5cf90fc10b7fbfd  retain-initrd/Image.guard.root.0x4ff00000.log
+113:[    0.234074][    T1] ramoops 4ff00000.ramoops: refusing ramoops 0x4ff00000-0x500fffff: it overlaps initrd pages 0x50000000-0x50104fff
+203:[    0.324361][   T13] Unpacking initramfs...
+439:[    0.856158][    T1] Run /init as init process
