@@ -1,5 +1,40 @@
 # kernel/ —— 内核补丁、配置与子系统（SSOT 规则）
 
+## 路线与目录（2026-12-31）
+
+[路线报告与验收依据](upstream/reports/elden-kernel-roadmap-20261231.md) · [日用验收原表](build/drafts/vk214-daily-acceptance.md) · [现行构建入口](build/scripts/build-kernel.sh) · [上游发信入口](upstream/README.md)
+
+**下表是迁移目的地，不是新的构建搜索路径。** 本轮只在叶目录放空 `.gitkeep`，旧子系统、跨子系统系列、脚本、台账和历史证据仍以原路径为准。`-next` 表示并行布局，不指 Linux 的 `linux-next` 树。下表左列链接到目标，右列是后续各轮需要检查的来源，不能整目录照搬。
+
+| 目标 | 负责的问题 | 优先核对的现有来源 |
+|---|---|---|
+| **A · [daily-next](daily-next/) 日用稳定性** | 同一候选在板上能否使用、失败后能否恢复 | [构建与验收](build/)继续记录 RUN、身份和签收 |
+| [boot](daily-next/boot/) · [acceptance](daily-next/acceptance/) | D00/D01 启动与回生产；D09/R00 性能和放行复核 | [启动记录](build/reports/)、[配置边界](MODULAR-BOUNDARY.md) |
+| [display-input](daily-next/display-input/) · [audio-haptics](daily-next/audio-haptics/) | D02 内屏、GPU、触控；D03 音频与双马达 | [显示](display/)、[音频](audio/)、[触觉](haptics/) |
+| [wireless](daily-next/wireless/) · [usb-power](daily-next/usb-power/) | D04 蓝牙启动、无线并发；D05 双口、充放电、DP | [无线](wifi-bt/)、[USB](usb/)、[电源](power/) |
+| [media](daily-next/media/) · [platform](daily-next/platform/) · [suspend](daily-next/suspend/) | D06 双摄和解码；D07 传感器、存储、平台服务；D08 真挂起 | [相机](camera/)、[传感器](sensors/)、[存储](storage/)、[虚拟化](virtualization/)、[通用平台](general/) |
+| **B · [reliability-next](reliability-next/) 保护与恢复** | 不换主线也要验证的失效路径 | 保留触发条件、故障注入、负例和恢复读回 |
+| [flash](reliability-next/flash/) · [charge-limit](reliability-next/charge-limit/) · [pstore](reliability-next/pstore/) | 首批：关断、服务恢复重放、initrd 页重叠 | [灯控](b18-flash-led/)、[电池](power/patches/)、[内核态草稿](general/drafts/)；取证通道仍归 [forensic](../forensic/) |
+| [gpu-thermal](reliability-next/gpu-thermal/) · [board-power](reliability-next/board-power/) | 按 speedbin 验证散热绑定；父电源和消费者 | [温控](thermal/)、[板级描述](dts/)、[互连](interconnect/) |
+| [watchdog](reliability-next/watchdog/) · [cpu-opp](reliability-next/cpu-opp/) | APSS 归属和 CPU 带宽回退分开验证 | [启动对照](dts/drafts/elden-wdt-scmi-b3-20261231/)、[SoC 系列](sm8750/) |
+| [iris-shutdown](reliability-next/iris-shutdown/) · [usb-recovery](reliability-next/usb-recovery/) | Iris 暖启退出；USB 停机、隔离失败和恢复 | [Iris 暖启](display/reports/iris-kexec-quiesce-20261227.md)、[USB 故障实验](usb/reports/) |
+| **C · [mainline-next](mainline-next/) 主线对齐** | 哪项能复用，撤什么，保留什么 | [上游投递](upstream/)仍独立于替换验收 |
+| [baseline](mainline-next/baseline/) · [backports](mainline-next/backports/) · [board](mainline-next/board/) | 整树试迁、单项回移、板级节点与绑定分开 | [窗口重放](build/scripts/probe-vk216-window.py)、[对齐证据](upstream/reports/)、[板级系列](dts/drafts/) |
+| [display-input](mainline-next/display-input/) · [audio](mainline-next/audio/) | 面板、触控、振动等价性；功放和 DSP 服务 | [NT36536](nt36536/)、[MDSS](m8-mdss/)、[AW86927](aw86927/)、[AW88461](aw88461/)、[Hexagon RPC](hexagonrpc/) |
+| [media](mainline-next/media/) · [usb](mainline-next/usb/) · [wireless](mainline-next/wireless/) | 镜头、CAMSS、Iris 解码；双口仲裁；WCN7861 分层替换 | [CAMSS](camss/)、[相机](camera/patches/)、[DWC3](dwc3/)、[无线系列](wifi-bt/drafts/) |
+
+**一件只存一处。** 例如 USB 日用插拔记录归 A，失败隔离对照归 B，替换 mux 的差异归 C。跨线直接链接同一原件，不按进度在三棵树间搬运补丁。获准填充后才在主题下按需建 `reports/`、`patches/`、`drafts/` 等，首件入库时移除该叶的 `.gitkeep`。
+
+### 后续迁移轮次（未派单）
+
+1. **盘点依赖。** 按文件列旧路径、唯一目标、读写方、内容摘要和回滚路径。区分固定文件名、相对目录层级、通配扫描和冻结清单；[重放脚本](build/scripts/probe-vk216-window.py#L12)按原路径与 SHA 取件，不能批量改名或重写历史 RUN。
+2. **先试一个主题。** 优先选无运行依赖的报告。移动与更新直接引用同一提交，验证附件、链接、复现脚本、工作区外调用；有未迁消费者就保留原件原位，不建副本或兼容软链。通过后 A/B/C 才按互不重叠的文件清单分批扩展。
+3. **最后处理路径消费者。** [init 挂钩查找](../distro/scripts/check-init.sh#L105)、[草稿发现](upstream/scripts/upstream-blob-drift.sh#L73)、[发信日志发现](upstream/scripts/send/rate.py#L295)依赖旧层级。先补离线正反例，对比新旧发现集合、重放结果和回滚，再单独评审切换。未切换前不向占位目录写运行输入，保留 `-next` 后缀。
+
+[构建工具与版本账](build/)、[发信工具与回执](upstream/)、[树指针](general/patches/current-tree)、本地缓存和源码软链不参加本轮迁移。历史快照、引用源码和带哈希的验收原件不因分类变化重排。
+
+## 现行布局
+
 > **2026-12-21 分仓布局**：补丁按子系统分散在 `kernel/<子系统>/patches/`（`audio/` `display/` `dts/` `wifi-bt/`
 > `camera/` `usb/` `power/` `thermal/` `haptics/` `sensors/` `storage/` `interconnect/` `virtualization/` `general/`；UEFI/引导链已独立为顶层 `uefi/`）；
 > 上游系列草稿/备料在 `kernel/<子系统>/drafts/` 与 `kernel/upstream/`；内核配置/构建脚本与配置快照在 `kernel/build/`
@@ -19,8 +54,8 @@
 
 ## 0. 内核树指针
 
-日常线树 = `kernel/general/patches/current-tree`（唯一一行有效内容，现指 `build/daily`）。
-`device/scripts/env-build.sh` 的 `KDIR` 默认值从它读；`device/scripts/iterate.sh` / `device/scripts/mod-loop.sh` / `kernel/build/scripts/build-kernel.sh` /
+[日常线内核树指针](general/patches/current-tree)只有一行有效内容，按仓库根解析，不从上面的路线目录推断。
+[env-build.sh](../device/scripts/env-build.sh#L47) 的 `KDIR` 默认值从它读；`device/scripts/iterate.sh` / `device/scripts/mod-loop.sh` / `kernel/build/scripts/build-kernel.sh` /
 `kernel/build/scripts/apply-kernel-fragment.sh` 全部经它取树。**裸跑脚本编错树是历史事故**（PITFALLS #162 同类），
 换树只改这一行，临时覆盖用 `KDIR=`。
 
