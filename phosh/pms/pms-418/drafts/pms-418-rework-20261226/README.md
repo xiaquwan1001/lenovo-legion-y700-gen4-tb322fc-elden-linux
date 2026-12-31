@@ -10,7 +10,7 @@
 | 文件 | 作用 |
 |---|---|
 | `0001-applications-panel-rebased-b8f6fe5.patch` | 单提交补丁 `b8f6fe5..4e27a1b2`（22 files, +1128/−22；含 UI `content` 修复） |
-| `option-b-generic-reset-wording.patch` | Option B（泛化 Reset 文案）备料，相对 Option A 2 files +3/−3；未构建/未上机 |
+| `option-b-generic-reset-wording.patch` | Option B（泛化 Reset 文案）备料，相对 Option A 2 files +3/−3；已构建/上机验证（未推送，见 `reports/pms-418-option-b-20261231.md`） |
 | `mr-description.md` | MR !418 英文描述草稿（1197 字符，含 `Closes #26` / `Signed-off-by` / `Assisted-by`） |
 | `mr418-comment.md` | MR !418 英文评论草稿（rebase/format-check/设备复测状态 + 三问 + A/B 数字） |
 | `send-commands.md` | 放行后的完整外发命令（force-push、PUT 描述、POST 评论、回读、record） |
@@ -27,4 +27,6 @@
 - 设备复测（commit 4e27a1b2）：功能面 6/6 PASS，`Gtk-CRITICAL=0 / CRITICAL=0 / assertion=0`，toast 可见，
   stock 已恢复；证据 `phosh/pms/reports/artifacts/pms-418-rework-retest-20261226/`。
 - 预检（12:31 重跑）：MR `rc=0 FAIL=0 WARN=2`；评论 `rc=0 FAIL=0 WARN=2 SKIP=1`；`--reviewed-by` 待用户补。
-- 报告：`phosh/pms/pms-418/reports/pms-418-rework-20261226.md`、`phosh/pms/pms-418/reports/pms-418-rework-device-20261226.md`。
+- Option B（本地分支 `pms-418-option-b` 提交 `74cf7c03`，未推送）：check-style/g-style rc=0；chroot 构建 389/389、2/2 suites（12 tests）PASS；
+  上机验证 Defaults 组文案与 toast “Application settings reset to default” PASS，日志 CRITICAL=0/assertion=0，stock 已恢复。
+- 报告：`phosh/pms/pms-418/reports/pms-418-rework-20261226.md`、`phosh/pms/pms-418/reports/pms-418-rework-device-20261226.md`、`phosh/pms/pms-418/reports/pms-418-option-b-20261231.md`。

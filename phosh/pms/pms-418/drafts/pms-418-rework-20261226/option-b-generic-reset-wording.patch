@@ -12,7 +12,7 @@ index 53e5249..6c345ee 100644
  
  
 diff --git a/src/ui/ms-applications-panel.ui b/src/ui/ms-applications-panel.ui
-index 65b1f19..5a09e5f 100644
+index aa63bcb..49dd7bb 100644
 --- a/src/ui/ms-applications-panel.ui
 +++ b/src/ui/ms-applications-panel.ui
 @@ -23,8 +23,8 @@
