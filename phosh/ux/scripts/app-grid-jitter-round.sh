@@ -37,6 +37,8 @@ TRACE_ON_DELAY=0.45
 INJECT=on
 CAPTURE=/usr/local/bin/jitter-capture
 CAPTURE_DURATION=""
+CAPTURE_DUMP=""
+UID_NUM=1001
 CASE=C1
 VS_W=1904
 VS_H=3040
@@ -67,6 +69,8 @@ while [ $# -gt 0 ]; do
 	--inject) INJECT=${2:-on}; shift ;;
 	--capture) CAPTURE=${2:-}; shift ;;
 	--capture-duration) CAPTURE_DURATION=${2:-}; shift ;;
+	--capture-dump) CAPTURE_DUMP=${2:-}; shift ;;
+	--uid) UID_NUM=${2:-1001}; shift ;;
 	--case) CASE=${2:-C1}; shift ;;
 	--vs) VS_SPEC=${2:-}; shift ;;
 	--trace-dir) TRACE_DIR=${2:-}; shift ;;
@@ -212,9 +216,12 @@ fi
 # -------------------------------------------------------------- 3) 起采集器
 if [ -n "$CAPTURE" ]; then
 	[ -x "$CAPTURE" ] || die 4 "采集器不存在或不可执行：$CAPTURE"
-	CAP_DUR=${CAPTURE_DURATION:-$WINDOW_S}
-	timeout -k 5 "$(awk -v w="$WINDOW_S" 'BEGIN { printf "%d", w + 10 }')" \
-		"$CAPTURE" --out-dir "$OUT" --duration "$CAP_DUR" >"$OUT/capture.log" 2>&1 &
+	# 采集必须覆盖 预热 + trace_on_delay + 完整观察窗（否则 trace 后半段无帧可对）
+	CAP_DUR=${CAPTURE_DURATION:-$(awk -v w="$WINDOW_S" -v a="$WARMUP_S" -v d="$TRACE_ON_DELAY" 'BEGIN { printf "%.3f", w + a + d }')}
+	set -- "$CAPTURE" --out-dir "$OUT" --duration "$CAP_DUR" --depth 1
+	[ -n "$CAPTURE_DUMP" ] && set -- "$@" --dump "$CAPTURE_DUMP"
+	timeout -k 5 "$(awk -v w="$CAP_DUR" 'BEGIN { printf "%d", w + 10 }')" \
+		env XDG_RUNTIME_DIR="/run/user/$UID_NUM" WAYLAND_DISPLAY=wayland-0 "$@" >"$OUT/capture.log" 2>&1 &
 	CAP_PID=$!
 	T_CAP_START=$(up_now)
 	say "capture started pid=$CAP_PID at $T_CAP_START duration=$CAP_DUR"
@@ -269,6 +276,15 @@ if [ -n "$INJ_PID" ]; then
 		i=$((i + 1))
 	done
 	wait "$INJ_PID" 2>/dev/null || true
+fi
+# 保证观测窗至少走满 WINDOW_S（capture off 时只等注入进程会提前关 trace）
+if [ "$TRACE" = on ] && [ -n "$T_TRACE_ON" ]; then
+	while :; do
+		now_up=$(up_now)
+		el=$(awk -v a="$T_TRACE_ON" -v b="$now_up" 'BEGIN { printf "%.3f", b - a }')
+		awk -v e="$el" -v w="$WINDOW_S" 'BEGIN { exit !(e >= w) }' && break
+		nap 0.1
+	done
 fi
 
 # ---------------------------------------------------------- 6) 关 trace / 收原文

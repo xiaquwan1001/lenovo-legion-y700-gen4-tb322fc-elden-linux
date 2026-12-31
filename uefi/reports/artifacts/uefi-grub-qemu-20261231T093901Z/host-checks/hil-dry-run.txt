@@ -1,0 +1,25 @@
+[dry-run] hil-grub-menu.sh 计划（mode=dry-run，未执行任何设备动作）
+[dry-run] device_window=0 yes=0 artifacts=/home/xuqianhui/y700-elden/uefi/reports/artifacts/hil-grub-menu-<UTC>
+[dry-run] 前置门（真跑时才检查）:
+[dry-run]   device-lock --status 必须 free；整轮持锁：LOCK_WAIT=7200
+[dry-run]   设备现态：/home/xuqianhui/y700-elden/device/scripts/device-ctl who（不得沿用旧读数）
+[dry-run]   写盘前必须有本轮新备份（LUN4/LUN0 GPT 双表、misc 头 4K、/boot 清单）
+[dry-run] 步骤（--device-window --yes 才会执行；每步写面需用户批准）:
+[dry-run]   1) 锁:   bash /home/xuqianhui/y700-elden/device/scripts/device-lock.sh -w 7200 <this> --device-window --yes
+[dry-run]   2) 基线: bash /home/xuqianhui/y700-elden/device/scripts/device-ctl put /home/xuqianhui/y700-elden/uefi/grub-esp/scripts/hil-device-readback.sh /tmp/elden-hil-readback.sh --mode 755
+[dry-run]            S_TIMEOUT=180 bash /home/xuqianhui/y700-elden/device/scripts/device-ctl ssh 'sh /tmp/elden-hil-readback.sh' > baseline-readback.txt
+[dry-run]   3) 备料: python3 生成 bcb-4k.bin（sha=8698abf4…，misc 头 4K=boot-recovery）与 bcb-zero-4k.bin（sha=ad7facb2…）
+[dry-run]   4) 写BCB: bash /home/xuqianhui/y700-elden/device/scripts/device-ctl put bcb-4k.bin /tmp/elden-bcb-4k.bin --mode 644
+[dry-run]            bash /home/xuqianhui/y700-elden/device/scripts/device-ctl ssh 'dd if=/tmp/elden-bcb-4k.bin of=/dev/disk/by-partlabel/misc bs=4096 count=1 conv=fsync'
+[dry-run]            读回 misc 头 4K sha 必须 = 8698abf4…，不符即停并清 BCB
+[dry-run]   5) 重启+看屏: bash /home/xuqianhui/y700-elden/device/scripts/device-ctl ssh 'sync; systemctl reboot'；等 ≤240s（Mu UEFI p69 台阶约 75s 属设计）
+[dry-run]            HIL_CAPTURE_CMD <screen.png> + tesseract → 命中 /Elden|GRUB|Linux/ 判菜单出现
+[dry-run]            HIL_PRESS_CMD down → 截 menu-01；HIL_PRESS_CMD up → 截 menu-02；HIL_PRESS_CMD power 确认默认 Linux 项
+[dry-run]   6) 断言: 等 SSH ≤240s；S_TIMEOUT=180 bash /home/xuqianhui/y700-elden/device/scripts/device-ctl ssh 'sh /tmp/elden-hil-readback.sh' > postboot-readback.txt
+[dry-run]            /proc/cmdline 含 elden_bootmenu=grub 且 elden_grub_token=20261225 恰 1 次；uname -r 含 vk212；
+[dry-run]            dmesg 无 broken padding / no cpio magic；boot_id 与基线不同（H-2/H-3）
+[dry-run]   7) 恢复: 写 bcb-zero-4k.bin 到 misc 头 4K；读回 sha=ad7facb2…；reboot；等 SSH；
+[dry-run]            读回断言 /proc/cmdline 无 GRUB 令牌且含 androidboot.slot_suffix=_b（H-4/H-6）
+[dry-run] 真跑 HIL 钩子: HIL_PRESS_CMD=<未配置> HIL_CAPTURE_CMD=<未配置>
+[dry-run]   （未配置 ⇒ 真跑会 rc=4 BLOCKED，不碰设备；当前 HIL 硬件未到货/未验证）
+[dry-run] 未调用任何 ssh/adb/fastboot/device-ctl（executed_device_commands=0，rc=0）

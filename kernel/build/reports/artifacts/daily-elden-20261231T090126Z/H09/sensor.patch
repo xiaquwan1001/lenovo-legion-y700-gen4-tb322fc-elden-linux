@@ -1,0 +1,39 @@
+--- a/H09/window.sh
++++ b/H09/window.sh
+@@ -557,2 +557,6 @@
+             if CARD == 'D00':
++                # Only after the original production measurements. The return
++                # boot uses the same access check as D01, not its other hooks.
++                self.staged = True
++                self.probe('stage')
+                 return
+--- a/D00/probe.sh
++++ b/D00/probe.sh
+@@ -8,4 +8,4 @@
+ [[ $($ctl ssh 'uname -r; cat /proc/sys/kernel/random/boot_id') == "$UTS"$'\n'"$BOOT_ID" ]]
+-if [[ $TASK == D01 && ( $1 == stage || $1 == health || $1 == unstage ) ]]; then
+-    exec bash "$O/D01/hooks.sh" "$1"
++if [[ $TASK == D00 && ( $1 == stage || $1 == unstage ) ]]; then
++    exec bash "$O/D00/guard.sh" "$1"
+ fi
+--- a/H09/mock.py.txt
++++ b/H09/mock.py.txt
+@@ -203,3 +203,6 @@
+             if case=='wake-fail': reply(code=3)
+-        if argv[0] in ('stage','unstage','health'):
++        if F['TASK']=='D00' and argv[0] in ('stage','unstage'):
++            assert not candidate and seq == (1 if argv[0]=='stage' else 2)
++            if case=='access-'+argv[0]: reply(code=78)
++        elif argv[0] in ('stage','unstage','health'):
+             assert F['TASK']=='D01' and candidate == (argv[0]=='health')
+@@ -329,2 +332,3 @@
+     ('ui-blocked','D01',65,0,0), ('active-a','D01',65,0,0), ('wrong-device','D01',65,0,0), ('pre-sha','D01',65,0,0), ('low-power','D00',65,0,0),
++    ('access-stage','D00',78,0,1), ('access-unstage','D00',78,0,1),
+     ('wake-fail','D00',3,0,1), ('D00-ok','D00',0,0,1), ('D01-ok','D01',0,3,3), ('D09-ok','D09',0,1,1), ('D07-ok','D07',0,1,1),
+@@ -397,3 +401,5 @@
+     if name.startswith('reuse-') or name=='unsafe-dir': must(deploy==0,'no-overwrite')
+-    if name == 'D00-ok': must(actions==['wake','run','restore'],'wake-order')
++    if name in ('D00-ok','access-stage','access-unstage'):
++        must(actions==['wake','run','stage','restore','unstage'],'wake-order')
++        must(blank==1 and (e/'window-baseline.tsv').exists()==(name=='D00-ok'),'no-false-baseline')
+     if name == 'wake-fail': must(actions==['wake','restore'] and blank==1 and not any(a==['--quick','--json'] for _,a in calls),'wake-stop')

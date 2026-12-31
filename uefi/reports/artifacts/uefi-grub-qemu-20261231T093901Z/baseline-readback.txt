@@ -1,0 +1,64 @@
+== hil-device-readback (read-only) ==
+--- identity ---
+utc=2026-12-31T09:40:10Z
+uname_r=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+hostname=elden
+boot_id=da750170-4554-49fd-9a3f-4b9c0b0d0fcc
+cmdline=console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal silent_boot.mode=nonsilent
+root_mount=/dev/sda17 ext4 rw,noatime,stripe=128
+sys_firmware_efi=ls: 无法访问 '/sys/firmware/efi': 没有那个文件或目录
+slot_active=Active slot: _b
+qbootctl_status=Current slot: _b;SLOT _a:;	Active      : 0;	Successful  : 1;	Bootable    : 1;SLOT _b:;	Active      : 1;	Successful  : 1;	Bootable    : 1;
+drm_dpms=Off
+bl_power=4
+actual_brightness=1024
+--- block partitions (read-only) ---
+misc_dev=/dev/sda7
+misc_size=1048576
+misc_head4k_sha=8ac9baa0ce2f52dda6debef8f8ffb4fcd8e85d44bf05882dbcb552dd06b46881
+misc_head32_hex=626f6f746f6e63652d626f6f746c6f6164657200000000000000000000000000
+boot_b_size=100663296
+boot_b_sha256=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+boot_b_first4_hex=414e4452
+vbmeta_b_size=65536
+vbmeta_b_sha256=906e69221701805c3d84890f80b9df59d3d13767331d87f7fe8cccdbde09678c
+vbmeta_b_first4_hex=41564230
+vendor_boot_b_size=100663296
+vendor_boot_b_sha256=af97b799153fc5207cee83f579d03267855d6273bf0de347991656a51ffc46bd
+vendor_boot_b_first4_hex=eb58906d
+dtbo_a_size=33554432
+dtbo_a_sha256=45f517902d2271abe9c8bf6cab2cfa43a3126d89684fc7f956b823f03e0929a7
+dtbo_a_first4_hex=d7b7ab1e
+dtbo_b_size=33554432
+dtbo_b_sha256=dee38066ce2716c528274494dfb9cae27d9386c62b8d9abadd3eb951a7beb8a6
+dtbo_b_first4_hex=00000000
+recovery_b_size=104857600
+recovery_b_head16405blk_sha256=38202e129af58cc9d20881115de192d5f988e05e08ed50a39992a761940c4fcc
+recovery_b_first4_hex=414e4452
+vendor_boot_b_blkid=/dev/disk/by-partlabel/vendor_boot_b: LABEL_FATBOOT="ELDENESP" LABEL="ELDENESP" UUID="88D0-7871" BLOCK_SIZE="4096" TYPE="vfat" PARTLABEL="vendor_boot_b" PARTUUID="6050b5fc-2557-854c-f823-ddb391c55cae"
+linux17_blkid=/dev/disk/by-partlabel/linux17: LABEL="linux" UUID="f00ac2ea-259b-4021-9c22-973fd1f9de4b" BLOCK_SIZE="4096" TYPE="ext4" PARTLABEL="linux17" PARTUUID="6ccc2014-7525-4201-ae62-5c4c2f4137f6"
+--- GPT (LUN0 via linux17/misc; LUN4 via boot_b) ---
+gpt_lun0_dev=/dev/sda
+gpt_lun0_primary=d903f4bbe71aaabea9e44aba955e87cbe846762b51cdf61adeb568e88da01fc6
+gpt_lun0_backup=bd68a8331ad953bd3c06d9aa832bd566fd6b17e6945fa7fb4eaa9a970f846766
+gpt_lun4_dev=/dev/sde
+gpt_lun4_primary=55fc1d571df986b6c7c1204e40887619669b6d41f6250a6090deaf21405e2ac6
+gpt_lun4_backup=6011acce9560982abf0d62061285d3d6eed718383a5c1ba0ea2e9d86f8d4d014
+--- /boot (linux17) ---
+boot_ls=总计 190860|drwxr-xr-x  3 root root     4096 12月26日 20:14 .|drwxr-xr-x 18 root root     4096 12月19日 19:08 ..|-rw-r--r--  1 root root   153467 12月26日 17:28 elden.dtb|drwxr-xr-x  2 root root     4096 12月26日 20:15 grub|-rw-r--r--  1 root root 65364480 12月26日 17:28 Image|-rw-r--r--  1 root root 65298944 12月26日 20:14 Image-vk213-guard|-rw-r--r--  1 root root 64595425 12月26日 17:28 initrd.img|
+file_Image_sha256=411782781119f20d2753f16a63f4f7022c63ec40896ee47133bf6df0b729eddf
+file_Image_size=65364480
+file_initrd.img_sha256=3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+file_initrd.img_size=64595425
+file_elden.dtb_sha256=0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d
+file_elden.dtb_size=153467
+file_grub_grub.cfg_sha256=06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab
+file_grub_grub.cfg_size=1126
+grub_cfg_has_label_linux=2
+grub_cfg_has_token_20261225=0
+grub_cfg_has_linux17=0
+--- dmesg 关键字 ---
+dmesg_broken_padding=0
+dmesg_no_cpio_magic=0
+dmesg_ramoops=
+== end hil-device-readback ==

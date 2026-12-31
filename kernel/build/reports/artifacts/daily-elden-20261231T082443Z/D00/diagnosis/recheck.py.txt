@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Read-only, needs local text logs. Print the sanitized D00 measurements."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+assert __debug__
+d = Path(__file__).resolve().parent
+r = d.parent / 'round-1'
+w = Path('device/out') / d.parents[1].name / 'D00'
+a = w / 'round-1'
+inspection = w / 'recovery.bpDeuNtT'
+recovery = w / 'recovery.zsA9uSD1'
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def verify(path, base):
+    rows = path.read_text().splitlines()
+    for row in rows:
+        digest, name = row.split('  ', 1)
+        assert not Path(name).is_absolute() and '..' not in Path(name).parts
+        assert sha(base / name) == digest, name
+    return len(rows)
+
+
+def table(p):
+    return dict(s.split('\t', 1) for s in p.read_text().splitlines())
+
+
+assert verify(d / 'private.sha256', w) == 39
+assert verify(r / 'baseline/private.sha256', a / 'baseline') == 4
+pre, post = (table(r / (name + '.tsv')) for name in ('pre', 'post'))
+assert pre['BOOT_ID'] != post['BOOT_ID']
+for k in ('UTS', 'SLOT', 'BOOT_SHA', 'GRUB_SHA', 'ROOT'):
+    assert pre[k] == post[k]
+assert pre['FAILED'] == '-'
+assert post['FAILED'] == hashlib.sha256(b'elden-sensorspd.service').hexdigest()
+events = [s.split('\t') for s in (r / 'events.tsv').read_text().splitlines()]
+ends = [e for e in events if e[1] == 'end']
+assert len(ends) == 28 and [e[2] for e in ends] == [e[2] for e in events if e[1] == 'start']
+for _, _, n, rc, out, err in ends:
+    assert rc == '0' and sha(a / (n + '.out')) == out and sha(a / (n + '.err')) == err
+assert events[-1][1:] == ['exit', '0', 'restore', '65', 'last-mode', 'production']
+assert (a / '024-settle.out').read_text().strip() == 'degraded'
+assert (a / '027-failed.out').read_text().split()[0] == 'elden-sensorspd.service'
+assert not (a / '007-failed.out').stat().st_size
+assert not (d.parent / 'window-baseline.tsv').exists()
+print('raw_pairs=28/28 test=0 restore=65 mode=production failed=0->1 unit=elden-sensorspd.service')
+q = json.loads((a / '010-quick.out').read_text())
+assert q['ok'] and q['rc'] == 0 and q['summary'] == {'pass': 8, 'fail': 0, 'skip': 2}
+assert {c['name']: c['status'] for c in q['checks']} == json.loads((r / 'quick.json').read_text())
+assert (r / 'baseline/pre-quick.txt').read_text().strip() == 'after dpms=On bl_power=0 grim_rc=0 bytes=67628'
+assert '67628 B' in next(c['detail'] for c in q['checks'] if c['name'] == 'screenshot')
+print('wake=On/0 grim_bytes=67628 quick=8/0/2 screenshot_bytes=67628')
+for name, kernel in [('pre', a / 'baseline/dmesg.txt'), ('return', recovery / 'after-kernel')]:
+    log = kernel.read_text()
+    counts = [len(re.findall(pattern, log, re.I)) for pattern in
+              (r'DSI PLL.*lock failed', r'vblank.*(?:timeout|timed out)', r'wait for commit done returned -110')]
+    assert counts == ([4, 2, 2] if name == 'pre' else [4, 0, 0])
+    print(name, 'DSI_PLL_failed=%d vblank_timeout=%d commit_-110=%d' % tuple(counts))
+    for line in log.splitlines():
+        if 'vblank timeout:' in line or 'wait for commit done returned -110' in line:
+            print(line)
+for folder, tags in [(inspection, ['begin','end']), (recovery, ['begin','first','end'])]:
+    for tag in tags:
+        p = folder / (tag + '-identity')
+        assert sha(p) == sha(inspection / 'begin-identity')
+        uts,bid,slot,boot,grub,root,cmd,unit,helper,enabled,drop = p.read_text().splitlines()
+        assert (uts,bid,root) == (post['UTS'],post['BOOT_ID'],post['ROOT'])
+        assert slot == 'Active slot: _b' and boot.split()[0] == post['BOOT_SHA'] and grub.split()[0] == post['GRUB_SHA']
+        assert enabled == 'enabled' and drop == 'DropInPaths='
+print('recovery_identity=5/5 same_boot=' + bid + ' slot=b unit=enabled dropins=0')
+first_log = (inspection / 'after-unit').read_text()
+assert first_log == (recovery / 'before-unit').read_text()
+assert first_log.count('Started elden-sensorspd.service') == 1 and first_log.count('Permission denied') == 1
+for line in first_log.splitlines():
+    if 'Permission denied' in line or 'status=4/' in line:
+        print(line.replace(' elden ', ' '))
+node = (recovery / 'node').read_text().splitlines()
+assert node[-3:] == ['660:fastrpc:fastrpc', '1', '2']
+print('node', *node[:4])
+assert 'screen_teardown=PASS' in (inspection / 'blank').read_text().splitlines()
+print('stage uptime_s state exit_status restarts listeners failed system sensor_rw bt display')
+pids = set()
+for folder, tag, name, good in [(inspection,'before','inspect',False), (inspection,'after','blank',False),
+                                (recovery,'before','pre-start',False), (recovery,'first','check-1',True),
+                                (recovery,'after','check-2',True)]:
+    lines = (folder / (tag + '-state')).read_text().splitlines()
+    st = dict(line.split('=',1) for line in lines if '=' in line)
+    failures = (folder / (tag + '-failed')).read_text().splitlines()
+    assert len(failures) == int(not good) and (good or failures[0].startswith('elden-sensorspd.service '))
+    assert st['access'] == 'rw' and st['NRestarts'] == '0' and st['listeners'] == str(int(good))
+    assert st['ActiveState'] == ('active' if good else 'failed') and st['system'] == ('running' if good else 'degraded')
+    assert st['ExecMainStatus'] == ('0' if good else '4') and lines[-4].strip() == 'Powered: yes'
+    assert lines[-3:-1] == (['On','0'] if name == 'inspect' else ['Off','4'])
+    if good:
+        assert st['SubState'] == 'running' and st['Result'] == 'success' and int(st['MainPID']) > 0
+        pids.add(st['MainPID'])
+    print(name, lines[-1].split()[0], st['ActiveState'], st['ExecMainStatus'], st['NRestarts'],
+          st['listeners'], len(failures), st['system'], st['access'], 'powered', '/'.join(lines[-3:-1]))
+assert len(pids) == 1
+later = (recovery / 'after-unit').read_text()
+assert later.startswith(first_log) and later.count('Permission denied') == 1
+assert later.count('Started elden-sensorspd.service') == 2
+lease = json.loads((w / 'free.json').read_text())
+assert lease['free'] == 1 and not lease['leases'] and not lease['queue']
+print('manual_starts=1 same_pid=1 new_denials=0 missing_files=%d free=1' % later.count('No such file or directory'))

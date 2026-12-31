@@ -4,6 +4,12 @@
 - 结论文档：`kernel/general/drafts/pstore-ram-initrd-overlap-rebase-20261224/README.md` §5/§6、v1 `kernel/general/drafts/pstore-ram-initrd-overlap-20261116/README.md`、`device/pitfalls/sessions/300-Mu把initrd分配到ramoops保留区.md`、`device/docs/RUNBOOK-BRINGUP/GPT-MINIMAL-DESIGN.md` §3.3。
 - 说明：子代理 researcher 多次因上游 429/502 中断，本文由父会话按同一工单直接完成，证据均带锚点。
 
+> **2026-12-31 更新：已真机复现** —— p69–p71 修复后 ESP 在 LUN4 `vendor_boot_b`、GRUB 菜单可进，
+> 用 `fastboot boot` p71（active=`_b`，无需写 GPT/`eldenesp`）恢复 Mu UEFI→GRUB→Image+initrd 链路：
+> initrd `0xc1c10000-0xc59aa5e0` 覆盖 `ramoops@c2000000`（`0xc2000000-0xc23fffff`），守卫核 dmesg
+> 三段 `ignoring … overlaps the initrd`；证据见 `uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md`。
+> 下文为 2026-12-24 只读调研原文，保留作历史背景。
+
 ## 0. 结论（先看）
 
 1. **当前设备无法直接复现原路径，原因已查实**：原 v1 走的是 `eldenesp`(FAT32 ESP) → GRUB(UEFI/EFI stub 嵌入菜单) → `Loader.efi`/`/boot/Image` + 64 MB initrd 的 UEFI 链；而当前设备是 **stock/minimal GPT（无 `eldenesp` 分区）+ ABL 直接 `boot_b` 启动**，`/sys/firmware/efi` 不存在、`/boot` 为空、`/boot/grub` 无内容。见 §1 证据。

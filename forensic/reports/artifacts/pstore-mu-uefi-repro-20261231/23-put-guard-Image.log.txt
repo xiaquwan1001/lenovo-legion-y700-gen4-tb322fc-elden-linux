@@ -1,0 +1,2 @@
+[lock] acquired（1 pid=1819400）
+put: /boot/Image sha=da666d35cd6643cdd9da52c15474d89d721d5dc26fd2ccf1d51edd87df6903b5 size=65298944

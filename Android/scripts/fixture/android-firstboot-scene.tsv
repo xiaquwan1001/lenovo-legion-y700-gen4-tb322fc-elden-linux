@@ -17,4 +17,4 @@ S7b	step	run	settings_item	关于平板|关于本机|网络与互联网|显示|�
 S8	step	run	about	关于平板|关于本机|网络与互联网|显示|应用	关于平板|关于本机	版本号|型号|Android 版本|关于平板|关于本机	tap	com\.android\.settings	ZUXOS_1\.5\.10\.259_260611_PRC	-	-	-	关于本机：XML 文本含 ZUXOS 指纹串
 S9	step	run	dev_options	关于平板|关于本机|版本号|设置	-	-	open_dev_options	com\.android\.settings	-	-	-	settle=5;crash_scan=1	12-25 开发人员选项崩溃回归：am start + ≥5 s 复查 + crash 增量断言；命中⇒rc=7 STOP
 R1	restore	run	cleanup_readback	-	-	-	cleanup_readback	-	-	-	-	allowed=global/device_provisioned:0->1;secure/user_setup_complete:0->1	设备侧残留清理与读回：window_dump.xml 不存在、/data/local/tmp 无新增、settings 无非预期 delta
-R2	restore	post	post_compare	-	-	-	compare_pre_post	-	-	-	-	uname_re=vk212;uname_re2=g0c176e8fd5eb;qbootctl_re=_b;boot_b_sha_prefix=d7265948;boot_b_sha_suffix=e46b41;misc_head4k_sha_prefix=ad7facb2	post 与 pre 逐项比对（linux17 头 16MiB sha 与 pre 相等）
+R2	restore	post	post_compare	-	-	-	compare_pre_post	-	-	-	-	uname_re=vk189;uname_re2=g0c176e8fd5eb;qbootctl_re=_b;boot_b_sha_prefix=d7265948;boot_b_sha_suffix=e46b41;misc_head4k_sha_prefix=8ac9baa0	post 与 pre 逐项比对（linux17 用 ext4 UUID+分区字节数不变；头 16MiB sha 仅记录：rw root 每 boot 变化）

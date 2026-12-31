@@ -1,0 +1,44 @@
+[lock] acquired（1 pid=1800371）
+2026-12-31T12:59:16Z
+43120dfa-f4ac-4bdd-b471-08ced4ae52a6
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+Active slot: _b
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal silent_boot.mode=nonsilent
+---BOOTLS---
+/boot:
+总计 190852
+-rw-r--r-- 1 root root   153467 12月26日 17:28 elden.dtb
+drwxr-xr-x 2 root root     4096 12月26日 20:15 grub
+-rw-r--r-- 1 root root 65364480 12月26日 17:28 Image
+-rw-r--r-- 1 root root 65298944 12月26日 20:14 Image-vk213-guard
+-rw-r--r-- 1 root root 64595425 12月26日 17:28 initrd.img
+
+/boot/grub:
+总计 4
+-rw-r--r-- 1 root root 1126 12月26日 20:15 grub.cfg
+---SHA---
+411782781119f20d2753f16a63f4f7022c63ec40896ee47133bf6df0b729eddf  /boot/Image
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  /boot/initrd.img
+0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d  /boot/elden.dtb
+06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab  /boot/grub/grub.cfg
+---GRUBCFG---
+set timeout=10
+set default=0
+insmod all_video
+insmod gfxterm
+terminal_output gfxterm
+menuentry "Elden Linux (root LABEL=linux, vk212)" {
+  search --no-floppy --label linux --set=root
+  linux /boot/Image console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M silent_boot.mode=nonsilent elden_bootmenu=grub elden_grub_token=20261226
+  initrd /boot/initrd.img
+  devicetree /boot/elden.dtb
+}
+
+menuentry "Elden Linux vk213 guard (root LABEL=linux, vk213-pstore-guard)" {
+  search --no-floppy --label linux --set=root
+  linux /boot/Image-vk213-guard console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M silent_boot.mode=nonsilent elden_bootmenu=grub-vk213-guard elden_grub_token=20261226
+  initrd /boot/initrd.img
+  devicetree /boot/elden.dtb
+}
+menuentry "Reboot" { reboot }
+menuentry "Power off" { halt }

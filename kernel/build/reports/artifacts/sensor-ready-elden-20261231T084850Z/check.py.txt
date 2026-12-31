@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Run from the repo root, needs this run's private text logs. No device access."""
+import hashlib, json, re
+from pathlib import Path
+assert __debug__
+e = Path(__file__).resolve().parent
+w = Path('device/out') / e.name
+read = lambda name: (w / name).read_text().strip()
+for line in (e / 'private.sha256').read_text().splitlines():
+    digest, name = line.split('  ',1)
+    assert '..' not in Path(name).parts and not Path(name).is_absolute()
+    assert hashlib.sha256((w/name).read_bytes()).hexdigest() == digest, name
+ref=dict(x.split('\t') for x in (e.parent/'daily-elden-20261231T082443Z/D00/round-1/post.tsv').read_text().splitlines())
+assert 'FULL-CHAIN PASS (4/4)' in read('qemu.log')
+assert len((e/'pty.tsv').read_text().splitlines())==9
+entries=[s.split('\t') for s in (e/'events.tsv').read_text().splitlines()]
+assert entries[-1][1:]==['verified','2/2']
+for row in entries:
+    if len(row)==3 and row[1]!='verified':assert row[2]=='0' and (w/(row[1]+'.out')).is_file()
+bids=[]
+for name in ['pre','r1-out','r1-in','r2-out','r2-in','cleanup','post']:
+    uts,bid,slot,cmd,boot,grub,root=read(name+'-identity.out').splitlines()
+    assert uts==ref['UTS'] and slot=='Active slot: _b' and root==ref['ROOT']
+    assert boot.split()[0]==ref['BOOT_SHA'] and grub.split()[0]==ref['GRUB_SHA']
+    assert 'androidboot.slot_suffix=_b' in cmd.split()
+    bids.append(bid)
+assert len(set(bids))==3 and bids[0]==bids[1]==ref['BOOT_ID'] and bids[2]==bids[3] and bids[4]==bids[5]==bids[6]
+print('sample boot_id uptime_s ready_s unit_start_s udev_usec listeners restarts denied failed bt vblank PLL_failed'.replace(' ','\t'))
+seen={}
+for tag,index in [('pre',0),('r1-60',2),('r1-180',2),('r2-60',4),('r2-180',4),('post',6)]:
+    bid,up,system,failed,jobs,other,soc,temp,usb,node,listener,phoc,phosh,osk,bt,*tail=read(tag+'-sample.out').splitlines()
+    up=int(float(up.split()[0])); props=dict(s.split('=',1) for s in tail)
+    assert bid==bids[index] and system=='running' and failed==jobs==other=='0'
+    if '-' in tag:assert up>=int(tag.split('-')[1])
+    assert 35<=int(soc)<=100 and 0<=int(temp)<450 and usb=='1' and node=='660:fastrpc:fastrpc'
+    assert listener==phoc==phosh==osk==bt=='1'
+    assert props['NRestarts']==props['ExecMainStatus']=='0' and props['Result']=='success' and props['ActiveState']=='active' and props['SubState']=='running' and props['User']=='fastrpc'
+    assert props['DropInPaths']==('' if tag in ('pre','post') else '/etc/systemd/system/elden-sensorspd.service.d/20-node-ready.conf')
+    pid=props['MainPID']; assert int(pid)>0 and seen.setdefault(bid,pid)==pid
+    unit=read(tag+'-unit.out'); kernel=read(tag+'-log.out')
+    waited=re.findall(r'sensorspd: ADSP access ready after ([0-9]+)s',unit)
+    started=re.findall(r'\[\s*([\d.]+)\].*Started elden-sensorspd.service',unit)
+    deny=unit.count('Permission denied'); assert deny==int(tag=='pre')
+    assert len(waited)==int(tag!='pre') and len(started)==1+int(tag=='pre')
+    assert not re.search(r'Kernel panic|Oops:|WARNING:|fatal error received|crash detected|PDM.*fail',kernel,re.I)
+    vb=len(re.findall(r'vblank.*(?:timeout|timed out)',kernel,re.I))
+    pll=len(re.findall(r'DSI PLL.*lock failed',kernel,re.I))
+    print(tag,bid,up,waited[0] if waited else '-',started[-1],props['USEC_INITIALIZED'],listener,props['NRestarts'],deny,failed,bt,vb,pll,sep='\t')
+assert read('stage-invoke.out')=='staged' and read('unstage-invoke.out')=='removed'
+assert all(read(tag+'-check-invoke.out')=='verified' for tag in ('r1','r2'))
+assert 'screen_teardown=PASS' in read('blank.out') and set(read('post-panel.out').splitlines())=={'Off','4'}
+assert json.loads(read('status.json'))['free']==1

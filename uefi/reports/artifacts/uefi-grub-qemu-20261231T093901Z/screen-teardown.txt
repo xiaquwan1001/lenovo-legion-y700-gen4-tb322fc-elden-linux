@@ -1,0 +1,1 @@
+screen_teardown=N/A (L2 QEMU: 无 Linux 面板)

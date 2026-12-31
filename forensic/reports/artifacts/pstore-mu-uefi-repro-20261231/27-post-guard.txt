@@ -1,0 +1,25 @@
+[lock] acquired（1 pid=1853061）
+2026-12-31T13:03:44Z
+BOOTID
+948c9f76-51c9-4156-b1e3-7e94abb91abc
+UNAME
+7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff
+CMDLINE
+BOOT_IMAGE=/boot/Image console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M silent_boot.mode=nonsilent elden_bootmenu=grub elden_grub_token=20261226
+DMESG_GREP
+[    0.000000] [      T0] efi: ACPI 2.0=0xd01fe018 SMBIOS=0xd4ac8000 SMBIOS 3.0=0xd4ac6000 MEMATTR=0xd006d018 INITRD=0xce64f998 RNG=0xd006ff18 MEMRESERVE=0xce64f598 
+[    0.000000] [      T0] OF: reserved mem: Reserved memory: failed to reserve memory for node 'ramoops@c2000000': base 0x00000000c2000000, size 4 MiB
+[    0.000000] [      T0] OF: reserved mem: 0x00000000c2000000..0x00000000c23fffff (4096 KiB) nomap non-reusable ramoops@c2000000
+[    0.026956] [      T1] ramoops c2000000.ramoops: ignoring dmesg zone 0xc2000000-0xc20fffff: it overlaps the initrd (0xc1c10000-0xc59aa5e0)
+[    0.026962] [      T1] ramoops c2000000.ramoops: ignoring console zone 0xc2100000-0xc22fffff: it overlaps the initrd (0xc1c10000-0xc59aa5e0)
+[    0.026967] [      T1] ramoops c2000000.ramoops: ignoring pmsg zone 0xc2300000-0xc23fffff: it overlaps the initrd (0xc1c10000-0xc59aa5e0)
+[    0.026972] [      T1] ramoops c2000000.ramoops: every zone overlaps the initrd; ramoops disabled for this boot
+[    0.068597] [     T77] Unpacking initramfs...
+[    0.605372] [     T77] Freeing initrd memory: 63080K
+[    8.244692] [      T1] Run /init as init process
+RAMOOPS_PARAMS
+总计 0
+drwxr-x---  2 root root 0 12月17日 23:53 .
+drwxr-xr-x 12 root root 0 1970年 1月 1日 ..
+UPTIME
+ 21:03:44 up 0 min,  2 users,  load average: 1.01, 0.21, 0.07

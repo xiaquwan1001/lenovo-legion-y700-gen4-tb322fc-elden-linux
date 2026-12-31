@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Recompute the text-only comparison. Argument: private experiment directory."""
+import hashlib
+from pathlib import Path
+import re
+import sys
+
+if not __debug__ or len(sys.argv) != 2:
+    sys.exit('usage: python3 -B check.py.txt PRIVATE_RUN (assertions required)')
+root = Path(sys.argv[1])
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def text(p):
+    return p.read_text().splitlines()
+
+
+assert '== FULL-CHAIN PASS (4/4)' in text(root/'full-chain.log')
+state = text(root/'pre.state')
+assert state[0] == 'ec82888c-bf10-464a-9223-18c0827b38a7'
+assert [l.strip() for l in state[3:]] == ['0', '0', 'Powered: yes']
+assert state[1].startswith('d726594870b5e9cc') and state[2].startswith('06c23a4097f37406')
+base = text(root/'wake-diag/probe-1/dev.sh')
+print('case start_utc stop_utc rc samples corrections atspi_group mae device_log_sha256 atspi_sha256'.replace(' ', '\t'))
+for case in ('.', 'wake-diag', 'wake-repeat', 'control', 'control-repeat'):
+    d = root/case
+    p = d/'probe-1'
+    log = text(d/'run.log')
+    lines = text(p/'device.log')
+    a11y = text(p/'atspi.txt')
+    groups = sum('|gnome-control-center|group|蓝牙|' in line for line in a11y)
+    start, stop = (l for l in log if re.fullmatch('20[0-9:T-]+Z', l))
+    assert text(d/'pre.state') == text(d/'post.state') == state
+    assert {'identity_match=1', 'cc_absent=1', 'screen_teardown=PASS'} <= set(log)
+    rb = (d/'screen/restore/screen-teardown.txt').read_text().split('# screen-teardown')[0]
+    assert {'drm_dpms=Off','bl_power=4'} <= set(rb.splitlines())
+    assert any(l.startswith('atspi_rc=0 ') for l in log)
+    rc = int(log[-1].split('final_rc=')[1])
+    servo = [l for l in lines if l.startswith('servo=t1 ')]
+    corrections = mae = '-'
+    if case == '.':
+        assert rc == 1 and not servo and not groups
+        assert lines[-2:] == ['preflight=fail:locked_or_dim', 'prime_index=0 prime_rc=3']
+    else:
+        neg = case.startswith('control')
+        actual = text(p/'dev.sh')
+        if neg:
+            extra = '\t\t[ -n "$hy" ] || dy=40 # diagnostic control: always go down in gaps'
+            assert actual.count(extra) == 1
+            actual.remove(extra)
+        assert actual == base and rc == int(neg) and groups == 1 - rc
+        assert 'prime_index=0 prime_rc=0' in lines and 'scan=t1 k=6 hovered_y=510' in lines
+        assert 'run=1 dev_rc=' + str(rc) in lines
+        corrections = 40 if neg else 2
+        trajectory = [('770',-40), ('none',40)]*20 + [('770',0)] if neg else [
+            ('770',-40), ('none',-40), ('510',0)]
+        assert servo == [f'servo=t1 step={i} target_y=510 hovered_y={y} move_y={dy}'
+                         for i,(y,dy) in enumerate(trajectory)]
+        assert f'servo_steps=6 target_y=510 hovered_y={trajectory[-1][0]} corrections={corrections}' in lines
+        if neg:
+            assert 'page_switch=fail lock_rc=1 dev_rc=1 prime_rc=0' in text(p/'stderr')
+            assert 'target=fail:wrong_row:want=510 got=770' in lines
+        else:
+            out = text(p/'stdout')
+            assert 'route=pointer row=蓝牙 repeat=1 page_switch=ok' in out
+            mae, = (l.split('=')[1] for l in out if l.startswith('t1 page_mae='))
+            assert float(mae) > 0.003
+    print(case, start, stop, rc, len(servo), corrections, groups, mae,
+          sha(p/'device.log'), sha(p/'atspi.txt'), sep='\t')

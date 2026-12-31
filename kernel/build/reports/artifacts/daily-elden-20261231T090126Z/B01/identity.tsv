@@ -1,0 +1,21 @@
+VK	vk218
+BASE	38d060ca77529cafec597c5858bb937b4a774b27
+HEAD	5cedc06ef711fef3d1fe7f1d0ebad79a466f3273
+TREE	c7a978709b129ef4e8f7a2b17655009c2fc8aa09
+UTS	7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711
+CMDLINE	console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M
+MODULE_COUNT	1522
+IMG	device/out/boot-elden-vk218.img
+IMG_SHA256	434f45be025cd66f8a716f7933c6bac5ea17cc4205fbae5e541017b86936a8fe
+IMAGE	kernel/cache/trees/active/daily-elden-20261231T050528Z-B01/arch/arm64/boot/Image
+IMAGE_SHA256	4934e4ee686f68e5f2fcccef744ef6edff4147090178670e7dc8bef5d39496cf
+DT	kernel/cache/trees/active/daily-elden-20261231T050528Z-B01/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+DT_SHA256	7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f
+RD	device/out/ramdisk-vk181-working.cpio.gz
+RD_SHA256	3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+SLIM	device/out/initramfs-slim.cpio.gz
+SLIM_SHA256	48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+BUNDLE	device/out/daily-elden-20261231T090126Z/B01/stage/modules-7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711.tar.gz
+BUNDLE_SHA256	6b1ef540e5c31a6b4d0623210c5d399fd6817f3d6eb20fec081d52602bdf92dd
+NEG	kernel/cache/trees/active/daily-elden-20261231T050528Z-B01-neg/arch/arm64/boot/Image
+NEG_SHA256	925234cc48489226ca3aef519ea6bc318ad33feaefa98a53ed2e5eb86698f17f

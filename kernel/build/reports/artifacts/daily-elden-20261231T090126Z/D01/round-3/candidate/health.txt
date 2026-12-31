@@ -1,0 +1,24 @@
+hapticd_active=1 hapticd_exe=match restarts=0
+policy0	scmi	0 1 2 3 4 5
+policy6	scmi	6 7
+bt	controller-powered
+runtime_rc	0
+unit=elden-sensorspd
+ActiveState=active
+Result=success
+NRestarts=0
+ExecMainStatus=0
+sensorspd: ADSP access ready after 1s
+unit=elden-vk218-bt.service
+ActiveState=active
+Result=success
+NRestarts=0
+ExecMainStatus=0
+bt-provision: missing public-address; no configured controller
+bt-provision: missing clear; manufacturer address matched; powered
+listener_count	1
+denied	0
+sensor_node	660:fastrpc:fastrpc
+configuration_missing=none
+address_match=1
+ui_fixture=ready

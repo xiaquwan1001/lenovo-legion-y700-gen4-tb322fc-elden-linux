@@ -63,10 +63,12 @@ diffstat（两枚合计）：`3 files changed, 93 insertions(+), 24 deletions(-)
   msg-style-check **GREEN**、checkpatch 0 errors、W=1 rc=0、apply-check/am 2/2 rc=0（见 §3/§4）。
   剩余 watch 项：`0001` 头文件 `extern` CHECK 与 `0002` 的 `LINUX_VERSION_CODE` WARNING 为上游既有/
   沿用写法，按惯例接受。
-- **可选待办（不紧急，未排期）**：`②` 要向上游/高通报告 Mu UEFI 固件 bug（LoadFile2/AllocatePages
-  把 64 MB initrd 分配到 DTB `no-map` 保留区 `ramoops@c2000000` 之上，见 pitfall session 300 与
-  §6 原 v1 证据）。需要恢复 ESP+UEFI 链路并在当前固件版本复现后才够格投递；已登记 taskboard
-  （p3，`t-20261224-db1919`）。
+- **可选待办（2026-12-31 已复现，草稿过 upstream-gate，未外发）**：`②` 向上游/高通报告 Mu UEFI 固件 bug
+  （LoadFile2/AllocatePages 把 64 MB initrd 分配到 DTB `no-map` 保留区 `ramoops@c2000000` 之上，
+  见 pitfall session 300）。2026-12-31 用 p71（`fastboot boot`，active=`_b`，ESP=`vendor_boot_b`）
+  真机复现：initrd `0xc1c10000-0xc59aa5e0` 覆盖 ramoops `0xc2000000-0xc23fffff`，守卫核 dmesg
+  `ignoring … overlaps the initrd`；证据/草稿/gate 见 `uefi/reports/pstore-mu-uefi-initrd-overlap-repro-20261231.md`
+  与 `uefi/drafts/pstore-mu-uefi-initrd-overlap-20261231/`（外发前须用户二次核对 + send-gate）。
 - **原 Mu UEFI/GRUB 路径未复现（未证实）**：当前设备为 stock GPT + Linux `_b`（`boot_a`/`boot_b` 均在，
   `eldenesp` 分区不在，`/sys/firmware/efi` 不存在，`/boot` 空）；v1 那条 `set_active a` → Mu UEFI →
   嵌入菜单 GRUB → `/boot/Image` + 64 MB initrd 的链路在当前设备上已不具备（v1 会触发「固件把 initrd

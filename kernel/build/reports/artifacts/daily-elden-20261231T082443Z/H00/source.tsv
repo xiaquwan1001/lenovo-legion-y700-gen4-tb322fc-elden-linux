@@ -1,0 +1,47 @@
+key	value	sha256
+REPO	kernel/cache/src/mail-schedule-linux	
+BASE	38d060ca77529cafec597c5858bb937b4a774b27	
+PARENT	8e6c3adc3a617e5bc13163945af4cbece30ee0f3	
+BASE_TREE	de837e9bda3a30cf9d191f02313ff98fe48798c6	
+BUILD_SLOT	$HOME/agent-utility/local-scripts/host-budget/build-slot	34f6b0a91e0f0256870bc5cdd7232c25daafee4306e9632efc3183f018c47138
+aarch64-linux-gnu-gcc	aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0	
+aarch64-linux-gnu-ld	GNU ld (GNU Binutils for Ubuntu) 2.46	
+ccache	ccache version 4.12.3	
+git	git version 2.53.0	
+python3	Python 3.14.4	
+dtc	Version: DTC 1.7.2	
+fdtget	Version: DTC 1.7.2	
+qemu-system-aarch64	QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)	
+0001	kernel/dts/patches/replay-20261210-74/0001-elden-0001-13-arch-arm64-DTS-defconfig-compatible-bi.patch	670396aec98488b50aa571b2302ff3c5818739e5d25b1f84c81b65e6cd2def49
+0002	kernel/display/patches/replay-20261210-74/0002-elden-0002-13-drm-msm-DPU-DSI-panel.patch	8be92cc57ec5d7ed11a2d774547ece63600dc349c89d79ca64de1b12b61a164d
+0003	kernel/display/patches/replay-20261210-74/0003-elden-0004-13-iris-1222157-backport-colorspace.patch	328360e11d185fc2cb68645eadf23a4ed3cde4e1b8f7fdb7fd3528c19e5dae4a
+0004	kernel/camera/patches/replay-20261210-74/0004-elden-0005-13-camss-gc08a8-s5kjns-gt9764.patch	3cdf1dcf72b4a252f4882e576626e8d542b07efe12ef0dfe0f0f6f44ce927458
+0005	kernel/display/patches/replay-20261210-74/0005-elden-0006-13-nt36536.patch	38cfd46158beec54d1db07ad3cd953c067d629db5cf9f1e54ec753f5df518eff
+0006	kernel/haptics/patches/replay-20261210-74/0006-elden-0007-13-aw86927.patch	7e811aef81a90b3d95f44b79c344738b381efbd0e94bfb819f95ff3d6942eb9f
+0007	kernel/audio/patches/replay-20261210-74/0007-elden-0008-13-q6apm-qdsp6-aw88461-codec.patch	ff3ec3e6131a30ac5cf016de96f4580da9edcd3415deef5db604b56de34dad4c
+0008	kernel/wifi-bt/patches/replay-20261210-74/0008-elden-0009-13-ath12k-WCN-workaround.patch	4cb04bf49a35d4cf24dec86b758046bacbffbad39826e05e6df6f8209b7323db
+0009	kernel/wifi-bt/patches/replay-20261210-74/0009-elden-0010-13-WCN7861-pwrseq-Bluetooth.patch	b95fe5b628d12d45f927ec6f57318979e37cb3b8d5086d55aacf7b08ac848072
+0010	kernel/usb/patches/replay-20261210-74/0010-elden-0011-13-USB-dwc3-roles-typec.patch	e0f88ce74e4b4ab626cad7ec029d5a33af409a7fcaeae53f723061896c9e048f
+0011	kernel/audio/patches/replay-20261210-74/0011-elden-0012-13-PMIC-PHY-PCIe.patch	ecbeb478bf35d4d636f3fd2b7318fd476c160b4b9300b5d336d1dc988ebfd2a0
+0012	kernel/thermal/patches/replay-20261210-74/0012-elden-0013-13-coresight-iommu-flash-led-PSCI.patch	198855482ad00f8cb8c26f55d1b478a99269b0e08be965b47a45c5749584588d
+0013	kernel/display/patches/replay-20261210-74/0013-elden-0014-7.4-a830-chip-id-0x44050000-leds-qcom-fla.patch	822d949d49da12d68e7014bf6a4b5d7a684eff09757d96981d79fc9103ba84ec
+0014	kernel/display/patches/replay-20261210-74/0014-elden-0015-sm8750.dtsi-7.4-gpu-gpucc-gxclkctl-adreno.patch	51dfbfc801bf329d03526c3ab9f249371c752dc11feaf6dd40dd2a88a1f018a4
+0015	kernel/camera/patches/replay-20261210-74/0015-elden-0016-camss-7.4-v4l2_subdev-pad-ops-set_fmt-get.patch	0af80cc2bb3fdbb4c101c69eff5b8d1e8f941fc22b7b2e661ad16633b71f2616
+0016	kernel/build/patches/replay-20261210-74/0016-elden-0016-pad-ops-init_state-NULL-ci.patch	1381a39d735a160aea0b3fa600abaeaa4e45895d3f2130a1a5d6e0f75003ebcb
+0019	kernel/dts/patches/local/dts-audit-20261222/0001-elden-0019-dts-bindings-close-hardware-DT-gaps-and-a.patch	741355911cdafc124ecaa39676960d937174ca6edc940e41d4052bdf02bdc41a
+0019.1	kernel/dts/patches/local/dts-audit-20261222/0002-elden-0019.1-dts-bindings-restore-AW88461-sync-flag.patch	1f87121463dd9cfbe1b4fb77cad6dc2890a468474ab3c901142211acfc5118c4
+CHECK	kernel/build/scripts/check-elden-daily-image.py	1cf9ff140a7b1a0dc76f891278ad1ea879efc6bbc43410de70650da317cf07ae
+CONFIG	kernel/build/patches/config-pstore-blk-20261214	0bb07a1d2ddfa0d1f27ac74e4b62de63b6675b12d193cd82a68daf376516aed6
+LEDGER	kernel/build/versions/kernel-local-ledger.tsv	74f371140f855537db41debac7f8a30f8a9498c06f800e3f737ad8b7d1035770
+NO_MAP	kernel/dts/patches/local/adsp-heap-nomap-20261216/0001-arm64-dts-qcom-sm8750-make-the-ADSP-remote-heap-no-map.patch	b328d42108ef78c6278e22808107b9bb8bcc8ce071e40e54b1b35fbeafc3be90
+PLAN	kernel/build/drafts/vk214-daily-acceptance.md	4413938e3f44277df956bab0dbfe6641bcbe588e4a42a1346bc41ed93b6242d9
+PON	kernel/build/patches/local/pon-reason-export-20261214/0001-Input-pm8941-pwrkey-export-the-PON-reset-reason-elde.patch	cb53c4fa0cef105a66e1efd5b443a31b0066f236201051811b1fad8a3281fa4f
+PSTORE_BLK	kernel/build/patches/local/pstore-blk-panic-write-20261214/0001-fs-pstore-blk-best-effort-panic_write-panic.patch	1e29bfc13aef41734989bdc96cb134c2d329ff2f779217be80ac841f75e41120
+RD	device/out/ramdisk-vk181-working.cpio.gz	3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+REPLAY	kernel/build/reports/artifacts/vk214-daily-gap-20261230/replay.tsv	7f17f6ccd53b03dfec2b1da822c54de9a28273ba09d1f7dc48c24ff66d1dda6a
+SLIM	device/out/initramfs-slim.cpio.gz	48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+V3	kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch	22b182c1191aa832d9721d24c35ed76ae5ed97debdd51d597c4508adb97b02a9
+VK213	device/out/boot-elden-vk213.img	9c566a375c91b7e8624b1ffd0ebb92a896361d53afe88a05e4ba0983654769a3
+VK214	device/out/boot-elden-vk214.img	76168b18d39b34eae3a8bfcbf255c971ecbe0059c0665b43fba410d1a6e4cf70
+CTL	kernel/display/patches/20261231-sm8750-dsi-shared-ctl.patch	26e16f5b1e0856d09186666f6a608e3f0f74a35ba3a84a66f62b92eb3c7b4ce8
+PERI	kernel/wifi-bt/patches/candidate-wcn7861-peri-timeout-diag.patch	935bc2aaf465423dfd2491d5acbfc4804f2c58e81bec52d532ce25689f102d75

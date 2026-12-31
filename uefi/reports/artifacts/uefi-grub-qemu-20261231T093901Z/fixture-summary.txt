@@ -1,0 +1,12 @@
+# uefi-grub-menu fixture summary（t-20261226-890034，2026-12-31）
+layer=L2(QEMU 机检 PASS)+L3(真机 HIL 抽检标签)
+utc=2026-12-31T09:40:58Z
+artifacts=uefi/reports/artifacts/uefi-grub-qemu-20261231T093901Z
+qemu_fixture=result=PASS (Q-1..Q-6 全 PASS；见同目录 summary.txt)
+image=device/out/gtk4-row-vk218-20261231T061644Z/Image sha256=411782781119f20d2753f16a63f4f7022c63ec40896ee47133bf6df0b729eddf
+initrd=device/out/initramfs-slim.cpio.gz sha256=48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+host_selftests=selftest-uefi-scripts pass=35/0; hil-grub-menu --selftest-ocr PASS; hil-grub-menu --dry-run rc=0(device_commands=0); fixture-run --selftest 32/32; assert_lib --selftest 44/44
+device_readonly_baseline=baseline-readback.txt (读回，未写设备)
+hil=HIL 未执行/未上机（无 HIL_PRESS_CMD/HIL_CAPTURE_CMD 硬件；真机写面未获用户逐步批准）
+device_writes=0 (未写分区/GPT/槽/BCB/未重启；恢复读回=基线即现状，无待恢复写面)
+result=PASS(机检)

@@ -1,6 +1,6 @@
 # pstore/ram: skip zones overlapping initrd — v2（struct range）
 
-状态（2026-12-29）：**未发送**。12-27 已批准的 3 件和 `SEND.conf` 指纹未变，排期 **2026-12-30 UTC**。独立基线预检和模拟投递见[排期记录](../../../upstream/reports/mail-schedule-recovery-20261229.md)。下方 12-27 机械读数是批准前的历史快照。
+状态（2026-12-31 核账）：**已发送**。`mail-schedule.timer` 于 **2026-12-30T01:07:02Z** 投出 3 封，SMTP 回执均 `Result: 250`，Message-ID `<20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>`；实发账已回填 `kernel/upstream/versions/send-log.tsv`，原始日志 `device/reports/artifacts/send-gate/logs/pstore-ram-initrd-overlap-v2-20261226-sent-20261230T010704Z.txt`。12-27 批准指纹与 `SEND.conf` 未变。独立基线预检和模拟投递见[排期记录](../../../upstream/reports/mail-schedule-recovery-20261229.md)。下方 12-27 机械读数是批准前的历史快照。
 
 ## 交付物
 

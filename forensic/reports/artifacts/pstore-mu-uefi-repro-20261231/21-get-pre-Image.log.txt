@@ -1,0 +1,2 @@
+[lock] acquired（1 pid=1819190）
+get: forensic/reports/artifacts/pstore-mu-uefi-repro-20261231/20-pre-Image sha=411782781119f20d2753f16a63f4f7022c63ec40896ee47133bf6df0b729eddf size=65364480

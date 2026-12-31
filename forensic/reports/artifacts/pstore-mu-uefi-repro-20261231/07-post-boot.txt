@@ -1,0 +1,23 @@
+[lock] acquired（1 pid=1805140）
+2026-12-31T12:59:20Z
+BOOTID
+4b3ae868-114b-4f02-8684-4cfc3b336a49
+UNAME
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+CMDLINE
+console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=HA2EXB0E androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_elden_nt36523_csot_3k_dsc_vid: hqsysfs.pcba_stage=SOVP hqsysfs.pcba_config=PRC ufsffu.boot_mode=normal silent_boot.mode=nonsilent
+INITRD_START
+ 00 00 00 00 b4 26 40 00
+INITRD_END
+ 00 00 00 00 b7 ff e5 e1
+RAMOOPS_STATUS
+ 64 69 73 61 62 6c 65 64 00
+RAMOOPS_REG
+ 00 00 00 00 c2 00 00 00 00 00 00 00 00 40 00 00
+DMESG_GREP
+[    0.068324] [     T76] Unpacking initramfs...
+[    0.589794] [     T76] Freeing initrd memory: 63080K
+[    7.732982] [      T1] Run /init as init process
+RAMOOPS_PARAMS
+4096
+

@@ -4,7 +4,7 @@
 > 这里只用于按编号追溯结论证据与长因果链。
 > 行为/授权标准见 `AGENTS.md`。
 > **同一坑多个说法时**按「实测证据优先、日期次之」处理：新证据胜，旧的标 `作废（YYYY-MM-DD）` 或删，不并列两说。
-> 最后更新：现查 `git log -1 --format=%ad --date=short -- PITFALLS/`（勿写死日期）。**条目编号范围不写死**（写死必漂）：现查 `scripts/check-doctor.sh §8` 的正文编号对账。
+> 在仓根用 `git log -1 -- '*/pitfalls/*.md'` 查最近更新，`git log --follow -- <正文路径>` 追溯单篇。首次检索前运行 `device/scripts/pitfall migrate` 从 Markdown 建库；用 `device/scripts/pitfall check` 核对正文、编号与索引。
 > 条目唯一性 = 每个 `#NNN` 在 `sessions/*.md` 里**只被定义一次**；新增条目取当前最大号 +1。
 >
 > **2026-11-12 去重审计**（`archive/20261219-reports-old/pitfalls-dedup-audit-20261112.md` + `archive/20261219-reports-old/script-cleanup-audit-20261112.md` + `archive/20261219-reports-old/doc-dedup-audit-20261112.md`）：13 组重复已指针化、9 条被推翻条目已加 superseded 标记、`#53/#192/#282–#285` 撞号已让位；**28 个 `#NNN` 的正文只在专题报告**——该欠账 2026-11-20 实测清零：全库 226 条索引、sessions 正文 226/226（机器清单与逐条处置见 `archive/20261219-reports-old/pitfalls-body-backfill-20261120.md`）；原「只在专题报告」条目已在对应主题 sessions 文件补「结论+判据+指针」小节，报告原文仍是细节真源。

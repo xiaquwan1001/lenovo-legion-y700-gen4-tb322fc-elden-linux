@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""From repo root. Re-check a frozen vk218 build without changing its index or launching hardware."""
+import csv, hashlib, os, re, subprocess as sp, tempfile
+from pathlib import Path as P
+assert __debug__
+A=P(os.environ['A']); O=P(os.environ['O']); t=P('kernel/cache/trees/active/daily-elden-20261231T050528Z-B01')
+ref=A.parent/'daily-elden-20261231T082443Z'; original=A.parent/'daily-elden-20261231T050528Z'
+first=A.parent/'daily-elden-20261230T044140Z'
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def table(p): return list(csv.DictReader([s for s in p.read_text().splitlines() if not s.startswith('#')],delimiter='\t'))
+def run(*a,env=None): return sp.check_output(a,text=True,env=env).strip()
+assert sha(A/'H00/source.tsv')=='08f2702b465755647a7c9220241e3bf3183ce7dc0bda33cf923dc12da2e8de31'
+source=table(A/'H00/source.tsv'); m={x['key']:x['value'] for x in source}
+for x in source:
+    if x['sha256']: assert sha(P(os.path.expandvars(x['value'])))==x['sha256'],x['key']
+    elif x['key'] not in ('REPO','BASE','BASE_TREE','PARENT'):assert run(x['key'],'--version').splitlines()[0]==x['value']
+assert sum(bool(x['sha256']) for x in source)==34
+assert run('git','-C',t,'rev-parse','HEAD^')==m['BASE'] and run('git','-C',t,'rev-parse','HEAD^^')==m['PARENT']
+assert run('git','-C',t,'rev-parse','HEAD^'+'^{tree}')==m['BASE_TREE']
+assert run('git','-C',t,'diff','--name-only','HEAD^^','HEAD^').splitlines()==['fs/pstore/ram.c','include/linux/initrd.h','init/initramfs.c']
+for line in (original/'recheck.txt').read_text().splitlines():
+    if line.startswith(('device/out/','kernel/')):
+        path,h=line.split();assert sha(P(path))==h,path
+for suffix in ('B01.log','B01-neg.log'):
+    assert not re.search(r'warning:|error:|Warning [(]|警告：|错误：',(P('device/out')/original.name/suffix).read_text(),re.I)
+config=(t/'.config').read_text();assert config==(first/'H08/merged.cfg').read_text().replace('-vk189-suspend','-vk218-suspend')
+assert config==(A/'B01/final.config.txt').read_text()==(P(str(t)+'-neg')/'.config').read_text()
+series=table(A/'B01/series.tsv');assert len(series)==28 and sha(A/'B01/series.tsv')==sha(original/'B01/series.tsv')
+with tempfile.TemporaryDirectory(dir=O) as temp:
+    def git(*args):return run('git','-C',t,*args,env=dict(os.environ,GIT_INDEX_FILE=temp+'/index'))
+    git('read-tree',m['BASE']);git('apply','--cached','-R',P(m['V3']).resolve());assert not git('diff','--cached','--name-only',m['PARENT'])
+    git('read-tree',m['BASE'])
+    for i,x in enumerate(series,1):
+        p=P(x['path']); assert int(x['order'])==i and sha(p)==x['sha256']
+        git('apply','--cached',p.resolve());tree=git('write-tree');assert tree==x['tree_after']; print(i,x['card'],tree)
+    assert not git('diff','--cached','--name-only','HEAD')
+owners=table(first/'H00/owners.tsv');assert len(owners)==len(set(r['path'] for r in owners))==156 and sum(r['check']=='review' for r in owners)==30
+checks=table(ref/'recheck.tsv');assert len(checks)==8 and sum(int(x['config']) for x in checks)==197
+for x in checks:
+    key=x['card']; e=first/key; wanted={r['path'] for r in owners if r['owner']==key}
+    assert len(wanted)==int(x['owners']) and len([r for r in series if r['card']==key])==int(x['patches'])
+    assert sha(e/'decisions.tsv')==x['decisions_sha256'] and sha(t/x['object'])==x['object_sha256']
+    if key!='H08':assert not wanted-set(y['path'] for y in table(e/'decisions.tsv'))
+    fragment=next(p for p in [e/'config.cfg',e/'config.fragment.txt'] if p.is_file())
+    need=[l for l in fragment.read_text().splitlines() if l.startswith(('CONFIG_','# CONFIG_'))]
+    assert len(need)==int(x['config']) and not set(need)-set(config.splitlines())
+(A/'recheck.tsv').write_bytes((ref/'recheck.tsv').read_bytes())
+print('sources=34 owners=156 review=30 patches=28 cards=8 configs=197')

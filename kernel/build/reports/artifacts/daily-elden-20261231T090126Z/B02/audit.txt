@@ -1,0 +1,11 @@
+identity f01a0b305423e62f620517207e2313d0470580693122ef613c41953cecb96c51
+vk217 control: identical CMDLINE DT SLIM RD; only hci_qca.c modified
+O_DIRECT=9/9 cmdline+payload+config matched config=186/186 ABI=27/27 DT=152/152
+vk213 gaps 0 9c566a375c91b7e8624b1ffd0ebb92a896361d53afe88a05e4ba0983654769a3
+vk214 gaps 9 76168b18d39b34eae3a8bfcbf255c971ecbe0059c0665b43fba410d1a6e4cf70
+vk215 gaps 1 c0ed1c0d35cfe6d961f9093ca79bb1aefe2cc565b996365bdbbc28464c2bc8ed
+vk218 gaps 0 434f45be025cd66f8a716f7933c6bac5ea17cc4205fbae5e541017b86936a8fe
+chip 1bbcb630124d602012f084028f8a0c80878d87cca40c6fb5812ffc486ce39e94 FAIL: Image: no u32 for DT chip ID 0x44050000
+zap 86171187973c74a7d36c561166465533b61413d21efb6d5da555e3fb274e7712 FAIL: DTB: missing GPU zap-shader firmware-name
+touch 0ea2c7cb9356591237c1ba53ecdc9236770e02d57b9cb43fee559cdd86b7bf17 FAIL: DTB: no enabled novatek,nt36536-ts
+modules 1522 name/vermagic/tree bytes match; edges 1033 missing=0 cycles=0 required=10/10

@@ -1,0 +1,46 @@
+== assert_lib --selftest（合成证据，纯离线，不碰设备）==
+PASS  screen_bbox 变化区域命中                         verdict=PASS
+PASS  screen_bbox 阴性零效应                          tag=neg
+PASS  screen_bbox 阈值未达必红                         verdict=FAIL
+PASS  screen_bbox 缺帧 BLOCKED                     error=source_missing
+PASS  screen_px 命中                               verdict=PASS
+PASS  screen_px 未命中必红                            verdict=FAIL
+PASS  a11y JSON grep 命中                          verdict=PASS
+PASS  a11y JSON 未命中必红                            verdict=FAIL
+PASS  a11y JSON path 命中                          verdict=PASS
+PASS  a11y 缺证据 BLOCKED                           error=source_missing
+PASS  prop 别名 wlr-randr.transform                verdict=PASS
+PASS  prop 不等必红                                  verdict=FAIL
+PASS  prop 缺 key BLOCKED                         error=key_missing
+PASS  transform eq 命中                            verdict=PASS
+PASS  transform 不符必红                             verdict=FAIL
+PASS  transform outputs contains/count           verdict=PASS
+PASS  no_log 命中告警必红                              hit=Dec 26 phoc[1]: CRITICAL assertion failed
+PASS  no_log 干净窗口 PASS                           verdict=PASS
+PASS  no_log 源缺失 SKIP                            verdict=SKIP
+PASS  no_log 缺证据文件 SKIP                          verdict=SKIP
+PASS  exit_restore 基线一致                          baseline=baseline-readback.txt verdict=PASS
+PASS  exit_restore 不一致必红(RESTORE_FAIL)           diff=transform:270->90
+PASS  exit_restore 缺恢复读回 BLOCKED                 error=restore_missing
+PASS  display_off dpms=Off PASS                  verdict=PASS
+PASS  display_off bl_power=4 PASS                verdict=PASS
+PASS  display_off 屏亮必红（fb_blank=4 不得单独判屏灭）       verdict=FAIL
+PASS  display_off 无 dpms/bl 时 fb_blank=4 兜底 PASS verdict=PASS
+PASS  display_off 兜底也不成立必红                       verdict=FAIL
+PASS  display_off suspend 增量 PASS                verdict=PASS
+PASS  display_off suspend 无增量必红                  verdict=FAIL
+PASS  display_off 缺证据 BLOCKED                    error=source_missing
+PASS  process count 命中                           verdict=PASS
+PASS  process 不存在必红                              verdict=FAIL
+PASS  qmp_serial 令牌全中                            token_ok=efi:_EFI_v
+PASS  qmp_serial 缺令牌必红                           token_missing=Run_/init
+PASS  qmp_serial 缺串口 BLOCKED                     error=source_missing
+PASS  uia 文本+rid 命中                              verdict=PASS
+PASS  uia 未命中必红                                  verdict=FAIL
+PASS  screen_has_text 无 OCR ⇒ SKIP               verdict=SKIP
+PASS  screen_has_text text-file 命中               verdict=PASS
+PASS  audio_metrics 纯音 1kHz PASS                 rms_dbfs=-9.0 band_frac=1.0
+PASS  audio_metrics 静音不达 rms 必红                  verdict=FAIL
+PASS  audio_metrics 静音阴性对照 PASS                  verdict=PASS
+PASS  audio_metrics 缺文件 BLOCKED                  error=source_missing
+== assert_lib selftest 44/44 PASS ==

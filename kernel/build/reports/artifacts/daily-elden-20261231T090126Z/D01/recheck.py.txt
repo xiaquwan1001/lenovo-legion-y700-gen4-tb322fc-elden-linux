@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Recompute D01 from H09's private raw files. No device I/O, no acceptance."""
+import csv
+from datetime import datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+import tarfile
+
+E = Path(__file__).resolve().parent
+A = E.parent
+root = A.parents[4]
+W = root / 'device/out' / A.name / E.name
+
+
+def read(path):
+    return path.read_text(errors='replace').splitlines()
+
+
+def sha(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def kv(path):
+    pairs = [line.split('\t', 1) for line in read(path)]
+    assert len(pairs) == len(dict(pairs))
+    return dict(pairs)
+
+
+def tsv(name, header, data):
+    text = ''.join('\t'.join(map(str, row)) + '\n' for row in [header.split(), *data])
+    if sys.argv[1:] == ['--write']:
+        (E / name).write_text(text)
+    else:
+        assert (E / name).read_text() == text, name
+
+
+def hashes(folder, manifest, names):
+    paths = []
+    for line in read(manifest):
+        digest, rel = line.split('  ', 1)
+        assert rel in names and sha(folder / rel) == digest
+        paths.append(rel)
+    assert sorted(paths) == sorted(names)
+
+
+def ui_check(w, e, logdir):
+    # Text-only. Check the two independent signals, not just the wrapper rc.
+    log = logdir / 'ui-row.log'
+    output = log.read_text()
+    extra, = (w / 'regression-extra').glob('*/device.log')
+    assert f'out={extra.parent} lock_rc=0 dev_rc=0 prime_rc=0 verdict=ok' in output
+    assert 'route=pointer row=蓝牙 repeat=1 page_switch=ok' in output
+    mae, = re.findall(r'^t1 page_mae=([0-9.]+)$', output, re.M)
+    assert 0.003 < float(mae) <= 1
+    dev = extra.read_text()
+    assert {'prime_index=0 prime_rc=0', 'run=1 dev_rc=0'} <= set(dev.splitlines())
+    stops = re.findall(r'^scan_stop=idx=(\d+) k=(\d+)$', dev, re.M)
+    servo = re.findall(r'^servo_steps=(\d+) target_y=(\d+) hovered_y=(\d+) corrections=(\d+)$', dev, re.M)
+    assert [i for i, _ in stops] == ['0', '2'] and len(servo) == 2
+    for (idx, k), (steps, target, hover, corrections) in zip(stops, servo):
+        assert k == steps and abs(int(target) - int(hover)) <= 80 and int(corrections) <= 40
+        print(f'idx={idx} k={k} target={target} hover={hover} corrections={corrections}')
+    atspi = w / 'candidate/atspi.txt'
+    assert sum('|gnome-control-center|group|蓝牙|' in s for s in read(atspi)) == 1
+    assert kv(e / 'candidate/page.tsv') == {'bluetooth_groups': '1'}
+    hashes(w, e / 'ui-private.sha256', [str(p.relative_to(w)) for p in
+           (log, extra, extra.with_suffix('.err'), atspi)])
+    print(f'page_mae={mae} bluetooth_groups=1')
+
+
+if not __debug__ or sys.argv[1:] not in ([], ['--write']):
+    sys.exit('usage: python3 -B recheck.py.txt [--write] (assertions required)')
+hashes(W, E / 'private.sha256', ['launch.log', 'stdout', 'stderr', 'lease-after.json', 'inputs.sha256',
+        *(f'round-{n}/candidate/{s}' for n in (1, 2, 3) for s in ('trace-unit', 'late-faults.txt'))])
+lease = json.loads((W / 'lease-after.json').read_text())
+assert lease['free'] == 1 and lease['leased'] == 0 and not lease['leases'] and not lease['queue']
+assert 'rc=0' in read(W / 'launch.log')
+identity = kv(A / 'B01/identity.tsv')
+base = kv(A / 'D00/window-baseline.tsv')
+assert identity['UTS'].endswith('g5cedc06ef711') and base['UTS'].endswith('g0c176e8fd5eb')
+assert base['SLOT'] == 'b' and base['FAILED'] == '-'
+assert sha(A / 'D00/window-baseline.tsv') == 'f134ed9e6d16b30843758b29beab90e43db4f3663edfb56b9482aea5badebbe9'
+for key in ('IMG', 'BUNDLE', 'DT'):
+    assert sha(root / identity[key]) == identity[key + '_SHA256']
+expected = {}
+mod_size = 0
+with tarfile.open(root / identity['BUNDLE']) as tar:
+    for obj in tar:
+        name = obj.name.removeprefix('./')
+        assert name.endswith('.ko') and name not in expected and obj.isfile()
+        data = tar.extractfile(obj).read()
+        mod_size += len(data)
+        vm, = re.findall(rb'\x00vermagic=([^\x00]+)\x00', data)
+        assert vm.decode().split()[0] == identity['UTS']
+        expected[name] = (sha256(data).hexdigest(), vm.decode().strip())
+assert sorted(expected) == sorted(k.removeprefix('./') for k in read(A / 'B02/modules.txt'))
+assert len(expected) == int(identity['MODULE_COUNT']) == 1522
+
+display = A.parent / 'daily-elden-20261230T044140Z/H01/display.tsv'
+assert sha(display) == '553cb0f879663897ec8bc386a01056e60dd7cef9b69485a46f9e7dcfe75334ef'
+display_faults = [re.compile(row['log_regex']) for row in csv.DictReader(read(display), delimiter='\t')]
+assert len(display_faults) == 10
+trace = list(csv.DictReader(read(E / 'trace.tsv'), delimiter='\t'))
+assert len(trace) == 3
+mods, rounds, services, logs = [], [], [], []
+last = kv(A / 'D00/round-1/post.tsv')['BOOT_ID']
+seen = {last, base['BOOT_ID']}
+recorded = sorted(path.name for path in E.glob('round-*'))
+assert recorded == ['round-1', 'round-2', 'round-3'] == sorted(path.name for path in W.glob('round-*'))
+for n in range(1, 4):
+    e, w = E / f'round-{n}', W / f'round-{n}'
+    events = [s.split('\t') for s in read(e / 'events.tsv')]
+    assert events[-1][1:] == ['exit', '0', 'restore', '0', 'last-mode', 'production']
+    assert not any('error' in row[1] for row in events)
+    assert [row[2:] for row in events if row[1] == 'stage-dir'] == ([['present']] if n == 1 else [])
+    ends, starts = {}, {}
+    for time, event, *args in events:
+        if event == 'start':
+            assert len(starts) == len(ends) and args[0].startswith(f'{len(starts)+1:03}-')
+            starts[args[0]] = datetime.fromisoformat(time)
+        elif event == 'end':
+            key, rc, out, err = args
+            assert key not in ends and (rc == '0' or (key[4:] == 'return-id' and rc == '255'))
+            assert sha(w / (key+'.out')) == out and sha(w / (key+'.err')) == err
+            ends[key] = (rc, (datetime.fromisoformat(time) - starts[key]).total_seconds())
+    assert list(starts) == list(ends)
+    for suffix in ('out', 'err'):
+        assert sorted(ends) == sorted(p.stem for p in w.glob('???-*.' + suffix))
+
+    def step(tag):
+        items = [(k, *v) for k, v in ends.items() if k[4:] == tag]
+        assert len(items) <= 1
+        return items[0] if items else ('-', '-', '-')
+
+    def captures(tag):
+        return [w / (k + '.out') for k in ends if k[4:] == tag]
+
+    def output(tag):
+        path, = captures(tag)
+        return read(path)
+
+    assert step('deploy')[0] == '-'
+    if n == 1:
+        state, free1, free2 = output('space')
+        assert state == 'present' and min(int(free1), int(free2))*1024 > 2*mod_size + 64*1024**2
+    key, rc, _ = step('modules')
+    assert rc == '0'
+    raw = w / (key + '.out')
+    rows, deps = raw.read_text().split('---DEP---\n')
+    actual = {}
+    for line in rows.splitlines():
+        path, digest, vm = line.split('\t')
+        assert path not in actual
+        actual[path] = (digest, vm.strip())
+    deps = [s.split(':', 1) for s in deps.splitlines()]
+    assert sorted(path for path, _ in deps) == sorted(expected) and actual == expected
+    assert all(set(links.split()) <= expected.keys() for _, links in deps)
+    mods.append([n, len(captures('deploy')), len(actual), len(deps), sum(len(x.split()) for _, x in deps), sha(raw)])
+    assert read(e/'baseline/trace-stage.txt') == ['staged'] and read(e/'baseline/trace-drop.txt') == ['removed']
+    c, private = e / 'candidate', w / 'candidate'
+    hashes(private, c / 'private.sha256', ['read.sh', 'cmdline.txt', 'dmesg.txt', 'failed-deferred.txt'])
+    late = private / 'before-return.txt'
+    assert read(c / 'before-return.sha256') == [sha(late)] and read(private / 'late-faults.txt') == []
+    # The first and last 'failed' captures belong to production, not the two samples.
+    sampled = captures('sample')
+    assert len(sampled) == 2 and len(captures('failed')) == 4
+    for idx, at in enumerate((60, 180)):
+        snap = kv(e / f'sample-{at}.tsv')
+        i = int(sampled[idx].name[:3])
+        assert [k[4:] for k in list(ends)[i:i+4]] == ['dmesg', 'failed', 'services', 'deferred']
+        svc = read(captures('services')[idx])
+        assert len(svc) == int(snap['services'])
+        assert not read(captures('failed')[idx+1]) and snap['failed'] == '0'
+        assert len(read(captures('deferred')[idx])) == int(snap['deferred'])
+        assert kv(sampled[idx]) == {k: v for k, v in snap.items()
+                                    if k not in ('services', 'deferred', 'failed', 'init', 'faults')}
+        watch = {'elden-dpu-trace.service', 'elden-vk218-bt.service', 'elden-sensorspd.service',
+                 'bluetooth.service', 'elden-hapticd.service'}
+        for line in svc:
+            cells = line.split()
+            if cells[0] in watch:
+                services.append([n, at, *cells[:4]])
+                watch.remove(cells[0])
+        assert not watch
+    snapshots = [*captures('dmesg'), private / 'dmesg.txt', late]
+    assert len(snapshots) == 4
+    previous = []
+    for at, path in zip((60, 180, 'inventory', 'before-return'), snapshots):
+        text = read(path)
+        assert text[:len(previous)] == previous, 'kernel log truncated'
+        previous = text
+        logs.append([n, at, 'display_h01', sum(any(p.search(s) for p in display_faults) for s in text)])
+        for name, pattern in {
+            'init': 'Run /init as init process',
+            'panic_oops_warning': r'Kernel panic|Oops[: ]|WARNING:|\bBUG: ',
+            'vblank_timeout': r'vblank.*(?:timeout|timed out)',
+            'commit_error': r'wait for commit done returned -\d+',
+            'clock_panel': r'DSI PLL.*failed|pixel clk.*(?:fail|error|-[1-9])|vblank.*(?:timeout|timed out)|clk.*(?:failed to|timeout)',
+            'smmu': r'(?:smmu|iommu).*(?:\bfault|translation error)',
+            'firmware': r'(?:firmware|remoteproc|[acm]dsp|gmu|ath12k).*(?:crash|fatal|timed out|timeout)',
+            'opp_cpufreq': r'Failed to add OPP\[|cpufreq.*(?:failed to get clk|registering cpufreq failed)',
+            'module': 'Unknown symbol|disagrees about version|version magic .*should be|module verification failed|invalid module format|failed to (?:load|insert) module',
+            'unpack_gpu': r'unpack(?:ing)? (?:error|failed)|Unknown GPU revision',
+            'peri_timeout': 'Bluetooth: hci0: Peripheral timeout:',
+            'peri_failed': 'Bluetooth: hci0: Peripheral setup failed:',
+            'qca_retry': 'Bluetooth: hci0: Retry BT power ON:',
+            'qca_frame': 'Bluetooth: hci0: Frame reassembly failed',
+            'qca_setup_complete': 'QCA setup on UART is completed',
+            'wifi7_mhi_start': 'ath12k_wifi7_pci .*failed to start mhi: -110',
+            'wifi7_bind_ok': 'ath12k-retry: bind write ok',
+            'wifi_associated': 'wlan0: associated',
+            'apm_timeout': 'qcom-apm .*CMD timeout',
+            'regulatory_db': 'cfg80211: failed to load regulatory.db',
+            'dsi_device_link': 'msm_dsi .*Failed to create device link',
+            'dsi0_bound': r'bound ae94000\.dsi ',
+            'dsi1_bound': r'bound ae96000\.dsi ',
+            'fb_reserved': r'reserved boot framebuffer IOVA 0xfc800000\+0x2b00000',
+        }.items():
+            hits = sum(bool(re.search(pattern, line, re.I)) for line in text)
+            logs.append([n, at, name, hits])
+    pre = kv(e / 'pre.tsv')
+    assert pre['BOOT_ID'] == last
+    ids = {r[3] for r in events if r[1] == 'candidate' and r[2] == identity['UTS']}
+    assert len(ids) == 1 and seen.isdisjoint(ids)
+    seen |= ids
+    bid, = ids
+    samples = []
+    for seconds in (60, 180):
+        p = e / f'sample-{seconds}.tsv'
+        snap = kv(p)
+        assert snap['BOOT_ID'] == bid and int(snap['UPTIME']) >= seconds
+        samples.extend(snap[k] for k in ['UPTIME','init','failed','faults'])
+    post = kv(e / 'post.tsv')
+    last = post['BOOT_ID']
+    assert last not in seen and read(captures('return-id')[-1]) == [last]
+    seen.add(last)
+    for idx, state in enumerate((pre, post)):
+        assert all(state[k] == base[k] for k in ('SLOT', 'ROOT', 'UTS', 'BOOT_SHA', 'GRUB_SHA'))
+        assert not read(captures('failed')[0 if not idx else -1])
+        assert state == {**kv(captures('state')[idx]), **kv(captures('power')[idx]), 'SLOT':'b', 'FAILED':'-'}
+    for tag in ('pre', 'module', 'handoff', 'candidate', 'before-probe', 'guard', 'after-clean', 'post'):
+        who = '\n'.join(output(tag + '-who'))
+        assert re.findall(r'^\s*active槽\s*:\s*(\S+)', who, re.M) == ['_b']
+        assert re.search(r'^\s*状态\s*:\s*在线（Linux）', who, re.M)
+        uts, boot, cmd = output(tag + '-identity')
+        serial, = [s.split('=', 1)[1] for s in cmd.split() if s.startswith('androidboot.serialno=')]
+        assert read(W.parent / 'D00/target.sha256') == [sha256(serial.encode()).hexdigest()]
+        for token in ('androidboot.slot_suffix=_b', 'elden_root=LABEL=linux'):
+            assert [x for x in cmd.split() if x.startswith(token.split('=')[0]+'=')] == [token]
+        if tag in ('pre', 'module', 'handoff', 'post'):
+            assert uts == base['UTS'] and boot == (last if tag == 'post' else pre['BOOT_ID'])
+        else:
+            assert uts == identity['UTS'] and boot == bid and read(private / 'cmdline.txt') == [cmd]
+            declared = identity['CMDLINE'].split()
+            assert cmd.split()[:len(declared)] == declared and cmd.split().count('crashkernel=640M') == 1
+    assert output('dt') == ['lenovo,elden', 'qcom,adreno-44050001', 'qcom/sm8750/gen80000_zap.mbn',
+                            'disabled', 'disabled', '00000000c20000000000000000400000']
+    checks = []
+    for test in ('quick', 'ui'):
+        p = e / (test + '.json')
+        key, rc, _ = step(test)
+        if key == '-':
+            assert test == 'ui' and n < 3 and not p.exists()
+            checks.append('-')
+            continue
+        assert rc == '0' and (test == 'quick' or n == 3)
+        raw = json.loads((w / (key+'.out')).read_text())
+        statuses = {r['name']: r['status'] for r in raw['checks']}
+        assert len(statuses) == len(raw['checks']) == 10
+        assert raw['rc'] == int(rc) and raw['ok'] is (rc == '0')
+        counts = {k.lower(): list(statuses.values()).count(k) for k in ('PASS','FAIL','SKIP')}
+        assert sum(counts.values()) == 10 and counts == raw['summary']
+        assert statuses == json.loads(p.read_text()) and counts['fail'] == 0
+        logdir = Path(raw['logdir'])
+        assert logdir.parent == private / test
+        skip = {r['name']: r['detail'] for r in raw['checks'] if r['status'] == 'SKIP'}
+        assert statuses.keys() == {'ssh', 'session', 'failed-units', 'windows', 'screenshot', 'topbar-color',
+                                   'a11y', 'audio', 'lock-state', 'ui-row'}
+        if test == 'quick':
+            assert set(skip) == ({'windows', 'ui-row'} if n < 3 else {'ui-row'})
+            assert '--ui 才跑' in skip['ui-row'] and (n == 3 or '0 个 toplevel' in skip['windows'])
+        else:
+            assert not skip
+            ui_check(w, e, logdir)
+        checks.append('/'.join(map(str, counts.values())))
+    ssh = step('candidate-ssh')
+    assert ssh[1] == '0' and 0 <= ssh[2] <= 180
+    rounds.append([n, pre['BOOT_ID'], bid, int(ssh[2]), *samples,
+                   step('candidate-health')[1], *checks, last, post['FAILED'],
+                   step('baseline-unstage')[1], step('blank')[1], events[-1][2], events[-1][4]])
+    print(f'round={n} verified_raw_pairs={len(ends)} exit={events[-1][2]} restore={events[-1][4]}')
+    assert pre['FAILED'] == post['FAILED'] == '-' and step('baseline-unstage')[1] == step('blank')[1] == '0'
+    # compose_readback appends the earlier blank command AFTER the later SSH snapshot.
+    screen = w/'screen/restore/screen-teardown.txt'
+    assert sha(screen) == next(row[2] for row in events if row[1]=='screen')
+    after, earlier = screen.read_text().split('# screen-teardown\n')
+    def screen_fields(block):
+        return [s for s in block.splitlines() if s.startswith(('drm_dpms=', 'bl_power='))]
+    assert screen_fields(after) + screen_fields(earlier) == read(e/'screen.txt')
+    assert 'boot_id=' + last in after.splitlines()
+    assert screen_fields(after) == ['drm_dpms=Off', 'bl_power=4']
+    print('blank=', screen_fields(earlier), 'readback=', screen_fields(after))
+    required = ('baseline-stage', 'soft', 'slot', 'ram', 'candidate-ssh', 'dt', 'candidate-health', 'quick',
+                'candidate-run', 'candidate-restore', 'reboot', 'baseline-unstage', 'blank')
+    assert all(step(k)[1] == '0' for k in required)
+    order = [step(k)[0] for k in required]
+    assert order == sorted(order) and step('ui')[1] == ('0' if n == 3 else '-')
+    assert 'OK active=b' in '\n'.join(output('slot')) and 'screen_teardown=PASS' in output('blank')
+    if n == 3:
+        assert step('quick')[0] < step('ui')[0] < step('candidate-run')[0]
+    assert kv(c / 'cleanup.tsv') == ({'remote_tmp':'absent', 'ui_fixture':'stopped'} if n == 3
+                                     else {'remote_tmp':'absent'})
+    original = 'hapticd_original=absent,auto-restart,203'
+    assert original in read(e / 'baseline/stage.txt')
+    assert {original, 'policy0\tscmi\t0 1 2 3 4 5', 'policy6\tscmi\t6 7', 'bt\tcontroller-powered',
+            'unstage: absent; original unit, listener and production runtime read back'} <= set(read(e / 'baseline/unstage.txt'))
+    fn = kv(c / 'functions.tsv')
+    assert fn['uts'] == identity['UTS'] and fn['boot_id'] == bid and fn['failures'] == '0'
+    assert fn['sensors.service_restarts'] == fn['sensors.denials'] == '0'
+    assert fn['sensors.listener'] == fn['bt.controller'] == fn['bt.powered'] == '1'
+    assert fn['DSI'] == 'connected' and fn['mode'] == '1904x3040 165.000000 Hz'
+    assert int(fn['backlight.aw99706-backlight']) > 0
+    unit = read(private / 'trace-unit')
+    assert {'ActiveState=inactive', 'Result=success', 'ExecMainStatus=0'} <= set(unit)
+    assert any('DSI-1: Modesetting with 1904x3040 @ 165.000 Hz' in s for s in unit)
+    tr = trace[n-1]
+    assert tr['boot'] == bid[:8] and tr['uts'] == identity['UTS'] and tr['sha256'] == sha(private / 'trace.gz')
+    assert tr['triggers'] == tr['single'] == tr['atomic'] and int(tr['waits']) > 0
+    assert all(tr[k] == '0' for k in ('double', 'other', 'partial_events', 'unfinished', 'no_bit22',
+                                       'errors', 'nonzero_clear', 'underruns', 'frame_timeout'))
+    assert read(c / 'trace-read.txt') == [f"# arm=boot boot={bid} uts={identity['UTS']}", '# lost=0',
+                                          '# cleanup=0 final=On/0', tr['triggers']]
+    for row in services:
+        if row[0] == n:
+            assert row[3] == 'loaded'
+            assert row[4] == ('inactive' if row[2] == 'elden-dpu-trace.service' else 'active')
+    health = read(c / 'health.txt')
+    assert ('ui_fixture=ready' in health) == (n == 3)
+    assert health.count('Result=success') == health.count('ExecMainStatus=0') == 2
+    wait, = [line for line in health if re.fullmatch(r'sensorspd: ADSP access ready after [0-9]+s', line)]
+    print(wait)
+    assert {'policy0\tscmi\t0 1 2 3 4 5','policy6\tscmi\t6 7','bt\tcontroller-powered','runtime_rc\t0',
+            'hapticd_active=1 hapticd_exe=match restarts=0','listener_count\t1','denied\t0',
+            'address_match=1','configuration_missing=none','bt-provision: missing clear; manufacturer address matched; powered'} <= set(health)
+    assert health.count('NRestarts=0')==health.count('ActiveState=active')==2
+    for t in (60, 180):
+        snap = kv(e / f'sample-{t}.tsv')
+        assert snap['faults'] == snap['failed'] == snap['deferred'] == '0' and snap['init'] == '1'
+        assert int(snap['ALSA']) > 0
+        assert all(snap[k] == '1' for k in ('phoc', 'phosh', 'phosh-osk-stevi', '/dev/dri/renderD128',
+                                            '/dev/snd/controlC0', '/dev/fastrpc-adsp'))
+    # Check display bindings independently of fw_devlink supplier diagnostics.
+    required_hits = {'init', 'dsi0_bound', 'dsi1_bound', 'fb_reserved'}
+    observed = {'qca_setup_complete', 'wifi7_mhi_start', 'wifi7_bind_ok', 'wifi_associated',
+                'apm_timeout', 'regulatory_db', 'dsi_device_link'}
+    for r, at, name, hits in logs:
+        if r == n and name not in observed:
+            assert (hits > 0) == (name in required_hits), (n, at, name, hits)
+assert len(seen) == 8
+tsv('services.tsv', 'round sample_s service load active sub', services)
+tsv('dmesg.tsv', 'round capture pattern count', logs)
+tsv('deploy.tsv', 'round deploy_calls ko_path_sha_vermagic_match deps edges raw_sha256', mods)
+tsv('rounds.tsv', 'round pre candidate ssh_s uptime60 init60 failed60 faults60 uptime180 init180 failed180 faults180 health_rc quick_PFS ui_PFS post failed_post_hashes unstage_rc screen_rc exit restore', rounds)

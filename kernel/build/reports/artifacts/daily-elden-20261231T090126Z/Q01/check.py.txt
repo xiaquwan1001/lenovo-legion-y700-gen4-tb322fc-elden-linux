@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+# From repository root. Print a new matrix, never write into the run or boot anything.
+from pathlib import Path as P
+import datetime as dt, hashlib, re, sys
+assert __debug__
+A = P(__file__).resolve().parents[1]
+d = dict(line.split('\t') for line in (A/'B01/identity.tsv').read_text().splitlines())
+base, = (P('device/out')/A.name/'Q01').glob('replay-*')
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+for k in ('IMAGE','NEG','SLIM'):
+    assert sha(P(d[k])) == d[k+'_SHA256']
+assert 'FULL-CHAIN PASS (4/4)' in (base/'full-chain.log').read_text()
+print('case uts refused using registered init unpack panic sha256 log image_sha initrd_sha UTC cmdline'.replace(' ','\t'))
+for arm in 'full root reserved separate retain boundary bootconfig-tail negative with-crashkernel without-crashkernel'.split():
+    crash = arm.endswith('crashkernel')
+    pat = 'kdump/serial-'+arm+'.log' if crash else 'qfc-*/serial.log' if arm=='full' else arm+'/*.log'
+    log, = base.glob(pat)
+    data = log.read_text(errors='replace')
+    uts = re.search(r'Linux version (\S+)',data)[1]
+    cmd = re.search(r'Kernel command line: (.*)',data)[1].strip()
+    assert uts == (d['UTS'].rsplit('-g',1)[0]+'-gd354f316a4b2' if arm=='negative' else d['UTS'])
+    counts = [sum(bool(re.search(p,line)) for line in data.splitlines()) for p in ('refusing ramoops .*overlaps initrd pages','ramoops.* using 0x[0-9a-f]+@0x','pstore: Registered ramoops','Run /init as init process','Initramfs unpacking failed','Kernel panic|Oops|Unable to handle')]
+    refuse,using,registered,init,bad,panic=counts
+    if arm=='negative':
+        assert 'Initramfs unpacking failed: invalid magic' in data and bad and not init
+    else:
+        assert init and not bad and not panic
+        assert bool(refuse) == (not crash and arm not in ('full','separate'))
+        assert bool(registered) == bool(using) == (arm=='separate')
+    rd = P(d['SLIM'])
+    if arm=='bootconfig-tail':
+        rd=base/'bootconfig-initrd.cpio.gz'
+        assert 'bootconfig' in cmd and 'Load bootconfig: 19 bytes 3 nodes' in data
+    if arm=='retain': assert 'retain_initrd' in cmd
+    if crash:
+        rd=base/'kdump-work/test-initrd.cpio.gz'
+        pos = arm=='with-crashkernel'
+        assert 'QEMU-RESULT=OK' in data.splitlines()
+        assert ('crashkernel=640M' in cmd)==pos and ('QEMU-IOMEM-CRASH=' in data)==pos
+        assert ('QEMU-CRASHKERNEL='+('671088640' if pos else '0')) in data.splitlines()
+    print(arm,uts,*counts,sha(log),log,d['NEG_SHA256' if arm=='negative' else 'IMAGE_SHA256'],sha(rd),dt.datetime.fromtimestamp(log.stat().st_mtime,dt.UTC).isoformat(),cmd,sep='\t')
