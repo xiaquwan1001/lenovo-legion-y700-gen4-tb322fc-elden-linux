@@ -26,9 +26,8 @@
 # 副作用：会真的切 cc 的设置页（不改任何设置值）。宿主用 aarch64-linux-musl 交叉编译指针工具，
 # 经 device-ctl put 校验并放到设备 /tmp 独立目录，用后清理；不动 gsettings / 服务 / 包。
 #
-# 行序口径：cc 48.4 + zh_CN 主视图侧栏从上到下的 ROWS（不含分隔线）。行**中心不做静态表**——
-# 脚本先点一行拿到列表键盘焦点、用 Up×30 把侧栏滚到顶，再把指针 20 px 一档扫过侧栏，
-# 按 hover 带切出「第 i 行」的真实 y；侧栏增删行（实测曾多出 Wi-Fi 行）因此不会打偏。
+# 行序口径：cc 48.4 + zh_CN 主视图侧栏从上到下的 ROWS（不含分隔线）。指针路线要求侧栏已在顶部。
+# 从左上角按 +40 相对位移扫描，按 hover 栅格记录每个可见行及其步号，不假设相对位移增益恒定。
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
 cd "$ROOT" || exit 2
@@ -183,11 +182,25 @@ DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/@UID@/bus \
 YDOTOOL_SOCKET=/run/user/@UID@/.ydotool_socket"
 BIN="${0%/*}/uiclick"
 SHOTS="${0%/*}/shots"
-shot() { _t=0; while [ $_t -lt 10 ]; do if $AU grim "$1" 2>/dev/null && [ -s "$1" ]; then return 0; fi; $AU ydotool mousemove -- 6 6 2>/dev/null; _t=$((_t+1)); sleep 1; done; return 1; }
+move_ptr() {
+	$AU ydotool mousemove -- "$1" "$2" || { echo "pointer=fail:move tag=$TAG dx=$1 dy=$2"; exit 1; }
+}
+shot() {
+	_t=0
+	while [ $_t -lt 10 ]; do
+		if $AU grim "$1" 2>/dev/null && [ -s "$1" ]; then return 0; fi
+		echo "frame_retry=$_t tag=$TAG dx=6 dy=6"
+		move_ptr 6 6; _t=$((_t+1)); sleep 1
+	done
+	return 1
+}
+# AU contains only fixed options and validated numeric UIDs; split it into arguments.
+# shellcheck disable=SC2086
 keyonce() { timeout 6 $AU wtype -k "$1" 2>/dev/null; }
 col() { convert "$1" -format "%[pixel:p{600,$2}]" info: ; }
 # idle dim 的来源：ydotool 的相对移动不重置 phosh idle，而 wtype/uinput 点击会。
 # 长扫描期间每帧前发一次 shift 按放（无 UI 副作用）保屏不 dim。
+# shellcheck disable=SC2086
 keep_awake() { timeout 6 $AU wtype -M shift -m shift 2>/dev/null; }
 # 未 dim 时侧栏行底色：普通 46,46,50；选中 67,67,71；hover 61,61,64；选中+hover 73,73,77
 ishover() { case "$1" in *"(61,61,64"*|*"(73,73,77"*) return 0 ;; esac; return 1; }
@@ -199,17 +212,22 @@ $AU wlrctl toplevel list 2>/dev/null | grep -q "org.gnome.Settings" || { echo "p
 # 若仍是锁屏（画面无亮色侧栏），注入 Space 解锁（本机会话无密码）后再复核两处行底色
 w=0; awake=0
 while [ $w -lt 6 ]; do
-	keep_awake; sleep 0.8
+	keep_awake || { echo "preflight=fail:wtype"; exit 3; }
+	sleep 0.8
 	shot "$SHOTS/wake.png" || { echo "preflight=fail:no_frame"; exit 3; }
 	c1=$(col "$SHOTS/wake.png" 630); c2=$(col "$SHOTS/wake.png" 1503)
+	echo "wake=$TAG try=$w c630=$c1 c1503=$c2"
 	if isbright "$c1" && isbright "$c2"; then awake=1; break; fi
 	# 只在锁屏（白字黑底，实测灰度均值≈0.007）时按 Space；已解锁但暗屏的侧栏还有 40/62 基色，
 	# 避免在已解锁画面把 Space 注进设置搜索框。
 	m=$(convert "$SHOTS/wake.png" -colorspace Gray -format "%[fx:mean]" info: 2>/dev/null)
+	echo "wake=$TAG try=$w mean=${m:-unknown}"
 	if [ -n "$m" ] && awk -v m="$m" 'BEGIN{exit !(m < 0.03)}'; then
-		$AU ydotool key 57:1 57:0 2>/dev/null; sleep 1.2
+		$AU ydotool key 57:1 57:0 2>/dev/null || { echo "preflight=fail:space"; exit 3; }
+		sleep 1.2
 		shot "$SHOTS/wake.png" || { echo "preflight=fail:no_frame"; exit 3; }
 		c1=$(col "$SHOTS/wake.png" 630); c2=$(col "$SHOTS/wake.png" 1503)
+		echo "wake=$TAG try=$w after_space=1 c630=$c1 c1503=$c2"
 		if isbright "$c1" && isbright "$c2"; then awake=1; break; fi
 	fi
 	w=$((w+1))
@@ -217,8 +235,8 @@ done
 [ $awake = 1 ] || { echo "preflight=fail:locked_or_dim"; exit 3; }
 
 home_ptr() {
-	$AU ydotool mousemove -- -8000 -8000 2>/dev/null; sleep 0.45
-	$AU ydotool mousemove -- 20 0 2>/dev/null; sleep 0.25
+	move_ptr -8000 -8000; sleep 0.45
+	move_ptr 20 0; sleep 0.25
 }
 
 # 侧栏行检测：不假设指针位置，改在**固定竖直采样栅格**上找 hover。
@@ -227,50 +245,42 @@ home_ptr() {
 GRID="120 250 380 510 640 770 900 1030 1160 1290 1420 1550 1680 1810"
 grid_hover_y() { # $1=frame -> 打印被 hover 的栅格点 y（可能空）
 	for y in $GRID; do
-		ishover "$(col "$1" "$y")" && { echo "$y"; return 0; }
+		color=$(col "$1" "$y") || return 1
+		ishover "$color" && { echo "$y"; return 0; }
 	done
-	return 1
+	return 0  # 空栅格不是取色失败
 }
 
-# scan_rows：从 (0,0) 起每档 +40 rel 往下扫 34 档，记录每次「栅格命中」的 y 与步号 k；
-# 按 y 去重（同簇 ±80 px 视为同一行）得到 ROW_CENTERS（升序）与 ROW_K（对应步号）。
+# 按 y、k 排序后取每行第一次命中的步号。不能只排序 y，否则回放会走错步数。
 scan_rows() {
 	home_ptr
-	ROW_CENTERS=""; ROW_K=""; k=0
+	hits=""; k=0
 	while [ $k -lt 34 ]; do
 		keep_awake
 		shot "$SHOTS/sv.png" || return 1
-		hy=$(grid_hover_y "$SHOTS/sv.png")
-		if [ -n "$hy" ]; then
-			dup=0
-			for c in $ROW_CENTERS; do
-				d=$((c > hy ? c - hy : hy - c))
-				[ "$d" -lt 80 ] && dup=1
-			done
-			if [ "$dup" = 0 ]; then
-				ROW_CENTERS="$ROW_CENTERS $hy"
-				ROW_K="$ROW_K $k"
-			fi
-		fi
-		$AU ydotool mousemove -- 0 40 2>/dev/null; sleep 0.18
+		hy=$(grid_hover_y "$SHOTS/sv.png") || return 1
+		echo "scan=$TAG k=$k hovered_y=${hy:-none}"
+		[ -z "$hy" ] || hits="$hits $hy:$k"
+		move_ptr 0 40; sleep 0.18
 		k=$((k+1))
 	done
-	ROW_CENTERS=$(echo "$ROW_CENTERS" | tr ' ' '\n' | sort -n | tr '\n' ' ')
+	ROW_PAIRS=""; ROW_CENTERS=""; last=-100
+	for pair in $(printf '%s\n' "$hits" | tr ' ' '\n' | sort -t: -k1,1n -k2,2n); do
+		y=${pair%:*}
+		[ $((y - last)) -ge 80 ] || continue
+		ROW_PAIRS="$ROW_PAIRS $pair"
+		ROW_CENTERS="$ROW_CENTERS $y"
+		last=$y
+	done
 	echo "row_centers=$ROW_CENTERS"
-	return 0
 }
 
-# nth_row Y K：第 N 行的中心 y / 步号 k（N 从 0 起）
-nth_row() { # $1=N $2=centers $3=ks -> 设 TY_ROW / TK_ROW
+nth_row() { # $1=从 0 起的可见行序号
 	i=0
-	for c in $2; do
+	for pair in $ROW_PAIRS; do
 		if [ "$i" = "$1" ]; then
-			TY_ROW=$c
-			j=0
-			for kk in $3; do
-				[ "$j" = "$i" ] && { TK_ROW=$kk; break; }
-				j=$((j+1))
-			done
+			TY_ROW=${pair%:*}
+			TK_ROW=${pair#*:}
 			return 0
 		fi
 		i=$((i+1))
@@ -278,12 +288,12 @@ nth_row() { # $1=N $2=centers $3=ks -> 设 TY_ROW / TK_ROW
 	return 1
 }
 
-# goto_row K：home 后走 K 档 +40（与扫描同一路径），再用栅格复核；偏差就 ±40 修正 ≤3 次
+# 从左上角重放 K 档，实际落点由随后采样确认。
 goto_row() {
 	home_ptr
 	j=0
 	while [ $j -lt "$1" ]; do
-		$AU ydotool mousemove -- 0 40 2>/dev/null; sleep 0.18; j=$((j+1))
+		move_ptr 0 40; sleep 0.18; j=$((j+1))
 	done
 }
 
@@ -292,11 +302,12 @@ goto_row() {
 case "$ROUTE" in
 keyboard)
 	scan_rows || { echo "focus=fail:scan"; exit 3; }
-	nth_row 0 "$ROW_CENTERS" "$ROW_K" || { echo "focus=fail:no_row"; exit 3; }
+	nth_row 0 || { echo "focus=fail:no_row"; exit 3; }
 	goto_row "$TK_ROW"
 	keep_awake
 	shot "$SHOTS/sv.png" || exit 3
-	[ -n "$(grid_hover_y "$SHOTS/sv.png")" ] || { echo "focus=fail:no_hover"; exit 3; }
+	hy=$(grid_hover_y "$SHOTS/sv.png") || { echo "focus=fail:sample"; exit 3; }
+	[ "$hy" = "$TY_ROW" ] || { echo "focus=fail:want=$TY_ROW got=${hy:-none}"; exit 3; }
 	echo "focus_row_y=$TY_ROW focus_k=$TK_ROW"
 	$AU "$BIN" >/dev/null 2>&1 || exit 1
 	sleep 1.2
@@ -314,26 +325,27 @@ pointer)
 		TY_ROW=$TY
 	else
 		scan_rows || { echo "target=fail:scan"; exit 1; }
-		nth_row "$IDX" "$ROW_CENTERS" "$ROW_K" || { echo "target=fail:row_index_out_of_range:idx=$IDX rows=[$ROW_CENTERS]"; exit 1; }
+		nth_row "$IDX" || { echo "target=fail:row_index_out_of_range:idx=$IDX rows=[$ROW_CENTERS]"; exit 1; }
 		goto_row "$TK_ROW"
 	fi
-	# 闭环修正：重放同一路径的落点会因加速倍数抖动偏一行，按「栅格上被 hover 的 y」逐步纠偏。
-	# 用固定 ±40 rel 的小步走（不用比例推算）：本机相对位移的放大倍数按 0.67~2.0 之间变。
-	corr=0; hy=""
-	while [ $corr -lt 40 ]; do
+	# 行间空白沿上次纠偏方向走。若一律向下，向上跨空白会在下方行和空白间往返。
+	# 最多移动 40 次，每次移动后都要重新取样，含最后一步。
+	corr=0; dy=40
+	while :; do
 		keep_awake
 		shot "$SHOTS/sv.png" || exit 1
-		hy=$(grid_hover_y "$SHOTS/sv.png")
-		if [ -z "$hy" ]; then
-			$AU ydotool mousemove -- 0 40 2>/dev/null; sleep 0.2; corr=$((corr+1)); continue
+		hy=$(grid_hover_y "$SHOTS/sv.png") || { echo "target=fail:sample"; exit 1; }
+		if [ -n "$hy" ]; then
+			err=$((TY_ROW - hy))
+			if [ "$err" -gt 80 ]; then dy=40
+			elif [ "$err" -lt -80 ]; then dy=-40
+			else dy=0
+			fi
 		fi
-		err=$((TY_ROW - hy)); [ "$err" -lt 0 ] && err=$((-err))
-		[ "$err" -le 80 ] && break
-		if [ "$TY_ROW" -gt "$hy" ]; then
-			$AU ydotool mousemove -- 0 40 2>/dev/null
-		else
-			$AU ydotool mousemove -- 0 -40 2>/dev/null
-		fi
+		[ "$corr" -lt 40 ] || dy=0
+		echo "servo=$TAG step=$corr target_y=$TY_ROW hovered_y=${hy:-none} move_y=$dy"
+		[ "$dy" != 0 ] || break
+		move_ptr 0 "$dy"
 		sleep 0.2; corr=$((corr+1))
 	done
 	echo "servo_steps=${TK_ROW:-manual} target_y=$TY_ROW hovered_y=${hy:-none} corrections=$corr"
@@ -385,24 +397,27 @@ set -u
 		printf 'prime_index=%s prime_rc=%s\n' "$PRIME_INDEX" "$prime_rc"
 		[ "$prime_rc" = 0 ] || exit "$prime_rc"
 	fi
-	rc_all=0
 	i=1
 	while [ "$i" -le "$REPEAT" ]; do
 		S_TIMEOUT="$DEV_TIMEOUT" "$ctl" ssh \
 			"sh $DEV_SH $ROUTE $ROW_INDEX $ROW_Y t$i $remote/shots/t$i"
 		rc=$?
 		printf 'run=%s dev_rc=%s\n' "$i" "$rc"
+		# A positioning failure has no focus/after pair. Keep its rc, not scp's.
+		[ "$rc" = 0 ] || exit "$rc"
 		for f in focus after; do
 			timeout -k 5 90 "$ctl" get "$remote/shots/t$i-$f.png" "$OUTDIR/t$i-$f.png" || exit 7
 		done
-		[ "$rc" = 0 ] || rc_all=$rc
 		i=$((i + 1))
 	done
-	exit "$rc_all"
+	exit 0
 } > "$OUTDIR/device.log" 2>>"$OUTDIR/device.err"
 EI
 )
 
+# A lock timeout before INNER starts must not report a previous run's device codes.
+: >"$OUTDIR/device.log" || exit 7
+: >"$OUTDIR/device.err" || exit 7
 timeout -k 5 "$LOCK_WAIT" bash device/scripts/device-lock.sh bash -c "$INNER" >"$OUTDIR/lock.log" 2>&1
 lock_rc=$?
 dev_rc=$(grep -o 'dev_rc=[0-9]*' "$OUTDIR/device.log" 2>/dev/null | tail -1 | cut -d= -f2)
@@ -426,6 +441,7 @@ PY
 
 verdict=ok
 if [ "$lock_rc" != 0 ] || [ "$dev_rc" != 0 ] || [ "${prime_rc:-0}" != 0 ]; then
+	grep -E '^(servo_steps=|target=fail:|focus=fail:|pointer=fail:|preflight=fail:)' "$OUTDIR/device.log" 2>/dev/null | tail -3 >&2
 	printf 'page_switch=fail lock_rc=%s dev_rc=%s prime_rc=%s\n' "$lock_rc" "${dev_rc:-missing}" "${prime_rc:-none}" >&2
 	exit 1
 fi
