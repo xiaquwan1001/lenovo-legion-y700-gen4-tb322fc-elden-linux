@@ -1,0 +1,43 @@
+camera full patch: 1 ['error: patch failed: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts:46']
+T+power+comments+iris status(-=implicit) ufs_mem_hc:okay ufs_mem_phy:okay iris:okay pmih0108_eusb2_repeater:- pon_pwrkey:disabled pon_resin:disabled gpu:disabled gmu:- sdhc_2:disabled remoteproc_adsp:disabled remoteproc_cdsp:disabled
+RPMh 40 missing ['vreg_s4g_0p75']
+vcc vreg_l17b_2p5>vreg_bob2>vph_pwr
+vccq vreg_l1d_1p2>vreg_s7i_1p2>vph_pwr
+vdda-phy vreg_l1j_0p91>vreg_s1d_0p97>vph_pwr
+vdda-pll vreg_l3g_1p2>vreg_s7i_1p2>vph_pwr
+vdd18 -
+vdd3 -
+vsys/12/34/5/7 wl2868c_vsys - - - -
+Iris qcom/sm8750/LENOVO/elden/vpu35_4v.mbn
+gpuss0 trips gpuss0-alert0 gpuss0-critical GPU OPP nodes 17
+OPPs per bit [15, 14, 14, 13, 11]
+map0 gpuss0-alert0 105000 ffffffffffffffff
+T+same+VIN-only status(-=implicit) ufs_mem_hc:okay ufs_mem_phy:okay iris:okay pmih0108_eusb2_repeater:- pon_pwrkey:disabled pon_resin:disabled gpu:disabled gmu:- sdhc_2:disabled remoteproc_adsp:disabled remoteproc_cdsp:disabled
+RPMh 40 missing ['vreg_s4g_0p75']
+vcc vreg_l17b_2p5>vreg_bob2>vph_pwr
+vccq vreg_l1d_1p2>vreg_s7i_1p2>vph_pwr
+vdda-phy vreg_l1j_0p91>vreg_s1d_0p97>vph_pwr
+vdda-pll vreg_l3g_1p2>vreg_s7i_1p2>vph_pwr
+vdd18 -
+vdd3 -
+vsys/12/34/5/7 wl2868c_vsys wl2868c_vsys wl2868c_vsys wl2868c_vsys wl2868c_vsys
+Iris qcom/sm8750/LENOVO/elden/vpu35_4v.mbn
+gpuss0 trips gpuss0-alert0 gpuss0-critical GPU OPP nodes 17
+OPPs per bit [15, 14, 14, 13, 11]
+map0 gpuss0-alert0 105000 ffffffffffffffff
+W status(-=implicit) ufs_mem_hc:okay ufs_mem_phy:okay iris:okay pmih0108_eusb2_repeater:- pon_pwrkey:okay pon_resin:okay gpu:okay gmu:okay sdhc_2:okay remoteproc_adsp:okay remoteproc_cdsp:okay
+RPMh 40 missing ['vreg_s4g_0p75']
+vcc vreg_l17b_2p5>vreg_bob2>vph_pwr
+vccq vreg_l1d_1p2>vreg_s7i_1p2>vph_pwr
+vdda-phy vreg_l1j_0p91>vreg_s1d_0p97>vph_pwr
+vdda-pll vreg_l3g_1p2>vreg_s7i_1p2>vph_pwr
+vdd18 vreg_l15b_1p8>vreg_s3g_1p8>vph_pwr
+vdd3 vreg_l5b_3p1>vreg_bob1>vph_pwr
+vsys/12/34/5/7 wl2868c_vsys wl2868c_vsys wl2868c_vsys wl2868c_vsys wl2868c_vsys
+Iris qcom/sm8750/LENOVO/elden/vpu35_4v.mbn
+gpuss0 trips gpuss0-alert0 gpuss0-critical passive0 passive1 passive2 passive3 GPU OPP nodes 17
+OPPs per bit [15, 14, 14, 13, 11]
+map0 passive0 70000 0000000500000005
+map1 passive1 82000 0000000800000008
+map2 passive2 90000 0000000a0000000a
+map3 passive3 105000 0000000d0000000d

@@ -1,0 +1,9 @@
+v19 diff SHA 3/3
+f69035c81d74 qcom,sm8550-pmic-glink qcom,sm8550-pmic-glink
+69c52fc03802 qcom,sm8750-pmic-glink qcom,sm8550-pmic-glink
+9766fd32f903 qcom,sm8750-pmic-glink qcom,sm8550-pmic-glink
+HOST 0,1; NONE 0: D/W [0, 0, 1] v19 [0, 0, 1]
+HOST 1,0; NONE 1: D/W [1, 0, 0] v19 [1, 1, 0]
+prior uA None down:100mA -> UP+SDP replay uA None
+prior uA 500000 down:100mA -> UP+SDP replay uA 500000
+prior uA 0 down:100mA -> UP+SDP replay uA 0

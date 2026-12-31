@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Read pinned blobs, build diagnostic DTBs outside the kernel worktree, follow supply names."""
+import csv
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+import tempfile
+
+import libfdt
+
+here = Path(__file__).resolve().parent
+kernel = here.parents[4] / 'cache/src/elden-75-window'
+manifest = here.parents[1] / 'vk216-align-20261231/manifest.tsv'
+board = Path('arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts')
+T, W = 'f69035c81d74', '9766fd32f903'
+
+
+def show(ref, path):
+    return sp.check_output(['git', '-C', kernel, 'show', f'{ref}:{path}'])
+
+
+def export(ref, path):
+    out = root / path
+    if out.exists():
+        return
+    out.parent.mkdir(exist_ok=True, parents=True)
+    data = show(ref, 'include/uapi/linux/input-event-codes.h' if str(path) ==
+                'include/dt-bindings/input/linux-event-codes.h' else path)
+    out.write_bytes(data)
+    for kind, name in re.findall(r'^\s*#\s*include\s*([<"])([^>"]+)', data.decode(), re.M):
+        export(ref, (Path('include') if kind == '<' else path.parent) / name)
+
+
+def compile_dt(ref, src):
+    for kind, name in re.findall(r'^#include ([<"])([^>"]+)', src, re.M):
+        export(ref, (Path('include') if kind == '<' else board.parent) / name)
+    pp = sp.check_output(['cpp', '-nostdinc', '-Iinclude', '-I' + str(board.parent),
+                          '-undef', '-D__DTS__', '-x', 'assembler-with-cpp', '-'],
+                         input=src.encode(), cwd=root)
+    return libfdt.Fdt(sp.check_output(['dtc', '-q', '-@', '-I', 'dts', '-O', 'dtb'], input=pp))
+
+
+def prop(node, key):
+    return dt.getprop(node, key, quiet=(libfdt.NOTFOUND,))
+
+
+def string(node, key):
+    v = prop(node, key)
+    return '-' if isinstance(v, int) else bytes(v).rstrip(b'\0').replace(b'\0', b',').decode()
+
+
+def sym(label):
+    return dt.path_offset(string(dt.path_offset('/__symbols__'), label))
+
+
+def children(node):
+    n = dt.first_subnode(node, quiet=(libfdt.NOTFOUND,))
+    while n >= 0:
+        yield n
+        n = dt.next_subnode(n, quiet=(libfdt.NOTFOUND,))
+
+
+def supply(n, key):
+    val = prop(n, key + '-supply')
+    if isinstance(val, int):
+        return '-'
+    return string(dt.node_offset_by_phandle(val.as_uint32()), 'regulator-name')
+
+
+def audit(name):
+    print(name, 'status(-=implicit)', ' '.join(s + ':' + string(sym(s), 'status') for s in
+          'ufs_mem_hc ufs_mem_phy iris pmih0108_eusb2_repeater pon_pwrkey pon_resin gpu gmu sdhc_2 remoteproc_adsp remoteproc_cdsp'.split()))
+    parents = {}
+    for group in children(sym('apps_rsc')):
+        model = string(group, 'compatible').split(',')[-1].split('-')[0]
+        if model not in tables:
+            continue
+        for child in children(group):
+            key = tables[model][dt.get_name(child)]
+            parents[string(child, 'regulator-name')] = supply(group, key)
+    print('RPMh', len(parents), 'missing', [k for k, v in parents.items() if v == '-'])
+    for label, inputs in [('ufs_mem_hc', ['vcc', 'vccq']), ('ufs_mem_phy', ['vdda-phy', 'vdda-pll']),
+                          ('pmih0108_eusb2_repeater', ['vdd18', 'vdd3'])]:
+        for key in inputs:
+            path = [supply(sym(label), key)]
+            while path[-1] in parents:
+                assert len(path) <= len(parents)
+                path.append(parents[path[-1]])
+            print(key, '>'.join(path))
+    cam = dt.subnode_offset(sym('i2c10'), 'pmic@2f')
+    print('vsys/12/34/5/7', *(supply(cam, v) for v in 'vsys vin12 vin34 vin5 vin7'.split()))
+    print('Iris', string(sym('iris'), 'firmware-name'))
+    zone = dt.path_offset('/thermal-zones/gpuss0-thermal')
+    print('gpuss0 trips', *(dt.get_name(n) for n in children(dt.subnode_offset(zone, 'trips'))),
+          'GPU OPP nodes', len(list(children(sym('gpu_opp_table')))))
+    print('OPPs per bit', [sum(bool(prop(n, 'opp-supported-hw').as_uint32() & 1 << i)
+                               for n in children(sym('gpu_opp_table'))) for i in range(5)])
+    for n in children(dt.subnode_offset(zone, 'cooling-maps')):
+        trip = dt.node_offset_by_phandle(prop(n, 'trip').as_uint32())
+        print(dt.get_name(n), dt.get_name(trip), prop(trip, 'temperature').as_uint32(),
+              bytes(prop(n, 'cooling-device'))[4:].hex())
+
+
+rpmh = show(T, 'drivers/regulator/qcom-rpmh-regulator.c').decode()
+tables = {model: dict(re.findall(r'RPMH_VREG\("(\w+)".*"([\w-]+)"', body))
+          for model, body in re.findall(r'(pm8550\w*)_vreg_data\[\] = \{(.*?)\n\};', rpmh, re.S)}
+with manifest.open() as f:
+    hashes = {row['PW']: row['sha256_utf8_diff'] for row in csv.DictReader(f, delimiter='\t')}
+with tempfile.TemporaryDirectory(dir=here) as tmp:
+    root = Path(tmp)
+    export(T, board)
+    drafts = here.parents[4] / 'dts/drafts'
+    for i, pattern in [('15137115', 'elden-dts-boot-draft-20261216/0001*.patch'),
+                       ('15137116', 'elden-dts-boot-draft-20261216/0002*.patch'),
+                       ('15129269', 'elden-dts-v14-20261221/v14-0001*.patch'),
+                       ('15058937', 'elden-dts-v10-delta-20261205/0001*.patch')]:
+        mail, = drafts.glob(pattern)
+        raw = mail.read_bytes()
+        raw = raw[raw.index(b'diff --git '):].split(b'\n-- \n')[0]
+        diff, = (part for part in (raw, raw + b'\n')
+                 if hashlib.sha256(part).hexdigest() == hashes[i])
+        ret = sp.run(['git', 'apply', '--whitespace=nowarn'], cwd=root, input=diff,
+                     env={'PATH': os.environ['PATH'], 'GIT_CEILING_DIRECTORIES': str(here)},
+                     capture_output=True)
+        if i != '15058937':
+            ret.check_returncode()
+            continue
+        print('camera full patch:', ret.returncode, ret.stderr.decode().splitlines()[:1])
+        assert ret.returncode != 0
+        vin = ''.join(line[1:] for line in diff.decode().splitlines(True) if line.startswith('+\t\tvin'))
+        assert vin.count('-supply') == 4
+    src = (root / board).read_text()
+    assert '&ufs_mem_hc {' in src and 'firmware-name' in src and '/* reserved for secure world */' in src
+    dt = compile_dt(T, src)
+    audit('T+power+comments+iris')
+    anchor = '\t\tvsys-supply = <&wl2868c_vsys>;'
+    assert src.count(anchor) == 1
+    dt = compile_dt(T, src.replace(anchor, vin + anchor))
+    audit('T+same+VIN-only')
+with tempfile.TemporaryDirectory(dir=here) as tmp:
+    root = Path(tmp)
+    dt = compile_dt(W, show(W, board).decode())
+    audit('W')

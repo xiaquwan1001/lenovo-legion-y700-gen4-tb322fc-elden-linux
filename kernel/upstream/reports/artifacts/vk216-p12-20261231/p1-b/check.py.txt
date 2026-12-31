@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Static checks and packet counterexamples, not a kernel or hardware test."""
+import hashlib
+import json
+import re
+import subprocess as sp
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+K = HERE.parents[5] / 'kernel/cache/src/elden-75-window'
+D, T, W = '69c52fc03802', 'f69035c81d74', '9766fd32f903'
+MANIFEST = HERE.parents[1] / 'vk216-align-20261231/manifest.tsv'
+HASH = {row.split()[0]: row.split()[2] for row in MANIFEST.read_text().splitlines()}
+IDS = [15045552,15045551,15045553,15045554,15045555,15045556,15045557,15065046,15065047,15065049,15065044,15065048,15065045,15045561,15045562,15045563,15045564,15126719,15126720,15126721,15065323,15057435,15129769,15129758,15129777]
+TS = 'drivers/input/touchscreen/novatek-nvt36xxx-spi.c'
+AW = 'drivers/input/misc/aw86927.c'
+DT = 'arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts'
+MG = 'drivers/gpu/drm/msm/dsi/dsi_manager.c'
+PN = 'drivers/gpu/drm/panel/panel-novatek-nt36536.c'
+
+
+def show(rev, path):
+    return sp.check_output(['git', '-C', K, 'show', rev + ':' + path])
+
+
+def patch(pid):
+    if len(sys.argv) > 1:  # previously downloaded raw UTF-8 diffs named by ID
+        raw = (Path(sys.argv[1]) / pid).read_bytes()
+    else:
+        with urllib.request.urlopen('https://patchwork.kernel.org/api/1.2/patches/'
+                                    + pid + '/', timeout=20) as r:
+            raw = json.load(r)['diff'].encode()
+    if hashlib.sha256(raw).hexdigest() != HASH[pid]:
+        raise ValueError('manifest mismatch ' + pid)
+    return raw
+
+
+def candidate(root):
+    diffs = [patch(str(i)) for i in IDS]
+    print('manifest matches:', len(diffs))
+    # Apply only the three full input and panel series to temporary T files.
+    for raw in diffs[:17]:
+        for path in re.findall(r'^--- a/(.+)$', raw.decode(), re.M):
+            f = root / path
+            if not f.exists():
+                f.parent.mkdir(exist_ok=True, parents=True)
+                f.write_bytes(show(T, path))
+        sp.run(['patch', '--batch', '--fuzz=0', '-s', '-p1'], input=raw, cwd=root, check=True)
+
+
+def packet(x, corrupt=False):
+    # One active contact, maximum Y, zero width; 108 payload bytes after RX[2:].
+    b = bytearray(108)
+    b[:6] = bytes([9]) + x.to_bytes(2, 'big') + bytes.fromhex('76 c0 00')
+    b[64] = (-sum(b[:64])) & 255
+    b[1] ^= corrupt
+    return b
+
+
+def record(b, local):
+    if sum(b[:65]) % 256:
+        return 'checksum'
+    x, y = int.from_bytes(b[1:3], 'big'), int.from_bytes(b[3:5], 'big')
+    if local and (x > 19040 or y > 30400):
+        return 'skip'
+    return (x, y, b[5] or 1)
+
+
+def check(root):
+    for path in (TS, AW, MG, PN):
+        assert show(W, path) == show(D, path), path
+    print('D=W: touch, haptic, manager, panel')
+    ts, aw, dt, mg = (show(W, f).decode() for f in (TS, AW, DT, MG))
+    core = (root / 'drivers/input/touchscreen/novatek-nvt-ts-core.c').read_text()
+    v5 = (root / AW).read_text()
+    assert 'panel = <&panel0>' in dt and 'drm_is_panel_follower' in ts
+    assert 'panel' not in core and 'input->open = nvt_ts_start;' in core
+    assert 'nvt_ts_start(data->input);\n\n\treturn 0;' in core
+    assert 'x > nvt->prop.max_x' in ts and 'ABS_MT_PRESSURE' not in core
+    assert dt.count('awinic,ram-waveform-index = <4>') == 2
+    assert 'err = aw8693x_cont_play(haptics)' in aw and 'cont_play' not in v5
+    assert 'FIELD_PREP(AW86927_WAVCFG1_WAVSEQ1_MASK, 1)' in v5
+    assert '"awinic,aw86937"' not in v5 and '"awinic,aw86927"' in v5
+    assert 'ctx->desc->is_dual_dsi ? ctx->dsi[1]' in (root / PN).read_text()
+    assert 'msm_dsi_host_bonded_cmd_xfer(m->host, s->host, msg)' in mg
+    print('source guards: OK; payload model W / v5 (before input core)')
+    for x, bad in [(19040, False), (19041, False), (19040, True)]:
+        b = packet(x, bad)
+        print(x, 'corrupt' if bad else 'valid', record(b, True), record(b, False))
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('run without -O')
+    with tempfile.TemporaryDirectory(dir=HERE) as name:
+        candidate(Path(name))
+        check(Path(name))

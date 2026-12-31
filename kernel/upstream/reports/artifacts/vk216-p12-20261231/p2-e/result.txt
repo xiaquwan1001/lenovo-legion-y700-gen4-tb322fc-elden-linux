@@ -1,0 +1,6 @@
+D=W H04: 23/23
+f69035c81d74 mtp 1107 BT/WLAN 7 9 AON vreg_pmu_aon_0p59
+69c52fc03802 lenovo-elden 110e BT/WLAN 7 9 AON vreg_wlan_pmu_aon_0p59
+9766fd32f903 lenovo-elden 110e BT/WLAN 7 9 AON vreg_wlan_pmu_aon_0p59
+7861 PMU / 110e pwrctrl / PCI / BT exact / BT fallback: T 00001 D 11111
+D BT speed predicate (two names): [(3200000, False), (8000000, True)]

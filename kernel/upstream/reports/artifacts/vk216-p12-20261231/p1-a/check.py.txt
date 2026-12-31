@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Pinned source checks + serial policy examples. Not a kernel/firmware test."""
+from pathlib import Path
+from subprocess import check_output
+import hashlib
+import re
+
+kernel = Path(__file__).resolve().parents[5]
+repo = kernel / 'cache/src/elden-75-window'
+D, T, W = '69c52fc03802', 'f69035c81d74', '9766fd32f903'
+
+
+def read(rev, file):
+    return check_output(['git', '-C', repo, 'show', f'{rev}:{file}'], text=True)
+
+
+manifest = Path(__file__).resolve().parents[2] / 'vk216-align-20261231/manifest.tsv'
+hashes = {row.split('\t')[0]: row.split('\t')[2] for row in manifest.read_text().splitlines()}
+for i, pw in enumerate(('15132016', '15132014', '15132015'), 1):
+    draft = kernel / 'dwc3/usb/drafts/dwc3-v19-20261229'
+    patch = next(draft.glob(f'v19-000{i}*.patch')).read_text()
+    diff = patch[patch.index('diff --git '):].split('\n-- \n')[0] + '\n'
+    assert hashlib.sha256(diff.encode()).hexdigest() == hashes[pw]
+    if i == 2:
+        assert 'fwnode_graph_get_remote_port(ep)' in diff
+assert 'seq < mux->ports[sel].seq' in diff and 'selected_role != mux->ctrl_role' in diff
+print('v19 diff SHA 3/3')
+
+board = 'arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts'
+dt = read(W, board)
+assert dt == read(D, board)
+links = re.findall(r'port@(\d+)\s*\{[^{}]*usb_dwc3_hs\d*: endpoint \{\s*remote-endpoint = <&(\w+)>;\s*usb-role-switch;\s*mux-state = <(\d+)>;', dt)
+assert links == [('0', 'pmic_glink_hs_in', '0'), ('2', 'pmic_glink_hs_c2_in', '1')]
+assert 'usb-hs-mux' not in dt and 'port-select-gpios' in dt
+compat = re.findall('"(.*?)"', dt.split('pmic_glink: pmic-glink {')[1].split(';')[0])
+assert len(compat) == 3
+for rev in (T, D, W):
+    # OF compatible-only matches: DT list order outranks table order.
+    def match(file, table):
+        entries = read(rev, file).split(table + '[] = {')[1].split('};')[0]
+        return next(c for c in compat if f'"{c}"' in entries)
+    bat = match('drivers/power/supply/qcom_battmgr.c', 'qcom_battmgr_of_variants')
+    ucsi = match('drivers/usb/typec/ucsi/ucsi_glink.c', 'pmic_glink_ucsi_of_quirks')
+    print(rev, bat, ucsi)
+    assert ('sm8550' if rev == T else 'sm8750') in bat and 'sm8550' in ucsi
+
+# Two same-role HOST requests followed by first requester's NONE, no faults.
+for rev in (D, W):
+    drd = read(rev, 'drivers/usb/dwc3/drd.c')
+    assert 'if (mux->ports[0].role != USB_ROLE_NONE)' in drd
+    assert 'selected == mux->desired_port && selected_role == mux->desired_role' in drd
+for first in (0, 1):
+    other = 1 - first
+    live = [[first], [first, other], [other]]
+    print(f'HOST {first},{other}; NONE {first}: D/W', list(map(min, live)),
+          'v19', [ports[0] for ports in live])
+
+b = read(W, 'drivers/power/supply/qcom_battmgr.c')
+assert b.count('usb.requested_current_limit') == b.count('usb.current_limit_set') == 2
+assert 'battmgr->usb.current_limit_set = true;' in b
+assert 'battmgr->usb.current_limit_set = false;' not in b
+# One completed draw at a time; no other draw until notification enable succeeds.
+for prior in (None, 500000, 0):
+    # 100 mA reset draw with psy present, service down -> -EAGAIN, no assignment.
+    print('prior uA', prior, 'down:100mA -> UP+SDP replay uA', prior)
