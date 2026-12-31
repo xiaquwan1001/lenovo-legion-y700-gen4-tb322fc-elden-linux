@@ -1,0 +1,14 @@
+27/27 replay, exact final tree dd290c79461b30bb1f627929382af699f6983b20
+H01 paths 30 series 3 config 25 built drivers/gpu/drm/msm/dsi/dsi_host.o decisions_sha 7b32082d096a1b13c5cb30108c5b46440926fd06e1aa3a0241496a595d0c7e61
+H02 paths 6 series 2 config 14 built drivers/input/touchscreen/novatek-nvt36xxx-spi.o decisions_sha 5993cca7c139fc08e4c5c27cb6caa7cc3a4f05057d336eaa87115c93b4fa4951
+H03 paths 11 series 2 config 30 built sound/soc/qcom/qdsp6/q6apm.o decisions_sha d1aa088eafee98538c392d602aa85dc1b4ba06bd11d4b2124551895de71df5dd
+H04 paths 23 series 1 config 29 built drivers/bluetooth/btqca.o decisions_sha 434781aae88705d7123d89d9427dad336deaf1e2cc72e0458022ceef1ab9492d
+H05 paths 31 series 10 config 53 built arch/arm64/kernel/psci.o decisions_sha 57c4cce3b36d40d7901c4c8379b7848ab0c04d883cae7b4f8ad5cb20d8d03d2c
+H06 paths 38 series 4 config 22 built drivers/media/platform/qcom/camss/camss.o decisions_sha a3179467e44cbb2c7f5aa9a4e4d77d33cb923205475b6608dcb68abc440ebb03
+H07 paths 0 series 1 config 21 built fs/pstore/ram.o decisions_sha 4e642500bc11c0811eaf0a98470eaa00066cc957f7c99f446da77c97f377ab6a
+H01 delta kernel/display/patches/20261231-sm8750-dsi-shared-ctl.patch 26e16f5b1e0856d09186666f6a608e3f0f74a35ba3a84a66f62b92eb3c7b4ce8
+H08 paths 17 extra 24 config differs only LOCALVERSION 941fecc373264bed468c9a35b783afd41fe6a7eade60f5ae72a8e0667a89330c
+device/out/daily-elden-20261231T020934Z/B01.log 0cfb8758a585c3bcdd953122f30f30b9dd427cdb3b3420e9f3ded5414dc4fc64
+device/out/daily-elden-20261231T020934Z/B01-neg.log 8a9dcd7e9a3d1addd5874dc3c5d0dd5362dabf3a7a79b9513851ec41b0125145
+kernel/build/reports/artifacts/daily-elden-20261231T020934Z/H00/source.tsv 785524dc190610e4a941edf4b71199bc4dfdf26e5cb832102195f97f7966ebc5
+kernel/build/reports/artifacts/daily-elden-20261231T020934Z/B01/series.tsv db92f75b96888027d2066fbafa187ea84a369157a19c58476cac7cc1fc8ac7c2

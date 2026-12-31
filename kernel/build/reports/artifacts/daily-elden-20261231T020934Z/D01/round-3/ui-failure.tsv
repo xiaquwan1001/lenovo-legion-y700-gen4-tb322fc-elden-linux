@@ -1,0 +1,11 @@
+task	status	detail
+ssh	PASS	-
+session	PASS	-
+failed-units	PASS	-
+windows	PASS	-
+screenshot	PASS	-
+topbar-color	PASS	-
+a11y	PASS	-
+audio	PASS	-
+lock-state	PASS	-
+ui-row	FAIL	--row 蓝牙 rc=1 page_switch=fail lock_rc=3 dev_rc=3
