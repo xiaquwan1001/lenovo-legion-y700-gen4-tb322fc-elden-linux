@@ -1,0 +1,23 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: drivers/firmware/arm/scmi/perf.o drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.o drivers/gpu/drm/msm/disp/dpu1/dpu_kms.o drivers/media/mc/mc-entity.o drivers/media/platform/qcom/iris/iris_hfi_common.o drivers/media/platform/qcom/iris/iris_probe.o drivers/media/platform/qcom/iris/iris_vpu_common.o drivers/video/backlight/aw99706.o fs/pstore/ram.o init/initramfs.o sound/soc/qcom/qdsp6/q6apm.o
+[env] WARNING: build-slot 未取到槽位，按 -j4 直接编（未公示；建议先 build-slot avail）
+make: 进入目录“/tmp/elden-p0.cWEOBT/linux”
+  CC      init/initramfs.o
+  CC [M]  fs/pstore/ram.o
+  CC [M]  sound/soc/qcom/qdsp6/q6apm.o
+  CC      drivers/firmware/arm/scmi/perf.o
+  CC [M]  drivers/media/mc/mc-entity.o
+  CC [M]  drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.o
+  CC [M]  drivers/gpu/drm/msm/disp/dpu1/dpu_kms.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_hfi_common.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_probe.o
+  CC [M]  drivers/media/platform/qcom/iris/iris_vpu_common.o
+  CC [M]  drivers/video/backlight/aw99706.o
+make: 离开目录“/tmp/elden-p0.cWEOBT/linux”
+-rw-rw-r-- 1 xuqianhui xuqianhui 106974 Dec 31 10:07 /tmp/elden-p0.cWEOBT/linux/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb
+Cacheable calls:    99 / 196 (50.51%)
+  Hits:             10 /  99 (10.10%)
+    Direct:         10 /  10 (100.0%)
+    Preprocessed:    0 /  10 ( 0.00%)
+  Misses:           89 /  99 (89.90%)
+Uncacheable calls:  97 / 196 (49.49%)

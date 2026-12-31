@@ -1,0 +1,11 @@
+item	topic	patchwork_ids	state	reference	verdict
+P0-1	AW99706	15056537 / 15067642	new (dri-devel), not-applicable (linux-fbdev)	https://patchwork.kernel.org/project/dri-devel/patch/20261205005118.884885-4-lukapanio@gmail.com/	重复：v2 [3/6] 已做先使能后读 ID；不另投
+P0-2	Q6APM errors	14875467; 15060541; 15086400; 15087176; 15036524	handled-elsewhere / handled-elsewhere / handled-elsewhere / handled-elsewhere / handled-elsewhere	https://patchwork.kernel.org/project/linux-arm-msm/patch/SY5PR01MB106008FAA5C77DDF36D83A31CA1932@SY5PR01MB10600.ausprd01.prod.outlook.com/	patch1 与 RFC 14875467 重叠；patch2 图对象 IDR/锁未见同题，但需复核在途与原线程
+P0-3	pstore v3	无同题 (linux-mm initrd/ramoops 2026-10-01+ 0)	linux-next 20261229 仍无保护	-	新确认纯 bootconfig 漏检并在 QEMU 复现；一行条件候选可堵住，旧两枚补丁未改
+P0-4	DPU global state	无同题 (linux-arm-msm/dri-devel 搜索 0)	linux-next 20261229 同一文件仍忽略返回	-	QEMU 注入证实 -ENOMEM 早退且 pm_calls=0；需真机错误注入/绑定回归
+P0-5	MC ancillary	15101743 为 link_validate_context，非同题	target/next 同一实现	https://patchwork.kernel.org/project/linux-media/patch/20261217-multicontext-v3-19-29a163b875eb@ideasonboard.com/	QEMU C 模型残留 19/24→0/24；O(VE)/并发未证实，暂不投
+P0-6	Iris .shutdown	15049337/8/9; 15087100-3	new (未合入)；15087103 第3枚作者已撤回重做	https://patchwork.kernel.org/project/linux-media/patch/20261203-fix-disable-irq-safely-v4-3-2774a9e036b2@oss.qualcomm.com/	依赖三项 IRQ 修复未合入；本稿有在途 IRQ/PM/PAS 风险且无署名，不能单独启用
+P0-7	APSS watchdog reply	15026471	new；Konrad 评论指向 gunyah-uid 补丁	https://patchwork.kernel.org/project/linux-arm-msm/patch/20261126150048.2221469-1-sashal@kernel.org/	上游已有 reserved 原件；本板 reserved 未测，不另开同题补丁
+P0-8	CPU bandwidth reply	15072902	mainlined 2026-12-13 d3fca61fa36d (Bjorn)	https://patchwork.kernel.org/project/linux-arm-msm/patch/20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com/	原补丁已合入且目标树已含 OPP/ICC；只能作为已合入后的回归信息，先补首个 OPP errno
+P0-9	Q6APM src_port	无同题	target/next 同一实现	-	路由模型 6/6；端口 3 与 AMDB 冲突；无 DSP 实测，不投
+P0-10	DSC line width	15136477; 15133399; 15122580	new / new / handled-elsewhere	https://patchwork.kernel.org/project/linux-arm-msm/patch/20261231-dp-dsc-v2-on-mst-v10-v3-10-3fb43c2cd6d8@oss.qualcomm.com/	15136477 同函数 DP DSC 时序在先；本稿 DSI-only 且无带 padding 真实模式，NT36536 仍 254 pclk

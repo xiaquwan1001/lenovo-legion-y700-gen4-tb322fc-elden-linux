@@ -1,0 +1,6 @@
+set -euo pipefail; R=$PWD; T=/tmp/elden-p0.cWEOBT; K=$T/virt; export ROOT=$R KDIR=$K ARCH=arm64 JOBS=4 BUILD_SLOT_OWNER=y700-elden:p0-review CCACHE_DIR=$T/cache CCACHE_MAXSIZE=2G; b(){ nice -n 12 bash "$R/kernel/build/scripts/build-kernel.sh" "$@"; };  cd "$K"; export LC_ALL=C; cp lib/reed_solomon/reed_solomon.ko fs/pstore/ramoops.ko "$T"; cp .config "$T/mod.config"; aarch64-linux-gnu-gcc -Os -s -static -o "$T/modinit" "$T/init.c"; printf 'dir /dev 755 0 0
+nod /dev/console 600 0 0 c 5 1
+file /init %s/modinit 755 0 0
+file /reed_solomon.ko %s/reed_solomon.ko 644 0 0
+file /ramoops.ko %s/ramoops.ko 644 0 0
+' "$T" "$T" "$T" > "$T/init.list"; for ver in late prelate; do if [ "$ver" = prelate ]; then git restore --worktree init/initramfs.c; fi; b Image modules > "$T/$ver.log" 2>&1; cmp "$T/ramoops.ko" fs/pstore/ramoops.ko; cmp "$T/reed_solomon.ko" lib/reed_solomon/reed_solomon.ko; cp arch/arm64/boot/Image "$T/$ver.Image"; python3 -B "$T/probe.py" "$ver" only only-keep tail tail-keep away none; done
