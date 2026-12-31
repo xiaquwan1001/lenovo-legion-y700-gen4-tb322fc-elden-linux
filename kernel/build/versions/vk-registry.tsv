@@ -325,3 +325,4 @@ vk214	T-pstore-v3	2026-12-30	pstore/ram v3 initrd overlap；QEMU + 真机零写�
 vk215	daily-elden-20261230T044140Z	2026-12-30	elden daily candidate
 vk216	daily-elden-20261230T152154Z	2026-12-30	elden v3 APSS disabled + SCMI diagnostic
 vk217	daily-elden-20261231T020934Z	2026-12-31	elden vk216 + SM8750 DSI single shared CTL kickoff experiment
+vk218	daily-elden-20261231T050528Z	2026-12-31	elden vk217 + WCN7861 PERI timeout diagnostic

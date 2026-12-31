@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+export RUN=elden-20261231T050528Z TASK=${1:?} TARGET=elden
+export O=$PWD/device/out/daily-$RUN A=$PWD/kernel/build/reports/artifacts/daily-$RUN
+export W=$O/$TASK E=$A/$TASK
+. device/scripts/lib-ssh.sh
+export TAB
+SER=$(dev-lease serial "$TARGET"); export SER
+[[ $(dev-lease serial "$TAB") = "$SER" && -n $SER ]]
+[[ $TASK == D00 || $TASK == D01 ]]
+[[ ! -e $W/round-1 && ! -e $W/review.tsv ]]
+python3 -B kernel/build/scripts/daily-acceptance.py ready --run "$RUN" |grep -q "^$TASK"
+sha(){ sha256sum "$1"|cut -c1-64; }
+[[ $(sha "$O/H09/window.sh") = a9e18b1ceb9e5cbc57a7cef2325519109badc22ecedcb51de78f6eacb0765041 ]]
+[[ $(sha "$A/B01/identity.tsv") = b96762b59269ed28e2a7431ea3c77d7eee71a4789e8423032875eddf9028a333 ]]
+# Check the review anchors before taking critical. H09 rechecks them in the lease.
+anchor(){ grep -Eq "(^|[^a-f0-9])$(sha "$2")([^a-f0-9]|$)" "$A/$1/result.md"; }
+anchor H00 "$A/H00/source.tsv"
+anchor H09 "$O/H09/window.sh"
+anchor B01 "$A/B01/identity.tsv"
+if [[ $TASK == D01 ]];then
+  anchor D00 "$A/D00/window-baseline.tsv"
+  sha256sum -c "$O/D01/inputs.sha256"
+fi
+{
+  printf 'RUN\t%s\nTASK\t%s\nTARGET\t%s\nTAB\t%s\n' "$RUN" "$TASK" "$TARGET" "$TAB"
+  printf 'PROBE_SHA256\t%s\nWINDOW_SHA256\t%s\n' "$(sha "$W/probe.sh")" "$(sha "$O/H09/window.sh")"
+  printf 'IDLE\tconfirmed\nRECOVERY\tconfirmed\nUNTIL\t%s\nPROBE_TIMEOUT\t200\n' "$(( $(date +%s)+7200 ))"
+  if [[ $TASK == D01 ]]; then printf 'UI_SHA256\t%s\n' "$(sha phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh)"; fi
+} > "$W/review.tsv"
+rc=0
+dev-lease run "elden:$RUN-$TASK" -s "$SER" --mode critical --ttl 100m -- bash "$O/H09/window.sh" "$TASK" > "$W/stdout" 2> "$W/stderr" || rc=$?
+printf 'rc=%s\n' "$rc"; dev-lease status -s "$SER" |cut -d' ' -f2-
+if ((rc)); then echo 'inspect private stderr and events'; fi
+exit "$rc"

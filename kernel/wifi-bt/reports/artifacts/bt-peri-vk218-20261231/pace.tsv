@@ -1,0 +1,8 @@
+case	rc	async_attempts	sync_attempts	last_bytes	sleeps	min_us	max_requested_us	injects
+ramdisk	0	902	1	110	902	21648000	22550000	1
+not-current	0	902	1	110	0	0	0	1
+sync-mode	0	0	903	110	0	0	0	0
+one-full	0	0	1	243	0	0	0	1
+two-full	0	1	1	243	1	24000	25000	1
+async-error	-5	2	0	243	1	24000	25000	0
+final-timeout	-110	902	1	110	902	21648000	22550000	0

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Check two boot windows per candidate against one per-boot journal timeline.
+
+Run from the project root. Private H09 files stay in device/out. Times in us.
+"""
+import csv
+import hashlib
+from pathlib import Path
+import re
+import runpy
+import sys
+
+HERE = Path(__file__).resolve().parent
+KERNEL = runpy.run_path('kernel/wifi-bt/scripts/bt-setup-timeline.py')['KERNEL']
+LOG = re.compile(r'^\[ *(\d+)\.(\d{6})\] (?:\[ *[TC]\d+\] )?(.*)')
+
+
+def check(ok, detail):
+    if not ok:
+        raise ValueError(detail)
+
+
+def stamps(row, field):
+    return [] if row[field] == '-' else [int(x.split(':')[0]) for x in row[field].split(',')]
+
+
+def values(path):
+    return dict(line.split('\t', 1) for line in path.read_text().splitlines())
+
+
+def sample(path, row):
+    events = {name: [] for name in KERNEL}
+    aux = {'qcom-pcie 1c00000.pcie: host bridge ': [], 'Freeing initrd memory:': [],
+           'qcom-pcie 1c00000.pcie: iATU:': [],
+           'qcom-pcie 1c00000.pcie: PCIe Gen.3 x2 link up': []}
+    for line in path.read_text(errors='replace').splitlines():
+        m = LOG.match(line)
+        if not m:
+            continue
+        sec, frac, msg = m.groups()
+        us = int(sec + frac)
+        for key, pat in KERNEL.items():
+            hit = re.match(pat, msg)
+            if hit:
+                events[key].append(str(us) + (':' + hit[1] if hit.groups() else ''))
+        for key in aux:
+            if msg.startswith(key):
+                aux[key].append(us)
+    for key, seq in events.items():
+        check((','.join(seq) or '-') == row[key], (path, key, seq, row[key]))
+    check(all(len(v) == 1 for v in aux.values()), (path, aux))
+    return [v[0] for v in aux.values()]
+
+
+def pair(report, by_id):
+    identity = values(report/'B01/identity.tsv')
+    for folder in sorted((report/'D01').glob('round-*')):
+        boot, = {values(folder/f'sample-{n}.tsv')['BOOT_ID'] for n in (60, 180)}
+        prefix = boot[:8]
+        row = by_id.pop(prefix)
+        check(row['uts'] == identity['UTS'], (boot, row['uts']))
+        out = Path('device/out') / report.name / 'D01' / folder.name
+        events = [line.split('\t') for line in (folder/'events.tsv').read_text().splitlines()]
+        check({r[3] for r in events if r[1] == 'candidate' and r[2] == row['uts']} == {boot}, boot)
+        paths = [(out/(r[2]+'.out'), r[4]) for r in events if r[1] == 'end'
+                 and r[2].endswith('-dmesg') and r[3] == '0']
+        check(len(paths) == 2, folder)
+        for path, expected in paths:
+            check(hashlib.sha256(path.read_bytes()).hexdigest() == expected, path)
+        early, late = (sample(p, row) for p, _ in paths)
+        check(early == late, (early, late))
+        starts = stamps(row, 'start')
+        errors = stamps(row, 'error')
+        products, fw, nv, done = (stamps(row, key) for key in ('product', 'bt_fw', 'bt_nv', 'complete'))
+        check(len(errors) + len(products) == len(starts) and row['retry'] == '-', prefix)
+        check(len(products) == len(fw) == len(nv) == len(done), prefix)
+        timing = []
+        for i, start in enumerate(starts):
+            if i < len(done):
+                check(start < products[i] <= fw[i] < nv[i] < done[i], (prefix, i))
+                timing.extend([products[i]-start, nv[i]-fw[i], done[i]-nv[i]])
+            else:
+                check(len(errors) == 1 and errors[0] > start, prefix)
+                timing.extend([errors[0]-start, '-', '-'])
+        check(1 <= len(starts) <= 2, prefix)
+        yield [identity['VK'], prefix, starts[0], *early, row['stage'], row['error'],
+               *timing, *(['-'] * (6 - len(timing))), len(done), row['exit']]
+
+
+def main():
+    by_id = {}
+    for path in (HERE.parent/'bt-peri-vk217-20261231/boots.tsv', HERE/'boots.tsv'):
+        with path.open() as src:
+            for row in csv.DictReader(src, delimiter='\t'):
+                key = row['boot_prefix']
+                check(key not in by_id, key)
+                by_id[key] = row
+    w = csv.writer(sys.stdout, delimiter='\t', lineterminator='\n')
+    w.writerow('vk boot setup1 pcie_host initrd_free iatu link_up stage error to_id_or_error1 fw1 nv_to_done1 to_id_or_error2 fw2 nv_to_done2 complete service_exit'.split())
+    for run in ('20261230T152154Z', '20261231T004626Z', '20261231T020934Z',
+                '20261231T033007Z', '20261231T050528Z'):
+        w.writerows(pair(Path('kernel/build/reports/artifacts') / ('daily-elden-' + run), by_id))
+    check(not any(re.search(r'-vk21[678]-', row['uts']) for row in by_id.values()), 'missing boot')
+
+
+if __name__ == '__main__':
+    main()

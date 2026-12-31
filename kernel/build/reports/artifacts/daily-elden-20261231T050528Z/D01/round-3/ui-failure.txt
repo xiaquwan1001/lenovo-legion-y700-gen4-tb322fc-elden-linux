@@ -1,0 +1,11 @@
+route=pointer row_index=2 row_y=-
+row_centers= 250 380 510 770 900 1030 1160 1420 1550 1680 1810
+servo_steps=3 target_y=250 hovered_y=250 corrections=1
+prime_index=0 prime_rc=0
+row_centers= 250 380 510 770 900 1030 1160 1420 1550 1680
+servo_steps=6 target_y=510 hovered_y=none corrections=40
+target=fail:no_hover
+run=1 dev_rc=1
+t1-focus.png: No such file or directory
+{'pass': 9, 'fail': 1, 'skip': 0}
+--row 蓝牙 rc=1 page_switch=fail lock_rc=7 dev_rc=1 prime_rc=0

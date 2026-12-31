@@ -1,0 +1,3 @@
+hapticd_original=absent,auto-restart,203
+hapticd_active=1 hapticd_exe=match restarts=4
+stage: private input and sensor/BT units verified

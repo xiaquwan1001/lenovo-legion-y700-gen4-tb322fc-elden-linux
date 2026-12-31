@@ -1,0 +1,10 @@
+fixture=absent
+failed=0
+bt=powered
+dpms=Off
+bl_power=4
+837aea39d33e95a4ba272ef2a2306e5ecf9848853332d2f7b8002901d6af771d  /lib/firmware/qca/brhbtfw20.tlv
+f91354b0872f1f7680142df6852b2c8e67e3151ee2ad406b3d183a2fb539702e  /lib/firmware/qca/brhbtnv20.bin
+9a8de09a127a5943f8c23d4ee6005531b900f085740a292c9ab5a20e76db6cb5  /lib/firmware/qca/brhperifw20.tlv
+3c73215352ba6422a9f2639124d27f64ec83a4d2aa91b388439ca88ea31098d0  /lib/firmware/qca/brhperinv20.bin
+a175c8d9d0e6b38b5ae23ff0175da795b14b8268919463d2b6e1cb2bfeebc9f8  /lib/firmware/qca/tmel_peach_20.elf
