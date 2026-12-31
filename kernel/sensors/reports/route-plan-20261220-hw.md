@@ -9,7 +9,7 @@
 
 | 路线 | 现态（父代理 2026-12-20 实测 / 仓内证据） | 结论 / 下一手 |
 |---|---|---|
-| **A. 硬件解码 iris** | `/dev/video17` Iris Decoder、`/dev/video18` Iris Encoder；`v4l2-ctl --info` = `iris_driver`；`/lib/firmware/qcom/vpu/vpu35_p4.mbn` 已恢复（sha256 `9f6352d5…e6c7`，2,392,776 B；`firmware-audit` 120/120）；19 个 video 节点 = 相机 17 + iris 2 | 驱动/固件在位；**功能硬判据 = H.264/HEVC framemd5 90/90 与软解全等**。最近一次有记录的通过是 7.4 载荷 vk205（12-11）；vk212/新根建议首个窗口复跑 `out/iris-r74/framemd5-procedure.sh`。固件**不可换**上游 `_s7` test-key 件 |
+| **A. 硬件解码 iris** | `/dev/video17` Iris Decoder、`/dev/video18` Iris Encoder；`v4l2-ctl --info` = `iris_driver`；`/lib/firmware/qcom/vpu/vpu35_p4.mbn` 已恢复（sha256 `9f6352d5…e6c7`，2,392,776 B；`firmware-audit` 120/120）；19 个 video 节点 = 相机 17 + iris 2 | [vk212 + forky/sid 两轮](../../daily-next/media/reports/iris-vk212-20270101.md)：H.264 和 HEVC 每轮各 90/90 帧与软解一致。固件**不可换**上游 _s7 test-key 件 |
 | **B. GPU 版本与装载** | 内核 vk212（7.4-rc6 + 18 枚 elden commit，树 `out/kernel-r102/wt` @ `0c176e8fd`）；用户态 Mesa **26.3.2-2**、Vulkan **1.4.363**（driverVersion 26.3.2）、renderer **Adreno (TM) 830** | 新根是官方 Mesa 26.3.2-2，**T89/T70 时代的本地 Mesa 补丁/divert 不再需要**（26.3 已含 5001 表项与 lazy-memory 修）。vk212 仍用 chip id `0x44050000`（0014/0017 临时迁就 26.2.x）；切回 `44050001` 是可选内核清理，需重编+刷写窗口。**先只读核 `dpkg-divert`/`apt-mark showhold` 与 `versions/local-bins.tsv` 的 4 条旧账漂移** |
 | **C. 传感器部署** | 安全态：`elden-sensorspd` disabled/inactive、`iio-sensor-proxy` inactive、`hexagonrpcd*` masked、`/dev/fastrpc-adsp` 与 `/dev/fastrpc-cdsp(/secure)` 在；`elden-sensorproxy-sync` enabled/inactive（Type=simple，无 sensorspd 时秒退） | 恢复链**全部前置已盘点**：`sns_reg.conf` 271 B `577bae86…` + manifest 140/140 + 扁平 registry 345 + 静态件 `55ac86a0…`；**唯一未满足前置 = `/var/lib/hexagonrpc` overlay 非空**（12-19 21:53 的 4 件，阶段二前备份并清空）。最高风险 = ADSP attach 触发整机复位（#692/#737），**必须用户在场 + D22 放行 + 串口/pstore 取证窗 + 物理 POR 兜底**；禁止 `remoteproc stop`（#773）、禁止 `unmask hexagonrpcd*`（#732） |
 
@@ -20,33 +20,33 @@
 ### A.1 现状（2026-12-20）
 
 - 内核：vk212 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`；树 `out/kernel-r102/wt` HEAD `0c176e8fd` = 7.4-rc6 + 18 枚 elden commit。iris 本地载荷 = commit `b4b10830a`（`elden 0004/13: iris 视频解码（未合系列 1222157 backport + colorspace）`），文件在 `drivers/media/platform/qcom/iris/`；`CONFIG_VIDEO_QCOM_IRIS=m`。
-- 板级 DTS：`&iris { status = "okay"; }` 已进入 7.4 树的板级覆盖（v13 上游稿 `patches/upstream/elden-dts-v13-20261209/` 排 2026-12-21 投递；M3-DTS）。
+- 板级 DTS：`&iris { status = "okay"; }` 已进入 7.4 树的板级覆盖；[生产 DT 读回](../../daily-next/media/reports/artifacts/iris-vk212-20270101/info.txt#L7)与带板级固件名的上游稿不同。
 - 设备节点：`/dev/video17` = Iris Decoder、`/dev/video18` = Iris Encoder；`v4l2-ctl -d /dev/video17 --info` = `Driver name : iris_driver` / `Card type : Iris Decoder`；`readlink /sys/bus/platform/devices/aa00000.video-codec/driver` = `qcom-iris`。设备共 19 个 `/dev/video*`（相机 17 + iris 2）。
 - 固件：`/lib/firmware/qcom/vpu/vpu35_p4.mbn` 已在位（2026-12-20 从 `backup/fw/vendor/firmware/vpu35_4v.mbn` 恢复，sha256 `9f6352d526f39bc3f25b6d670ba9f4a18ebd9dea57e043683b70a301e22ee6c7`，2,392,776 B，644 root:root）；`scripts/firmware-audit.sh --check` = rc 0（设备 120 件 / 台账 120 条 / 缺失 0 / sha 不一致 0）。
 - 历史功能读数（可信基线）：
   - 2026-11-27，vk197（7.3.1 + backport 1222157）：H.264 / HEVC 各 90 帧，硬件 `h264_v4l2m2m` / `hevc_v4l2m2m` 与软解 framemd5 **90/90 全等（mismatch=0）**，ffmpeg `decode error` 0；Moonlight V+ 实际走 `hevc_v4l2m2m` on `/dev/video17`（`iris_driver`，0 decode error）。见 `archive/20261219-reports-old/iris-backport-1222157-20261127.md`。
   - 2026-12-11，vk205（7.4-rc6 载荷 + 0017/0018，UTS `…g06781135fc2d`）：`out/iris-r74/framemd5-procedure.sh` 实跑 **PASS**——capture 格式 4 项（NV12/Q08C/P010/Q10C = ubwc 分支），H.264 90/90、HEVC 90/90 mismatch=0，dmesg 6 条反例串全 0。见 `reports/iris-framemd5-s274-20261211.md`、`reports/s2-74-device-20261211.md`。
-  - **未取证项**：vk212（7.4-rc6 + 后续 commit）与 forky/sid 新根组合下**尚未见 framemd5 重跑记录**；本次只到 driver/节点级。首个设备只读/会话窗口应复跑 A.2。
+  - 2027-01-01，[vk212 + forky/sid](../../daily-next/media/reports/iris-vk212-20270101.md)：A0–A4 两轮符合，均为同一生产 boot。
 
-### A.2 可复跑的功能验证命令（设备侧；不写仓库，产物落 /tmp）
+### A.2 硬解功能判据（2027-01-01 更新入口）
 
-脚本：`out/iris-r74/framemd5-procedure.sh`（已含 3 个探针 bug 修复；本次主机侧 `bash -n` 通过）。
+旧脚本只存于临时目录，现用[宿主入口](../../daily-next/media/scripts/iris_framemd5.py)与[设备探针](../../daily-next/media/scripts/iris-probe.sh)。默认离线复核，不访问设备：
 
-```sh
-# 主机侧（只 scp 脚本；素材也可由脚本在设备上生成，需 libx264/libx265）
-scp out/iris-r74/framemd5-procedure.sh root@192.168.7.1:/tmp/
-# 设备侧：跑全流程（H.264 + HEVC，90 帧；产物 /tmp/iris-r74-framemd5/，tmpfs 重启即丢，结论当轮抄回）
-timeout -k 10 800 bash /tmp/framemd5-procedure.sh
-```
+~~~sh
+m=kernel/daily-next/media
+python3 -B "$m/scripts/test-iris-framemd5.py"
+python3 -B "$m/scripts/iris_framemd5.py" "$m/reports/artifacts/iris-vk212-20270101"
+~~~
 
-最小等效命令（若只做单路对照；硬/软解都归一到 `yuv420p`，因硬解出 NV12）：
+真机按[全链对照与独占租约步骤](../../daily-next/media/reports/iris-vk212-20270101.md#复核)执行，仅适用于本次生产 vk212 + forky/sid。
 
-```sh
-ffmpeg -c:v h264_v4l2m2m -i /tmp/t264.mp4 -vf format=yuv420p -f framemd5 hw.md5
-ffmpeg -c:v h264          -i /tmp/t264.mp4 -vf format=yuv420p -f framemd5 sw.md5
-diff <(grep -v '^#' hw.md5) <(grep -v '^#' sw.md5) | grep -c '^<'    # 期望 0
-# HEVC 同法：-c:v hevc_v4l2m2m vs -c:v hevc
-```
+- 先在主机生成同源 testsrc 短片，设备只用 /tmp；不改固件、不重载模块、不清 dmesg。
+- 核同一 boot、Linux _b、完整 UTS 和签名固件摘要。用桌面用户身份枚举和解码。
+- 不能只看输出帧数：硬解必须由对应 v4l2m2m 打开 /dev/video17，驱动与卡名均匹配 Iris；拒绝 fallback。
+- 两路均转 yuv420p，不重采样；核 PTS、DTS、帧大小与有序哈希。首路异常即停，不用另一编码器抵消。
+- dmesg 只查反例，不要求出现成功日志；空文件、前缀丢失都不能判绿。
+
+[原始帧摘要和验收边界](../../daily-next/media/reports/iris-vk212-20270101.md#对照和证据)按生产核记录，不外推至其他版本。
 
 判据（脚本已写死，逐条都要过；**不允许放宽**）：
 
@@ -57,7 +57,7 @@ diff <(grep -v '^#' hw.md5) <(grep -v '^#' sw.md5) | grep -c '^<'    # 期望 0
 | A2 | ffmpeg stderr `driver decode error` / `corrupt decoded frame` | **0** 行（这两个串不在 dmesg，在 ffmpeg stderr） |
 | A3 | `diff` 逐帧 md5 | **mismatch = 0**（90/90 全等） |
 | A4 | dmesg 反例串：`unsupported content, bit depth` / `start called before receiving last_flag` / `session error received` / `cpu watchdog error received` / `Couldn't find UBWC config` / `unknown property id` | **各 0 次** |
-| 汇总 | 脚本末行 | `PASS/FAIL: FAIL=0` → `结论：READY（90/90 与软解一致）` |
+| 汇总 | 两行结果、进程 rc=0 | 每路 sw=90、hw=90、mismatch=0；[现场表](../../daily-next/media/reports/artifacts/iris-vk212-20270101/decode.tsv) |
 
 前置只读检查（任一红先停）：
 
@@ -86,7 +86,7 @@ sha256sum /lib/firmware/qcom/vpu/vpu35_p4.mbn         # 期望 9f6352d5…e6c7
 
 ### A.4 上游化与缺口
 
-- **板级 DTS**：`&iris { status = "okay" }` 随 `elden-dts` v13 排 **2026-12-21** 投递（1 枚 `+4 行`，To andersson/konradybcio；发前三闸 `send-gate.sh check --base ca0eb21c2777` → request → 用户批 → approve → send）。上游只收 DTS/驱动，**不收厂商签名固件** ⇒ 即使 DTS 合入，本机仍依赖 `/lib/firmware/qcom/vpu/vpu35_p4.mbn`。
+- **板级 DTS**：[v13 回执](../../dts/drafts/elden-dts-v13-20261209/SENT.md)和[带板级 firmware-name 的 v2 回执](../../dts/drafts/elden-dts-v14-20261221/SENT.md)。投递不等于合入；生产 vk212 DT 无此属性，不能用当前硬解取代[板级路径对照](../../dts/reports/dts-hardware-audit-20261222.md#L62-L77)。
 - **iris 驱动本地 12 文件**（`K9`）：= 第三方 patchwork 系列 **1222157 v1**（11 贴，state=new，未合入任何树）+ 本地 4 行 `iris_vb2_signal_eos()` 垫片 + 我方 colorspace 补丁（v2/v3 已于 2026-11-28 实发；v3 patchwork 175036 `under-review`，自 11-27 Bryan 后 0 人类回复）。
 - 7.4 上游 iris 改的是另一主题（`formats[]` 去索引 + `ubwc_cfg` 门控，33 文件 +2606/−110）；静态判读（`reports/iris-static-s274-20261211.md`）：0003 在本板语义等价（走 ubwc 分支），已在 vk205 framemd5 实跑验证。**抬基线（7.5 等）时必须在 7.4/新形状上重贴这 12 文件并重跑 framemd5**，不能凭 `git am` 零冲突判过。
 - droid-juicer `!46`（Lenovo elden 固件配置）含 `qcom/vpu/vpu35_p4.mbn` 条目，等维护者合入；上游 linux-firmware **不可分发**该 vendor 件，属分发边界（`versions/firmware-manifest.tsv` 记 `vendor-only`）。
@@ -301,7 +301,7 @@ systemctl --failed --no-legend | wc -l    # 期望 0
 |---|---|---|---|
 | **G0 主机侧审计/备料（本轮已完成）** | 读报告/树/台账；`sha256sum backup/fw/vendor/firmware/vpu35_4v.mbn`（`9f6352d5…`/2392776）；`bash -n out/iris-r74/framemd5-procedure.sh`；核对 `out/kernel-r102/wt` HEAD `0c176e8fd`、DTS/catalog 值、zap 名；核对 `out/hexagonrpc-pr31-20261220/hexagonrpcd-patched.static`（`42ebf2a5…`）与 `out/denial-sensors-20261218/...`（`55ac86a0…`）；列出门序与判据 | 否（只读本机） | 本轮 |
 | **G1 设备只读复核** | `device-ctl who`；`uname -r`；`firmware-audit.sh --check`；`deploy-ssc-sensors.sh --check`（按安全态判读）；`forensic-channel.sh --check`；`zero-to-desktop-check.sh`；`dpkg -divert/hold` 与 `dpkg -V mesa-*`；`v4l2-ctl --info`；`eglinfo`/`vulkaninfo`；overlay 当前清单；`scripts/device-lock.sh` 持锁 | 只读（不启停、不写） | 首个低风险窗口 |
-| **G2 iris 功能复跑** | scp 脚本 + `framemd5-procedure.sh`（H.264+HEVC，90 帧）；A0–A4 全绿 | 仅设备 /tmp 写 + 解码运行（不改系统文件；建议普通桌面用户） | G1 后、用户会话窗口 |
+| **G2 iris 功能复跑** | [H.264 与 HEVC 对帧](../../daily-next/media/reports/iris-vk212-20270101.md)，每路 90 帧；A0–A4 | 仅设备 /tmp 写 + 普通桌面用户解码 | G1 后、用户会话窗口 |
 | **G3 GPU 5001 可选清理** | 撤 0014/0017（catalog+DT 同回 `44050001`）重编内核 + 模块 + 刷 `boot_b` + 冷启；判据 = G1 GPU 集全绿；回滚 = vk212 签名件 | **是**（内核构建 + 刷写 + 重启） | 仅用户明确要求上游对齐时；非必须 |
 | **G4 传感器单变量 attach** | 用户放行 D22 + 在场；清 overlay + 备份；`--arm`；单次 `systemctl start`（保持 disabled）；成功/失败判据；失败 `--collect` 并停手 | **是**（启服务/写设备；失败可能整机复位） | 用户窗口 + 取证通道 PASS 后 |
 | **G5 sensorspd enable + 冷启验证** | 仅 G4 全绿后：`enable` + `--arm` + 冷启一次；S-with 判据 | **是**（重启） | G4 通过后、用户在场 |
@@ -324,7 +324,7 @@ systemctl --failed --no-legend | wc -l    # 期望 0
 
 **需上机项（由父代理按 G1–G5 门序排窗口）**：
 - 只读（低风险）：`device-ctl who`/`uname -r`/`boot_b` sha；`firmware-audit.sh --check`；`zero-to-desktop-check.sh`；`deploy-ssc-sensors.sh --check`；`forensic-channel.sh --check`；iris driver/节点/固件 sha；GPU 装载判据（dmesg/eglinfo/vulkaninfo/renderD128）；`dpkg -divert/list`/`apt-mark showhold`/`dpkg -V mesa-*`；`/var/lib/hexagonrpc` 清单与 `sns_reg.conf`/manifest/registry 只读门。
-- 运行/写（需窗口）：G2 iris framemd5 脚本（写 /tmp + 解码运行）；G3 可选 5001 内核切换（重编+刷 `boot_b`+重启）；G4 清 overlay/备份 + 单次 `start elden-sensorspd`（+ 若采用 PR31 候选件则换二进制）；G5 `enable`+冷启；任何 rootfs 重建后补回固件。
+- 运行/写（需窗口）：G3 可选 5001 内核切换（重编+刷 `boot_b`+重启）；G4 清 overlay/备份 + 单次 `start elden-sensorspd`（+ 若采用 PR31 候选件则换二进制）；G5 `enable`+冷启；任何 rootfs 重建后补回固件。
 - **用户物理项**：D22 书面放行；在场 + 物理 POR 兜底；横置/竖持看旋转、目视屏幕/触控（如做端到端验收）；设备锁窗口内不并行操作。
 
 ### D.4 证据与指针（复核入口）

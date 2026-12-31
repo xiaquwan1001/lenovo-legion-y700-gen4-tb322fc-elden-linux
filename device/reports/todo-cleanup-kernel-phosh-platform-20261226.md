@@ -23,12 +23,12 @@
 
 | # | 条目 | 来源 file:line | 现状判定 | 下一步归属 | 证据指针 | task id |
 |---|---|---|---|---|---|---|
-| K1 | iris 硬件解码：vk212+forky/sid 新根未复跑 framemd5 | `kernel/sensors/reports/route-plan-20261220-hw.md:29` | **需上机** | device | 该报告 §A.2 判据 A0–A4；`kernel/dts/reports/dts-hardware-audit-20261222.md:58` 同证未上机 | t-20261226-ef6020 |
+| K1 | Iris 硬件解码：vk212 + forky/sid | [A0–A4](../../kernel/sensors/reports/route-plan-20261220-hw.md#L31-L60) | 两轮 × 两路各 90/90 | — | [生产核对帧](../../kernel/daily-next/media/reports/iris-vk212-20270101.md)，不能用 K5 代替 | t-20261226-ef6020 |
 | K2 | `versions/local-bins.tsv` 4 条 divert 旧账与新根漂移（主机只读核对） | `kernel/sensors/reports/route-plan-20261220-hw.md:166` | **主机可推进** | host | 12-25 交付已实测 phoc 为 stock 0.59.0-1（无 divert）；需 dpkg-divert/apt-mark 现查 | t-20261226-6328b5 |
 | K3 | GPU chip id 5001 切回（0014/0017 临时降级清理） | `kernel/sensors/reports/route-plan-20261220-hw.md:13` | **主机可推进**（评估；刷写需另批） | host | Mesa 26.3.2 同时认 5000/5001 ⇒ 可选清理，须重编+刷 boot_b | t-20261226-6328b5 |
 | K4 | T124 GPU hang 历史未结项 | `kernel/sensors/reports/route-plan-20261220-hw.md:180,294` | **需上机** | device | Mesa 26.3.2/vk212 上复现与否未取样 | t-20261226-8c761c |
-| K5 | DTS audit 0019（iris firmware-name/WL2868C/BT/触觉/TNOC）未重建内核未上机 | `kernel/dts/reports/dts-hardware-audit-20261222.md:58` | **需上机** | device | 补丁 `kernel/dts/patches/local/dts-audit-20261222/`；上机判据同报告 §3 | t-20261226-3a67b0 |
-| K6 | `elden-dts-v14-20261221` 待 12-28 投递（patchwork/bot 复核表空） | `kernel/dts/drafts/elden-dts-v14-20261221/SENT.md:5,30,36` | **仅上游等待** / 需人工放行 | human | v13 已于 12-21 发出（Result 250）；v14 改动为板级 firmware-name | t-20261226-1f71d7 |
+| K5 | DTS audit 0019 | [上机记录 §4](../../kernel/dts/reports/dts-hardware-audit-20261222.md#L62-L77) | 另一内核 RAM 启动取证，未部署 | — | Iris 板级固件名、各 24 帧；WL2868C、BT、触觉读回。§3 是此前的记录，不据此重派 | t-20261226-3a67b0 |
+| K6 | Iris 板级 firmware-name v2 | [投递回执](../../kernel/dts/drafts/elden-dts-v14-20261221/SENT.md) | 2026-12-28 Result 250 | upstream | 不重复投递 | t-20261226-1f71d7 |
 | K7 | `elden-dts-boot-draft-20261216` 改期 12-29（12-25 频率门 BLOCKED、receipt 过期） | `kernel/dts/reports/elden-dts-boot-draft-timeliness-20261225.md:62,63` | **仅上游等待** | human | 当天须重跑 check/request/approve/send + 同日发已批 reply（`f30c29a9…`） | t-20261226-a660d9 |
 | K8 | audioreach-topology PR #99 rework 外发（force-push/PR body/ping/CI） | `kernel/audio/reports/audioreach-topology-99-rework-20261226.md:94` | **需人工裁决**（外发放行） | human | 4 件全未执行；receipt TTL 4h；设备读数已回填 | t-20261226-07e863 |
 | K9 | audioreach #99 新 tplg 开机加载路径（initramfs）持久生效 | `kernel/audio/reports/audioreach-topology-99-device-20261226.md:107` | **需上机**（写 boot 槽） | device | rootfs+card rebind 已上机 PASS；boot 加载件仍 stock | t-20261226-4875f4 |
@@ -156,7 +156,7 @@
 | **HB-4** | [device] App 网格首滑抖动人工观感/录屏复核 | 设备无 `wf-recorder`/`kooha`，Wayland 录屏链路未就绪 ⇒ **人眼或外部录屏**判「不抽搐」 | `phosh/ux/app-grid-jitter/reports/ux-app-grid-jitter-single-patch-20261224.md:87`；t-20261226-a044f1 |
 | **HB-5** | [device] stevia !350 真手指/竖屏/长按候选/KEY_DRAG | 本轮只横屏 transform 270 + 注入触摸；**真手指落点手感/竖屏拇指可达性/长按候选**必须人工；且需看屏 | `phosh/stevia/stevia-350/reports/stevia-350-rework-device-20261226.md:103-113`；t-20261226-742db7 |
 | **HB-6** | [device] ATL !383 listener 点击闭环（out-of-route，按任务要求标注） | headless weston 无输入注入；需在真机对话框**点 OK/Cancel**看 listener 回调 | `device/reports/device-tests-atl-gtk-misc-20261226.md:17,62,93`；t-20261226-c48902 |
-| 其他需上机（不需看屏，但需设备窗口/批准） | `sensors` 3.9-4elden/libssc 部署、`phoc` OSK 超时补测、`sensors` GET_ATTRIBUTES 探测、`dts` 0019 上机复验、`iris` framemd5 复跑、KSU root 验证、`integrity` droidloom 探针、`hostnet` 冷启三场景、`audioreach` boot 路径、`forensic` kdump/ESP | 需设备开启/窗口/重启；部分需用户批准（重启/切槽/写盘） | 见 §1–§9 各任务 |
+| 其他需上机（不需看屏，但需设备窗口/批准） | `sensors` 3.9-4elden/libssc 部署、`phoc` OSK 超时补测、`sensors` GET_ATTRIBUTES 探测、KSU root 验证、`integrity` droidloom 探针、`hostnet` 冷启三场景、`audioreach` boot 路径、`forensic` kdump/ESP | 需设备开启/窗口/重启；部分需用户批准（重启/切槽/写盘） | 见 §1–§9 各任务 |
 
 ## 11. 边界与未做（如实）
 

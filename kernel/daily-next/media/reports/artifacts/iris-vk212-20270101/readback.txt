@@ -1,0 +1,5 @@
+b8e0873a8c33e4d7fba3c788d46140d6f25aede0943d7dd202bc9605625084b9  /proc/sys/kernel/random/boot_id
+dmesg_lines=2684 iris_lines=0
+module=qcom_iris refs=0 state=Live
+video17=qcom-iris-decoder
+video18=qcom-iris-encoder

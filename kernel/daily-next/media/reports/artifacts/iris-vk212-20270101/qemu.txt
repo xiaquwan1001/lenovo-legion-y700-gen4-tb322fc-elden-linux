@@ -1,0 +1,6 @@
+[qemu] 用时 12 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)

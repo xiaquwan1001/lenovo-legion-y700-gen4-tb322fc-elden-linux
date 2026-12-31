@@ -1,0 +1,23 @@
+--- run2/info.txt
++++ run1/info.txt
+@@ -7 +6,0 @@
+-aa00000.video-codec driver=qcom-iris compatible=qcom,sm8750-iris status=okay firmware-name=absent
+@@ -30 +29 @@
+-stage=info dmesg_lines=2679 errors=0 prefix=intact state=unchanged
++stage=info dmesg_lines=2668 errors=0 prefix=intact state=unchanged
+--- run2/h264.txt
++++ run1/h264.txt
+@@ -158 +158 @@
+-frame=   90 fps=0.0 q=-0.0 Lsize=       7KiB time=00:00:03.00 bitrate=  19.8kbits/s speed=33.1x elapsed=0:00:00.09
++frame=   90 fps=0.0 q=-0.0 Lsize=       7KiB time=00:00:03.00 bitrate=  19.8kbits/s speed=32.8x elapsed=0:00:00.09
+@@ -261 +261 @@
+-stage=h264 dmesg_lines=2679 errors=0 prefix=intact state=unchanged
++stage=h264 dmesg_lines=2668 errors=0 prefix=intact state=unchanged
+--- run2/hevc.txt
++++ run1/hevc.txt
+@@ -30 +30 @@
+-frame=   90 fps=0.0 q=-0.0 Lsize=       7KiB time=00:00:03.00 bitrate=  19.8kbits/s speed=39.5x elapsed=0:00:00.07
++frame=   90 fps=0.0 q=-0.0 Lsize=       7KiB time=00:00:03.00 bitrate=  19.8kbits/s speed=38.9x elapsed=0:00:00.07
+@@ -261 +261 @@
+-stage=hevc dmesg_lines=2679 errors=0 prefix=intact state=unchanged
++stage=hevc dmesg_lines=2668 errors=0 prefix=intact state=unchanged

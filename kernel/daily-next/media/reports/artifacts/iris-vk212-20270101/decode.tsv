@@ -1,0 +1,3 @@
+codec	device	sw	hw	mismatch	input_sha256
+h264	/dev/video17	90	90	0	e0eaf15257c3a4a38bc73dad37dfdffa9aa65fe515afad6c5b4f338b5ea81416
+hevc	/dev/video17	90	90	0	cda1480d824ab9b4046a903dd6a13c9b2cde90324e2eaf6cf68b9f46015004bc

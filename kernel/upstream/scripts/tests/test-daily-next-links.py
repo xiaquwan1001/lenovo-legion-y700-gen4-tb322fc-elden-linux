@@ -159,7 +159,7 @@ class DailyLinks(unittest.TestCase):
     def test_acceptance_cards(self):
         plan = Path('kernel/build/drafts/vk214-daily-acceptance.md')
         headings = re.findall(r'^### (D\d\d .+)$', read(plan), re.M)
-        for leaf, card in (('audio-haptics', 'D03'), ('suspend', 'D08')):
+        for leaf, card in (('audio-haptics', 'D03'), ('media', 'D06'), ('suspend', 'D08')):
             with self.subTest(leaf=leaf):
                 title, = [h for h in headings if h.startswith(card + ' ')]
                 anchor = title.lower().replace(' ', '-')

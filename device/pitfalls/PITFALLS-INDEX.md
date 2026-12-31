@@ -768,3 +768,4 @@
 | 735 | **#955** fastboot boot 只合 active 槽 dtbo：active=a（stock Android）必卡 Lenovo logo 回 fastboot | [955-fastboot-boot-只合-active-槽-dtbo-active-a-stock-Android-必卡-Lenovo-logo-回-fastboot.md](sessions/955-fastboot-boot-只合-active-槽-dtbo-active-a-stock-Android-必卡-Lenovo-logo-回-fastboot.md) |
 | 736 | **#956** 切槽读回要匹配完整 fastboot 键；`qbootctl -x` 不是成功位 | [956](sessions/956-slot-switch-readback.md) |
 | 737 | **#957** boot v2 只改参数不能只比较载荷：重打包可能改 OS 版本、丢尾部 | [957](sessions/957-boot-v2-cmdline.md) |
+| 738 | **#958** dmesg 没有 Iris 字样不能判定硬解不可用 | [958](../../kernel/display/pitfalls/sessions/958-iris-silent-dmesg.md) |

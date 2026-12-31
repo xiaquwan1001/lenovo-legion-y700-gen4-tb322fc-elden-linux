@@ -1,7 +1,7 @@
 # 硬件能力集合（CAPABILITIES）— 这块板子「应该有什么、现在到哪一步」
 
 > **口径**：一行 = 一个**硬件块**；五桶 = ①无驱动 ②有驱动未部署（CONFIG/DT/服务） ③未模块化（=m/=y 之争） ④未上游化（树外/未投） ⑤已达成。
-> **最后核实**：2026-11-27（vk189 / `7.3.1-debug-vk189-suspend` / Debian 13 磁盘根 + systemd）。
+> **整表基线**：2026-11-27（vk189 / `7.3.1-debug-vk189-suspend` / Debian 13 磁盘根 + systemd）。 §0 计数保留当时口径；2027-01-01 单独复核 §1 第 2 项。
 > **真源（细节与逐条证据只在报告里）**：
 > - 驱动/DT 面 = `archive/20261219-reports-old/hw-capability-drivers-20261127.md`（vendor DT 枚举 × 主线对照 × 五桶）
 > - 固件面 = `archive/20261219-reports-old/hw-capability-firmware-20261127.md`（27 条请求路径 × 本机 × linux-firmware × 可否分发）
@@ -27,7 +27,7 @@
 | # | 硬件块 | 驱动/部署现状 | 固件 | 上游化 | 桶 |
 |---|---|---|---|---|---|
 | 1 | 相机整栈（CAMSS+2×CCI+CSIPHY+s5kjns/gc08a8/gt9764+wl2868c+闪光灯+camcc） | 已绑定，17 `/dev/video*` + 1 media，`cam-mode-off.service` disabled | 无 | camss sm8750 树外（M4 系列） | ⑤+④ |
-| 2 | 硬件视频解码 iris（`video-codec@aa00000`） | `CONFIG_VIDEO_QCOM_IRIS=m`；Q36 已解（backport 1222157 → `/dev/video17/18`，framemd5 90/90）；板级 `&iris{okay}` 随 elden-dts v13（N3，排 12-21）投 | `qcom/vpu/vpu35_p4.mbn` 在位（= vendor `vpu35_4v.mbn` 改名，sha `9f6352d5…`；**不可换**上游 `_s7` test-key 件，实测 TZ `-22`；见 `reports/fw-vpu35-p4-restore-20261220.md`） | 板级 DTS 未提交（N3） | **②+④** |
+| 2 | 硬件视频解码 Iris（video-codec@aa00000） | [vk212 + forky/sid 对帧](../../../kernel/daily-next/media/reports/iris-vk212-20270101.md)：两轮 H.264、HEVC 均 90/90，解码节点 /dev/video17 | [厂商签名件](../../reports/fw-vpu35-p4-restore-20261220.md)，不可换上游 test-key 件 | [板级 DTS v2 投递回执](../../../kernel/dts/drafts/elden-dts-v14-20261221/SENT.md)，不代表合入 | ⑤ 本机功能；④ 驱动差异 |
 | 3 | GPU（adreno + GMU `3d37000.gmu`） | 已绑定（GMU 由 adreno 消费，无独立 driver 属设计） | `qcom/gen80000_{gmu,sqe,aqe}` 与上游同 sha | 本板 `gmu@3d37000/0x68000` 与上游 `3d6c000` 不同（跟随 vendor，未证） | ⑤ |
 | 4 | 显示（MDSS/DPU/DSI×2/PHY×2/panel/背光） | `card0-DSI-1=connected`，`aw99706-backlight` | 无 | — | ⑤（Q28 坏发为既有风险，见 `archive/20261219-reports-old/q28-DOSSIER.md`） |
 | 5 | 触屏 novatek NT36536 | `spi0.0→novatek-nvt36xxx-spi`，`event4` | `novatek_ts_csot_3k_fw.bin`（厂商批次件，不可分发） | 驱动/binding 上游 404 ⇒ 扩展主线 `novatek-nvt-ts` | ⑤+④ |
@@ -64,8 +64,8 @@
 - **上游化（新增，两行宏 + 一行 DT）**：`coresight-tpda` / `coresight-ctcu` 补 `MODULE_DEVICE_TABLE`；`sm8750.dtsi`（与 kaanapali 同族）的 `tn@` 补 `arm,primecell-periphid`。草稿已在 `patches/upstream/coresight-moduletable-20261127/`。
   ⚠ 先 `make olddefconfig` 再读符号：在机 `build/daily/.config` 是 **11-16** 生成的，而 `st21nfca` 文件 **11-25** 才进树 ⇒ 现在跑 `grep ST21NFCA .config` 是 `(absent)`，属于「config 早于树内容」而不是「树里没驱动」（`scripts/capability-audit.sh` 已把这两种成因分开提示）。
 - ~~NFC~~：**不投入** —— 本机无 NFC 硬件（G1-10 已取消）。别再因为「DT 里有 `nfc@8` 节点」去开 CONFIG（那是多 SKU 共用模板，且 `&i2c0` 使能曾致硬关机 `PITFALLS #108`）。
-- **iris**：`&iris{okay}` 板级覆盖随 `elden-dts` v13（N3，排 2026-12-21）投；固件保持 vendor 签名件 `/lib/firmware/qcom/vpu/vpu35_p4.mbn`（**不可换**上游 `vpu35_p4_s7.mbn` test-key 件，TZ `-22` 已实测）；价值判定/恢复/防误判 = `reports/fw-vpu35-p4-restore-20261220.md`。
-- **iris 解码取证链（Q36）**：vk197 单变量上机（DT + 签名固件已活、真解码仍红）= `archive/20261219-reports-old/dt-vk197-adsp-iris-20261127.md`；静态代码判读（根因层 = 驱动 DRC / 首帧前 IPSC，非 inst ERROR）= `archive/20261219-reports-old/iris-decode-static-20261127.md`。
+- **Iris 固件**：生产核未设 firmware-name，校验 [qcom/vpu/vpu35_p4.mbn](../../versions/firmware-manifest.tsv#L117)；另有[显式板级路径的 RAM 启动对照](../../../kernel/dts/reports/dts-hardware-audit-20261222.md#L62-L77)。
+- **Iris 取证链（Q36）**：[vk197 节点已有但解码失败](../../../kernel/dts/archive/20261219-reports-old/dt-vk197-adsp-iris-20261127.md) → [首帧与 DRC](../../../kernel/display/archive/20261219-reports-old/iris-decode-static-20261127.md) → [回移后逐帧对照](../../../kernel/display/archive/20261219-reports-old/iris-backport-1222157-20261127.md)。
 - **固件门禁（已落地 2026-11-27）**：A2 曾因默认 `KDIR=build/vk151` 消失而**静默失效**（覆盖面 3/27）⇒ 现为 `MODULE_FIRMWARE ∪ required-firmware.tsv`（31 条），KDIR 三级解析、失败打 **`SKIP A2`**（不再假装通过），三态 `ok / MISS / MISS(vendor)`；门有牙齿已自测（删 `qca/tmel_peach_20.elf` ⇒ 恰好 1 条 MISS、rc=1）。清单 = `rootfs/debian/elden-firmware/required-firmware.tsv`（加硬件只改它），报告 `archive/20261219-reports-old/firmware-gate-a2-20261127.md`。
 - **不投入（已有裁决，逐项理由与重开条件见 §5）**：TEE/SPU、Gunyah、PMIH010x、FM/ST54、NFC、Modem、SOCCOP、vendor `bl@11`/`bias@3e`、双口快充选口、suspend 掉电率量化。
 
@@ -76,7 +76,7 @@
 | 相机被 `cam-mode-off` 主动卸载、`/dev/video*`=0 | **相机栈常驻**：cam 模块 10 个在 `lsmod`、17 video + 1 media、服务 disabled |
 | 「树内没有 st21nfca 驱动」 | **驱动在树**（`drivers/nfc/st21nfca/` 7 文件），缺的是 CONFIG + DT |
 | `aw99706` / `phy-nxp-ptn3222` 未上游 | **均已在 torvalds master**，④ 只剩本地 delta |
-| Q36「`/dev/video*` 零个 ⇒ 无硬件解码」 | 17 个 video **全是相机**；`dmesg\|grep -ci iris`=0 ⇒ iris 仍不可用，但**判据要换成 DT status + iris 日志** |
+| Q36 按 video 节点总数或 dmesg 里 Iris 行数判断硬解 | [反例：日志零命中，硬解可用](../../../kernel/display/pitfalls/sessions/958-iris-silent-dmesg.md)。按驱动、FFmpeg 实际设备和逐帧对照判断；日志只排错误。 |
 | lane A 把 NFC 记为「桶② 有驱动未部署」 | **推翻**：本机**无 NFC 硬件**（`TASKS/G1.md` G1-10 = ❌，五条取证 + `PITFALLS #108`；vendor DT 里 `st21nfc` 是**总线 disabled 的共用模板**）⇒ 该行改 ❌，桶② 计数 7→6 |
 | CAPABILITIES 曾把 QCE 记为「桶② 未开 CONFIG」 | **降级**：上游 `CRYPTO_DEV_QCE` 明确 `depends on (BROKEN && ARCH_QCOM)`（`drivers/crypto/Kconfig:529`，注释写与 secure world 抢硬件）⇒ **真机开不出来**，属上游 BROKEN，不是我们的缺口（`archive/20261219-reports-old/capbatch-vk194-20261127.md` §0） |
 | CAPABILITIES 曾建议 `ATH12K y→m` | **撤回**：WiFi 需开机即起（initramfs 不装模块），改 `=m` 会把时序风险搬进 early boot；MHI 竞态已有 `ath12k-load.sh` 兜底 ⇒ **保持 `=y`** |

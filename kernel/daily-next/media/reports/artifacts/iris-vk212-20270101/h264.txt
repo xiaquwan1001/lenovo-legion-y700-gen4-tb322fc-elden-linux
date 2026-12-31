@@ -1,0 +1,261 @@
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+forky/sid
+Active slot: _b
+b8e0873a8c33e4d7fba3c788d46140d6f25aede0943d7dd202bc9605625084b9  /proc/sys/kernel/random/boot_id
+9f6352d526f39bc3f25b6d670ba9f4a18ebd9dea57e043683b70a301e22ee6c7  /lib/firmware/qcom/vpu/vpu35_p4.mbn
+desktop_uid=1001 iris_refs=0 pstore=empty
+e0eaf15257c3a4a38bc73dad37dfdffa9aa65fe515afad6c5b4f338b5ea81416  h264.mp4
+--- sw stderr ---
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'h264.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.3.100
+  Duration: 00:00:03.00, start: 0.000000, bitrate: 64 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 640x480 [SAR 1:1 DAR 4:3], 59 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.11.100 libx264
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> rawvideo (native))
+Output #0, framemd5, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: rawvideo (I420 / 0x30323449), yuv420p(progressive), 640x480 [SAR 1:1 DAR 4:3], q=2-31, 110592 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 rawvideo
+      handler_name    : VideoHandler
+[out#0/framemd5] video:40500KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   90 fps=0.0 q=-0.0 Lsize=       7KiB time=00:00:03.00 bitrate=  19.8kbits/s speed=38.1x elapsed=0:00:00.07
+--- sw framemd5 ---
+#format: frame checksums
+#version: 2
+#hash: MD5
+#software: Lavf63.16.100
+#tb 0: 1/30
+#media_type 0: video
+#codec_id 0: rawvideo
+#dimensions 0: 640x480
+#sar 0: 1/1
+#stream#, dts,        pts, duration,     size, hash
+0,          0,          0,        1,   460800, 97d6426b810f931caeb6261d9be11fdb
+0,          1,          1,        1,   460800, 1bb192c16137242b1f33ee4af728aa33
+0,          2,          2,        1,   460800, e1d0cc59d99b1703ff486ef412d5bc87
+0,          3,          3,        1,   460800, c753a34bfe43805fa07ef50549757638
+0,          4,          4,        1,   460800, 74019f4b6a353762ea776752ee33772e
+0,          5,          5,        1,   460800, 6132e6fded7778f1450ec1752c7725a9
+0,          6,          6,        1,   460800, 9021f3bc40fdd1de3ccf49d5d58ada08
+0,          7,          7,        1,   460800, 9fda0d52f63cf3b59821f353c732a309
+0,          8,          8,        1,   460800, 571536cbe98d208100d8ccbf82f54d3f
+0,          9,          9,        1,   460800, 19ba2c8411f7fc148e14c79d6cfc12bc
+0,         10,         10,        1,   460800, f759c3c258b6ca4ea8a1d854d42a16e1
+0,         11,         11,        1,   460800, a1a853cc082ad1cc7c08a8cb5d646d3e
+0,         12,         12,        1,   460800, b9d58731a030986a6aa50301854db051
+0,         13,         13,        1,   460800, 1107b86684316f70beb9f557b7f9be5d
+0,         14,         14,        1,   460800, 5ca7a03921a71b61da004005413f6b80
+0,         15,         15,        1,   460800, 2281b48352c99ff1594ca8830a2d4abd
+0,         16,         16,        1,   460800, 1cd40c7b232daefb2012df6972bff9bd
+0,         17,         17,        1,   460800, fa0d2138512e0d3fc330ac6aa6722920
+0,         18,         18,        1,   460800, 00079e6b0e9b57697dab9fb06704fb94
+0,         19,         19,        1,   460800, 9f781f49d8f73f872066f4f26284e456
+0,         20,         20,        1,   460800, 1bdaec88aca88a8fae38e1113f6c0a84
+0,         21,         21,        1,   460800, 804219f5fa6deb04c9253d7d73624c4b
+0,         22,         22,        1,   460800, 935026092f0fec03f532c99aad071cde
+0,         23,         23,        1,   460800, 531587d05e57decb16484b3c575dfebb
+0,         24,         24,        1,   460800, c9bc766d900d117cf040d141e72b429f
+0,         25,         25,        1,   460800, ba6757b071ecb8acf76cc57311c77a40
+0,         26,         26,        1,   460800, 0745d08f4bdddf6a43eead570eadb833
+0,         27,         27,        1,   460800, fb1aa8d82a69300bdf2262e9f429a234
+0,         28,         28,        1,   460800, 370580ad1a05b1aeb3aef445ed0879cd
+0,         29,         29,        1,   460800, bc31bb5f8c39bb3c70c5152b5c52c19a
+0,         30,         30,        1,   460800, a950c1ec3478ba7f68a655876ee0a341
+0,         31,         31,        1,   460800, 869014e5af66247be6fdb0c98f3e58e9
+0,         32,         32,        1,   460800, e54a5670f02d736129f1ea94ddc872e7
+0,         33,         33,        1,   460800, 85e021809ba9d83a9803ea81fe3f7f9e
+0,         34,         34,        1,   460800, cd4a967a37cca66150fec52c9a8df1ca
+0,         35,         35,        1,   460800, 86d84bcdfd2314210afb585fd8a16f3a
+0,         36,         36,        1,   460800, 0f1cd1a2a0fdfc2876c8b6fddabf2f47
+0,         37,         37,        1,   460800, 626203a4cf2db0abad5836b354786d2c
+0,         38,         38,        1,   460800, 9cbcb4cec24e17f11d90142766954bf8
+0,         39,         39,        1,   460800, fb0d451a5a4225c176dd555a62f819ec
+0,         40,         40,        1,   460800, 49c0364f713d0ae7c6520d524f7a4f2d
+0,         41,         41,        1,   460800, b3b4fe806f5fcd3f0ab8d1a63da5e5d6
+0,         42,         42,        1,   460800, f0e6cb02cb96dd48abb82af01f6291a7
+0,         43,         43,        1,   460800, 55b252585c8500029e333be07b4e3997
+0,         44,         44,        1,   460800, 84e30fa5dbf330378d20b988bca9dcfb
+0,         45,         45,        1,   460800, 36d3a08027194b2eeb094c88c85d9d71
+0,         46,         46,        1,   460800, 34a54bd28a37d9e90b490ab63f20b0f2
+0,         47,         47,        1,   460800, 89fbce3589150e58c1b90fe12d0dab7e
+0,         48,         48,        1,   460800, 585c7f859d11bb2405ea9dca1a1459e8
+0,         49,         49,        1,   460800, a04670631592cdaa0da38da02111abda
+0,         50,         50,        1,   460800, 99a7c2dc290d0f0ddf74630608e08380
+0,         51,         51,        1,   460800, 35407e03c09763761d6221c48b80d68f
+0,         52,         52,        1,   460800, f275513f724a97e4a66dbf8c2532050e
+0,         53,         53,        1,   460800, c92eb11d0f89e5d2e04ac937041369e8
+0,         54,         54,        1,   460800, 27f3b68c271df3917ecddb56aea8d8d3
+0,         55,         55,        1,   460800, 4bc40dbb2901f379026289bc29c7b2c8
+0,         56,         56,        1,   460800, 2f75fd81ef3a503a682b64e5ee678da7
+0,         57,         57,        1,   460800, 48bab0fac38ff97e45360b8fb37fc364
+0,         58,         58,        1,   460800, 16737395ab25b072c57be593daf5c633
+0,         59,         59,        1,   460800, cca0c85b7745e7f546c5dd6ee1249009
+0,         60,         60,        1,   460800, 2d0f60a4b1a3e4b6cf6fec1daf7ad39f
+0,         61,         61,        1,   460800, 1a7407dc7c0f5e8fbd0222d62d6b8de0
+0,         62,         62,        1,   460800, 9bae5c5d6a3b865123c8c2fb5ce1b18e
+0,         63,         63,        1,   460800, dd3aedb531e9b59fd58028a038439d39
+0,         64,         64,        1,   460800, f733d5913c2c9d35f7c50d4e6877adff
+0,         65,         65,        1,   460800, 52861b48fc426feac044477d40a74759
+0,         66,         66,        1,   460800, 95ffcae0455d392c0f199d40815fca87
+0,         67,         67,        1,   460800, 3f943a9bb1695f6a62705535dde40f10
+0,         68,         68,        1,   460800, 487bf347007374a5df6b63b6217073b9
+0,         69,         69,        1,   460800, bd7eec246721da13c58241e65ea46d9d
+0,         70,         70,        1,   460800, fbd82818a94cd63f448ee6182a947c32
+0,         71,         71,        1,   460800, b96133cfab8f7a0be23e73b177fa1bf1
+0,         72,         72,        1,   460800, a3a8f1607eed395e7962b1ff007f81b9
+0,         73,         73,        1,   460800, 9cf0ecf99053f96275cf65a47e587329
+0,         74,         74,        1,   460800, 6f5ecd04d0d15ba1fa7939476d2d91fc
+0,         75,         75,        1,   460800, 6756c9a3196f5e42949cc78eebbd6e80
+0,         76,         76,        1,   460800, 57aea3257018543c4b3ec53c6b40e0a6
+0,         77,         77,        1,   460800, 276bb0dcaa1531ce2b5da7335e6dda9f
+0,         78,         78,        1,   460800, 94e48445ad976d6a8b262731f79769f2
+0,         79,         79,        1,   460800, c34fb7104c3437631ceba14fbef3cb04
+0,         80,         80,        1,   460800, 40454010bba7711dc96b7ed07d740c73
+0,         81,         81,        1,   460800, 456235882b06df491158a1b5e1a9032b
+0,         82,         82,        1,   460800, 43472ff5465165ad883b75c236811aa8
+0,         83,         83,        1,   460800, bb88e26c8fa3bc2d790c56a857a8bb3e
+0,         84,         84,        1,   460800, 87ed0f484dfaec2c4219420a1c14360c
+0,         85,         85,        1,   460800, cb03a036bea383c8fa696193abad85b1
+0,         86,         86,        1,   460800, b99454ffb704327e4434a175c775e236
+0,         87,         87,        1,   460800, 7132e2e32e83547599b916b078a41599
+0,         88,         88,        1,   460800, 6d86ef800bdcf1c64840f0e8ed62ecb6
+0,         89,         89,        1,   460800, c64c9f72088d61df46193bb7634c0d0b
+--- sw rc=0 ---
+--- hw stderr ---
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'h264.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.3.100
+  Duration: 00:00:03.00, start: 0.000000, bitrate: 64 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 640x480 [SAR 1:1 DAR 4:3], 59 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.11.100 libx264
+[h264_v4l2m2m] Using device /dev/video17
+[h264_v4l2m2m] driver 'iris_driver' on card 'Iris Decoder' in mplane mode
+[h264_v4l2m2m] requesting formats: output=H264/none capture=NV12/yuv420p
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (h264_v4l2m2m) -> rawvideo (native))
+Output #0, framemd5, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.16.100
+  Stream #0:0(und): Video: rawvideo (I420 / 0x30323449), yuv420p(tv, bt709, progressive), 640x480 [SAR 1:1 DAR 4:3], q=2-31, 110592 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.24.100 rawvideo
+      handler_name    : VideoHandler
+[out#0/framemd5] video:40500KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   90 fps=0.0 q=-0.0 Lsize=       7KiB time=00:00:03.00 bitrate=  19.8kbits/s speed=33.1x elapsed=0:00:00.09
+--- hw framemd5 ---
+#format: frame checksums
+#version: 2
+#hash: MD5
+#software: Lavf63.16.100
+#tb 0: 1/30
+#media_type 0: video
+#codec_id 0: rawvideo
+#dimensions 0: 640x480
+#sar 0: 1/1
+#stream#, dts,        pts, duration,     size, hash
+0,          0,          0,        1,   460800, 97d6426b810f931caeb6261d9be11fdb
+0,          1,          1,        1,   460800, 1bb192c16137242b1f33ee4af728aa33
+0,          2,          2,        1,   460800, e1d0cc59d99b1703ff486ef412d5bc87
+0,          3,          3,        1,   460800, c753a34bfe43805fa07ef50549757638
+0,          4,          4,        1,   460800, 74019f4b6a353762ea776752ee33772e
+0,          5,          5,        1,   460800, 6132e6fded7778f1450ec1752c7725a9
+0,          6,          6,        1,   460800, 9021f3bc40fdd1de3ccf49d5d58ada08
+0,          7,          7,        1,   460800, 9fda0d52f63cf3b59821f353c732a309
+0,          8,          8,        1,   460800, 571536cbe98d208100d8ccbf82f54d3f
+0,          9,          9,        1,   460800, 19ba2c8411f7fc148e14c79d6cfc12bc
+0,         10,         10,        1,   460800, f759c3c258b6ca4ea8a1d854d42a16e1
+0,         11,         11,        1,   460800, a1a853cc082ad1cc7c08a8cb5d646d3e
+0,         12,         12,        1,   460800, b9d58731a030986a6aa50301854db051
+0,         13,         13,        1,   460800, 1107b86684316f70beb9f557b7f9be5d
+0,         14,         14,        1,   460800, 5ca7a03921a71b61da004005413f6b80
+0,         15,         15,        1,   460800, 2281b48352c99ff1594ca8830a2d4abd
+0,         16,         16,        1,   460800, 1cd40c7b232daefb2012df6972bff9bd
+0,         17,         17,        1,   460800, fa0d2138512e0d3fc330ac6aa6722920
+0,         18,         18,        1,   460800, 00079e6b0e9b57697dab9fb06704fb94
+0,         19,         19,        1,   460800, 9f781f49d8f73f872066f4f26284e456
+0,         20,         20,        1,   460800, 1bdaec88aca88a8fae38e1113f6c0a84
+0,         21,         21,        1,   460800, 804219f5fa6deb04c9253d7d73624c4b
+0,         22,         22,        1,   460800, 935026092f0fec03f532c99aad071cde
+0,         23,         23,        1,   460800, 531587d05e57decb16484b3c575dfebb
+0,         24,         24,        1,   460800, c9bc766d900d117cf040d141e72b429f
+0,         25,         25,        1,   460800, ba6757b071ecb8acf76cc57311c77a40
+0,         26,         26,        1,   460800, 0745d08f4bdddf6a43eead570eadb833
+0,         27,         27,        1,   460800, fb1aa8d82a69300bdf2262e9f429a234
+0,         28,         28,        1,   460800, 370580ad1a05b1aeb3aef445ed0879cd
+0,         29,         29,        1,   460800, bc31bb5f8c39bb3c70c5152b5c52c19a
+0,         30,         30,        1,   460800, a950c1ec3478ba7f68a655876ee0a341
+0,         31,         31,        1,   460800, 869014e5af66247be6fdb0c98f3e58e9
+0,         32,         32,        1,   460800, e54a5670f02d736129f1ea94ddc872e7
+0,         33,         33,        1,   460800, 85e021809ba9d83a9803ea81fe3f7f9e
+0,         34,         34,        1,   460800, cd4a967a37cca66150fec52c9a8df1ca
+0,         35,         35,        1,   460800, 86d84bcdfd2314210afb585fd8a16f3a
+0,         36,         36,        1,   460800, 0f1cd1a2a0fdfc2876c8b6fddabf2f47
+0,         37,         37,        1,   460800, 626203a4cf2db0abad5836b354786d2c
+0,         38,         38,        1,   460800, 9cbcb4cec24e17f11d90142766954bf8
+0,         39,         39,        1,   460800, fb0d451a5a4225c176dd555a62f819ec
+0,         40,         40,        1,   460800, 49c0364f713d0ae7c6520d524f7a4f2d
+0,         41,         41,        1,   460800, b3b4fe806f5fcd3f0ab8d1a63da5e5d6
+0,         42,         42,        1,   460800, f0e6cb02cb96dd48abb82af01f6291a7
+0,         43,         43,        1,   460800, 55b252585c8500029e333be07b4e3997
+0,         44,         44,        1,   460800, 84e30fa5dbf330378d20b988bca9dcfb
+0,         45,         45,        1,   460800, 36d3a08027194b2eeb094c88c85d9d71
+0,         46,         46,        1,   460800, 34a54bd28a37d9e90b490ab63f20b0f2
+0,         47,         47,        1,   460800, 89fbce3589150e58c1b90fe12d0dab7e
+0,         48,         48,        1,   460800, 585c7f859d11bb2405ea9dca1a1459e8
+0,         49,         49,        1,   460800, a04670631592cdaa0da38da02111abda
+0,         50,         50,        1,   460800, 99a7c2dc290d0f0ddf74630608e08380
+0,         51,         51,        1,   460800, 35407e03c09763761d6221c48b80d68f
+0,         52,         52,        1,   460800, f275513f724a97e4a66dbf8c2532050e
+0,         53,         53,        1,   460800, c92eb11d0f89e5d2e04ac937041369e8
+0,         54,         54,        1,   460800, 27f3b68c271df3917ecddb56aea8d8d3
+0,         55,         55,        1,   460800, 4bc40dbb2901f379026289bc29c7b2c8
+0,         56,         56,        1,   460800, 2f75fd81ef3a503a682b64e5ee678da7
+0,         57,         57,        1,   460800, 48bab0fac38ff97e45360b8fb37fc364
+0,         58,         58,        1,   460800, 16737395ab25b072c57be593daf5c633
+0,         59,         59,        1,   460800, cca0c85b7745e7f546c5dd6ee1249009
+0,         60,         60,        1,   460800, 2d0f60a4b1a3e4b6cf6fec1daf7ad39f
+0,         61,         61,        1,   460800, 1a7407dc7c0f5e8fbd0222d62d6b8de0
+0,         62,         62,        1,   460800, 9bae5c5d6a3b865123c8c2fb5ce1b18e
+0,         63,         63,        1,   460800, dd3aedb531e9b59fd58028a038439d39
+0,         64,         64,        1,   460800, f733d5913c2c9d35f7c50d4e6877adff
+0,         65,         65,        1,   460800, 52861b48fc426feac044477d40a74759
+0,         66,         66,        1,   460800, 95ffcae0455d392c0f199d40815fca87
+0,         67,         67,        1,   460800, 3f943a9bb1695f6a62705535dde40f10
+0,         68,         68,        1,   460800, 487bf347007374a5df6b63b6217073b9
+0,         69,         69,        1,   460800, bd7eec246721da13c58241e65ea46d9d
+0,         70,         70,        1,   460800, fbd82818a94cd63f448ee6182a947c32
+0,         71,         71,        1,   460800, b96133cfab8f7a0be23e73b177fa1bf1
+0,         72,         72,        1,   460800, a3a8f1607eed395e7962b1ff007f81b9
+0,         73,         73,        1,   460800, 9cf0ecf99053f96275cf65a47e587329
+0,         74,         74,        1,   460800, 6f5ecd04d0d15ba1fa7939476d2d91fc
+0,         75,         75,        1,   460800, 6756c9a3196f5e42949cc78eebbd6e80
+0,         76,         76,        1,   460800, 57aea3257018543c4b3ec53c6b40e0a6
+0,         77,         77,        1,   460800, 276bb0dcaa1531ce2b5da7335e6dda9f
+0,         78,         78,        1,   460800, 94e48445ad976d6a8b262731f79769f2
+0,         79,         79,        1,   460800, c34fb7104c3437631ceba14fbef3cb04
+0,         80,         80,        1,   460800, 40454010bba7711dc96b7ed07d740c73
+0,         81,         81,        1,   460800, 456235882b06df491158a1b5e1a9032b
+0,         82,         82,        1,   460800, 43472ff5465165ad883b75c236811aa8
+0,         83,         83,        1,   460800, bb88e26c8fa3bc2d790c56a857a8bb3e
+0,         84,         84,        1,   460800, 87ed0f484dfaec2c4219420a1c14360c
+0,         85,         85,        1,   460800, cb03a036bea383c8fa696193abad85b1
+0,         86,         86,        1,   460800, b99454ffb704327e4434a175c775e236
+0,         87,         87,        1,   460800, 7132e2e32e83547599b916b078a41599
+0,         88,         88,        1,   460800, 6d86ef800bdcf1c64840f0e8ed62ecb6
+0,         89,         89,        1,   460800, c64c9f72088d61df46193bb7634c0d0b
+--- hw rc=0 ---
+stage=h264 dmesg_lines=2679 errors=0 prefix=intact state=unchanged

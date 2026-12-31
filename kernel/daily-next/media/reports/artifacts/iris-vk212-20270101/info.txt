@@ -1,0 +1,30 @@
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+forky/sid
+Active slot: _b
+b8e0873a8c33e4d7fba3c788d46140d6f25aede0943d7dd202bc9605625084b9  /proc/sys/kernel/random/boot_id
+9f6352d526f39bc3f25b6d670ba9f4a18ebd9dea57e043683b70a301e22ee6c7  /lib/firmware/qcom/vpu/vpu35_p4.mbn
+desktop_uid=1001 iris_refs=0 pstore=empty
+aa00000.video-codec driver=qcom-iris compatible=qcom,sm8750-iris status=okay firmware-name=absent
+ffmpeg version 9.1-3 Copyright (c) 2000-2026 the FFmpeg developers
+Driver Info:
+	Driver name      : iris_driver
+	Card type        : Iris Decoder
+	Bus info         : platform:aa00000.video-codec:de
+	Driver version   : 7.4.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'Q08C' (QCOM Compressed 8-bit Format, compressed)
+	[2]: 'P010' (10-bit Y/UV 4:2:0)
+	[3]: 'Q10C' (QCOM Compressed 10-bit Format, compressed)
+stage=info dmesg_lines=2679 errors=0 prefix=intact state=unchanged

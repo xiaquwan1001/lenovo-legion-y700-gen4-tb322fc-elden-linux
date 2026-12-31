@@ -1,0 +1,1 @@
+who=linux_b same_boot=yes scratch=absent
