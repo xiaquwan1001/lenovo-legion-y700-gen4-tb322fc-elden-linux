@@ -1,0 +1,10 @@
+ActiveState=activating
+SubState=auto-restart
+NRestarts=6
+ExecMainStatus=203
+ActiveState=active
+DropInPaths=
+NRestarts=0
+User=fastrpc
+f453885d8f4e5141839bc5efa3e898c3337be422126ac5b068f928ddf38d8860  /usr/local/sbin/elden-sensorspd-start
+9d7e4f6480e3fbd250345b51a18d2f9fd6602e2687aaf5d6f2c5fd88e9e84490  /etc/systemd/system/elden-sensorspd.service

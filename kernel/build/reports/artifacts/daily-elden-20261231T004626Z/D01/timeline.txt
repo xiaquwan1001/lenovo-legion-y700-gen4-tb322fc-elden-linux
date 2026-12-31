@@ -1,0 +1,25 @@
+D00 72a018c78caa8250cd8b5a96ba3ffe69b6c96c58caba1b46da00dd4384adbe54
+[    0.335095] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.340251] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.345399] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.350547] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[   22.948428] [    T184] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   22.948440] [    T184] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[   23.008472] [    T184] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   23.008493] [    T184] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[   25.095106] [     T77] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   25.095119] [     T77] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[   25.160392] [     T77] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   25.160401] [     T77] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[   29.527025] [     T93] Bluetooth: hci0: QCA setup on UART is completed
+D01 eda46ff24288e947ccecdc6e8c60198e736ffca234fc95617449a58871a6a5b3
+[   13.182062] [    T126] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   13.182070] [    T126] [drm:dpu_kms_wait_for_commit_done:532] [dpu error]wait for commit done returned -110
+[   13.240321] [    T126] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   13.240346] [    T126] [drm:dpu_kms_wait_for_commit_done:532] [dpu error]wait for commit done returned -110
+[   23.905029] [     T95] Bluetooth: hci0: QCA setup on UART is completed
+[   48.331006] [     T95] Bluetooth: hci0: QCA setup on UART is completed
+D01 journal 75d2049bb5d44abb7c11e06770b13f82e510fa0923bfc5cd840bec0063b26a69
+[    7.370725] sensorspd: ADSP access ready after 1s
+[   24.924127] bt-provision: missing public-address; no configured controller
+[   49.066202] bt-provision: missing clear; manufacturer address matched; powered

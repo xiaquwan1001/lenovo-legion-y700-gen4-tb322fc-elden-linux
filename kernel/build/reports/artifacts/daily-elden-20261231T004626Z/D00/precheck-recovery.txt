@@ -1,0 +1,9 @@
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+d6d4a515-194e-457d-b1a7-ace4c759be15
+Active slot: _b
+d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41  /dev/disk/by-partlabel/boot_b
+06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab  /boot/grub/grub.cfg
+/dev/sda17
+Off
+4
+no round; D00 post matched; failed=0; no staging

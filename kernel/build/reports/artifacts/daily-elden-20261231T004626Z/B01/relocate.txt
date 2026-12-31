@@ -1,0 +1,7 @@
+start
+create refs/imported/origin/tags/vk215 e0b91505a034323ef80dcf3b8a2622e1cb4c7503
+delete refs/tags/vk215 e0b91505a034323ef80dcf3b8a2622e1cb4c7503
+create refs/imported/origin/tags/vk216 69c52fc0380212b626d5ee5d3fe4b1ee96a75790
+delete refs/tags/vk216 69c52fc0380212b626d5ee5d3fe4b1ee96a75790
+prepare
+commit

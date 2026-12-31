@@ -1,0 +1,11 @@
+[Unit]
+Description=Transient elden address validation
+ConditionKernelVersion=7.4.0-debug-vk216-suspend-rustbinder-g69c52fc03802
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /etc/elden-vk216-window/provision /etc/elden-vk216-window/identity
+TimeoutStartSec=130
+RemainAfterExit=yes

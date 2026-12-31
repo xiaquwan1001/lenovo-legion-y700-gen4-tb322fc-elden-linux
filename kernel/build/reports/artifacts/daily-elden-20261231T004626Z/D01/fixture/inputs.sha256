@@ -1,0 +1,12 @@
+7a875fd325cabeb25bf02e10656877e0576d8b252542325e25cc5c7da77e2432  kernel/build/reports/artifacts/daily-elden-20261231T004626Z/D01/fixture/probe.sh
+161ed59628ff7b8e4ca6f786928dcae32aa7379e6f867cf01eca6797856ce168  kernel/build/reports/artifacts/daily-elden-20261231T004626Z/D01/fixture/hooks.sh
+a49ad5effd489ac6464a0cec035e8718c1bc7d63317020881f291e88eef4ac25  kernel/build/reports/artifacts/daily-elden-20261231T004626Z/D01/fixture/on-device.sh
+9e0b7df505832e91b0e9c08505f03b5632220d7c1fafb32394c89df121580fe8  kernel/build/reports/artifacts/daily-elden-20261231T004626Z/D01/fixture/service
+444ad2c8ba18e1b9e560c0f8a74389f06aaecdffcae029147e2f4d37f6cac36d  kernel/build/scripts/check-elden-daily-runtime.sh
+b59cbd2dae8d68ea9ce22b72848b3a9e48f62b74354f44f90fec22ff085cee34  kernel/wifi-bt/scripts/elden-bt-identity.py
+930f9acac3badc61157988d4cfb046d2163948db7042d4b0eb7738d9efdec734  kernel/wifi-bt/scripts/elden-bt-provision.sh
+f954f54d7fcc8f63f974c59fad3571dd30cc03d7d33e610528f7fd56abc45618  distro/packaging/elden-userland/extra/usr/local/sbin/elden-sensorspd-ready
+01601f8a1102d90bcb8e40826d052f18228a3e3443d3c62ea59fd10b21c41ab6  distro/packaging/elden-userland/extra/etc/systemd/system/elden-sensorspd.service.d/20-node-ready.conf
+5e77ef4a6c48ff9459a96ec8a0917ef30eb763924bc9925d176c9ca273e06b69  phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh
+aca55cb143fd0506991e8031fe059b8213f8fc7f5a3e08fa0eef34d645a47bf3  device/out/hapticd/elden-hapticd
+f8c26d6476b14085a63a8f95d25af3a61e4e354e719a14aa328ed7345a165aeb  device/scripts/device-regression.sh

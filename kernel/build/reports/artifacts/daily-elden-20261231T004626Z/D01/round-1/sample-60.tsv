@@ -1,0 +1,14 @@
+UPTIME	61
+BOOT_ID	58f83111-d8c3-4c2f-ab6b-7841b37cf137
+phoc	1
+phosh	1
+phosh-osk-stevi	1
+/dev/dri/renderD128	1
+/dev/snd/controlC0	1
+/dev/fastrpc-adsp	1
+ALSA	1
+faults	2
+failed	0
+deferred	0
+services	169
+init	1

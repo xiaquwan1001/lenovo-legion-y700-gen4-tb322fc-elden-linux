@@ -1,0 +1,17 @@
+485a34059a943e9112ed529b2bac6ee36b6c212d423277f4be7f4d9c82f49104  /usr/local/libexec/elden/elden-hapticd.pre
+b399a9996090de7033c02833b55c114498de57c8f36c77a7caee732fb72e0c88  /etc/conf.d/elden-hapticd
+0:0:777
+0:0:755
+0:0:775
+66305
+66305
+普通空文件
+ActiveState=activating
+UnitFileState=enabled
+RestartUSec=5s
+Result=exit-code
+NRestarts=353
+ExecMainStatus=203
+active
+2
+1

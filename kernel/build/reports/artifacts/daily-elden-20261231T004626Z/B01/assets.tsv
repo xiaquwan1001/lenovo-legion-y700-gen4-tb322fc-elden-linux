@@ -1,0 +1,9 @@
+device/out/boot-elden-vk216.img	86704128	f36642267452c075533acd45d560791ac0551526113ba0634375154f1d06ab19
+kernel/cache/trees/active/daily-elden-20261230T152154Z-B01/arch/arm64/boot/Image	65774080	1cc14b24e82344f41c0d61294b78edcb6ffb18b77979725cb80439fad3863463
+kernel/cache/trees/active/daily-elden-20261230T152154Z-B01/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dtb	154438	7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f
+device/out/ramdisk-vk181-working.cpio.gz	64595425	3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e
+device/out/initramfs-slim.cpio.gz	1067651	48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+device/out/daily-elden-20261231T004626Z/B01/stage/modules-7.4.0-debug-vk216-suspend-rustbinder-g69c52fc03802.tar.gz	20112279	7b69ecf22476d4e2928eab048979c01c3e0dcfd0954cec410339f558d0c68e4a
+kernel/cache/trees/active/daily-elden-20261230T152154Z-B01-neg/arch/arm64/boot/Image	65774080	7d03c95cb915657b91b5ef34bc86127bc35e89e865742b306fa89d92b77ab450
+kernel/cache/trees/active/daily-elden-20261230T152154Z-B01/arch/arm64/boot/Image.gz	21945614	60a94e792712b26170329378d64236792aeae0785adfc8e6ec1c522c967f38e4
+kernel/cache/trees/active/daily-elden-20261230T152154Z-B01/.config	333919	7f4d52019a2c741977027ee31eff5809b9609470f7da8bcf93e554784305f7c3

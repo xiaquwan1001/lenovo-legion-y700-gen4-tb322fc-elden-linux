@@ -1,0 +1,2 @@
+round	pre	candidate	ssh_s	uptime60	init60	failed60	faults60	uptime180	init180	failed180	faults180	health_rc	quick_PFS	ui_PFS	post	failed_post_hashes	unstage_rc	screen_rc	exit	restore
+1	d6d4a515-194e-457d-b1a7-ace4c759be15	58f83111-d8c3-4c2f-ab6b-7841b37cf137	21	61	1	0	2	181	1	0	2	0	-	-	beff2be8-1558-4923-a71a-a1430f4f055a	-	0	0	65	0
