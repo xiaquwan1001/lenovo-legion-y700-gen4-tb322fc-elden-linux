@@ -87,7 +87,7 @@ bash device/scripts/qemu-full-chain-smoke.sh --keep \
 # == FULL-CHAIN PASS (4/4)；用时 12 s
 ```
 
-串口实证（`artifacts/vk213-pstore-guard-20261226/qemu-full-chain-serial.log`）：
+串口实证（[全链日志](artifacts/vk213-pstore-guard-20261226/qemu-full-chain-serial.log)）：
 
 ```
 [ 0.000000] Linux version 7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff (elden@y700) … #2 SMP PREEMPT Sat Dec 26 18:48:17 CST 2026
@@ -104,7 +104,7 @@ bash device/scripts/qemu-full-chain-smoke.sh --keep \
 | guard | vk213 `Image` | `ignoring console zone = 2`、`Run /init = 2`、`unpack failed = 0`、`panic/oops = 0` | **PASS(guard)** |
 | expect-fail | vk212 `device-baseline-20261226/boot_b-vk212/Image.decompressed` | `ignoring = 0`、`Run /init = 0`、`unpack failed = 142`、`panic/oops = 426` | **PASS(expect-fail)** |
 
-守护日志原文（`artifacts/…/qemu-ramoops-ab-guard.log`）：
+守护日志原文（[guard 日志](artifacts/vk213-pstore-guard-20261226/qemu-ramoops-ab-guard.log)）：
 
 ```
 [    0.219807] ramoops 4ff00000.ramoops: ignoring console zone 0x50000000-0x500fffff: it overlaps the initrd (0x50000000-0x50104a82)
@@ -131,7 +131,7 @@ python3 kernel/build/scripts/vk-identity.py --update
 python3 kernel/build/scripts/vk-identity.py --check          # rc=1（见 §2.4，既有欠账）
 ```
 
-O_DIRECT 读数（`artifacts/…/odirect-sha.tsv`）：
+O_DIRECT 读数（[清单](artifacts/vk213-pstore-guard-20261226/odirect-sha.tsv)）：
 
 ```
 device/out/boot-elden-vk213.img                                                       86253568  9c566a375c91b7e8624b1ffd0ebb92a896361d53afe88a05e4ba0983654769a3
@@ -163,7 +163,7 @@ manifest 关键字段：`kernel_payload_sha256=da666d35…`（= 解压内核）�
 - **未写 `boot_b`**、未签名、未替换生产件（`device/out/boot-elden-vk212*`、`device/out/kernel-r102/*`、`device/out/denial-step2-20261219/boot_b-rollback-vk212.img` 一字未动）；真机读回 `boot_b` sha 仍 `d7265948…`。
 - 模块原为 staging（1520 枚 tar 在 `device/out/vk213-bundle/`）；**真机阶段已部署**并读回 1520/1520。
 - **未写** `uefi/`、`device/reports/`、仓根文件。
-- 主仓只新增了 5 个新文件（镜像在 `device/out/` 被 .gitignore 忽略）：`device/out/boot-elden-vk213.img`(+`.manifest`)、`device/out/vk213-bundle/…tar.gz`、`kernel/general/reports/vk213-pstore-guard-20261226.md` + `artifacts/vk213-pstore-guard-20261226/*`；以及 `kernel/build/versions/{vk-registry.tsv,vk-kernel-identity.tsv}` 两行的脚本写入。**未 commit**。
+- 主仓只新增了 5 个新文件（镜像在 `device/out/` 被 .gitignore 忽略）：`device/out/boot-elden-vk213.img`(+`.manifest`)、`device/out/vk213-bundle/…tar.gz`、本报告 + [附件](artifacts/vk213-pstore-guard-20261226/)；以及 `kernel/build/versions/{vk-registry.tsv,vk-kernel-identity.tsv}` 两行的脚本写入。**未 commit**。
 
 ---
 
@@ -200,7 +200,7 @@ device/scripts/fb-boot.sh device/out/boot-elden-vk213.img     # 走槽闸入口�
 
 写 `linux17` 根的 `/boot`：`Image-vk213-guard`（**必须用解压后的 `MZ`+`ARMd` 件**，即 `Image.decompressed` 形态；gz 段在 GRUB 路径 QEMU 判 FAIL 0/4）、`initrd.img`（`ramdisk-vk181-working.cpio.gz`）、`elden.dtb`（`0a4452ac…`），并在 `grub.cfg` **新增独立 menuentry**（不改默认项、保留 vk212/reboot 项）。判据：`/proc/cmdline` 含该菜单项唯一令牌、`uname -r` = 新 UTS、`boot_id` 变化、root `LABEL=linux`、dmesg 无 `broken padding`、无 ramoops 注册行。若做阳性对照（换启用 ramoops 的测试 DTB），应能看到 `ignoring … overlaps the initrd` + `every zone overlaps` 且仍进 `/init`/SSH。
 
-### 4.3 真机执行结果（2026-12-26 晚；证据 `kernel/general/reports/artifacts/vk213-ondevice-20261226/`）
+### 4.3 真机执行结果（2026-12-26 晚；证据 [vk213 真机读数](../../../general/reports/artifacts/vk213-ondevice-20261226/device-evidence.txt)）
 
 实际步骤：`SER=HA2EXB0E device/scripts/slot-switch.sh b --reboot`（Android `_a` → fastboot `--set-active=b` → 读回 `current-slot: b` → Linux vk212 起来，SSH ~29 s）
 → `DEPLOY_ANY_UTS=1 kernel/build/scripts/deploy-modules.sh --from kernel/cache/trees/active/pstore-guard-v2-20261226 --lock`（设备 1520/1520，`modules.dep` 1520 行）
@@ -257,11 +257,11 @@ device/scripts/fb-boot.sh device/out/boot-elden-vk213.img     # 走槽闸入口�
 
 | 文件 | 内容 |
 |---|---|
-| `kernel/general/reports/vk213-pstore-guard-20261226.md` | 本报告 |
-| `kernel/general/reports/artifacts/vk213-pstore-guard-20261226/odirect-sha.tsv` | 6 件 O_DIRECT sha（镜像/内核/DTB/ramdisk/模块 tar） |
-| `…/qemu-full-chain-serial.log` | QEMU 全链串口日志（UTS = 新串，ramoops 行 0） |
-| `…/qemu-ramoops-ab-guard.log` | guard 臂串口（`ignoring console zone` ×2 + `Run /init`） |
-| `…/qemu-ramoops-ab-expect-fail.log.gz` | 无守卫对照臂串口（142 次 unpack failed） |
-| `…/vk-identity-check.txt` | `--check` 输出（表独有 22 / 扫描独有 0） |
+| [附件目录](artifacts/vk213-pstore-guard-20261226/) | 本报告的构建与 QEMU 证据 |
+| [odirect-sha.tsv](artifacts/vk213-pstore-guard-20261226/odirect-sha.tsv) | 6 件 O_DIRECT sha（镜像/内核/DTB/ramdisk/模块 tar） |
+| [qemu-full-chain-serial.log](artifacts/vk213-pstore-guard-20261226/qemu-full-chain-serial.log) | QEMU 全链串口日志（UTS = 新串，ramoops 行 0） |
+| [qemu-ramoops-ab-guard.log](artifacts/vk213-pstore-guard-20261226/qemu-ramoops-ab-guard.log) | guard 臂串口（`ignoring console zone` ×2 + `Run /init`） |
+| [qemu-ramoops-ab-expect-fail.log.gz](artifacts/vk213-pstore-guard-20261226/qemu-ramoops-ab-expect-fail.log.gz) | 无守卫对照臂串口（142 次 unpack failed） |
+| [vk-identity-check.txt](artifacts/vk213-pstore-guard-20261226/vk-identity-check.txt) | `--check` 输出（表独有 22 / 扫描独有 0） |
 | `device/out/boot-elden-vk213.img` `.manifest` | 镜像与 manifest（`verification=NOT_TESTED_ON_DEVICE`） |
 | `device/out/vk213-bundle/modules-7.4.0-…-gb0e1bc378bff.tar.gz` | 1520 枚 `.ko`（§4.3 已部署） |

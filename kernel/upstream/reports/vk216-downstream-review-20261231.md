@@ -21,7 +21,7 @@
 | [闪光灯](../../build/reports/artifacts/daily-elden-20261230T044140Z/H05/result.md) 13、17–18 | 3 | 535 | 197 | 电池预算、低压与外置 NTC 保护 |
 | [Iris 解码](../../display/drafts/iris-rc5-20261130/README.md) 22 | 12 | 339 | 42 | 动态分辨率切换、seek、默认色彩空间 |
 | [开机原因](../../build/reports/artifacts/daily-elden-20261230T044140Z/H07/decisions.tsv) 23 | 1 | 239 | 0 | PON 取证缓存 |
-| [pstore v3](../../general/reports/vk214-pstore-v3-20261230.md)（26 枚之外） | 3 | 162 | 13 | initrd 与 ramoops 页重叠保护 |
+| [pstore v3](../../reliability-next/pstore/reports/vk214-pstore-v3-20261230.md)（26 枚之外） | 3 | 162 | 13 | initrd 与 ramoops 页重叠保护 |
 | [电池管理](../../power/patches/daily-elden-20261230T044140Z/H05/0003-sm8750-battmgr.patch) 11 | 2 | 123 | 5 | 电流方向、容量与限流 |
 | [音频](../../build/reports/artifacts/daily-elden-20261230T044140Z/H03/decisions.tsv) 6–7 | 6 | 54 | 34 | Q6APM、DAI、声卡绑定 |
 | PSCI、CoreSight 15–16 | 3 | 12 | 0 | 板级重启与两个模块别名 |
@@ -51,7 +51,7 @@
 |---|---|---|
 | P0 · APSS watchdog | [Sasha Levin 的 SM8750 补丁](https://lore.kernel.org/all/20261126150048.2221469-1-sashal@kernel.org/)针对 MTP 上的外部中止，将节点设为 `reserved`。我们[原件 0/1、仅禁用后 3/3 到 SSH](../../build/reports/vk215-apss-wdt-boot-20261230.md)，但没有本板异常栈。 | 先试对方原件，报告本板对照；`disabled` 不是对 `reserved` 的实测。维护者提及的 [Gunyah UID 识别](https://lore.kernel.org/all/20261109-qcom-scm-gunyah-uid-v1-1-2776343f9a3b@gmail.com/)已在窗口代码中，不等于节点已保留。未证实寄存器归属或复位原因。 |
 | P0 · CPU 变频 | [上游 CPU 带宽表](https://github.com/torvalds/linux/commit/d3fca61fa36d)引入后，[vk215 三轮共 24 条首项 OPP 失败](../../build/reports/vk215-cpufreq-regression-20261230.md)；[vk216 首轮](../../build/reports/artifacts/daily-elden-20261230T152154Z/D01/result.md)撤回 OPP/ICC 后可见两簇 SCMI 策略。 | 固定 watchdog、内核和 ramdisk，补单变量对照、首个 errno 及实际频率和带宽读数，回报[原线程](https://lore.kernel.org/all/20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com/)。不把删除带宽投票当成长期修复。 |
-| P0 · pstore | [v2 已投，v3 改为整块拒绝页重叠](../../general/reports/pstore-ram-initrd-overlap-v2-sashiko-triage-20261230.md)，已有 QEMU 正反例及 vk214 三种 DT 真机记录。 | 整理评审回复及 v3，区分已测场景与保留 initrd、晚探测等未证实项。v3 不是已投件。 |
+| P0 · pstore | [v2 已投，v3 改为整块拒绝页重叠](../../reliability-next/pstore/reports/pstore-ram-initrd-overlap-v2-sashiko-triage-20261230.md)，已有 QEMU 正反例及 vk214 三种 DT 真机记录。 | 整理评审回复及 v3，区分已测场景与保留 initrd、晚探测等未证实项。v3 不是已投件。 |
 | P1 · 双 USB-C | [v19](https://patchwork.kernel.org/series/1255816/)是独立 HS mux；[窗口日用移植](../../usb/patches/window-75-f69035c/0009-dual-role-ucsi.patch)仍改 DWC3、UCSI 和角色类。 | 对齐设备树与实现，复测两口主从、同角色换口、休眠拔插及[断开隔离](../../usb/reports/dwc3-v19-sashiko-20261229.md)。验证通过再逐项撤旧实现，另评 PTN3222 调参。 |
 | P1 · 触控、振动、显示 | [触控 v5](https://patchwork.kernel.org/series/1229165/)扩展 nvt-ts，本地另有 926 行 SPI 文件；[振动 v5](https://patchwork.kernel.org/series/1235111/)不等于本板 RAM 波形全部受支持；[MDSS v9](https://patchwork.kernel.org/series/1254033/)聚焦复位。 | 用投稿版分别验固件下载、多点触控、双马达与灭亮屏，再比较剩余差异。165 Hz、双 DSI 同步、DSC 行宽/延迟、C-PHY 时序和 IOMMU 挂接仍须单独处理。 |
 | P1 · 电池 | [已投 v3](../../power/drafts/battmgr-sdp-20261129-v17/SENT.md)针对错误的 POWER_NOW，不包含完整电流方向、容量及限流处理。[v4 备稿](../../power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/README.md)仅重基；12 月 25 日已作最后一次催询。 | 复用[通用输入限流](https://github.com/torvalds/linux/commit/be5e7367bceb)，区分 SoC 与 OEM 固件行为。补跨设备证据，不因旧版冲突就重复催信。 |

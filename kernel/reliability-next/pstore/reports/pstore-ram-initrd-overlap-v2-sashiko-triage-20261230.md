@@ -12,13 +12,13 @@
 
 证据文件：
 
-- 本地候选：`kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch`
-- 构建：`kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/01-object-build.log`
-- Sashiko 链：`kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/02-mail-chain.txt`
-- v2 SHA：`kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/03-v2-sha256.log`
-- checkpatch：`kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/00-checkpatch.log`
-- 完整构建日志：`kernel/general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/04-image-build.log`
-- QEMU 证据与逐发结果：`kernel/general/reports/artifacts/pstore-initrd-v3-qemu-20261230/summary.md`；脚本：`kernel/general/scripts/pstore-ram-initrd-v3/qemu-ab.sh`
+- 本地候选：[0001-local-hardening-v3.patch](../../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/0001-local-hardening-v3.patch)
+- 构建：[01-object-build.log](../../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/01-object-build.log)
+- Sashiko 链：[02-mail-chain.txt](../../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/02-mail-chain.txt)
+- v2 SHA：[03-v2-sha256.log](../../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/03-v2-sha256.log)
+- checkpatch：[00-checkpatch.log](../../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/00-checkpatch.log)
+- 完整构建日志：[04-image-build.log](../../../general/drafts/pstore-ram-initrd-overlap-v3-20261230/logs/04-image-build.log)
+- QEMU 证据与逐发结果：[QEMU 摘要](../../../general/reports/artifacts/pstore-initrd-v3-qemu-20261230/summary.md)；脚本：[qemu-ab.sh](../../../general/scripts/pstore-ram-initrd-v3/qemu-ab.sh)
 
 ## 2. 邮件归属
 
@@ -40,7 +40,7 @@
 - References: cover `...-1-...` + 2/2 `...-3-...`
 - 正文完整列出 11 条：4 High（transient post-rootfs、unreserved buddy RAM、shared boundary pages、bootconfig tail）+ 7 Medium（record_size=0、dump_mem_sz underflow/wrap、unaligned span、record_size/max_dump_cnt、race、retained initrd、exclusive end）。
 
-实际发件证据：`device/reports/artifacts/send-gate/logs/pstore-ram-initrd-overlap-v2-20261226-sent-20261230T010704Z.txt`；台账 `kernel/upstream/versions/send-log.tsv` 第 102 行。发件件 1/2 的 In-Reply-To 也在发件日志中精确指向 cover。
+实际发件证据：[v2 发件日志](../../../../device/reports/artifacts/send-gate/logs/pstore-ram-initrd-overlap-v2-20261226-sent-20261230T010704Z.txt)；[台账第 102 行](../../../upstream/versions/send-log.tsv#L102)。发件 1/2 的 In-Reply-To 也在发件日志中精确指向 cover。
 
 之前混入的 `[PATCH v2 0/3] mm/filemap...` 是 Qiliang Yuan 的另一封线程，不能据此推断邮箱投递串线；本次两封 Sashiko 回信没有该主题的 Message-ID、作者或 References。
 
@@ -98,7 +98,7 @@ KDIR=/tmp/pstore-initrd-v3-base JOBS=8 BUILD_SLOT_OWNER=pstore-initrd-v3-base \
   kernel/build/scripts/build-kernel.sh Image                  -> RC=0，对照 Image 生成
 ```
 
-v3 QEMU 结果（全部日志见 `kernel/general/reports/artifacts/pstore-initrd-v3-qemu-20261230/summary.md`）：
+v3 QEMU 结果（见 [QEMU 摘要](../../../general/reports/artifacts/pstore-initrd-v3-qemu-20261230/summary.md)）：
 
 - **重叠正对照（root 与 /reserved-memory + no-map 两种 DTB）**：候选输出 `refusing ramoops ... overlaps initrd pages`，`registered=0`、`Run /init=2`、`unpack-failed=0`、`panic/oops=0`；基线同 DTB 为 `unpack-failed=30`、`panic/oops=90`（expect-fail PASS）。
 - **非重叠对照**：ramoops@0x4fc00000（reserved-memory no-map）在候选正常注册（`registered=1`），initrd 完整解包并到 `/init`。
@@ -107,7 +107,7 @@ v3 QEMU 结果（全部日志见 `kernel/general/reports/artifacts/pstore-initrd
 - **retain_initrd**：cmdline 加 `retain_initrd` 后仍拒绝重叠 ramoops 且正常到 `/init`；保留 initrd 后由可加载模块在 rootfs 后首次调用 `initrd_phys_range()` 的路径未单独上机验证，仅源码静态依据。
 - **full-chain smoke**：`device/scripts/qemu-full-chain-smoke.sh --keep 候选Image device/out/initramfs-slim.cpio.gz` 4/4 PASS（Linux version、EFI v2、Run /init、ramfb fbcon）。
 
-既有 v2 QEMU A/B 只证明 v2 守卫版的原始因果链，证据在 `device/reports/artifacts/qemu-pstore-ab-v2-20261226/run.log` 和 `kernel/general/reports/vk213-pstore-guard-20261226.md`；**没有把它冒充 v3 验证**。
+既有 v2 QEMU A/B 只证明 v2 守卫版的原始因果链，见 [vk213 报告](vk213-pstore-guard-20261226.md)（原记录另列的 `device/reports/artifacts/qemu-pstore-ab-v2-20261226/run.log` 不在本次迁移基线中）；**没有把它冒充 v3 验证**。
 
 尚未完成：
 
@@ -115,4 +115,4 @@ v3 QEMU 结果（全部日志见 `kernel/general/reports/artifacts/pstore-initrd
 - 未上真机；
 - 未生成可外发的 v3 邮件，也未发送、未代签。
 
-后续 vk214 真机验证（2026-12-30）：已用 `fastboot boot` 零写盘在 HA2EXB0E 跑生产 DTB / ramoops 重叠 DTB / 非重叠 DTB 三发；重叠发输出 `refusing ramoops 0xb3000000-0xb7ffffff: it overlaps initrd pages 0xb4264000-0xb7ffefff` 且 `Unpacking initramfs...` → `Run /init` → SSH，非重叠发正常 `ramoops: using 0x400000@0xc2000000`，三发均自动重启回生产 vk212 且 `boot_b` sha 未变。详见 `kernel/general/reports/vk214-pstore-v3-20261230.md`。该候选基于 pristine 上游 7.4.0，缺少 vk212 本地硬件补丁栈，真机 renderD128/音频/phosh 回归未绿，不能当日常核；真机 retain/bootconfig 尾部/晚 probe 与 overflow KUnit 仍未证实，未外发、未代签。
+后续 vk214 真机验证（2026-12-30）：已用 `fastboot boot` 零写盘在 HA2EXB0E 跑生产 DTB / ramoops 重叠 DTB / 非重叠 DTB 三发；重叠发输出 `refusing ramoops 0xb3000000-0xb7ffffff: it overlaps initrd pages 0xb4264000-0xb7ffefff` 且 `Unpacking initramfs...` → `Run /init` → SSH，非重叠发正常 `ramoops: using 0x400000@0xc2000000`，三发均自动重启回生产 vk212 且 `boot_b` sha 未变。详见 [vk214 报告](vk214-pstore-v3-20261230.md)。该候选基于 pristine 上游 7.4.0，缺少 vk212 本地硬件补丁栈，真机 renderD128/音频/phosh 回归未绿，不能当日常核；真机 retain/bootconfig 尾部/晚 probe 与 overflow KUnit 仍未证实，未外发、未代签。

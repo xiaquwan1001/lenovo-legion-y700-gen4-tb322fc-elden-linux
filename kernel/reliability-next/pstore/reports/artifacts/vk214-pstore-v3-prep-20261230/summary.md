@@ -14,7 +14,7 @@
 - 测试 boot 镜像（均 86 671 360 B）：
   - `boot-vk214-test-overlap.img` sha `185e37ad...`
   - `boot-vk214-test-nonoverlap.img` sha `84916e66...`
-- 完整 O_DIRECT 清单：`odirect-assets.tsv`
+- 完整 O_DIRECT 清单：[odirect-assets.tsv](odirect-assets.tsv)
 
 ## QEMU（生产配置候选）
 
@@ -30,4 +30,4 @@
 
 `assert-kernel-sane.sh` 原先只认 B5 DSI 符号，对 pristine 上游树误判死内核；本批改为与 `build-kernel.sh` 同口径（B5 或上游 DSI 锚点），修后 `KDIR=树 bash kernel/build/scripts/assert-kernel-sane.sh Image.gz` PASS（ABI 27 项一致 / config 锚点 / System.map / UTS 对齐）。
 
-真机零写盘结果见 `kernel/general/reports/vk214-pstore-v3-20261230.md` 与同目录下 `kernel/general/reports/artifacts/vk214-ondevice-20261230/`。
+真机零写盘结果见 [vk214 报告](../../vk214-pstore-v3-20261230.md)与[三臂取证](../../../../../general/reports/artifacts/vk214-ondevice-20261230/summary.md)。
