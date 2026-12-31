@@ -3,7 +3,7 @@
 > **范围**：设备上的**原生** Android（原厂 ZUXOS、a/b 槽、ABL/GPT、super 动态分区、vbmeta/AVB/KSU、
 > recovery、debug adb、EDL/fastboot 写盘）。**不含** Android 容器（`droidloom/`、`waydroid/`）
 > 与 ATL（`atl/`）；UEFI 引导归顶层 `uefi/`（本目录只做 Android 侧摘要指针）。
-> 整理日期：2026-12-25；只提炼结论/代码/经验，**不搬运会话**。
+> 主线是 Linux。保留双系统切换与启动诊断；[开机向导不列入验收](reports/zuxos-boot-scope-decision-20261231.md)，不为它重置设备。
 
 ## 子目录入口（按 AGENTS 主题分仓约定）
 

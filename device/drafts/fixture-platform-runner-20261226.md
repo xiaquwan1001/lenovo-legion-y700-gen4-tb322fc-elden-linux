@@ -341,15 +341,14 @@ stdout 输出 `KEY=VALUE` 读数，原始证据写入 `$OUT/effects|negative|res
 
 ### 5.5 Android 夹具（ADB + UIAutomator）
 
-- **职责**：Android 侧（ZUXOS 首启/向导/设置）逐屏驱动与断言：`adb shell input tap/text/keyevent` 投输入、
+- **范围**：保留通用 Android 观测接口说明，不立向导场景，不为此切槽或重置设备，见[范围裁决](../../Android/reports/zuxos-boot-scope-decision-20261231.md)。
+- **接口**：`adb shell input tap/text/keyevent` 投输入、
   `uiautomator dump` 取控件树定位与断言、`screencap` 留证、`logcat`/`dumpsys`/`getprop` 断言。
 - **输入/输出**：`probe`（`adb get-state`、`sys.boot_completed`、确认归属串号）；`act tap x y|text|keyevent|swipe`；
   `read dump|screencap|getprop|logcat`；输出 `inputs/android-<n>.json`（adb 回执/序列号/时间戳）、
   `effects/ui-<n>.xml`、`effects/screen-<n>.png`、`effects/logcat-<n>.txt`。
 - **前置**：设备在 Android 且 USB 授权（`device-ctl who` 判现态；**adb 非空 ≠ 本机在 Android，需确认归属，禁碰其他手机**）+
-  显式 `ANDROID_SERIAL`/归属校验；首启早期 adb 在线窗口需先实测；本夹具不碰 fastboot/槽位写操作。
-- **待补件**：① 归属守卫（序列号白名单 env，非本机平板直接 BLOCKED）；② 首启/向导场景脚本与各阶段 adb 可用窗口实测；
-  ③ 早期 adb 不可用时的 OTG/USB HID 兜底（与 §5.2 共享）；④ 真机 logo 等待/黑屏判断留外接相机 OCR（L3，未执行）。
+  显式 `ANDROID_SERIAL`/归属校验；本夹具不碰 fastboot/槽位写操作。
 
 ### 5.6 QEMU 夹具（QMP send-key / screendump）
 
@@ -395,14 +394,13 @@ stdout 输出 `KEY=VALUE` 读数，原始证据写入 `$OUT/effects|negative|res
 | P0-4 | 传感器假源适配器（优先 D-Bus `SensorProxy` 替身 + teardown 恢复真 `iio-sensor-proxy`；含停/起服务、`AccelerometerOrientation` 四方向/抖动/延时/静默） | D（需 root 服务操作；D-Bus 替身可先 host 自测 stub） | `bash device/fixtures/adapters/sensor.sh probe`（D）；跑 `device/fixtures/scenes/rotate-4dir.scene --allow-input`，验 `effects` journal `orientation changed`/`wlr-randr` transform + `no_log` + `exit_restore` | `device/fixtures/adapters/sensor.sh`、`device/fixtures/device/sensor-stub.*`、`device/reports/artifacts/rotate-4dir-<UTC>/` |
 | P0-5 | 场景样例 3 条（触摸命中/旋转四向/inhibit 边界，锁屏用 uinput `KEY_POWER` 备件需 P1 键夹具或先手插一次） | H（DSL 校验）；D（执行） | `python3 device/fixtures/runner/fixture_runner.py --validate-only device/fixtures/scenes/*.scene` | `device/fixtures/scenes/` |
 
-### P1（3–7 天，补采集/音频/Android/QEMU）
+### P1（3–7 天，补采集/音频/QEMU）
 
 | # | 任务 | 类型 | 验收命令（示例） | 产物路径 |
 |---|---|---|---|---|
 | P1-1 | 键盘/电源键适配器（`uhid` 键盘 + 仅 `KEY_POWER` 的 uinput 工具）；用于锁屏/OSK 抑制/UEFI/Android 兜底 | H（编译/自测）/D（注入） | `bash device/fixtures/adapters/key-input.sh probe`（D）；电源键场景 re-开屏 + `exit_restore` | `device/fixtures/adapters/key-input.sh`、tools（新） |
 | P1-2 | 高帧率屏幕采集器（`ext-image-copy-capture` 优先，带时间戳）替代 grim 单帧；帧时间戳/`max_frame_gap`/质心位移指标；封装进 `observe.sh record` | H（分析器自测）；D（采集） | `python3 device/fixtures/asserts/assert_lib.py --selftest`；设备采集场景产物 `effects/frames.tsv` + `metrics.txt` | `device/fixtures/adapters/observe.sh`、`assert_lib.py` |
 | P1-3 | 音频适配器（`pw-loopback`/`snd-aloop` 用户态先验，接 `audio-metrics.py` + 阈值配置）+ 阴性静音对照；HIL 分支（3.5 mm 环回/USB 声卡）清单与未执行标签 | H（loopback 配置 dry/离线分析）；D（设备 audio）；**M**（买/借 HIL 件 + 单次接线标定） | `bash device/fixtures/adapters/audio.sh probe`；`kernel/audio/scripts/audio-metrics.py --selftest`；设备跑 `audio-tone.scene` 出 `rms_dbfs/band_frac/clip_frac` + 静音 neg | `device/fixtures/adapters/audio.sh`、`device/fixtures/hw/hil-inventory.md`、`device/reports/artifacts/audio-*` |
-| P1-4 | Android 适配器 + 首启/向导 UIAutomator 场景（先实测首启各阶段 adb 可用窗口；归属守卫 `ANDROID_SERIAL`）；早期 adb 不可用留 OTG HID 兜底 | H（适配器 dry/selftest）；D（Android 态窗；`device-ctl who` 先确认归属）；**M**（切 Android 槽需人工确认/既有槽位流程） | `bash device/fixtures/adapters/android.sh probe`（D，只读）；`device/fixtures/scenes/android-*` 跑后出 `effects/ui-*.xml`/`screen-*.png` | `device/fixtures/adapters/android.sh`、`device/fixtures/scenes/android-*/` |
 | P1-5 | QEMU 夹具：给 `qemu-full-chain-smoke.sh` 加 QMP socket（`-qmp`）+ 宿主 python3 QMP 客户端（`send-key`/`screendump`）+ GRUB 菜单场景 + 串口令牌断言 + 输出入证据目录 | H（纯 host，QEMU 已装） | `bash device/scripts/fixture-run.sh device/fixtures/scenes/qemu-grub-menu.scene`（≈40 s，纯 host）；产物 `effects/screen-*.png`/`effects/serial.log`/`inputs/qmp-*.jsonl` | `device/fixtures/adapters/qemu.sh`、`device/fixtures/scenes/qemu-*/`、`device/reports/artifacts/qemu-*-<UTC>/` |
 
 ### P2（HIL/按需）
@@ -410,7 +408,7 @@ stdout 输出 `KEY=VALUE` 读数，原始证据写入 `$OUT/effects|negative|res
 | # | 任务 | 类型 | 验收命令（示例） | 产物路径 |
 |---|---|---|---|---|
 | P2-1 | 多输出/热插拔夹具：wlroots headless 多输出（`WLR_BACKENDS=headless` + 或测试夹具 add/remove output）验证 !838 逻辑/事务隔离；真 USB-C/DP 热插拔留 HIL | H（headless，若 host 可起合成器）或 **D**（设备 headless 窗）；**M**（外接屏/切换器） | `wlr-randr` 多输出场景 + `no_log` + `exit_restore` | `device/fixtures/adapters/observe.sh`（多输出分支）、`device/reports/artifacts/multiout-*` |
-| P2-2 | 真机 UEFI 菜单 HIL：Pico HID/继电器按音量/电源 + USB 摄像头 OCR；Android 录屏/相机夹具；3.5 mm 继电器插拔夹具 | **M**（硬件、接线、人工门）+ **D** | `hil=executed(<date>)` 前的用例一律 `hil=not-executed`/BLOCKED；执行后落 `reports/artifacts/hil-*` | `device/fixtures/hw/`、`device/reports/artifacts/hil-*` |
+| P2-2 | 真机 UEFI 菜单 HIL：Pico HID/继电器按音量/电源 + USB 摄像头 OCR；3.5 mm 继电器插拔夹具 | **M**（硬件、接线、人工门）+ **D** | `hil=executed(<date>)` 前的用例一律 `hil=not-executed`/BLOCKED；执行后落 `reports/artifacts/hil-*` | `device/fixtures/hw/`、`device/reports/artifacts/hil-*` |
 | P2-3 | 人工残余（L4）台账：手感/观感/听感主观抽检，只在报告中单列抽检记录，不作为机判门 | **M** | 人工抽检表 | `device/reports/`（后续报告，本轮不改） |
 
 ## 8. 残余标签与证据纪律（不可妥协）
@@ -431,7 +429,7 @@ stdout 输出 `KEY=VALUE` 读数，原始证据写入 `$OUT/effects|negative|res
    夹具靠 env 覆盖可先用；是否修 `device-ctl` 默认值需另立任务（本轮不改既有文件）。
 2. **`uinput-touch.c` 多点**未实现（只有 slot 0），stevia 多点/键盘矩阵场景需先补 C 工具并 `--install-uinput`（人工门/设备窗）。
 3. **SensorProxy 替身**需设备 root 停/起 `iio-sensor-proxy`（bus 名冲突）与 Claim 生命周期契约复核；IIO dummy 需确认内核配置；**SSC 硬件通路不覆盖**。
-4. **首启 Android adb 可用窗口**需设备实测；真机 Mu UEFI 不可仿真（QEMU 只验配置/逻辑）。
+4. 真机 Mu UEFI 不可仿真（QEMU 只验配置/逻辑）。
 5. **高帧率采集器**选型（`ext-image-copy-capture` vs `wl-screenrec`/`wf-recorder`）需设备上可用性确认；
    grim 单帧 ~0.5 s 抓不到瞬态。
 6. **音频阈值/HIL 件**（3.5 mm 环回线、USB 声卡、假麦头）需采购/借用与单次接线标定；loopback 只验用户态路由，不验 codec。

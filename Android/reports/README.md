@@ -6,10 +6,11 @@
 > 口径：状态词只用「未解 / 未证实 / 未上机」或「已证伪 / 历史归档 / 现行参考」；**无设备证据不写「已修复/已解决」**。
 > 源路径均相对仓库根 `device/`（复制前的原址；原文件未删、未改）。
 
-## 0. 最新报告（已在 `Android/` 根，未复制）
+## 0. 启动范围与最近证据
 
 | 文件 | 主题 | 日期 | 状态 | 位置 |
 |---|---|---|---|---|
+| [验收边界与误派追溯](zuxos-boot-scope-decision-20261231.md) | 区分初始化故障与开机向导 | 2026-12-31 | 向导不立项；[首轮](android-zuxos-firstboot-fixture-device-20261231-blocked.md)、[复核](android-zuxos-firstboot-fixture-device-20261231-a2-blocked.md)仅保留历史证据 | 本目录 |
 | `../android-aslot-redeploy-20261225.md` | UEFI+原厂安卓双系统重部署：a 槽恢复 ZUXOS 当日两轮总结（LP extents 根因、factory reset、开发人员选项崩溃） | 2026-12-25 | a 槽已进桌面（有设备实测：`sys.boot_completed=1`、slot `_a`）；UEFI/GRUB 菜单已真机 PASS（写盘形态未上机）；vendor_a 3 debug 块未回退 | `Android/android-aslot-redeploy-20261225.md` |
 | `android-native-consolidated-20261225.md` | 历史主线浓缩（路线决策、根因链、GPT/槽位、super LP、EDL 教训、AVB/KSU、当前状态与未解项） | 2026-12-25 | 汇总件（只提炼，不新增设备裁决） | 本目录 |
 

@@ -1,11 +1,13 @@
-# Android ZUXOS 首启夹具上机（a2，2026-12-31）：BLOCKED（首启态缺失）
+# ZUXOS 切槽与桌面采样（2026-12-31，第二轮历史记录）
+
+> 原向导任务不再执行。已经进入桌面不构成启动故障，见[验收边界与误派追溯](zuxos-boot-scope-decision-20261231.md)。下文仅记录当时读数。
 
 ## 数字结论
 
 - `pre` rc=0、`collect` rc=0（外观：锁屏/桌面，`device_provisioned=1`、`user_setup_complete=1`）、`slot-switch.sh a --reboot` rc=0（adb ~21 s 上线）。
 - `run` 未启动（无首启向导，`com.zui.setupwizard/.SetupWizardActivity` 处于 `disabledComponents`，adb shell 无权 enable/default-state）。
 - `slot-switch.sh b --reboot` rc=1（切槽+回 Linux 成功，仅 `boot_b 未确认 BOOT_SUCCESSFUL` 复读失败）；Linux `_b` 在线、active `_b`、屏幕 `drm_dpms=Off`。
-- 夹具修复后 `fixture-selftest.sh` 68/0 PASS；本轮未达 L0 PASS（首启前提仍缺，需恢复首启态授权）。
+- 夹具修复后 `fixture-selftest.sh` 68/0 PASS；该离线数字不代表向导上机通过。
 - 证据目录：`Android/reports/artifacts/android-zuxos-firstboot-fixture-20261231T124147Z/`（含 collect/pre/post/screens/logs；末次 pre/post 因他任务持锁 rc=6 覆盖了 summary）。
 
 ## 实测读数
@@ -27,8 +29,7 @@
 3. `linux17` 判据更正：该分区是 ext4 **rw 根文件系统**（`/dev/sda17`，挂载 `/`），头 16 MiB sha 每次 Linux 启动都会变（实测 `d2ffe8ec…` → `78fd43f8…`），不能作为「未写」相等判据；改为比对 `blkid UUID + 分区字节数`（`linux17_fs_id`），头 sha 只留作信息行。
 4. `drm_dpms` 改为信息行，不再要求 pre==post（post 熄屏由 `fixture-screen-teardown.sh` 单独 PASS 断言覆盖）。
 
-## 未解 / 需决定
+## 后续核查
 
-1. **恢复首启态授权（阻塞）**：设备已是完成开机向导后的桌面态；`SetupWizardActivity` 被系统禁用且 shell 无权启用。需人工/派发方授权恢复首启态（Android 设置/recovery 的 factory reset，需人按键；或明确授权其他等价写操作），之后才能 `--collect` 采样首启锚点并跑 S1–S9。
-2. **并发窗口**：本轮仍遇其他任务持设备锁（stevia-353）导致末次 pre/post `lock_busy` rc=6；夹具按相位取锁，完整 pre→a→run→b→post 需设备独占窗口。
-3. `slot-switch.sh b --reboot` rc=1 的 `boot_b 未确认 BOOT_SUCCESSFUL` 读回复核（Linux 已起、active `_b`、boot_b sha 未变），非本夹具写入，建议槽工具侧跟进。
+- 此轮末次 pre/post 与其他任务争用设备锁，不能用该轮 summary 判定启动失败。
+- 旧脚本切前读为 `unbootable=? retry=?`，回 b 后报 `boot_b 未确认 BOOT_SUCCESSFUL`。Linux SSH 已通；槽后缀不含成功位，见[切槽读回复核](../../device/pitfalls/sessions/956-slot-switch-readback.md)。

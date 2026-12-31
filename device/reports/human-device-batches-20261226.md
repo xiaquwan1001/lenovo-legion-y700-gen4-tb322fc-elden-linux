@@ -6,7 +6,7 @@
 
 > **用户裁决（2026-12-26 收尾）**：本批人工设备批次**暂不做（冻结待命）**；runbook 与 taskboard draft 留档，待用户后续开窗口再执行。
 >
-> **2026-12-27 转机检**：本 runbook 的 7 个实测人工门已全部转为机检/夹具任务（`[human]` 实测项不机判，改由夹具断言判 PASS）：批次 1 → `t-20261226-ef6b1a`（done，F0-F8 PASS）；批次 2 → `t-20261226-ae6c46`；批次 3 → `t-20261226-02d706`（并覆盖重复单 `t-20261226-a044f1`）；批次 4 → `t-20261226-890034`（并覆盖 `t-20261226-a5dace`）；批次 5 → `t-20261226-81570a`；批次 6 → `t-20261226-5bdc8c`；批次 7 → `t-20261226-d259ed`。原 `[human]` 实测任务 `t-20261226-73a9f6` 已 done（附 HIL 未上机说明），其余 8 项已 cancelled 并指向对应夹具任务；L4 人工观感/HIL 仅作抽检标签，不计入机检 PASS 判据。
+> **2026-12-27 转机检**：下列 6 个批次转为机检/夹具任务（保留原编号，原批次 5 按 12-31 裁决删除）：批次 1 → `t-20261226-ef6b1a`（done，F0-F8 PASS）；批次 2 → `t-20261226-ae6c46`；批次 3 → `t-20261226-02d706`（并覆盖重复单 `t-20261226-a044f1`）；批次 4 → `t-20261226-890034`（并覆盖 `t-20261226-a5dace`）；批次 6 → `t-20261226-5bdc8c`；批次 7 → `t-20261226-d259ed`。原 `[human]` 实测任务 `t-20261226-73a9f6` 已 done（附 HIL 未上机说明），其余 8 项已 cancelled；L4 人工观感/HIL 仅作抽检标签，不计入机检 PASS 判据。
 
 ## 0. 来源与范围
 
@@ -18,7 +18,6 @@
 - `phosh/ux/app-grid-jitter/reports/ux-app-grid-jitter-single-patch-20261224.md`（单枚隔离 + 帧时序已上机；人眼/录屏未证实）
 - `phosh/phoc/phoc-838/reports/t136-mr838-split-device-20261226.md`、`t136-mr838-split-risk-20261226.md`（单输出已上机；多输出/热插拔未上机）
 - `uefi/reports/uefi-dual-boot-survey-20261225.md`（12-26 晚 p71 真机 GRUB 菜单/启动 PASS；写盘形态未上机）
-- `Android/reports/android-aslot-redeploy-20261225.md`、`Android/reports/android-native-consolidated-20261225.md`（a 槽 ZUXOS 已进桌面一次；首启向导/桌面操作无逐项留档）
 - `kernel/audio/reports/audioreach-topology-99-device-20261226.md`、`audioreach-topology-99-rework-20261226.md`、`mute-ctrl-ok-rootcause-20261226.md`（AW88461 播放/声学已上机；耳机 HPH / WCD939x RX_CODEC / TX3 直测未上机）
 - `phosh/gtk/gtk-10837/reports/gtk-10837-runtime-verification-plan-20261226.md`（仅 host x86_64 对照；arm64/真机运行时未上机，未形成可执行人工门）
 - `phosh/pms/pms-418/reports/pms-418-rework-device-20261226.md`（自动功能/恢复已 PASS；仅键盘激活等小项未单测，非人工门）
@@ -46,7 +45,6 @@
 | 2 | stevia !350 竖屏 split+真手指观感/长按候选（`human-batch:20261226:stevia-350-portrait`） | `t-20261226-51ff96` | p1 | **未上机**（横屏+注入触摸已 PASS） |
 | 3 | phosh App 网格首滑抖动 人眼/录屏复核（`human-batch:20261226:phosh-ux-jitter`） | `t-20261226-5e74a8` | p2 | **未证实（人眼/录屏）**（帧时序 A/B 已上机） |
 | 4 | UEFI/GRUB 写盘形态部署 + 物理按键/看屏（`human-batch:20261226:uefi-grub-menu`） | `t-20261226-0556e6` | p1 | 菜单/启动已真机 PASS；写盘形态与物理按键/看屏未上机 |
-| 5 | Android ZUXOS 首启界面/开机向导操作（`human-batch:20261226:android-zuxos-firstboot`） | `t-20261226-1fedf7` | p2 | **未上机（人工向导逐项）/ 已进桌面一次**（12-25） |
 | 6 | phoc !838 多输出/外接屏热插拔（`human-batch:20261226:phoc-838-multioutput`） | `t-20261226-2a91df` | p2 | **未上机（条件：需外接屏）** |
 | 7 | kernel audio 耳机 HPH 插拔听感+TX3 模拟麦（`human-batch:20261226:kernel-audio-headset`） | `t-20261226-cc8c6a` | p2 | **未上机**（AW88461 播放/声学已 PASS） |
 
@@ -384,91 +382,9 @@ REPACK_BASE=$PWD/device/out/uefi-20261104R21-hostdiag-r1.img \
 
 ---
 
-## 5. [p2] Android ZUXOS 首启界面 / 开机向导操作
+## 5. 原编号撤销，不派发
 
-- task：`t-20261226-1fedf7`；slug：`android-zuxos-firstboot`。
-- 状态：12-25 修复 super LP extents + `Factory data reset` 后 a 槽**已进桌面一次**（`sys.boot_completed=1`、slot `_a`、指纹
-  `ZUXOS_1.5.10.259_260611_PRC`、`ro.boot.veritymode=disabled`、SELinux Enforcing；`system_a` build.prop 已回原厂、`vendor_a` 3 debug 块暂留）；
-  首启向导/桌面逐项操作未在仓内留档；12-26 设备报告显示设备已回 Linux b 槽。
-
-### 目标
-人工看屏完成一次 ZUXOS a 槽首启/开机向导交互（语言、Wi‑Fi/跳过、协议、跳过登录进桌面）与设置/桌面基本操作（重点：开发人员选项不再崩），
-验证首启时限内不被打断、桌面可达；结束回 b 槽 Linux 并核对 `boot_b`/`misc`/`linux17` 未伤。
-
-### 前置只读检查
-```sh
-device/scripts/device-lock.sh --status
-device/scripts/device-ctl who                    # 确定当前在 Linux b 还是 Android a
-adb devices                                       # 只认 HA2EXB0E；别把其他手机当平板
-SERIAL=HA2EXB0E device/scripts/slot-switch.sh status 2>/dev/null || true
-# 若已在 Android：只读核对现状
-adb -s HA2EXB0E shell 'getprop sys.boot_completed; getprop ro.boot.slot_suffix; getprop ro.build.fingerprint; getprop ro.debuggable; getprop ro.boot.veritymode; getenforce'
-# 若在 Linux：确认 b 槽基线后再切
-device/scripts/device-ctl ssh 'qbootctl -a 2>/dev/null; sha256sum /dev/disk/by-partlabel/boot_b 2>/dev/null; dd if=/dev/disk/by-partlabel/misc bs=4096 count=1 2>/dev/null | sha256sum; uname -r'
-```
-期望基线：`boot_b` sha `d7265948…e46b41`；`misc` 头 4K `ad7facb2…`；Linux 内核 vk212/`g0c176e8fd5eb`；当前 active 槽以现查为准
-（12-26 报告为 `_b`；若已是 `_a` 直接走 Android 步骤）。**禁止**连续调用 `--set-active`；写前确认已备份（redefine 前次 `pre/` 在盘）。
-
-### 设备锁与恢复基线
-- 目标设备显式 `HA2EXB0E`；整轮经 `device-lock.sh`/`device-ctl`/`slot-switch.sh`（`slot-switch.sh` 自身持锁并拆单条 fastboot 命令）。
-- **恢复基线 = Linux b 槽**（用户当前日用系统）：结束从 Android 侧 `adb -s HA2EXB0E reboot bootloader` → **单发**
-  `fastboot -s HA2EXB0E --set-active=b` + 读回 `current-slot=b`/`slot-unbootable:b=no`/`slot-successful:b=yes` → `fastboot -s HA2EXB0E reboot`
-  → 等 SSH 回、`uname -r` vk212、`qbootctl -a`=`_b`（或 `slot-switch.sh b --reboot` 并给 `SER=HA2EXB0E`）。核对 `boot_b` sha `d7265948…`、
-  `misc` 头 4K 仍为 `ad7facb2…`、`linux17` 未写。
-- ⚠ 首次启动/恢复出厂后 Lenovo logo 停留 **~72 s 属正常，不要打断**；中断 = 扣 retry（7 次自标 UNBOOTABLE），主机等待预算 ≥180 s。
-- ⚠ 不做任何 super/LP extent 写入（已修复状态）；不刷 `-w`/原厂线刷（会吞 linux17）；`fsck.f2fs -l` 禁对归档 img 运行。
-
-### 精确命令 / 脚本入口
-**agent 能自动做的部分（切槽 + 只看读数 + 恢复）**：
-```sh
-# 切到 Android a（当前若在 Linux；单发读回）：
-SER=HA2EXB0E device/scripts/slot-switch.sh a --reboot
-# 若脚本在 Linux 侧软进 bootloader 慢（~91 s 关机 + 枚举），按提示等，或手动：
-#   device/scripts/device-ctl boot-bootloader --yes；fastboot devices 只认 HA2EXB0E；
-#   timeout -k 5 30 fastboot -s HA2EXB0E --set-active=a；fastboot -s HA2EXB0E getvar current-slot（必为 a）
-#   timeout -k 30 fastboot -s HA2EXB0E reboot
-# Android 上线后只读采集（人工向导前后）：
-#   adb -s HA2EXB0E wait-for-device；adb -s HA2EXB0E shell getprop sys.boot_completed / ro.boot.slot_suffix / ro.build.fingerprint
-#   adb -s HA2EXB0E shell 'dumpsys window | grep -E "mCurrentFocus|mFocusedApp"'；adb -s HA2EXB0E exec-out screencap -p > boot.png
-# 人工操作后复核：设置→开发人员选项不崩；adb logcat -d -b crash 无 Settings RuntimeException
-# 回 b 槽（单发+读回+重启；slot-switch.sh 会置 boot_b successful）：
-SER=HA2EXB0E device/scripts/slot-switch.sh b --reboot
-# 读回：uname -r=vk212、qbootctl -a=_b、boot_b sha d7265948…、misc 头 4K ad7facb2…、linux17 未写
-```
-**必须人做的部分**：
-1. 看屏守护首启：设备重启后盯 Lenovo logo/ZUXOS 动画/首启向导，**~72 s logo 不打断**；若出现「Can't load Android system / data may be corrupt」
-   recovery 画面，停手记录（不自行 Try again/Factory reset，回报用户裁定）。
-2. 首启向导操作：选择语言（简体中文/默认）→ 连接或跳过 Wi‑Fi（注意本机 USTC 校园网/热点选项）→ 同意协议 → 跳过登录/完成设置进入桌面
-   （若已过向导则改为验证桌面图标/launcher 正常、无占位/ANR）。
-3. 桌面与设置操作：
-   - 打开「设置」→「关于平板」确认指纹 `ZUXOS_1.5.10.259_260611_PRC`；
-   - 打开「设置」→「开发人员选项」确认**不再崩溃退出**（12-25 修复项）；返回设置首页；
-   - 滑一下桌面/打开一个预装 app（如设置/图库/浏览器）确认界面可点、无黑屏/卡死；检查屏幕触摸/旋转（可横竖各一次）。
-4. 记录向导每一屏是否正常、有无异常弹窗/无网络提示/AI 服务提示（历史归档 `Android/archive/android-slim-v2-20261119.md` §2 H3 提过 AI 路径异常，若出现记下屏幕文字）。
-5. 操作完毕后回报「首启向导完成 / 开发人员选项正常 / 其他现象」，由 agent 切回 b 槽并读回。
-
-### 屏上操作步骤（速查）
-agent 单发切 a + 重启 → 看屏等首启/向导（logo 72 s 勿动）→ 逐屏点按完成向导进桌面 → 打开设置→关于/开发人员选项 →
-打开一个 app/滑桌面 → 口述结果 → agent 单发切 b + 重启 → 看屏确认 Linux 桌面/SSH 回归。
-
-### 通过判据
-- `sys.boot_completed=1`、`ro.boot.slot_suffix=_a`、指纹 `Lenovo/TB322FC_PRC/...:ZUXOS_1.5.10.259_260611_PRC:user/release-keys`、
-  `ro.boot.veritymode=disabled`、SELinux `Enforcing`、`ro.debuggable=0`/`ro.force.debuggable=0`、adb 在线（uid shell）。
-- 人工完成向导操作并进入桌面（无卡 logo/无 recovery/无黑屏）；设置→开发人员选项打开不崩；`adb logcat -d -b crash` 无 Settings
-  `RuntimeException`；桌面基本触摸/app 操作正常；首启过程无打断/无重复重启。
-- 回 b 槽后：`boot_b` sha `d7265948…e46b41`、`misc` 头 4K `ad7facb2…`、`qbootctl -a=_b`、`uname -r` vk212、SSH 上线、`linux17` 未写。
-
-### 失败停手阈值
-- 首启 logo >180 s 无变化、屏幕黑屏/反复重启/recovery «data may be corrupt» → 停手，不 Try again/不 wipe，保留日志+照片回报。
-- 首启向导崩溃/循环、无法进入桌面、桌面占位/黑屏 → 停手记录。
-- 开发人员选项仍崩溃或出现新的 Settings crash → 停手，`adb logcat -d -b crash` 落盘，不继续点。
-- 任何切槽命令报错/读回不符/中间中断 → 停，**不重复 `--set-active`**；按 `slot-switch.sh` 提示与历史恢复路径处理，必要时用户物理断电。
-- 发现 `boot_b` sha 变化/misc 非预期/`linux17` 被破坏迹象 → 立即停并上报（不得继续写）。
-
-### 证据落盘路径
-`Android/reports/artifacts/android-zuxos-firstboot-human-20261226-<UTC>/`（或 `device/reports/artifacts/...`，与既有 Android 报告同侧）：
-`logs/{precheck,slot-switch,android-props,logcat-crash,settings-check,restore}.log`、`screenshots/{boot,wizard-*,desktop,about,developer-options}.png`
-（adb screencap + 人工手机照片/录屏说明）、`summary.txt`（人工向导步骤/现象/结论）；回写 `Android/reports/android-aslot-redeploy-20261225.md` §6 或新建报告。
+Android 初始化故障与启动后的向导操作是两件事。向导从未单独立项，不属于 Linux 验收，见[范围裁决](../../Android/reports/zuxos-boot-scope-decision-20261231.md)。
 
 ---
 
@@ -637,7 +553,7 @@ device/scripts/device-ctl ssh 'uname -r; sha256sum /lib/firmware/qcom/sm8750/Len
 | GTK !10837 / issue #8610 弹窗抖动真机运行时 | `gtk-10837-runtime-verification-plan-20261226.md` §4/§5 | 真机运行时未上机，但缺 arm64 4.18.6 bundle 构造（host x86_64 已能自动量 `changes`）；可视观感与自动计数都需先备件，未形成可执行批次，建议另立项备件后再定。 |
 | hexagonrpc #31 / issue #33 aarch64 静态桩与真机 OOB 复现 | `hexagonrpc-issue33-oob-analysis-20261226.md`、`hexagonrpc-pr31-rework-device-20261226.md` | 设备侧 aarch64 静态桩重跑是自动上机；DSP 端到端真机注入无法从 AP 侧完成（未证实），不属本 runbook 人工批次。 |
 | kernel dts `elden-dts-boot-draft-20261216` 投递（12-29 需 approve） | `elden-dts-boot-draft-timeliness-20261225.md` | 外发审批门，不是设备在场合规门；按 send-gate 流程在投递日处理。 |
-| Android `vendor_a` 3 个 debug 块回写彻底纯净基线 | `android-aslot-redeploy-20261225.md` §6.1、`android-native-consolidated-20261225.md` §8 | 写 super 需单独批准（写后 adb 可能停/需屏幕操作）；不在 §5 首启批次内，若用户要做需单列写盘+看屏批次。 |
+| Android `vendor_a` 3 个 debug 块回写彻底纯净基线 | `android-aslot-redeploy-20261225.md` §6.1、`android-native-consolidated-20261225.md` §8 | 写 super 需单独批准（写后 adb 可能停/需屏幕操作）；若用户要做需单列写盘+看屏批次。 |
 | audio `mute_ctrl_ok` 脚本口径修复（band_frac/band_dbfs） | `mute-ctrl-ok-rootcause-20261226.md` §6 | 主机侧脚本修改 + 单测/上机复跑（自动）；§7 已并入 §7 的只读复核项。 |
 
 ---
@@ -645,5 +561,5 @@ device/scripts/device-ctl ssh 'uname -r; sha256sum /lib/firmware/qcom/sm8750/Len
 ## 9. 本次任务零越界声明
 
 - 新增：仅本报告 `device/reports/human-device-batches-20261226.md`。
-- taskboard：新建 7 个 `draft` 任务（`--key human-batch:20261226:<slug>`，见总表）；另误建 1 个未 draft 同题任务已立即 `cancel`（`t-20261226-7764d7`，未执行）。
+- taskboard：当时新建 7 个 `draft` 任务（原第 5 项已撤销，总表保留其余 6 项）；另误建 1 个未 draft 同题任务已立即 `cancel`（`t-20261226-7764d7`，未执行）。
 - **未碰设备**（无 ssh/device-ctl/fastboot/adb/EDL）、**未改任何既有报告或脚本**、**未 git add/commit/push**、**未外发**。

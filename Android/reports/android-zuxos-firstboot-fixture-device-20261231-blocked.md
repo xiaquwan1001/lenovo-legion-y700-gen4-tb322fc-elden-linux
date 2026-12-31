@@ -1,4 +1,6 @@
-# Android ZUXOS 首启夹具上机结果（2026-12-31，t-20261226-81570a）：BLOCKED
+# ZUXOS 切槽与桌面采样（2026-12-31，首轮历史记录）
+
+> 原向导任务不再执行，不申请重置或复测。见[验收边界与误派追溯](zuxos-boot-scope-decision-20261231.md)。下文仅记录当时读数。
 
 ## 结论（数字先行）
 
@@ -31,8 +33,4 @@
 - 同一时刻宿主有 4 个同批启动的 `pi` 进程在操作设备；`run` 因 `device-lock.sh` 报 `BUSY`（holder 为 `slot-switch.sh b --reboot`）返回 rc=6。
 - 本会话未改任何脚本/场景文件，未做 factory reset / settings put / 写分区；只执行了只读 `--collect`、一次唤醒+上滑解锁、一次失败的 `am start` 探测、以及既有 `slot-switch.sh a --reboot` 与收尾熄屏。
 
-## 需要人/派发方决定
-
-1. 是否授权将设备置回首启态（factory reset 或等价清除 provisioned/setup 状态），否则首启向导锚点无法采样、S1–S5 无法执行。
-2. 修正夹具 `R2` 的过期硬编码基线（`vk212`、`misc ad7facb2`、`linux17` 可比口径）后再重跑。
-3. 多任务并发使用同一设备时，需整段设备会话互斥（当前夹具按相位取锁，相位间隙会被其他任务切槽打断）。
+两轮的槽位与读回区别见[第二轮记录](android-zuxos-firstboot-fixture-device-20261231-a2-blocked.md)。

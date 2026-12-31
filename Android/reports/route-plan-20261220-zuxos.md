@@ -267,7 +267,7 @@ timeout 30 ssh root@192.168.7.1 'for l in 490538 490539 3351335 3351337 3422683;
 2. **屏前在场**：a 槽起机后区分「ZUXOS 动画卡住 / 开机向导 / 桌面 / 黑屏 / fastboot 图标」（12-18 多次只有目视能判；见 `reports/android-aslot-rawdump-rootcause-20261218.md` §4/§5）。
 3. **物理复位**：若 G5/G6 失联 → 长按电源 10–15 s 断电，等 3 s，按电源键开机（期望 ~25 s USB-NCM 枚举）；若仍无 → 长按电源 10 s → **音量下 + 电源** 进 fastboot（`fastboot devices` 见 `HA2EXB0E`）。
 4. **recovery 双清（仅当需要）**：若最终判定需要清 `/data`，用户在 recovery 菜单执行 `Wipe data/factory reset`（作用域经 `recovery.fstab` 实证仅 `metadata` + `userdata`；但**前提是当前 18 项 GPT 且未换 GPT**，否之父另核）。注意 recovery adbd 不可用，不能由 agent 脚本完成。
-5. **Android 首启界面操作**：过开机向导/跳过账号/（如需）开启开发者选项与 USB 调试，供后续 adb 观测或 Limbus R1+（C2 去掉 debug 补丁后 adb 通道依赖此步）。
+5. **仅作 C2 的条件说明**：撤掉 debug 补丁且确需 adb 时，可能需要用户在屏上开启 USB 调试。过向导只是当时设想的操作前提，不是独立测试，见[验收边界与误派追溯](zuxos-boot-scope-decision-20261231.md)。
 6. **KSU 授权点屏**（§4，R1/R2 阶段）：若 KSU Manager 要求屏上授权 root，需用户点确认。
 7. **供电/电量**：确认充电器接入、电量充足，不在 0% 附近尝试 a 槽。
 

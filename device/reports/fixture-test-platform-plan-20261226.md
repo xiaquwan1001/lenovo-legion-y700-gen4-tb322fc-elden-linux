@@ -2,12 +2,12 @@
 
 > 性质：**host-only 方案稿**。本轮未碰设备（无 ssh/adb/fastboot/device-ctl）、未改既有脚本、未 git commit/push。
 > 状态口径：**已具备 / 需补件 / 需 HIL / 仅人工残余**。凡是“未上机”的结论都不冒充已验证。
-> 目标：用统一的夹具平台（fixture runner）把 `device/reports/human-device-batches-20261226.md` 的 7 个人工批次
-> 中**功能/逻辑/可量测部分**下沉为可重复的机械验收；只把真正物理层与主观项留作 HIL 或人工抽检。
+> 目标：把[人工批次](human-device-batches-20261226.md)中可量测的功能和逻辑纳入统一的机检平台，物理层和主观项留作 HIL 或人工抽检。
+> 现纳入 6 个 Linux 相关批次，原编号 5 不在范围内，见[范围裁决](../../Android/reports/zuxos-boot-scope-decision-20261231.md)。
 
 ## 0. 结论（数字先行）
 
-- **能等效替代的动作面约 70–85%**：7 个批次里 5 个（触摸/旋转/录屏抖动/首启向导/音频路由）的**软件链路**可用
+- 6 个批次里 4 个（触摸/旋转/录屏抖动/音频路由）的**软件链路**可用
   设备侧软件注入或 QEMU/虚拟后端完全机判；2 个（UEFI 真机菜单、多输出真热插拔）需要“软件预演 + HIL 真机夹具”双轨。
 - **“等效输入”的核心判据**：注入必须走与真实硬件**同一条下游路径**（例如触摸走 `/dev/uinput` → libinput → phoc → GTK；
   旋转走传感器 D-Bus/IIO 边界 → iio-sensor-proxy/phosh；音频走 ALSA/PipeWire → codec mixer）。
@@ -32,7 +32,7 @@
 
 平台要求每条用例至少给：**输入层 Lx + 观察面（语义/像素/音频/日志/时序）+ 阳性判据 + 阴性对照 + 证据落盘 + 恢复读回**。
 
-## 2. 7 个人工批次逐一等效化
+## 2. 6 个人工批次逐一等效化（保留原编号）
 
 | # | 人工批次 | 等效输入（建议） | 机判观察面 | 现状/缺件 | 结论 |
 |---|---|---|---|---|---|
@@ -40,7 +40,6 @@
 | 2 | stevia !350 竖屏 split / 真手指 / 长按候选 / key-drag | **触摸**：升级 `uinput-touch` 支持多 slot 多点 + 精确面板坐标（TouchPoints 标定一次）；按键中心用 AT-SPI extents 或布局截图几何自动取 | 逐键输入到靶子文本读回；长按候选弹窗：a11y/截图 bbox+OCR+插入字符；竖屏 0/90/180：截图几何（双簇/双 space 可见、无裁切/重叠）+ 全键命中矩阵；key-drag 用按住+多步 move | `uinput-touch` 当前单指/覆盖 tap/long-press/swipe/hold-arc，缺多点和严格命中矩阵；需一套“键盘几何→按键坐标”自动脚本 | **真手指功能面可等效**；压力/手感和拇指舒适度留 L4 |
 | 3 | App 网格首滑抖动 人眼/录屏 | 手势注入用 uinput-touch 定速滑（且给基线/阴性静止对照）；录制用 `ext-image-copy-capture`/`wl-screenrec`/`wf-recorder` 之一全套到设备，或 `drm_vblank_event` trace + 快速 screencopy 采样 | 逐帧时间戳与 `max_frame_gap`、网格行 bbox/质心逐帧位移曲线、滑动起止位置；与既有单枚/组合 A/B vblank 读数一致；保留 mp4 供抽查 | 设备目前无 `wf-recorder`/`kooha`；`grim` 单帧 ~0.5 s 抓不到瞬态。需部署/自编录屏采集器（ext-image-copy-capture 优先，带时间戳与 cursor） | **录屏/指标可机判**；最终“好看”留可选人工复核 |
 | 4 | UEFI/GRUB 双系统菜单（QEMU 预演 + 真机） | QMP `send-key`/`screendump` + 串口（已落 `uefi/grub-esp/scripts/qemu-grub-menu-assert.sh` 等） | 菜单出现/高亮移动/选 Linux 项/cmdline 唯一令牌（QEMU 6/6 PASS）；真机 p71 `fastboot boot` 进 GRUB 菜单并起 Linux（已有证据） | **已上机/已完成（QEMU + 真机菜单）**；剩写盘形态（`recovery_b`/BCB）与 HIL 看屏/按键 | QEMU + 菜单/启动已收口；真机写盘形态与物理按键/看屏未上机 |
-| 5 | Android ZUXOS 首启/开机向导逐项 | `adb` 在线后：`uiautomator dump` 取控件树 + `adb shell input tap/text/keyevent` 逐屏驱动；`screencap` 逐屏留证；`logcat`/`dumpsys` 断言；可选 `scrcpy` 录屏。若首启早期 adb 不可用，OTG/USB HID 键鼠兜底 | 逐屏截图+控件文本（语言/协议/跳过登录）、进入桌面 `sys.boot_completed=1`、设置→关于指纹、开发人员选项无 `RuntimeException`/crash、桌面 app 启动与触摸操作 | 需确认首启各阶段 adb 在线窗口；缺一份 UIAutomator 场景脚本；真机 logo ~72 s 等待与黑屏/恢复画面判断可用外接相机 OCR 辅助 | **界面流程可自动化**；真机启动时序/外接录屏可加相机夹具 |
 | 6 | phoc !838 多输出/热插拔 | **软件**：wlroots headless 多输出（`WLR_BACKENDS=headless` + 多输出，或 wlroots 测试夹具动态 add/remove 输出；nested Wayland 后端子窗口也算输出），配合 `wlr-randr` 逐输出 transform/位置；**HIL**：真实 USB-C/DP 外接屏 + 可编程切换/继电器热插拔 | `wlr-randr` 输出列表/enable/transform、逐输出截图（grim 可指定输出或分别启用）、journal `_COMM=phoc` 无 critical/assertion/Timeout/UAF、phoc/phosh PID、dmesg 无 hangcheck/reset；超时注入验证 A 输出事务不拖 B | 设备单 DSI-1 无外接屏；需确认 wlroots 0.20 headless 多输出/热插拔可控方式；需多输出场景脚本 | **逻辑/事务隔离可软件夹具**；真 DP/EDID 热插拔需 HIL 外接屏 |
 | 7 | kernel audio 耳机 HPH 听感 + TX3 模拟麦 | **信号**：`pw-play`/`aplay` 1 kHz/扫频；**采集替代听感**：3.5 mm 环回线/假负载 + USB 声卡（或 `snd-aloop`/PipeWire loopback 先验 userspace）录回，算 RMS/THD/频响/左右分离/串音；**TX3/耳机麦**：外部信号源经隔直/假麦头注入，`arecord`/`pw-record` 采集；**插入检测**：3.5 mm TRRS 测试插头+继电器/伺服（或先手插一次 + 后续自动复测） | 播放/录音文件非静音、1 kHz 频带能量阈值、失真/噪声、左右/外放串音判定；jack/dmesg 事件；mixer numid 与 mute 只读前后值；tplg sha/卡控件数/PID 恢复 | 已有 bare-ALSA 与 metrics 脚本；缺“环回测具/假负载/USB 声卡”硬件与自动化阈值；插入检测若不做 HIL 则只剩插拔瞬间需人 | **听感→客观电声指标可自动判**；模拟插拔与真 codec 硬件通路需小型 HIL 或人工配合一次 |
 
@@ -76,7 +75,6 @@
 - **PipeWire/ALSA loopback**：`libpipewire-module-loopback` 提供虚拟 sink/source/重映射，`module-null-audio-sink` 可做用户态路由与录音验证；`snd-aloop` 提供内核 ALSA loopback；参考 https://docs.pipewire.org/page_module_loopback.html 与 ArchWiki PipeWire。
 - **Linux IIO dummy**：内核 `iio_simple_dummy` 可造出可读写 IIO 通道做传感器注入原型（需确认目标内核 `CONFIG_IIO_SIMPLE_DUMMY`；参考 https://flusp.ime.usp.br/iio/experiment-one-iio-dummy/）。
 - **wlroots headless 多输出**：headless 后端支持在无显示设备下创建 fake outputs；wlroots 文档/常见用法 `WLR_HEADLESS_OUTPUTS`/`WLR_BACKENDS=headless` 以及合成器测试接口可做多输出，动态热插拔可能需测试夹具直接 add/remove output 或上真外接屏；参考 wlroots headless 文档/示例。
-- **Android UI 自动化**：`uiautomator dump` + `input`/`screencap` 是免 root 的标准路径；首启向导可用 UIAutomator 逐步点击并在最后验证 `sys.boot_completed=1` 与设置页无 crash。
 - **电声测量**：USB 声卡环回 + Python(numpy/scipy/sox) 计算 THD+N/频响/通道分离，是“听感”的常用客观替代；设备端 `audio-metrics.py` 已有雏形，需接上采集端与阈值。
 
 ## 4. 推荐落地顺序（最小可用 → 系统化）
@@ -88,11 +86,10 @@
 - **P1（3–7 天，需补工具/包或自编）**
   4. 高帧率屏幕采集器（ext-image-copy-capture 优先）+ 抖动指标分析场景；替代“录屏/人眼”。
   5. 音频客观测量：3.5 mm 环回 + USB 声卡（先买/借最小件）或先 PipeWire loopback 验用户态 + 设备端现有 bare-ALSA；把“听感”转成频带能量/THD/串音/左右通道断言。
-  6. Android 首启向导 UIAutomator 场景脚本（先验证首启各阶段 adb 可用窗口）。
 - **P2（HIL/按需）**
-  8. wlroots headless/测试多输出夹具 + （可选）真 USB-C/DP 外接屏热插拔；验证 !838 R2/R5/R6。
-  9. 真机 UEFI 菜单 HIL：Pico HID 或继电器按键 + USB 摄像头 OCR；Android 录屏/相机夹具；3.5 mm 继电器插拔夹具。
-  10. 仍保留的人工项只作抽检：手感舒适度、观感审美、最终听感确认；在报告里单独标 L4，不冒充机判。
+  6. wlroots headless/测试多输出夹具 + （可选）真 USB-C/DP 外接屏热插拔；验证 !838 R2/R5/R6。
+  7. 真机 UEFI 菜单 HIL：Pico HID 或继电器按键 + USB 摄像头 OCR；3.5 mm 继电器插拔夹具。
+  8. 仍保留的人工项只作抽检：手感舒适度、观感审美、最终听感确认；在报告里单独标 L4，不冒充机判。
 
 ## 5. 统一验收与边界
 
