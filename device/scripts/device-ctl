@@ -957,7 +957,9 @@ cmd_who() {
 		return "$rc"
 	fi
 	local adbout
-	adbout=$(timeout 10 adb devices 2>/dev/null | awk 'NR>1 && NF>=2 {print $1"\t"$2}')
+	# adb devices can spawn a server. Retain the lease pin and bridge on
+	# the foreground caller only, not on that daemon (pin fd varies).
+	adbout=$(python3 -c 'import subprocess; subprocess.run(["timeout", "10", "adb", "devices"], close_fds=True)' 2>/dev/null | awk 'NR>1 && NF>=2 {print $1"\t"$2}')
 	if [ -z "$adbout" ]; then
 		printf '  无设备（正常：本机平板在 Linux 时不走 adb）\n'
 		return "$rc"

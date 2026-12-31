@@ -323,3 +323,4 @@ vk212	T137	2026-12-16	**T137 夜间硬复位根因修复：ADSP remote heap `reu
 vk213	T-pstore-guard-vk213	2026-12-26	vk212 生产基线 + pstore/ram initrd-overlap guard 系列（#655/#665）；源树 kernel/cache/trees/active/pstore-guard-v2-20261226 @ 0c176e8fd5eb + guard（分支 vk213-pstore-guard b0e1bc378），DTB 还原为生产件（ramoops@c2000000 disabled），未上机
 vk214	T-pstore-v3	2026-12-30	pstore/ram v3 initrd overlap；QEMU + 真机零写盘 guard 通过（重叠拒绝/非重叠正常）；候选基座硬件回归未解，未写 boot_b
 vk215	daily-elden-20261230T044140Z	2026-12-30	elden daily candidate
+vk216	daily-elden-20261230T152154Z	2026-12-30	elden v3 APSS disabled + SCMI diagnostic

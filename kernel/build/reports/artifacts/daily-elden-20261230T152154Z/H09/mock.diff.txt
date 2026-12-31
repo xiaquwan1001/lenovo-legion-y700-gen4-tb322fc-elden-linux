@@ -1,0 +1,43 @@
+--- a/mock.py.txt
++++ b/mock.py.txt
+@@ -195,7 +195,12 @@
+         checks = [dict(name=n,status='SKIP' if n in skip else 'PASS') for n in names]
+         reply(json.dumps(dict(checks=checks, rc=0, ok=True, summary=dict(fail=0))))
+     if name == 'probe':
+-        assert argv in (['run'],['restore'])
++        assert argv in (['run'],['restore'],['stage'],['unstage'],['health'])
++        if argv[0] in ('stage','unstage','health'):
++            assert F['TASK']=='D01' and candidate == (argv[0]=='health')
++            if case == 'stage-fail' and argv==['stage']: reply(code=75)
++            if case == 'unstage-fail' and argv==['unstage']: reply(code=76)
++            if case == 'health-fail' and argv==['health']: reply(code=77)
+         phase = 'candidate' if candidate else 'baseline'
+         assert F['PHASE']==phase and F['UTS']==kernel and F['TAB']==TAB and F['BOOT_ID']==bid(num)
+         assert F['IMG'].endswith('/device/out/boot-elden-vk999999.img')
+@@ -325,6 +330,7 @@
+     ('double-fault','D01',37,1,1), ('lost-mode','D01',39,1,0), ('restore-sha','D01',65,1,1),
+     ('restore-grub','D01',65,1,1), ('failed-unit','D01',65,1,1), ('blank-error','D01',4,1,1),
+     ('blank-lie','D01',65,1,1), ('wrong-cmdline','D01',65,1,1), ('live-dt','D01',73,1,1),
++    ('stage-fail','D01',75,0,0), ('unstage-fail','D01',76,1,1), ('health-fail','D01',77,1,1),
+     ('warning','D01',65,1,1), ('nodes-not-ready','D01',65,1,1), ('core-skip','D01',65,1,1),
+     ('baseline-reboot','D09',65,0,0),
+ ]
+@@ -351,7 +357,8 @@
+     deploy = sum(t=='deploy-modules.sh' for t,a in calls)
+     sample = sum(a==['ssh','sh '+SAVED+'/inspect.sh sample'] for t,a in calls)
+     counts = [soft,boots,ordinary,deploy,sample,blank]
+-    probes = [r['env']['PHASE']+r['env']['ROUND']+':'+r['argv'][0] for r in records if r['tool']=='probe']
++    actions = [r['argv'][0] for r in records if r['tool']=='probe']
++    probes = [r['env']['PHASE']+r['env']['ROUND']+':'+r['argv'][0] for r in records if r['tool']=='probe' and r['argv'][0] in ('run','restore')]
+     errors=[]
+     def must(test,key):
+         if not test:
+@@ -381,6 +388,8 @@
+         must(probes==['candidate1:run','candidate1:restore'],'probe-cleanup')
+     e=Path(env['E'])
+     events=''.join(p.read_text() for p in sorted(e.glob('round-*/events.tsv')))
++    if name=='D01-ok': must(actions==['stage','health','run','restore','unstage']*3,'D01-hooks')
++    if name in ('stage-fail','health-fail','unstage-fail'): must(actions[-1:] == ['unstage'],'hook-cleanup')
+     if name=='double-fault':
+         must('exit\t37\trestore\t65' in events,'both-failures')
+     must(all(SER not in p.read_text() and TAB not in p.read_text() and 'to-remove' not in p.read_text()

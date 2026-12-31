@@ -1,0 +1,19 @@
+#!/bin/sh
+# Run as the service user. devtmpfs creates the node before udev grants access.
+# Do not open FastRPC, change permissions, or restart an attached sensors PD.
+set -eu
+node=/dev/fastrpc-adsp
+n=0
+while [ ! -c "$node" ] || [ ! -r "$node" ] || [ ! -w "$node" ]; do
+    if [ "$n" -ge 90 ]; then
+        if [ ! -e "$node" ]; then
+            echo "sensorspd: no ADSP node after 90s; skip attach" >&2
+            exit 1  # ExecCondition: absent kernel support, not a restart loop
+        fi
+        echo "sensorspd: ADSP node not usable after 90s" >&2
+        exit 255  # ExecCondition: visible service failure
+    fi
+    n=$((n + 1))
+    sleep 1
+done
+echo "sensorspd: ADSP access ready after ${n}s"

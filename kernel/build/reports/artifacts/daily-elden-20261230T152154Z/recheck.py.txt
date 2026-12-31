@@ -1,0 +1,29 @@
+import csv,hashlib,os,re,subprocess,sys,tempfile
+from pathlib import Path as P
+assert __debug__
+A=P(__file__).resolve().parent; old=A.parent/'daily-elden-20261230T044140Z'; T=P('kernel/cache/trees/active')/(A.name+'-B01'); O=P('device/out')/A.name
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def rows(p):return list(csv.DictReader((x for x in p.read_text().splitlines() if not x.startswith('#')),delimiter='\t'))
+d=dict(x.split('\t') for x in (A/'B01/identity.tsv').read_text().splitlines()); owners=rows(old/'H00/owners.tsv'); extra=rows(old/'H00/additional.tsv'); series=rows(A/'B01/series.tsv')
+assert len({x['path'] for x in owners})==len(owners)==156 and sum(x['check']=='review' for x in owners)==30
+for x in rows(A/'H00/source.tsv'):
+ if len(x['sha256'])==64: assert sha(P(os.path.expandvars(x['value'])))==x['sha256'],x['key']
+config=(T/'.config').read_text();assert config==(old/'H08/merged.cfg').read_text().replace('-vk189-suspend','-vk216-suspend')
+build=(O/'B01.log').read_text();assert not re.search('warning:|error:|Warning [(]|警告：|错误：',build,re.I)
+with tempfile.TemporaryDirectory(dir=O.resolve()) as temp:
+ def git(*args):return subprocess.check_output(['git','-C',T,*args],text=True,env=dict(os.environ,GIT_INDEX_FILE=temp+'/index')).strip()
+ git('read-tree',d['BASE']);assert git('rev-parse','HEAD^')==d['BASE']
+ for i,x in enumerate(series,1):
+  p=P(x['path']);assert int(x['order'])==i and sha(p)==x['sha256'];git('apply','--cached',p.resolve());assert git('write-tree')==x['tree_after']
+ assert i==26 and git('write-tree')==d['TREE'] and not git('diff','--cached','--name-only','HEAD')
+ assert git('diff','--name-only','vk215','HEAD')=='arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts'
+print('26/26 replay, exact final tree',d['TREE'])
+for key,obj in zip(['H01','H02','H03','H04','H05','H06','H07'],['dsi_host','novatek-nvt36xxx-spi','q6apm','btqca','psci','camss','ram']):
+ e=old/key;wanted={r['path'] for r in owners if r['owner']==key};decisions=rows(e/'decisions.tsv');assert not wanted-set(x['path'] for x in decisions)
+ r=[x for x in series if x['card']==key]; assert [(x['path'],x['sha256']) for x in r]==[(x['path'],x['sha256']) for x in rows(e/'series.tsv')]
+ fragment=next(p for p in [e/'config.cfg',e/'config.fragment.txt'] if p.is_file()); need=[l for l in fragment.read_text().splitlines() if l.startswith(('CONFIG_','# CONFIG_'))];assert not set(need)-set(config.splitlines())
+ hits=[x for x in build.splitlines() if x.endswith('/'+obj+'.o')];assert hits,(key,obj)
+ print(key,'paths',len(wanted),'series',len(r),'config',len(need),'built',hits[0].split()[-1],'decisions_sha',sha(e/'decisions.tsv'))
+print('H08 paths',sum(x['owner']=='H08' for x in owners),'extra',len(extra),'config differs only LOCALVERSION',sha(T/'.config'))
+for f in [O/'B01.log',O/'B01-neg.log',A/'B01/identity.tsv',A/'B02/audit.txt',A/'Q01/matrix.tsv',O/'H09/window.sh']:
+ print(f.relative_to(P.cwd()) if f.is_absolute() else f,sha(f))

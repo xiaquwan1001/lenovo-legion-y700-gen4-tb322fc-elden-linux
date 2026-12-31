@@ -1,0 +1,15 @@
+26/26 replay, exact final tree 69e5f40251b022c0060cef410361104953c17bb1
+H01 paths 30 series 3 config 25 built drivers/gpu/drm/msm/dsi/dsi_host.o decisions_sha 7b32082d096a1b13c5cb30108c5b46440926fd06e1aa3a0241496a595d0c7e61
+H02 paths 6 series 2 config 14 built drivers/input/touchscreen/novatek-nvt36xxx-spi.o decisions_sha 5993cca7c139fc08e4c5c27cb6caa7cc3a4f05057d336eaa87115c93b4fa4951
+H03 paths 11 series 2 config 30 built sound/soc/qcom/qdsp6/q6apm.o decisions_sha d1aa088eafee98538c392d602aa85dc1b4ba06bd11d4b2124551895de71df5dd
+H04 paths 23 series 1 config 29 built drivers/bluetooth/btqca.o decisions_sha 434781aae88705d7123d89d9427dad336deaf1e2cc72e0458022ceef1ab9492d
+H05 paths 31 series 10 config 53 built arch/arm64/kernel/psci.o decisions_sha 57c4cce3b36d40d7901c4c8379b7848ab0c04d883cae7b4f8ad5cb20d8d03d2c
+H06 paths 38 series 4 config 22 built drivers/media/platform/qcom/camss/camss.o decisions_sha a3179467e44cbb2c7f5aa9a4e4d77d33cb923205475b6608dcb68abc440ebb03
+H07 paths 0 series 1 config 21 built fs/pstore/ram.o decisions_sha 4e642500bc11c0811eaf0a98470eaa00066cc957f7c99f446da77c97f377ab6a
+H08 paths 17 extra 24 config differs only LOCALVERSION 7f4d52019a2c741977027ee31eff5809b9609470f7da8bcf93e554784305f7c3
+device/out/daily-elden-20261230T152154Z/B01.log 04d6ed513f4cff842129e5124991536eac496349cced6c862369385d03ccfefb
+device/out/daily-elden-20261230T152154Z/B01-neg.log f69bc3d4a665a9094b7c69b3187a6f3c811d4b97c67c0362541b880994bf71f3
+kernel/build/reports/artifacts/daily-elden-20261230T152154Z/B01/identity.tsv 94a54547b84fe65085b75874ea4a89a837fbfd279ffb72c08700e2c399697d54
+kernel/build/reports/artifacts/daily-elden-20261230T152154Z/B02/audit.txt 9b533b7ad908b22b86bef25dbb5582c4a12114b7fb8b8add62eff7d1ddbe750d
+kernel/build/reports/artifacts/daily-elden-20261230T152154Z/Q01/matrix.tsv de01d7eff103fb5d181bdd55ba5e40432a0b48653e52a4823a3b70a1fa414c0d
+device/out/daily-elden-20261230T152154Z/H09/window.sh dc67c3ab0f38b9fc4efd3abe2d42bb0097839867bee752d744c8b154a1a03cf0

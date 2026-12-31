@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Run from repo root with python3 -B. Keep all negative images off the device."""
+import gzip, hashlib, libfdt, re, runpy, subprocess as sp, sys, tarfile, zlib
+from graphlib import TopologicalSorter
+from pathlib import Path as P
+assert __debug__
+A=P(__file__).resolve().parents[1]; O=P('device/out')/A.name
+old=A.parent/'daily-elden-20261230T044140Z'; B=A/'B01'; E=A/'B02'; W=O/'B02'
+T=P('kernel/cache/trees/active')/(A.name+'-B01'); N=P(str(T)+'-neg')
+def run(*args, rc=0):
+    p=sp.run(args,stdout=sp.PIPE,text=True); assert p.returncode==rc,(args,p.returncode); return p.stdout
+
+def sha(p): return hashlib.sha256(P(p).read_bytes()).hexdigest()
+def rows(p): return [x.split('\t') for x in p.read_text().splitlines() if x and not x.startswith('#')]
+def git(t,*args): return run('git','-C',t,*args).strip()
+VK=(O/'vk').read_text().strip(); assert VK=='vk216'
+UTS=(T/'include/config/kernel.release').read_text().strip()
+M=dict(x.split('=',1) for x in P('device/out/boot-elden-'+VK+'.manifest').read_text().splitlines() if '=' in x and not x.startswith('#'))
+assert git(T,'status','--porcelain')==git(N,'status','--porcelain')==''
+assert M['kernel_git_head']==git(T,'rev-parse','HEAD')==git(T,'rev-parse',VK)==git(N,'rev-parse','HEAD^')
+assert M['kernel_git_state']=='clean' and M['kernel_release_matches_image']=='yes' and M['kernel_release']==UTS
+assert git(T,'rev-parse','HEAD^{tree}')==rows(B/'series.tsv')[-1][-1]
+assert git(N,'diff','--name-only','HEAD^','HEAD').splitlines()==['fs/pstore/ram.c','include/linux/initrd.h','init/initramfs.c']
+assert git(T,'diff','--name-only','vk215','HEAD')=='arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts'
+base=git(T,'rev-parse','HEAD^'); assert base=='38d060ca77529cafec597c5858bb937b4a774b27'
+assert git(N,'diff',base+'^','HEAD','--','fs/pstore/ram.c','include/linux/initrd.h','init/initramfs.c')==''
+assert len(rows(B/'series.tsv')[1:])==26 and all(sha(r[2])==r[3] for r in rows(B/'series.tsv')[1:])
+order={str(P('kernel')/P(x).with_suffix('.ko')) for x in (T/'modules.order').read_text().splitlines()}
+files=dict(IMG=P(M['image']),IMAGE=T/'arch/arm64/boot/Image',DT=P(M['dtb']).relative_to(P.cwd()) if P(M['dtb']).is_absolute() else P(M['dtb']),RD=P(M['ramdisk']),SLIM=P('device/out/initramfs-slim.cpio.gz'),BUNDLE=O/'B01/stage'/('modules-'+UTS+'.tar.gz'),NEG=N/'arch/arm64/boot/Image')
+D=dict(VK=VK,BASE=base,HEAD=M['kernel_git_head'],TREE=git(T,'rev-parse','HEAD^{tree}'),UTS=UTS,CMDLINE=M['cmdline'],MODULE_COUNT=len(order))
+assets=run('python3','-B','device/scripts/odirect-sha.py','--tsv','--require-odirect',*files.values(),T/'arch/arm64/boot/Image.gz',T/'.config'); (B/'assets.tsv').write_text(assets)
+for p,r in zip([*files.values(),T/'arch/arm64/boot/Image.gz',T/'.config'],rows(B/'assets.tsv'),strict=True):
+    assert P(r[0]).resolve()==p.resolve() and int(r[1])==p.stat().st_size and sha(p)==r[2]
+for k,p in files.items(): D[k]=str(p); D[k+'_SHA256']=sha(p)
+assert D['SLIM_SHA256']=='48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8'
+assert D['RD_SHA256']=='3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e'
+for k,v in [('IMG','image'),('IMAGE','kernel_payload'),('DT','dtb'),('RD','ramdisk')]: assert D[k+'_SHA256']==M[v+'_sha256']
+assert M['kernel_sha256']==sha(T/'arch/arm64/boot/Image.gz') and M['config_sha256']==sha(T/'.config')==sha(N/'.config')==sha(B/'final.config.txt')
+(B/'identity.tsv').write_text(''.join(f'{k}\t{v}\n' for k,v in D.items())); print('identity',sha(B/'identity.tsv'))
+mk=runpy.run_path('device/scripts/mkbootimg.py'); _,body,hdr=mk['read_image'](files['IMG']); assert hdr['header_version']==2 and hdr['cmdline']+hdr['extra_cmdline']==D['CMDLINE']
+assert body['ramdisk']==files['RD'].read_bytes() and body['dtb']==files['DT'].read_bytes() and body['kernel']==(T/'arch/arm64/boot/Image.gz').read_bytes()
+img=gzip.decompress(body['kernel']); assert img==files['IMAGE'].read_bytes() and b'Linux version '+UTS.encode()+b' ' in img
+assert img.count(b'IKCFG_ST\x1f\x8b')==1; z=zlib.decompressobj(31); config=z.decompress(img[img.index(b'IKCFG_ST\x1f\x8b')+8:]); assert z.eof and z.unused_data.startswith(b'IKCFG_ED') and config==(T/'.config').read_bytes()
+cfg=dict(re.findall(r'^CONFIG_(\w+)=(.*)$',config.decode(),re.M)); wants=rows(old/'B02/config-diff.tsv')[1:];assert len(wants)==186
+for k,w,src,*_ in wants: assert cfg[k].strip('"')==w,(k,w)
+assert run('kernel/build/scripts/check-abi-config.sh',T/'.config').count('[ok]')==27
+prop=run('python3','-B',old/'H08/dt-readback-check.py.txt',files['DT']);assert 'PASS=152 FAIL=0' in prop
+print('O_DIRECT=9/9 cmdline+payload+config matched config=186/186 ABI=27/27 DT=152/152')
+dt=libfdt.Fdt(body['dtb']); assert dt.getprop(dt.path_offset('/soc@0/watchdog@16410000'),'status').as_str()=='disabled'
+for a in ['0','100','200','300','400','500','10000','10100']:
+    n=dt.path_offset('/cpus/cpu@'+a); assert not dt.hasprop(n,'interconnects') and not dt.hasprop(n,'operating-points-v2')
+    assert 'perf' in dt.getprop(n,'power-domain-names').as_stringlist()
+check='kernel/build/scripts/check-elden-daily-image.py'
+for v,num in [('vk213',0),('vk214',9),('vk215',1),(VK,0)]:
+    p=P('device/out/boot-elden-'+v+'.img'); out=run('python3','-B',check,p,rc=int(num>0));assert out.count('FAIL:')==num
+    if v=='vk215': assert 'enabled elden APSS watchdog' in out
+    print(v,'gaps',num,sha(p))
+for case,want in [('chip','no u32 for DT chip ID 0x44050000'),('zap','missing GPU zap-shader firmware-name'),('touch','no enabled novatek,nt36536-ts')]:
+    dt=libfdt.Fdt(body['dtb']); dt.resize(dt.totalsize()+4096); gpu=dt.path_offset('/soc@0/gpu@3d00000')
+    if case=='chip': dt.setprop(gpu,'compatible',bytes(dt.getprop(gpu,'compatible')).replace(b'44050001',b'44050000'))
+    if case=='zap': dt.delprop(dt.subnode_offset(gpu,'zap-shader'),'firmware-name')
+    if case=='touch':
+        node,=[n for n,group in runpy.run_path(check)['enabled'](dt) if 'novatek,nt36536-ts' in group]
+        dt.setprop_str(node,'status','disabled')
+    dt.pack(); p=W/(case+'.img'); p.write_bytes(mk['compose'](**{k+'_data':v for k,v in dict(body,dtb=bytes(dt.as_bytearray())).items()},**hdr))
+    out=run('python3','-B',check,p,rc=1); assert out.count('FAIL:')==1 and want in out;print(case,sha(p),out.splitlines()[0]);p.unlink()
+mods={}; listing=[]
+with tarfile.open(files['BUNDLE'],'r:gz') as tf:
+    for item in tf:
+        path=P(item.name); name=path.stem.replace('-','_'); assert item.isfile() and str(path) in order and name not in mods
+        p=O/'B01/stage/lib/modules'/UTS/path;assert p.read_bytes()==tf.extractfile(item).read()==(T/path.relative_to('kernel')).read_bytes()
+        info=run('modinfo',p)
+        def field(k):
+            v,=re.findall('^'+k+r':[ \t]*(.*)$',info,re.M);return v.strip()
+        assert field('name')==name and field('vermagic')==UTS+' SMP preempt mod_unload aarch64'
+        mods[name]=[x.replace('-','_') for x in field('depends').split(',') if x];listing.append(item.name)
+assert len(mods)==len(order) and set(TopologicalSorter(mods).static_order())==set(mods)
+assert set('fastrpc qcom_camss qcom_iris gc08a8 gt9764 s5kjns wl2868c_regulator venus_core venus_dec venus_enc'.split())<=mods.keys()
+(E/'modules.txt').write_text(''.join(x+'\n' for x in listing));print('modules',len(mods),'name/vermagic/tree bytes match; edges',sum(map(len,mods.values())),'missing=0 cycles=0 required=10/10')

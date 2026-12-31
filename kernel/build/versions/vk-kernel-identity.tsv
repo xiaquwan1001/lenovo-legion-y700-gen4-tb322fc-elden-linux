@@ -176,3 +176,4 @@ pstore-guard-v2-20261226	boot-elden-pstore-guard-v2-20261226.img	-	7.4.0-rc6-deb
 vk213	boot-elden-vk213.img	vk213	7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff	da666d35cd66	b0e1bc378bff	missing		b0e1bc378bff	clean	src_missing
 vk214	boot-elden-vk214.img	vk214	7.4.0-debug-vk189-suspend-rustbinder-g38d060ca7752	d90222aee1e9	38d060ca7752	missing		38d060ca7752	clean	src_missing
 vk215	boot-elden-vk215.img	vk215	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	4ceedeabd284	e0b91505a034	cache/src/mail-schedule-linux:refs/tags/vk215	vk215	e0b91505a034	clean	ok
+vk216	boot-elden-vk216.img	vk216	7.4.0-debug-vk216-suspend-rustbinder-g69c52fc03802	1cc14b24e823	69c52fc03802	cache/src/mail-schedule-linux:refs/tags/vk216	vk216	69c52fc03802	clean	ok

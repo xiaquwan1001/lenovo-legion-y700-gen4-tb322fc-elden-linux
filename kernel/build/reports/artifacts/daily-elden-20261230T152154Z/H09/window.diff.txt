@@ -1,0 +1,74 @@
+--- a/window.sh
++++ b/window.sh
+@@ -233,6 +233,11 @@
+     done
+     tr -d '\000' < "$g/zap-shader/firmware-name" | grep -Fx qcom/sm8750/gen80000_zap.mbn
+     tr -d '\000' < "$r/status" | grep -Fx disabled
++    tr -d '\000' < soc@0/watchdog@16410000/status | grep -Fx disabled
++    for cpu in 0 100 200 300 400 500 10000 10100; do
++        node=cpus/cpu@$cpu
++        test -e "$node/power-domains" && test ! -e "$node/operating-points-v2" && test ! -e "$node/interconnects" || exit 73
++    done
+     od -An -tx1 "$r/reg" | tr -d '[:space:]' | grep -Fx 00000000c20000000000000000400000
+     ;;
+ sample)
+@@ -310,6 +315,7 @@
+         self.phase = 'baseline'
+         self.mode = 'unknown'
+         self.recovery = False
++        self.staged = False
+         self.clean = self.d00_return = self.transition = False
+         self.i = 0
+         self.curr = self.pre = None
+@@ -464,10 +470,11 @@
+         sample = tsv(self.read('sample'))
+         check(sample['BOOT_ID'] == self.curr and int(sample['UPTIME']) >= seconds, 'bad sample time/boot')
+         data = {name: self.read(name, limit=95) for name in ('dmesg', 'failed', 'services', 'deferred')}
+-        fault = re.compile(r'Kernel panic|Oops[: ]|WARNING:|BUG: |unpack(?:ing)? (?:error|failed)|'
++        fault = re.compile(r'Kernel panic|Oops[: ]|WARNING:|\bBUG: |unpack(?:ing)? (?:error|failed)|'
+                            r'DSI PLL.*failed|pixel clk.*(?:fail|error|-[1-9])|vblank.*(?:timeout|timed out)|'
+-                           r'clk.*(?:failed to|timeout)|(?:smmu|iommu).*(?:fault|translation error)|'
++                           r'clk.*(?:failed to|timeout)|(?:smmu|iommu).*(?:\bfault|translation error)|'
+                            r'(?:firmware|remoteproc|[acm]dsp|gmu|ath12k).*(?:crash|fatal|timed out|timeout)|'
++                           r'Failed to add OPP\[|cpufreq.*(?:failed to get clk|registering cpufreq failed)|'
+                            r'Unknown symbol|disagrees about version|version magic .*should be|module verification failed|'
+                            r'invalid module format|failed to (?:load|insert) module|Unknown GPU revision', re.I)
+         count = sum(bool(fault.search(line)) for line in data['dmesg'].splitlines())
+@@ -476,6 +483,8 @@
+                        services=len(data['services'].splitlines()), init=int('Run /init as init process' in data['dmesg']))
+         dump(self.e / f'sample-{seconds}.tsv', summary)
+         if seconds == 180:
++            if CARD == 'D01':
++                self.probe('health')
+             check(not bad and data['services'].strip() and int(sample['ALSA']) > 0 and all(
+                 sample[x] == '1' for x in ('phoc','phosh','phosh-osk-stevi','/dev/dri/renderD128',
+                                            '/dev/snd/controlC0','/dev/fastrpc-adsp')), 'unhealthy at 180s')
+@@ -543,6 +552,9 @@
+         check(identity() == ID, 'B01 changed')
+         self.identify('handoff', self.uts, self.pre['BOOT_ID'])
+         check(BUDGET * .85 - (time.monotonic()-START) > 480, 'insufficient time for another boot')
++        if CARD == 'D01':
++            self.staged = True
++            self.probe('stage')
+         self.transition = True
+         self.bl()
+         check(sha(Path(ID['IMG'])) == ID['IMG_SHA256'], 'image drift')
+@@ -625,12 +637,18 @@
+                 raise Stop('no fresh return in 180s', 124)
+             post = self.production('post', rebooted=True)
+             LAST_POST = post['BOOT_ID']
++            if self.staged:
++                self.phase = 'baseline'
++                attempt(lambda: self.probe('unstage'))
++                self.staged = False
+             attempt(self.screen)
+             if CARD == 'D00' and ok and not errors:
+                 dump(E / 'window-baseline.tsv', self.pre)
+                 (W / 'target.sha256').write_text(hashlib.sha256(SER.encode()).hexdigest()+'\n')
+         elif self.clean or self.mode == 'production':
+             self.identify('no-boot', self.uts, self.pre['BOOT_ID'])
++            if self.staged:
++                attempt(lambda: self.probe('unstage'))
+             attempt(self.cleanup)
+             self.identify('no-boot-readback', self.uts, self.pre['BOOT_ID'])
+             attempt(self.screen)
