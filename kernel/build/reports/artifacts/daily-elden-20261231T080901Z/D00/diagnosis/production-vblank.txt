@@ -1,0 +1,4 @@
+[   22.316412] [    T176] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   22.316419] [    T176] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[   22.380396] [    T176] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   22.380403] [    T176] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110

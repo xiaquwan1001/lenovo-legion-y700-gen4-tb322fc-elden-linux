@@ -1,0 +1,7 @@
+2026-12-31T08:22:54Z
+before dpms=Off bl_power=4 grim_rc=1 bytes=0
+after dpms=On bl_power=0 grim_rc=0 bytes=65384
+2026-12-31T08:23:00Z
+before dpms=Off bl_power=4 grim_rc=124 bytes=0
+after dpms=On bl_power=0 grim_rc=0 bytes=67717
+primary=0 restore=0

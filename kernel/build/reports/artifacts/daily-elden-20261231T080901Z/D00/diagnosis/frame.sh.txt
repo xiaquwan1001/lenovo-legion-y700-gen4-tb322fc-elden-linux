@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+[ "$(head -n1 /proc/sys/kernel/random/boot_id)" = "$1" ]
+[ "$(qbootctl -a |head -1)" = 'Active slot: _b' ]
+[ "$(ps -eo comm |grep -cx gnome-control-c)" = 0 ]
+ui() { setpriv --reuid=1001 --regid=1001 --init-groups env XDG_RUNTIME_DIR=/run/user/1001 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus "$@"; }
+state() {
+    for f in /sys/class/drm/card*-DSI-1/dpms /sys/class/backlight/*/bl_power; do
+        [ -f "$f" ] && printf '%s=%s ' "$(basename "$f")" "$(head -n1 "$f")"
+    done
+}
+frame() {
+    printf '%s ' "$1"; state
+    tmp=$(ui mktemp /tmp/d00-grim.XXXXXXXXXX)
+    trap 'rm -f -- "$tmp"' EXIT
+    rc=0; ui timeout -k 1 4 grim "$tmp" || rc=$?
+    bytes=$(wc -c <"$tmp")
+    printf 'grim_rc=%s bytes=%s\n' "$rc" "$bytes"
+    rm -f -- "$tmp"; trap - EXIT
+}
+case $2 in
+compare) frame before ;;
+wake) : ;;
+*) exit 64 ;;
+esac
+ui timeout -k 1 6 wtype -M shift -m shift
+sleep 1
+frame after
+[ "$rc" = 0 ] && [ "$bytes" -gt 60000 ] || exit 3

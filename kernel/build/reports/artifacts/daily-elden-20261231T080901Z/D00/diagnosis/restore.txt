@@ -1,0 +1,3 @@
+production identity verified ff0c43e8-8ff4-421d-9960-6785687d41d1 boot_b GRUB slot b failed=0 Off/4
+production ff0c43e8-8ff4-421d-9960-6785687d41d1 UTS=match b boot_b=match grub=match failed=0 cc=0 powered=yes screen=Off/4 verified_pairs=27
+no input or temp file created; post readback matched

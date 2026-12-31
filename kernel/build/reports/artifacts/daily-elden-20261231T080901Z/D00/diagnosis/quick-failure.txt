@@ -1,0 +1,6 @@
+device-ctl: 远端 grim 失败（屏可能已熄/合成器不出帧；wake-screen.sh 可先唤醒）
+--> [FAIL] grab rc=1 bytes=0（阈值 20000；只证出帧，不证「桌面正常」）
+device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 kernel/power/scripts/wake-screen.sh 或 device-ctl grab 唤醒）
+device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 kernel/power/scripts/wake-screen.sh 或 device-ctl grab 唤醒）
+--> [FAIL] (2400,20) 既非无窗态 (6,73,93) 也非有窗态 (0,0,0)（tol=16 · 横屏）· device-ctl: 远端 grim 取帧失败（屏可能已熄：#464 DPMS Off；先 kernel/power/scripts/wake-screen.sh 或 device-ctl grab 唤醒）
+--> [PASS] state=no（原始证据见 lock-state.log）
