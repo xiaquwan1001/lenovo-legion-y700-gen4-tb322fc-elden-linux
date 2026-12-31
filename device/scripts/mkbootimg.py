@@ -112,11 +112,16 @@ def compose(*, page, kernel_data, ramdisk_data, second_data, recovery_data,
 
 def read_image(path):
     """Decompose an existing boot image into (sections, header fields)."""
-    d = open(path, "rb").read()
+    with open(path, "rb") as f:
+        return parse_image(f.read())
+
+
+def parse_image(d):
+    """Parse a byte snapshot without reopening a previously verified path."""
     (magic, k_sz, k_addr, r_sz, r_addr, s_sz, s_addr, t_addr, page,
      hv, osv) = struct.unpack_from("<8s10I", d, 0)
     if magic != MAGIC:
-        raise ValueError(f"{path}: not an Android boot image")
+        raise ValueError("not an Android boot image")
     fields = {
         "page": page, "kernel_addr": k_addr, "ramdisk_addr": r_addr,
         "second_addr": s_addr, "tags_addr": t_addr,
