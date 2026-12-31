@@ -1,0 +1,134 @@
+PASS tnoc baseline/sm8750-lenovo-elden.dtb
+PASS tnoc baseline/sm8750-mtp.dtb
+PASS tnoc baseline/sm8750-qrd.dtb
+FAIL tnoc tnoc/sm8750-lenovo-elden.dtb: 0xf0c00: expected only /soc@0/tn@109ab000, got ['/soc@0/tpda@10803000']
+FAIL tnoc tnoc/sm8750-mtp.dtb: 0xf0c00: expected only /soc@0/tn@109ab000, got ['/soc@0/tpda@10803000']
+FAIL tnoc tnoc/sm8750-qrd.dtb: 0xf0c00: expected only /soc@0/tn@109ab000, got ['/soc@0/tpda@10803000']
+FAIL tnoc both/sm8750-lenovo-elden.dtb: 0xf0c00: expected only /soc@0/tn@109ab000, got ['/soc@0/tpda@10803000', '/soc@0/tn@109ab000']
+FAIL tnoc both/sm8750-mtp.dtb: 0xf0c00: expected only /soc@0/tn@109ab000, got ['/soc@0/tpda@10803000', '/soc@0/tn@109ab000']
+FAIL tnoc both/sm8750-qrd.dtb: 0xf0c00: expected only /soc@0/tn@109ab000, got ['/soc@0/tpda@10803000', '/soc@0/tn@109ab000']
+PASS tnoc aligned/sm8750-lenovo-elden.dtb
+PASS tnoc aligned/sm8750-mtp.dtb
+PASS tnoc aligned/sm8750-qrd.dtb
+FAIL reserved baseline/sm8750-lenovo-elden.dtb: APSS watchdog status is not reserved
+FAIL reserved baseline/sm8750-mtp.dtb: APSS watchdog status is not reserved
+FAIL reserved baseline/sm8750-qrd.dtb: APSS watchdog status is not reserved
+FAIL reserved masked/sm8750-lenovo-elden.dtb: APSS watchdog status is not reserved
+PASS reserved masked/sm8750-mtp.dtb
+PASS reserved masked/sm8750-qrd.dtb
+PASS reserved reserved/sm8750-lenovo-elden.dtb
+PASS reserved reserved/sm8750-mtp.dtb
+PASS reserved reserved/sm8750-qrd.dtb
+FAIL iris-suspend k/drivers/media/platform/qcom/iris/iris_probe.c: iris_pm_suspend: missing or misplaced disable_irq(core->irq);
+FAIL iris-suspend check/iris-ramon/drivers/media/platform/qcom/iris/iris_probe.c: IRQ pair targets iris_pm_resume, not suspend
+PASS iris-suspend synthetic-positive.c
+Expected outcomes 24
+7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f baseline/sm8750-lenovo-elden.dtb
+cfd00d0e3e4b005b50da47f05ee43d59669832619c2b85380704fceb8d3cb1a6 baseline/sm8750-mtp.dtb
+b230e44e7524bfbfdaa05fa4aa00a80ea011be48e1c1b805c6dc45d844ec8ea0 baseline/sm8750-qrd.dtb
+58683f1f3c07d2dad4ad797a07fff7c2c12f87433f25752936ef49844a884ac6 tnoc/sm8750-lenovo-elden.dtb
+63809f0c0fba845dbbc51786aa3cfcdcf498d14fe8a55c58aaed74a2a06060b1 tnoc/sm8750-mtp.dtb
+1901209169e010235602b5c0cc8838f10b89a72f567af07eded6d7a1f7fb4531 tnoc/sm8750-qrd.dtb
+de54201d99c55f4eec2a56489d8a0b7396cb196338b3b02bd95d70fa7be61493 both/sm8750-lenovo-elden.dtb
+35e0ad85fb3cf2488c048dbfc0801bfdb5dbe9ad4574a4979fe56413d9cfea18 both/sm8750-mtp.dtb
+96e58240f8f30b67eaa98a2c0869aefe2bc8dbcb3588745cd00bc5e8a907bc23 both/sm8750-qrd.dtb
+29a74c690b3619e45443f732f8d07cffb1895e88ef9959b0bb009e725e217d1f aligned/sm8750-lenovo-elden.dtb
+dacafe2b067139efa5dc5760cc58c76f9f83deda0f7e423224ddec3ae0bed2ae aligned/sm8750-mtp.dtb
+53ecfc90386b118f982625580d70a8b6c16a178c316d40561f337441aac372f7 aligned/sm8750-qrd.dtb
+7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f masked/sm8750-lenovo-elden.dtb
+2b33b557ddc24d3bde227fe2ca4dcae6dc01d62f544fdf504cdbb6bb2b06f4bd masked/sm8750-mtp.dtb
+ac68b2f704ce34b528b5c038556ee57c8b00ed0efdfb70c76daf808fb900cc39 masked/sm8750-qrd.dtb
+11255e9e1bfe94f6d0001abdc6843d5ea41824a98dfd93b1cd055fda20b9b40b reserved/sm8750-lenovo-elden.dtb
+2b33b557ddc24d3bde227fe2ca4dcae6dc01d62f544fdf504cdbb6bb2b06f4bd reserved/sm8750-mtp.dtb
+ac68b2f704ce34b528b5c038556ee57c8b00ed0efdfb70c76daf808fb900cc39 reserved/sm8750-qrd.dtb
+d0245ca0a5425bd563edd8cf2730225f948be6cee0bd40ddb47b18c55a6e31e7 mdss/sm8750-lenovo-elden.dtb
+b6d58d52d4cb614b07fd4d1471bf26e263d1ca6855f078ffd75220ba6c476517 mdss/sm8750-mtp.dtb
+c2be91e301650c9f2774eb210086f4c043d5b3dc539a28cbdc4a0a89eae75d2c mdss/sm8750-qrd.dtb
+7fe32edee1a55c662ce85fbe13f218c37407a6777ba960208eebf47ac101c60f dup/sm8750-lenovo-elden.dtb
+9fac126b85f381ecc069d98a056f66d88391f85293b382c28acbf0f771794c40 gt/sm8750-lenovo-elden.dtb
+base CC 43 LD 2 DTC 3
+aw CC 1 LD 0 DTC 0
+lane CC 2 LD 0 DTC 0
+park CC 1 LD 0 DTC 0
+irqA CC 2 LD 1 DTC 0
+irqB CC 31 LD 1 DTC 0
+gt CC 1 LD 0 DTC 1
+irisB4 CC 31 LD 1 DTC 0
+mdssW CC 1 LD 0 DTC 3
+Tcombo CC 45 LD 2 DTC 0
+Tdt CC 0 LD 0 DTC 1
+56abea523942bbc0f03a6b6af9a8cd857de0a06899242a20785e622c32bd119e drivers/video/backlight/aw99706.o
+7e1bd486dfa34bd117d004cdcf5362c8cff823d121a57e3b0cfd99c7c836aaaf drivers/clk/qcom/dispcc-sm8750.o
+a38a26ec8a9c88d988453cd64a408110892f3687f1d89762267d545ab6f9da47 drivers/gpu/drm/msm/dsi/dsi_host.o
+2a33832539ebf0c7e46443a8e14a711c2924e176078932dce58bca8c05b84078 drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.o
+ffaa18c31af9baf88ec526851f0f345b5b39b07337ceed29dbefaf7bfab541b0 drivers/media/i2c/dw9768.o
+build irisB4 drivers/media/platform/qcom/iris/
+W-irqB-shutdown fbb4991c68ec7f3f4f1113b2342c59faf2d790957f45eb2e8f8a9d2b358d9d03 drivers/media/platform/qcom/iris/qcom-iris.o
+build mdssW drivers/gpu/drm/msm/msm_mdss.o qcom/sm8750-lenovo-elden.dtb qcom/sm8750-mtp.dtb qcom/sm8750-qrd.dtb
+W-mdss 5358d5cefa3fd9a23178df4cd670e38225128a9d4932c34511736c89c3988115 drivers/gpu/drm/msm/msm_mdss.o
+baseline/sm8750-lenovo-elden.dtb e0 0
+baseline/sm8750-mtp.dtb ba 0
+baseline/sm8750-qrd.dtb af 0
+mdss/sm8750-lenovo-elden.dtb e0 0 e0 1
+mdss/sm8750-mtp.dtb ba 0 ba 1
+mdss/sm8750-qrd.dtb af 0 af 1
+build Dconfig olddefconfig
+build Dbase drivers/clk/qcom/gcc-sm8750.o drivers/clk/qcom/camcc-sm8750.o qcom/sm8750-lenovo-elden.dtb
+D-base 54f684e076f60d4782c471e94814f74b3e97cb18fd8fcb4ddcc05e336de2aac8 drivers/clk/qcom/gcc-sm8750.o
+D-base 920e60e927e2fc2afd8b8451b858c858a950dc731f16417688bcece3f1ee219a drivers/clk/qcom/camcc-sm8750.o
+build D14970417 drivers/clk/qcom/gcc-sm8750.o drivers/clk/qcom/camcc-sm8750.o qcom/sm8750-lenovo-elden.dtb
+D-14970417 08df83627bc310de7f7f8293dd3722f8edffe336757328b52e5165fa0844faaf drivers/clk/qcom/gcc-sm8750.o
+D-14970417 920e60e927e2fc2afd8b8451b858c858a950dc731f16417688bcece3f1ee219a drivers/clk/qcom/camcc-sm8750.o
+build D15049574 drivers/clk/qcom/gcc-sm8750.o drivers/clk/qcom/camcc-sm8750.o qcom/sm8750-lenovo-elden.dtb
+D-15049574 08df83627bc310de7f7f8293dd3722f8edffe336757328b52e5165fa0844faaf drivers/clk/qcom/gcc-sm8750.o
+D-15049574 28449609432611c0b1409d7600ce3428343d271f5a480f9638e4948b392f9f59 drivers/clk/qcom/camcc-sm8750.o
+build Tconfig olddefconfig
+CONFIG_TOUCHSCREEN_NOVATEK_NVT_TS_CORE=y
+CONFIG_TOUCHSCREEN_NOVATEK_NVT_TS_SPI=y
+CONFIG_INPUT_AW86927=y
+CONFIG_VIDEO_QCOM_IRIS=m
+CONFIG_USB_HS_MUX=y
+CONFIG_PHY_QCOM_MIPI_CSI2=m
+build Tcombo drivers/media/platform/qcom/iris/ drivers/input/touchscreen/novatek-nvt-ts-core.o drivers/input/touchscreen/novatek-nvt-ts-spi.o drivers/input/misc/aw86927.o drivers/usb/roles/class.o drivers/usb/roles/usb-hs-mux.o drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.o drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.o
+T-combo 78304214e47657d96253d9dc60aff80cebbbb3054c3c21360e8edc37b40269a3 drivers/media/platform/qcom/iris/qcom-iris.o
+T-combo 7458339392f48001008ccc5e3cd54d7e52ca1576ef6267175caa30f819a154d8 drivers/input/touchscreen/novatek-nvt-ts-core.o
+T-combo 09ea6c1210574760d1624b1d0df8c044a0c39f636ffa91e1a1d3ca188bb52ae8 drivers/input/touchscreen/novatek-nvt-ts-spi.o
+T-combo 0c53fa686225fae0ef26ebdea35b9071a4c25809a1a42e9a8a6264193503a83a drivers/input/misc/aw86927.o
+T-combo 000438df64e2c6a19effaa59a3226ec1ca28910ad768c6081d4f80c34e7046be drivers/usb/roles/class.o
+T-combo f40cef6003778eb302afdbb7442785f6ea055a915878cee877d147b045ee86ca drivers/usb/roles/usb-hs-mux.o
+T-combo 2152507517baa4da3bb5fad535254dcf74e07f17831e8b8668712ec6c73680f5 drivers/phy/qualcomm/phy-qcom-mipi-csi2-core.o
+T-combo ff91d8fe4194a5809a43055b3930537a12b882836fa2ecd3b5c3b0aec2b803e3 drivers/phy/qualcomm/phy-qcom-mipi-csi2-3ph-dphy.o
+build both qcom/sm8750-lenovo-elden.dtb qcom/sm8750-mtp.dtb qcom/sm8750-qrd.dtb
+build aligned qcom/sm8750-lenovo-elden.dtb qcom/sm8750-mtp.dtb qcom/sm8750-qrd.dtb
+build dup qcom/sm8750-lenovo-elden.dtb
+2668:&iris {
+3309:&iris {
+6 novatek,nvt-ts.yaml.log
+4 awinic,aw86927.yaml.log
+staged 15137115
+staged 15137116
+staged 15129269
+error: patch failed: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts:46
+error: arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts: patch does not apply
+conflict 15058937
+build Tdt qcom/sm8750-lenovo-elden.dtb
+&iris {
+&ufs_mem_phy {
+&ufs_mem_hc {
+dt-mk-schema (T + input v5 x2, USB v19, GT v3; selected schemas only)
+baseline/sm8750-lenovo-elden.dtb: haptic-controller@5a (awinic,aw86937): 'awinic,ram-waveform-index', 'firmware-name' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/input/awinic,aw86927.yaml
+baseline/sm8750-lenovo-elden.dtb: haptic-controller@5b (awinic,aw86937): 'awinic,ram-waveform-index', 'firmware-name' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/input/awinic,aw86927.yaml
+baseline/sm8750-lenovo-elden.dtb: lens@c (giantec,gt9764): 'giantec,aac-mode', 'giantec,aac-timing', 'settling-time-us', 'vddio-supply' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9768.yaml
+baseline/sm8750-lenovo-elden.dtb: lens@c (giantec,gt9764): compatible: 'oneOf' conditional failed, one must be fixed:
+	['giantec,gt9764'] is too short
+	'giantec,gt9764' is not one of ['dongwoon,dw9768', 'giantec,gt9769']
+	from schema $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9768.yaml
+baseline/sm8750-lenovo-elden.dtb: lens@c (giantec,gt9764): 'vin-supply' is a required property
+	from schema $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9768.yaml
+gt/sm8750-lenovo-elden.dtb: haptic-controller@5a (awinic,aw86937): 'awinic,ram-waveform-index', 'firmware-name' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/input/awinic,aw86927.yaml
+gt/sm8750-lenovo-elden.dtb: haptic-controller@5b (awinic,aw86937): 'awinic,ram-waveform-index', 'firmware-name' do not match any of the regexes: '^pinctrl-[0-9]+$'
+	from schema $id: http://devicetree.org/schemas/input/awinic,aw86927.yaml
