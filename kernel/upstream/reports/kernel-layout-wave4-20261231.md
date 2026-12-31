@@ -47,7 +47,7 @@
 - `kernel/camera/reports/camss-gjorgji-20261215.md`：被冻结证据 `device/reports/artifacts/review-r111-mail-20261215/scope-audit.txt:24,30,48,54,63` 引用，且回执 `device/reports/artifacts/r111/MAIL-GJORGJI/receipt.md:12` 记录其原路径。
 - `kernel/camera/reports/camss-human-20261215.md`：与 `camss-gjorgji` 同邮件线程簇；被 `kernel/camera/reports/camss-gjorgji-20261215.md:12`、活动草稿 `kernel/camss/camera/drafts/camss-20261209/README.md:12` 与冻结回执 `kernel/camera/reports/artifacts/camss-r107/LANE-A-receipt.md` 引用。
 
-### 3.3 显示、DTS 与电源（5 篇）
+### 3.3 显示、DTS 与电源（4 篇）
 
 - `kernel/display/reports/m8-v8-sashiko-triage-20261218.md`：被冻结台账 `kernel/upstream/versions/bot-review-handled.tsv:232` 引用；第三批已登记保留。
 - `kernel/dts/reports/dts-hardware-audit-20261222.md`：被任务板 `t-20261226-3a67b0`（cancelled）及 `kernel/build/drafts/vk214-daily-acceptance.md:137`、`kernel/build/reports/vk214-daily-gap-20261230.md:24` 引用，且 H06 签收记录按原路径取证。

@@ -19,7 +19,7 @@ USB 5 篇互相引用，必须在同一提交迁移；`dwc3-v19-h2-held-b-202612
 - Held-B 仍被未完成 HW-02/05 任务与 `kernel/usb/scripts/hs-mux-h2-lab.sh` 的附件路径依赖；它和旧 usb/reports 下 1,553 件附件不搬。
 - 任务板运行记录不改：`t-20261230-3c2850` 仍写旧目录名，`t-20261230-835364`、`t-20261230-c65589` 仍按旧 basename 找 Held-B；报告索引给出新件对应关系，任务验收内容与未解状态不变。
 - 9 篇改动文档的本地 Markdown 目标均存在；第一批 M1 报告、`links.tsv`、`paths.tsv`、`batches.tsv` 及历史 RUN 中的旧路径是冻结快照，不随本轮改写。
-- 首批已填的 flash、pstore、platform、usb-recovery、backports 未回到本轮范围；剩余 74 篇一级报告暂留原位，按专题复核，不整目录照搬。
+- 首批已填的 flash、pstore、platform、usb-recovery、backports 未回到本轮范围；剩余 72 篇一级报告暂留原位（71 篇 c24 基线报告 + 基线后新增的 vk218 报告），按专题复核，不整目录照搬。
 - 本批未上机、未构建、未部署、未外发，也不改变任何硬件问题的已证实/未证实结论。
 
 ## 3. 消费者离线对照
