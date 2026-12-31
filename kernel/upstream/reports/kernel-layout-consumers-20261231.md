@@ -16,31 +16,11 @@
 ### 2.1 草稿发现（upstream-blob-drift.sh）
 
 - 系列根：旧 **15** 个 → 新 **35** 个（新增 20 个深层根）。
-- 系列集合：旧 **111** 个 → 新 **208** 个；新增 **97**，删除 **0**。
+- 系列集合：旧 **96** 个 → 新 **173** 个；新增 **77**，删除 **0**。
 - 空壳/深度 3 的语义未变；新增根只来自 `kernel/*/*/drafts`，归档根被排除。
-- 逐路径新增 97 条（删除 0 条）：
+- 逐路径新增 77 条（删除 0 条）：
 
 ```text
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/aw86927/dts/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/aw86927/haptics/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/aw86927/power/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/aw88461/audio/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/aw88461/dts/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/camss/camera/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/camss/dts/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/dwc3/dts/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/dwc3/usb/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/hexagonrpc/sensors/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/m8-mdss/display/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/m8-mdss/dts/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/nt36536/display/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/nt36536/dts/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/reliability-next/pstore/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/sm8750/audio/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/sm8750/dts/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/sm8750/interconnect/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/sm8750/power/drafts
-/home/xuqianhui/y700-elden/device/wt/kernel-consumers-20261231/kernel/sm8750/sensors/drafts
 kernel/aw86927/dts/drafts/aw86927-v4-prep-20261124
 kernel/aw86927/dts/drafts/aw86927-v5-prep-20261207
 kernel/aw86927/haptics/drafts/aw86927-v4-prep-20261124
@@ -186,7 +166,7 @@ git diff --check 0c5eff7c34d16c039775b4b12b4650ced8d85fb8 5908a1f125f38d2cfdd930
 
 ## 5. 未证实项
 
-- 未执行 `upstream-blob-drift.sh --check` 全量网络取件，新增 97 个系列的远端 blob 实际漂移/不可核数量与耗时未测；切换前需在不发信的隔离环境另审。
+- 未执行 `upstream-blob-drift.sh --check` 全量网络取件，新增 77 个系列的远端 blob 实际漂移/不可核数量与耗时未测；切换前需在不发信的隔离环境另审。
 - 未执行 `rate.py --backfill --write` 或 `--record`，只验证了只读拟增与事件去重；真实账表保持冻结。
 - 未重建 initramfs、未运行 `CHECK_INIT_DEEP=1`、未上机或构建；深层脚本在真实设备 overlay 的安装路径未验证。
 - 新测试只覆盖合成临时目录与当前树快照，不证明所有外部调用方或未来新增目录会自动遵循这些排除规则。
