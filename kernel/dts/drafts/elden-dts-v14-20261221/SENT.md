@@ -34,8 +34,8 @@
 |---|---|---|
 | lore 归档 | ✓ 已复核：`lore-fetch-raw.py all 20261228000005.397233-1-xiaqinghuan@mail.ustc.edu.cn` 取回 1 封 6,067 B，Subject 逐字相符 | `t.mbox.gz` 状态码（页面状态码不作判据） |
 | 邮件认证 spf/dkim/dmarc | ✓ `dmarc=pass header.from=mail.ustc.edu.cn`（ARC-Authentication-Results） | lore mbox 头 `ARC-Authentication-Results` |
-| patchwork 系列/patch 状态 | 待复核 | `api/1.2/patches/?project=92&q=elden` |
-| 机器人回复（sashiko 等） | 待观察（INBOX） | INBOX + `versions/bot-review-handled.tsv` 登记 |
+| patchwork 系列/patch 状态 | ✓ 已复核（2026-12-31 UTC）：系列 `1254961` 收到 1/1，patch `15129269` state `new`、`archived=false`、`commit_ref=null`、checks 空 | `api/1.2/patches/?project=92&q=elden` + `api/1.2/series/1254961/` |
+| 机器人回复（sashiko 等） | ✓ 已复核（2026-12-31 UTC）：lore 线程 `t.mbox.gz` 仅 1 封（我方原件，无回帖/无机器人评审）；INBOX 无本 MID 回复，无需登记 `bot-review-handled.tsv` | `lore /all/<MID>/t.mbox.gz` + INBOX + `versions/bot-review-handled.tsv` 登记 |
 | 频率台账 | ✓ 已记 2026-12-28T00:00:05Z 行（`send-gate send` 自动 record） | `versions/send-log.tsv` 新增 1 行 |
 | SSOT 更新 | 分仓后 TASKS 已移出仓库；SENT.md 已回填 | 本文件 |
 
