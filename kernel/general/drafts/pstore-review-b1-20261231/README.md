@@ -1,6 +1,6 @@
 # B1-C · pstore/ram v2 评审与 v3 离线草稿（2026-12-31）
 
-**16/16 项复核，2 封英文回稿，2 枚顺序补丁；3 个文件与原 v3 和日用树逐字节相同。1 个共因未解：纯 bootconfig 的 initrd 可漏检。** 两枚均缺本人 DCO，不能直接外发。此处仅校核和等价拆分，不把旧树运行记录算作新基线验证。
+**16/16 项复核，2 封英文回稿，2 枚顺序补丁；3 个文件与原 v3 和日用树逐字节相同。1 个共因未解：纯 bootconfig 的 initrd 可漏检；该漏检已在 QEMU 复现，一行条件候选 `end < start` 可拦截（旧两枚补丁未改）。** 两枚均缺本人 DCO，不能直接外发。此处仅校核和等价拆分，不把旧树运行记录算作新基线验证。
 
 - [回复 1/2](reply-v2-1-initrd.txt) → `sashiko-outbox-292224@kernel.org`（v2 1/2，5 项）；[回复 2/2](reply-v2-2-ramoops.txt) → `sashiko-outbox-292225@kernel.org`（v2 2/2，11 项）。直接回复评审而非原补丁；Subject、In-Reply-To、完整 References 和 4 段引文逐一核对[仓内原信归档](../pstore-ram-initrd-overlap-v3-20261230/logs/02-mail-chain.txt)，引用只重排换行。
 - [英文 v3 变更说明](v3-changes.txt)；按 [1/2 initrd](0001-initrd-save-page-range.patch) → [2/2 ramoops](0002-ramoops-refuse-overlap.patch) 应用。草稿无作者、签署、收件配置或实发入口。正文及检查由 AI 辅助，未代替作者复核或作责任声明。
@@ -16,6 +16,8 @@
 `init/main.c:307–334` 允许 `raw_size == hdr - initrd_start`。若校验通过且只有 bootconfig，`data` 可以等于 `initrd_start`；原尾址保存在 `initrd_mem_end`，而 `initrd_end` 被裁至起点。[1/2 的首次判空](0001-initrd-save-page-range.patch#L89) 在读取原尾址**之前**返回 false。早期 probe 和解包前主动保存都可能因此拿不到范围。普通 payload 加尾部的正例不覆盖此情形；这是静态推导，未证实运行表现。
 
 若另行修订，应保留无起址的拒绝，先选完整尾址再检查非空，且不能把失效的 initrd 恢复成有效项。需对照纯 bootconfig、有 payload 的尾部、无 initrd 和无效地址，在早探测及清指针后的首次模块探测分别取证。这里不悄改旧候选的语义。
+
+**2026-12-31 最终复核更新：** 已在独立 QEMU arm64 树对上述路径取得运行对照（[证据](../../../upstream/reports/artifacts/vk216-p0-review-20261231/README.md)，`qemu-pstore/`）：旧条件 `!start || end <= start` 下，纯 bootconfig（36 B，无 cpio）让 `ramoops@0x50000000` 注册成功，早探测与清指针后的首次模块探测均漏检；仅把首次判空改成 `!start || end < start` 后，同场景拒绝并打印 overlap initrd pages，带 cpio 尾部、`retain_initrd`、非重叠、无 initrd 的对照保持预期。旧两枚补丁、旧字节等价件与日用树未改；该一行修订尚未另成新稿，真机/溢出边界仍未验证。
 
 ## 按原信摘要顺序复核（静态，编号各自从 1 起）
 

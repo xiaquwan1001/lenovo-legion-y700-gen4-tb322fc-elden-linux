@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+import subprocess,struct,os,re,sys
+from pathlib import Path
+root=Path(__file__).resolve().parent
+os.chdir(root)
+def run(*args,**kwargs): return subprocess.run(args,check=True,**kwargs)
+def dtb(addr):
+ name=f'p0-{addr:x}.dtb'
+ if Path(name).exists():return name
+ run('qemu-system-aarch64','-M','virt,acpi=off,dumpdtb=base.dtb','-cpu','cortex-a72','-m','2048','-smp','2','-nographic','-serial','none',stderr=subprocess.DEVNULL)
+ dts=run('dtc','-q','-I','dtb','-O','dts','base.dtb',capture_output=True).stdout.decode()
+ dts=dts.replace('/dts-v1/;',f'/dts-v1/;\n/memreserve/ 0x{addr:x} 0x20000;')
+ i=dts.index('chosen {'); dts=dts[:i]+f'''ramoops@{addr:x} {{
+  compatible = "ramoops";
+  reg = <0x00 0x{addr:x} 0x00 0x20000>;
+  record-size = <0x10000>;
+ }};
+ '''+dts[i:]
+ run('dtc','-q','-I','dts','-O','dtb','-o',name,input=dts.encode(),stderr=subprocess.DEVNULL)
+ return name
+blob=b'p0.test = 1\n\0';blob+=b'\0'*(-len(blob)%4)
+tail=blob+struct.pack('<II',len(blob),sum(blob))+b'#BOOTCONFIG\n'
+cpio=run('cpio','--quiet','-o','-H','newc',input=b'',capture_output=True).stdout.ljust(4096,b'\0')
+for case in sys.argv[2:]:
+ image=sys.argv[1]; addr=0x50001000 if case.startswith('tail') else 0x52000000 if 'away' in case else 0x50000000
+ args=['qemu-system-aarch64','-M','virt,acpi=off','-cpu','cortex-a72','-m','2048','-smp','2','-nographic','-no-reboot','-nic','none','-kernel',image+'.Image','-dtb',dtb(addr)]
+ cmd='console=ttyAMA0,115200 earlycon=pl011,0x09000000 loglevel=8 panic=-1'
+ if case!='none':
+  data=(cpio if case.startswith('tail') else b'')+tail; Path('payload').write_bytes(data)
+  args+=['-device','loader,file=payload,addr=0x50000000,force-raw=on'];cmd+=' initrd=0x50000000,'+str(len(data))+' bootconfig'
+ if 'keep' in case: cmd+=' retain_initrd'
+ log=Path(image+'-'+case+'.log')
+ with log.open('w') as out:
+  r=subprocess.run(['timeout','-k','2','12']+args+['-append',cmd],stdout=out,stderr=subprocess.STDOUT)
+ print(log,r.returncode,flush=True)
+ for l in log.read_text(errors='replace').splitlines():
+  if re.search('ramoops|Load bootconfig|Failed to.*bootconfig|Kernel panic|P0 |Run /init|unpack.*failed|Freeing initrd|Unknown symbol|Oops|qemu-system',l):print(l,flush=True)
