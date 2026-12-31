@@ -1,0 +1,69 @@
+uts	7.4.0-debug-vk218-suspend-rustbinder-g5cedc06ef711
+boot_id	c0585756-9058-496e-94bd-98943500139e
+root	/dev/sda17 ext4
+free_kib	154382240
+modules	51
+failures	0
+phosh	0.59.0-1+b1
+phoc	0.59.0-1
+libegl-mesa0	26.3.2-2
+mesa-vulkan-drivers	26.3.2-2
+firmware-qcom-soc	unlisted
+fw.gen80000_zap.mbn	8cf4191428da972095df365f1d3b171f45bbed806d6c0f3310cfc4dee00e04ae
+DSI	connected
+backlight.aw99706-backlight	1024
+mode	1904x3040 165.000000 Hz
+egl.wayland	Adreno (TM) 830v1
+vulkan	Adreno (TM) 830v1,turnip Mesa driver
+sensors.service_restarts	0
+sensors.listener	1
+sensors.node	660:fastrpc:fastrpc
+sensors.denials	0
+touch	1
+haptics	2
+alsa	Lenovo-Y700-Gen4
+playback	2
+capture	1
+speakers	3
+bound.aw88461	2
+bound.wl2868c	1
+bound.gt9764	1
+bound.s5kjns	1
+bound.gc08a8	1
+vfe	34
+camera.entities	2
+iris	1
+video.nodes	19
+elden-sensorspd	active
+iio-sensor-proxy	active
+droidloomd	active
+bluetooth	active
+rproc.adsp	running
+rproc.cdsp	running
+/dev/binderfs/binder	1
+/dev/fastrpc-adsp	1
+/dev/fastrpc-cdsp	1
+/dev/dri/renderD128	1
+wlan.driver	ath12k_wifi7_pci
+wlan.state	up
+wlan.associated	1
+bt.controller	1
+bt.powered	1
+port0	host [device]
+port1	host [device]
+bat.status	Charging
+bat.capacity	100
+bat.temp	339
+bat.current_now	162000
+bat.voltage_now	4466000
+bat.charge_counter	6867000
+usb.online	1
+thermal.zones	56
+adc.in_temp325_input	33038
+adc.in_temp3_input	36368
+crash_bytes	805306368
+crash_loaded	1
+ramoops	0
+pstore_blk	2
+kernel_log_sha	6d06bad4a38a938779e06d34880366a0d17d3000dfc8a410a1f7f1c7b0936658
+deferred	0

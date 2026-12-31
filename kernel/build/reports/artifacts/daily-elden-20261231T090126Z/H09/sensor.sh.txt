@@ -1,0 +1,57 @@
+#!/bin/sh
+# Only the baseline production system. No service start/stop or node open here.
+set -eu
+export LC_ALL=C
+cd "$(dirname "$0")"
+[ "$(head -1 /proc/sys/kernel/random/boot_id)" = "$2" ]
+[ "$(uname -r)" = "$3" ]
+[ "$(qbootctl -a | head -1)" = 'Active slot: _b' ]
+u=elden-sensorspd.service
+base=/etc/systemd/system
+d=$base/$u.d
+s=/usr/local/sbin/elden-sensorspd-ready
+c=$d/20-node-ready.conf
+absent() { [ ! -e "$1" ] && [ ! -L "$1" ]; }
+match() { [ ! -L "$1" ] && [ -f "$1" ] && [ "$(stat -c %u:%a:%h "$1")" = "0:$2:1" ] && cmp -s "$1" "$3"; }
+sealed() { [ -d "$d" ] && [ ! -L "$d" ] && [ "$(stat -c %u:%a "$d")" = 0:700 ] && match "$d/.window" 600 seal; }
+sha() { sha256sum "$1" |cut -c1-64; }
+[ "$(sha "$base/$u")" = 9d7e4f6480e3fbd250345b51a18d2f9fd6602e2687aaf5d6f2c5fd88e9e84490 ]
+[ "$(sha /usr/local/sbin/elden-sensorspd-start)" = f453885d8f4e5141839bc5efa3e898c3337be422126ac5b068f928ddf38d8860 ]
+[ "$(sha ready)" = f954f54d7fcc8f63f974c59fad3571dd30cc03d7d33e610528f7fd56abc45618 ]
+[ "$(sha condition)" = 01601f8a1102d90bcb8e40826d052f18228a3e3443d3c62ea59fd10b21c41ab6 ]
+[ "$(systemctl show -p User --value "$u")" = fastrpc ]
+[ "$(systemctl is-enabled "$u")" = enabled ]
+absent /etc/elden-vk218-window || exit 65
+case $1 in
+stage)
+    absent "$d" && absent "$s" || exit 65
+    [ -z "$(systemctl show -p DropInPaths --value "$u")" ]
+    [ "$(systemctl is-active "$u")" = active ]
+    [ "$(ps -eo comm |grep -cx hexagonrpcd-pat)" = 1 ]
+    mkdir -m 700 "$d"
+    install -m 600 seal "$d/.window"
+    install -m 755 ready "$s"
+    install -m 644 condition "$c"
+    sealed && match "$s" 755 ready && match "$c" 644 condition || exit 65
+    systemctl daemon-reload
+    [ "$(systemctl show -p DropInPaths --value "$u")" = "$c" ]
+    systemctl show -p ExecCondition --value "$u" |grep -Fq "$s"
+    echo staged ;;
+check)
+    sealed && match "$s" 755 ready && match "$c" 644 condition || exit 65
+    [ "$(systemctl show -p DropInPaths --value "$u")" = "$c" ]
+    echo verified ;;
+remove)
+    if ! absent "$d"; then
+        sealed || exit 65
+        absent "$c" || match "$c" 644 condition || exit 65
+        absent "$s" || match "$s" 755 ready || exit 65
+        rm -f "$c" "$s"; rm "$d/.window"; rmdir "$d"
+        systemctl daemon-reload
+    fi
+    absent "$d" && absent "$s" || exit 65
+    [ -z "$(systemctl show -p DropInPaths --value "$u")" ]
+    [ -z "$(systemctl show -p ExecCondition --value "$u")" ]
+    echo removed ;;
+*) exit 64 ;;
+esac

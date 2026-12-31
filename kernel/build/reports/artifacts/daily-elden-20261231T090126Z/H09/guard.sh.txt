@@ -1,0 +1,57 @@
+#!/bin/bash
+# Temporary FastRPC condition only; the D01 service/BT/trace hooks are not used.
+set -euo pipefail
+umask 077
+[[ $TASK:$PHASE:$ROUND:$DEV_LEASE_MODE == D00:baseline:1:critical ]]
+[[ $SER == "$DEV_LEASE_SERIAL" && $DEVICE_LOCK_HELD == 1 ]]
+ctl=device/scripts/device-ctl
+src=distro/packaging/elden-userland/extra
+[[ $($ctl ssh 'uname -r; cat /proc/sys/kernel/random/boot_id') == "$UTS"$'\n'"$BOOT_ID" ]]
+sha256sum --quiet -c "$O/D00/guards.sha256"
+if [[ $1 == stage ]]; then
+    [[ ! -e $W/seal ]]
+    python3 -c 'import secrets;print(secrets.token_hex(32))' >"$W/seal"
+fi
+[[ -s $W/seal ]]
+tmp=$("$ctl" ssh 'mktemp -d /tmp/sensor-guard.XXXXXXXXXX')
+[[ $tmp =~ ^/tmp/sensor-guard\.[a-zA-Z0-9]{10}$ ]]
+cleanup(){
+    local n files=
+    for n in sensor.sh seal condition ready; do files+=" $tmp/$n $tmp/$n.dctl-new"; done
+    "$ctl" ssh "rm -f -- $files && rmdir $tmp"
+}
+trap cleanup EXIT
+put(){ "$ctl" put "$1" "$tmp/$2" --mode 600; }
+put "$W/seal" seal
+put "$O/D00/sensor.sh" sensor.sh
+put "$src/usr/local/sbin/elden-sensorspd-ready" ready
+put "$src/etc/systemd/system/elden-sensorspd.service.d/20-node-ready.conf" condition
+invoke(){ "$ctl" ssh "sh $tmp/sensor.sh $1 $BOOT_ID $UTS"; }
+case $1 in
+    stage) invoke stage >"$E/sensor-stage.txt"; grep -Fxq staged "$E/sensor-stage.txt" ;;
+    unstage)
+        rc=0
+        invoke check >"$E/sensor-check.txt" || rc=65
+        pid=$("$ctl" ssh 'systemctl show -p MainPID --value elden-sensorspd') || rc=65
+        invoke remove >"$E/sensor-remove.txt"
+        grep -Fxq removed "$E/sensor-remove.txt"
+        grep -Fxq verified "$E/sensor-check.txt"
+        [[ $pid =~ ^[1-9][0-9]*$ && $rc == 0 ]]
+        "$ctl" ssh 'journalctl -b -q -u elden-sensorspd -o cat --no-pager' >"$W/post-unit"
+        "$ctl" ssh dmesg >"$W/post-kernel"
+        "$ctl" ssh 'systemctl show elden-sensorspd -p NRestarts -p ActiveState -p SubState -p Result -p ExecMainStatus -p DropInPaths -p User; stat -Lc %a:%U:%G /dev/fastrpc-adsp; ps -eo comm |grep -cx hexagonrpcd-pat; systemctl --failed --plain --no-legend --no-pager |wc -l; timeout 5 bluetoothctl show |grep -c "Powered: yes"' >"$W/post-state"
+        [[ $("$ctl" ssh 'systemctl show -p MainPID --value elden-sensorspd') == "$pid" ]]
+        python3 -B - "$W" "$E" <<'PY'
+from pathlib import Path as P
+import re,sys
+assert __debug__
+w,e=map(P,sys.argv[1:]);unit=(w/'post-unit').read_text();state=(w/'post-state').read_text().splitlines()
+assert state[-4:]==['660:fastrpc:fastrpc','1','0','1']
+assert set(state[:-4])=={'NRestarts=0','ActiveState=active','SubState=running','Result=success','ExecMainStatus=0','DropInPaths=','User=fastrpc'}
+wait,=re.findall(r'^sensorspd: ADSP access ready after (\d+)s$',unit,re.M)
+assert 0<=int(wait)<=90 and 'Permission denied' not in unit
+(e/'post-sensor.tsv').write_text('ready_s\t'+wait+'\nlistener\t1\ndenied\t0\nrestarts\t0\nfailed\t0\nbluetooth_powered\t1\ndropins\t0\n')
+PY
+        (cd "$W"; sha256sum post-unit post-state post-kernel) >"$E/post-private.sha256" ;;
+    *) exit 64 ;;
+esac

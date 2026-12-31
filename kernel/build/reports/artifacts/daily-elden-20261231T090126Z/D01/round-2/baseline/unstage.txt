@@ -1,0 +1,9 @@
+ActiveState=active
+SubState=running
+NRestarts=0
+ExecMainStatus=0
+hapticd_original=absent,auto-restart,203
+policy0	scmi	0 1 2 3 4 5
+policy6	scmi	6 7
+bt	controller-powered
+unstage: absent; original unit, listener and production runtime read back
