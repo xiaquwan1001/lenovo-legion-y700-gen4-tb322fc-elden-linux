@@ -25,7 +25,7 @@
 | `Android/scripts/android-super-scan.py` | 只读取证扫描：LP magic 的 checksum-valid 命中 + 段间空洞覆盖分析（防掺零拼错） |
 | `device/scripts/tools/android-super-bin/{lpunpack,lpmake}` | 实际二进制；`simg2img/img2simg/append2simg` 是该目录下指向 `/usr/bin/` 的软链 |
 | `Android/scripts/android-rom-segassemble.py` | 按 `rawprogram*.xml` 把分段 img（如 `metadata_1..8.img`）拼回整分区（空洞填 0） |
-| `device/scripts/boot-img-cmdline.py` | 拆/改/合 boot img：header v0/v1/v2、v3/v4，**及 vendor_boot v3/v4**；`--show/--dump/--verify`；只改 cmdline、三段载荷逐字节不变 |
+| [boot-img-cmdline.py](../../device/scripts/boot-img-cmdline.py) | boot v2/v3/v4 和 vendor_boot v3/v4；`--show/--dump/--verify`；只改参数窗口，窗外逐字节核对；[v2 分段参数只读](../../device/pitfalls/sessions/957-boot-v2-cmdline.md) |
 | `device/scripts/mkbootimg.py` | 自研 boot v2 打包/解包/`--selftest`（取代丢失的 AOSP mkbootimg；注意 v3/v4 需配套工具） |
 | `device/scripts/tools/avbtool.py` | AVB（`info_image` / `add_hash_footer` / `verify_image` 等；按报告实测不需 pycryptodome） |
 | `Android/scripts/extract-avbpubkey.py` | 从 AVB 镜像提 public key blob（大端 header；自签链/公钥对账） |

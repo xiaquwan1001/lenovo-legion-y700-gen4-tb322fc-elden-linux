@@ -22,14 +22,10 @@
     # 打完整 header/段表（用于前后对照；v2 与 v3/v4 都是同一套输出格式）
     python3 device/scripts/boot-img-cmdline.py <img> --dump
 
-支持 header v0/v1/v2（走 device/scripts/mkbootimg.py 重打包）、header v3/v4
-（AOSP `boot_img_hdr_v3/v4`：无 kernel_addr/ramdisk_addr/second/dtb 字段，
-page 固定 4096，cmdline 在偏移 44、长 1536；v4 另加 signature_size @1580），
-以及 **vendor_boot v3/v4**（`VNDRBOOT`：cmdline 在偏移 28、长 2048，
-header_size 2112/2128；布局 = header | vendor_ramdisk | dtb | ramdisk_table | bootconfig）。
-v3/v4 与 vendor_boot 的重打包都走「整文件拷贝 + 只改 cmdline 窗口」，
-因此 kernel/ramdisk/boot signature / vendor_ramdisk / dtb / table / bootconfig / 尾部（VBmeta 等）
-逐字节原样、文件总大小不变；写后逐字节自证（窗口外全等）。
+支持 boot v2/v3/v4 及 vendor_boot v3/v4。只替换原文件副本中的 cmdline 窗口，
+保留其他头字段、载荷、页填充和尾部，写后逐字节核对。v2 窗口为 [64,576)，
+若使用了 extra_cmdline，则只读不改，避免误判参数顺序。v3/v4 窗口为 [44,1580)，
+vendor_boot 为 [28,2076)。
 
 为什么还要 vendor_boot：原厂件实测 `vendor_boot.img` 的 cmdline 带
 `console=ttynull qcom_geni_serial.con_enabled=0 bootconfig` ⇒ 能否拿到串口/控制台日志
@@ -57,7 +53,6 @@ import subprocess
 import sys
 import tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 MAGIC = b"ANDROID!"
 VENDOR_MAGIC = b"VNDRBOOT"
 HEADER_V2_SIZE = 1660
@@ -108,8 +103,8 @@ def parse_v3v4(path, data, header_version):
     m/n/g 都按 4096 向上对齐；boot signature 之后的一切是尾部不透明区
     （原厂 boot.img 在这一段后面还挂了 VBmeta 链，本脚本原样保留）。
     """
-    if len(data) < V3V4_CMDLINE_OFF + V3V4_CMDLINE_LEN:
-        die(f"{path}: 文件只有 {len(data)} B，装不下 v3/v4 cmdline 窗口 ⇒ 拒绝（截断件？）")
+    if len(data) < BOOT_V3V4_PAGE:
+        die(f"{path}: 文件只有 {len(data)} B，装不下 v3/v4 头页")
     kernel_size, ramdisk_size, os_version = struct.unpack_from("<3I", data, 8)
     header_size = struct.unpack_from("<I", data, 20)[0]
     if header_size not in (HEADER_V3_SIZE, HEADER_V4_SIZE):
@@ -152,11 +147,13 @@ def parse_vendor(path, data):
     header_version, page_size = struct.unpack_from("<II", data, 8)
     if header_version not in (3, 4):
         die(f"{path}: vendor_boot header v{header_version} 不支持（只有 v3/v4）")
-    if len(data) < VENDOR_CMDLINE_OFF + VENDOR_CMDLINE_LEN:
-        die(f"{path}: 文件只有 {len(data)} B，装不下 vendor_boot cmdline 窗口"
+    if len(data) < VENDOR_HDR_V3_SIZE:
+        die(f"{path}: 文件只有 {len(data)} B，装不下 vendor_boot 头"
             f"（至少 {VENDOR_CMDLINE_OFF + VENDOR_CMDLINE_LEN} B）⇒ 拒绝（截断件？）")
     header_size = struct.unpack_from("<I", data, VENDOR_HEADER_SIZE_OFF)[0]
     want = VENDOR_HDR_V4_SIZE if header_version == 4 else VENDOR_HDR_V3_SIZE
+    if len(data) < want:
+        die(f"{path}: vendor_boot v{header_version} header 截断")
     if header_size != want:
         die(f"{path}: vendor_boot v{header_version} 的 header_size={header_size} ≠ {want} ⇒ 拒绝")
     if page_size != BOOT_V3V4_PAGE:
@@ -202,17 +199,25 @@ def parse_vendor(path, data):
 
 
 def parse(path):
-    """拆出 header 字段 + 载荷（v0/v1/v2: kernel/ramdisk/second/dtb；v3/v4: +signature/tail）。"""
+    """拆出 boot v2/v3/v4 或 vendor_boot v3/v4 的头字段与载荷。"""
     with open(path, "rb") as f:
         data = f.read()
     if data[:8] == VENDOR_MAGIC:
+        if len(data) < 12:
+            die(f"{path}: vendor_boot header 截断")
         return parse_vendor(path, data)
     if data[:8] != MAGIC:
         die(f"{path}: 不是 Android boot/vendor_boot 镜像（magic={data[:8]!r}）")
 
+    if len(data) < HEADER_VERSION_OFF + 4:
+        die(f"{path}: boot header 截断")
     header_version = struct.unpack_from("<I", data, HEADER_VERSION_OFF)[0]
+    if header_version not in (2, 3, 4):
+        die(f"{path}: 不支持 boot header v{header_version}")
     if header_version >= 3:
         return parse_v3v4(path, data, header_version)
+    if len(data) < HEADER_V2_SIZE:
+        die(f"{path}: v2 header 截断")
 
     (kernel_size, kernel_addr, ramdisk_size, ramdisk_addr, second_size,
      second_addr, tags_addr, page_size, header_version, os_version) = \
@@ -222,31 +227,33 @@ def parse(path):
     # 注意：cmdline 之后是 id[8]（32 B，sha1），extra_cmdline 在 608 起。
     extra = data[608:608 + BOOT_EXTRA_ARGS_SIZE]
     extra_cmdline = extra.split(b"\0")[0].decode("utf-8", "replace")
-    # v1/v2 追加字段
-    recovery_dtbo_size = recovery_dtbo_offset = header_size = dtb_size = dtb_addr = 0
-    if header_version >= 1:
-        recovery_dtbo_size, recovery_dtbo_offset = struct.unpack_from("<I Q", data, 1632)
-        header_size = struct.unpack_from("<I", data, 1644)[0]
-        if header_version >= 2:
-            dtb_size = struct.unpack_from("<I", data, 1648)[0]
-            dtb_addr = struct.unpack_from("<Q", data, 1652)[0]
+    recovery_size, recovery_offset, header_size, dtb_size, dtb_addr = struct.unpack_from(
+        "<IQIIQ", data, 1632)
+    if (header_size != HEADER_V2_SIZE or page_size < header_size or
+            page_size & (page_size - 1) or page_size > len(data)):
+        die(f"{path}: v2 header_size/page_size 非法")
 
-    if header_version != 2:
-        die(f"{path}: 只支持 header v2，实测 v{header_version}")
-
+    # boot_img_hdr_v2: recovery_dtbo 在 second 和 dtb 之间。
     off = page_size
-    kernel = data[off:off + kernel_size]
-    off += ((kernel_size + page_size - 1) // page_size) * page_size
-    ramdisk = data[off:off + ramdisk_size]
-    off += ((ramdisk_size + page_size - 1) // page_size) * page_size
-    second = data[off:off + second_size]
-    off += ((second_size + page_size - 1) // page_size) * page_size
-    dtb = data[off:off + dtb_size]
-    off += ((dtb_size + page_size - 1) // page_size) * page_size
-    rec_dtbo = data[off:off + recovery_dtbo_size]
+
+    def take(size):
+        nonlocal off
+        payload = data[off:off + size]
+        off += _pages(size, page_size)
+        if off > len(data):
+            die(f"{path}: v2 载荷或末页截断")
+        return payload
+
+    kernel = take(kernel_size)
+    ramdisk = take(ramdisk_size)
+    second = take(second_size)
+    if recovery_size and recovery_offset != off:
+        die(f"{path}: v2 recovery_dtbo 偏移不符")
+    rec_dtbo = take(recovery_size)
+    dtb = take(dtb_size)
 
     return dict(
-        path=path, raw=data, kind="boot", inplace=False, page_size=page_size, name=name,
+        path=path, raw=data, kind="boot", inplace=True, page_size=page_size, name=name,
         cmdline_off=64, cmdline_len=BOOT_ARGS_SIZE,
         cmdline=cmdline, extra_cmdline=extra_cmdline,
         kernel=kernel, ramdisk=ramdisk, second=second, dtb=dtb,
@@ -259,95 +266,33 @@ def parse(path):
 
 
 def verify(path):
-    """结构往返自检：用解析结果重新打包，比较除 id 字段外的字节。"""
+    """写入原 cmdline，连同 id、页填充及尾部一起逐字节核对。"""
     p = parse(path)
-    # 用 mkstemp 而不是 mktemp：mktemp 的名字可预测，并发跑（如 check-doctor 并行子门）会互相踩
-    # ⇒ 2026-11-21 全量 doctor 里 §27 出现过一次「--verify rc=2」的假红（单独跑恒定 PASS）。
-    _fd, tmp = tempfile.mkstemp(suffix=".img", prefix="bootimg-verify-")
-    os.close(_fd)
-    repack(p, p["cmdline"], tmp)
-    a = open(path, "rb").read()
-    b = open(tmp, "rb").read()
-    os.unlink(tmp)
-    if len(a) != len(b):
-        die(f"verify FAIL 长度不同 {len(a)} != {len(b)}")
-    if p.get("inplace"):
-        # v3/v4 与 vendor_boot 没有 id 字段：要求逐字节全等（cmdline 窗口写回同一内容也必须收敛）
-        diffs = [i for i in range(len(a)) if a[i] != b[i]]
-        if diffs:
-            die(f"verify FAIL 首个差异 byte {diffs[0]}: {a[diffs[0]]:02x} != {b[diffs[0]]:02x}（共 {len(diffs)}）")
-        extra = ""
-        if p.get("kind") == "vendor":
-            extra = (f" vendor_ramdisk={len(p['vendor_ramdisk'])} dtb={len(p['dtb'])} "
-                     f"table={len(p['ramdisk_table'])} bootconfig={len(p['bootconfig'])}")
-        else:
-            extra = f" signature={len(p['signature'])}"
-        print(f"verify PASS {p.get('kind','boot')} v{p['header_version']} 逐字节全等 "
-              f"({path}, {len(a)} B, page={p['page_size']}, kernel={len(p['kernel'])} "
-              f"ramdisk={len(p['ramdisk'])}{extra} tail={len(p['tail'])})")
-        return
-    # v2: id 字段（offset 576..608）是 sha1，重打包会重算，跳过
-    diffs = [i for i in range(len(a)) if a[i] != b[i] and not (576 <= i < 608)]
-    if diffs:
-        die(f"verify FAIL 首个差异 byte {diffs[0]}: {a[diffs[0]]:02x} != {b[diffs[0]]:02x}（共 {len(diffs)}）")
-    print(f"verify PASS ({path}, {len(a)} B, page={p['page_size']}, "
-          f"kernel={len(p['kernel'])} ramdisk={len(p['ramdisk'])} dtb={len(p['dtb'])})")
-
-
-def repack_inplace(p, cmdline, out):
-    """v3/v4 boot 与 vendor_boot v3/v4 重打包 = 整文件拷贝 + 只写 cmdline 窗口（NUL 补齐）。
-
-    为什么不重排布局：v4 boot.img 没有任何「总长」字段（bootconfig 在 vendor_boot；
-    原厂件在 boot signature 之后还挂了 VBmeta 链）；vendor_boot 虽然每段都有 size，
-    但 ramdisk_table / bootconfig 的尾部边界依赖 vendor 自定义 → 重排就得猜；
-    既然唯一的改动就在 header 的 cmdline 窗口，等长原地替换能逐字节自证。
-    """
-    raw = bytearray(p["raw"])
-    off, ln = p["cmdline_off"], p["cmdline_len"]
-    enc = cmdline.encode()
-    raw[off:off + ln] = enc.ljust(ln, b"\0")
-    with open(out, "wb") as f:
-        f.write(raw)
-
-    # 后置条件：窗口外必须逐字节与原件相同（含 header 其它字段 / 各载荷段 / VBmeta 尾区），
-    # 文件总大小不变
-    if os.path.getsize(out) != len(p["raw"]):
-        die(f"repack {p.get('kind','boot')} v{p['header_version']} FAIL 总大小变了 "
-            f"{os.path.getsize(out)} != {len(p['raw'])}")
-    if raw[:off] != p["raw"][:off] or raw[off + ln:] != p["raw"][off + ln:]:
-        die(f"repack {p.get('kind','boot')} v{p['header_version']} FAIL 改到了 cmdline 窗口之外")
+    with tempfile.TemporaryDirectory(prefix="bootimg-verify-") as td:
+        tmp = os.path.join(td, "verify.img")
+        repack(p, p["cmdline"], tmp)
+        with open(tmp, "rb") as f:
+            if f.read() != p["raw"]:
+                die("verify FAIL 镜像往返不一致")
+    print(f"verify PASS {p['kind']} v{p['header_version']} 逐字节全等 "
+          f"({path}, {len(p['raw'])} B, page={p['page_size']})")
 
 
 def repack(p, cmdline, out):
-    """v3/v4 boot 与 vendor_boot 走等长原地写；v0/v1/v2 调 device/scripts/mkbootimg.py（不自己实现 v2 header，避免两套代码漂移）。"""
-    if p.get("inplace"):
-        repack_inplace(p, cmdline, out)
-        return
-    tmpd = tempfile.mkdtemp(prefix="bootimg-")
-    kpath = os.path.join(tmpd, "kernel")
-    rpath = os.path.join(tmpd, "ramdisk")
-    dpath = os.path.join(tmpd, "dtb")
-    open(kpath, "wb").write(p["kernel"])
-    open(rpath, "wb").write(p["ramdisk"])
-    open(dpath, "wb").write(p["dtb"])
-
-    args = [sys.executable, os.path.join(HERE, "mkbootimg.py"),
-            "--kernel", kpath, "--ramdisk", rpath, "--dtb", dpath,
-            "--cmdline", cmdline,
-            "--name", p["name"],
-            "--pagesize", hex(p["page_size"]),
-            "--kernel_offset", hex(p["kernel_addr"]),
-            "--ramdisk_offset", hex(p["ramdisk_addr"]),
-            "--second_offset", hex(p["second_addr"]),
-            "--tags_offset", hex(p["tags_addr"]),
-            "--dtb_offset", hex(p["dtb_addr"]),
-            "--header_version", "2",
-            "-o", out]
-    if p["extra_cmdline"]:
-        args[-2:-2] = ["--extra_cmdline", p["extra_cmdline"]]
-    r = subprocess.run(args, capture_output=True, text=True)
-    if r.returncode != 0:
-        die(f"mkbootimg 失败 rc={r.returncode}\n{r.stdout}\n{r.stderr}")
+    """等长复制，不重新推导 os_version、id 或重排载荷。"""
+    off, size = p["cmdline_off"], p["cmdline_len"]
+    enc = cmdline.encode()
+    if len(enc) >= size or b"\0" in enc:
+        die(f"cmdline 无效或超长：{len(enc)} B（最多 {size - 1} B）")
+    if p["header_version"] == 2 and any(p["raw"][608:1632]) and cmdline != p["cmdline"]:
+        die("v2 extra_cmdline 非空，不改分段参数")
+    if os.path.exists(out) and os.path.samefile(p["path"], out):
+        die("输出与输入是同一个文件")
+    raw = memoryview(p["raw"])
+    with open(out, "wb") as f:
+        f.write(raw[:off])
+        f.write(enc.ljust(size, b"\0"))
+        f.write(raw[off + size:])
 
 
 def dump_header(p):
@@ -397,6 +342,15 @@ def build_synth(kind, header_version, cmdline="", kernel=b"K" * 5000, ramdisk=b"
                 dtb=b"D" * 3000, tail=b"VBMETA-TAIL-SENTINEL"):
     """合成一枚最小 boot/vendor_boot 镜像（只给 --selftest 用，不读外部件）。"""
     page = BOOT_V3V4_PAGE
+    if kind == "boot" and header_version == 2:
+        # 非默认 os_version、second、recovery_dtbo 和尾巴：重打包可能悄悄改动。
+        from mkbootimg import compose
+        return compose(page=page, kernel_data=kernel, ramdisk_data=ramdisk,
+                       second_data=b"SECOND", recovery_data=b"RECOVERY", dtb_data=dtb,
+                       kernel_addr=0x8000, ramdisk_addr=0x1000000, second_addr=0xf00000,
+                       tags_addr=0x100, dtb_addr=0x1f00000, cmdline=cmdline,
+                       recovery_dtbo_offset=2 * page + _pages(len(kernel)) + _pages(len(ramdisk)),
+                       os_version=0x1e000198) + tail
     if kind == "boot":
         sig = b"S" * 1024 if header_version >= 4 else b""
         hdr = bytearray(page)
@@ -441,13 +395,8 @@ def build_synth(kind, header_version, cmdline="", kernel=b"K" * 5000, ramdisk=b"
 def selftest():
     """合成镜像自检（不读任何外部件）：正例往返 + 反例必拒。
 
-    正例：boot v3 / boot v4 / vendor_boot v3 / vendor_boot v4 ——
-          ① `--verify` 必须逐字节全等（CLI 真跑）；
-          ② `--append console=ttyGS0` 后：窗口外逐字节不变、cmdline 回读只多一个 token、总大小不变。
-    反例：① vendor_boot v4 的 header_size 写坏 ⇒ 解析必须拒；
-          ② cmdline 窗口外被篡改 ⇒ 重打包的后置条件必须拒（不产出）；
-          ③ 坏 magic ⇒ 解析必须拒；
-          ④ cmdline 超过字段长度 ⇒ CLI 必须 rc=2（长度门在 main() 里，故走子进程真跑）。
+    正例：boot v2/v3/v4 与 vendor_boot v3/v4 走真实 CLI 往返与追加。
+    反例：坏头、截断、超长、输入输出别名和 v2 分段参数。
     """
     td = tempfile.mkdtemp(prefix="bootimg-selftest-")
     fails = []
@@ -458,7 +407,7 @@ def selftest():
         return r.returncode, r.stdout + r.stderr
 
     try:
-        for kind, hv in (("boot", 3), ("boot", 4), ("vendor", 3), ("vendor", 4)):
+        for kind, hv in (("boot", 2), ("boot", 3), ("boot", 4), ("vendor", 3), ("vendor", 4)):
             base = f"{kind}-v{hv}"
             img = os.path.join(td, base + ".img")
             open(img, "wb").write(build_synth(kind, hv, cmdline="console=ttynull"))
@@ -486,7 +435,37 @@ def selftest():
             if rc != 2:
                 fails.append(f"{base}: 超长 cmdline 未被拒（rc={rc}）")
 
-        # 反例 ①：vendor v4 的 header_size 写成 v3 值 ⇒ 解析必拒
+        v2 = os.path.join(td, "boot-v2.img")
+        original = parse(v2)
+        if original["recovery_dtbo"] != b"RECOVERY" or original["dtb"] != b"D" * 3000:
+            fails.append("v2: recovery_dtbo 与 dtb 位置不符")
+        alias = os.path.join(td, "alias.img")
+        os.link(v2, alias)
+        rc, _ = run(v2, "--set", "quiet", "-o", alias)
+        if rc != 2 or parse(v2)["raw"] != original["raw"]:
+            fails.append("v2: 覆盖输入文件")
+        for name, offset, data in (("page", 36, bytes(4)), ("offset", 1636, bytes(8)),
+                                    ("header", 1644, bytes(4)), ("extra", 608, b"quiet")):
+            raw = bytearray(original["raw"])
+            raw[offset:offset + len(data)] = data
+            src = os.path.join(td, name + ".img")
+            with open(src, "wb") as f:
+                f.write(raw)
+            rc, _ = run(src, "--append", "test", "-o", src + ".out")
+            if rc != 2 or os.path.exists(src + ".out"):
+                fails.append(f"v2: 未拦截 {name}")
+        src = os.path.join(td, "v2-truncated.img")
+        for n in (1000, len(original["raw"]) - 2000):
+            with open(src, "wb") as f:
+                f.write(original["raw"][:n])
+            rc, _ = run(src, "--verify")
+            if rc != 2:
+                fails.append(f"v2: 未拦截 {n} B 截断件")
+        rc, _ = run(v2, "--set", "长" * 171, "-o", v2 + ".out")
+        if rc != 2 or os.path.exists(v2 + ".out"):
+            fails.append("v2: 未按字节拒绝超长 UTF-8")
+
+        # vendor v4 的 header_size 写成 v3 值 ⇒ 解析必拒
         bad = os.path.join(td, "vendor-badheader.img")
         raw = bytearray(build_synth("vendor", 4))
         struct.pack_into("<I", raw, VENDOR_HEADER_SIZE_OFF, VENDOR_HDR_V3_SIZE)
@@ -528,7 +507,7 @@ def selftest():
         for f in fails:
             print(f"  [FAIL] {f}", file=sys.stderr)
         die(f"selftest 有 {len(fails)} 条失败")
-    print("selftest PASS（4 正例：boot v3/v4 + vendor v3/v4 的往返与 append；4 反例：坏 header_size / 截断件 / 坏 magic / 超长 cmdline）")
+    print("selftest PASS（boot v2/v3/v4 + vendor_boot v3/v4；往返、追加、坏头、截断、超长、别名和分段参数）")
     return 0
 
 
@@ -582,12 +561,6 @@ def main():
     if not a.output:
         die("需要 -o/--output")
     new = a.setcmd if a.setcmd else (p["cmdline"] + " " + a.append).strip()
-    limit = p["cmdline_len"] - 1
-    if p.get("v3v4") and not p.get("inplace"):
-        limit = BOOT_ARGS_SIZE - 1
-    if len(new) > limit:
-        die(f"cmdline 超长 {len(new)} > {limit}（{p.get('kind','boot')} v{p.get('header_version', 2)} 的 cmdline 字段）")
-
     repack(p, new, a.output)
     q = parse(a.output)
 
@@ -602,21 +575,12 @@ def main():
         same = sha(p[k]) == sha(q[k])
         ok &= same
         print(f"{k:13s} {'SAME' if same else 'DIFF'}  {sha(q[k])[:16]}…  ({len(q[k])} B)")
-    if p.get("inplace"):
-        # header 窗口外逐字节对照（含 header_version/header_size/各 size 字段）
-        _off, _ln = p["cmdline_off"], p["cmdline_len"]
-        tail_a = p["raw"][_off + _ln:]
-        tail_b = q["raw"][_off + _ln:]
-        same = tail_a == tail_b
-        ok &= same
-        print(f"{'payload_rest':13s} {'SAME' if same else 'DIFF'}  {sha(tail_b)[:16]}…  ({len(tail_b)} B)")
-        same = q["header_version"] == p["header_version"] and q["header_size"] == p["header_size"]
-        ok &= same
-        print(f"{'header_fields':13s} {'SAME' if same else 'DIFF'}  "
-              f"hv={q['header_version']} header_size={q['header_size']}")
-        same = len(p["raw"]) == len(q["raw"])
-        ok &= same
-        print(f"{'file_size':13s} {'SAME' if same else 'DIFF'}  {len(q['raw'])} B")
+    off, size = p["cmdline_off"], p["cmdline_len"]
+    before, after = memoryview(p["raw"]), memoryview(q["raw"])
+    same = (before[:off] == after[:off] and before[off + size:] == after[off + size:]
+            and after[off:off + size] == new.encode().ljust(size, b"\0"))
+    ok &= same
+    print(f"cmdline_only  {'PASS' if same else 'FAIL'}  ({len(after)} B)")
     print(f"cmdline  old: {p['cmdline']}")
     print(f"cmdline  new: {q['cmdline']}")
     if not ok:
