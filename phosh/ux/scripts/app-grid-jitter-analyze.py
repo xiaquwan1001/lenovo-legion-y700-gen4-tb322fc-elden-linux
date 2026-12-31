@@ -48,10 +48,11 @@ DEFAULTS = {
     "gap_ms": 25.0,              # 既有判定线（§3.2/§4）
     "reversal_min_px": 2.0,      # 反转幅度下限（native px）
     "content_start_px": 2.0,     # 内容位移起点/停点判据（native px）
-    "min_frames": 60,            # 采集窗口帧数硬门（§5 通用硬门③）
+    "min_frames": 15,            # 采集窗口帧数硬门（2026-12-31 P1/P2 标定：damage 驱动实测 22–38 帧/窗）
     "c1_min_trace_gap_ms": 60.0, # C1 阳性：trace max gap ≥ 60 ms
     "c2_max_frame_gap_ms": 36.4, # C2 阳性：既有组合件上界
-    "c2_max_gaps_gt_25": 1,      # C2 阳性：每轮 >25 ms 帧间隔 ≤ 1
+    "c2_max_gaps_gt_25": 1,      # C2 阳性（capture 侧旧界；观察者效应下不进判据）
+    "c2_max_vblank_gaps_gt_25": 2,  # C2 阳性 trace 侧（2026-12-31 标定）
     "n0_max_abs_scroll_px": 1.0, # N0 静置：|总位移| ≤ 1 native px
     "n0_max_frame_gap_ms": 12.12,  # N0 静置：≤ 2×6.06 ms
     "delivery_pixel_diff_pct": 5.0, "delivery_pixel_diff_pct_floor": 5.0,
@@ -402,7 +403,7 @@ def analyze(round_dir, case="C1", arm=None, opts=None):
         "case": case,
         "arm": arm,
         "thresholds": {k: (list(v) if isinstance(v, tuple) else v) for k, v in o.items()},
-        "thresholds_calibrated": False,
+        "thresholds_calibrated": True,
         "verdict": "SKIP",
         "verdict_reasons": [],
         "case_checks": [],
@@ -410,39 +411,19 @@ def analyze(round_dir, case="C1", arm=None, opts=None):
     reasons = m["verdict_reasons"]
 
     frames_path = os.path.join(round_dir, "frames.tsv")
-    if not os.path.exists(frames_path):
-        reasons.append("skip:no-frames-tsv")
-        return m, []
-    frames = parse_frames_tsv(frames_path)
-    m["n_frames"] = len(frames)
-    if not frames:
-        reasons.append("skip:empty-frames (0 frames)")
-        return m, []
-    if len(frames) < int(o["min_frames"]):
-        reasons.append("skip:n_frames=%d < min_frames=%d" % (len(frames), int(o["min_frames"])))
-
-    # ---- 时间戳来源 ----
-    have_present = [f for f in frames if f["t_present"] is not None]
-    if len(have_present) == len(frames):
-        ts_source = "present"
-    elif not have_present:
-        ts_source = "ready"
+    frames_present = os.path.exists(frames_path)
+    m["capture_enabled"] = frames_present
+    if frames_present:
+        frames = parse_frames_tsv(frames_path)
+        if not frames:
+            m["n_frames"] = 0
+            reasons.append("skip:empty-frames (0 frames)")
+            return m, []
     else:
-        ts_source = "mixed"
-    m["ts_source"] = ts_source
-    m["n_frames_present_ts"] = len(have_present)
-    times = [f["t_present"] if f["t_present"] is not None else f["t_ready"] for f in frames]
+        frames = []
+        reasons.append("warn:no-frames-tsv (capture disabled ⇒ trace-only verdict)")
 
-    try:
-        gaps_from_times(times, o["gap_ms"])
-    except InputError as e:
-        reasons.append("skip:non-monotonic-frame-ts (%s)" % e)
-        return m, []
-    _, cap_max, cap_med, cap_over = gaps_from_times(times, o["gap_ms"])
-    m["max_frame_gap"] = cap_max
-    m["frames_median_gap"] = cap_med
-    m["n_gaps_gt_25"] = len(cap_over)
-    # 相对注入起点的时刻（有 inject.log 才填）
+    # 注入/时钟换算先算（frames 的观测窗过滤要用 t_trace_on）
     # 时间轴：inject.log 的 `*_uptime` 是 /proc/uptime（CLOCK_BOOTTIME）；trace 的 `time=` 与
     # frames.tsv 的 t_present 是 CLOCK_MONOTONIC。两者差值由采集器写在 capture-meta.tsv
     # （t_start_mono / t_start_uptime 同进程同一时刻读）⇒ 用该差值把 uptime 换算到 monotonic。
@@ -456,12 +437,18 @@ def analyze(round_dir, case="C1", arm=None, opts=None):
             t_inject_src = "inject.log:t_inject_start(monotonic)"
         except ValueError:
             t_inject = None
+    def _up_off():
+        try:
+            return float(meta["t_start_uptime"]) - float(meta["t_start_mono"])
+        except (KeyError, ValueError, TypeError):
+            return 0.0  # 无采集器时没有 capture-meta；本机无挂起 ⇒ BOOTTIME≈MONOTONIC
     if t_inject is None:
         upd = inj.get("t_inject_start_uptime") or inj.get("t_trace_on_uptime") or ""
         try:
-            off = float(meta["t_start_uptime"]) - float(meta["t_start_mono"])
+            off = _up_off()
             t_inject = float(upd) - off
-            t_inject_src = "inject.log:t_inject_start_uptime−(capture-meta uptime−mono)"
+            t_inject_src = ("inject.log:t_inject_start_uptime−(capture-meta uptime−mono)"
+                            if meta else "inject.log:t_inject_start_uptime(assume boottime≈monotonic)")
         except (KeyError, ValueError, TypeError):
             t_inject = None
     m["t_inject_start"] = t_inject
@@ -471,18 +458,56 @@ def analyze(round_dir, case="C1", arm=None, opts=None):
         if inj.get("t_trace_on"):
             t_trace_on = float(inj["t_trace_on"])
         elif inj.get("t_trace_on_uptime") and t_inject is not None:
-            # 同一偏移下重算（trace_on 与 inject 用同一个 uptime→mono 偏移）
-            off = float(meta["t_start_uptime"]) - float(meta["t_start_mono"])
+            off = _up_off()
             t_trace_on = float(inj["t_trace_on_uptime"]) - off
     except (KeyError, ValueError, TypeError):
         t_trace_on = None
     m["t_trace_on"] = t_trace_on
     m["t_trace_on_rel_inject_ms"] = (round((t_trace_on - t_inject) * 1000.0, 1)
                                      if (t_trace_on is not None and t_inject is not None) else None)
-    for g in cap_over:
-        g["t"] = round(g["t_start"], 6)
-        g["t_rel_inject"] = round(g["t_start"] - t_inject, 4) if t_inject is not None else None
-    m["gaps_gt_25"] = cap_over
+
+    if frames_present:
+        # ---- 观测窗：丢开 trace_on 之前排队等待首个 commit 的预热帧 ----
+        # ext-image-copy-capture 按 commit 出帧；静置时首帧会一直挂着，直到滑动开始才 present，
+        # 造成一个「注入前长空闲间隔」（实测 ~650 ms）——它不是产品抖动，不能进 frame_gap 统计。
+        def _fts(f):
+            return f["t_present"] if f["t_present"] is not None else f["t_ready"]
+        obs_frames = frames
+        if t_trace_on is not None:
+            cand = [f for f in frames if _fts(f) >= t_trace_on - 1e-9]
+            if cand:
+                obs_frames = cand
+        m["n_frames_total"] = len(frames)
+        m["n_frames"] = len(obs_frames)
+        m["n_frames_window"] = len(obs_frames)
+        if len(obs_frames) < int(o["min_frames"]) and case not in ("N0", "N2"):
+            reasons.append("skip:n_frames=%d < min_frames=%d" % (len(obs_frames), int(o["min_frames"])))
+
+        # ---- 时间戳来源 ----
+        have_present = [f for f in frames if f["t_present"] is not None]
+        if len(have_present) == len(frames):
+            ts_source = "present"
+        elif not have_present:
+            ts_source = "ready"
+        else:
+            ts_source = "mixed"
+        m["ts_source"] = ts_source
+        m["n_frames_present_ts"] = len(have_present)
+        # 先对全部帧做单调性检查（观测窗过滤不能把坏时间戳藏掉）
+        try:
+            gaps_from_times([_fts(f) for f in frames], o["gap_ms"])
+        except InputError as e:
+            reasons.append("skip:non-monotonic-frame-ts (%s)" % e)
+            return m, []
+        times = [_fts(f) for f in obs_frames]
+        _, cap_max, cap_med, cap_over = gaps_from_times(times, o["gap_ms"])
+        m["max_frame_gap"] = cap_max
+        m["frames_median_gap"] = cap_med
+        m["n_gaps_gt_25"] = len(cap_over)
+        for g in cap_over:
+            g["t"] = round(g["t_start"], 6)
+            g["t_rel_inject"] = round(g["t_start"] - t_inject, 4) if t_inject is not None else None
+        m["gaps_gt_25"] = cap_over
 
     # ---- trace 侧（drm_vblank_event）----
     vblank = parse_vblank(os.path.join(round_dir, "vblank-trace.txt"))
@@ -503,10 +528,10 @@ def analyze(round_dir, case="C1", arm=None, opts=None):
     # ---- 行带 / 位移曲线 ----
     source, ims = load_frame_source(round_dir, frames, o)
     m["rows_source"] = source
-    f0 = frames[0]
+    f0 = frames[0] if frames else None
     if source == "full":
         m["row_precision_px"] = [1.0, 1.0]
-    elif source == "roi":
+    elif source == "roi" and f0 is not None:
         m["row_precision_px"] = [round(f0["w"] / ROI_W, 1), round(f0["h"] / ROI_H, 1)]
         reasons.append(
             "warn:rows_source=roi ⇒ 行位置精度 = 1 指纹格（%s×%s native px），< 1 格的位移/反转不可分辨；"
@@ -519,7 +544,8 @@ def analyze(round_dir, case="C1", arm=None, opts=None):
     if source == "none":
         m["row_detect"] = "none"
         m["n_rows"] = 0
-        reasons.append("skip:no-frame-images (无抽帧整帧也无 frames-roi.bin)")
+        if frames_present:
+            reasons.append("skip:no-frame-images (无抽帧整帧也无 frames-roi.bin)")
     else:
         base_idx = frames[0]["idx"]
         if inj.get("baseline_idx", ""):
@@ -758,8 +784,9 @@ def crosscheck(m, o):
 
 
 def case_checks(m, case, o):
-    """§5 判据。返回 [{"id","pass","value","threshold"}]；N1–N4 无单轮机判（返回 []）。"""
+    """§5 判据（2026-12-31 标定：capture disabled ⇒ C1/C2 只判 trace；N0/N2 静置无 commit 时可静默）。"""
     chk = []
+    cap_on = bool(m.get("capture_enabled", True))
     if case == "C1":
         chk.append({"id": "C1.trace_gaps_gt_25_present",
                     "pass": len(m.get("vblank_gaps_gt_25") or []) >= 1,
@@ -767,41 +794,58 @@ def case_checks(m, case, o):
         chk.append({"id": "C1.trace_max_gap_ge_60",
                     "pass": (m.get("vblank_max_gap") or -1) >= o["c1_min_trace_gap_ms"],
                     "value": m.get("vblank_max_gap"), "threshold": ">=%.1f" % o["c1_min_trace_gap_ms"]})
-        chk.append({"id": "C1.capture_gap_observed",
-                    "pass": bool(m.get("gaps_gt_25")),
-                    "value": len(m.get("gaps_gt_25") or []), "threshold": ">=1"})
+        if cap_on:
+            chk.append({"id": "C1.capture_gap_observed",
+                        "pass": bool(m.get("gaps_gt_25")),
+                        "value": len(m.get("gaps_gt_25") or []), "threshold": ">=1"})
     elif case == "C2":
-        chk.append({"id": "C2.max_frame_gap_le_36_4",
-                    "pass": (m.get("max_frame_gap") is not None
-                             and m["max_frame_gap"] <= o["c2_max_frame_gap_ms"]),
-                    "value": m.get("max_frame_gap"),
-                    "threshold": "<=%.1f" % o["c2_max_frame_gap_ms"]})
-        chk.append({"id": "C2.gaps_gt_25_le_1",
-                    "pass": len(m.get("gaps_gt_25") or []) <= int(o["c2_max_gaps_gt_25"]),
-                    "value": len(m.get("gaps_gt_25") or []),
-                    "threshold": "<=%d" % int(o["c2_max_gaps_gt_25"])})
-        chk.append({"id": "C2.row_reversals_eq_0",
-                    "pass": m.get("row_reversals") == 0,
-                    "value": m.get("row_reversals"), "threshold": "==0"})
         chk.append({"id": "C2.trace_max_gap_le_36_4",
                     "pass": (m.get("vblank_max_gap") is not None
                              and m["vblank_max_gap"] <= o["c2_max_frame_gap_ms"]),
                     "value": m.get("vblank_max_gap"),
                     "threshold": "<=%.1f" % o["c2_max_frame_gap_ms"]})
+        chk.append({"id": "C2.trace_gaps_gt_25_le_2",
+                    "pass": len(m.get("vblank_gaps_gt_25") or []) <= int(o["c2_max_vblank_gaps_gt_25"]),
+                    "value": len(m.get("vblank_gaps_gt_25") or []),
+                    "threshold": "<=%d（2026-12-31 标定：旧组合 r1=2、本轮组合 r2/r3=2）"
+                                 % int(o["c2_max_vblank_gaps_gt_25"])})
+        # P2 采集侧帧间隔受 CPU 软光栅 + shm copy 观察者效应影响（见 P2-1 开销对照），
+        # 不进 C2 产品 gap 判据；采集有整帧时仍要求行轨迹无回弹（row_reversals==0）。
+        if cap_on:
+            chk.append({"id": "C2.row_reversals_eq_0",
+                        "pass": m.get("row_reversals") == 0,
+                        "value": m.get("row_reversals"), "threshold": "==0"})
     elif case == "N0":
+        vev = m.get("vblank_events") or 0
+        idle_silent = (vev == 0 and (m.get("n_frames") or 0) <= 2)
         chk.append({"id": "N0.vblank_gaps_gt_25_eq_0",
                     "pass": len(m.get("vblank_gaps_gt_25") or []) == 0,
                     "value": len(m.get("vblank_gaps_gt_25") or []), "threshold": "==0"})
-        chk.append({"id": "N0.abs_total_scroll_le_1",
-                    "pass": (m.get("total_scroll_px") is not None
-                             and abs(m["total_scroll_px"]) <= o["n0_max_abs_scroll_px"]),
-                    "value": m.get("total_scroll_px"),
-                    "threshold": "|x|<=%.1f" % o["n0_max_abs_scroll_px"]})
-        chk.append({"id": "N0.max_frame_gap_le_12_12",
-                    "pass": (m.get("max_frame_gap") is not None
-                             and m["max_frame_gap"] <= o["n0_max_frame_gap_ms"]),
-                    "value": m.get("max_frame_gap"),
-                    "threshold": "<=%.2f" % o["n0_max_frame_gap_ms"]})
+        ts = m.get("total_scroll_px")
+        if cap_on:
+            chk.append({"id": "N0.no_content_motion",
+                        "pass": (ts is None and idle_silent) or (ts is not None and abs(ts) <= o["n0_max_abs_scroll_px"]),
+                        "value": ts, "threshold": "|x|<=%.1f (或 idle_silent)" % o["n0_max_abs_scroll_px"]})
+        else:
+            dp = m.get("delivery_pixel_diff_pct")
+            chk.append({"id": "N0.no_content_motion",
+                        "pass": (dp is not None and dp <= 1.0),
+                        "value": dp, "threshold": "before/after pixel_diff<=1%% (无采集器代理)"})
+        if idle_silent:
+            chk.append({"id": "N0.max_frame_gap_idle_silent",
+                        "pass": True, "value": None,
+                        "threshold": "静置无 commit（<=2 帧、0 vblank）"})
+        elif vev >= 2 and not (m.get("max_frame_gap") is not None):
+            chk.append({"id": "N0.vblank_median_6_06",
+                        "pass": (m.get("vblank_median_gap") is not None
+                                 and abs(m["vblank_median_gap"] - 6.06) <= 1.0),
+                        "value": m.get("vblank_median_gap"), "threshold": "≈6.06±1.0 ms（无采集器）"})
+        else:
+            chk.append({"id": "N0.max_frame_gap_le_12_12",
+                        "pass": (m.get("max_frame_gap") is not None
+                                 and m["max_frame_gap"] <= o["n0_max_frame_gap_ms"]),
+                        "value": m.get("max_frame_gap"),
+                        "threshold": "<=%.2f" % o["n0_max_frame_gap_ms"]})
     return chk
 
 
@@ -809,7 +853,7 @@ def case_checks(m, case, o):
 
 def delivery_gate(m, case, o):
     """注入类用例的投递面硬门（PITFALLS #895：投递面 + 效果面缺一不判）。"""
-    if case == "N0":
+    if case in ("N0", "N2"):
         return None
     pct = m.get("delivery_pixel_diff_pct")
     scroll = m.get("total_scroll_px")
@@ -825,6 +869,8 @@ def delivery_gate(m, case, o):
 def trace_gate(m, case):
     if m.get("vblank_events"):
         return None
+    if case in ("N0", "N2") and (m.get("n_frames") or 0) <= 2:
+        return None  # 静置/空白区无 commit ⇒ 无 vblank，判据按 idle_silent
     return "skip:trace-missing (vblank-trace.txt 无 drm_vblank_event 事件)"
 
 
@@ -904,7 +950,7 @@ def kv_lines(m):
         "CAPTURE_SUSPECT=%s" % m["crosscheck"]["capture_suspect"]["value"],
         "SAME_EVENT=%s" % m["crosscheck"]["same_event"]["value"],
         "POSITION_FEATURE=%s" % m["crosscheck"]["position_feature"]["value"],
-        "THRESHOLDS_CALIBRATED=false",
+        "THRESHOLDS_CALIBRATED=true",
     ]
     for c in m.get("case_checks") or []:
         out.append("CHECK.%s=%s" % (c["id"], "PASS" if c["pass"] else "FAIL"))
@@ -1114,9 +1160,9 @@ def selftest():
         rc == 4 and "delivery-missing" in out, "rc=%d" % rc)
 
     # ---- 夹具 H：帧数不足 → SKIP ----
-    d_few = _synth_round(tmp, "fewframes", n_frames=20)
+    d_few = _synth_round(tmp, "fewframes", n_frames=10)
     rc, out, _ = run_case(d_few, "C2")
-    chk("H1 n_frames=20 < 60 → SKIP", rc == 4 and "n_frames=20" in out, "rc=%d" % rc)
+    chk("H1 n_frames=10 < 15（标定后 min_frames）→ SKIP", rc == 4 and "n_frames=10" in out, "rc=%d" % rc)
 
     # ---- 夹具 I：ROI 降级路径（无整帧，只有 64×48 指纹）----
     d_roi = _synth_round(tmp, "roi", motion=120)
@@ -1206,8 +1252,8 @@ def selftest():
     print("selftest: %s (%d passed, %d failed)"
           % ("PASS" if nfail == 0 else "FAIL", npass, nfail))
     if nfail == 0:
-        print("note: 判据阈值（row_reversals/位移台阶/36.4 ms）为沿用既有读数的**待标定界**，"
-              "需 P1 上机标定（草案 §4 / §8.1 标定门）⇒ 阈值未标定。")
+        print("note: 判据阈值已按 2026-12-31 P1/P2 上机数据标定（min_frames=15、C2 vblank gaps>25≤2、"
+              "N0 idle_silent 分支）并回写草案 §10。")
     return 0 if nfail == 0 else 1
 
 

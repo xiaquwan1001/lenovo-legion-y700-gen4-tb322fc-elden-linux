@@ -5,10 +5,11 @@
  * 唯一在机可行通道 = phoc 已广告的 ext-image-copy-capture（cursor-capture 已真机跑通）。
  *
  * 相对 cursor-capture.c 的增量（**不改** cursor-capture 的「单帧」契约）：
- *   1) 流式：一次 create_session，循环 create_frame→attach_buffer→capture，**在飞帧深度可配**
- *      （默认 2 ⇒ 不因为等上一帧 ready 而阻塞）；
+ *   1) 流式：一次 create_session，循环 create_frame→attach_buffer→capture；协议规定同一
+ *      session 同时至多一个 frame（wlroots 会发 duplicate_frame 协议错误）⇒ depth 固定 1；
  *   2) 接出 `presentation_time`（cursor-capture 里是空实现）+ 本地 `t_req` / `t_ready`；
- *   3) 每帧写 `frames.tsv`：`idx t_req t_ready t_present w h format mean blackfrac sha256 roi_xywh`；
+ *   3) 每帧写 `frames.tsv`：`idx t_req t_ready t_present w h format mean blackfrac sha256 roi_xywh transform`
+ *      （transform 为 wl_output.transform 枚举；w/h 为该帧捕获时的 buffer 尺寸，约束更新会重建池）；
  *   4) 每帧写 64×48 亮度指纹（3072 B，`frames-roi.bin`，沿用 wlr-cap-timeline.c 的做法）；
  *   5) 抽帧落 PAM（无编解码依赖）：首帧 + 「t_ready − t_present > 阈」帧及其后 2 帧（`--dump all` 全落）；
  *   6) `--selftest` 全离线（不连合成器）：sha256 / 指纹 / PAM / presentation_time 换算 / 停止判据 /
@@ -27,7 +28,8 @@
  *   * 「超阈帧的前 2 帧」抽帧（需整帧环形缓冲，未做）⇒ 只落该帧与其后 2 帧；
  *   * 末帧抽帧未做（同上）；
  *   * 画面朝向 = 合成器给的原生 buffer 朝向（不做 wl_output_transform 旋转，省每帧 5.8 Mpx 拷贝；
- *     analyzer 的 scroll 轴自动判定不依赖朝向，`capture-meta.tsv` 里记 `orientation=raw`）。
+ *     analyzer 的 scroll 轴自动判定不依赖朝向，`capture-meta.tsv` 里记 `orientation=raw`）；
+ *     逐帧 transform 枚举用于解释朝向/ROI，ROI 仍是 raw buffer 像素坐标。
  *
  * build: phosh/scripts/build-jitter-capture.sh [--host|--cross]
  * exit: 0 ok 1 help 2 usage 3 display 4 missing global 5 PAINT_CURSORS refused
@@ -68,7 +70,7 @@ struct cap_req {
 	char *out_dir;
 	double duration;      /* 秒；0 = 只看 --max-frames */
 	int max_frames;       /* 0 = 不限 */
-	int depth;            /* 在飞帧数 1..MAX_DEPTH */
+	int depth;            /* 协议上限：固定 1（同 session 至多一个 frame） */
 	int paint_cursors;    /* 默认 1（硬规则） */
 	int dump;             /* enum dump_mode */
 	double dump_thr_ms;   /* t_ready−t_present 超此值即抽帧（0=关） */
@@ -351,6 +353,9 @@ struct slot {
 	double t_ready;
 	int failed;
 	uint32_t fail_reason;
+	uint32_t transform;
+	uint32_t cap_w, cap_h, cap_stride;
+	size_t cap_offset;
 };
 
 struct cap {
@@ -365,6 +370,8 @@ struct cap {
 
 	uint32_t width, height, format, transform;
 	int have_size, have_format, have_done, stopped;
+	uint32_t pool_w, pool_h, pool_format;
+	int need_realloc, reallocating;
 
 	uint8_t *pool_map;
 	size_t pool_len, slot_len;
@@ -404,10 +411,6 @@ static double uptime_first_field(void)
 	return v;
 }
 
-static uint8_t *slot_pixels(struct cap *c, int i)
-{
-	return c->pool_map + (size_t)i * c->slot_len;
-}
 
 static void start_frame(struct cap *c, int i);
 
@@ -423,14 +426,15 @@ static void slot_finish(struct slot *s)
 		fprintf(c->tsv, "FAILED %" PRIu64 " %" PRIu32 "\n", s->seq, s->fail_reason);
 		fflush(c->tsv);
 	} else {
-		uint8_t *pix = slot_pixels(c, s->idx);
+		uint8_t *pix = c->pool_map + s->cap_offset;
 		uint8_t fp[FP_SIZE];
 		double mean = 0, blackfrac = 0;
 		char sha[65];
 		char roihdr[64];
-		int rx = 0, ry = 0, rw = (int)c->width, rh = (int)c->height;
+		int fw = (int)s->cap_w, fh = (int)s->cap_h;
+		int rx = 0, ry = 0, rw = fw, rh = fh;
 
-		fingerprint(pix, (int)c->width, (int)c->height, (int)c->width * 4, fp);
+		fingerprint(pix, fw, fh, (int)s->cap_stride, fp);
 		fp_stats(fp, &mean, &blackfrac);
 		fwrite(fp, 1, FP_SIZE, c->roi_fp);
 		fflush(c->roi_fp);
@@ -440,8 +444,8 @@ static void slot_finish(struct slot *s)
 			rw = c->req.roi[2]; rh = c->req.roi[3];
 			if (rx < 0) rx = 0;
 			if (ry < 0) ry = 0;
-			if (rx + rw > (int)c->width) rw = (int)c->width - rx;
-			if (ry + rh > (int)c->height) rh = (int)c->height - ry;
+			if (rx + rw > fw) rw = fw - rx;
+			if (ry + rh > fh) rh = fh - ry;
 		}
 		if (c->req.sha == SHA_FINGERPRINT) {
 			sha256_str(fp, FP_SIZE, sha);
@@ -450,11 +454,11 @@ static void slot_finish(struct slot *s)
 			struct sha256 h;
 			sha256_init(&h);
 			if (c->req.sha == SHA_FULL) {
-				sha256_update(&h, pix, c->slot_len);
+				sha256_update(&h, pix, (size_t)fw * 4 * (size_t)fh);
 				snprintf(roihdr, sizeof roihdr, "full");
 			} else {
 				for (int y = ry; y < ry + rh; y++)
-					sha256_update(&h, pix + (size_t)y * c->width * 4 + (size_t)rx * 4,
+					sha256_update(&h, pix + (size_t)y * s->cap_stride + (size_t)rx * 4,
 					              (size_t)rw * 4);
 				snprintf(roihdr, sizeof roihdr, "%d,%d,%d,%d", rx, ry, rw, rh);
 			}
@@ -464,10 +468,10 @@ static void slot_finish(struct slot *s)
 			snprintf(tpres, sizeof tpres, "%.6f", s->t_present);
 		else
 			snprintf(tpres, sizeof tpres, "-1");
-		fprintf(c->tsv, "%" PRIu64 "\t%.6f\t%.6f\t%s\t%u\t%u\t%s\t%.3f\t%.4f\t%s\t%s\n",
+		fprintf(c->tsv, "%" PRIu64 "\t%.6f\t%.6f\t%s\t%u\t%u\t%s\t%.3f\t%.4f\t%s\t%s\t%u\n",
 		        s->seq, s->t_req, s->t_ready, tpres,
-		        c->width, c->height, format_name(c->format),
-		        mean, blackfrac, sha, roihdr);
+		        s->cap_w, s->cap_h, format_name(c->format),
+		        mean, blackfrac, sha, roihdr, s->transform);
 		fflush(c->tsv);
 
 		if (c->req.dump != DUMP_NONE) {
@@ -490,8 +494,7 @@ static void slot_finish(struct slot *s)
 				char path[1024];
 				snprintf(path, sizeof path, "%s/frames/%04" PRIu64 ".pam",
 				         c->req.out_dir, s->seq);
-				if (pam_write_rgb(path, pix, (int)c->width, (int)c->height,
-				                  (int)c->width * 4) == 8)
+				if (pam_write_rgb(path, pix, fw, fh, (int)s->cap_stride) == 8)
 					fprintf(stderr,
 					        "jitter-capture: warn: 写不了 %s: %s\n",
 					        path, strerror(errno));
@@ -506,7 +509,7 @@ static void slot_finish(struct slot *s)
 	s->failed = 0;
 	s->have_present = 0;
 	s->fail_reason = 0;
-	if (!c->stop_requested && !c->stopped)
+	if (!c->stop_requested && !c->stopped && !c->reallocating)
 		start_frame(c, s->idx);
 }
 
@@ -515,6 +518,7 @@ static void on_frame_transform(void *data, struct ext_image_copy_capture_frame_v
 {
 	struct slot *s = data;
 	(void)f;
+	s->transform = transform;
 	s->cap->transform = transform;
 }
 
@@ -567,7 +571,16 @@ static void start_frame(struct cap *c, int i)
 
 	s->seq = c->next_seq++;
 	s->t_req = now_mono();
+	s->t_ready = 0;
+	s->t_present = 0;
 	s->have_present = 0;
+	s->failed = 0;
+	s->fail_reason = 0;
+	s->transform = 0;
+	s->cap_w = c->pool_w;
+	s->cap_h = c->pool_h;
+	s->cap_stride = c->pool_w * 4;
+	s->cap_offset = (size_t)i * c->slot_len;
 	s->frame = ext_image_copy_capture_session_v1_create_frame(c->session);
 	if (!s->frame) {
 		fprintf(stderr, "jitter-capture: create_frame failed (slot %d)\n", i);
@@ -576,7 +589,7 @@ static void start_frame(struct cap *c, int i)
 	ext_image_copy_capture_frame_v1_add_listener(s->frame, &frame_listener, s);
 	ext_image_copy_capture_frame_v1_attach_buffer(s->frame, c->buffers[i]);
 	ext_image_copy_capture_frame_v1_damage_buffer(s->frame, 0, 0,
-	                                              (int32_t)c->width, (int32_t)c->height);
+	                                              (int32_t)c->pool_w, (int32_t)c->pool_h);
 	ext_image_copy_capture_frame_v1_capture(s->frame);
 	wl_display_flush(c->display);
 }
@@ -623,6 +636,9 @@ static void on_session_done(void *data, struct ext_image_copy_capture_session_v1
 	struct cap *c = data;
 	(void)s;
 	c->have_done = 1;
+	if (c->pool_w && (c->width != c->pool_w || c->height != c->pool_h ||
+	                  c->format != c->pool_format))
+		c->need_realloc = 1;
 }
 
 static void on_session_stopped(void *data, struct ext_image_copy_capture_session_v1 *s)
@@ -760,25 +776,13 @@ static int alloc_pool(struct cap *c, char *err, size_t errlen)
 	return 0;
 }
 
-static void session_destroy(struct cap *c)
+static void pool_destroy(struct cap *c)
 {
 	for (int i = 0; i < MAX_DEPTH; i++) {
-		if (c->slots[i].frame) {
-			ext_image_copy_capture_frame_v1_destroy(c->slots[i].frame);
-			c->slots[i].frame = NULL;
-		}
 		if (c->buffers[i]) {
 			wl_buffer_destroy(c->buffers[i]);
 			c->buffers[i] = NULL;
 		}
-	}
-	if (c->session) {
-		ext_image_copy_capture_session_v1_destroy(c->session);
-		c->session = NULL;
-	}
-	if (c->source) {
-		ext_image_capture_source_v1_destroy(c->source);
-		c->source = NULL;
 	}
 	if (c->pool) {
 		wl_shm_pool_destroy(c->pool);
@@ -792,6 +796,25 @@ static void session_destroy(struct cap *c)
 		close(c->pool_fd);
 		c->pool_fd = 0;
 	}
+}
+
+static void session_destroy(struct cap *c)
+{
+	for (int i = 0; i < MAX_DEPTH; i++) {
+		if (c->slots[i].frame) {
+			ext_image_copy_capture_frame_v1_destroy(c->slots[i].frame);
+			c->slots[i].frame = NULL;
+		}
+	}
+	if (c->session) {
+		ext_image_copy_capture_session_v1_destroy(c->session);
+		c->session = NULL;
+	}
+	if (c->source) {
+		ext_image_capture_source_v1_destroy(c->source);
+		c->source = NULL;
+	}
+	pool_destroy(c);
 }
 
 static void close_outputs(struct cap *c)
@@ -817,6 +840,9 @@ static void close_outputs(struct cap *c)
 		fprintf(c->meta, "w=%u\nh=%u\nformat=%s\n", c->width, c->height,
 		        format_name(c->format));
 		fprintf(c->meta, "transform=%u\n", c->transform);
+		fprintf(c->meta, "pool_w=%u\npool_h=%u\n", c->pool_w, c->pool_h);
+		fprintf(c->meta, "frame_clock=CLOCK_MONOTONIC\n");
+		fprintf(c->meta, "presentation_time_source=ext_image_copy_capture_frame_v1.presentation_time\n");
 		fprintf(c->meta, "sha_mode=%d\n", (int)c->req.sha);
 		fclose(c->meta);
 		c->meta = NULL;
@@ -880,7 +906,7 @@ static int capture_run(const struct cap_req *req, char *err, size_t errlen)
 		return 8;
 	}
 	fprintf(c.tsv, "idx\tt_req\tt_ready\tt_present\tw\th\tformat\tmean\tblackfrac\t"
-	               "sha256\troi_xywh\n");
+	               "sha256\troi_xywh\ttransform\n");
 	fflush(c.tsv);
 	snprintf(path, sizeof path, "%s/frames-roi.bin", req->out_dir);
 	c.roi_fp = fopen(path, "wb");
@@ -954,6 +980,9 @@ static int capture_run(const struct cap_req *req, char *err, size_t errlen)
 	rc = alloc_pool(&c, err, errlen);
 	if (rc)
 		goto out;
+	c.pool_w = c.width;
+	c.pool_h = c.height;
+	c.pool_format = c.format;
 
 	started = 1;
 	for (int i = 0; i < req->depth; i++) {
@@ -987,6 +1016,26 @@ static int capture_run(const struct cap_req *req, char *err, size_t errlen)
 		}
 		if (c.stopped)
 			c.stop_requested = 1;
+		if (c.need_realloc) {
+			int inflight = 0;
+			c.reallocating = 1;
+			for (int i = 0; i < req->depth; i++)
+				if (c.slots[i].frame)
+					inflight = 1;
+			if (inflight)
+				continue;
+			pool_destroy(&c);
+			c.need_realloc = 0;
+			rc = alloc_pool(&c, err, errlen);
+			if (rc)
+				goto out;
+			c.pool_w = c.width;
+			c.pool_h = c.height;
+			c.pool_format = c.format;
+			c.reallocating = 0;
+			for (int i = 0; i < req->depth; i++)
+				start_frame(&c, i);
+		}
 	}
 
 	/* 收尾：给在飞帧最多 ~100 ms 落地（丢掉最后 1–2 帧可接受，1.6 s 窗内已有 ≥100 帧） */
@@ -1176,14 +1225,17 @@ static void test_usage(void)
 	chk(rc == 2, "usage: 缺 --out-dir 拒绝（rc=2）");
 	rc = parse_args(3, (char *[]){ "jitter-capture", "--out-dir", "/tmp/x" }, &req, err,
 	                sizeof err);
-	chk(rc == 0 && req.duration > 0 && req.depth >= 1 && req.depth <= MAX_DEPTH &&
+	chk(rc == 0 && req.duration > 0 && req.depth == 1 &&
 	    req.paint_cursors == 1, "usage: 默认 duration/depth/paint_cursors 合法");
 	rc = parse_args(4, (char *[]){ "jitter-capture", "--out-dir", "/tmp/x", "--duration", "-1" },
 	                &req, err, sizeof err);
 	chk(rc == 2, "usage: 负 --duration 拒绝");
-	rc = parse_args(4, (char *[]){ "jitter-capture", "--out-dir", "/tmp/x", "--depth", "9" },
+	rc = parse_args(5, (char *[]){ "jitter-capture", "--out-dir", "/tmp/x", "--depth", "9" },
 	                &req, err, sizeof err);
-	chk(rc == 2, "usage: --depth 超过 MAX_DEPTH 拒绝");
+	chk(rc == 2, "usage: --depth>1 拒绝（协议每 session 至多一帧）");
+	rc = parse_args(5, (char *[]){ "jitter-capture", "--out-dir", "/tmp/x", "--depth", "1" },
+	                &req, err, sizeof err);
+	chk(rc == 0 && req.depth == 1, "usage: 显式 --depth 1 接受");
 }
 
 /* failed 事件不静默：走一遍 slot_finish（不连合成器）⇒ 落 `FAILED <seq> <reason>` 且计数 +1 */
@@ -1251,7 +1303,7 @@ static int parse_args(int argc, char **argv, struct cap_req *req, char *err, siz
 {
 	memset(req, 0, sizeof *req);
 	req->duration = 1.6;
-	req->depth = 2;
+	req->depth = 1;
 	req->paint_cursors = 1;
 	req->dump = DUMP_FIRST;
 	req->dump_thr_ms = 25.0;
@@ -1288,12 +1340,14 @@ static int parse_args(int argc, char **argv, struct cap_req *req, char *err, siz
 			req->max_frames = atoi(argv[i]);
 		} else if (strcmp(a, "--depth") == 0) {
 			if (++i >= argc) {
-				snprintf(err, errlen, "--depth 需要 1..%d", MAX_DEPTH);
+				snprintf(err, errlen, "--depth 只支持 1（同 session 至多一个 frame）");
 				return 2;
 			}
 			req->depth = atoi(argv[i]);
-			if (req->depth < 1 || req->depth > MAX_DEPTH) {
-				snprintf(err, errlen, "--depth 必须 1..%d（收到 %s）", MAX_DEPTH, argv[i]);
+			if (req->depth != 1) {
+				snprintf(err, errlen,
+				         "--depth 只支持 1（ext-image-copy-capture 同 session 至多一个 frame；收到 %s）",
+				         argv[i]);
 				return 2;
 			}
 		} else if (strcmp(a, "--roi") == 0) {
@@ -1369,13 +1423,13 @@ static void usage(FILE *out)
 {
 	fprintf(out,
 	        "usage: jitter-capture --out-dir DIR [--duration SEC] [--max-frames N]\n"
-	        "                      [--depth 1..4] [--roi x,y,w,h] [--sha fingerprint|roi|full]\n"
+	        "                      [--depth 1] [--roi x,y,w,h] [--sha fingerprint|roi|full]\n"
 	        "                      [--dump first|all|none] [--dump-threshold-ms MS] [--dump-every N]\n"
 	        "                      [--no-cursors]\n"
 	        "       jitter-capture --selftest\n"
 	        "\n"
 	        "流式 ext-image-copy-capture 帧采集（App 网格首滑抖动夹具草案 §3.3）。写：\n"
-	        "  DIR/frames.tsv        idx t_req t_ready t_present w h format mean blackfrac sha256 roi_xywh\n"
+	        "  DIR/frames.tsv        idx t_req t_ready t_present w h format mean blackfrac sha256 roi_xywh transform\n"
 	        "  DIR/frames-roi.bin    每帧 64×48 亮度指纹（3072 B/帧）\n"
 	        "  DIR/frames/NNNN.pam   抽帧（首帧 + t_ready−t_present>阈帧及其后 2 帧 + --dump-every N）\n"
 	        "  DIR/capture-meta.tsv  时钟对齐（t_start_mono / t_start_uptime）与参数\n"

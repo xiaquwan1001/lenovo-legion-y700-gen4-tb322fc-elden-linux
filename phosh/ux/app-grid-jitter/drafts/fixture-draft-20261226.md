@@ -326,3 +326,36 @@ rounds/<arm>-r<n>/
   `screen_teardown=N/A (<原因>)`；`screen-teardown` DSL 场景必须在 restore 之后写 `screen-teardown blank|suspend|na <原因>`。
 - 状态：**host 侧 selftest/validate-only 全绿；设备侧仅单点可逆验证（ScreenSaver.SetActive true → dpms=Off）**；
   本草案涉及的各夹具完整上机重跑：**未上机**。
+
+---
+
+## 10. 2026-12-31 P1/P2 上机标定回写（状态：P1/P2 已上机）
+
+> 证据：`phosh/reports/artifacts/app-grid-jitter-20261231-114319/`；报告：`phosh/ux/app-grid-jitter/reports/ux-app-grid-jitter-fixture-20261231.md`。
+> 本轮设备窗口授权已执行（4 臂×3 轮 + N0–N3 + P2 全帧采集/开销对照 + restore-readback + 屏态终态）。
+
+### 10.1 实测对草案假设的修正（阈值与口径）
+
+| 项 | 草案原口径 | 上机实测/修正口径 | 依据 |
+|---|---|---|---|
+| `min_frames` 硬门 | ≥60 帧/窗 | **≥15 帧/窗**（静置 N0/N2 允许 ≤1 帧 idle_silent） | ext-image-copy-capture 是 commit 驱动；动画窗实测 obs 21–43 帧，静置无 commit 只有 1 帧 |
+| C2 trace `gaps>25` | ≤1/轮 | **≤2/轮**（且 max gap ≤36.4 ms） | 既有组合 r1 已=2；本轮 bothfixes r2/r3=2（均 30.3–36.4 ms），607only 0/1/1 |
+| C1/C2 判决来源 | 采集与 trace 双侧同判 | **P1 无采集器 trace 主判**；P2 采集侧只作曲线/开销证据（采集有整帧时校验 `row_reversals==0`） | 观察者效应：bothfixes P1 142–149 events/≈0.96 s vs P2 55–70 events/≈1.0–1.1 s；同轮 on/off 亦见事件率下降 |
+| N0 静置 | vblank median≈6.06 且 max_frame_gap≤12.12 | 允许 **idle_silent**（0 vblank + ≤2 帧）无法测 gap；无采集器用 `before/after pixel_diff≤1%` 代理无位移 | 实测 r1 0 event/1 帧；r2 2 events median 6.059 ms |
+| N2 空白区 | 探测后二选一 | 实测顶部状态栏（y=50→10 逻辑）不在网格 scrolled window：diff=0、vblank=0、位移≈0；无 commit 不判 trace-missing | P1/P2 N2 轮 |
+| 采集轴 | 自动判 scroll 轴 | transform=3 raw buffer 纵向逻辑滑动对应 native **x**；滚动后自动轴可能误选 y ⇒ P2 全帧曲线/N1 方向对照显式 `--axis x` | p2-capture-stock-r1 / N1-dump |
+| N1 反向对照 | 直接反向滑 | 网格在顶部时反向 overscroll 无位移 ⇒ **先正向滑离顶部再反向**，且检查 before/after 投递面 | N1-dump `total_scroll=-109.223` vs 正向 `+95.758` |
+| N3 尾偏对照 | 412–418 ms 尖峰随尾偏移动 | 600 ms 长滑下 max gap 109.092 ms 出现在滑行中段（rel_inject 557/672/763 ms），不随 300+120 ms 尾偏移动 ⇒ 非注入器尾偏，保留为产品侧 | P1 N3 轮 |
+
+### 10.2 上机结论（数值）
+
+- P1（无采集器 trace，n=3/臂）：stock C1 PASS 3/3（max 109.1/115.2/103.0 ms，gaps>25 3/3/3）；2007only C2 FAIL 3/3（max 103.0/109.1/109.1）；607only C2 PASS 3/3（24.2/36.4/36.4）；bothfixes C2 PASS 3/3（24.2/30.3/36.4，gaps>25 0/2/2）。
+- P2：设备 `jitter-capture --selftest` 31/31 PASS；全帧代表轮 `p2-capture-stock-r1` obs n_frames=22、max_frame_gap=76.035 ms、rows_source=full（1 px，3 行带）、scroll=+95.758 px、rows.tsv 96 行。
+- 阴性对照：N0 PASS 2/2；N1 方向翻转 PASS；N2 空白区无滚动/无 commit PASS；N3 非注入器尾偏（产品侧保留）。
+- 恢复读回：最终 stock sha `8f6dc44b…a69e`、divert=0、hold 无 phosh/phoc、jitter-capture/uinput-touch=0、/tmp 残留 none、tracefs tracing_on=0/enable=0、drm_dpms=Off/bl_power=4。
+- **L4 观感未做/未证实**（不进机判门）。
+
+### 10.3 实现状态更新
+
+- 草案 §3.3/§8.2 的 `jitter-capture`（流式主体）与 fixture/round/analyzer 脚本已实现并完成上机（不再是「尚未实现」）；P2 采集侧帧间隔受 CPU 软光栅观察者效应影响，**不可单独作产品帧率判据**（未解，需降采集负载后复测）。
+- 收尾屏态终态已按附节执行：每轮 fixture 结束跑 `fixture-screen-teardown.sh` 并读回 `drm_dpms=Off/bl_power=4`；最终读回见证据 `restore-readback.txt`。

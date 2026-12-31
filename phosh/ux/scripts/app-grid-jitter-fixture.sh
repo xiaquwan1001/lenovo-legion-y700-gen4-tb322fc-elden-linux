@@ -169,6 +169,42 @@ swipe_native_of() { # swipe_native_of <geom> <logical "x1 y1 x2 y2 ms">
 
 remote_count() { dctl ssh "ps -eo comm | grep -cx '$1'" 2>/dev/null | tr -d '[:space:]'; }
 
+# 屏态可能被上一夹具/收尾置为 DPMS Off ⇒ wlr-randr 无 current/Transform，坐标几何读不到。
+# 开工先经会话总线 ScreenSaver.SetActive(false) 唤醒（可逆、只影响本桌面会话）。
+wake_screen() {
+	if [ "$DRY" = 1 ]; then
+		note "[dry-run] 唤醒屏态：会话总线 org.gnome.ScreenSaver.SetActive(false)"
+		return 0
+	fi
+	dctl ssh "setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=/run/user/$DEV_UID XDG_RUNTIME_DIR=/run/user/$DEV_UID DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$DEV_UID/bus sh -c 'if command -v gdbus >/dev/null 2>&1; then gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.SetActive false; else dbus-send --session --print-reply --dest=org.gnome.ScreenSaver /org/gnome/ScreenSaver org.gnome.ScreenSaver.SetActive boolean:false; fi' >/dev/null 2>&1 || true" >/dev/null 2>&1 || true
+	nap 1
+}
+
+# 会话总线 ScreenSaver.GetActive 现态（true=锁屏/屏保激活；空=总线还没起）
+session_active() {
+	dctl ssh "setpriv --reuid=$DEV_UID --regid=$DEV_UID --init-groups env HOME=/run/user/$DEV_UID XDG_RUNTIME_DIR=/run/user/$DEV_UID WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$DEV_UID/bus gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive" 2>/dev/null | tr -d '\r'
+}
+
+# 用宿主 PIL 粗分屏态（只看 64x48 采样）：grid=app 网格（亮图标占比高）/ lockscreen=黑底大钟 / home=其余
+classify_png() {
+	python3 - "$1" <<'PYCLS' 2>/dev/null || echo unknown
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB").resize((64, 48))
+px = list(im.getdata())
+n = len(px)
+bright = sum(1 for p in px if max(p) > 120) / n
+dark = sum(1 for p in px if max(p) < 25) / n
+luma = sum((0.299*p[0]+0.587*p[1]+0.114*p[2]) for p in px) / n
+if bright >= 0.10:
+    print("grid")
+elif dark >= 0.80 and luma < 8.0:
+    print("lockscreen")
+else:
+    print("home")
+PYCLS
+}
+
 # ------------------------------------------------------------- 前置 / 部署
 precheck() {
 	if [ "${DEVICE_LOCK_HELD:-0}" = 1 ]; then
@@ -220,8 +256,10 @@ rebuild_session() {
 	dctl ssh "loginctl terminate-user '$u' >/dev/null 2>&1; systemctl restart greetd" || fail "会话重建失败"
 	if [ "$DRY" = 1 ]; then
 		note "[dry-run] 轮询 ps -eo comm | grep -cx phoc / phosh 直到连续 3 s 都 = 1（最多 30 s）"
+		note "[dry-run] 轮询会话总线 ScreenSaver.GetActive 可应答（phosh 就绪）"
+		note "[dry-run] 唤醒屏态（ScreenSaver.SetActive false，等 dpms=On）"
 		dctl swipe 475 520 475 150 300
-		note "[dry-run] sleep 3"
+		note "[dry-run] sleep 2 并复查 GetActive=false（否则重试上滑）"
 		dctl key 125
 		note "[dry-run] sleep 2.5（进 overview 等稳定）"
 		return 0
@@ -237,10 +275,41 @@ rebuild_session() {
 		fi
 	done
 	[ "$streak" -ge 3 ] || fail "会话重建后 phoc=1 && phosh=1 未连续 3 s 成立（卡在会话起不来）"
-	dctl swipe 475 520 475 150 300 || fail "上滑解锁失败"
-	nap 3
-	dctl key 125 || fail "Super 进 overview 失败"
-	nap 2.5
+	# 等会话总线 ScreenSaver 可应答（phosh 真正把锁屏/会话拉起来；只等 phoc/phosh 进程会太早）
+	local st=""
+	for i in $(seq 1 40); do
+		st=$(session_active)
+		case "$st" in *true*|*false*) break ;; esac
+		nap 0.5
+	done
+	case "$st" in *true*|*false*) ;; *) fail "会话重建后 ScreenSaver.GetActive 一直无应答（phosh 未就绪）" ;; esac
+	# 等 ydotool 用户服务就绪（key 125 走 ydotool；会话刚起时 socket 可能还没出）
+	for i in $(seq 1 20); do
+		if dctl ssh "test -S /run/user/$DEV_UID/.ydotool_socket && echo yes" 2>/dev/null | grep -q yes; then break; fi
+		nap 0.5
+	done
+	# 屏态可能 Off：先唤醒再上滑（Off 时触摸只唤醒屏、不投递手势）
+	wake_screen
+	# 到达 app 网格（屏态实测：上滑解锁可能直接落在 overview；再按 Super 会把它关掉→home spinner）
+	local probe="$OUT/.probe.png" cls=""
+	local attempt
+	for attempt in 1 2 3 4; do
+		if [ "$attempt" = 1 ] || [ "$cls" = "lockscreen" ]; then
+			dctl swipe 475 520 475 150 300 || fail "上滑解锁失败"
+			nap 2
+		elif [ "$cls" = "home" ]; then
+			dctl key 125 || fail "Super 进 overview 失败"
+			nap 2.5
+		fi
+		dctl grab "$probe" >/dev/null 2>&1 || true
+		cls=$(classify_png "$probe")
+		[ "$cls" = "grid" ] && break
+		[ "$cls" = "lockscreen" ] && wake_screen
+	done
+	rm -f "$probe" 2>/dev/null || true
+	[ "$cls" = "grid" ] || fail "会话重建后未能到达 app 网格（probe 判为 $cls；连续 4 次尝试）"
+	# 网格可见 ≠ 图标加载/转场动画结束（10 MB 调试件更慢）；留稳定窗后再交给 round 注入
+	nap 5
 	return 0
 }
 
@@ -287,6 +356,18 @@ run_round() { # run_round <n>
 		note "[dry-run] 跳过会话重建（--no-session-rebuild / 复用会话）"
 	fi
 
+	# N1（反向滑）先把网格正向滚离顶部，否则反向 swipe 在顶部无可滚动距离（会误判为注入空转）
+	if [ "$CASE_ARG" = "N1" ]; then
+		if [ "$DRY" = 1 ]; then
+			note "[dry-run] N1 预备：dctl swipe 500 500 500 250 300 ×2（先把网格滚离顶部）"
+		else
+			# 会话刚起时第一次滑动可能被转场吞掉；连滑两次确保网格真的离开顶部
+			dctl swipe 500 500 500 250 300 || fail "N1 预备正向滑失败"
+			nap 1.5
+			dctl swipe 500 500 500 250 300 || fail "N1 预备正向滑第二次失败"
+			nap 1.5
+		fi
+	fi
 	dctl grab "$round_dir/before.png" || fail "r$n grab before.png 失败"
 	nap 1
 
@@ -294,6 +375,8 @@ run_round() { # run_round <n>
 	[ -n "$nat" ] && step_part=" --steps $steps"
 	arc="sh $REMOTE_ROUND --out $REMOTE_OUT --case $CASE_ARG$step_part --window 1.6 --trace on --inject $inject"
 	[ -n "$nat" ] && arc="$arc --swipe '$x1 $y1 $x2 $y2' --logical '$lg' --vs '$vw $vh'"
+	arc="$arc --uid $DEV_UID"
+	[ -n "${FIXTURE_CAPTURE_DUMP:-}" ] && arc="$arc --capture-dump $FIXTURE_CAPTURE_DUMP"
 	[ -n "$cap_arg" ] && arc="$arc $cap_arg"
 	[ "$DRY" = 1 ] || dctl ssh "rm -rf '$REMOTE_OUT'"
 	dctl ssh "$arc" || fail "r$n 设备侧单轮脚本失败"
@@ -408,6 +491,7 @@ cmd_run() {
 		exit 3
 	fi
 
+	[ "$DRY" = 1 ] || wake_screen
 	GEOM_RESOLVED=$(resolve_geom) || fail "取显示几何失败（wlr-randr 无 mode/Transform/Scale；屏没起？）"
 	[ -n "$GEOM_RESOLVED" ] || fail "显示几何为空"
 	if [ "$DRY" = 1 ] && [ -z "$GEOM" ]; then
@@ -501,6 +585,8 @@ ssh)
 	*grep\ -cx*phosh*) echo "${STUB_PHOSH:-1}" ;;
 	*wlr-randr*) printf 'DSI-1 "DSI-1"\n  1904x3040 px, 165.000000 Hz (preferred, current)\n  Transform: 270\n  Scale: 3.199219\n' ;;
 	*"ls '"*frames"'"*) ls "$STUB_DIR/round/frames" ;;
+	*test\ -S*) echo yes ;;
+	*GetActive*) echo '(false,)' ;;
 	*rm\ -rf*) exit 0 ;;
 	*) exit 0 ;;
 	esac ;;
@@ -516,6 +602,7 @@ get)
 grab)
 	mkdir -p "$(dirname "$1")"
 	case "$(basename "$1")" in
+	.probe.png) cp "$(dirname "$STUB_DIR")/grid-probe.png" "$1" ;;
 	after*) cp "$STUB_DIR/round/after.png" "$1" ;;
 	*)      cp "$STUB_DIR/round/before.png" "$1" ;;
 	esac ;;
@@ -562,6 +649,11 @@ for name in os.listdir(d):
         shutil.copy(s_, t_)
 shutil.rmtree(gen, ignore_errors=True)
 PYGEN
+	python3 - "$tmp/grid-probe.png" <<'PYGRID'
+import sys
+from PIL import Image
+Image.new("RGB", (64, 48), (210, 230, 240)).save(sys.argv[1])
+PYGRID
 	ANALYZE_PY="$ANALYZE" python3 "$tmp/gen_fixture.py" "$stubdir/round" jitter
 	[ -f "$stubdir/round/frames.tsv" ]; chk "S3 合成证据 frames.tsv 就绪（复用 analyzer 夹具）" $? "$(ls "$stubdir/round" 2>/dev/null | tr '\n' ' ')"
 
@@ -634,8 +726,9 @@ PYGEN
 	chk "S18 编排含每轮会话重建（loginctl terminate-user + restart greetd）" $?
 	printf '%s\n' "$L" | grep -q 'swipe 475 520 475 150 300'
 	chk "S19 编排含上滑解锁 swipe 475 520 475 150 300" $?
-	printf '%s\n' "$L" | grep -q 'key 125'
-	chk "S20 编排含 key 125（Super 进 overview）" $?
+	out_dry=$("${ENVBASE[@]}" bash "$SELF" --dry-run --arm bothfixes --case C2 --rounds 1 2>&1)
+	printf '%s\n' "$out_dry" | grep -q 'key 125'
+	chk "S20 编排含 key 125（home 态 Super 进 overview；dry-run 打印）" $?
 	printf '%s\n' "$L" | grep -q "app-grid-jitter-round.sh --out /tmp/app-grid-jitter-out --case C1 --steps 15 --window 1.6 --trace on --inject on --swipe '304 1600 1104 1600' --logical '500 500 500 250 300' --vs '1904 3040'"
 	chk "S21 单轮脚本收到正确原生/逻辑坐标、steps=15、vs=1904 3040" $?
 	printf '%s\n' "$L" | grep -q "get /tmp/app-grid-jitter-out/frames.tsv"
