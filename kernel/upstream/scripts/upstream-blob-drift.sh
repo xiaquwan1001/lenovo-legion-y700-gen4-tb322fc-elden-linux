@@ -66,7 +66,7 @@ ROOT="$(cd "$(dirname "$SELF")/../../.." && pwd)"
 # （空格/冒号分隔）可覆盖默认发现。
 series_roots() {
 	if [ -n "${SERIES_ROOTS:-}" ]; then
-		printf '%s' "$SERIES_ROOTS" | tr ':' ' ' | tr ' ' '\n' | sed '/^$/d'
+		printf '%s\n' "$SERIES_ROOTS" | tr ':' ' ' | tr ' ' '\n' | sed '/^$/d'
 		return 0
 	fi
 	local d
