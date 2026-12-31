@@ -1,0 +1,47 @@
+Subject: [RFC PATCH] media: qcom: iris: Deinitialize the core at shutdown
+
+After kexec, the first open of an Iris video node can trigger a
+synchronous external abort as the new kernel clears the firmware
+region. Normal kexec shuts devices down without unbinding their
+drivers. Iris has a remove callback but no shutdown callback, so the
+outgoing kernel can leave the firmware running.
+
+Call iris_core_deinit() at shutdown to request firmware shutdown and
+power down the VPU without unregistering the video devices. Disable
+and drain error recovery first. Cancelling pending work alone would
+let a late system error queue the worker again and restart the core.
+
+---
+Review draft only. Requires the Iris power-off IRQ fixes or equivalent.
+The response path can still update core state outside the mutex. The
+ordering of that path against teardown needs review before testing.
+
+ drivers/media/platform/qcom/iris/iris_probe.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+index 343e44c6b9c4..a782b985ac08 100644
+--- a/drivers/media/platform/qcom/iris/iris_probe.c
++++ b/drivers/media/platform/qcom/iris/iris_probe.c
+@@ -458,9 +458,21 @@ static const struct of_device_id iris_dt_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, iris_dt_match);
+ 
++static void iris_shutdown(struct platform_device *pdev)
++{
++	struct iris_core *core = platform_get_drvdata(pdev);
++
++	if (!core)
++		return;
++
++	disable_delayed_work_sync(&core->sys_error_handler);
++	iris_core_deinit(core);
++}
++
+ static struct platform_driver qcom_iris_driver = {
+ 	.probe = iris_probe,
+ 	.remove = iris_remove,
++	.shutdown = iris_shutdown,
+ 	.driver = {
+ 		.name = "qcom-iris",
+ 		.of_match_table = iris_dt_match,

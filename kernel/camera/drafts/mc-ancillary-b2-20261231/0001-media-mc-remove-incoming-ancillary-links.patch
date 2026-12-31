@@ -1,0 +1,46 @@
+Subject: [PATCH] media: mc: Remove incoming ancillary links on entity teardown
+
+Unregistering a lens while its sensor stays registered leaves an
+ancillary link in the sensor's list and in the media device graph.
+Only the sensor owns the link, so walking the lens's links misses it.
+MEDIA_IOC_G_TOPOLOGY can then read the sink ID through a pointer to
+an entity the driver may already have freed.
+
+After removing the entity's own links, walk the remaining device
+links and remove every ancillary link targeting the entity. Use the
+primary entity as the owner when unlinking. Ancillary links have no
+reverse link and do not contribute to the pad link counts.
+
+---
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index 7938f785e2e3..e0ae7f2ee7c4 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -1269,6 +1269,7 @@ EXPORT_SYMBOL_GPL(media_create_pad_links);
+ 
+ void __media_entity_remove_links(struct media_entity *entity)
+ {
++	struct media_device *mdev = entity->graph_obj.mdev;
+ 	struct media_link *link, *tmp;
+ 
+ 	list_for_each_entry_safe(link, tmp, &entity->links, list)
+@@ -1276,6 +1277,19 @@ void __media_entity_remove_links(struct media_entity *entity)
+ 
+ 	entity->num_links = 0;
+ 	entity->num_backlinks = 0;
++
++	if (!mdev)
++		return;
++
++	/* Only the primary entity lists an ancillary link. */
++	list_for_each_entry_safe(link, tmp, &mdev->links, graph_obj.list) {
++		if ((link->flags & MEDIA_LNK_FL_LINK_TYPE) !=
++		    MEDIA_LNK_FL_ANCILLARY_LINK ||
++		    link->gobj1 != &entity->graph_obj)
++			continue;
++
++		__media_entity_remove_link(gobj_to_entity(link->gobj0), link);
++	}
+ }
+ EXPORT_SYMBOL_GPL(__media_entity_remove_links);
+ 

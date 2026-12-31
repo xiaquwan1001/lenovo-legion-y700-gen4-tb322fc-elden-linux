@@ -1,0 +1,35 @@
+Subject: [PATCH] drm/msm/dpu: Check for errors when initializing global state
+
+drm_atomic_private_obj_init() can fail to allocate the object name
+or the initial DPU state. In either case the object is left off the
+private object list, so drm_mode_config_create_initial_state() will
+skip it. A later atomic check can then try to duplicate a NULL state
+in dpu_kms_global_duplicate_state().
+
+Return the error from dpu_kms_hw_init() before taking a runtime PM
+reference. The DRM helper already unwinds the private object on
+failure.
+
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+index 63ced16ff436..59f14663e6fd 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -1178,9 +1178,11 @@ static int dpu_kms_hw_init(struct dpu_kms *dpu_kms)
+ 	dev->mode_config.cursor_width = 512;
+ 	dev->mode_config.cursor_height = 512;
+ 
+-	drm_atomic_private_obj_init(dpu_kms->dev, &dpu_kms->global_state,
+-				    "dpu_kms_global_state",
+-				    &dpu_kms_global_state_funcs);
++	rc = drm_atomic_private_obj_init(dev, &dpu_kms->global_state,
++					 "dpu_kms_global_state",
++					 &dpu_kms_global_state_funcs);
++	if (rc)
++		return rc;
+ 
+ 	atomic_set(&dpu_kms->bandwidth_ref, 0);
+ 
