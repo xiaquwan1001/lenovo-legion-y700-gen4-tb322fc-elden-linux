@@ -1,0 +1,15 @@
+uts 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+boot_b d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+grub 06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab
+arm pre post identity slot cleanup failed jobs immediate_dpms bl soc temp_dC pll panel_journal_s phoc_s
+probe beff2be8 beff2be8 same b no_instance 0 0 Off 4 - - - - -
+probe2 beff2be8 beff2be8 same b no_instance 0 0 Off 4 - - - - -
+idle beff2be8 beff2be8 same b no_instance 0 0 Off 4 - - - - -
+egl beff2be8 beff2be8 same b no_instance 0 0 Off 4 - - - - -
+burst beff2be8 beff2be8 same b no_instance 0 0 Off 4 - - - - -
+boot1 beff2be8 d8573db2 same b removed 0 0 Off 4 99 279 4 10.568055 11.110592
+boot2 d8573db2 c2af0560 same b removed 0 0 On 4 100 287 4 10.312027 11.339504
+boot3 c2af0560 4803fc1c same b removed 0 0 Off 4 100 297 4 10.428024 11.396500
+boot4 4803fc1c 4777e60a same b removed 0 0 Off 4 100 305 4 10.316017 11.425469
+boot5 4777e60a 9234107f same b removed 0 0 Off 4 100 311 4 10.492031 11.524184
+boot6 9234107f 75022ab5 same b removed 0 0 Off 4 100 313 4 10.572072 11.478496

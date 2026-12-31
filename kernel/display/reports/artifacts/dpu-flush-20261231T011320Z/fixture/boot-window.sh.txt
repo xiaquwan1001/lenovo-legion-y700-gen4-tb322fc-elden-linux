@@ -1,0 +1,81 @@
+#!/bin/bash
+# From repository root: dev-lease run ... --mode critical -- bash <this> TEMP_ROOT trial
+set -euo pipefail
+. device/scripts/lib-ssh.sh
+[[ $DEV_LEASE_SERIAL == "$(dev-lease serial elden)" && $DEVICE_LOCK_HELD == 1 ]]
+ctl=device/scripts/device-ctl
+work=$1
+dir=$work/$2
+umask 077
+case $DEV_LEASE_MODE in
+    critical) mkdir "$dir"; head -1 /proc/sys/kernel/random/uuid > "$dir/seal" ;;
+    recover) test -f "$dir/seal"; test -f "$dir/pre" ;;
+    *) exit 64 ;;
+esac
+identity() {
+    "$ctl" who > "$dir/$1.who"
+    grep -q '在线（Linux）' "$dir/$1.who"; grep -q 'active槽 : _b' "$dir/$1.who"
+    S 'set -eu; uname -r; head -1 /proc/sys/kernel/random/boot_id; qbootctl -a | head -1; sha256sum /dev/disk/by-partlabel/boot_b /boot/grub/grub.cfg' 25 > "$dir/$1"
+    local -a x
+    mapfile -t x < "$dir/$1"
+    [[ ${#x[@]} == 5 && ${x[0]} == 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb &&
+       ${x[1]} =~ ^[0-9a-f-]{36}$ && ${x[2]} == 'Active slot: _b' &&
+       ${x[3]} == d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41'  /dev/disk/by-partlabel/boot_b' &&
+       ${x[4]} == 06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab'  /boot/grub/grub.cfg' ]]
+    bid=${x[1]}
+    echo "$1 id=$bid"
+}
+ready() {
+    S 'set -eu; cd /sys/class/power_supply/qcom-battmgr-bat; test "$(head -1 capacity)" -ge 35; test "$(head -1 temp)" -lt 450; test "$(head -1 ../qcom-battmgr-usb/online)" = 1; head -1 capacity temp status ../qcom-battmgr-usb/online
+        systemctl reboot --help | grep -q -- --reboot-argument
+        test "$(head -1 /sys/class/drm/card*-DSI-1/dpms)" = Off
+        test "$(head -1 /sys/class/backlight/*/bl_power)" = 4
+        cd /sys/kernel/tracing; test "$(head -1 events/enable)" = 0; test -z "$(ls -1 instances)"
+        test "$(wc -l < kprobe_events)" = 0; echo traces=0
+        test "$(ps -eo comm | grep -cx phoc)" = 1; test "$(ps -eo comm | grep -cx phosh)" = 1
+        for p in apt apt-get dpkg rsync; do test "$(ps -eo comm | grep -cx "$p")" = 0; done
+        f=$(systemctl --failed --plain --no-legend --no-pager); test -z "$f"; echo failed=0
+        j=$(systemctl list-jobs --no-legend --no-pager --plain); test -z "$j"; echo jobs=0' 15 > "$dir/$1.state"
+}
+copy() {
+    tmp=$(S 'mktemp -d /tmp/elden-dput.XXXXXXXX')
+    [[ $tmp =~ ^/tmp/elden-dput\.[[:alnum:]]{8}$ ]]
+    for f in "$work/boot-stage.sh" "$work/elden-dpu-trace.service" "$dir/seal" kernel/display/scripts/dpu-flush-trace.sh; do
+        n=${f##*/}; [[ $n != dpu-flush-trace.sh ]] || n=trace.sh
+        "$ctl" put "$f" "$tmp/$n" --mode 600 >> "$dir/$1.put"
+    done
+    S "sh $tmp/boot-stage.sh $1; rc=\$?; rm -f $tmp/boot-stage.sh $tmp/elden-dpu-trace.service $tmp/seal $tmp/trace.sh && rmdir $tmp || exit 2; exit \$rc" 30
+}
+if [[ $DEV_LEASE_MODE == critical ]]; then
+    identity pre
+    ready pre
+    copy stage
+    S 'sync && systemctl reboot' 30 || echo 'ssh lost, check once'
+    sleep 14
+    "$ctl" wait-ssh 180
+    identity return
+    [[ $bid != "$(awk 'NR==2' "$dir/pre")" ]]
+else
+    identity recover
+fi
+# Do not read an in-progress trace or race its cleanup.
+S 'set -eu; i=0; while [ "$(cut -d. -f1 /proc/uptime)" -lt 66 ] || systemctl is-active --quiet elden-dpu-trace.service; do sleep 2; i=$((i+1)); test $i -lt 50; done; systemctl show -p ActiveState -p Result -p ExecMainStatus -p ExecMainStartTimestampMonotonic elden-dpu-trace.service' 115 > "$dir/unit-$DEV_LEASE_MODE"
+if [[ ! -e $dir/trace.gz ]]; then
+    S 'test -s /run/elden-dpu-trace/trace && cat /run/elden-dpu-trace/trace' 30 | gzip -1 > "$dir/raw.gz" && mv "$dir/raw.gz" "$dir/trace.gz" || echo 'no trace'
+fi
+S 'LC_ALL=C journalctl -b --no-pager -o short-monotonic -g "DP(U|MS)|dpu hardware revision|panel prepared|connector DSI-1: (Modesetting|Turning)|vblank timeout|commit done returned|elden-dpu-trace" | head -60; dmesg | grep -E "vblank timeout|commit done returned|DSI PLL|frame done timeout|dpu error|Failed to initialize panel" || :; for d in /sys/class/devcoredump/devcd*; do test -d "$d" || continue; readlink -f "$d/failing_device"; awk '\''/^===/{p=($0 ~ /===ctl_0==/)} p&&/^0x(0 |10 |e0 |f0 |100 |110 |130 )/{print}'\'' "$d/data"; done' 20 > "$dir/diag" || echo 'no diag'
+copy drop
+device/scripts/fixture-screen-teardown.sh --out "$dir" > "$dir/blank"
+sleep 2
+old=$bid
+identity post
+[[ $bid == "$old" ]]
+ready post
+if [[ $DEV_LEASE_MODE == critical ]]; then
+    zgrep -x '# lost=0' "$dir/trace.gz"
+    zgrep -E '^# cleanup=0 final=' "$dir/trace.gz"
+    zgrep -F "# arm=boot boot=$bid " "$dir/trace.gz"
+    zgrep -c 'dpu_enc_trigger_flush:' "$dir/trace.gz"
+    zgrep -c 'vid_wait:.*ret=-110' "$dir/trace.gz" || :
+fi
+echo 'verified'
