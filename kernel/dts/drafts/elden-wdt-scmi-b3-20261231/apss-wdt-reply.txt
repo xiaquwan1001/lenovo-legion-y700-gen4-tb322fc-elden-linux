@@ -1,0 +1,13 @@
+On a Lenovo Y700 Gen 4 (SM8750, elden) with local patches on
+8e6c3adc3a61 and CONFIG_QCOM_WDT=y, the one RAM boot with
+watchdog@16410000 enabled reached SSH on the production kernel,
+not the test kernel (0/1). With only status changed to "disabled",
+SSH reached the test kernel on 3/3 boots (same Image and ramdisk).
+
+In a separate pair with a diagnostic ramdisk, we collected no log
+with the node enabled. Deleting the node yielded 71,063 bytes,
+including the message about running /init.
+
+We haven't tested your "reserved" change. We have neither an early
+exception trace nor a reset reason, so we can't tell whether this
+is the same external abort seen on the MTP.

@@ -1,0 +1,20 @@
+Local diagnostic only, not a proposed fix or a patch for submission.
+
+Log the return value of dev_pm_opp_add_dynamic() before cleanup.
+The later cpufreq registration error can hide the first failure.
+---
+diff --git a/drivers/firmware/arm/scmi/perf.c b/drivers/firmware/arm/scmi/perf.c
+index 5d8b87573745295093d955cf38c1e8c07fba471f..1ca794a16e6942ec53dcbf281ae63c99cf0dbefd 100644
+--- a/drivers/firmware/arm/scmi/perf.c
++++ b/drivers/firmware/arm/scmi/perf.c
+@@ -893,8 +893,8 @@ static int scmi_dvfs_device_opps_add(const struct scmi_protocol_handle *ph,
+ 
+ 		ret = dev_pm_opp_add_dynamic(dev, &data);
+ 		if (ret) {
+-			dev_warn(dev, "[%d][%s]: Failed to add OPP[%d] %lu\n",
+-				 domain, dom->info.name, idx, freq);
++			dev_warn(dev, "[%d][%s]: Failed to add OPP[%d] %lu: %d\n",
++				 domain, dom->info.name, idx, freq, ret);
+ 			dev_pm_opp_remove_all_dynamic(dev);
+ 			return ret;
+ 		}

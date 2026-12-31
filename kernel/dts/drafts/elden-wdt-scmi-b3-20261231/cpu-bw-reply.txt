@@ -1,0 +1,13 @@
+On a Lenovo Y700 Gen 4 (SM8750, elden), we see a cpufreq failure
+with the CPU bandwidth tables from d3fca61fa36d. Both builds use
+8e6c3adc3a61 plus local patches, with the APSS watchdog disabled.
+
+SCMI initialized both performance domains on all three boots, but
+adding OPP[0] failed on CPUs 0-5 at 384 MHz and CPUs 6-7 at 1017.6 MHz
+on each boot (24 failures). Both scmi-cpufreq and cpufreq-dt reported
+-19 at registration. We lack the dev_pm_opp_add_dynamic() error.
+
+A separate build without the CPU OPP tables and interconnects showed
+SCMI policies for CPUs 0-5 and 6-7 on one boot. The kernel images
+differed. We haven't measured frequency changes or bandwidth votes.
+Has anyone seen this with the ICC providers built in?

@@ -1,0 +1,59 @@
+Subject: [PATCH] drm/msm/dpu: Account for DSC chunk padding in DSI video timing
+
+DSI rounds each slice up to whole bytes before computing the active
+width. The DPU instead uses the nominal compressed bit count. For
+example, two 462-pixel slices at 10 bpp and 8 bpc take 578 bytes each.
+DSI needs 386 pixel clocks for the line, but the DPU programs 385.
+
+Use the byte count already computed for data timing when the slices
+cover one interface. The split encoder has already halved the width.
+Keep the existing calculation if the count is not available or the
+geometry does not match. Also keep it for narrow buses above 8 bpc:
+DSI uses 24 bits per clock there, not three times the component depth.
+
+This only aligns the active windows. The separate DSI pixel clock
+rate calculation still uses the nominal bit count.
+---
+ .../gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c   | 28 ++++++++++------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+index 2ac517d..0bb7895 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+@@ -122,22 +122,20 @@ static void drm_mode_to_intf_timing_params(
+ 		timing->hsync_pulse_width = timing->hsync_pulse_width >> 1;
+ 	}
+ 
+-	/*
+-	 * for DSI, if compression is enabled, then divide the horizonal active
+-	 * timing parameters by compression ratio. bits of 3 components(R/G/B)
+-	 * is compressed into bits of 1 pixel.
+-	 */
+-	if (phys_enc->hw_intf->cap->type != INTF_DP && timing->compression_en) {
+-		struct drm_dsc_config *dsc =
+-		       dpu_encoder_get_dsc_config(phys_enc->parent);
+-		/*
+-		 * TODO: replace drm_dsc_get_bpp_int with logic to handle
+-		 * fractional part if there is fraction
+-		 */
+-		timing->width = DIV_ROUND_UP(timing->width * drm_dsc_get_bpp_int(dsc),
+-					     dsc->bits_per_component * 3);
+-		timing->xres = timing->width;
++	if (phys_enc->hw_intf->cap->type == INTF_DSI && timing->compression_en) {
++		const struct drm_dsc_config *dsc = dpu_encoder_get_dsc_config(phys_enc->parent);
++		u32 line_bits = timing->width * drm_dsc_get_bpp_int(dsc);
++
+ 		timing->dce_bytes_per_line = msm_dsc_get_bytes_per_line(dsc);
++
++		/* Match DSI video timing when the chunks cover this interface. */
++		if (timing->dce_bytes_per_line &&
++		    dsc->slice_count * dsc->slice_width == timing->width &&
++		    (timing->wide_bus_en || dsc->bits_per_component == 8))
++			line_bits = timing->dce_bytes_per_line * 8;
++
++		timing->width = DIV_ROUND_UP(line_bits, dsc->bits_per_component * 3);
++		timing->xres = timing->width;
+ 	}
+ }
+ 

@@ -1,0 +1,27 @@
+Subject: [PATCH] ASoC: qcom: qdsp6: q6apm: Use the registered GPR source port
+
+The APM packet allocator sets the source port to 1. If the local
+APM service is registered on another port, a reply addressed to
+port 1 misses its callback. GPR looks up the reply's destination
+port in the router's service IDR, so the command can time out.
+
+Set the source port from the sending device's service ID in
+q6apm_send_cmd_sync(). Keep the remote APM instance ID as the
+destination. Graph ports use a separate send path.
+
+---
+ sound/soc/qcom/qdsp6/q6apm.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index bf95796aa5ee101a696fe0ab81bf026e99a04602..97728f6942b01a827697045d6c81cb85b5167053 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -34,6 +34,7 @@ int q6apm_send_cmd_sync(struct q6apm *apm, struct gpr_pkt *pkt,
+ {
+ 	gpr_device_t *gdev = apm->gdev;
+ 
++	pkt->hdr.src_port = gdev->svc.id;
+ 	pkt->hdr.dest_domain = audioreach_gpr_dest_domain(gdev);
+ 
+ 	return audioreach_send_cmd_sync(&gdev->dev, gdev, &apm->result, &apm->lock,
