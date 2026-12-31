@@ -1,0 +1,20 @@
+board	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb	_b	leds-qcom-flash	white:flash
+sysfs	brightness	0
+sysfs	flash_strobe	0
+sysfs	max_brightness	255
+sysfs	max_flash_brightness	2000000
+sysfs	max_flash_timeout	1280000
+led-0	led-sources	1 4
+led-0	led-max-microamp	1000000
+led-0	flash-max-microamp	2000000
+led-0	flash-max-timeout-us	1280000
+controller	power-supplies	251
+controller	qcom,battery-current-limit-microamp	4500000
+controller	qcom,battery-voltage-min-microvolt	2850000
+controller	io-channels	absent
+controller	io-channel-names	absent
+adc	phandle	absent
+adc	channel@145/reg	absent
+zone	thermal-sensors	absent
+thermal	flash-zones	0
+end	same-boot	_b	pstore-empty	brightness=0	flash_strobe=0

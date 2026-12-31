@@ -1,0 +1,171 @@
+Subject: [LOCAL TEST] leds: qcom-flash: retry an unconfirmed stop after enable errors
+
+An enable error leaves enabled false, even if the channel write reached
+hardware. If the rollback fails too, there is no subsequent off work.
+Use the current reservation rather than the last successful enable as
+the reason to retry. Keep an outstanding stop across module or mitigation
+errors, but drop the budget only once, after a masked channel readback.
+Do not report a definitive strobe status while the stop is pending.
+
+Use the existing polling worker even without an NTC. Repeated failed
+requests should not push an already scheduled retry further into the
+future. This does not guarantee shutdown on permanent bus failure or
+after unbind. Local experiment against the downstream #13/#18 stack.
+
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index d8bd7ff1e89b03f24aa43688e4a957200482a108..6dc6cd669fb8adf166bf1db3925ec78661b55e01 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -201,8 +201,8 @@ struct qcom_flash_led {
+ 	struct qcom_flash_data		*flash_data;
+ 	struct led_classdev_flash	flash;
+ 	struct delayed_work		timeout_work;
+-	struct delayed_work		ntc_work;
+-	bool				ntc_stop;
++	struct delayed_work		monitor_work;
++	bool				stop_pending;
+ 	unsigned long			strobe_deadline;
+ 	enum led_mode			mode;
+ 	bool				timer_armed;
+@@ -590,6 +590,7 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+ 	u8 strobe_sel, chan_en, chan_id, chan_mask = 0;
++	unsigned int active;
+ 	int rc, i;
+ 
+ 	/* Configure the strobe only when enabling; disabling must clear channels first. */
+@@ -620,12 +621,21 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 	if (rc)
+ 		return rc;
+ 
++	/* Do not release the reservation until our own channels read back off. */
++	if (!state && led->current_in_use_ua) {
++		rc = regmap_field_read(flash_data->r_fields[REG_CHAN_EN], &active);
++		if (rc)
++			return rc;
++		if (active & chan_mask)
++			return -EIO;
++	}
++
+ 	led->enabled = state;
+ 	return 0;
+ }
+ 
+ /* The caller holds flash_data->lock across each complete hardware transition. */
+-static int qcom_flash_disable(struct qcom_flash_led *led)
++static int qcom_flash_disable_hw(struct qcom_flash_led *led)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+ 	int rc, ret;
+@@ -633,18 +643,9 @@ static int qcom_flash_disable(struct qcom_flash_led *led)
+ 	led->timer_armed = false;
+ 	cancel_delayed_work(&led->timeout_work);
+ 	rc = set_flash_strobe(led, SW_STROBE, false);
+-	if (rc) {
+-		if (flash_data->ntc && led->enabled) {
+-			led->ntc_stop = true;
+-			mod_delayed_work(system_dfl_wq, &led->ntc_work, HZ);
+-		}
++	if (rc)
+ 		return rc;
+-	}
+ 
+-	if (flash_data->ntc) {
+-		led->ntc_stop = false;
+-		cancel_delayed_work(&led->ntc_work);
+-	}
+ 	flash_data->total_ua -= led->current_in_use_ua;
+ 	if (led->mode == FLASH_MODE)
+ 		flash_data->strobe_current_ua -= led->current_in_use_ua;
+@@ -654,25 +655,46 @@ static int qcom_flash_disable(struct qcom_flash_led *led)
+ 	return rc ? rc : ret;
+ }
+ 
++static int qcom_flash_disable(struct qcom_flash_led *led)
++{
++	bool reserved = led->current_in_use_ua || led->stop_pending;
++	int rc;
++
++	/* An enable write may reach the PMIC even when it returns an error. */
++	rc = qcom_flash_disable_hw(led);
++	led->stop_pending = rc && reserved;
++	if (led->stop_pending)
++		queue_delayed_work(system_dfl_wq, &led->monitor_work, HZ);
++	else
++		cancel_delayed_work(&led->monitor_work);
++
++	return rc;
++}
++
+ /* Also cover continuous torch and externally armed strobes. */
+-static void qcom_flash_ntc_work(struct work_struct *work)
++static void qcom_flash_monitor_work(struct work_struct *work)
+ {
+ 	struct qcom_flash_led *led = container_of(to_delayed_work(work),
+-						struct qcom_flash_led, ntc_work);
++						struct qcom_flash_led, monitor_work);
+ 	int ret;
+ 
+ 	guard(mutex)(&led->flash_data->lock);
+-	if (!led->enabled)
++	if (led->stop_pending) {
++		ret = qcom_flash_disable(led);
++		if (ret)
++			pr_warn_ratelimited("qcom-flash: stop retry failed: %d\n", ret);
+ 		return;
+-	/* Retry a failed channel-off write even if the sensor has cooled. */
+-	ret = led->ntc_stop ? -EIO : qcom_flash_check_ntc(led->flash_data);
++	}
++	if (!led->enabled || !led->flash_data->ntc)
++		return;
++	ret = qcom_flash_check_ntc(led->flash_data);
+ 	if (ret) {
+ 		int off = qcom_flash_disable(led);
+ 
+ 		pr_warn_ratelimited("qcom-flash: NTC stop: %d, disable: %d\n", ret, off);
+ 		return;
+ 	}
+-	mod_delayed_work(system_dfl_wq, &led->ntc_work, HZ);
++	mod_delayed_work(system_dfl_wq, &led->monitor_work, HZ);
+ }
+ 
+ static void qcom_flash_timeout_work(struct work_struct *work)
+@@ -752,7 +774,7 @@ static int qcom_flash_apply(struct qcom_flash_led *led, u32 current_ua,
+ 	rc = set_flash_strobe(led, strobe, true);
+ 	if (!rc) {
+ 		if (flash_data->ntc)
+-			mod_delayed_work(system_dfl_wq, &led->ntc_work, HZ);
++			mod_delayed_work(system_dfl_wq, &led->monitor_work, HZ);
+ 		if (mode == FLASH_MODE && strobe == SW_STROBE) {
+ 			led->timer_armed = true;
+ 			led->strobe_deadline = jiffies + msecs_to_jiffies(led->flash_timeout_ms);
+@@ -818,9 +840,10 @@ static int qcom_flash_strobe_get(struct led_classdev_flash *fled_cdev, bool *sta
+ {
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
+-	mutex_lock(&led->flash_data->lock);
++	guard(mutex)(&led->flash_data->lock);
++	if (led->stop_pending)
++		return -EIO;
+ 	*state = led->enabled;
+-	mutex_unlock(&led->flash_data->lock);
+ 	return 0;
+ }
+ 
+@@ -1108,11 +1131,10 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		flash->ops = &qcom_flash_ops;
+ 	}
+ 
+-	if (flash_data->ntc) {
+-		rc = devm_delayed_work_autocancel(dev, &led->ntc_work, qcom_flash_ntc_work);
+-		if (rc)
+-			return rc;
+-	}
++	/* A failed stop must be retried even on boards without an NTC. */
++	rc = devm_delayed_work_autocancel(dev, &led->monitor_work, qcom_flash_monitor_work);
++	if (rc)
++		return rc;
+ 
+ 	rc = devm_delayed_work_autocancel(dev, &led->timeout_work, qcom_flash_timeout_work);
+ 	if (rc)

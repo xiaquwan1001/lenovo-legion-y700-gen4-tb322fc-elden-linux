@@ -4,7 +4,7 @@
 
 [路线报告与验收依据](upstream/reports/elden-kernel-roadmap-20261231.md) · [日用验收原表](build/drafts/vk214-daily-acceptance.md) · [现行构建入口](build/scripts/build-kernel.sh) · [上游发信入口](upstream/README.md)
 
-本轮增量（2026-12-31 夜间）：26 个主题中 16 个已有原件、10 个仍占位。日用 [D03](daily-next/audio-haptics/README.md) 和 [D08](daily-next/suspend/README.md) 补齐入口，[日用直链回归](upstream/scripts/tests/test-daily-next-links.py)覆盖 10 篇正文。保护线新增 [battmgr 限流重放](reliability-next/charge-limit/reports/icl-replay-decision-20261231.md)和 [GPU 冷却档在机核对](reliability-next/gpu-thermal/reports/gpu-bindings-20261231.md)；主线对齐新增 [AW99706 四版本对照](mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)。不迁移冻结项，不改投递或日用准入。
+本轮增量（2026-12-31 夜间）：26 个主题中 16 个已有原件、10 个仍占位。日用 [D03](daily-next/audio-haptics/README.md) 和 [D08](daily-next/suspend/README.md) 补齐入口，[日用直链回归](upstream/scripts/tests/test-daily-next-links.py)覆盖 10 篇正文。保护线新增 [battmgr 限流重放](reliability-next/charge-limit/reports/icl-replay-decision-20261231.md)、[闪光灯关断重试与 NTC 在机核对](reliability-next/flash/reports/flash-stop-decision-20261231.md)和 [GPU 冷却档在机核对](reliability-next/gpu-thermal/reports/gpu-bindings-20261231.md)；主线对齐新增 [AW99706 四版本对照](mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)。不迁移冻结项，不改投递或日用准入。
 
 **下表是迁移目的地，不是新的构建搜索路径。** [flash](reliability-next/flash/README.md) 已迁入 B18 备料和配套说明；空主题用 `.gitkeep` 占位。日用补丁、脚本、台账和历史证据仍以原路径为准。`-next` 表示并行布局，不指 Linux 的 `linux-next` 树。下表左列链接到目标，右列是后续各轮需要检查的来源，不能整目录照搬。
 
