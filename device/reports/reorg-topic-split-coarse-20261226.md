@@ -48,7 +48,7 @@ kernel 重复系列（优先主题内合并，不拆顶层）：
 
 - `aw86927`：`dts` / `haptics` / `power`
 - `aw88461`：`dts` / `audio`
-- `b18-flash-led`：`camera` / `dts` / `thermal`
+- [B18 闪光灯](../../kernel/reliability-next/flash/README.md)：`camera` / `dts` / `thermal`（12-31 迁入）
 - `camss`：`camera` / `dts`
 - `dwc3`：`usb` / `dts`
 - `hexagonrpc`：`sensors` / `dts`

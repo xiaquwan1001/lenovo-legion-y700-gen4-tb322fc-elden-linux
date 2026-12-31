@@ -4,7 +4,7 @@
 
 [路线报告与验收依据](upstream/reports/elden-kernel-roadmap-20261231.md) · [日用验收原表](build/drafts/vk214-daily-acceptance.md) · [现行构建入口](build/scripts/build-kernel.sh) · [上游发信入口](upstream/README.md)
 
-**下表是迁移目的地，不是新的构建搜索路径。** 本轮只在叶目录放空 `.gitkeep`，旧子系统、跨子系统系列、脚本、台账和历史证据仍以原路径为准。`-next` 表示并行布局，不指 Linux 的 `linux-next` 树。下表左列链接到目标，右列是后续各轮需要检查的来源，不能整目录照搬。
+**下表是迁移目的地，不是新的构建搜索路径。** [flash](reliability-next/flash/README.md) 已迁入 B18 备料和配套说明；空主题用 `.gitkeep` 占位。日用补丁、脚本、台账和历史证据仍以原路径为准。`-next` 表示并行布局，不指 Linux 的 `linux-next` 树。下表左列链接到目标，右列是后续各轮需要检查的来源，不能整目录照搬。
 
 | 目标 | 负责的问题 | 优先核对的现有来源 |
 |---|---|---|
@@ -14,7 +14,7 @@
 | [wireless](daily-next/wireless/) · [usb-power](daily-next/usb-power/) | D04 蓝牙启动、无线并发；D05 双口、充放电、DP | [无线](wifi-bt/)、[USB](usb/)、[电源](power/) |
 | [media](daily-next/media/) · [platform](daily-next/platform/) · [suspend](daily-next/suspend/) | D06 双摄和解码；D07 传感器、存储、平台服务；D08 真挂起 | [相机](camera/)、[传感器](sensors/)、[存储](storage/)、[虚拟化](virtualization/)、[通用平台](general/) |
 | **B · [reliability-next](reliability-next/) 保护与恢复** | 不换主线也要验证的失效路径 | 保留触发条件、故障注入、负例和恢复读回 |
-| [flash](reliability-next/flash/) · [charge-limit](reliability-next/charge-limit/) · [pstore](reliability-next/pstore/) | 首批：关断、服务恢复重放、initrd 页重叠 | [灯控](b18-flash-led/)、[电池](power/patches/)、[内核态草稿](general/drafts/)；取证通道仍归 [forensic](../forensic/) |
+| [flash](reliability-next/flash/) · [charge-limit](reliability-next/charge-limit/) · [pstore](reliability-next/pstore/) | 首批：关断、服务恢复重放、initrd 页重叠 | [灯控复核](upstream/reports/artifacts/vk216-p12-20261231/p2-f/README.md)、[电池](power/patches/)、[内核态草稿](general/drafts/)；取证通道仍归 [forensic](../forensic/) |
 | [gpu-thermal](reliability-next/gpu-thermal/) · [board-power](reliability-next/board-power/) | 按 speedbin 验证散热绑定；父电源和消费者 | [温控](thermal/)、[板级描述](dts/)、[互连](interconnect/) |
 | [watchdog](reliability-next/watchdog/) · [cpu-opp](reliability-next/cpu-opp/) | APSS 归属和 CPU 带宽回退分开验证 | [启动对照](dts/drafts/elden-wdt-scmi-b3-20261231/)、[SoC 系列](sm8750/) |
 | [iris-shutdown](reliability-next/iris-shutdown/) · [usb-recovery](reliability-next/usb-recovery/) | Iris 暖启退出；USB 停机、隔离失败和恢复 | [Iris 暖启](display/reports/iris-kexec-quiesce-20261227.md)、[USB 故障实验](usb/reports/) |
@@ -25,7 +25,7 @@
 
 **一件只存一处。** 例如 USB 日用插拔记录归 A，失败隔离对照归 B，替换 mux 的差异归 C。跨线直接链接同一原件，不按进度在三棵树间搬运补丁。获准填充后才在主题下按需建 `reports/`、`patches/`、`drafts/` 等，首件入库时移除该叶的 `.gitkeep`。
 
-### 后续迁移轮次（未派单）
+### 迁移顺序
 
 1. **盘点依赖。** 按文件列旧路径、唯一目标、读写方、内容摘要和回滚路径。区分固定文件名、相对目录层级、通配扫描和冻结清单；[重放脚本](build/scripts/probe-vk216-window.py#L12)按原路径与 SHA 取件，不能批量改名或重写历史 RUN。
 2. **先试一个主题。** 优先选无运行依赖的报告。移动与更新直接引用同一提交，验证附件、链接、复现脚本、工作区外调用；有未迁消费者就保留原件原位，不建副本或兼容软链。通过后 A/B/C 才按互不重叠的文件清单分批扩展。
@@ -42,7 +42,7 @@
 > 本文档沿用原 `patches/` README 口径；下文旧路径按上面对应新位置理解。
 >
 > **2026-12-26 主题内细分（跨子系统系列收拢）**：同一上游系列横跨多个子系统时，补丁/草稿统一收进 `kernel/<系列>/<子系统>/{patches,drafts}/`（保留原版本目录名，不做拍扁）：
-> `kernel/aw86927/`（haptics/power/dts）、`kernel/aw88461/`（audio/dts）、`kernel/b18-flash-led/`（camera/dts/thermal）、
+> `kernel/aw86927/`（haptics/power/dts）、`kernel/aw88461/`（audio/dts）、[B18 闪光灯](reliability-next/flash/README.md)（camera/dts/thermal，12-31 迁入）、
 > `kernel/camss/`（camera/dts）、`kernel/dwc3/`（usb/dts）、`kernel/hexagonrpc/`（sensors/dts）、
 > `kernel/nt36536/`（display/dts）、`kernel/m8-mdss/`（display/dts）、`kernel/sm8750/`（audio/dts/sensors/interconnect/power/general）。
 > 子系统目录保留 `reports/` `scripts/` `pitfalls/` `reference/` `archive/` 与 `patches/{kernel-history,local,replay-*,...}`；
