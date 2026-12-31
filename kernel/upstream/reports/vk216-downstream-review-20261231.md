@@ -60,7 +60,7 @@
 ## 四、尚缺独立投稿或完整覆盖的工作
 
 1. **P0 · 先拆通用修复。** [Q6APM 错误处理草稿](../../audio/drafts/r80-q6apm-check-20261211/README.md)仍能应用，但要按当前并发和生命周期实现复审；另拆背光上电、DSC 行宽和 DPU 失败清理。公共时钟改动须提供跨平台回归。媒体关联清理需独立验证镜头与闪光灯卸载顺序。
-2. **P0 · Iris 暖启动另列，不计入 26 枚。** [独立测试分支](../../display/reports/iris-kexec-quiesce-20261227.md)的三枚外部 IRQ 依赖加本地 `.shutdown`，冷到暖独立 10/10，旧生产核对照触发外部中止；连续多次暖启仍未解。只整理自己的增量，先核清依赖、署名与 DCO，不能把整组测试说成单枚验证。
+2. **P0 · Iris 暖启动另列，不计入 26 枚。** [独立测试分支](../../reliability-next/iris-shutdown/reports/iris-kexec-quiesce-20261227.md)的三枚外部 IRQ 依赖加本地 `.shutdown`，冷到暖独立 10/10，旧生产核对照触发外部中止；连续多次暖启仍未解。只整理自己的增量，先核清依赖、署名与 DCO，不能把整组测试说成单枚验证。
 3. **P1 · 板级 DTS 不必等所有驱动。** [上游板文件](https://github.com/torvalds/linux/blob/f69035c81d74357401522b7e4275fa6d7f482a85/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts)与本轮所查 qcom/for-next 均为 129 行、内容相同。[相机 PMIC 输入](../../dts/drafts/elden-dts-v10-delta-20261205/SENT.md)和 [Iris 使能](../../dts/drafts/elden-dts-v14-20261221/SENT.md)已投；供电、UFS 和回复在 [12 月 31 日排期](../versions/send-schedule.tsv)，截至 01:00 UTC [实发账](../versions/send-log.tsv)未见本次系列。接下来优先 GPU 与 Zap 固件、按键；GMU 沿用 SoC 默认。microSD 先排除高速写入损坏风险，ADSP/CDSP 先核固件命名和服务端口。温控表拆开硬件描述与本机调优，不整体提交。
 4. **P2 · 补齐相机驱动和板级用户。** GC08A8、S5KJNS、GT9764 本地驱动各增 900、827、254 行。[我方 10 月系列](https://patchwork.kernel.org/series/1194271/)能核到后两者的绑定，不是三颗完整驱动的投递证明。GT9764 先验证[他人扩展 DW9768 的方案](https://patchwork.kernel.org/series/1184017/)，不另造重复驱动。传感器按绑定、驱动、板级用户及采帧证据组织。
 

@@ -106,7 +106,7 @@ With sign-off checking enabled: **exit 1, missing Signed-off-by**.
 [Message style checker](../../../upstream/scripts/msg-style-check.py): GREEN,
 exit 0. Neither style check certifies authorship or safety.
 
-[Historical test report](../../reports/iris-kexec-quiesce-20261227.md):
+[Historical test report](../../../reliability-next/iris-shutdown/reports/iris-kexec-quiesce-20261227.md):
 **10/10 independent cold → one warm** runs on `32c031c10b69` (7.4-rc6,
 v4 trio + original 0004 + ITS test change). Open succeeded and the new kernel
 survived five seconds. The [negative trace](../../reports/artifacts/iris-kexec-quiesce-20261227/device-test/negative-dmesg-kdump-19700111T202158Z.txt#L894-L916)
