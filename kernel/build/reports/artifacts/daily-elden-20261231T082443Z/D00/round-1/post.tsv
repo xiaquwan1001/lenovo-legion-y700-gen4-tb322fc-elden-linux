@@ -1,0 +1,16 @@
+BOOT_ID	f7f2638e-3e91-414e-a3e5-674cec513e73
+UTS	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+BOOT_SHA	d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+GRUB_SHA	06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab
+SLOT	b
+FAILED	6322b0e2a9ea1015a68df893aeaffceb4f1e92aafa4e69db08cf4ac05e376c78
+ROOT	/dev/sda17
+SOC	100
+STATUS	Charging
+TEMP	295
+ONLINE	1
+JOBS	0
+apt	0
+apt-get	0
+dpkg	0
+rsync	0

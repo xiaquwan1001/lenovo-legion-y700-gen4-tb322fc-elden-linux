@@ -1,0 +1,66 @@
+#!/bin/bash
+# Host only. Bind just the two shipped helpers; fake the device with a private PTY.
+# Run from the repository root. No real DSP, systemd, dev-lease, udev or time delay.
+set -euo pipefail
+P=$PWD/distro/packaging/elden-userland
+start=$P/files/usr/local/sbin/elden-sensorspd-start
+ready=$P/extra/usr/local/sbin/elden-sensorspd-ready
+unit=$P/files/etc/systemd/system/elden-sensorspd.service
+cond=$P/extra/etc/systemd/system/elden-sensorspd.service.d/20-node-ready.conf
+printf '%s  %s\n' \
+    f453885d8f4e5141839bc5efa3e898c3337be422126ac5b068f928ddf38d8860 "$start" \
+    f954f54d7fcc8f63f974c59fad3571dd30cc03d7d33e610528f7fd56abc45618 "$ready" \
+    9d7e4f6480e3fbd250345b51a18d2f9fd6602e2687aaf5d6f2c5fd88e9e84490 "$unit" \
+    01601f8a1102d90bcb8e40826d052f18228a3e3443d3c62ea59fd10b21c41ab6 "$cond" | sha256sum --quiet -c -
+grep -Fxq RestartPreventExitStatus=4 "$unit"
+grep -Fxq ExecCondition=/usr/local/sbin/elden-sensorspd-ready "$cond"
+exec bwrap --unshare-all --clearenv --die-with-parent --setenv PATH /stub:/usr/bin --setenv LC_ALL C \
+    --ro-bind /usr/bin /usr/bin --ro-bind /usr/lib /usr/lib --ro-bind /usr/lib64 /usr/lib64 \
+    --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --dev /dev --tmpfs /tmp \
+    --ro-bind "$start" /start --ro-bind "$ready" /ready --chdir /tmp python3 -B - <<'PY'
+import os, subprocess
+from pathlib import Path
+assert __debug__
+node = Path('/dev/fastrpc-adsp')
+master, slave = os.openpty()
+for path, script in [('/stub/sleep', '''#!/bin/sh
+set -eu
+test "$1" = 1
+echo tick >>ticks
+if [ "$GRANT" = yes ]; then chmod 660 /dev/fastrpc-adsp; fi
+'''), ('/usr/local/bin/hexagonrpcd-patched', '''#!/usr/bin/python3
+import os, sys
+assert sys.argv[1:3] == ['-f', '/dev/fastrpc-adsp']
+with open('opens', 'a') as log: log.write('open'+chr(10))
+try: os.close(os.open(sys.argv[2], os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK))
+except PermissionError: sys.exit(4)
+''')]:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(script)
+    path.chmod(0o755)
+print('case condition ticks calls start'.replace(' ', '\t'))
+for name, mode, gate, grant, want in [
+    ('stock-ready', 0o660, False, False, ('-',0,1,0)),
+    ('stock-before-grant', 0, False, True, ('-',0,1,4)),
+    ('stock-readonly', 0o400, False, True, ('-',0,1,4)),
+    ('check-ready', 0o660, True, False, (0,0,1,0)),
+    ('check-before-grant', 0, True, True, (0,1,1,0)),
+    ('check-readonly', 0o400, True, True, (0,1,1,0)),
+    ('check-never-granted', 0, True, False, (255,90,0,'-')),
+    ('check-no-node', None, True, False, (1,90,0,'-')),
+]:
+    node.unlink(missing_ok=True)
+    if mode is not None:
+        os.fchmod(slave, mode)
+        node.symlink_to(os.ttyname(slave))
+    for f in ('ticks','opens'): Path(f).write_text('')
+    def run(path):
+        return subprocess.run(['sh',path], env=dict(os.environ, GRANT='yes' if grant else 'no'),
+                              capture_output=True, timeout=8).returncode
+    cond = run('/ready') if gate else '-'
+    start = run('/start') if cond in (0, '-') else '-'
+    got = (cond, len(Path('ticks').read_text().splitlines()), len(Path('opens').read_text().splitlines()), start)
+    assert got == want, (name,got,want)
+    print(name,*got,sep='\t')
+PY

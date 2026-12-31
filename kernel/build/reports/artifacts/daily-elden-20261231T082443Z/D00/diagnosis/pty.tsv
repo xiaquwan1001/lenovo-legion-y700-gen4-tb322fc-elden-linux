@@ -1,0 +1,9 @@
+case	condition	ticks	calls	start
+stock-ready	-	0	1	0
+stock-before-grant	-	0	1	4
+stock-readonly	-	0	1	4
+check-ready	0	0	1	0
+check-before-grant	0	1	1	0
+check-readonly	0	1	1	0
+check-never-granted	255	90	0	-
+check-no-node	1	90	0	-

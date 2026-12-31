@@ -1,0 +1,19 @@
+raw_pairs=28/28 test=0 restore=65 mode=production failed=0->1 unit=elden-sensorspd.service
+wake=On/0 grim_bytes=67628 quick=8/0/2 screenshot_bytes=67628
+pre DSI_PLL_failed=4 vblank_timeout=2 commit_-110=2
+[   22.316412] [    T176] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   22.316419] [    T176] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+[   22.380396] [    T176] [drm:dpu_encoder_phys_vid_wait_for_commit_done:549] [dpu error]vblank timeout: 400000
+[   22.380403] [    T176] [drm:dpu_kms_wait_for_commit_done:531] [dpu error]wait for commit done returned -110
+return DSI_PLL_failed=4 vblank_timeout=0 commit_-110=0
+recovery_identity=5/5 same_boot=f7f2638e-3e91-414e-a3e5-674cec513e73 slot=b unit=enabled dropins=0
+[   10.112881] elden-sensorspd-start[844]: Could not open FastRPC node (/dev/fastrpc-adsp): Permission denied
+[   10.113337] systemd[1]: elden-sensorspd.service: Main process exited, code=exited, status=4/NOPERMISSION
+node DEVNAME=/dev/fastrpc-adsp SUBSYSTEM=misc USEC_INITIALIZED=10102597 660:fastrpc:fastrpc
+stage uptime_s state exit_status restarts listeners failed system sensor_rw bt display
+inspect 165.61 failed 4 0 0 1 degraded rw powered On/0
+blank 169.97 failed 4 0 0 1 degraded rw powered Off/4
+pre-start 237.87 failed 4 0 0 1 degraded rw powered Off/4
+check-1 255.28 active 0 0 1 0 running rw powered Off/4
+check-2 287.34 active 0 0 1 0 running rw powered Off/4
+manual_starts=1 same_pid=1 new_denials=0 missing_files=10 free=1

@@ -1,0 +1,42 @@
+--- a/H09/window.sh
++++ b/H09/window.sh
+@@ -530,5 +530,7 @@
+     def test(self):
+         self.clean = True
++        if CARD == 'D00':
++            self.probe('wake')  # Only the production baseline starts deliberately blanked.
+         if self.phase == 'candidate' or CARD == 'D00':
+             self.regression('--quick')
+         if CARD == 'D01' and self.n == 3:
+--- a/D00/probe.sh
++++ b/D00/probe.sh
+@@ -15,7 +15,7 @@
+     local tmp
+     read -r tmp < "$state"
+     [[ $tmp =~ ^/tmp/daily-fn\.[a-zA-Z0-9]{10}$ ]] || return 1
+-    "$ctl" ssh "rm -f -- $tmp/read.sh $tmp/read.sh.dctl-new $tmp/runtime.sh $tmp/runtime.sh.dctl-new && rmdir $tmp && test ! -e $tmp"
++    "$ctl" ssh "rm -f -- $tmp/read.sh $tmp/read.sh.dctl-new $tmp/runtime.sh $tmp/runtime.sh.dctl-new $tmp/frame.sh $tmp/frame.sh.dctl-new && rmdir $tmp && test ! -e $tmp"
+     rm -- "$state"
+ }
+ case ${1:-} in
+@@ -29,6 +29,7 @@
+ ' >> "$E/cleanup.tsv"
+         fi
+         exit 0 ;;
++    wake) [[ $TASK == D00 && $PHASE == baseline && ! -e $state ]] ;;
+     run) [[ ! -e $state ]] ;;
+     *) exit 64 ;;
+ esac
+@@ -101,6 +102,12 @@
+ [[ $tmp =~ ^/tmp/daily-fn\.[a-zA-Z0-9]{10}$ ]]
+ printf '%s\n' "$tmp" > "$state"
+ trap cleanup EXIT
++if [[ $1 == wake ]]; then
++    "$ctl" put "$O/D00/frame.sh" "$tmp/frame.sh" --mode 600
++    S_TIMEOUT=30 "$ctl" ssh "sh $tmp/frame.sh $BOOT_ID wake" >"$E/pre-quick.txt"
++    grep -Eq '^after dpms=On bl_power=0 grim_rc=0 bytes=[0-9]+$' "$E/pre-quick.txt"
++    exit 0
++fi
+ if [[ $TASK == D00 ]]; then
+     "$ctl" put kernel/build/scripts/check-elden-daily-runtime.sh "$tmp/runtime.sh" --mode 600
+     "$ctl" ssh "sh $tmp/runtime.sh" > "$E/runtime.tsv"
