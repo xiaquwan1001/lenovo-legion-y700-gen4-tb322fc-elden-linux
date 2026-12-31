@@ -1,0 +1,85 @@
+Subject: [LOCAL DIAG] Bluetooth: hci_qca: distinguish WCN7861 short peripheral timeouts
+
+The first setup on elden failed after 489 ms, before HCI version
+readout. Distinguish the two 100 ms wake waits from the 100 ms
+TX poll for the baud change. Report host-side snapshots only on
+timeout, before qca_power_off() flushes the transport. Keep the
+original error, timeouts, and power sequencing for the control run.
+
+Against the daily H04 driver (vk217, Linux tree 304cfe78173c).
+Not for upstream or the accepted replay series.
+
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 0e04276b7..e1206fced 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -2092,6 +2092,20 @@ static void qca_peripheral_arm(struct qca_data *qca,
+ 	qca->peri_notify = notify;
+ }
+ 
++/* Snapshot the host side before power-off purges the queues. These counters
++ * track serdev traffic, not bytes confirmed on the wire.
++ */
++static void qca_peripheral_timeout(struct hci_uart *hu, const char *stage)
++{
++	struct qca_data *qca = hu->priv;
++
++	bt_dev_err(hu->hdev, "Peripheral timeout: %s empty=%d sending=%d partial=%d tx=%u rx=%u",
++		   stage, skb_queue_empty_lockless(&qca->txq),
++		   test_bit(HCI_UART_SENDING, &hu->tx_state),
++		   !!READ_ONCE(hu->tx_skb), READ_ONCE(hu->hdev->stat.byte_tx),
++		   READ_ONCE(hu->hdev->stat.byte_rx));
++}
++
+ static int qca_peripheral_request(struct hci_uart *hu, const u8 *cmd,
+ 				  size_t len, unsigned int speed, bool wait)
+ {
+@@ -2122,6 +2136,7 @@ static int qca_peripheral_request(struct hci_uart *hu, const u8 *cmd,
+ 				      !test_bit(HCI_UART_SENDING, &hu->tx_state) &&
+ 				      !READ_ONCE(hu->tx_skb), 200, 100000, false);
+ 		if (ret) {
++			qca_peripheral_timeout(hu, "baud-drain");
+ 			hci_uart_set_flow_control(hu, false);
+ 			return ret;
+ 		}
+@@ -2208,7 +2223,7 @@ static int qca_peripheral_download(struct hci_uart *hu, const char *name,
+ 	return ret;
+ }
+ 
+-static int qca_peripheral_wake(struct hci_uart *hu)
++static int qca_peripheral_wake(struct hci_uart *hu, const char *stage)
+ {
+ 	struct qca_data *qca = hu->priv;
+ 	int ret;
+@@ -2221,8 +2236,11 @@ static int qca_peripheral_wake(struct hci_uart *hu)
+ 	if (ret)
+ 		return ret;
+ 	hci_uart_tx_wakeup(hu);
+-	return wait_for_completion_timeout(&qca->peri_done,
+-					   msecs_to_jiffies(100)) ? 0 : -ETIMEDOUT;
++	if (wait_for_completion_timeout(&qca->peri_done, msecs_to_jiffies(100)))
++		return 0;
++
++	qca_peripheral_timeout(hu, stage);
++	return -ETIMEDOUT;
+ }
+ 
+ static int qca_peripheral_setup(struct hci_uart *hu)
+@@ -2238,7 +2256,7 @@ static int qca_peripheral_setup(struct hci_uart *hu)
+ 	int ret;
+ 
+ 	qca->peri_supported = false;
+-	ret = qca_peripheral_wake(hu);
++	ret = qca_peripheral_wake(hu, "wake-version");
+ 	if (ret)
+ 		return ret;
+ 	ret = qca_peripheral_request(hu, version, sizeof(version), 0, true);
+@@ -2269,7 +2287,7 @@ static int qca_peripheral_setup(struct hci_uart *hu)
+ 	if (!ret)
+ 		return -ETIMEDOUT;
+ patched:
+-	ret = qca_peripheral_wake(hu);
++	ret = qca_peripheral_wake(hu, "wake-tme");
+ 	if (ret)
+ 		return ret;
+ 	ret = qca_peripheral_request(hu, tme, sizeof(tme), 0, true);

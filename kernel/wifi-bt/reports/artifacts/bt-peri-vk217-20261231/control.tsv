@@ -1,0 +1,15 @@
+diag	input	rc	wake_calls	tag
+0	normal	0	2	-
+0	wake-version	-110	1	-
+0	baud-drain	-110	1	-
+0	wake-tme	-110	2	-
+0	version-reply	-110	1	-
+0	patch-ready	-110	1	-
+0	missing-fw	-2	1	-
+1	normal	0	2	-
+1	wake-version	-110	1	wake-version
+1	baud-drain	-110	1	baud-drain
+1	wake-tme	-110	2	wake-tme
+1	version-reply	-110	1	-
+1	patch-ready	-110	1	-
+1	missing-fw	-2	1	-

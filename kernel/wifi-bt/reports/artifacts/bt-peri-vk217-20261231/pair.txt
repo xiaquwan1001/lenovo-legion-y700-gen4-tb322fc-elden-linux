@@ -1,0 +1,49 @@
+daily-elden-20261231T033007Z / D01 / vk217
+round-1 038-dmesg.out f4f74dc803ebb38d80ba06f23153a4068a1ea6d94f508c8c7e994b6652af3219
+[    0.414664] [     T96] Bluetooth: hci0: setting up wcn7850 UART (wcn7861)
+[    0.901557] [     T96] Bluetooth: hci0: QCA Product ID   :0x00000021
+[    0.901637] [     T96] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+[    4.064804] [    T149] ath12k_wifi7_pci 0000:01:00.0: failed to start mhi: -110
+[    4.176221] [      T1] Run /init as init process
+[   19.069231] [   T7588] ath12k_wifi7_pci 0000:01:00.0: qmi FW_INIT_DONE received
+[   23.599110] [     T96] Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+[   23.935623] [     T96] Bluetooth: hci0: QCA setup on UART is completed
+[   23.987885] [    T691] ath12k-retry: phy0 up (try 2)
+[   24.811038] [     T96] Bluetooth: hci0: setting up wcn7850 UART (wcn7861)
+[   25.172113] [     T96] Bluetooth: hci0: QCA Product ID   :0x00000021
+[   25.172148] [     T96] Bluetooth: hci0: QCA Downloading qca/brhbtfw20.tlv
+[   47.921365] [     T96] Bluetooth: hci0: QCA Downloading qca/brhbtnv20.bin
+[   48.260142] [     T96] Bluetooth: hci0: QCA setup on UART is completed
+round-1 candidate/health.txt (BT only)
+bt	controller-powered
+runtime_rc	0
+unit=elden-vk217-bt.service
+ActiveState=active
+Result=success
+NRestarts=0
+ExecMainStatus=0
+bt-provision: missing public-address; no configured controller
+bt-provision: missing clear; manufacturer address matched; powered
+configuration_missing=none
+address_match=1
+2026-12-31T03:44:36+00:00	exit	0	restore	0	last-mode	production
+
+round-2 037-dmesg.out 9b0d35ee9e605239ab1acfc392e109a2043bbd80f6c993c8e3793f975e7350af
+[    0.390962] [     T95] Bluetooth: hci0: setting up wcn7850 UART (wcn7861)
+[    0.880251] [     T95] Bluetooth: hci0: Peripheral setup failed: -110
+[    4.067022] [    T160] ath12k_wifi7_pci 0000:01:00.0: failed to start mhi: -110
+[    4.177456] [      T1] Run /init as init process
+[   18.942162] [    T203] ath12k_wifi7_pci 0000:01:00.0: qmi FW_INIT_DONE received
+[   23.836301] [    T630] ath12k-retry: phy0 up (try 2)
+round-2 candidate/health.txt (BT only)
+bt	no-powered-controller
+runtime_rc	1
+unit=elden-vk217-bt.service
+ActiveState=failed
+Result=exit-code
+NRestarts=0
+ExecMainStatus=66
+configuration_missing=unknown-or-set
+address_match=0
+2026-12-31T03:49:03+00:00	error	72	041-candidate-health failed
+2026-12-31T03:50:50+00:00	exit	72	restore	0	last-mode	production
