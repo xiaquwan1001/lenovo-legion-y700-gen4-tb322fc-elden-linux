@@ -156,7 +156,7 @@
 - Kept: `kernel/sensors/patches/iio-sensor-proxy-20261128/{0001-*.patch, SENT-441.md}`、`...-v2/0002-*.patch` — 现有补丁不覆盖该路径。
 - Kept: `sensors-userspace/reports/iio-437-441-libssc-background-20261224.md`、`sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md`、`phosh/shell/phosh-2018/reports/phosh-2018-intent-device-test-20261224.md`。
 - Kept: 本轮设备读数：`dpkg-query -W iio-sensor-proxy libssc2`（3.9-1 / 0.4.4-2.1）、`sha256sum /usr/libexec/iio-sensor-proxy`（`dbe9ee03…69e6`）、`device-lock.sh --status`（BUSY，holder=hexagonrpc-pr31）。
-- Rejected/deprioritized: `device/archive/*` 的旧版本清单（与本题无关，版本以本轮实测为准）；`kernel/sensors/reports/iio-b34-*` 只作 libssc 自旋签名对照。
+- Rejected/deprioritized: `device/archive/*` 的旧版本清单（与本题无关，版本以本轮实测为准）；`kernel/daily-next/platform/reports/iio-b34-*` 只作 libssc 自旋签名对照。
 
 ---
 

@@ -21,7 +21,7 @@ Reasoning, evidence and what is deliberately *not* patched (libssc's
 `ssc_common_wait_sync_context()` has no timeout; its pure busy-wait is handled in
 `../libssc-20261221/`, the no-timeout part is left upstream because an early return would
 leave a stack `SyncContext` reachable from a still-pending async callback):
-`../../reports/iio-b34-fix-analysis-20261221.md`.
+`../../../daily-next/platform/reports/iio-b34-fix-analysis-20261221.md`.
 
 ## Build
 

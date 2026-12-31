@@ -6,7 +6,7 @@
 > Kozlowski 2026-12-22 对 v2 01/11 的真人评审（MID
 > `<20261222-gay-tarsier-of-effort-6d988b@quoll>`，seq 16445）；0001 已按评审
 > 恢复 `awinic,sync-flag: false`。已在基线 `f8943fa8851c` 上重跑本地门。
-> 分诊报告 = `kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md`（K1 节）。
+> 分诊报告 = `kernel/mainline-next/audio/reports/aw88461-v2-sashiko-triage-20261221.md`（K1 节）。
 > v2 实发原件保留在 `kernel/aw88461/audio/drafts/aw88461-v2-20261220/`，未动。
 
 ## 1. v3 相对 v2 改了什么（逐条对 3 封评审）
@@ -69,7 +69,7 @@
 
 ## 4. 指针
 
-- 分诊报告：`kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md`
+- 分诊报告：`kernel/mainline-next/audio/reports/aw88461-v2-sashiko-triage-20261221.md`
 - v2 实发记录：`kernel/aw88461/audio/drafts/aw88461-v2-20261220/SENT.md`
 - 计划件：本目录 `PLAN.md`
 - 频率读数：本目录 `logs/rate-checks-20261221.txt`

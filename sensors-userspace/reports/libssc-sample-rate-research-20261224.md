@@ -84,7 +84,7 @@
 |---|---|---|---|
 | 消费端节流/去抖/限频（例如对 D-Bus 上报加 deadband、限次） | 减少 D-Bus 属性变更、背光写入等 AP 侧唤醒/功耗 | **不改变** SSC 采样率与 QMI 上报流；每次 measurement 仍从 DSP 唤醒 AP/libssc 主循环 | 本地补丁记录：`kernel/sensors/archive/20261219-reports-old/iio-proxy-patches-20261128.md:25-41`（1507 样本/301 s，代理逐样本直通 1410/301 s）；SSC 驱动无 GLib timer，见 contract §2.2 |
 | 在 daemon 内忽略/丢弃上报 | 减少后续业务处理/事件 | 同上，丢弃发生在收到 QMI report 之后，**不减少唤醒次数与 DSP 输出率** | `drv-ssc-*.c` 直接连接 `measurement` 信号，libssc 无过滤层；源码事实 |
-| 缩短 claim 生命周期：息屏/锁屏/关闭时 Release | 释放后发 `DisableReport`，真正停 SSC report（以及停 IIO buffer/timer） | 仍有 Release→再 Claim 的首读数延迟；3.9-1 有 claim 竞态与 libssc 0.4.4 同步等待自旋/挂起风险，频繁 Claim/Release 高风险 | `drv-ssc-accel.c:102-130`、`libssc-sensor.c:120-139`；风险见 `kernel/sensors/reports/iio-b34-history-research-20261221.md:10,66-68` 与 contract §2.2/§4.2 |
+| 缩短 claim 生命周期：息屏/锁屏/关闭时 Release | 释放后发 `DisableReport`，真正停 SSC report（以及停 IIO buffer/timer） | 仍有 Release→再 Claim 的首读数延迟；3.9-1 有 claim 竞态与 libssc 0.4.4 同步等待自旋/挂起风险，频繁 Claim/Release 高风险 | `drv-ssc-accel.c:102-130`、`libssc-sensor.c:120-139`；风险见 `kernel/daily-next/platform/reports/iio-b34-history-research-20261221.md:10,66-68` 与 contract §2.2/§4.2 |
 | 多客户端合并 claim | 避免重复启用/叠加采样 | 多客户端本来就不叠加采样；仍有任一客户端持有就继续采样 | contract §2.1/§2.2 |
 
 ### 3.2 仅改 iio-sensor-proxy **不能**做的
@@ -125,7 +125,7 @@
    - `sensors-userspace/reports/iio-sensor-proxy-contract-20261224.md:95,107-108`
      （SSC 驱动 behavior；accel continuous 为主功耗来源；`sample-rate`/`stream-type` 固件决定、3.9 无旋钮）。
 5. **libssc 0.4.4 同步等待风险（主张缩短 claim 生命周期时必读）**：
-   - `kernel/sensors/reports/iio-b34-history-research-20261221.md:10,66-68`
+   - `kernel/daily-next/platform/reports/iio-b34-history-research-20261221.md:10,66-68`
      （`g_main_context_iteration(default, FALSE)` 无超时自旋，全部 `*_sync` 包装走它）。
 
 ---

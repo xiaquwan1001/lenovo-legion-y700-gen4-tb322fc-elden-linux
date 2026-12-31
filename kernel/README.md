@@ -35,6 +35,8 @@
 
 2026-12-31 布局迁移阶段收尾：从 `c24fd58d7a` 到 `0dd4d87bc7` 共迁移 27 篇一级报告到目标叶（另有 2 篇叶内新增报告、9 篇叶 README，B18 6 件备料与 pstore 5 件草稿/8 件证据随迁），14 个目标叶已有原件，12 个仍只有 `.gitkeep` 占位，剩余 60 篇一级报告（59 篇 c24 基线 + 基线后新增 vk218）保留原位冻结。第二、三、四批范围与冻结反例见[布局迁移第二批](upstream/reports/kernel-layout-wave2-20261231.md)、[第三批](upstream/reports/kernel-layout-wave3-20261231.md)、[第四批](upstream/reports/kernel-layout-wave4-20261231.md)，逐项数字核对、未迁边界、验证与回滚入口见[迁移阶段收尾盘点](upstream/reports/kernel-layout-closeout-20261231.md)。本审查分支把草稿、发信日志和 init 挂钩的发现候选扩展到深层与 `-next` 路径，逐路径差异、边界审核及未证实项见[消费者发现候选](upstream/reports/kernel-layout-consumers-20261231.md)、[边界复核](upstream/reports/kernel-layout-consumer-audit-20261231.md)；旧路径原件和历史台账不重写，切换仍待合入评审，并用[离线夹具](upstream/scripts/tests/test-kernel-layout.py)（9 项）保留正反例。
 
+活动文档旧路径字面量清理的逐文件分类与冻结边界见[旧路径清理报告](upstream/reports/kernel-layout-reference-cleanup-20261231.md)。
+
 ## 现行布局
 
 > **2026-12-21 分仓布局**：补丁按子系统分散在 `kernel/<子系统>/patches/`（`audio/` `display/` `dts/` `wifi-bt/`

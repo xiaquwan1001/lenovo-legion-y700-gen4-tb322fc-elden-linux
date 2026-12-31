@@ -13,7 +13,7 @@ sashiko 机器人于 03:12 / 03:14 / 03:16Z 回了 3 封评审（1 Medium + 2 Lo
 | `sashiko-outbox-280069@kernel.org` | 07/11 | Low | 延迟常量按数值命名不表用途；slack 是裸字面量 |
 
 只读分诊（逐条成立性 + 证据 + 处置）见
-`kernel/audio/reports/aw88461-v2-sashiko-triage-20261221.md`。
+`kernel/mainline-next/audio/reports/aw88461-v2-sashiko-triage-20261221.md`。
 本目录 = 整改后的完整重投件（v3，形态与排序同 v2：cover + 11，fixes 先行）。
 
 补充（2026-12-22）：Krzysztof Kozlowski 对 v2 01/11 回复（MID

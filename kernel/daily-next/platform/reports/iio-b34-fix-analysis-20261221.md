@@ -2,7 +2,7 @@
 
 > 边界：**未上设备部署**（未装包、未重启服务）、**未 commit/push**、**未改内核**；改动只在
 > `kernel/sensors/patches/` 与 `kernel/sensors/reports/`。
-> 输入：`kernel/sensors/reports/iio-b34-*.md`（6 份）、`device/out/iio-b34/` 采集包、
+> 输入：`kernel/daily-next/platform/reports/iio-b34-*.md`（6 份）、`device/out/iio-b34/` 采集包、
 > 现有 `iio-sensor-proxy-20261128/`（0001–0003 + `SENT-441.md`）、`/tmp/iio39src`、上游源码
 > `iio-sensor-proxy` tag 3.9（`0085ddf`）与 `libssc` tag v0.4.4（`0cf77b9`，设备 `libssc2 0.4.4-2.1` 的来源）。
 
@@ -199,7 +199,7 @@ tag v0.4.4 源码交叉编译 + 测试，不冒充可装包。
 
 ## 7. 文件指针
 
-- 报告：`kernel/sensors/reports/iio-b34-fix-analysis-20261221.md`（本文件）
+- 报告：`kernel/daily-next/platform/reports/iio-b34-fix-analysis-20261221.md`（本文件）
 - iio v2 补丁集：`kernel/sensors/patches/iio-sensor-proxy-20261128-v2/{README.md,build-arm64-deb.sh,0001-ssc-guard-null-error-message.patch,0002-main-claim-during-driver-open.patch,artifacts/}`
 - libssc 补丁集：`kernel/sensors/patches/libssc-20261221/{README.md,0001-…,0002-…,0003-…,artifacts/probe-uaf-sync.c,artifacts/probe-uaf-sync-output.txt}`
 - 历史补丁（未改）：`kernel/sensors/patches/iio-sensor-proxy-20261128/`

@@ -3,7 +3,7 @@
 > **2026-12-18 状态：duplicate / superseded — 不投、不发 v4。** v3 与维护者树 `camss-next` 的
 > `e7c03fedf123a`（`csid_set_power()` 统一 goto unwind + parent put，2026-11-27）重复，且
 > `e8afdb0b` 已把 `csid->id` 改成 `csid_index(csid)`；Bryan 12-18 在 apply 时撞车。已回信请 drop。
-> 详见 `SENT.md` 顶部与 `reports/camss-v3-duplicate-20261218.md`。
+> 详见 `SENT.md` 顶部与 `kernel/mainline-next/media/reports/camss-v3-duplicate-20261218.md`。
 
 状态（2026-12-15）：**备料改版为 1/1**；`v3-0002`（camss-video.c 的 stream walk/unwind）
 移到 `hold/` 暂缓 —— 与 Gjorgji Rosikopulos 的 streams API 系列改同一文件同两函数

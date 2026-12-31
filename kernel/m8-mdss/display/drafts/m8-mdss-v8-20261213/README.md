@@ -6,7 +6,7 @@
 > （"Only some? But you change it for everyone. You need to restrict such properties per
 > each variants."，USTC 14045/14046，Message-ID `<20261215-married-asp-of-artistry-bc5aed@quoll>`），
 > 就地更新本目录（目录未被实发；r93 已用同一先例；改名会让 SEND.conf/SERIES_NAME 与既有引用脱节）。
-> 权威口径：`reports/m8-krzysztof-r108-20261215.md`、`reports/artifacts/mdss-krzysztof/gates.txt`。
+> 权威口径：`kernel/mainline-next/display-input/reports/m8-krzysztof-r108-20261215.md`、`reports/artifacts/mdss-krzysztof/gates.txt`。
 > **零外发 v8、零 git commit（仓库内）、未碰设备、未改 TASKS/INDEX/versions/v7 冻结目录。**
 
 ## 1 1/3 的 r108 形态（回答 Krzysztof：per-variant 限制）

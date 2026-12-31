@@ -1,7 +1,7 @@
 # B34 续测：iio-sensor-proxy.service failed 态 + coredump 链路实测（2026-12-21 13:57）
 
 > 状态：**已上机验证（受控注入 SIGSEGV）**；自然 SEGV 根因仍未证实。
-> 关联：`kernel/sensors/reports/iio-b34-evidence-plan-20261221.md`、B34。
+> 关联：`kernel/daily-next/platform/reports/iio-b34-evidence-plan-20261221.md`、B34。
 
 ## 1. 结论（数字）
 

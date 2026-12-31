@@ -11,4 +11,4 @@
 | 0004 | 本仓 fork-local | 给 `qcom_iris_driver` 加 `.shutdown = iris_shutdown`（`cancel_delayed_work_sync` + `iris_core_deinit`），并记录 `iris_fw_unload()` 失败返回码 |
 
 上游系列页：https://patchew.org/linux/20261203-fix-disable-irq-safely-v4-0-2774a9e036b2@oss.qualcomm.com/
-方案来源：`forensic/reports/kexec-quiesce-plan-20261224.md`；报告：`kernel/display/reports/iris-kexec-quiesce-20261227.md`。
+方案来源：`forensic/reports/kexec-quiesce-plan-20261224.md`；报告：`kernel/reliability-next/iris-shutdown/reports/iris-kexec-quiesce-20261227.md`。

@@ -15,7 +15,7 @@
   采样/流类型逻辑与 `v0.4.4` 相同，关键处已用 `git show v0.4.4:...` 核对）。
 - 仓内已有证据：`kernel/sensors/archive/20261219-reports-old/sensors-orientation-als-20261128.md`（设备实机 ALS≈5 Hz / 0–496 lux）、
   `sensors-t52-deploy-20261128.md`（accel `continuous`、ALS `on-change`）、
-  `kernel/sensors/reports/iio-b34-history-research-20261221.md`（libssc 0.4.4 同步等待自旋/挂起、#441 背景）。
+  `kernel/daily-next/platform/reports/iio-b34-history-research-20261221.md`（libssc 0.4.4 同步等待自旋/挂起、#441 背景）。
 - **未证实项**：本轮未做功耗实测；未拿到设备 journal（`device-ctl ssh ... journalctl` 无返回行）故设备当前各传感器精确 Hz 未重新采样；
   下表源码行为均指 tag `3.9`，设备 3.9-1 二进制与其 API/行为一致（源码无 Debian 额外补丁证据，包 changelog 未列补丁）。
 
