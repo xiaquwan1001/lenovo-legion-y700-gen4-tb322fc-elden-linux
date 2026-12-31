@@ -6,9 +6,9 @@
 
 ## 1. 新夹具与固定版本
 
-- 提取/编译/运行脚本：[hs-mux-h2-dd-interface.py](../scripts/hs-mux-h2-dd-interface.py)
-- 宿主 C 夹具：[hs-mux-h2-dd-interface.c](../scripts/hs-mux-h2-dd-interface.c)
-- 原始输出（含 51 条 `CASE`、6 个 BLOB、校验和错误计数）：[interface.txt](artifacts/dwc3-v19-h2-dd-interface-20261229/interface.txt)
+- 提取/编译/运行脚本：[hs-mux-h2-dd-interface.py](../../../usb/scripts/hs-mux-h2-dd-interface.py)
+- 宿主 C 夹具：[hs-mux-h2-dd-interface.c](../../../usb/scripts/hs-mux-h2-dd-interface.c)
+- 原始输出（含 51 条 `CASE`、6 个 BLOB、校验和错误计数）：[interface.txt](../../../usb/reports/artifacts/dwc3-v19-h2-dd-interface-20261229/interface.txt)
 - 源码固定：`/tmp/dwc3-v19-sashiko` 的 S1 `d369dafbe5e4a262f19df396cfe648a32e539383`
 - 编译器：GCC 15.2.0-16ubuntu1、Clang 21.1.8；Python 3.14.4；两编译器输出 `cmp` 无差异
 - 提取自固定 commit 的 **38 个函数原文**（每段在生成目录中标有源文件与函数名；脚本只读 `git show`，未改树）：
@@ -78,4 +78,4 @@ for cc in cc clang; do
 done
 ```
 
-DD 复跑以[现行模型 58 例](dwc3-v19-h2-dd-model-20261230.md)为准。以下保留 12 月 29 日实际结果：新夹具 `cases=51`、`SUMMARY failures=0`；新夹具 GCC/Clang diff 为空；旧模型普通/`-O` 均 `SUMMARY passed=39 failed=0 total=39` 且与归档 `cases.txt` 无差异；S1 `core: 45/45 passed`、`retry/reverse: 10/10 passed`；旧 H2 两编译器见证 diff 为空。未修改 v19/S1，未上机，未外发。
+DD 复跑以[现行模型 58 例](../../../reliability-next/usb-recovery/reports/dwc3-v19-h2-dd-model-20261230.md)为准。以下保留 12 月 29 日实际结果：新夹具 `cases=51`、`SUMMARY failures=0`；新夹具 GCC/Clang diff 为空；旧模型普通/`-O` 均 `SUMMARY passed=39 failed=0 total=39` 且与归档 `cases.txt` 无差异；S1 `core: 45/45 passed`、`retry/reverse: 10/10 passed`；旧 H2 两编译器见证 diff 为空。未修改 v19/S1，未上机，未外发。
