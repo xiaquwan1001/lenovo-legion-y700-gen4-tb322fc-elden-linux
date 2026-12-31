@@ -68,11 +68,11 @@
 
 - **未整目录搬运**：除 §1 表中的两处例外（B18 6 件补丁/README、pstore 5 件草稿 + 8 件证据），其余 `kernel/<topic>/patches/`、`drafts/`、`scripts/`、`reports/artifacts/`、`reference/`、`versions/`、`pitfalls/` 与历史归档全部留在原路径；`-next` 只承载已登记的目标叶结构。
 - **共享锚点未动**：`kernel/build/`（构建脚本、配置、RUN 与签收）与 `kernel/upstream/`（发信工具、回执、冻结台账与共享报告）仍为共享锚点，不随主题迁移；`kernel/general/patches/current-tree`、本地缓存和源码软链不参加本轮迁移。
-- **迁移目的地不是新搜索路径**：下游脚本、草稿发现、发信日志发现和 init 挂钩在候选规则合入前仍按旧层级读取；占位叶未写入运行输入。
+- **迁移目的地不是新搜索路径**：本审查分支已带消费者发现候选（见 §4），但主分支尚未合入，旧工作流仍按旧层级读取；占位叶未写入运行输入。
 
 ## 4. 消费者候选边界与未证实项
 
-- **候选规则未切换默认**：草稿发现、发信日志发现、init 挂钩查找的候选分别在 `migrate/kernel-consumers-20261231`（`5908a1f125`）与审核分支 `migrate/kernel-consumers-audit-20261231`（修复 `6fe6acd168`，集成提交 `8256fed42a`），主线默认规则仍按旧层级。
+- **候选规则仅在本审查分支**：草稿发现、发信日志发现、init 挂钩查找的候选与边界修复已集成到审查分支（`8256fed42a`、`48e0d87bd4`）；主分支尚未合入，仍按旧层级读取，切换须另案评审。
 - **逐路径数量边界**：系列根 15→35；草稿系列 96→173（+77/-0）；发信日志 33→64（+31/-0），可解析事件 29→58（+29），新规则跳过 6 份（新增 2 份分别为无 `Result: 250` 的 tester 回复日志与 `Result: 250（…）` 全角注记日志）；init 实际仓 10 个挂钩新旧解析一致，7 命中/3 缺件（6 kernel + 1 device；缺件实现位于 hostnet/phosh 不在扫描范围）。
 - **M1 的深层根 19 与候选的 20 不矛盾**：M1 基线 c24 时 `kernel/*/*/drafts` 为 19 根；pstore 迁移新增 `kernel/reliability-next/pstore/drafts` 成为第 20 根，但该根下无 `.patch`/`BASELINE.tsv` 合格系列，故合格深层系列仍为 77（候选总系列 +77）。
 - **已知未证实项**（沿用消费者候选/边界复核报告）：未跑 `upstream-blob-drift.sh --check` 全量网络取件；未跑 `rate.py --backfill --write`；未重建 initramfs 或 `CHECK_INIT_DEEP=1`；未验证嵌套 `parts/series/logs/hold/deferred/superseded/patch/listener-resilience` 目录是否应在业务上排除；未验证跨系列硬链接发现顺序与仓外符号链接语义；`Result: 250（…）` 严格边界是否需识别注释后缀未定；未在真机/构建链路验证未来新增目录和迁移后的实际重放。
