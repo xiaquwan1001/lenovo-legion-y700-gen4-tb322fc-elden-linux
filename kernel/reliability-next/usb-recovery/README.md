@@ -1,0 +1,14 @@
+# USB 恢复（B）
+
+本叶保存 USB 停机、隔离失败、负例与恢复读回的原件；附件、脚本、补丁和硬件验收记录仍留在原路径，不复制。
+
+| 报告 | 内容 |
+|---|---|
+| [Held-C VBUS 反例](reports/dwc3-v19-h2-held-c-20261229.md) | 单口注入下 VBUS 撤销与通知合并的反例 |
+| [DD 模型（12-30）](reports/dwc3-v19-h2-dd-model-20261230.md) | 58 例 DD 轨迹检查，保留 S1 重叠拒绝 |
+| [普通断开对照](reports/dwc3-v19-h2-single-20261229.md) | 12 次单伙伴实机停机与重启 |
+| [Held-A 原型](reports/dwc3-v19-h2-held-a-20261229.md) | 宿主用例、ARM64/QEMU 准备，不含实机 held |
+
+[DD 接口夹具](../../mainline-next/usb/reports/dwc3-v19-h2-dd-interface-20261229.md) 与 [12-29 的 39 例旧模型](../../mainline-next/usb/reports/dwc3-v19-h2-dd-model-20261229.md) 归主线替换证据，留在 `mainline-next/usb`。Held-B 的 [60 轮实机对照](../../usb/reports/dwc3-v19-h2-held-b-20261229.md) 因未完成硬件任务与脚本仍引用，**原位保留**，未完成验收前不搬。
+
+任务板 `t-20261230-3c2850`（HW-01）和 `t-20261230-835364`、`t-20261230-c65589`（HW-02/05）按旧文件名记验收入口，未改运行任务；本 README 是旧路径到现件的唯一对应表。迁移只改 Markdown 链接，不改变这些报告中的未解结论、证据哈希或硬件验收状态。

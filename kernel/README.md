@@ -33,6 +33,8 @@
 
 [构建工具与版本账](build/)、[发信工具与回执](upstream/)、[树指针](general/patches/current-tree)、本地缓存和源码软链不参加本轮迁移。历史快照、引用源码和带哈希的验收原件不因分类变化重排。
 
+2026-12-31 第二批完成后，9 个目标叶已有原件，17 个仍只有占位。第二批范围、冻结反例与离线复核见[布局迁移第二批](upstream/reports/kernel-layout-wave2-20261231.md)；默认发现和 init 挂钩仍按旧层级查找，切换前用[离线消费者夹具](upstream/scripts/tests/test-kernel-layout.py)保留正反例。
+
 ## 现行布局
 
 > **2026-12-21 分仓布局**：补丁按子系统分散在 `kernel/<子系统>/patches/`（`audio/` `display/` `dts/` `wifi-bt/`
