@@ -1,0 +1,98 @@
+Booting Linux on physical CPU 0x0000000000 [0x410fd083]
+Linux version 7.4.0+ (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Fri Jan  1 03:07:06 CST 2027
+random: crng init done
+Machine model: linux,dummy-virt
+earlycon: pl11 MMIO:0x0000000009000000 (options '')
+printk: legacy bootconsole [pl11] enabled
+psci: probing for conduit method from DT.
+psci: PSCIv1.1 detected in firmware.
+psci: Using standard PSCI v0.2 function IDs
+psci: Trusted OS migration not required
+psci: SMC Calling Convention v1.0
+Zone ranges:
+  DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+  DMA32    empty
+  Normal   empty
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000040000000-0x00000000bfffffff]
+Initmem setup node 0 [mem 0x0000000040000000-0x00000000bfffffff]
+percpu: Embedded 16 pages/cpu s27616 r8192 d29728 u65536
+pcpu-alloc: s27616 r8192 d29728 u65536 alloc=16*4096
+pcpu-alloc: [0] 0 [0] 1 
+CPU features: detected: Spectre-v2
+CPU features: detected: Spectre-v4
+CPU features: detected: Spectre-BHB
+alternatives: applying boot alternatives
+Kernel command line: console=ttyAMA0,115200 earlycon=pl011,0x09000000 loglevel=8 panic=-1
+printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+software IO TLB: area num 2.
+software IO TLB: mapped [mem 0x00000000bd600000-0x00000000bd800000] (2MB)
+Built 1 zonelists, mobility grouping on.  Total pages: 524288
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+rcu: Hierarchical RCU implementation.
+rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=2.
+rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Root IRQ handler: gic_handle_irq
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+arch_timer: cp15 timer running at 62.50MHz (virt).
+clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+Console: colour dummy device 80x25
+Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 1000.
+smp: Bringing up secondary CPUs ...
+CPU1: Booted secondary processor 0x0000000001 [0x410fd083]
+smp: Brought up 1 node, 2 CPUs
+SMP: Total of 2 processors activated.
+CPU: All CPU(s) started at EL1
+CPU features: detected: 32-bit EL0 Support
+CPU features: detected: CRC32 instructions
+alternatives: applying system-wide alternatives
+Memory: 2043184K/2097152K available (4160K kernel code, 688K rwdata, 1544K rodata, 1408K init, 363K bss, 50696K reserved, 0K cma-reserved)
+posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+30672 pages in range for non-PLT usage
+522192 pages in range for PLT usage
+DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+ASID allocator initialised with 65536 entries
+Serial: AMBA PL011 UART driver
+9000000.pl011: ttyAMA0 MMIO:0x0000000009000000 (irq = 13, base_baud = 0) is a PL011 rev1
+printk: console [ttyAMA0] enabled
+printk: console [ttyAMA0] enabled
+printk: legacy bootconsole [pl11] disabled
+printk: legacy bootconsole [pl11] disabled
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: strict mode
+clocksource: Switched to clocksource arch_sys_counter
+workingset: timestamp_bits=62 (anon: 57) max_order=19 bucket_order=0 (anon: 0)
+clk: Disabling unused clocks
+PM: genpd: Disabling unused power domains
+Freeing unused kernel memory: 1408K
+Run /init as init process
+  with arguments:
+    /init
+  with environment:
+    HOME=/
+    TERM=linux
+test: marker=1 retained=-1
+test: loaded /reed_solomon.ko
+test: probing after unpack
+test: loaded /ramoops.ko
+test: done retained=-1
+printk: legacy console [ramoops-1] enabled
+pstore: Registered ramoops as persistent store backend
+ramoops: using 0x20000@0x50000000, ecc: 0
+reboot: Power down

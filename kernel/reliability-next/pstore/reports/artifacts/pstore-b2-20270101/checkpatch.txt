@@ -1,0 +1,5 @@
+checkpatch_rc=0
+
+total: 0 errors, 0 warnings, 10 lines checked
+
+The one-line delta has no obvious style problems.

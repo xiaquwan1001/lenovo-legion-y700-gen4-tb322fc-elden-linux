@@ -1,0 +1,38 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: Image
+[env] WARNING: build-slot 未取到槽位，按 -j4 直接编（未公示；建议先 build-slot avail）
+make: 进入目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  SYSMAP  System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make: 离开目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/System.map（pristine 上游树，无 B5 重构）
+Cacheable calls:   3161 / 5916 (53.43%)
+  Hits:            2099 / 3161 (66.40%)
+    Direct:        1101 / 2099 (52.45%)
+    Preprocessed:   998 / 2099 (47.55%)
+  Misses:          1062 / 3161 (33.60%)
+Uncacheable calls: 2755 / 5916 (46.57%)

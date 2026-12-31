@@ -1,0 +1,23 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: modules
+[env] WARNING: build-slot 未取到槽位，按 -j4 直接编（未公示；建议先 build-slot avail）
+make: 进入目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+  LDS     scripts/module.lds
+  CC [M]  fs/pstore/ram.o
+  CC [M]  fs/pstore/ram_core.o
+  LD [M]  fs/pstore/ramoops.o
+  CC [M]  lib/reed_solomon/reed_solomon.o
+  MODPOST Module.symvers
+  CC [M]  .module-common.o
+  AS [M]  fs/pstore/ramoops.mod.o
+  AS [M]  lib/reed_solomon/reed_solomon.mod.o
+  LD [M]  lib/reed_solomon/reed_solomon.ko
+  LD [M]  fs/pstore/ramoops.ko
+make: 离开目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/System.map（pristine 上游树，无 B5 重构）
+Cacheable calls:   2272 / 3737 (60.80%)
+  Hits:            1232 / 2272 (54.23%)
+    Direct:         269 / 1232 (21.83%)
+    Preprocessed:   963 / 1232 (78.17%)
+  Misses:          1040 / 2272 (45.77%)
+Uncacheable calls: 1465 / 3737 (39.20%)

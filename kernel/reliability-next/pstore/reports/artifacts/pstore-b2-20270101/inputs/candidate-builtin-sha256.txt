@@ -1,0 +1,2 @@
+bf4f4111f1abee7e6411859f9647bd28d5fe34731e9109a7f511eb98b5457ce8  /tmp/pstore-b2-20270101/candidate-builtin.Image
+168b9ad1c142bab298a3585e09f4c26d8b64cbb76af3d162bda229e7f3b73382  /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/.config

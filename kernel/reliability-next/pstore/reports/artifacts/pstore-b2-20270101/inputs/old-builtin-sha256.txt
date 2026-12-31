@@ -1,0 +1,2 @@
+049d9fb4f7a488573711d07bc4f0e9e31373b51e10cbc3724f02390e66a6c518  /tmp/pstore-b2-20270101/old-builtin.Image
+168b9ad1c142bab298a3585e09f4c26d8b64cbb76af3d162bda229e7f3b73382  /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/.config

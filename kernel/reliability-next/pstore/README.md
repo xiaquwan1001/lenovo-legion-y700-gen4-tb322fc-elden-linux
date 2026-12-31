@@ -1,6 +1,13 @@
 # pstore/ram：避免 ramoops 覆盖 initrd 页
 
-**v2 已投；v3 有 1 个未解反例。** 只有 bootconfig、没有 cpio 时，裁尾可使 `initrd_end == initrd_start`。旧草稿过早返回，早探测和清指针后的首次模块探测都可能注册重叠的 ramoops。[QEMU 对照](../../upstream/reports/artifacts/vk216-p0-review-20261231/README.md#L14-L25)只改首次判空为 `!start || end < start` 后能拒绝；这行改动不在原补丁中，真机表现未证实。
+**v2 已投；v3 有 1 个未解反例。** 只有 bootconfig、没有 cpio 时，裁尾可使 `initrd_end == initrd_start`。旧草稿过早返回，早探测和清指针后的首次模块探测都可能注册重叠的 ramoops。**B2 最小修订已独立落盘：** [候选与 QEMU 报告](reports/pstore-b2-20270101.md) 只把首次判空从 `end <= start` 改成 `end < start`；QEMU arm64 已证旧条件漏检、新条件早/晚 probe 均拒绝，**未上机、未部署、未外发**。历史 [QEMU 对照](../../upstream/reports/artifacts/vk216-p0-review-20261231/README.md#L14-L25) 仍单独保留，不与 B2 新样本混计。
+
+## B2 候选（2027-01-01）
+
+- [最小 delta 与 QEMU 报告](reports/pstore-b2-20270101.md)：相对 v3 仅把 `initrd_phys_range_locked()` 的首次 `end <= start` 改成 `end < start`。
+- [独立候选补丁](drafts/pstore-b2-20270101/0001-initramfs-preserve-pure-bootconfig-range.patch) 与 [原始串口/DTB/SHA 证据](reports/artifacts/pstore-b2-20270101/)；覆盖旧/新纯 bootconfig、cpio 尾部、`retain_initrd`、非重叠、无 initrd，以及早期和解包后首次模块 probe。
+- 可复跑入口：[`qemu-b2-matrix.py`](scripts/qemu-b2-matrix.py)；本轮实际使用相同配方生成 18 份串口日志。
+- 结论是 **QEMU 已证；未上机、未部署、未外发**。`DEBUG_VIRTUAL`/`PHYS_ADDR_MAX` 溢出和真实设备行为仍未证实。
 
 ## 草稿和证据
 
@@ -18,7 +25,7 @@
 
 ## 下一步验收与投递
 
-1. 在独立候选上只改首次判空，保留无起址拒绝。对照纯尾部、带 cpio、无 initrd、`retain_initrd`、非重叠、共页及溢出边界。分别核早探测与首次晚探测的拒绝或注册、解包及恢复读回；先过 QEMU，再单独安排真机。不要向已含 v3 的日用树重复叠加。
+1. B2 的离线候选和 QEMU 矩阵已完成；剩余边界是 `DEBUG_VIRTUAL`/`PHYS_ADDR_MAX` 溢出、不同 bootloader 传参、真机保留/bootconfig 尾部/晚 probe。真机验证需另行授权，不能把本报告当作已修复或硬件回归。
 2. [v2 发信记录](../../upstream/versions/send-log.tsv#L102)不授权新稿。两枚拆件缺本人 DCO；按[上游流程](../../upstream/README.md)复核署名来源、披露和[正文](../../upstream/scripts/msg-style-check.py)，经用户二次核对后才走[投递门](../../upstream/scripts/send-gate.sh)。
 
 [M2 迁移核对与回滚](reports/layout-m2-20261231.md)

@@ -1,0 +1,4 @@
+7072c1c3aa9485e4745f11b20a33ddd9dbf11def35fcf10bae2d1cb766db2b9e  /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/arch/arm64/boot/Image
+e4460451fd183a6b9d269df1851ffa2b652b2be7676c66cc7ae56bf73d5fad1c  /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/fs/pstore/ramoops.ko
+a9d887a12c022fbb264d0b99aff6581ae3cb5fb3a59b5d7ad0dea077614fdb62  /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/lib/reed_solomon/reed_solomon.ko
+e64134264700af43f759cb57eec4287aae01e7a487733e64f61ea4ce5a289b9a  /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/.config

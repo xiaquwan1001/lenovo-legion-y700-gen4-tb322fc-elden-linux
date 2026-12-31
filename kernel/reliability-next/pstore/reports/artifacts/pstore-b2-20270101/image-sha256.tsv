@@ -1,0 +1,6 @@
+label	sha256	size	source
+control-old-builtin	783f2a9046a8c19773f998d0624d450fa79cdec33b2b0478700030443630f343	8110088	QEMU old condition control, not stored in git
+candidate-builtin	bf4f4111f1abee7e6411859f9647bd28d5fe34731e9109a7f511eb98b5457ce8	8110088	QEMU candidate early built-in ramoops, not stored in git
+candidate-module	3aa78bd41eba5b9f5b9f4a6f6257bf86a487a8ff1ec27041b96c554f9ec1de21	8110088	QEMU candidate late module probe, not stored in git
+candidate-ramoops-module	e4460451fd183a6b9d269df1851ffa2b652b2be7676c66cc7ae56bf73d5fad1c	36680	embedded test input
+candidate-reed-solomon-module	a9d887a12c022fbb264d0b99aff6581ae3cb5fb3a59b5d7ad0dea077614fdb62	12704	embedded test input

@@ -1,0 +1,15 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: olddefconfig
+[env] WARNING: build-slot 未取到槽位，按 -j4 直接编（未公示；建议先 build-slot avail）
+make: 进入目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+#
+# No change to .config
+#
+make: 离开目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/System.map（pristine 上游树，无 B5 重构）
+Cacheable calls:   3027 / 5623 (53.83%)
+  Hits:            1967 / 3027 (64.98%)
+    Direct:         969 / 1967 (49.26%)
+    Preprocessed:   998 / 1967 (50.74%)
+  Misses:          1060 / 3027 (35.02%)
+Uncacheable calls: 2596 / 5623 (46.17%)

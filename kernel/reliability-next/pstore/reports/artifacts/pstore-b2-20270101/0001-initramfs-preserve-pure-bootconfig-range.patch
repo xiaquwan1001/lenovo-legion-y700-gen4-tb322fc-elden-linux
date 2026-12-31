@@ -1,0 +1,10 @@
+diff --git a/init/initramfs.c b/init/initramfs.c
+index 99f8523..375e314 100644
+--- a/init/initramfs.c
++++ b/init/initramfs.c
+@@ -601,4 +601,4 @@ static bool initrd_phys_range_locked(void)
+ 	start = READ_ONCE(initrd_start);
+ 	end = READ_ONCE(initrd_end);
+-	if (!start || end <= start)
++	if (!start || end < start)
+ 		return false;

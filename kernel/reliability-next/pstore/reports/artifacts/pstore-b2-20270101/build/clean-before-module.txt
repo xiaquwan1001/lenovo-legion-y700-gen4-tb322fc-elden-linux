@@ -1,0 +1,22 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: clean
+[env] WARNING: build-slot 未取到槽位，按 -j4 直接编（未公示；建议先 build-slot avail）
+make: 进入目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+  CLEAN   arch/arm64/boot
+  CLEAN   arch/arm64/kernel/pi
+  CLEAN   arch/arm64/kernel/vdso
+  CLEAN   arch/arm64/kernel
+  CLEAN   init
+  CLEAN   lib/crc
+  CLEAN   usr
+  CLEAN   drivers/gpu/drm/msm
+  CLEAN   drivers/tty/vt
+  CLEAN   .
+  CLEAN   modules.builtin modules.builtin.modinfo vmlinux.unstripped .vmlinux.export.c
+make: 离开目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+Cacheable calls:   1215 / 2073 (58.61%)
+  Hits:             180 / 1215 (14.81%)
+    Direct:         180 /  180 (100.0%)
+    Preprocessed:     0 /  180 ( 0.00%)
+  Misses:          1035 / 1215 (85.19%)
+Uncacheable calls:  858 / 2073 (41.39%)

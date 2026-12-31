@@ -1,0 +1,57 @@
+[build] CROSS_COMPILE=ccache aarch64-linux-gnu-
+[build] targets: Image
+[env] WARNING: build-slot 未取到槽位，按 -j4 直接编（未公示；建议先 build-slot avail）
+make: 进入目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+  CC      init/main.o
+  CC      arch/arm64/mm/init.o
+  CC      init/do_mounts.o
+  CC      arch/arm64/kernel/setup.o
+  AR      arch/arm64/mm/built-in.a
+  CC      init/do_mounts_initrd.o
+  CC      init/initramfs.o
+  AR      init/built-in.a
+  AR      arch/arm64/kernel/built-in.a
+  CC      kernel/sysctl.o
+  AR      arch/arm64/built-in.a
+  CC      kernel/umh.o
+  AR      kernel/built-in.a
+  CC      fs/pstore/ram.o
+  AR      fs/pstore/built-in.a
+  AR      fs/built-in.a
+  CC      drivers/base/firmware_loader/main.o
+  AR      drivers/base/firmware_loader/built-in.a
+  AR      drivers/base/built-in.a
+  CC      drivers/of/fdt.o
+  AR      drivers/of/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  CC      .vmlinux.export.o
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  SYSMAP  System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make: 离开目录“/home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101”
+[build] symbol guard OK: 上游等价 DSI 锚点（msm_dsi_host_init）+ gcc_sm8750 / rpmh present in /home/xuqianhui/y700-elden/kernel/cache/trees/active/pstore-b2-20270101/System.map（pristine 上游树，无 B5 重构）
+Cacheable calls:   2715 / 4836 (56.14%)
+  Hits:            1657 / 2715 (61.03%)
+    Direct:         670 / 1657 (40.43%)
+    Preprocessed:   987 / 1657 (59.57%)
+  Misses:          1058 / 2715 (38.97%)
+Uncacheable calls: 2121 / 4836 (43.86%)
