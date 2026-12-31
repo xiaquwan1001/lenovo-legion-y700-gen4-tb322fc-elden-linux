@@ -1,0 +1,4 @@
+[lock] acquired（1 pid=1853354）
+411782781119f20d2753f16a63f4f7022c63ec40896ee47133bf6df0b729eddf  /boot/Image
+0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d  /boot/elden.dtb
+06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab  /boot/grub/grub.cfg

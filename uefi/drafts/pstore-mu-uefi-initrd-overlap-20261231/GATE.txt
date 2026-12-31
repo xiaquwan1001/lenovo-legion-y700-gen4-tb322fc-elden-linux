@@ -1,0 +1,45 @@
+# upstream-gate preflight（未外发；外发前须用户二次核对 + send-gate）
+
+命令（2026-12-31 21:22 +08:00，cwd=repo root）：
+
+```
+~/.pi/agent/bin/upstream-gate check --channel github --kind issue \
+  --repo sunflower2333/mu_wide_platforms \
+  --draft uefi/drafts/pstore-mu-uefi-initrd-overlap-20261231/ISSUE-DRAFT.md \
+  --dedup-evidence uefi/drafts/pstore-mu-uefi-initrd-overlap-20261231/dedup.json \
+  --attach-decision "new: issue #12 is about vendor UFSDxe probe failure on the same device, unrelated to initrd allocation over ramoops" \
+  --placement "Mu UEFI BDS/UEFI memory allocation: firmware AllocatePages hands out initrd pages inside Linux DTB reserved-memory" \
+  --motivation "Prevents Mu UEFI + GRUB boot failure caused by ramoops console overwriting initrd" \
+  --env "Mu UEFI p71 sha256 9427e573... (mu_wide_platforms 6b6ac42a); TB322FC SM8750 active _b; ESP vendor_boot_b ELDENSP; GRUB 06c23a40; kernel 7.4.0-rc6" \
+  --repro "Set ramoops@c2000000 status=okay in /boot/elden.dtb, boot p71 via fastboot boot active _b, GRUB loads /boot/Image + 64MB initrd + DTB; dmesg shows ignoring zone overlaps initrd 0xc1c10000-0xc59aa5e0; unguarded kernel falls back to boot_b" \
+  --reviewed-by "Qianhui Xu"
+```
+
+读数：`== github/issue rc=0 (FAIL=0 WARN=8 SKIP=0) ==`，receipt
+`~/.pi/agent/state/upstream-gate/receipts/20261231T132236Z-github-issue.json`（TTL 4h）。
+查重：`dedup.json`（state=all / 全历史 / issue+PR / 分支；4 组同义词；命中 1 条
+open issue #12，已给 `new:` 决策）。
+
+```
+[PASS] U14 sunflower2333/mu_wide_platforms 不在拒绝名单
+[WARN] U1 落点组件名 'Mu UEFI BDS/UEFI memory allocation' 未出现在草稿正文（确认读者能看出放哪）
+[PASS] U2 动机已声明：Prevents Mu UEFI + GRUB boot failure caused by ramoops console overwriting initrd
+[WARN] U3 未给 --reuse（bugfix 可接受；若能指出复用点更好）
+[WARN] U4 查重命中 1 条，选择另起一线：new: issue #12 is about vendor UFSDxe probe failure on the same device, unrelated to init…（确认已说明为何不能贴入）
+[PASS] U5 非新功能，不要求先问
+[WARN] U6 缺 --channel-evidence（issue 通道未核）
+[WARN] U7 长度：49 行 > 软线 40（同仓 merged 常态很短）
+[WARN] U7 长度：2352 字符 > 软线 1600
+[PASS] U8 证据锚点：register/hex，real-device，command
+[PASS] U9 已含披露（Assisted-by 或仓允许的披露形态）
+[WARN] U10 正文无 Signed-off-by；非内核不默认要求，项目明确要求时用 --dco，勿代签
+[PASS] U11 单主题
+[WARN] U12 缺 --flood-evidence（issue 也建议核一下近期频率）
+[PASS] U13 该 kind 不需要回帖风格后端
+[PASS] U15 人工核对：Qianhui Xu
+[PASS] U16 环境已声明：Mu UEFI p71 sha256 9427e573... (mu_wide_platforms 6b6ac42a); TB322FC SM8750 active _b; ES…
+[PASS] U17 最小复现已声明：Set ramoops@c2000000 status=okay in /boot/elden.dtb, boot p71 via fastboot boot active _b…
+[PASS] U26 无因果归因措辞
+[PASS] U19 该仓未登记真人偏好（若已出现风格/命名/路线/调用/频率偏好，先登记 preferences.tsv）
+== github/issue rc=0 (FAIL=0 WARN=8 SKIP=0) ==
+```

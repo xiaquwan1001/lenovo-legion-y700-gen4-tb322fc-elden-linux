@@ -1,0 +1,21 @@
+[lock] acquired（1 pid=1818027）
+2026-12-31T13:02:39Z
+BOOTID
+4f515417-0dd4-45ff-aa4e-d5587c32cbed
+UNAME
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+CMDLINE
+BOOT_IMAGE=/boot/Image console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel printk.devkmsg=on panic=15 clk_ignore_unused pd_ignore_unused arm-smmu.disable_bypass=0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M silent_boot.mode=nonsilent elden_bootmenu=grub elden_grub_token=20261226
+INITRD_START
+INITRD_END
+od: /proc/device-tree/chosen/linux,initrd-start: 没有那个文件或目录
+RAMOOPS_STATUS
+od: /proc/device-tree/chosen/linux,initrd-end: 没有那个文件或目录
+ 64 69 73 61 62 6c 65 64 00
+DMESG_GREP
+[    0.000000] [      T0] efi: ACPI 2.0=0xd01fe018 SMBIOS=0xd4ac8000 SMBIOS 3.0=0xd4ac6000 MEMATTR=0xd006d018 INITRD=0xce64f718 RNG=0xd006ff18 MEMRESERVE=0xce64f598 
+[    0.068576] [     T76] Unpacking initramfs...
+[    0.608110] [     T76] Freeing initrd memory: 63080K
+[    7.987139] [      T1] Run /init as init process
+UPTIME
+ 21:02:39 up 0 min,  2 users,  load average: 0.93, 0.20, 0.06

@@ -1,0 +1,3 @@
+[lock] acquired（1 pid=1819750）
+da666d35cd6643cdd9da52c15474d89d721d5dc26fd2ccf1d51edd87df6903b5  /boot/Image
+1e3da6932a4c1ae7d0071fdc1f68964a46bfe22fcbb31f672a6c46affa31cd2c  /boot/elden.dtb

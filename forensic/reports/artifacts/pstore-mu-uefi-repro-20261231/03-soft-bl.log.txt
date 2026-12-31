@@ -1,0 +1,5 @@
+[lock] acquired（1 pid=1800565）
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（42s）
+[lock] acquired（1 pid=1801688）
+fastboot up（0s）

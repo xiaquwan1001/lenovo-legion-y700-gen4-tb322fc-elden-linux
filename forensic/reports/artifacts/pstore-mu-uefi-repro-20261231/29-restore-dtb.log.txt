@@ -1,0 +1,2 @@
+[lock] acquired（1 pid=1853231）
+put: /boot/elden.dtb sha=0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d size=153467

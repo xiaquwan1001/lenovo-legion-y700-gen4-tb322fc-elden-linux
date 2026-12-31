@@ -1,0 +1,35 @@
+{
+ "schema": "upstream-gate/dedup/1",
+ "generated_at": "2026-12-31T13:22:07Z",
+ "forge": "github",
+ "backend": "gh api search/issues (state=all, issues+pulls)",
+ "repo": "sunflower2333/mu_wide_platforms",
+ "keywords": [
+  "initrd",
+  "ramoops",
+  "reserved-memory",
+  "no-map"
+ ],
+ "state": "all",
+ "all_time": true,
+ "scope": [
+  "issues",
+  "pulls",
+  "branches"
+ ],
+ "hits": [
+  {
+   "number": 12,
+   "title": "SM8750 (Pakala) Lenovo Y700 Gen4: vendor UFSDxe fails UEFI_DEVICE_ERROR — which platform config is it missing?",
+   "state": "open",
+   "isPullRequest": false,
+   "updatedAt": "2026-11-13T08:25:48Z",
+   "_kw": [
+    "reserved-memory",
+    "no-map"
+   ]
+  }
+ ],
+ "branches_scanned": true,
+ "branch_hits": []
+}

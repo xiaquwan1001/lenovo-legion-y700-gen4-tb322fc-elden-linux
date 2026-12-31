@@ -1,0 +1,5 @@
+[lock] acquired（1 pid=1819388）
+411782781119f20d2753f16a63f4f7022c63ec40896ee47133bf6df0b729eddf  /boot/Image
+da666d35cd6643cdd9da52c15474d89d721d5dc26fd2ccf1d51edd87df6903b5  /boot/Image-vk213-guard
+0a4452acfc4e7546f6c1d82d52054a6a68ecee5f742c342af698a46ba2fff53d  /boot/elden.dtb
+R68LOG n=4

@@ -1,0 +1,2 @@
+[lock] acquired（1 pid=1800415）
+get: forensic/reports/artifacts/pstore-mu-uefi-repro-20261231/00-pre-grub.cfg sha=06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab size=1126

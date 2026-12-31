@@ -1,0 +1,2 @@
+[lock] acquired（1 pid=1818053）
+R68LOG n=4
