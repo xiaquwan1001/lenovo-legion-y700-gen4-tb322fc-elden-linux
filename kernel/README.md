@@ -33,7 +33,7 @@
 
 [构建工具与版本账](build/)、[发信工具与回执](upstream/)、[树指针](general/patches/current-tree)、本地缓存和源码软链不参加本轮迁移。历史快照、引用源码和带哈希的验收原件不因分类变化重排。
 
-2026-12-31 第三批完成后，13 个目标叶已有原件，13 个仍只有占位。第二、三批范围与冻结反例见[布局迁移第二批](upstream/reports/kernel-layout-wave2-20261231.md)、[第三批](upstream/reports/kernel-layout-wave3-20261231.md)。本审查分支把草稿、发信日志和 init 挂钩的发现候选扩展到深层与 `-next` 路径，逐路径差异及未证实项见[消费者发现候选](upstream/reports/kernel-layout-consumers-20261231.md)；旧路径原件和历史台账不重写，切换仍待合入评审，并用[离线夹具](upstream/scripts/tests/test-kernel-layout.py)保留正反例。
+2026-12-31 第四批完成后，14 个目标叶已有原件，12 个仍只有占位。第二、三、四批范围与冻结反例见[布局迁移第二批](upstream/reports/kernel-layout-wave2-20261231.md)、[第三批](upstream/reports/kernel-layout-wave3-20261231.md)、[第四批](upstream/reports/kernel-layout-wave4-20261231.md)。本审查分支把草稿、发信日志和 init 挂钩的发现候选扩展到深层与 `-next` 路径，逐路径差异及未证实项见[消费者发现候选](upstream/reports/kernel-layout-consumers-20261231.md)；旧路径原件和历史台账不重写，切换仍待合入评审，并用[离线夹具](upstream/scripts/tests/test-kernel-layout.py)保留正反例。
 
 ## 现行布局
 

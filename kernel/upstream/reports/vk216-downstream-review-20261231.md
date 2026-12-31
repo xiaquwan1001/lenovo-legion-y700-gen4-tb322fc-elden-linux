@@ -55,7 +55,7 @@
 | P1 · 双 USB-C | [v19](https://patchwork.kernel.org/series/1255816/)是独立 HS mux；[窗口日用移植](../../usb/patches/window-75-f69035c/0009-dual-role-ucsi.patch)仍改 DWC3、UCSI 和角色类。 | 对齐设备树与实现，复测两口主从、同角色换口、休眠拔插及[断开隔离](../../usb/reports/dwc3-v19-sashiko-20261229.md)。验证通过再逐项撤旧实现，另评 PTN3222 调参。 |
 | P1 · 触控、振动、显示 | [触控 v5](https://patchwork.kernel.org/series/1229165/)扩展 nvt-ts，本地另有 926 行 SPI 文件；[振动 v5](https://patchwork.kernel.org/series/1235111/)不等于本板 RAM 波形全部受支持；[MDSS v9](https://patchwork.kernel.org/series/1254033/)聚焦复位。 | 用投稿版分别验固件下载、多点触控、双马达与灭亮屏，再比较剩余差异。165 Hz、双 DSI 同步、DSC 行宽/延迟、C-PHY 时序和 IOMMU 挂接仍须单独处理。 |
 | P1 · 电池 | [已投 v3](../../power/drafts/battmgr-sdp-20261129-v17/SENT.md)针对错误的 POWER_NOW，不包含完整电流方向、容量及限流处理。[v4 备稿](../../power/drafts/battmgr-sdp-20261129-v17-rebase-20261224/README.md)仅重基；12 月 25 日已作最后一次催询。 | 复用[通用输入限流](https://github.com/torvalds/linux/commit/be5e7367bceb)，区分 SoC 与 OEM 固件行为。补跨设备证据，不因旧版冲突就重复催信。 |
-| P2 · 相机与视频 | Qualcomm 已有 [SM8750 CAMSS v8](https://patchwork.kernel.org/series/1229265/)，不同于本地直连 PHY 拓扑；[Iris DRC/seek](https://patchwork.kernel.org/series/1222157/)由 Neil Armstrong 推进。 | 优先复用并提供实测。分别验前后摄出帧、对焦、视频 seek 和分辨率切换，不以枚举成功代替。已[确认重复的 CSID 修复](../../camera/reports/camss-v3-duplicate-20261218.md)不再发。 |
+| P2 · 相机与视频 | Qualcomm 已有 [SM8750 CAMSS v8](https://patchwork.kernel.org/series/1229265/)，不同于本地直连 PHY 拓扑；[Iris DRC/seek](https://patchwork.kernel.org/series/1222157/)由 Neil Armstrong 推进。 | 优先复用并提供实测。分别验前后摄出帧、对焦、视频 seek 和分辨率切换，不以枚举成功代替。已[确认重复的 CSID 修复](../../mainline-next/media/reports/camss-v3-duplicate-20261218.md)不再发。 |
 
 ## 四、尚缺独立投稿或完整覆盖的工作
 
