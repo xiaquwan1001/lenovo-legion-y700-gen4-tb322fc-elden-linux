@@ -1,0 +1,133 @@
+2027-01-01T13:10:10.408+00:00 y700=TAB=lease; exclusive; fd9=bridge WRITE
+2027-01-01T13:10:11.506+00:00 who rc=0
+TB322FC/elden Linux _b UTS=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb; D00 match; adb unavailable
+2027-01-01T13:10:11.648+00:00 before rc=0
+Linux
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+lenovo,elden
+qcom,sm8750
+boot_sha256_16=e59172e4d695baaf
+uptime=15400.04
+DSI=/sys/class/drm/card0-DSI-1
+dpms=Off
+status=connected
+enabled=disabled
+BL=/sys/class/backlight/aw99706-backlight
+bl_power=4
+brightness=1024
+actual_brightness=1024
+max_brightness=4095
+2027-01-01T13:10:11.818+00:00 hardware rc=0
+render=/dev/dri/renderD128
+character special file e2:80 660
+/sys/devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/renderD128
+/sys/devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller
+/sys/bus/platform/drivers/msm_dpu
+/sys/module/msm
+DRIVER=msm_dpu
+OF_COMPATIBLE_0=qcom,sm8750-dpu
+MODALIAS=of:Ndisplay-controllerT(null)Cqcom,sm8750-dpu
+/sys/devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/card0/card0-DSI-1
+/sys/devices/platform/soc@0/8c0000.geniqup/888000.i2c/i2c-10/10-0076/backlight/aw99706-backlight
+modes: 1904x3040
+1904x3040
+1904x3040
+1904x3040
+1904x3040
+1904x3040
+1904x3040
+1904x3040
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="NVTCapacitiveTouchScreen"
+P: Phys=
+S: Sysfs=/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4
+H: Handlers=mouse0 event4
+B: PROP=2
+B: EV=b
+B: KEY=400 0 0 0 0 0
+B: ABS=661800001000003
+--
+class=/sys/class/input/event4 bus=001c
+/sys/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4/event4
+/sys/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0/input/input4
+/dev/input/event4 character special file d:44 660
+/sys/devices/platform/soc@0/ac0000.geniqup/a90000.spi/spi_master/spi0/spi0.0
+/sys/bus/spi/drivers/novatek-nvt36xxx-spi
+/sys/firmware/devicetree/base/soc@0/geniqup@ac0000/spi@a90000/touchscreen@0
+/sys/bus/spi
+novatek,nt36536-ts
+properties=2
+capabilities/ev=b
+capabilities/key=400 0 0 0 0 0
+capabilities/abs=661800001000003
+2027-01-01T13:10:13.013+00:00 tools rc=0
+exec eglinfo /usr/bin/eglinfo -> /usr/bin/eglinfo.aarch64-linux-gnu
+mesa-utils: /usr/bin/eglinfo
+mesa-utils ii  9.0.0-2+b3
+mesa-utils-bin:arm64: /usr/bin/eglinfo.aarch64-linux-gnu
+mesa-utils-bin:arm64 ii  9.0.0-2+b3
+exec vulkaninfo /usr/bin/vulkaninfo -> /usr/bin/vulkaninfo
+vulkan-tools: /usr/bin/vulkaninfo
+vulkan-tools ii  1.4.341.0+dfsg1-1
+exec wlr-randr /usr/bin/wlr-randr -> /usr/bin/wlr-randr
+wlr-randr: /usr/bin/wlr-randr
+wlr-randr ii  0.5.0-1
+exec evtest /usr/bin/evtest -> /usr/bin/evtest
+evtest: /usr/bin/evtest
+evtest ii  1:1.36-1+b1
+exec es2gears_wayland /usr/bin/es2gears_wayland -> /usr/bin/es2gears_wayland.aarch64-linux-gnu
+mesa-utils: /usr/bin/es2gears_wayland
+mesa-utils ii  9.0.0-2+b3
+mesa-utils-bin:arm64: /usr/bin/es2gears_wayland.aarch64-linux-gnu
+mesa-utils-bin:arm64 ii  9.0.0-2+b3
+not-in-PATH es2gears-wayland
+not-in-PATH glmark2-es2-wayland
+not-in-PATH glmark2-wayland
+not-in-PATH vkcube-wayland
+exec vkcube /usr/bin/vkcube -> /usr/bin/vkcube
+vulkan-tools: /usr/bin/vkcube
+vulkan-tools ii  1.4.341.0+dfsg1-1
+exec vkcubepp /usr/bin/vkcubepp -> /usr/bin/vkcubepp
+vulkan-tools: /usr/bin/vkcubepp
+vulkan-tools ii  1.4.341.0+dfsg1-1
+not-in-PATH vkmark
+exec weston-simple-egl /usr/bin/weston-simple-egl -> /usr/bin/weston-simple-egl
+weston: /usr/bin/weston-simple-egl
+weston ii  16.0.2-1
+exec weston-simple-dmabuf-egl /usr/bin/weston-simple-dmabuf-egl -> /usr/bin/weston-simple-dmabuf-egl
+weston: /usr/bin/weston-simple-dmabuf-egl
+weston ii  16.0.2-1
+not-in-PATH es2tri_wayland
+exec eglgears_wayland /usr/bin/eglgears_wayland -> /usr/bin/eglgears_wayland.aarch64-linux-gnu
+mesa-utils: /usr/bin/eglgears_wayland
+mesa-utils ii  9.0.0-2+b3
+mesa-utils-bin:arm64: /usr/bin/eglgears_wayland.aarch64-linux-gnu
+mesa-utils-bin:arm64 ii  9.0.0-2+b3
+pkg evtest ii  1:1.36-1+b1
+pkg libegl-mesa0:arm64 ii  26.3.2-2
+pkg libgl1-mesa-dri:arm64 ii  26.3.2-2
+pkg libvulkan1:arm64 ii  1.4.363.0-1
+pkg mesa-utils ii  9.0.0-2+b3
+pkg mesa-utils-bin:arm64 ii  9.0.0-2+b3
+pkg mesa-vulkan-drivers:arm64 ii  26.3.2-2
+pkg vulkan-tools ii  1.4.341.0+dfsg1-1
+pkg weston ii  16.0.2-1
+pkg wlr-randr ii  0.5.0-1
+2027-01-01T13:10:13.180+00:00 after rc=0
+Linux
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+lenovo,elden
+qcom,sm8750
+boot_sha256_16=e59172e4d695baaf
+uptime=15401.58
+DSI=/sys/class/drm/card0-DSI-1
+dpms=Off
+status=connected
+enabled=disabled
+BL=/sys/class/backlight/aw99706-backlight
+bl_power=4
+brightness=1024
+actual_brightness=1024
+max_brightness=4095
+2027-01-01T13:10:13.180+00:00 same boot, identity and screen
+dev-lease run rc=0; status -s y700 --json (summary) 2027-01-01T21:10:13+08:00 leased 0 free 1 queue 0
