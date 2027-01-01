@@ -187,6 +187,24 @@ def mutations(root):
     print(f'consumer mutations rejected as expected: {len(cases)}/{len(cases)}')
 
 
+def collector(case, *, guarded=False):
+    """Remap only device inputs. Keep the inherited lock fd real in bwrap."""
+    source = F['remap']((HERE / 'd02-render-capture.sh').read_text())
+    # Simulate disappearance on wait. No lookup in host /proc.
+    source = source.replace('wait "$watch"; status=$?', '''wait "$watch"; status=$?
+    if [ "$CASE" != leftover ] && [ -n "${pid:-}" ] && [ -d "proc/$pid" ]; then
+        mv "proc/$pid" "gone-$pid"
+    fi''')
+    source = source.replace(' /dev/dri/renderD*', ' ./dev/dri/renderD*').replace(
+        '[ "$2" = "/dev/dri/', '[ "$2" = "./dev/dri/').replace('[ -c "$2" ]', '[ -f "$2" ]')
+    if case == 'deadline':
+        source = source.replace('ui 90 stdbuf', 'ui 1 stdbuf')
+    if guarded:
+        source = source.replace('./proc/self/fd/8', '/proc/self/fd/8')
+        return STUBS[STUBS.index('cd()'):] + source
+    return STUBS + source
+
+
 def run(case, expected, loads):
     with F['sandbox'](case, ('mkdir', 'rm', 'mv', 'sh', 'flock', 'touch', 'tr')) as (root, env):
         (root / 'bin/timeout').symlink_to(GNU)
@@ -197,17 +215,7 @@ def run(case, expected, loads):
         node.parent.mkdir(parents=True)
         node.touch()
         (root / F['PROBE'].name).write_text(F['STUBS'] + F['remap'](F['PROBE'].read_text()))
-        source = F['remap']((HERE / 'd02-render-capture.sh').read_text())
-        # Simulate disappearance on wait. No lookup in host /proc.
-        source = source.replace('wait "$watch"; status=$?', '''wait "$watch"; status=$?
-    if [ "$CASE" != leftover ] && [ -n "${pid:-}" ] && [ -d "proc/$pid" ]; then
-        mv "proc/$pid" "gone-$pid"
-    fi''')
-        source = source.replace(' /dev/dri/renderD*', ' ./dev/dri/renderD*').replace(
-            '[ "$2" = "/dev/dri/', '[ "$2" = "./dev/dri/').replace('[ -c "$2" ]', '[ -f "$2" ]')
-        if case == 'deadline':
-            source = source.replace('ui 90 stdbuf', 'ui 1 stdbuf')
-        (root / 'capture.sh').write_text(STUBS + source)
+        (root / 'capture.sh').write_text(collector(case))
         bundle = root / 'render'
         if case == 'reused':
             bundle.mkdir()
@@ -219,6 +227,7 @@ def run(case, expected, loads):
         check(result.returncode == expected and len(started) == loads and not result.stdout,
               case, result.returncode, argv, result.stderr, (bundle / 'run.log').read_text() if bundle.exists() else '')
         check(not (root / 'calls').exists(), case, 'session probe changed DPMS')
+        check((root / 'render.active').exists() == (case in ('leftover', 'deadline')), case, 'load marker')
         if loads < 2:
             check('child.vk' not in started, case, started)
         if case == 'reused':
@@ -245,7 +254,39 @@ def run(case, expected, loads):
         print(f'{case}: capture={result.returncode}, loads={loads}')
 
 
+def packet_boundaries():
+    """No prefix may silently count as a complete transfer, even at a frame boundary."""
+    import hashlib
+    consumer = runpy.run_path(str(CONSUMER))
+    frames = consumer['frames']
+    header = b'D02R1 /tmp/d02-dpms.1234567890 7.mock 11111111-2222-4333-8444-555555555555 card1-DSI-1 panel renderD129 0'
+    names = sorted(consumer['MEMBERS'])
+    body = b'\0END 0\nF run.log 1\n'
+    sha = hashlib.sha256(body).hexdigest()
+    data = header + b'\n' + b''.join(f'F {name} {len(body)} {sha}\n'.encode() + body for name in names) + b'END 23\n'
+    check(frames(data, header, False) == dict.fromkeys(names, body), 'frame body')
+
+    def reject(packet):
+        check(packet != data, 'ineffective variant')
+        try:
+            frames(packet, header, False)
+        except ValueError:
+            return
+        raise AssertionError(('accepted packet', len(packet)))
+
+    for i in range(len(data)):
+        reject(data[:i])
+    variants = [data + b'\0', data + data, data.replace(b'F after.log', b'F ../target'),
+                data.replace(b'F after.log', b'F /tmp/test'), data.replace(b'F after.log', b'F before.raw'),
+                data.replace(b'END 23', b'END 22'), data.replace(b'F after.log 19 ', b'F after.log 16777217 '),
+                data.replace(b'D02R1', b'D02R2')]
+    for packet in variants:
+        reject(packet)
+    print(f'packet rejected as expected: {len(data)} prefixes, {len(variants)} variants')
+
+
 if __name__ == '__main__':
+    packet_boundaries()
     cases = [('normal', 0, 2), ('reused', 65, 0), ('slot-rc', 65, 0), ('two-connected', 65, 0),
              ('two-lights', 65, 0), ('check-off', 65, 0), ('no-owner', 3, 0), ('active-on', 65, 0),
              ('pre-rc', 7, 0), ('eglinfo-rc', 2, 0), ('sw-egl', 65, 0), ('sw-vk', 65, 0),

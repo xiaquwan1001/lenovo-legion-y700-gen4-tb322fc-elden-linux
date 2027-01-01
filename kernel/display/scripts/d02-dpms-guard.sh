@@ -1,5 +1,5 @@
 #!/bin/sh
-# D02 device side. All three invocations use one fresh private directory.
+# D02 device side. All invocations use one fresh private directory.
 # Keep the lock across children: a disconnected SSH client isn't a completion.
 set -eu
 umask 077
@@ -37,14 +37,80 @@ panel() {
 	power=$(cat "$bl/bl_power") || return 65
 }
 
+render_node() {
+	set -- /dev/dri/renderD*
+	[ "$#" = 1 ] && [ -c "$1" ] || return 65
+	gpu=${1##*/}
+}
+
+# A bounded regular-file stream, not a general archive. Only a failed
+# capture can include unfinished snapshots or omit members. The host also
+# validates each frame against an independent list before writing anything.
+member() {
+	case $1 in
+		render/run.log|render/session.log|render/panel.log|render/eglinfo.log|render/vkinfo.log|\
+		render/egl.log|render/vk.log|render/before.log|render/after.log|\
+		render/egl-[0-6].fdinfo|render/vk-[0-6].fdinfo) ;;
+		render/before.raw|render/after.raw|render/before.part|render/after.part) [ "$2" != 0 ] ;;
+		*) return 1 ;;
+	esac
+}
+pack() {
+	[ -d render ] && [ ! -L render ] || return 1
+	printf '%s\n' "$header" || return 1
+	count=0 total=0
+	for file in render/* render/.[!.]* render/..?*; do
+		[ -e "$file" ] || [ -L "$file" ] || continue
+		member "$file" "$rc" && [ -f "$file" ] && [ ! -L "$file" ] &&
+			[ "$(stat -c %h "$file")" = 1 ] || return 1
+		size=$(stat -c %s "$file") || return 1
+		[ "$size" -le 16777216 ] && [ $((total+size)) -le 33554432 ] || return 1
+		total=$((total+size)) count=$((count+1))
+		sum=$(sha256sum "$file") || return 1
+		printf 'F %s %s %s\n' "${file#render/}" "$size" "${sum%% *}" && cat "$file" || return 1
+	done
+	[ "$rc" != 0 ] || [ "$count" = 23 ] || return 1
+	printf 'END %s\n' "$count"
+}
+receipt() {
+	pack >render.pack.part && mv render.pack.part render.pack || return 74
+	size=$(stat -c %s render.pack) && sum=$(sha256sum render.pack) || return 74
+	identity "$1" "$2" || return 65
+	printf '%s %s %s\n' "$header" "$size" "${sum%% *}" || return 74
+}
+
 case $1 in
 inventory)
-	[ "$#" = 3 ] && [ ! -e dpms ] || exit 65
+	[ "$#" = 3 ] && [ ! -e dpms ] && [ ! -e render ] || exit 65
 	panel
-	printf '%s %s %s %s\n' "${dsi##*/}" "${bl##*/}" "$dpms" "$power"
+	render_node
+	printf '%s %s %s %s %s\n' "${dsi##*/}" "${bl##*/}" "$dpms" "$power" "$gpu"
+	;;
+render)
+	[ "$#" = 6 ] && [ ! -e render ] && [ ! -L render ] && [ ! -e dpms ] && [ ! -e render.done ] || exit 65
+	panel
+	render_node
+	[ "${dsi##*/}" = "$4" ] && [ "${bl##*/}" = "$5" ] && [ "$gpu" = "$6" ] && [ "$dpms/$power" = On/0 ] || exit 65
+	rc=0 post=0
+	sh ./d02-render-capture.sh --capture "$2" "$3" "$4" "$5" "$6" || rc=$?
+	if identity "$2" "$3"; then
+		# Distinct from the transport status. No completion marker after
+		# death of the guard or an unconfirmed workload shutdown.
+		if [ ! -e render.active ] && [ "$rc" -lt 124 ]; then
+			printf '%s\n' "$rc" >render.done || post=74
+		fi
+		header="D02R1 $here $2 $3 $4 $5 $6 $rc"
+		receipt "$2" "$3" || post=$?
+	else
+		post=65
+	fi
+	[ "$rc" = 0 ] || exit "$rc"
+	exit "$post"
 	;;
 capture)
-	[ "$#" = 5 ] && [ ! -e dpms ] && [ ! -L dpms ] || exit 65
+	[ "$#" = 6 ] && [ ! -e dpms ] && [ ! -L dpms ] && [ "$(cat render.done)" = 0 ] || exit 65
+	render_node
+	[ "$gpu" = "$6" ] || exit 65
 	panel
 	[ "${dsi##*/}" = "$4" ] && [ "${bl##*/}" = "$5" ] && [ "$dpms/$power" = On/0 ] || exit 65
 	rc=0
@@ -66,18 +132,33 @@ restore)
 	# May also run after only a partial upload. Do not signal a PID, repeat a
 	# request or remove an active producer. Reject unexplained leftovers.
 	result=0
-	if [ -d dpms ]; then
-		[ ! -L dpms ] && [ "$#" = 5 ] || exit 65
+	if [ "$#" != 3 ]; then
+		[ "$#" = 6 ] || { [ "$#" = 7 ] && [ "$7" = dpms ]; } || exit 65
+		[ -f render.done ] && [ ! -e render.active ] && [ ! -L render ] || exit 65
 		panel
-		printf 'restore=%s %s %s %s\n' "${dsi##*/}" "${bl##*/}" "$dpms" "$power"
-		[ "${dsi##*/}" = "$4" ] && [ "${bl##*/}" = "$5" ] && [ "$dpms/$power" = Off/4 ] || result=65
-		rm -f dpms/probe.rc dpms/probe.log
-		for suffix in raw part log; do rm -f "dpms/before.$suffix" "dpms/after.$suffix"; done
-		rmdir dpms
-	elif [ "$#" = 5 ]; then
-		result=65 # started without a verifiable capture directory
+		render_node
+		[ "${dsi##*/}" = "$4" ] && [ "${bl##*/}" = "$5" ] && [ "$gpu" = "$6" ] || exit 65
+		printf 'restore=%s %s %s %s %s\n' "$4" "$5" "$dpms" "$power" "$gpu"
+		if [ "$#" = 7 ]; then
+			[ -d dpms ] && [ ! -L dpms ] || exit 65
+			[ "$dpms/$power" = Off/4 ] || result=65
+			rm -f dpms/probe.rc dpms/probe.log
+			for suffix in raw part log; do rm -f "dpms/before.$suffix" "dpms/after.$suffix"; done
+			rmdir dpms
+		else
+			[ "$dpms/$power" = On/0 ] && [ ! -e dpms ] || exit 65
+		fi
+		if [ -d render ]; then
+			for file in render/*; do
+				[ -e "$file" ] || [ -L "$file" ] || continue
+				member "$file" 1 || exit 65
+				rm -f "$file"
+			done
+			rmdir render
+		fi
+		rm -f render.pack render.pack.part render.done
 	fi
-	for file in g1-22-dpms-test.sh d02-dpms-capture.sh d02-dpms-guard.sh; do
+	for file in g1-22-dpms-test.sh d02-render-capture.sh d02-dpms-capture.sh d02-dpms-guard.sh; do
 		rm -f "$file" "$file.dctl-new"
 	done
 	cd /tmp

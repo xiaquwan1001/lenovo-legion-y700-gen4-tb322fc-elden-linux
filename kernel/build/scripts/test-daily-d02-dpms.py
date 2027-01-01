@@ -10,10 +10,11 @@ import secrets
 
 HERE = Path('/in/dpms')
 FILES = ('d02-dpms-window.sh', 'd02-dpms-guard.sh', 'g1-22-dpms-test.sh',
-         'd02-dpms-capture.sh', 'd02-dpms.py')
-PRE = ('no-consumer', 'short-dpms')
+         'd02-dpms-capture.sh', 'd02-render-capture.sh', 'd02-dpms.py', 'd02-render.py')
+render = runpy.run_path(str(HERE / 'test-daily-d02-render.py'))
+PRE = ('no-consumer', 'short-dpms', 'no-render')
 # case, H09 exit, simulated RAM entries, ordinary returns
-CASES = [(key, 65, 0, 0) for key in PRE] + [
+CASES = [(key, 65, 0, 0) for key in PRE[:2]] + [
     ('dpms-drift', 65, 1, 1), ('dpms-short', 124, 1, 1), ('dpms-put', 11, 1, 1),
     ('dpms-panel', 65, 1, 1), ('dpms-boot', 65, 1, 0), ('dpms-rc', 17, 1, 1),
     ('dpms-pll', 1, 1, 1), ('dpms-copy', 74, 1, 1), ('dpms-timeout', 124, 1, 0),
@@ -21,6 +22,11 @@ CASES = [(key, 65, 0, 0) for key in PRE] + [
     ('dpms-busy', 75, 1, 0), ('dpms-readback', 65, 1, 0), ('dpms-both', 17, 1, 0),
     ('dpms-consumer', 65, 1, 1),
 ]
+
+
+def cases(suite):
+    extra = [('no-render', 65, 0, 0), *render['CASES']]
+    return ([] if suite == 'render' else CASES) + ([] if suite == 'dpms' else extra)
 
 
 def install(directory):
@@ -39,15 +45,22 @@ def device(case, argv, state, reply, uts, boot):
     tmp = Path(state['dpms'])
     if argv[0] == 'put':
         src = Path(argv[1])
-        assert src.name in FILES[1:4] and argv[2:] == [str(tmp / src.name), '--mode', '600']
+        assert src.name in FILES[1:5] and argv[2:] == [str(tmp / src.name), '--mode', '600']
         assert src.read_bytes() == (HERE / src.name).read_bytes()
-        if case == 'dpms-put':
+        if case == 'dpms-put' or case == 'render-put' and src.name == FILES[4]:
             shutil.copyfile(src, argv[2] + '.dctl-new')
             reply(code=11)
         shutil.copyfile(src, argv[2])
         reply()
     if argv[0] == 'get':
         src, dst = map(Path, argv[1:])
+        if src == tmp / 'render.pack':
+            assert dst == Path(os.environ['W']) / 'render.pack.download' and not dst.exists()
+            if case == 'render-consumer':
+                (Path(os.environ['O']) / 'D02/d02-render.py').write_text('raise SystemExit(0)')
+            data = src.read_bytes()
+            dst.write_bytes(data[:-1] if case in ('render-get', 'render-truncated') else data)
+            reply(code=12 if case == 'render-get' else 0)
         assert src.parent == tmp / 'dpms' and dst == Path(os.environ['W']) / 'dpms' / (src.name + '.download')
         assert not dst.exists()
         if case == 'dpms-consumer' and src.name == 'after.log':
@@ -68,10 +81,20 @@ def device(case, argv, state, reply, uts, boot):
     prefix = f'cd {tmp} && sh ./{guard} '
     assert cmd.startswith(prefix)
     action, *args = cmd[len(prefix):].split()
-    assert action in ('inventory', 'capture', 'restore') and args[:2] == [uts, boot]
-    assert args[2:] == (['card1-DSI-1', 'panel'] if action == 'capture' or
-                        action == 'restore' and state.get('started') else [])
-    assert os.environ['S_TIMEOUT'] == ('360' if action == 'capture' else '20')
+    assert action in ('inventory', 'render', 'capture', 'restore') and args[:2] == [uts, boot]
+    nodes = ['card1-DSI-1', 'panel', 'renderD129']
+    if action == 'restore' and state.get('started'):
+        nodes.append('dpms')
+    assert args[2:] == (nodes if action == 'render' or state.get('rendered') else [])
+    assert os.environ['S_TIMEOUT'] == ('360' if action in ('render', 'capture') else '20')
+    if action == 'render':
+        assert not state.get('rendered')
+        state['rendered'] = True
+        if case == 'render-lost':
+            state['mode'] = 'unknown'
+            reply(code=255)
+        if case in ('render-timeout', 'render-busy'):
+            reply(code=124)
     if action == 'capture':
         assert not state.get('started')
         state['started'] = True
@@ -80,15 +103,18 @@ def device(case, argv, state, reply, uts, boot):
             reply(code=255)
         if case == 'dpms-timeout':
             reply(code=124)
-    if action == 'restore' and case in ('dpms-busy', 'dpms-both'):
+    if action == 'restore' and case in ('dpms-busy', 'dpms-both', 'render-busy', 'render-both'):
         # Actual nonblocking lock conflict, not a canned return code.
         import fcntl
         fd = os.open(tmp, os.O_RDONLY)
         fcntl.flock(fd, fcntl.LOCK_EX)
     fake = {'dpms-panel': 'two-connected', 'dpms-pll': 'late-pll', 'dpms-rc': 'on-rc',
             'dpms-both': 'on-rc', 'dpms-copy': 'truncated'}.get(case, 'normal')
-    result = simulate(tmp, action, args, fake, case)
-    reply(result.stdout.removesuffix('\n'), result.returncode)
+    result = simulate(tmp, action, args, render['FAKE'].get(case, fake), case)
+    receipt = result.stdout.removesuffix('\n')
+    if action == 'render' and not result.returncode:
+        receipt = render['alter'](tmp, receipt, case)
+    reply(receipt, result.returncode)
 
 
 def simulate(tmp, action, args, fake, case):
@@ -104,29 +130,57 @@ def simulate(tmp, action, args, fake, case):
             for name in ('sys', 'proc', 'run'):
                 (root / name).rename(tmp / name)
         (tmp / boot).write_text(args[1] + '\n')
-    outer = test['OUTER'].replace('echo mock;', 'echo ' + args[0] + ';')
+        (tmp / 'dev/dri').mkdir(parents=True)
+        (tmp / 'dev/dri/renderD129').touch()
+        if case == 'render-nodes':
+            (tmp / 'dev/dri/renderD128').touch()
+
+    def version(script):
+        return script.replace('echo mock;', 'echo ' + args[0] + ';')
+
+    def ring(script):
+        # The same synthetic uptime and kernel log persist between probes.
+        marker = "echo '[  122.000000] marker'"
+        if case == 'render-gap':
+            marker += "; echo '[  172.000000] GPU reset'"
+        return script.replace('old vblank timeout', 'old GMU firmware fault').replace(
+            "echo '[    2.000000] ready'", "echo '[    2.000000] ready'; " + marker).replace(
+            'now=42', 'now=172')
+
+    outer = version(ring(test['OUTER']))
+    if action == 'render':
+        (tmp / FILES[2]).write_text(version(fixture['STUBS']) + fixture['remap']((HERE / FILES[2]).read_text()))
+        render['setup'](tmp, args[0], case, fake)
     if action == 'capture':
         if case == 'dpms-boot':
             (tmp / boot).write_text('wrong-boot\n')
-        probe = fixture['STUBS'].replace('echo mock;', 'echo ' + args[0] + ';')
-        for name, stubs in [(FILES[2], probe + test['INNER']), (FILES[3], outer)]:
-            file = tmp / name
-            file.write_text(stubs + fixture['remap'](file.read_text()))
+        if case == 'render-clock':
+            # Inside a valid kernel snapshot (>122), but before render AFTER (172).
+            (tmp / 'proc/uptime').write_text('171 0\n')
+        probe = version(fixture['STUBS'])
+        for name, stubs in [(FILES[2], probe + ring(test['INNER'])), (FILES[3], outer)]:
+            (tmp / name).write_text(stubs + fixture['remap']((HERE / name).read_text()))
     # Move mock-only files out before the real rmdir and keep the final
     # sysfs state readable. Do not help the guard clean any payload or logs.
     body = fixture['remap']((HERE / FILES[1]).read_text())
+    body = body.replace('/dev/dri/', './dev/dri/').replace('[ -c "$1" ]', '[ -f "$1" ]')
     if action == 'restore':
         tablet.mkdir()
-        for name in ('sys', 'proc', 'run', 'calls', 'queries', 'reads'):
-            if (tmp / name).exists():
-                (tmp / name).rename(tablet / name)
+        for name in ('sys', 'proc', 'dev', 'bin', 'run', 'calls', 'queries', 'reads', 'argv',
+                     'child.egl', 'child.vk', 'gone-*'):
+            for p in tmp.glob(name):
+                p.rename(tablet / p.name)
+        if case == 'render-readback':
+            (tablet / 'dev/dri/renderD129').rename(tablet / 'dev/dri/renderD130')
         if case == 'dpms-readback':
             (tablet / backlight).write_text('0\n')
-        for name in ('sys', 'proc'):
+        for name in ('sys', 'proc', 'dev'):
             body = body.replace('./' + name + '/', str(tablet / name) + '/')
     # Use real pwd and flock, stub only root ownership and hardware calls.
-    (tmp / FILES[1]).write_text(outer[outer.index('stat()'):] + body)
-    env = dict(PATH='/usr/bin', CASE=fake, PANEL=str(panel), BL_FILE=str(backlight), DEST=':1.42')
+    helpers = outer[outer.index('stat()'):].replace('stat() { echo 0:700; }',
+        'stat() { if [ "$*" = "-c %u:%a ." ]; then echo 0:700; else command stat "$@"; fi; }')
+    (tmp / FILES[1]).write_text(helpers + body)
+    env = dict(PATH='./bin:/usr/bin', CASE=fake, PANEL=str(panel), BL_FILE=str(backlight), DEST=':1.42')
     return sp.run(['sh', './' + FILES[1], action, *args], cwd=tmp, env=env, timeout=7,
                   stdin=sp.DEVNULL, stdout=sp.PIPE, text=True)
 
@@ -134,7 +188,12 @@ def simulate(tmp, action, args, fake, case):
 def verify(key, env, calls, events, must):
     path = Path(env['W']) / 'round-1/candidate'
     args = [a for tool, a in calls if tool == 'device-ctl' and '/tmp/d02-dpms.' in ' '.join(a)]
+    if key == 'ok' or key.startswith('render-'):
+        render['verify'](key, env, args, events, must)
+        if key != 'ok':
+            return
     if key == 'ok' or key.startswith('dpms-'):
+        args = [a for a in args if not a[1].endswith('/render.pack')]
         early = key in ('dpms-drift', 'dpms-put', 'dpms-short', 'dpms-panel')
         must(sum(' capture ' in a[-1] for a in args) == int(not early), 'single-capture')
         must(sum(a[0] == 'get' for a in args) == (0 if early or key in ('dpms-boot', 'dpms-timeout', 'dpms-lost')
@@ -143,7 +202,7 @@ def verify(key, env, calls, events, must):
             must(not args, 'drift-before-upload')
             return
         tmp = Path((path / 'remote').read_text().split()[1])
-        must(tmp.exists() == (key in ('dpms-busy', 'dpms-both', 'dpms-boot', 'dpms-lost')), 'remote-cleanup')
+        must(tmp.exists() == (key in ('dpms-busy', 'dpms-both', 'dpms-boot', 'dpms-lost', 'dpms-timeout')), 'remote-cleanup')
         must(sum(' restore ' in a[-1] for a in args) == int(key not in ('dpms-put', 'dpms-lost')), 'restore-once')
         if key in ('dpms-busy', 'dpms-both', 'dpms-boot', 'dpms-readback', 'dpms-timeout'):
             must('D02 cleanup unconfirmed; quarantine' in events, 'quarantine')
@@ -154,7 +213,7 @@ def verify(key, env, calls, events, must):
         if key in ('dpms-get', 'dpms-truncated'):
             must(not (path / 'dpms/after.log').exists() and (path / 'dpms/after.log.download').exists(), 'no-publish')
         if key == 'dpms-pll':
-            must('PLL review after.log:5' in (path / 'verdict').read_text(), 'after-teardown')
+            must('PLL review after.log:6' in (path / 'verdict').read_text(), 'after-teardown')
         if key == 'dpms-copy':
             must((path / 'dpms/after.raw').exists() and not (path / 'dpms/after.log').exists(), 'partial-ring')
         if key == 'ok' or key in ('dpms-rc', 'dpms-pll', 'dpms-both'):
@@ -165,7 +224,7 @@ def verify(key, env, calls, events, must):
             must(all(r['bundle_verdict'] == ('OFFLINE_ONLY' if ok else 'REJECT') for r in rows), 'verdict')
             if ok:
                 must(Path('/tmp/tablet-D02-ok/calls').read_text().splitlines() == ['true', 'false'] * 20 + ['true'], 'requests')
-                must((path / 'restore.log').read_text() == 'restore=card1-DSI-1 panel Off 4\nremoved\n', 'off-readback')
+                must((path / 'restore.log').read_text() == 'restore=card1-DSI-1 panel Off 4 renderD129\nremoved\n', 'off-readback')
                 for line in (path / 'receipt').read_text().splitlines()[1:]:
                     want, name = line.split()
                     must(hashlib.sha256((path / name).read_bytes()).hexdigest() == want, 'receipt-sha')

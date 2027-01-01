@@ -6,9 +6,14 @@ umask 077
 export LC_ALL=C
 [ "$#" = 6 ] && [ "$1" = --capture ] || exit 64
 uts=$2 boot=$3 connector=$4 backlight=$5 render=$6
-case $(pwd -P) in /tmp/d02-render.??????????) ;; *) exit 65 ;; esac
+# The combined window already holds the directory lock. Reuse its open
+# file description (a separate open would conflict with our own parent).
+case $(pwd -P) in
+	/tmp/d02-render.??????????) exec 8<. ;;
+	/tmp/d02-dpms.??????????) [ . -ef /proc/self/fd/8 ] || exit 65 ;;
+	*) exit 65 ;;
+esac
 [ "$(stat -c %u:%a .)" = 0:700 ] || exit 65
-exec 8<.
 flock -n 8 || exit 75
 # GNU timeout forwards an explicit TERM and reports 143, not its own 124.
 version=$(timeout --version) || exit 65
@@ -169,6 +174,10 @@ load() {
 	check || return 65
 	[ "$interrupted" = 0 ] || return "$interrupted"
 	log "START $name $exe"
+	# A lost monitor, KILL or surviving child must block automatic recovery
+	# even if the SSH channel and the last copy of the lock have gone away.
+	pid=''
+	: >render.active || return 74
 	ui 90 stdbuf -oL "$@" >"render/$name.log" 2>&1 &
 	watch=$!
 	err=0 i=0
@@ -181,6 +190,10 @@ load() {
 	done
 	stop
 	log "STOP $name $i $sent $status"
+	if { [ "$status" -lt 124 ] || [ "$status" = 143 ]; } &&
+	   { [ -z "$pid" ] || [ ! -d "/proc/$pid" ]; }; then
+		rm render.active || return 74
+	fi
 	[ "$interrupted" = 0 ] || return "$interrupted"
 	# 124, spontaneous exit (even 0), and KILL are never completion.
 	if [ "$status" != 143 ] && [ "$status" != 0 ]; then return "$status"; fi

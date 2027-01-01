@@ -2,6 +2,7 @@
 """Offline D02 rendering evidence. Never launch a workload or sign off a card."""
 import argparse
 from decimal import Decimal
+import hashlib
 from pathlib import Path
 import re
 import runpy
@@ -14,10 +15,7 @@ require, lines = DPMS['require'], DPMS['lines']
 TIME = DPMS['TIME']
 INT = r'[1-9][0-9]*'
 ADRENO = r'Adreno \(TM\) 830(?:v1)?'
-GPU = r'gpu|adreno|a8[0-9x]+|gmu|gen8|\bmsm\b|hfi'
-FAULT = r'reset|hang|lockup|recover|fault|time[ _-]*out|timed[ _-]*out|watchdog|error|failed|did not'
-WATCH = {**DPMS['WATCH'], 'GPU': fr'(?:{GPU}).*(?:{FAULT})|(?:{FAULT}).*(?:{GPU})|'
-         r'hangcheck|perfcounter flush timed out|message .* timed out waiting for response'}
+WATCH = {**DPMS['WATCH'], 'GPU': DPMS['GPU_WATCH']}
 
 
 def unique(records, pattern, label):
@@ -158,19 +156,84 @@ def verify(root, uts, boot, connector, backlight, render):
             f'dmesg delta_lines={len(delta)} new_watch_hits=0\n')
 
 
+LOGS = 'run session panel eglinfo vkinfo egl vk before after'.split()
+MEMBERS = {f'{name}.log' for name in LOGS} | {
+    f'{api}-{n}.fdinfo' for api in ('egl', 'vk') for n in range(7)}
+PARTIAL = {f'{name}.{ext}' for name in ('before', 'after') for ext in ('raw', 'part')}
+MAX_BODY = 32 << 20
+MAX_PACKET = MAX_BODY + 4096
+
+
+def frames(data, header, failed):
+    """D02R1: only length-framed plain files; no links, paths or compression."""
+    require(data.startswith(header + b'\n'), 'packet window')
+    offset = len(header) + 1
+    result = {}
+    total = 0
+    while data.startswith(b'F ', offset):
+        end = data.find(b'\n', offset, offset + 128)
+        require(end >= 0, 'packet frame')
+        m = re.fullmatch(rb'F ([a-z0-9.-]+) (0|[1-9][0-9]{0,7}) ([0-9a-f]{64})', data[offset:end])
+        require(m, 'packet frame')
+        name, size = m[1].decode('ascii'), int(m[2])
+        require(name in MEMBERS or failed and name in PARTIAL, 'unexpected member')
+        require(name not in result, 'duplicate member')
+        total += size
+        offset = end + 1 + size
+        require(size <= 16 << 20 and total <= MAX_BODY and offset <= len(data), 'member size')
+        body = data[end + 1:offset]
+        require(hashlib.sha256(body).hexdigest().encode() == m[3], 'member digest')
+        result[name] = body
+    require(data[offset:] == f'END {len(result)}\n'.encode(), 'packet end or count')
+    require(failed or result.keys() == MEMBERS, 'incomplete packet')
+    return result
+
+
+def receive(root, remote, window):
+    # Neither the per-run nonce (remote mktemp) nor capture.rc comes from the
+    # packet. Keep invalid downloads intact and never unpack a partial stream.
+    require(re.fullmatch(r'/tmp/d02-dpms\.[a-zA-Z0-9]{10}', remote), 'invalid packet source')
+    published = root.parent / 'render.pack'
+    require(not published.exists() and not published.is_symlink() and not root.is_symlink() and
+            {p.name for p in root.iterdir()} == {'capture.rc'}, 'not a fresh destination')
+    status = (root / 'capture.rc').read_bytes()
+    require(re.fullmatch(rb'(0|[1-9][0-9]{0,2})\n', status) and int(status) <= 255, 'capture.rc')
+    header = ' '.join(('D02R1', remote, *window, str(int(status)))).encode()
+    packet = root.parent / 'render.pack.download'
+    require(not packet.is_symlink() and packet.is_file() and packet.stat().st_size <= MAX_PACKET,
+            'packet size or type')
+    data = packet.read_bytes()
+    receipt = header + f' {len(data)} {hashlib.sha256(data).hexdigest()}\n'.encode()
+    require((root.parent / 'render.receipt').read_bytes() == receipt, 'packet receipt')
+    members = frames(data, header, int(status) != 0)
+    for name, body in members.items():
+        with (root / name).open('xb') as out:
+            out.write(body)
+    packet.rename(published)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('bundle', type=Path)
+    parser.add_argument('--packet-from', help='unpack one download bound to this remote directory')
+    parser.add_argument('--out', type=Path, help='new renderer.txt, default BUNDLE/renderer.txt')
     for key in ('uts', 'boot-id', 'connector', 'backlight', 'render'):
         parser.add_argument('--' + key, required=True, help='expected from independent window inventory')
     args = parser.parse_args()
+    window = (args.uts, args.boot_id, args.connector, args.backlight, args.render)
+    if args.packet_from is not None:
+        try:
+            receive(args.bundle, args.packet_from, window)
+        except (OSError, ValueError) as exc:
+            print('REJECT', exc, file=sys.stderr)
+            return 74
     try:
-        report = verify(args.bundle, args.uts, args.boot_id, args.connector, args.backlight, args.render)
+        report = verify(args.bundle, *window)
     except ValueError as exc:
         print('REJECT', exc, file=sys.stderr)
         return 1
     try:
-        with (args.bundle / 'renderer.txt').open('x', encoding='utf-8') as out:
+        with (args.out or args.bundle / 'renderer.txt').open('x', encoding='utf-8') as out:
             out.write(report)
     except OSError as exc:
         print('renderer.txt:', exc, file=sys.stderr)

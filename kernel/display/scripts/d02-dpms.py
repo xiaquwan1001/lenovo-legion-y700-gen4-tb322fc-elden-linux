@@ -18,6 +18,11 @@ COUNTERS = {'VBLANK': 'vblank timeout', 'PPM': 'PPM init failed',
 WATCH = {'PLL': r'pll', 'PIXEL': r'pixel|pix[ _-]*(?:clk|clock|rate|src|div)|pclk|dot[ _-]?clock',
          'VBLANK': r'v[ _-]?blank|wait for commit done returned -110', 'PPM': COUNTERS['PPM']}
 
+GPU = r'gpu|adreno|a8[0-9x]+|gmu|gen8|\bmsm\b|hfi'
+FAULT = r'reset|hang|lockup|recover|fault|time[ _-]*out|timed[ _-]*out|watchdog|error|failed|did not'
+GPU_WATCH = (fr'(?:{GPU}).*(?:{FAULT})|(?:{FAULT}).*(?:{GPU})|'
+             r'hangcheck|perfcounter flush timed out|message .* timed out waiting for response')
+
 
 def require(ok, reason):
     if not ok:
@@ -109,7 +114,7 @@ def snapshot(path, phase):
     return match[1], uptime, body
 
 
-def difference(root, probe_boot, start, end, base):
+def difference(root, probe_boot, start, end, base, render_after=None):
     boot, t0, before = snapshot(root / 'before.log', 'BEFORE')
     other, t1, after = snapshot(root / 'after.log', 'AFTER')
     require(probe_boot == boot == other and t0 <= start and end <= t1, 'boot or coverage mismatch')
@@ -118,9 +123,17 @@ def difference(root, probe_boot, start, end, base):
         n = sum(literal in line for line in before)
         require(n == base[key], f'BASE_{key}={base[key]} independent={n}')
     # Probe AFTER_* precedes teardown. Check the outer tail including teardown.
+    watch = WATCH
+    if render_after:
+        prior_boot, prior_end, prior = snapshot(render_after, 'AFTER')
+        require(prior_boot == boot and prior_end <= t0 and before[:len(prior)] == prior,
+                'discontinuity between render and DPMS')
+        # Include messages from the transfer and review gap, not just the cycles.
+        before = prior
+        watch = {**WATCH, 'GPU': GPU_WATCH}
     tail = after[len(before):]
     hits = {}
-    for key, pattern in WATCH.items():
+    for key, pattern in watch.items():
         rx = re.compile(pattern, re.I)
         hits[key] = [i for i, line in enumerate(tail, len(before) + 2) if rx.search(line)]
     print('new_mentions', *(f'{k}={len(v)}' for k, v in hits.items()))
@@ -136,6 +149,7 @@ def main():
     parser.add_argument('--boot-id', required=True, help='expected boot ID from the window')
     parser.add_argument('--connector', required=True, help='expected full cardN-DSI-M')
     parser.add_argument('--backlight', required=True, help='expected backlight basename')
+    parser.add_argument('--render-after', type=Path, help='require contiguous evidence from prior load')
     parser.add_argument('--out', type=Path, help='new TSV, default BUNDLE/dpms.tsv')
     args = parser.parse_args()
     root = args.bundle
@@ -148,7 +162,7 @@ def main():
         evidence = probe(root / 'probe.log', args.connector, args.backlight, rows,
                          args.uts, args.boot_id)
         require(rc == '0', f'probe.rc={rc}')
-        difference(root, *evidence)
+        difference(root, *evidence, args.render_after)
     except ValueError as exc:
         reason = str(exc)
     verdict = 'REJECT' if reason else 'OFFLINE_ONLY'
