@@ -1,0 +1,29 @@
+a075d00513c5efad3118b78e733a84f5873e3f73aad57901bf7c22f06a5e6ef1 b11.cpio.gz
+B11 initial=2994e84c-e094-4e6b-b2ee-c8033a1b983d
+B11 before ns pid1=time:[4026531834] self=time:[4026531834] suspend_ok=0 fail=0
+B11 before mono_boot_mono_us=8995896,8995932,8995936 res_ns=1 pid=132
+B6 evidence=same-invocation-bracket event_us=16049830 pre_end_us=15974269
+B6 complete public=absent
+B11 early boot=2994e84ce0944e6bb2eec8033a1b983d domain=e38fbd97169949b0a1a551097a0d0996 seq=331 j_us=10622005 begin_us=10702436 read_us=10704440
+B11 after ns pid1=time:[4026531834] self=time:[4026531834] suspend_ok=0 fail=0
+B11 after mono_boot_mono_us=16982161,16982162,16982162 res_ns=1 pid=169
+B11 journald=/proc/113/exe ns=time:[4026531834]
+B11 tail boot=2994e84ce0944e6bb2eec8033a1b983d domain=e38fbd97169949b0a1a551097a0d0996 seq=388 j_us=16991434 begin_us=19535615 read_us=19535852
+B11 window=781ea225d68cfa7b068d3e1156ba99183b8f0ac4ccb3ad60e729d0d404fbed68
+B11 rc=0
+B11 boot=2994e84c-e094-4e6b-b2ee-c8033a1b983d invocation=185ba57cbb144a4bbde348314bcf5971 event=16049830 post=16225661 early=331:10622005 read=10704440 flush=328:10269485 space=329:10269485 finished=10622005 started=385:16050545 tail=388:16991434 cuts=beyond,beyond,not-established,not-established
+
+1129507c786cf29a3c0f35229604273a90ff67ee7584290e0608eb6c1bb8696d b11.cpio.gz
+B11 initial=f020b6cd-b48d-4c96-957e-8719bf64e73c
+B11 before ns pid1=time:[4026531834] self=time:[4026531834] suspend_ok=0 fail=0
+B11 before mono_boot_mono_us=7413319,7413346,7413348 res_ns=1 pid=132
+B6 evidence=readback-only event_us=13045888 pre_end_us=0
+B6 complete public=absent
+B11 early boot=f020b6cdb48d4c96957e8719bf64e73c domain=cc2a4ee030384813ad5b978d01a2e37b seq=331 j_us=8282017 begin_us=8354870 read_us=8355985
+B11 after ns pid1=time:[4026531834] self=time:[4026531834] suspend_ok=0 fail=0
+B11 after mono_boot_mono_us=15187321,15187322,15187322 res_ns=1 pid=164
+B11 journald=/proc/113/exe ns=time:[4026531834]
+B11 tail boot=f020b6cdb48d4c96957e8719bf64e73c domain=cc2a4ee030384813ad5b978d01a2e37b seq=388 j_us=15195569 begin_us=17178730 read_us=17178850
+B11 window=6cca6bc15df43d77a14420044cf877825f95d7ebb7fd4e291e09e0df8f50cfa8
+B11 rc=0
+B11 boot=f020b6cd-b48d-4c96-957e-8719bf64e73c invocation=0c2c0ce264324586a3a112428efd14f9 event=13045888 post=14532300 early=331:8282017 read=8355985 flush=328:8049135 space=329:8049135 finished=8282017 started=385:13046534 tail=388:15195569 cuts=readback-only,readback-only,readback-only,readback-only
