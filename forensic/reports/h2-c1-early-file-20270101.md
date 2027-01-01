@@ -34,6 +34,8 @@
 - **每轮**：先核[上机边界](../../device/reports/unattended-device-decision-20261231.md)、同包全链 4/4、完整模块、现场长按或已演练独立复位窗口。取得 critical 租约及桥锁后核 `device-ctl who`、同机 GPT 双表与覆盖对象备份、回滚读回、NCM/WLAN 双链路和槽闸。仅一次 WLAN 普通重启，190 s 内新生产 UUID 自动返回；任一异常即停、保全，不以人工恢复计通过。
 - **验收**：绑定前生产、RAM、新生产三个完整 UUID、同机同根、challenge、UTS、镜像及实参摘要；采写轮核同调用前后样、同步回执、生产端只读封存的完整记录链和独立复算，再核恢复、清场及释放。迟到、错轮、截断、重放或超预算不计通过。只在同轮同一时基且留足分辨率余量时比较 journal 尾，不据此断言复位原因或突断留存。
 
+**2027-01-02 离线复核：普通和优化模式各 33/33，能归属到同一实际根的三阶段真机记录仍为 0 组。** 分别用 `python3 -B` 和 `python3 -OB` 运行 [B11 时基](../scripts/test-h2-early-clock.py) 7 项、[B12 单次消费](../scripts/test-h2-early-ledger.py) 11 项、[B13 切根交接](../scripts/test-h2-early-handoff.py) 6 项、[B14 实际根](../scripts/test-h2-early-root.py) 9 项。单次账丢失或回滚即停；须排除切根后挂载遮盖，三次启动逐轮核挂载树、根与文件 fd、分区及父 LUN。仅同名、同 UUID 或三份内部自洽的回执[不能代替独立外部预期](h2-c1-early-root-20270101.md#仅作文本核对)。仍缺设备专用观察器、现场救援条件及分轮核准。
+
 ## 复核与复跑
 
 - [复跑选行](artifacts/h2-c1-early-file-20270101/review.txt)：收紧宿主迟到、槽顺序后重跑普通带负例及迟到各一组；[最后两组](artifacts/h2-c1-early-file-20270101/review.txt#L65)再加盘面检查。仅这两组在各读写客体退出后实查主超级块 6/6：UUID、4 KiB、有日志、`state=1`、无恢复位、无 orphan-present、`last_orphan=0`、`error_count=0`。这不是 fsck，不补作首批盘面证据。所有组均无突断，不排除宿主缓存。
