@@ -1,0 +1,31 @@
+mke2fs 1.47.2 (1-Jan-2025)
+	Using EXT2FS Library version 1.47.2
+debugfs 1.47.2 (1-Jan-2025)
+	Using EXT2FS Library version 1.47.2
+bytes=33554432 requested=auto block=4096 state=clean
+features: has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+root directory logical=0 fs_block=6
+seed offsets=[0, 256, 512] logical=[0, 0, 0] fs_blocks=[1585, 1585, 1585] match=111
+packed offsets=[0, 256, 512] logical=[0, 0, 0] fs_blocks=[1584, 1584, 1584] match=111
+RAM model: old_first_512_new_suffix=101
+RAM model: zero_event_slot=110 zero_event_block=000
+apart offsets=[0, 4096, 8192] logical=[0, 1, 2] fs_blocks=[1581, 1582, 1583] match=111
+RAM model: zero_event_slot=110 zero_event_block=110
+bytes=33554432 requested=1024 block=1024 state=clean
+features: has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+root directory logical=0 fs_block=2314
+seed offsets=[0, 256, 512] logical=[0, 0, 0] fs_blocks=[2364, 2364, 2364] match=111
+packed offsets=[0, 256, 512] logical=[0, 0, 0] fs_blocks=[2363, 2363, 2363] match=111
+RAM model: old_first_512_new_suffix=101
+RAM model: zero_event_slot=110 zero_event_block=000
+apart offsets=[0, 4096, 8192] logical=[0, 4, 8] fs_blocks=[2360, 2361, 2362] match=111
+RAM model: zero_event_slot=110 zero_event_block=110
+bytes=33554432 requested=4096 block=4096 state=clean
+features: has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+root directory logical=0 fs_block=6
+seed offsets=[0, 256, 512] logical=[0, 0, 0] fs_blocks=[1585, 1585, 1585] match=111
+packed offsets=[0, 256, 512] logical=[0, 0, 0] fs_blocks=[1584, 1584, 1584] match=111
+RAM model: old_first_512_new_suffix=101
+RAM model: zero_event_slot=110 zero_event_block=000
+apart offsets=[0, 4096, 8192] logical=[0, 1, 2] fs_blocks=[1581, 1582, 1583] match=111
+RAM model: zero_event_slot=110 zero_event_block=110

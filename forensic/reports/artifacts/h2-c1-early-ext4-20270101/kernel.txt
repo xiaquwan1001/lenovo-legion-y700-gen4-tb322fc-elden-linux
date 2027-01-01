@@ -1,0 +1,19 @@
+d369dafbe5e4a262f19df396cfe648a32e539383
+7.4.0-rc7-h2-c1-ufs2+
+67:CONFIG_LOCALVERSION="-h2-c1-ufs2"
+68:# CONFIG_LOCALVERSION_AUTO is not set
+506:CONFIG_ARM64_4K_PAGES=y
+915:CONFIG_BLOCK=y
+2438:CONFIG_VIRTIO_BLK=y
+11088:CONFIG_BUFFER_HEAD=y
+11091:CONFIG_EXT4_FS=y
+11095:# CONFIG_EXT4_DEBUG is not set
+11096:CONFIG_JBD2=y
+11097:# CONFIG_JBD2_DEBUG is not set
+T ext4_sync_file
+T ext4_bio_write_folio
+T ext4_fc_commit
+T jbd2_journal_recover
+T jbd2_complete_transaction
+T jbd2_journal_destroy
+selected source paths: git diff HEAD empty
