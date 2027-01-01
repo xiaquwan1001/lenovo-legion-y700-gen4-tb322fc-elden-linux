@@ -41,8 +41,13 @@ def flip(slot, pos):
 
 def qemu_case(name):
     path = EVIDENCE / 'qemu' / name
-    return (json.loads((path / 'run.json').read_bytes()), (path / 'serial.log').read_bytes(),
-            (path / 'blk.first512.bin').read_bytes())
+    replay = json.loads((path / 'replay.json').read_bytes())
+    return (json.loads((path / 'run.json').read_bytes()), ''.join(replay['serial']).encode('ascii'),
+            bytes.fromhex(replay['first512_hex']))
+
+
+def sector(path, name):
+    return bytes.fromhex((path / (name + '.hex.txt')).read_text('ascii'))
 
 
 class WitnessTests(unittest.TestCase):
@@ -51,8 +56,7 @@ class WitnessTests(unittest.TestCase):
         device = EVIDENCE / 'device'
         request = dict(s.split('=', 1) for s in (device / 'reboot-request.txt').read_text().split())
         cls.boot, cls.challenge = request['boot'], request['challenge']
-        cls.arm = (device / 'arm.bin').read_bytes()
-        cls.line = (device / 'line.bin').read_bytes()
+        cls.arm, cls.line = sector(device, 'arm'), sector(device, 'line')
         cls.body = b'<0>[   58.368093][    T1] reboot: Restarting system\n'
 
     def check(self, slot, kind=LINE, **kwargs):
@@ -73,14 +77,25 @@ class WitnessTests(unittest.TestCase):
         self.assertEqual(arm, (2722, 2722, 2722, 0, b''))
         self.assertEqual(self.check(self.line, arm_end=arm.end), (3725, 3725, 3726, 6094, self.body))
         device = EVIDENCE / 'device'
-        for kind in ('arm', 'line'):
-            args = ('--arm-frame', device / 'arm.bin') if kind == 'line' else ()
-            result = self.cli(device / (kind + '.bin'), kind, *args)
-            self.assertEqual(result.returncode, 0)
-            self.assertTrue(result.stdout == (device / (kind + '.txt')).read_bytes())
+        with tempfile.TemporaryDirectory() as tmp:
+            arm = Path(tmp) / 'arm.bin'
+            arm.write_bytes(self.arm)
+            line = Path(tmp) / 'line.bin'
+            line.write_bytes(self.line)
+            for kind, result in [('arm', self.cli(arm, 'arm')),
+                                 ('line', self.cli(line, 'line', '--arm-frame', arm))]:
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, (device / (kind + '.txt')).read_bytes())
         old = EVIDENCE / 'device-failed-run3'
-        self.assertTrue((old / 'line.bin').read_bytes() == (old / 'arm.bin').read_bytes())
-        self.invalid((old / 'line.bin').read_bytes())
+        previous = sector(old, 'arm')
+        self.assertEqual(sector(old, 'line'), previous)
+        # The failed round has no external challenge in the archive. Check
+        # the captured ARM against its own boot/sequence receipt, not run 7.
+        receipt = dict(s.split('=', 1) for s in (old / 'arm.txt').read_text().split()[2:])
+        challenge = str(uuid.UUID(bytes=previous[20:36]))
+        decode(previous, ARM, receipt['boot'], challenge, arm_end=int(receipt['next_seq']))
+        with self.assertRaisesRegex(ValueError, 'kind'):
+            decode(previous, LINE, receipt['boot'], challenge)
 
     def test_qemu_two_lines_three_arms(self):
         cases = ('restart', 'restart', 'command', 'poweroff', 'no-time')
@@ -139,7 +154,9 @@ class WitnessTests(unittest.TestCase):
                 with self.assertRaises(exc):
                     QEMU['verify_result'](meta, raw, mutate(slot))
             path.write_bytes(change(self.line, floor=2700, seq=2700, end=2701))
-            result = self.cli(path, 'line', '--arm-frame', EVIDENCE / 'device/arm.bin')
+            arm = Path(tmp) / 'arm.bin'
+            arm.write_bytes(self.arm)
+            result = self.cli(path, 'line', '--arm-frame', arm)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(b'precedes ARM', result.stderr)
 

@@ -24,6 +24,13 @@
 
 **不能据此补齐 [A1 因果验收](dwc3-v19-h2-c1-a1-causal-plan-20261230.md#支持控制台反压为主要根因)**：还须同条件 fresh RAM、独立 WLAN 和同态 fenced 的 F0/F1 各至少两轮，F0 稳定出现目标写等待，F1 无该等待且具备同轮关机里程碑、严格原行和限时回生产证据，并满足 trace 与正常对照约束。QEMU、普通重启、旧 UUID、仅 ARM 或宽档均不可替代。
 
+### 2027-01-01：干净检出回放
+
+首次复跑在 `setUpClass` 报 `arm.bin` 不存在，0/8 执行。归档规则排除 `.bin` 和 `.log`；现将本地 A2 原件无损导出成可入库的测试向量，不向报告目录回填未跟踪文件：
+
+- 正常轮和失败轮分别取 `device/out/h2-ufs-late/device-run-{7,3}`；两轮各核对同轮 `arm.txt`、`window.txt`，正常轮另核 `reboot-request.txt` 和 `line.txt` 与归档全等。原 512 B 扇区逐字节转为 `{arm,line}.hex.txt`，CLI 测试仅在临时目录解码。失败轮的两份扇区仍相同，仅核该轮 ARM 回执的 boot、序号、帧形和 CRC；归档无独立 challenge，不作外部身份验证。
+- 取同目录 `qemu-final` 五轮，逐轮核 `run.json` 全等、原 PL011 全文 SHA-256 与该轮记录相同；每轮 `replay.json` 保存带 CRLF 的独立串口行和原 `blk.raw` 首 512 B 十六进制。测试仍复算全串口摘要，未从 `line` 字段生成帧或串口。
+
 仓根复跑（仅 Python 标准库；未编译、未启动虚拟机、未访问设备）：
 
 ```sh

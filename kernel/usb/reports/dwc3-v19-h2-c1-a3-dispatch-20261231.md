@@ -11,7 +11,7 @@
 | `t-20261231-f42394` | [五轮归档逐项回放](dwc3-v19-h2-c1-a3-replay.md)：12 组测试；恢复方式、轮次身份、日志覆盖与同轮原行分开检查。 |
 | `t-20261231-d2a9d4` | [同一 UFS 变体的 systemd/Plymouth QEMU 配对](../../../forensic/reports/h2-c1-a3-ufs-pair.md)：[忽略串口](../../../forensic/reports/artifacts/h2-c1-a3-ufs-pair/ignore-serial.json)和 [nosplash](../../../forensic/reports/artifacts/h2-c1-a3-ufs-pair/nosplash.json) 的块帧与 PL011 原行逐字节一致；[断串口](../../../forensic/reports/artifacts/h2-c1-a3-ufs-pair/disconnected.json)有 45.329 秒双等待采样交集，保留 ARM，无 LINE。没有 UDC，不能替代硬件故障轮。 |
 
-父会话复跑主机测试 4 + 8 + 12 + C1 10 = 34 组，另验 live-test、ShellCheck；用 A3.2 解析器独立核对 A3.4 导出的三个扇区对、外部身份和串口选行。A2 原始归档包含本地设备标识和未纳管的 `.bin` / `.log`，回放依赖当前工作区。外发前需单独处理脱敏和可复核夹具，不能仅提交新脚本就假定干净检出可完整回放。
+父会话复跑主机测试 4 + 8 + 12 + C1 10 = 34 组，另验 live-test、ShellCheck；用 A3.2 解析器独立核对 A3.4 导出的三个扇区对、外部身份和串口选行。A2 原始归档含本地设备标识，外发前需单独脱敏。2027-01-01 补入 [A3.2 文本夹具](dwc3-v19-h2-c1-a3-frame.md#2027-01-01干净检出回放)，该项 8 组回放不再依赖未纳管的 `.bin` / `.log`；不外推到其他项。
 
 ## A4：任务板草稿，不自动派发
 
