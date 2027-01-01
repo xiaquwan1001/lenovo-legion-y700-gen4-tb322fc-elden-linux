@@ -1,0 +1,52 @@
+run1.txt bracket {"boot": "26ca138c-36e7-479c-ab3f-db0635263088", "invocation": "ce024a9c39964afd984cd7c89b5fb82e", "pid": 123, "exec_us": 10528947, "pre": [11638989, 11649058], "event_us": 11662702, "post": [[11900301, 11915192], [12168528, 12181541]]}
+run2.txt bracket {"boot": "474df9c6-f4a9-4ad9-9cb6-3a5d1e13cd34", "invocation": "ca1b8d393aca4abbb6bd8d6235f17f4e", "pid": 124, "exec_us": 10459150, "pre": [11527724, 11539894], "event_us": 11625171, "post": [[11791083, 11801374], [12053055, 12061180]]}
+run3.txt bracket {"boot": "fc2773ce-9f9e-47a8-8103-e01f1e39ddc2", "invocation": "3b2e259fd1194dbb970d4c42141b6af8", "pid": 124, "exec_us": 10025597, "pre": [11094245, 11103388], "event_us": 11201557, "post": [[11354322, 11367512], [11619641, 11627961]]}
+review-first-id.txt bracket {"boot": "d1ffb8eb-f6c0-488f-a236-e0ea9dc66fd0", "invocation": "2b543cb7894042f7bb1f0ae8aa50741f", "pid": 124, "exec_us": 9750343, "pre": [10807430, 10816777], "event_us": 10898754, "post": [[11067696, 11076802], [11328774, 11341459]]}
+late.txt readback {"boot": "96afe4db-897d-41c8-84e7-cf6d8acdd177", "invocation": "2d35b07936e044caa9f9c08e0d11f10d", "pid": 123, "exec_us": 10391497, "pre": null, "event_us": 11565107, "post": [[13509776, 13518399], [13770997, 13782854]]}
+late2.txt readback {"boot": "bf507477-1130-44d9-8d4a-76c6f74339ac", "invocation": "646d9a428d4f4c31826b4861128bb3a3", "pid": 123, "exec_us": 10060661, "pre": null, "event_us": 11285842, "post": [[13144844, 13153333], [13405250, 13415954]]}
+pilot.txt reject {"reason": "rows=0 omitted=0 first_id=0 crossing=0 post=0"}
+pilot2.txt reject {"reason": "rows=8 omitted=1 first_id=0 crossing=1 post=0"}
+pilot3.txt reject {"reason": "rows=3 omitted=1 first_id=1 crossing=0 post=0"}
+run1 field-order=invocation,exec,pre_begin,pre_end,event,post0,post1,end0,end1,pid OK
+external-wrong-round reject wrong or duplicate boot at 14
+zero-expectation reject invalid expected boot
+wrong-guest reject wrong or duplicate boot at 14
+double-round reject wrong or duplicate boot at 82
+mixed-rounds reject wrong or duplicate boot at 82
+foreign-pre-in-order reject invocation changed
+not-private reject bad peer at 18
+not-pid1 reject bad peer at 18
+not-root reject bad peer at 18
+peer-missing reject bad sample or framing at 22
+duplicate-peer reject missing, duplicated or unordered header
+wrong-unit reject bad sample or framing at 23
+no-samples reject rows=0 omitted=0 first_id=0 crossing=0 post=0
+drop-pre readback pre=None
+drop-last-pre bracket pre=(11378483, 11388242)
+one-post reject rows=22 omitted=0 first_id=0 crossing=0 post=1
+repeat-post reject sample replay, overlap or order
+repeat-early-pre reject sample replay, overlap or order
+reverse-pre reject sample replay, overlap or order
+overlap-post reject sample replay, overlap or order
+inverted-post reject sample replay, overlap or order
+malformed-early-row reject bad sample or framing at 23
+restarted-idle reject nonzero NRestarts
+restarted-post reject nonzero NRestarts
+changed-id reject invocation changed
+zero-ids reject invalid idle sample
+pid-drift-pre reject PID or exec changed
+exec-drift-post reject PID or exec changed
+exec-before-idle reject invalid PID or exec time
+event-drift reject invalid or changed event
+event-in-future reject invalid or changed event
+crossing-not-post reject rows=23 omitted=0 first_id=0 crossing=1 post=1
+crossing-plus-two-post bracket pre=(11638989, 11649058)
+crossing-event-drift reject invalid or changed event
+touching-pre-end bracket pre=(11378483, 11388242)
+only-crossing-pre readback pre=None
+wrong-claim reject wrong or duplicate claim at 18
+success-markers-retained 37 {'reject': 32, 'readback': 2, 'bracket': 3}
+review first-id-only=readback changed-tail=reject
+without-summary=unchanged synthetic-matching-claim=unchanged
+wholesale-substitution internally-consistent=yes frozen-digest=reject
+whole-log-replay stateless=indistinguishable external-single-use-plan=no-second-expectation
