@@ -708,6 +708,9 @@ def main():
     ap.add_argument("--cc", default="")
     ap.add_argument("--series", default=None)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--shadow-kind", choices=('series', 'reply', 'ping'),
+                    help="仅影子对照用的事件类型；不改变生产判定或记账")
+    ap.add_argument("--shadow-family", help="影子用的原系列族（ping 必填）")
     ap.add_argument("--record", action="store_true")
     ap.add_argument("--from-log", dest="from_log", default=None)
     ap.add_argument("--when", default=None, help="record: ISO 时间（默认现在 UTC）")
@@ -810,6 +813,18 @@ def main():
                                       a.pace_cap, a.family_gap_days)
     pace_blocked = {v["key"] for v in pace}
     blocked_all = set(blocked) | pace_blocked | set(reply_blocked)
+    # One-way comparison: no access to overrides, ledger writes or the return code.
+    if a.shadow_kind:
+        try:
+            if __package__:
+                from . import rate_shadow
+            else:
+                import rate_shadow
+            comparison = rate_shadow.observe(rows, now, a, addrs, bool(blocked_all))
+        except Exception as exc:
+            comparison = f'unavailable: {exc}'
+        if comparison:
+            print(f"  SHADOW (not enforced) {comparison}", file=sys.stderr)
     warns = [] if kind == "reply" else cooldown_warns(rows, keys, now, a.warn_hours)
     if warns and not a.json:
         for k, u, s in warns:

@@ -1,0 +1,61 @@
+{
+  "start_utc": "2027-01-01T09:00:00Z",
+  "end_utc": "2027-01-08T09:00:00Z",
+  "prior_series": {
+    "pstore-ram-initrd-overlap": {
+      "utc": "2026-11-16T04:00:49Z",
+      "mid": "<20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn>"
+    },
+    "battmgr-sdp": {
+      "utc": "2026-11-29T09:19:17Z",
+      "mid": "<20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn>"
+    }
+  },
+  "aliases": {
+    "krzk+dt@kernel.org": "krzk@kernel.org",
+    "conor+dt@kernel.org": "conor@kernel.org"
+  },
+  "candidate_reviews": {},
+  "events": {
+    "2026-12-25T05:11:31Z": {
+      "series": "pstore-ram-initrd-overlap-20261116",
+      "kind": "ping",
+      "family": "pstore-ram-initrd-overlap",
+      "evidence": "https://lore.kernel.org/all/179817548819.2753143.2141894663996874486@mail.ustc.edu.cn/"
+    },
+    "2026-12-25T05:15:23Z": {
+      "series": "battmgr-sdp-20261129-v17",
+      "kind": "ping",
+      "family": "battmgr-sdp",
+      "evidence": "https://lore.kernel.org/all/179817569943.2904152.7736250069150290642@mail.ustc.edu.cn/"
+    },
+    "2026-12-28T00:00:05Z": {
+      "series": "elden-dts-v14-20261221",
+      "kind": "series",
+      "review_of": "<20261221081350.822168-1-xiaqinghuan@mail.ustc.edu.cn>",
+      "evidence": "https://lore.kernel.org/all/01b59b62-1dbd-4a51-9b7e-0e3e4f13204a@oss.qualcomm.com/"
+    },
+    "2026-12-29T00:14:34Z": {
+      "series": "reply-robh-dwc3-v18-20261228",
+      "kind": "reply",
+      "evidence": "kernel/dwc3/usb/drafts/dwc3-v18-review-robh-20261228/SENT.md"
+    },
+    "2026-12-29T03:29:05Z": {
+      "series": "dwc3-v19-20261229",
+      "kind": "series",
+      "review_of": "<20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>",
+      "evidence": "https://lore.kernel.org/all/20261228160900.GA437253-robh@kernel.org/"
+    },
+    "2026-12-30T01:07:02Z": {
+      "series": "pstore-ram-initrd-overlap-v2-20261226",
+      "kind": "series",
+      "review_of": "<20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn>",
+      "evidence": "https://lore.kernel.org/all/3e4fd991-3342-a389-9d09-62b456f614a9@igalia.com/"
+    },
+    "2026-12-31T10:41:17Z": {
+      "series": "reply-konrad-elden-dts",
+      "kind": "reply",
+      "evidence": "kernel/dts/drafts/elden-dts-boot-draft-20261216/SENT.md"
+    }
+  }
+}
