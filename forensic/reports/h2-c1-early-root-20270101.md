@@ -2,7 +2,7 @@
 
 **三阶段真机证据可归属 0 组。** Git 中能对上 7 轮启动选行，另有 3 份不同实验的完整挂根片段。首版离线测试普通和 `-O` 各 **9/9**，每次合成对照 2 组同根一致、203 处错误拒收；另 6 组连外部依据一起换掉仍自洽。
 
-**2027-01-02**，在 [B15 的 8 个客体](#b15-只读-ext4-切根对照)中复现了普通挂载编号复用。[B16 的 12 个客体](#b16-双-lun-只读对照)中，换 LUN 或存储标识 4/4 拒收，同位同标识的完整副本 2/2 不可区分。B14–16 普通和优化模式各 **22/22**。未上机、未部署，不满足 [B7.HW](h2-c1-early-file-20270101.md#b7hw-后续上机) 资格，不改变 [A4.C/F](../../kernel/usb/reports/dwc3-v19-h2-c1-a3-dispatch-20261231.md#2027-01-01-第二批取证与-c2-复核) 或 STOP。
+**2027-01-02**，在 [B15 的 8 个客体](#b15-只读-ext4-切根对照)中复现了普通挂载编号复用。[B16 的 12 个客体](#b16-双-lun-只读对照)中，换 LUN 或存储标识 4/4 拒收，同位同标识的完整副本 2/2 不可区分。[B17 缓存标识对照](#b17-缓存-vpd-与主动查询)里，6/6 个虚拟 UFS 客体有页 0x83，却没有能用的逻辑单元标识。B14–17 普通和优化模式各 **29/29**。未上机、未部署，不满足 [B7.HW](h2-c1-early-file-20270101.md#b7hw-后续上机) 资格，不改变 [A4.C/F](../../kernel/usb/reports/dwc3-v19-h2-c1-a3-dispatch-20261231.md#2027-01-01-第二批取证与-c2-复核) 或 STOP。
 
 ## Git 里有什么
 
@@ -56,20 +56,48 @@
 - **与设备的差别**：[07](artifacts/pstore-mu-uefi-repro-20261231/07-dmesg-full.txt#L636)、[16](artifacts/pstore-mu-uefi-repro-20261231/16-dmesg-bootonly.txt#L655)、[27](artifacts/pstore-mu-uefi-repro-20261231/27-dmesg-guard-full.txt#L660) 三份其他实验均见 ufshcd、6 个逻辑块长为 4 KiB 的 LUN 和 sda17 解析，未见 DISKSEQ。UFS2 构建树 `drivers/ufs/core/ufs-sysfs.c:1480–1549`（SHA-256 前缀 `450668f36e90`）显示读 `string_descriptors/serial_number` 会请求运行时电源并查询设备描述符；`ufshcd.c:3928–4005`（`b127069fb886`）还会把非可打印或非 ASCII 字节替换为空格。这个显示值既不是原始字节也不区分 LUN，**不能在早期采样路径顺手读取**。真实稳定绑定来源、可用性和观察扰动仍须另审；不能拿旧日志、QEMU 的 USB 序列或容量顶替。
 - **范围与首错**：[宿主入口](../scripts/h2_early_lun.py)复用 B15 冻结输入和超时，只对私有临时目录的新普通文件制盘，QEMU 两盘均只读，无透传、网络或宿主挂载。探路时虚拟 SCSI 的 wwid 读取报 `No such device or address`、静态 BusyBox 无 blkid；因此只对照虚拟 USB 序列、节点实读、内核 uevent 和宿主表，不声称客体独立解析 GPT。一次先导内联命令换行转义错误，未起客体；修正后单次 pre 先导不计。ShellCheck 对 awk 字段报 SC2016，明确为 awk 变量后复核。正式两组的 12 个 boot ID 均不同；第一组 270 行记录逐行删除、重复共 540 例均拒收，另核错组、错臂和字段漂移。共享代码拆分后 B15 另复跑 4/4；锁定 B5 命令摘要后 B16 另复跑 6/6，结论相同，均不计入上述两组。未测写入、udevd、断电、UFS 或生产回程。
 
+## B17 缓存 VPD 与主动查询
+
+**14 个只读客体，检查缓存属性的 28 个区间内新增控制器命令 0 条；6 次读 UFS 序列显示串，每次都有 2 条 READ DESCRIPTOR。** 在早期路径只考虑**已有**的 SCSI 页 0x83 和同一个逻辑单元的 `wwid`，不主动查 UFS 字符串。两者都读同一份内核缓存，不是两份独立证据。平板上有无可用标识、是否跨生产和 RAM 稳定、是否符合扰动预算均未证实。
+
+[第一组](artifacts/h2-c1-early-vpd-20270102/set1.jsonl)、[第二组](artifacts/h2-c1-early-vpd-20270102/set2.jsonl)各 7 次 fresh boot，同一组内每种总线复用各自的一份 initrd。以下分母只计两组，不含先导及另跑。每行一个客体；磁盘均为各自新建的 1 MiB 零文件，客体实读只读位和 4096 B 逻辑块，前后整盘摘要 14/14 相等。
+
+| 对照 | 缓存及主动读取实物 | 能区分什么 |
+|---|---|---|
+| [UFS-PCI 三臂](artifacts/h2-c1-early-vpd-20270102/set1.jsonl#L1-L3)：基准、只改 UFS serial 参数、只改 drive ID | 6/6 有页 0x83，只有厂商自定义描述符，内容为虚拟盘 ID；无页 0x80。wwid 报 EINVAL，SCSI serial 报 ENXIO。UFS 显示串 6/6 为字面量 `(null)\n` | 改 serial 参数 2/2 页不变，不证明虚拟硬件成功提供序列；改 drive ID 2/2 页跟着变。页存在、读取命令退出码为 0 都不是标识有效的证据 |
+| [USB 存储默认与仅本虚拟型号允许 VPD 的对照](artifacts/h2-c1-early-vpd-20270102/set2.jsonl#L4-L5) | 缺页时 wwid、serial 节点仍在，2/2 都报 ENXIO；同样的虚拟盘允许 VPD 探测后 2/2 有页 0x80、0x83 和 wwid | 探测期 SCSI INQUIRY 从每次 1 条增至 22 条。**缓存缺失不能解释为盘不支持，更不能为补证在真机改内核参数或重扫** |
+| [USB 的三组 NAA 对照](artifacts/h2-c1-early-vpd-20270102/set1.jsonl#L5-L7)：基准、只换目标端口、只换 LU 标识 | 6/6 页 0x80 序列相同。只换端口，2/2 页 0x83 整页不同、LU NAA 和 wwid 相同；只换 LU，2/2 LU NAA 与 wwid 都变 | 整页摘要会把换端口误判为换盘，页 0x80 又可能漏掉换 LU。[陷阱 #977](../pitfalls/sessions/977-vpd-lu.md) |
+
+[宿主和临时 PID 1](../scripts/h2_early_vpd.py)在 PL011 上分四次确认：开始、两次缓存采样各结束、主动对照结束。宿主每次**先**取 QEMU stderr 前缀再应答，客体收到正确应答才继续。归档的 `discovery` 是第一道边界前的全部轨迹，`intervals` 依次是两次缓存读取、仅 UFS 有一次主动读取（USB 空对照）、最后一次应答到退出。合并后核整份摘要；另核每段命令、串口从 boot 标记到 Power down、QMP guest-shutdown 和退出码。只统计启用的 QEMU SCSI / UFS QUERY 轨迹，不等同于零唤醒、零 CPU、实际链路状态或真机延迟。沿用 [A4.5 的 PCI 驱动及已知探测诊断](../../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-pci-20270101.md#限制与下一步)，完整探测期串口只在执行时检查。无网络、透传、见证模块、挂根或 systemd；控制器 READ DESC 的 opcode 不能单独说明请求哪个描述符。
+
+**源码核对**（UFS2 树 `device/out/h2-ufs-late-v2-k`，基线 `d369dafbe5e4`；括号为文件 SHA-256 前缀，不把它当生产树）：
+
+- `drivers/scsi/scsi_scan.c:1071–1125`（ef11b440eac4）和 `scsi.c:299–330,479–549`（2387501b1930）：发现设备时按支持项发 INQUIRY 并缓存；重扫可更新。`drivers/usb/storage/scsiglue.c:193–198`（a78fe385a234）默认跳过。这解释的是 B16 的虚拟 USB 对照为何不能代测 UFS，不推断平板实际返回哪些页。
+- `drivers/scsi/scsi_sysfs.c:879–911,1040–1069,1279–1287`（b25037b8fa1e）按页缓存可见性给出二进制属性，声明长度为 0，实际读时从 RCU 指针复制，不能按 stat 长度判空。`scsi_lib.c:3301–3546`（aa13aad7ff6e）从同一缓存选择关联到 LU 的描述符输出 wwid，serial 取页 0x80 去首尾空白。不是两次独立查询。
+- B16 已指出 UFS 显示串有额外开销。`drivers/ufs/core/ufshcd-priv.h:391–404`（2bce9ca5f9ea）对设备 WLUN 取放 runtime PM 引用；`ufs-sysfs.c:1481–1533` 先读设备描述符，再读字符串。`ufshcd.c:8888–8946,9010–9011` 另用原始串生成内部 device_id，不是这个 sysfs 文件，也不等于每个 LU 的标识。
+
+**归属规则**：[受限核对](../scripts/h2_early_root.py#L124)须显式传 `profile='B17'`，外部首字段也为 B17；原 B14/B16 模型不自动升级。每段 `parent` 去掉末尾的自报摘要，新增同阶段、challenge、boot ID 的 `vpd <SCSI 规范路径> <前 diskseq> <页0x83> <wwid> <页0x83> <wwid> <后 diskseq>`。两笔原始字节编码为小写 hex（含 wwid 的 LF），要求一致、前后代次与父盘一致。只接受唯一一个关联到 LU 的二进制 NAA 5/6（8/16 B）；识别但不用厂商自定义和样本中的 SAS 目标端口，其余类型不猜。以 ASCII `B17 LU NAA`、单字节 0、原始 NAA 拼接取 SHA-256，再按 B16 编入外部 LUN 绑定。缺页、无可用描述符、重复、错路径、错盘代次、两笔冲突或外部预期不符都拒收。不能防全套替换、证明 NAA 真实唯一或排除缓存陈旧。即使未来能取，也只在私有证据中核原值。
+
+[回放](../scripts/test-h2-early-vpd.py)仅把两笔缓存内容代入合成三阶段，路径、代次、根和挂载等仍为模拟。两组各 7 例，基准和换端口共 4 例相符，换 LU、USB 缺页及 3 种 UFS 无有效 NAA 共 10 例拒收。另核首组串口 159 行逐行删除及重复、改动控制器窗口后重算摘要、错误关联与全部 39 个短前缀。B17 普通和优化各 7/7。`check` 的一致结论不是运行许可。
+
+**历史与下一步**：[B1 的 7 份本地导出](../../kernel/usb/reports/artifacts/dwc3-v19-h2-c1-a4-boot-evidence-20270101/coverage.tsv)按摘要和行数核 35,358 行，7/7 有 ufshcd、相同 LUN 0 型号及 6 行 4 KiB 逻辑块；未检出 `vpd_pg80`、`vpd_pg83`、`/wwid`、`ID_WWN=` 或 `/dev/disk/by-id/scsi-` 等字样。这不是读了缓存。可归属仍为 **0 组**。先另审同机生产端现成缓存是否可用、独立外部预期从何取得、采样上限和失败退出；若没有合格标识就保留缺项，不改用同名、容量、主动查询或控制器序列。B7.HW 仍只立项。
+
+**首错**：先导替换虚拟盘 ID 时误改了文件名，QEMU 打不开文件，改为固定 `blk.raw`。先导矩阵前三臂后误将 USB 正常 `<0> reboot: Power down` 当探测异常，改为在首个标记前查探测错误、最后独立核关机；先导均不计。限制探测命令计数后另用优化模式复跑 7/7，不计入两组；[共用运行器](../scripts/h2-ufs-late-qemu.py#L169)默认参数的原 UFS2 restart、poweroff 各另跑 1 次，分别见 guest-reset 和 guest-shutdown。PCI、恢复、ACM 配对、PTY、晚期见证共 36 项普通和优化各 36/36。
+
 ## 复跑和首错
 
-仓根，前六条仅用 Python 标准库回放，不启动客体。最后两条可选，需本机冻结输入、静态 arm64 交叉 libc、GCC 15.2.0、GNU cpio 2.15、e2fsprogs 1.47.2 及 QEMU 10.2.1；B15 每次四个客体，B16 每次六个、另需 sfdisk 2.41.3。不要直接运行客体脚本。
+仓根，循环仅用 Python 标准库回放，不启动客体。最后三条可选，需本机冻结输入、GNU cpio 2.15 及 QEMU 10.2.1。B15/B16 每次 4/6 个客体，需静态 arm64 交叉 libc、GCC 15.2.0、e2fsprogs 1.47.2，B16 另需 sfdisk 2.41.3。B17 每次 7 个客体，需 UFS2 Image、同树 PCI 模块、slim cpio 和 ShellCheck 0.11.0。不要直接运行客体脚本。
 
 ```bash
 set -eu
-python3 -B forensic/scripts/test-h2-early-root.py -v
-python3 -OB forensic/scripts/test-h2-early-root.py -v
-python3 -B forensic/scripts/test-h2-early-mount.py -v
-python3 -OB forensic/scripts/test-h2-early-mount.py -v
-python3 -B forensic/scripts/test-h2-early-lun.py -v
-python3 -OB forensic/scripts/test-h2-early-lun.py -v
+for mode in -B -OB; do
+    for part in root mount lun vpd; do
+        python3 "$mode" "forensic/scripts/test-h2-early-$part.py" -v
+    done
+done
 python3 -B forensic/scripts/h2_early_mount.py
 python3 -B forensic/scripts/h2_early_lun.py
+python3 -B forensic/scripts/h2_early_vpd.py
 ```
 
 - 首版合成固定编号及 RAM 改名、改设备号和挂载 ID 各 1 组。拒收数：3 段 × 11 行 × 删除、重复、错挑战、错启动 = 132；阶段及身份 13、独立锚错配 6、实参歧义 5、设备/挂载等错配 37、5 个覆盖点双行序 10，共 203。覆盖及同盘子目录都不靠行序挑选。

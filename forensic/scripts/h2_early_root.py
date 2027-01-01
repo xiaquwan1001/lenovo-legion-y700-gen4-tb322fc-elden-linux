@@ -121,13 +121,53 @@ def mounts(rows):
     return root[0], root[2], root[-2]
 
 
-def check(expected, samples):
+def lu_naa(page, wwid):
+    """Narrow offline model: one LU-associated registered NAA, not a page hash.
+
+    The text rendering is a consistency check on the same cache, not a second
+    authority. Unknown designators aren't a reason to guess at an identifier.
+    """
+    need(type(page) is bytes and type(wwid) is bytes and 4 < len(page) <= 4096 and
+         page[:2] == b'\x00\x83' and int.from_bytes(page[2:4], 'big') == len(page)-4,
+         'not a complete direct-access page 83')
+    offset, found = 4, []
+    while offset < len(page):
+        header = page[offset:offset+4]
+        need(len(header) == 4 and header[2] == 0 and header[3], 'descriptor header')
+        offset += 4
+        val = page[offset:offset+header[3]]
+        need(len(val) == header[3], 'descriptor length')
+        offset += len(val)
+        if header[:2] == b'\x02\x00':  # vendor-specific, never an LU binding
+            continue
+        need(header[:2] in (b'\x01\x03', b'\x61\x93') and
+             (val[0] >> 4, len(val)) in ((5, 8), (6, 16)), 'unsupported identifier')
+        if header[1] == 3:  # LU; 0x93 is a SAS target port
+            found.append(val)
+    need(len(found) == 1 and wwid == b'naa.' + found[0].hex().encode() + b'\n',
+         'missing, ambiguous or inconsistent LU NAA')
+    return found[0]
+
+
+def naa_digest(scsi, seq, evidence):
+    """Only for paired cached page/wwid transcripts from the same SCSI LU."""
+    need(len(evidence) == 7 and evidence[0] == scsi and evidence[1] == evidence[6] == seq and
+         evidence[2:4] == evidence[4:6], 'SCSI path, generation or cache drift')
+    page, wwid = evidence[2:4]
+    need(re.fullmatch('[0-9a-f]{10,8192}', page) and re.fullmatch('[0-9a-f]{42}|[0-9a-f]{74}', wwid)
+         and len(page) % 2 == 0, 'VPD encoding')
+    naa = lu_naa(bytes.fromhex(page), bytes.fromhex(wwid))
+    return sha256(b'B17 LU NAA\x00' + naa).hexdigest()
+
+
+def check(expected, samples, *, profile='B14'):
     """Independent host plan + ordered boot receipts vs three tagged transcripts.
 
     Return None on consistency only. Every exception means no attribution.
     """
     plan = lines(expected)
-    need(len(plan) == 4 and len(plan[0]) == 9 and plan[0][0] == 'B14', 'plan')
+    need(profile in ('B14', 'B17') and len(plan) == 4 and len(plan[0]) == 9 and
+         plan[0][0] == profile, 'plan')
     _, challenge, board, disk, part, start, size, guid, fs = plan[0]
     hex_id(challenge, 32)
     hex_id(board, 64)
@@ -156,8 +196,10 @@ def check(expected, samples):
             else:
                 need(kind not in by_kind, 'duplicate source')
                 by_kind[kind] = data
-        need(by_kind.keys() == {'host', 'cmd', 'origin', 'view', 'root', 'file',
-                                'node', 'sys', 'probe', 'parent'}, 'source set')
+        sources = {'host', 'cmd', 'origin', 'view', 'root', 'file', 'node', 'sys', 'probe', 'parent'}
+        if profile == 'B17':
+            sources.add('vpd')
+        need(by_kind.keys() == sources, 'source set')
         need(by_kind['host'] == [board, uts, image], 'host binding')
         cmd = by_kind['cmd']
         need(sha256((' '.join(cmd) + '\n').encode()).hexdigest() == args, 'cmdline digest')
@@ -184,9 +226,14 @@ def check(expected, samples):
         need(block[:-1] == [node, 'block', dev], 'block st_rdev')
         need(sys[:-1] == [node[5:], major, minor, 'partition', part, start,
                           size, guid], 'partition mapping')
-        need(parent_lun(by_kind['parent'], sys[0], part, start, size, block[-1], sys[-1]) == disk,
+        parent = by_kind['parent']
+        if profile == 'B17':
+            # In this profile there is no caller-supplied unit hash or fallback.
+            need(len(parent) == 5, 'NAA parent record')
+            parent = [*parent, naa_digest(parent[1], parent[2], by_kind['vpd'])]
+        need(parent_lun(parent, sys[0], part, start, size, block[-1], sys[-1]) == disk,
              'external LUN binding')
-        need(by_kind['parent'][-1] != board, 'independent storage identity')
+        need(parent[-1] != board, 'independent storage identity')
         need(by_kind['probe'] == [dev, 'ext4', 'linux', fs, guid], 'block probe')
     need(len(identities) == 6, 'reused identity')
     need(plan[1][2:4] == plan[3][2:4] and plan[1][2] != plan[2][2] and

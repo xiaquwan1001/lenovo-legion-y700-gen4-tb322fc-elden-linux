@@ -166,16 +166,23 @@ def check_reset(meta, raw, slot):
     return decode(slot, ARM, boot, challenge, arm_end=meta['arm_end'])
 
 
-def boot_vm(image, initrd, dest, devices, append, meta, handshake=None, *, prefix='', observe=None):
+def boot_vm(image, initrd, dest, devices, append, meta, handshake=None, *, prefix='', observe=None,
+            readonly_id=None):
     """Boot once with the fixture's local blk.raw. Never attach a host block device."""
     require((dest / 'blk.raw').is_file() and not (dest / 'blk.raw').is_symlink(), 'not a fixture disk')
+    drive = 'file=blk.raw,format=raw,if=none,id='
+    if readonly_id is None:
+        drive += 'blk'
+    else:
+        # VPD controls vary only the virtual drive ID, never the file or its access mode.
+        require(re.fullmatch('[a-z][a-z0-9_]{0,31}', readonly_id), 'invalid read-only fixture ID')
+        drive += readonly_id + ',readonly=on'
     channel = prefix + 'qmp'
     args = ['qemu-system-aarch64', '-M', 'virt,acpi=off', '-cpu', 'cortex-a72', '-m', '1536', '-smp', '4',
             '-kernel', str(image), '-initrd', str(initrd), '-no-reboot', '-nic', 'none',
             '-display', 'none', '-monitor', 'none', '-serial', 'stdio',
             '-qmp', f'unix:{channel},server=on,wait=off',
-            '-drive', 'file=blk.raw,format=raw,if=none,id=blk',
-            *devices, '-append', append]
+            '-drive', drive, *devices, '-append', append]
     serial = dest / (prefix + 'serial.log')
     stderr = dest / (prefix + 'stderr')
     with serial.open('xb') as log, stderr.open('xb') as err, socket.socket(socket.AF_UNIX) as qmp:
