@@ -14,6 +14,7 @@
 | [H2-C1 QEMU ACM 断开与重绑 A4.8](../../../forensic/reports/h2-c1-ufs-acm-20270101.md) | 先导 5 个客体 4 个复位、1 个截止仍为 ARM；定时配对延到 165 s 后 2 个 sham 仍为 ARM、2 个 bind 恢复写入并复位，服务路径分 Started 与 timeout/SIGKILL；追加 6 轮 PTY 探针中 4 轮默认配置见成功 TIOCCONS 与 PID1 写余量归零，2 轮 `plymouth.nolog` 无 TIOCCONS 且经超时清理后复位。QEMU 对照，真机根因未证实 |
 | [H2-C1 UFS2 真机健康对照 A4.C](../../usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md) | 截至 17:05：C0 恢复读回 4/4，严格 LINE 2/4，全项合格 1/4；C1 探针前回退，合格 0 次，连续配对 0 对。生产未部署变体 |
 | [H2-C1 专项派发](../../usb/reports/dwc3-v19-h2-c1-a3-dispatch-20261231.md#2027-01-01-1705-专项派发) | 两次 C0 诊断帧与 C1 早期回退分开调查；B1 真机只读、K1 离线，C2 复核后再决定是否重开健康配对 |
+| [H2-C1 B1 启动回退取证](../../usb/reports/dwc3-v19-h2-c1-a4-boot-evidence-20270101.md) | 两次 C1 实参相同；回退轮日志至 8.628183 s，后继有 EXT4 恢复和 journal 异常关闭记录。支持非正常收尾，复位源未证实 |
 | [H2-C1 K1 晚期诊断帧](../../usb/reports/dwc3-v19-h2-c1-a4-tail-20270101.md) | C0 #3、#4 都命中重启行但不是末条。旧帧未记录命中位置或下一条，无法确定后继条数与写者；仅提出诊断扩展，不改变严格 LINE |
 | [Held-C VBUS 反例](reports/dwc3-v19-h2-held-c-20261229.md) | 单口注入下 VBUS 撤销与通知合并的反例 |
 | [DD 模型（12-30）](reports/dwc3-v19-h2-dd-model-20261230.md) | 58 例 DD 轨迹检查，保留 S1 重叠拒绝 |
