@@ -3,3 +3,9 @@
 [旧核第二轮](../../reports/artifacts/dwc3-v19-h2-c1-a1-stacks-20261230/control/window.txt)有三段观测。即使只改 high1 的宿主口、把起始 debug_locks 改成 0、把探针改绑其他函数或多塞一条 WLAN 请求声明，旧回放仍会接受。原因是只在局部找成功行、只数探针名或只看结束值，没核对完整顺序、探针定义与入口条件。
 
 [回归](../../scripts/hs-mux-h2-c1-test.py)对临时副本独立变异 16 次。逐段绑定同一端口、相邻 devnum、代次、探针组、锁状态、WLAN 见证和唯一重启声明；冲突即拒收，不补发请求。[对照结果与边界](../../../reliability-next/usb-recovery/reports/h2-c1-ufs-healthy-20270101.md)。
+
+## UFS2 单轮编排（2027-01-01）
+
+接手的未入库草稿中，high 只睡眠，不能证明发生过非故障通知；GO 在重启请求前单独取得，混用两台机器的墙钟，无法证明同一次请求在 190 s 内返回。`H2-GO` 也不是[记录器](../../scripts/hs-mux-h2-shutdown-trace.c)识别的标记。定时器与普通重启各建自己的目录，两个 `mkdir` 都可能成功。这是静态审查发现，不是真机复现。
+
+[离线编排测试](../../scripts/hs-mux-h2-ufs-healthy-runner-test.py)核对 `test-high`、同 UUID 共用一次重启权、请求内 GO 和 `H2-reboot`；[宿主](../../scripts/hs-mux-h2-ufs-healthy.sh)从请求到首行再到新生产 UUID 只用本机单调时钟。即使已见 GO，重启命令失败也不得补发或计作成功。[A4.C 结果与限制](../../reports/dwc3-v19-h2-c1-a4-c-device-20270101.md)。

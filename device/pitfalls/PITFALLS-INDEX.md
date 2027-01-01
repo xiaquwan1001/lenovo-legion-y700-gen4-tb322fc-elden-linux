@@ -772,4 +772,4 @@
 | 739 | **#959** 转接器共用供电，不能按 regulator 总计数或 schema 推断使能者 | [959](../../kernel/power/pitfalls/sessions/959-shared-rail-votes.md) |
 | 740 | **#960** 生产 vk212 的 LOCALVERSION 仍写着 vk189，不能按短号或样本文件名认构建 | [960](../../kernel/build/pitfalls/sessions/960-vk212-localversion.md) |
 | 741 | **#961** SCMI 注册可吞掉延迟探测；两簇可调频不代表有带宽投票 | [961](../../kernel/reliability-next/cpu-opp/pitfalls/sessions/961-scmi-defer.md) |
-| 742 | **#962** H2 健康对照不能只拼接探针和重启成功行，须联验端口、代次、锁与唯一请求 | [962](../../kernel/usb/pitfalls/sessions/962-h2-control-receipts.md) |
+| 742 | **#962** H2 健康对照须联验端口、代次、锁与唯一请求；UFS2 共用重启权，请求内取 GO、宿主单调计时 | [962](../../kernel/usb/pitfalls/sessions/962-h2-control-receipts.md) |

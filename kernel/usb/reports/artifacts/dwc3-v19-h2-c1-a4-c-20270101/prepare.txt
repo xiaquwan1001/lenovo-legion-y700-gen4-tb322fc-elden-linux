@@ -1,0 +1,29 @@
+# 2027-01-01 A4.C --prepare: host only. No device control or Android cmdline execution.
+# input.txt: UTS, boot SHA-256, Image SHA-256, bundle manifest SHA-256
+C0 7.4.0-rc7-h2-c1-ufs2+ 00c7b1bcaef7af4d74f935b4a01a01a787e132290b476b8a1da38cef90b3bdf2 0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547 f58982765aaa5447548f281edd8a32b8d6293bb8fad9239fb22767b541318865
+C1 7.4.0-rc7-h2-c1-ufs2+ 3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4 0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547 f58982765aaa5447548f281edd8a32b8d6293bb8fad9239fb22767b541318865
+
+# bundle-audit.txt (cmp: identical)
+OFFLINE ONLY: bundle 7/7, Image + IKCONFIG 8/8, 1513 modules + 3 indices, 11 depmod files, 1346 edges, witness 1
+v2 C1 sha256=3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4; only 32 cmdline bytes differ; NO DEVICE AUTHORIZATION
+
+# SHA-256 (cmp: identical C0/C1 tools)
+0357203c22b2ce4cb4509a311cacade0ca65bd327ef713fb21997734da4efac9  sampler
+411aac5774d4ea61ae03fa7139506741427b2026709b9c0974aab155afa2a1a6  drain
+601d41b241da7128e7106888b761f556da3f768eebd52e3c3aaa4c46739a6904  storage.sh
+
+# C0/qemu.txt (selected lines; same Image and readback/ramdisk)
+[qemu] 用时 15 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)
+
+# C1/qemu.txt (selected lines; same Image and readback/ramdisk)
+[qemu] 用时 19 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)

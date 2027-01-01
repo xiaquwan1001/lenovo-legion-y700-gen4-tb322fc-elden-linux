@@ -98,6 +98,12 @@ def production(d, stage, boot):
 
 
 def review(d, label, files):
+    return _review(d, label, files, released=True)
+
+
+def _review(d, label, files, *, released):
+    # Inside a critical lease, verify everything *except* release before exit.
+    # Only review()/pair() consume completed exports, including the final line.
     need(d.is_dir() and not d.is_symlink() and
          all(not p.is_symlink() and (p.is_file() or p.is_dir()) for p in d.rglob('*')), 'non-file input')
     row = A4['load'](d / 'control.json')
@@ -143,7 +149,9 @@ def review(d, label, files):
     for kind in ('sample', 'trace'):
         expected.extend((d / (kind + '-readback.txt')).read_text().splitlines())
     expected += [final, f'CLEAN boot={prod} modules=absent staging=absent timers=absent probes=absent',
-                 f'SCREEN boot={prod} Off/4', f'RELEASE boot={prod} bridge=free lease=free']
+                 f'SCREEN boot={prod} Off/4']
+    if released:
+        expected.append(f'RELEASE boot={prod} bridge=free lease=free')
     need((d / 'window.txt').read_text().splitlines() == expected, 'healthy transcript order or identity')
     return ids, invariant + links, row['backup']['plan']
 
