@@ -146,5 +146,5 @@
 ### 7.4 残余/未做
 
 - `phosh/scripts/deploy-desktop-shell.sh` 仍不部署 `elden-time-baseline.service`/脚本（只检查 time-sync sha）；本轮按报告 §4 手工 `device-ctl put` 落位。重建根依赖 `rootfs/debian/stage.sh` + `denial-rootfs-build.sh`（已自动跟随仓内件）；下次部署建议把 baseline 两件也接进 deploy 脚本（另立小单）。
-- 只做了「DNS/HTTP 通但 NTP 不通」条件下的冷启一次；captive portal / 完全离线两场景未在现场复现（现场非 captive），但脚本逻辑上两者都走 `exit 0` 快路径（已有日志分支）。
+- 只做了「DNS/HTTP 通但 NTP 不通」条件下的一次重启，captive portal 和完全离线未上机。[2027-01-01 断网与锁竞争回放](time-baseline-offline-20270101.md)否定了“两者都快退”的推测：抢锁失败才立即让位；持锁时两个脚本都不识别 captive，`time-sync` 重试段也可能超过 120 秒。
 - RIME `screen-keyboard-enabled` 冷启后又变回 false（本轮 10:39 冷启后 `deploy --check` 报 RIME MISS=1，手工 `gsettings set … true` 后复检 MISS=0）——新发现，与 time-baseline 无关，留作后续排查（dconf 持久化/会话启动覆盖）。

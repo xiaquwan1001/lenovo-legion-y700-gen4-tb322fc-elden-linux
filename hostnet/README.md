@@ -12,9 +12,9 @@
 
 | 路径 | 内容 | 权威入口 |
 |---|---|---|
-| `scripts/` | 主机侧与设备侧网络/时间脚本（10 个：`host-nat-up.sh` `host-net-proxy.sh` `elden-net.sh` `net-egress.sh` `net-selfheal.sh` `net-up.sh` `net-up-manual.sh` `net-mtu-blackhole-lab.sh` `time-sync.sh` `elden-time-baseline.sh`） | 各脚本头注（`--help` / `--check`） |
+| [脚本](scripts/) | 主机网络与代理、设备网络与校时、[离线校时回放](scripts/test-time-baseline-offline.py) | 各脚本头注 |
 | `scripts/systemd/` | 宿主用户级 unit `host-net-proxy.service`（开机自启 + Bettbox 后起自愈） | 该 unit 头注安装步骤 |
-| `reports/` | 现行报告：`time-baseline-captive-portal-investigation-20261219.md`（`elden-time-baseline.service` 阻塞 boot 机理、实测与修法） | 报告 `§0` / `§7` |
+| [报告](reports/) | [启动阻塞与一次设备重启](reports/time-baseline-captive-portal-investigation-20261219.md) · [断网、跳转与锁竞争离线回放](reports/time-baseline-offline-20270101.md) | 区分启动耗时和脚本后台耗时 |
 | `waydroid-proxy/` | Waydroid 容器代理取证件：`blank_screen.rc`（容器默认路由注入的 init.rc 模板）+ 2 张 Play Store 截图（原 `waydroid/net/waydroid-proxy/`） | `waydroid/scripts/waydroid-proxy-setup.sh` |
 | `reference/` | 主机侧网络/代理上游或环境对照快照（暂空） | — |
 | `pitfalls/` | 本主题踩坑（网络/代理/时间类条目仍可经 `device/scripts/pitfall query` 检索） | — |
@@ -29,9 +29,8 @@
 - **主机下载慢/怀疑走错出口（教育网有线 vs 手机热点）** → `scripts/net-egress.sh`（`test|mirrors|all|status|revert`）
 - **设备 WiFi 不自愈（CA 信任链 0 字节 / PMTU 黑洞 / MTU 1500）** → `scripts/net-selfheal.sh`（`--check` 只读）
 - **设备 boot 起 WiFi / 无 NM 兜底** → `scripts/net-up.sh`、`scripts/net-up-manual.sh`
-- **设备冷起时钟 1970（RTC 不可写）** → `scripts/time-sync.sh`（openrc 线）、`scripts/elden-time-baseline.sh`（systemd 线）；
-  机理与修法见 `reports/time-baseline-captive-portal-investigation-20261219.md`
-- **PMTU 黑洞三臂实验（netns，可离线自检）** → `scripts/net-mtu-blackhole-lab.sh --self-test`
+- **设备冷起时钟停在 1970 年** → [time-sync](scripts/time-sync.sh) 与 [systemd 基线](scripts/elden-time-baseline.sh) 共用非阻塞锁。拿不到锁会让位；拿到锁不代表网络可用，HTTP 跳转也可能带 `Date`。
+- **PMTU 黑洞三臂实验（netns，可离线自检）** → [测试脚本](scripts/net-mtu-blackhole-lab.sh) `--self-test`
 
 ## 使用警告与约束
 

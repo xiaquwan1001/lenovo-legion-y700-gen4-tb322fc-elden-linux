@@ -1,0 +1,16 @@
+Offline fixtures only. baseline=9b914f6a31d8 sync=mirror=ce2aa16a131d units=6dee7385e035/15ff1485a6fb simple runtime=300/unset
+elden-time-baseline/portal: rc=0 virtual_s=180 poll=60 route=0 ntp=0 reply=- set_rc=- step_log=0 | DNS 可解析=在线/受限网
+elden-time-baseline/dns-http: rc=0 virtual_s=180 poll=60 route=0 ntp=0 reply=- set_rc=- step_log=0 | DNS 可解析=在线/受限网
+elden-time-baseline/offline: rc=0 virtual_s=185 poll=60 route=0 ntp=0 reply=- set_rc=- step_log=0 | 无 DNS（离线态）
+elden-time-baseline/busy: rc=0 virtual_s=0 poll=0 route=0 ntp=0 reply=- set_rc=- step_log=0 | 立即让位 exit 0
+elden-time-baseline/recover: rc=0 virtual_s=3 poll=2 route=0 ntp=0 reply=- set_rc=- step_log=0 | NTPSynchronized=yes（等待约 3 s）
+time-sync/portal: rc=0 virtual_s=125 poll=0 route=1 ntp=5 reply=302 set_rc=0 step_log=1 | tries=5 ntp_ok=1
+time-sync/dns-http: rc=0 virtual_s=125 poll=0 route=1 ntp=5 reply=200 set_rc=0 step_log=1 | tries=5 ntp_ok=1
+time-sync/offline: rc=0 virtual_s=130 poll=0 route=180 ntp=1 reply=timeout set_rc=- step_log=0 | tries=1 ntp_ok=1
+time-sync/busy: rc=0 virtual_s=0 poll=0 route=0 ntp=0 reply=- set_rc=- step_log=0 | lock yield; no log
+time-sync/recover: rc=0 virtual_s=27 poll=0 route=1 ntp=2 reply=- set_rc=- step_log=0 | tries=1 ntp_ok=0
+time-sync/portal-empty: rc=0 virtual_s=125 poll=0 route=1 ntp=5 reply=302 set_rc=- step_log=0 | tries=5 ntp_ok=1
+time-sync/bad-date: rc=0 virtual_s=125 poll=0 route=1 ntp=5 reply=200 set_rc=1 step_log=1 | tries=5 ntp_ok=1
+time-sync/fast: rc=0 virtual_s=60 poll=0 route=1 ntp=12 reply=200 set_rc=0 step_log=1 | tries=12 ntp_ok=1
+time-sync/slow: rc=0 virtual_s=145 poll=0 route=1 ntp=5 reply=200 set_rc=0 step_log=1 | tries=5 ntp_ok=1
+PASS 14 isolated replays (branch checks, not boot or time accuracy)
