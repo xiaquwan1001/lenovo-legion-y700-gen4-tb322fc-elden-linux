@@ -23,6 +23,7 @@
 - **H2-C1 启动与观察窗口** → [B5 临时服务对照](reports/h2-c1-early-unit-20270101.md) · [B6 真实 udevd 激活前后样与迟到回读](reports/h2-c1-early-udevd-20270101.md) · [B7 独立 ext4 文件跨启动读回与复用拒收](reports/h2-c1-early-file-20270101.md)（末节 B7.HW 同根真机诊断仅 P1 草稿，未上机、未部署） · [K3 同核改变写者注册次序](reports/h2-c1-tail-qemu-20270101.md)。另见 [B8 逐笔复算与错轮反例](reports/h2-c1-early-samples-20270101.md) · [B9 ext4 共块与只读恢复](reports/h2-c1-early-ext4-20270101.md) · [B10 未卸载时的原件与恢复副本](reports/h2-c1-early-cut-20270101.md)。隔离实验和离线回放都不是设备放行依据。
 - **H2-C1 日志时间** → [B11 同启动两次读尾与 udevd 激活](reports/h2-c1-early-clock-20270101.md)。3/3 普通轮激活晚于早读尾、早于 Started 日志；用首次后样代替激活会判反。
 - **H2-C1 防重发与切根** → [B12 宿主单次消费账](reports/h2-c1-early-ledger-20270101.md) · [B13 双阶段 `/init` 交接](reports/h2-c1-early-handoff-20270101.md)。空槽不是重发依据；无盘 QEMU 中移交 `/run` 后 2/2 有回执，额外挂载覆盖后 0/2。
+- **H2-C1 实际根归属** → [B14 生产、RAM、回生产三阶段核对](reports/h2-c1-early-root-20270101.md)。同标签或同 UUID 不够，需对上本轮挂载、文件和底层分区；真机可归属 0 组。
 - **做风险操作前起/切取证窗** → `scripts/forensic-channel.sh --arm <label>` → 做操作 → `--collect <label>`
   （落 `device/out/forensics/<label>/`；判据/纪律见脚本头注与 `reports/forensic-channel-serial-ramoops-20261219.md`）
 - **当前通道是否就绪（只读门）** → `scripts/forensic-channel.sh --check`（全绿 rc=0；红 rc=1；证据不足 SKIP rc=3）
