@@ -15,7 +15,7 @@
 | [H2-C1 UFS2 真机健康对照 A4.C](../../usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md) | 截至 17:05：C0 恢复读回 4/4，严格 LINE 2/4，全项合格 1/4；C1 探针前回退，合格 0 次，连续配对 0 对。生产未部署变体 |
 | [H2-C1 派发与 C2 复核](../../usb/reports/dwc3-v19-h2-c1-a3-dispatch-20261231.md#2027-01-01-第二批取证与-c2-复核) | 4 次恢复仅 1 次全过，暂不重开健康配对；C1 回退与 C0 晚期打印分开调查 |
 | [B2 后继 ABL](../../usb/reports/dwc3-v19-h2-c1-a4-abl-20270101.md) · [B4 RAM 快照](../../usb/reports/dwc3-v19-h2-c1-a4-snapshots-20270101.md) | 后继均报 PSHOLD；96 轮仅回退轮缺 dmesg，不能定位复位 |
-| [B3 早期见证](../../usb/reports/dwc3-v19-h2-c1-a4-early-20270101.md) · [B5 私有接口](../../../forensic/reports/h2-c1-early-unit-20270101.md) | 跨核 pstore 后端不同；无总线的临时服务对照不能替代 udevd |
+| [B3 早期见证](../../usb/reports/dwc3-v19-h2-c1-a4-early-20270101.md) · [B5 私有接口](../../../forensic/reports/h2-c1-early-unit-20270101.md) · [B6 真实 udevd](../../../forensic/reports/h2-c1-early-udevd-20270101.md) | 跨核 pstore 后端不同；两组隔离 QEMU 各 3/3 取得激活前后样、2/2 迟到仅回读，跨启动留存未证实 |
 | [K2 诊断增量](../../usb/reports/dwc3-v19-h2-c1-a4-tail-debug-20270101.md) · [K3 QEMU](../../../forensic/reports/h2-c1-tail-qemu-20270101.md) | 只多读非末命中后的第一条，2 组各 9/9；诊断仍拒收，未部署 |
 | [H2-C1 B1 启动回退取证](../../usb/reports/dwc3-v19-h2-c1-a4-boot-evidence-20270101.md) | 两次 C1 实参相同；回退轮日志至 8.628183 s，后继有 EXT4 恢复和 journal 异常关闭记录。支持非正常收尾，复位源未证实 |
 | [H2-C1 K1 晚期诊断帧](../../usb/reports/dwc3-v19-h2-c1-a4-tail-20270101.md) | C0 #3、#4 都命中重启行但不是末条。旧帧未记录命中位置或下一条，无法确定后继条数与写者；仅提出诊断扩展，不改变严格 LINE |

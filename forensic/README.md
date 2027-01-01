@@ -20,7 +20,7 @@
 ## 按问题找入口
 
 - **H2-C1 串口与重启** → [晚期重启原行和独立出口](reports/h2-c1-late-restart-20261230.md) · [A3.4：Plymouth 与 UFS 配对](reports/h2-c1-a3-ufs-pair.md) · [A4.8：模拟 ACM 断开与重绑](reports/h2-c1-ufs-acm-20270101.md)。先导 5 个客体中 4 个读到重启原行并复位，1 个截止时只有初始 ARM 帧；定时 sham/bind 配对延到 165 s 后 2 个 sham 仍为 ARM、2 个 bind 均复位但服务路径分 Started 与 timeout/SIGKILL。追加的 6 轮 PTY 探针中 4 轮默认配置见成功 TIOCCONS 与 PID1 写余量归零，2 轮 `plymouth.nolog` 无 TIOCCONS、串口写等待仍在但 PID1 经超时清理后复位；均为 QEMU，不证明真机根因。
-- **H2-C1 启动与观察窗口** → [B5 切根后读取服务激活时刻](reports/h2-c1-early-unit-20270101.md) · [K3 同核改变写者注册次序](reports/h2-c1-tail-qemu-20270101.md)。均在隔离客体运行，不是设备放行依据。
+- **H2-C1 启动与观察窗口** → [B5 临时服务对照](reports/h2-c1-early-unit-20270101.md) · [B6 真实 udevd 激活前后样与迟到回读](reports/h2-c1-early-udevd-20270101.md) · [K3 同核改变写者注册次序](reports/h2-c1-tail-qemu-20270101.md)。均在隔离客体运行，不是设备放行依据。
 - **做风险操作前起/切取证窗** → `scripts/forensic-channel.sh --arm <label>` → 做操作 → `--collect <label>`
   （落 `device/out/forensics/<label>/`；判据/纪律见脚本头注与 `reports/forensic-channel-serial-ramoops-20261219.md`）
 - **当前通道是否就绪（只读门）** → `scripts/forensic-channel.sh --check`（全绿 rc=0；红 rc=1；证据不足 SKIP rc=3）
