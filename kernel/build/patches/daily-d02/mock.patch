@@ -38,11 +38,11 @@
 +                (Path(F['O'])/'D02/hooks.sh').write_text('exit 99')
 +            if argv==['unstage'] and case=='both': reply(code=76)
 +            if candidate and argv==['run'] and case=='both': reply(code=37)
-+            if name=='probe' and SUITE!='legacy' and (case=='ok' or case.startswith(('dpms-', 'render-'))):
++            if name=='probe' and SUITE!='legacy' and (case=='ok' or case.startswith(('dpms-', 'render-', 'light-'))):
 +                probe = Path(F['O'])/'D02/d02-dpms-window.sh'
 +                if candidate and argv==['run']:
 +                    if case=='dpms-drift': probe.with_name('d02-dpms.py').write_text('changed')
-+                    if case in ('dpms-short','render-short'): F['D02_RUN_END']=str(time.monotonic()+(799 if case=='dpms-short' else 1299))
++                    if case in ('dpms-short','render-short'): F['D02_RUN_END']=str(time.monotonic()+(799 if case=='dpms-short' else 1349))
 +                os.execv('/usr/bin/bash', ['bash', str(probe), *argv])
          assert argv in (['run'],['restore'],['stage'],['unstage'],['health'],['wake'])
 @@ -207,3 +229,3 @@
@@ -90,8 +90,8 @@
 +        payload += dpms['install'](W)
 +        if case in ('D02-no-consumer','D02-no-render'): payload.remove(W/('d02-dpms.py' if case=='D02-no-consumer' else 'd02-render.py'))
 +        pinned = new(W/'inputs.sha256', sums([hooks,W/'probe.sh',*payload]))
-+        review.update(HOOKS_SHA256=sha(hooks), INPUTS_SHA256=sha(pinned), PROBE_TIMEOUT='1950')
-+        if case=='D02-short-dpms': review['PROBE_TIMEOUT']='1949'
++        review.update(HOOKS_SHA256=sha(hooks), INPUTS_SHA256=sha(pinned), PROBE_TIMEOUT='2000')
++        if case=='D02-short-dpms': review['PROBE_TIMEOUT']='1999'
 +        if case=='D02-short': review['PROBE_TIMEOUT']='200'
 +        if case=='D02-expired': review['UNTIL']='1'
 +        if case=='D02-missing-hook': review.pop('HOOKS_SHA256')
@@ -115,7 +115,7 @@
 +    ('active-a',65,0,0), ('ssh-timeout',124,1,0), ('bl-slot',1,0,0),
 +]
 +PRE += list(dpms['PRE'])
-+if SUITE in ('render','dpms'): D02 = [row for row in D02 if row[0]=='ok']
++if SUITE in ('render','dpms','light'): D02 = [row for row in D02 if row[0]=='ok']
 +if SUITE=='legacy':
 +    D02 = [('ok',0,1,1), ('blank-split',0,1,1), ('blank-stale',0,1,1), ('blank-missing',0,1,1)]
 +else: D02 += dpms['cases'](SUITE)
@@ -170,7 +170,7 @@
 +            order = {'active-a':[], 'stage-fail':staged+['unstage'], 'bl-slot':staged,
 +                     'wrong-uts':staged, 'ssh-timeout':staged, 'lost-mode':healthy+['run'],
 +                     'health-fail':healthy+['unstage'], 'core-skip':healthy+['restore','unstage'],
-+                     'dpms-lost':healthy+['run'], 'render-lost':healthy+['run'], 'double-fault':normal}.get(key, (normal+['unstage'] if reboot else normal) if ram else base)
++                     'dpms-lost':healthy+['run'], 'render-lost':healthy+['run'], 'light-lost':healthy+['run'], 'double-fault':normal}.get(key, (normal+['unstage'] if reboot else normal) if ram else base)
 +            must(actions==order,'D02-hooks')
 +            if key in ('ok','probe-signal','both','probe-error','cleanup-error'):
 +                must(blank==1 and sample==2 and soft==1, 'D02-lifecycle')

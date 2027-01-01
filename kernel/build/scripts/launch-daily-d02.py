@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-WINDOW_SHA = '84b86c67a0cb8e74819337f147237002d01810c9e95f702285fbaaeba382fe40'
+WINDOW_SHA = '093d74d430620a21c881ee6b43dd43d33aa467fa60aed29ea73fbbb4584a2699'
 
 
 class Stop(Exception):
@@ -81,7 +81,7 @@ def preflight():
     until, timeout = int(data.pop('UNTIL')), int(data.pop('PROBE_TIMEOUT'))
     now = time.time()
     require(len(rows) == len(expected) + 2 and data == expected and now + 3600 < until < now + 86400
-            and 1950 <= timeout < 2580, 'invalid review or budget')
+            and 2000 <= timeout < 2580, 'invalid review or budget')
     manifest(h09, {window, Path(__file__).resolve()})
     manifest(w / 'inputs.sha256', {w / f for f in ('probe.sh', 'hooks.sh', 'service', 'on-device.sh',
                                                    'boot-stage.sh', 'elden-dpu-trace.service',

@@ -78,7 +78,7 @@ def verify(key, env, ops, events, must):
     isolated = case in ('lost', 'timeout', 'busy', 'boot', 'both', 'pid', 'readback')
     dpms = case in ('ok', 'clock', 'gap', 'readback')
     actions = [a[1].split('guard.sh ')[1].split()[0] for a in ops if a[0] == 'ssh' and 'guard.sh ' in a[1]]
-    expected = ['inventory'] + ['render'] * (not early) + ['capture'] * dpms + ['restore'] * (case != 'lost')
+    expected = ['inventory'] + ['render'] * (not early) + ['brightness', 'capture'] * dpms + ['restore'] * (case != 'lost')
     must(actions == expected, 'render-order')
     gets = [a for a in ops if a[0] == 'get']
     must(len(gets) == int(fetched) + 4 * dpms and (not fetched or gets[0][1] == str(tmp / 'render.pack')),
@@ -95,7 +95,7 @@ def verify(key, env, ops, events, must):
         must(not (w / 'started').exists(), 'no-producer')
         return
     if not isolated and not dpms:
-        must((w / 'restore.log').read_text() == 'restore=card1-DSI-1 panel On 0 renderD129\nremoved\n',
+        must((w / 'restore.log').read_text() == 'restore=card1-DSI-1 aw99706-backlight On 0 renderD129 913 913\nremoved\n',
              'render-on-readback')
     must((e / 'renderer.txt').exists() == dpms, 'no-false-render-verdict')
     if dpms:

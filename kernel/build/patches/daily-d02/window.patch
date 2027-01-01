@@ -8,8 +8,8 @@
 +    if CARD == 'D02':
 +        check(approval['HOOKS_SHA256'] == sha(W / 'hooks.sh') and
 +              approval['INPUTS_SHA256'] == sha(W / 'inputs.sha256'), 'D02 fixture not reviewed')
-+        # Render + DPMS: four puts, two long SSH, five gets and verification.
-+        check(1950 <= int(approval['PROBE_TIMEOUT']) < BUDGET * .85, 'D02 probe budget')
++        # Render + brightness + DPMS: four puts, two long and three short SSH, five gets.
++        check(2000 <= int(approval['PROBE_TIMEOUT']) < BUDGET * .85, 'D02 probe budget')
      if CARD == 'D01':
 @@ -335,2 +342,7 @@
          left = min(limit, end - time.monotonic())

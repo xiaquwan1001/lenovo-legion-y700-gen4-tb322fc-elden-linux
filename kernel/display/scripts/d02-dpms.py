@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline D02 DPMS evidence check only. Never runs the probe or signs off D02."""
+"""Offline D02 brightness and DPMS evidence check only. Never runs the probe or signs off D02."""
 import argparse
 import csv
 from decimal import Decimal
@@ -114,7 +114,33 @@ def snapshot(path, phase):
     return match[1], uptime, body
 
 
-def difference(root, probe_boot, start, end, base, render_after=None):
+def brightness(args):
+    """Read the guard's small, inline SSH receipt, independently of DPMS."""
+    root = args.bundle.parent
+    remote, gpu, original, cookie = args.brightness
+    require(re.fullmatch(r'/tmp/d02-dpms\.[a-zA-Z0-9]{10}', remote) and
+            re.fullmatch(r'renderD[0-9]+', gpu) and re.fullmatch(r'card[0-9]+-DSI-[0-9]+', args.connector)
+            and args.backlight == 'aw99706-backlight' and re.fullmatch(r'[0-9]+:[0-9]+', cookie)
+            and re.fullmatch(r'[1-9][0-9]{0,3}', original) and int(original) <= 4095, 'light inventory')
+    require(lines(root / 'brightness.rc') == ['0'], 'brightness.rc')
+    rows = lines(root / 'brightness.log')
+    window = ' '.join((remote, args.uts, args.boot_id, args.connector, args.backlight, gpu, original, cookie))
+    require(len(rows) == 7 and rows[0] == 'D02B1 ' + window and rows[-1] == 'END 0 0', 'light receipt')
+    boot, when, _ = snapshot(args.render_after, 'AFTER')
+    require(boot == args.boot_id, 'light boot')
+    values = [('BASE', original), ('LOW', '512'), ('MID', '2048'), ('HIGH', '3072'), ('RESTORED', original)]
+    result = ['stage\ttarget\tbrightness\tactual_brightness\tmax_brightness\tdpms\tbl_power\tuptime\tverdict']
+    for line, (stage, value) in zip(rows[1:-1], values, strict=True):
+        expected = f'{stage} {value} {value} {value} 4095 On 0 '
+        require(line.startswith(expected) and re.fullmatch(TIME, line[len(expected):]), f'light {stage}')
+        stamp = Decimal(line[len(expected):])
+        require(stamp >= when + (0 if stage == 'BASE' else 1), f'light clock {stage}')
+        when = stamp
+        result.append(line.replace(' ', '\t') + '\tOFFLINE_ONLY')
+    return when, '\n'.join(result) + '\n'
+
+
+def difference(root, probe_boot, start, end, base, render_after=None, light_end=None):
     boot, t0, before = snapshot(root / 'before.log', 'BEFORE')
     other, t1, after = snapshot(root / 'after.log', 'AFTER')
     require(probe_boot == boot == other and t0 <= start and end <= t1, 'boot or coverage mismatch')
@@ -128,9 +154,11 @@ def difference(root, probe_boot, start, end, base, render_after=None):
         prior_boot, prior_end, prior = snapshot(render_after, 'AFTER')
         require(prior_boot == boot and prior_end <= t0 and before[:len(prior)] == prior,
                 'discontinuity between render and DPMS')
+        require(light_end is None or light_end <= t0, 'discontinuity between brightness and DPMS')
         # Include messages from the transfer and review gap, not just the cycles.
         before = prior
-        watch = {**WATCH, 'GPU': GPU_WATCH}
+        watch = {**WATCH, 'GPU': GPU_WATCH,
+                 'BACKLIGHT': fr'(?:aw99706|backlight).*(?:{FAULT})|(?:{FAULT}).*(?:aw99706|backlight)'}
     tail = after[len(before):]
     hits = {}
     for key, pattern in watch.items():
@@ -150,8 +178,25 @@ def main():
     parser.add_argument('--connector', required=True, help='expected full cardN-DSI-M')
     parser.add_argument('--backlight', required=True, help='expected backlight basename')
     parser.add_argument('--render-after', type=Path, help='require contiguous evidence from prior load')
-    parser.add_argument('--out', type=Path, help='new TSV, default BUNDLE/dpms.tsv')
+    parser.add_argument('--brightness', nargs=4, metavar=('REMOTE', 'GPU', 'ORIGINAL', 'COOKIE'),
+                        help='also verify brightness.log and brightness.rc next to BUNDLE')
+    parser.add_argument('--brightness-only', action='store_true', help='check before allowing DPMS')
+    parser.add_argument('--out', type=Path, help='new TSV, default BUNDLE/dpms.tsv for cycle checks')
     args = parser.parse_args()
+    if args.brightness and not args.render_after:
+        parser.error('brightness needs --render-after')
+    if args.brightness_only:
+        if not args.brightness or not args.out:
+            parser.error('--brightness-only needs --brightness and --out')
+        try:
+            _, report = brightness(args)
+            with args.out.open('x', encoding='utf-8') as out:
+                out.write(report)
+        except (ValueError, OSError) as exc:
+            print('REJECT', exc, file=sys.stderr)
+            return 1
+        print('OFFLINE_ONLY brightness=3/3 restored=1')
+        return 0
     root = args.bundle
     rows, rc, reason = [], 'unknown', ''
     try:
@@ -162,7 +207,8 @@ def main():
         evidence = probe(root / 'probe.log', args.connector, args.backlight, rows,
                          args.uts, args.boot_id)
         require(rc == '0', f'probe.rc={rc}')
-        difference(root, *evidence, args.render_after)
+        last = brightness(args)[0] if args.brightness else None
+        difference(root, *evidence, args.render_after, last)
     except ValueError as exc:
         reason = str(exc)
     verdict = 'REJECT' if reason else 'OFFLINE_ONLY'

@@ -4,7 +4,7 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$(readlink -f "$0")")/../../.."
-case ${1:-full} in full|legacy|d02|dpms|render) suite=${1:-full} ;; *) exit 64 ;; esac
+case ${1:-full} in full|legacy|d02|dpms|render|light) suite=${1:-full} ;; *) exit 64 ;; esac
 [[ $# -le 1 ]]
 archive=$PWD/kernel/build/reports/artifacts/daily-elden
 base=$archive-20261230T044140Z/H09
@@ -16,7 +16,7 @@ export RUN=${work##*/daily-} TASK=H09
 mkdir "$work"/{H09,D02}
 cp "$base"/{window.sh,mock.py.txt,run-mock.sh} "$work/H09/"
 mkdir "$work/H09/dpms"
-cp kernel/build/scripts/{d02-dpms-window.sh,test-daily-d02-dpms.py,test-daily-d02-render.py} \
+cp kernel/build/scripts/{d02-dpms-window.sh,test-daily-d02-dpms.py,test-daily-d02-render.py,test-daily-d02-light.py} \
     kernel/display/scripts/{d02-dpms-guard.sh,d02-dpms-capture.sh,g1-22-dpms-test.sh,d02-dpms.py} \
     kernel/display/scripts/{d02-render-capture.sh,d02-render.py,test-d02-render.py} \
     kernel/display/scripts/{test-d02-dpms-capture.py,test-d02-dpms.py,test-g1-22-dpms.py} "$work/H09/dpms/"
@@ -54,5 +54,5 @@ bash "$work/H09/run-mock.sh"
 awk -F '\t' -v suite="$suite" '
     NR>1 {n++; if ($NF!="PASS" || $(NF-1)!=0) bad++; if ($2=="D02") d++}
     END {printf "suite=%s cases=%d D02=%d bad=%d\n",suite,n,d,bad;
-         exit bad || d!=(suite=="legacy"?4:suite=="dpms"?19:suite=="render"?29:77) || n!=d+(suite=="full"?55:0)}
+         exit bad || d!=(suite=="legacy"?4:suite=="dpms"?19:suite=="render"?29:suite=="light"?31:107) || n!=d+(suite=="full"?55:0)}
 ' "$work"/H09/isolated.*/mock.tsv

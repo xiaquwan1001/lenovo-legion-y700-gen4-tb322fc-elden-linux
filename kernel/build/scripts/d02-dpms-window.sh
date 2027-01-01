@@ -20,9 +20,11 @@ short() { S_TIMEOUT=20 "$ctl" ssh "$1"; }
 read_panel() {
     local -a lines
     mapfile -t lines < "$W/inventory"
-    [[ ${#lines[@]} == 1 && ${lines[0]} =~ ^(card[0-9]+-DSI-[0-9]+)\ ([[:alnum:]_][[:alnum:]_.:-]*)\ On\ 0\ (renderD[0-9]+)$ ]] || return 65
+    local pattern='^(card[0-9]+-DSI-[0-9]+) (aw99706-backlight) On 0 (renderD[0-9]+) ([1-9][0-9]{0,3}) ([0-9]+:[0-9]+)$'
+    [[ ${#lines[@]} == 1 && ${lines[0]} =~ $pattern ]] || return 65
     dsi=${BASH_REMATCH[1]} bl=${BASH_REMATCH[2]} gpu=${BASH_REMATCH[3]}
-    [[ $bl != na ]] || return 65
+    original=${BASH_REMATCH[4]} cookie=${BASH_REMATCH[5]}
+    (( original <= 4095 )) || return 65
 }
 
 if [[ $1 == restore ]]; then
@@ -38,11 +40,13 @@ if [[ $1 == restore ]]; then
     expected=removed
     if [[ -e $W/started ]]; then
         read_panel
-        args=" $dsi $bl $gpu" power='On 0'
-        if [[ -e $W/dpms-started ]]; then args+=' dpms'; power='Off 4'; fi
-        expected="restore=$dsi $bl $power $gpu"$'\nremoved'
+        stage=render power='On 0'
+        if [[ -e $W/brightness-started ]]; then stage=brightness; fi
+        if [[ -e $W/dpms-started ]]; then stage=dpms; power='Off 4'; fi
+        args=" $dsi $bl $gpu $original $cookie $stage"
+        expected="restore=$dsi $bl $power $gpu $original $original"$'\nremoved'
     fi
-    short "cd $tmp && sh ./$guard restore $UTS $BOOT_ID$args" > "$W/restore.log"
+    short "cd $tmp && sh ./$guard restore $UTS $BOOT_ID$args" > "$W/restore.log" 2> "$W/restore.err"
     [[ $(<"$W/restore.log") == "$expected" ]] || exit 74
     exit 0
 fi
@@ -68,8 +72,8 @@ put d02-render-capture.sh
 remaining() {
     python3 -IB -c 'import os,time,sys; sys.exit(0 if float(os.environ["D02_RUN_END"]) - time.monotonic() > int(sys.argv[1]) else 124)' "$1"
 }
-# One bounded render SSH + one get + local work, then the full DPMS budget.
-remaining 1300
+# 500s render, 50s brightness (one 20+5 SSH with inline log), 800s DPMS.
+remaining 1350
 : > "$W/started"
 rc=0
 S_TIMEOUT=360 "$ctl" ssh "cd $tmp && sh ./$guard render $UTS $BOOT_ID $dsi $bl $gpu" > "$W/render.receipt" || rc=$?
@@ -91,12 +95,25 @@ fetch_render || post=$?
 printf '%s\n' "$post" > "$W/render.consume.rc"
 if (( rc || post )); then exit "$((rc ? rc : post))"; fi
 
+remaining 850
+: > "$W/brightness-started"
+rc=0
+nodes="$UTS $BOOT_ID $dsi $bl $gpu $original $cookie"
+short "cd $tmp && sh ./$guard brightness $nodes" > "$W/brightness.log" || rc=$?
+printf '%s\n' "$rc" > "$W/brightness.rc" || exit "$((rc ? rc : 74))"
+(( ! rc )) || exit "$rc"
+check_inputs || exit 65
+verify=(python3 -IB "$D/d02-dpms.py" "$bundle" --uts "$UTS" --boot-id "$BOOT_ID"
+        --connector "$dsi" --backlight "$bl" --render-after "$W/render/after.log"
+        --brightness "$tmp" "$gpu" "$original" "$cookie")
+"${verify[@]}" --brightness-only --out "$E/brightness.tsv" > "$W/brightness.verdict" 2>&1
+
 # 360+5 for ssh, 4*(60+5+15+5) for the normal gets, 95 for local
 # verification and overhead. H09 separately caps the group and recovery.
 remaining 800
 : > "$W/dpms-started"
 rc=0
-S_TIMEOUT=360 "$ctl" ssh "cd $tmp && sh ./$guard capture $UTS $BOOT_ID $dsi $bl $gpu" > "$W/receipt" || rc=$?
+S_TIMEOUT=360 "$ctl" ssh "cd $tmp && sh ./$guard capture $nodes" > "$W/receipt" || rc=$?
 printf '%s\n' "$rc" > "$W/capture.rc"
 
 # No receipt means no safe fetch (including timeout/disconnect). Never retry.
@@ -115,8 +132,7 @@ fetch() {
     done
     [[ ${#seen[@]} == 4 || $rc != 0 ]] || return 74
     check_inputs || return 65
-    python3 -IB "$D/d02-dpms.py" "$bundle" --uts "$UTS" --boot-id "$BOOT_ID" \
-        --connector "$dsi" --backlight "$bl" --render-after "$W/render/after.log" --out "$E/dpms.tsv" > "$W/verdict" 2>&1
+    "${verify[@]}" --out "$E/dpms.tsv" > "$W/verdict" 2>&1
 }
 post=0
 fetch < "$W/receipt" || post=$?

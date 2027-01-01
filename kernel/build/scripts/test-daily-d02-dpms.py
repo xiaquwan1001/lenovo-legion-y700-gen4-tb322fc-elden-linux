@@ -12,6 +12,8 @@ HERE = Path('/in/dpms')
 FILES = ('d02-dpms-window.sh', 'd02-dpms-guard.sh', 'g1-22-dpms-test.sh',
          'd02-dpms-capture.sh', 'd02-render-capture.sh', 'd02-dpms.py', 'd02-render.py')
 render = runpy.run_path(str(HERE / 'test-daily-d02-render.py'))
+light = runpy.run_path(str(HERE / 'test-daily-d02-light.py'))
+LAMP = light['LAMP']
 PRE = ('no-consumer', 'short-dpms', 'no-render')
 # case, H09 exit, simulated RAM entries, ordinary returns
 CASES = [(key, 65, 0, 0) for key in PRE[:2]] + [
@@ -26,7 +28,8 @@ CASES = [(key, 65, 0, 0) for key in PRE[:2]] + [
 
 def cases(suite):
     extra = [('no-render', 65, 0, 0), *render['CASES']]
-    return ([] if suite == 'render' else CASES) + ([] if suite == 'dpms' else extra)
+    lights = [('light-' + k, rc, 1, reboots) for k, (rc, reboots, _) in light['CASES'].items()]
+    return {'render': extra, 'dpms': CASES, 'light': lights}.get(suite, CASES + extra + lights)
 
 
 def install(directory):
@@ -81,10 +84,12 @@ def device(case, argv, state, reply, uts, boot):
     prefix = f'cd {tmp} && sh ./{guard} '
     assert cmd.startswith(prefix)
     action, *args = cmd[len(prefix):].split()
-    assert action in ('inventory', 'render', 'capture', 'restore') and args[:2] == [uts, boot]
-    nodes = ['card1-DSI-1', 'panel', 'renderD129']
-    if action == 'restore' and state.get('started'):
-        nodes.append('dpms')
+    assert action in ('inventory', 'render', 'brightness', 'capture', 'restore') and args[:2] == [uts, boot]
+    nodes = ['card1-DSI-1', LAMP, 'renderD129']
+    if action != 'render' and state.get('rendered'):
+        nodes.extend(state['light'])
+        if action == 'restore':
+            nodes.append('dpms' if state.get('started') else 'brightness' if state.get('lit') else 'render')
     assert args[2:] == (nodes if action == 'render' or state.get('rendered') else [])
     assert os.environ['S_TIMEOUT'] == ('360' if action in ('render', 'capture') else '20')
     if action == 'render':
@@ -95,15 +100,18 @@ def device(case, argv, state, reply, uts, boot):
             reply(code=255)
         if case in ('render-timeout', 'render-busy'):
             reply(code=124)
+    if action == 'brightness':
+        assert not state.get('lit') and state.get('rendered')
+        state['lit'] = True
     if action == 'capture':
-        assert not state.get('started')
+        assert not state.get('started') and state.get('lit')
         state['started'] = True
         if case == 'dpms-lost':
             state['mode'] = 'unknown'
             reply(code=255)
         if case == 'dpms-timeout':
             reply(code=124)
-    if action == 'restore' and case in ('dpms-busy', 'dpms-both', 'render-busy', 'render-both'):
+    if action == 'restore' and case in ('dpms-busy', 'dpms-both', 'render-busy', 'render-both', 'light-busy'):
         # Actual nonblocking lock conflict, not a canned return code.
         import fcntl
         fd = os.open(tmp, os.O_RDONLY)
@@ -112,6 +120,10 @@ def device(case, argv, state, reply, uts, boot):
             'dpms-both': 'on-rc', 'dpms-copy': 'truncated'}.get(case, 'normal')
     result = simulate(tmp, action, args, render['FAKE'].get(case, fake), case)
     receipt = result.stdout.removesuffix('\n')
+    if action == 'inventory' and not result.returncode:
+        state['light'] = receipt.split()[-2:]
+    if action == 'brightness':
+        reply(*light['alter'](tmp, case, receipt, result.returncode, state))
     if action == 'render' and not result.returncode:
         receipt = render['alter'](tmp, receipt, case)
     reply(receipt, result.returncode)
@@ -122,7 +134,7 @@ def simulate(tmp, action, args, fake, case):
     test = runpy.run_path(str(HERE / 'test-d02-dpms-capture.py'))
     fixture = test['F']
     panel = Path('sys/class/drm/card1-DSI-1/dpms')
-    backlight = Path('sys/class/backlight/panel/bl_power')
+    backlight = Path('sys/class/backlight') / LAMP / 'bl_power'
     boot = Path('proc/sys/kernel/random/boot_id')
     tablet = Path('/tmp') / ('tablet-' + Path.cwd().name)
     if action == 'inventory':
@@ -130,6 +142,7 @@ def simulate(tmp, action, args, fake, case):
             for name in ('sys', 'proc', 'run'):
                 (root / name).rename(tmp / name)
         (tmp / boot).write_text(args[1] + '\n')
+        light['setup'](tmp, case)
         (tmp / 'dev/dri').mkdir(parents=True)
         (tmp / 'dev/dri/renderD129').touch()
         if case == 'render-nodes':
@@ -143,9 +156,11 @@ def simulate(tmp, action, args, fake, case):
         marker = "echo '[  122.000000] marker'"
         if case == 'render-gap':
             marker += "; echo '[  172.000000] GPU reset'"
+        if case == 'light-driver':
+            marker += "; echo '[  174.000000] aw99706: write failed'"
         return script.replace('old vblank timeout', 'old GMU firmware fault').replace(
             "echo '[    2.000000] ready'", "echo '[    2.000000] ready'; " + marker).replace(
-            'now=42', 'now=172')
+            'now=42', 'now=176')
 
     outer = version(ring(test['OUTER']))
     if action == 'render':
@@ -164,6 +179,7 @@ def simulate(tmp, action, args, fake, case):
     # sysfs state readable. Do not help the guard clean any payload or logs.
     body = fixture['remap']((HERE / FILES[1]).read_text())
     body = body.replace('/dev/dri/', './dev/dri/').replace('[ -c "$1" ]', '[ -f "$1" ]')
+    body = light['instrument'](body, tmp, action, case)
     if action == 'restore':
         tablet.mkdir()
         for name in ('sys', 'proc', 'dev', 'bin', 'run', 'calls', 'queries', 'reads', 'argv',
@@ -180,7 +196,8 @@ def simulate(tmp, action, args, fake, case):
     helpers = outer[outer.index('stat()'):].replace('stat() { echo 0:700; }',
         'stat() { if [ "$*" = "-c %u:%a ." ]; then echo 0:700; else command stat "$@"; fi; }')
     (tmp / FILES[1]).write_text(helpers + body)
-    env = dict(PATH='./bin:/usr/bin', CASE=fake, PANEL=str(panel), BL_FILE=str(backlight), DEST=':1.42')
+    env = dict(PATH='./bin:/usr/bin', CASE=fake, FAULT=case.removeprefix('light-'),
+               PANEL=str(panel), BL_FILE=str(backlight), DEST=':1.42')
     return sp.run(['sh', './' + FILES[1], action, *args], cwd=tmp, env=env, timeout=7,
                   stdin=sp.DEVNULL, stdout=sp.PIPE, text=True)
 
@@ -188,6 +205,10 @@ def simulate(tmp, action, args, fake, case):
 def verify(key, env, calls, events, must):
     path = Path(env['W']) / 'round-1/candidate'
     args = [a for tool, a in calls if tool == 'device-ctl' and '/tmp/d02-dpms.' in ' '.join(a)]
+    if key == 'ok' or key.startswith('light-'):
+        light['verify'](key, env, args, events, must)
+        if key != 'ok':
+            return
     if key == 'ok' or key.startswith('render-'):
         render['verify'](key, env, args, events, must)
         if key != 'ok':
@@ -224,7 +245,7 @@ def verify(key, env, calls, events, must):
             must(all(r['bundle_verdict'] == ('OFFLINE_ONLY' if ok else 'REJECT') for r in rows), 'verdict')
             if ok:
                 must(Path('/tmp/tablet-D02-ok/calls').read_text().splitlines() == ['true', 'false'] * 20 + ['true'], 'requests')
-                must((path / 'restore.log').read_text() == 'restore=card1-DSI-1 panel Off 4 renderD129\nremoved\n', 'off-readback')
+                must((path / 'restore.log').read_text() == f'restore=card1-DSI-1 {LAMP} Off 4 renderD129 913 913\nremoved\n', 'off-readback')
                 for line in (path / 'receipt').read_text().splitlines()[1:]:
                     want, name = line.split()
                     must(hashlib.sha256((path / name).read_bytes()).hexdigest() == want, 'receipt-sha')

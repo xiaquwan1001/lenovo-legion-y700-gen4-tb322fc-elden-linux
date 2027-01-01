@@ -66,7 +66,49 @@ def consume(label, root, error, pairs):
     print(f'{label:20} rc={p.returncode}', p.stderr.strip() or p.stdout.strip())
 
 
+def test_brightness():
+    remote = '/tmp/d02-dpms.1234567890'
+    header = f'D02B1 {remote} mock {BOOT} card1-DSI-1 aw99706-backlight renderD129 1024 9:81'
+    log = '\n'.join([header, 'BASE 1024 1024 1024 4095 On 0 203.03', 'LOW 512 512 512 4095 On 0 204.05',
+                     'MID 2048 2048 2048 4095 On 0 205.05', 'HIGH 3072 3072 3072 4095 On 0 206.06',
+                     'RESTORED 1024 1024 1024 4095 On 0 207.20', 'END 0 0', ''])
+    variants = [('1024 9:81', '1025 9:81'), ('9:81', '9:80'), (BOOT, BOOT[::-1]), ('card1-', 'card2-'),
+                ('4095', '4094'), ('On 0', 'On 4'), ('512 512 512', '512 511 512'),
+                ('2048 2048 2048', '2048 2048 511'), ('RESTORED 1024 1024 1024', 'RESTORED 1024 1024 512'),
+                ('203.03', '202.99'), ('205.05', '205.04'), ('END 0 0', 'END 0 0\nEND 0 0'),
+                ('END 0 0\n', 'END 0 0'), ('END 0 0', 'END 0 0\0'), ('\n', '\r\n')]
+    with tempfile.TemporaryDirectory(prefix='d02-light-') as tmp:
+        root = Path(tmp)
+        raw, rc, out = (root / ('brightness.' + suffix) for suffix in ('log', 'rc', 'tsv'))
+        (root / 'after.log').write_text(AFTER)
+        cmd = [sys.executable, '-IB', HERE / 'd02-dpms.py', root / 'dpms', '--brightness-only',
+               '--brightness', remote, 'renderD129', '1024', '9:81', '--uts', 'mock', '--boot-id', BOOT,
+               '--connector', 'card1-DSI-1', '--backlight', 'aw99706-backlight',
+               '--render-after', root / 'after.log', '--out', out]
+
+        def check(data, status, expected):
+            raw.write_text(data)
+            rc.write_text(f'{status}\n')
+            p = subprocess.run(cmd, env={}, capture_output=True, text=True, timeout=5)
+            if p.returncode != expected or (expected and 'REJECT' not in p.stderr):
+                raise AssertionError((data, status, p))
+
+        check(log, 0, 0)
+        valid = out.read_bytes()
+        check(log, 0, 1)
+        if valid.count(b'OFFLINE_ONLY') != 5 or out.read_bytes() != valid:
+            raise AssertionError('lost or replaced brightness evidence')
+        out.unlink()
+        check(log, 124, 1)
+        for old, new in variants:
+            check(log.replace(old, new, 1), 0, 1)
+        if out.exists():
+            raise AssertionError('published rejected brightness receipt')
+        print(f'brightness: one valid, {len(variants)+2} rejected')
+
+
 def main():
+    test_brightness()
     good = capture()
     test('current-20', good)
     test('short-19', capture(cycles=19), 'CYCLE_20_OFF', 19)
