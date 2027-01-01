@@ -8,15 +8,23 @@
 +    if CARD == 'D02':
 +        check(approval['HOOKS_SHA256'] == sha(W / 'hooks.sh') and
 +              approval['INPUTS_SHA256'] == sha(W / 'inputs.sha256'), 'D02 fixture not reviewed')
-+        # Serial EGL + Vulkan (2 x 60s) and DPMS (20 x (5 + 3)s), before overhead.
-+        check(280 < int(approval['PROBE_TIMEOUT']) < BUDGET * .85, 'D02 probe budget')
++        # DPMS rehearsal only: three puts, one bounded SSH, four gets and verification.
++        check(1350 <= int(approval['PROBE_TIMEOUT']) < BUDGET * .85, 'D02 probe budget')
      if CARD == 'D01':
-@@ -494,3 +501,3 @@
+@@ -335,2 +342,7 @@
+         left = min(limit, end - time.monotonic())
++        if CARD == 'D02' and tag == 'candidate-run':
++            if left < limit:
++                raise Stop('insufficient D02 run budget', 124)
++            env['D02_RUN_END'] = str(min(end, time.monotonic() + left))
++            env['D02_INPUTS_SHA256'] = REVIEWED['INPUTS_SHA256']
+         check(left > 0, 'wall budget expired')
+@@ -494,3 +506,3 @@
          if seconds == 180:
 -            if CARD == 'D01':
 +            if CARD in ('D01', 'D02'):
                  self.probe('health')
-@@ -521,3 +528,10 @@
+@@ -521,3 +533,10 @@
      def probe(self, action):
 -        check(PROBE.resolve() == PROBE and sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed')
 +        hook = CARD == 'D02' and action in ('stage', 'health', 'unstage')
@@ -28,21 +36,23 @@
 +            if action == 'stage':
 +                check(sha(PROBE) == REVIEWED['PROBE_SHA256'], 'probe changed before staging')
          ws, es = self.w / self.phase, self.e / self.phase
-@@ -527,3 +541,4 @@
+@@ -527,3 +546,4 @@
                     UTS=self.uts if self.phase == 'baseline' else ID['UTS'], BOOT_ID=self.curr)
 -        self.run(self.phase+'-'+action, 'bash', str(PROBE), action, limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
 +        self.run(self.phase+'-'+action, 'bash', str(script), action,
 +                 limit=int(REVIEWED['PROBE_TIMEOUT']) if action=='run' else 120, env=env)
 
-@@ -569,3 +584,6 @@
+@@ -569,3 +589,8 @@
          check(BUDGET * .85 - (time.monotonic()-START) > 480, 'insufficient time for another boot')
 -        if CARD == 'D01':
 +        if CARD == 'D02':
++            check(BUDGET * .85 - (time.monotonic()-START) > 480 + int(REVIEWED['PROBE_TIMEOUT']),
++                  'insufficient D02 handoff budget')
 +            check(time.time() + BUDGET - (time.monotonic()-START) < int(REVIEWED['UNTIL']),
 +                  'D02 approval expires during work')
 +        if CARD in ('D01', 'D02'):
              self.staged = True
-@@ -604,2 +622,8 @@
+@@ -604,2 +629,8 @@
                'no off readback')
 +        if CARD == 'D02':
 +            # compose_readback() writes the later SSH snapshot FIRST. Never
@@ -51,6 +61,13 @@
 +            check([x for x in snapshot if x.startswith(('drm_dpms=', 'bl_power='))] ==
 +                  ['drm_dpms=Off', 'bl_power=4'], 'incomplete D02 off readback')
 
+@@ -633,2 +664,6 @@
+                 attempt(self.cleanup)
++                if CARD == 'D02' and errors and (self.w / self.phase / 'started').exists():
++                    # A busy lock or unconfirmed cleanup is not a safe restart point.
++                    log(self.trace, 'D02 cleanup unconfirmed; quarantine')
++                    raise errors[0]
+                 self.identify('after-clean', expect, self.curr)
 --- a/D02/hooks.sh
 +++ b/D02/hooks.sh
 @@ -3,6 +3,6 @@

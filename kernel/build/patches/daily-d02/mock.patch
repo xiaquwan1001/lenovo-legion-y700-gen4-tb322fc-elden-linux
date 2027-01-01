@@ -1,23 +1,30 @@
 --- a/H09/mock.py.txt
 +++ b/H09/mock.py.txt
-@@ -18,2 +18,3 @@
+@@ -18,2 +18,5 @@
 
++import runpy
++dpms = runpy.run_path('/in/dpms/test-daily-d02-dpms.py')
 +SUITE = Path('/in/suite').read_text().strip()
  ROOT = Path('/work')
-@@ -64,3 +65,4 @@
+@@ -64,3 +67,4 @@
      name, argv = sys.argv[1], sys.argv[2:]
 -    case = F['CASE']
 +    label = F['CASE']
 +    case = label.removeprefix('D02-')
      st = Path('state.json')
-@@ -76,4 +78,4 @@
+@@ -76,4 +80,4 @@
      serial = 'Other-fixture' if case == 'wrong-device' else SER
 -    record = dict(case=case, tool=name, argv=argv, mode=mode, boot=num)
 -    if name == 'probe':
 +    record = dict(case=label, tool=name, argv=argv, mode=mode, boot=num)
 +    if name in ('probe', 'hooks'):
          record['env'] = {key:F[key] for key in ('PHASE','ROUND','E','W','IMG','UTS','TAB','BOOT_ID')}
-@@ -198,3 +200,13 @@
+@@ -101,2 +105,4 @@
+     if name == 'device-ctl':
++        if any('/tmp/d02-dpms.' in arg for arg in argv):
++            dpms['device'](case, argv, state, reply, kernel, bid(num))
+         if argv == ['who']:
+@@ -198,3 +204,19 @@
          reply(json.dumps(dict(checks=checks, rc=0, ok=True, summary=dict(fail=0))))
 -    if name == 'probe':
 +    if name in ('probe', 'hooks'):
@@ -31,13 +38,19 @@
 +                (Path(F['O'])/'D02/hooks.sh').write_text('exit 99')
 +            if argv==['unstage'] and case=='both': reply(code=76)
 +            if candidate and argv==['run'] and case=='both': reply(code=37)
++            if name=='probe' and SUITE!='legacy' and (case=='ok' or case.startswith('dpms-')):
++                probe = Path(F['O'])/'D02/d02-dpms-window.sh'
++                if candidate and argv==['run']:
++                    if case=='dpms-drift': probe.with_name('d02-dpms.py').write_text('changed')
++                    if case=='dpms-short': F['D02_RUN_END']=str(time.monotonic()+799)
++                os.execv('/usr/bin/bash', ['bash', str(probe), *argv])
          assert argv in (['run'],['restore'],['stage'],['unstage'],['health'],['wake'])
-@@ -207,3 +219,3 @@
+@@ -207,3 +229,3 @@
          elif argv[0] in ('stage','unstage','health'):
 -            assert F['TASK']=='D01' and candidate == (argv[0]=='health')
 +            assert F['TASK'] in ('D01','D02') and candidate == (argv[0]=='health')
              if case == 'stage-fail' and argv==['stage']: reply(code=75)
-@@ -238,3 +250,10 @@
+@@ -238,3 +260,10 @@
              reply('screen_teardown=FAIL',4)
 -        new(Path(argv[1]) / 'restore/screen-teardown.txt', 'hostname=to-remove\ndrm_dpms='+('On' if case=='blank-lie' else 'Off')+'\n')
 +        if F['TASK']=='D02':
@@ -49,17 +62,17 @@
 +            lines = 'drm_dpms='+('On' if case=='blank-lie' else 'Off')
 +        new(Path(argv[1]) / 'restore/screen-teardown.txt', 'hostname=to-remove\n'+lines+'\n')
          reply('screen_teardown=PASS')
-@@ -247,3 +266,3 @@
+@@ -247,3 +276,3 @@
      os.chdir(root)
 -    home = new(root / 'home/.config/host-budget/devices.json', json.dumps({SER:dict(aliases=[TARGET],lock=
 +    home = new(root / 'home/.config/host-budget/devices.json', json.dumps({SER:dict(aliases=[TARGET,TAB],lock=
                 '/tmp/elden-device-root_mock_invalid.lock')})).parents[2]
-@@ -311,4 +330,2 @@
+@@ -311,4 +340,2 @@
          ids.write_text(body.replace('d'*40,'b'*40))
 -    # Synthetic immutable vector in private tmpfs only. Never open a real ledger.
 -    (A / 'accepted.tsv').symlink_to(new(root / 'vector.tsv',tsv(records),0o400))
      review = dict(RUN=RUN,TASK=card,TARGET=TARGET,TAB=TAB,PROBE_SHA256=sha(W/'probe.sh'),WINDOW_SHA256=sha(window),
-@@ -320,3 +337,25 @@
+@@ -320,3 +347,28 @@
          review['UI_SHA256'] = sha(ui)
 -    if case!='no-review':
 +    if card=='D02' and SUITE!='legacy':
@@ -74,8 +87,11 @@
 +        records['H09'] = sha(report)
 +        if case=='D02-no-d01': records.pop('D01')
 +        payload = [new(W/f,'fixture '+f) for f in ('on-device.sh','service','boot-stage.sh','elden-dpu-trace.service')]
++        payload += dpms['install'](W)
++        if case=='D02-no-consumer': payload.pop()
 +        pinned = new(W/'inputs.sha256', sums([hooks,W/'probe.sh',*payload]))
-+        review.update(HOOKS_SHA256=sha(hooks), INPUTS_SHA256=sha(pinned), PROBE_TIMEOUT='900')
++        review.update(HOOKS_SHA256=sha(hooks), INPUTS_SHA256=sha(pinned), PROBE_TIMEOUT='1350')
++        if case=='D02-short-dpms': review['PROBE_TIMEOUT']='1349'
 +        if case=='D02-short': review['PROBE_TIMEOUT']='200'
 +        if case=='D02-expired': review['UNTIL']='1'
 +        if case=='D02-missing-hook': review.pop('HOOKS_SHA256')
@@ -86,7 +102,7 @@
 +    (A / 'accepted.tsv').symlink_to(new(root / 'vector.tsv',tsv(records),0o400))
 +    if case not in ('no-review','D02-no-review'):
          new(W / 'review.tsv', tsv(review))
-@@ -348,2 +387,18 @@
+@@ -348,2 +400,21 @@
 
 +PRE = 'old-anchor no-d01 no-review missing-hook expired short stale-input replay wrong-tab'.split()
 +D02 = [(s,65,0,0) for s in PRE] + [
@@ -98,14 +114,17 @@
 +    ('missing-module',65,0,0), ('core-skip',65,1,1), ('wrong-uts',65,1,0),
 +    ('active-a',65,0,0), ('ssh-timeout',124,1,0), ('bl-slot',1,0,0),
 +]
++PRE += list(dpms['PRE'])
++if SUITE=='dpms': D02 = [row for row in D02 if row[0]=='ok']
 +if SUITE=='legacy':
 +    D02 = [('ok',0,1,1), ('blank-split',0,1,1), ('blank-stale',0,1,1), ('blank-missing',0,1,1)]
++else: D02 += dpms['CASES']
 +if SUITE!='full': CASES=[]
 +CASES += [('D02-'+k,'D02',rc,ram,boot) for k,rc,ram,boot in D02]
 +
 +
  def run_case(row):
-@@ -356,2 +411,10 @@
+@@ -356,2 +427,10 @@
      argv = wrapper+['bash',str(window),card]
 +    key = name.removeprefix('D02-')
 +    outer = card=='D02' and SUITE!='legacy'
@@ -116,12 +135,12 @@
 +            check=sp.run(argv[:-2]+['--check','D02'],capture_output=True,env=env,timeout=20)
 +            assert check.returncode==0 and not (Path(env['W'])/'stdout').exists()
      cmd = sp.run(argv,capture_output=True,text=True,timeout=55,env=env)
-@@ -369,3 +432,3 @@
+@@ -369,3 +448,3 @@
      counts = [soft,boots,ordinary,deploy,sample,blank]
 -    actions = [r['argv'][0] for r in records if r['tool']=='probe']
 +    actions = [r['argv'][0] for r in records if r['tool'] in ('probe','hooks')]
      probes = [r['env']['PHASE']+r['env']['ROUND']+':'+r['argv'][0] for r in records if r['tool']=='probe' and r['argv'][0] in ('run','restore')]
-@@ -377,8 +440,8 @@
+@@ -377,8 +456,8 @@
      must(boots==ram and ordinary==reboot,'boot-count')
 -    must(last==('recovery' if expect and wrapper else '-'),'critical-state')
 +    must(last==('recovery' if expect and wrapper and not before else '-'),'critical-state')
@@ -133,7 +152,7 @@
 -    if not ram and name!='bl-slot':
 +    if not ram and key!='bl-slot':
          must(soft==0,'pre-gate')
-@@ -400,2 +463,32 @@
+@@ -400,2 +479,33 @@
      events=''.join(p.read_text() for p in sorted(e.glob('round-*/events.tsv')))
 +    if card=='D02':
 +        must(not deploy and not any(a==['--ui','--json'] for _,a in calls),'D02-no-deploy-ui')
@@ -143,6 +162,7 @@
 +        if SUITE=='legacy':
 +            must(actions==['run','restore']*2, 'legacy-no-fixture')
 +        elif not before:
++            if cmd.returncode==expect: dpms['verify'](key,env,calls,events,must)
 +            base = ['run','restore']
 +            staged = base+['stage']
 +            healthy = staged+['health']
@@ -150,7 +170,7 @@
 +            order = {'active-a':[], 'stage-fail':staged+['unstage'], 'bl-slot':staged,
 +                     'wrong-uts':staged, 'ssh-timeout':staged, 'lost-mode':healthy+['run'],
 +                     'health-fail':healthy+['unstage'], 'core-skip':healthy+['restore','unstage'],
-+                     'double-fault':normal}.get(key, normal+['unstage'] if ram else base)
++                     'dpms-lost':healthy+['run'], 'double-fault':normal}.get(key, (normal+['unstage'] if reboot else normal) if ram else base)
 +            must(actions==order,'D02-hooks')
 +            if key in ('ok','probe-signal','both','probe-error','cleanup-error'):
 +                must(blank==1 and sample==2 and soft==1, 'D02-lifecycle')
@@ -166,15 +186,25 @@
 +                must('exit\t0\trestore\t0\tlast-mode\tproduction' in events, 'return')
 +        print(name,cmd.returncode,'ram',boots,'reboot',ordinary,'lease',last,','.join(actions),flush=True)
      if name.startswith('reuse-') or name=='unsafe-dir': must(deploy==0,'no-overwrite')
-@@ -418,3 +511,4 @@
+@@ -418,3 +528,6 @@
      if errors:
 -        print(name,errors,cmd.returncode,cmd.stderr,events[-700:],flush=True)
 +        errfile = Path(env['W'])/'stderr'
 +        print(name,errors,cmd.returncode,cmd.stderr,events[-700:],errfile.read_text() if errfile.exists() else '',flush=True)
++        for f in Path(env['W']).glob('round-1/*-candidate-*.*'):
++            print(f.name, f.read_text()[-1500:],flush=True)
      return [name,card,expect,cmd.returncode,len(calls),*counts,','.join(probes) or '-',last,len(forbidden),','.join(errors) or 'PASS']
 --- a/H09/run-mock.sh
 +++ b/H09/run-mock.sh
-@@ -30,2 +30,3 @@
+@@ -30,3 +30,11 @@
        --ro-bind "$here/window.sh" /in/window.sh --ro-bind "$here/mock.py.txt" /in/mock.py
 +      --ro-bind "$here/launch-daily-d02.py" /in/launch.py --ro-bind "$here/suite" /in/suite
++      --ro-bind "$here/dpms" /in/dpms
        --bind "$out" /out)
++for exe in mkdir rmdir rm mv head cat cut basename timeout sha256sum; do
++    args+=(--ro-bind "/usr/bin/gnu$exe" "/usr/bin/$exe")
++done
++for exe in awk grep sed flock; do
++    args+=(--ro-bind "$(readlink -f "/usr/bin/$exe")" "/usr/bin/$exe")
++done
+ for exe in bash sh python3 env dirname readlink tr; do
