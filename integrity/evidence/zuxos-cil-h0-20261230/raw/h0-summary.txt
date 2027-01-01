@@ -1,0 +1,8 @@
+logcat_lines=3704
+appsealing_lines=16
+appsealing_init_lines=5
+appsealing_kill_lines=0
+appsealing_kill_20059=0
+appsealing_kill_20063=0
+limbus_died_lines=0
+avc_lines=27

@@ -1,0 +1,9 @@
+elapsed_ms_at_capture=12040
+date_utc=2026-12-30T11:30:18Z
+--- ps -A LimbusCompany ---
+u0_a263       6512  1503   18473908 368740 0                   0 S com.ProjectMoon.LimbusCompany
+u0_a263       6535  6512   17103232  64808 0                   0 S com.ProjectMoon.LimbusCompany
+--- pidof ---
+6512 6535
+--- uptime ---
+ 05:15:24 up 0 min,  0 users,  load average: 4.36, 1.07, 0.36

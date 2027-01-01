@@ -1,0 +1,13 @@
+# Derived host-side extraction from the raw /proc/6512/status capture:
+#   source file: pull/logs/proc__6512__status.rejected.txt (1111 bytes, captured 2026-12-30T11:31Z)
+# NOTE: zuxos-readonly-pull.sh misclassified procfs status because remote `stat -c %s /proc/<pid>/status`
+#       returns 0 (procfs dynamic size); script required bytes==expected_bytes(0) -> status=error
+#       ("size_mismatch expected=0 got=1111").  Content is genuine /proc/6512/status (readable by shell).
+# Package: com.ProjectMoon.LimbusCompany; main pid 6512 (child pid 6535); launch 12.04s before captures.
+Name:	n.LimbusCompany
+Pid:	6512
+Uid:	10263	10263	10263	10263
+Gid:	10263	10263	10263	10263
+TracerPid:	0
+Seccomp:	2
+Seccomp_filters:	1

@@ -1,0 +1,26 @@
+[lock] acquired（1 pid=3352480）
+[lock] acquired（1 pid=3352521）
+put: /tmp/droidloom-e8f-scripts/backup.sh sha=be41e0c39b8146a734dae0941f5fc94b1a1bad8d93313c41e000d1ae4c0c502d size=808
+[lock] acquired（1 pid=3352601）
+put: /tmp/droidloom-e8f-scripts/capture-launch.sh sha=a26ac5d76742ece8719c770e27ca6dfb406e78f4f28567c3d05b0d194b91ea2b size=11555
+[lock] acquired（1 pid=3352689）
+put: /tmp/droidloom-e8f-scripts/cell-readback.sh sha=a09471ac432c1cd6dad163ad6d01e8d80bc800cfe584f81a24427a6ee7794ee7 size=6020
+[lock] acquired（1 pid=3352789）
+put: /tmp/droidloom-e8f-scripts/cleanup.sh sha=d76ede7c7cb35d387ab3e83e54e598ed1cea2d7a350013c21160d42da36cc866 size=627
+[lock] acquired（1 pid=3352885）
+put: /tmp/droidloom-e8f-scripts/deploy-e8f.sh sha=4f5cac3c9cd435065f62903c6a8938c59eab6cb4cd41d70e3d707610526f78ff size=6410
+[lock] acquired（1 pid=3352959）
+put: /tmp/droidloom-e8f-scripts/final-readback.sh sha=2d290bce38d731c8f6819d84caf384941b664221937cce06d55950123ea169e5 size=2620
+[lock] acquired（1 pid=3353108）
+put: /tmp/droidloom-e8f-scripts/preflight.sh sha=188cfce8617bfc71816b5ce2fb9d01468864f70518c21f589e3cb8a27f0fbe13 size=3431
+[lock] acquired（1 pid=3353280）
+put: /tmp/droidloom-e8f-scripts/rollback-e8f.sh sha=b0cc2a688b33154e5d40b01a6eec2f4f7e2b980484e26734a21323aea70ce19a size=5233
+[lock] acquired（1 pid=3353454）
+put: /tmp/droidloom-e8f-scripts/run-window.sh sha=7437d192f2139b381d2f39a66080a02ea20c184c5043c168f7dd7034bd9888eb size=8382
+[lock] acquired（1 pid=3353550）
+put: /tmp/droidloom-e8f-mat/droidloom-supervisor sha=c0d79c587f94f2337781d380a516b932613bb41751cbe3b373571a0e1e926c24 size=3246144
+[lock] acquired（1 pid=3353648）
+put: /tmp/droidloom-e8f-mat/droidloomd sha=d3178ca39643445c489d44120e528fae5ada788b409e672e80cf33a45e2681f6 size=6388600
+[lock] acquired（1 pid=3353752）
+put: /tmp/droidloom-e8f-mat/EXPECTED.sha256 sha=8d3cefc624b19f6eefa4853aa0bd81c2358a4d2d03f6984b7cde18cee1f703a9 size=164
+__STEP_RC=0

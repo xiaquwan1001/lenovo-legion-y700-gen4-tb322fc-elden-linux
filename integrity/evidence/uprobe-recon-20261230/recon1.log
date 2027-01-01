@@ -1,0 +1,52 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=1244767）
+boot_id=33fd6cfa-52d0-4286-8e77-0ca9653f6978
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds). cell u1001 is running from /etc/droidloom/cell.json; Android is ready 
+release=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+--- adb ---
+List of devices attached 10.177.0.2:5555	device  
+    codePath=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+--- cell init ---
+CELL_INIT=4209
+CELL_INIT=4289
+--- usr/lib/droidloom ---
+总计 40108
+drwxr-xr-x  2 root root     4096 12月26日 02:59 .
+drwxr-xr-x 12 root root     4096 12月26日 02:59 ..
+-rwxr-xr-x  1 root root   676520 12月26日 02:59 libaudiobase.so
+-rwxr-xr-x  1 root root   985760 12月26日 02:59 libbinder.so
+-rwxr-xr-x  1 root root   224848 12月26日 02:59 libdroidloom_composer_aidl.dylib.so
+-rwxr-xr-x  1 root root   103928 12月26日 02:59 libdroidloom_composer.dylib.so
+-rwxr-xr-x  1 root root    36536 12月26日 02:59 libdroidloom_denial_ipc.dylib.so
+-rwxr-xr-x  1 root root    70672 12月26日 02:59 libdroidloom_denial_protocol.dylib.so
+-rwxr-xr-x  1 root root    19328 12月26日 02:59 libdroidloom_minigbm.dylib.so
+-rwxr-xr-x  1 root root    35408 12月26日 02:59 libdroidloom_selinux_compat.so
+-rwxr-xr-x  1 root root    35816 12月26日 02:59 libdroidloom_surface_bridge.dylib.so
+-rwxr-xr-x  1 root root    85952 12月26日 02:59 libdroidloom_syncobj.dylib.so
+-rwxr-xr-x  1 root root    53744 12月26日 02:59 libdroidloom_task_control.dylib.so
+-rwxr-xr-x  1 root root    37008 12月26日 02:59 libdroidloom_transport.dylib.so
+-rwxr-xr-x  1 root root   746392 12月26日 02:59 libEGL_angle.so
+-rwxr-xr-x  1 root root   270608 12月26日 02:59 libEGL.so
+-rwxr-xr-x  1 root root 23359320 12月26日 02:59 libgallium_dri.so
+-rwxr-xr-x  1 root root    52960 12月26日 02:59 libGLESv1_CM_angle.so
+-rwxr-xr-x  1 root root  6191840 12月26日 02:59 libGLESv2_angle.so
+-rwxr-xr-x  1 root root  1964240 12月26日 02:59 libgui.so
+-rwxr-xr-x  1 root root  5747776 12月26日 02:59 libinputflinger.so
+-rwxr-xr-x  1 root root   186336 12月26日 02:59 libmeminfo.so
+-rwxr-xr-x  1 root root   136408 12月26日 02:59 libminigbm_gralloc.so
+--- tracefs ---
+T=/sys/kernel/tracing
+总计 0
+drwx------  6 root root 0 1970年 1月 1日 .
+drwxr-xr-x 15 root root 0 1970年 1月15日 ..
+-r--r-----  1 root root 0 1970年 1月 1日 available_events
+-r--r-----  1 root root 0 1970年 1月15日 available_filter_functions
+buffer=7 tracing_on=1 kprobe_bytes=0 uprobe_bytes=0
+uprobe_exists=yes
+--- sealing dir ---
+27

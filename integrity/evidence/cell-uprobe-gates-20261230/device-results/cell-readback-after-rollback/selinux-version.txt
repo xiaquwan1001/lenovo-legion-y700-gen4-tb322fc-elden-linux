@@ -1,0 +1,2 @@
+ls: /selinux_version: No such file or directory
+__rc=1

@@ -1,0 +1,15 @@
+pm_path=package:/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/base.apk
+package:/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/split_UnityDataAssetPack.apk
+package:/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/split_config.arm64_v8a.apk
+    codePath=/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+resolve=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+resolve_launcher=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+--- find libcovault-appsec.so (root) ---
+ls: /data/app/*/*/lib/arm64/libcovault-appsec.so: No such file or directory
+--- tracefs presence ---
+ls: /sys/kernel/debug/tracing: No such file or directory
+drwxr-xr-x 6 root readtracefs 0 1970-01-01 08:00 /sys/kernel/tracing
+ls: /sys/kernel/tracing/uprobe_events: Permission denied

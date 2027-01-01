@@ -1,0 +1,3 @@
+# cmd: adb -s HA2EXB0E shell "cat /proc/cmdline"
+# rc: 1
+cat: /proc/cmdline: Permission denied

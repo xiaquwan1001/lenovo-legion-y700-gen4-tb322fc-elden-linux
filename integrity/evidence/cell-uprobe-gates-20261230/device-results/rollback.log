@@ -1,0 +1,79 @@
+=== rollback-e8f 2026-12-30T09:52:12Z backup=/root/droidloom-backup-gates-20261230T095146Z ===
+before_rollback boot_id=81d3291f-0258-457f-abc8-f9e2255c8a03 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=13 system_server_pid=51240
+backup_sha_check_before:
+/usr/bin/droidloom-applications: 成功
+/usr/bin/droidloom-audio: 成功
+/usr/bin/droidloom-devices: 成功
+/usr/bin/droidloom-doctor: 成功
+/usr/bin/droidloom-gpu-server: 成功
+/usr/bin/droidloom-package-helper: 成功
+/usr/bin/droidloom-supervisor: 失败
+/usr/bin/droidloom-wayland: 成功
+/usr/bin/droidloomctl: 成功
+/usr/bin/droidloomd: 失败
+sha256sum: 警告：2 个校验和不匹配
+backup_sha_check_before_rc=1
+--- stop ---
+usys_stop_rc=0
+systemctl_stop_rc=0
+supervisor_comm_count=0
+--- restore full /usr/bin/droidloom* from backup ---
+cp_restore_rc=0
+847af19700f117effcf1c4e34cd7e81114ca047f4b759a068f225673e3b3ae6f  /usr/bin/droidloom-applications
+49168cc5d8b52c0107e5f676e7ce16048f48ae6b769e3a05fb95c946f6b78558  /usr/bin/droidloom-audio
+8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+63140f85adecacc6ba3050d7d7a05d83b841d27b0b47ce2c469f5a140023d729  /usr/bin/droidloom-doctor
+2794366477291fc881bbd5630dfdeb2561e56a57e9a0265c5ea07546d0495d89  /usr/bin/droidloom-gpu-server
+8166a24d9b967d2c06c30368090224783200cf1cd79d5df09fee8c26c806faae  /usr/bin/droidloom-package-helper
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+22dd6f21f454fa0cbd14933357fdcaff736a34574fd56a1cacf26eb347409415  /usr/bin/droidloomctl
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+restore_sha_check (each restored file vs backup SHA256SUMS.before):
+/usr/bin/droidloom-applications: 成功
+/usr/bin/droidloom-audio: 成功
+/usr/bin/droidloom-devices: 成功
+/usr/bin/droidloom-doctor: 成功
+/usr/bin/droidloom-gpu-server: 成功
+/usr/bin/droidloom-package-helper: 成功
+/usr/bin/droidloom-supervisor: 成功
+/usr/bin/droidloom-wayland: 成功
+/usr/bin/droidloomctl: 成功
+/usr/bin/droidloomd: 成功
+restore_sha_check_rc=0
+usr_bin_count=10 zero_byte=0
+resident_shas:
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+interposer=c4e9e1871e06d98630b4cfb2d8c4bd27a6b91a79a3fca658d2ffce2282d5a944  /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so
+--- start ---
+systemctl_start_rc=0
+usys_start_rc=0
+primary_green=1 primary_wait_s=8
+ctl_status_ready=1 ctl_text=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+ctl_green=1
+journal_panic_lines=0
+failed_units=0
+after_rollback boot_id=81d3291f-0258-457f-abc8-f9e2255c8a03 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=6 system_server_pid=54651
+boot_id_unchanged=1
+cell_json_sha_unchanged=1
+true_restart=1
+release="release": 74
+--- cell readback after rollback (expect selinux nodes ENOENT again) ---
+List of devices attached
+10.177.0.2:5555	device
+
+stat: '/sys/fs/selinux/load': No such file or directory
+load_stat_rc=1
+stat: '/sys/fs/selinux/enforce': No such file or directory
+enforce_stat_rc=1
+stat: '/sys/fs/selinux': No such file or directory
+dir_stat_rc=1
+ls: /selinux_version: No such file or directory
+selinux_version_ls_rc=1
+332 /proc/self/mounts
+94
+Disabled
+getenforce_rc=0
+ROLLBACK_RESULT=READY

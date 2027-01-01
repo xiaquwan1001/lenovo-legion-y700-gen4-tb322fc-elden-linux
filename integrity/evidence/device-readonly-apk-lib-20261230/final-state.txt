@@ -1,0 +1,94 @@
+# device-readonly-apk-lib-20261230 final assertions (task t-20261230-bee2c1)
+window_utc_start=2026-12-30T12:36:09Z pid=926129
+window_utc_end=2026-12-30T12:43:08Z
+driver_rc=0
+lock_acquire=device-lock.sh (main capture and separate cleanup, logs/00-preflight.log + logs/11-tmp-cleanup-fix.log)
+lock_pre=free (/tmp/elden-device-root_192_168_7_1.lock)
+lock_main_post=free (/tmp/elden-device-root_192_168_7_1.lock)
+fix_cleanup_utc=2026-12-30T12:44:17Z
+lock_recheck_utc=2026-12-30T14:51:25Z
+lock_final=free (/tmp/elden-device-root_192_168_7_1.lock)
+
+## Stage 1 cell (via tablet ssh + adb -s 10.177.0.2:5555, read-only)
+cell_capture_rc=0
+cell_base_path=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+cell_cfg_path=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+cell_base_apk_host=34559864 expected_size=34559864
+cell_base_apk_sha=27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df expected_sha256=27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df
+cell_base_apk_verdict=yes
+cell_split_config_host=70592496 expected_size=70592496
+cell_split_config_sha=a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18 expected_sha256=a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18
+cell_split_config_verdict=yes
+cell_libandroid_runtime_real_path=/system/lib64/libandroid_runtime.so
+cell_libandroid_runtime_size=3049352
+cell_libandroid_runtime_sha256=d1813f941610e745fed17043c58ceb9948dceeaa5c7a4adb7766bc0d6cbaac5f
+cell_libandroid_runtime_build_id=c03dc1794674efb0b54099259ed8bfa4
+cell_libandroid_runtime_copy=0 path=/home/xuqianhui/y700-elden/device/out/limbus-apk-20261230/cell-libandroid_runtime.so
+cell_libc_readlink=/apex/com.android.runtime/lib64/bionic/libc.so
+cell_libc_apex_sha256=ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6
+cell_libc_verdict=yes
+
+## Stage 2 ZUXOS slot a (read-only)
+zuxos_serial=HA2EXB0E
+slot_switch_a_rc=1
+zuxos_slot_suffix=_a
+zuxos_sdk=36
+zuxos_fingerprint=Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys
+zuxos_getenforce=Enforcing
+zuxos_boot_id=f139d4f8-9a2c-4622-9e2e-0512f76e1947
+zuxos_boot_completed=1 boot_ok=1
+zuxos_libandroid_runtime_stat_s=3105472 expected_size=3105472
+zuxos_libandroid_runtime_sha256=0bc74694edb1e6beeaf83a5fcef702056a169894185ba472c83534b7685389cf expected_sha256=0bc74694edb1e6beeaf83a5fcef702056a169894185ba472c83534b7685389cf
+zuxos_libandroid_runtime_verdict=yes
+zuxos_libc_readlink=/apex/com.android.runtime/lib64/bionic/libc.so
+zuxos_libc_apex_sha256=62aaee6b74567fcb6c9e604bc3ef5f8b287f15b91fde33a3cbd8a1060a47c970 expected_sha256=62aaee6b74567fcb6c9e604bc3ef5f8b287f15b91fde33a3cbd8a1060a47c970
+zuxos_libc_verdict=yes
+
+## Return to Linux _b
+slot_switch_b_rc=1
+linux_who=  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden   active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+linux_boot_id=f1dac1ba-affa-4795-8455-b629a3ac3d41
+linux_qbootctl_c=Current slot: _b
+linux_qbootctl_n_b=SLOT _b: is marked successful
+linux_qbootctl_n_a=SLOT _a: is marked successful
+
+## Teardown / residue assertions
+screen_teardown_rc=0
+screen_teardown_result=PASS
+screen_readback=/sys/class/drm/card0-DSI-1/dpms=Off /sys/class/backlight/aw99706-backlight/bl_power=4 /sys/class/backlight/aw99706-backlight/actual_brightness=1024 /sys/class/graphics/fb0/blank=4
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+tablet_tmp_pre_switch_count=23
+tablet_tmp_first_comm_output_lines=6 (not a residue count)
+tablet_tmp_first_fixture_residue=fixture-screen-teardown.sh
+tablet_tmp_removed_entries=fixture-readback-restore.sh,fixture-screen-teardown.sh
+tablet_tmp_new_residue_count=0
+tablet_tmp_final_count=19
+cell_tmp_post_our_prefix_matches=0
+cell_adb_after_return=1
+
+## Device safety
+sealing_reports=未读/未写/未删 (no command in this window referenced .sealing_reports)
+other_devices=未碰 (only adb -s 10.177.0.2:5555 via tablet, and ZUXOS serial picked from adb devices -l matching TB322FC/elden/ZUXOS; no adb command to P40/vivo)
+collection=read-only; no APK, library, application data or configuration changes
+device_effects=active slot b->a->b, boot-success marking, reboots, screen blank, two fixture uploads and removals
+denied=0 (requested files)
+git=no commit/push/stage
+
+## Outputs
+device_out_base_apk=/home/xuqianhui/y700-elden/device/out/limbus-apk-20261230/base.apk (34559864 B)
+device_out_split_config=/home/xuqianhui/y700-elden/device/out/limbus-apk-20261230/split_config.arm64_v8a.apk (70592496 B)
+device_out_cell_libandroid_runtime=/home/xuqianhui/y700-elden/device/out/limbus-apk-20261230/cell-libandroid_runtime.so (3049352 B)
+
+## Offline verification (scripts/verify-host.py)
+base.apk 34559864 27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df
+split_config.arm64_v8a.apk 70592496 a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18
+cell-libandroid_runtime.so 3049352 d1813f941610e745fed17043c58ceb9948dceeaa5c7a4adb7766bc0d6cbaac5f
+cell_build_id=c03dc1794674efb0b54099259ed8bfa4
+cell_libc=match zuxos_runtime=match zuxos_libc=match
+boots=_b->_a->_b screen=Off/4/4
+tablet_tmp_counts=20->22->21->20->19
+tablet_tmp_fixture_residue=0 systemd_added=1 systemd_removed=2
+cell_tmp_count=2 cell_tmp_delta=0
+recorded_lock=free offline_check=PASS

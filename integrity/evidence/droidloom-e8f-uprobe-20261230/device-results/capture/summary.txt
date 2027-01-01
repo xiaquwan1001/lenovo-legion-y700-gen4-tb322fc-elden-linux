@@ -1,0 +1,40 @@
+=== summary b63 ===
+tag=b63
+utc_done=2026-12-30T08:24:37Z
+am_rc=am_rc=0
+uprobe_added_count=14 expected=14
+t0_utc=2026-12-30T08:24:32.070102017Z
+first_seen_ms=132
+dead_ms=3627
+loop_end_ms=3641
+alive_at_end=0
+trace_lines=26 trace_bytes=1641
+b63_branch=1
+b63_enter=1
+b63_g12pass=1
+b63_cpuabi=1
+b63_state=1
+b63_nl_socket=1
+b63_nl_cmn=1
+b63_nl_sockok=1
+b63_send_ret=1
+b63_sendne=1
+b63_send20=1
+b63_gate628=1
+b63_emit=1
+b63_exit=1
+appsealing_lines=6
+kill_process_lines=1
+kill_20059_lines=0
+kill_20063_lines=1
+limbus_died_lines=1
+new_sealing_files=3
+removed_sealing_files=0
+boot_id_end=80558b2c-c7d4-49a3-a333-2b45193de9b7
+--- hkr/ro fields of NEW sealing files (read-only) ---
+== 2026-12-30PM042432.hkr size=773 sha=0d0201ec6b9a0f707679e3338102fabafe3d31b362021ff843e82974556482c9
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20063|*|msg$%^[20063] Launching the App on rooting device is not allowed. The APP will be closed./#@!/|*|hackingDetectedTimeFromLaunch$%^83|*|instruction_set$%^
+== 2026-12-30PM042432.ro size=703 sha=c434319a88bec1e4f0ed54467268574d93d75a6483cf2fd20af023d518b68862
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^68|*|instruction_set$%^
+== 2026-12-30PM042432.str size=634 sha=60f58c57570c970ea9612e7302575b6cd897cda6458cda68b431015e7de739f5
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^-1|*|msg$%^/#@!/LAUNCH

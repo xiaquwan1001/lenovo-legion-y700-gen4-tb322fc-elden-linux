@@ -1,0 +1,4 @@
+[lock] acquired（1 pid=1046256）
+[lock] acquired（1 pid=1046320）
+put: /tmp/cell-ftrace-20261230-scripts/cell-ftrace.sh sha=c4b7d258c75ac88b398faae7390fd244a081e8b6619a22347f5f5e20837b7fa3 size=6521
+__STEP_RC=0

@@ -1,0 +1,51 @@
+date_utc=2026-12-30T09:18:24Z
+--- selinuxfs top ---
+total 0
+-rw-rw-rw-   1 root root       0 1970-01-01 08:00 access
+dr-xr-xr-x   2 root root       0 1970-01-01 08:00 avc
+dr-xr-xr-x   2 root root       0 1970-01-01 12:38 booleans
+-rw-r--r--   1 root root       0 1970-01-01 08:00 checkreqprot
+dr-xr-xr-x 109 root root       0 1970-01-01 12:38 class
+--w-------   1 root root       0 1970-01-01 08:00 commit_pending_bools
+-rw-rw-rw-   1 root root       0 1970-01-01 08:00 context
+-rw-rw-rw-   1 root root       0 1970-01-01 08:00 create
+-r--r--r--   1 root root       0 1970-01-01 08:00 deny_unknown
+--w-------   1 root root       0 1970-01-01 08:00 disable
+-rw-r--r--   1 root root       0 1970-01-01 08:00 enforce
+dr-xr-xr-x   2 root root       0 1970-01-01 08:00 initial_contexts
+-rw-------   1 root root       0 1970-01-01 08:00 load
+-rw-rw-rw-   1 root root       0 1970-01-01 08:00 member
+-r--r--r--   1 root root       0 1970-01-01 08:00 mls
+crw-rw-rw-   1 root root  1,   3 1970-01-01 08:00 null
+-r--r--r--   1 root root 1372733 1970-01-01 08:00 policy
+dr-xr-xr-x   2 root root       0 1970-01-01 08:00 policy_capabilities
+-r--r--r--   1 root root       0 1970-01-01 08:00 policyvers
+-r--r--r--   1 root root       0 1970-01-01 08:00 reject_unknown
+-rw-rw-rw-   1 root root       0 1970-01-01 08:00 relabel
+dr-xr-xr-x   2 root root       0 1970-01-01 08:00 ss
+-r--r--r--   1 root root       0 1970-01-01 08:00 status
+-rw-rw-rw-   1 root root       0 1970-01-01 08:00 user
+--w--w--w-   1 root root       0 1970-01-01 08:00 validatetrans
+--- policy files stat ---
+-rw-r--r-- 1 root root       0 1970-01-01 08:00 /sys/fs/selinux/checkreqprot
+-r--r--r-- 1 root root       0 1970-01-01 08:00 /sys/fs/selinux/deny_unknown
+-rw-r--r-- 1 root root       0 1970-01-01 08:00 /sys/fs/selinux/enforce
+-r--r--r-- 1 root root       0 1970-01-01 08:00 /sys/fs/selinux/mls
+-r--r--r-- 1 root root 1372733 1970-01-01 08:00 /sys/fs/selinux/policy
+-r--r--r-- 1 root root       0 1970-01-01 08:00 /sys/fs/selinux/policyvers
+--- policyvers ---
+33--- class list ---
+alg_socket anon_inode appletalk_socket association atmpvc_socket atmsvc_socket ax25_socket binder blk_file bluetooth_socket bpf caif_socket can_socket cap2_userns cap_userns capability capability2 chr_file dccp_socket decnet_socket diced dir drmservice fd fifo_file file filesystem hwservice_manager icmp_socket ieee802154_socket infiniband_endport infiniband_pkey io_uring ipc ipx_socket irda_socket isdn_socket iucv_socket kcm_socket kernel_service key key_socket keystore2 keystore2_key keystore_key llc_socket lnk_file lockdown mctp_socket memprotect msg msgq netif netlink_audit_socket netlink_connector_socket netlink_crypto_socket netlink_dnrt_socket netlink_fib_lookup_socket netlink_generic_socket netlink_iscsi_socket netlink_kobject_uevent_socket netlink_netfilter_socket netlink_nflog_socket netlink_rdma_socket netlink_route_socket netlink_scsitransport_socket netlink_selinux_socket netlink_socket netlink_tcpdiag_socket netlink_xfrm_socket netrom_socket nfc_socket node packet packet_socket peer perf_event phonet_socket pppox_socket process process2 property_service qipcrtr_socket rawip_socket rds_socket rose_socket rxrpc_socket sctp_socket security sem service_manager shm smc_socket sock_file socket system tcp_socket tee_service tipc_socket tun_socket udp_socket unix_dgram_socket unix_stream_socket user_namespace vsock_socket x25_socket xdp_socket 
+--- class netlink_route_socket perms ---
+accept append bind connect create getattr getopt ioctl listen lock map name_bind nlmsg_getneigh nlmsg_read nlmsg_readpriv nlmsg_write read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write 
+--- class socket perms ---
+accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write 
+--- class netlink_kobject_uevent_socket perms ---
+accept append bind connect create getattr getopt ioctl listen lock map name_bind read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write 
+--- app package seInfo / sdk ---
+    codePath=/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+      dataDir=/data/user/0/com.ProjectMoon.LimbusCompany
+--- current Limbus processes (if running) with selinux context ---

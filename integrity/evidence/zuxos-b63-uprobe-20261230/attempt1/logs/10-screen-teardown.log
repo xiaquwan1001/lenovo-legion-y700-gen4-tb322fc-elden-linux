@@ -1,0 +1,18 @@
+[lock] acquired（1 pid=4016907）
+put: /tmp/fixture-screen-teardown.sh sha=a62be52e4163d988e7c3a843561b16258734c87db96d953d5749a7dadbddb068 size=10524
+[lock] acquired（1 pid=4016960）
+put: /tmp/fixture-readback-restore.sh sha=ccd2fb3b30d373e1a1e9a972acc888bc2d72a16631846fada8f5e8e2ed61bfbe size=8194
+screen_teardown=OFF
+screen_teardown_file=/home/xuqianhui/y700-elden/integrity/evidence/zuxos-b63-uprobe-20261230/restore/screen-teardown-zuxos-b63-uprobe.txt
+source=screen-teardown-zuxos-b63-uprobe.txt
+drm_dpms=On
+bl_power=4
+fb_blank=4
+actual_brightness=1024
+expect=off
+mode=blank
+criterion=drm_dpms=Off|bl_power=4
+screen_off=1
+verdict=PASS
+screen_teardown=PASS
+__STEP_RC=0

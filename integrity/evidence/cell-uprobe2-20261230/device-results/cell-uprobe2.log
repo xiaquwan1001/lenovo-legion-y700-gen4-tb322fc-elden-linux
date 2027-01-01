@@ -1,0 +1,54 @@
+=== cell-uprobe2 start 2026-12-30T03:29:41Z ===
+boot_id_start=33fd6cfa-52d0-4286-8e77-0ca9653f6978
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds). cell u1001 is running from /etc/droidloom/cell.json; Android is ready 
+adb_devices=List of devices attached 10.177.0.2:5555	device  
+trace_root=/sys/kernel/tracing buffer_before=7 tracing_on_before=1 kprobe_before_bytes=0 uprobe_before_bytes=0
+cell_init_pid=4289 libselinux_inode=27863376 libdl_inode=26 inter_inode=7127052
+libselinux_sha256=973cdf64e46565c71a7d2a74e213a808545e2cae09868b6dd8805b495e7adb95 libdl_sha256=ce8156bace0ce59e220f69666bd1d6bb4ba275d66ec8052f04c674a415eb99fc
+--- package ---
+    codePath=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+component=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+--- sealing dir before ---
+sealing_files_before=31
+--- uprobe_events ---
+p:uprobes/u_selin_en /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x0000000000004014
+p:uprobes/u_selin_enf /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x000000000000401c
+p:uprobes/u_selin_con /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x000000000000402c
+p:uprobes/u_selin_prev /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x000000000000406c
+p:uprobes/u_selin_pid /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x00000000000040ac
+p:uprobes/u_selin_peer /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x00000000000040ec
+p:uprobes/u_selin_gfc /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x000000000000412c
+p:uprobes/u_selin_lgfc /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x0000000000004170
+p:uprobes/u_selin_fgfc /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x00000000000041b4
+p:uprobes/u_selin_comp /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x00000000000041f8
+p:uprobes/u_selin_acc /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so:0x0000000000004238
+p:uprobes/u_lib_en /proc/4289/root/system/lib64/libselinux.so:0x000000000000e3f0
+p:uprobes/u_lib_enf /proc/4289/root/system/lib64/libselinux.so:0x000000000000ebc0
+p:uprobes/u_lib_con /proc/4289/root/system/lib64/libselinux.so:0x00000000000149a0
+p:uprobes/u_lib_prev /proc/4289/root/system/lib64/libselinux.so:0x0000000000014d00
+p:uprobes/u_lib_pid /proc/4289/root/system/lib64/libselinux.so:0x0000000000014fc0
+p:uprobes/u_lib_peer /proc/4289/root/system/lib64/libselinux.so:0x000000000000ef20
+p:uprobes/u_lib_gfc /proc/4289/root/system/lib64/libselinux.so:0x000000000000ee80
+p:uprobes/u_lib_lgfc /proc/4289/root/system/lib64/libselinux.so:0x00000000000140f0
+p:uprobes/u_lib_fgfc /proc/4289/root/system/lib64/libselinux.so:0x000000000000e610
+p:uprobes/u_lib_comp /proc/4289/root/system/lib64/libselinux.so:0x000000000000dba0
+p:uprobes/u_lib_acc /proc/4289/root/system/lib64/libselinux.so:0x000000000000d500
+p:uprobes/u_dlopen /proc/4289/root/apex/com.android.runtime/lib64/bionic/libdl.so:0x0000000000004020 path=+0(%x0):string
+p:uprobes/u_dlsym /proc/4289/root/apex/com.android.runtime/lib64/bionic/libdl.so:0x0000000000004070 sym=+0(%x1):string
+p:uprobes/u_adlopen /proc/4289/root/apex/com.android.runtime/lib64/bionic/libdl.so:0x0000000000004130 path=+0(%x0):string
+SELFTRIGGER_OK lines=50 u_selin_en=1 u_lib_en=1 dl=36
+trace_lines=3268 trace_bytes=346428
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 3256/3256   #P:8
+--- sealing dir after ---
+new_sealing_files=4 removed_sealing_files=1
+--- cleanup tracefs ---
+after cleanup: buffer_size_kb=7 tracing_on=1 kprobe_bytes=0 uprobe_bytes=0
+u_selin_en= u_selin_enf= u_selin_con= u_selin_prev= u_selin_pid= u_selin_peer= u_selin_gfc= u_selin_lgfc= u_selin_fgfc= u_selin_comp= u_selin_acc= u_lib_en= u_lib_enf= u_lib_con= u_lib_prev= u_lib_pid= u_lib_peer= u_lib_gfc= u_lib_lgfc= u_lib_fgfc= u_lib_comp= u_lib_acc= u_dlopen= u_dlsym= u_adlopen= 
+boot_id_end=33fd6cfa-52d0-4286-8e77-0ca9653f6978
+=== cell-uprobe2 end 2026-12-30T03:29:51Z ===

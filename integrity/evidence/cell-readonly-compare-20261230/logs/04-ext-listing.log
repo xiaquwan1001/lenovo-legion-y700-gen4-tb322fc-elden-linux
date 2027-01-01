@@ -1,0 +1,20 @@
+=== files ===
+total 16
+drwxrws--- 4 u0_a105 ext_data_rw 4096 2026-12-28 11:11 .
+drwxrws--- 4 u0_a105 ext_data_rw 4096 2026-12-30 17:52 ..
+drwxr-s--- 3 u0_a105 ext_data_rw 4096 2026-12-28 11:11 Unity
+drwxr-s--- 4 u0_a105 ext_data_rw 4096 2026-12-28 11:11 il2cpp
+files_rc=0
+=== cache ===
+total 12
+drwxrws--- 3 u0_a105 ext_data_rw 4096 2026-12-28 11:11 .
+drwxrws--- 4 u0_a105 ext_data_rw 4096 2026-12-30 17:52 ..
+drwxr-s--- 2 u0_a105 ext_data_rw 4096 2026-12-28 11:11 UnityShaderCache
+cache_rc=0
+=== kill-names ===
+=== sealing-name ===
+ls: /sdcard/Android/data/com.ProjectMoon.LimbusCompany/files/.sealing_reports: Invalid argument
+--- cell /data/local/tmp ours (should be 0; we never wrote) ---
+ls: /data/local/tmp/cell-readonly*: Invalid argument
+cell_tmp_residue=0
+__STEP_RC=0

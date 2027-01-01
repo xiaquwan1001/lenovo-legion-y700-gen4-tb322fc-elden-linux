@@ -1,0 +1,3 @@
+cell_lr_real=/system/lib64/libandroid_runtime.so
+cell_lr_link=
+cell_lr_chosen_path=/system/lib64/libandroid_runtime.so

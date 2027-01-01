@@ -1,0 +1,15 @@
+# cmd: ssh root@192.168.7.1 slot-attr.py show + qbootctl -x
+Traceback (most recent call last):
+  File "/usr/local/sbin/slot-attr.py", line 463, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/sbin/slot-attr.py", line 439, in main
+    _spec.loader.exec_module(partlun)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 896, in get_code
+  File "<frozen importlib._bootstrap_external>", line 954, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/usr/local/sbin/partlun.py'
+---
+_b
+# rc: 0

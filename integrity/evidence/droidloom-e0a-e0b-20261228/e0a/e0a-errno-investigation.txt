@@ -1,0 +1,81 @@
+[lock] acquired（1 pid=2334655）
+=== /system/app/Superuser.apk ===
+ls: /system/app/Superuser.apk: Invalid argument
+ls_rc=1
+test_e=no rc=1
+test_L=no rc=1
+stat: '/system/app/Superuser.apk': No such file or directory
+=== /data/misc/profiles/cur/0/com.bignox.appcenter ===
+ls: /data/misc/profiles/cur/0/com.bignox.appcenter: Invalid argument
+ls_rc=1
+test_e=no rc=1
+test_L=no rc=1
+stat: '/data/misc/profiles/cur/0/com.bignox.appcenter': No such file or directory
+=== /sys/devices/virtual/misc/vboxguest ===
+ls: /sys/devices/virtual/misc/vboxguest: Invalid argument
+ls_rc=1
+test_e=no rc=1
+test_L=no rc=1
+stat: '/sys/devices/virtual/misc/vboxguest': No such file or directory
+=== /data/user/0/com.bignox.appcenter ===
+ls: /data/user/0/com.bignox.appcenter: Invalid argument
+ls_rc=1
+test_e=no rc=1
+test_L=no rc=1
+stat: '/data/user/0/com.bignox.appcenter': No such file or directory
+=== /system/priv-app/LDAppStore ===
+ls: /system/priv-app/LDAppStore: Invalid argument
+ls_rc=1
+test_e=no rc=1
+test_L=no rc=1
+stat: '/system/priv-app/LDAppStore': No such file or directory
+=== /tmp/definitely_absent_xyz ===
+ls: /tmp/definitely_absent_xyz: Invalid argument
+ls_rc=1
+test_e=no rc=1
+test_L=no rc=1
+stat: '/tmp/definitely_absent_xyz': No such file or directory
+=== /data/adb/magisk_simple ===
+ls: /data/adb/magisk_simple: Permission denied
+ls_rc=1
+test_e=no rc=1
+test_L=no rc=1
+stat: '/data/adb/magisk_simple': Permission denied
+=== /data/user ===
+dr-x--x--x 3 system system 4096 2026-12-20 14:36 /data/user
+ls_rc=0
+test_e=yes
+test_L=no rc=1
+  File: /data/user
+  Size: 4096	 Blocks: 8	 IO Blocks: 512	 directory
+Device: 10301h/66305d	 Inode: 393357	 Links: 3	 Device type: 0,0
+=== /data/user/0 ===
+drwxrwx--x 137 system system 12288 2026-12-28 11:09 /data/user/0
+ls_rc=0
+test_e=yes
+test_L=no rc=1
+  File: /data/user/0
+  Size: 12288	 Blocks: 24	 IO Blocks: 512	 directory
+Device: 10301h/66305d	 Inode: 393424	 Links: 137	 Device type: 0,0
+=== /system/app ===
+drwxr-xr-x 24 root root 610 2009-01-01 08:00 /system/app
+ls_rc=0
+test_e=yes
+test_L=no rc=1
+  File: /system/app
+  Size: 610	 Blocks: 8	 IO Blocks: 512	 directory
+Device: 700h/1792d	 Inode: 309	 Links: 24	 Device type: 0,0
+=== ls /data/misc/profiles/cur/0 ===
+ls: /data/misc/profiles/cur/0: Permission denied
+=== ls -la /data/user ===
+ls: /data/user: Permission denied
+=== ls -ld /system/priv-app/LDAppStore ===
+/system/priv-app/BackupRestoreConfirmation
+/system/priv-app/BlockedNumberProvider
+/system/priv-app/BuiltInPrintService
+/system/priv-app/CalendarProvider
+/system/priv-app/CallLogBackup
+=== toybox ls version ===
+Toybox 0.8.13-android multicall binary (see toybox --help)
+
+usage: ls [-1ACFHLNRSUXZabcdfghilmnopqrstuwx] [--color[=auto]] [FILE...]

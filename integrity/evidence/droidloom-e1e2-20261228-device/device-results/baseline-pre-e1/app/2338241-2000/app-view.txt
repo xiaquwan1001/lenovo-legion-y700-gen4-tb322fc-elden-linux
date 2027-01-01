@@ -1,0 +1,16 @@
+== /proc/2338241/root/sys/module ==
+stat: 对 '/proc/2338241/root/sys/module' 调用 statx 失败: 没有那个文件或目录
+stat_rc=1
+ls: 无法访问 '/proc/2338241/root/sys/module': 没有那个文件或目录
+module_count=0
+ls: 无法访问 '/proc/2338241/root/sys/module': 没有那个文件或目录
+== /proc/2338241/root/sys ==
+block bus class dev devices fs 
+== /proc/2338241/root/sys/class ==
+power_supply 
+== /proc/2338241/root/sys/fs ==
+bpf cgroup fuse 
+== /proc/2338241/root/proc/modules ==
+lines=52
+== /proc/2338241/root/proc/self/mounts (app namespace mounts) ==
+mounts_lines=340

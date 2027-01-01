@@ -1,0 +1,43 @@
+=== cell-capture start 2026-12-30T12:36:10Z ===
+tablet_boot_id=dda35772-6c70-4930-b2bf-7624f6572377
+List of devices attached
+10.177.0.2:5555        device product:droidloom_elden model:Lenovo_Legion_Y700_Gen4 device:elden transport_id:1
+
+--- pm path ---
+package:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+package:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk
+package:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+BASE=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+CFG=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+--- base.apk stat + sha256 ---
+size=34559864 mode=644 uid=1000
+27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df  /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+rc=0
+--- split_config.arm64_v8a.apk stat + sha256 ---
+size=70592496 mode=644 uid=1000
+a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18  /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+rc=0
+--- libandroid_runtime.so link/stat/sha256 ---
+ls_l=-rw-r--r-- 1 root root 3049352 2009-01-01 08:00 /system/lib64/libandroid_runtime.so
+readlink=
+readlink_f=/system/lib64/libandroid_runtime.so
+stat_s=3049352
+stat_Ls=3049352
+sha256=d1813f941610e745fed17043c58ceb9948dceeaa5c7a4adb7766bc0d6cbaac5f  /system/lib64/libandroid_runtime.so
+head4= 7f 45 4c 46
+--- libc link + apex sha256 ---
+system_libc_readlink=/apex/com.android.runtime/lib64/bionic/libc.so
+system_libc_ls=lrw-r--r-- 1 root root 46 2009-01-01 08:00 /system/lib64/libc.so -> /apex/com.android.runtime/lib64/bionic/libc.so
+apex_libc_stat=1362528
+apex_libc_sha256=ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6  /apex/com.android.runtime/lib64/bionic/libc.so
+--- cell /data/local/tmp listing (read-only, residue check later) ---
+droidloom-home.sha256
+droidloom-ime.sha256
+ls_rc=0
+--- cell identity ---
+ro.build.version.sdk=37
+ro.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+ro.boot.slot_suffix=
+boot_id=dda35772-6c70-4930-b2bf-7624f6572377
+getenforce=Disabled
+=== cell-capture end 2026-12-30T12:36:11Z ===

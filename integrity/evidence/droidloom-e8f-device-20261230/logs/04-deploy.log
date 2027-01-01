@@ -1,0 +1,54 @@
+[lock] acquired（1 pid=3353990）
+=== deploy-e8f 2026-12-30T07:14:01Z ===
+before boot_id=80558b2c-c7d4-49a3-a333-2b45193de9b7 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=7550 system_server_pid=5571
+before_shas:
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+interposer_before=c4e9e1871e06d98630b4cfb2d8c4bd27a6b91a79a3fca658d2ffce2282d5a944  /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so
+expected supervisor=c0d79c587f94f2337781d380a516b932613bb41751cbe3b373571a0e1e926c24 droidloomd=d3178ca39643445c489d44120e528fae5ada788b409e672e80cf33a45e2681f6
+material supervisor=c0d79c587f94f2337781d380a516b932613bb41751cbe3b373571a0e1e926c24 droidloomd=d3178ca39643445c489d44120e528fae5ada788b409e672e80cf33a45e2681f6
+--- stop ---
+usys_stop_rc=0
+systemctl_stop_rc=0
+supervisor_comm_count=0
+droidloom_comms=droidloom-braun,
+--- install pair (only /usr/bin/droidloom-supervisor + /usr/bin/droidloomd) ---
+install_supervisor_rc=0
+install_droidloomd_rc=0
+readback supervisor=c0d79c587f94f2337781d380a516b932613bb41751cbe3b373571a0e1e926c24 droidloomd=d3178ca39643445c489d44120e528fae5ada788b409e672e80cf33a45e2681f6 wayland=0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b
+usr_bin_count=10 zero_byte=0
+interposer_after_install=c4e9e1871e06d98630b4cfb2d8c4bd27a6b91a79a3fca658d2ffce2282d5a944  /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so
+--- start (user unit true restart; PITFALLS #920) ---
+systemctl_start_rc=0
+usys_start_rc=0
+primary_green=1 primary_wait_s=9
+ctl_status_ready=1 ctl_text=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+ctl_green=1
+journal_panic_lines=0
+journal_selinux_lines=0
+failed_units=0
+--- adb after start ---
+already connected to 10.177.0.2:5555
+List of devices attached
+10.177.0.2:5555	device
+
+after boot_id=80558b2c-c7d4-49a3-a333-2b45193de9b7 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=6 system_server_pid=205331
+boot_id_unchanged=1
+cell_json_sha_unchanged=1
+true_restart=1
+interposer_after_start=c4e9e1871e06d98630b4cfb2d8c4bd27a6b91a79a3fca658d2ffce2282d5a944  /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so
+release="release": 74
+   1192    7565 droidloom-braun
+ 204664       8 droidloomd
+ 204676       8 droidloom-wayla
+ 204726       8 droidloom-appli
+ 204767       8 droidloomctl
+ 204946       7 droidloom-lmkd-
+ 205117       7 droidloom-authe
+ 205331       6 system_server
+ 205802       5 .droidloom.home
+ 205844       5 droidloom-audio
+ 205937       5 d.droidloom.ime
+DEPLOY_RESULT=READY
+__STEP_RC=0

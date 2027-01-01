@@ -1,0 +1,48 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+fix_cleanup_utc=2026-12-30T12:44:17Z
+--- before ---
+.ICE-unix
+.X0-lock
+.X11-unix
+.XIM-unix
+.font-unix
+adb.1001.log
+fixture-screen-teardown.sh
+node-compile-cache
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-ModemManager.service-MQXKWh
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-NetworkManager.service-qSWqUX
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-bluetooth.service-MDvCGP
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-droidloom-braun-camera-stub.service-QLO5og
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-iio-sensor-proxy.service-dAYHBH
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-lm-sensors.service-oyjK78
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-polkit.service-XAiFWe
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-power-profiles-daemon.service-Daq8hd
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-systemd-logind.service-7PbAjj
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-upower.service-FhR7MF
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-vnstat.service-nxZobs
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-vvmd.service-4A2fdR
+--- remove our tool uploads if present ---
+removed_/tmp/fixture-screen-teardown.sh_rc=0
+absent_/tmp/fixture-readback-restore.sh
+--- after ---
+.ICE-unix
+.X0-lock
+.X11-unix
+.XIM-unix
+.font-unix
+adb.1001.log
+node-compile-cache
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-ModemManager.service-MQXKWh
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-NetworkManager.service-qSWqUX
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-bluetooth.service-MDvCGP
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-droidloom-braun-camera-stub.service-QLO5og
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-iio-sensor-proxy.service-dAYHBH
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-lm-sensors.service-oyjK78
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-polkit.service-XAiFWe
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-power-profiles-daemon.service-Daq8hd
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-systemd-logind.service-7PbAjj
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-upower.service-FhR7MF
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-vnstat.service-nxZobs
+systemd-private-f1dac1baaffa47958455b629a3ac3d41-vvmd.service-4A2fdR
+--- our-pattern residue count ---
+0

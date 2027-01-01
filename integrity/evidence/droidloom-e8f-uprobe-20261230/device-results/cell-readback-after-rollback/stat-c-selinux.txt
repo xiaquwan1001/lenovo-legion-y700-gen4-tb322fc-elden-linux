@@ -1,0 +1,4 @@
+stat: '/sys/fs/selinux/load': No such file or directory
+stat: '/sys/fs/selinux/enforce': No such file or directory
+stat: '/sys/fs/selinux': No such file or directory
+__rc=1

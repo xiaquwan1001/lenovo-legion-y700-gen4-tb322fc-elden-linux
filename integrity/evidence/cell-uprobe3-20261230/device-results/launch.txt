@@ -1,0 +1,6 @@
+t0_utc=2026-12-30T04:49:53.305641203Z
+t0_uptime=466.89
+first_seen_ms=131
+dead_ms=7129
+loop_end_ms=7143
+alive_at_end=0

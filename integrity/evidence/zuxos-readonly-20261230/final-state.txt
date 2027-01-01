@@ -1,0 +1,22 @@
+window_start=2026-12-30T11:28:27Z
+lock=DEVICE_LOCK_HELD=1 pid=495782
+serial=HA2EXB0E
+package=com.ProjectMoon.LimbusCompany
+window_end=2026-12-30T11:32:35Z
+serial=HA2EXB0E
+slot_switch_a_rc=0
+slot_switch_b_rc=1
+pull_rc=0
+manifest_ok_count=17
+manifest_non_ok_count=1
+manifest_ok_artifact_missing=0
+manifest_non_ok_with_artifact=0
+artifacts_error_text_hits=0
+android_tmp_zuxos_remaining=0
+linux_tmp_zuxos_droidloom_remaining=15
+linux_tmp_preexisting_note=15 entries were stale pre-window leftovers (/tmp/droidloom-74-* from 12-26..12-28, /tmp/zuxos-readonly.txt from 12-25, /tmp/droidloom-74-e8f-{baseline-out,build,build-target,target,test-target} from 12-30 05:13Z), no process cwd/fd held them; cleaned post-window
+linux_tmp_zuxos_droidloom_remaining_after_cleanup=0
+fixture_tmp_tool_owned=2 (/tmp/fixture-dry-new /tmp/fixture-runner-help.txt; excluded per report §3.7)
+boot_id_final_linux=d89290a3-d9b2-42d1-85f5-d5fa69eb7610
+lock_holder_pid=495782
+lock_status_after_exit=free

@@ -1,0 +1,30 @@
+=== post-window device state 2026-12-30T07:17:00Z ===
+[lock] acquired（1 pid=3398824）
+总计 37592
+-rw-r--r-- 1 root root       91 12月30日 15:14 cell.json.sha256
+-rwxr-xr-x 1 root root  4575584 12月28日 13:35 droidloom-applications
+-rwxr-xr-x 1 root root  1248064 12月28日 13:35 droidloom-audio
+-rwxr-xr-x 1 root root  1982664 12月28日 13:35 droidloomctl
+-rwxr-xr-x 1 root root  6388856 12月28日 13:35 droidloomd
+-rwxr-xr-x 1 root root  5981720 12月28日 13:35 droidloom-devices
+-rwxr-xr-x 1 root root  1400240 12月28日 13:35 droidloom-doctor
+-rwxr-xr-x 1 root root  1468936 12月28日 13:35 droidloom-gpu-server
+-rwxr-xr-x 1 root root  1623736 12月28日 13:35 droidloom-package-helper
+-rwxr-xr-x 1 root root  3242400 12月28日 13:35 droidloom-supervisor
+-rwxr-xr-x 1 root root 10552888 12月28日 13:35 droidloom-wayland
+-rw-r--r-- 1 root root      933 12月30日 15:14 SHA256SUMS.before
+---
+ls: 无法访问 '/tmp/droidloom-e8f*': 没有那个文件或目录
+ls: 无法访问 '/tmp/zuxos*': 没有那个文件或目录
+TMP_REMAINING=0
+---
+80558b2c-c7d4-49a3-a333-2b45193de9b7
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147  /etc/droidloom/cell.json
+---
+0
+active
+--- lock ---
+free (/tmp/elden-device-root_192_168_7_1.lock)

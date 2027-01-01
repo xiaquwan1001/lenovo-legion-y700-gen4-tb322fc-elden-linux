@@ -1,0 +1,70 @@
+[lock] acquired（1 pid=2671105）
+=== deploy-arm e2 2026-12-28T06:53:14Z ===
+before boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=16 system_server_pid=2345389
+before_shas:
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+expected supervisor=ebff69a7464a8276a47d16bb7286b6a615916acb034f09835fc02b3c8c53c80a droidloomd=29296038fe95da875cb66ca1868853678ac2be0a6d2fe2ddffca7e4ae9330d8f
+material supervisor=ebff69a7464a8276a47d16bb7286b6a615916acb034f09835fc02b3c8c53c80a droidloomd=29296038fe95da875cb66ca1868853678ac2be0a6d2fe2ddffca7e4ae9330d8f
+--- stop ---
+usys_stop_rc=0
+systemctl_stop_rc=0
+supervisor_comm_count=0
+droidloom_comms=droidloom-braun,
+--- install pair ---
+install_supervisor_rc=0
+install_droidloomd_rc=0
+readback supervisor=ebff69a7464a8276a47d16bb7286b6a615916acb034f09835fc02b3c8c53c80a droidloomd=29296038fe95da875cb66ca1868853678ac2be0a6d2fe2ddffca7e4ae9330d8f wayland=0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b
+usr_bin_count=10 zero_byte=0
+--- start (user unit true restart; PITFALLS #920) ---
+systemctl_start_rc=0
+usys_start_rc=0
+primary_green=1 primary_wait_s=11
+ctl_status_ready=1 ctl_text=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+ctl_green=1
+journal_panic_lines=0
+journal_sysmodule_lines=0
+failed_units=0
+after boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=9 system_server_pid=2349895
+boot_id_unchanged=1
+cell_json_sha_unchanged=1
+true_restart=1
+--- cell probe ---
+PROBE_TS=2026-12-28T06:53:26Z
+PROBE_ID=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
+UNAME=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 Toybox
+== /sys ==
+sys_entries=block bus class dev devices fs 
+== /sys/module ==
+stat_rc=1 stat=stat: '/sys/module': No such file or directory
+ls_rc=1 ls=ls: /sys/module: No such file or directory
+module_count=0
+module_head=
+loop_max_part=cat: /sys/module/loop/parameters/max_part: No such file or directory
+test_w_rc=1
+== mounts ==
+mounts_lines=332
+droidloom_mount_lines=94
+== /proc/modules ==
+proc_modules_lines=52
+== /sys/fs /sys/class ==
+sys_fs=bpf cgroup fuse 
+sys_class=power_supply 
+host_sys_module_count=1362
+host_sys_entries=block bus class dev devices firmware fs kernel module power 
+host_loop_max_part=0
+   1172   88428 droidloom-braun
+2349245      11 droidloomd
+2349254      11 droidloom-wayla
+2349342      10 droidloom-appli
+2349388      10 droidloomctl
+2349565      10 droidloom-lmkd-
+2349715       9 droidloom-authe
+2349732       9 droidloom-devic
+2349895       9 system_server
+2350358       8 .droidloom.home
+2350419       8 droidloom-audio
+2350589       7 d.droidloom.ime
+DEPLOY_RESULT=READY
+__STEP_RC=0

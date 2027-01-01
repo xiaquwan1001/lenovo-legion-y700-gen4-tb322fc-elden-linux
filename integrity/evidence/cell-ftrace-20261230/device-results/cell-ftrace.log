@@ -1,0 +1,23 @@
+=== cell-ftrace start 2026-12-30T02:50:48Z ===
+boot_id_start=33fd6cfa-52d0-4286-8e77-0ca9653f6978
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds). cell u1001 is running from /etc/droidloom/cell.json; Android is ready 
+adb_devices=List of devices attached 10.177.0.2:5555	device  
+trace_root=/sys/kernel/tracing buffer_before=7 tracing_on_before=1 kprobe_before_bytes=0
+--- package ---
+    codePath=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+component=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+--- sealing dir before ---
+sealing_files_before=25
+SELFTRIGGER_OK lines=898
+trace_lines=242353 trace_bytes=26647070
+--- sealing dir after ---
+new_sealing_files=3 removed_sealing_files=2
+--- cleanup tracefs ---
+after cleanup: buffer_size_kb=7 tracing_on=1 kprobe_bytes=0
+syscalls/sys_enter_openat2=0 syscalls/sys_exit_openat2=0 syscalls/sys_enter_openat=0 syscalls/sys_exit_openat=0 syscalls/sys_enter_faccessat=0 syscalls/sys_exit_faccessat=0 syscalls/sys_enter_faccessat2=0 syscalls/sys_exit_faccessat2=0 syscalls/sys_enter_newfstatat=0 syscalls/sys_exit_newfstatat=0 syscalls/sys_enter_statx=0 syscalls/sys_exit_statx=0 syscalls/sys_enter_readlinkat=0 syscalls/sys_exit_readlinkat=0 
+boot_id_end=33fd6cfa-52d0-4286-8e77-0ca9653f6978
+=== cell-ftrace end 2026-12-30T02:50:56Z ===

@@ -1,0 +1,19 @@
+p:uprobes/b63_branch /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098078
+p:uprobes/b63_enter /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000988c4
+p:uprobes/b63_g12pass /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000988ec
+p:uprobes/b63_g24 /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000988d0 v24=+0(%x0):s32
+p:uprobes/b63_g20 /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000988e4 v20=+0(%x0):s32
+p:uprobes/b63_cpuabi /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000989e8
+p:uprobes/b63_state /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098a04
+p:uprobes/b63_tbl /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098a58 x26=%x26 begin=+96(%x26):x64 end=+104(%x26):x64
+p:uprobes/b63_entry /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098ac4 name=+0(%x0):string v8=%x7:u32 v12=%x6:u32 model=+0(%x20):string
+p:uprobes/b63_nl_socket /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f0a4
+p:uprobes/b63_nl_cmn /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f0dc
+p:uprobes/b63_nl_sockok /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f0e4
+p:uprobes/b63_send_ret /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098c4c
+p:uprobes/b63_sendne /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098c50
+p:uprobes/b63_send20 /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098c54
+p:uprobes/b63_gate628 /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098ca8
+p:uprobes/b63_emit /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098d04
+p:uprobes/b63_exit /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098e18
+p:uprobes/b63_v34 /proc/50705/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000094fa0 v34=+0(%x0):s32

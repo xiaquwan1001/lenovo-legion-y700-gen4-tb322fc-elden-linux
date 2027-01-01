@@ -1,0 +1,12 @@
+stat: '/sys/fs/selinux/load': No such file or directory
+load_stat_rc=1
+stat: '/sys/fs/selinux/enforce': No such file or directory
+enforce_stat_rc=1
+stat: '/sys/fs/selinux': No such file or directory
+dir_stat_rc=1
+ls: /selinux_version: No such file or directory
+selinux_version_ls_rc=1
+332 /proc/self/mounts
+94
+Disabled
+getenforce_rc=0

@@ -1,0 +1,48 @@
+## E2 injection-chain evidence (74 shipped files, host-only read)
+
+## active Android init.rc override file (image 74 package)
+file: usr/lib/droidloom/runtime/compat/init-classpath-first-pixels.rc
+sha256: 5be0294b823976b6f6e7045912cf483ae045937c1ef8e6ccd9725ff44e7e4cf4
+mapping (cell-spec-arm64.json lines 98-101):
+  source /usr/lib/droidloom/current/compat/init-classpath-first-pixels.rc
+  target /system/etc/init/hw/init.rc
+grep -n:
+  26:    export DROIDLOOM_CELL 1
+  73:    write /sys/module/dm_bufio/parameters/max_age_seconds 86400
+  77:    write /sys/module/dm_verity/parameters/prefetch_cluster 0
+  471:    chown root system /sys/module/lowmemorykiller/parameters/adj
+  472:    chmod 0664 /sys/module/lowmemorykiller/parameters/adj
+  473:    chown root system /sys/module/lowmemorykiller/parameters/minfree
+  474:    chmod 0664 /sys/module/lowmemorykiller/parameters/minfree
+  1220:    chown system system /sys/module/sco/parameters/disable_esco
+  (comment lines 24-25: "Android init launches services from its exported environment,
+   not the environment inherited by second-stage init itself.")
+
+## init binary (image 74 package): usr/lib/droidloom/runtime/bin/droidloom-android-init
+sha256: cdaa2fe4fe2812c04747aa8ae42bb6bbf7ea1ffeb536fea6daf45e9dcac79d4a
+strings -a | grep -Fc DROIDLOOM_CELL = 1
+
+## DROIDLOOM_CELL consumer sites in 74 source tree (git/line numbers in patch files)
+android/init-compat/0001-droidloom-cell-namespace.patch:41  (NeedsTwoMountNamespaces)
+android/init-compat/0001-droidloom-cell-namespace.patch:71  (SetMmapRndBitsAction)
+android/binder-compat/0001-droidloom-context-manager-without-kernel-sid.patch:21 (ProcessState)
+android/binder-compat/0002-droidloom-servicemanager-pid-context-fallback.patch:30,53 (servicemanager)
+android/binder-compat/0003-droidloom-cell-caller-context-fallback.patch:29 (BBinder::setRequestingSid),
+  :51 (IPCThreadState::getCallingSid) -- libbinder, loaded by apps too
+android/binder-compat/0004-droidloom-servicemanager-registrations.patch:35 (servicemanager)
+android/aosp-patches/0001-netbpfload-tolerate-shared-kernel-bpf-ids.patch:30,97 (netbpfload)
+android/aosp-patches/0004-libmeminfo-offline-gpu-accounting.patch:10 (libmeminfo)
+android/aosp-patches/0006-netd-cell-kernel-policy.patch:18,93,161,203 (netd)
+android/aosp-patches/0009-netd-bpf-pid-namespace.patch:22 (netd)
+android/aosp-patches/0020-keymint-cell-agreement-key.patch:40 (KeyMint)
+
+## LD_PRELOAD / SELinux interposer chain
+supervisor development.rs:51-52  ANDROID_SELINUX_COMPAT_PRELOAD =
+  /system/lib64/bootstrap/libclang_rt.hwasan-aarch64-android.so (aarch64)
+supervisor development.rs:816-826: bind_mount(packaged_selinux_compat or image
+  vendor/lib64/libdroidloom_selinux_compat.so, /system/lib64/bootstrap/libclang_rt.hwasan-aarch64-android.so, false)
+supervisor development.rs:955: .env("LD_PRELOAD", ANDROID_SELINUX_COMPAT_PRELOAD)
+interposer source: android/selinux-compat/selinux_compat.c (+ exported.map.txt)
+  exports selinux_* / is_selinux_enabled / getcon/getpidcon/getpeercon / selinux_check_access ...
+cell-spec override target /vendor/lib64/libdroidloom_selinux_compat.so -> source
+  /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so

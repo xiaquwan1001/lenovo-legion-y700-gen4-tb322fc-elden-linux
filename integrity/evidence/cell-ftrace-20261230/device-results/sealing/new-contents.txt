@@ -1,0 +1,3 @@
+--- /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM105049.ro (89 B) ---
+GUID$%^c445b84e-8cc0-325d-90ed-f7e522c97fbb|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0--- /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM105049.so.hkr (164 B) ---
+GUID$%^c445b84e-8cc0-325d-90ed-f7e522c97fbb|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0--- /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/requestExit.ext (1 B) ---

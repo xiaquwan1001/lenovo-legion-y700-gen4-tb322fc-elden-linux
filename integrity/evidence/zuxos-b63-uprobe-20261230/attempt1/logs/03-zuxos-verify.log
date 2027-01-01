@@ -1,0 +1,15 @@
+date_utc=2026-12-30T08:37:14Z
+get_state=device
+slot_suffix=_a
+fingerprint=Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys
+sys_boot_completed=
+uname=Linux localhost 6.6.118-android15-8-g350f378eb496-ab14943902-4k #1 SMP PREEMPT Thu Feb 26 02:40:50 UTC 2026 aarch64 Toybox
+getenforce=Enforcing
+selinux_enforce=1
+id_shell=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+su_id=/system/bin/sh: su: inaccessible or not found
+su_which=ls: /system/bin/su: No such file or directory
+ls: /debug_ramdisk/su: No such file or directory
+ls: /data/adb/ksu/bin/su: Permission denied
+uptime= 05:15:01 up 0 min,  0 users,  load average: 1.28, 0.27, 0.09
+slot_ok=1 fingerprint_zuxos=1 su_ok=0

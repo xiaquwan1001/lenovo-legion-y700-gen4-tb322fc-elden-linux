@@ -1,0 +1,2 @@
+component=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+focus_pre_launch=  mCurrentFocus=Window{f3f8bb8 u0 com.zui.launcher/com.zui.launcher.drawer.NormalLauncher}|  mFocusedApp=ActivityRecord{102929109 u0 com.zui.launcher/.drawer.NormalLauncher t6, isEmbedded=false}|

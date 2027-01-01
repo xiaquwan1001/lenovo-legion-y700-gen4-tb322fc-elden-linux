@@ -1,0 +1,52 @@
+[lock] acquired（1 pid=2676565）
+=== rollback 2026-12-28T06:53:34Z backup=/root/droidloom-backup-e1e2-20261228T065213Z ===
+before_rollback boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=16 system_server_pid=2349895
+backup_sha_check_before:
+/usr/bin/droidloom-applications: 成功
+/usr/bin/droidloom-audio: 成功
+/usr/bin/droidloom-devices: 成功
+/usr/bin/droidloom-doctor: 成功
+/usr/bin/droidloom-gpu-server: 成功
+/usr/bin/droidloom-package-helper: 成功
+/usr/bin/droidloom-supervisor: 失败
+/usr/bin/droidloom-wayland: 成功
+/usr/bin/droidloomctl: 成功
+/usr/bin/droidloomd: 失败
+sha256sum: 警告：2 个校验和不匹配
+--- stop ---
+usys_stop_rc=0
+systemctl_stop_rc=0
+supervisor_comm_count=0
+--- restore full /usr/bin/droidloom* from backup ---
+cp_restore_rc=0
+restore_sha_check:
+/usr/bin/droidloom-applications: 成功
+/usr/bin/droidloom-audio: 成功
+/usr/bin/droidloom-devices: 成功
+/usr/bin/droidloom-doctor: 成功
+/usr/bin/droidloom-gpu-server: 成功
+/usr/bin/droidloom-package-helper: 成功
+/usr/bin/droidloom-supervisor: 成功
+/usr/bin/droidloom-wayland: 成功
+/usr/bin/droidloomctl: 成功
+/usr/bin/droidloomd: 成功
+usr_bin_count=10 zero_byte=0
+resident_shas:
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+--- start ---
+systemctl_start_rc=0
+usys_start_rc=0
+primary_green=1 primary_wait_s=11
+ctl_status_ready=1 ctl_text=cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+ctl_green=1
+journal_panic_lines=0
+failed_units=0
+after_rollback boot_id=d7658960-3b5c-4985-b248-4c4c5b516419 cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 system_server_etimes=9 system_server_pid=2354449
+boot_id_unchanged=1
+cell_json_sha_unchanged=1
+true_restart=1
+package_release="release": 74
+ROLLBACK_RESULT=READY
+__STEP_RC=0

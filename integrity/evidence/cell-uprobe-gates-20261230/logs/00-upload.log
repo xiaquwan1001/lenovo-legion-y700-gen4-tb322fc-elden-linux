@@ -1,0 +1,26 @@
+[lock] acquired（1 pid=218952）
+[lock] acquired（1 pid=218970）
+put: /tmp/droidloom-gates-scripts/backup.sh sha=be41e0c39b8146a734dae0941f5fc94b1a1bad8d93313c41e000d1ae4c0c502d size=808
+[lock] acquired（1 pid=219025）
+put: /tmp/droidloom-gates-scripts/cell-readback.sh sha=a09471ac432c1cd6dad163ad6d01e8d80bc800cfe584f81a24427a6ee7794ee7 size=6020
+[lock] acquired（1 pid=219187）
+put: /tmp/droidloom-gates-scripts/cell-uprobe-b63.sh sha=b884d94b8c8df8ab64256ceb0e7b42483dfb99864d9f3df9da87ca08117e27a0 size=12204
+[lock] acquired（1 pid=219281）
+put: /tmp/droidloom-gates-scripts/cleanup.sh sha=df1b09c3faec4674d40857174f674a0b6a975df0704d516a4618451e24b300e5 size=615
+[lock] acquired（1 pid=219343）
+put: /tmp/droidloom-gates-scripts/deploy-e8f.sh sha=4f5cac3c9cd435065f62903c6a8938c59eab6cb4cd41d70e3d707610526f78ff size=6410
+[lock] acquired（1 pid=219401）
+put: /tmp/droidloom-gates-scripts/preflight.sh sha=3be15d2af2c2cab7ea88d3eb0c7372a91cb62a4ed00b46f99abd7b328f9b6759 size=3704
+[lock] acquired（1 pid=219456）
+put: /tmp/droidloom-gates-scripts/rollback-e8f.sh sha=b0cc2a688b33154e5d40b01a6eec2f4f7e2b980484e26734a21323aea70ce19a size=5233
+[lock] acquired（1 pid=219514）
+put: /tmp/droidloom-gates-scripts/run-window.sh sha=fc627a55f024dbb8711562e2c33363331b563613741b2b01dcc1ba383495ab25 size=7791
+[lock] acquired（1 pid=219572）
+put: /tmp/droidloom-gates-scripts/tracefs-readback.sh sha=0947169d3fab98e4af39eda7427d73eae300f74321850dc090300862c86fa678 size=1215
+[lock] acquired（1 pid=219629）
+put: /tmp/droidloom-gates-mat/droidloom-supervisor sha=c0d79c587f94f2337781d380a516b932613bb41751cbe3b373571a0e1e926c24 size=3246144
+[lock] acquired（1 pid=219686）
+put: /tmp/droidloom-gates-mat/droidloomd sha=d3178ca39643445c489d44120e528fae5ada788b409e672e80cf33a45e2681f6 size=6388600
+[lock] acquired（1 pid=219743）
+put: /tmp/droidloom-gates-mat/EXPECTED.sha256 sha=8d3cefc624b19f6eefa4853aa0bd81c2358a4d2d03f6984b7cde18cee1f703a9 size=164
+__STEP_RC=0

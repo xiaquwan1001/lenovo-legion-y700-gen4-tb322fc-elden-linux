@@ -1,0 +1,4 @@
+[lock] acquired（1 pid=220679）
+ls: 无法访问 '/tmp/droidloom-gates*': 没有那个文件或目录
+TMP_CLEAN_REMAINING=0
+__STEP_RC=0

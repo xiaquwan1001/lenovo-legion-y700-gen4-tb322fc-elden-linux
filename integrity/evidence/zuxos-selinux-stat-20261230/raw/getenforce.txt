@@ -1,0 +1,3 @@
+# cmd: adb -s HA2EXB0E shell "getenforce"
+# rc: 0
+Enforcing

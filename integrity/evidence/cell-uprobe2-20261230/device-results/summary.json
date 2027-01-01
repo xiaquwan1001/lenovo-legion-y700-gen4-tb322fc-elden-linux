@@ -1,0 +1,145 @@
+{
+  "window_dir": "/home/xuqianhui/y700-elden/integrity/evidence/cell-uprobe2-20261230",
+  "trace_lines": 3268,
+  "entries_in_buffer": 3256,
+  "entries_written": 3256,
+  "overwritten": false,
+  "app_pid_count": 133,
+  "app_event_count": 2881,
+  "events_all": {
+    "u_dlsym": 3087,
+    "u_dlopen": 80,
+    "u_selin_acc": 61,
+    "u_adlopen": 24,
+    "u_selin_gfc": 4
+  },
+  "events_app": {
+    "u_dlsym": 2792,
+    "u_dlopen": 62,
+    "u_adlopen": 23,
+    "u_selin_gfc": 4
+  },
+  "thread3": {
+    "event_count": 2,
+    "first_ts": 4642.08825,
+    "last_ts": 4642.09509,
+    "span_ms": 6.84,
+    "events": [
+      {
+        "dt_ms": 0.0,
+        "tid": 135584,
+        "event": "u_dlopen",
+        "arg": "libc.so"
+      },
+      {
+        "dt_ms": 0.007,
+        "tid": 135584,
+        "event": "u_dlsym",
+        "arg": "__system_property_get"
+      }
+    ]
+  },
+  "app_selinux_api_calls": [
+    [
+      4642.011826,
+      135560,
+      "n.LimbusCompany",
+      "u_selin_gfc",
+      "getfilecon"
+    ],
+    [
+      4642.011828,
+      135560,
+      "n.LimbusCompany",
+      "u_selin_gfc",
+      "getfilecon"
+    ],
+    [
+      4642.507106,
+      135687,
+      "sCompany_zygote",
+      "u_selin_gfc",
+      "getfilecon"
+    ],
+    [
+      4642.507109,
+      135687,
+      "sCompany_zygote",
+      "u_selin_gfc",
+      "getfilecon"
+    ]
+  ],
+  "nonapp_selinux_api_calls": {
+    "selinux_check_access": 61
+  },
+  "nonapp_selinux_api_by_pid": {
+    "4518": {
+      "selinux_check_access": 61
+    }
+  },
+  "selinux_so_probe_hits": 0,
+  "app_property_reads": {},
+  "thread3_property_reads": {},
+  "thread3_pget_sequence": [],
+  "app_getenv_keys": {},
+  "thread3_getenv_keys": {},
+  "app_dlopen_paths": {
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libFirebaseCppApp-12_10_1.so": 33,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcrashlytics.so": 4,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libil2cpp.so": 3,
+    "libandroid.so": 3,
+    "/data/user/0/com.ProjectMoon.LimbusCompany/cache/oat/arm64/app_resources_lib.odex": 3,
+    "/data/user/0/com.ProjectMoon.LimbusCompany/cache/oat/arm64/google_api_resources_lib.odex": 3,
+    "libnativebridge.so": 2,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/oat/arm64/base.odex": 2,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so": 2,
+    "libc.so": 2,
+    "libvulkan.so": 2,
+    "mapper.minigbm.so": 2,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libswappywrapper.so": 2,
+    "libnativehelper.so": 2,
+    "/data/user/0/com.ProjectMoon.LimbusCompany/cache/oat/arm64/app_check_resources_lib.odex": 2,
+    "libperfetto_hprof.so": 1,
+    "libframework-connectivity-tiramisu-jni.so": 1,
+    "libdl.so": 1,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libvkquality.so": 1,
+    "vulkan.freedreno.so": 1,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libmain.so": 1,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libunity.so": 1,
+    "libEGL_angle.so": 1,
+    "/system/lib64/libGLESv2_angle.so": 1,
+    "libGLESv1_CM_angle.so": 1,
+    "libGLESv2_angle.so": 1,
+    "(fault)": 1,
+    "libGLESv2.so": 1,
+    "liblibswappywrapper.so": 1,
+    "libEGL.so": 1,
+    "libcom.android.media.swcodec.apexcodecs.so": 1,
+    "/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcrashlytics-common.so": 1,
+    "/data/user/0/com.ProjectMoon.LimbusCompany/cache/oat/arm64/auth_resources_lib.odex": 1
+  },
+  "app_dlsym_count": 2792,
+  "app_dlsym_unique": 1843,
+  "thread3_dl_events": [
+    [
+      0.0,
+      135584,
+      "u_dlopen",
+      "libc.so"
+    ],
+    [
+      0.007,
+      135584,
+      "u_dlsym",
+      "__system_property_get"
+    ]
+  ],
+  "launch": {
+    "t0_utc": "2026-12-30T03:29:42.162103125Z",
+    "t0_uptime": "4642.81",
+    "first_seen_ms": "132",
+    "dead_ms": "6871",
+    "loop_end_ms": "6886",
+    "alive_at_end": "0"
+  }
+}

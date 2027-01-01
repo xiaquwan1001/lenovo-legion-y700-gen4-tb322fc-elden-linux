@@ -1,0 +1,18 @@
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 10
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected

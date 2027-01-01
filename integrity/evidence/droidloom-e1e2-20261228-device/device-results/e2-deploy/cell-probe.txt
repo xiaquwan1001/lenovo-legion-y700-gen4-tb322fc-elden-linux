@@ -1,0 +1,20 @@
+PROBE_TS=2026-12-28T06:53:26Z
+PROBE_ID=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
+UNAME=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 Toybox
+== /sys ==
+sys_entries=block bus class dev devices fs 
+== /sys/module ==
+stat_rc=1 stat=stat: '/sys/module': No such file or directory
+ls_rc=1 ls=ls: /sys/module: No such file or directory
+module_count=0
+module_head=
+loop_max_part=cat: /sys/module/loop/parameters/max_part: No such file or directory
+test_w_rc=1
+== mounts ==
+mounts_lines=332
+droidloom_mount_lines=94
+== /proc/modules ==
+proc_modules_lines=52
+== /sys/fs /sys/class ==
+sys_fs=bpf cgroup fuse 
+sys_class=power_supply 

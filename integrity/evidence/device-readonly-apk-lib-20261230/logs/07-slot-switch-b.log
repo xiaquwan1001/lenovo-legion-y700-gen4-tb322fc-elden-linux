@@ -1,0 +1,22 @@
+[slot] 在 Android(adb HA2EXB0E) → adb -s HA2EXB0E reboot bootloader
+[wait] fastboot 上线 ok (~6s)
+[slot] fastboot 上线
+[slot] 目标槽 b: unbootable=? retry=?
+[slot] 切换前 current-slot=a → 目标 b
+Setting current slot to 'b'                        OKAY [  0.023s]
+Finished. Total time: 0.027s
+[slot] 切换后 current-slot=b
+[slot] 槽位属性：
+current-slot: b
+  slot_a: retry=6 unbootable=no successful=yes
+  slot_b: retry=7 unbootable=no successful=no
+[slot] reboot → 等待目标系统
+Rebooting                                          OKAY [  0.001s]
+Finished. Total time: 0.051s
+[wait] 新鲜启动（uptime<180s） ok (~29s)
+[slot] Linux ssh 上线（uptime<180s = 本次开机）
+SLOT _b: already marked successful
+SLOT _b: Marked boot successful
+_b
+[slot] ❌ boot_b 未确认 BOOT_SUCCESSFUL（每次启动都会扣 retry，PITFALLS #181）
+slot_switch_b_rc=1 (rc=1 may be known slot-attr/partlun misjudgment; verify via ssh/who/qbootctl)

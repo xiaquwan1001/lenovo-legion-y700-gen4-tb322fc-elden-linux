@@ -1,0 +1,29 @@
+[lock] acquired（1 pid=2330139）
+2026-12-28T05:45:23Z
+d7658960-3b5c-4985-b248-4c4c5b516419
+7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+elden
+2026-12-27 14:19:28
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+List of devices attached
+10.177.0.2:5555	device
+
+CELL_OK
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
+Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+package:com.ProjectMoon.LimbusCompany
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+pidof_rc=1
+总计 12
+drwx------  3 10105 10105 4096 12月28日 11:11 .
+drwx------ 11 10105 10105 4096 12月28日 11:11 ..
+drwx------  2 10105 10105 4096 12月28日 11:11 com_ProjectMoon_LimbusCompany
+-rw-------  1 10105 10105    0 12月28日 11:11 working
+e36c4d2bc60fd3aaca77ce5097c7c0a7631500759dc778b22a7610f0b48f9aea  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031138.so.hkr
+930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr
+33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031138.ro
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/requestExit.ext
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/working

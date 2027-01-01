@@ -1,0 +1,81 @@
+# cmd: ssh qbootctl -h / qbootctl -x / -v etc + retry attrs
+qbootctl: qcom bootctrl HAL port for Linux
+-------------------------------------------
+qbootctl [-c|-m|-s|-u|-b|-n|-x] [SLOT]
+
+    <no args>        dump slot info (default)
+    -h               this help text
+    -c               get the current slot
+    -a               get the active slot
+    -b SLOT          check if SLOT is marked as bootable
+    -n SLOT          check if SLOT is marked as successful
+    -x [SLOT]        get the slot suffix for SLOT (default: current)
+    -s SLOT          set to active slot to SLOT
+    -m [SLOT]        mark a boot as successful (default: current)
+    -u [SLOT]        mark SLOT as unbootable (default: current)
+    -i               still write the GPT headers even if the UFS bLun can't be changed (default: false)
+---x---
+_b
+rc=0
+---l---
+qbootctl: invalid option -- 'l'
+qbootctl: qcom bootctrl HAL port for Linux
+-------------------------------------------
+qbootctl [-c|-m|-s|-u|-b|-n|-x] [SLOT]
+
+    <no args>        dump slot info (default)
+    -h               this help text
+    -c               get the current slot
+    -a               get the active slot
+    -b SLOT          check if SLOT is marked as bootable
+    -n SLOT          check if SLOT is marked as successful
+    -x [SLOT]        get the slot suffix for SLOT (default: current)
+    -s SLOT          set to active slot to SLOT
+    -m [SLOT]        mark a boot as successful (default: current)
+    -u [SLOT]        mark SLOT as unbootable (default: current)
+    -i               still write the GPT headers even if the UFS bLun can't be changed (default: false)
+rc=0
+---i---
+总计 448
+drwxr-xr-x  4 root root  4096 12月27日 14:13 .
+drwxr-xr-x 11 root root  4096 12月18日 21:01 ..
+-rw-r--r--  1 root root   297 12月18日 21:01 99-unmanaged.conf
+-rwxr-xr-x  1 root root 14571 12月19日 21:04 ab-mark-successful
+-rwxr-xr-x  1 root root  3330 12月18日 21:01 ath12k-load.sh
+-rwxr-xr-x  1 root root  1514 12月18日 21:01 ath12k-retry.sh
+-rwxr-xr-x  1 root root  3317 12月19日 21:04 audio-alsa-init.sh
+drwxrwxr-x  2 root root  4096 12月19日 21:04 audio-ucm
+-rwxr-xr-x  1 root root  1681 12月18日 21:01 blankspy.sh
+-rwxr-xr-x  1 root root  1806 12月18日 21:01 bt-up.sh
+-rwxr-xr-x  1 root root  4076 12月18日 21:01 camera-modules-load.sh
+-rwxr-xr-x  1 root root 10012 12月18日 21:01 cam-mode.sh
+-rwxr-xr-x  1 root root  2857 12月18日 21:01 charge-ctl.sh
+-rwxr-xr-x  1 root root  1014 12月19日 21:04 charge-icl-fix.sh
+-rwxr-xr-x  1 root root 12099 12月19日 21:04 charge-watch.sh
+-rwxr-xr-x  1 root root   773 12月18日 21:01 dpms-watch.sh
+-rwxr-xr-x  1 root root 65201 12月20日 14:46 droidloom-cell-net.sh
+-rwxr-xr-x  1 root root  4494 12月19日 21:12 elden-abl-dump.sh
+-rwxr-xr-x  1 root root  2458 12月18日 21:01 elden-backlight-floor.sh
+# rc: 0
+# cmd: ssh qbootctl (slot info dump) + -n b + -b b + -c/-a
+---dump---
+Current slot: _b
+SLOT _a:
+	Active      : 0
+	Successful  : 1
+	Bootable    : 1
+SLOT _b:
+	Active      : 1
+	Successful  : 1
+	Bootable    : 1
+rc=0
+---n_b---
+SLOT _b: is marked successful
+rc=0
+---b_b---
+SLOT _b: is marked bootable
+rc=0
+---c_a---
+Current slot: _b
+Active slot: _b
+# rc: 0

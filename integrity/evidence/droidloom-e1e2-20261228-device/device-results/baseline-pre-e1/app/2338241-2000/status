@@ -1,0 +1,59 @@
+Name:	n.LimbusCompany
+Umask:	0077
+State:	S (sleeping)
+Tgid:	2338241
+Ngid:	0
+Pid:	2338241
+PPid:	2207226
+TracerPid:	0
+Uid:	10105	10105	10105	10105
+Gid:	10105	10105	10105	10105
+FDSize:	512
+Groups:	3003 9997 20105 50105 
+NStgid:	2338241	6538
+NSpid:	2338241	6538
+NSpgid:	2207226	568
+NSsid:	2205950	0
+Kthread:	0
+VmPeak:	21591024 kB
+VmSize:	21591024 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	  901988 kB
+VmRSS:	  885464 kB
+RssAnon:	  529296 kB
+RssFile:	  355040 kB
+RssShmem:	    1128 kB
+VmData:	 1622604 kB
+VmStk:	    8448 kB
+VmExe:	       8 kB
+VmLib:	  233308 kB
+VmPTE:	    2752 kB
+VmSwap:	       0 kB
+HugetlbPages:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffff
+Threads:	118
+SigQ:	0/56478
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000000001
+SigCgt:	0000006e608094fc
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+Speculation_Store_Bypass:	thread vulnerable
+SpeculationIndirectBranch:	unknown
+Cpus_allowed:	ff
+Cpus_allowed_list:	0-7
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	351
+nonvoluntary_ctxt_switches:	117

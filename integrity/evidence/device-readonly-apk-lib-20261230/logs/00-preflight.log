@@ -1,0 +1,24 @@
+preflight_utc=2026-12-30T12:36:09Z
+DEVICE_LOCK_HELD=1
+--- device-lock --status (self-held => BUSY expected) ---
+BUSY (/tmp/elden-device-root_192_168_7_1.lock)
+holder pid=926112 cmd=bash /home/xuqianhui/y700-elden/integrity/evidence/device-readonly-apk-lib-20261230/scripts/run-window.sh
+--- device-ctl who ---
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+--- adb devices -l (host snapshot; other devices NOT touched) ---
+List of devices attached
+MDX5T20730009849       device usb:1-1 product:ELS-AN00 model:ELS_AN00 device:HWELS transport_id:130
+
+--- tablet identity ---
+boot_id=dda35772-6c70-4930-b2bf-7624f6572377
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+uptime= 20:36:10 up 41 min, 2 users, load average: 0.13, 0.11, 0.14
+qbootctl_c=Current slot: _b
+qbootctl_n_b=SLOT _b: is marked successful|
+qbootctl_n_a=SLOT _a: is marked successful|
+slot_cmdline=androidboot.slot_suffix=_b androidboot.serialno=HA2EXB0E

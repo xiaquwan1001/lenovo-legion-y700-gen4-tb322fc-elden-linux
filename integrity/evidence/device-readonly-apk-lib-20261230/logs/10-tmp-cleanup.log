@@ -1,0 +1,14 @@
+tmp_post_return_count=20
+tmp_before_clean_count=22
+--- added since post-return (ours / teardown tool) ---
+comm: file 1 is not in sorted order
+comm: file 2 is not in sorted order
+fixture-readback-restore.sh
+fixture-screen-teardown.sh
+.font-unix
+.ICE-unix
+comm: input is not in sorted order
+--- removing added entries ---
+SKIP_UNSAFE name=[comm: file 1 is not in sorted order]
+SKIP_UNSAFE name=[comm: file 2 is not in sorted order]
+removed_[fixture-readback-restore.sh]_rc=0

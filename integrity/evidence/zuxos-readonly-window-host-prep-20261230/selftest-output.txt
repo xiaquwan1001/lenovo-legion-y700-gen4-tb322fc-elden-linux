@@ -1,0 +1,13 @@
+date_utc=2026-12-30T11:18:22Z
+script=integrity/scripts/zuxos-readonly-pull.sh
+sha256=6bf28c292aa225a6923665d4b63f10df32bc339819de1126aa58542a6161e42c
+--- bash -n ---
+bash_n_rc=0
+--- shellcheck ---
+shellcheck_rc=0
+--- host-only self-test (no device, fake ADB_BIN) ---
+SELFTEST PASS: pass=48 fail=0
+selftest_rc=0
+--- no hardcoded home / serial literal check ---
+hardcoded_home=none
+hardcoded_serial=none

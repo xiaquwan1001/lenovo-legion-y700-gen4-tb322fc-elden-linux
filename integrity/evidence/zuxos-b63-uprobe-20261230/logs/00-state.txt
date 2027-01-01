@@ -1,0 +1,6 @@
+diag_start=2026-12-30T08:48:49Z
+lock=DEVICE_LOCK_HELD=1 pid=4065115
+serial=HA2EXB0E
+diag_end=2026-12-30T08:51:48Z
+slot_switch_a_rc=0 slot_switch_b_rc=1
+linux_boot_id_final=e246474f-3439-4208-a46f-1741869bc9ae

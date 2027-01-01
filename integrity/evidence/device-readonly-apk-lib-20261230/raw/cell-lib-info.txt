@@ -1,0 +1,19 @@
+cell_copy_rc=0 path=/home/xuqianhui/y700-elden/device/out/limbus-apk-20261230/cell-libandroid_runtime.so
+cell_lr_real_path=/system/lib64/libandroid_runtime.so
+cell_lr_link=
+cell_lr_stat_s=3049352
+cell_lr_stat_Ls=3049352
+cell_lr_sha256_from_cell=d1813f941610e745fed17043c58ceb9948dceeaa5c7a4adb7766bc0d6cbaac5f
+cell_lr_host_size=3049352
+cell_lr_host_sha256=d1813f941610e745fed17043c58ceb9948dceeaa5c7a4adb7766bc0d6cbaac5f
+cell_lr_host_build_id=c03dc1794674efb0b54099259ed8bfa4
+cell_lr_host_file=ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android 37, BuildID[md5/uuid]=c03dc1794674efb0b54099259ed8bfa4, stripped
+cell_libc_system_readlink=/apex/com.android.runtime/lib64/bionic/libc.so
+cell_libc_apex_size=1362528
+cell_libc_apex_sha256=ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6
+cell_libc_expected_sha256=ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6
+cell_libc_match=yes
+cell_tmp_listing_initial:
+  droidloom-home.sha256
+  droidloom-ime.sha256
+  ls_rc=0

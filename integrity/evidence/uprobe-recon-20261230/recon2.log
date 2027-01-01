@@ -1,0 +1,65 @@
+[lock] acquired (/tmp/elden-device-root_192_168_7_1.lock)
+[lock] acquired（1 pid=1245323）
+=== pid=4209 root=/proc/4209/root
+cmdline=/init second_stage 
+总计 976
+drwxr-xr-x. 3 root root     180 2009年 1月 1日 .
+drwxr-xr-x. 5 root root   28488 2009年 1月 1日 ..
+drwxr-xr-x. 2 root root      46 2009年 1月 1日 hwasan
+-rwxr-xr-x  1 root root   35408 12月26日 02:59 libclang_rt.hwasan-aarch64-android.so
+-rw-r--r--. 1 root root 1329624 2009年 1月 1日 libc.so
+-rw-r--r--. 1 root root   34744 2009年 1月 1日 libdl_android.so
+-rw-r--r--. 1 root root   50832 2009年 1月 1日 libdl.so
+/proc/4209/root/system/lib64/bootstrap/libclang_rt.hwasan-aarch64-android.so ino=7127052 dev=66305 size=35408 mode=755
+/proc/4209/root/vendor/lib64/libdroidloom_selinux_compat.so ino=7127052 dev=66305 size=35408 mode=755
+-rw-r--r--. 1 1000 1000 1362528 1970年 1月 1日 /proc/4209/root/apex/com.android.runtime/lib64/bionic/libc.so
+lrw-r--r--. 1 root root      46 2009年 1月 1日 /proc/4209/root/system/lib64/libc.so -> /apex/com.android.runtime/lib64/bionic/libc.so
+-rwxr-xr-x  1 root root   35408 12月26日 02:59 /proc/4209/root/vendor/lib64/libdroidloom_selinux_compat.so
+mounts_has_bootstrap=
+=== pid=4289 root=/proc/4289/root
+cmdline=/system/bin/init subcontext u:r:vendor_init:s0 16 
+总计 976
+drwxr-xr-x. 3 root root     180 2009年 1月 1日 .
+drwxr-xr-x. 5 root root   28488 2009年 1月 1日 ..
+drwxr-xr-x. 2 root root      46 2009年 1月 1日 hwasan
+-rwxr-xr-x  1 root root   35408 12月26日 02:59 libclang_rt.hwasan-aarch64-android.so
+-rw-r--r--. 1 root root 1329624 2009年 1月 1日 libc.so
+-rw-r--r--. 1 root root   34744 2009年 1月 1日 libdl_android.so
+-rw-r--r--. 1 root root   50832 2009年 1月 1日 libdl.so
+/proc/4289/root/system/lib64/bootstrap/libclang_rt.hwasan-aarch64-android.so ino=7127052 dev=66305 size=35408 mode=755
+/proc/4289/root/vendor/lib64/libdroidloom_selinux_compat.so ino=7127052 dev=66305 size=35408 mode=755
+-rw-r--r--. 1 1000 1000 1362528 1970年 1月 1日 /proc/4289/root/apex/com.android.runtime/lib64/bionic/libc.so
+lrw-r--r--. 1 root root      46 2009年 1月 1日 /proc/4289/root/system/lib64/libc.so -> /apex/com.android.runtime/lib64/bionic/libc.so
+-rwxr-xr-x  1 root root   35408 12月26日 02:59 /proc/4289/root/vendor/lib64/libdroidloom_selinux_compat.so
+mounts_has_bootstrap=
+--- host interposer stat
+/usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so ino=7127052 dev=66305 size=35408
+--- app libs
+total 236680
+drwxr-xr-x 2 system system      4096 2026-12-28 11:09 .
+drwxr-xr-x 3 system system      4096 2026-12-28 11:09 ..
+-rwxr-xr-x 1 system system     51296 2026-12-28 11:09 libFirebaseCppAnalytics.so
+-rwxr-xr-x 1 system system   4270944 2026-12-28 11:09 libFirebaseCppApp-12_10_1.so
+-rwxr-xr-x 1 system system     51368 1981-01-01 09:01 libFirebaseCppAppCheck.so
+-rwxr-xr-x 1 system system    149680 2026-12-28 11:09 libFirebaseCppAuth.so
+-rwxr-xr-x 1 system system     34912 1981-01-01 09:01 libFirebaseCppCrashlytics.so
+-rwxr-xr-x 1 system system    365688 1981-01-01 09:01 lib_burst_generated.so
+-rwxr-xr-x 1 system system   1292904 1981-01-01 09:01 libc++_shared.so
+-rwxr-xr-x 1 system system   1774064 2026-12-28 11:09 libcovault-appsec.so
+-rwxr-xr-x 1 system system    755864 1981-01-01 09:01 libcrashlytics-common.so
+-rwxr-xr-x 1 system system    185960 1981-01-01 09:01 libcrashlytics-handler.so
+-rwxr-xr-x 1 system system      4848 1981-01-01 09:01 libcrashlytics-trampoline.so
+-rwxr-xr-x 1 system system    195568 1981-01-01 09:01 libcrashlytics.so
+-rwxr-xr-x 1 system system      7112 1981-01-01 09:01 libdatastore_shared_counter.so
+-rwxr-xr-x 1 system system   1179696 2026-12-28 11:09 libfmod.so
+-rwxr-xr-x 1 system system   1148968 2026-12-28 11:09 libfmodstudio.so
+-rwxr-xr-x 1 system system 204679176 1981-01-01 09:01 libil2cpp.so
+-rwxr-xr-x 1 system system      6696 1981-01-01 09:01 libmain.so
+-rwxr-xr-x 1 system system    850472 1981-01-01 09:01 libresonanceaudio.so
+-rwxr-xr-x 1 system system    226560 1981-01-01 09:01 libswappywrapper.so
+-rwxr-xr-x 1 system system  24742480 1981-01-01 09:01 libunity.so
+-rwxr-xr-x 1 system system    415568 1981-01-01 09:01 libvkquality.so
+--- host app data lib
+/var/lib/droidloom/users/1001/data/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so
+--- adb ver
+init

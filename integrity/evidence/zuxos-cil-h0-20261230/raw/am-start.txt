@@ -1,0 +1,2 @@
+Starting: Intent { cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity }
+am_rc=0 comp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity

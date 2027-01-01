@@ -1,0 +1,200 @@
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+droidloom-wayland: Android endpoint disconnected: peer closed the protocol connection
+Io error: Broken pipe (os error 32)
+Stopping droidloom.service - Droidloom Android application runtime...
+droidloomctl: read lifecycle response: Connection reset by peer (os error 104)
+Stopped droidloom.service - Droidloom Android application runtime.
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 9
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected
+Io error: Broken pipe (os error 32)
+droidloom-wayland: Wayland transport failure: Io error: Broken pipe (os error 32)
+droidloom.service: Main process exited, code=exited, status=1/FAILURE
+stopped cell u1001
+droidloom.service: Failed with result 'exit-code'.
+Stopped droidloom.service - Droidloom Android application runtime.
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 9
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected
+Stopping droidloom.service - Droidloom Android application runtime...
+stopped cell u1001
+Stopped droidloom.service - Droidloom Android application runtime.
+droidloom.service: Consumed 1.111s CPU time over 20h 44min 25.038s wall clock time, 33.9M memory peak.
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 9
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected
+Stopping droidloom.service - Droidloom Android application runtime...
+stopped cell u1001
+Stopped droidloom.service - Droidloom Android application runtime.
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 9
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected
+Droidloom requested host activation: task object=1798427064049296958 package=com.ProjectMoon.LimbusCompany
+Droidloom composition targets: object=1798427064049296958 configure=2 size=1536x1904 buffers=3
+Droidloom lane frames off screen, unreleased over a second: frame 6 (1000 ms, point 1/2, fence not sent); layer 63 lane 4 shown Some(7) queued []
+Droidloom composition targets: object=1798427064049296958 released after 10 s without composition
+Droidloom frame lane 4 for layer 63 ended here: its socket closed
+Droidloom destroyed terminal Android xdg_toplevel object=1798427064049296958
+Droidloom frame lane: a release did not reach its app: socket I/O failed: Broken pipe (os error 32)
+Droidloom requested host activation: task object=1798427064049296959 package=com.android.settings
+Droidloom frame lane 1 for layer 73 ended here: its socket closed
+Droidloom composition targets: object=1798427064049296959 configure=2 size=1536x1904 buffers=3
+Droidloom lane frames off screen, unreleased over a second: frame 44 (1315 ms, point 9/10, fence not sent); layer 80 lane 2 shown Some(45) queued []
+Droidloom composition targets: object=1798427064049296959 released after 10 s without composition
+Stopping droidloom.service - Droidloom Android application runtime...
+stopped cell u1001
+Stopped droidloom.service - Droidloom Android application runtime.
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 10
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected
+Droidloom requested host activation: task object=1798436112681397117 package=com.android.settings
+Droidloom composition targets: object=1798436112681397117 configure=2 size=1536x1904 buffers=3
+Droidloom lane frames off screen, unreleased over a second: frame 45 (1323 ms, point 7/8, fence not sent); layer 65 lane 2 shown Some(46) queued []
+Droidloom composition targets: object=1798436112681397117 released after 10 s without composition
+Droidloom requested host activation: task object=1798436112681397118 package=com.ProjectMoon.LimbusCompany
+Droidloom lane frames off screen, unreleased over a second: frame 100 (999361 ms, point 43/44, fence not sent); layer 65 lane 2 shown Some(101) queued []
+Droidloom composition targets: object=1798436112681397118 configure=2 size=1536x1904 buffers=3
+Droidloom frame lane 3 for layer 75 ended here: its socket closed
+Droidloom destroyed terminal Android xdg_toplevel object=1798436112681397118
+Droidloom requested host activation: task object=1798436112681397117 package=com.android.settings
+Droidloom frame lane: a release did not reach its app: socket I/O failed: Broken pipe (os error 32)
+Droidloom lane frames off screen, unreleased over a second: frame 116 (2380 ms, point 55/56, fence not sent); layer 65 lane 2 shown Some(117) queued []
+Droidloom lane frames off screen, unreleased over a second: frame 131 (963117 ms, point 65/66, fence not sent); layer 65 lane 2 shown Some(132) queued []
+Droidloom lane frames off screen, unreleased over a second: frame 147 (1517 ms, point 75/76, fence not sent); layer 65 lane 2 shown Some(148) queued []
+Droidloom lane frames off screen, unreleased over a second: frame 190 (2514784 ms, point 103/104, fence not sent); layer 65 lane 2 shown Some(191) queued []
+Droidloom lane frames off screen, unreleased over a second: frame 206 (1518 ms, point 115/116, fence not sent); layer 65 lane 2 shown Some(207) queued []
+Droidloom lane frames off screen, unreleased over a second: frame 249 (1247 ms, point 143/144, fence not sent); layer 65 lane 2 shown Some(250) queued []
+Droidloom lane frames off screen, unreleased over a second: frame 265 (1523 ms, point 153/154, fence not sent); layer 65 lane 2 shown Some(266) queued []
+Droidloom requested host activation: task object=1798436112681397119 package=com.ProjectMoon.LimbusCompany
+Droidloom lane frames off screen, unreleased over a second: frame 308 (117961 ms, point 183/184, fence not sent); layer 65 lane 2 shown Some(309) queued []
+Droidloom composition targets: object=1798436112681397119 configure=2 size=1536x1904 buffers=3
+Droidloom frame lane 2 for layer 93 ended here: its socket closed
+Droidloom requested host activation: task object=1798436112681397117 package=com.android.settings
+Droidloom destroyed terminal Android xdg_toplevel object=1798436112681397119
+Droidloom frame lane: a release did not reach its app: socket I/O failed: Broken pipe (os error 32)
+Droidloom lane frames off screen, unreleased over a second: frame 324 (2651 ms, point 193/194, fence not sent); layer 65 lane 2 shown Some(325) queued []
+Stopping droidloom.service - Droidloom Android application runtime...
+stopped cell u1001
+Stopped droidloom.service - Droidloom Android application runtime.
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 10
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected
+Droidloom requested host activation: task object=1798440757113482533 package=com.ProjectMoon.LimbusCompany
+Droidloom composition targets: object=1798440757113482533 configure=2 size=1536x1904 buffers=3
+Droidloom frame lane 2 for layer 53 ended here: its socket closed
+Droidloom destroyed terminal Android xdg_toplevel object=1798440757113482533
+Droidloom frame lane: a release did not reach its app: socket I/O failed: Broken pipe (os error 32)
+Stopping droidloom.service - Droidloom Android application runtime...
+stopped cell u1001
+Stopped droidloom.service - Droidloom Android application runtime.
+Starting droidloom.service - Droidloom Android application runtime...
+DROIDLOOM_DIRECT_INPUT_ABI=1;
+DROIDLOOM_HOST_CHANNELS_ABI=1;
+DROIDLOOM_NOTIFICATIONS_ABI=3;
+DROIDLOOM_MEDIA_ABI=1;
+DROIDLOOM_PUSH_ABI=1;
+Droidloom session mode: desktop
+Droidloom: the compositor has no explicit sync; fences ride on the DMA-BUFs
+DROIDLOOM_CLIPBOARD_ABI=1;
+Droidloom clipboard backend: ext-data-control
+Droidloom output-power control retired; waiting for output topology
+started cell u1001
+Started droidloom.service - Droidloom Android application runtime.
+Droidloom graphics: fallback targets allocated on demand
+Droidloom direct input: connected to InputFlinger, wire ABI 10
+Droidloom clipboard: Android connected
+Droidloom notifications: Android connected
+Droidloom media: Android connected

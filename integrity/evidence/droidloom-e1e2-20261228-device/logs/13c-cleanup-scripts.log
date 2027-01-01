@@ -1,0 +1,5 @@
+[lock] acquired（1 pid=2677129）
+ls: 无法访问 '/tmp/e1e2*': 没有那个文件或目录
+ls: 无法访问 '/tmp/droidloom-e1e2*': 没有那个文件或目录
+TMP_CLEAN_REMAINING=0
+__STEP_RC=0

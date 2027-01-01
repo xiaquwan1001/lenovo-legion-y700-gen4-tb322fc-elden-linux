@@ -1,0 +1,3 @@
+List of devices attached
+10.177.0.2:5555	device
+

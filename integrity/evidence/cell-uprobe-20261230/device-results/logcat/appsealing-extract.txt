@@ -1,0 +1,21 @@
+12-30 11:25:01.135   397   426 I ActivityManager: Start proc 3123:com.ProjectMoon.LimbusCompany/u0a105 for top-activity {com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}
+12-30 11:25:01.158  3123  3123 D AppSealing: [JAVA] AppSealingLoader ...........................................
+12-30 11:25:01.159  3123  3123 I AppSealing: BUILD VERSION : 2.35.1.0
+12-30 11:25:01.159  3123  3123 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-30 11:25:01.159  3123  3123 I AppSealing: ASBA:0xff766b600000
+12-30 11:25:01.162  3123  3123 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-30 11:25:01.279  3123  3147 E AppSealing: !!!!!!!!!!! Kill Process ..........................[20059]
+12-30 11:25:01.657  3198  3198 I AppSealing: BUILD VERSION : 2.35.1.0
+12-30 11:25:01.657  3198  3198 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-30 11:25:01.657  3198  3198 I AppSealing: ASBA:0xff7672400000
+12-30 11:25:01.665  3198  3198 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-30 11:25:01.674   397   426 I ActivityManager: Start proc 3209:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0ai0 for started-service {com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+12-30 11:25:01.674  3209  3209 I Zygote  : Process 3209 created for com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService
+12-30 11:25:02.681   397   411 I ActivityManager: Killing 3209:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0a105i-9000 (adj 905): isolated not needed
+12-30 11:25:02.684  3198  3198 I Zygote  : Process 3209 exited due to signal 9 (Killed)
+12-30 11:25:04.356   397   411 I ActivityManager: Process com.ProjectMoon.LimbusCompany (pid 3123) has died: fg  TOP 
+12-30 11:25:04.357   240   240 I Zygote  : Process 3123 exited due to signal 14 (Alarm clock)
+12-30 11:25:07.695   240   240 I Zygote  : Process 3198 exited due to signal 9 (Killed)
+appsealing_lines=13
+kill_process_lines=1
+kill_20059_lines=1

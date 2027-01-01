@@ -1,0 +1,108 @@
+[lock] acquired（1 pid=2668090）
+=== preflight start 2026-12-28T06:52:25Z ===
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+--- droidloomctl status (timeout 20) ---
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+ctl_rc=0
+--- package.json release ---
+"release": 74
+--- systemctl --failed ---
+failed_lines=0
+--- /usr/bin/droidloom* ---
+-rwxr-xr-x 1 root root  4575584 12月28日 13:35 /usr/bin/droidloom-applications
+-rwxr-xr-x 1 root root  1248064 12月28日 13:35 /usr/bin/droidloom-audio
+-rwxr-xr-x 1 root root  1982664 12月28日 13:35 /usr/bin/droidloomctl
+-rwxr-xr-x 1 root root  6388856 12月28日 13:35 /usr/bin/droidloomd
+-rwxr-xr-x 1 root root  5981720 12月28日 13:35 /usr/bin/droidloom-devices
+-rwxr-xr-x 1 root root  1400240 12月28日 13:35 /usr/bin/droidloom-doctor
+-rwxr-xr-x 1 root root  1468936 12月28日 13:35 /usr/bin/droidloom-gpu-server
+-rwxr-xr-x 1 root root  1623736 12月28日 13:35 /usr/bin/droidloom-package-helper
+-rwxr-xr-x 1 root root  3242400 12月28日 13:35 /usr/bin/droidloom-supervisor
+-rwxr-xr-x 1 root root 10552888 12月28日 13:35 /usr/bin/droidloom-wayland
+count=10
+zero_byte_count=0
+847af19700f117effcf1c4e34cd7e81114ca047f4b759a068f225673e3b3ae6f  /usr/bin/droidloom-applications
+49168cc5d8b52c0107e5f676e7ce16048f48ae6b769e3a05fb95c946f6b78558  /usr/bin/droidloom-audio
+8030d9aa9f059caf5882cc82fb70822db3885228bfede3661b3fc9c53cc1115b  /usr/bin/droidloom-devices
+63140f85adecacc6ba3050d7d7a05d83b841d27b0b47ce2c469f5a140023d729  /usr/bin/droidloom-doctor
+2794366477291fc881bbd5630dfdeb2561e56a57e9a0265c5ea07546d0495d89  /usr/bin/droidloom-gpu-server
+8166a24d9b967d2c06c30368090224783200cf1cd79d5df09fee8c26c806faae  /usr/bin/droidloom-package-helper
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+22dd6f21f454fa0cbd14933357fdcaff736a34574fd56a1cacf26eb347409415  /usr/bin/droidloomctl
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+--- cell.json ---
+-rw-r--r-- 1 root root 8239 12月28日 13:35 /etc/droidloom/cell.json
+b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147  /etc/droidloom/cell.json
+--- adb ---
+List of devices attached
+10.177.0.2:5555	device
+
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+--- processes ---
+   1172   88367 droidloom-braun
+2205950    4640 droidloomd
+2205982    4640 droidloom-wayla
+2206107    4639 droidloom-appli
+2206152    4639 droidloomctl
+2206410    4638 droidloom-lmkd-
+2207246    4633 droidloom-authe
+2207257    4633 droidloom-devic
+2207447    4632 system_server
+2207921    4631 .droidloom.home
+2207964    4631 droidloom-audio
+2208286    4630 d.droidloom.ime
+      1 droidloom-appli
+      1 droidloom-audio
+      1 droidloom-authe
+      1 droidloom-braun
+      1 droidloomctl
+      1 droidloomd
+      1 droidloom-devic
+      1 droidloom-lmkd-
+      1 droidloom-wayla
+system_server_etimes=4632
+system_server_pid=2207447
+--- host /sys/module ---
+host_sys_module_count=1362
+host_sys_entries=block bus class dev devices firmware fs kernel module power 
+host_loop_max_part=0
+--- sealing dir (read-only) ---
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports:
+总计 12
+drwx------  3 10105 10105 4096 12月28日 11:11 .
+drwx------ 11 10105 10105 4096 12月28日 11:11 ..
+drwx------  2 10105 10105 4096 12月28日 13:52 com_ProjectMoon_LimbusCompany
+-rw-------  1 10105 10105    0 12月28日 11:11 working
+
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany:
+总计 40
+drwx------ 2 10105 10105 4096 12月28日 13:52 .
+drwx------ 3 10105 10105 4096 12月28日 11:11 ..
+-rw------- 1 10105 10105  779 12月28日 11:11 2026-12-28AM031127.hkr
+-rw------- 1 10105 10105   89 12月28日 11:11 2026-12-28AM031138.ro
+-rw------- 1 10105 10105  779 12月28日 13:52 2026-12-28PM015221.hkr
+-rw------- 1 10105 10105  703 12月28日 13:52 2026-12-28PM015221.ro
+-rw------- 1 10105 10105  634 12月28日 13:52 2026-12-28PM015221.str
+-rw------- 1 10105 10105   89 12月28日 13:52 2026-12-28PM015232.ro
+-rw------- 1 10105 10105  164 12月28日 13:52 2026-12-28PM015232.so.hkr
+-rw------- 1 10105 10105    1 12月28日 11:11 requestExit.ext
+930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr
+33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031138.ro
+66d349157be02010d907b57ca59fda6452900fd3471a3504b2f00ff4f0114119  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.hkr
+7183bff7044cf6a465e1b861b8cedafe914212a464972cb2b5e536812f8ca845  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.ro
+db09cf99d873431699d43d2a71a370fcc357a0609bcad241232530844ffc56de  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.str
+8d3f45f28f9d7da8e736d82947b1e33a44b1ff7304ec336b27e8d4b2605e95b7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.ro
+24993d3fc4dff1ccf353e290b29058eb6dd8b046ebe80bfda34cf52475032fcc  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.so.hkr
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/requestExit.ext
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/working
+sealing_file_count=9
+--- /tmp before ---
+drwxr-xr-x 5 root root 120 12月28日 14:52 /tmp/droidloom-e1e2
+drwxr-xr-x 2 root root 220 12月28日 14:52 /tmp/e1e2-scripts
+=== preflight end 2026-12-28T06:52:26Z ===
+__STEP_RC=0

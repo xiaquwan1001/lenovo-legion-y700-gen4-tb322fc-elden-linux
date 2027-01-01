@@ -1,0 +1,7 @@
+# cmd: adb -s HA2EXB0E shell "getprop | grep -i -E 'selinux|enforce|verifiedboot|verity'"
+# rc: 0
+[ro.boot.verifiedbootstate]: [orange]
+[ro.boot.veritymode]: [disabled]
+[ro.boot.veritymode.managed]: [yes]
+[ro.control_privapp_permissions]: [enforce]
+[selinux.restorecon_recursive]: [/data/misc_ce/0]

@@ -1,0 +1,2 @@
+policy_shell_rc=1 bytes=0
+policy_shell_stderr=cat: /sys/fs/selinux/policy: Permission denied|

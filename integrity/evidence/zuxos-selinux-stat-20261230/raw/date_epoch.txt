@@ -1,0 +1,3 @@
+# cmd: adb -s HA2EXB0E shell "date +%s"
+# rc: 0
+1781126102

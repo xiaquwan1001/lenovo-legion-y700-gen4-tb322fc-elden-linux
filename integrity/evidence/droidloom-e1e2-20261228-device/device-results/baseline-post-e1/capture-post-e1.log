@@ -1,0 +1,131 @@
+=== capture post-e1 start 2026-12-28T06:53:07Z ===
+boot_id_start=d7658960-3b5c-4985-b248-4c4c5b516419
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds). cell u1001 is running from /etc/droidloom/cell.json; Android is ready 
+usr_bin_shas:
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+host_sys_module_count=1362
+--- adb devices ---
+List of devices attached
+10.177.0.2:5555	device
+
+--- sealing dir before ---
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports:
+总计 12
+drwx------  3 10105 10105 4096 12月28日 11:11 .
+drwx------ 11 10105 10105 4096 12月28日 11:11 ..
+drwx------  2 10105 10105 4096 12月28日 14:52 com_ProjectMoon_LimbusCompany
+-rw-------  1 10105 10105    0 12月28日 11:11 working
+
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany:
+总计 64
+drwx------ 2 10105 10105 4096 12月28日 14:52 .
+drwx------ 3 10105 10105 4096 12月28日 11:11 ..
+-rw------- 1 10105 10105  779 12月28日 11:11 2026-12-28AM031127.hkr
+-rw------- 1 10105 10105   89 12月28日 11:11 2026-12-28AM031138.ro
+-rw------- 1 10105 10105  779 12月28日 13:52 2026-12-28PM015221.hkr
+-rw------- 1 10105 10105  703 12月28日 13:52 2026-12-28PM015221.ro
+-rw------- 1 10105 10105  634 12月28日 13:52 2026-12-28PM015221.str
+-rw------- 1 10105 10105   89 12月28日 13:52 2026-12-28PM015232.ro
+-rw------- 1 10105 10105  164 12月28日 13:52 2026-12-28PM015232.so.hkr
+-rw------- 1 10105 10105  779 12月28日 14:52 2026-12-28PM025226.hkr
+-rw------- 1 10105 10105  703 12月28日 14:52 2026-12-28PM025226.ro
+-rw------- 1 10105 10105  634 12月28日 14:52 2026-12-28PM025226.str
+-rw------- 1 10105 10105  779 12月28日 14:52 2026-12-28PM025247.hkr
+-rw------- 1 10105 10105  703 12月28日 14:52 2026-12-28PM025247.ro
+-rw------- 1 10105 10105  634 12月28日 14:52 2026-12-28PM025247.str
+-rw------- 1 10105 10105    1 12月28日 11:11 requestExit.ext
+930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr
+33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031138.ro
+66d349157be02010d907b57ca59fda6452900fd3471a3504b2f00ff4f0114119  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.hkr
+7183bff7044cf6a465e1b861b8cedafe914212a464972cb2b5e536812f8ca845  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.ro
+db09cf99d873431699d43d2a71a370fcc357a0609bcad241232530844ffc56de  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.str
+8d3f45f28f9d7da8e736d82947b1e33a44b1ff7304ec336b27e8d4b2605e95b7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.ro
+24993d3fc4dff1ccf353e290b29058eb6dd8b046ebe80bfda34cf52475032fcc  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.so.hkr
+ead55b6b1ba90bc51944d57dd0ad8e32b2f68f0cfa81d15dba6687df3ebe5774  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.hkr
+06b530a2f79d8bd8f59689dd5af5bc57824340cc7bb5551948c2da2deae496e5  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.ro
+804fdbb9de99136efcf6db65447fbd33d99de1fbc92ac32960d4dfeddb688637  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.str
+6319e358175e30c7dd13c19be4e11b4da20175fceab68e13f35fcf2daa2cc029  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.hkr
+3db2d4fc059cc3006014b9c7c9cfc3e56320111bb052f6a32a39bce36d484bc3  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.ro
+c9f203591552e65187498a52fb9fd1337464123a51d2b8615152c9443641fc8b  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.str
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/requestExit.ext
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/working
+--- sealing dir after ---
+930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr
+33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031138.ro
+66d349157be02010d907b57ca59fda6452900fd3471a3504b2f00ff4f0114119  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.hkr
+7183bff7044cf6a465e1b861b8cedafe914212a464972cb2b5e536812f8ca845  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.ro
+db09cf99d873431699d43d2a71a370fcc357a0609bcad241232530844ffc56de  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.str
+8d3f45f28f9d7da8e736d82947b1e33a44b1ff7304ec336b27e8d4b2605e95b7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.ro
+24993d3fc4dff1ccf353e290b29058eb6dd8b046ebe80bfda34cf52475032fcc  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.so.hkr
+ead55b6b1ba90bc51944d57dd0ad8e32b2f68f0cfa81d15dba6687df3ebe5774  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.hkr
+06b530a2f79d8bd8f59689dd5af5bc57824340cc7bb5551948c2da2deae496e5  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.ro
+804fdbb9de99136efcf6db65447fbd33d99de1fbc92ac32960d4dfeddb688637  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.str
+6319e358175e30c7dd13c19be4e11b4da20175fceab68e13f35fcf2daa2cc029  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.hkr
+3db2d4fc059cc3006014b9c7c9cfc3e56320111bb052f6a32a39bce36d484bc3  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.ro
+c9f203591552e65187498a52fb9fd1337464123a51d2b8615152c9443641fc8b  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.str
+7a0f66be961d6e1a7b3fc43b1df3eb6c897f1bd136e6de931655c8746c3ed9d6  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.hkr
+eb6a9d8462ff0da85c2ceb2541fd5513e3dd89d9e5c028ebd6664f01eee75cb7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.ro
+b3c3229a8763e8320febbeae57f9586e611bbc6293f4a62cfe7b095fca55e3f7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.str
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/requestExit.ext
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/working
+--- sealing sha diff before vs after (pre-existing files must match) ---
+13a14,16
+> 7a0f66be961d6e1a7b3fc43b1df3eb6c897f1bd136e6de931655c8746c3ed9d6  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.hkr
+> eb6a9d8462ff0da85c2ceb2541fd5513e3dd89d9e5c028ebd6664f01eee75cb7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.ro
+> b3c3229a8763e8320febbeae57f9586e611bbc6293f4a62cfe7b095fca55e3f7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.str
+new_sealing_files=3
+removed_sealing_files=0
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.hkr
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.ro
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.str
+=== summary post-e1 ===
+tag=post-e1
+utc_done=2026-12-28T06:53:14Z
+am_rc=am_rc=0
+t0_epoch=1798440787.216815979
+first_seen_ms=68
+main_host_pid=2347129
+dead_ms=6734
+survival_since_t0_s_approx=6
+survival_since_first_seen_s_approx=6
+alive_at_end=0
+alive_at_60s=0
+environ_count_2000ms=40
+environ_sha_2000ms=21ec0d4a60d8440cd57d3a28e294997ab56588f07ccd83663d5f92f38d2cbeaa
+maps_hwasan_lines_2000ms=3
+app_sys_module_stat_rc=stat_rc=1
+app_sys_module_count=module_count=0
+mounts_lines_app=mounts_lines=340
+appsealing_lines=13
+kill_process_lines=1
+kill_20059_lines=1
+limbus_died_lines=1
+new_sealing_files=3
+boot_id_end=d7658960-3b5c-4985-b248-4c4c5b516419
+== 2026-12-28AM031127.hkr size=779 sha=930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9
+createdTime$%^2026-12-28 03:11:27AM GMT|*|GUID$%^bca5c38f-d762-3caa-98a4-33bb22d6fb4a|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^81|*|instruction_set$%^
+== 2026-12-28AM031138.ro size=89 sha=33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263
+GUID$%^58b80667-6d32-3ca9-a127-4e4edd7f8fc1|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0
+== 2026-12-28PM015221.hkr size=779 sha=66d349157be02010d907b57ca59fda6452900fd3471a3504b2f00ff4f0114119
+createdTime$%^2026-12-28 05:52:21AM GMT|*|GUID$%^b6289b0b-00b1-346f-8bce-9825216d9ab7|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^84|*|instruction_set$%^
+== 2026-12-28PM015221.ro size=703 sha=7183bff7044cf6a465e1b861b8cedafe914212a464972cb2b5e536812f8ca845
+createdTime$%^2026-12-28 05:52:21AM GMT|*|GUID$%^b6289b0b-00b1-346f-8bce-9825216d9ab7|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^73|*|instruction_set$%^
+== 2026-12-28PM015232.ro size=89 sha=8d3f45f28f9d7da8e736d82947b1e33a44b1ff7304ec336b27e8d4b2605e95b7
+GUID$%^468c1969-9d96-3db3-95ea-a601b88d8ce2|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0
+== 2026-12-28PM015232.so.hkr size=164 sha=24993d3fc4dff1ccf353e290b29058eb6dd8b046ebe80bfda34cf52475032fcc
+GUID$%^468c1969-9d96-3db3-95ea-a601b88d8ce2|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0
+== 2026-12-28PM025226.hkr size=779 sha=ead55b6b1ba90bc51944d57dd0ad8e32b2f68f0cfa81d15dba6687df3ebe5774
+createdTime$%^2026-12-28 06:52:26AM GMT|*|GUID$%^897b4386-a4d1-3152-87f6-f2a9d0cb8e50|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^70|*|instruction_set$%^
+== 2026-12-28PM025226.ro size=703 sha=06b530a2f79d8bd8f59689dd5af5bc57824340cc7bb5551948c2da2deae496e5
+createdTime$%^2026-12-28 06:52:26AM GMT|*|GUID$%^897b4386-a4d1-3152-87f6-f2a9d0cb8e50|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^60|*|instruction_set$%^
+== 2026-12-28PM025247.hkr size=779 sha=6319e358175e30c7dd13c19be4e11b4da20175fceab68e13f35fcf2daa2cc029
+createdTime$%^2026-12-28 06:52:47AM GMT|*|GUID$%^1ccd797d-dee5-3ede-a6f9-cc870a5c00e5|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^71|*|instruction_set$%^
+== 2026-12-28PM025247.ro size=703 sha=3db2d4fc059cc3006014b9c7c9cfc3e56320111bb052f6a32a39bce36d484bc3
+createdTime$%^2026-12-28 06:52:47AM GMT|*|GUID$%^1ccd797d-dee5-3ede-a6f9-cc870a5c00e5|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^61|*|instruction_set$%^
+== 2026-12-28PM025307.hkr size=779 sha=7a0f66be961d6e1a7b3fc43b1df3eb6c897f1bd136e6de931655c8746c3ed9d6
+createdTime$%^2026-12-28 06:53:07AM GMT|*|GUID$%^37027b80-b128-312f-983c-7cb17b8b5e9f|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^81|*|instruction_set$%^
+== 2026-12-28PM025307.ro size=703 sha=eb6a9d8462ff0da85c2ceb2541fd5513e3dd89d9e5c028ebd6664f01eee75cb7
+createdTime$%^2026-12-28 06:53:07AM GMT|*|GUID$%^37027b80-b128-312f-983c-7cb17b8b5e9f|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^70|*|instruction_set$%^
+=== capture post-e1 end 2026-12-28T06:53:14Z ===

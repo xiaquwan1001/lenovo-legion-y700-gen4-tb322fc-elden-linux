@@ -1,0 +1,8 @@
+removed_rc=0
+ls: 无法访问 '/tmp/fixture-*': 没有那个文件或目录
+ls: 无法访问 '/tmp/cell-readonly*': 没有那个文件或目录
+ls: 无法访问 '/tmp/cell-ro-*': 没有那个文件或目录
+fixture_remaining=0
+our_residue=0
+tmp_listing_count=17
+__STEP_RC=0

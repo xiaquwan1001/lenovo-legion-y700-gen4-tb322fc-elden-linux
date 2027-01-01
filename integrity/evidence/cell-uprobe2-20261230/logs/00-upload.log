@@ -1,0 +1,4 @@
+[lock] acquired（1 pid=1414795）
+[lock] acquired（1 pid=1414812）
+put: /tmp/cell-uprobe2-20261231-scripts/cell-uprobe2.sh sha=cf12f6a46458270e4403c62869661ed93f4dd409d5a4ab99d651a7f8cdc1fc39 size=9061
+__STEP_RC=0

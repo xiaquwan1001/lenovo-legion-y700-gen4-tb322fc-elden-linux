@@ -1,0 +1,81 @@
+date_utc=2026-12-30T09:24:39Z
+--- policy dirs ls ---
+total 2536
+-rw-r--r-- 1 root root    1481 2009-01-01 08:00 bug_map
+drwxr-xr-x 2 root root    4096 2009-01-01 08:00 mapping
+-rw-r--r-- 1 root root   48488 2009-01-01 08:00 plat_file_contexts
+-????????? ? ?    ?          ?                ? plat_hwservice_contexts
+-rw-r--r-- 1 root root    2184 2009-01-01 08:00 plat_keystore2_key_contexts
+-????????? ? ?    ?          ?                ? plat_mac_permissions.xml
+-rw-r--r-- 1 root root  120789 2009-01-01 08:00 plat_property_contexts
+-rw-r--r-- 1 root root    4242 2009-01-01 08:00 plat_seapp_contexts
+-rw-r--r-- 1 root root 2339518 2009-01-01 08:00 plat_sepolicy.cil
+-rw-r--r-- 1 root root      65 2009-01-01 08:00 plat_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root     142 2009-01-01 08:00 plat_sepolicy_genfs_202504.cil
+-rw-r--r-- 1 root root     142 2009-01-01 08:00 plat_sepolicy_genfs_202604.cil
+-rw-r--r-- 1 root root   42257 2009-01-01 08:00 plat_service_contexts
+-rw-r--r-- 1 root root    1469 2009-01-01 08:00 plat_tee_service_contexts
+total 1732
+-rw-r--r-- 1 root root  404607 2009-01-01 08:00 plat_pub_versioned.cil
+-rw-r--r-- 1 root root       7 2009-01-01 08:00 plat_sepolicy_vers.txt
+-rw-r--r-- 1 root root       0 2009-01-01 08:00 selinux_denial_metadata
+-rw-r--r-- 1 root root  119948 2009-01-01 08:00 vendor_file_contexts
+-rw-r--r-- 1 root root    8225 2009-01-01 08:00 vendor_hwservice_contexts
+-rw-r--r-- 1 root root    1077 2009-01-01 08:00 vendor_keystore2_key_contexts
+-rw-r--r-- 1 root root    2151 2009-01-01 08:00 vendor_mac_permissions.xml
+-rw-r--r-- 1 root root   23643 2009-01-01 08:00 vendor_property_contexts
+-rw-r--r-- 1 root root    1355 2009-01-01 08:00 vendor_seapp_contexts
+-rw-r--r-- 1 root root 1179843 2009-01-01 08:00 vendor_sepolicy.cil
+-????????? ? ?    ?          ?                ? vendor_service_contexts
+-rw-r--r-- 1 root root    5555 2009-01-01 08:00 vndservice_contexts
+/odm/etc/selinux:
+total 1356
+-rw-r--r-- 1 root root 1372733 2009-01-01 08:00 precompiled_sepolicy
+-rw-r--r-- 1 root root      65 2009-01-01 08:00 precompiled_sepolicy.plat_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root      65 2009-01-01 08:00 precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root      65 2009-01-01 08:00 precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256
+
+/product/etc/selinux:
+total 84
+drwxr-xr-x 2 root root  4096 2009-01-01 08:00 mapping
+-rw-r--r-- 1 root root   729 2009-01-01 08:00 product_file_contexts
+-????????? ? ?    ?        ?                ? product_hwservice_contexts
+-rw-r--r-- 1 root root   929 2009-01-01 08:00 product_keystore2_key_contexts
+-????????? ? ?    ?        ?                ? product_mac_permissions.xml
+-rw-r--r-- 1 root root  2842 2009-01-01 08:00 product_property_contexts
+-rw-r--r-- 1 root root   702 2009-01-01 08:00 product_seapp_contexts
+-rw-r--r-- 1 root root 53876 2009-01-01 08:00 product_sepolicy.cil
+-rw-r--r-- 1 root root    65 2009-01-01 08:00 product_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root     0 2009-01-01 08:00 product_service_contexts
+-rw-r--r-- 1 root root   927 2009-01-01 08:00 product_tee_service_contexts
+
+/system_ext/etc/selinux:
+total 324
+-rw-r--r-- 1 root root      0 2009-01-01 08:00 bug_map
+drwxr-xr-x 2 root root   4096 2009-01-01 08:00 mapping
+-rw-r--r-- 1 root root   8192 2009-01-01 08:00 system_ext_file_contexts
+-????????? ? ?    ?         ?                ? system_ext_hwservice_contexts
+-rw-r--r-- 1 root root    932 2009-01-01 08:00 system_ext_keystore2_key_contexts
+-????????? ? ?    ?         ?                ? system_ext_mac_permissions.xml
+-rw-r--r-- 1 root root  13253 2009-01-01 08:00 system_ext_property_contexts
+-rw-r--r-- 1 root root   3423 2009-01-01 08:00 system_ext_seapp_contexts
+-rw-r--r-- 1 root root 277901 2009-01-01 08:00 system_ext_sepolicy.cil
+-rw-r--r-- 1 root root     65 2009-01-01 08:00 system_ext_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root   4786 2009-01-01 08:00 system_ext_service_contexts
+-rw-r--r-- 1 root root    930 2009-01-01 08:00 system_ext_tee_service_contexts
+total 1236
+-rw-r--r-- 1 root root 167299 2009-01-01 08:00 202404.cil
+-rw-r--r-- 1 root root    160 2009-01-01 08:00 202404.compat.cil
+-rw-r--r-- 1 root root 229237 2009-01-01 08:00 202504.cil
+-rw-r--r-- 1 root root 112994 2009-01-01 08:00 29.0.cil
+-rw-r--r-- 1 root root   2470 2009-01-01 08:00 29.0.compat.cil
+-rw-r--r-- 1 root root 126242 2009-01-01 08:00 30.0.cil
+-rw-r--r-- 1 root root   2526 2009-01-01 08:00 30.0.compat.cil
+-rw-r--r-- 1 root root 142085 2009-01-01 08:00 31.0.cil
+-rw-r--r-- 1 root root    156 2009-01-01 08:00 31.0.compat.cil
+-rw-r--r-- 1 root root 142193 2009-01-01 08:00 32.0.cil
+-rw-r--r-- 1 root root    156 2009-01-01 08:00 32.0.compat.cil
+-rw-r--r-- 1 root root 150078 2009-01-01 08:00 33.0.cil
+-rw-r--r-- 1 root root    677 2009-01-01 08:00 33.0.compat.cil
+-rw-r--r-- 1 root root 156327 2009-01-01 08:00 34.0.cil
+-rw-r--r-- 1 root root    905 2009-01-01 08:00 34.0.compat.cil

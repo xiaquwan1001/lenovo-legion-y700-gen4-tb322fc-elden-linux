@@ -1,0 +1,19 @@
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports:
+总计 12
+drwx------  3 10105 10105 4096 12月28日 11:11 .
+drwx------ 11 10105 10105 4096 12月28日 11:11 ..
+drwx------  2 10105 10105 4096 12月28日 13:52 com_ProjectMoon_LimbusCompany
+-rw-------  1 10105 10105    0 12月28日 11:11 working
+
+/var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany:
+总计 40
+drwx------ 2 10105 10105 4096 12月28日 13:52 .
+drwx------ 3 10105 10105 4096 12月28日 11:11 ..
+-rw------- 1 10105 10105  779 12月28日 11:11 2026-12-28AM031127.hkr
+-rw------- 1 10105 10105   89 12月28日 11:11 2026-12-28AM031138.ro
+-rw------- 1 10105 10105  779 12月28日 13:52 2026-12-28PM015221.hkr
+-rw------- 1 10105 10105  703 12月28日 13:52 2026-12-28PM015221.ro
+-rw------- 1 10105 10105  634 12月28日 13:52 2026-12-28PM015221.str
+-rw------- 1 10105 10105   89 12月28日 13:52 2026-12-28PM015232.ro
+-rw------- 1 10105 10105  164 12月28日 13:52 2026-12-28PM015232.so.hkr
+-rw------- 1 10105 10105    1 12月28日 11:11 requestExit.ext

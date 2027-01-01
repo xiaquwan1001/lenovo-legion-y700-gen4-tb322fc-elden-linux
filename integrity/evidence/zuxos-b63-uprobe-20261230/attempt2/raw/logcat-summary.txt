@@ -1,0 +1,9 @@
+logcat_lines=10368
+appsealing_lines=11
+kill_process_lines=0
+kill_20059_lines=0
+kill_20063_lines=0
+limbus_died_lines=0
+avc_lines=8
+netlink_lines=0
+start_proc_lines=2

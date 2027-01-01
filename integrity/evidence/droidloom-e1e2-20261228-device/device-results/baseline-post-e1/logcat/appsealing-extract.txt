@@ -1,0 +1,24 @@
+== AppSealing / Kill Process / Limbus death lines ==
+12-28 14:53:07.246   378   414 I ActivityManager: Start proc 1454:com.ProjectMoon.LimbusCompany/u0a105 for top-activity {com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}
+12-28 14:53:07.281  1454  1454 D AppSealing: [JAVA] AppSealingLoader ...........................................
+12-28 14:53:07.281  1454  1454 I AppSealing: BUILD VERSION : 2.35.1.0
+12-28 14:53:07.281  1454  1454 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-28 14:53:07.281  1454  1454 I AppSealing: ASBA:0xff526a400000
+12-28 14:53:07.288  1454  1454 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-28 14:53:07.409  1454  1477 E AppSealing: !!!!!!!!!!! Kill Process ..........................[20059]
+12-28 14:53:07.816  1536  1536 I AppSealing: BUILD VERSION : 2.35.1.0
+12-28 14:53:07.816  1536  1536 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-28 14:53:07.816  1536  1536 I AppSealing: ASBA:0xff5275000000
+12-28 14:53:07.831  1536  1536 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-28 14:53:07.841   378   414 I ActivityManager: Start proc 1548:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0ai0 for started-service {com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+12-28 14:53:07.841  1548  1548 I Zygote  : Process 1548 created for com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService
+12-28 14:53:08.849   378  1011 I ActivityManager: Killing 1548:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0a105i-9000 (adj 905): isolated not needed
+12-28 14:53:08.854  1536  1536 I Zygote  : Process 1548 exited due to signal 9 (Killed)
+12-28 14:53:10.461   378  1011 I ActivityManager: Process com.ProjectMoon.LimbusCompany (pid 1454) has died: fg  TOP 
+12-28 14:53:10.467   235   235 I Zygote  : Process 1454 exited due to signal 14 (Alarm clock)
+12-28 14:53:13.861   235   235 I Zygote  : Process 1536 exited due to signal 9 (Killed)
+== counts ==
+appsealing_lines=13
+kill_process_lines=1
+kill_20059_lines=1
+limbus_died_lines=1

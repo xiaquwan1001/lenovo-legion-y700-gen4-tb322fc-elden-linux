@@ -1,0 +1,124 @@
+group	kind	path	result	stat_rc	test_e	test_L	note
+controls	ctrl_pos	/system/bin/sh	present	0	yes	no	-rwxr-xr-x 1 root shell 334840 2009-01-01 08:00 /system/bin/sh
+controls	ctrl_pos	/system/bin/init	present	0	yes	no	-rwxr-xr-x 1 root root 2606456 2026-12-26 02:59 /system/bin/init
+controls	ctrl_pos	/system/build.prop	present	0	yes	no	-rw-r--r-- 1 root root 5804 2026-12-28 13:35 /system/build.prop
+controls	ctrl_pos	/system	present	0	yes	no	drwxr-xr-x 13 root root 290 2009-01-01 08:00 /system
+controls	ctrl_pos	/data	present	0	yes	no	drwxrwx--x 51 system system 4096 2026-12-28 13:35 /data
+controls	ctrl_pos	/proc/self/status	present	0	yes	no	-r--r--r-- 1 shell shell 0 2026-12-28 13:50 /proc/self/status
+controls	ctrl_pos	/sys	present	0	yes	no	drwxr-xr-x 8 root root 160 2026-12-28 13:35 /sys
+controls	ctrl_neg	/system/bin/su	absent	1	no	no	stat: '/system/bin/su': No such file or directory
+controls	ctrl_neg	/system/xbin/su	absent	1	no	no	stat: '/system/xbin/su': No such file or directory
+controls	ctrl_neg	/sbin/su	absent	1	no	no	stat: '/sbin/su': No such file or directory
+controls	ctrl_neg	/vendor/bin/su	absent	1	no	no	stat: '/vendor/bin/su': No such file or directory
+controls	ctrl_neg	/vendor/xbin/su	absent	1	no	no	stat: '/vendor/xbin/su': No such file or directory
+unprobed97	root_dot	/.subackup	absent	1	no	no	stat: '/.subackup': No such file or directory
+unprobed97	sys_or_sysmodule	//sys/devices/virtual/misc/vboxguest	absent	1	no	no	stat: '//sys/devices/virtual/misc/vboxguest': No such file or directory
+unprobed97	sys_or_sysmodule	//sys/devices/virtual/misc/vboxuser	absent	1	no	no	stat: '//sys/devices/virtual/misc/vboxuser': No such file or directory
+unprobed97	sys_or_sysmodule	//sys/module	absent	1	no	no	stat: '//sys/module': No such file or directory
+unprobed97	sys_or_sysmodule	//sys/module/vboxsf	absent	1	no	no	stat: '//sys/module/vboxsf': No such file or directory
+unprobed97	root_or_emu_system	//system/priv-app	present	0	yes	no	drwxr-xr-x 44 root root 1157 2009-01-01 08:00 //system/priv-app
+unprobed97	root_or_emu_system	//system/priv-app/LDAppStore	absent	1	no	no	stat: '//system/priv-app/LDAppStore': No such file or directory
+unprobed97	root_or_dev	/data/adb/magisk_simple	denied	1	no	no	stat: '/data/adb/magisk_simple': Permission denied
+unprobed97	root_or_dev	/data/app/eu.chainfire.supersu-1.apk	absent	1	no	no	stat: '/data/app/eu.chainfire.supersu-1.apk': No such file or directory
+unprobed97	emu_profile_data	/data/misc/profiles/cur/0/com.bignox.appcenter	absent	1	no	no	stat: '/data/misc/profiles/cur/0/com.bignox.appcenter': No such file or directory
+unprobed97	emu_profile_data	/data/misc/profiles/cur/0/com.microvirt.memuime	absent	1	no	no	stat: '/data/misc/profiles/cur/0/com.microvirt.memuime': No such file or directory
+unprobed97	emu_profile_data	/data/misc/profiles/cur/0/eu.chainfire.suhide	absent	1	no	no	stat: '/data/misc/profiles/cur/0/eu.chainfire.suhide': No such file or directory
+unprobed97	emu_profile_data	/data/misc/profiles/ref/com.bignox.appcenter	absent	1	no	no	stat: '/data/misc/profiles/ref/com.bignox.appcenter': No such file or directory
+unprobed97	emu_profile_data	/data/misc/profiles/ref/com.microvirt.memuime	absent	1	no	no	stat: '/data/misc/profiles/ref/com.microvirt.memuime': No such file or directory
+unprobed97	emu_profile_data	/data/misc/profiles/ref/eu.chainfire.suhide	absent	1	no	no	stat: '/data/misc/profiles/ref/eu.chainfire.suhide': No such file or directory
+unprobed97	emu_profile_data	/data/user/0/com.android.ld.appstore	absent	1	no	no	stat: '/data/user/0/com.android.ld.appstore': No such file or directory
+unprobed97	emu_profile_data	/data/user/0/com.bignox.appcenter	absent	1	no	no	stat: '/data/user/0/com.bignox.appcenter': No such file or directory
+unprobed97	emu_profile_data	/data/user/0/com.ldmnq.launcher3	absent	1	no	no	stat: '/data/user/0/com.ldmnq.launcher3': No such file or directory
+unprobed97	emu_profile_data	/data/user_de/0/com.bignox.appcenter	absent	1	no	no	stat: '/data/user_de/0/com.bignox.appcenter': No such file or directory
+unprobed97	emu_profile_data	/data/user_de/0/com.ldmnq.launcher3	absent	1	no	no	stat: '/data/user_de/0/com.ldmnq.launcher3': No such file or directory
+unprobed97	emu_profile_data	/data/user_de/0/com.microvirt.memuime	absent	1	no	no	stat: '/data/user_de/0/com.microvirt.memuime': No such file or directory
+unprobed97	emu_profile_data	/data/user_de/0/eu.chainfire.suhide	absent	1	no	no	stat: '/data/user_de/0/eu.chainfire.suhide': No such file or directory
+unprobed97	root_or_dev	/dev/.magisk.unblock	absent	1	no	no	stat: '/dev/.magisk.unblock': No such file or directory
+unprobed97	root_or_dev	/dev/.su.d	absent	1	no	no	stat: '/dev/.su.d': No such file or directory
+unprobed97	root_or_dev	/dev/__properties__/u:object_r:build_bootimage_prop:s0	present	0	yes	no	-r--r--r-- 1 root root 131072 2026-12-28 13:35 /dev/__properties__/u:object_r:build_bootimage_prop:s0
+unprobed97	emu_init	/init.remixos.keymap.rc	absent	1	no	no	stat: '/init.remixos.keymap.rc': No such file or directory
+unprobed97	root_or_dev	/magisk/xposed/system/lib/libart-compiler.so	absent	1	no	no	stat: '/magisk/xposed/system/lib/libart-compiler.so': No such file or directory
+unprobed97	root_or_dev	/magisk/xposed/system/lib/libart-disassembler.so	absent	1	no	no	stat: '/magisk/xposed/system/lib/libart-disassembler.so': No such file or directory
+unprobed97	root_or_dev	/magisk/xposed/system/lib/libart.so	absent	1	no	no	stat: '/magisk/xposed/system/lib/libart.so': No such file or directory
+unprobed97	root_or_dev	/magisk/xposed/system/lib/libsigchain.so	absent	1	no	no	stat: '/magisk/xposed/system/lib/libsigchain.so': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28481/status	absent	1	no	no	stat: '/proc/28481/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28481/task	absent	1	no	no	stat: '/proc/28481/task': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28484/status	absent	1	no	no	stat: '/proc/28484/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28485/status	absent	1	no	no	stat: '/proc/28485/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28487/status	absent	1	no	no	stat: '/proc/28487/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28488/status	absent	1	no	no	stat: '/proc/28488/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28489/status	absent	1	no	no	stat: '/proc/28489/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28490/status	absent	1	no	no	stat: '/proc/28490/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28491/status	absent	1	no	no	stat: '/proc/28491/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28492/status	absent	1	no	no	stat: '/proc/28492/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28493/status	absent	1	no	no	stat: '/proc/28493/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28497/status	absent	1	no	no	stat: '/proc/28497/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28499/status	absent	1	no	no	stat: '/proc/28499/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28517/status	absent	1	no	no	stat: '/proc/28517/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28532/status	absent	1	no	no	stat: '/proc/28532/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28535/status	absent	1	no	no	stat: '/proc/28535/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28537/status	absent	1	no	no	stat: '/proc/28537/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28538/status	absent	1	no	no	stat: '/proc/28538/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28539/status	absent	1	no	no	stat: '/proc/28539/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28542/status	absent	1	no	no	stat: '/proc/28542/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28543/status	absent	1	no	no	stat: '/proc/28543/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/28544/status	absent	1	no	no	stat: '/proc/28544/status': No such file or directory
+unprobed97	proc_zuxos_pid	/proc/modules	present	0	yes	no	-r--r--r-- 1 root root 0 2026-12-28 13:47 /proc/modules
+unprobed97	root_or_dev	/sbin/.magisk	absent	1	no	no	stat: '/sbin/.magisk': No such file or directory
+unprobed97	root_or_dev	/sbin/magiskhide	absent	1	no	no	stat: '/sbin/magiskhide': No such file or directory
+unprobed97	root_or_dev	/sbin/magiskpolicy	absent	1	no	no	stat: '/sbin/magiskpolicy': No such file or directory
+unprobed97	emu_profile_data	/storage/emulated/0/Android/data/com.android.ld.appstore/files	absent	1	no	no	stat: '/storage/emulated/0/Android/data/com.android.ld.appstore/files': No such file or directory
+unprobed97	emu_profile_data	/storage/emulated/0/Android/data/com.redfinger.appstore	absent	1	no	no	stat: '/storage/emulated/0/Android/data/com.redfinger.appstore': No such file or directory
+unprobed97	root_or_dev	/su/bin/daemonsu	absent	1	no	no	stat: '/su/bin/daemonsu': No such file or directory
+unprobed97	root_or_dev	/su/bin/su	absent	1	no	no	stat: '/su/bin/su': No such file or directory
+unprobed97	root_or_dev	/su/xbin/su	absent	1	no	no	stat: '/su/xbin/su': No such file or directory
+unprobed97	root_or_dev	/subin	absent	1	no	no	stat: '/subin': No such file or directory
+unprobed97	root_or_dev	/subin/daemonsu	absent	1	no	no	stat: '/subin/daemonsu': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/bus/pci/drivers/vboxguest/bind	absent	1	no	no	stat: '/sys/bus/pci/drivers/vboxguest/bind': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/bus/pci/drivers/vboxguest/uevent	absent	1	no	no	stat: '/sys/bus/pci/drivers/vboxguest/uevent': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/bus/pci/drivers/vboxguest/unbind	absent	1	no	no	stat: '/sys/bus/pci/drivers/vboxguest/unbind': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/bus/platform/drivers/vfb_redfinger	absent	1	no	no	stat: '/sys/bus/platform/drivers/vfb_redfinger': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/class/redfinger_sensor	absent	1	no	no	stat: '/sys/class/redfinger_sensor': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/misc/vboxguest/dev	absent	1	no	no	stat: '/sys/devices/virtual/misc/vboxguest/dev': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/misc/vboxguest/power	absent	1	no	no	stat: '/sys/devices/virtual/misc/vboxguest/power': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/misc/vboxguest/uevent	absent	1	no	no	stat: '/sys/devices/virtual/misc/vboxguest/uevent': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/misc/vboxuser	absent	1	no	no	stat: '/sys/devices/virtual/misc/vboxuser': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/misc/vboxuser/dev	absent	1	no	no	stat: '/sys/devices/virtual/misc/vboxuser/dev': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/misc/vboxuser/power	absent	1	no	no	stat: '/sys/devices/virtual/misc/vboxuser/power': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/misc/vboxuser/uevent	absent	1	no	no	stat: '/sys/devices/virtual/misc/vboxuser/uevent': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/redfinger_audio	absent	1	no	no	stat: '/sys/devices/virtual/redfinger_audio': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/redfinger_camera	absent	1	no	no	stat: '/sys/devices/virtual/redfinger_camera': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/redfinger_gps	absent	1	no	no	stat: '/sys/devices/virtual/redfinger_gps': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/devices/virtual/redfinger_sensor	absent	1	no	no	stat: '/sys/devices/virtual/redfinger_sensor': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/module/vboxsf/coresize	absent	1	no	no	stat: '/sys/module/vboxsf/coresize': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/module/vboxsf/notes	absent	1	no	no	stat: '/sys/module/vboxsf/notes': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/module/vboxsf/sections	absent	1	no	no	stat: '/sys/module/vboxsf/sections': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/module/vboxsf/srcversion	absent	1	no	no	stat: '/sys/module/vboxsf/srcversion': No such file or directory
+unprobed97	sys_or_sysmodule	/sys/module/vboxsf/uevent	absent	1	no	no	stat: '/sys/module/vboxsf/uevent': No such file or directory
+unprobed97	root_or_emu_system	/system/app/com.mumu.launcher	absent	1	no	no	stat: '/system/app/com.mumu.launcher': No such file or directory
+unprobed97	root_or_emu_system	/system/app/com.mumu.store	absent	1	no	no	stat: '/system/app/com.mumu.store': No such file or directory
+unprobed97	root_or_emu_system	/system/bin/failsafe/su	absent	1	no	no	stat: '/system/bin/failsafe/su': No such file or directory
+unprobed97	root_or_emu_system	/system/etc/.installed_su_daemon	absent	1	no	no	stat: '/system/etc/.installed_su_daemon': No such file or directory
+unprobed97	root_or_emu_system	/system/etc/init.d/99SuperSUDaemon	absent	1	no	no	stat: '/system/etc/init.d/99SuperSUDaemon': No such file or directory
+unprobed97	root_or_emu_system	/system/lib/egl/libGLESv1_CM_tiantianVM.so	absent	1	no	no	stat: '/system/lib/egl/libGLESv1_CM_tiantianVM.so': No such file or directory
+unprobed97	root_or_emu_system	/system/lib/libsupol.so	absent	1	no	no	stat: '/system/lib/libsupol.so': No such file or directory
+unprobed97	root_or_emu_system	/system/lib64/libsupol.so	absent	1	no	no	stat: '/system/lib64/libsupol.so': No such file or directory
+unprobed97	root_or_emu_system	/system/sd/xbin/su	absent	1	no	no	stat: '/system/sd/xbin/su': No such file or directory
+unprobed97	root_or_emu_system	/system/xbin/.tmpsu	absent	1	no	no	stat: '/system/xbin/.tmpsu': No such file or directory
+unprobed97	root_or_emu_system	/system/xbin/daemonsu	absent	1	no	no	stat: '/system/xbin/daemonsu': No such file or directory
+unprobed97	root_or_emu_system	/system/xbin/sugote	absent	1	no	no	stat: '/system/xbin/sugote': No such file or directory
+unprobed97	root_or_emu_system	/system/xbin/sugote-mksh	absent	1	no	no	stat: '/system/xbin/sugote-mksh': No such file or directory
+extras	extra_su	/vendor/bin/su	absent	1	no	no	stat: '/vendor/bin/su': No such file or directory
+extras	extra_su	/vendor/xbin/su	absent	1	no	no	stat: '/vendor/xbin/su': No such file or directory
+extras	extra_su	/su	absent	1	no	no	stat: '/su': No such file or directory
+extras	extra_dir	/su/bin	absent	1	no	no	stat: '/su/bin': No such file or directory
+extras	extra_dir	/su/xbin	absent	1	no	no	stat: '/su/xbin': No such file or directory
+extras	extra_dir	/subin	absent	1	no	no	stat: '/subin': No such file or directory
+extras	extra_dir	/system/xbin	present	0	yes	no	drwxr-xr-x 2 root root 4096 2026-12-26 02:59 /system/xbin
+extras	extra_dir	/vendor/bin	present	0	yes	no	drwxr-x--x 3 root shell 4096 2026-12-26 03:07 /vendor/bin
+extras	extra_dir	/vendor/xbin	absent	1	no	no	stat: '/vendor/xbin': No such file or directory
+extras	extra_dir	/system/etc/init.d	absent	1	no	no	stat: '/system/etc/init.d': No such file or directory
+extras	extra_dir	/data/adb	present	0	yes	no	drwx------ 2 root root 4096 2026-12-20 14:36 /data/adb
+extras	extra_dir	/dev	present	0	yes	no	drwxr-xr-x 15 root root 780 2026-12-28 13:35 /dev
+extras	extra_dir	/magisk	absent	1	no	no	stat: '/magisk': No such file or directory
+extras	extra_dir	/system/sd/xbin	absent	1	no	no	stat: '/system/sd/xbin': No such file or directory

@@ -1,0 +1,17 @@
+
+Exception occurred while executing 'start':
+java.lang.IllegalArgumentException: Bad component name: No
+	at android.content.Intent.parseCommandArgs(Intent.java:8915)
+	at com.android.server.am.ActivityManagerShellCommand.makeIntent(ActivityManagerShellCommand.java:602)
+	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:736)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:250)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:11250)
+	at android.os.Binder.shellCommand(Binder.java:1161)
+	at android.os.Binder.onTransact(Binder.java:963)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5806)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3014)
+	at android.os.Binder.execTransactInternal(Binder.java:1436)
+	at android.os.Binder.execTransact(Binder.java:1375)
+am_rc=255

@@ -1,0 +1,396 @@
+=== cell-readonly start 2026-12-30T12:05:06Z ===
+tablet_host=elden uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+tablet_boot_id=dda35772-6c70-4930-b2bf-7624f6572377
+tablet_utc=2026-12-30T12:05:06Z
+--- adb devices (before) ---
+List of devices attached
+10.177.0.2:5555	device
+
+================ SECTION 1: cell identity ================
+t0_utc=2026-12-30T12:05:06Z
+id_output=$
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
+getenforce=Disabled
+boot_id=dda35772-6c70-4930-b2bf-7624f6572377
+uptime=642.76 4823.72
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 Toybox
+ro.build.version.sdk=37
+ro.build.version.release=17
+ro.product.model=Lenovo Legion Y700 Gen4
+ro.product.manufacturer=Lenovo
+ro.product.cpu.abi=arm64-v8a
+ro.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+ro.boot.slot_suffix=
+sys.boot_completed=1
+ro.product.name=droidloom_elden
+--- dumpsys package (version fields, read-only) ---
+    codePath=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+      dataDir=/data/user/0/com.ProjectMoon.LimbusCompany
+================ SECTION 2: Limbus APK ================
+--- pm path ---
+package:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+package:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk
+package:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+pm_path_rc=0
+--- stat sizes ---
+PATH=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk size=34559864 mtime=1798427379 mode=644 uid=1000
+PATH=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk size=1450719451 mtime=1798427383 mode=644 uid=1000
+PATH=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk size=70592496 mtime=1798427380 mode=644 uid=1000
+BASE=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+CFG=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+UNI=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk
+--- sha256 base.apk ---
+27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df  /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+rc=0
+elapsed_s=1
+--- sha256 split_config.arm64_v8a.apk ---
+a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18  /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+rc=0
+elapsed_s=0
+--- split_UnityDataAssetPack.apk size + sha256 (only if size matches ZUXOS 1450719451) ---
+uni_size_cell=1450719451
+36bb68e0b6a80bb063e2fd5454c23339c230319492a7a711dd4d9ba62d84114c  /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk
+rc=0
+elapsed_s=0
+================ SECTION 3: current Limbus process seccomp ================
+ps_limbus_lines=0
+limbus_pids=
+proc_seccomp=none (no Limbus process running; not launched by this window)
+================ SECTION 4: /system/etc/seccomp_policy ================
+--- ls -l ---
+total 24
+-rw-r--r-- 1 root root   68 2009-01-01 08:00 code_coverage.arm.policy
+-rw-r--r-- 1 root root   70 2009-01-01 08:00 code_coverage.arm64.policy
+-rw-r--r-- 1 root root  786 2009-01-01 08:00 crash_dump.arm.policy
+-rw-r--r-- 1 root root  829 2009-01-01 08:00 crash_dump.arm64.policy
+-rw-r--r-- 1 root root 1294 2009-01-01 08:00 mediacodec.policy
+-rw-r--r-- 1 root root 1718 2009-01-01 08:00 mediaextractor.policy
+ls_rc=0
+6
+=== FILE code_coverage.arm.policy ===
+size=68 mode=644 uid=0
+c3e34b9e1a3a616155145dce3382ea640162f8d3c333f513c0660e5b0a73da7e  /system/etc/seccomp_policy/code_coverage.arm.policy
+=== FILE code_coverage.arm64.policy ===
+size=70 mode=644 uid=0
+a78bd4d8339b5096d6e5e2c912e45834f87010e84c70c9ddac5c2d1e6e7f94aa  /system/etc/seccomp_policy/code_coverage.arm64.policy
+=== FILE crash_dump.arm.policy ===
+size=786 mode=644 uid=0
+5eb837e178728b3085113d3ad659c8c584be3cfe718f3403c82548cd70e39a9a  /system/etc/seccomp_policy/crash_dump.arm.policy
+=== FILE crash_dump.arm64.policy ===
+size=829 mode=644 uid=0
+ffee1620851a72c6c3bf2663926f99fa84bb7268b35e2821429dba9026f6ee62  /system/etc/seccomp_policy/crash_dump.arm64.policy
+=== FILE gppservice.policy ===
+stat: '/system/etc/seccomp_policy/gppservice.policy': No such file or directory
+sha256sum: /system/etc/seccomp_policy/gppservice.policy: No such file or directory
+=== FILE mediacodec.policy ===
+size=1294 mode=644 uid=0
+5c952743432af9973e7023f243fe7df87cc50c216a763437126a25162c03c71d  /system/etc/seccomp_policy/mediacodec.policy
+=== FILE mediaextractor.policy ===
+size=1718 mode=644 uid=0
+bb4304cac54b173f8a95d3ac049eff21b428247af582ffd2355d3e318687c1e4  /system/etc/seccomp_policy/mediaextractor.policy
+--- socket / AF_NETLINK grep across policy dir ---
+grep_rc=1
+--- per-file content dump ---
+=== CONTENT /system/etc/seccomp_policy/code_coverage.arm.policy ===
+# empty unless code_coverage is enabled.
+# code_coverage.arm.policy
+=== END code_coverage.arm.policy ===
+=== CONTENT /system/etc/seccomp_policy/code_coverage.arm64.policy ===
+# empty unless code_coverage is enabled.
+# code_coverage.arm64.policy
+=== END code_coverage.arm64.policy ===
+=== CONTENT /system/etc/seccomp_policy/crash_dump.arm.policy ===
+# This file was auto-generated for the architecture arm.
+# Do not modify this file directly.
+# To regenerate all policy files run:
+#   cd system/core/debuggerd/seccomp_policy
+#   ./generate.sh
+read: 1
+write: 1
+exit: 1
+rt_sigreturn: 1
+sigreturn: 1
+exit_group: 1
+clock_gettime: 1
+gettimeofday: 1
+futex: 1
+getrandom: 1
+getpid: 1
+getppid: 1
+gettid: 1
+ppoll: 1
+pipe2: 1
+openat: 1
+dup: 1
+close: 1
+lseek: 1
+getdents64: 1
+faccessat: 1
+readlinkat: 1
+recvmsg: 1
+recvfrom: 1
+setsockopt: 1
+sysinfo: 1
+uname: 1
+process_vm_readv: 1
+tgkill: 1
+rt_sigprocmask: 1
+rt_sigaction: 1
+rt_tgsigqueueinfo: 1
+mmap2: arg2 in 0x1|0x2
+mprotect: arg2 in 0x1|0x2
+prctl: arg0 == PR_GET_NO_NEW_PRIVS || arg0 == 0x53564d41
+madvise: 1
+munmap: 1
+getuid32: 1
+fstat64: 1
+geteuid32: 1
+getgid32: 1
+getegid32: 1
+getgroups32: 1
+=== END crash_dump.arm.policy ===
+=== CONTENT /system/etc/seccomp_policy/crash_dump.arm64.policy ===
+# This file was auto-generated for the architecture arm64.
+# Do not modify this file directly.
+# To regenerate all policy files run:
+#   cd system/core/debuggerd/seccomp_policy
+#   ./generate.sh
+read: 1
+write: 1
+exit: 1
+rt_sigreturn: 1
+exit_group: 1
+clock_gettime: 1
+gettimeofday: 1
+futex: 1
+getrandom: 1
+getpid: 1
+getppid: 1
+gettid: 1
+ppoll: 1
+pipe2: 1
+openat: 1
+dup: 1
+close: 1
+lseek: 1
+getdents64: 1
+faccessat: 1
+readlinkat: 1
+recvmsg: 1
+recvfrom: 1
+setsockopt: 1
+sysinfo: 1
+uname: 1
+process_vm_readv: 1
+tgkill: 1
+rt_sigprocmask: 1
+rt_sigaction: 1
+rt_tgsigqueueinfo: 1
+mmap: arg2 in 0x1|0x2|0x20
+mprotect: arg2 in 0x1|0x2|0x20
+prctl: arg0 == PR_GET_NO_NEW_PRIVS || arg0 == 0x53564d41 || arg0 == PR_PAC_RESET_KEYS || arg0 == 56 || arg0 == 61
+madvise: 1
+munmap: 1
+getuid: 1
+fstat: 1
+geteuid: 1
+getgid: 1
+getegid: 1
+getgroups: 1
+=== END crash_dump.arm64.policy ===
+=== CONTENT /system/etc/seccomp_policy/mediacodec.policy ===
+# Organized by frequency of systemcall - in descending order for
+# best performance.
+futex: 1
+ioctl: 1
+write: 1
+prctl: 1
+clock_gettime: 1
+getpriority: 1
+read: 1
+close: 1
+writev: 1
+dup: 1
+ppoll: 1
+mmap2: 1
+getrandom: 1
+memfd_create: 1
+fsetxattr: 1
+ftruncate: 1
+ftruncate64: 1
+
+# mremap: Ensure |flags| are (MREMAP_MAYMOVE | MREMAP_FIXED) TODO: Once minijail
+# parser support for '<' is in this needs to be modified to also prevent
+# |old_address| and |new_address| from touching the exception vector page, which
+# on ARM is statically loaded at 0xffff 0000. See
+# http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.ddi0211h/Babfeega.html
+# for more details.
+mremap: arg3 == 3 || arg3 == MREMAP_MAYMOVE
+munmap: 1
+mprotect: 1
+madvise: 1
+openat: 1
+sigaltstack: 1
+clone: 1
+setpriority: 1
+getuid32: 1
+fstat64: 1
+fstatfs64: 1
+pread64: 1
+faccessat: 1
+readlinkat: 1
+exit: 1
+rt_sigprocmask: 1
+set_tid_address: 1
+restart_syscall: 1
+exit_group: 1
+rt_sigreturn: 1
+pipe2: 1
+gettimeofday: 1
+sched_yield: 1
+nanosleep: 1
+lseek: 1
+_llseek: 1
+sched_get_priority_max: 1
+sched_get_priority_min: 1
+statfs64: 1
+sched_setscheduler: 1
+fstatat64: 1
+ugetrlimit: 1
+getdents64: 1
+getrandom: 1
+
+@include /system/etc/seccomp_policy/crash_dump.arm.policy
+
+@include /system/etc/seccomp_policy/code_coverage.arm.policy
+=== END mediacodec.policy ===
+=== CONTENT /system/etc/seccomp_policy/mediaextractor.policy ===
+# Organized by frequency of systemcall - in descending order for
+# best performance.
+ioctl: 1
+futex: 1
+prctl: 1
+write: 1
+getpriority: 1
+close: 1
+dup: 1
+mmap: 1
+munmap: 1
+openat: 1
+mprotect: 1
+madvise: 1
+getuid: 1
+fstat: 1
+fstatfs: 1
+read: 1
+setpriority: 1
+sigaltstack: 1
+clone: 1
+sched_setscheduler: 1
+lseek: 1
+newfstatat: 1
+faccessat: 1
+restart_syscall: 1
+exit: 1
+exit_group: 1
+rt_sigreturn: 1
+getrlimit: 1
+nanosleep: 1
+getrandom: 1
+timer_create: 1
+timer_settime: 1
+timer_delete: 1
+
+# for FileSource
+readlinkat: 1
+
+# for dynamically loading extractors
+getdents64: 1
+readlinkat: 1
+pread64: 1
+mremap: 1
+
+# Required by Sanitizers
+sched_yield: 1
+
+# Required by MemoryHeapBase for shared memory allocations when libcutils uses
+# memfd.
+#
+# memfd_create() is used for allocating a memfd, fsetxattr() is used to change
+# the security context of the memfd, ftruncate() is used to specify its size,
+# and fcntl() is used to set file seals on the memfd, such as seals to
+# prevent the file from changing in size and from being written to.
+memfd_create: 1
+fsetxattr: 1
+ftruncate: 1
+fcntl: 1
+
+# Android profiler (heapprofd, traced_perf) additions, where not already
+# covered by the rest of the file, or by builtin minijail allow-listing of
+# logging-related syscalls.
+# TODO(b/197184220): this is a targeted addition for a specific investigation,
+# and addresses just the arm64 framework av service policies. In the future, we
+# should make this more general (e.g. a central file that can be @included in
+# other policy files).
+setsockopt: 1
+sendmsg: 1
+set_tid_address: 1
+
+@include /apex/com.android.media/etc/seccomp_policy/crash_dump.arm64.policy
+@include /apex/com.android.media/etc/seccomp_policy/code_coverage.arm64.policy
+=== END mediaextractor.policy ===
+================ SECTION 5: libc ================
+lrw-r--r-- 1 root root 46 2009-01-01 08:00 /system/lib64/libc.so -> /apex/com.android.runtime/lib64/bionic/libc.so
+rc1=0
+-rw-r--r-- 1 system system 1362528 1970-01-01 08:00 /apex/com.android.runtime/lib64/bionic/libc.so
+rc2=0
+/apex/com.android.runtime/lib64/bionic/libc.so
+/apex/com.android.runtime/lib64/bionic/hwasan/libc.so
+/apex/com.android.runtime@1/lib64/bionic/libc.so
+/apex/com.android.runtime@1/lib64/bionic/hwasan/libc.so
+--- stat/sha256 candidates ---
+CAND /system/lib64/libc.so
+size=1362528 mode=644
+ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6  /system/lib64/libc.so
+CAND /apex/com.android.runtime/lib64/bionic/libc.so
+size=1362528 mode=644
+ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6  /apex/com.android.runtime/lib64/bionic/libc.so
+APEX_FOUND /apex/com.android.runtime/lib64/bionic/libc.so
+size=1362528
+ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6  /apex/com.android.runtime/lib64/bionic/libc.so
+APEX_FOUND /apex/com.android.runtime/lib64/bionic/hwasan/libc.so
+size=1698672
+ab4e87f2d47a8113a4cade29d1baca3c32cbd2910be806496257430545e92edc  /apex/com.android.runtime/lib64/bionic/hwasan/libc.so
+APEX_FOUND /apex/com.android.runtime@1/lib64/bionic/libc.so
+size=1362528
+ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6  /apex/com.android.runtime@1/lib64/bionic/libc.so
+APEX_FOUND /apex/com.android.runtime@1/lib64/bionic/hwasan/libc.so
+size=1698672
+ab4e87f2d47a8113a4cade29d1baca3c32cbd2910be806496257430545e92edc  /apex/com.android.runtime@1/lib64/bionic/hwasan/libc.so
+================ SECTION 6: app data path readability (read-only) ================
+drwx------ 11 u0_a105 u0_a105 4096 2026-12-28 11:11 /data/data/com.ProjectMoon.LimbusCompany
+ld_rc=0
+ls: /data/data/com.ProjectMoon.LimbusCompany: Permission denied
+ls_rc=1
+ls: /data/data/com.ProjectMoon.LimbusCompany/files: Invalid argument
+files_rc=1
+find: /data/data/com.ProjectMoon.LimbusCompany: Permission denied
+find_rc=0
+--- external storage dirs (read-only) ---
+drwxrws--- 4 u0_a105 ext_data_rw 4096 2026-12-30 17:52 /sdcard/Android/data/com.ProjectMoon.LimbusCompany
+sd_rc=0
+total 16
+drwxrws--- 4 u0_a105  ext_data_rw 4096 2026-12-30 17:52 .
+drwxrws--x 3 media_rw ext_data_rw 4096 2026-12-28 11:11 ..
+drwxrws--- 3 u0_a105  ext_data_rw 4096 2026-12-28 11:11 cache
+drwxrws--- 4 u0_a105  ext_data_rw 4096 2026-12-28 11:11 files
+sdls_rc=0
+--- adb devices (after) ---
+List of devices attached
+10.177.0.2:5555	device
+
+=== cell-readonly end 2026-12-30T12:05:08Z boot_id=dda35772-6c70-4930-b2bf-7624f6572377 ===
+__STEP_RC=0

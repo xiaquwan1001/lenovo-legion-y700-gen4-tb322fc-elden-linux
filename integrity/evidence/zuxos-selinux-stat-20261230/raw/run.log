@@ -1,0 +1,84 @@
+[2026-12-30T05:05:41Z] === start runner pid=2181995 ===
+[2026-12-30T05:05:41Z] lock status file contents: holder pid=2181987 cmd=bash -c echo "[lock] wait_seconds=$(( $(date +%s) - START ))"; bash /tmp/zuxos-sample-runner.sh
+[2026-12-30T05:05:41Z] --- device-ctl who (before) ---
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  10AF5J0FHQ0039G  device  = 未知串号（先查 device/docs/DEVICE/README §1.1 再动）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+[2026-12-30T05:05:42Z] --- slot-switch a --reboot (SER=HA2EXB0E) ---
+[2026-12-30T05:07:11Z] slot-switch a rc=0
+[slot] 在 Linux(ssh) → 软路径进 bootloader（#712）
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（42s）
+[slot] 目标槽 a: unbootable=? retry=?
+[slot] 切换前 current-slot=b → 目标 a
+Setting current slot to 'a'                        OKAY [  0.021s]
+Finished. Total time: 0.025s
+[slot] 切换后 current-slot=a
+[slot] 槽位属性：
+current-slot: a
+  slot_a: retry=7 unbootable=no successful=no
+  slot_b: retry=6 unbootable=no successful=yes
+[slot] reboot → 等待目标系统
+Rebooting                                          OKAY [  0.001s]
+Finished. Total time: 0.051s
+[wait] Android adb (HA2EXB0E) 上线 ok (~24s)
+[slot] Android adb 上线
+[2026-12-30T05:07:11Z] adb get-state(HA2EXB0E)=device
+[2026-12-30T05:07:11Z] sample[id] rc=0 :: id
+[2026-12-30T05:07:11Z] sample[slot_suffix] rc=0 :: getprop ro.boot.slot_suffix
+[2026-12-30T05:07:11Z] sample[fingerprint] rc=0 :: getprop ro.build.fingerprint
+[2026-12-30T05:07:11Z] sample[uname_a] rc=0 :: uname -a
+[2026-12-30T05:07:11Z] sample[proc_version] rc=0 :: cat /proc/version
+[2026-12-30T05:07:11Z] sample[date_utc] rc=0 :: date -u
+[2026-12-30T05:07:11Z] sample[date_epoch] rc=0 :: date +%s
+[2026-12-30T05:07:11Z] sample[uptime] rc=0 :: uptime
+[2026-12-30T05:07:11Z] sample[getenforce] rc=0 :: getenforce
+[2026-12-30T05:07:11Z] sample[selinux_enforce] rc=0 :: cat /sys/fs/selinux/enforce
+[2026-12-30T05:07:11Z] sample[selinux_mounts] rc=0 :: grep -i selinux /proc/self/mounts
+[2026-12-30T05:07:11Z] sample[ls_sys_selinux] rc=0 :: ls -la /sys/fs/selinux/
+[2026-12-30T05:07:12Z] sample[ls_l_fulltime_load] rc=0 :: ls -l --full-time /sys/fs/selinux/load
+[2026-12-30T05:07:12Z] sample[ls_ld_selinux_ver] rc=1 :: ls -ld /selinux_version
+[2026-12-30T05:07:12Z] sample[ls_la_root_grep] rc=1 :: ls -la / | grep -i selinux
+[2026-12-30T05:07:12Z] sample[stat_load] rc=0 :: stat /sys/fs/selinux/load
+[2026-12-30T05:07:12Z] sample[stat_enforce] rc=0 :: stat /sys/fs/selinux/enforce
+[2026-12-30T05:07:12Z] sample[stat_sys_selinux] rc=0 :: stat /sys/fs/selinux
+[2026-12-30T05:07:12Z] sample[stat_selinux_ver] rc=1 :: stat /selinux_version
+[2026-12-30T05:07:12Z] sample[statc_load] rc=0 :: stat -c '%n|%x|%y|%z|%s|%f' /sys/fs/selinux/load
+[2026-12-30T05:07:12Z] sample[stat_ld_proc] rc=0 :: stat -L /sys/fs/selinux/load
+[2026-12-30T05:07:12Z] sample[stat_L_enforce] rc=0 :: stat -L /sys/fs/selinux/enforce
+[2026-12-30T05:07:12Z] sample[read_load_od] rc=0 :: cat /sys/fs/selinux/load 2>&1 | head -c 200 | od -c | head
+[2026-12-30T05:07:12Z] sample[read_enforce_hex] rc=0 :: cat /sys/fs/selinux/enforce 2>&1 | od -c | head
+[2026-12-30T05:07:12Z] sample[getprop_selinux] rc=0 :: getprop | grep -i -E 'selinux|enforce|verifiedboot|verity'
+[2026-12-30T05:07:12Z] sample[cmdline] rc=1 :: cat /proc/cmdline
+[2026-12-30T05:07:12Z] sample[statc_enforce] rc=0 :: stat -c '%n|%x|%y|%z|%s|%f' /sys/fs/selinux/enforce
+[2026-12-30T05:07:12Z] sample[statc_sys_selinux] rc=0 :: stat -c '%n|%x|%y|%z|%s|%f' /sys/fs/selinux
+[2026-12-30T05:07:12Z] sample[statc_selinux_ver] rc=1 :: stat -c '%n|%x|%y|%z|%s|%f' /selinux_version
+[2026-12-30T05:07:12Z] --- slot-switch b --reboot (SER=HA2EXB0E) ---
+[2026-12-30T05:08:12Z] slot-switch b rc=1
+[slot] 在 Android(adb HA2EXB0E) → adb -s HA2EXB0E reboot bootloader
+[wait] fastboot 上线 ok (~6s)
+[slot] fastboot 上线
+[slot] 目标槽 b: unbootable=? retry=?
+[slot] 切换前 current-slot=a → 目标 b
+Setting current slot to 'b'                        OKAY [  0.026s]
+Finished. Total time: 0.030s
+[slot] 切换后 current-slot=b
+[slot] 槽位属性：
+current-slot: b
+  slot_a: retry=6 unbootable=no successful=yes
+  slot_b: retry=7 unbootable=no successful=no
+[slot] reboot → 等待目标系统
+Rebooting                                          OKAY [  0.001s]
+Finished. Total time: 0.051s
+[wait] 新鲜启动（uptime<180s） ok (~29s)
+[slot] Linux ssh 上线（uptime<180s = 本次开机）
+SLOT _b: already marked successful
+SLOT _b: Marked boot successful
+_b
+[slot] ❌ boot_b 未确认 BOOT_SUCCESSFUL（每次启动都会扣 retry，PITFALLS #181）
+[2026-12-30T05:08:12Z] ❌ slot-switch b 失败 rc=1；记录现态
+[2026-12-30T05:08:12Z] === abort: switch-to-b failed ===

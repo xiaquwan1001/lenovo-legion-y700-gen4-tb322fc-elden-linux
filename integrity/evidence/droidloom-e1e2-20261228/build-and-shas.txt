@@ -1,0 +1,40 @@
+## build logs (aarch64, rustc 1.93.0, same env/target dir; `-p droidloom-supervisor` builds
+## droidloom-supervisor + droidloomd + droidloomctl; deployed pair = supervisor + droidloomd)
+-- baseline
+   Compiling droidloom-supervisor v0.1.0 (/tmp/droidloom-74-build/runtime/droidloom-supervisor)
+    Finished `release` profile [optimized] target(s) in 6.02s
+-- e1
+   Compiling droidloom-supervisor v0.1.0 (/tmp/droidloom-74-build/runtime/droidloom-supervisor)
+    Finished `release` profile [optimized] target(s) in 6.25s
+-- e2
+   Compiling droidloom-supervisor v0.1.0 (/tmp/droidloom-74-build/runtime/droidloom-supervisor)
+    Finished `release` profile [optimized] target(s) in 8.58s
+
+## artifact sha (device/out/droidloom-74-e1e2/SHA256SUMS, sha256sum -c all OK)
+4e89799a727c52c0b09b342017d193eda6452964cae3fa1951b41550e908afd3  baseline/droidloom-supervisor
+d81e3fcd9a5bdd5c8adde05d637f83f6715b4a9dbe5e4aa04a66de1739cec4e5  baseline/droidloomd
+223763198984eb250961e57cdc7dc3396e57834bb2bfc613379834d5e6fa4fde  e1/droidloom-supervisor
+e95a532fb9b8067a6d18f72618a0e478c0a23ba6179a68e013997b319a2b35cd  e1/droidloomd
+ebff69a7464a8276a47d16bb7286b6a615916acb034f09835fc02b3c8c53c80a  e2/droidloom-supervisor
+29296038fe95da875cb66ca1868853678ac2be0a6d2fe2ddffca7e4ae9330d8f  e2/droidloomd
+
+## artifact properties (all 6 ELF)
+ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked,
+interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, not stripped
+max GLIBC = GLIBC_2.39 (<= device glibc 2.41); NEEDED = libgcc_s.so.1, libc.so.6
+sizes: baseline supervisor 3243184 / droidloomd 6388576; e1 supervisor 3244544 / droidloomd;
+       e2 supervisor 3240496 / droidloomd
+
+## in-service 74 baseline artifacts (NOT overwritten)
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  device/out/droidloom-74/runtime-bins/droidloom-supervisor
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  device/out/droidloom-74/runtime-bins/droidloom-wayland
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  device/out/droidloom-74/runtime-bins/droidloomd
+
+## note on rebuild baseline vs in-service baseline
+Rebuild baseline (supervisor 4e89799a…, droidloomd d81e3fcd…) differs from in-service baseline
+(9ea1173c… / e11034dd…) in symbol-hash suffixes/layout; non-anon symbol names/sizes identical.
+Rebuild is deterministic in this env (repeated builds reproduce 4e89799a… / d81e3fcd… / e1/e2 shas).
+A/B symbol/strings comparisons use the same-env rebuild baseline as control.
+droidloomd binary sha also changes across baseline/e1/e2 only through crate metadata/symbol hash
+(patched functions are not on droidloomd's execution path; droidloomd only spawns
+`/usr/bin/droidloom-supervisor development-enter`). Pair deployment matches PITFALLS #630.

@@ -1,0 +1,26 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 14/14   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+        Thread-3-325562  [004] DBZff 11796.863491: b63_branch: (0xffc81ea98078)
+        Thread-3-325562  [004] DBZff 11796.867816: b63_enter: (0xffc81ea988c4)
+        Thread-3-325562  [004] DBZff 11796.867818: b63_g12pass: (0xffc81ea988ec)
+        Thread-3-325562  [004] DBZff 11796.867820: b63_cpuabi: (0xffc81ea989e8)
+        Thread-3-325562  [004] DBZff 11796.867821: b63_state: (0xffc81ea98a04)
+        Thread-3-325562  [004] DBZff 11796.867830: b63_nl_socket: (0xffc81ea9f0a4)
+        Thread-3-325562  [004] DBZff 11796.867841: b63_nl_cmn: (0xffc81ea9f0dc)
+        Thread-3-325562  [004] DBZff 11796.867842: b63_nl_sockok: (0xffc81ea9f0e4)
+        Thread-3-325562  [004] DBZff 11796.867872: b63_send_ret: (0xffc81ea98c4c)
+        Thread-3-325562  [004] DBZff 11796.867874: b63_sendne: (0xffc81ea98c50)
+        Thread-3-325562  [004] DBZff 11796.867875: b63_send20: (0xffc81ea98c54)
+        Thread-3-325562  [004] DBZff 11796.867876: b63_gate628: (0xffc81ea98ca8)
+        Thread-3-325562  [004] DBZff 11796.867878: b63_emit: (0xffc81ea98d04)
+        Thread-3-325562  [002] DBZff 11796.878111: b63_exit: (0xffc81ea98e18)

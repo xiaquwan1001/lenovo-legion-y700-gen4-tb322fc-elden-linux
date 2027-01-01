@@ -1,0 +1,43 @@
+== /proc/2342694/root/sys/module ==
+  文件：/proc/2342694/root/sys/module
+  大小：0         	块：0          IO 块大小：4096   目录
+设备：0,65	Inode: 11242       硬链接：1364
+权限：(0755/drwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+访问时间：2026-12-28 14:52:36.367492716 +0800
+修改时间：2026-12-28 14:52:36.367492716 +0800
+变更时间：2026-12-28 14:52:36.367492716 +0800
+创建时间：-
+stat_rc=0
+drwxr-xr-x 1364 root root 0 12月28日 14:52 /proc/2342694/root/sys/module
+module_count=1362
+8250
+8250_bcm2835aux
+8250_bcm7271
+8250_dw
+8250_em
+8250_exar
+8250_mtk
+8250_mxpcie
+8250_of
+8250_omap
+8250_pci
+8250_pericom
+8250_tegra
+8250_uniphier
+a53_pll
+a9_aoclk
+a9_peripherals
+af_alg
+ahci
+ahci_ceva
+== /proc/2342694/root/sys ==
+block bus class dev devices fs module 
+== /proc/2342694/root/sys/class ==
+power_supply 
+== /proc/2342694/root/sys/fs ==
+bpf cgroup fuse 
+== /proc/2342694/root/proc/modules ==
+lines=52
+== /proc/2342694/root/proc/self/mounts (app namespace mounts) ==
+mounts_lines=341
+droidloom-u1001 /sys/module sysfs ro,nosuid,nodev,noexec,relatime 0 0

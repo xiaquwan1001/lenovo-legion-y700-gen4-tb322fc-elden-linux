@@ -1,0 +1,6 @@
+blanked=1
+method=screensaver
+drm_dpms=Off
+bl_power=4
+fb_blank=4
+screen_off=1

@@ -1,0 +1,43 @@
+=== summary b63 ===
+tag=b63
+utc_done=2026-12-30T09:52:11Z
+am_rc=am_rc=0
+uprobe_added_count=19 expected=19
+t0_utc=2026-12-30T09:52:06.196309159Z
+first_seen_ms=133
+dead_ms=3628
+loop_end_ms=3640
+alive_at_end=0
+trace_lines=169 trace_bytes=21483
+b63_branch=1
+b63_enter=1
+b63_g12pass=1
+b63_g24=1
+b63_g20=1
+b63_cpuabi=1
+b63_state=1
+b63_tbl=1
+b63_entry=139
+b63_nl_socket=1
+b63_nl_cmn=1
+b63_nl_sockok=1
+b63_send_ret=1
+b63_sendne=1
+b63_send20=1
+b63_gate628=1
+b63_emit=1
+b63_exit=1
+b63_v34=1
+appsealing_lines=6
+kill_process_lines=1
+kill_20059_lines=0
+kill_20063_lines=1
+limbus_died_lines=1
+new_sealing_files=2
+removed_sealing_files=1
+boot_id_end=81d3291f-0258-457f-abc8-f9e2255c8a03
+--- hkr/ro fields of NEW sealing files (read-only) ---
+== 2026-12-30PM055206.ro size=89 sha=d26cc2ad5994f36fde2442f72df8539f5e85a4af050ca38afc435e6b871f62c4
+GUID$%^9767b9e7-2b15-3969-a2e7-1a46f1ead117|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0
+== 2026-12-30PM055206.so.hkr size=158 sha=4b0f35a5f36da693253bc3bc7062515a005327b48e08dca21f90441fa34b8b7d
+GUID$%^9767b9e7-2b15-3969-a2e7-1a46f1ead117|*|ErrCode$%^20063|*|msg$%^[20063] Launching the App on rooting device is not allowed. The APP will be closed./#@!/

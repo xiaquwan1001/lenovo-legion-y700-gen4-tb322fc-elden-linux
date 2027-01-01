@@ -1,0 +1,2 @@
+[copy] split_config src=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk dst=/home/xuqianhui/y700-elden/device/out/limbus-apk-20261230/split_config.arm64_v8a.apk
+[copy] split_config rc=0 elapsed_s=1 bytes=70592496

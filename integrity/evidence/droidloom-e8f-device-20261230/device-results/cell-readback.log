@@ -1,0 +1,70 @@
+=== cell-readback post-deploy 2026-12-30T07:14:11Z ===
+boot_id=80558b2c-c7d4-49a3-a333-2b45193de9b7
+baseline_shell_mounts_lines=332
+--- adb devices ---
+List of devices attached
+10.177.0.2:5555	device
+
+captured /tmp/droidloom-e8f-window/cell-readback/stat-load.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/stat-enforce.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/stat-dir.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/ls-selinux.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/stat-c-selinux.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/mounts.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/getenforce.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/selinux-version.txt (rc=0)
+captured /tmp/droidloom-e8f-window/cell-readback/mounts-sys.txt (rc=0)
+--- derived ---
+load_stat_rc=0 load_mode=444 load_type=regular empty file load_atime_epoch=0 load_mtime_epoch=0
+load_atime_str=1970-01-01 08:00:00.000000000 +0800
+load_mtime_str=1970-01-01 08:00:00.000000000 +0800
+load_atime_eq_mtime_str=1
+enforce_stat_rc=0 enforce_mode=444 enforce_type=regular empty file enforce_atime_epoch=0 enforce_mtime_epoch=0
+enforce_atime_str=1970-01-01 08:00:00.000000000 +0800
+enforce_mtime_str=1970-01-01 08:00:00.000000000 +0800
+enforce_atime_eq_mtime_str=1
+dir_stat_rc=0 dir_type=directory dir_atime_epoch=1798614843 dir_mtime_epoch=1798614843
+mounts_lines=332 baseline_shell_mounts_lines=332 droidloom_mount_lines=94
+getenforce=Disabled getenforce_rc=0
+selinux_version_ls_rc=1
+--- /sys mount line ---
+/dev/loop0 /sys erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /sys tmpfs ro,nosuid,nodev,noexec,relatime,mode=755 0 0
+--- raw toybox stat /sys/fs/selinux/load ---
+  File: /sys/fs/selinux/load
+  Size: 0	 Blocks: 0	 IO Blocks: 512	 regular empty file
+Device: 4fh/79d	 Inode: 8	 Links: 1	 Device type: 0,0
+Access: (0444/-r--r--r--)	Uid: (    0/    root)	Gid: (    0/    root)
+Access: 1970-01-01 08:00:00.000000000 +0800
+Modify: 1970-01-01 08:00:00.000000000 +0800
+Change: 2026-12-30 15:14:03.155382375 +0800
+__rc=0
+--- raw toybox stat /sys/fs/selinux/enforce ---
+  File: /sys/fs/selinux/enforce
+  Size: 0	 Blocks: 0	 IO Blocks: 512	 regular empty file
+Device: 4fh/79d	 Inode: 9	 Links: 1	 Device type: 0,0
+Access: (0444/-r--r--r--)	Uid: (    0/    root)	Gid: (    0/    root)
+Access: 1970-01-01 08:00:00.000000000 +0800
+Modify: 1970-01-01 08:00:00.000000000 +0800
+Change: 2026-12-30 15:14:03.155382375 +0800
+__rc=0
+--- raw toybox stat /sys/fs/selinux ---
+  File: /sys/fs/selinux
+  Size: 80	 Blocks: 0	 IO Blocks: 512	 directory
+Device: 4fh/79d	 Inode: 7	 Links: 2	 Device type: 0,0
+Access: (0755/drwxr-xr-x)	Uid: (    0/    root)	Gid: (    0/    root)
+Access: 2026-12-30 15:14:03.155382375 +0800
+Modify: 2026-12-30 15:14:03.155382375 +0800
+Change: 2026-12-30 15:14:03.155382375 +0800
+__rc=0
+--- raw ls -l /sys/fs/selinux ---
+total 0
+-r--r--r-- 1 root root 0 1970-01-01 08:00 enforce
+-r--r--r-- 1 root root 0 1970-01-01 08:00 load
+__rc=0
+--- raw ls -l /selinux_version ---
+ls: /selinux_version: No such file or directory
+__rc=1
+load_node_ok=1 enforce_node_ok=1 dir_ok=1 mounts_lines_ok=1 getenforce_disabled_ok=1 selinux_version_enoent_ok=1 sys_tmpfs_ro_line=1
+READBACK_RESULT=PASS
+=== cell-readback post-deploy end 2026-12-30T07:14:11Z ===

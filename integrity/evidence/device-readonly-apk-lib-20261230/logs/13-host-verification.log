@@ -1,0 +1,10 @@
+base.apk 34559864 27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df
+split_config.arm64_v8a.apk 70592496 a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18
+cell-libandroid_runtime.so 3049352 d1813f941610e745fed17043c58ceb9948dceeaa5c7a4adb7766bc0d6cbaac5f
+cell_build_id=c03dc1794674efb0b54099259ed8bfa4
+cell_libc=match zuxos_runtime=match zuxos_libc=match
+boots=_b->_a->_b screen=Off/4/4
+tablet_tmp_counts=20->22->21->20->19
+tablet_tmp_fixture_residue=0 systemd_added=1 systemd_removed=2
+cell_tmp_count=2 cell_tmp_delta=0
+recorded_lock=free offline_check=PASS

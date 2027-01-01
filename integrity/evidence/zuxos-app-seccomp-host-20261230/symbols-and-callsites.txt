@@ -1,0 +1,76 @@
+# ZUXOS official ROM 15.10.259 /system/lib64/libandroid_runtime.so
+# sha256 0bc74694edb1e6beeaf83a5fcef702056a169894185ba472c83534b7685389cf, 3,105,472 B
+# build ID b25137d69d7e80c7fe11613692828f23, ELF aarch64, for Android 36
+
+### llvm-readelf symbols (filter arrays + functions)
+  2966: 000000000009abf8     8 OBJECT  GLOBAL DEFAULT    13 arm_system_filter_size
+  3002: 000000000009ac00   392 OBJECT  GLOBAL DEFAULT    13 arm64_system_filter
+  3179: 000000000028a888    12 FUNC    GLOBAL DEFAULT    17 _Z29set_app_zygote_seccomp_filterv
+  3195: 000000000009a0d8     8 OBJECT  GLOBAL DEFAULT    13 arm64_app_filter_size
+  3262: 000000000009a558     8 OBJECT  GLOBAL DEFAULT    13 arm_app_zygote_filter_size
+  3268: 000000000028a8a0     8 FUNC    GLOBAL DEFAULT    17 _Z32install_setuidgid_seccomp_filterjj
+  3439: 00000000002899c4   216 FUNC    GLOBAL DEFAULT    17 _Z25_install_setuidgid_filterjj
+  3575: 000000000009a780  1144 OBJECT  GLOBAL DEFAULT    13 arm_system_filter
+  3588: 000000000009a778     8 OBJECT  GLOBAL DEFAULT    13 arm64_app_zygote_filter_size
+  3794: 0000000000099a20  1160 OBJECT  GLOBAL DEFAULT    13 arm_app_filter
+  3974: 000000000009ad88     8 OBJECT  GLOBAL DEFAULT    13 arm64_system_filter_size
+  4085: 000000000028a328  1124 FUNC    GLOBAL DEFAULT    17 _Z19_set_seccomp_filter10FilterType
+  4157: 000000000009a0e0  1144 OBJECT  GLOBAL DEFAULT    13 arm_app_zygote_filter
+  4212: 000000000028a894    12 FUNC    GLOBAL DEFAULT    17 _Z25set_system_seccomp_filterv
+  4282: 000000000009a560   536 OBJECT  GLOBAL DEFAULT    13 arm64_app_zygote_filter
+  4300: 0000000000099ea8     8 OBJECT  GLOBAL DEFAULT    13 arm_app_filter_size
+  4337: 0000000000099eb0   552 OBJECT  GLOBAL DEFAULT    13 arm64_app_filter
+  4391: 000000000028a87c    12 FUNC    GLOBAL DEFAULT    17 _Z22set_app_seccomp_filterv
+
+### llvm-readelf relocations (GOT slot -> filter array / PLT -> _set_seccomp_filter)
+00000000002dc8c8  000010f100000401 R_AARCH64_GLOB_DAT     0000000000099eb0 arm64_app_filter + 0
+00000000002dc8d0  00000ed200000401 R_AARCH64_GLOB_DAT     0000000000099a20 arm_app_filter + 0
+00000000002dc8d8  000010ba00000401 R_AARCH64_GLOB_DAT     000000000009a560 arm64_app_zygote_filter + 0
+00000000002dc8e0  0000103d00000401 R_AARCH64_GLOB_DAT     000000000009a0e0 arm_app_zygote_filter + 0
+00000000002dc8e8  00000bba00000401 R_AARCH64_GLOB_DAT     000000000009ac00 arm64_system_filter + 0
+00000000002dc8f0  00000df700000401 R_AARCH64_GLOB_DAT     000000000009a780 arm_system_filter + 0
+00000000002e1f40  00000ff500000402 R_AARCH64_JUMP_SLOT    000000000028a328 _Z19_set_seccomp_filter10FilterType + 0
+
+### strings in libandroid_runtime.so (source path / log)
+8af07  bionic/libc/seccomp/seccomp_policy.cpp
+7f63c  Could not set seccomp filter of size
+8f703  Could not install setuid/setgid seccomp filter.
+91f33  seccomp disabled by setenforce 0
+
+### Disassembly: inlined SetUpSeccompFilter (frameworks/base/core/jni/com_android_internal_os_Zygote.cpp)
+###   at 0x2728ec..0x272948 (caller: zygote child specialization)
+  2728ec: ldr  w9, [sp, #220]      ; uid
+  2728f0: adrp x8, 2e5000
+  2728f4: ldrb w19, [x29, #160]
+  2728f8: ldrb w8, [x8, #176]      ; gIsSecurityEnforced
+  2728fc: lsr  w24, w9, #4         ; uid >> 4
+  272900: tbz  w8, #0, 27291c      ; if !gIsSecurityEnforced -> log "seccomp disabled by setenforce 0"
+  272904: cmp  w24, #0x271         ; uid >> 4 >= 625  <=> uid >= 10000 (AID_APP_START)
+  272908: b.cc 272938              ; uid < AID_APP_START -> w0=2 (SYSTEM)
+  27290c: ldr  w8, [sp, #176]      ; is_child_zygote
+  272910: tbz  w8, #0, 272940      ; false -> w0=0 (APP)
+  272914: mov  w0, #1              ; true  -> w0=1 (APP_ZYGOTE)
+  272918: b    272944
+  27291c: ... copy "seccomp disabled by setenforce 0" log tag ... -> 272948
+  272938: mov  w0, #2              ; FilterType::SYSTEM
+  27293c: b    272944
+  272940: mov  w0, wzr             ; FilterType::APP
+  272944: bl   2bd4a0              ; PLT -> _Z19_set_seccomp_filter10FilterType
+  (Limbus uid 10263 -> 10263>>4 = 641 >= 625, is_child_zygote=false -> APP=0
+   -> primary_app_filter=arm64_app_filter for arm64; secondary=arm_app_filter.)
+
+### Disassembly: _set_seccomp_filter switch (0x28a328..0x28a3f8)
+  28a354: cmp  w0, #0x2
+  28a368: b.eq 28a3b8           ; SYSTEM:  x28=arm64_system_filter (49), x25=arm_system_filter (143)
+  28a36c: cmp  w0, #0x1
+  28a370: b.eq 28a398           ; APP_ZYGOTE: x28=arm64_app_zygote_filter (67), x25=arm_app_zygote_filter (143)
+  28a374: cbnz w0, 28a3d8
+  28a378: ... x25=[2dc8d0]=arm_app_filter, x28=[2dc8c8]=arm64_app_filter
+  28a38c: mov  w26, #0x91       ; 145 = arm_app_filter count
+  28a390: mov  w24, #0x45       ; 69  = arm64_app_filter count
+  28a3ec: bl   289a9c           ; ValidateArchitectureAndJumpIfNeeded (LD arch; JEQ AARCH64; JEQ ARM; RET TRAP)
+  28a3f0: bl   28a78c           ; ExamineSyscall (LD nr)
+  28a3f4: str  x0, [sp, #24]    ; offset_to_secondary_filter (==2)
+  ... copies primary array, appends Disallow(RET TRAP), patches secondary-arch jump,
+      appends ExamineSyscall, copies secondary array, appends Disallow, calls prctl(22,2,&fprog)
+      at 28a220 (PR_SET_SECCOMP / SECCOMP_MODE_FILTER).

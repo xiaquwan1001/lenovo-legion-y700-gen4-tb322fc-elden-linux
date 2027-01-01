@@ -1,0 +1,30 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.system_ext.brand=Lenovo
+ro.product.system_ext.device=elden
+ro.product.system_ext.manufacturer=Lenovo
+ro.product.system_ext.model=Lenovo Legion Y700 Gen4
+ro.product.system_ext.name=droidloom_elden
+ro.system_ext.build.date=Fri Jul 17 15:21:18 UTC 2026
+ro.system_ext.build.date.utc=1784301678
+ro.system_ext.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+ro.system_ext.build.id=CP2A.260605.016
+ro.system_ext.build.uuid=RYPdyAPQIx8FMbeGH7EMAgRLPwfBntXjjt4jaMLPlTY
+ro.system_ext.build.tags=release-keys
+ro.system_ext.build.type=user
+ro.system_ext.build.version.incremental=15885347
+ro.system_ext.build.version.release=17
+ro.system_ext.build.version.release_or_codename=17
+ro.system_ext.build.version.sdk=37
+ro.system_ext.build.version.sdk_full=37.0
+####################################
+# from variable PRODUCT_SYSTEM_EXT_PROPERTIES
+####################################
+service.sf.prime_shader_cache=0
+bluetooth.hci.timeout_milliseconds=5000
+ro.audio.ihaladaptervendorextension_enabled=true
+ro.launcher.depth.widget=0
+ro.config.isolated_compilation_enabled=true
+# end of file

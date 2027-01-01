@@ -1,0 +1,67 @@
+droidloom cell C1-C4 read-only survey + post-rollback state — task t-20261228-56f6c3
+- timestamp: 2026-12-28T03:04:58Z (CST 11:04:58+08:00) after rollback; baseline before apply 2026-12-28T02:48Z
+- device: TB322FC/elden, Linux slot _b (`device-ctl who`: 在线（Linux） kernel=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb host=elden)
+- host boot: `uptime -s` 2026-12-27 14:19:28; boot_id d7658960-3b5c-4985-b248-4c4c5b516419 (host not rebooted by cell restarts)
+- cell: u1001 running from /etc/droidloom/cell.json; adb 10.177.0.2:5555 device; shell uid=2000
+- droidloom package release 67 (package-state.json), cell.json 8239 B sha256 b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147, 53 android_file_overrides entries before attempt
+- cell packages: 135; com.ProjectMoon.LimbusCompany = ABSENT (pm list packages | grep -i limbus -> limbus_pkg=ABSENT)
+- cell /data/local/tmp: only pre-existing droidloom-home.sha256 / droidloom-ime.sha256 (2026-12-20); no temp scripts from this round
+
+storage:
+- cell df /data: /dev/sda17 189G total, 28G used, 151G avail (1K blocks: 198089128 / 29110732 / 158843256)
+- host df /: /dev/sda17 189G total, 28G used, 152G avail; tmpfs /tmp 6.9G 6.9M used
+- host mem: total 14090 MiB, used 4710, avail 9380; swap 4.0Gi unused
+- host droidloom data: /var/lib/droidloom/users/1001/data = 697M; no com.ProjectMoon.LimbusCompany dir under data/data/data/ or data/media/
+
+APK source (host device/out/limbus-from-vivo-20261225/apk, read-only):
+- base.apk 34,559,864 B sha256 27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df
+- split_config.arm64_v8a.apk 70,592,496 B sha256 a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18
+- split_UnityDataAssetPack.apk 1,450,719,451 B sha256 36bb68e0b6a80bb063e2fd5454c23339c230319492a7a711dd4d9ba62d84114c
+- copy-res.log: `19G /data/media/0/Android/data/com.ProjectMoon.LimbusCompany` (vivo asset/data dir was NOT copied to host or cell; only 3 APKs present)
+
+C1 SELinux:
+- cell getenforce = Disabled; /sys/fs/selinux absent
+- host kernel config: CONFIG_SECURITY=y CONFIG_SECURITYFS=y CONFIG_SECCOMP=y CONFIG_SECCOMP_FILTER=y; CONFIG_LSM="landlock,lockdown,yama,loadpin,safesetid,ipe,bpf" (no selinux); CONFIG_SECURITY_SELINUX absent
+- /sys/kernel/security/lsm = capability
+
+C2 seccomp:
+- cell shell /proc/self/status: TracerPid 0, NoNewPrivs 0, Seccomp 2, Seccomp_filters 1
+- host shell: Seccomp 0, Seccomp_filters 0
+- host /proc/4057/status (cell /init second_stage): Seccomp 2, Seccomp_filters 1 -> filter inherited from Android init
+- Android init override binary: /usr/lib/droidloom/current/bin/droidloom-android-init (mounted via cell.json android_init)
+
+C3 brand props (baseline after rollback == before apply):
+- ro.product.name=droidloom_elden
+- ro.product.product.name=droidloom_elden
+- ro.product.system.name=droidloom_elden
+- ro.product.vendor.name=droidloom_elden
+- ro.build.flavor=droidloom_elden-user
+- ro.build.display.id=droidloom_elden-user 17 CP2A.260605.016 15885347 release-keys
+- ro.build.description=droidloom_elden-user 17 CP2A.260605.016 15885347 release-keys
+- ro.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+- ro.product.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+- ro.product.device=elden; ro.build.product=elden
+- props source: raw system/product/vendor/system_ext build.prop images contain cuttlefish names (e.g. raw product/etc/build.prop ro.build.flavor=aosp_cf_arm64_only_phone-userdebug, ro.product.product.name=aosp_cf_arm64_only_phone); live props are host-derived at cell start by supervisor (identity: model=Lenovo Legion Y700 Gen4, device=elden, name=droidloom_elden; device-tree model/compatible = "Lenovo Legion Y700 Gen4" / "lenovo,elden", hostname=elden)
+- visible /product/etc/build.prop is a bind-mount stack: android-properties/14.prop -> adb/build.prop -> android-product.prop (top); supervisor mounts its generated android-product.prop after user overrides
+
+C4 mounts:
+- cell /proc/self/mounts = 332 lines (baseline and after rollback); 333 during override attempt (extra override bind)
+- visible host block device sources inside cell: /dev/sda17 ext4 rw mounted on /system/lib64/bootstrap/libclang_rt.hwasan-aarch64-android.so and /system/bin/init (ro); /dev/loop0 erofs on /apex, /bootstrap-apex, /vendor_dlkm; /dev/loop1-48 apex/partitions; /dev/sda17 /storage/emulated/0/Android/obb
+- mount namespace created by droidloomd: `unshare --mount --pid --mount-proc --ipc --uts --fork --kill-child=KILL --propagation=private /usr/bin/droidloom-supervisor development-enter --spec /etc/droidloom/cell.json`
+
+sealing_reports / Limbus data:
+- cell /data/user/0/com.ProjectMoon.LimbusCompany -> ls: Invalid argument / no such package dir
+- host /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany -> No such file or directory
+- no `.sealing_reports` existed to read in this round; nothing written/deleted by this round
+
+C3 single-variable attempt (cell-config layer, reversible):
+- attempt: cell.json android_file_overrides += {"source":"/root/limbus-c3-20261228/product-build.prop","target":"/product/etc/build.prop"} where source = visible /product/etc/build.prop with brand token droidloom_elden -> TB322FC (6 lines changed: product fingerprint/display.id/flavor/description/product.name/product.product.name; sha256 4686e23ecb84b19c82b1843969f019b9d4faa7d2582cd0f1afa2e55561ad36e8)
+- result: cell restart READY (new cell init pid 1963981), mounts 332 -> 333 (file override mounted), but all 11 probed props unchanged (ro.product.name=droidloom_elden, ro.build.flavor=droidloom_elden-user, fingerprint Lenovo/droidloom_elden/...) because supervisor's generated product props bind mounts on top after user overrides (see readback-apply.txt)
+- rollback: cell.json restored from backup byte-identical (sha b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 == before), restart READY (new cell init pid 1966526), props baseline read back (readback-rollback.txt), /root/limbus-c3-20261228 + /tmp/limbus-c3-*.sh removed, readback clean
+- conclusion: C3 is NOT controllable via cell.json android_file_overrides; changing brand props requires patching/rebuilding supervisor identity/props generation (release 67) or host identity source
+
+Cleanup/teardown:
+- tablet /tmp: /tmp/limbus-c3-apply.sh, /tmp/limbus-c3-rollback.sh, /tmp/dlc3-* removed (ls -> No such file)
+- tablet /root/limbus-c3-20261228 removed
+- cell /data/local/tmp unchanged (only pre-existing 2026-12-20 sha files)
+- fixture-screen-teardown.sh --mode blank PASS: drm_dpms=Off, bl_power=4, fb_blank=4; file integrity/evidence/droidloom-c14-20261228/restore/screen-teardown-droidloom-c14.txt

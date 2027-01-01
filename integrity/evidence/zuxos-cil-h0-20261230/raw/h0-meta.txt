@@ -1,0 +1,3 @@
+component=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+pids_before=
+uptime_before= 05:15:15 up 0 min,  0 users,  load average: 3.15, 0.73, 0.24

@@ -1,0 +1,15 @@
+# cell-readonly-compare-20261230 final assertions
+window_utc_start=2026-12-30T12:05:04Z
+window_utc_end=2026-12-30T12:06:00Z
+device_lock_final=free (/tmp/elden-device-root_192_168_7_1.lock)  [checked after both lock wrappers exited]
+who_final=在线（Linux） active槽=_b ✓ Linux 槽 (device-ctl who, logs/06-final-who.log)
+boot_id_tablet=dda35772-6c70-4930-b2bf-7624f6572377 (pre == post; note differs from 11:32Z zuxos-window d89290a3 -> device rebooted between windows)
+boot_id_cell=dda35772-6c70-4930-b2bf-7624f6572377 (droidloom container shares kernel boot_id)
+tablet_tmp_listing_pre=17 post=17 our_residue_pre=0 our_residue_post=0
+tablet_tmp_removed=fixture-readback-restore.sh (tool upload of read-only screen status adapter, removed in 05-cleanup-tool-tmp)
+cell_tmp_residue=/data/local/tmp/cell-readonly*=0 (never wrote)
+screen_entry=drm_dpms=On bl_power=0 actual_brightness=1024 fb_blank=4 (effects/screen-status-pre.txt)
+screen_exit =drm_dpms=On bl_power=0 actual_brightness=1024 fb_blank=4 (effects/screen-status-post.txt) — unchanged (brief: 不改屏态)
+slot_switches=0 (no slot-switch, no fastboot, no app launch/force-stop, no adb to HA2EXB0E/P40/vivo)
+sealing_reports=未读/未写/未删 (never touched)
+git=no commit/push/stage

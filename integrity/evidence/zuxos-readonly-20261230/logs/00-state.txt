@@ -1,0 +1,18 @@
+window_start=2026-12-30T11:28:27Z
+lock=DEVICE_LOCK_HELD=1 pid=495782
+serial=HA2EXB0E
+package=com.ProjectMoon.LimbusCompany
+window_end=2026-12-30T11:32:35Z
+serial=HA2EXB0E
+slot_switch_a_rc=0
+slot_switch_b_rc=1
+pull_rc=0
+manifest_ok_count=17
+manifest_non_ok_count=1
+manifest_ok_artifact_missing=0
+manifest_non_ok_with_artifact=0
+artifacts_error_text_hits=0
+android_tmp_zuxos_remaining=0
+linux_tmp_zuxos_droidloom_remaining=15
+boot_id_final_linux=d89290a3-d9b2-42d1-85f5-d5fa69eb7610
+lock_holder_pid=495782

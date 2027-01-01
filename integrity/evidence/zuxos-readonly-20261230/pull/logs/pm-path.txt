@@ -1,0 +1,3 @@
+package:/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/base.apk
+package:/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/split_UnityDataAssetPack.apk
+package:/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/split_config.arm64_v8a.apk

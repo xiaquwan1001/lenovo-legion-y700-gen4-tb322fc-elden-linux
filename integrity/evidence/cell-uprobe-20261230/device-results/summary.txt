@@ -1,0 +1,17 @@
+window=cell-uprobe-20261230
+trace_lines=89977 entries=89965/89965 overwritten=False
+app_pids=127 app_events=87104
+events_all={'u_getenv': 86088, 'u_pfind': 2824, 'u_pget': 988, 'u_selin_acc': 61, 'u_selin_gfc': 4}
+events_app={'u_getenv': 85647, 'u_pfind': 960, 'u_pget': 493, 'u_selin_gfc': 4}
+thread3 events=29 first=4361.022738 last=4361.102565 span_ms=79.827
+app_selinux_api_calls=4 [(4360.959789, 126343, 'n.LimbusCompany', 'u_selin_gfc', 'getfilecon'), (4360.959791, 126343, 'n.LimbusCompany', 'u_selin_gfc', 'getfilecon'), (4361.452121, 126472, 'sCompany_zygote', 'u_selin_gfc', 'getfilecon'), (4361.452125, 126472, 'sCompany_zygote', 'u_selin_gfc', 'getfilecon')]
+nonapp_selinux_api_calls={'selinux_check_access': 61}
+selinux_so_probe_hits=0
+thread3_property_reads={'u_pfind:dalvik.vm.allow_profile_code': 3, 'u_pget:ro.build.fingerprint': 2, 'u_pget:ro.bootimage.build.fingerprint': 2, 'u_pget:ro.package.name': 2, 'u_pget:ro.build.product': 2, 'u_pget:ro.build.version.incremental': 1, 'u_pget:ro.kernel.titan': 1, 'u_pget:supolicy.loaded': 1, 'u_pget:init.svc.daemonsu': 1, 'u_pget:sukernel.daemonsu.launch': 1, 'u_pget:init.svc.su_daemon': 1, 'u_pfind:persist.sys.timezone': 1, 'u_pfind:persist.log.tag.AppSealing': 1, 'u_pfind:log.tag.AppSealing': 1}
+thread3_pget_sequence=[{'dt_ms': 0.008, 'key': 'ro.build.version.incremental'}, {'dt_ms': 0.008, 'key': 'ro.build.fingerprint'}, {'dt_ms': 0.008, 'key': 'ro.bootimage.build.fingerprint'}, {'dt_ms': 0.008, 'key': 'ro.bootimage.build.fingerprint'}, {'dt_ms': 0.008, 'key': 'ro.kernel.titan'}, {'dt_ms': 0.008, 'key': 'ro.package.name'}, {'dt_ms': 0.008, 'key': 'ro.package.name'}, {'dt_ms': 0.008, 'key': 'ro.build.fingerprint'}, {'dt_ms': 0.008, 'key': 'ro.build.product'}, {'dt_ms': 0.008, 'key': 'ro.build.product'}, {'dt_ms': 0.027, 'key': 'supolicy.loaded'}, {'dt_ms': 0.027, 'key': 'init.svc.daemonsu'}, {'dt_ms': 0.027, 'key': 'sukernel.daemonsu.launch'}, {'dt_ms': 0.027, 'key': 'init.svc.su_daemon'}]
+app_property_reads_top={'u_pfind:dalvik.vm.allow_profile_code': 155, 'u_pget:ro.arch': 63, 'u_pget:debug.stagefright.ccodec_timeout_mult': 62, 'u_pfind:debug.stagefright.fps': 38, 'u_pfind:debug.gles.layers': 33, 'u_pfind:debug.force_rtl': 31, 'u_pfind:debug.sqlite.journalmode': 27, 'u_pget:ro.build.version.sdk': 21, 'u_pfind:persist.log.tag.FA': 19, 'u_pfind:log.tag.FA': 19, 'u_pfind:persist.log.tag.Codec2Client': 15, 'u_pfind:log.tag.Codec2Client': 15, 'u_pfind:debug.sqlite.syncmode': 13, 'u_pfind:persist.log.tag.FirebaseCrashlytics': 11, 'u_pfind:log.tag.FirebaseCrashlytics': 11, 'u_pfind:debug.sqlite.pagesize': 11, 'u_pfind:debug.sqlite.journalsizelimit': 11, 'u_pfind:debug.sqlite.wal.autocheckpoint': 11, 'u_pfind:persist.log.tag.nativeloader': 10, 'u_pfind:log.tag.nativeloader': 10, 'u_pfind:dalvik.vm.dexopt.secondary': 10, 'u_pfind:persist.log.tag.n.LimbusCompany': 9, 'u_pfind:log.tag.n.LimbusCompany': 9, 'u_pfind:service.sf.present_timestamp': 9, 'u_pget:ro.build.version.codename': 8}
+thread3_getenv_keys={'TZ': 9}
+thread3_dl_events=[]
+app_getenv_top={'TZ': 85160, 'ART_APEX_DATA': 107, 'ANDROID_APEX_ROOT': 48, 'ANDROID_DATA': 32, 'GC_PRINT_ADDRESS_MAP': 21, 'ANDROID_ROOT': 18, 'ANDROID_ART_ROOT': 17, 'VK_ENABLE_PIPELINE_CACHE': 8, 'ANDROID_NO_USE_FWMARK_CLIENT': 7, '': 5, 'MESA_SHADER_CACHE_DIR': 4, 'MESA_GLSL_CACHE_DIR': 4, 'ANGLE_DEFAULT_PLATFORM': 4, 'ANDROID_DNS_MODE': 3, 'tu_enable_d24s8_border_color_workaround': 3}
+app_dlopen_paths={}
+app_dlsym_count=0 unique=0

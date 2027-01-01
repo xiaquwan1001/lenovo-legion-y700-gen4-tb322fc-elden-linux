@@ -1,0 +1,1 @@
+after_switch_a: adb_state=device slot_suffix=_a swa_rc=0

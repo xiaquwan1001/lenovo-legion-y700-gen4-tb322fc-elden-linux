@@ -1,0 +1,8 @@
+check_utc=2026-12-30T12:43:00Z
+cell_adb_up=1
+List of devices attached
+10.177.0.2:5555	device
+
+droidloom-home.sha256
+droidloom-ime.sha256
+ls_rc=0

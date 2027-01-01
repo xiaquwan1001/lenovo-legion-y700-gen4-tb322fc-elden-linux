@@ -1,0 +1,12 @@
+   1172   88428 droidloom-braun
+2349245      11 droidloomd
+2349254      11 droidloom-wayla
+2349342      10 droidloom-appli
+2349388      10 droidloomctl
+2349565      10 droidloom-lmkd-
+2349715       9 droidloom-authe
+2349732       9 droidloom-devic
+2349895       9 system_server
+2350358       8 .droidloom.home
+2350419       8 droidloom-audio
+2350589       7 d.droidloom.ime

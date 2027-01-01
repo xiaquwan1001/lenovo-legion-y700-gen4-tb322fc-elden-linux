@@ -1,0 +1,3 @@
+# cmd: adb -s HA2EXB0E shell "ls -la / | grep -i selinux"
+# rc: 1
+

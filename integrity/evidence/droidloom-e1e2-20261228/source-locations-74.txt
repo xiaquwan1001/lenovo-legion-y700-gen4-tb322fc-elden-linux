@@ -1,0 +1,38 @@
+## 74 source locations (pristine v0.1.0-74; /tmp/droidloom-74-build == release+0002/0003, supervisor files identical)
+development.rs = runtime/droidloom-supervisor/src/development.rs
+sha256 pristine = c54a9537fd69cb9ddd88ae28d9b3d21b3959c6d019170f128fd103a5d497fa50
+
+## E1: synthetic /sys assembly
+1407  fn mount_proc_and_sys(spec: &CellSpec, root: &Path) -> Result<(), DevelopmentError>
+1432-1434  let sys = root.join("sys"); mount_tmpfs(&sys, "mode=0755,nosuid,nodev,noexec")?;
+1435-1443  fs/cgroup, fs/bpf, fs/fuse/connections mount points
+1448  project_loop_sysfs(&sys)?;
+1449  project_power_supply_sysfs(&sys)?;
+1450  project_cpu_sysfs(&sys)?;
+1451-1452  read/publish_render_node_sysfs_metadata
+1454  remount(&sys, "ro,nosuid,nodev,noexec")
+1149  fn bind_mount(source, target, read_only)  (mount MS_BIND + remount bind,ro,nosuid,nodev,noexec)
+1874-1877  unconditional read /sys/module/loop/parameters/max_part  (=> host /sys/module exists on any booting cell)
+patch adds: expose_module_sysfs(&sys)? after 1452; function after publish_render_node_sysfs_metadata (1779+)
+
+## E2: environment injection chain
+47   const DROIDLOOM_CELL_MARKER_ENV: &str = "DROIDLOOM_CELL";
+51-52  ANDROID_SELINUX_COMPAT_PRELOAD (aarch64 = /system/lib64/bootstrap/libclang_rt.hwasan-aarch64-android.so)
+816-826  bind_mount selinux compat over preload path
+924  let mut init = droidloom_cpu_placement::command("/init");
+927-931  init.env_remove("MESA_LOADER_DRIVER_OVERRIDE"/"vendor.minigbm.allocator"/"vendor.minigbm.vram")
+932-940  graphics backend env branches
+944-957  CommandExt::exec(init.arg("second_stage").env(DROIDLOOM_CELL...).env(PATH...)...env(LD_PRELOAD...))
+948  .env(DROIDLOOM_CELL_MARKER_ENV, "1")
+949  .env("PATH", "/system/bin:/system/xbin:/vendor/bin:/vendor/xbin")
+950-954  ANDROID_ROOT/DATA/STORAGE/ASEC_MOUNTPOINT/LOOP_MOUNTPOINT
+955  .env("LD_PRELOAD", ANDROID_SELINUX_COMPAT_PRELOAD)
+patch replaces 924-957 with configure_cell_init_environment(&mut init, spec.graphics_backend)
+  + helper calling init.env_clear() then the explicit 8 env entries + graphics branches
+  + new unit test after line 2921 area
+
+## E0b baseline app environ (40 entries) source
+integrity/evidence/droidloom-e0a-e0b-20261228/e0b/app/2241308-2000/environ.txt
+  sha256 eded8394f7ab0867d3b3482d3e66dfccffee1c40a910a7636b8b741e35a9703d (5 sample times equal)
+  breakdown in environ-40-breakdown.tsv: 19 android-standard + 1 DROIDLOOM_CELL + 1 LD_PRELOAD
+    + 8 host-systemd + 11 host-locale = 40; E2 expects 40 -> 21

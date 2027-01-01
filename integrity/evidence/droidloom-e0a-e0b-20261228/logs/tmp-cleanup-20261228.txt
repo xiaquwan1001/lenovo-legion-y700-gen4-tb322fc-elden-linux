@@ -1,0 +1,59 @@
+=== tablet /tmp cleanup 2026-12-28T05:58:51Z ===
+[lock] acquired（1 pid=2363447）
+-rwxr-xr-x  1 root          root            8194 12月28日 13:55 fixture-readback-restore.sh
+-rwxr-xr-x  1 root          root           10524 12月28日 13:55 fixture-screen-teardown.sh
+[lock] acquired（1 pid=2363465）
+--- readback /tmp ---
+[lock] acquired（1 pid=2363477）
+NO_TASK_TMP_FILES
+[lock] acquired（1 pid=2363489）
+总计 648
+drwxrwxrwt 22 root          root             540 12月28日 13:58 .
+drwxr-xr-x 18 root          root            4096 12月19日 19:08 ..
+-rw-r-----  1 xuqianhui1001 xuqianhui1001 645113 12月28日 13:58 adb.1001.log
+srwxrwxr-x  1 xuqianhui1001 xuqianhui1001      0 12月27日 14:18 Bettbox_4d599b6.sock
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .font-unix
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .ICE-unix
+drwxrwxr-x  2 xuqianhui1001 xuqianhui1001   2240 12月27日 23:31 jiti
+drwxrwxr-x  3 xuqianhui1001 xuqianhui1001     60 12月27日 14:18 node-compile-cache
+-rw-rw-r--  1 xuqianhui1001 xuqianhui1001    451 12月28日 13:50 pi-config-sync.origin.err
+-rw-rw-r--  1 xuqianhui1001 xuqianhui1001    443 12月28日 13:50 pi-config-sync.ustc.err
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-bluetooth.service-NUb7Lc
+drwx------  3 root          root              60 12月27日 14:20 systemd-private-d76589603b5c4985b2484c4c5b516419-chrony.service-iCmP5B
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-droidloom-braun-camera-stub.service-Eq0ssa
+drwx------  3 root          root              60 12月27日 15:47 systemd-private-d76589603b5c4985b2484c4c5b516419-fwupd.service-SD3w13
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-iio-sensor-proxy.service-VKkrA4
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-lm-sensors.service-bQPAId
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-ModemManager.service-Mg2vNt
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-NetworkManager.service-wKaKl4
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-polkit.service-j1b8aP
+drwx------  3 root          root              60 12月27日 14:20 systemd-private-d76589603b5c4985b2484c4c5b516419-power-profiles-daemon.service-8k5qdc
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-systemd-logind.service-97TfVF
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-upower.service-Zhjrhe
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-vnstat.service-fjxBwp
+drwx------  3 xuqianhui1001 xuqianhui1001     60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-vvmd.service-KyT9fV
+-r--r--r--  1 xuqianhui1001 xuqianhui1001     11 12月27日 14:18 .X0-lock
+drwxrwxrwt  2 root          root              60 12月27日 14:18 .X11-unix
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .XIM-unix
+--- boot_id ---
+[lock] acquired（1 pid=2363501）
+d7658960-3b5c-4985-b248-4c4c5b516419
+--- screen readback ---
+[lock] acquired（1 pid=2363514）
+/sys/class/drm/card0-DSI-1/dpms=Off
+/sys/class/graphics/fb0/blank=4
+--- cell adb devices ---
+[lock] acquired（1 pid=2363526）
+10.177.0.2:5555	device
+
+--- sealing sha readback ---
+[lock] acquired（1 pid=2363538）
+930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr
+33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031138.ro
+66d349157be02010d907b57ca59fda6452900fd3471a3504b2f00ff4f0114119  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.hkr
+7183bff7044cf6a465e1b861b8cedafe914212a464972cb2b5e536812f8ca845  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.ro
+db09cf99d873431699d43d2a71a370fcc357a0609bcad241232530844ffc56de  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.str
+8d3f45f28f9d7da8e736d82947b1e33a44b1ff7304ec336b27e8d4b2605e95b7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.ro
+24993d3fc4dff1ccf353e290b29058eb6dd8b046ebe80bfda34cf52475032fcc  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.so.hkr
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/requestExit.ext
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/working

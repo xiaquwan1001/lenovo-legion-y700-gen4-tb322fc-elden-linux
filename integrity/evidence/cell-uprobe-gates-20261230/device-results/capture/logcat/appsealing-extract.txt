@@ -1,0 +1,14 @@
+12-30 17:52:06.228   383   419 I ActivityManager: Start proc 1462:com.ProjectMoon.LimbusCompany/u0a105 for top-activity {com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}
+12-30 17:52:06.310  1462  1462 D AppSealing: [JAVA] AppSealingLoader ...........................................
+12-30 17:52:06.310  1462  1462 I AppSealing: BUILD VERSION : 2.35.1.0
+12-30 17:52:06.310  1462  1462 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-30 17:52:06.310  1462  1462 I AppSealing: ASBA:0xff4009802000
+12-30 17:52:06.325  1462  1462 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-30 17:52:06.450  1462  1486 E AppSealing: !!!!!!!!!!! Kill Process ..........................[20063]
+12-30 17:52:09.509   383   771 I ActivityManager: Process com.ProjectMoon.LimbusCompany (pid 1462) has died: fg  TOP 
+12-30 17:52:09.512   237   237 I Zygote  : Process 1462 exited due to signal 14 (Alarm clock)
+appsealing_lines=6
+kill_process_lines=1
+kill_20059_lines=0
+kill_20063_lines=1
+limbus_died_lines=1

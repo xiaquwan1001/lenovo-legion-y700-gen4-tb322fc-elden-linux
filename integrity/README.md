@@ -1,6 +1,6 @@
 # integrity/ — 完整性与反作弊验证面（Play Integrity / AppSealing 风控）
 
-主题：**Limbus/AppSealing 反作弊探测面** 与 **Google Play Integrity** 的只读取证、复析与对照判据。
+主题：**Limbus 游戏存活（在 ARM Linux 上启动）的 AppSealing 反作弊探测面** 与 **Google Play Integrity** 的只读取证、复析与对照判据。
 2026-12-25 从 `gaming/` 拆出（原属 `gaming/evidence|patches|reports|scripts` 下的 limbus 风控/Play Integrity 线）。
 
 ## 目录索引
@@ -23,7 +23,7 @@
 - **`Android/`**：原生 Android 槽的固件/AVB/KSU 恢复与刷写流程。AVB 免签 + KSU 的实测与刷写方案仍在
   `Android/docs/restore-259-AVB-KSU-2026-09-29.md`（留原位，本目录只引用不改）；`integrity/` 不承接其恢复流程，
   也不重复其报告。
-- **`gaming/`**：x86/Steam/Proton 通用路线，以及历史 Limbus rootcap 捕获套件（`gaming/limbus/patches/limbus-rootcap-*`、
+- **`gaming/`**：x86/Steam/Proton 通用路线，以及 Limbus 游戏存活主线与历史 rootcap 捕获套件（`gaming/limbus/patches/limbus-rootcap-*`、
   `gaming/limbus/scripts/limbus-rootcap/` 的 ftrace kprobe/uprobe 采集器与 selftest 夹具）。本目录的
   `limbus-probe-analyze.py` 消费该套件产出的 ftrace dump；内存 strings 依据仍在
   `gaming/limbus/reports/limbus-rootcap-complete-20261225.md`（本轮未迁移，报告按原路径引用）。

@@ -1,0 +1,7 @@
+elapsed_ms=2032
+utc=2026-12-28T06:53:49Z
+task_count=114
+NSpid:	2356095	1448
+maps_lines=4467
+maps_hwasan_lines=3
+maps_libbinder_lines=10

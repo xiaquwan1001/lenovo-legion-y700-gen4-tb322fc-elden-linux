@@ -1,0 +1,10 @@
+date_utc=2026-12-30T12:41:59Z
+lr_ls=-rw-r--r-- 1 root root 3105472 2009-01-01 08:00 /system/lib64/libandroid_runtime.so
+lr_readlink=
+lr_stat_s=3105472
+lr_stat_Ls=3105472
+lr_sha256=0bc74694edb1e6beeaf83a5fcef702056a169894185ba472c83534b7685389cf  /system/lib64/libandroid_runtime.so
+libc_readlink=/apex/com.android.runtime/lib64/bionic/libc.so
+libc_ls=lrw-r--r-- 1 root root 46 2009-01-01 08:00 /system/lib64/libc.so -> /apex/com.android.runtime/lib64/bionic/libc.so
+apex_libc_stat=1226152
+apex_libc_sha256=62aaee6b74567fcb6c9e604bc3ef5f8b287f15b91fde33a3cbd8a1060a47c970  /apex/com.android.runtime/lib64/bionic/libc.so

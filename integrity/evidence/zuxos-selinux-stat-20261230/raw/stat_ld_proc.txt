@@ -1,0 +1,9 @@
+# cmd: adb -s HA2EXB0E shell "stat -L /sys/fs/selinux/load"
+# rc: 0
+  File: /sys/fs/selinux/load
+  Size: 0	 Blocks: 0	 IO Blocks: 512	 regular empty file
+Device: 10h/16d	 Inode: 3	 Links: 1	 Device type: 0,0
+Access: (0600/-rw-------)	Uid: (    0/    root)	Gid: (    0/    root)
+Access: 1970-01-01 08:00:00.267999999 +0800
+Modify: 1970-01-01 08:00:00.267999999 +0800
+Change: 1970-01-01 08:00:00.267999999 +0800

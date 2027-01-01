@@ -1,0 +1,34 @@
+=== [2026-12-28T06:55:34Z] tmp fixture cleanup ===
+[lock] acquired（1 pid=2680896）
+ls: 无法访问 '/tmp/e1e2*': 没有那个文件或目录
+ls: 无法访问 '/tmp/droidloom-e1e2*': 没有那个文件或目录
+-rwxr-xr-x 1 root root  8194 12月28日 14:53 /tmp/fixture-readback-restore.sh
+-rwxr-xr-x 1 root root 10524 12月28日 14:53 /tmp/fixture-screen-teardown.sh
+rm_rc=0
+ls: 无法访问 '/tmp/fixture-*': 没有那个文件或目录
+ls: 无法访问 '/tmp/e1e2*': 没有那个文件或目录
+ls: 无法访问 '/tmp/droidloom-e1e2*': 没有那个文件或目录
+REMAINING=0
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+---tmp---
+总计 680
+drwxrwxrwt 22 root          root             540 12月28日 14:55 .
+drwxr-xr-x 18 root          root            4096 12月19日 19:08 ..
+-rw-r-----  1 xuqianhui1001 xuqianhui1001 676701 12月28日 14:55 adb.1001.log
+srwxrwxr-x  1 xuqianhui1001 xuqianhui1001      0 12月27日 14:18 Bettbox_4d599b6.sock
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .font-unix
+drwxrwxrwt  2 root          root              40 12月27日 14:18 .ICE-unix
+drwxrwxr-x  2 xuqianhui1001 xuqianhui1001   2240 12月27日 23:31 jiti
+drwxrwxr-x  3 xuqianhui1001 xuqianhui1001     60 12月27日 14:18 node-compile-cache
+-rw-rw-r--  1 xuqianhui1001 xuqianhui1001    451 12月28日 14:50 pi-config-sync.origin.err
+-rw-rw-r--  1 xuqianhui1001 xuqianhui1001    443 12月28日 14:50 pi-config-sync.ustc.err
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-bluetooth.service-NUb7Lc
+drwx------  3 root          root              60 12月27日 14:20 systemd-private-d76589603b5c4985b2484c4c5b516419-chrony.service-iCmP5B
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-droidloom-braun-camera-stub.service-Eq0ssa
+drwx------  3 root          root              60 12月27日 15:47 systemd-private-d76589603b5c4985b2484c4c5b516419-fwupd.service-SD3w13
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-iio-sensor-proxy.service-VKkrA4
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-lm-sensors.service-bQPAId
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-ModemManager.service-Mg2vNt
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-NetworkManager.service-wKaKl4
+drwx------  3 root          root              60 12月27日 14:18 systemd-private-d76589603b5c4985b2484c4c5b516419-polkit.service-j1b8aP
+rc=0

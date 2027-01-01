@@ -1,0 +1,123 @@
+# Decoded BPF from ZUXOS official ROM 15.10.259
+# /system/lib64/libandroid_runtime.so (sha256 0bc74694edb1e6beeaf83a5fcef702056a169894185ba472c83534b7685389cf)
+# Source: arm64_app_filter @ vaddr 0x99eb0, 552 B = 69 sock_filter
+# Decoder matches bionic/libc/seccomp/seccomp_policy.cpp (AOSP android16-release).
+
+### arm64_app_filter raw local array (69 sock_filter)
+   0: JGE 0x0 jt=0 jf=68
+   1: JEQ 0x62 jt=66 jf=0
+   2: JEQ 0x1d jt=65 jf=0
+   3: JGE 0xac jt=33 jf=0
+   4: JGE 0x6b jt=17 jf=0
+   5: JGE 0x34 jt=9 jf=0
+   6: JGE 0x29 jt=5 jf=0
+   7: JGE 0x1e jt=3 jf=0
+   8: JGE 0x13 jt=1 jf=0
+   9: JGE 0x12 jt=59 jf=58
+  10: JGE 0x1d jt=58 jf=57
+  11: JGE 0x27 jt=57 jf=56
+  12: JGE 0x2b jt=1 jf=0
+  13: JGE 0x2a jt=55 jf=54
+  14: JGE 0x33 jt=54 jf=53
+  15: JGE 0x5a jt=3 jf=0
+  16: JGE 0x3b jt=1 jf=0
+  17: JGE 0x3a jt=51 jf=50
+  18: JGE 0x59 jt=50 jf=49
+  19: JGE 0x65 jt=1 jf=0
+  20: JGE 0x62 jt=48 jf=47
+  21: JGE 0x68 jt=47 jf=46
+  22: JGE 0x96 jt=7 jf=0
+  23: JGE 0x75 jt=3 jf=0
+  24: JGE 0x71 jt=1 jf=0
+  25: JGE 0x70 jt=43 jf=42
+  26: JGE 0x74 jt=42 jf=41
+  27: JGE 0x93 jt=1 jf=0
+  28: JGE 0x8e jt=40 jf=39
+  29: JGE 0x95 jt=39 jf=38
+  30: JGE 0xa0 jt=3 jf=0
+  31: JGE 0x99 jt=1 jf=0
+  32: JGE 0x97 jt=36 jf=35
+  33: JGE 0x9f jt=35 jf=34
+  34: JGE 0xa3 jt=1 jf=0
+  35: JGE 0xa1 jt=33 jf=32
+  36: JGE 0xaa jt=32 jf=31
+  37: JGE 0x112 jt=15 jf=0
+  38: JGE 0xe2 jt=7 jf=0
+  39: JGE 0xcb jt=3 jf=0
+  40: JGE 0xc6 jt=1 jf=0
+  41: JGE 0xb4 jt=27 jf=26
+  42: JGE 0xca jt=26 jf=25
+  43: JGE 0xdc jt=1 jf=0
+  44: JGE 0xd9 jt=24 jf=23
+  45: JGE 0xe0 jt=23 jf=22
+  46: JGE 0x104 jt=3 jf=0
+  47: JGE 0xf0 jt=1 jf=0
+  48: JGE 0xea jt=20 jf=19
+  49: JGE 0xf4 jt=19 jf=18
+  50: JGE 0x10b jt=1 jf=0
+  51: JGE 0x106 jt=17 jf=16
+  52: JGE 0x110 jt=16 jf=15
+  53: JGE 0x1b6 jt=7 jf=0
+  54: JGE 0x1a8 jt=3 jf=0
+  55: JGE 0x123 jt=1 jf=0
+  56: JGE 0x120 jt=12 jf=11
+  57: JGE 0x124 jt=11 jf=10
+  58: JGE 0x1b2 jt=1 jf=0
+  59: JGE 0x1a9 jt=9 jf=8
+  60: JGE 0x1b5 jt=8 jf=7
+  61: JGE 0x1bc jt=3 jf=0
+  62: JGE 0x1b8 jt=1 jf=0
+  63: JGE 0x1b7 jt=5 jf=4
+  64: JGE 0x1ba jt=4 jf=3
+  65: JGE 0x1ce jt=1 jf=0
+  66: JGE 0x1bf jt=2 jf=1
+  67: JGE 0x1cf jt=1 jf=0
+  68: RET ALLOW (0x7fff0000)
+
+### full app filter program prologue/first 12 + tail (global indices; 222 instr total)
+   0: LD.W ABS seccomp_data.arch (offset 4)
+   1: JEQ 0xc00000b7 jt=2 jf=0          ; AUDIT_ARCH_AARCH64 -> pc 4
+   2: JEQ 0x40000028 jt=72 jf=0         ; AUDIT_ARCH_ARM -> patched target pc 75
+   3: RET TRAP (0x30000)                ; unknown arch
+   4: LD.W ABS seccomp_data.nr (offset 0)
+   5: JGE 0x0 jt=0 jf=68                ; local 0 of arm64_app_filter
+   6: JEQ 0x62 jt=66 jf=0
+   7: JEQ 0x1d jt=65 jf=0
+   8: JGE 0xac jt=33 jf=0
+   9: JGE 0x6b jt=17 jf=0
+  10: JGE 0x34 jt=9 jf=0
+  11: JGE 0x29 jt=5 jf=0
+  12: JGE 0x1e jt=3 jf=0
+  13: JGE 0x13 jt=1 jf=0
+...
+  72: JGE 0x1cf jt=1 jf=0
+  73: RET ALLOW (0x7fff0000)            ; local 68 of arm64_app_filter
+  74: RET TRAP (0x30000)                ; Disallow(primary)
+  75: LD.W ABS seccomp_data.nr (offset 0) ; secondary ARM path
+  76: JGE 0x0 jt=0 jf=144
+...
+ 219: JGE 0xf0006 jt=1 jf=0
+ 220: RET ALLOW (0x7fff0000)
+ 221: RET TRAP (0x30000)                ; Disallow(secondary)
+
+### evaluated path for arch=AUDIT_ARCH_AARCH64 (0xc00000b7), seccomp_data.nr=198, args=(16,3,0)
+trace pc indices: [0, 1, 4, 5, 6, 7, 8, 42, 43, 44, 45, 47, 73]
+  pc=  0: code=0x0020 jt=0 jf=0 k=0x4      ; load arch
+  pc=  1: code=0x0015 jt=2 jf=0 k=0xc00000b7 ; arch == AARCH64 -> pc 4
+  pc=  4: code=0x0020 jt=0 jf=0 k=0x0      ; load nr=198
+  pc=  5: code=0x0035 jt=0 jf=68 k=0x0     ; JGE 0
+  pc=  6: code=0x0015 jt=66 jf=0 k=0x62    ; == 98? no
+  pc=  7: code=0x0015 jt=65 jf=0 k=0x1d    ; == 29? no
+  pc=  8: code=0x0035 jt=33 jf=0 k=0xac    ; >= 172? yes -> pc 42
+  pc= 42: code=0x0035 jt=15 jf=0 k=0x112   ; >= 274? no -> pc 43
+  pc= 43: code=0x0035 jt=7 jf=0 k=0xe2     ; >= 226? no -> pc 44
+  pc= 44: code=0x0035 jt=3 jf=0 k=0xcb     ; >= 203? no -> pc 45
+  pc= 45: code=0x0035 jt=1 jf=0 k=0xc6     ; >= 198? yes -> pc 47
+  pc= 47: code=0x0035 jt=26 jf=25 k=0xca   ; >= 202? no -> pc 74? wait jf=25 -> pc=48+25=73
+  pc= 73: code=0x0006 jt=0 jf=0 k=0x7fff0000 ; RET ALLOW
+result: SECCOMP_RET_ALLOW (0x7fff0000)
+
+# Note: the simulator follows BPF jump semantics target = pc + 1 + offset.
+# arm64_app_filter has zero argument loads (only LD nr via index 4); args (16,3,0)
+# are never examined. 220 AARCH64 syscall numbers in [0,2047] are allowed,
+# including 198 (socket), 206 (sendto), 211 (sendmsg); all others return TRAP.

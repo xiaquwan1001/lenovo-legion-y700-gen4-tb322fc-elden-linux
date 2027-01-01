@@ -1,0 +1,50 @@
+=== cell-readback post-rollback 2026-12-30T08:24:47Z ===
+boot_id=80558b2c-c7d4-49a3-a333-2b45193de9b7
+baseline_shell_mounts_lines=332
+--- adb devices ---
+List of devices attached
+10.177.0.2:5555	device
+
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/stat-load.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/stat-enforce.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/stat-dir.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/ls-selinux.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/stat-c-selinux.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/mounts.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/getenforce.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/selinux-version.txt (rc=0)
+captured /tmp/droidloom-e8f-uprobe-window/cell-readback-after-rollback/mounts-sys.txt (rc=0)
+--- derived ---
+load_stat_rc=1 load_mode= load_type= load_atime_epoch= load_mtime_epoch=
+load_atime_str=
+load_mtime_str=
+load_atime_eq_mtime_str=0
+enforce_stat_rc=1 enforce_mode= enforce_type= enforce_atime_epoch= enforce_mtime_epoch=
+enforce_atime_str=
+enforce_mtime_str=
+enforce_atime_eq_mtime_str=0
+dir_stat_rc=1 dir_type= dir_atime_epoch= dir_mtime_epoch=
+mounts_lines=332 baseline_shell_mounts_lines=332 droidloom_mount_lines=94
+getenforce=Disabled getenforce_rc=0
+selinux_version_ls_rc=1
+--- /sys mount line ---
+/dev/loop0 /sys erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /sys tmpfs ro,nosuid,nodev,noexec,relatime,mode=755 0 0
+--- raw toybox stat /sys/fs/selinux/load ---
+stat: '/sys/fs/selinux/load': No such file or directory
+__rc=1
+--- raw toybox stat /sys/fs/selinux/enforce ---
+stat: '/sys/fs/selinux/enforce': No such file or directory
+__rc=1
+--- raw toybox stat /sys/fs/selinux ---
+stat: '/sys/fs/selinux': No such file or directory
+__rc=1
+--- raw ls -l /sys/fs/selinux ---
+ls: /sys/fs/selinux: No such file or directory
+__rc=1
+--- raw ls -l /selinux_version ---
+ls: /selinux_version: No such file or directory
+__rc=1
+load_node_ok=0 enforce_node_ok=0 dir_ok=0 mounts_lines_ok=1 getenforce_disabled_ok=1 selinux_version_enoent_ok=1 sys_tmpfs_ro_line=1
+READBACK_RESULT=ROLLBACK_CLEAN
+=== cell-readback post-rollback end 2026-12-30T08:24:47Z ===

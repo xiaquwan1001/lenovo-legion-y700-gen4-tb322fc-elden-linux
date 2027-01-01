@@ -1,0 +1,3 @@
+# cmd: adb -s HA2EXB0E shell "getprop ro.boot.slot_suffix"
+# rc: 0
+_a

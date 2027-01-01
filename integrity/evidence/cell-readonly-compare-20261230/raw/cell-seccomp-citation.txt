@@ -1,0 +1,10 @@
+# citation of existing cell Limbus Seccomp evidence (NOT taken in this window)
+source=integrity/evidence/droidloom-e1e2-20261228-device/device-results/baseline-pre-e1/app/2338241-1000/status
+source_sha256=243621d33e11f6c0079170a985ab4d3fa46fbb166ac7ff644b50e7c12cb3e69b
+source_meta=elapsed_ms=1057 utc=2026-12-28T06:52:27Z task_count=88 NSpid:	2338241	6538 maps_lines=3923 maps_hwasan_lines=3 maps_libbinder_lines=10 
+---
+Name:	n.LimbusCompany
+Pid:	2338241
+Uid:	10105	10105	10105	10105
+Seccomp:	2
+Seccomp_filters:	1

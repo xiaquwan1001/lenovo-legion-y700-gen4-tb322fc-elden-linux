@@ -1,0 +1,1315 @@
+trace_total_lines=242353
+malformed=0
+sampled_pids=[70026, 70027, 70028, 70029, 70030, 70031, 70032, 70033, 70034, 70035, 70040, 70051, 70053, 70054, 70055, 70056, 70057, 70058, 70059, 70060, 70061, 70063, 70064, 70065, 70066, 70067, 70068, 70069, 70083, 70127, 70128, 70129, 70130, 70131, 70132, 70133, 70134, 70135, 70136, 70137, 70142, 70143, 70148, 70149, 70153, 70164, 70171, 70188, 70189, 70191, 70201, 70202, 70203, 70204, 70214, 70217, 70241, 70242, 70243, 70244, 70245, 70246, 70247, 70253, 70264, 70293, 70299, 70310, 70311, 70312, 70313, 70314, 70315, 70316, 70317, 70318, 70319, 70320, 70321, 70322, 70323, 70324, 70325, 70326, 70327, 70328, 70329, 70330, 70331, 70332, 70333, 70334, 70336, 70338, 70339, 70340, 70345, 70346, 70347, 70348, 70349, 70365, 70442, 70443, 70449, 70450, 70451, 70452, 70453, 70457, 70458, 70459, 70460, 70477, 70478, 70480, 70495, 70504, 70514, 70516, 70517, 70518, 70520, 70521, 70522, 70523, 70525, 70534, 70535, 70536, 70537, 70538]
+sampled_tids_count=132
+limbus_path_hits_in_trace=1152
+paired_events=8687
+unique_paths=1181
+success_events=7981
+return_summary={'+0': 3390, '-2 ENOENT': 579, '+8': 430, '+14': 310, '+20': 174, '+15': 139, '+177': 138, '+53': 131, '+3': 130, '+9': 122, '+175': 121, '+261': 117, '+371': 117, '+273': 117, '+220': 98, '+61': 97, '+82': 96, '+182': 96, '+22': 82, '-20 ENOTDIR': 80, '+13': 79, '+68': 67, '+80': 66, '+121': 57, '+59': 55, '+100': 53, '+63': 44, '+67': 42, '+84': 40, '+12': 39, '+130': 39, '-13 EACCES': 36, '+85': 36, '+69': 35, '+29': 35, '+217': 35, '+72': 34, '+40': 34, '+83': 34, '+120': 32, '+52': 31, '+118': 30, '+64': 30, '+55': 28, '+176': 27, '+19': 26, '+81': 25, '+33': 24, '+49': 23, '+45': 22, '+57': 22, '+51': 22, '+237': 21, '+62': 20, '+143': 20, '+38': 19, '+240': 19, '+87': 18, '+142': 18, '+99': 16, '+179': 16, '+96': 15, '+219': 14, '+24': 13, '+101': 13, '+77': 13, '+25': 13, '+32': 13, '+66': 13, '+47': 13, '+35': 13, '+94': 13, '+138': 13, '+174': 13, '+299': 13, '+46': 12, '+65': 12, '+56': 12, '+89': 12, '+90': 12, '+41': 11, '+44': 11, '+31': 11, '+60': 11, '+18': 11, '+10': 11, '+93': 11, '+75': 10, '+76': 10, '+147': 10, '+50': 10, '+148': 10, '+86': 9, '+88': 9, '+91': 9, '+34': 9, '+127': 9, '+136': 9, '+54': 9, '+48': 9, '+152': 9, '+168': 9, '+178': 9, '-17 E?': 9, '+70': 8, '+78': 8, '+108': 8, '+43': 8, '+42': 8, '+159': 8, '+79': 7, '+104': 7, '+218': 7, '+221': 7, '+141': 6, '+153': 6, '+224': 6, '+119': 5, '+112': 5, '+131': 5, '+140': 5, '+116': 5, '+149': 5, '+181': 5, '+185': 5, '+74': 5, '+111': 4, '+95': 4, '+155': 4, '+209': 4, '+210': 4, '+311': 4, '+122': 3, '+114': 3, '+17': 3, '+128': 3, '+132': 3, '+144': 3, '+150': 3, '+167': 3, '+231': 3, '+250': 3, '-30 EROFS': 2, '+5': 2, '+11': 2, '+123': 2, '+133': 2, '+151': 2, '+156': 2, '+162': 2, '+173': 2, '+189': 2, '+71': 2, '+254': 2, '+294': 2, '+262': 2, '+73': 1, '+117': 1, '+36': 1, '+30': 1, '+113': 1, '+102': 1, '+124': 1, '+129': 1, '+134': 1, '+135': 1, '+137': 1, '+139': 1, '+145': 1, '+154': 1, '+157': 1, '+180': 1, '+187': 1, '+188': 1, '+190': 1, '+191': 1, '+192': 1, '+193': 1, '+194': 1, '+195': 1, '+196': 1, '+197': 1, '+198': 1, '+199': 1, '+200': 1, '+201': 1, '+202': 1, '+203': 1, '+204': 1, '+205': 1, '+206': 1, '+207': 1, '+208': 1, '+211': 1, '+212': 1, '+213': 1, '+214': 1, '+215': 1, '+216': 1, '+222': 1, '+223': 1, '+225': 1, '+146': 1, '+126': 1, '+313': 1, '+324': 1, '+389': 1, '+424': 1, '+251': 1}
+syscall_counts={'openat': 2013, 'newfstatat': 3482, 'faccessat': 492, 'readlinkat': 2700}
+app_enter_raw={'openat': 2014, 'newfstatat': 3485, 'faccessat': 495, 'readlinkat': 2700}
+app_exit_raw={'openat': 2013, 'newfstatat': 3482, 'faccessat': 492, 'readlinkat': 2700}
+
+== success events (ret >= 0) ==
+2309.248687	70026	n.LimbusCompany	openat	+3	/dev/null
+2309.248722	70026	n.LimbusCompany	openat	+3	/dev/null
+2309.248727	70026	n.LimbusCompany	openat	+3	/dev/null
+2309.248734	70026	n.LimbusCompany	openat	+3	/vendor/overlay/DroidloomFrameworkDisplayOverlay.apk
+2309.248741	70026	n.LimbusCompany	openat	+3	/system/framework/framework-res.apk
+2309.248747	70026	n.LimbusCompany	openat	+3	/dev/urandom
+2309.248752	70026	n.LimbusCompany	openat	+3	/dev/null
+2309.248755	70026	n.LimbusCompany	openat	+3	/apex/com.android.wifi/javalib/framework-wifi.jar
+2309.248763	70026	n.LimbusCompany	openat	+3	/apex/com.android.webapp/javalib/framework-webapp.jar
+2309.248769	70026	n.LimbusCompany	openat	+3	/apex/com.android.virt/javalib/framework-virtualization.jar
+2309.248775	70026	n.LimbusCompany	openat	+3	/apex/com.android.uwb/javalib/framework-uwb.jar
+2309.248780	70026	n.LimbusCompany	openat	+3	/apex/com.android.uwb/javalib/framework-ranging.jar
+2309.248785	70026	n.LimbusCompany	openat	+3	/apex/com.android.uprobestats/javalib/framework-uprobestats.jar
+2309.248790	70026	n.LimbusCompany	openat	+3	/apex/com.android.tethering/javalib/framework-tethering.jar
+2309.248796	70026	n.LimbusCompany	openat	+3	/apex/com.android.tethering/javalib/framework-connectivity-t.ja...
+2309.248799	70026	n.LimbusCompany	openat	+3	/apex/com.android.tethering/javalib/framework-connectivity-b.ja...
+2309.248802	70026	n.LimbusCompany	openat	+3	/apex/com.android.tethering/javalib/framework-connectivity.jar
+2309.248805	70026	n.LimbusCompany	openat	+3	/apex/com.android.telephonycore/javalib/framework-telephony.jar
+2309.248810	70026	n.LimbusCompany	openat	+3	/apex/com.android.telephonycore/javalib/framework-telecom.jar
+2309.248814	70026	n.LimbusCompany	openat	+3	/apex/com.android.sdkext/javalib/framework-sdkextensions.jar
+2309.248820	70026	n.LimbusCompany	openat	+3	/apex/com.android.scheduling/javalib/framework-scheduling.jar
+2309.248826	70026	n.LimbusCompany	openat	+3	/apex/com.android.profiling/javalib/framework-profiling.jar
+2309.248831	70026	n.LimbusCompany	openat	+3	/apex/com.android.profiling/javalib/framework-anomaly-detector....
+2309.248834	70026	n.LimbusCompany	openat	+3	/apex/com.android.permission/javalib/framework-permission-s.jar
+2309.248840	70026	n.LimbusCompany	openat	+3	/apex/com.android.permission/javalib/framework-permission.jar
+2309.248844	70026	n.LimbusCompany	openat	+3	/apex/com.android.os.statsd/javalib/framework-statsd.jar
+2309.248849	70026	n.LimbusCompany	openat	+3	/apex/com.android.ondevicepersonalization/javalib/framework-ond...
+2309.248855	70026	n.LimbusCompany	openat	+3	/apex/com.android.npumanager/javalib/framework-npumanager.jar
+2309.248861	70026	n.LimbusCompany	openat	+3	/apex/com.android.nfcservices/javalib/framework-nfc.jar
+2309.248866	70026	n.LimbusCompany	openat	+3	/apex/com.android.mediaprovider/javalib/framework-photopicker.j...
+2309.248872	70026	n.LimbusCompany	openat	+3	/apex/com.android.mediaprovider/javalib/framework-pdf-v.jar
+2309.248875	70026	n.LimbusCompany	openat	+3	/apex/com.android.mediaprovider/javalib/framework-pdf.jar
+2309.248879	70026	n.LimbusCompany	openat	+3	/apex/com.android.mediaprovider/javalib/framework-mediaprovider...
+2309.248883	70026	n.LimbusCompany	openat	+3	/apex/com.android.media/javalib/updatable-media.jar
+2309.248889	70026	n.LimbusCompany	openat	+3	/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar
+2309.248895	70026	n.LimbusCompany	openat	+3	/apex/com.android.healthfitness/javalib/framework-healthfitness...
+2309.248900	70026	n.LimbusCompany	openat	+3	/apex/com.android.devicelock/javalib/framework-devicelock.jar
+2309.248905	70026	n.LimbusCompany	openat	+3	/apex/com.android.crashrecovery/javalib/framework-crashrecovery...
+2309.248910	70026	n.LimbusCompany	openat	+3	/apex/com.android.conscrypt/javalib/framework-conscrypt-nsc.jar
+2309.248915	70026	n.LimbusCompany	openat	+3	/apex/com.android.conscrypt/javalib/conscrypt.jar
+2309.248919	70026	n.LimbusCompany	openat	+3	/apex/com.android.configinfrastructure/javalib/framework-config...
+2309.248925	70026	n.LimbusCompany	openat	+3	/apex/com.android.bt/javalib/framework-bluetooth.jar
+2309.248930	70026	n.LimbusCompany	openat	+3	/apex/com.android.appsearch/javalib/framework-appsearch.jar
+2309.248935	70026	n.LimbusCompany	openat	+3	/apex/com.android.adservices/javalib/framework-sdksandbox.jar
+2309.248940	70026	n.LimbusCompany	openat	+3	/apex/com.android.adservices/javalib/framework-adservices.jar
+2309.248944	70026	n.LimbusCompany	openat	+3	/apex/com.android.i18n/javalib/core-icu4j.jar
+2309.248949	70026	n.LimbusCompany	openat	+3	/system/framework/framework-ondeviceintelligence-platform.jar
+2309.248953	70026	n.LimbusCompany	openat	+3	/system/framework/ims-common.jar
+2309.248957	70026	n.LimbusCompany	openat	+3	/system/framework/voip-common.jar
+2309.248961	70026	n.LimbusCompany	openat	+3	/system/framework/telephony-common.jar
+2309.248964	70026	n.LimbusCompany	openat	+3	/system/framework/ext.jar
+2309.248968	70026	n.LimbusCompany	openat	+3	/system/framework/framework-location.jar
+2309.248972	70026	n.LimbusCompany	openat	+3	/system/framework/framework-graphics.jar
+2309.248975	70026	n.LimbusCompany	openat	+3	/system/framework/framework.jar
+2309.248979	70026	n.LimbusCompany	openat	+3	/apex/com.android.art/javalib/apache-xml.jar
+2309.248984	70026	n.LimbusCompany	openat	+3	/apex/com.android.art/javalib/bouncycastle.jar
+2309.248989	70026	n.LimbusCompany	openat	+3	/apex/com.android.art/javalib/okhttp.jar
+2309.248992	70026	n.LimbusCompany	openat	+3	/apex/com.android.art/javalib/core-libart.jar
+2309.248996	70026	n.LimbusCompany	openat	+3	/apex/com.android.art/javalib/core-oj.jar
+2309.250237	70026	n.LimbusCompany	newfstatat	+0	/mnt/user/0
+2309.250450	70026	n.LimbusCompany	openat	+3	/mnt/expand
+2309.250489	70026	n.LimbusCompany	newfstatat	+0	/data/user_de/0
+2309.250515	70026	n.LimbusCompany	newfstatat	+0	/data_mirror/data_ce/null/0/com.ProjectMoon.LimbusCompany
+2309.250539	70026	n.LimbusCompany	openat	+3	/data/user
+2309.250545	70026	n.LimbusCompany	openat	+3	/data/user_de
+2309.250548	70026	n.LimbusCompany	openat	+3	/mnt/expand
+2309.250601	70026	n.LimbusCompany	faccessat	+0	/data_mirror/cur_profiles/0/com.ProjectMoon.LimbusCompany
+2309.250605	70026	n.LimbusCompany	faccessat	+0	/data_mirror/ref_profiles/com.ProjectMoon.LimbusCompany
+2309.250650	70026	n.LimbusCompany	newfstatat	+0	/sys/fs/cgroup
+2309.250776	70026	n.LimbusCompany	openat	+67	/sys/fs/cgroup/apps/uid_10105
+2309.250791	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/.
+2309.250816	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.events
+2309.250825	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/io.pressure
+2309.250833	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.procs
+2309.250842	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.max.descendants
+2309.250851	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.stat.local
+2309.250860	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cpu.stat
+2309.250869	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/memory.pressure
+2309.250878	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cpu.pressure
+2309.250886	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.type
+2309.250895	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.stat
+2309.250903	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cpu.stat.local
+2309.250912	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.threads
+2309.250923	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.kill
+2309.250931	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.freeze
+2309.250939	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/irq.pressure
+2309.250947	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.controllers
+2309.250960	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.subtree_control
+2309.250968	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.max.depth
+2309.250977	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/cgroup.pressure
+2309.251019	70026	n.LimbusCompany	openat	+67	/sys/fs/cgroup/apps/uid_10105/pid_2227
+2309.251034	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/.
+2309.251043	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.events
+2309.251051	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/io.pressure
+2309.251059	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.procs
+2309.251067	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.max.descendants
+2309.251077	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.stat.local
+2309.251086	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cpu.stat
+2309.251095	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/memory.pressure
+2309.251104	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cpu.pressure
+2309.251113	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.type
+2309.251122	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.stat
+2309.251131	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cpu.stat.local
+2309.251140	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.threads
+2309.251149	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.kill
+2309.251159	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.freeze
+2309.251167	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/irq.pressure
+2309.251176	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.controllers
+2309.251185	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.subtree_control
+2309.251193	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.max.depth
+2309.251202	70026	n.LimbusCompany	openat	+68	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.pressure
+2309.251209	70026	n.LimbusCompany	openat	+67	/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.procs
+2309.270715	70026	n.LimbusCompany	openat	+67	/dev/__properties__/u:object_r:device_config_memory_safety_nati...
+2309.270744	70026	n.LimbusCompany	openat	+67	/dev/__properties__/u:object_r:gwp_asan_prop:s0
+2309.272779	70026	n.LimbusCompany	openat	+69	/apex/com.android.tethering/lib64/libframework-connectivity-tir...
+2309.272786	70026	n.LimbusCompany	readlinkat	+75	/proc/self/fd/69
+2309.273116	70026	n.LimbusCompany	faccessat	+0	/dev/binder
+2309.273125	70026	n.LimbusCompany	openat	+69	/dev/binder
+2309.273154	70026	n.LimbusCompany	openat	+70	/proc/sys/kernel/random/boot_id
+2309.273432	70026	n.LimbusCompany	faccessat	+0	/apex/com.android.conscrypt/cacerts
+2309.273438	70026	n.LimbusCompany	openat	+70	/apex/com.android.conscrypt/cacerts
+2309.273776	70026	n.LimbusCompany	openat	+72	/dev/__properties__/u:object_r:servicemanager_prop:s0
+2309.273787	70026	n.LimbusCompany	faccessat	+0	/dev/binder
+2309.274853	70034	binder:2227_1	readlinkat	+24	/proc/self/fd/74
+2309.274864	70034	binder:2227_1	readlinkat	+24	/proc/self/fd/74
+2309.276192	70026	n.LimbusCompany	openat	+72	/proc/self/cmdline
+2309.276274	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.276279	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.276356	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.276357	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.276359	70026	n.LimbusCompany	newfstatat	+0	/data/dalvik-cache/arm64
+2309.276388	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.276412	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.276415	70026	n.LimbusCompany	readlinkat	+111	/proc/self/fd/72
+2309.276421	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.276448	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.276451	70026	n.LimbusCompany	readlinkat	+111	/proc/self/fd/72
+2309.279491	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.279495	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.279521	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.279621	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.279623	70026	n.LimbusCompany	readlinkat	+100	/proc/self/fd/72
+2309.279629	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.279636	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.279637	70026	n.LimbusCompany	readlinkat	+100	/proc/self/fd/72
+2309.279639	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.282778	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.282780	70026	n.LimbusCompany	readlinkat	+100	/proc/self/fd/72
+2309.282782	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.283785	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.283787	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.283789	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.283837	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.283838	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.283839	70026	n.LimbusCompany	newfstatat	+0	/data/dalvik-cache/arm64
+2309.283878	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284165	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284454	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284455	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284457	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284482	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.284483	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.284484	70026	n.LimbusCompany	newfstatat	+0	/data/dalvik-cache/arm64
+2309.284503	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284537	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284567	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.284575	70026	n.LimbusCompany	newfstatat	+0	/system/lib64
+2309.284585	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327751	70026	n.LimbusCompany	newfstatat	+0	/system/lib64
+2309.327868	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327875	70026	n.LimbusCompany	readlinkat	+101	/proc/self/fd/72
+2309.327884	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327887	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327897	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327900	70026	n.LimbusCompany	readlinkat	+100	/proc/self/fd/72
+2309.327903	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327911	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327914	70026	n.LimbusCompany	readlinkat	+120	/proc/self/fd/72
+2309.327917	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327928	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327930	70026	n.LimbusCompany	readlinkat	+118	/proc/self/fd/72
+2309.327934	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.327937	70026	n.LimbusCompany	openat	+72	/data
+2309.327940	70026	n.LimbusCompany	readlinkat	+5	/proc/self/fd/72
+2309.327942	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.327944	70026	n.LimbusCompany	newfstatat	+0	/data
+2309.327946	70026	n.LimbusCompany	openat	+72	/mnt/expand
+2309.327950	70026	n.LimbusCompany	readlinkat	+11	/proc/self/fd/72
+2309.327953	70026	n.LimbusCompany	newfstatat	+0	/mnt/expand
+2309.327955	70026	n.LimbusCompany	newfstatat	+0	/mnt/expand
+2309.327956	70026	n.LimbusCompany	openat	+72	/data/user/0/com.ProjectMoon.LimbusCompany
+2309.327967	70026	n.LimbusCompany	readlinkat	+40	/proc/self/fd/72
+2309.327970	70026	n.LimbusCompany	newfstatat	+0	/data/data/com.ProjectMoon.LimbusCompany
+2309.327972	70026	n.LimbusCompany	newfstatat	+0	/data/data/com.ProjectMoon.LimbusCompany
+2309.330228	70026	n.LimbusCompany	newfstatat	+0	/system
+2309.330232	70026	n.LimbusCompany	newfstatat	+0	/apex/com.android.art
+2309.333537	70026	n.LimbusCompany	newfstatat	+0	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.333612	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.333666	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+2309.334077	70026	n.LimbusCompany	openat	+72	/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusComp...
+
+== unique interesting paths (outside app data) ==
+	newfstatat=-2 ENOENT
+/.subackup	faccessat=-2 ENOENT
+//sys/devices/virtual/misc/vboxguest	faccessat=-2 ENOENT
+//sys/devices/virtual/misc/vboxuser	faccessat=-2 ENOENT
+//sys/module	openat=-2 ENOENT
+//sys/module/vboxsf	faccessat=-2 ENOENT
+//system/priv-app	openat=+80
+//system/priv-app/LDAppStore	faccessat=-2 ENOENT
+/apex/com.android.adservices/javalib/framework-adservices.jar	openat=+3
+/apex/com.android.adservices/javalib/framework-sdksandbox.jar	openat=+3
+/apex/com.android.adservices/priv-app/AdServicesApk@CP2A.260605...	openat=+101
+/apex/com.android.appsearch/javalib/framework-appsearch.jar	openat=+3
+/apex/com.android.art	newfstatat=+0
+/apex/com.android.art/bin/su	faccessat=-2 ENOENT
+/apex/com.android.art/javalib/apache-xml.jar	openat=+3
+/apex/com.android.art/javalib/bouncycastle.jar	openat=+3
+/apex/com.android.art/javalib/core-libart.jar	openat=+3
+/apex/com.android.art/javalib/core-oj.jar	openat=+3
+/apex/com.android.art/javalib/okhttp.jar	openat=+3
+/apex/com.android.art/lib64/libnativebridge.so	openat=+80
+/apex/com.android.bt/app/Bluetooth@CP2A.260605.016/Bluetooth.ap...	openat=+156
+/apex/com.android.bt/javalib/framework-bluetooth.jar	openat=+3
+/apex/com.android.cellbroadcast/priv-app/CellBroadcastApp@CP2A....	openat=+134
+/apex/com.android.configinfrastructure/javalib/framework-config...	openat=+3
+/apex/com.android.conscrypt/cacerts	faccessat=+0;openat=+70;openat=+77
+/apex/com.android.conscrypt/javalib/conscrypt.jar	openat=+3
+/apex/com.android.conscrypt/javalib/framework-conscrypt-nsc.jar	openat=+3
+/apex/com.android.crashrecovery/javalib/framework-crashrecovery...	openat=+3
+/apex/com.android.devicelock/javalib/framework-devicelock.jar	openat=+3
+/apex/com.android.devicelock/priv-app/DeviceLockController@CP2A...	openat=+155
+/apex/com.android.extservices/priv-app/ExtServices-sminus@CP2A....	openat=+130
+/apex/com.android.healthfitness/javalib/framework-healthfitness...	openat=+3
+/apex/com.android.healthfitness/priv-app/HealthConnectControlle...	openat=+102
+/apex/com.android.i18n/javalib/core-icu4j.jar	openat=+3
+/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar	openat=+3
+/apex/com.android.media.swcodec/lib64/android.hardware.common-V...	openat=+202
+/apex/com.android.media.swcodec/lib64/android.hardware.common.f...	openat=+203
+/apex/com.android.media.swcodec/lib64/android.hardware.graphics...	openat=+200;openat=+201;openat=+213;openat=+214;openat=+215;openat=+216;openat=+217;openat=+218;openat=+219;openat=+220;openat=+221;openat=+222;openat=+223
+/apex/com.android.media.swcodec/lib64/android.hardware.media.bu...	openat=+204;openat=+205
+/apex/com.android.media.swcodec/lib64/libaconfig_storage_read_a...	openat=+190
+/apex/com.android.media.swcodec/lib64/libbase.so	openat=+188
+/apex/com.android.media.swcodec/lib64/libc++.so	openat=+195
+/apex/com.android.media.swcodec/lib64/libcodec2.so	openat=+189
+/apex/com.android.media.swcodec/lib64/libcodec2_hal_common.so	openat=+197
+/apex/com.android.media.swcodec/lib64/libcodec2_soft_common.so	openat=+191
+/apex/com.android.media.swcodec/lib64/libcodec2_vndk.so	openat=+192
+/apex/com.android.media.swcodec/lib64/libcom.android.media.swco...	openat=+185
+/apex/com.android.media.swcodec/lib64/libcutils.so	openat=+194
+/apex/com.android.media.swcodec/lib64/libdmabufheap.so	openat=+206
+/apex/com.android.media.swcodec/lib64/libfmq.so	openat=+207
+/apex/com.android.media.swcodec/lib64/libgralloctypes.so	openat=+208
+/apex/com.android.media.swcodec/lib64/libhidlbase.so	openat=+209
+/apex/com.android.media.swcodec/lib64/libsfplugin_ccodec_utils....	openat=+199
+/apex/com.android.media.swcodec/lib64/libstagefright_aidl_buffe...	openat=+211
+/apex/com.android.media.swcodec/lib64/libstagefright_bufferpool...	openat=+210
+/apex/com.android.media.swcodec/lib64/libstagefright_foundation...	openat=+193
+/apex/com.android.media.swcodec/lib64/libui.so	openat=+212
+/apex/com.android.media.swcodec/lib64/libutils.so	openat=+198
+/apex/com.android.media.swcodec/lib64/server_configurable_flags...	openat=+196
+/apex/com.android.media/javalib/updatable-media.jar	openat=+3
+/apex/com.android.mediaprovider/javalib/framework-mediaprovider...	openat=+3
+/apex/com.android.mediaprovider/javalib/framework-pdf-v.jar	openat=+3
+/apex/com.android.mediaprovider/javalib/framework-pdf.jar	openat=+3
+/apex/com.android.mediaprovider/javalib/framework-photopicker.j...	openat=+3
+/apex/com.android.mediaprovider/priv-app/MediaProvider@CP2A.260...	openat=+145
+/apex/com.android.mediaprovider/priv-app/Photopicker@CP2A.26060...	openat=+129
+/apex/com.android.nfcservices/javalib/framework-nfc.jar	openat=+3
+/apex/com.android.nfcservices/priv-app/NfcNciApex@CP2A.260605.0...	openat=+122;openat=+174
+/apex/com.android.npumanager/javalib/framework-npumanager.jar	openat=+3
+/apex/com.android.ondevicepersonalization/javalib/framework-ond...	openat=+3
+/apex/com.android.os.statsd/javalib/framework-statsd.jar	openat=+3
+/apex/com.android.permission/javalib/framework-permission-s.jar	openat=+3
+/apex/com.android.permission/javalib/framework-permission.jar	openat=+3
+/apex/com.android.permission/priv-app/PermissionController@CP2A...	openat=+150
+/apex/com.android.profiling/javalib/framework-anomaly-detector....	openat=+3
+/apex/com.android.profiling/javalib/framework-profiling.jar	openat=+3
+/apex/com.android.runtime/bin/linker64	openat=+82
+/apex/com.android.runtime/bin/su	faccessat=-2 ENOENT
+/apex/com.android.scheduling/javalib/framework-scheduling.jar	openat=+3
+/apex/com.android.sdkext/javalib/framework-sdkextensions.jar	openat=+3
+/apex/com.android.telephonycore/javalib/framework-telecom.jar	openat=+3
+/apex/com.android.telephonycore/javalib/framework-telephony.jar	openat=+3
+/apex/com.android.tethering/javalib/framework-connectivity-b.ja...	openat=+3
+/apex/com.android.tethering/javalib/framework-connectivity-t.ja...	openat=+3
+/apex/com.android.tethering/javalib/framework-connectivity.jar	openat=+3
+/apex/com.android.tethering/javalib/framework-tethering.jar	openat=+3
+/apex/com.android.tethering/lib64/libframework-connectivity-tir...	openat=+69
+/apex/com.android.tzdata/etc/tz/tzdata	openat=+210;openat=+80
+/apex/com.android.uprobestats/javalib/framework-uprobestats.jar	openat=+3
+/apex/com.android.uwb/javalib/framework-ranging.jar	openat=+3
+/apex/com.android.uwb/javalib/framework-uwb.jar	openat=+3
+/apex/com.android.virt/bin/su	faccessat=-2 ENOENT
+/apex/com.android.virt/javalib/framework-virtualization.jar	openat=+3
+/apex/com.android.webapp/javalib/framework-webapp.jar	openat=+3
+/apex/com.android.webapp/priv-app/WebAppService@CP2A.260605.016...	openat=+174;openat=+80
+/apex/com.android.wifi/javalib/framework-wifi.jar	openat=+3
+/cache/.disable_magisk	faccessat=-13 EACCES
+/cache/magisk.log	faccessat=-13 EACCES
+/cache/su	faccessat=-13 EACCES
+/data	newfstatat=+0;openat=+69;openat=+72
+/data/.bluestacks.prop	faccessat=-2 ENOENT
+/data/.supersu	faccessat=-2 ENOENT
+/data/adb/.boot_count	faccessat=-13 EACCES
+/data/adb/magisk	faccessat=-13 EACCES
+/data/adb/magisk.db	faccessat=-13 EACCES
+/data/adb/magisk.img	faccessat=-13 EACCES
+/data/adb/magisk_simple	faccessat=-13 EACCES
+/data/dalvik-cache/arm64	newfstatat=+0
+/data/dalvik-cache/arm64/data@app@~~JXw5XxtQhLfWNpgBjVrOPA==@co...	newfstatat=-2 ENOENT
+/data/dalvik-cache/arm64/data@user@0@com.ProjectMoon.LimbusComp...	newfstatat=-2 ENOENT
+/data/data	newfstatat=+0
+/data/data/eu.chainfire.suhide	faccessat=-2 ENOENT
+/data/local/bin/su	faccessat=-2 ENOENT
+/data/local/debug/vulkan	openat=-2 ENOENT
+/data/local/su	faccessat=-2 ENOENT
+/data/local/xbin/su	faccessat=-2 ENOENT
+/data/misc/apexdata/com.android.art/dalvik-cache/arm64/data@app...	newfstatat=-2 ENOENT
+/data/misc/apexdata/com.android.art/dalvik-cache/arm64/data@use...	newfstatat=-2 ENOENT
+/data/misc/profiles/cur/0	newfstatat=-2 ENOENT
+/data/misc/profiles/cur/0/com.ProjectMoon.LimbusCompany	newfstatat=-2 ENOENT
+/data/misc/profiles/cur/0/com.bignox.appcenter	faccessat=-2 ENOENT
+/data/misc/profiles/cur/0/com.ldmnq.launcher3	faccessat=-2 ENOENT
+/data/misc/profiles/cur/0/com.microvirt.memuime	faccessat=-2 ENOENT
+/data/misc/profiles/cur/0/eu.chainfire.suhide	faccessat=-2 ENOENT
+/data/misc/profiles/ref/com.ProjectMoon.LimbusCompany	newfstatat=-2 ENOENT
+/data/misc/profiles/ref/com.bignox.appcenter	faccessat=-2 ENOENT
+/data/misc/profiles/ref/com.microvirt.memuime	faccessat=-2 ENOENT
+/data/misc/profiles/ref/eu.chainfire.suhide	faccessat=-2 ENOENT
+/data/resource-cache/android-droidloom_dynamic_0-lXbj.frro	openat=+77;openat=+78
+/data/resource-cache/data@resource-cache@android-droidloom_dyna...	openat=+76
+/data/resource-cache/product@overlay@cuttlefish_overlay_nfc.apk...	openat=+123
+/data/su	faccessat=-2 ENOENT
+/data_mirror/cur_profiles/0/com.ProjectMoon.LimbusCompany	faccessat=+0
+/data_mirror/data_ce/null/0/com.ProjectMoon.LimbusCompany	newfstatat=+0
+/data_mirror/ref_profiles/com.ProjectMoon.LimbusCompany	faccessat=+0
+/dev/	openat=+84
+/dev/.magisk.unblock	faccessat=-2 ENOENT
+/dev/.su.d	faccessat=-2 ENOENT
+/dev/__properties__/u:object_r:arm64_memtag_prop:s0	openat=+82
+/dev/__properties__/u:object_r:boot_status_prop:s0	openat=+82
+/dev/__properties__/u:object_r:bootloader_prop:s0	openat=+82
+/dev/__properties__/u:object_r:bq_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:build_attestation_prop:s0	openat=+82
+/dev/__properties__/u:object_r:build_bootimage_prop:s0	openat=+80;openat=+82
+/dev/__properties__/u:object_r:build_odm_prop:s0	openat=+82
+/dev/__properties__/u:object_r:build_prop:s0	openat=+82
+/dev/__properties__/u:object_r:build_vendor_prop:s0	openat=+82
+/dev/__properties__/u:object_r:camera_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:codec2_config_prop:s0	openat=+185
+/dev/__properties__/u:object_r:config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:dalvik_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:dalvik_dynamic_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:dalvik_runtime_prop:s0	openat=+82
+/dev/__properties__/u:object_r:debug_prop:s0	openat=+82
+/dev/__properties__/u:object_r:default_prop:s0	openat=+82
+/dev/__properties__/u:object_r:device_config_media_native_prop:...	openat=+185
+/dev/__properties__/u:object_r:device_config_memory_safety_nati...	openat=+67;openat=+82
+/dev/__properties__/u:object_r:device_config_runtime_native_boo...	openat=+82
+/dev/__properties__/u:object_r:device_config_runtime_native_pro...	openat=+82
+/dev/__properties__/u:object_r:exported_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:exported_default_prop:s0	openat=+82
+/dev/__properties__/u:object_r:fingerprint_prop:s0	openat=+82
+/dev/__properties__/u:object_r:framework_status_prop:s0	openat=+82
+/dev/__properties__/u:object_r:graphics_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:graphics_config_writable_prop:s0	openat=+82
+/dev/__properties__/u:object_r:gwp_asan_prop:s0	openat=+67;openat=+82
+/dev/__properties__/u:object_r:hdmi_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:heapprofd_prop:s0	openat=+82
+/dev/__properties__/u:object_r:hw_timeout_multiplier_prop:s0	openat=+82
+/dev/__properties__/u:object_r:init_service_status_private_prop...	openat=+80;openat=+82
+/dev/__properties__/u:object_r:libc_debug_prop:s0	openat=+82
+/dev/__properties__/u:object_r:locale_prop:s0	openat=+82
+/dev/__properties__/u:object_r:log_file_logger_prop:s0	openat=+82
+/dev/__properties__/u:object_r:log_prop:s0	openat=+82
+/dev/__properties__/u:object_r:log_tag_prop:s0	openat=+82
+/dev/__properties__/u:object_r:media_variant_prop:s0	openat=+82
+/dev/__properties__/u:object_r:module_sdkextensions_prop:s0	openat=+82
+/dev/__properties__/u:object_r:odsign_prop:s0	openat=+82
+/dev/__properties__/u:object_r:packagemanager_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:persist_debug_prop:s0	openat=+82
+/dev/__properties__/u:object_r:persist_wm_debug_prop:s0	openat=+82
+/dev/__properties__/u:object_r:qemu_sf_lcd_density_prop:s0	openat=+82
+/dev/__properties__/u:object_r:radio_prop:s0	openat=+82
+/dev/__properties__/u:object_r:service_sf_present_timestamp_pro...	openat=+152
+/dev/__properties__/u:object_r:servicemanager_prop:s0	openat=+72;openat=+82
+/dev/__properties__/u:object_r:soc_prop:s0	openat=+82
+/dev/__properties__/u:object_r:statsd_atoms_list_version_prop:s...	openat=+82
+/dev/__properties__/u:object_r:strongbox_prop:s0	openat=+82
+/dev/__properties__/u:object_r:surfaceflinger_prop:s0	openat=+82
+/dev/__properties__/u:object_r:system_prop:s0	openat=+82
+/dev/__properties__/u:object_r:telephony_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:timezone_prop:s0	openat=+80
+/dev/__properties__/u:object_r:use_memfd_prop:s0	openat=+187
+/dev/__properties__/u:object_r:userdebug_or_eng_prop:s0	openat=+82
+/dev/__properties__/u:object_r:vendor_default_prop:s0	openat=+93
+/dev/__properties__/u:object_r:vendor_socket_hook_prop:s0	openat=+82
+/dev/__properties__/u:object_r:vndk_prop:s0	openat=+82
+/dev/__properties__/u:object_r:vold_status_prop:s0	openat=+82
+/dev/__properties__/u:object_r:zygote_config_prop:s0	openat=+82
+/dev/__properties__/u:object_r:zygote_wrap_prop:s0	openat=+82
+/dev/binder	faccessat=+0;openat=+69
+/dev/dma_heap/system	openat=+189
+/dev/dri	openat=+149;openat=+93
+/dev/dri/renderD128	newfstatat=+0;openat=+149;openat=+152;openat=+93;openat=+94
+/dev/ion	newfstatat=-2 ENOENT
+/dev/kgsl-3d0	openat=-2 ENOENT
+/dev/null	openat=+3
+/dev/qemu_pipe	faccessat=-2 ENOENT
+/dev/random	openat=+118;openat=+148;openat=+70;openat=+78;openat=+81;openat=+84;openat=+96
+/dev/su	faccessat=-2 ENOENT
+/dev/urandom	openat=+128;openat=+143;openat=+148;openat=+177;openat=+178;openat=+179;openat=+180;openat=+185;openat=+3
+/dev/vphone_pipe	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/etc/localtime	newfstatat=-2 ENOENT
+/etc/passwd	openat=+143
+/fstab.andy	faccessat=-2 ENOENT
+/init.remixos.keymap.rc	faccessat=-2 ENOENT
+/init.remixos.rc	faccessat=-2 ENOENT
+/magisk/xposed/system/lib/libart-compiler.so	faccessat=-2 ENOENT
+/magisk/xposed/system/lib/libart-disassembler.so	faccessat=-2 ENOENT
+/magisk/xposed/system/lib/libart.so	faccessat=-2 ENOENT
+/magisk/xposed/system/lib/libsigchain.so	faccessat=-2 ENOENT
+/mnt/expand	newfstatat=+0;openat=+3;openat=+69;openat=+72
+/mnt/user/0	newfstatat=+0
+/mnt/windows/BstSharedFolder	faccessat=-2 ENOENT
+/odm/bin/su	faccessat=-2 ENOENT
+/odm/etc/passwd	openat=-2 ENOENT
+/odm/lib64/hw/gralloc.default.so	openat=-2 ENOENT
+/odm/lib64/hw/gralloc.droidloom.so	openat=-2 ENOENT
+/proc/2227/exe	readlinkat=+25
+/proc/2227/fd/186	newfstatat=+0;readlinkat=+100
+/proc/2227/maps	openat=+80;openat=+82;openat=+83
+/proc/2227/status	openat=+69;openat=+79;openat=+83
+/proc/2227/task	openat=+82
+/proc/2227/timerslack_ns	openat=-30 EROFS
+/proc/2228/status	openat=+83
+/proc/2229/status	openat=+83
+/proc/2230/status	openat=+83
+/proc/2231/status	openat=+83
+/proc/2232/status	openat=+83
+/proc/2233/status	openat=+83
+/proc/2234/status	openat=+83
+/proc/2235/status	openat=+83
+/proc/2236/status	openat=+83
+/proc/2237/status	openat=+83
+/proc/2239/status	openat=+83
+/proc/2241/status	openat=+83
+/proc/2243/status	openat=+83
+/proc/2244/status	openat=+83
+/proc/2246/status	openat=+83
+/proc/2247/status	openat=+83
+/proc/2249/status	openat=+83
+/proc/2251/status	openat=+83
+/proc/2252/status	openat=+83
+/proc/2253/status	openat=+83
+/proc/2307/task/2307/stat	openat=+69
+/proc/2307/timerslack_ns	openat=-30 EROFS
+/proc/cpuinfo	openat=+141;openat=+167
+/proc/irq/20/vboxguest	faccessat=-2 ENOENT
+/proc/meminfo	openat=+142
+/proc/modules	openat=+80
+/proc/self/cmdline	openat=+152;openat=+69;openat=+72;openat=+77;openat=+79;openat=+80;openat=+90;openat=+95
+/proc/self/environ	openat=-13 EACCES
+/proc/self/fd	openat=+116;openat=+174;openat=+176;openat=+181;openat=+217;openat=+254;openat=+262;openat=+294;openat=+3;openat=+69;openat=+79;openat=+80;openat=+84
+/proc/self/fd/.	newfstatat=+0
+/proc/self/fd/..	newfstatat=+0
+/proc/self/fd/0	newfstatat=+0;readlinkat=+9
+/proc/self/fd/1	newfstatat=+0;readlinkat=+9
+/proc/self/fd/10	newfstatat=+0;readlinkat=+31
+/proc/self/fd/100	newfstatat=+0;readlinkat=+53
+/proc/self/fd/101	newfstatat=+0;readlinkat=+85
+/proc/self/fd/102	newfstatat=+0;readlinkat=+108
+/proc/self/fd/103	newfstatat=+0;readlinkat=+15
+/proc/self/fd/104	newfstatat=+0;readlinkat=+15
+/proc/self/fd/105	newfstatat=+0;readlinkat=+15
+/proc/self/fd/106	newfstatat=+0;readlinkat=+15
+/proc/self/fd/107	newfstatat=+0;readlinkat=+15
+/proc/self/fd/108	newfstatat=+0;readlinkat=+22
+/proc/self/fd/109	newfstatat=+0;readlinkat=+20
+/proc/self/fd/11	newfstatat=+0;readlinkat=+40
+/proc/self/fd/110	newfstatat=+0;readlinkat=+15
+/proc/self/fd/111	newfstatat=+0;readlinkat=+15
+/proc/self/fd/112	newfstatat=+0;readlinkat=+22
+/proc/self/fd/113	newfstatat=+0;readlinkat=+20
+/proc/self/fd/114	newfstatat=+0;readlinkat=+20
+/proc/self/fd/115	newfstatat=+0;readlinkat=+22
+/proc/self/fd/116	newfstatat=+0;readlinkat=+13;readlinkat=+8
+/proc/self/fd/117	newfstatat=+0;readlinkat=+22
+/proc/self/fd/118	newfstatat=+0;readlinkat=+50
+/proc/self/fd/119	newfstatat=+0;readlinkat=+91
+/proc/self/fd/12	newfstatat=+0;readlinkat=+40
+/proc/self/fd/120	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/121	newfstatat=+0;readlinkat=+14
+/proc/self/fd/122	newfstatat=+0;readlinkat=+80
+/proc/self/fd/123	newfstatat=+0;readlinkat=+43
+/proc/self/fd/124	newfstatat=+0;readlinkat=+62
+/proc/self/fd/125	newfstatat=+0;readlinkat=+20
+/proc/self/fd/126	newfstatat=+0;readlinkat=+22
+/proc/self/fd/127	newfstatat=+0;readlinkat=+147
+/proc/self/fd/128	newfstatat=+0;readlinkat=+55
+/proc/self/fd/129	newfstatat=+0;readlinkat=+84
+/proc/self/fd/13	newfstatat=+0;readlinkat=+25
+/proc/self/fd/130	newfstatat=+0;readlinkat=+96
+/proc/self/fd/131	newfstatat=+0;readlinkat=+34
+/proc/self/fd/132	newfstatat=+0;readlinkat=+38
+/proc/self/fd/133	newfstatat=+0;readlinkat=+61
+/proc/self/fd/134	newfstatat=+0;readlinkat=+94
+/proc/self/fd/135	newfstatat=+0;readlinkat=+76
+/proc/self/fd/136	newfstatat=+0;readlinkat=+54
+/proc/self/fd/137	newfstatat=+0;readlinkat=+72
+/proc/self/fd/138	newfstatat=+0;readlinkat=+120
+/proc/self/fd/139	newfstatat=+0;readlinkat=+42
+/proc/self/fd/14	newfstatat=+0;readlinkat=+38
+/proc/self/fd/140	newfstatat=+0;readlinkat=+48
+/proc/self/fd/141	newfstatat=+0;readlinkat=+13
+/proc/self/fd/142	newfstatat=+0;readlinkat=+13
+/proc/self/fd/143	newfstatat=+0;readlinkat=+114;readlinkat=+120;readlinkat=+19;readlinkat=+8
+/proc/self/fd/144	newfstatat=+0;readlinkat=+104;readlinkat=+120
+/proc/self/fd/145	newfstatat=+0;readlinkat=+88
+/proc/self/fd/146	newfstatat=+0;readlinkat=+14
+/proc/self/fd/147	newfstatat=+0;readlinkat=+52
+/proc/self/fd/148	newfstatat=+0;readlinkat=+100;readlinkat=+8
+/proc/self/fd/149	newfstatat=+0;readlinkat=+14;readlinkat=+19;readlinkat=+29;readlinkat=+32;readlinkat=+35
+/proc/self/fd/15	newfstatat=+0;readlinkat=+33
+/proc/self/fd/150	newfstatat=+0;readlinkat=+99
+/proc/self/fd/151	newfstatat=+0;readlinkat=+118
+/proc/self/fd/152	newfstatat=+0;readlinkat=+19;readlinkat=+32;readlinkat=+8
+/proc/self/fd/153	newfstatat=+0;readlinkat=+100;readlinkat=+14;readlinkat=+19;readlinkat=+20
+/proc/self/fd/154	newfstatat=+0;readlinkat=+136
+/proc/self/fd/155	newfstatat=+0;readlinkat=+99
+/proc/self/fd/156	newfstatat=+0;readlinkat=+64
+/proc/self/fd/157	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/158	newfstatat=+0;readlinkat=+14
+/proc/self/fd/159	newfstatat=+0;readlinkat=+121;readlinkat=+20
+/proc/self/fd/16	newfstatat=+0;readlinkat=+32
+/proc/self/fd/160	newfstatat=+0;readlinkat=+8
+/proc/self/fd/161	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/162	newfstatat=+0;readlinkat=+118;readlinkat=+14;readlinkat=+22
+/proc/self/fd/163	newfstatat=+0;readlinkat=+8
+/proc/self/fd/164	newfstatat=+0;readlinkat=+14
+/proc/self/fd/165	newfstatat=+0;readlinkat=+8
+/proc/self/fd/166	newfstatat=+0;readlinkat=+14
+/proc/self/fd/167	newfstatat=+0;readlinkat=+20
+/proc/self/fd/168	newfstatat=+0;readlinkat=+22
+/proc/self/fd/169	newfstatat=+0;readlinkat=+15
+/proc/self/fd/17	newfstatat=+0;readlinkat=+61
+/proc/self/fd/170	newfstatat=+0;readlinkat=+15
+/proc/self/fd/171	newfstatat=+0;readlinkat=+13
+/proc/self/fd/172	newfstatat=+0;readlinkat=+13
+/proc/self/fd/173	newfstatat=+0;readlinkat=+100
+/proc/self/fd/174	newfstatat=+0;readlinkat=+100;readlinkat=+120;readlinkat=+13
+/proc/self/fd/175	newfstatat=+0;readlinkat=+100;readlinkat=+130;readlinkat=+20;readlinkat=+8
+/proc/self/fd/176	newfstatat=+0;readlinkat=+13;readlinkat=+15
+/proc/self/fd/177	newfstatat=+0;readlinkat=+12;readlinkat=+130
+/proc/self/fd/178	newfstatat=+0;readlinkat=+12
+/proc/self/fd/179	newfstatat=+0;readlinkat=+12
+/proc/self/fd/18	newfstatat=+0;readlinkat=+45
+/proc/self/fd/180	newfstatat=+0;readlinkat=+12
+/proc/self/fd/181	newfstatat=+0;readlinkat=+13;readlinkat=+130;readlinkat=+20
+/proc/self/fd/182	newfstatat=+0;readlinkat=+22
+/proc/self/fd/183	newfstatat=+0;readlinkat=+12
+/proc/self/fd/184	newfstatat=+0;readlinkat=+12
+/proc/self/fd/185	newfstatat=+0;readlinkat=+29;readlinkat=+80
+/proc/self/fd/186	newfstatat=+0;readlinkat=+100
+/proc/self/fd/187	newfstatat=+0;readlinkat=+33
+/proc/self/fd/188	newfstatat=+0;readlinkat=+29;readlinkat=+48
+/proc/self/fd/189	newfstatat=+0;readlinkat=+20;readlinkat=+50
+/proc/self/fd/19	newfstatat=+0;readlinkat=+61
+/proc/self/fd/190	newfstatat=+0;readlinkat=+29;readlinkat=+71
+/proc/self/fd/191	newfstatat=+0;readlinkat=+13;readlinkat=+62
+/proc/self/fd/192	newfstatat=+0;readlinkat=+13;readlinkat=+55
+/proc/self/fd/193	newfstatat=+0;readlinkat=+14;readlinkat=+66
+/proc/self/fd/194	newfstatat=+0;readlinkat=+29;readlinkat=+50
+/proc/self/fd/195	newfstatat=+0;readlinkat=+29;readlinkat=+47
+/proc/self/fd/196	newfstatat=+0;readlinkat=+14;readlinkat=+66
+/proc/self/fd/197	newfstatat=+0;readlinkat=+14;readlinkat=+61
+/proc/self/fd/198	newfstatat=+0;readlinkat=+14;readlinkat=+49
+/proc/self/fd/199	newfstatat=+0;readlinkat=+14;readlinkat=+65
+/proc/self/fd/2	newfstatat=+0;readlinkat=+9
+/proc/self/fd/20	newfstatat=+0;readlinkat=+61
+/proc/self/fd/200	newfstatat=+0;readlinkat=+14;readlinkat=+82
+/proc/self/fd/201	newfstatat=+0;readlinkat=+14;readlinkat=+77
+/proc/self/fd/202	newfstatat=+0;readlinkat=+14;readlinkat=+71
+/proc/self/fd/203	newfstatat=+0;readlinkat=+14;readlinkat=+75
+/proc/self/fd/204	newfstatat=+0;readlinkat=+29;readlinkat=+78
+/proc/self/fd/205	newfstatat=+0;readlinkat=+14;readlinkat=+82
+/proc/self/fd/206	newfstatat=+0;readlinkat=+14;readlinkat=+54
+/proc/self/fd/207	newfstatat=+0;readlinkat=+14;readlinkat=+47
+/proc/self/fd/208	newfstatat=+0;readlinkat=+29;readlinkat=+56
+/proc/self/fd/209	newfstatat=+0;readlinkat=+120;readlinkat=+52
+/proc/self/fd/21	newfstatat=+0;readlinkat=+59
+/proc/self/fd/210	newfstatat=+0;readlinkat=+20;readlinkat=+72
+/proc/self/fd/211	newfstatat=+0;readlinkat=+22;readlinkat=+72
+/proc/self/fd/212	newfstatat=+0;readlinkat=+13;readlinkat=+46
+/proc/self/fd/213	newfstatat=+0;readlinkat=+13;readlinkat=+77
+/proc/self/fd/214	newfstatat=+0;readlinkat=+15;readlinkat=+77
+/proc/self/fd/215	newfstatat=+0;readlinkat=+15;readlinkat=+77
+/proc/self/fd/216	newfstatat=+0;readlinkat=+14;readlinkat=+80
+/proc/self/fd/217	newfstatat=+0;readlinkat=+13;readlinkat=+20;readlinkat=+68;readlinkat=+75;readlinkat=+80
+/proc/self/fd/218	newfstatat=+0;readlinkat=+112;readlinkat=+68;readlinkat=+80
+/proc/self/fd/219	newfstatat=+0;readlinkat=+130;readlinkat=+14;readlinkat=+80
+/proc/self/fd/22	newfstatat=+0;readlinkat=+9
+/proc/self/fd/220	newfstatat=+0;readlinkat=+130;readlinkat=+74;readlinkat=+77;readlinkat=+8
+/proc/self/fd/221	newfstatat=+0;readlinkat=+74;readlinkat=+77;readlinkat=+8
+/proc/self/fd/222	newfstatat=+0;readlinkat=+77;readlinkat=+8
+/proc/self/fd/223	newfstatat=+0;readlinkat=+14;readlinkat=+83
+/proc/self/fd/224	newfstatat=+0;readlinkat=+20;readlinkat=+75
+/proc/self/fd/225	newfstatat=+0;readlinkat=+130;readlinkat=+8
+/proc/self/fd/226	newfstatat=+0;readlinkat=+14
+/proc/self/fd/227	newfstatat=+0;readlinkat=+8
+/proc/self/fd/228	newfstatat=+0;readlinkat=+14
+/proc/self/fd/229	newfstatat=+0;readlinkat=+8
+/proc/self/fd/23	newfstatat=+0;readlinkat=+9
+/proc/self/fd/230	newfstatat=+0;readlinkat=+14
+/proc/self/fd/231	newfstatat=+0;readlinkat=+130;readlinkat=+68;readlinkat=+75;readlinkat=+8
+/proc/self/fd/232	newfstatat=+0;readlinkat=+8
+/proc/self/fd/233	newfstatat=+0;readlinkat=+14
+/proc/self/fd/234	newfstatat=+0;readlinkat=+8
+/proc/self/fd/235	newfstatat=+0;readlinkat=+8
+/proc/self/fd/236	newfstatat=+0;readlinkat=+14
+/proc/self/fd/237	newfstatat=+0;readlinkat=+130;readlinkat=+68;readlinkat=+74;readlinkat=+75;readlinkat=+8
+/proc/self/fd/238	newfstatat=+0;readlinkat=+8
+/proc/self/fd/239	newfstatat=+0;readlinkat=+14
+/proc/self/fd/24	newfstatat=+0;readlinkat=+52
+/proc/self/fd/240	newfstatat=+0;readlinkat=+119;readlinkat=+126;readlinkat=+130;readlinkat=+146;readlinkat=+20;readlinkat=+8
+/proc/self/fd/241	newfstatat=+0;readlinkat=+8
+/proc/self/fd/242	newfstatat=+0;readlinkat=+8
+/proc/self/fd/243	newfstatat=+0;readlinkat=+8
+/proc/self/fd/244	newfstatat=+0;readlinkat=+8
+/proc/self/fd/245	newfstatat=+0;readlinkat=+14
+/proc/self/fd/246	newfstatat=+0;readlinkat=+8
+/proc/self/fd/247	newfstatat=+0;readlinkat=+8
+/proc/self/fd/248	newfstatat=+0;readlinkat=+14
+/proc/self/fd/249	newfstatat=+0;readlinkat=+8
+/proc/self/fd/25	newfstatat=+0;readlinkat=+81
+/proc/self/fd/250	newfstatat=+0;readlinkat=+20
+/proc/self/fd/251	newfstatat=+0;readlinkat=+20
+/proc/self/fd/252	newfstatat=+0;readlinkat=+20
+/proc/self/fd/253	newfstatat=+0;readlinkat=+20
+/proc/self/fd/254	newfstatat=+0;readlinkat=+13;readlinkat=+20
+/proc/self/fd/255	newfstatat=+0;readlinkat=+20
+/proc/self/fd/256	newfstatat=+0;readlinkat=+8
+/proc/self/fd/257	newfstatat=+0;readlinkat=+14
+/proc/self/fd/258	newfstatat=+0;readlinkat=+8
+/proc/self/fd/259	newfstatat=+0;readlinkat=+8
+/proc/self/fd/26	newfstatat=+0;readlinkat=+49
+/proc/self/fd/260	newfstatat=+0;readlinkat=+14
+/proc/self/fd/261	newfstatat=+0;readlinkat=+20
+/proc/self/fd/262	newfstatat=+0;readlinkat=+13;readlinkat=+20
+/proc/self/fd/263	newfstatat=+0;readlinkat=+20
+/proc/self/fd/264	newfstatat=+0;readlinkat=+20
+/proc/self/fd/265	newfstatat=+0;readlinkat=+20
+/proc/self/fd/266	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/267	newfstatat=+0;readlinkat=+8
+/proc/self/fd/268	newfstatat=+0;readlinkat=+8
+/proc/self/fd/269	newfstatat=+0;readlinkat=+14
+/proc/self/fd/27	newfstatat=+0;readlinkat=+63
+/proc/self/fd/270	newfstatat=+0;readlinkat=+8
+/proc/self/fd/271	newfstatat=+0;readlinkat=+8
+/proc/self/fd/272	newfstatat=+0;readlinkat=+14
+/proc/self/fd/273	newfstatat=+0;readlinkat=+8
+/proc/self/fd/274	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/275	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/276	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/277	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/278	newfstatat=+0;readlinkat=+14;readlinkat=+20
+/proc/self/fd/279	newfstatat=+0;readlinkat=+14
+/proc/self/fd/28	newfstatat=+0;readlinkat=+67
+/proc/self/fd/280	newfstatat=+0;readlinkat=+20
+/proc/self/fd/281	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/282	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/283	newfstatat=+0;readlinkat=+14;readlinkat=+20;readlinkat=+8
+/proc/self/fd/284	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/285	newfstatat=+0;readlinkat=+8
+/proc/self/fd/286	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/287	newfstatat=+0;readlinkat=+8
+/proc/self/fd/288	newfstatat=+0;readlinkat=+8
+/proc/self/fd/289	newfstatat=+0;readlinkat=+14
+/proc/self/fd/29	newfstatat=+0;readlinkat=+61
+/proc/self/fd/290	newfstatat=+0;readlinkat=+8
+/proc/self/fd/291	newfstatat=+0;readlinkat=+8
+/proc/self/fd/292	newfstatat=+0;readlinkat=+14
+/proc/self/fd/293	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/294	newfstatat=+0;readlinkat=+13;readlinkat=+20;readlinkat=+8
+/proc/self/fd/295	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/296	newfstatat=+0;readlinkat=+8
+/proc/self/fd/297	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/298	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/299	newfstatat=+0;readlinkat=+130;readlinkat=+20;readlinkat=+69
+/proc/self/fd/3	newfstatat=+0;readlinkat=+15
+/proc/self/fd/30	newfstatat=+0;readlinkat=+67
+/proc/self/fd/300	newfstatat=+0;readlinkat=+8
+/proc/self/fd/301	newfstatat=+0;readlinkat=+8
+/proc/self/fd/302	newfstatat=+0;readlinkat=+8
+/proc/self/fd/303	newfstatat=+0;readlinkat=+8
+/proc/self/fd/304	newfstatat=+0;readlinkat=+14
+/proc/self/fd/305	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/306	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/307	newfstatat=+0;readlinkat=+8
+/proc/self/fd/308	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/309	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/31	newfstatat=+0;readlinkat=+57
+/proc/self/fd/310	newfstatat=+0;readlinkat=+14
+/proc/self/fd/311	newfstatat=+0;readlinkat=+130;readlinkat=+8
+/proc/self/fd/312	newfstatat=+0;readlinkat=+8
+/proc/self/fd/313	newfstatat=+0;readlinkat=+14
+/proc/self/fd/314	newfstatat=+0;readlinkat=+8
+/proc/self/fd/315	newfstatat=+0;readlinkat=+8
+/proc/self/fd/316	newfstatat=+0;readlinkat=+14
+/proc/self/fd/317	newfstatat=+0;readlinkat=+8
+/proc/self/fd/318	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/319	newfstatat=+0;readlinkat=+14;readlinkat=+20
+/proc/self/fd/32	newfstatat=+0;readlinkat=+51
+/proc/self/fd/320	newfstatat=+0;readlinkat=+8
+/proc/self/fd/321	newfstatat=+0;readlinkat=+8
+/proc/self/fd/322	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/323	newfstatat=+0;readlinkat=+20
+/proc/self/fd/324	newfstatat=+0;readlinkat=+69;readlinkat=+8
+/proc/self/fd/325	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/326	newfstatat=+0;readlinkat=+8
+/proc/self/fd/327	newfstatat=+0;readlinkat=+8
+/proc/self/fd/328	newfstatat=+0;readlinkat=+14
+/proc/self/fd/329	newfstatat=+0;readlinkat=+8
+/proc/self/fd/33	newfstatat=+0;readlinkat=+67
+/proc/self/fd/330	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/331	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/332	newfstatat=+0;readlinkat=+8
+/proc/self/fd/333	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/334	newfstatat=+0;readlinkat=+15
+/proc/self/fd/335	newfstatat=+0;readlinkat=+14
+/proc/self/fd/336	newfstatat=+0;readlinkat=+8
+/proc/self/fd/337	newfstatat=+0;readlinkat=+8
+/proc/self/fd/338	newfstatat=+0;readlinkat=+8
+/proc/self/fd/339	newfstatat=+0;readlinkat=+14
+/proc/self/fd/34	newfstatat=+0;readlinkat=+57
+/proc/self/fd/340	newfstatat=+0;readlinkat=+14
+/proc/self/fd/341	newfstatat=+0;readlinkat=+8
+/proc/self/fd/342	newfstatat=+0;readlinkat=+8
+/proc/self/fd/343	newfstatat=+0;readlinkat=+14
+/proc/self/fd/344	newfstatat=+0;readlinkat=+8
+/proc/self/fd/345	newfstatat=+0;readlinkat=+8
+/proc/self/fd/346	newfstatat=+0;readlinkat=+14
+/proc/self/fd/347	newfstatat=+0;readlinkat=+14;readlinkat=+20;readlinkat=+8
+/proc/self/fd/348	newfstatat=+0;readlinkat=+8
+/proc/self/fd/349	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/35	newfstatat=+0;readlinkat=+59
+/proc/self/fd/350	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/351	newfstatat=+0;readlinkat=+8
+/proc/self/fd/352	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/353	newfstatat=+0;readlinkat=+8
+/proc/self/fd/354	newfstatat=+0;readlinkat=+8
+/proc/self/fd/355	newfstatat=+0;readlinkat=+14
+/proc/self/fd/356	newfstatat=+0;readlinkat=+8
+/proc/self/fd/357	newfstatat=+0;readlinkat=+8
+/proc/self/fd/358	newfstatat=+0;readlinkat=+14
+/proc/self/fd/359	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/36	newfstatat=+0;readlinkat=+65
+/proc/self/fd/360	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/361	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/362	newfstatat=+0;readlinkat=+8
+/proc/self/fd/363	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/364	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/365	newfstatat=+0;readlinkat=+8
+/proc/self/fd/366	newfstatat=+0;readlinkat=+8
+/proc/self/fd/367	newfstatat=+0;readlinkat=+14
+/proc/self/fd/368	newfstatat=+0;readlinkat=+8
+/proc/self/fd/369	newfstatat=+0;readlinkat=+8
+/proc/self/fd/37	newfstatat=+0;readlinkat=+55
+/proc/self/fd/370	newfstatat=+0;readlinkat=+14
+/proc/self/fd/371	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/372	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/373	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/374	newfstatat=+0;readlinkat=+8
+/proc/self/fd/375	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/376	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/377	newfstatat=+0;readlinkat=+8
+/proc/self/fd/378	newfstatat=+0;readlinkat=+8
+/proc/self/fd/379	newfstatat=+0;readlinkat=+14
+/proc/self/fd/38	newfstatat=+0;readlinkat=+61
+/proc/self/fd/380	newfstatat=+0;readlinkat=+8
+/proc/self/fd/381	newfstatat=+0;readlinkat=+8
+/proc/self/fd/382	newfstatat=+0;readlinkat=+14
+/proc/self/fd/383	newfstatat=+0;readlinkat=+8
+/proc/self/fd/384	newfstatat=+0;readlinkat=+8
+/proc/self/fd/385	newfstatat=+0;readlinkat=+14
+/proc/self/fd/386	newfstatat=+0;readlinkat=+8
+/proc/self/fd/387	newfstatat=+0;readlinkat=+8
+/proc/self/fd/388	newfstatat=+0;readlinkat=+14
+/proc/self/fd/389	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/39	newfstatat=+0;readlinkat=+87
+/proc/self/fd/390	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/391	newfstatat=+0;readlinkat=+8
+/proc/self/fd/392	newfstatat=+0;readlinkat=+8
+/proc/self/fd/393	newfstatat=+0;readlinkat=+8
+/proc/self/fd/394	newfstatat=+0;readlinkat=+14
+/proc/self/fd/395	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/396	newfstatat=+0;readlinkat=+8
+/proc/self/fd/397	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/398	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/399	newfstatat=+0;readlinkat=+8
+/proc/self/fd/4	newfstatat=+0;readlinkat=+9
+/proc/self/fd/40	newfstatat=+0;readlinkat=+56
+/proc/self/fd/400	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/401	newfstatat=+0;readlinkat=+14
+/proc/self/fd/402	newfstatat=+0;readlinkat=+8
+/proc/self/fd/403	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/404	newfstatat=+0;readlinkat=+8
+/proc/self/fd/405	newfstatat=+0;readlinkat=+14
+/proc/self/fd/406	newfstatat=+0;readlinkat=+33
+/proc/self/fd/407	newfstatat=+0;readlinkat=+33
+/proc/self/fd/408	newfstatat=+0;readlinkat=+33
+/proc/self/fd/409	newfstatat=+0;readlinkat=+14
+/proc/self/fd/41	newfstatat=+0;readlinkat=+61
+/proc/self/fd/410	newfstatat=+0;readlinkat=+8
+/proc/self/fd/411	newfstatat=+0;readlinkat=+8
+/proc/self/fd/412	newfstatat=+0;readlinkat=+14
+/proc/self/fd/413	newfstatat=+0;readlinkat=+8
+/proc/self/fd/414	newfstatat=+0;readlinkat=+8
+/proc/self/fd/415	newfstatat=+0;readlinkat=+14
+/proc/self/fd/416	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/417	newfstatat=+0;readlinkat=+8
+/proc/self/fd/418	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/419	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/42	newfstatat=+0;readlinkat=+63
+/proc/self/fd/420	newfstatat=+0;readlinkat=+8
+/proc/self/fd/421	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/422	newfstatat=+0;readlinkat=+20;readlinkat=+8
+/proc/self/fd/423	newfstatat=+0;readlinkat=+14;readlinkat=+20;readlinkat=+8
+/proc/self/fd/424	newfstatat=+0;readlinkat=+8
+/proc/self/fd/425	newfstatat=+0;readlinkat=+8
+/proc/self/fd/426	newfstatat=+0;readlinkat=+8
+/proc/self/fd/427	newfstatat=+0;readlinkat=+14
+/proc/self/fd/428	newfstatat=+0;readlinkat=+8
+/proc/self/fd/429	newfstatat=+0;readlinkat=+8
+/proc/self/fd/43	newfstatat=+0;readlinkat=+66
+/proc/self/fd/430	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/431	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/432	newfstatat=+0;readlinkat=+8
+/proc/self/fd/433	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/434	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/435	newfstatat=+0;readlinkat=+8
+/proc/self/fd/436	newfstatat=+0;readlinkat=+8
+/proc/self/fd/437	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/438	newfstatat=+0;readlinkat=+14;readlinkat=+8
+/proc/self/fd/439	newfstatat=+0;readlinkat=+14
+/proc/self/fd/44	newfstatat=+0;readlinkat=+59
+/proc/self/fd/440	newfstatat=+0;readlinkat=+14
+/proc/self/fd/441	newfstatat=+0;readlinkat=+14
+/proc/self/fd/442	newfstatat=+0;readlinkat=+14
+/proc/self/fd/443	newfstatat=+0;readlinkat=+14
+/proc/self/fd/444	newfstatat=+0;readlinkat=+14
+/proc/self/fd/445	newfstatat=+0;readlinkat=+14
+/proc/self/fd/446	newfstatat=+0;readlinkat=+14
+/proc/self/fd/447	newfstatat=+0;readlinkat=+14
+/proc/self/fd/448	newfstatat=+0;readlinkat=+14
+/proc/self/fd/449	newfstatat=+0;readlinkat=+8
+/proc/self/fd/45	newfstatat=+0;readlinkat=+61
+/proc/self/fd/450	newfstatat=+0;readlinkat=+14
+/proc/self/fd/451	newfstatat=+0;readlinkat=+14
+/proc/self/fd/46	newfstatat=+0;readlinkat=+60
+/proc/self/fd/47	newfstatat=+0;readlinkat=+61
+/proc/self/fd/48	newfstatat=+0;readlinkat=+63
+/proc/self/fd/49	newfstatat=+0;readlinkat=+62
+/proc/self/fd/5	newfstatat=+0;readlinkat=+41
+/proc/self/fd/50	newfstatat=+0;readlinkat=+64
+/proc/self/fd/51	newfstatat=+0;readlinkat=+64
+/proc/self/fd/52	newfstatat=+0;readlinkat=+59
+/proc/self/fd/53	newfstatat=+0;readlinkat=+63
+/proc/self/fd/54	newfstatat=+0;readlinkat=+51
+/proc/self/fd/55	newfstatat=+0;readlinkat=+47
+/proc/self/fd/56	newfstatat=+0;readlinkat=+59
+/proc/self/fd/57	newfstatat=+0;readlinkat=+53
+/proc/self/fd/58	newfstatat=+0;readlinkat=+49
+/proc/self/fd/59	newfstatat=+0;readlinkat=+9
+/proc/self/fd/6	newfstatat=+0;readlinkat=+45
+/proc/self/fd/60	newfstatat=+0;readlinkat=+12
+/proc/self/fd/61	newfstatat=+0;readlinkat=+35
+/proc/self/fd/62	newfstatat=+0;readlinkat=+52
+/proc/self/fd/63	newfstatat=+0;readlinkat=+9
+/proc/self/fd/64	newfstatat=+0;readlinkat=+9
+/proc/self/fd/65	newfstatat=+0;readlinkat=+9
+/proc/self/fd/66	newfstatat=+0;readlinkat=+9
+/proc/self/fd/67	newfstatat=+0;readlinkat=+13
+/proc/self/fd/68	newfstatat=+0;readlinkat=+13
+/proc/self/fd/69	newfstatat=+0;readlinkat=+100;readlinkat=+101;readlinkat=+11;readlinkat=+111;readlinkat=+118;readlinkat=+120;readlinkat=+122;readlinkat=+20;readlinkat=+5;readlinkat=+75
+/proc/self/fd/7	newfstatat=+0;readlinkat=+40
+/proc/self/fd/70	newfstatat=+0;readlinkat=+20
+/proc/self/fd/71	newfstatat=+0;readlinkat=+22
+/proc/self/fd/72	newfstatat=+0;readlinkat=+100;readlinkat=+101;readlinkat=+11;readlinkat=+111;readlinkat=+118;readlinkat=+120;readlinkat=+40;readlinkat=+5
+/proc/self/fd/73	newfstatat=+0;readlinkat=+120
+/proc/self/fd/74	newfstatat=+0;readlinkat=+24
+/proc/self/fd/75	newfstatat=+0;readlinkat=+118
+/proc/self/fd/76	newfstatat=+0;readlinkat=+84
+/proc/self/fd/77	newfstatat=+0;readlinkat=+122;readlinkat=+53
+/proc/self/fd/78	newfstatat=+0;readlinkat=+18
+/proc/self/fd/79	newfstatat=+0;readlinkat=+13;readlinkat=+15;readlinkat=+17;readlinkat=+20
+/proc/self/fd/8	newfstatat=+0;readlinkat=+46
+/proc/self/fd/80	newfstatat=+0;readlinkat=+114;readlinkat=+13;readlinkat=+22;readlinkat=+81
+/proc/self/fd/81	newfstatat=+0;readlinkat=+101
+/proc/self/fd/82	newfstatat=+0;readlinkat=+15
+/proc/self/fd/83	newfstatat=+0;readlinkat=+15
+/proc/self/fd/84	newfstatat=+0;readlinkat=+119;readlinkat=+13;readlinkat=+53
+/proc/self/fd/85	newfstatat=+0;readlinkat=+55
+/proc/self/fd/86	newfstatat=+0;readlinkat=+15
+/proc/self/fd/87	newfstatat=+0;readlinkat=+100
+/proc/self/fd/88	newfstatat=+0;readlinkat=+90
+/proc/self/fd/89	newfstatat=+0;readlinkat=+20
+/proc/self/fd/9	newfstatat=+0;readlinkat=+44
+/proc/self/fd/90	newfstatat=+0;readlinkat=+15
+/proc/self/fd/91	newfstatat=+0;readlinkat=+53
+/proc/self/fd/92	newfstatat=+0;readlinkat=+53
+/proc/self/fd/93	newfstatat=+0;readlinkat=+117;readlinkat=+20;readlinkat=+36
+/proc/self/fd/94	newfstatat=+0;readlinkat=+19;readlinkat=+34
+/proc/self/fd/95	newfstatat=+0;readlinkat=+22;readlinkat=+30
+/proc/self/fd/96	newfstatat=+0;readlinkat=+112;readlinkat=+113;readlinkat=+114;readlinkat=+35;readlinkat=+53
+/proc/self/fd/97	newfstatat=+0;readlinkat=+53
+/proc/self/fd/98	newfstatat=+0;readlinkat=+53
+/proc/self/fd/99	newfstatat=+0;readlinkat=+53
+/proc/self/maps	openat=+118;openat=+142;openat=+299;openat=+69;openat=+70;openat=+77;openat=+78;openat=+80;openat=+82
+/proc/self/mounts	openat=+69;openat=+80;openat=+84
+/proc/self/mountstats	openat=-13 EACCES
+/proc/self/stat	openat=+91
+/proc/self/task	openat=+116;openat=+174;openat=+176;openat=+181;openat=+219;openat=+254;openat=+262;openat=+294;openat=+79;openat=+80;openat=+84
+/proc/self/task/2227/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2228/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2229/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2230/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2231/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2232/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2233/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2234/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2235/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2236/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2237/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+80;openat=+82;openat=+85
+/proc/self/task/2239/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2241/status	openat=+82
+/proc/self/task/2243/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2244/status	openat=+82;openat=+85
+/proc/self/task/2246/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2247/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2249/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2251/status	openat=+121;openat=+82;openat=+85
+/proc/self/task/2252/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2253/status	openat=+82
+/proc/self/task/2255/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2256/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2257/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2260/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+82;openat=+85
+/proc/self/task/2261/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371;openat=+85
+/proc/self/task/2262/status	openat=+85
+/proc/self/task/2263/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2264/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2265/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2266/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2267/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2268/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2269/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2270/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2271/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2274/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2275/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2278/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2279/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2281/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2282/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2285/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2296/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2298/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2304/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2305/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2306/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2317/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2320/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2340/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2341/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2342/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2343/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2344/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2345/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2346/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2348/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2349/status	openat=+121;openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2354/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2355/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2356/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2357/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2358/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2359/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2360/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2361/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2362/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2363/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2364/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2365/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2366/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2367/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2368/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2369/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2370/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2371/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2372/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2373/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2374/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2375/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2376/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2377/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2378/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2379/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2380/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2381/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2382/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2383/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2384/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2385/status	openat=+175;openat=+177;openat=+182;openat=+220
+/proc/self/task/2386/status	openat=+175;openat=+177;openat=+182;openat=+220
+/proc/self/task/2387/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2388/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2389/status	openat=+175;openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2390/status	openat=+177;openat=+182;openat=+220;openat=+261;openat=+273;openat=+371
+/proc/self/task/2391/status	openat=+182;openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2392/status	openat=+182;openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2393/status	openat=+182;openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2394/status	openat=+182;openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2395/status	openat=+182;openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2396/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2399/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2400/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2401/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2404/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2405/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2407/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2408/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2413/status	openat=+217;openat=+261;openat=+273;openat=+371
+/proc/self/task/2414/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2415/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2416/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2417/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2418/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2419/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2420/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2421/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2422/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2423/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2424/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2425/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2426/status	openat=+261;openat=+273;openat=+371
+/proc/self/task/2427/status	openat=+261;openat=+273;openat=+371
+/proc/sys/kernel/random/boot_id	openat=+70
+/product/app/LatinIME/LatinIME.apk	openat=+131
+/product/app/PhotoTable/PhotoTable.apk	openat=+132
+/product/bin/su	faccessat=-2 ENOENT
+/product/etc/passwd	openat=+143
+/product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk	openat=+133
+/product/overlay/cuttlefish_overlay_nfc.apk	openat=+123
+/product/priv-app/StatementService/StatementService.apk	openat=+85
+/sbin/.magisk	faccessat=-2 ENOENT
+/sbin/magisk	faccessat=-2 ENOENT
+/sbin/magiskhide	faccessat=-2 ENOENT
+/sbin/magiskinit	faccessat=-2 ENOENT
+/sbin/magiskpolicy	faccessat=-2 ENOENT
+/sbin/su	faccessat=-2 ENOENT
+/sdcard/Redfinger	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/sdcard/RfLog/com.redfinger.launcher2	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/sdcard/RfLog/com.redfinger.monitor	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/selinux_version	openat=-2 ENOENT
+/share/vpgg_phone_gpu_data.xml	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/share/vpgg_phone_model_data.xml	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/storage/emulated/0	newfstatat=+0;openat=+143;openat=+153
+/storage/emulated/0/Android/data/com.ProjectMoon.LimbusCompany	faccessat=+0;newfstatat=+0
+/storage/emulated/0/Android/data/com.ProjectMoon.LimbusCompany/...	faccessat=+0;faccessat=-2 ENOENT;newfstatat=+0;openat=+143;openat=+153;openat=+174;openat=+175;openat=+424;openat=-2 ENOENT
+/storage/emulated/0/Android/data/com.android.ld.appstore/files	faccessat=-2 ENOENT
+/storage/emulated/0/Android/data/com.redfinger.appstore	faccessat=-2 ENOENT
+/storage/emulated/0/Android/obb/com.ProjectMoon.LimbusCompany	faccessat=+0
+/su	faccessat=-2 ENOENT
+/su/bin/daemonsu	faccessat=-2 ENOENT
+/su/bin/su	faccessat=-2 ENOENT
+/su/xbin/su	faccessat=-2 ENOENT
+/subin	faccessat=-2 ENOENT
+/subin/daemonsu	faccessat=-2 ENOENT
+/subin/su	faccessat=-2 ENOENT
+/sys/bus/pci/drivers/vboxguest	faccessat=-2 ENOENT
+/sys/bus/pci/drivers/vboxguest/bind	faccessat=-2 ENOENT
+/sys/bus/pci/drivers/vboxguest/uevent	faccessat=-2 ENOENT
+/sys/bus/pci/drivers/vboxguest/unbind	faccessat=-2 ENOENT
+/sys/bus/platform/drivers/vfb_redfinger	faccessat=-2 ENOENT
+/sys/class/redfinger_audio	faccessat=-2 ENOENT
+/sys/class/redfinger_camera	faccessat=-2 ENOENT
+/sys/class/redfinger_gps	faccessat=-2 ENOENT
+/sys/class/redfinger_sensor	faccessat=-2 ENOENT
+/sys/dev/char/226:128/device/drm	newfstatat=+0
+/sys/dev/char/226:128/device/subsystem	readlinkat=+17
+/sys/dev/char/226:128/device/uevent	openat=+152;openat=+94
+/sys/devices/platform/hd_power	faccessat=-2 ENOENT
+/sys/devices/platform/vfb_redfinger.0	faccessat=-2 ENOENT
+/sys/devices/system/cpu/cpu0/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu0/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/cpu1/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu1/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu1/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/cpu2/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu2/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu2/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/cpu3/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu3/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu3/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/cpu4/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu4/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu4/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/cpu5/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu5/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu5/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/cpu6/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu6/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu6/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/cpu7/cpu_capacity	openat=+142
+/sys/devices/system/cpu/cpu7/cpufreq/cpuinfo_max_freq	openat=+142;openat=+168;openat=+240
+/sys/devices/system/cpu/cpu7/topology/physical_package_id	openat=-2 ENOENT
+/sys/devices/system/cpu/online	openat=+148;openat=+159;openat=+175;openat=+177;openat=+179
+/sys/devices/system/cpu/possible	openat=+141;openat=+84;openat=+87;openat=+90
+/sys/devices/system/cpu/present	openat=+141
+/sys/devices/virtual/misc/bst_gps	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/bst_ime	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/bstpgaipc	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxguest	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxguest/dev	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxguest/power	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxguest/uevent	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxuser	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxuser/dev	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxuser/power	faccessat=-2 ENOENT
+/sys/devices/virtual/misc/vboxuser/uevent	faccessat=-2 ENOENT
+/sys/devices/virtual/redfinger_audio	faccessat=-2 ENOENT
+/sys/devices/virtual/redfinger_camera	faccessat=-2 ENOENT
+/sys/devices/virtual/redfinger_gps	faccessat=-2 ENOENT
+/sys/devices/virtual/redfinger_sensor	faccessat=-2 ENOENT
+/sys/fs/cgroup	newfstatat=+0
+/sys/fs/cgroup/apps/uid_10105	openat=+67
+/sys/fs/cgroup/apps/uid_10105/.	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.controllers	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.events	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.freeze	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.kill	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.max.depth	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.max.descendants	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.procs	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.stat	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.stat.local	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.subtree_control	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.threads	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cgroup.type	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cpu.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cpu.stat	openat=+68
+/sys/fs/cgroup/apps/uid_10105/cpu.stat.local	openat=+68
+/sys/fs/cgroup/apps/uid_10105/io.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/irq.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/memory.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227	openat=+67
+/sys/fs/cgroup/apps/uid_10105/pid_2227/.	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.controllers	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.events	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.freeze	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.kill	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.max.depth	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.max.descendants	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.procs	openat=+67;openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.stat	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.stat.local	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.subtree_control	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.threads	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cgroup.type	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cpu.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cpu.stat	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/cpu.stat.local	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/io.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/irq.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2227/memory.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307	openat=+67
+/sys/fs/cgroup/apps/uid_10105/pid_2307/.	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.controllers	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.events	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.freeze	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.kill	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.max.depth	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.max.descendants	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.procs	openat=+67;openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.stat	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.stat.local	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.subtree_control	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.threads	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cgroup.type	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cpu.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cpu.stat	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/cpu.stat.local	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/io.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/irq.pressure	openat=+68
+/sys/fs/cgroup/apps/uid_10105/pid_2307/memory.pressure	openat=+68
+/sys/fs/selinux/load	newfstatat=-2 ENOENT
+/sys/module/redfinger_audio	faccessat=-2 ENOENT
+/sys/module/vboxsf/coresize	faccessat=-2 ENOENT
+/sys/module/vboxsf/notes	faccessat=-2 ENOENT
+/sys/module/vboxsf/sections	faccessat=-2 ENOENT
+/sys/module/vboxsf/srcversion	faccessat=-2 ENOENT
+/sys/module/vboxsf/uevent	faccessat=-2 ENOENT
+/system	newfstatat=+0
+/system/addon.d/51-addonsu.sh	faccessat=-2 ENOENT
+/system/addon.d/99-magisk.sh	faccessat=-2 ENOENT
+/system/app/SuperUser.apk	faccessat=-2 ENOENT
+/system/app/Superuser.apk	faccessat=-2 ENOENT
+/system/app/com.mumu.launcher	faccessat=-2 ENOENT
+/system/app/com.mumu.store	faccessat=-2 ENOENT
+/system/bin	faccessat=+0
+/system/bin/	openat=-13 EACCES
+/system/bin/.ext/.su	faccessat=-2 ENOENT
+/system/bin/.ext/su	faccessat=-2 ENOENT
+/system/bin/andy-prop	faccessat=-2 ENOENT
+/system/bin/bstfolderd	faccessat=-2 ENOENT
+/system/bin/bstsyncfs	faccessat=-2 ENOENT
+/system/bin/failsafe/su	faccessat=-2 ENOENT
+/system/bin/il2cpp.usym	openat=-2 ENOENT
+/system/bin/nox-prop	faccessat=-2 ENOENT
+/system/bin/nox-vbox-sf	faccessat=-2 ENOENT
+/system/bin/su	faccessat=-2 ENOENT
+/system/etc/.installed_su_daemon	faccessat=-2 ENOENT
+/system/etc/hosts	openat=+116;openat=+148;openat=+175;openat=+177;openat=+210;openat=+217;openat=+250;openat=+389;openat=+80
+/system/etc/init.andy.sh	faccessat=-2 ENOENT
+/system/etc/init.d/99SuperSUDaemon	faccessat=-2 ENOENT
+/system/etc/init.leapdroid.sh	faccessat=-2 ENOENT
+/system/etc/init.tiantian.sh	faccessat=-2 ENOENT
+/system/etc/init.titan.sh	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/system/etc/mumu-configs	faccessat=-2 ENOENT
+/system/framework/ext.jar	openat=+3
+/system/framework/framework-graphics.jar	openat=+3
+/system/framework/framework-location.jar	openat=+3
+/system/framework/framework-ondeviceintelligence-platform.jar	openat=+3
+/system/framework/framework-res.apk	openat=+3
+/system/framework/framework.jar	openat=+3
+/system/framework/ims-common.jar	openat=+3
+/system/framework/telephony-common.jar	openat=+3
+/system/framework/voip-common.jar	openat=+3
+/system/lib/egl/libEGL_andy.so	faccessat=-2 ENOENT
+/system/lib/egl/libEGL_tiantianVM.so	faccessat=-2 ENOENT
+/system/lib/egl/libGLES_bst.so	faccessat=-2 ENOENT
+/system/lib/egl/libGLESv1_CM_tiantianVM.so	faccessat=-2 ENOENT
+/system/lib/egl/libGLESv2_tiantianVM.so	faccessat=-2 ENOENT
+/system/lib/libhoudini.so	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/system/lib/libldutils.so	faccessat=-2 ENOENT
+/system/lib/libriruloader.so	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/system/lib/libsubstrate.so	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/system/lib/libsupol.so	faccessat=-2 ENOENT
+/system/lib64	newfstatat=+0
+/system/lib64/libEGL_angle.so	openat=+149
+/system/lib64/libGLESv1_CM_angle.so	openat=+149
+/system/lib64/libGLESv2_angle.so	openat=+149;openat=+152
+/system/lib64/libcom.android.media.swcodec.apexcodecs.so	openat=-2 ENOENT
+/system/lib64/libhoudini.so	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/system/lib64/liblibswappywrapper.so	openat=-2 ENOENT
+/system/lib64/libriruloader.so	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/system/lib64/libsubstrate.so	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/system/lib64/libsupol.so	faccessat=-2 ENOENT
+/system/sd/xbin/su	faccessat=-2 ENOENT
+/system/usr/we-need-root/su	faccessat=-2 ENOENT
+/system/xbin/.tmpsu	faccessat=-2 ENOENT
+/system/xbin/daemonsu	faccessat=-2 ENOENT
+/system/xbin/su	faccessat=-2 ENOENT
+/system/xbin/sugote	faccessat=-2 ENOENT
+/system/xbin/sugote-mksh	faccessat=-2 ENOENT
+/system_ext/app/AccessibilityMenu/AccessibilityMenu.apk	openat=+128
+/system_ext/bin/su	faccessat=-2 ENOENT
+/system_ext/etc/passwd	openat=+143
+/system_ext/priv-app/AvatarPicker/AvatarPicker.apk	openat=+118
+/system_ext/priv-app/EmergencyInfo/EmergencyInfo.apk	openat=+147
+/system_ext/priv-app/Launcher3QuickStep/Launcher3QuickStep.apk	openat=+124
+/system_ext/priv-app/Settings/Settings.apk	openat=+139;openat=+174
+/system_ext/priv-app/StorageManager/StorageManager.apk	openat=+136
+/system_ext/priv-app/ThemePicker/ThemePicker.apk	openat=+140
+/ueventd.andy.rc	faccessat=-2 ENOENT
+/ueventd.titan.rc	faccessat=-2 ENOENT;newfstatat=-2 ENOENT
+/usr/share/zoneinfo/localtime	newfstatat=-2 ENOENT
+/vendor/bin/su	faccessat=-2 ENOENT
+/vendor/etc/passwd	openat=-2 ENOENT
+/vendor/lib64/egl/mapper.minigbm.so	openat=-2 ENOENT
+/vendor/lib64/egl/vulkan.freedreno.so	openat=-2 ENOENT
+/vendor/lib64/hw/gralloc.default.so	openat=-2 ENOENT
+/vendor/lib64/hw/gralloc.droidloom.so	openat=-2 ENOENT
+/vendor/lib64/hw/mapper.minigbm.so	openat=+94
+/vendor/lib64/hw/vulkan.freedreno.so	openat=+93
+/vendor/lib64/libdmabufheap.so	openat=+95
+/vendor/lib64/libminigbm_gralloc.so	openat=+96
+/vendor/lib64/mapper.minigbm.so	openat=-2 ENOENT
+/vendor/lib64/vulkan.freedreno.so	openat=-2 ENOENT
+/vendor/overlay/DroidloomFrameworkDisplayOverlay.apk	openat=+3
+/vendor/xbin/su	faccessat=-2 ENOENT
+app_check_resources_lib.jar	openat=-2 ENOENT
+app_resources_lib.jar	openat=-2 ENOENT
+assets/bin/Data/data.unity3d	newfstatat=-2 ENOENT
+google_api_resources_lib.jar	openat=-2 ENOENT

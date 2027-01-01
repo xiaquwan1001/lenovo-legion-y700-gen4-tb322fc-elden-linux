@@ -1,0 +1,21 @@
+t0_utc=2026-12-30T09:25:01Z
+--- pids after launch (last sample) ---
+u0_a263       6626  1513   18399796 370580 0                   0 S com.ProjectMoon.LimbusCompany
+u0_a263       6653  6626   17140048  64640 0                   0 S com.ProjectMoon.LimbusCompany
+--- main pid AppSealing? extract ---
+logcat_lines=3704
+appsealing_lines=16
+appsealing_init_lines=5
+appsealing_kill_lines=0
+appsealing_kill_20059=0
+appsealing_kill_20063=0
+limbus_died_lines=0
+avc_lines=27
+--- AppSealing init lines with pid ---
+06-11 05:15:16.127  6626  6626 D AppSealing: [JAVA] AppSealingLoader ...........................................
+06-11 05:15:16.135  6626  6626 I AppSealing: BUILD VERSION : 2.35.1.0
+06-11 05:15:16.137  6626  6626 I AppSealing: ASBA:0x7369201000
+06-11 05:15:16.145  6626  6626 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+06-11 05:15:16.880  6712  6712 I AppSealing: BUILD VERSION : 2.35.1.0
+06-11 05:15:16.880  6712  6712 I AppSealing: ASBA:0x72d6c02000
+06-11 05:15:16.891  6712  6712 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)

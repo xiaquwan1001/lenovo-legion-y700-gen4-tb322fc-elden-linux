@@ -1,0 +1,7 @@
+window_start=2026-12-30T09:22:59Z
+lock=DEVICE_LOCK_HELD=1 pid=41076
+serial=HA2EXB0E
+window_end=2026-12-30T09:26:04Z
+slot_switch_a_rc=0
+slot_switch_b_rc=1
+linux_boot_id_final=81d3291f-0258-457f-abc8-f9e2255c8a03

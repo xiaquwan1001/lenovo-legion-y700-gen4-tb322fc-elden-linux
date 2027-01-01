@@ -1,0 +1,17 @@
+## patch sha256 (in-repo copies == build-time copies)
+droidloom/local-patches/patches/droidloom-e1e2-20261228/0001-e1-expose-sys-module.patch
+b3b7b967e9d6270c989ba77840b1f6d81da5f19884557749c0fb0e46624460d6
+droidloom/local-patches/patches/droidloom-e1e2-20261228/0002-e2-clean-cell-environment.patch
+a3c6e3af7add760f4d2d209435f7903fa5390eec42b8ea21a79c8ab15e6b3691
+
+## base tree (pristine v0.1.0-74, /tmp/droidloom-74-pristine) git apply --check
+E1 pristine check rc=0
+E2 pristine check rc=0
+
+## 74+0002+0003 tree (/tmp/droidloom-74-build) git apply --check
+E1 on 74+0002/0003 check rc=0
+E2 on 74+0002/0003 check rc=0 (also covered by combined check below)
+E1+E2 combined check rc=0
+
+## development.rs sha (pristine v0.1.0-74, before patches)
+c54a9537fd69cb9ddd88ae28d9b3d21b3959c6d019170f128fd103a5d497fa50

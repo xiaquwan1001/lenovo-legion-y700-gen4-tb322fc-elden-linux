@@ -1,0 +1,10 @@
+=== tracefs readback 2026-12-30T07:16:53Z (read-only; E8-F window did not use tracefs) ===
+[lock] acquired（1 pid=3397717）
+trace_root=/sys/kernel/tracing
+buffer_size_kb=7
+tracing_on=1
+kprobe_events_bytes=0
+uprobe_events_bytes=0
+uprobe_event_dirs=0
+kprobe_event_dirs=0
+trace_bytes=515

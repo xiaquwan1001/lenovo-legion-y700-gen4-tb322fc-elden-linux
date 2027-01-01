@@ -1,0 +1,18 @@
+window_start=2026-12-30T12:36:09Z pid=926129
+tablet_tmp_pre_switch_count=23
+cell_capture_rc=0
+cell_base_path=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk
+cell_cfg_path=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk
+cell_lr_real=/system/lib64/libandroid_runtime.so
+cell_lr_link=
+copy_base_rc=0 copy_split_rc=0
+base_apk_match=yes
+split_config_match=yes
+cell_lr_copy_rc=0
+slot_switch_a_rc=1
+zuxos_serial=HA2EXB0E
+slot_switch_b_rc=1
+screen_teardown_rc=0
+tablet_tmp_new_residue_count=6
+tablet_tmp_final_count=21
+window_end=2026-12-30T12:43:08Z

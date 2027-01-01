@@ -1,0 +1,41 @@
+=== run 2026-12-28T03:11:26Z ===
+== cell ==
+Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+17
+37
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
+== package ==
+    codePath=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+    splits=[base, UnityDataAssetPack, config.arm64_v8a]
+== resolve activity ==
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+== baseline sealing dir ==
+总计 24
+drwx------   4 10105 10105  4096 12月28日 11:09 .
+drwxrwx--x 137  1000  1000 12288 12月28日 11:09 ..
+drwxrws--x   2 10105 20105  4096 12月28日 11:09 cache
+drwxrws--x   2 10105 20105  4096 12月28日 11:09 code_cache
+sealing_files_before=0
+component=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+== sealing_reports after ==
+总计 52
+drwx------  11 10105 10105  4096 12月28日 11:11 .
+drwxrwx--x 137  1000  1000 12288 12月28日 11:09 ..
+drwxrwx--x   4 10105 10105  4096 12月28日 11:11 app_payload_lib
+drwxrws--x   4 10105 20105  4096 12月28日 11:11 cache
+drwxrws--x   2 10105 20105  4096 12月28日 11:09 code_cache
+drwxrwx--x   2 10105 10105  4096 12月28日 11:11 databases
+drwxrwx--x   3 10105 10105  4096 12月28日 11:11 files
+drwx------   3 10105 10105  4096 12月28日 11:11 oat
+drwx------   3 10105 10105  4096 12月28日 11:11 .sealing_reports
+drwx------   3 10105 10105  4096 12月28日 11:11 .sealing_reports_info
+drwxrwx--x   2 10105 10105  4096 12月28日 11:11 shared_prefs
+sealing_files_after=1
+working 0 2026-12-28T11:11:28.0037429340
+== snapshot files ==
+working 0
+=== done 2026-12-28T03:11:42Z ===

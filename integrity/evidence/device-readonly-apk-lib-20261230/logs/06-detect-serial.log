@@ -1,0 +1,7 @@
+detect_utc=2026-12-30T12:41:59Z
+--- adb devices -l ---
+List of devices attached
+HA2EXB0E               device usb:1-7 product:TB322FC_PRC model:TB322FC device:TB322FC transport_id:139
+MDX5T20730009849       device usb:1-1 product:ELS-AN00 model:ELS_AN00 device:HWELS transport_id:130
+
+zuxos_serial=HA2EXB0E

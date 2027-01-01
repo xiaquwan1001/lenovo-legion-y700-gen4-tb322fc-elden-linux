@@ -1,0 +1,12 @@
+mode=pull
+started_utc=2026-12-30T11:30:18Z
+adb_bin=adb
+serial=HA2EXB0E
+package=com.ProjectMoon.LimbusCompany
+pid=
+package=com.ProjectMoon.LimbusCompany
+pm_path_rc=0
+pid_package=com.ProjectMoon.LimbusCompany
+pid_candidates=6512 6535
+pid_selected=6512
+finished_utc=2026-12-30T11:31:26Z

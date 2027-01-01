@@ -1,0 +1,12 @@
+window_start=2026-12-30T09:51:46Z
+lock=DEVICE_LOCK_HELD=1 pid=218946
+backup=/root/droidloom-backup-gates-20261230T095146Z
+expected_supervisor=c0d79c587f94f2337781d380a516b932613bb41751cbe3b373571a0e1e926c24
+expected_droidloomd=d3178ca39643445c489d44120e528fae5ada788b409e672e80cf33a45e2681f6
+expected_wayland=0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b
+expected_interposer=c4e9e1871e06d98630b4cfb2d8c4bd27a6b91a79a3fca658d2ffce2282d5a944
+BASE_BOOT=81d3291f-0258-457f-abc8-f9e2255c8a03
+BASE_CELL=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147
+BASE_MOUNTS=332
+BASE_DDL=94
+window_end=2026-12-30T09:52:26Z

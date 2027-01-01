@@ -1,0 +1,14 @@
+date_utc=2026-12-30T11:29:57Z
+boot_wait_iters=1 boot_completed=1
+slot_suffix=_a
+fingerprint=Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys
+build_id=BQ2A.250610.001-BP2A.250605.031.A3
+sdk=36
+model=TB322FC
+boot_id=6d5863a3-8c14-450b-a5ef-a58c70ec71dd
+uname=Linux localhost 6.6.118-android15-8-g350f378eb496-ab14943902-4k #1 SMP PREEMPT Thu Feb 26 02:40:50 UTC 2026 aarch64 Toybox
+getenforce=Enforcing
+selinux_enforce=1
+id_shell=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+uptime= 05:15:04 up 0 min,  0 users,  load average: 0.96, 0.20, 0.06
+su_test=/system/bin/sh: su: inaccessible or not found

@@ -1,0 +1,32 @@
+=== from attempt2/raw/logcat-dump.txt (derived) ===
+--- AppSealing ---
+06-11 05:15:11.218  2576  2621 I ZuiAutoRunManager: isTop:true isCallingSystemApp:false isTargetSystemApp:false status:0 isSpecialScene:false hostingRecord:{com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+06-11 05:15:11.283  6169  6169 I AppSealing: BUILD VERSION : 2.35.1.0
+06-11 05:15:11.283  6169  6169 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+06-11 05:15:11.284  6169  6169 I AppSealing: ASBA:0x71ee602000
+06-11 05:15:11.297  6169  6169 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+06-11 05:15:11.312  2576  2665 I ActivityManager: Start proc 6198:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0ai0 for  {com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+06-11 05:15:11.312  2576  3162 D DisplayModeDirector:  onProcessStarted targetProcess = com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService
+06-11 05:15:11.312  2576  2665 E ZuiHyperSchedulerManager: handleProcessStart Non Ux processName: com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService
+06-11 05:15:11.312  4152  4184 W PP/ProcessStateInterface:  uid: 0, pid: 6198, startUid: 0, targetProcess: com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService, hostingType: , hostingName: {com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+06-11 05:15:12.331  1696  1696 I vendor.qti.hardware.servicetrackeraidl-service: destroyService is called for service : com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService
+06-11 05:15:12.331  2576  6127 I ActivityManager: Killing 6198:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0a263i-9000 (adj 0): isolated not needed
+--- avc denied ---
+06-11 05:15:12.807  6921  6921 W iledesktop.core: type=1400 audit(0.0:181): avc:  denied  { read } for  name="u:object_r:vendor_audio_prop:s0" dev="tmpfs" ino=413 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:vendor_audio_prop:s0 tclass=file permissive=0 app=com.motorola.mobiledesktop.core
+06-11 05:15:12.807  6921  6921 W iledesktop.core: type=1400 audit(0.0:182): avc:  denied  { read } for  name="u:object_r:vendor_audio_prop:s0" dev="tmpfs" ino=413 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:vendor_audio_prop:s0 tclass=file permissive=0 app=com.motorola.mobiledesktop.core
+06-11 05:15:12.807  6921  6921 W iledesktop.core: type=1400 audit(0.0:183): avc:  denied  { read } for  name="u:object_r:vendor_audio_prop:s0" dev="tmpfs" ino=413 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:vendor_audio_prop:s0 tclass=file permissive=0 app=com.motorola.mobiledesktop.core
+06-11 05:15:12.807  6921  6921 W iledesktop.core: type=1400 audit(0.0:184): avc:  denied  { read } for  name="u:object_r:vendor_audio_prop:s0" dev="tmpfs" ino=413 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:vendor_audio_prop:s0 tclass=file permissive=0 app=com.motorola.mobiledesktop.core
+06-11 05:15:12.835  6939  6939 W nectionsecurity: type=1400 audit(0.0:185): avc:  denied  { read } for  name="u:object_r:default_prop:s0" dev="tmpfs" ino=171 scontext=u:r:vendor_cs_app:s0:c152,c256,c512,c768 tcontext=u:object_r:default_prop:s0 tclass=file permissive=0 app=com.qualcomm.qti.qms.service.connectionsecurity
+06-11 05:15:16.359  5828  5828 W Thread-4: type=1400 audit(0.0:189): avc:  denied  { read } for  name="cache" dev="dm-2" ino=17 scontext=u:r:untrusted_app:s0:c7,c257,c512,c768 tcontext=u:object_r:cache_file:s0 tclass=lnk_file permissive=0 app=com.ProjectMoon.LimbusCompany
+06-11 05:15:16.359  5828  5828 W Thread-4: type=1400 audit(0.0:190): avc:  denied  { read } for  name="cache" dev="dm-2" ino=17 scontext=u:r:untrusted_app:s0:c7,c257,c512,c768 tcontext=u:object_r:cache_file:s0 tclass=lnk_file permissive=0 app=com.ProjectMoon.LimbusCompany
+06-11 05:15:16.359  5828  5828 W Thread-4: type=1400 audit(0.0:191): avc:  denied  { read } for  name="cache" dev="dm-2" ino=17 scontext=u:r:untrusted_app:s0:c7,c257,c512,c768 tcontext=u:object_r:cache_file:s0 tclass=lnk_file permissive=0 app=com.ProjectMoon.LimbusCompany
+--- avc netlink/socket ---
+--- Kill Process / signal 14 / Limbus died ---
+--- libcovault load ---
+06-11 05:15:11.298  6169  6169 D nativeloader: Load /data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/lib/arm64/libcovault-appsec.so using class loader ns clns-9 (caller=/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/base.apk): ok
+--- proc lifecycle ---
+06-11 05:15:10.711  2576  2665 I ActivityManager: Start proc 5828:com.ProjectMoon.LimbusCompany/u0a263 for next-top-activity {com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}
+06-11 05:15:11.312  2576  2665 I ActivityManager: Start proc 6198:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0ai0 for  {com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+06-11 05:15:12.331  2576  6127 I ActivityManager: Killing 6198:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0a263i-9000 (adj 0): isolated not needed
+06-11 05:15:12.341  6169  6169 I Zygote  : Process 6198 exited due to signal 9 (Killed)
+06-11 05:15:17.350  1508  1508 I Zygote  : Process 6169 exited due to signal 9 (Killed)

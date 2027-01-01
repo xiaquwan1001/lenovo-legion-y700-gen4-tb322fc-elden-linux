@@ -1,0 +1,35 @@
+$ sh droidloom/scripts/droidloom-e1e2-static-check.sh
+PASS present baseline/droidloom-supervisor
+PASS aarch64 baseline/droidloom-supervisor
+PASS glibc<=2.41 baseline/droidloom-supervisor (max GLIBC_2.39)
+PASS present baseline/droidloomd
+PASS aarch64 baseline/droidloomd
+PASS glibc<=2.41 baseline/droidloomd (max GLIBC_2.39)
+PASS present e1/droidloom-supervisor
+PASS aarch64 e1/droidloom-supervisor
+PASS glibc<=2.41 e1/droidloom-supervisor (max GLIBC_2.39)
+PASS present e1/droidloomd
+PASS aarch64 e1/droidloomd
+PASS glibc<=2.41 e1/droidloomd (max GLIBC_2.39)
+PASS present e2/droidloom-supervisor
+PASS aarch64 e2/droidloom-supervisor
+PASS glibc<=2.41 e2/droidloom-supervisor (max GLIBC_2.39)
+PASS present e2/droidloomd
+PASS aarch64 e2/droidloomd
+PASS glibc<=2.41 e2/droidloomd (max GLIBC_2.39)
+PASS artifact SHA256SUMS
+PASS e1 symbol expose_module_sysfs
+PASS e1 string stat host module sysfs
+PASS e1 string synthetic module directory
+PASS e2 symbol configure_cell_init_environment
+PASS e2 has no CommandEnv::remove
+PASS e2 keeps DROIDLOOM_CELL and LD_PRELOAD
+PASS e2 unit test present in patch
+PASS patch E1 present
+PASS patch E2 present
+PASS patch E1 applies to pristine 74
+PASS patch E2 applies to pristine 74
+PASS patch E1+E2 apply together
+PASS in-service 74 supervisor sha unchanged
+RESULT PASS
+rc=0

@@ -1,0 +1,5 @@
+332 /proc/self/mounts
+94
+__dash
+/dev/loop0 /sys erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /sys tmpfs ro,nosuid,nodev,noexec,relatime,mode=755 0 0

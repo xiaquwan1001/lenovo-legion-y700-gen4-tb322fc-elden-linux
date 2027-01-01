@@ -1,0 +1,6 @@
+# cmd: adb -s HA2EXB0E shell "cat /sys/fs/selinux/load 2>&1 | head -c 200 | od -c | head"
+# rc: 0
+0000000   c   a   t   :       /   s   y   s   /   f   s   /   s   e   l
+0000020   i   n   u   x   /   l   o   a   d   :       P   e   r   m   i
+0000040   s   s   i   o   n       d   e   n   i   e   d  \n
+0000055

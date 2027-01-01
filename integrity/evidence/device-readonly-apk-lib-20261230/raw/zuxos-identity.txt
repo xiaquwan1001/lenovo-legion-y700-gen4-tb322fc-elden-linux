@@ -1,0 +1,8 @@
+serial=HA2EXB0E
+date_utc=2026-12-30T12:41:59Z
+slot_suffix=_a
+sdk=36
+fingerprint=Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys
+getenforce=Enforcing
+boot_id=f139d4f8-9a2c-4622-9e2e-0512f76e1947
+boot_completed=1 boot_ok=1

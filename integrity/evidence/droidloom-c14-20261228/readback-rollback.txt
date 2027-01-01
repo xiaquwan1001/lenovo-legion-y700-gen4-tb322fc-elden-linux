@@ -1,0 +1,22 @@
+=== readback rollback 2026-12-28T03:04:32Z ===
+cell.json sha now=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 before=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147 match=yes
+Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+ro.product.name=droidloom_elden
+ro.product.product.name=droidloom_elden
+ro.build.flavor=droidloom_elden-user
+ro.build.display.id=droidloom_elden-user 17 CP2A.260605.016 15885347 release-keys
+ro.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+ro.product.device=elden
+ro.build.product=elden
+--- cell /product/etc/build.prop lines ---
+7:ro.product.build.fingerprint=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+23:ro.build.display.id=droidloom_elden-user 17 CP2A.260605.016 15885347 release-keys
+42:ro.build.flavor=droidloom_elden-user
+49:ro.build.description=droidloom_elden-user 17 CP2A.260605.016 15885347 release-keys
+120:ro.product.name=droidloom_elden
+121:ro.product.product.name=droidloom_elden
+--- mount entries for /product/etc/build.prop ---
+925 751 0:30 /droidloom/cells/u1001/android-properties/14.prop /product/etc/build.prop ro,nosuid,nodev,noexec,relatime shared:730 - tmpfs tmpfs rw
+927 925 0:30 /droidloom/cells/u1001/adb/build.prop /product/etc/build.prop ro,nosuid,nodev,noexec,relatime shared:731 - tmpfs tmpfs rw
+929 927 0:30 /droidloom/cells/u1001/android-product.prop /product/etc/build.prop ro,nosuid,nodev,noexec,relatime shared:732 - tmpfs tmpfs rw

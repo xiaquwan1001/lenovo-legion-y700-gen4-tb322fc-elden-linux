@@ -1,0 +1,76 @@
+# Host-side loaded-policy verification for ZUXOS
+# Target: integrity/evidence/zuxos-readonly-20261230/pull/artifacts/odm__etc__selinux__precompiled_sepolicy
+# Date (UTC): 2026-12-30
+# Host tools: sepolicy-analyze/sesearch/seinfo/secilc/checkpolicy were MISSING at window time.
+#   Non-root fallback: `apt-get download setools python3-setools` + `dpkg-deb -x` into /tmp/zxpol-tools
+#   (no system install, no sudo), run via PYTHONPATH=/tmp/zxpol-tools/root/usr/lib/python3/dist-packages
+#   with host Python 3.14.4.  setools 4.6.0 loaded libsepol.so.2 present on host.  /tmp/zxpol-tools deleted after use.
+
+## 0) file face
+stat -c %s  artifacts/odm__etc__selinux__precompiled_sepolicy -> 1372733
+sha256sum    artifacts/odm__etc__selinux__precompiled_sepolicy -> 5027ac0684b1894378049a8d8e6aed2ed497990d79b2cde691631c770a293880
+head -c 512 | cat -v -> binary SELinux policy header ("SE Linux"), not error text
+
+## 1) policy statistics (seinfo -x)
+Policy Version:             30 (MLS enabled)
+Target Policy:              selinux
+Handle unknown classes:     deny
+  Classes:             107    Permissions:         313
+  Types:              3306    Attributes:          379
+  Users:                 1    Roles:                 4
+  Booleans:              0    Cond. Expr.:           0
+  Allow:             71963    Neverallow:            0
+  Auditallow:          254    Dontaudit:          2139
+  Type_trans:         1509    Type_change:           0
+  Type_member:           0    Range_trans:           0
+  Role allow:            0    Role_trans:            0
+  Constraints:           0    Validatetrans:         0
+  MLS Constrain:        89    MLS Val. Tran:         0
+  Permissives:           0    Polcap:                4
+  Defaults:              0    Typebounds:            0
+  Allowxperm:         1113    Neverallowxperm:       0
+  Auditallowxperm:       0    Dontauditxperm:        3
+
+## 2) untrusted_app membership in netdomain
+cmd: seinfo -a netdomain -x <POL> | grep -w untrusted_app
+out: 	untrusted_app
+rc=0  -> PASS (untrusted_app is a member of attribute netdomain)
+
+## 3) allow untrusted_app self netlink_route_socket
+cmd: sesearch -A -s untrusted_app -t untrusted_app -c netlink_route_socket <POL>
+out:
+allow untrusted_app untrusted_app:netlink_route_socket { append connect create getattr getopt lock nlmsg_read read setattr setopt shutdown write };
+rc=0
+
+cmd: sesearch -A -s untrusted_app -t untrusted_app -c netlink_route_socket -p create,write,nlmsg_read <POL>
+out:
+allow untrusted_app untrusted_app:netlink_route_socket { append connect create getattr getopt lock nlmsg_read read setattr setopt shutdown write };
+rc=0
+-> PASS: create, write, nlmsg_read all allowed; nlmsg_write NOT present (same as CIL source).
+
+## 4) dontaudit / hidden rules
+cmd: sesearch --dontaudit -s untrusted_app -c netlink_route_socket <POL>
+out: (0 lines) rc=0
+cmd: sesearch --dontaudit -s netdomain -c netlink_route_socket <POL> | wc -l
+out: 0
+ERRATA: prep report §2.2 wrote `sesearch -D` for dontaudit; in setools 4.6 `-D` is `--default`
+        (errors: "argument -D/--default: expected one argument").  Used `--dontaudit` instead.
+
+## 5) CIL source identical to h0 pull
+sha256 artifacts/system__etc__selinux__plat_sepolicy.cil
+  = 3eb752b1540f0371dd1b50a68814552e9f43fe1fce2e146216b7effe6957b960
+  = integrity/evidence/zuxos-cil-h0-20261230/raw/policy/system__etc__selinux__plat_sepolicy.cil (identical)
+
+## 6) sha256 sidecar file contents (65 B each)
+odm precompiled_sepolicy.plat_sepolicy_and_mapping.sha256       = 4ad0bdeeb8b7ca1216e5d652eefee1191a7a9abf3aec32652899f69a391b3fbb
+odm precompiled_sepolicy.product_sepolicy_and_mapping.sha256    = 4daf729c2506dbae84d923922fd8923382fc92458df2ff1e8b06d428a460d6c5
+odm precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256 = 486cdaa64a65b3b8997432f476679a1bd4408dec41e981147b45026fe88a717f
+system plat_sepolicy_and_mapping.sha256                         = 4ad0bdeeb8b7ca1216e5d652eefee1191a7a9abf3aec32652899f69a391b3fbb
+(= same hash for odm precompiled plat sidecar and system plat sidecar)
+
+## VERDICT
+PASS: on-disk precompiled binary policy (Policy Version 30) has untrusted_app in netdomain and
+allows untrusted_app self netlink_route_socket create/write/nlmsg_read, with no netlink_route_socket
+dontaudit for untrusted_app/netdomain. Consistent with CIL source face.
+LIMIT: /sys/fs/selinux/policy direct read remains root/SELinux gated; runtime identity of loaded
+policy is not directly read (unconfirmed); runtime netlink probe under app is still not measured.

@@ -1,0 +1,18 @@
+[slot] 在 Linux(ssh) → 软路径进 bootloader（#712）
+[soft-bl] Linux → bootloader：ssh root@192.168.7.1 'sync; systemctl reboot --reboot-argument=bootloader'（#712 路径；systemd 257 用 --reboot-argument）
+[soft-bl] ✅ fastboot 上线（42s）
+[slot] 目标槽 a: unbootable=? retry=?
+[slot] 切换前 current-slot=b → 目标 a
+Setting current slot to 'a'                        OKAY [  0.026s]
+Finished. Total time: 0.031s
+[slot] 切换后 current-slot=a
+[slot] 槽位属性：
+current-slot: a
+  slot_a: retry=7 unbootable=no successful=no
+  slot_b: retry=6 unbootable=no successful=yes
+[slot] reboot → 等待目标系统
+Rebooting                                          OKAY [  0.001s]
+Finished. Total time: 0.051s
+[wait] Android adb (HA2EXB0E) 上线 ok (~21s)
+[slot] Android adb 上线
+slot_switch_a_rc=0

@@ -1,0 +1,9 @@
+mode=status
+started_utc=2026-12-30T11:31:26Z
+adb_bin=adb
+serial=HA2EXB0E
+package=
+pid=6512
+pid=6512
+pid_source=--pid
+finished_utc=2026-12-30T11:31:26Z

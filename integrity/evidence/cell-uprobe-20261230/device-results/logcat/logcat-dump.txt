@@ -1,0 +1,691 @@
+--------- beginning of main
+12-30 11:25:01.112   227   227 I adbd    : adbd service requested 'shell,v2,raw:am start -n com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity'
+12-30 11:25:01.121  3120  3120 E cutils-trace: Error opening trace file: No such file or directory (2)
+--------- beginning of system
+12-30 11:25:01.122   397   977 W ActivityTaskManager: callingPackage for (uid=2000, pid=3120) has no WPC
+12-30 11:25:01.123   397   977 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@b55b35db does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 11:25:01.128   397   977 D CorePackageUpdate: onRecentTaskRemoved Removing task: 14
+12-30 11:25:01.128   397   977 D CorePackageUpdate: Couldn't find a persistent state for task= 14
+12-30 11:25:01.128   397   977 V WindowManager: Transition requested [FALLBACK] (#6): com.android.server.wm.Transition$Token@3668b6a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4361777 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(568, 184) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(568, 184 - 2472, 1720) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(568, 184 - 2472, 1720) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 6 }
+12-30 11:25:01.128   397   977 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300} activity=ActivityRecord{175134558 u0 com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=5 suggested-display-area=DefaultTaskDisplayArea@230655431 inherit-from-task=freeform bounds-from-layout=Rect(752, 0 - 2288, 1904) display-area=DefaultTaskDisplayArea@230655431 activity-requested-landscape freeform-orientation-mismatch=Rect(568, 184 - 2472, 1720)
+12-30 11:25:01.128   397   977 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity} with LAUNCH_SINGLE_TASK from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+12-30 11:25:01.129   397   418 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@b55b35db does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 11:25:01.129   397   418 V WindowManager: Starting transition [FALLBACK] (#6): com.android.server.wm.Transition$Token@3668b6a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4361777 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(568, 184) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(568, 184 - 2472, 1720) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(568, 184 - 2472, 1720) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 6 }
+12-30 11:25:01.133   397   629 V WindowManager: Queueing transition: TransitionRecord{fd9f436 id=-1 type=CHANGE flags=0x0 parallelCollectType=NONE recentsDisplayId=-1}
+12-30 11:25:01.135   240   240 D Zygote  : Forked child process 3123
+12-30 11:25:01.135   397   426 I ActivityManager: Start proc 3123:com.ProjectMoon.LimbusCompany/u0a105 for top-activity {com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}
+12-30 11:25:01.137  3123  3123 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10105/pid_3123
+12-30 11:25:01.150  3123  3123 I Zygote  : seccomp disabled by setenforce 0
+12-30 11:25:01.150  3123  3123 E libprocessgroup: set_timerslack_ns write failed: Read-only file system
+12-30 11:25:01.150  3123  3123 I Zygote  : Process 3123 created for com.ProjectMoon.LimbusCompany
+12-30 11:25:01.150  3123  3123 I n.LimbusCompany: Using generational CollectorTypeCC GC.
+12-30 11:25:01.152  3123  3123 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 11:25:01.154   397   416 V GameManagerService: setDefaultFrameRateOverride : 10105 , 0.0
+12-30 11:25:01.155  3123  3123 W n.LimbusCompany: Failed to find entry 'classes.dex': Entry not found
+12-30 11:25:01.156  3123  3123 W n.LimbusCompany: Failed to find entry 'classes.dex': Entry not found
+12-30 11:25:01.156  3123  3123 D nativeloader: Configuring clns-9 for other apk /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk!/lib/arm64-v8a:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk!/lib/arm64-v8a:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.ProjectMoon.LimbusCompany
+12-30 11:25:01.157  3123  3123 V GraphicsEnvironment: Currently set values for:
+12-30 11:25:01.157  3123  3123 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-30 11:25:01.157  3123  3123 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-30 11:25:01.157  3123  3123 V GraphicsEnvironment: com.ProjectMoon.LimbusCompany is not listed in per-application setting
+12-30 11:25:01.157  3123  3123 V GraphicsEnvironment: No ANGLE packages installed.
+12-30 11:25:01.157  3123  3123 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-30 11:25:01.158  3123  3123 D AppSealing: [JAVA] AppSealingLoader ...........................................
+12-30 11:25:01.159  3123  3123 I AppSealing: BUILD VERSION : 2.35.1.0
+12-30 11:25:01.159  3123  3123 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-30 11:25:01.159  3123  3123 I AppSealing: ASBA:0xff766b600000
+12-30 11:25:01.162  3123  3123 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-30 11:25:01.163  3123  3123 D nativeloader: Load /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so using class loader ns clns-9 (caller=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk): ok
+12-30 11:25:01.164   397  2428 W PackageConfigPersister: App-specific configuration not found for packageName: com.ProjectMoon.LimbusCompany and userId: 0
+12-30 11:25:01.198  3123  3137 I         :  
+12-30 11:25:01.202  3123  3123 W n.LimbusCompany: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-30 11:25:01.279  3123  3147 E AppSealing: !!!!!!!!!!! Kill Process ..........................[20059]
+12-30 11:25:01.569  3123  3123 W n.LimbusCompany: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-30 11:25:01.570  3123  3123 W n.LimbusCompany: Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+12-30 11:25:01.588  3123  3123 D SessionsDependencies: Dependency to CRASHLYTICS added.
+12-30 11:25:01.588  3123  3123 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-30 11:25:01.589  3123  3123 D nativeloader: Load /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcrashlytics.so using class loader ns clns-9 (caller=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk): ok
+12-30 11:25:01.592  3123  3123 I FirebaseCrashlytics: Initializing Firebase Crashlytics 19.4.2 for com.ProjectMoon.LimbusCompany
+12-30 11:25:01.592  3123  3164 W GooglePlayServicesUtil: com.ProjectMoon.LimbusCompany requires the Google Play Store, but it is missing.
+12-30 11:25:01.592  3123  3164 E DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+12-30 11:25:01.592  3123  3164 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:141 and remote module com.google.android.gms.measurement.dynamite:0
+12-30 11:25:01.592  3123  3164 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+12-30 11:25:01.592  3123  3164 E DynamiteModule: Invalid GmsCore APK, remote loading disabled.
+12-30 11:25:01.595  3123  3123 D SessionsDependencies: Subscriber CRASHLYTICS registered.
+12-30 11:25:01.595  3123  3166 D DesktopExperienceFlags: Toggle override initialized to: false
+12-30 11:25:01.596  3123  3166 I FA      : App measurement initialized, version: 119002
+12-30 11:25:01.596  3123  3166 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-30 11:25:01.596  3123  3166 I FA      : To enable faster debug mode event logging run:
+12-30 11:25:01.596  3123  3166 I FA      :   adb shell setprop debug.firebase.analytics.app com.ProjectMoon.LimbusCompany
+12-30 11:25:01.596  3123  3166 D MeasurementManager: AdServicesInfo.version=22
+12-30 11:25:01.598   397  2428 D FileUtils: Rounded bytes from 14775447552 to 16000000000
+12-30 11:25:01.599  3123  3169 I FirebaseCrashlytics: Saved version control info
+12-30 11:25:01.602  2280  2280 E adservices: Measurement API is disabled
+12-30 11:25:01.602  2280  2280 E adservices: Measurement API is disabled
+12-30 11:25:01.602  3123  3177 E adservices: Failed to bind to measurement service: com.android.adservices.shared.common.exception.ServiceUnavailableException: Service is not available.
+12-30 11:25:01.603  3123  3123 D FirebaseSessions: Initializing Firebase Sessions SDK.
+12-30 11:25:01.603  3123  3123 I FirebaseInitProvider: FirebaseApp initialization successful
+12-30 11:25:01.605   397   977 D CorePackageUpdate: Couldn't find a persistent state for task= 15
+12-30 11:25:01.606  3123  3166 W GooglePlayServicesUtil: com.ProjectMoon.LimbusCompany requires the Google Play Store, but it is missing.
+12-30 11:25:01.606  3123  3166 W FA      : Service invalid
+12-30 11:25:01.608  3123  3123 D nativeloader: Load /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libvkquality.so using class loader ns clns-9 (caller=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk!classes2.dex): ok
+12-30 11:25:01.608  3123  3123 D VKQUALITY: Startup mitigation: Device not found in mitigation list, unaffected
+12-30 11:25:01.608  3123  3166 I FA      : Tag Manager is not found and thus will not be used
+12-30 11:25:01.608  3123  3166 W GooglePlayServicesUtil: Google Play services is missing.
+12-30 11:25:01.609  3123  3123 D vulkan  : searching for layers in '/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64'
+12-30 11:25:01.609  3123  3123 D vulkan  : searching for layers in '/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk!/lib/arm64-v8a'
+12-30 11:25:01.609  3123  3123 D vulkan  : searching for layers in '/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk!/lib/arm64-v8a'
+12-30 11:25:01.609  3123  3123 D vulkan  : searching for layers in '/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk!/lib/arm64-v8a'
+12-30 11:25:01.611  3123  3123 I MESA    : Using IMapper 5 API
+12-30 11:25:01.612  3123  3123 I VKQUALITY: RECOMMENDATION_GLES_BECAUSE_NO_DEVICE_MATCH
+12-30 11:25:01.612  3123  3123 I VKQUALITY: Passing -force-gles
+12-30 11:25:01.614  3123  3123 D CompatChangeReporter: Compat change id reported: 377864165; UID 10105; state: ENABLED
+12-30 11:25:01.615  3123  3123 D nativeloader: Load /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/ETH1RLX27WZRFO3BC95C8PJX4ZNDFYBA.dex): ok
+12-30 11:25:01.621  3123  3123 I IL2CPP  : JNI_OnLoad
+12-30 11:25:01.621  3123  3123 V Unity   : Context Type: ActivityOrService
+12-30 11:25:01.622   397   977 I PackageManager: getInstalledPackages: callingUid=10105 flags=128 updatedFlags=786560 userId=0
+12-30 11:25:01.622   397  2428 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@449c7424 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-30 11:25:01.623   240   240 W Zygote  : forkRepeatedly terminated due to non-simple command
+12-30 11:25:01.623   240   240 D Zygote  : mbuffer starts with 17, nice name is com.ProjectMoon.LimbusCompany_zygote, mEnd = 467, mNext = 227, mLinesLeft = 7, mFd = 4
+12-30 11:25:01.623   240   240 W Zygote  : Resorting to Java fork code; multipleOK = true
+12-30 11:25:01.624  3123  3123 D InsetsController: Setting requestedVisibleTypes to 500 (was 503)
+12-30 11:25:01.624  3123  3123 D InsetsController: Setting requestedVisibleTypes to 496 (was 500)
+12-30 11:25:01.625   397   977 W InputChannel-JNI: Channel already disposed.
+12-30 11:25:01.626  3123  3123 V FA      : AppMeasurementService is starting up.
+12-30 11:25:01.627   397   411 W PackageInfo: Large parcel: size=82484 pkg=com.android.healthconnect.controller uid=10100 perm=78928(344) reqPerm=836(16) prevAllowSquashing=false
+12-30 11:25:01.627  3123  3166 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-30 11:25:01.628   397   977 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-30 11:25:01.628   240   240 D Zygote  : Forked child process 3198
+12-30 11:25:01.628   397   426 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-30 11:25:01.629  3123  3123 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@35046db
+12-30 11:25:01.629  3123  3123 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): com.unity3d.player.a.e@6fee451
+12-30 11:25:01.629  3123  3123 D VRI[LimbusCompanyActivity]: WindowInsets changed: 1904x1536 
+12-30 11:25:01.629  3198  3198 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10105/pid_3198
+12-30 11:25:01.629   397   411 D CoreBackPreview: Window{c76d23e u0 com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3ff9831, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-30 11:25:01.629   397   977 D CoreBackPreview: Window{c76d23e u0 com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b18eb16, mPriority=1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-30 11:25:01.629   397   977 D WindowManager: setClientSurface Surface(name=VRI-com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity#67)/@0xa40fc97 for c76d23e com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity
+12-30 11:25:01.630  3123  3123 I Surface : Creating surface for consumer unnamed-3123-0 with slotExpansion=1 for 64 slots
+12-30 11:25:01.630  3123  3123 I Surface : Creating surface for consumer VRI[LimbusCompanyActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-30 11:25:01.631   397   406 I system_server: Compiler allocated 4169KB to compile com.android.server.am.ActiveServices$ServiceLookupResult com.android.server.am.ActiveServices.retrieveServiceLocked(android.content.Intent, java.lang.String, boolean, int, java.lang.String, java.lang.String, java.lang.String, int, int, int, boolean, boolean, boolean, boolean, android.app.ForegroundServiceDelegationOptions, boolean, boolean, boolean)
+12-30 11:25:01.631  3123  3123 I Surface : Creating surface for consumer unnamed-3123-1 with slotExpansion=1 for 64 slots
+12-30 11:25:01.631  3123  3123 I Surface : Creating surface for consumer bbe14b6 SurfaceView[com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-30 11:25:01.633   397   426 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-30 11:25:01.638   397   610 W DroidloomChannels: Channel setup failed: IOException
+12-30 11:25:01.638   748   805 I DroidloomWidgets: Widget host channel closed (Framework channel delegation rejected); retrying
+12-30 11:25:01.639   397   426 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-30 11:25:01.644   397   426 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-30 11:25:01.649   397   426 W ZygoteProcess: Got error connecting to zygote, retrying. msg= Connection refused
+12-30 11:25:01.650  3198  3198 I Zygote  : seccomp disabled by setenforce 0
+12-30 11:25:01.650  3198  3198 E libprocessgroup: set_timerslack_ns write failed: Read-only file system
+12-30 11:25:01.650  3198  3198 I libc    : SetHeapTaggingLevel: tag level set to 0
+12-30 11:25:01.650  3198  3198 I Zygote  : Process 3198 created for com.ProjectMoon.LimbusCompany_zygote
+12-30 11:25:01.650  3198  3198 I sCompany_zygote: Using generational CollectorTypeCC GC.
+12-30 11:25:01.651  3198  3198 I Zygote  : seccomp disabled by setenforce 0
+12-30 11:25:01.654   397   426 I AppZygote: Starting application preload.
+12-30 11:25:01.654  3198  3198 I AppZygoteInit: Beginning application preload for com.ProjectMoon.LimbusCompany
+12-30 11:25:01.656  3198  3198 W sCompany_zygote: Failed to find entry 'classes.dex': Entry not found
+12-30 11:25:01.656  3198  3198 W sCompany_zygote: Failed to find entry 'classes.dex': Entry not found
+12-30 11:25:01.656  3198  3198 D nativeloader: Configuring clns-9 for other apk /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk!/lib/arm64-v8a:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_UnityDataAssetPack.apk!/lib/arm64-v8a:/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/split_config.arm64_v8a.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-30 11:25:01.657  3198  3198 I AppSealing: BUILD VERSION : 2.35.1.0
+12-30 11:25:01.657  3198  3198 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-30 11:25:01.657  3198  3198 I AppSealing: ASBA:0xff7672400000
+12-30 11:25:01.665  3198  3198 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-30 11:25:01.666  3198  3198 D nativeloader: Load /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so using class loader ns clns-9 (caller=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/base.apk): ok
+12-30 11:25:01.667  3198  3198 I AppZygoteInit: Application preload done
+12-30 11:25:01.667   397   426 I AppZygote: Application preload done.
+12-30 11:25:01.669  3198  3205 W sCompany_zygote: Reducing the number of considered missed Gc histogram windows from 435 to 100
+12-30 11:25:01.671  3198  3198 I Zygote  : Entering forkRepeatedly native zygote loop
+12-30 11:25:01.674  3198  3198 D Zygote  : Forked child process 3209
+12-30 11:25:01.674   397   426 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_90000
+12-30 11:25:01.674   397   426 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_90000/pid_3209
+12-30 11:25:01.674   397   426 W ActivityManager: Slow operation: 52ms so far, now at startProcess: returned from zygote!
+12-30 11:25:01.674  3209  3209 I Zygote  : seccomp disabled by setenforce 0
+12-30 11:25:01.674   397   426 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating battery stats
+12-30 11:25:01.674   397   426 W ActivityManager: Slow operation: 52ms so far, now at startProcess: building log message
+12-30 11:25:01.674  3209  3209 E libprocessgroup: set_timerslack_ns write failed: Read-only file system
+12-30 11:25:01.674   397   426 I ActivityManager: Start proc 3209:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0ai0 for started-service {com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+12-30 11:25:01.674  3209  3209 E libc    : SetHeapTaggingLevel: re-enabling tagging after it was disabled is not supported
+12-30 11:25:01.674   397   426 W ActivityManager: Slow operation: 52ms so far, now at startProcess: starting to update pids map
+12-30 11:25:01.674  3209  3209 I Zygote  : Process 3209 created for com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService
+12-30 11:25:01.674   397   426 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating pids map
+12-30 11:25:01.674  3209  3209 I ealingIPService: Using generational CollectorTypeCC GC.
+12-30 11:25:01.676  3209  3209 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-30 11:25:01.679  3209  3209 E ActivityThread: ConnectivityService is null in handleBindApplication!
+12-30 11:25:01.697   397   419 V WindowManager: Playing [FALLBACK] animation for #6 @0
+12-30 11:25:01.698   397   415 I ActivityTaskManager: Displayed com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity for user 0: +574ms
+12-30 11:25:01.698   397   415 V WindowManager: Sent Transition (#6) createdAt=12-30 11:25:01.123 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4361777 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=false resizeMode=0 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(568, 184) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(568, 184 - 2472, 1720) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(568, 184 - 2472, 1720) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 6 }
+12-30 11:25:01.698   397   415 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:25:01.698   397   415 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 11:25:01.698   397   415 V WindowManager:         {WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} m=OPEN f=TRANSLUCENT|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=15#64)/@0xa49596f sb=Rect(568, 184 - 2472, 1720) eb=Rect(568, 184 - 2472, 1720) eo=Point(568, 184) epz=Point(3040, 1904) d=0 taskParent=-1 winMode=5 userId=0}
+12-30 11:25:01.698   397   415 V WindowManager:     ]}
+12-30 11:25:01.698   397   418 V WindowManager: Transition animation [FALLBACK] finished #6 @0
+12-30 11:25:01.698   397   415 V WindowManager: Finish Transition (#6): created at 12-30 11:25:01.123 collect-started=0.01ms request-sent=4.571ms started=6.172ms ready=482.364ms sent=574.131ms finished=574.949ms
+12-30 11:25:01.699   397   418 V WindowManager: Transition requested [FALLBACK] (#7): com.android.server.wm.Transition$Token@5c0e75a TransitionRequestInfo { type = CHANGE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(568, 184) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(568, 184 - 2472, 1720) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=496 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(568, 184 - 2472, 1720) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 7 }
+12-30 11:25:01.699   268   822 I RenderEngine: Droidloom RenderEngine starts for ScreenCapture, Task=15#64, Primary display (0)
+12-30 11:25:01.699   268   822 D SurfaceFlinger: Threaded RenderEngine with SkiaGL Backend (Ganesh)
+12-30 11:25:01.699   268  3219 I MESA    : Using IMapper 5 API
+12-30 11:25:01.706   268  3219 I SurfaceFlinger: Realtime priority unsupported, degrading gracefully to high priority
+12-30 11:25:01.709  3123  3166 E ActivityThread: Failed to find provider info for com.google.android.gms.phenotype
+12-30 11:25:01.709  3123  3166 W ConfigurationContentLdr: Unable to acquire ContentProviderClient, using default values
+12-30 11:25:01.710   268  3219 D SurfaceFlinger: Background Blurs Enabled (Kawase dual-filtering V2 algorithm)
+12-30 11:25:01.710  3123  3166 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-30 11:25:01.710   397   411 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-30 11:25:01.711   268  3219 I SurfaceFlinger: OpenGL ES informations:
+12-30 11:25:01.711   268  3219 I SurfaceFlinger: vendor    : freedreno
+12-30 11:25:01.711   268  3219 I SurfaceFlinger: renderer  : Adreno (TM) 830
+12-30 11:25:01.711   268  3219 I SurfaceFlinger: version   : OpenGL ES 3.2 Mesa 26.3.0
+12-30 11:25:01.711   268  3219 I SurfaceFlinger: extensions: GL_EXT_debug_marker GL_EXT_blend_minmax GL_EXT_multi_draw_arrays GL_EXT_texture_filter_anisotropic GL_EXT_texture_compression_s3tc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_format_BGRA8888 GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_mapbuffer GL_OES_rgb8_rgba8 GL_OES_standard_derivatives GL_OES_stencil8 GL_OES_texture_3D GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_vertex_half_float GL_EXT_draw_instanced GL_EXT_texture_sRGB_decode GL_OES_EGL_image GL_OES_depth_texture GL_AMD_performance_monitor GL_OES_packed_depth_stencil GL_EXT_texture_type_2_10_10_10_REV GL_NV_conditional_render GL_OES_get_program_binary GL_APPLE_texture_max_level GL_EXT_discard_framebuffer GL_EXT_read_format_bgra GL_EXT_texture_storage GL_NV_pack_subimage GL_NV_texture_barrier GL_EXT_frag_depth GL_NV_fbo_color_attachments GL_OES_EGL_image
+12-30 11:25:01.711   268  3219 I SurfaceFlinger: GL_MAX_TEXTURE_SIZE = 16384
+12-30 11:25:01.711   268  3219 I SurfaceFlinger: GL_MAX_VIEWPORT_DIMS = 16384
+12-30 11:25:01.712   268   268 I SurfaceFlinger: Using Denial-owned targets for Android task 15 on channel 3 at 480x595
+12-30 11:25:01.712   268   268 I SurfaceFlinger: Created Denial-native output for Android task 15
+12-30 11:25:01.713  3123  3166 E ActivityThread: Failed to find provider info for com.google.android.gms.phenotype
+12-30 11:25:01.713  3123  3166 W ConfigurationContentLdr: Unable to acquire ContentProviderClient, using default values
+12-30 11:25:01.714  3123  3166 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-30 11:25:01.714   397   977 W JobInfo : Job 'com.ProjectMoon.LimbusCompany/com.google.android.gms.measurement.AppMeasurementJobService#122316432' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-30 11:25:01.715   397   500 I ImeTracker: com.ProjectMoon.LimbusCompany:9c9bd257: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-30 11:25:01.715  3123  3123 D InsetsController: hide(ime())
+12-30 11:25:01.715  3123  3123 I ImeTracker: com.ProjectMoon.LimbusCompany:9c9bd257: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-30 11:25:01.715   904   904 I DroidloomIME: finish input
+12-30 11:25:01.715   397   411 W InputChannel-JNI: Channel already disposed.
+12-30 11:25:01.715   904   904 I DroidloomIME: start input restarting=false editable=false
+12-30 11:25:01.715   397   418 V WindowManager: Starting transition [FALLBACK] (#7): com.android.server.wm.Transition$Token@5c0e75a TransitionRequestInfo { type = CHANGE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(568, 184) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 480, 595) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=496 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(568, 184 - 2472, 1720) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 7 }
+12-30 11:25:01.716   397   411 I ImeTracker: system_server:8011d996: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-30 11:25:01.716  3123  3185 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-30 11:25:01.716   397   418 I ImeTracker: system_server:8011d996: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:25:01.723  3123  3185 I PlayCore: UID: [10105]  PID: [3123] AssetPackServiceListenerRegistry : registerListener
+12-30 11:25:01.723  3123  3185 E PlayCore: UID: [10105]  PID: [3123] AssetPackServiceImpl : onError(-11)
+12-30 11:25:01.723  3123  3233 E PlayCore: UID: [10105]  PID: [3123] AssetPackServiceImpl : onError(-11)
+12-30 11:25:01.723  3123  3233 W PlayCore: UID: [10105]  PID: [3123] AssetPackManager : Could not sync active asset packs. com.google.android.play.core.assetpacks.AssetPackException: -11: Asset Pack Download Error(-11): The Play Store app is either not installed or not the official version. (https://developer.android.com/reference/com/google/android/play/core/assetpacks/model/AssetPackErrorCode.html#PLAY_STORE_NOT_FOUND)
+12-30 11:25:01.724  3123  3185 E PlayCore: UID: [10105]  PID: [3123] AssetPackServiceImpl : onError(-11)
+12-30 11:25:01.724  3123  3185 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 14090mb
+12-30 11:25:01.724  3123  3185 I Unity   : SystemInfo ARM big.LITTLE configuration: 8 big (mask: 0xff), 0 little (mask: 0x0)
+12-30 11:25:01.724  3123  3185 I Unity   : ApplicationInfo 'com.ProjectMoon.LimbusCompany', Version '1.122.0', Min API Level '26', Target API Level '36'
+12-30 11:25:01.724  3123  3185 I Unity   : Built from '6000.3/staging' branch, Version '6000.3.12f1 (fca03ac9b0d5)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+12-30 11:25:01.724  3123  3185 I Unity   : Device Model 'Lenovo Lenovo Legion Y700 Gen4', OS 'Android OS 17 (API 37)'
+12-30 11:25:01.729  3123  3123 D VRI[LimbusCompanyActivity]: WindowInsets changed: 480x595 
+12-30 11:25:01.738   397   419 V WindowManager: Playing [FALLBACK] animation for #7 @1
+12-30 11:25:01.738   397   415 V WindowManager: Sent Transition (#7) createdAt=12-30 11:25:01.133 via request=TransitionRequestInfo { type = CHANGE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(568, 184) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 480, 595) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=496 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(568, 184 - 2472, 1720) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 7 }
+12-30 11:25:01.738   397   415 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:25:01.739   397   415 V WindowManager:     info={id=7 t=CHANGE f=0x0 trk=1 r=[0@Point(0, 0)] c=[
+12-30 11:25:01.739   397   415 V WindowManager:         {WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} m=CHANGE f=TRANSLUCENT leash=Surface(name=Task=15#64)/@0xa49596f sb=Rect(568, 184 - 2472, 1720) eb=Rect(0, 0 - 480, 595) epz=Point(3040, 1904) d=0 taskParent=-1 winMode=5 userId=0}
+12-30 11:25:01.739   397   415 V WindowManager:     ]}
+12-30 11:25:01.739   397   418 V WindowManager: Transition animation [FALLBACK] finished #7 @1
+12-30 11:25:01.739   397   415 V WindowManager: Finish Transition (#7): created at 12-30 11:25:01.133 collect-started=565.103ms request-sent=566.0ms started=582.918ms ready=582.91ms sent=605.189ms finished=606.279ms
+12-30 11:25:01.745   268   268 I SurfaceFlinger: Droidloom asynchronous imports enabled (16 per task)
+12-30 11:25:01.778   268   268 I SurfaceFlinger: Droidloom asynchronous layer commits enabled (one scene in flight)
+12-30 11:25:01.778   268   268 I SurfaceFlinger: Droidloom scene batches enabled (16 layers / 4 fences per packet)
+12-30 11:25:01.778   268   268 I SurfaceFlinger: Droidloom frame lane 1 for layer 67 from frame 3
+12-30 11:25:01.779   268   268 I SurfaceFlinger: Reconnecting display 0(HAL ID 1)
+12-30 11:25:01.795   268   268 I Surface : Creating surface for consumer unnamed-268-3 with slotExpansion=1 for 64 slots
+12-30 11:25:01.795   268   268 I SurfaceFlinger: Using Denial-owned targets for built-in display 0 on channel 1 at 3040x1904
+12-30 11:25:01.795   268   268 I SurfaceFlinger: createTracker: Using default prediction mode for display 0
+12-30 11:25:01.795   268  3238 E libprocessgroup: set_timerslack_ns write failed: Read-only file system
+12-30 11:25:01.795   268   268 I SurfaceFlinger: Display 0 is the pacesetter
+12-30 11:25:01.795   268  2433 E SurfaceFlinger: Terminated
+12-30 11:25:01.795   268   268 D SurfaceFlinger: processDisplayAdded: Optimizing thread scheduling: optimizeForPower
+12-30 11:25:01.795   268   268 D SurfaceFlinger: Enabling synthetic vsync
+12-30 11:25:01.795   268   268 D SurfaceFlinger: setDesiredMode 0 {mode={fps=165.00 Hz, modePtr={id=3, vsyncRate=165.00 Hz, peakRefreshRate=165.00 Hz}}, emitEvent=false, force=false}
+12-30 11:25:01.795   268   268 I SurfaceFlinger: Droidloom frame lane 1 for layer 67 revoked: composing: an edge off the host's pixel grid
+12-30 11:25:01.795   268   268 I SurfaceFlinger: Droidloom Droidloom task 15 composes: an edge off the host's pixel grid
+12-30 11:25:01.795   268   319 W SurfaceFlinger: Can't query capability AutoLowLatencyMode. Display Capabilities were not queried from HWC yet
+12-30 11:25:01.795  3123  3236 I BLASTBufferQueue: [VRI[LimbusCompanyActivity]#0] Droidloom frame lane 1 ended after 0 frames, 0 through the compositor: revoked
+12-30 11:25:01.796   268   268 D SurfaceFlinger: Setting power mode 2 on physical display 0
+12-30 11:25:01.796   268   268 D SurfaceFlinger: setPhysicalDisplayPowerModeAsync: Optimizing thread scheduling: optimizeForPerformance
+12-30 11:25:01.796   268   268 D SurfaceFlinger: Disabling synthetic vsync
+12-30 11:25:01.796   268   268 W SurfaceFlinger: getDisplayKnownVsyncSample is UNSUPPORTED
+12-30 11:25:01.796   268   268 W SurfaceFlinger: getDisplayKnownVsyncSample: getDisplayKnownVsyncSample is UNSUPPORTED for display 0
+12-30 11:25:01.796   268   268 D SurfaceFlinger: Finished setting power mode 2 on physical display 0
+12-30 11:25:01.796   397   418 E LocalDisplayAdapter: Can't find display mode with id -1
+12-30 11:25:01.796   397   418 D LocalDisplayAdapter: The active mode was changed from SurfaceFlinger or the display device to {id=4, parentModeId=-1, sfModeId=3, flags=, width=3040, height=1904, fps=165.0, vsync=165.0, alternativeRefreshRates=[], supportedHdrTypes=[]}
+12-30 11:25:01.796   397   418 D LocalDisplayAdapter: The render frame rate was changed from SurfaceFlinger or the display device to 165.0
+12-30 11:25:01.796   397   418 D LocalDisplayAdapter: New display modes are added and the active mode has changed, use active mode as default mode.
+12-30 11:25:01.796   397   418 W LocalDisplayAdapter: DisplayModeSpecs base mode no longer available, using currently active mode.
+12-30 11:25:01.796   397   418 I DisplayDeviceRepository: Display device same: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:0", 3040 x 1904, modeId 3, renderFrameRate 60.000004, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.000004, 30.000002, 20.0], defaultModeId 3, userPreferredModeId -1, supportedModes [{id=3, parentModeId=-1, sfModeId=2, flags=, width=3040, height=1904, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 213, 320.0 x 320.0 dpi, appVsyncOff 8333333, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=0, port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{type=2, displayWidth=3040, displayHeight=1904, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}
+12-30 11:25:01.796   397   444 D BrightnessThermalClamper: Thermal status observer already started
+12-30 11:25:01.796   397   419 W LocalDisplayAdapter: Ignoring request for invalid base mode id 3
+12-30 11:25:01.796   264   264 D DeviceHalAidl: [default] setParameters: parameters: "screen_state=on"
+12-30 11:25:01.796   262   301 D AHAL_Module: updateScreenState: default: 1
+12-30 11:25:01.797   397   416 D WindowManager: DeferredDisplayUpdater: partially applying DisplayInfo(3040 x 1904) immediately
+12-30 11:25:01.798   397   418 I DisplayDeviceRepository: Display device changed render timings: "Built-in Screen", renderFrameRate=165.0, presentationDeadlineNanos=6060606, appVsyncOffsetNanos=3787879, frameRateOverrides=[]
+12-30 11:25:01.798   268   268 I SurfaceFlinger: Display 0 policy changed
+12-30 11:25:01.798   268   268 I SurfaceFlinger: Previous: {defaultModeId=3, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz], render=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz], render=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz]} idleScreenConfig=nullptr}
+12-30 11:25:01.798   268   268 I SurfaceFlinger: Current:  DisplayManagerPolicy{defaultModeId=3, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, 165.00 Hz], render=[0.00 Hz, 165.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 165.00 Hz], render=[0.00 Hz, 165.00 Hz]} idleScreenConfig=nullptr}
+12-30 11:25:01.798   268   268 I SurfaceFlinger: 0 mode changes were performed under the previous policy
+12-30 11:25:01.798   268   268 D SurfaceFlinger: setDesiredMode 0 {mode={fps=165.00 Hz, modePtr={id=3, vsyncRate=165.00 Hz, peakRefreshRate=165.00 Hz}}, emitEvent=true, force=false}
+12-30 11:25:01.813   268   268 I SurfaceFlinger: Droidloom bootstrap: bufferless frame completion active
+12-30 11:25:01.828  3123  3185 I DisplayManager: Implicitly registering for refresh rate
+12-30 11:25:01.832  3123  3185 I Unity   : Company Name: ProjectMoon
+12-30 11:25:01.832  3123  3185 I Unity   : Product Name: LimbusCompany
+12-30 11:25:01.833   397   411 V WindowManager: Transition requested [FALLBACK] (#8): com.android.server.wm.Transition$Token@b51db0a TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 8 }
+12-30 11:25:01.833   397   418 V WindowManager: Starting transition [FALLBACK] (#8): com.android.server.wm.Transition$Token@b51db0a TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 8 }
+12-30 11:25:01.833  3123  3185 D libEGL  : Unload system gl driver.
+12-30 11:25:01.833   397   419 V WindowManager: Playing [FALLBACK] animation for #8 @0
+12-30 11:25:01.834   397   418 V WindowManager: Transition animation [FALLBACK] finished #8 @0
+12-30 11:25:01.834   397   415 V WindowManager: Sent Transition (#8) createdAt=12-30 11:25:01.833 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 8 }
+12-30 11:25:01.834   397   415 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:25:01.834   397   415 V WindowManager:     info={id=8 t=CHANGE f=0x0 trk=0 r=[] c=[]}
+12-30 11:25:01.834   397   415 V WindowManager: Finish Transition (#8): created at 12-30 11:25:01.833 collect-started=0.016ms request-sent=0.244ms started=0.356ms ready=0.35ms sent=0.912ms finished=1.223ms
+12-30 11:25:01.838  3123  3185 I vulkan  : CreateInfoWrapper::FilterExtension: already have 'VK_KHR_external_fence_fd'.
+12-30 11:25:01.841  3123  3185 I ANGLE   : Version (2.1 git hash: 8d8796935e4faeaf19e67ac0a5949e71a5252e7f), Renderer (Vulkan 1.4.363 (Adreno (TM) 830 (0x44050000)))
+12-30 11:25:01.845  3123  3185 D nativeloader: Load liblibswappywrapper.so using class loader ns clns-9 (caller=/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/ETH1RLX27WZRFO3BC95C8PJX4ZNDFYBA.dex): dlopen failed: library "liblibswappywrapper.so" not found
+12-30 11:25:01.845  3123  3185 D nativeloader: Load /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libswappywrapper.so using class loader ns clns-9 (caller=/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/ETH1RLX27WZRFO3BC95C8PJX4ZNDFYBA.dex): ok
+12-30 11:25:01.845  3123  3185 I SwappyWrapper: SwappyWrapperInit() succeeded. Build: Mon Dec 21 17:19:30 2026
+12-30 11:25:01.846  3123  3271 D AChoreographer: Attaching thread to JVM for AChoreographer
+12-30 11:25:01.847  3123  3272 I SwappyDisplayManager: Starting looper thread
+12-30 11:25:01.859   397   629 V WindowManager: Transition requested [FALLBACK] (#9): com.android.server.wm.Transition$Token@6537f7b TransitionRequestInfo { type = CHANGE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 480, 595) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=496 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 480, 595) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 9 }
+12-30 11:25:01.860   397   418 V WindowManager: Starting transition [FALLBACK] (#9): com.android.server.wm.Transition$Token@6537f7b TransitionRequestInfo { type = CHANGE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 480, 595) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=496 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 480, 595) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 9 }
+12-30 11:25:01.867  3123  3123 D VRI[LimbusCompanyActivity]: WindowInsets changed: 1536x1904 
+12-30 11:25:01.934   397   419 V WindowManager: Playing [FALLBACK] animation for #9 @0
+12-30 11:25:01.934   397   415 V WindowManager: Sent Transition (#9) createdAt=12-30 11:25:01.859 via request=TransitionRequestInfo { type = CHANGE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 1536, 1904) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=496 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 480, 595) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 9 }
+12-30 11:25:01.934   397   415 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:25:01.934   397   415 V WindowManager:     info={id=9 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 11:25:01.934   397   415 V WindowManager:         {WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} m=CHANGE f=TRANSLUCENT leash=Surface(name=Task=15#64)/@0xa49596f sb=Rect(0, 0 - 480, 595) eb=Rect(0, 0 - 1536, 1904) epz=Point(3040, 1904) d=0 taskParent=-1 winMode=5 userId=0}
+12-30 11:25:01.934   397   415 V WindowManager:     ]}
+12-30 11:25:01.935   397   418 V WindowManager: Transition animation [FALLBACK] finished #9 @0
+12-30 11:25:01.935   397   415 V WindowManager: Finish Transition (#9): created at 12-30 11:25:01.859 collect-started=0.022ms request-sent=0.158ms started=2.718ms ready=2.711ms sent=74.791ms finished=75.669ms
+12-30 11:25:01.937   268   268 I SurfaceFlinger: Droidloom Droidloom task 15 composes: moving after composition
+12-30 11:25:02.428   397   411 W DisplayManagerService: getWifiDisplayStatus called without CONFIGURE_WIFI_DISPLAY or ACCESS_FINE_LOCATION permission, and is not the system UID, uid=10105, device address will be hidden.
+12-30 11:25:02.429  3123  3185 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-30 11:25:02.429  3123  3185 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=false, BT route=null
+12-30 11:25:02.429   397   411 W DisplayManagerService: getWifiDisplayStatus called without CONFIGURE_WIFI_DISPLAY or ACCESS_FINE_LOCATION permission, and is not the system UID, uid=10105, device address will be hidden.
+12-30 11:25:02.462  3123  3185 D nativeloader: Load /data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libFirebaseCppApp-12_10_1.so using class loader ns clns-9 (caller=/data/user/0/com.ProjectMoon.LimbusCompany/app_payload_lib/com_ProjectMoon_LimbusCompany/ETH1RLX27WZRFO3BC95C8PJX4ZNDFYBA.dex): ok
+12-30 11:25:02.473   274   361 D MediaBufferGroup: creating MemoryDealer
+12-30 11:25:02.474  3123  3248 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-30 11:25:02.474  3123  3248 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-30 11:25:02.474  3123  3248 I MediaCodec: Retry enabled for HDCP failure
+12-30 11:25:02.480  3123  3248 I ApexCodecsLazy: ApexCodecs loaded
+12-30 11:25:02.480  3123  3248 I Codec2Client: Available Codec2 services: "default" "software" "__ApexCodecs__"
+12-30 11:25:02.480  3123  3248 W n.LimbusCompany: Failed to query component store for system resources: 6
+12-30 11:25:02.480  3123  3282 D CCodec  : allocate(c2.droidloom.avc.decoder)
+12-30 11:25:02.481  3123  3282 I CCodec  : setting up 'default' as default (vendor) store
+12-30 11:25:02.481  3123  3282 I CCodec  : Created component [c2.droidloom.avc.decoder] for [c2.droidloom.avc.decoder]
+12-30 11:25:02.481  3123  3282 D CCodecConfig: read media type: video/avc
+12-30 11:25:02.481  3123  3282 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-30 11:25:02.481  3123  3282 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-30 11:25:02.481  3123  3282 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-30 11:25:02.481  3123  3282 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-30 11:25:02.481  3123  3282 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-30 11:25:02.482  3123  3282 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-30 11:25:02.482  3123  3282 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-30 11:25:02.482  3123  3282 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+12-30 11:25:02.482  3123  3282 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-30 11:25:02.482  3123  3282 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-30 11:25:02.482  3123  3282 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+12-30 11:25:02.482  3123  3282 I CCodecConfig: query failed after returning 13 values (BAD_INDEX)
+12-30 11:25:02.482  3123  3282 D CCodecConfig: c2 config diff is Dict {
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 algo.delay.value = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 default.color.range = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2097152
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   string input.media-type.value = "video/avc"
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 output.delay.value = 12
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2::u32 raw.size.height = 240
+12-30 11:25:02.482  3123  3282 D CCodecConfig:   c2
+12-30 11:25:02.482  3123  3282 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-30 11:25:02.482  3123  3248 I MediaCodec: media_quality service unavailable, skipping updatePictureProfile
+12-30 11:25:02.482  3123  3282 D CCodec  : [c2.droidloom.avc.decoder] buffers are bound to CCodec for this session
+12-30 11:25:02.482  3123  3282 D CCodec  : Client requested ByteBuffer mode decoder w/o color format set: using default planar color format
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for durationUs
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for frame-count
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for track-id
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for language
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for display-width
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for display-height
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for csd-1
+12-30 11:25:02.482  3123  3282 D CCodecConfig: no c2 equivalents for flags
+12-30 11:25:02.483  3123  3282 D CCodecConfig: c2 config diff is   c2::u32 coded.pl.level = 20492
+12-30 11:25:02.483  3123  3282 D CCodecConfig:   c2::u32 coded.pl.profile = 20482
+12-30 11:25:02.483  3123  3282 D CCodecConfig:   c2::u32 raw.size.height = 1080
+12-30 11:25:02.483  3123  3282 D CCodecConfig:   c2::u32 raw.size.width = 1920
+12-30 11:25:02.483  3123  3282 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-30 11:25:02.483  3123  3282 D CCodec  : client requested max input size 35918, which is smaller than what component recommended (2097152); overriding with component recommendation.
+12-30 11:25:02.483  3123  3282 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-30 11:25:02.483  3123  3282 D CCodec  : encoding statistics level = 0
+12-30 11:25:02.483  3123  3282 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t height = 1080
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t level = 4096
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t max-input-size = 2097152
+12-30 11:25:02.483  3123  3282 D CCodec  :   string mime = "video/avc"
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t profile = 2
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t width = 1920
+12-30 11:25:02.483  3123  3282 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-30 11:25:02.483  3123  3282 D CCodec  : }
+12-30 11:25:02.483  3123  3282 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t android._color-format = 2135033992
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t android._video-scaling = 1
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t rotation-degrees = 0
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t color-standard = 0
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t color-range = 2
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t color-transfer = 0
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t sar-height = 1
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t sar-width = 1
+12-30 11:25:02.483  3123  3282 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t width = 1920
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t height = 1080
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t max-height = 240
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t max-width = 320
+12-30 11:25:02.483  3123  3282 D CCodec  :   string mime = "video/raw"
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t android._dataspace = 268435456
+12-30 11:25:02.483  3123  3282 D CCodec  :   int32_t color-format = 19
+12-30 11:25:02.483  3123  3282 D CCodec  : }
+12-30 11:25:02.483  3123  3282 I CCodecConfig: query failed after returning 13 values (BAD_INDEX)
+12-30 11:25:02.483  3123  3282 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 1080
+12-30 11:25:02.483  3123  3282 D CCodecConfig:   c2::u32 raw.max-size.width = 1920
+12-30 11:25:02.483  3123  3282 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-30 11:25:02.483  3123  3282 E n.LimbusCompany: Failed to query component interface for required system resources: 6
+12-30 11:25:02.487   260  3286 I DroidloomV4l2Dec: Initialized V4L2 decoder c2.droidloom.avc.decoder (fourcc=0x34363248, init=1920x1080, outBufs=8)
+12-30 11:25:02.487  3123  3282 D C2Store : Using DMABUF Heaps
+12-30 11:25:02.487  3123  3282 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-30 11:25:02.487  3123  3282 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] Configured output block pool ids 1 => OK
+12-30 11:25:02.487   276  1121 W ResourceManagerServiceUtils: Ignoring request to add new resource entry with value <= 0
+12-30 11:25:02.487   260   260 W android.hardware.media.c2-service.droidloom: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-30 11:25:02.487  3123  3281 W n.LimbusCompany: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-30 11:25:02.491   260  3286 I DroidloomV4l2Dec: V4L2 decoder capture configured: fmt=0x3231564e aligned=1920x1088 stride=1920 crop=1920x1080 bufs=10
+12-30 11:25:02.496  3123  3282 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 1080
+12-30 11:25:02.496  3123  3282 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-30 11:25:02.496  3123  3282 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-30 11:25:02.496  3123  3282 D CCodecConfig:   c2::u32 raw.crop.width = 1920
+12-30 11:25:02.496  3123  3282 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-30 11:25:02.498  3123  3282 D CCodecBuffers: [c2.droidloom.avc.decoder#744:2D-BB-Output] updating image-data
+12-30 11:25:02.498  3123  3282 D CCodecBuffers: [c2.droidloom.avc.decoder#744:2D-BB-Output] updating stride = 1920, width: 1920, height: 1080
+12-30 11:25:02.498  3123  3282 D CCodecBuffers: [c2.droidloom.avc.decoder#744:2D-BB-Output] updating vstride = 1080
+12-30 11:25:02.507  3123  3282 D CCodecBuffers: [c2.droidloom.avc.decoder#744:Output[N]] updating image-data
+12-30 11:25:02.507  3123  3282 D CCodecBuffers: [c2.droidloom.avc.decoder#744:Output[N]] updating stride = 1920, width: 1920, height: 1080
+12-30 11:25:02.507  3123  3282 D CCodecBuffers: [c2.droidloom.avc.decoder#744:Output[N]] updating vstride = 1080
+12-30 11:25:02.526  3123  3282 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] Discard frames from previous generation.
+12-30 11:25:02.526  3123  3282 D PipelineWatcher: onWorkDone: frameIndex not found (12); ignored
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.527  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.528  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.528  3123  3281 D CCodecBufferChannel: [c2.droidloom.avc.decoder#744] MediaCodec discarded an unknown buffer
+12-30 11:25:02.537  3123  3287 D CCodec  : hold CodecLooper(1) until release
+12-30 11:25:02.539  3123  3248 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-30 11:25:02.539  3123  3248 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-30 11:25:02.540  3123  3248 I MediaCodec: Retry enabled for HDCP failure
+12-30 11:25:02.540  3123  3248 W n.LimbusCompany: Failed to query component store for system resources: 6
+12-30 11:25:02.540  3123  3289 D CCodec  : allocate(c2.droidloom.avc.decoder)
+12-30 11:25:02.541  3123  3289 I CCodec  : setting up 'default' as default (vendor) store
+12-30 11:25:02.541  3123  3185 I IL2CPP  : Locale en-US
+12-30 11:25:02.541  3123  3289 W n.LimbusCompany: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-30 11:25:02.541  3123  3289 I CCodec  : Created component [c2.droidloom.avc.decoder] for [c2.droidloom.avc.decoder]
+12-30 11:25:02.541  3123  3289 D CCodecConfig: read media type: video/avc
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+12-30 11:25:02.542  3123  3289 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-30 11:25:02.542  3123  3289 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-30 11:25:02.542  3123  3289 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+12-30 11:25:02.543  3123  3289 I CCodecConfig: query failed after returning 13 values (BAD_INDEX)
+12-30 11:25:02.543  3123  3289 D CCodecConfig: c2 config diff is Dict {
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 algo.delay.value = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 default.color.range = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2097152
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   string input.media-type.value = "video/avc"
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 output.delay.value = 12
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2::u32 raw.size.height = 240
+12-30 11:25:02.543  3123  3289 D CCodecConfig:   c2
+12-30 11:25:02.543  3123  3289 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-30 11:25:02.543  3123  3280 I Surface : Creating surface for consumer unnamed-3123-2 with slotExpansion=1 for 64 slots
+12-30 11:25:02.543  3123  3248 I Surface : Creating surface for consumer SurfaceTexture-94-3123-0 with slotExpansion=0 for 64 slots
+12-30 11:25:02.543  3123  3248 I MediaCodec: media_quality service unavailable, skipping updatePictureProfile
+12-30 11:25:02.543  3123  3288 D SurfaceUtils: connecting to surface 0xb400ff774059fcd0, reason connectToSurface
+12-30 11:25:02.544  3123  3288 I MediaCodec: [c2.droidloom.avc.decoder] setting surface generation to 3197953
+12-30 11:25:02.544  3123  3288 D SurfaceUtils: disconnecting from surface 0xb400ff774059fcd0, reason connectToSurface(reconnect)
+12-30 11:25:02.544  3123  3288 D SurfaceUtils: connecting to surface 0xb400ff774059fcc0, reason connectToSurface(reconnect-with-listener)
+12-30 11:25:02.544  3123  3289 D CCodec  : [c2.droidloom.avc.decoder] buffers are bound to CCodec for this session
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for durationUs
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for frame-count
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for track-id
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for language
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for display-width
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for display-height
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for csd-1
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for native-window
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for native-window-generation
+12-30 11:25:02.544  3123  3289 D CCodecConfig: no c2 equivalents for flags
+12-30 11:25:02.544  3123  3289 D CCodecConfig: config failed => CORRUPTED
+12-30 11:25:02.544  3123  3289 D CCodecConfig: c2 config diff is   c2::u32 coded.pl.level = 20492
+12-30 11:25:02.544  3123  3289 D CCodecConfig:   c2::u32 coded.pl.profile = 20482
+12-30 11:25:02.544  3123  3289 D CCodecConfig:   c2::u32 raw.size.height = 1080
+12-30 11:25:02.544  3123  3289 D CCodecConfig:   c2::u32 raw.size.width = 1920
+12-30 11:25:02.544  3123  3289 D CCodec  : client requested max input size 35918, which is smaller than what component recommended (2097152); overriding with component recommendation.
+12-30 11:25:02.544  3123  3289 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-30 11:25:02.544  3123  3289 D CCodec  : encoding statistics level = 0
+12-30 11:25:02.544  3123  3289 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t height = 1080
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t level = 4096
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t max-input-size = 2097152
+12-30 11:25:02.544  3123  3289 D CCodec  :   string mime = "video/avc"
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t profile = 2
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t width = 1920
+12-30 11:25:02.544  3123  3289 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-30 11:25:02.544  3123  3289 D CCodec  : }
+12-30 11:25:02.544  3123  3289 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t android._color-format = 2135033992
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t android._video-scaling = 1
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t rotation-degrees = 0
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t color-standard = 1
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t color-range = 2
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t color-transfer = 3
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t sar-height = 1
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t sar-width = 1
+12-30 11:25:02.544  3123  3289 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t width = 1920
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t height = 1080
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t max-height = 240
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t max-width = 320
+12-30 11:25:02.544  3123  3289 D CCodec  :   string mime = "video/raw"
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t android._dataspace = 260
+12-30 11:25:02.544  3123  3289 D CCodec  :   int32_t color-format = 2130708361
+12-30 11:25:02.544  3123  3289 D CCodec  : }
+12-30 11:25:02.544  3123  3289 I CCodecConfig: query failed after returning 13 values (BAD_INDEX)
+12-30 11:25:02.544  3123  3289 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 1080
+12-30 11:25:02.544  3123  3289 D CCodecConfig:   c2::u32 raw.max-size.width = 1920
+12-30 11:25:02.545  3123  3289 E n.LimbusCompany: Failed to query component interface for required system resources: 6
+12-30 11:25:02.549   260  3290 I DroidloomV4l2Dec: Initialized V4L2 decoder c2.droidloom.avc.decoder (fourcc=0x34363248, init=1920x1080, outBufs=8)
+12-30 11:25:02.549  3123  3289 D CCodecBufferChannel: [c2.droidloom.avc.decoder#656] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-30 11:25:02.549  3123  3289 D CCodecBufferChannel: [c2.droidloom.avc.decoder#656] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-30 11:25:02.549  3123  3289 D Codec2Client: GraphicBufferAllocator created
+12-30 11:25:02.549  3123  3289 I CCodecBufferChannel: [c2.droidloom.avc.decoder#656] Created output block pool with allocatorID 18 => poolID 18 - OK
+12-30 11:25:02.549  3123  3289 D CCodecBufferChannel: [c2.droidloom.avc.decoder#656] Configured output block pool ids 18 => OK
+12-30 11:25:02.549  3123  3289 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-30 11:25:02.549  3123  3289 D LegacyGraphicsTracker: new surface in configuration: maxDequeueRequested(0), maxDequeueCommitted(3)
+12-30 11:25:02.549  3123  3289 D LegacyGraphicsTracker: new surface configured with id:13413182865410 gen:3197953 maxDequeue:3
+12-30 11:25:02.549  3123  3289 D LegacyGraphicsTracker: maxDequeueCount committed to IGBP: 16
+12-30 11:25:02.549  3123  3289 D LegacyGraphicsTracker: Cache size 0 -> 0: maybe_cleared(0), dequeued(0)
+12-30 11:25:02.549  3123  3289 D LegacyGraphicsTracker: maxDqueueCount change 3 -> 16: pending: 0
+12-30 11:25:02.549  3123  3289 D Codec2Client: setOutputSurface -- generation=3197953 consumer usage=0x900
+12-30 11:25:02.550   276  1121 W ResourceManagerServiceUtils: Ignoring request to add new resource entry with value <= 0
+12-30 11:25:02.550   260   360 W android.hardware.media.c2-service.droidloom: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-30 11:25:02.550  3123  3288 W n.LimbusCompany: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-30 11:25:02.580   397   411 I PackageManager: getInstalledPackages: callingUid=10105 flags=128 updatedFlags=786560 userId=0
+12-30 11:25:02.584   397   411 I PackageManager: getInstalledPackages: callingUid=10105 flags=128 updatedFlags=786560 userId=0
+12-30 11:25:02.681   397   411 I ActivityManager: Killing 3209:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0a105i-9000 (adj 905): isolated not needed
+12-30 11:25:02.681  3209  3209 W SystemServiceRegistry: No service published for: app_function
+12-30 11:25:02.684  3198  3198 I Zygote  : Process 3209 exited due to signal 9 (Killed)
+12-30 11:25:02.684   397   427 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_90000/pid_3209
+12-30 11:25:02.684   397   427 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_90000
+12-30 11:25:02.719  3123  3185 I Unity   : prevState : None, nextState : PlayVideo
+12-30 11:25:02.738  3123  3185 I Unity   : RenderGraph is now disabled.
+12-30 11:25:02.764   260  3290 I DroidloomV4l2Dec: V4L2 decoder capture configured: fmt=0x3231564e aligned=1920x1088 stride=1920 crop=1920x1080 bufs=10
+12-30 11:25:02.765   397   415 I ActivityTaskManager: Fully drawn com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity: +1s642ms
+12-30 11:25:02.771  3123  3289 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 1080
+12-30 11:25:02.771  3123  3289 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-30 11:25:02.771  3123  3289 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-30 11:25:02.771  3123  3289 D CCodecConfig:   c2::u32 raw.crop.width = 1920
+12-30 11:25:02.773   268   268 D SurfaceFlinger: setDesiredMode 0 {mode={fps=27.50 Hz, modePtr={id=3, vsyncRate=165.00 Hz, peakRefreshRate=165.00 Hz}}, emitEvent=false, force=false}
+12-30 11:25:02.774   397   418 I DisplayDeviceRepository: Display device changed render timings: "Built-in Screen", renderFrameRate=27.5, presentationDeadlineNanos=36363636, appVsyncOffsetNanos=28030303, frameRateOverrides=[{uid=10105 frameRateHz=27.5}]
+12-30 11:25:02.828   268   268 I SurfaceFlinger: Droidloom frame lane 2 for layer 70 from frame 1
+12-30 11:25:02.899  3123  3185 D libcrashlytics: Initializing libcrashlytics version 3.2.0
+12-30 11:25:02.899  3123  3185 D libcrashlytics: Initializing native crash handling successful.
+12-30 11:25:02.906  3123  3185 I firebase: Using Auth Prod for testing.
+12-30 11:25:02.928  3123  3185 I Unity   : Using Auth Prod for testing.
+12-30 11:25:03.639   397   610 W DroidloomChannels: Channel setup failed: IOException
+12-30 11:25:03.639   748   805 I DroidloomWidgets: Widget host channel closed (Framework channel delegation rejected); retrying
+12-30 11:25:04.342   260  3290 D C2FenceFactory: PipeFenceImpl: pipe fd hangup or err event returned
+12-30 11:25:04.342   260  3290 E DroidloomV4l2Dec: fetchGraphicBlock(1920x1080, fmt=0x23) failed: 1
+12-30 11:25:04.346   260  3290 E DroidloomV4l2Dec: fetchGraphicBlock(1920x1080, fmt=0x23) failed: 1
+12-30 11:25:04.347   260  3290 E DroidloomV4l2Dec: fetchGraphicBlock(1920x1080, fmt=0x23) failed: 1
+12-30 11:25:04.349   260  3290 E DroidloomV4l2Dec: fetchGraphicBlock(1920x1080, fmt=0x23) failed: 1
+12-30 11:25:04.351   260  3290 E DroidloomV4l2Dec: fetchGraphicBlock(1920x1080, fmt=0x23) failed: 1
+12-30 11:25:04.354   397   493 W InputDispatcher: channel 'c76d23e com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-30 11:25:04.354   397   493 E InputDispatcher: channel 'c76d23e com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-30 11:25:04.354   397   493 I WindowManager: WINDOW DIED Window{c76d23e u0 com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}
+12-30 11:25:04.354   397   493 I ImeTracker: system_server:b3d1dab1: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-30 11:25:04.355   397   418 I ImeTracker: system_server:b3d1dab1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:25:04.355   268   268 I SurfaceFlinger: Droidloom frame lane 2 for layer 70 revoked: ended on the host
+12-30 11:25:04.356   260   360 E libbinder.IPCThreadState: attemptIncStrongHandle(3): Not supported
+12-30 11:25:04.356   397   669 I ImeTracker: com.ProjectMoon.LimbusCompany:72fb329c: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false userId 0 displayId 0
+12-30 11:25:04.356   397   669 I ImeTracker: com.ProjectMoon.LimbusCompany:72fb329c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:25:04.356   904   904 W InputChannel-JNI: Channel already disposed.
+12-30 11:25:04.356   397   411 I ActivityManager: Process com.ProjectMoon.LimbusCompany (pid 3123) has died: fg  TOP 
+12-30 11:25:04.357   276  1121 E mediaserver: unlinkToDeath: removed reference to death recipient but unlink failed: DEAD_OBJECT
+12-30 11:25:04.357   276  1121 E libbinder.IPCThreadState: attemptIncStrongHandle(3): Not supported
+12-30 11:25:04.357   397   418 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-30 11:25:04.357   260   649 E libbinder.IPCThreadState: attemptIncStrongHandle(7): Not supported
+12-30 11:25:04.357   240   240 I Zygote  : Process 3123 exited due to signal 14 (Alarm clock)
+12-30 11:25:04.358   397   411 W ActivityTaskManager: Force removing ActivityRecord{175134558 u0 com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity t15}: app died, no saved state
+12-30 11:25:04.358   276  1121 I ResourceManagerMetrics: onProcessTerminated: Application/Process(3123:10105) terminated with reason: 0. TotalClientsCreated: 11  TotalClientsKilled: 2
+12-30 11:25:04.359   276  1121 I ResourceManagerMetrics: pushCodecUsageMetrics: Pushed APP_MEDIA_CODEC_USAGE_REPORTED atom: Process[pid(3123): uid(10105) is Killed] is Peak { VideoDec[ HW: 1 ] } Peak Pixels: 2073600. Peak Codec Memory: 2073600 Total Codecs: 11 Killed Codec: 2. Result: 0
+12-30 11:25:04.359   397   411 V WindowManager: Transition requested [FALLBACK] (#10): com.android.server.wm.Transition$Token@5599369 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 1536, 1904) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1536, 1904) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 10 }
+12-30 11:25:04.360   397   418 W ActivityManager: setHasOverlayUi called on unknown pid: 3123
+12-30 11:25:04.360   397   418 V WindowManager: Starting transition [FALLBACK] (#10): com.android.server.wm.Transition$Token@5599369 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 1536, 1904) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1536, 1904) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 10 }
+12-30 11:25:04.360   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 11:25:04.361   268   268 D SurfaceFlinger: setDesiredMode 0 {mode={fps=165.00 Hz, modePtr={id=3, vsyncRate=165.00 Hz, peakRefreshRate=165.00 Hz}}, emitEvent=false, force=false}
+12-30 11:25:04.361   268   268 I SurfaceFlinger: Droidloom Droidloom task 15 composes: no configuration
+12-30 11:25:04.361   397   418 I DisplayDeviceRepository: Display device changed render timings: "Built-in Screen", renderFrameRate=165.0, presentationDeadlineNanos=6060606, appVsyncOffsetNanos=3787879, frameRateOverrides=[]
+12-30 11:25:04.362   268   268 I SurfaceFlinger: Reconnecting display 0(HAL ID 1)
+12-30 11:25:04.362   397   419 V WindowManager: Playing [FALLBACK] animation for #10 @0
+12-30 11:25:04.362   397   427 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10105/pid_3123
+12-30 11:25:04.362   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 11:25:04.362   397   546 D InetDiagMessage: Destroyed live tcp sockets for uids={10105} in 3ms
+12-30 11:25:04.362   397   418 V WindowManager: Transition animation [FALLBACK] finished #10 @0
+12-30 11:25:04.363   397   415 V WindowManager: Sent Transition (#10) createdAt=12-30 11:25:04.358 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 effectiveUid=10105 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity } baseActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} topActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} origActivity=null realActivity=ComponentInfo{com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=4362255 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{f1fd85b Task{d28073f #15 type=standard A=10105:com.ProjectMoon.LimbusCompany minWidth=400 minHeight=300}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{5dd08f8 com.ProjectMoon.LimbusCompany.LimbusCompanyActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(0, 0 - 1536, 1904) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1536, 1904) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 10 }
+12-30 11:25:04.363   397   415 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:25:04.363   397   415 V WindowManager:     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-30 11:25:04.363   397   415 V WindowManager:         {WCT{RemoteToken{78faa22 Task{c4e3e33 #1 type=home}}} m=CHANGE f=MOVE_TO_TOP leash=Surface(name=Task=1#35)/@0x1569a04 sb=Rect(0, 0 - 3040, 1904) eb=Rect(0, 0 - 3040, 1904) epz=Point(3040, 1904) d=0 taskParent=-1 winMode=1 userId=0}
+12-30 11:25:04.363   397   415 V WindowManager:     ]}
+12-30 11:25:04.363   397   415 V WindowManager: Finish Transition (#10): created at 12-30 11:25:04.358 collect-started=0.02ms request-sent=0.24ms started=2.045ms ready=2.034ms sent=3.639ms finished=4.186ms
+12-30 11:25:04.364   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 11:25:04.365   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 11:25:04.365   397   546 D InetDiagMessage: Destroyed live tcp sockets for uids={20105} in 3ms
+12-30 11:25:04.374   260   260 E android.hardware.media.c2-service.droidloom: unlinkToDeath: removed reference to death recipient but unlink failed: DEAD_OBJECT
+12-30 11:25:04.374   260   260 E libbinder.IPCThreadState: attemptIncStrongHandle(1): Not supported
+12-30 11:25:04.392   268   268 I Surface : Creating surface for consumer unnamed-268-4 with slotExpansion=1 for 64 slots
+12-30 11:25:04.393   268   268 I SurfaceFlinger: Using Denial-owned targets for built-in display 0 on channel 1 at 3040x1904
+12-30 11:25:04.393   268   268 I SurfaceFlinger: createTracker: Using default prediction mode for display 0
+12-30 11:25:04.393   268   268 I SurfaceFlinger: Display 0 is the pacesetter
+12-30 11:25:04.393   268  3239 E SurfaceFlinger: Terminated
+12-30 11:25:04.393   268  3314 E libprocessgroup: set_timerslack_ns write failed: Read-only file system
+12-30 11:25:04.393   268   268 D SurfaceFlinger: processDisplayAdded: Optimizing thread scheduling: optimizeForPower
+12-30 11:25:04.393   268   268 D SurfaceFlinger: Enabling synthetic vsync
+12-30 11:25:04.393   268  3310 W SurfaceFlinger: Can't query capability AutoLowLatencyMode. Display Capabilities were not queried from HWC yet
+12-30 11:25:04.393   268   268 D SurfaceFlinger: Setting power mode 2 on physical display 0
+12-30 11:25:04.393   268   268 D SurfaceFlinger: setPhysicalDisplayPowerModeAsync: Optimizing thread scheduling: optimizeForPerformance
+12-30 11:25:04.393   268   268 D SurfaceFlinger: Disabling synthetic vsync
+12-30 11:25:04.393   397   418 E LocalDisplayAdapter: Can't find display mode with id -1
+12-30 11:25:04.393   268   268 W SurfaceFlinger: getDisplayKnownVsyncSample is UNSUPPORTED
+12-30 11:25:04.393   268   268 W SurfaceFlinger: getDisplayKnownVsyncSample: getDisplayKnownVsyncSample is UNSUPPORTED for display 0
+12-30 11:25:04.393   268   268 D SurfaceFlinger: Finished setting power mode 2 on physical display 0
+12-30 11:25:04.393   397   418 D LocalDisplayAdapter: The active mode was changed from SurfaceFlinger or the display device to {id=5, parentModeId=-1, sfModeId=4, flags=, width=3040, height=1904, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}
+12-30 11:25:04.393   397   418 D LocalDisplayAdapter: The render frame rate was changed from SurfaceFlinger or the display device to 60.000004
+12-30 11:25:04.393   397   418 D LocalDisplayAdapter: New display modes are added and the active mode has changed, use active mode as default mode.
+12-30 11:25:04.393   397   418 W LocalDisplayAdapter: DisplayModeSpecs base mode no longer available, using currently active mode.
+12-30 11:25:04.393   397   418 I DisplayDeviceRepository: Display device same: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:0", 3040 x 1904, modeId 4, renderFrameRate 165.0, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [165.0, 82.5, 55.0, 41.25, 33.0, 27.5, 23.57143, 20.625], defaultModeId 4, userPreferredModeId -1, supportedModes [{id=4, parentModeId=-1, sfModeId=3, flags=, width=3040, height=1904, fps=165.0, vsync=165.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 213, 320.0 x 320.0 dpi, appVsyncOff 3787879, presDeadline 6060606, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=0, port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{type=2, displayWidth=3040, displayHeight=1904, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}
+12-30 11:25:04.393   397   444 D BrightnessThermalClamper: Thermal status observer already started
+12-30 11:25:04.394   397   419 W LocalDisplayAdapter: Ignoring request for invalid base mode id 4
+12-30 11:25:04.394   397   416 D WindowManager: DeferredDisplayUpdater: partially applying DisplayInfo(3040 x 1904) immediately
+12-30 11:25:04.394   397   418 I DisplayDeviceRepository: Display device changed render timings: "Built-in Screen", renderFrameRate=60.000004, presentationDeadlineNanos=16666666, appVsyncOffsetNanos=8333333, frameRateOverrides=[]
+12-30 11:25:04.394   397   500 I ImeTracker: com.android.droidloom.home:c5dc506a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-30 11:25:04.394   264   264 D DeviceHalAidl: [default] setParameters: parameters: "screen_state=on"
+12-30 11:25:04.394   262   301 D AHAL_Module: updateScreenState: default: 1
+12-30 11:25:04.394   759   759 D InsetsController: hide(ime())
+12-30 11:25:04.394   759   759 I ImeTracker: com.android.droidloom.home:c5dc506a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-30 11:25:04.394   397   416 W LocalDisplayAdapter: Ignoring request for invalid base mode id 4
+12-30 11:25:04.395   397   418 I DisplayDeviceRepository: Display device same: DisplayDeviceInfo{"Built-in Screen": uniqueId="local:0", 3040 x 1904, modeId 5, renderFrameRate 60.000004, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.000004, 30.000002, 20.0], defaultModeId 5, userPreferredModeId -1, supportedModes [{id=5, parentModeId=-1, sfModeId=4, flags=, width=3040, height=1904, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 213, 320.0 x 320.0 dpi, appVsyncOff 8333333, presDeadline 16666666, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=0, port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{type=2, displayWidth=3040, displayHeight=1904, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}
+12-30 11:25:04.395   268   268 I SurfaceFlinger: Display 0 policy changed
+12-30 11:25:04.395   268   268 I SurfaceFlinger: Previous: {defaultModeId=4, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz], render=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz], render=[0.00 Hz, 340282346638528859811704183484516925440.00 Hz]} idleScreenConfig=nullptr}
+12-30 11:25:04.395   268   268 I SurfaceFlinger: Current:  DisplayManagerPolicy{defaultModeId=4, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, 60.00 Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 60.00 Hz], render=[0.00 Hz, 60.00 Hz]} idleScreenConfig=nullptr}
+12-30 11:25:04.395   268   268 I SurfaceFlinger: 0 mode changes were performed under the previous policy
+12-30 11:25:04.395   268   268 D SurfaceFlinger: setDesiredMode 0 {mode={fps=60.00 Hz, modePtr={id=4, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-30 11:25:04.395   397   500 W InputChannel-JNI: Channel already disposed.
+12-30 11:25:04.395   904   904 I DroidloomIME: finish input
+12-30 11:25:04.395   904   904 I DroidloomIME: start input restarting=false editable=false
+12-30 11:25:04.395   397   440 I ImeTracker: system_server:b56f8bf4: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-30 11:25:04.395   397   418 I ImeTracker: system_server:b56f8bf4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:25:04.410   268   374 E BpTransactionCompletedListener: Failed to transact (-32)
+12-30 11:25:04.410   268   374 E BpTransactionCompletedListener: Failed to transact (-32)
+12-30 11:25:04.410   268   268 I SurfaceFlinger: Droidloom bootstrap: bufferless frame completion active
+12-30 11:25:05.640   397   610 W DroidloomChannels: Channel setup failed: IOException
+12-30 11:25:05.640   748   805 I DroidloomWidgets: Widget host channel closed (Framework channel delegation rejected); retrying
+12-30 11:25:05.657   397   862 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 11:25:06.478   268   268 I SurfaceFlinger: Retiring Denial-native output for destroyed Android task 15
+12-30 11:25:06.609   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 11:25:06.614   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 11:25:06.614   397   546 D InetDiagMessage: Destroyed live tcp sockets for uids={10081} in 10ms
+12-30 11:25:06.619   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-30 11:25:06.625   397   546 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-30 11:25:06.625   397   546 D InetDiagMessage: Destroyed live tcp sockets for uids={20081} in 11ms
+12-30 11:25:07.641   397   610 W DroidloomChannels: Channel setup failed: IOException
+12-30 11:25:07.641   748   805 I DroidloomWidgets: Widget host channel closed (Framework channel delegation rejected); retrying
+12-30 11:25:07.695   397   425 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10105/pid_3198
+12-30 11:25:07.695   240   240 I Zygote  : Process 3198 exited due to signal 9 (Killed)
+12-30 11:25:08.270   227  3317 I adbd    : host-16: connection terminated: read failed
+12-30 11:25:09.144   227   227 I adbd    : adbd service requested 'shell,v2:export ANDROID_LOG_TAGS="''"; exec logcat '-d' '-v' 'threadtime''

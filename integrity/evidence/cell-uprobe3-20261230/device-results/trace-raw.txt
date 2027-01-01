@@ -1,0 +1,18 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 6/6   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+        Thread-3-21329   [004] DBZff   467.146782: u_cov_sel_enter: (0xff10c909834c)
+        Thread-3-21329   [004] DBZff   467.146793: u_cov_load_fail: (0xff10c90a0784)
+        Thread-3-21329   [004] DBZff   467.146806: u_cov_handler: (0xff10c90a07a4)
+        Thread-3-21329   [004] DBZff   467.146809: u_cov_report: (0xff10c9098744)
+        Thread-3-21329   [004] DBZff   467.146816: u_cov_emit: (0xff10c90987fc)
+        Thread-3-21329   [004] DBZff   467.147082: u_cov_sel_skip: (0xff10c9098910)

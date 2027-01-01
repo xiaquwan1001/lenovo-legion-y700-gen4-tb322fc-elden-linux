@@ -1,0 +1,1 @@
+cat: /vendor/etc/selinux/vendor_sepolicy_vers.txt: No such file or directory

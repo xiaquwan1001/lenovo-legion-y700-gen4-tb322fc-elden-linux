@@ -1,0 +1,44 @@
+=== summary e1 ===
+tag=e1
+utc_done=2026-12-28T06:52:53Z
+am_rc=am_rc=0
+t0_epoch=1798440766.891179438
+first_seen_ms=69
+main_host_pid=2342694
+dead_ms=6695
+survival_since_t0_s_approx=6
+survival_since_first_seen_s_approx=6
+alive_at_end=0
+alive_at_60s=0
+environ_count_2000ms=40
+environ_sha_2000ms=8e4e7a3023a429cacaa0fbef797915f4e81bf7d43b8366a8fe91414829b24035
+maps_hwasan_lines_2000ms=3
+app_sys_module_stat_rc=stat_rc=0
+app_sys_module_count=module_count=1362
+mounts_lines_app=mounts_lines=341
+appsealing_lines=13
+kill_process_lines=1
+kill_20059_lines=1
+limbus_died_lines=1
+new_sealing_files=3
+boot_id_end=d7658960-3b5c-4985-b248-4c4c5b516419
+== 2026-12-28AM031127.hkr size=779 sha=930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9
+createdTime$%^2026-12-28 03:11:27AM GMT|*|GUID$%^bca5c38f-d762-3caa-98a4-33bb22d6fb4a|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^81|*|instruction_set$%^
+== 2026-12-28AM031138.ro size=89 sha=33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263
+GUID$%^58b80667-6d32-3ca9-a127-4e4edd7f8fc1|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0
+== 2026-12-28PM015221.hkr size=779 sha=66d349157be02010d907b57ca59fda6452900fd3471a3504b2f00ff4f0114119
+createdTime$%^2026-12-28 05:52:21AM GMT|*|GUID$%^b6289b0b-00b1-346f-8bce-9825216d9ab7|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^84|*|instruction_set$%^
+== 2026-12-28PM015221.ro size=703 sha=7183bff7044cf6a465e1b861b8cedafe914212a464972cb2b5e536812f8ca845
+createdTime$%^2026-12-28 05:52:21AM GMT|*|GUID$%^b6289b0b-00b1-346f-8bce-9825216d9ab7|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^73|*|instruction_set$%^
+== 2026-12-28PM015232.ro size=89 sha=8d3f45f28f9d7da8e736d82947b1e33a44b1ff7304ec336b27e8d4b2605e95b7
+GUID$%^468c1969-9d96-3db3-95ea-a601b88d8ce2|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0
+== 2026-12-28PM015232.so.hkr size=164 sha=24993d3fc4dff1ccf353e290b29058eb6dd8b046ebe80bfda34cf52475032fcc
+GUID$%^468c1969-9d96-3db3-95ea-a601b88d8ce2|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0
+== 2026-12-28PM025226.hkr size=779 sha=ead55b6b1ba90bc51944d57dd0ad8e32b2f68f0cfa81d15dba6687df3ebe5774
+createdTime$%^2026-12-28 06:52:26AM GMT|*|GUID$%^897b4386-a4d1-3152-87f6-f2a9d0cb8e50|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^70|*|instruction_set$%^
+== 2026-12-28PM025226.ro size=703 sha=06b530a2f79d8bd8f59689dd5af5bc57824340cc7bb5551948c2da2deae496e5
+createdTime$%^2026-12-28 06:52:26AM GMT|*|GUID$%^897b4386-a4d1-3152-87f6-f2a9d0cb8e50|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^60|*|instruction_set$%^
+== 2026-12-28PM025247.hkr size=779 sha=6319e358175e30c7dd13c19be4e11b4da20175fceab68e13f35fcf2daa2cc029
+createdTime$%^2026-12-28 06:52:47AM GMT|*|GUID$%^1ccd797d-dee5-3ede-a6f9-cc870a5c00e5|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0|*|hackingDetectedTimeFromLaunch$%^71|*|instruction_set$%^
+== 2026-12-28PM025247.ro size=703 sha=3db2d4fc059cc3006014b9c7c9cfc3e56320111bb052f6a32a39bce36d484bc3
+createdTime$%^2026-12-28 06:52:47AM GMT|*|GUID$%^1ccd797d-dee5-3ede-a6f9-cc870a5c00e5|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^61|*|instruction_set$%^

@@ -1,0 +1,31 @@
+## host unit tests (Linux x86_64, rustc 1.93.0, `cargo test --locked --offline -p droidloom-supervisor --lib`)
+
+-- baseline (unpatched tree)
+test result: FAILED. 170 passed; 2 failed; 2 ignored; 0 measured; 0 filtered out
+failures:
+    development::tests::physical_input_hotplug_cannot_create_nodes
+    development::tests::stop_namespace_owner_terminates_pid1_without_waiting_on_uncaught_sigterm
+
+-- E1 patch only
+test result: FAILED. 170 passed; 2 failed; 2 ignored; 0 measured; 0 filtered out
+(same two environmental failures; E1 adds no unit test)
+
+-- E2 patch only
+test result: FAILED. 171 passed; 2 failed; 2 ignored; 0 measured; 0 filtered out
+test development::tests::cell_init_environment_does_not_inherit_host_environment ... ok
+(same two environmental failures; +1 new test)
+
+## root cause of the two failures (pre-existing, environment, not patch)
+$ unshare --user --map-root-user --mount true
+unshare: 写失败：/proc/self/uid_map: 不允许的操作
+unshare_rc=1
+Both failing tests spawn `unshare --user --map-root-user --mount`; the host environment denies
+unprivileged user namespaces (/proc/self/uid_map write EPERM). Identical failure counts on baseline
+and both patched arms; untouched tests.
+
+## new E2 test assertion content
+Spawns `/usr/bin/env` with host-like env (`LANG=zh_CN.UTF-8`, `INVOCATION_ID=host-systemd`,
+`DROIDLOOM_TEST_HOST_ONLY=1`), applies configure_cell_init_environment(..., Drm), asserts:
+- LANG / INVOCATION_ID / DROIDLOOM_TEST_HOST_ONLY / MESA_LOADER_DRIVER_OVERRIDE absent
+- DROIDLOOM_CELL=1 present, LD_PRELOAD=<android hwasan compat path> present,
+  PATH=/system/bin:/system/xbin:/vendor/bin:/vendor/xbin present, ANDROID_ROOT present

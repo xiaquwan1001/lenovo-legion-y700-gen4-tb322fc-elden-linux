@@ -1,0 +1,8 @@
+[lock] acquired（1 pid=3358041）
+=== cleanup 2026-12-30T07:14:34Z ===
+rm_rc=0
+boot_id=80558b2c-c7d4-49a3-a333-2b45193de9b7
+TMP_E8F_REMAINING=1
+drwxr-xr-x 2 root root 220 12月30日 15:13 /tmp/droidloom-e8f-scripts
+=== cleanup end 2026-12-30T07:14:35Z ===
+__STEP_RC=0

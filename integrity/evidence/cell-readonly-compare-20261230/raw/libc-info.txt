@@ -1,0 +1,14 @@
+# cell libc (adb -s 10.177.0.2:5555, android sdk 37) — 2026-12-30T12:05Z
+path=/apex/com.android.runtime/lib64/bionic/libc.so
+system_symlink=/system/lib64/libc.so -> /apex/com.android.runtime/lib64/bionic/libc.so
+size=1362528
+sha256=ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6
+gnu_build_id=8b777b63cf5939692d106d72a1396cf4
+copy=raw/cell-libc.so (1362528 B, local sha256 verified same)
+other_found=/apex/com.android.runtime/lib64/bionic/hwasan/libc.so (1698672 B, sha256 ab4e87f2d47a8113a4cade29d1baca3c32cbd2910be806496257430545e92edc)
+other_found=/apex/com.android.runtime@1/lib64/bionic/libc.so (1362528 B, same sha ca50882f...)
+other_found=/apex/com.android.runtime@1/lib64/bionic/hwasan/libc.so (1698672 B, same sha ab4e87f...)
+# zuxos libc sha256: 未采集 (out of this window)
+# zuxos-side logcat backtrace (zuxos-b63-uprobe-20261230 attempt1/2, app abort) reports
+#   /apex/com.android.runtime/lib64/bionic/libc.so BuildId: 85a1677149dd58c9bc79f641cb77adea
+# != cell BuildId 8b777b63... (secondary hint only, not a sha verdict)

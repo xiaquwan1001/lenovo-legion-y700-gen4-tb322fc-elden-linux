@@ -1,0 +1,50 @@
+=== cell-uprobe3 start 2026-12-30T04:49:52Z ===
+boot_id_start=cf3d63cd-371b-47f1-abb7-2af636c68095
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds). cell u1001 is running from /etc/droidloom/cell.json; Android is ready 
+adb_devices=List of devices attached 10.177.0.2:5555	device  
+trace_root=/sys/kernel/tracing buffer_before=7 tracing_on_before=1 kprobe_before_bytes=0 uprobe_before_bytes=0
+cell_init_pid=4189 cov_path=/proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so cov_inode=598019 cov_size=1774064 cov_sha256=ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4 expect=ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4
+--- package ---
+    codePath=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+component=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+--- sealing dir before ---
+sealing_files_before=35
+--- uprobe_events ---
+p:uprobes/u_cov_sel_enter /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009734c
+p:uprobes/u_cov_sel_skip /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000097910
+p:uprobes/u_cov_load_fail /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f784
+p:uprobes/u_cov_nsec_ne /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f790
+p:uprobes/u_cov_atime_win /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000976c8
+p:uprobes/u_cov_enf_fail /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f79c
+p:uprobes/u_cov_enf_gt2 /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f7a0
+p:uprobes/u_cov_clean /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000097740
+p:uprobes/u_cov_handler /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f7a4
+p:uprobes/u_cov_report /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000097744
+p:uprobes/u_cov_emit /proc/4189/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000977fc
+trace_lines=18 trace_bytes=1014
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 6/6   #P:8
+--- event counts ---
+u_cov_sel_enter=1
+u_cov_sel_skip=1
+u_cov_load_fail=1
+u_cov_nsec_ne=0
+u_cov_atime_win=0
+u_cov_enf_fail=0
+u_cov_enf_gt2=0
+u_cov_clean=0
+u_cov_handler=1
+u_cov_report=1
+u_cov_emit=1
+--- sealing dir after ---
+new_sealing_files=3 removed_sealing_files=2
+--- cleanup tracefs ---
+after cleanup: buffer_size_kb=7 tracing_on=1 kprobe_bytes=0 uprobe_bytes=0
+u_cov_sel_enter= u_cov_sel_skip= u_cov_load_fail= u_cov_nsec_ne= u_cov_atime_win= u_cov_enf_fail= u_cov_enf_gt2= u_cov_clean= u_cov_handler= u_cov_report= u_cov_emit= 
+boot_id_end=cf3d63cd-371b-47f1-abb7-2af636c68095
+=== cell-uprobe3 end 2026-12-30T04:50:01Z ===

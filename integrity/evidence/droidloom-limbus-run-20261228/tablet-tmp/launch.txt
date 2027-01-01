@@ -1,0 +1,8 @@
+2026-12-28T03:11:27Z
+t0_epoch=1798427487.450397812
+first_seen_epoch=1798427487.679587249
+died_epoch=1798427501.449174329 (alive_after_first_seen= s; since_t0= s)
+end_epoch=1798427501.451436058
+alive_at_end=1
+survival_since_t0=
+survival_since_t0_at_end=

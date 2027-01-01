@@ -1,0 +1,21 @@
+date_utc=2026-12-30T11:18:14Z
+attempt: secilc compile/check of existing 21 valid CIL files
+command: secilc --version  -> rc=127 (command not found on host)
+command: checkpolicy -V      -> rc=127 (command not found on host)
+conclusion: secilc/CIL compile experiment NOT RUN (tool missing); no fabricated compile result.
+apt candidates (not installed by this task): secilc 3.9-1, checkpolicy 3.9-1 (universe); setools 4.6.0 (provides sesearch/seinfo); policycoreutils 3.9-2.
+once installed, candidate compile invocation (read-only inputs, output to a new prep dir, never overwrite originals):
+  secilc -o OUT_DIR/precompiled-from-cil.tmp \
+    raw/policy/system__etc__selinux__plat_sepolicy.cil \
+    raw/policy/system__etc__selinux__mapping__202404.cil \
+    raw/policy/system__etc__selinux__mapping__202404.compat.cil \
+    raw/policy/vendor__etc__selinux__vendor_sepolicy.cil \
+    raw/policy/vendor__etc__selinux__plat_pub_versioned.cil \
+    raw/policy/product__etc__selinux__product_sepolicy.cil \
+    raw/policy/system_ext__etc__selinux__system_ext_sepolicy.cil
+known limitations (why this is only a partial experiment):
+  - /odm/etc/selinux/precompiled_sepolicy (1,372,733 B, real loaded binary policy) was NOT pulled in the h0 window; only its size is known from policy-ls.txt.
+  - Missing /system/etc/selinux/plat_sepolicy_and_mapping.sha256 content (path exists on device per ls, not pulled in h0); missing odm_sepolicy.cil (device path absent per ERRATA).
+  - Mapping/version selection not independently proven: vendor plat_sepolicy_vers.txt content is shown above (7 B); mapping 202404.cil + 202404.compat.cil are present among 21 valid files, while mapping 29.0-34.0 and 202504 also present (cannot tell from CIL alone which mapping pair the platform expects).
+  - secilc 3.9 (host distro) may reject newer Android CIL keywords/version; a compile result would not equal the device's precompiled policy without matching AOSP libsepolicy version.
+  - Inputs are only the 21 valid content files in raw/policy; the 5 error-text files must not be used as policy input.

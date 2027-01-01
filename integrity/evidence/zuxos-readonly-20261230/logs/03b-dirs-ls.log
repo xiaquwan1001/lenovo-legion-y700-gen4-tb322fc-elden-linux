@@ -1,0 +1,40 @@
+date_utc=2026-12-30T11:30:06Z
+--- /odm/etc/selinux ---
+total 1364
+drwxr-xr-x 2 root root    4096 2009-01-01 08:00 .
+drwxr-xr-x 3 root root    4096 2009-01-01 08:00 ..
+-rw-r--r-- 1 root root 1372733 2009-01-01 08:00 precompiled_sepolicy
+-rw-r--r-- 1 root root      65 2009-01-01 08:00 precompiled_sepolicy.plat_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root      65 2009-01-01 08:00 precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+-rw-r--r-- 1 root root      65 2009-01-01 08:00 precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256
+--- /system/etc/selinux ---
+total 2544
+drwxr-xr-x  3 root root    4096 2009-01-01 08:00 .
+drwxr-xr-x 29 root root    4096 2009-01-01 08:00 ..
+-rw-r--r--  1 root root    1481 2009-01-01 08:00 bug_map
+drwxr-xr-x  2 root root    4096 2009-01-01 08:00 mapping
+-rw-r--r--  1 root root   48488 2009-01-01 08:00 plat_file_contexts
+-?????????  ? ?    ?          ?                ? plat_hwservice_contexts
+-rw-r--r--  1 root root    2184 2009-01-01 08:00 plat_keystore2_key_contexts
+-?????????  ? ?    ?          ?                ? plat_mac_permissions.xml
+-rw-r--r--  1 root root  120789 2009-01-01 08:00 plat_property_contexts
+-rw-r--r--  1 root root    4242 2009-01-01 08:00 plat_seapp_contexts
+-rw-r--r--  1 root root 2339518 2009-01-01 08:00 plat_sepolicy.cil
+-rw-r--r--  1 root root      65 2009-01-01 08:00 plat_sepolicy_and_mapping.sha256
+-rw-r--r--  1 root root     142 2009-01-01 08:00 plat_sepolicy_genfs_202504.cil
+-rw-r--r--  1 root root     142 2009-01-01 08:00 plat_sepolicy_genfs_202604.cil
+-rw-r--r--  1 root root   42257 2009-01-01 08:00 plat_service_contexts
+-rw-r--r--  1 root root    1469 2009-01-01 08:00 plat_tee_service_contexts
+--- /system/etc/seccomp_policy ---
+total 36
+drwxr-xr-x  2 root root 4096 2009-01-01 08:00 .
+drwxr-xr-x 29 root root 4096 2009-01-01 08:00 ..
+-rw-r--r--  1 root root   68 2009-01-01 08:00 code_coverage.arm.policy
+-rw-r--r--  1 root root   70 2009-01-01 08:00 code_coverage.arm64.policy
+-rw-r--r--  1 root root  559 2009-01-01 08:00 crash_dump.arm.policy
+-rw-r--r--  1 root root  600 2009-01-01 08:00 crash_dump.arm64.policy
+-rw-r--r--  1 root root 1473 2009-01-01 08:00 gppservice.policy
+-rw-r--r--  1 root root 1281 2009-01-01 08:00 mediacodec.policy
+-rw-r--r--  1 root root 1280 2009-01-01 08:00 mediaextractor.policy
+--- /data/local/tmp/zuxos-* pre ---
+0

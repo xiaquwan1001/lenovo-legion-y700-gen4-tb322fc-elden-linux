@@ -1,0 +1,24 @@
+== /proc/211372/root/sys/fs/selinux (E8-F app view) ==
+stat: 对 '/proc/211372/root/sys/fs/selinux' 调用 statx 失败: 没有那个文件或目录
+selinux_dir_stat_rc=1
+-- /proc/211372/root/sys/fs/selinux/load --
+stat: 对 '/proc/211372/root/sys/fs/selinux/load' 调用 statx 失败: 没有那个文件或目录
+load_stat_rc=1
+-- /proc/211372/root/sys/fs/selinux/enforce --
+stat: 对 '/proc/211372/root/sys/fs/selinux/enforce' 调用 statx 失败: 没有那个文件或目录
+enforce_stat_rc=1
+ls: 无法访问 '/proc/211372/root/sys/fs/selinux': 没有那个文件或目录
+ls_rc=2
+== /proc/211372/root/selinux_version ==
+ls: 无法访问 '/proc/211372/root/selinux_version': 没有那个文件或目录
+selinux_version_stat_rc=2
+== /proc/211372/root/sys ==
+block bus class dev devices fs 
+== /proc/211372/root/sys/fs ==
+bpf cgroup fuse 
+== /proc/211372/root/sys/class ==
+power_supply 
+== app namespace mounts ==
+mounts_lines=340
+/dev/loop0 /sys erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /sys tmpfs ro,nosuid,nodev,noexec,relatime,mode=755 0 0

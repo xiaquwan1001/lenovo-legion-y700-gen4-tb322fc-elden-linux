@@ -1,0 +1,5 @@
+component=No activity found
+keyguard_dismiss=
+wakeup=
+pkg_info=  mCurrentFocus=Window{2aa3dae u0 NotificationShade}
+  mFocusedApp=ActivityRecord{201372563 u0 com.android.settings/.FallbackHome t2, isEmbedded=false}

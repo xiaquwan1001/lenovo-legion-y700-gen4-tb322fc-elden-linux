@@ -1,0 +1,9 @@
+window_start=2026-12-30T08:35:50Z
+lock=DEVICE_LOCK_HELD=1 pid=4004948
+serial=HA2EXB0E
+expected_lib_sha=ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4
+window_end=2026-12-30T08:38:30Z
+slot_switch_a_rc=0
+slot_switch_b_rc=1
+su_ok=0 probe=0 lib= lib_sha= lib_sha_ok=0
+linux_boot_id_final=23663c38-369d-4ce6-95a0-e36a980d3a91

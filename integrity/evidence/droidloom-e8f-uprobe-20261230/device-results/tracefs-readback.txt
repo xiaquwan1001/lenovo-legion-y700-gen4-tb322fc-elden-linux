@@ -1,0 +1,12 @@
+=== tracefs-readback 2026-12-30T08:24:48Z ===
+boot_id=80558b2c-c7d4-49a3-a333-2b45193de9b7
+buffer_size_kb=7 tracing_on=1 kprobe_events_bytes=0 uprobe_events_bytes=0
+uprobe_dirs=0 kprobe_dirs=0 trace_bytes=515
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds). cell u1001 is running from /etc/droidloom/cell.json; Android is ready 
+--- /usr/bin/droidloom* shas ---
+9ea1173cc823f4c29bf969dd7ad196ea5efffc7c0e16e3288201a205892be9bc  /usr/bin/droidloom-supervisor
+e11034ddc0a4bcb361804845d642c15c7f4ce16f77d5be64ed21d1b66dd51c3c  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+cell_json_sha=b5b32135aa30f6c3eea5be47b052b72a50f11e64f8ea37e7aec09fd79dddc147
+interposer=c4e9e1871e06d98630b4cfb2d8c4bd27a6b91a79a3fca658d2ffce2282d5a944  /usr/lib/droidloom/current/lib64/libdroidloom_selinux_compat.so
+=== tracefs-readback end 2026-12-30T08:24:48Z ===

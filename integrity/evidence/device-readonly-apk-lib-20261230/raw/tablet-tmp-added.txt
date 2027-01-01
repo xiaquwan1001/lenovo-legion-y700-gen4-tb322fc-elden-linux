@@ -1,0 +1,7 @@
+comm: file 1 is not in sorted order
+comm: file 2 is not in sorted order
+fixture-readback-restore.sh
+fixture-screen-teardown.sh
+.font-unix
+.ICE-unix
+comm: input is not in sorted order

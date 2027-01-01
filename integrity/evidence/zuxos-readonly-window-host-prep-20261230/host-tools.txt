@@ -1,0 +1,57 @@
+date_utc=2026-12-30T11:17:58Z
+--- tool presence ---
+sepolicy-analyze   MISSING
+sesearch           MISSING
+seinfo             MISSING
+secilc             MISSING
+checkpolicy        MISSING
+checkmodule        MISSING
+shellcheck         PRESENT /usr/bin/shellcheck
+bash               PRESENT /usr/bin/bash
+python3            PRESENT /usr/bin/python3
+--- apt candidates (not installed) ---
+[checkpolicy]
+checkpolicy:
+  已安装：(无)
+  候选： 3.9-1
+  版本列表：
+     3.9-1 500
+        500 https://mirrors.ustc.edu.cn/ubuntu resolute/universe amd64 Packages
+[secilc]
+secilc:
+  已安装：(无)
+  候选： 3.9-1
+  版本列表：
+     3.9-1 500
+        500 https://mirrors.ustc.edu.cn/ubuntu resolute/universe amd64 Packages
+[setools]
+setools:
+  已安装：(无)
+  候选： 4.6.0-2build3
+  版本列表：
+     4.6.0-2build3 500
+        500 https://mirrors.ustc.edu.cn/ubuntu resolute/universe amd64 Packages
+[policycoreutils]
+policycoreutils:
+  已安装：(无)
+  候选： 3.9-2
+  版本列表：
+     3.9-2 500
+        500 https://mirrors.ustc.edu.cn/ubuntu resolute/universe amd64 Packages
+--- apt search sepolicy-analyze ---
+android-libsepol - Security-Policy Linux for Android
+android-libsepol-dev - Security-Policy Linux for Android - Development files
+python3-sepolicy - Python binding for SELinux Policy Analyses
+--- direct unavailable attempts ---
+$ secilc --version
+bash: 行 1: secilc: 未找到命令
+rc=127
+$ checkpolicy -V
+bash: 行 1: checkpolicy: 未找到命令
+rc=127
+$ sepolicy-analyze
+bash: 行 1: sepolicy-analyze: 未找到命令
+rc=127
+$ sesearch --version
+bash: 行 1: sesearch: 未找到命令
+rc=127

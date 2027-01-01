@@ -1,0 +1,28 @@
+## A/B (same-env rebuild baseline vs E1/E2 patched supervisor, host-only)
+
+## non-anonymous defined-symbol diff
+-- baseline -> e1: added=['droidloom_supervisor::development::expose_module_sysfs'] removed=['__CortexA53843419_150004']
+-- baseline -> e2: added=['droidloom_supervisor::development::configure_cell_init_environment']
+   removed=['__CortexA53843419_150004', 'std::sys::process::env::CommandEnv::remove']
+
+## function byte sizes (nm -S)
+baseline: mount_proc_and_sys=0xcbc enter_development_cell=0x1d80
+e1      : mount_proc_and_sys=0xcd8 expose_module_sysfs=0x338 enter_development_cell=0x1d80
+e2      : mount_proc_and_sys=0xcbc enter_development_cell=0x1bd8 configure_cell_init_environment=0x1bc
+
+## targeted string counts (strings -a | grep -Fc)
+/sys/module                                             baseline=1 e1=1 e2=1
+stat host module sysfs                                  baseline=0 e1=1 e2=0
+create synthetic module sysfs directory                 baseline=0 e1=1 e2=0
+host /sys/module is not a directory                     baseline=0 e1=1 e2=0
+DROIDLOOM_CELL                                          baseline=1 e1=1 e2=1
+LD_PRELOAD                                              baseline=1 e1=1 e2=1
+/system/lib64/bootstrap/libclang_rt.hwasan-aarch64-android.so baseline=1 e1=1 e2=1
+
+## string diff summary
+E1 adds only the expose_module_sysfs symbol + 3 new error/context strings (`stat host module sysfs`,
+`host /sys/module is not a directory`, `create synthetic module sysfs directory`) and the `/sys/module`
+literal; other strings unchanged.
+E2 keeps DROIDLOOM_CELL/LD_PRELOAD/hwasan path and adds no new literal; drops `CommandEnv::remove`
+(the three `env_remove` calls are gone), adds configure_cell_init_environment symbol.
+Both: same NEEDED libs (libgcc_s.so.1, libc.so.6), max GLIBC_2.39, PIE aarch64, not stripped.

@@ -1,0 +1,3 @@
+# cmd: adb -s HA2EXB0E shell "getprop ro.build.fingerprint"
+# rc: 0
+Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys

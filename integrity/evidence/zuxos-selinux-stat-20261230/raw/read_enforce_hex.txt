@@ -1,0 +1,4 @@
+# cmd: adb -s HA2EXB0E shell "cat /sys/fs/selinux/enforce 2>&1 | od -c | head"
+# rc: 0
+0000000   1
+0000001

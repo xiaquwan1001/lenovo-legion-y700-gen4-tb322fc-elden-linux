@@ -1,0 +1,2 @@
+ls: /sys/fs/selinux: No such file or directory
+__rc=1

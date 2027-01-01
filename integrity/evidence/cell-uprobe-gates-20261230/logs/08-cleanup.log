@@ -1,0 +1,8 @@
+[lock] acquired（1 pid=220625）
+=== cleanup 2026-12-30T09:52:23Z ===
+rm_rc=0
+boot_id=81d3291f-0258-457f-abc8-f9e2255c8a03
+TMP_REMAINING=1
+drwxr-xr-x 2 root root 220 12月30日 17:51 /tmp/droidloom-gates-scripts
+=== cleanup end 2026-12-30T09:52:24Z ===
+__STEP_RC=0

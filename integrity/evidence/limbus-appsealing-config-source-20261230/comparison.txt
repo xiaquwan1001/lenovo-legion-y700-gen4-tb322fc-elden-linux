@@ -1,0 +1,83 @@
+base.apk 34559864 27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df
+split_config.arm64_v8a.apk 70592496 a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18
+cell-libandroid_runtime.so 3049352 d1813f941610e745fed17043c58ceb9948dceeaa5c7a4adb7766bc0d6cbaac5f
+cell_build_id=c03dc1794674efb0b54099259ed8bfa4
+cell_libc=match zuxos_runtime=match zuxos_libc=match
+boots=_b->_a->_b screen=Off/4/4
+tablet_tmp_counts=20->22->21->20->19
+tablet_tmp_fixture_residue=0 systemd_added=1 systemd_removed=2
+cell_tmp_count=2 cell_tmp_delta=0
+recorded_lock=free offline_check=PASS
+cell arm64_app_filter bytes 536 insns 67 sha256 53a39888d8c40716be765e8c35b17e9f61f9af0d30e05b4150ab0b3863347ff4
+cell arm_app_filter bytes 1176 insns 147 sha256 8a88fe37bc738faae05e2409d80db0316ca449f0d688bba573cbb064e2790325
+ROM === arm64_app_filter @ vaddr 0x99eb0 (552 B = 69 sock_filter) sha256=f6445c637a8fb561132f3fb5439f6801733f271081e8e7189dabae14e4f3f910 size_var=69
+ROM === arm_app_filter @ vaddr 0x99a20 (1160 B = 145 sock_filter) sha256=4b4cbec11375931eec3cf11271f59e7c3413c7a4bdc3bba5ec5b9e027395a24e size_var=145
+cell arm64 app arg_loads=0 nr198(16,3,0) SECCOMP_RET_ALLOW (0x7fff0000) steps 13 allowed[0,2047] 227
+ZUXOS arm64 app arg_loads=0 nr198(16,3,0) SECCOMP_RET_ALLOW (0x7fff0000) steps 13 allowed[0,2047] 220
+arm64 app [0,2047] only cell [437, 439, 452, 463, 464, 465, 466]
+arm64 app [0,2047] only ZUXOS []
+trace sha256 e7a5288cfff076c578f73c07b6c82a14c94a8deb28aed9a653f5ed3121bf57e6 rows 139 unique names 30
+APK pair base.apk 34559864 27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df
+scanned base.apk 249 uncompressed 100396633 AppSealing assets 21
+content AndroidManifest.xml AppSealing,config,sealing
+member assets/AppSealing/0.s local_header 10982 method 0 compressed 1886 bytes 1886 H=7.915 sha256 9f62f023c965c2ba1ad438f67bd63035d394bac7997e99957a6200bf1e27b609
+member assets/AppSealing/0.t local_header 12922 method 0 compressed 65664 bytes 65664 H=7.995 sha256 a80078bb5718a2b6069d89cef2659c7df514005199bcd3d0397a40d8ef85f859
+member assets/AppSealing/1.s local_header 78640 method 0 compressed 1844 bytes 1844 H=7.903 sha256 52c9c0f97451257278b055f832f77d23afc86db3f26014e7304cac675f3ca24a
+member assets/AppSealing/1.t local_header 80536 method 0 compressed 60182 bytes 60182 H=7.995 sha256 8338d8a741252f36b249602b09af2ee464994b9de98c9a9b5a3e84530a78ee55
+member assets/AppSealing/2.t local_header 140770 method 8 compressed 61025 bytes 61508 H=7.995 sha256 bdcb08968d6f98f9430354fd6fb961947a7037e69e0d222bba8f231346e46893
+member assets/AppSealing/3.t local_header 201846 method 0 compressed 512 bytes 512 H=7.566 sha256 f00bf6b4e45782f0cf3152fe7954c2df74994bd91b776a857d9302b0acad7344
+member assets/AppSealing/4.t local_header 202412 method 0 compressed 32 bytes 32 H=4.938 sha256 50fda0fe71a3e51f5ea5b5a752edd2ecb4f8c72d10a32d4301a0dc1a700a4b2f
+member assets/AppSealing/5.t local_header 202496 method 8 compressed 61214 bytes 61343 H=7.995 sha256 899927949f9d4ad94acca12204489423063024d0e6ac3be9903a729c4b398e20
+member assets/AppSealing/a1 local_header 263761 method 0 compressed 20 bytes 20 H=3.984 sha256 f4229fbe752ca068a9cb359d49e8efe67f61d20b5d78f53037878dbaca073f5a
+member assets/AppSealing/a3 local_header 263832 method 0 compressed 20 bytes 20 H=4.322 sha256 bb227834af67d4ac8ff4844214cd4f0d1d77239a20f049e862cde5ca9d48f37f
+member assets/AppSealing/aslc local_header 263904 method 0 compressed 6700 bytes 6700 H=7.973 sha256 238227a1a1a3d7e0e8a777ecc9564cac455927a034cd18c1af4a61fee4c9b709
+member assets/AppSealing/bu local_header 270656 method 0 compressed 54 bytes 54 H=5.644 sha256 3a5a1ae9c8e55e5d20d48f2542f211ffe44c44d3f90d59d8de30b66e7e32f001
+member assets/AppSealing/di local_header 270762 method 0 compressed 87936 bytes 87936 H=7.998 sha256 5c79ee01b6df123d4f890f0da18ab39e9e5329de140a2f87f369271080115b53
+member assets/AppSealing/hr local_header 358748 method 8 compressed 7883 bytes 7904 H=7.980 sha256 a6c7cfe180715948eb763deafb94c1362a5c2ac3da053087c6a5d8f7f7129d9c
+member assets/AppSealing/rv local_header 366681 method 0 compressed 14 bytes 14 H=3.664 sha256 8f525ec10fce859871662697a15671a7e029044aef874e9c68c3301e18e6d080
+member assets/AppSealing/s1 local_header 366746 method 0 compressed 40 bytes 40 H=5.322 sha256 fbb4c3d286f8b6c27471ecd956dbaae15b1b494a8ab8546ac57b9a688f64619e
+member assets/AppSealing/s3 local_header 366836 method 0 compressed 40 bytes 40 H=5.122 sha256 26a9bf86ff5ed0bae8109d4f2a66b41948c69f1b61a31d1c1c7575f70fc6cd95
+member assets/AppSealing/si local_header 366928 method 8 compressed 145122 bytes 207725 H=6.991 sha256 521de3c4a6cbea9f691d9e7859066052cba9bb61b4d35b6bbdfea3e62f93557d
+member assets/AppSealing/x0 local_header 512100 method 0 compressed 75 bytes 75 H=5.952 sha256 0964152c1f3053619c66c10023f932ce281291e5d870043cf19a095bf402f003
+member assets/AppSealing/x1 local_header 512227 method 0 compressed 51 bytes 51 H=5.462 sha256 a33855c9bd66bb365ffae410caa86c7f5988d61803465bd3eb4bb6b2cbc2382b
+member assets/AppSealing/x3 local_header 512331 method 0 compressed 88 bytes 88 H=6.224 sha256 37fc385ff5c08a53a65a17995e29fb49e55315d9a5192aa99d3b3b88c3d580bb
+content assets/bin/Data/Managed/Metadata/global-metadata.dat config,policy
+content assets/bin/Data/Managed/Resources/System.Data.dll-resources.dat config
+content assets/bin/Data/Managed/Resources/System.Text.Json.dll-resources.dat config,policy
+content assets/bin/Data/Resources/unity default resources config
+content assets/bin/Data/ScriptingAssemblies.json config
+content assets/bin/Data/globalgamemanagers config,policy
+content assets/bin/Data/globalgamemanagers.assets.split0 config,policy
+content assets/bin/Data/globalgamemanagers.assets.split1 config,policy
+member assets/sealed1.dex local_header 21878026 method 0 compressed 76624 bytes 76624 H=7.998 sha256 055404979359ceea7b76eecfe012e60dff265ab9157935eed3add289526032ca
+member assets/sealed2.dex local_header 21954700 method 8 compressed 1251898 bytes 1252038 H=7.998 sha256 09ee3256107c8f5511a6a5f38882b780c3e4e803c4352d2ccaa5c8aa3ca4b235
+content classes.dex AppSealing,ENV_CPU_ABI,config,policy,sealing
+content classes2.dex config,policy
+content client_analytics.proto config
+content res/xml/com_android_billingclient_phenotype.xml config
+APK pair split_UnityDataAssetPack.apk 1450719451 36bb68e0b6a80bb063e2fd5454c23339c230319492a7a711dd4d9ba62d84114c
+APK pair split_config.arm64_v8a.apk 70592496 a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18
+scanned split_config.arm64_v8a.apk 26 uncompressed 242397188 AppSealing assets 0
+content AndroidManifest.xml config
+content lib/arm64-v8a/libFirebaseCppApp-12_10_1.so config
+content lib/arm64-v8a/libFirebaseCppAppCheck.so config
+member lib/arm64-v8a/libcovault-appsec.so local_header 1810527 method 8 compressed 781734 bytes 1774064 H=6.576 sha256 ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4
+  literal Emulator_Detection file_offsets 0x157858
+  literal Root_Detection file_offsets 0x157848
+  literal Emulator_ProductName file_offsets 0x157870
+  literal HoudiniSystem file_offsets 0x1578b8
+  literal ENV_CPU_ABI file_offsets 0x1549e8,0x1549f8
+  section .rodata file_offset 1363392 bytes 63152
+  section .data.rel.ro file_offset 1627744 bytes 20912
+  section .data file_offset 1654784 bytes 117712
+content lib/arm64-v8a/libcovault-appsec.so AppSealing,ENV_CPU_ABI,Emulator_Detection,Emulator_ProductName,HoudiniSystem,Root_Detection,config,policy,sealing
+content lib/arm64-v8a/libcrashlytics-common.so policy
+content lib/arm64-v8a/libfmod.so config,policy
+content lib/arm64-v8a/libil2cpp.so config,policy
+content lib/arm64-v8a/libresonanceaudio.so config
+content lib/arm64-v8a/libswappywrapper.so config
+content lib/arm64-v8a/libunity.so config,policy
+content lib/arm64-v8a/libvkquality.so config
+ordered v8/v12 LE32 stride=20 matching members []
+members by keyword Emulator_Detection=1 Root_Detection=1 Emulator_ProductName=1 HoudiniSystem=1 ENV_CPU_ABI=2 ALL_DEVICE=0 AppSealing=3 .sPK=0 sealing=3 policy=12 config=23
+unique model substrings 0 / 30

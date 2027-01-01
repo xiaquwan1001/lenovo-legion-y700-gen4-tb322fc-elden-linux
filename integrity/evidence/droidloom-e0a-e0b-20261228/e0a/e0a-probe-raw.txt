@@ -1,0 +1,234 @@
+[lock] acquired（1 pid=2336514）
+=== E0A wrapper start 2026-12-28T05:50:00Z ===
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds).
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+adb_devices:
+List of devices attached
+10.177.0.2:5555	device
+
+--- cell probe output ---
+PROBE_TS=2026-12-28T05:50:00Z
+PROBE_ID=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs)
+PROBE_PATH_ENV=/product/bin:/apex/com.android.runtime/bin:/apex/com.android.art/bin:/apex/com.android.virt/bin:/system_ext/bin:/system/bin:/system/xbin:/odm/bin:/vendor/bin:/vendor/xbin
+PROBE_UNAME=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 Toybox
+PROBE_GETPROP_FINGERPRINT=Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+PROBE_COMMAND_V_SU=rc=1
+
+=== CONTROLS_POSITIVE (known-present; probe has-teeth) ===
+present	/system/bin/sh	ctrl_pos	stat_rc=0	test_e=yes	test_L=no	stat=  File: /system/bin/sh 	ls_rc=0	ls=-rwxr-xr-x 1 root shell 334840 2009-01-01 08:00 /system/bin/sh
+present	/system/bin/init	ctrl_pos	stat_rc=0	test_e=yes	test_L=no	stat=  File: /system/bin/init 	ls_rc=0	ls=-rwxr-xr-x 1 root root 2606456 2026-12-26 02:59 /system/bin/init
+present	/system/build.prop	ctrl_pos	stat_rc=0	test_e=yes	test_L=no	stat=  File: /system/build.prop 	ls_rc=0	ls=-rw-r--r-- 1 root root 5804 2026-12-28 13:35 /system/build.prop
+present	/system	ctrl_pos	stat_rc=0	test_e=yes	test_L=no	stat=  File: /system 	ls_rc=0	ls=drwxr-xr-x 13 root root 290 2009-01-01 08:00 /system
+present	/data	ctrl_pos	stat_rc=0	test_e=yes	test_L=no	stat=  File: /data 	ls_rc=0	ls=drwxrwx--x 51 system system 4096 2026-12-28 13:35 /data
+present	/proc/self/status	ctrl_pos	stat_rc=0	test_e=yes	test_L=no	stat=  File: /proc/self/status 	ls_rc=0	ls=-r--r--r-- 1 shell shell 0 2026-12-28 13:50 /proc/self/status
+present	/sys	ctrl_pos	stat_rc=0	test_e=yes	test_L=no	stat=  File: /sys 	ls_rc=0	ls=drwxr-xr-x 8 root root 160 2026-12-28 13:35 /sys
+=== CONTROLS_NEGATIVE (known/expected-absent; probe-zeros) ===
+absent	/system/bin/su	ctrl_neg	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/bin/su': No such file or directory	ls_rc=1	ls=ls: /system/bin/su: No such file or directory
+absent	/system/xbin/su	ctrl_neg	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/xbin/su': No such file or directory	ls_rc=1	ls=ls: /system/xbin/su: No such file or directory
+absent	/sbin/su	ctrl_neg	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sbin/su': No such file or directory	ls_rc=1	ls=ls: /sbin/su: No such file or directory
+absent	/vendor/bin/su	ctrl_neg	stat_rc=1	test_e=no	test_L=no	stat=stat: '/vendor/bin/su': No such file or directory	ls_rc=1	ls=ls: /vendor/bin/su: No such file or directory
+absent	/vendor/xbin/su	ctrl_neg	stat_rc=1	test_e=no	test_L=no	stat=stat: '/vendor/xbin/su': No such file or directory	ls_rc=1	ls=ls: /vendor/xbin/su: No such file or directory
+=== PATHS_97 (unprobed early-batch paths) ===
+absent	/.subackup	root_dot	stat_rc=1	test_e=no	test_L=no	stat=stat: '/.subackup': No such file or directory	ls_rc=1	ls=ls: /.subackup: No such file or directory
+absent	//sys/devices/virtual/misc/vboxguest	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '//sys/devices/virtual/misc/vboxguest': No such file or directory	ls_rc=1	ls=ls: //sys/devices/virtual/misc/vboxguest: Invalid argument
+absent	//sys/devices/virtual/misc/vboxuser	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '//sys/devices/virtual/misc/vboxuser': No such file or directory	ls_rc=1	ls=ls: //sys/devices/virtual/misc/vboxuser: Invalid argument
+absent	//sys/module	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '//sys/module': No such file or directory	ls_rc=1	ls=ls: //sys/module: No such file or directory
+absent	//sys/module/vboxsf	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '//sys/module/vboxsf': No such file or directory	ls_rc=1	ls=ls: //sys/module/vboxsf: No such file or directory
+present	//system/priv-app	root_or_emu_system	stat_rc=0	test_e=yes	test_L=no	stat=  File: //system/priv-app 	ls_rc=0	ls=drwxr-xr-x 44 root root 1157 2009-01-01 08:00 //system/priv-app
+absent	//system/priv-app/LDAppStore	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '//system/priv-app/LDAppStore': No such file or directory	ls_rc=1	ls=ls: //system/priv-app/LDAppStore: Invalid argument
+denied	/data/adb/magisk_simple	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/adb/magisk_simple': Permission denied	ls_rc=1	ls=ls: /data/adb/magisk_simple: Permission denied
+absent	/data/app/eu.chainfire.supersu-1.apk	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/app/eu.chainfire.supersu-1.apk': No such file or directory	ls_rc=1	ls=ls: /data/app/eu.chainfire.supersu-1.apk: Invalid argument
+absent	/data/misc/profiles/cur/0/com.bignox.appcenter	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/misc/profiles/cur/0/com.bignox.appcenter': No such file or directory	ls_rc=1	ls=ls: /data/misc/profiles/cur/0/com.bignox.appcenter: Invalid argument
+absent	/data/misc/profiles/cur/0/com.microvirt.memuime	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/misc/profiles/cur/0/com.microvirt.memuime': No such file or directory	ls_rc=1	ls=ls: /data/misc/profiles/cur/0/com.microvirt.memuime: Invalid argument
+absent	/data/misc/profiles/cur/0/eu.chainfire.suhide	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/misc/profiles/cur/0/eu.chainfire.suhide': No such file or directory	ls_rc=1	ls=ls: /data/misc/profiles/cur/0/eu.chainfire.suhide: Invalid argument
+absent	/data/misc/profiles/ref/com.bignox.appcenter	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/misc/profiles/ref/com.bignox.appcenter': No such file or directory	ls_rc=1	ls=ls: /data/misc/profiles/ref/com.bignox.appcenter: Invalid argument
+absent	/data/misc/profiles/ref/com.microvirt.memuime	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/misc/profiles/ref/com.microvirt.memuime': No such file or directory	ls_rc=1	ls=ls: /data/misc/profiles/ref/com.microvirt.memuime: Invalid argument
+absent	/data/misc/profiles/ref/eu.chainfire.suhide	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/misc/profiles/ref/eu.chainfire.suhide': No such file or directory	ls_rc=1	ls=ls: /data/misc/profiles/ref/eu.chainfire.suhide: Invalid argument
+absent	/data/user/0/com.android.ld.appstore	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/user/0/com.android.ld.appstore': No such file or directory	ls_rc=1	ls=ls: /data/user/0/com.android.ld.appstore: Invalid argument
+absent	/data/user/0/com.bignox.appcenter	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/user/0/com.bignox.appcenter': No such file or directory	ls_rc=1	ls=ls: /data/user/0/com.bignox.appcenter: Invalid argument
+absent	/data/user/0/com.ldmnq.launcher3	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/user/0/com.ldmnq.launcher3': No such file or directory	ls_rc=1	ls=ls: /data/user/0/com.ldmnq.launcher3: Invalid argument
+absent	/data/user_de/0/com.bignox.appcenter	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/user_de/0/com.bignox.appcenter': No such file or directory	ls_rc=1	ls=ls: /data/user_de/0/com.bignox.appcenter: Invalid argument
+absent	/data/user_de/0/com.ldmnq.launcher3	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/user_de/0/com.ldmnq.launcher3': No such file or directory	ls_rc=1	ls=ls: /data/user_de/0/com.ldmnq.launcher3: Invalid argument
+absent	/data/user_de/0/com.microvirt.memuime	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/user_de/0/com.microvirt.memuime': No such file or directory	ls_rc=1	ls=ls: /data/user_de/0/com.microvirt.memuime: Invalid argument
+absent	/data/user_de/0/eu.chainfire.suhide	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/data/user_de/0/eu.chainfire.suhide': No such file or directory	ls_rc=1	ls=ls: /data/user_de/0/eu.chainfire.suhide: Invalid argument
+absent	/dev/.magisk.unblock	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/dev/.magisk.unblock': No such file or directory	ls_rc=1	ls=ls: /dev/.magisk.unblock: No such file or directory
+absent	/dev/.su.d	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/dev/.su.d': No such file or directory	ls_rc=1	ls=ls: /dev/.su.d: No such file or directory
+present	/dev/__properties__/u:object_r:build_bootimage_prop:s0	root_or_dev	stat_rc=0	test_e=yes	test_L=no	stat=  File: /dev/__properties__/u:object_r:build_bootimage_prop:s0 	ls_rc=0	ls=-r--r--r-- 1 root root 131072 2026-12-28 13:35 /dev/__properties__/u:object_r:build_bootimage_prop:s0
+absent	/init.remixos.keymap.rc	emu_init	stat_rc=1	test_e=no	test_L=no	stat=stat: '/init.remixos.keymap.rc': No such file or directory	ls_rc=1	ls=ls: /init.remixos.keymap.rc: No such file or directory
+absent	/magisk/xposed/system/lib/libart-compiler.so	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/magisk/xposed/system/lib/libart-compiler.so': No such file or directory	ls_rc=1	ls=ls: /magisk/xposed/system/lib/libart-compiler.so: Invalid argument
+absent	/magisk/xposed/system/lib/libart-disassembler.so	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/magisk/xposed/system/lib/libart-disassembler.so': No such file or directory	ls_rc=1	ls=ls: /magisk/xposed/system/lib/libart-disassembler.so: Invalid argument
+absent	/magisk/xposed/system/lib/libart.so	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/magisk/xposed/system/lib/libart.so': No such file or directory	ls_rc=1	ls=ls: /magisk/xposed/system/lib/libart.so: Invalid argument
+absent	/magisk/xposed/system/lib/libsigchain.so	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/magisk/xposed/system/lib/libsigchain.so': No such file or directory	ls_rc=1	ls=ls: /magisk/xposed/system/lib/libsigchain.so: Invalid argument
+absent	/proc/28481/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28481/status': No such file or directory	ls_rc=1	ls=ls: /proc/28481/status: No such file or directory
+absent	/proc/28481/task	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28481/task': No such file or directory	ls_rc=1	ls=ls: /proc/28481/task: No such file or directory
+absent	/proc/28484/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28484/status': No such file or directory	ls_rc=1	ls=ls: /proc/28484/status: No such file or directory
+absent	/proc/28485/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28485/status': No such file or directory	ls_rc=1	ls=ls: /proc/28485/status: No such file or directory
+absent	/proc/28487/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28487/status': No such file or directory	ls_rc=1	ls=ls: /proc/28487/status: No such file or directory
+absent	/proc/28488/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28488/status': No such file or directory	ls_rc=1	ls=ls: /proc/28488/status: No such file or directory
+absent	/proc/28489/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28489/status': No such file or directory	ls_rc=1	ls=ls: /proc/28489/status: No such file or directory
+absent	/proc/28490/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28490/status': No such file or directory	ls_rc=1	ls=ls: /proc/28490/status: No such file or directory
+absent	/proc/28491/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28491/status': No such file or directory	ls_rc=1	ls=ls: /proc/28491/status: No such file or directory
+absent	/proc/28492/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28492/status': No such file or directory	ls_rc=1	ls=ls: /proc/28492/status: No such file or directory
+absent	/proc/28493/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28493/status': No such file or directory	ls_rc=1	ls=ls: /proc/28493/status: No such file or directory
+absent	/proc/28497/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28497/status': No such file or directory	ls_rc=1	ls=ls: /proc/28497/status: No such file or directory
+absent	/proc/28499/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28499/status': No such file or directory	ls_rc=1	ls=ls: /proc/28499/status: No such file or directory
+absent	/proc/28517/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28517/status': No such file or directory	ls_rc=1	ls=ls: /proc/28517/status: No such file or directory
+absent	/proc/28532/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28532/status': No such file or directory	ls_rc=1	ls=ls: /proc/28532/status: No such file or directory
+absent	/proc/28535/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28535/status': No such file or directory	ls_rc=1	ls=ls: /proc/28535/status: No such file or directory
+absent	/proc/28537/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28537/status': No such file or directory	ls_rc=1	ls=ls: /proc/28537/status: No such file or directory
+absent	/proc/28538/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28538/status': No such file or directory	ls_rc=1	ls=ls: /proc/28538/status: No such file or directory
+absent	/proc/28539/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28539/status': No such file or directory	ls_rc=1	ls=ls: /proc/28539/status: No such file or directory
+absent	/proc/28542/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28542/status': No such file or directory	ls_rc=1	ls=ls: /proc/28542/status: No such file or directory
+absent	/proc/28543/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28543/status': No such file or directory	ls_rc=1	ls=ls: /proc/28543/status: No such file or directory
+absent	/proc/28544/status	proc_zuxos_pid	stat_rc=1	test_e=no	test_L=no	stat=stat: '/proc/28544/status': No such file or directory	ls_rc=1	ls=ls: /proc/28544/status: No such file or directory
+present	/proc/modules	proc_zuxos_pid	stat_rc=0	test_e=yes	test_L=no	stat=  File: /proc/modules 	ls_rc=0	ls=-r--r--r-- 1 root root 0 2026-12-28 13:47 /proc/modules
+absent	/sbin/.magisk	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sbin/.magisk': No such file or directory	ls_rc=1	ls=ls: /sbin/.magisk: No such file or directory
+absent	/sbin/magiskhide	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sbin/magiskhide': No such file or directory	ls_rc=1	ls=ls: /sbin/magiskhide: No such file or directory
+absent	/sbin/magiskpolicy	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sbin/magiskpolicy': No such file or directory	ls_rc=1	ls=ls: /sbin/magiskpolicy: No such file or directory
+absent	/storage/emulated/0/Android/data/com.android.ld.appstore/files	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/storage/emulated/0/Android/data/com.android.ld.appstore/files': No such file or directory	ls_rc=1	ls=ls: /storage/emulated/0/Android/data/com.android.ld.appstore/files: Invalid argument
+absent	/storage/emulated/0/Android/data/com.redfinger.appstore	emu_profile_data	stat_rc=1	test_e=no	test_L=no	stat=stat: '/storage/emulated/0/Android/data/com.redfinger.appstore': No such file or directory	ls_rc=1	ls=ls: /storage/emulated/0/Android/data/com.redfinger.appstore: Invalid argument
+absent	/su/bin/daemonsu	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/su/bin/daemonsu': No such file or directory	ls_rc=1	ls=ls: /su/bin/daemonsu: No such file or directory
+absent	/su/bin/su	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/su/bin/su': No such file or directory	ls_rc=1	ls=ls: /su/bin/su: No such file or directory
+absent	/su/xbin/su	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/su/xbin/su': No such file or directory	ls_rc=1	ls=ls: /su/xbin/su: No such file or directory
+absent	/subin	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/subin': No such file or directory	ls_rc=1	ls=ls: /subin: No such file or directory
+absent	/subin/daemonsu	root_or_dev	stat_rc=1	test_e=no	test_L=no	stat=stat: '/subin/daemonsu': No such file or directory	ls_rc=1	ls=ls: /subin/daemonsu: No such file or directory
+absent	/sys/bus/pci/drivers/vboxguest/bind	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/bus/pci/drivers/vboxguest/bind': No such file or directory	ls_rc=1	ls=ls: /sys/bus/pci/drivers/vboxguest/bind: Invalid argument
+absent	/sys/bus/pci/drivers/vboxguest/uevent	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/bus/pci/drivers/vboxguest/uevent': No such file or directory	ls_rc=1	ls=ls: /sys/bus/pci/drivers/vboxguest/uevent: Invalid argument
+absent	/sys/bus/pci/drivers/vboxguest/unbind	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/bus/pci/drivers/vboxguest/unbind': No such file or directory	ls_rc=1	ls=ls: /sys/bus/pci/drivers/vboxguest/unbind: Invalid argument
+absent	/sys/bus/platform/drivers/vfb_redfinger	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/bus/platform/drivers/vfb_redfinger': No such file or directory	ls_rc=1	ls=ls: /sys/bus/platform/drivers/vfb_redfinger: Invalid argument
+absent	/sys/class/redfinger_sensor	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/class/redfinger_sensor': No such file or directory	ls_rc=1	ls=ls: /sys/class/redfinger_sensor: Invalid argument
+absent	/sys/devices/virtual/misc/vboxguest/dev	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/misc/vboxguest/dev': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/misc/vboxguest/dev: Invalid argument
+absent	/sys/devices/virtual/misc/vboxguest/power	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/misc/vboxguest/power': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/misc/vboxguest/power: Invalid argument
+absent	/sys/devices/virtual/misc/vboxguest/uevent	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/misc/vboxguest/uevent': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/misc/vboxguest/uevent: Invalid argument
+absent	/sys/devices/virtual/misc/vboxuser	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/misc/vboxuser': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/misc/vboxuser: Invalid argument
+absent	/sys/devices/virtual/misc/vboxuser/dev	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/misc/vboxuser/dev': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/misc/vboxuser/dev: Invalid argument
+absent	/sys/devices/virtual/misc/vboxuser/power	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/misc/vboxuser/power': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/misc/vboxuser/power: Invalid argument
+absent	/sys/devices/virtual/misc/vboxuser/uevent	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/misc/vboxuser/uevent': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/misc/vboxuser/uevent: Invalid argument
+absent	/sys/devices/virtual/redfinger_audio	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/redfinger_audio': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/redfinger_audio: Invalid argument
+absent	/sys/devices/virtual/redfinger_camera	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/redfinger_camera': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/redfinger_camera: Invalid argument
+absent	/sys/devices/virtual/redfinger_gps	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/redfinger_gps': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/redfinger_gps: Invalid argument
+absent	/sys/devices/virtual/redfinger_sensor	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/devices/virtual/redfinger_sensor': No such file or directory	ls_rc=1	ls=ls: /sys/devices/virtual/redfinger_sensor: Invalid argument
+absent	/sys/module/vboxsf/coresize	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/module/vboxsf/coresize': No such file or directory	ls_rc=1	ls=ls: /sys/module/vboxsf/coresize: Invalid argument
+absent	/sys/module/vboxsf/notes	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/module/vboxsf/notes': No such file or directory	ls_rc=1	ls=ls: /sys/module/vboxsf/notes: Invalid argument
+absent	/sys/module/vboxsf/sections	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/module/vboxsf/sections': No such file or directory	ls_rc=1	ls=ls: /sys/module/vboxsf/sections: Invalid argument
+absent	/sys/module/vboxsf/srcversion	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/module/vboxsf/srcversion': No such file or directory	ls_rc=1	ls=ls: /sys/module/vboxsf/srcversion: Invalid argument
+absent	/sys/module/vboxsf/uevent	sys_or_sysmodule	stat_rc=1	test_e=no	test_L=no	stat=stat: '/sys/module/vboxsf/uevent': No such file or directory	ls_rc=1	ls=ls: /sys/module/vboxsf/uevent: Invalid argument
+absent	/system/app/com.mumu.launcher	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/app/com.mumu.launcher': No such file or directory	ls_rc=1	ls=ls: /system/app/com.mumu.launcher: Invalid argument
+absent	/system/app/com.mumu.store	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/app/com.mumu.store': No such file or directory	ls_rc=1	ls=ls: /system/app/com.mumu.store: Invalid argument
+absent	/system/bin/failsafe/su	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/bin/failsafe/su': No such file or directory	ls_rc=1	ls=ls: /system/bin/failsafe/su: No such file or directory
+absent	/system/etc/.installed_su_daemon	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/etc/.installed_su_daemon': No such file or directory	ls_rc=1	ls=ls: /system/etc/.installed_su_daemon: Invalid argument
+absent	/system/etc/init.d/99SuperSUDaemon	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/etc/init.d/99SuperSUDaemon': No such file or directory	ls_rc=1	ls=ls: /system/etc/init.d/99SuperSUDaemon: Invalid argument
+absent	/system/lib/egl/libGLESv1_CM_tiantianVM.so	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/lib/egl/libGLESv1_CM_tiantianVM.so': No such file or directory	ls_rc=1	ls=ls: /system/lib/egl/libGLESv1_CM_tiantianVM.so: Invalid argument
+absent	/system/lib/libsupol.so	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/lib/libsupol.so': No such file or directory	ls_rc=1	ls=ls: /system/lib/libsupol.so: No such file or directory
+absent	/system/lib64/libsupol.so	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/lib64/libsupol.so': No such file or directory	ls_rc=1	ls=ls: /system/lib64/libsupol.so: Invalid argument
+absent	/system/sd/xbin/su	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/sd/xbin/su': No such file or directory	ls_rc=1	ls=ls: /system/sd/xbin/su: No such file or directory
+absent	/system/xbin/.tmpsu	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/xbin/.tmpsu': No such file or directory	ls_rc=1	ls=ls: /system/xbin/.tmpsu: No such file or directory
+absent	/system/xbin/daemonsu	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/xbin/daemonsu': No such file or directory	ls_rc=1	ls=ls: /system/xbin/daemonsu: No such file or directory
+absent	/system/xbin/sugote	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/xbin/sugote': No such file or directory	ls_rc=1	ls=ls: /system/xbin/sugote: No such file or directory
+absent	/system/xbin/sugote-mksh	root_or_emu_system	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/xbin/sugote-mksh': No such file or directory	ls_rc=1	ls=ls: /system/xbin/sugote-mksh: Invalid argument
+=== EXTRAS ===
+absent	/vendor/bin/su	extra_su	stat_rc=1	test_e=no	test_L=no	stat=stat: '/vendor/bin/su': No such file or directory	ls_rc=1	ls=ls: /vendor/bin/su: No such file or directory
+absent	/vendor/xbin/su	extra_su	stat_rc=1	test_e=no	test_L=no	stat=stat: '/vendor/xbin/su': No such file or directory	ls_rc=1	ls=ls: /vendor/xbin/su: No such file or directory
+absent	/su	extra_su	stat_rc=1	test_e=no	test_L=no	stat=stat: '/su': No such file or directory	ls_rc=1	ls=ls: /su: No such file or directory
+absent	/su/bin	extra_dir	stat_rc=1	test_e=no	test_L=no	stat=stat: '/su/bin': No such file or directory	ls_rc=1	ls=ls: /su/bin: No such file or directory
+absent	/su/xbin	extra_dir	stat_rc=1	test_e=no	test_L=no	stat=stat: '/su/xbin': No such file or directory	ls_rc=1	ls=ls: /su/xbin: No such file or directory
+absent	/subin	extra_dir	stat_rc=1	test_e=no	test_L=no	stat=stat: '/subin': No such file or directory	ls_rc=1	ls=ls: /subin: No such file or directory
+present	/system/xbin	extra_dir	stat_rc=0	test_e=yes	test_L=no	stat=  File: /system/xbin 	ls_rc=0	ls=drwxr-xr-x 2 root root 4096 2026-12-26 02:59 /system/xbin
+present	/vendor/bin	extra_dir	stat_rc=0	test_e=yes	test_L=no	stat=  File: /vendor/bin 	ls_rc=0	ls=drwxr-x--x 3 root shell 4096 2026-12-26 03:07 /vendor/bin
+absent	/vendor/xbin	extra_dir	stat_rc=1	test_e=no	test_L=no	stat=stat: '/vendor/xbin': No such file or directory	ls_rc=1	ls=ls: /vendor/xbin: No such file or directory
+absent	/system/etc/init.d	extra_dir	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/etc/init.d': No such file or directory	ls_rc=1	ls=ls: /system/etc/init.d: No such file or directory
+present	/data/adb	extra_dir	stat_rc=0	test_e=yes	test_L=no	stat=  File: /data/adb 	ls_rc=0	ls=drwx------ 2 root root 4096 2026-12-20 14:36 /data/adb
+present	/dev	extra_dir	stat_rc=0	test_e=yes	test_L=no	stat=  File: /dev 	ls_rc=0	ls=drwxr-xr-x 15 root root 780 2026-12-28 13:35 /dev
+absent	/magisk	extra_dir	stat_rc=1	test_e=no	test_L=no	stat=stat: '/magisk': No such file or directory	ls_rc=1	ls=ls: /magisk: No such file or directory
+absent	/system/sd/xbin	extra_dir	stat_rc=1	test_e=no	test_L=no	stat=stat: '/system/sd/xbin': No such file or directory	ls_rc=1	ls=ls: /system/sd/xbin: No such file or directory
+=== DIR_LISTINGS ===
+--- ls -la /system/xbin ---
+total 12
+drwxr-xr-x  2 root root 4096 2026-12-26 02:59 .
+drwxr-xr-x 13 root root  290 2009-01-01 08:00 ..
+-rw-r--r--  1 root root   36 2026-12-26 02:59 README
+--- ls -la /vendor/bin ---
+total 76
+drwxr-x--x  3 root shell  4096 2026-12-26 03:07 .
+drwxr-xr-x 10 root root   4096 2026-12-26 03:07 ..
+-rwxr-xr-x  1 root shell 52664 2026-12-26 03:06 droidloom-classpath-wrapper
+-rwxr-xr-x  1 root shell 35744 2026-12-26 03:06 droidloom-lmkd-compat
+drwxr-x--x  2 root shell  4096 2026-12-26 03:07 hw
+--- ls -la /vendor/xbin ---
+ls: /vendor/xbin: No such file or directory
+--- ls -la /system/etc/init.d ---
+ls: /system/etc/init.d: No such file or directory
+--- ls -la /data/adb ---
+ls: /data/adb: Permission denied
+--- ls -la /su ---
+ls: /su: No such file or directory
+--- ls -la /subin ---
+ls: /subin: No such file or directory
+--- ls -la /magisk ---
+ls: /magisk: No such file or directory
+--- ls -la /system/sd ---
+ls: /system/sd: No such file or directory
+--- /dev entries matching su/magisk ---
+=== SYS ===
+--- ls -ld /sys/module ---
+ls: /sys/module: No such file or directory
+sysmodule_ls_rc=1
+--- stat /sys/module ---
+stat: '/sys/module': No such file or directory
+sysmodule_stat_rc=1
+--- test -d /sys/module ---
+sysmodule_dir=absent
+--- /sys/module count ---
+0
+--- /sys/module head ---
+ls: /sys/module: No such file or directory
+--- /sys ---
+total 0
+drwxr-xr-x  8 root root  160 2026-12-28 13:35 .
+drwxr-xr-x 28 root root  740 2026-12-28 13:35 ..
+drwxr-xr-x  2 root root 5160 2026-12-28 13:35 block
+drwxr-xr-x  3 root root   60 2026-12-28 13:35 bus
+drwxr-xr-x  3 root root   60 2026-12-28 13:35 class
+drwxr-xr-x  3 root root   60 2026-12-28 13:35 dev
+drwxr-xr-x  4 root root   80 2026-12-28 13:35 devices
+drwxr-xr-x  5 root root  100 2026-12-28 13:35 fs
+--- /sys entries ---
+block bus class dev devices fs 
+--- /sys count ---
+6
+--- /sys/class entries ---
+power_supply 
+--- /sys/class count ---
+1
+--- /sys/fs entries ---
+bpf cgroup fuse 
+--- /sys/devices entries ---
+system virtual 
+--- /sys/bus entries ---
+platform 
+--- /sys/kernel ---
+ls: /sys/kernel: No such file or directory
+syskernel_rc=1
+--- /sys/module entries via /proc/1/root (permission-gated) ---
+ls: /proc/1/root/sys/module: Permission denied
+proc1root_sysmodule_rc=0
+--- /proc/modules ---
+lines=52
+xt_conntrack 12288 0 - Live 0x0000000000000000
+af_alg 24576 0 - Live 0x0000000000000000
+sch_ingress 12288 1 - Live 0x0000000000000000
+veth 36864 0 - Live 0x0000000000000000
+uinput 20480 2 - Live 0x0000000000000000
+--- /proc/modules suspicious token lines ---
+0
+--- /proc/self/status selected ---
+Name:	grep
+TracerPid:	0
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+PROBE_END
+e0a_cell_rc=0
+=== E0A wrapper end 2026-12-28T05:50:04Z ===

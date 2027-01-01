@@ -1,0 +1,47 @@
+== /proc/207157/root/sys/fs/selinux (E8-F app view) ==
+  文件：/proc/207157/root/sys/fs/selinux
+  大小：80        	块：0          IO 块大小：4096   目录
+设备：0,79	Inode: 7           硬链接：2
+权限：(0755/drwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+访问时间：2026-12-30 15:14:03.155382375 +0800
+修改时间：2026-12-30 15:14:03.155382375 +0800
+变更时间：2026-12-30 15:14:03.155382375 +0800
+创建时间：2026-12-30 15:14:03.155382375 +0800
+selinux_dir_stat_rc=0
+-- /proc/207157/root/sys/fs/selinux/load --
+  文件：/proc/207157/root/sys/fs/selinux/load
+  大小：0         	块：0          IO 块大小：4096   普通空文件
+设备：0,79	Inode: 8           硬链接：1
+权限：(0444/-r--r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+访问时间：1970-01-01 08:00:00.000000000 +0800
+修改时间：1970-01-01 08:00:00.000000000 +0800
+变更时间：2026-12-30 15:14:03.155382375 +0800
+创建时间：2026-12-30 15:14:03.155382375 +0800
+load_stat_rc=0
+-- /proc/207157/root/sys/fs/selinux/enforce --
+  文件：/proc/207157/root/sys/fs/selinux/enforce
+  大小：0         	块：0          IO 块大小：4096   普通空文件
+设备：0,79	Inode: 9           硬链接：1
+权限：(0444/-r--r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+访问时间：1970-01-01 08:00:00.000000000 +0800
+修改时间：1970-01-01 08:00:00.000000000 +0800
+变更时间：2026-12-30 15:14:03.155382375 +0800
+创建时间：2026-12-30 15:14:03.155382375 +0800
+enforce_stat_rc=0
+总计 0
+-r--r--r-- 1 root root 0 1970年 1月 1日 enforce
+-r--r--r-- 1 root root 0 1970年 1月 1日 load
+ls_rc=0
+== /proc/207157/root/selinux_version ==
+ls: 无法访问 '/proc/207157/root/selinux_version': 没有那个文件或目录
+selinux_version_stat_rc=2
+== /proc/207157/root/sys ==
+block bus class dev devices fs 
+== /proc/207157/root/sys/fs ==
+bpf cgroup fuse selinux 
+== /proc/207157/root/sys/class ==
+power_supply 
+== app namespace mounts ==
+mounts_lines=340
+/dev/loop0 /sys erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /sys tmpfs ro,nosuid,nodev,noexec,relatime,mode=755 0 0

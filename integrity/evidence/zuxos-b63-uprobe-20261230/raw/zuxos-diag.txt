@@ -1,0 +1,34 @@
+date_utc=2026-12-30T08:50:41Z
+slot_suffix=_a
+fingerprint=Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys
+uptime= 05:15:24 up 0 min,  0 users,  load average: 4.45, 1.08, 0.36
+sys_boot_completed=1
+build_type=user build_tags=release-keys debuggable=0
+veritymode=disabled verifiedbootstate=orange flash_locked=0
+getenforce=Enforcing enforce=1
+id=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+integrity/evidence/zuxos-b63-uprobe-20261230/scripts/run-diag.sh: 行 84: 警告： 命令替换：忽略输入中的 null 字节
+self_context=u:r:shell:s0
+su_id=/system/bin/sh: su: inaccessible or not found
+su_which=ls: /system/bin/su: No such file or directory|ls: /system/bin/ksu: No such file or directory|ls: /system/xbin/su: No such file or directory|
+data_adb_ls=ls: /data/adb: Permission denied|ls: /data/adb/ksu: Permission denied|ls: /data/adb/ksud: Permission denied|ls: /data/adb/ksu/bin: Permission denied|
+proc_modules_ksu_count=0
+proc_modules_head=machine_dlkm 110592 0 - Live 0x0000000000000000 (O)|wcd9378_dlkm 393216 1 machine_dlkm, Live 0x0000000000000000 (O)|wcd938x_dlkm 151552 0 - Live 0x0000000000000000 (O)|
+pm_ksu_pkgs=package:com.rifsxd.ksunext 
+--- tracefs ---
+tracefs_ls=ls: /sys/kernel/debug/tracing: No such file or directory|ls: /sys/kernel/tracing/uprobe_events: Permission denied|ls: /sys/kernel/tracing/kprobe_events: Permission denied|drwxr-xr-x 6 root readtracefs 0 1970-01-01 08:00 /sys/kernel/tracing|-rw-rw-rw- 1 root readtracefs 0 1970-01-01 08:00 /sys/kernel/tracing/buffer_size_kb|drwxr-xr-x 1 root readtracefs 0 1970-01-01 08:00 /sys/kernel/tracing/events|-rw-rw-rw- 1 root readtracefs 0 1970-01-01 08:00 /sys/kernel/tracing/trace|-rw-rw-rw- 1 root readtracefs 0 1970-01-01 12:10 /sys/kernel/tracing/tracing_on|
+tracefs_buffer=7 (expanded: 1408)|0|
+tracefs_read_probe=# tracer: nop|#|# entries-in-buffer/entries-written: 0/0   #P:8|#|#                                _-----=> irqs-off/BH-
+tracefs_writable=tracing_on=w|uprobe_events=ro|kprobe_events=ro|buffer_size_kb=w|trace=w|
+--- dmesg ---
+dmesg_head=dmesg: klogctl: Permission denied|
+dmesg_avc_lines=0
+dmesg_netlink_lines=0
+--- lib (explicit path, shell) ---
+codepath=/data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==
+lib_ls=-rwxr-xr-x 1 system system 1774064 1981-01-01 01:01 /data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/lib/arm64/libcovault-appsec.so|
+lib_sha=ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4  /data/app/~~qg5oNUl4SaHo2HGk5YDLPw==/com.ProjectMoon.LimbusCompany-aNWxX-Om5UjrBI0UyqxgMw==/lib/arm64/libcovault-appsec.so| expected=ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4
+lib_stat=40973_1774064|
+--- .sealing_reports reachability (shell) ---
+sealing_ls=ls: /data/data/com.ProjectMoon.LimbusCompany: Permission denied|ls: /data/user/0/com.ProjectMoon.LimbusCompany/.sealing_reports: Permission denied|
+runas_check=run-as: package not debuggable: com.ProjectMoon.LimbusCompany|

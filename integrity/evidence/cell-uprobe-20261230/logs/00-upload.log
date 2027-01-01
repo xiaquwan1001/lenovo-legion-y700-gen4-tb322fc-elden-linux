@@ -1,0 +1,7 @@
++ set -e
++ /home/xuqianhui/y700-elden/device/scripts/device-ctl ssh 'mkdir -p /tmp/cell-uprobe-20261231-scripts'
+[lock] acquired（1 pid=1315128）
++ /home/xuqianhui/y700-elden/device/scripts/device-ctl put /home/xuqianhui/y700-elden/integrity/evidence/cell-uprobe-20261231/scripts/cell-uprobe.sh /tmp/cell-uprobe-20261231-scripts/cell-uprobe.sh --mode 755
+[lock] acquired（1 pid=1315397）
+put: /tmp/cell-uprobe-20261231-scripts/cell-uprobe.sh sha=62b73e3bac665181d0ec969d7589d68fe1648699a44dad0a61aab89b519c56cb size=8076
+__STEP_RC=0

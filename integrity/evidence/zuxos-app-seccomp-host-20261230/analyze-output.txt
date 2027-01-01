@@ -1,0 +1,70 @@
+# Output of analyze-libandroid-runtime-seccomp.py on extracted
+# official ROM 15.10.259 /system/lib64/libandroid_runtime.so
+file: /tmp/zxsec-20261230/files/_system_lib64_libandroid_runtime.so
+size: 3105472 bytes
+sha256: 0bc74694edb1e6beeaf83a5fcef702056a169894185ba472c83534b7685389cf
+
+=== relevant dynamic symbols ===
+  _Z19_set_seccomp_filter10FilterType      value=0x0028a328 size=1124
+  _Z22set_app_seccomp_filterv              value=0x0028a87c size=12
+  _Z25_install_setuidgid_filterjj          value=0x002899c4 size=216
+  _Z25set_system_seccomp_filterv           value=0x0028a894 size=12
+  _Z29set_app_zygote_seccomp_filterv       value=0x0028a888 size=12
+  _Z32install_setuidgid_seccomp_filterjj   value=0x0028a8a0 size=8
+  arm64_app_filter                         value=0x00099eb0 size=552
+  arm64_app_filter_size                    value=0x0009a0d8 size=8
+  arm64_app_zygote_filter                  value=0x0009a560 size=536
+  arm64_app_zygote_filter_size             value=0x0009a778 size=8
+  arm64_system_filter                      value=0x0009ac00 size=392
+  arm64_system_filter_size                 value=0x0009ad88 size=8
+  arm_app_filter                           value=0x00099a20 size=1160
+  arm_app_filter_size                      value=0x00099ea8 size=8
+  arm_app_zygote_filter                    value=0x0009a0e0 size=1144
+  arm_app_zygote_filter_size               value=0x0009a558 size=8
+  arm_system_filter                        value=0x0009a780 size=1144
+  arm_system_filter_size                   value=0x0009abf8 size=8
+
+=== arm64_app_filter @ vaddr 0x99eb0 (552 B = 69 sock_filter) sha256=f6445c637a8fb561132f3fb5439f6801733f271081e8e7189dabae14e4f3f910 size_var=69
+    opcode histogram: {'0x0006': 1, '0x0015': 2, '0x0035': 66}
+
+=== arm64_app_zygote_filter @ vaddr 0x9a560 (536 B = 67 sock_filter) sha256=34ff42d99b7277ba9e9c44933b0af2ed0f7db716afdd9510725f5ffea3cbe6bc size_var=67
+    opcode histogram: {'0x0006': 1, '0x0015': 2, '0x0035': 64}
+
+=== arm64_system_filter @ vaddr 0x9ac00 (392 B = 49 sock_filter) sha256=5fb060ad23ec242286baca6a710df91d8e372b60579d2cc5b5ebd09e61850d63 size_var=49
+    opcode histogram: {'0x0006': 1, '0x0015': 2, '0x0035': 46}
+
+=== arm_app_filter @ vaddr 0x99a20 (1160 B = 145 sock_filter) sha256=4b4cbec11375931eec3cf11271f59e7c3413c7a4bdc3bba5ec5b9e027395a24e size_var=145
+    opcode histogram: {'0x0006': 1, '0x0015': 2, '0x0035': 142}
+
+=== arm_app_zygote_filter @ vaddr 0x9a0e0 (1144 B = 143 sock_filter) sha256=2b7ec11bcb4ae8e502038c4c5104528f65ed8717c5b6cf13c318464a1e97ddc4 size_var=143
+    opcode histogram: {'0x0006': 1, '0x0015': 2, '0x0035': 140}
+
+=== arm_system_filter @ vaddr 0x9a780 (1144 B = 143 sock_filter) sha256=e24a4c66c3608d38e84eebe9d5e05b9c150d4a9e555e475117a98871f65ca407 size_var=143
+    opcode histogram: {'0x0006': 1, '0x0015': 2, '0x0035': 140}
+
+=== full BPF program for app (FilterType::APP=0) (222 instructions, primary arm64 + secondary arm)
+    argument-load instructions: 0 []
+    AARCH64 socket(AF_NETLINK=16,SOCK_RAW=3,0) __NR_socket=198: nr=198 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=13)
+    AARCH64 nr=16: nr=16 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=14)
+    AARCH64 nr=41 (x86_64 socket, not arm64): nr=41 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=13)
+    AARCH64 allow set: 220 syscall numbers in [0,2047]; socket(198) in allow set: True; sendto(206) in allow set: True; sendmsg(211) in allow set: True
+    ARM compat allow set: 261 syscall numbers in [0,511]; arm socket(281) in allow set: True
+    AARCH64 denied in [0,511] (292): [18, 39, 40, 42, 51, 58, 89, 99, 100, 104, 105, 106, 112, 116, 142, 143, 144, 145, 146, 149, 151, 152, 159, 161, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192] ...
+
+=== full BPF program for app_zygote (FilterType::APP_ZYGOTE=1) (218 instructions, primary arm64 + secondary arm)
+    argument-load instructions: 0 []
+    AARCH64 socket(AF_NETLINK=16,SOCK_RAW=3,0) __NR_socket=198: nr=198 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=13)
+    AARCH64 nr=16: nr=16 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=13)
+    AARCH64 nr=41 (x86_64 socket, not arm64): nr=41 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=13)
+    AARCH64 allow set: 221 syscall numbers in [0,2047]; socket(198) in allow set: True; sendto(206) in allow set: True; sendmsg(211) in allow set: True
+    ARM compat allow set: 262 syscall numbers in [0,511]; arm socket(281) in allow set: True
+    AARCH64 denied in [0,511] (291): [18, 39, 40, 42, 51, 58, 89, 99, 100, 104, 105, 106, 112, 116, 142, 143, 144, 145, 146, 149, 151, 152, 159, 161, 162, 170, 171, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193] ...
+
+=== full BPF program for system (FilterType::SYSTEM=2) (200 instructions, primary arm64 + secondary arm)
+    argument-load instructions: 0 []
+    AARCH64 socket(AF_NETLINK=16,SOCK_RAW=3,0) __NR_socket=198: nr=198 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=12)
+    AARCH64 nr=16: nr=16 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=13)
+    AARCH64 nr=41 (x86_64 socket, not arm64): nr=41 -> SECCOMP_RET_ALLOW (0x7fff0000)  (path len=13)
+    AARCH64 allow set: 241 syscall numbers in [0,2047]; socket(198) in allow set: True; sendto(206) in allow set: True; sendmsg(211) in allow set: True
+    ARM compat allow set: 263 syscall numbers in [0,511]; arm socket(281) in allow set: True
+    AARCH64 denied in [0,511] (271): [18, 38, 42, 58, 99, 100, 104, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 202, 217, 218, 219, 224, 225, 234, 235, 236, 237, 238, 239, 244, 245, 246] ...

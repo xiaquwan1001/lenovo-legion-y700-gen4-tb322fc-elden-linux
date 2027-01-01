@@ -1,0 +1,8 @@
+t0_utc=2026-12-30T08:44:24Z
+monitor_timeout_ms=8260
+first_seen_ms=189
+dead_ms=
+loop_end_ms=8416
+alive_at_end=1
+fallback_monkey_used=0
+am_start=Starting: Intent { cmp=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity }|am_rc=0|

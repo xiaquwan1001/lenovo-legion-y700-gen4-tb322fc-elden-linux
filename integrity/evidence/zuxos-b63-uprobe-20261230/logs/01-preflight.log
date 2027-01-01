@@ -1,0 +1,38 @@
+=== preflight start 2026-12-30T08:48:49Z ===
+host=xuqianhui uname=Linux xuqianhui 7.0.0-56-generic #56-Ubuntu SMP PREEMPT_DYNAMIC Mon Dec  7 15:38:14 UTC 2026 x86_64 GNU/Linux
+host_boot_id=2bff1150-a103-4a93-9a3e-2d86ee46c70c
+date_utc=2026-12-30T08:48:49Z epoch=1798620529
+--- device-lock status ---
+BUSY (/tmp/elden-device-root_192_168_7_1.lock)
+holder pid=4065107 cmd=bash integrity/evidence/zuxos-b63-uprobe-20261230/scripts/run-diag.sh
+DEVICE_LOCK_HELD=1
+--- device-ctl who (Linux expected) ---
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  10AF5J0FHQ0039G  device  = 未知串号（先查 device/docs/DEVICE/README §1.1 再动）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+who_rc=0
+--- Linux ssh read-only ---
+boot_id=deb02ef0-0118-4598-b52d-2151e6e6d521
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+uptime= 16:48:51 up 3 min,  2 users,  load average: 0.31, 0.57, 0.27
+slot_cmdline=androidboot.slot_suffix=_b androidboot.serialno=HA2EXB0E 
+qbootctl_current=Current slot: _b
+qbootctl_next_b=SLOT _b: is marked successful|
+slot_attr_show_rc=0
+_b
+ssh_rc=0
+--- adb devices (label only; other devices are NOT touched) ---
+List of devices attached
+10AF5J0FHQ0039G        device usb:1-11.2 product:PD2454 model:V2454A device:PD2454 transport_id:132
+MDX5T20730009849       device usb:1-1 product:ELS-AN00 model:ELS_AN00 device:HWELS transport_id:130
+
+--- screen readback (read-only) ---
+/sys/class/drm/card0-DSI-1/dpms=Off
+/sys/class/backlight/aw99706-backlight/bl_power=4
+/sys/class/graphics/fb0/blank=4
+=== preflight end 2026-12-30T08:48:51Z ===
+__STEP_RC=0

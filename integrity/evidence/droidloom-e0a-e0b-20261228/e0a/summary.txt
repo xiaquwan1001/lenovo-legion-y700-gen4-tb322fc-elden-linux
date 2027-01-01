@@ -1,0 +1,16 @@
+E0a summary (cell shell uid=2000; read-only probe; 2026-12-28T05:50Z)
+unprobed_early_paths_total=97
+unprobed_present=3 paths=//system/priv-app,/dev/__properties__/u:object_r:build_bootimage_prop:s0,/proc/modules
+unprobed_absent=93
+unprobed_denied=1 paths=/data/adb/magisk_simple
+root_classified_in_unprobed=29 present=[] denied=['/data/adb/magisk_simple'] absent=28
+nonroot_unprobed=68 present=['//system/priv-app', '/dev/__properties__/u:object_r:build_bootimage_prop:s0', '/proc/modules'] denied=[] absent=65
+controls_positive_all_present=True
+controls_negative_all_absent=True
+sysmodule=ENOENT (ls rc=1, stat rc=1, test -d absent, count=0)
+sys_entries=block,bus,class,dev,devices,fs (count=6)
+sys_class=power_supply (count=1)
+sys_kernel=ENOENT
+proc_modules_lines=52; suspicious_token_lines=0
+PATH=/product/bin:/apex/com.android.runtime/bin:/apex/com.android.art/bin:/apex/com.android.virt/bin:/system_ext/bin:/system/bin:/system/xbin:/odm/bin:/vendor/bin:/vendor/xbin
+command -v su rc=1 (no su in PATH)

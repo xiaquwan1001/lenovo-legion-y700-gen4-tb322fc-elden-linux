@@ -1,0 +1,50 @@
+== /proc/2241308/root/sys/module ==
+stat: 对 '/proc/2241308/root/sys/module' 调用 statx 失败: 没有那个文件或目录
+stat_rc=1
+ls: 无法访问 '/proc/2241308/root/sys/module': 没有那个文件或目录
+module_count=0
+ls: 无法访问 '/proc/2241308/root/sys/module': 没有那个文件或目录
+== /proc/2241308/root/sys ==
+总计 0
+drwxr-xr-x  8 root root  160 12月28日 13:35 .
+drwxr-xr-x 28 root root  740 12月28日 13:35 ..
+drwxr-xr-x  2 root root 5160 12月28日 13:35 block
+drwxr-xr-x  3 root root   60 12月28日 13:35 bus
+drwxr-xr-x  3 root root   60 12月28日 13:35 class
+drwxr-xr-x  3 root root   60 12月28日 13:35 dev
+drwxr-xr-x  4 root root   80 12月28日 13:35 devices
+drwxr-xr-x  5 root root  100 12月28日 13:35 fs
+== /proc/2241308/root/sys/class ==
+power_supply 
+== /proc/2241308/root/sys/fs ==
+bpf cgroup fuse 
+== /proc/2241308/root/proc/modules ==
+lines=52
+xt_conntrack 12288 0 - Live 0xffffd1a74c6da000
+af_alg 24576 0 - Live 0xffffd1a74c6d1000
+sch_ingress 12288 1 - Live 0xffffd1a74c6cb000
+veth 36864 0 - Live 0xffffd1a74c68e000
+uinput 20480 2 - Live 0xffffd1a74c68a000
+== /proc/2241308/root path probes (host-root stat) ==
+/data/adb stat_rc=0   文件：/proc/2241308/root/data/adb
+/data/adb/magisk_simple stat_rc=1 stat: 对 '/proc/2241308/root/data/adb/magisk_simple' 调用 statx 失败: 没有那个文件或目录
+/system/bin/su stat_rc=1 stat: 对 '/proc/2241308/root/system/bin/su' 调用 statx 失败: 没有那个文件或目录
+/system/xbin/su stat_rc=1 stat: 对 '/proc/2241308/root/system/xbin/su' 调用 statx 失败: 没有那个文件或目录
+/vendor/bin/su stat_rc=1 stat: 对 '/proc/2241308/root/vendor/bin/su' 调用 statx 失败: 没有那个文件或目录
+/vendor/xbin/su stat_rc=1 stat: 对 '/proc/2241308/root/vendor/xbin/su' 调用 statx 失败: 没有那个文件或目录
+/sbin/su stat_rc=1 stat: 对 '/proc/2241308/root/sbin/su' 调用 statx 失败: 没有那个文件或目录
+/su stat_rc=1 stat: 对 '/proc/2241308/root/su' 调用 statx 失败: 没有那个文件或目录
+/subin stat_rc=1 stat: 对 '/proc/2241308/root/subin' 调用 statx 失败: 没有那个文件或目录
+/system/lib/libsupol.so stat_rc=1 stat: 对 '/proc/2241308/root/system/lib/libsupol.so' 调用 statx 失败: 没有那个文件或目录
+/system/lib64/libsupol.so stat_rc=1 stat: 对 '/proc/2241308/root/system/lib64/libsupol.so' 调用 statx 失败: 没有那个文件或目录
+/system/etc/init.d/99SuperSUDaemon stat_rc=1 stat: 对 '/proc/2241308/root/system/etc/init.d/99SuperSUDaemon' 调用 statx 失败: 没有那个文件或目录
+/dev/.su.d stat_rc=1 stat: 对 '/proc/2241308/root/dev/.su.d' 调用 statx 失败: 没有那个文件或目录
+/dev/.magisk.unblock stat_rc=1 stat: 对 '/proc/2241308/root/dev/.magisk.unblock' 调用 statx 失败: 没有那个文件或目录
+/sbin/.magisk stat_rc=1 stat: 对 '/proc/2241308/root/sbin/.magisk' 调用 statx 失败: 没有那个文件或目录
+/system/xbin/.tmpsu stat_rc=1 stat: 对 '/proc/2241308/root/system/xbin/.tmpsu' 调用 statx 失败: 没有那个文件或目录
+/system/xbin/daemonsu stat_rc=1 stat: 对 '/proc/2241308/root/system/xbin/daemonsu' 调用 statx 失败: 没有那个文件或目录
+/system/xbin/sugote stat_rc=1 stat: 对 '/proc/2241308/root/system/xbin/sugote' 调用 statx 失败: 没有那个文件或目录
+/system/xbin/sugote-mksh stat_rc=1 stat: 对 '/proc/2241308/root/system/xbin/sugote-mksh' 调用 statx 失败: 没有那个文件或目录
+/system/app/Superuser.apk stat_rc=1 stat: 对 '/proc/2241308/root/system/app/Superuser.apk' 调用 statx 失败: 没有那个文件或目录
+/system/lib/egl/libGLESv1_CM_tiantianVM.so stat_rc=1 stat: 对 '/proc/2241308/root/system/lib/egl/libGLESv1_CM_tiantianVM.so' 调用 statx 失败: 没有那个文件或目录
+/system/priv-app/LDAppStore stat_rc=1 stat: 对 '/proc/2241308/root/system/priv-app/LDAppStore' 调用 statx 失败: 没有那个文件或目录

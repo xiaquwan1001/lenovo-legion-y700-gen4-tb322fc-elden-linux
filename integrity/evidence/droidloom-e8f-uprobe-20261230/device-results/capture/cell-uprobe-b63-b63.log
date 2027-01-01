@@ -1,0 +1,168 @@
+=== cell-uprobe-b63 (b63) start 2026-12-30T08:24:31Z ===
+boot_id_start=80558b2c-c7d4-49a3-a333-2b45193de9b7
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+droidloomctl=Waiting for Droidloom to respond; another request may be in progress (up to 250 seconds). cell u1001 is running from /etc/droidloom/cell.json; Android is ready 
+usr_bin_shas:
+c0d79c587f94f2337781d380a516b932613bb41751cbe3b373571a0e1e926c24  /usr/bin/droidloom-supervisor
+d3178ca39643445c489d44120e528fae5ada788b409e672e80cf33a45e2681f6  /usr/bin/droidloomd
+0227461ce972b9b6b24eae46b29f90ac427fbcb847a9449fd0f77bf110fa410b  /usr/bin/droidloom-wayland
+adb_devices=List of devices attached 10.177.0.2:5555	device  
+trace_root=/sys/kernel/tracing buffer_before=7 tracing_on_before=1 kprobe_before_bytes=0 uprobe_before_bytes=0
+cell_init_pid=323238 cov_path=/proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so cov_inode=598019 cov_size=1774064 cov_sha256=ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4 expect=ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4
+--- package ---
+    codePath=/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==
+    primaryCpuAbi=arm64-v8a
+    versionCode=514 minSdk=26 targetSdk=36
+    versionName=1.122.0
+component=com.ProjectMoon.LimbusCompany/.LimbusCompanyActivity
+--- sealing dir before ---
+sealing_files_before=45
+930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr
+33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031138.ro
+66d349157be02010d907b57ca59fda6452900fd3471a3504b2f00ff4f0114119  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.hkr
+7183bff7044cf6a465e1b861b8cedafe914212a464972cb2b5e536812f8ca845  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.ro
+db09cf99d873431699d43d2a71a370fcc357a0609bcad241232530844ffc56de  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015221.str
+8d3f45f28f9d7da8e736d82947b1e33a44b1ff7304ec336b27e8d4b2605e95b7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.ro
+ead55b6b1ba90bc51944d57dd0ad8e32b2f68f0cfa81d15dba6687df3ebe5774  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.hkr
+06b530a2f79d8bd8f59689dd5af5bc57824340cc7bb5551948c2da2deae496e5  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.ro
+804fdbb9de99136efcf6db65447fbd33d99de1fbc92ac32960d4dfeddb688637  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025226.str
+6319e358175e30c7dd13c19be4e11b4da20175fceab68e13f35fcf2daa2cc029  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.hkr
+3db2d4fc059cc3006014b9c7c9cfc3e56320111bb052f6a32a39bce36d484bc3  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.ro
+c9f203591552e65187498a52fb9fd1337464123a51d2b8615152c9443641fc8b  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025247.str
+7a0f66be961d6e1a7b3fc43b1df3eb6c897f1bd136e6de931655c8746c3ed9d6  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.hkr
+eb6a9d8462ff0da85c2ceb2541fd5513e3dd89d9e5c028ebd6664f01eee75cb7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.ro
+b3c3229a8763e8320febbeae57f9586e611bbc6293f4a62cfe7b095fca55e3f7  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025307.str
+c322eb61678813715e0004c2f3938cf0f8f80d234b92148bf370e64a4704970a  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025327.hkr
+eb92736ca5319571f392889cd900a562543e91aa72a6ab934fd7ff88e55015b3  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025327.ro
+370e31bad26bd350b94adb1fdf84daf557aeb40d2b61fadfcb18f14a696bb2c3  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025327.str
+fc61b55d9a35df995e045d5207bb98fed8574bbeaea621e0064aff1ace71f237  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025348.hkr
+5942e9a8d60bf0e9c0997683bb37415e73317796038c8befafb7ce231437d639  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025348.ro
+34ff635f0047190cc8900c2ea3e6b6e4b12e06ab7fb4e016f1c743c6d466546f  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025348.str
+9ec313172c70df10d1a7d7c99c78f59b744e9c118051c2943e74c68ea1caa16e  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM025358.ro
+a38449af696b369c1f2f942dbc8e627cafe649bb4a7d528cc270ed58be1b995e  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM105049.ro
+7530e5bb7743bd507d563f5584605ce8243d2e9588a878520964a6824e35f2ff  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM105100.ro
+9cd769c5c08fd283d7a20737322cf91205bb5f78080351c5da4a538cae83e098  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112501.hkr
+17e798c04e681ce01ea22b6cee5d2aae2b671bac8065e064e5ee45607f2f496a  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112501.ro
+f5de1edcdc8831b0757c4e70d55dcba4a28808c2fa413f41131ed207e8c4d807  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112501.str
+6dafe58d297262f41a438539be30695d4eb4bcfab4e0c225b46d8e821ee28804  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112511.ro
+0effe38ccab0721c2d27fa878ea608f7031ed8ed6d45cb2265b58d0a56c68d88  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112942.hkr
+74628f6117901e88f2ea8667bcfa044c8c096f54325e00d47d7a066b4864a1cb  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112942.ro
+6900f7dd472c5a737a92ed3fb24bbb3d266e3c2b03b07234fcfd242f6a8cab42  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112942.str
+2c765b0adb3c7616518d5306149c8b2dfac5731707b236e0c464b9f18bc6cb50  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30AM112952.ro
+2fba11162016212efa30a1daaa9cb3dfd3bf9d482abac4bb4d58634f705b18aa  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031412.hkr
+61e473e2140c281b041c9ee456ac2b111e7b146fd9dae97337eb3ba1b7d1e8c1  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031412.ro
+1d6d7814d847b3be54d821dd8d9df6aab708c101cc15746c86aaba6fb41cb1c2  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031412.str
+41217e8fd49edc8ef718d902cdb90fc31962f96230d4f389ed6c5d6a3363b723  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031426.hkr
+434c7dffa2c2c3401ef4b5f4804b3423d5132dcdb401782ac89d44cd14f9b8ff  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031426.ro
+a17d56e06b0e88c944eab139a100475899cefec9a247bf4be3d6c8bd8f85ba17  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031519.hkr
+5c88618800806f60f73265441306b25c44d65d880551ea581aab287a36e5e7a1  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031519.ro
+804862cc93cfd32b636758f988f608e088c001ab1ac5522334a18794462d505e  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM031519.str
+54a350614a737076596cc71515aa200a62aaad721259bd184ef9bdd82b2e13f5  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM124953.ro
+f328dc348079a7673145bd134a1490885d38b286294794094af5fb1c0ce8e637  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM125004.ro
+56413fcd3f86018d0ef1ac197bee83938d3d48583d5d222e49cc5ca921f93cf3  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM125004.so.hkr
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/requestExit.ext
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/working
+--- uprobe_events ---
+p:uprobes/b63_branch /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098078
+p:uprobes/b63_enter /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000988c4
+p:uprobes/b63_g12pass /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000988ec
+p:uprobes/b63_cpuabi /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x00000000000989e8
+p:uprobes/b63_state /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098a04
+p:uprobes/b63_nl_socket /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f0a4
+p:uprobes/b63_nl_cmn /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f0dc
+p:uprobes/b63_nl_sockok /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x000000000009f0e4
+p:uprobes/b63_send_ret /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098c4c
+p:uprobes/b63_sendne /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098c50
+p:uprobes/b63_send20 /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098c54
+p:uprobes/b63_gate628 /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098ca8
+p:uprobes/b63_emit /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098d04
+p:uprobes/b63_exit /proc/323238/root/data/app/~~JXw5XxtQhLfWNpgBjVrOPA==/com.ProjectMoon.LimbusCompany-NW7RkNN7vIqtgPilJhtYOw==/lib/arm64/libcovault-appsec.so:0x0000000000098e18
+uprobe_added_count=14 expected=14
+trace_lines=26 trace_bytes=1641
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 14/14   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+        Thread-3-325562  [004] DBZff 11796.863491: b63_branch: (0xffc81ea98078)
+        Thread-3-325562  [004] DBZff 11796.867816: b63_enter: (0xffc81ea988c4)
+        Thread-3-325562  [004] DBZff 11796.867818: b63_g12pass: (0xffc81ea988ec)
+--- event counts ---
+b63_branch=1
+b63_enter=1
+b63_g12pass=1
+b63_cpuabi=1
+b63_state=1
+b63_nl_socket=1
+b63_nl_cmn=1
+b63_nl_sockok=1
+b63_send_ret=1
+b63_sendne=1
+b63_send20=1
+b63_gate628=1
+b63_emit=1
+b63_exit=1
+events_total=14
+--- sealing dir after ---
+new_sealing_files=3 removed_sealing_files=0
+> 0d0201ec6b9a0f707679e3338102fabafe3d31b362021ff843e82974556482c9  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM042432.hkr
+> c434319a88bec1e4f0ed54467268574d93d75a6483cf2fd20af023d518b68862  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM042432.ro
+> 60f58c57570c970ea9612e7302575b6cd897cda6458cda68b431015e7de739f5  /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-30PM042432.str
+copied_new_sealing_files=3
+--- hkr/ro fields of NEW sealing files (read-only) ---
+== 2026-12-30PM042432.hkr size=773 sha=0d0201ec6b9a0f707679e3338102fabafe3d31b362021ff843e82974556482c9
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20063|*|msg$%^[20063] Launching the App on rooting device is not allowed. The APP will be closed./#@!/|*|hackingDetectedTimeFromLaunch$%^83|*|instruction_set$%^
+== 2026-12-30PM042432.ro size=703 sha=c434319a88bec1e4f0ed54467268574d93d75a6483cf2fd20af023d518b68862
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^68|*|instruction_set$%^
+== 2026-12-30PM042432.str size=634 sha=60f58c57570c970ea9612e7302575b6cd897cda6458cda68b431015e7de739f5
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^-1|*|msg$%^/#@!/LAUNCH--- cleanup tracefs ---
+after cleanup: buffer_size_kb=7 tracing_on=1 kprobe_bytes=0 uprobe_bytes=0
+b63_branch= b63_enter= b63_g12pass= b63_cpuabi= b63_state= b63_nl_socket= b63_nl_cmn= b63_nl_sockok= b63_send_ret= b63_sendne= b63_send20= b63_gate628= b63_emit= b63_exit= 
+uprobe_dirs=0 kprobe_dirs=0
+=== summary b63 ===
+tag=b63
+utc_done=2026-12-30T08:24:37Z
+am_rc=am_rc=0
+uprobe_added_count=14 expected=14
+t0_utc=2026-12-30T08:24:32.070102017Z
+first_seen_ms=132
+dead_ms=3627
+loop_end_ms=3641
+alive_at_end=0
+trace_lines=26 trace_bytes=1641
+b63_branch=1
+b63_enter=1
+b63_g12pass=1
+b63_cpuabi=1
+b63_state=1
+b63_nl_socket=1
+b63_nl_cmn=1
+b63_nl_sockok=1
+b63_send_ret=1
+b63_sendne=1
+b63_send20=1
+b63_gate628=1
+b63_emit=1
+b63_exit=1
+appsealing_lines=6
+kill_process_lines=1
+kill_20059_lines=0
+kill_20063_lines=1
+limbus_died_lines=1
+new_sealing_files=3
+removed_sealing_files=0
+boot_id_end=80558b2c-c7d4-49a3-a333-2b45193de9b7
+--- hkr/ro fields of NEW sealing files (read-only) ---
+== 2026-12-30PM042432.hkr size=773 sha=0d0201ec6b9a0f707679e3338102fabafe3d31b362021ff843e82974556482c9
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^1|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20063|*|msg$%^[20063] Launching the App on rooting device is not allowed. The APP will be closed./#@!/|*|hackingDetectedTimeFromLaunch$%^83|*|instruction_set$%^
+== 2026-12-30PM042432.ro size=703 sha=c434319a88bec1e4f0ed54467268574d93d75a6483cf2fd20af023d518b68862
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0|*|hackingDetectedTimeFromLaunch$%^68|*|instruction_set$%^
+== 2026-12-30PM042432.str size=634 sha=60f58c57570c970ea9612e7302575b6cd897cda6458cda68b431015e7de739f5
+createdTime$%^2026-12-30 08:24:32AM GMT|*|GUID$%^b13a4516-93da-3385-8379-a4956bbc00a0|*|SealingID$%^647526C7-DAB8-BE14-261C-BFF13DFDE57B|*|COREVERSION$%^2.35.1.0|*|PACKAGENAME$%^com.ProjectMoon.LimbusCompany|*|Root_Detection$%^|*|Emulator_Detection$%^|*|Emulator_ProductName$%^|*|Emulator_Version$%^|*|HOUDINI_SYSTEM$%^|*|KERNEL_VER$%^7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb|*|reporter$%^AOS|*|has_as_webview$%^NO|*|has_as_react_native$%^NATIVE_AOS|*|service_version$%^2.35.1.0|*|WIFI_SECURITY_PROTOCOL$%^sealing option disabled|*|dexLoadedTimeFromLaunch$%^0|*|mode$%^R|*|Target$%^SVC|*|ErrCode$%^-1|*|msg$%^/#@!/LAUNCH=== cell-uprobe-b63 (b63) end 2026-12-30T08:24:37Z ===

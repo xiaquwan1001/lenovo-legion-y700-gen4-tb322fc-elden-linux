@@ -1,0 +1,3 @@
+    topResumedActivity=ActivityRecord{126934918 u0 com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingAlertDialog t5}
+      topResumedActivity=ActivityRecord{207645934 u0 com.android.droidloom.home/.HomeActivity t2}
+  ResumedActivity: ActivityRecord{126934918 u0 com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingAlertDialog t5}

@@ -1,0 +1,16 @@
+date_utc=2026-12-30T11:18:04Z
+source_dir=integrity/evidence/zuxos-cil-h0-20261230/raw/policy (read-only; 5 error-text files excluded, 21 valid content files)
+--- valid content files inventory -> valid-cil-inventory.tsv ---
+valid_files=21
+--- untrusted_app in netdomain (plat_sepolicy.cil) ---
+818:(typeattributeset netdomain (adbd bluetooth dhcp dnsmasq drmserver dumpstate ephemeral_app gmscore_app mdnsd mediadrmserver mediaprovider mediaserver netd network_stack nfc platform_app priv_app radio rkpdapp runas_app shell system_app system_server untrusted_app untrusted_app_32 untrusted_app_30 untrusted_app_29 untrusted_app_27 untrusted_app_25 update_engine adbd_tradeinmode clatd ot_daemon rkp_cert_processor sdk_sandbox_34 sdk_sandbox_audit sdk_sandbox_next vmlauncher_app ))
+CHECK untrusted_app_in_netdomain=PASS
+--- allow netdomain self netlink_route_socket ---
+23554:(allow netdomain self (netlink_route_socket (read write create getattr setattr lock append connect getopt setopt shutdown nlmsg_read)))
+perm_create=present
+perm_write=present
+perm_nlmsg_read=present
+perm_nlmsg_write=absent
+--- dontaudit / netlink_xperm search in valid files ---
+integrity/evidence/zuxos-cil-h0-20261230/raw/policy/system__etc__selinux__plat_sepolicy.cil:13542:(dontaudit crosvm self (netlink_generic_socket (read write create getattr setattr lock append map bind connect getopt setopt shutdown)))
+(end)

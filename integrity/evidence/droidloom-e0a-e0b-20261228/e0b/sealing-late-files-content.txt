@@ -1,0 +1,5 @@
+[lock] acquired（1 pid=2354962）
+--- /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.ro (89 B) ---
+GUID$%^468c1969-9d96-3db3-95ea-a601b88d8ce2|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0
+--- /var/lib/droidloom/users/1001/data/data/data/com.ProjectMoon.LimbusCompany/.sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28PM015232.so.hkr (164 B) ---
+GUID$%^468c1969-9d96-3db3-95ea-a601b88d8ce2|*|ErrCode$%^20059|*|msg$%^[20059] Launching the App on rooting device is not allowed. The APP will be closed./#@!/-1 / 0

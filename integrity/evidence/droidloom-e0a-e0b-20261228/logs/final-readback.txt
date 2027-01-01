@@ -1,0 +1,21 @@
+[lock] acquired（1 pid=2355424）
+=== final readback 2026-12-28T05:55:36Z ===
+boot_id=d7658960-3b5c-4985-b248-4c4c5b516419
+uname=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+--- tablet /tmp matches ---
+ls: 无法访问 '/tmp/e0a*': 没有那个文件或目录
+ls: 无法访问 '/tmp/e0b*': 没有那个文件或目录
+-rwxr-xr-x 1 root root  8194 12月28日 13:55 /tmp/fixture-readback-restore.sh
+-rwxr-xr-x 1 root root 10524 12月28日 13:55 /tmp/fixture-screen-teardown.sh
+--- cell /data/local/tmp ---
+total 16
+drwxrwx--x 2 shell shell 4096 2026-12-27 18:33 .
+drwxr-x--x 5 root  root  4096 2026-12-20 14:36 ..
+-rw------- 1 shell shell   65 2026-12-20 14:36 droidloom-home.sha256
+-rw------- 1 shell shell   65 2026-12-28 13:35 droidloom-ime.sha256
+--- limbus procs ---
+--- cell shell Seccomp ---
+TracerPid:	0
+Seccomp:	2
+Seccomp_filters:	1

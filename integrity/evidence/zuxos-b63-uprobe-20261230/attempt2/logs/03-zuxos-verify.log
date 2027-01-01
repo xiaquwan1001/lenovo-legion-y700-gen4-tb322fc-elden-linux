@@ -1,0 +1,26 @@
+date_utc=2026-12-30T08:44:15Z
+get_state=device
+slot_suffix=_a
+fingerprint=Lenovo/TB322FC_PRC/TB322FC:16/BQ2A.250610.001-BP2A.250605.031.A3/ZUXOS_1.5.10.259_260611_PRC:user/release-keys
+sys_boot_completed_t0=
+uptime_t0= 05:15:01 up 0 min,  0 users,  load average: 1.20, 0.25, 0.08
+uname=Linux localhost 6.6.118-android15-8-g350f378eb496-ab14943902-4k #1 SMP PREEMPT Thu Feb 26 02:40:50 UTC 2026 aarch64 Toybox
+getenforce=Enforcing
+selinux_enforce=1
+id_shell=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+boot_wait_iters=1 boot_completed=1
+sys_boot_completed_afterwait=1
+uptime_afterwait= 05:15:04 up 0 min,  0 users,  load average: 2.23, 0.48, 0.16
+dismiss=
+wakeup=
+menu=
+focus_before=  mCurrentFocus=Window{8316389 u0 com.android.systemui/com.android.keyguard.lockscreen.charge.ChargingActivity}|  mFocusedApp=ActivityRecord{199020044 u0 com.android.systemui/com.android.keyguard.lockscreen.charge.ChargingActivity t7, isEmbedded=false}|
+focus_after=  mCurrentFocus=Window{f3f8bb8 u0 com.zui.launcher/com.zui.launcher.drawer.NormalLauncher}|
+id_now=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+su_id=/system/bin/sh: su: inaccessible or not found
+su_paths=ls: /system/bin/su: No such file or directory|ls: /system/bin/ksud: No such file or directory|ls: /data/adb/ksud: Permission denied|ls: /data/adb/ksu: Permission denied|ls: /data/adb/ksu/bin: Permission denied|
+trying adb root...
+adb_root_out=adbd cannot run as root in production builds
+id_after_adb_root=uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+root_mode=none
+slot_ok=1 fingerprint_zuxos=1 root_mode=none root_ok=0

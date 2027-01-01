@@ -1,0 +1,5 @@
+--- hkr/ro fields of NEW sealing files (read-only) ---
+== 2026-12-30PM055206.ro size=89 sha=d26cc2ad5994f36fde2442f72df8539f5e85a4af050ca38afc435e6b871f62c4
+GUID$%^9767b9e7-2b15-3969-a2e7-1a46f1ead117|*|ErrCode$%^20061|*|msg$%^/#@!/Error - -3 / 0
+== 2026-12-30PM055206.so.hkr size=158 sha=4b0f35a5f36da693253bc3bc7062515a005327b48e08dca21f90441fa34b8b7d
+GUID$%^9767b9e7-2b15-3969-a2e7-1a46f1ead117|*|ErrCode$%^20063|*|msg$%^[20063] Launching the App on rooting device is not allowed. The APP will be closed./#@!/

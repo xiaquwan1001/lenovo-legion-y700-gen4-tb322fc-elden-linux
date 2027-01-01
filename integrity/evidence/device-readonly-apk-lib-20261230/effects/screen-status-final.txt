@@ -1,0 +1,4 @@
+/sys/class/drm/card0-DSI-1/dpms=Off
+/sys/class/backlight/aw99706-backlight/bl_power=4
+/sys/class/backlight/aw99706-backlight/actual_brightness=1024
+/sys/class/graphics/fb0/blank=4

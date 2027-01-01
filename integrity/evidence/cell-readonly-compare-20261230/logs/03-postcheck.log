@@ -1,0 +1,41 @@
+--- who ---
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+--- tablet /tmp residue (post) ---
+ls: 无法访问 '/tmp/cell-readonly-compare*': 没有那个文件或目录
+ls: 无法访问 '/tmp/cell-ro-*': 没有那个文件或目录
+post_residue=0
+tmp_listing_count=18
+adb.1001.log
+fixture-readback-restore.sh
+node-compile-cache
+pi-config-sync.origin.err
+pi-config-sync.ustc.err
+systemd-private-dda357726c704930b2bf7624f6572377-bluetooth.service-n25JZC
+systemd-private-dda357726c704930b2bf7624f6572377-chrony.service-NHfpLA
+systemd-private-dda357726c704930b2bf7624f6572377-droidloom-braun-camera-stub.service-xHRtsx
+systemd-private-dda357726c704930b2bf7624f6572377-iio-sensor-proxy.service-in8K5j
+systemd-private-dda357726c704930b2bf7624f6572377-lm-sensors.service-x6WWwi
+systemd-private-dda357726c704930b2bf7624f6572377-ModemManager.service-9KZAKh
+systemd-private-dda357726c704930b2bf7624f6572377-NetworkManager.service-kwvAqI
+systemd-private-dda357726c704930b2bf7624f6572377-polkit.service-LzNTAM
+systemd-private-dda357726c704930b2bf7624f6572377-power-profiles-daemon.service-o3xj8G
+systemd-private-dda357726c704930b2bf7624f6572377-systemd-logind.service-Enhymi
+systemd-private-dda357726c704930b2bf7624f6572377-upower.service-kOH47B
+systemd-private-dda357726c704930b2bf7624f6572377-vnstat.service-WPfUkV
+systemd-private-dda357726c704930b2bf7624f6572377-vvmd.service-800F8r
+--- tablet screen state (post, read-only adapter status) ---
+[lock] acquired（1 pid=654682）
+put: /tmp/fixture-readback-restore.sh sha=ccd2fb3b30d373e1a1e9a972acc888bc2d72a16631846fada8f5e8e2ed61bfbe size=8194
+screen_status_file=/home/xuqianhui/y700-elden/integrity/evidence/cell-readonly-compare-20261230/effects/screen-status-post.txt
+--- lock status ---
+BUSY (/tmp/elden-device-root_192_168_7_1.lock)
+holder pid=654433 cmd=bash integrity/evidence/cell-readonly-compare-20261230/scripts/run-window.sh
+--- boot_id ---
+2026-12-30T12:05:10Z
+dda35772-6c70-4930-b2bf-7624f6572377
+__STEP_RC=0

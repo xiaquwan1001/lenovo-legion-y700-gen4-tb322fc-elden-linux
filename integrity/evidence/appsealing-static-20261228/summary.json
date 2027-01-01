@@ -1,0 +1,511 @@
+{
+  "apk_hashes": {
+    "base.apk": {
+      "sha256": "27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df",
+      "size": 34559864,
+      "manifest_match": true
+    },
+    "split_config.arm64_v8a.apk": {
+      "sha256": "a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18",
+      "size": 70592496,
+      "manifest_match": true
+    }
+  },
+  "static_so": {
+    "sha256": "ddc0a18a4d33e0de4a287fa2a2fce9359ac8de767cb36cbc2b522ac6e819f2a4",
+    "size": 1774064,
+    "text_offset": "0x17130",
+    "text_size": 1268880,
+    "rodata_offset": "0x14cdc0",
+    "rodata_size": 63152,
+    "baseline": {
+      "sha256": "eded729f357aa270198b4d7a4abce228559a64d95a3278f0bc53d6f69f8d8b9c",
+      "size": 1774064,
+      "same_layout": true,
+      "text_diff_bytes": 99446,
+      "rodata_diff_bytes": 1020
+    },
+    "const_20059": {
+      "pattern_le_hex": "62cb8952",
+      "offsets": [
+        "0x977fc"
+      ],
+      "count": 1
+    },
+    "rodata_anchors": {
+      "rooting_msg_0x14d7f8": {
+        "offset": "0x14d7f8",
+        "present": true
+      },
+      "root_detection_key_0x157848": {
+        "offset": "0x157848",
+        "present": true
+      },
+      "hack_time_key_0x157b50": {
+        "offset": "0x157b50",
+        "present": true
+      },
+      "kernel_ver_key_0x1578d8": {
+        "offset": "0x1578d8",
+        "present": true
+      },
+      "emulator_msg_0x14da18": {
+        "offset": "0x14da18",
+        "present": true
+      }
+    },
+    "plaintext_string_hits": {
+      "/proc/self/environ": 0,
+      "LD_PRELOAD": 0,
+      "DROIDLOOM_CELL": 0,
+      "ro.build.fingerprint": 0,
+      "ro.build.product": 0,
+      "ro.build.flavor": 0,
+      "ro.product.name": 0,
+      "ro.bootimage.build.fingerprint": 0,
+      "/proc/modules": 0,
+      "/sys/module": 0,
+      "/proc/self/mounts": 0,
+      "/proc/self/mountstats": 0,
+      "seccomp": 0,
+      "SELinux": 0,
+      "getenforce": 0,
+      "/proc/self/maps": 1,
+      "/system/build.prop": 1,
+      "/proc/self/status": 0
+    },
+    "imports_present": {
+      "getenv": true,
+      "environ": true,
+      "access": true,
+      "dlopen": true,
+      "dlsym": true,
+      "uname": false,
+      "__system_property_get": false,
+      "__system_property_find": false
+    },
+    "path_check_disasm": {
+      "available": true,
+      "getenv_plt": "0x17000",
+      "bl_getenv_calls": [
+        "0x91f98"
+      ],
+      "PATH_const_sites": [
+        "0x91f98"
+      ],
+      "su_fmt_const_sites": [
+        "0x9203c",
+        "0x92040",
+        "0x92044",
+        "0x92048"
+      ]
+    },
+    "dex_literals": {
+      "classes.dex:/system/xbin/su": "0x911da",
+      "classes.dex:/system/app/Superuser.apk": "0x911bf",
+      "classes2.dex:/system/xbin/su": null,
+      "classes2.dex:/system/app/Superuser.apk": null
+    },
+    "appsealing_assets": {
+      "0.s": {
+        "size": 1886,
+        "sha256": "9f62f023c965c2ba1ad438f67bd63035d394bac7997e99957a6200bf1e27b609"
+      },
+      "0.t": {
+        "size": 65664,
+        "sha256": "a80078bb5718a2b6069d89cef2659c7df514005199bcd3d0397a40d8ef85f859"
+      },
+      "1.s": {
+        "size": 1844,
+        "sha256": "52c9c0f97451257278b055f832f77d23afc86db3f26014e7304cac675f3ca24a"
+      },
+      "1.t": {
+        "size": 60182,
+        "sha256": "8338d8a741252f36b249602b09af2ee464994b9de98c9a9b5a3e84530a78ee55"
+      },
+      "2.t": {
+        "size": 61508,
+        "sha256": "bdcb08968d6f98f9430354fd6fb961947a7037e69e0d222bba8f231346e46893"
+      },
+      "3.t": {
+        "size": 512,
+        "sha256": "f00bf6b4e45782f0cf3152fe7954c2df74994bd91b776a857d9302b0acad7344"
+      },
+      "4.t": {
+        "size": 32,
+        "sha256": "50fda0fe71a3e51f5ea5b5a752edd2ecb4f8c72d10a32d4301a0dc1a700a4b2f"
+      },
+      "5.t": {
+        "size": 61343,
+        "sha256": "899927949f9d4ad94acca12204489423063024d0e6ac3be9903a729c4b398e20"
+      },
+      "a1": {
+        "size": 20,
+        "sha256": "f4229fbe752ca068a9cb359d49e8efe67f61d20b5d78f53037878dbaca073f5a"
+      },
+      "a3": {
+        "size": 20,
+        "sha256": "bb227834af67d4ac8ff4844214cd4f0d1d77239a20f049e862cde5ca9d48f37f"
+      },
+      "aslc": {
+        "size": 6700,
+        "sha256": "238227a1a1a3d7e0e8a777ecc9564cac455927a034cd18c1af4a61fee4c9b709"
+      },
+      "bu": {
+        "size": 54,
+        "sha256": "3a5a1ae9c8e55e5d20d48f2542f211ffe44c44d3f90d59d8de30b66e7e32f001"
+      },
+      "di": {
+        "size": 87936,
+        "sha256": "5c79ee01b6df123d4f890f0da18ab39e9e5329de140a2f87f369271080115b53"
+      },
+      "hr": {
+        "size": 7904,
+        "sha256": "a6c7cfe180715948eb763deafb94c1362a5c2ac3da053087c6a5d8f7f7129d9c"
+      },
+      "rv": {
+        "size": 14,
+        "sha256": "8f525ec10fce859871662697a15671a7e029044aef874e9c68c3301e18e6d080"
+      },
+      "s1": {
+        "size": 40,
+        "sha256": "fbb4c3d286f8b6c27471ecd956dbaae15b1b494a8ab8546ac57b9a688f64619e"
+      },
+      "s3": {
+        "size": 40,
+        "sha256": "26a9bf86ff5ed0bae8109d4f2a66b41948c69f1b61a31d1c1c7575f70fc6cd95"
+      },
+      "si": {
+        "size": 207725,
+        "sha256": "521de3c4a6cbea9f691d9e7859066052cba9bb61b4d35b6bbdfea3e62f93557d"
+      },
+      "x0": {
+        "size": 75,
+        "sha256": "0964152c1f3053619c66c10023f932ce281291e5d870043cf19a095bf402f003"
+      },
+      "x1": {
+        "size": 51,
+        "sha256": "a33855c9bd66bb365ffae410caa86c7f5988d61803465bd3eb4bb6b2cbc2382b"
+      },
+      "x3": {
+        "size": 88,
+        "sha256": "37fc385ff5c08a53a65a17995e29fb49e55315d9a5192aa99d3b3b88c3d580bb"
+      }
+    }
+  },
+  "zuxos_early_window": {
+    "source_trace": "/home/xuqianhui/y700-elden/device/out/limbus-rootcap-20261225b/r3r4/11-trace-rcap-norm.txt",
+    "t0": 6670.818788,
+    "app_family_pids": 87,
+    "first_app_event_rel_s": 0.0,
+    "early_batch_bounds_rel_s": [
+      0.07952,
+      0.080981
+    ],
+    "early_path_events": 171,
+    "early_unique_paths": 161,
+    "props_read_in_batch": [
+      [
+        0.079413,
+        "ro.build.version.incremental"
+      ],
+      [
+        0.079419,
+        "ro.build.fingerprint"
+      ],
+      [
+        0.079514,
+        "ro.bootimage.build.fingerprint"
+      ],
+      [
+        0.07958,
+        "ro.bootimage.build.fingerprint"
+      ],
+      [
+        0.079593,
+        "ro.kernel.titan"
+      ],
+      [
+        0.079596,
+        "ro.package.name"
+      ],
+      [
+        0.079597,
+        "ro.package.name"
+      ],
+      [
+        0.079598,
+        "ro.build.fingerprint"
+      ],
+      [
+        0.079606,
+        "ro.build.product"
+      ],
+      [
+        0.079607,
+        "ro.build.product"
+      ],
+      [
+        0.080485,
+        "persist.debug.binder.max.data"
+      ]
+    ],
+    "modules_opens_in_batch": 9,
+    "modules_window_rel_s": [
+      0.080049,
+      0.080106
+    ],
+    "root_paths_in_batch": [
+      "/.subackup",
+      "/cache/.disable_magisk",
+      "/cache/magisk.log",
+      "/cache/su",
+      "/data/.supersu",
+      "/data/adb/magisk",
+      "/data/adb/magisk.db",
+      "/data/adb/magisk.img",
+      "/data/adb/magisk_simple",
+      "/data/app/Superuser.apk",
+      "/data/app/eu.chainfire.supersu-1.apk",
+      "/data/data/eu.chainfire.suhide",
+      "/data/local/bin/su",
+      "/data/local/su",
+      "/data/local/xbin/su",
+      "/data/misc/profiles/cur/0/eu.chainfire.suhide",
+      "/data/misc/profiles/ref/eu.chainfire.suhide",
+      "/data/su",
+      "/data/user_de/0/eu.chainfire.suhide",
+      "/dev/.magisk.unblock",
+      "/dev/.su.d",
+      "/dev/su",
+      "/magisk/xposed/system/lib/libart-compiler.so",
+      "/magisk/xposed/system/lib/libart-disassembler.so",
+      "/magisk/xposed/system/lib/libart.so",
+      "/magisk/xposed/system/lib/libsigchain.so",
+      "/sbin/.magisk",
+      "/sbin/magisk",
+      "/sbin/magiskhide",
+      "/sbin/magiskinit",
+      "/sbin/magiskpolicy",
+      "/sbin/su",
+      "/su",
+      "/su/bin/daemonsu",
+      "/su/bin/su",
+      "/su/xbin/su",
+      "/subin",
+      "/subin/daemonsu",
+      "/subin/su",
+      "/system/addon.d/51-addonsu.sh",
+      "/system/addon.d/99-magisk.sh",
+      "/system/app/SuperUser.apk",
+      "/system/bin/.ext/su",
+      "/system/bin/failsafe/su",
+      "/system/bin/su",
+      "/system/etc/init.d/99SuperSUDaemon",
+      "/system/lib/libsupol.so",
+      "/system/lib64/libsupol.so",
+      "/system/sd/xbin/su",
+      "/system/usr/we-need-root/su",
+      "/system/xbin/.tmpsu",
+      "/system/xbin/daemonsu",
+      "/system/xbin/su",
+      "/system/xbin/sugote",
+      "/system/xbin/sugote-mksh"
+    ],
+    "root_path_faccess_last_rel_s": 0.080362,
+    "thread_status_opens_in_batch": 21,
+    "thread_status_last_rel_s": 0.080981,
+    "emulator_other_paths_in_batch": [
+      "//sys/devices/virtual/misc/vboxguest",
+      "//sys/devices/virtual/misc/vboxuser",
+      "//sys/module/vboxsf",
+      "//system/priv-app/LDAppStore",
+      "/data/.bluestacks.prop",
+      "/data/adb/.boot_count",
+      "/data/misc/profiles/cur/0/com.bignox.appcenter",
+      "/data/misc/profiles/cur/0/com.ldmnq.launcher3",
+      "/data/misc/profiles/cur/0/com.microvirt.memuime",
+      "/data/misc/profiles/ref/com.bignox.appcenter",
+      "/data/misc/profiles/ref/com.microvirt.memuime",
+      "/data/user/0/com.android.ld.appstore",
+      "/data/user/0/com.bignox.appcenter",
+      "/data/user/0/com.ldmnq.launcher3",
+      "/data/user_de/0/com.android.ld.appstore",
+      "/data/user_de/0/com.bignox.appcenter",
+      "/data/user_de/0/com.ldmnq.launcher3",
+      "/data/user_de/0/com.microvirt.memuime",
+      "/dev/qemu_pipe",
+      "/fstab.andy",
+      "/init.remixos.keymap.rc",
+      "/init.remixos.rc",
+      "/mnt/windows/BstSharedFolder",
+      "/storage/emulated/0/Android/data/com.android.ld.appstore/files",
+      "/storage/emulated/0/Android/data/com.redfinger.appstore",
+      "/sys/bus/pci/drivers/vboxguest",
+      "/sys/bus/pci/drivers/vboxguest/bind",
+      "/sys/bus/pci/drivers/vboxguest/uevent",
+      "/sys/bus/pci/drivers/vboxguest/unbind",
+      "/sys/bus/platform/drivers/vfb_redfinger",
+      "/sys/class/redfinger_audio",
+      "/sys/class/redfinger_camera",
+      "/sys/class/redfinger_gps",
+      "/sys/class/redfinger_sensor",
+      "/sys/devices/platform/hd_power",
+      "/sys/devices/platform/vfb_redfinger.0",
+      "/sys/devices/virtual/misc/bst_gps",
+      "/sys/devices/virtual/misc/bst_ime",
+      "/sys/devices/virtual/misc/bstpgaipc",
+      "/sys/devices/virtual/misc/vboxguest",
+      "/sys/devices/virtual/misc/vboxguest/dev",
+      "/sys/devices/virtual/misc/vboxguest/power",
+      "/sys/devices/virtual/misc/vboxguest/uevent",
+      "/sys/devices/virtual/misc/vboxuser",
+      "/sys/devices/virtual/misc/vboxuser/dev",
+      "/sys/devices/virtual/misc/vboxuser/power",
+      "/sys/devices/virtual/misc/vboxuser/uevent",
+      "/sys/devices/virtual/redfinger_audio",
+      "/sys/devices/virtual/redfinger_camera",
+      "/sys/devices/virtual/redfinger_gps",
+      "/sys/devices/virtual/redfinger_sensor",
+      "/sys/module/redfinger_audio",
+      "/sys/module/vboxsf/coresize",
+      "/sys/module/vboxsf/notes",
+      "/sys/module/vboxsf/sections",
+      "/sys/module/vboxsf/srcversion",
+      "/sys/module/vboxsf/uevent",
+      "/system/app/com.mumu.launcher",
+      "/system/app/com.mumu.store",
+      "/system/bin/.ext/.su",
+      "/system/bin/andy-prop",
+      "/system/bin/bstfolderd",
+      "/system/bin/bstsyncfs",
+      "/system/bin/nox-prop",
+      "/system/bin/nox-vbox-sf",
+      "/system/etc/.installed_su_daemon",
+      "/system/etc/init.andy.sh",
+      "/system/etc/init.leapdroid.sh",
+      "/system/etc/init.tiantian.sh",
+      "/system/etc/mumu-configs",
+      "/system/lib/egl/libEGL_andy.so",
+      "/system/lib/egl/libEGL_tiantianVM.so",
+      "/system/lib/egl/libGLES_bst.so",
+      "/system/lib/egl/libGLESv1_CM_tiantianVM.so",
+      "/system/lib/egl/libGLESv2_tiantianVM.so",
+      "/system/lib/libhoudini.so",
+      "/system/lib/libldutils.so",
+      "/system/lib64/libhoudini.so",
+      "/ueventd.andy.rc"
+    ],
+    "unprobed_early_paths": [
+      "/.subackup",
+      "//sys/devices/virtual/misc/vboxguest",
+      "//sys/devices/virtual/misc/vboxuser",
+      "//sys/module",
+      "//sys/module/vboxsf",
+      "//system/priv-app",
+      "//system/priv-app/LDAppStore",
+      "/data/adb/magisk_simple",
+      "/data/app/eu.chainfire.supersu-1.apk",
+      "/data/misc/profiles/cur/0/com.bignox.appcenter",
+      "/data/misc/profiles/cur/0/com.microvirt.memuime",
+      "/data/misc/profiles/cur/0/eu.chainfire.suhide",
+      "/data/misc/profiles/ref/com.bignox.appcenter",
+      "/data/misc/profiles/ref/com.microvirt.memuime",
+      "/data/misc/profiles/ref/eu.chainfire.suhide",
+      "/data/user/0/com.android.ld.appstore",
+      "/data/user/0/com.bignox.appcenter",
+      "/data/user/0/com.ldmnq.launcher3",
+      "/data/user_de/0/com.bignox.appcenter",
+      "/data/user_de/0/com.ldmnq.launcher3",
+      "/data/user_de/0/com.microvirt.memuime",
+      "/data/user_de/0/eu.chainfire.suhide",
+      "/dev/.magisk.unblock",
+      "/dev/.su.d",
+      "/dev/__properties__/u:object_r:build_bootimage_prop:s0",
+      "/init.remixos.keymap.rc",
+      "/magisk/xposed/system/lib/libart-compiler.so",
+      "/magisk/xposed/system/lib/libart-disassembler.so",
+      "/magisk/xposed/system/lib/libart.so",
+      "/magisk/xposed/system/lib/libsigchain.so",
+      "/proc/28481/status",
+      "/proc/28481/task",
+      "/proc/28484/status",
+      "/proc/28485/status",
+      "/proc/28487/status",
+      "/proc/28488/status",
+      "/proc/28489/status",
+      "/proc/28490/status",
+      "/proc/28491/status",
+      "/proc/28492/status",
+      "/proc/28493/status",
+      "/proc/28497/status",
+      "/proc/28499/status",
+      "/proc/28517/status",
+      "/proc/28532/status",
+      "/proc/28535/status",
+      "/proc/28537/status",
+      "/proc/28538/status",
+      "/proc/28539/status",
+      "/proc/28542/status",
+      "/proc/28543/status",
+      "/proc/28544/status",
+      "/proc/modules",
+      "/sbin/.magisk",
+      "/sbin/magiskhide",
+      "/sbin/magiskpolicy",
+      "/storage/emulated/0/Android/data/com.android.ld.appstore/files",
+      "/storage/emulated/0/Android/data/com.redfinger.appstore",
+      "/su/bin/daemonsu",
+      "/su/bin/su",
+      "/su/xbin/su",
+      "/subin",
+      "/subin/daemonsu",
+      "/sys/bus/pci/drivers/vboxguest/bind",
+      "/sys/bus/pci/drivers/vboxguest/uevent",
+      "/sys/bus/pci/drivers/vboxguest/unbind",
+      "/sys/bus/platform/drivers/vfb_redfinger",
+      "/sys/class/redfinger_sensor",
+      "/sys/devices/virtual/misc/vboxguest/dev",
+      "/sys/devices/virtual/misc/vboxguest/power",
+      "/sys/devices/virtual/misc/vboxguest/uevent",
+      "/sys/devices/virtual/misc/vboxuser",
+      "/sys/devices/virtual/misc/vboxuser/dev",
+      "/sys/devices/virtual/misc/vboxuser/power",
+      "/sys/devices/virtual/misc/vboxuser/uevent",
+      "/sys/devices/virtual/redfinger_audio",
+      "/sys/devices/virtual/redfinger_camera",
+      "/sys/devices/virtual/redfinger_gps",
+      "/sys/devices/virtual/redfinger_sensor",
+      "/sys/module/vboxsf/coresize",
+      "/sys/module/vboxsf/notes",
+      "/sys/module/vboxsf/sections",
+      "/sys/module/vboxsf/srcversion",
+      "/sys/module/vboxsf/uevent",
+      "/system/app/com.mumu.launcher",
+      "/system/app/com.mumu.store",
+      "/system/bin/failsafe/su",
+      "/system/etc/.installed_su_daemon",
+      "/system/etc/init.d/99SuperSUDaemon",
+      "/system/lib/egl/libGLESv1_CM_tiantianVM.so",
+      "/system/lib/libsupol.so",
+      "/system/lib64/libsupol.so",
+      "/system/sd/xbin/su",
+      "/system/xbin/.tmpsu",
+      "/system/xbin/daemonsu",
+      "/system/xbin/sugote",
+      "/system/xbin/sugote-mksh"
+    ],
+    "unprobed_early_paths_count": 97,
+    "probe_checked_root_paths": 31,
+    "probe_checked_emu_paths": 38
+  },
+  "cell_hkr": {
+    "path": "integrity/evidence/droidloom-limbus-run-20261228/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr",
+    "Root_Detection": "1",
+    "ErrCode": "20059",
+    "hackingDetectedTimeFromLaunch": "81",
+    "KERNEL_VER": "7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb",
+    "Emulator_Detection": ""
+  },
+  "assertions_failed": []
+}

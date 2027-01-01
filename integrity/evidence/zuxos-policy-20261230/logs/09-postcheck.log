@@ -1,0 +1,35 @@
+=== postcheck start 2026-12-30T09:19:28Z ===
+host_boot_id=2bff1150-a103-4a93-9a3e-2d86ee46c70c
+--- device-ctl who ---
+本机平板（TB322FC/elden）
+  ssh 目标 : root@192.168.7.1（USB-NCM；不通先 sudo kernel/usb/scripts/ncm-host-up.sh）
+  状态     : 在线（Linux）  内核=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb  host=elden
+  active槽 : _b ✓ Linux 槽（dtbo_b 假件）—— fastboot boot 安全
+adb 侧（⚠ 这些都不是本机平板，禁止任何写操作）
+  10AF5J0FHQ0039G  device  = 未知串号（先查 device/docs/DEVICE/README §1.1 再动）
+  MDX5T20730009849  device  = P40pro（他人机；device/docs/DEVICE/README §1.1 已登记）
+who_rc=0
+--- Linux ssh read-only ---
+boot_id=572bb3eb-8662-4525-b602-f44aa0000b5d
+uname=Linux elden 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb #1 SMP PREEMPT Wed Dec 16 11:49:25 CST 2026 aarch64 GNU/Linux
+uptime= 17:17:13 up 0 min,  2 users,  load average: 4.33, 0.95, 0.31
+slot_cmdline=androidboot.slot_suffix=_b androidboot.serialno=HA2EXB0E 
+qbootctl_current=Current slot: _b
+qbootctl_next_b=SLOT _b: is marked successful|
+qbootctl_next_a=SLOT _a: is marked successful|
+--- slot-attr.py show (known missing partlun.py -> expect traceback) ---
+  File "<frozen importlib._bootstrap_external>", line 896, in get_code
+  File "<frozen importlib._bootstrap_external>", line 954, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/usr/local/sbin/partlun.py'
+ssh_rc=0
+--- adb devices (label only) ---
+List of devices attached
+10AF5J0FHQ0039G        device usb:1-11.2 product:PD2454 model:V2454A device:PD2454 transport_id:132
+MDX5T20730009849       device usb:1-1 product:ELS-AN00 model:ELS_AN00 device:HWELS transport_id:130
+
+--- screen readback (read-only) ---
+/sys/class/drm/card0-DSI-1/dpms=On
+/sys/class/backlight/aw99706-backlight/bl_power=0
+/sys/class/graphics/fb0/blank=4
+=== postcheck end 2026-12-30T09:19:28Z ===
+__STEP_RC=0

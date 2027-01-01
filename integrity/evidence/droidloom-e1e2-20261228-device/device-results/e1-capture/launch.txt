@@ -1,0 +1,12 @@
+t0_epoch=1798440766.891179438
+t0_monotonic_ns=1798440766889656463
+first_seen_ms=69
+first_seen_ps: 2342694 2340790 n.LimbusCompany
+main_host_pid=2342694
+uid_10105_procs: 2342694 2340790 n.LimbusCompany
+dead_ms=6695
+loop_end_ms=6711
+survival_since_t0_s_approx=6
+survival_since_first_seen_s_approx=6
+alive_at_end=0
+alive_at_60s=0

@@ -1,0 +1,8 @@
+  File: /sys/fs/selinux
+  Size: 80	 Blocks: 0	 IO Blocks: 512	 directory
+Device: 4fh/79d	 Inode: 7	 Links: 2	 Device type: 0,0
+Access: (0755/drwxr-xr-x)	Uid: (    0/    root)	Gid: (    0/    root)
+Access: 2026-12-30 15:14:03.155382375 +0800
+Modify: 2026-12-30 15:14:03.155382375 +0800
+Change: 2026-12-30 15:14:03.155382375 +0800
+__rc=0

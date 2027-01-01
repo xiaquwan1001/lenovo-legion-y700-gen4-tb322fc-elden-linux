@@ -1,0 +1,6 @@
+/home/xuqianhui/y700-elden/integrity/scripts/zuxos-readonly-pull.sh: 行 126: 警告： 命令替换：忽略输入中的 null 字节
+manifest=/home/xuqianhui/y700-elden/integrity/evidence/zuxos-readonly-20261230/pull/manifest.tsv
+ok_count=17
+non_ok_count=1
+pull_rc=0
+seccomp_status_after_pull=none main_pid_after_pull=6512

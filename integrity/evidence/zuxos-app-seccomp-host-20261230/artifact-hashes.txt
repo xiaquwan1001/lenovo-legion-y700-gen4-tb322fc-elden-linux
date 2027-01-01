@@ -1,0 +1,44 @@
+# ZUXOS app seccomp host-only evidence — artifact hashes and cross-checks (2026-12-30)
+# All extracted read-only from official ROM 15.10.259 backup:
+# 8 segments device/backup/official-rom-15.10.259/super_1..8.img(.zst),
+# assembled to /tmp/zxsec-20261230/super.img (cleaned after task),
+# system_a ext4 partition extracted to /tmp/zxsec-20261230/system_a.img (cleaned).
+
+## Extracted ZUXOS files (official ROM 15.10.259, slot a)
+0bc74694edb1e6beeaf83a5fcef702056a169894185ba472c83534b7685389cf  3105472  /system/lib64/libandroid_runtime.so
+5acb9827648f9adba44ae2bb16f81ef006ba5564dd81c2a2efd854dccb140bae  51760    /system/bin/app_process64
+f30d6e81cf87563c7d7d8cfb2bc65defb0f7920bde95438ed3d99f164ce5b578  8126464  /system/apex/com.android.runtime.apex
+62aaee6b74567fcb6c9e604bc3ef5f8b287f15b91fde33a3cbd8a1060a47c970  1226152  /apex/com.android.runtime/lib64/bionic/libc.so (inside apex payload)
+  (libc ELF BuildID 85a1677149dd58c9bc79f641cb77adea, note Android version 36 (0x24))
+  (libandroid_runtime BuildID b25137d69d7e80c7fe11613692828f23, note Android version 36)
+  (app_process64 BuildID d50435586aa94c63762ce9cb837693e5, note Android version 36)
+
+## symlink
+/system/lib64/libc.so -> /apex/com.android.runtime/lib64/bionic/libc.so
+  (debugfs stat inode 2623 symlink size 46; mode 0644; SELinux system_lib_file)
+
+## /system/etc/seccomp_policy in system_a image vs device-pulled artifacts
+# image extract with debugfs dump; device artifacts from
+# integrity/evidence/zuxos-readonly-20261230/pull/artifacts/ (2026-12-30 readonly window)
+code_coverage.arm64.policy   a78bd4d8339b5096d6e5e2c912e45834f87010e84c70c9ddac5c2d1e6e7f94aa  MATCH
+code_coverage.arm.policy     c3e34b9e1a3a616155145dce3382ea640162f8d3c333f513c0660e5b0a73da7e  MATCH
+crash_dump.arm64.policy      0a356099c4378c4f9b6fde87d5d728dd6c6a637f338636a3615b9c815bc953da  MATCH
+crash_dump.arm.policy        b711f36192666a54d3914a5fc6197b8053ac2f8fd822ebf536e4dfe5f0f998b4  MATCH
+gppservice.policy            5cc7fe7428274dcd2def692b13245249d0f8d2db24503191dabee37d58ee2ed0  MATCH
+mediacodec.policy            3b9dc6fb79f00a9e0fd1382a21ea01a098cb9f44df201ac2ed574f24051dd4a2  MATCH
+mediaextractor.policy        6cbaa21237b8664cdec18cb7a13e7103abfbf5094e9ad10c877f31a2ce8b0398  MATCH
+# No app.policy/priv_app.policy/untrusted_app.policy anywhere in system:/system/etc/seccomp_policy,
+# vendor:/etc/seccomp_policy (26 OEM daemon policies), system_ext:/etc/seccomp_policy (4),
+# product:/etc/seccomp_policy (absent), odm:/etc/seccomp_policy (absent).
+# libc.so has no set_app_seccomp_filter/arm64_app_filter symbols — filter is in libandroid_runtime.so.
+
+## Host existing evidence libc.so (cell Android 17) — what it is
+ca50882f8f3dd01821378d529740096f177f272f68bcb701759c727d50bcdae6  1362528  integrity/evidence/uprobe-recon-20261230/bin/libc.so
+  = cell bionic libc pulled from /proc/<cell_init>/root/apex/com.android.runtime/lib64/bionic/libc.so
+    (integrity/reports/limbus-droidloom-uprobe-20261230.md §1)
+  ELF aarch64 Android 37 (note NT_VERSION 0x25), BuildID 8b777b63cf5939692d106d72a1396cf4
+  symbols: no set_app_seccomp_filter / arm64_app_filter; only SIGSYS profiling helper
+  _ZL27HandleSigsysSeccompOverrideiP7siginfoPv.uniq.* and string
+  "Profiling setup: trapped seccomp SIGSYS for syscall %d. Returning ENOSYS to caller."
+  => not the app seccomp filter source; ZUXOS libc (Android 36, sha 62aaee6b...) likewise
+     has no seccomp filter symbols.

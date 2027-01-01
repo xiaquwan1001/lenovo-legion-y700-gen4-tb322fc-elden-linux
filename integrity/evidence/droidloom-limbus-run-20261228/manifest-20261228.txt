@@ -1,0 +1,58 @@
+droidloom cell Limbus 1.122.0 run — task t-20261228-446d55 (2026-12-28)
+report: integrity/reports/limbus-droidloom-run-1.122.0-20261228.md
+
+device/state:
+- TB322FC/elden Linux slot _b; kernel 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb; host elden
+- boot_id d7658960-3b5c-4985-b248-4c4c5b516419; uptime -s 2026-12-27 14:19:28 (host not rebooted)
+- droidloom status: cell u1001 is running from /etc/droidloom/cell.json; Android is ready
+- cell Android 17/SDK 37; fingerprint Lenovo/droidloom_elden/elden:17/CP2A.260605.016/15885347:user/release-keys
+
+install:
+- command (tablet host): adb -s 10.177.0.2:5555 install-multiple -r /tmp/limbus-apk-20261228/{base.apk,split_config.arm64_v8a.apk,split_UnityDataAssetPack.apk}
+- upload sha256 verified on tablet == host:
+  27ebaf490ddf2a7f3b68744afbdbc957ae698d208d12a170787b1947d6a439df  base.apk (34559864 B)
+  a37db6006e3055071b39c6ae8f503bca43651d4d8fbc4f2f838b6662837d4c18  split_config.arm64_v8a.apk (70592496 B)
+  36bb68e0b6a80bb063e2fd5454c23339c230319492a7a711dd4d9ba62d84114c  split_UnityDataAssetPack.apk (1450719451 B)
+- result: Success install_rc=0, 2026-12-28T03:09:39Z..03:09:46Z
+- readback: package:com.ProjectMoon.LimbusCompany; versionName=1.122.0 versionCode=514 minSdk=26 targetSdk=36; primaryCpuAbi=arm64-v8a; splits=[base, UnityDataAssetPack, config.arm64_v8a]
+
+launch result (2026-12-28T03:11:27.450Z t0):
+- AppSealing 2.35.1.0; Kill Process [20059] at 03:11:27.636 (t0+0.186s, logcat line 45)
+- .sealing_reports/com_ProjectMoon_LimbusCompany/2026-12-28AM031127.hkr: Root_Detection=1; ErrCode=20059; hackingDetectedTimeFromLaunch=81; Emulator_Detection empty; KERNEL_VER=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+- second launch (pid 2278 bound-service): Kill Process [20059] at 03:11:38.317 (line 966); .so.hkr ErrCode=20059; .ro ErrCode=20061
+- main pid 1825: Start proc 03:11:27.480; Sending signal PID:1825 SIG:9 at 03:11:30.027 (line 825); died 03:11:30.056/057 (line 829/832) -> 2.606 s since t0 (2.576 s since Start proc; 2.376 s since first seen 03:11:27.679)
+- AppSealingAlertDialog: START 03:11:29.475; Displayed +73ms 03:11:29.546; requestExit.ext mtime 03:11:29.522
+- title page NOT reached; top resumed = AppSealingAlertDialog then com.android.droidloom.home/.HomeActivity
+- no Limbus process at end (ps -A | grep [L]imbusCompany -> no_limbus_proc)
+
+.sealing_reports original sha256 (device, after run; unchanged copies in this dir/com_ProjectMoon_LimbusCompany/):
+930e6b33496af04c3effe9869120e3b9670171babd26ba5c747d34fb57f156a9  2026-12-28AM031127.hkr (779 B)
+e36c4d2bc60fd3aaca77ce5097c7c0a7631500759dc778b22a7610f0b48f9aea  2026-12-28AM031138.so.hkr (164 B)
+33b2e024859d3bb2e28233925103f7aba7961b512cbd69347307f9a2ebf86263  2026-12-28AM031138.ro (89 B)
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  requestExit.ext (1 B, 0x00)
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  working (0 B)
+note: files created by app itself; this round only listed/read/copied them (no write/delete)
+
+files in this evidence dir (sha256):
+a8f5d9fb8ac36a74c86ae4fb1d7df104278903d6669788d9652c70d672a4c68b  limbus-run.sh (device-side script uploaded to tablet /tmp, since deleted)
+a011588b10d2761027b0c3903e3167393d184644323f07e86af1695d5f156bcc  tablet-tmp/logcat-dump.txt
+c879f671e6f30dd4f0dc3375d3df3697fca389d3cc900405602410b8bfd0149b  tablet-tmp/logcat-live.txt
+48ab30b016171c7f5cd8a2c247b77025185c0114e69e28698da2fcc79635f95e  tablet-tmp/appsealing-extract.txt
+d84fea1fec491c57d2641ae1c1c3011600ccbb30c578032cd03ade54c176abfe  tablet-tmp/launch.txt (note: awk survival fields empty due quoting; use logcat times)
+12f5e541f8c0fed8bc5e50156bf6807d2be872c579b35017df22415cc79a0659  tablet-tmp/am-start.txt
+ff5c0afbc725da2c6dcab456b6e4a4d57cafc0339e33afc6211729d1ee2645aa  tablet-tmp/alive-samples.txt
+66aed7192460539eb25c86247d6ea52f4fa546bb3703012017d778c98145048d  tablet-tmp/ps-after.txt
+4d6d7ae1eee9f7c0d01b8f30f9f7357b9cb13d4ab5698dd848e1f329a17e6165  tablet-tmp/top-activity-t5.txt
+e68a33e8d6166e9d1845fc04f6610badcab5a4d1de2692e33bdafb77c962dbcb  tablet-tmp/top-activity-end.txt
+715de6ca9d42f1074c8001f3deb6d94729aa996821f34dba32c204189b48e2f3  tablet-tmp/screen-t5.png
+557269563514466fe311b0ab5dcbe873eaa430004b7c8a2c558627faee038f39  tablet-tmp/summary.txt
+eefe4783bf90f02bf0e8f1b0ab6f2355736101e134e2d34d65b2fe5b41ba9eeb  restore/screen-teardown-droidloom-limbus-run.txt
+
+cleanup / final readback:
+- tablet /tmp/limbus-run-20261228, /tmp/limbus-apk-20261228, /tmp/limbus-run.sh, /tmp/fixture-screen-teardown.sh, /tmp/fixture-readback-restore.sh removed (ls: No such file)
+- cell /data/local/tmp unchanged: droidloom-home.sha256, droidloom-ime.sha256 (2026-12-20)
+- Limbus package kept installed: package:com.ProjectMoon.LimbusCompany versionName 1.122.0 versionCode 514
+- cell storage after: /dev/sda17 189G 30G used 150G avail (was 28G used 151G avail); host / 150G avail
+- cell props baseline: ro.product.name=droidloom_elden, ro.build.flavor=droidloom_elden-user, fingerprint Lenovo/droidloom_elden/elden:...
+- droidloom status: Android is ready; device-ctl who: 在线（Linux）slot _b; boot_id unchanged
+- fixture-screen-teardown.sh --mode blank: PASS (drm_dpms=Off, bl_power=4, fb_blank=4)

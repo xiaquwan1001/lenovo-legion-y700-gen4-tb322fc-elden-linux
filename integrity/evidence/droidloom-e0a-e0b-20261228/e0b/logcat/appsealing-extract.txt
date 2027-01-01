@@ -1,0 +1,23 @@
+== AppSealing / Kill Process / Limbus death lines ==
+12-28 13:52:21.047   714   751 I ActivityManager: Start proc 5215:com.ProjectMoon.LimbusCompany/u0a105 for top-activity {com.ProjectMoon.LimbusCompany/com.ProjectMoon.LimbusCompany.LimbusCompanyActivity}
+12-28 13:52:21.089  5215  5215 D AppSealing: [JAVA] AppSealingLoader ...........................................
+12-28 13:52:21.089  5215  5215 I AppSealing: BUILD VERSION : 2.35.1.0
+12-28 13:52:21.089  5215  5215 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-28 13:52:21.090  5215  5215 I AppSealing: ASBA:0xff8cc4402000
+12-28 13:52:21.094  5215  5215 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-28 13:52:21.217  5215  5239 E AppSealing: !!!!!!!!!!! Kill Process ..........................[20059]
+12-28 13:52:21.913  5309  5309 I AppSealing: BUILD VERSION : 2.35.1.0
+12-28 13:52:21.913  5309  5309 I AppSealing:       DATE    : Sep 22 2025 03:34:21
+12-28 13:52:21.913  5309  5309 I AppSealing: ASBA:0xff8cb0601000
+12-28 13:52:21.924  5309  5309 I AppSealing: Initiate AppSealing Security : ARM64 (Core Version = C220605-002)
+12-28 13:52:21.933   714   751 I ActivityManager: Start proc 5320:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0ai0 for started-service {com.ProjectMoon.LimbusCompany/com.inka.appsealing.AppSealingIPService}
+12-28 13:52:21.933  5320  5320 I Zygote  : Process 5320 created for com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService
+12-28 13:52:22.940   714   769 I ActivityManager: Killing 5320:com.ProjectMoon.LimbusCompany:ip_service:com.inka.appsealing.AppSealingIPService/u0a105i-9000 (adj 905): isolated not needed
+12-28 13:52:22.944  5309  5309 I Zygote  : Process 5320 exited due to signal 9 (Killed)
+12-28 13:52:24.290   714   989 I ActivityManager: Process com.ProjectMoon.LimbusCompany (pid 5215) has died: fg  TOP 
+12-28 13:52:24.292   568   568 I Zygote  : Process 5215 exited due to signal 14 (Alarm clock)
+12-28 13:52:27.954   568   568 I Zygote  : Process 5309 exited due to signal 9 (Killed)
+== counts ==
+appsealing_lines=13
+kill_process_lines=1
+kill_20059_lines=1
