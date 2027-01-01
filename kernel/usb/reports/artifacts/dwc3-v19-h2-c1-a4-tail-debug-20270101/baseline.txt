@@ -1,0 +1,29 @@
+85e58e31e4b42d5377e962f73275b5a39c44754caf1bbcd880e62c5266fce8bc  ../general/drafts/h2-ufs-late/h2_blk_late.c
+d90107a16b6ca2d907862f9ac9fd76b1b80db2a62ca06be55307c1c49d3b5e41  patches/h2-ufs-late/0003-h2-tail-debug.patch
+patching file h2_blk_late.c
+e2df3190127c4ea5be96fc3c1174ed17022e001cb535e7b1dfb826d02cc02828  h2_blk_late.c
+test_corruption_and_impossible_diagnostics (__main__.TailTests.test_corruption_and_impossible_diagnostics) ... ok
+test_equal_sectors_hide_position_writer_and_duplicate (__main__.TailTests.test_equal_sectors_hide_position_writer_and_duplicate) ... ok
+test_preview_does_not_decide_match_from_a_shared_prefix (__main__.TailTests.test_preview_does_not_decide_match_from_a_shared_prefix) ... ok
+test_proposed_trailer_fits_but_is_not_evidence (__main__.TailTests.test_proposed_trailer_fits_but_is_not_evidence) ... ok
+test_same_reason_and_length_opposite_failures (__main__.TailTests.test_same_reason_and_length_opposite_failures) ... ok
+test_strict_only_when_the_only_hit_is_last (__main__.TailTests.test_strict_only_when_the_only_hit_is_last) ... ok
+test_wrong_round_in_either_frame (__main__.TailTests.test_wrong_round_in_either_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+test_device_normal_control (__main__.WitnessTests.test_device_normal_control) ... ok
+test_independent_serial_truth (__main__.WitnessTests.test_independent_serial_truth) ... ok
+test_layout_crc_and_identity (__main__.WitnessTests.test_layout_crc_and_identity) ... ok
+test_neither_reader_passes_wide_or_malformed (__main__.WitnessTests.test_neither_reader_passes_wide_or_malformed) ... ok
+test_noncanonical_record (__main__.WitnessTests.test_noncanonical_record) ... ok
+test_qemu_two_lines_three_arms (__main__.WitnessTests.test_qemu_two_lines_three_arms) ... ok
+test_sequences_and_arm_fields (__main__.WitnessTests.test_sequences_and_arm_fields) ... ok
+test_window_and_time_boundaries (__main__.WitnessTests.test_window_and_time_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.190s
+
+OK

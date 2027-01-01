@@ -1,0 +1,16 @@
+patching file h2_blk_late.c
+test_cli_redacts_text_and_never_returns_success (__main__.TailDebug.test_cli_redacts_text_and_never_returns_success) ... ok
+test_duplicate_is_decided_on_the_whole_record (__main__.TailDebug.test_duplicate_is_decided_on_the_whole_record) ... ok
+test_existing_strict_cli_only_accepts_unique_final_hit (__main__.TailDebug.test_existing_strict_cli_only_accepts_unique_final_hit) ... ok
+test_failures_on_each_advance_do_not_retry_or_leak (__main__.TailDebug.test_failures_on_each_advance_do_not_retry_or_leak) ... ok
+test_lengths_and_padding (__main__.TailDebug.test_lengths_and_padding) ... ok
+test_only_one_successor_and_all_offsets_in_k1_windows (__main__.TailDebug.test_only_one_successor_and_all_offsets_in_k1_windows) ... ok
+test_original_budget_before_between_after (__main__.TailDebug.test_original_budget_before_between_after) ... ok
+test_original_paths_identical_including_read_and_write_counts (__main__.TailDebug.test_original_paths_identical_including_read_and_write_counts) ... ok
+test_reject_corruption_and_resealed_contradictions (__main__.TailDebug.test_reject_corruption_and_resealed_contradictions) ... ok
+test_reject_wrong_round_even_when_crc_is_valid (__main__.TailDebug.test_reject_wrong_round_even_when_crc_is_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.453s
+
+OK

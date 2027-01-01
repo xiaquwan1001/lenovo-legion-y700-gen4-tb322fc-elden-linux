@@ -1,0 +1,89 @@
+Subject: [EXPERIMENT ONLY] H2-C1: sample one successor after a rejected hit
+
+Apply with -p1 in a copy of kernel/general/drafts/h2-ufs-late/ (module
+only). Keep the original scan deadline, snapshot and one commit. Debug
+reason 9 is not LINE: retain the hit and append offset, status/flags,
+little-endian length and at most 32 bytes of private successor text.
+
+--- a/h2_blk_late.c
++++ b/h2_blk_late.c
+@@ -116,6 +116,63 @@
+ 		prepared = true;
+ 	}
+ 	return NOTIFY_DONE;
++}
++
++/* Only after rejecting a non-final hit. Reuse record and the commit path. */
++#define TAIL_HIT_LEN 52
++struct tail_diag {
++	u8 hit[TAIL_HIT_LEN], offset, flags;
++	__le16 len;
++	u8 prefix[32];
++} __packed;
++static_assert(sizeof(struct tail_diag) == sizeof(line.data));
++
++enum {
++	TAIL_OK = 1, TAIL_TIMEOUT, TAIL_SIZE, TAIL_READ, TAIL_GAP,
++	TAIL_MATCH = 0x10, TAIL_TRUNC = 0x20,
++};
++
++static u8 read_tail(struct kmsg_dump_iter *it, u64 seq, u64 start,
++		    struct tail_diag *tail)
++{
++	struct kmsg_dump_iter size_it = *it;
++	size_t n, need;
++	u8 flags = TAIL_OK;
++	bool ok;
++
++	/* seq + 1 < frozen end; both reads must advance past just seq + 1. */
++	if (ktime_get_mono_fast_ns() - start >= BUDGET_NS)
++		return TAIL_TIMEOUT;
++	ok = kmsg_dump_get_line(&size_it, true, NULL, 0, &need);
++	if (ktime_get_mono_fast_ns() - start >= BUDGET_NS)
++		return TAIL_TIMEOUT;
++	if (!ok)
++		return TAIL_SIZE;
++	if (size_it.cur_seq != seq + 2)
++		return TAIL_GAP;
++	if (!need || need >= sizeof(record))
++		return TAIL_SIZE;
++
++	ok = kmsg_dump_get_line(it, true, record, sizeof(record), &n);
++	if (ktime_get_mono_fast_ns() - start >= BUDGET_NS)
++		return TAIL_TIMEOUT;
++	if (!ok)
++		return TAIL_READ;
++	if (it->cur_seq != seq + 2)
++		return TAIL_GAP;
++	if (n != need)
++		return TAIL_READ;
++
++	/* Leave both fields zero on every failure, including a late timeout. */
++	tail->len = cpu_to_le16(n);
++	if (match(record, n))
++		flags |= TAIL_MATCH;
++	if (n > sizeof(tail->prefix)) {
++		flags |= TAIL_TRUNC;
++		n = sizeof(tail->prefix);
++	}
++	memcpy(tail->prefix, record, n);
++	return flags;
+ }
+ 
+ static void capture(struct kmsg_dumper *d, struct kmsg_dump_detail *why)
+@@ -160,6 +217,15 @@
+ 		diag_need = need;
+ 		if (match(record, n) != (seq + 1 == end)) {
+ 			diag_reason = 6;
++			if (debug && seq + 1 < end && n == TAIL_HIT_LEN) {
++				struct tail_diag tail = { .offset = seq - floor_seq };
++
++				memcpy(tail.hit, record, sizeof(tail.hit));
++				tail.flags = read_tail(&it, seq, start, &tail);
++				memcpy(record, &tail, sizeof(tail));
++				diag_n = sizeof(tail);
++				diag_reason = 9;
++			}
+ 			return;
+ 		}
+ 	}
