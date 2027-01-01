@@ -1,0 +1,23 @@
+B1 70 checksums; inputs match
+B2 47 checksums; inputs match
+B4 52 checksums; inputs match
+QEMU 4/4; same production, read lease, fd9, bridge released
+dmesg 329 names, B1 intersection 95/96; ABL 20 pairs identical names to B2; rank #87 absent in both; 3/3 local matches
+diagnostic UUID/UTS/637-byte cmdline match; dmesg lines 2,3,16,130
+exact dmesg/source+body 2029/2103; unmatched 72; ambiguous 2; after diagnostic flush 412
+boot line seq J_us source_us event
+df67ec67 1702 4633712 8628183 - Time spent on flushing
+bcf466a1 1704 4667319 8518821 - Time spent on flushing
+bcf466a1 1732 4667347 8647795 - Finished systemd-journal-flush
+bcf466a1 1734 4667349 8673176 - Started systemd-udevd
+bcf466a1 1750 4667365 8856869 8804989 dmesg:1705
+bcf466a1 1859 4667474 10715889 - Reached target sysinit.target
+bcf466a1 1886 4667501 10771549 - Starting abl-dump.service
+bcf466a1 1897 4667512 10869567 - elden-abl-dump: wrote
+bcf466a1 2225 4667840 18712478 18713155 dmesg:2117
+bcf466a1 2229 4667844 18864624 - Starting elden-bootlog.service
+bcf466a1 2264 4667879 18949597 - Finished abl-dump.service
+bcf466a1 2270 4667885 18961336 - Finished elden-bootlog.service
+bcf466a1 2643 4668260 19945587 - Started ssh.service
+bcf466a1 2712 4668329 20656979 - Accepted publickey
+active UefiLog1.txt 65536 B; text 23746 B; 591 LF; download 87457792 B; cmdline prefix 246 B

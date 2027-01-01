@@ -1,0 +1,52 @@
+# B4 t-20270101-891d3d / host UTC+08:00 / redacted
+2027-01-01T17:58:38,555276188+08:00 --prepare C1 (offline)
+2027-01-01T17:58:56,234837143+08:00 prepared rc=0; QEMU 15 s FULL-CHAIN PASS (4/4)
+2027-01-01T18:01:27,366847877+08:00 before free=1 leased=0 queue=0 bridge exclusive probe ok
+2027-01-01T18:01:27,462453521+08:00 lease before fd9 shared
+2027-01-01T18:01:27,477861010+08:00 link before cdc_ncm 480 carrier=1 B1 match
+2027-01-01T18:01:28,635292676+08:00 who before vk189 _b B1 match
+2027-01-01T18:01:28,816767773+08:00 id before B1 match serial=lease
+2027-01-01T18:01:28,820469652+08:00 archive capture begin
+2027-01-01T18:01:29,226753959+08:00 capture end checked local sha256
+2027-01-01T18:01:29,420065611+08:00 id after B1 match serial=lease
+2027-01-01T18:01:30,183017197+08:00 who after vk189 _b B1 match
+2027-01-01T18:01:30,198926307+08:00 link after cdc_ncm 480 carrier=1 B1 match
+2027-01-01T18:01:30,262776349+08:00 lease after fd9 shared
+2027-01-01T18:01:30,282220788+08:00 same lease, fd9, identity
+2027-01-01T18:01:30,289540694+08:00 run rc=0
+2027-01-01T18:01:30,388378636+08:00 after free=1 leased=0 queue=0 bridge exclusive probe ok
+# dev-lease run elden:B4-891d3d -s elden --mode read -- bash -c ... (once)
+# fd 9 path and inode equal device_lock_path, FLOCK ADVISORY READ; owner/run/pid/id checked
+# devices/status before and after; flock -xn probe released each time
+# who = device/scripts/device-ctl who, FB_BIN=/bin/false and no adb in PATH
+# SSH -T -n, pinned single known ssh-ed25519 host key, strict, UpdateHostKeys=no,
+# ControlPath=none, ConnectionAttempts=1. NCM interface and port match B1.
+# boot 298bffb2... Lenovo Legion Y700 Gen4, active=_b, serial=lease, identity byte match
+# 329 matching dmesg names; 20 paired ABL stems; manifest names match B2 for ABL
+# missing dmesg-df67ec67...txt and *-df67ec67.{meta,img}
+
+# SHA256 from inputs.sha256 (temporary C1 candidate removed after verification)
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547  Image
+3282ae6c0c4dbf2de55ad1be3b04f9a4ec1db9478ce2b8c6b1c5b38cf9b0706e  ramdisk
+3d9261e47ef82ff2449e152bb1e9c3f845237ce325d8e94d82d261cd21e04ed4  C1/candidate.img
+# Private manifests and B4 files (host SHA256)
+f5c160e86e8c665686924f02c2be9af1b5242513efc6b5eea43906b46759a63c  B1/SHA256SUMS
+557cb544f4e8478fa7db5a42e73e7d34cd6b1f68488c1ff35734928b09891aab  B2/SHA256SUMS
+b612078ebf76909faf211f375c5819476999530dd55e710b41c1c396ed3f3d76  B4/SHA256SUMS
+93306b89ec6464a4f606b417d2b455535438574d502b0a01310a1f41eed577ff  C1/bundle-audit.txt
+285ddc2ac029cff676edb7b7a09348c246d895133133a066552600d9e21b2e65  C1/input.txt
+65d4f033fe13eeb5cb4125b3cf73f4125632037b4a4605022aabef26e5fa9202  C1/qemu.txt
+4b566adb8feba4346dbcabff223391f7e4526d47c66fac32693ca645f5c74330  leased.cmd
+1153387a2038eb9be3d1731543031e04a836d5f0efed4d923b33392769438840  manifest
+3496da64f6f828918ab930b662dead349183152319db9dd2e0aa7a2408aa38bc  parse.cmd
+44702e2834ef094e71db980bcaa6a40990798a560ac81832f62630ca75ae9d05  prepare.log
+399e567b3987fd73f604c2bfe923cb994eb9c99df96248c622b8d8f1345bde2c  query
+7224fa888639f0fce6023386f1d0811037457e73848010ed6a7a5819e3541809  release.log
+65b8df89828e2883fb7095b852d2a08df7ddf635d13b362566cdaca71d0ba641  run.cmd
+ded0c5671c35358a78095331e4d414b9d316a2d628bd84e6810560a1fb6b648e  window.log
+# SHA256 (device buffer == host reread), name (dmesg UUID abbreviated), bytes
+786cbfd4477924905ac36792e468bd16b078a59e3c9fe06e7a69cfc588cdee7e  dmesg-bcf466a1.txt  178411
+6e1068d5816c1b5bd83acaf9254108073da8f1ae14345e32d4eea42db12ffaf8  1798792829-bcf466a1.meta  760
+c9999065392d77f0f60fd107f49353b787dab5a10ba77d4b8891e639d6fe3940  1798792829-bcf466a1.img  8388608
+# mtype, active FAT file only (host)
+7aa98f7abf8b651dff635c729223b16a5c45e1769453e59f00160d79ccd28979  1798792829-bcf466a1.img::/UefiLog1.txt

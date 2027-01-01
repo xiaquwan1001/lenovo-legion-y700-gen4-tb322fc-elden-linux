@@ -1,0 +1,11 @@
+df67ec67 B2 ABL matches none
+bcf466a1 B2 ABL matches 1798792829-bcf466a1.img,1798792829-bcf466a1.meta
+prior B1/B2/C regular files 621
+exact dmesg names 0
+ABL by target name 0
+text candidates 570
+bootlog marker 0
+complete names in text 0
+B1 70/70; B2 47/47; target UUIDs unique across all 1702 / 4153 records respectively.
+New offline C1: bundle 7/7; Image + IKCONFIG 8/8; 1513 modules; witness 1.
+QEMU 15 s: J1 Linux version, J2 EFI-stub, J3 /init, J4 ramfb fbcon; FULL-CHAIN PASS (4/4).
