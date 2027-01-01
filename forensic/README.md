@@ -35,7 +35,7 @@
   仍指向仓根；对 `$ROOT/device/scripts/{device-lock.sh,lib-device-lock.sh,lib-fastboot.sh,device-ctl,…}` 的引用不变。
 - 设备访问一律经 `device/scripts/device-lock.sh`（全局单资源）；**绝不开 `/dev/ttyACM0` 端口**（常驻 logger 独占）。
 - 设备侧脚本/只读查询走 `TAB`（默认 `root@192.168.7.1`）；序列号用 `SER`/`ELDEN_SERIAL` 覆盖。
-- H2-C1 取证材料在[本主题证据目录](reports/artifacts/)，[UFS-PCI 对照](../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-pci-20270101.md)、[跨启动恢复](../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-recovery-20270101.md)和[A4.C 中断后只读检查](../kernel/usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md)归内核保护与恢复。
+- H2-C1 取证材料在[本主题证据目录](reports/artifacts/)，[UFS-PCI 对照](../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-pci-20270101.md)、[跨启动恢复](../kernel/reliability-next/usb-recovery/reports/h2-c1-ufs-recovery-20270101.md)和[A4.C 真机健康对照与中断检查](../kernel/usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md)归内核保护与恢复。
 - 2026-12-25 迁入报告的证据仍在 `device/reports/artifacts/`（`forensic-channel-20261219/`、`forensic-pstore-20261220/`、
   `kexec-pstore-probe-20261024/`、`kexec-warm-test-20261222/`、`pstore-battmgr-rebase-20261224/`、`qemu-pstore-ab-20261224/`、`d23-kdump-20261201/`）；
   报告内 `artifacts/...` 路径保持指向原位。
