@@ -1,0 +1,17 @@
+run	arm	capture	kind	t_mono	step	delta_from_step_start
+A-off1	A	0	timeout	319.928209	0-90	3.009031
+A-off1	A	0	assertion	321.470622	1-normal	0.331444
+A-off1	A	0	timeout	332.583067	3-270	3.013889
+A-off1	A	0	assertion	334.185205	4-180	0.396027
+A-off2	A	0	timeout	504.940201	0-90	3.010972
+A-off2	A	0	assertion	506.545408	1-normal	0.39618
+A-off2	A	0	timeout	517.584485	3-270	3.005256
+A-off2	A	0	assertion	519.203324	4-180	0.414095
+A-on1	A	1	timeout	390.916125	0-90	3.01141
+A-on1	A	1	assertion	392.538371	1-normal	0.413656
+A-on1	A	1	timeout	403.565640	3-270	3.010925
+A-on1	A	1	assertion	405.185524	4-180	0.410809
+A-on2	A	1	timeout	581.138274	0-90	3.009327
+A-on2	A	1	assertion	582.829331	1-normal	0.480384
+A-on2	A	1	timeout	593.791128	3-270	3.012181
+A-on2	A	1	assertion	595.400838	4-180	0.411891

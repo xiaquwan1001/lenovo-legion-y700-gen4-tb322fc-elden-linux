@@ -1,0 +1,13 @@
+== inner probe markers (occ-offscreen.py)
+-- vis
+PROBE configure w=595 h=100 serial=2 t=8
+PROBE frame-req idx=0 tag=first t=8
+PROBE done idx=0 t=20 latency_ms=12
+PROBE frame-req idx=1 tag=second t=20
+PROBE done idx=1 t=27 latency_ms=7
+PROBE summary margin=0 configured=1 closed=0 first_done_ms=12 second_done_ms=7 t=27
+-- offscreen
+PROBE configure w=595 h=100 serial=2 t=8
+PROBE frame-req idx=0 tag=first t=8
+PROBE frame-req idx=1 tag=second t=2010
+PROBE summary margin=-1000 configured=1 closed=0 first_done_ms=-1 second_done_ms=-1 t=5013

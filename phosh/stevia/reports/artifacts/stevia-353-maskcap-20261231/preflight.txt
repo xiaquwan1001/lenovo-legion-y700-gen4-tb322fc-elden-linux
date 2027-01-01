@@ -1,0 +1,46 @@
+2026-12-31T12:51:48Z
+root/usr/bin/phoc: OK
+A/src/contrib/layersurface.c: OK
+build-A/src/phosh-osk-stevia: OK
+C/src/contrib/layersurface.c: OK
+build-C/src/phosh-osk-stevia: OK
+3b782f270552176faca6ddd30a85be7c96ef4e9379723c1084e08691fa558103  build-A/data/gschemas.compiled
+3b782f270552176faca6ddd30a85be7c96ef4e9379723c1084e08691fa558103  build-C/data/gschemas.compiled
+  Machine:                           AArch64
+phosh-osk-stevia-Message: 12:51:48.513: Stevia 0.59.0
+
+  Machine:                           AArch64
+phosh-osk-stevia-Message: 12:51:48.596: Stevia 0.59.0
+
+common_needed=22
+boot_control=vk213 7.4.0-rc6-debug-vk189-suspend-rustbinder-gb0e1bc378bff
+image 86253568 9c566a375c91b7e8624b1ffd0ebb92a896361d53afe88a05e4ba0983654769a3
+kernel_packed 21494902 ef756e8279fe55db535a8e436c7ae1f905d17821e851eebeeb4cc228cb21587a
+kernel_payload 65298944 da666d35cd6643cdd9da52c15474d89d721d5dc26fd2ccf1d51edd87df6903b5
+initrd 48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+[positive] cfg=/home/xuqianhui/y700-elden/uefi/grub-esp/scripts/grub-menu-qemu.cfg timeout=<cfg 原值> artifacts=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-353-20261229/stevia-353-20261231T125148Z-control/qmp
+Q-1 PASS: 菜单就绪 ratio=0.0579 size=7662 dim=800x600
+[positive] 用时 7 s（上限 150s）
+PASS Q-2 highlight: AE(00,01)=24778 AE(00,02)=1004 (limit=6194) still=0
+PASS Q-3 positive: J1-J4 全绿；Kernel command line 含 elden_bootmenu=grub + token=20261225×1
+---- summary: /home/xuqianhui/y700-elden/kernel/cache/build/stevia-353-20261229/stevia-353-20261231T125148Z-control/qmp/summary.txt
+# uefi-grub-qemu fixture summary（L2 QEMU 预演轨；纯主机，零设备）
+layer=L2
+mode=qemu-menu-qmp
+utc=2026-12-31T12:52:04Z
+arm=positive
+artifacts=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-353-20261229/stevia-353-20261231T125148Z-control/qmp
+image=/home/xuqianhui/y700-elden/kernel/cache/build/stevia-353-20261229/stevia-353-20261231T125148Z-control/Image
+initrd=/home/xuqianhui/y700-elden/device/out/initramfs-slim.cpio.gz
+hil=未执行（需设备窗口 + HIL 件；L2 通过不得写成设备/双系统已验证）
+qemu_system_aarch64_residual_procs=0
+PASS Q-1 menu-ready: 菜单就绪 ratio=0.0579 size=7662 dim=800x600
+PASS Q-2 highlight: AE(00,01)=24778 AE(00,02)=1004 (limit=6194) still=0
+PASS Q-3 positive: J1-J4 全绿；Kernel command line 含 elden_bootmenu=grub + token=20261225×1
+SKIP Q-4 wrong-entry（--arm 未选 wrong-entry）
+SKIP Q-5 timeout（--arm 未选 timeout）
+SKIP Q-6 reboot-no-linux（--arm 未选 reboot-no-linux）
+result=PASS
+== GRUB-MENU QMP PASS
+j1_linux_version=1 j2_efi=1 j3_init=1 j4_fbcon=1
+host_control=PASS device=NOT_TESTED

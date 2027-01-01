@@ -7,8 +7,8 @@ root=$(realpath "$s/../../../..")
 cd "$root"
 d=device/scripts/device-ctl
 if [[ ${1:-} != --held ]]; then
-    if [[ $# != 3 || ! $1 =~ ^(smoke|matrix|life)$ ]]; then
-        echo 'usage: device-window.sh smoke|matrix|life WORKDIR BOOT.manifest' >&2
+    if [[ $# != 3 || ! $1 =~ ^(smoke|matrix|life|capture)$ ]]; then
+        echo 'usage: device-window.sh smoke|matrix|life|capture WORKDIR BOOT.manifest' >&2
         exit 2
     fi
     w=$(realpath -e "$2")
@@ -67,6 +67,13 @@ awk '$2 ~ /^build-[AC]\/src\/phosh-osk-stevia$/ {print $1"  "substr($2,7,1)}' "$
 echo '3b782f270552176faca6ddd30a85be7c96ef4e9379723c1084e08691fa558103  gschemas.compiled' >>"$out/files.sha256"
 [[ $(wc -l <"$out/files.sha256") == 3 ]]
 "$d" put "$out/files.sha256" "$remote/files.sha256"
+if [[ $mode == capture ]]; then
+    tool=$root/device/out/tools/jitter-capture
+    [[ -x $tool ]] || { echo "missing $tool" >&2; exit 2; }
+    sha256sum "$tool" | awk '{print $1"  jitter-capture"}' >"$out/tools.sha256"
+    "$d" put "$tool" "$remote/jitter-capture" --mode 700
+    "$d" put "$out/tools.sha256" "$remote/tools.sha256"
+fi
 "$d" put "$s/device-run.sh" "$remote/run.sh"
 attempted=1
 S_TIMEOUT=1500 "$d" ssh "cd '$remote' && flock -n window.lock sh ./run.sh '$mode'"

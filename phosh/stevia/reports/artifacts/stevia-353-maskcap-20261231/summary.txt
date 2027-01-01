@@ -1,0 +1,17 @@
+runs=8 capture_on_runs=4
+A capture=0 runs=2 timeout=[2, 2] assertion=[2, 2] cpu_ms=[356.543,369.088] mean=362.816
+A capture=1 runs=2 timeout=[2, 2] assertion=[2, 2] cpu_ms=[355.361,369.369] mean=362.365
+C capture=0 runs=2 timeout=[0, 0] assertion=[0, 0] cpu_ms=[363.452,375.447] mean=369.450
+C capture=1 runs=2 timeout=[0, 0] assertion=[0, 0] cpu_ms=[367.125,383.599] mean=375.362
+A capture=1 normal->90 n=2 mask_steps=2 action_to_mask_cleared_ms=[3100.5,3129.7] action_to_first_stable_ms=[3145.4,3148.6] action_to_first_content_ms=[3075.6,3100.2] wrong=0 missed=0
+A capture=1 90->normal n=2 mask_steps=2 action_to_mask_cleared_ms=[604.5,646.0] action_to_first_stable_ms=[943.0,1004.1] action_to_first_content_ms=[380.9,442.7] wrong=0 missed=0
+A capture=1 normal->180 n=2 mask_steps=0 action_to_mask_cleared_ms=[42.0,47.1] action_to_first_stable_ms=[42.0,47.1] action_to_first_content_ms=[42.0,47.1] wrong=0 missed=0
+A capture=1 180->270 n=2 mask_steps=2 action_to_mask_cleared_ms=[3104.7,3111.0] action_to_first_stable_ms=[3151.9,3159.1] action_to_first_content_ms=[3061.0,3082.2] wrong=0 missed=0
+A capture=1 270->180 n=2 mask_steps=2 action_to_mask_cleared_ms=[602.7,603.0] action_to_first_stable_ms=[922.5,935.4] action_to_first_content_ms=[374.5,378.6] wrong=0 missed=0
+A capture=1 180->normal n=2 mask_steps=0 action_to_mask_cleared_ms=[45.0,56.5] action_to_first_stable_ms=[45.0,56.5] action_to_first_content_ms=[45.0,56.5] wrong=0 missed=0
+C capture=1 normal->90 n=2 mask_steps=2 action_to_mask_cleared_ms=[488.0,521.6] action_to_first_stable_ms=[542.2,575.8] action_to_first_content_ms=[414.2,447.5] wrong=0 missed=0
+C capture=1 90->normal n=2 mask_steps=2 action_to_mask_cleared_ms=[596.2,611.0] action_to_first_stable_ms=[934.2,943.0] action_to_first_content_ms=[488.9,503.6] wrong=0 missed=0
+C capture=1 normal->180 n=2 mask_steps=0 action_to_mask_cleared_ms=[42.4,44.9] action_to_first_stable_ms=[42.4,44.9] action_to_first_content_ms=[42.4,44.9] wrong=0 missed=0
+C capture=1 180->270 n=2 mask_steps=2 action_to_mask_cleared_ms=[534.7,536.1] action_to_first_stable_ms=[572.1,589.0] action_to_first_content_ms=[460.4,462.0] wrong=0 missed=0
+C capture=1 270->180 n=2 mask_steps=2 action_to_mask_cleared_ms=[625.0,639.9] action_to_first_stable_ms=[963.9,1033.0] action_to_first_content_ms=[511.3,530.9] wrong=0 missed=0
+C capture=1 180->normal n=2 mask_steps=0 action_to_mask_cleared_ms=[41.7,64.0] action_to_first_stable_ms=[41.7,64.0] action_to_first_content_ms=[41.7,64.0] wrong=0 missed=0

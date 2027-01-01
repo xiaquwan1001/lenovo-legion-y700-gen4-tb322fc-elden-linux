@@ -1,0 +1,101 @@
+--- a/src/pos-app.c
++++ b/src/pos-app.c
+@@ -52,6 +52,7 @@
+ 
+ 
+ static PosDebugFlags _debug_flags;
++static int input_surface_generation;
+ 
+ 
+ static gboolean
+@@ -236,6 +237,9 @@
+ static void
+ dispose_input_surface (PosApp *self)
+ {
++  g_debug ("dispose_input_surface: self=%p input_surface=%p is_input_surface=%d",
++           self, self->input_surface,
++           self->input_surface ? POS_IS_INPUT_SURFACE (self->input_surface) : 0);
+   g_assert (POS_IS_APP (self));
+   g_assert (POS_IS_INPUT_SURFACE (self->input_surface));
+ 
+@@ -258,6 +262,7 @@
+ 
+   g_assert (POS_IS_APP (self));
+   g_assert (POS_IS_OSK_DBUS (self->osk_dbus));
++  input_surface_generation++;
+ 
+   virtual_keyboard =
+     pos_virtual_keyboard_new (pos_wayland_get_zwp_virtual_keyboard_manager_v1 (wayland),
+@@ -333,6 +338,8 @@
+   if (_debug_flags & POS_DEBUG_FLAG_DEBUG_SURFACE)
+     pos_input_surface_set_layout_swipe (self->input_surface, TRUE);
+ 
++  g_debug ("create_input_surface: self=%p input_surface=%p generation=%d",
++           self, self->input_surface, input_surface_generation);
+   gtk_window_present (GTK_WINDOW (self->input_surface));
+ 
+   g_object_weak_ref (G_OBJECT (self->input_surface), on_input_surface_gone, self);
+@@ -342,6 +349,11 @@
+ static void
+ maybe_create_input_surface (PosApp *self)
+ {
++  g_debug ("maybe_create_input_surface: self->input_surface=%p wayland_ready=%d osk_dbus=%p has_name=%d",
++           self->input_surface,
++           pos_wayland_is_ready (pos_wayland_get_default ()),
++           self->osk_dbus,
++           self->osk_dbus ? pos_osk_dbus_has_name (self->osk_dbus) : -1);
+   if (self->input_surface)
+     return;
+ 
+@@ -367,7 +379,8 @@
+ 
+   g_assert (POS_IS_APP (self));
+ 
+-  g_debug ("Input surface gone, recreating");
++  g_debug ("Input surface gone, recreating: weak_object=%p self->input_surface=%p same=%d",
++           unused, self->input_surface, (gpointer) unused == (gpointer) self->input_surface);
+   maybe_create_input_surface (self);
+ }
+ 
+@@ -379,11 +392,12 @@
+   gboolean has_name;
+ 
+   has_name = pos_osk_dbus_has_name (dbus);
+-  g_debug ("Has DBus name: %d", has_name);
++  g_debug ("Has DBus name: %d (self->input_surface=%p)", has_name, self->input_surface);
+ 
+   if (has_name == FALSE) {
+     dispose_input_surface (self);
+     self->input_surface = NULL;
++    g_debug ("Cleared self->input_surface after DBus name loss");
+   } else {
+     maybe_create_input_surface (self);
+   }
+--- a/src/pos-input-surface.c
++++ b/src/pos-input-surface.c
+@@ -1643,6 +1643,7 @@
+ {
+   PosInputSurface *self = POS_INPUT_SURFACE (widget);
+ 
++  g_debug ("Destroying PosInputSurface %p", self);
+   g_clear_object (&self->action_map);
+   /* Clear array early since this also destroys the osks in the deck */
+   g_clear_pointer (&self->osks, g_ptr_array_unref);
+@@ -1656,6 +1657,7 @@
+ {
+   PosInputSurface *self = POS_INPUT_SURFACE (object);
+ 
++  g_debug ("Finalizing PosInputSurface %p", self);
+   g_signal_remove_emission_hook (g_signal_lookup ("clicked", GTK_TYPE_BUTTON), self->clicked_id);
+   self->clicked_id = 0;
+ 
+--- a/src/contrib/layersurface.c
++++ b/src/contrib/layersurface.c
+@@ -114,6 +114,7 @@
+   PhoshLayerSurfacePrivate *priv = phosh_layer_surface_get_instance_private (self);
+ 
+   g_return_if_fail (priv->layer_surface == surface);
++  g_debug ("layer_surface_closed: self=%p namespace=%s", self, priv->namespace);
+   g_debug ("Destroying layer surface '%s'", priv->namespace);
+   zwlr_layer_surface_v1_destroy (priv->layer_surface);
+   priv->layer_surface = NULL;

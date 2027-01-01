@@ -1,0 +1,22 @@
+# Stevia output-withdraw / input_surface lifecycle host fixture inputs
+stevia_A=cd4d168b00187bdbc9cb702b6e3ee04ff9c53765
+stevia_C=cd4d168b00187bdbc9cb702b6e3ee04ff9c53765 + phosh/stevia/patches/stevia-353-queue-draw-20261229/queue-draw.patch
+55173760c75be880d5c80e4e58bf1a179db47475e380437e3313e4c0e19c1dbd  phosh/stevia/patches/stevia-353-queue-draw-20261229/queue-draw.patch
+9c260d4143aacf68bdd193c4fbdad7a3b2e2cd53e0e242a5427f6cfa63002412  kernel/cache/build/stevia-353-20261229/build-A/src/phosh-osk-stevia
+cdacaa47782b1223e31b68b6adebc6a15711193e72a2ab0a0428e8a03badf86c  kernel/cache/build/stevia-353-20261229/build-C/src/phosh-osk-stevia
+e8b527c56a5f7a832c2529462ea1b571d7c357d213ee56e90b7dc36435e128aa  kernel/cache/build/stevia-353-20261229/life-trace/build-A/src/phosh-osk-stevia
+05566b0c279715922f6a832400e485940ce977c7d2dad331e7190bc93899c0bc  kernel/cache/build/stevia-353-20261229/life-trace/build-C/src/phosh-osk-stevia
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  kernel/cache/build/stevia-353-20261229/root/usr/bin/phoc
+f3f7eaca851478452216b18238b15aa615f536b71082b76011438a30c9b46c0a  kernel/cache/build/stevia-353-20261229/root/usr/bin/wlr-randr
+e965d735148dbd85e193d3261a2391c99b6bc25e5c98fa7b986ac1e722ead96b  kernel/cache/build/stevia-353-20261229/click
+5cbcaeb1a7cd27f270a486f0faa06d730913c368fc81712c68c92b4f3a471350  kernel/cache/build/stevia-353-20261229/foot/usr/bin/foot
+68785b154626d7738006e48a88b719b567f76a259611c06b936372e412b93f02  phosh/stevia/scripts/stevia-353/run.py
+8c4c8a8c1ac3035915cb60bd72b096430649586593c664db31d1e22cace7ac3a  phosh/stevia/scripts/stevia-353/life-analyse.py
+04a4dd56e25072c2872375a43a0f0b3870941007cb5c38eb5f7b907f957257b9  phosh/stevia/scripts/stevia-353/busname-hold.py
+0b1382d1bcd6b33c9b33ec97ae2acbea37020640151f0364de418714e0a976dc  phosh/stevia/reports/artifacts/stevia-353-lifecycle-20261231/logging-only-A.patch
+af0ef362958cc0843c19ad88d89596a84d64b20ec1b965284a22a6829b53ee3d  phosh/stevia/reports/artifacts/stevia-353-lifecycle-20261231/logging-only-C.patch
+qemu-aarch64=qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+libgtk-3-0t64:arm64=3.24.52-3
+libwayland-client0:arm64=1.26.0-1
+logging_only: trace binaries add only g_debug pointer/condition lines; see logging-only-A.patch / logging-only-C.patch
+fixture: isolated private dbus-run-session per run; two-output WL-1 scale=2 + WL-2 scale=1.25 x=640 on nested headless phoc (parent 1904x1520) for withdraw/withdraw-zero/withdraw-name; single HEADLESS-1 mode 1904x3040 phys 118x190 scale 3.2 for normal-exit/busname; WLR_RENDERER=pixman; no device access

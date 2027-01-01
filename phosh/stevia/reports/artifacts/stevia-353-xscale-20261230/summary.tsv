@@ -1,0 +1,21 @@
+fixture	case	arm	samples	valid_overlaps	sequence_ok	rc_nonzero	disconnects	protocol_error_runs	timeouts	assertions	input_ok	actual_groups	target_readbacks	back_readbacks	buffer_scales	nondivisible_commits	nondivisible_samples	protocol_texts
+1050	x1050-cfg2	A	3	3	3	0	0	0	0	0	3/3	remap-scalecfg-after-first-attach:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	0	-	-
+1050	x1050-cfg2	C	3	3	3	0	0	0	0	0	3/3	remap-scalecfg-after-first-attach:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	0	-	-
+1050	x1050-post	A	3	3	3	3	3	3	3	0	0/3	remap-scalecfg-after-first-attach:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	3	1,2,3	Buffer size (1920x484) is not divisible by scale (3)
+1050	x1050-post	C	3	3	3	3	3	3	3	0	0/3	remap-scalecfg-after-first-attach:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	3	1,2,3	Buffer size (1920x484) is not divisible by scale (3)
+1050	x1050-pre	A	3	3	3	3	3	3	3	0	0/3	remap-trigger-before-attach-scalecfg-after:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	3	1,2,3	Buffer size (1920x484) is not divisible by scale (3)
+1050	x1050-pre	C	3	3	3	3	3	3	3	0	0/3	remap-trigger-before-attach-scalecfg-after:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	3	1,2,3	Buffer size (1920x484) is not divisible by scale (3)
+1050	x1050-remap	A	3	3	3	0	0	0	0	0	3/3	remap-scalecfg-after-first-attach:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	0	-	-
+1050	x1050-remap	C	3	3	3	0	0	0	0	0	3/3	remap-scalecfg-after-first-attach:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	1;2;3	0	-	-
+1050	x1050-vis	A	3	3	3	0	0	0	0	0	3/3	stable-control:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	2;3	0	-	-
+1050	x1050-vis	C	3	3	3	0	0	0	0	0	3/3	stable-control:3	2.101562,2.101562,2.101562	2.000000,2.000000,2.000000	2;3	0	-	-
+1171	x1171-cfg2	A	3	3	3	0	0	0	3	3	3/3	remap-scalecfg-after-first-attach:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	0	-	-
+1171	x1171-cfg2	C	3	3	3	0	0	0	0	0	3/3	remap-scalecfg-after-first-attach:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	0	-	-
+1171	x1171-post	A	3	3	3	3	3	3	3	0	0/3	remap-scalecfg-after-first-attach:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	3	1,2,3	Buffer size (1179x798) is not divisible by scale (2)
+1171	x1171-post	C	3	3	3	3	3	3	3	0	0/3	remap-scalecfg-after-first-attach:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	3	1,2,3	Buffer size (1179x798) is not divisible by scale (2)
+1171	x1171-pre	A	3	3	3	3	3	3	3	0	0/3	remap-trigger-before-attach-scalecfg-after:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	3	1,2,3	Buffer size (1179x798) is not divisible by scale (2)
+1171	x1171-pre	C	3	3	3	3	3	3	3	0	0/3	remap-trigger-before-attach-scalecfg-after:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	3	1,2,3	Buffer size (1179x798) is not divisible by scale (2)
+1171	x1171-remap	A	3	3	3	0	0	0	3	3	3/3	remap-scalecfg-after-first-attach:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	0	-	-
+1171	x1171-remap	C	3	3	3	0	0	0	0	0	3/3	remap-scalecfg-after-first-attach:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	1;2;3	0	-	-
+1171	x1171-vis	A	3	3	3	0	0	0	3	3	3/3	stable-control:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	2;3	0	-	-
+1171	x1171-vis	C	3	3	3	0	0	0	0	0	3/3	stable-control:3	1.250000,1.250000,1.250000	2.750000,2.750000,2.750000	2;3	0	-	-

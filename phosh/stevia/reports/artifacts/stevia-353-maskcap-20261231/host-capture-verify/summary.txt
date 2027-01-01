@@ -1,0 +1,7 @@
+header_has_transform=1
+transform_sequence=1
+all_size_1904x3040=1
+all_roi_raw_fixed=1
+monotonic_present=1
+present_within_req_ready=1
+negative_depth2_rejected=1

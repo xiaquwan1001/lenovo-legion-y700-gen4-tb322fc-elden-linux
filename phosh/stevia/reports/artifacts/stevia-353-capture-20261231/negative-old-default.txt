@@ -1,0 +1,8 @@
+rc=7
+stderr:
+ext_image_copy_capture_session_v1#8: error 1: session already has a frame object
+jitter-capture: Wayland protocol error 1 on ext_image_copy_capture_session_v1
+
+stdout:
+
+frames_lines=1

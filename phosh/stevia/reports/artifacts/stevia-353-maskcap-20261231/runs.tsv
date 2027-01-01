@@ -1,0 +1,9 @@
+run	arm	capture	sample	trace	timeout	assertion	cpu_ms	duration_s	capture_frames	meta_frames	missing_present	failed_rows	failed_frames	capture_failures	w	h	frame_clock	t_start_mono	t_start_uptime	offset
+A-off1	A	0	1	0	2	2	369.088	25.310	0	0	0	0	0		-	-	-	-	-	0.009178
+A-off2	A	0	2	0	2	2	356.543	25.310	0	0	0	0	0		-	-	-	-	-	0.009229
+A-on1	A	1	1	0	2	2	355.361	26.450	98	98	0	0	0	0	1904	3040	CLOCK_MONOTONIC	386.804715	386.800000	0.004715
+A-on2	A	1	2	0	2	2	369.369	26.420	93	93	0	0	0	0	1904	3040	CLOCK_MONOTONIC	577.018947	577.010000	0.008947
+C-off1	C	0	1	0	0	0	375.447	25.290	0	0	0	0	0		-	-	-	-	-	0.010407
+C-off2	C	0	2	0	0	0	363.452	25.300	0	0	0	0	0		-	-	-	-	-	0.010144
+C-on1	C	1	1	0	0	0	367.125	26.430	104	104	0	0	0	0	1904	3040	CLOCK_MONOTONIC	426.938681	426.930000	0.008681
+C-on2	C	1	2	0	0	0	383.599	26.460	100	100	0	0	0	0	1904	3040	CLOCK_MONOTONIC	536.866208	536.860000	0.006208

@@ -1,0 +1,11 @@
+case	arm	samples	rc_nonzero	timeouts	assertions	protocol	input_ok	interleave_groups	final_ack_to_commit_ms	final_ack_to_match_attach_ms	phoc_end	rotation_class_counts
+anim-vis	A	3	0	3	3	0	3/3	visible-control:3	3801.593,4145.617,4236.872	3801.593,4145.617,4236.872	timeout:3	18:other-size/attach:3;21:correct-image/attach:3
+anim-vis	C	3	0	0	0	0	3/3	visible-control:3	225.769,120.311,116.827	225.769,120.311,116.827	1080ms:1;618ms:1;652ms:1	18:other-size/attach:3;21:correct-image/attach:3
+anim-remap	A	3	0	3	3	0	3/3	remap-rotcfg-after-first-attach:3	4258.147,4271.846,4256.687	4258.147,4271.846,4256.687	timeout:3	21:other-size/attach:3;24:correct-image/attach:3
+anim-remap	C	3	0	0	0	0	3/3	remap-rotcfg-after-first-attach:3	114.079,119.073,113.943	114.079,119.073,113.943	574ms:1;596ms:1;603ms:1	21:other-size/attach:3;24:correct-image/attach:3
+anim-pre	A	3	0	3	3	0	3/3	remap-trigger-before-attach-rotcfg-after:3	3836.653,3822.885,3813.519	3836.653,3822.885,3813.519	timeout:3	19:no-image/no-attach:3;21:stale-orientation/no-attach:3;24:correct-image/attach:3
+anim-pre	C	3	0	0	0	0	3/3	remap-trigger-before-attach-rotcfg-after:3	119.655,114.448,114.317	119.655,114.448,114.317	203ms:1;205ms:1;209ms:1	19:no-image/no-attach:2;21:stale-orientation/no-attach:3;24:correct-image/attach:3
+anim-post	A	3	0	3	3	0	3/3	remap-rotcfg-after-first-attach:3	3916.378,3900.291,3889.677	3916.378,3900.291,3889.677	timeout:3	21:stale-orientation/no-attach:3;24:correct-image/attach:3
+anim-post	C	3	0	0	0	0	3/3	remap-rotcfg-after-first-attach:3	112.609,121.6,115.829	112.609,121.6,115.829	204ms:1;206ms:1;211ms:1	21:stale-orientation/no-attach:3;24:correct-image/attach:3
+anim-cfg2	A	3	0	3	3	0	3/3	remap-rotcfg-after-first-attach:3	4263.402,4271.445,4267.35	4263.402,4271.445,4267.35	timeout:3	21:other-size/attach:3;24:correct-image/attach:3
+anim-cfg2	C	3	0	0	0	0	3/3	remap-rotcfg-after-first-attach:3	115.641,113.674,127.961	115.641,113.674,127.961	580ms:1;581ms:1;586ms:1	21:other-size/attach:3;24:correct-image/attach:3

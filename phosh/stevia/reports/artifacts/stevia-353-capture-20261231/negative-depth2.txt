@@ -1,0 +1,21 @@
+rc=2
+stdout:
+
+stderr:
+jitter-capture: --depth 只支持 1（ext-image-copy-capture 同 session 至多一个 frame；收到 2）
+usage: jitter-capture --out-dir DIR [--duration SEC] [--max-frames N]
+                      [--depth 1] [--roi x,y,w,h] [--sha fingerprint|roi|full]
+                      [--dump first|all|none] [--dump-threshold-ms MS] [--dump-every N]
+                      [--no-cursors]
+       jitter-capture --selftest
+
+流式 ext-image-copy-capture 帧采集（App 网格首滑抖动夹具草案 §3.3）。写：
+  DIR/frames.tsv        idx t_req t_ready t_present w h format mean blackfrac sha256 roi_xywh transform
+  DIR/frames-roi.bin    每帧 64×48 亮度指纹（3072 B/帧）
+  DIR/frames/NNNN.pam   抽帧（首帧 + t_ready−t_present>阈帧及其后 2 帧 + --dump-every N）
+  DIR/capture-meta.tsv  时钟对齐（t_start_mono / t_start_uptime）与参数
+
+光标硬规则：paint_cursors 默认 ON；合成器拒绝 ⇒ rc=5 且不写帧（--no-cursors 才放弃）。
+exit: 0 ok 1 help 2 usage 3 display 4 missing global 5 PAINT_CURSORS refused
+      6 unusable constraints 7 capture failed 8 write failed
+

@@ -1,0 +1,625 @@
+variant	arm	case	sample	seq	time	event	detail	line
+official	A	busname	1	1	40792585000	dbs-uname	1	204
+official	A	busname	1	2	40792587000	create-announce		207
+official	A	busname	1	3	40798813000	dbs-uname	0	745
+official	A	busname	1	4	40800820000	signal		768
+official	A	busname	2	1	40869062000	dbs-uname	1	204
+official	A	busname	2	2	40869064000	create-announce		207
+official	A	busname	2	3	40875390000	dbs-uname	0	726
+official	A	busname	2	4	40877390000	signal		749
+official	A	busname	3	1	40941646000	dbs-uname	1	135
+official	A	busname	3	2	40941652000	create-announce		207
+official	A	busname	3	3	40947716000	dbs-uname	0	745
+official	A	busname	3	4	40949722000	signal		768
+official	A	normal-exit	1	1	40783557000	dbs-uname	1	204
+official	A	normal-exit	1	2	40783558000	create-announce		207
+official	A	normal-exit	1	3	40790728000	signal		707
+official	A	normal-exit	2	1	40859522000	dbs-uname	1	204
+official	A	normal-exit	2	2	40859526000	create-announce		230
+official	A	normal-exit	2	3	40867014000	signal		802
+official	A	normal-exit	3	1	40932208000	dbs-uname	1	204
+official	A	normal-exit	3	2	40932210000	create-announce		207
+official	A	normal-exit	3	3	40939392000	signal		764
+official	A	withdraw	1	1	40803725000	dbs-uname	1	222
+official	A	withdraw	1	2	40803726000	create-announce		225
+official	A	withdraw	1	3	40810101054	closed-wire		1126
+official	A	withdraw	1	4	40810101000	destroy-layer	osk	1127
+official	A	withdraw	1	5	40810147000	weak-gone		1133
+official	A	withdraw	1	6	40820143000	signal		1174
+official	A	withdraw	1	7	-	assert		1177
+official	A	withdraw	1	8	-	assert		1178
+official	A	withdraw	2	1	40880642000	dbs-uname	1	150
+official	A	withdraw	2	2	40880648000	create-announce		225
+official	A	withdraw	2	3	40887109655	closed-wire		1221
+official	A	withdraw	2	4	40887109000	destroy-layer	osk	1222
+official	A	withdraw	2	5	40887156000	weak-gone		1228
+official	A	withdraw	2	6	40897005000	signal		1269
+official	A	withdraw	2	7	-	assert		1272
+official	A	withdraw	2	8	-	assert		1273
+official	A	withdraw	3	1	40952481000	dbs-uname	1	222
+official	A	withdraw	3	2	40952483000	create-announce		225
+official	A	withdraw	3	3	40958582998	closed-wire		1088
+official	A	withdraw	3	4	40958583000	destroy-layer	osk	1089
+official	A	withdraw	3	5	40958627000	weak-gone		1095
+official	A	withdraw	3	6	40968475000	signal		1136
+official	A	withdraw	3	7	-	assert		1139
+official	A	withdraw	3	8	-	assert		1140
+official	A	withdraw-name	1	1	40844854000	dbs-uname	1	222
+official	A	withdraw-name	1	2	40844856000	create-announce		225
+official	A	withdraw-name	1	3	40851401498	closed-wire		1183
+official	A	withdraw-name	1	4	40851401000	destroy-layer	osk	1184
+official	A	withdraw-name	1	5	40851462000	weak-gone		1190
+official	A	withdraw-name	1	6	40855468000	dbs-uname	0	1210
+official	A	withdraw-name	1	7	-	assert		1212
+official	A	withdraw-name	1	8	-	assert		1213
+official	A	withdraw-name	2	1	40917459000	dbs-uname	1	222
+official	A	withdraw-name	2	2	40917463000	create-announce		259
+official	A	withdraw-name	2	3	40924093013	closed-wire		1297
+official	A	withdraw-name	2	4	40924093000	destroy-layer	osk	1298
+official	A	withdraw-name	2	5	40924138000	weak-gone		1304
+official	A	withdraw-name	2	6	40928158000	dbs-uname	0	1324
+official	A	withdraw-name	2	7	-	assert		1326
+official	A	withdraw-name	2	8	-	assert		1327
+official	A	withdraw-name	3	1	40988537000	dbs-uname	1	222
+official	A	withdraw-name	3	2	40988539000	create-announce		225
+official	A	withdraw-name	3	3	40994724352	closed-wire		1202
+official	A	withdraw-name	3	4	40994724000	destroy-layer	osk	1203
+official	A	withdraw-name	3	5	40994768000	weak-gone		1209
+official	A	withdraw-name	3	6	40998805000	dbs-uname	0	1229
+official	A	withdraw-name	3	7	-	assert		1231
+official	A	withdraw-name	3	8	-	assert		1232
+official	A	withdraw-zero	1	1	40823885000	dbs-uname	1	222
+official	A	withdraw-zero	1	2	40823889000	create-announce		225
+official	A	withdraw-zero	1	3	40833886172	closed-wire		700
+official	A	withdraw-zero	1	4	40833886000	destroy-layer	osk	701
+official	A	withdraw-zero	1	5	40833972000	weak-gone		707
+official	A	withdraw-zero	1	6	40841889000	signal		740
+official	A	withdraw-zero	1	7	-	assert		743
+official	A	withdraw-zero	1	8	-	assert		744
+official	A	withdraw-zero	2	1	40900062000	dbs-uname	1	222
+official	A	withdraw-zero	2	2	40900064000	create-announce		225
+official	A	withdraw-zero	2	3	40906375732	closed-wire		1259
+official	A	withdraw-zero	2	4	40906375000	destroy-layer	osk	1260
+official	A	withdraw-zero	2	5	40906421000	weak-gone		1266
+official	A	withdraw-zero	2	6	40914452000	signal		1292
+official	A	withdraw-zero	2	7	-	assert		1295
+official	A	withdraw-zero	2	8	-	assert		1296
+official	A	withdraw-zero	3	1	40971461000	dbs-uname	1	150
+official	A	withdraw-zero	3	2	40971468000	create-announce		225
+official	A	withdraw-zero	3	3	40977697644	closed-wire		1183
+official	A	withdraw-zero	3	4	40977697000	destroy-layer	osk	1184
+official	A	withdraw-zero	3	5	40977744000	weak-gone		1190
+official	A	withdraw-zero	3	6	40985738000	signal		1216
+official	A	withdraw-zero	3	7	-	assert		1219
+official	A	withdraw-zero	3	8	-	assert		1220
+official	C	busname	1	1	40792670000	dbs-uname	1	135
+official	C	busname	1	2	40792674000	create-announce		207
+official	C	busname	1	3	40798928000	dbs-uname	0	764
+official	C	busname	1	4	40800975000	signal		787
+official	C	busname	2	1	40869143000	dbs-uname	1	204
+official	C	busname	2	2	40869145000	create-announce		207
+official	C	busname	2	3	40875613000	dbs-uname	0	783
+official	C	busname	2	4	40877617000	signal		806
+official	C	busname	3	1	40941593000	dbs-uname	1	135
+official	C	busname	3	2	40941597000	create-announce		207
+official	C	busname	3	3	40947668000	dbs-uname	0	764
+official	C	busname	3	4	40949676000	signal		787
+official	C	normal-exit	1	1	40783555000	dbs-uname	1	135
+official	C	normal-exit	1	2	40783559000	create-announce		207
+official	C	normal-exit	1	3	40790746000	signal		745
+official	C	normal-exit	2	1	40859540000	dbs-uname	1	204
+official	C	normal-exit	2	2	40859541000	create-announce		207
+official	C	normal-exit	2	3	40867114000	signal		726
+official	C	normal-exit	3	1	40932224000	dbs-uname	1	135
+official	C	normal-exit	3	2	40932232000	create-announce		207
+official	C	normal-exit	3	3	40939752000	signal		764
+official	C	withdraw	1	1	40803700000	dbs-uname	1	150
+official	C	withdraw	1	2	40803707000	create-announce		225
+official	C	withdraw	1	3	40810026277	closed-wire		1126
+official	C	withdraw	1	4	40810026000	destroy-layer	osk	1127
+official	C	withdraw	1	5	40810071000	weak-gone		1133
+official	C	withdraw	1	6	40820054000	signal		1174
+official	C	withdraw	1	7	-	assert		1177
+official	C	withdraw	1	8	-	assert		1178
+official	C	withdraw	2	1	40880738000	dbs-uname	1	150
+official	C	withdraw	2	2	40880742000	create-announce		225
+official	C	withdraw	2	3	40887169561	closed-wire		1316
+official	C	withdraw	2	4	40887169000	destroy-layer	osk	1317
+official	C	withdraw	2	5	40887214000	weak-gone		1323
+official	C	withdraw	2	6	40897085000	signal		1364
+official	C	withdraw	2	7	-	assert		1367
+official	C	withdraw	2	8	-	assert		1368
+official	C	withdraw	3	1	40952445000	dbs-uname	1	150
+official	C	withdraw	3	2	40952449000	create-announce		225
+official	C	withdraw	3	3	40958660396	closed-wire		1145
+official	C	withdraw	3	4	40958660000	destroy-layer	osk	1146
+official	C	withdraw	3	5	40958705000	weak-gone		1152
+official	C	withdraw	3	6	40968577000	signal		1193
+official	C	withdraw	3	7	-	assert		1196
+official	C	withdraw	3	8	-	assert		1197
+official	C	withdraw-name	1	1	40844925000	dbs-uname	1	222
+official	C	withdraw-name	1	2	40844926000	create-announce		225
+official	C	withdraw-name	1	3	40851422343	closed-wire		1278
+official	C	withdraw-name	1	4	40851422000	destroy-layer	osk	1279
+official	C	withdraw-name	1	5	40851475000	weak-gone		1285
+official	C	withdraw-name	1	6	40855493000	dbs-uname	0	1305
+official	C	withdraw-name	1	7	-	assert		1307
+official	C	withdraw-name	1	8	-	assert		1308
+official	C	withdraw-name	2	1	40917415000	dbs-uname	1	222
+official	C	withdraw-name	2	2	40917420000	create-announce		259
+official	C	withdraw-name	2	3	40924185983	closed-wire		1278
+official	C	withdraw-name	2	4	40924186000	destroy-layer	osk	1279
+official	C	withdraw-name	2	5	40924231000	weak-gone		1285
+official	C	withdraw-name	2	6	40928258000	dbs-uname	0	1305
+official	C	withdraw-name	2	7	-	assert		1307
+official	C	withdraw-name	2	8	-	assert		1308
+official	C	withdraw-name	3	1	40988469000	dbs-uname	1	222
+official	C	withdraw-name	3	2	40988470000	create-announce		225
+official	C	withdraw-name	3	3	40994705395	closed-wire		1164
+official	C	withdraw-name	3	4	40994705000	destroy-layer	osk	1165
+official	C	withdraw-name	3	5	40994753000	weak-gone		1171
+official	C	withdraw-name	3	6	40998787000	dbs-uname	0	1191
+official	C	withdraw-name	3	7	-	assert		1193
+official	C	withdraw-name	3	8	-	assert		1194
+official	C	withdraw-zero	1	1	40823980000	dbs-uname	1	150
+official	C	withdraw-zero	1	2	40823992000	create-announce		225
+official	C	withdraw-zero	1	3	40833879022	closed-wire		681
+official	C	withdraw-zero	1	4	40833879000	destroy-layer	osk	682
+official	C	withdraw-zero	1	5	40833957000	weak-gone		688
+official	C	withdraw-zero	1	6	40841825000	signal		721
+official	C	withdraw-zero	1	7	-	assert		724
+official	C	withdraw-zero	1	8	-	assert		725
+official	C	withdraw-zero	2	1	40900034000	dbs-uname	1	150
+official	C	withdraw-zero	2	2	40900038000	create-announce		225
+official	C	withdraw-zero	2	3	40906367441	closed-wire		1145
+official	C	withdraw-zero	2	4	40906367000	destroy-layer	osk	1146
+official	C	withdraw-zero	2	5	40906413000	weak-gone		1152
+official	C	withdraw-zero	2	6	40914427000	signal		1178
+official	C	withdraw-zero	2	7	-	assert		1181
+official	C	withdraw-zero	2	8	-	assert		1182
+official	C	withdraw-zero	3	1	40971404000	dbs-uname	1	150
+official	C	withdraw-zero	3	2	40971408000	create-announce		225
+official	C	withdraw-zero	3	3	40977647672	closed-wire		1145
+official	C	withdraw-zero	3	4	40977647000	destroy-layer	osk	1146
+official	C	withdraw-zero	3	5	40977693000	weak-gone		1152
+official	C	withdraw-zero	3	6	40985687000	signal		1178
+official	C	withdraw-zero	3	7	-	assert		1181
+official	C	withdraw-zero	3	8	-	assert		1182
+trace	A	busname	1	1	40792658000	dbs-uname	1	135
+trace	A	busname	1	2	40792658000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7499ea910970 has_name=1	136
+trace	A	busname	1	3	40792662000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7499ea910970 has_name=1	208
+trace	A	busname	1	4	40792662000	create-announce		209
+trace	A	busname	1	5	40793479000	create-trace	self=0x7499ea6f9150 input_surface=0x7499ea8f7610 generation=1	226
+trace	A	busname	1	6	40798871000	dbs-uname	0	729
+trace	A	busname	1	7	40798871000	dispose	self=0x7499ea6f9150 input_surface=0x7499ea8f7610 is_input_surface=1	730
+trace	A	busname	1	8	40798875000	destroy-widget	0x7499ea8f7610	736
+trace	A	busname	1	9	40798920000	destroy-widget	0x7499ea8f7610	737
+trace	A	busname	1	10	40798920000	finalize-widget	0x7499ea8f7610	738
+trace	A	busname	1	11	40798931000	clear-ptr		741
+trace	A	busname	1	12	40800877000	signal		757
+trace	A	busname	2	1	40869186000	dbs-uname	1	204
+trace	A	busname	2	2	40869187000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x73145436f4f0 has_name=1	205
+trace	A	busname	2	3	40869191000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x73145436f4f0 has_name=1	231
+trace	A	busname	2	4	40869191000	create-announce		232
+trace	A	busname	2	5	40870340000	create-trace	self=0x731454157cf0 input_surface=0x73145423fc40 generation=1	249
+trace	A	busname	2	6	40875898000	dbs-uname	0	767
+trace	A	busname	2	7	40875898000	dispose	self=0x731454157cf0 input_surface=0x73145423fc40 is_input_surface=1	768
+trace	A	busname	2	8	40875902000	destroy-widget	0x73145423fc40	774
+trace	A	busname	2	9	40875943000	destroy-widget	0x73145423fc40	775
+trace	A	busname	2	10	40875943000	finalize-widget	0x73145423fc40	776
+trace	A	busname	2	11	40875950000	clear-ptr		779
+trace	A	busname	2	12	40877943000	signal		795
+trace	A	busname	3	1	40941586000	dbs-uname	1	135
+trace	A	busname	3	2	40941586000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7b92e4e806a0 has_name=1	136
+trace	A	busname	3	3	40941590000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7b92e4e806a0 has_name=1	208
+trace	A	busname	3	4	40941590000	create-announce		209
+trace	A	busname	3	5	40942384000	create-trace	self=0x7b92e4c68cf0 input_surface=0x7b92e4e67340 generation=1	226
+trace	A	busname	3	6	40947720000	dbs-uname	0	748
+trace	A	busname	3	7	40947720000	dispose	self=0x7b92e4c68cf0 input_surface=0x7b92e4e67340 is_input_surface=1	749
+trace	A	busname	3	8	40947724000	destroy-widget	0x7b92e4e67340	755
+trace	A	busname	3	9	40947764000	destroy-widget	0x7b92e4e67340	756
+trace	A	busname	3	10	40947764000	finalize-widget	0x7b92e4e67340	757
+trace	A	busname	3	11	40947772000	clear-ptr		760
+trace	A	busname	3	12	40949770000	signal		776
+trace	A	normal-exit	1	1	40783497000	dbs-uname	1	135
+trace	A	normal-exit	1	2	40783497000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x76eca99105c0 has_name=1	136
+trace	A	normal-exit	1	3	40783501000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x76eca99105c0 has_name=1	208
+trace	A	normal-exit	1	4	40783501000	create-announce		209
+trace	A	normal-exit	1	5	40784388000	create-trace	self=0x76eca96f8da0 input_surface=0x76eca97e0d10 generation=1	226
+trace	A	normal-exit	1	6	40790699000	signal		748
+trace	A	normal-exit	1	7	40790700000	dispose	self=0x76eca96f8da0 input_surface=0x76eca97e0d10 is_input_surface=1	749
+trace	A	normal-exit	1	8	40790705000	destroy-widget	0x76eca97e0d10	755
+trace	A	normal-exit	1	9	40790745000	destroy-widget	0x76eca97e0d10	756
+trace	A	normal-exit	1	10	40790745000	finalize-widget	0x76eca97e0d10	757
+trace	A	normal-exit	2	1	40859517000	dbs-uname	1	204
+trace	A	normal-exit	2	2	40859517000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x72c2e88e34b0 has_name=1	205
+trace	A	normal-exit	2	3	40859519000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x72c2e88e34b0 has_name=1	231
+trace	A	normal-exit	2	4	40859519000	create-announce		232
+trace	A	normal-exit	2	5	40860431000	create-trace	self=0x72c2e86cbc80 input_surface=0x72c2e87b3c00 generation=1	249
+trace	A	normal-exit	2	6	40867061000	signal		786
+trace	A	normal-exit	2	7	40867062000	dispose	self=0x72c2e86cbc80 input_surface=0x72c2e87b3c00 is_input_surface=1	787
+trace	A	normal-exit	2	8	40867065000	destroy-widget	0x72c2e87b3c00	793
+trace	A	normal-exit	2	9	40867127000	destroy-widget	0x72c2e87b3c00	794
+trace	A	normal-exit	2	10	40867127000	finalize-widget	0x72c2e87b3c00	795
+trace	A	normal-exit	3	1	40932195000	dbs-uname	1	135
+trace	A	normal-exit	3	2	40932195000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7708d803f5b0 has_name=1	136
+trace	A	normal-exit	3	3	40932200000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7708d803f5b0 has_name=1	208
+trace	A	normal-exit	3	4	40932200000	create-announce		209
+trace	A	normal-exit	3	5	40933023000	create-trace	self=0x7708d1ff8b30 input_surface=0x7708d8026250 generation=1	226
+trace	A	normal-exit	3	6	40939385000	signal		767
+trace	A	normal-exit	3	7	40939386000	dispose	self=0x7708d1ff8b30 input_surface=0x7708d8026250 is_input_surface=1	768
+trace	A	normal-exit	3	8	40939389000	destroy-widget	0x7708d8026250	774
+trace	A	normal-exit	3	9	40939430000	destroy-widget	0x7708d8026250	775
+trace	A	normal-exit	3	10	40939430000	finalize-widget	0x7708d8026250	776
+trace	A	withdraw	1	1	40803738000	dbs-uname	1	150
+trace	A	withdraw	1	2	40803739000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7cea444808f0 has_name=1	151
+trace	A	withdraw	1	3	40803743000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7cea444808f0 has_name=1	226
+trace	A	withdraw	1	4	40803743000	create-announce		227
+trace	A	withdraw	1	5	40804685000	create-trace	self=0x7cea44269090 input_surface=0x7cea444676f0 generation=1	244
+trace	A	withdraw	1	6	40810077605	closed-wire		1205
+trace	A	withdraw	1	7	40810077000	closed-layer	self=0x7cea444676f0 namespace=osk	1206
+trace	A	withdraw	1	8	40810077000	destroy-layer	osk	1207
+trace	A	withdraw	1	9	40810082000	destroy-widget	0x7cea444676f0	1213
+trace	A	withdraw	1	10	40810126000	weak-gone	weak_object=0x7cea444676f0 self->input_surface=0x7cea444676f0 same=1	1214
+trace	A	withdraw	1	11	40810126000	maybe-create	self->input_surface=0x7cea444676f0 wayland_ready=1 osk_dbus=0x7cea444808f0 has_name=1	1215
+trace	A	withdraw	1	12	40810126000	destroy-widget	0x7cea444676f0	1216
+trace	A	withdraw	1	13	40810126000	finalize-widget	0x7cea444676f0	1217
+trace	A	withdraw	1	14	40820120000	signal		1258
+trace	A	withdraw	1	15	40820124000	dispose	self=0x7cea44269090 input_surface=0x7cea444676f0 is_input_surface=0	1260
+trace	A	withdraw	1	16	-	assert		1262
+trace	A	withdraw	1	17	-	assert		1263
+trace	A	withdraw	2	1	40880741000	dbs-uname	1	222
+trace	A	withdraw	2	2	40880742000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x79e6e80c2f20 has_name=1	223
+trace	A	withdraw	2	3	40880744000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x79e6e80c2f20 has_name=1	226
+trace	A	withdraw	2	4	40880744000	create-announce		227
+trace	A	withdraw	2	5	40881691000	create-trace	self=0x79e6d2df9510 input_surface=0x79e6e80a9bc0 generation=1	244
+trace	A	withdraw	2	6	40887159819	closed-wire		1224
+trace	A	withdraw	2	7	40887159000	closed-layer	self=0x79e6e80a9bc0 namespace=osk	1225
+trace	A	withdraw	2	8	40887159000	destroy-layer	osk	1226
+trace	A	withdraw	2	9	40887163000	destroy-widget	0x79e6e80a9bc0	1232
+trace	A	withdraw	2	10	40887210000	weak-gone	weak_object=0x79e6e80a9bc0 self->input_surface=0x79e6e80a9bc0 same=1	1233
+trace	A	withdraw	2	11	40887210000	maybe-create	self->input_surface=0x79e6e80a9bc0 wayland_ready=1 osk_dbus=0x79e6e80c2f20 has_name=1	1234
+trace	A	withdraw	2	12	40887211000	destroy-widget	0x79e6e80a9bc0	1235
+trace	A	withdraw	2	13	40887211000	finalize-widget	0x79e6e80a9bc0	1236
+trace	A	withdraw	2	14	40897062000	signal		1277
+trace	A	withdraw	2	15	40897064000	dispose	self=0x79e6d2df9510 input_surface=0x79e6e80a9bc0 is_input_surface=0	1279
+trace	A	withdraw	2	16	-	assert		1281
+trace	A	withdraw	2	17	-	assert		1282
+trace	A	withdraw	3	1	40952536000	dbs-uname	1	150
+trace	A	withdraw	3	2	40952536000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7a929059f990 has_name=1	151
+trace	A	withdraw	3	3	40952540000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7a929059f990 has_name=1	226
+trace	A	withdraw	3	4	40952540000	create-announce		227
+trace	A	withdraw	3	5	40953334000	create-trace	self=0x7a9290387f10 input_surface=0x7a9290586630 generation=1	244
+trace	A	withdraw	3	6	40958681172	closed-wire		1148
+trace	A	withdraw	3	7	40958681000	closed-layer	self=0x7a9290586630 namespace=osk	1149
+trace	A	withdraw	3	8	40958681000	destroy-layer	osk	1150
+trace	A	withdraw	3	9	40958684000	destroy-widget	0x7a9290586630	1156
+trace	A	withdraw	3	10	40958724000	weak-gone	weak_object=0x7a9290586630 self->input_surface=0x7a9290586630 same=1	1157
+trace	A	withdraw	3	11	40958724000	maybe-create	self->input_surface=0x7a9290586630 wayland_ready=1 osk_dbus=0x7a929059f990 has_name=1	1158
+trace	A	withdraw	3	12	40958725000	destroy-widget	0x7a9290586630	1159
+trace	A	withdraw	3	13	40958725000	finalize-widget	0x7a9290586630	1160
+trace	A	withdraw	3	14	40968610000	signal		1201
+trace	A	withdraw	3	15	40968611000	dispose	self=0x7a9290387f10 input_surface=0x7a9290586630 is_input_surface=0	1203
+trace	A	withdraw	3	16	-	assert		1205
+trace	A	withdraw	3	17	-	assert		1206
+trace	A	withdraw-name	1	1	40844840000	dbs-uname	1	150
+trace	A	withdraw-name	1	2	40844840000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x78a3116e35c0 has_name=1	151
+trace	A	withdraw-name	1	3	40844846000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x78a3116e35c0 has_name=1	226
+trace	A	withdraw-name	1	4	40844846000	create-announce		227
+trace	A	withdraw-name	1	5	40845844000	create-trace	self=0x78a3114cc030 input_surface=0x78a3116ca780 generation=1	244
+trace	A	withdraw-name	1	6	40851410875	closed-wire		1357
+trace	A	withdraw-name	1	7	40851410000	closed-layer	self=0x78a3116ca780 namespace=osk	1358
+trace	A	withdraw-name	1	8	40851411000	destroy-layer	osk	1359
+trace	A	withdraw-name	1	9	40851416000	destroy-widget	0x78a3116ca780	1365
+trace	A	withdraw-name	1	10	40851459000	weak-gone	weak_object=0x78a3116ca780 self->input_surface=0x78a3116ca780 same=1	1366
+trace	A	withdraw-name	1	11	40851459000	maybe-create	self->input_surface=0x78a3116ca780 wayland_ready=1 osk_dbus=0x78a3116e35c0 has_name=1	1367
+trace	A	withdraw-name	1	12	40851460000	destroy-widget	0x78a3116ca780	1368
+trace	A	withdraw-name	1	13	40851460000	finalize-widget	0x78a3116ca780	1369
+trace	A	withdraw-name	1	14	40855501000	dbs-uname	0	1389
+trace	A	withdraw-name	1	15	40855501000	dispose	self=0x78a3114cc030 input_surface=0x78a3116ca780 is_input_surface=0	1390
+trace	A	withdraw-name	1	16	-	assert		1392
+trace	A	withdraw-name	1	17	-	assert		1393
+trace	A	withdraw-name	2	1	40917391000	dbs-uname	1	222
+trace	A	withdraw-name	2	2	40917391000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7e688d63f940 has_name=1	223
+trace	A	withdraw-name	2	3	40917394000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7e688d63f940 has_name=1	260
+trace	A	withdraw-name	2	4	40917394000	create-announce		261
+trace	A	withdraw-name	2	5	40918322000	create-trace	self=0x7e688d4286c0 input_surface=0x7e688d626740 generation=1	278
+trace	A	withdraw-name	2	6	40923801482	closed-wire		1300
+trace	A	withdraw-name	2	7	40923801000	closed-layer	self=0x7e688d626740 namespace=osk	1301
+trace	A	withdraw-name	2	8	40923801000	destroy-layer	osk	1302
+trace	A	withdraw-name	2	9	40923805000	destroy-widget	0x7e688d626740	1308
+trace	A	withdraw-name	2	10	40923848000	weak-gone	weak_object=0x7e688d626740 self->input_surface=0x7e688d626740 same=1	1309
+trace	A	withdraw-name	2	11	40923848000	maybe-create	self->input_surface=0x7e688d626740 wayland_ready=1 osk_dbus=0x7e688d63f940 has_name=1	1310
+trace	A	withdraw-name	2	12	40923849000	destroy-widget	0x7e688d626740	1311
+trace	A	withdraw-name	2	13	40923849000	finalize-widget	0x7e688d626740	1312
+trace	A	withdraw-name	2	14	40927878000	dbs-uname	0	1332
+trace	A	withdraw-name	2	15	40927879000	dispose	self=0x7e688d4286c0 input_surface=0x7e688d626740 is_input_surface=0	1333
+trace	A	withdraw-name	2	16	-	assert		1335
+trace	A	withdraw-name	2	17	-	assert		1336
+trace	A	withdraw-name	3	1	40988510000	dbs-uname	1	150
+trace	A	withdraw-name	3	2	40988511000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7b5fb44a0960 has_name=1	151
+trace	A	withdraw-name	3	3	40988515000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7b5fb44a0960 has_name=1	226
+trace	A	withdraw-name	3	4	40988515000	create-announce		227
+trace	A	withdraw-name	3	5	40989350000	create-trace	self=0x7b5fb42893d0 input_surface=0x7b5fb4487b20 generation=1	244
+trace	A	withdraw-name	3	6	40994759466	closed-wire		1224
+trace	A	withdraw-name	3	7	40994759000	closed-layer	self=0x7b5fb4487b20 namespace=osk	1225
+trace	A	withdraw-name	3	8	40994759000	destroy-layer	osk	1226
+trace	A	withdraw-name	3	9	40994765000	destroy-widget	0x7b5fb4487b20	1232
+trace	A	withdraw-name	3	10	40994806000	weak-gone	weak_object=0x7b5fb4487b20 self->input_surface=0x7b5fb4487b20 same=1	1233
+trace	A	withdraw-name	3	11	40994806000	maybe-create	self->input_surface=0x7b5fb4487b20 wayland_ready=1 osk_dbus=0x7b5fb44a0960 has_name=1	1234
+trace	A	withdraw-name	3	12	40994807000	destroy-widget	0x7b5fb4487b20	1235
+trace	A	withdraw-name	3	13	40994807000	finalize-widget	0x7b5fb4487b20	1236
+trace	A	withdraw-name	3	14	40998832000	dbs-uname	0	1256
+trace	A	withdraw-name	3	15	40998832000	dispose	self=0x7b5fb42893d0 input_surface=0x7b5fb4487b20 is_input_surface=0	1257
+trace	A	withdraw-name	3	16	-	assert		1259
+trace	A	withdraw-name	3	17	-	assert		1260
+trace	A	withdraw-zero	1	1	40823845000	dbs-uname	1	150
+trace	A	withdraw-zero	1	2	40823846000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x71786af10aa0 has_name=1	151
+trace	A	withdraw-zero	1	3	40823855000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x71786af10aa0 has_name=1	226
+trace	A	withdraw-zero	1	4	40823855000	create-announce		227
+trace	A	withdraw-zero	1	5	40825630000	create-trace	self=0x71786acf9a30 input_surface=0x71786aef7c60 generation=1	244
+trace	A	withdraw-zero	1	6	40834080616	closed-wire		703
+trace	A	withdraw-zero	1	7	40834080000	closed-layer	self=0x71786aef7c60 namespace=osk	704
+trace	A	withdraw-zero	1	8	40834080000	destroy-layer	osk	705
+trace	A	withdraw-zero	1	9	40834089000	destroy-widget	0x71786aef7c60	711
+trace	A	withdraw-zero	1	10	40834159000	weak-gone	weak_object=0x71786aef7c60 self->input_surface=0x71786aef7c60 same=1	712
+trace	A	withdraw-zero	1	11	40834159000	maybe-create	self->input_surface=0x71786aef7c60 wayland_ready=1 osk_dbus=0x71786af10aa0 has_name=1	713
+trace	A	withdraw-zero	1	12	40834161000	destroy-widget	0x71786aef7c60	714
+trace	A	withdraw-zero	1	13	40834161000	finalize-widget	0x71786aef7c60	715
+trace	A	withdraw-zero	1	14	40842030000	signal		748
+trace	A	withdraw-zero	1	15	40842032000	dispose	self=0x71786acf9a30 input_surface=0x71786aef7c60 is_input_surface=0	750
+trace	A	withdraw-zero	1	16	-	assert		752
+trace	A	withdraw-zero	1	17	-	assert		753
+trace	A	withdraw-zero	2	1	40900083000	dbs-uname	1	222
+trace	A	withdraw-zero	2	2	40900083000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x799edc73e990 has_name=1	223
+trace	A	withdraw-zero	2	3	40900085000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x799edc73e990 has_name=1	260
+trace	A	withdraw-zero	2	4	40900085000	create-announce		261
+trace	A	withdraw-zero	2	5	40900980000	create-trace	self=0x799edc5273f0 input_surface=0x799edc725b50 generation=1	278
+trace	A	withdraw-zero	2	6	40906425892	closed-wire		1243
+trace	A	withdraw-zero	2	7	40906425000	closed-layer	self=0x799edc725b50 namespace=osk	1244
+trace	A	withdraw-zero	2	8	40906426000	destroy-layer	osk	1245
+trace	A	withdraw-zero	2	9	40906433000	destroy-widget	0x799edc725b50	1251
+trace	A	withdraw-zero	2	10	40906515000	weak-gone	weak_object=0x799edc725b50 self->input_surface=0x799edc725b50 same=1	1252
+trace	A	withdraw-zero	2	11	40906515000	maybe-create	self->input_surface=0x799edc725b50 wayland_ready=1 osk_dbus=0x799edc73e990 has_name=1	1253
+trace	A	withdraw-zero	2	12	40906516000	destroy-widget	0x799edc725b50	1254
+trace	A	withdraw-zero	2	13	40906516000	finalize-widget	0x799edc725b50	1255
+trace	A	withdraw-zero	2	14	40914470000	signal		1281
+trace	A	withdraw-zero	2	15	40914471000	dispose	self=0x799edc5273f0 input_surface=0x799edc725b50 is_input_surface=0	1283
+trace	A	withdraw-zero	2	16	-	assert		1285
+trace	A	withdraw-zero	2	17	-	assert		1286
+trace	A	withdraw-zero	3	1	40971365000	dbs-uname	1	222
+trace	A	withdraw-zero	3	2	40971365000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7adb9c44f910 has_name=1	223
+trace	A	withdraw-zero	3	3	40971366000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7adb9c44f910 has_name=1	226
+trace	A	withdraw-zero	3	4	40971366000	create-announce		227
+trace	A	withdraw-zero	3	5	40972237000	create-trace	self=0x7adb9c238370 input_surface=0x7adb9c436ad0 generation=1	244
+trace	A	withdraw-zero	3	6	40977627956	closed-wire		1148
+trace	A	withdraw-zero	3	7	40977628000	closed-layer	self=0x7adb9c436ad0 namespace=osk	1149
+trace	A	withdraw-zero	3	8	40977628000	destroy-layer	osk	1150
+trace	A	withdraw-zero	3	9	40977631000	destroy-widget	0x7adb9c436ad0	1156
+trace	A	withdraw-zero	3	10	40977673000	weak-gone	weak_object=0x7adb9c436ad0 self->input_surface=0x7adb9c436ad0 same=1	1157
+trace	A	withdraw-zero	3	11	40977673000	maybe-create	self->input_surface=0x7adb9c436ad0 wayland_ready=1 osk_dbus=0x7adb9c44f910 has_name=1	1158
+trace	A	withdraw-zero	3	12	40977673000	destroy-widget	0x7adb9c436ad0	1159
+trace	A	withdraw-zero	3	13	40977673000	finalize-widget	0x7adb9c436ad0	1160
+trace	A	withdraw-zero	3	14	40985671000	signal		1186
+trace	A	withdraw-zero	3	15	40985673000	dispose	self=0x7adb9c238370 input_surface=0x7adb9c436ad0 is_input_surface=0	1188
+trace	A	withdraw-zero	3	16	-	assert		1190
+trace	A	withdraw-zero	3	17	-	assert		1191
+trace	C	busname	1	1	40792586000	dbs-uname	1	135
+trace	C	busname	1	2	40792587000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x787148e0fad0 has_name=1	136
+trace	C	busname	1	3	40792591000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x787148e0fad0 has_name=1	208
+trace	C	busname	1	4	40792591000	create-announce		209
+trace	C	busname	1	5	40793411000	create-trace	self=0x787148bf8370 input_surface=0x787148df68d0 generation=1	226
+trace	C	busname	1	6	40798812000	dbs-uname	0	767
+trace	C	busname	1	7	40798812000	dispose	self=0x787148bf8370 input_surface=0x787148df68d0 is_input_surface=1	768
+trace	C	busname	1	8	40798816000	destroy-widget	0x787148df68d0	774
+trace	C	busname	1	9	40798860000	destroy-widget	0x787148df68d0	775
+trace	C	busname	1	10	40798860000	finalize-widget	0x787148df68d0	776
+trace	C	busname	1	11	40798867000	clear-ptr		779
+trace	C	busname	1	12	40800819000	signal		795
+trace	C	busname	2	1	40869087000	dbs-uname	1	204
+trace	C	busname	2	2	40869087000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7beef036fad0 has_name=1	205
+trace	C	busname	2	3	40869089000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7beef036fad0 has_name=1	231
+trace	C	busname	2	4	40869089000	create-announce		232
+trace	C	busname	2	5	40869938000	create-trace	self=0x7beef0158370 input_surface=0x7beef03568d0 generation=1	249
+trace	C	busname	2	6	40875396000	dbs-uname	0	786
+trace	C	busname	2	7	40875396000	dispose	self=0x7beef0158370 input_surface=0x7beef03568d0 is_input_surface=1	787
+trace	C	busname	2	8	40875400000	destroy-widget	0x7beef03568d0	793
+trace	C	busname	2	9	40875443000	destroy-widget	0x7beef03568d0	794
+trace	C	busname	2	10	40875443000	finalize-widget	0x7beef03568d0	795
+trace	C	busname	2	11	40875449000	clear-ptr		798
+trace	C	busname	2	12	40877435000	signal		814
+trace	C	busname	3	1	40941637000	dbs-uname	1	135
+trace	C	busname	3	2	40941637000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7cec282a26e0 has_name=1	136
+trace	C	busname	3	3	40941641000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7cec282a26e0 has_name=1	208
+trace	C	busname	3	4	40941641000	create-announce		209
+trace	C	busname	3	5	40942426000	create-trace	self=0x7cec2808ac80 input_surface=0x7cec28289380 generation=1	226
+trace	C	busname	3	6	40947816000	dbs-uname	0	767
+trace	C	busname	3	7	40947816000	dispose	self=0x7cec2808ac80 input_surface=0x7cec28289380 is_input_surface=1	768
+trace	C	busname	3	8	40947819000	destroy-widget	0x7cec28289380	774
+trace	C	busname	3	9	40947860000	destroy-widget	0x7cec28289380	775
+trace	C	busname	3	10	40947860000	finalize-widget	0x7cec28289380	776
+trace	C	busname	3	11	40947867000	clear-ptr		779
+trace	C	busname	3	12	40949822000	signal		795
+trace	C	normal-exit	1	1	40783511000	dbs-uname	1	135
+trace	C	normal-exit	1	2	40783511000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x781cf073e530 has_name=1	136
+trace	C	normal-exit	1	3	40783515000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x781cf073e530 has_name=1	208
+trace	C	normal-exit	1	4	40783515000	create-announce		209
+trace	C	normal-exit	1	5	40784378000	create-trace	self=0x781cf0527270 input_surface=0x781cf0725330 generation=1	226
+trace	C	normal-exit	1	6	40790740000	signal		767
+trace	C	normal-exit	1	7	40790741000	dispose	self=0x781cf0527270 input_surface=0x781cf0725330 is_input_surface=1	768
+trace	C	normal-exit	1	8	40790745000	destroy-widget	0x781cf0725330	774
+trace	C	normal-exit	1	9	40790787000	destroy-widget	0x781cf0725330	775
+trace	C	normal-exit	1	10	40790787000	finalize-widget	0x781cf0725330	776
+trace	C	normal-exit	2	1	40859507000	dbs-uname	1	135
+trace	C	normal-exit	2	2	40859508000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7c7f982cf7a0 has_name=1	136
+trace	C	normal-exit	2	3	40859515000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7c7f982cf7a0 has_name=1	208
+trace	C	normal-exit	2	4	40859515000	create-announce		209
+trace	C	normal-exit	2	5	40860459000	create-trace	self=0x7c7f980b7d30 input_surface=0x7c7f982b6440 generation=1	226
+trace	C	normal-exit	2	6	40867109000	signal		767
+trace	C	normal-exit	2	7	40867110000	dispose	self=0x7c7f980b7d30 input_surface=0x7c7f982b6440 is_input_surface=1	768
+trace	C	normal-exit	2	8	40867114000	destroy-widget	0x7c7f982b6440	774
+trace	C	normal-exit	2	9	40867160000	destroy-widget	0x7c7f982b6440	775
+trace	C	normal-exit	2	10	40867161000	finalize-widget	0x7c7f982b6440	776
+trace	C	normal-exit	3	1	40932198000	dbs-uname	1	204
+trace	C	normal-exit	3	2	40932199000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7a675460f6a0 has_name=1	205
+trace	C	normal-exit	3	3	40932200000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7a675460f6a0 has_name=1	208
+trace	C	normal-exit	3	4	40932200000	create-announce		209
+trace	C	normal-exit	3	5	40933013000	create-trace	self=0x7a67543f7cf0 input_surface=0x7a67545f6340 generation=1	226
+trace	C	normal-exit	3	6	40939344000	signal		767
+trace	C	normal-exit	3	7	40939346000	dispose	self=0x7a67543f7cf0 input_surface=0x7a67545f6340 is_input_surface=1	768
+trace	C	normal-exit	3	8	40939349000	destroy-widget	0x7a67545f6340	774
+trace	C	normal-exit	3	9	40939389000	destroy-widget	0x7a67545f6340	775
+trace	C	normal-exit	3	10	40939389000	finalize-widget	0x7a67545f6340	776
+trace	C	withdraw	1	1	40803730000	dbs-uname	1	222
+trace	C	withdraw	1	2	40803730000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x74bdb061f8c0 has_name=1	223
+trace	C	withdraw	1	3	40803731000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x74bdb061f8c0 has_name=1	226
+trace	C	withdraw	1	4	40803731000	create-announce		227
+trace	C	withdraw	1	5	40804655000	create-trace	self=0x74bdb0408070 input_surface=0x74bdb06066c0 generation=1	244
+trace	C	withdraw	1	6	40810038018	closed-wire		1167
+trace	C	withdraw	1	7	40810038000	closed-layer	self=0x74bdb06066c0 namespace=osk	1168
+trace	C	withdraw	1	8	40810038000	destroy-layer	osk	1169
+trace	C	withdraw	1	9	40810041000	destroy-widget	0x74bdb06066c0	1175
+trace	C	withdraw	1	10	40810082000	weak-gone	weak_object=0x74bdb06066c0 self->input_surface=0x74bdb06066c0 same=1	1176
+trace	C	withdraw	1	11	40810082000	maybe-create	self->input_surface=0x74bdb06066c0 wayland_ready=1 osk_dbus=0x74bdb061f8c0 has_name=1	1177
+trace	C	withdraw	1	12	40810083000	destroy-widget	0x74bdb06066c0	1178
+trace	C	withdraw	1	13	40810083000	finalize-widget	0x74bdb06066c0	1179
+trace	C	withdraw	1	14	40820074000	signal		1220
+trace	C	withdraw	1	15	40820078000	dispose	self=0x74bdb0408070 input_surface=0x74bdb06066c0 is_input_surface=0	1222
+trace	C	withdraw	1	16	-	assert		1224
+trace	C	withdraw	1	17	-	assert		1225
+trace	C	withdraw	2	1	40880749000	dbs-uname	1	222
+trace	C	withdraw	2	2	40880749000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7582202df820 has_name=1	223
+trace	C	withdraw	2	3	40880752000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7582202df820 has_name=1	260
+trace	C	withdraw	2	4	40880752000	create-announce		261
+trace	C	withdraw	2	5	40881783000	create-trace	self=0x7582200c7db0 input_surface=0x7582202c64c0 generation=1	278
+trace	C	withdraw	2	6	40887311569	closed-wire		1243
+trace	C	withdraw	2	7	40887311000	closed-layer	self=0x7582202c64c0 namespace=osk	1244
+trace	C	withdraw	2	8	40887311000	destroy-layer	osk	1245
+trace	C	withdraw	2	9	40887315000	destroy-widget	0x7582202c64c0	1251
+trace	C	withdraw	2	10	40887362000	weak-gone	weak_object=0x7582202c64c0 self->input_surface=0x7582202c64c0 same=1	1252
+trace	C	withdraw	2	11	40887362000	maybe-create	self->input_surface=0x7582202c64c0 wayland_ready=1 osk_dbus=0x7582202df820 has_name=1	1253
+trace	C	withdraw	2	12	40887362000	destroy-widget	0x7582202c64c0	1254
+trace	C	withdraw	2	13	40887363000	finalize-widget	0x7582202c64c0	1255
+trace	C	withdraw	2	14	40897216000	signal		1296
+trace	C	withdraw	2	15	40897218000	dispose	self=0x7582200c7db0 input_surface=0x7582202c64c0 is_input_surface=0	1298
+trace	C	withdraw	2	16	-	assert		1300
+trace	C	withdraw	2	17	-	assert		1301
+trace	C	withdraw	3	1	40952483000	dbs-uname	1	150
+trace	C	withdraw	3	2	40952483000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x787c0037f890 has_name=1	151
+trace	C	withdraw	3	3	40952487000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x787c0037f890 has_name=1	226
+trace	C	withdraw	3	4	40952487000	create-announce		227
+trace	C	withdraw	3	5	40953277000	create-trace	self=0x787c00168030 input_surface=0x787c00366690 generation=1	244
+trace	C	withdraw	3	6	40958593801	closed-wire		1186
+trace	C	withdraw	3	7	40958593000	closed-layer	self=0x787c00366690 namespace=osk	1187
+trace	C	withdraw	3	8	40958593000	destroy-layer	osk	1188
+trace	C	withdraw	3	9	40958597000	destroy-widget	0x787c00366690	1194
+trace	C	withdraw	3	10	40958642000	weak-gone	weak_object=0x787c00366690 self->input_surface=0x787c00366690 same=1	1195
+trace	C	withdraw	3	11	40958642000	maybe-create	self->input_surface=0x787c00366690 wayland_ready=1 osk_dbus=0x787c0037f890 has_name=1	1196
+trace	C	withdraw	3	12	40958643000	destroy-widget	0x787c00366690	1197
+trace	C	withdraw	3	13	40958643000	finalize-widget	0x787c00366690	1198
+trace	C	withdraw	3	14	40968472000	signal		1239
+trace	C	withdraw	3	15	40968473000	dispose	self=0x787c00168030 input_surface=0x787c00366690 is_input_surface=0	1241
+trace	C	withdraw	3	16	-	assert		1243
+trace	C	withdraw	3	17	-	assert		1244
+trace	C	withdraw-name	1	1	40844916000	dbs-uname	1	150
+trace	C	withdraw-name	1	2	40844917000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x76eb1c33e870 has_name=1	151
+trace	C	withdraw-name	1	3	40844921000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x76eb1c33e870 has_name=1	226
+trace	C	withdraw-name	1	4	40844921000	create-announce		227
+trace	C	withdraw-name	1	5	40845831000	create-trace	self=0x76eb1c127010 input_surface=0x76eb1c325670 generation=1	244
+trace	C	withdraw-name	1	6	40851520118	closed-wire		1319
+trace	C	withdraw-name	1	7	40851520000	closed-layer	self=0x76eb1c325670 namespace=osk	1320
+trace	C	withdraw-name	1	8	40851520000	destroy-layer	osk	1321
+trace	C	withdraw-name	1	9	40851523000	destroy-widget	0x76eb1c325670	1327
+trace	C	withdraw-name	1	10	40851575000	weak-gone	weak_object=0x76eb1c325670 self->input_surface=0x76eb1c325670 same=1	1328
+trace	C	withdraw-name	1	11	40851575000	maybe-create	self->input_surface=0x76eb1c325670 wayland_ready=1 osk_dbus=0x76eb1c33e870 has_name=1	1329
+trace	C	withdraw-name	1	12	40851576000	destroy-widget	0x76eb1c325670	1330
+trace	C	withdraw-name	1	13	40851576000	finalize-widget	0x76eb1c325670	1331
+trace	C	withdraw-name	1	14	40855608000	dbs-uname	0	1351
+trace	C	withdraw-name	1	15	40855608000	dispose	self=0x76eb1c127010 input_surface=0x76eb1c325670 is_input_surface=0	1352
+trace	C	withdraw-name	1	16	-	assert		1354
+trace	C	withdraw-name	1	17	-	assert		1355
+trace	C	withdraw-name	2	1	40917550000	dbs-uname	1	150
+trace	C	withdraw-name	2	2	40917550000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x75421844f8f0 has_name=1	151
+trace	C	withdraw-name	2	3	40917554000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x75421844f8f0 has_name=1	226
+trace	C	withdraw-name	2	4	40917554000	create-announce		227
+trace	C	withdraw-name	2	5	40918721000	create-trace	self=0x754218238090 input_surface=0x7542184366f0 generation=1	244
+trace	C	withdraw-name	2	6	40924155739	closed-wire		1205
+trace	C	withdraw-name	2	7	40924155000	closed-layer	self=0x7542184366f0 namespace=osk	1206
+trace	C	withdraw-name	2	8	40924155000	destroy-layer	osk	1207
+trace	C	withdraw-name	2	9	40924159000	destroy-widget	0x7542184366f0	1213
+trace	C	withdraw-name	2	10	40924202000	weak-gone	weak_object=0x7542184366f0 self->input_surface=0x7542184366f0 same=1	1214
+trace	C	withdraw-name	2	11	40924202000	maybe-create	self->input_surface=0x7542184366f0 wayland_ready=1 osk_dbus=0x75421844f8f0 has_name=1	1215
+trace	C	withdraw-name	2	12	40924203000	destroy-widget	0x7542184366f0	1216
+trace	C	withdraw-name	2	13	40924203000	finalize-widget	0x7542184366f0	1217
+trace	C	withdraw-name	2	14	40928244000	dbs-uname	0	1237
+trace	C	withdraw-name	2	15	40928244000	dispose	self=0x754218238090 input_surface=0x7542184366f0 is_input_surface=0	1238
+trace	C	withdraw-name	2	16	-	assert		1240
+trace	C	withdraw-name	2	17	-	assert		1241
+trace	C	withdraw-name	3	1	40988461000	dbs-uname	1	150
+trace	C	withdraw-name	3	2	40988461000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x703c8018f5a0 has_name=1	151
+trace	C	withdraw-name	3	3	40988466000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x703c8018f5a0 has_name=1	226
+trace	C	withdraw-name	3	4	40988466000	create-announce		227
+trace	C	withdraw-name	3	5	40989290000	create-trace	self=0x703c6b709010 input_surface=0x703c80176760 generation=1	244
+trace	C	withdraw-name	3	6	40994693917	closed-wire		1167
+trace	C	withdraw-name	3	7	40994693000	closed-layer	self=0x703c80176760 namespace=osk	1168
+trace	C	withdraw-name	3	8	40994694000	destroy-layer	osk	1169
+trace	C	withdraw-name	3	9	40994697000	destroy-widget	0x703c80176760	1175
+trace	C	withdraw-name	3	10	40994738000	weak-gone	weak_object=0x703c80176760 self->input_surface=0x703c80176760 same=1	1176
+trace	C	withdraw-name	3	11	40994739000	maybe-create	self->input_surface=0x703c80176760 wayland_ready=1 osk_dbus=0x703c8018f5a0 has_name=1	1177
+trace	C	withdraw-name	3	12	40994739000	destroy-widget	0x703c80176760	1178
+trace	C	withdraw-name	3	13	40994739000	finalize-widget	0x703c80176760	1179
+trace	C	withdraw-name	3	14	40998800000	dbs-uname	0	1199
+trace	C	withdraw-name	3	15	40998800000	dispose	self=0x703c6b709010 input_surface=0x703c80176760 is_input_surface=0	1200
+trace	C	withdraw-name	3	16	-	assert		1202
+trace	C	withdraw-name	3	17	-	assert		1203
+trace	C	withdraw-zero	1	1	40823872000	dbs-uname	1	150
+trace	C	withdraw-zero	1	2	40823873000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7251b097fee0 has_name=1	151
+trace	C	withdraw-zero	1	3	40823885000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7251b097fee0 has_name=1	226
+trace	C	withdraw-zero	1	4	40823885000	create-announce		227
+trace	C	withdraw-zero	1	5	40825714000	create-trace	self=0x7251b0768b10 input_surface=0x7251b09670a0 generation=1	244
+trace	C	withdraw-zero	1	6	40834071473	closed-wire		703
+trace	C	withdraw-zero	1	7	40834071000	closed-layer	self=0x7251b09670a0 namespace=osk	704
+trace	C	withdraw-zero	1	8	40834071000	destroy-layer	osk	705
+trace	C	withdraw-zero	1	9	40834075000	destroy-widget	0x7251b09670a0	711
+trace	C	withdraw-zero	1	10	40834112000	weak-gone	weak_object=0x7251b09670a0 self->input_surface=0x7251b09670a0 same=1	712
+trace	C	withdraw-zero	1	11	40834112000	maybe-create	self->input_surface=0x7251b09670a0 wayland_ready=1 osk_dbus=0x7251b097fee0 has_name=1	713
+trace	C	withdraw-zero	1	12	40834114000	destroy-widget	0x7251b09670a0	714
+trace	C	withdraw-zero	1	13	40834114000	finalize-widget	0x7251b09670a0	715
+trace	C	withdraw-zero	1	14	40842010000	signal		748
+trace	C	withdraw-zero	1	15	40842012000	dispose	self=0x7251b0768b10 input_surface=0x7251b09670a0 is_input_surface=0	750
+trace	C	withdraw-zero	1	16	-	assert		752
+trace	C	withdraw-zero	1	17	-	assert		753
+trace	C	withdraw-zero	2	1	40900060000	dbs-uname	1	222
+trace	C	withdraw-zero	2	2	40900060000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x73c237f30810 has_name=1	223
+trace	C	withdraw-zero	2	3	40900061000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x73c237f30810 has_name=1	226
+trace	C	withdraw-zero	2	4	40900061000	create-announce		227
+trace	C	withdraw-zero	2	5	40900924000	create-trace	self=0x73c237d196e0 input_surface=0x73c237f17610 generation=1	244
+trace	C	withdraw-zero	2	6	40906404263	closed-wire		1243
+trace	C	withdraw-zero	2	7	40906404000	closed-layer	self=0x73c237f17610 namespace=osk	1244
+trace	C	withdraw-zero	2	8	40906404000	destroy-layer	osk	1245
+trace	C	withdraw-zero	2	9	40906408000	destroy-widget	0x73c237f17610	1251
+trace	C	withdraw-zero	2	10	40906456000	weak-gone	weak_object=0x73c237f17610 self->input_surface=0x73c237f17610 same=1	1252
+trace	C	withdraw-zero	2	11	40906456000	maybe-create	self->input_surface=0x73c237f17610 wayland_ready=1 osk_dbus=0x73c237f30810 has_name=1	1253
+trace	C	withdraw-zero	2	12	40906457000	destroy-widget	0x73c237f17610	1254
+trace	C	withdraw-zero	2	13	40906457000	finalize-widget	0x73c237f17610	1255
+trace	C	withdraw-zero	2	14	40914457000	signal		1281
+trace	C	withdraw-zero	2	15	40914458000	dispose	self=0x73c237d196e0 input_surface=0x73c237f17610 is_input_surface=0	1283
+trace	C	withdraw-zero	2	16	-	assert		1285
+trace	C	withdraw-zero	2	17	-	assert		1286
+trace	C	withdraw-zero	3	1	40971349000	dbs-uname	1	150
+trace	C	withdraw-zero	3	2	40971350000	maybe-create	self->input_surface=(nil) wayland_ready=0 osk_dbus=0x72d17839fb70 has_name=1	151
+trace	C	withdraw-zero	3	3	40971354000	maybe-create	self->input_surface=(nil) wayland_ready=1 osk_dbus=0x72d17839fb70 has_name=1	226
+trace	C	withdraw-zero	3	4	40971354000	create-announce		227
+trace	C	withdraw-zero	3	5	40972189000	create-trace	self=0x72d178188110 input_surface=0x72d178386810 generation=1	244
+trace	C	withdraw-zero	3	6	40977534352	closed-wire		1129
+trace	C	withdraw-zero	3	7	40977534000	closed-layer	self=0x72d178386810 namespace=osk	1130
+trace	C	withdraw-zero	3	8	40977534000	destroy-layer	osk	1131
+trace	C	withdraw-zero	3	9	40977538000	destroy-widget	0x72d178386810	1137
+trace	C	withdraw-zero	3	10	40977579000	weak-gone	weak_object=0x72d178386810 self->input_surface=0x72d178386810 same=1	1138
+trace	C	withdraw-zero	3	11	40977579000	maybe-create	self->input_surface=0x72d178386810 wayland_ready=1 osk_dbus=0x72d17839fb70 has_name=1	1139
+trace	C	withdraw-zero	3	12	40977580000	destroy-widget	0x72d178386810	1140
+trace	C	withdraw-zero	3	13	40977580000	finalize-widget	0x72d178386810	1141
+trace	C	withdraw-zero	3	14	40985574000	signal		1167
+trace	C	withdraw-zero	3	15	40985575000	dispose	self=0x72d178188110 input_surface=0x72d178386810 is_input_surface=0	1169
+trace	C	withdraw-zero	3	16	-	assert		1171
+trace	C	withdraw-zero	3	17	-	assert		1172

@@ -1,0 +1,14 @@
+== sha256sum --strict -c inputs.sha256 (cwd build dir)
+root/usr/bin/phoc: OK
+A/src/contrib/layersurface.c: OK
+build-A/src/phosh-osk-stevia: OK
+C/src/contrib/layersurface.c: OK
+build-C/src/phosh-osk-stevia: OK
+== tool versions
+Python 3.14.4
+qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+== binary architecture
+build-A/src/phosh-osk-stevia: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=d1856c9229a74903545bc768fd793c1f3fe52ce8, for GNU/Linux 3.7.0, with debug_info, not stripped
+build-C/src/phosh-osk-stevia: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=1346d37188bde1cf48a6df350cdd2def7aef26c2, for GNU/Linux 3.7.0, with debug_info, not stripped
+root/usr/bin/phoc:            ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=740e3a346f6a0fdc1b88c134d373bd20f03a9288, for GNU/Linux 3.7.0, stripped

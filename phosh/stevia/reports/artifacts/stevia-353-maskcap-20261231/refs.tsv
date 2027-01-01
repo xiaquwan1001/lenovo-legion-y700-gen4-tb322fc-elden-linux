@@ -1,0 +1,5 @@
+orientation	transform	stable_fp_sha256	fp_mean	sources
+normal	0	b6734f5a88d56dc06e25b1fda9ccbc8690b9d608d651ef03de115b5ed58b3623	63.270	C-on1:1-normal,C-on1:5-normal,C-on2:1-normal,C-on2:5-normal
+90	1	38015fe989a6135c517a9731c516c0c978bfb3fb444522c6931384ade58e1589	84.019	C-on1:0-90,C-on2:0-90
+180	2	1e9d3cf529b6527f2885a43555901d1a76475d878bce49658d5b90da5cfba058	63.363	C-on1:2-180,C-on1:4-180,C-on2:2-180,C-on2:4-180
+270	3	18eb6acae7ef7d2a5d0c784e0d3ef6843bac24922ffef8ad4d258fa857a5e1e7	84.015	C-on1:3-270,C-on2:3-270

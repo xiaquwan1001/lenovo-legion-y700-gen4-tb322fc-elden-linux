@@ -19,6 +19,7 @@ tag=${base##*/}
 app=org.example.$(printf '%s' "$tag" | tr '.-' '__')
 foot1=$tag-foot1.service
 foot2=$tag-foot2.service
+capunit=$tag-cap.service
 lab=$rt/$tag
 dropdir=$rt/systemd/user/$unit.d
 drop=$dropdir/zz-$tag.conf
@@ -94,6 +95,7 @@ restore() {
     set +e
     bad=0
     echo "restore start rc=$ret"
+    if [ -e "$out/capstarted" ]; then sys stop "$capunit" >/dev/null 2>&1 || :; fi
     if [ -e "$out/foot1" ]; then sys stop "$foot1" >/dev/null 2>&1 || :; sleep 1; fi
     if [ -e "$out/foot2" ]; then sys stop "$foot2" >/dev/null 2>&1 || :; sleep 1; fi
     if [ -e "$out/override" ]; then
@@ -119,6 +121,13 @@ restore() {
                 [ -f "$f" ] && [ ! -L "$f" ] || continue
                 cp -P "$f" "$dest/" || bad=1
             done
+            if [ -d "$dir/capture" ]; then
+                mkdir -p "$dest/capture"
+                for f in "$dir/capture"/*; do
+                    [ -f "$f" ] && [ ! -L "$f" ] || continue
+                    cp -P "$f" "$dest/capture/" || bad=1
+                done
+            fi
         done
         if [ -f "$lab/foot.log" ]; then cp -P "$lab/foot.log" "$out/" || bad=1; fi
         u rm -rf -- "$lab" || bad=1
@@ -174,6 +183,11 @@ done
 sha256sum --strict -c files.sha256 >"$out/hashes"
 install -o "$uid" -m600 gschemas.compiled "$lab/gschemas.compiled"
 [ "$(sha "$lab/gschemas.compiled")" = "$(sha gschemas.compiled)" ] || fail schema
+if [ "$mode" = capture ]; then
+    sha256sum --strict -c tools.sha256 >"$out/tools-hash" || fail tools-sha
+    install -o "$uid" -m700 jitter-capture "$lab/jitter-capture"
+    [ "$(sha "$lab/jitter-capture")" = "$(awk '$2=="jitter-capture"{print $1}' tools.sha256)" ] || fail jitter-sha
+fi
 migration=$(u env GSETTINGS_SCHEMA_DIR="$lab" gsettings get mobi.phosh.osk schema-migration)
 echo "$migration" >"$out/migration"
 [ "${migration#uint32 }" -gt 0 ] || fail migration
@@ -312,6 +326,49 @@ rotate() {
     for t in $4; do step "$i-$t" "$t" true "$5"; i=$((i+1)); done
     endrun
 }
+start_capture() {
+    capdir=$log/capture
+    u mkdir -m700 "$capdir" || fail capture-mkdir
+    if sys is-active -q "$capunit" 2>/dev/null; then fail capture-collision; fi
+    u systemd-run --user -q --collect --unit="$capunit" -p RuntimeMaxSec=90 \
+        -p "StandardOutput=append:$capdir/capture.log" \
+        -p "StandardError=append:$capdir/capture.log" \
+        -- "$lab/jitter-capture" --out-dir "$capdir" --duration 34 --max-frames 0 \
+           --sha fingerprint --dump none || fail capture-start
+    touch "$out/capstarted"
+    i=0
+    while [ ! -s "$capdir/capture-meta.tsv" ]; do
+        i=$((i+1)); [ "$i" -le 50 ] || fail capture-meta; sleep 0.1
+    done
+    sys is-active -q "$capunit" || fail capture-unit
+    echo "$(utc) CAPTURE START $name" >"$dest/capture-window"
+}
+check_capture() {
+    i=0
+    while sys is-active -q "$capunit" 2>/dev/null; do
+        i=$((i+1)); [ "$i" -le 100 ] || fail capture-timeout; sleep 0.5
+    done
+    sys is-active -q "$capunit" 2>/dev/null && fail capture-still-running
+    capdir=$log/capture
+    [ -s "$capdir/frames.tsv" ] || fail capture-noframes
+    [ "$(wc -l < "$capdir/frames.tsv")" -gt 1 ] || fail capture-noframes
+    if grep -q '^FAILED' "$capdir/frames.tsv"; then fail capture-failed; fi
+    grep -Fxq frame_clock=CLOCK_MONOTONIC "$capdir/capture-meta.tsv" || fail capture-meta
+    grep -Fq 'failures=0' "$capdir/capture-meta.tsv" || fail capture-meta-failures
+    grep -Eq '^n_frames=[1-9][0-9]*$' "$capdir/capture-meta.tsv" || fail capture-nframes
+    echo "$(utc) CAPTURE END $name frames=$(($(wc -l < "$capdir/frames.tsv")-1))" >>"$dest/capture-window"
+}
+rotate_cap() {
+    launch "$1" 0 "$1-$3"
+    if [ "$2" = 1 ]; then
+        start_capture
+        sleep 1
+    fi
+    i=0
+    for t in $4; do step "$i-$t" "$t" true "$5"; i=$((i+1)); done
+    endrun
+    if [ "$2" = 1 ]; then check_capture; fi
+}
 keys8() {
     grep -Eq '^595x24[0-9]$' "$dest/size" || fail key-geometry
     before=$(grep -Ec 'zwp_text_input_v3#[0-9]+\.commit_string\("e"\)' "$lab/foot.log" || :)
@@ -348,6 +405,22 @@ case $mode in
         for a in A C; do rotate "$a" 1 forward "$forward" 3.5; done
         for a in C A; do rotate "$a" 1 reverse "$reverse" 3.5; done
         for a in A C; do rotate "$a" 1 fast "$reverse" 1.5; done
+        exit 0;;
+    capture)
+        capseq='90 normal 180 270 180 normal'
+        while read -r arm cap name; do
+            [ -n "$arm" ] || continue
+            rotate_cap "$arm" "$cap" "$name" "$capseq" 4.2
+        done <<'EOF'
+A 0 off1
+C 0 off1
+A 1 on1
+C 1 on1
+C 0 off2
+A 0 off2
+C 1 on2
+A 1 on2
+EOF
         exit 0;;
     life) :;;
     *) fail mode;;

@@ -1,0 +1,284 @@
+===== official A normal-exit sample=1
+(phosh-osk-stevia:1048877): pos-app-DEBUG: 11:19:43.557: Has DBus name: 1
+(phosh-osk-stevia:1048877): pos-app-DEBUG: 11:19:43.558: Creating new input surface
+[11:19:45.554292] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:45.561463] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:45.561973] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:45.562123] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+pos-app-INFO: 11:19:50.728: Caught signal, shutting down...
+===== official A busname sample=1
+(phosh-osk-stevia:1056741): pos-app-DEBUG: 11:19:52.585: Has DBus name: 1
+(phosh-osk-stevia:1056741): pos-app-DEBUG: 11:19:52.587: Creating new input surface
+[11:19:54.592420] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:54.597184] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:54.597472] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:54.597532] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+(phosh-osk-stevia:1056741): pos-app-DEBUG: 11:19:58.813: Has DBus name: 0
+pos-app-INFO: 11:20:00.820: Caught signal, shutting down...
+===== official A withdraw sample=1
+(phosh-osk-stevia:1064533): pos-app-DEBUG: 11:20:03.725: Has DBus name: 1
+(phosh-osk-stevia:1064533): pos-app-DEBUG: 11:20:03.726: Creating new input surface
+[11:20:05.937787] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:05.943297] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:10.101054] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1064533): phosh-layer-surface-DEBUG: 11:20:10.101: Destroying layer surface 'osk'
+(phosh-osk-stevia:1064533): pos-app-DEBUG: 11:20:10.147: Input surface gone, recreating
+pos-app-INFO: 11:20:20.143: Caught signal, shutting down...
+pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== official A withdraw-zero sample=1
+(phosh-osk-stevia:1074677): pos-app-DEBUG: 11:20:23.885: Has DBus name: 1
+(phosh-osk-stevia:1074677): pos-app-DEBUG: 11:20:23.889: Creating new input surface
+[11:20:29.390394] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:29.401177] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:33.886172] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1074677): phosh-layer-surface-DEBUG: 11:20:33.886: Destroying layer surface 'osk'
+(phosh-osk-stevia:1074677): pos-app-DEBUG: 11:20:33.972: Input surface gone, recreating
+pos-app-INFO: 11:20:41.889: Caught signal, shutting down...
+pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== official A withdraw-name sample=1
+(phosh-osk-stevia:1082050): pos-app-DEBUG: 11:20:44.854: Has DBus name: 1
+(phosh-osk-stevia:1082050): pos-app-DEBUG: 11:20:44.856: Creating new input surface
+[11:20:47.104975] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:47.110978] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:51.401498] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1082050): phosh-layer-surface-DEBUG: 11:20:51.401: Destroying layer surface 'osk'
+(phosh-osk-stevia:1082050): pos-app-DEBUG: 11:20:51.462: Input surface gone, recreating
+(phosh-osk-stevia:1082050): pos-app-DEBUG: 11:20:55.468: Has DBus name: 0
+pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../A/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== official C normal-exit sample=1
+(phosh-osk-stevia:1048879): pos-app-DEBUG: 11:19:43.555: Has DBus name: 1
+(phosh-osk-stevia:1048879): pos-app-DEBUG: 11:19:43.559: Creating new input surface
+[11:19:45.593028] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:45.597723] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:45.598004] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:45.598062] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+pos-app-INFO: 11:19:50.746: Caught signal, shutting down...
+===== official C busname sample=1
+(phosh-osk-stevia:1056743): pos-app-DEBUG: 11:19:52.670: Has DBus name: 1
+(phosh-osk-stevia:1056743): pos-app-DEBUG: 11:19:52.674: Creating new input surface
+[11:19:54.672731] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:54.677504] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:54.677788] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:54.677847] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+(phosh-osk-stevia:1056743): pos-app-DEBUG: 11:19:58.928: Has DBus name: 0
+pos-app-INFO: 11:20:00.975: Caught signal, shutting down...
+===== official C withdraw sample=1
+(phosh-osk-stevia:1064503): pos-app-DEBUG: 11:20:03.700: Has DBus name: 1
+(phosh-osk-stevia:1064503): pos-app-DEBUG: 11:20:03.707: Creating new input surface
+[11:20:05.806663] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:05.811827] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:10.026277] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1064503): phosh-layer-surface-DEBUG: 11:20:10.026: Destroying layer surface 'osk'
+(phosh-osk-stevia:1064503): pos-app-DEBUG: 11:20:10.071: Input surface gone, recreating
+pos-app-INFO: 11:20:20.054: Caught signal, shutting down...
+pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== official C withdraw-zero sample=1
+(phosh-osk-stevia:1074679): pos-app-DEBUG: 11:20:23.980: Has DBus name: 1
+(phosh-osk-stevia:1074679): pos-app-DEBUG: 11:20:23.992: Creating new input surface
+[11:20:29.478679] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:29.487427] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:33.879022] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1074679): phosh-layer-surface-DEBUG: 11:20:33.879: Destroying layer surface 'osk'
+(phosh-osk-stevia:1074679): pos-app-DEBUG: 11:20:33.957: Input surface gone, recreating
+pos-app-INFO: 11:20:41.825: Caught signal, shutting down...
+pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== official C withdraw-name sample=1
+(phosh-osk-stevia:1082056): pos-app-DEBUG: 11:20:44.925: Has DBus name: 1
+(phosh-osk-stevia:1082056): pos-app-DEBUG: 11:20:44.926: Creating new input surface
+[11:20:47.192307] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:47.197861] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:51.422343] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1082056): phosh-layer-surface-DEBUG: 11:20:51.422: Destroying layer surface 'osk'
+(phosh-osk-stevia:1082056): pos-app-DEBUG: 11:20:51.475: Input surface gone, recreating
+(phosh-osk-stevia:1082056): pos-app-DEBUG: 11:20:55.493: Has DBus name: 0
+pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../C/src/pos-app.c:240:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== trace A normal-exit sample=1
+(phosh-osk-stevia:1048875): pos-app-DEBUG: 11:19:43.497: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1048875): pos-app-DEBUG: 11:19:43.497: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x76eca99105c0 has_name=1
+(phosh-osk-stevia:1048875): pos-app-DEBUG: 11:19:43.501: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x76eca99105c0 has_name=1
+(phosh-osk-stevia:1048875): pos-app-DEBUG: 11:19:43.501: Creating new input surface
+(phosh-osk-stevia:1048875): pos-app-DEBUG: 11:19:44.388: create_input_surface: self=0x76eca96f8da0 input_surface=0x76eca97e0d10 generation=1
+[11:19:45.538130] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:45.545628] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:45.546111] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:45.546254] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+pos-app-INFO: 11:19:50.699: Caught signal, shutting down...
+(phosh-osk-stevia:1048875): pos-app-DEBUG: 11:19:50.700: dispose_input_surface: self=0x76eca96f8da0 input_surface=0x76eca97e0d10 is_input_surface=1
+(phosh-osk-stevia:1048875): pos-input-surface-DEBUG: 11:19:50.705: Destroying PosInputSurface 0x76eca97e0d10
+(phosh-osk-stevia:1048875): pos-input-surface-DEBUG: 11:19:50.745: Destroying PosInputSurface 0x76eca97e0d10
+(phosh-osk-stevia:1048875): pos-input-surface-DEBUG: 11:19:50.745: Finalizing PosInputSurface 0x76eca97e0d10
+===== trace A busname sample=1
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:52.658: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:52.658: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7499ea910970 has_name=1
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:52.662: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7499ea910970 has_name=1
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:52.662: Creating new input surface
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:53.479: create_input_surface: self=0x7499ea6f9150 input_surface=0x7499ea8f7610 generation=1
+[11:19:54.664540] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:54.669348] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:54.669651] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:54.669713] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:58.871: Has DBus name: 0 (self->input_surface=0x7499ea8f7610)
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:58.871: dispose_input_surface: self=0x7499ea6f9150 input_surface=0x7499ea8f7610 is_input_surface=1
+(phosh-osk-stevia:1056745): pos-input-surface-DEBUG: 11:19:58.875: Destroying PosInputSurface 0x7499ea8f7610
+(phosh-osk-stevia:1056745): pos-input-surface-DEBUG: 11:19:58.920: Destroying PosInputSurface 0x7499ea8f7610
+(phosh-osk-stevia:1056745): pos-input-surface-DEBUG: 11:19:58.920: Finalizing PosInputSurface 0x7499ea8f7610
+(phosh-osk-stevia:1056745): pos-app-DEBUG: 11:19:58.931: Cleared self->input_surface after DBus name loss
+pos-app-INFO: 11:20:00.877: Caught signal, shutting down...
+===== trace A withdraw sample=1
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:03.738: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:03.739: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7cea444808f0 has_name=1
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:03.743: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7cea444808f0 has_name=1
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:03.743: Creating new input surface
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:04.685: create_input_surface: self=0x7cea44269090 input_surface=0x7cea444676f0 generation=1
+[11:20:05.875631] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:05.880775] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:10.077605] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1064505): phosh-layer-surface-DEBUG: 11:20:10.077: layer_surface_closed: self=0x7cea444676f0 namespace=osk
+(phosh-osk-stevia:1064505): phosh-layer-surface-DEBUG: 11:20:10.077: Destroying layer surface 'osk'
+(phosh-osk-stevia:1064505): pos-input-surface-DEBUG: 11:20:10.082: Destroying PosInputSurface 0x7cea444676f0
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:10.126: Input surface gone, recreating: weak_object=0x7cea444676f0 self->input_surface=0x7cea444676f0 same=1
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:10.126: maybe_create_input_surface: self->input_surface=0x7cea444676f0 wayland_ready=1 osk_dbus=0x7cea444808f0 has_name=1
+(phosh-osk-stevia:1064505): pos-input-surface-DEBUG: 11:20:10.126: Destroying PosInputSurface 0x7cea444676f0
+(phosh-osk-stevia:1064505): pos-input-surface-DEBUG: 11:20:10.126: Finalizing PosInputSurface 0x7cea444676f0
+pos-app-INFO: 11:20:20.120: Caught signal, shutting down...
+(phosh-osk-stevia:1064505): pos-app-DEBUG: 11:20:20.124: dispose_input_surface: self=0x7cea44269090 input_surface=0x7cea444676f0 is_input_surface=0
+pos-app:ERROR:../A/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../A/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== trace A withdraw-zero sample=1
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:23.845: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:23.846: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x71786af10aa0 has_name=1
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:23.855: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x71786af10aa0 has_name=1
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:23.855: Creating new input surface
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:25.630: create_input_surface: self=0x71786acf9a30 input_surface=0x71786aef7c60 generation=1
+[11:20:29.506870] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:29.517061] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:34.080616] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1074673): phosh-layer-surface-DEBUG: 11:20:34.080: layer_surface_closed: self=0x71786aef7c60 namespace=osk
+(phosh-osk-stevia:1074673): phosh-layer-surface-DEBUG: 11:20:34.080: Destroying layer surface 'osk'
+(phosh-osk-stevia:1074673): pos-input-surface-DEBUG: 11:20:34.089: Destroying PosInputSurface 0x71786aef7c60
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:34.159: Input surface gone, recreating: weak_object=0x71786aef7c60 self->input_surface=0x71786aef7c60 same=1
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:34.159: maybe_create_input_surface: self->input_surface=0x71786aef7c60 wayland_ready=1 osk_dbus=0x71786af10aa0 has_name=1
+(phosh-osk-stevia:1074673): pos-input-surface-DEBUG: 11:20:34.161: Destroying PosInputSurface 0x71786aef7c60
+(phosh-osk-stevia:1074673): pos-input-surface-DEBUG: 11:20:34.161: Finalizing PosInputSurface 0x71786aef7c60
+pos-app-INFO: 11:20:42.030: Caught signal, shutting down...
+(phosh-osk-stevia:1074673): pos-app-DEBUG: 11:20:42.032: dispose_input_surface: self=0x71786acf9a30 input_surface=0x71786aef7c60 is_input_surface=0
+pos-app:ERROR:../A/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../A/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== trace A withdraw-name sample=1
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:44.840: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:44.840: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x78a3116e35c0 has_name=1
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:44.846: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x78a3116e35c0 has_name=1
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:44.846: Creating new input surface
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:45.844: create_input_surface: self=0x78a3114cc030 input_surface=0x78a3116ca780 generation=1
+[11:20:47.197669] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:47.206840] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:51.410875] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1082052): phosh-layer-surface-DEBUG: 11:20:51.410: layer_surface_closed: self=0x78a3116ca780 namespace=osk
+(phosh-osk-stevia:1082052): phosh-layer-surface-DEBUG: 11:20:51.411: Destroying layer surface 'osk'
+(phosh-osk-stevia:1082052): pos-input-surface-DEBUG: 11:20:51.416: Destroying PosInputSurface 0x78a3116ca780
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:51.459: Input surface gone, recreating: weak_object=0x78a3116ca780 self->input_surface=0x78a3116ca780 same=1
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:51.459: maybe_create_input_surface: self->input_surface=0x78a3116ca780 wayland_ready=1 osk_dbus=0x78a3116e35c0 has_name=1
+(phosh-osk-stevia:1082052): pos-input-surface-DEBUG: 11:20:51.460: Destroying PosInputSurface 0x78a3116ca780
+(phosh-osk-stevia:1082052): pos-input-surface-DEBUG: 11:20:51.460: Finalizing PosInputSurface 0x78a3116ca780
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:55.501: Has DBus name: 0 (self->input_surface=0x78a3116ca780)
+(phosh-osk-stevia:1082052): pos-app-DEBUG: 11:20:55.501: dispose_input_surface: self=0x78a3114cc030 input_surface=0x78a3116ca780 is_input_surface=0
+pos-app:ERROR:../A/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../A/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== trace C normal-exit sample=1
+(phosh-osk-stevia:1048870): pos-app-DEBUG: 11:19:43.511: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1048870): pos-app-DEBUG: 11:19:43.511: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x781cf073e530 has_name=1
+(phosh-osk-stevia:1048870): pos-app-DEBUG: 11:19:43.515: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x781cf073e530 has_name=1
+(phosh-osk-stevia:1048870): pos-app-DEBUG: 11:19:43.515: Creating new input surface
+(phosh-osk-stevia:1048870): pos-app-DEBUG: 11:19:44.378: create_input_surface: self=0x781cf0527270 input_surface=0x781cf0725330 generation=1
+[11:19:45.570522] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:45.577785] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:45.578243] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:45.578372] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+pos-app-INFO: 11:19:50.740: Caught signal, shutting down...
+(phosh-osk-stevia:1048870): pos-app-DEBUG: 11:19:50.741: dispose_input_surface: self=0x781cf0527270 input_surface=0x781cf0725330 is_input_surface=1
+(phosh-osk-stevia:1048870): pos-input-surface-DEBUG: 11:19:50.745: Destroying PosInputSurface 0x781cf0725330
+(phosh-osk-stevia:1048870): pos-input-surface-DEBUG: 11:19:50.787: Destroying PosInputSurface 0x781cf0725330
+(phosh-osk-stevia:1048870): pos-input-surface-DEBUG: 11:19:50.787: Finalizing PosInputSurface 0x781cf0725330
+===== trace C busname sample=1
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:52.586: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:52.587: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x787148e0fad0 has_name=1
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:52.591: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x787148e0fad0 has_name=1
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:52.591: Creating new input surface
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:53.411: create_input_surface: self=0x787148bf8370 input_surface=0x787148df68d0 generation=1
+[11:19:54.593415] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#44)
+[11:19:54.598172] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#45)
+[11:19:54.598461] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#46)
+[11:19:54.598519] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#47)
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:58.812: Has DBus name: 0 (self->input_surface=0x787148df68d0)
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:58.812: dispose_input_surface: self=0x787148bf8370 input_surface=0x787148df68d0 is_input_surface=1
+(phosh-osk-stevia:1056739): pos-input-surface-DEBUG: 11:19:58.816: Destroying PosInputSurface 0x787148df68d0
+(phosh-osk-stevia:1056739): pos-input-surface-DEBUG: 11:19:58.860: Destroying PosInputSurface 0x787148df68d0
+(phosh-osk-stevia:1056739): pos-input-surface-DEBUG: 11:19:58.860: Finalizing PosInputSurface 0x787148df68d0
+(phosh-osk-stevia:1056739): pos-app-DEBUG: 11:19:58.867: Cleared self->input_surface after DBus name loss
+pos-app-INFO: 11:20:00.819: Caught signal, shutting down...
+===== trace C withdraw sample=1
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:03.730: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:03.730: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x74bdb061f8c0 has_name=1
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:03.731: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x74bdb061f8c0 has_name=1
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:03.731: Creating new input surface
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:04.655: create_input_surface: self=0x74bdb0408070 input_surface=0x74bdb06066c0 generation=1
+[11:20:05.863919] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:05.869150] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:10.038018] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1064523): phosh-layer-surface-DEBUG: 11:20:10.038: layer_surface_closed: self=0x74bdb06066c0 namespace=osk
+(phosh-osk-stevia:1064523): phosh-layer-surface-DEBUG: 11:20:10.038: Destroying layer surface 'osk'
+(phosh-osk-stevia:1064523): pos-input-surface-DEBUG: 11:20:10.041: Destroying PosInputSurface 0x74bdb06066c0
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:10.082: Input surface gone, recreating: weak_object=0x74bdb06066c0 self->input_surface=0x74bdb06066c0 same=1
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:10.082: maybe_create_input_surface: self->input_surface=0x74bdb06066c0 wayland_ready=1 osk_dbus=0x74bdb061f8c0 has_name=1
+(phosh-osk-stevia:1064523): pos-input-surface-DEBUG: 11:20:10.083: Destroying PosInputSurface 0x74bdb06066c0
+(phosh-osk-stevia:1064523): pos-input-surface-DEBUG: 11:20:10.083: Finalizing PosInputSurface 0x74bdb06066c0
+pos-app-INFO: 11:20:20.074: Caught signal, shutting down...
+(phosh-osk-stevia:1064523): pos-app-DEBUG: 11:20:20.078: dispose_input_surface: self=0x74bdb0408070 input_surface=0x74bdb06066c0 is_input_surface=0
+pos-app:ERROR:../C/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../C/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== trace C withdraw-zero sample=1
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:23.872: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:23.873: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x7251b097fee0 has_name=1
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:23.885: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x7251b097fee0 has_name=1
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:23.885: Creating new input surface
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:25.714: create_input_surface: self=0x7251b0768b10 input_surface=0x7251b09670a0 generation=1
+[11:20:29.479930] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:29.489522] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:34.071473] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1074674): phosh-layer-surface-DEBUG: 11:20:34.071: layer_surface_closed: self=0x7251b09670a0 namespace=osk
+(phosh-osk-stevia:1074674): phosh-layer-surface-DEBUG: 11:20:34.071: Destroying layer surface 'osk'
+(phosh-osk-stevia:1074674): pos-input-surface-DEBUG: 11:20:34.075: Destroying PosInputSurface 0x7251b09670a0
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:34.112: Input surface gone, recreating: weak_object=0x7251b09670a0 self->input_surface=0x7251b09670a0 same=1
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:34.112: maybe_create_input_surface: self->input_surface=0x7251b09670a0 wayland_ready=1 osk_dbus=0x7251b097fee0 has_name=1
+(phosh-osk-stevia:1074674): pos-input-surface-DEBUG: 11:20:34.114: Destroying PosInputSurface 0x7251b09670a0
+(phosh-osk-stevia:1074674): pos-input-surface-DEBUG: 11:20:34.114: Finalizing PosInputSurface 0x7251b09670a0
+pos-app-INFO: 11:20:42.010: Caught signal, shutting down...
+(phosh-osk-stevia:1074674): pos-app-DEBUG: 11:20:42.012: dispose_input_surface: self=0x7251b0768b10 input_surface=0x7251b09670a0 is_input_surface=0
+pos-app:ERROR:../C/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../C/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+===== trace C withdraw-name sample=1
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:44.916: Has DBus name: 1 (self->input_surface=(nil))
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:44.917: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=0 osk_dbus=0x76eb1c33e870 has_name=1
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:44.921: maybe_create_input_surface: self->input_surface=(nil) wayland_ready=1 osk_dbus=0x76eb1c33e870 has_name=1
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:44.921: Creating new input surface
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:45.831: create_input_surface: self=0x76eb1c127010 input_surface=0x76eb1c325670 generation=1
+[11:20:47.292745] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#48)
+[11:20:47.301019] {Default Queue}  -> wl_compositor#6.create_surface(new id wl_surface#49)
+[11:20:51.520118] {Default Queue} zwlr_layer_surface_v1#52.closed()
+(phosh-osk-stevia:1082054): phosh-layer-surface-DEBUG: 11:20:51.520: layer_surface_closed: self=0x76eb1c325670 namespace=osk
+(phosh-osk-stevia:1082054): phosh-layer-surface-DEBUG: 11:20:51.520: Destroying layer surface 'osk'
+(phosh-osk-stevia:1082054): pos-input-surface-DEBUG: 11:20:51.523: Destroying PosInputSurface 0x76eb1c325670
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:51.575: Input surface gone, recreating: weak_object=0x76eb1c325670 self->input_surface=0x76eb1c325670 same=1
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:51.575: maybe_create_input_surface: self->input_surface=0x76eb1c325670 wayland_ready=1 osk_dbus=0x76eb1c33e870 has_name=1
+(phosh-osk-stevia:1082054): pos-input-surface-DEBUG: 11:20:51.576: Destroying PosInputSurface 0x76eb1c325670
+(phosh-osk-stevia:1082054): pos-input-surface-DEBUG: 11:20:51.576: Finalizing PosInputSurface 0x76eb1c325670
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:55.608: Has DBus name: 0 (self->input_surface=0x76eb1c325670)
+(phosh-osk-stevia:1082054): pos-app-DEBUG: 11:20:55.608: dispose_input_surface: self=0x76eb1c127010 input_surface=0x76eb1c325670 is_input_surface=0
+pos-app:ERROR:../C/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))
+Bail out! pos-app:ERROR:../C/src/pos-app.c:244:dispose_input_surface: assertion failed: (POS_IS_INPUT_SURFACE (self->input_surface))

@@ -1,0 +1,13 @@
+run	rc	configs	maps	commits	invalid	protocol	timeouts	assertions	fallback	attach	full	typed
+A-occ-stable-cover-early	0	4	1	28	0	0	1	0	1	1	1	0
+A-occ-stable-cover-late	0	4	1	28	0	0	1	0	1	1	1	0
+A-occ-stable-vis	0	4	1	28	0	0	1	0	1	1	1	0
+A-occ-start-cover-early	0	2	1	12	0	0	0	0	1	8	0	0
+A-occ-start-cover-late	0	2	1	7	0	0	1	1	1	3	0	0
+A-occ-start-vis	0	2	1	25	0	0	0	0	1	22	1	0
+C-occ-stable-cover-early	0	4	1	26	0	0	0	0	1	2	2	0
+C-occ-stable-cover-late	0	4	1	28	0	0	1	1	1	2	2	0
+C-occ-stable-vis	0	4	1	27	0	0	0	0	1	2	2	0
+C-occ-start-cover-early	0	2	1	11	0	0	0	0	1	7	1	0
+C-occ-start-cover-late	0	2	1	7	0	0	1	1	1	3	1	0
+C-occ-start-vis	0	2	1	26	0	0	0	0	1	23	2	0

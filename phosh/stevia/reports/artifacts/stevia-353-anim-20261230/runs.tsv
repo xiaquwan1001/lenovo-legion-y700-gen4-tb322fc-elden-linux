@@ -1,0 +1,31 @@
+run	arm	case	sample	rc	timeouts	assertions	protocol	input_strings	input_ok	actual_group	trigger_osk_off	first_cfg_osk_off	first_attach_osk_off	rot_cfg_osk_off	rot_serial	remap_stable_gap_ms	assertion_text
+A-anim-cfg2-1	A	anim-cfg2	1	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	64311	62472	62964	64791	21	7.297	self->pending_layer_configures > 0
+A-anim-cfg2-2	A	anim-cfg2	2	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	64311	62472	62964	64791	21	8.616	self->pending_layer_configures > 0
+A-anim-cfg2-3	A	anim-cfg2	3	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	68311	66597	67089	68916	21	29.27	self->pending_layer_configures > 0
+A-anim-post-1	A	anim-post	1	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	63837	62472	62964	64037	21	7.64	self->pending_layer_configures > 0
+A-anim-post-2	A	anim-post	2	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	65212	63847	64339	65412	21	6.392	self->pending_layer_configures > 0
+A-anim-post-3	A	anim-post	3	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	66587	65222	65714	66787	21	7.157	self->pending_layer_configures > 0
+A-anim-pre-1	A	anim-pre	1	0	1	1	0	' '	1	remap-trigger-before-attach-rotcfg-after	63664	63847	64339	65215	21	7.251	self->pending_layer_configures > 0
+A-anim-pre-2	A	anim-pre	2	0	1	1	0	' '	1	remap-trigger-before-attach-rotcfg-after	63664	63847	64339	65215	21	7.23	self->pending_layer_configures > 0
+A-anim-pre-3	A	anim-pre	3	0	1	1	0	' '	1	remap-trigger-before-attach-rotcfg-after	62289	62472	62964	63840	21	7.471	self->pending_layer_configures > 0
+A-anim-remap-1	A	anim-remap	1	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	65966	63847	64339	66166	21	1212.465	self->pending_layer_configures > 0
+A-anim-remap-2	A	anim-remap	2	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	65966	63847	64339	66166	21	1225.78	self->pending_layer_configures > 0
+A-anim-remap-3	A	anim-remap	3	0	1	1	0	' '	1	remap-rotcfg-after-first-attach	64591	62472	62964	64791	21	1220.085	self->pending_layer_configures > 0
+A-anim-vis-1	A	anim-vis	1	0	1	1	0	' '	1	visible-control	59139	-	-	59461	18	-	self->pending_layer_configures > 0
+A-anim-vis-2	A	anim-vis	2	0	1	1	0	' '	1	visible-control	49514	-	-	49836	18	-	self->pending_layer_configures > 0
+A-anim-vis-3	A	anim-vis	3	0	1	1	0	' '	1	visible-control	57764	-	-	58086	18	-	self->pending_layer_configures > 0
+C-anim-cfg2-1	C	anim-cfg2	1	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	62996	61096	61588	63415	21	9.238	-
+C-anim-cfg2-2	C	anim-cfg2	2	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	62810	61096	61588	63415	21	28.223	-
+C-anim-cfg2-3	C	anim-cfg2	3	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	62810	61096	61588	63415	21	28.969	-
+C-anim-post-1	C	anim-post	1	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	63836	62471	62963	64036	21	6.798	-
+C-anim-post-2	C	anim-post	2	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	63836	62471	62963	64036	21	7.112	-
+C-anim-post-3	C	anim-post	3	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	65211	63846	64338	65411	21	7.123	-
+C-anim-pre-1	C	anim-pre	1	0	0	0	0	' '	1	remap-trigger-before-attach-rotcfg-after	62754	62471	62963	63839	21	6.251	-
+C-anim-pre-2	C	anim-pre	2	0	0	0	0	' '	1	remap-trigger-before-attach-rotcfg-after	62865	63846	64338	65214	21	1232.731	-
+C-anim-pre-3	C	anim-pre	3	0	0	0	0	' '	1	remap-trigger-before-attach-rotcfg-after	62288	62471	62963	63839	21	7.478	-
+C-anim-remap-1	C	anim-remap	1	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	65965	63846	64338	66165	21	1222.04	-
+C-anim-remap-2	C	anim-remap	2	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	65965	63846	64338	66165	21	1220.458	-
+C-anim-remap-3	C	anim-remap	3	0	0	0	0	' '	1	remap-rotcfg-after-first-attach	64590	62471	62963	64790	21	1220.651	-
+C-anim-vis-1	C	anim-vis	1	0	0	0	0	' '	1	visible-control	57763	-	-	58085	18	-	-
+C-anim-vis-2	C	anim-vis	2	0	0	0	0	' '	1	visible-control	59138	-	-	59460	18	-	-
+C-anim-vis-3	C	anim-vis	3	0	0	0	0	' '	1	visible-control	57763	-	-	58085	18	-	-

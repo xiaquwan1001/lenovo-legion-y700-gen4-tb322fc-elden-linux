@@ -4,6 +4,7 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
+#include <stdlib.h>
 #include "pointer.h"
 
 static struct zwlr_virtual_pointer_manager_v1 *manager;
@@ -24,8 +25,14 @@ static uint32_t now(void)
     return ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+    int nx = 149, ny = 778, nw = 595, nh = 950, clicks = 8;
+    if (argc == 6) {
+        nx = atoi(argv[1]); ny = atoi(argv[2]);
+        nw = atoi(argv[3]); nh = atoi(argv[4]); clicks = atoi(argv[5]);
+        if (nw <= 0 || nh <= 0 || clicks < 1) return 6;
+    } else if (argc != 1) return 6;
     /* Only the socket from the isolated fixture, never a default display. */
     struct wl_display *d = wl_display_connect("inner");
     const struct wl_registry_listener listener = { global, removed };
@@ -36,11 +43,11 @@ int main(void)
         zwlr_virtual_pointer_manager_v1_create_virtual_pointer(manager, NULL);
     if (wl_display_roundtrip(d) < 0) return 3;
     usleep(300000);
-    zwlr_virtual_pointer_v1_motion_absolute(p, now(), 149, 778, 595, 950);
+    zwlr_virtual_pointer_v1_motion_absolute(p, now(), nx, ny, nw, nh);
     zwlr_virtual_pointer_v1_frame(p);
     if (wl_display_roundtrip(d) < 0) return 4;
     usleep(400000);
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < clicks * 2; i++) {
         zwlr_virtual_pointer_v1_button(p, now(), BTN_LEFT, !(i % 2));
         zwlr_virtual_pointer_v1_frame(p);
         if (wl_display_roundtrip(d) < 0) return 5;

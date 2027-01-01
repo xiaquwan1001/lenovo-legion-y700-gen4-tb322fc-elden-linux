@@ -1,0 +1,18 @@
+# local fixture input hashes (paths relative to kernel/cache/build/stevia-353-20261229)
+9c260d4143aacf68bdd193c4fbdad7a3b2e2cd53e0e242a5427f6cfa63002412  build-A/src/phosh-osk-stevia
+cdacaa47782b1223e31b68b6adebc6a15711193e72a2ab0a0428e8a03badf86c  build-C/src/phosh-osk-stevia
+7941b544c6de061d0aa9d3a06728e62217d08c4812c9274c2984a19f88b297d9  A/src/contrib/layersurface.c
+e26f3273de7c69de79e4032815812b1c33c6564c5158124aa3a84e686ba21c92  C/src/contrib/layersurface.c
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  root/usr/bin/phoc
+f3f7eaca851478452216b18238b15aa615f536b71082b76011438a30c9b46c0a  root/usr/bin/wlr-randr
+e965d735148dbd85e193d3261a2391c99b6bc25e5c98fa7b986ac1e722ead96b  click
+0ba96d192ededa300a4a061e6c4a7e906cf31abf6a2b9e2dc529cfec6f639d83  rotate
+55173760c75be880d5c80e4e58bf1a179db47475e380437e3313e4c0e19c1dbd  phosh/stevia/patches/stevia-353-queue-draw-20261229/queue-draw.patch
+# source revisions
+main=cd4d168b00187bdbc9cb702b6e3ee04ff9c53765 mr_head=f91a0df0063883fe1d0ccd9f719870d5aec75895
+# control readback (all runs, fixed single headless output)
+     30   Scale: 3.199219
+# gstreamer/gtk versions from prior build.txt
+qemu-aarch64 version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+libgtk-3-0t64:arm64	3.24.52-3
+libwayland-client0:arm64	1.26.0-1

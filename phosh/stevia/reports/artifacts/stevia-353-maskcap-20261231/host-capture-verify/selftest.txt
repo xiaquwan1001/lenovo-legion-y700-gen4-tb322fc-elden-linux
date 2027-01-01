@@ -1,0 +1,36 @@
+jitter-capture --selftest (离线；不连合成器，桩只替换合成器的回答)
+  PASS  sha256: FIPS 向量 "abc" 匹配
+  PASS  sha256: 空串向量匹配
+  PASS  sha256: 1000×'a' 跨块向量匹配
+  PASS  sha256: 55 B 补位边界向量匹配
+  PASS  sha256: 56 B 补位边界向量匹配
+  PASS  sha256: 64 B 整块边界向量匹配
+  PASS  sha256: 119 B 多块边界向量匹配
+  PASS  sha256: 摘要长度 64 hex
+  PASS  fingerprint: 全黑帧 mean=0 blackfrac=1
+  PASS  fingerprint: 均匀灰 mean≈128
+  PASS  fingerprint: 单元 (0,0) 抽样命中 (w/2/64, h/2/48) 处白点
+  PASS  fingerprint: 指纹尺寸 64×48 = 3072 B
+  PASS  presentation_time: sec_hi/lo+ns → 秒
+  PASS  presentation_time: hi 非零（>2^32 s）正确拼接
+  PASS  should_stop: 时间到停
+  PASS  should_stop: 窗口未尽不停
+  PASS  should_stop: max_frames 到停
+  PASS  should_stop: duration=0 ⇒ 只看 max_frames
+  PASS  pam: 写 2×3 成功
+  PASS  pam: P7 头带几何
+  PASS  pam: BGR→RGB 字节序正确（R=0x30 G=0x20 B=0x10）
+  PASS  options: 默认请求 PAINT_CURSORS
+  PASS  options: --no-cursors 发空 option mask
+  PASS  negative: 合成器不支持 PAINT_CURSORS 必须 rc=5 并点名
+  PASS  usage: 缺 --out-dir 拒绝（rc=2）
+  PASS  usage: 默认 duration/depth/paint_cursors 合法
+  PASS  usage: 负 --duration 拒绝
+  PASS  usage: --depth>1 拒绝（协议每 session 至多一帧）
+  PASS  usage: 显式 --depth 1 接受
+  PASS  negative: failed 帧落 FAILED <seq> <reason> 行
+  PASS  negative: failed 帧使 failures 计数 +1（⇒ 退出码非零）
+  PASS  failed: 帧对象已销毁（不泄漏/不重用）
+selftest: PASS (32 passed, 0 failed)
+note: 合成器侧断言（真机帧率 / PAINT_CURSORS 真生效 / 流式时序）不在本自检覆盖
+      范围 ⇒ 未上机（需设备窗口，草案 §9 第 2 条）。
