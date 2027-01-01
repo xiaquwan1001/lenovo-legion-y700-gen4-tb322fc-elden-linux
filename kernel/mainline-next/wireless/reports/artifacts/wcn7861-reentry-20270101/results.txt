@@ -1,0 +1,80 @@
+#8 H04 sha256=279d52307c0e34086ddb8c2a2c0a2fc7977ad17978f61967a4af252fc463dbeb
+#24 H08 sha256=f3bfecb2a30e212716192463ce798e0d7d7025e2bebcd5b56291328cb4df101a
+H08 additions: inputs=7/6 distinct; WLAN/BT=9/7 shared ldo1; PDC=4 pins=10 rails=4
+slots 1..8 (upval,dwnval): s5f/rf s4d/bb s3g/rf s7i/rf
+VDDA_PCIE_0P9 rc=0 warn=0 calls=2 7:1338,8:1250
+VDDA_RFA_1P9 rc=0 warn=0 calls=2 5:1918,6:1818
+VDDD_WLMX_0P9 rc=0 warn=0 calls=2 3:918,4:878
+VDDD_WLCX_0P9 rc=0 warn=0 calls=2 1:882,2:818
+VDDA_RFA_1P3 rc=0 warn=0 calls=2 7:1318,8:1278
+VDDD_AON_0P9 rc=0 warn=0 calls=2 1:878,2:830
+VDDD_BTCX_0P9 rc=0 warn=0 calls=2 1:870,2:802
+VDDA_PCIE_1P2 rc=0 warn=0 calls=2 7:1314,8:1258
+VDDD_BTCMX_0P9 rc=0 warn=0 calls=2 1:870,2:814
+VDDA_RFA_0P9 rc=0 warn=0 calls=2 1:866,2:798
+full rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+reversed rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+omit-s5f rc=0 warn=0 calls=6 3:918,4:878,5:1918,6:1818,7:1338,8:1278
+omit-s4d rc=0 warn=0 calls=6 1:882,2:830,5:1918,6:1818,7:1338,8:1278
+omit-s3g rc=0 warn=0 calls=6 1:882,2:830,3:918,4:878,7:1338,8:1278
+omit-s7i rc=0 warn=0 calls=6 1:882,2:830,3:918,4:878,5:1918,6:1818
+omit-alias rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1318,8:1278
+unmapped-alias rc=0 warn=1 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1318,8:1278
+unmapped-alias-only rc=-61 warn=1 calls=0 -
+duplicate rc=0 warn=0 calls=2 1:882,2:830
+duplicate-reversed rc=0 warn=0 calls=2 1:882,2:830
+split-shared rc=0 warn=0 calls=2 1:882,2:830
+no-valid rc=0 warn=0 calls=0 -
+empty-name-late rc=-22 warn=0 calls=0 -
+invalid-sleep-late rc=-34 warn=0 calls=0 -
+validate_maps: H08=0 dangling-s7i=-EINVAL
+subsets=1023 rc=0 warn=0 calls=5824 eight=217 identical=16
+fail=1/same rc=-5 warn=0 calls=1 1:882
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=-,-,-,-,-,-,-,- -> 882,830,918,878,1918,1818,1338,1278
+fail=1/less rc=-5 warn=0 calls=1 1:882
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=-,-,-,-,-,-,-,- -> -,818,-,-,-,-,1318,-
+fail=2/same rc=-5 warn=0 calls=2 1:882,2:830
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=882,-,-,-,-,-,-,- -> 882,830,918,878,1918,1818,1338,1278
+fail=2/less rc=-5 warn=0 calls=2 1:882,2:830
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=882,-,-,-,-,-,-,- -> 882,818,-,-,-,-,1318,-
+fail=3/same rc=-5 warn=0 calls=3 1:882,2:830,3:918
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=882,830,-,-,-,-,-,- -> 882,830,918,878,1918,1818,1338,1278
+fail=3/less rc=-5 warn=0 calls=3 1:882,2:830,3:918
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=882,830,-,-,-,-,-,- -> 882,818,-,-,-,-,1318,-
+fail=4/same rc=-5 warn=0 calls=4 1:882,2:830,3:918,4:878
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=882,830,918,-,-,-,-,- -> 882,830,918,878,1918,1818,1338,1278
+fail=4/less rc=-5 warn=0 calls=4 1:882,2:830,3:918,4:878
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=882,830,918,-,-,-,-,- -> 882,818,918,-,-,-,1318,-
+fail=5/same rc=-5 warn=0 calls=5 1:882,2:830,3:918,4:878,5:1918
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=882,830,918,878,-,-,-,- -> 882,830,918,878,1918,1818,1338,1278
+fail=5/less rc=-5 warn=0 calls=5 1:882,2:830,3:918,4:878,5:1918
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=882,830,918,878,-,-,-,- -> 882,818,918,878,-,-,1318,-
+fail=6/same rc=-5 warn=0 calls=6 1:882,2:830,3:918,4:878,5:1918,6:1818
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=882,830,918,878,1918,-,-,- -> 882,830,918,878,1918,1818,1338,1278
+fail=6/less rc=-5 warn=0 calls=6 1:882,2:830,3:918,4:878,5:1918,6:1818
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=882,830,918,878,1918,-,-,- -> 882,818,918,878,1918,-,1318,-
+fail=7/same rc=-5 warn=0 calls=7 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=882,830,918,878,1918,1818,-,- -> 882,830,918,878,1918,1818,1338,1278
+fail=7/less rc=-5 warn=0 calls=7 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=882,830,918,878,1918,1818,-,- -> 882,818,918,878,1918,1818,1318,-
+fail=8/same rc=-5 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  retry rc=0 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  untouched=- model=882,830,918,878,1918,1818,1338,- -> 882,830,918,878,1918,1818,1338,1278
+fail=8/less rc=-5 warn=0 calls=8 1:882,2:830,3:918,4:878,5:1918,6:1818,7:1338,8:1278
+  retry rc=0 warn=0 calls=2 2:818,7:1318
+  untouched=1,3,4,5,6,8 model=882,830,918,878,1918,1818,1338,- -> 882,818,918,878,1918,1818,1318,-
+PASS: host requests and simulated ledger only; no AOSS readback
