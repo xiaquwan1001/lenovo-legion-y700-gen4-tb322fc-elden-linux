@@ -1,0 +1,121 @@
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b13.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b13_guest b13=keep'
+systemd[1]: systemd 263-1 running in system mode
+reboot: Power down
+B13 hvc
+B13 ram pid=1 boot=40502670-e3fc-4b7f-927b-46b375ae020d arm=keep root=3:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=40502670-e3fc-4b7f-927b-46b375ae020d
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen absent
+B13 switched pid=1 boot=40502670-e3fc-4b7f-927b-46b375ae020d arm=keep root=31:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=40502670-e3fc-4b7f-927b-46b375ae020d
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen absent
+B13 checked pid=1 boot=40502670-e3fc-4b7f-927b-46b375ae020d arm=keep root=31:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=40502670-e3fc-4b7f-927b-46b375ae020d
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen absent
+B13 handoff pid=1 boot=40502670-e3fc-4b7f-927b-46b375ae020d arm=keep root=31:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=40502670-e3fc-4b7f-927b-46b375ae020d
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen absent
+B13 audit pid=166 boot=40502670-e3fc-4b7f-927b-46b375ae020d arm=keep root=31:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=40502670-e3fc-4b7f-927b-46b375ae020d
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen 30:44 644
+seen=40502670-e3fc-4b7f-927b-46b375ae020d
+B13 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B13 private peer_pid=1 peer_uid=0
+B13 GetUnit b13-audit.service FragmentPath=/usr/lib/systemd/system/b13-audit.service LoadState=loaded
+B13 GetUnit b13.target FragmentPath=/usr/lib/systemd/system/b13.target LoadState=loaded
+B13 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service LoadState=loaded
+B13 GetUnit b13-observe.service FragmentPath=/run/systemd/system/b13-observe.service LoadState=loaded
+B13 complete public=absent
+B13 rc=0
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b13.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b13_guest b13=cover'
+systemd[1]: systemd 263-1 running in system mode
+reboot: Power down
+B13 hvc
+B13 ram pid=1 boot=202513b8-3773-47fa-a9e9-5475c48449d7 arm=cover root=3:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=202513b8-3773-47fa-a9e9-5475c48449d7
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen absent
+B13 switched pid=1 boot=202513b8-3773-47fa-a9e9-5475c48449d7 arm=cover root=31:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=202513b8-3773-47fa-a9e9-5475c48449d7
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen absent
+B13 checked pid=1 boot=202513b8-3773-47fa-a9e9-5475c48449d7 arm=cover root=31:1 run=30:1
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker 30:5 644
+marker=202513b8-3773-47fa-a9e9-5475c48449d7
+/run/systemd/system/b13-observe.service 30:6 644
+e68be801e67635d4dadbc9c9ed77569641a2fc68153c4231ee6825370bf0c87d  /run/systemd/system/b13-observe.service
+/run/b13-payload 30:7 755
+4cb2e45bf02a861dd2a5978b70d5116c4a0d86d9433ea150689ff672e21b5eb0  /run/b13-payload
+/run/systemd/system/b13.target.wants/b13-observe.service -> ../b13-observe.service
+/run/b13-seen absent
+B13 handoff pid=1 boot=202513b8-3773-47fa-a9e9-5475c48449d7 arm=cover root=31:1 run=32:1
+tmpfs /run tmpfs rw,relatime 0 0
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker absent
+/run/systemd/system/b13-observe.service absent
+/run/b13-payload absent
+/run/systemd/system/b13.target.wants/b13-observe.service absent
+/run/b13-seen absent
+B13 audit pid=152 boot=202513b8-3773-47fa-a9e9-5475c48449d7 arm=cover root=31:1 run=32:1
+tmpfs /run tmpfs rw,relatime 0 0
+tmpfs /run tmpfs rw,relatime 0 0
+/run/b13-marker absent
+/run/systemd/system/b13-observe.service absent
+/run/b13-payload absent
+/run/systemd/system/b13.target.wants/b13-observe.service absent
+/run/b13-seen absent
+B13 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B13 private peer_pid=1 peer_uid=0
+B13 GetUnit b13-audit.service FragmentPath=/usr/lib/systemd/system/b13-audit.service LoadState=loaded
+B13 GetUnit b13.target FragmentPath=/usr/lib/systemd/system/b13.target LoadState=loaded
+B13 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service LoadState=loaded
+B13 GetUnit b13-observe.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit b13-observe.service not loaded.
+B13 complete public=absent
+B13 rc=0

@@ -1,0 +1,14 @@
+df67ec67.jsonl sha256=fd7430f637a8c55603607eee099facd61d207e8b501c7ee9efb81257fdb554dd
+1505 [init] root fs type=tmpfs on_initramfs=1
+1514 [init] switching root to /dev/sda17 (/init)
+1515 [init] DBG newinit: /init size=35482 sha=09357417fbd3 shebang=#!/bin/sh
+1552 [init] root fs type=ext2/ext3 on_initramfs=0
+1611 [init] systemd mode: handing PID1 to /sbin/init
+1615 systemd 263-1 running in system mode
+bcf466a1.jsonl sha256=c140c5a77f4d690d9c34fb62e7fa1a0b03441ef35c311c55fa1525a3b3d2c8e1
+1507 [init] root fs type=tmpfs on_initramfs=1
+1516 [init] switching root to /dev/sda17 (/init)
+1517 [init] DBG newinit: /init size=35482 sha=09357417fbd3 shebang=#!/bin/sh
+1554 [init] root fs type=ext2/ext3 on_initramfs=0
+1614 [init] systemd mode: handing PID1 to /sbin/init
+1618 systemd 263-1 running in system mode

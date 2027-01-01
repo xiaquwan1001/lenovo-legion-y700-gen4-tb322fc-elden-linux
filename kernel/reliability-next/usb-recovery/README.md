@@ -19,6 +19,7 @@
 | [B7 独立文件](../../../forensic/reports/h2-c1-early-file-20270101.md) · [B8 采样复算](../../../forensic/reports/h2-c1-early-samples-20270101.md) · [B9 共块与恢复](../../../forensic/reports/h2-c1-early-ext4-20270101.md) | 2 轮正常卸载后读回真实激活记录，1 轮迟到只认领；未证实突断留存或真机复位来源 |
 | [B10 未卸载双视图](../../../forensic/reports/h2-c1-early-cut-20270101.md) | 36 个隔离客体。ordered 同步 2/2 原件已有事件，跳过同步 2/2 恢复后仍仅准备槽；另设数据日志对照 2/2 仅恢复后见事件。未证实介质断电留存 |
 | [B11 同轮 journal 尾与 udevd 激活](../../../forensic/reports/h2-c1-early-clock-20270101.md) | 无盘 QEMU 普通轮 3/3 激活晚于早读尾，0/3 晚于末读尾；迟到 1/1 仅回读，不补真机回退轮 |
+| [B12 宿主消费账](../../../forensic/reports/h2-c1-early-ledger-20270101.md) · [B13 双阶段切根](../../../forensic/reports/h2-c1-early-handoff-20270101.md) | 可信单机账 16 次读回后均拒绝重发；无盘 QEMU 直接移交 2/2 有回执，覆盖 `/run` 后 0/2。真机留存未证实 |
 | [K2 诊断增量](../../usb/reports/dwc3-v19-h2-c1-a4-tail-debug-20270101.md) · [K3 QEMU](../../../forensic/reports/h2-c1-tail-qemu-20270101.md) | 只多读非末命中后的第一条，2 组各 9/9；诊断仍拒收，未部署 |
 | [H2-C1 B1 启动回退取证](../../usb/reports/dwc3-v19-h2-c1-a4-boot-evidence-20270101.md) | 两次 C1 实参相同；回退轮日志至 8.628183 s，后继有 EXT4 恢复和 journal 异常关闭记录。支持非正常收尾，复位源未证实 |
 | [H2-C1 K1 晚期诊断帧](../../usb/reports/dwc3-v19-h2-c1-a4-tail-20270101.md) | C0 #3、#4 都命中重启行但不是末条。旧帧未记录命中位置或下一条，无法确定后继条数与写者；仅提出诊断扩展，不改变严格 LINE |
