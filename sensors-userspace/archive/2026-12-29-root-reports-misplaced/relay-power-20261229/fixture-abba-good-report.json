@@ -1,0 +1,628 @@
+{
+  "arm_blocks": [
+    "A",
+    "B",
+    "B",
+    "A"
+  ],
+  "arm_label": "",
+  "block_labels": [
+    "A/A1",
+    "B/B1",
+    "B/B2",
+    "A/A2"
+  ],
+  "blocks": [
+    {
+      "arm": "A",
+      "battery_status": [
+        "Discharging"
+      ],
+      "charge_delta_raw": -170.0,
+      "charge_span_s": 3600.0,
+      "charge_unit_scale_to_uAh": 1.0,
+      "consumer_set_constant": true,
+      "consumer_signatures": [
+        [
+          "waydroid-sensord"
+        ]
+      ],
+      "consumers": [
+        "waydroid-sensord"
+      ],
+      "current_missing": 0,
+      "current_missing_frac": 0.0,
+      "current_valid": 10,
+      "duration_s": 3600.0,
+      "end_ts": 3600.0,
+      "errors_first_tick": [],
+      "errors_ticks_nonempty": 0,
+      "max_gap_s": 400.0,
+      "metrics": {
+        "charge_derived_current_uA": -170.0,
+        "charge_derived_power_uW": -680.0,
+        "relay_cpu_ms_per_s": 0.30000000000000004,
+        "sample_current_uA": -170.0,
+        "sample_power_uW": -680.0,
+        "ssccli_cpu_ms_per_s": 4.375,
+        "ssccli_ctx_per_s": 2.5,
+        "udp_in_per_s": 32.0,
+        "udp_out_per_s": 40.0
+      },
+      "other_client_signatures": [
+        [
+          1,
+          1,
+          [
+            "iio-sensor-proxy",
+            "waydroid-sensord"
+          ]
+        ]
+      ],
+      "other_clients_constant": true,
+      "power_sample_count": 10,
+      "relay_cpu_delta_ticks": 108.0,
+      "relay_ctx_delta": 45.0,
+      "screen_bad_count": 0,
+      "screen_first": {
+        "bl_power": "4",
+        "dpms": "Off",
+        "fb_blank": "4"
+      },
+      "screen_missing_count": 0,
+      "ssccli_cpu_delta_ticks": 1575.0,
+      "ssccli_ctx_delta": 9000.0,
+      "ssccli_pids": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "start_ts": 0.0,
+      "thermal_zone_means_millic": {
+        "thermal_zone0/cpu-0": 42000.0,
+        "thermal_zone11/skin": 35000.0
+      },
+      "ticks": 10,
+      "udp_in_delta": 115200.0,
+      "udp_out_delta": 144000.0,
+      "usb_states": [
+        [
+          "('qcom-battmgr-usb', 'Not charging', 0, 0)"
+        ]
+      ],
+      "voltage_mean_uV": 4000000.0,
+      "voltage_valid": 10,
+      "wakeup_count_delta": 360.0,
+      "wakeup_sources_top": [
+        {
+          "active_delta": 0,
+          "name": "qcom-smp2p",
+          "wakeup_delta": 90
+        }
+      ]
+    },
+    {
+      "arm": "B",
+      "battery_status": [
+        "Discharging"
+      ],
+      "charge_delta_raw": -150.0,
+      "charge_span_s": 3600.0,
+      "charge_unit_scale_to_uAh": 1.0,
+      "consumer_set_constant": true,
+      "consumer_signatures": [
+        [
+          "waydroid-sensord"
+        ]
+      ],
+      "consumers": [
+        "waydroid-sensord"
+      ],
+      "current_missing": 0,
+      "current_missing_frac": 0.0,
+      "current_valid": 10,
+      "duration_s": 3600.0,
+      "end_ts": 7201.0,
+      "errors_first_tick": [],
+      "errors_ticks_nonempty": 0,
+      "max_gap_s": 400.0,
+      "metrics": {
+        "charge_derived_current_uA": -150.0,
+        "charge_derived_power_uW": -600.0,
+        "relay_cpu_ms_per_s": null,
+        "sample_current_uA": -150.0,
+        "sample_power_uW": -600.0,
+        "ssccli_cpu_ms_per_s": null,
+        "ssccli_ctx_per_s": null,
+        "udp_in_per_s": 3.2,
+        "udp_out_per_s": 4.0
+      },
+      "other_client_signatures": [
+        [
+          1,
+          1,
+          [
+            "iio-sensor-proxy",
+            "waydroid-sensord"
+          ]
+        ]
+      ],
+      "other_clients_constant": true,
+      "power_sample_count": 10,
+      "relay_cpu_delta_ticks": null,
+      "relay_ctx_delta": null,
+      "screen_bad_count": 0,
+      "screen_first": {
+        "bl_power": "4",
+        "dpms": "Off",
+        "fb_blank": "4"
+      },
+      "screen_missing_count": 0,
+      "ssccli_cpu_delta_ticks": null,
+      "ssccli_ctx_delta": null,
+      "ssccli_pids": [],
+      "start_ts": 3601.0,
+      "thermal_zone_means_millic": {
+        "thermal_zone0/cpu-0": 42000.0,
+        "thermal_zone11/skin": 35000.0
+      },
+      "ticks": 10,
+      "udp_in_delta": 11520.0,
+      "udp_out_delta": 14400.0,
+      "usb_states": [
+        [
+          "('qcom-battmgr-usb', 'Not charging', 0, 0)"
+        ]
+      ],
+      "voltage_mean_uV": 4000000.0,
+      "voltage_valid": 10,
+      "wakeup_count_delta": 72.0,
+      "wakeup_sources_top": []
+    },
+    {
+      "arm": "B",
+      "battery_status": [
+        "Discharging"
+      ],
+      "charge_delta_raw": -150.0,
+      "charge_span_s": 3600.0,
+      "charge_unit_scale_to_uAh": 1.0,
+      "consumer_set_constant": true,
+      "consumer_signatures": [
+        [
+          "waydroid-sensord"
+        ]
+      ],
+      "consumers": [
+        "waydroid-sensord"
+      ],
+      "current_missing": 0,
+      "current_missing_frac": 0.0,
+      "current_valid": 10,
+      "duration_s": 3600.0,
+      "end_ts": 10802.0,
+      "errors_first_tick": [],
+      "errors_ticks_nonempty": 0,
+      "max_gap_s": 400.0,
+      "metrics": {
+        "charge_derived_current_uA": -150.0,
+        "charge_derived_power_uW": -600.0,
+        "relay_cpu_ms_per_s": null,
+        "sample_current_uA": -150.0,
+        "sample_power_uW": -600.0,
+        "ssccli_cpu_ms_per_s": null,
+        "ssccli_ctx_per_s": null,
+        "udp_in_per_s": 3.2,
+        "udp_out_per_s": 4.0
+      },
+      "other_client_signatures": [
+        [
+          1,
+          1,
+          [
+            "iio-sensor-proxy",
+            "waydroid-sensord"
+          ]
+        ]
+      ],
+      "other_clients_constant": true,
+      "power_sample_count": 10,
+      "relay_cpu_delta_ticks": null,
+      "relay_ctx_delta": null,
+      "screen_bad_count": 0,
+      "screen_first": {
+        "bl_power": "4",
+        "dpms": "Off",
+        "fb_blank": "4"
+      },
+      "screen_missing_count": 0,
+      "ssccli_cpu_delta_ticks": null,
+      "ssccli_ctx_delta": null,
+      "ssccli_pids": [],
+      "start_ts": 7202.0,
+      "thermal_zone_means_millic": {
+        "thermal_zone0/cpu-0": 42000.0,
+        "thermal_zone11/skin": 35000.0
+      },
+      "ticks": 10,
+      "udp_in_delta": 11520.0,
+      "udp_out_delta": 14400.0,
+      "usb_states": [
+        [
+          "('qcom-battmgr-usb', 'Not charging', 0, 0)"
+        ]
+      ],
+      "voltage_mean_uV": 4000000.0,
+      "voltage_valid": 10,
+      "wakeup_count_delta": 72.0,
+      "wakeup_sources_top": []
+    },
+    {
+      "arm": "A",
+      "battery_status": [
+        "Discharging"
+      ],
+      "charge_delta_raw": -160.0,
+      "charge_span_s": 3600.0,
+      "charge_unit_scale_to_uAh": 1.0,
+      "consumer_set_constant": true,
+      "consumer_signatures": [
+        [
+          "waydroid-sensord"
+        ]
+      ],
+      "consumers": [
+        "waydroid-sensord"
+      ],
+      "current_missing": 0,
+      "current_missing_frac": 0.0,
+      "current_valid": 10,
+      "duration_s": 3600.0,
+      "end_ts": 14403.0,
+      "errors_first_tick": [],
+      "errors_ticks_nonempty": 0,
+      "max_gap_s": 400.0,
+      "metrics": {
+        "charge_derived_current_uA": -160.0,
+        "charge_derived_power_uW": -640.0,
+        "relay_cpu_ms_per_s": 0.30000000000000004,
+        "sample_current_uA": -160.0,
+        "sample_power_uW": -640.0,
+        "ssccli_cpu_ms_per_s": 4.375,
+        "ssccli_ctx_per_s": 2.5,
+        "udp_in_per_s": 32.0,
+        "udp_out_per_s": 40.0
+      },
+      "other_client_signatures": [
+        [
+          1,
+          1,
+          [
+            "iio-sensor-proxy",
+            "waydroid-sensord"
+          ]
+        ]
+      ],
+      "other_clients_constant": true,
+      "power_sample_count": 10,
+      "relay_cpu_delta_ticks": 108.0,
+      "relay_ctx_delta": 45.0,
+      "screen_bad_count": 0,
+      "screen_first": {
+        "bl_power": "4",
+        "dpms": "Off",
+        "fb_blank": "4"
+      },
+      "screen_missing_count": 0,
+      "ssccli_cpu_delta_ticks": 1575.0,
+      "ssccli_ctx_delta": 9000.0,
+      "ssccli_pids": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "start_ts": 10803.0,
+      "thermal_zone_means_millic": {
+        "thermal_zone0/cpu-0": 42000.0,
+        "thermal_zone11/skin": 35000.0
+      },
+      "ticks": 10,
+      "udp_in_delta": 115200.0,
+      "udp_out_delta": 144000.0,
+      "usb_states": [
+        [
+          "('qcom-battmgr-usb', 'Not charging', 0, 0)"
+        ]
+      ],
+      "voltage_mean_uV": 4000000.0,
+      "voltage_valid": 10,
+      "wakeup_count_delta": 360.0,
+      "wakeup_sources_top": [
+        {
+          "active_delta": 0,
+          "name": "qcom-smp2p",
+          "wakeup_delta": 90
+        }
+      ]
+    }
+  ],
+  "charge_unit": "uAh",
+  "charge_unit_scale_to_uAh": 1.0,
+  "clk_tck": 100,
+  "expect_sequence": [
+    "A",
+    "B",
+    "B",
+    "A"
+  ],
+  "failures": [],
+  "mode": "offline-read-only",
+  "overall_contrast": {
+    "charge_derived_current_uA": {
+      "a_blocks": [
+        -170.0,
+        -160.0
+      ],
+      "a_mean": -165.0,
+      "b_blocks": [
+        -150.0,
+        -150.0
+      ],
+      "b_mean": -150.0,
+      "contrast_a_minus_b": -15.0,
+      "drift_indicator": 10.0,
+      "pairwise_differences": [
+        -20.0,
+        -10.0
+      ],
+      "pairwise_sign_consistent": true
+    },
+    "charge_derived_power_uW": {
+      "a_blocks": [
+        -680.0,
+        -640.0
+      ],
+      "a_mean": -660.0,
+      "b_blocks": [
+        -600.0,
+        -600.0
+      ],
+      "b_mean": -600.0,
+      "contrast_a_minus_b": -60.0,
+      "drift_indicator": 40.0,
+      "pairwise_differences": [
+        -80.0,
+        -40.0
+      ],
+      "pairwise_sign_consistent": true
+    },
+    "relay_cpu_ms_per_s": null,
+    "sample_current_uA": {
+      "a_blocks": [
+        -170.0,
+        -160.0
+      ],
+      "a_mean": -165.0,
+      "b_blocks": [
+        -150.0,
+        -150.0
+      ],
+      "b_mean": -150.0,
+      "contrast_a_minus_b": -15.0,
+      "drift_indicator": 10.0,
+      "pairwise_differences": [
+        -20.0,
+        -10.0
+      ],
+      "pairwise_sign_consistent": true
+    },
+    "sample_power_uW": {
+      "a_blocks": [
+        -680.0,
+        -640.0
+      ],
+      "a_mean": -660.0,
+      "b_blocks": [
+        -600.0,
+        -600.0
+      ],
+      "b_mean": -600.0,
+      "contrast_a_minus_b": -60.0,
+      "drift_indicator": 40.0,
+      "pairwise_differences": [
+        -80.0,
+        -40.0
+      ],
+      "pairwise_sign_consistent": true
+    },
+    "ssccli_cpu_ms_per_s": null,
+    "ssccli_ctx_per_s": null,
+    "udp_in_per_s": {
+      "a_blocks": [
+        32.0,
+        32.0
+      ],
+      "a_mean": 32.0,
+      "b_blocks": [
+        3.2,
+        3.2
+      ],
+      "b_mean": 3.2,
+      "contrast_a_minus_b": 28.8,
+      "drift_indicator": 0.0,
+      "pairwise_differences": [
+        28.8,
+        28.8
+      ],
+      "pairwise_sign_consistent": true
+    },
+    "udp_out_per_s": {
+      "a_blocks": [
+        40.0,
+        40.0
+      ],
+      "a_mean": 40.0,
+      "b_blocks": [
+        4.0,
+        4.0
+      ],
+      "b_mean": 4.0,
+      "contrast_a_minus_b": 36.0,
+      "drift_indicator": 0.0,
+      "pairwise_differences": [
+        36.0,
+        36.0
+      ],
+      "pairwise_sign_consistent": true
+    }
+  },
+  "quadruples": [
+    {
+      "arms": [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      "contrasts": {
+        "charge_derived_current_uA": {
+          "a_blocks": [
+            -170.0,
+            -160.0
+          ],
+          "a_mean": -165.0,
+          "b_blocks": [
+            -150.0,
+            -150.0
+          ],
+          "b_mean": -150.0,
+          "contrast_a_minus_b": -15.0,
+          "drift_indicator": 10.0,
+          "pairwise_differences": [
+            -20.0,
+            -10.0
+          ],
+          "pairwise_sign_consistent": true
+        },
+        "charge_derived_power_uW": {
+          "a_blocks": [
+            -680.0,
+            -640.0
+          ],
+          "a_mean": -660.0,
+          "b_blocks": [
+            -600.0,
+            -600.0
+          ],
+          "b_mean": -600.0,
+          "contrast_a_minus_b": -60.0,
+          "drift_indicator": 40.0,
+          "pairwise_differences": [
+            -80.0,
+            -40.0
+          ],
+          "pairwise_sign_consistent": true
+        },
+        "relay_cpu_ms_per_s": null,
+        "sample_current_uA": {
+          "a_blocks": [
+            -170.0,
+            -160.0
+          ],
+          "a_mean": -165.0,
+          "b_blocks": [
+            -150.0,
+            -150.0
+          ],
+          "b_mean": -150.0,
+          "contrast_a_minus_b": -15.0,
+          "drift_indicator": 10.0,
+          "pairwise_differences": [
+            -20.0,
+            -10.0
+          ],
+          "pairwise_sign_consistent": true
+        },
+        "sample_power_uW": {
+          "a_blocks": [
+            -680.0,
+            -640.0
+          ],
+          "a_mean": -660.0,
+          "b_blocks": [
+            -600.0,
+            -600.0
+          ],
+          "b_mean": -600.0,
+          "contrast_a_minus_b": -60.0,
+          "drift_indicator": 40.0,
+          "pairwise_differences": [
+            -80.0,
+            -40.0
+          ],
+          "pairwise_sign_consistent": true
+        },
+        "ssccli_cpu_ms_per_s": null,
+        "ssccli_ctx_per_s": null,
+        "udp_in_per_s": {
+          "a_blocks": [
+            32.0,
+            32.0
+          ],
+          "a_mean": 32.0,
+          "b_blocks": [
+            3.2,
+            3.2
+          ],
+          "b_mean": 3.2,
+          "contrast_a_minus_b": 28.8,
+          "drift_indicator": 0.0,
+          "pairwise_differences": [
+            28.8,
+            28.8
+          ],
+          "pairwise_sign_consistent": true
+        },
+        "udp_out_per_s": {
+          "a_blocks": [
+            40.0,
+            40.0
+          ],
+          "a_mean": 40.0,
+          "b_blocks": [
+            4.0,
+            4.0
+          ],
+          "b_mean": 4.0,
+          "contrast_a_minus_b": 36.0,
+          "drift_indicator": 0.0,
+          "pairwise_differences": [
+            36.0,
+            36.0
+          ],
+          "pairwise_sign_consistent": true
+        }
+      },
+      "index": 0
+    }
+  ],
+  "saving_claim_allowed": false,
+  "service_state_changed_by_tools": false,
+  "session_label": "good-abba-fixture",
+  "sign_convention_note": "Raw kernel sign convention (current_now/charge_counter) is preserved; verify sign from the first on-device read-only snapshot before interpreting the direction of a contrast.",
+  "tool": "relay-power-20261229/analyze-abba.py",
+  "units": {
+    "charge_derived_current_uA": "uA, = delta(charge_counter)*scale*3600/span; sign follows raw charge_counter",
+    "charge_derived_power_uW": "uW, = mean_voltage_uV * charge_derived_current_uA / 1e6",
+    "sample_current_uA": "uA, mean of raw current_now samples (non-null only)",
+    "sample_power_uW": "uW, mean of voltage_now_uV * current_now_uA / 1e6 over paired samples",
+    "ssccli_cpu_ms_per_s": "ms CPU per wall second across persistent ssccli PIDs",
+    "udp_out_per_s": "host-wide UDP OutDatagrams per second from /proc/net/snmp"
+  },
+  "verdict": "valid",
+  "warnings": []
+}

@@ -1,0 +1,20 @@
+== building harness for /tmp/iio-442-run/patched ==
+In file included from /home/xuqianhui/y700-elden/sensors-userspace/patches/iio-442-20261229/harness/iio442-harness.c:23:
+./iio-sensor-proxy.c: In function ‘check_claim_permission’:
+./iio-sensor-proxy.c:683:61: error: ‘POLKIT_CHECK_AUTHORIZATION_FLAGS_NONE’ undeclared (first use in this function)
+  683 |                                                             POLKIT_CHECK_AUTHORIZATION_FLAGS_NONE,
+      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./iio-sensor-proxy.c:683:61: note: each undeclared identifier is reported only once for each function it appears in
+In file included from /home/xuqianhui/y700-elden/sensors-userspace/patches/iio-442-20261229/harness/polkit-stub.c:2:
+/home/xuqianhui/y700-elden/sensors-userspace/patches/iio-442-20261229/harness/include/polkit/polkit.h:22:45: error: unknown type name ‘GCancellable’
+   22 | PolkitAuthority *polkit_authority_get_sync (GCancellable *cancellable, GError **error);
+      |                                             ^~~~~~~~~~~~
+/home/xuqianhui/y700-elden/sensors-userspace/patches/iio-442-20261229/harness/include/polkit/polkit.h:29:71: error: unknown type name ‘GCancellable’
+   29 |                                                                       GCancellable *cancellable,
+      |                                                                       ^~~~~~~~~~~~
+/home/xuqianhui/y700-elden/sensors-userspace/patches/iio-442-20261229/harness/polkit-stub.c:5:28: error: unknown type name ‘GCancellable’
+    5 | polkit_authority_get_sync (GCancellable *cancellable, GError **error)
+      |                            ^~~~~~~~~~~~
+/home/xuqianhui/y700-elden/sensors-userspace/patches/iio-442-20261229/harness/polkit-stub.c:29:44: error: unknown type name ‘GCancellable’
+   29 |                                            GCancellable *cancellable,
+      |                                            ^~~~~~~~~~~~

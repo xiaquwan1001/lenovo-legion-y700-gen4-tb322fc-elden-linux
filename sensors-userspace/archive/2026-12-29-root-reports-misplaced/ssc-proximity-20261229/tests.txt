@@ -1,0 +1,15 @@
+PASS 01_accel_onchange_130_empirical_excerpt.log: verdict=firmware_rejected_130_invalid_type stage=firmware_error_130 rejected=True accepted=False evidence=observed_firmware_rejection
+PASS 02_proximity_sim_control_ok_nochange_timeout.log: verdict=enable_control_ok_no_change_or_timeout stage=no_change_or_timeout rejected=False accepted=False evidence=observed_no_change_in_window
+PASS 03_proximity_sim_768_only.log: verdict=config_ack_768_no_sample stage=config_ack rejected=False accepted=True evidence=observed_success_no_change_in_window
+PASS 04_proximity_sim_first_sample.log: verdict=first_sample_observed stage=first_sample rejected=False accepted=True evidence=observed_success
+PASS 05_proximity_sim_130_not_supported.log: verdict=firmware_rejected_130_not_supported stage=firmware_error_130 rejected=True accepted=False evidence=observed_firmware_rejection
+PASS 06_proximity_sim_truncated_missing.log: verdict=incomplete_log_after_enable stage=missing_evidence rejected=False accepted=False evidence=inconclusive_missing_evidence
+PASS 07_proximity_sim_ssc_status_nonzero.log: verdict=enable_ssc_status_nonzero stage=enable_control rejected=True accepted=False evidence=observed_rejection
+PASS 08_proximity_sim_discovery_timeout.log: verdict=discovery_incomplete_timeout stage=discovery rejected=False accepted=False evidence=observed_no_completion
+PASS 09_proximity_sim_unavailable.log: verdict=open_precheck_unavailable stage=enable_control rejected=False accepted=False evidence=observed_precondition_failure
+PASS CLI JSON 05_proximity_sim_130_not_supported.log: rejected=True verdict=firmware_rejected_130_not_supported
+PASS CLI JSON 06_proximity_sim_truncated_missing.log: rejected=False verdict=incomplete_log_after_enable
+PASS static safety + sh -n checks on guest-hardtimeout-probe.sh
+
+SUMMARY: PASS 9 fixtures + CLI smoke + static checks
+tests_exit=0

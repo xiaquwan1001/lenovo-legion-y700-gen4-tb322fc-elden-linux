@@ -1,0 +1,5 @@
+FAIL normal_claim_release: [Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'
+FAIL multi_sender: [Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'
+FAIL same_tick_claim_release: [Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'
+FAIL client_disconnect: [Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'
+RESULT=FAIL scenarios=4 failed=4

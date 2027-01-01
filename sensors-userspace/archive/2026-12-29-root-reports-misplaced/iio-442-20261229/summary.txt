@@ -1,0 +1,3 @@
+base_commit=0085ddf8ecb173a1c5fcf2344aa40e561125354f
+baseline_rc=0 (expected nonzero)
+patched_rc=0 (expected 0)

@@ -1,0 +1,10 @@
+sh -n: PASS
+forbidden token hits: 0
+required token hits:
+11:#   HARD_TIMEOUT seconds for external timeout -k (default 10)
+14:#                a hung open; the external timeout -k is the real bound.
+30:LD_LIBRARY_PATH="$PROX_LIBDIR" ldd "$PROX_LIBDIR/ssccli" 2>&1 | grep -E 'libssc|libqmi|libglib' || true
+33:timeout -k 2 "$HARD_TIMEOUT" env LD_LIBRARY_PATH="$PROX_LIBDIR" G_MESSAGES_DEBUG=all \
+34:    "$PROX_LIBDIR/ssccli" --sensor proximity --timeout "$WINDOW"
+39:    echo "[hard-timeout-runner] HARD_TIMEOUT rc=124"
+45:echo "[probe] NOTE: open_sync hang + external rc=124 only proves no completion within window."

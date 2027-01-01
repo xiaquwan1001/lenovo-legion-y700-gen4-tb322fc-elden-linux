@@ -1,0 +1,13 @@
+== CLI sample 05 (simulated explicit 130) ==
+session=1 sensor=proximity uid=[7000000000000000001, 6000000000000000001] stage=firmware_error_130 verdict=firmware_rejected_130_not_supported evidence=observed_firmware_rejection rejected=True accepted=False
+  130: {"source": "log", "payload_hex": "0802", "error_code": 2, "error_name": "NOT_SUPPORTED"}
+  missing: 2 item(s)
+
+== CLI sample 06 (simulated truncated/missing, must NOT be rejected) ==
+session=1 sensor=proximity uid=[7000000000000000001, 6000000000000000001] stage=missing_evidence verdict=incomplete_log_after_enable evidence=inconclusive_missing_evidence rejected=False accepted=False
+  missing: 6 item(s)
+
+== CLI real original log (onchange-payload.log, sensor=accel, empirical) ==
+session=1 sensor=accel uid=[7037810611998542250, 6360260105974108950] stage=firmware_error_130 verdict=firmware_rejected_130_invalid_type evidence=observed_firmware_rejection rejected=True accepted=False
+  130: {"source": "log", "payload_hex": "0803", "error_code": 3, "error_name": "INVALID_TYPE"}
+  missing: 5 item(s)

@@ -1,0 +1,23 @@
+{
+  "all_passed": false,
+  "binary": "/tmp/iio-442-run/iio442-harness-baseline",
+  "first_reading_ms": 80,
+  "scenarios": {
+    "client_disconnect": {
+      "error": "[Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'",
+      "status": "fail"
+    },
+    "multi_sender": {
+      "error": "[Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'",
+      "status": "fail"
+    },
+    "normal_claim_release": {
+      "error": "[Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'",
+      "status": "fail"
+    },
+    "same_tick_claim_release": {
+      "error": "[Errno 2] No such file or directory: '/tmp/iio-442-run/iio442-harness-baseline'",
+      "status": "fail"
+    }
+  }
+}

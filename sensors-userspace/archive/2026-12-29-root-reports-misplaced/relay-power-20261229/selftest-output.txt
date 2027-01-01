@@ -1,0 +1,29 @@
+PASS collector.rc - rc=0 stderr=''
+PASS collector.readonly_root_unchanged - 57 files hashed
+PASS collector.records - kinds=['meta', 'tick', 'end']
+PASS collector.meta
+PASS collector.screen
+PASS collector.power_supply
+PASS collector.procs - relay=1 ssccli=5 counts={'hexagonrpcd-adsp-sensorspd': 0, 'iio-sensor-proxy': 1, 'relay': 1, 'ssccli': 5, 'waydroid-sensord': 1}
+PASS collector.udp
+PASS collector.thermal_wakeup - thermal={'thermal_zone0/cpu-0': 42000, 'thermal_zone11/skin': 35000} wakeup_sources=[{'active_count': 1, 'event_count': 10, 'expire_count': 0, 'name': 'qcom-smp2p', 'wakeup_count': 3}]
+PASS collector.no_errors - errors=[]
+PASS collector.end
+PASS analyze.good.rc - rc=0 stderr='' stdout='verdict: valid\narm_blocks: A,B,B,A\nblock arm=A ticks=10 dur=3600.00s charge_current=-170 uA sample_current=-170 uA charge_power=-680 uW sample_power=-680 uW ssccli_cpu=4.375 ms/s ssccli_ctx=2.5 /s udp'
+PASS analyze.good.verdict - failures=[]
+PASS analyze.good.charge_contrast - charge={'a_blocks': [-170.0, -160.0], 'a_mean': -165.0, 'b_blocks': [-150.0, -150.0], 'b_mean': -150.0, 'contrast_a_minus_b': -15.0, 'drift_indicator': 10.0, 'pairwise_differences': [-20.0, -10.0], 'pairwise_sign_consistent': True}
+PASS analyze.good.power_contrast - power={'a_blocks': [-680.0, -640.0], 'a_mean': -660.0, 'b_blocks': [-600.0, -600.0], 'b_mean': -600.0, 'contrast_a_minus_b': -60.0, 'drift_indicator': 40.0, 'pairwise_differences': [-80.0, -40.0], 'pairwise_sign_consistent': True}
+PASS analyze.good.block_metrics - A cpu=4.375 ctx=2.5 consumers=['waydroid-sensord']
+PASS analyze.good.no_claim
+PASS analyze.neg.missing_current - rc=2 codes=['current_missing_high']
+PASS analyze.neg.missing_charge - rc=2 codes=['charge_counter_missing']
+PASS analyze.neg.screen_on - rc=2 codes=['screen_state']
+PASS analyze.neg.charging_change - rc=2 codes=['charging_state_changed', 'charging_state_changed', 'charging_detected', 'usb_online']
+PASS analyze.neg.other_client - rc=2 codes=['other_client_changed']
+PASS analyze.neg.thermal - rc=2 codes=['thermal_delta']
+PASS analyze.neg.arm_process - rc=2 codes=['arm_process_mismatch', 'ssccli_pid_churn']
+PASS analyze.neg.sequence - rc=2 codes=['sequence']
+PASS analyze.neg.sampling_invalid - rc=2 codes=['sampling_invalid', 'sampling_invalid', 'sampling_invalid', 'sampling_invalid', 'sampling_invalid', 'sampling_invalid']
+PASS analyze.neg.consumer_changed - rc=2 codes=['consumer_changed', 'consumer_changed']
+PASS analyze.bad_input - rc=3
+SUMMARY: 0 failure(s)
