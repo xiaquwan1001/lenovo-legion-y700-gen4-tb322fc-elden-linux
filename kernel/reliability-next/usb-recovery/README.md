@@ -17,6 +17,7 @@
 | [B2 后继 ABL](../../usb/reports/dwc3-v19-h2-c1-a4-abl-20270101.md) · [B4 RAM 快照](../../usb/reports/dwc3-v19-h2-c1-a4-snapshots-20270101.md) | 后继均报 PSHOLD；96 轮仅回退轮缺 dmesg，不能定位复位 |
 | [B3 早期见证](../../usb/reports/dwc3-v19-h2-c1-a4-early-20270101.md) · [B5 私有接口](../../../forensic/reports/h2-c1-early-unit-20270101.md) · [B6 真实 udevd](../../../forensic/reports/h2-c1-early-udevd-20270101.md) | 跨核 pstore 后端不同；两组隔离 QEMU 各 3/3 取得激活前后样、2/2 迟到仅回读，B6 不测跨启动留存 |
 | [B7 独立文件](../../../forensic/reports/h2-c1-early-file-20270101.md) · [B8 采样复算](../../../forensic/reports/h2-c1-early-samples-20270101.md) · [B9 共块与恢复](../../../forensic/reports/h2-c1-early-ext4-20270101.md) | 2 轮正常卸载后读回真实激活记录，1 轮迟到只认领；未证实突断留存或真机复位来源 |
+| [B10 未卸载双视图](../../../forensic/reports/h2-c1-early-cut-20270101.md) | 36 个隔离客体。ordered 同步 2/2 原件已有事件，跳过同步 2/2 恢复后仍仅准备槽；另设数据日志对照 2/2 仅恢复后见事件。未证实介质断电留存 |
 | [K2 诊断增量](../../usb/reports/dwc3-v19-h2-c1-a4-tail-debug-20270101.md) · [K3 QEMU](../../../forensic/reports/h2-c1-tail-qemu-20270101.md) | 只多读非末命中后的第一条，2 组各 9/9；诊断仍拒收，未部署 |
 | [H2-C1 B1 启动回退取证](../../usb/reports/dwc3-v19-h2-c1-a4-boot-evidence-20270101.md) | 两次 C1 实参相同；回退轮日志至 8.628183 s，后继有 EXT4 恢复和 journal 异常关闭记录。支持非正常收尾，复位源未证实 |
 | [H2-C1 K1 晚期诊断帧](../../usb/reports/dwc3-v19-h2-c1-a4-tail-20270101.md) | C0 #3、#4 都命中重启行但不是末条。旧帧未记录命中位置或下一条，无法确定后继条数与写者；仅提出诊断扩展，不改变严格 LINE |

@@ -124,24 +124,27 @@ def validate(round_, setup, hvc, reader, raw, *, late=False):
     return 'claim-only' if late else 'same-invocation-bracket'
 
 
-def build(work, late):
+def build(work, late, *flags):
     base, stage = b6.prepare(work)
     libs = stage / b6.LIB
-    b5.compile_query(work, '-DB6', '-DB7', f'-DB7_UTS="{UTS}"', *(['-DB6_LATE'] if late else []),
+    b5.compile_query(work, '-DB6', '-DB7', f'-DB7_UTS="{UTS}"', *flags, *(['-DB6_LATE'] if late else []),
                      '-Wl,--no-as-needed', f'-Wl,-rpath-link,{libs}', libs / 'libcrypto.so.3', libs / 'libz.so.1')
     (work / 'b5-query').rename(stage / 'b5-query')
     return base, stage
 
 
-def check_super(sb, fs):
+def check_super(sb, fs, *, pending=False):
     # Primary ext4 superblock, offset 1024. See Documentation/filesystems/ext4/super.rst.
     need(len(sb) == 1024 and sb[0x68:0x78] == uid(fs), 'superblock identity')
     magic, state = struct.unpack_from('<HH', sb, 0x38)
     compat, incompat, ro = struct.unpack_from('<III', sb, 0x5c)
     need(magic == 0xef53 and struct.unpack_from('<I', sb, 0x18)[0] == 2 and compat & 4,
          'expected journaled ext4 with 4 KiB blocks')
-    need(state == 1 and not (incompat & 4 or ro & 0x10000 or any(sb[0xe8:0xec]) or any(sb[0x194:0x198])),
-         'unclean, recovery, orphan or error indication')
+    # A live journaled mount can set both RECOVER and ORPHAN_PRESENT. Never
+    # accept that state for a normal B7 boot, or after B10 recovery.
+    need(state == 1 and bool(incompat & 4) == pending and (pending or not ro & 0x10000)
+         and not any(sb[0xe8:0xec]) and not any(sb[0x194:0x198]),
+         'unexpected state, recovery, orphan or error indication')
     return f'state={state} compat={compat:#x} incompat={incompat:#x} ro_compat={ro:#x} last_orphan=0 errors=0'
 
 

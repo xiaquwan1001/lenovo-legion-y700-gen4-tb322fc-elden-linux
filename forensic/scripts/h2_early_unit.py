@@ -73,7 +73,7 @@ def build(work):
 CMDLINE = 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
 
 
-def launch(work, initrd, *, ext4=None):
+def qemu_command(work, initrd, *, ext4=None, writeback=False):
     cmd = ['qemu-system-aarch64', '-nodefaults', '-M', 'virt,acpi=off', '-cpu', 'cortex-a72',
            '-m', '1536', '-smp', '4', '-kernel', 'Image', '-initrd', initrd,
            '-no-reboot', '-nic', 'none', '-display', 'none', '-monitor', 'none', '-serial', 'file:tty.log',
@@ -81,12 +81,18 @@ def launch(work, initrd, *, ext4=None):
            '-chardev', 'file,id=obs,path=hvc.log', '-device', 'virtconsole,chardev=obs',
            '-append', CMDLINE]
     if ext4 is not None:
-        # Only B7 attaches a disk: a new regular file in its private temp dir.
+        # B7/B10 only: a new regular file in a private temp dir.
         disk = work / 'b7.raw'
         need(ext4 in ('ro', 'rw') and not disk.is_symlink() and disk.is_file()
              and disk.stat().st_size == (32 << 20), 'B7 scratch image')
         cmd += ['-drive', 'if=none,id=scratch,file=b7.raw,format=raw,readonly=' +
-                ('on' if ext4 == 'ro' else 'off'), '-device', 'virtio-blk-device,drive=scratch']
+                ('on' if ext4 == 'ro' else 'off') + (',cache=writeback' if writeback else ''),
+                '-device', 'virtio-blk-device,drive=scratch']
+    return cmd
+
+
+def launch(work, initrd, *, ext4=None, writeback=False):
+    cmd = qemu_command(work, initrd, ext4=ext4, writeback=writeback)
     print(shlex.join(cmd), flush=True)
     try:
         result = sp.run(cmd, cwd=work, timeout=60, stdin=sp.DEVNULL)

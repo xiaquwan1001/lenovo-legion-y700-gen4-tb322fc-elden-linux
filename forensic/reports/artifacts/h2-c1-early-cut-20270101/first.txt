@@ -1,0 +1,59 @@
+== j1.txt ==
+B5 guest_boot_id=522a9f86-0809-4e7a-bed5-30ec213bdd9f
+B10 cut=j post_us=12065665 written_us=12065998 dir_fsync_ok_us=12100458 open
+B10 home=1582 changed=0,11,37,1582
+B10 journal=saved.raw super=11 start=10 seq=5
+Found expected sequence 5, type 1 (descriptor block) at block 10
+Found expected sequence 5, type 2 (commit block) at block 14
+Found expected sequence 6, type 1 (descriptor block) at block 15
+Found expected sequence 6, type 2 (commit block) at block 18
+No magic number at block 19: end of journal.
+B10 journal=b7.raw super=11 start=0 seq=8
+B10 original=a6aa839334df233391cb35058f52e995ce04312dd4db06c1b3eeeb5c8aa4e220 raw=seed recovery=event guests=6
+== j2.txt ==
+B5 guest_boot_id=4ab261c3-2f1f-4ba6-be4a-2fe5eb9285d4
+B10 cut=j post_us=13654064 written_us=13654510 dir_fsync_ok_us=13675398 open
+B10 home=1582 changed=0,11,37,1582
+B10 journal=saved.raw super=11 start=10 seq=5
+Found expected sequence 5, type 1 (descriptor block) at block 10
+Found expected sequence 5, type 2 (commit block) at block 14
+Found expected sequence 6, type 1 (descriptor block) at block 15
+Found expected sequence 6, type 2 (commit block) at block 18
+No magic number at block 19: end of journal.
+B10 journal=b7.raw super=11 start=0 seq=8
+B10 original=23577d8a2a767aa75fcd7f8505ba0011f3f27a30fe74ffad4516964a26e9499d raw=seed recovery=event guests=6
+== s1.txt ==
+B5 guest_boot_id=238e930c-604d-4e66-8977-c1c1b565f78f
+B10 cut=s post_us=11580886 written_us=11581451 fdatasync_ok_us=11599980 open
+B10 home=1582 changed=0,11,37
+B10 journal=saved.raw super=11 start=10 seq=5
+Found expected sequence 5, type 1 (descriptor block) at block 10
+Found expected sequence 5, type 2 (commit block) at block 13
+No magic number at block 14: end of journal.
+B10 journal=b7.raw super=11 start=0 seq=7
+B10 original=f00e62e0c45e7f8449a391fcd1d1febb6dca04a3b9291acfa90dc4051cdbb7ff raw=event recovery=event guests=6
+== s2.txt ==
+B5 guest_boot_id=c98ce1dd-8427-4f80-9fa9-1e17d4bc810d
+B10 cut=s post_us=13105758 written_us=13106126 fdatasync_ok_us=13113889 open
+B10 home=1582 changed=0,11,37
+B10 journal=saved.raw super=11 start=10 seq=5
+Found expected sequence 5, type 1 (descriptor block) at block 10
+Found expected sequence 5, type 2 (commit block) at block 13
+No magic number at block 14: end of journal.
+B10 journal=b7.raw super=11 start=0 seq=7
+B10 original=0e8877810682002e96d49d1c975e7dd60430198b0a6b153defd794f8e3905a7a raw=event recovery=event guests=6
+== w1.txt ==
+B5 guest_boot_id=5b2bf551-34bc-4ed9-bb48-5a79b0c5eeb1
+B10 cut=w post_us=11465717 written_us=11466289 fdatasync=skipped open
+B10 home=1582 changed=0
+B10 journal=saved.raw super=11 start=0 seq=4
+B10 journal=b7.raw super=11 start=0 seq=4
+B10 original=4bd6e6fad112a23377c9372712f13813c4a57f900b3e34e54e3ba89e9d39fdfb raw=seed recovery=seed guests=6
+== w2.txt ==
+B5 guest_boot_id=54a7b937-d14d-4bed-b33b-509ae3a47f60
+B10 cut=w post_us=12632682 written_us=12633512 fdatasync=skipped open
+B10 home=1582 changed=0,11
+B10 journal=saved.raw super=11 start=10 seq=5
+No magic number at block 10: end of journal.
+B10 journal=b7.raw super=11 start=0 seq=6
+B10 original=792e5ec245a0dbb40efda55608256b3c309acde9ed11543ed7da4f54f999b211 raw=seed recovery=seed guests=6

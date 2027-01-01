@@ -1,0 +1,30 @@
+B7 phase=prepare disk_before=dc745795830f017fcbc89e962f14ae3b93275d1755a776b398068943e72af8d5
+B7 boot=32729803-bcf7-488a-8233-32baf4c494a4 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 rc=0 disk_after=e09115fe15474962e8d4889c87b65f6d486f43808ae8c36666d12fc5d05ea4a7
+B7 super after=prepare state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=baac344c9e1cd0de68b45d310b0c2fa890632b66615e1af03e3c9cd538660158
+B7 phase=write disk_before=e09115fe15474962e8d4889c87b65f6d486f43808ae8c36666d12fc5d05ea4a7
+B5 guest_boot_id=736ea529-c66a-47ad-a69a-a45cb9eee2e2
+B7 rc=0 disk_after=0e6e34555ea64ee105edbd955d06c099cb42ce71177af9768d8e9559f4cad6da
+B7 super after=write state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=282598b69130985cc76d55d2754b6d59b7fd34e9f1511f95087f5a9384a13418
+B7 phase=read disk_before=0e6e34555ea64ee105edbd955d06c099cb42ce71177af9768d8e9559f4cad6da
+B7 boot=294e78f1-8682-4bee-a5a9-b2edcff487da kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 rc=0 disk_after=0e6e34555ea64ee105edbd955d06c099cb42ce71177af9768d8e9559f4cad6da
+B7 verified=same-invocation-bracket file_sha256=f1cab5ce04cf1e7ba52b561d235b64acd7c243b0ab40b943448ad1162fdcba82
+B7 phase=reuse disk_before=0e6e34555ea64ee105edbd955d06c099cb42ce71177af9768d8e9559f4cad6da
+B5 guest_boot_id=ddb120d7-b71f-499b-adea-e255bfe62d7f
+B7 refuse occupied detached
+B7 rc=0 disk_after=06ac2c4abfab4ebb4b277473c38e4312ec8bf24447fa15a6d4935d606c0e1807
+B7 super after=reuse state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=96a8fce36cc7ece60e86e77fb91c146f00925f9f811f977d9e14ab336e268834
+B7 phase=read disk_before=06ac2c4abfab4ebb4b277473c38e4312ec8bf24447fa15a6d4935d606c0e1807
+B7 boot=0199d29b-0613-4b24-a89b-ad4936bc1674 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 rc=0 disk_after=06ac2c4abfab4ebb4b277473c38e4312ec8bf24447fa15a6d4935d606c0e1807
+B7 verified=same-invocation-bracket file_sha256=f1cab5ce04cf1e7ba52b561d235b64acd7c243b0ab40b943448ad1162fdcba82
+B7 phase=wrong-fs disk_before=06ac2c4abfab4ebb4b277473c38e4312ec8bf24447fa15a6d4935d606c0e1807
+B7 boot=0add82c8-fb62-438c-bff1-948f94bafac8 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 refuse fs expected=9bcd767bb507493281147e3ad3da73db
+B7 rc=0 disk_after=06ac2c4abfab4ebb4b277473c38e4312ec8bf24447fa15a6d4935d606c0e1807
+B7 phase=truncated disk_before=de486dca5d238d8f5be3977885244ba0a185f5c2dd0775014a2e3453a7faad26
+B7 boot=60671cd7-6a64-4e7a-9ae5-404b7fe0dc62 kernel=7.4.0-rc7-h2-c1-ufs2+
+B7 refuse size=767
+B7 rc=0 disk_after=de486dca5d238d8f5be3977885244ba0a185f5c2dd0775014a2e3453a7faad26
+B7 guests=7 reuse=refused record=unchanged

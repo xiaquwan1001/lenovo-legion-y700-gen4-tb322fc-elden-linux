@@ -1,0 +1,84 @@
+== pilot.txt ==
+B10 expected cut=s challenge=ae8a6d3a5dfd4a97bdc6c95216cba82a fs=2eab4178ef1146f69247b9fc1014e3b5 plan=ae8a6d3a5dfd4a97bdc6c95216cba82a2eab4178ef1146f69247b9fc1014e3b50d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+[    2.785341][   T94] EXT4-fs (vda): mounted filesystem 2eab4178-ef11-46f6-9247-b9fc1014e3b5 r/w with ordered data mode. Quota mode: none.
+B10 host_seen_ns=134557051266521 reaped_ns=134557066974151
+[    7.079733][  T122] EXT4-fs (vda): mounted filesystem 2eab4178-ef11-46f6-9247-b9fc1014e3b5 r/w with ordered data mode. Quota mode: none.
+B5 guest_boot_id=e2e03420-507b-4b2c-b3c0-d1b680b5a6ae
+B10 cut=s post_us=12693058 written_us=12693603 fdatasync_ok_us=12721664 open
+[    2.943651][   T94] EXT4-fs (vda): recovery complete
+B10 original=215a028b6c74a7d20fc61b5c7f9ab8d89267a5d0b175e47cbfc07fc423f8d7ab raw=event recovery=event guests=6
+== pilot-s.txt ==
+B10 expected cut=s challenge=8ac8be318a0e4aab9e5a77bfff7d6ada fs=ade51e615b8643dc88314ee8238cdbce plan=8ac8be318a0e4aab9e5a77bfff7d6adaade51e615b8643dc88314ee8238cdbce0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+[    2.628631][   T94] EXT4-fs (vda): mounted filesystem ade51e61-5b86-43dc-8831-4ee8238cdbce r/w with ordered data mode. Quota mode: none.
+B10 host_seen_ns=134681160313425 reaped_ns=134681167369280
+[    5.931702][  T122] EXT4-fs (vda): mounted filesystem ade51e61-5b86-43dc-8831-4ee8238cdbce r/w with ordered data mode. Quota mode: none.
+B5 guest_boot_id=babddd3b-e86a-4ce2-b8b0-3036fc8a0138
+B10 cut=s post_us=10687081 written_us=10687281 fdatasync_ok_us=10703969 open
+[    2.623133][   T93] EXT4-fs (vda): recovery complete
+B10 original=22c145e4cbbaed03e0f28523e1ac3d30ac5494051de522975d1099a4dfa53345 raw=event recovery=event guests=6
+Journal starts at block 0, transaction 4
+Journal starts at block 0, transaction 4
+changed [(0, 6)]
+== pilot-w.txt ==
+B10 expected cut=w challenge=655602d923794fea84698a630bd6a6a6 fs=4f20ef2c2e5349239221d077a0b5da2d plan=655602d923794fea84698a630bd6a6a64f20ef2c2e5349239221d077a0b5da2d0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+[    2.892669][   T94] EXT4-fs (vda): mounted filesystem 4f20ef2c-2e53-4923-9221-d077a0b5da2d r/w with ordered data mode. Quota mode: none.
+B10 host_seen_ns=134627019442028 reaped_ns=134627027473949
+[    7.047073][  T122] EXT4-fs (vda): mounted filesystem 4f20ef2c-2e53-4923-9221-d077a0b5da2d r/w with ordered data mode. Quota mode: none.
+B5 guest_boot_id=88ef5337-3325-44be-b689-fb2cb6f5b42c
+B10 cut=w post_us=12092569 written_us=12093373 fdatasync=skipped open
+[    2.868216][   T94] EXT4-fs (vda): recovery complete
+B10 original=ec73277df2dac258d43db47c73e546412a8dcc97d794dc8d84aa83791a941d64 raw=seed recovery=seed guests=6
+Journal starts at block 0, transaction 4
+Journal starts at block 0, transaction 4
+changed [(0, 6)]
+== pilot-j.txt ==
+B10 expected cut=s journal=1 challenge=33471f22c4804704aed9a4d69bb93e90 fs=1f8723213039466b8bc2b2034d40c196 plan=33471f22c4804704aed9a4d69bb93e901f8723213039466b8bc2b2034d40c1960d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+[    3.463911][   T95] EXT4-fs (vda): mounted filesystem 1f872321-3039-466b-8bc2-b2034d40c196 r/w with ordered data mode. Quota mode: none.
+B10 host_seen_ns=134806352440936 reaped_ns=134806362226780
+[    6.811690][  T123] EXT4-fs (vda): mounted filesystem 1f872321-3039-466b-8bc2-b2034d40c196 r/w with journalled data mode. Quota mode: none.
+B5 guest_boot_id=249f6045-f529-47ac-a80a-0144cbc7a4d4
+B10 cut=s post_us=12183295 written_us=12183618 fdatasync_ok_us=12230933 open
+[    3.037897][   T94] EXT4-fs (vda): recovery complete
+B10 original=cda9da7a75553d955a6c27e802568e0f3f0e9f7a288eb26f2d93dcb6629f6550 raw=event recovery=event guests=6
+Journal starts at block 10, transaction 5
+Found expected sequence 5, type 1 (descriptor block) at block 10
+  FS block 0 logged at journal block 11 (flags 0x0)
+  FS block 37 logged at journal block 12 (flags 0x2)
+  FS block 1582 logged at journal block 13 (flags 0xa)
+Found expected sequence 5, type 2 (commit block) at block 14
+Found expected sequence 6, type 1 (descriptor block) at block 15
+  FS block 37 logged at journal block 16 (flags 0x0)
+  FS block 1582 logged at journal block 17 (flags 0xa)
+Found expected sequence 6, type 2 (commit block) at block 18
+Journal starts at block 0, transaction 8
+changed [(0, 8), (11, 7), (37, 17)]
+== pilot-dir.txt ==
+B10 expected cut=j challenge=0b85dd1692be4b448cc6dc28ae50926b fs=af09ecd859844109973b97e6812c2837 plan=0b85dd1692be4b448cc6dc28ae50926baf09ecd859844109973b97e6812c28370d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+[    2.795493][   T94] EXT4-fs (vda): mounted filesystem af09ecd8-5984-4109-973b-97e6812c2837 r/w with ordered data mode. Quota mode: none.
+B10 host_seen_ns=None reaped_ns=134943864927194
+[    5.788085][  T122] EXT4-fs (vda): mounted filesystem af09ecd8-5984-4109-973b-97e6812c2837 r/w with journalled data mode. Quota mode: none.
+B10 cut=j post_us=10791821 written_us=10792540 dir_fsync_ok_us=10829243 open
+Alarm clock
+B6 incomplete
+ValueError: no receipt observed before termination
+== pilot-dir2.txt ==
+B10 expected cut=j challenge=f2ed8d5075794fc18c6811b702302463 fs=74ae0ef3fef241a98bf8125c211d4807 plan=f2ed8d5075794fc18c6811b70230246374ae0ef3fef241a98bf8125c211d48070d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+[    2.597447][   T94] EXT4-fs (vda): mounted filesystem 74ae0ef3-fef2-41a9-8bf8-125c211d4807 r/w with ordered data mode. Quota mode: none.
+B10 host_seen_ns=134996607862524 reaped_ns=134996616461532
+[    5.786831][  T122] EXT4-fs (vda): mounted filesystem 74ae0ef3-fef2-41a9-8bf8-125c211d4807 r/w with journalled data mode. Quota mode: none.
+B5 guest_boot_id=af30c77c-6185-4d72-badd-47682bd6d5b5
+B10 cut=j post_us=11043879 written_us=11044478 dir_fsync_ok_us=11064340 open
+[    2.799802][   T94] EXT4-fs (vda): recovery complete
+B10 original=d2681492fb60a4b7b319cf299e8caed3e2a4aa8c58d7c25be1d1767b46d638a1 raw=seed recovery=event guests=6
+Journal starts at block 10, transaction 5
+Found expected sequence 5, type 1 (descriptor block) at block 10
+  FS block 0 logged at journal block 11 (flags 0x0)
+  FS block 37 logged at journal block 12 (flags 0x2)
+  FS block 1582 logged at journal block 13 (flags 0xa)
+Found expected sequence 5, type 2 (commit block) at block 14
+Found expected sequence 6, type 1 (descriptor block) at block 15
+  FS block 37 logged at journal block 16 (flags 0x0)
+  FS block 1582 logged at journal block 17 (flags 0xa)
+Found expected sequence 6, type 2 (commit block) at block 18
+Journal starts at block 0, transaction 8
+changed [(0, 8), (11, 7), (37, 17), (1582, 349)]

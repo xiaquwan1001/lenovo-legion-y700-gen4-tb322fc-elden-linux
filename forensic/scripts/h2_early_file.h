@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* B7: one disposable virtio ext4 volume. Guest only; never a device writer. */
+#include <errno.h>
 #include <fcntl.h>
 #include <linux/fs.h>
 #include <linux/magic.h>
@@ -37,6 +38,9 @@ struct record {
 _Static_assert(sizeof(struct record) == 256, "B7 format");
 static struct record seed, claim, b7;
 static int output;
+#ifdef B10
+static char cut;
+#endif
 
 static uint32_t checksum(const struct record *r)
 {
@@ -83,8 +87,31 @@ static int volume(int create, int ro)
 	REQUIRE(SHA256(cmd, n, digest) && !memcmp(p->cmd, digest, sizeof(digest)));
 	REQUIRE(stat("/dev/vda", &block) == 0 && S_ISBLK(block.st_mode));
 	REQUIRE(mkdir(MNT, 0700) == 0);
-	REQUIRE(mount("/dev/vda", MNT, "ext4", MS_NODEV | MS_NOSUID | MS_NOEXEC | (ro ? MS_RDONLY : 0),
-		      ro ? "noload" : NULL) == 0);
+	const char *options = ro ? "noload" : NULL;
+#ifdef B10
+	int dev = open("/dev/vda", O_RDONLY), locked;
+	char cache[32] = {};
+	REQUIRE(dev >= 0 && !ioctl(dev, BLKROGET, &locked) && !close(dev));
+	read_once("/sys/block/vda/queue/write_cache", cache, sizeof(cache) - 1);
+	if (ro && !strcmp(getenv("B7_ACTION"), "recover"))
+		options = NULL;
+	/* Positive replay control only. Never change the preparer or readers. */
+	if (cut == 'j')
+		options = "data=journal";
+	printf("B10 BLKROGET=%d mount=%s cache=%s", locked,
+	       !ro ? "rw" : options ? "ro,noload" : "ro", cache);
+	if (!ro || options)
+		REQUIRE(locked == ro);
+#endif
+	int rc = mount("/dev/vda", MNT, "ext4", MS_NODEV | MS_NOSUID | MS_NOEXEC | (ro ? MS_RDONLY : 0),
+		       options);
+#ifdef B10
+	if (rc && errno == EROFS && locked && ro && !options) {
+		puts("B10 mount refused EROFS");
+		exit(1);
+	}
+#endif
+	REQUIRE(rc == 0);
 	int root = open(MNT, O_DIRECTORY | O_NOFOLLOW | O_RDONLY);
 	REQUIRE(root >= 0 && fstatfs(root, &fs) == 0 && fs.f_type == EXT4_SUPER_MAGIC &&
 		!!(fs.f_flags & MS_RDONLY) == ro);
@@ -127,6 +154,9 @@ static void detach(int fd)
 static int b7_control(const char *action)
 {
 	int readback = !strcmp(action, "read");
+#ifdef B10
+	readback |= !strcmp(action, "recover");
+#endif
 	REQUIRE(getppid() == 1 && (readback || !strcmp(action, "prepare")));
 	int fd = volume(!readback, readback);
 	if (readback) {
@@ -147,6 +177,18 @@ static int b7_control(const char *action)
 static void b7_claim(void)
 {
 	struct record data[SLOTS];
+#ifdef B10
+	/* Bind B8 to a separate channel before any file write, even if the
+	 * claim is later missing from both views. This is not attestation. */
+	sd_id128_t boot;
+	CALL(sd_id128_get_boot(&boot));
+	int tty = open("/dev/ttyAMA0", O_WRONLY | O_NOCTTY);
+	REQUIRE(tty >= 0 && dprintf(tty, "B10 writer_boot=%s\n", SD_ID128_TO_STRING(boot)) > 0);
+	REQUIRE(!close(tty));
+	/* A cut writer cannot reach the B6 shell's post-observation check. */
+	REQUIRE(system("/bin/busybox sha256sum -c /run/b6-hashes") == 0);
+	REQUIRE(read_once("/etc/b10.cut", &cut, 1) == 1 && (cut == 's' || cut == 'w' || cut == 'j'));
+#endif
 	output = volume(0, 0);
 	REQUIRE(read(output, data, sizeof(data)) == sizeof(data));
 	REQUIRE(read_once("/etc/b7.setup", &seed.boot, sizeof(seed.boot)) == sizeof(seed.boot));
@@ -184,9 +226,30 @@ static void b7_finish(sd_id128_t id, uint32_t pid, uint64_t start, uint64_t pre_
 	uint64_t begin = mono();
 	store(output, &b7);
 	uint64_t written = mono();
+#ifdef B10
+	/* No close or unmount. Host kills this QEMU on the completed receipt.
+	 * The alarm still bounds the wait. The directory sync in the positive
+	 * control forces a transaction, NOT a file fdatasync acknowledgment. */
+	if (cut == 'j') {
+		int dir = open(MNT "/b7", O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
+		REQUIRE(dir >= 0 && fsync(dir) == 0);
+		printf("B10 cut=j post_us=%" PRIu64 " written_us=%" PRIu64 " dir_fsync_ok_us=%" PRIu64 " open\n",
+		       begin, written, mono());
+	} else if (cut == 'w') {
+		printf("B10 cut=w post_us=%" PRIu64 " written_us=%" PRIu64 " fdatasync=skipped open\n",
+		       begin, written);
+	} else {
+		REQUIRE(fdatasync(output) == 0);
+		printf("B10 cut=s post_us=%" PRIu64 " written_us=%" PRIu64 " fdatasync_ok_us=%" PRIu64 " open\n",
+		       begin, written, mono());
+	}
+	for (;;)
+		pause();
+#else
 	REQUIRE(fdatasync(output) == 0);
 	uint64_t synced = mono();
 	detach(output);
 	printf("B7 post_us=%" PRIu64 " written_us=%" PRIu64 " fdatasync_ok_us=%" PRIu64 " detached\n",
 	       begin, written, synced);
+#endif
 }

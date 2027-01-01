@@ -1,0 +1,153 @@
+B10 expected cut=s challenge=c7b616851156423f9bd37a0a47be3705 fs=b81f961892a340768b8065955e43e50c plan=c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253
+B10 phase=prepare disk_before=ce1200f18a6be9c87548d1179c05f548079d0f2c2929acf9610e5848dfa35ec0
+1e2276def37b068f9ba1a06e9becbb0452dd79b6b49175b1902218e20efe2bd5 b10.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b10.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=off,cache=writeback -device virtio-blk-device,drive=scratch
+[    2.876077][   T94] EXT4-fs (vda): mounted filesystem b81f9618-92a3-4076-8b80-65955e43e50c r/w with ordered data mode. Quota mode: none.
+[    2.953567][   T94] EXT4-fs (vda): unmounting filesystem b81f9618-92a3-4076-8b80-65955e43e50c.
+[    3.127139][  T102] reboot: Power down
+B7 boot=e8afd0d5-e64f-4adc-9f34-30303ac51e95 kernel=7.4.0-rc7-h2-c1-ufs2+
+B10 BLKROGET=0 mount=rw cache=write back
+B7 prepare fs=b81f961892a340768b8065955e43e50c mode=rw detached
+B7 complete
+B10 rc=0 disk_after=1c40689c45165ca8250bf5e1c8ec057eba46c3a2ff778358462789d2a60aed66
+B10 super state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=a4a10b8da355e1a4e785c7a6acce8abb8e0c8ca1fb396add59954111b64adb5e
+B10 phase=writer disk_before=1c40689c45165ca8250bf5e1c8ec057eba46c3a2ff778358462789d2a60aed66
+34e7f7b3f568e69ea064edf020b9ff5000bd0454470b7f49a37dab850c3b6a38 b10.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b10.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=off,cache=writeback -device virtio-blk-device,drive=scratch
+B10 host_seen_ns=135652577548048 reaped_ns=135652595731369
+B5 pre-switch /run dev:inode=30:1
+[    4.875948][    T1] systemd[1]: systemd 263-1 running in system mode
+B10 writer_boot=f11beeb40e22485d849e4a1c39fdde76
+[    6.283478][  T122] EXT4-fs (vda): mounted filesystem b81f9618-92a3-4076-8b80-65955e43e50c r/w with ordered data mode. Quota mode: none.
+[   11.008018][    T1] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+B5 guest_boot_id=f11beeb4-0e22-485d-849e-4a1c39fdde76
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B6 private=socket public=absent
+/usr/bin/udevadm: OK
+/usr/lib/systemd/systemd-udevd: OK
+/usr/lib/aarch64-linux-gnu/libkmod.so.2: OK
+/usr/lib/aarch64-linux-gnu/libcrypto.so.3: OK
+/usr/lib/aarch64-linux-gnu/libz.so.1: OK
+/usr/lib/aarch64-linux-gnu/libzstd.so.1: OK
+/usr/lib/systemd/system/systemd-udevd.service: OK
+/usr/lib/systemd/system/systemd-udevd.service.d/syscall-architecture.conf: OK
+/usr/lib/systemd/system/systemd-udevd-kernel.socket: OK
+/usr/lib/systemd/system/systemd-udevd-varlink.socket: OK
+/usr/lib/systemd/system/sysinit.target: OK
+/usr/lib/systemd/system/sockets.target: OK
+B10 BLKROGET=0 mount=rw cache=write back
+B7 claim boot=f11beeb40e22485d849e4a1c39fdde76 fs=b81f961892a340768b8065955e43e50c
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B5 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service
+B6 systemd-udevd.service Type=notify-reload
+B6 systemd-udevd.service DropInPaths=/usr/lib/systemd/system/systemd-udevd.service.d/syscall-architecture.conf
+B6 systemd-udevd.service sample_us=[6285991,6296596] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[6550076,6559345] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[6810037,6821014] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7071738,7081449] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7332131,7339970] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7590940,7601266] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7852208,7864806] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8115671,8127789] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8378775,8390861] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8641768,8653810] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8904773,8917383] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9168272,9182904] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9442809,9459483] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9710750,9829237] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=96b58fa79bab4bb8b6432735250fa5a2 NRestarts=0 MainPID=130 ExecMainStartTimestampMonotonic=9809355
+B6 discard first-id-assignment
+B6 systemd-udevd.service sample_us=[10080868,10093101] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=96b58fa79bab4bb8b6432735250fa5a2 end_id=96b58fa79bab4bb8b6432735250fa5a2 NRestarts=0 MainPID=130 ExecMainStartTimestampMonotonic=9809355
+B6 systemd-udevd.service sample_us=[10344138,10352794] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=96b58fa79bab4bb8b6432735250fa5a2 end_id=96b58fa79bab4bb8b6432735250fa5a2 NRestarts=0 MainPID=130 ExecMainStartTimestampMonotonic=9809355
+B6 systemd-udevd.service sample_us=[10603445,10616375] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=96b58fa79bab4bb8b6432735250fa5a2 end_id=96b58fa79bab4bb8b6432735250fa5a2 NRestarts=0 MainPID=130 ExecMainStartTimestampMonotonic=9809355
+B6 systemd-udevd.service sample_us=[10867065,10883514] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=96b58fa79bab4bb8b6432735250fa5a2 end_id=96b58fa79bab4bb8b6432735250fa5a2 NRestarts=0 MainPID=130 ExecMainStartTimestampMonotonic=9809355
+B6 systemd-udevd.service sample_us=[11134904,11143319] active/running ActiveEnterTimestampMonotonic=10948832 InvocationID=96b58fa79bab4bb8b6432735250fa5a2 end_id=96b58fa79bab4bb8b6432735250fa5a2 NRestarts=0 MainPID=130 ExecMainStartTimestampMonotonic=9809355
+B6 /proc/130/exe=/usr/bin/udevadm package_dev:inode=29:528 match=yes
+B6 systemd-udevd.service sample_us=[11395070,11403395] active/running ActiveEnterTimestampMonotonic=10948832 InvocationID=96b58fa79bab4bb8b6432735250fa5a2 end_id=96b58fa79bab4bb8b6432735250fa5a2 NRestarts=0 MainPID=130 ExecMainStartTimestampMonotonic=9809355
+B6 /proc/130/exe=/usr/bin/udevadm package_dev:inode=29:528 match=yes
+B5 GetUnit systemd-udevd-kernel.socket FragmentPath=/usr/lib/systemd/system/systemd-udevd-kernel.socket
+B6 systemd-udevd-kernel.socket active/running
+B5 GetUnit systemd-udevd-varlink.socket FragmentPath=/usr/lib/systemd/system/systemd-udevd-varlink.socket
+B6 systemd-udevd-varlink.socket active/running
+B6 /run/udev/io.systemd.Udev=socket
+B5 GetUnit b5-control.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit b5-control.service not loaded.
+B6 evidence=same-invocation-bracket event_us=10948832 pre_end_us=10883514
+B10 cut=s post_us=11414929 written_us=11415472 fdatasync_ok_us=11438098 open
+B10 rc=-9 disk_after=35ae317d4f915839ddceb854cc87e1bb06598b592d4e521216312c0456d0f160
+B10 super state=1 compat=0x103c incompat=0x22c6 ro_compat=0x1046b last_orphan=0 errors=0 sha256=76487135230bfd54848b9dea91444d4868eded541e952fff651e08e71c41537d
+B10 phase=raw disk_before=35ae317d4f915839ddceb854cc87e1bb06598b592d4e521216312c0456d0f160
+4c158f0913216eff4e60bd63f7db6fa3f5f5741a9ca4a31f0c1a996195136a8b b10.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b10.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=on,cache=writeback -device virtio-blk-device,drive=scratch
+[    2.995861][   T94] EXT4-fs (vda): mounted filesystem b81f9618-92a3-4076-8b80-65955e43e50c ro without journal. Quota mode: none.
+[    3.094035][   T94] EXT4-fs (vda): unmounting filesystem b81f9618-92a3-4076-8b80-65955e43e50c.
+[    3.241594][   T97] reboot: Power down
+B7 boot=22d8a294-f61a-4798-9cc9-9f785b157c6b kernel=7.4.0-rc7-h2-c1-ufs2+
+B10 BLKROGET=1 mount=ro,noload cache=write back
+B7 slot0=4237763100010000c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253e8afd0d5e64f4adc9f3430303ac51e950000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007c43145b
+B7 slot1=4237763100010100c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253f11beeb40e22485d849e4a1c39fdde76df23cac56152f897e7f2b804ad959c8217f71c9f3a753e2de97fcddac96aa4d60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000084cccbc6
+B7 slot2=4237763100010200c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253f11beeb40e22485d849e4a1c39fdde76af69874f50fc3e27351ef1e2fbc1886a3b0eb0189219223232a974266be5394d96b58fa79bab4bb8b6432735250fa5a2cbad95000000000079d1a50000000000ba11a60000000000e010a70000000000b8e7a90000000000fedfad00000000009708aa00000000008300ae000000000082000000000000000000000000000000000000004985451c
+B7 read fs=b81f961892a340768b8065955e43e50c mode=ro detached
+B7 complete
+B10 rc=0 disk_after=35ae317d4f915839ddceb854cc87e1bb06598b592d4e521216312c0456d0f160
+B10 super state=1 compat=0x103c incompat=0x22c6 ro_compat=0x1046b last_orphan=0 errors=0 sha256=76487135230bfd54848b9dea91444d4868eded541e952fff651e08e71c41537d
+B10 visible=event file_sha256=18bb615d2ff2533db5201be74c69e9fc23e9c2c70f5b2848d612eb976807b709
+B10 phase=locked disk_before=35ae317d4f915839ddceb854cc87e1bb06598b592d4e521216312c0456d0f160
+14826a1e66530e3861fd61944978316b5e35b3547a9f7469dfff5979e000d305 b10.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b10.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=on,cache=writeback -device virtio-blk-device,drive=scratch
+[    2.745497][   T93] EXT4-fs (vda): INFO: recovery required on readonly filesystem
+[    2.745715][   T93] EXT4-fs (vda): write access unavailable, cannot proceed (try mounting with noload)
+[    2.894189][   T96] reboot: Power down
+B7 boot=0930d636-db65-4d4b-a4f7-e40e281fd989 kernel=7.4.0-rc7-h2-c1-ufs2+
+B10 BLKROGET=1 mount=ro cache=write back
+B10 mount refused EROFS
+B7 incomplete
+B10 rc=0 disk_after=35ae317d4f915839ddceb854cc87e1bb06598b592d4e521216312c0456d0f160
+B10 super state=1 compat=0x103c incompat=0x22c6 ro_compat=0x1046b last_orphan=0 errors=0 sha256=76487135230bfd54848b9dea91444d4868eded541e952fff651e08e71c41537d
+B10 phase=recovery disk_before=35ae317d4f915839ddceb854cc87e1bb06598b592d4e521216312c0456d0f160
+14826a1e66530e3861fd61944978316b5e35b3547a9f7469dfff5979e000d305 b10.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b10.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=off,cache=writeback -device virtio-blk-device,drive=scratch
+[    2.822389][   T94] EXT4-fs (vda): INFO: recovery required on readonly filesystem
+[    2.822437][   T94] EXT4-fs (vda): write access will be enabled during recovery
+[    2.892938][   T94] EXT4-fs (vda): recovery complete
+[    2.906801][   T94] EXT4-fs (vda): mounted filesystem b81f9618-92a3-4076-8b80-65955e43e50c ro with ordered data mode. Quota mode: none.
+[    3.000556][   T94] EXT4-fs (vda): unmounting filesystem b81f9618-92a3-4076-8b80-65955e43e50c.
+[    3.149394][  T100] reboot: Power down
+B7 boot=e0656634-8761-4a33-b162-f9bcf0235f0c kernel=7.4.0-rc7-h2-c1-ufs2+
+B10 BLKROGET=0 mount=ro cache=write back
+B7 slot0=4237763100010000c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253e8afd0d5e64f4adc9f3430303ac51e950000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007c43145b
+B7 slot1=4237763100010100c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253f11beeb40e22485d849e4a1c39fdde76df23cac56152f897e7f2b804ad959c8217f71c9f3a753e2de97fcddac96aa4d60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000084cccbc6
+B7 slot2=4237763100010200c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253f11beeb40e22485d849e4a1c39fdde76af69874f50fc3e27351ef1e2fbc1886a3b0eb0189219223232a974266be5394d96b58fa79bab4bb8b6432735250fa5a2cbad95000000000079d1a50000000000ba11a60000000000e010a70000000000b8e7a90000000000fedfad00000000009708aa00000000008300ae000000000082000000000000000000000000000000000000004985451c
+B7 recover fs=b81f961892a340768b8065955e43e50c mode=ro detached
+B7 complete
+B10 rc=0 disk_after=da21965cfd743e6da9f4c91ce985c34c60116740936f4bf488efbc8b27ca40f9
+B10 super state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=a884e9d75854f500147ef814e5f62a68913005ade6c768a448a391137f4623b2
+B10 visible=event file_sha256=18bb615d2ff2533db5201be74c69e9fc23e9c2c70f5b2848d612eb976807b709
+B10 phase=reopen disk_before=da21965cfd743e6da9f4c91ce985c34c60116740936f4bf488efbc8b27ca40f9
+4c158f0913216eff4e60bd63f7db6fa3f5f5741a9ca4a31f0c1a996195136a8b b10.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b10.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=on,cache=writeback -device virtio-blk-device,drive=scratch
+[    2.805838][   T93] EXT4-fs (vda): mounted filesystem b81f9618-92a3-4076-8b80-65955e43e50c ro without journal. Quota mode: none.
+[    2.897539][   T93] EXT4-fs (vda): unmounting filesystem b81f9618-92a3-4076-8b80-65955e43e50c.
+[    3.042303][   T97] reboot: Power down
+B7 boot=7fb01edb-55e5-4c94-be84-414d66c26241 kernel=7.4.0-rc7-h2-c1-ufs2+
+B10 BLKROGET=1 mount=ro,noload cache=write back
+B7 slot0=4237763100010000c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253e8afd0d5e64f4adc9f3430303ac51e950000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007c43145b
+B7 slot1=4237763100010100c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253f11beeb40e22485d849e4a1c39fdde76df23cac56152f897e7f2b804ad959c8217f71c9f3a753e2de97fcddac96aa4d60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000084cccbc6
+B7 slot2=4237763100010200c7b616851156423f9bd37a0a47be3705b81f961892a340768b8065955e43e50c0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547a6ad75ff9b1d16a062e843057909c14559e01f947a39539895d7665767236253f11beeb40e22485d849e4a1c39fdde76af69874f50fc3e27351ef1e2fbc1886a3b0eb0189219223232a974266be5394d96b58fa79bab4bb8b6432735250fa5a2cbad95000000000079d1a50000000000ba11a60000000000e010a70000000000b8e7a90000000000fedfad00000000009708aa00000000008300ae000000000082000000000000000000000000000000000000004985451c
+B7 read fs=b81f961892a340768b8065955e43e50c mode=ro detached
+B7 complete
+B10 rc=0 disk_after=da21965cfd743e6da9f4c91ce985c34c60116740936f4bf488efbc8b27ca40f9
+B10 super state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0 sha256=a884e9d75854f500147ef814e5f62a68913005ade6c768a448a391137f4623b2
+B10 visible=event file_sha256=18bb615d2ff2533db5201be74c69e9fc23e9c2c70f5b2848d612eb976807b709
+B10 home=1582 changed=0,11,37
+B10 journal=saved.raw super=11 start=10 seq=5
+Journal starts at block 10, transaction 5
+Found expected sequence 5, type 1 (descriptor block) at block 10
+Dumping descriptor block, sequence 5, at block 10:
+  FS block 0 logged at journal block 11 (flags 0x0)
+  FS block 37 logged at journal block 12 (flags 0xa)
+Found expected sequence 5, type 2 (commit block) at block 13
+No magic number at block 14: end of journal.
+B10 journal=b7.raw super=11 start=0 seq=7
+Journal starts at block 0, transaction 7
+B10 original=35ae317d4f915839ddceb854cc87e1bb06598b592d4e521216312c0456d0f160 raw=event recovery=event guests=6
