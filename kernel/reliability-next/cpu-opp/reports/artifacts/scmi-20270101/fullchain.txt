@@ -1,0 +1,14 @@
+2027-01-01 UTC+8 repeat before vk212-check and vk212-final
+Image 4ceedeabd284fa6419366ee8e0d9e6a6fe8e160fe21dc2e89ba40497db11787e
+slim 48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+serial.log 3aecd04cb8ab058d4b3f3c05a95a3181b7036d36c7e03e9aa5ddfdee76b82292
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] efi: EFI v2.7 by Ubuntu distribution of EDK II
+[    0.779045][    T1] Console: switching to colour frame buffer device 100x37
+[    1.027355][    T1] Run /init as init process
+[qemu] 用时 12 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)

@@ -771,3 +771,4 @@
 | 738 | **#958** dmesg 没有 Iris 字样不能判定硬解不可用 | [958](../../kernel/display/pitfalls/sessions/958-iris-silent-dmesg.md) |
 | 739 | **#959** 转接器共用供电，不能按 regulator 总计数或 schema 推断使能者 | [959](../../kernel/power/pitfalls/sessions/959-shared-rail-votes.md) |
 | 740 | **#960** 生产 vk212 的 LOCALVERSION 仍写着 vk189，不能按短号或样本文件名认构建 | [960](../../kernel/build/pitfalls/sessions/960-vk212-localversion.md) |
+| 741 | **#961** SCMI 注册可吞掉延迟探测；两簇可调频不代表有带宽投票 | [961](../../kernel/reliability-next/cpu-opp/pitfalls/sessions/961-scmi-defer.md) |

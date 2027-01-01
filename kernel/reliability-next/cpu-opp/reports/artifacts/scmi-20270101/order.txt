@@ -1,0 +1,56 @@
+Image 4ceedeabd284fa6419366ee8e0d9e6a6fe8e160fe21dc2e89ba40497db11787e
+initcall1 slot=0x0337045c dest=0x0308f938 sm8750:qnoc_driver_init
+initcall6 slot=0x03371c40 dest=0x0307ea78 dt_cpufreq_platdrv_init
+initcall6 slot=0x03371c50 dest=0x0307f568 scmi_cpufreq_drv_init
+initcall6 slot=0x03371d20 dest=0x030828e8 scmi_mailbox_driver_init
+initcall6 slot=0x03371d38 dest=0x03082af0 scmi_driver_init
+initcall6 slot=0x03371d40 dest=0x03083598 smccc_soc_init
+initcall6 slot=0x03371e7c dest=0x0308f1a0 qcom_icc_bcm_voter_driver_init
+policy0 DT=16 normal=16 extra_boost_kHz=[]
+policy6 DT=14 normal=14 extra_boost_kHz=[4204800, 4320000]
+nowdt boot bff8f52ec7b1b95999e69c404246348b520806c389cf60dc7e10c5b7bfb058ec log 547e85a09fadf25ed15c1e364990eb0b3fb5b861786eab388b3c6fb56ec46985
+policy0 DT=16 normal=16 extra_boost_kHz=[]
+policy6 DT=14 normal=14 extra_boost_kHz=[4204800, 4320000]
+T1 OPP[0] x8 0.217247..0.217465 register=-19@0.217554 SMCCC@0.217685 clk=-2 x8 0.334037..0.334130 generic=-19@0.334217
+[    0.217247][    T1] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217278][    T1] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217305][    T1] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217331][    T1] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217357][    T1] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217412][    T1] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.217439][    T1] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.217465][    T1] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.217554][    T1] scmi-cpufreq scmi_dev.4: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    0.217685][    T1] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.334037][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334053][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334066][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334080][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334092][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334105][   T76] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.334117][   T76] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.334130][   T76] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.334217][   T76] cpufreq-dt cpufreq-dt: failed register driver: -19
+last boot 6f544c07d8f95d1081074d3f977aa729c502416e14889d553206d39f33743ade log df0219eaf87b3318621aa693d0d845ff008b672600c7e8b88a5c8d3f3290c0ef
+policy0 DT=16 normal=16 extra_boost_kHz=[]
+policy6 DT=14 normal=14 extra_boost_kHz=[4204800, 4320000]
+T1 OPP[0] x8 0.238274..0.238565 register=-19@0.238657 SMCCC@0.238839 clk=-2 x8 0.388248..0.388403 generic=-19@0.388474
+[    0.238274] [      T1] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238320] [      T1] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238362] [      T1] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238403] [      T1] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238443] [      T1] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238484] [      T1] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    0.238526] [      T1] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.238565] [      T1] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    0.238657] [      T1] scmi-cpufreq scmi_dev.4: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    0.238839] [      T1] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    0.388248] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388277] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388298] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388318] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388339] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388360] [    T103] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    0.388382] [    T103] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.388403] [    T103] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    0.388474] [    T103] cpufreq-dt cpufreq-dt: failed register driver: -19

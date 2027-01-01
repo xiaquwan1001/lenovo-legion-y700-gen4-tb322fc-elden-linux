@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the provenance labels on four fixed captures, not the running binary."""
+"""Check the provenance labels on fixed captures, not the running binary."""
 from pathlib import Path
 import re
 import unittest
@@ -11,6 +11,8 @@ SAMPLES = (
     ('reliability-next/flash', 'flash-stop-20261231', 'vk189.tsv', 'flash-stop-decision-20261231'),
     ('reliability-next/board-power', 'rails-20270101', 'vk212.txt', 'rails-decision-20270101'),
     ('daily-next/media', 'iris-vk212-20270101', 'info.txt', 'iris-vk212-20270101'),
+    *(('reliability-next/cpu-opp', 'scmi-20270101', name, 'scmi-decision-20270101')
+      for name in ('vk212.txt', 'vk212-check.txt', 'vk212-final.txt')),
 )
 
 
@@ -41,7 +43,10 @@ class Provenance(unittest.TestCase):
                 folder = KERNEL / leaf
                 source = folder / 'reports/artifacts' / run / filename
                 first = source.read_text().splitlines()[0].split('\t')
-                if filename == 'info.txt':
+                if leaf.endswith('/cpu-opp'):
+                    tag, uts, slot, _ = first[0].split()
+                    self.assertEqual((tag, slot), ('board', '_b'))
+                elif filename == 'info.txt':
                     uts, = first
                 else:
                     self.assertEqual((first[0], first[2]), ('board', '_b'))

@@ -1,0 +1,487 @@
+=== ready 905eab18ae37a8ac2ebc0bd25f6967a03d8628f4932f4c4c898a42aff304c3f5
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.222197][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.116480][    T1] Run /lab-init as init process
+[    1.212723][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.217267][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.217965][  T104] scmi_lab: LAB stage=2 ret=0 add=2 failed=0 users=4,4 writes=0 votes=0
+[    1.218318][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.218549][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.218603][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.218650][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.218664][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.218703][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.218787][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.218795][  T104] scmi_lab: LAB done ready ret=0
+[    1.222570][    T1] LAB-INSMOD-OK
+[    1.231562][  T106] reboot: Power down
+=== preloaded 3e728dbf34b9c1cc43af40cb2ab2d4a65b522ebb620d1f2c61dcb99ee503b2a6
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.187257][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.052093][    T1] Run /lab-init as init process
+[    1.137457][  T104] scmi_lab: LAB stage=2 ret=0 add=0 failed=0 users=4,4 writes=0 votes=0
+[    1.137605][  T104] scmi_lab: LAB peak 0 384000000 8752000 1400000
+[    1.137647][  T104] scmi_lab: LAB peak 0 556800000 8752000 1400000
+[    1.137653][  T104] scmi_lab: LAB peak 0 748800000 8752000 1400000
+[    1.137658][  T104] scmi_lab: LAB peak 0 960000000 21648000 1400000
+[    1.137662][  T104] scmi_lab: LAB peak 0 1152000000 21648000 1400000
+[    1.137667][  T104] scmi_lab: LAB peak 0 1363200000 24880000 1400000
+[    1.137671][  T104] scmi_lab: LAB peak 0 1555200000 24880000 1400000
+[    1.137675][  T104] scmi_lab: LAB peak 0 1785600000 33472000 2132000
+[    1.137680][  T104] scmi_lab: LAB peak 0 1996800000 33472000 2132000
+[    1.137685][  T104] scmi_lab: LAB peak 0 2227200000 33472000 2132000
+[    1.137690][  T104] scmi_lab: LAB peak 0 2400000000 33472000 2132000
+[    1.137694][  T104] scmi_lab: LAB peak 0 2745600000 50992000 3224000
+[    1.137699][  T104] scmi_lab: LAB peak 0 2918400000 50992000 3224000
+[    1.137703][  T104] scmi_lab: LAB peak 0 3072000000 58976000 3732000
+[    1.137708][  T104] scmi_lab: LAB peak 0 3321600000 58976000 3732000
+[    1.137713][  T104] scmi_lab: LAB peak 0 3532800000 58976000 3732000
+[    1.137726][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=32
+[    1.137934][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=0
+[    1.137969][  T104] scmi_lab: LAB peak 1 1017600000 21648000 1400000
+[    1.137975][  T104] scmi_lab: LAB peak 1 1209600000 21648000 1400000
+[    1.137979][  T104] scmi_lab: LAB peak 1 1401600000 21648000 1400000
+[    1.137984][  T104] scmi_lab: LAB peak 1 1689600000 33472000 2132000
+[    1.137988][  T104] scmi_lab: LAB peak 1 1958400000 33472000 2132000
+[    1.137992][  T104] scmi_lab: LAB peak 1 2246400000 50992000 3224000
+[    1.137997][  T104] scmi_lab: LAB peak 1 2438400000 50992000 3224000
+[    1.138001][  T104] scmi_lab: LAB peak 1 2649600000 50992000 3224000
+[    1.138005][  T104] scmi_lab: LAB peak 1 2841600000 58976000 3732000
+[    1.138010][  T104] scmi_lab: LAB peak 1 3072000000 58976000 3732000
+[    1.138014][  T104] scmi_lab: LAB peak 1 3283200000 58976000 3732000
+[    1.138019][  T104] scmi_lab: LAB peak 1 3513600000 67584000 4264000
+[    1.138023][  T104] scmi_lab: LAB peak 1 3801600000 67584000 4264000
+[    1.138028][  T104] scmi_lab: LAB peak 1 4089600000 67584000 4264000
+[    1.138036][  T104] scmi_lab: LAB table domain=1 count=14 matched=14 turbo=0 nonzero=28
+[    1.138061][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=0
+[    1.138071][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.138108][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.138189][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.138196][  T104] scmi_lab: LAB done preloaded ret=0
+[    1.140937][    T1] LAB-INSMOD-OK
+[    1.149929][  T105] reboot: Power down
+=== late d7d7760e323b632a8f83ba42539cf6a418945092a40e35ec9643da44a1e28c3f
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.171427][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.047373][    T1] Run /lab-init as init process
+[    1.123656][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.125516][  T104] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.125617][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=-517
+[    1.126634][  T104] cpu cpu1: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.126684][  T104] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.126699][  T104] scmi_lab: LAB add cpu=1 domain=0 ret=-517
+[    1.126979][  T104] cpu cpu2: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.127013][  T104] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.127026][  T104] scmi_lab: LAB add cpu=2 domain=0 ret=-517
+[    1.127289][  T104] cpu cpu3: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.127537][  T104] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.127556][  T104] scmi_lab: LAB add cpu=3 domain=0 ret=-517
+[    1.127916][  T104] cpu cpu4: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.127954][  T104] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.127969][  T104] scmi_lab: LAB add cpu=4 domain=0 ret=-517
+[    1.128225][  T104] cpu cpu5: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.128259][  T104] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.128274][  T104] scmi_lab: LAB add cpu=5 domain=0 ret=-517
+[    1.128530][  T104] cpu cpu6: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.128563][  T104] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.128576][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=-517
+[    1.128834][  T104] cpu cpu7: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.128868][  T104] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.128882][  T104] scmi_lab: LAB add cpu=7 domain=1 ret=-517
+[    1.129654][  T104]  lab-perf: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    1.129734][  T104] scmi_lab: LAB stage=0 ret=-19 add=8 failed=8 users=0,0 writes=0 votes=0
+[    1.131705][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.132129][  T104] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.132150][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=-517
+[    1.132477][  T104] cpu cpu1: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.132517][  T104] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.132530][  T104] scmi_lab: LAB add cpu=1 domain=0 ret=-517
+[    1.132801][  T104] cpu cpu2: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.132836][  T104] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.132850][  T104] scmi_lab: LAB add cpu=2 domain=0 ret=-517
+[    1.133111][  T104] cpu cpu3: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.133146][  T104] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.133159][  T104] scmi_lab: LAB add cpu=3 domain=0 ret=-517
+[    1.133423][  T104] cpu cpu4: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.133458][  T104] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.133471][  T104] scmi_lab: LAB add cpu=4 domain=0 ret=-517
+[    1.133733][  T104] cpu cpu5: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.133766][  T104] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.133779][  T104] scmi_lab: LAB add cpu=5 domain=0 ret=-517
+[    1.134042][  T104] cpu cpu6: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.134076][  T104] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.134089][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=-517
+[    1.134354][  T104] cpu cpu7: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.134388][  T104] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.134401][  T104] scmi_lab: LAB add cpu=7 domain=1 ret=-517
+[    1.134675][  T104]  lab-perf: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    1.134694][  T104] scmi_lab: LAB stage=1 ret=-19 add=8 failed=8 users=0,0 writes=8 votes=0
+[    1.138327][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.142886][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.143832][  T104] scmi_lab: LAB stage=2 ret=0 add=2 failed=0 users=4,4 writes=8 votes=0
+[    1.144049][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.144262][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.144312][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.144353][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.144363][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=8 votes=0
+[    1.144402][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.144491][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.144499][  T104] scmi_lab: LAB done late ret=0
+[    1.148383][    T1] LAB-INSMOD-OK
+[    1.162715][  T106] reboot: Power down
+=== preflight 547b3ab54194a0d4e8023b0a55334b0468f9c2046937bd0d6662cadda2db1530
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.184129][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    0.993916][    T1] Run /lab-init as init process
+[    1.074697][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.075005][  T104]  lab-perf: error -EPROBE_DEFER: Waiting for CPU0 interconnects
+[    1.075076][  T104] scmi_lab: LAB stage=0 ret=-517 add=0 failed=0 users=0,0 writes=0 votes=0
+[    1.076426][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.076807][  T104]  lab-perf: error -EPROBE_DEFER: Waiting for CPU0 interconnects
+[    1.076819][  T104] scmi_lab: LAB stage=1 ret=-517 add=0 failed=0 users=0,0 writes=1 votes=0
+[    1.084067][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.090238][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.091294][  T104] scmi_lab: LAB stage=2 ret=0 add=2 failed=0 users=4,4 writes=17 votes=0
+[    1.091542][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.091755][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.091805][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.091843][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.091854][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=17 votes=0
+[    1.091892][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.091977][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.091985][  T104] scmi_lab: LAB done preflight ret=0
+[    1.095709][    T1] LAB-INSMOD-OK
+[    1.106122][  T106] reboot: Power down
+=== no-icc 70ec9aefc0d55a23a73ca16141092fbd7cabb3bcd945896106efbaa1cf1811c2
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.178055][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    0.990049][    T1] Run /lab-init as init process
+[    1.074163][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.078836][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.079581][  T104] scmi_lab: LAB stage=0 ret=0 add=2 failed=0 users=0,0 writes=0 votes=0
+[    1.079931][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.080151][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.080202][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.080240][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.080250][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.080289][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.080371][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.080379][  T104] scmi_lab: LAB done no-icc ret=0
+[    1.084280][    T1] LAB-INSMOD-OK
+[    1.093447][  T105] reboot: Power down
+=== no-table 0d79a97a5be59d3fa25d736012c023634401ae3a18e88dd9a6975cdac7d45cec
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.189634][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    0.989662][    T1] Run /lab-init as init process
+[    1.066995][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.070882][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.071812][  T104] scmi_lab: LAB stage=0 ret=0 add=2 failed=0 users=0,0 writes=0 votes=0
+[    1.072041][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.072258][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.072313][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.072341][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.072351][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.072390][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.072484][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.072492][  T104] scmi_lab: LAB done no-table ret=0
+[    1.075718][    T1] LAB-INSMOD-OK
+[    1.084644][  T105] reboot: Power down
+=== rollback 0f1d08e3b49b7c1ada5ef4a3ee55fde06f112f17cbdaaebfe49908cb01419ab9
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.183762][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.017612][    T1] Run /lab-init as init process
+[    1.093122][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.097642][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.097979][  T104] scmi_lab: LAB stage=0 ret=0 add=2 failed=0 users=0,0 writes=0 votes=0
+[    1.098189][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.098393][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.098442][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.098469][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.098479][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.098517][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.098598][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.098606][  T104] scmi_lab: LAB done rollback ret=0
+[    1.101423][    T1] LAB-INSMOD-OK
+[    1.110640][  T105] reboot: Power down
+=== static e0d417b434b4577242a6ef0cd4314dfb92c4ad12e6278a102e33391496cfc99c
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.229869][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.082678][    T1] Run /lab-init as init process
+[    1.167552][  T104] scmi_lab: LAB vote 0 384000000 8752000 1400000 8752000 1400000
+[    1.167630][  T104] scmi_lab: LAB vote 0 556800000 8752000 1400000 8752000 1400000
+[    1.167640][  T104] scmi_lab: LAB vote 0 748800000 8752000 1400000 8752000 1400000
+[    1.167647][  T104] scmi_lab: LAB vote 0 960000000 21648000 1400000 21648000 1400000
+[    1.167653][  T104] scmi_lab: LAB vote 0 1152000000 21648000 1400000 21648000 1400000
+[    1.167660][  T104] scmi_lab: LAB vote 0 1363200000 24880000 1400000 24880000 1400000
+[    1.167666][  T104] scmi_lab: LAB vote 0 1555200000 24880000 1400000 24880000 1400000
+[    1.167673][  T104] scmi_lab: LAB vote 0 1785600000 33472000 2132000 33472000 2132000
+[    1.167679][  T104] scmi_lab: LAB vote 0 1996800000 33472000 2132000 33472000 2132000
+[    1.167685][  T104] scmi_lab: LAB vote 0 2227200000 33472000 2132000 33472000 2132000
+[    1.167691][  T104] scmi_lab: LAB vote 0 2400000000 33472000 2132000 33472000 2132000
+[    1.167698][  T104] scmi_lab: LAB vote 0 2745600000 50992000 3224000 50992000 3224000
+[    1.167704][  T104] scmi_lab: LAB vote 0 2918400000 50992000 3224000 50992000 3224000
+[    1.167711][  T104] scmi_lab: LAB vote 0 3072000000 58976000 3732000 58976000 3732000
+[    1.167717][  T104] scmi_lab: LAB vote 0 3321600000 58976000 3732000 58976000 3732000
+[    1.167723][  T104] scmi_lab: LAB vote 0 3532800000 58976000 3732000 58976000 3732000
+[    1.167797][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=32
+[    1.171538][  T104] scmi_lab: LAB vote 1 1017600000 21648000 1400000 21648000 1400000
+[    1.171557][  T104] scmi_lab: LAB vote 1 1209600000 21648000 1400000 21648000 1400000
+[    1.171567][  T104] scmi_lab: LAB vote 1 1401600000 21648000 1400000 21648000 1400000
+[    1.171575][  T104] scmi_lab: LAB vote 1 1689600000 33472000 2132000 33472000 2132000
+[    1.171584][  T104] scmi_lab: LAB vote 1 1958400000 33472000 2132000 33472000 2132000
+[    1.171591][  T104] scmi_lab: LAB vote 1 2246400000 50992000 3224000 50992000 3224000
+[    1.171599][  T104] scmi_lab: LAB vote 1 2438400000 50992000 3224000 50992000 3224000
+[    1.171606][  T104] scmi_lab: LAB vote 1 2649600000 50992000 3224000 50992000 3224000
+[    1.171615][  T104] scmi_lab: LAB vote 1 2841600000 58976000 3732000 58976000 3732000
+[    1.171622][  T104] scmi_lab: LAB vote 1 3072000000 58976000 3732000 58976000 3732000
+[    1.171629][  T104] scmi_lab: LAB vote 1 3283200000 58976000 3732000 58976000 3732000
+[    1.171635][  T104] scmi_lab: LAB vote 1 3513600000 67584000 4264000 67584000 4264000
+[    1.171642][  T104] scmi_lab: LAB vote 1 3801600000 67584000 4264000 67584000 4264000
+[    1.171648][  T104] scmi_lab: LAB vote 1 4089600000 67584000 4264000 67584000 4264000
+[    1.171667][  T104] scmi_lab: LAB table domain=1 count=14 matched=14 turbo=0 nonzero=28
+[    1.172587][  T104] scmi_lab: LAB final rates=384000000,1017600000 writes=64 votes=60
+[    1.172775][  T104] scmi_lab: LAB done static ret=0
+[    1.175743][    T1] LAB-INSMOD-OK
+[    1.187012][  T105] reboot: Power down
+=== auto 4192c31090ccb28f76abcbde4065b00d823537253cf5fba6c0cf17f9d0646f6e
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.174091][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.003511][    T1] Run /lab-init as init process
+[    1.094206][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.095538][  T104] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.095589][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=-517
+[    1.096143][  T104] cpu cpu1: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.096174][  T104] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.096182][  T104] scmi_lab: LAB add cpu=1 domain=0 ret=-517
+[    1.096325][  T104] cpu cpu2: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.096345][  T104] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.096351][  T104] scmi_lab: LAB add cpu=2 domain=0 ret=-517
+[    1.096489][  T104] cpu cpu3: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.096508][  T104] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.096515][  T104] scmi_lab: LAB add cpu=3 domain=0 ret=-517
+[    1.096651][  T104] cpu cpu4: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.096671][  T104] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.096678][  T104] scmi_lab: LAB add cpu=4 domain=0 ret=-517
+[    1.096813][  T104] cpu cpu5: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.096832][  T104] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.096839][  T104] scmi_lab: LAB add cpu=5 domain=0 ret=-517
+[    1.097224][  T104] cpu cpu6: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.097254][  T104] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.097265][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=-517
+[    1.097412][  T104] cpu cpu7: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.097432][  T104] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.097439][  T104] scmi_lab: LAB add cpu=7 domain=1 ret=-517
+[    1.098730][  T104]  lab-perf: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    1.098777][  T104] scmi_lab: LAB probe=1 ret=-19 add=8 failed=8
+[    1.100464][  T104] scmi_lab: LAB suppliers=1 attempts=1 bound=0 users=0,0
+[    1.101441][  T104] scmi_lab: LAB suppliers=2 attempts=1 bound=0 users=0,0
+[    1.101551][  T104] scmi_lab: LAB done auto ret=0
+[    1.104583][    T1] LAB-INSMOD-OK
+[    1.114148][  T105] reboot: Power down
+=== auto-guard 7f085cef51a421f8c87650f0d2e28a10e45444a47f4e50719e96be73fe077b62
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.226004][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.202015][    T1] Run /lab-init as init process
+[    1.294505][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.294549][  T104]  lab-perf: error -EPROBE_DEFER: Waiting for CPU0 interconnects
+[    1.294581][  T104] scmi_lab: LAB probe=1 ret=-517 add=0 failed=0
+[    1.298305][   T64] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.298692][   T64]  lab-perf: error -EPROBE_DEFER: Waiting for CPU0 interconnects
+[    1.298708][   T64] scmi_lab: LAB probe=2 ret=-517 add=0 failed=0
+[    1.298934][  T104] scmi_lab: LAB suppliers=1 attempts=2 bound=0 users=0,0
+[    1.305353][   T64] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.309857][   T64] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.310664][   T64] scmi_lab: LAB probe=3 ret=0 add=2 failed=0
+[    1.310842][  T104] scmi_lab: LAB suppliers=2 attempts=3 bound=1 users=4,4
+[    1.310938][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.311030][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.311039][  T104] scmi_lab: LAB done auto-guard ret=0
+[    1.314041][    T1] LAB-INSMOD-OK
+[    1.324808][  T106] reboot: Power down
+=== auto-dt 40f2a7d2c890747c3150d2bb080f52bcbc6d7be89330bb7492a5a9971dc1d6be
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.992533][    T1] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.138013][   T13] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.139016][   T13] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.154062][   T13] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.346736][    T1] Run /lab-init as init process
+[    1.437917][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.437992][  T104] cpu cpu0: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.438044][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=-517
+[    1.438643][  T104] cpu cpu1: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.438669][  T104] cpu cpu1: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.438677][  T104] scmi_lab: LAB add cpu=1 domain=0 ret=-517
+[    1.438824][  T104] cpu cpu2: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.438843][  T104] cpu cpu2: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.438850][  T104] scmi_lab: LAB add cpu=2 domain=0 ret=-517
+[    1.438993][  T104] cpu cpu3: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.439011][  T104] cpu cpu3: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.439017][  T104] scmi_lab: LAB add cpu=3 domain=0 ret=-517
+[    1.439154][  T104] cpu cpu4: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.439172][  T104] cpu cpu4: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.439179][  T104] scmi_lab: LAB add cpu=4 domain=0 ret=-517
+[    1.439314][  T104] cpu cpu5: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.439333][  T104] cpu cpu5: [0][NCC0]: Failed to add OPP[0] 384000000
+[    1.439340][  T104] scmi_lab: LAB add cpu=5 domain=0 ret=-517
+[    1.439478][  T104] cpu cpu6: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.439496][  T104] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.439503][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=-517
+[    1.439638][  T104] cpu cpu7: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.439656][  T104] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.439663][  T104] scmi_lab: LAB add cpu=7 domain=1 ret=-517
+[    1.440148][  T104]  lab-perf: scmi_cpufreq_probe: registering cpufreq failed, err: -19
+[    1.440195][  T104] scmi_lab: LAB probe=1 ret=-19 add=8 failed=8
+[    1.443690][   T64] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.444660][  T104] scmi_lab: LAB suppliers=1 attempts=1 bound=0 users=0,0
+[    1.458763][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.458910][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.458986][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.459055][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.459123][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.459188][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.459281][   T64] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    1.459350][   T64] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    1.459544][   T64] cpufreq-dt cpufreq-dt: failed register driver: -19
+[    1.463140][  T104] scmi_lab: LAB suppliers=2 attempts=1 bound=0 users=0,0
+[    1.463251][  T104] scmi_lab: LAB done auto-dt ret=0
+[    1.466231][    T1] LAB-INSMOD-OK
+[    1.477322][  T105] reboot: Power down
+=== auto-guard-dt 9b279cd9d21d5e5b216e389da7056a8fd06b1c66096cfc51781edb0885b99963
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.876223][    T1] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    0.978216][   T85] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    0.979155][   T85] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    0.987456][   T85] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.187413][    T1] Run /lab-init as init process
+[    1.267980][  T104] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.268007][  T104]  lab-perf: error -EPROBE_DEFER: Waiting for CPU0 interconnects
+[    1.268043][  T104] scmi_lab: LAB probe=1 ret=-517 add=0 failed=0
+[    1.271262][   T64] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.273092][   T64] cpu cpu0: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.273114][   T64]  lab-perf: error -EPROBE_DEFER: Waiting for CPU0 interconnects
+[    1.273126][   T64] scmi_lab: LAB probe=2 ret=-517 add=0 failed=0
+[    1.273295][  T104] scmi_lab: LAB suppliers=1 attempts=2 bound=0 users=0,0
+[    1.283591][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.284549][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.284704][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.284834][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.284958][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.285080][   T64] cpu cpu0: cpufreq_init: failed to get clk: -2
+[    1.285204][   T64] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    1.285326][   T64] cpu cpu6: cpufreq_init: failed to get clk: -2
+[    1.285861][   T64] cpufreq-dt cpufreq-dt: failed register driver: -19
+[    1.296632][   T64] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.302957][   T64] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.304139][   T64] scmi_lab: LAB probe=3 ret=0 add=2 failed=0
+[    1.304448][  T104] scmi_lab: LAB suppliers=2 attempts=3 bound=1 users=4,4
+[    1.304565][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.304670][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.304678][  T104] scmi_lab: LAB done auto-guard-dt ret=0
+[    1.309073][    T1] LAB-INSMOD-OK
+[    1.320954][  T106] reboot: Power down
+=== rollback-guard da420ff50bcabec04299aff7e29502338f47a6730f1cb87e4201c76a8f94158d
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.244139][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.246693][    T1] Run /lab-init as init process
+[    1.331249][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.336016][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.336410][  T104] scmi_lab: LAB stage=0 ret=0 add=2 failed=0 users=0,0 writes=0 votes=0
+[    1.336630][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.336849][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.336900][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.336926][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.336941][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.336980][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.337061][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.337070][  T104] scmi_lab: LAB done rollback-guard ret=0
+[    1.341045][    T1] LAB-INSMOD-OK
+[    1.353539][  T105] reboot: Power down
+=== auto-big 72e03dcc9ffdc4fdc0758c0a7c9687eeaf4e714a59aaa1c2ad24c2204d77a786
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.185296][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.062899][    T1] Run /lab-init as init process
+[    1.161886][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.168472][  T104] cpu cpu6: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.170611][  T104] cpu cpu6: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.170922][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=-517
+[    1.171745][  T104] cpu cpu7: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.171797][  T104] cpu cpu7: [1][NCC1]: Failed to add OPP[0] 1017600000
+[    1.171813][  T104] scmi_lab: LAB add cpu=7 domain=1 ret=-517
+[    1.172049][  T104] scmi_lab: LAB probe=1 ret=0 add=3 failed=2
+[    1.174487][  T104] scmi_lab: LAB suppliers=1 attempts=1 bound=1 users=0,0
+[    1.176172][  T104] scmi_lab: LAB suppliers=2 attempts=1 bound=1 users=0,0
+[    1.176377][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.176563][  T104] scmi_lab: LAB done auto-big ret=0
+[    1.182045][    T1] LAB-INSMOD-OK
+[    1.193223][  T105] reboot: Power down
+=== auto-guard-big 5b0621fa8301adf19c0b39ca70e659061fd9143bdf86123e4cfe2883ec6ebc48
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.219671][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.066322][    T1] Run /lab-init as init process
+[    1.154064][  T104] cpu cpu6: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path0
+[    1.154109][  T104]  lab-perf: error -EPROBE_DEFER: Waiting for CPU6 interconnects
+[    1.154139][  T104] scmi_lab: LAB probe=1 ret=-517 add=0 failed=0
+[    1.157192][   T64] cpu cpu6: error -EPROBE_DEFER: dev_pm_opp_of_find_icc_paths: Unable to get path1
+[    1.157470][   T64]  lab-perf: error -EPROBE_DEFER: Waiting for CPU6 interconnects
+[    1.157485][   T64] scmi_lab: LAB probe=2 ret=-517 add=0 failed=0
+[    1.158006][  T104] scmi_lab: LAB suppliers=1 attempts=2 bound=0 users=0,0
+[    1.165433][   T64] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.171688][   T64] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.172081][   T64] scmi_lab: LAB probe=3 ret=0 add=2 failed=0
+[    1.172265][  T104] scmi_lab: LAB suppliers=2 attempts=3 bound=1 users=2,2
+[    1.172383][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.172482][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.172491][  T104] scmi_lab: LAB done auto-guard-big ret=0
+[    1.177089][    T1] LAB-INSMOD-OK
+[    1.185711][  T105] reboot: Power down
+=== no-icc-guard f7f82663b8226f34e3be00ae9d150da686d771d848d889585b56b08b5b6f181c
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.206112][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.054210][    T1] Run /lab-init as init process
+[    1.143431][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.147685][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.148040][  T104] scmi_lab: LAB stage=0 ret=0 add=2 failed=0 users=0,0 writes=0 votes=0
+[    1.148250][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.148474][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.148525][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.148552][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.148563][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.148601][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.148684][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.148692][  T104] scmi_lab: LAB done no-icc-guard ret=0
+[    1.151632][    T1] LAB-INSMOD-OK
+[    1.160768][  T105] reboot: Power down
+=== no-table-guard c617dd79fbee3cacc7e6d3f25d1783f94a393d247416c5f27d6536309c1c7c16
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+[    0.000000][    T0] Machine model: linux,dummy-virt
+[    0.268407][    T1] initcall cpufreq_dt_platdev_init blacklisted
+[    1.215282][    T1] Run /lab-init as init process
+[    1.305421][  T104] scmi_lab: LAB add cpu=0 domain=0 ret=0
+[    1.315536][  T104] scmi_lab: LAB add cpu=6 domain=1 ret=0
+[    1.316430][  T104] scmi_lab: LAB stage=0 ret=0 add=2 failed=0 users=0,0 writes=0 votes=0
+[    1.316640][  T104] scmi_lab: LAB table domain=0 count=16 matched=16 turbo=0 nonzero=0
+[    1.316859][  T104] scmi_lab: LAB sweep domain=0 matched=16 sets=16 icc_writes=0 nr_opp=16
+[    1.316910][  T104] scmi_lab: LAB table domain=1 count=16 matched=16 turbo=2 nonzero=0
+[    1.316948][  T104] scmi_lab: LAB sweep domain=1 matched=14 sets=14 icc_writes=0 nr_opp=16
+[    1.316960][  T104] scmi_lab: LAB final rates=3532800000,4089600000 writes=0 votes=0
+[    1.316999][  T104] scmi_lab: LAB policy=0 related=0-5
+[    1.317093][  T104] scmi_lab: LAB policy=6 related=6-7
+[    1.317102][  T104] scmi_lab: LAB done no-table-guard ret=0
+[    1.320634][    T1] LAB-INSMOD-OK
+[    1.329539][  T106] reboot: Power down

@@ -1,0 +1,103 @@
+Subject: [PATCH LOCAL] cpufreq: scmi: Check CPU interconnects before registration
+
+An OPP table with peak bandwidths makes even the first dynamic OPP
+look up the CPU's interconnect paths. If a provider is not ready,
+policy initialization returns -EPROBE_DEFER. With no policy left,
+cpufreq_register_driver() returns -ENODEV instead. The driver core
+then has no reason to retry the SCMI client when the provider binds.
+
+Check the paths of matching CPUs before registering the driver. Only
+propagate deferral, as the OPP core does when allocating the table.
+This does not populate bandwidths in dynamic OPPs or vote on changes.
+---
+Local experiment only. Not tested on SM8750 hardware.
+
+diff --git a/drivers/cpufreq/scmi-cpufreq.c b/drivers/cpufreq/scmi-cpufreq.c
+index 4edb4f7a8aa97b2ee159286da891b6598e8b0ca4..3054ad21ab669fc508d46f98585ae23f274def83 100644
+--- a/drivers/cpufreq/scmi-cpufreq.c
++++ b/drivers/cpufreq/scmi-cpufreq.c
+@@ -395,15 +395,16 @@ static struct cpufreq_driver scmi_cpufreq_driver = {
+ 	.set_boost	= cpufreq_boost_set_sw,
+ };
+ 
+-static bool scmi_dev_used_by_cpus(struct device *scmi_dev)
++static int scmi_cpufreq_check_cpus(struct device *scmi_dev)
+ {
+ 	struct device_node *scmi_np = dev_of_node(scmi_dev);
+ 	struct device_node *cpu_np, *np;
+ 	struct device *cpu_dev;
+-	int cpu, idx;
++	bool found = false;
++	int cpu, idx, ret;
+ 
+ 	if (!scmi_np)
+-		return false;
++		return -ENODEV;
+ 
+ 	for_each_possible_cpu(cpu) {
+ 		cpu_dev = get_cpu_device(cpu);
+@@ -415,27 +416,36 @@ static bool scmi_dev_used_by_cpus(struct device *scmi_dev)
+ 		np = of_parse_phandle(cpu_np, "clocks", 0);
+ 		of_node_put(np);
+ 
+-		if (np == scmi_np)
+-			return true;
++		if (np != scmi_np) {
++			idx = of_property_match_string(cpu_np, "power-domain-names", "perf");
++			if (idx < 0)
++				continue;
++			np = of_parse_phandle(cpu_np, "power-domains", idx);
++			of_node_put(np);
++			if (np != scmi_np)
++				continue;
++		}
+ 
+-		idx = of_property_match_string(cpu_np, "power-domain-names", "perf");
+-		np = of_parse_phandle(cpu_np, "power-domains", idx);
+-		of_node_put(np);
++		found = true;
++		if (!of_property_present(cpu_np, "interconnects"))
++			continue;
+ 
+-		if (np == scmi_np)
+-			return true;
++		/* Registration loses the defer reason even if no policy survives. */
++		ret = dev_pm_opp_of_find_icc_paths(cpu_dev, NULL);
++		if (ret == -EPROBE_DEFER)
++			return dev_err_probe(scmi_dev, ret, "Waiting for CPU%d interconnects\n",
++					     cpu);
+ 	}
+ 
+ 	/*
+ 	 * Older Broadcom STB chips had a "clocks" property for CPU node(s)
+-	 * that did not match the SCMI performance protocol node, if we got
+-	 * there, it means we had such an older Device Tree, therefore return
+-	 * true to preserve backwards compatibility.
++	 * that did not match the SCMI performance protocol node. Allow
++	 * those older Device Trees even without a match.
+ 	 */
+-	if (of_machine_is_compatible("brcm,brcmstb"))
+-		return true;
++	if (found || of_machine_is_compatible("brcm,brcmstb"))
++		return 0;
+ 
+-	return false;
++	return -ENODEV;
+ }
+ 
+ static int scmi_cpufreq_probe(struct scmi_device *sdev)
+@@ -446,9 +456,13 @@ static int scmi_cpufreq_probe(struct scmi_device *sdev)
+ 
+ 	handle = sdev->handle;
+ 
+-	if (!handle || !scmi_dev_used_by_cpus(dev))
++	if (!handle)
+ 		return -ENODEV;
+ 
++	ret = scmi_cpufreq_check_cpus(dev);
++	if (ret)
++		return ret;
++
+ 	scmi_cpufreq_driver.driver_data = sdev;
+ 
+ 	perf_ops = handle->devm_protocol_get(sdev, SCMI_PROTOCOL_PERF, &ph);

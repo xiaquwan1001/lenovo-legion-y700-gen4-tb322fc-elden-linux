@@ -4,7 +4,7 @@
 
 [路线报告与验收依据](upstream/reports/elden-kernel-roadmap-20261231.md) · [日用验收原表](build/drafts/vk214-daily-acceptance.md) · [现行构建入口](build/scripts/build-kernel.sh) · [上游发信入口](upstream/README.md)
 
-本轮增量（2027-01-01）：26 个主题中 17 个已有原件、9 个仍占位。日用 [D03](daily-next/audio-haptics/README.md)、[D06](daily-next/media/README.md)、[D08](daily-next/suspend/README.md) 补齐入口，[日用直链回归](upstream/scripts/tests/test-daily-next-links.py)覆盖 11 篇正文。[生产 vk212 硬解](daily-next/media/reports/iris-vk212-20270101.md)两轮 H.264、HEVC 各 90/90 帧一致，不代签新核或双摄。保护线新增 [battmgr 限流重放](reliability-next/charge-limit/reports/icl-replay-decision-20261231.md)、[闪光灯关断重试与 NTC 在机核对](reliability-next/flash/reports/flash-stop-decision-20261231.md)、[GPU 冷却档在机核对](reliability-next/gpu-thermal/reports/gpu-bindings-20261231.md)和 [USB、UFS 板级供电对照](reliability-next/board-power/reports/rails-decision-20270101.md)；主线对齐新增 [AW99706 四版本对照](mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)。不迁移冻结项，不改投递或日用准入。
+本轮增量（2027-01-01）：26 个主题中 18 个已有原件、8 个仍占位。日用 [D03](daily-next/audio-haptics/README.md)、[D06](daily-next/media/README.md)、[D08](daily-next/suspend/README.md) 补齐入口，[日用直链回归](upstream/scripts/tests/test-daily-next-links.py)覆盖 11 篇正文。[生产 vk212 硬解](daily-next/media/reports/iris-vk212-20270101.md)两轮 H.264、HEVC 各 90/90 帧一致，不代签新核或双摄。保护线新增 [battmgr 限流重放](reliability-next/charge-limit/reports/icl-replay-decision-20261231.md)、[闪光灯关断重试与 NTC 在机核对](reliability-next/flash/reports/flash-stop-decision-20261231.md)、[GPU 冷却档在机核对](reliability-next/gpu-thermal/reports/gpu-bindings-20261231.md)、[USB、UFS 板级供电对照](reliability-next/board-power/reports/rails-decision-20270101.md)和 [SCMI 调频重试与带宽投票对照](reliability-next/cpu-opp/reports/scmi-decision-20270101.md)；主线对齐新增 [AW99706 四版本对照](mainline-next/display-input/reports/aw99706-probe-decision-20261231.md)。不迁移冻结项，不改投递或日用准入。
 
 **下表是迁移目的地，不是新的构建搜索路径。** [flash](reliability-next/flash/README.md) 已迁入 B18 备料和配套说明；空主题用 `.gitkeep` 占位。日用补丁、脚本、台账和历史证据仍以原路径为准。`-next` 表示并行布局，不指 Linux 的 `linux-next` 树。下表左列链接到目标，右列是后续各轮需要检查的来源，不能整目录照搬。
 
@@ -18,7 +18,7 @@
 | **B · [reliability-next](reliability-next/) 保护与恢复** | 不换主线也要验证的失效路径 | 保留触发条件、故障注入、负例和恢复读回 |
 | [flash](reliability-next/flash/) · [charge-limit](reliability-next/charge-limit/) · [pstore](reliability-next/pstore/) | 首批：关断、服务恢复重放、initrd 页重叠 | [灯控复核](upstream/reports/artifacts/vk216-p12-20261231/p2-f/README.md)、[电池](power/patches/)、[内核态草稿](general/drafts/)；取证通道仍归 [forensic](../forensic/) |
 | [gpu-thermal](reliability-next/gpu-thermal/) · [board-power](reliability-next/board-power/) | 按 speedbin 验证散热绑定；父电源和消费者 | [温控](thermal/)、[板级描述](dts/)、[互连](interconnect/) |
-| [watchdog](reliability-next/watchdog/) · [cpu-opp](reliability-next/cpu-opp/) | APSS 归属和 CPU 带宽回退分开验证 | [启动对照](dts/drafts/elden-wdt-scmi-b3-20261231/)、[SoC 系列](sm8750/) |
+| [watchdog](reliability-next/watchdog/) · [cpu-opp](reliability-next/cpu-opp/README.md) | APSS 归属和 CPU 带宽回退分开验证 | [启动对照](dts/drafts/elden-wdt-scmi-b3-20261231/)、[SoC 系列](sm8750/) |
 | [iris-shutdown](reliability-next/iris-shutdown/) · [usb-recovery](reliability-next/usb-recovery/) | Iris 暖启退出；USB 停机、隔离失败和恢复 | [Iris 暖启](reliability-next/iris-shutdown/reports/iris-kexec-quiesce-20261227.md)、[USB 故障实验](usb/reports/) |
 | **C · [mainline-next](mainline-next/) 主线对齐** | 哪项能复用，撤什么，保留什么 | [上游投递](upstream/)仍独立于替换验收 |
 | [baseline](mainline-next/baseline/) · [backports](mainline-next/backports/) · [board](mainline-next/board/) | 整树试迁、单项回移、板级节点与绑定分开 | [窗口重放](build/scripts/probe-vk216-window.py)、[对齐证据](upstream/reports/)、[板级系列](dts/drafts/) |
