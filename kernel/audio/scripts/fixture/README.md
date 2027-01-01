@@ -1,4 +1,6 @@
-# kernel/audio/scripts/fixture — 耳机 HPH / TX3 模拟麦 夹具（P0 host-only 骨架）
+# 耳机 HPH / TX3 模拟麦夹具
+
+[2026-12-31 设备报告](../../reports/audio-headset-fixture-20261231.md)区分 P1 机检与 P2 硬件环回；下方 P0 自测无需设备。
 
 来源 = `kernel/audio/drafts/fixture-draft-20261226.md`（§0/§3/§4/§5 P0/§7）。本目录只放**夹具**；
 既有指标件/裁决件（`../audio-metrics.py`、`../audio-path-verdict.sh`）不动。
@@ -11,7 +13,7 @@
 | `thresholds.env` | 门表（§4.2 T1–T14，机器可读，`FX_*` 可覆盖）+ 未标定门清单 + 恢复读回必查键 |
 | `cases/cases.tsv` | 用例表：`id / layer / device / hil / human / inject / metric / thresholds / desc` |
 | `gen-tones.py` | 确定性信号件生成（`tone1k` / `tone1k-L` / `tone1k-R` / `sweep` / `silence` / `noise` / `clip` / `harmonic`；`--all <dir>` 写标准 6 件 + `SHA256SUMS.txt`） |
-| `dev/*.sh` | 设备侧 POSIX sh：`dev-probe.sh` `dev-restore.sh` `dev-mixer-snapshot.sh` `dev-mixer-restore.sh` `dev-play-record.sh` `dev-loopback.sh` `dev-dmesg.sh` `dev-tx3-capture.sh` `dev-jack-probe.sh`（整文件 `device-ctl put` 到 `/tmp/eld-fx/` 再 `sh`） |
+| `dev/*.sh` | 设备侧 POSIX sh：`dev-probe.sh` `dev-restore.sh` `dev-mixer-snapshot.sh` `dev-mixer-restore.sh` `dev-play-record.sh` `dev-loopback.sh` `dev-aloop-probe.sh` `dev-dmesg.sh` `dev-tx3-capture.sh` `dev-jack-probe.sh`（整文件 `device-ctl put` 到 `/tmp/eld-fx/` 再 `sh`） |
 | `../audio-fixture-metrics.py` | 指标补件：`--split`（逐通道不混音 + `sep_db`）/ `--thd`（THD+N）/ `--sweep`（频响）/ `--selftest`（合成夹具 + 变异）；numpy 缺失时自动降级到标准库（`wave`+`math`+radix-2 FFT） |
 
 ## 常用命令（P0 = 0 设备窗口）

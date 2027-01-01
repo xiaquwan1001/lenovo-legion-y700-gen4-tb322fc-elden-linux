@@ -1,8 +1,8 @@
 # kernel audio 耳机 HPH / TX3 夹具上机（2026-12-31，P1 机检）
 
 - 结论数字：**P1 机检 9/9 PASS + 恢复读回 PASS；P2 HIL 2 项 BLOCKED（HIL 缺件）**。
-- 证据目录：`kernel/audio/reports/artifacts/audio-headset-fixture-20261231T122953Z/`
-  （`summary.txt`、`calibration.txt`、`mixer-before.txt`、`mixer-after.txt`、`restore.txt`、`SHA256SUMS.txt`）。
+- [夹具](../scripts/fixture/audio-fixture.sh) · [逐项汇总](artifacts/audio-headset-fixture-20261231T122953Z/summary.txt) · [标定](artifacts/audio-headset-fixture-20261231T122953Z/calibration.txt) · [混音器前](artifacts/audio-headset-fixture-20261231T122953Z/mixer-before.txt) / [后](artifacts/audio-headset-fixture-20261231T122953Z/mixer-after.txt) · [恢复读回](artifacts/audio-headset-fixture-20261231T122953Z/restore.txt)。
+- [完整窗口清单](artifacts/audio-headset-fixture-20261231T122953Z/SHA256SUMS.txt)含本地波形、指标与日志。2027-01-01 复核本地 181/181 项一致，其中 94 项可从 Git 直接校验，另 87 项未入库。干净检出不能用全量清单判定缺件。
 - 设备：TB322FC/elden，Linux 槽 `_b`，内核 `7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb`；
   tplg `c6fffdbc…73eb42`（stock，18236 B，130 控件，3 PCM），恢复读回后 tplg sha/尺寸/控件数/PCM 数一致。
 - 状态词边界：真 codec 模拟通路（HPH DAC/HPHL/HPHR、AMIC2 耳麦麦）与物理插拔 **未上机**；L4 听感 **未上机**，不写机判 PASS。
