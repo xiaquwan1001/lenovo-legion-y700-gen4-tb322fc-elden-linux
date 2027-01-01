@@ -1,0 +1,16 @@
+GTK row probe independent control (production kernel 7.4.0-rc6-debug-vk189...g0c176e8fd5eb, 2026-12-31 03:17 UTC)
+probe sha256: 0e507e0039368912dbe0efcf5c689e87360c3f149df1d82f5b0e1243f26b057b
+selftest: 9/9 PASS (build, zero, no_compiler, ok, upload, prime, run, download, cleanup)
+scenario: lock screen -> start gnome-control-center transient user unit behind lock -> run probe --row 蓝牙
+lock screen grab mean=1.82 (bright frac 0.008)
+after wtype shift (wake): dpms On, bl_power 0, grab mean=1.82 (still lock screen)
+after ydotool Space (unlock): grab mean=45.97 (bright frac 0.639), gnome-control-center Wi-Fi page visible
+probe result: rc=0, page_switch=ok, prime_rc=0, dev_rc=0
+device.log key lines:
+  row_centers= 250 380 510 770 900 1030 1160 1420 1550 1680
+  servo_steps=3 target_y=250 hovered_y=250 corrections=1
+  prime_index=0 prime_rc=0
+  servo_steps=6 target_y=510 hovered_y=510 corrections=9
+  run=1 dev_rc=0
+  page_switch=ok
+cleanup: transient cc unit stopped, gnome-control-center process 0

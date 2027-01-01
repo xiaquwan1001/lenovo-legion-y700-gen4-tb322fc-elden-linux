@@ -1,0 +1,77 @@
+#!/bin/bash
+# Can only validate a proven fresh production boot and unstage the matching sealed D01 window.
+set -euo pipefail
+umask 077
+export RUN=elden-20261231T033007Z TASK=D01 PHASE=baseline ROUND=${1:?round}
+export O=$PWD/device/out/daily-$RUN A=$PWD/kernel/build/reports/artifacts/daily-$RUN
+export SER=$DEV_LEASE_SERIAL
+[[ $DEV_LEASE_MODE == recover && $DEVICE_LOCK_HELD == 1 && $SER == "$(dev-lease serial elden)" && $ROUND =~ ^[123]$ ]]
+. device/scripts/lib-ssh.sh
+[[ $(dev-lease serial "$TAB") == "$SER" ]]
+export TAB
+R=$O/D01/round-$ROUND
+T=$A/D01/round-$ROUND
+export W E
+W=$(mktemp -d "$R/recovery.XXXXXXXXXX")
+E=$T/${W##*/}
+mkdir "$E"
+export DEVICE_CTL_OUT=$W/ctl
+ctl=device/scripts/device-ctl
+"$ctl" who >"$W/who"
+grep -q '状态 *: *在线（Linux）' "$W/who" && grep -q 'active槽 *: *_b' "$W/who" || exit 65
+col(){ awk -F '	' -v k="$1" '$1==k{print $2}' "$2"; }
+ref=$A/D00/window-baseline.tsv
+[[ $(sha256sum "$ref" |cut -c1-64) == 6a09966c77f79fb8c53095e0858dfc80c4d3e5204a7a1838ae7b7fd4b59dee79 ]]
+export UTS BOOT_ID
+UTS=$(col UTS "$ref")
+grep -Fq "内核=$UTS " "$W/who"
+check(){
+    "$ctl" ssh 'uname -r; cat /proc/sys/kernel/random/boot_id; cat /proc/cmdline; qbootctl -a |head -1; sha256sum /dev/disk/by-partlabel/boot_b /boot/grub/grub.cfg; findmnt -no SOURCE /' >"$W/identity"
+    python3 -B - "$W/identity" "$ref" "$T/pre.tsv" "$T/events.tsv" <<'PY'
+import re,sys,os
+from pathlib import Path
+a,b,c,d=map(Path,sys.argv[1:]);base=dict(s.split('\t') for s in b.read_text().splitlines()); pre=dict(s.split('\t') for s in c.read_text().splitlines())
+uts,bid,cmd,slot,boot,grub,root=a.read_text().splitlines()
+assert __debug__ and uts==base['UTS']==pre['UTS'] and slot=='Active slot: _b'
+assert root==base['ROOT'] and boot.split()[0]==base['BOOT_SHA'] and grub.split()[0]==base['GRUB_SHA']
+for k,v in [('androidboot.serialno',os.environ['SER']),('androidboot.slot_suffix','_b'),('elden_root','LABEL=linux')]:
+    assert [s for s in cmd.split() if s.startswith(k+'=')]==[k+'='+v]
+assert re.fullmatch('[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}',bid)
+if '-ram\t0\t' in d.read_text(): assert bid!=pre['BOOT_ID']
+assert bid not in [r.split('\t')[3] for r in d.read_text().splitlines() if '\tcandidate\t' in r]
+PY
+    id=$(awk 'NR==2{print}' "$W/identity")
+    [[ $(col BOOT_ID "$T/post.tsv") == "$id" ]]
+    [[ -z ${BOOT_ID:-} || $BOOT_ID == "$id" ]]
+    BOOT_ID=$id
+    printf 'UTS\t%s\nBOOT_ID\t%s\nSLOT\tb\nBOOT_SHA\t%s\nGRUB_SHA\t%s\n' "$UTS" "$BOOT_ID" "$(col BOOT_SHA "$ref")" "$(col GRUB_SHA "$ref")" >"$E/identity.tsv"
+}
+check
+printf 'production identity, slot and digests matched\n'
+"$ctl" ssh 'systemctl --failed --plain --no-legend --no-pager' >"$W/before-failed"
+prev=$(awk -F '	' '$2=="candidate" && $3~/g304cfe78173c$/ {print $4}' "$T/events.tsv" |sort -u)
+if [[ $prev =~ ^[0-9a-f-]{36}$ && $prev != "$BOOT_ID" ]]; then
+    # Only the candidate's own unit journal; preserve privately, whitelist in report.
+    prev=${prev//-/}
+    "$ctl" ssh "journalctl -q -b $prev --no-pager -o short-monotonic -u elden-vk217-bt.service -u elden-sensorspd.service -u bluetooth.service -u elden-hapticd.service" >"$W/units.log" || echo 'previous journal unavailable'
+fi
+"$ctl" ssh 'systemctl show elden-sensorspd -p ActiveState -p NRestarts -p DropInPaths; ps -eo comm | grep -cx hexagonrpcd-pat; stat -Lc %a:%U:%G /dev/fastrpc-adsp; journalctl -b -u elden-sensorspd --no-pager -o cat |grep -c "Permission denied" || :' >"$W/sensor.before"
+grep -Fxq removed "$T/baseline/trace-drop.txt"
+"$ctl" ssh 'set -eu; for f in /etc/elden-dpu-trace /run/elden-dpu-trace /etc/systemd/system/elden-dpu-trace.service /etc/systemd/system/multi-user.target.wants/elden-dpu-trace.service; do test ! -e "$f" && test ! -L "$f" || exit 1; done; cd /sys/kernel/tracing; test -z "$(ls -A instances)"; test "$(wc -l < kprobe_events)" = 0'
+grep -q '^unstage: absent;' "$T/baseline/unstage.txt"
+grep -Eq 'exit[[:space:]]+[1-9][0-9]*[[:space:]]+restore[[:space:]]+0[[:space:]]+last-mode[[:space:]]+production$' "$T/events.tsv"
+"$ctl" ssh 'systemctl is-active --quiet elden-sensorspd && test "$(systemctl show elden-sensorspd -p User --value)" = fastrpc && test -z "$(systemctl show elden-sensorspd -p DropInPaths --value)" && test "$(ps -eo comm |grep -cx hexagonrpcd-pat)" = 1 && systemctl is-active --quiet bluetooth && timeout 5 bluetoothctl show |grep -q "Powered: yes"'
+"$ctl" ssh 'systemctl show elden-hapticd -p ActiveState -p NRestarts -p SubState -p ExecMainStatus; systemctl show elden-sensorspd -p ActiveState -p NRestarts -p User -p DropInPaths; sha256sum /usr/local/sbin/elden-sensorspd-start /etc/systemd/system/elden-sensorspd.service' >"$E/services.txt"
+"$ctl" ssh 'if test -r /var/log/elden-hapticd.log; then tail -60 /var/log/elden-hapticd.log; fi' >"$W/haptic.log"
+check
+"$ctl" ssh 'systemctl --failed --plain --no-legend --no-pager' >"$W/failed"
+"$ctl" ssh 'test ! -e /usr/local/bin/elden-hapticd && test ! -L /usr/local/bin/elden-hapticd && test ! -e /etc/elden-vk217-window && test ! -e /usr/local/sbin/elden-sensorspd-ready && test ! -e /etc/systemd/system/elden-vk217-bt.service && test ! -L /etc/systemd/system/multi-user.target.wants/elden-vk217-bt.service && test ! -e /etc/systemd/system/elden-sensorspd.service.d && test ! -e /var/tmp/modules-deploy.tar.gz && test ! -e /run/user/1001/systemd/transient/elden-vk217-cc.service'
+printf 'window_files	absent
+failed	%s
+' "$(wc -l <"$W/failed")" >"$E/cleanup.tsv"
+"$ctl" ssh 'for f in /sys/class/drm/card*-DSI-*/dpms; do test ! -f "$f" || echo drm_dpms=$(cat "$f"); done; for f in /sys/class/backlight/*/bl_power; do test ! -f "$f" || echo bl_power=$(cat "$f"); done' >"$E/screen.txt"
+grep -Eq '^(drm_dpms=Off|bl_power=4)$' "$E/screen.txt"
+test ! -s "$W/failed"
+if grep -Eq '^(drm_dpms=On|bl_power=0)$' "$E/screen.txt"; then exit 65; fi
+(cd "$W"; sha256sum units.log haptic.log sensor.before before-failed failed identity who) >"$E/private.sha256"
+echo 'production readback; window absent, failed=0, screen off'

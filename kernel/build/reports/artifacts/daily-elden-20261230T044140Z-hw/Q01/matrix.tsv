@@ -1,0 +1,11 @@
+arm	UTS	refusal	using	registered	init	bad_unpack	panic_oops	sha256
+qfc-O1VN73/serial.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	0	0	0	2	0	0	10a85e52338af1a7f2583b95ff62f9f49d8ee76a0c795e757266a8a91a448b9d
+root/Image.guard.root.0x4ff00000.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	2	0	0	2	0	0	357c29830f17453f40ff087154b0adf291369c50cc0cb8ca365b4c58d26d014c
+reserved/Image.guard.reserved.0x4ff00000.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	1	0	0	2	0	0	c7e842db01dd3759289b0149501ccad52880283635127d9b0569ffa50c7caab7
+separate/Image.nonoverlap.reserved.0x4fc00000.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	0	1	1	2	0	0	4cd8d28e3e8bd6e437e7f4142526a9c8e747e2a1d97fc5674e65f4a8e14e4b43
+retain/Image.guard.root.0x4ff00000.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	2	0	0	2	0	0	55f824049f59ccc769efb197ecc04239c4db529f797c02aa6f14176728da89ae
+boundary/Image.guard.root.0x50104c00.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	2	0	0	2	0	0	97c9d699adf3db0f50c7df05926f47ea1edad99186170a04025d296aca6041fb
+bootconfig-tail/Image.guard.root.0x50105000.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	2	0	0	2	0	0	c772dfe3a1d0d5ff34eb75323ca9eb4b38c5ecca0e4b168916aea8dc8c871533
+negative/Image.expect-fail.root.0x4ff00000.log	7.4.0-debug-vk215-suspend-rustbinder-gedde0f152cd0	0	18	18	0	18	72	69b68d004a7fe739ff476a0cb5e61103007e954713ea008a23501d89194b5d2f
+kdump/serial-with-crashkernel.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	0	0	0	1	0	0	50d30b94fb60b70cdd948cce1f2a4d07bc2d387fe4b8099bee59af3ee66fca4a
+kdump/serial-without-crashkernel.log	7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034	0	0	0	1	0	0	a02d0106f1f18f60873fa136c9766c90c3ecf722ecb586a2a2ff91cb9b105116

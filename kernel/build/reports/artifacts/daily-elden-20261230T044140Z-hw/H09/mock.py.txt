@@ -1,0 +1,430 @@
+#!/usr/bin/python3
+"""Invoked only by run-mock.sh; pure fixture state machine, never execute ssh arguments."""
+import ast
+import csv
+import datetime as dt
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import subprocess as sp
+import sys
+import tarfile
+import time
+
+ROOT = Path('/work')
+OUT = Path('/out')
+F = os.environ
+SER = 'Fixture01'
+TAB = 'root@mock.invalid'
+TARGET = 'no-hardware'
+RUN = 'offline-fixture'
+PROD = '7.4.0-fixture-g0c176e8fd5eb'
+KERNEL = '7.4.0-fixture-candidate'
+BOOT = 'd726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41'
+GRUB = '1'*64
+CMD = 'console=tty0 elden_root=LABEL=linux androidboot.slot_suffix=_b crashkernel=640M'
+VM = KERNEL+' SMP preempt mod_unload aarch64'
+MODS = ['kernel/test.ko', 'kernel/net/test2.ko']
+SAVED = '/tmp/daily.MockDir123'
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha(p):
+    return digest(p.read_bytes())
+
+
+def ko(m):
+    return m.encode()+b'\0vermagic='+VM.encode()+b' \0'
+
+
+def bid(num):
+    return f'00000000-0000-4000-8000-{num:012d}'
+
+
+def tsv(data):
+    return ''.join(f'{k}\t{v}\n' for k, v in data.items())
+
+
+def new(path, data, mode=0o600):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(data)
+    path.chmod(mode)
+    return path
+
+
+def stub():
+    name, argv = sys.argv[1], sys.argv[2:]
+    case = F['CASE']
+    st = Path('state.json')
+    state = json.loads(st.read_text())
+    mode, seq = state['mode'], state['seq']
+    candidate = mode == 'candidate'
+    kernel = KERNEL if candidate else PROD
+    if candidate and case == 'wrong-uts':
+        kernel = '7.4.0-not-the-expected-kernel'
+    num = seq-1 if candidate and case == 'old-boot' else seq
+    if candidate and case == 'repeat-boot' and num > 2:
+        num = 2
+    serial = 'Other-fixture' if case == 'wrong-device' else SER
+    record = dict(case=case, tool=name, argv=argv, mode=mode, boot=num)
+    if name == 'probe':
+        record['env'] = {key:F[key] for key in ('PHASE','ROUND','E','W','IMG','UTS','TAB','BOOT_ID')}
+    with (OUT / 'argv.jsonl').open('a') as f:
+        print(json.dumps(record, ensure_ascii=False, separators=(',',':')), file=f)
+
+    def reply(text='', code=0):
+        st.write_text(json.dumps(state))
+        if text != '':
+            print(text)
+        raise SystemExit(code)
+
+    def change(to):
+        state.update(mode=to)
+        if to != 'bl':
+            state.update(seq=seq+1, uptime=60)
+        reply()
+
+    if name == 'device-ctl':
+        if argv == ['who']:
+            if mode in ('unknown', 'bl'):
+                reply('状态 : **SSH 不通**', 1)
+            slot = 'a' if case == 'active-a' else 'b'
+            reply(f'  状态     : 在线（Linux）  内核={kernel}  host=fixture\n  active槽 : _{slot} ✓')
+        if argv == ['--yes','boot-bootloader']:
+            assert mode in ('production','candidate')
+            change('bl')
+        if argv[0] == 'fb-boot':
+            assert mode == 'bl' and argv[1].endswith('/device/out/boot-elden-vk999999.img')
+            change('candidate')
+        if argv == ['wait-ssh','180']:
+            if candidate and case == 'ssh-timeout':
+                state.update(mode='unknown')
+                reply(code=124)
+            reply('up')
+        assert mode in ('production','candidate')
+        if argv[0] == 'put':
+            assert argv[2:] == [SAVED+'/inspect.sh','--mode','600']
+            assert Path(argv[1]).read_text() == Path('/work/inspect.source').read_text()
+            reply('put ok')
+        assert argv[0] == 'ssh' and len(argv) == 2
+        cmd = argv[1]
+        if cmd == 'sync && systemctl reboot':
+            change('production')
+        if cmd == 'uname -r; cat /proc/sys/kernel/random/boot_id; cat /proc/cmdline':
+            line = CMD + ' androidboot.serialno='+serial
+            if candidate and case == 'wrong-cmdline':
+                line = line.replace('640M','32M')
+            reply(kernel+'\n'+bid(num)+'\n'+line)
+        if cmd == 'mktemp -d /tmp/daily.XXXXXXXXXX':
+            reply(SAVED)
+        if cmd == f'rm -f -- {SAVED}/inspect.sh {SAVED}/inspect.sh.dctl-new && rmdir {SAVED}':
+            reply()
+        if cmd == 'cat /proc/sys/kernel/random/boot_id':
+            reply(bid(num))
+        if cmd == 'cut -d. -f1 /proc/uptime':
+            reply(state['uptime'])
+        assert cmd.startswith('sh '+SAVED+'/inspect.sh ')
+        sub = cmd.split()[2]
+        if sub == 'state':
+            bad = case == 'pre-sha' or (seq > 1 and case in ('restore-sha','double-fault'))
+            reply(tsv(dict(UTS=kernel, BOOT_ID=bid(num), BOOT_SHA='a'*64 if bad else BOOT,
+                           GRUB_SHA='e'*64 if seq > 1 and case == 'restore-grub' else GRUB)).rstrip())
+        if sub == 'power':
+            reply(tsv(dict(SOC=20 if case=='low-power' else 83, STATUS='Full', TEMP=283, ONLINE=1, ROOT='/dev/mock',
+                           JOBS=0, apt=0, dpkg=0, rsync=0))+'apt-get\t0')
+        if sub == 'settle':
+            reply('running')
+        if sub == 'failed':
+            if seq>1 and case=='failed-unit':
+                reply('unexpected.service loaded failed failed')
+            reply()
+        if sub == 'space':
+            assert cmd.split()[3] == KERNEL
+            reply('900000\n900000')
+        if sub == 'modules':
+            assert mode == 'production' and cmd.split()[3] == KERNEL
+            rows = [m+'\t'+digest(ko(m))+'\t'+VM for m in MODS]
+            if case == 'missing-module':
+                rows.pop()
+            if case == 'wrong-vermagic':
+                rows[0] += ' wrong'
+            if case == 'module-corrupt':
+                rows[0] = rows[0].replace(digest(ko(MODS[0])), '0'*64)
+            deps = [m+':' for m in MODS]
+            if case == 'missing-dep':
+                deps.pop()
+            reply('\n'.join(rows+['---DEP---']+deps))
+        assert candidate
+        if sub == 'dt':
+            reply('dt-mismatch',73) if case=='live-dt' else reply('lenovo,elden\nqcom,adreno-44050001\nqcom/sm8750/gen80000_zap.mbn\ndisabled\n00000000c20000000000000000400000')
+        if sub == 'sample':
+            early = state['uptime'] == 60
+            data = dict(UPTIME=state['uptime'], BOOT_ID=bid(num), phoc=1, phosh=1, ALSA=1)
+            state.update(uptime=180)
+            for key in ('phosh-osk-stevi','/dev/dri/renderD128','/dev/snd/controlC0','/dev/fastrpc-adsp'):
+                data[key] = 0 if early or case == 'nodes-not-ready' else 1
+            reply(tsv(data).rstrip())
+        if sub == 'dmesg':
+            reply('printk: debug: ignoring loglevel setting.\niommu: Default domain type: Translated\nRun /init as init process'+
+                  {'warning':'\nWARNING: fixture', 'kernel-bug':'\nBUG: fixture', 'iommu-fault':'\narm-smmu: context fault'}.get(case, ''))
+        if sub in ('services','deferred'):
+            reply('sample '+sub)
+    if name == 'fb-boot.sh':
+        assert mode == 'bl' and argv == ['--check']
+        reply('active=a', 1) if case=='bl-slot' else reply('[fb-guard] OK active=b')
+    if name == 'fbx':
+        assert mode == 'bl' and argv == ['reboot'] and F['TASK']=='D07'
+        change('production')
+    if name == 'deploy-modules.sh':
+        assert mode=='production' and F['TASK']=='D01' and F['DEPLOY_ANY_UTS']=='1'
+        assert argv == ['--bundle',F['O']+'/B01/stage/modules-'+KERNEL+'.tar.gz','--uts',KERNEL,'--target',TAB,'--lock']
+        reply('atomic fixture install')
+    if name == 'device-regression.sh':
+        assert argv in (['--quick','--json'], ['--ui','--json'])
+        names = 'ssh session failed-units windows screenshot topbar-color a11y audio lock-state ui-row'.split()
+        skip = {'ui-row'} if argv[0]=='--quick' else set()
+        if case=='core-skip':
+            skip.add('audio')
+        checks = [dict(name=n,status='SKIP' if n in skip else 'PASS') for n in names]
+        reply(json.dumps(dict(checks=checks, rc=0, ok=True, summary=dict(fail=0))))
+    if name == 'probe':
+        assert argv in (['run'],['restore'])
+        phase = 'candidate' if candidate else 'baseline'
+        assert F['PHASE']==phase and F['UTS']==kernel and F['TAB']==TAB and F['BOOT_ID']==bid(num)
+        assert F['IMG'].endswith('/device/out/boot-elden-vk999999.img')
+        for key in ('E','W'):
+            assert F[key].endswith('/'+F['TASK']+'/round-'+F['ROUND']+'/'+phase)
+        if candidate and argv==['run']:
+            if case in ('probe-error','double-fault'):
+                reply(code=37)
+            if case=='lost-mode':
+                state.update(mode='unknown')
+                reply(code=39)
+            if case=='probe-timeout':
+                time.sleep(5)
+                reply(code=99)
+            if case=='probe-signal':
+                os.kill(os.getppid(),signal.SIGTERM)
+                time.sleep(3)
+                reply(code=99)
+        if not candidate and argv == ['restore'] and case=='baseline-reboot':
+            state.update(seq=seq+1)
+        if candidate and argv==['restore'] and case=='cleanup-error':
+            reply(code=23)
+        reply('ok')
+    if name == 'fixture-screen-teardown.sh':
+        assert mode == 'production' and argv[0]=='--out'
+        if case=='blank-error':
+            reply('screen_teardown=FAIL',4)
+        new(Path(argv[1]) / 'restore/screen-teardown.txt', 'hostname=to-remove\ndrm_dpms='+('On' if case=='blank-lie' else 'Off')+'\n')
+        reply('screen_teardown=PASS')
+    reply('unexpected command',98)
+
+
+def setup(case, card):
+    root = ROOT / case
+    root.mkdir()
+    os.chdir(root)
+    home = new(root / 'home/.config/host-budget/devices.json', json.dumps({SER:dict(aliases=[TARGET],lock=
+               '/tmp/elden-device-root_mock_invalid.lock')})).parents[2]
+    os.environ['HOME'] = str(home)
+    A = root / 'kernel/build/reports/artifacts' / ('daily-'+RUN)
+    O = root / 'device/out' / ('daily-'+RUN)
+    E, W = A / card, O / card
+    env = dict(os.environ, SER=SER, RUN=RUN, TASK=card, TARGET=TARGET, TAB=TAB, CASE=case,
+               A=str(A),O=str(O),E=str(E),W=str(W))
+    for folder in (W,E):
+        folder.mkdir(parents=True,exist_ok=True)
+    new(root/'state.json', json.dumps(dict(mode='production',seq=1,uptime=60)))
+    new(root/'device/scripts/lib-device-lock.sh',Path('/in/lock.sh').read_text())
+    new(root/'device/scripts/lib-fastboot.sh','fbx() { /usr/bin/python3 -IB /in/mock.py fbx "$@"; }\n')
+    for path in ('device/scripts/device-ctl','device/scripts/device-regression.sh','device/scripts/fb-boot.sh',
+                 'device/scripts/fixture-screen-teardown.sh','kernel/build/scripts/deploy-modules.sh',str(W/'probe.sh')):
+        label = Path(path).name.removesuffix('.sh') if path.endswith('/probe.sh') else Path(path).name
+        new(root / path,'#!/bin/bash\nexec /usr/bin/python3 -IB /in/mock.py '+label+' "$@"\n',0o700)
+    window = new(O / 'H09/window.sh', Path('/in/window.sh').read_text())
+    assert sha(window)==sha(Path('/in/window.sh'))
+    plan = Path('/in/plan.md').read_text()
+    # Keep the original dependency graph; links to other repository trees are irrelevant here.
+    new(root / 'kernel/build/drafts/vk214-daily-acceptance.md',plan.replace('](','] ('))
+    new(root / 'kernel/build/scripts/daily-acceptance.py', Path('/in/plan.py').read_text())
+    image = new(Path('device/out/boot-elden-vk999999.img'), 'synthetic')
+    bundle = O / ('B01/stage/modules-'+KERNEL+'.tar.gz')
+    bundle.parent.mkdir(parents=True)
+    with tarfile.open(bundle,'w:gz') as tar:
+        for name in MODS:
+            m = tarfile.TarInfo('./'+name)
+            m.size=len(ko(name))
+            tar.addfile(m,io.BytesIO(ko(name)))
+    files = dict(IMG=image, BUNDLE=bundle.relative_to(root))
+    for k in 'DT IMAGE RD SLIM NEG'.split():
+        files[k] = new(Path('device/out') / k,'mock '+k)
+    identity = dict(VK='vk999999',BASE='38d060ca77529cafec597c5858bb937b4a774b27', HEAD='d'*40, TREE='c'*40,
+                    UTS=KERNEL,CMDLINE=CMD, MODULE_COUNT=len(MODS))
+    for k, v in files.items():
+        identity[k] = str(v)
+        identity[k+'_SHA256'] = sha(v)
+    body = tsv(identity)
+    if case == 'dup-identity':
+        body += 'UTS\t$(touch bad)\n'
+    if case == 'extra-key':
+        body += 'SURPRISE\t$(touch bad)\n'
+    if case == 'wrong-sha':
+        image.write_text('drift')
+    ids = new(A / 'B01/identity.tsv',body)
+    inputs = new(A / 'H00/source.tsv',''.join(k+'\t'+str(files[k])+'\t'+sha(files[k])+'\n' for k in ('RD','SLIM')))
+    new(A / 'B02/modules.txt',''.join('./'+n+'\n' for n in MODS))
+    refs = dict(H09=window,B01=ids,H00=inputs)
+    if card!='D00':
+        refs['D00'] = new(A / 'D00/window-baseline.tsv',tsv(dict(UTS=PROD,BOOT_ID=bid(0),BOOT_SHA=BOOT,
+                              GRUB_SHA=GRUB,SLOT='b',FAILED='-',ROOT='/dev/mock')))
+        new(O / 'D00/target.sha256',digest(SER.encode()))
+    records={}
+    for task in re.findall(r'^### ([A-Z][0-9]{2}) ',plan,re.M):
+        if task==card or (case=='missing-q01' and task=='Q01'):
+            break
+        report = new(A / task / 'result.md', '# '+task+' 1/1 SYNTHETIC\n'+(sha(refs[task]) if task in refs else 'fixture'))
+        records[task] = sha(report)
+    if case=='changed-b02':
+        (A / 'B02/result.md').write_text('changed')
+    if case=='unbound-identity':
+        ids.write_text(body.replace('d'*40,'b'*40))
+    # Synthetic immutable vector in private tmpfs only. Never open a real ledger.
+    (A / 'accepted.tsv').symlink_to(new(root / 'vector.tsv',tsv(records),0o400))
+    review = dict(RUN=RUN,TASK=card,TARGET=TARGET,TAB=TAB,PROBE_SHA256=sha(W/'probe.sh'),WINDOW_SHA256=sha(window),
+                  IDLE='confirmed',RECOVERY='confirmed',UNTIL=str(int(time.time())+85000))
+    review['PROBE_TIMEOUT'] = '1' if case=='probe-timeout' else '60'
+    if card=='D01':
+        ui = new(root/'phosh/gtk/gtk-10837/scripts/gtk4-row-probe.sh',
+                 '#!/bin/sh\n# forbidden gcc -O2 -o on-tablet\nexit 99\n' if case=='ui-blocked' else '#!/bin/sh\nexit 99\n')
+        review['UI_SHA256'] = sha(ui)
+    if case!='no-review':
+        new(W / 'review.tsv', tsv(review))
+    return env, window
+
+
+# (name, card, expected rc, RAM boots, ordinary reboots), no real devices.
+CASES = [
+    ('no-lease','D00',65,0,0), ('bad-owner','D00',65,0,0), ('short-ttl','D00',65,0,0),
+    ('invalid-card','D10',64,0,0), ('no-review','D00',70,0,0),
+    ('missing-q01','D00',65,0,0), ('changed-b02','D00',65,0,0), ('unbound-identity','D00',65,0,0),
+    ('dup-identity','D00',65,0,0), ('extra-key','D00',65,0,0), ('wrong-sha','D01',65,0,0),
+    ('ui-blocked','D01',65,0,0), ('active-a','D01',65,0,0), ('wrong-device','D01',65,0,0), ('pre-sha','D01',65,0,0), ('low-power','D00',65,0,0),
+    ('D00-ok','D00',0,0,1), ('D01-ok','D01',0,3,3), ('D09-ok','D09',0,1,1), ('D07-ok','D07',0,1,1),
+    ('missing-module','D01',65,0,0), ('wrong-vermagic','D01',65,0,0), ('module-corrupt','D01',65,0,0),
+    ('missing-dep','D01',65,0,0), ('bl-slot','D01',1,0,0), ('wrong-uts','D01',65,1,0),
+    ('old-boot','D01',65,1,0), ('repeat-boot','D01',65,2,1), ('ssh-timeout','D01',124,1,0),
+    ('probe-timeout','D01',124,1,1), ('probe-error','D01',37,1,1), ('probe-signal','D01',143,1,1), ('cleanup-error','D01',23,1,1),
+    ('double-fault','D01',37,1,1), ('lost-mode','D01',39,1,0), ('restore-sha','D01',65,1,1),
+    ('restore-grub','D01',65,1,1), ('failed-unit','D01',65,1,1), ('blank-error','D01',4,1,1),
+    ('blank-lie','D01',65,1,1), ('wrong-cmdline','D01',65,1,1), ('live-dt','D01',73,1,1),
+    ('kernel-bug','D01',65,1,1), ('iommu-fault','D01',65,1,1),
+    ('warning','D01',65,1,1), ('nodes-not-ready','D01',65,1,1), ('core-skip','D01',65,1,1),
+    ('baseline-reboot','D09',65,0,0),
+]
+
+
+def run_case(row):
+    name, card, expect, ram, reboot = row
+    env, window = setup(name,card)
+    wrapper = ['dev-lease','run','elden:'+RUN+'-'+('D01' if name=='bad-owner' else card),'-s',SER,'--mode','critical',
+               '--ttl','5m' if name=='short-ttl' else '24h','--']
+    if name=='no-lease':
+        wrapper=[]
+    argv = wrapper+['bash',str(window),card]
+    cmd = sp.run(argv,capture_output=True,text=True,timeout=55,env=env)
+    status = sp.run(['dev-lease','status','-s',SER,'--json'],capture_output=True,text=True,env=env,check=True)
+    leases = json.loads(status.stdout)['leases']
+    last = ','.join(x['state'] for x in leases) or '-'
+    records = [r for r in map(json.loads,(OUT / 'argv.jsonl').read_text().splitlines()) if r['case']==name]
+    calls = [(r['tool'],r['argv']) for r in records]
+    boots = sum(t=='device-ctl' and a[0]=='fb-boot' for t,a in calls)
+    soft = sum(a==['--yes','boot-bootloader'] for t,a in calls)
+    ordinary = sum(a==['ssh','sync && systemctl reboot'] or (t=='fbx' and a==['reboot']) for t,a in calls)
+    blank = sum(t=='fixture-screen-teardown.sh' for t,a in calls)
+    deploy = sum(t=='deploy-modules.sh' for t,a in calls)
+    sample = sum(a==['ssh','sh '+SAVED+'/inspect.sh sample'] for t,a in calls)
+    counts = [soft,boots,ordinary,deploy,sample,blank]
+    probes = [r['env']['PHASE']+r['env']['ROUND']+':'+r['argv'][0] for r in records if r['tool']=='probe']
+    errors=[]
+    def must(test,key):
+        if not test:
+            errors.append(key)
+    must(cmd.returncode==expect,'exit')
+    must(boots==ram and ordinary==reboot,'boot-count')
+    must(last==('recovery' if expect and wrapper else '-'),'critical-state')
+    must(not calls or calls[0]==('device-ctl',['who']),'first-who')
+    must(not Path('bad').exists(),'no-source')
+    if name in [c[0] for c in CASES[:12]]:
+        must(not calls,'before-device')
+    if not ram and name!='bl-slot':
+        must(soft==0,'pre-gate')
+    if not expect:
+        must(blank==reboot and sample==ram*2,'screen-samples')
+        must(deploy==int(card=='D01'),'deploy')
+        phases={'D01':['candidate1','candidate2','candidate3'], 'D00':['baseline1']}.get(card,['baseline1','candidate1'])
+        must(probes==[p+':'+a for p in phases for a in ('run','restore')],'probe-order')
+        must(soft==ram+int(card=='D07'),'soft-bl')
+        must(sum(a==['--ui','--json'] for t,a in calls)==int(card=='D01'),'ui')
+        must(sum(a==['--quick','--json'] for t,a in calls)==max(1,ram),'quick')
+        must(sum(a==['--check'] for t,a in calls)>=ram,'slot-check')
+        must(len({r['boot'] for r in records if r['tool']=='probe' and r['mode']=='candidate'})==ram,'unique-boots')
+        if card=='D09':
+            must(all(r['boot']==1 for r in records if r['mode']=='production' and r['tool']=='probe'),'A-same-boot')
+    if name in ('probe-error','probe-signal','double-fault','probe-timeout'):
+        must(probes==['candidate1:run','candidate1:restore'],'probe-cleanup')
+    e=Path(env['E'])
+    events=''.join(p.read_text() for p in sorted(e.glob('round-*/events.tsv')))
+    if name=='double-fault':
+        must('exit\t37\trestore\t65' in events,'both-failures')
+    must(all(SER not in p.read_text() and TAB not in p.read_text() and 'to-remove' not in p.read_text()
+             for p in e.rglob('*') if p.is_file()),'privacy')
+    forbidden = [a for _,a in calls if re.search(r'\b(flash|erase|format|set[-_]active|slot-switch|dd|kexec|edl)\b',' '.join(a))]
+    must(not forbidden,'forbidden-op')
+    with (OUT / 'events.txt').open('a') as f:
+        print('###',name,'argv='+json.dumps(argv),'rc='+str(cmd.returncode),'critical='+last,file=f)
+        print(cmd.stdout,cmd.stderr,events,sep='\n',file=f)
+    if errors:
+        print(name,errors,cmd.returncode,cmd.stderr,events[-700:],flush=True)
+    return [name,card,expect,cmd.returncode,len(calls),*counts,','.join(probes) or '-',last,len(forbidden),','.join(errors) or 'PASS']
+
+
+def main():
+    window = Path('/in/window.sh').read_text().split("<<'PY'\n",1)[1].removesuffix('PY\n')
+    body = ast.parse(window)
+    script = next(n.value.value for n in body.body if isinstance(n,ast.Assign) and getattr(n.targets[0],'id',None)=='REMOTE')
+    new(ROOT/'inspect.source',script)
+    sp.run(['sh','-n','/work/inspect.source'],check=True)
+    new(OUT/'argv.jsonl','')
+    print('start',dt.datetime.now(dt.UTC).isoformat(),'n=',len(CASES),flush=True)
+    print('sandbox: fresh proc, private work/home/board/dev, no bus or hardware clients, unshared network',flush=True)
+    print('window.sha256',sha(Path('/in/window.sh')),flush=True)
+    failure = 0
+    with (OUT / 'mock.tsv').open('x') as f:
+        w=csv.writer(f,delimiter='\t',lineterminator='\n')
+        w.writerow('case card expect rc calls soft ram reboot deploy samples blank probes lease_after forbidden verdict'.split())
+        for case in CASES:
+            result = run_case(case)
+            w.writerow(result)
+            f.flush()
+            failure += int(result[-1]!='PASS')
+            if failure:
+                print('stop at first failure; retain private case logs',flush=True)
+                break
+    print('end',dt.datetime.now(dt.UTC).isoformat(), 'failures=',failure,flush=True)
+    raise SystemExit(bool(failure))
+
+
+if __name__=='__main__':
+    assert ROOT in (Path.cwd(),*Path.cwd().parents) and OUT.is_dir() and Path('/mock/dev-lease').exists()
+    assert not Path('/dev/bus').exists() and not Path('/run').exists() and not Path('/home').exists()
+    assert all(not shutil.which(c) for c in ('adb','fastboot','ssh','scp','curl','sudo','dev-ctl'))
+    (stub if len(sys.argv)>1 else main)()

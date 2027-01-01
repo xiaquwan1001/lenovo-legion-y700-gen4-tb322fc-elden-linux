@@ -1,0 +1,27 @@
+BOOT_ID	81d3291f-0258-457f-abc8-f9e2255c8a03
+UTS	7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+BOOT_SHA	d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+GRUB_SHA	06c23a4097f374061efe5d88908a2f1791cb99dcb5ecc5f2223fc39aead4f3ab
+SLOT	b
+FAILED	-
+ROOT	/dev/sda17
+SOC	100
+STATUS	Charging
+TEMP	253
+ONLINE	1
+JOBS	0
+apt	0
+apt-get	0
+dpkg	0
+rsync	0
+free_kib	154146032
+modules	52
+phosh	0.59.0-1+b1
+phoc	0.59.0-1
+libegl-mesa0	26.3.2-2
+mesa-vulkan-drivers	26.3.2-2
+firmware-qcom-soc	unlisted
+fw.gen80000_zap.mbn	8cf4191428da972095df365f1d3b171f45bbed806d6c0f3310cfc4dee00e04ae
+egl.wayland	Adreno (TM) 830
+alsa	Lenovo-Y700-Gen4
+RECOVERY	GRUB default 0 vk212 / normal reboot to production / SSH via USB-NCM

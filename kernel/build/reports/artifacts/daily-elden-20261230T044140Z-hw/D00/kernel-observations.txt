@@ -1,0 +1,7 @@
+[    0.330918] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.336069] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.341214] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    0.346360] [    T101] DSI PLL(0) lock failed, status=0x00000000
+[    8.732834] [    T414] gc08a8 12-0031: error -ETIMEDOUT: Failed to read sensor ID
+[    8.733205] [    T414] gc08a8 12-0031: probe with driver gc08a8 failed with error -110
+[    9.770718] [    T744] pstore: Registered pstore_blk as persistent store backend

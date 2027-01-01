@@ -1,0 +1,21 @@
+hapticd_active=1 hapticd_exe=match restarts=0
+policy0	scmi	0 1 2 3 4 5
+policy6	scmi	6 7
+bt	no-powered-controller
+runtime_rc	1
+unit=elden-sensorspd
+ActiveState=active
+Result=success
+NRestarts=0
+ExecMainStatus=0
+sensorspd: ADSP access ready after 1s
+unit=elden-vk217-bt.service
+ActiveState=failed
+Result=exit-code
+NRestarts=0
+ExecMainStatus=66
+listener_count	1
+denied	0
+sensor_node	660:fastrpc:fastrpc
+configuration_missing=unknown-or-set
+address_match=0

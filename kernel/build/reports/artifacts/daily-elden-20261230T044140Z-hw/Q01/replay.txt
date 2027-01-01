@@ -1,0 +1,89 @@
+/home/xuqianhui/y700-elden/kernel/cache/trees/active/daily-elden-20261230T044140Z-B01/arch/arm64/boot/Image	65774080	4ceedeabd284fa6419366ee8e0d9e6a6fe8e160fe21dc2e89ba40497db11787e
+/home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/B01/neg/Image	65774080	161bd78bae0379e98622f56b7724bb7bae9a9d118a1c00e0494fa55850842f2b
+/home/xuqianhui/y700-elden/device/out/initramfs-slim.cpio.gz	1067651	48d950591f75855ee8e735ee6d74811759a6024b1409143660132893466910c8
+Q01 replay: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV
+ISIZE=1067651 BYTE_END=0x50104a83 BOUNDARY_START=0x50104c00
+bootconfig initrd bytes 1069096 tail_start 0x50105000
+TAIL_START=0x50105000 BC_SIZE=1069096
+[qemu] workdir=/home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/qfc-O1VN73
+[grub-arm64] 下载 https://mirrors.ustc.edu.cn/ubuntu-ports/pool/main/g/grub2-unsigned/grub-efi-arm64-bin_2.14-2ubuntu1_arm64.deb
+[grub-arm64] 解包 grub-efi-arm64-bin_2.14-2ubuntu1_arm64.deb
+[grub-arm64] 造大字字体 /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/qfc-O1VN73/grub-build/usr/share/grub/elden-big.pf2（40px ← DejaVuSansMono.ttf，287596 B）
+[grub-arm64] 补字体 /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/qfc-O1VN73/grub-build/usr/share/grub/unicode.pf2（取自宿主，2413171 B）
+[grub-arm64] 嵌入外部菜单 /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/qfc-O1VN73/menu.cfg（250 B）——设备上改不了，重建才生效
+[grub-arm64] grub-mkstandalone -O arm64-efi（模块 normal linux fdt ext2 fat disk part_gpt part_msdos search search_label search_fs_file echo test sleep reboot halt minicmd cat ls configfile font gfxterm all_video efi_gop）
+[grub-arm64] 自校验 PE machine = ARM64 ✔
+[grub-arm64] 产物 /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/qfc-O1VN73/grub-build/grubaa64.efi  7262208 B
+dffd193966639a660799becc4039d3286a6d3abf4b8ecb5b90fc4a5a5e241086  /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/qfc-O1VN73/grub-build/grubaa64.efi
+[qemu] 用时 12 s（上限 150s）
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+---- serial.log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/qfc-O1VN73/serial.log
+== FULL-CHAIN PASS (4/4)
+log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/root/Image.guard.root.0x4ff00000.log
+  refusal=2 registered=0 Run/init=2 unpack-failed=0 panic/oops=0
+PASS(guard): 整块 ramoops 被拒，initrd 完整解包并起进 /init
+log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/reserved/Image.guard.reserved.0x4ff00000.log
+  refusal=1 registered=0 Run/init=2 unpack-failed=0 panic/oops=0
+PASS(guard): 整块 ramoops 被拒，initrd 完整解包并起进 /init
+log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/separate/Image.nonoverlap.reserved.0x4fc00000.log
+  refusal=0 registered=1 Run/init=2 unpack-failed=0 panic/oops=0
+PASS(nonoverlap): 未重叠区正常注册 ramoops 且 initrd 完整解包
+log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/retain/Image.guard.root.0x4ff00000.log
+  refusal=2 registered=0 Run/init=2 unpack-failed=0 panic/oops=0
+PASS(guard): 整块 ramoops 被拒，initrd 完整解包并起进 /init
+log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/boundary/Image.guard.root.0x50104c00.log
+  refusal=2 registered=0 Run/init=2 unpack-failed=0 panic/oops=0
+PASS(guard): 整块 ramoops 被拒，initrd 完整解包并起进 /init
+log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/bootconfig-tail/Image.guard.root.0x50105000.log
+  refusal=2 registered=0 Run/init=2 unpack-failed=0 panic/oops=0
+PASS(guard): 整块 ramoops 被拒，initrd 完整解包并起进 /init
+log: /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/negative/Image.expect-fail.root.0x4ff00000.log
+  refusal=0 registered=18 Run/init=0 unpack-failed=18 panic/oops=54
+PASS(expect-fail): 基线内核被 ramoops 写坏 initrd/崩溃
+== 正例：crashkernel=640M
+  [with-crashkernel] qemu/timeout rc=0 log=/home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/kdump/serial-with-crashkernel.log
+== 阴性对照：无 crashkernel=
+  [without-crashkernel] qemu/timeout rc=0 log=/home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/kdump/serial-without-crashkernel.log
+  [with-crashkernel] CRASHKERNEL=671088640 IOMEM-LINES=1 RESULT=OK
+  [with-crashkernel] CMDLINE=acpi=off console=ttyAMA0,115200 earlycon=pl011,0x09000000 panic=-1 qemu_expect_crash=671088640 crashkernel=640M
+  [without-crashkernel] CRASHKERNEL=0 IOMEM-LINES=0 RESULT=OK
+  [without-crashkernel] CMDLINE=acpi=off console=ttyAMA0,115200 earlycon=pl011,0x09000000 panic=-1 qemu_expect_crash=0 
+RESULT=PASS（两组判据全绿；日志在 /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/kdump）
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/root/Image.guard.root.0x4ff00000.log
+uts=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/reserved/Image.guard.reserved.0x4ff00000.log
+uts=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+refusal=1 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/separate/Image.nonoverlap.reserved.0x4fc00000.log
+uts=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+refusal=0 using=1 registered=1 run_init=2 unpack_failed=0 panic_oops=0
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/retain/Image.guard.root.0x4ff00000.log
+uts=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/boundary/Image.guard.root.0x50104c00.log
+uts=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/bootconfig-tail/Image.guard.root.0x50105000.log
+uts=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+refusal=2 using=0 registered=0 run_init=2 unpack_failed=0 panic_oops=0
+[    0.000000][    T0] Load bootconfig: 19 bytes 3 nodes
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/negative/Image.expect-fail.root.0x4ff00000.log
+uts=7.4.0-debug-vk215-suspend-rustbinder-gedde0f152cd0
+refusal=0 using=18 registered=18 run_init=0 unpack_failed=18 panic_oops=54
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/kdump/serial-with-crashkernel.log
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+QEMU-INIT=alive kernel=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+QEMU-CRASHKERNEL=671088640
+QEMU-IOMEM-CRASH=d6000000-fdffffff : Crash kernel
+QEMU-IOMEM-CRASH-LINES=1
+QEMU-RESULT=OK
+== /home/xuqianhui/y700-elden/device/out/daily-elden-20261230T044140Z/Q01/replay-mkkzkV/kdump/serial-without-crashkernel.log
+[    0.000000][    T0] Linux version 7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034 (elden@y700) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Wed Dec 30 15:51:57 CST 2026
+QEMU-INIT=alive kernel=7.4.0-debug-vk215-suspend-rustbinder-ge0b91505a034
+QEMU-CRASHKERNEL=0
+QEMU-IOMEM-CRASH-LINES=0
+QEMU-RESULT=OK
