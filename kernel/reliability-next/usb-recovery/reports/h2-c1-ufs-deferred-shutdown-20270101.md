@@ -31,6 +31,8 @@ python3 -B forensic/scripts/h2-ufs-late-qemu.py \
 
 每个例子的 `run.json`、串口摘录在 [artifacts 目录](artifacts/h2-c1-a43-deferred-shutdown-20270101/)，完整 serial.log 与 `blk.raw` 留在不入库的 `device/out/h2-ufs-late-v2/qemu/`。`count=2` 证明两次 QEMU 的 virtio 设备被暂存并走到补调函数；`restart` 恰在 LINE 之后打印，`poweroff` 不出现该行。未单独测试 64 上限溢出分支与真实 UFS。
 
+[后续 A4.5](h2-c1-ufs-pci-20270101.md) 换用 QEMU UFS-PCI，在同版 Image 上直接检查 WLUN 回调、内部返回值和控制器轨迹；这里的 virtio `count=2` 不作该项证据。
+
 ## 下一步（均未放行）
 
 1. 真实 `ufs_device_wlun` 的延迟补调仍需真机逐轮放行、同机 GPT/专用块备份、独立恢复演练与人工救援窗口；本报告不构成 A4.C/A4.F/timeout1 授权。

@@ -7,6 +7,7 @@
 | [H2-C1 UFS 同核对照 A4.2](reports/h2-c1-ufs-bundle-decision-20270101.md) | 两份 v2 镜像只差 32 B，核对模块、依赖与 QEMU 启动；跳过存储关机，禁止无人值守上机 |
 | [H2-C1 UFS 补调关机 A4.3](reports/h2-c1-ufs-deferred-shutdown-20270101.md) | 0002 补丁：commit 后补调 deferred shutdown，QEMU 5/5；真机 0 次、未部署 |
 | [H2-C1 UFS2 包离线复核 A4.4](reports/h2-c1-ufs2-bundle-20270101.md) | ufs2 本地包 7/7、模块 1513、full-chain 4/4；真机 0 次、未部署、未授权 |
+| [H2-C1 QEMU UFS-PCI A4.5](reports/h2-c1-ufs-pci-20270101.md) | 两版均能写 LINE 并复位，WLUN 关机 ufs1 0/5、ufs2 5/5；另组复跑一致，未上机 |
 | [Held-C VBUS 反例](reports/dwc3-v19-h2-held-c-20261229.md) | 单口注入下 VBUS 撤销与通知合并的反例 |
 | [DD 模型（12-30）](reports/dwc3-v19-h2-dd-model-20261230.md) | 58 例 DD 轨迹检查，保留 S1 重叠拒绝 |
 | [普通断开对照](reports/dwc3-v19-h2-single-20261229.md) | 12 次单伙伴实机停机与重启 |

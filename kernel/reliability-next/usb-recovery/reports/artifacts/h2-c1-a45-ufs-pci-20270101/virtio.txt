@@ -1,0 +1,5 @@
+restart 769eb2ef-2ba6-4362-b09d-ea9f007055a3 guest-reset <0>[    2.871756][    T1] reboot: Restarting system 43288c95870127208c2473ef3e62e36eb2b1cfb4df926c21a6423436125e7565
+restart 6b33863d-efac-4b6f-b483-cd9510360feb guest-reset <0>[    3.008032][    T1] reboot: Restarting system 5d2cce9f780e05781baab80aca78f78771abfc863bcefc64be93e29cfd680d2a
+command 9c247819-45d1-4381-a7db-fb54885683b1 guest-reset ARM c1e682bf6933755282654868ad9c487a489ffe239acf9342bfc1fadbddb9cc20
+poweroff ff963195-bc33-4f48-920f-d699de375995 guest-shutdown ARM 389be6acfcce104f5ea3b8e407829e90ec8e7853389d59e18163d0079b764cf0
+no-time c39aef73-4e15-4d4b-8e6f-8db7265adc16 guest-reset ARM f18bcb7797b1d2fbf463203bcdcfdfd48faca03d718c9741f3fbb317c952a788

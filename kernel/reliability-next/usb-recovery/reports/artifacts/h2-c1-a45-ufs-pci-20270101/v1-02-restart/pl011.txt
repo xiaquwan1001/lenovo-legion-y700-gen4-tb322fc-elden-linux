@@ -1,0 +1,28 @@
+<4>[    2.811984][   T95] ufshcd_pci: loading out-of-tree module taints kernel.
+<6>[    2.821373][   T95] ufshcd 0000:00:01.0: enabling device (0000 -> 0002)
+<6>[    2.836504][   T95] scsi host0: ufshcd
+<3>[    2.849043][   T95] ufshcd 0000:00:01.0: Undefined ref clk gating wait time, use default 255us
+<3>[    2.849584][   T95] ufshcd 0000:00:01.0: dme-get: attr-id 0x1581 failed 0 retries
+<3>[    2.849808][   T95] ufshcd 0000:00:01.0: dme-get: attr-id 0x1561 failed 0 retries
+<3>[    2.849834][   T95] ufshcd 0000:00:01.0: ufshcd_get_max_pwr_mode: invalid connected lanes value. rx=0, tx=0
+<3>[    2.849850][   T95] ufshcd 0000:00:01.0: ufshcd_device_params_init: Failed getting max supported power mode
+<3>[    2.850834][   T95] ufshcd 0000:00:01.0: ufshcd_query_attr_qword: opcode 0x04 for idn 48 failed, index 0, selector 0, err = 1
+<3>[    2.850892][   T95] ufshcd 0000:00:01.0: ufshcd_set_timestamp_attr: failed to set timestamp 1
+<5>[    2.864073][   T43] scsi 0:0:0:49488: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    2.875257][   T43] scsi 0:0:0:49476: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    2.882760][   T43] scsi 0:0:0:49456: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    2.892727][   T43] scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+<5>[    2.904850][   T67] sd 0:0:0:0: [sda] 256 4096-byte logical blocks: (1.05 MB/1.00 MiB)
+<5>[    2.905491][   T67] sd 0:0:0:0: [sda] Write Protect is off
+<7>[    2.905540][   T67] sd 0:0:0:0: [sda] Mode Sense: 00 5e 00 10
+<5>[    2.906111][   T67] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<5>[    3.064461][   T67] sd 0:0:0:0: [sda] Attached SCSI disk
+H2-UFS e81d056c54311dfcb3449664ee3d77ff2382d2222a9819f15a35b2d40f707395 sda 4096 0:0:0:49488
+H2-ARM dfb2c43b-c200-4217-9d58-7078e6ada695 8d2414bd668efc8a2fd462b9bbd2e2cffc3dfad413f0cc49205b30c4f207a563 7224cb22d2987615aac12a1ace3a0608c62367ac09d4aefff8430c13992d7808 console=ttyAMA0,115200 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 rdinit=/init h2_action=restart h2challenge=bca0247f-3995-47c2-8bc4-2532986152ae tp_printk
+ok
+H2-GO dfb2c43b-c200-4217-9d58-7078e6ada695
+<8>[    3.377118][    T1] reboot: Restarting system
+<4>[    3.381133][    T1] sd_begin: (sd_shutdown+0x0/0x140)
+<5>[    3.381943][    T1] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+<0>[    3.387528][    T1] reboot: Restarting system
+<4>[    3.396278][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0

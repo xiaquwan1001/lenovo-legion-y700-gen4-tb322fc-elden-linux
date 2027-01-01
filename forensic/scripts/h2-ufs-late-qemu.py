@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """QEMU-only validation of the C1 UFS-defer variant + h2_blk_late block witness.
 
-Uses a disposable initramfs, a fresh raw virtio-blk file, and normal reboot controls.
+Uses a disposable initramfs, a fresh raw disk, and normal reboot controls.
+Use --ufs-pci with the matching external ufshcd-pci.ko for UFS WLUN traces;
+otherwise the storage stand-in is virtio-blk (no UFS shutdown assertion).
 """
 import argparse
 import gzip
@@ -21,7 +23,9 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'kernel/usb/scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from h2_ufs_late_frame import ARM, LINE, SLOT_BYTES, decode
+import h2_ufs_pci as ufs
 
 MUSL = os.environ.get('MUSL_CC', str(Path.home() / 'toolchains/aarch64-linux-musl-cross/bin/aarch64-linux-musl-gcc'))
 # PL011 is an independent witness, never synthesized from the frame or run.json.
@@ -39,14 +43,15 @@ def require(cond, why):
         raise ValueError(why)
 
 
-def cmdline(case, challenge):
+def cmdline(case, challenge, pci=False):
     action = case if case in ('poweroff', 'command') else 'restart'
     return (f'console=ttyAMA0,115200 loglevel=8 ignore_loglevel console_msg_format=syslog '
             f'panic=-1 rdinit=/init h2_action={action} h2challenge={challenge}'
-            + (' printk.time=0' if case == 'no-time' else ''))
+            + (' printk.time=0' if case == 'no-time' else '') + (' tp_printk' if pci else ''))
 
 
 INIT = '''#!/bin/busybox sh
+set -e
 /bin/busybox --install -s /bin
 mount -t devtmpfs devtmpfs /dev
 mount -t proc proc /proc
@@ -56,7 +61,9 @@ exec </dev/null >&3 2>&1
 boot=$(cat /proc/sys/kernel/random/boot_id)
 challenge=$(tr ' ' '\\n' </proc/cmdline | sed -n 's/^h2challenge=//p')
 action=$(tr ' ' '\\n' </proc/cmdline | sed -n 's/^h2_action=//p')
-insmod /h2_blk_late.ko boot_id="$boot" challenge="$challenge" blkdev=/dev/vda offset=0
+{setup}
+insmod /h2_blk_late.ko boot_id="$boot" challenge="$challenge" blkdev="$blk" offset=0
+{probes}
 printf 'H2-ARM %s %s %s %s\\n' "$boot" "$(sha256sum /h2_blk_late.ko | cut -d' ' -f1)" "$(sha256sum /sys/firmware/fdt | cut -d' ' -f1)" "$(cat /proc/cmdline)"
 read -r -t 8 ack <&3
 [ "$ack" = ok ]
@@ -65,7 +72,7 @@ exec /late-pid1 "$action"
 '''
 
 
-def build(work, module, out):
+def build(work, module, out, pci=None):
     bb = work / 'busybox'
     if not bb.exists():
         data = gzip.decompress((ROOT / 'device/out/initramfs-slim.cpio.gz').read_bytes())
@@ -82,7 +89,10 @@ def build(work, module, out):
         shutil.copy(bb, root / 'bin/busybox')
         (root / 'bin/busybox').chmod(0o755)
         shutil.copy(module, root / 'h2_blk_late.ko')
-        (root / 'init').write_text(INIT)
+        if pci:
+            shutil.copy(pci, root / 'ufshcd-pci.ko')
+        (root / 'init').write_text(INIT.format(setup=ufs.SETUP if pci else 'blk=/dev/vda',
+                                               probes=ufs.PROBES if pci else ''))
         (root / 'init').chmod(0o755)
         sp.run([MUSL, '-static', '-O2', '-Wall', '-Wextra', '-Werror', '-o', root / 'late-pid1',
                 Path(__file__).with_name('h2-ufs-late-pid1.c')], check=True)
@@ -90,6 +100,8 @@ def build(work, module, out):
             if p.is_file() and p.name != 'bin/busybox':
                 os.utime(p, (0, 0))
         files = ['bin', 'bin/busybox', 'h2_blk_late.ko', 'init', 'late-pid1', 'dev', 'proc', 'sys']
+        if pci:
+            files.append('ufshcd-pci.ko')
         overlay = sp.run(['cpio', '--quiet', '-o', '--format=newc', '--owner=0:0', '--reproducible'],
                          cwd=root, input=('\n'.join(files) + '\n').encode(), check=True,
                          stdout=sp.PIPE).stdout
@@ -98,7 +110,7 @@ def build(work, module, out):
     return initrd
 
 
-def verify_result(meta, raw, slot):
+def verify_result(meta, raw, slot, *, scsi=None):
     """Check a completed run without starting QEMU or trusting saved LINE text."""
     case, boot, challenge = meta['case'], meta['boot'], meta['challenge']
     require(case in ('restart', 'command', 'poweroff', 'no-time'), 'unknown case')
@@ -113,7 +125,7 @@ def verify_result(meta, raw, slot):
     go = b'H2-GO ' + boot.encode() + b'\n'
     before, marker, after = normal.partition(go)
     require(marker and before.endswith(b'\n') and normal.count(b'H2-GO ') == 1, 'GO boundary')
-    identity = (boot, meta['module'], meta['fdt'], cmdline(case, challenge))
+    identity = (boot, meta['module'], meta['fdt'], cmdline(case, challenge, 'pci' in meta))
     require(re.findall(IDENTITY, before, re.M) == [tuple(s.encode() for s in identity)]
             and not re.search(IDENTITY, after, re.M), 'identity/cmdline')
     after_lines = after.splitlines(True)
@@ -124,6 +136,8 @@ def verify_result(meta, raw, slot):
     # The user-facility imitation must be visible, but must never count as truth.
     fake = rb'<8>' + (PLAIN if case != 'no-time' else rb'\[    T1\] reboot: Restarting system\n')
     require(sum(bool(re.fullmatch(fake, s)) for s in after_lines) == 1, 'PID1 imitation')
+    if 'pci' in meta:
+        ufs.check_shutdown(meta, raw, slot, scsi)
     if expect_line:
         return decode(slot, LINE, boot, challenge, truth[0], arm_end=meta['arm_end'])
     suffix = {'command': b"reboot: Restarting system with command 'h2-test'\n",
@@ -134,23 +148,31 @@ def verify_result(meta, raw, slot):
     return decode(slot, ARM, boot, challenge, arm_end=meta['arm_end'])
 
 
-def run(image, initrd, module, dest, case, challenge):
+def run(image, initrd, module, dest, case, challenge, pci=None):
     dest.mkdir()
     meta = dict(case=case, challenge=str(challenge), image=sha(image), module=sha(module),
                 initrd=sha(initrd), limit=45, shutdown=[], qmp=[], line_ns=None)
+    devices = ['-device', 'virtio-blk-device,drive=blk', '-device', 'virtio-rng-device']
+    if pci:
+        meta['pci'] = sha(pci)
+        meta['variant'] = ufs.variant(meta)
+        devices = ufs.DEVICES
     blk = dest / 'blk.raw'
     with blk.open('xb') as f:
         f.write(b'QEMU-H2-UFS-SENTINEL'.ljust(SLOT_BYTES, b'\0'))
-        f.truncate(1 << 20)
+        if pci:
+            f.write(ufs.TAIL)
+        else:
+            f.truncate(1 << 20)
     args = ['qemu-system-aarch64', '-M', 'virt,acpi=off', '-cpu', 'cortex-a72', '-m', '1536', '-smp', '4',
             '-kernel', str(image), '-initrd', str(initrd), '-no-reboot', '-nic', 'none',
             '-display', 'none', '-monitor', 'none', '-serial', 'stdio',
             '-qmp', 'unix:qmp,server=on,wait=off',
             '-drive', f'file={blk},format=raw,if=none,id=blk',
-            '-device', 'virtio-blk-device,drive=blk', '-device', 'virtio-rng-device',
-            '-append', cmdline(case, challenge)]
+            *devices, '-append', cmdline(case, challenge, pci)]
     serial = dest / 'serial.log'
-    with serial.open('xb') as log, (dest / 'stderr').open('xb') as err, socket.socket(socket.AF_UNIX) as qmp:
+    stderr = dest / 'stderr'
+    with serial.open('xb') as log, stderr.open('xb') as err, socket.socket(socket.AF_UNIX) as qmp:
         meta['start_ns'] = time.monotonic_ns()
         deadline = time.monotonic() + 45
         proc = sp.Popen(args, cwd=dest, stdin=sp.PIPE, stdout=log, stderr=err)
@@ -172,8 +194,13 @@ def run(image, initrd, module, dest, case, challenge):
                     require(len(found) == 1, 'unique identity')
                     boot, mod, fdt, cmd = (v.decode() for v in found[0])
                     cmd = cmd.rstrip('\r')
-                    require(sha(module) == mod and cmd == cmdline(case, challenge), 'identity/cmdline')
-                    arm = decode(blk.read_bytes()[:SLOT_BYTES], ARM, boot, str(challenge))
+                    require(sha(module) == mod and cmd == cmdline(case, challenge, pci), 'identity/cmdline')
+                    disk = blk.read_bytes()
+                    arm_slot = ufs.slot(disk) if pci else disk[:SLOT_BYTES]
+                    arm = decode(arm_slot, ARM, boot, str(challenge))
+                    if pci:
+                        ufs.check_arm(raw, meta['pci'])
+                        arm_trace = stderr.read_bytes()
                     meta.update(boot=boot, fdt=fdt, arm_ns=time.monotonic_ns(), arm_end=arm.end)
                     proc.stdin.write(b'ok\n')
                     proc.stdin.flush()
@@ -196,16 +223,29 @@ def run(image, initrd, module, dest, case, challenge):
             meta['stop_ns'] = time.monotonic_ns()
     raw = serial.read_bytes()
     meta['serial_sha256'] = hashlib.sha256(raw).hexdigest()
-    frame = verify_result(meta, raw, blk.read_bytes()[:SLOT_BYTES])
+    disk = blk.read_bytes()
+    final = ufs.slot(disk) if pci else disk[:SLOT_BYTES]
+    trace = None
+    if pci:
+        trace = stderr.read_bytes()
+        require(trace.startswith(arm_trace), 'QEMU UFS trace prefix changed')
+        # Export independent text streams, not summaries reconstructed from the frame.
+        (dest / 'pl011.txt').write_bytes(ufs.check_arm(raw, meta['pci']))
+        (dest / 'scsi.txt').write_bytes(trace)
+        meta.update(arm_hex=arm_slot.hex(), final_hex=final.hex(), scsi_arm_bytes=len(arm_trace),
+                    disk_sha256=hashlib.sha256(disk).hexdigest())
+    frame = verify_result(meta, raw, final, scsi=trace)
     meta['line'] = frame.line.decode() if frame.line else None
     if frame.line:
         meta['window'] = [frame.floor, frame.seq, frame.end]
     (dest / 'run.json').write_text(json.dumps(meta, indent=2) + '\n')
-    print('PASS', case, meta['boot'], meta['shutdown'], meta.get('line'), flush=True)
+    backend = {'v1': 'ufs1 (skip control)', 'v2': 'ufs2 (WLUN shutdown)'}.get(meta.get('variant'), 'virtio')
+    print('PASS', backend, case, meta['boot'], meta['shutdown'], meta.get('line'), flush=True)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--ufs-pci', type=Path, metavar='KO', help='QEMU-only ufshcd-pci.ko; use UFS, not virtio')
     p.add_argument('image', type=Path)
     p.add_argument('module', type=Path)
     p.add_argument('out', type=Path)
@@ -214,9 +254,10 @@ def main():
     a.out.mkdir(parents=True)
     work = a.out / 'work'
     work.mkdir()
-    guest = build(work, a.module.resolve(), a.out.resolve())
+    guest = build(work, a.module.resolve(), a.out.resolve(), a.ufs_pci)
     for i, case in enumerate(a.cases, 1):
-        run(a.image.resolve(), guest, a.module.resolve(), a.out.resolve() / f'{i:02d}-{case}', case, uuid.uuid4())
+        run(a.image.resolve(), guest, a.module.resolve(), a.out.resolve() / f'{i:02d}-{case}',
+            case, uuid.uuid4(), a.ufs_pci)
 
 
 if __name__ == '__main__':

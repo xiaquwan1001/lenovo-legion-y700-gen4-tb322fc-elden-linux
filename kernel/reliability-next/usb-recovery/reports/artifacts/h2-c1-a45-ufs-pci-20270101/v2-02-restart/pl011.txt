@@ -1,0 +1,38 @@
+<4>[    2.777764][   T95] ufshcd_pci: loading out-of-tree module taints kernel.
+<6>[    2.788226][   T95] ufshcd 0000:00:01.0: enabling device (0000 -> 0002)
+<6>[    2.800451][   T95] scsi host0: ufshcd
+<3>[    2.811590][   T95] ufshcd 0000:00:01.0: Undefined ref clk gating wait time, use default 255us
+<3>[    2.812012][   T95] ufshcd 0000:00:01.0: dme-get: attr-id 0x1581 failed 0 retries
+<3>[    2.812171][   T95] ufshcd 0000:00:01.0: dme-get: attr-id 0x1561 failed 0 retries
+<3>[    2.812193][   T95] ufshcd 0000:00:01.0: ufshcd_get_max_pwr_mode: invalid connected lanes value. rx=0, tx=0
+<3>[    2.812207][   T95] ufshcd 0000:00:01.0: ufshcd_device_params_init: Failed getting max supported power mode
+<3>[    2.813330][   T95] ufshcd 0000:00:01.0: ufshcd_query_attr_qword: opcode 0x04 for idn 48 failed, index 0, selector 0, err = 1
+<3>[    2.813389][   T95] ufshcd 0000:00:01.0: ufshcd_set_timestamp_attr: failed to set timestamp 1
+<5>[    2.825484][   T43] scsi 0:0:0:49488: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    2.835453][   T43] scsi 0:0:0:49476: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    2.842675][   T43] scsi 0:0:0:49456: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    2.851928][   T43] scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+<5>[    2.862372][   T68] sd 0:0:0:0: [sda] 256 4096-byte logical blocks: (1.05 MB/1.00 MiB)
+<5>[    2.862864][   T68] sd 0:0:0:0: [sda] Write Protect is off
+<7>[    2.862910][   T68] sd 0:0:0:0: [sda] Mode Sense: 00 5e 00 10
+<5>[    2.863460][   T68] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<5>[    2.912844][   T68] sd 0:0:0:0: [sda] Attached SCSI disk
+H2-UFS 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482 sda 4096 0:0:0:49488
+H2-ARM c4f1ac67-2535-4592-910e-730edf05f7b6 fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288 c131c024e55bd244a5057bb43159f3e8d41710d0d1eda931d56c964fe027b91a console=ttyAMA0,115200 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 rdinit=/init h2_action=restart h2challenge=a38cbe43-6caa-4d22-b934-381ac3d8fc77 tp_printk
+ok
+H2-GO c4f1ac67-2535-4592-910e-730edf05f7b6
+<8>[    3.224768][    T1] reboot: Restarting system
+<4>[    3.227887][    T1] sd_begin: (sd_shutdown+0x0/0x140)
+<5>[    3.228285][    T1] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+<0>[    3.233575][    T1] reboot: Restarting system
+<4>[    3.241563][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<6>[    3.241972][    T1] h2_deferred_shutdown_replay: count=1
+<4>[    3.242225][    T1] wl_begin: (ufshcd_wl_shutdown+0x0/0x110)
+<4>[    3.257621][    T1] pm_begin: (__ufshcd_wl_suspend+0x0/0x678) op=2
+<4>[    3.257929][    T1] pwr_begin: (ufshcd_set_dev_pwr_mode+0x0/0x1e0) mode=3
+<4>[    3.258472][    T1] pwr_end: (__ufshcd_wl_suspend+0x454/0x678 <- ufshcd_set_dev_pwr_mode) ret=0
+<4>[    3.258679][    T1] link_begin: (ufshcd_link_state_transition+0x0/0xe0) state=0
+<4>[    3.259843][    T1] link_end: (__ufshcd_wl_suspend+0x268/0x678 <- ufshcd_link_state_transition) ret=0
+<4>[    3.260090][    T1] pm_end: (ufshcd_wl_shutdown+0xc4/0x110 <- __ufshcd_wl_suspend) ret=0
+<4>[    3.260614][    T1] hba_end: (ufshcd_wl_shutdown+0x100/0x110 <- ufshcd_suspend.part.0) ret=0
+<4>[    3.261155][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
