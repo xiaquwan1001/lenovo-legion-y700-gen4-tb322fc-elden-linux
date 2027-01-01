@@ -1,5 +1,7 @@
 # pstore/ram: skip zones overlapping initrd — v2（struct range）
 
+**2027-01-01：已在 [v2 原线程](https://lore.kernel.org/linux-fsdevel/179879612053.2089272.13075932643942864559@mail.ustc.edu.cn/) 请求不要合入。** 只跳过相交的 zone 不能覆盖整块 no-map 预留失败的情况。[投递和归档](SENT.md)。
+
 状态（2026-12-31 核账）：**已发送**。`mail-schedule.timer` 于 **2026-12-30T01:07:02Z** 投出 3 封，SMTP 回执均 `Result: 250`，Message-ID `<20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>`；实发账已回填 `kernel/upstream/versions/send-log.tsv`，原始日志 `device/reports/artifacts/send-gate/logs/pstore-ram-initrd-overlap-v2-20261226-sent-20261230T010704Z.txt`。12-27 批准指纹与 `SEND.conf` 未变。独立基线预检和模拟投递见[排期记录](../../../upstream/reports/mail-schedule-recovery-20261229.md)。下方 12-27 机械读数是批准前的历史快照。
 
 ## 交付物

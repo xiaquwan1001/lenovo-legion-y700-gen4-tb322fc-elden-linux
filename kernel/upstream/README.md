@@ -67,6 +67,7 @@ bash scripts/send-gate.sh send --series $SER --dry-run
 ### 原线程回信与限频
 
 - [普通回信一次确认](reports/mail-reply-gate-decision-20270101.md#普通回信一次确认)：先机检、后展示全文和收件人。同版不另要审阅声明；机器回执过期只复验。须本人报送的发现不进队列，补丁不代签。见[操作步骤](../../upstream/etiquette/upstream-mail-ustc/SKILL.md#1-内核原线程回信)。
+- [2027-01-01 投递核账](reports/mail-reply-gate-decision-20270101.md#实际投递)：[pstore v2](https://lore.kernel.org/linux-fsdevel/179879612053.2089272.13075932643942864559@mail.ustc.edu.cn/)、[USB HS mux v19](https://lore.kernel.org/linux-usb/179879612125.2089501.12681367444182852555@mail.ustc.edu.cn/) 已请求暂缓合入，列表归档 7/7。AW99706 只交本人。
 - [生产限频](scripts/send/rate.py)不变。[一周影子对照](reports/mail-reply-gate-decision-20270101.md#限频对照)只记差异，不自动切换。
 
 ### 3.1 发信格式（2026-12-06 用户指示：参考 msm 系 cover 的写法）

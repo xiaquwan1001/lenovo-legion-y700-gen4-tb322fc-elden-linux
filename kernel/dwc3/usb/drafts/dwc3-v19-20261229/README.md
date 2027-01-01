@@ -1,5 +1,7 @@
 # dwc3 v19（2026-12-29）—— 4/4 封 SMTP 接受，4/4 封 lore 归档
 
+**2027-01-01：已在 [v19 原线程](https://lore.kernel.org/linux-usb/179879612125.2089501.12681367444182852555@mail.ustc.edu.cn/) 请求暂缓合入。** 原测试不足以证明切线前旧会话已结束。[投递和归档](SENT.md#暂缓合入)。
+
 - 系列：`dwc3-v19-20261229`（cover + 1/3..3/3，共 4 件），对 v18 的 Rob Herring 评审与
   sashiko 3/3 逐条返工；仍按 Thinh Nguyen 的要求由 `drivers/usb/roles/usb-hs-mux.c` 管
   mux + 两个 connector role switch，dwc3 core 相对 usb-testing 零改动。

@@ -6,3 +6,5 @@
 2026-12-30	series	kernel/general/drafts/pstore-ram-initrd-overlap-v2-20261226	8e6c3adc3a617e5bc13163945af4cbece30ee0f3	pstore-ram-initrd-overlap-v2-20261226	kernel/cache/src/mail-schedule-linux	-
 2026-12-31	series	kernel/dts/drafts/elden-dts-boot-draft-20261216	ca0eb21c27772d08352fa34281a7991ab1aaa898	elden-dts-boot-20261216	kernel/cache/src/mail-schedule-dts	-
 2026-12-31	reply	device/out/mail-20261216/reply-konrad-elden-dts	-	reply-konrad-elden-dts	-	elden-dts-boot-20261216
+2027-01-01	reply	device/out/mail-20270101/reply-pstore-v2-hold-20270101	-	reply-pstore-v2-hold-20270101	-	-
+2027-01-01	reply	device/out/mail-20270101/reply-dwc3-v19-hold-20270101	-	reply-dwc3-v19-hold-20270101	-	-

@@ -1,0 +1,55 @@
+[
+  {
+    "series": "reply-pstore-v2-hold-20270101",
+    "utc": "2027-01-01T09:35:20Z",
+    "strict_gate_utc": "2027-01-01T09:34:40Z",
+    "strict_gate_pass": 20,
+    "log": "2027-01-01-reply-pstore-v2-hold-20270101.log",
+    "log_sha256": "facc716dc3b796b91ed9d22a084a1f9dc41c99f4f6903d157c9ee84a40a7c349",
+    "log_extract": [
+      "[PASS] U22 receipt 校验通过",
+      "SHADOW (not enforced) old_blocked=False kind=reply shadow_reasons=[]",
+      "REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 0 封，上限 3",
+      "Message-ID: <179879612053.2089272.13075932643942864559@mail.ustc.edu.cn>",
+      "In-Reply-To: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>",
+      "收件人合计: 9 个",
+      "已发送 OK"
+    ],
+    "body_sha256_lf": "53bb4ad8323aafdafccc0c0b0c831973dbf5a0ae59ebc2f4d6bb312c70d2e735",
+    "lore": {
+      "linux-fsdevel": "<linux-fsdevel.vger.kernel.org>",
+      "linux-arm-msm": "<linux-arm-msm.vger.kernel.org>",
+      "lkml": "<linux-kernel.vger.kernel.org>"
+    },
+    "thread_before": 5,
+    "thread_after": 6,
+    "thread_read_at": "2027-01-01T09:37:25.729506+00:00"
+  },
+  {
+    "series": "reply-dwc3-v19-hold-20270101",
+    "utc": "2027-01-01T09:35:21Z",
+    "strict_gate_utc": "2027-01-01T09:34:40Z",
+    "strict_gate_pass": 20,
+    "log": "2027-01-01-reply-dwc3-v19-hold-20270101.log",
+    "log_sha256": "682cf835372431ceee0bbcf9f52e42b6a14e9c5124865a860d4d98e4c48affd4",
+    "log_extract": [
+      "[PASS] U22 receipt 校验通过",
+      "SHADOW (not enforced) old_blocked=False kind=reply shadow_reasons=[]",
+      "REPLY 类别=答复（不占人域/列表/系列族额度）：同一地址今日已 1 封，上限 3",
+      "Message-ID: <179879612125.2089501.12681367444182852555@mail.ustc.edu.cn>",
+      "In-Reply-To: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>",
+      "收件人合计: 11 个",
+      "已发送 OK"
+    ],
+    "body_sha256_lf": "2e6a0c0fd816e3c5f2448dd2745f2988979ac49246e075d122a60404e2a79e7e",
+    "lore": {
+      "linux-usb": "<linux-usb.vger.kernel.org>",
+      "linux-devicetree": "<devicetree.vger.kernel.org>",
+      "linux-arm-msm": "<linux-arm-msm.vger.kernel.org>",
+      "lkml": "<linux-kernel.vger.kernel.org>"
+    },
+    "thread_before": 7,
+    "thread_after": 8,
+    "thread_read_at": "2027-01-01T09:37:27.164810+00:00"
+  }
+]
