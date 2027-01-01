@@ -1,0 +1,3 @@
+<8>[    2.775591][    T1] reboot: Restarting system
+<0>[    2.780940][    T1] reboot: Restarting system
+<6>[    2.790819][    T1] h2_deferred_shutdown_replay: count=2

@@ -5,6 +5,7 @@ normal-reboot control. It does **not** deploy to production and does not prove
 the fenced-reboot root cause.
 
 - C1 variant patch: [kernel/usb/patches/h2-ufs-late/0001-h2-ufs-late-variant.patch](../../../usb/patches/h2-ufs-late/0001-h2-ufs-late-variant.patch)
+- Deferred-shutdown replay patch on top of 0001 (host/QEMU only, UTS `ufs2`): [0002-h2-ufs-late-replay-deferred-shutdown.patch](../../../usb/patches/h2-ufs-late/0002-h2-ufs-late-replay-deferred-shutdown.patch) — [report](../../../reliability-next/usb-recovery/reports/h2-c1-ufs-deferred-shutdown-20270101.md)
 - Module: [h2_blk_late.c](h2_blk_late.c), [Kbuild](Kbuild)
 - QEMU runner and negative-control PID 1: [h2-ufs-late-qemu.py](../../../../forensic/scripts/h2-ufs-late-qemu.py), [h2-ufs-late-pid1.c](../../../../forensic/scripts/h2-ufs-late-pid1.c)
 - Device normal-reboot control runner: [hs-mux-h2-ufs-late.sh](../../../usb/scripts/hs-mux-h2-ufs-late.sh)

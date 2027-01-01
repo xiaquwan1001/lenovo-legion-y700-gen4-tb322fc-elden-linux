@@ -1,0 +1,4 @@
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547  device/out/h2-ufs-late-v2-k/arch/arm64/boot/Image
+fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288  device/out/h2-ufs-late-v2/mod/h2_blk_late.ko
+c8ee0412eb8157cd761c79528b9f667c817ae452973b62ae87e6f3e0b6a70d14  kernel/usb/patches/h2-ufs-late/0001-h2-ufs-late-variant.patch
+4a083990259cd41eb077073a94e5e17a9919b98e507011273636e84ee690c099  kernel/usb/patches/h2-ufs-late/0002-h2-ufs-late-replay-deferred-shutdown.patch

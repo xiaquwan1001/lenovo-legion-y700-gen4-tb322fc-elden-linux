@@ -1,0 +1,33 @@
+{
+  "case": "restart",
+  "challenge": "9e274783-4317-44a8-9ead-6e165d6effd2",
+  "image": "0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547",
+  "module": "fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288",
+  "initrd": "ea0be966123b23f25956b193469bd67a90b10d796f12977301a65329ad483fa8",
+  "limit": 45,
+  "shutdown": [
+    "guest-reset"
+  ],
+  "qmp": [
+    {
+      "guest": true,
+      "reason": "guest-reset"
+    }
+  ],
+  "line_ns": null,
+  "start_ns": 97720488332174,
+  "boot": "015c4428-dd28-48d7-840a-464dc2180e59",
+  "fdt": "15302fa367a9bc72009a9b6f6a93fd51623db7aa5b175f316507ab6928df2df8",
+  "arm_ns": 97724954824096,
+  "arm_end": 305,
+  "go_ns": 97724954835047,
+  "rc": 0,
+  "stop_ns": 97725000648502,
+  "serial_sha256": "e55ce8cf59c505e53276d0223fd5bf22d673395de00c0e86974c8d992023ca50",
+  "line": "<0>[    2.970823][    T1] reboot: Restarting system\n",
+  "window": [
+    306,
+    306,
+    307
+  ]
+}

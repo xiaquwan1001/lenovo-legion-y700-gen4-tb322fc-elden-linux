@@ -1,0 +1,3 @@
+<8>[    2.733607][    T1] reboot: Restarting system
+<0>[    2.740915][    T1] reboot: Restarting system with command 'h2-test'
+<6>[    2.741346][    T1] h2_deferred_shutdown_replay: count=2

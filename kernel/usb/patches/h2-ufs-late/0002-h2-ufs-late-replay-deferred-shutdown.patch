@@ -1,0 +1,140 @@
+From: H2-C1 A4 experiment <h2-c1@elden.local>
+Subject: [EXPERIMENT ONLY] H2-C1 UFS-defer: replay deferred shutdown before restart
+
+On top of 0001-h2-ufs-late-variant.patch.  Instead of skipping
+ufs_device_wlun/virtio shutdown forever, record those devices during
+kernel_restart() and invoke their pm_runtime barrier + shutdown callbacks
+after h2_late_commit() and before machine_restart().  Non-restart paths
+(poweroff/halt/kexec) keep the original non-deferred shutdown order.
+Disposable lab variant; not for upstream or production deployment.
+
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -4875,6 +4875,59 @@
+  * device_shutdown - call ->shutdown() on each device to shutdown.
+  */
+ extern bool h2_defer_ufs_shutdown;
++extern bool h2_restart_path;
++
++#define H2_MAX_DEFERRED_DEVS 64
++static struct device *h2_deferred_devs[H2_MAX_DEFERRED_DEVS];
++static int h2_deferred_nr;
++
++static void h2_do_device_shutdown(struct device *dev)
++{
++	/* Don't allow any more runtime suspends */
++	pm_runtime_get_noresume(dev);
++	pm_runtime_barrier(dev);
++
++	if (dev->class && dev->class->shutdown_pre) {
++		if (initcall_debug)
++			dev_info(dev, "shutdown_pre\n");
++		dev->class->shutdown_pre(dev);
++	}
++	if (dev->bus && dev->bus->shutdown) {
++		if (initcall_debug)
++			dev_info(dev, "shutdown\n");
++		dev->bus->shutdown(dev);
++	} else if (dev->driver && dev->driver->shutdown) {
++		if (initcall_debug)
++			dev_info(dev, "shutdown\n");
++		dev->driver->shutdown(dev);
++	}
++}
++
++/* Replay shutdown callbacks deferred until after the late witness commit. */
++void h2_deferred_shutdown_replay(void)
++{
++	int i;
++
++	pr_info("h2_deferred_shutdown_replay: count=%d\n", h2_deferred_nr);
++
++	for (i = 0; i < h2_deferred_nr; i++) {
++		struct device *dev = h2_deferred_devs[i];
++		struct device *parent = get_device(dev->parent);
++
++		if (parent)
++			device_lock(parent);
++		device_lock(dev);
++		h2_do_device_shutdown(dev);
++		device_unlock(dev);
++		if (parent)
++			device_unlock(parent);
++		put_device(parent);
++		put_device(dev);
++		h2_deferred_devs[i] = NULL;
++	}
++	h2_deferred_nr = 0;
++}
++EXPORT_SYMBOL_GPL(h2_deferred_shutdown_replay);
+ 
+ void device_shutdown(void)
+ {
+@@ -4915,29 +4968,16 @@
+ 		device_lock(dev);
+ 
+ 		/* H2-C1 experimental variant: keep the UFS/block transport alive
+-		 * across the late log commit by deferring its shutdown callback.
+-		 * QEMU uses virtio-blk as the storage stand-in. */
+-		if (!(h2_defer_ufs_shutdown &&
+-		      ((dev->driver && !strcmp(dev->driver->name, "ufs_device_wlun")) ||
+-		       (dev->bus && !strcmp(dev->bus->name, "virtio"))))) {
+-			/* Don't allow any more runtime suspends */
+-			pm_runtime_get_noresume(dev);
+-			pm_runtime_barrier(dev);
+-
+-			if (dev->class && dev->class->shutdown_pre) {
+-				if (initcall_debug)
+-					dev_info(dev, "shutdown_pre\n");
+-				dev->class->shutdown_pre(dev);
+-			}
+-			if (dev->bus && dev->bus->shutdown) {
+-				if (initcall_debug)
+-					dev_info(dev, "shutdown\n");
+-				dev->bus->shutdown(dev);
+-			} else if (dev->driver && dev->driver->shutdown) {
+-				if (initcall_debug)
+-					dev_info(dev, "shutdown\n");
+-				dev->driver->shutdown(dev);
+-			}
++		 * across the late log commit, then replay their shutdown callbacks
++		 * before machine_restart(). QEMU uses virtio as the storage stand-in. */
++		if (h2_defer_ufs_shutdown && h2_restart_path &&
++		    ((dev->driver && !strcmp(dev->driver->name, "ufs_device_wlun")) ||
++		     (dev->bus && !strcmp(dev->bus->name, "virtio"))) &&
++		    h2_deferred_nr < H2_MAX_DEFERRED_DEVS) {
++			get_device(dev);
++			h2_deferred_devs[h2_deferred_nr++] = dev;
++		} else {
++			h2_do_device_shutdown(dev);
+ 		}
+ 
+ 		device_unlock(dev);
+--- a/kernel/reboot.c
++++ b/kernel/reboot.c
+@@ -88,6 +88,8 @@
+ EXPORT_SYMBOL_GPL(h2_late_commit);
+ bool h2_defer_ufs_shutdown;
+ EXPORT_SYMBOL_GPL(h2_defer_ufs_shutdown);
++bool h2_restart_path;
++void h2_deferred_shutdown_replay(void);
+ 
+ /**
+  *	emergency_restart - reboot the system
+@@ -302,6 +304,7 @@
+  */
+ void kernel_restart(char *cmd)
+ {
++	h2_restart_path = true;
+ 	kernel_restart_prepare(cmd);
+ 	do_kernel_restart_prepare();
+ 	migrate_to_reboot_cpu();
+@@ -313,6 +316,8 @@
+ 	kmsg_dump(KMSG_DUMP_SHUTDOWN);
+ 	if (h2_late_commit)
+ 		h2_late_commit();
++	h2_deferred_shutdown_replay();
++	h2_restart_path = false;
+ 	machine_restart(cmd);
+ }
+ EXPORT_SYMBOL_GPL(kernel_restart);
