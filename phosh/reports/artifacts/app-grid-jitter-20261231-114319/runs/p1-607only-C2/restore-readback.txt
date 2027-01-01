@@ -1,0 +1,46 @@
+[lock] acquired（1 pid=1401736）
+== sha256 phosh ==
+be751c9f541c1400ef90f576cdb03b88276e7ce4f29b7c469ba8fa83e9545559  /usr/libexec/phosh
+== sha256 phoc ==
+0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /usr/bin/phoc
+== dpkg phosh/phoc ==
+phoc	0.59.0-1
+phosh	0.59.0-1+b1
+== dpkg-divert phosh count ==
+0
+== apt-mark showhold ==
+iio-sensor-proxy
+libssc-bin
+libssc2
+== strings preloaded-icon count ==
+1
+== comm counts phosh/phoc/jitter-capture/uinput-touch ==
+phosh=1
+phoc=1
+jitter-capture=0
+uinput-touch=0
+== greetd ==
+active
+== wlr-randr ==
+    1904x3040 px, 165.000000 Hz (preferred, current)
+    1904x3040 px, 144.000000 Hz
+    1904x3040 px, 120.000000 Hz
+    1904x3040 px, 90.000000 Hz
+    1904x3040 px, 60.000000 Hz
+    1904x3040 px, 40.000000 Hz
+    1904x3040 px, 30.000000 Hz
+    1904x3040 px, 24.000000 Hz
+  Transform: 270
+  Scale: 3.199219
+== gsettings snapshot ==
+org.gnome.settings-daemon.peripherals.touchscreen orientation-lock=false
+org.gnome.desktop.session idle-delay=uint32 300
+org.gnome.desktop.interface cursor-size=24
+org.gnome.desktop.interface cursor-theme='Adwaita'
+== phoc TouchPoints ==
+Failed to connect to user scope bus via local transport: Operation not permitted (consider using --machine=<user>@.host --user to connect to bus of other user)
+== tmp residue ==
+app-grid-jitter-round.sh
+== tracefs state ==
+/sys/kernel/tracing/tracing_on=0
+/sys/kernel/tracing/events/drm/drm_vblank_event/enable=0

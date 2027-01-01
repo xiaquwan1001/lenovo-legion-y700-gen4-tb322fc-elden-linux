@@ -1,0 +1,443 @@
+{
+ "arm": "bothfixes",
+ "bg_rgb": [
+  88,
+  72,
+  8
+ ],
+ "capture_enabled": true,
+ "case": "C2",
+ "case_checks": [
+  {
+   "id": "C2.trace_max_gap_le_36_4",
+   "pass": false,
+   "threshold": "<=36.4",
+   "value": 54.547
+  },
+  {
+   "id": "C2.trace_gaps_gt_25_le_2",
+   "pass": false,
+   "threshold": "<=2（2026-12-31 标定：旧组合 r1=2、本轮组合 r2/r3=2）",
+   "value": 12
+  },
+  {
+   "id": "C2.row_reversals_eq_0",
+   "pass": true,
+   "threshold": "==0",
+   "value": 0
+  }
+ ],
+ "cross_axis": "y",
+ "crosscheck": {
+  "capture_suspect": {
+   "note": "capture max_frame_gap=54.691 vs vblank max=54.547（差 0.144 ms，阈 30.0）",
+   "value": false
+  },
+  "position_feature": {
+   "note": "t_rel_inject ±60 ms 窗口内的大间隙：{\"near_412ms\": [54.5], \"near_964ms\": [54.7, 25.2, 25.6, 28.6, 48.5]}",
+   "value": true
+  },
+  "same_event": {
+   "note": "trace gaps>25=12, 采集侧复现 12, 未复现 []",
+   "value": true
+  },
+  "same_order": {
+   "note": "单轮分析器不给臂序（§3.4 第 3 条需 ≥2 臂多轮；由 driver/summary 判定）",
+   "value": null
+  }
+ },
+ "delivery_pixel_diff_pct": 23.702,
+ "frames_median_gap": 31.67,
+ "gaps_gt_25": [
+  {
+   "ms": 38.051,
+   "t": 1668.384949,
+   "t_end": 1668.423,
+   "t_rel_inject": 0.496,
+   "t_start": 1668.384949
+  },
+  {
+   "ms": 52.39,
+   "t": 1668.423,
+   "t_end": 1668.47539,
+   "t_rel_inject": 0.534,
+   "t_start": 1668.423
+  },
+  {
+   "ms": 32.14,
+   "t": 1668.47539,
+   "t_end": 1668.50753,
+   "t_rel_inject": 0.5864,
+   "t_start": 1668.47539
+  },
+  {
+   "ms": 45.305,
+   "t": 1668.50753,
+   "t_end": 1668.552835,
+   "t_rel_inject": 0.6185,
+   "t_start": 1668.50753
+  },
+  {
+   "ms": 25.368,
+   "t": 1668.552835,
+   "t_end": 1668.578203,
+   "t_rel_inject": 0.6639,
+   "t_start": 1668.552835
+  },
+  {
+   "ms": 27.561,
+   "t": 1668.578203,
+   "t_end": 1668.605764,
+   "t_rel_inject": 0.6892,
+   "t_start": 1668.578203
+  },
+  {
+   "ms": 27.419,
+   "t": 1668.605764,
+   "t_end": 1668.633183,
+   "t_rel_inject": 0.7168,
+   "t_start": 1668.605764
+  },
+  {
+   "ms": 46.213,
+   "t": 1668.633183,
+   "t_end": 1668.679396,
+   "t_rel_inject": 0.7442,
+   "t_start": 1668.633183
+  },
+  {
+   "ms": 28.708,
+   "t": 1668.679396,
+   "t_end": 1668.708104,
+   "t_rel_inject": 0.7904,
+   "t_start": 1668.679396
+  },
+  {
+   "ms": 34.925,
+   "t": 1668.708104,
+   "t_end": 1668.743029,
+   "t_rel_inject": 0.8191,
+   "t_start": 1668.708104
+  },
+  {
+   "ms": 30.573,
+   "t": 1668.743029,
+   "t_end": 1668.773602,
+   "t_rel_inject": 0.854,
+   "t_start": 1668.743029
+  },
+  {
+   "ms": 33.579,
+   "t": 1668.773602,
+   "t_end": 1668.807181,
+   "t_rel_inject": 0.8846,
+   "t_start": 1668.773602
+  },
+  {
+   "ms": 54.691,
+   "t": 1668.807181,
+   "t_end": 1668.861872,
+   "t_rel_inject": 0.9182,
+   "t_start": 1668.807181
+  },
+  {
+   "ms": 25.22,
+   "t": 1668.861872,
+   "t_end": 1668.887092,
+   "t_rel_inject": 0.9729,
+   "t_start": 1668.861872
+  },
+  {
+   "ms": 25.575,
+   "t": 1668.887092,
+   "t_end": 1668.912667,
+   "t_rel_inject": 0.9981,
+   "t_start": 1668.887092
+  },
+  {
+   "ms": 28.628,
+   "t": 1668.912667,
+   "t_end": 1668.941295,
+   "t_rel_inject": 1.0237,
+   "t_start": 1668.912667
+  },
+  {
+   "ms": 29.059,
+   "t": 1668.941295,
+   "t_end": 1668.970354,
+   "t_rel_inject": 1.0523,
+   "t_start": 1668.941295
+  },
+  {
+   "ms": 29.629,
+   "t": 1668.970354,
+   "t_end": 1668.999983,
+   "t_rel_inject": 1.0814,
+   "t_start": 1668.970354
+  },
+  {
+   "ms": 30.618,
+   "t": 1668.999983,
+   "t_end": 1669.030601,
+   "t_rel_inject": 1.111,
+   "t_start": 1668.999983
+  },
+  {
+   "ms": 35.675,
+   "t": 1669.030601,
+   "t_end": 1669.066276,
+   "t_rel_inject": 1.1416,
+   "t_start": 1669.030601
+  },
+  {
+   "ms": 38.275,
+   "t": 1669.066276,
+   "t_end": 1669.104551,
+   "t_rel_inject": 1.1773,
+   "t_start": 1669.066276
+  },
+  {
+   "ms": 36.613,
+   "t": 1669.104551,
+   "t_end": 1669.141164,
+   "t_rel_inject": 1.2156,
+   "t_start": 1669.104551
+  },
+  {
+   "ms": 29.677,
+   "t": 1669.141164,
+   "t_end": 1669.170841,
+   "t_rel_inject": 1.2522,
+   "t_start": 1669.141164
+  },
+  {
+   "ms": 30.42,
+   "t": 1669.170841,
+   "t_end": 1669.201261,
+   "t_rel_inject": 1.2819,
+   "t_start": 1669.170841
+  },
+  {
+   "ms": 31.985,
+   "t": 1669.201261,
+   "t_end": 1669.233246,
+   "t_rel_inject": 1.3123,
+   "t_start": 1669.201261
+  },
+  {
+   "ms": 34.563,
+   "t": 1669.233246,
+   "t_end": 1669.267809,
+   "t_rel_inject": 1.3443,
+   "t_start": 1669.233246
+  },
+  {
+   "ms": 31.67,
+   "t": 1669.267809,
+   "t_end": 1669.299479,
+   "t_rel_inject": 1.3788,
+   "t_start": 1669.267809
+  },
+  {
+   "ms": 34.063,
+   "t": 1669.299479,
+   "t_end": 1669.333542,
+   "t_rel_inject": 1.4105,
+   "t_start": 1669.299479
+  },
+  {
+   "ms": 29.734,
+   "t": 1669.333542,
+   "t_end": 1669.363276,
+   "t_rel_inject": 1.4446,
+   "t_start": 1669.333542
+  }
+ ],
+ "global_centroid_delta": [
+  0.0,
+  0.0
+ ],
+ "max_frame_gap": 54.691,
+ "n_frames": 30,
+ "n_frames_present_ts": 32,
+ "n_frames_total": 32,
+ "n_frames_window": 30,
+ "n_gaps_gt_25": 29,
+ "n_rows": 3,
+ "roi_xywh": [
+  0,
+  0,
+  1904,
+  3040
+ ],
+ "round": "bothfixes-C2-bothfixes-r1",
+ "row_bands_cross": [
+  [
+   0,
+   2258
+  ],
+  [
+   2300,
+   2479
+  ],
+  [
+   2725,
+   2968
+  ]
+ ],
+ "row_detect": "ok",
+ "row_dy_max_step": 15.323,
+ "row_precision_px": [
+  1.0,
+  1.0
+ ],
+ "row_reversals": 0,
+ "row_steps_significant": 1,
+ "rows_source": "full",
+ "schema": "app-grid-jitter-metrics/1",
+ "scroll_axis": "x",
+ "steps": "15",
+ "swipe_end_xy": {
+  "declared_logical": [
+   500,
+   250,
+   300
+  ],
+  "declared_native": [
+   1104,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "swipe_start_xy": {
+  "declared_logical": [
+   500,
+   500
+  ],
+  "declared_native": [
+   304,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "t_content_end": 1668.326601,
+ "t_content_start": 1668.326601,
+ "t_inject_source": "inject.log:t_inject_start_uptime−(capture-meta uptime−mono)",
+ "t_inject_start": 1667.888982,
+ "t_trace_on": 1668.3389819999998,
+ "t_trace_on_rel_inject_ms": 450.0,
+ "thresholds": {
+  "axis_force": "x",
+  "band_floor": 1.0,
+  "band_min_h": 0,
+  "band_peak_frac": 0.05,
+  "bg_tol": 24,
+  "c1_min_trace_gap_ms": 60.0,
+  "c2_max_frame_gap_ms": 36.4,
+  "c2_max_gaps_gt_25": 1,
+  "c2_max_vblank_gaps_gt_25": 2,
+  "capture_suspect_ms": 30.0,
+  "content_start_px": 2.0,
+  "delivery_pixel_diff_pct": 5.0,
+  "delivery_pixel_diff_pct_floor": 5.0,
+  "gap_ms": 25.0,
+  "max_rows": 12,
+  "min_frames": 15,
+  "n0_max_abs_scroll_px": 1.0,
+  "n0_max_frame_gap_ms": 12.12,
+  "pos_412_ms": [
+   413.0,
+   60.0
+  ],
+  "pos_964_ms": [
+   966.0,
+   60.0
+  ],
+  "reversal_min_px": 2.0,
+  "same_event_frac": 0.5
+ },
+ "thresholds_calibrated": true,
+ "total_scroll_px": 15.323,
+ "total_scroll_px_max_abs": 15.323,
+ "ts_source": "present",
+ "vblank_events": 63,
+ "vblank_gaps_gt_25": [
+  {
+   "ms": 54.547,
+   "t_end": 1668.390298,
+   "t_rel_inject": 0.4468,
+   "t_start": 1668.335751
+  },
+  {
+   "ms": 30.303,
+   "t_end": 1668.426661,
+   "t_rel_inject": 0.5074,
+   "t_start": 1668.396358
+  },
+  {
+   "ms": 48.485,
+   "t_end": 1668.481207,
+   "t_rel_inject": 0.5437,
+   "t_start": 1668.432722
+  },
+  {
+   "ms": 42.425,
+   "t_end": 1668.559996,
+   "t_rel_inject": 0.6286,
+   "t_start": 1668.517571
+  },
+  {
+   "ms": 36.363,
+   "t_end": 1668.681209,
+   "t_rel_inject": 0.7559,
+   "t_start": 1668.644845
+  },
+  {
+   "ms": 30.303,
+   "t_end": 1668.747877,
+   "t_rel_inject": 0.8286,
+   "t_start": 1668.717573
+  },
+  {
+   "ms": 30.303,
+   "t_end": 1668.814543,
+   "t_rel_inject": 0.8953,
+   "t_start": 1668.78424
+  },
+  {
+   "ms": 48.486,
+   "t_end": 1668.869089,
+   "t_rel_inject": 0.9316,
+   "t_start": 1668.820603
+  },
+  {
+   "ms": 30.303,
+   "t_end": 1669.069091,
+   "t_rel_inject": 1.1498,
+   "t_start": 1669.038788
+  },
+  {
+   "ms": 36.365,
+   "t_end": 1669.111516,
+   "t_rel_inject": 1.1862,
+   "t_start": 1669.075151
+  },
+  {
+   "ms": 30.305,
+   "t_end": 1669.14788,
+   "t_rel_inject": 1.2286,
+   "t_start": 1669.117576
+  },
+  {
+   "ms": 30.303,
+   "t_end": 1669.275154,
+   "t_rel_inject": 1.3559,
+   "t_start": 1669.244851
+  }
+ ],
+ "vblank_max_gap": 54.547,
+ "vblank_median_gap": 6.062,
+ "verdict": "FAIL",
+ "verdict_reasons": [],
+ "warnings": []
+}

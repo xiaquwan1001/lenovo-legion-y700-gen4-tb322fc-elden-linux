@@ -1,0 +1,286 @@
+{
+ "arm": "stock",
+ "bg_rgb": [
+  88,
+  72,
+  8
+ ],
+ "capture_enabled": true,
+ "case": "C1",
+ "case_checks": [
+  {
+   "id": "C1.trace_gaps_gt_25_present",
+   "pass": true,
+   "threshold": ">=1",
+   "value": 8
+  },
+  {
+   "id": "C1.trace_max_gap_ge_60",
+   "pass": true,
+   "threshold": ">=60.0",
+   "value": 133.335
+  },
+  {
+   "id": "C1.capture_gap_observed",
+   "pass": true,
+   "threshold": ">=1",
+   "value": 10
+  }
+ ],
+ "cross_axis": "y",
+ "crosscheck": {
+  "capture_suspect": {
+   "note": "capture max_frame_gap=131.493 vs vblank max=133.335（差 -1.842 ms，阈 30.0）",
+   "value": false
+  },
+  "position_feature": {
+   "note": "t_rel_inject ±60 ms 窗口内的大间隙：{\"near_412ms\": [131.5], \"near_964ms\": [31.4, 34.2, 33.8, 38.6, 30.3, 30.3]}",
+   "value": true
+  },
+  "same_event": {
+   "note": "trace gaps>25=8, 采集侧复现 8, 未复现 []",
+   "value": true
+  },
+  "same_order": {
+   "note": "单轮分析器不给臂序（§3.4 第 3 条需 ≥2 臂多轮；由 driver/summary 判定）",
+   "value": null
+  }
+ },
+ "delivery_pixel_diff_pct": 23.488,
+ "frames_median_gap": 17.969,
+ "gaps_gt_25": [
+  {
+   "ms": 131.493,
+   "t": 1315.644483,
+   "t_end": 1315.775976,
+   "t_rel_inject": 0.4655,
+   "t_start": 1315.644483
+  },
+  {
+   "ms": 86.317,
+   "t": 1315.775976,
+   "t_end": 1315.862293,
+   "t_rel_inject": 0.597,
+   "t_start": 1315.775976
+  },
+  {
+   "ms": 86.71,
+   "t": 1315.862293,
+   "t_end": 1315.949003,
+   "t_rel_inject": 0.6833,
+   "t_start": 1315.862293
+  },
+  {
+   "ms": 47.4,
+   "t": 1315.949003,
+   "t_end": 1315.996403,
+   "t_rel_inject": 0.77,
+   "t_start": 1315.949003
+  },
+  {
+   "ms": 53.672,
+   "t": 1315.996403,
+   "t_end": 1316.050075,
+   "t_rel_inject": 0.8174,
+   "t_start": 1315.996403
+  },
+  {
+   "ms": 36.898,
+   "t": 1316.050075,
+   "t_end": 1316.086973,
+   "t_rel_inject": 0.8711,
+   "t_start": 1316.050075
+  },
+  {
+   "ms": 31.384,
+   "t": 1316.086973,
+   "t_end": 1316.118357,
+   "t_rel_inject": 0.908,
+   "t_start": 1316.086973
+  },
+  {
+   "ms": 34.16,
+   "t": 1316.118357,
+   "t_end": 1316.152517,
+   "t_rel_inject": 0.9394,
+   "t_start": 1316.118357
+  },
+  {
+   "ms": 33.758,
+   "t": 1316.152517,
+   "t_end": 1316.186275,
+   "t_rel_inject": 0.9735,
+   "t_start": 1316.152517
+  },
+  {
+   "ms": 38.562,
+   "t": 1316.186275,
+   "t_end": 1316.224837,
+   "t_rel_inject": 1.0073,
+   "t_start": 1316.186275
+  }
+ ],
+ "global_centroid_delta": [
+  0.0,
+  0.0
+ ],
+ "max_frame_gap": 131.493,
+ "n_frames": 33,
+ "n_frames_present_ts": 34,
+ "n_frames_total": 34,
+ "n_frames_window": 33,
+ "n_gaps_gt_25": 10,
+ "n_rows": 3,
+ "roi_xywh": [
+  0,
+  0,
+  1904,
+  3040
+ ],
+ "round": "stock-C1-stock-r1",
+ "row_bands_cross": [
+  [
+   0,
+   2258
+  ],
+  [
+   2300,
+   2479
+  ],
+  [
+   2725,
+   2968
+  ]
+ ],
+ "row_detect": "ok",
+ "row_dy_max_step": 28.722,
+ "row_precision_px": [
+  1.0,
+  1.0
+ ],
+ "row_reversals": 0,
+ "row_steps_significant": 3,
+ "rows_source": "full",
+ "schema": "app-grid-jitter-metrics/1",
+ "scroll_axis": "x",
+ "steps": "15",
+ "swipe_end_xy": {
+  "declared_logical": [
+   500,
+   250,
+   300
+  ],
+  "declared_native": [
+   1104,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "swipe_start_xy": {
+  "declared_logical": [
+   500,
+   500
+  ],
+  "declared_native": [
+   304,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "t_content_end": 1315.862293,
+ "t_content_start": 1315.644483,
+ "t_inject_source": "inject.log:t_inject_start_uptime−(capture-meta uptime−mono)",
+ "t_inject_start": 1315.1789760000001,
+ "t_trace_on": 1315.6389760000002,
+ "t_trace_on_rel_inject_ms": 460.0,
+ "thresholds": {
+  "axis_force": "x",
+  "band_floor": 1.0,
+  "band_min_h": 0,
+  "band_peak_frac": 0.05,
+  "bg_tol": 24,
+  "c1_min_trace_gap_ms": 60.0,
+  "c2_max_frame_gap_ms": 36.4,
+  "c2_max_gaps_gt_25": 1,
+  "c2_max_vblank_gaps_gt_25": 2,
+  "capture_suspect_ms": 30.0,
+  "content_start_px": 2.0,
+  "delivery_pixel_diff_pct": 5.0,
+  "delivery_pixel_diff_pct_floor": 5.0,
+  "gap_ms": 25.0,
+  "max_rows": 12,
+  "min_frames": 15,
+  "n0_max_abs_scroll_px": 1.0,
+  "n0_max_frame_gap_ms": 12.12,
+  "pos_412_ms": [
+   413.0,
+   60.0
+  ],
+  "pos_964_ms": [
+   966.0,
+   60.0
+  ],
+  "reversal_min_px": 2.0,
+  "same_event_frac": 0.5
+ },
+ "thresholds_calibrated": true,
+ "total_scroll_px": 72.405,
+ "total_scroll_px_max_abs": 72.405,
+ "ts_source": "present",
+ "vblank_events": 67,
+ "vblank_gaps_gt_25": [
+  {
+   "ms": 133.335,
+   "t_end": 1315.78751,
+   "t_rel_inject": 0.4752,
+   "t_start": 1315.654175
+  },
+  {
+   "ms": 78.788,
+   "t_end": 1315.872357,
+   "t_rel_inject": 0.6146,
+   "t_start": 1315.793569
+  },
+  {
+   "ms": 72.726,
+   "t_end": 1315.951145,
+   "t_rel_inject": 0.6994,
+   "t_start": 1315.878419
+  },
+  {
+   "ms": 42.425,
+   "t_end": 1315.999631,
+   "t_rel_inject": 0.7782,
+   "t_start": 1315.957206
+  },
+  {
+   "ms": 48.485,
+   "t_end": 1316.054176,
+   "t_rel_inject": 0.8267,
+   "t_start": 1316.005692
+  },
+  {
+   "ms": 30.303,
+   "t_end": 1316.090541,
+   "t_rel_inject": 0.8813,
+   "t_start": 1316.060238
+  },
+  {
+   "ms": 30.302,
+   "t_end": 1316.19357,
+   "t_rel_inject": 0.9843,
+   "t_start": 1316.163268
+  },
+  {
+   "ms": 30.302,
+   "t_end": 1316.229933,
+   "t_rel_inject": 1.0207,
+   "t_start": 1316.199632
+  }
+ ],
+ "vblank_max_gap": 133.335,
+ "vblank_median_gap": 6.062,
+ "verdict": "PASS",
+ "verdict_reasons": [],
+ "warnings": []
+}

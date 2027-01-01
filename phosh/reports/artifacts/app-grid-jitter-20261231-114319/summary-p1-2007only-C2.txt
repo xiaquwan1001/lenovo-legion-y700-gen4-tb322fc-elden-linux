@@ -1,0 +1,15 @@
+app-grid-jitter-fixture summary
+arm=2007only case=C2 rounds=3
+utc=2026-12-31 12:01:37
+
+[逐轮]
+  2007only-r1 SKIP
+  2007only-r2 FAIL
+  2007only-r3 FAIL
+
+[注]
+  thresholds_calibrated=false（草案 §4/§8.1 标定门：判据阈值需 P1 首轮上机标定）
+  L4 观感（人眼/外部录屏）不进机判门；无人工时只能写「机判指标收敛，观感未证实」
+
+[manual]
+  (L4 未做；如需填：明显/轻微/无 + 时机)

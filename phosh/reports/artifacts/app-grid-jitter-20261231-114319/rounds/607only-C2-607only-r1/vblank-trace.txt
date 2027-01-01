@@ -1,0 +1,74 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 62/62   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+            phoc-152650  [000] d.h3.  1554.428550: drm_vblank_event: crtc=0, seq=33936, time=1554894040701, high-prec=true
+            phoc-152650  [000] d.h3.  1554.434606: drm_vblank_event: crtc=0, seq=33937, time=1554900100192, high-prec=true
+            phoc-152650  [000] d.h3.  1554.483093: drm_vblank_event: crtc=0, seq=33945, time=1554948585900, high-prec=true
+            phoc-152650  [000] d.h3.  1554.489151: drm_vblank_event: crtc=0, seq=33946, time=1554954647580, high-prec=true
+          <idle>-0       [000] d.h4.  1554.513395: drm_vblank_event: crtc=0, seq=33950, time=1554978890435, high-prec=true
+          <idle>-0       [000] d.h4.  1554.519485: drm_vblank_event: crtc=0, seq=33951, time=1554984950498, high-prec=true
+          <idle>-0       [000] d.h4.  1554.555832: drm_vblank_event: crtc=0, seq=33957, time=1555021314683, high-prec=true
+          <idle>-0       [000] d.h4.  1554.561893: drm_vblank_event: crtc=0, seq=33958, time=1555027374665, high-prec=true
+          <idle>-0       [000] d.h4.  1554.610426: drm_vblank_event: crtc=0, seq=33966, time=1555075859623, high-prec=true
+    irq/231-dwc3-445     [000] D.h4.  1554.616434: drm_vblank_event: crtc=0, seq=33967, time=1555081921719, high-prec=true
+          <idle>-0       [000] d.h4.  1554.646751: drm_vblank_event: crtc=0, seq=33972, time=1555112224567, high-prec=true
+          <idle>-0       [000] d.h4.  1554.652815: drm_vblank_event: crtc=0, seq=33973, time=1555118285002, high-prec=true
+          <idle>-0       [000] d.h4.  1554.695227: drm_vblank_event: crtc=0, seq=33980, time=1555160709035, high-prec=true
+          <idle>-0       [000] d.h4.  1554.701288: drm_vblank_event: crtc=0, seq=33981, time=1555166770178, high-prec=true
+          <idle>-0       [000] d.h4.  1554.719471: drm_vblank_event: crtc=0, seq=33984, time=1555184951456, high-prec=true
+          <idle>-0       [000] d.h4.  1554.725535: drm_vblank_event: crtc=0, seq=33985, time=1555191013522, high-prec=true
+          <idle>-0       [000] d.h4.  1554.743718: drm_vblank_event: crtc=0, seq=33988, time=1555209195165, high-prec=true
+          <idle>-0       [000] d.h4.  1554.749782: drm_vblank_event: crtc=0, seq=33989, time=1555215255027, high-prec=true
+          <idle>-0       [000] d.h4.  1554.786121: drm_vblank_event: crtc=0, seq=33995, time=1555251618754, high-prec=true
+          <idle>-0       [000] d.h4.  1554.792208: drm_vblank_event: crtc=0, seq=33996, time=1555257679578, high-prec=true
+          <idle>-0       [000] d.h4.  1554.828577: drm_vblank_event: crtc=0, seq=34002, time=1555294044427, high-prec=true
+          <idle>-0       [000] d.h4.  1554.834610: drm_vblank_event: crtc=0, seq=34003, time=1555300104952, high-prec=true
+          <idle>-0       [000] d.h4.  1554.871034: drm_vblank_event: crtc=0, seq=34009, time=1555336468313, high-prec=true
+          <idle>-0       [000] d.h4.  1554.877067: drm_vblank_event: crtc=0, seq=34010, time=1555342528786, high-prec=true
+          <idle>-0       [000] d.h4.  1554.913441: drm_vblank_event: crtc=0, seq=34016, time=1555378892861, high-prec=true
+          <idle>-0       [000] d.h4.  1554.919499: drm_vblank_event: crtc=0, seq=34017, time=1555384953706, high-prec=true
+          <idle>-0       [000] d.h4.  1554.967983: drm_vblank_event: crtc=0, seq=34025, time=1555433438910, high-prec=true
+          <idle>-0       [000] d.h4.  1554.974110: drm_vblank_event: crtc=0, seq=34026, time=1555439498941, high-prec=true
+          <idle>-0       [000] d.h4.  1555.004318: drm_vblank_event: crtc=0, seq=34031, time=1555469802495, high-prec=true
+          <idle>-0       [000] d.h4.  1555.010378: drm_vblank_event: crtc=0, seq=34032, time=1555475863326, high-prec=true
+          <idle>-0       [000] d.h4.  1555.028564: drm_vblank_event: crtc=0, seq=34035, time=1555494045058, high-prec=true
+          <idle>-0       [000] d.h4.  1555.034633: drm_vblank_event: crtc=0, seq=34036, time=1555500106973, high-prec=true
+          <idle>-0       [000] d.h4.  1555.058874: drm_vblank_event: crtc=0, seq=34040, time=1555524349790, high-prec=true
+          <idle>-0       [000] d.h4.  1555.064939: drm_vblank_event: crtc=0, seq=34041, time=1555530410329, high-prec=true
+          <idle>-0       [000] d.h4.  1555.095243: drm_vblank_event: crtc=0, seq=34046, time=1555560713010, high-prec=true
+          <idle>-0       [000] d.h4.  1555.101305: drm_vblank_event: crtc=0, seq=34047, time=1555566772835, high-prec=true
+          <idle>-0       [000] d.h4.  1555.125609: drm_vblank_event: crtc=0, seq=34051, time=1555591016827, high-prec=true
+          <idle>-0       [000] d.h4.  1555.131677: drm_vblank_event: crtc=0, seq=34052, time=1555597077596, high-prec=true
+          <idle>-0       [000] d.h4.  1555.161928: drm_vblank_event: crtc=0, seq=34057, time=1555627380112, high-prec=true
+          <idle>-0       [000] d.h4.  1555.167953: drm_vblank_event: crtc=0, seq=34058, time=1555633439768, high-prec=true
+          <idle>-0       [000] d.h4.  1555.204321: drm_vblank_event: crtc=0, seq=34064, time=1555669804253, high-prec=true
+          <idle>-0       [000] d.h4.  1555.210362: drm_vblank_event: crtc=0, seq=34065, time=1555675865877, high-prec=true
+          <idle>-0       [000] d.H4.  1555.234609: drm_vblank_event: crtc=0, seq=34069, time=1555700107123, high-prec=true
+          <idle>-0       [000] d.h4.  1555.240702: drm_vblank_event: crtc=0, seq=34070, time=1555706167744, high-prec=true
+          <idle>-0       [000] d.h4.  1555.258876: drm_vblank_event: crtc=0, seq=34073, time=1555724350990, high-prec=true
+          <idle>-0       [000] d.h4.  1555.264957: drm_vblank_event: crtc=0, seq=34074, time=1555730410818, high-prec=true
+          <idle>-0       [000] d.h4.  1555.295243: drm_vblank_event: crtc=0, seq=34079, time=1555760714486, high-prec=true
+          <idle>-0       [000] d.h4.  1555.301289: drm_vblank_event: crtc=0, seq=34080, time=1555766774382, high-prec=true
+          <idle>-0       [000] d.h4.  1555.319471: drm_vblank_event: crtc=0, seq=34083, time=1555784956353, high-prec=true
+          <idle>-0       [000] d.h4.  1555.325513: drm_vblank_event: crtc=0, seq=34084, time=1555791018692, high-prec=true
+          <idle>-0       [000] d.h4.  1555.343765: drm_vblank_event: crtc=0, seq=34087, time=1555809200317, high-prec=true
+          <idle>-0       [000] d.h4.  1555.349779: drm_vblank_event: crtc=0, seq=34088, time=1555815261361, high-prec=true
+          <idle>-0       [000] d.h4.  1555.374023: drm_vblank_event: crtc=0, seq=34092, time=1555839503524, high-prec=true
+          <idle>-0       [000] d.h4.  1555.380059: drm_vblank_event: crtc=0, seq=34093, time=1555845564762, high-prec=true
+    irq/231-dwc3-445     [000] d.H4.  1555.416428: drm_vblank_event: crtc=0, seq=34099, time=1555881927580, high-prec=true
+          <idle>-0       [000] d.h4.  1555.422485: drm_vblank_event: crtc=0, seq=34100, time=1555887988479, high-prec=true
+          <idle>-0       [000] d.h4.  1555.446757: drm_vblank_event: crtc=0, seq=34104, time=1555912230924, high-prec=true
+          <idle>-0       [000] d.h4.  1555.452814: drm_vblank_event: crtc=0, seq=34105, time=1555918291063, high-prec=true
+          <idle>-0       [000] d.h4.  1555.483131: drm_vblank_event: crtc=0, seq=34110, time=1555948595593, high-prec=true
+          <idle>-0       [000] d.h4.  1555.489183: drm_vblank_event: crtc=0, seq=34111, time=1555954656329, high-prec=true
+          <idle>-0       [000] d.h4.  1555.513419: drm_vblank_event: crtc=0, seq=34115, time=1555978897666, high-prec=true
+          <idle>-0       [000] d.h4.  1555.519470: drm_vblank_event: crtc=0, seq=34116, time=1555984959147, high-prec=true

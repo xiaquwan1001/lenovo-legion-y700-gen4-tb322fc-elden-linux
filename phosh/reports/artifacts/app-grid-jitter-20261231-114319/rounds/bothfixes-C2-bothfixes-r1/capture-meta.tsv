@@ -1,0 +1,16 @@
+t_start_mono=1667.678982
+t_start_uptime=1667.670000
+paint_cursors=1
+orientation=raw
+t_end_mono=1670.031604
+t_end_uptime=1670.030000
+n_frames=32
+failures=0
+duration_s=2.250
+depth=1
+paint_cursors=1
+w=1904
+h=3040
+format=xbgr8888
+transform=3
+sha_mode=0

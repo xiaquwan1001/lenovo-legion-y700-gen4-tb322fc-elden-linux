@@ -1,0 +1,322 @@
+{
+ "arm": "stock",
+ "bg_rgb": [
+  88,
+  72,
+  8
+ ],
+ "capture_enabled": true,
+ "case": "N1",
+ "case_checks": [],
+ "cross_axis": "y",
+ "crosscheck": {
+  "capture_suspect": {
+   "note": "capture max_frame_gap=52.189 vs vblank max=48.486（差 3.703 ms，阈 30.0）",
+   "value": false
+  },
+  "position_feature": {
+   "note": "t_rel_inject ±60 ms 窗口内的大间隙：{\"near_412ms\": [43.0, 36.4], \"near_964ms\": [47.1, 33.5, 32.4, 30.3, 42.4]}",
+   "value": true
+  },
+  "same_event": {
+   "note": "trace gaps>25=9, 采集侧复现 9, 未复现 []",
+   "value": true
+  },
+  "same_order": {
+   "note": "单轮分析器不给臂序（§3.4 第 3 条需 ≥2 臂多轮；由 driver/summary 判定）",
+   "value": null
+  }
+ },
+ "delivery_pixel_diff_pct": 22.104,
+ "frames_median_gap": 20.657,
+ "gaps_gt_25": [
+  {
+   "ms": 43.032,
+   "t": 3903.769002,
+   "t_end": 3903.812034,
+   "t_rel_inject": 0.4573,
+   "t_start": 3903.769002
+  },
+  {
+   "ms": 42.621,
+   "t": 3903.812034,
+   "t_end": 3903.854655,
+   "t_rel_inject": 0.5004,
+   "t_start": 3903.812034
+  },
+  {
+   "ms": 52.189,
+   "t": 3903.854655,
+   "t_end": 3903.906844,
+   "t_rel_inject": 0.543,
+   "t_start": 3903.854655
+  },
+  {
+   "ms": 35.15,
+   "t": 3903.906844,
+   "t_end": 3903.941994,
+   "t_rel_inject": 0.5952,
+   "t_start": 3903.906844
+  },
+  {
+   "ms": 45.573,
+   "t": 3903.941994,
+   "t_end": 3903.987567,
+   "t_rel_inject": 0.6303,
+   "t_start": 3903.941994
+  },
+  {
+   "ms": 25.067,
+   "t": 3903.987567,
+   "t_end": 3904.012634,
+   "t_rel_inject": 0.6759,
+   "t_start": 3903.987567
+  },
+  {
+   "ms": 30.782,
+   "t": 3904.012634,
+   "t_end": 3904.043416,
+   "t_rel_inject": 0.701,
+   "t_start": 3904.012634
+  },
+  {
+   "ms": 31.011,
+   "t": 3904.043416,
+   "t_end": 3904.074427,
+   "t_rel_inject": 0.7317,
+   "t_start": 3904.043416
+  },
+  {
+   "ms": 33.366,
+   "t": 3904.074427,
+   "t_end": 3904.107793,
+   "t_rel_inject": 0.7628,
+   "t_start": 3904.074427
+  },
+  {
+   "ms": 29.261,
+   "t": 3904.107793,
+   "t_end": 3904.137054,
+   "t_rel_inject": 0.7961,
+   "t_start": 3904.107793
+  },
+  {
+   "ms": 42.692,
+   "t": 3904.137054,
+   "t_end": 3904.179746,
+   "t_rel_inject": 0.8254,
+   "t_start": 3904.137054
+  },
+  {
+   "ms": 35.493,
+   "t": 3904.179746,
+   "t_end": 3904.215239,
+   "t_rel_inject": 0.8681,
+   "t_start": 3904.179746
+  },
+  {
+   "ms": 34.456,
+   "t": 3904.215239,
+   "t_end": 3904.249695,
+   "t_rel_inject": 0.9036,
+   "t_start": 3904.215239
+  },
+  {
+   "ms": 47.149,
+   "t": 3904.249695,
+   "t_end": 3904.296844,
+   "t_rel_inject": 0.938,
+   "t_start": 3904.249695
+  },
+  {
+   "ms": 33.541,
+   "t": 3904.296844,
+   "t_end": 3904.330385,
+   "t_rel_inject": 0.9852,
+   "t_start": 3904.296844
+  },
+  {
+   "ms": 32.356,
+   "t": 3904.330385,
+   "t_end": 3904.362741,
+   "t_rel_inject": 1.0187,
+   "t_start": 3904.330385
+  },
+  {
+   "ms": 30.088,
+   "t": 3904.385701,
+   "t_end": 3904.415789,
+   "t_rel_inject": 1.074,
+   "t_start": 3904.385701
+  }
+ ],
+ "global_centroid_delta": [
+  0.0,
+  0.0
+ ],
+ "max_frame_gap": 52.189,
+ "n_frames": 43,
+ "n_frames_present_ts": 45,
+ "n_frames_total": 45,
+ "n_frames_window": 43,
+ "n_gaps_gt_25": 17,
+ "n_rows": 3,
+ "roi_xywh": [
+  0,
+  0,
+  1904,
+  3040
+ ],
+ "round": "N1-stock-r1",
+ "row_bands_cross": [
+  [
+   0,
+   2257
+  ],
+  [
+   2294,
+   2488
+  ],
+  [
+   2720,
+   2963
+  ]
+ ],
+ "row_detect": "ok",
+ "row_dy_max_step": 0.0,
+ "row_precision_px": [
+  1.0,
+  1.0
+ ],
+ "row_reversals": 0,
+ "row_steps_significant": 0,
+ "rows_source": "full",
+ "schema": "app-grid-jitter-metrics/1",
+ "scroll_axis": "x",
+ "steps": "15",
+ "swipe_end_xy": {
+  "declared_logical": [
+   500,
+   500,
+   300
+  ],
+  "declared_native": [
+   304,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "swipe_start_xy": {
+  "declared_logical": [
+   500,
+   250
+  ],
+  "declared_native": [
+   1104,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "t_content_end": null,
+ "t_content_start": null,
+ "t_inject_source": "inject.log:t_inject_start_uptime−(capture-meta uptime−mono)",
+ "t_inject_start": 3903.311671,
+ "t_trace_on": 3903.761671,
+ "t_trace_on_rel_inject_ms": 450.0,
+ "thresholds": {
+  "axis_force": "x",
+  "band_floor": 1.0,
+  "band_min_h": 0,
+  "band_peak_frac": 0.05,
+  "bg_tol": 24,
+  "c1_min_trace_gap_ms": 60.0,
+  "c2_max_frame_gap_ms": 36.4,
+  "c2_max_gaps_gt_25": 1,
+  "c2_max_vblank_gaps_gt_25": 2,
+  "capture_suspect_ms": 30.0,
+  "content_start_px": 2.0,
+  "delivery_pixel_diff_pct": 5.0,
+  "delivery_pixel_diff_pct_floor": 5.0,
+  "gap_ms": 25.0,
+  "max_rows": 12,
+  "min_frames": 15,
+  "n0_max_abs_scroll_px": 1.0,
+  "n0_max_frame_gap_ms": 12.12,
+  "pos_412_ms": [
+   413.0,
+   60.0
+  ],
+  "pos_964_ms": [
+   966.0,
+   60.0
+  ],
+  "reversal_min_px": 2.0,
+  "same_event_frac": 0.5
+ },
+ "thresholds_calibrated": true,
+ "total_scroll_px": 0.0,
+ "total_scroll_px_max_abs": 0.0,
+ "ts_source": "present",
+ "vblank_events": 88,
+ "vblank_gaps_gt_25": [
+  {
+   "ms": 36.364,
+   "t_end": 3903.817761,
+   "t_rel_inject": 0.4697,
+   "t_start": 3903.781397
+  },
+  {
+   "ms": 36.364,
+   "t_end": 3903.860186,
+   "t_rel_inject": 0.5122,
+   "t_start": 3903.823822
+  },
+  {
+   "ms": 48.486,
+   "t_end": 3903.914731,
+   "t_rel_inject": 0.5546,
+   "t_start": 3903.866245
+  },
+  {
+   "ms": 42.424,
+   "t_end": 3903.993519,
+   "t_rel_inject": 0.6394,
+   "t_start": 3903.951095
+  },
+  {
+   "ms": 30.305,
+   "t_end": 3904.114733,
+   "t_rel_inject": 0.7728,
+   "t_start": 3904.084429
+  },
+  {
+   "ms": 42.425,
+   "t_end": 3904.18746,
+   "t_rel_inject": 0.8334,
+   "t_start": 3904.145035
+  },
+  {
+   "ms": 30.302,
+   "t_end": 3904.254127,
+   "t_rel_inject": 0.9122,
+   "t_start": 3904.223824
+  },
+  {
+   "ms": 42.425,
+   "t_end": 3904.302613,
+   "t_rel_inject": 0.9485,
+   "t_start": 3904.260188
+  },
+  {
+   "ms": 30.302,
+   "t_end": 3904.369279,
+   "t_rel_inject": 1.0273,
+   "t_start": 3904.338977
+  }
+ ],
+ "vblank_max_gap": 48.486,
+ "vblank_median_gap": 6.062,
+ "verdict": "METRICS-ONLY",
+ "verdict_reasons": [],
+ "warnings": []
+}

@@ -1,0 +1,24 @@
+GTK !10837 / issue #8610 outbound readback (2026-12-31T10:40Z, direct API, read-only except DELETE probe)
+
+MR 665!10837: state=opened draft=false sha=ee5a21397b0ffcd6b1a4d7e93751f08204fdebf5
+  detailed_merge_status=unchecked merge_status=unchecked has_conflicts=false
+  updated_at=2026-12-28T11:43:29.888Z
+  head_pipeline=1174630 failed
+  description len=1159, differs from local MR-DESC.md (rewritten later; ends with
+  "Assisted-by: pi coding agent (LLM)" and "Closes #8610"; not overwritten by this run)
+
+Fork pipeline 41979 #1174630: sha=ee5a21397b status=failed finished=2026-12-28T12:06:11.813Z
+  jobs: success=16 manual=10 skipped=1 failed=1
+  only failed: 7599627 macos-arm64 (script_failure, get_sources 406 infra)
+  gnomeos-x86_64 job 7599620: success (per fork-ci-tuning-pipeline-1174630-20261228.md)
+Fork pipeline 1173787: sha=f9e07ddc77 status=failed
+Upstream 665 pipelines: same fork-namespace list (1174630, 1173787, 1162005, 1162004)
+
+Issue 665#8610: state=opened updated_at=2026-12-27T22:00:33.439Z
+  description len=1195, has_patch-proposal.diff link=False
+  tail disclosure: "AI disclosure: drafted with an LLM assistant; tested and reviewed by me."
+  notes total=9, non-system=0 (previous note 2977080 no longer present)
+  differs from local ISSUE-DESC.md (rewritten later; not overwritten by this run)
+
+DELETE projects/665/uploads/ae1743e3b13c8bea25c5fd1ed80d1602/patch-proposal.diff
+  -> HTTP 403 {"message":"403 Forbidden"}  (permission unresolved; fallback = link removed from description)

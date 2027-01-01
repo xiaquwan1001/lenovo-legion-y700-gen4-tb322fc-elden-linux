@@ -1,0 +1,14 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 2/2   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+          <idle>-0       [000] d.h4.  2642.995935: drm_vblank_event: crtc=0, seq=85821, time=2643469299273, high-prec=true
+          <idle>-0       [000] d.h4.  2643.001940: drm_vblank_event: crtc=0, seq=85822, time=2643475358218, high-prec=true

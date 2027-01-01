@@ -1,0 +1,51 @@
+Log of Meson test suite run on 2026-12-26T04:25:27.163079
+
+Inherited environment: HOME=/build-pms-418-rework2/home OLDPWD=/ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 PWD=/build-pms-418-rework2/build 
+
+==================================== 1/2 =====================================
+test:         unit - phosh-mobile-settings:application-sections
+start time:   04:25:27
+duration:     0.11s
+result:       exit status 0
+command:      G_TEST_SRCDIR=/build-pms-418-rework2/src/tests LSAN_OPTIONS=suppressions=/build-pms-418-rework2/src/data/leak-suppress.txt MS_FORCE_OSK=unknown MESON_TEST_ITERATION=1 LD_LIBRARY_PATH=/build-pms-418-rework2/build/libpms ASAN_OPTIONS=fast_unwind_on_malloc=0 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 NO_AT_BRIDGE=1 G_DEBUG=gc-friendly,fatal-warnings G_TEST_BUILDDIR=/build-pms-418-rework2/build/tests MALLOC_PERTURB_=101 MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 GSETTINGS_SCHEMA_DIR=/build-pms-418-rework2/build/data /build-pms-418-rework2/build/tests/test-application-sections
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02Sdf2a167f7c18db6ae872e9e4018ac3b9
+1..4
+# Start of phosh-mobile-settings tests
+# Start of application-sections tests
+ok 1 /phosh-mobile-settings/application-sections/sections-not-empty
+ok 2 /phosh-mobile-settings/application-sections/builders-are-set
+ok 3 /phosh-mobile-settings/application-sections/names-are-unique
+ok 4 /phosh-mobile-settings/application-sections/adaptive-section-registered
+# End of application-sections tests
+# End of phosh-mobile-settings tests
+==============================================================================
+
+==================================== 2/2 =====================================
+test:         unit - phosh-mobile-settings:force-adaptive
+start time:   04:25:27
+duration:     0.11s
+result:       exit status 0
+command:      G_TEST_SRCDIR=/build-pms-418-rework2/src/tests MS_FORCE_OSK=unknown MESON_TEST_ITERATION=1 LD_LIBRARY_PATH=/build-pms-418-rework2/build/libpms ASAN_OPTIONS=fast_unwind_on_malloc=0 MALLOC_PERTURB_=213 PYTHONDONTWRITEBYTECODE=yes MALLOC_CHECK_=2 GSETTINGS_BACKEND=memory GTK_A11Y=none UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 NO_AT_BRIDGE=1 G_DEBUG=gc-friendly,fatal-warnings G_TEST_BUILDDIR=/build-pms-418-rework2/build/tests LSAN_OPTIONS=suppressions=/build-pms-418-rework2/src/data/leak-suppress.txt MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 GSETTINGS_SCHEMA_DIR=/build-pms-418-rework2/build/data /build-pms-418-rework2/build/tests/test-force-adaptive
+----------------------------------- stdout -----------------------------------
+TAP version 14
+# random seed: R02S43c1e5e1a739a14f651ee328124f1764
+1..8
+# Start of phosh-mobile-settings tests
+# Start of force-adaptive tests
+ok 1 /phosh-mobile-settings/force-adaptive/add
+ok 2 /phosh-mobile-settings/force-adaptive/append-keeps-order
+ok 3 /phosh-mobile-settings/force-adaptive/add-is-idempotent
+ok 4 /phosh-mobile-settings/force-adaptive/remove
+ok 5 /phosh-mobile-settings/force-adaptive/remove-missing
+ok 6 /phosh-mobile-settings/force-adaptive/drops-duplicates
+ok 7 /phosh-mobile-settings/force-adaptive/empty-remove
+ok 8 /phosh-mobile-settings/force-adaptive/null-list
+# End of force-adaptive tests
+# End of phosh-mobile-settings tests
+==============================================================================
+
+
+Ok:                2   
+Fail:              0   

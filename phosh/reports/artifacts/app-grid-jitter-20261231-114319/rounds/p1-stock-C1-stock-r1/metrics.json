@@ -1,0 +1,135 @@
+{
+ "arm": "stock",
+ "capture_enabled": false,
+ "case": "C1",
+ "case_checks": [
+  {
+   "id": "C1.trace_gaps_gt_25_present",
+   "pass": true,
+   "threshold": ">=1",
+   "value": 3
+  },
+  {
+   "id": "C1.trace_max_gap_ge_60",
+   "pass": true,
+   "threshold": ">=60.0",
+   "value": 109.092
+  }
+ ],
+ "crosscheck": {
+  "capture_suspect": {
+   "note": "trace 缺失，无法判采集侧卡顿",
+   "value": null
+  },
+  "position_feature": {
+   "note": "t_rel_inject ±60 ms 窗口内的大间隙：{\"near_412ms\": [], \"near_964ms\": []}",
+   "value": false
+  },
+  "same_event": {
+   "note": "trace gaps>25=3, 采集侧复现 0, 未复现 []",
+   "value": true
+  },
+  "same_order": {
+   "note": "单轮分析器不给臂序（§3.4 第 3 条需 ≥2 臂多轮；由 driver/summary 判定）",
+   "value": null
+  }
+ },
+ "delivery_pixel_diff_pct": 23.234,
+ "n_rows": 0,
+ "round": "p1-stock-C1-stock-r1",
+ "row_detect": "none",
+ "row_dy_max_step": null,
+ "row_precision_px": null,
+ "row_reversals": null,
+ "rows_source": "none",
+ "schema": "app-grid-jitter-metrics/1",
+ "steps": "15",
+ "swipe_end_xy": {
+  "declared_logical": [
+   500,
+   250,
+   300
+  ],
+  "declared_native": [
+   1104,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "swipe_start_xy": {
+  "declared_logical": [
+   500,
+   500
+  ],
+  "declared_native": [
+   304,
+   1600
+  ],
+  "observed_disp_px": null
+ },
+ "t_content_end": null,
+ "t_content_start": null,
+ "t_inject_source": "inject.log:t_inject_start_uptime(assume boottime≈monotonic)",
+ "t_inject_start": 2201.77,
+ "t_trace_on": 2202.22,
+ "t_trace_on_rel_inject_ms": 450.0,
+ "thresholds": {
+  "band_floor": 1.0,
+  "band_min_h": 0,
+  "band_peak_frac": 0.05,
+  "bg_tol": 24,
+  "c1_min_trace_gap_ms": 60.0,
+  "c2_max_frame_gap_ms": 36.4,
+  "c2_max_gaps_gt_25": 1,
+  "c2_max_vblank_gaps_gt_25": 2,
+  "capture_suspect_ms": 30.0,
+  "content_start_px": 2.0,
+  "delivery_pixel_diff_pct": 5.0,
+  "delivery_pixel_diff_pct_floor": 5.0,
+  "gap_ms": 25.0,
+  "max_rows": 12,
+  "min_frames": 15,
+  "n0_max_abs_scroll_px": 1.0,
+  "n0_max_frame_gap_ms": 12.12,
+  "pos_412_ms": [
+   413.0,
+   60.0
+  ],
+  "pos_964_ms": [
+   966.0,
+   60.0
+  ],
+  "reversal_min_px": 2.0,
+  "same_event_frac": 0.5
+ },
+ "thresholds_calibrated": true,
+ "total_scroll_px": null,
+ "vblank_events": 122,
+ "vblank_gaps_gt_25": [
+  {
+   "ms": 109.092,
+   "t_end": 2202.360005,
+   "t_rel_inject": 0.4809,
+   "t_start": 2202.250913
+  },
+  {
+   "ms": 96.97,
+   "t_end": 2202.463037,
+   "t_rel_inject": 0.5961,
+   "t_start": 2202.366067
+  },
+  {
+   "ms": 30.304,
+   "t_end": 2202.656978,
+   "t_rel_inject": 0.8567,
+   "t_start": 2202.626674
+  }
+ ],
+ "vblank_max_gap": 109.092,
+ "vblank_median_gap": 6.061,
+ "verdict": "PASS",
+ "verdict_reasons": [],
+ "warnings": [
+  "warn:no-frames-tsv (capture disabled ⇒ trace-only verdict)"
+ ]
+}
