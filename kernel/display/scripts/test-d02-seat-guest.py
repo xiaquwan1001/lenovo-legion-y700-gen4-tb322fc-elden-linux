@@ -22,6 +22,11 @@ CONTROL = Path('/tmp/d02-control')
 OWNERS = ':1.4 :1.4 :1.7'
 PLAN = Path('/in/case')
 PY = ['/usr/bin/python3', '-IB']
+# Seconds asleep in the UI on EOF, in the last observer check and after
+# replying. No individual delay exceeds the old per-operation 3 s limit.
+DELAYS = {'slow-read': (2.55, 2.55, 0), 'slow-exit': (1.1, 1.1, 2.2),
+          'within': (.8, .7, .5), 'mid-check': (1.9, 0, 0), 'local': (0, 2.2, 2.2)}
+CANCEL = {'cancel', 'stuck', 'bus-error', 'wrong-close', 'expired-close', 'future-close'} | (DELAYS.keys() - {'local'})
 
 
 def denied(item):
@@ -34,6 +39,7 @@ def denied(item):
 
 def desktop():
     name, path = PLAN.read_text().split()
+    ui_delay, read_delay, exit_delay = DELAYS.get(name, (0, 0, 0))
     observer = sys.argv[1:] == ['--observe']
     assert os.getresuid() == (UID,) * 3 and os.getresgid() == (GID,) * 3 and not os.getgroups()
     assert Path.cwd() == RUNTIME and 'D02_PARENT' not in os.environ
@@ -50,15 +56,21 @@ def desktop():
             nonce, phase = request.decode().split()
             with open('audit', 'a') as log:
                 print(phase, file=log)
-            if phase == 'restored' and name == 'observer-lost':
-                return 1
+            if phase == 'keyboard' and name == 'mid-check':
+                time.sleep(2.4)
+            if phase == 'restored':
+                if name == 'observer-lost':
+                    return 1
+                time.sleep(read_delay)
             if phase == 'keyboard' and name == 'old-reply':
                 nonce = previous
             previous = nonce
             changed = phase == 'keyboard' and name == 'owners'
             print(nonce, ':1.8 :1.8 :1.7' if changed else OWNERS, flush=True)
-            if phase == 'restored' and name == 'post-error':
-                return 1
+            if phase == 'restored':
+                if name == 'post-error':
+                    return 1
+                time.sleep(exit_delay)
         return 0
 
     tag = sys.argv[1]
@@ -90,9 +102,9 @@ def desktop():
                             (*range(1, 22, 2), 25, 32), strict=True):
         send('rest' if label == 'rest' else 'cue-' + label, 1900000000000000000 + tenth * 10**8)
     if sys.stdin.readline() != tag + ' verified\n':
-        if name == 'stuck':
-            time.sleep(10)
-        send('stop-eof')
+        time.sleep(10 if name == 'stuck' else ui_delay)
+        # Reproduce an unrelated UI failure racing a valid close request.
+        send('stop-bus' if name == 'bus-error' else 'stop-eof')
         return 65
     for action in ('entry', 'shown', 'echo', 'cleared', 'empty-hidden', 'closed'):
         send(action, 1900000121000000000)
@@ -137,6 +149,7 @@ def exercise(n, name, expected, reason, data, uts, boot):
     cmd = [*PY, '/test/d02-seat.py', str(owner), str(GID), *identity]
     startup = name in ('public', 'wrong-uid', 'wrong-socket', 'short', 'long', 'premature', 'no-ready')
     ui = folder / 'ui'
+    close = None
     with sp.Popen(cmd, cwd=folder, env={'D02_PARENT': 'must-not-pass'}, stdin=sp.DEVNULL,
                   stdout=sp.PIPE, stderr=sp.STDOUT, text=True) as proc:
         try:
@@ -159,15 +172,23 @@ def exercise(n, name, expected, reason, data, uts, boot):
                     os.close(lock)
                 if name == 'socket-drift':
                     bind('inner')
-                if name in ('cancel', 'stuck'):
-                    (folder / 'close').touch()
-                else:
+                if name not in CANCEL or name == 'mid-check':
                     receipt = (f'D02T1 {binding}\n'.encode() + data + b'SHA256 '
                                + hashlib.sha256(data).hexdigest().encode() + b'\n')
                     pin = '0' * 64 if name == 'pin' else hashlib.sha256(receipt).hexdigest()
                     (folder / 'part').write_text(f'{tag} {binding} {pin}\n')
                     (folder / 'part').rename(folder / 'verified')
+                if name in CANCEL:
+                    if name == 'mid-check':
+                        wait(proc, lambda: 'keyboard' in audit.read_text().splitlines())
+                    close = time.monotonic_ns()
+                    stamp = close + {'expired-close': -6, 'future-close': 6}.get(name, 0) * 10**9
+                    issuer = 'wrong' if name == 'wrong-close' else tag
+                    (folder / 'part').write_text(f'{issuer} {binding} {stamp}\n')
+                    (folder / 'part').rename(folder / 'close')
             rc = proc.wait(timeout=10)
+            if close is not None:
+                elapsed = (time.monotonic_ns() - close) / 1e9
         except Exception:
             proc.kill()
             print('D02_UID', name, proc.communicate()[0][-500:], flush=True)
@@ -176,22 +197,33 @@ def exercise(n, name, expected, reason, data, uts, boot):
             for sock in sockets:
                 sock.close()
         diag = proc.stdout.read()
-    assert rc == expected and reason in diag and (expected or not diag), (name, rc, diag)
     final = folder / 'final'
+    if close is not None:
+        print(f'D02_CLOSE {name} elapsed={elapsed:.3f} rc={rc} final={int(final.exists())}', flush=True)
+        assert elapsed < 5 and (not final.exists() or elapsed < 4), (name, elapsed, diag)
+    assert rc == expected and reason in diag and (expected or not diag), (name, rc, diag)
     assert final.exists() == (rc in (0, 65)), (name, diag)
     if final.exists():
         verdict = 'ok' if not rc else 'stopped'
         assert final.read_text() == f'{tag} {binding} {verdict}\n'
     entries = ui.read_text() if ui.exists() else ''
-    assert (' entry ' in entries) == (name in ('ok', 'post-error', 'observer-lost')), name
+    assert (' entry ' in entries) == (name in ('ok', 'post-error', 'observer-lost', 'local')), name
     checks = audit.read_text().splitlines() if audit.exists() else []
     if name in ('public', 'wrong-uid', 'wrong-socket'):
         assert not checks
     else:
         assert checks[:3] == [f'observer {UID} {GID} denied=2', 'initial', f'ui {UID} {GID} denied=2']
         assert checks.count('raw-denied') == int(not startup), (name, checks)
-        if name == 'ok':
+        if name in ('ok', 'local'):
             assert checks[3:] == ['ready', 'raw-denied', 'keyboard', 'restored'] and ' closed ' in entries
+        if name in ('within', 'slow-read', 'slow-exit'):
+            assert checks[3:] == ['ready', 'raw-denied', 'restored'] and ' stop-eof ' in entries
+        if name in ('wrong-close', 'expired-close', 'future-close'):
+            assert checks[3:] == ['ready', 'raw-denied'] and ' stop-eof ' in entries
+        if name == 'bus-error':
+            assert checks[3:] == ['ready', 'raw-denied'] and ' stop-bus ' in entries and 'cancelled' in diag
+        if name == 'mid-check':
+            assert checks[3:] == ['ready', 'raw-denied', 'keyboard'] and 'keyboard cancelled' in diag, diag
     count = 2 * sum('denied=' in s for s in checks) + checks.count('raw-denied')
     print(f'D02_UID {name} rc={rc} denied={count} '
           f'entry={int(" entry " in entries)} final={int(final.exists())} {reason or "ok"}', flush=True)
@@ -214,7 +246,11 @@ def guest():
              ('no-ready', 75, 'unconfirmed exit'), ('replace', 65, 'changed stream'), ('cancel', 65, 'cancelled'),
              ('stuck', 75, 'unconfirmed child exit'), ('owners', 75, 'changed owners'),
              ('socket-drift', 75, 'changed session'), ('old-reply', 75, 'observer reply'),
-             ('observer-lost', 75, 'observer reply'), ('post-error', 75, 'observer exit')]
+             ('observer-lost', 75, 'observer reply'), ('post-error', 75, 'observer exit'),
+             ('slow-read', 75, 'close deadline'), ('slow-exit', 75, 'close deadline'),
+             ('within', 65, 'cancelled'), ('mid-check', 75, 'close deadline'), ('local', 75, 'close deadline'),
+             ('wrong-close', 75, 'close identity'), ('expired-close', 75, 'close time'),
+             ('future-close', 75, 'close time'), ('bus-error', 75, 'unconfirmed exit')]
     print('D02_UID', uts, 'uid=0', f'children={UID}:{GID}', 'cases=', len(cases), flush=True)
     for n, case in enumerate(cases):
         exercise(n, *case, data, uts, boot)

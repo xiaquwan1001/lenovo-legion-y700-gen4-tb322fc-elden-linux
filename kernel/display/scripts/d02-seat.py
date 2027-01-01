@@ -37,10 +37,12 @@ CUES = ['cue-' + t for t in TOUCH['TARGETS']] + ['rest']
 TAIL = ['entry', 'shown', 'echo', 'cleared', 'empty-hidden', 'closed']
 
 
-def publish(name, body):
+def publish(name, body, budget=None):
     part = Path(name + '.part')
     with part.open('x') as out:
         out.write(body + '\n')
+    if budget:
+        budget.timeout()  # last check before linking; consumer also checks its own clock
     Path(name).hardlink_to(part)
     part.unlink()
 
@@ -60,13 +62,45 @@ def endpoints(uid):
     return result
 
 
-def finish(proc):
+class CloseBudget:
+    """One 3.5 s local allowance inside the reader's 4 s and H09's 5 s.
+
+    A cancel may arrive during the keyboard check. Charge that time too:
+    the writer of close is local, never compare clocks across SSH.
+    """
+    NS = 3_500_000_000
+
+    def __init__(self):
+        self.end = None
+
+    def start(self, prefix):
+        # Even a malformed cancellation closes the pipe, but cannot sign final.
+        self.end = time.monotonic_ns() + self.NS
+        try:
+            record = Path('close').read_bytes()
+        except FileNotFoundError:
+            return
+        match = re.fullmatch(re.escape(prefix.encode()) + rb' ([1-9][0-9]{0,19})\n', record)
+        require(match, 'close identity')
+        stamp = int(match[1])
+        require(stamp <= time.monotonic_ns() < stamp + self.NS, 'close time')
+        self.end = min(self.end, stamp + self.NS)
+
+    def timeout(self):
+        if self.end is None:
+            return 3
+        left = self.end - time.monotonic_ns()
+        require(left > 0, 'close deadline')
+        return min(3, left / 1e9)
+
+
+def finish(proc, budget):
     if proc.stdin:
         proc.stdin.close()
     try:
-        proc.wait(timeout=3)
+        proc.wait(timeout=budget.timeout())
     except sp.TimeoutExpired:
-        proc.kill()
+        budget.timeout()  # distinguish exhaustion of the shared budget from the child limit
         raise ValueError('unconfirmed child exit')
 
 
@@ -85,13 +119,22 @@ def child(ids, args, reader, writer):
                GSETTINGS_BACKEND='keyfile')
     # No inherited cwd, lock, SSH, staging path or lease variables. stderr
     # shares the bounded reply channel: unexpected diagnostics fail closed.
-    with sp.Popen(['/usr/bin/python3', '-IB', '/test/d02-surface.py', *args], **creds, env=env,
-                  cwd=RUNTIME, stdin=reader, stdout=writer, stderr=sp.STDOUT, close_fds=True) as proc:
-        try:
-            yield proc
-        finally:
-            if proc.returncode is None:
-                finish(proc)
+    proc = sp.Popen(['/usr/bin/python3', '-IB', '/test/d02-surface.py', *args], **creds, env=env,
+                    cwd=RUNTIME, stdin=reader, stdout=writer, stderr=sp.STDOUT, close_fds=True)
+    try:
+        yield proc
+    finally:
+        # Popen.__exit__ would wait without a limit, including after SIGKILL.
+        if proc.stdin:
+            proc.stdin.close()
+        if proc.stdout:
+            proc.stdout.close()
+        if proc.poll() is None:
+            proc.kill()
+            try:
+                proc.wait(timeout=.1)
+            except sp.TimeoutExpired:
+                raise ValueError('unreaped child')
 
 
 class SessionLost(Exception):
@@ -99,7 +142,7 @@ class SessionLost(Exception):
 
 
 @contextmanager
-def monitor(ids):
+def monitor(ids, budget):
     # The same second desktop process must witness all four checks and
     # acknowledge restoration *after* the GTK process has exited.
     bound = endpoints(ids[0])
@@ -107,16 +150,24 @@ def monitor(ids):
     local, peer = socket.socketpair(type=socket.SOCK_SEQPACKET)
     with local, peer, child(ids, ['--observe'], peer, peer) as proc:
         peer.close()
-        local.settimeout(3)
+
+        def receive(size):
+            local.settimeout(budget.timeout())
+            try:
+                return local.recv(size)
+            except TimeoutError:
+                budget.timeout()
+                raise
 
         def check(phase):
             nonlocal owners
             try:
                 require(endpoints(ids[0]) == bound, 'changed session')
                 nonce = secrets.token_hex(16)
+                local.settimeout(budget.timeout())
                 local.sendall(f'{nonce} {phase}\n'.encode())
                 match = re.fullmatch(rb'([a-f0-9]{32}) ((?::[0-9]+[.][0-9]+ ){2}:[0-9]+[.][0-9]+)\n',
-                                     local.recv(129))
+                                     receive(129))
                 require(match and match[1].decode() == nonce and len(match[0]) <= 128, 'observer reply')
                 require(owners is None or owners == match[2], 'changed owners')
                 owners = match[2]
@@ -128,8 +179,8 @@ def monitor(ids):
             yield check
         finally:
             local.shutdown(socket.SHUT_WR)
-        finish(proc)
-        require(proc.returncode == 0 and local.recv(1) == b'', 'observer exit')
+        finish(proc, budget)
+        require(proc.returncode == 0 and receive(1) == b'', 'observer exit')
 
 
 class Events:
@@ -290,7 +341,8 @@ def main():
     identity = ' '.join(sys.argv[3:])
     tag = secrets.token_hex(16)
     success = False
-    with monitor(ids) as check, open('ui', 'xb', buffering=0) as log:
+    budget = CloseBudget()
+    with monitor(ids, budget) as check, open('ui', 'xb', buffering=0) as log:
         owners = check('initial')
         with child(ids, [tag, *owners], sp.PIPE, sp.PIPE) as ui:
             events = Events(ui, tag, log)
@@ -301,15 +353,22 @@ def main():
                 print('stop:', exc, flush=True)
             finally:
                 # Closing the only writer also handles local cancellation.
-                finish(ui)
-                actions = [a for a, _ in events.read()]
+                try:
+                    budget.start(f'{tag} {identity}')
+                finally:
+                    finish(ui, budget)
+                    # Preserve the terminal UI event even for an invalid close.
+                    # The pending exception still prevents a final receipt.
+                    actions = [a for a, _ in events.read()]
         if 'release-failed' in actions:
             print('unconfirmed release', flush=True)
             return 75
+        # Only a stop on our pipe EOF confirms a controlled abort. An
+        # independent bus error can race close and must not sign stopped.
         require(success or (ui.returncode == 65 and Path('ready').is_file() and actions
-                            and actions[-1].startswith('stop-')), 'unconfirmed exit')
+                            and actions[-1] == 'stop-eof'), 'unconfirmed exit')
         check('restored')
-    publish('final', f'{tag} {identity} ' + ('ok' if success else 'stopped'))
+    publish('final', f'{tag} {identity} ' + ('ok' if success else 'stopped'), budget)
     return 0 if success else 65
 
 

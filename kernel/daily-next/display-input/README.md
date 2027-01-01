@@ -9,7 +9,7 @@
 - [D02 二十轮采集与验收](reports/d02-dpms-20270101.md)：采集到验收隔离回归 26/26，独立消费端 67/67（4 正、63 负），D01 历史日志格式 6/6。[H09 接入、取件及恢复](../../build/reports/daily-d02-window-20270101.md#dpms-接入与恢复)隔离 19/19，采集 SSH 单独限 360 秒；后续上机 `t-20270101-acffe4`（0/20）。
 - [D02 渲染进程采证](reports/d02-render-20270101.md)：隔离 28/28、证据变体 44/44；宿主两次 llvmpipe 负对照均拒收。[H09 单包复核与清理](../../build/reports/daily-d02-window-20270101.md#渲染单包与异常恢复)隔离 29/29，候选 0/2。
 - [D02 三档亮度与原值恢复](../../build/reports/daily-d02-window-20270101.md#三档亮度与原值恢复)：隔离 31/31，候选 0/3。[AW99706 的两列读数](../../display/pitfalls/sessions/965-backlight-echo.md)不能单独证明写入成功或面板亮暗。
-- [D02 SPI 触摸、测试面与现场动作单](reports/d02-touch-20270101.md)：H09 隔离 35/35、消费端 44/44；[双指判据](../../display/pitfalls/sessions/966-type-b-slot.md)按同帧重叠核对。另验[同轮提示、键盘与断联关窗](reports/d02-touch-20270101.md#同轮提示与断联关窗) B 原 10 例，[分权与关窗读回](reports/d02-touch-20270101.md#采证与桌面分权)扩至 11/11；双 UID QEMU 两次各 17/17，[观察中断](../../display/pitfalls/sessions/970-d02-seat-owner.md)不发清理回执，[抢点反例](../../display/pitfalls/sessions/969-d02-cue.md)有触控表仍不开键盘。独立测试含[移焦与靶点反例](../../display/pitfalls/sessions/968-d02-surface.md)；Phoc 空会话启动 6/9 超时。候选实体点按 0/10，双指、滑动、键盘及观感未证实。
+- [D02 SPI 触摸、测试面与现场动作单](reports/d02-touch-20270101.md)：H09 隔离 35/35、消费端 44/44；[双指判据](../../display/pitfalls/sessions/966-type-b-slot.md)按同帧重叠核对。另验[同轮提示与键盘](reports/d02-touch-20270101.md#同轮提示与断联关窗)、[分权读回](reports/d02-touch-20270101.md#采证与桌面分权)及[关窗共同限时](reports/d02-touch-20270101.md#关窗共同限时)：H09 B 15/15、双 UID QEMU 两次各 26/26。[请求过期](../../display/pitfalls/sessions/971-d02-seat-clock.md)不重启，[观察中断](../../display/pitfalls/sessions/970-d02-seat-owner.md)不发清理回执，[抢点反例](../../display/pitfalls/sessions/969-d02-cue.md)有触控表仍不开键盘。独立测试含[移焦与靶点反例](../../display/pitfalls/sessions/968-d02-surface.md)；Phoc 空会话启动 6/9 超时。候选实体点按 0/10，双指、滑动、键盘及观感未证实。
 
 ## 已迁报告
 

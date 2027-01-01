@@ -17,7 +17,12 @@ CASES = {'ok': (0, 1, 12, True, True), 'bad-head': (17, 1, 0, False, False),
          'reject': (1, 1, 12, False, False), 'pin': (65, 1, 12, True, False),
          'ahead': (65, 1, 12, True, False), 'orphan': (255, 0, 12, False, False),
          'cancel': (255, 1, 12, True, True), 'sticky': (255, 0, 12, True, True),
-         'blind': (17, 0, 0, False, False)}
+         'blind': (17, 0, 0, False, False), 'late': (17, 0, 0, False, False),
+         'hung': (17, 0, 0, False, False), 'expired': (255, 0, 12, True, True),
+         'preexpired': (17, 0, 0, False, False)}
+BAD_HEADER = {'bad-head', 'blind', 'late', 'hung', 'preexpired'}
+SEND_NS = 3_500_000_000
+REPLY_NS = 4_000_000_000
 
 
 def scenario():
@@ -75,7 +80,7 @@ def handoff(case, argv, state, reply):
         if case == 'seat-pin':
             pin = '0' * 64
         post(folder / 'verified', prefix + ' ' + pin)
-        if case in ('seat-cancel', 'seat-sticky'):
+        if case in ('seat-cancel', 'seat-sticky', 'seat-expired'):
             wait(lambda: 'shown' in actions(folder), 8)
             if case == 'seat-sticky':
                 Path('/tmp/fault').write_text('sticky')
@@ -85,12 +90,25 @@ def handoff(case, argv, state, reply):
             reply(code=65)
     else:
         assert op == 'close'
-        post(folder / 'close', prefix)
-        try:
-            wait(final.exists, 4)
-        except RuntimeError:
-            reply(code=75)
-        if final.read_text() not in (prefix + ' ok\n', prefix + ' stopped\n'):
+        # Same local monotonic clock as the controller. Never restart the
+        # four-second read budget after publishing or after the last poll.
+        start = time.monotonic_ns()
+        if case in ('seat-expired', 'seat-preexpired'):
+            time.sleep(3.65)  # cancellation arrives after the controller's deadline
+        before = final.exists()
+        post(folder / 'close', f'{prefix} {start}')
+        sent = time.monotonic_ns() - start
+        while not final.exists() and time.monotonic_ns() - start < REPLY_NS:
+            time.sleep(.025)
+        valid = final.exists() and final.read_text() in (prefix + ' ok\n', prefix + ' stopped\n')
+        if case in ('seat-late', 'seat-hung'):
+            assert valid
+            time.sleep(4.1 if case == 'seat-late' else 8)  # preempted after a correct read
+        elapsed = time.monotonic_ns() - start
+        post(folder / 'close-result', f'{sent} {elapsed} {int(valid)} {int(before)}')
+        # An independently stopped controller may already have published final
+        # and exited. It cannot reject a stale request on our behalf.
+        if not valid or sent >= SEND_NS or time.monotonic_ns() - start >= REPLY_NS:
             reply(code=75)
 
 
@@ -107,7 +125,7 @@ timeout() {
     [ "$*" = "-k 5 120 evtest $here/dev/input/event19" ] && [ ! -e proc/ran ] || exit 90
     echo 1 >proc/ran
     case "$FAULT" in
-        seat-bad-head|seat-blind) cat proc/events; sleep 1; return 17 ;;
+        seat-bad-head|seat-blind|seat-late|seat-hung|seat-preexpired) cat proc/events; sleep 1; return 17 ;;
         seat-early|seat-lost) duration=2 ;;
         *) duration=120 ;;
     esac
@@ -119,7 +137,7 @@ timeout() {
     return 124
 }
 '''
-    if case in ('seat-bad-head', 'seat-blind'):
+    if case.removeprefix('seat-') in BAD_HEADER:
         events = tmp / 'proc/events'
         events.write_text(events.read_text().split('Event: time')[0].replace('INPUT_PROP_DIRECT', 'INPUT_PROP_POINTER'))
     path.write_text(stub[:stub.index('date()')] + stub[stub.index('evtest()'):stub.index('timeout()')] + replacement + body)
@@ -136,16 +154,24 @@ def verify(key, env, calls, events, must):
     must(not any(' capture ' in a[-1] for _, a in calls), 'seat-no-blank')
     must((e / 'touch.tsv').exists() == published and not (e / 'dpms.tsv').exists(), 'seat-verdict')
     must((w / 'surface.pending').exists() == (not reboot), 'seat-cleanup')
-    must((w / 'touch.rc').read_text() == str(255 if offline else 17 if case in ('early','bad-head','blind') else 0) + '\n',
-         'seat-transport')
+    touch_rc = 255 if offline else 17 if case in BAD_HEADER | {'early'} else 0
+    must((w / 'touch.rc').read_text() == f'{touch_rc}\n', 'seat-transport')
     if case == 'orphan':
         root = Path((w / 'remote').read_text().split()[1])
         must((root / 'touch.done').read_bytes() == b'0\n' and not (w / 'touch.log').stat().st_size,
              'seat-completed-reader-without-reply')
     if reboot:
         must(' On 0 renderD129 913 913\nremoved\n' in (w / 'restore.log').read_text(), 'seat-power')
-    post_rc = 1 if offline else 75 if case in ('sticky', 'blind') else 0
-    must(f'exit\t{rc}\trestore\t{post_rc}\t' in events, 'seat-first-error')
+    post_rc = 1 if offline else 124 if case == 'hung' else 0 if reboot else 75
+    # Report what H09 recorded even on a failed assertion, not the test oracle.
+    result = re.findall(r'\texit\t(\d+)\trestore\t(\d+)\t', events)
+    must(result == [(str(rc), str(post_rc))], 'seat-first-error')
+    pending = (w / 'surface.pending').exists()
+    print(f'seat verdict {case} exit/restore={result} pending={int(pending)}', flush=True)
+    if not offline:
+        must(('surface-closed idle-restored' in (w / 'operator.log').read_text()) == bool(reboot), 'seat-close')
+        must(('D02 cleanup unconfirmed; quarantine' in events) == (not reboot), 'seat-quarantine')
+        must((w / 'restore.log').exists() == bool(reboot), 'seat-no-early-cleanup')
     if case == 'reject':
         must('REJECT' in (w / 'touch.verdict').read_text(), 'seat-actual-reject')
     if published:
@@ -190,9 +216,27 @@ def window(t):
                 wait(lambda: 'echo' in actions(folder), 6, mock)
                 t['click'](290, 192)
             assert mock.wait(timeout=50) == 0
-            expect_final = case not in ('sticky', 'blind')
+            expect_final = case not in ('sticky', 'blind', 'expired')
             if expect_final:
                 wait((folder / 'final').exists, 80 if case == 'orphan' else 4)
+            if case not in ('ok', 'lost', 'orphan'):
+                request = (folder / 'close').read_text().split()
+                assert request[:-1] == (folder / 'ready').read_text().split()
+                result = folder / 'close-result'
+                if case == 'hung':
+                    assert not result.exists() and time.monotonic_ns() - int(request[-1]) >= 5_000_000_000
+                    print('close hung operator timed out; no reply', flush=True)
+                else:
+                    sent, elapsed, valid, before = map(int, result.read_text().split())
+                    assert valid == int(expect_final) and 0 <= sent <= elapsed < 5_000_000_000
+                    assert (sent >= SEND_NS) == (case in ('expired', 'preexpired'))
+                    assert (elapsed < REPLY_NS) == (bool(CASES[case][1]) or case == 'preexpired')
+                    if case in ('cancel', 'expired'):
+                        assert not before, 'UI already stopped before cancellation'
+                    if case == 'preexpired':
+                        assert before and valid, 'need a correct receipt before late cancellation'
+                    print(f'close {case} sent={sent/1e9:.3f}s elapsed={elapsed/1e9:.3f}s '
+                          f'valid={valid} preexisting={before}', flush=True)
             actual = actions(folder)
             print(f'{name} elapsed={time.monotonic()-start:.2f}s', *actual, flush=True)
             assert actual[:1+count] == ['ready'] + ['cue-' + x for x in t['TARGETS'][:count]]
@@ -201,15 +245,13 @@ def window(t):
             bus = [v for v in Path('session').read_text().splitlines()
                    if v in ('hold', 'release') or v.startswith('readback ')]
             assert bus == (['readback idle', 'hold', 'readback held'] + ['readback held'] * enabled +
-                           ['release'] + ['readback released'] * (case != 'sticky')), bus
+                           ['release'] + ['readback released'] * (case not in ('sticky', 'expired'))), bus
             print('observer:', ','.join(bus), flush=True)
             assert (folder / 'final').exists() == expect_final
             if expect_final:
                 assert (folder / 'final').read_text().endswith(' ok\n' if case == 'ok' else ' stopped\n')
-            elif case == 'sticky':
-                assert 'release-failed' in actual
-            else:
-                assert actual[-1] == 'stop-eof' and 'release-failed' not in actual
+            if case != 'ok':
+                assert actual[-1] == 'stop-eof' and ('release-failed' in actual) == (case == 'sticky'), actual
             trace = Path('phoc').read_bytes()[source:].decode()
             assert len(re.findall(r'zwp_text_input_v3#\d+[.]enable\(', trace)) == int(enabled)
             if enabled:
@@ -224,7 +266,9 @@ def window(t):
             assert not any(x in diag for x in ('Gtk-WARNING', 'CRITICAL'))
             if case == 'blind':
                 assert 'unconfirmed: observer reply' in diag, diag
-            reason = {'bad-head': 'evtest properties', 'blind': 'evtest properties',
+            if case == 'expired':
+                assert 'unconfirmed: close time' in diag, diag
+            reason = {**dict.fromkeys(BAD_HEADER, 'evtest properties'), 'expired': 'keyboard cancelled',
                       'early': 'reader failed', 'lost': 'reader failed',
                       'orphan': 'child or deadline', 'ahead': 'outside cue', 'pin': 'wrong consumer pin',
                       'cancel': 'keyboard cancelled', 'sticky': 'keyboard cancelled', 'reject': 'cancelled'}
@@ -234,6 +278,13 @@ def window(t):
                 assert 190 <= time.monotonic() - ready < 200 and not (folder / 'close').exists()
             print(f'seat {case} hold=1 release=1 final={int((folder / "final").exists())} '
                   f'consumed={int(published)} enabled={int(enabled)}', flush=True)
+        except Exception:
+            # A short-lived sandbox otherwise drops the UI's actual stop reason.
+            for ui in SEAT.glob('d02-dpms.*/ui'):
+                result = ui.parent / 'close-result'
+                print('failed seat', name, *actions(ui.parent), 'final=', (ui.parent / 'final').exists(),
+                      'close(sent_ns elapsed_ns valid preexisting)=', result.read_text().strip() if result.exists() else '-', flush=True)
+            raise
         finally:
             for diag in SEAT.glob('d02-dpms.*/diag'):
                 print(diag.read_text()[-1000:], flush=True)
