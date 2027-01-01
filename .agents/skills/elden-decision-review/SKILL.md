@@ -1,6 +1,6 @@
 ---
 name: elden-decision-review
-description: y700-elden 准备停下来等用户授权、任务板 ready=0、报告写“待裁”或技术路线难选时使用。倒查依赖、证据和硬约束，区分可自决、需补证、局部阻塞与必须由人处理的动作。
+description: y700-elden 接续或收尾时登记、复查 taskboard 后续上机项，或准备停下来等用户授权、任务板 ready=0、报告写“待裁”或技术路线难选时使用。倒查依赖、证据和硬约束，区分可自决、需补证、局部阻塞与必须由人处理的动作。
 ---
 
 # 先核实阻塞，再决定是否问人
@@ -17,6 +17,7 @@ description: y700-elden 准备停下来等用户授权、任务板 ready=0、报
 cd "$(git rev-parse --show-toplevel)" || exit 1
 git status --short --branch
 git log -8 --oneline
+taskboard list --cwd "$PWD" | awk 'index($0, "[需后续上机]")'
 taskboard list --cwd "$PWD" --ready
 taskboard list --cwd "$PWD" --state doing
 taskboard list --cwd "$PWD" --state blocked
@@ -38,6 +39,20 @@ taskboard list --cwd "$PWD" --new
 | 必须由人提供权限、外部材料、物理操作、签字或不可推导的价值取舍 | 只问能改变结果的那一项。凭据/账号/权限、需人到场的物理操作（长按/断电救援）、不可逆且无法控损的动作（直接写 GPT/改引导）、权属许可或明确要求本人签署/二次核对的对外动作（如上游发信 `send-gate.sh`）先停；不得代签、放宽标准或用沉默表示同意。 |
 
 无人值守时以[准入边界](../../../device/reports/unattended-device-decision-20261231.md)为准：已验证稳定的常规操作（含 fastboot 查询、槽闸内 RAM 启动、可回退的标准切槽）不逐轮等确认；直接写 GPT、改引导或可能挂死需现场救援的操作跳过。租约、QEMU、备份和写后读回要求不变。
+
+## 待测登记
+
+1. 每轮对照验收项与本轮真机证据。只做离线、QEMU、生产清点或只测部分场景，不能替代候选实测。仍需上机就登记；纯文档、纯宿主且无设备验收项不造卡。受单卡只读或禁改板约束的子任务须列出遗漏项，由父会话在收单时登记。
+2. 先按目标和验收范围查本工作区非终态卡，`taskboard show <id>` 核对。相同目标每轮复用并更新：在标题保留 `[需后续上机]`，用 `taskboard update <id> --title … --acceptance …` 保留原标准、补本轮提交或报告、实测分子/分母、缺项、下一步和放行条件。尊重在途归属，不抢占、不改既有停令。已结的离线卡不能当作真机待测卡。
+3. 没有对应卡才新建。未满足准入时用下例，只登记不派发；按实际写清同机目标、权限、风险、失败恢复和证据。稳定键按验收目标取，不按轮次取；旧键若命中终态卡，核对后建明确后继。
+
+```bash
+taskboard create "[需后续上机] ${HW_TITLE:?}" --cwd "$PWD" --draft \
+  --key "${HW_KEY:?}" --lock device --require device --max-attempts 1 \
+  --spec "${HW_SPEC:?}" --acceptance "${HW_ACCEPTANCE:?}"
+```
+
+4. 收尾前 `taskboard show <id>` 回读，确认标记、未测范围和恢复条件仍在；汇报卡号及下一步。写入失败要明说，不能只写报告当成登记。接续、前置变化或 `ready=0` 时都查标记，含 `new` 草稿；能补前置先补，满足准入且在授权内就推进，不让卡一直停在草稿。登记不是上机许可。只有真机证据满足验收才按通过结单，失败或部分实测仍需保留可跟踪的缺项或后继。
 
 ## 3. 决定继续还是收尾
 
