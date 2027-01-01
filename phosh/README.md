@@ -48,7 +48,7 @@
 
 - **固定单屏**：[GTK3 主机](stevia/reports/stevia-353-host-20261229.md) · [服务端](stevia/reports/stevia-353-server-20261229.md) · [设备 A/C](stevia/reports/stevia-353-device-20261230.md) · [协议复核](stevia/reports/stevia-353-audit-20261230.md)。[采集器校准](stevia/reports/stevia-353-capture-20261231.md)后，[8 轮设备对照](stevia/reports/stevia-353-maskcap-20261231.md)中两处旋转的合成输出撤罩时间从 A 的 3.100–3.130 s 降至 C 的 0.488–0.536 s，不是面板实测时延。
 - **主机反例**：[固定尺度动画](stevia/reports/stevia-353-anim-20261230.md)的结果不能推广到[跨尺度切换](stevia/reports/stevia-353-xscale-20261230.md)（24/24 个特定交叠样本断连，A/C 都有）或[撤屏后退出](stevia/reports/stevia-353-lifecycle-20261231.md)（两臂均有断言）。[嵌套遮挡](stevia/reports/stevia-353-occ-20261231.md)单独统计，不并入设备样本。撤屏悬空指针的最小修复与宿主回归见[输入面重建候选](stevia/reports/stevia-input-surface-20270101.md)（原码撤屏 18/18 断言 → 补丁 0/18，未上机、未部署）。
-- **撤屏期间失名与连续撤屏**：[S1 宿主补测](stevia/reports/stevia-replug-20270101.md)命中 10/10 个目标时序，候选 7/7 正常退出、4/4 次恢复输入均见协议转发，但 3/7 出现 Phoc 布局事务超时。零输出后重新插入未证实。
+- **撤屏期间失名与连续撤屏**：[S1 宿主补测](stevia/reports/stevia-replug-20270101.md)命中 10/10 个目标时序，候选 7/7 正常退出、4/4 次恢复输入均见协议转发，但 3/7 出现 Phoc 布局事务超时。零输出后重新插入未证实。[S2 逐行复核](stevia/reports/stevia-pending-20270101.md)确认三段末次 ack 到销毁之间均无同面 commit，50/50 个变异拒收；超时余项归属未证实。
 
 ## 上游
 `gitlab.gnome.org/World/Phosh/{phoc,phosh,stevia,gmobile}`、`guidog/phosh-mobile-settings`、`wayland-protocols`。
