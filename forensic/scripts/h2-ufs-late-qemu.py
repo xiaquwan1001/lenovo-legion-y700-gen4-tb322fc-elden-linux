@@ -166,7 +166,7 @@ def check_reset(meta, raw, slot):
     return decode(slot, ARM, boot, challenge, arm_end=meta['arm_end'])
 
 
-def boot_vm(image, initrd, dest, devices, append, meta, handshake=None, *, prefix=''):
+def boot_vm(image, initrd, dest, devices, append, meta, handshake=None, *, prefix='', observe=None):
     """Boot once with the fixture's local blk.raw. Never attach a host block device."""
     require((dest / 'blk.raw').is_file() and not (dest / 'blk.raw').is_symlink(), 'not a fixture disk')
     channel = prefix + 'qmp'
@@ -196,6 +196,8 @@ def boot_vm(image, initrd, dest, devices, append, meta, handshake=None, *, prefi
                     require(False, 'timeout')
                 if not sent:
                     sent = handshake(proc, serial.read_bytes())
+                elif observe is not None:
+                    observe(proc)
                 time.sleep(.005)
             require(sent, 'no ARM handshake')
             meta['rc'] = proc.wait(timeout=4)

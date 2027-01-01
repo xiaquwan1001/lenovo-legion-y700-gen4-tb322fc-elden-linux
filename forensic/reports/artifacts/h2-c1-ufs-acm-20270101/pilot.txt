@@ -1,0 +1,248 @@
+QEMU UFS2 + dummy_hcd / pilot only / selected PL011, hvc0 and UFS controller lines
+
+=== keep-ignore === LINE and guest reset
+common image 0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547
+common module fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288
+common pci 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482
+common dummy bd900e02aa7e932b81326215b0be56a46f7e92ed78fb44cc86286a9068580ece
+common acm 0937386c967d3d9ef33b9109d3ecc9f624d97fd0ad4260cd6af2084de47806b6
+common root 6e8c1866c410ee82a63cb93fe405418154af1aa3d9787ad88b216dbb7ff65f0f
+common fixture 3aeb028c9b5212beeed20771ca53719d33e7c2b3e0f6ae6e079dc11b178cbb1b
+initrd 1bbe9713879500bc534f9e5cb828c917a7caca9c8b7ca4fc341b2ba954e48a60
+serial_sha256 07fc5707779eb4d6d8a91e8dc56e8bb3ea74dc806de02f6679aeee334eb1de86
+hvc_sha256 17e6f33c6978206d4d74c5ecd21caa60ce329d660042d2c665cf417fbced98eb
+scsi_sha256 091f784c087dc8c014fd3d5cb15a8147b2965e291810dfb97764a390769aae81
+arm_disk 05699e4c9d7e6a32c50552d5caf4659231bfc4500b3345d50386734d997c8edb
+writer_disk 5720ab7b67365bc8063bc7d71bf058e63a4c5f2d7d1cbaf78e2c310bbc89677e
+arm_end 351
+start_ns 107533880420803
+request_ns 107547634727785
+stop_ns 107550471589272
+rc 0
+qmp [{'guest': True, 'reason': 'guest-reset'}]
+PL011 (selected)
+<6>[    4.657949][   T10] usb 1-1: new high-speed USB device number 2 using dummy_hcd
+<4>[    4.801723][    C0] down: (gserial_disconnect+0x0/0x148)
+<4>[    4.803447][    C0] up: (acm_set_alt+0x78/0x1a0 <- gserial_connect) ret=0
+<6>[    4.811212][   T10] cdc_acm 1-1:1.0: ttyACM0: USB ACM device
+H2-ACM d01895dd-23e1-4f6a-81b7-8328fd7e8147 e62b4276-7c8e-4c81-a32e-257076efc9e1 configured high-speed
+H2-LINK d01895dd-23e1-4f6a-81b7-8328fd7e8147 keep configured
+H2-UFS 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482 sda 4096 0:0:0:49488
+H2-ARM d01895dd-23e1-4f6a-81b7-8328fd7e8147 fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288 042ed58df2c9c4ef3cd6ad4a5442bb398e334c9f58cfe5d7f99dd55a3654985e console=ttyAMA0,115200 console=ttyGS0,115200 plymouth.ignore-serial-consoles console=tty0 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 tp_printk a1_guest h2link=keep h2challenge=e62b4276-7c8e-4c81-a32e-257076efc9e1
+H2-GO d01895dd-23e1-4f6a-81b7-8328fd7e8147
+<30>[   12.460687][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+<30>[   12.748062][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+<30>[   14.577962][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+<30>[   14.580316][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+<30>[   14.582836][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+<0>[   15.076733][    T1] reboot: Restarting system
+<4>[   15.085786][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<4>[   15.101350][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
+UFS post-ARM commands: 5
+ufs_exec_scsi_cmd slot 29, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 30, lun 0x0, opcode 0x28
+ufs_exec_scsi_cmd slot 31, lun 0x0, opcode 0x2a
+ufs_exec_scsi_cmd slot 29, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 30, lun 0xd0, opcode 0x1b
+Frame(floor=386, seq=386, end=387, scan_ns=449632, line=b'<0>[   15.076733][    T1] reboot: Restarting system\n')
+hvc0 through last sample before bind or exit: GS 0
+hvc0 through last sample before bind or exit: PID1 0
+
+=== drop-ignore === LINE and guest reset
+initrd 5846aa57dc7f7132b2dce03e473d6c48a238bc5387bff9d11183184dae4d7caa
+serial_sha256 d7fbf767ca319cd53005938be3b36818c503571a0aef84174c435f961675bd1f
+hvc_sha256 f22b9a0ce5e450ce84c826e9ed4fad940a7a71e670b6615b489a9b7da234a421
+scsi_sha256 733c61c80a711e79b3ad2f88811802b063a7f4f4b030e0c8cd0f9748482e6a5d
+arm_disk 6d71f704f84941bbd7a4df6bef130e3c9f5bfeef4c58578b5a499d83e4971636
+writer_disk 46a732ef946fbb54b255102c94ce65394e00b5646577253e49a8ded7afa3a916
+arm_end 353
+start_ns 107533879723519
+request_ns 107544722537070
+stop_ns 107547580578530
+rc 0
+qmp [{'guest': True, 'reason': 'guest-reset'}]
+PL011 (selected)
+<6>[    4.439719][   T78] usb 1-1: new high-speed USB device number 2 using dummy_hcd
+<4>[    4.583178][    C1] down: (gserial_disconnect+0x0/0x148)
+<4>[    4.584813][    C1] up: (acm_set_alt+0x78/0x1a0 <- gserial_connect) ret=0
+<6>[    4.591665][   T78] cdc_acm 1-1:1.0: ttyACM0: USB ACM device
+H2-ACM cceaa545-f788-4980-85e4-cdf8f0774ded 43008d2d-81c6-4bba-810a-8c7185a0264b configured high-speed
+<6>[    4.752531][   T69] usb 1-1: USB disconnect, device number 2
+<4>[    4.755740][   T98] down: (gserial_disconnect+0x0/0x148)
+H2-LINK cceaa545-f788-4980-85e4-cdf8f0774ded drop configured
+H2-UFS 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482 sda 4096 0:0:0:49488
+H2-ARM cceaa545-f788-4980-85e4-cdf8f0774ded fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288 01772ed40aa4a9e586d1d56f50eadab9e460ca358a0f5920e7a55b3294b13571 console=ttyAMA0,115200 console=ttyGS0,115200 plymouth.ignore-serial-consoles console=tty0 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 tp_printk a1_guest h2link=drop h2challenge=43008d2d-81c6-4bba-810a-8c7185a0264b
+H2-GO cceaa545-f788-4980-85e4-cdf8f0774ded
+<30>[    9.471562][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+<30>[    9.756434][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+<30>[   11.589766][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+<30>[   11.592197][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+<30>[   11.594334][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+<0>[   12.111880][    T1] reboot: Restarting system
+<4>[   12.120240][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<4>[   12.134929][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
+UFS post-ARM commands: 5
+ufs_exec_scsi_cmd slot 7, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 8, lun 0x0, opcode 0x28
+ufs_exec_scsi_cmd slot 5, lun 0x0, opcode 0x2a
+ufs_exec_scsi_cmd slot 6, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 7, lun 0xd0, opcode 0x1b
+Frame(floor=388, seq=388, end=389, scan_ns=250080, line=b'<0>[   12.111880][    T1] reboot: Restarting system\n')
+hvc0 through last sample before bind or exit: GS 0
+hvc0 through last sample before bind or exit: PID1 0
+
+=== keep === LINE and guest reset
+initrd fe59503fcc1d5dd52cd0ce1abf7dc7a2e44d68be92819491ebee1ae60d9ea351
+serial_sha256 41e4e7794d3615d3eb5c37776a3b6eee2b5b9025793a4239b5a5b097a77a2d88
+hvc_sha256 053a39283e78937979bd4a9de9095733346ce6b818dd98434c7c79a9d63e4bff
+scsi_sha256 b111ef8fc6f0613aa64316947ccaa99568158f14ecaa748c9b0955c343dc561b
+arm_disk a13b1ff03bbab89b7d6a63e0d1449450f1491cb1caeb0c79dab4ddd135c0de42
+writer_disk 9a42a9b805825f3e78c91885eef6326191e676f588683f8cdcaf4c24f84b8219
+arm_end 351
+start_ns 107565824429001
+request_ns 107576735038482
+stop_ns 107594614184936
+rc 0
+qmp [{'guest': True, 'reason': 'guest-reset'}]
+PL011 (selected)
+<6>[    4.766920][   T11] usb 1-1: new high-speed USB device number 2 using dummy_hcd
+<4>[    4.909870][    C0] down: (gserial_disconnect+0x0/0x148)
+<4>[    4.911527][    C0] up: (acm_set_alt+0x78/0x1a0 <- gserial_connect) ret=0
+<6>[    4.918087][   T11] cdc_acm 1-1:1.0: ttyACM0: USB ACM device
+H2-ACM 54c475fe-1506-4456-890a-739febcbb5dd 470fbd4f-0e14-4f05-aa6a-002ff7b85f78 configured high-speed
+H2-LINK 54c475fe-1506-4456-890a-739febcbb5dd keep configured
+H2-UFS 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482 sda 4096 0:0:0:49488
+H2-ARM 54c475fe-1506-4456-890a-739febcbb5dd fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288 5d25954956d9a9dd10dcd56b53109188910dbe20a6e50434f1363056e97c52de console=ttyAMA0,115200 console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 tp_printk a1_guest h2link=keep h2challenge=470fbd4f-0e14-4f05-aa6a-002ff7b85f78
+H2-GO 54c475fe-1506-4456-890a-739febcbb5dd
+<30>[    9.405606][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+<30>[    9.754037][    T1] systemd[1]: Started plymouth-reboot.service - Show Plymouth Reboot Screen.
+<30>[   11.519188][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+<30>[   11.524048][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+<30>[   11.526007][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+<28>[   21.776903][    T1] systemd-shutdown[1]: Waiting for process: 202 (plymouthd)
+<29>[   26.861585][    T1] systemd-shutdown[1]: Sending SIGKILL to PID 202 (plymouthd).
+<0>[   27.032299][    T1] reboot: Restarting system
+<4>[   27.049265][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<4>[   27.070517][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
+UFS post-ARM commands: 5
+ufs_exec_scsi_cmd slot 7, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 30, lun 0x0, opcode 0x28
+ufs_exec_scsi_cmd slot 31, lun 0x0, opcode 0x2a
+ufs_exec_scsi_cmd slot 29, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 30, lun 0xd0, opcode 0x1b
+Frame(floor=388, seq=388, end=389, scan_ns=394832, line=b'<0>[   27.032299][    T1] reboot: Restarting system\n')
+hvc0 through last sample before bind or exit: GS 0
+hvc0 through last sample before bind or exit: PID1 0
+
+=== drop === ARM at host cutoff
+initrd 2de71d622ea9d79c7319d62060e7a227b2c8a950b8b5a3ef962bfc75fb72c926
+serial_sha256 68e3b46da1c56dfc412c3cd276480fa7505bd4cc8dbb16b6dbf8858695a4bcfe
+hvc_sha256 37f9d05635058687b17dabba9f8793cc3a21f15f1e5c7ff928e07acbbf35ab52
+scsi_sha256 4bff821b19e46f5c5630749e69a15b3bc5ffacfc66018c8cac38a4894a2872df
+arm_disk cb6723a13db1697e710f190722269a0878f0c4260804f60d753f87a3f3888a0b
+writer_disk cb6723a13db1697e710f190722269a0878f0c4260804f60d753f87a3f3888a0b
+arm_end 353
+start_ns 107565829488316
+request_ns 107576933078991
+cut_ns 107711957408251
+stop_ns 107711962617825
+rc -9
+qmp []
+PL011 (selected)
+<6>[    4.393620][   T12] usb 1-1: new high-speed USB device number 2 using dummy_hcd
+<4>[    4.540392][    C0] down: (gserial_disconnect+0x0/0x148)
+<4>[    4.542061][    C0] up: (acm_set_alt+0x78/0x1a0 <- gserial_connect) ret=0
+<6>[    4.548724][   T12] cdc_acm 1-1:1.0: ttyACM0: USB ACM device
+H2-ACM 71ae1ef6-6494-4175-bc53-c50e209b5036 a675ee62-2f2b-4f99-a168-eecfddd2f569 configured high-speed
+<4>[    4.704459][   T98] down: (gserial_disconnect+0x0/0x148)
+<6>[    4.708784][   T59] usb 1-1: USB disconnect, device number 2
+H2-LINK 71ae1ef6-6494-4175-bc53-c50e209b5036 drop configured
+H2-UFS 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482 sda 4096 0:0:0:49488
+H2-ARM 71ae1ef6-6494-4175-bc53-c50e209b5036 fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288 391c1f55bdc06728bb5ffac45b90b72cae6560e9103a805807221600d32f639a console=ttyAMA0,115200 console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 tp_printk a1_guest h2link=drop h2challenge=a675ee62-2f2b-4f99-a168-eecfddd2f569
+H2-GO 71ae1ef6-6494-4175-bc53-c50e209b5036
+<30>[    9.680486][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+<4>[    9.830309][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.830920][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.832021][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.980779][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.983819][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.985553][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.985826][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<30>[   11.792311][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+<28>[   99.992197][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+<4>[   99.993525][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[   99.993709][  T203] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+UFS post-ARM commands: 0
+hvc0 through last sample before bind or exit: GS 176
+10601788 10605831 203 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+144056507 144060550 203 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+hvc0 through last sample before bind or exit: PID1 78
+105094732 105096668 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+144054054 144055751 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+
+=== rebind === LINE and guest reset
+initrd 1a0e1bcbad4b8ffaca6b77cd472b5231223d315c02408f360da0aca6b040e6a0
+serial_sha256 952e5b0e283067631d754e7a026358270910e4e533b298f25d124b655801bfb2
+hvc_sha256 f8d1da014ada2c32fd9fe34026361ccb965fa61ac424d4ad4fec718beea4d020
+scsi_sha256 c46b38e06c84a2a6dea503c07edacb76c5a22808533eed84099bacd718f13e5e
+arm_disk e8b1a678becc33a763d1ad45981a49988480ab651a8e35c3e162d6ed78b46902
+writer_disk a33ae51585c61306404a11cab8aad6e20633dd8aa4779b138c69446272280d81
+arm_end 353
+start_ns 107565825247892
+request_ns 107577113451836
+bind_ns 107707114468067
+before_bind 134194
+stop_ns 107708046569754
+rc 0
+qmp [{'guest': True, 'reason': 'guest-reset'}]
+PL011 (selected)
+<6>[    4.529543][   T79] usb 1-1: new high-speed USB device number 2 using dummy_hcd
+<4>[    4.672606][    C3] down: (gserial_disconnect+0x0/0x148)
+<4>[    4.674234][    C3] up: (acm_set_alt+0x78/0x1a0 <- gserial_connect) ret=0
+<6>[    4.682125][   T79] cdc_acm 1-1:1.0: ttyACM0: USB ACM device
+H2-ACM 78e53d48-90a9-4d14-9293-f84dc5ee35f8 c25cf79c-4773-4b94-994d-60c5de9601cb configured high-speed
+<4>[    4.832362][   T98] down: (gserial_disconnect+0x0/0x148)
+<6>[    4.837308][   T11] usb 1-1: USB disconnect, device number 2
+H2-LINK 78e53d48-90a9-4d14-9293-f84dc5ee35f8 drop configured
+H2-UFS 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482 sda 4096 0:0:0:49488
+H2-ARM 78e53d48-90a9-4d14-9293-f84dc5ee35f8 fea26487f9188a5df1e7ee0d7acaa6e257453e0523d44de5832797aecb7f9288 c0f0d5fcf799e287d2d898d5d28aa33d4e8a0853e859232ebb2960e9196e5a31 console=ttyAMA0,115200 console=ttyGS0,115200 console=tty0 loglevel=8 ignore_loglevel console_msg_format=syslog panic=-1 tp_printk a1_guest h2link=drop h2challenge=c25cf79c-4773-4b94-994d-60c5de9601cb
+H2-GO 78e53d48-90a9-4d14-9293-f84dc5ee35f8
+<30>[    9.746671][    T1] systemd[1]: Starting plymouth-reboot.service - Show Plymouth Reboot Screen...
+<4>[    9.905151][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.905756][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[    9.906689][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[   10.027622][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[   10.027889][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[   10.030613][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[   10.030801][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<30>[   11.856100][    T1] systemd[1]: Reached target final.target - Late Shutdown Services.
+<28>[  100.034047][    T1] systemd[1]: plymouth-reboot.service: start-post operation timed out. Terminating.
+<4>[  100.035242][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+<4>[  100.035418][  T200] room: (tty_write_room+0x24/0x40 <- gs_write_room) ret=0
+H2-BIND 78e53d48-90a9-4d14-9293-f84dc5ee35f8
+<6>[  139.785198][   T11] usb 1-1: new high-speed USB device number 3 using dummy_hcd
+<4>[  139.925748][    C0] down: (gserial_disconnect+0x0/0x148)
+<4>[  139.926422][    C0] up: (acm_set_alt+0x78/0x1a0 <- gserial_connect) ret=0
+<6>[  139.930740][   T11] cdc_acm 1-1:1.0: ttyACM0: USB ACM device
+<29>[  139.935494][    T1] systemd[1]: plymouth-reboot.service: Killing process 200 (plymouthd) with signal SIGKILL.
+<28>[  139.945945][    T1] systemd[1]: plymouth-reboot.service: Main process exited, code=killed, status=9/KILL
+<28>[  139.951001][    T1] systemd[1]: plymouth-reboot.service: Failed with result 'timeout'.
+<30>[  139.968788][    T1] systemd[1]: Finished systemd-reboot.service - System Reboot.
+<30>[  139.972070][    T1] systemd[1]: Reached target reboot.target - System Reboot.
+H2-BACK 78e53d48-90a9-4d14-9293-f84dc5ee35f8 configured high-speed
+<0>[  140.429648][    T1] reboot: Restarting system
+<4>[  140.436664][    T1] line_result: (commit+0xec/0x100 [h2_blk_late] <- put_frame) ret=0
+<4>[  140.461339][    T1] wl_end: (scsi_bus_shutdown+0x2c/0x48 <- ufshcd_wl_shutdown) locks=1
+UFS post-ARM commands: 5
+ufs_exec_scsi_cmd slot 5, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 4, lun 0x0, opcode 0x28
+ufs_exec_scsi_cmd slot 1, lun 0x0, opcode 0x2a
+ufs_exec_scsi_cmd slot 2, lun 0x0, opcode 0x35
+ufs_exec_scsi_cmd slot 3, lun 0xd0, opcode 0x1b
+Frame(floor=407, seq=407, end=408, scan_ns=259008, line=b'<0>[  140.429648][    T1] reboot: Restarting system\n')
+hvc0 through last sample before bind or exit: GS 166
+10642292 10646471 200 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+139260725 139265098 200 1 plymouthd S wait_woken write ttyGS0 blocking wait_woken,n_tty_write,file_tty_write.isra.0,tty_write,vfs_write,ksys_write,__arm64_sys_write,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+hvc0 through last sample before bind or exit: PID1 74
+102025240 102026938 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync
+139257771 139259514 1 0 systemd S wait_woken writev console - wait_woken,n_tty_write,file_tty_write.isra.0,redirected_tty_write,do_iter_readv_writev,vfs_writev,do_writev,__arm64_sys_writev,invoke_syscall.constprop.0,el0_svc_common.constprop.0,do_el0_svc,el0_svc,el0t_64_sync_handler,el0t_64_sync

@@ -19,6 +19,7 @@
 
 ## 按问题找入口
 
+- **H2-C1 串口与重启** → [QEMU ACM 断开、重绑和 UFS 晚期见证先导](reports/h2-c1-ufs-acm-20270101.md)（只在客体内打开模拟串口，未上机）
 - **做风险操作前起/切取证窗** → `scripts/forensic-channel.sh --arm <label>` → 做操作 → `--collect <label>`
   （落 `device/out/forensics/<label>/`；判据/纪律见脚本头注与 `reports/forensic-channel-serial-ramoops-20261219.md`）
 - **当前通道是否就绪（只读门）** → `scripts/forensic-channel.sh --check`（全绿 rc=0；红 rc=1；证据不足 SKIP rc=3）

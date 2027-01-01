@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Offline pilot: systemd/Plymouth, dummy_hcd ACM and a synthetic QEMU UFS LU.
+
+This records observations, not a pass/fail verdict on the cause of a stall.
+"""
+import argparse
+import gzip
+import json
+from pathlib import Path
+import re
+import runpy
+import shutil
+import subprocess as sp
+import tempfile
+import time
+import uuid
+
+import h2_ufs_recovery as recovery
+from h2_ufs_recovery import Q, ROOT, digest, need, sha, ufs
+from h2_ufs_late_frame import ARM, LINE, decode
+
+HERE = Path(__file__).resolve().parent
+A1 = runpy.run_path(str(ROOT / 'kernel/usb/scripts/hs-mux-h2-qemu.py'))
+H = ROOT / 'device/out/h2-ufs-late-v2'
+K = H.with_name(H.name + '-k')
+IMAGE = K / 'arch/arm64/boot/Image'
+PCI = H / 'pci/ufshcd-pci.ko'
+MODULE = H / 'bundle/h2_blk_late.ko'
+ACM = K / 'drivers/usb/class/cdc-acm.ko'
+GUEST = HERE / 'h2-ufs-acm-guest.sh'
+DUMMY_SHA = 'bd900e02aa7e932b81326215b0be56a46f7e92ed78fb44cc86286a9068580ece'
+ACM_SHA = '0937386c967d3d9ef33b9109d3ecc9f624d97fd0ad4260cd6af2084de47806b6'
+ROOT_SHA = '6e8c1866c410ee82a63cb93fe405418154af1aa3d9787ad88b216dbb7ff65f0f'
+CASES = ('keep', 'keep-ignore', 'drop-ignore', 'drop', 'rebind')
+DEVICES = ufs.DEVICES + ['-device', 'virtio-rng-device', '-device', 'virtio-serial-device',
+                         '-chardev', 'file,id=obs,path=hvc0.log', '-device', 'virtconsole,chardev=obs']
+
+
+def cmdline(case, challenge):
+    need(case in CASES, 'unknown configuration')
+    flags = A1['ARMS']['ignore-serial' if case.endswith('-ignore') else 'disconnected']
+    link = 'keep' if case.startswith('keep') else 'drop'
+    return (f'console=ttyAMA0,115200 {flags} console=tty0 loglevel=8 ignore_loglevel '
+            f'console_msg_format=syslog panic=-1 tp_printk a1_guest h2link={link} h2challenge={challenge}')
+
+
+def build(dest, cache, dummy, m):
+    need(ufs.variant(m) == 'v2' and sha(dummy) == DUMMY_SHA and sha(ACM) == ACM_SHA, 'guest modules')
+    base = dest / 'base'
+    base.mkdir()
+    for name in A1['DEBS']:
+        src = cache / (Path(name).name + '_arm64.deb')
+        shutil.copyfile(src, base / src.name)
+    A1['build'](base)
+    need(sha(base / 'root.sha256') == ROOT_SHA, 'A1 root changed')
+    with tempfile.TemporaryDirectory(dir=dest) as temp:
+        path = Path(temp)
+        for src, name in ((ACM, 'cdc-acm.ko'), (dummy, 'dummy_hcd.ko'), (MODULE, 'h2_blk_late.ko'),
+                          (PCI, 'ufshcd-pci.ko')):
+            shutil.copyfile(src, path / name)
+        shutil.copyfile(GUEST, path / 'fixture')
+        (path / 'setup').write_text(ufs.SETUP + '\n')
+        (path / 'guard').write_bytes(recovery.control_parts()[1])
+        backup = m['backup']
+        args = (f"'{recovery.GEOMETRY}' {backup['gpt0-primary.bin']} {backup['gpt0-backup.bin']} "
+                f"{backup['part.backup.img']} {m['module']}")
+        probes = ufs.PROBES.replace('mkdir /trace\nmount -t tracefs tracefs /trace\ncd /trace',
+                                    'cd /sys/kernel/tracing')
+        (path / 'arm').write_text(f'''sh /guard - - "$boot" arm {args} "$challenge"
+''' + probes + ' >&3\n')
+        files = sorted(p.name for p in path.iterdir())
+        overlay = sp.check_output(['cpio', '--quiet', '-o', '--format=newc', '--owner=0:0', '--reproducible'],
+                                  cwd=temp, input=('\n'.join(files) + '\n').encode())
+    initrd = dest / 'guest.cpio.gz'
+    initrd.write_bytes((base / 'a1.cpio.gz').read_bytes() + gzip.compress(overlay, mtime=0))
+    return initrd
+
+
+def check_capture(m, serial, scsi, slot):
+    """Cross-check the recorded sector against PL011 and controller I/O, not ACM causality."""
+    boot, challenge = m['boot'], m['challenge']
+    arm = bytes.fromhex(m['arm_hex'])
+    decode(arm, ARM, boot, challenge, arm_end=m['arm_end'])
+    recovery.check_channels(m, serial, scsi)
+    pre, post = scsi[:m['scsi_arm_bytes']], scsi[m['scsi_arm_bytes']:]
+    need(digest(pre) == m['scsi_arm_sha256'], 'ARM controller prefix changed')
+    raw = serial.replace(b'\r\n', b'\n')
+    go = b'H2-GO ' + boot.encode() + b'\n'
+    acm = f'H2-ACM {boot} {challenge} configured high-speed\n'.encode()
+    identity = (boot, m['module'], m['fdt'], cmdline(m['scenario'], challenge))
+    before, marker, after = raw.partition(go)
+    need(marker and raw.count(b'H2-GO ') == raw.count(b'H2-ACM ') == raw.count(b'H2-ARM ') == 1
+         and acm in before and before.index(acm) < before.index(b'H2-ARM ')
+         and re.findall(Q['IDENTITY'], before, re.M) == [tuple(x.encode() for x in identity)],
+         'ACM/ARM/GO identity')
+    lines = [s for s in raw.splitlines(True) if re.fullmatch(b'<0>' + Q['PLAIN'], s)]
+    if 'cut_ns' in m:
+        ufs.arm_commands(pre)
+        need(m['scenario'] == 'drop' and not post and not lines and slot == arm
+             and m['rc'] == -9 and not m['qmp'], 'cut disposition')
+        return 'ARM at host cutoff'
+    need(m['qmp'] == [{'guest': True, 'reason': 'guest-reset'}] and m['rc'] == 0,
+         'missing guest reset')
+    need(len(lines) == 1 and lines[0] in after.splitlines(True), 'missing unique PL011 line after GO')
+    decode(slot, LINE, boot, challenge, lines[0], arm_end=m['arm_end'])
+    ufs.check_scsi(pre, post, ufs.variant(m), 'restart')
+    return 'LINE and guest reset'
+
+
+def run(dest, cache, dummy, case):
+    dest.mkdir(mode=0o700)
+    m = dict(scenario=case, image=sha(IMAGE), module=sha(MODULE), pci=sha(PCI), challenge=str(uuid.uuid4()),
+             limit=165 if case in ('drop', 'rebind') else 45, shutdown=[], qmp=[])
+    disk = recovery.synthetic(m['challenge'])
+    m.update(backup=recovery.backup(dest, disk), original=digest(disk))
+    initrd = build(dest, cache, dummy, m)
+    m.update(initrd=sha(initrd), acm=sha(ACM), dummy=sha(dummy), fixture=sha(GUEST), root=ROOT_SHA)
+    append = cmdline(case, m['challenge'])
+    hvc = dest / 'hvc0.log'
+    scsi = dest / 'stderr'
+    blk = dest / 'blk.raw'
+
+    def arm(proc, serial):
+        need(b'fixture.service: Failed' not in serial and b'Kernel panic' not in serial, 'fixture failed')
+        found = re.findall(Q['IDENTITY'], serial, re.M)
+        if not found:
+            return False
+        need(len(found) == 1 and b'H2-GO ' not in serial, 'multiple ARM or early GO')
+        boot, mod, fdt, cmd = (s.decode().rstrip('\r') for s in found[0])
+        need(mod == m['module'] and cmd == append and boot != m['challenge'], 'identity')
+        slot = recovery.match_slot(blk, disk)
+        frame = decode(slot, ARM, boot, m['challenge'])
+        trace = scsi.read_bytes()
+        ufs.arm_commands(trace)
+        m.update(boot=boot, fdt=fdt, arm_end=frame.end, arm_hex=slot.hex(), arm_ns=time.monotonic_ns(),
+                 scsi_arm_bytes=len(trace), scsi_arm_sha256=digest(trace), arm_disk=digest(disk))
+        m['request_ns'] = time.monotonic_ns()
+        proc.stdin.write(b'ok\n')
+        proc.stdin.flush()
+        print('ARM', boot, flush=True)
+        return True
+
+    def observe(proc):
+        elapsed = time.monotonic_ns() - m['request_ns']
+        if case == 'drop' and 'cut_ns' not in m and elapsed >= 135_000_000_000:
+            m['cut_ns'] = time.monotonic_ns()
+            proc.kill()
+        if case == 'rebind' and 'bind_ns' not in m and elapsed >= 130_000_000_000:
+            m['bind_ns'] = time.monotonic_ns()
+            m['before_bind'] = hvc.stat().st_size
+            proc.stdin.write(b'bind\n')
+            proc.stdin.flush()
+
+    try:
+        Q['boot_vm'](IMAGE, initrd, dest, DEVICES, append, m, arm, observe=observe)
+        m.update(final_hex=recovery.match_slot(blk, disk).hex(), writer_disk=digest(disk))
+        serial, trace = (dest / 'serial.log').read_bytes(), scsi.read_bytes()
+        m.update(serial_sha256=digest(serial), scsi_sha256=digest(trace), hvc_sha256=sha(hvc))
+        print(check_capture(m, serial, trace, bytes.fromhex(m['final_hex'])))
+    finally:
+        (dest / 'run.json').write_text(json.dumps(m, indent=2) + '\n')
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('cache', type=Path)
+    p.add_argument('dummy', type=Path)
+    p.add_argument('dest', type=Path)
+    p.add_argument('case', choices=CASES)
+    a = p.parse_args()
+    run(a.dest.resolve(), a.cache.resolve(), a.dummy.resolve(), a.case)
