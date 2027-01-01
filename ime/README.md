@@ -20,7 +20,7 @@
   - `scripts/{stevia-formal-ime-proto-selftest.sh,ime-pipe-proto-selftest.sh}`
   - `reports/{ime-pipe-selection-protocol-20261220.md,review-external-drafts-ime-20261220.md,stevia-formal-ime-57-comment-20261222.md}`、`reports/artifacts/stevia-formal-ime-20261222/`
 - 主题根（跨小节）：
-  - `reports/route-plan-20261220-ime-osk.md`、`reports/ime-osk-patch-inventory-20261220.md`、`reports/ime-osk-upstream-recheck-20261220.md`、`reports/trials/`
+  - [路线](reports/route-plan-20261220-ime-osk.md) · [补丁清点](reports/ime-osk-patch-inventory-20261220.md) · [上游复核](reports/ime-osk-upstream-recheck-20261220.md) · [Stevia #120：外接键盘与 OSK 共存的五组验收设计](reports/stevia-120-decision-20270101.md)
   - `scripts/check-split-kbd-geometry.py`（stevia 分栏键盘静态几何门，跨 phosh/stevia 使用）
 - `archive/`：历史归档，默认不检索。
 
