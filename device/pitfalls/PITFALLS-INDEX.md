@@ -773,3 +773,4 @@
 | 740 | **#960** 生产 vk212 的 LOCALVERSION 仍写着 vk189，不能按短号或样本文件名认构建 | [960](../../kernel/build/pitfalls/sessions/960-vk212-localversion.md) |
 | 741 | **#961** SCMI 注册可吞掉延迟探测；两簇可调频不代表有带宽投票 | [961](../../kernel/reliability-next/cpu-opp/pitfalls/sessions/961-scmi-defer.md) |
 | 742 | **#962** H2 健康对照须联验端口、代次、锁与唯一请求；UFS2 请求内取 GO、宿主单调计时，C1 复核 C0 原件；中断双读核序号、回滚范围和同轮日志，缺确认不重试 | [962](../../kernel/usb/pitfalls/sessions/962-h2-control-receipts.md) |
+| 743 | **#963** 原线程纯讨论不要求补丁 DCO；整信核线程，正文查裸 SHA，同版批准不作人工审阅 | [963](../../kernel/upstream/pitfalls/sessions/963-kernel-reply-gate.md) |

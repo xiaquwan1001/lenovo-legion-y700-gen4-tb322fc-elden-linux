@@ -51,6 +51,14 @@
           "call_regex": "pf_args\\+=\\(--no-cross-gate\\)",
           "fail_branch_regex": "preflight",
           "note": "回滚开关透传到 preflight"
+        },
+        {
+          "id": "W-Y700-4",
+          "file": "kernel/upstream/scripts/mail-schedule-run.sh",
+          "call_regex": "upstream-gate\" verify --kernel-reply --draft",
+          "must_be_before": "subprocess.run\\(cmd [+]",
+          "fail_branch_regex": "reply[.]json\" [|][|] return 1",
+          "note": "run_reply 在发送器前验证同一整信快照的严格回执"
         }
       ],
       "adapters": [

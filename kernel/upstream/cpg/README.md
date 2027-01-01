@@ -7,10 +7,11 @@
 - **来源**：从唯一副本 `~/.pi/agent/tools/upstream-gate/`（360K）收编于 **2026-12-29**。
 - **真源**：本目录 `kernel/upstream/cpg/` 自收编日起为 y700 门禁真源；`~/.pi/agent/tools/upstream-gate`
   不再被引用（host 清仓可删，本目录不依赖它）。
-- **调用点（未改）**：
+- **调用点**：
   - `kernel/upstream/scripts/send/preflight.sh` G10：`command -v cpg` 后调用
     `cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file ... --series ...`；
-  - `kernel/upstream/scripts/send/gate.sh` ④b：`cpg upstream verify --receipt ... --series ...`。
+  - `kernel/upstream/scripts/send/gate.sh` ④b：`cpg upstream verify --receipt ... --series ...`；
+  - [回信执行器](../scripts/mail-schedule-run.sh)：`upstream-gate verify --kernel-reply --draft ... --receipt ...`。整信与原信的检查用无 profile 的 `--channel kernel-mail --kind reply --thread ... --strict`，见[回信门与验证](../reports/mail-reply-gate-decision-20270101.md)。
 
 ## 目录与入口
 
@@ -59,10 +60,10 @@ cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch \
 # 自测（含 wiring 阴控 + gates 登记表自检 + oracle lock）
 cpg selftest
 
-# 门登记表机检（3 条 y700 门）
+# 门登记表机检（4 条 y700 门）
 cpg gates audit
 
-# 生产接线审计（preflight G10 / gate ④b / --no-cross-gate 透传）
+# 生产接线审计（preflight G10 / gate ④b / --no-cross-gate 透传 / 回信快照）
 cpg wiring audit --project y700
 
 # 与旧 clean/msg-style 后端在真实系列上对拍
@@ -74,9 +75,7 @@ cpg fixtures verify
 
 ## 路径与配置适配（2026-12-29 收编时）
 
-- `cpg/upstream_gate.py` 默认后端路径改为仓内实际路径：
-  - `STYLE_CHECK = ~/y700-elden/kernel/upstream/scripts/msg-style-check.py`
-  - `MAIL_AUDIT  = ~/y700-elden/kernel/upstream/scripts/mail-style-audit.py`
+- `cpg/upstream_gate.py` 的默认风格后端从脚本所在工作树解析：[msg-style-check](../scripts/msg-style-check.py) 与 [mail-style-audit](../scripts/mail-style-audit.py)。
 - `STATE_DIR` 默认仍为 `~/.pi/agent/state/upstream-gate`（`receipts/`、`records.tsv` 继续留在外部
   state，host 侧不删；`--receipt-file` 仍会同时写一份到该 receipts 目录供扩展消费）。
 - `blocklist.tsv` 查找顺序：`CPG_BLOCKLIST` > `STATE_DIR/blocklist.tsv`（若存在）>
@@ -110,7 +109,7 @@ cpg fixtures verify
 
 ## 已知限制
 
-- `cpg selftest` 在 y700-only 收录下 upstream selftest 为 `54/54`（缺 gopeed 真实夹具导致 2 例
+- `cpg selftest` 在 y700-only 收录下 upstream selftest 为 `56/56`（缺 gopeed 真实夹具导致 2 例
   真实样本自测自动不纳入），npm-gate 显式 SKIP。
 - `cpg differential` 的 gopeed/pili 用例为 skipped；y700 实跑项要求对应系列目录存在（夹具缺失则记
   `skipped: real oracle missing`）。

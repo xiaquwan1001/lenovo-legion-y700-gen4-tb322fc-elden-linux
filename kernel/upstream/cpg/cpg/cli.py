@@ -156,8 +156,12 @@ def audit_gates(doc, cfg, today=None, max_age_days=30):
         entry = g.get("entry") or ""
         if not entry:
             issues.append("缺 entry")
-        elif not expand(entry).exists():
-            issues.append(f"entry 不存在: {expand(entry)}")
+        else:
+            path = expand(entry)
+            if not path.is_absolute():
+                path = REPO.parents[2] / path
+            if not path.exists():
+                issues.append(f"entry 不存在: {path}")
         if not g.get("trigger"):
             issues.append("缺 trigger")
         if not g.get("project"):

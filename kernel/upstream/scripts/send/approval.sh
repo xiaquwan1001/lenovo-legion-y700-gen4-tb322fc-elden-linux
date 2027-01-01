@@ -4,15 +4,15 @@
 # 为什么存在（2026-12-01 用户改口径）：
 #   此前对外发信是「默认允许、发完报备」；用户现改为**发之前显式通知他核对**。
 #   与此同时要能回答「这封信是谁批准的、批的是哪一版内容」⇒ 本脚本把两件事变成可查台账：
-#     ① `--request` 生成待发摘要（`out/mail-<UTC日期>/APPROVAL-REQUEST.md`）并把该系列的
+#     ① `--request` 生成待发摘要（`device/out/mail-<UTC日期>/APPROVAL-REQUEST-<名>-<指纹>.md`）并把该系列的
 #        **内容指纹**记进 `versions/send-approvals.tsv`（状态 pending）；
 #     ② `--approve` 只把 pending 行改成 approved，且**指纹必须与当前投出件一致**——
 #        内容一变（改了投出件 / 换了版本）就拒绝，逼着重新 `--request` 让用户再看一版；
-#     ③ `patches/upstream/SEND-TEMPLATE.sh` 在 preflight 之后加第二道硬门，
+#     ③ send/gate.sh 和 mail-schedule-run.sh 在投递前
 #        查 `--status`：未批准 / 内容已变 ⇒ 拒发。
 #
 # 判据（三态退出码）：
-#   0 = approved 且当前指纹 = 台账指纹（可发）；
+#   0 = approved 且当前指纹 = 台账指纹（仅代表审批匹配，不是投递许可的全部条件）；
 #   1 = 未批准（no-approval / pending）或内容已变（stale / pending 内容已变）⇒ 拒发；
 #   2 = 用法/环境错误。
 #
@@ -26,6 +26,7 @@
 # 用法:
 #   scripts/send-approval.sh --request --series <dir> [--send-sh <path>]
 #   scripts/send-approval.sh --approve --series <dir> --by <user> [--note "..."]
+#   reply.txt 批准另须 --confirmed-fingerprint <展示版完整指纹> --note <确认来源>；不是 DCO 或审阅人声明。
 #   scripts/send-approval.sh --status  --series <dir>
 #   scripts/send-approval.sh --fingerprint --series <dir>   # 只打印当前内容指纹（gate 复用同一实现）
 #   scripts/send-approval.sh --selftest | --self-test（两者等价；纯本地夹具，不联网不发信）
@@ -53,7 +54,7 @@ SELF_RATE="$(dirname "$SELF")/rate.py"
 # SEND.conf 派生的系列规格（resolve_series 里填；空 = 该系列没有 SEND.conf，走旧 SEND.sh 口径）
 CONF="" CONF_SHA="" CONF_TO="" CONF_CC="" CONF_FROM="" CONF_PATCH_GLOB="" FAMILY_NAME=""
 
-MODE=""; SERIES_ARG=""; SEND_SH=""; BY=""; NOTE=""; OVERRIDE_REASON=""
+CONFIRMED_FP=""; MODE=""; SERIES_ARG=""; SEND_SH=""; BY=""; NOTE=""; OVERRIDE_REASON=""
 usage() { sed -n '2,/^set -uo pipefail/p' "$0" | sed '$d'; exit 2; }
 
 while [ $# -gt 0 ]; do
@@ -63,6 +64,7 @@ while [ $# -gt 0 ]; do
 		MODE=${1#--}; [ "$MODE" = self-test ] && MODE=selftest; shift ;;
 	--series) SERIES_ARG="${2:?--series 需要目录}"; shift 2 ;;
 	--send-sh) SEND_SH="${2:?--send-sh 需要路径}"; shift 2 ;;
+	--confirmed-fingerprint) CONFIRMED_FP="${2:?缺展示版指纹}"; shift 2 ;;
 	--by) BY="${2:?--by 需要用户名}"; shift 2 ;;
 	--note) NOTE="${2:?--note 需要文本}"; shift 2 ;;
 	--override-reason) OVERRIDE_REASON="${2:?--override-reason 需要理由}"; shift 2 ;;
@@ -72,6 +74,7 @@ while [ $# -gt 0 ]; do
 	esac
 done
 [ -n "$MODE" ] || usage
+[ -z "$CONFIRMED_FP" ] || [ "$MODE" = approve ] || usage
 [ "$MODE" = selftest ] || [ -n "$SERIES_ARG" ] || { echo "缺 --series" >&2; usage; }
 
 die() { echo "❌ $*" >&2; exit 2; }
@@ -95,12 +98,19 @@ rate_gate() {
 			--series "$FAMILY_NAME" ${SEND_LOG_LEDGER:+--ledger "$SEND_LOG_LEDGER"} \
 			${OVERRIDE_REASON:+--override-reason "$OVERRIDE_REASON"} 2>&1); rc=$?
 		printf '%s\n' "$out" | sed 's/^/  /'
+		if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
+			case $rc in
+			0) return 0 ;;
+			1) RATE_WHY="回信同一地址当日已达 3 封"; return 1 ;;
+			*) die "回信频率门异常 rc=$rc" ;;
+			esac
+		fi
 		case $rc in
 		0) echo "  ✓ 频率/节奏门：今日无同域/同列表/同族重复（SEND.conf 收件面），节奏层未满（可发）" ;;
 		1) RATE_WHY="当日已给同一域/列表/系列族发过，或节奏层已满（目标列表 7 天 ≤2、同族间隔 ≥2 天）";;
 		*) echo "  [warn] 频率门 rc=$rc（用法/环境）⇒ 未判定，人工复核" ;;
 		esac
-		return $([ $rc -eq 1 ] && echo 1 || echo 0)
+		return "$((rc == 1))"
 	fi
 	[ -n "$sh" ] && [ -f "$sh" ] || sh="$SERIES_DIR/SEND.sh"
 	[ -f "$sh" ] || { echo "  [warn] 无 SEND.sh 且无 SEND.conf ⇒ 频率门未判（手工发送务必自跑 scripts/send/rate.py --check）"; return 0; }
@@ -112,7 +122,7 @@ rate_gate() {
 	1) RATE_WHY="当日已给同一域/列表/系列族发过，或节奉层已满（目标列表 7 天 ≤2、同族间隔 ≥2 天）";;
 	*) echo "  [warn] 频率门 rc=$rc（用法/环境）⇒ 未判定，人工复核" ;;
 	esac
-	return $([ $rc -eq 1 ] && echo 1 || echo 0)
+	return "$((rc == 1))"
 }
 
 # ---------- 系列 / 投出件 / 指纹 ----------
@@ -127,12 +137,23 @@ resolve_series() {
 	if [ -f "$SERIES_DIR/SEND.conf" ]; then
 		CONF=$SERIES_DIR/SEND.conf
 		CONF_SHA=$(sha256sum -- "$CONF" | awk '{print $1}')
+		if [[ $NAME == reply-* ]]; then
+			local spec
+			spec=$(python3 "$(dirname "$SELF")/../mail-draft-check.py" --reply-name "$NAME" \
+				--print-reply-spec "$SERIES_DIR/reply.txt") || die "回信或 SEND.conf 不合规格"
+			CONF_TO=${spec%%$'\n'*} CONF_CC="" CONF_FROM=""
+			if [[ $spec == *$'\n'* ]]; then CONF_CC=${spec#*$'\n'}; fi
+			CONF_PATCH_GLOB=reply.txt
+			return 0
+		fi
 		local cname cto ccc cfrom cglob
 		{ IFS= read -r cname; IFS= read -r cto; IFS= read -r ccc; IFS= read -r cfrom; IFS= read -r cglob; } \
 			< <(bash -c 'set +eu; . "$1" >/dev/null 2>&1; printf "%s\n%s\n%s\n%s\n%s\n" "${SERIES_NAME-}" "${TO-}" "${CC-}" "${FROM-}" "${PATCH_GLOB-}"' _ "$CONF") \
 			|| die "SEND.conf 读不出（$CONF）"
 		CONF_TO=$cto CONF_CC=$ccc CONF_FROM=$cfrom CONF_PATCH_GLOB=$cglob
 		[ -n "$cname" ] && FAMILY_NAME=$cname
+	elif [[ $NAME == reply-* ]]; then
+		die "回信缺 SEND.conf"
 	fi
 }
 
@@ -235,12 +256,12 @@ row_of() { # $1=series；stdout=整行（无匹配则空）
 field_of() { printf '%s\n' "$1" | awk -F'\t' -v n="$2" '{print $n}'; }
 
 set_row() { # 9 个字段；同系列旧行被替换
-	local tmp; tmp=$(mktemp) || die "mktemp 失败"
-	ensure_ledger
+	ensure_ledger || die "无法初始化台账"
+	local tmp; tmp=$(mktemp "$LEDGER.tmp.XXXXXX") || die "mktemp 失败"
 	awk -F'\t' -v s="$1" 'BEGIN { OFS = "\t" } /^#/ || NF == 0 { print; next } $1 == s { next } { print }' \
-		"$LEDGER" > "$tmp"
+		"$LEDGER" > "$tmp" &&
 	printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-		"$1" "$2" "$3" "$4" "$5" "$6" "$7" "$8" "$9" >> "$tmp"
+		"$1" "$2" "$3" "$4" "$5" "$6" "$7" "$8" "$9" >> "$tmp" &&
 	mv "$tmp" "$LEDGER"
 }
 
@@ -369,17 +390,19 @@ do_request() {
 	local fp
 	fp=$(printf '%s\n' "${artifacts[@]}" | fp_of_paths) || die "算指纹失败（有投出件不存在）"
 
+	# 同一版、同一路径重复申请不抹掉已有批准；旧申请单也不改名或改指向。
+	local paths row
+	paths=$(printf '%s\n' "${artifacts[@]}" | paste -sd, -)
+	row=$(row_of "$NAME")
+	if [ "$(field_of "$row" 2)" = approved ] && [ "$(field_of "$row" 3)" = "$fp" ] &&
+		[ "$(field_of "$row" 9)" = "$paths" ]; then
+		echo "同版已批准，不重新申请；投前仍须刷新检查。"
+		do_status
+	fi
 	local D; D=$(date -u +%Y%m%d)
 	local outdir="$REPO/device/out/mail-$D"
-	mkdir -p "$outdir"
-	local doc="$outdir/APPROVAL-REQUEST.md"
-	# 同日已有别的系列的申请单：先改名留档，保住「APPROVAL-REQUEST.md = 最新一份」这条路径约定。
-	if [ -f "$doc" ]; then
-		local old; old=$(sed -n 's/^series: //p' "$doc" | head -1)
-		if [ -n "$old" ] && [ "$old" != "$NAME" ]; then
-			mv "$doc" "$outdir/APPROVAL-REQUEST-$old.md"
-		fi
-	fi
+	mkdir -p "$outdir" || die "不能创建申请单目录"
+	local doc="$outdir/APPROVAL-REQUEST-$NAME-$fp.md"
 
 	# preflight receipt（2026-12-04 修：按结论行选「同系列最新一份 PREFLIGHT_OK」，不取 mtime 最新一份 ——
 	# 阴/阳性对照常在同一分钟成对跑，mtime 最新那份可能是故意构造的 FAIL 对照，
@@ -394,7 +417,10 @@ do_request() {
 	while IFS= read -r f; do [ -n "$f" ] && rcpts+=("$f"); done \
 		< <(find "$REPO/device/reports/artifacts/send-preflight" "$REPO/device/reports/artifacts/send-gate" \
 			-maxdepth 1 -name "$NAME-*.txt" -printf '%T@ %p\n' 2>/dev/null | sort -rn | cut -d' ' -f2-)
-	if [ ${#rcpts[@]} -gt 0 ]; then
+	if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
+		receipt_rel="device/out/mail-schedule/$NAME.reply.json"
+		receipt_verdict="非补丁；投前另验当日整信严格回执，批准不替代检查"
+	elif [ ${#rcpts[@]} -gt 0 ]; then
 		local ok_receipt="" fail_receipt=""
 		for f in "${rcpts[@]}"; do # rcpts 按 mtime 新→旧 ⇒ 首个即该类最新
 			case "$(receipt_verdict_of "$f")" in
@@ -483,8 +509,8 @@ do_request() {
 				printf -- '- 结论: 收件人面仍为空 ⇒ 发信前必须现取（SEND.sh 占位件 + get_maintainer.pl 失败）。\n'
 			fi
 		fi
-		printf '\n## send-preflight receipt\n\n'
-		printf -- '- 选择规则: 同系列最新一份 PREFLIGHT_OK（不取 mtime 最新；阴性对照常在同分钟生成）\n'
+		printf '\n## 投前回执\n\n'
+		[ "$CONF_PATCH_GLOB" = reply.txt ] || printf -- '- 选择规则: 同系列最新一份 PREFLIGHT_OK（不取 mtime 最新；阴性对照常在同分钟生成）\n'
 		printf -- '- 路径: %s\n' "$receipt_rel"
 		printf -- '- sha256: %s\n' "$receipt_sha"
 		printf -- '- 结论行: %s\n' "$receipt_verdict"
@@ -498,18 +524,22 @@ do_request() {
 		printf '\n## git diff --stat 汇总\n\n'
 		printf -- '- 工作区: %s\n' "$diff_wt"
 		printf -- '- 暂存区: %s\n' "$diff_st"
-		printf '\n## 每枚 commit message 前 8 行\n'
-		for p in "${artifacts[@]}"; do
-			printf '\n### %s\n\n' "$p"
-			body_of "$REPO/$p" | sed 's/^/    /'
-		done
-		printf '\n## 批准方式\n\n'
-		printf '    scripts/send-gate.sh approve --series %s --by <用户名> [--note "..."]\n' "$(relpath "$SERIES_DIR")"
+		if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
+			printf '\n## 完整回信（含全部 To/Cc 与线程头）\n\n'
+			sed 's/^/    /' "$SERIES_DIR/reply.txt" || die "读回信失败"
+			printf '\n若本人已看过同版并明确同意投递，按展示记录核对指纹并保留确认来源，不重复询问。投递同意不是 DCO 或人工审阅声明。\n'
+		else
+			printf '\n批准方式：scripts/send-gate.sh approve --series %s --by <用户名>\n' "$(relpath "$SERIES_DIR")"
+			printf '\n## 每枚 commit message 前 8 行\n'
+			for p in "${artifacts[@]}"; do
+				printf '\n### %s\n\n' "$p"
+				body_of "$REPO/$p" | sed 's/^/    /'
+			done
+		fi
 		printf '\n内容指纹变了（改过投出件 / 换版本）⇒ 必须重新 --request，让用户再看一版。\n'
-	} > "$doc"
+	} > "$doc" || die "写申请单失败"
 
-	set_row "$NAME" pending "$fp" "-" "-" "$(now_utc)" "$(relpath "$doc")" "$(sanitize "$NOTE")" \
-		"$(printf '%s\n' "${artifacts[@]}" | paste -sd, -)"
+	set_row "$NAME" pending "$fp" "-" "-" "$(now_utc)" "$(relpath "$doc")" "$(sanitize "$NOTE")" "$paths" || die "写申请记录失败"
 
 	echo "════════════════════════════════════════════════════════════════"
 	echo "⚠  待用户核对：$NAME（${#artifacts[@]} 枚）——未获批准，真发必被拒"
@@ -538,7 +568,11 @@ do_request() {
 		echo "    $j) $(subject_of "$REPO/$p2")"
 	done
 	echo
-	echo "  👉 请用户核对上面这份申请单；批准：scripts/send-gate.sh approve --series $(relpath "$SERIES_DIR") --by <用户名>"
+	if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
+		echo "  核对展示记录：approve --series $(relpath "$SERIES_DIR") --by <本人> --confirmed-fingerprint <展示版指纹> --note <同意来源>"
+	else
+		echo "  👉 请用户核对上面这份申请单；批准：scripts/send-gate.sh approve --series $(relpath "$SERIES_DIR") --by <用户名>"
+	fi
 	echo "════════════════════════════════════════════════════════════════"
 	exit 0
 }
@@ -553,6 +587,19 @@ do_approve() {
 	st=$(field_of "$row" 2); fp=$(field_of "$row" 3); by=$(field_of "$row" 4)
 	at=$(field_of "$row" 5); rq=$(field_of "$row" 6); doc=$(field_of "$row" 7)
 	note=$(field_of "$row" 8); arts=$(field_of "$row" 9)
+	if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
+		[[ "$CONFIRMED_FP" =~ ^[0-9a-f]{64}$ && "$NOTE" =~ [^[:space:]-] &&
+		   "$BY" =~ ^[^[:space:]]+$ && "$BY" != - ]] ||
+			die "回信须给 --by、--confirmed-fingerprint <展示版完整指纹>、--note <本人同意来源>"
+		[ "$arts" = "$(relpath "$SERIES_DIR/reply.txt")" ] || die "非本目录的回信"
+	fi
+	if [ -n "$CONFIRMED_FP" ] && [ "$CONFIRMED_FP" != "$fp" ]; then
+		echo "❌ 展示版与本次申请指纹不一致" >&2; exit 1
+	fi
+	if [[ $CONF_PATCH_GLOB == reply.txt && $st == approved && $by == "$BY" ]]; then
+		# 重试只重算当前指纹，不能改掉最初的批准人、时间或来源。
+		do_status
+	fi
 	if [ "$st" != pending ]; then
 		echo "❌ 该系列状态是 $st（不是 pending）⇒ 不再改；要批新一版请先 --request" >&2
 		exit 1
@@ -566,7 +613,7 @@ do_approve() {
 		exit 1
 	fi
 	[ -z "$NOTE" ] || note=$(sanitize "$NOTE")
-	set_row "$NAME" approved "$fp" "$BY" "$(now_utc)" "$rq" "$doc" "$note" "$arts"
+	set_row "$NAME" approved "$fp" "$BY" "$(now_utc)" "$rq" "$doc" "$note" "$arts" || die "写批准记录失败"
 	echo "✓ 已批准：$NAME（by $BY）"
 	echo "  fingerprint: $fp（与申请时一致）"
 	echo "  申请单     : $doc"
@@ -581,7 +628,10 @@ do_status() {
 		at=$(field_of "$row" 5); rq=$(field_of "$row" 6); doc=$(field_of "$row" 7)
 		note=$(field_of "$row" 8); arts=$(field_of "$row" 9)
 		cur=$(printf '%s\n' "$arts" | tr ',' '\n' | fp_of_paths 2>/dev/null) || cur="（投出件缺失）"
-		if [ "$st" = approved ] && [ "$cur" = "$fp" ]; then
+		if [[ $CONF_PATCH_GLOB == reply.txt && $st == approved &&
+		      ( $arts != "$(relpath "$SERIES_DIR/reply.txt")" || $by == - || -z $by || ! $note =~ [^[:space:]-] ) ]]; then
+			st="stale（回信路径或确认来源缺失）"
+		elif [ "$st" = approved ] && [ "$cur" = "$fp" ]; then
 			st="approved"; rc=0
 		elif [ "$st" = approved ]; then
 			st="stale（批准后内容已变 ⇒ 拒发，重新 --request）"; rc=1
@@ -655,7 +705,7 @@ GM
 		printf '%s\n' "$f"
 	}
 	st_stamp() { date -u ${1:+-d "$1"} +%Y%m%dT%H%M%SZ; }
-	st_doc() { ls -1t "$1"/device/out/mail-*/APPROVAL-REQUEST.md 2>/dev/null | head -1; }
+	st_doc() { ls -1t "$1"/device/out/mail-*/APPROVAL-REQUEST-demo-*.md 2>/dev/null | head -1; }
 	note() { if [ "$1" = ok ]; then pass=$((pass + 1)); echo "selftest ok: $2"; else fail=$((fail + 1)); echo "selftest FAIL: $2"; fi; }
 
 	# 例1：未 request 就 approve ⇒ rc=1
@@ -766,6 +816,15 @@ GM
 [ "$MODE" = selftest ] && do_selftest
 
 resolve_series
+if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
+	[[ $NAME == reply-* && -n "$CONF_TO" && -z "$SEND_SH" && -z "$OVERRIDE_REASON" && -f "$SELF_RATE" ]] ||
+		die "回信需要明确收件人、同名系列和频率检查，不能改道"
+fi
+if [ "$MODE" = request ] || [ "$MODE" = approve ]; then
+	mkdir -p "$REPO/device/out" || die "不能创建锁目录"
+	exec 8>"$REPO/device/out/mail-approval.lock" || die "无法打开审批锁"
+	flock 8 || die "无法取得审批锁"
+fi
 case "$MODE" in
 request) do_request ;;
 approve) do_approve ;;

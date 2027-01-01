@@ -49,6 +49,22 @@
         "rc": 0
       },
       "wired_in": "W-Y700-2"
+    },
+    {
+      "id": "y700-kernel-reply",
+      "family": "O",
+      "project": "y700",
+      "entry": "kernel/upstream/scripts/mail-schedule-run.sh",
+      "trigger": "排期回信预演与实发前复验整信、审批、当日回执和频率",
+      "mode": "production-wired",
+      "escape": "无；--dry-run 同样要求严格回执",
+      "owner": "y700",
+      "last_measured": {
+        "date": "2027-01-01",
+        "evidence": "python3 kernel/upstream/scripts/mail-schedule-test.py: 19/19 (isolated HOME, stub sender)",
+        "rc": 0
+      },
+      "wired_in": "W-Y700-4"
     }
   ]
 }

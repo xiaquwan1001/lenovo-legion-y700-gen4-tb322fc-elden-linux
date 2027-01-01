@@ -53,6 +53,8 @@
   U26 无实证归因（因果/根因措辞缺 --attribution-evidence 实证即 FAIL）
 """
 import argparse
+import email.policy
+from email.parser import BytesParser, Parser
 import json
 import os
 import re
@@ -67,8 +69,9 @@ HOME = Path(os.path.expanduser("~"))
 STATE_DIR = Path(os.environ.get("CPG_STATE_DIR") or (HOME / ".pi" / "agent" / "state" / "upstream-gate"))
 RECEIPT_DIR = STATE_DIR / "receipts"
 BLOCKLIST = Path(os.environ.get("CPG_BLOCKLIST") or (STATE_DIR / "blocklist.tsv"))
-STYLE_CHECK = Path(os.environ.get("CPG_STYLE_CHECK") or (HOME / "y700-elden" / "kernel" / "upstream" / "scripts" / "msg-style-check.py"))
-MAIL_AUDIT = Path(os.environ.get("CPG_MAIL_AUDIT") or (HOME / "y700-elden" / "kernel" / "upstream" / "scripts" / "mail-style-audit.py"))
+SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+STYLE_CHECK = Path(os.environ.get("CPG_STYLE_CHECK") or SCRIPTS / "msg-style-check.py")
+MAIL_AUDIT = Path(os.environ.get("CPG_MAIL_AUDIT") or SCRIPTS / "mail-style-audit.py")
 PREFS = Path(os.environ.get("CPG_PREFS") or (STATE_DIR / "preferences.tsv"))
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ESCALATION = STATE_DIR / "escalation.tsv"
@@ -804,9 +807,78 @@ def check_disclosure(R, args, text):
         R.warn("U9", "未含 Assisted-by（该仓未强制；建议仍披露）")
 
 
-def check_trailers(R, args, text):
+# A reply subject may itself contain [PATCH]. Only the original thread and
+# the payload tell us whether this is discussion or another submission.
+_REPLY_HEADERS = {"to", "cc", "subject", "in-reply-to", "references",
+                  "mime-version", "content-type", "content-transfer-encoding"}
+_MID = r"<[^<>@\s]+@[^<>@\s]+>"
+_PATCH_LINE = re.compile(
+    r"^\s*(?:diff\s|index\s+[0-9a-f]+\.\.|---(?:\s|$)|\+\+\+|@@|\*\*\*\s|Index:|"
+    r"GIT binary patch|(?:new|deleted) file mode |(?:old|new) mode |(?:rename|copy) (?:from|to) |"
+    r"(?:base-commit|prerequisite-patch-id|Subject|Content-\S+|Attach|From):|From [0-9a-f]{40}\b|"
+    r"\[\s*(?:RFC\s+)?PATCH\b|[+-](?!\d+\s)|```|~~~|#\s*(?:include|define|ifn?def)\b|"
+    r".*(?:[;{}]|/\*)\s*$|\w+\s*(?:=|->).*;)", re.I)
+
+
+def kernel_discussion(text, args):
+    """Accept only the sender's plain-text, in-thread draft format. Never decode
+    an arbitrary MIME payload as prose or drop a guessed first paragraph."""
+    if args.patch or args.series or not args.thread:
+        raise ValueError("需要 --thread 原信，不能同时指定 --patch/--series")
+    headers, sep, body = text.partition("\n\n")
+    if not sep or not body.strip() or '=?' in headers or re.search(r"[^\t\n -~]", text):
+        raise ValueError("需要完整的 ASCII 邮件头、空行和正文")
+    msg = Parser(policy=email.policy.default).parsestr(text)
+    names = [n.lower() for n in msg.keys()]
+    if (msg.defects or msg.get_unixfrom() or msg.get_payload() != body or
+            set(names) - _REPLY_HEADERS or
+            len(names) != len(set(names)) or any(h.defects for h in msg.values()) or
+            not msg.get('To') or any(not a.domain for k in ('To', 'Cc') if k in msg
+                                     for a in msg[k].addresses)):
+        raise ValueError("信头异常、重复或含附件/不支持的字段")
+    if (msg.get_content_type() != 'text/plain' or msg.is_multipart() or
+            set(msg['Content-Type'].params if 'Content-Type' in msg else ()) - {'charset'} or
+            msg.get_content_charset('us-ascii') not in ('us-ascii', 'utf-8') or
+            msg.get('Content-Transfer-Encoding', '7bit').lower() not in ('7bit', '8bit')):
+        raise ValueError("只接受未编码的单段 text/plain，附件/补丁走系列门")
+    mid = msg.get('In-Reply-To', '').strip()
+    refs = msg.get('References', '').split()
+    if not refs or refs[-1] != mid or not all(re.fullmatch(_MID, x) for x in refs):
+        raise ValueError("In-Reply-To 与 References 末尾须为同一原信 MID")
+    parent = BytesParser(policy=email.policy.default).parsebytes(Path(args.thread).read_bytes())
+    subject = ' '.join(msg.get('Subject', '').split())
+    original = ' '.join(parent.get('Subject', '').split())
+    chain = parent.get('References', '').split()
+    if not chain and re.fullmatch(_MID, parent.get('In-Reply-To', '').strip()):
+        chain = parent['In-Reply-To'].split()
+    if (parent.defects or parent.get_all('Message-ID') != [mid] or refs != chain + [mid] or
+            len(parent.get_all('Subject', [])) != 1 or not original or
+            not re.match(r'(?i)^re:\s+', subject) or
+            re.sub(r'(?i)^(re:\s*)+', '', subject) != re.sub(r'(?i)^(re:\s*)+', '', original)):
+        raise ValueError("原信 MID、引用链或主题不匹配")
+    part = parent.get_body(preferencelist=('plain',))
+    if part is None or not (source := part.get_content()).strip():
+        raise ValueError("原信缺纯文本")
+    quoted = {line.rstrip() for line in source.splitlines()} | {''}
+    prose = []
+    for line in body.splitlines():
+        if line.startswith('>'):
+            if line[1:].removeprefix(' ').rstrip() not in quoted:
+                raise ValueError("引文不在原信中")
+        elif _PATCH_LINE.match(line):
+            raise ValueError("疑似未引用的补丁/代码，走补丁门核验 DCO")
+        elif line.strip() and not RE_ASSISTED.match(line) and not RE_SOB.match(line):
+            prose.append(line)
+    if not prose:
+        raise ValueError("没有自有讨论正文")
+    return body
+
+
+def check_trailers(R, args, text, discussion=False):
     body = _commit_msg_part(text) if args.channel == "kernel-mail" else text
-    if RE_SOB.search(body):
+    if discussion and not args.dco:
+        R.ok("U10", "原线程纯讨论，无补丁：DCO 不适用（不代签）")
+    elif RE_SOB.search(body):
         R.ok("U10", "含 Signed-off-by")
     elif args.channel == "kernel-mail" or args.dco:
         R.fail("U10", "缺 Signed-off-by（内核或项目明确要求 DCO）")
@@ -901,12 +973,12 @@ def check_style_backend(R, args, text, tmpdir):
             cmd += ["--thread", args.thread]
         cmd.append(str(d))
         rc, out = _run(cmd, timeout=60)
-        if rc == 1:
-            R.fail("U13", "mail-style-audit.py 判红：" + _short(out, 240))
-        elif rc in (2, 127):
+        if rc == 0:
+            R.ok("U13", "mail-style-audit.py 绿")
+        elif rc == 2:
             R.warn("U13", "mail-style-audit.py WARN/SKIP：" + _short(out, 240))
         else:
-            R.ok("U13", "mail-style-audit.py 绿")
+            R.fail("U13", f"mail-style-audit.py rc={rc}：" + _short(out, 240))
         return
     R.ok("U13", "该 kind 不需要回帖风格后端")
 
@@ -1048,8 +1120,9 @@ def check_reply_lint(R, args, text):
             R.fail("U21", "回帖含 @/tmp 本地路径（发送事故形态）；改用 gh ... -F 并回读正文")
         if re.search(r"(?<![\w.])/(?:home|root)/\S+", text) or "~/" in text:
             R.fail("U21", "回帖含本地绝对路径/家目录路径")
-        for m in RE_BARE_SHA.finditer(text):
-            if "http" not in text[max(0, m.start() - 80): m.end() + 80]:
+        lint = re.sub(r'https?://\S+', '', text) if args.channel == 'kernel-mail' else text
+        for m in RE_BARE_SHA.finditer(lint):
+            if args.channel == 'kernel-mail' or "http" not in text[max(0, m.start() - 80): m.end() + 80]:
                 R.fail("U21", f"回帖含裸本地 commit sha '{m.group(0)}'（无 URL）")
                 break
         if re.search(r"\b20\d\d-\d\d-\d\d[T ]\d\d:\d\d", text):
@@ -1057,7 +1130,7 @@ def check_reply_lint(R, args, text):
         rounds = int(getattr(args, "reviewer_rounds", 0) or 0)
         if rounds > 0 and not getattr(args, "thread", ""):
             R.skip("U21", "reviewer 轮次>0 但未给 --thread，无法做逐条对应/parroting 检查")
-        else:
+        elif not any(r["id"] == "U21" for r in R.fails):
             R.ok("U21", "回帖文本 lint 通过")
     # 发后回读：--posted-body 文件对比草稿（确定性、离线）
     pb = getattr(args, "posted_body", "")
@@ -1106,11 +1179,33 @@ def check_verify_receipt(R, args):
             R.fail("U22", "receipt 缺 series_sha256")
     if getattr(args, "draft", ""):
         try:
-            cur = hashlib.sha256(_read_text(args.draft).encode("utf-8")).hexdigest()
+            cur = (_sha256_file(args.draft) if data.get("kernel_discussion") else
+                   hashlib.sha256(_read_text(args.draft).encode("utf-8")).hexdigest())
         except Exception:
             cur = ""
-        if data.get("draft_sha256") and data.get("draft_sha256") != cur:
-            R.fail("U22", "receipt 的 draft_sha256 与当前草稿不一致（已改 1 字节/旧 receipt）")
+        if not cur or data.get("draft_sha256") != cur:
+            R.fail("U22", "receipt 的 draft_sha256 缺失或与当前草稿不一致")
+    if getattr(args, 'kernel_reply', False):
+        checks = data.get('results') or []
+        needed = {'U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7', 'U8', 'U9', 'U10', 'U11',
+                  'U12', 'U13', 'U14', 'U15', 'U16', 'U17', 'U19', 'U21', 'U26'}
+        if (not args.draft or args.series or data.get('schema') != SCHEMA_RECEIPT or
+                data.get('rc') != 0 or data.get('engine') != 'cpg' or
+                data.get('kind') != 'reply' or data.get('channel') != 'kernel-mail' or
+                data.get('repo') != 'kernel-mail' or data.get('kernel_discussion') is not True or
+                data.get('profile') or data.get('strict') is not True or
+                not isinstance(checks, list) or
+                any(not isinstance(r, dict) or r.get('level') != 'PASS' for r in checks) or
+                not needed <= {r.get('id') for r in checks}):
+            R.fail("U22", "需要原线程完整回信的严格全绿回执，不能用系列、草稿预审或缺项回执")
+        try:
+            start = _dt.datetime.strptime(data['generated_at'], '%Y-%m-%dT%H:%M:%SZ')
+            end = _dt.datetime.strptime(ttl, '%Y-%m-%dT%H:%M:%SZ')
+            now = _dt.datetime.now(_dt.timezone.utc).replace(tzinfo=None)
+            if not (start.date() == now.date() and start <= now < end <= start + _dt.timedelta(hours=4)):
+                raise ValueError
+        except (KeyError, TypeError, ValueError):
+            R.fail('U22', '回信回执须为当日 UTC、有效期不超过 4 小时')
 
 
 def apply_advisory(R, args):
@@ -1320,24 +1415,32 @@ def cmd_check_kernel(args, cfg):
             R.fail("K2", f"backend-no-verdict (rc=2 无 VERDICT / ERROR): {_short(out, 180)}")
         else:
             R.fail("K2", f"clean-check 环境/超时 rc={rc}: {_short(out, 180)}")
-    # U23: 系列 cover 完整性（原生规则；cover-missing 在 clean 后端只是 WARN）
+    # A patch named "recover-..." is not a cover. A real 0/N cover doesn't
+    # contain a patch payload; every other file has to satisfy U10 itself.
+    missing_sob = []
+    has_cover = False
+    for p in patches:
+        try:
+            t = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            R.fail("U10", f"无法读取签署：{p.name}")
+            missing_sob.append(p.name)
+            continue
+        header, _, payload = t.partition('\n\n')
+        cover = re.search(r"(?im)^Subject: \[[^\]\n]*\bPATCH\b[^\]\n]*\b0+/(\d+)\]", header)
+        if (cover and not has_cover and len(patches) > 1 and int(cover[1]) == len(patches) - 1
+                and not re.search(r"(?im)^(?:Content-Disposition:|Content-Type: (?!text/plain)|"
+                                  r"Content-Transfer-Encoding: (?![78]bit))", header)
+                and not re.search(r"(?im)^\s*(?:diff --|--- |\+\+\+ |@@|GIT binary patch)", payload)):
+            has_cover = True
+            continue
+        if not RE_SOB.search(_commit_msg_part(payload)):
+            missing_sob.append(p.name)
     if len(patches) > 1:
-        has_cover = any(re.search(r"cover|0000", p.name, re.I) for p in patches)
         if has_cover:
             R.ok("U23", f"多枚系列有 cover（{len(patches)} 枚）")
         else:
             R.warn("U23", f"多枚系列（{len(patches)} 枚）缺 cover letter")
-    # U10 trailer（内核要求 Signed-off-by；缺则 FAIL）
-    missing_sob = []
-    for p in patches:
-        if re.search(r"cover|0000", p.name, re.I):
-            continue
-        try:
-            t = p.read_text(encoding="utf-8", errors="replace")
-        except Exception:
-            continue
-        if not RE_SOB.search(_commit_msg_part(t)):
-            missing_sob.append(p.name)
     if missing_sob:
         R.fail("U10", f"缺 Signed-off-by：{missing_sob[:5]}")
     else:
@@ -1380,8 +1483,14 @@ def cmd_check(args):
     if args.draft in (None, ""):
         print("missing --draft", file=sys.stderr)
         return 2
+    kernel_reply = args.channel == 'kernel-mail' and args.kind == 'reply'
     try:
-        text = _read_text(args.draft)
+        if kernel_reply:
+            raw = sys.stdin.buffer.read() if args.draft == '-' else Path(args.draft).read_bytes()
+            text = raw.decode('utf-8').replace('\r\n', '\n')
+        else:
+            text = _read_text(args.draft)
+            raw = text.encode('utf-8')
     except Exception as e:
         print(f"cannot read draft: {e}", file=sys.stderr)
         return 2
@@ -1390,7 +1499,14 @@ def cmd_check(args):
         return 1
 
     R = Result()
-    tmpdir = tempfile.mkdtemp(prefix="upstream-gate-")
+    full_draft = text
+    discussion = False
+    if kernel_reply:
+        try:
+            text = kernel_discussion(full_draft, args)
+            discussion = True
+        except (OSError, ValueError, LookupError, email.errors.MessageError) as exc:
+            R.fail('U10', f'不能确认是原线程纯讨论：{exc}')
     # 顺序：名单 → 落点/动机/复用 → 查重/先问 → 通道/频率 → 文本 → 后端
     check_blocklist(R, args.repo, args.kind, args.override_blocklist,
                     draft_review=getattr(args, "draft_review", False))
@@ -1404,10 +1520,12 @@ def cmd_check(args):
     check_length_and_noise(R, args, text)
     check_evidence(R, args, text)
     check_disclosure(R, args, text)
-    check_trailers(R, args, text)
+    if not kernel_reply or discussion:
+        check_trailers(R, args, text, discussion)
     check_scope(R, args)
     check_flood(R, args)
-    check_style_backend(R, args, text, tmpdir)
+    with tempfile.TemporaryDirectory(prefix="upstream-gate-") as tmpdir:
+        check_style_backend(R, args, full_draft, tmpdir)
     check_reviewed_by(R, args)
     check_env(R, args, text)
     check_repro(R, args, text)
@@ -1431,8 +1549,9 @@ def cmd_check(args):
         "kind": args.kind,
         "repo": args.repo or "",
         "draft": str(args.draft),
-        "draft_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-        "inputs_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "draft_sha256": hashlib.sha256(raw).hexdigest(),
+        "inputs_sha256": hashlib.sha256(raw).hexdigest(),
+        "kernel_discussion": discussion and not args.draft_review and not args.override_blocklist and not args.offline,
         "ttl_until": _ttl_iso(ttl_h),
         "strict": bool(args.strict),
         "disabled_rules": cfg.get("disabled_rules") or {},
@@ -1477,6 +1596,7 @@ def cmd_verify(args):
     a.series = args.series or ""
     a.draft = args.draft or ""
     a.verify_receipt = args.receipt
+    a.kernel_reply = args.kernel_reply
     check_verify_receipt(R, a)
     if not R.rows:
         R.ok("U22", "receipt 校验通过")
@@ -2045,8 +2165,9 @@ def cmd_selftest(_args):
                               "--env", "Linux 6.12 / device",
                               "--repro", "echo 1 > reg triggers wrong value",
                               "--changes", "reset reg in probe",
-                              "--dedup-evidence", str(dedup_ok), "--offline",
-                              "--no-receipt"], 0)
+                              "--repo", "o/r", "--reuse", "probe", "--reviewed-by", "fixture",
+                              "--dedup-evidence", str(dedup_ok), "--channel-evidence", str(chan_ok),
+                              "--flood-evidence", str(flood_ok), "--no-receipt"], 0)
 
     # ---- 新规则 U20-U22 / profile / exit-style 的自测夹具 ----
     (tmp / "reply-tmp.md").write_text("@/tmp/c1234.md\n", encoding="utf-8")
@@ -2351,6 +2472,7 @@ def build_parser():
     ver.add_argument("--receipt", required=True)
     ver.add_argument("--series", default="")
     ver.add_argument("--draft", default="")
+    ver.add_argument("--kernel-reply", action="store_true", help="要求当日 kernel-mail 纯回信严格回执")
     ver.set_defaults(func=cmd_verify)
 
     fb = sub.add_parser("feedback", help="记录上游负反馈并自动逐步升级（WARN→FAIL→BLOCK）")

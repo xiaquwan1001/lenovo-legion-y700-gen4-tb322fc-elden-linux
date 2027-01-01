@@ -21,7 +21,7 @@
 #           绿 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>`，红 = 只印 `PREFLIGHT_FAIL`；不发信。
 #           preflight 以 `--no-rcpt` 跑（SEND.sh 已退役成 shim，地址在 SEND.conf）；
 #           要做 SMTP 收件人探针（G4）加 `--rcpt`（联网但不是发信）。
-#   request 生成待发摘要（out/mail-<UTC日期>/APPROVAL-REQUEST.md：TO/CC/全部件/指纹/SEND.conf）并记 pending。
+#   request 生成待发摘要（device/out/mail-<UTC日期>/APPROVAL-REQUEST-<名>-<指纹>.md：TO/CC/全部件/指纹/SEND.conf）并记 pending。
 #   approve 只有 `--by <user>` 且当前指纹 = 台账指纹才把 pending 改 approved（内容变了就拒）。
 #   status  只读：receipt 新鲜度 + 批准状态 + 频率门三项读数。
 #   send    **硬序、无 force**：① 新鲜 receipt（<24h、无 VERDICT: FAIL）② approval approved 且指纹一致
@@ -36,7 +36,8 @@
 #
 # 用法:
 #   scripts/send-gate.sh check  --series <dir> [--base <tag|sha>] [--tree <pristine>] [--allow-verbose=<理由>] [--with-blob-drift|--blob-drift-strict] [--date YYYY-MM-DD] [--rcpt]
-#   scripts/send-gate.sh send --series patches/upstream/<dir> [--yes] [--dry-run] [--by <user>] [--note <文本>]
+#   scripts/send-gate.sh approve --series <dir> --by <user> [--confirmed-fingerprint <展示版回信指纹> --note <同意来源>]
+#   scripts/send-gate.sh send --series patches/upstream/<dir> [--yes] [--dry-run]
 #   scripts/send-gate.sh init --series <dir> --to <a,b> --cc <c,d> [--from <From 头>] [--name <SERIES_NAME>]
 #   scripts/send-gate.sh record --series <dir> [--log <发送日志>]
 #   scripts/send-gate.sh selftest
@@ -62,7 +63,7 @@ SEND_LOG_DIR="$GATE_RECEIPT_DIR/logs"
 SEND_LOG_LEDGER="${SEND_LOG_LEDGER:-$REPO/kernel/upstream/versions/send-log.tsv}"
 
 CMD=""; SERIES_ARG=""; DRY_RUN=1 RCPT_PROBE=0 YES=0
-BY="" NOTE="" LOG_ARG=""
+BY="" NOTE="" LOG_ARG="" CONFIRMED_FP=""
 BASE_ARG="" TREE_ARG="" ALLOW_VERBOSE="" DATE_ARG=""
 BLOB_DRIFT=0 BLOB_DRIFT_STRICT=0
 NO_DUP_CHECK=0 DUP_ALLOW=""
@@ -83,6 +84,7 @@ while [ $# -gt 0 ]; do
     --dry-run) DRY_RUN=1; shift ;;
     --yes) YES=1; DRY_RUN=0; shift ;;
     --rcpt) RCPT_PROBE=1; shift ;;
+    --confirmed-fingerprint) CONFIRMED_FP="${2:?缺展示版指纹}"; shift 2 ;;
     --by) BY="${2:?--by 需要用户名}"; shift 2 ;;
     --note) NOTE="${2:?--note 需要文本}"; shift 2 ;;
     --log) LOG_ARG="${2:?--log 需要路径}"; shift 2 ;;
@@ -108,6 +110,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$CMD" ] || usage 2
+[ -z "$CONFIRMED_FP" ] || [ "$CMD" = approve ] || env_err "--confirmed-fingerprint 仅用于 approve"
 [ "$CMD" = selftest ] && exec bash "$SELF_DIR/selftest.sh"
 [ -n "$SERIES_ARG" ] || env_err "缺 --series patches/upstream/<dir>"
 
@@ -136,6 +139,11 @@ resolve_series() {
     echo "❌ 系列缺 SEND.conf：$SERIES_REL" >&2
     echo "   系列规格（TO/CC/SERIES_NAME/PATCH_GLOB）只写 SEND.conf；先 scripts/send-gate.sh init --series $SERIES_REL --to <a> --cc <b>" >&2
     exit 2
+  fi
+  # reply-* 只用审批脚本的数据解析器；不在这里执行 SEND.conf。
+  if [[ $DIRNAME == reply-* ]]; then
+    PATCH_GLOB=reply.txt
+    return 0
   fi
   local cname cto ccc cfrom cglob cver
   { IFS= read -r cname; IFS= read -r cto; IFS= read -r ccc; IFS= read -r cfrom
@@ -213,7 +221,7 @@ rate_check() { # 读 conf 收件面；stdout = 判定输出；rc = rate.py 退�
     echo "SEND.conf 未写 TO/CC ⇒ 频率门无法判定（不假绿）"
     return 2
   fi
-  local -a rate_args=(--check --to "$TO" --cc "$CC" --series "$SERIES_NAME" --ledger "$SEND_LOG_LEDGER")
+  local -a rate_args=(--check --shadow-kind series --to "$TO" --cc "$CC" --series "$SERIES_NAME" --ledger "$SEND_LOG_LEDGER")
   [ -n "$DATE_ARG" ] && rate_args+=(--date "$DATE_ARG")
   [ -n "$OVERRIDE_REASON" ] && rate_args+=(--override-reason "$OVERRIDE_REASON")
   timeout -k 5 180 python3 "$RATE" "${rate_args[@]}" 2>&1
@@ -310,7 +318,7 @@ do_check() {
     printf 'send_conf: %s\n' "$(relpath "$CONF")"
     printf 'preflight_cmd: bash %s %s\n' "$PRE" "${pf_args[*]}"
     printf 'preflight_rc: %s\n' "$pf_rc"
-    printf 'rate_cmd: python3 %s --check --to <SEND.conf TO> --cc <SEND.conf CC> --series %s%s\n' \
+    printf 'rate_cmd: python3 %s --check --shadow-kind series --to <SEND.conf TO> --cc <SEND.conf CC> --series %s%s\n' \
       "$RATE" "$SERIES_NAME" "${DATE_ARG:+ --date $DATE_ARG}"
     printf 'rate_rc: %s\n' "$rate_rc"
     printf '\n---- preflight 输出（PREFLIGHT_* 行已剔除：本文件只认末尾那一行 verdict）----\n'
@@ -359,6 +367,7 @@ do_request() {
 do_approve() {
   [ -n "$BY" ] || env_err "approve 需要 --by <用户名>（= 谁批的）"
   local -a args=(--approve --series "$SERIES_DIR" --by "$BY")
+  [ -z "$CONFIRMED_FP" ] || args+=(--confirmed-fingerprint "$CONFIRMED_FP")
   [ -n "$NOTE" ] && args+=(--note "$NOTE")
   [ -n "$OVERRIDE_REASON" ] && args+=(--override-reason "$OVERRIDE_REASON")
   bash "$APP" "${args[@]}"
@@ -524,6 +533,13 @@ do_init() {
 }
 
 resolve_series
+if [[ $PATCH_GLOB == reply.txt ]]; then
+  case "$CMD" in
+    request|approve) ;;
+    check|send|record|init) env_err "原线程回信走 upstream-gate check --kind reply 与 mail-schedule-run.sh，不走补丁发送器" ;;
+    status) exec bash "$APP" --status --series "$SERIES_DIR" ;;
+  esac
+fi
 case "$CMD" in
   init) discover_patches || true ;;   # init 允许空件（先立规格再放件）
   *) discover_patches ;;

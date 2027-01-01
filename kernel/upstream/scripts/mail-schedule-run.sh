@@ -13,6 +13,7 @@ LOGDIR="$REPO/device/out/mail-schedule"
 # systemd user 的 PATH 不一定包括交互式 cpg 入口。缺 cpg 由 G10 拒发。
 export PATH="$REPO/kernel/upstream/cpg/bin:$PATH"
 export SEND_LOG_LEDGER="$LEDGER" ELDEN_NO_CROSS_GATE=0
+export SEND_APPROVAL_LEDGER="$REPO/kernel/upstream/versions/send-approvals.tsv"
 
 TODAY=$(date -u +%F)
 DRY=0
@@ -65,12 +66,25 @@ run_series() {
   bash "$GATE" send --series "$path" --cross-gate "${send[@]}"
 }
 
-run_reply() {
-  local file="$path/reply.txt" status
-  # --status 用台账中记录的投出件重算指纹；必须就是本次要读的这个文件。
+run_reply() (
+  local status tmp file fp
+  # 审批锁保护台账；只发送同一次快照，不能让检查后对工作文件的修改进入 SMTP。
+  exec 8>"$REPO/device/out/mail-approval.lock" || return 1
+  flock -s 8 || return 1
+  tmp=$(mktemp -d) || return 1
+  trap 'rm -rf -- "$tmp"' EXIT
+  [[ ${path##*/} == "$name" && $name == reply-* ]] || return 1
+  mkdir "$tmp/$name" || return 1
+  file="$tmp/$name/reply.txt"
+  cp -- "$path/reply.txt" "$path/SEND.conf" "$tmp/$name/" || return 1
+  python3 kernel/upstream/scripts/mail-draft-check.py --reply-name "$name" "$file" || return 1
+  fp=$(bash "$APP" --fingerprint --series "$tmp/$name") || return 1
   status=$(bash "$APP" --status --series "$path") || { printf '%s\n' "$status"; return 1; }
-  grep -Fxq 'status: approved' <<<"$status" && grep -Fxq "artifacts: $file" <<<"$status" || return 1
-  python3 kernel/upstream/scripts/mail-draft-check.py "$file" || return 1
+  grep -Fxq 'status: approved' <<<"$status" && grep -Fxq "fingerprint: $fp" <<<"$status" &&
+    grep -Fxq "artifacts: $path/reply.txt" <<<"$status" || return 1
+  "$REPO/kernel/upstream/cpg/bin/upstream-gate" verify --kernel-reply --draft "$file" \
+    --receipt "$LOGDIR/$name.reply.json" || return 1
+  python3 kernel/upstream/scripts/mail-sub-check.py --preflight "$tmp/$name/SEND.conf" || return 1
   python3 - "$file" "$LEDGER" "$name" "$TODAY" "$DRY" "$SENDMAIL" "$pending" <<'PY'
 import datetime, email.parser, email.utils, re, subprocess, sys
 from pathlib import Path
@@ -80,10 +94,14 @@ file, ledger, name, day, dry, sender, pending = sys.argv[1:]
 with open(file, 'rb') as f:
     msg = email.parser.BytesHeaderParser().parse(f)
 headers = msg.get_all('To', []) + msg.get_all('Cc', [])
-rcpts = sorted({a.lower() for _, a in email.utils.getaddresses(headers) if a})
+rcpts = [a.lower() for _, a in email.utils.getaddresses(headers) if a]
+blacklist = Path(ledger).with_name('mail-rcpt-blacklist.tsv').read_text().splitlines()
+if set(rcpts) & {s.split('\t')[0].strip().lower() for s in blacklist} or len(rcpts) != len(set(rcpts)):
+    sys.exit('blacklisted or duplicate recipient')
+rcpts.sort()
 if not rcpts or rate.event_kind(name) != 'reply':
     sys.exit('invalid reply name or recipients')
-subprocess.run([sys.executable, rate.__file__, '--check', '--ledger', ledger,
+subprocess.run([sys.executable, rate.__file__, '--check', '--shadow-kind', 'reply', '--ledger', ledger,
                 '--series', name, '--date', day, '--to', ','.join(rcpts)], check=True)
 cmd = [sys.executable, sender, file]
 if dry == '1':
@@ -94,16 +112,16 @@ Path(pending).touch(exist_ok=False)
 result = subprocess.run(cmd + ['--send'], stdout=subprocess.PIPE, text=True)
 print(result.stdout, flush=True)
 result.check_returncode()
-mid = re.search(r'^Message-ID: (\S+)$', result.stdout, re.M)
-if not mid:
-    sys.exit('missing reply Message-ID; inspect log before retry')
+mids = re.findall(r'^Message-ID: (<[^<>@\s]+@[^<>@\s]+>)$', result.stdout, re.M)
+if len(mids) != 1 or any(r['msgid_first'] == mids[0] for r in rate.read_ledger(Path(ledger))):
+    sys.exit('missing or ambiguous reply Message-ID; inspect log before retry')
 row = dict(utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            series=name, keys=sorted(rate.keys_for(rcpts, name)), addresses=rcpts,
-           n_msg='1', msgid_first=mid[1], source='manual')
+           n_msg='1', msgid_first=mids[0], source='schedule:reply')
 with open(ledger, 'a', encoding='utf-8') as f:
     f.write(rate.fmt_row(row) + '\n')
 PY
-}
+)
 
 run_item() {
   case "$kind" in

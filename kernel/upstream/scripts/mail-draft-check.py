@@ -307,10 +307,48 @@ def selftest():
     return 0 if fails == 0 else 1
 
 
+def check_reply_conf(path, name, emit=False):
+    """Validate the reply envelope; never evaluate SEND.conf as a shell script."""
+    path = Path(path)
+    conf = {}
+    for line in path.with_name('SEND.conf').read_text().splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        match = re.fullmatch(r'(TO|CC|SERIES_NAME|PATCH_GLOB)="([^"$`\\]*)"', line)
+        if not match or match[1] in conf:
+            return 'invalid reply SEND.conf'
+        conf[match[1]] = match[2]
+    if (not re.fullmatch(r'reply-[a-zA-Z0-9._-]+', name) or
+            conf.get('SERIES_NAME') != name or conf.get('PATCH_GLOB') != 'reply.txt'):
+        return 'invalid reply series or glob'
+    msg = email.message_from_bytes(path.read_bytes())
+    if msg.defects or msg.is_multipart() or msg.get_all('Attach') or msg.get_all('Bcc'):
+        return 'invalid reply envelope or attachment'
+
+    def addresses(fields):
+        return sorted(a.lower() for _, a in email.utils.getaddresses(fields) if a)
+
+    seen = set()
+    for key in ('To', 'Cc'):
+        fields = msg.get_all(key, [])
+        actual = addresses(fields)
+        if len(fields) > 1 or len(set(actual)) != len(actual) or seen.intersection(actual):
+            return f'duplicate {key} header or recipient'
+        if actual != addresses([conf.get(key.upper(), '')]):
+            return f'{key} mismatch with SEND.conf'
+        seen.update(actual)
+    if emit:
+        print(conf.get('TO', ''))
+        print(conf.get('CC', ''))
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(add_help=True, description=__doc__.splitlines()[0])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--reply-name", help="要求完整回信并比对同目录 SEND.conf")
+    ap.add_argument("--print-reply-spec", action="store_true", help="供审批脚本读取回信 TO/CC")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -318,12 +356,25 @@ def main():
     if not a.files:
         ap.print_help()
         return 2
+    if a.print_reply_spec and (not a.reply_name or len(a.files) != 1):
+        ap.error('--print-reply-spec 需要 --reply-name 和唯一回信文件')
     bad = 0
     for p in a.files:
         r = check(p)
+        if a.reply_name:
+            try:
+                error = check_reply_conf(p, a.reply_name, a.print_reply_spec)
+            except (OSError, UnicodeError) as exc:
+                error = f'invalid reply SEND.conf: {exc}'
+            if error or r["skips"] or r["kind"] != "rfc822":
+                r["fails"].append(error or "不是完整 RFC 回信")
         status = "FAIL" if r["fails"] else ("SKIP" if r["skips"] else ("WARN" if r["warns"] else "OK"))
         if r["fails"]:
             bad += 1
+        if a.print_reply_spec:
+            if r["fails"]:
+                print('; '.join(r["fails"]), file=sys.stderr)
+            return rc_of(r)
         if not a.quiet or status != "OK":
             print("%-6s %s  (%s；RFC %d 收件人 / 发送器模型 %d / 正文 %d 行)" % (
                 status, r["path"], r["kind"], r["n_rfc"], r["n_line"], r["n_body_lines"]))

@@ -55,7 +55,7 @@ bash scripts/send-gate.sh send --series $SER --dry-run
 
 ## 3. 发送与归档纪律
 
-> **发件唯一入口（2026-12-12 起）= `scripts/send-gate.sh`**：`--series $SER`（规格 `$SER/SEND.conf`），序 = `check`
+> **补丁系列入口 = [send-gate.sh](scripts/send-gate.sh)**：`--series $SER`（规格 `$SER/SEND.conf`），序 = `check`
 > （全门 + receipt < 24 h；基线开关 `--base <tag|sha>` / `--tree <pristine>` / `--allow-verbose=<理由>` / `--date YYYY-MM-DD`
 > 由 gate 透传给 preflight，未知开关 = rc=2，基线缺省按 `$SER/BASELINE.tsv` 的 tree_ref 解析）
 > → `request` → `approve`（用户批，指纹含 `SEND.conf`）→ `status` → `send`（**无 `--yes` = dry-run**，
@@ -64,6 +64,11 @@ bash scripts/send-gate.sh send --series $SER --dry-run
 > `scripts/send-approval.sh` / `scripts/send-rate.py` / `SEND-TEMPLATE.sh` 已删除（由 `send-gate.sh` 取代）；系列目录 `SEND.sh` 已降为 shim。
 > **⏸ 投递冻结（用户 2026-10-13 决定）**：**不再发上游邮件**——所有系列只做备料（补丁 + README + 验收证据），**等项目收盘统一投递**。唯一已发出的例外 = **M3-1**（用户当时批准）。后续任何投递需用户明确批准。
 > **★2026-12-06 口径更正（本条旧文已被取代）**：现行规则 = `TASKS/UPSTREAM.md` **§发信频率政策**（2026-12-02 用户裁决：暂停到「本地测试方案」落地且 ≥1 系列跑通编译+上机+判据；逐件放行）+ **`scripts/send-rate.py` 频率硬门**（PITFALLS #847，1 次/人·列表·系列族·UTC 日）。本节旧文只作沿革。
+
+### 原线程回信与限频
+
+- [纯讨论、补丁 DCO 和同版确认](reports/mail-reply-gate-decision-20270101.md)：[操作步骤](../../upstream/etiquette/upstream-mail-ustc/SKILL.md#1-内核原线程回信)；回信不走补丁发送器。投递同意、人工审阅、补丁签署是三个不同的事实。禁止代签。
+- [生产限频](scripts/send/rate.py)不变。[一周影子对照](reports/mail-reply-gate-decision-20270101.md#限频对照)只记差异，不自动切换。
 
 ### 3.1 发信格式（2026-12-06 用户指示：参考 msm 系 cover 的写法）
 
