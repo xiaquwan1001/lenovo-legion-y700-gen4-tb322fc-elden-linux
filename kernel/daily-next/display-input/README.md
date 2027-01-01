@@ -2,7 +2,7 @@
 
 ## 日用验收
 
-- [生产 Linux 实机清点](reports/d02-production-20270101.md)：4/4 采证工具在 PATH，核过 DSI、背光和 SPI 触摸父链；未运行渲染负载，不计候选成绩。
+- [生产 Linux 实机清点](reports/d02-production-20270101.md)：4/4 采证工具在 PATH，核过 DSI、背光和 SPI 触摸父链；未运行渲染负载，不计候选成绩。[生产桌面与 Python GI](reports/d02-production-20270101.md#桌面会话与-python-gi)实读 1/1，套接字 2/2、服务 3/3 与 phoc 同 UID；[隔离观察进程](reports/d02-touch-20270101.md#观察进程不连接-wayland)两次各 4/4，零 Wayland 连接，私有桌面 B 6/6。
 - [D02 准备：DPMS 参考脚本离线复测](reports/dpms-probe-20270101.md)。旧版 4/4 误报，当前升级后隔离回归 32/32；此前 15/15 仅为旧格式快照。真机只读会话探针 1/1，真实灭亮屏 0/20。
 - [D02 窗口预检](reports/d02-window-20270101.md)：冻结入口只接 D00/D01；31/31 离线演练，旧时限 200 秒不足以串行覆盖至少 280 秒负载。[独立候选的隔离演练](../../build/reports/daily-d02-window-20270101.md)238/238（原 55、D02 183），无实机入口。
 - [D02 单包钩子与独立恢复](../../build/reports/daily-d02-window-20270101.md#钩子单包与独立恢复)：隔离 15/15，含[双错保首错](../../build/pitfalls/sessions/967-d02-hook-first-error.md)；[四段失联](../../build/reports/daily-d02-window-20270101.md#四段失联与独立恢复)28/28，4 例释放、24 例继续隔离。[首次 Off 后中断](../../display/pitfalls/sessions/972-d02-completion.md)不能只凭 Off/4 重启。工作 2700 秒、回程 900 秒，不是实测时延。

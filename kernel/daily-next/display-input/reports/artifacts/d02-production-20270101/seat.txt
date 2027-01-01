@@ -1,0 +1,131 @@
+vk218 QEMU (B01 IMAGE + SLIM; not the running production kernel)
+2027-01-01T20:52:32+00:00
+kernel/cache/trees/active/daily-elden-20261231T050528Z-B01/arch/arm64/boot/Image: OK
+device/out/initramfs-slim.cpio.gz: OK
+PASS: J1 Linux version（内核真跑起来）
+PASS: J2 EFI-stub 交接（非 -kernel 直装）
+PASS: J3 initramfs 执行到 /init
+PASS: J4 ramfb fbcon 有后端（simpledrm）
+== FULL-CHAIN PASS (4/4)
+2027-01-01T20:52:45+00:00
+
+Production only, device-ctl who before and after. dev-lease exclusive, one foreground transaction.
+alias=match fd9=bridge/write
+2027-01-01T21:00:05+00:00
+pre: Linux _b D00 UTS match boot_hash=e59172e4d695baaf connected Off/4 brightness=1024 phoc=1 failed=0
+post: Linux _b D00 UTS match boot_hash=e59172e4d695baaf connected Off/4 brightness=1024 phoc=1 failed=0
+primary=0 tmp-cleanup=0 post=0
+2027-01-01T21:00:08+00:00
+run_rc=0 leased=0 free=1 queue=0
+
+dpkg-query (selected packages)
+gir1.2-glib-2.0 ii  2.90.2-1
+gir1.2-gtk-4.0 ii  4.24.1+ds-1
+gnome-session-bin ii  51.0-2
+libglib2.0-0t64 ii  2.90.2-1
+libgtk-4-1 ii  4.24.1+ds-1
+python3 ii  3.14.8-1
+python3-gi ii  3.58.1-1+b1
+python3-minimal ii  3.14.8-1
+
+device-ctl put: d02-seat-audit.sh sha256=7722381a320c4591a9ce3cb44e1bd720a10152b34bc1e4d878f12796ef0ea2b6 size=4605
+PHOC uid=1001 gid=1001 groups=0 runtime=0700 sockets=2 python=3.14.11
+BUS owners=3 uid=phoc
+SCREEN active=true visible=false
+IMPORT gi=3.58.1 gtk=4.24.1 initialized=0
+IDLE inhibited=0
+PRODUCTION_ONLY stable=1 Off/4
+
+OFFLINE_ONLY: test-d02-seat-audit.py, isolated host bus. Old observer baf7b5b607, silent Wayland peer:
+timeout phase=initial elapsed=3.003 wayland_attempts=1 service_calls=0
+timeout phase=initial elapsed=3.000 wayland_attempts=1 service_calls=0
+New observer; each inventory row: name, rc, service reads (excluding bus daemon)
+observer phases=4 elapsed=0.065 wayland_attempts=0
+ok 0 3
+busy 0 3
+other-boot 65 0
+bad-mode 1 0
+symlink 1 0
+uid 1 0
+lit 1 1
+visible 1 2
+no-idle 1 3
+swap 1 3
+drop 1 3
+OFFLINE_ONLY 11/11
+observer phases=4 elapsed=0.064 wayland_attempts=0
+ok 0 3
+busy 0 3
+other-boot 65 0
+bad-mode 1 0
+symlink 1 0
+uid 1 0
+lit 1 1
+visible 1 2
+no-idle 1 3
+swap 1 3
+drop 1 3
+OFFLINE_ONLY 11/11
+
+OFFLINE_ONLY: GTK 4.22.4 + emulated Phoc/Stevia B, 2027-01-01 21:04:20-21:06:47 UTC.
+
+prompts until rest=94.21s
+D02-ok 0 ram 1 reboot 1 lease - run,restore,stage,health,run,restore,unstage
+ok elapsed=135.22s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown echo cleared empty-hidden closed
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat ok hold=1 release=1 final=1 consumed=1 enabled=1
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+seat verdict bad-head exit/restore=[('17', '0')] pending=0
+D02-seat-bad-head 17 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+close bad-head sent=0.000s elapsed=0.000s valid=1 preexisting=1
+seat-bad-head elapsed=9.70s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat bad-head hold=1 release=1 final=1 consumed=0 enabled=0
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+seat verdict blind exit/restore=[('17', '75')] pending=1
+D02-seat-blind 17 ram 1 reboot 0 lease recovery run,restore,stage,health,run,restore
+close blind sent=0.000s elapsed=4.013s valid=0 preexisting=0
+seat-blind elapsed=12.03s ready stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat blind hold=1 release=1 final=0 consumed=0 enabled=0
+unconfirmed: observer reply
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+prompts until rest=94.22s
+seat verdict cancel exit/restore=[('255', '0')] pending=0
+D02-seat-cancel 255 ram 1 reboot 1 lease recovery run,restore,stage,health,run,restore,unstage
+close cancel sent=0.000s elapsed=0.176s valid=1 preexisting=0
+seat-cancel elapsed=129.31s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest entry shown stop-eof
+observer: readback idle,hold,readback held,readback held,release,readback released
+seat cancel hold=1 release=1 final=1 consumed=1 enabled=1
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+prompts until rest=94.21s
+resume-touch-ok recover 0 reboot 1 unstage 1 blank 1 free 1 lost touch close 1 guard 1
+D02-resume-touch-ok 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+close resume-touch-ok sent=0.000s elapsed=0.151s valid=1 preexisting=0
+resume-touch-ok elapsed=129.12s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-ok hold=1 release=1 final=1 consumed=0 enabled=0
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+prompts until rest=94.22s
+resume-touch-close recover 75 reboot 0 unstage 0 blank 0 free 0 lost touch close 1 guard 0
+D02-resume-touch-close 255 ram 1 reboot 0 lease recovery run,restore,stage,health,run
+close resume-touch-close sent=0.000s elapsed=4.013s valid=0 preexisting=0
+resume-touch-close elapsed=131.28s ready cue-TL cue-TR cue-BR cue-BL cue-C cue-TL cue-TR cue-BR cue-BL cue-C cue-DUAL cue-SWIPE rest stop-eof
+observer: readback idle,hold,readback held,release,readback released
+seat resume-touch-close hold=1 release=1 final=0 consumed=0 enabled=0
+unconfirmed: observer reply
+OFFLINE_ONLY B window startup_timeout=0 new_timeout=0 no physical evidence
+suite=seat cases=1 D02=1 bad=0
+
+layout mutations rejected=6/6
+OFFLINE_ONLY B quick surface=14/14 startup_timeout=0 new_timeout=0 current=4/4 no physical evidence

@@ -15,10 +15,16 @@ if (not os.geteuid() or not os.getegid() or os.environ.get('XDG_RUNTIME_DIR') !=
 
 import gi
 
-gi.require_version('Gtk', '4.0')
-gi.require_version('GdkWayland', '4.0')
-gi.require_version('GLibUnix', '2.0')
-from gi.repository import GdkWayland, Gio, GLib, GLibUnix, Gtk
+from gi.repository import Gio, GLib
+
+# Importing the PyGObject GTK override can open Wayland and wait for
+# a compositor reply before the first D-Bus check. Only the UI needs GTK.
+OBSERVER = sys.argv[1:] == ['--observe']
+if not OBSERVER:
+    gi.require_version('Gtk', '4.0')
+    gi.require_version('GdkWayland', '4.0')
+    gi.require_version('GLibUnix', '2.0')
+    from gi.repository import GdkWayland, GLibUnix, Gtk
 
 SM = 'org.gnome.SessionManager'
 SS = 'org.gnome.ScreenSaver'
@@ -46,7 +52,10 @@ class Session:
         self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
         self.owners = {BUS: BUS}
         for name in (SM, SS, OSK):
-            self.owners[name] = self.owner(name)
+            peer = self.owner(name)
+            uid, = self.call(BUS, 'GetConnectionUnixUser', '(u)', '(s)', (peer,))
+            require(uid == os.geteuid(), 'service uid')
+            self.owners[name] = peer
         self.cookie = None
 
     def call(self, name, method, result, sig='()', args=(), iface=None):
@@ -308,6 +317,6 @@ class Surface:
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['--observe']:
+    if OBSERVER:
         sys.exit(observe())
     sys.exit(Surface(sys.argv[1], expected=sys.argv[2:] or None).run())

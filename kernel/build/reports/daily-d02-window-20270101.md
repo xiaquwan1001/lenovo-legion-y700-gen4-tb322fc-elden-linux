@@ -182,4 +182,4 @@ done
 
 ## 还需验证
 
-`t-20270101-acffe4` 保留未上机项。需核对目标根上的图形会话权限、控制器传输与退出、现场操作和观察，验证 `device-ctl` 时延、目标工具、临时启动条件与恢复；不能用缓存、假提示或旧 D01 代替。执行器摘要变化，按[共约](../drafts/vk214-daily-acceptance.md#真机共约)另开 RUN，父会话复核 H09、B01 制品与模块、B02、同包 Q01、D00 生产基线和 D01 三轮、恢复及现场条件并指定设备窗口后，才可上机。未修改[既有签收](artifacts/daily-elden-20261231T090126Z/accepted.tsv)，未生成实机许可。
+`t-20270101-acffe4` 保留未上机项。[生产只读清点](../../daily-next/display-input/reports/d02-production-20270101.md#桌面会话与-python-gi)已实读解释器、GI、桌面用户和 3 项服务，未连接 Wayland；[观察进程 4 阶段](../../daily-next/display-input/reports/d02-touch-20270101.md#观察进程不连接-wayland)只在隔离会话运行。候选仍需重核图形会话权限、控制器跨权限传输与退出、现场操作和观察，验证 `device-ctl` 时延、目标工具、临时启动条件与恢复；不能用缓存、假提示或旧 D01 代替。执行器摘要变化，按[共约](../drafts/vk214-daily-acceptance.md#真机共约)另开 RUN，父会话复核 H09、B01 制品与模块、B02、同包 Q01、D00 生产基线和 D01 三轮、恢复及现场条件并指定设备窗口后，才可上机。未修改[既有签收](artifacts/daily-elden-20261231T090126Z/accepted.tsv)，未生成实机许可。
