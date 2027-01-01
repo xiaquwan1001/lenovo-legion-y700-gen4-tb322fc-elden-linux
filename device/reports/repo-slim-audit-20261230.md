@@ -143,3 +143,10 @@
 - `kernel/cache`（21G）：**保留** —— 近期在 kernel 频繁工作，需保留 trees/build 缓存。
 - `device/backup`（14G）：**本轮跳过**，下次可能删。
 - `*/archive/`（26.61MB）、重复件候选、root `reports/`（368K）：均维持现状。
+
+## 12. 工作树与分支整合记录（2027-01-01）
+
+- **脏工作树清零**：12-30 以后产出的未提交内容按主题分 8 个提交入库（integrity、kernel/audio、phosh/stevia-353、phosh artifacts、kernel/build、Android、device、sensors-userspace），共 2,679 文件；随后合并 `agent-extras-p2/y700-elden`（README 补宿主/平板路径耦合章节并修复未闭合代码块）。
+- **仓根遗留**：删除未跟踪 `.config`（仅两行 PSTORE 片段，非构建入口）；root `reports/artifacts/`（368K 旧误放证据，原报告明示不作结论依据）内容未改，移入 `sensors-userspace/archive/2026-12-29-root-reports-misplaced/`，并更新 `sensors-userspace/reports/iio-442-20261229.md` 引用。
+- **分支清理**：删除 22 个本地分支。经 `git cherry` / 对应提交核对，migrate/*、pi-subagents/*、review/* 均已由等抄提交集成于 main（仅补丁/计数差异）；`wip/pc`、`wip/xuqianhui` 为重组前自动快照，内容已在 main 相应主题目录。无额外 worktree（`git worktree list` 仅主树）。
+- **验收**：`git status --short` 无输出；`git branch -vv` 仅 main；提交已推送 `github/main`（`ee63b8ec07..170de80a65`）。
