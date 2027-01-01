@@ -1,0 +1,126 @@
+probe	result
+lease	alias=y700/elden/TAB bridge=device_lock_path(fd9) held=1 exclusive run ttl=600 2027-01-01T21:16:27+08:00
+device-ctl who	rc=0 elden TAB=lease-alias Linux host=elden UTS=D00 active=_b
+before	2027-01-01T13:16:29Z
+before	Linux 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+before	boot-hash:e59172e4d695baaf
+before	root-device
+before	Off
+before	4
+before	lenovo,elden
+before	qcom,sm8750
+device	PRETTY_NAME="Debian GNU/Linux forky/sid"
+device	VERSION_CODENAME=forky
+device	ID=debian
+device	arm64
+device	Suite: unstable Codename: sid Date: Tue, 22 Dec 2026 14:10:14 UTC
+device	Date: Thu, 17 Dec 2026 15:16:55 UTC Codename: forky
+device	Suite: forky Codename: forky Date: Mon, 7 Dec 2026 15:33:30 UTC
+host	PRETTY_NAME="Ubuntu 26.04.1 LTS"
+host	VERSION_CODENAME=resolute
+host	ID=ubuntu
+host	amd64
+dpkg-query.first_missing	dpkg-query: no packages found matching phosh-session-services
+device.rc	2027-01-01T13:16:29Z dev-pre 0
+device.rc	2027-01-01T13:16:29Z dev-os 0
+device.rc	2027-01-01T13:16:29Z dev-dpkg 1
+device.rc	2027-01-01T13:16:30Z dev-apt 0
+device.rc	2027-01-01T13:16:30Z dev-meta 0
+device.rc	2027-01-01T13:16:31Z dev-alt 0
+device.rc	2027-01-01T13:16:31Z dev-procs 0
+device.rc	2027-01-01T13:16:31Z dev-files 0
+device.rc	2027-01-01T13:16:31Z dev-md5 0
+device.rc	2027-01-01T13:16:31Z dev-verify 0
+device.rc	2027-01-01T13:16:32Z dev-protect 0
+device.rc	2027-01-01T13:16:32Z dev-session 0
+device.rc	2027-01-01T13:16:32Z dev-end-procs 0
+device.rc	2027-01-01T13:16:32Z dev-post 0
+Phosh-OSK	Name: Phosh-OSK
+Phosh-OSK	Link: /usr/share/applications/sm.puri.OSK0.desktop
+Phosh-OSK	Slaves:
+Phosh-OSK	Phosh-OSK.service /usr/lib/systemd/user/mobi.phosh.OSK.service
+Phosh-OSK	Status: auto
+Phosh-OSK	Best: /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop
+Phosh-OSK	Value: /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop
+Phosh-OSK	Alternative: /usr/share/applications/sm.puri.Squeekboard.desktop
+Phosh-OSK	Priority: 25
+Phosh-OSK	Slaves:
+Phosh-OSK	Phosh-OSK.service /usr/share/squeekboard/sm.puri.Squeekboard.service
+Phosh-OSK	Alternative: /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop
+Phosh-OSK	Priority: 30
+Phosh-OSK	Slaves:
+Phosh-OSK	Phosh-OSK.service /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.service
+Phosh-OSK	/etc/alternatives/Phosh-OSK -> /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.desktop
+Phosh-OSK	/etc/alternatives/Phosh-OSK.service -> /usr/share/phosh-osk-stevia/mobi.phosh.Stevia.service
+Phosh-OSK	/usr/share/applications/Phosh-OSK.desktop absent
+Phosh-OSK	/usr/lib/systemd/user/mobi.phosh.OSK.service -> /etc/alternatives/Phosh-OSK.service
+ps+system.failed.1	phosh-osk-stevi=1
+ps+system.failed.1	phosh-osk-stub=0
+ps+system.failed.1	squeekboard=0
+ps+system.failed.1	phoc=1
+ps+system.failed.1	phosh=1
+ps+system.failed.1	pid 2404 phosh-osk-stevi
+ps+system.failed.1	failed=0
+stat+sha256+md5	/usr/bin/phosh-osk-stevia 992640 66305:6439674
+stat+sha256+md5	13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /usr/bin/phosh-osk-stevia
+stat+sha256+md5	2697b28807cc1c7eb2d6bad4b76818b3  /usr/bin/phosh-osk-stevia
+stat+sha256+md5	/usr/local/src/phosh-osk-stevia.orig-0.59.0 659552 66305:6500522
+stat+sha256+md5	23b83b5b4c47e5d8aeda6a0e056eb4a0719eafda0e798a51e0595a94bf732e73  /usr/local/src/phosh-osk-stevia.orig-0.59.0
+stat+sha256+md5	907f47ba52659bdc0c964c5e5610aa55  /usr/local/src/phosh-osk-stevia.orig-0.59.0
+stat+sha256+md5	/usr/bin/phosh-osk-stevia.dpkg-dist absent
+stat+sha256+md5	/usr/bin/phoc 1775992 66305:6439776
+stat+sha256+md5	0f2b6bd8f46276631332b63a9c587f29c5004ef83365a0f98ba165651b6ec882  /usr/bin/phoc
+stat+sha256+md5	646f7de282a69d46bcebba137633431a  /usr/bin/phoc
+stat+sha256+md5	/usr/bin/squeekboard 22356552 66305:6439801
+stat+sha256+md5	e0e5ddf692bbcd602e7fad79b037c517db3afd6af949631f5448e6ce7c13fa17  /usr/bin/squeekboard
+stat+sha256+md5	249dc642717b78d74b9121c5e986e755  /usr/bin/squeekboard
+readlink	/proc/2404/exe -> /usr/bin/phosh-osk-stevia
+stat+sha256+md5	/proc/2404/exe 992640 66305:6439674
+stat+sha256+md5	13b74d18fac4bbea222f15818aafdfd3e4551ae9e222335d4828acac853fc909  /proc/2404/exe
+stat+sha256+md5	2697b28807cc1c7eb2d6bad4b76818b3  /proc/2404/exe
+dpkg-query.L+md5sums	/usr/bin/phosh-osk-stevia
+dpkg-query.L+md5sums	907f47ba52659bdc0c964c5e5610aa55  usr/bin/phosh-osk-stevia
+dpkg.-V	??5??????   /usr/bin/phosh-osk-stevia
+divert+hold	phoc/phosh*/squeekboard diverts=0
+divert+hold	hold_total=3 phoc/phosh*/squeekboard holds=0
+user.failed+OSK.unit+owner+Visible	user_failed=0
+user.failed+OSK.unit+owner+Visible	ActiveState=active
+user.failed+OSK.unit+owner+Visible	MainPID=2404
+user.failed+OSK.unit+owner+Visible	NRestarts=0
+sm.puri.OSK0.owner_PID	u 2404
+sm.puri.OSK0.Visible	b false
+ps+system.failed.2	phosh-osk-stevi=1
+ps+system.failed.2	phosh-osk-stub=0
+ps+system.failed.2	squeekboard=0
+ps+system.failed.2	phoc=1
+ps+system.failed.2	phosh=1
+ps+system.failed.2	pid 2404 phosh-osk-stevi
+ps+system.failed.2	failed=0
+after	2027-01-01T13:16:32Z
+after	Linux 7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+after	boot-hash:e59172e4d695baaf
+after	root-device
+after	Off
+after	4
+after	lenovo,elden
+after	qcom,sm8750
+dev-lease status -s y700 --json	{"ts":"2027-01-01T21:16:32+08:00","kind":"dev-lease","budget":1,"leased":0,"free":1,"leases":[],"queue":[]}
+apt.show.phosh-mobile-tweaks	Depends: dconf-gsettings-backend | gsettings-backend
+apt.show.phosh-mobile-tweaks	Description-en: Pure Wayland shell for mobile devices - GSettings tweaks
+apt.show.mobile-tweaks-common	Depends: dconf-gsettings-backend | gsettings-backend, adduser
+apt.show.mobile-tweaks-common	Recommends: systemd-zram-generator
+apt.show.mobile-tweaks-common	Conflicts: mobian-tweaks-common (<< 0.6.1)
+apt.show.mobile-tweaks-common	Description-en: Default configuration settings common to Linux mobiles
+apt.show.phosh-session-services	Depends: dbus-user-session | dbus-x11, libc6 (>= 2.39), libgcc-s1 (>= 4.2)
+apt.show.phosh-session-services	Recommends: syncthing
+apt.show.phosh-session-services	Description-en: Services for Phosh's user session
+apt.show.livi	Description-en: Minimalistic video player targeting mobile devices
+apt.show.phosh-games	Depends: gnome-chess
+apt.show.phosh-games	Description-en: games for the Phosh mobile environment
+apt.show.phosh-core	Depends: dconf-gsettings-backend, evolution-data-server, feedbackd (>= 0.8.9), fonts-adwaita, fonts-inter-variable, glib-networking, gnome-backgrounds, gnome-keyring, gnome-online-accounts, gnome-session-bin, gnome-session-common, gnome-settings-daemon (>= 50), gsettings-desktop-schemas (>= 47~), gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gvfs-backends, gvfs-fuse, libglib2.0-bin, libpam-gnome-keyring, libspa-0.2-bluetooth | pulseaudio-module-bluetooth, network-manager, phoc (>= 0.57.0), phosh (>= 0.57.0), phosh-mobile-tweaks (>= 0.57.0), phosh-osk-stevia (>= 0.57.0), pipewire-pulse (>= 0.3.73) | pulseaudio, sound-theme-freedesktop, xdg-desktop-portal-phosh (>= 0.57.0)
+apt.show.phosh-core	Recommends: feedbackd-device-themes (>= 0.8.9), firefox-esr, gnome-bluetooth-sendto, gnome-calculator, gnome-console (>= 48), gnome-contacts (>= 48), gnome-control-center (>= 1:50), gnome-snapshot, gstreamer1.0-packagekit, iio-sensor-proxy, libjxl-gdk-pixbuf, libproxy1v5, loupe, network-manager-config-connectivity-debian | network-manager-config-connectivity-ubuntu, phosh-mobile-settings (>= 0.57.0), phosh-osk-data-packager, phosh-osk-stevia-uim (>= 0.57.0), phosh-tour (>= 0.52.0), phrog, sound-theme-phosh (>= 0.55.0), xdg-desktop-portal-gtk, xdg-desktop-portal-wlr
+apt.show.phosh-core	Description-en: Phosh Mobile Environment -- essential components
+apt.show.phosh-full	Depends: avahi-daemon, cups-pk-helper, desktop-base, gapless, gnome-clocks (>= 48), gnome-console, gnome-weather, gstreamer1.0-libav, gstreamer1.0-plugins-ugly, libproxy1v5, papers, phosh-core (= 57.1), phosh-pim (= 57.1), wl-clipboard, xwayland
+apt.show.phosh-full	Recommends: chatty, file-roller, gnome-software-plugin-flatpak, gnome-usage, livi, pfs-utils, phosh-games, phosh-plugins, phosh-wallpapers, plymouth-theme-phosh
+apt.show.phosh-full	Description-en: Phosh Mobile Environment, with extra components
+apt.show.plocate	Description-en: much faster locate

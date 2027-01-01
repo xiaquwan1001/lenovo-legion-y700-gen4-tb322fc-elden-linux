@@ -1,16 +1,19 @@
 # vk218 后续 D02：DPMS 参考脚本离线复测（2027-01-01）
 
-**新版 15/15 符合预期（3 正、12 负），旧版 4/4 复现误报。真机 0/20，未上机、未部署。** 只核[参考脚本](../../../display/scripts/g1-22-dpms-test.sh)的取样、判定和返回值，不签收 [D02](../../../build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面)。
+**新版 32/32 符合预期（含 2 个只读会话正例和 13 个会话/参数负例），旧版 4/4 复现误报。真实灭亮仍为 0/20；真机只读会话探针 1/1，未部署。** 只核[参考脚本](../../../display/scripts/g1-22-dpms-test.sh)的取样、判定和返回值，不签收 [D02](../../../build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面)。
 
 ## 仓根复跑
 
 ```sh
 sh -n kernel/display/scripts/g1-22-dpms-test.sh
-python3 -B kernel/display/scripts/test-g1-22-dpms.py
-python3 -B kernel/display/scripts/test-g1-22-dpms.py --legacy
+shellcheck -s sh kernel/display/scripts/g1-22-dpms-test.sh
+python3 -IB kernel/display/scripts/test-g1-22-dpms.py
+python3 -IB kernel/display/scripts/test-g1-22-dpms.py --legacy
 ```
 
-三条各 rc=0。默认只需当前两个脚本；`--legacy` 另用本地 Git blob `85c53451297fdee3afbf155bababcf8839ea3b0b` 作旧对照。[回归桩](../../../display/scripts/test-g1-22-dpms.py)逐例创建并清理临时目录，仅执行把 `/proc/`、`/run/`、`/sys/` 映射到相对目录的副本。子进程不继承会话环境，PATH 只有 5 个文本工具，`pidof`、`dmesg`、`uname`、`sleep`、`timeout … gdbus` 均为函数桩。核对请求参数、调用顺序、关键行和进程退出码；无真实总线、设备、显示或 QEMU 调用。
+四条各 rc=0。默认只需当前两个脚本；`--legacy` 另用本地 Git blob `85c53451297fdee3afbf155bababcf8839ea3b0b` 作旧对照。[回归桩](../../../display/scripts/test-g1-22-dpms.py)逐例创建并清理临时目录，仅执行把 `/proc/`、`/run/`、`/sys/` 映射到相对目录的副本。子进程不继承会话环境，PATH 只有文本工具，`pidof`、`dmesg`、`uname`、`sleep`、`timeout … gdbus` 均为函数桩。核对请求参数、调用顺序、关键行和进程退出码；无真实总线、设备、显示或 QEMU 调用。
+
+当前 32/32 中，正常/延迟唤醒和只读 `--check-session` 正例放行；唯一 phoc、非 root uid/gid、`wayland-0`、真实 ScreenSaver 唯一名和 `GetActive` 形状任一不满足即 fail-closed，负例不发 `SetActive`。旧版和本版的首个请求错误均保留，不被收尾请求覆盖。
 
 ## 触发与收尾
 

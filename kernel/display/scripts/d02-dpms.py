@@ -53,14 +53,16 @@ def probe(path, connector, backlight, rows):
     require(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.:-]*', backlight) and backlight != 'na',
             'invalid backlight')
     field('UNAME', r'\S+')
+    boot = field('BOOT_ID', BOOT)
+    require(int(boot.replace('-', ''), 16), 'empty boot identity')
     start = Decimal(field('UPTIME_BEFORE', TIME))
     take('CONN=' + connector.split('-', 1)[1])
     take('DRM_CONNECTOR=' + connector)
     take('BACKLIGHT=' + re.escape(backlight))
     take('DPMS_BEFORE=On')
     take('BL_POWER_BEFORE=0')
-    field('PHOC_PID', r'none|[0-9]+')
-    field('WAYLAND_DISPLAY', r'\S+')
+    field('PHOC_PID', r'[1-9][0-9]*')
+    take('WAYLAND_DISPLAY=wayland-0')
     base = counts('BASE')
     for i in range(1, ROUNDS + 1):
         pair = []
@@ -83,7 +85,7 @@ def probe(path, connector, backlight, rows):
     take('DONE')
     require(next(stream, None) is None, 'extra data after DONE')
     require(end - start >= ROUNDS * (5 + 3), 'short uptime interval')
-    return start, end, base
+    return boot, start, end, base
 
 
 def snapshot(path, phase):
@@ -101,10 +103,10 @@ def snapshot(path, phase):
     return match[1], uptime, body
 
 
-def difference(root, start, end, base):
+def difference(root, probe_boot, start, end, base):
     boot, t0, before = snapshot(root / 'before.log', 'BEFORE')
     other, t1, after = snapshot(root / 'after.log', 'AFTER')
-    require(boot == other and t0 <= start and end <= t1, 'boot or coverage mismatch')
+    require(probe_boot == boot == other and t0 <= start and end <= t1, 'boot or coverage mismatch')
     require(after[:len(before)] == before, 'kernel prefix lost or changed')
     for key, literal in COUNTERS.items():
         n = sum(literal in line for line in before)

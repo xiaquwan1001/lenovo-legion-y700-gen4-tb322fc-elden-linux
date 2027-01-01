@@ -7,12 +7,21 @@
 #   - 间歇性整机静默硬复位（无 panic）
 # vk34recon 基线为 0/0。本脚本用可控的 DPMS off/on 循环做定量计数，供 A/B 对比。
 #
-# 用法（设备上）：g1-22-dpms-test.sh [cycles]
+# 用法（设备上）：g1-22-dpms-test.sh [cycles | --check-session]
+# --check-session 只读 GetActive 与节点，不发 SetActive（包括收尾）。
 # 输出：KEY=VALUE 行，便于主机侧解析。
 set -u
-CYCLES=${1:-5}
-OUT=$(uname -r)
+[ "$#" -le 1 ] || exit 2
+CYCLES=${1-5}
+case $CYCLES in
+	--check-session) ;;
+	''|0*|*[!0-9]*) exit 2 ;;
+	*) [ "$CYCLES" -le 1000 ] || exit 2 ;;
+esac
+OUT=$(uname -r) || exit 3
+BOOT=$(cat /proc/sys/kernel/random/boot_id) || exit 3
 echo "UNAME=$OUT"
+echo "BOOT_ID=$BOOT"
 echo "UPTIME_BEFORE=$(cut -d' ' -f1 /proc/uptime)"
 
 # 沿用最后匹配的 DSI，限 connected；固定完整目录，不能跨卡或临时借别的读数。
@@ -38,24 +47,47 @@ sample
 echo "DPMS_BEFORE=$DPMS"
 echo "BL_POWER_BEFORE=$BL_POWER"
 
-# 会话环境（phoc 的 wayland/session bus）。2026-10-07: 实测 wlr-randr --off 与
-# modetest -w 36:DPMS:3 在本机都是空操作（dpms 仍 On）——真实熄屏路径是
-# org.gnome.ScreenSaver.SetActive（gsd-screensaver），本脚本改用后触发。
-export XDG_RUNTIME_DIR=/run/user/0
-PID=$(pidof phoc 2>/dev/null || pidof phosh 2>/dev/null || true)
-if [ -n "$PID" ]; then
-	export DBUS_SESSION_BUS_ADDRESS=$(tr '\0' '\n' < /proc/"$PID"/environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
-fi
-for w in /run/user/0/wayland-*; do case "$w" in *.lock) continue;; esac; export WAYLAND_DISPLAY=$(basename "$w"); break; done
-echo "PHOC_PID=${PID:-none}"
-echo "WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-none}"
-
-# 真实熄屏/唤醒（返回 rc）
-ss() {
-	timeout 10 gdbus call --session --dest org.gnome.ScreenSaver \
-		--object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.SetActive "$1" \
-		>/dev/null 2>&1
+# 只认唯一 phoc 的非 root 会话。不要以 SSH 用户连接另一用户的总线，
+# 不读取 /proc/<pid>/environ，也不在旧合成器退出后向新会话发请求。
+phoc() {
+	ps -eo pid=,uid=,gid=,comm= | awk '$4=="phoc" {print $1, $2, $3}'
 }
+# shellcheck disable=SC2009 # 设备侧 pgrep -x 有假阴性
+[ "$(ps -eo comm | grep -cx phoc)" = 1 ] || exit 3
+session=$(phoc)
+# shellcheck disable=SC2086 # 三列十进制，拒绝多行和 uid/gid 0
+set -- $session
+[ "$#" = 3 ] && [ "$1" -gt 0 ] && [ "$2" -gt 0 ] && [ "$3" -gt 0 ] || exit 3
+PID=$1 uid=$2 gid=$3
+run=/run/user/$uid
+[ -S "$run/bus" ] && [ -S "$run/wayland-0" ] || exit 3
+echo "PHOC_PID=$PID"
+echo 'WAYLAND_DISPLAY=wayland-0'
+bus() {
+	[ "$(phoc)" = "$session" ] || return 3
+	setpriv --reuid="$uid" --regid="$gid" --init-groups env -i PATH=/usr/bin:/bin \
+		HOME="$run" XDG_RUNTIME_DIR="$run" DBUS_SESSION_BUS_ADDRESS="unix:path=$run/bus" \
+		timeout 10 gdbus call --session "$@"
+}
+# 先向总线查现有唯一名，后续直发唯一名，不自动激活或改投替代服务。
+reply=$(bus --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+	--method org.freedesktop.DBus.GetNameOwner org.gnome.ScreenSaver) || exit 3
+owner=$(printf '%s\n' "$reply" | sed -n "s/^('\(:[0-9][0-9]*\.[0-9][0-9]*\)',)\$/\1/p")
+[ -n "$owner" ] || exit 3
+saver() {
+	method=$1; shift
+	bus --dest "$owner" --object-path /org/gnome/ScreenSaver \
+		--method "org.gnome.ScreenSaver.$method" "$@"
+}
+active=$(saver GetActive) || exit 3
+case $active in '(true,)'|'(false,)') ;; *) exit 3 ;; esac
+[ "$(phoc)" = "$session" ] || exit 3
+if [ "$CYCLES" = --check-session ]; then
+	case $DPMS/$BL_POWER in On/0|Off/4) ;; *) exit 3 ;; esac
+	echo "GET_ACTIVE=$active"
+	exit 0
+fi
+ss() { saver SetActive "$1" >/dev/null 2>&1; }
 # 首个失败保留到收尾之后；请求 rc 与读回分别判断。
 result=0
 fail() { [ "$result" -ne 0 ] || result=$1; }
@@ -80,6 +112,13 @@ while [ "$result" -eq 0 ] && [ "$i" -le "$CYCLES" ]; do
 	[ "$on_rc" -eq 0 ] || fail "$on_rc"
 	sleep 3 || fail "$?"
 	sample
+	# 唤醒偶尔晚于 3 秒。两量等齐再采信，不补发请求。
+	j=0
+	while [ "$on_rc" = 0 ] && [ "$DPMS/$BL_POWER" != On/0 ] && [ "$j" -lt 8 ]; do
+		sleep 0.25 || { fail "$?"; break; }
+		sample
+		j=$((j + 1))
+	done
 	echo "CYCLE_${i}_ON_RC=$on_rc ON_DPMS=$DPMS ON_BL_POWER=$BL_POWER"
 	[ "$DPMS" = On ] && [ "$BL_POWER" = 0 ] || fail 1
 	i=$((i + 1))
@@ -107,6 +146,7 @@ else
 	echo "SCREEN_TEARDOWN=FAIL"
 	fail 1
 fi
+[ "$(phoc)" = "$session" ] || fail 3
 echo "UPTIME_AFTER=$(cut -d' ' -f1 /proc/uptime)"
 echo "DONE"
 exit "$result"

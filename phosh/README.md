@@ -44,7 +44,8 @@
 - 报告：`phosh/<组>/reports/`；证据留 `phosh/reports/artifacts/`
 - 不含：中文输入法栈（已独立到 `armlinux-ime`）、设备 gsettings/dconf/服务清单、`gmobile-elden-*.json`（留 y700）
 
-## Stevia !353：单屏与多屏分开看（2026-12-31）
+- **D02 真机只读会话探针（2027-01-01）**：[生产 D02 清点](../kernel/daily-next/display-input/reports/d02-production-20270101.md) 记录生产根的工具、DSI、背光与 SPI 触摸父链；[DPMS/会话探针报告](../kernel/daily-next/display-input/reports/d02-dpms-20270101.md)记录一次 `--check-session` 只读核对（rc=0、无 `SetActive`），不计 20 轮灭亮或日用 D02 签收。
+- **P10 生产根只读复核（2027-01-01）**：[逐包与 OSK 报告](shell/reports/phosh-packages-device-20270101.md)记录 41 项包策略、在役 Stevia 进程/文件和升级覆盖风险；未安装、卸载或修改设备。
 
 - **固定单屏**：[GTK3 主机](stevia/reports/stevia-353-host-20261229.md) · [服务端](stevia/reports/stevia-353-server-20261229.md) · [设备 A/C](stevia/reports/stevia-353-device-20261230.md) · [协议复核](stevia/reports/stevia-353-audit-20261230.md)。[采集器校准](stevia/reports/stevia-353-capture-20261231.md)后，[8 轮设备对照](stevia/reports/stevia-353-maskcap-20261231.md)中两处旋转的合成输出撤罩时间从 A 的 3.100–3.130 s 降至 C 的 0.488–0.536 s，不是面板实测时延。
 - **主机反例**：[固定尺度动画](stevia/reports/stevia-353-anim-20261230.md)的结果不能推广到[跨尺度切换](stevia/reports/stevia-353-xscale-20261230.md)（24/24 个特定交叠样本断连，A/C 都有）或[撤屏后退出](stevia/reports/stevia-353-lifecycle-20261231.md)（两臂均有断言）。[嵌套遮挡](stevia/reports/stevia-353-occ-20261231.md)单独统计，不并入设备样本。撤屏悬空指针的最小修复与宿主回归见[输入面重建候选](stevia/reports/stevia-input-surface-20270101.md)（原码撤屏 18/18 断言 → 补丁 0/18，未上机、未部署）。

@@ -1,10 +1,10 @@
 # 跨主题进度与待测顺序（2027-01-01）
 
-**重新派发 7 项，7 项交付并复核，新增真机操作 0 次。** 日用核 vk218 的必需前置签收 **15/22**；H2-C1 真机连续健康配对 **0 对**；Stevia 候选 **3/7** 次布局事务超时。任务交付只代表拿到了约定的测试、反例或设计，不代表设备通过。
+**原批重新派发 7 项均已交付并复核；本轮追加收尾 S2、B14、D02 证据和 3 次真机只读操作（D02 生产清点、D02 会话探针、P10 生产根复核）。** 日用核 vk218 的必需前置签收 **15/22**；H2-C1 真机连续健康配对 **0 对**；Stevia 候选 **3/7** 次布局事务超时。任务交付只代表拿到了约定的测试、反例或设计，不代表设备通过。
 
 ## 下一轮先做什么
 
-1. **日用核：先补 D02 的执行入口。** [本批签收表](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/accepted.tsv)到 [D00 生产基线 4/4](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/result.md) 和 [D01 独立 RAM 启动并回生产 3/3](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D01/result.md)。后者依赖临时用户态条件，不与[早一批 2/3](../../kernel/build/reports/artifacts/daily-elden-20261231T050528Z/D01/result.md)拼样本；vk218 未常驻。复算 [B01 制品](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/B01/identity.tsv) 7/7、[H09 输入](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/H09/inputs.sha256) 33/33 摘要相符，但[启动器](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/H09/launch.sh.txt#L11)只接 D00/D01。
+1. **日用核：D02 入口仍未开放。** [本批签收表](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/accepted.tsv)到 [D00 生产基线 4/4](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D00/result.md) 和 [D01 独立 RAM 启动并回生产 3/3](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/D01/result.md)。后者依赖临时用户态条件，不与[早一批 2/3](../../kernel/build/reports/artifacts/daily-elden-20261231T050528Z/D01/result.md)拼样本；vk218 未常驻。复算 [B01 制品](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/B01/identity.tsv) 7/7、[H09 输入](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/H09/inputs.sha256) 33/33 摘要相符，但[启动器](../../kernel/build/reports/artifacts/daily-elden-20261231T090126Z/H09/launch.sh.txt#L11)只接 D00、D01；本轮真机只读清点和会话探针不改变签收。
 2. **同机串行，不把依赖满足当作上机许可。** [日用验收表](../../kernel/build/drafts/vk214-daily-acceptance.md#d02-gpu内屏触控和桌面)列出 D02–D07 六项。先审执行、失败恢复和同包 QEMU 对照，再逐项测显示与实体触控、声学与触觉、无线、供电与双口、相机与硬解、传感器与存储等。六项全过再做 D08 五轮真挂起，最后 R00 独立复核；D09 性能另计。本轮没有改签收或扩大启动范围。
 3. **H2-C1：不重开健康轮。** [真机 C0](../../kernel/usb/reports/dwc3-v19-h2-c1-a4-c-device-20270101.md)恢复读回 4/4、严格 LINE 2/4、全项仅 1/4；C1 在探针前回退，另一次诊断到 SSH 不计合格。复位来源未证实，按 [C2 复核](../../kernel/usb/reports/dwc3-v19-h2-c1-a3-dispatch-20261231.md#2027-01-01-第二批取证与-c2-复核)不复用 STOP。[B7.HW](../../forensic/reports/h2-c1-early-file-20270101.md#b7hw-后续上机) `t-20270101-906553` 仅立项：还需专用观察器、同根归属、无观察器／只采／采写三臂扰动预算和独立救援。A4.F `t-20261231-11a02e` 仍依赖 A4.C `t-20270101-393d8e` 及 pulse 专项许可与现场救援 `t-20270101-ad4e83`；不派注入、`timeout1` 或换路。
 
@@ -12,7 +12,7 @@
 
 | 任务板编号 | 本批证据 | 仍要区分或补测 |
 |---|---|---|
-| `t-20270101-680b57` | [D02 探针](../../kernel/daily-next/display-input/reports/dpms-probe-20270101.md)：旧版 4/4 误报；保留请求首错、固定连接器并核 DPMS 与背光，新版隔离回归 15/15 | 真机灭亮屏 0/20，未验面板观感与实体触控 |
+| `t-20270101-680b57` | [D02 探针](../../kernel/daily-next/display-input/reports/dpms-probe-20270101.md)：旧版 4/4 误报；保留请求首错、固定连接器并核 DPMS 与背光，新版隔离回归 32/32（含只读会话模型）；[真机只读会话探针](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md) 1/1 | 真机灭亮屏 0/20，未验面板观感与实体触控 |
 | `t-20270101-ca310e` | [B12 防重发](../../forensic/reports/h2-c1-early-ledger-20270101.md)：11/11；5 处进程中断、16 次读回后均拒绝再领 | 仅可信单机账至多一次，空槽不准补发，非断电留存证明 |
 | `t-20270101-5bc091` | [B13 两段切根](../../forensic/reports/h2-c1-early-handoff-20270101.md)：无盘 QEMU 直接移交 `/run` 有回执 2/2，额外挂载覆盖后 0/2；离线回放 6/6 | 真机挂载交接未证实，不能补作回退轮证据 |
 | `t-20270101-db3644` | [S1 撤屏与失名](../../phosh/stevia/reports/stevia-replug-20270101.md)：10/10 命中时序，原版两次断言；候选 7/7 正常退出，恢复输入 4/4 见协议转发 | 3 次超时均在末次 ack 后、同面 commit 前销毁；查 Phoc 未完成事务。零输出后重插未证实 |
@@ -20,7 +20,14 @@
 | `t-20270101-cb4b2c` | [T1 校时](../../hostnet/reports/time-baseline-offline-20270101.md)：14/14 离线回放；302 与 200 同样触发设时，失败仍记 step，120 秒不是硬上限 | [现场仅 1 次 DNS 通、NTP 不通](../../hostnet/reports/time-baseline-captive-portal-investigation-20261219.md)；强制门户、完全离线冷启仍未上机 |
 | `t-20270101-558dc5` | [N5 外接键盘](../../ime/reports/stevia-120-decision-20270101.md)：本地 0.59.0 Phoc 能分发，Stevia 源中抓键请求 0 命中 | 五组验收未上机，先验证不丢键、不跨焦点回送，暂不投稿 |
 
-## 旧卡去重与其他进展
+
+### 本批追加收尾（不改变签收）
+
+- **S2 / B14**： [Stevia S2 逐行复核](../../phosh/stevia/reports/stevia-pending-20270101.md)保留 3/10 超时及归属未证实；[H2-C1 B14](../../forensic/reports/h2-c1-early-file-20270101.md)真机可归属组为 0，未上机、未部署。
+- **D02 真机只读前置**：[生产清点](../../kernel/daily-next/display-input/reports/d02-production-20270101.md)为 4/4 工具、1 render、1 DSI、1 背光、1 SPI 触摸，前后同 boot Off/4；[会话探针](../../kernel/daily-next/display-input/reports/d02-dpms-20270101.md) `--check-session` 1/1，未发 `SetActive`。两者均不改变 D02 日用签收，20 轮灭亮仍 0/20。
+- **P10 真机只读复核**：[逐包与 OSK 报告](../../phosh/shell/reports/phosh-packages-device-20270101.md)为 41 项中 29 项在机、9 项有候选、3 项无本地 policy；Stevia 单进程在役但文件校验与包清单不符，无 divert/hold，升级覆盖风险未解；未安装、卸载、升级或调屏。
+
+
 
 首批归档前快照：任务板 **242 → 249**，交付数 **185 → 192**。收单时在途和可直接领取各 0；35 张草稿（P1/P2/P3 = 3/16/16）、1 张受阻、1 张等前置、2 条历史失败、18 条取消。草稿数不是待派数。本轮只更新以下 7 张 `t-20261226-` 草稿的标题和验收，不改依赖或历史结果。
 

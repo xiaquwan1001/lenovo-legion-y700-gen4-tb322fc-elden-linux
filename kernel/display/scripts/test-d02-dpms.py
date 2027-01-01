@@ -116,6 +116,11 @@ def main():
     test('empty', {**good, 'before.log': ''}, 'before.log')
     test('failed-snapshot', change(good, 'rc=0', 'rc=1', 'after.log'), 'insufficient')
     test('boot', change(good, BOOT, '0' + BOOT[1:], 'after.log'), 'coverage')
+    test('borrowed-probe', change(good, BOOT, '0' + BOOT[1:]), 'coverage')
+    test('unknown-boot', change(good, BOOT, '0' * 8 + '-0000-0000-0000-' + '0' * 12),
+         'empty boot identity', 0)
+    test('missing-pid', change(good, 'PHOC_PID=234', 'PHOC_PID=none'), 'PHOC_PID', 0)
+    test('wrong-display', change(good, 'wayland-0', 'wayland-1'), 'WAYLAND_DISPLAY', 0)
     test('too-early', change(good, 'uptime=203', 'uptime=201', 'after.log'), 'coverage')
     test('rotated', change(good, 'ready', 'other', 'after.log'), 'prefix')
     test('bad-record', change(good, LATE, '???\n', 'after.log'), 'invalid record')
