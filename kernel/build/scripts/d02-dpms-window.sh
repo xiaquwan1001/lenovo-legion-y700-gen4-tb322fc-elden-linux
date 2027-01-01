@@ -30,9 +30,13 @@ read_panel() {
 
 # Sandbox handoffs only: no simulated observation can sign a physical result.
 operator() {
-    local reply
-    reply=$(timeout -k 1 "$2" python3 -IB /in/mock.py operator "$1" "$tmp" "$BOOT_ID") || return "$?"
-    [[ $reply == "OFFLINE_ONLY $tmp $BOOT_ID $3" ]] || return 65
+    local reply pin=-
+    if [[ $1 == keyboard ]]; then
+        pin=$(<"$W/touch.sha256")
+        [[ $pin =~ ^[0-9a-f]{64}$ && $(sha256sum "$W/touch.log") == "$pin  $W/touch.log" ]] || return 65
+    fi
+    reply=$(timeout -k 1 "$2" python3 -IB /in/mock.py operator "$1" "$tmp" "$BOOT_ID" "$pin") || return "$?"
+    [[ $reply == "OFFLINE_ONLY $tmp $BOOT_ID $pin $3" ]] || return 65
     printf '%s\n' "$reply" >> "$W/operator.log"
 }
 

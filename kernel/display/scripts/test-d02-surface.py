@@ -114,6 +114,18 @@ def sample_clock(label):
     return f"{label} {time.monotonic():.2f} {time.time():.9f} {FIX['FIXTURE']['NODE']}\n"
 
 
+def replay(fd, rows, target):
+    for _ in range({'DUAL': 4, 'SWIPE': 7}.get(target, 2)):
+        stamp = time.time_ns() // 1000
+        for row in rows:
+            _, _, typ, code, value = row.split()
+            packet = struct.pack('llHHi', *divmod(stamp, 1000000), int(typ, 16), int(code, 16), int(value))
+            assert os.write(fd, packet) == len(packet)
+            if typ == '0000':
+                break
+        time.sleep(.012)
+
+
 def capture(ui, send, events, full):
     """A private mock fd, not the compositor's pointer. Replay only after each cue."""
     dev = FIX['DEV']
@@ -137,15 +149,7 @@ def capture(ui, send, events, full):
             wait(lambda: len(events()) >= n + 2, ui, 14)
             assert events()[n + 1] == 'cue-' + target and reader.poll() is None
             cues.append(Decimal(time.time_ns() // 1000) / 1000000)
-            for _ in range({'DUAL': 4, 'SWIPE': 7}.get(target, 2)):
-                stamp = time.time_ns() // 1000
-                for row in rows:
-                    _, _, typ, code, value = row.split()
-                    packet = struct.pack('llHHi', *divmod(stamp, 1000000), int(typ, 16), int(code, 16), int(value))
-                    assert os.write(fd, packet) == len(packet)
-                    if typ == '0000':
-                        break
-                time.sleep(.012)
+            replay(fd, rows, target)
         assert next(rows, None) is None
         wait(lambda: 'rest' in events(), ui, 14)
         cues.append(Decimal(time.time_ns() // 1000) / 1000000)
@@ -386,7 +390,7 @@ def startup(arm):
 
 def main():
     kind, arm = sys.argv[1:]
-    assert kind in ('quick', 'full', 'startup') and arm in ('A', 'B', 'C')
+    assert kind in ('quick', 'full', 'startup', 'window') and arm in ('A', 'B', 'C')
     FIX['prepare'](Path.cwd())
     Path('fault').write_text('')
     Path('phoc.ini').write_text('[output:HEADLESS-1]\nmode=1904x3040\nscale=3.2\nphys_width=118\nphys_height=190\n')
@@ -408,6 +412,15 @@ def main():
         time.sleep(3.5)
         beginning, fault = startup(arm)
         assert osk.poll() is None and phoc.poll() is None and stub.poll() is None
+        if kind == 'window':
+            assert Path('/in/suite').read_text().strip() == 'seat' and Path('/mock/dev-lease').is_file()
+            runpy.run_path('/in/aux/test-daily-d02-seat.py')['window'](globals())
+            time.sleep(3.5)
+            assert osk.poll() is None and phoc.poll() is None and stub.poll() is None
+            trace = Path('phoc').read_bytes()[beginning:].decode()
+            assert not re.search('Timeout [(]|CRITICAL', trace)
+            print(f'OFFLINE_ONLY {arm} window startup_timeout={fault} new_timeout=0 no physical evidence')
+            return fault
         if kind == 'startup':
             print(f'OFFLINE_ONLY {arm} startup startup_timeout={fault} no physical evidence')
             return fault

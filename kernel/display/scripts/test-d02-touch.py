@@ -70,6 +70,35 @@ def trace(case='ok'):
     return output
 
 
+def check_cues(module, good):
+    header, _, _ = good.partition('Event: time')
+    read, check = module['live_header'], module['cue_intervals']
+    read(header.encode())
+    raw = good.encode()
+    # Synthetic lower bounds, one per gesture plus the stop cue.
+    stamps = [Decimal(1900000000) + Decimal(n) / 10 for n in (*range(1, 22, 2), 25, 32)]
+    check(raw, stamps)
+    negatives = [(read, (h.encode(),)) for h in (
+        header[:-1], header + 'Event: time ', header + '\n', header.replace('BEFORE', 'AFTER'),
+        header.replace('Max    19040', 'Max     1904'), header.replace('DIRECT', 'POINTER'),
+        header.replace('event19', 'mouse0'), header.replace('Testing', 'Ready'), ' ' * 8193 + header)]
+    for i, delta in ((0, '.000001'), (1, '-.1'), (10, '.2'), (11, '-.1'), (12, '-.1'), (12, '120')):
+        variant = stamps.copy()
+        variant[i] += Decimal(delta)
+        negatives.append((check, (raw, variant)))
+    negatives.extend([(check, (raw, stamps[:-1])), (check, (raw, stamps + stamps[-1:])),
+                      (check, (raw.replace(b'END 124', b'END 0'), stamps)),
+                      # First ABS precedes cue, but SYN and release both fall within the prompt.
+                      (check, (raw.replace(b'1900000000.100000,', b'1900000000.099999,', 1), stamps))])
+    for n, (fn, args) in enumerate(negatives, 1):
+        try:
+            fn(*args)
+        except ValueError:
+            continue
+        raise AssertionError(f'live/cue negative {n}')
+    print(f'live/cues: {n+2}/{n+2} (2 positive, {n} rejected), synthetic only')
+
+
 def main():
     module = runpy.run_path(str(HERE / 'd02-touch.py'))
     boot = '01234567-0000-0000-0000-000000000001'
@@ -78,6 +107,7 @@ def main():
     first = f'BEFORE 176 1900000000.000000000 {NODE}\n'
     last = f'AFTER 296 1900000120.000000000 {NODE}\nEND 124\n'
     good = first + trace() + last
+    check_cues(module, good)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         count = 0

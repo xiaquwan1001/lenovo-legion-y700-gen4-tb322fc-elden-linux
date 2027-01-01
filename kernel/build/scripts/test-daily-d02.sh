@@ -4,7 +4,7 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$(readlink -f "$0")")/../../.."
-case ${1:-full} in full|legacy|d02|dpms|render|light|touch|hooks|recover|reference) suite=${1:-full} ;; *) exit 64 ;; esac
+case ${1:-full} in full|legacy|d02|dpms|render|light|touch|hooks|recover|reference|seat) suite=${1:-full} ;; *) exit 64 ;; esac
 [[ $# -le 1 ]]
 archive=$PWD/kernel/build/reports/artifacts/daily-elden
 base=$archive-20261230T044140Z/H09
@@ -79,6 +79,10 @@ if [[ $suite != legacy ]]; then
     [[ $(sha256sum "$work/D02/hooks.sh" | cut -c1-64) == 551c1dca9d626c3f274f1110fcf47d18b57cbc4a8670a9833eae47aa9ec85299 ]]
 fi
 apply "$work" < "$patches/mock.patch"
+if [[ $suite == seat ]]; then
+    cp kernel/build/scripts/test-daily-d02-seat.py "$aux/"
+    apply "$work" < "$patches/seat.patch"
+fi
 if [[ $suite == reference ]]; then
     cp "$work/D02/hooks.sh" "$aux/reference.sh"
     cp kernel/build/scripts/test-daily-d02-reference.py "$work/H09/mock.py.txt"
@@ -110,5 +114,5 @@ fi
 awk -F '\t' -v suite="$suite" '
     FNR>1 {n++; if ($NF!="PASS" || $(NF-1)!=0 || seen[$2,$1]++) bad++; if ($2=="D02") d++}
     END {printf "suite=%s cases=%d D02=%d bad=%d\n",suite,n,d,bad;
-         exit bad || d!=(suite=="legacy"?4:suite=="dpms"?19:suite=="render"?29:suite=="light"?31:suite=="touch"?35:suite=="hooks"?15:suite=="recover"?12:167) || n!=d+(suite=="full"?55:0)}
+         exit bad || d!=(suite=="seat"?1:suite=="legacy"?4:suite=="dpms"?19:suite=="render"?29:suite=="light"?31:suite=="touch"?35:suite=="hooks"?15:suite=="recover"?12:167) || n!=d+(suite=="full"?55:0)}
 ' "$work"/H09/isolated.*/mock.tsv

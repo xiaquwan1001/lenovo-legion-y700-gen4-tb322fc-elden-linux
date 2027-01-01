@@ -46,19 +46,22 @@ def read_header(stream):
     return slot
 
 
-def gestures(stream, begin, end):
+def gestures(stream, begin, end, cues=None):
     """Type B deltas. Commit slot state only at SYN_REPORT; yield all-up delimited gestures."""
     slot = read_header(stream)
     active, positions, ids = {}, {}, set()
     frames = []
     pressed = dirty = False
     previous = begin
+    index = 0
     changed = set()
     for line in stream:
         event = EVENT.fullmatch(line)
         require(event, 'bad evtest record')
         when, info = Decimal(event[1]), event[2]
         require(previous <= when <= end, 'event clock')
+        if cues is not None:
+            require(index + 1 < len(cues) and cues[index] <= when < cues[index + 1], 'outside cue')
         previous = when
         if info == SYNC:
             require(dirty and pressed == bool(active), 'incomplete frame or BTN_TOUCH mismatch')
@@ -69,6 +72,7 @@ def gestures(stream, begin, end):
             else:
                 require(frames, 'empty gesture')
                 yield frames, when
+                index += 1
                 frames = []
             dirty = False
             changed.clear()
@@ -147,6 +151,33 @@ def measure(target, frames, release):
             coords(first), coords(last), int((release - frames[0][0]) * 1000000)]
 
 
+def sample(line, label):
+    tag, uptime, wall, node = line.split(' ', 3)
+    require(tag == label and re.fullmatch(r'\d{1,12}(?:\.\d{1,2})?', uptime) and
+            re.fullmatch(r'\d{1,12}\.\d{9}', wall) and re.fullmatch(NODE, node), label + ' node or clock')
+    return Decimal(uptime), Decimal(wall), node
+
+
+def live_header(prefix):
+    """Only the complete, quiet BEFORE + evtest header, not a readiness substring."""
+    require(prefix.endswith(b'\n') and b'\r' not in prefix and len(prefix) <= 8192, 'live prefix')
+    stream = iter(prefix.decode('ascii').split('\n')[:-1])
+    sample(next(stream, ''), 'BEFORE')
+    read_header(stream)
+    require(next(stream, None) is None, 'input before first cue')
+
+
+def cue_intervals(data, times):
+    """Cross-check the same evtest stream against actual UI cue times before enabling text input."""
+    first, *events, last, status = data.decode('ascii').splitlines()
+    _, start, _ = sample(first, 'BEFORE')
+    _, end, _ = sample(last, 'AFTER')
+    require(status == 'END 124' and len(times) == len(TARGETS) + 1 and
+            start <= times[0] and times[-1] < end, 'cue envelope')
+    for target, (frames, release) in zip(TARGETS, gestures(iter(events), start, end, times), strict=True):
+        measure(target, frames, release)
+
+
 def receipt(args):
     root = args.root
     require((root / 'touch.rc').read_bytes() == b'0\n', 'touch SSH status')
@@ -164,12 +195,6 @@ def receipt(args):
             head.decode('ascii') == f'D02T1 {args.remote} {args.uts} {args.boot_id} {args.connector}', 'window')
     require(data.endswith(b'\nEND 124\n') and b'\r' not in data and b'\0' not in data, 'capture end')
     before, *events, after, _ = data.decode('ascii').split('\n')[:-1]
-
-    def sample(line, label):
-        tag, uptime, wall, node = line.split(' ', 3)
-        require(tag == label and re.fullmatch(r'\d{1,12}(?:\.\d{1,2})?', uptime) and
-                re.fullmatch(r'\d{1,12}\.\d{9}', wall) and re.fullmatch(NODE, node), label + ' node or clock')
-        return Decimal(uptime), Decimal(wall), node
 
     t0, start, node = sample(before, 'BEFORE')
     t1, end, other = sample(after, 'AFTER')

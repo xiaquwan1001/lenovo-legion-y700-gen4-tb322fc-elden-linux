@@ -1,0 +1,39 @@
+--- a/H09/mock.py.txt
++++ b/H09/mock.py.txt
+@@ -426,2 +426,3 @@
+ if SUITE!='full': CASES=[]
++if SUITE=='seat': D02 = [runpy.run_path('/in/aux/test-daily-d02-seat.py')['scenario']()]
+ CASES += [('D02-'+k,'D02',rc,ram,boot) for k,rc,ram,boot in D02]
+@@ -457,1 +458,1 @@
+-    cmd = sp.run(argv,capture_output=True,text=True,timeout=55,env=env)
++    cmd = sp.run(argv,capture_output=True,text=True,timeout=200,env=env)
+@@ -521,1 +522,1 @@
+-            if key.startswith('resume-'): order = healthy+['run']
++            if key.startswith('resume-') or key in ('seat-lost','seat-orphan'): order = healthy+['run']
+@@ -566,1 +567,1 @@
+-    print('sandbox: fresh proc, private work/home/board/dev, no bus or hardware clients, unshared network',flush=True)
++    print('sandbox: private D-Bus and Wayland, mock device, no hardware clients, unshared network',flush=True)
+--- a/H09/run-mock.sh
++++ b/H09/run-mock.sh
+@@ -47,1 +47,20 @@
+-exec bwrap "${args[@]}" /usr/bin/python3 -IB /in/mock.py
++here=$PWD/kernel/display/scripts
++arm=${D02_ARM:-A}
++case "$arm" in A|B|C) ;; *) exit 64 ;; esac
++# shellcheck source=kernel/display/scripts/test-d02-seat-env.sh
++source "$here/test-d02-seat-env.sh"
++for exe in bwrap dbus-run-session dbus-daemon qemu-aarch64 gdbus gsettings; do
++    args+=(--ro-bind "/usr/bin/$exe" "/usr/bin/$exe")
++done
++for dir in /usr/lib/locale /usr/share /usr/libexec/glycin-loaders /usr/lib/girepository-1.0 /usr/lib/python3/dist-packages/{gi,cairo}; do
++    args+=(--ro-bind "$dir" "$dir")
++done
++args+=(--ro-bind /usr/bin/gnudate /usr/bin/date
++       --ro-bind "$here/d02-seat.py" /test/d02-seat.py
++       --setenv D02_SEAT_CASE "${D02_SEAT_CASE:-ok}")
++# No GTK or dbus mounts in the default 222-case suite. As before, no real
++# input, display, HOME, network, SSH client or hardware control tools.
++ulimit -c 0
++exec "$timer" -k 5 240 bwrap "${args[@]}" "${seat_args[@]}" \
++    bash -ec 'cd /tmp && mkdir -m 700 /tmp/d02
++              exec dbus-run-session -- python3 -IB /test/test-d02-surface.py window "$1"' -- "$arm"

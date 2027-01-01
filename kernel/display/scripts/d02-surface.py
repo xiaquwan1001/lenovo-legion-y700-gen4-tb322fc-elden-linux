@@ -77,7 +77,13 @@ class Session:
     def release(self):
         if self.cookie:
             self.call(SM, 'Uninhibit', '()', '(u)', (self.cookie,))
-            require(not self.check(False), 'not-hidden')
+            # Error exits may destroy the entry with the OSK still showing.
+            # Wait for its animation only after releasing our own cookie. This
+            # post-close check cannot supply the in-window empty-hidden event.
+            deadline = time.monotonic() + 2
+            while self.check(False):
+                require(time.monotonic() < deadline, 'not-hidden')
+                time.sleep(.05)
 
 
 class Surface:
@@ -110,7 +116,7 @@ class Surface:
         self.deadline = time.monotonic() + 7
 
     def event(self, action):
-        print('OFFLINE_ONLY', self.tag, action, flush=True)
+        print('OFFLINE_ONLY', self.tag, action, time.time_ns(), flush=True)
 
     def stop(self, error):
         self.error = self.error or error

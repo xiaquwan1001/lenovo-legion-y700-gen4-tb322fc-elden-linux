@@ -146,6 +146,9 @@ def device(case, argv, state, reply, uts, boot):
         state['light'] = receipt.split()[-2:]
     if action == 'touch':
         receipt = touch['alter'](case, receipt)
+        if case in ('seat-lost', 'seat-orphan'):
+            state['mode'] = 'unknown'
+            reply(code=255)
     if action == 'brightness':
         if case == 'touch-drift':
             (Path(os.environ['O']) / 'D02/d02-touch-capture.sh').write_text('changed')
@@ -230,7 +233,10 @@ def simulate(tmp, action, args, fake, case):
     (tmp / FILES[1]).write_text(helpers + body)
     env = dict(PATH='./bin:/usr/bin', CASE=fake, FAULT=case.removeprefix('light-'),
                PANEL=str(panel), BL_FILE=str(backlight), DEST=':1.42')
-    return sp.run(['sh', './' + FILES[1], action, *args], cwd=tmp, env=env, timeout=7,
+    seat = action == 'touch' and Path('/in/suite').read_text().strip() == 'seat'
+    if seat:
+        runpy.run_path('/in/aux/test-daily-d02-seat.py')['reader'](tmp, case, env)
+    return sp.run(['sh', './' + FILES[1], action, *args], cwd=tmp, env=env, timeout=150 if seat else 7,
                   stdin=sp.DEVNULL, stdout=sp.PIPE, text=True)
 
 

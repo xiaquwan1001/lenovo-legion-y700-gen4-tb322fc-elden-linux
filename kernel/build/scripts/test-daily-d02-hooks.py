@@ -32,7 +32,7 @@ RECOVER = [('resume-' + k, 255, 1, 0) for k in RECOVERY]
 
 
 def real(case):
-    return case == 'ok' or case.startswith(('aux-', 'resume-'))
+    return case == 'ok' or case.startswith(('aux-', 'resume-', 'seat-'))
 
 
 def write(path, text, mode=0o600):
@@ -115,8 +115,17 @@ def install(directory, case):
 
 
 def operator(case, argv, state, reply, boot):
-    op, tmp, current = argv
+    op, tmp, current, pin = argv
     assert state['mode'] == 'candidate' and tmp == state['dpms'] and boot == current
+    if op == 'keyboard':
+        w = Path(os.environ['W'])
+        assert pin == hashlib.sha256((w / 'touch.log').read_bytes()).hexdigest()
+        assert (w / 'touch.sha256').read_text() == pin + '\n' and (w / 'touch.rc').read_text() == '0\n'
+    else:
+        assert pin == '-'
+    if Path('/in/suite').read_text().strip() == 'seat':
+        import runpy
+        runpy.run_path(str(HERE / 'test-daily-d02-seat.py'))['handoff'](case, argv, state, reply)
     if op == 'surface':
         assert state['lit'] and not state.get('touched')
         state['surface'] = True
@@ -136,7 +145,7 @@ def operator(case, argv, state, reply, boot):
             reply(code=75)
         state['surface'] = False
         data = 'surface-closed idle-restored'
-    reply(f'OFFLINE_ONLY {tmp} {boot} {data}')
+    reply(f'OFFLINE_ONLY {tmp} {boot} {pin} {data}')
 
 
 def device(case, argv, state, reply, uts, boot):
@@ -216,6 +225,10 @@ def verify(key, env, calls, events, must):
     w = Path(env['W']) / 'round-1'
     actions = [a[0] for t, a in calls if t == 'hooks']
     puts = [a for _, a in calls if a[0] == 'put' and '/tmp/daily-aux.' in a[2]]
+    if key.startswith('seat-'):
+        import runpy
+        runpy.run_path(str(HERE / 'test-daily-d02-seat.py'))['verify'](key, env, calls, events, must)
+        return
     n = 1 if key == 'aux-damaged' else 2 if key in ('aux-put', 'aux-put-time', 'aux-close') or key.startswith('resume-') else 3
     must(len(puts) == n and len(set(a[2] for a in puts)) == n, 'single-packet')
     must(not any((w / phase / (op + '.pack')).exists() for phase, op in
