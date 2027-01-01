@@ -17,6 +17,8 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 CAPTURE = HERE.parent / 'reports/artifacts/dwc3-v19-h2-c1-20261229/run-pulse10'
+CONTROLS = (HERE.parent / 'reports/artifacts/dwc3-v19-h2-c1-a1-20261230/wlan-control',
+            HERE.parent / 'reports/artifacts/dwc3-v19-h2-c1-a1-stacks-20261230/control')
 series = runpy.run_path(str(HERE / 'hs-mux-h2-c1-series.py'))
 c1 = series['c1']
 lab = series['lab']
@@ -125,21 +127,54 @@ class Replay(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'screen identity'):
             series['series'](roots)
 
-    def test_synthetic_wlan_control(self):
-        root = fixture(self.tmp / 'control')
-        ram = c1['gate'](root, 'ram')
+    def test_archived_wlan_controls(self):
+        for root in CONTROLS:
+            c1['wlan_control'](root)
+        self.assertEqual(c1['gate'](CONTROLS[0], 'restored'), c1['gate'](CONTROLS[1], 'reuse'))
+        root = self.tmp / 'control'
+        shutil.copytree(CONTROLS[1], root)
         (root / 'logs').mkdir()
-        log = root / 'window.txt'
-        route = f'OOB host=fixture target=wlan0 boot={ram} NCM=cdc_ncm port=1-7\n'
-        replace(log, 'plan=pulse\n', 'plan=control\n' + route * 2)
-        replace(log, 'normal reboot SSH', f'control NCM online boot={ram} reboot_via=wlan0\nnormal reboot SSH')
+        (root / 'pulse1').mkdir()
         with self.assertRaisesRegex(ValueError, 'control rounds'):
             c1['wlan_control'](root)
-        shutil.rmtree(root / 'pulse1')
+        (root / 'pulse1').rmdir()
         c1['wlan_control'](root)
-        replace(log, 'reboot_via=wlan0', 'reboot_via=usb0')
+        replace(root / 'window.txt', 'reboot_via=wlan0', 'reboot_via=usb0')
         with self.assertRaisesRegex(ValueError, 'automatic restore witness'):
             c1['wlan_control'](root)
+
+    def test_inconsistent_control_channels(self):
+        root = self.tmp / 'control'
+        shutil.copytree(CONTROLS[1], root)
+        for name, old, new, reason in [
+                ('high1/host.txt', 'lock=1 port=1-7', 'lock=1 port=1-9', 'host identity'),
+                ('normal1/device/run.txt', 'debug_locks:                             1',
+                 'debug_locks:                             0', 'start identity or lockdep'),
+                ('high1/port.txt', 'devnum=43 ', 'devnum=99 ', 'devnum discontinuity'),
+                ('ram.txt', 'devfreq_proc=0', 'devfreq_proc=1', 'single-port RAM'),
+                ('high1/device/run.txt', 'WLAN confirmed', 'WLAN failed', 'marker mismatch'),
+                ('normal1/device/probes.txt', '/dwc3_h2_command dwc3_h2_command',
+                 '/dwc3_h2_command other_symbol', 'probe group or definition'),
+                ('window.txt', 'NCM=cdc_ncm port=1-7', 'NCM=cdc_ncm port=1-9', 'route or port'),
+                ('window.txt', 'device lock=', 'control NCM online boot=other reboot_via=wlan0\ndevice lock=',
+                 'window order'),
+                ('ram.txt', 'pstore=0', 'pstore=0\npstore=1', 'ambiguous RAM'),
+                ('high1/device/stats.txt', '/cpu1/stats:', '/cpu0/stats:', 'per-CPU'),
+                ('normal1/device/run.txt', c1['RAM'], 'other-uts', 'start identity'),
+                ('normal1/port.txt', 'devnum=43 speed=480 carrier=0', 'devnum=44 speed=480 carrier=0',
+                 'unexpected enumeration'),
+                ('high1/wifi.txt', 'not attached', 'not attached\nwrong-boot', 'single WLAN'),
+                ('observe/host.txt', '267d06c957e01de1', '267d06c957e01de2', 'probe script'),
+                ('normal1/host.txt', 'rollback disarmed', 'rollback still armed', 'host/target'),
+                ('window.txt', 'mode=observe', 'mode=high', 'window order')]:
+            with self.subTest(path=name, edit=new):
+                path = root / name
+                original = path.read_text()
+                self.assertIn(old, original)
+                path.write_text(original.replace(old, new, 1))
+                with self.assertRaisesRegex(ValueError, reason):
+                    c1['wlan_control'](root)
+                path.write_text(original)
 
     def test_synthetic_timeout_short(self):
         root = fixture(self.tmp / 't')

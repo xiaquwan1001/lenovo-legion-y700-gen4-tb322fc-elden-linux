@@ -11,6 +11,8 @@
 
 上述新增 QEMU 和主机回归只能补强夹具/启动链证据，不能把 A4.1 变成 A4.C 放行，也不能替代同机同容量 GPT 双表及专用 pstoredump 备份、健康编排、人工救援演练或逐轮授权。**不得自动进 A4.C、A4.F 或 timeout1。**
 
+[A4.7 健康对照回放](../../reliability-next/usb-recovery/reports/h2-c1-ufs-healthy-20270101.md)另按 ufs2 钉点联验探针、双链路、关机观察与块见证导出。只演练合成配对，不改变本页 ufs1 抽核和否决结论。
+
 ## 跳过，不是延后补调
 
 [补丁](../patches/h2-ufs-late/0001-h2-ufs-late-variant.patch)中条件包住了 `pm_runtime_get_noresume`、`pm_runtime_barrier`、`shutdown_pre` 和总线/驱动 `shutdown` 整段。置位后按 **driver 名 ufs_device_wlun 或 bus 名 virtio** 跳过，不只匹配目标分区，virtio 也不限于块设备。没有排队、保存待调设备或在 commit 后补调。`kernel_restart()` 在 `kmsg_dump` 后调一次 hook，直接走 `machine_restart`。不能说整个 UFS 栈都活着、没有并行 PM、或 poweroff 也会调用 commit。

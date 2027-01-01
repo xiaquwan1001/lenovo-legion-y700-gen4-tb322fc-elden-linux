@@ -98,17 +98,24 @@ def audit(bundle):
     files = manifest(bundle)
     for name, digest in PINS.items():
         need(sha((ROOT / name).read_bytes()) == digest, 'source drift')
+    ids = historical_ids(files['h2_blk_late.ko'])
+    print(f'TEXT ONLY: UFS manifest 7; module list 1516; sources {len(PINS)}; '
+          'guest ARM/GO 3, strict LINE 2, ARM unchanged 1; device controls 0')
+    return ids
+
+
+def historical_ids(witness):
     inputs = PAIR / 'inputs.json'
     need(sha(inputs.read_bytes()) == '38af0bf9f7317185c1617741c91234ed0498dd4492da068a88adb578cea66ea1',
          'guest inputs')
     pins = load(inputs)['sha256']
-    need(pins['Image'] == IMAGE and pins['h2_blk_late.ko'] == files['h2_blk_late.ko'] and
+    need(pins['Image'] == IMAGE and pins['h2_blk_late.ko'] == witness and
          pins['shutdown-sample.c'] == PINS['forensic/scripts/shutdown-sample.c'], 'guest identity')
     ids = set()
     for case in ('ignore-serial', 'disconnected', 'nosplash'):
         row = load(PAIR / (case + '.json'))
         need(row['guest'] == pins['guest.cpio.gz'], 'guest root')
-        ids.update(guest(row, case, files['h2_blk_late.ko']))
+        ids.update(guest(row, case, witness))
     need(len(ids) == 6, 'duplicate guest identity')
     # Never let a real but historical A2 LINE be presented as a new C0.
     request = (A3['CONTROL'] / 'reboot-request.txt').read_text()
@@ -119,8 +126,6 @@ def audit(bundle):
               A3['A2'] / 'nosplash1']:
         ids.add(A3['one'](r'^boot_id=(\S+)$', (d / 'ram.txt').read_text(), 'legacy boot'))
     need(len(ids) == 13, 'historical identity reuse')
-    print(f'TEXT ONLY: UFS manifest 7; module list 1516; sources {len(PINS)}; '
-          'guest ARM/GO 3, strict LINE 2, ARM unchanged 1; device controls 0')
     return ids
 
 
@@ -129,19 +134,21 @@ def digest(value):
     return value
 
 
-def observer(d, ram, prod, sampler, drain):
+def observer(d, ram, prod, sampler, drain, *, uts=UTS):
     """Check real text exports, not a boolean claiming the sampler ran."""
     for kind, name, header, prefix, ready in (
-        ('sample', 'samples', 'MONOTONIC_us', f'uts={UTS} sampler={sampler}', 'sampler'),
+        ('sample', 'samples', 'MONOTONIC_us', f'uts={uts} sampler={sampler}', 'sampler'),
         ('trace', 'trace', 'mono', f'collector={drain} functions=', 'trace'),
     ):
         arm = (d / (kind + '-arm.txt')).read_text().splitlines()
         header_line = f'boot={ram} {prefix}'
         identity = (arm[0] == header_line if kind == 'sample' else
                     arm[0].startswith(header_line) and len(arm[0]) > len(header_line))
+        required = ('Before=', 'Conflicts=', 'DefaultDependencies=no', 'StandardOutput=null',
+                    'StandardError=null', 'ActiveState=active')
         need(identity and arm[-1] == f'PASS {ready} armed' and
-             {'Before=', 'Conflicts=', 'DefaultDependencies=no', 'StandardOutput=null',
-              'StandardError=null', 'ActiveState=active'} <= set(arm), 'observer unit')
+             all([s for s in arm if s.startswith(k.split('=')[0] + '=')] == [k] for k in required),
+             'observer unit')
         raw = (d / (name + '.txt')).read_bytes()
         need(raw.startswith(f'boot={ram} clock={header} format=1\n'.encode()), 'observer boot')
         need((d / (kind + '-readback.txt')).read_text().splitlines() == [
@@ -169,12 +176,15 @@ def observer(d, ram, prod, sampler, drain):
 
 
 def control(d, label, expected_boot):
-    """Prospective text receipt contract; does NOT verify any private backup bytes."""
-    row = load(d / 'control.json')
+    return review(d, load(d / 'control.json'), label, expected_boot, UTS, MANIFEST, IMAGE)
+
+
+def review(d, row, label, expected_boot, uts, manifest_sha, image):
+    """Offline receipts only. Pins come from the caller, never from control.json."""
     pre, ram, prod, token = ids = tuple(row[k] for k in ('pre', 'ram', 'prod', 'challenge'))
     need(len(set(ids)) == 4 and all(str(uuid.UUID(s)) == s and uuid.UUID(s).int for s in ids), 'round IDs')
-    need(label in ('C0', 'C1') and row['label'] == label and row['uts'] == UTS and row['manifest'] == MANIFEST and
-         row['image'] == IMAGE and digest(row['boot']) == expected_boot and
+    need(label in ('C0', 'C1') and row['label'] == label and row['uts'] == uts and row['manifest'] == manifest_sha and
+         row['image'] == image and digest(row['boot']) == expected_boot and
          row['boot'] not in A3['IMAGES'].values(), 'wrong image or manifest')
     prefix = CMD + (' ' + IGNORE if label == 'C1' else '')
     cmd = (d / 'ram-cmdline.txt').read_text()
@@ -211,19 +221,24 @@ def control(d, label, expected_boot):
          re.match(r'^NCM SSH boot=' + prod + r' after \d+ s\n', after) and
          int(A3['one']('^NCM SSH boot=' + prod + r' after (\d+) s$', after, 'new production')) <= 190,
          'automatic recovery deadline')
-    last = observer(d, ram, prod, digest(row['sampler']), digest(row['drain']))
+    last = observer(d, ram, prod, digest(row['sampler']), digest(row['drain']), uts=uts)
     frame = decode(bytes.fromhex(row['line']), LINE, ram, token, arm_end=end)
     # printk and journal clocks are not interchangeable. Retain both boundaries.
     invariant = (tail, row['host_port'], row['sampler'], row['drain'],
-                 *(backup[k] for k in ('device', 'geometry', 'primary', 'secondary', 'full')))
+                 *(backup[k] for k in ('device', 'geometry', 'primary', 'secondary', 'full', 'sector')))
     return ids, invariant, last, frame.end
 
 
 def pair(root, excluded):
     a, b = [control(root / k, k, pin) for k, pin in [('C0', BOOT), ('C1', IGNORE_BOOT)]]
+    need(IGNORE_BOOT != BOOT, 'no delta')
+    compare(a, b, excluded)
+
+
+def compare(a, b, excluded):
     ids = set(a[0] + b[0])
     need(a[0][2] == b[0][0] and len(ids) == 7 and ids.isdisjoint(excluded), 'boot chain / reuse')
-    need(a[1] == b[1] and IGNORE_BOOT != BOOT, 'different immutable inputs or no delta')
+    need(a[1] == b[1], 'different immutable inputs')
 
 
 def main():
