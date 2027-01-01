@@ -1,0 +1,25 @@
+<4>[    3.006409][   T92] ufshcd_pci: loading out-of-tree module taints kernel.
+<6>[    3.029591][   T92] ufshcd 0000:00:01.0: enabling device (0000 -> 0002)
+<6>[    3.050032][   T92] scsi host0: ufshcd
+<3>[    3.062502][   T92] ufshcd 0000:00:01.0: Undefined ref clk gating wait time, use default 255us
+<3>[    3.063144][   T92] ufshcd 0000:00:01.0: dme-get: attr-id 0x1581 failed 0 retries
+<3>[    3.063316][   T92] ufshcd 0000:00:01.0: dme-get: attr-id 0x1561 failed 0 retries
+<3>[    3.063340][   T92] ufshcd 0000:00:01.0: ufshcd_get_max_pwr_mode: invalid connected lanes value. rx=0, tx=0
+<3>[    3.063354][   T92] ufshcd 0000:00:01.0: ufshcd_device_params_init: Failed getting max supported power mode
+<3>[    3.064335][   T92] ufshcd 0000:00:01.0: ufshcd_query_attr_qword: opcode 0x04 for idn 48 failed, index 0, selector 0, err = 1
+<3>[    3.064395][   T92] ufshcd 0000:00:01.0: ufshcd_set_timestamp_attr: failed to set timestamp 1
+<5>[    3.077048][   T65] scsi 0:0:0:49488: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    3.087707][   T65] scsi 0:0:0:49476: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    3.094445][   T65] scsi 0:0:0:49456: Well-known LUN    QEMU     QEMU UFS              PQ: 0 ANSI: 6
+<5>[    3.104597][   T65] scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+<5>[    3.114194][   T43] sd 0:0:0:0: [sda] 32768 4096-byte logical blocks: (134 MB/128 MiB)
+<5>[    3.114872][   T43] sd 0:0:0:0: [sda] Write Protect is off
+<7>[    3.114923][   T43] sd 0:0:0:0: [sda] Mode Sense: 00 5e 00 10
+<5>[    3.115463][   T43] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<6>[    3.186836][   T43]  sda: sda15
+<5>[    3.189367][   T43] sd 0:0:0:0: [sda] Attached SCSI disk
+H2-RECOVER edf457de-ee96-4e40-9236-f16ad8e99228 d129a9e2-f4b6-4da1-8837-630f997517bb 23a8d58ce24521b2782f35786259aee8cb1d8fe5997e469479bd07d6a39bf482 990d34d166b2969902b595103c964afda519557d5c9a12b33930ef15af74a602
+H2-HASH 89f0fb42d8c9f617c39f6c42a0164b75d38141bc25a95e623a3b3aefc3532c40
+H2-STOP 1
+<5>[    6.524203][    T1] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+<0>[    6.556874][    T1] reboot: Power down

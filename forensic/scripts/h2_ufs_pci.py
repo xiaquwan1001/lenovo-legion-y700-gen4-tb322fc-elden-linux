@@ -22,29 +22,32 @@ pci=/sys/bus/pci/devices/0000:00:01.0
 test "$(cat "$pci/vendor")" = 0x1b36
 test "$(cat "$pci/device")" = 0x0013
 insmod /ufshcd-pci.ko
-for n in 1 2 3 4 5; do [ -b /dev/sda ] && break; sleep 1; done
+for _ in 1 2 3 4 5; do [ -b /dev/sda ] && break; sleep 1; done
 test -b /dev/sda
 test -d "$pci/host0/target0:0:0/0:0:0:0/block/sda"
 test "$(cat /sys/block/sda/queue/logical_block_size)" = 4096
 test -L /sys/bus/scsi/drivers/ufs_device_wlun/0:0:0:49488
-test "$(cat /sys/class/scsi_host/host0/proc_name)" = ufshcd
-blk=/dev/sda'''
+test "$(cat /sys/class/scsi_host/host0/proc_name)" = ufshcd'''
 # Enable after the ARM write so only a late put_frame() can produce line_result.
 # These symbol names (including the compiler clone) are specific to the pinned builds.
 PROBES = r'''mkdir /trace
 mount -t tracefs tracefs /trace
 cd /trace
-echo 'p:h2/sd_begin sd_shutdown' >> kprobe_events
-echo 'r:h2/line_result h2_blk_late:put_frame ret=$retval:s32' >> kprobe_events
-echo 'p:h2/wl_begin ufshcd_wl_shutdown' >> kprobe_events
-echo 'p:h2/pm_begin __ufshcd_wl_suspend op=%x1:u32' >> kprobe_events
-echo 'p:h2/pwr_begin ufshcd_set_dev_pwr_mode mode=%x1:u32' >> kprobe_events
-echo 'r:h2/pwr_end ufshcd_set_dev_pwr_mode ret=$retval:s32' >> kprobe_events
-echo 'p:h2/link_begin ufshcd_link_state_transition state=%x1:u32' >> kprobe_events
-echo 'r:h2/link_end ufshcd_link_state_transition ret=$retval:s32' >> kprobe_events
-echo 'r:h2/pm_end __ufshcd_wl_suspend ret=$retval:s32' >> kprobe_events
-echo 'r:h2/hba_end ufshcd_suspend.part.0 ret=$retval:s32' >> kprobe_events
-echo 'r:h2/wl_end ufshcd_wl_shutdown locks=@debug_locks:s32' >> kprobe_events
+# Each tracefs command gets a fresh fd. $retval is kprobe syntax, not a shell variable.
+# shellcheck disable=SC2016,SC2129
+{
+    echo 'p:h2/sd_begin sd_shutdown' >> kprobe_events
+    echo 'r:h2/line_result h2_blk_late:put_frame ret=$retval:s32' >> kprobe_events
+    echo 'p:h2/wl_begin ufshcd_wl_shutdown' >> kprobe_events
+    echo 'p:h2/pm_begin __ufshcd_wl_suspend op=%x1:u32' >> kprobe_events
+    echo 'p:h2/pwr_begin ufshcd_set_dev_pwr_mode mode=%x1:u32' >> kprobe_events
+    echo 'r:h2/pwr_end ufshcd_set_dev_pwr_mode ret=$retval:s32' >> kprobe_events
+    echo 'p:h2/link_begin ufshcd_link_state_transition state=%x1:u32' >> kprobe_events
+    echo 'r:h2/link_end ufshcd_link_state_transition ret=$retval:s32' >> kprobe_events
+    echo 'r:h2/pm_end __ufshcd_wl_suspend ret=$retval:s32' >> kprobe_events
+    echo 'r:h2/hba_end ufshcd_suspend.part.0 ret=$retval:s32' >> kprobe_events
+    echo 'r:h2/wl_end ufshcd_wl_shutdown locks=@debug_locks:s32' >> kprobe_events
+}
 echo 1 > events/h2/enable
 cd /
 printf 'H2-UFS %s sda 4096 0:0:0:49488\n' "$(sha256sum /ufshcd-pci.ko | cut -d' ' -f1)"'''
@@ -69,6 +72,10 @@ def check_arm(raw, pci):
     normal = raw.replace(b'\r\n', b'\n')
     if normal.count(b'H2-UFS ') != 1 or marker + b'H2-ARM ' not in normal:
         raise ValueError('UFS binding/PCI module identity')
+    return check_discovery(normal, marker)
+
+
+def check_discovery(normal, marker):
     # Preserve the model's discovery diagnostics, not just the successful bind.
     start = normal.find(b'ufshcd_pci: loading out-of-tree module')
     if start < 0 or start >= normal.index(marker):
@@ -91,33 +98,48 @@ def check_arm(raw, pci):
     return normal[normal.rfind(b'\n', 0, start) + 1:]
 
 
-def check_scsi(arm, after, version, case):
+def commands(trace):
     # QEMU 10.2.1 logs these two unmodelled registers at controller discovery.
     # Do not tolerate new model errors or silently filter failed commands.
     errors = [b'ufs_err_invalid_register_offset Register offset 0x4c is invalid',
               b'ufs_err_unsupport_register_offset Register offset 0x80 is not yet supported']
-    rows = arm.splitlines()
+    rows = trace.splitlines()
     if rows[:2] != errors:
         raise ValueError('unexpected QEMU UFS discovery')
 
-    def commands(lines):
-        result = []
-        for line in lines:
-            m = re.fullmatch(rb'ufs_exec_scsi_cmd slot \d+, lun (0x[\da-f]+), opcode (0x[\da-f]+)', line)
-            if not m:
-                raise ValueError('unexpected QEMU UFS trace: ' + repr(line))
-            result.append(tuple(int(v, 16) for v in m.groups()))
-        return result
+    return parse_ops(rows[2:])
 
-    write, sync, read = (0, 0x2a), (0, 0x35), (0, 0x28)
-    before = commands(rows[2:])
+
+def parse_ops(lines):
+    result = []
+    for line in lines:
+        m = re.fullmatch(rb'ufs_exec_scsi_cmd slot \d+, lun (0x[\da-f]+), opcode (0x[\da-f]+)', line)
+        if not m:
+            raise ValueError('unexpected QEMU UFS trace: ' + repr(line))
+        result.append(tuple(int(v, 16) for v in m.groups()))
+    return result
+
+
+def check_probe_ops(ops):
     discovery = {(0, op) for op in (0, 0x12, 0x28, 0x5a, 0x9e, 0xa0)}
     discovery.update((lun, 0x12) for lun in (0xb0, 0xc4, 0xd0))
-    if before[-2:] != [write, sync] or not {(0xd0, 0x12), read} <= set(before[:-2]) <= discovery:
+    if not {(0xd0, 0x12), (0, 0x28)} <= set(ops) <= discovery:
+        raise ValueError('unexpected UFS discovery I/O')
+
+
+def arm_commands(arm):
+    before = commands(arm)
+    if before[-2:] != [(0, 0x2a), (0, 0x35)]:
         raise ValueError('UFS ARM write/sync')
+    check_probe_ops(before[:-2])
+
+
+def check_scsi(arm, after, version, case):
+    arm_commands(arm)
+    write, sync, read = (0, 0x2a), (0, 0x35), (0, 0x28)
     # sd_shutdown() syncs the disk. A LINE needs another write + sync before
     # START STOP UNIT on the device WLUN. A page-cache miss may add READ(10).
-    actual = commands(after.splitlines())
+    actual = parse_ops(after.splitlines())
     expected = [sync]
     if case == 'restart':
         if actual[1:2] == [read]:
@@ -131,10 +153,15 @@ def check_scsi(arm, after, version, case):
 
 def check_shutdown(meta, raw, final, scsi):
     """Check exact PL011 order, including negative controls, and independent QEMU I/O."""
-    version, case = variant(meta), meta['case']
-    if version != meta['variant'] or hashlib.sha256(final + TAIL).hexdigest() != meta['disk_sha256']:
+    if variant(meta) != meta['variant'] or hashlib.sha256(final + TAIL).hexdigest() != meta['disk_sha256']:
         raise ValueError('UFS variant or disk identity')
     decode(bytes.fromhex(meta['arm_hex']), ARM, meta['boot'], meta['challenge'], arm_end=meta['arm_end'])
+    check_trace(meta, raw, scsi)
+
+
+def check_trace(meta, raw, scsi):
+    """Verify the PCI/PL011 and controller channels independently of the disk layout."""
+    version, case = variant(meta), meta['case']
     tail = check_arm(raw, meta['pci'])
     before, go, after = tail[tail.index(b'H2-UFS '):].partition(b'H2-GO ' + meta['boot'].encode() + b'\n')
     if not go or not before.endswith(b'\nok\n') or len(before.splitlines()) != 3 or not after.endswith(b'\n'):

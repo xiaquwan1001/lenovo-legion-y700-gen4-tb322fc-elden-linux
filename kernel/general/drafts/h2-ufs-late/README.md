@@ -9,6 +9,7 @@ the fenced-reboot root cause.
 - Module: [h2_blk_late.c](h2_blk_late.c), [Kbuild](Kbuild)
 - QEMU runner and negative-control PID 1: [h2-ufs-late-qemu.py](../../../../forensic/scripts/h2-ufs-late-qemu.py), [h2-ufs-late-pid1.c](../../../../forensic/scripts/h2-ufs-late-pid1.c)
 - [UFS-PCI comparison (A4.5)](../../../reliability-next/usb-recovery/reports/h2-c1-ufs-pci-20270101.md): `--ufs-pci` replaces virtio with a QEMU UFS LU and checks WLUN shutdown returns against controller commands. [Offline replay](../../../../forensic/scripts/test-h2-ufs-pci.py).
+- [Two-guest UFS recovery (A4.6)](../../../reliability-next/usb-recovery/reports/h2-c1-ufs-recovery-20270101.md): [QEMU-only rehearsal](../../../../forensic/scripts/h2_ufs_recovery.py) on a generated 120 MiB partition. [Replay](../../../../forensic/scripts/test-h2-ufs-recovery.py) checks both restoration and refusal to overwrite changed neighbours.
 - Device normal-reboot control runner: [hs-mux-h2-ufs-late.sh](../../../usb/scripts/hs-mux-h2-ufs-late.sh)
 - Frame verifier: [h2-ufs-late-verify.py](../../../usb/scripts/h2-ufs-late-verify.py)
 - Report: [dwc3-v19-h2-c1-a2-routes-20261231.md](../../../usb/reports/dwc3-v19-h2-c1-a2-routes-20261231.md)

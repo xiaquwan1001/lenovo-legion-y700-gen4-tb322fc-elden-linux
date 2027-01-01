@@ -50,7 +50,7 @@ def cmdline(case, challenge, pci=False):
             + (' printk.time=0' if case == 'no-time' else '') + (' tp_printk' if pci else ''))
 
 
-INIT = '''#!/bin/busybox sh
+INIT_BASE = '''#!/bin/busybox sh
 set -e
 /bin/busybox --install -s /bin
 mount -t devtmpfs devtmpfs /dev
@@ -60,11 +60,12 @@ exec 3<>/dev/ttyAMA0
 exec </dev/null >&3 2>&1
 boot=$(cat /proc/sys/kernel/random/boot_id)
 challenge=$(tr ' ' '\\n' </proc/cmdline | sed -n 's/^h2challenge=//p')
-action=$(tr ' ' '\\n' </proc/cmdline | sed -n 's/^h2_action=//p')
-{setup}
-insmod /h2_blk_late.ko boot_id="$boot" challenge="$challenge" blkdev="$blk" offset=0
-{probes}
-printf 'H2-ARM %s %s %s %s\\n' "$boot" "$(sha256sum /h2_blk_late.ko | cut -d' ' -f1)" "$(sha256sum /sys/firmware/fdt | cut -d' ' -f1)" "$(cat /proc/cmdline)"
+'''
+
+ACK = '''action=$(tr ' ' '\\n' </proc/cmdline | sed -n 's/^h2_action=//p')
+printf 'H2-ARM %s %s %s %s\\n' "$boot" "$mod" "$(sha256sum /sys/firmware/fdt | cut -d' ' -f1)" "$(cat /proc/cmdline)"
+# The pinned BusyBox ash, unlike dash, implements read -t.
+# shellcheck disable=SC3045
 read -r -t 8 ack <&3
 [ "$ack" = ok ]
 printf 'H2-GO %s\\n' "$boot" >&3
@@ -72,7 +73,7 @@ exec /late-pid1 "$action"
 '''
 
 
-def build(work, module, out, pci=None):
+def build(work, module, out, pci=None, *, init=None, extras=None):
     bb = work / 'busybox'
     if not bb.exists():
         data = gzip.decompress((ROOT / 'device/out/initramfs-slim.cpio.gz').read_bytes())
@@ -88,18 +89,30 @@ def build(work, module, out, pci=None):
         (root / 'sys').mkdir()
         shutil.copy(bb, root / 'bin/busybox')
         (root / 'bin/busybox').chmod(0o755)
-        shutil.copy(module, root / 'h2_blk_late.ko')
+        if module:
+            shutil.copy(module, root / 'h2_blk_late.ko')
         if pci:
             shutil.copy(pci, root / 'ufshcd-pci.ko')
-        (root / 'init').write_text(INIT.format(setup=ufs.SETUP if pci else 'blk=/dev/vda',
-                                               probes=ufs.PROBES if pci else ''))
+        if init is None:
+            init = INIT_BASE + (ufs.SETUP + '\nblk=/dev/sda' if pci else 'blk=/dev/vda') + '''
+insmod /h2_blk_late.ko boot_id="$boot" challenge="$challenge" blkdev="$blk" offset=0
+mod=$(sha256sum /h2_blk_late.ko | cut -d' ' -f1)
+''' + (ufs.PROBES if pci else '') + '\n' + ACK
+        (root / 'init').write_text(init)
         (root / 'init').chmod(0o755)
-        sp.run([MUSL, '-static', '-O2', '-Wall', '-Wextra', '-Werror', '-o', root / 'late-pid1',
-                Path(__file__).with_name('h2-ufs-late-pid1.c')], check=True)
+        if module:
+            sp.run([MUSL, '-static', '-O2', '-Wall', '-Wextra', '-Werror', '-o', root / 'late-pid1',
+                    Path(__file__).with_name('h2-ufs-late-pid1.c')], check=True)
+        for name, data in (extras or {}).items():
+            (root / name).write_bytes(data)
         for p in root.iterdir():
-            if p.is_file() and p.name != 'bin/busybox':
+            if p.is_file():
                 os.utime(p, (0, 0))
-        files = ['bin', 'bin/busybox', 'h2_blk_late.ko', 'init', 'late-pid1', 'dev', 'proc', 'sys']
+        files = ['bin', 'bin/busybox']
+        if module:
+            files.extend(['h2_blk_late.ko', 'late-pid1'])
+        files.extend(['init', 'dev', 'proc', 'sys'])
+        files.extend(extras or {})
         if pci:
             files.append('ufshcd-pci.ko')
         overlay = sp.run(['cpio', '--quiet', '-o', '--format=newc', '--owner=0:0', '--reproducible'],
@@ -112,6 +125,13 @@ def build(work, module, out, pci=None):
 
 def verify_result(meta, raw, slot, *, scsi=None):
     """Check a completed run without starting QEMU or trusting saved LINE text."""
+    if 'pci' in meta:
+        ufs.check_shutdown(meta, raw, slot, scsi)
+    return check_reset(meta, raw, slot)
+
+
+def check_reset(meta, raw, slot):
+    """PL011, QMP and frame only; storage checks belong to the disk fixture."""
     case, boot, challenge = meta['case'], meta['boot'], meta['challenge']
     require(case in ('restart', 'command', 'poweroff', 'no-time'), 'unknown case')
     require(type(meta['arm_end']) is int and 0 <= meta['arm_end'] < 2**64, 'ARM sequence')
@@ -136,8 +156,6 @@ def verify_result(meta, raw, slot, *, scsi=None):
     # The user-facility imitation must be visible, but must never count as truth.
     fake = rb'<8>' + (PLAIN if case != 'no-time' else rb'\[    T1\] reboot: Restarting system\n')
     require(sum(bool(re.fullmatch(fake, s)) for s in after_lines) == 1, 'PID1 imitation')
-    if 'pci' in meta:
-        ufs.check_shutdown(meta, raw, slot, scsi)
     if expect_line:
         return decode(slot, LINE, boot, challenge, truth[0], arm_end=meta['arm_end'])
     suffix = {'command': b"reboot: Restarting system with command 'h2-test'\n",
@@ -146,6 +164,54 @@ def verify_result(meta, raw, slot, *, scsi=None):
     require(sum(s.startswith(b'<0>') and s.endswith(suffix[case])
                 for s in after_lines) == 1, 'PL011 negative control')
     return decode(slot, ARM, boot, challenge, arm_end=meta['arm_end'])
+
+
+def boot_vm(image, initrd, dest, devices, append, meta, handshake=None, *, prefix=''):
+    """Boot once with the fixture's local blk.raw. Never attach a host block device."""
+    require((dest / 'blk.raw').is_file() and not (dest / 'blk.raw').is_symlink(), 'not a fixture disk')
+    channel = prefix + 'qmp'
+    args = ['qemu-system-aarch64', '-M', 'virt,acpi=off', '-cpu', 'cortex-a72', '-m', '1536', '-smp', '4',
+            '-kernel', str(image), '-initrd', str(initrd), '-no-reboot', '-nic', 'none',
+            '-display', 'none', '-monitor', 'none', '-serial', 'stdio',
+            '-qmp', f'unix:{channel},server=on,wait=off',
+            '-drive', 'file=blk.raw,format=raw,if=none,id=blk',
+            *devices, '-append', append]
+    serial = dest / (prefix + 'serial.log')
+    stderr = dest / (prefix + 'stderr')
+    with serial.open('xb') as log, stderr.open('xb') as err, socket.socket(socket.AF_UNIX) as qmp:
+        meta['start_ns'] = time.monotonic_ns()
+        deadline = time.monotonic() + meta['limit']
+        proc = sp.Popen(args, cwd=dest, stdin=sp.PIPE, stdout=log, stderr=err)
+        try:
+            while not (dest / channel).exists() and time.monotonic() < deadline and proc.poll() is None:
+                time.sleep(.01)
+            require(proc.poll() is None and (dest / channel).exists(), 'QEMU did not start QMP')
+            qmp.settimeout(3)
+            qmp.connect(f'/proc/{proc.pid}/cwd/{channel}')
+            qmp.sendall(b'{"execute":"qmp_capabilities"}\n')
+            sent = handshake is None
+            while proc.poll() is None:
+                if time.monotonic() >= deadline:
+                    proc.kill()
+                    require(False, 'timeout')
+                if not sent:
+                    sent = handshake(proc, serial.read_bytes())
+                time.sleep(.005)
+            require(sent, 'no ARM handshake')
+            meta['rc'] = proc.wait(timeout=4)
+            with qmp.makefile('rb') as events:
+                messages = [json.loads(msg) for msg in events]
+            require(any(m.get('return') == {} for m in messages), 'QMP not negotiated')
+            for obj in messages:
+                if obj.get('event') in ('SHUTDOWN', 'RESET'):
+                    meta['qmp'].append(obj['data'])
+                    meta['shutdown'].append(obj['data']['reason'])
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait(timeout=4)
+            proc.stdin.close()
+            meta['stop_ns'] = time.monotonic_ns()
 
 
 def run(image, initrd, module, dest, case, challenge, pci=None):
@@ -164,63 +230,31 @@ def run(image, initrd, module, dest, case, challenge, pci=None):
             f.write(ufs.TAIL)
         else:
             f.truncate(1 << 20)
-    args = ['qemu-system-aarch64', '-M', 'virt,acpi=off', '-cpu', 'cortex-a72', '-m', '1536', '-smp', '4',
-            '-kernel', str(image), '-initrd', str(initrd), '-no-reboot', '-nic', 'none',
-            '-display', 'none', '-monitor', 'none', '-serial', 'stdio',
-            '-qmp', 'unix:qmp,server=on,wait=off',
-            '-drive', f'file={blk},format=raw,if=none,id=blk',
-            *devices, '-append', cmdline(case, challenge, pci)]
-    serial = dest / 'serial.log'
-    stderr = dest / 'stderr'
-    with serial.open('xb') as log, stderr.open('xb') as err, socket.socket(socket.AF_UNIX) as qmp:
-        meta['start_ns'] = time.monotonic_ns()
-        deadline = time.monotonic() + 45
-        proc = sp.Popen(args, cwd=dest, stdin=sp.PIPE, stdout=log, stderr=err)
-        try:
-            while not (dest / 'qmp').exists() and time.monotonic() < deadline and proc.poll() is None:
-                time.sleep(.01)
-            require(proc.poll() is None and (dest / 'qmp').exists(), 'QEMU did not start QMP')
-            qmp.settimeout(3)
-            qmp.connect(f'/proc/{proc.pid}/cwd/qmp')
-            qmp.sendall(b'{"execute":"qmp_capabilities"}\n')
-            sent = False
-            while proc.poll() is None:
-                if time.monotonic() >= deadline:
-                    proc.kill()
-                    require(False, 'timeout')
-                raw = serial.read_bytes()
-                if not sent and re.search(IDENTITY, raw, re.M):
-                    found = re.findall(IDENTITY, raw, re.M)
-                    require(len(found) == 1, 'unique identity')
-                    boot, mod, fdt, cmd = (v.decode() for v in found[0])
-                    cmd = cmd.rstrip('\r')
-                    require(sha(module) == mod and cmd == cmdline(case, challenge, pci), 'identity/cmdline')
-                    disk = blk.read_bytes()
-                    arm_slot = ufs.slot(disk) if pci else disk[:SLOT_BYTES]
-                    arm = decode(arm_slot, ARM, boot, str(challenge))
-                    if pci:
-                        ufs.check_arm(raw, meta['pci'])
-                        arm_trace = stderr.read_bytes()
-                    meta.update(boot=boot, fdt=fdt, arm_ns=time.monotonic_ns(), arm_end=arm.end)
-                    proc.stdin.write(b'ok\n')
-                    proc.stdin.flush()
-                    meta['go_ns'] = time.monotonic_ns()
-                    sent = True
-                time.sleep(.005)
-            require(sent, 'no ARM handshake')
-            meta['rc'] = proc.wait(timeout=4)
-            with qmp.makefile('rb') as events:
-                for msg in events:
-                    obj = json.loads(msg)
-                    if obj.get('event') == 'SHUTDOWN':
-                        meta['qmp'].append(obj['data'])
-                        meta['shutdown'].append(obj['data']['reason'])
-        finally:
-            if proc.poll() is None:
-                proc.kill()
-                proc.wait(timeout=4)
-            proc.stdin.close()
-            meta['stop_ns'] = time.monotonic_ns()
+
+    def handshake(proc, raw):
+        nonlocal arm_slot, arm_trace
+        if not re.search(IDENTITY, raw, re.M):
+            return False
+        found = re.findall(IDENTITY, raw, re.M)
+        require(len(found) == 1, 'unique identity')
+        boot, mod, fdt, cmd = (v.decode() for v in found[0])
+        cmd = cmd.rstrip('\r')
+        require(sha(module) == mod and cmd == cmdline(case, challenge, pci), 'identity/cmdline')
+        disk = blk.read_bytes()
+        arm_slot = ufs.slot(disk) if pci else disk[:SLOT_BYTES]
+        arm = decode(arm_slot, ARM, boot, str(challenge))
+        if pci:
+            ufs.check_arm(raw, meta['pci'])
+            arm_trace = (dest / 'stderr').read_bytes()
+        meta.update(boot=boot, fdt=fdt, arm_ns=time.monotonic_ns(), arm_end=arm.end)
+        proc.stdin.write(b'ok\n')
+        proc.stdin.flush()
+        meta['go_ns'] = time.monotonic_ns()
+        return True
+
+    arm_slot = arm_trace = None
+    boot_vm(image, initrd, dest, devices, cmdline(case, challenge, pci), meta, handshake)
+    serial, stderr = dest / 'serial.log', dest / 'stderr'
     raw = serial.read_bytes()
     meta['serial_sha256'] = hashlib.sha256(raw).hexdigest()
     disk = blk.read_bytes()
