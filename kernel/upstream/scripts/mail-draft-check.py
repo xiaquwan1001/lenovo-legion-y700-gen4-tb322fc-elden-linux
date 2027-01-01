@@ -307,7 +307,7 @@ def selftest():
     return 0 if fails == 0 else 1
 
 
-def check_reply_conf(path, name, emit=False):
+def check_reply_conf(path, name, emit=False, blacklist=None):
     """Validate the reply envelope; never evaluate SEND.conf as a shell script."""
     path = Path(path)
     conf = {}
@@ -337,6 +337,11 @@ def check_reply_conf(path, name, emit=False):
         if actual != addresses([conf.get(key.upper(), '')]):
             return f'{key} mismatch with SEND.conf'
         seen.update(actual)
+    if blacklist:
+        blocked = {line.split('\t', 1)[0].strip().lower()
+                   for line in Path(blacklist).read_text().splitlines()}
+        if seen & blocked:
+            return 'blacklisted recipient: ' + ', '.join(sorted(seen & blocked))
     if emit:
         print(conf.get('TO', ''))
         print(conf.get('CC', ''))
@@ -348,6 +353,7 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--reply-name", help="要求完整回信并比对同目录 SEND.conf")
+    ap.add_argument("--blacklist", help="回信预检：所有 To/Cc（含个人地址）比对黑名单 TSV")
     ap.add_argument("--print-reply-spec", action="store_true", help="供审批脚本读取回信 TO/CC")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
@@ -356,6 +362,8 @@ def main():
     if not a.files:
         ap.print_help()
         return 2
+    if a.blacklist and not a.reply_name:
+        ap.error('--blacklist 需要 --reply-name')
     if a.print_reply_spec and (not a.reply_name or len(a.files) != 1):
         ap.error('--print-reply-spec 需要 --reply-name 和唯一回信文件')
     bad = 0
@@ -363,9 +371,9 @@ def main():
         r = check(p)
         if a.reply_name:
             try:
-                error = check_reply_conf(p, a.reply_name, a.print_reply_spec)
+                error = check_reply_conf(p, a.reply_name, a.print_reply_spec, a.blacklist)
             except (OSError, UnicodeError) as exc:
-                error = f'invalid reply SEND.conf: {exc}'
+                error = f'invalid reply input: {exc}'
             if error or r["skips"] or r["kind"] != "rfc822":
                 r["fails"].append(error or "不是完整 RFC 回信")
         status = "FAIL" if r["fails"] else ("SKIP" if r["skips"] else ("WARN" if r["warns"] else "OK"))

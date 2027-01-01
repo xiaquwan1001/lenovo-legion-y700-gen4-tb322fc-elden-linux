@@ -83,8 +83,7 @@ die() { echo "❌ $*" >&2; exit 2; }
 # 判据 = scripts/send/rate.py（旧名 scripts/send-rate.py = deprecated wrapper）：① 每人域 / 每邮件列表 / 每系列族 每天 ≤1 次投递；
 # ② 节奏层（Marco 口径）：同一目标子系统列表 7 天 ≤2 次、同系列族两版间隔 ≥2 天（广播列表不计）；
 # ③ 答复（mail-*/reply-*）不占上述额度。
-# 为什么加在这里：--request / --approve 是“人能绕过”的两个口子（preflight 只是三次确认之一），
-# 若只堵 preflight，人仍可批下“同日第二版”再由 SEND.sh 直接发（SEND 只验 receipt+approval）。
+# 系列在 request / approve 查频率。普通回信在展示前和发送前查，登记用户决定不占配额。
 # 未拿 SEND.sh 或本仓缺脚本时**不假绿**：只 warn，不判红（口径与 preflight G6 一致）。
 RATE_WHY=""
 rate_gate() {
@@ -376,20 +375,51 @@ proposed_recipients() { # $1=receipt 树；其余=投出件（仓库相对路径
 }
 
 # ---------- 动作 ----------
+# 普通回信不套用补丁申请单。先核对同一份快照，再只展示一次整信。
+request_reply() (
+	local doc=$1 fp=$2 paths=$3 tmp file
+	local receipt="device/out/mail-schedule/$NAME.reply.json"
+	local scripts="$REPO/kernel/upstream/scripts"
+	umask 077
+	tmp=$(mktemp -d "$(dirname "$doc")/.reply.XXXXXX") || die "不能创建回信快照"
+	trap 'rm -rf -- "$tmp"' EXIT
+	cp -- "$SERIES_DIR/reply.txt" "$CONF" "$tmp/" || die "不能读取回信或配置"
+	file="$tmp/reply.txt"
+	[[ $(sha256sum -- "$tmp/SEND.conf" | awk '{print $1}') == "$CONF_SHA" &&
+	   $(fp_of_paths <<<"$file") == "$fp" ]] || die "回信或配置已变，重新检查"
+	"$REPO/kernel/upstream/cpg/bin/upstream-gate" verify --kernel-reply --draft "$file" \
+		--receipt "$REPO/$receipt" || die "先刷新本版普通回信的严格回执，不申请人工批准"
+	python3 "$scripts/mail-draft-check.py" --reply-name "$NAME" \
+		--blacklist "$REPO/kernel/upstream/versions/mail-rcpt-blacklist.tsv" "$file" || die "回信收件面未通过"
+	python3 "$scripts/mail-sub-check.py" --preflight "$tmp/SEND.conf" || die "回信列表未通过"
+	{
+		printf '# 原线程回信：请核对下列全文和所有收件人，确认是否按此版公开投递。\n\n'
+		sed 's/^/    /' "$file" || die "读回信失败"
+		printf '\n同版只确认一次；本次确认不是补丁签署。\n\n'
+		printf 'series: %s\nfingerprint: %s\nreceipt: %s\n' "$NAME" "$fp" "$receipt"
+	} > "$tmp/request.md" || die "写回信确认单失败"
+	mv -- "$tmp/request.md" "$doc" || die "保存回信确认单失败"
+	set_row "$NAME" pending "$fp" "-" "-" "$(now_utc)" "$(relpath "$doc")" "$(sanitize "$NOTE")" "$paths" || die "写申请记录失败"
+	printf '确认单：%s\n展示版指纹：%s\n' "$(relpath "$doc")" "$fp"
+	printf '同版已经展示并明确同意的，直接按原展示指纹和同意来源登记，不重复询问。\n'
+)
+
 do_request() {
 	# 未给 --send-sh 时自动探测 <系列目录>/SEND.sh（占位件也算：至少让“本系列有发信脚本”可见）
 	local send_sh_auto=0
 	if [ -z "$SEND_SH" ] && [ -f "$SERIES_DIR/SEND.sh" ]; then
 		SEND_SH="$SERIES_DIR/SEND.sh"; send_sh_auto=1
 	fi
-	# 门 0（新增 2026-12-05）：频率。同日给同一域/列表/系列族发过 ⇒ 连申请单都不生成。
-	rate_gate || die "频率门拒：${RATE_WHY:-当日该收件人域/列表/系列族已发过}（等窗口滑过或间隔够了；见 scripts/send/rate.py --stats 与 reports/send-pace-gate-20261210.md）"
 	local -a artifacts=()
 	while IFS= read -r f; do artifacts+=("$f"); done < <(collect_artifacts "$SEND_SH")
 	[ ${#artifacts[@]} -gt 0 ] || die "没有可投出件：$SERIES_DIR（既无 *.patch 也解析不出 send 行）"
 	local fp
 	fp=$(printf '%s\n' "${artifacts[@]}" | fp_of_paths) || die "算指纹失败（有投出件不存在）"
 
+	# 系列沿用原有申请频率门；回信已确认时只是读取状态，不受当天时窗影响。
+	if [ "$CONF_PATCH_GLOB" != reply.txt ]; then
+		rate_gate || die "频率门拒：$RATE_WHY（等窗口滑过或间隔够了）"
+	fi
 	# 同一版、同一路径重复申请不抹掉已有批准；旧申请单也不改名或改指向。
 	local paths row
 	paths=$(printf '%s\n' "${artifacts[@]}" | paste -sd, -)
@@ -403,6 +433,11 @@ do_request() {
 	local outdir="$REPO/device/out/mail-$D"
 	mkdir -p "$outdir" || die "不能创建申请单目录"
 	local doc="$outdir/APPROVAL-REQUEST-$NAME-$fp.md"
+	if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
+		rate_gate || die "频率门拒：$RATE_WHY（等窗口滑过；同版已获同意不重问）"
+		request_reply "$doc" "$fp" "$paths"
+		exit $?
+	fi
 
 	# preflight receipt（2026-12-04 修：按结论行选「同系列最新一份 PREFLIGHT_OK」，不取 mtime 最新一份 ——
 	# 阴/阳性对照常在同一分钟成对跑，mtime 最新那份可能是故意构造的 FAIL 对照，
@@ -417,10 +452,7 @@ do_request() {
 	while IFS= read -r f; do [ -n "$f" ] && rcpts+=("$f"); done \
 		< <(find "$REPO/device/reports/artifacts/send-preflight" "$REPO/device/reports/artifacts/send-gate" \
 			-maxdepth 1 -name "$NAME-*.txt" -printf '%T@ %p\n' 2>/dev/null | sort -rn | cut -d' ' -f2-)
-	if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
-		receipt_rel="device/out/mail-schedule/$NAME.reply.json"
-		receipt_verdict="非补丁；投前另验当日整信严格回执，批准不替代检查"
-	elif [ ${#rcpts[@]} -gt 0 ]; then
+	if [ ${#rcpts[@]} -gt 0 ]; then
 		local ok_receipt="" fail_receipt=""
 		for f in "${rcpts[@]}"; do # rcpts 按 mtime 新→旧 ⇒ 首个即该类最新
 			case "$(receipt_verdict_of "$f")" in
@@ -510,7 +542,7 @@ do_request() {
 			fi
 		fi
 		printf '\n## 投前回执\n\n'
-		[ "$CONF_PATCH_GLOB" = reply.txt ] || printf -- '- 选择规则: 同系列最新一份 PREFLIGHT_OK（不取 mtime 最新；阴性对照常在同分钟生成）\n'
+		printf -- '- 选择规则: 同系列最新一份 PREFLIGHT_OK（不取 mtime 最新；阴性对照常在同分钟生成）\n'
 		printf -- '- 路径: %s\n' "$receipt_rel"
 		printf -- '- sha256: %s\n' "$receipt_sha"
 		printf -- '- 结论行: %s\n' "$receipt_verdict"
@@ -524,18 +556,12 @@ do_request() {
 		printf '\n## git diff --stat 汇总\n\n'
 		printf -- '- 工作区: %s\n' "$diff_wt"
 		printf -- '- 暂存区: %s\n' "$diff_st"
-		if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
-			printf '\n## 完整回信（含全部 To/Cc 与线程头）\n\n'
-			sed 's/^/    /' "$SERIES_DIR/reply.txt" || die "读回信失败"
-			printf '\n若本人已看过同版并明确同意投递，按展示记录核对指纹并保留确认来源，不重复询问。投递同意不是 DCO 或人工审阅声明。\n'
-		else
-			printf '\n批准方式：scripts/send-gate.sh approve --series %s --by <用户名>\n' "$(relpath "$SERIES_DIR")"
-			printf '\n## 每枚 commit message 前 8 行\n'
-			for p in "${artifacts[@]}"; do
-				printf '\n### %s\n\n' "$p"
-				body_of "$REPO/$p" | sed 's/^/    /'
-			done
-		fi
+		printf '\n批准方式：scripts/send-gate.sh approve --series %s --by <用户名>\n' "$(relpath "$SERIES_DIR")"
+		printf '\n## 每枚 commit message 前 8 行\n'
+		for p in "${artifacts[@]}"; do
+			printf '\n### %s\n\n' "$p"
+			body_of "$REPO/$p" | sed 's/^/    /'
+		done
 		printf '\n内容指纹变了（改过投出件 / 换版本）⇒ 必须重新 --request，让用户再看一版。\n'
 	} > "$doc" || die "写申请单失败"
 
@@ -568,21 +594,19 @@ do_request() {
 		echo "    $j) $(subject_of "$REPO/$p2")"
 	done
 	echo
-	if [ "$CONF_PATCH_GLOB" = reply.txt ]; then
-		echo "  核对展示记录：approve --series $(relpath "$SERIES_DIR") --by <本人> --confirmed-fingerprint <展示版指纹> --note <同意来源>"
-	else
-		echo "  👉 请用户核对上面这份申请单；批准：scripts/send-gate.sh approve --series $(relpath "$SERIES_DIR") --by <用户名>"
-	fi
+	echo "  👉 请用户核对上面这份申请单；批准：scripts/send-gate.sh approve --series $(relpath "$SERIES_DIR") --by <用户名>"
 	echo "════════════════════════════════════════════════════════════════"
 	exit 0
 }
 
 do_approve() {
 	[ -n "$BY" ] || die "--approve 需要 --by <用户名>（= 谁批的）"
-	# 门 0（新增 2026-12-05）：批准也不能绕过频率门（否则可批下「同日第二版」）。
-	rate_gate || die "频率门拒：${RATE_WHY:-当日该收件人域/列表/系列族已发过}（批准也不能绕过频率/节奏门）"
+	# 回信只登记同版同意；展示后时窗变化由执行器重判，不能要求用户再批一遍。
+	if [ "$CONF_PATCH_GLOB" != reply.txt ]; then
+		rate_gate || die "频率门拒：$RATE_WHY（批准也不能绕过频率/节奏门）"
+	fi
 	local row; row=$(row_of "$NAME")
-	[ -n "$row" ] || { echo "❌ 没有该系列的申请记录：$NAME ⇒ 先 --request 并把申请单给用户看" >&2; exit 1; }
+	[ -n "$row" ] || { echo "❌ $NAME 未建单 ⇒ 先 --request；回信同版已展示且获同意只补登记" >&2; exit 1; }
 	local st fp by at rq doc note arts
 	st=$(field_of "$row" 2); fp=$(field_of "$row" 3); by=$(field_of "$row" 4)
 	at=$(field_of "$row" 5); rq=$(field_of "$row" 6); doc=$(field_of "$row" 7)
@@ -637,6 +661,7 @@ do_status() {
 			st="stale（批准后内容已变 ⇒ 拒发，重新 --request）"; rc=1
 		elif [ "$cur" = "$fp" ]; then
 			st="pending（待用户核对 ⇒ 拒发）"; rc=1
+			if [ "$CONF_PATCH_GLOB" = reply.txt ]; then st="pending（未登记批准；同版已同意只补登记）"; fi
 		else
 			st="pending（内容已变，需重新 --request）"; rc=1
 		fi

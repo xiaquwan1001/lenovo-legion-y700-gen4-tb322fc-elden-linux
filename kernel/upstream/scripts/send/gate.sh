@@ -21,7 +21,8 @@
 #           绿 = 末尾 `PREFLIGHT_OK <SERIES_NAME> <receipt> <UTC>`，红 = 只印 `PREFLIGHT_FAIL`；不发信。
 #           preflight 以 `--no-rcpt` 跑（SEND.sh 已退役成 shim，地址在 SEND.conf）；
 #           要做 SMTP 收件人探针（G4）加 `--rcpt`（联网但不是发信）。
-#   request 生成待发摘要（device/out/mail-<UTC日期>/APPROVAL-REQUEST-<名>-<指纹>.md：TO/CC/全部件/指纹/SEND.conf）并记 pending。
+#   request 生成待发摘要（device/out/mail-<UTC日期>/APPROVAL-REQUEST-<名>-<指纹>.md）并记 pending。
+#           回信先验整信严格回执，再展示全文和所有收件人；同版明确同意只登记一次。
 #   approve 只有 `--by <user>` 且当前指纹 = 台账指纹才把 pending 改 approved（内容变了就拒）。
 #   status  只读：receipt 新鲜度 + 批准状态 + 频率门三项读数。
 #   send    **硬序、无 force**：① 新鲜 receipt（<24h、无 VERDICT: FAIL）② approval approved 且指纹一致
@@ -356,7 +357,7 @@ relpath() {
 
 do_request() {
   echo "== request：$SERIES_REL（SERIES_NAME=$SERIES_NAME）"
-  echo "   指纹：$(fp_now || echo 算不出)"
+  [[ $PATCH_GLOB == reply.txt ]] || echo "   指纹：$(fp_now || echo 算不出)"
   local -a args=(--request --series "$SERIES_DIR")
   [ -n "$NOTE" ] && args+=(--note "$NOTE")
   [ -n "$OVERRIDE_REASON" ] && args+=(--override-reason "$OVERRIDE_REASON")

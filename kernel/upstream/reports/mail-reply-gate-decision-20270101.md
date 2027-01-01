@@ -1,16 +1,24 @@
 # 内核原线程回信与限频对照 · 2027-01-01 UTC
 
-**3/3 个原线程样本不再误要求补丁签署。严格检查各 19 PASS、1 WARN、0 FAIL、0 SKIP，返回 1；本轮实发 0。** 生产日限不变。最近 6 组系列有 15 对，只把每对放在同一天时，旧规则拦 15 对，候选拦 10 对。不能由此推算实际能多投 5 组。
+**普通回信每版只需 1 次明确确认。3 个样本分别走两条离线分支：普通讨论各 20 PASS，须本人报送各由 U15 拒绝。生产审批、排期、实发均新增 0。** 生产日限不变。最近 6 组系列有 15 对，只把每对放在同一天时，旧规则拦 15 对，候选拦 10 对。不能由此推算实际能多投 5 组。
+
+## 普通回信一次确认
+
+08:55 UTC 复验时，3 份整信各 19 PASS、1 WARN、0 FAIL、0 SKIP。问题不在投递意愿，而是流程另要一份逐字审阅声明。原来 [U15](../cpg/cpg/upstream_gate.py#L987) 只检查审阅人名字是否非空，严格模式把 WARN 当成失败；本批未进入生产审批、排期或 SMTP。这不是邮箱拒收或生产日限。
+
+- 机检与人的决定各管一件事。备稿方在现有通道证据中标明父信 MID 和任务性质。U15 对普通讨论只验分流，不要求 `--reviewed-by`，也不记录虚构的复核。分流不是语义识别，须按任务来源判定；须本人报送、无法判明、线程不符、涉及签署均不能走普通回信。补丁和其他平台的规则不变。
+- [确认单](../scripts/send/approval.sh#L379)在机检后只展示一份含全体收件人的整信，不再套用补丁清单。本人明确同意该版即满足唯一的人工决定，一句话可涵盖指明的多件。已同意的同版按原展示指纹和来源登记，不能从当前文件倒推。Agent 不因交接、日期变化、限频或回执过期再次要求表态。
+- 确认与时窗分离。首次展示前和执行前检查频率；展示后即使窗口已满也可记下同意，不能提前投递。旧回执不含分流信息须刷新；未登记同版批准时即使机检全绿也不能投递。投递结果不明仍须先核账。
 
 ## 原线程讨论与补丁
 
 [内核投稿规则](https://github.com/torvalds/linux/blob/8e6c3adc3a617e5bc13163945af4cbece30ee0f3/Documentation/process/submitting-patches.rst#L404)针对补丁签署。[AI 助手规范](https://github.com/torvalds/linux/blob/8e6c3adc3a617e5bc13163945af4cbece30ee0f3/Documentation/process/coding-assistants.rst#L34)禁止助手添加 Signed-off-by；[找错与修复流程](https://github.com/torvalds/linux/blob/8e6c3adc3a617e5bc13163945af4cbece30ee0f3/Documentation/process/coding-assistants.rst#L75)下的报送留给本人。投递同意只授权对应内容和收件人，不自动产生 DCO、逐字复核声明或审阅人。操作见[邮件流程](../../../upstream/etiquette/upstream-mail-ustc/SKILL.md#1-内核原线程回信)。
 
-- [U10](../cpg/cpg/upstream_gate.py#L823) 仅对无补丁、无附件且与原信 MID、引用链、主题和逐行引文相符的单段纯文本讨论判 DCO 不适用。原信可以是补丁，标题可以有 Re: [PATCH]。只有正文、格式不明、未引用的补丁或疑似代码均拒绝；显式要求 DCO 时不免。文本规则不能证明语义，误报要对照原信复核，不加绕过开关。系列按每枚补丁正文核签署存在，文件名包含 recover 或 0000 不再等同封面；实名和签署来源仍由人核对。
-- [U21](../cpg/cpg/upstream_gate.py#L1116) 只在验证信头后对正文查裸 SHA、日志和本机路径。U13 仍将整封信和原信交给[文风后端](../scripts/mail-style-audit.py)，包含 [R7–R10](../scripts/msg-style-check.py)。[U22](../cpg/cpg/upstream_gate.py#L1151) 绑定整封原始字节而非正文摘录；[执行器](../scripts/mail-schedule-run.sh#L69)只认当日 UTC、最长 4 小时、严格且所需规则全部 PASS 的回执。回执是本地检查记录，不是签名或上游送达证据。
+- [U10](../cpg/cpg/upstream_gate.py#L824) 仅对无补丁、无附件且与原信 MID、引用链、主题和逐行引文相符的单段纯文本讨论判 DCO 不适用。原信可以是补丁，标题可以有 Re: [PATCH]。只有正文、格式不明、未引用的补丁或疑似代码均拒绝；显式要求 DCO 时不免。文本规则不能证明语义，误报要对照原信复核，不加绕过开关。系列按每枚补丁正文核签署存在，文件名包含 recover 或 0000 不再等同封面；实名和签署来源仍由人核对。
+- [U21](../cpg/cpg/upstream_gate.py#L1133) 只在验证信头后对正文查裸 SHA、日志和本机路径。U13 仍将整封信和原信交给[文风后端](../scripts/mail-style-audit.py)，包含 [R7–R10](../scripts/msg-style-check.py)。[U22](../cpg/cpg/upstream_gate.py#L1168) 绑定整封原始字节而非正文摘录；[执行器](../scripts/mail-schedule-run.sh#L69)只认当日 UTC、最长 4 小时、严格且所需规则全部 PASS 的回执。回执是本地检查记录，不是签名或上游送达证据。
 - [申请与确认](../scripts/send/approval.sh#L379)绑定整信和 SEND.conf，申请单独立命名。核对展示版完整指纹及确认来源，不从当前工作件倒填。重复申请保留同路径同版批准；改主题、正文、收件人或配置须重新核对。执行器锁住批准状态，用同一份快照查指纹、To/Cc、订阅、黑名单、频率及回执。无唯一有效 Message-ID 时保留 inflight，按[核账纪律](mail-schedule-recovery-20261229.md#定时器防误投与复验)处理。
 
-08:55 用整信和原信重放，3 组的 To+Cc 为 9/11/18，订阅表逐组覆盖 3/4/5 个列表。旧整信各 17 PASS、2 WARN（长度、U15）、2 FAIL（U10、U21）；旧正文摘录各 18 PASS、1 WARN、1 FAIL。新整信只有 U15 人工核对未证实；无生产申请、排期或发信，无回执放行。样本、逐件指纹及原始记录留在隔离工作树，不公开未投内容。另对[已投系列](../../general/drafts/pstore-ram-initrd-overlap-v2-20261226/README.md)只读检查：U10、U23 通过，K2 仍有叙述项提醒，不当作全绿。
+09:18 UTC 隔离回放：对照展示版逐件核实原信、整信和配置摘要，To+Cc 为 9/11/18，沿用当时查重与通道资料，不代表最新线程状态。在临时 Git 根和 HOME 对每件分别注入两种分流作为正反对照。普通讨论不填审阅人，严格回执各 20 PASS，确认单逐行包含整信，指纹与展示版一致，临时账只到 pending；须本人报送分支即使传测试审阅人也各 1 FAIL（U15）。这是分支测试，不判定个案来源或授权，不生成生产回执。生产三账字节不变；未投原稿和私人记录不入公开仓。另对[已投系列](../../general/drafts/pstore-ram-initrd-overlap-v2-20261226/README.md)只读检查：U10、U23 通过，K2 仍有叙述项提醒，不当作全绿。
 
 ## 限频对照
 
@@ -23,13 +31,18 @@
 
 ## 离线复验
 
-在仓根执行，不用真实发送器、账户或排期。首次 `cpg upstream selftest` 为 55/56：旧补丁正例缺通道、频率等证据，legacy 返回 0 而 cpg 对 SKIP 返回 77。补足夹具而非更改退出码，两入口各 56/56。接线、登记各 4/4；对拍 9 例含非本仓跳过 3、未登记差异 0；总自测另跳过未收录的 npm。审批与草稿各 11/11，生产频率 47/47，排期 19/19，影子 6/6。测试使用临时 Git 根、临时 HOME 和替身发送器，不是端到端外发。
+在仓根执行，不用真实发送器、账户或排期。首次 `cpg upstream selftest` 为 55/56：旧补丁正例缺通道、频率等证据，legacy 返回 0 而 cpg 对 SKIP 返回 77。补足夹具而非更改退出码，两入口各 56/56。接线、登记各 4/4；对拍 9 例含非本仓跳过 3、未登记差异 0；总自测另跳过未收录的 npm。审批与草稿各 11/11，生产频率 47/47，排期 23/23，影子 6/6。排期覆盖先机检后展示、同版一次确认、缺来源或改件拒发、过期或限频后沿用批准、本人报送分流。回信测试使用临时 Git 根、临时 HOME 和替身发送器，不是端到端外发。
+
+[补丁发送自测](../scripts/send/selftest.sh#L127)首次 20 PASS、2 FAIL，在改动前的树也复现。第 4、5、6 例在不同临时 Git 根共用审批表，同名同版且相对路径相同。第 5、6 例重复申请保留了前一例的批准，后续再批失败。每个测试根改用各自的审批表后 20/20；只在本机回环地址接收 3 封虚构样本，生产审批与实发账摘要不变。
 
 ```sh
 S=kernel/upstream/scripts
 C=kernel/upstream/cpg/bin/cpg
 python3 "$S/mail-schedule-test.py"
 bash "$S/send/approval.sh" --selftest
+( export GIT_CONFIG_NOSYSTEM=1; d=$(mktemp -d) || exit; trap 'rm -rf -- "$d"' EXIT; export HOME="$d"
+  git config --global user.name Fixture && git config --global user.email fixture@example.org &&
+  bash "$S/send-gate.sh" selftest )
 python3 "$S/mail-draft-check.py" --self-test
 python3 "$S/mail-sub-check.py" --selftest
 python3 "$S/send/rate.py" --self-test

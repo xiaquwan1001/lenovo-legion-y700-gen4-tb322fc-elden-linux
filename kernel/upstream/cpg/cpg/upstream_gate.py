@@ -16,8 +16,8 @@
 
 退出码：
   0 = PASS（无 FAIL；可能有 WARN）
-  1 = FAIL（至少一条判红）
-  2 = 用法/环境错误，或仅 WARN 且 --strict
+  1 = FAIL 或 --strict 下有 WARN
+  2 = 用法/环境错误；cpg 口径另有 77 = SKIP
 
 设计约束（criterion-self-proof）：
   - 坏输入必红、空输入不得 PASS、缺后端/缺证据是 SKIP/WARN 而非 PASS；
@@ -39,7 +39,7 @@
   U12 批量/刷屏（--flood-evidence）
   U13 回帖伦理（M1–M8，调 mail-style-audit.py；缺后端 → SKIP）
   U14 已知拒绝名单（blocklist）
-  U15 人工核对（--reviewed-by）
+  U15 普通内核回信由 send-gate 核同版批准；其他走 --reviewed-by
   U16 环境与意图（--env；只谈改动意图，不写空泛动机）
   U17 问题与最小复现（--repro + 关键数据佐证；feature 不要求 repro）
   U18 改动面/框架/新定义评审/无下游私货/不超前承诺（--changes）
@@ -663,6 +663,7 @@ def check_channel(R, args):
         R.fail("U6", "通道检查失败：" + "；".join(errs))
     else:
         R.ok("U6", "通道可用（非归档、对应入口开启）")
+        return data
 
 
 def _commit_msg_part(text):
@@ -871,7 +872,7 @@ def kernel_discussion(text, args):
             prose.append(line)
     if not prose:
         raise ValueError("没有自有讨论正文")
-    return body
+    return body, mid
 
 
 def check_trailers(R, args, text, discussion=False):
@@ -981,6 +982,22 @@ def check_style_backend(R, args, text, tmpdir):
             R.fail("U13", f"mail-style-audit.py rc={rc}：" + _short(out, 240))
         return
     R.ok("U13", "该 kind 不需要回帖风格后端")
+
+
+def check_reply_scope(R, channel, parent_mid, *, signed_or_dco):
+    """Classify the workflow, not the reviewer. Re: and Assisted-by alone
+    cannot distinguish discussion from reporting an AI-discovered bug."""
+    if channel.get('thread') != parent_mid:
+        R.fail('U15', '请备稿方在 --channel-evidence 的 thread 记录对应原信 MID（含尖括号）')
+    elif channel.get('reply_scope') == 'reporter-only':
+        R.fail('U15', '须本人报送：只交付材料，不进入助手回信队列')
+    elif signed_or_dco:
+        R.fail('U15', '涉及签署，不能作为普通回信排期；按补丁或项目要求处理')
+    elif channel.get('reply_scope') != 'discussion':
+        R.fail('U15', '备稿方须按任务来源区分 reply_scope：discussion 或 reporter-only；不明不排期')
+    else:
+        R.ok('U15', '原线程普通讨论：由 send-gate 核对同版批准；本回执不证明审阅或授权')
+        return 'discussion'
 
 
 def check_reviewed_by(R, args):
@@ -1193,6 +1210,7 @@ def check_verify_receipt(R, args):
                 data.get('rc') != 0 or data.get('engine') != 'cpg' or
                 data.get('kind') != 'reply' or data.get('channel') != 'kernel-mail' or
                 data.get('repo') != 'kernel-mail' or data.get('kernel_discussion') is not True or
+                data.get('reply_scope') != 'discussion' or
                 data.get('profile') or data.get('strict') is not True or
                 not isinstance(checks, list) or
                 any(not isinstance(r, dict) or r.get('level') != 'PASS' for r in checks) or
@@ -1500,11 +1518,10 @@ def cmd_check(args):
 
     R = Result()
     full_draft = text
-    discussion = False
+    parent_mid = None
     if kernel_reply:
         try:
-            text = kernel_discussion(full_draft, args)
-            discussion = True
+            text, parent_mid = kernel_discussion(full_draft, args)
         except (OSError, ValueError, LookupError, email.errors.MessageError) as exc:
             R.fail('U10', f'不能确认是原线程纯讨论：{exc}')
     # 顺序：名单 → 落点/动机/复用 → 查重/先问 → 通道/频率 → 文本 → 后端
@@ -1516,17 +1533,22 @@ def cmd_check(args):
     check_dedup(R, args)
     check_file_overlap(R, args)
     check_asked_first(R, args)
-    check_channel(R, args)
+    channel = check_channel(R, args) or {}
     check_length_and_noise(R, args, text)
     check_evidence(R, args, text)
     check_disclosure(R, args, text)
-    if not kernel_reply or discussion:
-        check_trailers(R, args, text, discussion)
+    if not kernel_reply or parent_mid:
+        check_trailers(R, args, text, bool(parent_mid))
     check_scope(R, args)
     check_flood(R, args)
     with tempfile.TemporaryDirectory(prefix="upstream-gate-") as tmpdir:
         check_style_backend(R, args, full_draft, tmpdir)
-    check_reviewed_by(R, args)
+    reply_scope = None
+    if parent_mid and args.repo == 'kernel-mail' and not args.profile:
+        reply_scope = check_reply_scope(R, channel, parent_mid,
+                                        signed_or_dco=args.dco or bool(RE_SOB.search(text)))
+    else:
+        check_reviewed_by(R, args)
     check_env(R, args, text)
     check_repro(R, args, text)
     check_attribution(R, args, text)
@@ -1551,7 +1573,8 @@ def cmd_check(args):
         "draft": str(args.draft),
         "draft_sha256": hashlib.sha256(raw).hexdigest(),
         "inputs_sha256": hashlib.sha256(raw).hexdigest(),
-        "kernel_discussion": discussion and not args.draft_review and not args.override_blocklist and not args.offline,
+        "kernel_discussion": bool(parent_mid) and not args.draft_review and not args.override_blocklist and not args.offline,
+        "reply_scope": reply_scope,
         "ttl_until": _ttl_iso(ttl_h),
         "strict": bool(args.strict),
         "disabled_rules": cfg.get("disabled_rules") or {},
@@ -1937,7 +1960,7 @@ U11 单项：--topic-count（默认 1）/ --files-changed
 U12 频率：--flood-evidence（prs_24h>=5 或 comments_24h>=6 判红）
 U13 回帖伦理：mail-style-audit.py（M1–M8；缺后端 SKIP）
 U14 已知拒绝名单：~/.pi/agent/state/upstream-gate/blocklist.tsv（缺省回落 kernel/upstream/cpg/data/blocklist.tsv）
-U15 人工核对：--reviewed-by NAME
+U15 普通内核回信：--channel-evidence 中 thread / reply_scope 分流，send-gate 核同版批准；其他：--reviewed-by NAME
 U16 环境与意图：--env（上游版本/commit + OS/设备）+ 正文 why
 U17 问题与复现：--repro + 实质性数据（数字/寄存器/夹具/测试数）
 U18 改动面：--changes / --new-definition-review URL / 禁下游私货 / 禁超前承诺
@@ -2415,7 +2438,8 @@ def build_parser():
     c.add_argument("--preference-evidence", default="",
                    help="真人偏好特化门禁证据 JSON（applied[]）")
     c.add_argument("--dedup-evidence", default="")
-    c.add_argument("--channel-evidence", default="")
+    c.add_argument("--channel-evidence", default="",
+                   help="通道 JSON；内核回信含 thread=<原信 MID>、reply_scope=discussion 或 reporter-only")
     c.add_argument("--flood-evidence", default="")
     c.add_argument("--files-changed", type=int, default=None)
     c.add_argument("--topic-count", type=int, default=1)

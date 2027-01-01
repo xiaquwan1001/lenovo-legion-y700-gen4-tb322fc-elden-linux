@@ -124,16 +124,17 @@ mk_receipt() {
   printf '%s\n' "$f"
 }
 
+# 各沙盒的同名同版系列不能共用批准，避免重复 request 复用上一例的 approved。
 # 在沙盒里跑 gate（台账一律指向临时文件，绝不碰 versions/*.tsv；SEND_GATE_TEST=1 强制本地 sink）
 run_gate() { # $1 = 沙盒根, 其余 = gate 参数
   local d=$1; shift
-  ( cd "$d" && SEND_GATE_TEST=1 SEND_LOG_LEDGER="$TMP/rate-ledger.tsv" SEND_APPROVAL_LEDGER="$TMP/approvals.tsv" \
+  ( cd "$d" && SEND_GATE_TEST=1 SEND_LOG_LEDGER="$TMP/rate-ledger.tsv" SEND_APPROVAL_LEDGER="$d/versions/approvals.tsv" \
       SEND_GATE_SENDEMAIL_EXTRA="$SEND_EMAIL_EXTRA" bash "$GATE" "$@" )
 }
 
 run_gate_noextra() { # 同上，但**不给** --smtp-server（验“无本地 sink 就不得真发”）
   local d=$1; shift
-  ( cd "$d" && SEND_GATE_TEST=1 SEND_LOG_LEDGER="$TMP/rate-ledger.tsv" SEND_APPROVAL_LEDGER="$TMP/approvals.tsv" \
+  ( cd "$d" && SEND_GATE_TEST=1 SEND_LOG_LEDGER="$TMP/rate-ledger.tsv" SEND_APPROVAL_LEDGER="$d/versions/approvals.tsv" \
       bash "$GATE" "$@" )
 }
 

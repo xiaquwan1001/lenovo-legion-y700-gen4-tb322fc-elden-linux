@@ -11,7 +11,7 @@
   - `kernel/upstream/scripts/send/preflight.sh` G10：`command -v cpg` 后调用
     `cpg upstream check --profile y700-kernel --channel kernel-mail --kind patch --exit-style cpg --json --receipt-file ... --series ...`；
   - `kernel/upstream/scripts/send/gate.sh` ④b：`cpg upstream verify --receipt ... --series ...`；
-  - [回信执行器](../scripts/mail-schedule-run.sh)：`upstream-gate verify --kernel-reply --draft ... --receipt ...`。整信与原信的检查用无 profile 的 `--channel kernel-mail --kind reply --thread ... --strict`，见[回信门与验证](../reports/mail-reply-gate-decision-20270101.md)。
+  - [回信执行器](../scripts/mail-schedule-run.sh)：`upstream-gate verify --kernel-reply --draft ... --receipt ...`。整信与原信的检查用无 profile 的 `--channel kernel-mail --repo kernel-mail --kind reply --thread ... --strict`。U15 用通道证据中的 `thread` 和 `reply_scope` 分流；普通讨论不设独立审阅人，发送器另核同版批准。见[操作步骤](../../../upstream/etiquette/upstream-mail-ustc/SKILL.md#1-内核原线程回信)。
 
 ## 目录与入口
 

@@ -77,7 +77,8 @@ run_reply() (
   mkdir "$tmp/$name" || return 1
   file="$tmp/$name/reply.txt"
   cp -- "$path/reply.txt" "$path/SEND.conf" "$tmp/$name/" || return 1
-  python3 kernel/upstream/scripts/mail-draft-check.py --reply-name "$name" "$file" || return 1
+  python3 kernel/upstream/scripts/mail-draft-check.py --reply-name "$name" \
+    --blacklist "$REPO/kernel/upstream/versions/mail-rcpt-blacklist.tsv" "$file" || return 1
   fp=$(bash "$APP" --fingerprint --series "$tmp/$name") || return 1
   status=$(bash "$APP" --status --series "$path") || { printf '%s\n' "$status"; return 1; }
   grep -Fxq 'status: approved' <<<"$status" && grep -Fxq "fingerprint: $fp" <<<"$status" &&
@@ -95,9 +96,8 @@ with open(file, 'rb') as f:
     msg = email.parser.BytesHeaderParser().parse(f)
 headers = msg.get_all('To', []) + msg.get_all('Cc', [])
 rcpts = [a.lower() for _, a in email.utils.getaddresses(headers) if a]
-blacklist = Path(ledger).with_name('mail-rcpt-blacklist.tsv').read_text().splitlines()
-if set(rcpts) & {s.split('\t')[0].strip().lower() for s in blacklist} or len(rcpts) != len(set(rcpts)):
-    sys.exit('blacklisted or duplicate recipient')
+if len(rcpts) != len(set(rcpts)):
+    sys.exit('duplicate recipient')
 rcpts.sort()
 if not rcpts or rate.event_kind(name) != 'reply':
     sys.exit('invalid reply name or recipients')

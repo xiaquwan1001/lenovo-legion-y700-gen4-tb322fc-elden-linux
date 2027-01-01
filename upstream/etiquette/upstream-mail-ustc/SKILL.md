@@ -3,7 +3,7 @@ name: "upstream-mail-ustc"
 description: "给上游内核列表发补丁/回归报告（USTC 邮箱通道）并在 lore 复核是否真进归档（统一入口 mailctl.py）。"
 version: 2
 created: "2026-10-12"
-updated: "2026-12-25"
+updated: "2027-01-01"
 ---
 
 # 上游邮件：USTC 通道发送 + lore 复核
@@ -41,10 +41,15 @@ updated: "2026-12-25"
 
 ### 1) 内核原线程回信
 
-先查原线程、全体 To/Cc、实发账、Sent Items 与排期，不回复机器人、不重复投递。只处理已授权的讨论；[内核 AI 规范](https://github.com/torvalds/linux/blob/8e6c3adc3a617e5bc13163945af4cbece30ee0f3/Documentation/process/coding-assistants.rst#L75)要求交本人审阅报送的发现不得由助手自行外发。补丁、附件或新系列不走回信入口。
+**用户只做一次决定**：看到全文、全部 To/Cc 和风险后，明确同意按该版投递即可。一次可以涵盖指明的多封，不要求固定口令。备稿、分流、查重、登记、投前刷新和核账归 Agent，不把机检步骤拆成多个审批问题。
+
+先查原线程、实发账、Sent Items 与排期，不回复机器人、不重复投递。备稿方在已有的通道证据 JSON 中记录原信 `thread`（含尖括号的 MID）和 `reply_scope`，按任务来源而非标题、工具披露或用户同意来判断：
+
+- `discussion`：普通原线程讨论，例如通知维护者暂缓合入自己的旧版。仅对无代码提交、无附件、无签署的整信使用本节。
+- `reporter-only`：[内核 AI 找错和修复流程](https://github.com/torvalds/linux/blob/8e6c3adc3a617e5bc13163945af4cbece30ee0f3/Documentation/process/coding-assistants.rst#L75)要求交本人报送的发现只交材料，不申请代发；即使标题是 Re: 也一样。来源不明先查原任务和证据，不默认普通讨论。补丁、附件、新系列走补丁入口，禁止代签。
 
 1. 在仓根操作。每件单独的 `reply-*` 目录，仅需 `reply.txt` 和 `SEND.conf`。整信首部为 To、Cc（可无）、Subject（原题加 Re:）、In-Reply-To、References（原链加父 MID），空行后 ASCII 正文、逐行原文引用、工具披露。配置用双引号静态赋值：`SERIES_NAME` 与目录同名，`TO` 和 `CC` 各自对应完整信头，`PATCH_GLOB="reply.txt"`。执行[草稿检查](../../../kernel/upstream/scripts/mail-draft-check.py)的 `--reply-name <名> <整信>` 和[两道文风检查](../upstream-kernel-style/SKILL.md)。
-2. 用 [cpg](../../../kernel/upstream/cpg/bin/upstream-gate) 对整信检查，不能只给正文。下例变量须取真实材料；缺人工核对可去掉 `--reviewed-by` 用 `--no-receipt` 作诊断，不能作为放行件。
+2. 用 [cpg](../../../kernel/upstream/cpg/bin/upstream-gate) 对整信检查，不能只给正文。变量取真实材料，例如 `$channel` 指向含 `{"repo":"kernel-mail","thread":"<parent@example.org>","archived":false,"reply_scope":"discussion"}` 的文件。普通回信不用 `--reviewed-by`。
 
 ```bash
 S=kernel/upstream/scripts
@@ -54,11 +59,17 @@ kernel/upstream/cpg/bin/upstream-gate check --channel kernel-mail --kind reply -
   --thread "$parent" --draft "$dir/reply.txt" --require-disclosure --strict --exit-style cpg \
   --placement "$placement" --motivation "$why" --reuse "$reuse" --dedup-evidence "$dedup" \
   --attach-decision "attach:$thread_url" --channel-evidence "$channel" --flood-evidence "$flood" \
-  --reviewed-by "$human_reviewer" --receipt-file "$receipt"
+  --receipt-file "$receipt" && "$S/send-gate.sh" request --series "$dir"
 ```
 
-3. 检查与发送授权分别留证。用 `send-gate.sh request --series "$dir"` 展示完整申请单；若同版已展示且本人明确同意，不再问。比对**当初展示记录**的 64 位指纹与当前申请，不能临时用当前件计算值冒充展示记录。回信批准用 `send-gate.sh approve --series "$dir" --by "$approver" --confirmed-fingerprint "$shown_fp" --note "$source_ref"`，来源只留可追溯引用，不贴私人原话。`status` 只读批准状态，不代表回执或频率通过。一次明确回复可同时记载同版审阅与同意投递，但不能从后者推定前者，更不代签 DCO。
-4. 只在准备实际投递、全部条件满足后写[排期](../../../kernel/upstream/versions/send-schedule.tsv)；**定时器会真发**。七个 TAB 列：UTC 日、`reply`、目录、`-`、同名、`-`、前置系列（独立件填 `-`）。核对当日全部条目和定时器窗口后用 [mail-schedule-run.sh](../../../kernel/upstream/scripts/mail-schedule-run.sh) `--dry-run` 预演；无参数为当日实发，禁止直接调用底层发送器。回执限当日 UTC、最多 4 小时；过期刷新检查，同版不重批。逐封按 MID 核发送日志、实发账、Sent Items 和 lore；结果不明或有 `.inflight` 先查证不重发。
+3. `request` 先验严格回执、收件人、黑名单、订阅和频率再生成确认单。一次展示整封信和所有收件人，说明会公开归档及具体风险。`request` 是备稿，不是用户同意；`approve` 是 Agent 登记这次决定，不是再问一遍。换会话先查 `status` 和原展示记录：同版已批准则沿用，已获同意而未记账则补登记。用**当初展示的**完整指纹与申请核对，不能拿当前件倒填；来源只记可追溯引用，不贴私人原话。不推定逐字审阅，不填虚构审阅人。正文、主题、收件人或 SEND.conf 变更须展示新版重新确认。
+
+```bash
+"$S/send-gate.sh" approve --series "$dir" --by "$approver" --confirmed-fingerprint "$shown_fp" --note "$source_ref"
+"$S/send-gate.sh" status --series "$dir"  # 只读同版批准，不代表已排期或已发
+```
+
+4. 只在准备实际投递、全部条件满足后写[排期](../../../kernel/upstream/versions/send-schedule.tsv)；**定时器会真发**。七个 TAB 列：UTC 日、`reply`、目录、`-`、同名、`-`、前置系列（独立件填 `-`）。核对当日全部条目和定时器窗口后用 [mail-schedule-run.sh](../../../kernel/upstream/scripts/mail-schedule-run.sh) `--dry-run` 预演；无参数为当日实发，禁止直接调用底层发送器。回执限当日 UTC、最多 4 小时；过期、跨天或升级前回执只刷新机检，限频则等窗口后复验。同版不重批。逐封按 MID 核发送日志、实发账、Sent Items 和 lore；结果不明或有 `.inflight` 先查证不重发。
 
 ### 2) 补丁 / 补丁串（唯一入口 = `kernel/upstream/scripts/send-gate.sh`，2026-12-12 起）
 

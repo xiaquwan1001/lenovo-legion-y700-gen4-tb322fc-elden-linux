@@ -26,7 +26,7 @@
 - **上机先过 QEMU**：凡要烧设备/人肉看屏/`fastboot` 的验证，先写一条 QEMU 对照（`device/scripts/qemu-full-chain-smoke.sh`）；QEMU 判不了的面显式写"需上机"。
 - **停下前复核**：准备等授权/`ready=0`/报告写“待裁”时，先按[决策复核](.agents/skills/elden-decision-review/SKILL.md)倒查依赖与权限；只问确实需要人的动作，不因任务板无卡全局停工。
 - **能力缺口默认上游化**：默认查上游是否已有人在做 + 尝试提 PR/MR/issue 并登记。
-- **上游发信**：机器检查 `kernel/upstream/scripts/msg-style-check.py`；真正发出前须经用户二次核对（`send-gate.sh`）。
+- **上游发信**：机器检查 [msg-style-check.py](kernel/upstream/scripts/msg-style-check.py)；实发前须经用户核对定稿（[send-gate.sh](kernel/upstream/scripts/send-gate.sh)）。[普通原线程回信](upstream/etiquette/upstream-mail-ustc/SKILL.md#1-内核原线程回信)展示全文与收件人后，同版明确同意一次即可，不另索审阅声明；须本人报送的发现不代发。
 - **内核线 DCO 签署**:父会话发布前核对提交和正文的署名来源，U10 只判存在；非内核上游仓（如 fdo MR）不要求签名
 - **脚本**：不写死个人家目录、用户名、单机序列号。
 

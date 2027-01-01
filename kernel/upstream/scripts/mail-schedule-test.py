@@ -82,7 +82,9 @@ printf 'status: approved\nfingerprint: fp\nsend_conf: fixture/SEND.conf (sha256 
                                           'Message-ID: <20261205005118.884885-4@x.org>\n\n'
                                           'diff --git a/demo.c b/demo.c\n+\tret = read_id();\n')
         (self.root / 'dedup').write_text('state=all all-time synonyms: a,b,c issue MR')
-        (self.root / 'channel').write_text('{"repo":"kernel-mail","archived":false}')
+        self.channel = {'repo': 'kernel-mail', 'archived': False, 'reply_scope': 'discussion',
+                        'thread': '<20261205005118.884885-4@x.org>'}
+        (self.root / 'channel').write_text(json.dumps(self.channel))
         (self.root / 'flood').write_text('{"repo":"kernel-mail","prs_24h":0,"comments_24h":0}')
         self.receipt = self.root / 'device/out/mail-schedule/reply-demo.reply.json'
         self.receipt.parent.mkdir(parents=True)
@@ -100,7 +102,7 @@ if Path('two-mids').exists():
     print('Message-ID: <extra@example.org>')
 ''')
 
-    def check(self, text, *extra, ok=True, review=True, thread=True, save=False):
+    def check(self, text, *extra, ok=True, review=False, thread=True, save=False):
         self.draft.write_bytes(text.encode())
         cmd = [self.src.parent / 'cpg/bin/upstream-gate', 'check', '--draft', self.draft,
                '--channel', 'kernel-mail', '--repo', 'kernel-mail', '--kind', 'reply',
@@ -125,8 +127,9 @@ if Path('two-mids').exists():
         return p.stdout
 
     def approve(self):
-        self.gate('request')
-        self.fp = self.gate('status', ok=False).split('fingerprint: ')[1].splitlines()[0]
+        request = self.gate('request')
+        self.fp = request.split('展示版指纹：')[1].splitlines()[0]
+        self.assertIn('pending', self.gate('status', ok=False))
         self.gate('approve', '--by', 'fixture', '--confirmed-fingerprint', self.fp,
                   '--note', 'offline test fixture')
 
@@ -201,6 +204,9 @@ if Path('two-mids').exists():
         self.assertEqual(original, self.gate('status'))
         doc = self.root / original.split('request_doc: ')[1].splitlines()[0]
         snapshot = doc.read_text()
+        self.assertIn('同版只确认一次', snapshot)
+        self.assertNotIn('git diff', snapshot)
+        self.assertIn('\n'.join('    ' + line for line in self.text.splitlines()), snapshot)
         self.assertIn('Assisted-by: test fixture', snapshot)
         self.assertIn('reply-demo.reply.json', snapshot)
         self.assertNotIn('PREFLIGHT_OK', snapshot)
@@ -208,9 +214,10 @@ if Path('two-mids').exists():
         other = self.root / 'reply-other'
         shutil.copytree(self.draft.parent, other)
         (other / 'SEND.conf').write_text(self.conf.read_text().replace('reply-demo', other.name))
+        shutil.copy(self.receipt, self.receipt.with_name(other.name + '.reply.json'))
         self.gate('request', name=other.name)
         self.assertEqual(doc.read_text(), snapshot)
-        self.draft.write_text(self.text + 'changed body\n')
+        self.check(self.text + 'changed body\n', save=True)
         self.gate('status', ok=False)
         self.gate('request')
         self.gate('approve', '--by', 'fixture', '--confirmed-fingerprint', self.fp,
@@ -219,7 +226,7 @@ if Path('two-mids').exists():
         self.assertIn('series: reply-demo\n', snapshot)
         self.assertNotIn(str(doc.relative_to(self.root)), self.gate('status', name=other.name, ok=False))
         self.conf.write_text(self.conf.read_text().replace('one@', 'new@'))
-        self.draft.write_text(self.text.replace('one@', 'new@'))
+        self.check(self.text.replace('one@', 'new@'), save=True)
         self.gate('status', ok=False)
         self.gate('request')
         self.gate('approve', '--by', 'fixture', ok=False)
@@ -242,6 +249,7 @@ if Path('two-mids').exists():
             with self.subTest(header=header):
                 self.check(header + '\n' + self.text, ok=False)
         self.check(self.text, '--dco', ok=False)
+        self.check(self.text + 'Signed-off-by: Test <test@example.org>\n', review=True, ok=False)
         self.check(self.text, '--kind', 'patch', ok=False)
         self.check(self.text, '--patch', 'parent', ok=False)
         self.check(self.text, '--series', '.', ok=False)
@@ -284,18 +292,88 @@ if Path('two-mids').exists():
         for delta in [{'ttl_until': '2000-01-01T00:00:00Z'}, {'kind': 'patch'}, {'rc': 1},
                       {'draft_sha256': ''}, {'results': []}, {'strict': False}, {'schema': ''},
                       {'generated_at': '2000-01-01T00:00:00Z'}, {'ttl_until': '2099-01-01T00:00:00Z'},
-                      {'kernel_discussion': False}, {'draft_sha256': '0' * 64}]:
+                      {'kernel_discussion': False}, {'draft_sha256': '0' * 64},
+                      {'reply_scope': None}, {'reply_scope': 'reporter-only'},
+                      {'results': [r for r in good['results'] if r['id'] != 'U15']}]:
             self.receipt.write_text(json.dumps({**good, **delta}))
             self.assertEqual(self.run_schedule(ok=False), ['series'])
-        missing = self.check(self.text, review=False, ok=False)
-        self.assertIn('U15', [r['id'] for r in missing['results'] if r['level'] == 'WARN'])
-        self.receipt.write_text(json.dumps(missing))
+        warning = self.check(self.text, '--topic-count', '2', save=True, ok=False)
+        self.assertIn('U11', [r['id'] for r in warning['results'] if r['level'] == 'WARN'])
         self.assertEqual(self.run_schedule(ok=False), ['series'])
         self.receipt.write_text(json.dumps(good))
         self.blacklist.write_text('a@example.org\tfixture\n')
         self.assertEqual(self.run_schedule(ok=False), ['series'])
         self.blacklist.write_text('')
         self.assertEqual(self.run_schedule(), ['series', 'reply'])
+
+    def test_one_confirmation_no_review_attestation(self):
+        machine = json.loads(self.receipt.read_text())
+        self.assertEqual(machine['reply_scope'], 'discussion')
+        self.assertTrue(all(r['level'] == 'PASS' for r in machine['results']))
+        self.assertEqual([r['id'] for r in machine['results'] if '不证明审阅或授权' in r['msg']], ['U15'])
+        ledger = self.ledger.with_name('send-approvals.tsv')
+        ledger.unlink()
+        self.assertEqual(self.run_schedule(ok=False), ['series'])
+        self.gate('request')
+        self.assertEqual(self.run_schedule(ok=False), ['series'])
+        self.gate('approve', '--by', 'fixture', '--confirmed-fingerprint', self.fp, ok=False)
+        self.gate('approve', '--by', 'fixture', '--note', 'source', ok=False)
+        self.assertIn('pending', self.gate('status', ok=False))
+        self.gate('approve', '--by', 'fixture', '--confirmed-fingerprint', self.fp, '--note', 'source')
+        self.assertEqual(self.run_schedule(), ['series', 'reply'])
+
+    def test_confirmation_survives_expiry_and_rate_window(self):
+        self.ledger.with_name('send-approvals.tsv').unlink()
+        self.gate('request')
+        self.receipt.unlink()
+        self.ledger.write_text(''.join(f'{self.day}T00:00:0{i}Z\treply-old-{i}\texample.org\t'
+                                       f'two@example.org\t1\t-\tmanual\n' for i in range(3)))
+        self.gate('approve', '--by', 'fixture', '--confirmed-fingerprint', self.fp, '--note', 'source')
+        approved = self.gate('status')
+        self.gate('request')
+        self.assertEqual(self.run_schedule(ok=False), ['series'])
+        self.check(self.text, save=True)
+        self.assertEqual(self.run_schedule(ok=False), ['series'])
+        rows = self.ledger.read_text().splitlines(keepends=True)
+        self.ledger.write_text(''.join(line.replace(self.day, '2000-01-01') if 'reply-old' in line else line
+                                       for line in rows))
+        self.assertEqual(self.run_schedule(), ['series', 'reply'])
+        self.assertEqual(self.gate('status'), approved)
+
+    def test_scope_is_not_a_reviewer_name(self):
+        for delta in [{'reply_scope': 'reporter-only'}, {'reply_scope': 'unknown'},
+                      {'reply_scope': None}, {'thread': '<other@x.org>'}]:
+            with self.subTest(delta=delta):
+                (self.root / 'channel').write_text(json.dumps({**self.channel, **delta}))
+                result = self.check(self.text, review=True, ok=False, save=True)
+                self.assertIn('U15', [r['id'] for r in result['results'] if r['level'] == 'FAIL'])
+                self.assertEqual(self.run_schedule(ok=False), ['series'])
+        (self.root / 'channel').write_text(json.dumps(self.channel))
+        for opts in [('--channel', 'github'), ('--repo', 'other')]:
+            result = self.check(self.text, *opts, ok=False)
+            self.assertIn('U15', [r['id'] for r in result['results'] if r['level'] == 'WARN'])
+
+    def test_preflight_before_request(self):
+        ledger = self.ledger.with_name('send-approvals.tsv')
+        ledger.unlink()
+        self.receipt.unlink()
+        self.gate('request', ok=False)
+        (self.root / 'channel').write_text(json.dumps({**self.channel, 'reply_scope': 'reporter-only'}))
+        self.check(self.text, save=True, review=True, ok=False)
+        self.gate('request', ok=False)
+        (self.root / 'channel').write_text(json.dumps(self.channel))
+        self.check(self.text, save=True)
+        self.draft.write_text(self.text + 'Changed.\n')
+        self.gate('request', ok=False)
+        self.draft.write_text(self.text)
+        self.blacklist.write_text('ONE@example.org\tfixture\n')
+        self.gate('request', ok=False)
+        self.blacklist.write_text('')
+        self.conf.write_text(self.conf.read_text().replace('one@example.org', 'missing@vger.kernel.org'))
+        self.check(self.text.replace('one@example.org', 'missing@vger.kernel.org'), save=True)
+        self.gate('request', ok=False)
+        self.assertFalse(ledger.exists())
+        self.assertFalse((self.root / 'calls').exists())
 
     def test_wrong_name_or_envelope(self):
         self.schedule.write_text(f'{self.day}\treply\treply-demo\t-\treply-other\t-\t-\n')
