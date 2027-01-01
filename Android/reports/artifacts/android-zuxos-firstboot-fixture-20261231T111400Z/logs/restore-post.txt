@@ -1,0 +1,21 @@
+# restore snapshot 2026-12-31T11:23:02Z
+[lock] acquired（1 pid=1185097）
+uname_r=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+qbootctl=Active slot: _b
+boot_b_sha=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+misc_head4k_sha=8ac9baa0ce2f52dda6debef8f8ffb4fcd8e85d44bf05882dbcb552dd06b46881
+linux17_head_sha=cf4e27435a9dc346fd578f742be0b23fa61f9ced98acab460b199e2ee00f9e79
+drm_dpms=On
+bl_power=0
+actual_brightness=1024
+idle_delay=uint32 0
+compare uname_post=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb (expect *vk212* & *g0c176e8fd5eb*)
+compare qbootctl pre=Active slot: _b post=Active slot: _b (expect *_b*)
+compare boot_b_sha pre=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41 post=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41 (expect d7265948*...*e46b41)
+compare misc_head4k_sha pre=8ac9baa0ce2f52dda6debef8f8ffb4fcd8e85d44bf05882dbcb552dd06b46881 post=8ac9baa0ce2f52dda6debef8f8ffb4fcd8e85d44bf05882dbcb552dd06b46881 (expect ad7facb2*)
+compare linux17_head_sha pre=dae94e5a6623237aff8545214fb46fab278c0be07d0b28e5747eac8dc834380b post=cf4e27435a9dc346fd578f742be0b23fa61f9ced98acab460b199e2ee00f9e79 (expect equal)
+mismatch: uname_r 缺 vk212
+mismatch: misc_head4k_sha 非基线 ad7facb2*
+mismatch: linux17_head_sha 与 pre 不等
+compare drm_dpms pre=On post=On (expect equal)
+compare idle_delay pre=uint32 0 post=uint32 0 (expect equal)

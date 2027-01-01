@@ -1,0 +1,11 @@
+# restore snapshot 2026-12-31T12:42:09Z
+[lock] acquired（1 pid=1695060）
+uname_r=7.4.0-rc6-debug-vk189-suspend-rustbinder-g0c176e8fd5eb
+qbootctl=Active slot: _b
+boot_b_sha=d726594870b5e9cc626294ebab032e02b0e99430830c6901b6f631d866e46b41
+misc_head4k_sha=8ac9baa0ce2f52dda6debef8f8ffb4fcd8e85d44bf05882dbcb552dd06b46881
+linux17_head_sha=d2ffe8eca8f84cf006a43491e27a2dd5d42c1dac0bf7541dca51f23da375797c
+drm_dpms=Off
+bl_power=4
+actual_brightness=1024
+idle_delay=uint32 0

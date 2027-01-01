@@ -1,0 +1,3 @@
+seq	phase	step	action	time	file	sha256	bytes
+01	post	slot-status	host	2026-12-31T11:23:02Z	logs/slot-status.log	f95f69ac5ea49fa2983fa24254b02e11e07261ca03e1b4ce1063ab3a45f4e76e	50
+01	post	snapshot	restore-post	2026-12-31T11:23:02Z	logs/restore-post.txt	5364ffe5923707fccc98dd637c41a98988837a2232a2fcfbe42a4270de6239d0	468

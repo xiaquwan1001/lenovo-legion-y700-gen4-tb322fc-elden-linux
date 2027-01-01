@@ -1,0 +1,27 @@
+com.android.systemui:id/legacy_window_root
+com.android.systemui:id/scrim_behind
+com.android.systemui:id/scrim_notifications
+com.android.systemui:id/light_reveal_scrim
+com.android.systemui:id/scrim_in_front
+com.android.systemui:id/shared_notification_container
+com.android.systemui:id/notification_panel
+com.android.systemui:id/keyguard_long_press
+com.android.systemui:id/notification_container_parent
+com.android.systemui:id/qs_frame
+com.android.systemui:id/backdrop
+com.android.systemui:id/backdrop_live
+com.android.systemui:id/keyguard_root_view
+com.android.systemui:id/aod_notification_icon_container
+Android 系统通知：
+com.android.systemui:id/nssl_placeholder
+com.android.systemui:id/lockscreen_clock_view_large
+05:15
+com.android.systemui:id/clock
+6月11日 周四
+com.android.systemui:id/date
+com.android.systemui:id/keyguard_indication_area
+97%
+com.android.systemui:id/keyguard_indication_text
+com.android.systemui:id/burn_in_layer_empty_view
+com.android.systemui:id/burn_in_layer
+com.android.systemui:id/keyguard_message_area_container

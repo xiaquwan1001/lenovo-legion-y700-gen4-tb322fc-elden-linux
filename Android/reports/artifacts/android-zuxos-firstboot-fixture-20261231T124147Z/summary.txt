@@ -1,0 +1,10 @@
+phase=post
+fixture=android-firstboot
+layer=L0
+hil:unexecuted
+serial=HA2EXB0E
+screens_passed=0/0
+restore=ok
+stop_reason=lock_busy
+unresolved=anchors_uncalibrated;scrcpy;tesseract;linux17-head-sha
+rc=6

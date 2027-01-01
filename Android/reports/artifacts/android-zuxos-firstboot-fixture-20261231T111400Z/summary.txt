@@ -1,0 +1,11 @@
+phase=post
+fixture=android-firstboot
+layer=L0
+hil:unexecuted
+serial=HA2EXB0E
+screens_passed=0/0
+assert:restore_post=FAIL
+restore=diff
+stop_reason=restore_diff
+unresolved=anchors_uncalibrated;scrcpy;tesseract;linux17-head-sha
+rc=1
