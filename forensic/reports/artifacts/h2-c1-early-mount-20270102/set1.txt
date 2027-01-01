@@ -1,0 +1,107 @@
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547 Image
+03e8173cdf91efc1fa54492c6c9d21b70037c01058ae482afdfc6b9709eb7eaa a1.cpio.gz
+e24a4890f090a43c3668c7fd8b3fb240832e9120e949b6a7f95e245a63426642 h2_early_mount.c
+47eef970df3b33043ab29822ce40122f588cd7fbc007eed66900a000608fa3da b15-probe
+26452e0a5abbb6562f523110832938314231cb877a826356e9b25a741692facb init
+c295c2377ba3fca9fd64def93744b07fa11b17a64ca9f38cc5e5557d111ee502 bin/busybox
+state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0
+50de58ca2fce9dc85744b9602ed3df4786664db29982aef203347343b31d2960 b15.cpio.gz
+B15 fs=9bf22f4873134f84bee40e42d7a42fca challenge=c906a890358d49eebc41cea79e33addf disk=160d461d45d7bcdaf8b49a0451e6cc41e150db217724490a1603f20cba82b17a
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b15.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b15_guest b15=direct' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=on -device virtio-blk-device,drive=scratch
+B15 path=/newroot arm=direct boot=8ac0e239-4fae-4e97-90e0-6e1c56f21386 kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695872k,nr_inodes=173968
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 254:0 / /newroot ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=31 unique=2147483680 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=same
+B15 path=/ arm=direct boot=8ac0e239-4fae-4e97-90e0-6e1c56f21386 kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 254:0 / / ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=31 unique=2147483680 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=same
+B15 complete
+B15 poweroff rc=0 disk=160d461d45d7bcdaf8b49a0451e6cc41e150db217724490a1603f20cba82b17a
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b15.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b15_guest b15=bind-root' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=on -device virtio-blk-device,drive=scratch
+B15 path=/newroot arm=bind-root boot=478924e4-fd8a-4a12-9ef8-725f91d69dc7 kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695872k,nr_inodes=173968
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 254:0 / /newroot ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=31 unique=2147483680 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=same
+B15 path=/ arm=bind-root boot=478924e4-fd8a-4a12-9ef8-725f91d69dc7 kernel=7.4.0-rc7-h2-c1-ufs2+
+28 32 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 32 0:26 / /proc rw,relatime - proc proc rw
+30 32 0:27 / /sys rw,relatime - sysfs sysfs rw
+32 2 254:0 / / ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=32 unique=2147483681 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=32 unique=2147483681 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=same
+B15 complete
+B15 poweroff rc=0 disk=160d461d45d7bcdaf8b49a0451e6cc41e150db217724490a1603f20cba82b17a
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b15.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b15_guest b15=bind-file' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=on -device virtio-blk-device,drive=scratch
+B15 path=/newroot arm=bind-file boot=01ec2483-149d-4faf-a136-02ef024ab320 kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695872k,nr_inodes=173968
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 254:0 / /newroot ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=31 unique=2147483680 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=same
+B15 path=/ arm=bind-file boot=01ec2483-149d-4faf-a136-02ef024ab320 kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 254:0 / / ro,relatime - ext4 /dev/vda ro,norecovery
+32 31 254:0 /var/lib/b14-example/round /var/lib/b14-example/round ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=32 unique=2147483681 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=EXDEV
+B15 complete
+B15 poweroff rc=0 disk=160d461d45d7bcdaf8b49a0451e6cc41e150db217724490a1603f20cba82b17a
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b15.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b15_guest b15=replace' -drive if=none,id=scratch,file=b7.raw,format=raw,readonly=on -device virtio-blk-device,drive=scratch
+B15 path=/newroot arm=replace boot=ec10833a-e08d-4af7-8895-71098ecdddb7 kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695872k,nr_inodes=173968
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 254:0 / /newroot ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=31 unique=2147483680 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=same
+B15 path=/ arm=replace boot=ec10833a-e08d-4af7-8895-71098ecdddb7 kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695872k,nr_inodes=173968,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 254:0 / / ro,relatime - ext4 /dev/vda ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483681 dev=254:0 ino=2 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+file mid=31 unique=2147483681 dev=254:0 ino=24 ro_ext4=9bf22f4873134f84bee40e42d7a42fca
+challenge=c906a890358d49eebc41cea79e33addf
+no_xdev=same
+B15 complete
+B15 poweroff rc=0 disk=160d461d45d7bcdaf8b49a0451e6cc41e150db217724490a1603f20cba82b17a
+B15 direct=continuous bind-root=changed bind-file=covered replace=changed

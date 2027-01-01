@@ -39,6 +39,13 @@ def number(s):
     return int(s)
 
 
+def mount_unique(s):
+    # UFS2: statx has a single ID output field. A mountinfo ID cannot be
+    # substituted for the separately requested STATX_MNT_ID_UNIQUE result.
+    need(re.fullmatch('[1-9][0-9]{0,19}', s) and 2**31 < int(s) < 2**64,
+         'unique mount ID')
+
+
 def path(s):
     # Do not decode or normalize an unsupported mountinfo pathname into a match.
     need(s.startswith('/') and '\\' not in s and
@@ -59,8 +66,7 @@ def mounts(rows):
              all(re.fullmatch(r'(?:shared|master|propagate_from):[1-9][0-9]*|unbindable', x)
                  for x in fields[6:-4]), 'mountinfo format')
         mid, parent, dev, subtree, target, opts = fields[:6]
-        number(mid)
-        number(parent)
+        need(max(number(mid), number(parent)) < 2**31, 'legacy mount ID')
         need(mid not in parents, 'duplicate mount ID')
         parents[mid] = parent
         need(re.fullmatch(r'(0|[1-9][0-9]{0,3}):(0|[1-9][0-9]{0,6})', dev), 'dev_t')
@@ -136,11 +142,17 @@ def check(expected, samples):
         mid, dev, node = mounts(table)
         major, minor = dev.split(':')
         need(major != '0' and re.fullmatch('/dev/sd[a-z]+' + part, node), 'direct partition')
-        # The pre-move mount ID, not just st_dev, must survive the handoff.
-        need(by_kind['origin'] == ['mount', '/newroot', mid, dev, node], 'mount origin')
-        need(by_kind['view'] == ['pid1', str(len(table)), mid], 'mount view')
-        need(by_kind['root'] == ['/', mid, dev, fs] and
-             by_kind['file'] == [FILE, mid, dev, fs], 'fd identity')
+        # B15: after umount + mount, the same mountinfo ID can be reused.
+        # Compare both ID spaces within one boot and PID 1 mount namespace.
+        origin = by_kind['origin']
+        need(len(origin) == 7 and origin[:5] == ['mount', '/newroot', mid, dev, node],
+             'mount origin')
+        unique, ns = origin[5:]
+        mount_unique(unique)
+        number(ns)
+        need(by_kind['view'] == ['pid1', str(len(table)), mid, ns], 'mount view')
+        need(by_kind['root'] == ['/', mid, dev, fs, unique, ns] and
+             by_kind['file'] == [FILE, mid, dev, fs, unique, ns], 'fd identity')
         need(by_kind['node'] == [node, 'block', dev], 'block st_rdev')
         need(by_kind['sys'] == [node[5:], major, minor, 'partition', part, start,
                                 size, guid, disk], 'partition mapping')

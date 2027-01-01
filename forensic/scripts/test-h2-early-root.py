@@ -83,11 +83,14 @@ def fixture(drift=False, cmd=CMD):
         plan.append(f'{role} {boot} {uts} {image} {digest}')
         name, minor, mid = ('sdb17', 3, 41) if drift and i == 1 else ('sda17', 0, 32)
         dev = f'259:{minor}'
+        unique, ns = (2147483690, 4026531833) if drift and i == 1 else (2147483680, 4026531832)
         body = [f'host {BOARD} {uts} {image}', f'cmd {cmd}',
-                f'origin mount /newroot {mid} {dev} /dev/{name}', f'view pid1 2 {mid}',
+                f'origin mount /newroot {mid} {dev} /dev/{name} {unique} {ns}',
+                f'view pid1 2 {mid} {ns}',
                 f'mi {mid} 1 {dev} / / rw,noatime shared:1 - ext4 /dev/{name} rw',
                 f'mi 83 {mid} 0:21 / /run rw - tmpfs tmpfs rw',
-                f'root / {mid} {dev} {FS}', f'file /var/lib/b14-example/round {mid} {dev} {FS}',
+                f'root / {mid} {dev} {FS} {unique} {ns}',
+                f'file /var/lib/b14-example/round {mid} {dev} {FS} {unique} {ns}',
                 f'node /dev/{name} block {dev}',
                 f'sys {name} 259 {minor} partition 17 2048 65536 {PART} {DISK}',
                 f'probe {dev} ext4 linux {FS} {PART}']
@@ -99,6 +102,27 @@ class Synthetic(unittest.TestCase):
     def test_same_and_renumbered(self):
         for drift in (False, True):
             self.assertIsNone(check(*fixture(drift)))
+
+    def test_mount_identity_within_each_boot(self):
+        plan, samples = fixture()
+        for i, sample in enumerate(samples):
+            rows = sample.splitlines(True)
+            for field in ('2147483680', '4026531832'):
+                for j, row in enumerate(rows):
+                    if field not in row:
+                        continue
+                    for replacement in ('', ' ' + str(int(field) + 1)):
+                        trial = samples.copy()
+                        trial[i] = ''.join(rows[:j] + [row.replace(' ' + field, replacement)] + rows[j+1:])
+                        with self.subTest(stage=i, row=j), self.assertRaises(Refused):
+                            check(plan, trial)
+            for value in ('0', '32', '2147483648', str(2**64), '02147483680'):
+                trial = samples.copy()
+                trial[i] = sample.replace('2147483680', value)
+                with self.assertRaises(Refused):
+                    check(plan, trial)
+        with self.assertRaises(Refused):
+            check(plan, [s.replace(' 2147483680', '').replace(' 4026531832', '') for s in samples])
 
     def test_source_omission_duplicate_or_wrong_round(self):
         plan, samples = fixture()
