@@ -43,9 +43,11 @@ ZERO = '0' * 32
 UNIT = 'systemd-udevd.service'
 PEER = 'B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000'
 HEADERS = ['boot', 'kernel', 'private', 'peer', 'unit']
+MIXED = 'activating/running'
+DISCARD = 'B6 discard event-in-sample'
 TARGET = f'B5 GetUnit {UNIT} FragmentPath=/usr/lib/systemd/system/{UNIT}'
 ROW = re.compile(
-    rf'B6 {re.escape(UNIT)} sample_us=\[([0-9]+),([0-9]+)\] (inactive/dead|activating/start|active/running) '
+    rf'B6 {re.escape(UNIT)} sample_us=\[([0-9]+),([0-9]+)\] (inactive/dead|activating/start|{MIXED}|active/running) '
     r'ActiveEnterTimestampMonotonic=([0-9]+) InvocationID=([0-9a-f]{32}) end_id=([0-9a-f]{32}) '
     r'NRestarts=([0-9]+) MainPID=([0-9]+) ExecMainStartTimestampMonotonic=([0-9]+)')
 
@@ -68,7 +70,8 @@ def _rows(hvc: str, expected_boot: str) -> list[re.Match]:
     headers = []
     rows = []
     claimed = False
-    for n, line in enumerate(hvc.splitlines(), 1):
+    lines = hvc.splitlines()
+    for n, line in enumerate(lines, 1):
         if 'guest_boot_id' in line or line.startswith('B7 boot='):
             if line != 'B5 guest_boot_id=' + expected_boot or headers:
                 raise Reject(f'wrong or duplicate boot at {n}')
@@ -98,6 +101,11 @@ def _rows(hvc: str, expected_boot: str) -> list[re.Match]:
             row = ROW.fullmatch(line)
             if not row or headers != HEADERS:
                 raise Reject(f'bad sample or framing at {n}')
+            # Non-atomic Gets may return the old ActiveState and new SubState.
+            # Accept that combination only as a marked discard; project() must
+            # independently prove the sample encloses the two later reads' event.
+            if row[3] == MIXED and (n == len(lines) or lines[n] != DISCARD or lines.count(DISCARD) != 1):
+                raise Reject(f'unmarked or ambiguous mixed state at {n}')
             rows.append(row)
             if len(rows) > 32:
                 raise Reject('sample limit exceeded')
@@ -139,7 +147,7 @@ def project(hvc: str, *, expected_boot: str) -> Projection:
             raise Reject('PID or exec changed')
         pid, start = main, launched
         if assigning:
-            if t or state == 'active/running':
+            if t or state in (MIXED, 'active/running'):
                 raise Reject('inconsistent first ID')
             assignment = True
             continue
