@@ -1,0 +1,48 @@
+32da2e9810e1d8a052156596e4b2afeab443804342f27dcf477abb12908449e1 b6.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b6.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
+B5 pre-switch /run dev:inode=30:1
+[    5.168515][    T1] systemd[1]: systemd 263-1 running in system mode
+[    5.727882][    T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    5.736581][    T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    5.794635][    T1] systemd[1]: Starting b5-observe.service...
+[    5.901980][    T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    5.970721][    T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    6.144333][    T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   10.155547][    T1] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[   11.372888][    T1] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[   13.870457][  T128] reboot: Power down
+B5 guest_boot_id=bf507477-1130-44d9-8d4a-76c6f74339ac
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B6 private=socket public=absent
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B6 observer_delay_s=7
+B5 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service
+B6 systemd-udevd.service Type=notify-reload
+B6 systemd-udevd.service DropInPaths=/usr/lib/systemd/system/systemd-udevd.service.d/syscall-architecture.conf
+B6 systemd-udevd.service sample_us=[13144844,13153333] active/running ActiveEnterTimestampMonotonic=11285842 InvocationID=646d9a428d4f4c31826b4861128bb3a3 end_id=646d9a428d4f4c31826b4861128bb3a3 NRestarts=0 MainPID=123 ExecMainStartTimestampMonotonic=10060661
+B6 /proc/123/exe=/usr/bin/udevadm package_dev:inode=29:528 match=yes
+B6 systemd-udevd.service sample_us=[13405250,13415954] active/running ActiveEnterTimestampMonotonic=11285842 InvocationID=646d9a428d4f4c31826b4861128bb3a3 end_id=646d9a428d4f4c31826b4861128bb3a3 NRestarts=0 MainPID=123 ExecMainStartTimestampMonotonic=10060661
+B6 /proc/123/exe=/usr/bin/udevadm package_dev:inode=29:528 match=yes
+B5 GetUnit systemd-udevd-kernel.socket FragmentPath=/usr/lib/systemd/system/systemd-udevd-kernel.socket
+B6 systemd-udevd-kernel.socket active/running
+B5 GetUnit systemd-udevd-varlink.socket FragmentPath=/usr/lib/systemd/system/systemd-udevd-varlink.socket
+B6 systemd-udevd-varlink.socket active/running
+B6 /run/udev/io.systemd.Udev=socket
+B5 GetUnit b5-control.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit b5-control.service not loaded.
+B6 evidence=readback-only event_us=11285842 pre_end_us=0
+/usr/bin/udevadm: OK
+/usr/lib/systemd/systemd-udevd: OK
+/usr/lib/aarch64-linux-gnu/libkmod.so.2: OK
+/usr/lib/aarch64-linux-gnu/libcrypto.so.3: OK
+/usr/lib/aarch64-linux-gnu/libz.so.1: OK
+/usr/lib/aarch64-linux-gnu/libzstd.so.1: OK
+/usr/lib/systemd/system/systemd-udevd.service: OK
+/usr/lib/systemd/system/systemd-udevd.service.d/syscall-architecture.conf: OK
+/usr/lib/systemd/system/systemd-udevd-kernel.socket: OK
+/usr/lib/systemd/system/systemd-udevd-varlink.socket: OK
+/usr/lib/systemd/system/sysinit.target: OK
+/usr/lib/systemd/system/sockets.target: OK
+B6 complete public=absent
+qemu_rc= 0

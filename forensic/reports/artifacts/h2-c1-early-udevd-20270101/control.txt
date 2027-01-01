@@ -1,0 +1,33 @@
+34b8def25d98f34f438abe8d682cd2a15ed25bb911cb88a7158f14b99e14c8e7 plymouth_26.134.222-3_arm64.deb
+f44efcc658fc3b9bd9e976c6f8eb08d5003e7bfed62636a048799a5dc101236e libplymouth5_26.134.222-3_arm64.deb
+7c646f889a0954d1dd837b40ec5f2750483b79d813dd6b6cd7a5932ede7ed55f systemd_263-1_arm64.deb
+e02e3574e930d48e92bba18b7f331b99279894442667bf8f8ab8d6f4b8ce0177 libsystemd-shared_263-1_arm64.deb
+dfd01b4049dfda62731d8f70a5c60f31ff1d819fe3b84a58af74e9e02c724d7c libsystemd0_263-1_arm64.deb
+ab572622ff24f5abc6c6490789292630b5749fdcdb6bdd7d7a9cb3642f9b9d4c libudev1_263-1_arm64.deb
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547 Image
+03e8173cdf91efc1fa54492c6c9d21b70037c01058ae482afdfc6b9709eb7eaa a1.cpio.gz
+4edcbf1fb863922e8cad51cdcc719161e16ae576d48e64c5bff1740e463a2a97 usr/lib/systemd/systemd
+dc7182390df032e1ee9bb7f70849b02781778ab77f1750ad3956bc1764115962 usr/lib/aarch64-linux-gnu/systemd/libsystemd-core-263.so
+ae9122388b287990678173852356ad36e2b80025bd77f588326b1101b9ae96a3 usr/lib/aarch64-linux-gnu/systemd/libsystemd-shared-263.so
+241ad7dc5c12475e54424551ea88a064da4deb039e2f01c9f5dec48b96648814 usr/lib/aarch64-linux-gnu/libsystemd.so.0
+632ec14216a7d5c3d515a02a56ed9f1ea1882acc91ab291753574f03f9102239 b5.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b5.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
+B5 pre-switch /run dev:inode=30:1
+[    4.439743][    T1] systemd[1]: systemd 263-1 running in system mode
+[    4.889833][    T1] systemd[1]: Starting b5-control.service...
+[    4.918663][    T1] systemd[1]: Starting b5-observe.service...
+[    7.100674][    T1] systemd[1]: Finished b5-control.service.
+[    8.636072][  T121] reboot: Power down
+B5 guest_boot_id=2ae21542-342a-4af3-860d-67f00e2e5e87
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B5 private=socket public=absent udevd=absent
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B5 GetUnit systemd-udevd.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit systemd-udevd.service not loaded.
+B5 GetUnit b5-control.service FragmentPath=/run/systemd/system/b5-control.service
+B5 b5-control.service sample_us=[5171258,5178935] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=b530b3140c814ffcb24e1338a43ae472 end_id=b530b3140c814ffcb24e1338a43ae472 NRestarts=0
+B5 b5-control.service sample_us=[8180425,8191188] active/exited ActiveEnterTimestampMonotonic=7047681 InvocationID=b530b3140c814ffcb24e1338a43ae472 end_id=b530b3140c814ffcb24e1338a43ae472 NRestarts=0
+B5 b5-control.service sample_us=[8443016,8452680] active/exited ActiveEnterTimestampMonotonic=7047681 InvocationID=b530b3140c814ffcb24e1338a43ae472 end_id=b530b3140c814ffcb24e1338a43ae472 NRestarts=0
+B5 API-only complete public=absent
+qemu_rc= 0

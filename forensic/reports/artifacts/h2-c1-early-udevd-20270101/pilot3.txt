@@ -1,0 +1,28 @@
+214d28567cd5e69523323df629d69f0e403df57a4631dfe28ef282814cce6f70 b6.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b6.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
+B5 pre-switch /run dev:inode=30:1
+[    4.719203][    T1] systemd[1]: systemd 263-1 running in system mode
+[    5.231610][    T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    5.239339][    T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    5.291795][    T1] systemd[1]: Starting b5-observe.service...
+[    5.391987][    T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    5.452725][    T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    5.705690][    T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    9.447569][    T1] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    9.586162][  T126] reboot: Power down
+B5 guest_boot_id=e700f564-5329-42aa-8b24-4eb717df2c4f
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B6 private=socket public=absent
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B5 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service
+B6 systemd-udevd.service Type=notify-reload
+B6 systemd-udevd.service DropInPaths=/usr/lib/systemd/system/systemd-udevd.service.d/syscall-architecture.conf
+B6 systemd-udevd.service sample_us=[5697906,5706336] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+[12 intermediate inactive/dead samples omitted]
+B6 systemd-udevd.service sample_us=[9071373,9079735] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9330627,9420514] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=9d94c6bd56df4c2cbfef4b5ea3040e7f NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=9407012
+B5 reject sd_id128_equal(a, b) && !restarts
+B6 incomplete
+qemu_rc= 0

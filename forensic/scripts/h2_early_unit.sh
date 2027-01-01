@@ -18,12 +18,16 @@ mkdir -p /newroot/dev /newroot/proc /newroot/sys /newroot/run /newroot/tmp /newr
 mount -t tmpfs tmpfs /run
 cp /b5-query /run/
 mkdir -p /run/systemd/system
-cat >/run/systemd/system/b5.target <<'EOF'
+if [ -f /b6-target ]; then
+    cp /b6-target /run/systemd/system/b5.target
+    cp /b6-hashes /run/
+else
+    cat >/run/systemd/system/b5.target <<'EOF'
 [Unit]
 DefaultDependencies=no
 Wants=b5-control.service b5-observe.service
 EOF
-cat >/run/systemd/system/b5-control.service <<'EOF'
+    cat >/run/systemd/system/b5-control.service <<'EOF'
 [Unit]
 DefaultDependencies=no
 [Service]
@@ -33,6 +37,7 @@ RemainAfterExit=yes
 StandardOutput=null
 StandardError=null
 EOF
+fi
 cat >/run/systemd/system/b5-observe.service <<'EOF'
 [Unit]
 DefaultDependencies=no
@@ -53,12 +58,21 @@ printf 'B5 kernel=%s pid1=%s euid=%s\n' "$(uname -r)" "$(readlink /proc/1/exe)" 
 stat -c 'B5 post-switch /run dev:inode=%d:%i' /run
 [ -S /run/systemd/private ]
 [ ! -e /run/dbus/system_bus_socket ]
-[ ! -e /usr/lib/systemd/systemd-udevd ]
-echo 'B5 private=socket public=absent udevd=absent'
-if /run/b5-query && [ ! -e /run/dbus/system_bus_socket ]; then
-    echo 'B5 API-only complete public=absent'
+if [ -f /run/b6-hashes ]; then
+    echo 'B6 private=socket public=absent'
+    if /run/b5-query && sha256sum -c /run/b6-hashes && [ ! -e /run/dbus/system_bus_socket ]; then
+        echo 'B6 complete public=absent'
+    else
+        echo 'B6 incomplete'
+    fi
 else
-    echo 'B5 incomplete'
+    [ ! -e /usr/lib/systemd/systemd-udevd ]
+    echo 'B5 private=socket public=absent udevd=absent'
+    if /run/b5-query && [ ! -e /run/dbus/system_bus_socket ]; then
+        echo 'B5 API-only complete public=absent'
+    else
+        echo 'B5 incomplete'
+    fi
 fi
 sleep 0.1
 /bin/busybox poweroff -nf

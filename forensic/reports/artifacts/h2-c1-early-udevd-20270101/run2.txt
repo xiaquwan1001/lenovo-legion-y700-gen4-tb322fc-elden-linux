@@ -1,0 +1,67 @@
+125da45a1973527c1e3ff472fe8c78fffd9a7b716d55577305deb242aa11d57d b6.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b6.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
+B5 pre-switch /run dev:inode=30:1
+[    5.453442][    T1] systemd[1]: systemd 263-1 running in system mode
+[    5.975095][    T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    5.983037][    T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    6.036508][    T1] systemd[1]: Starting b5-observe.service...
+[    6.163293][    T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    6.242185][    T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    6.537157][    T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   10.499494][    T1] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[   11.657231][    T1] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[   12.473135][  T129] reboot: Power down
+B5 guest_boot_id=474df9c6-f4a9-4ad9-9cb6-3a5d1e13cd34
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B6 private=socket public=absent
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B5 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service
+B6 systemd-udevd.service Type=notify-reload
+B6 systemd-udevd.service DropInPaths=/usr/lib/systemd/system/systemd-udevd.service.d/syscall-architecture.conf
+B6 systemd-udevd.service sample_us=[6538359,6553476] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[6804673,6813077] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7064184,7074394] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7325000,7335429] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7586262,7597673] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[7848566,7858403] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8108989,8116903] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8367508,8375606] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8626394,8637726] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[8888439,8896619] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9147474,9158456] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9409088,9417010] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9667786,9676772] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9927501,9935508] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[10186210,10196656] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[10447428,10480547] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=ca1b8d393aca4abbb6bd8d6235f17f4e end_id=ca1b8d393aca4abbb6bd8d6235f17f4e NRestarts=0 MainPID=124 ExecMainStartTimestampMonotonic=10459150
+B6 systemd-udevd.service sample_us=[10731368,10745335] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=ca1b8d393aca4abbb6bd8d6235f17f4e end_id=ca1b8d393aca4abbb6bd8d6235f17f4e NRestarts=0 MainPID=124 ExecMainStartTimestampMonotonic=10459150
+B6 systemd-udevd.service sample_us=[10996171,11007814] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=ca1b8d393aca4abbb6bd8d6235f17f4e end_id=ca1b8d393aca4abbb6bd8d6235f17f4e NRestarts=0 MainPID=124 ExecMainStartTimestampMonotonic=10459150
+B6 systemd-udevd.service sample_us=[11258955,11276429] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=ca1b8d393aca4abbb6bd8d6235f17f4e end_id=ca1b8d393aca4abbb6bd8d6235f17f4e NRestarts=0 MainPID=124 ExecMainStartTimestampMonotonic=10459150
+B6 systemd-udevd.service sample_us=[11527724,11539894] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=ca1b8d393aca4abbb6bd8d6235f17f4e end_id=ca1b8d393aca4abbb6bd8d6235f17f4e NRestarts=0 MainPID=124 ExecMainStartTimestampMonotonic=10459150
+B6 systemd-udevd.service sample_us=[11791083,11801374] active/running ActiveEnterTimestampMonotonic=11625171 InvocationID=ca1b8d393aca4abbb6bd8d6235f17f4e end_id=ca1b8d393aca4abbb6bd8d6235f17f4e NRestarts=0 MainPID=124 ExecMainStartTimestampMonotonic=10459150
+B6 /proc/124/exe=/usr/bin/udevadm package_dev:inode=29:528 match=yes
+B6 systemd-udevd.service sample_us=[12053055,12061180] active/running ActiveEnterTimestampMonotonic=11625171 InvocationID=ca1b8d393aca4abbb6bd8d6235f17f4e end_id=ca1b8d393aca4abbb6bd8d6235f17f4e NRestarts=0 MainPID=124 ExecMainStartTimestampMonotonic=10459150
+B6 /proc/124/exe=/usr/bin/udevadm package_dev:inode=29:528 match=yes
+B5 GetUnit systemd-udevd-kernel.socket FragmentPath=/usr/lib/systemd/system/systemd-udevd-kernel.socket
+B6 systemd-udevd-kernel.socket active/running
+B5 GetUnit systemd-udevd-varlink.socket FragmentPath=/usr/lib/systemd/system/systemd-udevd-varlink.socket
+B6 systemd-udevd-varlink.socket active/running
+B6 /run/udev/io.systemd.Udev=socket
+B5 GetUnit b5-control.service rc=-2 org.freedesktop.systemd1.NoSuchUnit: Unit b5-control.service not loaded.
+B6 evidence=same-invocation-bracket event_us=11625171 pre_end_us=11539894
+/usr/bin/udevadm: OK
+/usr/lib/systemd/systemd-udevd: OK
+/usr/lib/aarch64-linux-gnu/libkmod.so.2: OK
+/usr/lib/aarch64-linux-gnu/libcrypto.so.3: OK
+/usr/lib/aarch64-linux-gnu/libz.so.1: OK
+/usr/lib/aarch64-linux-gnu/libzstd.so.1: OK
+/usr/lib/systemd/system/systemd-udevd.service: OK
+/usr/lib/systemd/system/systemd-udevd.service.d/syscall-architecture.conf: OK
+/usr/lib/systemd/system/systemd-udevd-kernel.socket: OK
+/usr/lib/systemd/system/systemd-udevd-varlink.socket: OK
+/usr/lib/systemd/system/sysinit.target: OK
+/usr/lib/systemd/system/sockets.target: OK
+B6 complete public=absent
+qemu_rc= 0

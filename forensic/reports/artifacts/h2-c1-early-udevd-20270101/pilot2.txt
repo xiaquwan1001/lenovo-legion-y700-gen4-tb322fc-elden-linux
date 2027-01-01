@@ -1,0 +1,33 @@
+b1008dece13d1f4dd35c3c0dc629edd92dde65d58b83ae93279ba00ee548d402 b6.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b6.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
+B5 pre-switch /run dev:inode=30:1
+[    4.592103][    T1] systemd[1]: systemd 263-1 running in system mode
+[    5.094013][    T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    5.101577][    T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    5.151507][    T1] systemd[1]: Starting b5-observe.service...
+[    5.249636][    T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    5.311511][    T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    5.575332][    T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    9.380090][    T1] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[   10.512394][    T1] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[   10.676006][  T128] reboot: Power down
+B5 guest_boot_id=f2bd373b-f3e2-4bdd-b0bc-3629dd87ca0b
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B6 private=socket public=absent
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B5 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service
+B6 systemd-udevd.service Type=notify-reload
+B6 systemd-udevd.service sample_us=[5506612,5518975] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+[12 intermediate inactive/dead samples omitted]
+B6 systemd-udevd.service sample_us=[8911102,8921553] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9172327,9183603] inactive/dead ActiveEnterTimestampMonotonic=0 InvocationID=00000000000000000000000000000000 end_id=00000000000000000000000000000000 NRestarts=0 MainPID=0 ExecMainStartTimestampMonotonic=0
+B6 systemd-udevd.service sample_us=[9434436,9445102] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=fdcdcaf510eb4557bb7bb7f028410ce6 end_id=fdcdcaf510eb4557bb7bb7f028410ce6 NRestarts=0 MainPID=123 ExecMainStartTimestampMonotonic=9344703
+B6 systemd-udevd.service sample_us=[9695850,9705896] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=fdcdcaf510eb4557bb7bb7f028410ce6 end_id=fdcdcaf510eb4557bb7bb7f028410ce6 NRestarts=0 MainPID=123 ExecMainStartTimestampMonotonic=9344703
+B6 systemd-udevd.service sample_us=[9956774,9969643] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=fdcdcaf510eb4557bb7bb7f028410ce6 end_id=fdcdcaf510eb4557bb7bb7f028410ce6 NRestarts=0 MainPID=123 ExecMainStartTimestampMonotonic=9344703
+B6 systemd-udevd.service sample_us=[10220604,10230599] activating/start ActiveEnterTimestampMonotonic=0 InvocationID=fdcdcaf510eb4557bb7bb7f028410ce6 end_id=fdcdcaf510eb4557bb7bb7f028410ce6 NRestarts=0 MainPID=123 ExecMainStartTimestampMonotonic=9344703
+B6 systemd-udevd.service sample_us=[10484553,10503493] active/running ActiveEnterTimestampMonotonic=10484757 InvocationID=fdcdcaf510eb4557bb7bb7f028410ce6 end_id=fdcdcaf510eb4557bb7bb7f028410ce6 NRestarts=0 MainPID=123 ExecMainStartTimestampMonotonic=9344703
+B5 reject exec && exec <= t && pre_end < t && t < begin
+B6 incomplete
+qemu_rc= 0

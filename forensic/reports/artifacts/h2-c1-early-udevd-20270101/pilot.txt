@@ -1,0 +1,22 @@
+462dfa56f7cbac3c5f4193ba5d5a65cb9c4039faa431008d17b0be413c06fe0a b6.cpio.gz
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 4 -kernel Image -initrd b6.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b5_guest'
+B5 pre-switch /run dev:inode=30:1
+[    4.781902][    T1] systemd[1]: systemd 263-1 running in system mode
+[    5.289520][    T1] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    5.297426][    T1] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    5.350299][    T1] systemd[1]: Starting b5-observe.service...
+[    5.482334][    T1] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    5.557765][    T1] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    5.781675][    T1] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    5.893153][  T124] reboot: Power down
+B5 guest_boot_id=f0d45b62-2c36-469f-a459-0d1fee359bf9
+B5 kernel=7.4.0-rc7-h2-c1-ufs2+ pid1=/usr/lib/systemd/systemd euid=0
+B5 post-switch /run dev:inode=30:1
+B6 private=socket public=absent
+B5 address=unix:path=/run/systemd/private peer_pid=1 peer_uid=0 method_timeout_us=1000000
+B5 GetUnit b5-observe.service FragmentPath=/run/systemd/system/b5-observe.service
+B5 GetUnit systemd-udevd.service FragmentPath=/usr/lib/systemd/system/systemd-udevd.service
+B6 systemd-udevd.service Type=notify-reload
+B5 reject sd_bus_message_read_array(reply, 'y', &bytes, &n) > 0 && n == sizeof(*id)
+B6 incomplete
+qemu_rc= 0

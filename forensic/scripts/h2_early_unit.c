@@ -27,7 +27,7 @@ static uint64_t mono(void)
 	return (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
 }
 
-static char *lookup(sd_bus *bus, const char *name, int missing)
+static char *lookup(sd_bus *bus, const char *name, const char *dir)
 {
 	sd_bus_error err = SD_BUS_ERROR_NULL;
 	sd_bus_message *reply = NULL;
@@ -38,14 +38,14 @@ static char *lookup(sd_bus *bus, const char *name, int missing)
 	if (rc < 0) {
 		printf("B5 GetUnit %s rc=%d %s: %s\n", name, rc,
 		       err.name ?: "-", err.message ?: strerror(-rc));
-		REQUIRE(missing && sd_bus_error_has_name(&err, DEST ".NoSuchUnit"));
+		REQUIRE(!dir && sd_bus_error_has_name(&err, DEST ".NoSuchUnit"));
 		sd_bus_error_free(&err);
 		return NULL;
 	}
-	REQUIRE(!missing && sd_bus_message_read(reply, "o", &path) > 0);
+	REQUIRE(dir && sd_bus_message_read(reply, "o", &path) > 0);
 	CALL(sd_bus_get_property_string(bus, DEST, path, UNIT, "FragmentPath", NULL, &fragment));
 	printf("B5 GetUnit %s FragmentPath=%s\n", name, fragment);
-	REQUIRE(!strncmp(fragment, RUNTIME, strlen(RUNTIME)) && !strcmp(fragment + strlen(RUNTIME), name));
+	REQUIRE(!strncmp(fragment, dir, strlen(dir)) && !strcmp(fragment + strlen(dir), name));
 	copy = strdup(path);
 	REQUIRE(copy);
 	free(fragment);
@@ -59,18 +59,26 @@ static void invocation(sd_bus *bus, const char *path, sd_id128_t *id)
 	const void *bytes;
 	size_t n;
 	CALL(sd_bus_get_property(bus, DEST, path, UNIT, "InvocationID", NULL, &reply, "ay"));
-	REQUIRE(sd_bus_message_read_array(reply, 'y', &bytes, &n) > 0 && n == sizeof(*id));
-	memcpy(id, bytes, n);
+	REQUIRE(sd_bus_message_read_array(reply, 'y', &bytes, &n) > 0);
+	/* An inactive unit can have an empty ay. Never accept it as an invocation. */
+	if (n == 0)
+		*id = SD_ID128_NULL;
+	else {
+		REQUIRE(n == sizeof(*id));
+		memcpy(id, bytes, n);
+	}
 	sd_bus_message_unref(reply);
 }
+
+#ifdef B6
+#include "h2_early_unit_udevd.h"
+#endif
 
 int main(void)
 {
 	sd_bus *bus = NULL;
 	struct ucred cred;
 	socklen_t len = sizeof(cred);
-	sd_id128_t initial = SD_ID128_NULL;
-	uint64_t pre_end = 0, event = 0;
 
 	setbuf(stdout, NULL);
 	alarm(10);
@@ -82,9 +90,14 @@ int main(void)
 	REQUIRE(getsockopt(sd_bus_get_fd(bus), SOL_SOCKET, SO_PEERCRED, &cred, &len) == 0);
 	printf("B5 address=" PEER " peer_pid=%d peer_uid=%u method_timeout_us=1000000\n", cred.pid, cred.uid);
 	REQUIRE(cred.pid == 1 && cred.uid == 0);
-	free(lookup(bus, OBSERVER, 0));
-	lookup(bus, "systemd-udevd.service", 1);
-	char *path = lookup(bus, FIXTURE, 0);
+	free(lookup(bus, OBSERVER, RUNTIME));
+#ifdef B6
+	observe_udevd(bus);
+#else
+	sd_id128_t initial = SD_ID128_NULL;
+	uint64_t pre_end = 0, event = 0;
+	lookup(bus, "systemd-udevd.service", NULL);
+	char *path = lookup(bus, FIXTURE, RUNTIME);
 	for (int i = 0; i < 3; i++) {
 		sd_id128_t a, b;
 		char *state, *sub;
@@ -117,6 +130,7 @@ int main(void)
 		free(sub);
 	}
 	free(path);
+#endif
 	sd_bus_unref(bus);
 	return 0;
 }

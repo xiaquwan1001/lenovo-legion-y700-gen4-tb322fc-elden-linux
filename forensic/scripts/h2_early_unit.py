@@ -22,7 +22,7 @@ CPIO_SHA = '03e8173cdf91efc1fa54492c6c9d21b70037c01058ae482afdfc6b9709eb7eaa'
 sha, need = A1['sha'], BUNDLE['need']
 
 
-def build(work):
+def prepare(work):
     # Bind to the offline A1 input and the UFS2 image, not a fresh mirror or unpinned sysroot rootfs.
     for name, expected in A1['DEBS'].items():
         pkg = BASE / (Path(name).name + '_arm64.deb')
@@ -49,9 +49,18 @@ def build(work):
         print(BUNDLE['sha'](elf), rel)
         if pkg == 'libsystemd0':
             (work / 'libsystemd.so.0').write_bytes(elf)
-    sp.run(['aarch64-linux-gnu-gcc', '-O2', '-Wall', '-Wextra', '-Werror', '-I',
+    return base
+
+
+def compile_query(work, *flags):
+    sp.run(['aarch64-linux-gnu-gcc', '-O2', '-Wall', '-Wextra', '-Werror', *flags, '-I',
             A1['SID'] / 'usr/include/systemd', HERE / 'h2_early_unit.c', './libsystemd.so.0',
             '-o', 'b5-query'], cwd=work, check=True)
+
+
+def build(work):
+    base = prepare(work)
+    compile_query(work)
     A1['put'](work / 'init', (HERE / 'h2_early_unit.sh').read_text(), 0o755)
     for name in ('b5-query', 'init'):
         os.utime(work / name, (0, 0))
@@ -61,9 +70,9 @@ def build(work):
     print(sha(work / 'b5.cpio.gz'), 'b5.cpio.gz')
 
 
-def run(work):
+def launch(work, initrd):
     cmd = ['qemu-system-aarch64', '-nodefaults', '-M', 'virt,acpi=off', '-cpu', 'cortex-a72',
-           '-m', '1536', '-smp', '4', '-kernel', 'Image', '-initrd', 'b5.cpio.gz',
+           '-m', '1536', '-smp', '4', '-kernel', 'Image', '-initrd', initrd,
            '-no-reboot', '-nic', 'none', '-display', 'none', '-monitor', 'none', '-serial', 'file:tty.log',
            '-device', 'virtio-rng-device', '-device', 'virtio-serial-device',
            '-chardev', 'file,id=obs,path=hvc.log', '-device', 'virtconsole,chardev=obs',
@@ -76,6 +85,11 @@ def run(work):
         rc = 'timeout'
     tty = (work / 'tty.log').read_text(errors='replace')
     hvc = (work / 'hvc.log').read_text(errors='replace')
+    return tty, hvc, rc
+
+
+def run(work):
+    tty, hvc, rc = launch(work, 'b5.cpio.gz')
     # Two channels in blocks, not a merged event timeline. Strip terminal setup and status lines.
     for line in tty.splitlines():
         m = re.search(r'B5 pre-switch .*|\[ +[\d.]+\]\[ +T\d+\] (?:systemd\[1\]: (?:systemd 263-1 running'
