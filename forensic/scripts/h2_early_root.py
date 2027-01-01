@@ -52,6 +52,33 @@ def path(s):
          (s == '/' or not {'', '.', '..'}.intersection(s[1:].split('/'))), 'path')
 
 
+def lun_digest(controller, unit, lun, capacity, logical):
+    """B16 model: independent unit identity, not the SCSI host index or diskseq."""
+    path(controller)
+    need(controller.startswith('/sys/devices/'), 'controller path')
+    hex_id(unit, 64)
+    need(re.fullmatch('[0-7]', lun), 'ordinary LUN 0..7')
+    need(logical == '4096' and number(capacity) % 8 == 0, '4K LUN capacity')
+    record = f'B16 {controller} {unit} {lun} {capacity} {logical}\n'
+    return sha256(record.encode('ascii')).hexdigest()
+
+
+def parent_lun(parent, name, part, start, size, node_seq, sys_seq):
+    """Reconcile sysfs parentage and disk generation within this boot only."""
+    need(len(parent) == 6, 'parent record')
+    resolved, scsi, seq, capacity, logical, unit = parent
+    number(seq)
+    need(seq == node_seq == sys_seq, 'disk generation')
+    first, count = number(start), number(size)
+    need(first % 8 == count % 8 == 0 and first + count <= number(capacity),
+         'partition in 512-byte units')
+    path(scsi)
+    m = re.fullmatch(r'(.+)/host(0|[1-9][0-9]*)/target\2:0:0/\2:0:0:([0-7])', scsi)
+    need(m and re.fullmatch('sd[a-z]+' + part, name) and
+         resolved == f'{scsi}/block/{name.removesuffix(part)}/{name}', 'SCSI parent chain')
+    return lun_digest(m[1], unit, m[3], capacity, logical)
+
+
 def writable(opts):
     flags = opts.split(',')
     need(flags[0] == 'rw' and len(set(flags)) == len(flags) and
@@ -130,7 +157,7 @@ def check(expected, samples):
                 need(kind not in by_kind, 'duplicate source')
                 by_kind[kind] = data
         need(by_kind.keys() == {'host', 'cmd', 'origin', 'view', 'root', 'file',
-                                'node', 'sys', 'probe'}, 'source set')
+                                'node', 'sys', 'probe', 'parent'}, 'source set')
         need(by_kind['host'] == [board, uts, image], 'host binding')
         cmd = by_kind['cmd']
         need(sha256((' '.join(cmd) + '\n').encode()).hexdigest() == args, 'cmdline digest')
@@ -153,9 +180,13 @@ def check(expected, samples):
         need(by_kind['view'] == ['pid1', str(len(table)), mid, ns], 'mount view')
         need(by_kind['root'] == ['/', mid, dev, fs, unique, ns] and
              by_kind['file'] == [FILE, mid, dev, fs, unique, ns], 'fd identity')
-        need(by_kind['node'] == [node, 'block', dev], 'block st_rdev')
-        need(by_kind['sys'] == [node[5:], major, minor, 'partition', part, start,
-                                size, guid, disk], 'partition mapping')
+        block, sys = by_kind['node'], by_kind['sys']
+        need(block[:-1] == [node, 'block', dev], 'block st_rdev')
+        need(sys[:-1] == [node[5:], major, minor, 'partition', part, start,
+                          size, guid], 'partition mapping')
+        need(parent_lun(by_kind['parent'], sys[0], part, start, size, block[-1], sys[-1]) == disk,
+             'external LUN binding')
+        need(by_kind['parent'][-1] != board, 'independent storage identity')
         need(by_kind['probe'] == [dev, 'ext4', 'linux', fs, guid], 'block probe')
     need(len(identities) == 6, 'reused identity')
     need(plan[1][2:4] == plan[3][2:4] and plan[1][2] != plan[2][2] and

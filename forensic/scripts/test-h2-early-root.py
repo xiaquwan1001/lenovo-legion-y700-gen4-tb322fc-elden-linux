@@ -7,7 +7,7 @@ import re
 import unittest
 from uuid import UUID
 
-from h2_early_root import check, Refused
+from h2_early_root import check, lun_digest, Refused
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / 'forensic/reports/artifacts'
@@ -68,7 +68,9 @@ class Archive(unittest.TestCase):
 
 
 CH = '1' * 32
-BOARD, DISK = '2' * 64, '3' * 64
+BOARD, UNIT = '2' * 64, '3' * 64
+CTRL = '/sys/devices/platform/example.ufs'
+DISK = lun_digest(CTRL, UNIT, '0', '73728', '4096')
 PART, FS, OLD = [str(UUID(int=i)) for i in (4, 5, 6)]
 CMD = 'elden_root=LABEL=linux androidboot.slot_suffix=_b'
 
@@ -83,6 +85,8 @@ def fixture(drift=False, cmd=CMD):
         plan.append(f'{role} {boot} {uts} {image} {digest}')
         name, minor, mid = ('sdb17', 3, 41) if drift and i == 1 else ('sda17', 0, 32)
         dev = f'259:{minor}'
+        host, seq = (2, 15) if drift and i == 1 else (0, 10)
+        scsi = f'{CTRL}/host{host}/target{host}:0:0/{host}:0:0:0'
         unique, ns = (2147483690, 4026531833) if drift and i == 1 else (2147483680, 4026531832)
         body = [f'host {BOARD} {uts} {image}', f'cmd {cmd}',
                 f'origin mount /newroot {mid} {dev} /dev/{name} {unique} {ns}',
@@ -91,8 +95,9 @@ def fixture(drift=False, cmd=CMD):
                 f'mi 83 {mid} 0:21 / /run rw - tmpfs tmpfs rw',
                 f'root / {mid} {dev} {FS} {unique} {ns}',
                 f'file /var/lib/b14-example/round {mid} {dev} {FS} {unique} {ns}',
-                f'node /dev/{name} block {dev}',
-                f'sys {name} 259 {minor} partition 17 2048 65536 {PART} {DISK}',
+                f'node /dev/{name} block {dev} {seq}',
+                f'sys {name} 259 {minor} partition 17 2048 65536 {PART} {seq}',
+                f'parent {scsi}/block/{name[:-2]}/{name} {scsi} {seq} 73728 4096 {UNIT}',
                 f'probe {dev} ext4 linux {FS} {PART}']
         samples.append(''.join(f'{role} {CH} {boot} {row}\n' for row in body))
     return '\n'.join(plan) + '\n', samples
@@ -151,12 +156,15 @@ class Synthetic(unittest.TestCase):
 
     def test_external_anchor_limit(self):
         plan, samples = fixture()
-        for old, new in [(FS, OLD), (PART, OLD), (BOARD, 'a'*64), (DISK, 'b'*64),
+        unit2 = 'b'*64
+        for old, new in [(FS, OLD), (PART, OLD), (BOARD, 'a'*64), (UNIT, unit2),
                          (CH, '9'*32), (str(UUID(int=11)), OLD)]:
             changed = [s.replace(old, new) for s in samples]
             with self.subTest(anchor=old), self.assertRaises(Refused):
                 check(plan, changed)
             # Wholesale substitution of trusted expectations too is indistinguishable.
+            if old == UNIT:
+                old, new = DISK, lun_digest(CTRL, unit2, '0', '73728', '4096')
             self.assertIsNone(check(plan.replace(old, new), changed))
 
     def test_wrong_selector_even_with_matching_digest(self):
@@ -168,7 +176,7 @@ class Synthetic(unittest.TestCase):
     def test_misbinding(self):
         plan, (a, b, c) = fixture()
         # Keep the same FS UUID even when replacing every mention of the partition or disk.
-        for old, new in [(BOARD, 'a'*64), (DISK, 'a'*64), (PART, OLD), (FS, OLD),
+        for old, new in [(BOARD, 'a'*64), (UNIT, 'a'*64), (PART, OLD), (FS, OLD),
                          ('2048', '2049'), ('65536', '65535'), ('partition 17', 'partition 18'),
                          ('sys sda17', 'sys sdb17'), ('259 0', '259 3'), ('block 259:0', 'block 8:1'),
                          ('node /dev/sda17', 'node /dev/sdb17'), ('probe 259:0', 'probe 8:1'),
@@ -186,6 +194,31 @@ class Synthetic(unittest.TestCase):
             self.assertIn(old, b)
             with self.subTest(field=old, change=new), self.assertRaises(Refused):
                 check(plan, [a, b.replace(old, new), c])
+
+    def test_parent_lun(self):
+        plan, (a, b, c) = fixture()
+        for old, new in [('block 259:0 10', 'block 259:0'), (f'{PART} 10', f'{PART} 11'),
+                         (' 10 73728', ' 11 73728'), ('/host0/', '/host1/'),
+                         ('/target0:', '/target2:'), ('/0:0:0:0', '/0:0:0:1'),
+                         ('/0:0:0:0', '/0:0:0:8'), ('/0:0:0:0', '/0:0:0:00'),
+                         ('/block/sda/', '/block/sdb/'), ('/sda17 /sys', '/sdb17 /sys'),
+                         ('example.ufs', 'other.ufs'), ('73728', '73736'), ('4096', '512'),
+                         (UNIT, '0'*64)]:
+            self.assertIn(old, b)
+            with self.subTest(field=old, change=new), self.assertRaises(Refused):
+                check(plan, [a, b.replace(old, new), c])
+        for old, new in [('2048', '2049'), ('65536', '65537'), ('65536', '73728')]:
+            with self.assertRaises(Refused):
+                check(plan.replace(old, new), [s.replace(old, new) for s in (a, b, c)])
+        same = plan.replace(DISK, lun_digest(CTRL, BOARD, '0', '73728', '4096'))
+        with self.assertRaisesRegex(Refused, 'independent storage identity'):
+            check(same, [s.replace(UNIT, BOARD) for s in (a, b, c)])
+        # The legacy per-stage opaque digest is not a parent observation.
+        legacy = [''.join(line.replace('block 259:0 10', 'block 259:0')
+                          .replace(f'{PART} 10', f'{PART} {DISK}')
+                          for line in s.splitlines(True) if ' parent ' not in line) for s in (a, b, c)]
+        with self.assertRaises(Refused):
+            check(plan, legacy)
 
     def test_cover_in_either_order(self):
         plan, (a, b, c) = fixture()

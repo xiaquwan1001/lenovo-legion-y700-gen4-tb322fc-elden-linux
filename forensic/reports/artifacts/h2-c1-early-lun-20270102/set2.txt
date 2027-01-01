@@ -1,0 +1,288 @@
+0d62a2a8761a03c460975f0c9856c467be5e9b45734670e451359f43a6d8a547 Image
+03e8173cdf91efc1fa54492c6c9d21b70037c01058ae482afdfc6b9709eb7eaa a1.cpio.gz
+e24a4890f090a43c3668c7fd8b3fb240832e9120e949b6a7f95e245a63426642 h2_early_mount.c
+47eef970df3b33043ab29822ce40122f588cd7fbc007eed66900a000608fa3da b15-probe
+74064d11f5a4380065bd5eb10de9fd0ae4ed30f10cc02575da6037e3307684a2 init
+c295c2377ba3fca9fd64def93744b07fa11b17a64ca9f38cc5e5557d111ee502 bin/busybox
+6213f970bea9f33a0807cc7937cb464f7f61108514bb07b4437d16055711ef89 h2_early_lun.c
+98dbd17d7fd5b85c76c11b140a9426ebeac23f0dbc605ee4b6c23b85644e11a9 b16-node
+state=1 compat=0x103c incompat=0x22c2 ro_compat=0x46b last_orphan=0 errors=0
+618bcc180b228a85c30c15136c4b73950a27d99e3869f13a2a689b8c4aef95d1 b16.cpio.gz
+B16 plan 4f733ef3-aa5f-43e3-826e-2ec6e8f4457e ba1819b0-62d4-4fd4-89e0-f61402086441 90bc220e-7512-417f-a258-672a259998fa 3c786808-df6c-4e70-abc1-dd1472f22483 b0f79f8c-2645-4992-9f67-a241b97a5b99 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b16.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b16_guest b16=pre' -device qemu-xhci,id=ctrl -device usb-bot,bus=ctrl.0,id=bot,serial=3c786808df6c4e70abc1dd1472f22483 -drive if=none,id=d0,file=a.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=0,drive=d0,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=d1,file=b.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=1,drive=d1,logical_block_size=4096,physical_block_size=4096
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/newroot arm=pre boot=ac79ece4-9603-49a3-b456-e0d30e7653da kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695728k,nr_inodes=173932
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / /newroot ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/ arm=pre boot=ac79ece4-9603-49a3-b456-e0d30e7653da kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / / ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+B16 complete
+B16 poweroff rc=0 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b16.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b16_guest b16=same' -device qemu-xhci,id=ctrl -device usb-bot,bus=ctrl.0,id=bot,serial=3c786808df6c4e70abc1dd1472f22483 -drive if=none,id=d0,file=a.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=0,drive=d0,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=d1,file=b.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=1,drive=d1,logical_block_size=4096,physical_block_size=4096
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/newroot arm=same boot=88a03ba0-c3f4-473f-86f9-60288ea3632f kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695728k,nr_inodes=173932
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / /newroot ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/ arm=same boot=88a03ba0-c3f4-473f-86f9-60288ea3632f kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / / ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+B16 complete
+B16 poweroff rc=0 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b16.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b16_guest b16=sibling' -device qemu-xhci,id=ctrl -device usb-bot,bus=ctrl.0,id=bot,serial=3c786808df6c4e70abc1dd1472f22483 -drive if=none,id=d0,file=a.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=0,drive=d0,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=d1,file=b.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=1,drive=d1,logical_block_size=4096,physical_block_size=4096
+node /dev/sdb17 259:0 11 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:1/block/sdb/sdb17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:1 11 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sdb17
+DEVTYPE=partition
+DISKSEQ=11
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/newroot arm=sibling boot=5abbbbad-f873-4b5f-8a2d-86abe151a9c1 kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695724k,nr_inodes=173931
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695724k,nr_inodes=173931,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / /newroot ro,relatime - ext4 /dev/sdb17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+node /dev/sdb17 259:0 11 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:1/block/sdb/sdb17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:1 11 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sdb17
+DEVTYPE=partition
+DISKSEQ=11
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/ arm=sibling boot=5abbbbad-f873-4b5f-8a2d-86abe151a9c1 kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695724k,nr_inodes=173931,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / / ro,relatime - ext4 /dev/sdb17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+B16 complete
+B16 poweroff rc=0 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b16.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b16_guest b16=unit' -device qemu-xhci,id=ctrl -device usb-bot,bus=ctrl.0,id=bot,serial=b0f79f8c264549929f67a241b97a5b99 -drive if=none,id=d0,file=a.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=0,drive=d0,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=d1,file=b.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=1,drive=d1,logical_block_size=4096,physical_block_size=4096
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 b0f79f8c264549929f67a241b97a5b99
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/newroot arm=unit boot=6d07a2e7-010e-4485-bd9e-96c4e6d06c1e kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695728k,nr_inodes=173932
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / /newroot ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 b0f79f8c264549929f67a241b97a5b99
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/ arm=unit boot=6d07a2e7-010e-4485-bd9e-96c4e6d06c1e kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / / ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+B16 complete
+B16 poweroff rc=0 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b16.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b16_guest b16=twin' -device qemu-xhci,id=ctrl -device usb-bot,bus=ctrl.0,id=bot,serial=3c786808df6c4e70abc1dd1472f22483 -drive if=none,id=d0,file=b.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=0,drive=d0,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=d1,file=a.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=1,drive=d1,logical_block_size=4096,physical_block_size=4096
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/newroot arm=twin boot=1e1e51bd-be3c-4461-acbd-921c721d7952 kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695728k,nr_inodes=173932
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / /newroot ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/ arm=twin boot=1e1e51bd-be3c-4461-acbd-921c721d7952 kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / / ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+B16 complete
+B16 poweroff rc=0 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435
+qemu-system-aarch64 -nodefaults -M virt,acpi=off -cpu cortex-a72 -m 1536 -smp 2 -kernel Image -initrd b16.cpio.gz -no-reboot -nic none -display none -monitor none -serial file:tty.log -device virtio-rng-device -device virtio-serial-device -chardev file,id=obs,path=hvc.log -device virtconsole,chardev=obs -append 'console=ttyAMA0,115200 loglevel=7 panic=-1 b16_guest b16=post' -device qemu-xhci,id=ctrl -device usb-bot,bus=ctrl.0,id=bot,serial=3c786808df6c4e70abc1dd1472f22483 -drive if=none,id=d0,file=a.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=0,drive=d0,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=d1,file=b.raw,format=raw,readonly=on -device scsi-hd,bus=bot.0,lun=1,drive=d1,logical_block_size=4096,physical_block_size=4096
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/newroot arm=post boot=fdd51406-31a0-403b-9b1f-0525e207bc77 kernel=7.4.0-rc7-h2-c1-ufs2+
+2 1 0:3 / / rw - rootfs rootfs rw,size=695728k,nr_inodes=173932
+28 2 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 2 0:26 / /proc rw,relatime - proc proc rw
+30 2 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / /newroot ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+node /dev/sda17 259:0 10 4096 33554432 ro linux 4f733ef3aa5f43e3826e2ec6e8f4457e
+parent /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda17 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:01.0/usb2/2-1/2-1:1.0/host0/target0:0:0/0:0:0:0 10 73728 4096 3c786808df6c4e70abc1dd1472f22483
+partition 17 2048 65536
+MAJOR=259
+MINOR=0
+DEVNAME=sda17
+DEVTYPE=partition
+DISKSEQ=10
+PARTN=17
+PARTNAME=b16
+PARTUUID=90bc220e-7512-417f-a258-672a259998fa
+B16 path=/ arm=post boot=fdd51406-31a0-403b-9b1f-0525e207bc77 kernel=7.4.0-rc7-h2-c1-ufs2+
+28 31 0:9 / /dev rw,relatime - devtmpfs devtmpfs rw,size=695728k,nr_inodes=173932,mode=755
+29 31 0:26 / /proc rw,relatime - proc proc rw
+30 31 0:27 / /sys rw,relatime - sysfs sysfs rw
+31 2 259:0 / / ro,relatime - ext4 /dev/sda17 ro,norecovery
+pid1_mnt=4026531832
+root mid=31 unique=2147483680 dev=259:0 ino=2 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+file mid=31 unique=2147483680 dev=259:0 ino=25 ro_ext4=4f733ef3aa5f43e3826e2ec6e8f4457e
+challenge=ba1819b062d44fd489e0f61402086441
+no_xdev=same
+B16 complete
+B16 poweroff rc=0 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435 f1988b84327437c3aedf6e97a2dd7c7badb3decc5b66064c585be3c633435435
+B16 same=match sibling=different unit=different twin=indistinguishable post=match

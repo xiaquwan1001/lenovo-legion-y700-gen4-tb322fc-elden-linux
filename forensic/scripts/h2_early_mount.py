@@ -21,7 +21,7 @@ ARMS = ('direct', 'bind-root', 'bind-file', 'replace')
 INITRD = 'b15.cpio.gz'
 
 
-def build(work, fs, challenge):
+def prepare(work, init, challenge):
     (work / 'Image').write_bytes(BUNDLE['pinned'](b5.IMAGE, V2['image']))
     base = BUNDLE['pinned'](b5.BASE / 'a1.cpio.gz', b5.CPIO_SHA)
     stage = work / 'stage'
@@ -32,7 +32,7 @@ def build(work, fs, challenge):
                                    input=gzip.decompress(base)))
     bb.chmod(0o755)
     (stage / 'bin/sh').symlink_to('busybox')
-    A1['put'](stage / 'init', (HERE / 'h2_early_mount.sh').read_text(), 0o755)
+    A1['put'](stage / 'init', (HERE / init).read_text(), 0o755)
     src = HERE / 'h2_early_mount.c'
     sp.run(['aarch64-linux-gnu-gcc', '-static', '-O2', '-Wall', '-Wextra', '-Werror',
             src, '-o', stage / 'b15-probe'], check=True)
@@ -45,16 +45,27 @@ def build(work, fs, challenge):
     marker = stage / FILE.lstrip('/')
     marker.parent.mkdir(parents=True)
     marker.write_bytes(challenge.bytes)
+    return stage
+
+
+def make_ext4(work, stage, fs, *, label=None):
     disk = work / 'b7.raw'
     with disk.open('xb') as f:
         f.truncate(32 << 20)
-    sp.run(['mkfs.ext4', '-q', '-b', '4096', '-U', str(fs), '-d', stage, disk], check=True)
+    options = ['-L', label] if label else []
+    sp.run(['mkfs.ext4', '-q', '-b', '4096', '-U', str(fs), '-d', stage, *options, disk], check=True)
     with disk.open('rb') as f:
         f.seek(1024)
         print(check_super(f.read(1024), fs.hex))
-    marker.unlink()
+    (stage / FILE.lstrip('/')).unlink()
     (stage / 'newroot').mkdir()
     (stage / 'b15-initrd').touch()
+    return disk
+
+
+def build(work, fs, challenge):
+    stage = prepare(work, 'h2_early_mount.sh', challenge)
+    disk = make_ext4(work, stage, fs)
     b6.pack(work, b'', stage, INITRD)
     return sha(disk)
 
@@ -80,7 +91,7 @@ class Snapshot:
     initrd: str
 
 
-def snapshot(rows, path, arm, fs, challenge):
+def snapshot(rows, path, arm, fs, challenge, *, partition=None):
     def take():
         return next(rows, [])
 
@@ -88,7 +99,8 @@ def snapshot(rows, path, arm, fs, challenge):
         need([key + '=' + value] == take(), key)
 
     header = take()
-    need(len(header) == 5 and header[:3] == ['B15', 'path=' + path, 'arm=' + arm] and
+    tag = 'B15' if partition is None else 'B16'
+    need(len(header) == 5 and header[:3] == [tag, 'path=' + path, 'arm=' + arm] and
          header[3].startswith('boot=') and header[4] == 'kernel=' + V2['uts'].decode(), 'header')
     boot = header[3][5:]
     uid(boot)
@@ -123,11 +135,16 @@ def snapshot(rows, path, arm, fs, challenge):
     namespace = ns[0].split('=', 1)[1]
     number(namespace)
     dev = mounts[path][2]
-    need(re.fullmatch('[1-9][0-9]{0,3}:0', dev) and int(dev[:-2]) < 4096, 'virtio dev_t')
+    if partition is None:
+        node = '/dev/vda'
+        need(re.fullmatch('[1-9][0-9]{0,3}:0', dev) and int(dev[:-2]) < 4096, 'virtio dev_t')
+    else:
+        node, expected = partition
+        need(dev == expected, 'mounted partition dev_t')
 
     def descriptor(kind, target, subtree):
         mount = mounts[target]
-        need(mount[2:] == [dev, subtree, target, 'ro,relatime', '-', 'ext4', '/dev/vda',
+        need(mount[2:] == [dev, subtree, target, 'ro,relatime', '-', 'ext4', node,
                            'ro,norecovery'], 'read-only ext4')
         row = take()
         need(len(row) == 6 and row[0] == kind and row[1] == 'mid=' + mount[0] and
@@ -171,10 +188,8 @@ def check(record, arm, fs, challenge, disk_hash):
     return a, b
 
 
-def launch(work, arm, disk_hash):
-    cmd = command(work, arm)
+def run_guest(work, cmd):
     print(shlex.join(cmd), flush=True)
-    need(sha(work / 'b7.raw') == disk_hash, 'disk changed before boot')
     for path in ('tty.log', 'hvc.log'):
         (work / path).unlink(missing_ok=True)
     try:
@@ -182,12 +197,19 @@ def launch(work, arm, disk_hash):
     except sp.TimeoutExpired:
         rc = 'timeout'
     tty, hvc = ((work / path).read_text(errors='replace') for path in ('tty.log', 'hvc.log'))
-    after = sha(work / 'b7.raw')
     faults = r'Kernel panic|BUG:|WARNING:|Oops:|EXT4-fs (?:error|warning)|I/O error|JBD2:.*error'
     if rc != 0 or re.search(faults, tty, re.I) or tty.count('reboot: Power down') != 1:
         print(hvc, tty[-2500:])
         raise ValueError(f'guest failure rc={rc}')
-    record = hvc + f'B15 poweroff rc={rc} disk={after}\n'
+    return hvc
+
+
+def launch(work, arm, disk_hash):
+    cmd = command(work, arm)
+    need(sha(work / 'b7.raw') == disk_hash, 'disk changed before boot')
+    hvc = run_guest(work, cmd)
+    after = sha(work / 'b7.raw')
+    record = hvc + f'B15 poweroff rc=0 disk={after}\n'
     print(record, end='', flush=True)
     return record
 

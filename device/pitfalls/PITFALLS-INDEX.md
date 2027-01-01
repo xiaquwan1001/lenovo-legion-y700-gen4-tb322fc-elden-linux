@@ -786,3 +786,4 @@
 | 753 | **#973** 只读观察进程导入 GTK 也会等待 Wayland；仅窗口导入，静默套接字下核零连接和四阶段回复 | [973](../../kernel/display/pitfalls/sessions/973-d02-observer-gtk.md) |
 | 754 | **#974** 关窗回执先于控制器退出；父进程实收退出码、消费者核同轮回执和目录移除后才准继续 | [974](../../kernel/display/pitfalls/sessions/974-d02-seat-exit.md) |
 | 755 | **#975** 卸载再挂同一 ext4 可复用 mountinfo 编号；切根前后另核同轮唯一挂载 ID，NO_XDEV 不能证明根没换 | [975](../../forensic/pitfalls/sessions/975-mount-id-reuse.md) |
+| 756 | **#976** 不同 LUN 跨启动可同为 259:0；父链和存储标识要独立核对，同位同标识的完整副本仍不可辨 | [976](../../forensic/pitfalls/sessions/976-lun-parent.md) |
